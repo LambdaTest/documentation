@@ -8,7 +8,7 @@ keywords:
   - testmu ai automation
   - testmu ai kaneai
   - kaneai Web test
-url: https://www.testmuai.com/support/docs/kane-ai-web-agent/
+url: https://www.testmuai.com/support/docs/kane-ai-web-test/
 site_name: TestMu AI
 slug: kane-ai-web-test/
 canonical: https://www.testmuai.com/support/docs/kane-ai-web-test/
@@ -28,11 +28,11 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
     ],
     "mainEntityOfPage": {
       "@type": "WebPage",
-      "@id": "https://www.testmuai.com/support/docs/kane-ai-web-agent/"
+      "@id": "https://www.testmuai.com/support/docs/kane-ai-web-test/"
     },
     "headline": "Automate your Web App Testing with KaneAI",
     "description": "Author your first test with KaneAI",
-    "url": "https://www.testmuai.com/support/docs/kane-ai-web-agent/",
+    "url": "https://www.testmuai.com/support/docs/kane-ai-web-test/",
     "image": {
       "@type": "ImageObject",
       "url": "https://www.testmuai.com/support/assets/images/og-images/testmuai-documentation-og.webp",
@@ -89,28 +89,28 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
           "position": 1,
           "name": "Step 1: Create a Web Test",
           "text": "Navigate to the KaneAI homepage and click on the Create a Web Test button to initiate the process of generating test cases for your web app. In the right side, a window will open with which you can navigate to your platform to perform the testing.",
-          "url": "https://www.testmuai.com/support/docs/kane-ai-web-agent/#step-1-create-a-web-test"
+          "url": "https://www.testmuai.com/support/docs/kane-ai-web-test/#step-1-create-a-web-test"
         },
         {
           "@type": "HowToStep",
           "position": 2,
           "name": "Step 2: Write Your Test Cases in Plain English",
           "text": "Let KaneAI do the coding! In this step, you'll describe your desired test outcomes using plain English. Don't worry about writing specific code or scripts \u2013 KaneAI will handle that for you. For example: Visit the website \"www.lambdatest.com\" Click on the Login button. Keep adding tests in plain English as you go; KaneAI will automatically queue them up for execution, so you don't have to wait for one test to finish before writing the next. Click on the Fininsh Test button. Remember: The more specific you are, the more accurate KaneAI's generated test cases will be.",
-          "url": "https://www.testmuai.com/support/docs/kane-ai-web-agent/#step-2-write-your-test-cases-in-plain-english"
+          "url": "https://www.testmuai.com/support/docs/kane-ai-web-test/#step-2-write-your-test-cases-in-plain-english"
         },
         {
           "@type": "HowToStep",
           "position": 3,
           "name": "Step 3: Save your Test Case",
           "text": "Now, save your test cases that you have generated till now. Select your Project, and the folder in which you want to store your test cases. The Test Name and the Description will be generated automatically, and you can also edit it. Select the Type of your test, and the status, and define the necessary tags which will help ypu to search your tests later.",
-          "url": "https://www.testmuai.com/support/docs/kane-ai-web-agent/#step-3-save-your-test-case"
+          "url": "https://www.testmuai.com/support/docs/kane-ai-web-test/#step-3-save-your-test-case"
         },
         {
           "@type": "HowToStep",
           "position": 4,
           "name": "Step 4: Execute your test",
           "text": "Step 4: Execute your test",
-          "url": "https://www.testmuai.com/support/docs/kane-ai-web-agent/#step-4-execute-your-test"
+          "url": "https://www.testmuai.com/support/docs/kane-ai-web-test/#step-4-execute-your-test"
         }
       ]
     }
