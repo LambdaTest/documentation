@@ -12,6 +12,10 @@ keywords:
   - test manager insights
   - execution reports
   - traceability reports
+  - execution history report csv
+  - test run report pdf
+  - test run report with screenshots
+  - test manager reports
 url: https://www.testmuai.com/support/docs/insights-dashboard/
 site_name: TestMu AI
 slug: insights-dashboard/
@@ -61,6 +65,20 @@ These insights help in monitoring and improving the testing process, ensuring co
 
 Test Manager provides powerful reporting capabilities to help teams gain actionable insights from their testing activities. With **Execution and Traceability Reports**, you can measure test coverage, track progress, and ensure alignment between requirements, test cases, and defects.
 
+### Which report do I need?
+
+Test Manager has three reports for manual testing. They answer different questions:
+
+| | Test Run Report | Execution History Report | Traceability Report |
+|---|---|---|---|
+| **Covers** | One manual Test Run | The Test Runs you select, or every result in a date range | Each requirement, through its test cases and executions to the defects they found |
+| **Start from** | **Report** in the Test Run header | The project's **Reports** section | The project's **Reports** section |
+| **Format** | HTML or PDF | In-app view and CSV | In-app view and CSV |
+| **Steps and evidence** | Every step, with tester remarks and screenshots | One CSV row per step, with its status and expected outcome | Not included |
+| **Best for** | Proof of testing for a sign-off, a client, or an auditor | Analysing results across runs in a spreadsheet | Showing that every requirement is tested |
+
+This section covers the Execution History and Traceability Reports. For a report of one manual run with its step screenshots, see [Download and Email a Manual Test Run Report](/support/docs/test-run-report/). KaneAI and automation runs have their own reports: see [Test Run Output](/support/docs/kaneai-test-run-output/) and [HyperExecute Job Reports](/support/docs/hyperexecute-job-reports/).
+
 To access the reports you need to go inside the `Reports` section present inside a Project.
 
 <img loading="lazy" src={require('../assets/images/mobile-app-testing/Reports/Reports-listing-page.png').default} alt="Reports Overview" className="doc_img"/>
@@ -96,7 +114,7 @@ You can select the `Recurring` option, add **Recipients** & **Frequency** to aut
 
 This is how the reports will look like:
 
-#### Execution History Report
+#### Execution History Report (CSV)
 
 The detailed Execution History Report lists each Test Instance in the selected test run(s) with the following information: Test Case ID and name, execution status, test run name, step count, configuration (platform, OS, and device), mode, executed by, and executed at. Each row includes a link to navigate directly to that test instance in the product.
 
@@ -120,7 +138,7 @@ Step-level execution tracking in reports is currently in slow rollout. To get ea
 
 ---
 
-### Traceability Reports
+### Traceability Reports (CSV)
 
 Traceability reports provide end-to-end visibility into how your test cases align with business requirements and defects. Each requirement is followed through the test cases linked to it, their executions, and the defects those executions found.
 

@@ -2,7 +2,7 @@
 id: test-run-report
 title: Download and Email a Manual Test Run Report
 hide_title: true
-sidebar_label: Download Test Run Report
+sidebar_label: Test Run Report (HTML/PDF)
 description: Generate an HTML or PDF report of a manual Test Run in Test Manager, with every test instance, step result, tester remark, and screenshot, then download it or email a download link to your stakeholders.
 keywords:
   - test run report
@@ -11,6 +11,10 @@ keywords:
   - test execution report pdf
   - test evidence report
   - email test run report
+  - test run report with screenshots
+  - execution history report
+  - csv export test run
+  - test manager reports
   - test manager
 url: https://www.testmuai.com/support/docs/test-run-report/
 site_name: TestMu AI
@@ -95,6 +99,20 @@ You can download the report, and you can also email a download link to up to 10 
 :::info
 Test Run reports are currently in slow rollout. If the **Report** button doesn't appear on your manual Test Runs, raise a request to our support team to get early access.
 :::
+
+## Which report do I need?
+
+Test Manager has three reports for manual testing. They answer different questions:
+
+| | Test Run Report | Execution History Report | Traceability Report |
+|---|---|---|---|
+| **Covers** | One manual Test Run | The Test Runs you select, or every result in a date range | Each requirement, through its test cases and executions to the defects they found |
+| **Start from** | **Report** in the Test Run header | The project's **Reports** section | The project's **Reports** section |
+| **Format** | HTML or PDF | In-app view and CSV | In-app view and CSV |
+| **Steps and evidence** | Every step, with tester remarks and screenshots | One CSV row per step, with its status and expected outcome | Not included |
+| **Best for** | Proof of testing for a sign-off, a client, or an auditor | Analysing results across runs in a spreadsheet | Showing that every requirement is tested |
+
+This page covers the Test Run Report. For the other two, see [Reports in Test Manager](/support/docs/insights-dashboard/#reports-in-test-manager). KaneAI and automation runs have their own reports: see [Test Run Output](/support/docs/kaneai-test-run-output/) and [HyperExecute Job Reports](/support/docs/hyperexecute-job-reports/).
 
 ## Before you begin
 
