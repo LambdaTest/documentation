@@ -114,7 +114,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "text": "curl --location 'https://test-manager-api.lambdatest.com/api/atm/v1/hyperexecute' \\\n--header 'Content-Type: application/json' \\\n--header 'Authorization: Basic <Base64Auth>' \\\n--data '{\n    \"test_run_id\": \"<YOUR_TEST_RUN_ID>\",\n    \"concurrency\": 1,\n    \"environment_id\": <Environment_ID> #Optional"
       }
     ],
-    "dateModified": "2026-09-30T12:00:00+05:30"
+    "dateModified": "2026-11-30T12:00:00+05:30"
   }) }}
 />
 
@@ -140,6 +140,8 @@ Global variables are accessible across multiple test cases within the entire org
 
 ### Environment Variables
 Environment variables are variables that are typically set for a specific environment (e.g., staging, production). They are useful for managing values like URLs, or credentials that differ based on the environment in which the tests are being executed. Using environment variables you can execute your test on multiple environments easily, and you can [select the environment for an authoring session](#select-an-environment-for-an-authoring-session) before it starts. More details about environments are added below.
+
+For passwords, tokens, and other sensitive values that differ by environment, use [environment secrets](/support/docs/kane-ai-secrets/#environment-secrets) instead. They switch with the environment in the same way, but their values are encrypted and masked.
 
 ## How to create & edit variables
 Variables can be created using the following three methods:
@@ -255,13 +257,13 @@ The persist check option becomes available only when you change a variable's sco
 ## Environments
 
 ### What are Environments?
-Environments in KaneAI refer to the different configurations under which the tests are executed. Environments typically represent different stages of deployment (e.g., development, staging, production). Each environment can have its own set of variables tailored to the respective deployment scenario.
+Environments in KaneAI refer to the different configurations under which the tests are executed. Environments typically represent different stages of deployment (e.g., development, staging, production). Each environment can have its own set of variables and [secrets](/support/docs/kane-ai-secrets/#environment-secrets) tailored to the respective deployment scenario.
 
 <img loading="lazy" src={require('../assets/images/kane-ai/knowledge-base/variables/persist-value.png').default} alt="Image" className="doc_img img_center"/>
 
 ### Select an Environment for an Authoring Session
 
-You can choose the environment (for example, Dev, Stage, or Production) before an authoring session starts. The whole session is then locked to that environment, so every `{{environment.X}}` variable resolves from the environment you picked. A test you author against Stage uses Stage values throughout, and does not switch to Production values on a rerun.
+You can choose the environment (for example, Dev, Stage, or Production) before an authoring session starts. The whole session is then locked to that environment, so every `{{environment.X}}` variable and `{{secrets.env.X}}` secret resolves from the environment you picked. A test you author against Stage uses Stage values throughout, and does not switch to Production values on a rerun.
 
 :::note
 **Available on request.** Please reach out to Support to enable it. This feature is partially rolled out and will soon be generally available for all users.
@@ -316,7 +318,7 @@ When you save or close a session, KaneAI stores the environment you used on the 
 The environment is also saved with the test case's [advanced settings](/support/docs/kaneai-advanced-settings/). Changes to it are shown in the test case's version history.
 
 :::note
-Sessions started from [Kane CLI](/docs/kane-cli-introduction) do not support environment selection yet. They use the environment of the first step that references an `{{environment.X}}` variable.
+Sessions started from [Kane CLI](https://www.testmuai.com/docs/kane-cli-introduction) do not support environment selection yet. They use the environment of the first step that references an `{{environment.X}}` variable. Environment secrets (`{{secrets.env.X}}`) are not supported in tests authored or replayed locally with Kane CLI.
 :::
 
 ### How to Use Environments During Test Runs
