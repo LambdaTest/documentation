@@ -129,8 +129,8 @@ The Automation MCP Tool provides 23 tools for web and app automation builds, tes
 | `automation_delete_session` | Permanently deletes a TestMu AI web automation test session. | Changes data (destructive) |
 | `automation_update_session` | Updates a TestMu AI web automation test session: its name, result status, the reason for the status, or its tags. | Changes data (destructive) |
 | `automation_stop_session` | Stops a running TestMu AI web automation test session. | Changes data (destructive) |
-| `automation_get_session_screenshots` | Gets a download link to the zip of command-by-command screenshots captured during a TestMu AI test session. | Read-only |
-| `automation_get_session_video` | Gets the video recording links of a completed test session. | Read-only |
+| `automation_get_session_screenshots` | Checks that a TestMu AI test session has command-by-command screenshots and returns the link to the test's dashboard page, where the signed-in user views and downloads them. | Read-only |
+| `automation_get_session_video` | Checks that a completed TestMu AI test session has a video recording and returns the link to the test's dashboard page, where the signed-in user watches and downloads it. | Read-only |
 | `automation_add_session_exceptions` | Adds exception messages to a TestMu AI web automation test, found by session ID. | Changes data |
 | `automation_add_test_exceptions` | Adds exception messages to a TestMu AI web automation test, found by test ID. | Changes data |
 | `automation_get_concurrency` | Gets the organization's parallel test limits per product, with how many are running and available, and the queue limit. | Read-only |
