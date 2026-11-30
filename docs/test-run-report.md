@@ -123,7 +123,7 @@ The panel closes and the run header shows the report's progress. You can keep wo
 | **Test steps** | **All steps** (default), **Only failed** | **Only failed** leaves out every step that didn't fail. A test instance with no failed steps says so. |
 | **Screenshots** | **Embedded in file** (default), **None** | **Embedded in file** puts the images inside the report, so it opens offline and without signing in. Screenshots are compressed to keep the file small. Attachments that aren't images, such as logs or documents, are listed by name. **None** lists every attachment by name, without images. |
 
-:::caution
+:::warning
 Anyone who receives a report with embedded screenshots can see those screenshots, even without a Test Manager account. Choose **None** if the screenshots contain data that shouldn't leave Test Manager.
 :::
 
