@@ -208,7 +208,7 @@ Example for GitHub Actions:
 ```yaml
 - name: Upload PDFs to SmartUI
   run: |
-    smartui upload-pdf ./generated-pdfs/ --buildName "${{ github.sha }}" --fetch-results test-results.json
+    smartui upload-pdf ./generated-pdfs/ --buildName "${{ github.sha }}" --sync
 ```
 
 ## Use Cases
@@ -367,7 +367,7 @@ npm --version
 2. Check project name matches exactly (case-sensitive)
 3. Wait a few moments and refresh dashboard
 4. Check CLI output for errors
-5. Use `--fetch-results` to verify upload status
+5. Use `--sync` to verify upload status
 
 **Getting Help**
 
