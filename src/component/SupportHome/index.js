@@ -206,6 +206,7 @@ export default function SupportHome() {
             <Card href="/support/docs/kane-ai-command-guide/" title="Command Types" desc="Learn available KaneAI command types" />
             <Card href="/support/docs/kaneai-ci-cd-automation/" title="Test Automation with CI/CD" desc="Run KaneAI tests in CI/CD" />
             <Card href="/support/docs/kaneai-faqs/" title="FAQs" desc="Common KaneAI questions answered" />
+            <Card href="/support/docs/kane-ai-exploration-guide/" title="Kane Exploration" desc="Map your app and design tests from it" />
           </Section>
 
           <Section icon={{ light: 'kanecli-light-icon.svg', dark: 'kanecli-dark-icon.svg' }} title="Kane CLI" blurb="An AI agent that proves your app works with evidence-backed verdicts." tag="NEW">
@@ -217,6 +218,7 @@ export default function SupportHome() {
             <Card href="/docs/kane-cli-checkpoints" title="Checkpoints" desc="Add visual and data checkpoints" />
             <Card href="/docs/kane-cli-agent-mode" title="Agent Mode" desc="Run tests in agent mode" />
             <Card href="/docs/kane-cli-cli-reference" title="CLI Reference" desc="Full command-line reference guide" />
+            <Card href="/docs/kane-cli-exploration" title="Kane Exploration from Terminal" desc="Map your web app and design tests" />
           </Section>
 
           <Section icon={{ light: 'agentTesting-light-icon.svg', dark: 'agentTesting-dark-icon.svg' }} title="Agent Testing" blurb="Validate AI chat, voice, phone, image, and video agents end-to-end.">
