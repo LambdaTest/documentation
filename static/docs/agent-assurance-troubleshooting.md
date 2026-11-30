@@ -55,7 +55,7 @@ Keep Rook, Node.js, the checkout, and local target processes in the same environ
 
 ### npm reports a Node.js engine error
 
-Homebrew and shell installations carry a matching Node.js runtime. The npm installation requires npm to run under Node.js 20 or newer (22 for Rook 0.1.6 and earlier):
+Homebrew and shell installations need no Node.js. The npm installation requires npm to run under Node.js 20 or newer (22 for Rook 0.1.6 and earlier):
 
 ```bash
 node --version
