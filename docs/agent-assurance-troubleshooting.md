@@ -141,7 +141,7 @@ Keep Rook, Node.js, the checkout, and local target processes in the same environ
 
 ### npm reports a Node.js engine error
 
-Homebrew and shell installations carry a matching Node.js runtime. The npm installation requires npm to run under Node.js 20 or newer (22 for Rook 0.1.6 and earlier):
+Homebrew and shell installations need no Node.js. The npm installation requires npm to run under Node.js 20 or newer (22 for Rook 0.1.6 and earlier):
 
 <VerifiedTag value="Verified" />
 
@@ -320,7 +320,7 @@ Read the grouped skip reasons, then fix the first execution blocker:
 
 Rook recognizes <code>text</code>, <code>text+file</code>, <code>url</code>, <code>pr_ref</code>, <code>image</code>, and <code>structured</code> input kinds. Recognition alone does not prove your hook uploads an attachment or sends an image correctly: inspect the saved request and profile capabilities. Unknown input kinds and unsupported conversation setup can still block execution.
 
-A <code>token_economy</code> scenario is blocked if the profile does not report usage. Other missing observations, such as tool-call or filesystem evidence, can leave affected criteria **Unable to Verify**. Read the exact skip reason and criterion evidence rather than assuming every observation gap is harmless.
+<code>non_functional</code> scenarios, including <code>token_economy</code>, are coming soon and are excluded from runs. Missing observations, such as tool-call or filesystem evidence, can leave affected criteria **Unable to Verify**. Read the exact skip reason and criterion evidence rather than assuming every observation gap is harmless.
 
 ### Generated scenarios are marked not executable
 

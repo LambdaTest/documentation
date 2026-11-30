@@ -265,7 +265,7 @@ To investigate an old execution, first check **Agent version** on its [run detai
 
 #### Read the Call Graph {#versions-read-the-call-graph}
 
-Click **View call graph** on the relevant version.
+Click **View call graph** on the relevant version. For an older version, the graph shows only that agent's direct calls, because which version of each sub-agent it used is not recorded.
 
 The graph shows declared relationships to tools, subagents, and MCP servers where discovery recorded them. In the triage sample, get_ticket and search_tickets are read-only; set_severity, assign_team, and reply_to_customer can write. Dashed edges indicate unknown mutation status, not a safe operation.
 
