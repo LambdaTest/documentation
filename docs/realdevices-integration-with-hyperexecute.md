@@ -15,7 +15,7 @@ keywords:
     - fast mobile testing
     - mobile automation
 
-url: https://www.testmuai.com/support/docs/realdevices-integration-with-hyperexecute/
+url: https://www.testmuai.com/support/docs/real-devices-integration-with-hyperexecute/
 site_name: TestMu AI
 slug: real-devices-integration-with-hyperexecute/
 canonical: https://www.testmuai.com/support/docs/real-devices-integration-with-hyperexecute/
@@ -34,11 +34,11 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
     ],
     "mainEntityOfPage": {
       "@type": "WebPage",
-      "@id": "https://www.testmuai.com/support/docs/realdevices-integration-with-hyperexecute/"
+      "@id": "https://www.testmuai.com/support/docs/real-devices-integration-with-hyperexecute/"
     },
     "headline": "Real Devices",
     "description": "Maximize real device testing with HyperExecute! Accelerate test orchestration and intelligence on real devices with TestMu AI's support.",
-    "url": "https://www.testmuai.com/support/docs/realdevices-integration-with-hyperexecute/",
+    "url": "https://www.testmuai.com/support/docs/real-devices-integration-with-hyperexecute/",
     "image": {
       "@type": "ImageObject",
       "url": "https://www.testmuai.com/support/assets/images/og-images/testmuai-documentation-og.webp",

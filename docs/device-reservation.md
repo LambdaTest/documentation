@@ -8,7 +8,7 @@ keywords:
 - device booking
 - testmu ai devices
 - test scheduling
-url: https://www.testmuai.com/support/docs/device-reservation/
+url: https://www.testmuai.com/support/docs/Device-reservation/
 site_name: TestMu AI
 slug: Device-reservation/
 canonical: https://www.testmuai.com/support/docs/Device-reservation/
@@ -31,11 +31,11 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
     ],
     "mainEntityOfPage": {
       "@type": "WebPage",
-      "@id": "https://www.testmuai.com/support/docs/device-reservation/"
+      "@id": "https://www.testmuai.com/support/docs/Device-reservation/"
     },
     "headline": "Device Reservation on Private Cloud Devices",
     "description": "Learn how to reserve private cloud devices in TestMu AI to ensure uninterrupted testing, fair access, and conflict-free usage across your team.",
-    "url": "https://www.testmuai.com/support/docs/device-reservation/",
+    "url": "https://www.testmuai.com/support/docs/Device-reservation/",
     "image": {
       "@type": "ImageObject",
       "url": "https://www.testmuai.com/support/assets/images/og-images/testmuai-documentation-og.webp",

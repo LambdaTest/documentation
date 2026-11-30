@@ -9,7 +9,7 @@ keywords:
   - testmu ai kaneai
   - kaneai smart variables
   - kaneai parameters
-url: https://www.testmuai.com/support/docs/kane-smart-variables/
+url: https://www.testmuai.com/support/docs/kane-ai-smart-variables/
 site_name: TestMu AI
 slug: kane-ai-smart-variables/
 canonical: https://www.testmuai.com/support/docs/kane-ai-smart-variables/
@@ -28,11 +28,11 @@ import VerifiedTag from '@site/src/component/verifiedTag';
     ],
     "mainEntityOfPage": {
       "@type": "WebPage",
-      "@id": "https://www.testmuai.com/support/docs/kane-smart-variables/"
+      "@id": "https://www.testmuai.com/support/docs/kane-ai-smart-variables/"
     },
     "headline": "Utilizing KaneAI Smart Variables Feature: A Step-by-Step Guide",
     "description": "Learn how to utilize Smart Variables to dynamically adapt to various environments and conditions",
-    "url": "https://www.testmuai.com/support/docs/kane-smart-variables/",
+    "url": "https://www.testmuai.com/support/docs/kane-ai-smart-variables/",
     "image": {
       "@type": "ImageObject",
       "url": "https://www.testmuai.com/support/assets/images/og-images/testmuai-documentation-og.webp",
@@ -99,28 +99,28 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "position": 1,
           "name": "Step 1: Access the Test Environment",
           "text": "Enter the Authoring or Editing mode for a KaneAI test case",
-          "url": "https://www.testmuai.com/support/docs/kane-smart-variables/#step-1-access-the-test-environment"
+          "url": "https://www.testmuai.com/support/docs/kane-ai-smart-variables/#step-1-access-the-test-environment"
         },
         {
           "@type": "HowToStep",
           "position": 2,
           "name": "Step 2: Reference a Smart Variable",
           "text": "In the \"Write a Step\" field type {{ to trigger the variable overlay. This will display a list of all available variables, including smart variables labeled with \"Smart\". For example, to use the current date in a test step: Use {{ syntax to get the list of smart variables listed and type to search and filter them out then select the desired one.",
-          "url": "https://www.testmuai.com/support/docs/kane-smart-variables/#step-2-reference-a-smart-variable"
+          "url": "https://www.testmuai.com/support/docs/kane-ai-smart-variables/#step-2-reference-a-smart-variable"
         },
         {
           "@type": "HowToStep",
           "position": 3,
           "name": "Step 3: Select a Smart Variable",
           "text": "From the overlay, select the desired smart variable. The variable will be inserted into the test step in the correct syntax (e.g., {{smart.current_date}}).",
-          "url": "https://www.testmuai.com/support/docs/kane-smart-variables/#step-3-select-a-smart-variable"
+          "url": "https://www.testmuai.com/support/docs/kane-ai-smart-variables/#step-3-select-a-smart-variable"
         },
         {
           "@type": "HowToStep",
           "position": 4,
           "name": "Step 4: Run Your Test",
           "text": "Once the test step is executed the smart variable will dynamically resolve to its corresponding value based on the current environment or condition (e.g., 2025-04-29 for {{smart.current_date}}).",
-          "url": "https://www.testmuai.com/support/docs/kane-smart-variables/#step-4-run-your-test"
+          "url": "https://www.testmuai.com/support/docs/kane-ai-smart-variables/#step-4-run-your-test"
         }
       ]
     }
