@@ -169,20 +169,153 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 
 # Getting Started with TestMu AI MCP Server
 
-TestMu AI MCP Server is a remote MCP server that connects MCP-compatible AI clients to your TestMu AI testing environment. It gives you access to tools for different TestMu AI products - HyperExecute, Automation, Native App Automation, SmartUI, Accessibility, and Test Manager - which you can invoke through natural language prompts in your IDE or AI client.
+TestMu AI MCP Server is a remote MCP server that connects MCP-compatible AI clients to your TestMu AI testing environment. It gives you access to tools for TestMu AI products - Automation, HyperExecute, SmartUI, Test Manager, mobile apps and devices, Accessibility, Analytics, Agent Testing, and Agent Assurance - which you can invoke through natural language prompts in your IDE or AI client.
 
 ## Available Tools
 
 ---
 
-TestMu AI MCP Server provides six tools, each covering a different area of testing:
+TestMu AI MCP Server provides 111 tools in nine product families. Each tool does one thing and is named `<product>_<verb>_<noun>`, for example `automation_get_test` or `smartui_list_builds`.
 
-1. **[HyperExecute Tool:](/support/docs/hyperexecute-mcp-server/)** AI-native test orchestration. Auto-generates test runner commands and HyperExecute YAML, monitors jobs, and surfaces session details.
-2. **[Automation Tool:](/support/docs/automation-mcp-server/)** Triage and debug automation test failures. Pulls execution data, command/network/console logs, and helps identify root cause directly inside your IDE.
-3. **[Native App Automation Tool:](/support/docs/native-app-automation-mcp/)** Triage and debug native mobile app tests through MCP, and drive real or virtual devices live with the Appium MCP server.
-4. **[SmartUI Tool:](/support/docs/smartui-mcp-server/)** Debug visual regressions. Returns natural-language summaries of pixel, layout, DOM, and perceptual differences from any SmartUI comparison run.
-5. **[Accessibility Tool:](/support/docs/accessibility-mcp-server/)** Run accessibility checks on hosted URLs or local React apps and get detailed remediation guidance.
-6. **[Test Manager Tool:](/support/docs/test-manager-mcp-server/)** Run the complete test management lifecycle. Generate test cases with AI, build configured test runs, record results in bulk, and track milestones and coverage.
+| Product | Tools | What you can do |
+|---|---|---|
+| [Automation](/support/docs/automation-mcp-server/) | 23 | Web and app automation builds, tests, command, network, console and Selenium logs, sessions, tunnels and concurrency. |
+| [HyperExecute](/support/docs/hyperexecute-mcp-server/) | 14 | Generate HyperExecute YAML, search the docs, and inspect jobs, stages, logs and artifacts. |
+| [SmartUI](/support/docs/smartui-mcp-server/) | 13 | Find changed screenshots, summarize comparisons, approve or reject them, and merge baselines. |
+| [Test Manager](/support/docs/test-manager-mcp-server/) | 28 | Generate test cases with AI, build test runs, record results, and track milestones and coverage. |
+| [Mobile apps and devices](/support/docs/native-app-automation-mcp/) | 10 | Upload and list apps, find real devices, and list app builds and sessions. |
+| [Accessibility](/support/docs/accessibility-mcp-server/) | 4 | Scan public URLs or a local app through a tunnel, and read scan reports. |
+| [Analytics](#analytics) | 4 | Pass rates, trends, flaky tests and common errors for web automation. |
+| [Agent Testing](#agent-testing) | 5 | Find and run scenarios for chat, voice, phone caller and image analyser agent projects, and read results. |
+| [Agent Assurance](#agent-assurance) | 10 | Read Agent Assurance projects, agents, scenarios and runs. |
+
+Every tool is marked read-only or not, and destructive or not, so your AI client knows which calls change your account and can ask you to confirm them first.
+
+### Analytics
+
+| Tool | What it does | Access |
+|---|---|---|
+| `analytics_get_summary` | Summarizes web automation test results in a date range: totals by status, pass rate, average duration and builds, grouped by status, browser, OS, build, device or day. | Read-only |
+| `analytics_list_flaky_tests` | Lists tests that TestMu AI Test Intelligence marks as flaky in a date range, with each test's flake rate, build and environment. | Read-only |
+| `analytics_get_trends` | Daily trend of web automation test results in a date range: total, passed and failed tests and pass rate per day. | Read-only |
+| `analytics_get_errors` | Summarises failed and errored web automation tests in a date range: counts by failure category and by status, and the failing tests themselves with build and environment. | Read-only |
+
+### Agent Testing
+
+| Tool | What it does | Access |
+|---|---|---|
+| `agent_testing_overview` | Shows what is set up in Agent to Agent Testing: your projects with their type and suite and scenario counts, or one project with its suites and agents. | Read-only |
+| `agent_testing_find_scenarios` | Shows what a chat, voice or phone caller project tests: its scenarios with title, persona, category, a short description and the suites each belongs to. | Read-only |
+| `agent_testing_get_results` | Shows how the agent under test is doing: pass rates per suite, results by outcome across a project, or every scenario result in one suite. | Read-only |
+| `agent_testing_explain_result` | Explains one test result in depth, from the result reference of a row returned by agent_testing_get_results. | Read-only |
+| `agent_testing_run_suite` | Starts a test run of a chat, voice or phone caller suite exactly as it is configured in the product UI: every scenario of the suite, with its voices and personas. | Changes data (destructive) |
+
+### Agent Assurance
+
+| Tool | What it does | Access |
+|---|---|---|
+| `rook_list_projects` | List Agent Assurance projects with agent, run, user, and activity counts. | Read-only |
+| `rook_list_agents` | List AI agents recorded for a Rook project, including versions, counts, findings, and latest verdict summaries. | Read-only |
+| `rook_get_agent` | Get one AI agent and its selected or current version, topology, tracks, and invocation profiles. | Read-only |
+| `rook_list_agent_versions` | List recorded versions of an AI agent with feature/scenario counts, model, creation time, and current-version marker. | Read-only |
+| `rook_list_scenarios` | List assurance scenarios for an AI agent, including classification, criteria counts, executability, and latest result. | Read-only |
+| `rook_get_scenario` | Get one assurance scenario, its bounded goal and criteria, execution limits, and recent verdict attempts. | Read-only |
+| `rook_list_runs` | List recorded assurance runs for an AI agent with status, verdict counts, pass rate, credits, duration, and timestamps. | Read-only |
+| `rook_get_run` | Get one recorded assurance run and the status and verdict summary for each scenario attempt. | Read-only |
+| `rook_get_scenario_result` | Get one scenario verdict from a recorded run, including outcome, reason, metrics, and bounded per-criterion explanations/evidence. | Read-only |
+| `rook_get_credit_balance` | Get the account's Agent Assurance credit balance, reservation, validity, and top-up link. | Read-only |
+
+**Access** shows what a tool can do to your account: *Read-only* tools only read data; *Changes data* tools create or edit something; *destructive* tools overwrite, delete, stop, approve, merge, spend credits or place calls, so your AI client may ask you to confirm before it runs them.
+
+### Tool Names Changed in Version 1.1.0
+
+Version 1.1.0 renamed every tool and split the tools that took an `action` or `resource` argument into one tool per operation. If you call tools by name (for example in a script or a saved prompt), update the names:
+
+- The old names in the first table below keep working until **15 December 2026**. They are no longer listed, and each result carries a note with the new name.
+- The tools in the second table were split or removed. Their old names, including `automationQuery`, no longer work: use the tools listed beside them.
+
+<details>
+<summary>Old and new tool names</summary>
+
+| Old name | New name |
+| --- | --- |
+| `buildLocalAppForAnalysis` | `a11y_get_tunnel_setup_steps` |
+| `analyzeAppViaTunnel` | `a11y_run_local_scan` |
+| `getAnalyticsErrors` | `analytics_get_errors` |
+| `getAnalyticsData` | `analytics_get_summary` |
+| `getTestTrends` | `analytics_get_trends` |
+| `getFlakyTests` | `analytics_list_flaky_tests` |
+| `deleteUploadedApps` | `app_delete_apps` |
+| `getMobileConcurrency` | `app_get_concurrency` |
+| `listUploadedApps` | `app_list_apps` |
+| `listMobileBuilds` | `app_list_builds` |
+| `getMobileCapabilityGenerator` | `app_list_device_catalog` |
+| `listDevicesForTesting` | `app_list_devices` |
+| `listMobileSessions` | `app_list_sessions` |
+| `checkAppProcessingStatus` | `app_prepare_real_device_features` |
+| `upload_app` | `app_upload_real_device` |
+| `uploadAppVirtualDevice` | `app_upload_virtual_device` |
+| `postSessionExceptions` | `automation_add_session_exceptions` |
+| `postTestExceptions` | `automation_add_test_exceptions` |
+| `deleteBuild` | `automation_delete_build` |
+| `deletePrerunFile` | `automation_delete_prerun_file` |
+| `deleteSession` | `automation_delete_session` |
+| `deleteUserFile` | `automation_delete_user_file` |
+| `getAutomationTestCommandLogs` | `automation_get_command_logs` |
+| `getOrgConcurrency` | `automation_get_concurrency` |
+| `getAutomationTestBrowserConsoleLogs` | `automation_get_console_logs` |
+| `getAutomationTestNetworkLogs` | `automation_get_network_logs` |
+| `getAutomationTestSeleniumLogs` | `automation_get_selenium_logs` |
+| `getSessionScreenshots` | `automation_get_session_screenshots` |
+| `getSessionVideo` | `automation_get_session_video` |
+| `getAutomationTestDetails` | `automation_get_test` |
+| `getSupportedPlatforms` | `automation_list_platforms` |
+| `listTunnels` | `automation_list_tunnels` |
+| `stopBuild` | `automation_stop_build` |
+| `stopSession` | `automation_stop_session` |
+| `stopTunnel` | `automation_stop_tunnel` |
+| `updateBuild` | `automation_update_build` |
+| `updateSession` | `automation_update_session` |
+| `analyzeHyperExecuteJob` | `hyperexecute_analyze_job` |
+| `generateHyperExecuteYAML` | `hyperexecute_generate_yaml` |
+| `getJobArtifactDetail` | `hyperexecute_get_artifact` |
+| `downloadJobArtifact` | `hyperexecute_get_artifact_download_url` |
+| `getHyperExecuteJobInfo` | `hyperexecute_get_job` |
+| `getHyperExecuteStageLogs` | `hyperexecute_get_stage_logs` |
+| `getHyperExecuteTaskLogs` | `hyperexecute_get_task_logs` |
+| `getHyperExecuteJobArtifacts` | `hyperexecute_list_job_artifacts` |
+| `getHyperExecuteJobSessions` | `hyperexecute_list_job_sessions` |
+| `listHyperExecuteJobs` | `hyperexecute_list_jobs` |
+| `getHyperExecuteStageTasks` | `hyperexecute_list_stage_tests` |
+| `getHyperExecuteStage` | `hyperexecute_list_task_stages` |
+| `answerHyperExecuteQuery` | `hyperexecute_search_docs` |
+| `smartui_comparison_analyze` | `smartui_analyze_comparison` |
+| `smartui_screenshot_upload` | `smartui_upload_screenshots` |
+
+</details>
+
+<details>
+<summary>Split or removed tools</summary>
+
+| Old name | Now |
+| --- | --- |
+| `automationQuery` | `automation_list_builds`, `automation_get_build`, `automation_list_sessions`, `automation_get_session`, `automation_get_test` and the `automation_get_*_logs` tools |
+| `smartui_project_query` | `smartui_list_projects`, `smartui_get_project` |
+| `smartui_build_query` | `smartui_list_builds`, `smartui_get_build`, `smartui_get_build_verdict` |
+| `smartui_comparison_query` | `smartui_list_comparisons`, `smartui_get_comparison` |
+| `smartui_screenshot_review` | `smartui_approve_screenshot`, `smartui_reject_screenshot` |
+| `smartui_baseline_manage` | `smartui_merge_branch_baseline`, `smartui_merge_build_baseline` |
+| `getAccessibilityReport` | `a11y_run_scan` (new scan), `a11y_get_report` (read a scan by `testId`) |
+| `tm_get_test_cases` | `tm_list_test_cases`, `tm_get_test_case` |
+| `tm_get_test_runs` | `tm_list_test_runs`, `tm_get_test_run` |
+| `tm_get_milestone` (list mode) | `tm_list_milestones`; `tm_get_milestone` gets one milestone |
+| `tm_generate_test_cases` with `request_id` or `auto_save` | `tm_get_test_case_generation`, `tm_save_generated_test_cases` |
+| `tm_update_test_run` with `archive` | `tm_archive_test_run` |
+| `getSessionV2CommandLogs`, `getSessionV2SeleniumLogs`, `getLiveSessionLogs` | Removed: they returned the same log as `automation_get_command_logs` and `automation_get_selenium_logs` |
+| `getHyperExecuteTask`, `getHyperExecuteJobLiveStream` | Removed: a duplicate of `hyperexecute_list_task_stages`, and a stream with no backend endpoint |
+| `triggerSuiteRun`, `getSuiteOverview` | Replaced by the five `agent_testing_*` tools, which cover phone caller projects alongside chat, voice and image analyser |
+
+</details>
 
 ## Connecting to TestMu AI MCP Server
 
@@ -211,6 +344,8 @@ claude mcp add --transport http mcp-lambdatest "https://mcp.lambdatest.com/mcp?r
 :::note
 Always use the `?region=eu` URL with an EU account. Without it, sign-in goes to the US login page.
 :::
+
+The Agent Testing and Agent Assurance tools, and `hyperexecute_get_task_errors`, are not available for EU accounts yet. They return a message saying so.
 
 ### Cursor
 
@@ -454,9 +589,10 @@ You can also ask questions like:
 
 - "What does failFast in HyperExecute mean?"
 - "Triage the last failed test on TestID `XXXXX`."
-- "Run a SmartUI analysis on comparisonId `YYYYY`."
+- "Which screenshots changed in my latest SmartUI build?"
 - "Run an accessibility report on `https://example.com`."
 - "Generate test cases from this requirement into my Regression folder in Test Manager."
+- "Show me my flaky tests from the last 7 days."
 
 ## Troubleshooting
 
