@@ -118,7 +118,7 @@ The HyperExecute MCP Tool provides 14 tools to generate YAML, search the documen
 | `hyperexecute_list_jobs` | Lists HyperExecute jobs of the signed-in user's organization that the user may see (team and project permissions apply), newest first, 10 per page by default and at most 50. | Read-only |
 | `hyperexecute_list_job_artifacts` | Lists the artifacts a HyperExecute job uploaded, with each artifact's id, name, size in bytes, status and expiry. | Read-only |
 | `hyperexecute_get_task_errors` | Gets the categorized errors (AI root-cause analysis: error type, file and line, error text, root cause and suggested fix) that HyperExecute recorded for the failed stages of a job. | Read-only |
-| `hyperexecute_get_artifact_download_url` | Gets the download URL and size of one artifact of a HyperExecute job (artifact names from hyperexecute_list_job_artifacts). | Read-only |
+| `hyperexecute_get_artifact_download_url` | Checks that a HyperExecute job has an artifact of this name (artifact names from hyperexecute_list_job_artifacts) and returns its size, status and expiry, with the link to the job's page on the HyperExecute dashboard, where the signed-in user downloads it. | Read-only |
 | `hyperexecute_get_artifact` | Gets one artifact of a HyperExecute job by artifact id or name: id, name, size in bytes, status and expiry. | Read-only |
 | `hyperexecute_list_task_stages` | Lists the stages of one HyperExecute task (cache download, setup, pre steps, one stage per scenario and per retry, post steps) with each stage's id, type, name, status, order, iteration (retry number) and timing. | Read-only |
 | `hyperexecute_get_stage_logs` | Gets a download link for the log file of one HyperExecute stage (stage ids from hyperexecute_list_task_stages). | Read-only |

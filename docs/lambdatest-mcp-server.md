@@ -223,7 +223,7 @@ Every tool is marked read-only or not, and destructive or not, so your AI client
 | `rook_list_runs` | List recorded assurance runs for an AI agent with status, verdict counts, pass rate, credits, duration, and timestamps. | Read-only |
 | `rook_get_run` | Get one recorded assurance run and the status and verdict summary for each scenario attempt. | Read-only |
 | `rook_get_scenario_result` | Get one scenario verdict from a recorded run, including outcome, reason, metrics, and bounded per-criterion explanations/evidence. | Read-only |
-| `rook_get_credit_balance` | Get the account's Agent Assurance credit balance, reservation, validity, and top-up link. | Read-only |
+| `rook_get_credit_balance` | Get the account's Agent Assurance credit balance, reservation, and validity. | Read-only |
 
 **Access** shows what a tool can do to your account: *Read-only* tools only read data; *Changes data* tools create or edit something; *destructive* tools overwrite, delete, stop, approve, merge, spend credits or place calls, so your AI client may ask you to confirm before it runs them.
 
