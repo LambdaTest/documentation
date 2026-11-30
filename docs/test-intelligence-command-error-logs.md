@@ -5,7 +5,7 @@ sidebar_label: Error Logs Analytics
 description: Analyze your failed tests with Test Intelligence and get insights on the errors that are causing your test runs to fail.
 keywords:
   - analytics
-url: https://www.testmuai.com/support/docs/test-intelligence-command-logs/
+url: https://www.testmuai.com/support/docs/test-intelligence-command-error-logs-analytics/
 site_name: TestMu AI
 slug: test-intelligence-command-error-logs-analytics/
 canonical: https://www.testmuai.com/support/docs/test-intelligence-command-error-logs-analytics/
@@ -26,11 +26,11 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
     ],
     "mainEntityOfPage": {
       "@type": "WebPage",
-      "@id": "https://www.testmuai.com/support/docs/test-intelligence-command-logs/"
+      "@id": "https://www.testmuai.com/support/docs/test-intelligence-command-error-logs-analytics/"
     },
     "headline": "Test Intelligence - Command Error Logs Analytics",
     "description": "Analyze your failed tests with Test Intelligence and get insights on the errors that are causing your test runs to fail.",
-    "url": "https://www.testmuai.com/support/docs/test-intelligence-command-logs/",
+    "url": "https://www.testmuai.com/support/docs/test-intelligence-command-error-logs-analytics/",
     "image": {
       "@type": "ImageObject",
       "url": "https://www.testmuai.com/support/assets/images/og-images/testmuai-documentation-og.webp",

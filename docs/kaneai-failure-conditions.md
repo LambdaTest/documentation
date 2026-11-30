@@ -9,7 +9,7 @@ keywords:
   - assertion
   - hard assertion
   - kane ai instructions
-url: https://www.testmuai.com/support/docs/kane-ai-failure-conditions/
+url: https://www.testmuai.com/support/docs/kaneai-failure-conditions/
 site_name: TestMu AI
 slug: kaneai-failure-conditions/
 canonical: https://www.testmuai.com/support/docs/kaneai-failure-conditions/
@@ -29,11 +29,11 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
     ],
     "mainEntityOfPage": {
       "@type": "WebPage",
-      "@id": "https://www.testmuai.com/support/docs/kane-ai-failure-conditions/"
+      "@id": "https://www.testmuai.com/support/docs/kaneai-failure-conditions/"
     },
     "headline": "Failure Conditions",
     "description": "Failure Conditions for test steps to decide on the behavior of test execution & status on failure of individual steps",
-    "url": "https://www.testmuai.com/support/docs/kane-ai-failure-conditions/",
+    "url": "https://www.testmuai.com/support/docs/kaneai-failure-conditions/",
     "image": {
       "@type": "ImageObject",
       "url": "https://www.testmuai.com/support/assets/images/og-images/testmuai-documentation-og.webp",
