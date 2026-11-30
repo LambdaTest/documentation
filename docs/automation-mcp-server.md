@@ -117,9 +117,9 @@ The Automation MCP Tool provides 23 tools for web and app automation builds, tes
 | `automation_get_console_logs` | Gets the browser console messages of a TestMu AI web automation test. | Read-only |
 | `automation_get_selenium_logs` | Gets the raw driver log of a TestMu AI automation test: the Selenium log for web tests, the Appium log for app tests, or the instrumentation log for XCUI and Espresso app tests (detected from the test). | Read-only |
 | `automation_list_builds` | Lists TestMu AI web or app automation builds, newest first, with each build ID and status. | Read-only |
-| `automation_get_build` | Gets one TestMu AI web or app automation build by build ID: name, status, start and end time, duration, project and dashboard link. | Changes data |
+| `automation_get_build` | Gets one TestMu AI web or app automation build by build ID: name, status, start and end time, duration, project and dashboard link. | Read-only |
 | `automation_list_sessions` | Lists TestMu AI web or app automation sessions (one per test), newest first, optionally only those in one build or with one status. | Read-only |
-| `automation_get_session` | Gets one TestMu AI web or app automation session by session ID (the test ID also works): status, browser or device, OS, duration and build. | Changes data |
+| `automation_get_session` | Gets one TestMu AI web or app automation session by session ID (the test ID also works): status, browser or device, OS, duration and build. | Read-only |
 | `automation_update_build` | Renames a TestMu AI web automation build. | Changes data (destructive) |
 | `automation_stop_build` | Stops every running test in a TestMu AI web automation build. | Changes data (destructive) |
 | `automation_delete_build` | Permanently deletes a TestMu AI web automation build and its test results. | Changes data (destructive) |
