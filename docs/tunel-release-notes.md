@@ -72,9 +72,13 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "https://www.youtube.com/@TestMuAI"
       ]
     },
-    "dateModified": "2026-09-06T15:11:15+05:30"
+    "dateModified": "2026-11-30T12:18:26+05:30"
   }) }}
 />
+## Version 3.2.37 (15th November 2026)
+- **Security Updates and Stability Fixes**
+- Security Fixes for CVE
+  
 ## Version 3.2.36 (27th September 2026)
 - **Security Updates and Stability Fixes**
 - Security Fixes for CVE.
