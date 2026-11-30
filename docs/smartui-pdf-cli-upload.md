@@ -163,7 +163,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Example for GitHub Actions",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "- name: Upload PDFs to SmartUI\n  run: |\n    smartui upload-pdf ./generated-pdfs/ --buildName \"${{ github.sha }}\" --fetch-results test-results.json"
+        "text": "- name: Upload PDFs to SmartUI\n  run: |\n    smartui upload-pdf ./generated-pdfs/ --buildName \"${{ github.sha }}\" --sync"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -503,7 +503,7 @@ Example for GitHub Actions:
 ```yaml
 - name: Upload PDFs to SmartUI
   run: |
-    smartui upload-pdf ./generated-pdfs/ --buildName "${{ github.sha }}" --fetch-results test-results.json
+    smartui upload-pdf ./generated-pdfs/ --buildName "${{ github.sha }}" --sync
 ```
 
 ## Use Cases
@@ -703,7 +703,7 @@ smartui upload-pdf ./pdfs/ --buildName "Release-v1.0-$(date +%Y%m%d)"
 2. Check project name matches exactly (case-sensitive)
 3. Wait a few moments and refresh dashboard
 4. Check CLI output for errors
-5. Use `--fetch-results` to verify upload status
+5. Use `--sync` to verify upload status
 
 **Getting Help**
 
