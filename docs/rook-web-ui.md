@@ -324,7 +324,7 @@ To investigate an old execution, first check **Agent version** on its [run detai
 
 #### Read the Call Graph {#versions-read-the-call-graph}
 
-Click **View call graph** on the relevant version.
+Click **View call graph** on the relevant version. For an older version, the graph shows only that agent's direct calls, because which version of each sub-agent it used is not recorded.
 
 <img loading="lazy" src={require('../assets/images/rook/rook-web-call-graph.png').default} alt="Rook call graph for triage-service with two read-only tool edges and three write-capable tool edges" width="1440" height="900" className="doc_img"/>
 
