@@ -207,7 +207,7 @@ Alongside the Automation tools, the TestMu AI MCP Server has 10 tools for mobile
 | `app_list_devices` | Lists the real devices on TestMu AI that can be booked for app testing, 50 per page by default (up to 200). | Read-only |
 | `app_list_device_catalog` | Returns TestMu AI's public real-device catalog: Android, iOS, tvOS and Roku devices grouped by platform and brand, with the OS versions of each. | Read-only |
 | `app_list_builds` | Lists mobile app automation builds, newest first, 10 per page by default (up to 100). | Read-only |
-| `app_list_sessions` | Lists mobile app automation sessions (tests), newest first, 10 per page by default (up to 20), with their log links. | Read-only |
+| `app_list_sessions` | Lists mobile app automation sessions (tests), newest first, 10 per page by default (up to 20), with status, device, duration and build. | Read-only |
 | `app_get_concurrency` | Returns the current concurrency usage and limits of your organization for mobile app automation on real devices. | Read-only |
 | `app_prepare_real_device_features` | Starts or refreshes the processing an uploaded real-device app needs for image injection, network log capture or screenshot unblock, and returns where that processing stands. | Changes data |
 
