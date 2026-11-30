@@ -21,7 +21,7 @@ keywords:
 - Safari Screenshot Testing
 - Opera Screenshot Testing
 
-url: https://www.testmuai.com/support/docs/default-list-of-browsers-for-screesnshot-testing/
+url: https://www.testmuai.com/support/docs/default-list-of-mobile-and-desktop-browsers-for-automated-screenshot-testing/
 site_name: TestMu AI
 slug: default-list-of-mobile-and-desktop-browsers-for-automated-screenshot-testing/
 ---
@@ -39,11 +39,11 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
     ],
     "mainEntityOfPage": {
       "@type": "WebPage",
-      "@id": "https://www.testmuai.com/support/docs/default-list-of-browsers-for-screesnshot-testing/"
+      "@id": "https://www.testmuai.com/support/docs/default-list-of-mobile-and-desktop-browsers-for-automated-screenshot-testing/"
     },
     "headline": "Default List Of Browsers For Screenshot Testing",
     "description": "The default list of Mobile and Desktop browsers for Automated Screenshot Testing on TestMu AI platform.",
-    "url": "https://www.testmuai.com/support/docs/default-list-of-browsers-for-screesnshot-testing/",
+    "url": "https://www.testmuai.com/support/docs/default-list-of-mobile-and-desktop-browsers-for-automated-screenshot-testing/",
     "image": {
       "@type": "ImageObject",
       "url": "https://www.testmuai.com/support/assets/images/og-images/testmuai-documentation-og.webp",
