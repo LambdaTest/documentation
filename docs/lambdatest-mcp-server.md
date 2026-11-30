@@ -175,12 +175,12 @@ TestMu AI MCP Server is a remote MCP server that connects MCP-compatible AI clie
 
 ---
 
-TestMu AI MCP Server provides 111 tools in nine product families. Each tool does one thing and is named `<product>_<verb>_<noun>`, for example `automation_get_test` or `smartui_list_builds`.
+TestMu AI MCP Server provides 110 tools in nine product families. Each tool does one thing and is named `<product>_<verb>_<noun>`, for example `automation_get_test` or `smartui_list_builds`.
 
 | Product | Tools | What you can do |
 |---|---|---|
 | [Automation](/support/docs/automation-mcp-server/) | 23 | Web and app automation builds, tests, command, network, console and Selenium logs, sessions, tunnels and concurrency. |
-| [HyperExecute](/support/docs/hyperexecute-mcp-server/) | 14 | Generate HyperExecute YAML, search the docs, and inspect jobs, stages, logs and artifacts. |
+| [HyperExecute](/support/docs/hyperexecute-mcp-server/) | 13 | Generate HyperExecute YAML, search the docs, and inspect jobs, stages, logs and artifacts. |
 | [SmartUI](/support/docs/smartui-mcp-server/) | 13 | Find changed screenshots, summarize comparisons, approve or reject them, and merge baselines. |
 | [Test Manager](/support/docs/test-manager-mcp-server/) | 28 | Generate test cases with AI, build test runs, record results, and track milestones and coverage. |
 | [Mobile apps and devices](/support/docs/native-app-automation-mcp/) | 10 | Upload and list apps, find real devices, and list app builds and sessions. |
@@ -279,7 +279,7 @@ Version 1.1.0 renamed every tool and split the tools that took an `action` or `r
 | `analyzeHyperExecuteJob` | `hyperexecute_analyze_job` |
 | `generateHyperExecuteYAML` | `hyperexecute_generate_yaml` |
 | `getJobArtifactDetail` | `hyperexecute_get_artifact` |
-| `downloadJobArtifact` | `hyperexecute_get_artifact_download_url` |
+| `downloadJobArtifact` | `hyperexecute_get_artifact` (`artefactName` is passed as `artifactId`) |
 | `getHyperExecuteJobInfo` | `hyperexecute_get_job` |
 | `getHyperExecuteStageLogs` | `hyperexecute_get_stage_logs` |
 | `getHyperExecuteTaskLogs` | `hyperexecute_get_task_logs` |
