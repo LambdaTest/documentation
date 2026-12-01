@@ -20,6 +20,7 @@ import TabItem from '@theme/TabItem';
 import HyperExecuteSupportedLanguageRepos from '../src/component/SupportedLanguages/HyperExecuteSupportedLanguageRepos';
 import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 import VerifiedTag from '@site/src/component/verifiedTag';
+import ScrollToQueryParam from '@site/src/component/ScrollToQueryParam';
 
 
 
@@ -146,6 +147,8 @@ The above configuration ensures that your tests run on Windows OS using the late
 The HyperExecute YAML configuration file is the blueprint for running your tests in the HyperExecute cloud environment. It defines the testing environment, execution strategy, and resource allocation. Properly configuring this file ensures that your tests are executed efficiently across the desired platforms and browsers.
 
 <VerifiedTag value="Verified" />
+
+<ScrollToQueryParam param="test-method" targetId="step-2-configure-your-hyperexecute-yaml-file" />
 
 <Tabs className="docs__val" queryString="test-method">
   <TabItem value="autosplit" label="AutoSplit" default>
