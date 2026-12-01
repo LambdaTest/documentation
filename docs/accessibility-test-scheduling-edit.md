@@ -86,7 +86,7 @@ The Edit Report feature in Accessibility Scheduling allows you to modify scan se
 - Select the report you want to edit from the Scheduled Tests list.
 - Click on the Edit button located at the top right corner of the report.
 
-<img loading="lazy" src={require('../assets/images/accessibility-testing/schedule-scan/6.png').default} className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/accessibility-testing/schedule-scan/6.png').default} alt="Scheduled accessibility scan report with the Edit button at the top right" className="doc_img"/>
 
 ## Editing the Scan Details
 Once you click on the Edit button, a dialog box will appear with the following options:
@@ -101,6 +101,6 @@ Once you click on the Edit button, a dialog box will appear with the following o
 
 After making the necessary updates, click Save changes to apply the modifications. If you wish to discard changes, click Cancel.
 
-<img loading="lazy" src={require('../assets/images/accessibility-testing/schedule-scan/7.png').default} className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/accessibility-testing/schedule-scan/7.png').default} alt="Edit scheduled scan form with recurrence, time and time zone fields and the Save changes button" className="doc_img"/>
 
 > Once the changes are saved, the updated scan name and schedule will reflect in the Scheduled Tests section. The next scan on date and time will be automatically adjusted based on the new recurrence settings.

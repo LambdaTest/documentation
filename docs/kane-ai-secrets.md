@@ -119,7 +119,7 @@ You can create Secrets variables via:
 **Step 3:** Click on the **Create new secret** button.<br />
 **Step 4:** Provide the secret key and value, choose a **Scope**, and click on the **Create Secret** button.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/features/secrets/test-manager-secret.gif').default} className="doc_img"/> 
+<img loading="lazy" src={require('../assets/images/kane-ai/features/secrets/test-manager-secret.gif').default} alt="Creating a new secret with a key and value in KaneAI" className="doc_img"/> 
 
 ### Create Secrets via Web/App Agent
 **Step 1:** Navigate to the **"Write a Step"** field where you typically write your test scenarios in plain English. <br />

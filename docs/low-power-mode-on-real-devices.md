@@ -115,17 +115,17 @@ To unlock this feature, purchase or upgrade to the required [plan](https://www.t
 
 **Step 2:** Open **Device Controls** in the session toolbar. The same feature is labeled **Low Power Mode** on iOS and **Battery Saver Mode** on Android.
 
-<img loading="lazy" src={require('../assets/images/real-device-app-testing/low-power-mode-device-controls-ios.png').default} className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/real-device-app-testing/low-power-mode-device-controls-ios.png').default} alt="Device Controls panel in a real device session with the Battery Saver toggle highlighted" className="doc_img"/>
 
 **Step 3:** Turn the toggle **On** to enable it on the device. Turn it **Off** at any time to restore normal power behavior.
 
 - **iOS enabled:**
 
-<img loading="lazy" src={require('../assets/images/real-device-app-testing/low-power-mode-enabled-ios.png').default} className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/real-device-app-testing/low-power-mode-enabled-ios.png').default} alt="Low Power Mode enabled on an iOS real device in an App Testing session" className="doc_img"/>
 
 - **Android enabled:**
 
-<img loading="lazy" src={require('../assets/images/real-device-app-testing/battery-saver-mode-enabled-android.png').default} className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/real-device-app-testing/battery-saver-mode-enabled-android.png').default} alt="Battery Saver Mode enabled on an Android real device in an App Testing session" className="doc_img"/>
 
 :::info
 - Disabling the mode is always allowed and has no restrictions.

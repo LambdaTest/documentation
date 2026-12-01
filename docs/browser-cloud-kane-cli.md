@@ -103,9 +103,9 @@ This guide is written against Kane CLI 0.10.8 and `@testmuai/browser-cloud` 1.0.
 
 ## Requirements for Running Kane CLI on Browser Cloud
 
-- **Kane CLI** installed as described in [Installing Kane CLI](/support/docs/kane-cli-installation/).
+- **Kane CLI** installed as described in [Installing Kane CLI](https://www.testmuai.com/docs/kane-cli-installation).
 - **Node.js 18 or later** for the helper script that creates the session URL.
-- **Your TestMu AI username and access key** in `LT_USERNAME` and `LT_ACCESS_KEY`. The same pair signs Kane CLI in through `--username` and `--access-key`. [Kane CLI Authentication](/support/docs/kane-cli-authentication/) shows where to find your access key.
+- **Your TestMu AI username and access key** in `LT_USERNAME` and `LT_ACCESS_KEY`. The same pair signs Kane CLI in through `--username` and `--access-key`. [Kane CLI Authentication](https://www.testmuai.com/docs/kane-cli-authentication) shows where to find your access key.
 
 ## Step 1: Install the Browser Cloud SDK Next to Your Kane CLI Tests
 
@@ -213,7 +213,7 @@ Both options keep Chrome off your machine. They differ in where Kane CLI itself 
 | Where Kane CLI runs | Your machine or CI runner | The TestMu AI grid |
 | Where the browser runs | A Browser Cloud session | The TestMu AI grid |
 | Chrome needed on your machine | No | No |
-| Guide | This page | [Remote Runs](/support/docs/kane-cli-remote-execution/) |
+| Guide | This page | [Remote Runs](https://www.testmuai.com/docs/kane-cli-remote-execution) |
 
 ## Run Kane CLI on Browser Cloud From GitHub Actions
 
@@ -248,7 +248,7 @@ jobs:
             --timeout 300
 ```
 
-`--agent` prints NDJSON instead of the interactive view. Read the exit code before you parse the output: [Agent Mode](/support/docs/kane-cli-agent-mode/#exit-codes) lists what `0`, `1`, `2` and `3` mean. [CI/CD Integration](/support/docs/kane-cli-cicd/) covers GitLab CI, Jenkins, Bitbucket Pipelines and Docker.
+`--agent` prints NDJSON instead of the interactive view. Read the exit code before you parse the output: [Agent Mode](https://www.testmuai.com/docs/kane-cli-agent-mode#exit-codes) lists what `0`, `1`, `2` and `3` mean. [CI/CD Integration](https://www.testmuai.com/docs/kane-cli-cicd) covers GitLab CI, Jenkins, Bitbucket Pipelines and Docker.
 
 ## Troubleshoot Kane CLI Runs on Browser Cloud
 
@@ -266,7 +266,7 @@ Browser Cloud rejected the credentials in the session URL. When `LT_USERNAME` or
 
 ## Related Guides
 
-- [CI/CD Integration](/support/docs/kane-cli-cicd/): run Kane CLI in GitHub Actions, GitLab CI, Jenkins and Bitbucket Pipelines.
-- [Remote Runs](/support/docs/kane-cli-remote-execution/): move a whole test suite to the TestMu AI grid with `--remote`.
+- [CI/CD Integration](https://www.testmuai.com/docs/kane-cli-cicd): run Kane CLI in GitHub Actions, GitLab CI, Jenkins and Bitbucket Pipelines.
+- [Remote Runs](https://www.testmuai.com/docs/kane-cli-remote-execution): move a whole test suite to the TestMu AI grid with `--remote`.
 - [Run Stagehand on Browser Cloud](/support/docs/browser-cloud-stagehand/): attach Stagehand to a Browser Cloud session through its CDP URL.
 - [Replay and Debug Sessions](/support/docs/browser-cloud-debugging/): watch the video and read the logs of a Browser Cloud session.

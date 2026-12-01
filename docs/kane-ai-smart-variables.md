@@ -138,7 +138,7 @@ They cover categories such as date & time, system information, location, connect
 
 Smart Variables are listed under the variables section within an authoring session.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/features/smart-variables/smart-variables-list.png').default} className="doc_img"/> 
+<img loading="lazy" src={require('../assets/images/kane-ai/features/smart-variables/smart-variables-list.png').default} alt="Smart Variables listed in the variables section of a KaneAI authoring session" className="doc_img"/> 
 
 ## How to Use Smart Variables in Your Tests?
 
@@ -162,7 +162,7 @@ Use `{{` syntax to get the list of smart variables listed and type to search and
 Enter the value of {{smart.current_date}} in the date field
 ```
 
-<img loading="lazy" src={require('../assets/images/kane-ai/features/smart-variables/smart-variables-fetching.png').default} className="doc_img"/> 
+<img loading="lazy" src={require('../assets/images/kane-ai/features/smart-variables/smart-variables-fetching.png').default} alt="Smart variables list shown while typing a KaneAI test step" className="doc_img"/> 
 
 ### Step 3: Select a Smart Variable
 

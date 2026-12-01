@@ -105,7 +105,7 @@ The Device Control feature allows you tp perform certain actions with your devic
 ## App Controls
 This provide programmatic control over the applications installed within the emulator (e.g., install new app, kill the existing app, or uninstall the app).  App Controls give you the power to do it all programmatically. This streamlines your testing process by eliminating the need for manual app manipulation within the emulator.
   
-<img loading="lazy" src={require('../assets/videos/real-time/chromeos-app/app-control.png').default} style={{ height: '350px' }} className="doc_img"/>
+<img loading="lazy" src={require('../assets/videos/real-time/chromeos-app/app-control.png').default} style={{ height: '350px' }} alt="App Controls panel in a ChromeOS app testing session" className="doc_img"/>
 
 ## Screenshot
 Screenshots remain a cornerstone for capturing static images of the current emulator screen.  These screenshots serve as invaluable visual references throughout the testing process, aiding in bug reporting, test case documentation, and visual regression testing.
@@ -139,14 +139,14 @@ It empowers you to streamline bug reporting within the testing environment itsel
 ## IP Geolocation
 This transcends basic location selection. It allows you to spoof the IP address of your emulated device, simulating various geographical locations across 180+ countries. This enables you to test geo-restricted features, localized content delivery, and the overall user experience for a global audience.
   
-<img loading="lazy" src={require('../assets/videos/real-time/chromeos-app/ip-location.png').default} style={{ height: '350px' }} className="doc_img"/>
+<img loading="lazy" src={require('../assets/videos/real-time/chromeos-app/ip-location.png').default} style={{ height: '350px' }} alt="IP Geolocation country selection in a ChromeOS app testing session" className="doc_img"/>
 
 ## Files and Media
 The [Upload and Download Files](/support/docs/real-time-upload-and-download-files/) feature allows to manage files directly within remote testing environments. This functionality streamlines the testing process by allowing seamless file transfers between local and remote environments across desktop and mobile platforms.
  
 ## Network Throttling
 <BrandName />'s network throttling feature empowers you to simulate real-world network conditions (Offline, Slow 3G, Fast 3G, 4G, 5G and Custom) during testing. This allows you to assess your application performance under varying internet speeds, ensuring a seamless user experience across different network environments. You can leverage predefined network profiles or craft custom settings for comprehensive testing.  
-<img loading="lazy" src={require('../assets/videos/real-time/chromeos-app/network.png').default} style={{ height: '350px' }} className="doc_img"/>
+<img loading="lazy" src={require('../assets/videos/real-time/chromeos-app/network.png').default} style={{ height: '350px' }} alt="Network Throttling options in a ChromeOS app testing session" className="doc_img"/>
  
 
 <!-- ## Projects
@@ -162,18 +162,18 @@ The settings section offer the following features:
 - **Time Zone :** With this feature, you can select the time zone of your preferred region that align with your testing needs.
 - **Keyboard Input :** With this feature, you can change the language in your test session for a more localized testing experience.
 
-<img loading="lazy" src={require('../assets/videos/real-time/chromeos-app/setting.png').default} style={{ height: '350px' }} className="doc_img"/>
+<img loading="lazy" src={require('../assets/videos/real-time/chromeos-app/setting.png').default} style={{ height: '350px' }} alt="Settings panel with time zone and keyboard input options in a ChromeOS app testing session" className="doc_img"/>
  
 
 ## Switch
 Switch allows you to seamlessly switch between multiple emulated devices within the same project.  This eliminates the need to tear down and rebuild individual emulators, streamlining your testing workflow and enabling you to compare app behavior across different ChromeOS device configurations.
 
-<img loading="lazy" src={require('../assets/videos/real-time/chromeos-app/switch-app.png').default} style={{ height: '350px' }} className="doc_img"/>
+<img loading="lazy" src={require('../assets/videos/real-time/chromeos-app/switch-app.png').default} style={{ height: '350px' }} alt="Switch option for changing devices in a ChromeOS app testing session" className="doc_img"/>
 
 ## End Session
 Terminates the current emulator instance, freeing up resources and allowing you to start a fresh session with a clean slate.
 
-<img loading="lazy" src={require('../assets/videos/real-time/chromeos-app/end-session-app.png').default} style={{ height: '350px' }} className="doc_img"/>
+<img loading="lazy" src={require('../assets/videos/real-time/chromeos-app/end-session-app.png').default} style={{ height: '350px' }} alt="End Session button in a ChromeOS app testing session" className="doc_img"/>
 
 ## Advance Tools
 
