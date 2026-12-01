@@ -12,30 +12,26 @@ export default function ScrollToQueryParam({ param, targetId }) {
     const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
     const scroll = () => target.scrollIntoView({ behavior, block: 'start' });
 
-    let frame;
-    let timer;
-    let observer;
-    const stop = () => {
-      cancelAnimationFrame(frame);
-      clearTimeout(timer);
-      observer?.disconnect();
-      window.removeEventListener('load', start);
-      USER_EVENTS.forEach((e) => window.removeEventListener(e, stop));
-    };
+    document.querySelectorAll('img[loading="lazy"]').forEach((img) => {
+      if (target.compareDocumentPosition(img) & Node.DOCUMENT_POSITION_PRECEDING) img.loading = 'eager';
+    });
 
-    function start() {
+    let observer;
+    const frame = requestAnimationFrame(() => {
       scroll();
       observer = new ResizeObserver(scroll);
       observer.observe(target.closest('article') ?? document.body);
-      timer = setTimeout(stop, SETTLE_MS);
+    });
+    const timer = setTimeout(stop, SETTLE_MS);
+
+    function stop() {
+      cancelAnimationFrame(frame);
+      clearTimeout(timer);
+      observer?.disconnect();
+      USER_EVENTS.forEach((e) => window.removeEventListener(e, stop));
     }
 
     USER_EVENTS.forEach((e) => window.addEventListener(e, stop, { passive: true }));
-    if (document.readyState === 'complete') {
-      frame = requestAnimationFrame(start);
-    } else {
-      window.addEventListener('load', start, { once: true });
-    }
     return stop;
   }, [param, targetId]);
 
