@@ -30,6 +30,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 import RealDeviceTag from '@site/src/component/realDevice';
 import VirtualDeviceTag from '@site/src/component/virtualDevice';
 import VerifiedTag from '@site/src/component/verifiedTag';
+import ScrollToQueryParam from '@site/src/component/ScrollToQueryParam';
 
 
 
@@ -371,6 +372,8 @@ Make sure to add the path of the **appFile** in the cURL request. Below is an ex
 ---
 
 Pick the Ruby framework you want to use. Each tab contains the complete flow: get the sample project, update the automation script, configure the capabilities, and execute your tests on <BrandName />.
+
+<ScrollToQueryParam param="framework" targetId="run-a-test-with-your-framework" />
 
 <Tabs queryString="framework">
 
