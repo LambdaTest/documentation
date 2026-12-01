@@ -101,7 +101,7 @@ Manual accessibility testing is crucial to ensure that your mobile apps and webs
 
 **Step 3:** Click on the **screen reader** option from toolbar and use toggle to enable and disable talkBack feature on your device.
 
-<img loading="lazy" src={require('../assets/images/real-device-app-testing/talkback.png').default} className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/real-device-app-testing/talkback.png').default} alt="Screen Reader panel in a real device session with the TalkBack toggle enabled on an Android device" className="doc_img"/>
 
 ## Supported Devices
 

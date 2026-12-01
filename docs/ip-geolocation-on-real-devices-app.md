@@ -100,7 +100,7 @@ Location-specific behavior is crucial to ensure your mobile apps and websites de
 
 **Step 3:** Once your live session begins, click the **IP Geolocation** option from the top toolbar.
 
-<img loading="lazy" src={require('../assets/images/real-device-app-testing/Real_Device_App_geolocation.jpg').default} className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/real-device-app-testing/Real_Device_App_geolocation.jpg').default} alt="IP Geolocation option in the real device app testing toolbar" className="doc_img"/>
 
 **Step 4:** Use the search bar to find the country or location you want to simulate. Select the desired location from the results.
 

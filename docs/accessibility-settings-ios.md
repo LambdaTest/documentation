@@ -94,7 +94,7 @@ Both Real Devices App and Browser testing now support these features to enable a
 
 **Step 3 :** On the testing toolbar, click on the **iOS Settings** > **Accessibility**. 
 
-<img loading="lazy" src={require('../assets/images/real-device-app-testing/accessibility-1.png').default} className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/real-device-app-testing/accessibility-1.png').default} alt="iOS Settings menu in the real device testing toolbar with the Accessibility option" className="doc_img"/>
 
 <Tabs className="docs__val">
 
@@ -125,7 +125,7 @@ Both Real Devices App and Browser testing now support these features to enable a
 
 </TabItem>
 </Tabs>
-<img loading="lazy" src={require('../assets/images/real-device-app-testing/accessibility-2.png').default} className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/real-device-app-testing/accessibility-2.png').default} alt="iOS Accessibility settings panel on a real device test session" className="doc_img"/>
 
 ## Conclusion
 These accessibility settings allow iOS users to customize their device’s interface to match individual needs, improving usability and comfort. Whether adjusting display, text size or reducing motion.

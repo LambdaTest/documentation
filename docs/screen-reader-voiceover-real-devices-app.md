@@ -103,11 +103,11 @@ VoiceOver-enabled devices are available in a separate device pool. To access the
 
 **Step 3:** Enable the **VoiceOver** toggle. This filters the device list to show only VoiceOver-enabled devices from the dedicated pool.
 
-<img loading="lazy" src={require('../assets/images/real-device-app-testing/voiceover.png').default} className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/real-device-app-testing/voiceover.png').default} alt="Advanced Settings Device Control section with the VoiceOver toggle enabled, filtering the iPhone device list" className="doc_img"/>
 
 **Step 4:** Select an iOS device from the filtered list and click **Start** to launch your session. Once the session starts, the VoiceOver feature will be active on the device.
 
-<img loading="lazy" src={require('../assets/images/real-device-app-testing/step_two_voiceover.png').default} className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/real-device-app-testing/step_two_voiceover.png').default} alt="Live iPhone session with the Screen Reader panel showing VoiceOver turned on" className="doc_img"/>
 
 > Make sure your system's audio is turned on to hear the spoken descriptions provided by VoiceOver.
 
