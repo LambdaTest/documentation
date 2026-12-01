@@ -84,7 +84,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 # Report Portal IO Integration for Cypress on TestMu AI
 ***
 
-This article guides you on how to integrate the **<BrandName />** platform with the **ReportPortal.io** platform for running your **Cypress** automation tests. Before you get started, make sure you have an account on [ReportPortal.io](http://reportportal.io/).
+This article guides you on how to integrate the **<BrandName />** platform with the **ReportPortal.io** platform for running your **Cypress** automation tests. Before you get started, make sure you have an account on [ReportPortal.io](https://reportportal.io/).
 
 :::note
 
@@ -95,7 +95,7 @@ By default, the **<BrandName />** Cypress-Multi-Reporter mechanism generates **m
 ## Steps To Integrate
 ***
 
-1. Navigate to [ReportPortal.io](http://reportportal.io/) and log in to your account. Then open your **Report Portal IO Profile**.
+1. Navigate to [ReportPortal.io](https://reportportal.io/) and log in to your account. Then open your **Report Portal IO Profile**.
 
 <img loading="lazy" src={require('../assets/images/report-portal-cypress/report1.webp').default} alt="ReportPortal.io profile page opened after logging in to your account" width="1353" height="622" className="doc_img"/>
 

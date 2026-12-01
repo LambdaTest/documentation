@@ -149,8 +149,8 @@ This feature allows you to simulate successful or failed biometric authenticatio
 After uploading your application, please wait atleast for 1-2 minutes for the application file patching process to complete.
 :::
 
-<img loading="lazy" src={require('../assets/images/real-device-app-testing/biometric-authentication/biometric-authentication.png').default} className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/real-device-app-testing/biometric-authentication/biometric-authentication.png').default} alt="App settings with the Biometric Authentication toggle and Save Changes button in Real Device App Testing" className="doc_img"/>
 
 **Step 4:** Once your session starts and biometric authentication is enabled for the app, use TestMu AI's **Biometric Authentication** pop-up shown below to interact with any instance where biometric authentication is invoked.
 
-<img loading="lazy" src={require('../assets/images/real-device-app-testing/biometric-authentication/biometric-ss.png').default} className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/real-device-app-testing/biometric-authentication/biometric-ss.png').default} alt="Biometric Authentication pop-up in a real device test session" className="doc_img"/>
