@@ -32,6 +32,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 import RealDeviceTag from '@site/src/component/realDevice';
 import VirtualDeviceTag from '@site/src/component/virtualDevice';
 import VerifiedTag from '@site/src/component/verifiedTag';
+import ScrollToQueryParam from '@site/src/component/ScrollToQueryParam';
 
 
 
@@ -391,6 +392,8 @@ The PyTest sample repository installs the latest Appium Python Client, and clien
 ---
 
 Pick your framework below. Each tab contains the complete flow for that framework: the sample repository, the automation script, the test capabilities, and the command to execute your tests. The credentials and app upload you set above are shared across all of them.
+
+<ScrollToQueryParam param="framework" targetId="run-a-test-with-your-framework" />
 
 <Tabs queryString="framework">
 
