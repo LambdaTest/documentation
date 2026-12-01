@@ -24,6 +24,7 @@ import TabItem from '@theme/TabItem';
 import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 import VerifiedTag from '@site/src/component/verifiedTag';
 import { CookieTrackingSignup } from '@site/src/component/CookieTracking';
+import ScrollToQueryParam from '@site/src/component/ScrollToQueryParam';
 
 
 
@@ -320,6 +321,8 @@ npm run test
 Prefer Jest or Cucumber.js as your test runner? Pick your framework below.
 
 <VerifiedTag value="Verified" />
+
+<ScrollToQueryParam param="framework" targetId="run-a-test-with-jest-or-cucumberjs" />
 
 <Tabs className="docs__val" groupId="js-framework" queryString="framework">
 
