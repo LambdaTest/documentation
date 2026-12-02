@@ -51,7 +51,7 @@ See [Install Rook](/support/docs/rook-installation/) for PATH, upgrade, and chec
 
 ### Use the Public Service {#sign-in-to-the-public-service}
 
-Public packages default to `ROOK_ENV=prod`, the service behind [Rook Projects](https://rook.lambdatest.com/projects). The launch commands in step 2 set it explicitly. Sign in inside the TUI with `/login`; there is no separate headless login step. This environment selects Rook's service, not your target agent's endpoint. Keep the target on a disposable or non-production environment while testing.
+Public packages default to `ROOK_ENV=prod`, the service behind [Rook Projects](https://rook.lambdatest.com/projects). The launch commands in step 2 set it explicitly. Sign in with `/login` inside the TUI or `rook login` in your shell (browser flow). In CI, export `LT_USERNAME` and `LT_ACCESS_KEY` instead; no login step is needed. The [login reference](/support/docs/agent-assurance-command-reference/#login) covers the `--username`, `--access-key`, and `--oauth` flags of `rook login`. This environment selects Rook's service, not your target agent's endpoint. Keep the target on a disposable or non-production environment while testing.
 
 **Existing credentials**
 If LT_USERNAME and LT_ACCESS_KEY are exported, they take precedence over stored browser login. Use credentials for the selected environment, or unset both in this terminal before using browser login. In PowerShell, use `Remove-Item Env:LT_USERNAME, Env:LT_ACCESS_KEY -ErrorAction SilentlyContinue` to remove them from this session only. Never paste credentials into documentation, prompts, or screenshots.
@@ -121,7 +121,7 @@ $env:ROOK_ENV = 'prod'
 rook.cmd
 ```
 
-The Rook banner, command prompt, and footer confirm that you are in interactive mode. If you are already signed in, Rook can open the project chooser automatically:
+The Rook banner, command prompt, and footer confirm that you are in interactive mode. If you are already signed in, the TUI can open the project chooser automatically. The capture below shows a fresh Rook CLI 0.1.11 session: the mascot banner, the Explore, Generate, Run, and Report journey, the Get Started commands, and the project chooser before discovery.
 
 If not signed in, enter `/login`, complete the browser flow, and return to this terminal. Use `/doctor` to check readiness and `/plan` to check credits. At a chooser, use arrow keys and Enter; Esc goes back. At the prompt, Tab completes commands. The remaining commands belong **inside this TUI**, not in your shell.
 
@@ -141,7 +141,7 @@ Run exploration only after the intended test project is selected:
 /explore .
 ```
 
-Rook reads the sample and shows discovery progress. When it proposes an agent, review the name, source path, and purpose before choosing **yes** to register it. This is an actual exploration of the public sample:
+Rook reads the sample and shows discovery progress. When it proposes an agent, review the name, source path, and purpose before choosing **yes** to register it. In this actual exploration of the public sample, the TUI found the support triage agent and asked whether to register it, with **yes** and **no** choices and a live progress footer.
 
 Wait for exploration to finish, then open the agent picker:
 
@@ -169,7 +169,7 @@ Use concurrency 1.
 
 Rook generates the hook and verifies it against the running sample. Approve only the intended local HTTP call and script work; do not approve server startup, dependency installation, or unrelated commands. Wait for the result before continuing.
 
-This checkpoint shows authoring in progress. Read the exact requested file or command, then approve once with **yes** if it matches the sample setup; the prompt is not evidence that verification has passed.
+At this checkpoint, authoring is still in progress: the conversation shows the triage HTTP request description and an approval prompt for the generated hook script. Read the exact requested file or command, then approve once with **yes** if it matches the sample setup; the prompt is not evidence that verification has passed.
 
 To use a saved description instead, put the same text in `triage-profile.txt` in the sample folder and use `/profile add local-triage --from triage-profile.txt`. These are alternatives—do not create the same profile twice.
 
@@ -183,7 +183,7 @@ Inspect and test the generated result inside the TUI:
 
 Review the generated profiles/local-triage.yaml and scripts/ files below the active agent directory. A successful probe should return the real answer and four tool calls. Stop here if the probe fails; generation and testing will not repair a broken connection automatically.
 
-This is the successful connection checkpoint: the hook answered, the generated profile was saved, and the footer now includes `local-triage`. Profile verification is not a scenario verdict.
+This is the successful connection checkpoint: the triage probe succeeded and the TUI reported four mapped tool calls, the generated profile was saved and selected as the active profile, and the footer now includes `local-triage`. Profile verification is not a scenario verdict.
 
 The sample needs only an execute hook. Use [additional lifecycle hooks](/support/docs/rook-profiles-and-hooks/#lifecycle) for login, session setup, teardown, or delayed trace collection.
 
@@ -193,7 +193,7 @@ The sample needs only an execute hook. Use [additional lifecycle hooks](/support
 /generate --total 2 --class functional --category happy_path -- Create two single-turn cases for existing tickets only: T-1043 must be S1/platform and T-1041 must be S2/billing. Check the answer and recorded calls. Do not require external verification or repeated samples.
 ```
 
-Before writing scenarios, Rook shows the plan and offers **proceed**, **discard**, or **change**. Check both the included cases and the features it intentionally leaves uncovered:
+Before writing scenarios, Rook shows the plan and offers **proceed**, **discard**, or **change**. Check both the included cases and the features it intentionally leaves uncovered. In the capture below, the plan for the two triage scenarios lists the included and excluded features, followed by the **proceed**, **discard**, and **change** choices.
 
 Choose **proceed** only if the scope matches the two requested tickets. Wait for writing to finish, then inspect the saved suite:
 
@@ -201,7 +201,7 @@ Choose **proceed** only if the scope matches the two requested tickets. Wait for
 /scenarios list
 ```
 
-The count is a generation target, not a guarantee. In this capture, two scenarios were written and both are runnable against `local-triage`; neither has passed yet. Review the resulting files before running them. Check that every criterion can be evaluated from the answer or the calls your hook actually returns. For example, a JSON-path check against $.steps cannot inspect that field if your hook returned only an answer string.
+The count is a generation target, not a guarantee. In this capture, two scenarios were written, each listed with its functional happy-path classification, feature, and criteria count, and both are runnable against `local-triage`; neither has passed yet. Review the resulting files before running them. Check that every criterion can be evaluated from the answer or the calls your hook actually returns. For example, a JSON-path check against $.steps cannot inspect that field if your hook returned only an answer string.
 
 Also read each scenario's `calls` list. A `called_with` check needs the arguments to match; with empty `arguments: {}` there is nothing to compare, and the run reports that call as **Unable to Verify** even when the agent made it. In this capture, both generated scenarios had such checks. Add the arguments you expect, or use `called` when only the call matters, then save the file:
 
@@ -228,17 +228,17 @@ Choose the scenario for **T-1043**. Do not assume it will always be SC-002.
 /sync
 ```
 
-Wait for the agent to be recorded upstream before starting the run:
+Wait for the agent to be recorded upstream before starting the run. In the capture below, the sync confirms one agent recorded upstream.
 
 ```text
 /run --only <your-T-1043-scenario-id> --profile local-triage --concurrency 1 --name first-triage-run
 ```
 
-Replace the placeholder with the generated scenario ID. Review the selected scenario and active profile before proceeding. This plan selects only `SC-001` and explicitly skips `SC-002`:
+Replace the placeholder with the generated scenario ID. Review the selected scenario and active profile before proceeding. In the capture below, the plan selects only `SC-001`, explicitly skips `SC-002`, and waits for **proceed**, **discard**, or **change**.
 
 Choose **proceed** to execute this reviewed scope, **discard** to run nothing, or **change** to revise it. Read any additional permission prompts before approving. The plan is not a fixed credit quote; check `/plan` before starting.
 
-While Rook runs, the scenario row shows its current phase. This capture is in **judging**, with `0/1` completed; it is not a final verdict:
+While Rook runs, the scenario row shows its current phase. This capture shows `SC-001` in the **judging** phase, with the judge's notes and `0/1` completed; it is not a final verdict.
 
 Wait for completion before opening the report. Press Esc only if you intend to interrupt; stopping Rook does not undo actions already performed by the target.
 
@@ -252,7 +252,7 @@ First read the report, then choose either UI:
 /report
 ```
 
-The report names the saved run and its evidence directory. Check the counts, not just the percentage: this run executed one scenario, and four of the five discovered features were not tested. Reading `/report` does not rerun the target; do not add `--rca` unless you intend to request additional paid analysis.
+In the capture, the completed report for `first-triage-run` shows one executed scenario, one pass, zero failures, and zero unable to verify, and names the run's evidence directory. Check the counts, not just the percentage: this run executed one scenario, and four of the five discovered features were not tested. Reading `/report` does not rerun the target; do not add `--rca` unless you intend to request additional paid analysis.
 
 | Review on this machine | Review with your team |
 |---|---|
@@ -271,7 +271,7 @@ The redesigned local result has **Acceptance criteria** filters and an **Evidenc
 
 #### Hosted Web UI: The Uploaded Result {#hosted-ui-example}
 
-The browser capture below shows the earlier September 11 triage smoke test, not the September 28 TUI run above. Open **Evidence → Verdict** to read a saved evaluation in the drawer, then close it to return to the criterion cards. Use **Expand all** to read passing criteria, which start collapsed. Opening either UI reviews existing evidence; it does not execute the agent again.
+The browser capture below shows the earlier September 11 triage smoke test, not the September 28 TUI run above, with `verdict.yaml` open in the evidence drawer. Open **Evidence → Verdict** to read a saved evaluation in the drawer, then close it to return to the criterion cards. Use **Expand all** to read passing criteria, which start collapsed. Opening either UI reviews existing evidence; it does not execute the agent again.
 
 ### 7. Stop the sample when finished
 
@@ -311,7 +311,7 @@ Exploration, generation, profile authoring, and curation write plain files under
 | Test intent changed without an implementation change | `generate` with an instruction, then curate |
 | Endpoint, authentication, or response shape changed | `profile test`, then `profile fix` if needed |
 | Only the deployed target changed | `run` against the intended profile |
-| Evidence arrives asynchronously | Continue the same run with `--run  --phases collect,judge` |
+| Evidence arrives asynchronously | Continue the same run with `rook run --run  --phases collect,judge` |
 | Local project metadata needs publishing | `sync` |
 
 ## Connect Your Own Agent Next
