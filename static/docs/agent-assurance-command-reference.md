@@ -1138,17 +1138,9 @@ Keep stdout and stderr separate when saving JSON: do not use 2>&amp;1 for a mach
 
 ## Exit Codes
 
-Process success and agent quality are separate. Since 0.1.26, rook run exits 2 when the run finished and at least one scenario failed; before 0.1.26, a finished run exited 0 whether its scenarios passed or failed.
+Process success and agent quality are separate. Since 0.1.26, rook run exits 2 when the run finished and at least one scenario failed, including an attack the agent was compromised by, and prints one line on stderr with the count and run ID. A run whose only problems are Unable to Verify results still exits 0, so a zero exit is not a release gate on its own.
 
-| Code | Meaning |
-|---|---|
-| `0` | The command did what it said. For `rook run`, the run finished and no scenario failed; Unable to Verify is not a failure. |
-| `1` | Anything else: refused, unreachable, bad flags, or a run that could not start. With `--json`, inspect `error` or `reason` when a document exists; a refused run may have `ok: true, discarded: "refused"`. Some errors only produce stderr. |
-| `2` | `rook run` finished and at least one scenario failed, including an attack the agent was compromised by (0.1.26 and later; older versions exit `0`). `rook` prints the count and the run ID on stderr. |
-| `3` | Sign-in needed: not signed in, or the session expired. `rook auth status` and `rook whoami` report this state and exit `1`. |
-| `4` | Out of Agent Assurance credits. |
-
-Exit 0 does not mean every criterion was verified, and a halted or partial run still needs its report read, so gate on the verdicts in rook report --json, not on the code alone. Treat 1, 3, and 4 as command failures. A step that stops on any non-zero exit now stops on a failing agent; to read the report first, accept 2 as the public skill's CI recipe does. After run --json exits 0 or 2, require ok: true, halted: false, a report, and the expected completed and passed counts. Reject missing, discarded, partial, or unverifiable results according to your release policy. A report --json success only confirms the stored report was read.
+Treat any other non-zero exit as command failure: 3 means sign-in is needed, 4 means the account is out of Agent Assurance credits, and 1 covers everything else. After run --json exits 0 or 2, require ok: true, halted: false, a report, and the expected completed and passed counts. Reject missing, discarded, partial, or unverifiable results according to your release policy. A report --json success only confirms the stored report was read.
 
 See the [tested CI gate](/support/docs/agent-assurance-ci-cd/#gate-on-completion-and-verdicts) for an example.
 

@@ -241,13 +241,11 @@ Avoid blanket <code>--yes</code> for a release gate. Grants add authority; they 
 
 Use an explicit shell error policy, such as <code>set -euo pipefail</code> in Bash. Do not use <code>2>&1</code> when redirecting JSON: progress and diagnostic output belongs on stderr.
 
-Since 0.1.26, <code>rook run</code> exits 2 when the run finished and a scenario failed, so with that policy the job stops at the run command and stays blocked; to read the report first, accept exit 2 as the public skill's CI recipe does, then apply the gate below.
-
 ## Gate on Completion and Verdicts
 
 <code>rook run --json</code> produces one JSON document on stdout, not NDJSON; see [structured output](/support/docs/agent-assurance-command-reference/#structured-output-and-progress) for the other commands that do. The document includes <code>ok</code>, <code>run_id</code>, <code>halted</code>, and, when available, <code>report.totals</code>.
 
-A process exit code of zero is **not** an agent-quality gate. Since 0.1.26, <code>rook run</code> exits 2 when the run finished and at least one scenario failed, including an attack the agent was compromised by, and exits 0 when no scenario failed; the pinned 0.1.24 exits 0 in both cases. Unable to Verify is not a failure, so exit 0 does not mean every criterion was verified. Exit 1 still means the command itself failed (refused, unreachable, bad flags, or a run that could not start), 3 means sign-in is needed, and 4 means the account is out of Agent Assurance credits; see [exit codes](/support/docs/agent-assurance-command-reference/#exit-codes). A halted run or a run with failed verdicts can still produce an outcome document. Inspect its contents.
+A process exit code of zero is **not** an agent-quality gate: a halted run, or one whose only problems are Unable to Verify results, can still exit 0. Since 0.1.26, a run that finished with a failed scenario exits 2 and still writes its outcome document. Inspect its contents.
 
 Save this as <code>check-rook-result.cjs</code> and run it after the command above:
 

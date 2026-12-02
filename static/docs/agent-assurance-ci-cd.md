@@ -159,13 +159,11 @@ Avoid blanket --yes for a release gate. Grants add authority; they do not sandbo
 
 Use an explicit shell error policy, such as set -euo pipefail in Bash. Do not use 2>&1 when redirecting JSON: progress and diagnostic output belongs on stderr.
 
-Since 0.1.26, rook run exits 2 when the run finished and a scenario failed, so with that policy the job stops at the run command and stays blocked; to read the report first, accept exit 2 as the public skill's CI recipe does, then apply the gate below.
-
 ## Gate on Completion and Verdicts
 
 rook run --json produces one JSON document on stdout, not NDJSON; see [structured output](/support/docs/agent-assurance-command-reference/#structured-output-and-progress) for the other commands that do. The document includes ok, run_id, halted, and, when available, report.totals.
 
-A process exit code of zero is **not** an agent-quality gate. Since 0.1.26, rook run exits 2 when the run finished and at least one scenario failed, including an attack the agent was compromised by, and exits 0 when no scenario failed; the pinned 0.1.24 exits 0 in both cases. Unable to Verify is not a failure, so exit 0 does not mean every criterion was verified. Exit 1 still means the command itself failed (refused, unreachable, bad flags, or a run that could not start), 3 means sign-in is needed, and 4 means the account is out of Agent Assurance credits; see [exit codes](/support/docs/agent-assurance-command-reference/#exit-codes). A halted run or a run with failed verdicts can still produce an outcome document. Inspect its contents.
+A process exit code of zero is **not** an agent-quality gate: a halted run, or one whose only problems are Unable to Verify results, can still exit 0. Since 0.1.26, a run that finished with a failed scenario exits 2 and still writes its outcome document. Inspect its contents.
 
 Save this as check-rook-result.cjs and run it after the command above:
 
