@@ -8,11 +8,15 @@ hide_title: false
 slug: rook-antigravity-cli/
 ---
 
+import GithubSamplesCard from '@site/src/component/GithubSamplesCard';
+
 # Use Rook with Antigravity CLI
 
 Use Antigravity CLI (`agy`) to operate Rook from your agent repository: inspect the implementation, prepare a profile, propose scenarios, and explain recorded results. Antigravity is the coding assistant; Rook CLI performs the agent testing. Installing this skill does not configure Antigravity itself as the agent under test or create a Rook MCP server.
 
 Prefer an editor? Use the [Antigravity IDE guide](/support/docs/rook-antigravity-ide/). Both guides use the same project skill folder, so you only need to copy the bundle once per repository.
+
+<GithubSamplesCard />
 
 ## Before You Start
 

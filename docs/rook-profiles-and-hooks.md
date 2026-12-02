@@ -15,6 +15,8 @@ site_name: TestMu AI
 slug: rook-profiles-and-hooks/
 canonical: https://www.testmuai.com/support/docs/rook-profiles-and-hooks/
 ---
+
+import GithubSamplesCard from '@site/src/component/GithubSamplesCard';
 import VerifiedTag from '@site/src/component/verifiedTag';
 import { BRAND_URL } from '@site/src/component/BrandName';
 
@@ -82,6 +84,8 @@ import { BRAND_URL } from '@site/src/component/BrandName';
 A profile tells Rook **how to reach your live agent and capture its evidence**. This guide takes you from a working request, through prompt-based profile generation and verification, to hook contracts, lifecycle phases, delayed evidence, and repair—all on one page.
 
 Rook uses reviewable Node.js hook scripts, not a fixed HTTP or command YAML recipe. Discovery describes what the agent should do; the profile selects the endpoint, command, environment, and session behavior you actually test.
+
+<GithubSamplesCard />
 
 ## Before You Start
 

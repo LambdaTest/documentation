@@ -16,6 +16,8 @@ slug: agent-assurance-results-and-evidence/
 canonical: https://www.testmuai.com/support/docs/agent-assurance-results-and-evidence/
 ---
 
+import GithubSamplesCard from '@site/src/component/GithubSamplesCard';
+
 import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 import VerifiedTag from '@site/src/component/verifiedTag';
 
@@ -81,6 +83,8 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 # Understand Agent Assurance Results and Evidence
 
 A result answers two different questions: **what did the agent do, and how much could Rook verify?** Read the scenario verdict alongside its criteria and evidence. A good-looking percentage alone is not a release decision.
+
+<GithubSamplesCard />
 
 ## Open Hosted or Local Results
 

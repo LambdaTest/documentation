@@ -17,6 +17,8 @@ site_name: TestMu AI
 slug: agent-assurance-technical-security/
 canonical: https://www.testmuai.com/support/docs/agent-assurance-technical-security/
 ---
+
+import GithubSamplesCard from '@site/src/component/GithubSamplesCard';
 import { BRAND_URL } from '@site/src/component/BrandName';
 
 
@@ -27,6 +29,8 @@ How rook runs, the components and network it talks to, and how it handles your c
 **Product** Agent Assurance (rook CLI) **Vendor** TestMu AI
 
 ---
+
+<GithubSamplesCard />
 
 ## 01 At a glance
 

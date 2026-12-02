@@ -15,6 +15,8 @@ site_name: TestMu AI
 slug: rook-architecture/
 canonical: https://www.testmuai.com/support/docs/rook-architecture/
 ---
+
+import GithubSamplesCard from '@site/src/component/GithubSamplesCard';
 import VerifiedTag from '@site/src/component/verifiedTag';
 import { BRAND_URL } from '@site/src/component/BrandName';
 
@@ -186,6 +188,8 @@ Rook has four application components: the CLI (including its local UI), controll
     </div>
   </section>
 </figure>
+
+<GithubSamplesCard />
 
 ## Components
 

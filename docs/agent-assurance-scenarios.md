@@ -16,6 +16,8 @@ slug: agent-assurance-scenarios/
 canonical: https://www.testmuai.com/support/docs/agent-assurance-scenarios/
 ---
 
+import GithubSamplesCard from '@site/src/component/GithubSamplesCard';
+
 import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 import VerifiedTag from '@site/src/component/verifiedTag';
 
@@ -81,6 +83,8 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 # Generate and Manage Agent Assurance Test Scenarios
 
 Rook generates scenarios from the active agent's discovered features, tools, policies, examples, and known data. A scenario is a plain YAML file containing the exact goal sent to the agent, acceptance criteria, forbidden behavior, observation requirements, timeout, and tags.
+
+<GithubSamplesCard />
 
 ## Generate the Default Suite
 
