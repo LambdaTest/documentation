@@ -131,7 +131,7 @@ Android and iOS use the same `lambda_executor` command, so one test script can s
 
 By the end of this document, you will be able to:
 - Trigger a shake in Appium app automation and web automation on Android and iOS
-- Enable shake for your uploaded Android app with the `enableShake` capability
+- Enable shake on Android real devices with the `enableShake` capability
 - Trigger a shake manually in App Live and Browser Live
 - Read the shake response and fix common failures
 
@@ -152,11 +152,24 @@ Appium tests running on HyperExecute work the same way. No YAML change is needed
 
 ---
 
+## Plan Requirements for Android
+
+:::note Plus Plan Feature
+Shake on Android real devices is available with **Real Device Plus** plans:
+
+- **Real Device Plus Automation Cloud** covers shake in Appium app automation and web automation.
+- **Real Device Plus Live** (or **TestMu One**) is required for the **Shake Device** button in App Live and Browser Live.
+
+If your organization isn't on a Real Device Plus plan, contact [<BrandName /> support](mailto:support@testmuai.com) to request access.
+:::
+
+---
+
 ## Shake the Device in Appium Automation
 
-### Step 1: Enable shake for your app (Android real devices only)
+### Step 1: Enable shake (Android real devices only)
 
-For app automation on Android real devices, add `enableShake: true` to `lt:options`:
+On Android real devices, add `enableShake: true` to `lt:options` for both app sessions and Chrome sessions:
 
 ```json
 "lt:options": {
@@ -169,10 +182,10 @@ For app automation on Android real devices, add `enableShake: true` to `lt:optio
 }
 ```
 
-Skip this step for iOS, for Android emulators, and for web automation in Chrome. No capability is needed there.
+For a Chrome session, replace `app` with `"browserName": "Chrome"` and keep `enableShake: true`. Skip this step for iOS and for Android emulators. No capability is needed there.
 
 :::info
-On Android, shake is delivered through <BrandName />'s app instrumentation, so it requires app re-signing. A session that sets both `enableShake: true` and `resignApp: false` fails to start.
+In Android app sessions, shake is delivered through <BrandName />'s app instrumentation, so it requires app re-signing. An app session that sets both `enableShake: true` and `resignApp: false` fails to start. Chrome sessions aren't affected and start normally with `resignApp: false`.
 :::
 
 ### Step 2: Trigger the shake
@@ -236,7 +249,7 @@ You can call the hook as many times as you need in a session. On Android, each c
 3. Start the session on an Android real device.
 4. In the session toolbar, open **Device Controls** and click **Shake Device**.
 
-When the shake reaches your app, you see **Shake gesture triggered successfully**.
+When the shake reaches your app, you see **Shake gesture triggered successfully**. The **Shake Device** button is disabled while a shake is running, so extra clicks are ignored rather than queued.
 
 :::note
 **Shake Device Gesture** must be on when the app is installed in the session. If the app is already open, turn the setting on and reinstall the app.
@@ -272,6 +285,7 @@ On iOS real devices, trigger a shake from the **Shake Gesture** option in Assist
 | Message | What it means | What to do |
 |---|---|---|
 | `shake gesture triggered successfully (no listener received it)` (automation), or **Shake sent, but the app/page isn't listening for shakes** (manual) | The shake was delivered, but nothing on the screen was listening for it. | Check that the screen that handles shakes is open. |
+| `shake gesture failed: page changed during the shake` | The page reloaded or navigated to another URL while the shake was running. | Wait for the page to finish loading, then shake again. |
 | `shake gesture triggered successfully (page not served over https)` | Chrome on a real device doesn't send motion events to `http://` pages. | Serve the page over `https://`. |
 | `shake gesture failed: app not prepared for shake, enable shake and reinstall the app` | The app on screen was installed without shake enabled. | Set `enableShake: true` (automation) or turn on **Shake Device Gesture** (App Live), then reinstall the app. |
 | `shake gesture failed: app not installed by LambdaTest` | A pre-installed or Play Store app is on screen. | Shake works only for apps you uploaded to <BrandName />. |
@@ -279,9 +293,12 @@ On iOS real devices, trigger a shake from the **Shake Gesture** option in Assist
 | `shake gesture failed: no app in the foreground` | The home screen is showing, or the screen is off or locked. | Bring your app or Chrome to the foreground. |
 | `shake gesture failed: no web page on screen` | Chrome is open, but no tab is visible. | Open a tab with your page. |
 | `shake gesture requires Android 9 or higher` | The real device runs Android 8 or lower (app automation). | Use a device running Android 9 or higher. |
-| Session fails to start and lists `enableShake` | `enableShake` was combined with `resignApp: false`. | Remove `resignApp: false`. Shake requires app re-signing. |
-| **Re-upload this app to enable Shake** (App Settings) | The app was uploaded before Android shake was enabled for your organization. | Upload the app again. |
-| **Shake is not enabled for your organization** | Android shake isn't enabled for your organization. | Contact [<BrandName /> support](mailto:support@testmuai.com). |
+| `use enableShake: true, to shake on a real device` (HTTP 400) | The hook was called on an Android real device in a session started without `enableShake`. | Add `enableShake: true` to `lt:options` and start a new session. |
+| `LT_FEATURE_NOT_AVAILABLE_IN_CURRENT_PLAN` (HTTP 403, session fails to start) | `enableShake: true` was set, but your organization doesn't have access to Android shake. | Upgrade to a Real Device Plus plan or contact [<BrandName /> support](mailto:support@testmuai.com). See [Plan Requirements for Android](#plan-requirements-for-android). |
+| App session fails to start and lists `enableShake` | `enableShake` was combined with `resignApp: false` in an app session. | Remove `resignApp: false`. Shake in apps requires app re-signing. |
+| **Re-upload this app to enable Shake** (App Settings) | The app was uploaded before your organization got access to Android shake. | Upload the app again. |
+| **Shake is available only during a running session** (manual) | **Shake Device** was clicked after the session ended. | Start a new session and shake again. |
+| **Shake is not enabled for your organization** | Your organization isn't on a Real Device Plus plan and doesn't have Android shake enabled. | Upgrade to a Real Device Plus plan or contact [<BrandName /> support](mailto:support@testmuai.com). |
 
 ---
 
@@ -308,8 +325,9 @@ A single shake can trigger a shake handler more than once, the same as shaking a
 ### Android
 
 - **Uploaded apps and Chrome only.** On real devices, shake works in Chrome and in apps you uploaded to <BrandName /> with shake enabled. Pre-installed apps and apps installed from the Play Store can't be shaken.
-- **App re-signing is required.** Apps that refuse to run after re-signing can't use shake.
-- **Upload after enablement.** Apps uploaded before Android shake was enabled for your organization must be uploaded again.
+- **Real Device Plus plan required.** See [Plan Requirements for Android](#plan-requirements-for-android).
+- **App re-signing is required for apps.** Apps that refuse to run after re-signing can't use shake. Chrome sessions don't need re-signing.
+- **Upload after enablement.** Apps uploaded before your organization got access to Android shake must be uploaded again.
 - **Native sensor code isn't supported.** Apps that read the accelerometer from native (C/C++) code, such as some game engines, won't detect the shake.
 - **Web pages:** Chrome only. On real devices, the page must be served over HTTPS. Listen for `devicemotion` in the top-level page. Cross-origin iframes and the Generic Sensor API aren't supported.
 - **Android 9 or higher** is required on real devices for app automation.
