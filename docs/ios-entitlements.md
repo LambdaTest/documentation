@@ -1,9 +1,9 @@
 ---
-id: entitlements
+id: ios-entitlements
 title: iOS Entitlements
 hide_title: true
 sidebar_label: iOS Entitlements
-description: Quick guide on entitlements for iOS applications.
+description: Learn how app re-signing affects iOS entitlements on TestMu AI Real Devices, which entitlements are supported, and how to test with your original signature.
 keywords:
 - iOS entitlements
 - entitlements for ios apps
@@ -30,7 +30,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/ios-entitlements/"
     },
     "headline": "iOS Entitlements",
-    "description": "Quick guide on entitlements for iOS applications.",
+    "description": "Learn how app re-signing affects iOS entitlements on TestMu AI Real Devices, which entitlements are supported, and how to test with your original signature.",
     "url": "https://www.testmuai.com/support/docs/ios-entitlements/",
     "image": {
       "@type": "ImageObject",
@@ -39,7 +39,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "height": 630
     },
     "inLanguage": "en",
-    "articleSection": "Real Time",
+    "articleSection": "Real Device",
     "keywords": [
       "iOS entitlements",
       "entitlements for ios apps",
@@ -82,105 +82,118 @@ Entitlements are permissions included in an iOS app's signature that give the ap
 We support all `.ipa` files, irrespective of the certificate and provisioning profile used to build them. To install these apps on our devices, we re-sign them with our wildcard provisioning profile.
 
 
-## Re-signing iOS Apps
+## Why we re-sign your app
 
-Apple allows an app to be installed on a physical iPhone or iPad only if the app's provisioning profile includes that device's UDID. The UDIDs of LambdaTest cloud devices aren't part of your provisioning profile, so the app can't be installed unless we re-sign it with our wildcard provisioning profile.
+Apple allows an app to be installed on a physical iPhone or iPad only if the app's provisioning profile includes that device's UDID. The UDIDs of our cloud devices aren't part of your provisioning profile, so the app can't be installed unless we re-sign it with our wildcard provisioning profile.
 
-Re-signing is enabled by default. Apps signed with an Enterprise certificate can be installed without re-signing.
+Re-signing is turned on by default for every iOS app you upload. This lets your app install on our real devices.
+
+Apps signed with an Apple Enterprise (In-House) certificate are the exception. An Enterprise provisioning profile isn't tied to a list of device UDIDs, so iOS trusts the app on any device, public or private. You can turn off re-signing for these apps to keep your original signature and all of its entitlements. To learn how, refer to [Turning off re-signing in manual app testing](#in-manual-app-testing) and [Turning off re-signing in app automation](#in-app-automation).
 
 
-## Entitlements after re-signing
+## How re-signing affects your app's entitlements
 
-A re-signed app can use only the entitlements that the signing provisioning profile supports. The entitlements listed under [Supported entitlements](#supported-entitlements) are retained. Others, such as Push Notifications or Associated Domains, may not be available during your test.
+Re-signing keeps only a limited set of entitlements and removes the rest. See [Common entitlements kept after re-signing](#common-entitlements-kept-after-re-signing) for details.
 
 This matters if your test covers features that depend on these entitlements, such as receiving push notifications or opening universal links. To test them, run your app with its original signature, as described in [Testing with your original signature](#testing-with-your-original-signature).
 
 
-## Build types and re-signing
+## Does your build need re-signing?
 
-How your app was signed decides whether it needs to be re-signed to install on a LambdaTest device:
+Whether your app needs to be re-signed depends on the provisioning profile it was built with and the type of device you test on.
 
-| Build type | How Apple limits installation | Can it run without re-signing? |
+| Build type | Where Apple allows it to install | Public devices | Private devices |
+|--|--|--|--|
+| **Development** | Only on devices whose UDIDs are in the provisioning profile | Required | Not required if the device UDIDs are in your profile |
+| **Ad Hoc** | Only on devices whose UDIDs are in the provisioning profile | Required | Not required if the device UDIDs are in your profile |
+| **App Store distribution**<br/>(`.ipa` exported for App Store Connect upload) | This build is meant only for submission to App Store Connect | Required | Required |
+| **Enterprise**<br/>(In-House) | On any device, with no UDID list | Not required | Not required |
+
+:::note
+This table applies only to `.ipa` files you upload to us. Apps you install during a session from the App Store or TestFlight are signed by Apple, so they're never re-signed and these settings don't apply to them.
+:::
+
+
+## Common entitlements kept after re-signing
+
+Re-signing keeps a limited set of entitlements. The table below shows some common ones for reference. Other entitlements, such as Push Notifications, Associated Domains and App Groups, aren't supported.
+
+| Entitlement | What it does | How to enable it |
 |--|--|--|
-| **Development** | Only on devices whose UDIDs are added to the provisioning profile | Yes, on private devices whose UDIDs are added to the provisioning profile |
-| **Ad Hoc** | Only on devices whose UDIDs are added to the provisioning profile | Yes, on private devices whose UDIDs are added to the provisioning profile |
-| **App Store** | Delivered only through the App Store or TestFlight | No, it must be re-signed |
-| **Enterprise** (In-House) | It can be installed on any device | Yes, on any public or private device |
+| `application-identifier` | Identifies your app on the device | Kept automatically |
+| `com.apple.developer.team-identifier` | Identifies the team that signed the app | Kept automatically |
+| `keychain-access-groups` | Lets your app and its extensions share keychain items | Turn on **Keychain Access Groups support** at upload ([setup](/support/docs/ios-keychain-cleanup/)) |
 
+### Features that don't work after re-signing
 
-## Supported entitlements
-
-Apple retains a defined set of entitlements when your app is re-signed. Some entitlements can be enabled by turning on the matching option when you upload your app.
-
-| Entitlement | Purpose | How to enable |
-|--|--|--|
-| `application-identifier` | Identifies your app on the device | Included automatically |
-| `com.apple.developer.team-identifier` | Identifies the signing team | Included automatically |
-| `keychain-access-groups` | Lets your app and its extensions share keychain items | Enable **Keychain Access Groups support** at upload |
-
-For setup steps and requirements, refer to [Keychain Access Groups support](/support/docs/ios-keychain-cleanup/).
-
-### Features that may be affected
-
-| Feature | What you may notice |
-|---|---|
-| Push notifications | Notifications are not delivered, or the app is unable to register for notifications |
-| Universal links (`https://` deep links) | The link opens in Safari rather than in your app |
+| Feature | What you'll notice | What to do |
+|---|---|---|
+| Push notifications | Notifications aren't delivered, or the app can't register for them | Test with your [original signature](#testing-with-your-original-signature) |
+| Universal links | `https://` links open in Safari instead of your app | Test with your [original signature](#testing-with-your-original-signature) |
+| App Groups | The shared App Group container can't be read or written, so screens that rely on it may be blank or unresponsive | Turn on **Group Folder Redirect** ([App Live](/support/docs/group-folder-redirect-on-real-device/), [Appium](/support/docs/group-folder-redirects/)) |
 
 
 ## Testing with your original signature
 
-You can skip re-signing when iOS is already able to trust your app on the device. There are two ways to set this up.
+Re-signing removes the entitlements that features such as push notifications and universal links need. To test these features, install your app with its original signature. This works only when iOS already trusts your build on the test device:
+
+| Option | Works on | Build you need |
+|--|--|--|
+| [Add device UDIDs to your provisioning profile](#private-devices-add-their-udids-to-your-provisioning-profile) | Your private devices only | Development or Ad Hoc |
+| [Use an Enterprise-signed build](#any-public-device-use-an-enterprise-signed-build) | Any public or private device | Enterprise (In-House) |
+
+:::tip Which setup should you use?
+- **For general functional and UI testing:** Keep re-signing on and upload any build.
+- **For push notifications or universal links:** Use your original signature, either with UDIDs on private devices or with an Enterprise build on any device.
+:::
 
 ### Private devices: add their UDIDs to your provisioning profile
 
 If you use private devices (available under a separate paid plan), their UDIDs belong to your organization. Add them to your app's provisioning profile, and your build can install with your own signature:
 
-1. You can find the UDIDs of your private devices in the App Live dashboard. For more details, refer to this(/support/docs/public-cloud-vs-private-cloud/).
+1. You can find the UDIDs of your private devices in the App Live dashboard.
 2. Add these UDIDs to your Development or Ad Hoc provisioning profile in your Apple Developer account. See Apple's guide to [registering devices](https://developer.apple.com/help/account/devices/devices-overview/).
 3. Export a new `.ipa` with the updated provisioning profile and upload it.
-4. Turn off re-signing for your test.
+4. Turn off re-signing for your test. To learn how, refer to [Turning off re-signing in manual app testing](#in-manual-app-testing) and [Turning off re-signing in app automation](#in-app-automation).
 
 
 ### Any public device: use an Enterprise-signed build
 
-Apps signed through the [Apple Developer Enterprise Program](https://developer.apple.com/programs/enterprise/) (In-House distribution) aren't limited to a device list. iOS accepts them on any device, public or private, so no re-signing is required and every entitlement stays intact. Upload your Enterprise build and turn off re-signing for your test.
+Apps signed through the [Apple Developer Enterprise Program](https://developer.apple.com/programs/enterprise/) (In-House distribution) aren't limited to a device list. iOS accepts them on any device, public or private, so no re-signing is required and every entitlement stays intact. Upload your Enterprise build and turn off re-signing for your test. To learn how, refer to [Turning off re-signing in manual app testing](#in-manual-app-testing) and [Turning off re-signing in app automation](#in-app-automation).
 
-:::tip
-Choosing the right setup
-- **For general functional and UI testing:** Keep re-signing on and upload any build.
-- **For push notifications, universal links or in-app purchases:** Use your original signature, either with UDIDs on private devices or with an Enterprise build on any device.
+
+
+## Turning off re-signing
+
+:::info Requirements
+- Your app must be an Enterprise (In-House) build, or a Development or Ad Hoc build whose provisioning profile includes the UDID of the private device you test on.
+- Turning off re-signing isn't supported on Virtual Devices.
+- These features need re-signing and don't work while it's off: [App Profiling](/support/docs/insights-app-profiling/) and [App Performance Analytics](/support/docs/appium-app-performance-analytics/).
 :::
 
+### In manual app testing
 
-## Disabling Re-Signing In Manual App Testing
-***
+When you upload your app, turn on **Disable App Resigning** before you start your test. Your app installs with its original signature, and all of its entitlements are kept.
 
-:::info
+<img loading="lazy" src={require('../assets/images/entitlements/disableappresign.png').default} alt="Disable App Resigning toggle" width="626" height="439" className="doc_img"/>
 
-Your application must be an Enterprise Application.
+### In app automation
 
-:::
+Set the `resignApp` capability to `false`.
 
-When you upload an application that is generated through an Enterprise Account, you have the option at the beginning of your test to disable re-signing by toggling **Disable App Resigning**.
+| Capability | Type | Default | Description |
+|--|--|--|--|
+| `resignApp` | Boolean | `true` | Set to `false` to install your app with its original signature. If you don't pass it, your app is re-signed. |
 
-Once you toggle the **Disable App Resigning** option, your application's certificates will be preserved.
+For Appium tests, add it to `lt:options`:
 
-<img loading="lazy" src={require('../assets/images/entitlements/disableappresign.png').default} alt="monday integration" width="626" height="439" className="doc_img"/>
+```json
+"lt:options": {
+  "resignApp": false
+}
+```
 
-
-
-## Disabling Re-Signing In App Automation
-***
-
-
-You can prevent re-signing your application with the `resignApp` capability. Upload your enterprise application & specify the capability as "false" to prevent it from being re-signed.
-
-KEY|VALUE|DESCRIPTION
---|--|--
-| resignApp            | TYPE: BOOLEAN <br/> DEFAULT: True <br/> `resignApp = true` | 1. By default, if this capability is not passed, your app will be re-signed.<br/> 2. You can pass "false" as a value to prevent your apps from being re-signed. |
-
->If you still have any questions for us, please feel free to let us know via our <span className="doc__lt" onClick={() => window.openLTChatWidget()}>**24X7 Chat Portal**</span> or mail us to support@testmuai.com
+>If you still have any questions for us, please feel free to let us know via our <span className="doc__lt" onClick={() => window.openLTChatWidget()}>**24X7 Chat Portal**</span> or mail us at [support@testmuai.com](mailto:support@testmuai.com).
 
 
 
