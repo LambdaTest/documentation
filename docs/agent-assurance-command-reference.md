@@ -1222,7 +1222,7 @@ In the TUI, choosing **update now** at the startup notice or typing <code>/updat
 
 If you previously chose “never ask again” in the TUI update notice, run <code>/update auto</code> to re-enable automatic notices.
 
-The latest public release checked on November 30, 2026 is [0.1.24](https://github.com/LambdaTest/rook/releases/tag/v0.1.24). Use the installed command's help for version-specific options. If an npm 0.1.1 or 0.1.2 install cannot update, follow the [public-registry repair command](/support/docs/rook-installation/#repair-an-npm-011-or-012-installation). Windows users can follow [PowerShell setup and upgrades](/support/docs/rook-installation/#windows).
+The latest public release checked on December 2, 2026 is [0.1.26](https://github.com/LambdaTest/rook/releases/tag/v0.1.26). Use the installed command's help for version-specific options. If an npm 0.1.1 or 0.1.2 install cannot update, follow the [public-registry repair command](/support/docs/rook-installation/#repair-an-npm-011-or-012-installation). Windows users can follow [PowerShell setup and upgrades](/support/docs/rook-installation/#windows).
 
 ## Export Diagnostic Logs {#export}
 
@@ -1286,9 +1286,9 @@ Keep stdout and stderr separate when saving JSON: do not use <code>2>&amp;1</cod
 
 ## Exit Codes
 
-Process success and agent quality are separate. Do not use the older 0/1/2/3/4 mapping as a release gate: the current run/report paths can return success when an outcome or report was produced, even if its verdicts require attention.
+Process success and agent quality are separate. Since 0.1.26, <code>rook run</code> exits <code>2</code> when the run finished and at least one scenario failed, including an attack the agent was compromised by, and prints one line on stderr with the count and run ID. A run whose only problems are Unable to Verify results still exits <code>0</code>, so a zero exit is not a release gate on its own.
 
-Treat a non-zero exit as command failure. After a successful <code>run --json</code>, require <code>ok: true</code>, <code>halted: false</code>, a report, and the expected completed and passed counts. Reject missing, discarded, partial, or unverifiable results according to your release policy. A <code>report --json</code> success only confirms the stored report was read.
+Treat any other non-zero exit as command failure: <code>3</code> means sign-in is needed, <code>4</code> means the account is out of Agent Assurance credits, and <code>1</code> covers everything else. After <code>run --json</code> exits <code>0</code> or <code>2</code>, require <code>ok: true</code>, <code>halted: false</code>, a report, and the expected completed and passed counts. Reject missing, discarded, partial, or unverifiable results according to your release policy. A <code>report --json</code> success only confirms the stored report was read.
 
 See the [tested CI gate](/support/docs/agent-assurance-ci-cd/#gate-on-completion-and-verdicts) for an example.
 
