@@ -89,7 +89,7 @@ The whole flow takes a few minutes. This walkthrough uses a chat agent.
 
 Before you start, make sure you have the following in place.
 
-- A TestMu AI account with access to the Agent Testing platform.
+- A TestMu AI account with access to the Agent Testing platform. If your organization has no Agent Testing plan, the Agent Testing page offers a 7-day free trial with 10,000 credits, or a demo booking.
 - Your agent's API request details: the endpoint URL, method, and headers, ready to enter as a cURL command. For a chat agent, the URL is the one that receives messages.
 - Sources that describe your agent's requirements, such as a PDF, DOCX, or MD file, or pages from Confluence or Jira. The platform uses them to generate relevant scenarios.
 
@@ -99,16 +99,16 @@ Before you start, make sure you have the following in place.
 
 Follow these seven steps in the dashboard. Each step builds on the previous one.
 
-**Step 1: Create the agent.** In the Agent Testing page, click **Create New Agent**, then fill in the form:
+**Step 1: Create the agent.** In the Agent Testing page, click **Create New Agent**. A full page opens. Fill it in:
 
 - **Agent Name** (required).
 - **Description** (optional).
-- **Agent Type** (required): Chat Agent, Voice Agent, Video Agent, Phone Caller Agent (inbound or outbound), IVR Agent, WhatsApp Agent, or Image Analyzer. This walkthrough uses **Chat Agent**.
-- **Evaluation Mode** (required for Chat Agent): select **Pre-production testing**, which uploads requirements, generates test scenarios, and simulates conversations against your agent. To grade real production transcripts instead, see [Grade Production Chat Transcripts](/support/docs/chat-agent/#grade-production-chat-transcripts).
+- **Agent Type** (required): pick its card. The types are Chat Agent, Voice Agent, Video Agent, Phone Caller Agent (inbound or outbound), IVR Agent, WhatsApp Agent, and Image Analyzer. This walkthrough uses **Chat Agent**.
+- **Evaluation Mode** (required for Chat Agent), set next to the chosen card: select **Pre-production testing**, which uploads requirements, generates test scenarios, and simulates conversations against your agent. To grade real production transcripts instead, see [Grade Production Chat Transcripts](/support/docs/chat-agent/#grade-production-chat-transcripts).
 
-Click **Create New Agent** to confirm.
+Click **Create New Agent** to confirm. The page also has a **Quick links** card that links to the [getting-started guide](/support/docs/getting-started-with-agent-testing-platform/), this guide, and the [Agent Testing CLI docs](/support/docs/agent-testing-cli/).
 
-Chat, voice, video, and image analyzer agents are available to every organization. IVR, phone caller, and WhatsApp agents stay grayed out on **Create New Agent**, with the reason shown, until they are enabled for your organization. To keep an agent at the top of the agents list for everyone in your organization, pin it from its card menu with **Pin Agent**. **Unpin Agent** removes the pin.
+Chat, voice, video, and image analyzer agents are available to every organization. IVR, phone caller, and WhatsApp agents show as locked cards with a **Request access** button until they are enabled for your organization. To keep an agent at the top of the agents list for everyone in your organization, pin it from its card menu with **Pin Agent**. **Unpin Agent** removes the pin.
 
 <img loading="lazy" src={require('../assets/images/agent-to-agent/create-chat-agent-evaluation-mode.webp').default} alt="Create New Agent panel with Chat Agent selected and the Pre-production testing and Post-production analysis evaluation modes" width="1899" height="942"  className="doc_img"/>
 

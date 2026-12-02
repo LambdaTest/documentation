@@ -192,7 +192,7 @@ Run these from the intended workspace. If no project exists yet, follow the [qui
 
 #### First-Use and Empty States {#projects-first-use-and-empty-states}
 
-When no projects are returned, Rook shows the **Agent Assurance Rook** Get started view: a short description of Rook, the installation command, a documentation link, **Schedule Demo**, **Upgrade Now** (opens the billing page, when billing is available), and a GitHub link. This is an onboarding state of Projects, not a separate dashboard or a browser-based test generator. Follow [Install Rook](/support/docs/rook-installation/), then the quickstart to publish your first definition.
+When no projects are returned, Rook shows the **Agent Assurance Rook** Get started view. Since 0.1.26, it walks through installing rook, signing in and a first run, and links to the docs and the samples. Before 0.1.26, it showed a short description of Rook, the installation command, a documentation link, **Schedule Demo**, **Upgrade Now** (opens the billing page, when billing is available), and a GitHub link. This is an onboarding state of Projects, not a separate dashboard or a browser-based test generator. Follow [Install Rook](/support/docs/rook-installation/), then the quickstart to publish your first definition.
 
 If you expected an existing project, first check the account, organization, and CLI environment. Separate deployments do not share a project list. Also return to the first page if you followed an old paginated URL. Do not create another project just because the expected one is missing.
 

@@ -100,7 +100,7 @@ This page lists what each Agent Testing agent type supports and how its results 
 
 Chat agents run in **Pre mode** (scenario suites) or **Post mode** (grading uploaded production transcripts). Phone caller agents switch between **Pre Analysis** (live test calls) and **Post Analysis** (uploaded call recordings).
 
-**Create New Agent** also lists a **WhatsApp** agent type. Chat, voice, image analyzer, and video agents are available to every organization, while IVR, phone caller, and WhatsApp agents stay grayed out, with the reason shown, until they are enabled for your organization. WhatsApp scenarios open on their own page, as chat scenarios do, and when the bot replies with a document, the transcript shows the file name.
+**Create New Agent** opens a full page where you name the agent and pick its type from cards, including a **WhatsApp** agent type. Chat, voice, image analyzer, and video agents are available to every organization, while IVR, phone caller, and WhatsApp agents show as locked cards with a **Request access** button until they are enabled for your organization. WhatsApp scenarios open on their own page, as chat scenarios do, and when the bot replies with a document, the transcript shows the file name.
 
 ## Feature Availability
 
@@ -120,6 +120,7 @@ Chat agents run in **Pre mode** (scenario suites) or **Post mode** (grading uplo
 | Go-Live assessment | ✅ | ✅ | ✅ | ✅ | ❌ |
 | Scheduled runs | ✅ | ✅ | ✅ | ✅ | ❌ |
 | Production data analysis | ✅ (transcripts) | ❌ | ✅ (recordings) | ✅ (recordings) | ❌ |
+| Agent context for uploaded recordings | ❌ | ❌ | ✅ | ❌ | ❌ |
 | Business report export (PDF or HTML) | ✅ | ❌ | ✅ | ✅ | ❌ |
 | Data Validation against your APIs | ✅ | ❌ | ❌ | ❌ | ❌ |
 | Voice and background noise per scenario | ❌ | ❌ | ✅ | ✅ | ❌ |
@@ -218,7 +219,7 @@ Create test environments with variables (name, value, type, and persistence) sco
 Voice agents have every chat feature. Their conversations happen as audio (WAV), which is captured and transcribed for evaluation.
 
 - **Knowledge sources.** Upload documents (PDF, text) or link Confluence, Jira, or S3 bucket sources, and the platform generates scenarios from them with live progress. Each project has its own isolated knowledge base, used as ground truth for generation, conversations, and evaluation.
-- **Endpoint profiles.** Import a Postman collection, with optional environment files, or define endpoints in JSON. Profiles run in phases (Suite Setup, Scenario Setup, and Chat) and take variables from static, generated (UUID, mobile number, timestamp, email), extracted (JSONPath), secret, or test profile sources. They support retry, response caching, and timeouts. Dry-run a profile before a full evaluation, export or import it as JSON, and mark one as the default.
+- **Endpoint profiles.** Import a Postman collection, with optional environment files, or define endpoints in JSON. Profiles run in phases (Suite Setup, Scenario Setup, and Chat) and take variables from static, generated (UUID, mobile number, timestamp, email), extracted (JSONPath), secret, or test profile sources. They support retry, response caching, and timeouts. Dry-run a profile before a full evaluation, export or import it as JSON, and mark one as the default. On chat agents, the reply path can count from the end of a list, such as `messages[-1].content`, for agents that send back the whole conversation on every turn.
 - **Credentials vault.** Keep tokens, cookies, and API keys in the vault instead of in plaintext endpoint profiles or cURL. A **Move to vault** banner appears when a pasted cURL or imported Postman collection contains a credential, and values resolve only at run time.
 - **Playground.** On voice agents, try your endpoint profile interactively across several turns before you run a full suite, to check that the connection works. Chat agents no longer have a Playground: **Test connection** on a chat endpoint profile sends a real chat message and shows the reply.
 - **Evaluation runs.** Choose the metrics and the endpoint profile, then run at scale on HyperExecute, with an optional tunnel for agents behind a firewall. Progress streams live.
@@ -258,8 +259,8 @@ Inbound and outbound phone agents are covered in full on [Phone Agent Testing](/
 - **Caller simulation.** Set the voice (200+ available), background noise (15 presets), turn wait time, silence timeout, maximum call duration (60 to 1800 seconds), and first speaker for each scenario. Scenario languages include Japanese and Portuguese. A call also ends when your agent says one of the end-call phrases set for the project.
 - **Prompt context.** Upload supporting files, or import up to five Jira tickets, each shown as its own tab.
 - **Live calls.** Follow each call's status and duration live and end a call in progress. Replay recordings with a speaker-identified transcript, DTMF keypad tones, and a waveform you can click or scrub.
-- **Pronunciation assessment.** Set an accent on the agent, switch the check on per scenario, and see mispronounced words on the finished call or on an uploaded recording.
-- **Post Analysis.** Upload production recordings (MP3 or WAV), with transcripts if you have them, analyze them in batches with the metrics you choose, and bookmark, tag, and filter them.
+- **Pronunciation assessment.** Turn on **Check pronunciation** on a scenario and pick the accent next to it, then see mispronounced words, everyday words included, on the finished call. For an uploaded recording, pick the accent at upload. Each finding says what was wrong, shows the line it was said in, and plays from just before the word, and the result notes when your agent spoke in a different accent from the one set.
+- **Post Analysis.** Upload production recordings (MP3 or WAV), with transcripts if you have them, analyze them in batches with the metrics you choose, and bookmark, tag, and filter them. On inbound agents, the **Agent Context** page holds the prompt, additional context, and files that recordings are graded against, and you can copy them from Pre Analysis. Each result shows whether it was graded against the agent context and which revision, and a recording is charged only once.
 - **Integrations.** Connect [Amazon Connect](/support/docs/test-amazon-connect-bots/), [Cartesia](/support/docs/test-cartesia-agents/), [ElevenLabs](/support/docs/test-elevenlabs-agents/), [Retell](/support/docs/test-retell-agents/), [Vapi](/support/docs/test-vapi-agents/), or [Salesforce Agentforce](/support/docs/test-agentforce-agents/) agents to import the agent's prompt and tools and verify the tools called on each call.
 - **Quality checks.** Every call is graded on quality checks and gets an overall verdict of Pass, Fail, or Review incomplete. See [Quality Checks and the Call Verdict](#quality-checks).
 - **Post-call web tests.** After a call is graded, Test Manager web tests that match the call run on HyperExecute with values taken from the transcript, and the **Web Test** tab shows each result. Web test results do not change the call verdict. See [Post-Call Web Tests](/support/docs/phone-agent/#post-call-web-tests).
@@ -275,6 +276,7 @@ A Phone Caller agent can also connect to an agent built on Amazon Connect (Amazo
 ---
 
 - **Cyara import.** Upload a Cyara XML export, and every test case becomes a callable IVR scenario, with its prompts, keypad steps, shared blocks, dial number, and test data.
+- **Amazon Connect import.** Import the IVR System Map from a published Amazon Connect contact flow, with no Amazon Q in Connect agent needed. After each call, **Validation Results** shows what Connect recorded: whether the call reached a queue, the values the flow stored, and how it ended. See [Amazon Connect for IVR Agents](/support/docs/test-amazon-connect-bots/#amazon-connect-for-ivr-agents).
 - **IVR System Map.** See every menu, branch, and dead-end in the IVR as a map, with menu options that calls did not take shown as dashed "not taken" branches. The map builds in about a minute for a large menu.
 - **Test data sets.** Upload a CSV or Excel file in which each row is one caller, assign it to an IVR scenario in a suite, and the suite places one call for each row. Test data sets have their own section on the **Test Profile** tab, below the test profiles.
 - **Email alerts** for failed runs. See [Insights and Notifications](#insights-and-notifications).
@@ -364,6 +366,8 @@ Each metric is produced in one of three ways.
 | Transcript rule | A fixed rule applied to what was said on the call, such as counting turns or words. | 4 |
 | AI review | An AI reviewer listens to the recording or reads the full transcript, along with your agent's instructions where needed, and explains its decision. Numbers such as Average Pitch are the reviewer's estimate, not a calculation. | 25 |
 
+Calls are graded against the saved version of your agent's prompt that the call ran with. Task completed, First call resolution, Behavior adherence, and Accuracy are judged against that prompt, along with any additional requirements and documents.
+
 ### Speed Metrics: Is It Fast?
 
 Callers notice every pause. These metrics show how quickly the call connects, how quickly your agent replies, and whether the caller is ever left waiting.
@@ -428,7 +432,7 @@ The bottom line: did the caller get what they called for, without needing to cal
 |--------|------------------|-------------|----------------|
 | Task completed | Whether your agent completed what the caller asked for. | AI review | Pass |
 | Expected result reached | Whether the call met the success criteria written for the scenario, for example "agent confirms the new appointment date". The result for each criterion is on the **Validation Results** tab. Task completed asks whether the request was handled. This asks whether it was handled the way your scenario says it should be. | AI review | Pass |
-| Behavior adherence | How well your agent followed its instructions, script, and rules, scored out of 100. Notes explain any steps the agent skipped or did differently. | AI review | 70 or more out of 100 |
+| Behavior adherence | How well your agent followed its instructions, script, and rules, scored out of 100 against the saved prompt version the call ran with. Notes explain any steps the agent skipped or did differently. The tile passes at the pass mark set in **Metric Config**, so it always agrees with the call's verdict. | AI review | The pass mark in **Metric Config**, 70 or more out of 100 by default |
 | First call resolution | Whether the caller's issue was fully solved on this call, with no follow-up needed. Does not apply when the scenario expects a transfer to a person, and the tile then shows **Handoff scenario**. | AI review | Pass |
 | Accuracy | How effectively and accurately your agent handled the call, rated Excellent, Good, Fair, or Poor from the recording. When the scenario expects a transfer to a person, it rates how cleanly the agent handed the caller over. | AI review | Pass (Excellent or Good) |
 | Efficiency | How clear and efficient your agent was, rated Excellent, Good, Fair, or Poor from the recording. | AI review | Pass (Excellent or Good) |
