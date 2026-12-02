@@ -26,6 +26,7 @@ import TabItem from '@theme/TabItem';
 import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 import VerifiedTag from '@site/src/component/verifiedTag';
 import CookieTrackingLogin from '@site/src/component/CookieTracking';
+import ScrollToQueryParam from '@site/src/component/ScrollToQueryParam';
 
 
 <script type="application/ld+json"
@@ -287,6 +288,8 @@ The test then appears on the [Automation Dashboard](https://www.testmuai.com/log
 ---
 
 Each tab lists just the framework-specific pieces. Clone the matching repo (it contains the full, ready-to-run project), then run the command shown.
+
+<ScrollToQueryParam param="framework" targetId="run-a-test-in-your-framework" />
 
 <Tabs className="docs__val" groupId="java-framework" queryString="framework">
 

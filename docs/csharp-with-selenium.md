@@ -24,6 +24,7 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 import VerifiedTag from '@site/src/component/verifiedTag';
+import ScrollToQueryParam from '@site/src/component/ScrollToQueryParam';
 
 
 
@@ -198,6 +199,8 @@ Use the [Capabilities Generator](https://www.testmuai.com/capabilities-generator
 ---
 
 Each tab lists the framework-specific pieces. Clone the matching repo (it contains the full, ready-to-run project), then build and run.
+
+<ScrollToQueryParam param="framework" targetId="run-a-test-in-your-framework" />
 
 <Tabs className="docs__val" groupId="csharp-framework" queryString="framework">
 
