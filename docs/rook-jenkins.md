@@ -87,7 +87,7 @@ Execution calls the real target and can spend Agent Assurance credits. Review th
 
 ## What Makes the Job Pass
 
-The shared script selects the project, agent, and profile; syncs the reviewed agent; and runs only the selected scenarios. It checks the process status, `halted`, `discarded`, and the run ID, then fetches **that run's** JSON report.
+The shared script selects the project, agent, and profile; syncs the reviewed agent; and runs only the selected scenarios. It checks the process status, `halted`, `discarded`, and the run ID, then fetches **that run's** JSON report. Exit 2 means the run finished with a failed scenario, so the script still reads that report and the job stays red.
 
 This example deliberately uses a **strict release policy**: every selected scenario must pass, with no Unable to Verify, unjudged, skipped/not-run, unrunnable, or compromised results. Missing fields, malformed JSON, a mismatched run ID, or an unexpected scenario count fail closed. A command exit of zero by itself is insufficient. Since 0.1.26, `rook run` exits `2` when the run finished and a scenario failed, so once the pinned version below is 0.1.26 or later, the gate stops at the process status check and keeps `run.json` and any evidence archive without fetching the report; a team that wants to read the report first can accept `2` at that step, as the rook skill's CI recipe does.
 
@@ -140,7 +140,7 @@ export ROOK_HOME="$job_temp/home"
 export ROOK_RUN_NAME="jenkins-$BUILD_NUMBER"
 curl -fsSL https://raw.githubusercontent.com/LambdaTest/rook/main/install.sh \
   -o "$job_temp/install-rook.sh"
-bash "$job_temp/install-rook.sh" --version 0.1.24 --dir "$job_temp/bin"
+bash "$job_temp/install-rook.sh" --version 0.1.26 --dir "$job_temp/bin"
 export PATH="$job_temp/bin:$PATH"
 bash ci/rook-ci.sh
 '''

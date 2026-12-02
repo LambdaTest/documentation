@@ -165,7 +165,7 @@ Pass installer options after `bash -s --`:
 ```bash
 # Pin a specific public release.
 curl -fsSL https://raw.githubusercontent.com/LambdaTest/rook/main/install.sh \
-  | bash -s -- --version 0.1.24
+  | bash -s -- --version 0.1.26
 
 # Link the executable into another writable directory.
 curl -fsSL https://raw.githubusercontent.com/LambdaTest/rook/main/install.sh \
@@ -208,7 +208,7 @@ The npm package installs the `rook` command and, as an optional dependency, the 
 The 0.1.3 release fixes the npm update path. If an older install cannot update normally, use the public registry explicitly:
 
 ```bash
-npm install -g @testmuai/rook@0.1.24 \
+npm install -g @testmuai/rook@0.1.26 \
   --registry=https://registry.npmjs.org \
   --@testmuai:registry=https://registry.npmjs.org
 ```
@@ -227,7 +227,7 @@ Use Rook 0.1.22 or newer on Windows (0.1.22 is the oldest version the service ac
 node --version
 node -p "process.platform + ' ' + process.arch"
 npm.cmd --version
-npm.cmd install -g @testmuai/rook@0.1.24
+npm.cmd install -g @testmuai/rook@0.1.26
 Get-Command rook.cmd
 rook.cmd --version
 ```

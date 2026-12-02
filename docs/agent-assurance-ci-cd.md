@@ -4,7 +4,7 @@ toc_max_heading_level: 2
 title: Run Agent Assurance in CI/CD
 hide_title: false
 sidebar_label: CI/CD and Automation
-description: Run Rook 0.1.24 in CI with environment credentials, pinned public installation, explicit permissions, completion checks, and preserved evidence.
+description: Run Rook 0.1.26 in CI with environment credentials, pinned public installation, explicit permissions, completion checks, and preserved evidence.
 keywords:
   - rook ci cd
   - ai agent testing github actions
@@ -34,7 +34,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/agent-assurance-ci-cd/"
     },
     "headline": "Run Agent Assurance in CI/CD",
-    "description": "Run Rook 0.1.24 in CI with environment credentials, pinned public installation, explicit permissions, completion checks, and preserved evidence.",
+    "description": "Run Rook 0.1.26 in CI with environment credentials, pinned public installation, explicit permissions, completion checks, and preserved evidence.",
     "url": "https://www.testmuai.com/support/docs/agent-assurance-ci-cd/",
     "image": {
       "@type": "ImageObject",
@@ -84,7 +84,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 
 Use CI only after the same agent, profile, and scenarios work locally. Commit reviewed definitions and hook scripts; keep model-driven discovery and generation separate from the release gate.
 
-This recipe targets **Rook 0.1.24**. It runs an explicit suite, preserves evidence, and checks completion and verdict counts instead of interpreting a successful CLI process as a successful agent test.
+This recipe targets **Rook 0.1.26**. It runs an explicit suite, preserves evidence, and checks completion and verdict counts instead of interpreting a successful CLI process as a successful agent test.
 
 <GithubSamplesCard />
 
@@ -182,18 +182,18 @@ Do not run untrusted pull-request hook scripts with repository secrets. Use a re
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/LambdaTest/rook/main/install.sh \
-  | bash -s -- --version 0.1.24 --dir "$RUNNER_TEMP/rook-bin"
+  | bash -s -- --version 0.1.26 --dir "$RUNNER_TEMP/rook-bin"
 export PATH="$RUNNER_TEMP/rook-bin:$PATH"
 rook --version
 ```
 
 <code>RUNNER_TEMP</code> is a GitHub Actions runner variable. On another CI platform, substitute its job-specific temporary directory. The installer uses public releases and verifies their SHA-256 checksums; no source-repository token is required.
 
-See [release notes](https://github.com/LambdaTest/rook/releases/tag/v0.1.24) before changing the pin.
+See [release notes](https://github.com/LambdaTest/rook/releases/tag/v0.1.26) before changing the pin.
 
 ## Authenticate Without a Browser
 
-Provide <code>LT_USERNAME</code> and <code>LT_ACCESS_KEY</code> from your CI secret manager. Rook 0.1.24 accepts this pair for unattended authentication; a copied personal OAuth credential directory is not required.
+Provide <code>LT_USERNAME</code> and <code>LT_ACCESS_KEY</code> from your CI secret manager. Rook 0.1.26 accepts this pair for unattended authentication; a copied personal OAuth credential directory is not required.
 
 ```bash
 export ROOK_ENV=prod
@@ -227,9 +227,12 @@ A normal run needs a synchronized version. An intentional <code>--test</code> ru
 Unattended commands cannot answer permission prompts. Use the exact rule Rook requested during your local rehearsal:
 
 ```bash
+run_code=0
 rook run --only SC-001,SC-004,SC-014 \
   --profile staging --concurrency 1 --name release-gate \
-  --allow '<exact-reviewed-rule>' --json > rook-run.json
+  --allow '<exact-reviewed-rule>' --json > rook-run.json || run_code=$?
+# 2 means the run finished and a scenario failed; the check below reports it.
+if [ "$run_code" -ne 0 ] && [ "$run_code" -ne 2 ]; then exit "$run_code"; fi
 ```
 
 Replace the rule placeholder with the actual tool-and-target rule for your hook. Repeat <code>--allow</code> if several operations are required. HTTP, command, and MCP integrations do not necessarily request the same rule.
