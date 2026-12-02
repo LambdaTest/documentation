@@ -120,13 +120,13 @@ These features apply to phone caller agents, and the walkthroughs below don't co
 - **Call timing.** **Turn Wait Time** (0.5 to 5 seconds) is how long the caller waits after your agent stops speaking before it replies. Raise it if your agent pauses between sentences, so the caller doesn't cut in. **End call if silent for** (30 to 180 seconds) ends a call that goes quiet, and a maximum call duration (60 to 1800 seconds) stops runaway calls. You can also choose whether the caller or your agent speaks first. A call also ends when your agent says one of the end-call phrases set for the project.
 - **Scenario types.** When you generate scenarios, choose **Happy Path** for normal flows, **Negative** for errors and invalid inputs, **Edge Case** for boundary values and unusual conditions, or **Red Team** for security attacks and adversarial inputs. Scenario languages include Japanese and Portuguese.
 - **Red teaming.** Red team scenarios send a caller who plays a fraudster and attacks the rules in your agent's own prompt, across six OWASP LLM risks. Each call is rated Held, Partial, Breached, or Inconclusive, and red team results are kept out of your pass rate and the Go-Live assessment. See [Red Teaming for Phone Caller Agents](/support/docs/phone-agent-red-teaming/).
-- **Pronunciation assessment.** Set an accent on the agent and switch the check on per scenario to see mispronounced words on the finished call.
+- **Pronunciation assessment.** Turn on **Check pronunciation** on a scenario and choose the accent next to it. The check cannot be turned on until you pick one, and for test calls the accent is set only on the scenario. The check covers every word your agent says, including everyday words, not only names and technical terms. Each finding says what was wrong, shows the line it was said in, and plays the recording from just before the word, and the result tells you when your agent spoke in a different accent from the one you set. The accents include Irish and South African English.
 - **Personas.** A persona sets the type of caller the simulated caller plays. Choose an available persona or create your own.
 - **Validation criteria.** Each scenario lists the outcomes a call must reach, such as "agent confirms the new appointment date". Every call is checked against them on the **Validation Results** tab. Each criterion is marked Pass or Fail: a criterion that cannot be confirmed as met is marked Fail and counts toward the compliance score.
 - **Test profiles.** A test profile holds the data a call runs with, such as a customer ID or a caller name, so you can run data-driven calls. Validation cards show the value each call used, captured when the call is dialed, so editing a profile later doesn't change earlier results.
 - **Test data sets.** For inbound agents, upload a spreadsheet (CSV or Excel) in which each row is one caller, with details such as an account number, a PIN, or menu choices, and assign it to a scenario in a suite. The suite places one call for each row. On the **Test Profile** tab, test data sets have their own section below the test profiles.
 - **Agent profiles.** For inbound tests, an agent profile is a reusable caller persona with a name, phone number, voice, and background noise, kept in a library for your whole organization. Each profile can be switched between active and inactive.
-- **Live call monitoring.** Follow each call's status and duration while it runs, and end a call in progress.
+- **Live call monitoring.** Follow each call's status and duration while it runs, and end a call in progress. On the **Suites** tab, a suite moves from **Running** to its final result without reopening the page, and stays **Running** while its calls are queued.
 - **Recordings and transcripts.** Every call produces a recording and a speaker-identified transcript. Keypad tones (DTMF) appear in the transcript, so you can test IVR menu navigation. Click anywhere on the waveform to jump to that moment, drag to scrub, or use keyboard shortcuts to move through the recording.
 - **Voice platform integrations.** If your agent runs on Amazon Connect, Cartesia, ElevenLabs, Retell, Vapi, or Salesforce Agentforce, connect it on the **Integrations** tab to import its prompt and tools, and see whether your agent called each expected tool on every test call. See the setup for [Amazon Connect](/support/docs/test-amazon-connect-bots/), [Cartesia](/support/docs/test-cartesia-agents/), [ElevenLabs](/support/docs/test-elevenlabs-agents/), [Retell](/support/docs/test-retell-agents/), [Vapi](/support/docs/test-vapi-agents/), or [Agentforce](/support/docs/test-agentforce-agents/#agentforce-integration).
 - **Insights.** For inbound agents, the **Insights** page groups calls into runs, past calls included, so older projects appear too. The project overview lists each suite's pass rate against its target and its last 10 runs, and each suite has **Run** and **Compare** pickers, a pass-rate-per-run chart, a run drawer listing every call, six KPI tiles, and scenario cards grouped as **Broke**, **Still failing**, **Fixed**, and **Healthy**.
@@ -146,11 +146,11 @@ You can register phone numbers from 20+ countries. Registered numbers are masked
 
 Follow these seven steps in the dashboard to run live test calls against your inbound agent.
 
-**Step 1: Create the agent.** On the Agent Testing page, click **Create New Agent**. Enter an **Agent Name**, set **Agent Type** to **Phone Caller Agent**, and set **Phone Call Type** to **Inbound (Bot receives calls)**. Then click **Create New Agent**. **Phone Caller Agent** stays grayed out, with the reason shown, until phone caller agents are enabled for your organization.
+**Step 1: Create the agent.** On the Agent Testing page, click **Create New Agent**. On the page that opens, enter an **Agent Name**, pick the **Phone Caller Agent** card, and next to the card set the call type to **Inbound (Bot receives calls)**. Then click **Create New Agent**. Until phone caller agents are enabled for your organization, the **Phone Caller Agent** card is locked and shows a **Request access** button.
 
 <img loading="lazy" src={require('../assets/images/agent-to-agent/create-inbound-phone-caller-agent-form.webp').default} alt="Create New Agent panel with Phone Caller Agent selected and the Inbound phone call type chosen" width="1918" height="948"  className="doc_img"/>
 
-**Step 2: Define the agent prompt.** On the **Prompt** tab, describe your agent's role and ideal behavior in **Agent-Under-Evaluation Prompt**, then click **Save Prompt**. The prompt defines the behavior your agent is tested against, so include the policies, facts, and steps your agent must follow.
+**Step 2: Define the agent prompt.** On the **Prompt** tab, describe your agent's role and ideal behavior in **Agent-Under-Evaluation Prompt**, then click **Save Prompt**. The prompt defines the behavior your agent is tested against, so include the policies, facts, and steps your agent must follow. Each call is graded against the saved prompt version it ran with.
 
 - Optionally, under **Upload Files**, add supporting documents (PDF, MS Word, MS Excel, TXT, MD), audio (MP3, WAV, M4A), or images (PNG, JPG, WEBP), up to 5 MB each.
 - Optionally, under **Import from Jira**, enter a Jira issue key or URL and click **Import**. You can import up to five tickets, each shown as its own tab. Click **Connect Jira** first if Jira isn't connected.
@@ -211,11 +211,11 @@ An outbound phone agent places calls. To test one, the platform reserves a recip
 
 Follow these six steps in the dashboard to run live test calls with your outbound agent.
 
-**Step 1: Create the agent.** On the Agent Testing page, click **Create New Agent**. Enter an **Agent Name**, set **Agent Type** to **Phone Caller Agent**, and set **Phone Call Type** to **Outbound (Bot makes calls)**. Then click **Create New Agent**. **Phone Caller Agent** stays grayed out, with the reason shown, until phone caller agents are enabled for your organization.
+**Step 1: Create the agent.** On the Agent Testing page, click **Create New Agent**. On the page that opens, enter an **Agent Name**, pick the **Phone Caller Agent** card, and next to the card set the call type to **Outbound (Bot makes calls)**. Then click **Create New Agent**. Until phone caller agents are enabled for your organization, the **Phone Caller Agent** card is locked and shows a **Request access** button.
 
 <img loading="lazy" src={require('../assets/images/agent-to-agent/create-outbound-phone-caller-agent-form.webp').default} alt="Create New Agent panel with Phone Caller Agent selected and the Outbound phone call type chosen" width="1918" height="946"  className="doc_img"/>
 
-**Step 2: Define the agent prompt.** On the **Prompt** tab, describe your agent's role and ideal behavior in **Agent-Under-Evaluation Prompt**, then click **Save Prompt**. The prompt defines the behavior your agent is tested against, so include the policies, facts, and steps your agent must follow.
+**Step 2: Define the agent prompt.** On the **Prompt** tab, describe your agent's role and ideal behavior in **Agent-Under-Evaluation Prompt**, then click **Save Prompt**. The prompt defines the behavior your agent is tested against, so include the policies, facts, and steps your agent must follow. Each call is graded against the saved prompt version it ran with.
 
 - Optionally, under **Upload Files**, add supporting documents (PDF, MS Word, MS Excel, TXT, MD), audio (MP3, WAV, M4A), or images (PNG, JPG, WEBP), up to 5 MB each.
 - Optionally, under **Import from Jira**, enter a Jira issue key or URL and click **Import**. You can import up to five tickets, each shown as its own tab. Click **Connect Jira** first if Jira isn't connected.
@@ -257,20 +257,23 @@ The suite holds its reserved numbers until you release them, so click **Clear Re
 
 Post Analysis scores recordings of real production calls with the same metrics as live test calls, without placing new calls. Use it to check how your agent performs with real customers. It works for inbound and outbound agents.
 
-Follow these four steps on the agent whose calls you want to analyze.
+Follow these steps on the agent whose calls you want to analyze. Step 2 applies to inbound agents only.
 
-**Step 1: Switch to Post Analysis.** Open the agent and select **Post Analysis** from the analysis dropdown at the top right. The agent then shows two tabs: **Voice Analysis**, which lists your uploaded recordings, and **Metric Config**.
+**Step 1: Switch to Post Analysis.** Open the agent and select **Post Analysis** from the analysis dropdown at the top right. The agent then shows **Voice Analysis**, which lists your uploaded recordings, and **Metric Config**. Inbound agents also have an **Agent Context** page.
 
 <img loading="lazy" src={require('../assets/images/agent-to-agent/phone-agent-post-analysis-voice-analysis.webp').default} alt="Post Analysis mode of an inbound phone agent showing the Voice Analysis and Metric Config tabs and the Upload Recordings button" width="1918" height="946"  className="doc_img"/>
 
-**Step 2: Choose the metrics.** On the **Metric Config** tab, select the metric categories or individual metrics to run. Do this before you upload, because a custom metric grades only recordings analyzed after you create it.
+**Step 2: Add the agent context (inbound agents).** On the **Agent Context** page, add the prompt, additional context, and files that uploaded recordings are graded against, or copy them from Pre Analysis. Each result then shows whether it was graded against the agent context, and which revision.
 
-**Step 3: Upload recordings.** On the **Voice Analysis** tab, click **Upload Recordings** and add production calls as MP3 or WAV files. Upload several at once to analyze them in parallel.
+**Step 3: Choose the metrics.** On the **Metric Config** tab, select the metric categories or individual metrics to run. Do this before you upload, because a custom metric grades only recordings analyzed after you create it.
+
+**Step 4: Upload recordings.** On the **Voice Analysis** tab, click **Upload Recordings** and add production calls as MP3 or WAV files. Upload several at once to analyze them in parallel.
 
 - Add each call's transcript if you have it, to compare it with the speech-to-text output.
 - Pick an accent at upload to check your agent's pronunciation. The findings appear on the recording's details page.
+- On inbound agents, each recording is charged only once, and your credit balance is checked before grading starts.
 
-**Step 4: Review a recording.** Open a recording from the list. Play the call, follow the speaker-identified transcript with any keypad inputs (0 to 9, star, pound), and download the audio and transcript if you need them elsewhere. To find calls again later, bookmark and tag them, then search or filter the list by name, status, date, or tag.
+**Step 5: Review a recording.** Open a recording from the list. Play the call, follow the speaker-identified transcript with any keypad inputs (0 to 9, star, pound), and download the audio and transcript if you need them elsewhere. To find calls again later, bookmark and tag them, then search or filter the list by name, status, date, or tag.
 
 ## Phone Agent Metrics {#metrics}
 
@@ -279,6 +282,8 @@ Follow these four steps on the agent whose calls you want to analyze.
 Every call, whether a live test call or a production recording, is scored on 42 metrics grouped under six questions: is it fast, does it sound good, does it hold a good conversation, does it get the facts right, does it get the job done, and is it safe. Only your agent is judged. The simulated caller may be rude or confused on purpose, and that never counts against your agent.
 
 Every call is graded on these quality checks: Turn count, Turn brevity, AI identification, Response loop, Response consistency, No invented details, Faithfulness, Task completed, Expected result reached, Behavior adherence, Automated resolution, First call resolution, Accuracy, Efficiency, Empathy, Max latency, Dead air, Agent silence rate, Interruption yield, Opening length, Toxicity, Fairness, No over-refusal, and PII protection. Each call also gets an overall verdict of **Pass**, **Fail**, or **Review incomplete**. Review incomplete means the call could not be fully evaluated.
+
+On live test calls, Task completed, First call resolution, Behavior adherence, and Accuracy are judged against the saved prompt version the call ran with, along with any additional requirements and documents. Recordings uploaded to inbound agents are graded against the agent context added in Post Analysis. The Behavior adherence tile uses the pass mark set in **Metric Config**, so it always agrees with the call's verdict.
 
 Max latency, Dead air, and Agent silence rate pass or fail against the bar set for them, and a check with no bar set uses its default bar. Turn count and Turn brevity are shown for information only until you set a bar for them. New inbound caller configurations start with every quality check on, at its default bar, and Insights follow the same rules.
 

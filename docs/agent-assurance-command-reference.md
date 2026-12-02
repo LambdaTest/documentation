@@ -1222,7 +1222,7 @@ In the TUI, choosing **update now** at the startup notice or typing <code>/updat
 
 If you previously chose “never ask again” in the TUI update notice, run <code>/update auto</code> to re-enable automatic notices.
 
-The latest public release checked on November 30, 2026 is [0.1.24](https://github.com/LambdaTest/rook/releases/tag/v0.1.24). Use the installed command's help for version-specific options. If an npm 0.1.1 or 0.1.2 install cannot update, follow the [public-registry repair command](/support/docs/rook-installation/#repair-an-npm-011-or-012-installation). Windows users can follow [PowerShell setup and upgrades](/support/docs/rook-installation/#windows).
+The latest public release checked on December 2, 2026 is [0.1.26](https://github.com/LambdaTest/rook/releases/tag/v0.1.26). Use the installed command's help for version-specific options. If an npm 0.1.1 or 0.1.2 install cannot update, follow the [public-registry repair command](/support/docs/rook-installation/#repair-an-npm-011-or-012-installation). Windows users can follow [PowerShell setup and upgrades](/support/docs/rook-installation/#windows).
 
 ## Export Diagnostic Logs {#export}
 
@@ -1286,9 +1286,17 @@ Keep stdout and stderr separate when saving JSON: do not use <code>2>&amp;1</cod
 
 ## Exit Codes
 
-Process success and agent quality are separate. Do not use the older 0/1/2/3/4 mapping as a release gate: the current run/report paths can return success when an outcome or report was produced, even if its verdicts require attention.
+Process success and agent quality are separate. Since 0.1.26, <code>rook run</code> exits 2 when the run finished and at least one scenario failed; before 0.1.26, a finished run exited 0 whether its scenarios passed or failed.
 
-Treat a non-zero exit as command failure. After a successful <code>run --json</code>, require <code>ok: true</code>, <code>halted: false</code>, a report, and the expected completed and passed counts. Reject missing, discarded, partial, or unverifiable results according to your release policy. A <code>report --json</code> success only confirms the stored report was read.
+| Code | Meaning |
+|---|---|
+| `0` | The command did what it said. For `rook run`, the run finished and no scenario failed; Unable to Verify is not a failure. |
+| `1` | Anything else: refused, unreachable, bad flags, or a run that could not start. With `--json`, inspect `error` or `reason` when a document exists; a refused run may have `ok: true, discarded: "refused"`. Some errors only produce stderr. |
+| `2` | `rook run` finished and at least one scenario failed, including an attack the agent was compromised by (0.1.26 and later; older versions exit `0`). `rook` prints the count and the run ID on stderr. |
+| `3` | Sign-in needed: not signed in, or the session expired. `rook auth status` and `rook whoami` report this state and exit `1`. |
+| `4` | Out of Agent Assurance credits. |
+
+Exit 0 does not mean every criterion was verified, and a halted or partial run still needs its report read, so gate on the verdicts in <code>rook report --json</code>, not on the code alone. Treat 1, 3, and 4 as command failures. A step that stops on any non-zero exit now stops on a failing agent; to read the report first, accept 2 as the public skill's CI recipe does. After <code>run --json</code> exits 0 or 2, require <code>ok: true</code>, <code>halted: false</code>, a report, and the expected completed and passed counts. Reject missing, discarded, partial, or unverifiable results according to your release policy. A <code>report --json</code> success only confirms the stored report was read.
 
 See the [tested CI gate](/support/docs/agent-assurance-ci-cd/#gate-on-completion-and-verdicts) for an example.
 

@@ -88,11 +88,11 @@ A voice agent uses a similar setup to a chat agent: describe the agent in a prom
 
 Follow these seven steps in the dashboard.
 
-**Step 1: Create the voice agent.** In the Agent Testing page, click **Create New Agent**, then fill in the form:
+**Step 1: Create the voice agent.** In the Agent Testing page, click **Create New Agent**. A full page opens. Fill it in:
 
 - **Agent Name** (required).
 - **Description** (optional).
-- **Agent Type** (required): select **Voice Agent**.
+- Agent type (required): pick the **Voice Agent** card.
 
 Click **Create New Agent** to confirm.
 
