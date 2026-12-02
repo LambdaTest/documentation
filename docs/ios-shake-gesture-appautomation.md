@@ -163,6 +163,8 @@ Shake on Android real devices is available with **Real Device Plus** plans:
 If your organization isn't on a Real Device Plus plan, contact [<BrandName /> support](mailto:support@testmuai.com) to request access.
 :::
 
+Shake on iOS isn't part of the Real Device Plus plans and needs no plan upgrade.
+
 ---
 
 ## Shake the Device in Appium Automation
