@@ -92,12 +92,12 @@ Inbound testing runs in two modes: **pre-evaluation** with live simulated calls,
 
 Follow these seven steps in the dashboard.
 
-**Step 1: Create the inbound agent.** In the Agent Testing page, click **Create New Agent**, then fill in the form:
+**Step 1: Create the inbound agent.** In the Agent Testing page, click **Create New Agent**. A full page opens. Fill it in:
 
 - **Agent Name** (required).
 - **Description** (optional).
-- **Agent Type** (required): select **Phone Caller Agent**.
-- **Phone Call Type** (required): select **Inbound (Bot receives calls)**. The simulator acts as the caller and your bot answers the incoming calls.
+- Agent type (required): pick the **Phone Caller Agent** card. Until phone caller agents are enabled for your organization, the card is locked and shows a **Request access** button.
+- Call type (required), set next to the card: select **Inbound (Bot receives calls)**. The simulator acts as the caller and your bot answers the incoming calls.
 
 Click **Create New Agent** to confirm.
 

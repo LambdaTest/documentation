@@ -3,7 +3,7 @@ id: agent-testing-platform-faqs
 title: "Agent Testing FAQs: Setup, Security, Pricing"
 hide_title: false
 sidebar_label: FAQs
-description: Answers to common Agent Testing questions on the free tier, connecting an agent, firewall testing, HIPAA, phone testing, and evaluation accuracy.
+description: Answers to common Agent Testing questions on the free trial, connecting an agent, firewall testing, HIPAA, phone testing, and evaluation accuracy.
 keywords:
   - agent testing faqs
   - ai agent testing questions
@@ -31,7 +31,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/agent-testing-platform-faqs/"
     },
     "headline": "Agent Testing FAQs: Setup, Security, Pricing",
-    "description": "Answers to common Agent Testing questions on the free tier, connecting an agent, firewall testing, HIPAA, phone testing, and evaluation accuracy.",
+    "description": "Answers to common Agent Testing questions on the free trial, connecting an agent, firewall testing, HIPAA, phone testing, and evaluation accuracy.",
     "url": "https://www.testmuai.com/support/docs/agent-testing-platform-faqs/",
     "image": {
       "@type": "ImageObject",
@@ -84,11 +84,11 @@ Common questions about TestMu AI Agent Testing, grouped by plans, setup, securit
 
 ### Availability for Small Teams and Startups
 
-Yes. Small teams can start on the Free plan, described below, and move to the self-serve Starter plan, which suits small and mid-size teams. Enterprise is custom-quoted: it adds phone caller, IVR, image analyzer, video, and WhatsApp agents, post-production analysis, and performance testing, with SLAs and compliance documentation for high-volume organizations.
+Yes. Small teams can start with the 7-day free trial, described below, and move to the self-serve Starter plan, which suits small and mid-size teams. Enterprise is custom-quoted: it adds phone caller, IVR, image analyzer, video, and WhatsApp agents, post-production analysis, and performance testing, with SLAs and compliance documentation for high-volume organizations.
 
-### The Free Plan
+### The Free Trial
 
-The Free plan is $0 and includes 1,000 one-time credits, about 18 test conversations, for chat and voice agents, with up to 1 concurrent conversation and no monthly commitment. It is a Free plan, not a trial. For more volume, the Starter plan is $399 a unit a month, or $359 a month billed annually, with 32,000 credits a unit a month and 1 to 5 units through checkout. See [Agent Testing pricing](https://www.testmuai.com/pricing/?product=agent-to-agent-testing).
+The Free Trial lasts 7 days and includes 10,000 one-time credits, about 180 test conversations, for chat and voice agents, with up to 1 concurrent conversation. Organizations without an Agent Testing plan see a page in the app where they can start it or book a demo. For more volume, the Starter plan is $399 a unit a month, or $359 a month billed annually, with 32,000 credits a unit a month and 1 to 5 units through checkout. See [Agent Testing pricing](https://www.testmuai.com/pricing/?product=agent-to-agent-testing).
 
 ### How Agent Testing Differs From <BrandName /> Browser Testing
 
@@ -104,7 +104,7 @@ The platform uses a hybrid stack that combines third-party large language models
 
 ### Agent Types You Can Test
 
-Agent Testing covers [chat](/support/docs/chat-agent/), [voice](/support/docs/voice-agent/), [video](/support/docs/video-agent/), [phone caller](/support/docs/phone-agent/) (inbound or outbound), [IVR](/support/docs/ivr-agent/), [image analyzer](/support/docs/image-analyzer/), and WhatsApp agents. You choose the type under **Agent Type** when you create the agent. Chat, voice, image analyzer, and video agents are available to every organization, while IVR, phone caller, and WhatsApp agents stay grayed out, with the reason shown, until they are enabled for your organization. To test autonomous agents that take real actions through tools, APIs, and files, use [Agent Assurance](/support/docs/agent-assurance-overview/), a separate product that runs from Rook CLI.
+Agent Testing covers [chat](/support/docs/chat-agent/), [voice](/support/docs/voice-agent/), [video](/support/docs/video-agent/), [phone caller](/support/docs/phone-agent/) (inbound or outbound), [IVR](/support/docs/ivr-agent/), [image analyzer](/support/docs/image-analyzer/), and WhatsApp agents. You pick the type from the agent type cards when you create the agent. Chat, voice, image analyzer, and video agents are available to every organization, while IVR, phone caller, and WhatsApp agents show as locked cards with a **Request access** button until they are enabled for your organization. To test autonomous agents that take real actions through tools, APIs, and files, use [Agent Assurance](/support/docs/agent-assurance-overview/), a separate product that runs from Rook CLI.
 
 ### Connecting an Agent Without Code Changes
 
@@ -112,7 +112,7 @@ No changes to your agent are required. The agent needs an accessible endpoint: a
 
 ### Voice Platforms You Can Connect for Tool Call Checks
 
-On a phone caller agent's **Integrations** tab, you can connect an agent built on ElevenLabs, Retell, Vapi, Salesforce Agentforce, Amazon Connect (Amazon Q in Connect), or Cartesia Managed Agents. The platform imports the agent's prompt and tools and checks the tool calls it makes on each test call. Cartesia Line SDK agents are not supported. Voice agents built on Deepgram Voice Agent connect through a voice endpoint profile, and their tool calls are recorded for the scenario's **Expected Tool Calls** check. See [Phone Agent Testing](/support/docs/phone-agent/).
+On a phone caller agent's **Integrations** tab, you can connect an agent built on ElevenLabs, Retell, Vapi, Salesforce Agentforce, Amazon Connect (Amazon Q in Connect), or Cartesia Managed Agents. The platform imports the agent's prompt and tools and checks the tool calls it makes on each test call. Cartesia Line SDK agents are not supported. Voice agents built on Deepgram Voice Agent connect through a voice endpoint profile, and their tool calls are recorded for the scenario's **Expected Tool Calls** check. See [Phone Agent Testing](/support/docs/phone-agent/). On an IVR agent, link Amazon Connect on the **Integrations** tab, then select **Import from Amazon Connect** on the **IVR System Map** tab to build the map from a published contact flow, with no Amazon Q in Connect agent needed. After each call, **Validation Results** shows what Connect recorded for it. See [Amazon Connect for IVR agents](/support/docs/test-amazon-connect-bots/#amazon-connect-for-ivr-agents).
 
 ### Testing an Agent Behind a Firewall
 
@@ -130,7 +130,7 @@ A typical chat or voice evaluation runs to completion in under 2 hours for most 
 
 Running against a production agent is technically possible, but evaluating against staging is the recommended practice. To assess real production behavior, grade what production already recorded:
 
-- **Phone caller agents:** upload production call recordings in [Post Analysis](/support/docs/phone-agent/#analyze-production-calls-post-analysis). They are scored on the same metrics as live test calls.
+- **Phone caller agents:** upload production call recordings in [Post Analysis](/support/docs/phone-agent/#analyze-production-calls-post-analysis). They are scored on the same metrics as live test calls. On inbound agents, add the prompt, context, and files the recordings are graded against on the **Agent Context** page.
 - **Chat agents:** create the agent in Post mode and bulk upload production transcripts as .txt or .json files. They are graded against your own requirement documents, and replies that are out of scope or break a policy, such as a refund limit, fail even when the overall score is high.
 
 ### How Phone Testing Places Real Calls

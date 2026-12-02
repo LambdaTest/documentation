@@ -90,19 +90,19 @@ You provide the endpoint, the agent's intended behavior, and any requirement doc
 You can test a chat agent three ways. All three run the same evaluation and produce the same scored results.
 
 - **Dashboard:** create the agent, upload sources, generate scenarios, and run the evaluation. Follow the steps below.
-- **CLI:** point `testmu-a2a test` at your endpoint for a one-command run, or drive scenarios and suites from a config file. See how to [test chat agents from the terminal](/support/docs/agent-testing-cli/).
+- **CLI:** run a saved chat suite from the terminal with `agent-testing-cli`, giving the project, workflow, and suite, and optionally an endpoint profile. See how to [test chat agents from the terminal](/support/docs/agent-testing-cli/).
 - **API integration:** configure the endpoint, authentication, and request or response format directly. See how to [connect a chat agent over its API](/support/docs/chat-agent-api-integration/).
 
 ### Run a Chat Agent Test in the Dashboard
 
 Follow these seven steps in the dashboard. Each step builds on the previous one.
 
-**Step 1: Create the agent.** In the Agent Testing page, click **Create New Agent**, then fill in the form:
+**Step 1: Create the agent.** In the Agent Testing page, click **Create New Agent**. A full page opens. Fill it in:
 
 - **Agent Name** (required).
 - **Description** (optional).
-- **Agent Type** (required): select **Chat Agent**.
-- **Evaluation Mode** (required):
+- Agent type (required): pick the **Chat Agent** card.
+- **Evaluation Mode** (required), set next to the chosen card:
   - **Pre-production testing:** upload requirements, generate test scenarios, and simulate conversations against your agent.
   - **Post-production analysis:** upload requirements and production chat transcripts for a grounded evaluation. See [Grade Production Chat Transcripts](#grade-production-chat-transcripts).
 
@@ -185,8 +185,6 @@ The platform generates scenarios from your uploaded sources, in the count you ch
 
 A conversation ends when the goal is met, the maximum turn count is reached, or an unrecoverable error occurs. If your agent errors or refuses connections, each failed turn is recorded with its error, and the run stops after repeated errors. Each completed conversation is then scored. For the request and response mechanics, see how to [connect a chat agent over its API](/support/docs/chat-agent-api-integration/).
 
-Chat agents built on Gallup Intelligence are supported. The conversation is kept in a single thread, and table responses are evaluated.
-
 ## What Chat Testing Evaluates
 
 ---
@@ -206,7 +204,7 @@ The steps above don't cover these features. [Data Validation](#data-validation) 
 - **Knowledge base.** Your uploaded and linked sources become the project's own isolated knowledge base, used as the ground truth for scenario generation, conversations, and evaluation.
 - **Healthcare knowledge packs.** Packs return UMLS vocabulary codes (ICD-10-CM, SNOMED CT, LOINC), and the **Turns** tab shows which pack lookups the simulator used on each turn.
 - **Scenario settings.** Link a test profile to a scenario to run it with specific test data, and give it its own maximum conversation turns, from 1 to 100 (25 by default), which takes priority over the suite default.
-- **Endpoint profiles.** If your agent needs more than one request, such as a login or a new session before the chat, connect it with an endpoint profile instead of a single cURL command. Import a Postman collection or define it in JSON, then set up the suite setup, scenario setup, and chat phases. Variables can be static, generated, extracted with JSONPath, secret, or taken from a test profile, with retry, response caching, and timeouts. A credential in an imported collection triggers the **Move to vault** banner. See how to [set up an endpoint profile](/support/docs/chat-agent-api-integration/#set-up-an-endpoint-profile).
+- **Endpoint profiles.** If your agent needs more than one request, such as a login or a new session before the chat, connect it with an endpoint profile instead of a single cURL command. Import a Postman collection or define it in JSON, then set up the suite setup, scenario setup, and chat phases. Variables can be static, generated, extracted with JSONPath, secret, or taken from a test profile, with retry, response caching, and timeouts. A credential in an imported collection triggers the **Move to vault** banner. The reply path can count from the end of a list, such as `messages[-1].content`, so you can test agents that send back the whole conversation on every turn. See how to [set up an endpoint profile](/support/docs/chat-agent-api-integration/#set-up-an-endpoint-profile).
 - **Guided profile setup.** Import any Postman collection: the import finds the chat request, keeps only the login and lookup requests it needs, and shows you the flow to review before you save, naming gaps such as expired tokens or undefined variables with the fix. REST profiles also have a guided step editor that starts from a Postman collection or a cURL command, or builds the profile step by step.
 - **Connection checks.** **Test connection** sends a real chat message and shows the reply, with the request and response of each setup step. A profile that cannot run is caught when you save it, and every problem names the field and the fix.
 - **WebSocket chat agents.** A WebSocket endpoint profile connects a chat agent that talks over WebSocket, including agents on Genesys Web Messaging. For Genesys Web Messaging, optional profile settings collect split replies until the agent goes quiet, pause between connect messages, and add quick-reply and button labels to the reply text. WebSocket suites also run against localhost or tunnel targets.
