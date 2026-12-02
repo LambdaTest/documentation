@@ -16,6 +16,8 @@ slug: agent-assurance-ci-cd/
 canonical: https://www.testmuai.com/support/docs/agent-assurance-ci-cd/
 ---
 
+import GithubSamplesCard from '@site/src/component/GithubSamplesCard';
+
 import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 import VerifiedTag from '@site/src/component/verifiedTag';
 
@@ -83,6 +85,8 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 Use CI only after the same agent, profile, and scenarios work locally. Commit reviewed definitions and hook scripts; keep model-driven discovery and generation separate from the release gate.
 
 This recipe targets **Rook 0.1.24**. It runs an explicit suite, preserves evidence, and checks completion and verdict counts instead of interpreting a successful CLI process as a successful agent test.
+
+<GithubSamplesCard />
 
 ## Set Up CI/CD Through Prompts {#prompt-led-setup}
 

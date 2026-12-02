@@ -14,6 +14,8 @@ site_name: TestMu AI
 slug: rook-environment-and-secrets/
 canonical: https://www.testmuai.com/support/docs/rook-environment-and-secrets/
 ---
+
+import GithubSamplesCard from '@site/src/component/GithubSamplesCard';
 import VerifiedTag from '@site/src/component/verifiedTag';
 import { BRAND_URL } from '@site/src/component/BrandName';
 
@@ -83,6 +85,8 @@ A profile names the environment variables its hooks read, and why; it does not h
 
 - `rook sync` uploads profiles and hook scripts as written. A token typed into a profile, `hook_env`, or a hook script is uploaded with it.
 - `profile add` and `profile fix` show the model what you paste and what the hook prints. A pasted curl with a live token, or a hook that echoes its credentials, sends that value with the rest.
+
+<GithubSamplesCard />
 
 ## Manage Local Values
 

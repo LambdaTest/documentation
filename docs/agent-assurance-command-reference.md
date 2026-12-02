@@ -15,6 +15,8 @@ site_name: TestMu AI
 slug: agent-assurance-command-reference/
 canonical: https://www.testmuai.com/support/docs/agent-assurance-command-reference/
 ---
+
+import GithubSamplesCard from '@site/src/component/GithubSamplesCard';
 import VerifiedTag from '@site/src/component/verifiedTag';
 import { BRAND_URL } from '@site/src/component/BrandName';
 
@@ -84,6 +86,8 @@ Use `rook` to start the interactive terminal, or `rook <command>` from your shel
 Using Claude Code or another coding assistant? Describe your goal in chat with the [Rook skill](/support/docs/rook-coding-agents/#guided-skill-actions); the assistant handles these commands. This page is the explicit CLI reference, not a list of commands you must manually repeat while using a skill.
 
 <span id="command-index" />
+
+<GithubSamplesCard />
 
 ## Find a Command
 

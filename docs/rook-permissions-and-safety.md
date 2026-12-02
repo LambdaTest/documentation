@@ -14,6 +14,8 @@ site_name: TestMu AI
 slug: rook-permissions-and-safety/
 canonical: https://www.testmuai.com/support/docs/rook-permissions-and-safety/
 ---
+
+import GithubSamplesCard from '@site/src/component/GithubSamplesCard';
 import VerifiedTag from '@site/src/component/verifiedTag';
 import { BRAND_URL } from '@site/src/component/BrandName';
 
@@ -103,6 +105,8 @@ import { BRAND_URL } from '@site/src/component/BrandName';
 # Rook Permissions and Safety
 
 Rook's internal roles can call tools while discovering, generating, invoking, and verifying. Every call must be covered by a rule or approved through an interactive prompt.
+
+<GithubSamplesCard />
 
 ## Read an Interactive Permission Prompt
 

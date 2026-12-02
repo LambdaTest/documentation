@@ -16,6 +16,8 @@ slug: agent-assurance-troubleshooting/
 canonical: https://www.testmuai.com/support/docs/agent-assurance-troubleshooting/
 ---
 
+import GithubSamplesCard from '@site/src/component/GithubSamplesCard';
+
 import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 import VerifiedTag from '@site/src/component/verifiedTag';
 
@@ -104,6 +106,8 @@ update Rook, invoke the agent, rerun tests, or run paid RCA without my approval.
 This interactive <code>/doctor</code> capture is from the signed-in quickstart workspace: both services are reachable and the identity is authenticated. If <code>identity</code> or <code>auth</code> shows that you are signed out, enter <code>/login</code> first; that is the next step, not changing the target profile or rerunning scenarios.
 
 <img loading="lazy" src={require('../assets/images/rook/commands/rook-reference-doctor.png').default} alt="Rook 0.1.11 interactive doctor output showing version, log and session paths, reachable production services, and a signed-in session" width="2200" height="1644" className="doc_img"/>
+
+<GithubSamplesCard />
 
 ## Installation Problems
 

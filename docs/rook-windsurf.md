@@ -8,9 +8,13 @@ hide_title: false
 slug: rook-windsurf/
 ---
 
+import GithubSamplesCard from '@site/src/component/GithubSamplesCard';
+
 # Use Rook with Windsurf Cascade
 
 Use Windsurf Cascade to operate Rook from your agent repository: inspect the implementation, prepare a test profile, generate scenarios, and explain recorded results. The coding assistant runs Rook CLI; installing a skill does not turn Rook into an MCP server or automatically test the assistant itself.
+
+<GithubSamplesCard />
 
 ## Before You Start
 

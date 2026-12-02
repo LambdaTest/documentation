@@ -20,6 +20,8 @@ site_name: TestMu AI
 slug: agent-assurance-overview/
 canonical: https://www.testmuai.com/support/docs/agent-assurance-overview/
 ---
+
+import GithubSamplesCard from '@site/src/component/GithubSamplesCard';
 import VerifiedTag from '@site/src/component/verifiedTag';
 import { BRAND_URL } from '@site/src/component/BrandName';
 import ThemedImage from '@theme/ThemedImage';
@@ -110,6 +112,8 @@ Launch `rook` from your agent workspace to open the interactive terminal UI (TUI
 <img loading="lazy" src={require('../assets/images/rook/guides/rook-tui-get-started.png').default} alt="Rook 0.1.11 interactive startup with the pixel rook mascot and ROOK banner, the Explore, Generate, Run, and Report journey, Get Started commands, and the project chooser after sign-in" width="2200" height="1287" className="doc_img"/>
 
 This TUI capture shows a signed-in session in a new workspace, before an agent has been explored. If you are not signed in yet, enter `/login` first; then select a project with the arrow keys and Enter. The [quickstart](/support/docs/agent-assurance-quickstart/) shows the actual exploration, profile authoring, generation, approval, execution, and report screens in sequence.
+
+<GithubSamplesCard />
 
 ## Agent Assurance and Agent Testing {#conversation-testing-and-autonomous-testing}
 

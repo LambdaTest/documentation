@@ -16,6 +16,8 @@ slug: agent-assurance-run-tests/
 canonical: https://www.testmuai.com/support/docs/agent-assurance-run-tests/
 ---
 
+import GithubSamplesCard from '@site/src/component/GithubSamplesCard';
+
 import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 import VerifiedTag from '@site/src/component/verifiedTag';
 
@@ -85,6 +87,8 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 > **Use a test target:** Rook does not undo the target agent's actions. Refunds, messages, tickets, deployments, database updates, and file writes are real.
 >
 > Point every run at a test or staging environment.
+
+<GithubSamplesCard />
 
 ## Preflight Checklist
 

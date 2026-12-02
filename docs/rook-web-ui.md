@@ -13,6 +13,8 @@ slug: rook-web-ui/
 canonical: https://www.testmuai.com/support/docs/rook-web-ui/
 ---
 
+import GithubSamplesCard from '@site/src/component/GithubSamplesCard';
+
 # Review Rook Tests in the Local and Hosted UIs
 
 Rook has two browser-based review interfaces: a **local UI** served by the CLI and a **hosted Web UI** for synchronized project history. Both are read-only. Use the CLI to create, change, and run tests; opening either UI does not invoke your target or publish local changes.
@@ -26,6 +28,8 @@ Browser screenshots show only the visible webpage, without browser controls or d
 :::note Local UI rollout
 The redesigned local UI below ships in public releases from **0.1.6** and was checked again in **0.1.7**. Since 0.1.11 both viewers add the **Attack intent** and **Coverage gaps** panels described below. Public 0.1.5 and earlier have the single-page viewer. If your screen differs, check `rook --version` and [available public updates](/support/docs/rook-installation/), or see [the earlier layout](#earlier-local-ui) below.
 :::
+
+<GithubSamplesCard />
 
 ## Choose Your UI {#choose-your-ui}
 

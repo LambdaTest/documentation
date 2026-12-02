@@ -17,6 +17,8 @@ site_name: TestMu AI
 slug: agent-assurance-quickstart/
 canonical: https://www.testmuai.com/support/docs/agent-assurance-quickstart/
 ---
+
+import GithubSamplesCard from '@site/src/component/GithubSamplesCard';
 import VerifiedTag from '@site/src/component/verifiedTag';
 import { BRAND_URL } from '@site/src/component/BrandName';
 
@@ -94,6 +96,8 @@ Install → launch Rook → sign in → select a project
 The interactive workflow and terminal screenshots were tested with **Rook 0.1.11** on October 13, 2026. Discovery, profile generation, scenario generation, and judging use Agent Assurance credits; even a small suite can involve several model calls. Review the proposed work and credit balance before approving it. Since 0.1.13, Rook also checks your organization's Agent Assurance plan before any model call or credit spend. On a plan without Rook cloud, such as Starter, step 5's `/sync` is refused with an upgrade link and the run continues on this machine only; see [plan refusals](/support/docs/agent-assurance-troubleshooting/#plan-refusals). The browser examples below are separately identified saved runs.
 
 Already have a live agent? Follow the same sequence with your own [source or requirements](/support/docs/agent-assurance-connect-and-explore-agents/) and [invocation profile](/support/docs/rook-profiles-and-hooks/#add-a-profile-interactively).
+
+<GithubSamplesCard />
 
 ## Install Rook {#install-and-authenticate-the-cli}
 

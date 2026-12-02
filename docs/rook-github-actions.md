@@ -8,9 +8,13 @@ toc_max_heading_level: 2
 slug: rook-github-actions/
 ---
 
+import GithubSamplesCard from '@site/src/component/GithubSamplesCard';
+
 # Run Rook in GitHub Actions
 
 Run a reviewed Rook suite from a manually triggered GitHub Actions workflow. This example uses the public CLI, a protected environment, explicit scenario selection, and evidence upload even when the gate fails. It does not install a coding-agent skill or require a dedicated Rook action.
+
+<GithubSamplesCard />
 
 ## Set This Up with a Coding Agent {#prompt-led-setup}
 
