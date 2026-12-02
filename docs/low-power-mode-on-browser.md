@@ -121,11 +121,11 @@ To unlock this feature, purchase or upgrade to the required [plan](https://www.t
 
 - **iOS enabled:**
 
-<img loading="lazy" src={require('../assets/images/real-device-app-testing/low-power-mode-enabled-ios.png').default} className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/real-device-app-testing/low-power-mode-enabled-ios.png').default} alt="Low Power Mode enabled on an iOS real device" className="doc_img"/>
 
 - **Android enabled:**
 
-<img loading="lazy" src={require('../assets/images/real-device-app-testing/battery-saver-mode-enabled-android.png').default} className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/real-device-app-testing/battery-saver-mode-enabled-android.png').default} alt="Battery Saver Mode enabled on an Android real device" className="doc_img"/>
 
 :::info
 - Disabling the mode is always allowed and has no restrictions.

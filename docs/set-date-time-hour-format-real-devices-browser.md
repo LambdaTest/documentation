@@ -103,11 +103,11 @@ This makes it easy to reproduce time-bound web flows, verify regional formatting
 
 **Step 4:** Select **Set Date and Time** to bring up the configuration modal.
 
-<img loading="lazy" src={require('../assets/images/real-device-app-testing/set-date-and-time-pic1.png').default} className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/real-device-app-testing/set-date-and-time-pic1.png').default} alt="iOS Settings panel in the left sidebar of a real device session with the Set date and Time option highlighted" className="doc_img"/>
 
 **Step 5:** Adjust the **date**, **time**, and **hour format** in the modal, then click **Update** to push the changes to the live device.
 
-<img loading="lazy" src={require('../assets/images/real-device-app-testing/set-date-and-time-pic-last.png').default} className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/real-device-app-testing/set-date-and-time-pic-last.png').default} alt="Set Date and Time modal with a custom date, time and 12-hour format filled in, ready to Update on the real device" className="doc_img"/>
 
 :::note
 A few Android models, mainly those from **Motorola, Xiaomi, Oppo, and other Chinese OEMs**, don't allow the clock to be changed. On those devices the modal shows a **Not Supported** message instead of the editable fields.
@@ -118,7 +118,7 @@ A few Android models, mainly those from **Motorola, Xiaomi, Oppo, and other Chin
 
 ## What You Can Configure
 
-<img loading="lazy" src={require('../assets/images/real-device-app-testing/set-date-and-time-pic2.png').default} className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/real-device-app-testing/set-date-and-time-pic2.png').default} alt="Set Date and Time modal showing the automatic toggle, Date, Time and Time Format controls" className="doc_img"/>
 
 The modal exposes four controls for simulating different date and time scenarios:
 
@@ -127,7 +127,7 @@ The modal exposes four controls for simulating different date and time scenarios
 - **Disabled:** the manual fields unlock so you can enter your own values.
 - You must switch this off before editing the date or time by hand.
 
-<img loading="lazy" src={require('../assets/images/real-device-app-testing/set-date-and-time-pic4.png').default} className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/real-device-app-testing/set-date-and-time-pic4.png').default} alt="Set Date and Time Automatically toggle switched on, with the manual date and time fields disabled" className="doc_img"/>
 
 
 ### 2. Date
@@ -136,7 +136,7 @@ The modal exposes four controls for simulating different date and time scenarios
 - Any day in the past, or more than a week ahead, is **greyed out** and can't be picked.
 - The **Apply** button activates only once a valid date is chosen.
 
-<img loading="lazy" src={require('../assets/images/real-device-app-testing/set-date-and-time-pic3.png').default} className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/real-device-app-testing/set-date-and-time-pic3.png').default} alt="Set Date calendar picker that allows only dates within the next seven days, with other days greyed out" className="doc_img"/>
 
 
 ### 3. Time
@@ -149,7 +149,7 @@ The modal exposes four controls for simulating different date and time scenarios
 - Choosing 12-hour reveals the AM/PM control in the time picker.
 - Choosing 24-hour hides the AM/PM control automatically.
 
-<img loading="lazy" src={require('../assets/images/real-device-app-testing/set-date-and-time-pic-5.png').default} className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/real-device-app-testing/set-date-and-time-pic-5.png').default} alt="Set Date and Time modal with the Time Format set to 24 hrs and the time shown without AM/PM" className="doc_img"/>
 
 
 ## Platform Support

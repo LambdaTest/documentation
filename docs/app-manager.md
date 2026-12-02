@@ -99,16 +99,16 @@ To access the App Manager in <BrandName />:
 
 
 **Step 2:** Click on the **App Manager** CTA.
-<img loading="lazy" src={require('../assets/images/real-device-app-testing/APP_MANAGER_CTA.png').default} className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/real-device-app-testing/APP_MANAGER_CTA.png').default} alt="App Manager button on the Real Device App Testing dashboard" className="doc_img"/>
 
 **Step 3:** This will open the **App Manager** in a new tab. 
-<img loading="lazy" src={require('../assets/images/real-device-app-testing/APP_MANAGER_MAIN_SCREEN.png').default} className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/real-device-app-testing/APP_MANAGER_MAIN_SCREEN.png').default} alt="App Manager main screen opened in a new tab" className="doc_img"/>
 
 ## Uploading Apps on App Manager
 
 In the **App Manager** window, users can **upload mobile app** files Either by click **“Click to upload”**  or **drag and drop your file** into the upload box.
 
-<img loading="lazy" src={require('../assets/images/real-device-app-testing/APP_MANAGER_FILE_UPLOAD.png').default} className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/real-device-app-testing/APP_MANAGER_FILE_UPLOAD.png').default} alt="App Manager upload box for uploading a mobile app file by click or drag and drop" className="doc_img"/>
 
 ---
 :::note
@@ -147,7 +147,7 @@ Once your apps are uploaded, you can easily search and filter them using the too
 
     - Both **Android** and **iOS** apps together
 
-<img loading="lazy" src={require('../assets/images/real-device-app-testing/APP_MANAGER_FILTER_SEARCH_BAR.png').default} className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/real-device-app-testing/APP_MANAGER_FILTER_SEARCH_BAR.png').default} alt="App Manager search bar and platform filter for Android and iOS apps" className="doc_img"/>
 
 ---
 ## Version Control
@@ -156,23 +156,23 @@ Once your apps are uploaded, you can easily search and filter them using the too
 - When you click on an app name in the file bundle section, a **App Card** opens.
 - This **App Card** displays all versions of the selected app that have been uploaded.
 
-<img loading="lazy" src={require('../assets/images/real-device-app-testing/APP_MANAGER_APP_CARD.png').default} className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/real-device-app-testing/APP_MANAGER_APP_CARD.png').default} alt="App Card listing all uploaded versions of the selected app" className="doc_img"/>
 - The **most recent version** appears at the top, with older versions listed below.
 - Users can:
   -  **Search** through the uploaded App versions.
   -  Run any version by clicking the **Green Run** button or recent version by clicking on **Run App**.
 
-<img loading="lazy" src={require('../assets/images/real-device-app-testing/APP_MANAGER_VERSION_CONTROL.png').default} className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/real-device-app-testing/APP_MANAGER_VERSION_CONTROL.png').default} alt="App version list with search, the green Run button and Run App" className="doc_img"/>
 ---
 
 ### Release Notes for Versions
 For each app version, you can add multiline release notes to help differentiate between multiple builds.
 - To add release notes, open the three dots menu on the desired version in the App Card and click Version Details.
-<img loading="lazy" src={require('../assets/images/real-device-app-testing/App_Manager_r1.png').default} className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/real-device-app-testing/App_Manager_r1.png').default} alt="Version Details option in the three dots menu of an app version in the App Card" className="doc_img"/>
 - Inside Version Details, you’ll see an option to enter release notes.
-<img loading="lazy" src={require('../assets/images/real-device-app-testing/App_Manager_r2.png').default} className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/real-device-app-testing/App_Manager_r2.png').default} alt="Version Details dialog with a field to enter release notes" className="doc_img"/>
 - Once added, a notes icon appears on the version. On hover, the release note is shown directly from the App Card. 
-<img loading="lazy" src={require('../assets/images/real-device-app-testing/App_Manager_r3.png').default} className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/real-device-app-testing/App_Manager_r3.png').default} alt="Release notes shown on hover over the notes icon of an app version" className="doc_img"/>
 
 :::info
 - Maximum release notes length is upto 500 characters.
@@ -188,7 +188,7 @@ Once a specific version is selected:
  **Step 1:** Click the **Run App** button beside the version you want to test.
 
  **Step 2** This action redirects you to the **Real Device App Testing** screen 
-<img loading="lazy" src={require('../assets/images/real-device-app-testing/APP_MANAGER_RUN_TEST.png').default} className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/real-device-app-testing/APP_MANAGER_RUN_TEST.png').default} alt="Real Device App Testing screen opened after clicking Run App in App Manager" className="doc_img"/>
 
  **Step 3** A list of available Real devices is displayed. Click on the device you want to use for testing.
 
