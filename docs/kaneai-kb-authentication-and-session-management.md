@@ -110,14 +110,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Step-by-Step: Testing a TOTP Login Flow",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "-- Login with username/password first --\ntype \"admin@example.com\" in the email field\ntype {{secret.admin_password}} in the password field\nclick \"Sign In\"\n\n-- MFA screen appears --\nwait for 3 seconds\nenter {{totp}} in the verification code field\nclick \"Verify\"\n\n-- Authenticated --\nwait for 5 seconds\nassert the current URL contains \"/dashboard\"\nassert \"Welcome, Admin\" is visible"
+        "text": "-- Login with username/password first --\ntype \"admin@example.com\" in the email field\ntype {{secrets.admin_password}} in the password field\nclick \"Sign In\"\n\n-- MFA screen appears --\nwait for 3 seconds\nenter {{totp}} in the verification code field\nclick \"Verify\"\n\n-- Authenticated --\nwait for 5 seconds\nassert the current URL contains \"/dashboard\"\nassert \"Welcome, Admin\" is visible"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "TOTP smart variables work identically on mobile tests",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "type {{env.login_email}} in the email field\ntype {{secret.login_password}} in the password field\nclick \"Login\"\nwait for 3 seconds\nenter {{totp}} in the OTP field\nclick \"Verify\""
+        "text": "type {{env.login_email}} in the email field\ntype {{secrets.login_password}} in the password field\nclick \"Login\"\nwait for 3 seconds\nenter {{totp}} in the OTP field\nclick \"Verify\""
       },
       {
         "@type": "SoftwareSourceCode",
@@ -249,7 +249,7 @@ Store passwords securely using KaneAI Secrets (backed by HashiCorp Vault):
 
 1. Go to [KaneAI Variables](https://www.testmuai.com/login/?redirectTo=https://kaneai.lambdatest.com/variables)
 2. Create a secret variable for the password
-3. Reference it in your test: `type {{secret.admin_password}} in the password field`
+3. Reference it in your test: `type {{secrets.admin_password}} in the password field`
 
 Secrets are:
 - Encrypted at rest and in transit
@@ -273,7 +273,7 @@ KaneAI has native TOTP support, which means you can test applications protected 
 1. Start a web authoring session
 2. Type `/` and select **Add TOTP Authentication Key**
 3. Enter the Base32 secret key (the one you'd normally scan as a QR code in an authenticator app)
-4. You can also use a TestMu AI secret: `{{secret.totp_key}}`
+4. You can also use a TestMu AI secret: `{{secrets.totp_key}}`
 5. Click **Save**
 6. A smart variable (e.g., `{{totp}}`) is generated
 
@@ -284,7 +284,7 @@ KaneAI has native TOTP support, which means you can test applications protected 
 ```
 -- Login with username/password first --
 type "admin@example.com" in the email field
-type {{secret.admin_password}} in the password field
+type {{secrets.admin_password}} in the password field
 click "Sign In"
 
 -- MFA screen appears --
@@ -310,7 +310,7 @@ TOTP smart variables work identically on mobile tests:
 
 ```
 type {{env.login_email}} in the email field
-type {{secret.login_password}} in the password field
+type {{secrets.login_password}} in the password field
 click "Login"
 wait for 3 seconds
 enter {{totp}} in the OTP field

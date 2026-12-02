@@ -8,11 +8,15 @@ hide_title: false
 slug: rook-antigravity-ide/
 ---
 
+import GithubSamplesCard from '@site/src/component/GithubSamplesCard';
+
 # Use Rook with Antigravity IDE
 
 Use Antigravity IDE's agent side panel to work through a Rook test in your agent repository. The assistant can inspect code, propose a profile and scenarios, and use Rook CLI after you approve the operations. The Rook skill is an instruction bundle, not an editor extension or MCP server; it does not make the IDE itself the test target.
 
 This page covers the standalone **Antigravity IDE**. For the terminal client (`agy`), use [Antigravity CLI](/support/docs/rook-antigravity-cli/). Google documents Antigravity 2.0 and IDE extensions separately; do not assume every interface has the same controls. Google also currently directs enterprise customers to Antigravity 2.0 or CLI rather than the standalone IDE. See the [IDE overview](https://antigravity.google/docs/ide/overview/).
+
+<GithubSamplesCard />
 
 ## Before You Start
 

@@ -8,11 +8,15 @@ hide_title: false
 slug: rook-coding-agents/
 ---
 
+import GithubSamplesCard from '@site/src/component/GithubSamplesCard';
+
 # Use Rook with Coding Agents
 
 The Rook skill teaches a coding assistant to use Rook CLI to test an AI agent in your repository. You describe the testing goal; the assistant follows Rook's setup, execution, permission, and evidence workflow. You still review the target, spending, and real-world effects before execution.
 
 The skill is **not** the Rook executable, an editor extension, or a Rook MCP server. Install the [public CLI](/support/docs/rook-installation/) separately. Testing the coding assistant itself also requires a suitable agent profile; installing this skill alone does not configure that target.
+
+<GithubSamplesCard />
 
 ## Choose Your Client
 

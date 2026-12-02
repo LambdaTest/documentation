@@ -16,6 +16,8 @@ site_name: TestMu AI
 slug: rook-installation/
 canonical: https://www.testmuai.com/support/docs/rook-installation/
 ---
+
+import GithubSamplesCard from '@site/src/component/GithubSamplesCard';
 import VerifiedTag from '@site/src/component/verifiedTag';
 import { BRAND_URL } from '@site/src/component/BrandName';
 import ThemedImage from '@theme/ThemedImage';
@@ -94,6 +96,8 @@ The latest public release checked on November 30, 2026 is [v0.1.24](https://gith
 | macOS or Linux, arm64 or x64 | [Homebrew](#install-with-homebrew), [shell installer](#install-with-the-shell-installer), or [npm](#install-with-npm) |
 | Windows x64 with PowerShell | [Native Windows setup](#windows) using npm |
 | Windows with a Linux-based toolchain | [WSL setup](#windows-wsl) using the Linux installer |
+
+<GithubSamplesCard />
 
 ## Prerequisites
 
