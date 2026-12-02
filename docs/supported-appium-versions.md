@@ -120,7 +120,7 @@ To configure the Appium version for your tests on <BrandName />, use the `appium
 |-------------------|--------------------|-----------------|----------------|
 | Android (All) | 1.21.0, 1.22.0, 1.22.3, 2.0.0, 2.1.3, 2.2.1, 2.3.0, 2.4.1, 2.5.4, 2.6.0, 2.10.3, 2.11.2, 2.11.4, 2.12.1, 3.0.2, 3.5.2, 3.9.0 | 2.2.1 | 2.3.0 |
 | iOS (12, 13, 14) | 1.22.3, 2.0.0, 2.1.3, 2.2.1 | 2.2.1 | 2.2.1 |
-| iOS (15, 16, 17, 18, 26, 27) | 1.22.3, 2.0.0, 2.1.3, 2.2.1, 2.3.0, 2.4.1, 2.5.4, 2.6.0, 2.10.3, 2.11.2, 2.11.4, 2.12.1, 3.0.2, 3.5.2 | 2.2.1 | 2.3.0 |
+| iOS (15, 16, 17, 18, 26, 27) | 1.22.3, 2.0.0, 2.1.3, 2.2.1, 2.3.0, 2.4.1, 2.5.4, 2.6.0, 2.10.3, 2.11.2, 2.11.4, 2.12.1, 3.0.2, 3.5.2, 3.9.0 | 2.2.1 | 2.3.0 |
 | fireos | 1.21.0, 1.22.0, 1.22.3, 2.0.0, 2.1.3, 2.2.1, 2.3.0 | 2.2.1 | 2.3.0 |
 | tvos | 1.22.3, 2.2.1 | 1.22.3 | 1.22.3 |
 
@@ -166,7 +166,7 @@ Each Appium version maps to specific iOS and Android driver versions. Use the ta
 | 2.12.1         | appium-xcuitest-driver@7.28.3  | appium-uiautomator2-driver@3.8.0      |
 | 3.0.2          | appium-xcuitest-driver@7.28.3  | appium-uiautomator2-driver@3.8.0      |
 | 3.5.2          | appium-xcuitest-driver@12.22.2 | appium-uiautomator2-driver@8.7.0      |
-| 3.9.0          | -                              | appium-uiautomator2-driver@8.7.2      |
+| 3.9.0          | appium-xcuitest-driver@12.22.8 | appium-uiautomator2-driver@8.7.2      |
 
 :::note 
 - If a user passes any Appium version other than the mentioned versions, appropriate error will be thrown.
