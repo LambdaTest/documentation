@@ -1509,7 +1509,6 @@ module.exports = {
         ],
       },
       "troubleshooting-ios-apps",
-      "entitlements",
     ],
   ],
 
@@ -3200,6 +3199,7 @@ module.exports = {
               "appium-ios-app-settings",
               "ios-keychain-cleanup",
               "group-folder-redirects",
+              "ios-entitlements",
               "adb-commands-support",
               "login-google-android",
               "disable-screenshot-block",
