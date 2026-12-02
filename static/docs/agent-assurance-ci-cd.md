@@ -4,7 +4,7 @@
 
 Use CI only after the same agent, profile, and scenarios work locally. Commit reviewed definitions and hook scripts; keep model-driven discovery and generation separate from the release gate.
 
-This recipe targets **Rook 0.1.24**. It runs an explicit suite, preserves evidence, and checks completion and verdict counts instead of interpreting a successful CLI process as a successful agent test.
+This recipe targets **Rook 0.1.26**. It runs an explicit suite, preserves evidence, and checks completion and verdict counts instead of interpreting a successful CLI process as a successful agent test.
 
 ## Set Up CI/CD Through Prompts {#prompt-led-setup}
 
@@ -100,18 +100,18 @@ Do not run untrusted pull-request hook scripts with repository secrets. Use a re
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/LambdaTest/rook/main/install.sh \
-| bash -s -- --version 0.1.24 --dir "$RUNNER_TEMP/rook-bin"
+| bash -s -- --version 0.1.26 --dir "$RUNNER_TEMP/rook-bin"
 export PATH="$RUNNER_TEMP/rook-bin:$PATH"
 rook --version
 ```
 
 RUNNER_TEMP is a GitHub Actions runner variable. On another CI platform, substitute its job-specific temporary directory. The installer uses public releases and verifies their SHA-256 checksums; no source-repository token is required.
 
-See [release notes](https://github.com/LambdaTest/rook/releases/tag/v0.1.24) before changing the pin.
+See [release notes](https://github.com/LambdaTest/rook/releases/tag/v0.1.26) before changing the pin.
 
 ## Authenticate Without a Browser
 
-Provide LT_USERNAME and LT_ACCESS_KEY from your CI secret manager. Rook 0.1.24 accepts this pair for unattended authentication; a copied personal OAuth credential directory is not required.
+Provide LT_USERNAME and LT_ACCESS_KEY from your CI secret manager. Rook 0.1.26 accepts this pair for unattended authentication; a copied personal OAuth credential directory is not required.
 
 ```bash
 export ROOK_ENV=prod
@@ -145,9 +145,12 @@ A normal run needs a synchronized version. An intentional --test run stays off t
 Unattended commands cannot answer permission prompts. Use the exact rule Rook requested during your local rehearsal:
 
 ```bash
+run_code=0
 rook run --only SC-001,SC-004,SC-014 \
 --profile staging --concurrency 1 --name release-gate \
---allow '<exact-reviewed-rule>' --json > rook-run.json
+--allow '<exact-reviewed-rule>' --json > rook-run.json || run_code=$?
+# 2 means the run finished and a scenario failed; the check below reports it.
+if [ "$run_code" -ne 0 ] && [ "$run_code" -ne 2 ]; then exit "$run_code"; fi
 ```
 
 Replace the rule placeholder with the actual tool-and-target rule for your hook. Repeat --allow if several operations are required. HTTP, command, and MCP integrations do not necessarily request the same rule.
@@ -160,7 +163,7 @@ Use an explicit shell error policy, such as set -euo pipefail in Bash. Do not us
 
 rook run --json produces one JSON document on stdout, not NDJSON; see [structured output](/support/docs/agent-assurance-command-reference/#structured-output-and-progress) for the other commands that do. The document includes ok, run_id, halted, and, when available, report.totals.
 
-A process exit code of zero is **not** an agent-quality gate. The current run/report paths do not implement the older documented 0/1/2/3/4 verdict mapping. A halted run or a run with failed verdicts can still produce an outcome document. Inspect its contents.
+A process exit code of zero is **not** an agent-quality gate: a halted run, or one whose only problems are Unable to Verify results, can still exit 0. Since 0.1.26, a run that finished with a failed scenario exits 2 and still writes its outcome document. Inspect its contents.
 
 Save this as check-rook-result.cjs and run it after the command above:
 
