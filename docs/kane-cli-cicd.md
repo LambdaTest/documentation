@@ -200,6 +200,8 @@ Pass credentials directly on the run command using environment variables from yo
 
 Get your username and access key from the <BrandName /> [dashboard](https://www.testmuai.com/login/?redirectTo=https://accounts.lambdatest.com/dashboard) > **Credentials**.
 
+New to GitHub's secret scopes? See how [GitHub Actions secrets](https://www.testmuai.com/blog/github-actions-secrets/) work.
+
 ## Exit Codes
 
 | Code | Meaning | Pipeline Behavior |

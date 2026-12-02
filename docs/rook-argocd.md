@@ -8,9 +8,13 @@ toc_max_heading_level: 2
 slug: rook-argocd/
 ---
 
+import GithubSamplesCard from '@site/src/component/GithubSamplesCard';
+
 # Verify Agent Deployments with Rook and Argo CD
 
 Run Rook as a Kubernetes Job after Argo CD has applied an application and its resources are healthy. This is a post-deployment assurance check, not a CI build job or an Argo Workflows template. A failed Rook gate marks the sync operation failed; it does not automatically undo the deployment.
+
+<GithubSamplesCard />
 
 ## Set This Up with a Coding Agent {#prompt-led-setup}
 

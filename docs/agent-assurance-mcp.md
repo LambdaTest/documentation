@@ -16,6 +16,8 @@ slug: agent-assurance-mcp/
 canonical: https://www.testmuai.com/support/docs/agent-assurance-mcp/
 ---
 
+import GithubSamplesCard from '@site/src/component/GithubSamplesCard';
+
 import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 import VerifiedTag from '@site/src/component/verifiedTag';
 
@@ -176,6 +178,8 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 Rook uses MCP primarily as an evidence source. A judge can call an approved read-only tool to confirm that a ticket, refund, pull request, or other effect exists, rather than trusting the tested agent's claim.
 
 Exploration also records MCP servers declared by the target agent. These declarations are evidence about the target, and Rook never silently replaces or rewrites them.
+
+<GithubSamplesCard />
 
 ## List Servers
 

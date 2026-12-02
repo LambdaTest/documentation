@@ -14,6 +14,8 @@ site_name: TestMu AI
 slug: rook-workspace-files/
 canonical: https://www.testmuai.com/support/docs/rook-workspace-files/
 ---
+
+import GithubSamplesCard from '@site/src/component/GithubSamplesCard';
 import VerifiedTag from '@site/src/component/verifiedTag';
 import { BRAND_URL } from '@site/src/component/BrandName';
 
@@ -96,6 +98,8 @@ import { BRAND_URL } from '@site/src/component/BrandName';
 # Rook Workspace Files
 
 Rook uses plain files rather than a hidden workspace database. That makes agents, test definitions, profiles, and evidence packs available for normal review, diffing, editing, and version control.
+
+<GithubSamplesCard />
 
 ## Repository Tree
 

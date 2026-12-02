@@ -8,9 +8,13 @@ toc_max_heading_level: 2
 slug: rook-jenkins/
 ---
 
+import GithubSamplesCard from '@site/src/component/GithubSamplesCard';
+
 # Run Rook in Jenkins
 
 Use a Jenkins declarative Pipeline to run a reviewed Rook suite and archive its results. Jenkins executes the CLI directly; no coding assistant, skill package, or Rook-specific Jenkins plugin is required.
+
+<GithubSamplesCard />
 
 ## Set This Up with a Coding Agent {#prompt-led-setup}
 

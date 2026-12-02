@@ -12,6 +12,8 @@ keywords:
   - evidence based agent evaluation
 slug: rook-features/
 ---
+
+import GithubSamplesCard from '@site/src/component/GithubSamplesCard';
 import { BRAND_URL } from '@site/src/component/BrandName';
 
 
@@ -75,6 +77,8 @@ import { BRAND_URL } from '@site/src/component/BrandName';
 # Rook Features
 
 Rook combines a guided terminal interface with a scriptable CLI. Both surfaces run the same commands and write the same local evidence. Its prompt-based profile author and lifecycle hooks can reach agents that need custom authentication, sessions, CLIs, asynchronous calls, or delayed evidence collection.
+
+<GithubSamplesCard />
 
 ## Feature Map
 
