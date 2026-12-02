@@ -75,7 +75,7 @@ Execution calls the real target and can spend Agent Assurance credits. Review th
 
 ## What Makes the Job Pass
 
-The shared script selects the project, agent, and profile; syncs the reviewed agent; and runs only the selected scenarios. It checks the process status, `halted`, `discarded`, and the run ID, then fetches **that run's** JSON report.
+The shared script selects the project, agent, and profile; syncs the reviewed agent; and runs only the selected scenarios. It checks the process status, `halted`, `discarded`, and the run ID, then fetches **that run's** JSON report. Exit 2 means the run finished with a failed scenario, so the script still reads that report and the job stays red.
 
 This example deliberately uses a **strict release policy**: every selected scenario must pass, with no Unable to Verify, unjudged, skipped/not-run, unrunnable, or compromised results. Missing fields, malformed JSON, a mismatched run ID, or an unexpected scenario count fail closed. A command exit of zero by itself is insufficient.
 
@@ -116,7 +116,7 @@ Download the [Dockerfile](/support/resources/rook/rook.Dockerfile) and save it a
 
 ```dockerfile
 FROM debian:bookworm-slim
-ARG ROOK_VERSION=0.1.24
+ARG ROOK_VERSION=0.1.26
 RUN apt-get update && apt-get install -y --no-install-recommends \
 bash ca-certificates curl jq tar gzip git \
 && curl -fsSL https://raw.githubusercontent.com/LambdaTest/rook/main/install.sh \

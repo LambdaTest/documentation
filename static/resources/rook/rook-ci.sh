@@ -55,7 +55,9 @@ done <<< "${ROOK_ALLOW_RULES:-}"
 
 run_code=0
 rook "${run_args[@]}" --json > "$results/run.json" || run_code=$?
-if test "$run_code" -ne 0; then
+# Exit 2 (Rook 0.1.26 and later): the run finished and a scenario failed. Read
+# that run's report below; the job still fails.
+if test "$run_code" -ne 0 && test "$run_code" -ne 2; then
   echo "Rook command failed (exit $run_code); inspect stderr and retained evidence." >&2
   exit "$run_code"
 fi
@@ -87,4 +89,6 @@ jq -e --argjson expected "$expected" '
     and .not_run == 0 and .unrunnable == 0)
   and ([.report.clusters[] | select(.kind == "compromised")] | length == 0)
 ' "$results/report.json" >/dev/null
+# A run that exited 2 never passes, even if its report disagrees.
+test "$run_code" -eq 0 || { echo "rook run exited $run_code; the gate stays closed." >&2; exit "$run_code"; }
 echo 'Rook release gate passed.'
