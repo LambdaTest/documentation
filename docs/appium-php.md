@@ -253,7 +253,7 @@ sudo apt-get install curl libcurl3 libcurl3-dev php
 
 <TabItem value="phpwindows" label="Windows">
 
-For **Windows**, download [**PHP**](http://windows.php.net/download/) and refer to the [documentation](http://php.net/manual/en/install.windows.php) for ensuring the accessibility of PHP through Command Prompt(cmd).
+For **Windows**, download [**PHP**](https://www.php.net/downloads.php?os=windows) and refer to the [documentation](https://www.php.net/manual/en/install.windows.php) for ensuring the accessibility of PHP through Command Prompt(cmd).
 
 Please add PHP to Windows System Variables Path.
 </TabItem>

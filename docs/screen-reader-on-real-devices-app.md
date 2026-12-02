@@ -106,11 +106,11 @@ To unlock this feature, purchase or upgrade to the required [plan](https://www.t
 
 > Make sure the device supports accessibility features, look for the **Accessibility icon** next to the device name.
 
-<img loading="lazy" src={require('../assets/images/real-device-app-testing/Acessiblity_Phone_selection.png').default} className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/real-device-app-testing/Acessiblity_Phone_selection.png').default} alt="App Testing device list with the Accessibility icon shown next to a supported Android device" className="doc_img"/>
 
 **Step 3:** After the session starts, open the **Screen Reader** option from the sidebar and use the **toggle to enable or disable the TalkBack** functionality.
 
-<img loading="lazy" src={require('../assets/images/real-device-app-testing/Accessiblity_TalkBack_toggle.png').default} className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/real-device-app-testing/Accessiblity_TalkBack_toggle.png').default} alt="Screen Reader option in the session sidebar with the TalkBack toggle" className="doc_img"/>
 
 ## Supported Devices
 

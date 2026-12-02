@@ -125,7 +125,7 @@ kane-cli explore run --project <project-id> --url https://app.example.com \
 
 - `--deps` always needs `--allow-domain`: name every host it signs in or writes on, the `--url`'s own host too if
   that's where it signs in (`--allow-domain app.example.com`). Use a project of its own: one project explores one URL.
-- You can also keep the values in `.testmuai/variables/*.json` (see [Variables & context](/support/docs/kane-cli-variables-and-context/)).
+- You can also keep the values in `.testmuai/variables/*.json` (see [Variables & context](https://www.testmuai.com/docs/kane-cli-variables-and-context)).
   Only the names your `--prompt` and `--deps` use are sent. Names are letters, digits and `_` (`login_email`, not
   `login-email`); `LT_USERNAME` and `LT_ACCESS_KEY` are taken.
 - **Secrets** (`"secret": true`) go to your **HyperExecute Secrets**. Other values go to your organisation's Test
@@ -308,7 +308,7 @@ In a folder that's already linked to the project, `kane-cli context pull` is eno
 - Each test arrives with no recorded steps yet, so its **first run** writes them in a real browser. That takes
   minutes and uses more credits than a replay. Later runs replay the steps for far fewer.
 - These tests run in Google Chrome on your machine, so install it first (if kane-cli can't find it, see
-  [Chrome failed to launch](/support/docs/kane-cli-troubleshooting/#chrome-failed-to-launch)).
+  [Chrome failed to launch](https://www.testmuai.com/docs/kane-cli-troubleshooting#chrome-failed-to-launch)).
 - Open a test to see what it checks, then run the ones you want: `kane-cli testrun run .testmuai/tests/<name>_test.md`.
   `kane-cli cover` then shows the project's coverage, the exploration's use-cases included.
 

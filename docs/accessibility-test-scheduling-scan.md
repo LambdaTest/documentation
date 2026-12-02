@@ -141,14 +141,14 @@ Scheduled scans are supported on **desktop only**. You can schedule scans for we
 - Open the Accessibility Testing Dashboard.
 - Click the “Scheduled Scan” option from the menu.
 
-<img loading="lazy" src={require('../assets/images/accessibility-testing/schedule-scan/1.png').default} className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/accessibility-testing/schedule-scan/1.png').default} alt="Scheduled Scan option in the Accessibility Testing dashboard menu" className="doc_img"/>
 
 ## Step 2: Configure the Scan
 - Enter the Scan Name for identification.
 - Select the desired WCAG version for compliance.
 - Optionally open **Evaluation Rules** beside the WCAG selector to switch off individual rules or whole categories for every run of this schedule. Rules outside the selected WCAG version are not shown in the panel or in the report's Applied Settings, and at least one rule must stay on. See [Rule and Category Exclusion in DevTools and Scheduled Scans](/support/docs/accessibility-devtools-rule-exclusion/).
 
-<img loading="lazy" src={require('../assets/images/accessibility-testing/schedule-scan/2.png').default} className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/accessibility-testing/schedule-scan/2.png').default} alt="Scheduled scan setup with Scan Name and WCAG version fields" className="doc_img"/>
 
 ## Step 3. Add Pages for the Scan
 
@@ -157,19 +157,19 @@ Scheduled scans are supported on **desktop only**. You can schedule scans for we
 <TabItem value="sitemap" label="Extract URLs from Sitemap" default>
 - Enter your domain URL or XML sitemap URL
 - Click on the Fetch Sitemap button to extract all the URLs
-<img loading="lazy" src={require('../assets/images/accessibility-testing/schedule-scan/3.2.png').default} className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/accessibility-testing/schedule-scan/3.2.png').default} alt="Fetch Sitemap option to extract URLs from a domain or XML sitemap for a scheduled scan" className="doc_img"/>
 </TabItem>
 
 <TabItem value="manual" label="Add URLs Manually" default>
 - In the Add Pages field, input individual URLs.
 - Click Add for each URL.
-<img loading="lazy" src={require('../assets/images/accessibility-testing/schedule-scan/3.1.png').default} className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/accessibility-testing/schedule-scan/3.1.png').default} alt="Add Pages field for adding URLs manually to a scheduled scan" className="doc_img"/>
 </TabItem>
 
 <TabItem value="csv" label="Upload URLs via CSV" default>
 - Prepare a CSV file with the list of URLs.
 - Click Upload CSV to import the file.
-<img loading="lazy" src={require('../assets/images/accessibility-testing/schedule-scan/3.3.png').default} className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/accessibility-testing/schedule-scan/3.3.png').default} alt="Upload CSV option to import a list of URLs into a scheduled scan" className="doc_img"/>
 </TabItem>
 
 </Tabs>
@@ -180,7 +180,7 @@ Scheduled scans are supported on **desktop only**. You can schedule scans for we
 - **Review Issues :** Enable Needs Review for areas requiring manual inspection.
 - **Best Practices Issues :** Check Best Practices to include suggestions for better accessibility.
 
-<img loading="lazy" src={require('../assets/images/accessibility-testing/schedule-scan/3.4.png').default} className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/accessibility-testing/schedule-scan/3.4.png').default} alt="Scheduled scan advanced settings including login configuration, Needs Review and Best Practices options" className="doc_img"/>
 
 ## Step 4. Create the Scan
 - Select between a Recurring scan (Recommended) or a Quick scan which allow you to perform an immediate scan of the provided URLs without scheduling.
@@ -188,7 +188,7 @@ Scheduled scans are supported on **desktop only**. You can schedule scans for we
 
 Once all details are configured, click Schedule Scan button.
 
-<img loading="lazy" src={require('../assets/images/accessibility-testing/schedule-scan/4.png').default} className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/accessibility-testing/schedule-scan/4.png').default} alt="Scan frequency and timing settings with the Schedule Scan button" className="doc_img"/>
 
 :::info
 The **Run Initial Scan** checkbox, adds flexibility to the scheduling feature. If enabled:
@@ -200,7 +200,7 @@ The **Run Initial Scan** checkbox, adds flexibility to the scheduling feature. I
 - Navigate to the Website Scanner section on the dashboard.
 - Select the desired report from the Scan Summary list.
 
-<img loading="lazy" src={require('../assets/images/accessibility-testing/schedule-scan/5.png').default} className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/accessibility-testing/schedule-scan/5.png').default} alt="Scan Summary list in the Website Scanner section of the dashboard" className="doc_img"/>
 
 ## Step 6: Analyze the Scan Report
 After selecting a scan, A detailed scan report will open, as shown in the provided screenshot. The report will display the following key components:
@@ -210,4 +210,4 @@ After selecting a scan, A detailed scan report will open, as shown in the provid
 
 You can drill down into individual page URLs to view the number of issues found on that specific page using filters provided. From the scan report page, you can also edit, share and stop recurring scan if its no longer required.
 
-<img loading="lazy" src={require('../assets/images/accessibility-testing/schedule-scan/6.png').default} className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/accessibility-testing/schedule-scan/6.png').default} alt="Scheduled accessibility scan report with issue summary and pages scanned" className="doc_img"/>
