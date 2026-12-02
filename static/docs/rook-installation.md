@@ -19,7 +19,7 @@ The latest public release checked on December 2, 2026 is [v0.1.26](https://githu
 | Requirement | Why |
 |---|---|
 | A supported platform above | The shell installer supports macOS/Linux; the npm package also supplies a Windows x64 executable. No Windows ARM64 package is published. |
-| TestMu AI account with an Agent Assurance plan or free trial | Supplies authentication, the plan, and credits. A new organization can start a 7-day free trial with 10,000 Agent Assurance credits from the Start Trial button in the Rook web app; Starter, Pro, and Enterprise plans are on the [pricing page](https://www.testmuai.com/pricing/?product=agent-assurance). Since 0.1.13, Rook checks the plan before any model call or credit spend. On a plan without Rook cloud, such as Starter, Rook runs locally; syncing and recording runs on Rook cloud need a plan that includes it. See [plan refusals](/support/docs/agent-assurance-troubleshooting/#plan-refusals). You can sign in after installation. |
+| TestMu AI account with an Agent Assurance plan or free trial | Supplies authentication, the plan, and credits. A new organization can start a 7-day free trial with 10,000 credits from the Start Trial button in the Rook web app; Starter, Pro, and Enterprise plans are on the [pricing page](https://www.testmuai.com/pricing/?product=agent-assurance). Since 0.1.13, Rook checks the plan before any model call or credit spend. On a plan without Rook cloud, such as Starter, Rook runs locally; syncing and recording runs on Rook cloud need a plan that includes it. See [plan refusals](/support/docs/agent-assurance-troubleshooting/#plan-refusals). You can sign in after installation. |
 | Your agent's dependencies | Rook invokes the target agent as you would. A local command, service, or supporting tool must already be available. |
 
 Rook is a standalone executable, so the Homebrew and shell installations need no Node.js. You do not need Docker, a cluster, the Rook source code, or your own model API key. If you choose npm, `npm` must already be available to run the install command.
@@ -245,7 +245,7 @@ Each archive has a matching `.sha256` file. Do not bypass a checksum mismatch; d
 | Unsupported OS or architecture | Use macOS/Linux arm64 or x64, or [Windows x64 with npm](#windows). For a Linux-based Windows workflow, use WSL. |
 | Windows says `rook.ps1` or `npm.ps1` cannot run | Use `rook.cmd` or `npm.cmd`; do not disable execution-policy protections. |
 | `rook.cmd` is not recognized | Check `npm.cmd prefix -g`, the installed shim, and your user Path as described in [Windows setup](#windows). |
-| Smart App Control blocks `rook.exe` | Install 0.1.26 or newer with `npm.cmd install -g @testmuai/rook@latest`; its `rook.exe` is signed by LambdaTest, Inc. If Windows still blocks it, `rook` says so. |
+| Smart App Control blocks `rook.exe` | Use 0.1.26 or newer; its `rook.exe` is signed by LambdaTest, Inc. If Windows still blocks it, `rook` says so. |
 | Release download is reset | Allow GitHub and `release-assets.githubusercontent.com` through the VPN or proxy, then retry. |
 | Checksum verification fails | Delete the archive and checksum file. Download them again; never install an unverified archive. |
 | npm reports an engine mismatch | Run npm with Node.js 20 or newer, then retry the global install. |

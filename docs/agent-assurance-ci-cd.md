@@ -241,8 +241,6 @@ Avoid blanket <code>--yes</code> for a release gate. Grants add authority; they 
 
 Use an explicit shell error policy, such as <code>set -euo pipefail</code> in Bash. Do not use <code>2>&1</code> when redirecting JSON: progress and diagnostic output belongs on stderr.
 
-Since 0.1.26, <code>rook run</code> exits 2 when the run finished and a scenario failed, so with that policy the job stops at the run command and stays blocked; to read the report first, accept exit 2 as the public skill's CI recipe does, then apply the gate below.
-
 ## Gate on Completion and Verdicts
 
 <code>rook run --json</code> produces one JSON document on stdout, not NDJSON; see [structured output](/support/docs/agent-assurance-command-reference/#structured-output-and-progress) for the other commands that do. The document includes <code>ok</code>, <code>run_id</code>, <code>halted</code>, and, when available, <code>report.totals</code>.

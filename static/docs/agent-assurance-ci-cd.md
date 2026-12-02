@@ -159,8 +159,6 @@ Avoid blanket --yes for a release gate. Grants add authority; they do not sandbo
 
 Use an explicit shell error policy, such as set -euo pipefail in Bash. Do not use 2>&1 when redirecting JSON: progress and diagnostic output belongs on stderr.
 
-Since 0.1.26, rook run exits 2 when the run finished and a scenario failed, so with that policy the job stops at the run command and stays blocked; to read the report first, accept exit 2 as the public skill's CI recipe does, then apply the gate below.
-
 ## Gate on Completion and Verdicts
 
 rook run --json produces one JSON document on stdout, not NDJSON; see [structured output](/support/docs/agent-assurance-command-reference/#structured-output-and-progress) for the other commands that do. The document includes ok, run_id, halted, and, when available, report.totals.
