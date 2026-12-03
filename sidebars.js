@@ -4311,6 +4311,7 @@ module.exports = {
         "analytics-unique-instances-retry-detection",
         "analytics-smart-tags-test-intelligence",
         "analytics-kpi-threshold-alerts",
+        "analytics-kpi-definitions",
         "analytics-test-failure-classification",
         "analytics-ai-root-cause-analysis",
         {
