@@ -1,0 +1,97 @@
+/*
+ * Colours follow the TestMu docs theme: neutral surfaces and borders from the
+ * site's light/dark palette, brand amber (--brand-amber) for the Rook data
+ * flow, and green for privacy guarantees (what stays local or is not stored).
+ */
+.figure {
+  --figure-bg: #ffffff;
+  --surface: #ffffff;
+  --border: #d0d7de;
+  --border-strong: #afb8c1;
+  --text: #1f2328;
+  --text-secondary: #57606a;
+  --zone-you-bg: #f6f8fa;
+  --zone-you-line: #c9d1d9;
+  --zone-cloud-bg: #f1f5fa;
+  --zone-cloud-line: #c3d1e2;
+  --bar: #dde5ee;
+  --arrow: #6e7781;
+  --hl-bg: var(--brand-amber-light, #fff4ed);
+  --accent: var(--brand-amber, #ed5f00);
+  --accent-text: #c2410c;
+  --badge: #c2410c;
+  --on-badge: #ffffff;
+  --safe: #1a7f37;
+  --safe-bg: #f0faf2;
+
+  margin: 24px 0;
+  padding: 16px;
+  background: var(--figure-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+:global([data-theme='dark']) .figure {
+  --figure-bg: #0d1117;
+  --surface: #161b22;
+  --border: #30363d;
+  --border-strong: #484f58;
+  --text: #e6edf3;
+  --text-secondary: #9da7b3;
+  --zone-you-bg: #11161d;
+  --zone-you-line: #30363d;
+  --zone-cloud-bg: #0f1620;
+  --zone-cloud-line: #2b3a4d;
+  --bar: #1c2633;
+  --arrow: #8b949e;
+  --hl-bg: #2b1a0e;
+  --accent: #f26b1d;
+  --accent-text: #ff8a3d;
+  --badge: #f26b1d;
+  --on-badge: #0d1117;
+  --safe: #3fb950;
+  --safe-bg: #0f1f15;
+}
+
+.scroll { overflow-x: auto; }
+.scroll :global(svg) { display: block; width: 100%; height: auto; min-width: 640px; }
+
+.figure :global(svg text) { font-family: inherit; }
+.figure :global(.mono) { font-family: var(--ifm-font-family-monospace, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace); }
+
+/* Zones */
+.figure :global(.zone) { stroke-width: 1.2; stroke-dasharray: 6 4; }
+.figure :global(.zone.you) { fill: var(--zone-you-bg); stroke: var(--zone-you-line); }
+.figure :global(.zone.cloud) { fill: var(--zone-cloud-bg); stroke: var(--zone-cloud-line); }
+.figure :global(.zl) { font-size: 12.5px; font-weight: 700; letter-spacing: .1em; fill: var(--text-secondary); }
+.figure :global(.us) { font-size: 15px; font-weight: 700; letter-spacing: .22em; fill: var(--text); }
+
+/* Nodes */
+.figure :global(.box) { fill: var(--surface); stroke: var(--border-strong); stroke-width: 1.2; }
+.figure :global(.box.hl) { fill: var(--hl-bg); stroke: var(--accent); stroke-width: 1.5; }
+.figure :global(.t1) { font-size: 16px; font-weight: 600; fill: var(--text); }
+.figure :global(.t2) { font-size: 13.5px; fill: var(--text-secondary); }
+.figure :global(.note) { font-size: 13px; font-weight: 600; fill: var(--safe); }
+
+/* Privacy callouts */
+.figure :global(.keep) { fill: var(--safe-bg); stroke: var(--safe); stroke-width: 1.2; stroke-dasharray: 5 4; }
+.figure :global(.keep-t) { font-size: 12.5px; font-weight: 700; letter-spacing: .08em; fill: var(--safe); }
+.figure :global(.keep-l) { font-size: 14px; fill: var(--text); }
+.figure :global(.group) { fill: var(--safe-bg); stroke: var(--safe); stroke-width: 1.2; stroke-dasharray: 6 4; }
+.figure :global(.group-t) { font-size: 13.5px; fill: var(--text); }
+
+/* Cloudflare edge */
+.figure :global(.bar) { fill: var(--bar); stroke: var(--zone-cloud-line); stroke-width: 1; }
+.figure :global(.bar-t) { font-size: 12.5px; font-weight: 700; letter-spacing: .2em; fill: var(--text-secondary); }
+
+/* Arrows and labels */
+.figure :global(.ln) { stroke: var(--arrow); stroke-width: 1.6; fill: none; }
+.figure :global(.ln.acc) { stroke: var(--accent); stroke-width: 1.8; }
+.figure :global(.ah) { fill: var(--arrow); }
+.figure :global(.aa) { fill: var(--accent); }
+.figure :global(.lbl) { font-size: 13.5px; fill: var(--text-secondary); }
+.figure :global(.lbl.acc) { fill: var(--accent-text); font-weight: 600; }
+
+/* Step badges */
+.figure :global(.bd) { fill: var(--badge); }
+.figure :global(.bt) { font-size: 12.5px; font-weight: 700; fill: var(--on-badge); text-anchor: middle; }
