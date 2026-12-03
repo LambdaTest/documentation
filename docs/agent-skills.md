@@ -269,6 +269,60 @@ Pick the skill for the framework you already test in. Each card opens that skill
 
 </div>
 
+## Workflow skills
+
+`kane-testing-skills` is five skills for the workflow around any test runner, from agreeing what to test to reporting what was tested. They work with whichever framework your repo already uses. No account needed.
+
+<style>{`
+  .lt-sk-step {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 1.7rem; height: 1.7rem; border-radius: 999px;
+    font-size: .8rem; font-weight: 800; color: #fff;
+    background: linear-gradient(135deg, #0969DA, #7B5CFF);
+  }
+`}</style>
+
+<div className="lt-sk-wrap">
+
+<div className="lt-sk-cat">kane-testing-skills</div>
+<div className="lt-sk-grid">
+  <a className="lt-sk-card" href="https://github.com/LambdaTest/kane-testing-skills/tree/main/skills/kane-test-intent">
+    <div className="lt-sk-top"><span className="lt-sk-step">1</span><span className="lt-sk-meta"><svg className="lt-sk-gh" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 012-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span className="lt-sk-arrow">↗</span></span></div>
+    <p className="lt-sk-name">kane-test-intent</p>
+    <p className="lt-sk-desc">Writes 3 to 7 acceptance criteria and asks you to approve them.</p>
+  </a>
+  <a className="lt-sk-card" href="https://github.com/LambdaTest/kane-testing-skills/tree/main/skills/kane-write-e2e">
+    <div className="lt-sk-top"><span className="lt-sk-step">2</span><span className="lt-sk-meta"><svg className="lt-sk-gh" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 012-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span className="lt-sk-arrow">↗</span></span></div>
+    <p className="lt-sk-name">kane-write-e2e</p>
+    <p className="lt-sk-desc">Writes one test per criterion in the framework your repo already uses.</p>
+  </a>
+  <a className="lt-sk-card" href="https://github.com/LambdaTest/kane-testing-skills/tree/main/skills/kane-run">
+    <div className="lt-sk-top"><span className="lt-sk-step">3</span><span className="lt-sk-meta"><svg className="lt-sk-gh" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 012-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span className="lt-sk-arrow">↗</span></span></div>
+    <p className="lt-sk-name">kane-run</p>
+    <p className="lt-sk-desc">Runs them and reports only what the runner returned.</p>
+  </a>
+  <a className="lt-sk-card" href="https://github.com/LambdaTest/kane-testing-skills/tree/main/skills/kane-failure-triage">
+    <div className="lt-sk-top"><span className="lt-sk-step">4</span><span className="lt-sk-meta"><svg className="lt-sk-gh" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 012-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span className="lt-sk-arrow">↗</span></span></div>
+    <p className="lt-sk-name">kane-failure-triage</p>
+    <p className="lt-sk-desc">Classifies a failure before changing a test.</p>
+  </a>
+  <a className="lt-sk-card" href="https://github.com/LambdaTest/kane-testing-skills/tree/main/skills/kane-pr-evidence">
+    <div className="lt-sk-top"><span className="lt-sk-step">5</span><span className="lt-sk-meta"><svg className="lt-sk-gh" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 012-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span className="lt-sk-arrow">↗</span></span></div>
+    <p className="lt-sk-name">kane-pr-evidence</p>
+    <p className="lt-sk-desc">Writes the "Tested" section of the pull request.</p>
+  </a>
+</div>
+
+</div>
+
+### Install the workflow skills
+
+One command installs all five:
+
+```bash
+npx agentskillsforall add https://github.com/LambdaTest/kane-testing-skills.git
+```
+
 ## Explore the Full Skill Catalog
 
 The skills above are the most common starting points. The framework skills repository ships 70+ skills across eight testing categories.
