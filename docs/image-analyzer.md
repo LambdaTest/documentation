@@ -90,11 +90,11 @@ Image analyzer agents are available to every organization: **Create New Agent** 
 
 Follow these five steps in the dashboard.
 
-**Step 1: Create the agent.** In the Agent Testing page, click **Create New Agent**, then fill in the form:
+**Step 1: Create the agent.** In the Agent Testing page, click **Create New Agent**. A full page opens. Fill it in:
 
 - **Agent Name** (required).
 - **Description** (optional).
-- **Agent Type** (required): select **Image Analyzer**.
+- Agent type (required): pick the **Image Analyzer** card.
 
 Click **Create New Agent** to confirm.
 

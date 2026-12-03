@@ -11,7 +11,7 @@ Rook combines a guided terminal interface with a scriptable CLI. Both surfaces r
 | Project-aware workspaces | Files agents, versions, and runs under a selected TestMu AI project while keeping each project's local tree separate | /project, /status |
 | Agent discovery | Scans local signals, identifies parent and subagent relationships, and analyzes only agents whose relevant material changed | /explore, /agent |
 | Grounded feature extraction | Records behavior, tools, inputs, outputs, data constraints, approval gates, and source evidence as readable files | /explore |
-| Scenario generation | Produces functional, non-functional, and adversarial scenarios across explicit classes and categories | /generate, /scenarios |
+| Scenario generation | Produces functional and adversarial scenarios across explicit classes and categories; non-functional scenarios are coming soon | /generate, /scenarios |
 | Prompt-based profile generation | Accepts a cURL command, command line, Postman export, file, URL, or plain-language description; writes hook scripts; runs them; and corrects them from the observed reply | /profile add, /profile fix |
 | Script-based invocation hooks | Runs custom scripts at prepare, open, execute, close, and collect so transport, authentication, sessions, and evidence remain independently configurable | /profile, /env |
 | Phased live runs | Selects scenarios with filters or free-text guidance, shows the plan, supports concurrency, partial lifecycle execution, test mode, continuation, resume, and optional RCA | /run, /run --phases |

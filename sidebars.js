@@ -5654,4 +5654,22 @@ module.exports = {
     ],
   ],
 
+  AgentSkillsSidebar: [
+    {
+      type: "link",
+      label: "Back",
+      href: "/docs/",
+      customProps: {
+        className: "back-to-main-menu",
+      },
+    },
+    [
+      {
+        type: "doc",
+        label: "Agent Skills",
+        id: "agent-skills",
+      },
+    ],
+  ],
+
 };

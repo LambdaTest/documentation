@@ -521,7 +521,7 @@ rook report --json
 
 Pin the CLI version, use an isolated Rook home for CI, and provide explicit permission rules only for exact calls the job should make.
 
-A successful process exit does not establish agent quality. Inspect completion and verdict totals using the [CI gate](/support/docs/agent-assurance-ci-cd/). Keep generation in a separately reviewed workflow.
+A successful process exit does not establish agent quality. Since 0.1.26, <code>rook run</code> exits 2 when the run finished and a scenario failed and 0 when none failed, but Unable to Verify is not a failure, so exit 0 does not mean every criterion was verified. If your job stops on any non-zero exit, accept 2 so that <code>rook report --json</code> still runs, then fail the job on its verdicts. Inspect completion and verdict totals using the [CI gate](/support/docs/agent-assurance-ci-cd/). Keep generation in a separately reviewed workflow.
 
 ## Local and Hosted UIs {#hosted-web-ui}
 

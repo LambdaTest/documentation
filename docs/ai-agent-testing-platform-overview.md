@@ -80,7 +80,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 
 TestMu AI Agent Testing scores every agent conversation across a set of quality dimensions, applies the pass/fail thresholds you configure, and rolls the results into a Green, Yellow, or Red go-live verdict. This page explains what the platform measures, how thresholds work, and how the production readiness verdict is decided.
 
-Chat, voice, image analyzer, and video agents are available to every organization. IVR, phone caller, and WhatsApp agents appear on **Create New Agent** grayed out, with the reason shown, until they are enabled for your organization.
+Chat, voice, image analyzer, and video agents are available to every organization. IVR, phone caller, and WhatsApp agents show on **Create New Agent** as locked cards with a **Request access** button until they are enabled for your organization.
 
 ## How the Platform Scores Conversations
 
