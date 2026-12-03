@@ -2651,6 +2651,7 @@ module.exports = {
           "test-manager-variables-parameters-secrets",
           "test-case-versioning",
           "copy-and-move-support-for-test-cases",
+          "copy-and-move-folders",
           "share-test-cases-across-projects",
           "test-case-archive",
           { type: "doc", id: "update-fields", label: "Bulk Update Test Case Fields" },
