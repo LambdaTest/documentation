@@ -106,6 +106,7 @@ const BrowserCloudSidebar = dedicated(s.BrowserCloudSidebar);
 const SmartUISidebar = dedicated(s.VisualRegressionTestingSidebar);
 const KaneAISidebar = dedicated(s.KaneAISidebar);
 const KaneCLISidebar = dedicated(s.KaneCLISidebar);
+const AgentSkillsSidebar = dedicated(s.AgentSkillsSidebar);
 const WebScannerSidebar = dedicated(s.WebScannerSidebar);
 const RealTimeSidebar = dedicated(s.RealTimeBrowserTestingSiebar);
 const AgentAssuranceSidebar = dedicated(s.AgentAssuranceSidebar);
@@ -209,6 +210,7 @@ module.exports = {
   SmartUISidebar,
   KaneAISidebar,
   KaneCLISidebar,
+  AgentSkillsSidebar,
   WebScannerSidebar,
   RealTimeSidebar,
   AgentAssuranceSidebar,
