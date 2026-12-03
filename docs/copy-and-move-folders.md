@@ -98,7 +98,8 @@ Common uses:
 
 | | Copy | Move |
 |---|---|---|
-| **The source folders** | Stay where they are, unchanged | Leave their current location |
+| **Destination** | Any folder, or the root, in the same project or another project | Any folder, or the root, in the same project or another project |
+| **The source folders** | Stay where they are, unchanged | Leave their current location. When moved to another project, they and their test cases no longer appear in the source project |
 | **Test case IDs** | Copies get new IDs | Test cases keep their IDs |
 | **Folders only** | Available: copies the folder structure without test cases | Not available: a move always includes the test cases |
 
@@ -120,8 +121,8 @@ To copy or move selected test cases rather than whole folders, see [Copy and Mov
 <img loading="lazy" src={require('../assets/images/test-manager/folder-copy-move/folder-menu.png').default} alt="Folder menu in the Test Manager folder tree, with Copy folder, Move folder and Select multiple folders" className="doc_img"/>
 
 3. For a copy, choose **What to copy**. See [What to copy](#what-to-copy).
-4. Choose the **Project**. It starts on the current project. When you pick another project, its root is selected as the destination.
-5. Under **Target Folder**, select where the folder goes: **Root of** followed by the project name places it at the top level, or select any folder to place it inside that folder. To create a new folder for it, click the add folder icon next to **Search folders**.
+4. Choose the **Project**. It starts on the current project. To copy or move the folder to another project, pick that project. Its root is then selected as the destination.
+5. Under **Target Folder**, select where the folder goes. The first option in the folder tree is the root of the project, shown as **Root of** followed by the project name (for example, **Root of MCP Project**). Select it to place the folder at the top level of the project, or select any folder to place it inside that folder. To create a new folder for it, click the add folder icon next to **Search folders**.
 6. Check the counts at the bottom of the panel. They cover every subfolder, and show how many of the test cases are archived.
 7. Click **Copy Folder** or **Move Folder**.
 
