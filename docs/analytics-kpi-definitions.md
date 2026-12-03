@@ -110,7 +110,7 @@ All numbers cover the last 7 full days, up to the end of yesterday (UTC). The pe
 | **Unstable** | Tests with more than one result in the week (for example, passed and failed), or whose only result was a lambda error, queue timeout or idle timeout | Tests |
 | **Flaky** | Runs marked flaky by flaky test detection | Runs, not distinct tests |
 | **Retried** | Runs that were retried, that is, every attempt that was not the final attempt | Runs, not distinct tests |
-| **Test Runs By Products** | The **Test Execution** runs split by product: Web Automation, App Automation, HyperExecute, Real Time and Real Device | Runs |
+| **Test Runs By Products** | The **Test Execution** runs split by product | Runs |
 | **Web / App Platform Coverage** | Runs per operating system, split into web and app tests. Web and App together add up to **Test Execution**. | Runs |
 
 :::note
@@ -119,7 +119,7 @@ All numbers cover the last 7 full days, up to the end of yesterday (UTC). The pe
 
 ## Automation Daily Test Summary email {#daily-email}
 
-All numbers cover the previous calendar day, 00:00 to 23:59 UTC. The email has one section each for Web Automation, App Automation and HyperExecute, and a section appears only if that product had runs that day.
+All numbers cover the previous calendar day, 00:00 to 23:59 UTC. The email has one section per automation product, and a section appears only if that product had runs that day.
 
 | KPI | What is counted | Counts |
 |---|---|---|
@@ -128,17 +128,13 @@ All numbers cover the previous calendar day, 00:00 to 23:59 UTC. The email has o
 | **Total Time** | Total time spent running tests: the sum of the duration of every run in the day | Time |
 | **Status counts** | Runs in the day for each result, such as Passed, Failed, Completed and Stopped. Only results that occurred that day are listed. | Runs |
 
-:::note
-This email covers automation only. Manual Real Time and Real Device sessions are not included.
-:::
-
 ## Test Insights {#test-insights}
 
 [Test Insights](/support/docs/analytics-test-insights/) shows the health of each test across runs.
 
 ### Test Stability Snapshot {#test-stability-snapshot}
 
-The tiles count **all attempts**, including retries, in the date range.
+Except **Total Instances**, the tiles count **all attempts**, including retries, in the date range.
 
 | Metric | What is counted | Counts |
 |---|---|---|
@@ -167,7 +163,7 @@ The table counts **final attempts only**.
 
 ### Test details {#test-details}
 
-When **Show Unique Instances** is on (the default), the test details page counts final attempts only.
+When **Show Unique Instances** is on, the test details page counts final attempts only.
 
 | Metric | What is counted | Counts |
 |---|---|---|
@@ -252,13 +248,13 @@ Each point is one run.
 | **CPU App** / **CPU System** | Average CPU used by the app / by the whole device | % |
 | **App Memory** / **System Memory** | Average memory used by the app / in use on the whole device | MB |
 | **Current FPS** | Average frames per second | fps |
-| **Frozen Frames** / **Janky Frames** | Average frozen / janky (slow) frames per second | Frames |
-| **Battery** | Battery charge used by the end of the run. Runs that report no battery data are left out. | mAh |
+| **Frozen Frames** / **Janky Frames** | Average frozen / janky (slow) frames | Frames |
+| **Battery** | The highest battery reading of the run. Runs that report no battery data are left out. | mAh |
 | **Battery Power** | Average power draw | W |
 | **Temperature** | Average battery temperature. Runs with no reading are left out. | °C |
-| **Network Upload** / **Network Download** | Average data the app uploaded / downloaded per second | MB |
-| **Disk Read** | Average data read from disk per second | MB/s |
-| **Device Performance Matrix** | Per device model, the average of each run's CPU, memory and FPS, and **Sessions**, the number of runs on that device | Per device |
+| **Network Upload** / **Network Download** | Average data the app uploaded / downloaded | MB |
+| **Disk Read** | Average disk read rate | MB/s |
+| **Device Performance Matrix** | Per device model, the average of each run's values (for example **CPU App**, **Memory System** and **FPS**), and **Sessions**, the number of runs on that device | Per device |
 
 The **Min**, **Max** and **Avg** under each chart are the lowest, highest and average of the plotted points.
 
@@ -293,7 +289,7 @@ The **Min**, **Max** and **Avg** under each chart are the lowest, highest and av
 | Metric | What is counted | Counts |
 |---|---|---|
 | **Total Tests** | Web Automation, App Automation and HyperExecute runs plus Smart UI screenshots in the date range. Real Time and Real Device manual sessions are not included. | Runs |
-| **Test Velocity** | **Total Tests** divided by the number of days in the range | Runs per day |
+| **Test Velocity** | **Total Tests** divided by the number of calendar days (UTC) the range covers, rounded down | Runs per day |
 | **Passed (%)** / **Failed (%)** | Runs that passed / failed, as a share of all runs. For Smart UI: **Approved (%)**. | % |
 | **Anomalies** | Runs flagged as a performance anomaly | Runs |
 | **Browser Compatibility** / **Device Performance** | Pass rate for each of the 5 browsers / devices with the most runs | % |
@@ -304,11 +300,10 @@ The **Min**, **Max** and **Avg** under each chart are the lowest, highest and av
 
 [Sub Organization widgets](/support/docs/analytics-sub-organization-widgets/) show usage across your sub-organizations.
 
-| Metric | What is counted | Counts |
+| Widget | What is counted | Counts |
 |---|---|---|
-| **Concurrency** (in **Sub Organizations Concurrency Utilization**) | The highest number of tests running at the same time in each sub-organization | Tests |
-| **Queued** (in **Sub Organizations Concurrency Utilization**) | The highest number of tests waiting in the queue at the same time in each sub-organization | Tests |
-| **Accessibility Scans** (in **Accessibility Scans by Sub-Org**) | Distinct accessibility scans run by each sub-organization | Scans |
+| **Sub Organizations Concurrency Utilization** | For each sub-organization, the highest number of tests running at the same time and the highest number waiting in the queue at the same time | Tests |
+| **Accessibility Scans by Sub-Org** | Distinct accessibility scans run by each sub-organization | Scans |
 
 ## KPI threshold alerts {#kpi-threshold-alerts}
 
