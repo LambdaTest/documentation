@@ -482,6 +482,27 @@ export default function TryItModal({ endpoint, onClose, selectedLang: selectedLa
         headers: fetchHeaders,
         ...(fetchBody && { body: fetchBody }),
       });
+      const disposition = res.headers.get('content-disposition') || '';
+      const resType = (res.headers.get('content-type') || '').toLowerCase();
+      // Binary downloads (e.g. GET /app/{appId}/download) are saved as a file; reading
+      // them as text loads the whole file into the tab and crashes it for large apps.
+      if (res.ok && (/attachment/i.test(disposition) || /octet-stream|application\/zip/.test(resType))) {
+        const blob = await res.blob();
+        const fileName = (disposition.match(/filename\*?=(?:UTF-8'')?"?([^";]+)"?/i) || [])[1]
+          || (endpoint.pathParams || []).map((p) => params[p.name]).filter(Boolean).join('-')
+          || 'download';
+        const href = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = href;
+        a.download = decodeURIComponent(fileName);
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(href), 60000);
+        setResponse({ status: res.status, body: `File downloaded: ${a.download} (${(blob.size / 1048576).toFixed(1)} MB)` });
+        setActiveResTab(String(res.status));
+        return;
+      }
       const text = await res.text();
       let body;
       try { body = JSON.parse(text); } catch { body = text; }
