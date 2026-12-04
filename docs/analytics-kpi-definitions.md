@@ -373,7 +373,7 @@ Every attempt counts, including retries: a test that failed and then passed on r
 |---|---|---|
 | **Flaky**, **New Failure**, **Always Failing**, **Performance Anomaly** | Tagged runs (test-level detection, the default) or tagged test cases (test-case-level detection) in the build. With both levels on, the two are added. Only the categories you chose are counted. | Runs or test cases |
 
-A digest is sent only when the total across the chosen categories is at least your minimum count (1 by default). The email lists up to 5 examples per category; Slack shows 3 and the number of others; the webhook carries every example.
+A digest is sent only when the total across the chosen categories is at least your minimum count (1 by default). The email and the webhook list up to 5 examples per category, with the category's total; Slack shows 3 and the number of others.
 
 ## App Profiling threshold alerts {#app-profiling-alerts}
 
