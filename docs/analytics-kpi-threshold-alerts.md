@@ -89,13 +89,13 @@ KPI threshold alerts are being rolled out gradually. If you don't see the **KPI 
 
 ## KPIs you can watch {#kpis-you-can-watch}
 
-You can watch the five **Test States** KPIs from the Insights weekly report:
+You can watch the five **Test States** KPIs from the Insights weekly report. For exactly how each one is counted, see [KPI Definitions](/support/docs/analytics-kpi-definitions/#kpi-threshold-alerts).
 
 | KPI | What is counted | Counts |
 |---|---|---|
 | **New Failures** | Tests that ran in both the current window and the window before it, and failed only in the current one | Tests |
 | **Consistent Failures** | Tests that failed in both the current window and the window before it | Tests |
-| **Unstable** | Tests with mixed results, or whose most common result is a lambda error, queue timeout or idle timeout | Tests |
+| **Unstable** | Tests with mixed results, or whose only result is a lambda error, queue timeout or idle timeout | Tests |
 | **Flaky** | Test runs flagged as flaky | Runs, not distinct tests |
 | **Retried** | Test runs that were retried | Runs, not distinct tests |
 
