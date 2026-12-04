@@ -94,14 +94,14 @@ This page explains what each KPI and metric in <BrandName /> Insights counts: on
 | **Test** | A test name. All runs with the same test name count as one test. |
 | **Run** | One execution of a test. A test that ran 5 times counts as 5 runs. |
 | **Retry** | A run that was retried. Each attempt is stored as its own run; the last attempt is the **final attempt**. |
-| **Final attempt** | The last attempt of a run. Pages that count each test execution once, after retries, count only final attempts. See [Unique Instances and Retry Detection](/support/docs/analytics-unique-instances-retry-detection/). |
+| **Final attempt** | The last attempt of a test execution, after its retries. Pages that count each test execution once, after retries, count only final attempts. See [Unique Instances and Retry Detection](/support/docs/analytics-unique-instances-retry-detection/). |
 | **Failed** | A run whose result is exactly *failed*. Results such as error, lambda error or timeouts are counted under **Others**, not **Failed**. |
 
 ## Insights weekly email {#weekly-email}
 
 The weekly report email is sent every Monday. All numbers cover the previous Monday to Sunday (UTC), and, except the SmartUI card, count runs on Web Automation, App Automation, HyperExecute, Real Time and Real Device. Runs on other products are not counted.
 
-The arrow or percentage next to a number is the change from the 7 days before: (this week − last week) ÷ last week. When last week's value was 0, the change shows as 100% if this week's value is above 0, and 0% otherwise. An upward change is shown in red and a downward change in green.
+The arrow or percentage next to a number is the change from the 7 days before: (this week − last week) ÷ last week. When last week's value was 0, the change shows as 100% if this week's value is above 0, and 0% otherwise. A rise is shown in red; no change or a drop is shown in green.
 
 | KPI | What is counted | Counts |
 |---|---|---|
@@ -113,7 +113,7 @@ The arrow or percentage next to a number is the change from the 7 days before: (
 | **Flaky** | Runs marked flaky by flaky test detection | Runs, not distinct tests |
 | **Retried** | Retried runs, that is, every attempt that was not the final attempt | Runs, not distinct tests |
 | **Test Runs By Products** | The **Test Execution** runs split by product, each with its own **Passed**, **Failed**, **Completed** and **Others** split. A product with no runs is not shown. | Runs |
-| **Web / App Platform Coverage** | Runs per operating system, split into web tests (Selenium, Playwright, Cypress, Puppeteer, Taiko, CDP and HyperExecute web tests, plus Real Time and Real Device browser sessions) and app tests (Appium, Espresso, XCUITest, Flutter and raw app tests, plus Real Time and Real Device app sessions). Runs of any other test type are in neither list, so Web and App together can be lower than **Test Execution**. | Runs |
+| **Web / App Platform Coverage** | Runs per operating system, split into web tests (Selenium, Playwright, Cypress, Puppeteer, Taiko, CDP and HyperExecute web tests, plus Real Time and Real Device browser sessions) and app tests (Appium, Espresso, XCUITest, Flutter and raw app tests, plus Real Time and Real Device app sessions). Runs of any other test type are in neither list, so Web and App together can be lower than **Test Execution**. The email labels these counts **Tests**, but each one is a run. | Runs |
 | **SmartUI States**: **Total Builds** | SmartUI builds created in the week, split into **Approved**, **Rejected**, **Pending Approval** and **Others** | Builds |
 | **SmartUI States**: **Total Screenshots** | SmartUI screenshots captured in the week, split into **Re/Compared** (compared with a baseline) and **Generated** (all others) | Screenshots |
 
@@ -123,7 +123,7 @@ The arrow or percentage next to a number is the change from the 7 days before: (
 
 ### Earlier weekly email layout {#weekly-email-earlier-layout}
 
-Some organizations still receive the earlier layout of the weekly email, headed **Analytics Weekly Report**. It covers the same week and products, and its **Flaky Tests**, **Unstable Tests**, **Consistent Failures** and **New Failures** are counted exactly as above. It also shows:
+Some organizations still receive the earlier layout of the weekly email, headed **Analytics Weekly Report**. It covers the same week and products, and its **Flaky Tests**, **Unstable Tests**, **Consistent Failures** and **New Failures**, when shown, are counted exactly as above. In this layout, any change above −1% is shown in red and a drop of 1% or more in green. It also shows:
 
 | KPI | What is counted | Counts |
 |---|---|---|
@@ -186,7 +186,7 @@ The table counts **final attempts only**.
 | **Total Runs** | Runs of this test in the date range | Runs |
 | **Avg Duration** | Average duration of those runs | Time |
 | **Flakiness** | The test's average flake score over those runs, shown as **High** (0.5 or above), **Medium** (0.25 to 0.5) or **Low** (below 0.25, or no score) | Band |
-| **Retry Rate** | Retried attempts as a percentage of final attempts | % |
+| **Retry Rate** | Retried attempts as a percentage of final attempts. Retries are counted only with **Show Unique Instances** off; with it on (the default), the tile shows 0%. | % |
 | **Browsers** / **OS** | Runs split by browser / operating system | Runs |
 | **Duration Trend** | Average duration of the test's last 8 passed runs. The percentage compares the newer half of those runs with the older half; up means slower. | Time |
 | **Failure Categories** | Runs per failure category | Runs |
@@ -211,8 +211,8 @@ With **Latest Build** checked (the default), the tiles count the build you opene
 
 | Metric | What is counted | Counts |
 |---|---|---|
-| **Pass Rate** | Passed tests as a percentage of the tests in the build, with a **Passed** / **Failed** / **Others** split | % |
-| **Duration** | Run time of the build, counted as in the build list. With **Latest Build** unchecked, **Total Duration** adds up the run time of every build in the date range. | Time |
+| **Pass Rate** | Passed final attempts as a percentage of all attempts in the build, retries included, with a **Passed** / **Failed** / **Others** split of final attempts. A build with retries shows a lower pass rate than its **Passed** count alone suggests. | % |
+| **Duration** | Run time of the most recent build with this name, counted as in the build list, even when an older build is open. Shown only with **Latest Build** checked. | Time |
 | **Unique Tests** | Distinct tests in the build | Tests |
 | **Test Instances** | Test sessions in the build, counting only each session's final attempt | Runs |
 | **Retries** | Attempts that were retried | Runs |
@@ -220,14 +220,14 @@ With **Latest Build** checked (the default), the tiles count the build you opene
 | **Flaky** / **New Failures** / **Always Failing** | Final attempts carrying the **Flaky**, **New Failure** or **Always Failing** [smart tag](/support/docs/analytics-smart-tags-test-intelligence/) | Runs |
 | **Auto Healed** | Tests in the build that were auto-healed | Runs |
 | **Visual Differences** / **Accessibility Issues** | Visual differences found by SmartUI / accessibility issues found in the build, with a trend across recent builds | Issues |
-| **vs prior build** | The change in a tile's value from the most recent other build with the same name, in %. Not shown when the earlier build's value is 0. | % |
-| **Failure Categories** | Failed runs split by failure category. Failed runs without a category show as **No failure categories**. | Runs |
+| **vs prior build** | Shown on **Flaky**, **New Failures**, **Always Failing**, **Auto Healed**, **Visual Differences** and **Accessibility Issues**: the change from the most recent other build with the same name, in %. **Flaky**, **New Failures** and **Always Failing** hide it when the earlier build's value is 0; **Visual Differences**, **Accessibility Issues** and (with **Latest Build** checked) **Auto Healed** show 100% when the earlier value is 0 and the current value is above 0. | % |
+| **Failure Categories** | Failed runs split by failure category, for the 10 most recent days or builds. Failed runs without a category show as **No failure categories**. | Runs |
 | **Stability** | Pass rate per day or per build (you choose), for the 10 most recent: passed final attempts as a share of all final attempts | % |
 | **Build History** | Runs per result for each recent build or day | Runs |
 | **Monthly Status Trend** | Runs per result for each month | Runs |
 | **Browsers** / **OS** | Runs split by browser version / OS version | Runs |
 
-**Failure Categories** and **Stability** cover every build with this name in the date range, whether or not **Latest Build** is checked.
+**Failure Categories** and **Stability** cover the 10 most recent days or builds with this name in the date range, whether or not **Latest Build** is checked.
 
 In **Test Cases** view, the tiles count **test case executions**, not distinct test cases. A test case that ran 3 times counts 3. **Browsers** and **OS** in this view cover every build with this name in the date range.
 
@@ -254,7 +254,7 @@ Here, *failing* means failed, error, lambda error, queue timeout or idle timeout
 
 ### Performance Overview {#performance-overview}
 
-Each tile is the average across all runs in scope, with every run weighted equally. Switch from **Average** to **P90** to average each run's 90th-percentile value instead.
+Each tile is the average across all runs in scope, with every run weighted equally. With a **Page Label** filter applied, the tiles average per-second samples instead, so longer runs count more. Switch from **Average** to **P90** to average each run's 90th-percentile value instead; **Avg Cold Startup** and the crash and ANR tiles stay on the average in P90 mode.
 
 | Metric | What is counted | Counts |
 |---|---|---|
@@ -275,7 +275,7 @@ Each point is one run.
 | **App Memory** / **System Memory** | Average memory used by the app / in use on the whole device | MB |
 | **Current FPS** | Average frames per second | fps |
 | **Frozen Frames** / **Janky Frames** | Average frozen / janky (slow) frames | Frames |
-| **Battery** | Battery used by the run. Runs that report no battery data are left out. | mAh |
+| **Battery** | Battery used by the run. Runs that report no battery data are left out. The **Performance Trends** overlay plots the run's average battery reading instead, so the two charts can differ for one run. | mAh |
 | **Battery Power** | Average power draw | W |
 | **Temperature** | Average battery temperature. Runs with no reading are left out. | °C |
 | **Network Upload** / **Network Download** | Average of the run's per-second upload / download samples, not the total transferred | MB |
@@ -309,7 +309,7 @@ The **Min**, **Max** and **Avg** under each chart are the lowest, highest and av
 | **Total Duration** | Total execution time of the product's runs | Hours |
 | **Frequency** | Average tests per user: Total Tests divided by Total Users, rounded up | Runs per user |
 | **KaneAI (New Authoring)** | Test Manager test cases generated with KaneAI and created in the date range | Test cases |
-| **KaneAI (Edit Existing)** | Test Manager test cases created before the date range and edited with KaneAI in it | Test cases |
+| **KaneAI (Edit Existing)** | Test Manager test cases generated with KaneAI before the date range and updated in it, by any edit | Test cases |
 | **Δ vs** / **% vs** (Group by month) | The change in tests from the previous month, as a number / as a percentage | Runs / % |
 
 ### Project Report {#project-report}
@@ -325,12 +325,12 @@ The **Min**, **Max** and **Avg** under each chart are the lowest, highest and av
 | **Browser Compatibility** / **Device Performance** | Pass rate for each of the 5 browsers / devices with the most runs | % |
 | **Success Rate** | Runs in the project that passed, as a share of all its runs | % |
 | **Unstable Tests** | Tests in the project with more than one result, or whose only result was a queue timeout or lambda error. The number beside it is the change from the previous period of the same length, as a count. | Tests |
-| **Testing Distribution** | Runs per browser / device | Runs |
-| **Quality Trend** | Per product, passed, failed and anomaly runs over time, with the test volume (for Smart UI: approved, rejected and screenshot volume) | Runs |
+| **Testing Distribution** | The 5 browsers and devices with the most runs, in one list, with each one's run count | Runs |
+| **Quality Trend** | Per product, pass rate (for Smart UI, approval rate) and test volume (for Smart UI, screenshot volume) over time | % and runs |
 
 ### Private Real Devices and Private Desktop {#private-devices}
 
-[Private Real Devices Insights](/support/docs/insights-private-real-devices/) and [Private Desktop Insights](/support/docs/insights-private-desktop/) show usage of your private devices and machines in tables grouped by device, user, group or sub-organization. Each table shows up to 100 rows.
+[Private Real Devices Insights](/support/docs/insights-private-real-devices/) and [Private Desktop Insights](/support/docs/insights-private-desktop/) show usage of your private devices and machines in tables grouped by device, user, group or sub-organization. The Private Real Devices device table shows up to 1,000 rows; every other table shows up to 100.
 
 | Metric | What is counted | Counts |
 |---|---|---|
@@ -349,7 +349,7 @@ The **Min**, **Max** and **Avg** under each chart are the lowest, highest and av
 
 ## KPI threshold alerts {#kpi-threshold-alerts}
 
-[KPI threshold alerts](/support/docs/analytics-kpi-threshold-alerts/) check five KPIs every 6, 12 or 24 hours. Each check counts over a rolling window of the last 1 to 15 days, ending at the check time (UTC), and the failure KPIs compare it with the window of the same length just before it. An alert is sent when a count is **above** its threshold; a count equal to the threshold does not alert. While a KPI stays above its threshold, the alert repeats at every check.
+[KPI threshold alerts](/support/docs/analytics-kpi-threshold-alerts/) check five KPIs every 6, 12 or 24 hours. Each check counts over a rolling window of the last 1 to 15 days, ending at the start of the check slot (00:00, 06:00, 12:00 or 18:00 UTC for 6-hour checks; 00:00 or 12:00 UTC for 12-hour checks; 00:00 UTC for daily checks), not when the alert is sent, and the failure KPIs compare it with the window of the same length just before it. An alert is sent when a count is **above** its threshold; a count equal to the threshold does not alert. While a KPI stays above its threshold, the alert repeats at every check.
 
 The KPIs are counted the same way as in the [weekly email](#weekly-email), over the alert window instead of a week:
 
@@ -371,9 +371,9 @@ Every attempt counts, including retries: a test that failed and then passed on r
 
 | Count | What is counted | Counts |
 |---|---|---|
-| **Flaky**, **New Failure**, **Always Failing**, **Performance Anomaly** | Tests and test cases in the build carrying that smart tag. Only the categories you chose are counted. | Tagged tests and test cases |
+| **Flaky**, **New Failure**, **Always Failing**, **Performance Anomaly** | Tagged runs (test-level detection, the default) or tagged test cases (test-case-level detection) in the build. With both levels on, the two are added. Only the categories you chose are counted. | Runs or test cases |
 
-A digest is sent only when the total across the chosen categories is at least your minimum count (1 by default). It lists up to 5 examples per category.
+A digest is sent only when the total across the chosen categories is at least your minimum count (1 by default). The email lists up to 5 examples per category; Slack shows 3 and the number of others; the webhook carries every example.
 
 ## App Profiling threshold alerts {#app-profiling-alerts}
 
@@ -388,11 +388,11 @@ A digest is sent only when the total across the chosen categories is at least yo
 | **Temperature** | Highest battery temperature, in °C | At or above the red threshold |
 | **Battery Power** | Average power draw, in W | At or above the red threshold |
 | **Thermal State** | Worst thermal state the run reached (iOS, 0 Nominal to 3 Critical) | At or above the red threshold |
-| **Network** | Highest data downloaded plus highest data uploaded, in MB | At or above the red threshold |
+| **Network** | Highest download plus highest upload, in MB (one threshold for the two together) | At or above the red threshold |
 | **Disk Read** / **Disk Write** | Highest disk read / write rate, in MB/s | At or above the red threshold |
-| **Page Load** (per label) | Seconds spent on each page label, across the test's runs in the 7 days up to the run's date (UTC) | At or above the red threshold |
+| **Page Load** (per label) | Total seconds spent on the label, summed across all runs of the test from 00:00 UTC 7 days before the run's date to the end of that date | At or above the red threshold |
 
-A metric the run did not report is skipped.
+Battery Power, Temperature and Thermal State are skipped when the run did not report them. Other metrics read 0 when not reported, which can raise an FPS alert.
 
 ## Related
 
