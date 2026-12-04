@@ -163,7 +163,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "text": "which npx   # macOS/Linux\nwhere npx   # Windows"
       }
     ],
-    "dateModified": "2026-07-22T12:56:44+05:30"
+    "dateModified": "2026-12-02T12:00:00+05:30"
   }) }}
 />
 
@@ -412,6 +412,35 @@ Custom connectors in Claude Desktop are configured through **Settings > Connecto
 3. Click **Add**, then **Connect** and complete the OAuth flow.
 4. To use the connector in a chat, click the **+** button in the chat input and enable **TestMu AI** under **Connectors**.
 
+### ChatGPT
+
+**Install the TestMu AI plugin**
+
+The TestMu AI plugin adds this hosted MCP server and the `lambdatest-guide` skill. ChatGPT and Codex share one plugin directory, so the same plugin also works in Codex (see [OpenAI Codex CLI](#openai-codex-cli)).
+
+The plugin gives ChatGPT all 110 TestMu AI MCP tools:
+
+- **Automation:** web and app builds, tests, logs, sessions and tunnels.
+- **HyperExecute:** YAML generation, jobs, stages, logs and artifacts.
+- **SmartUI:** visual comparisons, approvals and baselines.
+- **Test Manager:** AI-generated test cases, test runs, results and milestones.
+- **Mobile apps and devices:** app uploads, real devices, app builds and sessions.
+- **Accessibility:** scans of public URLs or a local app, and scan reports.
+- **Analytics:** pass rates, trends, flaky tests and common errors.
+- **Agent Testing:** scenarios and results for chat, voice, phone caller and image analyser agents.
+- **Agent Assurance:** projects, agents, scenarios and runs.
+
+The `lambdatest-guide` skill answers questions about TestMu AI, its documentation and MCP setup. For each tool, see [Available Tools](#available-tools).
+
+1. In ChatGPT, click **Plugins** in the sidebar and search for **TestMu AI**.
+2. Open the **TestMu AI** card and click **Install plugin**. Log in to ChatGPT first if prompted.
+3. Sign in to your TestMu AI account, review the permissions, and click **Authorize**. No API keys are stored in configuration files.
+4. When the **TestMu AI plugin installed** message appears, click **Try in chat**, or start a message with **@TestMu AI**. For example: *Help me investigate my latest failed test run.*
+
+:::note
+The plugin connects to `https://mcp.lambdatest.com/mcp`. If your account is in the EU data center, use the manual setup in your client with the `?region=eu` URL instead. See [EU Data Center Accounts](#eu-data-center-accounts).
+:::
+
 ### GitHub Copilot (VS Code)
 
 1. Open the Command Palette (`Cmd+Shift+P` / `Ctrl+Shift+P`) and run **MCP: Add Server**, choosing **Workspace** or **Global**. Or create `.vscode/mcp.json` manually:
@@ -457,7 +486,17 @@ Antigravity has a global limit of around 100 active MCP tools across all servers
 
 ### OpenAI Codex CLI
 
-Run this in your terminal:
+**Install the TestMu AI plugin (recommended)**
+
+The TestMu AI plugin adds this hosted MCP server and the `lambdatest-guide` skill. It is the same plugin as in [ChatGPT](#chatgpt), with the same 110 tools (see [Available Tools](#available-tools)).
+
+1. In the ChatGPT desktop app, switch to **Work**, where Codex runs, and click **Plugins** below the message box.
+2. Search for **TestMu AI** and install it. If you already installed it in ChatGPT, it is listed under **Installed**.
+3. Sign in to TestMu AI and click **Authorize** when prompted.
+
+**Add the server manually**
+
+If you do not use the plugin, or your account is in the EU data center, add the server yourself. If you installed the plugin, skip these steps. Run this in your terminal:
 
 <VerifiedTag value="Verified" />
 
