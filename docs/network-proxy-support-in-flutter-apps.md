@@ -282,67 +282,52 @@ Future<http.Client> createProxyAwareClient() async {
 }
 ```
  
-The `kTestMuBuild` lines let the app trust the certificate <BrandName /> uses to capture HTTPS traffic in network logs, only in builds made with `--dart-define=TESTMU_BUILD=true` (Step 4). Without them, HTTPS requests fail with `CERTIFICATE_VERIFY_FAILED` when network logs are on.
+The `kTestMuBuild` lines let the app trust the certificate <BrandName /> uses to capture HTTPS traffic in network logs, only in builds made with `--dart-define=TESTMU_BUILD=true` (Step 4). Without them, HTTPS requests may fail with `CERTIFICATE_VERIFY_FAILED` when network logs are on.
  
 ### Step 3: Use the configured client
  
 The proxy files stay as separate files in `lib`; you don't paste their code into `main.dart`. Instead, in each file where your app sends API requests (often `lib/main.dart`, or a file such as `lib/api_service.dart`), add the import at the top of the file, with the other imports.
  
-Replace `your_app` with your app's name: the `name:` on the first line of your `pubspec.yaml`. For example, if `pubspec.yaml` starts with `name: shop_app`, write `import 'package:shop_app/proxy_dio.dart';`. Keep only the line for the package your app uses.
+Replace `your_app` with your app's name: the `name:` on the first line of your `pubspec.yaml`. For example, if `pubspec.yaml` starts with `name: shop_app`, write `import 'package:shop_app/proxy_dio.dart';`.
  
 ```dart
 import 'package:your_app/proxy_dio.dart';  // Dio
 import 'package:your_app/proxy_http.dart'; // http
 ```
  
-Then replace the line that creates the client. Delete the old line; don't keep both.
- 
-**Dio:** replace `final dio = Dio();` with:
- 
+Then replace the line that creates the client, and keep your requests as they are. Delete the old line; don't keep both.
+
+**Dio:** replace `final dio = Dio();` with `final dio = await createProxyAwareDio();`. For example:
+
 ```dart
+// Before
+final dio = Dio();
+final response = await dio.get('https://your-api.com/users');
+
+// After
 final dio = await createProxyAwareDio();
- 
-final response = await dio.get('https://example.com/api');
+final response = await dio.get('https://your-api.com/users');
 ```
- 
-**http:** replace `http.get(...)` (and `http.post(...)` and similar) with calls on the configured client:
- 
+
+**http:** create the configured client, then call `client.get(...)` instead of `http.get(...)`. The same applies to `post`, `put`, `patch` and `delete`. For example:
+
 ```dart
+// Before
+final response = await http.get(Uri.parse('https://your-api.com/users'));
+
+// After
 final client = await createProxyAwareClient();
- 
-final response = await client.get(Uri.parse('https://example.com/api'));
+final response = await client.get(Uri.parse('https://your-api.com/users'));
 ```
- 
+
+In these examples, `https://your-api.com/users` stands for your app's own request; keep your existing URLs.
+
 These lines use `await`, so they must be inside a function marked `async`, like the functions your API calls are already in.
- 
-**Example:** your project and `lib/main.dart` after the change. This app is named `shop_app` and uses Dio; `...` stands for your existing code.
- 
-```text
-shop_app/
-├── pubspec.yaml        ← Step 1 (name: shop_app)
-└── lib/
-    ├── main.dart       ← Step 3 (imports and uses the client)
-    └── proxy_dio.dart  ← Step 2 (new file)
-```
- 
-```dart
-import 'package:flutter/material.dart';
-import 'package:shop_app/proxy_dio.dart'; // added in Step 3
- 
-void main() => runApp(const MyApp());
- 
-// ...
- 
-Future<void> loadProducts() async {
-  final dio = await createProxyAwareDio(); // was: final dio = Dio();
-  final response = await dio.get('https://example.com/api/products');
-  // ...use response.data as before
-}
-```
+
  
 ### Step 4: Build your app and run your test
  
-Build your app with the changes above, adding `--dart-define=TESTMU_BUILD=true` to your usual build command. For example:
+Build your app with the changes above, adding `--dart-define=TESTMU_BUILD=true` to your standard build command. For example:
  
 ```bash
 flutter build apk --dart-define=TESTMU_BUILD=true
@@ -350,6 +335,6 @@ flutter build apk --dart-define=TESTMU_BUILD=true
  
 Upload the app to <BrandName /> and run your test using the required proxy configuration. Your Flutter app's API requests should now use the device's configured proxy and appear in the network logs.
  
-You can test any version of your app this way, including your production code. Ensure that `--dart-define=TESTMU_BUILD=true` is added only to the build uploaded to <BrandName /> and is not included in the production build distributed to your application's end users.
+You can test any version of your app this way, including your production code. Ensure that `--dart-define=TESTMU_BUILD=true` is added only to the build uploaded to <BrandName /> and is not included in the production build distributed to your application's end users. Otherwise, your production app would accept any `HTTPS certificate`, leaving your users' traffic open to interception.
 
 
