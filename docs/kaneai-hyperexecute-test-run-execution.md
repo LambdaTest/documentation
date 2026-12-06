@@ -395,7 +395,7 @@ See [Adaptive Heal and Dynamic Test](/support/docs/kaneai-healing-and-dynamic-te
 | Setting | Description |
 |---|---|
 | **Email Evidence Report link** | Email a link to the Evidence Report after the run finishes. Off by default. |
-| **Email Addresses** | Add 1 to 10 recipients, separated by spaces, commas or Enter. Available once **Email Evidence Report link** is on. |
+| **Email Addresses** | Add up to 10 recipients, separated by a space or Enter. Available once **Email Evidence Report link** is on. |
 
 The email shows the run's status and results, with an **Open Evidence Report** button that opens the report in <BrandName />. It has no attachment. Recipients log in to view the report, so forwarding the email does not give anyone else access. To let someone outside your organization view it, [share the Evidence Report](/support/docs/kaneai-test-run-instance-view/#share-an-evidence-report) instead.
 
