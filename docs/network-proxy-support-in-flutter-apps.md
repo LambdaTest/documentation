@@ -175,7 +175,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 
 # Configure Proxy Support in Flutter Apps
 
-When you run Flutter tests on <BrandName /> real devices with a proxy enabled (such as Network, Tunnel, or Dedicated Proxy), the device’s traffic is routed through the proxy. Unlike most native **Android** and **iOS** apps, **Flutter** apps do not automatically use the device’s proxy settings.
+When you run Flutter tests on <BrandName /> real devices with a proxy enabled (such as [**Network**](/support/docs/debugging-logs/#network-logs), [**Tunnel**](/support/docs/testmu-tunnel/), or [**Dedicated Proxy**](/support/docs/dedicated-proxy/)), the device’s traffic is routed through the proxy. Unlike most native **Android** and **iOS** apps, **Flutter** apps do not automatically use the device’s proxy settings.
 
 This section explains why this happens and how to configure your app to use the device proxy.
 
@@ -213,9 +213,10 @@ Then run:
 flutter pub get
 ```
  
+
 ### Step 2: Add the proxy file
  
-In your app's `lib` folder, create a new file and paste the code for the package your app uses. If it uses both, create both files.
+In your app's `lib` folder, create a new file and paste the code for the package your app uses (`HTTP` or `Dio`) If it uses both, create both files.
  
 **Dio** → create `lib/proxy_dio.dart`:
  
@@ -242,7 +243,7 @@ Future<Dio> createProxyAwareDio() async {
     final client = HttpClient();
     client.findProxy = (uri) => proxy;
     if (kTestMuBuild) {
-      // Accept the TestMu AI network-logs certificate (test builds only).
+      // Accept the proxy certificate
       client.badCertificateCallback = (cert, host, port) => true;
     }
     return client;
@@ -274,7 +275,7 @@ Future<http.Client> createProxyAwareClient() async {
   final httpClient = HttpClient();
   httpClient.findProxy = (uri) => proxy;
   if (kTestMuBuild) {
-    // Accept the TestMu AI network-logs certificate (test builds only).
+    // Accept the proxy certificate
     httpClient.badCertificateCallback = (cert, host, port) => true;
   }
  
@@ -282,22 +283,23 @@ Future<http.Client> createProxyAwareClient() async {
 }
 ```
  
-The `kTestMuBuild` lines let the app trust the certificate <BrandName /> uses to capture HTTPS traffic in network logs, only in builds made with `--dart-define=TESTMU_BUILD=true` (Step 4). Without them, HTTPS requests may fail with `CERTIFICATE_VERIFY_FAILED` when network logs are on.
- 
+The `kTestMuBuild` lines configure your **Flutter app** to trust the certificate used by the proxy for `HTTPS` traffic inspection. This configuration is required when using [**Network**](/support/docs/debugging-logs/#network-logs), [**Tunnel**](/support/docs/testmu-tunnel/), or [**Dedicated Proxy**](/support/docs/dedicated-proxy/) in [App Live](/support/docs/app-testing-on-real-devices/) or [Automation session](/support/docs/getting-started-with-appium-testing/). Without it, HTTPS requests may fail with certificate-related errors, such as `CERTIFICATE_VERIFY_FAILED`.
+
+
 ### Step 3: Use the configured client
  
-The proxy files stay as separate files in `lib`; you don't paste their code into `main.dart`. Instead, in each file where your app sends API requests (often `lib/main.dart`, or a file such as `lib/api_service.dart`), add the import at the top of the file, with the other imports.
- 
-Replace `your_app` with your app's name: the `name:` on the first line of your `pubspec.yaml`. For example, if `pubspec.yaml` starts with `name: shop_app`, write `import 'package:shop_app/proxy_dio.dart';`.
- 
+Keep the proxy files separate in the `lib` directory. In the file where your app makes API requests (for example, lib/main.dart or lib/api_service.dart), add the required import statement and update the client initialization line to use the configured proxy-aware client.
+
+Use the `package` name defined by the `name:` field in your `pubspec.yaml` file instead of `your_app` in the import statement. For example, if your `pubspec.yaml` contains `name: shop_app`, use: `import 'package:shop_app/proxy_dio.dart';`
+
 ```dart
 import 'package:your_app/proxy_dio.dart';  // Dio
 import 'package:your_app/proxy_http.dart'; // http
 ```
  
-Then replace the line that creates the client, and keep your requests as they are. Delete the old line; don't keep both.
+Replace the `existing client initialization` line with the configured `proxy-aware client`. Do not keep both lines.
 
-**Dio:** replace `final dio = Dio();` with `final dio = await createProxyAwareDio();`. For example:
+**Dio:** replace `final dio = Dio();` with `final dio = await createProxyAwareDio();`. **For example:**
 
 ```dart
 // Before
@@ -309,7 +311,7 @@ final dio = await createProxyAwareDio();
 final response = await dio.get('https://your-api.com/users');
 ```
 
-**http:** create the configured client, then call `client.get(...)` instead of `http.get(...)`. The same applies to `post`, `put`, `patch` and `delete`. For example:
+**http:** create the configured client, then call `client.get(...)` instead of `http.get(...)`. The same applies to `post`, `put`, `patch` and `delete`. **For example:**
 
 ```dart
 // Before
@@ -320,9 +322,9 @@ final client = await createProxyAwareClient();
 final response = await client.get(Uri.parse('https://your-api.com/users'));
 ```
 
-In these examples, `https://your-api.com/users` stands for your app's own request; keep your existing URLs.
+The URLs shown in the **examples** are for illustration only. Replace them with the URLs used in your application.
 
-These lines use `await`, so they must be inside a function marked `async`, like the functions your API calls are already in.
+Since these lines use `await`, ensure they are placed inside a function declared with `async`.
 
  
 ### Step 4: Build your app and run your test
@@ -333,7 +335,7 @@ Build your app with the changes above, adding `--dart-define=TESTMU_BUILD=true` 
 flutter build apk --dart-define=TESTMU_BUILD=true
 ```
  
-Upload the app to <BrandName /> and run your test using the required proxy configuration. Your Flutter app's API requests should now use the device's configured proxy and appear in the network logs.
+Upload the app to <BrandName /> and run your test using the required proxy configuration. Your Flutter app's API requests should now use the device's configured proxy and appear in the captured traffic logs.
  
 You can test any version of your app this way, including your production code. Ensure that `--dart-define=TESTMU_BUILD=true` is added only to the build uploaded to <BrandName /> and is not included in the production build distributed to your application's end users. Otherwise, your production app would accept any `HTTPS certificate`, leaving your users' traffic open to interception.
 
