@@ -53,6 +53,7 @@ module.exports = {
           "hyperexecute-snooper",
           "hyperexecute-inherit-config",
           "hyperexecute-yaml-version0.2",
+          "hyperexecute-java-runners",
           "hyperexecute-dotnet-runners",
           "hyperexecute-yaml-capability-overrides",
         ],
