@@ -52,9 +52,19 @@ module.exports = {
           "deep-dive-into-hyperexecute-yaml",
           "hyperexecute-snooper",
           "hyperexecute-inherit-config",
-          "hyperexecute-yaml-version0.2",
-          "hyperexecute-java-runners",
-          "hyperexecute-dotnet-runners",
+          {
+            type: "category",
+            collapsed: true,
+            label: "HyperExecute Yaml Version 0.2",
+            link: {
+              type: "doc",
+              id: "hyperexecute-yaml-version0.2",
+            },
+            items: [
+              "hyperexecute-java-runners",
+              "hyperexecute-dotnet-runners",
+            ],
+          },
           "hyperexecute-yaml-capability-overrides",
         ],
       },
