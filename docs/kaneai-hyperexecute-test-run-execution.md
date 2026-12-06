@@ -352,7 +352,7 @@ Test case failure retries are supported only for code exported from **May 10, 20
 ### Test Configurations for Evidence Reporting runs
 ***
 
-A run using **Evidence Reporting** shows its own Advanced Configurations panel with three sections: **Test Configurations**, **Network Settings** and **Reports**. Console and network logs are not listed, because every Evidence Report captures them for each step.
+A run using **Evidence Reporting** shows its own Advanced Configurations panel with five sections: **Test Configurations**, **Policy**, **Network Settings**, **Visual Regression** and **Reports**. Console and network logs are not listed, because every Evidence Report captures them for each step.
 
 **Test Configurations**
 
@@ -388,9 +388,13 @@ See [Adaptive Heal and Dynamic Test](/support/docs/kaneai-healing-and-dynamic-te
 | **Geolocation** | Route test traffic from a specific region. See the list of supported geolocations [here](/support/docs/selenium-geolocation-capabilities/). |
 | **Regions** | Pick the region of the machines that run the tests. The **Desktop browsers** row shows how many tests it covers. A desktop region can't be chosen when the run includes macOS or Windows tests. |
 
+**Visual Regression**
+
+Add visual testing to the run: select browsers, viewports, devices, and orientation. See [Visual Testing with SmartUI](/support/docs/kaneai-smartui-visual-testing/) for details.
+
 **Reports**
 
-<img loading="lazy" src={require('../assets/images/kane-ai/test-manager/test-plan-execute-hyperexecute/evidence-advanced-configurations-email-report.webp').default} alt="Reports for an Evidence Reporting run with the Email Evidence Report link toggle off and Email Addresses showing Turn on the option above to add recipients" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/test-manager/test-plan-execute-hyperexecute/evidence-advanced-configurations-email-report.webp').default} alt="Reports for an Evidence Reporting run with the Email Evidence Report link toggle on and two recipients added under Email Addresses" className="doc_img"/>
 
 | Setting | Description |
 |---|---|
