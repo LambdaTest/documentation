@@ -390,6 +390,8 @@ See [Adaptive Heal and Dynamic Test](/support/docs/kaneai-healing-and-dynamic-te
 
 **Reports**
 
+<img loading="lazy" src={require('../assets/images/kane-ai/test-manager/test-plan-execute-hyperexecute/evidence-advanced-configurations-email-report.webp').default} alt="Reports for an Evidence Reporting run with the Email Evidence Report link toggle off and Email Addresses showing Turn on the option above to add recipients" className="doc_img"/>
+
 | Setting | Description |
 |---|---|
 | **Email Evidence Report link** | Email a link to the Evidence Report after the run finishes. Off by default. |
