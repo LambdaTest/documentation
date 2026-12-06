@@ -23,9 +23,13 @@ kane-cli testmd run tests/declined-card-recovery_test.md --agent
 
 The first run authors and records each step, and later runs replay the recording. Keep card numbers and account passwords out of the file by passing them as variables, for example `{{test_card}}` with `--variables-file`. See [Variables & Context](https://www.testmuai.com/docs/kane-cli-variables-and-context) for secrets and [Test.md](https://www.testmuai.com/docs/kane-cli-testmd) for the file format.
 
+<Note>
+Keep CAPTCHAs off the checkout you test against. CAPTCHAs are built to block automated sessions, so Kane CLI doesn't solve them, including one shown alongside a 3D Secure challenge. Turn the CAPTCHA off or use its test keys in your sandbox, or solve it yourself in an interactive run. See [error 610](https://www.testmuai.com/docs/kane-cli-error-codes#610-captcha).
+</Note>
+
 ## Card checkout
 
-Card checkout is the path most payment changes touch. These recipes cover the happy path, a declined card, a stored card, and a guest card, and each one checks the receipt rather than only the success banner.
+Card checkout is the path most payment changes touch. These recipes cover the happy path, a declined card, a stored card, and a guest card, and each one checks the receipt rather than only the success banner. The same card entry steps work when a payment provider hosts the card fields in its own frames, as Braintree does, and Kane CLI completes the verification step when the bank interrupts a payment with a 3D Secure challenge. To trigger a challenge in the Braintree sandbox, pay with the test card `4000 0000 0000 2503`.
 
 ### Hosted checkout session
 
