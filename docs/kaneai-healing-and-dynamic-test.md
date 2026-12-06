@@ -185,7 +185,7 @@ Self-maintenance is set at three levels. Each one is a starting position for the
 
 Set the organization default under **Organization Settings → Org Product Preferences → Kane AI → Healing and Dynamic Test**.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/healing-dynamic-test/organization-settings.webp').default} alt="Healing and Dynamic Test in Organization Settings, with the strategy toggle, Adaptive Heal, Dynamic Test and Auto-approve changes" width="1600" height="910" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/healing-dynamic-test/organization-settings.webp').default} alt="Healing and Dynamic Test in Organization Settings, with Self-maintenance on, Adaptive Heal selected, Dynamic Test and Auto-approve changes" width="1600" height="914" className="doc_img"/>
 
 Set the project default under **Test Manager → Project Settings → Healing and Dynamic Test**.
 
@@ -205,18 +205,18 @@ Retry on Failure exists only at the run level, so it is chosen per run.
 ***
 
 1. On the test run screen, click **Advanced Configurations**.
-2. Under **Self-maintenance**, **Adaptive Heal** is selected by default. Keep it, select **Dynamic Test** or **Retry on Failure** instead, or turn Self-maintenance off.
+2. Under **Self-maintenance**, **Adaptive Heal** is selected by default. Keep it, select **Dynamic Test** or **Retry on Failure** instead, or turn Self-maintenance off. To change the default for future runs, use the **Organization settings** or **Project settings** links shown above the strategies.
 3. For Adaptive Heal or Dynamic Test, set **Auto-approve changes**. For Retry on Failure, set **Maximum Retries**.
 4. Click **Execute**.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/healing-dynamic-test/advanced-configurations.webp').default} alt="Test Configurations under Advanced Configurations, showing Self-maintenance with Adaptive Heal, Dynamic Test and Retry on Failure, and the Auto-approve changes toggle" width="1600" height="912" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/healing-dynamic-test/advanced-configurations.webp').default} alt="Test Configurations under Advanced Configurations, with Self-maintenance on, Adaptive Heal selected, Dynamic Test, Retry on Failure, and the Auto-approve changes toggle" width="1600" height="914" className="doc_img"/>
 
 ### Check the strategy before you execute
 ***
 
-The **Run with HyperExecute** panel carries a strategy tile in its Overview, beside the number of test instances, unique configurations and concurrency. Under **Build Parameters**, the **Adaptive Heal** switch, marked **Recommended**, turns Adaptive Heal on or off for the run without opening Advanced Configurations. Confirm the strategy in **Advanced Configurations** before you click **Execute**, because that is where the organization, project and run-level values resolve for this run.
+The **Run with HyperExecute** panel carries a strategy tile in its Overview, beside the number of test instances, unique configurations and concurrency. Under **Build Parameters**, the **Adaptive Heal** switch turns Adaptive Heal on or off for the run without opening Advanced Configurations. Confirm the strategy in **Advanced Configurations** before you click **Execute**, because that is where the organization, project and run-level values resolve for this run.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/healing-dynamic-test/run-with-hyperexecute.webp').default} alt="The Run with HyperExecute panel, with the strategy tile in the Overview alongside test instances, configurations and concurrency" width="1600" height="827" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/healing-dynamic-test/run-with-hyperexecute.webp').default} alt="The Run with HyperExecute panel, with Self-maintenance set to Adaptive Heal in the Overview and the Adaptive Heal switch on under Build Parameters" width="1600" height="909" className="doc_img"/>
 
 See [KaneAI Test Runs](/support/docs/kaneai-hyperexecute-test-run-execution/#advanced-configurations) for the rest of the Advanced Configurations panel.
 

@@ -254,10 +254,10 @@ A run can mix both, for example a desktop test on Chrome and an Android app test
 
 When both conditions are met, the saved run shows a note confirming that an Evidence Report is available, and the **Run with HyperExecute** panel defaults to Evidence Reporting.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/test-manager/test-plan-execute-hyperexecute/evidence-run-with-evidence-report.webp').default} alt="Run with HyperExecute panel with the Mode setting under Build Parameters set to Evidence Reporting, alongside the Classic Reporting option" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/test-manager/test-plan-execute-hyperexecute/evidence-run-with-evidence-report.webp').default} alt="Run with HyperExecute panel with Mode set to Evidence Reporting and the Adaptive Heal switch on under Build Parameters" className="doc_img"/>
 
 - Under **Build Parameters**, the **Mode** setting chooses how the run executes. **Evidence Reporting** is selected by default and produces the Evidence Report.
-- The **Adaptive Heal** switch, marked **Recommended**, is on by default for Chrome desktop tests. When a page change breaks a step, it uses extra credits to repair the step and keep the run going. Turn it off to run without it. See [Adaptive Heal](/support/docs/kaneai-healing-and-dynamic-test/#adaptive-heal).
+- The **Adaptive Heal** switch is on by default for Chrome desktop tests. When a page change breaks a step, it uses extra credits to repair the step and keep the run going. Turn it off to run without it. See [Adaptive Heal](/support/docs/kaneai-healing-and-dynamic-test/#adaptive-heal).
 - To run the same test run with the standard report instead, select **Classic Reporting**.
 - Click **Execute** to start the run.
 
@@ -358,7 +358,7 @@ A run using **Evidence Reporting** shows its own Advanced Configurations panel w
 
 These settings decide what the run does when a step fails, and whether the resulting changes need approval.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/test-manager/test-plan-execute-hyperexecute/evidence-advanced-configurations-test.webp').default} alt="Advanced Configurations panel for an Evidence Reporting run, open on Test Configurations with Self-maintenance, Auto-approve changes and Timezone" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/test-manager/test-plan-execute-hyperexecute/evidence-advanced-configurations-test.webp').default} alt="Advanced Configurations panel for an Evidence Reporting run, open on Test Configurations with Self-maintenance on, Adaptive Heal selected, Auto-approve changes and Timezone" className="doc_img"/>
 
 | Setting | Description |
 |---|---|
