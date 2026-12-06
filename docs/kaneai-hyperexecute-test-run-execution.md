@@ -257,6 +257,7 @@ When both conditions are met, the saved run shows a note confirming that an Evid
 <img loading="lazy" src={require('../assets/images/kane-ai/test-manager/test-plan-execute-hyperexecute/evidence-run-with-evidence-report.webp').default} alt="Run with HyperExecute panel with the Mode setting under Build Parameters set to Evidence Reporting, alongside the Classic Reporting option" className="doc_img"/>
 
 - Under **Build Parameters**, the **Mode** setting chooses how the run executes. **Evidence Reporting** is selected by default and produces the Evidence Report.
+- The **Adaptive Heal** switch, marked **Recommended**, is on by default for Chrome desktop tests. When a page change breaks a step, it uses extra credits to repair the step and keep the run going. Turn it off to run without it. See [Adaptive Heal](/support/docs/kaneai-healing-and-dynamic-test/#adaptive-heal).
 - To run the same test run with the standard report instead, select **Classic Reporting**.
 - Click **Execute** to start the run.
 
@@ -361,7 +362,7 @@ These settings decide what the run does when a step fails, and whether the resul
 
 | Setting | Description |
 |---|---|
-| **Self-maintenance** | Turn on, then pick one strategy to keep the run going: **Adaptive Heal**, **Dynamic Test**, or **Retry on Failure**. Off by default. With it off, nothing is re-authored or retried, Auto-Heal still runs, and only a step Auto-Heal cannot recover ends the run. |
+| **Self-maintenance** | Pick one strategy to keep the run going: **Adaptive Heal**, **Dynamic Test**, or **Retry on Failure**. On by default with **Adaptive Heal** selected for Chrome desktop tests. With it off, nothing is re-authored or retried, Auto-Heal still runs, and only a step Auto-Heal cannot recover ends the run. |
 | **Adaptive Heal** | Re-author the objective that fails to replay, and every objective after it, so the run continues instead of stopping at the failure. The re-authored content is saved as a new version of the test case. Applies to desktop browser tests only. |
 | **Dynamic Test** | Author the test from its objective instead of replaying the recorded steps. Every run consumes authoring credits. |
 | **Retry on Failure** | Run the whole test again from the start after it fails. Nothing about the test is changed. |
@@ -389,12 +390,14 @@ See [Adaptive Heal and Dynamic Test](/support/docs/kaneai-healing-and-dynamic-te
 
 **Reports**
 
-<img loading="lazy" src={require('../assets/images/kane-ai/test-manager/test-plan-execute-hyperexecute/evidence-advanced-configurations-reports.webp').default} alt="Reports for an Evidence Reporting run with Generate HTML report off and Email Addresses showing Turn on a report above to send it by email" className="doc_img"/>
-
 | Setting | Description |
 |---|---|
-| **Generate HTML report** | Generate an HTML report for the run, available in the HyperExecute dashboard after execution. |
-| **Email Addresses** | Send the report to up to 10 email addresses after execution. Available once the HTML report is turned on. Until then the field reads **Turn on a report above to send it by email.** |
+| **Email Evidence Report link** | Email a link to the Evidence Report after the run finishes. Off by default. |
+| **Email Addresses** | Add 1 to 10 recipients, separated by spaces, commas or Enter. Available once **Email Evidence Report link** is on. |
+
+The email shows the run's status and results, with an **Open Evidence Report** button that opens the report in <BrandName />. It has no attachment. Recipients log in to view the report, so forwarding the email does not give anyone else access. To let someone outside your organization view it, [share the Evidence Report](/support/docs/kaneai-test-run-instance-view/#share-an-evidence-report) instead.
+
+HTML and Extent reports are available with **Classic Reporting** only.
 
 
 ### Reports
@@ -438,7 +441,7 @@ The generated Extent report provides a rich interactive view of test execution r
 
 **Email Report**
 
-If you added email addresses, recipients receive an email with a summary of the test run results along with the HTML report as an attachment.
+If you added email addresses to a Classic Reporting run, recipients receive an email with a summary of the test run results along with the HTML report as an attachment. Evidence Reporting runs email a link to the Evidence Report instead. See [Test Configurations for Evidence Reporting runs](#test-configurations-for-evidence-reporting-runs).
 
 <img loading="lazy" src={require('../assets/images/kane-ai/test-manager/test-plan-execute-hyperexecute/reports-email.png').default} alt="Test run report received via email" className="doc_img"/>
 
