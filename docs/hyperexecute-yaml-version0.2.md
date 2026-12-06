@@ -193,7 +193,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 This version introduces several new features and improvements over Version 0.1. This documentation outlines the changes and provides guidance on when to use Version 0.2 instead of Version 0.1.
 
 :::info
-- Currently supported frameworks are **maven/testng**, **maven/junit4**, **maven/junit5**, **maven/spock**, **gradle/testng**, **gradle/junit4**, **gradle/junit5**, **gradle/spock**, **wdio/mocha**, and **wdio/jasmine** framework.
+- Currently supported frameworks are **maven/testng**, **maven/junit4**, **maven/junit5**, **maven/spock**, **gradle/testng**, **gradle/junit4**, **gradle/junit5**, **gradle/spock**, **dotnet/mstest**, **dotnet/nunit**, **wdio/mocha**, and **wdio/jasmine** framework. For the .NET runners, see [HyperExecute .NET Runners (MSTest and NUnit)](/support/docs/hyperexecute-dotnet-runners/).
 - Version 0.2 supports all the fields available in Version 0.1, except for [`testDiscovery`](/support/docs/deep-dive-into-hyperexecute-yaml/#testdiscovery) and [`testRunnerCommand`](/support/docs/deep-dive-into-hyperexecute-yaml/#testrunnercommand)
 - The new [`framework`](/support/docs/hyperexecute-yaml-version0.2/#framework) flag has been introduced to configure the test framework.
 :::
@@ -274,6 +274,15 @@ framework:
 - For **gradle/spock**, also apply the `groovy` plugin, since Spock specifications are written in Groovy.
 :::
 
+**.NET** test suites are supported through two dedicated runners:
+
+| Runner | Test framework |
+|:--|:--|
+| `dotnet/mstest` | MSTest |
+| `dotnet/nunit` | NUnit |
+
+The .NET runners are **remote-discovery only** and resolve your test project and built assembly automatically. See [HyperExecute .NET Runners (MSTest and NUnit)](/support/docs/hyperexecute-dotnet-runners/) for parameters, project resolution, and complete sample configurations.
+
 ### `flags`
 Specifies the command line flags to pass to the custom runner for both test discovery and execution.
 
@@ -324,6 +333,7 @@ framework:
 :::info
 - For **maven/testng** the supported discovery types are **method, class** and **xmltest**. The default is **method**.
 - For **maven/junit4** and **maven/junit5**  the supported discovery types are **method** and **class**. The default is **method**.
+- For **dotnet/mstest** and **dotnet/nunit** the supported discovery types are **method** and **class**. The default is **method**.
 - For **wdio/mocha** and **wdio/jasmine** the supported discovery types are **test, spec, suite** and **wdiosuite**. The default is **spec**. 
 :::
 
@@ -344,6 +354,8 @@ framework:
 
 :::info
 Remote discovery is supported for all Java runners: **maven/testng**, **maven/junit4**, **maven/junit5**, **maven/spock**, **gradle/testng**, **gradle/junit4**, **gradle/junit5**, and **gradle/spock**.
+
+The .NET runners (**dotnet/mstest**, **dotnet/nunit**) are **remote-only**: `discoveryMode` defaults to `remote`, and requesting `local` discovery fails. See [HyperExecute .NET Runners (MSTest and NUnit)](/support/docs/hyperexecute-dotnet-runners/).
 :::
 
 ### `workingDirectory`
