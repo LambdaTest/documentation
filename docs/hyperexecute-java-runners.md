@@ -108,15 +108,21 @@ framework:
 
 The **full invocation prefix** (build tool + goal/task) that replaces the default command. Defaults to `mvn test` for Maven runners and `gradle test` for Gradle runners when unset. The override replaces the *entire* prefix — supply the complete command, not a bare goal or task name. Framework flags and mode arguments are appended after it.
 
+Set it inside the `framework` block:
+
 ```yaml
-# maven — run the verify phase instead of test
-baseCommand: mvn verify
-# maven — offline mode
-baseCommand: mvn -o test
-# gradle — run a custom Test task
-baseCommand: gradle integrationTest
-# gradle — use the project's wrapper
-baseCommand: ./gradlew integrationTest
+# maven — run the verify phase instead of test (or `mvn -o test` for offline mode)
+framework:
+  name: maven/testng
+  baseCommand: mvn verify
+```
+
+```yaml
+# gradle — run a custom Test task via the project's wrapper
+framework:
+  name: gradle/junit5
+  discoveryMode: remote
+  baseCommand: ./gradlew integrationTest
 ```
 
 :::caution
