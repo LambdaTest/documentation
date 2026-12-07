@@ -169,7 +169,7 @@ paths:
       tags:
         - Application (Appium)
       summary: Fetch all uploaded applications (Server 1)
-      description: Fetch all applications based on the provided type (android/iOS) and access level (user/organization).
+      description: Fetch all applications based on the provided type (android/iOS) and access level (user/org).
       operationId: fetchApplications
       parameters:
         - name: type
@@ -181,7 +181,7 @@ paths:
             enum: [android, ios]
         - name: level
           in: query
-          description: Access level (user/organization)
+          description: Access level (user/org)
           required: true
           schema:
             type: string
