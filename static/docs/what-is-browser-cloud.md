@@ -36,6 +36,14 @@ Find all the guides, resources, and examples you need to build on TestMu AI Brow
       🔒 Localhost Tunnel
       Access localhost and internal networks from cloud browsers.
 
+## Integrations
+
+      🤖 Stagehand
+      Attach Stagehand 3 to a cloud session and keep your act() and extract() calls.
+
+      ⌨️ Kane CLI
+      Run Kane CLI objectives and saved tests in a cloud Chrome with --ws-endpoint.
+
 ## Cookbook
 
 Ready-to-run examples to get you started fast.

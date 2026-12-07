@@ -39,6 +39,22 @@ Ready to experience the power of HyperExecute? Getting started is easy. We’ve 
 
      Learn More
 
+     Let an AI coding assistant such as Claude Code or Cursor set up and run your tests on HyperExecute with the HyperExecute Agent Skill.
+
+     Learn More
+
+The same three options appear on the HyperExecute **Quickstart** page. Each one is explained step by step in [Running Your First Job on HyperExecute](/support/docs/hyperexecute-running-your-first-job/):
+
+- **Quick Run**: [run a sample project from the HyperExecute portal](/support/docs/hyperexecute-running-your-first-job/#1-using-quick-run).
+- **Run on Local System**: [run a sample project from your machine with the HyperExecute CLI](/support/docs/hyperexecute-running-your-first-job/#2-using-local-system).
+- **Run via Agent Skills**: [let an AI coding assistant run your tests with the HyperExecute Agent Skill](/support/docs/hyperexecute-running-your-first-job/#3-using-the-hyperexecute-agent-skill).
+
+Once the [HyperExecute CLI](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/) and a [HyperExecute YAML](/support/docs/deep-dive-into-hyperexecute-yaml/) file are in your project root, and your username and access key are exported as `LT_USERNAME` and `LT_ACCESS_KEY`, one command starts a job:
+
+```bash
+./hyperexecute --user "$LT_USERNAME" --key "$LT_ACCESS_KEY" --config hyperexecute.yaml
+```
+
 ## Watch HyperExecute in Action
 
 Get a comprehensive overview of HyperExecute's capabilities by watching our introductory webinar.
@@ -127,19 +143,30 @@ The hyperexecute-skill package includes:
 ```
 hyperexecute-skill/
 ├── SKILL.md
-└── reference/
-├── playbook.md
-└── advanced-patterns.md
+├── reference/
+│   ├── ci-cd.md
+│   ├── cli.md
+│   ├── frameworks.md
+│   ├── security.md
+│   ├── troubleshooting.md
+│   └── yaml-patterns.md
+└── scripts/
+├── build-command.js
+├── doctor.js
+├── summarize-artifacts.js
+└── validate-config.js
 ```
 
 It provides structured guidance for:
 
-* Project structure and setup
-* Dependency configuration
-* Local execution
-* TestMu AI cloud execution
-* Debugging patterns
-* CI/CD integration
+* HyperExecute CLI usage and flags (`reference/cli.md`)
+* HyperExecute YAML patterns (`reference/yaml-patterns.md`)
+* Framework recipes (`reference/frameworks.md`)
+* CI/CD integration (`reference/ci-cd.md`)
+* Security rules for credentials (`reference/security.md`)
+* Debugging failed jobs (`reference/troubleshooting.md`)
+
+The `scripts/` folder holds the skill's helper scripts.
 
 ### Installing HyperExecute Agent Skill
 

@@ -34,7 +34,7 @@ Before implementing the TestMu AI Cloud GitHub App in your development workflow,
 
 - **TestMu AI Account**: An active TestMu AI account with appropriate licensing. Sign up now if you don't have an account yet.
 
-- **KaneAI Access**: This integration requires KaneAI to be enabled on your TestMu AI account. New signups can start a free trial to explore KaneAI's key workflows.
+- **KaneAI Access**: This integration requires KaneAI to be enabled on your TestMu AI account. New signups can start a 7-day free trial to explore KaneAI's key workflows.
 
 Start KaneAI Free Trial →
 

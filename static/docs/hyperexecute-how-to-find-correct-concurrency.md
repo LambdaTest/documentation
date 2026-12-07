@@ -14,6 +14,6 @@ This is a **required** parameter in case you are using [autosplit](/support/docs
 
 The platform automatically analyzes your usage and test cases and will guide you to increase the concurrency to obtain substantial time savings. You can find this information on the left side banner.
 
-You can also see the overall concurrency trends using our analytics widgets. [Learn more](/support/docs/analytics-modules-resource-utilization/#concurrency-trends)
+You can also see the overall concurrency trends using our analytics widgets. [Learn more](/support/docs/analytics-modules-resource-utilization/#concurrency-trends-org-level)
 
 >If you have more questions, feel free to Chat with us.

@@ -207,8 +207,8 @@ Example for GitHub Actions:
 
 ```yaml
 - name: Upload PDFs to SmartUI
-  run: |
-    smartui upload-pdf ./generated-pdfs/ --buildName "${{ github.sha }}" --sync
+run: |
+smartui upload-pdf ./generated-pdfs/ --buildName "${{ github.sha }}" --sync
 ```
 
 ## Use Cases

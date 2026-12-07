@@ -54,3 +54,7 @@ Analytics is currently supported by 3 TestMu AI products
 
 **Note**
 Other TestMu AI products will be added soon with Analytics support.
+
+## Which plans include Insights?
+
+Insights is not sold as a separate product: it ships with TestMu AI's execution products. Paid plans such as Virtual Live and the Desktop automation plans list test insights; the free Live Testing plan does not include them, and advanced analytics (whitelabeled dashboards, usage analytics and advanced data retention) are part of Enterprise plans. See [pricing](https://www.testmuai.com/pricing/), or contact the TestMu AI team to confirm what your plan includes.
