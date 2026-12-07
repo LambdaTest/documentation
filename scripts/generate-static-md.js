@@ -67,6 +67,19 @@ function resolveSlug(data, fileName) {
   return name || fileBase;
 }
 
+/**
+ * Remove `indent` from the start of every line of a fenced block that begins
+ * with it. Lines indented less (or blank lines) are left as they are, so the
+ * code's own relative indentation is preserved exactly.
+ */
+function dedentBy(block, indent) {
+  if (!indent) return block;
+  return block
+    .split('\n')
+    .map((line) => (line.startsWith(indent) ? line.slice(indent.length) : line.replace(/^[ \t]+$/, '')))
+    .join('\n');
+}
+
 const BRAND_NAME = 'TestMu AI';
 const BRAND_URL = 'https://testmuai.com';
 
@@ -74,11 +87,30 @@ const BRAND_URL = 'https://testmuai.com';
 function toPlainMarkdown(body) {
   // 1. Shield fenced code blocks (with any leading indent) so later transforms
   //    never touch their content.
+  //    A fence nested in a list is indented as a whole; remove only that shared
+  //    prefix (the opening fence's indent) so YAML, Groovy, JSON, and Bash keep
+  //    their own indentation and stay valid when copied from the export.
   const codeBlocks = [];
-  body = body.replace(/^[ \t]*```[\s\S]*?```/gm, (block) => {
-    codeBlocks.push(block.replace(/^[ \t]+/gm, '')); // de-indent nested fences
+  body = body.replace(/^([ \t]*)```[\s\S]*?```/gm, (block, fenceIndent) => {
+    codeBlocks.push(dedentBy(block, fenceIndent));
     return `\u0000CODE${codeBlocks.length - 1}\u0000`;
   });
+
+  // 1a. Shield inline code spans too: placeholders such as `<run-id>` or
+  //     `rook report <run-id>` must survive the JSX/HTML tag stripping below.
+  const inlineCode = [];
+  body = body.replace(/(`+)(?!`)([^\n]*?[^`\n])\1(?!`)/g, (span) => {
+    inlineCode.push(span);
+    return `\u0000INLINE${inlineCode.length - 1}\u0000`;
+  });
+
+  // 1c. JSON-LD blocks use a self-closing <script dangerouslySetInnerHTML={{…}} />.
+  //     Their payload can contain `>` (for example a YAML `>-` scalar), which ends
+  //     the generic tag match early and leaks the JSON into the export.
+  body = body.replace(
+    /<script\b[\s\S]*?dangerouslySetInnerHTML=\{\{[\s\S]*?\}\)\s*\}\}\s*\/>/g,
+    ''
+  );
 
   // 1b. Remove HTML/MDX comments (code blocks are already shielded).
   body = body.replace(/<!--[\s\S]*?-->/g, '');
@@ -143,7 +175,17 @@ function toPlainMarkdown(body) {
   // 9. Remove standalone thematic-break lines (redundant under ATX headings).
   body = body.replace(/^[ \t]*([-*_])(?:[ \t]*\1){2,}[ \t]*$/gm, '');
 
-  // 10. Restore the shielded code blocks.
+  // 9b. Prose may spell placeholders as HTML entities (`&lt;id&gt;`), which MDX
+  //     renders as `<id>`. Decode them now that tag stripping is finished.
+  body = body
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&amp;/g, '&');
+
+  // 10. Restore the shielded inline code, then the fenced code blocks.
+  body = body.replace(/\u0000INLINE(\d+)\u0000/g, (m, i) => inlineCode[Number(i)]);
   body = body.replace(/\u0000CODE(\d+)\u0000/g, (m, i) => codeBlocks[Number(i)]);
 
   // 11. Tidy whitespace.

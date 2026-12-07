@@ -1303,6 +1303,7 @@ See the [tested CI gate](/support/docs/agent-assurance-ci-cd/#gate-on-completion
 | `ROOK_AUTH_BASE_URL` / `AUTH_URL` | Overrides the authentication base URL. |
 | `ROOK_USER_AUTH_URL` / `USER_AUTH_URL` | Supplies a full user-auth endpoint rather than a base. |
 | `ROOK_SPRITE` | Controls boot animation; `--no-animation` disables it for one launch. |
+| `ROOK_TELEMETRY` | `off` stops operational telemetry for this process. See [Telemetry](/support/docs/rook-environment-and-secrets/#telemetry). |
 
 The public shell installer accepts `--version` and `--dir` command-line options. It does not require a GitHub token or use installer-specific `ROOK_*` variables. See [Install Rook](/support/docs/rook-installation/).
 
@@ -1323,6 +1324,7 @@ Rook sets these for profile hooks:
 | `ROOK_WORKSPACE` | Absolute workspace path |
 | `ROOK_PROJECT` | Active project ID |
 | `ROOK_AGENT` | Active local agent ID |
+| `ROOK_OPEN_REASON` | `fresh_session_probe` on the second `open` of a fresh-session probe; unset otherwise |
 
 Rook-owned values override conflicting hook configuration. See [Profiles and Hooks](/support/docs/rook-profiles-and-hooks/) for phase availability.
 
@@ -1352,17 +1354,17 @@ Rook-owned values override conflicting hook configuration. See [Profiles and Hoo
 | Generated classes | `functional,adversarial` |
 | Scenarios per model call | 4; larger requests fan out across writers |
 | Scenario concurrency | Profile value, otherwise 1; allowed range 1–8 |
-| `prepare` timeout | 60 seconds |
-| `open` timeout | 30 seconds |
-| `execute` timeout | 300 seconds |
-| `close` timeout | 30 seconds, with a 5-second floor |
-| `collect` timeout | 120 seconds |
+| `prepare` timeout | 120 seconds |
+| `open` timeout | 120 seconds |
+| `execute` timeout | 600 seconds |
+| `close` timeout | 120 seconds, never less than 5 seconds |
+| `collect` timeout | 600 seconds |
 | Consecutive transport failures before halt | 3 |
 | Interactive history | 100 lines |
 
 ## Headless Detection
 
-Rook refuses uncovered prompts instead of hanging when `--yes` is present, standard input is not a TTY, or a supported runner variable exists. The presence of `CI`, even with the string value `false`, still identifies a pipeline environment.
+Rook refuses uncovered prompts instead of hanging when `--yes` is present, standard input is not a TTY, or one of these runner variables is set: `CI`, `GITHUB_ACTIONS`, `GITLAB_CI`, `BUILDKITE`, or `JENKINS_URL`. The presence of `CI`, even with the string value `false`, still identifies a pipeline environment.
 
 ## Next Steps
 

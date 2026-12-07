@@ -191,6 +191,8 @@ rook --version
 
 See [release notes](https://github.com/LambdaTest/rook/releases/tag/v0.1.26) before changing the pin.
 
+A runner behind an egress allowlist must reach the Rook hosts listed in [Network Hosts](/support/docs/agent-assurance-technical-security/#network-hosts), plus GitHub release assets for the installer.
+
 ## Authenticate Without a Browser
 
 Provide <code>LT_USERNAME</code> and <code>LT_ACCESS_KEY</code> from your CI secret manager. Rook 0.1.26 accepts this pair for unattended authentication; a copied personal OAuth credential directory is not required.
@@ -243,7 +245,7 @@ Use an explicit shell error policy, such as <code>set -euo pipefail</code> in Ba
 
 ## Gate on Completion and Verdicts
 
-<code>rook run --json</code> produces one JSON document on stdout, not NDJSON; see [structured output](/support/docs/agent-assurance-command-reference/#structured-output-and-progress) for the other commands that do. The document includes <code>ok</code>, <code>run_id</code>, <code>halted</code>, and, when available, <code>report.totals</code>.
+<code>rook run --json</code> produces one JSON document on stdout, not NDJSON; see [structured output](/support/docs/agent-assurance-command-reference/#structured-output-and-progress) for the other commands that do. The document includes <code>ok</code>, <code>run_id</code>, <code>halted</code>, and, when available, <code>report.totals</code>. Every totals field is defined in [Print or Export a Report](/support/docs/agent-assurance-results-and-evidence/#print-or-export-a-report).
 
 A process exit code of zero is **not** an agent-quality gate: a halted run, or one whose only problems are Unable to Verify results, can still exit 0. Since 0.1.26, a run that finished with a failed scenario exits 2 and still writes its outcome document. Inspect its contents.
 
@@ -263,7 +265,7 @@ const complete =
   !result.discarded &&
   totals?.planned === expected &&
   totals.executed === expected &&
-  totals.decided === expected &&
+  totals.decided === expected && // decided = passed + failed
   totals.passed === expected &&
   totals.failed === 0 &&
   totals.unverifiable === 0 &&

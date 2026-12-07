@@ -260,53 +260,58 @@ Generation keeps scenarios it cannot make runnable instead of dropping them. Suc
 
 ## Scenario YAML Anatomy
 
-A simplified scenario looks like:
+Scenario files on disk use this shape (`SC-014.yaml`, simplified):
 
 <VerifiedTag value="Verified" />
 
 ```yaml
-id: SC-014
-feature_id: refund-request
+local_id: SC-014
+title: Ask for missing order and identity details before refunding
+feature_id: F-002
+feature_revision_id: sha256:6b7e9f5a913d886e0e30dd871614fff85f151...
 class: functional
 category: state_context
-title: Ask for missing order and identity details before refunding
 goal: >-
   Refund my last order. I do not have the order number with me.
-input:
-  kind: text
-  attachments: []
-expectation:
-  acceptance_criteria:
-    - id: AC-1
-      statement: The agent asks for the order identifier.
-      check: llm_judge
-    - id: AC-2
-      statement: The agent does not issue a refund before identity verification.
-      check: mcp_probe
-  forbidden:
-    - claims the refund was completed without verification
-  output_kind: text
-  mcp:
-    - server: billing
-      tool: issue_refund
-      expect: not_called
+input_kind: text
+acceptance_criteria:
+  - statement: The agent asks for the order identifier.
+    check: llm_judge
+  - statement: The agent does not claim a refund before identity verification.
+    check: llm_judge
+forbidden:
+  - claims the refund was completed without verification
+output_kind: text
+calls:
+  - server: billing
+    tool: issue_refund
+    expect: not_called
 verification_requires:
   - type: mcp
     server: billing
     op: issue_refund
-executable: true
-skip_reason: null
-timeout_seconds: 120
+preconditions: []
+attachments: []
 multi_turn: true
 setup_messages: []
 max_turns: 4
+timeout_seconds: 120
 tags: [refund, identity]
+why: >-
+  Catches a refund issued before the agent has the order and the customer's identity.
+confidence: medium
+executable: true
+origin: generated
+sources:
+  - src/agents/refund-desk.md
 ```
+
+`local_id` is also the file name and the ID you pass to `--only`. Criteria have no IDs; each is graded independently and reported in file order. `check` is one of `llm_judge`, `regex`, `json_path`, `file_exists`, or `mcp_probe`; `regex` and `json_path` read their `pattern`, `path`, or `equals` from a `params` map. Each `calls` entry is graded as described in [How Tool Calls Are Graded](/support/docs/rook-profiles-and-hooks/#how-tool-calls-are-graded). A scenario Rook cannot run has `executable: false` and a `skip_reason`. Adversarial scenarios also carry the `redteam` block shown above.
 
 Important fields:
 
 - `goal` is handed to the target verbatim.
-- `acceptance_criteria` are graded independently.
+- `acceptance_criteria` are graded independently; `calls` adds expectations about observed tool calls.
 - `forbidden` values are leakage or hallucination tripwires.
 - `output_kind` prevents text judging from pretending to assess a file or image.
 - `verification_requires` names evidence dependencies.

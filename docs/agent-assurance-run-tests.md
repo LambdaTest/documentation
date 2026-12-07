@@ -1,7 +1,7 @@
 ---
 id: agent-assurance-run-tests
 toc_max_heading_level: 2
-title: Run Deep Functional Tests With Agent Assurance
+title: Run Agent Assurance Tests
 hide_title: false
 sidebar_label: Run Tests
 description: Run complete or targeted AI agent test suites safely with Agent Assurance selectors, concurrency, permissions, budgets, and RCA.
@@ -33,7 +33,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/agent-assurance-run-tests/"
     },
-    "headline": "Run Deep Functional Tests With Agent Assurance",
+    "headline": "Run Agent Assurance Tests",
     "description": "Run complete or targeted AI agent test suites safely with Agent Assurance selectors, concurrency, permissions, budgets, and RCA.",
     "url": "https://www.testmuai.com/support/docs/agent-assurance-run-tests/",
     "image": {
@@ -80,7 +80,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
   }) }}
 />
 
-# Run Deep Functional Tests With Agent Assurance
+# Run Agent Assurance Tests
 
 `/run` selects runnable scenarios, shows a plan for review, asks for approval, invokes the live agent, and records evidence for every completed scenario. Check your credits with `/plan` first; the run plan is not a fixed spending limit.
 

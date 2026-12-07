@@ -280,7 +280,23 @@ rook report <run-id>
 rook report <run-id> --json
 ```
 
-Without a run ID, <code>report</code> reads the latest local run. The JSON record contains <code>run_id</code>, <code>name</code>, <code>dir</code>, and <code>report</code>, whose <code>totals</code> include planned, executed, passed, failed, unverifiable, unjudged, and not-run counts and <code>pass_rate</code>. Since 0.1.21, they also include <code>assurance_gap</code>, <code>unverified_criteria</code>, and <code>total_criteria</code>. The report can also carry <code>summary_claims</code>, <code>coverage_gaps</code>, and <code>redteam_coverage</code>.
+Without a run ID, <code>report</code> reads the latest local run. The JSON record contains <code>run_id</code>, <code>name</code>, <code>dir</code>, and <code>report</code>. The report can also carry <code>summary_claims</code>, <code>coverage_gaps</code>, and <code>redteam_coverage</code>. Its <code>totals</code> object has these fields:
+
+| Field | Meaning |
+|---|---|
+| `planned` | Scenarios the run selected. |
+| `executed` | Scenarios that reached the target. |
+| `passed`, `failed`, `unverifiable` | Scenario verdicts: Pass, Fail, and Unable to Verify. |
+| `decided` | `passed + failed`, the denominator of `pass_rate`. |
+| `pass_rate` | `passed / decided` (Verified pass), or `null` when nothing passed or failed. |
+| `unjudged` | Scenarios that ran but have no verdict yet. |
+| `not_run` | Planned scenarios that never ran. |
+| `unrunnable` | Scenarios that could not run against this profile. They are outside every other count, including `planned`. |
+| `carried_forward` | Verdicts carried from an earlier run by `--resume` rather than executed in this one. |
+| `assurance_gap` | Unverified criteria ÷ all criteria with verdicts, from 0 to 1; `null` when not measurable. Absent on reports written before 0.1.21. |
+| `unverified_criteria`, `total_criteria` | The two counts behind `assurance_gap`. |
+
+A gate should treat a missing field as a failure, not as zero.
 
 A successful report command means the report was read; it does **not** mean the agent passed. See the [CI gate example](/support/docs/agent-assurance-ci-cd/) for explicit completion and result checks.
 

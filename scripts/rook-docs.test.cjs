@@ -297,7 +297,7 @@ test('CLI Reference documents the public baseline, interactive screenshots, and 
   assert.match(doc, /can emit text even when they accept/);
   assert.doesNotMatch(doc, /rook-terminal-home\.png|View the (?:CLI|interactive).*screenshot|<details>/, 'screenshots appear inline without a view selector');
   for (const name of 'ask guide help docs login auth whoami logout plan project explore agent profile generate scenarios status sync run runs report ui env mcp doctor update export'.split(' ')) {
-    assert.ok(doc.includes(`rook-command-${name}.png`), `${name}: interactive help screenshot`);
+    assert.ok(doc.includes(`rook-command-${name}.png`) || doc.includes(`rook-command-${name}.webp`), `${name}: interactive help screenshot`);
   }
   const exported = fs.readFileSync(path.join(root, 'static/docs/agent-assurance-command-reference.md'), 'utf8');
   for (const [, code] of doc.matchAll(/^[ \t]*```(?:bash|text|powershell)\n([\s\S]*?)\n[ \t]*```/gm)) {
@@ -611,4 +611,38 @@ test('reusing an output directory fails before executing a second run', t => {
   const repeated = runGate(t, {env: {ROOK_RESULTS_DIR: path.join(result.dir, 'rook-results')}});
   assert.notEqual(repeated.status, 0);
   assert.equal(fs.existsSync(path.join(repeated.dir, 'calls.txt')), false);
+});
+
+test('Markdown exports keep code indentation, inline placeholders, and no JSON-LD for every Rook page', () => {
+  const rookPages = fs.readdirSync(path.join(root, 'docs'))
+    .filter(f => /^(rook-|agent-assurance-)[\w-]*\.md$/.test(f))
+    .map(f => f.replace(/\.md$/, ''));
+  const generated = spawnSync(process.execPath, [
+    path.join(root, 'scripts/generate-static-md.js'),
+    ...rookPages.map(slug => path.join(root, 'docs', `${slug}.md`)),
+  ], {cwd: root, encoding: 'utf8'});
+  assert.equal(generated.status, 0, generated.stderr);
+
+  for (const slug of rookPages) {
+    const doc = fs.readFileSync(path.join(root, 'docs', `${slug}.md`), 'utf8');
+    const exported = fs.readFileSync(path.join(root, 'static/docs', `${slug}.md`), 'utf8');
+
+    // Fenced YAML in the export parses to the same value as in the source.
+    const source = [...doc.matchAll(/^([ \t]*)```ya?ml\n([\s\S]*?)\n\1```/gm)]
+      .map(([, indent, code]) => code.split('\n').map(l => l.startsWith(indent) ? l.slice(indent.length) : l).join('\n'));
+    const out = [...exported.matchAll(/^```ya?ml\n([\s\S]*?)\n```/gm)].map(m => m[1]);
+    assert.equal(out.length, source.length, `${slug}: every YAML block is exported`);
+    source.forEach((code, i) => {
+      assert.deepEqual(yaml.load(out[i]), yaml.load(code), `${slug}: YAML block ${i + 1} keeps its structure`);
+    });
+
+    // Inline <placeholders> inside backticks survive tag stripping.
+    for (const [span] of doc.matchAll(/`[^`\n]*<[a-z][\w-]*>[^`\n]*`/g)) {
+      assert.ok(exported.includes(span), `${slug}: inline code preserved: ${span}`);
+    }
+    assert.doesNotMatch(exported, /--run  --|`rook (?:report|profile show) `/, `${slug}: no emptied placeholders`);
+
+    // Structured-data scripts never leak into the agent-facing export.
+    assert.doesNotMatch(exported, /dateModified|"@context"|\}\)\s*\}\}/, `${slug}: no JSON-LD in export`);
+  }
 });
