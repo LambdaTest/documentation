@@ -365,6 +365,16 @@ A banner at the top of the instance explains the failure. Click **View failed st
 
 <img loading="lazy" src={require('../assets/images/kane-ai/features/new-test-run-instance/evidence-reporting/broken-instance-failed-step.webp').default} alt="Broken test instance with the failure banner, the View failed step button, and the failed step highlighted in the steps panel" className="doc_img"/>
 
+### Share an Evidence Report
+
+To share a run's Evidence Report with someone, including people without a <BrandName /> account, click **Share** in the top bar, next to the search and **.evidence**. The **Share Test Run Instance** dialog opens.
+
+- **Expiry Duration** - Choose how long the link stays active: **7 Days**, **15 Days** or **30 Days**.
+- **Email ID(s)** - Enter up to 10 email addresses and click **Invite** to email them the link, with an optional **Message**.
+- **Copy Link** - Copy the link to share it yourself. No email is sent.
+
+Anyone with the link can view the report without logging in, until the link expires. The Evidence Report itself does not expire, only the shared link does. Each link you create has its own expiry, and creating a new one does not change links you have already shared. An expired link shows when it expired and asks the viewer to contact the person who shared it.
+
 ---
 
 ## Limitations
