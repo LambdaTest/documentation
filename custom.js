@@ -27,21 +27,21 @@
   // ============================================
   // External Scripts (Chat Widget)
   // ============================================
-  const loadExternalScripts = () => {
-    const loadScript = (src, onLoad) => {
-      const script = document.createElement('script');
-      script.src = src;
-      script.async = false;
-      if (onLoad) script.onload = onLoad;
-      document.head.appendChild(script);
-    };
+  // const loadExternalScripts = () => {
+  //   const loadScript = (src, onLoad) => {
+  //     const script = document.createElement('script');
+  //     script.src = src;
+  //     script.async = false;
+  //     if (onLoad) script.onload = onLoad;
+  //     document.head.appendChild(script);
+  //   };
 
-    loadScript('https://assets.testmuai.com/resources/js/salesforce_chatwidget.js', () => {
-      loadScript('https://assets.testmuai.com/resources/js/sf_chat.js', () => {
-        if (typeof sf_messaging === 'function') sf_messaging();
-      });
-    });
-  };
+  //   loadScript('https://assets.testmuai.com/resources/js/salesforce_chatwidget.js', () => {
+  //     loadScript('https://assets.testmuai.com/resources/js/sf_chat.js', () => {
+  //       if (typeof sf_messaging === 'function') sf_messaging();
+  //     });
+  //   });
+  // };
 
   // ============================================
   // UTM Cookie Handler
