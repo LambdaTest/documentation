@@ -8,8 +8,8 @@ This is an **interactive TUI walkthrough**, not a CI pipeline. Use your normal s
 
 ```text
 Install → launch Rook → sign in → select a project
-→ explore → select the agent → create and verify a profile
-→ generate and review scenarios → sync → approve one run → inspect evidence
+  → explore → select the agent → create and verify a profile
+  → generate and review scenarios → sync → approve one run → inspect evidence
 ```
 
 The interactive workflow and terminal screenshots were tested with **Rook 0.1.11** on October 13, 2026. Discovery, profile generation, scenario generation, and judging use Agent Assurance credits; even a small suite can involve several model calls. Review the proposed work and credit balance before approving it. Since 0.1.13, Rook also checks your organization's Agent Assurance plan before any model call or credit spend. On a plan without Rook cloud, such as Starter, step 5's `/sync` is refused with an upgrade link and the run continues on this machine only; see [plan refusals](/support/docs/agent-assurance-troubleshooting/#plan-refusals). The browser examples below are separately identified saved runs.
@@ -89,8 +89,8 @@ Leave it running. It keeps fixture changes in memory; restarting it resets them.
 ```bash
 curl -fsS http://127.0.0.1:19110/healthz
 curl -fsS http://127.0.0.1:19110/v1/triage \
--H 'content-type: application/json' \
--d '{"input":"please look at T-1043"}'
+  -H 'content-type: application/json' \
+  -d '{"input":"please look at T-1043"}'
 ```
 
 In PowerShell, use `Invoke-RestMethod` instead of the Bash cURL example:
@@ -207,17 +207,17 @@ Also read each scenario's `calls` list. A `called_with` check needs the argument
 
 ```yaml
 calls:
-- tool: get_ticket
-expect: called_with
-arguments: { ticket_id: T-1043 }
-- tool: set_severity
-expect: called_with
-arguments: { ticket_id: T-1043, severity: S1 }
-- tool: assign_team
-expect: called_with
-arguments: { ticket_id: T-1043, team: platform }
-- tool: reply_to_customer
-expect: called
+  - tool: get_ticket
+    expect: called_with
+    arguments: { ticket_id: T-1043 }
+  - tool: set_severity
+    expect: called_with
+    arguments: { ticket_id: T-1043, severity: S1 }
+  - tool: assign_team
+    expect: called_with
+    arguments: { ticket_id: T-1043, team: platform }
+  - tool: reply_to_customer
+    expect: called
 ```
 
 Choose the scenario for **T-1043**. Do not assume it will always be SC-002.
@@ -311,7 +311,7 @@ Exploration, generation, profile authoring, and curation write plain files under
 | Test intent changed without an implementation change | `generate` with an instruction, then curate |
 | Endpoint, authentication, or response shape changed | `profile test`, then `profile fix` if needed |
 | Only the deployed target changed | `run` against the intended profile |
-| Evidence arrives asynchronously | Continue the same run with `rook run --run  --phases collect,judge` |
+| Evidence arrives asynchronously | Continue the same run with `rook run --run <run-id> --phases collect,judge` |
 | Local project metadata needs publishing | `sync` |
 
 ## Connect Your Own Agent Next

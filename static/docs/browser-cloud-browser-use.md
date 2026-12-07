@@ -48,23 +48,23 @@ import os
 from urllib.parse import quote
 
 def testmu_cdp_url(name: str) -> str:
-"""Return a CDP URL that starts a TestMu AI Browser Cloud session."""
-capabilities = {
-"browserName": "Chrome",
-"browserVersion": "latest",
-"LT:Options": {
-"platform": "Windows 11",
-"build": "Browser Use",
-"name": name,
-"user": os.environ["LT_USERNAME"],
-"accessKey": os.environ["LT_ACCESS_KEY"],
-"network": True,
-"console": True,
-},
-}
-return "wss://cdp.lambdatest.com/puppeteer?capabilities=" + quote(
-json.dumps(capabilities), safe=""
-)
+    """Return a CDP URL that starts a TestMu AI Browser Cloud session."""
+    capabilities = {
+        "browserName": "Chrome",
+        "browserVersion": "latest",
+        "LT:Options": {
+            "platform": "Windows 11",
+            "build": "Browser Use",
+            "name": name,
+            "user": os.environ["LT_USERNAME"],
+            "accessKey": os.environ["LT_ACCESS_KEY"],
+            "network": True,
+            "console": True,
+        },
+    }
+    return "wss://cdp.lambdatest.com/puppeteer?capabilities=" + quote(
+        json.dumps(capabilities), safe=""
+    )
 ```
 
 The URL contains your access key. Build it from environment variables when the script runs, and keep it out of logs, screenshots, prompts and version control.
@@ -94,13 +94,13 @@ from browser_use import Agent, Browser, ChatAnthropic
 from testmu_cdp import testmu_cdp_url
 
 async def main():
-agent = Agent(
-"Open https://www.testmuai.com/selenium-playground/ and return the page title.",
-llm=ChatAnthropic("claude-sonnet-5-5"),
-browser=Browser(cdp_url=testmu_cdp_url("Browser Use: read playground title")),
-)
-result = await agent.run()
-print(result.final_result())
+    agent = Agent(
+        "Open https://www.testmuai.com/selenium-playground/ and return the page title.",
+        llm=ChatAnthropic("claude-sonnet-5-5"),
+        browser=Browser(cdp_url=testmu_cdp_url("Browser Use: read playground title")),
+    )
+    result = await agent.run()
+    print(result.final_result())
 
 asyncio.run(main())
 ```
@@ -131,13 +131,13 @@ from browser_use import Agent, Browser, ChatAnthropic
 from testmu_cdp import testmu_cdp_url
 
 async def main():
-llm = ChatAnthropic("claude-sonnet-5-5")
-browser = Browser(cdp_url=testmu_cdp_url("Browser Use: two tasks"), keep_alive=True)
+    llm = ChatAnthropic("claude-sonnet-5-5")
+    browser = Browser(cdp_url=testmu_cdp_url("Browser Use: two tasks"), keep_alive=True)
 
-await Agent("Open https://www.testmuai.com/selenium-playground/", llm=llm, browser=browser).run()
-await Agent("Return the text of the main heading on the open page.", llm=llm, browser=browser).run()
+    await Agent("Open https://www.testmuai.com/selenium-playground/", llm=llm, browser=browser).run()
+    await Agent("Return the text of the main heading on the open page.", llm=llm, browser=browser).run()
 
-await browser.stop()  # disconnects, which ends the Browser Cloud session
+    await browser.stop()  # disconnects, which ends the Browser Cloud session
 
 asyncio.run(main())
 ```
@@ -152,7 +152,7 @@ In our run the second agent started on the page the first one opened, and `brows
 
 ## Reach Localhost From Browser Use With a Tunnel
 
-A cloud browser reaches public URLs only. To let the agent open `localhost` or a staging server, start a TestMu AI tunnel on the machine that can reach the site, then add `"tunnel": True` and `"tunnelName": ""` to `LT:Options` in `testmu_cdp.py`. [Testing Locally Hosted Pages](/support/docs/testing-locally-hosted-pages/) shows how to start the tunnel.
+A cloud browser reaches public URLs only. To let the agent open `localhost` or a staging server, start a TestMu AI tunnel on the machine that can reach the site, then add `"tunnel": True` and `"tunnelName": "<your tunnel name>"` to `LT:Options` in `testmu_cdp.py`. [Testing Locally Hosted Pages](/support/docs/testing-locally-hosted-pages/) shows how to start the tunnel.
 
 ## Troubleshoot Browser Use Connections to Browser Cloud
 

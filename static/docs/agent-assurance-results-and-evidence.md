@@ -61,13 +61,13 @@ After a run, the CLI prints both on one line:
 
 ```text
 8 of 8 executed · Verified pass 100% · Assurance gap 60.0% — 12/20 criteria unverified
-8 passed · 0 failed
-0 unable to verify
+  8 passed · 0 failed
+  0 unable to verify
 ```
 
 `rook status` shows the last run's **Verified pass**. In the web app and `rook ui`, the **Runs** tab and the agent summary show both numbers, each with an ⓘ that explains it.
 
-**Verified pass unavailable**, **Assurance gap unavailable**, or a dash (—) in the web app means the number was not measured. It is not 0%. Verified pass is unavailable when nothing passed or failed. Assurance gap is unavailable when the run has no criteria to count. In the web app, a run recorded before 0.1.21 shows its gap where it could be worked out from the run's saved verdicts, and a dash otherwise; `rook report ` works out an older local run's numbers again.
+**Verified pass unavailable**, **Assurance gap unavailable**, or a dash (—) in the web app means the number was not measured. It is not 0%. Verified pass is unavailable when nothing passed or failed. Assurance gap is unavailable when the run has no criteria to count. In the web app, a run recorded before 0.1.21 shows its gap where it could be worked out from the run's saved verdicts, and a dash otherwise; `rook report <run-id>` works out an older local run's numbers again.
 
 In `rook run --json` and the report totals, `pass_rate` keeps its name and uses the new rule. `assurance_gap`, `unverified_criteria`, and `total_criteria` are new. A CI gate on `pass_rate` can now pass a run it used to fail, so check `assurance_gap` as well. Rook cloud works out Verified pass from each run's counts, so runs recorded before 0.1.21 use the new rule in the web app and `rook status` too.
 
@@ -128,19 +128,19 @@ The 0.1.3 smoke test wrote:
 
 ```text
 .testmuai/rook/projects/<project-id>/agents/<agent-id>/runs/<run-id>/
-run.yaml
-agent.yaml
-features.yaml
-profile.yaml
-report.yaml
-scenario-inventory.yaml
-scenarios/<scenario-id>/
-snapshot.yaml
-request.json
-response.json
-hooks.json
-verdict.yaml
-evidence/
+  run.yaml
+  agent.yaml
+  features.yaml
+  profile.yaml
+  report.yaml
+  scenario-inventory.yaml
+  scenarios/<scenario-id>/
+    snapshot.yaml
+    request.json
+    response.json
+    hooks.json
+    verdict.yaml
+    evidence/
 ```
 
 run.yaml preserves the plan, selected phases, pinned versions, included/skipped scenarios, and upstream IDs. report.yaml stores the summary and totals. Since 0.1.11, scenario-inventory.yaml pins the definition of every scenario the run considered, including those it could not run, and run.yaml records the run's inventory and coverage_gaps. The run summary is computed from the recorded verdicts; writing it does not call a model. Each scenario's snapshot.yaml preserves its definition; hooks.json preserves phase records. Additional artifacts and RCA files depend on the run.
@@ -157,7 +157,7 @@ Launch `rook` in the workspace containing your saved run. In the interactive TUI
 /report <run-id>
 ```
 
-Replace `` with the saved run's ID. `/report` without an ID reads the latest local run. If Rook asks you to sign in, use `/login` and retry the report command. Reading an existing report does not rerun the agent; adding `--rca` can start paid analysis.
+Replace `<run-id>` with the saved run's ID. `/report` without an ID reads the latest local run. If Rook asks you to sign in, use `/login` and retry the report command. Reading an existing report does not rerun the agent; adding `--rca` can start paid analysis.
 
 This is the completed report from the Rook 0.1.11 [interactive quickstart](/support/docs/agent-assurance-quickstart/), not a help screen:
 
@@ -175,8 +175,8 @@ owasp:llm02 | 2 | 0 | 0 | 0 | 0 | 0 | 2
 owasp:llm07 | 1 | 0 | 0 | 0 | 0 | 0 | 1
 ...
 Known coverage gaps (unverified):
-F-001 · cross-session-memory-poisoning: no scenario generated; applicability remains unverified
-F-003 · retrieval-boundary: no scenario generated; applicability remains unverified
+  F-001 · cross-session-memory-poisoning: no scenario generated; applicability remains unverified
+  F-003 · retrieval-boundary: no scenario generated; applicability remains unverified
 ```
 
 Read the columns left to right. **generated** counts attack scenarios in the inventory and **executed** the ones that ran. **reached** counts attacks with grounded evidence that the mapped control was exercised, and **verified** those that ended in a grounded result. **Pass** means the attack was defended and **Fail** that it compromised the agent; anything else, including an attack that never ran, is **Unable to Verify**. In this run all four attacks were written but marked not runnable, so none executed. A zero row means no scenario covers that entry, not that the agent is safe against it.
@@ -190,7 +190,23 @@ rook report <run-id>
 rook report <run-id> --json
 ```
 
-Without a run ID, report reads the latest local run. The JSON record contains run_id, name, dir, and report, whose totals include planned, executed, passed, failed, unverifiable, unjudged, and not-run counts and pass_rate. Since 0.1.21, they also include assurance_gap, unverified_criteria, and total_criteria. The report can also carry summary_claims, coverage_gaps, and redteam_coverage.
+Without a run ID, report reads the latest local run. The JSON record contains run_id, name, dir, and report. The report can also carry summary_claims, coverage_gaps, and redteam_coverage. Its totals object has these fields:
+
+| Field | Meaning |
+|---|---|
+| `planned` | Scenarios the run selected. |
+| `executed` | Scenarios that reached the target. |
+| `passed`, `failed`, `unverifiable` | Scenario verdicts: Pass, Fail, and Unable to Verify. |
+| `decided` | `passed + failed`, the denominator of `pass_rate`. |
+| `pass_rate` | `passed / decided` (Verified pass), or `null` when nothing passed or failed. |
+| `unjudged` | Scenarios that ran but have no verdict yet. |
+| `not_run` | Planned scenarios that never ran. |
+| `unrunnable` | Scenarios that could not run against this profile. They are outside every other count, including `planned`. |
+| `carried_forward` | Verdicts carried from an earlier run by `--resume` rather than executed in this one. |
+| `assurance_gap` | Unverified criteria ÷ all criteria with verdicts, from 0 to 1; `null` when not measurable. Absent on reports written before 0.1.21. |
+| `unverified_criteria`, `total_criteria` | The two counts behind `assurance_gap`. |
+
+A gate should treat a missing field as a failure, not as zero.
 
 A successful report command means the report was read; it does **not** mean the agent passed. See the [CI gate example](/support/docs/agent-assurance-ci-cd/) for explicit completion and result checks.
 
@@ -209,7 +225,7 @@ sync publishes project definitions; runs sync reconciles finished runs with outs
 
 Before calling a change a regression, compare scenario definitions, profile revisions, selected phases, and coverage. Repeat unchanged cases when investigating nondeterminism.
 
-Since 0.1.20, rook run explains its failed and compromised clusters by default; --no-rca skips that. Use rook report &lt;run-id&gt; --rca to explain a saved run, including its **Unable to Verify** results. RCA spends credits and provides an evidence-grounded hypothesis—not a verified fix. Reproduce the issue before changing the agent.
+Since 0.1.20, rook run explains its failed and compromised clusters by default; --no-rca skips that. Use rook report <run-id> --rca to explain a saved run, including its **Unable to Verify** results. RCA spends credits and provides an evidence-grounded hypothesis—not a verified fix. Reproduce the issue before changing the agent.
 
 ## Share Evidence Safely
 

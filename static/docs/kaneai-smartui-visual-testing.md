@@ -134,8 +134,8 @@ Open the [SmartUI Dashboard](https://www.testmuai.com/login/?redirectTo=https://
 
 | Where the step ran | SmartUI project | Device shown in SmartUI |
 |---|---|---|
-| Authoring session | `kane_ai_`, created with the first Visual Comparison step of the test. Each authoring session is one build. | `default` |
-| Sample execution after **Save & Run Execution** | The same `kane_ai_` project, as a new build | The device used for the sample execution, which can differ from the authoring device |
+| Authoring session | `kane_ai_<id>`, created with the first Visual Comparison step of the test. Each authoring session is one build. | `default` |
+| Sample execution after **Save & Run Execution** | The same `kane_ai_<id>` project, as a new build | The device used for the sample execution, which can differ from the authoring device |
 | **Execute** and test runs | A project with the same name as your KaneAI project. Each run is one build. | The device the test ran on, for example `Galaxy S26 Android` |
 
 SmartUI compares an app screenshot only with a baseline of the same name taken on the same device. The first screenshot on a device has no baseline and is shown as a **New Screenshot**. It stays new in later runs until you approve it. After you approve it, later runs on the same device are compared with it.
@@ -151,4 +151,4 @@ To keep the status bar from failing your comparisons, open the SmartUI project's
 * **Bounding Boxes:** Click **Add New Area** to ignore the status bar region.
 * **Custom Mis-Match Acceptance:** Set an accept percentage above the change the status bar causes.
 
-Comparison settings belong to the SmartUI project. The **Mis-Match Threshold** and comparison mode you set in KaneAI apply to the `kane_ai_` project used while authoring. Runs from **Execute** and test runs use the comparison settings of the project named after your KaneAI project, so set these options in that project too.
+Comparison settings belong to the SmartUI project. The **Mis-Match Threshold** and comparison mode you set in KaneAI apply to the `kane_ai_<id>` project used while authoring. Runs from **Execute** and test runs use the comparison settings of the project named after your KaneAI project, so set these options in that project too.

@@ -40,7 +40,7 @@ Here's how you can upload your PDFs:
 | ------------ | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------ | --------- |
 | projectToken | string | This token is required to upload PDF files and validate your project.  Example: `projectToken:123456#1234abcd-****-****-****-************` | Yes       |
 | pathToFiles  | array  | Add the path to the PDFs that will be uploaded.  Example: `pathToFiles : [ "path/to/pdf-1", "path/to/pdf-2"]`                                | Yes       |
-| buildName    | string | Assign a name of your choice to the build comprising the uploaded PDFs.  Example: `buildName : #`                                | No        |
+| buildName    | string | Assign a name of your choice to the build comprising the uploaded PDFs.  Example: `buildName : #<Build_Name>`                                | No        |
 
 Only files in `.pdf` format are compatible with this feature.
 
@@ -50,11 +50,11 @@ Here's a sample API request using cURL:
 
 ```bash
 curl -X POST "YOUR_API_ENDPOINT" \
--H "Content-Type: multipart/form-data" \
--F "projectToken=123456#1234abcd-****-****-****-************" \
--F "pathToFiles[]=path/to/document1.pdf" \
--F "pathToFiles[]=path/to/document2.pdf" \
--F "buildName=Release-v2.1"
+  -H "Content-Type: multipart/form-data" \
+  -F "projectToken=123456#1234abcd-****-****-****-************" \
+  -F "pathToFiles[]=path/to/document1.pdf" \
+  -F "pathToFiles[]=path/to/document2.pdf" \
+  -F "buildName=Release-v2.1"
 ```
 
 ## Response Format

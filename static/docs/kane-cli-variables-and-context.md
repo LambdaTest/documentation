@@ -2,20 +2,6 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-\"New Project\" > fill name > \"Create\"\n2. Invite a member: Project Settings > \"Team\" > \"Invite\" > enter email > \"Send\"\n3. Complete a task: Tasks page > click task > \"Mark Complete\" > confirm dialog\n\n## Test Data\n- Existing project for testing: \"Test Project\" (ID: proj_12345)\n- Existing user: john@example.com"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Override either context file for a single run",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "Shell",
-        "text": "kane-cli run \"your objective\" \\\n  --global-context ./custom-global.md \\\n  --local-context ./custom-local.md"
-      }
-    ],
-    "dateModified": "2026-09-03T14:41:00+05:30"
-  }) }}
-/>
-
 **Variables** keep credentials and test data out of your objectives. **Context files** give the agent persistent background information: guidance, conventions, and notes that apply across runs.
 
 ## Variables
@@ -28,8 +14,8 @@ Variables are JSON objects keyed by name. Each entry describes a single variable
 
 ```json
 {
-"username": { "value": "alice", "secret": false },
-"api_key":  { "value": "sk-live-...", "secret": true }
+  "username": { "value": "alice", "secret": false },
+  "api_key":  { "value": "sk-live-...", "secret": true }
 }
 ```
 
@@ -37,7 +23,7 @@ Variables are JSON objects keyed by name. Each entry describes a single variable
 |-------|----------|------|---------|-------------|
 | `value` | Yes | string | None | The variable's value. A number is accepted and loaded as its string (`8080` becomes `"8080"`), while a boolean, object or array is not a value. Entries without `value` are ignored. |
 | `secret` | No | boolean | `false` | When `true`, the value is masked in logs and routed to the TestMu AI secrets store instead of being synced as plain Test Manager variables. |
-| `syntax` | no | string | `{{}}` | Custom placeholder syntax. Defaults to the double-brace form using the variable name. |
+| `syntax` | no | string | `{{<name>}}` | Custom placeholder syntax. Defaults to the double-brace form using the variable name. |
 
 ### Usage in Objectives
 
@@ -45,12 +31,12 @@ Reference variables with `{{key}}` syntax:
 
 ```bash
 kane-cli run \
---url https://myapp.com \
---variables-file ./creds.json \
-"fill the email field with '{{email}}',
-fill the password field with '{{password}}',
-click Login,
-assert the Dashboard is visible"
+  --url https://myapp.com \
+  --variables-file ./creds.json \
+  "fill the email field with '{{email}}',
+   fill the password field with '{{password}}',
+   click Login,
+   assert the Dashboard is visible"
 ```
 
 Before the objective is sent to the agent, `{{email}}` and `{{password}}` are rewritten to internal namespaced forms; the agent sees the resolved values at runtime.
@@ -61,8 +47,8 @@ Variables are merged from four sources in this order. Later sources override ear
 
 1. **Global directory**: `~/.testmuai/kaneai/variables/*.json`
 2. **Local project directory**: `.testmuai/variables/*.json` (relative to where you invoke `kane-cli`)
-3. **File flag**: `--variables-file `
-4. **Inline flag**: `--variables ''` (highest priority)
+3. **File flag**: `--variables-file <path>`
+4. **Inline flag**: `--variables '<json>'` (highest priority)
 
 Within a directory, files are read in alphabetical order; later files override earlier files for duplicate keys. Files that fail to parse as JSON are skipped with a warning.
 
@@ -72,7 +58,7 @@ Pass a JSON object directly on the command line:
 
 ```bash
 kane-cli run "Log in as {{username}}" \
---variables '{"username": {"value": "alice"}}'
+  --variables '{"username": {"value": "alice"}}'
 ```
 
 ### Variables from a File
@@ -81,7 +67,7 @@ Point at a single JSON file:
 
 ```bash
 kane-cli run "Log in as {{username}}" \
---variables-file ./vars.json
+  --variables-file ./vars.json
 ```
 
 The file must be a JSON object whose values are variable entries (see [Format](#format)).
@@ -117,12 +103,12 @@ Global variables have the lowest precedence, anything else with the same key win
 
 ```json
 {
-"app_url": { "value": "https://staging.myapp.com" },
-"admin_email": { "value": "admin@example.com" },
-"admin_password": { "value": "admin_pass_123", "secret": true },
-"customer_email": { "value": "customer@example.com" },
-"customer_password": { "value": "customer_pass_456", "secret": true },
-"test_product_sku": { "value": "PROD-2024-001" }
+  "app_url": { "value": "https://staging.myapp.com" },
+  "admin_email": { "value": "admin@example.com" },
+  "admin_password": { "value": "admin_pass_123", "secret": true },
+  "customer_email": { "value": "customer@example.com" },
+  "customer_password": { "value": "customer_pass_456", "secret": true },
+  "test_product_sku": { "value": "PROD-2024-001" }
 }
 ```
 
@@ -132,7 +118,7 @@ Mark a variable as secret by setting `"secret": true`:
 
 ```json
 {
-"api_key": { "value": "sk-live-abc123", "secret": true }
+  "api_key": { "value": "sk-live-abc123", "secret": true }
 }
 ```
 
@@ -146,7 +132,7 @@ For each name it declares, Kane CLI writes an **empty stub** into `.testmuai/var
 
 ```json
 {
-"login_email": { "value": "", "secret": false, "description": "the account the login tests sign in with" }
+  "login_email": { "value": "", "secret": false, "description": "the account the login tests sign in with" }
 }
 ```
 
@@ -159,20 +145,20 @@ Fill `value`. Kane CLI never overwrites a key that already exists in any of your
 ```
 ✗ 3 variables have no value — nothing was dispatched
 
-Waiting for a value in .testmuai/variables/assurance.json
-storefront_sign_in_url     step 1
-registered_customer_email  step 2
+  Waiting for a value in .testmuai/variables/assurance.json
+    storefront_sign_in_url     step 1
+    registered_customer_email  step 2
 
-Not in any variables file
-checkout_url               step 4
+  Not in any variables file
+    checkout_url               step 4
 
-Add it to .testmuai/variables/assurance.json
+    Add it to .testmuai/variables/assurance.json
 
-If {{name}} is literal page text, write \{{name}} to keep it as-is.
-Fill the values and run again.
+  If {{name}} is literal page text, write \{{name}} to keep it as-is.
+  Fill the values and run again.
 ```
 
-The pool file is named once per group. A test filename appears only when it is not the file you named: an `@import`ed unit and a testrun member both keep theirs, and a `kane-cli run` objective shows no location at all. A name that is in no file gets `Add it to ` when a pool file exists, or the JSON to create when there is none yet.
+The pool file is named once per group. A test filename appears only when it is not the file you named: an `@import`ed unit and a testrun member both keep theirs, and a `kane-cli run` objective shows no location at all. A name that is in no file gets `Add it to <file>` when a pool file exists, or the JSON to create when there is none yet.
 
 There is no flag to bypass the check: fill the value or remove the reference. Never checked are `{{smart.*}}`, `{{environment.*}}`, `{{secrets.*}}` and `{{totp.*}}` (resolved at run time), a name an earlier step stored (`store the price as 'price'`), a test's own frontmatter `variables:`, and replayed steps, which resolve from their tape and from Test Manager, where a replay with a missing value gets a warning line and never a refusal. `${x}` is not a variable reference on this path. In agent mode the refusal is one typed `error` event with `code: "unresolved_variables"`, see [Modes of Operation](/support/docs/kane-cli-modes/#unresolved-variables).
 
@@ -228,8 +214,8 @@ Override either context file for a single run:
 
 ```bash
 kane-cli run "your objective" \
---global-context ./custom-global.md \
---local-context ./custom-local.md
+  --global-context ./custom-global.md \
+  --local-context ./custom-local.md
 ```
 
 If a context file is missing or empty, it is silently ignored, no error is raised.

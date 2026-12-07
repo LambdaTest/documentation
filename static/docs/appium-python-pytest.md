@@ -2,56 +2,6 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-\n\n\n\n```python title=\"conftest.py\"\nfrom os import environ\nimport pytest\nfrom appium import webdriver\n\n@pytest.fixture(scope='function')\ndef test_setup_android(request):\n    test_name = request.node.name\n    build = environ.get('BUILD', \"Pytest Android Sample\")\n    caps = {}\n    caps[\"deviceName\"] = \"Galaxy S21 5G\"\n    caps[\"platformName\"] = \"Android\"\n    caps[\"platformVersion\"] = \"11\"\n    caps[\"app\"] = \"lt://proverbial-android\"   #Enter the app (.apk) url here\n    caps[\"isRealMobile\"] = True\n    caps['build'] = build\n    caps['name'] = test_name\n    caps['project'] = project_name\n    driver = webdriver.Remote(\"https://:@mobile-hub.lambdatest.com/wd/hub\", caps)  #Add LambdaTest username and accessKey here\n    request.cls.driver = driver\n    \n    yield driver\n    \n    def fin():\n        #browser.execute_script(\"lambda-status=\".format(str(not request.node.rep_call.failed if \"passed\" else \"failed\").lower()))\n        if request.node.rep_call.failed:\n            driver.execute_script('lambda-status=failed')\n        else:\n            driver.execute_script('lambda-status=passed')\n        driver.quit()\n    request.addfinalizer(fin)\n    \n@pytest.hookimpl(tryfirst=True, hookwrapper=True)\ndef pytest_runtest_makereport(item, call):\n    # this sets the result as a test attribute for LambdaTest reporting.\n    # execute all other hooks to obtain the report object\n    outcome = yield\n    rep = outcome.get_result()\n\n    # set an report attribute for each phase of a call, which can\n    # be \"setup\", \"call\", \"teardown\"\n    setattr(item, \"rep_\" + rep.when, rep)"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Step 5: Configure the Test Capabilities (iOS)",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "text",
-        "text": "\n<\/TabItem>\n\n\n```python title=\"Android(.apk)\"\n   caps = {\n      \"deviceName\": \"Galaxy S21 5G\",\n      \"platformName\": \"Android\",\n      \"platformVersion\": \"11\",\n      \"app\": \"lt://proverbial-android\"     # Enter the app (.apk) URL here,\n      \"isRealMobile\": True,\n      \"build\": build,\n      \"name\": test_name,\n      \"project\": project_name\n   }"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Step 6: Execute and Monitor your Tests",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "Shell",
-        "text": "pip install -r requirements.txt"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Step 6: Execute and Monitor your Tests (iOS)",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "Shell",
-        "text": "pytest test_ios.py"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Step 6: Execute and Monitor your Tests (Android)",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "Shell",
-        "text": "pytest test.py"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "The pytest-skill package includes",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "text",
-        "text": "pytest-skill/\n\u251c\u2500\u2500 SKILL.md\n\u2514\u2500\u2500 reference/\n    \u251c\u2500\u2500 playbook.md\n    \u2514\u2500\u2500 advanced-patterns.md"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Install a Pytest Agent Skill using the command below",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "text",
-        "codeRepository": "https://github.com/LambdaTest/agent-skills",
-        "text": "# Clone the repo and copy the skill you need\ngit clone https://github.com/LambdaTest/agent-skills.git\ncp -r agent-skills/pytest-skill .claude/skills/\n\n# Or for Cursor / Copilot\ncp -r agent-skills/pytest-skill .cursor/skills/"
-      }
-    ],
-    "dateModified": "2026-09-09T19:10:37+05:30"
-  }) }}
-/>
-
 In this documentation, you will learn how to trigger a automation script of **Pytest** for application testing with **Appium** on TestMu AI, set the [**desired capabilities**](/support/docs/desired-capabilities-in-appium/) for appium testing, and other advanced features of TestMu AI.
 
 ## Prerequisites
@@ -107,41 +57,41 @@ from appium import webdriver
 
 @pytest.fixture(scope='function')
 def test_setup_ios(request):
-test_name = request.node.name
-build = environ.get('BUILD', "Pytest IOS Sample")
-caps = {}
-caps["deviceName"] = "iPhone 11"
-caps["platformName"] = "iOS"
-caps["platformVersion"] = "14"
-caps["app"] = "lt://proverbial-ios"     #Enter the app (.ipa) url here
-caps["isRealMobile"] = True
-caps['build'] = build
-caps['name'] = test_name
-caps['project'] = project_name
-driver = webdriver.Remote("https://<username>:<accessKey>@mobile-hub.lambdatest.com/wd/hub", caps)   #Add LambdaTest username and accessKey here
-request.cls.driver = driver
+    test_name = request.node.name
+    build = environ.get('BUILD', "Pytest IOS Sample")
+    caps = {}
+    caps["deviceName"] = "iPhone 11"
+    caps["platformName"] = "iOS"
+    caps["platformVersion"] = "14"
+    caps["app"] = "lt://proverbial-ios"     #Enter the app (.ipa) url here
+    caps["isRealMobile"] = True
+    caps['build'] = build
+    caps['name'] = test_name
+    caps['project'] = project_name
+    driver = webdriver.Remote("https://<username>:<accessKey>@mobile-hub.lambdatest.com/wd/hub", caps)   #Add LambdaTest username and accessKey here
+    request.cls.driver = driver
 
-yield driver
+    yield driver
 
-def fin():
-#browser.execute_script("lambda-status=".format(str(not request.node.rep_call.failed if "passed" else "failed").lower()))
-if request.node.rep_call.failed:
-driver.execute_script('lambda-status=failed')
-else:
-driver.execute_script('lambda-status=passed')
-driver.quit()
-request.addfinalizer(fin)
+    def fin():
+        #browser.execute_script("lambda-status=".format(str(not request.node.rep_call.failed if "passed" else "failed").lower()))
+        if request.node.rep_call.failed:
+            driver.execute_script('lambda-status=failed')
+        else:
+            driver.execute_script('lambda-status=passed')
+        driver.quit()
+    request.addfinalizer(fin)
 
 @pytest.hookimpl(tryfirst=True, hookwrapper=True)
 def pytest_runtest_makereport(item, call):
-# this sets the result as a test attribute for LambdaTest reporting.
-# execute all other hooks to obtain the report object
-outcome = yield
-rep = outcome.get_result()
+    # this sets the result as a test attribute for LambdaTest reporting.
+    # execute all other hooks to obtain the report object
+    outcome = yield
+    rep = outcome.get_result()
 
-# set an report attribute for each phase of a call, which can
-# be "setup", "call", "teardown"
-setattr(item, "rep_" + rep.when, rep)
+    # set an report attribute for each phase of a call, which can
+    # be "setup", "call", "teardown"
+    setattr(item, "rep_" + rep.when, rep)
 ```
 
 ```python title="conftest.py"
@@ -151,41 +101,41 @@ from appium import webdriver
 
 @pytest.fixture(scope='function')
 def test_setup_android(request):
-test_name = request.node.name
-build = environ.get('BUILD', "Pytest Android Sample")
-caps = {}
-caps["deviceName"] = "Galaxy S21 5G"
-caps["platformName"] = "Android"
-caps["platformVersion"] = "11"
-caps["app"] = "lt://proverbial-android"   #Enter the app (.apk) url here
-caps["isRealMobile"] = True
-caps['build'] = build
-caps['name'] = test_name
-caps['project'] = project_name
-driver = webdriver.Remote("https://<username>:<accessKey>@mobile-hub.lambdatest.com/wd/hub", caps)  #Add LambdaTest username and accessKey here
-request.cls.driver = driver
+    test_name = request.node.name
+    build = environ.get('BUILD', "Pytest Android Sample")
+    caps = {}
+    caps["deviceName"] = "Galaxy S21 5G"
+    caps["platformName"] = "Android"
+    caps["platformVersion"] = "11"
+    caps["app"] = "lt://proverbial-android"   #Enter the app (.apk) url here
+    caps["isRealMobile"] = True
+    caps['build'] = build
+    caps['name'] = test_name
+    caps['project'] = project_name
+    driver = webdriver.Remote("https://<username>:<accessKey>@mobile-hub.lambdatest.com/wd/hub", caps)  #Add LambdaTest username and accessKey here
+    request.cls.driver = driver
 
-yield driver
+    yield driver
 
-def fin():
-#browser.execute_script("lambda-status=".format(str(not request.node.rep_call.failed if "passed" else "failed").lower()))
-if request.node.rep_call.failed:
-driver.execute_script('lambda-status=failed')
-else:
-driver.execute_script('lambda-status=passed')
-driver.quit()
-request.addfinalizer(fin)
+    def fin():
+        #browser.execute_script("lambda-status=".format(str(not request.node.rep_call.failed if "passed" else "failed").lower()))
+        if request.node.rep_call.failed:
+            driver.execute_script('lambda-status=failed')
+        else:
+            driver.execute_script('lambda-status=passed')
+        driver.quit()
+    request.addfinalizer(fin)
 
 @pytest.hookimpl(tryfirst=True, hookwrapper=True)
 def pytest_runtest_makereport(item, call):
-# this sets the result as a test attribute for LambdaTest reporting.
-# execute all other hooks to obtain the report object
-outcome = yield
-rep = outcome.get_result()
+    # this sets the result as a test attribute for LambdaTest reporting.
+    # execute all other hooks to obtain the report object
+    outcome = yield
+    rep = outcome.get_result()
 
-# set an report attribute for each phase of a call, which can
-# be "setup", "call", "teardown"
-setattr(item, "rep_" + rep.when, rep)
+    # set an report attribute for each phase of a call, which can
+    # be "setup", "call", "teardown"
+    setattr(item, "rep_" + rep.when, rep)
 ```
 
 ### Step 5: Configure the Test Capabilities
@@ -195,29 +145,29 @@ You can update your custom capabilities in test scripts. In this sample project,
 The capabilities object in the sample code are defined as:
 
 ```python title="iOS(.ipa)"
-caps = {
-"deviceName": "iPhone 11",
-"platformName": "iOS",
-"platformVersion": "14",
-"app": "lt://proverbial-ios"     # Enter the app (.ipa) URL here,
-"isRealMobile": True,
-"build": build,
-"name": test_name,
-"project": project_name
-}
+   caps = {
+      "deviceName": "iPhone 11",
+      "platformName": "iOS",
+      "platformVersion": "14",
+      "app": "lt://proverbial-ios"     # Enter the app (.ipa) URL here,
+      "isRealMobile": True,
+      "build": build,
+      "name": test_name,
+      "project": project_name
+   }
 ```
 
 ```python title="Android(.apk)"
-caps = {
-"deviceName": "Galaxy S21 5G",
-"platformName": "Android",
-"platformVersion": "11",
-"app": "lt://proverbial-android"     # Enter the app (.apk) URL here,
-"isRealMobile": True,
-"build": build,
-"name": test_name,
-"project": project_name
-}
+   caps = {
+      "deviceName": "Galaxy S21 5G",
+      "platformName": "Android",
+      "platformVersion": "11",
+      "app": "lt://proverbial-android"     # Enter the app (.apk) URL here,
+      "isRealMobile": True,
+      "build": build,
+      "name": test_name,
+      "project": project_name
+   }
 ```
 
 - You must add the generated **APP_URL** to the `app` capability in the config file.
@@ -256,8 +206,8 @@ The pytest-skill package includes:
 pytest-skill/
 ├── SKILL.md
 └── reference/
-├── playbook.md
-└── advanced-patterns.md
+    ├── playbook.md
+    └── advanced-patterns.md
 ```
 
 It provides structured guidance for:

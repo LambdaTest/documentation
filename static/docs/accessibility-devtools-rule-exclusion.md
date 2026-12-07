@@ -41,7 +41,7 @@ The AI-powered rules below are supported in both DevTools and scheduled scans. T
 | `alt-descriptive` | 1.1.1 | Whether an image's alt text is meaningful for its context |
 | `alt-decorative-hidden` | 1.1.1 | Whether an element is truly decorative and correctly hidden from assistive technology |
 | `image-in-text` | 1.4.5 | Whether an image contains embedded text |
-| `html-title-descriptive` | 2.4.2 | Whether the page `` describes the page content |
+| `html-title-descriptive` | 2.4.2 | Whether the page `<title>` describes the page content |
 | `html-lang-matches-visible-language` | 3.1.1 | Whether the `lang` attribute matches the visible language on the page |
  Rules that axe-core marks as deprecated are not listed, because they never run.
 

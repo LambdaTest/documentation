@@ -2,76 +2,6 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-left side bar -> credentials.; The HyperExecute CLI downloaded to your local machine.; An existing Android application file (.apk).; Node.js and npm installed on your system..",
-    "author": {
-      "@type": "Organization",
-      "@id": "https://www.testmuai.com/#organization",
-      "name": "TestMu AI",
-      "url": "https://www.testmuai.com/"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "@id": "https://www.testmuai.com/#organization",
-      "name": "TestMu AI",
-      "alternateName": [
-        "TestMuAI",
-        "TestMu",
-        "LambdaTest"
-      ],
-      "url": "https://www.testmuai.com/",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://www.testmuai.com/logo.png"
-      },
-      "sameAs": [
-        "https://www.linkedin.com/company/testmu-ai/",
-        "https://x.com/testmuai",
-        "https://www.youtube.com/@TestMuAI"
-      ]
-    },
-    "hasPart": [
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Step 2: Clone The Sample Repository",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "Shell",
-        "codeRepository": "https://github.com/LambdaTest/smartui-maestro-sample",
-        "text": "git clone https://github.com/LambdaTest/smartui-maestro-sample\ncd smartui-maestro-sample"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Install it in your project directory",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "Shell",
-        "text": "npm install @lambdatest/smartui-cli"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "4.2. Add SmartUI Screenshots to Your Maestro Flow",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "YAML",
-        "text": "- launchApp\n- takeScreenshot:\n    path: ./screenshots/home-screen\n- tapOn: \"Login\"\n- takeScreenshot:\n    path: ./screenshots/login-page"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Step 5: Configure the HyperExecute YAML (Android-Real Device)",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "text",
-        "codeRepository": "https://github.com/LambdaTest/smartui-maestro-sample",
-        "text": "<\/TabItem>\n\n\n\n> To enable this for your organizaton, connect with us through our **24/7 chat support**<\/span> or drop us an email to [support@testmuai.com](mailto:support@testmuai.com).\n\n```yaml reference title=\"maestro_Emulator_HyperEx.yaml\"\nhttps://github.com/LambdaTest/smartui-maestro-sample/blob/main/yaml/maestro_Emulator_HyperEx.yaml"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Run the below command in your terminal at the root folder of the project",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "Shell",
-        "text": "./hyperexecute --config RELATIVE_PATH_OF_YOUR_YAML_FILE"
-      }
-    ],
-    "dateModified": "2026-09-09T19:10:37+05:30"
-  }) }}
-/>
-
 = v4.x.x, upgrade your Node.js version to v20.3 or above. In your Maestro test YAML files (e.g., maestro-test/test.yaml), add the takeScreenshot command wherever you want to capture a visual checkpoint. The path specified will be used to name the screenshot in the SmartUI dashboard. Now, you need to export your environment variables LTUSERNAME and LTACCESSKEY* that are available in the TestMu AI Username and Access Key Page. Run the below mentioned commands in your terminal to setup the CLI and the environment variables. {`export LTUSERNAME=\"${ YOURLAMBDATEST_USERNAME()}\" export LTACCESSKEY=\"${ YOURLAMBDATESTACCESS_KEY()}\"`} {`set LTUSERNAME=\"${ YOURLAMBDATEST_USERNAME()}\" set LTACCESSKEY=\"${ YOURLAMBDATESTACCESS_KEY()}\"`}",
           "url": "https://www.testmuai.com/support/docs/hyperexecute-smart-ui-sdk-maestro/#step-4-configure-your-test-suite"
         },
@@ -170,10 +100,10 @@ In your Maestro test YAML files (e.g., `maestro-test/test.yaml`), add the `takeS
 ```yaml
 - launchApp
 - takeScreenshot:
-path: ./screenshots/home-screen
+    path: ./screenshots/home-screen
 - tapOn: "Login"
 - takeScreenshot:
-path: ./screenshots/login-page
+    path: ./screenshots/login-page
 ```
 
 ### 4.3. Set Up Environment Variables

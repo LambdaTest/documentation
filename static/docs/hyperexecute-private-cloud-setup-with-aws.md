@@ -96,7 +96,7 @@ Once the CloudFormation template is successfully deployed, you can access HyperE
 aws eks --region <region_name> update-kubeconfig --name <cluster_name>
 ```
 
-   Replace `` with the appropriate region and `` with the name of your cluster.
+   Replace `<region_name>` with the appropriate region and `<cluster_name>` with the name of your cluster.
 
 **Step 3:** Execute the command:
 

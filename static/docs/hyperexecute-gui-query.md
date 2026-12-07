@@ -13,7 +13,7 @@ Think of a query as a smart search filter that automatically finds and selects t
 - **Cleaner workspace:** Only the relevant tests show up, keeping your test view streamlined and easy to navigate. Also, it helps decrease the manual errors.
 
 ## Understand the Query Structure
-Every query follows this simple pattern:  `.  ""`
+Every query follows this simple pattern:  `<what-to-look-at>.<which-property> <how-to-compare> "<value>"`
 
 For example: `suiteTest.name = "LoginTest"` where,
 - `suiteTest` : what to look at (test within a suite)

@@ -2,181 +2,6 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Step 3: Install the Dependencies",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "Shell",
-        "text": "npm install @lambdatest/smartui-cli"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Step 3: Install the Dependencies",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "Shell",
-        "text": "dotnet restore"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Step 4: Configure your Project Token",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "Shell",
-        "text": "export PROJECT_TOKEN=\"123456#1234abcd-****-****-****-************\""
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Step 4: Configure your Project Token",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "Shell",
-        "text": "set PROJECT_TOKEN=\"123456#1234abcd-****-****-****-************\""
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Step 4: Configure your Project Token",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "PowerShell",
-        "text": "$env:PROJECT_TOKEN=\"123456#1234abcd-****-****-****-************\""
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "To generate the configuration file, please execute the following command",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "Shell",
-        "text": "npx smartui config:create .smartui.json"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Code sample 9",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "text",
-        "text": ":::info Advanced options in SmartUI configuration\n- For capturing fullpage or viewport screenshots, please refer to this [documentation](/docs/smartui-sdk-config-options/#12-viewports)\n- For the list of available mobile viewports, please refer to this [documentation](/docs/smartui-sdk-config-options/#list-of-supported-device-viewports)\n- For more information about SmartUI config global options, please refer to this [documentation](/docs/smartui-sdk-config-options/#3-global-options-optional).\n:::\n\n### **Step 6:** Adding SmartUI function to take screenshot\n\n- You can incorporate SmartUI into your custom `Selenium` automation test (any platform) script by adding the `smartuiSnapshot` function in the required segment of selenium script of which we would like to take the screenshot, as shown below: \n\n```csharp\nusing System;\nusing System.Threading.Tasks;\nusing OpenQA.Selenium;\nusing OpenQA.Selenium.Chrome;\nusing LambdaTest.Selenium.Driver;\n\nnamespace LambdaTest.Selenium.TestProject\n{\n        public static class LocalTest\n        {\n            using IWebDriver driver = new ChromeDriver();\n            try\n            {   \n                Console.WriteLine(\"Driver started\");\n                driver.Navigate().GoToUrl(\"Required URL\");\n                await SmartUISnapshot.CaptureSnapshot(driver, \"Screenshot Name\"); //utilize this function to take the dom snapshot of your test\n            }\n            catch (Exception ex)\n            {\n                Console.WriteLine(ex);\n            }\n            finally\n            {\n                driver.Quit();\n            }\n        }\n}"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Additional Functionality: Using sync Option in SmartUI C# SDK",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "C#",
-        "text": "     var optionsForSync = new Dictionary\n     {\n             { \"sync\", true },\n             { \"timeout\", 100 } // timeout in seconds (30-900, default 600)\n     };\n\n     Console.WriteLine(\"Driver started\");\n     driver.Navigate().GoToUrl(\"https://www.testmuai.com\");\n     var result = await SmartUISnapshot.CaptureSnapshot(driver, \"NYC\", optionsForSync);\n     Console.WriteLine(result);"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Additional Functionality: Using sync Option in SmartUI C# SDK",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "JSON",
-        "text": "{\n    \"snapshotName\": \"Sync-True\",\n    \"snapshotUUID\": \"95226130-72b6-4d45-ad6d-4ad8ddsa1\",\n    \"buildId\": \"8e0c078d-e85a-41ae-a8d5-4a0dsdf8bbd5\",\n    \"snapshotStatus\": \"failed\",\n    \"startedProcessingAt\": \"2025-08-26 09:58:21\",\n    \"finishedProcessingAt\": \"2025-08-26 10:03:12\",\n    \"screenshots\": [\n        {\n            \"captured_image\": \"\",\n            \"baseline_image\": \"\",\n            \"browser_name\": \"firefox\",\n            \"viewport\": \"1028\",\n            \"mismatch_percentage\": 89.58,\n            \"status\": \"Changes found\",\n            \"captured_image_timestamp\": \"2025-08-26 10:00:40\",\n            \"compared_image_timestamp\": \"2025-08-26 10:00:58\",\n            \"captured_diff\": \"\",\n            \"baseline_diff\": \"\",\n        },\n        // ... more screenshots in the same format\n    ]\n}"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Step 7: Execute the Tests on SmartUI Cloud",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "Shell",
-        "text": "npx smartui --config .smartui.json exec -- dotnet run cloud "
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Handling Dynamic Data in SmartUI SDK ****",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "text",
-        "text": "\n<\/TabItem>\n\n\n```cs title=\"This is a sample for your configuration for C# to ignore by Class\"\ndriver.Navigate().GoToUrl(\"Required URL\");\n\nvar options = new Dictionary\n{\n    { \"ignoreDOM\", new Dictionary\n        {\n            { \"class\", new[] { \"class-1\", \"class-2\" } }\n        }\n    }\n};\nawait SmartUISnapshot.CaptureSnapshot(driver, \"Screenshot Name\",options);"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Code sample 14",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "text",
-        "text": "\n<\/TabItem>\n\n\n\n```cs title=\"This is a sample for your configuration for C# to ignore by CSS Selector\"\ndriver.Navigate().GoToUrl(\"Required URL\");\n\nvar options = new Dictionary\n{\n    { \"ignoreDOM\", new Dictionary\n        {\n            { \"cssSelector\", new[] { \"cssSelector-1\", \"cssSelector-2\" } }\n        }\n    }\n};\nawait SmartUISnapshot.CaptureSnapshot(driver, \"Screenshot Name\",options);"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Code sample 15",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "text",
-        "text": "\n<\/TabItem>\n\n\n```cs title=\"This is a sample for your configuration for C# to select by Class\"\ndriver.Navigate().GoToUrl(\"Required URL\");\n\nvar options = new Dictionary\n{\n    { \"selectDOM\", new Dictionary\n        {\n            { \"class\", new[] { \"class-1\", \"class-2\" } }\n        }\n    }\n};\nawait SmartUISnapshot.CaptureSnapshot(driver, \"Screenshot Name\",options);"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Code sample 16",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "text",
-        "text": "\n<\/TabItem>\n\n\n\n```cs title=\"This is a sample for your configuration for C# to select by CSS Selector\"\ndriver.Navigate().GoToUrl(\"Required URL\");\n\nvar options = new Dictionary\n{\n    { \"selectDOM\", new Dictionary\n        {\n            { \"cssSelector\", new[] { \"cssSelector-1\", \"cssSelector-2\" } }\n        }\n    }\n};\nawait SmartUISnapshot.CaptureSnapshot(driver, \"Screenshot Name\",options);"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "For capturing the screenshot of a specific element",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "text",
-        "text": "\n<\/TabItem>\n\n\n```cs title=\"This is a sample for your configuration for C# to capture an element by Class\"\ndriver.Navigate().GoToUrl(\"Required URL\");\n\nvar options = new Dictionary\n{\n    { \"element\", new Dictionary\n        {\n            { \"class\", new[] { \"Required class\" } }\n        }\n    }\n};\nawait SmartUISnapshot.CaptureSnapshot(driver, \"Screenshot Name\",options);"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Code sample 18",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "text",
-        "text": "\n<\/TabItem>\n\n\n\n```cs title=\"This is a sample for your configuration for C# to capture an element by CSS Selector\"\ndriver.Navigate().GoToUrl(\"Required URL\");\n\nvar options = new Dictionary\n{\n    { \"element\", new Dictionary\n        {\n            { \"cssSelector\", new[] { \"Required cssSelector\"} }\n        }\n    }\n};\nawait SmartUISnapshot.CaptureSnapshot(driver, \"Screenshot Name\",options);"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Best Practices",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "C#",
-        "text": "await SmartUISnapshot.CaptureSnapshot(driver, \"HomePage-Header\");\nawait SmartUISnapshot.CaptureSnapshot(driver, \"ProductPage-MainContent\");"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Best Practices",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "C#",
-        "text": "using OpenQA.Selenium.Support.UI;\nusing OpenQA.Selenium;\n\ndriver.Navigate().GoToUrl(\"https://example.com\");\nWebDriverWait wait = new WebDriverWait(driver, TimeSpan.FromSeconds(10));\nwait.Until(ExpectedConditions.ElementExists(By.Id(\"main-content\")));\nawait SmartUISnapshot.CaptureSnapshot(driver, \"Page Loaded\");"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Verify PROJECT_TOKEN is set correctly",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "PowerShell",
-        "text": "   echo $env:PROJECT_TOKEN"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Verify SmartUI CLI is installed",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "Shell",
-        "text": "   npx smartui --version"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Add explicit waits before screenshots",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "C#",
-        "text": "   WebDriverWait wait = new WebDriverWait(driver, TimeSpan.FromSeconds(10));\n   wait.Until(ExpectedConditions.ElementExists(By.Id(\"content\")));\n   wait.Until(ExpectedConditions.ElementIsVisible(By.CssSelector(\".main-content\")));"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Enable JavaScript in configuration",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "JSON",
-        "text": "   {\n     \"enableJavaScript\": true\n   }"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Try different port if default is in use",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "Shell",
-        "text": "   npx smartui exec -P 5000 -- "
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Clear NuGet cache",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "Shell",
-        "text": "   dotnet nuget locals all --clear"
-      }
-    ],
-    "dateModified": "2026-09-09T19:10:37+05:30"
-  }) }}
-/>
-
 = v4.x.x, upgrade your Node.js version to v20.3 or above.",
           "url": "https://www.testmuai.com/support/docs/smartui-selenium-csharp-sdk/#step-3-install-the-dependencies"
         },
@@ -253,7 +78,7 @@ cd smartui-csharp-sample/LambdaTest.Selenium.Driver.Test
 
 ```cs
 <ItemGroup>
-<PackageReference Include="LambdaTest.Selenium.Driver" Version="1.0.4" />
+    <PackageReference Include="LambdaTest.Selenium.Driver" Version="1.0.4" />
 </ItemGroup>
 ```
 
@@ -301,37 +126,37 @@ Once, the configuration file will be created, you will be seeing the default con
 
 ```json title="/smartui-sdk-project/.smartui.json"
 {
-"web": {
-"browsers": [
-"chrome",
-"firefox",
-"safari",
-"edge"
-],
-"viewports": [
-[
-1920
-],
-[
-1366
-],
-[
-1028
-]
-] // Full Page screenshots are captured by default for web viewports
-},
-"mobile": {
-"devices": [
-"iPhone 14",  //iPhone 14 viewport
-"Galaxy S24"  //Galaxy S24 viewport
-],
-"fullPage": true, //Full Page is true by default for mobile viewports
-"orientation": "portrait" //Change to "landscape" for landscape snapshot
-},
-"waitForTimeout": 1000, //Optional (Should only be used in case lazy-loading/async components are present)
-"waitForPageRender": 50000, //Optional (Should only be used in case of websites which take more than 30s to load)
-"enableJavaScript": false, //Enable javascript for all the screenshots of the project
-"allowedHostnames": [] //Additional hostnames to capture assets from
+  "web": {
+    "browsers": [
+      "chrome",
+      "firefox",
+      "safari",
+      "edge"
+    ],
+    "viewports": [
+      [
+        1920
+      ],
+      [
+        1366
+      ],
+      [
+        1028
+      ]
+    ] // Full Page screenshots are captured by default for web viewports
+  },
+  "mobile": {
+    "devices": [
+      "iPhone 14",  //iPhone 14 viewport
+      "Galaxy S24"  //Galaxy S24 viewport
+    ],
+    "fullPage": true, //Full Page is true by default for mobile viewports
+    "orientation": "portrait" //Change to "landscape" for landscape snapshot
+  },
+  "waitForTimeout": 1000, //Optional (Should only be used in case lazy-loading/async components are present)
+  "waitForPageRender": 50000, //Optional (Should only be used in case of websites which take more than 30s to load)
+  "enableJavaScript": false, //Enable javascript for all the screenshots of the project
+  "allowedHostnames": [] //Additional hostnames to capture assets from
 }
 ```
 **Advanced options in SmartUI configuration**
@@ -352,24 +177,24 @@ using LambdaTest.Selenium.Driver;
 
 namespace LambdaTest.Selenium.TestProject
 {
-public static class LocalTest
-{
-using IWebDriver driver = new ChromeDriver();
-try
-{
-Console.WriteLine("Driver started");
-driver.Navigate().GoToUrl("Required URL");
-await SmartUISnapshot.CaptureSnapshot(driver, "Screenshot Name"); //utilize this function to take the dom snapshot of your test
-}
-catch (Exception ex)
-{
-Console.WriteLine(ex);
-}
-finally
-{
-driver.Quit();
-}
-}
+        public static class LocalTest
+        {
+            using IWebDriver driver = new ChromeDriver();
+            try
+            {
+                Console.WriteLine("Driver started");
+                driver.Navigate().GoToUrl("Required URL");
+                await SmartUISnapshot.CaptureSnapshot(driver, "Screenshot Name"); //utilize this function to take the dom snapshot of your test
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex);
+            }
+            finally
+            {
+                driver.Quit();
+            }
+        }
 }
 ```
 
@@ -384,8 +209,8 @@ You can enable synchronous snapshot status response by setting the `sync` option
 ```csharp
 var optionsForSync = new Dictionary<string, object>
 {
-{ "sync", true },
-{ "timeout", 100 } // timeout in seconds (30-900, default 600)
+        { "sync", true },
+        { "timeout", 100 } // timeout in seconds (30-900, default 600)
 };
 
 Console.WriteLine("Driver started");
@@ -403,27 +228,27 @@ Console.WriteLine(result);
 
 ```json
 {
-"snapshotName": "Sync-True",
-"snapshotUUID": "95226130-72b6-4d45-ad6d-4ad8ddsa1",
-"buildId": "8e0c078d-e85a-41ae-a8d5-4a0dsdf8bbd5",
-"snapshotStatus": "failed",
-"startedProcessingAt": "2025-08-26 09:58:21",
-"finishedProcessingAt": "2025-08-26 10:03:12",
-"screenshots": [
-{
-"captured_image": "<URL>",
-"baseline_image": "<URL>",
-"browser_name": "firefox",
-"viewport": "1028",
-"mismatch_percentage": 89.58,
-"status": "Changes found",
-"captured_image_timestamp": "2025-08-26 10:00:40",
-"compared_image_timestamp": "2025-08-26 10:00:58",
-"captured_diff": "<URL>",
-"baseline_diff": "<URL>",
-},
-// ... more screenshots in the same format
-]
+    "snapshotName": "Sync-True",
+    "snapshotUUID": "95226130-72b6-4d45-ad6d-4ad8ddsa1",
+    "buildId": "8e0c078d-e85a-41ae-a8d5-4a0dsdf8bbd5",
+    "snapshotStatus": "failed",
+    "startedProcessingAt": "2025-08-26 09:58:21",
+    "finishedProcessingAt": "2025-08-26 10:03:12",
+    "screenshots": [
+        {
+            "captured_image": "<URL>",
+            "baseline_image": "<URL>",
+            "browser_name": "firefox",
+            "viewport": "1028",
+            "mismatch_percentage": 89.58,
+            "status": "Changes found",
+            "captured_image_timestamp": "2025-08-26 10:00:40",
+            "compared_image_timestamp": "2025-08-26 10:00:58",
+            "captured_diff": "<URL>",
+            "baseline_diff": "<URL>",
+        },
+        // ... more screenshots in the same format
+    ]
 }
 ```
 
@@ -462,11 +287,11 @@ driver.Navigate().GoToUrl("Required URL");
 
 var options = new Dictionary<string, object>
 {
-{ "ignoreDOM", new Dictionary<string, object>
-{
-{ "id", new[] { "ID-1", "ID-2" } }
-}
-}
+    { "ignoreDOM", new Dictionary<string, object>
+        {
+            { "id", new[] { "ID-1", "ID-2" } }
+        }
+    }
 };
 await SmartUISnapshot.CaptureSnapshot(driver, "Screenshot Name",options);
 ```
@@ -476,11 +301,11 @@ driver.Navigate().GoToUrl("Required URL");
 
 var options = new Dictionary<string, object>
 {
-{ "ignoreDOM", new Dictionary<string, object>
-{
-{ "class", new[] { "class-1", "class-2" } }
-}
-}
+    { "ignoreDOM", new Dictionary<string, object>
+        {
+            { "class", new[] { "class-1", "class-2" } }
+        }
+    }
 };
 await SmartUISnapshot.CaptureSnapshot(driver, "Screenshot Name",options);
 ```
@@ -490,11 +315,11 @@ driver.Navigate().GoToUrl("Required URL");
 
 var options = new Dictionary<string, object>
 {
-{ "ignoreDOM", new Dictionary<string, object>
-{
-{ "xpath", new[] { "xpath-1", "xpath-2" } }
-}
-}
+    { "ignoreDOM", new Dictionary<string, object>
+        {
+            { "xpath", new[] { "xpath-1", "xpath-2" } }
+        }
+    }
 };
 await SmartUISnapshot.CaptureSnapshot(driver, "Screenshot Name",options);
 ```
@@ -504,11 +329,11 @@ driver.Navigate().GoToUrl("Required URL");
 
 var options = new Dictionary<string, object>
 {
-{ "ignoreDOM", new Dictionary<string, object>
-{
-{ "cssSelector", new[] { "cssSelector-1", "cssSelector-2" } }
-}
-}
+    { "ignoreDOM", new Dictionary<string, object>
+        {
+            { "cssSelector", new[] { "cssSelector-1", "cssSelector-2" } }
+        }
+    }
 };
 await SmartUISnapshot.CaptureSnapshot(driver, "Screenshot Name",options);
 ```
@@ -518,11 +343,11 @@ driver.Navigate().GoToUrl("Required URL");
 
 var options = new Dictionary<string, object>
 {
-{ "selectDOM", new Dictionary<string, object>
-{
-{ "id", new[] { "ID-1", "ID-2" } }
-}
-}
+    { "selectDOM", new Dictionary<string, object>
+        {
+            { "id", new[] { "ID-1", "ID-2" } }
+        }
+    }
 };
 await SmartUISnapshot.CaptureSnapshot(driver, "Screenshot Name",options);
 ```
@@ -532,11 +357,11 @@ driver.Navigate().GoToUrl("Required URL");
 
 var options = new Dictionary<string, object>
 {
-{ "selectDOM", new Dictionary<string, object>
-{
-{ "class", new[] { "class-1", "class-2" } }
-}
-}
+    { "selectDOM", new Dictionary<string, object>
+        {
+            { "class", new[] { "class-1", "class-2" } }
+        }
+    }
 };
 await SmartUISnapshot.CaptureSnapshot(driver, "Screenshot Name",options);
 ```
@@ -546,11 +371,11 @@ driver.Navigate().GoToUrl("Required URL");
 
 var options = new Dictionary<string, object>
 {
-{ "selectDOM", new Dictionary<string, object>
-{
-{ "xpath", new[] { "xpath-1", "xpath-2" } }
-}
-}
+    { "selectDOM", new Dictionary<string, object>
+        {
+            { "xpath", new[] { "xpath-1", "xpath-2" } }
+        }
+    }
 };
 await SmartUISnapshot.CaptureSnapshot(driver, "Screenshot Name",options);
 ```
@@ -560,11 +385,11 @@ driver.Navigate().GoToUrl("Required URL");
 
 var options = new Dictionary<string, object>
 {
-{ "selectDOM", new Dictionary<string, object>
-{
-{ "cssSelector", new[] { "cssSelector-1", "cssSelector-2" } }
-}
-}
+    { "selectDOM", new Dictionary<string, object>
+        {
+            { "cssSelector", new[] { "cssSelector-1", "cssSelector-2" } }
+        }
+    }
 };
 await SmartUISnapshot.CaptureSnapshot(driver, "Screenshot Name",options);
 ```
@@ -578,11 +403,11 @@ driver.Navigate().GoToUrl("Required URL");
 
 var options = new Dictionary<string, object>
 {
-{ "element", new Dictionary<string, object>
-{
-{ "id", new[] { "Required ID"} }
-}
-}
+    { "element", new Dictionary<string, object>
+        {
+            { "id", new[] { "Required ID"} }
+        }
+    }
 };
 await SmartUISnapshot.CaptureSnapshot(driver, "Screenshot Name",options);
 ```
@@ -592,11 +417,11 @@ driver.Navigate().GoToUrl("Required URL");
 
 var options = new Dictionary<string, object>
 {
-{ "element", new Dictionary<string, object>
-{
-{ "class", new[] { "Required class" } }
-}
-}
+    { "element", new Dictionary<string, object>
+        {
+            { "class", new[] { "Required class" } }
+        }
+    }
 };
 await SmartUISnapshot.CaptureSnapshot(driver, "Screenshot Name",options);
 ```
@@ -606,11 +431,11 @@ driver.Navigate().GoToUrl("Required URL");
 
 var options = new Dictionary<string, object>
 {
-{ "element", new Dictionary<string, object>
-{
-{ "xpath", new[] { "Required xpath"} }
-}
-}
+    { "element", new Dictionary<string, object>
+        {
+            { "xpath", new[] { "Required xpath"} }
+        }
+    }
 };
 await SmartUISnapshot.CaptureSnapshot(driver, "Screenshot Name",options);
 ```
@@ -620,11 +445,11 @@ driver.Navigate().GoToUrl("Required URL");
 
 var options = new Dictionary<string, object>
 {
-{ "element", new Dictionary<string, object>
-{
-{ "cssSelector", new[] { "Required cssSelector"} }
-}
-}
+    { "element", new Dictionary<string, object>
+        {
+            { "cssSelector", new[] { "Required cssSelector"} }
+        }
+    }
 };
 await SmartUISnapshot.CaptureSnapshot(driver, "Screenshot Name",options);
 ```
@@ -744,7 +569,7 @@ wait.Until(ExpectedConditions.ElementIsVisible(By.CssSelector(".main-content")))
 2. Enable JavaScript in configuration:
 ```json
 {
-"enableJavaScript": true
+  "enableJavaScript": true
 }
 ```
 

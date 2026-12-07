@@ -43,10 +43,10 @@ Values are stored below the global Rook home, outside the repository, and scoped
 
 ```yaml
 env:
-- variable: API_KEY
-purpose: read-only token for the staging support API
-- variable: BASE_URL
-purpose: environment to test
+  - variable: API_KEY
+    purpose: read-only token for the staging support API
+  - variable: BASE_URL
+    purpose: environment to test
 ```
 
 The `purpose` field should state the authority behind the value. A variable name alone does not tell a reviewer whether the credential can only read status or can move money.
@@ -58,7 +58,7 @@ Before spending a run, Rook checks that every value declared by the profile is a
 | Path | Contains |
 |---|---|
 | `~/.testmuai/rook/` | Credentials, environment values, terminal history, logs, installed versions, and machine-specific session state. On POSIX systems, the directory uses mode `0700`; native Windows uses the user home's `.testmuai\rook` directory and Windows file permissions. |
-| `/.testmuai/rook/` | Projects, agents, features, scenarios, profiles, hook scripts, runs, and evidence intended to be reviewable and committable. |
+| `<repo>/.testmuai/rook/` | Projects, agents, features, scenarios, profiles, hook scripts, runs, and evidence intended to be reviewable and committable. |
 
 ## Shared Authentication
 

@@ -16,18 +16,18 @@ Generate a known-good capabilities block for your device and OS combination from
 
 ```json
 {
-"LT:Options": {
-"w3c": true,
-"platformName": "android",
-"deviceName": "Galaxy S20",
-"platformVersion": "11",
-"isRealMobile": true,
-"app": "lt://APP123456789123456789",
-"user": "<YOUR_LT_USERNAME>",
-"accessKey": "<YOUR_LT_ACCESS_KEY>",
-"build": "Appium Build",
-"name": "Appium Test"
-}
+  "LT:Options": {
+    "w3c": true,
+    "platformName": "android",
+    "deviceName": "Galaxy S20",
+    "platformVersion": "11",
+    "isRealMobile": true,
+    "app": "lt://APP123456789123456789",
+    "user": "<YOUR_LT_USERNAME>",
+    "accessKey": "<YOUR_LT_ACCESS_KEY>",
+    "build": "Appium Build",
+    "name": "Appium Test"
+  }
 }
 ```
 
@@ -79,18 +79,18 @@ Do not reuse a Selenium browser hub URL for an Appium app session, even though t
 
 ```bash
 curl -u "<YOUR_LT_USERNAME>:<YOUR_LT_ACCESS_KEY>" \
--X POST "https://manual-api.lambdatest.com/app/upload/realDevice" \
--F "appFile=@/path/to/your/app.apk" \
--F "name=ProverbialApp"
+  -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" \
+  -F "appFile=@/path/to/your/app.apk" \
+  -F "name=ProverbialApp"
 ```
 
 Or register a hosted build by URL:
 
 ```bash
 curl -u "<YOUR_LT_USERNAME>:<YOUR_LT_ACCESS_KEY>" \
--X POST "https://manual-api.lambdatest.com/app/upload/realDevice" \
--F "url=:https://example.com/path/to/your/app.apk" \
--F "name=ProverbialApp"
+  -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" \
+  -F "url=:https://example.com/path/to/your/app.apk" \
+  -F "name=ProverbialApp"
 ```
 
 The response is a JSON object containing an `APP_URL` in the format `lt://APP123456789123456789`. Set that exact value as the `app` capability. A fresh upload is required whenever the binary changes.
@@ -122,9 +122,9 @@ Confirm the value is a boolean, not the string `"true"`, in clients that disting
 
 ```json
 {
-"LT:Options": {
-"idleTimeout": 300
-}
+  "LT:Options": {
+    "idleTimeout": 300
+  }
 }
 ```
 
@@ -138,10 +138,10 @@ Confirm the value is a boolean, not the string `"true"`, in clients that disting
 
 ```json
 {
-"LT:Options": {
-"tunnel": true,
-"tunnelName": "<YOUR_TUNNEL_NAME>"
-}
+  "LT:Options": {
+    "tunnel": true,
+    "tunnelName": "<YOUR_TUNNEL_NAME>"
+  }
 }
 ```
 

@@ -2,20 +2,6 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-\n\n\n\n**devices**\n\nAn array of mobile devices to capture screenshots from. List of supported device names can be found [here](#list-of-supported-device-viewports).\n\n:::note\n Mobile viewports are emulated in desktop environments.Android devices will have the screenshots rendered in Chrome, while iOS devices in Safari.\n SmartUI SDK will soon be supported simulation in case of iOS devices.\n:::\n\n**fullPage**\n\nSpecifies whether to capture full-page screenshots for mobile devices. By default<\/b>, `fullPage` is taken as true<\/b>; set it to `false` in order to take a viewport screenshot on a mobile viewport.\n\n**orientation**\n\nSpecifies the orientation of the mobile device. You can choose from `portrait` or `landscape` according to your usecase. By default<\/b>, the orientation is taken as portrait<\/b>.\n\n<\/TabItem>\n\n\n\n**waitForPageRender**\n\nIf one or more URLs in your script require a relatively higher amount of time to load, you may use the `waitForPageRender` key in the config file to make sure the screenshots are rendered correctly. Avoid using the same in case your websites render in less than 30 seconds as it might increase the execution time of your tests.\n\n**waitForTimeout**\n\nIf you are using any async components, you can add wait time for the page to load the DOM of your components. This can help avoid false-positive results for your tests. You can add the wait time in milliseconds, which might increase the execution time of your tests.\n\n**enableJavaScript**\n\nThe `enableJavaScript` option is a boolean parameter that determines whether JavaScript is enabled for all snapshots within the project. Enabling JavaScript may lead to side-effects such as animations or redirects, potentially affecting the reliability of your snapshots.  By default<\/b>, this option is set to false.<\/b>\n\n**allowedHostnames**\n\nThe `allowedHostnames` option controls the capture of assets from specific hostnames. By default, the SmartUI SDK only captures assets that match the hostname of the snapshot location. For instance, if snapshots are taken on `https://xyz.com`, assets hosted on `https://cdn.xyz.com` will not be captured. To include assets from other hostnames, each additional hostname needs to be added to the allowedHostnames configuration.\n\n<\/TabItem>\n\n\n\n**lazyLoadConfiguration**\n\nThe `lazyLoadConfiguration` option is used to handle lazy-loaded content on web pages. This configuration helps ensure that all content is loaded before capturing screenshots, preventing incomplete captures due to lazy loading.\n\nTo use this feature, ensure you have the latest version of SmartUI CLI installed:\n\n```bash\nnpm install -g @lambdatest/smartui-cli@latest"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Add the following configuration to your .smartui.json file",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "JSON",
-        "text": "{\n  \"lazyLoadConfiguration\": {\n    \"enabled\": true,\n    \"jumpBackToTop\": true,\n    \"scrollDelay\": 250,\n    \"scrollStep\": 250\n  }\n}"
-      }
-    ],
-    "dateModified": "2026-09-09T19:10:37+05:30"
-  }) }}
-/>
-
 Welcome to the world of simplified visual testing with the SmartUI SDK.
 
 This guide is designed to provide you with comprehensive information about the various configuration options available within the SmartUI SDK. Whether you're a new user seeking to customize your SmartUI integration or an experienced developer looking to optimize your testing workflows, this documentation will serve as your go-to resource for understanding and utilizing the configuration options effectively.
@@ -38,31 +24,31 @@ The SmartUI configuration file follows a JSON structure. Below is a sample confi
 
 ```json
 {
-"web": {
-"browsers": [
-"chrome",
-"firefox",
-"safari",
-"edge"
-],
-"viewports": [
-[1920],
-[1366],
-[1028]
-]
-},
-"mobile": {
-"devices": [
-"iPhone 14",
-"Galaxy S24"
-],
-"fullPage": true,
-"orientation": "portrait"
-},
-"waitForTimeout": 1000,
-"waitForPageRender": 50000,
-"enableJavaScript": false,
-"allowedHostnames": ["cdn.xyz.com"]
+  "web": {
+    "browsers": [
+      "chrome",
+      "firefox",
+      "safari",
+      "edge"
+    ],
+    "viewports": [
+      [1920],
+      [1366],
+      [1028]
+    ]
+  },
+  "mobile": {
+    "devices": [
+      "iPhone 14",
+      "Galaxy S24"
+    ],
+    "fullPage": true,
+    "orientation": "portrait"
+  },
+  "waitForTimeout": 1000,
+  "waitForPageRender": 50000,
+  "enableJavaScript": false,
+  "allowedHostnames": ["cdn.xyz.com"]
 }
 ```
 
@@ -81,17 +67,17 @@ An array of arrays representing different screen resolutions for web browsers. E
 To capture a screenshot of the entire page, you only need to define the viewport width in your configuration settings. Specify the desired width parameters as demonstrated in the following example to ensure a fullpage capture.
 
 ```json title="Full Page Capture"
-"viewports": [
-[
-1920
-],
-[
-1366
-],
-[
-360
-]
-],
+    "viewports": [
+      [
+        1920
+      ],
+      [
+        1366
+      ],
+      [
+        360
+      ]
+    ],
 ```
 
 **For capturing viewport screenshots**
@@ -99,20 +85,20 @@ To capture a screenshot of the entire page, you only need to define the viewport
 To capture a screenshot of the content currently visible in your viewport, rather than the entire page, it's important to define the viewport's width and height in your configuration settings. Specify the desired width and height parameters as demonstrated in the following example to ensure that the screenshot encompasses only the viewport area.
 
 ```json title="Viewport Capture"
-"viewports": [
-[
-1920,
-1080
-],
-[
-1366,
-768
-],
-[
-360,
-640
-]
-],
+    "viewports": [
+      [
+        1920,
+        1080
+      ],
+      [
+        1366,
+        768
+      ],
+      [
+        360,
+        640
+      ]
+    ],
 ```
 
 **customViewports**
@@ -131,12 +117,12 @@ The `customViewports` option and the standard `browsers` / `viewports` arrays ar
 Below is an example of providing targeted sizes depending on the browser context. When using this configuration, SmartUI will generate screenshots only for the explicitly declared matches, allowing for highly optimized test metrics.
 
 ```json title="Sample web object with customViewports"
-"customViewports": [
-{ "browser": "chrome", "viewport": { "width": 1200, "height": 800 } },
-{ "browser": "chrome", "viewport": { "width": 375, "height": 667 } },
-{ "browser": "firefox", "viewport": { "width": 1200, "height": 800 } },
-{ "browser": "safari", "viewport": { "width": 1200 } }
-]
+    "customViewports": [
+      { "browser": "chrome", "viewport": { "width": 1200, "height": 800 } },
+      { "browser": "chrome", "viewport": { "width": 375, "height": 667 } },
+      { "browser": "firefox", "viewport": { "width": 1200, "height": 800 } },
+      { "browser": "safari", "viewport": { "width": 1200 } }
+    ]
 ```
 
 *Note: As demonstrated with `safari` above, the `height` property within a viewport object is optional. If omitted, SmartUI performs a full-page capture automatically.*
@@ -180,7 +166,7 @@ The option applies only to full-page screenshots. Viewport screenshots (a viewpo
 
 ```json title=".smartui.json"
 {
-"useExtendedViewport": true
+  "useExtendedViewport": true
 }
 ```
 
@@ -207,12 +193,12 @@ Add the following configuration to your `.smartui.json` file:
 
 ```json
 {
-"lazyLoadConfiguration": {
-"enabled": true,
-"jumpBackToTop": true,
-"scrollDelay": 250,
-"scrollStep": 250
-}
+  "lazyLoadConfiguration": {
+    "enabled": true,
+    "jumpBackToTop": true,
+    "scrollDelay": 250,
+    "scrollStep": 250
+  }
 }
 ```
 

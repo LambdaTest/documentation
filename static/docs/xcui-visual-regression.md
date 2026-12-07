@@ -2,41 +2,6 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-\n**For example:** There are 2 shards and 2 devices mentioned, then the 2 shards will be executed on 2 devices (2 Shards * 2 Devices).\n\nIf you are using the `deviceSelectionStrategy: any`, then in that case all the mentioned shards will be executed on any one device from the list provided.\n**For example:** There are 2 shards and 2 devices mentioned, then the 2 shards will be executed on any device (2 shards * any device mentioned).\n\n:::\n\n:::caution When shards aren't added\n\nIf you are using the `deviceSelectionStrategy: all`, then in that case all the tests will be executed on all the devices based on the concurrency. \n**For example:** There are 6 tests and 10 devices mentioned, then the 6 tests will be auto distributed on the devices based on the max concurrency.\n\n\nIf you are using the `deviceSelectionStrategy: any`, then in that case all the mentioned tests will be executed on any one device from the list provided. \n**For example:** There are 6 tests and 10 devices mentioned, then the 6 tests will be executed on any one device.\n\n:::\n\n## Filters in Sharding\nYou can filter the Classes / Tests that you'd like to execute using filters.\nHere's an example of the same.\n\n```java\nfilters:\n      attributes:\n      - type: className\n        values: [\"LambdaUiKitIOSUITests\",\"LambdaUiKitIOSUITestsLaunchTests\"]\n      - type: testName\n        values: [\"LambdaUiKitIOSUITests/testverifyAppLaunch\"]"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "To implement the XCTestPlan in Sharding, add the xctestplan flag along with app and testSuite in the framework flag as shown below",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "YAML",
-        "text": "framework:\n  name: \"ios/xcui\"\n  args:\n    \"app\" : \"lt://APP_ID\",\n    \"testSuite\": \"lt://TEST_SUITE_ID\",\n    \"xctestplan\" : \"lt://YOUR_XC_TEST_PLAN_ID\" #only when you want to use XCTestPlan"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Project and Build Naming",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "JSON",
-        "text": "{\n  \"smartUI.project\": \"MyApp-iOS-VisualTests\",\n  \"smartUI.build\": \"Release-1.0.0\"\n}"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Check project name matches exactly (case-sensitive)",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "JSON",
-        "text": "   {\n     \"smartUI.project\": \"ExactProjectName\"\n   }"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Increase queueTimeout and idleTimeout",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "JSON",
-        "text": "   {\n     \"queueTimeout\": 10800,\n     \"idleTimeout\": 150\n   }"
-      }
-    ],
-    "dateModified": "2026-09-09T19:10:37+05:30"
-  }) }}
-/>
-
 XCUI (XCTest UI) is Apple's native UI testing framework used for testing iOS applications. It is part of the XCTest framework and allows developers to write UI automation tests for iOS apps. In this documentation, you will learn step-by-step how to perform regression testing and find Visual UI Regression bugs easily with the help of Smart Testing.
 
 ## Prerequisites
@@ -83,14 +48,14 @@ set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 import XCTest
 import SmartuiXcui // importing the package
 final class MyAppUITests: XCTestCase {
-func testExample() throws {
-// launch application
-let app = XCUIApplication()
-app.launch()
-// take screenshot
-let ltApp = LTApp()
-try ltApp.screenshot(name: "screenshotName")
-}
+  func testExample() throws {
+      // launch application
+      let app = XCUIApplication()
+      app.launch()
+      // take screenshot
+      let ltApp = LTApp()
+      try ltApp.screenshot(name: "screenshotName")
+  }
 }
 ```
 
@@ -103,11 +68,11 @@ To begin testing, upload your iOS application (.ipa file) to TestMu AI's servers
 - **Authentication :** You'll need your TestMu AI Username and AccessKey. Combine them in the format `Username:AccessKey`.
 - **Uploading the App :** Use **cURL command** to send a request to our API. The request should include the path to your application file (**appFile**).
 
-  {`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" --location --request POST 'https://manual-api.lambdatest.com/app/uploadFramework' --form 'appFile=@""' --form 'type="xcuit-ios"'`}
+  {`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" --location --request POST 'https://manual-api.lambdatest.com/app/uploadFramework' --form 'appFile=@"<PATH_OF_YOUR_IOS_APP>"' --form 'type="xcuit-ios"'`}
 
-{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" --location --request POST "https://manual-api.lambdatest.com/app/uploadFramework" --form "appFile=@""" --form "type=\"xcuit-ios\""`}
+{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" --location --request POST "https://manual-api.lambdatest.com/app/uploadFramework" --form "appFile=@"<PATH_OF_YOUR_IOS_APP>"" --form "type=\"xcuit-ios\""`}
 
-- Provide the path of your ios application in the above URL in place of ``
+- Provide the path of your ios application in the above URL in place of `<PATH_OF_YOUR_IOS_APP>`
 - Response of above cURL will be a **JSON** object containing the `App URL` of the format - `lt://APP123456789123456789` and will be used in the last step.
 
 ## Step 5: Upload Your Test Suite
@@ -116,11 +81,11 @@ Upload your XCUI test suite (.ipa) file to TestMu AI servers using our REST API.
 
 The following sample cURL command shows how to upload a test suite:
 
-  {`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" --location --request POST 'https://manual-api.lambdatest.com/app/uploadFramework' --form 'appFile=@""' --form 'type="xcuit-ios"'`}
+  {`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" --location --request POST 'https://manual-api.lambdatest.com/app/uploadFramework' --form 'appFile=@"<PATH_OF_YOUR_TEST_SUITE_APP>"' --form 'type="xcuit-ios"'`}
 
-{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" --location --request POST "https://manual-api.lambdatest.com/app/uploadFramework" --form "appFile=@""" --form "type=\"xcuit-ios\""`}
+{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" --location --request POST "https://manual-api.lambdatest.com/app/uploadFramework" --form "appFile=@"<PATH_OF_YOUR_TEST_SUITE_APP>"" --form "type=\"xcuit-ios\""`}
 
-- Provide the path of your ios application in the above URL in place of ``
+- Provide the path of your ios application in the above URL in place of `<PATH_OF_YOUR_TEST_SUITE_APP>`
 - Response of above cURL will be a **JSON** object containing the `App URL` of the format - `lt://APP123456789123456789` and will be used in the last step.
 
 ## Step 5: Executing The Test
@@ -140,19 +105,19 @@ curl --location 'https://mobile-api.lambdatest.com/framework/v1/xcui/build' \
 --header 'Authorization: Basic BASIC_AUTH_TOKEN' \
 --header 'Content-Type: application/json' \
 --data '{
-"app" : "APP_ID", //enter your app-id
-"testSuite": "TEST_SUITE_ID", //enter your test-suite id
-"device" :  ["iPhone 13-16"], //enter your device names
-"smartUI.project": "XCUI-SmartUI-Project",
-"build" : "Proverbial-XCUITest",
-"video" : true,
-"queueTimeout": 10800,
-"idleTimeout": 150,
-"devicelog": true,
-"network": false,
-"only-testing" : ["LambdaUiKitIOSUITestsLaunchTests"],
-"smartUI.cropStatusBar" : true,
-"smartUI.cropNavigationBar" : true
+    "app" : "APP_ID", //enter your app-id
+    "testSuite": "TEST_SUITE_ID", //enter your test-suite id
+    "device" :  ["iPhone 13-16"], //enter your device names
+    "smartUI.project": "XCUI-SmartUI-Project",
+    "build" : "Proverbial-XCUITest",
+    "video" : true,
+    "queueTimeout": 10800,
+    "idleTimeout": 150,
+    "devicelog": true,
+    "network": false,
+    "only-testing" : ["LambdaUiKitIOSUITestsLaunchTests"],
+    "smartUI.cropStatusBar" : true,
+    "smartUI.cropNavigationBar" : true
 }'
 ```
 
@@ -180,39 +145,39 @@ retryOnFailure: true
 globalTimeout: 180    #MAXQUEUETIMEOUT
 
 framework:
-name: "ios/xcui"
-args:
-buildName: "XCUIT"
-video: true
-networkLog: true
-deviceLog: true
+  name: "ios/xcui"
+  args:
+    buildName: "XCUIT"
+    video: true
+    networkLog: true
+    deviceLog: true
 
-# You can use either the appId (APP1234567) or provide the path of the application using appPath.
+    # You can use either the appId (APP1234567) or provide the path of the application using appPath.
 
-#highlight-next-line
-appPath: LambdaUiKitIOS.ipa
-# We have used the appPath here instead of appId
+    #highlight-next-line
+    appPath: LambdaUiKitIOS.ipa
+    # We have used the appPath here instead of appId
 
-# You can use either the APP ID (APP1234567) or provide the path of the application.
+    # You can use either the APP ID (APP1234567) or provide the path of the application.
 
-#highlight-next-line
-testSuiteAppId: lt://APP10160202521675167637685231
-# We have used the testSuiteAppID here instead of testSuitePath
+    #highlight-next-line
+    testSuiteAppId: lt://APP10160202521675167637685231
+    # We have used the testSuiteAppID here instead of testSuitePath
 
-deviceSelectionStrategy: all
-devices: ["iPhone 12 Pro-14", "iPad Air (2019)-16"]
+    deviceSelectionStrategy: all
+    devices: ["iPhone 12 Pro-14", "iPad Air (2019)-16"]
 
-smartUI:
-project: "Espresso-SmartUI-Project"
+    smartUI:
+      project: "Espresso-SmartUI-Project"
 
-shards:
-mappings:
-- name: shard1
-strategy: "only-testing/skip-testing"
-values: ["<className>/<className/testName>"]
-- name: shard2
-strategy: "only-testing/skip-testing"
-values: ["<className>/<className/testName>", "<className>/<className/testName>"]
+    shards:
+      mappings:
+      - name: shard1
+        strategy: "only-testing/skip-testing"
+        values: ["<className>/<className/testName>"]
+     - name: shard2
+       strategy: "only-testing/skip-testing"
+       values: ["<className>/<className/testName>", "<className>/<className/testName>"]
 ```
 
 **When shards are added**
@@ -237,11 +202,11 @@ Here's an example of the same.
 
 ```java
 filters:
-attributes:
-- type: className
-values: ["LambdaUiKitIOSUITests","LambdaUiKitIOSUITestsLaunchTests"]
-- type: testName
-values: ["LambdaUiKitIOSUITests/testverifyAppLaunch"]
+      attributes:
+      - type: className
+        values: ["LambdaUiKitIOSUITests","LambdaUiKitIOSUITestsLaunchTests"]
+      - type: testName
+        values: ["LambdaUiKitIOSUITests/testverifyAppLaunch"]
 ```
 This example will run only the 2 classes & one test as mentioned from the TestSuite.
 
@@ -250,11 +215,11 @@ To implement the XCTestPlan in Sharding, add the `xctestplan` flag along with `a
 
 ```yaml
 framework:
-name: "ios/xcui"
-args:
-"app" : "lt://APP_ID",
-"testSuite": "lt://TEST_SUITE_ID",
-"xctestplan" : "lt://YOUR_XC_TEST_PLAN_ID" #only when you want to use XCTestPlan
+  name: "ios/xcui"
+  args:
+    "app" : "lt://APP_ID",
+    "testSuite": "lt://TEST_SUITE_ID",
+    "xctestplan" : "lt://YOUR_XC_TEST_PLAN_ID" #only when you want to use XCTestPlan
 ```
 
 > Refer the documentation to learn how to use [XCTestPlan feature](/support/docs/xctestplan/).
@@ -281,8 +246,8 @@ By leveraging machine learning algorithms, it accurately detects and crops the s
 **Example:**
 ```json
 {
-"smartUI.project": "MyApp-iOS-VisualTests",
-"smartUI.build": "Release-1.0.0"
+  "smartUI.project": "MyApp-iOS-VisualTests",
+  "smartUI.build": "Release-1.0.0"
 }
 ```
 
@@ -333,7 +298,7 @@ By leveraging machine learning algorithms, it accurately detects and crops the s
 2. Check project name matches exactly (case-sensitive):
 ```json
 {
-"smartUI.project": "ExactProjectName"
+  "smartUI.project": "ExactProjectName"
 }
 ```
 
@@ -390,8 +355,8 @@ By leveraging machine learning algorithms, it accurately detects and crops the s
 3. Increase `queueTimeout` and `idleTimeout`:
 ```json
 {
-"queueTimeout": 10800,
-"idleTimeout": 150
+  "queueTimeout": 10800,
+  "idleTimeout": 150
 }
 ```
 

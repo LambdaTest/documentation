@@ -1,50 +1,6 @@
-# TestMu AI Selenium Java SDK - Zero Code Changes
+# TestMu AI Selenium Java SDK
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
-
-\n        lambdatest-selenium-java-sdk<\/artifactId>\n        1.0.1<\/version>\n    <\/dependency>\n<\/dependencies>\n\n\n   ....\n    \n        \n            maven-compiler-plugin<\/artifactId>\n            3.7.0<\/version>\n            \n                10<\/release>\n            <\/configuration>\n        <\/plugin>\n\n        \n            maven-dependency-plugin<\/artifactId>\n            \n                \n                    getClasspathFilenames<\/id>\n                    \n                        properties<\/goal>\n                    <\/goals>\n                <\/execution>\n                \n                    copy-lambdatest-agent<\/id>\n                    generate-test-resources<\/phase>\n                    \n                        copy<\/goal>\n                    <\/goals>\n                    \n                        \n                            \n                                io.github.lambdatest<\/groupId>\n                                lambdatest-selenium-java-sdk<\/artifactId>\n                                1.0.1<\/version>\n                                lambdatest-agent.jar<\/destFileName>\n                                ${project.build.directory}/agents<\/outputDirectory>\n                            <\/artifactItem>\n                        <\/artifactItems>\n                    <\/configuration>\n                <\/execution>\n            <\/executions>\n        <\/plugin>\n\n        \n            org.apache.maven.plugins<\/groupId>\n            maven-surefire-plugin<\/artifactId>\n            2.19.1<\/version>\n            \n                \n                    \n                        test<\/goal>\n                    <\/goals>\n                <\/execution>\n            <\/executions>\n            \n                \n                    ${suite}<\/suiteXmlFile>\n                <\/suiteXmlFiles>\n                \n                    -javaagent:${project.build.directory}/agents/lambdatest-agent.jar\n                <\/argLine>\n            <\/configuration>\n        <\/plugin>\n    <\/plugins>   \n<\/build>\n"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Create a lambdatest.yml file in your project root directory with your TestMu AI credentials and desired capabilities",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "YAML",
-        "text": "# TestMu AI Configuration File for Tests\n# This file is loaded automatically by the TestMu AI SDK\n\nusername: YOUR_LAMBDATEST_USERNAME\naccesskey: YOUR_LAMBDATEST_ACCESS_KEY\n\nplatforms:\n  - browserName: Chrome\n    browserVersion: latest\n    platformName: Windows 10\n\n# Test metadata\nbuild: SDK Build Classes Methods v1\nproject: SDK Project\nname: SDK Test\n\n# TestMu AI features\nvideo: true\nnetwork: false\nconsole: true\nvisual: false\n\n# Advanced capabilities (optional)\nresolution: 1920x1080\ntunnel: true"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "You can also use environment variables in your YAML file",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "YAML",
-        "text": "username: ${LT_USERNAME}\naccesskey: ${LT_ACCESS_KEY}"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Add the TestMu AI status listener to your TestNG configuration",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "XML",
-        "text": "\n    \n         \n    <\/listeners>\n\n    \n        \n            \n        <\/classes>\n    <\/test>\n<\/suite>"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "The SDK fully supports parallel test execution with TestNG",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "XML",
-        "text": "\n    \n        \n        \n            \n        <\/classes>\n    <\/test>\n    \n        \n        \n            \n        <\/classes>\n    <\/test>\n<\/suite>"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Example Test",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "Java",
-        "text": "import org.openqa.selenium.By;\nimport org.openqa.selenium.WebDriver;\nimport org.openqa.selenium.chrome.ChromeOptions;\nimport org.openqa.selenium.remote.RemoteWebDriver;\nimport org.testng.annotations.AfterMethod;\nimport org.testng.annotations.BeforeMethod;\nimport org.testng.annotations.Test;\nimport java.net.URL;\n\npublic class BasicTest {\n    WebDriver driver;\n\n    @BeforeMethod\n    public void setup() throws Exception {\n        ChromeOptions options = new ChromeOptions();\n        options.setCapability(\"platformName\", \"Windows 10\");\n        options.setCapability(\"browserVersion\", \"latest\");\n\n        // SDK automatically injects TestMu AI capabilities from lambdatest.yml\n        driver = new RemoteWebDriver(\n            new URL(\"https://hub.lambdatest.com/wd/hub\"),\n            options\n        );\n    }\n\n    @Test\n    public void testExample() {\n        driver.get(\"https://www.lambdatest.com\");\n        String title = driver.getTitle();\n        System.out.println(\"Page title: \" + title);\n        assert title.contains(\"LambdaTest\");\n    }\n\n    @AfterMethod\n    public void teardown() {\n        if (driver != null) {\n            driver.quit();\n        }\n    }\n}"
-      }
-    ],
-    "dateModified": "2026-09-09T19:13:32+05:30"
-  }) }}
-/>
-
-# TestMu AI Selenium Java SDK
 
 The TestMu AI Selenium Java SDK enables you to run your existing Selenium TestNG tests on TestMu AI's cloud grid with **zero code changes**. Configure a YAML file, add a Maven dependency, and include a single listener to get started.
 
@@ -78,76 +34,76 @@ Add the TestMu AI Selenium Java SDK dependency to your `pom.xml`. Configure the 
 
 ```xml
 <dependencies>
-....
-<dependency>
-<groupId>io.github.lambdatest</groupId>
-<artifactId>lambdatest-selenium-java-sdk</artifactId>
-<version>1.0.1</version>
-</dependency>
+  ....
+    <dependency>
+        <groupId>io.github.lambdatest</groupId>
+        <artifactId>lambdatest-selenium-java-sdk</artifactId>
+        <version>1.0.1</version>
+    </dependency>
 </dependencies>
 
 <build>
-....
-<plugins>
-<plugin>
-<artifactId>maven-compiler-plugin</artifactId>
-<version>3.7.0</version>
-<configuration>
-<release>10</release>
-</configuration>
-</plugin>
+   ....
+    <plugins>
+        <plugin>
+            <artifactId>maven-compiler-plugin</artifactId>
+            <version>3.7.0</version>
+            <configuration>
+                <release>10</release>
+            </configuration>
+        </plugin>
 
-<plugin>
-<artifactId>maven-dependency-plugin</artifactId>
-<executions>
-<execution>
-<id>getClasspathFilenames</id>
-<goals>
-<goal>properties</goal>
-</goals>
-</execution>
-<execution>
-<id>copy-lambdatest-agent</id>
-<phase>generate-test-resources</phase>
-<goals>
-<goal>copy</goal>
-</goals>
-<configuration>
-<artifactItems>
-<artifactItem>
-<groupId>io.github.lambdatest</groupId>
-<artifactId>lambdatest-selenium-java-sdk</artifactId>
-<version>1.0.1</version>
-<destFileName>lambdatest-agent.jar</destFileName>
-<outputDirectory>${project.build.directory}/agents</outputDirectory>
-</artifactItem>
-</artifactItems>
-</configuration>
-</execution>
-</executions>
-</plugin>
+        <plugin>
+            <artifactId>maven-dependency-plugin</artifactId>
+            <executions>
+                <execution>
+                    <id>getClasspathFilenames</id>
+                    <goals>
+                        <goal>properties</goal>
+                    </goals>
+                </execution>
+                <execution>
+                    <id>copy-lambdatest-agent</id>
+                    <phase>generate-test-resources</phase>
+                    <goals>
+                        <goal>copy</goal>
+                    </goals>
+                    <configuration>
+                        <artifactItems>
+                            <artifactItem>
+                                <groupId>io.github.lambdatest</groupId>
+                                <artifactId>lambdatest-selenium-java-sdk</artifactId>
+                                <version>1.0.1</version>
+                                <destFileName>lambdatest-agent.jar</destFileName>
+                                <outputDirectory>${project.build.directory}/agents</outputDirectory>
+                            </artifactItem>
+                        </artifactItems>
+                    </configuration>
+                </execution>
+            </executions>
+        </plugin>
 
-<plugin>
-<groupId>org.apache.maven.plugins</groupId>
-<artifactId>maven-surefire-plugin</artifactId>
-<version>2.19.1</version>
-<executions>
-<execution>
-<goals>
-<goal>test</goal>
-</goals>
-</execution>
-</executions>
-<configuration>
-<suiteXmlFiles>
-<suiteXmlFile>${suite}</suiteXmlFile>
-</suiteXmlFiles>
-<argLine>
--javaagent:${project.build.directory}/agents/lambdatest-agent.jar
-</argLine>
-</configuration>
-</plugin>
-</plugins>
+        <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-surefire-plugin</artifactId>
+            <version>2.19.1</version>
+            <executions>
+                <execution>
+                    <goals>
+                        <goal>test</goal>
+                    </goals>
+                </execution>
+            </executions>
+            <configuration>
+                <suiteXmlFiles>
+                    <suiteXmlFile>${suite}</suiteXmlFile>
+                </suiteXmlFiles>
+                <argLine>
+                    -javaagent:${project.build.directory}/agents/lambdatest-agent.jar
+                </argLine>
+            </configuration>
+        </plugin>
+    </plugins>
 </build>
 
 ```
@@ -166,9 +122,9 @@ username: YOUR_LAMBDATEST_USERNAME
 accesskey: YOUR_LAMBDATEST_ACCESS_KEY
 
 platforms:
-- browserName: Chrome
-browserVersion: latest
-platformName: Windows 10
+  - browserName: Chrome
+    browserVersion: latest
+    platformName: Windows 10
 
 # Test metadata
 build: SDK Build Classes Methods v1
@@ -207,15 +163,15 @@ Add the TestMu AI status listener to your TestNG configuration:
 
 ```xml
 <suite name="LambdaTest Suite">
-<listeners>
-<listener class-name="com.lambdatest.selenium.testng.TestNgTestListener"/>
-</listeners>
+    <listeners>
+         <listener class-name="com.lambdatest.selenium.testng.TestNgTestListener"/>
+    </listeners>
 
-<test name="My Tests">
-<classes>
-<class name="com.example.MyTest"/>
-</classes>
-</test>
+    <test name="My Tests">
+        <classes>
+            <class name="com.example.MyTest"/>
+        </classes>
+    </test>
 </suite>
 ```
 
@@ -233,18 +189,18 @@ The SDK fully supports parallel test execution with TestNG:
 
 ```xml
 <suite name="Parallel Suite" parallel="tests" thread-count="5">
-<test name="Chrome Test">
-<parameter name="browser" value="chrome"/>
-<classes>
-<class name="com.example.Test1"/>
-</classes>
-</test>
-<test name="Firefox Test">
-<parameter name="browser" value="firefox"/>
-<classes>
-<class name="com.example.Test1"/>
-</classes>
-</test>
+    <test name="Chrome Test">
+        <parameter name="browser" value="chrome"/>
+        <classes>
+            <class name="com.example.Test1"/>
+        </classes>
+    </test>
+    <test name="Firefox Test">
+        <parameter name="browser" value="firefox"/>
+        <classes>
+            <class name="com.example.Test1"/>
+        </classes>
+    </test>
 </suite>
 ```
 
@@ -263,35 +219,35 @@ import org.testng.annotations.Test;
 import java.net.URL;
 
 public class BasicTest {
-WebDriver driver;
+    WebDriver driver;
 
-@BeforeMethod
-public void setup() throws Exception {
-ChromeOptions options = new ChromeOptions();
-options.setCapability("platformName", "Windows 10");
-options.setCapability("browserVersion", "latest");
+    @BeforeMethod
+    public void setup() throws Exception {
+        ChromeOptions options = new ChromeOptions();
+        options.setCapability("platformName", "Windows 10");
+        options.setCapability("browserVersion", "latest");
 
-// SDK automatically injects TestMu AI capabilities from lambdatest.yml
-driver = new RemoteWebDriver(
-new URL("https://hub.lambdatest.com/wd/hub"),
-options
-);
-}
+        // SDK automatically injects TestMu AI capabilities from lambdatest.yml
+        driver = new RemoteWebDriver(
+            new URL("https://hub.lambdatest.com/wd/hub"),
+            options
+        );
+    }
 
-@Test
-public void testExample() {
-driver.get("https://www.lambdatest.com");
-String title = driver.getTitle();
-System.out.println("Page title: " + title);
-assert title.contains("LambdaTest");
-}
+    @Test
+    public void testExample() {
+        driver.get("https://www.lambdatest.com");
+        String title = driver.getTitle();
+        System.out.println("Page title: " + title);
+        assert title.contains("LambdaTest");
+    }
 
-@AfterMethod
-public void teardown() {
-if (driver != null) {
-driver.quit();
-}
-}
+    @AfterMethod
+    public void teardown() {
+        if (driver != null) {
+            driver.quit();
+        }
+    }
 }
 ```
 

@@ -18,14 +18,14 @@ Assistive technologies rely on the accessibility tree to describe controls to us
 
 ## Common failure patterns
 
-- custom toggle switches built with `` that have no `role="switch"` or `aria-checked`
+- custom toggle switches built with `<div>` that have no `role="switch"` or `aria-checked`
 - accordion headers that do not expose `aria-expanded`
 - custom dropdowns that do not announce the selected value
 - buttons with no accessible name (empty text, no `aria-label`)
 
 ## Remediation guidance
 
-- use native HTML elements whenever possible (``, ``, ``)
+- use native HTML elements whenever possible (`<button>`, `<input>`, `<select>`)
 - for custom widgets, add the appropriate ARIA role and maintain state attributes (`aria-expanded`, `aria-checked`, `aria-selected`)
 - ensure every interactive element has an accessible name through visible text, `aria-label`, or `aria-labelledby`
 - update ARIA states dynamically when the user interacts with the control

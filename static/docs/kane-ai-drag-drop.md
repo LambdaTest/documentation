@@ -89,8 +89,8 @@ With the session in the **Authoring Steps** state, perform the drag directly on 
 
 | Input                                  | Captured As |
 | -------------------------------------- | ----------- |
-| Touch &lt; 1 second, no movement       | Tap         |
-| Touch ≥ 1 second, no movement (&lt; 10 px drift) | Long press  |
+| Touch < 1 second, no movement       | Tap         |
+| Touch ≥ 1 second, no movement (< 10 px drift) | Long press  |
 | Movement ≥ 10 px                       | Swipe       |
 | **Hold ≥ 1 second + Movement ≥ 10 px** | **Drag**    |
 

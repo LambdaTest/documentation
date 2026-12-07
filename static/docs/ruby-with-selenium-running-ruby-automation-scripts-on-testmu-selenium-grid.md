@@ -2,37 +2,6 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-\"chrome\",\n  :version     => \"latest\",\n  :platform    => \"Windows 10\",\n  :name        => \"Ruby Selenium Test\",\n  :build       => \"Ruby Selenium Build\",\n  :video       => true\n}"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Clone the Capybara sample GitHub project",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "Shell",
-        "codeRepository": "https://github.com/LambdaTest/Capybara-Cucumber-Ruby",
-        "text": "git clone https://github.com/LambdaTest/Capybara-Cucumber-Ruby\ncd Capybara-Cucumber-Ruby"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Set your browser and OS in the Capybara capabilities hash",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "Ruby",
-        "text": "@caps = {\n  \"browserName\" => \"chrome\",\n  \"browserVersion\" => \"latest\",\n  \"platformName\" => \"Windows 10\",\n  \"build\" => \"capybara-lambdatest\",\n  \"name\" => \"single-Test\"\n}"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Install dependencies and run a single test, or in parallel",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "Shell",
-        "text": "bundle install\nbundle exec rake single\nbundle exec rake parallel"
-      }
-    ],
-    "dateModified": "2026-09-09T19:13:32+05:30"
-  }) }}
-/>
-
-# How to Run Selenium Tests With Ruby on TestMu AI
-
 Run your Ruby Selenium tests on the TestMu AI cloud grid across 10,000+ browser/device combinations. The setup is the same for every framework: you connect to the grid and pass your capabilities. This guide covers that shared flow once, then gives you a per-framework quickstart in the tabs below.
 
 ## Prerequisites
@@ -72,12 +41,12 @@ Every framework below connects to the grid and passes your browser and OS choice
 
 ```ruby
 caps = {
-:browserName => "chrome",
-:version     => "latest",
-:platform    => "Windows 10",
-:name        => "Ruby Selenium Test",
-:build       => "Ruby Selenium Build",
-:video       => true
+  :browserName => "chrome",
+  :version     => "latest",
+  :platform    => "Windows 10",
+  :name        => "Ruby Selenium Test",
+  :build       => "Ruby Selenium Build",
+  :video       => true
 }
 ```
 
@@ -102,11 +71,11 @@ cd Capybara-Cucumber-Ruby
 
 ```ruby
 @caps = {
-"browserName" => "chrome",
-"browserVersion" => "latest",
-"platformName" => "Windows 10",
-"build" => "capybara-lambdatest",
-"name" => "single-Test"
+  "browserName" => "chrome",
+  "browserVersion" => "latest",
+  "platformName" => "Windows 10",
+  "build" => "capybara-lambdatest",
+  "name" => "single-Test"
 }
 ```
 
@@ -163,11 +132,11 @@ cd Ruby-UnitTest-Selenium
 
 ```ruby
 caps = {
-:browserName => "chrome",
-:browser_version => "latest",
-:platform_name => "Windows 10",
-:name => "UnitTest Sample Test",
-:build => "UnitTest Selenium Build"
+  :browserName => "chrome",
+  :browser_version => "latest",
+  :platform_name => "Windows 10",
+  :name => "UnitTest Sample Test",
+  :build => "UnitTest Selenium Build"
 }
 ```
 

@@ -28,7 +28,7 @@ When you call `smartuiSnapshot` (or any SDK built on the SmartUI CLI), SmartUI c
 | Cross-origin (another site) | Keeps only the frame's URL. SmartUI's cloud browser loads it again | Anything that needs your login, cookies or test data looks wrong, for example a signed-out view instead of an account page. Some public embeds render correctly; others, such as Google Maps, can render blank |
 | Built by JavaScript with no `src`, readable by the page | With `enableJavaScript: true`, the page's scripts run again in SmartUI's browser and rebuild it. Otherwise SmartUI copies it | With JavaScript enabled, the frame as your scripts build it on a fresh load (random or time-based content changes). Otherwise the frame as your test saw it |
 | Built by JavaScript with no `src`, not readable by the page (for example a sandboxed frame) | Removed from the snapshot | Nothing, not even the frame's border or background |
-| Inside the page `` | Removed | Nothing (these frames do not draw anything visible) |
+| Inside the page `<head>` | Removed | Nothing (these frames do not draw anything visible) |
 | A YouTube embed | Replaced with the video's thumbnail image | A still thumbnail instead of the player |
 | An iframe whose `src` is a video file (`.mp4`, `.webm`, `.ogg`) | Keeps the URL; the CLI does not upload the video | An empty, black video player with no frame of the video |
 
@@ -56,7 +56,7 @@ SmartUI does not override the browser's security model; plan comparisons accordi
 
 ## Video and media embeds
 
-For **``** elements and **embedded players** (often in iframes), SmartUI's **first-frame** behavior and troubleshooting are documented here:
+For **`<video>`** elements and **embedded players** (often in iframes), SmartUI's **first-frame** behavior and troubleshooting are documented here:
 
 - [Handle Pages with Videos](/support/docs/smartui-handle-videos/) — includes guidance when **embedded videos via iframe** misbehave, **`ignoreDOM`** on the iframe region, and **CORS / accessibility** of iframe content.
 

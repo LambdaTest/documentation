@@ -67,7 +67,7 @@ With **View** set to **Table**, two more settings appear under **Display Options
 **Table rows**
 
 * **Project** (default) - one row per project.
-* **Created by** - one row per user who created test cases, labelled with the user's display name. If two users share a display name, their username is added in brackets to tell them apart. A creator who cannot be identified is shown as `User #`.
+* **Created by** - one row per user who created test cases, labelled with the user's display name. If two users share a display name, their username is added in brackets to tell them apart. A creator who cannot be identified is shown as `User #<id>`.
 
 **Table columns**
 

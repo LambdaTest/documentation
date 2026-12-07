@@ -25,7 +25,7 @@ Voice-input users say "click [visible label]" to interact with controls. If the 
 ## Remediation guidance
 
 - ensure the accessible name starts with or contains the visible label text
-- prefer visible `` elements over `aria-label` when visible text is available
+- prefer visible `<label>` elements over `aria-label` when visible text is available
 - when `aria-label` is needed, include the visible text within it (e.g., `aria-label="Submit order form"` for a button labeled "Submit")
 - test with voice-input software to confirm controls can be activated by speaking their visible label
 

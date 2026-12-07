@@ -2,13 +2,6 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-setCapability('browserName',$LT_BROWSER);\n        $desired_capabilities->setCapability('version', $LT_BROWSER_VERSION);\n        $desired_capabilities->setCapability('platform', $LT_PLATFORM);\n        $desired_capabilities->setCapability('name', \"Php\");\n        $desired_capabilities->setCapability('build', \"Php Build\");\n        $desired_capabilities->setCapability('network', true);\n        $desired_capabilities->setCapability('visual', true);\n        $desired_capabilities->setCapability('video ', true);\n        $desired_capabilities->setCapability('console', true);\n     \n    /*\n        Setup remote driver\n        Params\n        ----------\n        Execute test:  navigate google.com search LambdaTest\n        Result\n        -------\n        print title\n    */\n        self::$driver = RemoteWebDriver::create($url, $desired_capabilities);      \n                 \n    self::$driver->get(\"https://www.google.com/ncr\");\n \n        $element = self::$driver->findElement(WebDriverBy::name(\"q\"));\n    if($element) {\n      $element->sendKeys(\"LambdaTest\");\n      $element->submit();\n    }\n     \n    print self::$driver->getTitle();\n    self::$driver->quit();\n  }    \n}\n \n$lambdaTest = new LambdaTest();\n$lambdaTest->searchTextOnGoogle(); \n \n?>"
-      }
-    ],
-    "dateModified": "2026-09-09T19:13:32+05:30"
-  }) }}
-/>
-
 TestMu AI's cloud-based Selenium grid can be leveraged to run your automation test scripts on 3000+ different browser and operating system environments. It’s a scalable, reliable, and secure online [Selenium grid](https://www.testmuai.com/selenium-automation/) infrastructure that not only helps you in increasing test coverage, but also cut down execution of your test automation builds by significant margin. This post will help you get started with running your PHP based Selenium automation scripts on TestMu AI Selenium grid.
 
 ## Prerequisites
@@ -31,10 +24,10 @@ Once you have composer installed, you can leverage Composer to download and inst
 
 ```javascript
 {
-"require": {
-"phpunit/phpunit-selenium": "*",
-"facebook/webdriver": "dev-master"
-}
+  "require": {
+    "phpunit/phpunit-selenium": "*",
+    "facebook/webdriver": "dev-master"
+  }
 }
 ```
 ## Installing Selenium Dependencies For PHP
@@ -57,79 +50,79 @@ Once you have installed and setup PHP and Selenium, you are now ready to run PHP
 <?php
 
 /*
-LambdaTest selenium automation sample example
-Configuration
-----------
-username: Username can be found at automation dashboard
-accessToken:  AccessToken can be generated from automation dashboard or profile section
+    LambdaTest selenium automation sample example
+    Configuration
+    ----------
+    username: Username can be found at automation dashboard
+    accessToken:  AccessToken can be generated from automation dashboard or profile section
 
-Result
--------
-Execute PHP Automation Tests on LambdaTest Distributed Selenium Grid
+    Result
+    -------
+    Execute PHP Automation Tests on LambdaTest Distributed Selenium Grid
 */
 
 require 'vendor/autoload.php';
 
 class LambdaTest{
 
-/*
-Setup remote driver
-Params
-----------
-platform : Supported platform - (Windows 10, Windows 8.1, Windows 8, Windows 7, macOS High Sierra, macOS Sierra, OS X El Capitan, OS X Yosemite, OS X Mavericks)
-browserName : Supported platform - (chrome, firefox, Internet Explorer, MicrosoftEdge, Safari)
-version :  Supported list of version can be found at https://www.testmuai.com/capabilities-generator/
-*/
-protected static $driver;
+  /*
+      Setup remote driver
+      Params
+      ----------
+      platform : Supported platform - (Windows 10, Windows 8.1, Windows 8, Windows 7, macOS High Sierra, macOS Sierra, OS X El Capitan, OS X Yosemite, OS X Mavericks)
+      browserName : Supported platform - (chrome, firefox, Internet Explorer, MicrosoftEdge, Safari)
+      version :  Supported list of version can be found at https://www.testmuai.com/capabilities-generator/
+  */
+  protected static $driver;
 
-public function searchTextOnGoogle() {
-# username: Username can be found at automation dashboard
-$LT_USERNAME = "{YOUR_LAMBDATEST_USERNAME}";
+  public function searchTextOnGoogle() {
+    # username: Username can be found at automation dashboard
+    $LT_USERNAME = "{YOUR_LAMBDATEST_USERNAME}";
 
-# accessKey:  AccessKey can be generated from automation dashboard or profile section
-$LT_APPKEY = "{YOUR_LAMBDATEST_ACCESS_KEY}";
+    # accessKey:  AccessKey can be generated from automation dashboard or profile section
+    $LT_APPKEY = "{YOUR_LAMBDATEST_ACCESS_KEY}";
 
-$LT_BROWSER = "chrome";
-$LT_BROWSER_VERSION ="63.0";
-$LT_PLATFORM = "windows 10";
+    $LT_BROWSER = "chrome";
+    $LT_BROWSER_VERSION ="63.0";
+    $LT_PLATFORM = "windows 10";
 
-# URL: https://{username}:{accessToken}@hub.lambdatest.com/wd/hub
-$url = "https://". $LT_USERNAME .":" . $LT_APPKEY ."@hub.lambdatest.com/wd/hub";
+    # URL: https://{username}:{accessToken}@hub.lambdatest.com/wd/hub
+    $url = "https://". $LT_USERNAME .":" . $LT_APPKEY ."@hub.lambdatest.com/wd/hub";
 
-# setting desired capabilities for the test
-$desired_capabilities = new DesiredCapabilities();
-$desired_capabilities->setCapability('browserName',$LT_BROWSER);
-$desired_capabilities->setCapability('version', $LT_BROWSER_VERSION);
-$desired_capabilities->setCapability('platform', $LT_PLATFORM);
-$desired_capabilities->setCapability('name', "Php");
-$desired_capabilities->setCapability('build', "Php Build");
-$desired_capabilities->setCapability('network', true);
-$desired_capabilities->setCapability('visual', true);
-$desired_capabilities->setCapability('video ', true);
-$desired_capabilities->setCapability('console', true);
+    # setting desired capabilities for the test
+    $desired_capabilities = new DesiredCapabilities();
+        $desired_capabilities->setCapability('browserName',$LT_BROWSER);
+        $desired_capabilities->setCapability('version', $LT_BROWSER_VERSION);
+        $desired_capabilities->setCapability('platform', $LT_PLATFORM);
+        $desired_capabilities->setCapability('name', "Php");
+        $desired_capabilities->setCapability('build', "Php Build");
+        $desired_capabilities->setCapability('network', true);
+        $desired_capabilities->setCapability('visual', true);
+        $desired_capabilities->setCapability('video ', true);
+        $desired_capabilities->setCapability('console', true);
 
-/*
-Setup remote driver
-Params
-----------
-Execute test:  navigate google.com search LambdaTest
-Result
--------
-print title
-*/
-self::$driver = RemoteWebDriver::create($url, $desired_capabilities);
+    /*
+        Setup remote driver
+        Params
+        ----------
+        Execute test:  navigate google.com search LambdaTest
+        Result
+        -------
+        print title
+    */
+        self::$driver = RemoteWebDriver::create($url, $desired_capabilities);
 
-self::$driver->get("https://www.google.com/ncr");
+    self::$driver->get("https://www.google.com/ncr");
 
-$element = self::$driver->findElement(WebDriverBy::name("q"));
-if($element) {
-$element->sendKeys("LambdaTest");
-$element->submit();
-}
+        $element = self::$driver->findElement(WebDriverBy::name("q"));
+    if($element) {
+      $element->sendKeys("LambdaTest");
+      $element->submit();
+    }
 
-print self::$driver->getTitle();
-self::$driver->quit();
-}
+    print self::$driver->getTitle();
+    self::$driver->quit();
+  }
 }
 
 $lambdaTest = new LambdaTest();

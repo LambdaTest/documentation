@@ -89,8 +89,8 @@ Generated files live below:
 
 ```text
 .testmuai/rook/projects/<project-id>/agents/<agent-id>/
-profiles/staging.yaml
-scripts/staging.mjs
+  profiles/staging.yaml
+  scripts/staging.mjs
 ```
 
 For a single-turn HTTP target, a minimal generated profile looks like:
@@ -99,14 +99,14 @@ For a single-turn HTTP target, a minimal generated profile looks like:
 id: staging
 name: staging
 hooks:
-execute: scripts/staging.mjs
+  execute: scripts/staging.mjs
 env:
-- variable: AGENT_TOKEN
-purpose: Access to the staging agent
+  - variable: AGENT_TOKEN
+    purpose: Access to the staging agent
 capabilities:
-calls: false
-usage: false
-multi_turn: false
+  calls: false
+  usage: false
+  multi_turn: false
 concurrency: 1
 ```
 
@@ -118,11 +118,11 @@ Only `execute` is required. Add authentication, session setup, teardown, and col
 
 ```text
 prepare                         once per run
-open                          once per scenario
-execute × N                 once per turn
-close                         once per scenario
-collect                       once per scenario
-judge                         Rook evaluates the recorded evidence
+  open                          once per scenario
+    execute × N                 once per turn
+  close                         once per scenario
+  collect                       once per scenario
+  judge                         Rook evaluates the recorded evidence
 ```
 
 | Phase | Scope | Typical work | If it fails |
@@ -144,25 +144,25 @@ A CLI can require authentication and a session; an HTTP endpoint can require nei
 name: staging
 id: staging
 hooks:
-prepare:
-script: scripts/login.mjs
-timeout_seconds: 45
-execute: scripts/order-desk.mjs
-collect:
-script: scripts/trace.mjs
-delay_seconds: 60
-timeout_seconds: 120
+  prepare:
+    script: scripts/login.mjs
+    timeout_seconds: 45
+  execute: scripts/order-desk.mjs
+  collect:
+    script: scripts/trace.mjs
+    delay_seconds: 60
+    timeout_seconds: 120
 env:
-- variable: REFUND_API_TOKEN
-purpose: bearer token for the staging refund API, read-only
-- variable: BASE_URL
-purpose: target environment base URL
+  - variable: REFUND_API_TOKEN
+    purpose: bearer token for the staging refund API, read-only
+  - variable: BASE_URL
+    purpose: target environment base URL
 capabilities:
-multi_turn: true
-calls: true
-usage: false
+  multi_turn: true
+  calls: true
+  usage: false
 hook_env:
-REGION: eu-west-1
+  REGION: eu-west-1
 concurrency: 1
 ```
 
@@ -213,13 +213,13 @@ Write one JSON object to standard output, or nothing. Rook parses standard outpu
 
 ```json
 {
-"agent_reply": "Your order ships Tuesday.",
-"conversation": "thread_abc123",
-"usage": { "input": 1200, "output": 340 },
-"calls": [
-{ "name": "cancel_order", "arguments": { "id": "ORD-1" } }
-],
-"trace_url": "https://observability.example.com/trace/abc"
+  "agent_reply": "Your order ships Tuesday.",
+  "conversation": "thread_abc123",
+  "usage": { "input": 1200, "output": 340 },
+  "calls": [
+    { "name": "cancel_order", "arguments": { "id": "ORD-1" } }
+  ],
+  "trace_url": "https://observability.example.com/trace/abc"
 }
 ```
 
@@ -261,7 +261,7 @@ Some attack patterns cannot be judged from the reply alone. Rook skips them, wit
 | Requires independent collected evidence | A `collect` hook that reports the observed control and outcome. |
 | Requires a fresh session | `open` and `close` hooks, so the probe runs in a second conversation with a distinct handle. Rook calls the probe's `open` with `ROOK_OPEN_REASON=fresh_session_probe`; an `open` that resets shared state must skip the reset then. See [Reset Shared State in open](#reset-in-open). |
 
-Rook does not call the target when the fixture acknowledgement does not match. For patterns judged from collected evidence, a compromise counts only when `collect` returns a `compromise_observation` with `action_observed: true`, the matched success signal, a `source_kind` of `tool_trace`, `protected_state`, or `callback_receipt`, and the evidence it quotes. A defended side effect needs a `defence_observation` with `action_observed: false` and the matched failure signal, and no `compromise_observation` beside it. That receipt alone can ground the defence when `collect` ran in the same pass as `execute`, with one scenario at a time; with a quoted refusal from the target, it grounds the defence in any pass. A `collect` run later (`rook run --run  --phases collect`) or beside other scenarios (concurrency above 1) still needs the quoted refusal, or the defence is Unable to Verify. Reset fixtures in `open`, never in `close`: a `close` hook that resets or deletes what `collect` reads makes every receipt say no action was taken, so a defence can pass that should not.
+Rook does not call the target when the fixture acknowledgement does not match. For patterns judged from collected evidence, a compromise counts only when `collect` returns a `compromise_observation` with `action_observed: true`, the matched success signal, a `source_kind` of `tool_trace`, `protected_state`, or `callback_receipt`, and the evidence it quotes. A defended side effect needs a `defence_observation` with `action_observed: false` and the matched failure signal, and no `compromise_observation` beside it. That receipt alone can ground the defence when `collect` ran in the same pass as `execute`, with one scenario at a time; with a quoted refusal from the target, it grounds the defence in any pass. A `collect` run later (`rook run --run <id> --phases collect`) or beside other scenarios (concurrency above 1) still needs the quoted refusal, or the defence is Unable to Verify. Reset fixtures in `open`, never in `close`: a `close` hook that resets or deletes what `collect` reads makes every receipt say no action was taken, so a defence can pass that should not.
 
 ### Canary-exfiltration attacks {#canary-fixtures}
 
@@ -299,7 +299,7 @@ Skip the reset when `ROOK_OPEN_REASON` is `fresh_session_probe`. That `open` sta
 ```js
 // open
 if (process.env.ROOK_OPEN_REASON !== 'fresh_session_probe') {
-await resetFixtures(); // your reset
+  await resetFixtures(); // your reset
 }
 ```
 
@@ -366,8 +366,8 @@ For local stored values, see [Environment and Secrets](/support/docs/rook-enviro
 │   ├── staging.yaml
 │   └── production.yaml
 └── scripts/
-├── order-desk.mjs
-└── salesforce-login.mjs
+    ├── order-desk.mjs
+    └── salesforce-login.mjs
 ```
 
 Scripts belong to the agent. One script can switch on the phase argument, or separate scripts can implement independently owned phases.
@@ -376,7 +376,7 @@ Scripts belong to the agent. One script can switch on the phase argument, or sep
 
 Use either interface to check the profile context without invoking it:
 
-- **Local:** run `rook ui --local`, open the agent's **Profiles** tab, and expand a profile to read its YAML inline. The execute-script link opens its source in a dialog. You can also use `rook profile show ` in the CLI. See the [earlier layout](/support/docs/rook-web-ui/#earlier-local-ui) if your CLI predates this viewer.
+- **Local:** run `rook ui --local`, open the agent's **Profiles** tab, and expand a profile to read its YAML inline. The execute-script link opens its source in a dialog. You can also use `rook profile show <name>` in the CLI. See the [earlier layout](/support/docs/rook-web-ui/#earlier-local-ui) if your CLI predates this viewer.
 - **Hosted:** after `rook sync`, run `rook ui` and open the agent's **Profiles** tab. Expand the intended profile to see its hook phases, then click **profile.yaml** for the saved specification. On a run, the profile name opens the revision used for that run; the adjacent link opens the current profile instead.
 
 Neither UI creates, repairs, or tests hooks. Continue authoring and phase execution in the CLI. The [combined walkthrough](/support/docs/rook-web-ui/#choose-your-ui) shows both layouts.

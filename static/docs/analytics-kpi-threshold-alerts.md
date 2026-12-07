@@ -71,21 +71,21 @@ After you save, the first check runs within about an hour.
 
 ```json
 {
-"schema_version": 1,
-"event": "insights_kpi_alert",
-"environment": "production",
-"org_id": 123456,
-"slot": "2026-10-14T06:00:00Z",
-"window": { "from": "2026-10-07T06:00:00Z", "to": "2026-10-14T06:00:00Z", "days": 7 },
-"frequency_hours": 6,
-"breaches": [
-{ "kpi": "consistent_failures", "label": "Consistent Failures", "count": 49, "threshold": 20 }
-],
-"watched": [
-{ "kpi": "consistent_failures", "label": "Consistent Failures", "count": 49, "threshold": 20 },
-{ "kpi": "unstable", "label": "Unstable", "count": 4, "threshold": 25 }
-],
-"insights_url": "https://…"
+  "schema_version": 1,
+  "event": "insights_kpi_alert",
+  "environment": "production",
+  "org_id": 123456,
+  "slot": "2026-10-14T06:00:00Z",
+  "window": { "from": "2026-10-07T06:00:00Z", "to": "2026-10-14T06:00:00Z", "days": 7 },
+  "frequency_hours": 6,
+  "breaches": [
+    { "kpi": "consistent_failures", "label": "Consistent Failures", "count": 49, "threshold": 20 }
+  ],
+  "watched": [
+    { "kpi": "consistent_failures", "label": "Consistent Failures", "count": 49, "threshold": 20 },
+    { "kpi": "unstable", "label": "Unstable", "count": 4, "threshold": 25 }
+  ],
+  "insights_url": "https://…"
 }
 ```
 

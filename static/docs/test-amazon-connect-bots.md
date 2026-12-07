@@ -118,27 +118,27 @@ The integration never writes to your Connect instance. These are the only permis
 
 ```json
 {
-"Version": "2012-10-17",
-"Statement": [
-{
-"Sid": "ConnectRead",
-"Effect": "Allow",
-"Action": [
-"connect:ListPhoneNumbersV2",
-"connect:ListContactFlows",
-"connect:DescribeContactFlow",
-"connect:DescribeContactFlowModule",
-"connect:SearchContacts",
-"connect:DescribeContact",
-"connect:ListIntegrationAssociations"
-],
-"Resource": [
-"arn:aws:connect:REGION:ACCOUNT_ID:instance/INSTANCE_ID",
-"arn:aws:connect:REGION:ACCOUNT_ID:instance/INSTANCE_ID/*",
-"arn:aws:connect:REGION:ACCOUNT_ID:phone-number/*"
-]
-}
-]
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ConnectRead",
+      "Effect": "Allow",
+      "Action": [
+        "connect:ListPhoneNumbersV2",
+        "connect:ListContactFlows",
+        "connect:DescribeContactFlow",
+        "connect:DescribeContactFlowModule",
+        "connect:SearchContacts",
+        "connect:DescribeContact",
+        "connect:ListIntegrationAssociations"
+      ],
+      "Resource": [
+        "arn:aws:connect:REGION:ACCOUNT_ID:instance/INSTANCE_ID",
+        "arn:aws:connect:REGION:ACCOUNT_ID:instance/INSTANCE_ID/*",
+        "arn:aws:connect:REGION:ACCOUNT_ID:phone-number/*"
+      ]
+    }
+  ]
 }
 ```
 

@@ -23,12 +23,12 @@ Add `include`, `exclude` or both to the `storybook` block of your config file. E
 
 ```json title=".smartui.json"
 {
-"storybook": {
-"browsers": ["chrome", "firefox"],
-"viewports": [[1280, 800]],
-"include": ["title:/^Components/Button$/", "id:/^components-toggle--/"],
-"exclude": ["name:Disabled"]
-}
+  "storybook": {
+    "browsers": ["chrome", "firefox"],
+    "viewports": [[1280, 800]],
+    "include": ["title:/^Components/Button$/", "id:/^components-toggle--/"],
+    "exclude": ["name:Disabled"]
+  }
 }
 ```
 

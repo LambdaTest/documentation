@@ -42,13 +42,13 @@ For example, consider this response body:
 
 ```json
 {
-"data": {
-"total": 2,
-"products": [
-{ "id": 101, "name": "Keyboard", "price": 49.99, "available": true },
-{ "id": 102, "name": "Mouse", "price": 19.99, "available": false }
-]
-}
+  "data": {
+    "total": 2,
+    "products": [
+      { "id": 101, "name": "Keyboard", "price": 49.99, "available": true },
+      { "id": 102, "name": "Mouse", "price": 19.99, "available": false }
+    ]
+  }
 }
 ```
 
@@ -106,14 +106,14 @@ For example, the following schema requires a product ID and price, and accepts a
 
 ```json
 {
-"type": "object",
-"properties": {
-"id": { "type": "integer" },
-"name": { "type": "string" },
-"price": { "type": "number" }
-},
-"required": ["id", "price"],
-"additionalProperties": false
+  "type": "object",
+  "properties": {
+    "id": { "type": "integer" },
+    "name": { "type": "string" },
+    "price": { "type": "number" }
+  },
+  "required": ["id", "price"],
+  "additionalProperties": false
 }
 ```
 

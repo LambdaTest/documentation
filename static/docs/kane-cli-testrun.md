@@ -16,8 +16,8 @@ Use `testrun` when you have a suite of committed tests to run together — night
 
 Members come either from explicit paths (each must end in `_test.md`) or, when no paths are given, from a recursive walk of the current directory. Two filters then apply, in order:
 
-- **`--match `** — keep tests whose project-relative path matches the regex.
-- **`--tags `** — keep tests whose [`tags:` frontmatter](/support/docs/kane-cli-testmd/#yaml-frontmatter) matches **any** of the given tags (case-insensitive). Repeat the flag or pass a comma-separated list; `--tags smoke,checkout` and `--tags smoke --tags checkout` are equivalent.
+- **`--match <regex>`** — keep tests whose project-relative path matches the regex.
+- **`--tags <list>`** — keep tests whose [`tags:` frontmatter](/support/docs/kane-cli-testmd/#yaml-frontmatter) matches **any** of the given tags (case-insensitive). Repeat the flag or pass a comma-separated list; `--tags smoke,checkout` and `--tags smoke --tags checkout` are equivalent.
 
 Duplicates are removed and the final list runs in a stable order.
 
@@ -36,16 +36,16 @@ A member can fail preflight for these reasons:
 
 | Reason | Meaning | Fix |
 |---|---|---|
-| `org_mismatch` | Belongs to a different organisation than the rest | Check with `kane-cli testmd status ` |
-| `project_mismatch` | Belongs to a different project than the rest | Check with `kane-cli testmd status `; run project-by-project |
+| `org_mismatch` | Belongs to a different organisation than the rest | Check with `kane-cli testmd status <path>` |
+| `project_mismatch` | Belongs to a different project than the rest | Check with `kane-cli testmd status <path>`; run project-by-project |
 | `unresolved_variables` | An authored step references a `{{name}}` that has no value in any variable file or in the member's own `variables:` frontmatter | Fill the value in `.testmuai/variables/*.json` (the receipt names the file) or remove the reference. `testrun run` has no `--variables` flag |
 
 If any member fails preflight, the plan is invalid and **nothing runs** (exit `2`). The offenders print to stderr:
 
 ```
 error: plan invalid — 2 offending test(s):
-tests/other_org_test.md: org_mismatch
-tests/other_project_test.md: project_mismatch
+  tests/other_org_test.md: org_mismatch
+  tests/other_project_test.md: project_mismatch
 ```
 
 Variable offenders get the full receipt instead of a one-line code: every unresolved name across the members, each with the test files and steps that use it.
@@ -53,14 +53,14 @@ Variable offenders get the full receipt instead of a one-line code: every unreso
 ```
 ✗ 2 variables have no value — nothing was dispatched
 
-Not in any variables file
-other_key   b_test.md step 1
-shared_url  a_test.md step 1 · b_test.md step 1
+  Not in any variables file
+    other_key   b_test.md step 1
+    shared_url  a_test.md step 1 · b_test.md step 1
 
-Add them to .testmuai/variables/variables.json
+    Add them to .testmuai/variables/variables.json
 
-If {{name}} is literal page text, write \{{name}} to keep it as-is.
-Fill the values and run again.
+  If {{name}} is literal page text, write \{{name}} to keep it as-is.
+  Fill the values and run again.
 ```
 
 In agent mode (stdin is not a TTY) the same information arrives as one `error` event with `code: "unresolved_variables"` right after `testrun_plan`. See [Modes of Operation](/support/docs/kane-cli-modes/#unresolved-variables) for the shape.
@@ -81,20 +81,20 @@ kane-cli testrun run tests/app/ --remote --device-name "Pixel 7" --os-version 14
 
 | Flag | Description | Default |
 |---|---|---|
-| `--match ` | Filter candidates by project-relative path regex | — |
-| `--tags ` | ANY-match on frontmatter tags (repeatable or comma-separated) | — |
-| `--parallel ` | Worker count | `1` |
-| `--on-failure ` | `continue` \| `fail-fast` | `continue` |
-| `--name ` | Run title | derived from the selection |
+| `--match <regex>` | Filter candidates by project-relative path regex | — |
+| `--tags <list>` | ANY-match on frontmatter tags (repeatable or comma-separated) | — |
+| `--parallel <n>` | Worker count | `1` |
+| `--on-failure <mode>` | `continue` \| `fail-fast` | `continue` |
+| `--name <label>` | Run title | derived from the selection |
 | `--dry-run` | Plan + validate only, execute nothing | off |
 | `--retry` | On replay failure, restart with a shrinking replay window | off |
-| `--retry-count ` | Max replay restart attempts before a full re-author | `3` |
-| `--bug-detection ` | `off` \| `stop` \| `continue` — see [Configuration](/support/docs/kane-cli-configuration/#bug-detection) | config value |
+| `--retry-count <n>` | Max replay restart attempts before a full re-author | `3` |
+| `--bug-detection <mode>` | `off` \| `stop` \| `continue` — see [Configuration](/support/docs/kane-cli-configuration/#bug-detection) | config value |
 | `--headless` | Run Chrome without a visible window | off |
 | `--remote [backend]` | Dispatch the suite to the cloud grid instead of Chrome or devices on this machine (default backend: `hyper`). Needs `kane-cli plugin install remote-execution`. See [Remote Runs](/support/docs/kane-cli-remote-execution/) | off |
-| `--device-name ` | Device for the suite's mobile members: as `kane-cli devices list --target ` prints it locally, or a grid catalog device with `--remote` | member's `device_name:` |
-| `--os-version ` | OS version for the mobile members (`14`, `17.5`). On its own, it matches any device running it | member's `os_version:` |
-| `--username ` / `--access-key ` | Basic auth (skips OAuth) | — |
+| `--device-name <name>` | Device for the suite's mobile members: as `kane-cli devices list --target <kind>` prints it locally, or a grid catalog device with `--remote` | member's `device_name:` |
+| `--os-version <version>` | OS version for the mobile members (`14`, `17.5`). On its own, it matches any device running it | member's `os_version:` |
+| `--username <user>` / `--access-key <key>` | Basic auth (skips OAuth) | — |
 
 Each worker gets its **own isolated Chrome** with a fresh temporary profile, so parallel members never share cookies, logins, or tabs — and never fight over your real browser profile.
 

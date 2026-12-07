@@ -49,7 +49,7 @@ A profile is a named login. Profiles are useful when you work with more than one
 
 ### Create a Profile
 
-Pass `--profile ` to `login` to authenticate under a named profile. If you omit `--profile`, Kane CLI uses the profile named `default`.
+Pass `--profile <name>` to `login` to authenticate under a named profile. If you omit `--profile`, Kane CLI uses the profile named `default`.
 
 ```bash
 kane-cli login --oauth --profile work
@@ -84,7 +84,7 @@ Removes the stored credentials for that profile.
 
 ### Run Against a Specific Profile Without Switching
 
-A few commands accept `--profile ` so you can target a profile for a single invocation without changing the active one. This is supported on `kane-cli login`, `kane-cli whoami`, and `kane-cli balance`. For other commands, use `kane-cli profiles switch` first.
+A few commands accept `--profile <name>` so you can target a profile for a single invocation without changing the active one. This is supported on `kane-cli login`, `kane-cli whoami`, and `kane-cli balance`. For other commands, use `kane-cli profiles switch` first.
 
 ## Check Who You Are Logged In As
 
@@ -94,7 +94,7 @@ kane-cli whoami
 
 `whoami` prints an identity card showing the active profile, environment, authentication method (OAuth or basic), the username (when known), and (for OAuth) whether the stored token is valid, expired, or missing, along with its expiry date.
 
-Pass `--profile ` to inspect a profile other than the active one.
+Pass `--profile <name>` to inspect a profile other than the active one.
 
 ## Log Out
 

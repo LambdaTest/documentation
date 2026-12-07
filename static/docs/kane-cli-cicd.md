@@ -2,62 +2,6 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-/etc/apt/sources.list.d/google-chrome.list\n    - apt-get update && apt-get install -y google-chrome-stable\n    - npm install -g @testmuai/kane-cli\n  script:\n    - |\n      kane-cli run \"Verify the homepage loads and the login button is visible\" \\\n        --headless \\\n        --timeout 300 \\\n        --username \"$LT_USERNAME\" \\\n        --access-key \"$LT_ACCESS_KEY\" \\\n        --variables-file ./tests/variables.json\n  variables:\n    LT_USERNAME: $LT_USERNAME\n    LT_ACCESS_KEY: $LT_ACCESS_KEY\n  artifacts:\n    paths:\n      - ~/.testmuai/kaneai/sessions/\n    when: always\n    expire_in: 7 days"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Jenkins",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "Groovy",
-        "text": "// Jenkinsfile\npipeline {\n    agent any\n    environment {\n        LT_USERNAME   = credentials('lt-username')\n        LT_ACCESS_KEY = credentials('lt-access-key')\n    }\n    stages {\n        stage('Install') {\n            steps {\n                sh 'npm install -g @testmuai/kane-cli'\n            }\n        }\n        stage('Run kane-cli') {\n            steps {\n                sh '''\n                    kane-cli run \"Sign in and confirm the dashboard renders\" \\\n                        --headless \\\n                        --timeout 300 \\\n                        --username \"$LT_USERNAME\" \\\n                        --access-key \"$LT_ACCESS_KEY\" \\\n                        --variables-file ./tests/variables.json\n                '''\n            }\n        }\n    }\n    post {\n        always {\n            archiveArtifacts artifacts: '~/.testmuai/kaneai/sessions/**',\n                             allowEmptyArchive: true\n        }\n    }\n}"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Bitbucket Pipelines",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "YAML",
-        "text": "# bitbucket-pipelines.yml\npipelines:\n  default:\n    - step:\n        name: Browser Tests\n        image: node:20\n        script:\n          - npm install -g @testmuai/kane-cli\n          - kane-cli run\n              --url https://staging.myapp.com\n              --username $LT_USERNAME\n              --access-key $LT_ACCESS_KEY\n              --headless\n              --agent\n              --timeout 300\n              --max-steps 50\n              \"Complete the checkout flow and verify order confirmation\"\n        artifacts:\n          - ~/.testmuai/kaneai/sessions/**"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "The shell command below works in any CI that can run a Linux container with Chrome installed",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "Shell",
-        "text": "kane-cli run \"Open the pricing page and verify the Pro plan is listed\" \\\n    --headless \\\n    --timeout 300 \\\n    --username \"$LT_USERNAME\" \\\n    --access-key \"$LT_ACCESS_KEY\" \\\n    --variables-file ./tests/variables.json"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "If your CI image cannot install Chrome (for example, a minimal Node Alpine image), point Kane CLI at a remote browser instead",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "Shell",
-        "text": "kane-cli run \"Open the pricing page and verify the Pro plan is listed\" \\\n    --headless \\\n    --timeout 300 \\\n    --ws-endpoint \"$LT_BROWSER_WSS\" \\\n    --username \"$LT_USERNAME\" \\\n    --access-key \"$LT_ACCESS_KEY\" \\\n    --variables-file ./tests/variables.json"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Run several tests and fail the pipeline if any fail",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "Shell",
-        "text": "#!/bin/bash\nset -e\n\nPASS=0\nFAIL=0\nFAILED_TESTS=()\n\nrun_test() {\n  local name=\"$1\"\n  local objective=\"$2\"\n  echo \"Running: $name\"\n  if kane-cli run \"$objective\" \\\n      --url https://staging.myapp.com \\\n      --username $LT_USERNAME \\\n      --access-key $LT_ACCESS_KEY \\\n      --headless --agent --timeout 120; then\n    ((PASS++))\n  else\n    ((FAIL++))\n    FAILED_TESTS+=(\"$name\")\n  fi\n}\n\nrun_test \"Login\" \"Log in with valid credentials and verify dashboard appears\"\nrun_test \"Search\" \"Search for 'laptop' and verify at least one result appears\"\nrun_test \"Checkout\" \"Add first product to cart and complete checkout\"\nrun_test \"Settings\" \"Open account settings and verify profile page loads\"\n\necho \"\"\necho \"Results: $PASS passed, $FAIL failed\"\nif [[ $FAIL -gt 0 ]]; then\n  echo \"Failed tests: ${FAILED_TESTS[*]}\"\n  exit 1\nfi"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Commit a non-secret variables file to your repo, and inject secrets at runtime",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "JSON",
-        "text": "{\n  \"app_url\": { \"value\": \"https://staging.myapp.com\" },\n  \"test_product_sku\": { \"value\": \"PROD-001\" }\n}"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Merge with secrets in your pipeline",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "Shell",
-        "text": "kane-cli run \"Log in as {{email}} with {{password}} and verify dashboard\" \\\n  --variables-file ./test-variables.json \\\n  --variables \"{\\\"email\\\": {\\\"value\\\": \\\"$TEST_EMAIL\\\"}, \\\"password\\\": {\\\"value\\\": \\\"$TEST_PASSWORD\\\", \\\"secret\\\": true}}\" \\\n  --username $LT_USERNAME \\\n  --access-key $LT_ACCESS_KEY \\\n  --headless --agent"
-      }
-    ],
-    "dateModified": "2026-07-03T19:09:57+05:30"
-  }) }}
-/>
-
 Kane CLI runs headlessly in CI/CD pipelines using credentials passed as environment variables or inline flags. Tests fail fast on assertion errors and return standard exit codes for pipeline control flow.
 
 ## Common Patterns
@@ -65,9 +9,9 @@ Kane CLI runs headlessly in CI/CD pipelines using credentials passed as environm
 These patterns apply to every CI system; the platform-specific recipes below differ only in how they wire up the secrets.
 
 - **Always pass `--headless`**. CI runners have no display.
-- **Always set `--timeout `**. A hung run cannot be allowed to block the pipeline.
+- **Always set `--timeout <seconds>`**. A hung run cannot be allowed to block the pipeline.
 - **Authenticate with `--username` and `--access-key`** from CI secrets. Do not call `kane-cli login` in CI. That flow opens a browser for OAuth and will not work on a runner.
-- **Load test data with `--variables-file `**. Check the file into your repo (without secret values), or generate it before the step. A `{{name}}` with no value fails the job with exit `2` **before** any browser starts, with a receipt naming the variable, so fill values from CI secrets in that step, not later.
+- **Load test data with `--variables-file <path>`**. Check the file into your repo (without secret values), or generate it before the step. A `{{name}}` with no value fails the job with exit `2` **before** any browser starts, with a receipt naming the variable, so fill values from CI secrets in that step, not later.
 - **Run the suite on the cloud grid when the runner cannot run it.** `kane-cli testrun run … --remote` turns the suite into one HyperExecute job: the grid supplies Chrome on a macOS runner, or, for mobile `_test.md` members, a virtual Android emulator or iOS simulator, so the runner needs no Chrome, Xcode or Android Studio, and `--parallel N` spreads the members across N grid runners. The recordings and the evidence pack come back to the checkout as if the suite had run on your machine.
 
 ```bash
@@ -75,21 +19,21 @@ kane-cli plugin install remote-execution
 
 # a web suite on 4 grid runners
 kane-cli testrun run tests/web/ --remote --parallel 4 \
---username "$LT_USERNAME" --access-key "$LT_ACCESS_KEY" \
---on-failure fail-fast
+  --username "$LT_USERNAME" --access-key "$LT_ACCESS_KEY" \
+  --on-failure fail-fast
 
 # a mobile suite, from a Linux runner
 kane-cli testrun run tests/app/ --remote \
---device-name "Pixel 7" --os-version 14 \
---username "$LT_USERNAME" --access-key "$LT_ACCESS_KEY" \
---on-failure fail-fast
+  --device-name "Pixel 7" --os-version 14 \
+  --username "$LT_USERNAME" --access-key "$LT_ACCESS_KEY" \
+  --on-failure fail-fast
 ```
 
   It needs a TestMu AI plan with HyperExecute macOS runners. Web and mobile members go in separate runs. Pick devices with `kane-cli devices list --target emulator|simulator --remote`, and allow a timeout of about 10 minutes. See [Remote Runs](/support/docs/kane-cli-remote-execution/).
 - **Check the exit code**. `0` passed, `1` failed, `2` error, `3` timeout or cancellation.
 
 **Chrome Requirement**
-The runner spawns Chrome itself, so the CI image must have Chrome available on `PATH`. If your runner image cannot install Chrome, you have two options. For a single `kane-cli run` or `testmd run`, point Kane CLI at a remote browser with `--cdp-endpoint ` or `--ws-endpoint ` (for example, a TestMu AI `wss://` endpoint), where Kane CLI still runs on the runner and drives that browser. For a whole suite, `kane-cli testrun run … --remote` moves the run itself to the grid, as above.
+The runner spawns Chrome itself, so the CI image must have Chrome available on `PATH`. If your runner image cannot install Chrome, you have two options. For a single `kane-cli run` or `testmd run`, point Kane CLI at a remote browser with `--cdp-endpoint <url>` or `--ws-endpoint <url>` (for example, a TestMu AI `wss://` endpoint), where Kane CLI still runs on the runner and drives that browser. For a whole suite, `kane-cli testrun run … --remote` moves the run itself to the grid, as above.
 
 ## Authentication in CI/CD
 
@@ -134,40 +78,40 @@ name: Browser Tests
 on: [push, pull_request]
 
 jobs:
-kane-tests:
-runs-on: ubuntu-latest
-steps:
-- uses: actions/checkout@v4
+  kane-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
 
-- uses: actions/setup-node@v4
-with:
-node-version: '20'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
 
-- name: Install Chrome
-uses: browser-actions/setup-chrome@v1
+      - name: Install Chrome
+        uses: browser-actions/setup-chrome@v1
 
-- name: Install Kane CLI
-run: npm install -g @testmuai/kane-cli
+      - name: Install Kane CLI
+        run: npm install -g @testmuai/kane-cli
 
-- name: Run browser tests
-env:
-LT_USERNAME: ${{ secrets.LT_USERNAME }}
-LT_ACCESS_KEY: ${{ secrets.LT_ACCESS_KEY }}
-run: |
-kane-cli run \
-"Search for 'wireless headphones' on Amazon and open the first result" \
---headless \
---timeout 300 \
---username "$LT_USERNAME" \
---access-key "$LT_ACCESS_KEY" \
---variables-file ./tests/variables.json
+      - name: Run browser tests
+        env:
+          LT_USERNAME: ${{ secrets.LT_USERNAME }}
+          LT_ACCESS_KEY: ${{ secrets.LT_ACCESS_KEY }}
+        run: |
+          kane-cli run \
+            "Search for 'wireless headphones' on Amazon and open the first result" \
+            --headless \
+            --timeout 300 \
+            --username "$LT_USERNAME" \
+            --access-key "$LT_ACCESS_KEY" \
+            --variables-file ./tests/variables.json
 
-- name: Upload test logs
-if: always()
-uses: actions/upload-artifact@v4
-with:
-name: kane-test-logs
-path: ~/.testmuai/kaneai/sessions/
+      - name: Upload test logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kane-test-logs
+          path: ~/.testmuai/kaneai/sessions/
 ```
 
 Define `LT_USERNAME` and `LT_ACCESS_KEY` as masked CI/CD variables in your project settings.
@@ -175,33 +119,33 @@ Define `LT_USERNAME` and `LT_ACCESS_KEY` as masked CI/CD variables in your proje
 ```yaml
 # .gitlab-ci.yml
 stages:
-- test
+  - test
 
 kane-cli:
-stage: test
-image: node:20
-before_script:
-- apt-get update && apt-get install -y wget gnupg
-- wget -qO- https://dl-ssl.google.com/linux/linux_signing_key.pub | apt-key add -
-- echo "deb http://dl.google.com/linux/chrome/deb/ stable main" > /etc/apt/sources.list.d/google-chrome.list
-- apt-get update && apt-get install -y google-chrome-stable
-- npm install -g @testmuai/kane-cli
-script:
-- |
-kane-cli run "Verify the homepage loads and the login button is visible" \
---headless \
---timeout 300 \
---username "$LT_USERNAME" \
---access-key "$LT_ACCESS_KEY" \
---variables-file ./tests/variables.json
-variables:
-LT_USERNAME: $LT_USERNAME
-LT_ACCESS_KEY: $LT_ACCESS_KEY
-artifacts:
-paths:
-- ~/.testmuai/kaneai/sessions/
-when: always
-expire_in: 7 days
+  stage: test
+  image: node:20
+  before_script:
+    - apt-get update && apt-get install -y wget gnupg
+    - wget -qO- https://dl-ssl.google.com/linux/linux_signing_key.pub | apt-key add -
+    - echo "deb http://dl.google.com/linux/chrome/deb/ stable main" > /etc/apt/sources.list.d/google-chrome.list
+    - apt-get update && apt-get install -y google-chrome-stable
+    - npm install -g @testmuai/kane-cli
+  script:
+    - |
+      kane-cli run "Verify the homepage loads and the login button is visible" \
+        --headless \
+        --timeout 300 \
+        --username "$LT_USERNAME" \
+        --access-key "$LT_ACCESS_KEY" \
+        --variables-file ./tests/variables.json
+  variables:
+    LT_USERNAME: $LT_USERNAME
+    LT_ACCESS_KEY: $LT_ACCESS_KEY
+  artifacts:
+    paths:
+      - ~/.testmuai/kaneai/sessions/
+    when: always
+    expire_in: 7 days
 ```
 
 Store credentials in **Jenkins > Manage Jenkins > Manage Credentials**. The two `credentials(...)` IDs refer to Username/Password or Secret Text credentials configured in Jenkins.
@@ -209,36 +153,36 @@ Store credentials in **Jenkins > Manage Jenkins > Manage Credentials**. The two 
 ```groovy
 // Jenkinsfile
 pipeline {
-agent any
-environment {
-LT_USERNAME   = credentials('lt-username')
-LT_ACCESS_KEY = credentials('lt-access-key')
-}
-stages {
-stage('Install') {
-steps {
-sh 'npm install -g @testmuai/kane-cli'
-}
-}
-stage('Run kane-cli') {
-steps {
-sh '''
-kane-cli run "Sign in and confirm the dashboard renders" \
---headless \
---timeout 300 \
---username "$LT_USERNAME" \
---access-key "$LT_ACCESS_KEY" \
---variables-file ./tests/variables.json
-'''
-}
-}
-}
-post {
-always {
-archiveArtifacts artifacts: '~/.testmuai/kaneai/sessions/**',
-allowEmptyArchive: true
-}
-}
+    agent any
+    environment {
+        LT_USERNAME   = credentials('lt-username')
+        LT_ACCESS_KEY = credentials('lt-access-key')
+    }
+    stages {
+        stage('Install') {
+            steps {
+                sh 'npm install -g @testmuai/kane-cli'
+            }
+        }
+        stage('Run kane-cli') {
+            steps {
+                sh '''
+                    kane-cli run "Sign in and confirm the dashboard renders" \
+                        --headless \
+                        --timeout 300 \
+                        --username "$LT_USERNAME" \
+                        --access-key "$LT_ACCESS_KEY" \
+                        --variables-file ./tests/variables.json
+                '''
+            }
+        }
+    }
+    post {
+        always {
+            archiveArtifacts artifacts: '~/.testmuai/kaneai/sessions/**',
+                             allowEmptyArchive: true
+        }
+    }
 }
 ```
 
@@ -249,49 +193,49 @@ Add `LT_USERNAME` and `LT_ACCESS_KEY` as repository variables under **Repository
 ```yaml
 # bitbucket-pipelines.yml
 pipelines:
-default:
-- step:
-name: Browser Tests
-image: node:20
-script:
-- npm install -g @testmuai/kane-cli
-- kane-cli run
---url https://staging.myapp.com
---username $LT_USERNAME
---access-key $LT_ACCESS_KEY
---headless
---agent
---timeout 300
---max-steps 50
-"Complete the checkout flow and verify order confirmation"
-artifacts:
-- ~/.testmuai/kaneai/sessions/**
+  default:
+    - step:
+        name: Browser Tests
+        image: node:20
+        script:
+          - npm install -g @testmuai/kane-cli
+          - kane-cli run
+              --url https://staging.myapp.com
+              --username $LT_USERNAME
+              --access-key $LT_ACCESS_KEY
+              --headless
+              --agent
+              --timeout 300
+              --max-steps 50
+              "Complete the checkout flow and verify order confirmation"
+        artifacts:
+          - ~/.testmuai/kaneai/sessions/**
 ```
 
 The shell command below works in any CI that can run a Linux container with Chrome installed:
 
 ```bash
 kane-cli run "Open the pricing page and verify the Pro plan is listed" \
---headless \
---timeout 300 \
---username "$LT_USERNAME" \
---access-key "$LT_ACCESS_KEY" \
---variables-file ./tests/variables.json
+    --headless \
+    --timeout 300 \
+    --username "$LT_USERNAME" \
+    --access-key "$LT_ACCESS_KEY" \
+    --variables-file ./tests/variables.json
 ```
 
 If your CI image cannot install Chrome (for example, a minimal Node Alpine image), either run a whole suite on the grid with `kane-cli testrun run … --remote` (see [Remote Runs](/support/docs/kane-cli-remote-execution/)), or point a single run at a remote browser:
 
 ```bash
 kane-cli run "Open the pricing page and verify the Pro plan is listed" \
---headless \
---timeout 300 \
---ws-endpoint "$LT_BROWSER_WSS" \
---username "$LT_USERNAME" \
---access-key "$LT_ACCESS_KEY" \
---variables-file ./tests/variables.json
+    --headless \
+    --timeout 300 \
+    --ws-endpoint "$LT_BROWSER_WSS" \
+    --username "$LT_USERNAME" \
+    --access-key "$LT_ACCESS_KEY" \
+    --variables-file ./tests/variables.json
 ```
 
-`--cdp-endpoint ` works the same way for browsers that expose a Chrome DevTools Protocol URL. With either flag, Kane CLI skips its own Chrome launch and connects to the endpoint you provide.
+`--cdp-endpoint <url>` works the same way for browsers that expose a Chrome DevTools Protocol URL. With either flag, Kane CLI skips its own Chrome launch and connects to the endpoint you provide.
 
 To create `LT_BROWSER_WSS` from a TestMu AI Browser Cloud session, follow [Run Kane CLI Tests on Browser Cloud](/support/docs/browser-cloud-kane-cli/).
 
@@ -308,19 +252,19 @@ FAIL=0
 FAILED_TESTS=()
 
 run_test() {
-local name="$1"
-local objective="$2"
-echo "Running: $name"
-if kane-cli run "$objective" \
---url https://staging.myapp.com \
---username $LT_USERNAME \
---access-key $LT_ACCESS_KEY \
---headless --agent --timeout 120; then
-((PASS++))
-else
-((FAIL++))
-FAILED_TESTS+=("$name")
-fi
+  local name="$1"
+  local objective="$2"
+  echo "Running: $name"
+  if kane-cli run "$objective" \
+      --url https://staging.myapp.com \
+      --username $LT_USERNAME \
+      --access-key $LT_ACCESS_KEY \
+      --headless --agent --timeout 120; then
+    ((PASS++))
+  else
+    ((FAIL++))
+    FAILED_TESTS+=("$name")
+  fi
 }
 
 run_test "Login" "Log in with valid credentials and verify dashboard appears"
@@ -331,8 +275,8 @@ run_test "Settings" "Open account settings and verify profile page loads"
 echo ""
 echo "Results: $PASS passed, $FAIL failed"
 if [[ $FAIL -gt 0 ]]; then
-echo "Failed tests: ${FAILED_TESTS[*]}"
-exit 1
+  echo "Failed tests: ${FAILED_TESTS[*]}"
+  exit 1
 fi
 ```
 
@@ -342,8 +286,8 @@ Commit a non-secret variables file to your repo, and inject secrets at runtime:
 
 ```json
 {
-"app_url": { "value": "https://staging.myapp.com" },
-"test_product_sku": { "value": "PROD-001" }
+  "app_url": { "value": "https://staging.myapp.com" },
+  "test_product_sku": { "value": "PROD-001" }
 }
 ```
 
@@ -351,11 +295,11 @@ Merge with secrets in your pipeline:
 
 ```bash
 kane-cli run "Log in as {{email}} with {{password}} and verify dashboard" \
---variables-file ./test-variables.json \
---variables "{\"email\": {\"value\": \"$TEST_EMAIL\"}, \"password\": {\"value\": \"$TEST_PASSWORD\", \"secret\": true}}" \
---username $LT_USERNAME \
---access-key $LT_ACCESS_KEY \
---headless --agent
+  --variables-file ./test-variables.json \
+  --variables "{\"email\": {\"value\": \"$TEST_EMAIL\"}, \"password\": {\"value\": \"$TEST_PASSWORD\", \"secret\": true}}" \
+  --username $LT_USERNAME \
+  --access-key $LT_ACCESS_KEY \
+  --headless --agent
 ```
 
 ## A shared context store in CI {#a-shared-context-store-in-ci}
@@ -364,7 +308,7 @@ When your team [shares the context graph](/support/docs/kane-cli-assurance-shari
 
 - **Sign in without a person.** For a GitHub location over HTTPS, set `KANE_SYNC_GIT_TOKEN` from a CI secret: a repository-scoped personal access token with Contents read and write, or a GitHub App installation token. A workflow's own `GITHUB_TOKEN` only reaches the workflow's repository, so a separate context repository needs its own token. Over SSH, an SSH deploy key on the context repository works with no token. Kane CLI never answers an SSH prompt, so the runner must have the key loaded and the host's key already accepted (`ssh-keyscan github.com >> ~/.ssh/known_hosts`). Repository rules must also allow the connection check's scratch reference under `refs/kane/probe/`, see [Three kinds of location](/support/docs/kane-cli-assurance-sharing/#locations). For an S3-compatible location, set `KANE_SYNC_S3_ACCESS_KEY_ID` and `KANE_SYNC_S3_SECRET_ACCESS_KEY`. Neither is ever written to disk by Kane CLI. See [Context sync environment variables](/support/docs/kane-cli-configuration/#context-sync-environment-variables).
 - **Use `--mode agent`** for structured output, and read the exit code: `0` done, `3` a person has to decide (the runner is behind or diverged, or a rebase stopped on decisions), `2` a precondition (the location cannot be reached, keys missing, a rebase still open).
-- **Do not answer decisions blindly.** A rebase that stops on a decision is a job that stops. Save `kane-cli context sync status origin --json` as a build artifact: it is a report of what is waiting, not something a later job can replay on its own, because answers go to the store that holds the open rebase. The follow-up job must run on the same persisted `.context/`, a workspace or cache that survives between jobs, where a person or an agent answers with `kane-cli context sync origin --answer =`. `keep-theirs` writes nothing, but it is a choice: the local change stays in the backup. The full contract is in [Agents and CI](/support/docs/kane-cli-assurance-automation/#the-sync-verbs-on-the-stream).
+- **Do not answer decisions blindly.** A rebase that stops on a decision is a job that stops. Save `kane-cli context sync status origin --json` as a build artifact: it is a report of what is waiting, not something a later job can replay on its own, because answers go to the store that holds the open rebase. The follow-up job must run on the same persisted `.context/`, a workspace or cache that survives between jobs, where a person or an agent answers with `kane-cli context sync origin --answer <id>=<choice>`. `keep-theirs` writes nothing, but it is a choice: the local change stays in the backup. The full contract is in [Agents and CI](/support/docs/kane-cli-assurance-automation/#the-sync-verbs-on-the-stream).
 - **Keep `.context/` out of version control.** The store never goes through a git merge, and the location is where it is shared.
 
 ```bash
@@ -378,9 +322,9 @@ export KANE_SYNC_GIT_TOKEN="$CONTEXT_REPO_TOKEN"
 
 # before the run: take the team's new records, and stop the job if a person has to decide
 kane-cli context pull origin --mode agent > pull.ndjson || {
-code=$?
-[ "$code" -eq 3 ] && kane-cli context sync status origin --json > sync-status.json
-exit "$code"
+  code=$?
+  [ "$code" -eq 3 ] && kane-cli context sync status origin --json > sync-status.json
+  exit "$code"
 }
 
 # the run itself: it fails on a high-risk question and takes the recommended default for the rest

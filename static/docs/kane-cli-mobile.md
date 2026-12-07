@@ -96,8 +96,8 @@ Kane CLI runs against an existing AVD. It does not create one for you. Create an
 
 ```bash
 avdmanager create avd -n kane_pixel \
--k "system-images;android-35;google_apis;arm64-v8a" \
--d pixel
+  -k "system-images;android-35;google_apis;arm64-v8a" \
+  -d pixel
 ```
 
 #### Point Kane CLI at a Non-Default SDK Location
@@ -132,7 +132,7 @@ kane-cli doctor --target simulator          # or --target emulator
 kane-cli devices list --target simulator    # the devices Kane CLI can run against
 ```
 
-When the checks for your platform pass, setup is complete. On Android, confirm your AVD is listed by `kane-cli devices list --target emulator`. Address a device on a run with `--device-name "" --os-version `, as the list prints them.
+When the checks for your platform pass, setup is complete. On Android, confirm your AVD is listed by `kane-cli devices list --target emulator`. Address a device on a run with `--device-name "<name>" --os-version <v>`, as the list prints them.
 
 ## Running a Mobile Test
 

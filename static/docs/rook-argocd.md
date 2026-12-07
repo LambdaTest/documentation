@@ -98,12 +98,12 @@ Before enabling the hook, provision the following in the same application namesp
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-name: rook-evidence
+  name: rook-evidence
 spec:
-accessModes: [ReadWriteOnce]
-resources:
-requests:
-storage: 2Gi
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 2Gi
 ```
 
 This example uses the cluster's default StorageClass. Change it for your storage provisioner. A PVC is persistent storage, not an automatic off-cluster backup; configure backup/export and access controls before using it as release evidence.
@@ -118,11 +118,11 @@ Download the [Dockerfile](/support/resources/rook/rook.Dockerfile) and save it a
 FROM debian:bookworm-slim
 ARG ROOK_VERSION=0.1.26
 RUN apt-get update && apt-get install -y --no-install-recommends \
-bash ca-certificates curl jq tar gzip git \
-&& curl -fsSL https://raw.githubusercontent.com/LambdaTest/rook/main/install.sh \
--o /tmp/install-rook.sh \
-&& bash /tmp/install-rook.sh --version "$ROOK_VERSION" --dir /usr/local/bin \
-&& useradd --create-home --uid 10001 rook
+    bash ca-certificates curl jq tar gzip git \
+    && curl -fsSL https://raw.githubusercontent.com/LambdaTest/rook/main/install.sh \
+       -o /tmp/install-rook.sh \
+    && bash /tmp/install-rook.sh --version "$ROOK_VERSION" --dir /usr/local/bin \
+    && useradd --create-home --uid 10001 rook
 WORKDIR /workspace
 # Build with the reviewed repository root as the context; never COPY personal home state.
 COPY --chown=10001:10001 .testmuai/rook/ .testmuai/rook/
@@ -145,79 +145,79 @@ Put this manifest in the path rendered by your Argo CD Application. [Download th
 apiVersion: batch/v1
 kind: Job
 metadata:
-name: rook-assurance
-annotations:
-argocd.argoproj.io/hook: PostSync
-argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
+  name: rook-assurance
+  annotations:
+    argocd.argoproj.io/hook: PostSync
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
 spec:
-backoffLimit: 0
-activeDeadlineSeconds: 1800
-template:
-spec:
-restartPolicy: Never
-automountServiceAccountToken: false
-securityContext:
-runAsNonRoot: true
-runAsUser: 10001
-runAsGroup: 10001
-fsGroup: 10001
-containers:
-- name: rook
-# Build this image from the reviewed suite; replace with your registry and digest.
-image: registry.example.com/team/rook-assurance@sha256:REPLACE_IMAGE_DIGEST
-imagePullPolicy: IfNotPresent
-securityContext:
-allowPrivilegeEscalation: false
-capabilities:
-drop: [ALL]
-resources:
-requests:
-cpu: 250m
-memory: 256Mi
-limits:
-cpu: '1'
-memory: 1Gi
-env:
-- name: POD_UID
-valueFrom:
-fieldRef:
-fieldPath: metadata.uid
-- name: ROOK_RESULTS_DIR
-value: /evidence/$(POD_UID)
-- name: ROOK_RUN_NAME
-value: argocd-$(POD_UID)
-- name: ROOK_PROJECT_ID
-value: REPLACE_PROJECT_ID
-- name: ROOK_AGENT_ID
-value: REPLACE_AGENT_ID
-- name: ROOK_PROFILE
-value: staging
-- name: ROOK_SCENARIO_IDS
-value: SC-001,SC-004,SC-014
-- name: ROOK_ALLOW_RULES
-value: ''
-- name: LT_USERNAME
-valueFrom:
-secretKeyRef:
-name: rook-ci-credentials
-key: LT_USERNAME
-- name: LT_ACCESS_KEY
-valueFrom:
-secretKeyRef:
-name: rook-ci-credentials
-key: LT_ACCESS_KEY
-- name: AGENT_TOKEN
-valueFrom:
-secretKeyRef:
-name: rook-ci-credentials
-key: AGENT_TOKEN
-volumeMounts:
-- name: evidence
-mountPath: /evidence
-volumes:
-- name: evidence
-persistentVolumeClaim:
-claimName: rook-evidence
+  backoffLimit: 0
+  activeDeadlineSeconds: 1800
+  template:
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+      containers:
+        - name: rook
+          # Build this image from the reviewed suite; replace with your registry and digest.
+          image: registry.example.com/team/rook-assurance@sha256:REPLACE_IMAGE_DIGEST
+          imagePullPolicy: IfNotPresent
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]
+          resources:
+            requests:
+              cpu: 250m
+              memory: 256Mi
+            limits:
+              cpu: '1'
+              memory: 1Gi
+          env:
+            - name: POD_UID
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.uid
+            - name: ROOK_RESULTS_DIR
+              value: /evidence/$(POD_UID)
+            - name: ROOK_RUN_NAME
+              value: argocd-$(POD_UID)
+            - name: ROOK_PROJECT_ID
+              value: REPLACE_PROJECT_ID
+            - name: ROOK_AGENT_ID
+              value: REPLACE_AGENT_ID
+            - name: ROOK_PROFILE
+              value: staging
+            - name: ROOK_SCENARIO_IDS
+              value: SC-001,SC-004,SC-014
+            - name: ROOK_ALLOW_RULES
+              value: ''
+            - name: LT_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: rook-ci-credentials
+                  key: LT_USERNAME
+            - name: LT_ACCESS_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: rook-ci-credentials
+                  key: LT_ACCESS_KEY
+            - name: AGENT_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: rook-ci-credentials
+                  key: AGENT_TOKEN
+          volumeMounts:
+            - name: evidence
+              mountPath: /evidence
+      volumes:
+        - name: evidence
+          persistentVolumeClaim:
+            claimName: rook-evidence
 ```
 
 The pod UID gives each attempt a distinct evidence directory on the PVC. `backoffLimit: 0` prevents Kubernetes from automatically retrying a paid test; the deadline bounds the job's lifetime. Argo CD sync retries and manual re-syncs can still start new paid runs. Make those retries deliberate.
@@ -228,7 +228,7 @@ The pod UID gives each attempt a distinct evidence directory on the PVC. `backof
 
 After a full sync, inspect the `rook-assurance` Job in the Argo CD resource tree and the `rook` container logs. A successful Kubernetes Job means the gate exited zero; a failed Job requires inspecting the Rook outcome and evidence, not just retrying the deployment.
 
-Retrieve `/evidence//` through your approved PVC backup/export or read-only maintenance-pod process. A completed pod cannot be relied on for `kubectl exec` or `kubectl cp`. Keep the PVC and its evidence after deleting a Job, and ensure later pruning does not remove your only copy.
+Retrieve `/evidence/<pod-uid>/` through your approved PVC backup/export or read-only maintenance-pod process. A completed pod cannot be relied on for `kubectl exec` or `kubectl cp`. Keep the PVC and its evidence after deleting a Job, and ensure later pruning does not remove your only copy.
 
 ## Troubleshooting Argo CD
 
@@ -259,7 +259,7 @@ Use trusted artifacts in an isolated copy of the reviewed workspace; inspect arc
 
 The gate prints the run ID and saves `run.json`, `report.json`, and, when a run directory exists, `evidence.tar.gz`. Keep failure output too. The archive contains this agent's run folders, not `ROOK_HOME`; a clean checkout avoids including earlier runs. Set retention and access controls because target responses and evidence can contain sensitive data.
 
-To investigate locally, restore the reviewed checkout and extract the **trusted** evidence archive at its repository root, preserving the `.testmuai/rook/projects/…` hierarchy. Select the matching project and agent, then run `rook report  --json` or `rook ui --local`. Open the run's scenario, read **Acceptance criteria**, and choose **Request**, **Response**, **Verdict**, or **Artefacts** in **Evidence**. Keep the full archive: hook records, snapshots, and nested files are not all listed in the drawer. See the [earlier local layout](/support/docs/rook-web-ui/#earlier-local-ui) if your CLI predates this viewer.
+To investigate locally, restore the reviewed checkout and extract the **trusted** evidence archive at its repository root, preserving the `.testmuai/rook/projects/…` hierarchy. Select the matching project and agent, then run `rook report <run-id> --json` or `rook ui --local`. Open the run's scenario, read **Acceptance criteria**, and choose **Request**, **Response**, **Verdict**, or **Artefacts** in **Evidence**. Keep the full archive: hook records, snapshots, and nested files are not all listed in the drawer. See the [earlier local layout](/support/docs/rook-web-ui/#earlier-local-ui) if your CLI predates this viewer.
 
 For uploaded results, open [Rook projects](https://rook.lambdatest.com/projects) → project → agent → Runs → run → scenario. Match the run ID before choosing **Response**, **Verdict**, or **Artefacts** in the **Evidence** drawer. A hosted record is useful for sharing, but the pipeline's validated report determines the gate.
 

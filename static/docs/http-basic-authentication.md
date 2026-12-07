@@ -35,23 +35,23 @@ import java.net.URL;
 import java.util.HashMap;
 
 public class BasicAuthUrlTest {
-public static void main(String[] args) throws Exception {
-ChromeOptions browserOptions = new ChromeOptions();
-browserOptions.setPlatformName("Windows 11");
-browserOptions.setBrowserVersion("latest");
+    public static void main(String[] args) throws Exception {
+        ChromeOptions browserOptions = new ChromeOptions();
+        browserOptions.setPlatformName("Windows 11");
+        browserOptions.setBrowserVersion("latest");
 
-HashMap<String, Object> ltOptions = new HashMap<>();
-ltOptions.put("username", System.getenv("LT_USERNAME"));
-ltOptions.put("accessKey", System.getenv("LT_ACCESS_KEY"));
-ltOptions.put("project", "Basic Auth Test");
-browserOptions.setCapability("LT:Options", ltOptions);
+        HashMap<String, Object> ltOptions = new HashMap<>();
+        ltOptions.put("username", System.getenv("LT_USERNAME"));
+        ltOptions.put("accessKey", System.getenv("LT_ACCESS_KEY"));
+        ltOptions.put("project", "Basic Auth Test");
+        browserOptions.setCapability("LT:Options", ltOptions);
 
-RemoteWebDriver driver = new RemoteWebDriver(
-new URL("https://hub.lambdatest.com/wd/hub"), browserOptions);
-driver.get("https://admin:admin@the-internet.herokuapp.com/basic_auth");
-System.out.println(driver.getTitle());
-driver.quit();
-}
+        RemoteWebDriver driver = new RemoteWebDriver(
+            new URL("https://hub.lambdatest.com/wd/hub"), browserOptions);
+        driver.get("https://admin:admin@the-internet.herokuapp.com/basic_auth");
+        System.out.println(driver.getTitle());
+        driver.quit();
+    }
 }
 ```
 
@@ -64,7 +64,7 @@ String token = Base64.getEncoder().encodeToString("admin:admin".getBytes(Standar
 
 DesiredCapabilities capabilities = new DesiredCapabilities();
 capabilities.setCapability("customHeaders", new HashMap<String, String>() {{
-put("Authorization", "Basic " + token);
+    put("Authorization", "Basic " + token);
 }});
 
 // After the session starts:
@@ -79,32 +79,32 @@ Playwright answers the authentication challenge itself when you create the brows
 const { chromium } = require('playwright')
 
 const capabilities = {
-'browserName': 'Chrome',
-'browserVersion': 'latest',
-'LT:Options': {
-'platform': 'Windows 10',
-'build': 'Playwright Basic Auth',
-'name': 'Basic Auth Test',
-'user': process.env.LT_USERNAME,
-'accessKey': process.env.LT_ACCESS_KEY
-}
+  'browserName': 'Chrome',
+  'browserVersion': 'latest',
+  'LT:Options': {
+    'platform': 'Windows 10',
+    'build': 'Playwright Basic Auth',
+    'name': 'Basic Auth Test',
+    'user': process.env.LT_USERNAME,
+    'accessKey': process.env.LT_ACCESS_KEY
+  }
 }
 
 ;(async () => {
-const browser = await chromium.connect({
-wsEndpoint: `wss://cdp.lambdatest.com/playwright?capabilities=${encodeURIComponent(JSON.stringify(capabilities))}`
-})
-const context = await browser.newContext({
-httpCredentials: {
-username: 'admin',
-password: 'admin',
-origin: 'https://the-internet.herokuapp.com'
-}
-})
-const page = await context.newPage()
-await page.goto('https://the-internet.herokuapp.com/basic_auth')
-console.log(await page.title())
-await browser.close()
+  const browser = await chromium.connect({
+    wsEndpoint: `wss://cdp.lambdatest.com/playwright?capabilities=${encodeURIComponent(JSON.stringify(capabilities))}`
+  })
+  const context = await browser.newContext({
+    httpCredentials: {
+      username: 'admin',
+      password: 'admin',
+      origin: 'https://the-internet.herokuapp.com'
+    }
+  })
+  const page = await context.newPage()
+  await page.goto('https://the-internet.herokuapp.com/basic_auth')
+  console.log(await page.title())
+  await browser.close()
 })()
 ```
 
@@ -116,9 +116,9 @@ You can also send the header on every request of the context with `extraHTTPHead
 
 ```js
 const context = await browser.newContext({
-extraHTTPHeaders: {
-Authorization: 'Basic ' + Buffer.from('admin:admin').toString('base64')
-}
+  extraHTTPHeaders: {
+    Authorization: 'Basic ' + Buffer.from('admin:admin').toString('base64')
+  }
 })
 ```
 

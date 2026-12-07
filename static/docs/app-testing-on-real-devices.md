@@ -36,33 +36,33 @@ When a manual check should become a repeatable test, run the same app on real An
 
 ```python title="android_caps.py"
 desired_caps = {
-"deviceName": "Galaxy S20",
-"platformName": "Android",
-"platformVersion": "10",
-# highlight-next-line
-"app": "APP_URL",  # Enter app (.apk) url
-"isRealMobile": True,
-"build": "Python Vanilla Android",
-"name": "Sample Test - Python",
-"network": False,
-"visual": True,
-"video": True
+    "deviceName": "Galaxy S20",
+    "platformName": "Android",
+    "platformVersion": "10",
+    # highlight-next-line
+    "app": "APP_URL",  # Enter app (.apk) url
+    "isRealMobile": True,
+    "build": "Python Vanilla Android",
+    "name": "Sample Test - Python",
+    "network": False,
+    "visual": True,
+    "video": True
 }
 ```
 
 ```python title="ios_caps.py"
 desired_caps = {
-"deviceName": "iPhone 12",
-"platformName": "ios",
-"platformVersion": "14",
-"isRealMobile": True,
-# highlight-next-line
-"app": "APP_URL",  # Enter app (.ipa) url
-"build": "Python Vanilla iOS",
-"name": "Sample Test - Python",
-"network": False,
-"visual": True,
-"video": True
+    "deviceName": "iPhone 12",
+    "platformName": "ios",
+    "platformVersion": "14",
+    "isRealMobile": True,
+    # highlight-next-line
+    "app": "APP_URL",  # Enter app (.ipa) url
+    "build": "Python Vanilla iOS",
+    "name": "Sample Test - Python",
+    "network": False,
+    "visual": True,
+    "video": True
 }
 ```
 

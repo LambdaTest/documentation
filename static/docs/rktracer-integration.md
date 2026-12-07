@@ -44,7 +44,7 @@ rkresults
 2. Login to your TestMu AI account and perform the real-time testing of your app.
 3. Download the App logs of the real-time app test and place them in the build code directory.
 
-4. Open the terminal from that folder and run the command `node har2rk.js `. It will convert the harfile into `rkcoverage.txt`.
+4. Open the terminal from that folder and run the command `node har2rk.js <name of device log har file>`. It will convert the harfile into `rkcoverage.txt`.
 
 5. Run the below command to get the results.
 

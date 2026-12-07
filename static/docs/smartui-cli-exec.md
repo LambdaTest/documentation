@@ -32,14 +32,14 @@ npx smartui exec [options] -- <command>
 
 | Option | Description |
 |--------|-------------|
-| `-P, --port ` | Specify a custom port number for the server (default: 49152) |
+| `-P, --port <number>` | Specify a custom port number for the server (default: 49152) |
 | `--fetch-results [filename]` | Fetch test results and save to a JSON file (default: results.json) |
-| `--buildName ` | Specify a custom build name for the test run |
-| `--scheduled ` | Specify the schedule ID for scheduled test runs |
+| `--buildName <string>` | Specify a custom build name for the test run |
+| `--scheduled <string>` | Specify the schedule ID for scheduled test runs |
 | `--show-render-errors` | Show render errors from SmartUI build |
-| `--userName ` | Override TestMu AI username (overrides environment variable) |
-| `--accessKey ` | Override TestMu AI access key (overrides environment variable) |
-| `--config ` | Specify a configuration file to use |
+| `--userName <string>` | Override TestMu AI username (overrides environment variable) |
+| `--accessKey <string>` | Override TestMu AI access key (overrides environment variable) |
+| `--config <file>` | Specify a configuration file to use |
 | `-h, --help` | Display help information |
 
 ### Examples

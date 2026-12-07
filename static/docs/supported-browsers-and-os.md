@@ -33,15 +33,15 @@ You can run Cypress tests across multiple browser and OS combinations in two way
 To run Cypress tests on multiple browser and OS configurations, add the `browsers` object to `lambdatest-config.json` and define a list of browsers, browser versions, and platforms. Each entry sets one browser, its platform, and the versions to run, as shown in the syntax below.
 
 ```js
-"browsers": [
-{
-"browser": "Chrome",
-"platform": "Windows 10",
-"versions": [
-"latest-1"
-]
-},
-],
+   "browsers": [
+      {
+         "browser": "Chrome",
+         "platform": "Windows 10",
+         "versions": [
+            "latest-1"
+         ]
+      },
+   ],
 ```
 
 ## Using the Cypress CLI Command

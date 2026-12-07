@@ -128,7 +128,7 @@ Upload the image with the same cURL command as [Step 1 for app automation](#step
 |---|---|---|---|
 | `enableImageInjection` | Boolean | `true` | Required. Turns on image injection for the session. |
 | `media` | String | `lt://MEDIA...` | The image the camera shows from the start of the session. Images only. |
-| `browserName` | String | Android: `Chrome`, iOS: `Safari` | Optional. Any other browser is refused with `enableImageInjection capability is not supported with browserName ""`. |
+| `browserName` | String | Android: `Chrome`, iOS: `Safari` | Optional. Any other browser is refused with `enableImageInjection capability is not supported with browserName "<name>"`. |
 
   {`caps = {
     "browserName": "Safari",

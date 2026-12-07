@@ -1,22 +1,6 @@
-# SIM & eSIM Automation on Real Devices
+# SIM Support On Public Real Devices
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
-
-\n\n\n```python title=\"Android(.apk)\"\ndesired_caps = {\n    'platformName': 'Android',\n    'platformVersion': '16',\n    'deviceName': 'Galaxy S25',\n    'app': 'YOUR_APP_ID',\n    'enableSim': True,\n    'simOptions': {\n        'region': 'IND',\n        'carrier': ['airtel', 'vodafone']\n    }\n}"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Step 2: Retrieve SIM Properties at Runtime",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "Python",
-        "text": "driver.execute_script(\n  \"lambda_executor: { \\\"action\\\": \\\"deviceInfo\\\", \\\"arguments\\\": { \\\"deviceProperties\\\": [\\\"simOptions\\\"] } }\"\n)"
-      }
-    ],
-    "dateModified": "2026-09-09T19:10:37+05:30"
-  }) }}
-/>
-
-# SIM Support On Public Real Devices
 
 SIM & eSIM support enables testing of SMS-driven use cases on real mobile devices, such as **OTP verification** and **two-factor authentication** workflows. By automating SIM interactions, teams can validate SMS handling, **verify phone numbers**, and confirm secure onboarding processes without relying on physical test phones.
 
@@ -71,31 +55,31 @@ Region and carrier values are case-sensitive. Make sure to enter them exactly as
 To enable SIM & eSIM support, include the following capability in your automation session as highlighted in the Capabilities:
 
 ```python title="iOS(.ipa)"
-desired_caps = {
-'platformName': 'iOS',
-'platformVersion': '16.0',
-'deviceName': 'iPhone 14',
-'app': 'YOUR_APP_ID',
-'enableSim': True,
-'simOptions': {
-'region': 'IND',
-'carrier': ['airtel', 'vodafone'],
-'esim': True
-}
+ desired_caps = {
+    'platformName': 'iOS',
+    'platformVersion': '16.0',
+    'deviceName': 'iPhone 14',
+    'app': 'YOUR_APP_ID',
+    'enableSim': True,
+    'simOptions': {
+        'region': 'IND',
+        'carrier': ['airtel', 'vodafone'],
+        'esim': True
+    }
 }
 ```
 
 ```python title="Android(.apk)"
 desired_caps = {
-'platformName': 'Android',
-'platformVersion': '16',
-'deviceName': 'Galaxy S25',
-'app': 'YOUR_APP_ID',
-'enableSim': True,
-'simOptions': {
-'region': 'IND',
-'carrier': ['airtel', 'vodafone']
-}
+    'platformName': 'Android',
+    'platformVersion': '16',
+    'deviceName': 'Galaxy S25',
+    'app': 'YOUR_APP_ID',
+    'enableSim': True,
+    'simOptions': {
+        'region': 'IND',
+        'carrier': ['airtel', 'vodafone']
+    }
 }
 ```
 
@@ -103,19 +87,19 @@ desired_caps = {
 
 ```python
 driver.execute_script(
-"lambda_executor: { \"action\": \"deviceInfo\", \"arguments\": { \"deviceProperties\": [\"simOptions\"] } }"
+  "lambda_executor: { \"action\": \"deviceInfo\", \"arguments\": { \"deviceProperties\": [\"simOptions\"] } }"
 )
 ```
 Sample Response:
 
 ``` JSON
 {
-"simOptions": {
-"phoneNumber": "+15555551234",
-"region": "USA",
-"esim": true,
-"carrier": "TMobile"
-}
+  "simOptions": {
+    "phoneNumber": "+15555551234",
+    "region": "USA",
+    "esim": true,
+    "carrier": "TMobile"
+  }
 }
 ```
 ### Step 3: Validate SMS Workflows

@@ -2,14 +2,7 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-result.json"
-      }
-    ],
-    "dateModified": "2026-08-12T13:15:00+05:30"
-  }) }}
-/>
-
- Credentials. Use this method for environments without a browser (servers, containers, CI/CD). For non-interactive CI pipelines, pass credentials inline: {`kane-cli run \"your objective\" \\\\ --username \"${ YOURLAMBDATESTUSERNAME()}\" \\\\ --access-key \"${ YOURLAMBDATESTACCESS_KEY()}\" \\\\ --headless --agent`} Store LTUSERNAME and LTACCESS_KEY as secrets in your CI/CD platform. See CI/CD Integration for platform-specific guides. Verify authentication at any time: If you prefer username and access key, or need to manage multiple accounts, see Authentication.",
+Credentials. Use this method for environments without a browser (servers, containers, CI/CD). For non-interactive CI pipelines, pass credentials inline: {`kane-cli run \"your objective\" \\\\ --username \"${ YOURLAMBDATESTUSERNAME()}\" \\\\ --access-key \"${ YOURLAMBDATESTACCESS_KEY()}\" \\\\ --headless --agent`} Store LTUSERNAME and LTACCESS_KEY as secrets in your CI/CD platform. See CI/CD Integration for platform-specific guides. Verify authentication at any time: If you prefer username and access key, or need to manage multiple accounts, see Authentication.",
           "url": "https://www.testmuai.com/support/docs/kane-cli-quickstart/#step-2-authenticate"
         },
         {

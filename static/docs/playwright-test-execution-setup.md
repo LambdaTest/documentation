@@ -2,29 +2,6 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-{}, `lambdatest_action: ${JSON.stringify({ action: 'getTestDetails' })}`))\nconsole.log(response); "
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Marking Tests as Passed or Failed",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "JavaScript",
-        "text": "await page.evaluate(_ => {}, `lambdatest_action: ${JSON.stringify({ action: 'setTestStatus', arguments: { status:'passed', remark: 'Title matched' } })}`)"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Marking Tests as Passed or Failed",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "JavaScript",
-        "text": "await page.evaluate(_ => {}, `lambdatest_action: ${JSON.stringify({ action: 'setTestStatus', arguments: { status:'failed', remark: 'Title not matched' } })}`)"
-      }
-    ],
-    "dateModified": "2026-09-27T00:00:00+05:30"
-  }) }}
-/>
-
-# How to Set Up the Playwright Test Environment on TestMu AI
-
 When you run Playwright End-to-End (E2E) testing on TestMu AI, you set the operating system, browser, and session behavior through capabilities passed to the CDP endpoint. Configuring these capabilities lets you select browser-OS combinations, organize builds, change desktop resolution, and capture debug logs. The TestMu AI Capabilities Generator can auto-create the capabilities class for your Playwright automation scripts.
 
 ## Choosing the Browser and OS
@@ -86,9 +63,9 @@ Naming and tagging your runs makes them easier to find and filter in the TestMu 
 
 | Key | Values | Description | Capability |
 | -------- | -----| ------------ | -------- |
-| build   |  Playwright Sample Build | Represent the build number for your test |```const capability = {"LT:Options": {"build": "",}}```  |
-| name   |  Playwright Sample Test | Represents the name of a test | `const capability = {"LT:Options": {"name": "",}}` |
-| projectName   |  Playwright Sample Project | Represents the name of a project | `const capability = {"LT:Options": {"projectName": "",}}` |
+| build   |  Playwright Sample Build | Represent the build number for your test |```const capability = {"LT:Options": {"build": "<build_name>",}}```  |
+| name   |  Playwright Sample Test | Represents the name of a test | `const capability = {"LT:Options": {"name": "<test_name>",}}` |
+| projectName   |  Playwright Sample Project | Represents the name of a project | `const capability = {"LT:Options": {"projectName": "<project_name>",}}` |
 | tags   |  ["tag1", "tag2", "tag3"] |  Group your Playwright tests |``const capability = {"LT:Options": { "tags": ["tag1", "tag2", "tag3"], }}`` |
 | buildTags   |  ["build1", "build2", "build3"] |  Group your Playwright builds |`const capability = {"LT:Options": { "buildTags": ["build1", "build2", "build3"] }}` |
 
@@ -107,7 +84,7 @@ The viewport controls the drawable area inside the browser, separate from the de
 ```js
 // Create context with given viewport
 const context = await browser.newContext({
-viewport: { width: 1280, height: 1024 }
+  viewport: { width: 1280, height: 1024 }
 });
 ```
 The above Playwright test runs on a default viewport of 1280x1024. However, you can also select any other viewport when creating a `new context`.
@@ -128,25 +105,25 @@ Playwright lets you pass browser arguments to Chromium based browsers. For Chrom
 const { chromium } = require('playwright');
 
 const capabilities = {
-'browserName': 'Chrome', // Browsers allowed: `Chrome`, `MicrosoftEdge`, `pw-chromium`, `pw-firefox` and `pw-webkit`
-'browserVersion': 'latest',
-'LT:Options': {
-'platform': 'Windows 10',
-'build': 'Playwright Sample Build',
-'name': 'Playwright Sample Test',
-'user': process.env.LT_USERNAME,
-'accessKey': process.env.LT_ACCESS_KEY,
-'goog:chromeOptions':[
-'--user-agent=<Any custom user agent>',
-],
+    'browserName': 'Chrome', // Browsers allowed: `Chrome`, `MicrosoftEdge`, `pw-chromium`, `pw-firefox` and `pw-webkit`
+    'browserVersion': 'latest',
+    'LT:Options': {
+      'platform': 'Windows 10',
+      'build': 'Playwright Sample Build',
+      'name': 'Playwright Sample Test',
+      'user': process.env.LT_USERNAME,
+      'accessKey': process.env.LT_ACCESS_KEY,
+      'goog:chromeOptions':[
+         '--user-agent=<Any custom user agent>',
+       ],
 
-}
-}
+    }
+  }
 
-const browser = await chromium.connect({
-wsEndpoint: `wss://cdp.lambdatest.com/playwright?capabilities=${encodeURIComponent(JSON.stringify(capabilities))}`
-})
-```
+  const browser = await chromium.connect({
+    wsEndpoint: `wss://cdp.lambdatest.com/playwright?capabilities=${encodeURIComponent(JSON.stringify(capabilities))}`
+  })
+  ```
 
   **For Edge**
 
@@ -154,23 +131,23 @@ wsEndpoint: `wss://cdp.lambdatest.com/playwright?capabilities=${encodeURICompone
 const { chromium } = require('playwright');
 
 const capabilities = {
-'browserName': 'Chrome', // Browsers allowed: `Chrome`, `MicrosoftEdge`, `pw-chromium`, `pw-firefox` and `pw-webkit`
-'browserVersion': 'latest',
-'LT:Options': {
-'platform': 'Windows 10',
-'build': 'Playwright Sample Build',
-'name': 'Playwright Sample Test',
-'user': process.env.LT_USERNAME,
-'accessKey': process.env.LT_ACCESS_KEY,
-'ms:edgeOptions':[
-'--user-agent=<Any custom user agent>',
-],
+  'browserName': 'Chrome', // Browsers allowed: `Chrome`, `MicrosoftEdge`, `pw-chromium`, `pw-firefox` and `pw-webkit`
+  'browserVersion': 'latest',
+  'LT:Options': {
+    'platform': 'Windows 10',
+    'build': 'Playwright Sample Build',
+    'name': 'Playwright Sample Test',
+    'user': process.env.LT_USERNAME,
+    'accessKey': process.env.LT_ACCESS_KEY,
+    'ms:edgeOptions':[
+       '--user-agent=<Any custom user agent>',
+     ],
 
-}
+  }
 }
 
 const browser = await chromium.connect({
-wsEndpoint: `wss://cdp.lambdatest.com/playwright?capabilities=${encodeURIComponent(JSON.stringify(capabilities))}`
+  wsEndpoint: `wss://cdp.lambdatest.com/playwright?capabilities=${encodeURIComponent(JSON.stringify(capabilities))}`
 })
 ```
 
@@ -189,30 +166,30 @@ Upon executing the script, you will get the details for the particular test sess
 
 ```js
 {
-data: {
-test_id: 'RWA9R-AC4V8-GJRET-YHBO2',
-build_id: 9415381,
-name: 'Playwright Sample Test',
-user_id: 1001150,
-username: 'kaustubhd',
-test_type: 'playwright',
-platform: 'win10',
-browser: 'Chrome',
-browser_version: '107.0',
-status_ind: 'running',
-session_id: 'RWA9R-AC4V8-GJRET-YHBO2',
-build_name: 'Playwright Sample Build',
-create_timestamp: '2022-12-07 10:53:16',
-start_timestamp: '2022-12-07 10:53:16',
-remark: 'running',
-console_logs_url: 'https://api.lambdatest.com/automation/api/v1/sessions/RWA9R-AC4V8-GJRET-YHBO2/log/console',
-network_logs_url: 'https://api.lambdatest.com/automation/api/v1/sessions/RWA9R-AC4V8-GJRET-YHBO2/log/network',
-command_logs_url: 'https://api.lambdatest.com/automation/api/v1/sessions/RWA9R-AC4V8-GJRET-YHBO2/log/command',
-video_url: 'https://automation.lambdatest.com/public/video?testID=RWA9R-AC4V8-GJRET-YHBO2&auth=50471585dd55293d204fe87f63400f5f',
-screenshot_url: 'https://video-bundler.lambdatest.com/RWA9R-AC4V8-GJRET-YHBO2/screenshots.zip?orgId=588659&createTimestamp=1670410396&testCreateTimestamp=2022-12-07%2010:53:16'
-},
-message: 'Retrieve session was successful',
-status: 'success'
+  data: {
+    test_id: 'RWA9R-AC4V8-GJRET-YHBO2',
+    build_id: 9415381,
+    name: 'Playwright Sample Test',
+    user_id: 1001150,
+    username: 'kaustubhd',
+    test_type: 'playwright',
+    platform: 'win10',
+    browser: 'Chrome',
+    browser_version: '107.0',
+    status_ind: 'running',
+    session_id: 'RWA9R-AC4V8-GJRET-YHBO2',
+    build_name: 'Playwright Sample Build',
+    create_timestamp: '2022-12-07 10:53:16',
+    start_timestamp: '2022-12-07 10:53:16',
+    remark: 'running',
+    console_logs_url: 'https://api.lambdatest.com/automation/api/v1/sessions/RWA9R-AC4V8-GJRET-YHBO2/log/console',
+    network_logs_url: 'https://api.lambdatest.com/automation/api/v1/sessions/RWA9R-AC4V8-GJRET-YHBO2/log/network',
+    command_logs_url: 'https://api.lambdatest.com/automation/api/v1/sessions/RWA9R-AC4V8-GJRET-YHBO2/log/command',
+    video_url: 'https://automation.lambdatest.com/public/video?testID=RWA9R-AC4V8-GJRET-YHBO2&auth=50471585dd55293d204fe87f63400f5f',
+    screenshot_url: 'https://video-bundler.lambdatest.com/RWA9R-AC4V8-GJRET-YHBO2/screenshots.zip?orgId=588659&createTimestamp=1670410396&testCreateTimestamp=2022-12-07%2010:53:16'
+  },
+  message: 'Retrieve session was successful',
+  status: 'success'
 }
 ```
 
@@ -263,21 +240,21 @@ This is the complete set of capabilities you can configure for Playwright tests 
 | browserName| Chrome, Microsoft Edge **Playwright Bundled Browsers**: pw-chromium, pw-webkit, and pw-firefox| Specify the browser to test on | `const capability = {"browserName": "pw-webkit"}`                                    |
 | browserVersion | Chrome 83 & above, Edge 83 & above | Specify the browser version to test on                        | `const capability = {"browserVersion": "latest"}` |
 | platform | **Windows**: 11, 10, 8, 8.1, 7  **macOS**: Monterey, Big Sur, Catalina, Mojave| Specify the platform name | `const capability = { "LT:Options": {"platform": "Windows 10",}}`|
-| build | Playwright Sample Build | Represent the build number for your test | ```const capability = {"LT:Options": {"build": "",}}```                  |
-| name| Playwright Sample Test| Represents the name of a test| `const capability = {"LT:Options": {"name": "",}}`|
-| projectName | Playwright Sample Project| Represents the name of a project | `const capability = {"LT:Options": {"projectName": "",}}`|
+| build | Playwright Sample Build | Represent the build number for your test | ```const capability = {"LT:Options": {"build": "<build_name>",}}```                  |
+| name| Playwright Sample Test| Represents the name of a test| `const capability = {"LT:Options": {"name": "<test_name>",}}`|
+| projectName | Playwright Sample Project| Represents the name of a project | `const capability = {"LT:Options": {"projectName": "<project_name>",}}`|
 | tags| ["tag1", "tag2", "tag3"]| Group your Playwright tests | ``const capability = {"LT:Options": { "tags": ["tag1", "tag2", "tag3"], }}``|
 | buildTags| ["build1", "build2","build3"]| Group your Playwright builds| `const capability = {"LT:Options": { "buildTags": ["build1", "build2", "build3"] }}` |
 | resolution| String, **Default value**: 1920x1080   **Windows 11 & 10**: `1024x768, 1280x800, 1280x1024, 1366x768, 1440x900, 1680x1050, 1600x1200, 1920x1200, 1920x1080 and 2048x1536`  **macOS**: `1024x768, 1280x960, 1280x1024, 1600x1200 and 1920x1080` | Specifying your desktop resolution before initiating the test | `const capabilities = { "LT:Options": {"resolution": "2048x1536",}}`|
-| projectName| My Test| Represent the name of your project| `const capability = { "LT:Options": {"projectName": "",}}`|
+| projectName| My Test| Represent the name of your project| `const capability = { "LT:Options": {"projectName": "<project_name>",}}`|
 | network| true/false| Enable network logs| `const capability = { "LT:Options": {"network": true,}}`|
 | console| true/false| Enable browser console logs| `const capabilities = { "LT:Options": {"console": true,}}`|
 | video| true/false| Enable video recording of the entire screen| `const capability = { "LT:Options": {"video": true,}}`|
 | visual| true/false| Captures screenshot for every command| `const capability = { "LT:Options": {"visual": true,}}`|
 | tunnel| true/false| Enable tunnel for local testing| `const capability = { "LT:Options": {"tunnel": true,}}`|
-| tunnelName | true /false | Specify tunnel name | `const capability = { "LT:Options": {"tunnelName": "",}}`|
+| tunnelName | true /false | Specify tunnel name | `const capability = { "LT:Options": {"tunnelName": "<tunnel_name>",}}`|
 | geoLocation | AR (Argentina) | Specify country code | `const capability = { "LT:Options": {"geoLocation": "AR",}}`|
-| idleTimeout | number| Specifies the timeout of the commands in seconds.  Default value: 300  Max value: 1800 If a value greater than 1800 is added, idleTimeout will be set to 1800.| `const capability = { "LT:Options": {"idleTimeout": "",}}`|
+| idleTimeout | number| Specifies the timeout of the commands in seconds.  Default value: 300  Max value: 1800 If a value greater than 1800 is added, idleTimeout will be set to 1800.| `const capability = { "LT:Options": {"idleTimeout": "<number>",}}`|
 | lambdaMaskCommands | array |  `sendType` or `sendFill`  Masks the type method of the ElementHandle and Locator class.  `sendPress` Masks the press method of the ElementHandle and Locator class.  `setHTTPCredentials` Masks the HTTP credentials parameter in the newContext and newPage method of the browser class.  `setStorageState` Masks the storage state parameter in the newContext and newPage method of the browser class  `setGeolocation` Masks the Geolocation parameter in the newContext and newPage method of the browser class.|`const capability = { "LT:Options": {'lambdaMaskCommands': ["sendType", "sendFill", "sendPress", "setHTTPCredentials", "setStorageState", "setGeolocation"]}}`  |
 | useSpecificBundleVersion | Boolean | If set **`true`:** TestMu AI will select the playwright server version as per the browser version you have passed in the capabilities. Check the [supported browser version list](/support/docs/playwright-test-execution-setup/#playwright-supported-browsers).  If the value set in the `browser version` capability is supported by multiple Playwright versions, TestMu AI checks your Playwright client version and sets the Playwright version accordingly.  If set **`false` :** TestMu AI will run your playwright tests with the same version as setup in your local system and the browser version will also be used the compatible one as per the [supported browser version list](/support/docs/playwright-test-execution-setup/#playwright-supported-browsers) and not your defined one. | `const capability = { "LT:Options": {"useSpecificBundleVersion": true,}}` |
 | lambdaSetBrowserPosition | | The `lambdaSetBrowserPosition` function is designed to arrange two browser windows on the screen, ensuring each occupies exactly half of the available screen space. This layout facilitates side-by-side browser comparisons or multitasking workflows.   OS Supported - Windows  Browsers supported : Chrome, Microsoft Edge , pw-chroium, pw-webkit & pw-firefox | `const capability = {action: 'lambdaSetBrowserPosition',}` |

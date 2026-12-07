@@ -19,7 +19,7 @@ Each project has **one exploration of one URL**. Every run adds to that explorat
 | You need | Why | How to check |
 |---|---|---|
 | kane-cli, signed in ([Installation](https://www.testmuai.com/docs/kane-cli-installation), [Authentication](/support/docs/kane-cli-authentication/)) | the explorer runs as you | `kane-cli whoami` |
-| A Test Manager project for the exploration | the map and the tests belong to one project | `kane-cli projects list --search `, or `kane-cli projects create ""` |
+| A Test Manager project for the exploration | the map and the tests belong to one project | `kane-cli projects list --search <name>`, or `kane-cli projects create "<name>"` |
 | Permission to create test cases in that project | the design jobs save tests and cases there | if you can't, the map still builds, but no tests are designed ([below](#no-tests-were-designed)) |
 | Credits | an exploration and each design job spend credits | `kane-cli balance` |
 
@@ -30,10 +30,10 @@ machine (except for a tunnel, [below](#an-app-on-localhost-or-a-private-network)
 
 ```bash
 kane-cli explore run --project <project-id> \
---url https://staging.example.com \
---prompt "Explore sign-up, the dashboard and the settings pages" \
---policy read_only \
---max-leases 40
+  --url https://staging.example.com \
+  --prompt "Explore sign-up, the dashboard and the settings pages" \
+  --policy read_only \
+  --max-leases 40
 ```
 
 - `--project` is the project the exploration belongs to. **Always pass it.** `explore` doesn't read a folder's link to
@@ -47,14 +47,14 @@ kane-cli explore run --project <project-id> \
 - `--max-leases 40` is a good first limit: it stops after 40 pieces of work (kane-cli calls them **leases**).
 
 **On a terminal**, kane-cli shows a review of your settings (or a setup form, if something is missing). Launch it, and
-you see `● queued on HyperExecute · run … · `, then a live view: the run's state and policy, the time so far,
+you see `● queued on HyperExecute · run … · <job link>`, then a live view: the run's state and policy, the time so far,
 and `leases · screens · flows · findings · credits` as they grow. **Ctrl+C detaches**: the run keeps going on
 HyperExecute. The lines printed when you detach give the full exploration id and the commands to watch, map or
 stop it; when the run ends, they give the map command.
 
 **Your exploration id.** Most commands below take it. It's in those lines; or run plain `kane-cli explore`, pick the
 project, and use the exploration's **card** (its map, its last run, and run again, watch, stop, map, sessions,
-assurance context, delete). `kane-cli explore view --project ` opens the map with no id at all.
+assurance context, delete). `kane-cli explore view --project <project-id>` opens the map with no id at all.
 
 **Every run takes its options again.** A run keeps the exploration's URL and map, and nothing else you passed:
 policy, prompt, sign-in steps, domains, variables, limits and tunnel all start from their defaults. The policy's
@@ -68,7 +68,7 @@ Yes, by default. `--policy` decides:
 |---|---|---|
 | Write requests (POST, PUT, PATCH, DELETE) | blocked, to any host | allowed, everywhere it reaches |
 | Delete, sign out, pay and similar controls | never pressed | pressed like any other control |
-| `--deny ""` | added to that list | the only controls it won't press |
+| `--deny "<control name>"` | added to that list | the only controls it won't press |
 
 - Every `mutating` run says so before it starts. On a terminal, your first `mutating` run in a project also asks you
   once.
@@ -87,16 +87,16 @@ Tell the explorer how to get in with `--deps`, and keep the values in a variable
 
 ```bash
 kane-cli explore run --project <project-id> --url https://app.example.com \
---prompt "Explore the account area" --policy read_only \
---deps "Logged in as {{username}} / {{password}}" \
---allow-domain login.example.com \
---variables-file ./explore-vars.json
+  --prompt "Explore the account area" --policy read_only \
+  --deps "Logged in as {{username}} / {{password}}" \
+  --allow-domain login.example.com \
+  --variables-file ./explore-vars.json
 ```
 
 ```json
 {
-"username": { "value": "qa@example.com" },
-"password": { "value": "…", "secret": true }
+  "username": { "value": "qa@example.com" },
+  "password": { "value": "…", "secret": true }
 }
 ```
 
@@ -157,7 +157,7 @@ LT --user "$LT_USERNAME" --key "$LT_ACCESS_KEY" --env ht-prod --tunnelName dev
 
 ```bash
 kane-cli explore run --project <project-id> --url http://localhost:3000 \
---prompt "Explore checkout" --policy read_only --tunnel-name dev
+  --prompt "Explore checkout" --policy read_only --tunnel-name dev
 ```
 
    `--tunnel-name` must match `--tunnelName` from step 2, and it turns the tunnel on. With only one tunnel running,
@@ -174,12 +174,12 @@ kane-cli explore run --project <project-id> --url http://localhost:3000 \
 
 | You want | Pass |
 |---|---|
-| More sites than the `--url`'s host | `--allow-domain ` (repeatable). The `--url`'s host, and its subdomains, are always in |
-| A control it must never press | `--deny ""` (repeatable), under either policy, for example `--deny "Archive"` |
-| A limit on how much it explores | `--max-leases `: it stops after n leases. Every run also stops at built-in limits (an hour, 400 actions or 800 model calls). Either way it ends `budget`. Neither limits the design jobs ([below](#the-tests-it-designs)) |
-| More browsers at once | `--max-parallel ` (default 1): up to 20 cloud browsers |
-| To start from one screen of the map it already has | `--focus ""` (a later run): the screen's name, or words from its name or URL |
-| To explore from your machine | `--local-orchestration`: your Chrome (up to 4 at once; `--headless` for no window), or `--browser remote` for cloud browsers (up to 20). The command waits until the run ends, Ctrl+C stops it, and `--focus` also needs `--exploration-id ` |
+| More sites than the `--url`'s host | `--allow-domain <host>` (repeatable). The `--url`'s host, and its subdomains, are always in |
+| A control it must never press | `--deny "<control name>"` (repeatable), under either policy, for example `--deny "Archive"` |
+| A limit on how much it explores | `--max-leases <n>`: it stops after n leases. Every run also stops at built-in limits (an hour, 400 actions or 800 model calls). Either way it ends `budget`. Neither limits the design jobs ([below](#the-tests-it-designs)) |
+| More browsers at once | `--max-parallel <n>` (default 1): up to 20 cloud browsers |
+| To start from one screen of the map it already has | `--focus "<screen>"` (a later run): the screen's name, or words from its name or URL |
+| To explore from your machine | `--local-orchestration`: your Chrome (up to 4 at once; `--headless` for no window), or `--browser remote` for cloud browsers (up to 20). The command waits until the run ends, Ctrl+C stops it, and `--focus` also needs `--exploration-id <id>` |
 
 How many controls it tries per screen (`--depth-caps`), what counts as slow (`--slow-budget`) and whether new findings
 are checked again (`--no-recheck`) are in `kane-cli explore run --help`, with their values and defaults.
@@ -223,17 +223,17 @@ kane-cli explore sessions <id> --run <run-id>      # one run in full
 | `failed:setup_failed` | the sign-in in `--deps` didn't work |
 | `failed:secrets_missing` | a secret it needs wasn't in HyperExecute Secrets, or was empty |
 | `failed:vm_never_started` | HyperExecute never started it: run it again |
-| `failed:` | it failed; `kane-cli explore sessions  --run ` shows more |
+| `failed:<other>` | it failed; `kane-cli explore sessions <id> --run <run-id>` shows more |
 
-**Stop a run:** `kane-cli explore stop `. A queued run stops at once. A running one finishes the work in hand,
+**Stop a run:** `kane-cli explore stop <id>`. A queued run stops at once. A running one finishes the work in hand,
 keeps it, then stops; the command waits for that unless you pass `--no-wait`.
 
-**Run it again:** `kane-cli explore run --project ` with your options again (policy, prompt, sign-in,
+**Run it again:** `kane-cli explore run --project <project-id>` with your options again (policy, prompt, sign-in,
 domains, variables, limits, tunnel). It goes on the same exploration and its URL, and adds to the map. Only one run at
 a time: while one is queued or running, another is refused (`RUN_ACTIVE`).
 
 **Explore another site:** use another project. A project's one exploration explores one URL, so a different `--url`
-is refused. If you'd rather reuse the project, `kane-cli explore delete ` (it asks first; `--yes` when piped;
+is refused. If you'd rather reuse the project, `kane-cli explore delete <id>` (it asks first; `--yes` when piped;
 refused while a run is queued or running) frees it for a new exploration of any URL. Its map is gone from every
 command, but the use-cases and tests designed for the first site stay in the project, and a pull brings them along
 with the new site's.
@@ -258,18 +258,18 @@ kane-cli explore context on <id>         # turn it back on; it catches up from t
 - `kane-cli explore run … --no-context` starts a **new** exploration with design jobs off, for a map only. For an
   existing exploration, use `explore context off`. Turning it off doesn't stop a job that's already running.
 - The use-cases it designs were not reviewed by a person, so they show as proposed. Their source is
-  `explore-`: in a folder linked to the project, `kane-cli context list` shows it.
+  `explore-<exploration id>`: in a folder linked to the project, `kane-cli context list` shows it.
 
 ### No tests were designed
 
 If nobody had shared the project yet, the exploration's first design job shares it, as you. If you're not allowed to
 create test cases there, it can't, and `explore context status` says the context is **blocked**. Ask a Test Manager
 admin for permission to create test cases, or ask someone who has it to share the project. Once you have permission,
-turn the context off and on again (`explore context off `, then `on`).
+turn the context off and on again (`explore context off <id>`, then `on`).
 
 ### Get the tests into a folder and run them
 
-The tests are in the project as soon as a design job saves them (`explore context status ` says so). To run them
+The tests are in the project as soon as a design job saves them (`explore context status <id>` says so). To run them
 on your machine, bring them into a folder:
 
 ```bash
@@ -286,7 +286,7 @@ In a folder that's already linked to the project, `kane-cli context pull` is eno
   minutes and uses more credits than a replay. Later runs replay the steps for far fewer.
 - These tests run in Google Chrome on your machine, so install it first (if kane-cli can't find it, see
   [Chrome failed to launch](https://www.testmuai.com/docs/kane-cli-troubleshooting#chrome-failed-to-launch)).
-- Open a test to see what it checks, then run the ones you want: `kane-cli testrun run .testmuai/tests/_test.md`.
+- Open a test to see what it checks, then run the ones you want: `kane-cli testrun run .testmuai/tests/<name>_test.md`.
   `kane-cli cover` then shows the project's coverage, the exploration's use-cases included.
 
 See [Shared projects](https://github.com/LambdaTest/kane-cli/blob/main/docs/user-guide/assurance/shared-projects.md#bringing-the-projects-tests-into-your-folder) in the kane-cli repository for what a pull
@@ -312,10 +312,10 @@ exploration, or no sign-in.
 
 | What you see | Why | What to do |
 |---|---|---|
-| `required option '--url ' not specified` | the first run of a project's exploration needs a URL | pass `--url` |
-| `a remote run needs a project …` | no `--project`, and none configured | pass `--project ` |
-| `RUN_ACTIVE: run … is queued/running` | the exploration already has a run going | wait for it, or `kane-cli explore stop ` |
-| `--url … is not exploration 's URL` | a project explores one URL | use another project, or `explore delete` this one |
+| `required option '--url <url>' not specified` | the first run of a project's exploration needs a URL | pass `--url` |
+| `a remote run needs a project …` | no `--project`, and none configured | pass `--project <project-id>` |
+| `RUN_ACTIVE: run … is queued/running` | the exploration already has a run going | wait for it, or `kane-cli explore stop <id>` |
+| `--url … is not exploration <id>'s URL` | a project explores one URL | use another project, or `explore delete` this one |
 | `--deps needs --allow-domain …` | a sign-in needs the hosts it signs in on | add `--allow-domain` for each host it signs in on, the `--url`'s own host included |
 | `host … is outside the run's domains` on `--allow-post` | the endpoint's host isn't one the run may visit | add it with `--allow-domain` first |
 | `--deps uses {{name}} but no variable "name" is defined` | a variable your `--prompt` or `--deps` uses isn't in any variables file | add it to `--variables-file` or `.testmuai/variables/` |
@@ -324,8 +324,8 @@ exploration, or no sign-in.
 | `could not push …`, `could not read your HyperExecute secrets`, or `HyperExecute refused the job` | a service problem | try again in a minute, or explore from your machine with `--local-orchestration` |
 | `no running LT tunnel found …` | the tunnel isn't running, the name doesn't match, or it was started without `--env ht-prod` | start LT as in [step 2](#an-app-on-localhost-or-a-private-network), and pass the same `--tunnel-name` |
 | `--tunnel needs remote browsers` | your own Chrome already reaches your machine | drop `--tunnel`, or use `--browser remote` |
-| a `read_only` run shows empty pages | the app reads its data with POST | `--allow-post ` for the endpoints that only read |
-| no tests in the project | the context is off or blocked, or no design job has ended yet | `kane-cli explore context status `; see [No tests were designed](#no-tests-were-designed) |
+| a `read_only` run shows empty pages | the app reads its data with POST | `--allow-post <host/path>` for the endpoints that only read |
+| no tests in the project | the context is off or blocked, or no design job has ended yet | `kane-cli explore context status <id>`; see [No tests were designed](#no-tests-were-designed) |
 | `TOO_SOON` on `explore context sync` | a design job started a few minutes ago | try again when it says |
 | `NO_ENDED_RUN` on `explore context sync` | no run has ended yet | wait for the run to end |
 

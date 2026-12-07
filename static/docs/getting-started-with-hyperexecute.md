@@ -151,10 +151,10 @@ hyperexecute-skill/
 │   ├── troubleshooting.md
 │   └── yaml-patterns.md
 └── scripts/
-├── build-command.js
-├── doctor.js
-├── summarize-artifacts.js
-└── validate-config.js
+    ├── build-command.js
+    ├── doctor.js
+    ├── summarize-artifacts.js
+    └── validate-config.js
 ```
 
 It provides structured guidance for:

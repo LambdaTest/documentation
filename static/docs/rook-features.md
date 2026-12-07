@@ -51,7 +51,7 @@ Rook owns a fixed lifecycle while each profile supplies the scripts that reach t
 | collect | After close | Fetch traces, calls, logs, usage, or delayed evidence. |
 | judge | After evidence is available | Rook evaluates the recorded response and evidence. |
 
-Use --phases or --skip to run a contiguous part of the lifecycle. Use --run &lt;id&gt; to continue the same run later—for example, call the agent now and collect a trace after the logging pipeline catches up. See [Lifecycle Phases and Hooks](/support/docs/rook-profiles-and-hooks/#lifecycle) for the complete script contract and state model.
+Use --phases or --skip to run a contiguous part of the lifecycle. Use --run <id> to continue the same run later—for example, call the agent now and collect a trace after the logging pipeline catches up. See [Lifecycle Phases and Hooks](/support/docs/rook-profiles-and-hooks/#lifecycle) for the complete script contract and state model.
 
 ## Incremental by Default
 
@@ -73,7 +73,7 @@ Use --class, --category, --total, and free-text instructions to shape a suite. G
 
 An agent version pins its specification, features, and scenarios. Invocation profiles have their own revision lifetime, so changing a staging URL does not redefine the agent or invalidate its scenario history. A run pins both the agent version and the profile revision it actually used.
 
-/sync sends every local agent as one project-level transaction by default. Use --agent &lt;id&gt; only when you intentionally want to synchronize one agent. If another machine moved the upstream version first, Rook reports a branch instead of silently overwriting it.
+/sync sends every local agent as one project-level transaction by default. Use --agent <id> only when you intentionally want to synchronize one agent. If another machine moved the upstream version first, Rook reports a branch instead of silently overwriting it.
 
 ## Runs That Explain Themselves
 
@@ -86,9 +86,9 @@ Useful run controls include:
 - --name to label the run.
 - --concurrency 1..8 to control simultaneous target calls; the default is one unless the planner proposes another value.
 - --test to test the current dirty tree without adding the run to the shared project timeline.
-- --phases prepare,open,execute,close to stop before delayed evidence collection, then --run &lt;run-id&gt; --phases collect,judge to continue that run in place.
+- --phases prepare,open,execute,close to stop before delayed evidence collection, then --run <run-id> --phases collect,judge to continue that run in place.
 - --skip to omit a phase suffix when a verdict or collected evidence is intentionally not needed yet.
-- --resume &lt;run-id&gt; to reuse compatible completed verdicts and judge surviving responses that were not graded.
+- --resume <run-id> to reuse compatible completed verdicts and judge surviving responses that were not graded.
 - --rca to also explain **Unable to Verify** results. Since 0.1.20, a run explains its failure clusters and recommends changes by default. RCA costs additional credits.
 - --no-rca to skip that explanation and spend no credits on it.
 

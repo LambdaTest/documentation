@@ -1,4 +1,4 @@
-# Run Deep Functional Tests With Agent Assurance
+# Run Agent Assurance Tests
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
@@ -34,7 +34,7 @@ Sync the reviewed project with /sync before a normal timeline run. Use --test on
 
 Rook skips scenarios that cannot be attempted and groups the reasons.
 
-Without `--only`, a run selects at most two scenarios per attack pattern. The others are skipped with the reason `pattern  already has 2 candidates in this run`. Name scenarios with `--only` to run more of one pattern.
+Without `--only`, a run selects at most two scenarios per attack pattern. The others are skipped with the reason `pattern <id> already has 2 candidates in this run`. Name scenarios with `--only` to run more of one pattern.
 
 A partially observable scenario still runs when it can establish useful evidence. Individual criteria that cannot be checked become **Unable to Verify**.
 

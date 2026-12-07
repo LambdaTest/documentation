@@ -2,20 +2,6 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "You can override the default value when running the test",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "YAML",
-        "text": "jmeter:\n  variables:\n    f_threads: 99"
-      }
-    ],
-    "dateModified": "2026-09-09T19:10:37+05:30"
-  }) }}
-/>
-
 ## Prerequisites
 
 - Setup the [JMeter Test Plan](https://jmeter.apache.org/usermanual/build-web-test-plan.html) using Apache JMeter GUI. After setting up a Test Plan, now you need to associate your test cases and execute it as well via HyperExecute.
@@ -78,8 +64,8 @@ You can override the default value when running the test:
 
 ```yaml
 jmeter:
-variables:
-f_threads: 99
+  variables:
+    f_threads: 99
 ```
 
 In this example, HyperExecute uses `99` instead of the default value `5`.
@@ -97,7 +83,7 @@ Custom variables can be used for:
 
 Custom variable overrides work only with JMeter properties defined using `${__P(name,default)}`. Variables defined using `${var}` with a User Defined Variables element cannot be overridden using `jmeter.variables`.
 
-For boolean values, custom variable substitution works when the JMX field uses ``. It does not work correctly when the field uses ``.
+For boolean values, custom variable substitution works when the JMX field uses `<stringProp>`. It does not work correctly when the field uses `<boolProp>`.
 
 - Click on the **Run Test** button.
 

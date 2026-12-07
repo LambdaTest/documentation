@@ -10,25 +10,25 @@ The table lists common commands with the syntax to type, an example and where th
 
 | Command | Syntax | Example | Web or mobile |
 |---|---|---|---|
-| Open a URL | `go to ` or `open ` | `go to https://example.com` | Web |
-| Click | `click on ` | `click on login button` | Web and mobile apps |
-| Double or N-click | `double click ` or `click   times` | `click the button 5 times` | Desktop web, mobile web, Android and iOS apps |
-| Right click | `right click on ` | `right click on the file row` | Desktop web only |
-| Long press | `long press  for  seconds` | `long press the menu icon for 3 seconds` | Desktop web, mobile web, Android and iOS apps |
-| Type text | `type "" in ` | `type "2" in "username" input field` | Web and mobile apps |
-| Clear a field | `clear ` | `clear email input field` | Web and mobile apps |
-| Hover | `hover on ` | `hover on shop by category option` | Web |
-| Drag and drop | `drag "" to ""` | `drag "Card A" to "Column B"` | Desktop web, mobile web, Android and iOS apps |
-| Wait | `wait for  seconds` | `wait for 5 seconds` | Web and mobile apps |
-| Open a new tab | `open  in a new tab` | `open amazon.com in a new tab` | Web |
-| Switch tab | `switch to  tab` or `switch to  tab` | `switch to 2nd tab` | Web |
-| Close a tab | `close  tab` or `close  tab` | `close 2nd tab` | Web |
-| Scroll a set amount | `scroll by px` or `scroll by  percent` | `scroll by 100px` | Web (mobile apps scroll by count, not by pixels) |
-| Scroll a number of times | `scroll down  times` | `scroll down 3 times` | Web and mobile apps |
-| Assert text | `assert "" is visible` | `assert "Welcome Back!" is visible` | Web and mobile apps |
-| Enter an OTP | `enter OTP ""` | `enter OTP "1234"` | Mobile apps |
+| Open a URL | `go to <url>` or `open <url>` | `go to https://example.com` | Web |
+| Click | `click on <element>` | `click on login button` | Web and mobile apps |
+| Double or N-click | `double click <element>` or `click <element> <N> times` | `click the button 5 times` | Desktop web, mobile web, Android and iOS apps |
+| Right click | `right click on <element>` | `right click on the file row` | Desktop web only |
+| Long press | `long press <element> for <N> seconds` | `long press the menu icon for 3 seconds` | Desktop web, mobile web, Android and iOS apps |
+| Type text | `type "<text>" in <field>` | `type "2" in "username" input field` | Web and mobile apps |
+| Clear a field | `clear <field>` | `clear email input field` | Web and mobile apps |
+| Hover | `hover on <element>` | `hover on shop by category option` | Web |
+| Drag and drop | `drag "<item>" to "<target>"` | `drag "Card A" to "Column B"` | Desktop web, mobile web, Android and iOS apps |
+| Wait | `wait for <N> seconds` | `wait for 5 seconds` | Web and mobile apps |
+| Open a new tab | `open <url> in a new tab` | `open amazon.com in a new tab` | Web |
+| Switch tab | `switch to <position> tab` or `switch to <name> tab` | `switch to 2nd tab` | Web |
+| Close a tab | `close <position> tab` or `close <name> tab` | `close 2nd tab` | Web |
+| Scroll a set amount | `scroll by <N>px` or `scroll by <N> percent` | `scroll by 100px` | Web (mobile apps scroll by count, not by pixels) |
+| Scroll a number of times | `scroll down <N> times` | `scroll down 3 times` | Web and mobile apps |
+| Assert text | `assert "<text>" is visible` | `assert "Welcome Back!" is visible` | Web and mobile apps |
+| Enter an OTP | `enter OTP "<digits>"` | `enter OTP "1234"` | Mobile apps |
 | Hide the keyboard | `hide keyboard` | `hide keyboard` | Android apps |
-| Submit and close the keyboard | `type "" in  and press Enter` | `type "john@example.com" in the email field and press Enter` | iOS apps |
+| Submit and close the keyboard | `type "<text>" in <field> and press Enter` | `type "john@example.com" in the email field and press Enter` | iOS apps |
 | Dismiss a popup | `dismiss dialog` | `dismiss dialog` | Mobile apps |
 
 Drag and drop modes, sliders and confirmation gestures are covered in [Drag and Drop in KaneAI](/support/docs/kane-ai-drag-drop/). Keyboard, OTP, picker and scrolling patterns for native Android and iOS apps are in [Mobile App Testing Patterns](/support/docs/kaneai-kb-mobile-app-testing-patterns/).

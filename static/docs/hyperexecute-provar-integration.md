@@ -2,41 +2,6 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Step 2: Generate and Update the build.xml file",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "Shell",
-        "text": "\n"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Step 2: Generate and Update the build.xml file",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "Shell",
-        "text": "<\/fileset>"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Step 5: Configure YAML in your Test Suite",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "YAML",
-        "text": "---\nversion: 0.2\nglobalTimeout: 150\n\nrunson: win\n\nruntime:\n  language: java\n  version: \"11\"\n\nautosplit: false\n\nconcurrency: 4\n\nretryOnFailure: true\nmaxRetries: 2\n\nenv:\n  ProvarSecretsPassword: \n\npre:\n  - ls\n\npost:\n  - cat ./ANT/.lambdatestBuild.xml\n\nframework:\n name: provar\n discoveryType: test\n additional_args:\n  discoveryLevel: file # required"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Run the below command in your terminal at the root folder of the project",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "Shell",
-        "text": "./hyperexecute --config RELATIVE_PATH_OF_YOUR_YAML_FILE"
-      }
-    ],
-    "dateModified": "2026-09-09T19:10:37+05:30"
-  }) }}
-/>
-
 > Browser Providers section. Click on the + symbol to add a new Browser Provider. You will receive a pop-up to enter your configurations: Enter the Name for your new Browser Provider. Select the Type as TestMu AI Enter your TestMu AI User Name and Access Key Update all the browser options that you want to run your tests on. Update all the capabilities that you want to pass through the test. Click on Test Connection >> OK",
           "url": "https://www.testmuai.com/support/docs/hyperexecute-provar-integration/#step-1-configure-the-browser-provider-information"
         },
@@ -122,14 +87,14 @@ You have to generate the `build.xml` file using the Provar GUI. You can follow t
 <property name="provar.home" value="../ProvarHome"/>
 ```
 
-- Add the following tags inside your `build.xml` file. These tags should be present inside the `` tag as mentioned below:
+- Add the following tags inside your `build.xml` file. These tags should be present inside the `<project default="runtests">` tag as mentioned below:
 
 ```bash
 <property name="license.path" value="../licenseHyperexeute"/>
 <property name="unit.test" value="*.testcase" />
 ```
 
-- Under the `Run-Test-Case` tag, replace the `` tag with the following code:
+- Under the `Run-Test-Case` tag, replace the `<fileset>` tag with the following code:
 
 ```bash
 <fileset id="testcases" file="../${unit.test}" ></fileset>
@@ -182,8 +147,8 @@ globalTimeout: 150
 runson: win
 
 runtime:
-language: java
-version: "11"
+  language: java
+  version: "11"
 
 autosplit: false
 
@@ -193,19 +158,19 @@ retryOnFailure: true
 maxRetries: 2
 
 env:
-ProvarSecretsPassword: <ENTER_YOUR_PASSWORD>
+  ProvarSecretsPassword: <ENTER_YOUR_PASSWORD>
 
 pre:
-- ls
+  - ls
 
 post:
-- cat ./ANT/.lambdatestBuild.xml
+  - cat ./ANT/.lambdatestBuild.xml
 
 framework:
-name: provar
-discoveryType: test
-additional_args:
-discoveryLevel: file # required
+ name: provar
+ discoveryType: test
+ additional_args:
+  discoveryLevel: file # required
 ```
 
 ## Step 6: Execute your Test Suite

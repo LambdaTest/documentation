@@ -2,28 +2,7 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-\n    sdk-src<\/artifactId>\n    16.1.100<\/version>\n<\/dependency>"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Here's an example of how to configure your test framework to report results to ALM Octane",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "Java",
-        "text": "import com.hp.octane.integrations.OctaneSDK;\n\npublic class ALMOctaneReporter {\n\n    private static final String OCTANE_URL = \"https://your-octane-instance.com\";\n    private static final String SHARED_SPACE_ID = \"your-shared-space-id\";\n    private static final String WORKSPACE_ID = \"your-workspace-id\";\n    private static final String CLIENT_ID = \"your-client-id\";\n    private static final String CLIENT_SECRET = \"your-client-secret\";\n\n    public void reportTestResult(String testName, String status) {\n        // Initialize Octane SDK and report results\n        // Refer to ALM Octane SDK documentation for detailed implementation\n    }\n}"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Once your test scripts are configured with ALM Octane reporting, run them on TestMu AI",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "Java",
-        "text": "DesiredCapabilities capabilities = new DesiredCapabilities();\ncapabilities.setCapability(\"browserName\", \"Chrome\");\ncapabilities.setCapability(\"version\", \"latest\");\ncapabilities.setCapability(\"platform\", \"Windows 10\");\ncapabilities.setCapability(\"build\", \"ALM Octane Integration Build\");\ncapabilities.setCapability(\"name\", \"ALM Octane Test\");\n\nWebDriver driver = new RemoteWebDriver(\n    new URL(\"https://\" + username + \":\" + accessKey + \"@hub.lambdatest.com/wd/hub\"),\n    capabilities\n);\n\n// Your test code here\n// ALM Octane reporting happens automatically based on your script configuration"
-      }
-    ],
-    "dateModified": "2026-07-17T17:17:54+05:30"
-  }) }}
-/>
-
- Spaces > API Access Create a new API client with appropriate permissions Note down the Client ID and Client Secret",
+Spaces > API Access Create a new API client with appropriate permissions Note down the Client ID and Client Secret",
           "url": "https://www.testmuai.com/support/docs/alm-octane-integration/#step-1-set-up-alm-octane-api-credentials"
         },
         {
@@ -91,9 +70,9 @@ For Java-based projects using Maven, add the ALM Octane SDK dependency:
 
 ```xml
 <dependency>
-<groupId>com.microfocus.adm.almoctane.sdk</groupId>
-<artifactId>sdk-src</artifactId>
-<version>16.1.100</version>
+    <groupId>com.microfocus.adm.almoctane.sdk</groupId>
+    <artifactId>sdk-src</artifactId>
+    <version>16.1.100</version>
 </dependency>
 ```
 
@@ -110,16 +89,16 @@ import com.hp.octane.integrations.OctaneSDK;
 
 public class ALMOctaneReporter {
 
-private static final String OCTANE_URL = "https://your-octane-instance.com";
-private static final String SHARED_SPACE_ID = "your-shared-space-id";
-private static final String WORKSPACE_ID = "your-workspace-id";
-private static final String CLIENT_ID = "your-client-id";
-private static final String CLIENT_SECRET = "your-client-secret";
+    private static final String OCTANE_URL = "https://your-octane-instance.com";
+    private static final String SHARED_SPACE_ID = "your-shared-space-id";
+    private static final String WORKSPACE_ID = "your-workspace-id";
+    private static final String CLIENT_ID = "your-client-id";
+    private static final String CLIENT_SECRET = "your-client-secret";
 
-public void reportTestResult(String testName, String status) {
-// Initialize Octane SDK and report results
-// Refer to ALM Octane SDK documentation for detailed implementation
-}
+    public void reportTestResult(String testName, String status) {
+        // Initialize Octane SDK and report results
+        // Refer to ALM Octane SDK documentation for detailed implementation
+    }
 }
 ```
 
@@ -138,8 +117,8 @@ capabilities.setCapability("build", "ALM Octane Integration Build");
 capabilities.setCapability("name", "ALM Octane Test");
 
 WebDriver driver = new RemoteWebDriver(
-new URL("https://" + username + ":" + accessKey + "@hub.lambdatest.com/wd/hub"),
-capabilities
+    new URL("https://" + username + ":" + accessKey + "@hub.lambdatest.com/wd/hub"),
+    capabilities
 );
 
 // Your test code here

@@ -2,40 +2,6 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-'',\n  'fullPage' => true,\n  'pageCount' => 15  # Minimum 1, Maximum 20\n}\ndriver.execute(\"smartui.takeScreenshot\", config)"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Code sample 8",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "C#",
-        "text": "var config = new Dictionary {\n  {\"screenshotName\", \"\"},\n  {\"fullPage\", true},\n  {\"pageCount\", 15}  // Minimum 1, Maximum 20\n};\ndriver.Execute(\"smartui.takeScreenshot\", config);"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Set your Project Token as an environment variable before running tests",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "Shell",
-        "text": "export PROJECT_TOKEN=\"your_project_token\""
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Code sample 10",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "Shell",
-        "text": "set PROJECT_TOKEN=your_project_token"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Code sample 11",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "PowerShell",
-        "text": "$env:PROJECT_TOKEN=\"your_project_token\""
-      }
-    ],
-    "dateModified": "2026-08-04T13:20:08+05:30"
-  }) }}
-/>
 Appium is an open-source tool for automating mobile application testing. It allows developers and testers to write tests for native, hybrid, and mobile web applications across multiple platforms, such as iOS and Android, using a single codebase.
 
 TestMu AI SmartUI supports Appium automation tests for mobile applications through two integration methods:
@@ -112,36 +78,36 @@ For apps with scrolling functionality, you can capture full-page screenshots:
 
 ```javascript
 let config = {
-screenshotName: '<Name of your screenshot>',
-fullPage: true,
-pageCount: 15   // Minimum 1, Maximum 20
+  screenshotName: '<Name of your screenshot>',
+  fullPage: true,
+  pageCount: 15   // Minimum 1, Maximum 20
 };
 await driver.execute("smartui.takeScreenshot", config);
 ```
 
 ```python
 config = {
-'screenshotName': '<Your Screenshot Name>',
-'fullPage': True,
-'pageCount': 15  # Minimum 1, Maximum 20
+  'screenshotName': '<Your Screenshot Name>',
+  'fullPage': True,
+  'pageCount': 15  # Minimum 1, Maximum 20
 }
 driver.execute("smartui.takeScreenshot", config)
 ```
 
 ```ruby
 config = {
-'screenshotName' => '<Your Screenshot Name>',
-'fullPage' => true,
-'pageCount' => 15  # Minimum 1, Maximum 20
+  'screenshotName' => '<Your Screenshot Name>',
+  'fullPage' => true,
+  'pageCount' => 15  # Minimum 1, Maximum 20
 }
 driver.execute("smartui.takeScreenshot", config)
 ```
 
 ```csharp
 var config = new Dictionary<string, object> {
-{"screenshotName", "<Your Screenshot Name>"},
-{"fullPage", true},
-{"pageCount", 15}  // Minimum 1, Maximum 20
+  {"screenshotName", "<Your Screenshot Name>"},
+  {"fullPage", true},
+  {"pageCount", 15}  // Minimum 1, Maximum 20
 };
 driver.Execute("smartui.takeScreenshot", config);
 ```

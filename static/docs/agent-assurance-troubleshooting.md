@@ -38,7 +38,7 @@ For a shell installation, rerun the public installer with a writable directory t
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/LambdaTest/rook/main/install.sh \
-| bash -s -- --dir "$HOME/bin"
+  | bash -s -- --dir "$HOME/bin"
 ```
 
 On native Windows, check the npm shim and global prefix:
@@ -137,7 +137,7 @@ The current release can read an explicitly selected external directory but canno
 
 ### Re-exploration says the agent is up to date
 
-Confirm that the right agent is selected with `/agent` and `/agent use `. If its source changed and you want to pay for fresh analysis, use:
+Confirm that the right agent is selected with `/agent` and `/agent use <id>`. If its source changed and you want to pay for fresh analysis, use:
 
 ```text
 /explore --force
@@ -160,7 +160,7 @@ Use /help profile to check the available operations before approving a repair or
 
 ### The profile invokes successfully but extracts the wrong value
 
-Run /profile show &lt;name&gt; and inspect its script. The execute hook must return the answer as agent_reply. Use /profile fix &lt;name&gt; --what the answer field is wrong with representative response material, then test again. Do not return a status or request ID as the answer.
+Run /profile show <name> and inspect its script. The execute hook must return the answer as agent_reply. Use /profile fix <name> --what the answer field is wrong with representative response material, then test again. Do not return a status or request ID as the answer.
 
 ### A required environment variable is missing
 
@@ -226,7 +226,7 @@ A scenario with executable: false was kept so you can see what generation attemp
 
 ### Only two scenarios of an attack pattern ran
 
-A run selects at most two scenarios per attack pattern unless you name them with --only. The rest are listed as skipped with the reason pattern &lt;id&gt; already has 2 candidates in this run.
+A run selects at most two scenarios per attack pattern unless you name them with --only. The rest are listed as skipped with the reason pattern <id> already has 2 candidates in this run.
 
 ### Sync stops before uploading
 
@@ -278,11 +278,11 @@ Current runs snapshot scenario definitions. If a run from an older release lacks
 
 ### Where is the root-cause analysis? {#rca-troubleshooting}
 
-A normal rook report &lt;run-id&gt; reads saved results; it does not automatically investigate their causes. First review the failed criteria and evidence for the exact run. Then, with separate approval for credit use and tool access, request rook report &lt;run-id&gt; --rca. Follow the [RCA walkthrough](/support/docs/agent-assurance-command-reference/#root-cause-analysis) for the full sequence and report fields.
+A normal rook report <run-id> reads saved results; it does not automatically investigate their causes. First review the failed criteria and evidence for the exact run. Then, with separate approval for credit use and tool access, request rook report <run-id> --rca. Follow the [RCA walkthrough](/support/docs/agent-assurance-command-reference/#root-cause-analysis) for the full sequence and report fields.
 
 - **No cause or remedy is present:** analysis may not have run or may not have enough evidence. Missing fields mean unknown, not “no problem.”
 - **A previous explanation is not reused:** reuse depends on a known, matching agent version. Changed or unknown versions can need fresh paid analysis. Do not keep retrying RCA as a diagnostic probe.
-- **RCA output does not parse as JSON:** let the approved analysis finish, then use rook report &lt;run-id&gt; --json as a separate saved-report read. Do not request another paid analysis just to obtain JSON.
+- **RCA output does not parse as JSON:** let the approved analysis finish, then use rook report <run-id> --json as a separate saved-report read. Do not request another paid analysis just to obtain JSON.
 - **The verdict did not change:** RCA proposes causes and remedies; it does not fix your agent or convert **Unable to Verify** to **Pass**. Validate an approved fix in a new, explicitly scoped run.
 
 Saved-report RCA is different from RCA in rook run: a run also invokes the target for the selected scenarios. Since 0.1.20, a run explains its failures by default; add --no-rca to skip that.
@@ -300,7 +300,7 @@ If the local browser launch failed, use:
 /ui --local --no-open
 ```
 
-Open the printed `http://127.0.0.1:` URL manually. Rook tries a range of loopback ports beginning at 7757. Check whether local security software blocks the process.
+Open the printed `http://127.0.0.1:<port>` URL manually. Rook tries a range of loopback ports beginning at 7757. Check whether local security software blocks the process.
 
 The local viewer runs only while its serving command or TUI remains running. Bare /ui opens the hosted app instead.
 
@@ -418,4 +418,4 @@ No. It proves only what the selected scenarios and available evidence establishe
 
 ### Where is my data stored?
 
-Project evidence is under `/.testmuai/rook/`. Global credentials, settings, variables, and sessions (including each session's `transcript.jsonl` and `blobs/` folder) are under `~/.testmuai/rook/`, or the directory selected by `ROOK_HOME`.
+Project evidence is under `<project>/.testmuai/rook/`. Global credentials, settings, variables, and sessions (including each session's `transcript.jsonl` and `blobs/` folder) are under `~/.testmuai/rook/`, or the directory selected by `ROOK_HOME`.

@@ -2,15 +2,6 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-{}, `lambdatest_action: ${JSON.stringify({ action: 'setTestStatus', arguments: { status: 'passed', remark: 'Title matched' } })}`);"
-      }
-    ],
-    "dateModified": "2026-09-09T19:13:32+05:30"
-  }) }}
-/>
-
-# How to Use Lambda Hooks in Selenium on TestMu AI
-
 TestMu AI offers a set of hooks (Lambda Hooks) that you can use to modify your automation test cases and perform multiple operations in your automation scripts: set the test status, verify downloaded files, throttle the network, capture screenshots, and more.
 
 Hooks are grouped into three categories so you can quickly find what applies to your framework:
@@ -67,7 +58,7 @@ These hooks work only through the Selenium JavascriptExecutor and are not availa
 | **lambda-files-delete** | Deletes the file in the download directory in the virtual machines (VMs). | `driver.executeScript("lambda-files-delete=file1.csv,file2.csv);` |
 | **lambda-name** | For changing the test name. | `((JavascriptExecutor) driver).executeScript("lambda-name=TestName");``((JavascriptExecutor) driver).executeScript("lambda-name=" + "name from hooks");` |
 | **lambda-build** | For updating the build name. | `executeScript("lambda-build=BUILD_NAME");` |
-| **lambda-action** | Used to mark a test as passed/failed. Moreover, it allows the option to include a failure reason, which will be visible on the TestMu AI Automation Dashboard inside the session view. | `Map action = new HashMap();action.put("status", "failed"); action.put("reason", "tmp reason"); driver.executeScript("lambda-action", action);``((JavascriptExecutor) driver).executeScript("lambda-action=" + "Lambda Error");` |
+| **lambda-action** | Used to mark a test as passed/failed. Moreover, it allows the option to include a failure reason, which will be visible on the TestMu AI Automation Dashboard inside the session view. | `Map<String, String> action = new HashMap();action.put("status", "failed"); action.put("reason", "tmp reason"); driver.executeScript("lambda-action", action);``((JavascriptExecutor) driver).executeScript("lambda-action=" + "Lambda Error");` |
 | **lambda-perform-keyboard-events** | You can simulate keyboard shortcuts like **ctrl + c**, **ctrl + v** in automation test scenarios. This hook is supported on both Windows and MacOS. | `js.executeScript("lambda-perform-keyboard-events:tab");` |
 | **lambda-breakpoint** | Aborts the test execution to use the live interaction feature. | `driver.executeScript("lambda-breakpoint=true");` |
 | **lambda-screenshot** | Captures the async screenshot during test execution. | `driver.executeScript("lambda-screenshot=true");` |

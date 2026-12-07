@@ -91,7 +91,7 @@ Archived test cases are left out of a copy. See [Archive and Restore Test Cases]
 
 ### How copies are named
 
-Each copy is named `Copy of `. If a run with that name already exists in the destination folder, a number is added, for example `Copy of Regression Suite (2)`. A run with the same name in a *different* folder does not count as a clash.
+Each copy is named `Copy of <original name>`. If a run with that name already exists in the destination folder, a number is added, for example `Copy of Regression Suite (2)`. A run with the same name in a *different* folder does not count as a clash.
 
 Very long names are shortened so the copy stays within the title length limit, and the `Copy of` prefix is always kept.
 

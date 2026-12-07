@@ -2,37 +2,6 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-\"your build name\",\n    \"name\" => \"your test name\",\n    \"platform\" => \"Windows 10\",\n    \"browserName\" => \"Chrome\",\n    \"version\" => \"latest\"\n);"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Clone the Behat sample GitHub project",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "Shell",
-        "codeRepository": "https://github.com/LambdaTest/behat-selenium-sample",
-        "text": "git clone https://github.com/LambdaTest/behat-selenium-sample\ncd behat-selenium-sample"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Set your browser and OS in the Behat config",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "YAML",
-        "text": "default:\n  context:\n    parameters:\n      lambdatest:\n        server: \"hub.lambdatest.com\"\n        user: \"YOUR_LAMBDATEST_USERNAME\"\n        key: \"YOUR_LAMBDATEST_ACCESS_KEY\"\n        capabilities:\n          build: \"behat-selenium-sample\"\n          name: \"single-behat-test\"\n        environments:\n          - browserName: chrome\n            version: 71.0\n            platform: Win10"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Install dependencies and run a single test, or in parallel",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "Shell",
-        "text": "composer install\ncomposer single\ncomposer parallel"
-      }
-    ],
-    "dateModified": "2026-09-09T19:13:32+05:30"
-  }) }}
-/>
-
-# How to Run Selenium Tests With PHP on TestMu AI
-
 Run your PHP Selenium tests on the TestMu AI cloud grid across 10,000+ browser/device combinations. The setup is the same for every framework: you connect to the grid and pass your capabilities. This guide covers that shared flow once, then gives you a per-framework quickstart in the tabs below.
 
 ## Prerequisites
@@ -76,11 +45,11 @@ Every framework below connects to the grid and passes your browser and OS choice
 
 ```php
 $capabilities = array(
-"build" => "your build name",
-"name" => "your test name",
-"platform" => "Windows 10",
-"browserName" => "Chrome",
-"version" => "latest"
+    "build" => "your build name",
+    "name" => "your test name",
+    "platform" => "Windows 10",
+    "browserName" => "Chrome",
+    "version" => "latest"
 );
 ```
 
@@ -105,19 +74,19 @@ cd behat-selenium-sample
 
 ```yaml title="behat.yml"
 default:
-context:
-parameters:
-lambdatest:
-server: "hub.lambdatest.com"
-user: "YOUR_LAMBDATEST_USERNAME"
-key: "YOUR_LAMBDATEST_ACCESS_KEY"
-capabilities:
-build: "behat-selenium-sample"
-name: "single-behat-test"
-environments:
-- browserName: chrome
-version: 71.0
-platform: Win10
+  context:
+    parameters:
+      lambdatest:
+        server: "hub.lambdatest.com"
+        user: "YOUR_LAMBDATEST_USERNAME"
+        key: "YOUR_LAMBDATEST_ACCESS_KEY"
+        capabilities:
+          build: "behat-selenium-sample"
+          name: "single-behat-test"
+        environments:
+          - browserName: chrome
+            version: 71.0
+            platform: Win10
 ```
 
 The `user` and `key` values are read from the `LT_USERNAME` and `LT_ACCESS_KEY` environment variables you set in the [Set Your Credentials](#set-your-credentials) section.
@@ -150,11 +119,11 @@ cd php-laravel-dusk-todo
 
 ```php
 $capabilities = array(
-"build" => "LaravelDusk Build",
-"name" => "LaravelDusk Build",
-"platform" => "Windows 10",
-"browserName" => "Chrome",
-"version" => "latest"
+    "build" => "LaravelDusk Build",
+    "name" => "LaravelDusk Build",
+    "platform" => "Windows 10",
+    "browserName" => "Chrome",
+    "version" => "latest"
 );
 ```
 
@@ -186,19 +155,19 @@ cd codeception-selenium-sample
 ```yaml title="acceptance.suite.yml"
 class_name: AcceptanceTester
 modules:
-enabled:
-- WebDriver:
-url: 'https://lambdatest.github.io/sample-todo-app/'
-host: '{username}:{token}@hub.lambdatest.com'
-port: 80
-browser: chrome
-capabilities:
-name: 'Codeception Example'
-build: '1.0'
-browserName: 'Chrome'
-platform: 'Windows 10'
-version: '71.0'
-tunnel: false # set to true to route traffic through your local machine
+  enabled:
+    - WebDriver:
+        url: 'https://lambdatest.github.io/sample-todo-app/'
+        host: '{username}:{token}@hub.lambdatest.com'
+        port: 80
+        browser: chrome
+        capabilities:
+          name: 'Codeception Example'
+          build: '1.0'
+          browserName: 'Chrome'
+          platform: 'Windows 10'
+          version: '71.0'
+          tunnel: false # set to true to route traffic through your local machine
 ```
 
 In the `host` value, `{username}` and `{token}` are your `LT_USERNAME` and `LT_ACCESS_KEY` environment variables set in the [Set Your Credentials](#set-your-credentials) section.
@@ -230,11 +199,11 @@ cd Php-PhpUnit-Selenium
 
 ```php
 $capabilities = array(
-"build" => "Sample PHPUnit Build",
-"name" => "Sample PHPUnit Test",
-"platform" => "Windows 10",
-"browserName" => "Chrome",
-"version" => "latest"
+    "build" => "Sample PHPUnit Build",
+    "name" => "Sample PHPUnit Test",
+    "platform" => "Windows 10",
+    "browserName" => "Chrome",
+    "version" => "latest"
 );
 ```
 

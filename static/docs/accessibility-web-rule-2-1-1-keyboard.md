@@ -20,12 +20,12 @@ Users who cannot use a mouse, including people who rely on switch devices, voice
 
 - custom dropdowns or modals that respond only to mouse clicks
 - drag-and-drop interfaces with no keyboard alternative
-- `` or `` elements used as buttons without `tabindex` or keyboard event handlers
+- `<div>` or `<span>` elements used as buttons without `tabindex` or keyboard event handlers
 - interactive components that require hover to reveal sub-menus
 
 ## Remediation guidance
 
-- use native interactive elements (``, ``, ``) whenever possible
+- use native interactive elements (`<button>`, `<a>`, `<select>`) whenever possible
 - add `tabindex="0"` and keyboard event listeners to custom interactive widgets
 - provide keyboard-equivalent actions for drag-and-drop, swipe, and hover interactions
 - test the entire flow using only the keyboard (Tab, Enter, Space, Escape, arrows)

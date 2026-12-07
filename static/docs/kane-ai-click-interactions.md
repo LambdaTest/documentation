@@ -72,8 +72,8 @@ While the session is in the **Authoring Steps** state, the capture layer classif
 
 | Gesture | Rule |
 |---------|------|
-| Tap | Touch &lt; 1 second, no movement |
-| **Long Press** | **Touch ≥ 1 second, no movement (&lt; 10 px drift)** |
+| Tap | Touch < 1 second, no movement |
+| **Long Press** | **Touch ≥ 1 second, no movement (< 10 px drift)** |
 | Swipe | Movement ≥ 10 px |
 | Drag | Hold ≥ 1 second + Movement ≥ 10 px |
 

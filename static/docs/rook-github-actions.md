@@ -96,55 +96,55 @@ Save this as `.github/workflows/rook-assurance.yml`. [Download the workflow](/su
 ```yaml
 name: Rook assurance
 on:
-workflow_dispatch:
+  workflow_dispatch:
 permissions:
-contents: read
+  contents: read
 concurrency:
-group: rook-assurance
-cancel-in-progress: false
+  group: rook-assurance
+  cancel-in-progress: false
 jobs:
-assurance:
-if: github.ref == 'refs/heads/main'
-runs-on: ubuntu-24.04
-timeout-minutes: 30
-environment: rook-assurance
-env:
-ROOK_ENV: prod
-ROOK_HOME: ${{ runner.temp }}/rook-home
-ROOK_PROJECT_ID: ${{ vars.ROOK_PROJECT_ID }}
-ROOK_AGENT_ID: ${{ vars.ROOK_AGENT_ID }}
-ROOK_PROFILE: ${{ vars.ROOK_PROFILE }}
-ROOK_SCENARIO_IDS: ${{ vars.ROOK_SCENARIO_IDS }}
-ROOK_ALLOW_RULES: ${{ vars.ROOK_ALLOW_RULES }}
-ROOK_RUN_NAME: github-${{ github.run_id }}-${{ github.run_attempt }}
-steps:
-- uses: actions/checkout@v7
-with:
-persist-credentials: false
-- name: Install pinned public Rook CLI
-shell: bash
-run: |
-set -euo pipefail
-curl -fsSL https://raw.githubusercontent.com/LambdaTest/rook/main/install.sh \
--o "$RUNNER_TEMP/install-rook.sh"
-bash "$RUNNER_TEMP/install-rook.sh" --version 0.1.26 --dir "$RUNNER_TEMP/rook-bin"
-echo "$RUNNER_TEMP/rook-bin" >> "$GITHUB_PATH"
-command -v jq
-- name: Run the reviewed suite
-shell: bash
-env:
-LT_USERNAME: ${{ secrets.LT_USERNAME }}
-LT_ACCESS_KEY: ${{ secrets.LT_ACCESS_KEY }}
-AGENT_TOKEN: ${{ secrets.AGENT_TOKEN }}
-run: bash ci/rook-ci.sh
-- name: Preserve results even on failure
-if: always()
-uses: actions/upload-artifact@v7
-with:
-name: rook-${{ github.run_id }}-${{ github.run_attempt }}
-path: rook-results/
-if-no-files-found: warn
-retention-days: 7
+  assurance:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment: rook-assurance
+    env:
+      ROOK_ENV: prod
+      ROOK_HOME: ${{ runner.temp }}/rook-home
+      ROOK_PROJECT_ID: ${{ vars.ROOK_PROJECT_ID }}
+      ROOK_AGENT_ID: ${{ vars.ROOK_AGENT_ID }}
+      ROOK_PROFILE: ${{ vars.ROOK_PROFILE }}
+      ROOK_SCENARIO_IDS: ${{ vars.ROOK_SCENARIO_IDS }}
+      ROOK_ALLOW_RULES: ${{ vars.ROOK_ALLOW_RULES }}
+      ROOK_RUN_NAME: github-${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Install pinned public Rook CLI
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/LambdaTest/rook/main/install.sh \
+            -o "$RUNNER_TEMP/install-rook.sh"
+          bash "$RUNNER_TEMP/install-rook.sh" --version 0.1.26 --dir "$RUNNER_TEMP/rook-bin"
+          echo "$RUNNER_TEMP/rook-bin" >> "$GITHUB_PATH"
+          command -v jq
+      - name: Run the reviewed suite
+        shell: bash
+        env:
+          LT_USERNAME: ${{ secrets.LT_USERNAME }}
+          LT_ACCESS_KEY: ${{ secrets.LT_ACCESS_KEY }}
+          AGENT_TOKEN: ${{ secrets.AGENT_TOKEN }}
+        run: bash ci/rook-ci.sh
+      - name: Preserve results even on failure
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: rook-${{ github.run_id }}-${{ github.run_attempt }}
+          path: rook-results/
+          if-no-files-found: warn
+          retention-days: 7
 ```
 
 Change the `main` branch condition if your reviewed default branch has another name. The manual trigger avoids exposing credentials to untrusted pull-request code. Do not replace it with `pull_request_target` plus a checkout of an untrusted PR. Serialize jobs that share test fixtures.
@@ -185,7 +185,7 @@ Use trusted artifacts in an isolated copy of the reviewed workspace; inspect arc
 
 The gate prints the run ID and saves `run.json`, `report.json`, and, when a run directory exists, `evidence.tar.gz`. Keep failure output too. The archive contains this agent's run folders, not `ROOK_HOME`; a clean checkout avoids including earlier runs. Set retention and access controls because target responses and evidence can contain sensitive data.
 
-To investigate locally, restore the reviewed checkout and extract the **trusted** evidence archive at its repository root, preserving the `.testmuai/rook/projects/…` hierarchy. Select the matching project and agent, then run `rook report  --json` or `rook ui --local`. Open the run's scenario, read **Acceptance criteria**, and choose **Request**, **Response**, **Verdict**, or **Artefacts** in **Evidence**. Keep the full archive: hook records, snapshots, and nested files are not all listed in the drawer. See the [earlier local layout](/support/docs/rook-web-ui/#earlier-local-ui) if your CLI predates this viewer.
+To investigate locally, restore the reviewed checkout and extract the **trusted** evidence archive at its repository root, preserving the `.testmuai/rook/projects/…` hierarchy. Select the matching project and agent, then run `rook report <run-id> --json` or `rook ui --local`. Open the run's scenario, read **Acceptance criteria**, and choose **Request**, **Response**, **Verdict**, or **Artefacts** in **Evidence**. Keep the full archive: hook records, snapshots, and nested files are not all listed in the drawer. See the [earlier local layout](/support/docs/rook-web-ui/#earlier-local-ui) if your CLI predates this viewer.
 
 For uploaded results, open [Rook projects](https://rook.lambdatest.com/projects) → project → agent → Runs → run → scenario. Match the run ID before choosing **Response**, **Verdict**, or **Artefacts** in the **Evidence** drawer. A hosted record is useful for sharing, but the pipeline's validated report determines the gate.
 

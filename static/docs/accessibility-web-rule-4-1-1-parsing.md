@@ -16,14 +16,14 @@ The scanner validates HTML for duplicate IDs, malformed nesting, unclosed elemen
 
 ## Why it matters
 
-Duplicate IDs break `aria-labelledby`, `aria-describedby`, and `` associations, causing assistive technology to reference the wrong element. Malformed markup can also cause screen readers to skip or misinterpret content.
+Duplicate IDs break `aria-labelledby`, `aria-describedby`, and `<label for>` associations, causing assistive technology to reference the wrong element. Malformed markup can also cause screen readers to skip or misinterpret content.
 
 ## Common failure patterns
 
 - multiple elements sharing the same `id` attribute
-- unclosed ``, ``, or `` elements that shift the DOM tree
+- unclosed `<div>`, `<span>`, or `<li>` elements that shift the DOM tree
 - duplicate attributes on the same element
-- improperly nested interactive elements (e.g., `` inside ``)
+- improperly nested interactive elements (e.g., `<a>` inside `<button>`)
 
 ## Remediation guidance
 

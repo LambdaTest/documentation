@@ -2,104 +2,6 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-\n\n\n```java title=\"This is a sample for your configuration for Java to ignore by Class\"\nList cssclass = Arrays.asList(\"\");\nMap options = new HashMap<>();\nMap> ignore = new HashMap<>();\nignore.put(\"class\", cssclass);\noptions.put(\"ignoreDOM\", ignore);\n\ndriver.get(\"Required URL\");\nSmartUISnapshot.smartuiSnapshot(driver, \"Screenshot Name\", options);"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Code sample 9",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "text",
-        "text": "\n<\/TabItem>\n\n\n\n```java title=\"This is a sample for your configuration for Java to ignore by CSS Selector\"\nList selector = Arrays.asList(\"\");\nMap options = new HashMap<>();\nMap> ignore = new HashMap<>();\nignore.put(\"cssSelector\", selector);\noptions.put(\"ignoreDOM\", ignore);\n\ndriver.get(\"Required URL\");\nSmartUISnapshot.smartuiSnapshot(driver, \"Screenshot Name\", options);"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Code sample 10",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "text",
-        "text": "\n<\/TabItem>\n\n\n```java title=\"This is a sample for your configuration for Java to select by Class\"\nList cssclass = Arrays.asList(\"\");\nMap options = new HashMap<>();\nMap> select = new HashMap<>();\nselect.put(\"class\", cssclass);\noptions.put(\"selectDOM\", select);\n\ndriver.get(\"Required URL\");\nSmartUISnapshot.smartuiSnapshot(driver, \"Screenshot Name\", options);"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Code sample 11",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "text",
-        "text": "\n<\/TabItem>\n\n\n\n```java title=\"This is a sample for your webhook configuration for Java to select by CSS Selector\"\nList selector = Arrays.asList(\"\");\nMap options = new HashMap<>();\nMap> select = new HashMap<>();\nselect.put(\"cssSelector\", selector);\noptions.put(\"selectDOM\", select);\n\ndriver.get(\"Required URL\");\nSmartUISnapshot.smartuiSnapshot(driver, \"Screenshot Name\", options);"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "For capturing the screenshot of a specific element",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "text",
-        "text": "\n<\/TabItem>\n\n\n```java title=\"This is a sample for your configuration for Java to capture an element by Class\"\nHashMap options = new HashMap<>();\nHashMap locator = new HashMap<>();\noptions.put(\"element\", locator);\nlocator.put(\"class\", \"Required Class\");\ndriver.get(\"Required URL\");\nSmartUISnapshot.smartuiSnapshot(driver, \"Screenshot Name\", options);"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Code sample 13",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "text",
-        "text": "\n<\/TabItem>\n\n\n\n```java title=\"This is a sample for your configuration for Java to capture an element by CSS Selector\"\nHashMap options = new HashMap<>();\nHashMap locator = new HashMap<>();\noptions.put(\"element\", locator);\nlocator.put(\"cssSelector\", \"Required Selector\");\ndriver.get(\"Required URL\");\nSmartUISnapshot.smartuiSnapshot(driver, \"Screenshot Name\", options);"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Code sample 14",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "text",
-        "text": "\n## Best Practices\n\n\n\n\n**Screenshot Naming**\n\n- Use descriptive, consistent names for screenshots\n- Include page/component name in screenshot names\n- Avoid special characters that might cause issues\n- Use consistent naming conventions across your test suite\n\n**Example:**\n```java\nSmartUISnapshot.smartuiSnapshot(driver, \"HomePage-Header\");\nSmartUISnapshot.smartuiSnapshot(driver, \"ProductPage-MainContent\");"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Best Practices",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "Java",
-        "text": "page.navigate(\"https://example.com\");\npage.waitForSelector(\"#main-content\", new Page.WaitForSelectorOptions().setState(WaitForSelectorState.VISIBLE));\nSmartUISnapshot.smartuiSnapshot(driver, \"Page Loaded\");"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Verify PROJECT_TOKEN is set correctly",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "Shell",
-        "text": "   echo $PROJECT_TOKEN"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Verify SmartUI CLI is installed",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "Shell",
-        "text": "   npx smartui --version"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Add explicit waits before screenshots",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "Java",
-        "text": "   page.waitForSelector(#content\", new Page.WaitForSelectorOptions().setState(WaitForSelectorState.VISIBLE));\n   page.waitForLoadState(LoadState.NETWORKIDLE);"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Enable JavaScript in configuration",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "JSON",
-        "text": "   {\n     \"enableJavaScript\": true\n   }"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Try different port if default is in use",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "Shell",
-        "text": "   npx smartui exec -P 5000 -- "
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Clear Maven cache",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "Shell",
-        "text": "   mvn clean"
-      }
-    ],
-    "dateModified": "2026-09-09T19:10:37+05:30"
-  }) }}
-/>
-
 = v4.x.x, upgrade your Node.js version to v20.3 or above.",
           "url": "https://www.testmuai.com/support/docs/smartui-playwright-java-sdk/#step-3-install-the-dependencies"
         },
@@ -207,37 +109,37 @@ Once, the configuration file will be created, you will be seeing the default con
 
 ```json title="/smartui-sdk-project/.smartui.json"
 {
-"web": {
-"browsers": [
-"chrome",
-"firefox",
-"safari",
-"edge"
-],
-"viewports": [
-[
-1920
-],
-[
-1366
-],
-[
-1028
-]
-] // Full Page screenshots are captured by default for web viewports
-},
-"mobile": {
-"devices": [
-"iPhone 14",  //iPhone 14 viewport
-"Galaxy S24"  //Galaxy S24 viewport
-],
-"fullPage": true, //Full Page is true by default for mobile viewports
-"orientation": "portrait" //Change to "landscape" for landscape snapshot
-},
-"waitForTimeout": 1000, //Optional (Should only be used in case lazy-loading/async components are present)
-"waitForPageRender": 50000, //Optional (Should only be used in case of websites which take more than 30s to load)
-"enableJavaScript": false, //Enable javascript for all the screenshots of the project
-"allowedHostnames": [] //Additional hostnames to capture assets from
+  "web": {
+    "browsers": [
+      "chrome",
+      "firefox",
+      "safari",
+      "edge"
+    ],
+    "viewports": [
+      [
+        1920
+      ],
+      [
+        1366
+      ],
+      [
+        1028
+      ]
+    ] // Full Page screenshots are captured by default for web viewports
+  },
+  "mobile": {
+    "devices": [
+      "iPhone 14",  //iPhone 14 viewport
+      "Galaxy S24"  //Galaxy S24 viewport
+    ],
+    "fullPage": true, //Full Page is true by default for mobile viewports
+    "orientation": "portrait" //Change to "landscape" for landscape snapshot
+  },
+  "waitForTimeout": 1000, //Optional (Should only be used in case lazy-loading/async components are present)
+  "waitForPageRender": 50000, //Optional (Should only be used in case of websites which take more than 30s to load)
+  "enableJavaScript": false, //Enable javascript for all the screenshots of the project
+  "allowedHostnames": [] //Additional hostnames to capture assets from
 }
 ```
 **Advanced options in SmartUI configuration**
@@ -419,36 +321,36 @@ If you encounter difficulties loading interactive elements that appear on scroll
 
 @Test
 public void basicTest() throws Exception {
-System.out.println("Loading Url");
-driver.get("Required URL");
-quickScrollToBottom();
+    System.out.println("Loading Url");
+    driver.get("Required URL");
+    quickScrollToBottom();
 
-SmartUISnapshot.smartuiSnapshot(driver, "Screenshot Name");
-Thread.sleep(5000); // wait for 5 seconds
-System.out.println("Test Finished");
+    SmartUISnapshot.smartuiSnapshot(driver, "Screenshot Name");
+    Thread.sleep(5000); // wait for 5 seconds
+    System.out.println("Test Finished");
 }
 
 public void quickScrollToBottom() throws InterruptedException {
-long lastHeight = ((Number) ((JavascriptExecutor) driver).executeScript("return document.body.scrollHeight")).longValue();
-while (true) {
-((JavascriptExecutor) driver).executeScript("window.scrollTo(0, document.body.scrollHeight);");
-Thread.sleep(2000);
+    long lastHeight = ((Number) ((JavascriptExecutor) driver).executeScript("return document.body.scrollHeight")).longValue();
+    while (true) {
+        ((JavascriptExecutor) driver).executeScript("window.scrollTo(0, document.body.scrollHeight);");
+        Thread.sleep(2000);
 
-long newHeight = ((Number) ((JavascriptExecutor) driver).executeScript("return document.body.scrollHeight")).longValue();
-if (newHeight == lastHeight) {
-break;
-}
-lastHeight = newHeight;
-}
-((JavascriptExecutor) driver).executeScript("window.scrollTo(0, 0);");
-Thread.sleep(1000); // wait for 1 second
+        long newHeight = ((Number) ((JavascriptExecutor) driver).executeScript("return document.body.scrollHeight")).longValue();
+        if (newHeight == lastHeight) {
+            break;
+        }
+        lastHeight = newHeight;
+    }
+    ((JavascriptExecutor) driver).executeScript("window.scrollTo(0, 0);");
+    Thread.sleep(1000); // wait for 1 second
 }
 
 @AfterMethod
 public void tearDown() {
-if (driver != null) {
-driver.quit();
-}
+    if (driver != null) {
+        driver.quit();
+    }
 }
 }
 ```
@@ -563,7 +465,7 @@ page.waitForLoadState(LoadState.NETWORKIDLE);
 2. Enable JavaScript in configuration:
 ```json
 {
-"enableJavaScript": true
+  "enableJavaScript": true
 }
 ```
 

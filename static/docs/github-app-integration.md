@@ -161,7 +161,7 @@ Your final repository structure should look like this:
 your-repo/
 ├── .lambdatest/
 │   └── config.yaml          # LambdaTest configuration
-└── agent.md             # Optional file for custom instructions to enhance responses
+    └── agent.md             # Optional file for custom instructions to enhance responses
 ├── src/                     # Your application source code
 ├── README.md                # Detailed project documentation (used by AI)
 └── ... other project files
@@ -220,11 +220,11 @@ You can extend any trigger command with optional parameters to customize test ex
 
 | Parameter | Description |
 |-----------|-------------|
-| `--url ` | Overrides the `test_url` set in `.lambdatest/config.yaml` for this PR. Useful for ephemeral preview environments where the deployment URL changes per PR. |
-| `--tunnel ` | Routes test traffic through a named TestMu AI tunnel. Required when testing against a locally hosted or privately accessible environment that is not publicly reachable. |
-| `--config ` | Overrides the configuration for this run. Pass the configuration name as shown in Test Manager, wrapping multi-word names in double quotes (for example, `--config "Chrome on Windows"`). A purely numeric value is treated as a legacy configuration ID. |
-| `--max-scenarios ` | Overrides `scenario_limit` for this run. Accepts a value between **1 and 20**. |
-| `--max-test-cases ` | Overrides `test_cases_per_scenario` for this run. Accepts a value between **1 and 20**. |
+| `--url <test_url>` | Overrides the `test_url` set in `.lambdatest/config.yaml` for this PR. Useful for ephemeral preview environments where the deployment URL changes per PR. |
+| `--tunnel <tunnel_name>` | Routes test traffic through a named TestMu AI tunnel. Required when testing against a locally hosted or privately accessible environment that is not publicly reachable. |
+| `--config <name>` | Overrides the configuration for this run. Pass the configuration name as shown in Test Manager, wrapping multi-word names in double quotes (for example, `--config "Chrome on Windows"`). A purely numeric value is treated as a legacy configuration ID. |
+| `--max-scenarios <N>` | Overrides `scenario_limit` for this run. Accepts a value between **1 and 20**. |
+| `--max-test-cases <N>` | Overrides `test_cases_per_scenario` for this run. Accepts a value between **1 and 20**. |
 
 **Example:**
 

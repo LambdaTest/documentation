@@ -24,14 +24,14 @@ rook mcp list --json
 
 Each row reports the server name, origin, transport, state, source, and connection or tool status when available.
 
-This actual first-use capture has no MCP servers: the triage sample is reached by HTTP, not MCP. It is an empty configuration, not a failed connection. After adding a server, repeat `/mcp list` and inspect it with `/mcp get ` before approving or using it. Declaring a server alone does not prove its tools work.
+This actual first-use capture has no MCP servers: the triage sample is reached by HTTP, not MCP. It is an empty configuration, not a failed connection. After adding a server, repeat `/mcp list` and inspect it with `/mcp get <name>` before approving or using it. Declaring a server alone does not prove its tools work.
 
 ## MCP Origins and Precedence
 
 | Origin | Storage | Visibility | Approval required |
 |---|---|---|---|
 | `local` | Per-project section of `~/.testmuai/rook/settings.json` | Current project, private | No |
-| `project` | `/.testmuai/rook/mcp.json` | Current project, committable | Yes |
+| `project` | `<project>/.testmuai/rook/mcp.json` | Current project, committable | Yes |
 | `user` | `~/.testmuai/rook/mcp.json` | Every project, private | No |
 | `discovered` | Target agent's recorded MCP materials | Active agent | Yes |
 
@@ -51,12 +51,12 @@ Add a project or user definition:
 
 ```bash
 rook mcp add github --scope project \
---env 'GITHUB_TOKEN=${GITHUB_TOKEN}' \
--- npx -y @modelcontextprotocol/server-github
+  --env 'GITHUB_TOKEN=${GITHUB_TOKEN}' \
+  -- npx -y @modelcontextprotocol/server-github
 
 rook mcp add github --scope user \
---env 'GITHUB_TOKEN=${GITHUB_TOKEN}' \
--- npx -y @modelcontextprotocol/server-github
+  --env 'GITHUB_TOKEN=${GITHUB_TOKEN}' \
+  -- npx -y @modelcontextprotocol/server-github
 ```
 
 Everything after `--` is the stdio command and its arguments. You can repeat `--env`.
@@ -67,9 +67,9 @@ Keep secret references in configuration. Rook expands `${VAR}` only when resolvi
 
 ```bash
 rook mcp add notion \
---transport http \
---url https://mcp.example.com/mcp \
---header 'Authorization: Bearer ${NOTION_TOKEN}'
+  --transport http \
+  --url https://mcp.example.com/mcp \
+  --header 'Authorization: Bearer ${NOTION_TOKEN}'
 ```
 
 **Remote transport status**
@@ -82,7 +82,7 @@ rook mcp get github
 rook mcp get github --json
 ```
 
-Rook leaves `${VAR}` references unexpanded in display output so tokens do not leak to the terminal, model context, browser, or transcript. For an HTTP server, `rook mcp get` and `rook mcp approve` also print `sends the value of VAR to ` for each variable the server receives, and values of 8 or more characters expanded from `${VAR}` are removed from everything the server sends back.
+Rook leaves `${VAR}` references unexpanded in display output so tokens do not leak to the terminal, model context, browser, or transcript. For an HTTP server, `rook mcp get` and `rook mcp approve` also print `sends the value of VAR to <host>` for each variable the server receives, and values of 8 or more characters expanded from `${VAR}` are removed from everything the server sends back.
 
 ## Approve Repository-Controlled Servers
 
@@ -151,9 +151,9 @@ A scenario can require a verifier:
 
 ```yaml
 verification_requires:
-- type: mcp
-server: github
-op: issues.get
+  - type: mcp
+    server: github
+    op: issues.get
 ```
 
 If the server cannot be called, Rook names it in the skip reason. The next run recomputes MCP capability, so enabling a server can make the scenario runnable without regenerating it.
@@ -178,7 +178,7 @@ Only approve a state-changing MCP call when the test explicitly requires that re
 | State | Meaning | Action |
 |---|---|---|
 | `enabled` | Definition is eligible to start | Inspect connection status or tools if calls still fail |
-| `disabled` | Disabled for this project | Run `rook mcp enable ` if intentional |
+| `disabled` | Disabled for this project | Run `rook mcp enable <name>` if intentional |
 | `pending-approval` | Repository-controlled definition is not trusted or changed | Review and approve the exact definition |
 | `rejected` | The definition was refused | Re-review and explicitly approve only if the decision changed |
 | `unsupported-transport` | Definition uses HTTP, SSE, or WebSocket | Use a stdio bridge or wait for transport support |

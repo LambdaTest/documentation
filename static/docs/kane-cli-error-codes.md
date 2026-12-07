@@ -2,13 +2,6 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-/dev/null | tail -1)\nCODE=$(echo \"$RESULT\" | jq -r '.result_code')\n\ncase $CODE in\n  100) echo \"Passed\" ;;\n  2*) echo \"Cancelled\" ;;\n  3*) echo \"Stuck: $(echo $RESULT | jq -r '.reason_code')\" ;;\n  4*) echo \"Agent error: retry recommended\" ;;\n  5*) echo \"Infra error: check environment\" ;;\n  6*) echo \"Blocked: manual intervention needed\" ;;\n  7*) echo \"Assertion failed: check test conditions\" ;;\nesac"
-      }
-    ],
-    "dateModified": "2026-07-01T18:40:16+05:30"
-  }) }}
-/>
-
 Every Kane CLI run ends with a `result_code` in the `run_end` event. This page lists every code, explains what triggered it, and tells you what to do next.
 
 ## How to Read Result Codes
@@ -29,11 +22,11 @@ The `run_end` event includes both `result_code` (numeric) and `reason_code` (des
 
 ```json
 {
-"type": "run_end",
-"status": "failed",
-"result_code": 310,
-"reason_code": "stuck.max_steps",
-"summary": "Agent reached maximum step limit..."
+  "type": "run_end",
+  "status": "failed",
+  "result_code": 310,
+  "reason_code": "stuck.max_steps",
+  "summary": "Agent reached maximum step limit..."
 }
 ```
 
@@ -245,9 +238,9 @@ An external obstacle on the target website prevented the agent from completing t
 
 ```bash
 kane-cli run "Log in and navigate to dashboard" \
---url https://myapp.com/login \
---variables '{"username": {"value": "test@example.com"}, "password": {"value": "s3cret", "secret": true}}' \
---agent
+  --url https://myapp.com/login \
+  --variables '{"username": {"value": "test@example.com"}, "password": {"value": "s3cret", "secret": true}}' \
+  --agent
 ```
 
 ## 7xx -- Assertion Error
@@ -319,13 +312,13 @@ RESULT=$(kane-cli run "..." --agent --headless 2>/dev/null | tail -1)
 CODE=$(echo "$RESULT" | jq -r '.result_code')
 
 case $CODE in
-100) echo "Passed" ;;
-2*) echo "Cancelled" ;;
-3*) echo "Stuck: $(echo $RESULT | jq -r '.reason_code')" ;;
-4*) echo "Agent error: retry recommended" ;;
-5*) echo "Infra error: check environment" ;;
-6*) echo "Blocked: manual intervention needed" ;;
-7*) echo "Assertion failed: check test conditions" ;;
+  100) echo "Passed" ;;
+  2*) echo "Cancelled" ;;
+  3*) echo "Stuck: $(echo $RESULT | jq -r '.reason_code')" ;;
+  4*) echo "Agent error: retry recommended" ;;
+  5*) echo "Infra error: check environment" ;;
+  6*) echo "Blocked: manual intervention needed" ;;
+  7*) echo "Assertion failed: check test conditions" ;;
 esac
 ```
 

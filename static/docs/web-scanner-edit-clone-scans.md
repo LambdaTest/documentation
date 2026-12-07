@@ -20,7 +20,7 @@ To open either action, go to the **Visual UI** tab of the Web Scanner dashboard 
 1. On the **Visual UI** tab, click **⋯** on the scan you want to change.
 2. Select **Edit scan config**.
 
-The scan opens in a full-page editor titled **Edit &lt;scan name&gt;**. It has the same four sections as the scan creation wizard, listed on the left:
+The scan opens in a full-page editor titled **Edit <scan name>**. It has the same four sections as the scan creation wizard, listed on the left:
 
 - **Scan overview**
 - **Scan Type**
@@ -55,7 +55,7 @@ Cloning saves you from setting up a similar scan from scratch. For example, you 
 
 The new scan:
 
-- Is named **Copy-&lt;scan name&gt;**. For example, cloning `smartuiflow` creates `Copy-smartuiflow`.
+- Is named **Copy-<scan name>**. For example, cloning `smartuiflow` creates `Copy-smartuiflow`.
 - Has the same URLs, settings and schedule as the original.
 - Starts its first scan right away. That scan creates new baselines and uses your screenshot quota.
 - Starts with no history. Builds from the original scan are not copied.

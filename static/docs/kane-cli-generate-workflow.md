@@ -18,16 +18,16 @@ kane-cli generates scenarios and cases and prints the result, ending with a **re
 ✓ Generated 3 scenarios · 11 cases  (request 23271)
 
 ▸ Login
-- Valid credentials [Positive]
-- Wrong password [Negative]
-- Empty fields [Edge]
+   - Valid credentials [Positive]
+   - Wrong password [Negative]
+   - Empty fields [Edge]
 ▸ Checkout
-- Guest checkout [Positive]
-- Expired card [Negative]
-...
+   - Guest checkout [Positive]
+   - Expired card [Negative]
+   ...
 
-Refine:  kane-cli generate "<refinement>" --refine --req 23271
-Save:    kane-cli generate --save --req 23271
+  Refine:  kane-cli generate "<refinement>" --refine --req 23271
+  Save:    kane-cli generate --save --req 23271
 ```
 
 Keep the request id, every later command uses it.
@@ -42,7 +42,7 @@ Add `--memory` to reuse relevant existing cases and avoid duplicating coverage y
 
 ## 2. Refine
 
-Refinement is a plain-language conversation. Each refine is a fresh command with `--refine --req `:
+Refinement is a plain-language conversation. Each refine is a fresh command with `--refine --req <id>`:
 
 ```bash
 kane-cli generate "also cover an expired card and an out-of-stock item" --refine --req 23271
@@ -69,17 +69,17 @@ When you are happy with the set, save it. `--save` writes the **functional** cas
 kane-cli generate --save --req 23271
 ```
 
-By default this writes under `/.testmuai/tests`:
+By default this writes under `<cwd>/.testmuai/tests`:
 
 ```
 .testmuai/tests/
-checkout-23271/
-login/
-valid-credentials_test.md
-wrong-password_test.md
-checkout/
-guest-checkout_test.md
-...
+  checkout-23271/
+    login/
+      valid-credentials_test.md
+      wrong-password_test.md
+    checkout/
+      guest-checkout_test.md
+      ...
 ```
 
 Choose a different location with `--out`, and name the suite with `--name`:

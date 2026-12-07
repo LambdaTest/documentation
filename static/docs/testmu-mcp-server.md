@@ -6,7 +6,7 @@ TestMu AI MCP Server is a remote MCP server that connects MCP-compatible AI clie
 
 ## Available Tools
 
-TestMu AI MCP Server provides 110 tools in nine product families. Each tool does one thing and is named `__`, for example `automation_get_test` or `smartui_list_builds`.
+TestMu AI MCP Server provides 110 tools in nine product families. Each tool does one thing and is named `<product>_<verb>_<noun>`, for example `automation_get_test` or `smartui_list_builds`.
 
 | Product | Tools | What you can do |
 |---|---|---|
@@ -178,11 +178,11 @@ Use the one-click install button to add the server to Cursor:
 
 ```json
 {
-"mcpServers": {
-"mcp-lambdatest": {
-"url": "https://mcp.lambdatest.com/mcp"
-}
-}
+  "mcpServers": {
+    "mcp-lambdatest": {
+      "url": "https://mcp.lambdatest.com/mcp"
+    }
+  }
 }
 ```
 
@@ -257,12 +257,12 @@ The plugin connects to `https://mcp.lambdatest.com/mcp`. If your account is in t
 
 ```json
 {
-"servers": {
-"mcp-lambdatest": {
-"type": "http",
-"url": "https://mcp.lambdatest.com/mcp"
-}
-}
+  "servers": {
+    "mcp-lambdatest": {
+      "type": "http",
+      "url": "https://mcp.lambdatest.com/mcp"
+    }
+  }
 }
 ```
 
@@ -276,11 +276,11 @@ The plugin connects to `https://mcp.lambdatest.com/mcp`. If your account is in t
 
 ```json
 {
-"mcpServers": {
-"mcp-lambdatest": {
-"serverUrl": "https://mcp.lambdatest.com/mcp"
-}
-}
+  "mcpServers": {
+    "mcp-lambdatest": {
+      "serverUrl": "https://mcp.lambdatest.com/mcp"
+    }
+  }
 }
 ```
 
@@ -328,15 +328,15 @@ url = "https://mcp.lambdatest.com/mcp"
 
 ```json
 {
-"mcpServers": {
-"mcp-lambdatest": {
-"disabled": false,
-"timeout": 60,
-"command": "npx",
-"args": ["mcp-remote@latest", "https://mcp.lambdatest.com/mcp"],
-"alwaysAllow": []
-}
-}
+  "mcpServers": {
+    "mcp-lambdatest": {
+      "disabled": false,
+      "timeout": 60,
+      "command": "npx",
+      "args": ["mcp-remote@latest", "https://mcp.lambdatest.com/mcp"],
+      "alwaysAllow": []
+    }
+  }
 }
 ```
 
@@ -351,9 +351,9 @@ name: TestMu AI mcpServer
 version: 0.0.1
 schema: v1
 mcpServers:
-- name: TestMu AI
-type: streamable-http
-url: https://mcp.lambdatest.com/mcp
+  - name: TestMu AI
+    type: streamable-http
+    url: https://mcp.lambdatest.com/mcp
 ```
 
 2. Switch to **Agent Mode** in Continue and complete the OAuth flow when prompted.
@@ -373,12 +373,12 @@ If your MCP client is not listed above, use one of these connection methods:
 
 ```json
 {
-"mcpServers": {
-"mcp-lambdatest": {
-"command": "npx",
-"args": ["-y", "mcp-remote@latest", "https://mcp.lambdatest.com/mcp"]
-}
-}
+  "mcpServers": {
+    "mcp-lambdatest": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote@latest", "https://mcp.lambdatest.com/mcp"]
+    }
+  }
 }
 ```
 

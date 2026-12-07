@@ -24,7 +24,7 @@ Wait for the file to upload and process. A success message will indicate when yo
 - **Upload the Application :** Click the Browse File button in the App tab under the Real Device or Virtual Device section. Select your application file from your local system:
   - **Android :** Upload a `.aab` or `.apk` file.
   - **iOS :** Upload an `.ipa` file.
-- **Copy the App URL :** After uploading, an `app_url` will be generated (format: `"lt://"`). Copy this app_url and use it in your test scripts to identify your application.
+- **Copy the App URL :** After uploading, an `app_url` will be generated (format: `"lt://<app_url>"`). Copy this app_url and use it in your test scripts to identify your application.
 
 - The **App Automation Dashboard** supports both **Real** and **Virtual Devices**.
 - To perform testing on Virtual Devices, simply select the **Virtual Device** option during upload. The rest of the flow remains identical.

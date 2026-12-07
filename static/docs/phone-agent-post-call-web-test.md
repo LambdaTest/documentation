@@ -32,11 +32,11 @@ You build the web test once. Its parameters are the values that will come from t
 
 ```bash
 kane-cli run --url 'https://books.toscrape.com/' \
---dataset-id YOUR_DATASET_ID \
---dataset-row YOUR_ROW_ID \
---code-export --headless --timeout 600 --name check-book-price \
-'Open the book titled "${book_title}" (use the "next" button until it appears).
-Assert the price shown under the title is exactly "${book_price}".'
+  --dataset-id YOUR_DATASET_ID \
+  --dataset-row YOUR_ROW_ID \
+  --code-export --headless --timeout 600 --name check-book-price \
+  'Open the book titled "${book_title}" (use the "next" button until it appears).
+  Assert the price shown under the title is exactly "${book_price}".'
 ```
 
 - Keep the test goal in single quotes, so your shell passes `${book_title}` to Kane CLI instead of replacing it.

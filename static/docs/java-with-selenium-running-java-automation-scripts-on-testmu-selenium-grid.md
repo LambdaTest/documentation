@@ -75,8 +75,8 @@ ltOptions.put("w3c", true);
 browserOptions.setCapability("LT:Options", ltOptions);
 
 driver = new RemoteWebDriver(
-new URL("https://" + username + ":" + accesskey + "@hub.lambdatest.com/wd/hub"),
-browserOptions);
+    new URL("https://" + username + ":" + accesskey + "@hub.lambdatest.com/wd/hub"),
+    browserOptions);
 ```
 
 Use the [Capabilities Generator](https://www.testmuai.com/capabilities-generator/) to build an `LT:Options` block for any browser, version, and OS combination.
@@ -119,13 +119,13 @@ driver = new RemoteWebDriver(new URL("https://" + username + ":" + authkey + hub
 
 ```xml title="parallel.xml"
 <suite thread-count="20" parallel="tests" name="Suite">
-<test thread-count="20" parallel="classes" name="Test">
-<classes>
-<class name="com.lambdatest.TestNGTodo1"/>
-<class name="com.lambdatest.TestNGTodo2"/>
-<class name="com.lambdatest.TestNGTodo3"/>
-</classes>
-</test>
+  <test thread-count="20" parallel="classes" name="Test">
+    <classes>
+      <class name="com.lambdatest.TestNGTodo1"/>
+      <class name="com.lambdatest.TestNGTodo2"/>
+      <class name="com.lambdatest.TestNGTodo3"/>
+    </classes>
+  </test>
 </suite>
 ```
 
@@ -185,12 +185,12 @@ cd cucumber-testng-sample
 
 ```gherkin title="todo.feature"
 Feature: Add new item to ToDo list
-Scenario: Add an item to the list
-Given user is on home Page
-When select First Item
-Then select second item
-Then add new item
-Then verify added item
+  Scenario: Add an item to the list
+    Given user is on home Page
+    When select First Item
+    Then select second item
+    Then add new item
+    Then verify added item
 ```
 
 Each step maps to a WebDriver action in the step definitions, and the runner (`TestRunner.java`, annotated with `@CucumberOptions`) creates the `RemoteWebDriver` against the grid.
@@ -232,15 +232,15 @@ mvn compile
 
 ```json title="parallel.conf.json"
 {
-"server": "hub.lambdatest.com",
-"user": "YOUR_USERNAME",
-"key": "YOUR_ACCESS_KEY",
-"capabilities": { "build": "Java Selenide Parallel" },
-"environments": {
-"chrome":  { "platformName": "Windows 10",  "browserName": "chrome",  "browserVersion": "latest" },
-"firefox": { "platformName": "Windows 10",  "browserName": "firefox", "browserVersion": "latest" },
-"safari":  { "platformName": "macOS Mojave", "browserName": "safari",  "browserVersion": "latest" }
-}
+  "server": "hub.lambdatest.com",
+  "user": "YOUR_USERNAME",
+  "key": "YOUR_ACCESS_KEY",
+  "capabilities": { "build": "Java Selenide Parallel" },
+  "environments": {
+    "chrome":  { "platformName": "Windows 10",  "browserName": "chrome",  "browserVersion": "latest" },
+    "firefox": { "platformName": "Windows 10",  "browserName": "firefox", "browserVersion": "latest" },
+    "safari":  { "platformName": "macOS Mojave", "browserName": "safari",  "browserVersion": "latest" }
+  }
 }
 ```
 
@@ -272,14 +272,14 @@ mvn compile
 ```java title="StepImplementation_ToDo.java (excerpt)"
 @Step("Open the todo app")
 public void gotoApp() {
-driver.get("https://lambdatest.github.io/sample-todo-app/");
-assertEquals(driver.getTitle(), "Sample page - lambdatest.com");
+    driver.get("https://lambdatest.github.io/sample-todo-app/");
+    assertEquals(driver.getTitle(), "Sample page - lambdatest.com");
 }
 
 @Step("Add new item <itemName>")
 public void addNewItem(String itemName) {
-driver.findElement(By.id("sampletodotext")).sendKeys(itemName);
-driver.findElement(By.id("addbutton")).click();
+    driver.findElement(By.id("sampletodotext")).sendKeys(itemName);
+    driver.findElement(By.id("addbutton")).click();
 }
 ```
 
@@ -321,10 +321,10 @@ mvn compile
 
 ```json title="capabilities.json"
 {
-"build": "GebFirstTest",
-"platformName": "Windows 10",
-"browserName": "firefox",
-"browserVersion": "latest"
+  "build": "GebFirstTest",
+  "platformName": "Windows 10",
+  "browserName": "firefox",
+  "browserVersion": "latest"
 }
 ```
 
@@ -371,20 +371,20 @@ cd LamdaTest_Tesbo_Demo
 
 ```json title="config.json"
 {
-"run": {
-"seleniumAddress": "https://{userName}:{ApiKey}@hub.lambdatest.com/wd/hub",
-"browser": { "name": ["chrome"] },
-"capabilities": {
-"chrome": {
-"build": "Tesbo_With_TestMuAI",
-"name": "Tesbo",
-"platformName": "Windows 10",
-"browserName": "Chrome",
-"browserVersion": "latest"
-}
-},
-"IsGrid": true
-}
+  "run": {
+    "seleniumAddress": "https://{userName}:{ApiKey}@hub.lambdatest.com/wd/hub",
+    "browser": { "name": ["chrome"] },
+    "capabilities": {
+      "chrome": {
+        "build": "Tesbo_With_TestMuAI",
+        "name": "Tesbo",
+        "platformName": "Windows 10",
+        "browserName": "Chrome",
+        "browserVersion": "latest"
+      }
+    },
+    "IsGrid": true
+  }
 }
 ```
 
@@ -400,12 +400,12 @@ The **Java SDK** is the zero-code option: it runs your **existing** TestNG tests
 
 ```xml title="pom.xml (key additions)"
 <dependency>
-<groupId>io.github.lambdatest</groupId>
-<artifactId>lambdatest-selenium-java-sdk</artifactId>
-<version>1.0.1</version>
+    <groupId>io.github.lambdatest</groupId>
+    <artifactId>lambdatest-selenium-java-sdk</artifactId>
+    <version>1.0.1</version>
 </dependency>
 <!-- plus the maven-dependency-plugin (copies lambdatest-agent.jar) and
-maven-surefire-plugin with -javaagent:.../lambdatest-agent.jar -->
+     maven-surefire-plugin with -javaagent:.../lambdatest-agent.jar -->
 ```
 
 2. Create `lambdatest.yml` with your credentials, platforms, and features. The SDK loads it automatically and reads `${LT_USERNAME}` and `${LT_ACCESS_KEY}` from the environment variables you set earlier:
@@ -415,9 +415,9 @@ username: ${LT_USERNAME}
 accesskey: ${LT_ACCESS_KEY}
 
 platforms:
-- browserName: Chrome
-browserVersion: latest
-platformName: Windows 10
+  - browserName: Chrome
+    browserVersion: latest
+    platformName: Windows 10
 
 build: SDK Build v1
 name: SDK Test
@@ -501,19 +501,19 @@ In CI, store your username and access key as secrets and expose them as `LT_USER
 name: selenium-java
 on: [push, pull_request]
 jobs:
-test:
-runs-on: ubuntu-latest
-steps:
-- uses: actions/checkout@v4
-- uses: actions/setup-java@v4
-with:
-distribution: temurin
-java-version: "17"
-- name: Run TestNG suite on TestMu AI
-env:
-LT_USERNAME: ${{ secrets.LT_USERNAME }}
-LT_ACCESS_KEY: ${{ secrets.LT_ACCESS_KEY }}
-run: mvn test -D suite=parallel.xml
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Run TestNG suite on TestMu AI
+        env:
+          LT_USERNAME: ${{ secrets.LT_USERNAME }}
+          LT_ACCESS_KEY: ${{ secrets.LT_ACCESS_KEY }}
+        run: mvn test -D suite=parallel.xml
 ```
 
 In Jenkins, bind your credentials to the same two environment variables and run the same Maven command. See [Jenkins with TestMu AI](/support/docs/jenkins-with-testmu/) and the other [CI/CD integrations](/support/docs/integrations-with-ci-cd-tools/).
@@ -544,7 +544,7 @@ Clone [Java-TestNG-Selenium](https://github.com/LambdaTest/Java-TestNG-Selenium)
 
 ### How do I run TestNG test cases in parallel?
 
-Run `mvn test -D suite=parallel.xml`. Its `` element sets `parallel="classes"` and `thread-count="20"`, so all three sample classes start at once. Tests above your plan's concurrency limit wait in a queue until a slot frees up.
+Run `mvn test -D suite=parallel.xml`. Its `<test>` element sets `parallel="classes"` and `thread-count="20"`, so all three sample classes start at once. Tests above your plan's concurrency limit wait in a queue until a slot frees up.
 
 ### Is JUnit set up the same way?
 

@@ -58,7 +58,7 @@ Once an element is selected, the RCA panel opens on the right sidebar. It displa
 | **Computed Styles** | A list of all style changes. *Removed properties are highlighted in red*, and *added properties are highlighted in green*. |
 | **Bounding Box** | The exact `left`/`top` position and `width`/`height` of the element, before and after the change. |
 | **Attribute Changes** | A clear view of any added, removed, or modified HTML attributes. |
-| **Tag Transforms** | Structural changes, such as a `` becoming an ``. |
+| **Tag Transforms** | Structural changes, such as a `<div>` becoming an `<article>`. |
 | **Text Modifications** | A word-by-word diff of any edited content. |
 | **Layout Shifts** | Details on how the layout was affected, using CSS diffs for properties like `display`, `transform`, `margin`, etc. |
 
@@ -72,17 +72,17 @@ Add `smartUI.captureDom` to the capabilities you already use for [SmartUI with A
 
 ```javascript
 let capabilities = {
-platformName: "android",
-"lt:options": {
-deviceName: "Galaxy S24",
-platformVersion: "14",
-isRealMobile: true,
-app: "lt://APP_ID",
-visual: true,
-"smartUI.project": "<Your Project Name>",
-//highlight-next-line
-"smartUI.captureDom": true, // Save the element tree with each screenshot for Smart RCA
-},
+  platformName: "android",
+  "lt:options": {
+    deviceName: "Galaxy S24",
+    platformVersion: "14",
+    isRealMobile: true,
+    app: "lt://APP_ID",
+    visual: true,
+    "smartUI.project": "<Your Project Name>",
+    //highlight-next-line
+    "smartUI.captureDom": true, // Save the element tree with each screenshot for Smart RCA
+  },
 };
 
 // Take screenshots the same way as before

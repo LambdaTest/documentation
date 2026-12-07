@@ -1,16 +1,6 @@
-# Stagehand Integration - TestMu AI Browser Cloud
+# Run Stagehand on TestMu AI Browser Cloud
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
-
-{});\n  await stagehand.close();\n  await client.sessions.release(session.id);\n}"
-      }
-    ],
-    "datePublished": "2026-11-23",
-    "dateModified": "2026-11-23"
-  }) }}
-/>
-
-# Run Stagehand on TestMu AI Browser Cloud
 
 Stagehand drives a browser over the Chrome DevTools Protocol (CDP), so it can work in a TestMu AI Browser Cloud session instead of a Chrome on your machine. Create the session with the TestMu AI Browser SDK, give its CDP URL to Stagehand as `cdpUrl`, and keep your `act()`, `extract()` and `observe()` calls as they are. The run happens in a cloud Chrome, and the session is recorded on the Web Automation Dashboard with its video, console logs and network requests.
 
@@ -62,42 +52,42 @@ const client = new Browser();
 // 1. Create a Browser Cloud session. The puppeteer adapter gives
 //    session.websocketUrl as a Chrome DevTools Protocol (CDP) URL.
 const session = await client.sessions.create({
-adapter: 'puppeteer',
-lambdatestOptions: {
-build: 'Stagehand on Browser Cloud',
-name: 'Search the demo store',
-'LT:Options': {
-username: process.env.LT_USERNAME,
-accessKey: process.env.LT_ACCESS_KEY,
-},
-},
+  adapter: 'puppeteer',
+  lambdatestOptions: {
+    build: 'Stagehand on Browser Cloud',
+    name: 'Search the demo store',
+    'LT:Options': {
+      username: process.env.LT_USERNAME,
+      accessKey: process.env.LT_ACCESS_KEY,
+    },
+  },
 });
 
 // 2. Attach Stagehand to the cloud browser instead of launching Chrome.
 //    The URL contains your access key, so never print or log it.
 const stagehand = new Stagehand({
-env: 'LOCAL',
-localBrowserLaunchOptions: { cdpUrl: session.websocketUrl },
-model: 'openai/gpt-4.1-mini',
+  env: 'LOCAL',
+  localBrowserLaunchOptions: { cdpUrl: session.websocketUrl },
+  model: 'openai/gpt-4.1-mini',
 });
 
 try {
-await stagehand.init();
-const page = stagehand.context.pages()[0];
-await page.goto('https://ecommerce-playground.lambdatest.io/');
+  await stagehand.init();
+  const page = stagehand.context.pages()[0];
+  await page.goto('https://ecommerce-playground.lambdatest.io/');
 
-// 3. act() and extract() work as they do on a local browser.
-await stagehand.act('type "iPhone" into the search box and press Enter');
-const { products } = await stagehand.extract(
-'the names of the first three products in the search results',
-z.object({ products: z.array(z.string()) }),
-);
-console.log(products);
+  // 3. act() and extract() work as they do on a local browser.
+  await stagehand.act('type "iPhone" into the search box and press Enter');
+  const { products } = await stagehand.extract(
+    'the names of the first three products in the search results',
+    z.object({ products: z.array(z.string()) }),
+  );
+  console.log(products);
 } finally {
-// 4. stagehand.close() only disconnects. Browser.close ends the cloud browser.
-await stagehand.context?.conn.send('Browser.close').catch(() => {});
-await stagehand.close();
-await client.sessions.release(session.id);
+  // 4. stagehand.close() only disconnects. Browser.close ends the cloud browser.
+  await stagehand.context?.conn.send('Browser.close').catch(() => {});
+  await stagehand.close();
+  await client.sessions.release(session.id);
 }
 ```
 

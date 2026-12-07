@@ -2,36 +2,6 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-{\n        if (browser.family === 'chromium' && browser.name !== 'electron') {\n          launchOptions.args.push('--start-fullscreen')\n      \n          return launchOptions\n        }\n      \n        if (browser.name === 'electron') {\n          launchOptions.preferences.fullscreen = true\n      \n          return launchOptions\n        }\n      })\n    }\n  }\n})"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Install NPM Package Dependencies",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "JSON",
-        "text": "\"run_settings\": {\n  \"npm_dependencies\": {\n    \"cypress\": \"9.0.0\",\n  },\n},"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Set a Specific Node Version",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "JSON",
-        "text": "\"run_settings\": {\n  \"useNodeVersion\":\"20\"\n}"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Set Environment Variables via the Cypress CLI",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "Shell",
-        "text": "lambdatest-cypress run --envs \"CYPRESS_BASE_URL=https://example.cypress.io/,ACTIONS_URL=commands/actions,WINDOW_URL=commands/window\""
-      }
-    ],
-    "dateModified": "2026-09-27T00:00:00+05:30"
-  }) }}
-/>
-
-# How to Configure Cypress Test Execution on TestMu AI
-
 When you run Cypress tests on TestMu AI, you control how each build behaves through run settings such as the config file, spec paths, geolocation, resolution, timeouts, and dependencies. Setting these correctly targets the right specs, matches your local environment, and keeps build times down. You configure them in the `run_settings` object of `lambdatest-config.json`, and most also have an equivalent Cypress CLI flag.
 
 You can specify Cypress CLI flags to run on TestMu AI in two ways:
@@ -54,10 +24,10 @@ Cypress 10 and above automatically identify the `cypress.config.js` file in the 
 
 ```javascript title="lambdatest-config.json"
 {
-"run_settings": {
-"cypress_config_file": "cypress.json",
-"video": true
-}
+  "run_settings": {
+    "cypress_config_file": "cypress.json",
+    "video": true
+  }
 }
 ```
 
@@ -84,17 +54,17 @@ Use the `specs` key in the `run_settings` option to specify the spec files.
 
 ```javascript title="lambdatest-config.json"
 {
-"run_settings": {
-"specs": "**/*.cy.js",
-}
+  "run_settings": {
+    "specs": "**/*.cy.js",
+  }
 }
 ```
 
 ```javascript title="lambdatest-config.json"
 {
-"run_settings": {
-"specs": "./cypress/integration/examples/*.spec.js",
-}
+  "run_settings": {
+    "specs": "./cypress/integration/examples/*.spec.js",
+  }
 }
 
 ```
@@ -113,17 +83,17 @@ Skip specific spec files without deleting them from your project. Use the `exclu
 
 ```javascript title="lambdatest-config.json"
 {
-"run_settings": {
-"exclude_specs": "./examples/assertion.spec.js, ./examples/connectors.spec.js",
-}
+  "run_settings": {
+    "exclude_specs": "./examples/assertion.spec.js, ./examples/connectors.spec.js",
+  }
 }
 ```
 
 ```javascript title="lambdatest-config.json"
 {
-"run_settings": {
-"exclude_specs": "./examples/assertion.spec.js, ./examples/connectors.spec.js",
-}
+  "run_settings": {
+        "exclude_specs": "./examples/assertion.spec.js, ./examples/connectors.spec.js",
+  }
 }
 ```
 
@@ -137,17 +107,17 @@ Use the `geo_location` key in the `run_settings` option to specify the country t
 
 ```javascript title="lambdatest-config.json"
 {
-"run_settings": {
-"geo_location": "<country_code>",
-}
+  "run_settings": {
+    "geo_location": "<country_code>",
+  }
 }
 ```
 
 ```javascript title="lambdatest-config.json"
 {
-"run_settings": {
-"geo_location": "<country_code>",
-}
+  "run_settings": {
+    "geo_location": "<country_code>",
+  }
 }
 ```
 
@@ -169,17 +139,17 @@ Use the `resolution` key in the `run_settings` option to specify the resolution.
 
 ```javascript title="lambdatest-config.json"
 {
-"run_settings": {
-"resolution": "1024x768",
-}
+  "run_settings": {
+    "resolution": "1024x768",
+  }
 }
 ```
 
 ```javascript title="lambdatest-config.json"
 {
-"run_settings": {
-"resolution": "1024x768",
-}
+  "run_settings": {
+    "resolution": "1024x768",
+  }
 }
 ```
 
@@ -218,19 +188,19 @@ For **Cypress v9 and below**, use the following script in the `plugin/index.js` 
 
 ```js
 module.exports = (on, config) => {
-on('before:browser:launch', (browser = {}, launchOptions) => {
-if (browser.family === 'chromium' && browser.name !== 'electron') {
-launchOptions.args.push('--start-fullscreen')
+  on('before:browser:launch', (browser = {}, launchOptions) => {
+    if (browser.family === 'chromium' && browser.name !== 'electron') {
+      launchOptions.args.push('--start-fullscreen')
 
-return launchOptions
-}
+      return launchOptions
+    }
 
-if (browser.name === 'electron') {
-launchOptions.preferences.fullscreen = true
+    if (browser.name === 'electron') {
+      launchOptions.preferences.fullscreen = true
 
-return launchOptions
-}
-})
+      return launchOptions
+    }
+  })
 }
 ```
 
@@ -241,23 +211,23 @@ const { defineConfig } = require('cypress')
 
 module.exports = defineConfig({
 
-e2e: {
-setupNodeEvents(on, config) {
-on('before:browser:launch', (browser = {}, launchOptions) => {
-if (browser.family === 'chromium' && browser.name !== 'electron') {
-launchOptions.args.push('--start-fullscreen')
+  e2e: {
+    setupNodeEvents(on, config) {
+      on('before:browser:launch', (browser = {}, launchOptions) => {
+        if (browser.family === 'chromium' && browser.name !== 'electron') {
+          launchOptions.args.push('--start-fullscreen')
 
-return launchOptions
-}
+          return launchOptions
+        }
 
-if (browser.name === 'electron') {
-launchOptions.preferences.fullscreen = true
+        if (browser.name === 'electron') {
+          launchOptions.preferences.fullscreen = true
 
-return launchOptions
-}
-})
-}
-}
+          return launchOptions
+        }
+      })
+    }
+  }
 })
 ```
 
@@ -271,17 +241,17 @@ Use the `ignore_files` key in the `run_settings` option to exclude particular fi
 
 ```javascript title="lambdatest-config.json"
 {
-"run_settings": {
-"ignore_files": "<glob_pattern>",
-}
+  "run_settings": {
+    "ignore_files": "<glob_pattern>",
+  }
 }
 ```
 
 ```javascript title="lambdatest-config.json"
 {
-"run_settings": {
-"ignore_files": "<glob_pattern>",
-}
+  "run_settings": {
+    "ignore_files": "<glob_pattern>",
+  }
 }
 ```
 
@@ -305,17 +275,17 @@ Use the `max_duration` key in the `run_settings` option to specify the session t
 
 ```javascript title="lambdatest-config.json"
 {
-"run_settings": {
-"max_duration":2
-}
+  "run_settings": {
+    "max_duration":2
+  }
 }
 ```
 
 ```javascript title="lambdatest-config.json"
 {
-"run_settings": {
-"max_duration":2
-}
+  "run_settings": {
+    "max_duration":2
+  }
 }
 ```
 
@@ -341,11 +311,11 @@ Name your test cases and categorize your Cypress builds by build name, project n
 
 ```javascript title="lambdatest-config.json"
 {
-"run_settings": {
-"build-name": "Cypress 10 Demo",
-"project-name": "DemoTest",
-"tags": "Sprint1",
-}
+  "run_settings": {
+    "build-name": "Cypress 10 Demo",
+    "project-name": "DemoTest",
+    "tags": "Sprint1",
+  }
 }
 ```
 
@@ -361,9 +331,9 @@ Run your Cypress tests without a visible browser UI to speed up execution. Set t
 
 ```javascript title="lambdatest-config.json"
 {
-"run_settings": {
-"headless": "true",
-}
+  "run_settings": {
+    "headless": "true",
+  }
 }
 ```
 
@@ -379,9 +349,9 @@ Record the network packets exchanged during a run so you can debug requests and 
 
 ```javascript title="lambdatest-config.json"
 {
-"run_settings": {
-"network": "true",
-}
+  "run_settings": {
+    "network": "true",
+  }
 }
 ```
 
@@ -397,9 +367,9 @@ Inside `run_settings` of `lambdatest-config.json`, provide the list of NPM depen
 
 ```javascript title="lambdatest-config.json"
 "run_settings": {
-"npm_dependencies": {
-"cypress": "9.0.0",
-},
+  "npm_dependencies": {
+    "cypress": "9.0.0",
+  },
 },
 ```
 
@@ -409,11 +379,11 @@ TestMu AI automatically detects the dependencies to install from `package.json`.
 
 ```javascript title="package.json"
 "devDependencies": {
-"cypress": "9.2.1",
-"eslint": "7.0.0",
-"eslint-plugin-json-format": "2.0.1",
-"eslint-plugin-mocha": "5.3.0",
-},
+    "cypress": "9.2.1",
+    "eslint": "7.0.0",
+    "eslint-plugin-json-format": "2.0.1",
+    "eslint-plugin-mocha": "5.3.0",
+  },
 ```
 
 **note**
@@ -449,7 +419,7 @@ Supported versions are 18, 20, and 22. The exact versions used are `18.17.1`, `2
 
 ```javascript title="lambdatest-config.json"
 "run_settings": {
-"useNodeVersion":"20"
+  "useNodeVersion":"20"
 }
 ```
 
@@ -464,11 +434,11 @@ For Cypress 9, use a sample `cypress.json`:
 ```bash
 {
 ......
-"env":{
-"CYPRESS_BASE_URL":"https://example.cypress.io/",
-"ACTIONS_URL": "commands/actions",
-"WINDOW_URL": "commands/window"
-},
+	"env":{
+		"CYPRESS_BASE_URL":"https://example.cypress.io/",
+		"ACTIONS_URL": "commands/actions",
+		"WINDOW_URL": "commands/window"
+	},
 ......
 }
 ```
@@ -477,25 +447,25 @@ For Cypress 10, use a sample `cypress.config.js`:
 
 ```bash
 module.exports = defineConfig({
-env: {
-'CYPRESS_BASE_URL':'https://example.cypress.io/',
-'ACTIONS_URL' : 'commands/actions',
-'WINDOW_URL': 'commands/window'
-},
+  env: {
+    'CYPRESS_BASE_URL':'https://example.cypress.io/',
+    'ACTIONS_URL' : 'commands/actions',
+    'WINDOW_URL': 'commands/window'
+  },
 ```
 
 Use them in your test spec:
 
 ```bash
 describe('Sample test', () => {
-it('test case - actions', () => {
-cy.visit(Cypress.env('CYPRESS_BASE_URL') + Cypress.env('ACTIONS_URL'))
-cy.wait(3000)
-})
-it('test case - window', () => {
-cy.visit(Cypress.env('CYPRESS_BASE_URL') + Cypress.env('WINDOW_URL'))
-cy.wait(3000)
-})
+    it('test case - actions', () => {
+      cy.visit(Cypress.env('CYPRESS_BASE_URL') + Cypress.env('ACTIONS_URL'))
+      cy.wait(3000)
+    })
+    it('test case - window', () => {
+        cy.visit(Cypress.env('CYPRESS_BASE_URL') + Cypress.env('WINDOW_URL'))
+        cy.wait(3000)
+    })
 })
 ```
 
@@ -505,9 +475,9 @@ Define the variables in a `cypress.env.json` file in your project root:
 
 ```bash
 {
-"CYPRESS_BASE_URL":"https://example.cypress.io/",
-"ACTIONS_URL" : "commands/actions",
-"WINDOW_URL": "commands/window"
+    "CYPRESS_BASE_URL":"https://example.cypress.io/",
+    "ACTIONS_URL" : "commands/actions",
+    "WINDOW_URL": "commands/window"
 }
 ```
 

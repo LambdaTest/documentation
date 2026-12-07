@@ -2,7 +2,7 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-Use `rook` to start the interactive terminal, or `rook ` from your shell. This reference was checked against the **public Rook 0.1.13 CLI** on October 23, 2026. It groups command syntax, examples, RCA, state changes, diagnostics, and output handling on one page. Commands that invoke the target or spend credits still require appropriate approval.
+Use `rook` to start the interactive terminal, or `rook <command>` from your shell. This reference was checked against the **public Rook 0.1.13 CLI** on October 23, 2026. It groups command syntax, examples, RCA, state changes, diagnostics, and output handling on one page. Commands that invoke the target or spend credits still require appropriate approval.
 
 Using Claude Code or another coding assistant? Describe your goal in chat with the [Rook skill](/support/docs/rook-coding-agents/#guided-skill-actions); the assistant handles these commands. This page is the explicit CLI reference, not a list of commands you must manually repeat while using a skill.
 
@@ -36,7 +36,7 @@ rook profile add --help
 
 Inside the terminal, use `/help run`. Do not paste slash commands into a normal shell.
 
-The screenshots below were captured inside the **Rook 0.1.11 interactive TUI**, using /help &lt;command&gt; in the quickstart workspace. They show command help, not completed paid operations. Only the Rook content is captured; no desktop, window title, or browser chrome is included.
+The screenshots below were captured inside the **Rook 0.1.11 interactive TUI**, using /help <command> in the quickstart workspace. They show command help, not completed paid operations. Only the Rook content is captured; no desktop, window title, or browser chrome is included.
 
 ## Terminal and Help {#terminal-and-help}
 
@@ -63,7 +63,7 @@ The TUI keeps the active project, agent, profile, credits, command duration, pro
 4. Choose a project with /project.
 5. Enter /guide for the workflow or /help for every command.
 
-Run Rook from the intended workspace. The current directory selects the local .testmuai/rook/ store; project content is kept below projects/&lt;project-id&gt;/. The workspace is also the base for relative source, command, certificate, and evidence paths.
+Run Rook from the intended workspace. The current directory selects the local .testmuai/rook/ store; project content is kept below projects/<project-id>/. The workspace is also the base for relative source, command, certificate, and evidence paths.
 
 ### rook ask {#rook-ask}
 
@@ -423,8 +423,8 @@ rook project create
 |---|---|
 | /project | Open a TUI picker. In a shell, print available projects and mark the active one. |
 | rook project --workspace --json | List projects selected by this workspace with their upstream state, as structured output. |
-| /project use &lt;id&gt; | Validate the project against TestMu AI and save it as the active project for this workspace. |
-| /project create &lt;name&gt; | Create a project and select it immediately. |
+| /project use <id> | Validate the project against TestMu AI and save it as the active project for this workspace. |
+| /project create <name> | Create a project and select it immediately. |
 
 The active-project pointer is stored locally, alongside a separate working tree for each selected project. TestMu AI remains the authority for the projects the account can access.
 
@@ -451,7 +451,7 @@ From a shell, replace the leading slash with rook.
 | path | Local file or directory. Defaults to the current directory. |
 | --force | Re-read even when tracked files appear unchanged. |
 | instruction... | Free-text guidance about what to emphasize or ignore. |
-| --allow &lt;rule&gt; | Pre-authorize one exact tool rule for this launch. Repeatable. |
+| --allow <rule> | Pre-authorize one exact tool rule for this launch. Repeatable. |
 | --json | Return machine-readable output for this command. |
 | --verbose | Include tool activity and credit-use details. |
 
@@ -554,18 +554,18 @@ A profile names the reviewable hook scripts Rook uses to invoke a live agent. Us
 /profile test [id] [--goal ]
 ~~~
 
-The shell form uses rook profile with the same subcommands and options. Pipe a cURL command, integration description, or other material to rook profile add &lt;name&gt; when --from is omitted.
+The shell form uses rook profile with the same subcommands and options. Pipe a cURL command, integration description, or other material to rook profile add <name> when --from is omitted.
 
 #### Subcommands {#profile-subcommands}
 
 | Command | Effect |
 |---|---|
 | /profile | Open a TUI picker. In a shell, list profiles, mark the active one, and show unverified or missing-variable state. |
-| /profile use &lt;id&gt; | Select an existing profile by ID. Verify it before using it for a run. |
-| /profile show &lt;id&gt; | Print each lifecycle phase and script, non-default timeouts or delays, required variables, and reported capabilities. |
+| /profile use <id> | Select an existing profile by ID. Verify it before using it for a run. |
+| /profile show <id> | Print each lifecycle phase and script, non-default timeouts or delays, required variables, and reported capabilities. |
 | /profile add [name] | Ask how the agent is reached, then generate scripts, run them, and correct them from the actual response. |
-| /profile add &lt;name&gt; --command | Generate a hook script for the supplied local command line. Rook sends the goal through the generated script rather than requiring a template token in the command. |
-| /profile add &lt;name&gt; --from | Generate from a file containing a cURL command, specification, Postman export, notes, paths, URLs, or a combination of material. |
+| /profile add <name> --command | Generate a hook script for the supplied local command line. Rook sends the goal through the generated script rather than requiring a template token in the command. |
+| /profile add <name> --from | Generate from a file containing a cURL command, specification, Postman export, notes, paths, URLs, or a combination of material. |
 | /profile fix [id] | Run a broken profile, diagnose the response or error, and repair its scripts. Add --what when you already know what changed. |
 | /profile test [id] | Invoke once without a model rewrite, show what came back, and update observed capabilities when it succeeds. |
 
@@ -591,11 +591,11 @@ The shell form is rook generate with the same options.
 
 | Option | Purpose |
 |---|---|
-| --total &lt;n&gt; | Approximate target size for the complete suite. |
-| --class &lt;names&gt; | Comma-separated classes. Default: functional,adversarial. |
-| --category &lt;names&gt; | Comma-separated scenario categories. |
+| --total <n> | Approximate target size for the complete suite. |
+| --class <names> | Comma-separated classes. Default: functional,adversarial. |
+| --category <names> | Comma-separated scenario categories. |
 | --force | Re-derive scenarios even when feature hashes are unchanged. |
-| --allow &lt;rule&gt; | Pre-authorize one exact tool rule for this launch. Repeatable. |
+| --allow <rule> | Pre-authorize one exact tool rule for this launch. Repeatable. |
 | --json | Return machine-readable output for this command. |
 | --verbose | Show subagent activity and credits as work happens. |
 
@@ -713,21 +713,21 @@ The shell form is rook run with the same options.
 
 | Option | Purpose |
 |---|---|
-| --only &lt;ids&gt; | Run only comma-separated scenario IDs. |
-| --class &lt;names&gt; | Filter by functional or adversarial. non_functional is coming soon and runs nothing. |
-| --category &lt;names&gt; | Filter by comma-separated categories. |
-| --tag &lt;names&gt; | Filter by comma-separated tags. |
-| --profile &lt;ref&gt; | Override the active profile for this run. |
-| --name &lt;name&gt; | Give the run a readable label. |
-| --phases &lt;names&gt; | Run only a contiguous selection of prepare, open, execute, close, collect, and judge. |
-| --skip &lt;names&gt; | Run everything except the named phases. Cannot be combined with --phases. |
-| --concurrency &lt;n&gt; | Run 1 to 8 scenarios at once. An explicit value overrides the planner. Since 0.1.17, your plan's scenarios-at-a-time limit caps it. |
+| --only <ids> | Run only comma-separated scenario IDs. |
+| --class <names> | Filter by functional or adversarial. non_functional is coming soon and runs nothing. |
+| --category <names> | Filter by comma-separated categories. |
+| --tag <names> | Filter by comma-separated tags. |
+| --profile <ref> | Override the active profile for this run. |
+| --name <name> | Give the run a readable label. |
+| --phases <names> | Run only a contiguous selection of prepare, open, execute, close, collect, and judge. |
+| --skip <names> | Run everything except the named phases. Cannot be combined with --phases. |
+| --concurrency <n> | Run 1 to 8 scenarios at once. An explicit value overrides the planner. Since 0.1.17, your plan's scenarios-at-a-time limit caps it. |
 | --test | Run the current tree without placing the result on the shared project timeline. |
-| --run &lt;id&gt; | Continue that same run in place with the phases selected by --phases. |
-| --resume &lt;id&gt; | Carry compatible completed work forward from an earlier run. |
+| --run <id> | Continue that same run in place with the phases selected by --phases. |
+| --resume <id> | Carry compatible completed work forward from an earlier run. |
 | --rca | Also explain **Unable to Verify** results. Since 0.1.20, a run explains its failure clusters and what to change by default; this spends additional credits. |
 | --no-rca | Since 0.1.20, don't explain why the failures failed, and spend no credits on it. |
-| --allow &lt;rule&gt; | Pre-authorize one exact tool rule for this launch. Repeatable. |
+| --allow <rule> | Pre-authorize one exact tool rule for this launch. Repeatable. |
 | --json | Return a JSON outcome on stdout; progress goes to stderr. |
 | --verbose | Show tool activity and credits as work happens. |
 
@@ -853,7 +853,7 @@ Since 0.1.20, a new scenario run includes RCA for its failed and compromised clu
 
 #### Automation and Hosted Review {#rook-report-automation-and-hosted-review}
 
-Use rook report &lt;run-id&gt; --json to read the structured local report. Successful command completion means the report was read, not that the agent passed. Besides totals, the report can carry summary_claims (the computed headline statements), coverage_gaps, and redteam_coverage for adversarial scenarios. Inspect its totals and the run’s completion using the [CI checks](/support/docs/agent-assurance-ci-cd/).
+Use rook report <run-id> --json to read the structured local report. Successful command completion means the report was read, not that the agent passed. Besides totals, the report can carry summary_claims (the computed headline statements), coverage_gaps, and redteam_coverage for adversarial scenarios. Inspect its totals and the run’s completion using the [CI checks](/support/docs/agent-assurance-ci-cd/).
 
 Use rook ui to open synchronized results in the [Web UI](/support/docs/rook-web-ui/) or rook ui --local for the files on this machine.
 
@@ -932,7 +932,7 @@ The same commands work from a shell by replacing the leading slash with rook, fo
 | /env list | List variable names and masked values. |
 | /env set &#123;"KEY":"value"&#125; | Set one or several string values from one JSON object. Names are normalized to uppercase. |
 | /env set KEY VALUE or /env set KEY=VALUE OTHER_KEY=OTHER_VALUE | Set a single variable or several assignments. Quote values that contain spaces. |
-| /env set --from &lt;file&gt; | Read values from a local .env or JSON file. Keep that file out of version control and shared artifacts. |
+| /env set --from <file> | Read values from a local .env or JSON file. Keep that file out of version control and shared artifacts. |
 | /env show KEY | Print the complete value into terminal scrollback. |
 | /env rm KEY | Remove the stored value. |
 
@@ -1090,11 +1090,11 @@ rook export logs --out ./rook-diagnostics.zip
 
 | Option | Purpose |
 | --- | --- |
-| --out &lt;path&gt; | Destination directory, or an archive ending in .zip or .tgz. |
-| --session &lt;id&gt; | Also include the selected session transcript. |
+| --out <path> | Destination directory, or an archive ending in .zip or .tgz. |
+| --session <id> | Also include the selected session transcript. |
 | --all-sessions | Include every recorded session for this project. |
 
-Use rook doctor --session &lt;session-id&gt; to identify relevant paths first. Start with the smallest useful bundle. Export does not upload the files, but the bundle can contain paths, session text, and sensitive target data. A bundled session includes its transcript (transcript.jsonl): every prompt Rook sent, every tool call and result, and every answer. Since 0.1.12 it also records each message sent to the agent under test with its reply, and how each job, sync, run phase, and scenario ended; strings of 4 KiB or more are stored in a blobs/ folder that the bundle includes. Since 0.1.12, Rook masks credentials before writing each transcript line: values stored with env set that are 8 characters or longer, credential-named environment variables, your sign-in, and keys, tokens, and passwords recognizable by name or form. URL credentials and query strings are replaced too. Masking is best effort: shorter values, personal data, passwords passed as command-line arguments, secrets inside images, and transcripts recorded by earlier versions are not masked. Review and redact before sharing; do not publish home credentials or raw transcripts.
+Use rook doctor --session <session-id> to identify relevant paths first. Start with the smallest useful bundle. Export does not upload the files, but the bundle can contain paths, session text, and sensitive target data. A bundled session includes its transcript (transcript.jsonl): every prompt Rook sent, every tool call and result, and every answer. Since 0.1.12 it also records each message sent to the agent under test with its reply, and how each job, sync, run phase, and scenario ended; strings of 4 KiB or more are stored in a blobs/ folder that the bundle includes. Since 0.1.12, Rook masks credentials before writing each transcript line: values stored with env set that are 8 characters or longer, credential-named environment variables, your sign-in, and keys, tokens, and passwords recognizable by name or form. URL credentials and query strings are replaced too. Masking is best effort: shorter values, personal data, passwords passed as command-line arguments, secrets inside images, and transcripts recorded by earlier versions are not masked. Review and redact before sharing; do not publish home credentials or raw transcripts.
 
 ## Migration From Older Examples
 
@@ -1128,13 +1128,13 @@ Active project and agent selections, profiles, scenarios, runs, credentials, and
 | `--json` | Requests structured output. Commands with a JSON contract write one document to stdout; do not assume every command or failure emits JSON. |
 | `--verbose` | Writes detailed human progress to standard error, including role activity, tool calls, and credit use. |
 | `--yes` | Broadly approves tool calls for the current command without writing a persistent grant. Existing deny policy still applies; this is not a spending cap or sandbox. |
-| `--allow ` | Adds a reviewed permission rule for the current process; repeat the flag for several rules. |
+| `--allow <rule>` | Adds a reviewed permission rule for the current process; repeat the flag for several rules. |
 
-Only use a flag where `rook help ` lists it.
+Only use a flag where `rook help <command>` lists it.
 
 With --json, plan, status, run, a normal report, scenarios list, project --workspace, mcp, ask, and (since 0.1.12) doctor write one JSON document to stdout. Commands such as explore, generate, sync, profile operations, paid report --rca, and update can emit text even when they accept --json. Check the actual stdout before parsing it, then inspect the relevant saved files or make a separate structured read.
 
-Keep stdout and stderr separate when saving JSON: do not use 2>&amp;1 for a machine-readable result file. Refusals and parser errors can leave stdout empty. A failure document may contain error or reason; ok: true can accompany a discarded run, so it is not sufficient to establish success. See the [public headless contract](https://github.com/LambdaTest/rook/blob/main/skill-installer/skills/references/headless-contract.md).
+Keep stdout and stderr separate when saving JSON: do not use 2>&1 for a machine-readable result file. Refusals and parser errors can leave stdout empty. A failure document may contain error or reason; ok: true can accompany a discarded run, so it is not sufficient to establish success. See the [public headless contract](https://github.com/LambdaTest/rook/blob/main/skill-installer/skills/references/headless-contract.md).
 
 ## Exit Codes
 
@@ -1156,6 +1156,7 @@ See the [tested CI gate](/support/docs/agent-assurance-ci-cd/#gate-on-completion
 | `ROOK_AUTH_BASE_URL` / `AUTH_URL` | Overrides the authentication base URL. |
 | `ROOK_USER_AUTH_URL` / `USER_AUTH_URL` | Supplies a full user-auth endpoint rather than a base. |
 | `ROOK_SPRITE` | Controls boot animation; `--no-animation` disables it for one launch. |
+| `ROOK_TELEMETRY` | `off` stops operational telemetry for this process. See [Telemetry](/support/docs/rook-environment-and-secrets/#telemetry). |
 
 The public shell installer accepts `--version` and `--dir` command-line options. It does not require a GitHub token or use installer-specific `ROOK_*` variables. See [Install Rook](/support/docs/rook-installation/).
 
@@ -1176,6 +1177,7 @@ Rook sets these for profile hooks:
 | `ROOK_WORKSPACE` | Absolute workspace path |
 | `ROOK_PROJECT` | Active project ID |
 | `ROOK_AGENT` | Active local agent ID |
+| `ROOK_OPEN_REASON` | `fresh_session_probe` on the second `open` of a fresh-session probe; unset otherwise |
 
 Rook-owned values override conflicting hook configuration. See [Profiles and Hooks](/support/docs/rook-profiles-and-hooks/) for phase availability.
 
@@ -1205,17 +1207,17 @@ Rook-owned values override conflicting hook configuration. See [Profiles and Hoo
 | Generated classes | `functional,adversarial` |
 | Scenarios per model call | 4; larger requests fan out across writers |
 | Scenario concurrency | Profile value, otherwise 1; allowed range 1–8 |
-| `prepare` timeout | 60 seconds |
-| `open` timeout | 30 seconds |
-| `execute` timeout | 300 seconds |
-| `close` timeout | 30 seconds, with a 5-second floor |
-| `collect` timeout | 120 seconds |
+| `prepare` timeout | 120 seconds |
+| `open` timeout | 120 seconds |
+| `execute` timeout | 600 seconds |
+| `close` timeout | 120 seconds, never less than 5 seconds |
+| `collect` timeout | 600 seconds |
 | Consecutive transport failures before halt | 3 |
 | Interactive history | 100 lines |
 
 ## Headless Detection
 
-Rook refuses uncovered prompts instead of hanging when `--yes` is present, standard input is not a TTY, or a supported runner variable exists. The presence of `CI`, even with the string value `false`, still identifies a pipeline environment.
+Rook refuses uncovered prompts instead of hanging when `--yes` is present, standard input is not a TTY, or one of these runner variables is set: `CI`, `GITHUB_ACTIONS`, `GITLAB_CI`, `BUILDKITE`, or `JENKINS_URL`. The presence of `CI`, even with the string value `false`, still identifies a pipeline environment.
 
 ## Next Steps
 

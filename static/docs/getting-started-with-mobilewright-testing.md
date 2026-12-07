@@ -69,32 +69,32 @@ You do not need to change the sample config. When your credentials are set, `mob
 const platform = (process.env.PLATFORM || 'android') as 'android' | 'ios';
 
 const app = process.env.TESTMU_APP
-|| (platform === 'ios' ? process.env.LT_APP_IOS : process.env.LT_APP_ANDROID);
+  || (platform === 'ios' ? process.env.LT_APP_IOS : process.env.LT_APP_ANDROID);
 
 const config: any = {
-testDir: './tests',
-timeout: 180_000,
-expect: { timeout: 20_000 },
-reporter: [['list']],
-projects: [{ name: platform, use: { platform } }],
+  testDir: './tests',
+  timeout: 180_000,
+  expect: { timeout: 20_000 },
+  reporter: [['list']],
+  projects: [{ name: platform, use: { platform } }],
 };
 
 if (process.env.TESTMU_USERNAME || process.env.LT_USERNAME) {
-if (platform === 'ios') {
-config.projects[0].use.autoAppLaunch = false;
-}
-//highlight-start
-config.driver = testMuDriver({
-app,
-build: 'testmuai-mobilewright-sample',
-project: 'mobilewright-sample',
-video: true,
-networkLog: true,
-deviceLog: true,
-autoGrantPermissions: true,
-autoAcceptAlerts: true,
-});
-//highlight-end
+  if (platform === 'ios') {
+    config.projects[0].use.autoAppLaunch = false;
+  }
+  //highlight-start
+  config.driver = testMuDriver({
+    app,
+    build: 'testmuai-mobilewright-sample',
+    project: 'mobilewright-sample',
+    video: true,
+    networkLog: true,
+    deviceLog: true,
+    autoGrantPermissions: true,
+    autoAcceptAlerts: true,
+  });
+  //highlight-end
 }
 
 export default defineConfig(config);
@@ -115,15 +115,15 @@ import { test, expect } from '@mobilewright/test';
 import { proverbial, type Platform } from '../src/proverbial';
 
 test('Proverbial smoke — color, text, toast, notification', async ({ screen, platform }) => {
-const app = proverbial(screen, platform as Platform);
+  const app = proverbial(screen, platform as Platform);
 
-await app.colorButton().tap();
+  await app.colorButton().tap();
 
-await app.textButton().tap();
-await expect(app.proverbialText()).toBeVisible();
+  await app.textButton().tap();
+  await expect(app.proverbialText()).toBeVisible();
 
-await app.toastButton().tap();
-await app.notificationButton().tap();
+  await app.toastButton().tap();
+  await app.notificationButton().tap();
 });
 ```
 
@@ -169,19 +169,19 @@ import { defineConfig } from 'mobilewright';
 import { testMuDriver } from '@testmuai/mobilewright';
 
 export default defineConfig({
-testDir: './tests',
-//highlight-start
-driver: testMuDriver({
-app: 'lt://APP123456789123456789', // or a local .apk/.ipa path, or a public https URL
-build: 'My first Mobilewright build',
-}),
-//highlight-end
-use: {
-platform: 'android', // or 'ios'
-bundleId: 'com.example.app', // package name or bundle ID
-deviceType: 'real',
-deviceName: /Galaxy S2[34]/,
-},
+  testDir: './tests',
+  //highlight-start
+  driver: testMuDriver({
+    app: 'lt://APP123456789123456789', // or a local .apk/.ipa path, or a public https URL
+    build: 'My first Mobilewright build',
+  }),
+  //highlight-end
+  use: {
+    platform: 'android', // or 'ios'
+    bundleId: 'com.example.app', // package name or bundle ID
+    deviceType: 'real',
+    deviceName: /Galaxy S2[34]/,
+  },
 });
 ```
 
@@ -220,38 +220,38 @@ import { defineConfig } from 'mobilewright';
 import { testMuDriver } from '@testmuai/mobilewright';
 
 export default defineConfig({
-testDir: './tests',
-workers: 4,
-//highlight-start
-driver: testMuDriver({
-apps: {
-android: './build/app.apk',
-ios: './build/app.ipa',
-},
-build: 'Cross-platform Run',
-}),
-projects: [
-{
-name: 'android',
-use: {
-platform: 'android',
-bundleId: 'com.example.app',
-deviceType: 'real',
-deviceName: /Galaxy S2[34]/,
-},
-},
-{
-name: 'ios',
-use: {
-platform: 'ios',
-bundleId: 'com.example.app',
-deviceType: 'real',
-deviceName: /iPhone 1[56]/,
-osVersion: '>=17 <19',
-},
-},
-],
-//highlight-end
+  testDir: './tests',
+  workers: 4,
+  //highlight-start
+  driver: testMuDriver({
+    apps: {
+      android: './build/app.apk',
+      ios: './build/app.ipa',
+    },
+    build: 'Cross-platform Run',
+  }),
+  projects: [
+    {
+      name: 'android',
+      use: {
+        platform: 'android',
+        bundleId: 'com.example.app',
+        deviceType: 'real',
+        deviceName: /Galaxy S2[34]/,
+      },
+    },
+    {
+      name: 'ios',
+      use: {
+        platform: 'ios',
+        bundleId: 'com.example.app',
+        deviceType: 'real',
+        deviceName: /iPhone 1[56]/,
+        osVersion: '>=17 <19',
+      },
+    },
+  ],
+  //highlight-end
 });
 ```
 
@@ -297,14 +297,14 @@ When you run inside a supported CI system and do not set a build name, the drive
 
 | CI system | Build name |
 |-----------|------------|
-| GitHub Actions | `/ #` |
-| GitLab CI | ` #` |
-| CircleCI | ` #` |
-| Buildkite | ` #` |
-| Bitrise | ` #` |
-| Azure Pipelines | ` #` |
-| Jenkins | ` #` |
-| TeamCity | `` |
+| GitHub Actions | `<owner>/<repo> #<run number>` |
+| GitLab CI | `<project path> #<pipeline number>` |
+| CircleCI | `<repo> #<build number>` |
+| Buildkite | `<pipeline> #<build number>` |
+| Bitrise | `<app title> #<build number>` |
+| Azure Pipelines | `<repository> #<build number>` |
+| Jenkins | `<job name> #<build number>` |
+| TeamCity | `<build configuration name>` |
 
 ## Run in CI/CD
 
@@ -316,45 +316,45 @@ name: Mobilewright tests
 on: [push]
 
 jobs:
-test:
-runs-on: ubuntu-latest
-steps:
-- uses: actions/checkout@v4
-- uses: actions/setup-node@v4
-with:
-node-version: 22
-- run: npm ci
-- run: npx mobilewright test
-env:
-LT_USERNAME: ${{ secrets.LT_USERNAME }}
-LT_ACCESS_KEY: ${{ secrets.LT_ACCESS_KEY }}
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npx mobilewright test
+        env:
+          LT_USERNAME: ${{ secrets.LT_USERNAME }}
+          LT_ACCESS_KEY: ${{ secrets.LT_ACCESS_KEY }}
 ```
 
 ```groovy title="Jenkinsfile"
 pipeline {
-agent any
-environment {
-LT_USERNAME   = credentials('lt-username')
-LT_ACCESS_KEY = credentials('lt-access-key')
-}
-stages {
-stage('Test') {
-steps {
-sh 'npm ci'
-sh 'npx mobilewright test'
-}
-}
-}
+  agent any
+  environment {
+    LT_USERNAME   = credentials('lt-username')
+    LT_ACCESS_KEY = credentials('lt-access-key')
+  }
+  stages {
+    stage('Test') {
+      steps {
+        sh 'npm ci'
+        sh 'npx mobilewright test'
+      }
+    }
+  }
 }
 ```
 
 ```yaml title=".gitlab-ci.yml"
 mobilewright:
-image: node:22
-script:
-- npm ci
-- npx mobilewright test
-# Set LT_USERNAME and LT_ACCESS_KEY as masked CI/CD variables
+  image: node:22
+  script:
+    - npm ci
+    - npx mobilewright test
+  # Set LT_USERNAME and LT_ACCESS_KEY as masked CI/CD variables
 ```
 
 Upload your app once at the start of the pipeline and pass the `lt://` app ID through the `TESTMU_APP` or `LT_APP` environment variable. Later jobs can then reuse the same upload. See [Upload your app](/support/docs/mobilewright-set-up-test-environment/#upload-your-app).

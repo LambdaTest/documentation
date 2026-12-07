@@ -42,11 +42,11 @@ You can also turn it on in the config file, with the `onlyChanged` key in the `s
 
 ```json title=".smartui.json"
 {
-"storybook": {
-"browsers": ["chrome", "firefox"],
-"viewports": [[1280, 720]],
-"onlyChanged": true
-}
+  "storybook": {
+    "browsers": ["chrome", "firefox"],
+    "viewports": [[1280, 720]],
+    "onlyChanged": true
+  }
 }
 ```
 
@@ -82,22 +82,22 @@ name: SmartUI Storybook
 on: [pull_request]
 
 jobs:
-visual-tests:
-runs-on: ubuntu-latest
-steps:
-- uses: actions/checkout@v4
-- uses: actions/setup-node@v4
-with:
-node-version: 20
-- run: npm ci
-- run: npx storybook build --stats-json
-- run: npm install -g @lambdatest/smartui-storybook@latest
+  visual-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+      - run: npx storybook build --stats-json
+      - run: npm install -g @lambdatest/smartui-storybook@latest
 
-- name: SmartUI visual check
-env:
-PROJECT_TOKEN: ${{ secrets.PROJECT_TOKEN }}
-CURRENT_BRANCH: ${{ github.head_ref }}
-run: smartui storybook ./storybook-static --config .smartui.json --only-changed --fail-on changes
+      - name: SmartUI visual check
+        env:
+          PROJECT_TOKEN: ${{ secrets.PROJECT_TOKEN }}
+          CURRENT_BRANCH: ${{ github.head_ref }}
+        run: smartui storybook ./storybook-static --config .smartui.json --only-changed --fail-on changes
 ```
 
 To fail the job on visual changes and handle each exit code, see [CI Gating and Exit Codes](/support/docs/smartui-storybook-ci-gating/).
@@ -153,14 +153,14 @@ With `--fetch-results`, the results file has an `onlyChanged` object:
 
 ```json title="smartui-results.json"
 {
-"onlyChanged": {
-"applied": true,
-"captured": 2,
-"total": 43,
-"commit": "ac6117f",
-"reason": "",
-"baselineBuildId": "d5a35dc0-6904-44a9-86ae-3671d89fc258"
-}
+  "onlyChanged": {
+    "applied": true,
+    "captured": 2,
+    "total": 43,
+    "commit": "ac6117f",
+    "reason": "",
+    "baselineBuildId": "d5a35dc0-6904-44a9-86ae-3671d89fc258"
+  }
 }
 ```
 
@@ -198,7 +198,7 @@ For the other fields, see [Save the results with --fetch-results](/support/docs/
 | `capturing all N stories: the project has no approved baseline build to compare against` | There is no approved build on the baseline branch yet. | Approve the first build. The next builds capture only the affected stories. |
 | `capturing all N stories: preview-stats.json not found in ...` | Storybook was built without stats. | Build with `storybook build --stats-json`, or `--webpack-stats-json` for Storybook 6.4 and 6.5. |
 | `capturing all N stories: the baseline build's commit ... is not in this clone` | The baseline commit is older than the last 500 commits of the baseline branch, or the clone cannot fetch from `origin`. | Use `fetch-depth: 0` in the checkout. |
-| `capturing all N stories:  is not in the Storybook dependency graph` | A changed file is not imported by any story, so the CLI cannot tell which stories it affects. | Nothing, if the file can change how stories look. Otherwise, move the change to a separate commit or pull request. |
+| `capturing all N stories: <file> is not in the Storybook dependency graph` | A changed file is not imported by any story, so the CLI cannot tell which stories it affects. | Nothing, if the file can change how stories look. Otherwise, move the change to a separate commit or pull request. |
 | `--buildName is not supported with --only-changed` and exit code `2` | The two options cannot be combined. | Remove `--buildName`. |
 | Every build captures the same stories again | The changes are measured from the last approved build on the baseline branch, so a change stays selected until a build that contains it is approved there. | Approve the build on the baseline branch after the pull request is merged. |
 

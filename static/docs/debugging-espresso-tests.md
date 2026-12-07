@@ -37,7 +37,7 @@ To access consolidated instrumentation logs for a non-sharded build:
 curl -u "YOUR_LAMBDATEST_USERNAME:YOUR_LAMBDATEST_ACCESSKEY" \
 --location 'https://mobile-api.lambdatest.com/mobile-automation/api/v1/framework/builds/<YOUR_BUILD_ID>/logs/instrumentation'
 ```
-Replace `` with your actual build ID.
+Replace `<YOUR_BUILD_ID>` with your actual build ID.
 #### Sharded Builds
 For sharded builds, use the following curl command:
 
@@ -45,7 +45,7 @@ For sharded builds, use the following curl command:
 curl -u "YOUR_LAMBDATEST_USERNAME:YOUR_LAMBDATEST_ACCESSKEY" \
 --location 'https://mobile-api.lambdatest.com/mobile-automation/api/v1/framework/jobs/<YOUR_JOB_ID>/logs/instrumentation'
 ```
-Replace `` with your actual job ID.
+Replace `<YOUR_JOB_ID>` with your actual job ID.
 
 ### Device Logs
 

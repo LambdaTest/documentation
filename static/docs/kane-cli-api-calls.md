@@ -28,7 +28,7 @@ Once you've saved a response under a name, reference it elsewhere in the objecti
 |-----------|-------------|
 | `{{order.status}}` | the HTTP status code (e.g. `201`) |
 | `{{order.response_body}}` | the whole response body |
-| `{{order.response_body.}}` | a field from the JSON response body |
+| `{{order.response_body.<field>}}` | a field from the JSON response body |
 
 Assert on it, or feed it into later actions. API calls and browser actions mix freely in one objective:
 

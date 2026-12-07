@@ -2,76 +2,6 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-r.status === 200,\n});\nsleep(2); // Wait for dynamic content\nsmartuiSnapshot(response, \"Page-Loaded\");"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Verify PROJECT_TOKEN is set correctly",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "Shell",
-        "text": "   echo $PROJECT_TOKEN"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Ensure you're using the SmartUI CLI wrapper",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "Shell",
-        "text": "   npx smartui exec k6 run test.js"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Add explicit waits before screenshots",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "JavaScript",
-        "text": "   import { sleep } from 'k6';\n   import http from 'k6/http';\n   import { smartuiSnapshot } from '@lambdatest/k6-driver';\n   \n   const response = http.get('https://example.com');\n   sleep(2); // Wait for content to load\n   smartuiSnapshot(response, 'Screenshot-Name');"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Check response status before taking screenshot",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "JavaScript",
-        "text": "   import { check } from 'k6';\n   \n   const response = http.get('https://example.com');\n   check(response, {\n     'status is 200': (r) => r.status === 200,\n   });\n   smartuiSnapshot(response, 'Screenshot-Name');"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Install required dependencies",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "Shell",
-        "text": "   npm install @lambdatest/smartui-cli @lambdatest/k6-driver"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Set PROJECT_TOKEN environment variable",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "Shell",
-        "text": "   export PROJECT_TOKEN=\"YOUR_PROJECT_TOKEN\""
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Verify K6 is installed",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "Shell",
-        "text": "   k6 version"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Run tests using the SmartUI CLI wrapper",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "Shell",
-        "text": "   npx smartui exec k6 run test.js"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Check screenshot status in response",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "JavaScript",
-        "text": "   if (screenshot.screenshotStatus !== \"Approved\") {\n       // Handle non-approved status\n   }"
-      }
-    ],
-    "dateModified": "2026-09-09T19:10:37+05:30"
-  }) }}
-/>
-
 ",
           "url": "https://www.testmuai.com/support/docs/smartui-k6-setup/#step-1-create-a-smartui-project"
         },
@@ -187,11 +117,11 @@ import http from 'k6/http';
 import { smartuiSnapshot } from '@lambdatest/k6-driver';
 
 export default function () {
-const response = http.get('https://www.lambdatest.com'); // Enter your desired URL here
-smartuiSnapshot(response, 'Homepage-Screenshot');
-// Please specify your response and the screenshot name in this function
-// response - k6 http response instance (required)
-// Screenshot_Name - Name of the screenshot; unique to each screenshot (required)
+  const response = http.get('https://www.lambdatest.com'); // Enter your desired URL here
+  smartuiSnapshot(response, 'Homepage-Screenshot');
+  // Please specify your response and the screenshot name in this function
+  // response - k6 http response instance (required)
+  // Screenshot_Name - Name of the screenshot; unique to each screenshot (required)
 }
 ```
 
@@ -237,7 +167,7 @@ import { smartuiSnapshot } from '@lambdatest/k6-driver';
 
 const response = http.get('https://example.com');
 check(response, {
-'status is 200': (r) => r.status === 200,
+  'status is 200': (r) => r.status === 200,
 });
 sleep(2); // Wait for dynamic content
 smartuiSnapshot(response, "Page-Loaded");
@@ -333,7 +263,7 @@ import { check } from 'k6';
 
 const response = http.get('https://example.com');
 check(response, {
-'status is 200': (r) => r.status === 200,
+  'status is 200': (r) => r.status === 200,
 });
 smartuiSnapshot(response, 'Screenshot-Name');
 ```
@@ -383,7 +313,7 @@ npx smartui exec k6 run test.js
 1. Check screenshot status in response:
 ```javascript
 if (screenshot.screenshotStatus !== "Approved") {
-// Handle non-approved status
+    // Handle non-approved status
 }
 ```
 

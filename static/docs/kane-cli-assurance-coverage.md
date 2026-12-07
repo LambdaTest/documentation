@@ -20,17 +20,17 @@ kane-cli cover gaps [--stage design|cover|all] [--top <n>] [--from <pack>]  # th
 coverage — 8f0e…f2.evidence
 
 depth (proven by the pack):
-◐ ███░░░░░░░  38%  uc-buy-as-a-guest — partial (1/4 ACs proven, 1 failed, 1 blocked)
-✔ ██████████ 100%  uc-mobile-sign-in — covered (1/1 ACs proven)  · 1 stale
+  ◐ ███░░░░░░░  38%  uc-buy-as-a-guest — partial (1/4 ACs proven, 1 failed, 1 blocked)
+  ✔ ██████████ 100%  uc-mobile-sign-in — covered (1/1 ACs proven)  · 1 stale
 
 completeness (live graph):
-[high] create ac-payment-declined-message — no test verifies this AC
-→ kane-cli design tests --use-case uc-buy-as-a-guest
+  [high] create ac-payment-declined-message — no test verifies this AC
+         → kane-cli design tests --use-case uc-buy-as-a-guest
 ```
 
 The panel always shows **both** axes: the pack's proven depth, then the live-graph completeness worklist with its ready-to-paste commands (`--json` emits both as one document).
 
-- The default pack is the newest in `/.testmuai/evidence`; `--from` takes a pack directory, a sealed `.evidence` file, or an execution id.
+- The default pack is the newest in `<cwd>/.testmuai/evidence`; `--from` takes a pack directory, a sealed `.evidence` file, or an execution id.
 - Depth is **risk-weighted and lenient**: a high-risk criterion weighs more, and a passed-but-stale criterion still counts as proven — staleness is surfaced (`· N stale`), never silently demoted. Per-use-case status is `covered` (every AC proved) · `blocked` (something couldn't run, nothing failed) · `partial` · `uncovered`.
 - Coverage reflects **this run**: sealed packs cover only what the run touched. Project-wide coverage lives in the graph axis, unaffected by any single pack.
 - `--json` emits the full panel as structured data.
@@ -41,15 +41,15 @@ One ranked list (risk first) of what to do next, each row with a ready-to-paste 
 
 ```
 gaps — stage design (5)
-1. [high] create uc-checkout-while-signed-in — use-case has no scenarios
-→ kane-cli design tests --use-case uc-checkout-while-signed-in
-2. [med] create ac-the-cart-displays-an-order-subtotal — no live test verifies this acceptance criterion
-→ kane-cli design tests --use-case uc-manage-the-cart
+   1. [high] create uc-checkout-while-signed-in — use-case has no scenarios
+      → kane-cli design tests --use-case uc-checkout-while-signed-in
+   2. [med] create ac-the-cart-displays-an-order-subtotal — no live test verifies this acceptance criterion
+      → kane-cli design tests --use-case uc-manage-the-cart
 ```
 
 - `--stage design` (default, no pack needed) — criteria no test verifies, use-cases with no or only-happy scenarios, recorded gap nodes from design runs, stale designed entities.
 - `--stage cover` (needs a pack) — a covered criterion whose **execution** disappointed: `failed` → re-design that slice; `blocked` or never-run → the test exists, run it.
-- `--stage all` — both, one ranking. `--top ` trims the list.
+- `--stage all` — both, one ranking. `--top <n>` trims the list.
 
 ## `cover gaps` — the coverage ribbon *(0.8.2)*
 
@@ -62,7 +62,7 @@ The ribbon is deliberately high-level. A three-line header — the title with th
 
 *(0.7.2)* A change you deferred during a [reconcile review](/support/docs/kane-cli-assurance-maintain/#reconcile) still surfaces here — in the ribbon's debt counts, and as a pending row in the dossier and the `--json` document with the reconcile command as its remedy. Deferring parks a decision, it never hides one.
 
-### `cover gaps ` — the dossier *(0.8.2)*
+### `cover gaps <uc-id>` — the dossier *(0.8.2)*
 
 The dossier owns the detail for one use-case: its axis bars scoped to that use-case, then **every live acceptance criterion** in a full-text census table — `id · STATE · RISK · criterion`, wrapped, never truncated — proven and not-yet-run rows included. A failing row cites the test file when its id resolves to exactly one file (id-only otherwise), and a `next` actions block **leads with evidence, never a blind re-run**:
 
@@ -75,13 +75,13 @@ with the run/design remediation second, carrying its own warning — a failed te
 ### Flags
 
 - `--stage design|cover|all` (default `all`) filters the `--json` document's pending rows — it never moves a number, a row, or the table order.
-- `--top ` bounds pending rows per use-case in the `--json` document; the table always renders one row per use-case and is never truncated.
+- `--top <n>` bounds pending rows per use-case in the `--json` document; the table always renders one row per use-case and is never truncated.
 - `--rollup lenient|strict` selects the proven-axis formula (default `lenient`).
-- `--json` emits the nested machine document: the designed axis, the proven axis (absent entirely when the store has no execution facts), and the per-use-case pending rows, each carrying its `ready_command`. With a `` the document **closes over that use-case** — one entry, project-wide leftovers emptied. Debt that belongs to no live use-case rides only the `--json` document, never the human views.
+- `--json` emits the nested machine document: the designed axis, the proven axis (absent entirely when the store has no execution facts), and the per-use-case pending rows, each carrying its `ready_command`. With a `<uc-id>` the document **closes over that use-case** — one entry, project-wide leftovers emptied. Debt that belongs to no live use-case rides only the `--json` document, never the human views.
 
 ## Agents and CI *(0.7.1)*
 
-Both `cover` and `cover gaps` take `--mode agent|ci`: the run speaks the same NDJSON envelope as the other assurance commands — the whole `--json` payload arrives as a single `coverage` (or `gaps`) event — with a ``, the closed-over document *(0.8.2)* — `done` is always last, and `done`'s `next[]` carries the worklist's own ready-to-paste commands. A refusal is an `error` event plus `done` with exit `2`. See [Automation](/support/docs/kane-cli-assurance-automation/).
+Both `cover` and `cover gaps` take `--mode agent|ci`: the run speaks the same NDJSON envelope as the other assurance commands — the whole `--json` payload arrives as a single `coverage` (or `gaps`) event — with a `<uc-id>`, the closed-over document *(0.8.2)* — `done` is always last, and `done`'s `next[]` carries the worklist's own ready-to-paste commands. A refusal is an `error` event plus `done` with exit `2`. See [Automation](/support/docs/kane-cli-assurance-automation/).
 
 ## The join: how a pack knows your graph
 
@@ -95,7 +95,7 @@ A freshly designed test has never been executed, and the tooling is honest about
 
 1. `kane-cli design tests` writes `t-…_test.md` files — runnable, but with no recording yet.
 2. `kane-cli testrun` preflight refuses never-authored members (`missing_meta`).
-3. So the first run of each designed test is [`kane-cli testmd run `](/support/docs/kane-cli-testmd/) — the agent authors it in a real browser and commits the recording.
+3. So the first run of each designed test is [`kane-cli testmd run <file>`](/support/docs/kane-cli-testmd/) — the agent authors it in a real browser and commits the recording.
 4. From then on the test replays like any other: batch it with `testrun`, and its verdicts join the pack via `definition_id`.
 
 Until step 3 happens, `cover` reads the test's criteria as *covered on paper, unproven in execution* (`covered_by` present, execution `not-run`). That is a deliberate reading, not a bug — a designed test is a claim until a run proves it.

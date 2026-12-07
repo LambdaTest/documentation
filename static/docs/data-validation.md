@@ -89,30 +89,30 @@ This config reads the order ID from the test profile, looks up the order, and ma
 
 ```json
 {
-"description": "Validate agent-stated order values against our system of record",
-"variables": [
-{
-"name": "order_id",
-"source": "test_profile",
-"profile_field": "order_id",
-"description": "Order ID from the test profile driving the conversation"
-}
-],
-"endpoints": [
-{
-"name": "order_lookup",
-"url": "https://api.example.com/orders/{{order_id}}",
-"method": "GET",
-"timeout": 10,
-"expected_status": [200],
-"validation_mappings": [
-{ "label": "order_status", "json_path": "$.status", "description": "Order status: processing, shipped, or delivered" },
-{ "label": "order_total", "json_path": "$.total", "description": "Order total in dollars" },
-{ "label": "delivery_date", "json_path": "$.delivery.estimatedDate", "description": "Estimated delivery date (YYYY-MM-DD)" }
-]
-}
-],
-"fetch_budget_seconds": 60
+  "description": "Validate agent-stated order values against our system of record",
+  "variables": [
+    {
+      "name": "order_id",
+      "source": "test_profile",
+      "profile_field": "order_id",
+      "description": "Order ID from the test profile driving the conversation"
+    }
+  ],
+  "endpoints": [
+    {
+      "name": "order_lookup",
+      "url": "https://api.example.com/orders/{{order_id}}",
+      "method": "GET",
+      "timeout": 10,
+      "expected_status": [200],
+      "validation_mappings": [
+        { "label": "order_status", "json_path": "$.status", "description": "Order status: processing, shipped, or delivered" },
+        { "label": "order_total", "json_path": "$.total", "description": "Order total in dollars" },
+        { "label": "delivery_date", "json_path": "$.delivery.estimatedDate", "description": "Estimated delivery date (YYYY-MM-DD)" }
+      ]
+    }
+  ],
+  "fetch_budget_seconds": 60
 }
 ```
 

@@ -49,12 +49,12 @@ When you create the project, Cypress Cloud also generates a unique `projectId`. 
 const { defineConfig } = require('cypress')
 
 module.exports = defineConfig({
-projectId: '<your-project-id>',
-e2e: {
-setupNodeEvents(on, config) {
-return config
-},
-},
+  projectId: '<your-project-id>',
+  e2e: {
+    setupNodeEvents(on, config) {
+      return config
+    },
+  },
 })
 ```
 
@@ -62,7 +62,7 @@ Cypress 10 and later use `cypress.config.js` instead of the older `cypress.json`
 
 ### Run Your Tests With the Record Flag
 
-Start the run on the TestMu AI grid and pass Cypress's `--record` and `--key` flags through the CLI. Replace `` with the record key you copied earlier:
+Start the run on the TestMu AI grid and pass Cypress's `--record` and `--key` flags through the CLI. Replace `<key_value>` with the record key you copied earlier:
 
 ```bash
 lambdatest-cypress run --cy="--record;--key <key_value>"

@@ -21,16 +21,16 @@ Run this Bash block from your repository's root in the integrated terminal:
 
 ```bash
 (
-set -eu
-if test -e .agents/skills/rook || test -L .agents/skills/rook; then
-echo "An existing rook skill needs review; nothing was overwritten." >&2
-exit 1
-fi
-rook_skill_checkout=$(mktemp -d)
-git clone --filter=blob:none https://github.com/LambdaTest/rook.git "$rook_skill_checkout/rook"
-git -C "$rook_skill_checkout/rook" checkout --detach 439480f2ef3084fcbc0997a59a70f5f8adcd4ad8
-mkdir -p .agents/skills
-cp -R "$rook_skill_checkout/rook/skill-installer/skills" .agents/skills/rook
+  set -eu
+  if test -e .agents/skills/rook || test -L .agents/skills/rook; then
+    echo "An existing rook skill needs review; nothing was overwritten." >&2
+    exit 1
+  fi
+  rook_skill_checkout=$(mktemp -d)
+  git clone --filter=blob:none https://github.com/LambdaTest/rook.git "$rook_skill_checkout/rook"
+  git -C "$rook_skill_checkout/rook" checkout --detach 439480f2ef3084fcbc0997a59a70f5f8adcd4ad8
+  mkdir -p .agents/skills
+  cp -R "$rook_skill_checkout/rook/skill-installer/skills" .agents/skills/rook
 )
 ```
 

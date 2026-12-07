@@ -63,19 +63,19 @@ The sample keeps its capabilities in `conftest.py`, inside the `driver` fixture 
 ```python title="conftest.py"
 chrome_options = webdriver.ChromeOptions()
 option = {
-"platform": "Windows 10",
-"version": "latest",
-"name": test_name,
-"Build": build,
-"video": True,
-"visual": True,
-"network": True,
-"console": True
+    "platform": "Windows 10",
+    "version": "latest",
+    "name": test_name,
+    "Build": build,
+    "video": True,
+    "visual": True,
+    "network": True,
+    "console": True
 }
 chrome_options.set_capability("LT:Options", option)
 browser = webdriver.Remote(
-command_executor=selenium_endpoint,
-options=chrome_options
+    command_executor=selenium_endpoint,
+    options=chrome_options
 )
 ```
 

@@ -2,22 +2,6 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-{\n\tbeforeEach(async () => {\n\t\tbrowser = await puppeteer.connect({\n\t\t\tbrowserWSEndpoint : `wss://cdp.lambdatest.com/puppeteer?capabilities=${encodeURIComponent(\n\t\t\t\tJSON.stringify(caps_chrome)\n\t\t\t)}`\n\t\t});\n\t\tpage = await browser.newPage();\n\t});\n\n\tit('should be titled \"Google\"', async () => {\n\t\tlet text = 'Google';\n\t\tawait page.goto('https://www.duckduckgo.com');\n\t\tvar element = await page.$('[name=\"q\"]');\n\t\tawait element.click();\n\t\tawait element.type(text);\n\t\tawait Promise.all([\n\t\t\tpage.keyboard.press('Enter'),\n\t\t\tpage.waitForNavigation()\n\t\t]);\n\t\tvar title = await page.title();\n\t\ttry {\n\t\t\texpect(title).equal(text + ' at DuckDuckGo', 'Expected page title is incorrect!');\n\t\t\tawait page.evaluate(\n\t\t\t\t(_) => {},\n\t\t\t\t`lambdatest_action: ${JSON.stringify({\n\t\t\t\t\taction    : 'setTestStatus',\n\t\t\t\t\targuments : { status: 'passed', remark: 'assertion passed' }\n\t\t\t\t})}`\n\t\t\t);\n\t\t} catch (e) {\n\t\t\tawait page.evaluate(\n\t\t\t\t(_) => {},\n\t\t\t\t`lambdatest_action: ${JSON.stringify({\n\t\t\t\t\taction    : 'setTestStatus',\n\t\t\t\t\targuments : { status: 'failed', remark: e.name }\n\t\t\t\t})}`\n\t\t\t);\n\t\t}\n\t});\n\n\tafterEach(async () => {\n\t\tawait page.close();\n\t\tawait browser.close();\n\t});\n});"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Run the test",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "text",
-        "text": "npm run test"
-      }
-    ],
-    "dateModified": "2026-09-09T19:13:32+05:30"
-  }) }}
-/>
-
-# How to Run Puppeteer Tests With Mocha on TestMu AI
-
 If you write Puppeteer tests with Mocha, you can run the same specs across real browsers and operating systems on TestMu AI instead of a single local machine. This gives you serial, structured Mocha reporting on a browser farm that maps failures back to the right test cases. You connect Puppeteer to the TestMu AI cloud grid through a `browserWSEndpoint`, define your browser capabilities, and run the suite with the standard `npm run test` command.
 
 ## Prerequisites
@@ -61,79 +45,79 @@ The sample test script searches for TestMu AI on DuckDuckGo and verifies the pag
 const puppeteer = require('puppeteer');
 const expect = require('chai').expect;
 const caps_chrome = {
-browserName    : 'Chrome',
-browserVersion : 'latest',
-'LT:Options'   : {
-platform   : 'Windows 10',
-build      : 'Sample Puppeteer-Mocha',
-name       : 'Puppeteer-mocha test on Chrome',
-resolution : '1366x768',
-user       : process.env.LT_USERNAME,
-accessKey  : process.env.LT_ACCESS_KEY,
-network    : true
-}
+	browserName    : 'Chrome',
+	browserVersion : 'latest',
+	'LT:Options'   : {
+		platform   : 'Windows 10',
+		build      : 'Sample Puppeteer-Mocha',
+		name       : 'Puppeteer-mocha test on Chrome',
+		resolution : '1366x768',
+		user       : process.env.LT_USERNAME,
+		accessKey  : process.env.LT_ACCESS_KEY,
+		network    : true
+	}
 };
 const caps_edge = {
-browserName    : 'MicrosoftEdge',
-browserVersion : 'latest',
-'LT:Options'   : {
-platform   : 'Windows 10',
-build      : 'Sample Puppeteer-Mocha',
-name       : 'Puppeteer-mocha test on Edge',
-resolution : '1366x768',
-user       : process.env.LT_USERNAME,
-accessKey  : process.env.LT_ACCESS_KEY,
-network    : true
-}
+	browserName    : 'MicrosoftEdge',
+	browserVersion : 'latest',
+	'LT:Options'   : {
+		platform   : 'Windows 10',
+		build      : 'Sample Puppeteer-Mocha',
+		name       : 'Puppeteer-mocha test on Edge',
+		resolution : '1366x768',
+		user       : process.env.LT_USERNAME,
+		accessKey  : process.env.LT_ACCESS_KEY,
+		network    : true
+	}
 };
 
 let browser = null;
 let page = null;
 describe('Search Text', () => {
-beforeEach(async () => {
-browser = await puppeteer.connect({
-browserWSEndpoint : `wss://cdp.lambdatest.com/puppeteer?capabilities=${encodeURIComponent(
-JSON.stringify(caps_chrome)
-)}`
-});
-page = await browser.newPage();
-});
+	beforeEach(async () => {
+		browser = await puppeteer.connect({
+			browserWSEndpoint : `wss://cdp.lambdatest.com/puppeteer?capabilities=${encodeURIComponent(
+				JSON.stringify(caps_chrome)
+			)}`
+		});
+		page = await browser.newPage();
+	});
 
-it('should be titled "Google"', async () => {
-let text = 'Google';
-await page.goto('https://www.duckduckgo.com');
-var element = await page.$('[name="q"]');
-await element.click();
-await element.type(text);
-await Promise.all([
-page.keyboard.press('Enter'),
-page.waitForNavigation()
-]);
-var title = await page.title();
-try {
-expect(title).equal(text + ' at DuckDuckGo', 'Expected page title is incorrect!');
-await page.evaluate(
-(_) => {},
-`lambdatest_action: ${JSON.stringify({
-action    : 'setTestStatus',
-arguments : { status: 'passed', remark: 'assertion passed' }
-})}`
-);
-} catch (e) {
-await page.evaluate(
-(_) => {},
-`lambdatest_action: ${JSON.stringify({
-action    : 'setTestStatus',
-arguments : { status: 'failed', remark: e.name }
-})}`
-);
-}
-});
+	it('should be titled "Google"', async () => {
+		let text = 'Google';
+		await page.goto('https://www.duckduckgo.com');
+		var element = await page.$('[name="q"]');
+		await element.click();
+		await element.type(text);
+		await Promise.all([
+			page.keyboard.press('Enter'),
+			page.waitForNavigation()
+		]);
+		var title = await page.title();
+		try {
+			expect(title).equal(text + ' at DuckDuckGo', 'Expected page title is incorrect!');
+			await page.evaluate(
+				(_) => {},
+				`lambdatest_action: ${JSON.stringify({
+					action    : 'setTestStatus',
+					arguments : { status: 'passed', remark: 'assertion passed' }
+				})}`
+			);
+		} catch (e) {
+			await page.evaluate(
+				(_) => {},
+				`lambdatest_action: ${JSON.stringify({
+					action    : 'setTestStatus',
+					arguments : { status: 'failed', remark: e.name }
+				})}`
+			);
+		}
+	});
 
-afterEach(async () => {
-await page.close();
-await browser.close();
-});
+	afterEach(async () => {
+		await page.close();
+		await browser.close();
+	});
 });
 ```
 
@@ -155,8 +139,8 @@ The mocha-skill package includes the following files:
 mocha-skill/
 ├── SKILL.md
 └── reference/
-├── playbook.md
-└── advanced-patterns.md
+    ├── playbook.md
+    └── advanced-patterns.md
 ```
 
 It provides structured guidance for the following areas:

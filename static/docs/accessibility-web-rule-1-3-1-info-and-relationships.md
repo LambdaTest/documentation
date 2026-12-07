@@ -18,10 +18,10 @@ Screen-reader users navigate by structure: headings, lists, and landmarks act as
 
 ## Common failure patterns
 
-- text styled to look like a heading but using `` or `` instead of ``–``
-- data presented in a grid layout but not using ``, ``, and ``
-- form fields grouped visually but missing `` and ``
-- navigation and content areas without landmark roles (``, ``, ``)
+- text styled to look like a heading but using `<div>` or `<span>` instead of `<h1>`–`<h6>`
+- data presented in a grid layout but not using `<table>`, `<th>`, and `<td>`
+- form fields grouped visually but missing `<fieldset>` and `<legend>`
+- navigation and content areas without landmark roles (`<nav>`, `<main>`, `<aside>`)
 
 ## Remediation guidance
 

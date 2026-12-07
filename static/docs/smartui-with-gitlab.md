@@ -2,84 +2,7 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-\n\n## Best Practices\n\n\n\n\n**Secret Management**\n\n- Never commit credentials to repository\n- Use GitLab CI/CD Variables for all sensitive data\n- Rotate secrets regularly\n- Use different secrets for different environments\n\n<\/TabItem>\n\n\n**Pipeline Optimization**\n\n- Use parallel jobs for faster execution\n- Cache dependencies to speed up pipelines\n- Only run visual tests on relevant branches\n- Set up pipeline conditions to avoid unnecessary runs\n\n**Example:**\n```yaml\nonly:\n  - main\n  - develop\n  - merge_requests"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Code sample 2",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "YAML",
-        "text": "variables:\n  BUILD_NAME: \"MR-$CI_MERGE_REQUEST_IID-$CI_COMMIT_SHORT_SHA\""
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Pass variable to job",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "YAML",
-        "text": "   variables:\n     PROJECT_TOKEN: $PROJECT_TOKEN"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Check pipeline logs for errors",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "YAML",
-        "text": "   after_script:\n     - if [ $CI_JOB_STATUS == 'failed' ]; then cat job.log; fi"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Increase pipeline timeout",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "YAML",
-        "text": "   default:\n     timeout: 1h"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Run tests in parallel using parallel jobs",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "YAML",
-        "text": "   parallel:\n     matrix:\n       - TEST_GROUP: [1, 2, 3]"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Use specific Node version",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "YAML",
-        "text": "   image: node:18"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Clear npm cache",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "YAML",
-        "text": "   before_script:\n     - npm cache clean --force"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Ensure Node.js is available",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "YAML",
-        "text": "   image: node:18"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Verify npm is available",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "YAML",
-        "text": "   before_script:\n     - npm --version"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Install SmartUI CLI explicitly",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "YAML",
-        "text": "   before_script:\n     - npm install -g @lambdatest/smartui-cli"
-      }
-    ],
-    "dateModified": "2026-09-09T19:10:37+05:30"
-  }) }}
-/>
-
- Run CI/CD for external repository. Enter your repository URL and click on Create Project.",
+Run CI/CD for external repository. Enter your repository URL and click on Create Project.",
           "url": "https://www.testmuai.com/support/docs/smartui-with-gitlab/#step-1-setup-your-projects-in-gitlab"
         },
         {
@@ -153,9 +76,9 @@ You can also store your *LT_USERNAME*, *LT_ACCESS_KEY* and *PROJECT_TOKEN* as se
 **Example:**
 ```yaml
 only:
-- main
-- develop
-- merge_requests
+  - main
+  - develop
+  - merge_requests
 ```
 
 **Build Naming**
@@ -167,7 +90,7 @@ only:
 **Example:**
 ```yaml
 variables:
-BUILD_NAME: "MR-$CI_MERGE_REQUEST_IID-$CI_COMMIT_SHORT_SHA"
+  BUILD_NAME: "MR-$CI_MERGE_REQUEST_IID-$CI_COMMIT_SHORT_SHA"
 ```
 
 **Error Handling**
@@ -228,7 +151,7 @@ BUILD_NAME: "MR-$CI_MERGE_REQUEST_IID-$CI_COMMIT_SHORT_SHA"
 2. Pass variable to job:
 ```yaml
 variables:
-PROJECT_TOKEN: $PROJECT_TOKEN
+  PROJECT_TOKEN: $PROJECT_TOKEN
 ```
 
 3. Check variable is not masked if you need to see it in logs
@@ -253,7 +176,7 @@ PROJECT_TOKEN: $PROJECT_TOKEN
 2. Check pipeline logs for errors:
 ```yaml
 after_script:
-- if [ $CI_JOB_STATUS == 'failed' ]; then cat job.log; fi
+  - if [ $CI_JOB_STATUS == 'failed' ]; then cat job.log; fi
 ```
 
 3. Verify network connectivity in pipeline
@@ -274,14 +197,14 @@ after_script:
 1. Increase pipeline timeout:
 ```yaml
 default:
-timeout: 1h
+  timeout: 1h
 ```
 
 2. Run tests in parallel using parallel jobs:
 ```yaml
 parallel:
-matrix:
-- TEST_GROUP: [1, 2, 3]
+  matrix:
+    - TEST_GROUP: [1, 2, 3]
 ```
 
 3. Optimize test execution
@@ -306,7 +229,7 @@ image: node:18
 2. Clear npm cache:
 ```yaml
 before_script:
-- npm cache clean --force
+  - npm cache clean --force
 ```
 
 3. Use package-lock.json for consistent installs
@@ -331,13 +254,13 @@ image: node:18
 2. Verify npm is available:
 ```yaml
 before_script:
-- npm --version
+  - npm --version
 ```
 
 3. Install SmartUI CLI explicitly:
 ```yaml
 before_script:
-- npm install -g @lambdatest/smartui-cli
+  - npm install -g @lambdatest/smartui-cli
 ```
 
 **Getting Help**

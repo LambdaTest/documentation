@@ -255,7 +255,7 @@ For session timeout testing, consider setting a short timeout in your test envir
 For applications that require auth tokens in headers, use KaneAI's [Custom Headers](/support/docs/kaneai-custom-headers) feature:
 
 1. In session settings, add custom headers
-2. Example: `Authorization: Bearer `
+2. Example: `Authorization: Bearer <your-token>`
 3. All requests from the browser will include this header
 
 This is useful for:

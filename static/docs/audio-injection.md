@@ -92,8 +92,8 @@ curl -u "LT_USERNAME:LT_ACCESS_KEY"   -X POST "https://api.lambdatest.com/mfs/v1
 
 ```json
 {
-"media_url": "lt://MEDIAID",
-"status": "success"
+  "media_url": "lt://MEDIAID",
+  "status": "success"
 }
 ```
 
@@ -111,17 +111,17 @@ caps.setCapability("media", "lt://MEDIA1234567890abcdef"); // optional: pre-set 
 
 ```python
 desired_caps = {
-"enableAudioInjection": True,
-"media": "lt://MEDIA1234567890abcdef",  # optional
-# ... other capabilities
+    "enableAudioInjection": True,
+    "media": "lt://MEDIA1234567890abcdef",  # optional
+    # ... other capabilities
 }
 ```
 
 ```javascript
 const capabilities = {
-enableAudioInjection: true,
-media: "lt://MEDIA1234567890abcdef", // optional
-// ... other capabilities
+  enableAudioInjection: true,
+  media: "lt://MEDIA1234567890abcdef", // optional
+  // ... other capabilities
 };
 ```
 
@@ -133,7 +133,7 @@ Use the following hooks via `driver.executeScript`:
 
 | Hook | Description |
 |---|---|
-| `lambda-audio-injection=` | Set the audio file to be injected |
+| `lambda-audio-injection=<media_url>` | Set the audio file to be injected |
 | `lambda-audio-start` | Start playing the injected audio into the device microphone |
 | `lambda-audio-stop` | Stop audio playback |
 
@@ -202,13 +202,13 @@ Yes. Each session has its own isolated injection pipeline. Multiple parallel ses
 
 Confirm:
 1. `enableAudioInjection: true` is set on the session.
-2. `lambda-audio-injection=` was called **before** `lambda-audio-start`.
+2. `lambda-audio-injection=<url>` was called **before** `lambda-audio-start`.
 3. The app has been granted microphone permission.
 4. Some apps (e.g., Google Recorder on Pixel) use privileged hardware audio paths that bypass standard injection. Use a different recorder app to verify.
 
 **Q. Can I switch audio files mid-session?**
 
-Yes. Call `lambda-audio-injection=` followed by `lambda-audio-start`. The new file replaces the previous one immediately.
+Yes. Call `lambda-audio-injection=<new_url>` followed by `lambda-audio-start`. The new file replaces the previous one immediately.
 
 ## Related Features
 

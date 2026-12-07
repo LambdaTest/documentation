@@ -65,7 +65,7 @@ Run the following command in the terminal to run the Pyppeteer tests in parallel
 
 ```bash
 pytest --verbose --capture=no -s -n 2 tests/test_pytest_pyppeteer_1.py \
-tests/test_pytest_pyppeteer_2.py
+    tests/test_pytest_pyppeteer_2.py
 ```
 
 ## View Your Pyppeteer Test Results

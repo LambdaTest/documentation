@@ -22,12 +22,12 @@ Test discovery runs in either **local** mode (on the machine running the HyperEx
 | `gradle/spock` | Gradle | Spock | `remote` only |
 
 **Remote-only runners**
-All `gradle/*` runners and `maven/spock` support **remote discovery only** — a job requesting local discovery for these fails with `framework  only supports remote discovery`. The Maven TestNG/JUnit runners default to local and opt into remote via `discoveryMode: remote`.
+All `gradle/*` runners and `maven/spock` support **remote discovery only** — a job requesting local discovery for these fails with `framework <name> only supports remote discovery`. The Maven TestNG/JUnit runners default to local and opt into remote via `discoveryMode: remote`.
 
 ```yaml
 framework:
-name: gradle/testng
-discoveryMode: remote
+  name: gradle/testng
+  discoveryMode: remote
 ```
 
 ## `discoveryType` Matrix
@@ -36,7 +36,7 @@ The default is **method** for all Java runners, and the declared type behaves id
 
 - `method` — one unit per test method (finest sharding).
 - `class` — one unit per test class.
-- `xmltest` — one unit per `` entry in your TestNG suite XML (TestNG only). Use it when you already drive tests via a `testng.xml` with grouped or parameterized `` blocks and want to shard at that level.
+- `xmltest` — one unit per `<test>` entry in your TestNG suite XML (TestNG only). Use it when you already drive tests via a `testng.xml` with grouped or parameterized `<test>` blocks and want to shard at that level.
 
 | Runner | Supported `discoveryType` (default in bold) |
 |:--|:--|
@@ -45,10 +45,10 @@ The default is **method** for all Java runners, and the declared type behaves id
 
 ```yaml
 framework:
-name: maven/testng
-discoveryType: method
-flags:
-- "-Dplatname=win"
+  name: maven/testng
+  discoveryType: method
+  flags:
+    - "-Dplatname=win"
 ```
 
 ## `baseCommand`
@@ -60,16 +60,16 @@ Set it inside the `framework` block:
 ```yaml
 # maven — run the verify phase instead of test (or `mvn -o test` for offline mode)
 framework:
-name: maven/testng
-baseCommand: mvn verify
+  name: maven/testng
+  baseCommand: mvn verify
 ```
 
 ```yaml
 # gradle — run a custom Test task via the project's wrapper
 framework:
-name: gradle/junit5
-discoveryMode: remote
-baseCommand: ./gradlew integrationTest
+  name: gradle/junit5
+  discoveryMode: remote
+  baseCommand: ./gradlew integrationTest
 ```
 
 Do **not** set a bare task or goal name such as `baseCommand: integrationTest`. The value must start with the build tool (`mvn`, `gradle`, or `./gradlew`), otherwise the generated command is invalid.
@@ -106,24 +106,24 @@ maxRetries: 1
 concurrency: 5
 
 pre:
-# Skip execution of the tests in the pre step
-- mvn dependency:resolve
+  # Skip execution of the tests in the pre step
+  - mvn dependency:resolve
 
 post:
-- ls target/surefire-reports/
+  - ls target/surefire-reports/
 
 mergeArtifacts: true
 
 uploadArtefacts:
-- name: ExecutionSnapshots
-path:
-- target/surefire-reports/html/**
+ - name: ExecutionSnapshots
+   path:
+    - target/surefire-reports/html/**
 
 framework:
-name: maven/testng
-defaultReports: false
-flags:
-- "-Dplatname=win"
+  name: maven/testng
+  defaultReports: false
+  flags:
+    - "-Dplatname=win"
 ```
 
 ### Remote Discovery — maven/testng
@@ -137,10 +137,10 @@ runson: linux
 concurrency: 4
 autosplit: true
 pre:
-- mvn dependency:resolve
+  - mvn dependency:resolve
 framework:
-name: maven/testng
-discoveryMode: remote
+  name: maven/testng
+  discoveryMode: remote
 ```
 
 ### gradle/testng
@@ -152,8 +152,8 @@ runson: linux
 concurrency: 4
 autosplit: true
 framework:
-name: gradle/testng
-discoveryMode: remote
+  name: gradle/testng
+  discoveryMode: remote
 ```
 
 ### gradle/junit5
@@ -167,8 +167,8 @@ runson: linux
 concurrency: 4
 autosplit: true
 framework:
-name: gradle/junit5
-discoveryMode: remote
+  name: gradle/junit5
+  discoveryMode: remote
 ```
 
 ### gradle/spock
@@ -182,8 +182,8 @@ runson: linux
 concurrency: 4
 autosplit: true
 framework:
-name: gradle/spock
-discoveryMode: remote
+  name: gradle/spock
+  discoveryMode: remote
 ```
 
 ### maven/spock
@@ -195,10 +195,10 @@ runson: linux
 concurrency: 4
 autosplit: true
 pre:
-- mvn dependency:resolve
+  - mvn dependency:resolve
 framework:
-name: maven/spock
-discoveryMode: remote
+  name: maven/spock
+  discoveryMode: remote
 ```
 
 ### TestNG XML-Suite Discovery (`discoveryType: xmltest`)
@@ -210,9 +210,9 @@ runson: linux
 concurrency: 4
 autosplit: true
 framework:
-name: gradle/testng
-discoveryMode: remote
-discoveryType: xmltest
+  name: gradle/testng
+  discoveryMode: remote
+  discoveryType: xmltest
 ```
 
 ### Custom Gradle Test Task via `baseCommand`
@@ -224,9 +224,9 @@ runson: linux
 concurrency: 4
 autosplit: true
 framework:
-name: gradle/junit5
-discoveryMode: remote
-baseCommand: ./gradlew integrationTest
+  name: gradle/junit5
+  discoveryMode: remote
+  baseCommand: ./gradlew integrationTest
 ```
 
 ## Caching
@@ -240,7 +240,7 @@ Maven:
 ```yaml
 cacheKey: '{{ checksum "pom.xml" }}'
 cacheDirectories:
-- .m2
+  - .m2
 ```
 
 Gradle:
@@ -248,7 +248,7 @@ Gradle:
 ```yaml
 cacheKey: '{{ checksum "build.gradle" }}'
 cacheDirectories:
-- ~/.gradle/caches
+  - ~/.gradle/caches
 ```
 
 ## Group-Based Test Discovery in TestNG
@@ -256,35 +256,35 @@ cacheDirectories:
 ```java
 public class GroupIntegrationTest {
 
-@BeforeGroups("database")
-public void setupDB() {
-System.out.println("setupDB()");
-}
+    @BeforeGroups("database")
+    public void setupDB() {
+        System.out.println("setupDB()");
+    }
 
-@AfterGroups("database")
-public void cleanDB() {
-System.out.println("cleanDB()");
-}
+    @AfterGroups("database")
+    public void cleanDB() {
+        System.out.println("cleanDB()");
+    }
 
-@Test(groups = "selenium-test")
-public void runSelenium() {
-System.out.println("runSelenium()");
-}
+    @Test(groups = "selenium-test")
+    public void runSelenium() {
+        System.out.println("runSelenium()");
+    }
 
-@Test(groups = "selenium-test")
-public void runSelenium1() {
-System.out.println("runSelenium()1");
-}
+    @Test(groups = "selenium-test")
+    public void runSelenium1() {
+        System.out.println("runSelenium()1");
+    }
 
-@Test(groups = "database")
-public void testConnectOracle() {
-System.out.println("testConnectOracle()");
-}
+    @Test(groups = "database")
+    public void testConnectOracle() {
+        System.out.println("testConnectOracle()");
+    }
 
-@Test(groups = "database")
-public void testConnectMsSQL() {
-System.out.println("testConnectMsSQL");
-}
+    @Test(groups = "database")
+    public void testConnectMsSQL() {
+        System.out.println("testConnectMsSQL");
+    }
 
 }
 ```
@@ -305,17 +305,17 @@ You can also specify `groups` or `excludedGroups` in `pom.xml` itself:
 
 ```xml
 <plugins>
-[...]
-<plugin>
-<groupId>org.apache.maven.plugins</groupId>
-<artifactId>maven-surefire-plugin</artifactId>
-<version>2.22.1</version>
-<configuration>
-<groups>database,selenium-test</groups>
-</configuration>
-</plugin>
-[...]
+    [...]
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <version>2.22.1</version>
+        <configuration>
+          <groups>database,selenium-test</groups>
+        </configuration>
+      </plugin>
+    [...]
 </plugins>
 ```
 
-For `gradle/testng`, pass the same `-Dgroups` / `-DexcludedGroups` flags via `discoveryFlags` — the Surefire `` above is Maven-only.
+For `gradle/testng`, pass the same `-Dgroups` / `-DexcludedGroups` flags via `discoveryFlags` — the Surefire `<configuration>` above is Maven-only.

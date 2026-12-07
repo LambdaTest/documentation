@@ -56,12 +56,12 @@ set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
 Upload your _android_ application (.apk file) to the TestMu AI servers using our REST API. You need to provide your Username and AccessKey in the format `Username:AccessKey` in the cURL command for authentication.
 
-Enter your local path of your android app instead of `` in the below cURL command.
+Enter your local path of your android app instead of `<YOUR_LOCAL_APP_PATH>` in the below cURL command.
 
 {`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "appFile=@""" -F "name="sampleApp""
 `}
 
-> Response of above cURL will be a **JSON** object containing the `App ID` of the format - `` and will be used in the next step.
+> Response of above cURL will be a **JSON** object containing the `App ID` of the format - `<APP123456789012345678901234567>` and will be used in the next step.
 
 ## Step 4: Upload your Test Suite
 
@@ -69,11 +69,11 @@ Upload your **test suite (.apk file)** to the TestMu AI servers using our REST A
 
 Here is an example cURL request to upload your app using our REST API:
 
-Enter your local path of your test suite app instead of `` in the below cURL command.
+Enter your local path of your test suite app instead of `<YOUR_LOCAL_APP_PATH>` in the below cURL command.
 
 ## Step 5: Configure YAML in your Test Suite
 
-Enter your `` and `` in the YAML file that you have fetched in the above step.
+Enter your `<APP_ID>` and `<TEST_SUITE_ID>` in the YAML file that you have fetched in the above step.
 
 ```yaml
 ---
@@ -91,26 +91,26 @@ autosplit: true
 report: true #to generate reports
 
 framework:
-name: "android/espresso"
-args:
-buildName: "Espresso"
-video: true
-deviceLog: true
-artifacts: true #to generate artifacts
+  name: "android/espresso"
+  args:
+    buildName: "Espresso"
+    video: true
+    deviceLog: true
+    artifacts: true #to generate artifacts
 
-# You can use either the appId (lt://APP1234567) or provide the path of the application using appPath. Both examples are given below.
-appPath: proverbial_android.apk
-testSuitePath: proverbial_android_expressotest.apk
-# We have used the appPath and testSuitePath here.
+    # You can use either the appId (lt://APP1234567) or provide the path of the application using appPath. Both examples are given below.
+    appPath: proverbial_android.apk
+    testSuitePath: proverbial_android_expressotest.apk
+    # We have used the appPath and testSuitePath here.
 
-# highlight-next-line
-appId: lt://<APP_ID>
-# highlight-next-line
-testSuiteAppId: lt://<TEST_SUITE_ID>
-# We have used the appId and testSuiteAppID here.
+    # highlight-next-line
+    appId: lt://<APP_ID>
+    # highlight-next-line
+    testSuiteAppId: lt://<TEST_SUITE_ID>
+    # We have used the appId and testSuiteAppID here.
 
-deviceSelectionStrategy: all
-devices: ["Galaxy.*", "Pixel.*"]
+    deviceSelectionStrategy: all
+    devices: ["Galaxy.*", "Pixel.*"]
 
 jobLabel: ['HYP', 'Espresso', 'Auto Sharding']
 ```
@@ -133,45 +133,45 @@ autosplit: false
 report: true #to generate reports
 
 framework:
-name: android/espresso
-args:
-buildName: Espresso
-video: true
-deviceLog: true
-artifacts: true #to generate artifacts
+  name: android/espresso
+  args:
+    buildName: Espresso
+    video: true
+    deviceLog: true
+    artifacts: true #to generate artifacts
 
-# highlight-next-line
-appPath: proverbial_android.apk
-# highlight-next-line
-testSuitePath: proverbial_android_expressotest.apk # We have used the appPath and testSuitePath here.
-# highlight-next-line
-appId: lt://APP123456789
-# highlight-next-line
-testSuiteAppId: lt://APP123456789 # We have used the appId and testSuiteAppID here.
-deviceSelectionStrategy: all
-devices:
-- Galaxy.*
-- Pixel.*
-shards:
-mappings:
-- name: shard1
-strategy: class
-values:
-- com.lambdatest.proverbial.BrowserTest
-# The strategy for this shard is based on "class".
-# This shard will run all tests from the class com.lambdatest.proverbial.BrowserTest.
-- name: shard2
-strategy: package
-values:
-- com.lambdatest.proverbial
-# The strategy for this shard is based on "package".
-# This shard will run all tests that belong to the package com.lambdatest.proverbial.l.
-- name: shard3
-strategy: skipClass
-values:
-- com.lambdatest.proverbial.BrowserTest
-# The strategy for this shard is to skip a specific class.
-# This shard will avoid running tests from the class com.lambdatest.proverbial.BrowserTest.
+    # highlight-next-line
+    appPath: proverbial_android.apk
+    # highlight-next-line
+    testSuitePath: proverbial_android_expressotest.apk # We have used the appPath and testSuitePath here.
+    # highlight-next-line
+    appId: lt://APP123456789
+    # highlight-next-line
+    testSuiteAppId: lt://APP123456789 # We have used the appId and testSuiteAppID here.
+    deviceSelectionStrategy: all
+    devices:
+      - Galaxy.*
+      - Pixel.*
+    shards:
+      mappings:
+        - name: shard1
+          strategy: class
+          values:
+            - com.lambdatest.proverbial.BrowserTest
+    # The strategy for this shard is based on "class".
+    # This shard will run all tests from the class com.lambdatest.proverbial.BrowserTest.
+        - name: shard2
+          strategy: package
+          values:
+            - com.lambdatest.proverbial
+    # The strategy for this shard is based on "package".
+    # This shard will run all tests that belong to the package com.lambdatest.proverbial.l.
+        - name: shard3
+          strategy: skipClass
+          values:
+            - com.lambdatest.proverbial.BrowserTest
+    # The strategy for this shard is to skip a specific class.
+    # This shard will avoid running tests from the class com.lambdatest.proverbial.BrowserTest.
 
 jobLabel: ['HYP', 'Espresso', 'Manual Sharding']
 ```
@@ -192,10 +192,10 @@ To generate artifacts for your Espresso tests, add the `artifacts: true`, and `r
 report: true
 
 framework:
-name: "android/espresso"
-args:
-artifacts: true
-...//
+  name: "android/espresso"
+  args:
+    artifacts: true
+    ...//
 ```
 
 To download these artifacts in your local machine, you can pass the `--download-artifacts` and `--download-report` flag with the CLI command to execute the tests as shown in the next step.
@@ -257,8 +257,8 @@ The espresso-skill package includes:
 espresso-skill/
 ├── SKILL.md
 └── reference/
-├── playbook.md
-└── advanced-patterns.md
+    ├── playbook.md
+    └── advanced-patterns.md
 ```
 
 It provides structured guidance for:

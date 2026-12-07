@@ -34,13 +34,13 @@ The request id (`23271` above) is printed at the end of each generation and is h
 
 ## The three modes
 
-`generate` runs **one turn per command, then exits**. You continue a request by running the command again with `--req `. (That's the scripted/headless surface; run interactively, kane-cli opens a live TUI session instead, see [Interactive mode (TUI)](#interactive-mode-tui).)
+`generate` runs **one turn per command, then exits**. You continue a request by running the command again with `--req <id>`. (That's the scripted/headless surface; run interactively, kane-cli opens a live TUI session instead, see [Interactive mode (TUI)](#interactive-mode-tui).)
 
 | Mode | Command | What it does |
 |---|---|---|
-| **New** | `kane-cli generate ""` | Starts a fresh request and generates scenarios + cases. Prints a request id. |
-| **Refine** | `kane-cli generate "" --refine --req ` | Adjusts an existing request in plain language: add coverage, narrow scope, change focus. |
-| **Save** | `kane-cli generate --save --req  [--out ]` | Writes the request's **functional** cases to `_test.md` files. No new generation. |
+| **New** | `kane-cli generate "<what to test>"` | Starts a fresh request and generates scenarios + cases. Prints a request id. |
+| **Refine** | `kane-cli generate "<change>" --refine --req <id>` | Adjusts an existing request in plain language: add coverage, narrow scope, change focus. |
+| **Save** | `kane-cli generate --save --req <id> [--out <dir>]` | Writes the request's **functional** cases to `_test.md` files. No new generation. |
 
 `--refine` and `--save` both require `--req`. `--refine` needs a change description; `--save` takes no description.
 
@@ -48,14 +48,14 @@ The request id (`23271` above) is printed at the end of each generation and is h
 
 | Option | Purpose |
 |---|---|
-| `--req ` | The request id to refine or save. |
-| `--out ` | Where `--save` writes. Defaults to `/.testmuai/tests` (the same location the TUI uses). |
-| `--name ` | Names the run and the saved suite folder. |
-| `--scenario-limit ` | Maximum number of scenarios to generate. |
-| `--per-scenario-limit ` | Maximum test cases per scenario. |
+| `--req <id>` | The request id to refine or save. |
+| `--out <dir>` | Where `--save` writes. Defaults to `<cwd>/.testmuai/tests` (the same location the TUI uses). |
+| `--name <name>` | Names the run and the saved suite folder. |
+| `--scenario-limit <n>` | Maximum number of scenarios to generate. |
+| `--per-scenario-limit <n>` | Maximum test cases per scenario. |
 | `--memory` | Use the **memory layer**: reuse relevant existing test cases and reduce duplicates. |
-| `--files ` | Comma-separated local files to attach as context (new generations and refines only). See [Attaching files for context](#attaching-files-for-context). |
-| `--project ` / `--folder ` | Test Manager project / folder. |
+| `--files <paths>` | Comma-separated local files to attach as context (new generations and refines only). See [Attaching files for context](#attaching-files-for-context). |
+| `--project <id>` / `--folder <id>` | Test Manager project / folder. |
 | `--agent` | Emit structured NDJSON on stdout (auto-on when run non-interactively / piped). |
 | `--username`, `--access-key` | Authentication, same as [`kane-cli run`](/support/docs/kane-cli-quickstart/). See [Authentication](/support/docs/kane-cli-authentication/). |
 
@@ -78,16 +78,16 @@ In the interactive TUI, type `@` in the generate prompt to attach a file inline 
 
 ## Interactive mode (TUI)
 
-The commands above are the scripted surface. The kane-cli TUI **launches in Run mode** (for running tests) by default. Switch to **Generate mode** with **`/generate`**, and back with `/run`. Or jump straight in: running `kane-cli generate ""` in a terminal (without `--agent`) opens the TUI directly in Generate mode and submits your objective.
+The commands above are the scripted surface. The kane-cli TUI **launches in Run mode** (for running tests) by default. Switch to **Generate mode** with **`/generate`**, and back with `/run`. Or jump straight in: running `kane-cli generate "<objective>"` in a terminal (without `--agent`) opens the TUI directly in Generate mode and submits your objective.
 
 Unlike the one-turn command-line surface, the TUI is a **live session**: generated scenarios stay pinned in a **Scenarios** box that you refine and browse in place:
 
 | Input | Action |
 |---|---|
 | *(type any text)* | **Refine**: describe a change in plain language; the set updates in place |
-| `@` | **Attach a file**: type `@` to pick a local file to add as context (same files as `--files`) |
-| `/view [S]` | Open the **scenario browser**: drill scenarios → cases → case detail |
-| `/save` | Save the functional cases to `/.testmuai/tests/…` |
+| `@<file>` | **Attach a file**: type `@` to pick a local file to add as context (same files as `--files`) |
+| `/view [S<n>]` | Open the **scenario browser**: drill scenarios → cases → case detail |
+| `/save` | Save the functional cases to `<cwd>/.testmuai/tests/…` |
 | `/cancel` | Cancel the current generation |
 | `/run` | Switch back to Run mode |
 

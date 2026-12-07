@@ -42,7 +42,7 @@ Specifies the testing framework used in your repository.
 
 ```yaml
 framework:
-name: "maven/testng"
+  name: "maven/testng"
 ```
 
 To enable maven runner with Appium, you have to pass `appium: true` before the `framework` field
@@ -62,7 +62,7 @@ Two runner families are supported, each with a dedicated page covering its runne
 
 ```yaml
 framework:
-name: gradle/testng
+  name: gradle/testng
 ```
 
 ### `flags`
@@ -70,8 +70,8 @@ Specifies the command line flags to pass to the custom runner for both test disc
 
 ```yaml
 framework:
-name: "maven/testng"
-flags: ["-Dplatname=win", "-Dgroups=selenium-test"]
+  name: "maven/testng"
+  flags: ["-Dplatname=win", "-Dgroups=selenium-test"]
 ```
 
 ### `discoveryFlags`
@@ -79,8 +79,8 @@ Specifies the command line flags to pass to the custom runner for test discovery
 
 ```yaml
 framework:
-name: "maven/testng"
-discoveryFlags: ["-Dgroups=selenium-test"]
+  name: "maven/testng"
+  discoveryFlags: ["-Dgroups=selenium-test"]
 ```
 
 ### `runnerFlags`
@@ -88,8 +88,8 @@ Specifies the command line flags to pass to the custom runner for test execution
 
 ```yaml
 framework:
-name: "maven/testng"
-runnerFlags: ["-Dgroups=database"]
+  name: "maven/testng"
+  runnerFlags: ["-Dgroups=database"]
 ```
 
 ### `discoveryType`
@@ -97,12 +97,12 @@ Specifies the level at which user wants to discover the tests. Supported values 
 
 ```yaml
 framework:
-name: maven/testng
-#highlight-next-line
-discoveryType: method
-# instead of method you can also use xmltest or class as a discovery type
-flags:
-- "-Dplatname=win"
+  name: maven/testng
+  #highlight-next-line
+  discoveryType: method
+  # instead of method you can also use xmltest or class as a discovery type
+  flags:
+    - "-Dplatname=win"
 ```
 
 - For **maven/testng** and **gradle/testng** the supported discovery types are **method, class** and **xmltest**. The default is **method**.
@@ -119,9 +119,9 @@ Specifies where the test discovery runs. Supported values are `local` and `remot
 
 ```yaml
 framework:
-name: gradle/testng
-#highlight-next-line
-discoveryMode: remote
+  name: gradle/testng
+  #highlight-next-line
+  discoveryMode: remote
 ```
 
 Remote discovery is supported for all runners. The `gradle/*` runners, `maven/spock`, and the .NET runners (`dotnet/mstest`, `dotnet/nunit`) are **remote-only** — requesting `local` discovery for them fails. The Maven TestNG/JUnit runners default to `local` and opt into remote.
@@ -134,11 +134,11 @@ The `working directory` specifies the location of the directory in which all tes
 
 ```yaml
 framework:
-name: maven/testng
-discoveryType: method
-workingDirectory: src/main
-flags:
-- "-Dplatname=win"
+  name: maven/testng
+  discoveryType: method
+  workingDirectory: src/main
+  flags:
+    - "-Dplatname=win"
 ```
 
 ### `defaultReports`
@@ -146,10 +146,10 @@ Specifies whether to create default reports for the specified framework.
 
 ```yaml
 framework:
-name: maven/testng
-defaultReports: false
-flags:
-- "-Dplatname=win"
+  name: maven/testng
+  defaultReports: false
+  flags:
+    - "-Dplatname=win"
 ```
 
 ### `region`
@@ -164,8 +164,8 @@ The region parameter specifies the region or location where the Appium tests wil
 
 ```yaml
 framework:
-args:
-region: us
+  args:
+    region: us
 ```
 
 ### `artifacts`
@@ -174,8 +174,8 @@ To generate artifacts for your Espresso tests, add the `artifacts: true` flag in
 
 ```yaml
 framework:
-args:
-artifacts: true
+  args:
+    artifacts: true
 ```
 
 > 📕 Learn [how to perform group-based test discovery in TestNG](/support/docs/hyperexecute-how-to-perform-group-based-test-discovery-in-testng)
@@ -186,8 +186,8 @@ Specifies the device’s system language for the test session. This determines t
 
 ```yaml
 framework:
-args:
-language: es
+  args:
+    language: es
 ```
 
 ### `locale`
@@ -196,8 +196,8 @@ Defines the regional format settings such as date, time, currency, and number co
 
 ```yaml
 framework:
-args:
-locale: ES
+  args:
+    locale: ES
 ```
 
 ### `mitmProxy`
@@ -206,8 +206,8 @@ You can now capture network logs directly from emulator sessions using MITM. Thi
 
 ```yaml
 framework:
-args:
-mitmProxy: true
+  args:
+    mitmProxy: true
 ```
 
 ## Sample Yaml Version 0.2
@@ -221,31 +221,31 @@ autosplit: true
 concurrency: 2
 
 pre:
-# Skip execution of the tests in the pre step
-- mvn dependency:resolve
+  # Skip execution of the tests in the pre step
+  - mvn dependency:resolve
 
 framework:
-name: maven/testng
-flags:
-- "-Dplatname=win"
-discoveryFlags: ["-Dgroups=selenium-test"]
-runnerFlags: ["-Dgroups=database"]
-discoveryType: method
-discoveryMode: remote
-workingDirectory: src/main
-defaultReports: false
+  name: maven/testng
+  flags:
+    - "-Dplatname=win"
+  discoveryFlags: ["-Dgroups=selenium-test"]
+  runnerFlags: ["-Dgroups=database"]
+  discoveryType: method
+  discoveryMode: remote
+  workingDirectory: src/main
+  defaultReports: false
 
 retryOnFailure: true
 maxRetries: 1
 
 post:
-- ls target/surefire-reports/
+  - ls target/surefire-reports/
 
 mergeArtifacts: true
 uploadArtefacts:
-- name: ExecutionSnapshots
-path:
-- target/surefire-reports/html/**
+ - name: ExecutionSnapshots
+   path:
+    - target/surefire-reports/html/**
 ```
 
 The `args` values (`region`, `artifacts`, `language`, `locale`, `mitmProxy`) documented above are **Appium/mobile only** — do not add them to a web job.

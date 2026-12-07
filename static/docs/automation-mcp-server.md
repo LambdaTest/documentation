@@ -50,10 +50,10 @@ The Automation MCP Tool provides 23 tools for web and app automation builds, tes
 
 Once your MCP client is connected, use natural language to interact with the Automation tool. Example prompts:
 
-- "Triage the failure for TestID ``."
-- "Show me the network logs for TestID ``."
+- "Triage the failure for TestID `<testID>`."
+- "Show me the network logs for TestID `<testID>`."
 - "What console errors occurred during the last failed test?"
-- "Pull the Selenium command logs for `` and tell me where it failed."
-- "Generate a new test case based on the execution flow of TestID ``."
+- "Pull the Selenium command logs for `<testID>` and tell me where it failed."
+- "Generate a new test case based on the execution flow of TestID `<testID>`."
 
 Your AI client will route the request to the appropriate tool, pull the relevant data from TestMu AI, and return the results inline.

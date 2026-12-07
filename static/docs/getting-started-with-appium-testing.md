@@ -55,15 +55,15 @@ from appium import webdriver
 from appium.options.common import AppiumOptions
 
 lt_options = {
-"platformName": "android",
-"deviceName": "Galaxy S23",
-"platformVersion": "14",
-"app": os.environ["LT_APP_URL"],
-"isRealMobile": True,
-"build": "Appium quickstart",
-"name": "First Appium test",
-"devicelog": True,
-"w3c": True,
+    "platformName": "android",
+    "deviceName": "Galaxy S23",
+    "platformVersion": "14",
+    "app": os.environ["LT_APP_URL"],
+    "isRealMobile": True,
+    "build": "Appium quickstart",
+    "name": "First Appium test",
+    "devicelog": True,
+    "w3c": True,
 }
 
 options = AppiumOptions()
@@ -74,13 +74,13 @@ hub = f"https://{os.environ['LT_USERNAME']}:{os.environ['LT_ACCESS_KEY']}@mobile
 driver = webdriver.Remote(command_executor=hub, options=options)
 
 try:
-# Add your test steps here
-driver.execute_script("lambda-status=passed")
+    # Add your test steps here
+    driver.execute_script("lambda-status=passed")
 except Exception:
-driver.execute_script("lambda-status=failed")
-raise
+    driver.execute_script("lambda-status=failed")
+    raise
 finally:
-driver.quit()
+    driver.quit()
 ```
 
 ```java title="FirstAppiumTest.java"
@@ -92,36 +92,36 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class FirstAppiumTest {
-public static void main(String[] args) throws Exception {
-Map<String, Object> ltOptions = new HashMap<>();
-ltOptions.put("platformName", "android");
-ltOptions.put("deviceName", "Galaxy S23");
-ltOptions.put("platformVersion", "14");
-ltOptions.put("app", System.getenv("LT_APP_URL"));
-ltOptions.put("isRealMobile", true);
-ltOptions.put("build", "Appium quickstart");
-ltOptions.put("name", "First Appium test");
-ltOptions.put("devicelog", true);
-ltOptions.put("w3c", true);
+    public static void main(String[] args) throws Exception {
+        Map<String, Object> ltOptions = new HashMap<>();
+        ltOptions.put("platformName", "android");
+        ltOptions.put("deviceName", "Galaxy S23");
+        ltOptions.put("platformVersion", "14");
+        ltOptions.put("app", System.getenv("LT_APP_URL"));
+        ltOptions.put("isRealMobile", true);
+        ltOptions.put("build", "Appium quickstart");
+        ltOptions.put("name", "First Appium test");
+        ltOptions.put("devicelog", true);
+        ltOptions.put("w3c", true);
 
-MutableCapabilities caps = new MutableCapabilities();
-caps.setCapability("platformName", "android");
-caps.setCapability("LT:Options", ltOptions);
+        MutableCapabilities caps = new MutableCapabilities();
+        caps.setCapability("platformName", "android");
+        caps.setCapability("LT:Options", ltOptions);
 
-String hub = "https://" + System.getenv("LT_USERNAME") + ":" + System.getenv("LT_ACCESS_KEY")
-+ "@mobile-hub.lambdatest.com/wd/hub";
-AndroidDriver driver = new AndroidDriver(new URL(hub), caps);
+        String hub = "https://" + System.getenv("LT_USERNAME") + ":" + System.getenv("LT_ACCESS_KEY")
+                + "@mobile-hub.lambdatest.com/wd/hub";
+        AndroidDriver driver = new AndroidDriver(new URL(hub), caps);
 
-try {
-// Add your test steps here
-driver.executeScript("lambda-status=passed");
-} catch (Exception e) {
-driver.executeScript("lambda-status=failed");
-throw e;
-} finally {
-driver.quit();
-}
-}
+        try {
+            // Add your test steps here
+            driver.executeScript("lambda-status=passed");
+        } catch (Exception e) {
+            driver.executeScript("lambda-status=failed");
+            throw e;
+        } finally {
+            driver.quit();
+        }
+    }
 }
 ```
 
@@ -190,22 +190,22 @@ name: Appium tests
 on: [push]
 
 jobs:
-appium:
-runs-on: ubuntu-latest
-env:
-LT_USERNAME: ${{ secrets.LT_USERNAME }}
-LT_ACCESS_KEY: ${{ secrets.LT_ACCESS_KEY }}
-steps:
-- uses: actions/checkout@v4
-- uses: actions/setup-python@v5
-with:
-python-version: "3.12"
-- run: pip install Appium-Python-Client
-- name: Upload the app
-run: |
-APP_URL=$(curl -s -u "$LT_USERNAME:$LT_ACCESS_KEY" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "appFile=@path/to/your-app.apk" -F "name=ci-build" | jq -r '.app_url')
-echo "LT_APP_URL=$APP_URL" >> "$GITHUB_ENV"
-- run: python first_test.py
+  appium:
+    runs-on: ubuntu-latest
+    env:
+      LT_USERNAME: ${{ secrets.LT_USERNAME }}
+      LT_ACCESS_KEY: ${{ secrets.LT_ACCESS_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install Appium-Python-Client
+      - name: Upload the app
+        run: |
+          APP_URL=$(curl -s -u "$LT_USERNAME:$LT_ACCESS_KEY" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "appFile=@path/to/your-app.apk" -F "name=ci-build" | jq -r '.app_url')
+          echo "LT_APP_URL=$APP_URL" >> "$GITHUB_ENV"
+      - run: python first_test.py
 ```
 
 Replace `path/to/your-app.apk` with your build output. For Jenkins, GitLab CI, CircleCI, Bitbucket Pipelines and other tools, see [CI/CD integrations](/support/docs/integrations-with-ci-cd-tools/).

@@ -2,41 +2,6 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-\n\tlambdatest-tunnel-binary<\/artifactId>\n\t4.0.2<\/version>\n<\/dependency>"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Running Maven Tunnel",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "JavaScript",
-        "text": "package com.lambdatest.tunnel;\n\nimport java.net.URL;\nimport java.util.HashMap;\nimport org.openqa.selenium.JavascriptExecutor;\nimport org.openqa.selenium.WebDriver;\nimport org.openqa.selenium.remote.DesiredCapabilities;\nimport org.openqa.selenium.remote.RemoteWebDriver;\nimport org.testng.annotations.AfterTest;\nimport org.testng.annotations.BeforeTest;\nimport org.testng.annotations.Test;\nimport com.lambdatest.tunnel.Tunnel;\n\npublic class MavenSingle {\n    Tunnel t;\n\n    WebDriver driver = null;\n    public static String status = \"passed\";\n\n    String username = System.getenv(\"LT_USERNAME\");\n    String access_key = System.getenv(\"LT_ACCESS_KEY\");\n\n\n    @BeforeTest\n    public void setUp() throws Exception {\n\n        DesiredCapabilities capabilities = new DesiredCapabilities();\n        capabilities.setCapability(\"build\", \"Single Maven Tunnel\");\n        capabilities.setCapability(\"name\", \"Maven Tunnel\");\n        capabilities.setCapability(\"platform\", \"Windows 10\");\n        capabilities.setCapability(\"browserName\", \"Chrome\");\n        capabilities.setCapability(\"version\",\"latest\");\n        capabilities.setCapability(\"tunnel\",true);\n        capabilities.setCapability(\"network\",true);\n        capabilities.setCapability(\"console\",true);\n        capabilities.setCapability(\"visual\",true);\n\n        //create tunnel instance\n        t = new Tunnel();\n        HashMap options = new HashMap();\n        options.put(\"user\", username);\n        options.put(\"key\", access_key);\n\n        //start tunnel\n        t.start(options);\n        driver = new RemoteWebDriver(new URL(\"http://\" + username + \":\" + access_key + \"@hub.lambdatest.com/wd/hub\"), capabilities);\n        System.out.println(\"Started session\");\n    }\n\n    @Test()\n    public void testTunnel() throws Exception {\n            //Check LocalHost on XAMPP\n            driver.get(\"http://localhost.lambdatest.com\");\n            // Let's check that the item we added is added in the list.\n            driver.get(\"https://google.com\");\n    } \n\n    @AfterTest\n    public void tearDown() throws Exception {\n        ((JavascriptExecutor) driver).executeScript(\"lambda-status=\" + status);\n        driver.quit();\n        //close tunnel\n        t.stop();\n    }\n}"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Parallel Testing With Maven Tunnel",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "JavaScript",
-        "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE suite SYSTEM \"https://testng.org/testng-1.0.dtd\">\n\n\n\t\n\t\t\n\t<\/listeners>\n\t\n   \n   \n      \n        \n        \n        \n            \n        <\/classes>\n    <\/test> \n    \n   \n   \n      \n        \n        \n        \n            \n        <\/classes>\n    <\/test> \n    \n   \n   \n      \n        \n        \n        \n            \n        <\/classes>\n    <\/test> \n    \n   \n   \n      \n        \n        \n        \n            \n        <\/classes>\n    <\/test> \n    <\/suite>"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Code sample 6",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "JavaScript",
-        "text": "package com.lambdatest.tunnel;\n\nimport java.net.MalformedURLException;\nimport java.net.URL;\nimport java.util.HashMap;\nimport org.openqa.selenium.JavascriptExecutor;\nimport org.openqa.selenium.remote.DesiredCapabilities;\nimport org.openqa.selenium.remote.RemoteWebDriver;\nimport org.testng.IExecutionListener;\nimport org.testng.annotations.AfterTest;\nimport org.testng.annotations.BeforeTest;\nimport org.testng.annotations.Test;\nimport com.lambdatest.tunnel.Tunnel;\n\n\npublic class MavenParallel implements IExecutionListener{\n\n    public RemoteWebDriver driver = null;\n    String status = \"passed\";\n    String username = System.getenv(\"LT_USERNAME\");\n    String accessKey = System.getenv(\"LT_ACCESS_KEY\");\n    Tunnel t;\n    \n    @Override\n    public void onExecutionStart() {\n\ttry {\n\t      //start the tunnel\n\t      t = new Tunnel();\n\t      HashMap options = new HashMap();\n\t      options.put(\"user\", username);\n\t      options.put(\"key\", accessKey);\n\t      t.start(options);\n\t} catch (Exception e) {\n\t      e.printStackTrace();\n\t}\n    }\n\n    @BeforeTest\n    @org.testng.annotations.Parameters(value={\"browser\",\"version\",\"platform\", \"resolution\"})\n    public void setUp(String browser, String version, String platform, String resolution) throws Exception {\n        DesiredCapabilities capabilities = new DesiredCapabilities();\n\n        capabilities.setCapability(\"build\", \"Parallel Maven Tunnel\");\n        capabilities.setCapability(\"name\", \"Maven Tunnel\");\n        capabilities.setCapability(\"browserName\", browser);\n        capabilities.setCapability(\"version\", version);\n        capabilities.setCapability(\"platform\", platform);\n        capabilities.setCapability(\"tunnel\",true);\n        capabilities.setCapability(\"network\",true);\n        capabilities.setCapability(\"console\",true);\n        capabilities.setCapability(\"visual\",true);\n\n        try {\n            driver= new RemoteWebDriver(new URL(\"https://\"+username+\":\"+accessKey+\"@hub.lambdatest.com/wd/hub\"), capabilities);\n        } catch (MalformedURLException e) {\n            System.out.println(\"Invalid grid URL\");\n        }\n    }\n   \n    @Test()\n    public void testTunnel() throws Exception {\n            //Check LocalHost on XAMPP\n            driver.get(\"http://localhost.lambdatest.com\");\n            // Let's check that the item we added is added in the list.\n            driver.get(\"https://google.com\");\n    } \n\n    @AfterTest\n    public void tearDown() throws Exception {\n        if (driver != null) {\n            ((JavascriptExecutor) driver).executeScript(\"lambda-status=\" + status);\n            driver.quit();\n        }\n    }\n\t\n    @Override\t\n    public void onExecutionFinish() {\n\ttry {\n\t      //stop the Tunnel;\n\t      t.stop();\n\t    } catch (Exception e) {\n\t\te.printStackTrace();\n\t    }\t\t\n\t}\n}"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Enable Parallel Testing With Maven Tunnel using Serentiy BDD",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "JavaScript",
-        "text": "\n   com.github.lambdatest<\/groupId>\n   lambdatest-tunnel-binary<\/artifactId>\n   4.0.2<\/version>\n   \n      \n         org.testng<\/groupId>\n         testng<\/artifactId>\n      <\/exclusion>\n   <\/exclusions>\n<\/dependency>"
-      }
-    ],
-    "dateModified": "2026-08-12T15:40:32+05:30"
-  }) }}
-/>
-
 Maven is a renowned build automation tool for orchestrating project builds by automatically handling Selenium dependencies, compiling source code to binary & then packaging of the binary. TestMu AI offers an SSH (Secure Shell) tunnel which allows you to test your locally hosted websites over 3000+ browsers for both mobile and desktop through TestMu AI Selenium Grid.
 
 This document will help you configure a secure TestMu AI Tunnel to execute your [Selenium test automation](https://www.testmuai.com/selenium-automation) scripts through your Maven project on our online Selenium Grid.
@@ -77,9 +42,9 @@ Ensure that you have the Maven Tunnel dependency configured in your `pom.xml`.
 
 ```js
 <dependency>
-<groupId>com.github.lambdatest</groupId>
-<artifactId>lambdatest-tunnel-binary</artifactId>
-<version>4.0.2</version>
+	<groupId>com.github.lambdatest</groupId>
+	<artifactId>lambdatest-tunnel-binary</artifactId>
+	<version>4.0.2</version>
 </dependency>
 ```
 
@@ -102,55 +67,55 @@ import org.testng.annotations.Test;
 import com.lambdatest.tunnel.Tunnel;
 
 public class MavenSingle {
-Tunnel t;
+    Tunnel t;
 
-WebDriver driver = null;
-public static String status = "passed";
+    WebDriver driver = null;
+    public static String status = "passed";
 
-String username = System.getenv("LT_USERNAME");
-String access_key = System.getenv("LT_ACCESS_KEY");
+    String username = System.getenv("LT_USERNAME");
+    String access_key = System.getenv("LT_ACCESS_KEY");
 
-@BeforeTest
-public void setUp() throws Exception {
+    @BeforeTest
+    public void setUp() throws Exception {
 
-DesiredCapabilities capabilities = new DesiredCapabilities();
-capabilities.setCapability("build", "Single Maven Tunnel");
-capabilities.setCapability("name", "Maven Tunnel");
-capabilities.setCapability("platform", "Windows 10");
-capabilities.setCapability("browserName", "Chrome");
-capabilities.setCapability("version","latest");
-capabilities.setCapability("tunnel",true);
-capabilities.setCapability("network",true);
-capabilities.setCapability("console",true);
-capabilities.setCapability("visual",true);
+        DesiredCapabilities capabilities = new DesiredCapabilities();
+        capabilities.setCapability("build", "Single Maven Tunnel");
+        capabilities.setCapability("name", "Maven Tunnel");
+        capabilities.setCapability("platform", "Windows 10");
+        capabilities.setCapability("browserName", "Chrome");
+        capabilities.setCapability("version","latest");
+        capabilities.setCapability("tunnel",true);
+        capabilities.setCapability("network",true);
+        capabilities.setCapability("console",true);
+        capabilities.setCapability("visual",true);
 
-//create tunnel instance
-t = new Tunnel();
-HashMap<String, String> options = new HashMap<String, String>();
-options.put("user", username);
-options.put("key", access_key);
+        //create tunnel instance
+        t = new Tunnel();
+        HashMap<String, String> options = new HashMap<String, String>();
+        options.put("user", username);
+        options.put("key", access_key);
 
-//start tunnel
-t.start(options);
-driver = new RemoteWebDriver(new URL("http://" + username + ":" + access_key + "@hub.lambdatest.com/wd/hub"), capabilities);
-System.out.println("Started session");
-}
+        //start tunnel
+        t.start(options);
+        driver = new RemoteWebDriver(new URL("http://" + username + ":" + access_key + "@hub.lambdatest.com/wd/hub"), capabilities);
+        System.out.println("Started session");
+    }
 
-@Test()
-public void testTunnel() throws Exception {
-//Check LocalHost on XAMPP
-driver.get("http://localhost.lambdatest.com");
-// Let's check that the item we added is added in the list.
-driver.get("https://google.com");
-}
+    @Test()
+    public void testTunnel() throws Exception {
+            //Check LocalHost on XAMPP
+            driver.get("http://localhost.lambdatest.com");
+            // Let's check that the item we added is added in the list.
+            driver.get("https://google.com");
+    }
 
-@AfterTest
-public void tearDown() throws Exception {
-((JavascriptExecutor) driver).executeScript("lambda-status=" + status);
-driver.quit();
-//close tunnel
-t.stop();
-}
+    @AfterTest
+    public void tearDown() throws Exception {
+        ((JavascriptExecutor) driver).executeScript("lambda-status=" + status);
+        driver.quit();
+        //close tunnel
+        t.stop();
+    }
 }
 ```
 
@@ -163,50 +128,50 @@ In order to trigger parallel test execution you will need to specify the paramet
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
 <suite thread-count="40" name="LambaTestSuite" parallel="tests">
 
-<listeners>
-<listener class-name="com.lambdatest.tunnel.MavenParallel"/>
-</listeners>
+	<listeners>
+		<listener class-name="com.lambdatest.tunnel.MavenParallel"/>
+	</listeners>
 
-<test name="1 Chrome 12">
-<parameter name="browser" value="Chrome"/>
-<parameter name="version" value="latest"/>
-<parameter name="platform" value="Windows 10"/>
-<parameter name="resolution" value="1600x1200"/>
-<classes>
-<class name="com.lambdatest.tunnel.MavenParallel"/>
-</classes>
-</test>
+   <test name="1 Chrome 12">
+   <parameter name="browser" value="Chrome"/>
+      <parameter name="version" value="latest"/>
+        <parameter name="platform" value="Windows 10"/>
+        <parameter name="resolution" value="1600x1200"/>
+        <classes>
+            <class name="com.lambdatest.tunnel.MavenParallel"/>
+        </classes>
+    </test>
 
-<test name="2 Chrome 12">
-<parameter name="browser" value="Chrome"/>
-<parameter name="version" value="latest-1"/>
-<parameter name="platform" value="Windows 8.1"/>
-<parameter name="resolution" value="1920x1080"/>
-<classes>
-<class name="com.lambdatest.tunnel.MavenParallel"/>
-</classes>
-</test>
+   <test name="2 Chrome 12">
+   <parameter name="browser" value="Chrome"/>
+      <parameter name="version" value="latest-1"/>
+        <parameter name="platform" value="Windows 8.1"/>
+        <parameter name="resolution" value="1920x1080"/>
+        <classes>
+            <class name="com.lambdatest.tunnel.MavenParallel"/>
+        </classes>
+    </test>
 
-<test name="3 Chrome 12">
-<parameter name="browser" value="Chrome"/>
-<parameter name="version" value="latest-2"/>
-<parameter name="platform" value="Windows 8"/>
-<parameter name="resolution" value="2048x1536"/>
-<classes>
-<class name="com.lambdatest.tunnel.MavenParallel"/>
-</classes>
-</test>
+   <test name="3 Chrome 12">
+   <parameter name="browser" value="Chrome"/>
+      <parameter name="version" value="latest-2"/>
+        <parameter name="platform" value="Windows 8"/>
+        <parameter name="resolution" value="2048x1536"/>
+        <classes>
+            <class name="com.lambdatest.tunnel.MavenParallel"/>
+        </classes>
+    </test>
 
-<test name="4 Chrome 12">
-<parameter name="browser" value="Chrome"/>
-<parameter name="version" value="latest-3"/>
-<parameter name="platform" value="Windows 7"/>
-<parameter name="resolution" value="2560x1440"/>
-<classes>
-<class name="com.lambdatest.tunnel.MavenParallel"/>
-</classes>
-</test>
-</suite>
+   <test name="4 Chrome 12">
+   <parameter name="browser" value="Chrome"/>
+      <parameter name="version" value="latest-3"/>
+        <parameter name="platform" value="Windows 7"/>
+        <parameter name="resolution" value="2560x1440"/>
+        <classes>
+            <class name="com.lambdatest.tunnel.MavenParallel"/>
+        </classes>
+    </test>
+    </suite>
 ```
 
 Here is the final code to execute parallel testing with Maven tunnel.
@@ -228,73 +193,73 @@ import com.lambdatest.tunnel.Tunnel;
 
 public class MavenParallel implements IExecutionListener{
 
-public RemoteWebDriver driver = null;
-String status = "passed";
-String username = System.getenv("LT_USERNAME");
-String accessKey = System.getenv("LT_ACCESS_KEY");
-Tunnel t;
+    public RemoteWebDriver driver = null;
+    String status = "passed";
+    String username = System.getenv("LT_USERNAME");
+    String accessKey = System.getenv("LT_ACCESS_KEY");
+    Tunnel t;
 
-@Override
-public void onExecutionStart() {
-try {
-//start the tunnel
-t = new Tunnel();
-HashMap<String, String> options = new HashMap<String, String>();
-options.put("user", username);
-options.put("key", accessKey);
-t.start(options);
-} catch (Exception e) {
-e.printStackTrace();
-}
-}
+    @Override
+    public void onExecutionStart() {
+	try {
+	      //start the tunnel
+	      t = new Tunnel();
+	      HashMap<String, String> options = new HashMap<String, String>();
+	      options.put("user", username);
+	      options.put("key", accessKey);
+	      t.start(options);
+	} catch (Exception e) {
+	      e.printStackTrace();
+	}
+    }
 
-@BeforeTest
-@org.testng.annotations.Parameters(value={"browser","version","platform", "resolution"})
-public void setUp(String browser, String version, String platform, String resolution) throws Exception {
-DesiredCapabilities capabilities = new DesiredCapabilities();
+    @BeforeTest
+    @org.testng.annotations.Parameters(value={"browser","version","platform", "resolution"})
+    public void setUp(String browser, String version, String platform, String resolution) throws Exception {
+        DesiredCapabilities capabilities = new DesiredCapabilities();
 
-capabilities.setCapability("build", "Parallel Maven Tunnel");
-capabilities.setCapability("name", "Maven Tunnel");
-capabilities.setCapability("browserName", browser);
-capabilities.setCapability("version", version);
-capabilities.setCapability("platform", platform);
-capabilities.setCapability("tunnel",true);
-capabilities.setCapability("network",true);
-capabilities.setCapability("console",true);
-capabilities.setCapability("visual",true);
+        capabilities.setCapability("build", "Parallel Maven Tunnel");
+        capabilities.setCapability("name", "Maven Tunnel");
+        capabilities.setCapability("browserName", browser);
+        capabilities.setCapability("version", version);
+        capabilities.setCapability("platform", platform);
+        capabilities.setCapability("tunnel",true);
+        capabilities.setCapability("network",true);
+        capabilities.setCapability("console",true);
+        capabilities.setCapability("visual",true);
 
-try {
-driver= new RemoteWebDriver(new URL("https://"+username+":"+accessKey+"@hub.lambdatest.com/wd/hub"), capabilities);
-} catch (MalformedURLException e) {
-System.out.println("Invalid grid URL");
-}
-}
+        try {
+            driver= new RemoteWebDriver(new URL("https://"+username+":"+accessKey+"@hub.lambdatest.com/wd/hub"), capabilities);
+        } catch (MalformedURLException e) {
+            System.out.println("Invalid grid URL");
+        }
+    }
 
-@Test()
-public void testTunnel() throws Exception {
-//Check LocalHost on XAMPP
-driver.get("http://localhost.lambdatest.com");
-// Let's check that the item we added is added in the list.
-driver.get("https://google.com");
-}
+    @Test()
+    public void testTunnel() throws Exception {
+            //Check LocalHost on XAMPP
+            driver.get("http://localhost.lambdatest.com");
+            // Let's check that the item we added is added in the list.
+            driver.get("https://google.com");
+    }
 
-@AfterTest
-public void tearDown() throws Exception {
-if (driver != null) {
-((JavascriptExecutor) driver).executeScript("lambda-status=" + status);
-driver.quit();
-}
-}
+    @AfterTest
+    public void tearDown() throws Exception {
+        if (driver != null) {
+            ((JavascriptExecutor) driver).executeScript("lambda-status=" + status);
+            driver.quit();
+        }
+    }
 
-@Override
-public void onExecutionFinish() {
-try {
-//stop the Tunnel;
-t.stop();
-} catch (Exception e) {
-e.printStackTrace();
-}
-}
+    @Override
+    public void onExecutionFinish() {
+	try {
+	      //stop the Tunnel;
+	      t.stop();
+	    } catch (Exception e) {
+		e.printStackTrace();
+	    }
+	}
 }
 ```
 ## Enable Parallel Testing With Maven Tunnel using Serentiy BDD
@@ -303,15 +268,15 @@ In order to trigger parallel test execution with Maven Tunnel using Serenity BDD
 
 ```js
 <dependency>
-<groupId>com.github.lambdatest</groupId>
-<artifactId>lambdatest-tunnel-binary</artifactId>
-<version>4.0.2</version>
-<exclusions>
-<exclusion>
-<groupId>org.testng</groupId>
-<artifactId>testng</artifactId>
-</exclusion>
-</exclusions>
+   <groupId>com.github.lambdatest</groupId>
+   <artifactId>lambdatest-tunnel-binary</artifactId>
+   <version>4.0.2</version>
+   <exclusions>
+      <exclusion>
+         <groupId>org.testng</groupId>
+         <artifactId>testng</artifactId>
+      </exclusion>
+   </exclusions>
 </dependency>
 ```
 
@@ -324,8 +289,8 @@ In order to trigger parallel test execution with Maven Tunnel using Serenity BDD
 | dir | `tunnelArgs.put("dir","give/lambda/directory/path");` | To change the directory path. |
 | logFile | `tunnelArgs.put("logFile","give/tunnel/log/directory/path");` | To change the path for Tunnel logs. |
 | loadBalanced | `tunnelArgs.put("load-balanced","true");` | To start the tunnels in load balanced mode. |
-| customBinaryPath | `tunnelArgs.put("binary", "")` | To give custom binary path. |
-| basicAuth | `tunnelArgs.put("basicAuth", "")` | Basic Auth. |
+| customBinaryPath | `tunnelArgs.put("binary", "<YOUR LT BINARY PATH>")` | To give custom binary path. |
+| basicAuth | `tunnelArgs.put("basicAuth", "<YOUR BASIC AUTH>")` | Basic Auth. |
 | mitm | `tunnelArgs.put("mitm", "true")` | MITM only if basicAuth is provided. |
 
 > For more arguments, refer to our document of [TestMu AI Tunnel Modifiers](/support/docs/lambda-tunnel-modifiers/).

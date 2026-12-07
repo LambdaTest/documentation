@@ -86,8 +86,8 @@ The skill ships as a small package of instruction files that your AI assistant r
 cypress-skill/
 ├── SKILL.md
 └── reference/
-├── playbook.md
-└── advanced-patterns.md
+    ├── playbook.md
+    └── advanced-patterns.md
 ```
 
 | Section | Details |

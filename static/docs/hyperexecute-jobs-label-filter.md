@@ -53,7 +53,7 @@ After you apply the filter, the chip looks the same as it does for an AND filter
 | **View Query** button | Not shown | Shown, with the expression |
 | Chip after **Apply Filter** | `Label 2` | `Label 2` |
 | Request field | `job_label` | `label_groups` |
-| URL | `?filterBy=job_label&job_label=,` | `?label_groups=` |
+| URL | `?filterBy=job_label&job_label=<base64>,<base64>` | `?label_groups=<base64 JSON>` |
 | Example | Jobs with `selenium-testng` **and** `linux` | Jobs with `selenium-testng` **or** `linux` |
 
 ## Shared links
@@ -61,7 +61,7 @@ After you apply the filter, the chip looks the same as it does for an AND filter
 The URL keeps the filter mode. If you copy the page URL and share it, the other person sees the same filter in the same mode.
 
 - **AND link:** `filterBy=job_label&job_label=...`
-- **OR link:** `label_groups=`. There is no `filterBy` parameter on OR links. The value decodes to a list of groups, for example `[["selenium-testng"],["linux"]]` for a two-label OR filter.
+- **OR link:** `label_groups=<base64 JSON>`. There is no `filterBy` parameter on OR links. The value decodes to a list of groups, for example `[["selenium-testng"],["linux"]]` for a two-label OR filter.
 
 **Single-label filters**
 A filter with a single label always uses `job_label` in the URL, so the AND and OR forms are the same when only one label is selected.
@@ -99,7 +99,7 @@ Click **Label** in the filter bar and click the first label. From the second lab
 
 ### What is the difference between the `job_label` and `label_groups` URL parameters?
 
-`job_label` is used for AND filters and lists one base64-encoded label per value, for example `?filterBy=job_label&job_label=,`. `label_groups` is used for OR and grouped filters and holds a base64-encoded JSON array of groups, for example `[["selenium-testng"],["linux"]]` for a two-label OR filter. A filter with a single label always uses `job_label`, so the URL is the same in both modes.
+`job_label` is used for AND filters and lists one base64-encoded label per value, for example `?filterBy=job_label&job_label=<base64>,<base64>`. `label_groups` is used for OR and grouped filters and holds a base64-encoded JSON array of groups, for example `[["selenium-testng"],["linux"]]` for a two-label OR filter. A filter with a single label always uses `job_label`, so the URL is the same in both modes.
 
 ### How can I tell which mode a Label filter is in after I apply it?
 

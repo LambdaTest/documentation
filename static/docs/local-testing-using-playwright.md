@@ -2,15 +2,6 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-{\n  const capabilities = {\n    'browserName': 'Chrome', // Browsers allowed: `Chrome`, `MicrosoftEdge`, `pw-chromium`, `pw-firefox` and `pw-webkit`\n    'browserVersion': 'latest',\n    'LT:Options': {\n      'platform': 'Windows 10',\n      'build': 'Playwright Sample Build',\n      'name': 'Playwright Sample Test',\n      'user': process.env.LT_USERNAME,\n      'accessKey': process.env.LT_ACCESS_KEY,\n      'tunnel': true, // Add tunnel configuration if testing a locally hosted webpage\n      'tunnelName': '' // Optional\n    }\n  }\n})()"
-      }
-    ],
-    "dateModified": "2026-09-27T00:00:00+05:30"
-  }) }}
-/>
-
-# How to Test Locally Hosted Pages With Playwright on TestMu AI
-
 The TestMu AI Tunnel lets you test private server URLs, locally hosted web apps, and websites on real browsers and operating systems. On TestMu AI, you can test plain HTML, CSS, PHP, Python, and other similar web files saved locally. When connecting through corporate firewalls or proxy settings, no restrictions apply to the TestMu AI Tunnel binary. To establish a secure and unique tunnel connection between your system and the TestMu AI cloud servers, the TestMu AI Tunnel uses protocols such as Web Sockets, HTTPS, and SSH (Secure Shell).
 
 This guide walks you through running Playwright tests against locally hosted pages across real browsers and operating systems.
@@ -70,19 +61,19 @@ const { chromium } = require('playwright')
 const { expect } = require('@playwright/test');
 
 (async () => {
-const capabilities = {
-'browserName': 'Chrome', // Browsers allowed: `Chrome`, `MicrosoftEdge`, `pw-chromium`, `pw-firefox` and `pw-webkit`
-'browserVersion': 'latest',
-'LT:Options': {
-'platform': 'Windows 10',
-'build': 'Playwright Sample Build',
-'name': 'Playwright Sample Test',
-'user': process.env.LT_USERNAME,
-'accessKey': process.env.LT_ACCESS_KEY,
-'tunnel': true, // Add tunnel configuration if testing a locally hosted webpage
-'tunnelName': '' // Optional
-}
-}
+  const capabilities = {
+    'browserName': 'Chrome', // Browsers allowed: `Chrome`, `MicrosoftEdge`, `pw-chromium`, `pw-firefox` and `pw-webkit`
+    'browserVersion': 'latest',
+    'LT:Options': {
+      'platform': 'Windows 10',
+      'build': 'Playwright Sample Build',
+      'name': 'Playwright Sample Test',
+      'user': process.env.LT_USERNAME,
+      'accessKey': process.env.LT_ACCESS_KEY,
+      'tunnel': true, // Add tunnel configuration if testing a locally hosted webpage
+      'tunnelName': '' // Optional
+    }
+  }
 })()
 ```
 

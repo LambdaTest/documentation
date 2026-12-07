@@ -26,7 +26,7 @@ Use the wait command when needed to pause execution, allowing operations or page
 If the AI response is not as expected, refine your prompt by adding more details or increasing clarity. Use iterative refinement to achieve the desired outcome.
 
 ### 7. Tab Targeting
-When interacting with elements that open in a new tab, use the prompt `switch to the  tab` to ensure actions stay on the newly opened tab.
+When interacting with elements that open in a new tab, use the prompt `switch to the <TabTitle> tab` to ensure actions stay on the newly opened tab.
 
 ## DO's & DON'Ts
 

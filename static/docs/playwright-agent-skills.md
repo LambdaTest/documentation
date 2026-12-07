@@ -86,8 +86,8 @@ The skill ships as a small set of Markdown files that the assistant reads to bui
 playwright-skill/
 ├── SKILL.md
 └── reference/
-├── playbook.md
-└── advanced-patterns.md
+    ├── playbook.md
+    └── advanced-patterns.md
 ```
 
 | Section | Details |

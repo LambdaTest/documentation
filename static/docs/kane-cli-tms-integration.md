@@ -73,13 +73,13 @@ In a TTY, list commands render a paginated table. When stdout is piped or redire
 
 `folders list` and `folders create` operate inside the currently configured project, so set a project before calling them.
 
-After creating, persist the new id with `kane-cli config project ` or `kane-cli config folder ` so subsequent runs upload there.
+After creating, persist the new id with `kane-cli config project <id>` or `kane-cli config folder <id>` so subsequent runs upload there.
 
 ### Auto-default on first run
 
 If you launch a run without ever configuring a project or folder, kane-cli auto-resolves a sensible default at run start — find-or-create against your account — and tells you which one it picked. The same fallback fires for `kane-cli testmd run` and `kane-cli generate`. You don't have to pre-configure anything for the first run to succeed.
 
-The same auto-default kicks in if a previously-configured project or folder has been deleted, renamed, or revoked, or if you set an invalid ID by hand (for example, a typo). kane-cli detects the bad ID, clears it, and resolves a working default rather than letting the run proceed and silently failing the upload at the end. To rebind explicitly, run `kane-cli config project` (or `kane-cli projects list` followed by `kane-cli config project `).
+The same auto-default kicks in if a previously-configured project or folder has been deleted, renamed, or revoked, or if you set an invalid ID by hand (for example, a typo). kane-cli detects the bad ID, clears it, and resolves a working default rather than letting the run proceed and silently failing the upload at the end. To rebind explicitly, run `kane-cli config project` (or `kane-cli projects list` followed by `kane-cli config project <id>`).
 
 ### Finding Your Test Case in Test Manager
 
@@ -101,11 +101,11 @@ In `~/.testmuai/kaneai/tui-config.json`, set the `code_export` block:
 
 ```json
 {
-"code_export": {
-"enabled": true,
-"language": "python",
-"skip_validation": true
-}
+  "code_export": {
+    "enabled": true,
+    "language": "python",
+    "skip_validation": true
+  }
 }
 ```
 
@@ -115,16 +115,16 @@ For one-off CLI runs, use flags:
 
 ```bash
 kane-cli run "Add an item to the cart" \
---code-export \
---code-language python \
---skip-code-validation
+  --code-export \
+  --code-language python \
+  --skip-code-validation
 ```
 
 `--no-skip-code-validation` forces validation on for that run. `--code-language` accepts `python` or `javascript`.
 
 ### Where to Find the Output
 
-Generated code is downloaded into a local directory under your session, by default `~/.testmuai/kaneai/sessions//code-export/`. At session exit Kane CLI prints a `CodeExport` line in the links box pointing to that directory.
+Generated code is downloaded into a local directory under your session, by default `~/.testmuai/kaneai/sessions/<session-id>/code-export/`. At session exit Kane CLI prints a `CodeExport` line in the links box pointing to that directory.
 
 The same code is also available alongside the test case in Test Manager.
 
@@ -166,6 +166,6 @@ Every session, regardless of upload outcome, leaves a directory on your machine:
 └── code-export/         # (when code export is enabled) Generated code files
 ```
 
-`` is a UUID generated when the session starts. The runner writes its step logs and screenshots into `runs//`, where `n` increments per run within the session.
+`<session-id>` is a UUID generated when the session starts. The runner writes its step logs and screenshots into `runs/<n>/`, where `n` increments per run within the session.
 
 This directory is useful when you want to look back at a past run without going to Test Manager, debug a session that failed to upload, or hand a teammate the raw artefacts.

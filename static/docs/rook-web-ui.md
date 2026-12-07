@@ -84,7 +84,7 @@ When a run has coverage gaps, the run page lists them in a **Coverage gaps** pan
 
 Since 0.1.21, a failing row in the run's results has a **View failure** button. It opens a side panel with **Why it failed**, **How to fix**, and **Evidence** tabs, and a pager through the run's failures. The failure cluster cards and **Expand all** are gone from the run page. A link to `#CL-xx` still opens that cluster.
 
-This view includes runs available on disk, including local test-mode results. **completed** describes execution state, not a passing suite. Missing graded results are not a pass: check unfinished phases and `rook report  --json` before treating a result as complete.
+This view includes runs available on disk, including local test-mode results. **completed** describes execution state, not a passing suite. Missing graded results are not a pass: check unfinished phases and `rook report <run-id> --json` before treating a result as complete.
 
 ### Local Results and Evidence Files {#local-results}
 
@@ -511,7 +511,7 @@ Review artifacts for secrets and customer information before downloading or shar
 | Project or agent is missing | Confirm the browser account, ROOK_ENV, selected project, and that rook sync succeeded. |
 | Run exists locally but not in the browser | Check for --test, then use rook runs sync for outstanding normal-run uploads. |
 | Local edits are absent | The Web UI shows synchronized records, not your current unsynchronized files. |
-| A file, trace, or metric is missing | Confirm the hook actually collected it, the run completed the relevant phase, and uploads finished. Since 0.1.12, a run whose evidence uploads failed ends with N evidence upload(s) failed — see &lt;log file&gt;. Missing evidence is not an observed failure or zero value. |
+| A file, trace, or metric is missing | Confirm the hook actually collected it, the run completed the relevant phase, and uploads finished. Since 0.1.12, a run whose evidence uploads failed ends with N evidence upload(s) failed — see <log file>. Missing evidence is not an observed failure or zero value. |
 | Sync or a hosted view is refused with an upgrade link | Since 0.1.13, Rook cloud needs an Agent Assurance plan that includes it. On a plan without it, such as Starter, results stay on your machine; open them with rook ui --local. See [plan refusals](/support/docs/agent-assurance-troubleshooting/#plan-refusals). |
 | Sign-in loops or access is denied | Match the browser account and organization to the CLI. Browser login and exported CLI credentials may belong to different accounts. |
 | You need offline or exact on-disk evidence | Run rook ui --local from the correct workspace. |
@@ -525,7 +525,7 @@ These captures preserve the interface observed on September 25, 2026. Two incons
 | Summary shows no tools despite a five-tool count. | Inspect the recorded specification and the version call graph. |
 | Scenario History shows **0 pass** despite four passing criteria. | Follow its run link and inspect the actual result. |
 
-If values disagree, cross-check `rook report  --json` and the recorded specification before making a release decision.
+If values disagree, cross-check `rook report <run-id> --json` and the recorded specification before making a release decision.
 
 ## Next Steps
 

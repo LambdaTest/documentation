@@ -105,20 +105,20 @@ The same build typically works when `network` is set to `false`, because the app
 | Trust the user-level certificate | On Android, allow user-installed CAs in the app's network security configuration. For pinned apps, add the proxy's key to the pin set in test builds only. |
 | Disable network capture | Set `network` to `false` to test the pinned build without changes. | Network logs are not captured for the session. |
 
-To allow user-installed CAs on Android, add a `` entry to the trust anchors in your app's `res/xml/network_security_config.xml` file:
+To allow user-installed CAs on Android, add a `<certificates src="user" />` entry to the trust anchors in your app's `res/xml/network_security_config.xml` file:
 
 ```xml
 <network-security-config>
-<base-config>
-<trust-anchors>
-<certificates src="system" />
-<certificates src="user" />
-</trust-anchors>
-</base-config>
+  <base-config>
+    <trust-anchors>
+      <certificates src="system" />
+      <certificates src="user" />
+    </trust-anchors>
+  </base-config>
 </network-security-config>
 ```
 
-Make sure the file is referenced in your `AndroidManifest.xml` through the `android:networkSecurityConfig="@xml/network_security_config"` attribute on the `` element.
+Make sure the file is referenced in your `AndroidManifest.xml` through the `android:networkSecurityConfig="@xml/network_security_config"` attribute on the `<application>` element.
 
 ## Crash logs
 

@@ -12,7 +12,7 @@ Add the maskCommands capability to your capabilities configuration. It sits alon
 
 **Syntax (Java)**:
 
-`capabilities.setCapability("lambdaMaskCommands", {""});`
+`capabilities.setCapability("lambdaMaskCommands", {"<array of values to be hidden>"});`
 
 ## Supported Values
 
@@ -82,8 +82,8 @@ capabilities.setCapability("network.mask", "true");
 
 ```python
 capabilities = {
-"network.mask": "true"
-# Add other capabilities as needed
+    "network.mask": "true"
+    # Add other capabilities as needed
 }
 ```
 
@@ -91,8 +91,8 @@ capabilities = {
 
 ```javascript
 const capabilities = {
-"network.mask": "true"
-// Add other capabilities as needed
+    "network.mask": "true"
+    // Add other capabilities as needed
 };
 ```
 

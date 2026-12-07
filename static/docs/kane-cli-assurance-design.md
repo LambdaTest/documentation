@@ -2,34 +2,6 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-Prove the customer can create the minimum valid cart and see a line total and subtotal.\n\n## Step 1\n\nOpen {{store_url}} in a fresh browser session and navigate to the product listing\u2026\n\n## Step 4 \u2014 assert @verifies ac-a-valid-cart-contains-at-least-1-item, ac-the-cart-displays-an-order-subtotal\n\nConfirm count check: 1 (equals) \u2014 the stated promise: after adding one in-stock product, the cart contains exactly 1 item."
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Then author each kept test once, and it batches like any other test",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "Shell",
-        "text": "kane-cli testmd run .testmuai/tests/t-add-one-\u2026_test.md   # author it (first run, agent works it out)\nkane-cli testrun run --match 't-'                          # from then on: batch replay"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "A use-case with a live design refuses a re-run, staleness-aware",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "text",
-        "text": "'uc-manage-the-cart' is already designed @ v1 \u2014 current; use --force to redesign\n'uc-manage-the-cart' was designed @ v1 \u2014 the use-case is now @ v2 (STALE); use --force to redesign"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "design explain \u2014 replay the why",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "Shell",
-        "text": "kane-cli design explain "
-      }
-    ],
-    "dateModified": "2026-09-03T14:41:00+05:30"
-  }) }}
-/>
-
 `kane-cli design tests` turns **one committed use-case** into everything that proves it: acceptance criteria (ACs), scenarios, and exactly one runnable test per scenario — conversationally, on the same chat surface [`kane-cli context extract`](/support/docs/kane-cli-assurance-context/#extract) uses. Everything the engine emits is **derived** knowledge you review; approvals promote it, nothing is silently trusted.
 
 ```bash
@@ -37,22 +9,22 @@ kane-cli design tests --use-case uc-manage-the-cart      # design one use-case (
 kane-cli design explain t-add-first-item                 # replay WHY — zero fresh AI
 ```
 
-`` is a short logical id (`uc-manage-the-cart`, `t-login-smoke`) or a full cid.
+`<ref>` is a short logical id (`uc-manage-the-cart`, `t-login-smoke`) or a full cid.
 
 ## Flags
 
 | Flag | Meaning |
 |---|---|
-| `--use-case ` | The use-case to design (optional with `--resume` — the session remembers it) |
-| `--max ` | Budget ceiling: max scenario+test pairs kept. **No ceiling when omitted** — the agent estimates the right size and asks you to confirm. Every eviction becomes a named `budget-evicted` gap |
+| `--use-case <ref>` | The use-case to design (optional with `--resume` — the session remembers it) |
+| `--max <n>` | Budget ceiling: max scenario+test pairs kept. **No ceiling when omitted** — the agent estimates the right size and asks you to confirm. Every eviction becomes a named `budget-evicted` gap |
 | `--strength pairwise\|3-wise` | Manual covering-array strength override; absent = risk-judged (3-wise when money, auth, or data loss is involved) |
-| `--mode ` | Ask policy for headless runs: `agent` \| `ci` \| `override` — bare non-TTY exits `2`. See [Automation](/support/docs/kane-cli-assurance-automation/) |
+| `--mode <mode>` | Ask policy for headless runs: `agent` \| `ci` \| `override` — bare non-TTY exits `2`. See [Automation](/support/docs/kane-cli-assurance-automation/) |
 | `--force` | Redesign a use-case that already has a live design (supersedes its scenario+test pairs; equivalent ACs are reused) |
-| `--phase ` *(0.7.1)* | Enter the design at a specific phase (`grounding`, `acs`, `scenarios`, `wiring`, `tests`), re-seeded from the committed earlier phases. Missing predecessors prompt interactively; in agent mode the run exits `2` with the runnable commands in `next` |
+| `--phase <name>` *(0.7.1)* | Enter the design at a specific phase (`grounding`, `acs`, `scenarios`, `wiring`, `tests`), re-seeded from the committed earlier phases. Missing predecessors prompt interactively; in agent mode the run exits `2` with the runnable commands in `next` |
 | `--allow-unreviewed` *(0.7.1)* | Design against a use-case that is still unreviewed (`derived`) without approving it first — see the gate below |
-| `--resume ` | Resume a paused session ([sessions](/support/docs/kane-cli-assurance-context/#sessions)) |
-| `--message ""` | With `--resume`: answer the pending questions (or steer) in plain words |
-| `--answer =` *(0.7.1)* | With `--resume --mode agent`: answer a specific pending question by id — `=`, repeatable |
+| `--resume <sid>` | Resume a paused session ([sessions](/support/docs/kane-cli-assurance-context/#sessions)) |
+| `--message "<text>"` | With `--resume`: answer the pending questions (or steer) in plain words |
+| `--answer <q>=<v>` *(0.7.1)* | With `--resume --mode agent`: answer a specific pending question by id — `<question-id>=<option number or free text>`, repeatable |
 | `--plan` | Transcription only — print each finalize payload, commit nothing |
 
 ## The session — five phases
@@ -65,7 +37,7 @@ Interactive runs are a chat. The engine works phase by phase and parks between p
 3. **Path ACs + wiring** — per-scenario criteria, plus the record of which scenario exercises which invariant. An invariant nothing exercises becomes an `invariant-unexercised` gap.
 4. **Tests** — exactly **one test per scenario** (strict 1:1). Pairs are scored and cut at the budget; each kept test carries a runnable body, a baseline-capture step where a check needs a before/after delta, and a written check whose expected value comes from its AC — a check that disagrees with its criterion is rejected, so a test can't quietly assert something weaker than the requirement.
 
-Between phases you steer in plain words: `looks good` (approve) · rename or correct an item (edit) · `drop 3` (reject) · `show 2` / `hide` (drill in) — plus the local slash commands `/explain ` (why an item exists — free, replayed from the record), `/done` (end the session), and `/pause` (save + exit `3`). The chat shell — the question panel, the composer grammar, ctrl+t, ctrl+c-to-pause — is exactly the one [extract uses](/support/docs/kane-cli-assurance-context/#the-interactive-chat).
+Between phases you steer in plain words: `looks good` (approve) · rename or correct an item (edit) · `drop 3` (reject) · `show 2` / `hide` (drill in) — plus the local slash commands `/explain <ref>` (why an item exists — free, replayed from the record), `/done` (end the session), and `/pause` (save + exit `3`). The chat shell — the question panel, the composer grammar, ctrl+t, ctrl+c-to-pause — is exactly the one [extract uses](/support/docs/kane-cli-assurance-context/#the-interactive-chat).
 
 **Questions that need a typed value.** When an answer is a concrete value (a URL, a fixture id), the question either offers an input-bearing option row — selecting it opens an inline editor so the answer carries the pick and your value together *(0.7.1)* — or tells you to type the value directly. A plain option row sends only its label, so plain options on such questions are the genuine alternatives (use a placeholder, reduce scope, skip). If a needed value doesn't arrive, the agent re-asks once and then proceeds on its stated fallback — announced in the narrative, never silently.
 
@@ -73,13 +45,13 @@ Headless modes run all phases without parking and emit one combined result; a hi
 
 ## What you get
 
-A design run commits to the graph **and writes files**. Each kept test lands as a normal, runnable `*_test.md` under `/.testmuai/tests/`:
+A design run commits to the graph **and writes files**. Each kept test lands as a normal, runnable `*_test.md` under `<cwd>/.testmuai/tests/`:
 
 ```markdown
 ---
 assurance:
-id: t-add-one-in-stock-product-and-verify-minimum-valid-cart
-base: sha256:00f8…
+  id: t-add-one-in-stock-product-and-verify-minimum-valid-cart
+  base: sha256:00f8…
 ---
 # Add one in-stock product and verify minimum valid cart pricing
 

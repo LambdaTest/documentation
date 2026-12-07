@@ -1,30 +1,6 @@
-# How to test flutter apps using Appium framework
+# Testing Flutter Apps With Appium
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
-
-();\n\n            ltOptions.put(\"automationName\", \"FlutterIntegration\");\n            ltOptions.put(\"nativeFlutterLaunch\", true);\n            ltOptions.put(\"platformName\", platform);\n            ltOptions.put(\"deviceName\", device);\n            ltOptions.put(\"platformVersion\", version);\n            ltOptions.put(\"isRealMobile\", true);\n\n            capabilities.setCapability(\"LT:Options\", ltOptions);\n\n            driver = new FlutterAndroidDriver(\n                new URL(\"https://username:accessKey@mobile-hub.lambdatest.com/wd/hub\"),\n                capabilities\n            );\n\n            WebElement username = driver.findElement(AppiumBy.flutterKey(\"username\"));\n            username.sendKeys(\"user@example.com\");\n\n            WebElement password = driver.findElement(AppiumBy.flutterKey(\"password\"));\n            password.sendKeys(\"password123\");\n\n            WebElement loginBtn = driver.findElement(AppiumBy.flutterKey(\"login_btn\"));\n            loginBtn.click();\n\n            driver.quit();\n        } catch (Exception e) {\n            driver.quit();\n        }\n    }\n}"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "The flutter-testing-skill package includes",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "text",
-        "text": "flutter-testing-skill/\n\u251c\u2500\u2500 SKILL.md\n\u2514\u2500\u2500 reference/\n    \u251c\u2500\u2500 playbook.md\n    \u2514\u2500\u2500 advanced-patterns.md"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Install a Flutter Testing Agent Skill using the command below",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "text",
-        "codeRepository": "https://github.com/LambdaTest/agent-skills",
-        "text": "# Clone the repo and copy the skill you need\ngit clone https://github.com/LambdaTest/agent-skills.git\ncp -r agent-skills/flutter-testing-skill .claude/skills/\n\n# Or for Cursor / Copilot\ncp -r agent-skills/flutter-testing-skill .cursor/skills/"
-      }
-    ],
-    "dateModified": "2026-09-09T19:10:37+05:30"
-  }) }}
-/>
-
-# Testing Flutter Apps With Appium
 
 Google's Flutter is an open-source tool for developing native mobile apps. It enables developers to create cross-platform apps for both Android and iOS using a single codebase and programming language.
 
@@ -39,28 +15,28 @@ Before automating Flutter apps using Appium, make sure you have the following th
 2. Add the below dependencies in Flutter app's `pubspec.yaml`
 
 ```
-dev_dependencies:
-test: Demo
-flutter_test:
-sdk: flutter
-flutter_driver:
-sdk: flutter
+ dev_dependencies:
+   test: Demo
+   flutter_test:
+     sdk: flutter
+   flutter_driver:
+     sdk: flutter
 ```
 
 3. In `main.dart` file, ensure the app has `enableFlutterDriverExtension()` enabled before `runApp`.
 
 ```
 void main() {
-enableFlutterDriverExtension();
-init();
-runApp(MyApp());
-}
-```
+    enableFlutterDriverExtension();
+    init();
+    runApp(MyApp());
+ }
+ ```
 
  4. Set the `automationName` capability to `flutter` in Appium desired capabilities.
 
 ```
-desiredCapabilities.setCapability("automationName", "flutter");
+ desiredCapabilities.setCapability("automationName", "flutter");
 ```
 
 Shown below is the test script for automating Flutter apps on TestMu AI platform.
@@ -74,12 +50,12 @@ from appium_flutter_finder.flutter_finder import FlutterElement, FlutterFinder
 # Example
 
 driver = Remote('http://<LT username>:<LT accesskey>@mobile-hub.lambdatest.com/wd/hub/', dict(
-platformName='Android',
-automationName='flutter',
-platformVersion='11',
-deviceName='Google Pixel 4',
-app='<App URL>',
-isRealMobile=True
+    platformName='Android',
+    automationName='flutter',
+    platformVersion='11',
+    deviceName='Google Pixel 4',
+    app='<App URL>',
+    isRealMobile=True
 ))
 
 finder = FlutterFinder()
@@ -118,14 +94,14 @@ To run Appium tests using the Flutter Integration Driver on TestMu AI, set the *
 
 ```java
 desired_caps = {
-"deviceName": "Galaxy S20",
-"platformName": "Android",
-"platformVersion": "15",
-"isRealMobile": True,   # Set False for virtual devices
-"app": "YOUR_APP_URL",
-"build": "Sample Build",
-"name": "Sample Test",
-"automationName": "FlutterIntegration"  # Use Flutter Integration Driver
+  "deviceName": "Galaxy S20",
+  "platformName": "Android",
+  "platformVersion": "15",
+  "isRealMobile": True,   # Set False for virtual devices
+  "app": "YOUR_APP_URL",
+  "build": "Sample Build",
+  "name": "Sample Test",
+  "automationName": "FlutterIntegration"  # Use Flutter Integration Driver
 }
 ```
 
@@ -145,43 +121,43 @@ import io.appium.java_client.flutter.android.FlutterAndroidDriver;
 
 public class AndroidApp_Flutter_Integration {
 
-FlutterIntegrationTestDriver driver;
+    FlutterIntegrationTestDriver driver;
 
-@Test
-@Parameters(value = { "device", "version", "platform" })
-public void AndroidApp1(String device, String version, String platform) {
-try {
-DesiredCapabilities capabilities = new DesiredCapabilities();
-HashMap<String, Object> ltOptions = new HashMap<>();
+    @Test
+    @Parameters(value = { "device", "version", "platform" })
+    public void AndroidApp1(String device, String version, String platform) {
+        try {
+            DesiredCapabilities capabilities = new DesiredCapabilities();
+            HashMap<String, Object> ltOptions = new HashMap<>();
 
-ltOptions.put("automationName", "FlutterIntegration");
-ltOptions.put("nativeFlutterLaunch", true);
-ltOptions.put("platformName", platform);
-ltOptions.put("deviceName", device);
-ltOptions.put("platformVersion", version);
-ltOptions.put("isRealMobile", true);
+            ltOptions.put("automationName", "FlutterIntegration");
+            ltOptions.put("nativeFlutterLaunch", true);
+            ltOptions.put("platformName", platform);
+            ltOptions.put("deviceName", device);
+            ltOptions.put("platformVersion", version);
+            ltOptions.put("isRealMobile", true);
 
-capabilities.setCapability("LT:Options", ltOptions);
+            capabilities.setCapability("LT:Options", ltOptions);
 
-driver = new FlutterAndroidDriver(
-new URL("https://username:accessKey@mobile-hub.lambdatest.com/wd/hub"),
-capabilities
-);
+            driver = new FlutterAndroidDriver(
+                new URL("https://username:accessKey@mobile-hub.lambdatest.com/wd/hub"),
+                capabilities
+            );
 
-WebElement username = driver.findElement(AppiumBy.flutterKey("username"));
-username.sendKeys("user@example.com");
+            WebElement username = driver.findElement(AppiumBy.flutterKey("username"));
+            username.sendKeys("user@example.com");
 
-WebElement password = driver.findElement(AppiumBy.flutterKey("password"));
-password.sendKeys("password123");
+            WebElement password = driver.findElement(AppiumBy.flutterKey("password"));
+            password.sendKeys("password123");
 
-WebElement loginBtn = driver.findElement(AppiumBy.flutterKey("login_btn"));
-loginBtn.click();
+            WebElement loginBtn = driver.findElement(AppiumBy.flutterKey("login_btn"));
+            loginBtn.click();
 
-driver.quit();
-} catch (Exception e) {
-driver.quit();
-}
-}
+            driver.quit();
+        } catch (Exception e) {
+            driver.quit();
+        }
+    }
 }
 ```
 
@@ -199,8 +175,8 @@ The flutter-testing-skill package includes:
 flutter-testing-skill/
 ├── SKILL.md
 └── reference/
-├── playbook.md
-└── advanced-patterns.md
+    ├── playbook.md
+    └── advanced-patterns.md
 ```
 
 It provides structured guidance for:

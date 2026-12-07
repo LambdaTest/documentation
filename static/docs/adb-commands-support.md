@@ -74,9 +74,9 @@ result = driver.execute_script("lambda-adb",params)
   Example -
 
 ```python
-params = {"command": "shell", "text": "dumpsys package dumpsys input_method"}
-result = driver.execute_script("lambda-adb",params)
-```
+  params = {"command": "shell", "text": "dumpsys package dumpsys input_method"}
+  result = driver.execute_script("lambda-adb",params)
+  ```
 
 - **adb shell getprop**
 
@@ -168,9 +168,9 @@ result = driver.execute_script("lambda-adb",params)
   Example -
 
 ```python
-params = {"command": "shell", "text": "dumpsys package dumpsys input_method"}
-result = driver.execute_script("lambda-adb",params)
-```
+  params = {"command": "shell", "text": "dumpsys package dumpsys input_method"}
+  result = driver.execute_script("lambda-adb",params)
+  ```
 
 - **adb shell getprop**
 
@@ -227,11 +227,11 @@ result = driver.execute_script("lambda-adb", params)
   The `adb shell cat` command in Android's shell outputs a file’s contents to the console, allowing quick access to text or binary data on the device. Short for “concatenate,” it’s a common Linux command used to read files. In automation, cat helps inspect logs, reports, images, or videos without manual device access. Text files show readable content, while binary files output raw data that may need special handling.
 
   #### These are the cat commands that can are enabled:
-    - `cat /sdcard/Download/`: Outputs the contents of a file in the Downloads folder. Typically used to read logs, reports, or downloaded test artifacts.
+    - `cat /sdcard/Download/<filename>`: Outputs the contents of a file in the Downloads folder. Typically used to read logs, reports, or downloaded test artifacts.
 
-    - `cat /sdcard/Pictures/`: Outputs the raw binary data of an image file in the Pictures folder, useful for verifying screenshots or photos.
+    - `cat /sdcard/Pictures/<filename>`: Outputs the raw binary data of an image file in the Pictures folder, useful for verifying screenshots or photos.
 
-    - `cat /sdcard/Movies/`: Outputs raw binary content of video files in the Movies folder, helpful for validating recorded or downloaded videos.
+    - `cat /sdcard/Movies/<filename>`: Outputs raw binary content of video files in the Movies folder, helpful for validating recorded or downloaded videos.
 
 ```python
 params = {"command": "shell", "text": "cat /proc/version"}

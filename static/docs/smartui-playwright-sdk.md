@@ -2,125 +2,6 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-{\n  // Launch a local browser instance\n  const browser = await chromium.launch({\n    headless: false, // Set to false to see the browser UI\n  });\n\n  const page = await browser.newPage();\n\n  // Navigate to the desired URL\n  await page.goto(\"https://www.lambdatest.com\");\n\n  // Use smartuiSnapshot to take a visual snapshot locally\n  await smartuiSnapshot.smartuiSnapshot(page, \"LambdaTest\");\n\n  // Close the browser\n  await browser.close();\n})();\n"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Step 6: Execute the Tests on SmartUI Cloud",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "Shell",
-        "text": "npx smartui exec node playwrightCloud.js --config .smartui.json"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Handling Dynamic Data in SmartUI SDK ****",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "text",
-        "text": "\n<\/TabItem>\n\n\n```js title=\"This is a sample for your configuration for Playwright to ignore by Class\"\nlet options = {\n            ignoreDOM: {\n                class: [\"Class-1\", \"Class-2\"],\n            }\n        }\n        await page.goto('Required URL');\n        await smartuiSnapshot.smartuiSnapshot(page, \"Screenshot Name\", options);"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Code sample 10",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "text",
-        "text": "\n<\/TabItem>\n\n\n\n```js title=\"This is a sample for your configuration for Playwright to ignore by CSS Selector\"\nlet options = {\n            ignoreDOM: {\n                cssSelector: [\"CSS-Selector-1\", \"CSS-Selector-2\"],\n            }\n        }\n        await page.goto('Required URL');\n        await smartuiSnapshot.smartuiSnapshot(page, \"Screenshot Name\", options);"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Code sample 11",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "text",
-        "text": "\n<\/TabItem>\n\n\n```js title=\"This is a sample for your configuration for Playwright to select by Class\"\nlet options = {\n            selectDOM: {\n                class: [\"Class-1\", \"Class-2\"],\n            }\n        }\n        await page.goto('Required URL');\n        await smartuiSnapshot.smartuiSnapshot(page, \"Screenshot Name\", options);"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Code sample 12",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "text",
-        "text": "\n<\/TabItem>\n\n\n\n```js title=\"This is a sample for your webhook configuration for Playwright to select by CSS Selector\"\nlet options = {\n            selectDOM: {\n                cssSelector: [\"CSS-Selector-1\", \"CSS-Selector-2\"],\n            }\n        }\n        await page.goto('Required URL');\n        await smartuiSnapshot.smartuiSnapshot(page, \"Screenshot Name\", options);"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "For capturing the screenshot of a specific element",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "text",
-        "text": "\n<\/TabItem>\n\n\n```js title=\"This is a sample for your configuration for Playwright to capture an element by Class\"\nlet options = {\n      element: {\n          class: 'Required Class',\n      }\n  };\n        await page.goto('Required URL');\n        await smartuiSnapshot.smartuiSnapshot(page, \"Screenshot Name\", options);"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Code sample 14",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "text",
-        "text": "\n<\/TabItem>\n\n\n\n```js title=\"This is a sample for your webhook configuration for Playwright to capture an element by CSS Selector\"\nlet options = {\n      element: {\n          cssSelector: 'Required CSS Selector',\n      }\n  };\n        await page.goto('Required URL');\n        await smartuiSnapshot.smartuiSnapshot(page, \"Screenshot Name\", options);"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Code sample 15",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "text",
-        "text": "\n## Best Practices\n\n\n\n\n**Screenshot Naming**\n\n- Use descriptive, consistent names for screenshots\n- Include page/component name in screenshot names\n- Avoid special characters that might cause issues\n- Use consistent naming conventions across your test suite\n\n**Example:**\n```javascript\nawait smartuiSnapshot.smartuiSnapshot(page, \"HomePage-Header\");\nawait smartuiSnapshot.smartuiSnapshot(page, \"ProductPage-MainContent\");"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Best Practices",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "JavaScript",
-        "text": "await page.goto('https://example.com');\nawait page.waitForSelector('#main-content', { state: 'visible' });\nawait smartuiSnapshot.smartuiSnapshot(page, \"Page Loaded\");"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Verify PROJECT_TOKEN is set correctly",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "Shell",
-        "text": "   echo $PROJECT_TOKEN"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Verify SmartUI CLI is installed",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "Shell",
-        "text": "   npx smartui --version"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Add explicit waits before screenshots",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "JavaScript",
-        "text": "   await page.waitForSelector('#content', { state: 'visible' });\n   await page.waitForLoadState('networkidle');"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Enable JavaScript in configuration",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "JSON",
-        "text": "   {\n     \"enableJavaScript\": true\n   }"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Try different port if default is in use",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "Shell",
-        "text": "   npx smartui exec -P 5000 -- "
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Check latest versions on npm",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "Shell",
-        "text": "   npm view @lambdatest/playwright-driver version\n   npm view @lambdatest/smartui-cli version"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Clear npm cache",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "Shell",
-        "text": "   npm cache clean --force"
-      }
-    ],
-    "dateModified": "2026-09-09T19:10:37+05:30"
-  }) }}
-/>
-
 = v4.x.x, upgrade your Node.js version to v20.3 or above.",
           "url": "https://www.testmuai.com/support/docs/smartui-playwright-sdk/#step-2-install-the-dependencies"
         },
@@ -228,37 +109,37 @@ Once, the configuration file will be created, you will be seeing the default con
 
 ```json title="/smartui-sdk-project/.smartui.json"
 {
-"web": {
-"browsers": [
-"chrome",
-"firefox",
-"safari",
-"edge"
-],
-"viewports": [
-[
-1920
-],
-[
-1366
-],
-[
-1028
-]
-] // Full Page screenshots are captured by default for web viewports
-},
-"mobile": {
-"devices": [
-"iPhone 14",  //iPhone 14 viewport
-"Galaxy S24"  //Galaxy S24 viewport
-],
-"fullPage": true, //Full Page is true by default for mobile viewports
-"orientation": "portrait" //Change to "landscape" for landscape snapshot
-},
-"waitForTimeout": 1000, //Optional (Should only be used in case lazy-loading/async components are present)
-"waitForPageRender": 50000, //Optional (Should only be used in case of websites which take more than 30s to load)
-"enableJavaScript": false, //Enable javascript for all the screenshots of the project
-"allowedHostnames": [] //Additional hostnames to capture assets from
+  "web": {
+    "browsers": [
+      "chrome",
+      "firefox",
+      "safari",
+      "edge"
+    ],
+    "viewports": [
+      [
+        1920
+      ],
+      [
+        1366
+      ],
+      [
+        1028
+      ]
+    ] // Full Page screenshots are captured by default for web viewports
+  },
+  "mobile": {
+    "devices": [
+      "iPhone 14",  //iPhone 14 viewport
+      "Galaxy S24"  //Galaxy S24 viewport
+    ],
+    "fullPage": true, //Full Page is true by default for mobile viewports
+    "orientation": "portrait" //Change to "landscape" for landscape snapshot
+  },
+  "waitForTimeout": 1000, //Optional (Should only be used in case lazy-loading/async components are present)
+  "waitForPageRender": 50000, //Optional (Should only be used in case of websites which take more than 30s to load)
+  "enableJavaScript": false, //Enable javascript for all the screenshots of the project
+  "allowedHostnames": [] //Additional hostnames to capture assets from
 }
 ```
 **Advanced options in SmartUI configuration**
@@ -275,21 +156,21 @@ const { chromium } = require("playwright");
 const smartuiSnapshot = require("@lambdatest/playwright-driver");
 
 (async () => {
-// Launch a local browser instance
-const browser = await chromium.launch({
-headless: false, // Set to false to see the browser UI
-});
+  // Launch a local browser instance
+  const browser = await chromium.launch({
+    headless: false, // Set to false to see the browser UI
+  });
 
-const page = await browser.newPage();
+  const page = await browser.newPage();
 
-// Navigate to the desired URL
-await page.goto("https://www.lambdatest.com");
+  // Navigate to the desired URL
+  await page.goto("https://www.lambdatest.com");
 
-// Use smartuiSnapshot to take a visual snapshot locally
-await smartuiSnapshot.smartuiSnapshot(page, "LambdaTest");
+  // Use smartuiSnapshot to take a visual snapshot locally
+  await smartuiSnapshot.smartuiSnapshot(page, "LambdaTest");
 
-// Close the browser
-await browser.close();
+  // Close the browser
+  await browser.close();
 })();
 
 ```
@@ -326,82 +207,82 @@ When conducting visual tests, you may encounter scenarios where certain elements
 
 ```js title="This is a sample for your configuration for Playwright to ignore by" ID"
 let options = {
-ignoreDOM: {
-id: ["ID-1", "ID-2"],
-}
-}
-await page.goto('Required URL');
-await smartuiSnapshot.smartuiSnapshot(page, "Screenshot Name", options);
+            ignoreDOM: {
+                id: ["ID-1", "ID-2"],
+            }
+        }
+        await page.goto('Required URL');
+        await smartuiSnapshot.smartuiSnapshot(page, "Screenshot Name", options);
 ```
 
 ```js title="This is a sample for your configuration for Playwright to ignore by" Class"
 let options = {
-ignoreDOM: {
-class: ["Class-1", "Class-2"],
-}
-}
-await page.goto('Required URL');
-await smartuiSnapshot.smartuiSnapshot(page, "Screenshot Name", options);
+            ignoreDOM: {
+                class: ["Class-1", "Class-2"],
+            }
+        }
+        await page.goto('Required URL');
+        await smartuiSnapshot.smartuiSnapshot(page, "Screenshot Name", options);
 ```
 
 ```js title="This is a sample for your configuration for Playwright to ignore by" XPath"
 let options = {
-ignoreDOM: {
-xpath: ["Xpath-1", "Xpath-2"],
-}
-}
-await page.goto('Required URL');
-await smartuiSnapshot.smartuiSnapshot(page, "Screenshot Name", options);
+            ignoreDOM: {
+                xpath: ["Xpath-1", "Xpath-2"],
+            }
+        }
+        await page.goto('Required URL');
+        await smartuiSnapshot.smartuiSnapshot(page, "Screenshot Name", options);
 ```
 
 ```js title="This is a sample for your configuration for Playwright to ignore by CSS" Selector"
 let options = {
-ignoreDOM: {
-cssSelector: ["CSS-Selector-1", "CSS-Selector-2"],
-}
-}
-await page.goto('Required URL');
-await smartuiSnapshot.smartuiSnapshot(page, "Screenshot Name", options);
+            ignoreDOM: {
+                cssSelector: ["CSS-Selector-1", "CSS-Selector-2"],
+            }
+        }
+        await page.goto('Required URL');
+        await smartuiSnapshot.smartuiSnapshot(page, "Screenshot Name", options);
 ```
 
 ```js title="This is a sample for your configuration for Playwright to select by" ID."
 let options = {
-selectDOM: {
-id: ["ID-1", "ID-2"],
-}
-}
-await page.goto('Required URL');
-await smartuiSnapshot.smartuiSnapshot(page, "Screenshot Name", options);
+            selectDOM: {
+                id: ["ID-1", "ID-2"],
+            }
+        }
+        await page.goto('Required URL');
+        await smartuiSnapshot.smartuiSnapshot(page, "Screenshot Name", options);
 ```
 
 ```js title="This is a sample for your configuration for Playwright to select by" Class"
 let options = {
-selectDOM: {
-class: ["Class-1", "Class-2"],
-}
-}
-await page.goto('Required URL');
-await smartuiSnapshot.smartuiSnapshot(page, "Screenshot Name", options);
+            selectDOM: {
+                class: ["Class-1", "Class-2"],
+            }
+        }
+        await page.goto('Required URL');
+        await smartuiSnapshot.smartuiSnapshot(page, "Screenshot Name", options);
 ```
 
 ```js title="This is a sample for your configuration for Playwright to select by" XPath"
 let options = {
-selectDOM: {
-xpath: ["Xpath-1", "Xpath-2"],
-}
-}
-await page.goto('Required URL');
-await smartuiSnapshot.smartuiSnapshot(page, "Screenshot Name", options);
+            selectDOM: {
+                xpath: ["Xpath-1", "Xpath-2"],
+            }
+        }
+        await page.goto('Required URL');
+        await smartuiSnapshot.smartuiSnapshot(page, "Screenshot Name", options);
 ```
 
 ```js title="This is a sample for your webhook configuration for Playwright to select by CSS" Selector"
 let options = {
-selectDOM: {
-cssSelector: ["CSS-Selector-1", "CSS-Selector-2"],
-}
-}
-await page.goto('Required URL');
-await smartuiSnapshot.smartuiSnapshot(page, "Screenshot Name", options);
+            selectDOM: {
+                cssSelector: ["CSS-Selector-1", "CSS-Selector-2"],
+            }
+        }
+        await page.goto('Required URL');
+        await smartuiSnapshot.smartuiSnapshot(page, "Screenshot Name", options);
 ```
 
 ## For capturing the screenshot of a specific element
@@ -410,42 +291,42 @@ You can capture screenshots of targeted elements by leveraging various locator m
 
 ```js title="This is a sample for your configuration for Playwright to capture an element by" ID."
 let options = {
-element: {
-id: 'Required ID',
-}
-};
-await page.goto('Required URL');
-await smartuiSnapshot.smartuiSnapshot(page, "Screenshot Name", options);
+      element: {
+          id: 'Required ID',
+      }
+  };
+        await page.goto('Required URL');
+        await smartuiSnapshot.smartuiSnapshot(page, "Screenshot Name", options);
 ```
 
 ```js title="This is a sample for your configuration for Playwright to capture an element by" Class"
 let options = {
-element: {
-class: 'Required Class',
-}
-};
-await page.goto('Required URL');
-await smartuiSnapshot.smartuiSnapshot(page, "Screenshot Name", options);
+      element: {
+          class: 'Required Class',
+      }
+  };
+        await page.goto('Required URL');
+        await smartuiSnapshot.smartuiSnapshot(page, "Screenshot Name", options);
 ```
 
 ```js title="This is a sample for your configuration for Playwright to capture an element by" XPath"
 let options = {
-element: {
-xpath: 'Required Xpath',
-}
-};
-await page.goto('Required URL');
-await smartuiSnapshot.smartuiSnapshot(page, "Screenshot Name", options);
+      element: {
+          xpath: 'Required Xpath',
+      }
+  };
+        await page.goto('Required URL');
+        await smartuiSnapshot.smartuiSnapshot(page, "Screenshot Name", options);
 ```
 
 ```js title="This is a sample for your webhook configuration for Playwright to capture an element by CSS" Selector"
 let options = {
-element: {
-cssSelector: 'Required CSS Selector',
-}
-};
-await page.goto('Required URL');
-await smartuiSnapshot.smartuiSnapshot(page, "Screenshot Name", options);
+      element: {
+          cssSelector: 'Required CSS Selector',
+      }
+  };
+        await page.goto('Required URL');
+        await smartuiSnapshot.smartuiSnapshot(page, "Screenshot Name", options);
 ```
 
 ## For capturing interactive lazy loading elements
@@ -457,46 +338,46 @@ const { chromium } = require('playwright');
 const smartuiSnapshot = require('@lambdatest/playwright-driver');
 
 (async () => {
-const browser = await chromium.launch({ headless: false }); // Set headless: false to see the browser UI
-const page = await browser.newPage();
+  const browser = await chromium.launch({ headless: false }); // Set headless: false to see the browser UI
+  const page = await browser.newPage();
 
-try {
-await page.goto('Required URL');
+  try {
+    await page.goto('Required URL');
 
-// Function to scroll to the bottom of the page
-async function quickScrollToBottom(lastPageWait) {
-await page.evaluate(async (lastPageWait) => {
-const scrollToBottom = async (lastPageWait) => {
-const getScrollHeight = () => document.body.scrollHeight;
-let lastHeight = await getScrollHeight();
-let currentHeight = 0;
+    // Function to scroll to the bottom of the page
+    async function quickScrollToBottom(lastPageWait) {
+      await page.evaluate(async (lastPageWait) => {
+        const scrollToBottom = async (lastPageWait) => {
+          const getScrollHeight = () => document.body.scrollHeight;
+          let lastHeight = await getScrollHeight();
+          let currentHeight = 0;
 
-while (currentHeight < lastHeight) {
-window.scrollTo(0, lastHeight);
-await new Promise(resolve => setTimeout(resolve, 1000)); // Wait for page to load
-currentHeight = lastHeight;
-lastHeight = await getScrollHeight();
-}
+          while (currentHeight < lastHeight) {
+            window.scrollTo(0, lastHeight);
+            await new Promise(resolve => setTimeout(resolve, 1000)); // Wait for page to load
+            currentHeight = lastHeight;
+            lastHeight = await getScrollHeight();
+          }
 
-if (lastPageWait) {
-await new Promise(resolve => setTimeout(resolve, lastPageWait)); // Additional wait at the bottom
-}
+          if (lastPageWait) {
+            await new Promise(resolve => setTimeout(resolve, lastPageWait)); // Additional wait at the bottom
+          }
 
-// Scroll back to the top after reaching the bottom
-window.scrollTo(0, 0);
-await new Promise(resolve => setTimeout(resolve, 1000)); // Wait for scroll to top
-};
+          // Scroll back to the top after reaching the bottom
+          window.scrollTo(0, 0);
+          await new Promise(resolve => setTimeout(resolve, 1000)); // Wait for scroll to top
+        };
 
-await scrollToBottom(lastPageWait);
-}, lastPageWait);
-}
+        await scrollToBottom(lastPageWait);
+      }, lastPageWait);
+    }
 
-await quickScrollToBottom(100); // Adjust wait time as needed
-await smartuiSnapshot.smartuiSnapshot(page, "Screenshot Name");
+    await quickScrollToBottom(100); // Adjust wait time as needed
+    await smartuiSnapshot.smartuiSnapshot(page, "Screenshot Name");
 
-} finally {
-await browser.close();
-}
+  } finally {
+    await browser.close();
+  }
 })();
 ```
 
@@ -610,7 +491,7 @@ await page.waitForLoadState('networkidle');
 2. Enable JavaScript in configuration:
 ```json
 {
-enableJavaScript": true
+  enableJavaScript": true
 }
 ```
 

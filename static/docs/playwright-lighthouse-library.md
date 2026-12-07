@@ -2,36 +2,6 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-{}, `lambdatest_action: ${JSON.stringify({\n  action: 'lighthouseReport',\n  arguments: { url: 'https://www.example.com' }\n})}`)"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Generate Reports for Authenticated Pages (Windows)",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "JavaScript",
-        "text": "await page.evaluate(() => {}, `lambdatest_action: ${JSON.stringify({ \n  action: 'lighthouseReport', \n  arguments: { url: 'https://www.example.com', \n  args: `--extra-headers \n  ${JSON.stringify({ authtoken: \"YOUR_AUTH_TOKEN\" })}` \n} })}` ); "
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Generate Reports for Authenticated Pages (macOS)",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "JavaScript",
-        "text": "await page.evaluate(() => {}, `lambdatest_action: ${JSON.stringify({ \n  action: 'lighthouseReport', \n  arguments: { url: 'https://www.example.com', \n  args: '--extra-headers \n  \"{\\\\\"authtoken\\\\\": \\\\\"YOUR_AUTH_TOKEN\\\\\"}\"' \n} })}`);"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Run Your Test",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "Shell",
-        "text": "node RELATIVE_PATH_OF_YOUR_TEST_FILE"
-      }
-    ],
-    "dateModified": "2026-09-09T19:13:32+05:30"
-  }) }}
-/>
-
-# How to Generate Lighthouse Reports With Playwright on TestMu AI
-
 If you run Playwright tests and want to measure page quality in the same run, you can generate Lighthouse reports on TestMu AI without a separate audit step. A Lighthouse report scores performance, accessibility, SEO, and best practices using [Google Lighthouse](https://developers.google.com/web/tools/lighthouse), the open-source auditing tool from Google. You add the Playwright Lighthouse Library to your project and call the `lighthouseReport` action from within a test to produce the report on the cloud machine.
 
 > Lighthouse reports are supported on **Chrome**, **MicrosoftEdge**, and **Chromium** browsers.
@@ -65,8 +35,8 @@ The JavaScript snippet below runs the `lighthouseReport` action against a URL fr
 
 ```js title="playwright-lighthouse-report.js"
 await page.evaluate(_ => {}, `lambdatest_action: ${JSON.stringify({
-action: 'lighthouseReport',
-arguments: { url: 'https://www.example.com' }
+  action: 'lighthouseReport',
+  arguments: { url: 'https://www.example.com' }
 })}`)
 ```
 
@@ -78,19 +48,19 @@ Use this approach to audit pages that require a login by passing an authenticati
 
 ```javascript
 await page.evaluate(() => {}, `lambdatest_action: ${JSON.stringify({
-action: 'lighthouseReport',
-arguments: { url: 'https://www.example.com',
-args: `--extra-headers
-${JSON.stringify({ authtoken: "YOUR_AUTH_TOKEN" })}`
+  action: 'lighthouseReport',
+  arguments: { url: 'https://www.example.com',
+  args: `--extra-headers
+  ${JSON.stringify({ authtoken: "YOUR_AUTH_TOKEN" })}`
 } })}` );
 ```
 
 ```javascript
 await page.evaluate(() => {}, `lambdatest_action: ${JSON.stringify({
-action: 'lighthouseReport',
-arguments: { url: 'https://www.example.com',
-args: '--extra-headers
-"{\\"authtoken\\": \\"YOUR_AUTH_TOKEN\\"}"'
+  action: 'lighthouseReport',
+  arguments: { url: 'https://www.example.com',
+  args: '--extra-headers
+  "{\\"authtoken\\": \\"YOUR_AUTH_TOKEN\\"}"'
 } })}`);
 ```
 

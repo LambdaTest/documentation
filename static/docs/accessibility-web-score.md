@@ -106,15 +106,15 @@ The scoring math—filtering, dedup, severity weighting, density, and bands—is
 
 Elements are evaluated from the **DOM**. Not counted toward the scored element count:
 
-- Structural containers without an ARIA role (``, ``)
-- Script, style, and metadata tags (``, ``, ``, ``)
-- Formatting elements (``, ``, ``)
-- Decorative images (``—an empty alt means intentionally decorative)
+- Structural containers without an ARIA role (`<div>`, `<span>`)
+- Script, style, and metadata tags (`<script>`, `<style>`, `<meta>`, `<link>`)
+- Formatting elements (`<br>`, `<hr>`, `<wbr>`)
+- Decorative images (`<img alt="">`—an empty alt means intentionally decorative)
 - Hidden elements (`display:none`, `visibility:hidden`, `aria-hidden="true"`)
 - Elements with `role="presentation"` or `role="none"`
-- Table structure elements (``, ``, ``)
-- Container frames (``—content inside is scored separately)
-- ``, ``, `` without an accessible name
+- Table structure elements (`<thead>`, `<tbody>`, `<tfoot>`)
+- Container frames (`<iframe>`—content inside is scored separately)
+- `<section>`, `<header>`, `<footer>` without an accessible name
 
 **Flow notes:** all three web flows use the same rules; **Scheduled** scans additionally track the score run-over-run over time, and a **keyboard-only scan** reports **0** (Keyboard scan) rather than a graded score.
 
@@ -142,8 +142,8 @@ Elements are evaluated from `XCUIElement`. Not counted:
 
 Regardless of platform, an element is **always scored**—even if it would otherwise be excluded—when it is genuinely interactive or explicitly exposed to assistive tech:
 
-- It has an explicit ARIA role (e.g. ``)
-- It is an `` **without** an `alt` attribute (the missing alt *is* the accessibility issue)
+- It has an explicit ARIA role (e.g. `<div role="button">`)
+- It is an `<img>` **without** an `alt` attribute (the missing alt *is* the accessibility issue)
 - It is clickable or editable (Android: `isClickable`, `isLongClickable`)
 - It has `isImportantForAccessibility=true` (Android)
 
@@ -155,7 +155,7 @@ These show how the same model plays out on each product.
 
 ### Web — E-commerce checkout page
 
-**Setup:** 200 total elements, but only **80 are scored** (the rest are decorative wrappers, icons, and structural ``s). The scan found 1 critical missing label on the payment input, 8 serious button-contrast issues, and 3 serious link-contrast issues—**3 signatures, 12 instances**, affecting ~15% of scored elements.
+**Setup:** 200 total elements, but only **80 are scored** (the rest are decorative wrappers, icons, and structural `<div>`s). The scan found 1 critical missing label on the payment input, 8 serious button-contrast issues, and 3 serious link-contrast issues—**3 signatures, 12 instances**, affecting ~15% of scored elements.
 
 | Scoring model | Score | Label |
 | --- | --- | --- |

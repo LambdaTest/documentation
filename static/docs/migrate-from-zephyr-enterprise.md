@@ -119,7 +119,7 @@ A folder called `Login / Logout` split by `/` silently becomes two folders. This
 
 **Clean up:**
 
-- Rich text may export as raw HTML (``, ``) — strip it or accept it.
+- Rich text may export as raw HTML (`<p>`, `<br>`) — strip it or accept it.
 - Attachment links point back at your Zephyr server and import as plain text.
 - Remove blank titles (those rows get skipped).
 - Check for duplicate titles — they import fine, but they make test cases hard to tell apart afterwards.

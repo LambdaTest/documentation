@@ -154,7 +154,7 @@ Validate the file before you submit it:
 
 ## Step 5: Trigger a job from the CLI
 
-The **Hyperexecute CLI** panel from step 3 shows a **Test execution command** for your deployment. Copy it, replace any placeholder such as `` or `` with your own value, and run it from your project root:
+The **Hyperexecute CLI** panel from step 3 shows a **Test execution command** for your deployment. Copy it, replace any placeholder such as `<YOUR_ACCESS_KEY>` or `<your_yaml_file_name>` with your own value, and run it from your project root:
 
 ```bash
 ./hyperexecute --user <YOUR_USERNAME> --key <YOUR_ACCESS_KEY> --config .lambdatest/hyperexecute.yaml --onprem-host <YOUR_ONPREM_HOST>

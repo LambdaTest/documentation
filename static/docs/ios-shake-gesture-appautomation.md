@@ -33,12 +33,12 @@ For app automation on Android real devices, add `enableShake: true` to `lt:optio
 
 ```json
 "lt:options": {
-"platformName": "android",
-"deviceName": "Galaxy S23",
-"platformVersion": "13",
-"app": "lt://APP_ID",
-"isRealMobile": true,
-"enableShake": true
+  "platformName": "android",
+  "deviceName": "Galaxy S23",
+  "platformVersion": "13",
+  "app": "lt://APP_ID",
+  "isRealMobile": true,
+  "enableShake": true
 }
 ```
 
@@ -52,21 +52,21 @@ Call the `lambda_executor` hook with the `gestures` action. The command is the s
 
 ```python
 response = driver.execute_script(
-'lambda_executor: {"action": "gestures", "arguments": {"shake": true}}'
+  'lambda_executor: {"action": "gestures", "arguments": {"shake": true}}'
 )
 # response → "shake gesture triggered successfully"
 ```
 
 ```java
 String response = (String) ((JavascriptExecutor) driver).executeScript(
-"lambda_executor: {\"action\": \"gestures\", \"arguments\": {\"shake\": true}}"
+  "lambda_executor: {\"action\": \"gestures\", \"arguments\": {\"shake\": true}}"
 );
 // response → "shake gesture triggered successfully"
 ```
 
 ```javascript
 const response = await driver.execute(
-'lambda_executor: {"action": "gestures", "arguments": {"shake": true}}'
+  'lambda_executor: {"action": "gestures", "arguments": {"shake": true}}'
 );
 // response → "shake gesture triggered successfully"
 ```

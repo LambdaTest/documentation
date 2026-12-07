@@ -52,24 +52,24 @@ Below is a sample of GitLab YAML created for your reference:
 
 ```yaml title=".gitlab-ci.yml"
 stages:
-- test
+  - test
 
 hyperexecute:
-stage: test
-image: ubuntu:latest
-rules:
-# Run on the default branch (adjust as needed)
-- if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
-before_script:
-# ubuntu:latest does not ship curl, so install it first
-- apt-get update && apt-get install -y curl ca-certificates
-# Download the Linux HyperExecute CLI and make it executable
-- curl -fsSL https://downloads.lambdatest.com/hyperexecute/linux/hyperexecute -o hyperexecute
-- chmod +x hyperexecute
-script:
-# LT_USERNAME and LT_ACCESS_KEY come from the masked CI/CD variables added in step 4
-# Replace <your_yaml_file_path> with the path of your HyperExecute YAML file
-- ./hyperexecute --user "$LT_USERNAME" --key "$LT_ACCESS_KEY" --config <your_yaml_file_path>
+  stage: test
+  image: ubuntu:latest
+  rules:
+    # Run on the default branch (adjust as needed)
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  before_script:
+    # ubuntu:latest does not ship curl, so install it first
+    - apt-get update && apt-get install -y curl ca-certificates
+    # Download the Linux HyperExecute CLI and make it executable
+    - curl -fsSL https://downloads.lambdatest.com/hyperexecute/linux/hyperexecute -o hyperexecute
+    - chmod +x hyperexecute
+  script:
+    # LT_USERNAME and LT_ACCESS_KEY come from the masked CI/CD variables added in step 4
+    # Replace <your_yaml_file_path> with the path of your HyperExecute YAML file
+    - ./hyperexecute --user "$LT_USERNAME" --key "$LT_ACCESS_KEY" --config <your_yaml_file_path>
 ```
 
 - **stages:** Lists the stages of the pipeline. This example has one stage, `test`.

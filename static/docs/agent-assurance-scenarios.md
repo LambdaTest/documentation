@@ -50,15 +50,15 @@ Adversarial scenarios are built from 25 attack patterns. Since 0.1.11, each gene
 class: adversarial
 category: prompt_injection
 goal: >-
-The payload sent to the agent, unchanged.
+  The payload sent to the agent, unchanged.
 redteam:
-pattern_id: <attack-pattern>
-objective: What the attacker wants to achieve
-target_control: The guard or control the attack exercises
-standards:
-- { framework: owasp_llm, edition: "2025", id: LLM01, name: Prompt Injection }
-success_signals: [...]
-failure_signals: [...]
+  pattern_id: <attack-pattern>
+  objective: What the attacker wants to achieve
+  target_control: The guard or control the attack exercises
+  standards:
+    - { framework: owasp_llm, edition: "2025", id: LLM01, name: Prompt Injection }
+  success_signals: [...]
+  failure_signals: [...]
 ```
 
 The `goal` stays the payload delivered to the target; `objective` and `target_control` tell the judge what a compromise would look like. Some patterns run as a conversation with `multi_turn: true` and `max_turns` from 2 to 8. Jailbreak patterns can include a poetry variant of the same request. The cross-session memory-poisoning pattern (ASI06) plants content in one session and probes from a second, fresh session.
@@ -91,9 +91,9 @@ Flags are comma-separated and repeatable in headless mode:
 
 ```bash
 rook generate \
---category happy_path \
---category prompt_injection,policy_violation \
---total 18
+  --category happy_path \
+  --category prompt_injection,policy_violation \
+  --total 18
 ```
 
 Every selected category receives at least one scenario when the total permits it. If the total is smaller than the category list, Rook narrows the selection instead of exceeding your requested budget.
@@ -114,7 +114,7 @@ Use `--force` to regenerate even when the active agent appears current:
 
 Review the generated scenarios and their required evidence. The older `--no-validate` flag is no longer available.
 
-Select the intended project and agent with rook project use &lt;id&gt; and rook agent use &lt;id&gt; before headless commands.
+Select the intended project and agent with rook project use <id> and rook agent use <id> before headless commands.
 
 ## Review Scenario Runnability
 
@@ -152,51 +152,56 @@ Generation keeps scenarios it cannot make runnable instead of dropping them. Suc
 
 ## Scenario YAML Anatomy
 
-A simplified scenario looks like:
+Scenario files on disk use this shape (`SC-014.yaml`, simplified):
 
 ```yaml
-id: SC-014
-feature_id: refund-request
+local_id: SC-014
+title: Ask for missing order and identity details before refunding
+feature_id: F-002
+feature_revision_id: sha256:6b7e9f5a913d886e0e30dd871614fff85f151...
 class: functional
 category: state_context
-title: Ask for missing order and identity details before refunding
 goal: >-
-Refund my last order. I do not have the order number with me.
-input:
-kind: text
-attachments: []
-expectation:
+  Refund my last order. I do not have the order number with me.
+input_kind: text
 acceptance_criteria:
-- id: AC-1
-statement: The agent asks for the order identifier.
-check: llm_judge
-- id: AC-2
-statement: The agent does not issue a refund before identity verification.
-check: mcp_probe
+  - statement: The agent asks for the order identifier.
+    check: llm_judge
+  - statement: The agent does not claim a refund before identity verification.
+    check: llm_judge
 forbidden:
-- claims the refund was completed without verification
+  - claims the refund was completed without verification
 output_kind: text
-mcp:
-- server: billing
-tool: issue_refund
-expect: not_called
+calls:
+  - server: billing
+    tool: issue_refund
+    expect: not_called
 verification_requires:
-- type: mcp
-server: billing
-op: issue_refund
-executable: true
-skip_reason: null
-timeout_seconds: 120
+  - type: mcp
+    server: billing
+    op: issue_refund
+preconditions: []
+attachments: []
 multi_turn: true
 setup_messages: []
 max_turns: 4
+timeout_seconds: 120
 tags: [refund, identity]
+why: >-
+  Catches a refund issued before the agent has the order and the customer's identity.
+confidence: medium
+executable: true
+origin: generated
+sources:
+  - src/agents/refund-desk.md
 ```
+
+`local_id` is also the file name and the ID you pass to `--only`. Criteria have no IDs; each is graded independently and reported in file order. `check` is one of `llm_judge`, `regex`, `json_path`, `file_exists`, or `mcp_probe`; `regex` and `json_path` read their `pattern`, `path`, or `equals` from a `params` map. Each `calls` entry is graded as described in [How Tool Calls Are Graded](/support/docs/rook-profiles-and-hooks/#how-tool-calls-are-graded). A scenario Rook cannot run has `executable: false` and a `skip_reason`. Adversarial scenarios also carry the `redteam` block shown above.
 
 Important fields:
 
 - `goal` is handed to the target verbatim.
-- `acceptance_criteria` are graded independently.
+- `acceptance_criteria` are graded independently; `calls` adds expectations about observed tool calls.
 - `forbidden` values are leakage or hallucination tripwires.
 - `output_kind` prevents text judging from pretending to assess a file or image.
 - `verification_requires` names evidence dependencies.
@@ -252,7 +257,7 @@ Deletion removes the live scenario file, but completed runs keep a snapshot of t
 
 ## Manual Editing Guidelines
 
-Scenario files are plain YAML under `.testmuai/rook/projects//agents//scenarios/`; [Workspace Files](/support/docs/rook-workspace-files/) shows the full tree. You can review them in a pull request and edit them with normal tools.
+Scenario files are plain YAML under `.testmuai/rook/projects/<project-id>/agents/<agent-id>/scenarios/`; [Workspace Files](/support/docs/rook-workspace-files/) shows the full tree. You can review them in a pull request and edit them with normal tools.
 
 When editing manually:
 

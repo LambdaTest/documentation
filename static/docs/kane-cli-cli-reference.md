@@ -22,35 +22,35 @@ kane-cli run "<objective>" [options]
 
 | Flag | Description | Default |
 |------|-------------|---------|
-| `--url ` | Starting URL for the browser | Last used or configured URL |
+| `--url <url>` | Starting URL for the browser | Last used or configured URL |
 | `--headless` | Run Chrome without a visible window | Off |
-| `--max-steps ` | Maximum agent reasoning steps | `30` |
-| `--timeout ` | Abort after N seconds | No limit |
-| `--cdp-endpoint ` | Connect to an existing Chrome via CDP | Auto-launch Chrome |
-| `--ws-endpoint ` | Connect via WebSocket (e.g. TestMu AI remote grid `wss://`) | Local Chrome |
-| `--variables ` | Inline variable JSON | None |
-| `--variables-file ` | Load variables from a JSON file | None |
-| `--global-context ` | Override global context markdown | `~/.testmuai/kaneai/global-memory.md` |
-| `--local-context ` | Override local context markdown | `.testmuai/context.md` |
-| `--session-context ` | Prior runs context JSON | None |
+| `--max-steps <n>` | Maximum agent reasoning steps | `30` |
+| `--timeout <s>` | Abort after N seconds | No limit |
+| `--cdp-endpoint <url>` | Connect to an existing Chrome via CDP | Auto-launch Chrome |
+| `--ws-endpoint <url>` | Connect via WebSocket (e.g. TestMu AI remote grid `wss://`) | Local Chrome |
+| `--variables <json>` | Inline variable JSON | None |
+| `--variables-file <path>` | Load variables from a JSON file | None |
+| `--global-context <file>` | Override global context markdown | `~/.testmuai/kaneai/global-memory.md` |
+| `--local-context <file>` | Override local context markdown | `.testmuai/context.md` |
+| `--session-context <json>` | Prior runs context JSON | None |
 | `--agent` | Output structured NDJSON (for AI coding agents) | Off |
-| `--mode ` | Run mode: `action` (strict) or `testing` (lenient) | Config value, otherwise `testing` |
+| `--mode <name>` | Run mode: `action` (strict) or `testing` (lenient) | Config value, otherwise `testing` |
 | `--code-export` | Generate code export after run uploads | Off |
-| `--code-language ` | Code export language: `python` or `javascript` | `python` |
+| `--code-language <lang>` | Code export language: `python` or `javascript` | `python` |
 | `--skip-code-validation` | Skip post-codegen worker-side validation | On |
 | `--no-skip-code-validation` | Force post-codegen worker-side validation | Off |
-| `--username ` | Basic auth username (overrides stored profile) | N/A |
-| `--access-key ` | Basic auth access key (overrides stored profile) | N/A |
-| `--env ` | Environment (`prod`) | Active profile's env |
+| `--username <user>` | Basic auth username (overrides stored profile) | N/A |
+| `--access-key <key>` | Basic auth access key (overrides stored profile) | N/A |
+| `--env <name>` | Environment (`prod`) | Active profile's env |
 
 **Mobile run flags** (macOS Apple Silicon only):
 
 | Flag | Description | Default |
 |------|-------------|---------|
-| `--target ` | Which target to run against: `desktop`, `emulator`, or `simulator` | Saved session target, otherwise `desktop` |
-| `--device-name ` | Pick a device as `kane-cli devices list --target emulator\|simulator` prints it. A name needs a version | Config value. When unset, a TTY run opens a one-time picker and saves the choice. Non-interactive runs require a device |
-| `--os-version ` | The device's OS version, for example `14` or `17.5`. On its own, it matches any device running that version | Config value |
-| `--app ` | The app under test. A build (emulator `.apk`, simulator `.zip`) or an uploaded app id | Config value. Required for every mobile run |
+| `--target <name>` | Which target to run against: `desktop`, `emulator`, or `simulator` | Saved session target, otherwise `desktop` |
+| `--device-name <name>` | Pick a device as `kane-cli devices list --target emulator\|simulator` prints it. A name needs a version | Config value. When unset, a TTY run opens a one-time picker and saves the choice. Non-interactive runs require a device |
+| `--os-version <version>` | The device's OS version, for example `14` or `17.5`. On its own, it matches any device running that version | Config value |
+| `--app <path\|APPid>` | The app under test. A build (emulator `.apk`, simulator `.zip`) or an uploaded app id | Config value. Required for every mobile run |
 
 On the `desktop` target, the device flags and `--app` are ignored. See [Mobile Testing](/support/docs/kane-cli-mobile/) for setup.
 
@@ -163,9 +163,9 @@ Submit feedback on a completed test run.
 
 ```bash
 kane-cli feedback \
---test-id <id> \
---feedback-type <positive|negative> \
---details "optional message"
+  --test-id <id> \
+  --feedback-type <positive|negative> \
+  --details "optional message"
 ```
 
 ## Exit Codes
@@ -250,10 +250,10 @@ Settings are stored at `~/.testmuai/kaneai/tui-config.json`. See [Configuration]
 │       │           └── screenshots/
 │       └── code-export/         # Generated code (when enabled)
 └── variables/                   # Global variable files
-└── *.json
+    └── *.json
 
 .testmuai/                       # Project-local (in cwd)
 ├── context.md                   # Project-specific agent context
 └── variables/
-└── *.json                   # Project-specific variables
+    └── *.json                   # Project-specific variables
 ```

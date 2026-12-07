@@ -2,77 +2,7 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-\n\n## Best Practices\n\n\n\n\n**Secret Management**\n\n- Never commit credentials to repository\n- Use Buildkite Environment Variables for all sensitive data\n- Mark variables as secret to hide values in logs\n- Rotate secrets regularly\n- Use different secrets for different environments\n\n<\/TabItem>\n\n\n**Pipeline Optimization**\n\n- Use parallel steps for faster execution\n- Cache dependencies to speed up pipelines\n- Only run visual tests on relevant branches\n- Set up pipeline conditions to avoid unnecessary runs\n\n**Example:**\n```yaml\nbranches: main develop"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Code sample 2",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "YAML",
-        "text": "env:\n  BUILD_NAME: \"${BUILDKITE_BRANCH}-${BUILDKITE_COMMIT:0:7}\""
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Pass variable to step",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "YAML",
-        "text": "   env:\n     PROJECT_TOKEN: \"${PROJECT_TOKEN}\""
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Check pipeline logs for errors",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "YAML",
-        "text": "   - label: \"Check Logs\"\n     if: \"build.state == 'failed'\"\n     commands:\n       - cat /tmp/*.log || true"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Run tests in parallel using parallel steps",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "YAML",
-        "text": "   - wait\n   - parallel:\n       - label: Test Group 1\"\n         commands:\n           - npx smartui exec -- \n       - label: \"Test Group 2\"\n         commands:\n           - npx smartui exec -- "
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Use specific Node version",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "YAML",
-        "text": "   commands:\n     - nvm use 18"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Clear npm cache",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "YAML",
-        "text": "   commands:\n     - npm cache clean --force\n     - npm install"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Ensure Node.js is available",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "YAML",
-        "text": "   commands:\n     - nvm use 18"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Verify npm is available",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "YAML",
-        "text": "   commands:\n     - npm --version"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Install SmartUI CLI explicitly",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "YAML",
-        "text": "   commands:\n     - npm install -g @lambdatest/smartui-cli"
-      }
-    ],
-    "dateModified": "2026-09-09T19:10:37+05:30"
-  }) }}
-/>
-
- Variables. Add the following variables: LT_USERNAME: Your TestMu AI username. LTACCESSKEY: Your TestMu AI access key.",
+Variables. Add the following variables: LT_USERNAME: Your TestMu AI username. LTACCESSKEY: Your TestMu AI access key.",
           "url": "https://www.testmuai.com/support/docs/smartui-with-buildkite/#step-3-add-environment-variables"
         },
         {
@@ -123,22 +53,22 @@ Go to Pipeline Settings > Variables. Add the following variables:
 
 ```yaml title="pipeline.yml"
 steps:
-- label: "SmartUI Tests"
-agents:
-queue: "default"
-env:
-LT_USERNAME: "${LT_USERNAME}"
-LT_ACCESS_KEY: "${LT_ACCESS_KEY}"
-commands:
-- echo "Checking out code"
-- git clone <REPO_URL>
-- cd <PROJECT_DIRECTORY>
-- echo "Installing SmartUI CLI"
-- npm install @lambdatest/smartui-cli
-- echo "Running SmartUI tests"
-- npx smartui --version
-- npx smartui config:create smartui-web.json
-- npx smartui --config smartui-web.json exec -- mvn --quiet test -D suite=sdk-cloud.xml
+  - label: "SmartUI Tests"
+    agents:
+      queue: "default"
+    env:
+      LT_USERNAME: "${LT_USERNAME}"
+      LT_ACCESS_KEY: "${LT_ACCESS_KEY}"
+    commands:
+      - echo "Checking out code"
+      - git clone <REPO_URL>
+      - cd <PROJECT_DIRECTORY>
+      - echo "Installing SmartUI CLI"
+      - npm install @lambdatest/smartui-cli
+      - echo "Running SmartUI tests"
+      - npx smartui --version
+      - npx smartui config:create smartui-web.json
+      - npx smartui --config smartui-web.json exec -- mvn --quiet test -D suite=sdk-cloud.xml
 ```
 
 ### Step 5: Check the output
@@ -176,7 +106,7 @@ branches: main develop
 **Example:**
 ```yaml
 env:
-BUILD_NAME: "${BUILDKITE_BRANCH}-${BUILDKITE_COMMIT:0:7}"
+  BUILD_NAME: "${BUILDKITE_BRANCH}-${BUILDKITE_COMMIT:0:7}"
 ```
 
 **Error Handling**
@@ -238,7 +168,7 @@ BUILD_NAME: "${BUILDKITE_BRANCH}-${BUILDKITE_COMMIT:0:7}"
 2. Pass variable to step:
 ```yaml
 env:
-PROJECT_TOKEN: "${PROJECT_TOKEN}"
+  PROJECT_TOKEN: "${PROJECT_TOKEN}"
 ```
 
 3. Check variable is accessible to the pipeline
@@ -263,9 +193,9 @@ PROJECT_TOKEN: "${PROJECT_TOKEN}"
 2. Check pipeline logs for errors:
 ```yaml
 - label: "Check Logs"
-if: "build.state == 'failed'"
-commands:
-- cat /tmp/*.log || true
+  if: "build.state == 'failed'"
+  commands:
+    - cat /tmp/*.log || true
 ```
 
 3. Verify network connectivity in pipeline
@@ -289,12 +219,12 @@ commands:
 ```yaml
 - wait
 - parallel:
-- label: Test Group 1"
-commands:
-- npx smartui exec -- <command>
-- label: "Test Group 2"
-commands:
-- npx smartui exec -- <command>
+    - label: Test Group 1"
+      commands:
+        - npx smartui exec -- <command>
+    - label: "Test Group 2"
+      commands:
+        - npx smartui exec -- <command>
 ```
 
 3. Optimize test execution
@@ -314,14 +244,14 @@ commands:
 1. Use specific Node version:
 ```yaml
 commands:
-- nvm use 18
+  - nvm use 18
 ```
 
 2. Clear npm cache:
 ```yaml
 commands:
-- npm cache clean --force
-- npm install
+  - npm cache clean --force
+  - npm install
 ```
 
 3. Use package-lock.json for consistent installs
@@ -341,19 +271,19 @@ commands:
 1. Ensure Node.js is available:
 ```yaml
 commands:
-- nvm use 18
+  - nvm use 18
 ```
 
 2. Verify npm is available:
 ```yaml
 commands:
-- npm --version
+  - npm --version
 ```
 
 3. Install SmartUI CLI explicitly:
 ```yaml
 commands:
-- npm install -g @lambdatest/smartui-cli
+  - npm install -g @lambdatest/smartui-cli
 ```
 
 **Getting Help**

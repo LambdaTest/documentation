@@ -98,7 +98,7 @@ When expiry alerts are on, SmartUI checks every day at 02:30 UTC for baseline bu
 
 ### Email
 
-The email subject reads **SmartUI baselines in &lt;project name&gt; expire in N days**. It is sent to the **approvers of the project**, from `no-reply-reports@lambdatest.com`.
+The email subject reads **SmartUI baselines in <project name> expire in N days**. It is sent to the **approvers of the project**, from `no-reply-reports@lambdatest.com`.
 
 Select **View Project** in the email to open the project and retain the build or mark a newer build as baseline.
 

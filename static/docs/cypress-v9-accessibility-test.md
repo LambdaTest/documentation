@@ -2,34 +2,6 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-\n<\/div>\n\n<\/TabItem>\n\n\n\n  \n    \n  {`set LT_USERNAME=\"${ YOUR_LAMBDATEST_USERNAME()}\"\nset LT_ACCESS_KEY=\"${ YOUR_LAMBDATEST_ACCESS_KEY()}\"`}\n  <\/CodeBlock>\n<\/div>\n\n<\/TabItem>\n<\/Tabs>\n\n### Step 3: Update the Necessary Capabilities and Configurations in your project\n\n#### 1. Install the Cypress CLI\n\n- If you are passing npm dependencies through **package.json**, then add the below mentioned line there:\n\n```javascript title=\"package.json\"\n// ...\n\"devDependencies\": {\n  \"@cypress/eslint-plugin-dev\": \"5.0.0\",\n  // highlight-next-line\n  \"lambdatest-cypress-cli\": \"^3.0.30\"\n},"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "1. Install the Cypress CLI",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "text",
-        "text": "\n- if you are not passing npm dependency in **TestMu AI-config.json** you can run\n\n```bash\nnpm i lambdatest-cypress-cli   "
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "2. In the support/index.js file",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "JavaScript",
-        "text": "import 'lambdatest-cypress-cli/accessibility/scanner'"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "3. In the cypress/plugins/index.js file",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "text",
-        "text": "\n#### 4. Add the capabilities in the `lambdatest-config.json` file\n\nTo enable the accessibility testing within your automated test suite, set the `accessibility: true` in your configuration file. You can also define other settings capabilities as described below.\n\n```javascript title=\"lambdatest-config.json\"\n\"accessibility\" : true,                 // Enable accessibility testing\n\"accessibility.wcagVersion\": \"wcag21a\", // Specify WCAG version (e.g., WCAG 2.1 Level A)\n\"accessibility.bestPractice\": false,    // Exclude best practice issues from results\n\"accessibility.needsReview\": true       // Include issues that need review"
-      }
-    ],
-    "dateModified": "2026-09-09T19:10:37+05:30"
-  }) }}
-/>
-
 This document walks you through the step by step guide for executing the automation tests of your website with TestMu AI's Accessibility Tool using Cypress v9 and below.
 
 > **NOTE:** This documentation is applicable for **Cypress v9** and **previous versions**.
@@ -53,7 +25,7 @@ Download or Clone the code sample from the TestMu AI GitHub repository to run yo
 Configure the desired capabilities based on your test requirements. For example:
 
 ```yaml reference title="lambdatest-config.json"
-https://github.com/LambdaTest/lambdatest-accessibility-cypress-v9/blob/main/lambdatest-config.json
+  https://github.com/LambdaTest/lambdatest-accessibility-cypress-v9/blob/main/lambdatest-config.json
 ```
 
 ### Step 2: Establish User Authentication
@@ -77,9 +49,9 @@ set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 ```javascript title="package.json"
 // ...
 "devDependencies": {
-"@cypress/eslint-plugin-dev": "5.0.0",
-// highlight-next-line
-"lambdatest-cypress-cli": "^3.0.30"
+  "@cypress/eslint-plugin-dev": "5.0.0",
+  // highlight-next-line
+  "lambdatest-cypress-cli": "^3.0.30"
 },
 ```
 
@@ -87,12 +59,12 @@ set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
 ```javascript title="lambdatest-config.json"
 "run_settings": {
-//...
-"npm_dependencies": {
-"cypress": "10.0.0",
-"lambdatest-cypress-cli": "^3.0.30"
-},
-//...
+  //...
+  "npm_dependencies": {
+     "cypress": "10.0.0",
+     "lambdatest-cypress-cli": "^3.0.30"
+  },
+  //...
 }
 ```
 
@@ -118,11 +90,11 @@ Add this template in your `index.js` file.
 const lambdatestAccessibility = require('lambdatest-cypress-cli/accessibility/plugin');
 
 module.exports = (on, config) => {
-// `on` is used to hook into various events Cypress emits
-// `config` is the resolved Cypress config
+  // `on` is used to hook into various events Cypress emits
+  // `config` is the resolved Cypress config
 
-lambdatestAccessibility(on, config);
-return config;
+  lambdatestAccessibility(on, config);
+  return config;
 }
 
 ```

@@ -63,25 +63,25 @@ const { chromium } = require('playwright')
 const { expect } = require('@playwright/test');
 
 (async () => {
-const capabilities = {
-'browserName': 'Chrome', // Browsers allowed: `Chrome`, `MicrosoftEdge`, `pw-chromium`, `pw-firefox` and `pw-webkit`
-'browserVersion': 'latest',
-'LT:Options': {
-'platform': 'Windows 10',
-'build': 'Playwright Sample Build',
-'name': 'Playwright Sample Test',
-'user': process.env.LT_USERNAME,
-'accessKey': process.env.LT_ACCESS_KEY,
-}
-}
+  const capabilities = {
+    'browserName': 'Chrome', // Browsers allowed: `Chrome`, `MicrosoftEdge`, `pw-chromium`, `pw-firefox` and `pw-webkit`
+    'browserVersion': 'latest',
+    'LT:Options': {
+      'platform': 'Windows 10',
+      'build': 'Playwright Sample Build',
+      'name': 'Playwright Sample Test',
+      'user': process.env.LT_USERNAME,
+      'accessKey': process.env.LT_ACCESS_KEY,
+    }
+  }
 
-const browser = await chromium.connect({
-wsEndpoint: `wss://cdp.lambdatest.com/playwright?capabilities=${encodeURIComponent(JSON.stringify(capabilities))}`
-})
+  const browser = await chromium.connect({
+    wsEndpoint: `wss://cdp.lambdatest.com/playwright?capabilities=${encodeURIComponent(JSON.stringify(capabilities))}`
+  })
 
-// Test code ...
+  // Test code ...
 
-await browser.close()
+  await browser.close()
 })()
 ```
 
@@ -116,11 +116,11 @@ fileType: momentic/test/v2
 id: silver-river-lantern
 url: https://shop.example.com
 steps:
-- click: Checkout
-- type:
-text: jeff@example.com
-into: Email input
-- assert: An order confirmation is visible
+  - click: Checkout
+  - type:
+      text: jeff@example.com
+      into: Email input
+  - assert: An order confirmation is visible
 ```
 
 ```markdown
@@ -190,8 +190,8 @@ curl --location 'https://test-manager-api.lambdatest.com/api/atm/v1/hyperexecute
 --header 'Content-Type: application/json' \
 --header 'Authorization: Basic <Base64Auth>' \
 --data '{
-"test_run_id": "YOUR_TEST_RUN_ID",
-"concurrency": 1
+    "test_run_id": "YOUR_TEST_RUN_ID",
+    "concurrency": 1
 }'
 ```
 

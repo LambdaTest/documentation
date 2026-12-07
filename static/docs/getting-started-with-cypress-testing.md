@@ -53,8 +53,8 @@ TestMu AI reads your credentials in one of three ways. When more than one is set
 
 ```json title="lambdatest-config.json"
 "lambdatest_auth": {
-"username": "<your username>",
-"access_key": "<your access key>"
+   "username": "<your username>",
+   "access_key": "<your access key>"
 }
 ```
 
@@ -145,86 +145,86 @@ Once you run the above command, below is the project structure for the `lambdate
 
 ```js
 {
-"lambdatest_auth": {
-"username": "<your TestMu AI username>",
-"access_key": "<your TestMu AI access key>"
-},
-"browsers": [
-{
-"browser": "Chrome",
-"platform": "Windows 10",
-"versions": [
-"latest-1"
-]
-},
-{
-"browser": "Firefox",
-"platform": "Windows 10",
-"versions": [
-"latest-1"
-]
-}
-],
-"run_settings": {
-"cypress_config_file": "cypress.config.js",
-"reporter_config_file": "base_reporter_config.json",
-"build_name": "build-name",
-"parallels": 1,
-"specs": "./*.cy.js",
-"ignore_files": "",
-"network": false,
-"headless": false,
-"npm_dependencies": {
-"cypress": "10.0.0"
-}
-},
-"tunnel_settings": {
-"tunnel": false,
-"tunnel_name": null
-}
+  "lambdatest_auth": {
+     "username": "<your TestMu AI username>",
+     "access_key": "<your TestMu AI access key>"
+  },
+  "browsers": [
+     {
+        "browser": "Chrome",
+        "platform": "Windows 10",
+        "versions": [
+           "latest-1"
+        ]
+     },
+     {
+        "browser": "Firefox",
+        "platform": "Windows 10",
+        "versions": [
+           "latest-1"
+        ]
+     }
+  ],
+  "run_settings": {
+     "cypress_config_file": "cypress.config.js",
+     "reporter_config_file": "base_reporter_config.json",
+     "build_name": "build-name",
+     "parallels": 1,
+     "specs": "./*.cy.js",
+     "ignore_files": "",
+     "network": false,
+     "headless": false,
+     "npm_dependencies": {
+        "cypress": "10.0.0"
+     }
+  },
+  "tunnel_settings": {
+     "tunnel": false,
+     "tunnel_name": null
+  }
 }
 ```
 
 ```bash
 app
 {
-"lambdatest_auth": {
-"username": "<your TestMu AI username>",
-"access_key": "<your TestMu AI access key>"
-},
-"browsers": [
-{
-"browser": "Chrome",
-"platform": "Windows 10",
-"versions": [
-"latest-1"
-]
-},
-{
-"browser": "Firefox",
-"platform": "Windows 10",
-"versions": [
-"latest-1"
-]
-}
-],
-"run_settings": {
-"cypress_config_file": "cypress.json",
-"reporter_config_file": "base_reporter_config.json",
-"build_name": "build-name",
-"parallels": 1,
-"specs": "./*.spec.js",
-"ignore_files": "",
-"network": false,
-"headless": false,
-"npm_dependencies": {
-"cypress": "9.0.0"
-}
-},
-"tunnel_settings": {
-"tunnel": false,
-"tunnel_name": null
-}
+  "lambdatest_auth": {
+     "username": "<your TestMu AI username>",
+     "access_key": "<your TestMu AI access key>"
+  },
+  "browsers": [
+     {
+        "browser": "Chrome",
+        "platform": "Windows 10",
+        "versions": [
+           "latest-1"
+        ]
+     },
+     {
+        "browser": "Firefox",
+        "platform": "Windows 10",
+        "versions": [
+           "latest-1"
+        ]
+     }
+  ],
+  "run_settings": {
+     "cypress_config_file": "cypress.json",
+     "reporter_config_file": "base_reporter_config.json",
+     "build_name": "build-name",
+     "parallels": 1,
+     "specs": "./*.spec.js",
+     "ignore_files": "",
+     "network": false,
+     "headless": false,
+     "npm_dependencies": {
+        "cypress": "9.0.0"
+     }
+  },
+  "tunnel_settings": {
+     "tunnel": false,
+     "tunnel_name": null
+  }
 }
 ```
 
@@ -256,9 +256,9 @@ lambdatest-cypress run --parallels 5
 
 ```json
 {
-"run_settings": {
-"parallels": 5
-}
+  "run_settings": {
+    "parallels": 5
+  }
 }
 ```
 
@@ -272,10 +272,10 @@ To test locally hosted websites on the TestMu AI platform, set up the [TestMu AI
 Next, activate the tunnel capability in the `lambdatest-config.json` file under the `tunnel_settings` section as shown below.
 
 ```json
-"tunnel_settings": {
-"tunnel": true,
-"tunnel_name": "LT_Tunnel"
-}
+  "tunnel_settings": {
+		"tunnel": true,
+		"tunnel_name": "LT_Tunnel"
+	}
 ```
 
 You can provide the name of the **TestMu AI tunnel** as per your requirements.

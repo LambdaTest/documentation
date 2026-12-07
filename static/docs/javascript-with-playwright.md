@@ -61,9 +61,9 @@ npm install
 
 ```js title="lambdatest-setup.js"
 /**
-* Add the file in your test suite to run tests on LambdaTest.
-* Import `test` object from this file in the tests.
-*/
+ * Add the file in your test suite to run tests on LambdaTest.
+ * Import `test` object from this file in the tests.
+ */
 const base = require('@playwright/test')
 const path = require('path')
 const { chromium } = require('playwright')
@@ -72,66 +72,66 @@ const playwrightClientVersion = cp.execSync('npx playwright --version').toString
 
 // LambdaTest capabilities
 const capabilities = {
-'browserName': 'Chrome', // Browsers allowed: `Chrome`, `MicrosoftEdge`, `pw-chromium`, `pw-firefox` and `pw-webkit`
-'browserVersion': 'latest',
-'LT:Options': {
-'platform': 'Windows 10',
-'build': 'Playwright Build',
-'name': 'Playwright Test',
-'user': process.env.LT_USERNAME,
-'accessKey': process.env.LT_ACCESS_KEY,
-'network': true,
-'video': true,
-'console': true,
-'tunnel': false, // Add tunnel configuration if testing locally hosted webpage
-'tunnelName': '', // Optional
-'geoLocation': '', // country code can be fetched from https://www.lambdatest.com/capabilities-generator/
-'playwrightClientVersion': playwrightClientVersion
-}
+  'browserName': 'Chrome', // Browsers allowed: `Chrome`, `MicrosoftEdge`, `pw-chromium`, `pw-firefox` and `pw-webkit`
+  'browserVersion': 'latest',
+  'LT:Options': {
+    'platform': 'Windows 10',
+    'build': 'Playwright Build',
+    'name': 'Playwright Test',
+    'user': process.env.LT_USERNAME,
+    'accessKey': process.env.LT_ACCESS_KEY,
+    'network': true,
+    'video': true,
+    'console': true,
+    'tunnel': false, // Add tunnel configuration if testing locally hosted webpage
+    'tunnelName': '', // Optional
+    'geoLocation': '', // country code can be fetched from https://www.lambdatest.com/capabilities-generator/
+    'playwrightClientVersion': playwrightClientVersion
+  }
 }
 
 // Patching the capabilities dynamically according to the project name.
 const modifyCapabilities = (configName, testName) => {
-let config = configName.split('@lambdatest')[0]
-let [browserName, browserVersion, platform] = config.split(':')
-capabilities.browserName = browserName ? browserName : capabilities.browserName
-capabilities.browserVersion = browserVersion ? browserVersion : capabilities.browserVersion
-capabilities['LT:Options']['platform'] = platform ? platform : capabilities['LT:Options']['platform']
-capabilities['LT:Options']['name'] = testName
+  let config = configName.split('@lambdatest')[0]
+  let [browserName, browserVersion, platform] = config.split(':')
+  capabilities.browserName = browserName ? browserName : capabilities.browserName
+  capabilities.browserVersion = browserVersion ? browserVersion : capabilities.browserVersion
+  capabilities['LT:Options']['platform'] = platform ? platform : capabilities['LT:Options']['platform']
+  capabilities['LT:Options']['name'] = testName
 }
 
 const getErrorMessage = (obj, keys) => keys.reduce((obj, key) => (typeof obj == 'object' ? obj[key] : undefined), obj)
 
 exports.test = base.test.extend({
-page: async ({ page, playwright }, use, testInfo) => {
-// Configure LambdaTest platform for cross-browser testing
-let fileName = testInfo.file.split(path.sep).pop()
-if (testInfo.project.name.match(/lambdatest/)) {
-modifyCapabilities(testInfo.project.name, `${testInfo.title} - ${fileName}`)
+  page: async ({ page, playwright }, use, testInfo) => {
+    // Configure LambdaTest platform for cross-browser testing
+    let fileName = testInfo.file.split(path.sep).pop()
+    if (testInfo.project.name.match(/lambdatest/)) {
+      modifyCapabilities(testInfo.project.name, `${testInfo.title} - ${fileName}`)
 
-const browser = await chromium.connect({
-wsEndpoint: `wss://cdp.lambdatest.com/playwright?capabilities=${encodeURIComponent(JSON.stringify(capabilities))}`
-})
+      const browser = await chromium.connect({
+        wsEndpoint: `wss://cdp.lambdatest.com/playwright?capabilities=${encodeURIComponent(JSON.stringify(capabilities))}`
+      })
 
-const ltPage = await browser.newPage(testInfo.project.use)
-await use(ltPage)
+      const ltPage = await browser.newPage(testInfo.project.use)
+      await use(ltPage)
 
-const testStatus = {
-action: 'setTestStatus',
-arguments: {
-status: testInfo.status,
-remark: getErrorMessage(testInfo, ['error', 'message'])
-}
-}
-await ltPage.evaluate(() => {},
-`lambdatest_action: ${JSON.stringify(testStatus)}`)
-await ltPage.close()
-await browser.close()
-} else {
-// Run tests in local in case of local config provided
-await use(page)
-}
-}
+      const testStatus = {
+        action: 'setTestStatus',
+        arguments: {
+          status: testInfo.status,
+          remark: getErrorMessage(testInfo, ['error', 'message'])
+        }
+      }
+      await ltPage.evaluate(() => {},
+        `lambdatest_action: ${JSON.stringify(testStatus)}`)
+      await ltPage.close()
+      await browser.close()
+    } else {
+      // Run tests in local in case of local config provided
+      await use(page)
+    }
+  }
 })
 ```
 
@@ -161,73 +161,73 @@ const cp = require('child_process');
 const playwrightClientVersion = cp.execSync('npx playwright --version').toString().trim().split(' ')[1];
 
 const caps_chromium = {
-'browserName': 'pw-chromium', // Browsers allowed: `Chrome`, `MicrosoftEdge`, `pw-chromium`, `pw-firefox` and `pw-webkit`
-'browserVersion': 'latest',
-'LT:Options': {
-'platform': 'Windows 10',
-'build': 'Playwright-Jest Build',
-'name': 'Playwright-Jest Test on Chromium',
-'user': process.env.LT_USERNAME,
-'accessKey': process.env.LT_ACCESS_KEY,
-'network': true,
-'video': true,
-'console': true,
-'tunnel': false, // Add tunnel configuration if testing locally hosted webpage
-'tunnelName': '', // Optional
-'geoLocation': '', // country code can be fetched from https://www.lambdatest.com/capabilities-generator/
-'playwrightClientVersion': playwrightClientVersion
-}
+  'browserName': 'pw-chromium', // Browsers allowed: `Chrome`, `MicrosoftEdge`, `pw-chromium`, `pw-firefox` and `pw-webkit`
+  'browserVersion': 'latest',
+  'LT:Options': {
+    'platform': 'Windows 10',
+    'build': 'Playwright-Jest Build',
+    'name': 'Playwright-Jest Test on Chromium',
+    'user': process.env.LT_USERNAME,
+    'accessKey': process.env.LT_ACCESS_KEY,
+    'network': true,
+    'video': true,
+    'console': true,
+    'tunnel': false, // Add tunnel configuration if testing locally hosted webpage
+    'tunnelName': '', // Optional
+    'geoLocation': '', // country code can be fetched from https://www.lambdatest.com/capabilities-generator/
+    'playwrightClientVersion': playwrightClientVersion
+  }
 };
 
 const caps_firefox = {
-'browserName': 'pw-firefox', // Browsers allowed: `Chrome`, `MicrosoftEdge`, `pw-chromium`, `pw-firefox` and `pw-webkit`
-'browserVersion': 'latest',
-'LT:Options': {
-'platform': 'Windows 10',
-'build': 'Playwright-Jest Build ',
-'name': 'Playwright-Jest Test on Firefox',
-'user': process.env.LT_USERNAME,
-'accessKey': process.env.LT_ACCESS_KEY,
-'network': true,
-'video': true,
-'console': true,
-'tunnel': false, // Add tunnel configuration if testing locally hosted webpage
-'tunnelName': '', // Optional
-'geoLocation': '', // country code can be fetched from https://www.lambdatest.com/capabilities-generator/
-}
+  'browserName': 'pw-firefox', // Browsers allowed: `Chrome`, `MicrosoftEdge`, `pw-chromium`, `pw-firefox` and `pw-webkit`
+  'browserVersion': 'latest',
+  'LT:Options': {
+    'platform': 'Windows 10',
+    'build': 'Playwright-Jest Build ',
+    'name': 'Playwright-Jest Test on Firefox',
+    'user': process.env.LT_USERNAME,
+    'accessKey': process.env.LT_ACCESS_KEY,
+    'network': true,
+    'video': true,
+    'console': true,
+    'tunnel': false, // Add tunnel configuration if testing locally hosted webpage
+    'tunnelName': '', // Optional
+    'geoLocation': '', // country code can be fetched from https://www.lambdatest.com/capabilities-generator/
+  }
 };
 
 const caps_webkit = {
-'browserName': 'pw-webkit', // Browsers allowed: `Chrome`, `MicrosoftEdge`, `pw-chromium`, `pw-firefox` and `pw-webkit`
-'browserVersion': 'latest',
-'LT:Options': {
-'platform': 'Windows 10',
-'build': 'Playwright-Jest Build',
-'name': 'Playwright-Jest Test on WebKit',
-'user': process.env.LT_USERNAME,
-'accessKey': process.env.LT_ACCESS_KEY,
-'network': true,
-'video': true,
-'console': true,
-'tunnel': false, // Add tunnel configuration if testing locally hosted webpage
-'tunnelName': '', // Optional
-'geoLocation': '', // country code can be fetched from https://www.lambdatest.com/capabilities-generator/
-}
+  'browserName': 'pw-webkit', // Browsers allowed: `Chrome`, `MicrosoftEdge`, `pw-chromium`, `pw-firefox` and `pw-webkit`
+  'browserVersion': 'latest',
+  'LT:Options': {
+    'platform': 'Windows 10',
+    'build': 'Playwright-Jest Build',
+    'name': 'Playwright-Jest Test on WebKit',
+    'user': process.env.LT_USERNAME,
+    'accessKey': process.env.LT_ACCESS_KEY,
+    'network': true,
+    'video': true,
+    'console': true,
+    'tunnel': false, // Add tunnel configuration if testing locally hosted webpage
+    'tunnelName': '', // Optional
+    'geoLocation': '', // country code can be fetched from https://www.lambdatest.com/capabilities-generator/
+  }
 };
 
 module.exports = {
-connectOptions: {
-chromium: {
-wsEndpoint: `wss://cdp.lambdatest.com/playwright?capabilities=${encodeURIComponent(JSON.stringify(caps_chromium))}`
-},
-firefox: {
-wsEndpoint: `wss://cdp.lambdatest.com/playwright?capabilities=${encodeURIComponent(JSON.stringify(caps_firefox))}`
-},
-webkit: {
-wsEndpoint: `wss://cdp.lambdatest.com/playwright?capabilities=${encodeURIComponent(JSON.stringify(caps_webkit))}`
-}
-},
-browsers: ['chromium', 'firefox', 'webkit'],
+    connectOptions: {
+        chromium: {
+          wsEndpoint: `wss://cdp.lambdatest.com/playwright?capabilities=${encodeURIComponent(JSON.stringify(caps_chromium))}`
+        },
+        firefox: {
+          wsEndpoint: `wss://cdp.lambdatest.com/playwright?capabilities=${encodeURIComponent(JSON.stringify(caps_firefox))}`
+        },
+        webkit: {
+            wsEndpoint: `wss://cdp.lambdatest.com/playwright?capabilities=${encodeURIComponent(JSON.stringify(caps_webkit))}`
+        }
+      },
+      browsers: ['chromium', 'firefox', 'webkit'],
 }
 ```
 
@@ -253,41 +253,41 @@ const { setWorldConstructor, World, Before, After} = require("@cucumber/cucumber
 const { chromium } = require('playwright')
 
 class CustomWorld extends World{
-async setTestStatus(status, remark) {
-await page.evaluate(_ => {}, `lambdatest_action: ${JSON.stringify({ action: 'setTestStatus', arguments: { status, remark } })}`)
-}
+  async setTestStatus(status, remark) {
+    await page.evaluate(_ => {}, `lambdatest_action: ${JSON.stringify({ action: 'setTestStatus', arguments: { status, remark } })}`)
+  }
 }
 
 Before(async (scenario) => {
-const capabilities = {
-'browserName': 'Chrome', // Browsers allowed: `Chrome`, `MicrosoftEdge`, `pw-chromium`, `pw-firefox` and `pw-webkit`
-'browserVersion': 'latest',
-'LT:Options': {
-'platform': 'Windows 10',
-'build': 'Playwright Sample Build with Cucumber Runner',
-'name': scenario.pickle.name,
-'user': process.env.LT_USERNAME,
-'accessKey': process.env.LT_ACCESS_KEY,
-'network': true,
-'video': true,
-'console': true,
-'tunnel': false, // Add tunnel configuration if testing locally hosted webpage
-'tunnelName': '' // Optional
-}
-}
+  const capabilities = {
+    'browserName': 'Chrome', // Browsers allowed: `Chrome`, `MicrosoftEdge`, `pw-chromium`, `pw-firefox` and `pw-webkit`
+    'browserVersion': 'latest',
+    'LT:Options': {
+      'platform': 'Windows 10',
+      'build': 'Playwright Sample Build with Cucumber Runner',
+      'name': scenario.pickle.name,
+      'user': process.env.LT_USERNAME,
+      'accessKey': process.env.LT_ACCESS_KEY,
+      'network': true,
+      'video': true,
+      'console': true,
+      'tunnel': false, // Add tunnel configuration if testing locally hosted webpage
+      'tunnelName': '' // Optional
+    }
+  }
 
-// Create page and browser globals to be used in the scenarios
-global.browser = await chromium.connect({
-wsEndpoint: `wss://cdp.lambdatest.com/playwright?capabilities=${encodeURIComponent(JSON.stringify(capabilities))}`
-})
+  // Create page and browser globals to be used in the scenarios
+  global.browser = await chromium.connect({
+    wsEndpoint: `wss://cdp.lambdatest.com/playwright?capabilities=${encodeURIComponent(JSON.stringify(capabilities))}`
+  })
 
-const context = await global.browser.newContext();
+  const context = await global.browser.newContext();
 
-global.page = await context.newPage();
+  global.page = await context.newPage();
 })
 
 After(async () => {
-await global.browser.close()
+  await global.browser.close()
 })
 
 setWorldConstructor(CustomWorld);
@@ -309,35 +309,35 @@ If you already have a Cucumber.js suite running locally, wire it to the grid wit
 
 ```js title="setup.js"
 Before(async (scenario) => {
-const capabilities = {
-'browserName': 'Chrome', // Browsers allowed: `Chrome`, `MicrosoftEdge`, `pw-chromium`, `pw-firefox` and `pw-webkit`
-'browserVersion': 'latest',
-'LT:Options': {
-'platform': 'Windows 10',
-'build': 'Playwright Sample Build with Cucumber Runner',
-'name': scenario.pickle.name,
-'user': process.env.LT_USERNAME,
-'accessKey': process.env.LT_ACCESS_KEY,
-'network': true,
-'video': true,
-'console': true,
-'tunnel': false, // Add tunnel configuration if testing locally hosted webpage
-'tunnelName': '' // Optional
-}
-}
+  const capabilities = {
+    'browserName': 'Chrome', // Browsers allowed: `Chrome`, `MicrosoftEdge`, `pw-chromium`, `pw-firefox` and `pw-webkit`
+    'browserVersion': 'latest',
+    'LT:Options': {
+      'platform': 'Windows 10',
+      'build': 'Playwright Sample Build with Cucumber Runner',
+      'name': scenario.pickle.name,
+      'user': process.env.LT_USERNAME,
+      'accessKey': process.env.LT_ACCESS_KEY,
+      'network': true,
+      'video': true,
+      'console': true,
+      'tunnel': false, // Add tunnel configuration if testing locally hosted webpage
+      'tunnelName': '' // Optional
+    }
+  }
 
-// Create page and browser globals to be used in the scenarios
-global.browser = await chromium.connect({
-wsEndpoint: `wss://cdp.lambdatest.com/playwright?capabilities=${encodeURIComponent(JSON.stringify(capabilities))}`
-})
+  // Create page and browser globals to be used in the scenarios
+  global.browser = await chromium.connect({
+    wsEndpoint: `wss://cdp.lambdatest.com/playwright?capabilities=${encodeURIComponent(JSON.stringify(capabilities))}`
+  })
 
-const context = await global.browser.newContext();
+  const context = await global.browser.newContext();
 
-global.page = await context.newPage();
+  global.page = await context.newPage();
 })
 
 After(async () => {
-await global.browser.close()
+  await global.browser.close()
 })
 
 setWorldConstructor(CustomWorld);
@@ -347,9 +347,9 @@ setWorldConstructor(CustomWorld);
 
 ```js title="setup.js"
 class CustomWorld extends World{
-async setTestStatus(status, remark) {
-await page.evaluate(_ => {}, `lambdatest_action: ${JSON.stringify({ action: 'setTestStatus', arguments: { status, remark } })}`)
-}
+  async setTestStatus(status, remark) {
+    await page.evaluate(_ => {}, `lambdatest_action: ${JSON.stringify({ action: 'setTestStatus', arguments: { status, remark } })}`)
+  }
 }
 ```
 
@@ -357,15 +357,15 @@ await page.evaluate(_ => {}, `lambdatest_action: ${JSON.stringify({ action: 'set
 
 ```js
 try {
-assert.equal(title,
-"How to use HyperExecute for scalable and reliable web automation testing | TestMu AI",
-"Page title does not match");
+    assert.equal(title,
+        "How to use HyperExecute for scalable and reliable web automation testing | TestMu AI",
+        "Page title does not match");
 
-await this.setTestStatus("passed", "Title matched");
-} catch (e) {
-await this.setTestStatus("failed", e);
-throw(e);
-}
+    await this.setTestStatus("passed", "Title matched");
+  } catch (e) {
+    await this.setTestStatus("failed", e);
+    throw(e);
+  }
 ```
 
 4. Run your test.

@@ -72,7 +72,7 @@ The same Atlassian connection serves Jira and Confluence, but it needs Confluenc
 
 Ingested: the title, space, labels, the page body with every line citable, and the attachment inventory with image attachments as citable parts.
 
-Re-ingesting reads the latest page version, and identity follows content. An edit that changes nothing you would cite, or a bare version bump, is `unchanged`. A body change is `versioned`, with staleness flowing to items extracted from the old snapshot. The default source id is `page-`.
+Re-ingesting reads the latest page version, and identity follows content. An edit that changes nothing you would cite, or a bare version bump, is `unchanged`. A body change is `versioned`, with staleness flowing to items extracted from the old snapshot. The default source id is `page-<id>`.
 
 Short links such as `/wiki/x/...` are not supported. Open the page and use its full URL.
 
@@ -98,7 +98,7 @@ kane-cli context ingest https://linear.app/<workspace>/document/<slug>
 
 The slug must end in the document's 12-hex id. The connection needs document access, and the refusal carries a resync hint otherwise.
 
-Ingested: the document body with every line citable, plus its inline images. The default id is `doc-`, and `--as` overrides it.
+Ingested: the document body with every line citable, plus its inline images. The default id is `doc-<id>`, and `--as` overrides it.
 
 Workspace pages, meaning project, team or view URLs, are not ingestable and refuse loudly. Ingest their issues or documents individually.
 

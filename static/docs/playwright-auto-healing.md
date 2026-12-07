@@ -2,22 +2,6 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-{\n    test('Test Auto Heal', async ({ page }) => {\n        await page.goto('https://www.lambdatest.com/selenium-playground/auto-healing');\n        await page.waitForTimeout(1000); // sleep 1s\n\n        // Locate element before DOM change\n        let buttonBeforeDOMChange = await page.locator('#username'); // equivalent to FindElement ByID\n        await buttonBeforeDOMChange.click();\n\n        // Trigger DOM change\n        await page.click('p.selenium_btn');\n        await page.waitForTimeout(1000); // sleep 1s\n\n        // Try to locate the same element after DOM change\n        // Auto healing will automatically detect the new locator\n        let buttonAfterDOMChange = await page.locator('#username'); // again check for element\n        await buttonAfterDOMChange.click();\n\n        await page.waitForTimeout(1000); // sleep 1s\n    });\n});"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Run the Auto Heal test",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "Shell",
-        "text": "npx playwright test auto-heal.spec.js"
-      }
-    ],
-    "dateModified": "2026-09-27T00:00:00+05:30"
-  }) }}
-/>
-
-# How to Use Auto-Healing for Playwright on TestMu AI
-
 When Playwright tests break because a locator changed after a UI update, Auto Healing on TestMu AI recovers the session instead of failing the run. It detects broken locators at runtime and generates new ones, which reduces flakiness and keeps your test suites reliable. You turn it on by passing a single `autoHeal: true` capability in your Playwright configuration.
 
 ## Enable Auto Healing With the autoHeal Capability
@@ -26,19 +10,19 @@ To turn on Auto Healing, pass `autoHeal: true` as a capability in your Playwrigh
 
 ```js
 const capabilities = {
-browserName: "Chrome",
-browserVersion: "latest",
-"LT:Options": {
-platform: "Windows 10",
-build: "Playwright Auto Heal Build",
-name: "Playwright Auto Heal Test",
-user: process.env.LT_USERNAME,
-accessKey: process.env.LT_ACCESS_KEY,
-network: true,
-video: true,
-console: true,
-autoHeal: true,
-},
+  browserName: "Chrome",
+  browserVersion: "latest",
+  "LT:Options": {
+    platform: "Windows 10",
+    build: "Playwright Auto Heal Build",
+    name: "Playwright Auto Heal Test",
+    user: process.env.LT_USERNAME,
+    accessKey: process.env.LT_ACCESS_KEY,
+    network: true,
+    video: true,
+    console: true,
+    autoHeal: true,
+  },
 };
 ```
 
@@ -53,22 +37,22 @@ For **JavaScript/NodeJS**, you can use the following code:
 ```javascript
 // playwright.config.js
 module.exports = {
-use: {
-connectOptions: {
-wsEndpoint: `wss://cdp.lambdatest.com/playwright?capabilities=${encodeURIComponent(JSON.stringify({
-'browserName': 'Chrome',
-'browserVersion': 'latest',
-'LT:Options': {
-'platform': 'Windows 10',
-'build': 'Playwright Auto Heal Build',
-'name': 'Playwright Auto Heal Test',
-'autoHeal': true,
-'user': process.env.LT_USERNAME,
-'accessKey': process.env.LT_ACCESS_KEY,
-}
-}))}`
-}
-}
+  use: {
+    connectOptions: {
+      wsEndpoint: `wss://cdp.lambdatest.com/playwright?capabilities=${encodeURIComponent(JSON.stringify({
+        'browserName': 'Chrome',
+        'browserVersion': 'latest',
+        'LT:Options': {
+          'platform': 'Windows 10',
+          'build': 'Playwright Auto Heal Build',
+          'name': 'Playwright Auto Heal Test',
+          'autoHeal': true,
+          'user': process.env.LT_USERNAME,
+          'accessKey': process.env.LT_ACCESS_KEY,
+        }
+      }))}`
+    }
+  }
 };
 ```
 
@@ -81,23 +65,23 @@ import urllib.parse
 from playwright.async_api import async_playwright
 
 capabilities = {
-'browserName': 'Chrome',
-'browserVersion': 'latest',
-'LT:Options': {
-'platform': 'Windows 10',
-'build': 'Playwright Auto Heal Build',
-'name': 'Playwright Auto Heal Test',
-'autoHeal': True,
-'user': 'your_username',
-'accessKey': 'your_access_key',
-}
+    'browserName': 'Chrome',
+    'browserVersion': 'latest',
+    'LT:Options': {
+        'platform': 'Windows 10',
+        'build': 'Playwright Auto Heal Build',
+        'name': 'Playwright Auto Heal Test',
+        'autoHeal': True,
+        'user': 'your_username',
+        'accessKey': 'your_access_key',
+    }
 }
 
 async def run():
-async with async_playwright() as playwright:
-browser = await playwright.chromium.connect(
-ws_endpoint=f"wss://cdp.lambdatest.com/playwright?capabilities={urllib.parse.quote(json.dumps(capabilities))}"
-)
+    async with async_playwright() as playwright:
+        browser = await playwright.chromium.connect(
+            ws_endpoint=f"wss://cdp.lambdatest.com/playwright?capabilities={urllib.parse.quote(json.dumps(capabilities))}"
+        )
 ```
 
 For **C#**, you can use the following code:
@@ -107,17 +91,17 @@ using Microsoft.Playwright;
 
 var capabilities = new Dictionary<string, object>()
 {
-["browserName"] = "Chrome",
-["browserVersion"] = "latest",
-["LT:Options"] = new Dictionary<string, object>()
-{
-["platform"] = "Windows 10",
-["build"] = "Playwright Auto Heal Build",
-["name"] = "Playwright Auto Heal Test",
-["autoHeal"] = true,
-["user"] = Environment.GetEnvironmentVariable("LT_USERNAME"),
-["accessKey"] = Environment.GetEnvironmentVariable("LT_ACCESS_KEY"),
-}
+    ["browserName"] = "Chrome",
+    ["browserVersion"] = "latest",
+    ["LT:Options"] = new Dictionary<string, object>()
+    {
+        ["platform"] = "Windows 10",
+        ["build"] = "Playwright Auto Heal Build",
+        ["name"] = "Playwright Auto Heal Test",
+        ["autoHeal"] = true,
+        ["user"] = Environment.GetEnvironmentVariable("LT_USERNAME"),
+        ["accessKey"] = Environment.GetEnvironmentVariable("LT_ACCESS_KEY"),
+    }
 };
 
 var browser = await Playwright.Chromium.ConnectAsync($"wss://cdp.lambdatest.com/playwright?capabilities={Uri.EscapeDataString(JsonSerializer.Serialize(capabilities))}");
@@ -166,25 +150,25 @@ const { test } = require('../lambdatest-setup');
 const { expect } = require('@playwright/test');
 
 test.describe('Browse LambdaTest in different search engines', () => {
-test('Test Auto Heal', async ({ page }) => {
-await page.goto('https://www.lambdatest.com/selenium-playground/auto-healing');
-await page.waitForTimeout(1000); // sleep 1s
+    test('Test Auto Heal', async ({ page }) => {
+        await page.goto('https://www.lambdatest.com/selenium-playground/auto-healing');
+        await page.waitForTimeout(1000); // sleep 1s
 
-// Locate element before DOM change
-let buttonBeforeDOMChange = await page.locator('#username'); // equivalent to FindElement ByID
-await buttonBeforeDOMChange.click();
+        // Locate element before DOM change
+        let buttonBeforeDOMChange = await page.locator('#username'); // equivalent to FindElement ByID
+        await buttonBeforeDOMChange.click();
 
-// Trigger DOM change
-await page.click('p.selenium_btn');
-await page.waitForTimeout(1000); // sleep 1s
+        // Trigger DOM change
+        await page.click('p.selenium_btn');
+        await page.waitForTimeout(1000); // sleep 1s
 
-// Try to locate the same element after DOM change
-// Auto healing will automatically detect the new locator
-let buttonAfterDOMChange = await page.locator('#username'); // again check for element
-await buttonAfterDOMChange.click();
+        // Try to locate the same element after DOM change
+        // Auto healing will automatically detect the new locator
+        let buttonAfterDOMChange = await page.locator('#username'); // again check for element
+        await buttonAfterDOMChange.click();
 
-await page.waitForTimeout(1000); // sleep 1s
-});
+        await page.waitForTimeout(1000); // sleep 1s
+    });
 });
 ```
 

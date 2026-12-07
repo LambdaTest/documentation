@@ -26,11 +26,11 @@ Execute the hook multiple times with different URLs to generate reports for each
 - Successful generation of the report returns a *200* status and a response body containing:
 
 ``` java
-{
-"message": "Lighthouse report generated successfully",
-"data": "<STRINGIFIED LIGHTHOUSE JSON REPORT>"
-}
-```
+  {
+    "message": "Lighthouse report generated successfully",
+    "data": "<STRINGIFIED LIGHTHOUSE JSON REPORT>"
+  }
+  ```
 
 - Lighthouse reports for all hooks executed are visible on the TestMu AI Web Automation Dashboard under the **Performance** tab. To learn how to use Lambda Hooks for other test operations, refer to the complete hooks reference.
 
@@ -77,19 +77,19 @@ Below is the code snippet to trigger **Lighthouse** performance metrics on TestM
 
 ```java
 DesiredCapabilities caps = new DesiredCapabilities();
-caps.setCapability("browser", "Chrome");
-caps.setCapability("version", "86");
-caps.setCapability("platform", "macOS Catalina");
-caps.setCapability("build", "Lighthouse Performance Demo");
-caps.setCapability("name", "TestNG Test 3");
-caps.setCapability("network", true);
-caps.setCapability("visual", true);
-caps.setCapability("video", true);
-caps.setCapability("console", true);
-caps.setCapability("selenium_version", "4");
+                    caps.setCapability("browser", "Chrome");
+                    caps.setCapability("version", "86");
+                    caps.setCapability("platform", "macOS Catalina");
+                    caps.setCapability("build", "Lighthouse Performance Demo");
+                    caps.setCapability("name", "TestNG Test 3");
+                    caps.setCapability("network", true);
+                    caps.setCapability("visual", true);
+                    caps.setCapability("video", true);
+                    caps.setCapability("console", true);
+                    caps.setCapability("selenium_version", "4");
 
-// To view performance metrics
-caps.setCapability("performance", true);
+                    // To view performance metrics
+                    caps.setCapability("performance", true);
 ```
 ### How to View Lighthouse Performance Metrics on TestMu AI
 

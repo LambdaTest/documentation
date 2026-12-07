@@ -19,14 +19,14 @@ Keyboard and screen-reader users must tab or listen through every repeated eleme
 ## Common failure patterns
 
 - no "skip to main content" link at the top of the page
-- missing `` landmark so screen readers cannot jump to primary content
+- missing `<main>` landmark so screen readers cannot jump to primary content
 - skip links that exist in the DOM but are permanently hidden and never become visible on focus
 - pages with no heading structure, removing another way to skip ahead
 
 ## Remediation guidance
 
 - add a "Skip to main content" link as the first focusable element, visible on focus
-- use `` to wrap primary content and `` for navigation blocks
+- use `<main>` to wrap primary content and `<nav>` for navigation blocks
 - ensure heading levels provide meaningful structure users can navigate by
 - test by pressing Tab immediately after page load to confirm the skip link appears and works
 

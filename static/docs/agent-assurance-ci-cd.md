@@ -100,7 +100,7 @@ Do not run untrusted pull-request hook scripts with repository secrets. Use a re
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/LambdaTest/rook/main/install.sh \
-| bash -s -- --version 0.1.26 --dir "$RUNNER_TEMP/rook-bin"
+  | bash -s -- --version 0.1.26 --dir "$RUNNER_TEMP/rook-bin"
 export PATH="$RUNNER_TEMP/rook-bin:$PATH"
 rook --version
 ```
@@ -108,6 +108,8 @@ rook --version
 RUNNER_TEMP is a GitHub Actions runner variable. On another CI platform, substitute its job-specific temporary directory. The installer uses public releases and verifies their SHA-256 checksums; no source-repository token is required.
 
 See [release notes](https://github.com/LambdaTest/rook/releases/tag/v0.1.26) before changing the pin.
+
+A runner behind an egress allowlist must reach the Rook hosts listed in [Network Hosts](/support/docs/agent-assurance-technical-security/#network-hosts), plus GitHub release assets for the installer.
 
 ## Authenticate Without a Browser
 
@@ -147,8 +149,8 @@ Unattended commands cannot answer permission prompts. Use the exact rule Rook re
 ```bash
 run_code=0
 rook run --only SC-001,SC-004,SC-014 \
---profile staging --concurrency 1 --name release-gate \
---allow '<exact-reviewed-rule>' --json > rook-run.json || run_code=$?
+  --profile staging --concurrency 1 --name release-gate \
+  --allow '<exact-reviewed-rule>' --json > rook-run.json || run_code=$?
 # 2 means the run finished and a scenario failed; the check below reports it.
 if [ "$run_code" -ne 0 ] && [ "$run_code" -ne 2 ]; then exit "$run_code"; fi
 ```
@@ -161,7 +163,7 @@ Use an explicit shell error policy, such as set -euo pipefail in Bash. Do not us
 
 ## Gate on Completion and Verdicts
 
-rook run --json produces one JSON document on stdout, not NDJSON; see [structured output](/support/docs/agent-assurance-command-reference/#structured-output-and-progress) for the other commands that do. The document includes ok, run_id, halted, and, when available, report.totals.
+rook run --json produces one JSON document on stdout, not NDJSON; see [structured output](/support/docs/agent-assurance-command-reference/#structured-output-and-progress) for the other commands that do. The document includes ok, run_id, halted, and, when available, report.totals. Every totals field is defined in [Print or Export a Report](/support/docs/agent-assurance-results-and-evidence/#print-or-export-a-report).
 
 A process exit code of zero is **not** an agent-quality gate: a halted run, or one whose only problems are Unable to Verify results, can still exit 0. Since 0.1.26, a run that finished with a failed scenario exits 2 and still writes its outcome document. Inspect its contents.
 
@@ -175,23 +177,23 @@ const totals = result.report?.totals;
 const expected = 3; // Must match the reviewed --only list.
 
 const complete =
-result.ok === true &&
-typeof result.run_id === 'string' &&
-result.halted === false &&
-!result.discarded &&
-totals?.planned === expected &&
-totals.executed === expected &&
-totals.decided === expected &&
-totals.passed === expected &&
-totals.failed === 0 &&
-totals.unverifiable === 0 &&
-totals.unjudged === 0 &&
-totals.not_run === 0 &&
-totals.unrunnable === 0;
+  result.ok === true &&
+  typeof result.run_id === 'string' &&
+  result.halted === false &&
+  !result.discarded &&
+  totals?.planned === expected &&
+  totals.executed === expected &&
+  totals.decided === expected && // decided = passed + failed
+  totals.passed === expected &&
+  totals.failed === 0 &&
+  totals.unverifiable === 0 &&
+  totals.unjudged === 0 &&
+  totals.not_run === 0 &&
+  totals.unrunnable === 0;
 
 if (!complete) {
-console.error('Rook gate failed: incomplete, failed, or unverifiable suite.');
-process.exit(1);
+  console.error('Rook gate failed: incomplete, failed, or unverifiable suite.');
+  process.exit(1);
 }
 console.log('Rook gate passed for the selected suite.');
 ```

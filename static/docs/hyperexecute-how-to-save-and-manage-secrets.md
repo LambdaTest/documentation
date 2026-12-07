@@ -7,7 +7,7 @@ Testing your webapp or applications often involves using sensitive data like pas
 HyperExecute provides a secure **Secret Management Vault** to keep your sensitive information safe. This doc covers **user-level secrets** that are tied to your individual account.
 
 **On-premise deployments**
-On-prem, manage secrets from your organization's own HyperExecute dashboard. The `${{.secrets.}}` syntax is the same. See [Add Project secrets](/support/docs/hyperexecute-on-premise-user-guide/#add-project-secrets).
+On-prem, manage secrets from your organization's own HyperExecute dashboard. The `${{.secrets.<KEY_NAME>}}` syntax is the same. See [Add Project secrets](/support/docs/hyperexecute-on-premise-user-guide/#add-project-secrets).
 
 ## Secret Scopes
 
@@ -64,14 +64,14 @@ Consider these secret key names: `secretKey1` and `secretKey2`.
 ```yaml
 version: 0.1
 env:
-MyKey1: ${{.secrets.token}}
+  MyKey1: ${{.secrets.token}}
 
 runson: win
 testDiscovery:
-type: raw
-mode: remote
-args:
-featureFilePath: ${Path}
+  type: raw
+  mode: remote
+  args:
+    featureFilePath: ${Path}
 
 testRunnerCommand: npm run --username abc --password ${{.secrets.SecretKey2}}
 ```
@@ -133,12 +133,12 @@ autosplit: true
 concurrency: 2
 
 project:
-name: 'demo-project'
-id: '1abc2345-56de-7890-f1cg-h2ij34k56789'
+  name: 'demo-project'
+  id: '1abc2345-56de-7890-f1cg-h2ij34k56789'
 
 # highlight-start
 env:
-LT_SECRET_KEY: ${{.secrets.token}}
+  LT_SECRET_KEY: ${{.secrets.token}}
 # highlight-end
 ```
 

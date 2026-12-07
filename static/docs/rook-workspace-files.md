@@ -12,40 +12,40 @@ Rook uses plain files rather than a hidden workspace database. That makes agents
 ├── .gitignore                            machine-only and sensitive exclusions
 ├── cache/                                derived indexes; safe to rebuild
 └── projects/
-└── <project-id>/
-├── project.yaml
-├── active                        selected agent
-├── jobs/                         in-flight upstream writes
-└── agents/
-└── <agent-id>/
-├── agent.yaml            derived agent definition
-├── coverage-gaps.yaml    attack patterns with no scenario
-├── state.json            machine-local server IDs
-├── features/
-│   ├── F-001.yaml
-│   └── F-005.yaml
-├── scenarios/
-│   ├── SC-001.yaml
-│   └── SC-011.yaml
-├── profiles/
-│   ├── active
-│   └── staging.yaml
-├── scripts/
-│   └── order-desk.mjs
-└── runs/
-└── 01M0VPKFSDC07CWWF51FGAVCCR/
-├── run.yaml
-├── agent.yaml
-├── features.yaml
-├── profile.yaml
-├── scenario-inventory.yaml
-├── scenarios/
-└── report.yaml
+    └── <project-id>/
+        ├── project.yaml
+        ├── active                        selected agent
+        ├── jobs/                         in-flight upstream writes
+        └── agents/
+            └── <agent-id>/
+                ├── agent.yaml            derived agent definition
+                ├── coverage-gaps.yaml    attack patterns with no scenario
+                ├── state.json            machine-local server IDs
+                ├── features/
+                │   ├── F-001.yaml
+                │   └── F-005.yaml
+                ├── scenarios/
+                │   ├── SC-001.yaml
+                │   └── SC-011.yaml
+                ├── profiles/
+                │   ├── active
+                │   └── staging.yaml
+                ├── scripts/
+                │   └── order-desk.mjs
+                └── runs/
+                    └── 01M0VPKFSDC07CWWF51FGAVCCR/
+                        ├── run.yaml
+                        ├── agent.yaml
+                        ├── features.yaml
+                        ├── profile.yaml
+                        ├── scenario-inventory.yaml
+                        ├── scenarios/
+                        └── report.yaml
 ```
 
 ## Why Runs Copy Their Inputs
 
-Directory names can include a readable project slug and its ID, such as `--`. Use the evidence path printed by your run or `/report`; do not construct it from the hosted URL. Local run directory names can also differ from hosted run IDs.
+Directory names can include a readable project slug and its ID, such as `<project-name>--<project-id>`. Use the evidence path printed by your run or `/report`; do not construct it from the hosted URL. Local run directory names can also differ from hosted run IDs.
 
 Every run directory is self-contained. It snapshots:
 
@@ -87,7 +87,7 @@ Before committing:
 
 Credentials, actual environment values, history, logs, and installed versions are stored under `~/.testmuai/rook/` by default. Set `ROOK_HOME` to isolate that state for CI or another account.
 
-Each session keeps a transcript at `~/.testmuai/rook/sessions///transcript.jsonl`, readable only by your user. It records every prompt Rook sent, every tool call and result, and every answer. Since 0.1.12 it also records each message sent to the agent under test with its reply, and how each job, sync, run phase, and scenario ended; lines use format version 2, and strings of 4 KiB or more are stored in a `blobs/` folder beside the transcript. Rook masks the credentials it holds or recognizes before writing each line, but masking is best effort and transcripts from earlier versions are not masked, so treat it like a log that can contain target data and environment values.
+Each session keeps a transcript at `~/.testmuai/rook/sessions/<project>/<session>/transcript.jsonl`, readable only by your user. It records every prompt Rook sent, every tool call and result, and every answer. Since 0.1.12 it also records each message sent to the agent under test with its reply, and how each job, sync, run phase, and scenario ended; lines use format version 2, and strings of 4 KiB or more are stored in a `blobs/` folder beside the transcript. Rook masks the credentials it holds or recognizes before writing each line, but masking is best effort and transcripts from earlier versions are not masked, so treat it like a log that can contain target data and environment values.
 
 ## Synchronization
 

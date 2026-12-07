@@ -2,125 +2,6 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-\n\ndescribe('Test Case name', () => {\n  beforeEach(() => {\n\n    cy.visit('Required URL')\n  })\n\n  it('SmartUI Snapshot', () => {\n    cy.smartuiSnapshot('Screenshot Name');\n  })\n})\n"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Step 6: Execute the Tests on SmartUI Cloud",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "Shell",
-        "text": "npx smartui --config .smartui.json exec -- npx cypress run --spec cypress/e2e/smartuiSDKLocal.cy.js --browser chrome --headed"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Handling Dynamic Data in SmartUI SDK ****",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "text",
-        "text": "\n<\/TabItem>\n\n\n```js title=\"This is a sample for your configuration for Cypress to ignore by Class\"\nlet options = {\n            ignoreDOM: {\n                class: [\"Class-1\", \"Class-2\"],\n            }\n        }\ncy.smartuiSnapshot('Screenshot Name', options);"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Code sample 12",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "text",
-        "text": "\n<\/TabItem>\n\n\n\n```js title=\"This is a sample for your configuration for Cypress to ignore by CSS Selector\"\nlet options = {\n            ignoreDOM: {\n                cssSelector: [\"CSS-Selector-1\", \"CSS-Selector-2\"],\n            }\n        }\ncy.smartuiSnapshot('Screenshot Name', options);"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Code sample 13",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "text",
-        "text": "\n<\/TabItem>\n\n\n```js title=\"This is a sample for your configuration for Cypress to select by Class\"\nlet options = {\n            selectDOM: {\n                class: [\"Class-1\", \"Class-2\"],\n            }\n        }\ncy.smartuiSnapshot('Screenshot Name', options);"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Code sample 14",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "text",
-        "text": "\n<\/TabItem>\n\n\n\n```js title=\"This is a sample for your webhook configuration for Cypress to select by CSS Selector\"\nlet options = {\n            selectDOM: {\n                cssSelector: [\"CSS-Selector-1\", \"CSS-Selector-2\"],\n            }\n        }\ncy.smartuiSnapshot('Screenshot Name', options);"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "For capturing the screenshot of a specific element",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "text",
-        "text": "\n<\/TabItem>\n\n\n```js title=\"This is a sample for your configuration for Cypress to capture an element by Class\"\nlet options = {\n      element: {\n          class: 'Required Class',\n      }\n  };\ncy.smartuiSnapshot('Screenshot Name', options);"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Code sample 16",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "text",
-        "text": "\n<\/TabItem>\n\n\n\n```js title=\"This is a sample for your webhook configuration for Cypress to capture an element by CSS Selector\"\nlet options = {\n      element: {\n          cssSelector: 'Required CSS Selector',\n      }\n  };\ncy.smartuiSnapshot('Screenshot Name', options);"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Best Practices",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "JavaScript",
-        "text": "cy.smartuiSnapshot('HomePage-Header');\ncy.smartuiSnapshot('ProductPage-MainContent');"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Best Practices",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "JavaScript",
-        "text": "cy.visit('https://example.com');\ncy.get('#main-content').should('be.visible');\ncy.wait(1000); // Wait for animations\ncy.smartuiSnapshot('Page Loaded');"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Verify PROJECT_TOKEN is set correctly",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "Shell",
-        "text": "   echo $PROJECT_TOKEN"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Verify SmartUI CLI is installed",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "Shell",
-        "text": "   npx smartui --version"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Add explicit waits before screenshots",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "JavaScript",
-        "text": "   cy.visit('https://example.com');\n   cy.get('#content').should('be.visible');\n   cy.wait(2000); // Wait for content to load\n   cy.smartuiSnapshot('Page');"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Enable JavaScript in configuration",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "JSON",
-        "text": "   {\n     \"enableJavaScript\": true\n   }"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Try different port if default is in use",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "Shell",
-        "text": "   npx smartui exec -P 5000 -- "
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Check latest versions on npm",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "Shell",
-        "text": "   npm view @lambdatest/cypress-driver version\n   npm view @lambdatest/smartui-cli version"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Clear npm cache",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "Shell",
-        "text": "   npm cache clean --force"
-      }
-    ],
-    "dateModified": "2026-08-18T16:55:27+05:30"
-  }) }}
-/>
-
 = v4.x.x, upgrade your Node.js version to v20.3 or above. Import the TestMu AI Cypress driver in support/e2e.js. Update your config (cypress.config.js) or plugins/index.js with the following snippet SmartUI SDK only supports Cypress versions >= 10.0.0",
           "url": "https://www.testmuai.com/support/docs/smartui-cypress-sdk/#step-2-install-the-dependencies"
         },
@@ -210,11 +91,11 @@ import '@lambdatest/cypress-driver'
 
 ```js
 on('task', {
-log(message) {
-console.log(message);
-return null;
-},
-});
+        log(message) {
+            console.log(message);
+            return null;
+        },
+ });
 ```
 
 SmartUI SDK only supports Cypress versions >= 10.0.0
@@ -247,37 +128,37 @@ Once, the configuration file will be created, you will be seeing the default con
 
 ```json title="/smartui-sdk-project/.smartui.json"
 {
-"web": {
-"browsers": [
-"chrome",
-"firefox",
-"safari",
-"edge"
-],
-"viewports": [
-[
-1920
-],
-[
-1366
-],
-[
-1028
-]
-] // Full Page screenshots are captured by default for web viewports
-},
-"mobile": {
-"devices": [
-"iPhone 14",  //iPhone 14 viewport
-"Galaxy S24"  //Galaxy S24 viewport
-],
-"fullPage": true, //Full Page is true by default for mobile viewports
-"orientation": "portrait" //Change to "landscape" for landscape snapshot
-},
-"waitForTimeout": 1000, //Optional (Should only be used in case lazy-loading/async components are present)
-"waitForPageRender": 50000, //Optional (Should only be used in case of websites which take more than 30s to load)
-"enableJavaScript": false, //Enable javascript for all the screenshots of the project
-"allowedHostnames": [] //Additional hostnames to capture assets from
+  "web": {
+    "browsers": [
+      "chrome",
+      "firefox",
+      "safari",
+      "edge"
+    ],
+    "viewports": [
+      [
+        1920
+      ],
+      [
+        1366
+      ],
+      [
+        1028
+      ]
+    ] // Full Page screenshots are captured by default for web viewports
+  },
+  "mobile": {
+    "devices": [
+      "iPhone 14",  //iPhone 14 viewport
+      "Galaxy S24"  //Galaxy S24 viewport
+    ],
+    "fullPage": true, //Full Page is true by default for mobile viewports
+    "orientation": "portrait" //Change to "landscape" for landscape snapshot
+  },
+  "waitForTimeout": 1000, //Optional (Should only be used in case lazy-loading/async components are present)
+  "waitForPageRender": 50000, //Optional (Should only be used in case of websites which take more than 30s to load)
+  "enableJavaScript": false, //Enable javascript for all the screenshots of the project
+  "allowedHostnames": [] //Additional hostnames to capture assets from
 }
 ```
 **Advanced options in SmartUI configuration**
@@ -293,14 +174,14 @@ Once, the configuration file will be created, you will be seeing the default con
 /// <reference types="cypress" />
 
 describe('Test Case name', () => {
-beforeEach(() => {
+  beforeEach(() => {
 
-cy.visit('Required URL')
-})
+    cy.visit('Required URL')
+  })
 
-it('SmartUI Snapshot', () => {
-cy.smartuiSnapshot('Screenshot Name');
-})
+  it('SmartUI Snapshot', () => {
+    cy.smartuiSnapshot('Screenshot Name');
+  })
 })
 
 ```
@@ -337,73 +218,73 @@ When conducting visual tests, you may encounter scenarios where certain elements
 
 ```js title="This is a sample for your configuration for Cypress to ignore by" ID"
 let options = {
-ignoreDOM: {
-id: ["ID-1", "ID-2"],
-}
-}
+            ignoreDOM: {
+                id: ["ID-1", "ID-2"],
+            }
+        }
 cy.smartuiSnapshot(‘Screenshot Name’, options);
 ```
 
 ```js title="This is a sample for your configuration for Cypress to ignore by" Class"
 let options = {
-ignoreDOM: {
-class: ["Class-1", "Class-2"],
-}
-}
+            ignoreDOM: {
+                class: ["Class-1", "Class-2"],
+            }
+        }
 cy.smartuiSnapshot(‘Screenshot Name’, options);
 ```
 
 ```js title="This is a sample for your configuration for Cypress to ignore by" XPath"
 let options = {
-ignoreDOM: {
-xpath: ["Xpath-1", "Xpath-2"],
-}
-}
+            ignoreDOM: {
+                xpath: ["Xpath-1", "Xpath-2"],
+            }
+        }
 cy.smartuiSnapshot(‘Screenshot Name’, options);
 ```
 
 ```js title="This is a sample for your configuration for Cypress to ignore by CSS" Selector"
 let options = {
-ignoreDOM: {
-cssSelector: ["CSS-Selector-1", "CSS-Selector-2"],
-}
-}
+            ignoreDOM: {
+                cssSelector: ["CSS-Selector-1", "CSS-Selector-2"],
+            }
+        }
 cy.smartuiSnapshot(‘Screenshot Name’, options);
 ```
 
 ```js title="This is a sample for your configuration for Cypress to select by" ID."
 let options = {
-selectDOM: {
-id: ["ID-1", "ID-2"],
-}
-}
+            selectDOM: {
+                id: ["ID-1", "ID-2"],
+            }
+        }
 cy.smartuiSnapshot(‘Screenshot Name’, options);
 ```
 
 ```js title="This is a sample for your configuration for Cypress to select by" Class"
 let options = {
-selectDOM: {
-class: ["Class-1", "Class-2"],
-}
-}
+            selectDOM: {
+                class: ["Class-1", "Class-2"],
+            }
+        }
 cy.smartuiSnapshot(‘Screenshot Name’, options);
 ```
 
 ```js title="This is a sample for your configuration for Cypress to select by" XPath"
 let options = {
-selectDOM: {
-xpath: ["Xpath-1", "Xpath-2"],
-}
-}
+            selectDOM: {
+                xpath: ["Xpath-1", "Xpath-2"],
+            }
+        }
 cy.smartuiSnapshot(‘Screenshot Name’, options);
 ```
 
 ```js title="This is a sample for your webhook configuration for Cypress to select by CSS" Selector"
 let options = {
-selectDOM: {
-cssSelector: ["CSS-Selector-1", "CSS-Selector-2"],
-}
-}
+            selectDOM: {
+                cssSelector: ["CSS-Selector-1", "CSS-Selector-2"],
+            }
+        }
 cy.smartuiSnapshot(‘Screenshot Name’, options);
 ```
 
@@ -413,38 +294,38 @@ You can capture screenshots of targeted elements by leveraging various locator m
 
 ```js title="This is a sample for your configuration for Cypress to capture an element by" ID."
 let options = {
-element: {
-id: 'Required ID',
-}
-};
+      element: {
+          id: 'Required ID',
+      }
+  };
 cy.smartuiSnapshot(‘Screenshot Name’, options);
 ```
 
 ```js title="This is a sample for your configuration for Cypress to capture an element by" Class"
 let options = {
-element: {
-class: 'Required Class',
-}
-};
+      element: {
+          class: 'Required Class',
+      }
+  };
 cy.smartuiSnapshot(‘Screenshot Name’, options);
 ```
 
 ```js title="This is a sample for your configuration for Cypress to capture an element by" XPath"
 let options = {
-element: {
-xpath: 'Required Xpath',
-}
-};
+      element: {
+          xpath: 'Required Xpath',
+      }
+  };
 cy.smartuiSnapshot(‘Screenshot Name’, options);
 
 ```
 
 ```js title="This is a sample for your webhook configuration for Cypress to capture an element by CSS" Selector"
 let options = {
-element: {
-cssSelector: 'Required CSS Selector',
-}
-};
+      element: {
+          cssSelector: 'Required CSS Selector',
+      }
+  };
 cy.smartuiSnapshot(‘Screenshot Name’, options);
 ```
 
@@ -561,7 +442,7 @@ cy.smartuiSnapshot('Page');
 2. Enable JavaScript in configuration:
 ```json
 {
-enableJavaScript": true
+  enableJavaScript": true
 }
 ```
 

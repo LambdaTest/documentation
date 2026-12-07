@@ -2,14 +2,7 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-\n    <\/job>\n  <\/stage>\n  \n    \n        # Adjust for macOS if needed\n      \n        \n      <\/tasks>\n    <\/job>\n  <\/stage>\n<\/pipeline>"
-      }
-    ],
-    "dateModified": "2026-09-09T19:10:37+05:30"
-  }) }}
-/>
-
- darwin Linux -> linux Windows-> windows Click on Save + Run This Pipeline button.",
+darwin Linux -> linux Windows-> windows Click on Save + Run This Pipeline button.",
           "url": "https://www.testmuai.com/support/docs/gocd-integration-with-hyperexecute/#step-2-configure-the-gocd-pipeline"
         }
       ]
@@ -114,22 +107,22 @@ After the build is successful, go to your HyperExecute Dashboard and check the o
 
 ```xml
 <pipeline name="Download-and-Run-Hyperexecute">
-<stage name="Download">
-<job name="Download-Hyperexecute">
-<run on="ubuntu" />  # Adjust for macOS if needed
-<tasks>
-<exec command="wget https://downloads.lambdatest.com/hyperexecute/darwin/hyperexecute" />
-<exec command="chmod u+x hyperexecute" />
-</tasks>
-</job>
-</stage>
-<stage name="Run-Tests">
-<job name="Run-Hyperexecute-Tests">
-<run on="ubuntu" />  # Adjust for macOS if needed
-<tasks>
-<exec command="./hyperexecute --user <your_username> --key <your_access_key> --config <RELATIVE_PATH_OF_YOUR_YAML_FILE_path>" />
-</tasks>
-</job>
-</stage>
+  <stage name="Download">
+    <job name="Download-Hyperexecute">
+      <run on="ubuntu" />  # Adjust for macOS if needed
+      <tasks>
+        <exec command="wget https://downloads.lambdatest.com/hyperexecute/darwin/hyperexecute" />
+        <exec command="chmod u+x hyperexecute" />
+      </tasks>
+    </job>
+  </stage>
+  <stage name="Run-Tests">
+    <job name="Run-Hyperexecute-Tests">
+      <run on="ubuntu" />  # Adjust for macOS if needed
+      <tasks>
+        <exec command="./hyperexecute --user <your_username> --key <your_access_key> --config <RELATIVE_PATH_OF_YOUR_YAML_FILE_path>" />
+      </tasks>
+    </job>
+  </stage>
 </pipeline>
 ```

@@ -2,20 +2,6 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-verdicts.json <<'EOF'\n[\n  {\"ref\": \"uc-create-an-account-to-order\", \"resolution\": \"approved\"},\n  {\"ref\": \"uc-manage-the-cart\",            \"resolution\": \"approved\"}\n]\nEOF\nkane-cli context review --verdicts verdicts.json --json"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "A CI shape that works",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "Shell",
-        "text": "# fail the pipeline on unresolved high-risk ambiguity, never guess:\nkane-cli context extract --mode ci\n\n# or: let it pause, surface the questions as a build artifact, resume in a follow-up job:\nkane-cli context extract --mode agent > extract.ndjson; code=$?\nif [ \"$code\" -eq 3 ]; then\n  kane-cli context sessions --json > pending-sessions.ndjson   # hand to a human or an agent\nfi\n\n# design a specific use-case unattended, bounded:\nkane-cli design tests --use-case uc-checkout --max 8 --mode ci\n\n# keep the suite honest on requirement changes:\nkane-cli maintain reconcile --from ./docs/prd.md --source-id prd --plan"
-      }
-    ],
-    "dateModified": "2026-09-03T14:41:00+05:30"
-  }) }}
-/>
-
 The conversational assurance commands — `context extract`, `design tests`, and `maintain reconcile` — are interactive by default. This page is the contract for running them **headless**: from CI, from a script, or from an AI agent driving kane-cli.
 
 ## The ask policy: `--mode`
@@ -54,7 +40,7 @@ Consistent across extract, design, and the maintain commands that embed them:
 
 ## The NDJSON stream (`--mode agent`)
 
-With `--mode agent`, stdout speaks a versioned NDJSON vocabulary — envelope `{"type": "", "v": 1, "verb": "extract"|"design", ...}`, one object per line. The vocabulary is open: new event types may appear, so **tolerate unknown types**.
+With `--mode agent`, stdout speaks a versioned NDJSON vocabulary — envelope `{"type": "<name>", "v": 1, "verb": "extract"|"design", ...}`, one object per line. The vocabulary is open: new event types may appear, so **tolerate unknown types**.
 
 *(0.7.2)* The stream is **strict**: stdout carries only NDJSON — the first line is an event, `done` is the last — and stderr stays silent (crash traces excepted). No version banner, no receipts, no progress lines; everything user-relevant arrives as a typed event. On 0.7.1, prose diagnostics could ride stderr and a merged ingest printed receipt lines before the stream — a consumer that skips non-JSON prefix lines works on both releases.
 
@@ -120,14 +106,14 @@ $ kane-cli context extract --mode agent
 {"type":"corpus","v":1,"verb":"extract","sources":[{"source_id":"prd-online-store","cid":"sha256:0661…"}],"skipped":[]}
 {"type":"agent_activity","v":1,"verb":"extract","kind":"decision","label":"asking to resolve an ambiguity"}
 {"type":"session_paused","v":1,"verb":"extract","sid":"ext-20260716T140742-prd-online-store",
-"resume":"kane-cli context extract --resume ext-20260716T140742-prd-online-store --mode agent",
-"expires_at":"2026-07-17T14:07:53Z",
-"pending_questions":[{"id":"q1",
-"text":"The PRD conflicts on guest checkout; should I treat checkout as account-required or guest-allowed?",
-"risk":"high",
-"rationale":"Lines L20-L21 say all customers must create an account, but L35 says guest checkout is allowed.",
-"options":[{"label":"Account required","detail":"…"},{"label":"Guest allowed","detail":"…"}],
-"recommended_index":0,"allow_free_text":true}]}
+  "resume":"kane-cli context extract --resume ext-20260716T140742-prd-online-store --mode agent",
+  "expires_at":"2026-07-17T14:07:53Z",
+  "pending_questions":[{"id":"q1",
+    "text":"The PRD conflicts on guest checkout; should I treat checkout as account-required or guest-allowed?",
+    "risk":"high",
+    "rationale":"Lines L20-L21 say all customers must create an account, but L35 says guest checkout is allowed.",
+    "options":[{"label":"Account required","detail":"…"},{"label":"Guest allowed","detail":"…"}],
+    "recommended_index":0,"allow_free_text":true}]}
 {"type":"done","v":1,"verb":"extract","status":"paused","exit_code":3}
 ```
 
@@ -135,7 +121,7 @@ The pause event carries everything needed to decide: the question, why it matter
 
 ```bash
 $ kane-cli context extract --resume ext-20260716T140742-prd-online-store --mode agent \
---message "Account required — treat the update section as superseding: no guest checkout"
+    --message "Account required — treat the update section as superseding: no guest checkout"
 {"type":"message_sent","v":1,"verb":"extract","sid":"ext-…","chars":115}
 {"type":"usage","v":1,"verb":"extract","credits":2.45,"total_credits":2.45}
 {"type":"commit","v":1,"verb":"extract","derived":5,"minted":[{"cid":"sha256:6d68…","logical_id":"uc-create-an-account-to-order"}, …]}
@@ -147,13 +133,13 @@ The agent maps your statement to its own pending questions. A statement that ans
 
 Two structured alternatives to `--message` *(0.7.1)*:
 
-- **Answer by id** — `--answer =` (repeatable, `--resume --mode agent` only). Each landed answer echoes as a `panel_resolved` event before the run continues:
+- **Answer by id** — `--answer <question-id>=<option number | free text>` (repeatable, `--resume --mode agent` only). Each landed answer echoes as a `panel_resolved` event before the run continues:
 
 ```bash
 kane-cli context extract --resume <sid> --mode agent --answer q1=1 --answer q2="use the staging URL"
 ```
 
-- **Land a source instead of answering** — `--resume  --with-source ` lands the file or URL first and sets the pending batch aside (`ask_deferred` on the stream); the agent reads the new source and re-asks only what it didn't settle. Only refs **you** provide can land — anything else refuses with `INGEST_UNAUTHORIZED_REF`.
+- **Land a source instead of answering** — `--resume <sid> --with-source <path|url>` lands the file or URL first and sets the pending batch aside (`ask_deferred` on the stream); the agent reads the new source and re-asks only what it didn't settle. Only refs **you** provide can land — anything else refuses with `INGEST_UNAUTHORIZED_REF`.
 
 Between the pause and the resume, everything is inspectable without contending the session:
 
@@ -171,8 +157,8 @@ Trust promotion deliberately has **no auto-approve** — but it does have a non-
 ```bash
 cat > verdicts.json <<'EOF'
 [
-{"ref": "uc-create-an-account-to-order", "resolution": "approved"},
-{"ref": "uc-manage-the-cart",            "resolution": "approved"}
+  {"ref": "uc-create-an-account-to-order", "resolution": "approved"},
+  {"ref": "uc-manage-the-cart",            "resolution": "approved"}
 ]
 EOF
 kane-cli context review --verdicts verdicts.json --json
@@ -182,8 +168,8 @@ kane-cli context review --verdicts verdicts.json --json
 
 Two 0.7.1 additions:
 
-- **Structured verdict flags** — for scripted single decisions without a file: `--approve ` lands approvals; `--skip ` and `--defer ` record nothing and leave the items queued. Mutually exclusive with `--verdicts`.
-- **Archives require explicit consent.** A headless rejection no longer destroys anything: rejected entries are held as non-destructive `pending_archive` facts (exit `0`, loudly summarized). Destroying them takes `--allow-archive` **plus** `--because ""` — and under `--mode ci`, archives are refused under any flag (exit `2`).
+- **Structured verdict flags** — for scripted single decisions without a file: `--approve <refs...>` lands approvals; `--skip <refs...>` and `--defer <refs...>` record nothing and leave the items queued. Mutually exclusive with `--verdicts`.
+- **Archives require explicit consent.** A headless rejection no longer destroys anything: rejected entries are held as non-destructive `pending_archive` facts (exit `0`, loudly summarized). Destroying them takes `--allow-archive` **plus** `--because "<reason>"` — and under `--mode ci`, archives are refused under any flag (exit `2`).
 
 The rule stands: there is no auto-approve. These paths land **your** decisions faster; they never make them.
 
@@ -197,7 +183,7 @@ The rule stands: there is no auto-approve. These paths land **your** decisions f
 |---|---|
 | `sync_probe_started` / `sync_probe` | `kane-cli context sync add` and `kane-cli context clone`, around the location check (the slow part on a first GitHub fetch): `name`, `kind`, then `tier` (`1` means the location can publish, `2` or `3` download only) and `detail` |
 | `sync_status` | `kane-cli context sync status`: `name`, `relation` — `kind` (`up-to-date`, `behind`, `ahead`, `diverged`, `empty-storage`, `empty-local`, `foreign-lineage`), `local` and `storage` (each `{seq, hash}` of that side's last record, or null when that side is empty) and, on `diverged`, `at` (the first record number where the two sides differ, so the last shared record is `at - 1`) — then `rebase_id` (the open rebase, or null) and `decisions[]` (each in the `sync_rebase_decision` shape). The event needs the location: when it cannot be reached the command refuses instead, and the decisions are not listed |
-| `sync_status` with `--show ` | needs no location: `record[]` (the saved record in full, one line each), `decision`, `rebase_id`, `decisions[]`, while `name` and `relation` are null |
+| `sync_status` with `--show <n>` | needs no location: `record[]` (the saved record in full, one line each), `decision`, `rebase_id`, `decisions[]`, while `name` and `relation` are null |
 | `sync_locations` / `sync_removed` | `kane-cli context sync list` / `kane-cli context sync remove` |
 | `sync_pull_done` | `kane-cli context pull`, `kane-cli context sync`, `kane-cli context clone`: `name`, `imported`, `from`, `to`, `blobs`, `proposals`, and `clone` adds `dir` |
 | `sync_push_done` | `kane-cli context push`, `kane-cli context sync`: `name`, `from`, `to`, `pushed`, `blobs`, `proposals`, `already_there` |
@@ -214,7 +200,7 @@ Exit codes keep their meanings, with one addition: exit `3` is also **a person h
 
 ## Coverage on the stream
 
-`cover --mode agent` and `cover gaps --mode agent` speak the same envelope (`verb: "cover"` / `"gaps"`): the full `--json` payload arrives as **one** `coverage` (or `gaps`) event — *(0.8.2)* `cover gaps ` emits the document closed over that use-case — and `done` closes the stream carrying the worklist's ready-to-paste commands in `next[]`. `--mode ci` speaks the identical stream. Any refusal is an `error` event + `done` with exit `2`.
+`cover --mode agent` and `cover gaps --mode agent` speak the same envelope (`verb: "cover"` / `"gaps"`): the full `--json` payload arrives as **one** `coverage` (or `gaps`) event — *(0.8.2)* `cover gaps <uc-id>` emits the document closed over that use-case — and `done` closes the stream carrying the worklist's ready-to-paste commands in `next[]`. `--mode ci` speaks the identical stream. Any refusal is an `error` event + `done` with exit `2`.
 
 ## When releases don't match
 
@@ -226,7 +212,7 @@ These read commands have structured forms: `context list --json` and `context se
 
 ## Headless maintain
 
-- `maintain reconcile --from  --source-id  --plan` — safe preview: records the source change, stages every proposed row into a stored plan, touches nothing else. Exit `0`; when the source actually changed, the plan path is the last stdout line (an unchanged source is a no-op that stores nothing).
+- `maintain reconcile --from <file> --source-id <id> --plan` — safe preview: records the source change, stages every proposed row into a stored plan, touches nothing else. Exit `0`; when the source actually changed, the plan path is the last stdout line (an unchanged source is a no-op that stores nothing).
 - `maintain reconcile … --mode override` (or `--mode ci`) — unattended application: ADD and MODIFY rows apply, archiving never happens headless, and `ci` fail-closes the moment human judgement is needed (the plan is stored; exit `2`).
 - Re-running the same reconcile command is idempotent — it resumes a pending plan, reports an applied one, and recomputes a superseded one ([details](/support/docs/kane-cli-assurance-maintain/#running-again)).
 - Bare headless runs without an explicit `--mode` refuse with exit `2` — by design.
@@ -240,7 +226,7 @@ kane-cli context extract --mode ci
 # or: let it pause, surface the questions as a build artifact, resume in a follow-up job:
 kane-cli context extract --mode agent > extract.ndjson; code=$?
 if [ "$code" -eq 3 ]; then
-kane-cli context sessions --json > pending-sessions.ndjson   # hand to a human or an agent
+  kane-cli context sessions --json > pending-sessions.ndjson   # hand to a human or an agent
 fi
 
 # design a specific use-case unattended, bounded:

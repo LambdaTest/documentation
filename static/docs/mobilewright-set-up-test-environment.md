@@ -28,9 +28,9 @@ You can also pass credentials directly. Options passed to the driver take preced
 
 ```ts
 driver: testMuDriver({
-username: process.env.MY_USERNAME,
-accessKey: process.env.MY_ACCESS_KEY,
-app: 'lt://APP123456789123456789',
+  username: process.env.MY_USERNAME,
+  accessKey: process.env.MY_ACCESS_KEY,
+  app: 'lt://APP123456789123456789',
 }),
 ```
 
@@ -56,10 +56,10 @@ When your suite runs on both Android and iOS, use `apps` instead of `app`. The d
 
 ```ts
 driver: testMuDriver({
-apps: {
-android: './build/app.apk',
-ios: './build/app.ipa',
-},
+  apps: {
+    android: './build/app.apk',
+    ios: './build/app.ipa',
+  },
 }),
 ```
 
@@ -71,9 +71,9 @@ If your test needs other apps on the device, such as a companion app or a test a
 
 ```ts
 driver: testMuDriver({
-apps: {
-android: ['./build/app.apk', 'lt://APP_ID_OF_HELPER_APP'],
-},
+  apps: {
+    android: ['./build/app.apk', 'lt://APP_ID_OF_HELPER_APP'],
+  },
 }),
 ```
 
@@ -150,11 +150,11 @@ If your app talks to a backend on `localhost`, a staging server, or a server beh
 
 ```ts title="mobilewright.config.ts"
 driver: testMuDriver({
-app: 'lt://APP123456789123456789',
-//highlight-start
-tunnel: true,
-tunnelName: 'my-tunnel',
-//highlight-end
+  app: 'lt://APP123456789123456789',
+  //highlight-start
+  tunnel: true,
+  tunnelName: 'my-tunnel',
+  //highlight-end
 }),
 ```
 
@@ -166,9 +166,9 @@ Set `geoLocation` to a two-letter country code to route the device's traffic thr
 
 ```ts
 driver: testMuDriver({
-app: 'lt://APP123456789123456789',
-//highlight-next-line
-geoLocation: 'FR',
+  app: 'lt://APP123456789123456789',
+  //highlight-next-line
+  geoLocation: 'FR',
 }),
 ```
 
@@ -180,9 +180,9 @@ Set `timezone` to run your tests with the device clock in a specific timezone:
 
 ```ts
 driver: testMuDriver({
-app: 'lt://APP123456789123456789',
-//highlight-next-line
-timezone: 'London',
+  app: 'lt://APP123456789123456789',
+  //highlight-next-line
+  timezone: 'London',
 }),
 ```
 
@@ -194,9 +194,9 @@ Set `networkLog: true` to record the device's network traffic. The logs appear i
 
 ```ts
 driver: testMuDriver({
-app: 'lt://APP123456789123456789',
-//highlight-next-line
-networkLog: true,
+  app: 'lt://APP123456789123456789',
+  //highlight-next-line
+  networkLog: true,
 }),
 ```
 
@@ -206,13 +206,13 @@ To test your app on a slow or unreliable connection, enable network logs and pas
 
 ```ts
 driver: testMuDriver({
-app: 'lt://APP123456789123456789',
-networkLog: true,
-//highlight-start
-capabilities: {
-networkProfile: '3g-umts-good',
-},
-//highlight-end
+  app: 'lt://APP123456789123456789',
+  networkLog: true,
+  //highlight-start
+  capabilities: {
+    networkProfile: '3g-umts-good',
+  },
+  //highlight-end
 }),
 ```
 
@@ -224,9 +224,9 @@ Video recordings and device logs help you debug failures. Set `video` and `devic
 
 ```ts
 driver: testMuDriver({
-app: 'lt://APP123456789123456789',
-video: true,
-deviceLog: true,
+  app: 'lt://APP123456789123456789',
+  video: true,
+  deviceLog: true,
 }),
 ```
 
@@ -242,9 +242,9 @@ Permission prompts and system alerts can block your test before it reaches your 
 
 ```ts
 driver: testMuDriver({
-apps: { android: './build/app.apk', ios: './build/app.ipa' },
-autoGrantPermissions: true,
-autoAcceptAlerts: true,
+  apps: { android: './build/app.apk', ios: './build/app.ipa' },
+  autoGrantPermissions: true,
+  autoAcceptAlerts: true,
 }),
 ```
 
@@ -256,8 +256,8 @@ Set `disableAnimation: true` to turn off system animations on the device. This m
 
 ```ts
 driver: testMuDriver({
-app: 'lt://APP123456789123456789',
-disableAnimation: true,
+  app: 'lt://APP123456789123456789',
+  disableAnimation: true,
 }),
 ```
 
@@ -267,10 +267,10 @@ The driver covers the common settings as named options. To use any other TestMu 
 
 ```ts
 driver: testMuDriver({
-app: 'lt://APP123456789123456789',
-capabilities: {
-// any capability from the TestMu AI capabilities generator
-},
+  app: 'lt://APP123456789123456789',
+  capabilities: {
+    // any capability from the TestMu AI capabilities generator
+  },
 }),
 ```
 

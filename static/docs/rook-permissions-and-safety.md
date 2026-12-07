@@ -54,12 +54,12 @@ These flags solve different problems:
 | Flag | Scope | Persistence |
 |---|---|---|
 | `--yes` | Approves tool calls for the current command | Writes nothing to settings |
-| `--allow ` | Supplies one explicit rule to the current process; repeatable | Visible in the launch command or pipeline definition |
+| `--allow <rule>` | Supplies one explicit rule to the current process; repeatable | Visible in the launch command or pipeline definition |
 
 ```bash
 rook explore . \
---allow 'bash(npm test)' \
---allow 'bash(git *)@explore'
+  --allow 'bash(npm test)' \
+  --allow 'bash(git *)@explore'
 
 rook run --yes
 ```

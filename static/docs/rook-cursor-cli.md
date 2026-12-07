@@ -19,16 +19,16 @@ Run this Bash example from your agent repository. It copies only the skill bundl
 
 ```bash
 (
-set -eu
-rook_skill_checkout=$(mktemp -d)
-git clone --filter=blob:none https://github.com/LambdaTest/rook.git "$rook_skill_checkout/rook"
-git -C "$rook_skill_checkout/rook" checkout --detach 439480f2ef3084fcbc0997a59a70f5f8adcd4ad8
-if test -e .cursor/skills/rook; then
-echo "An existing rook skill needs review; nothing was overwritten." >&2
-exit 1
-fi
-mkdir -p .cursor/skills
-cp -R "$rook_skill_checkout/rook/skill-installer/skills" .cursor/skills/rook
+  set -eu
+  rook_skill_checkout=$(mktemp -d)
+  git clone --filter=blob:none https://github.com/LambdaTest/rook.git "$rook_skill_checkout/rook"
+  git -C "$rook_skill_checkout/rook" checkout --detach 439480f2ef3084fcbc0997a59a70f5f8adcd4ad8
+  if test -e .cursor/skills/rook; then
+    echo "An existing rook skill needs review; nothing was overwritten." >&2
+    exit 1
+  fi
+  mkdir -p .cursor/skills
+  cp -R "$rook_skill_checkout/rook/skill-installer/skills" .cursor/skills/rook
 )
 ```
 

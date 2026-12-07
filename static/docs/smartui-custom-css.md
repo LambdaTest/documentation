@@ -53,12 +53,12 @@ body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
 
 ```json
 {
-"web": {
-"browsers": ["chrome"],
-"viewports": [[1440, 900]]
-},
-"enableJavaScript": true,
-"customCSS": "./visual-test-styles.css"
+  "web": {
+    "browsers": ["chrome"],
+    "viewports": [[1440, 900]]
+  },
+  "enableJavaScript": true,
+  "customCSS": "./visual-test-styles.css"
 }
 ```
 
@@ -74,12 +74,12 @@ The embedded string method is useful for quick edits and single-use CSS rules. P
 
 ```json
 {
-"web": {
-"browsers": ["chrome"],
-"viewports": [[1440, 900]]
-},
-"enableJavaScript": true,
-"customCSS": "body{font-family:'Inter',sans-serif!important;} .banner,.ad{display:none!important;}"
+  "web": {
+    "browsers": ["chrome"],
+    "viewports": [[1440, 900]]
+  },
+  "enableJavaScript": true,
+  "customCSS": "body{font-family:'Inter',sans-serif!important;} .banner,.ad{display:none!important;}"
 }
 ```
 
@@ -87,7 +87,7 @@ The embedded string method is useful for quick edits and single-use CSS rules. P
 
 - **Placement**: The `customCSS` property must be placed at the top level of your configuration file, not inside the `web` object. If you put it inside `web`, the CLI does not report an error; it ignores the CSS, and no CSS Injection Report appears in the output.
 
-- **Path Resolution**: A relative path in the configuration file is resolved from the folder that contains that configuration file, not from where you run the command. If the file is missing, the CLI stops with `customCSS file not found: `.
+- **Path Resolution**: A relative path in the configuration file is resolved from the folder that contains that configuration file, not from where you run the command. If the file is missing, the CLI stops with `customCSS file not found: <resolved path>`.
 
 - **CSS Specificity**: Your custom CSS will be injected at snapshot time. Use `!important` declarations if you need to override existing styles. If CSS is overridden by inline styles, increase selector specificity (e.g., `.target-class` → `#specific-id .target-class`).
 
@@ -113,9 +113,9 @@ The embedded string method is useful for quick edits and single-use CSS rules. P
 
 ```json
 {
-"waitForTimeout": 2000,
-"waitForPageRender": 5000,
-"customCSS": "./visual-test-styles.css"
+  "waitForTimeout": 2000,
+  "waitForPageRender": 5000,
+  "customCSS": "./visual-test-styles.css"
 }
 ```
 
@@ -156,7 +156,7 @@ html, body { overflow: auto !important; }
 #intercom-container, .drift-frame-controller, [data-testid="promo-modal"] { display: none !important; }
 ```
 
-The selectors above are examples. Open your page in the browser's developer tools and copy the selector of the banner's outermost element. If a selector matches nothing when the snapshot is taken, the CLI reports `customCSS selector not found: ` for that snapshot, which usually means the selector is wrong or the element had not appeared yet.
+The selectors above are examples. Open your page in the browser's developer tools and copy the selector of the banner's outermost element. If a selector matches nothing when the snapshot is taken, the CLI reports `customCSS selector not found: <selector>` for that snapshot, which usually means the selector is wrong or the element had not appeared yet.
 
 ### Apply CSS to a single snapshot
 
@@ -164,7 +164,7 @@ To hide an element in one snapshot only, pass `customCSS` in that snapshot's opt
 
 ```javascript
 await smartuiSnapshot(driver, 'Checkout', {
-customCSS: '#onetrust-banner-sdk { display: none !important; }'
+  customCSS: '#onetrust-banner-sdk { display: none !important; }'
 });
 ```
 
@@ -176,13 +176,13 @@ The `smartui capture` command (static URL list) does not apply `customCSS`. Add 
 
 ```json
 [
-{
-"name": "home",
-"url": "https://www.example.com",
-"execute": {
-"beforeSnapshot": "const s = document.createElement('style'); s.textContent = '#onetrust-banner-sdk { display: none !important; }'; document.head.appendChild(s);"
-}
-}
+  {
+    "name": "home",
+    "url": "https://www.example.com",
+    "execute": {
+      "beforeSnapshot": "const s = document.createElement('style'); s.textContent = '#onetrust-banner-sdk { display: none !important; }'; document.head.appendChild(s);"
+    }
+  }
 ]
 ```
 
@@ -237,11 +237,11 @@ body { background: #0f172a !important; color: #e5e7eb !important; } */
 ```css
 /* Deliberately apply a very different theme */
 body {
-font-family: "Century Gothic","URW Gothic","Apple Gothic",system-ui,Helvetica,Arial,sans-serif !important;
-background-image: linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.75)),
-url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1920&auto=format&fit=crop');
-background-size: cover; background-attachment: fixed; background-position: center;
-color: #e6e6e6 !important;
+  font-family: "Century Gothic","URW Gothic","Apple Gothic",system-ui,Helvetica,Arial,sans-serif !important;
+  background-image: linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.75)),
+                    url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1920&auto=format&fit=crop');
+  background-size: cover; background-attachment: fixed; background-position: center;
+  color: #e6e6e6 !important;
 }
 ```
 
@@ -262,11 +262,11 @@ header, footer, nav { background: rgba(0,0,0,.45) !important; box-shadow: none !
 
 ```json
 {
-"web": {
-"browsers": ["chrome"],
-"viewports": [[1440, 900]]
-},
-"customCSS": "./path/to/visual-test-styles.css"
+  "web": {
+    "browsers": ["chrome"],
+    "viewports": [[1440, 900]]
+  },
+  "customCSS": "./path/to/visual-test-styles.css"
 }
 ```
 
@@ -274,11 +274,11 @@ header, footer, nav { background: rgba(0,0,0,.45) !important; box-shadow: none !
 
 ```json
 {
-"web": {
-"browsers": ["chrome"],
-"viewports": [[1440, 900]]
-},
-"customCSS": "body{font-family:'Inter',sans-serif!important;} .ad,.banner{display:none!important;}"
+  "web": {
+    "browsers": ["chrome"],
+    "viewports": [[1440, 900]]
+  },
+  "customCSS": "body{font-family:'Inter',sans-serif!important;} .ad,.banner{display:none!important;}"
 }
 ```
 

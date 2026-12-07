@@ -14,28 +14,28 @@ In order to fetch and install apps on TestMu AI cloud, you will need to use the 
 
 | Key | Values | Description | Desired Capability |
 | -------- | -----| ------------ | --------------|
-| app   |  `lt://APP10051525539885437397`  ``  `filename=` |    Configure the app to test on. Use the app ID, the custom ID that you set at upload, or the file name of the uploaded app.    | `"app":"lt://APP10051525539885437397"`  `"app":"filename=MyApp.apk"`        |
+| app   |  `lt://APP10051525539885437397`  `<custom_id>`  `filename=<file-name>` |    Configure the app to test on. Use the app ID, the custom ID that you set at upload, or the file name of the uploaded app.    | `"app":"lt://APP10051525539885437397"`  `"app":"filename=MyApp.apk"`        |
 
 ### Use the File Name Instead of the App ID
 
 You can start a test with the file name of an uploaded app instead of its app ID (`lt://APP…`). This is useful when you upload your builds from a CI pipeline and do not want to read the app ID from the upload response, or when one team uploads the builds and another team runs the tests. Because the file name stays the same for each new build, your test configuration does not change.
 
-Set the `app` capability to `filename=`, where `` is the **File Name** that App Manager shows for the app.
+Set the `app` capability to `filename=<file-name>`, where `<file-name>` is the **File Name** that App Manager shows for the app.
 
 ```json
 {
-"lt:options": {
-"platformName": "android",
-"deviceName": "Pixel 8",
-"isRealMobile": true,
-"app": "filename=MyApp.apk"
-}
+  "lt:options": {
+    "platformName": "android",
+    "deviceName": "Pixel 8",
+    "isRealMobile": true,
+    "app": "filename=MyApp.apk"
+  }
 }
 ```
 
 - The value works in both `lt:options.app` and `appium:app`.
 - It works on real devices and virtual devices (emulators and simulators), for Android and iOS app automation.
-- You can also pass `filename=` to the [`lambda-install-app` hook](/support/docs/appium-install-uninstall-testmu-hooks/) and to the Appium `installApp` command to install an app in the middle of a session. This is not available on iOS simulators, where you must set the app in the `app` capability at the start of the session.
+- You can also pass `filename=<file-name>` to the [`lambda-install-app` hook](/support/docs/appium-install-uninstall-testmu-hooks/) and to the Appium `installApp` command to install an app in the middle of a session. This is not available on iOS simulators, where you must set the app in the `app` capability at the start of the session.
 
 #### How the App Is Selected
 
@@ -55,7 +55,7 @@ TestMu AI resolves the file name before it assigns a device, so an incorrect nam
 
 | Condition | Result |
 | --- | --- |
-| No app has this file name | The session fails with: `No app found with file name ''. Please check the File Name in App Manager and make sure the app is shared with you` |
+| No app has this file name | The session fails with: `No app found with file name '<file-name>'. Please check the File Name in App Manager and make sure the app is shared with you` |
 | The latest app with this name is for a different platform | The session fails, and the message tells you which platform the app is for. |
 | The latest upload is not ready, is corrupt, or has expired | The session fails. An older build is not used. |
 | The name is empty (`filename=`) | The session fails. |

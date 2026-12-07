@@ -41,15 +41,15 @@ console.log = console.error;
 const client = new Browser();
 
 const session = await client.sessions.create({
-adapter: 'playwright', // Kane CLI's --ws-endpoint expects a Playwright URL
-lambdatestOptions: {
-build: 'Kane CLI on Browser Cloud',
-name: 'kane-cli run',
-'LT:Options': {
-username: process.env.LT_USERNAME,
-accessKey: process.env.LT_ACCESS_KEY,
-},
-},
+  adapter: 'playwright', // Kane CLI's --ws-endpoint expects a Playwright URL
+  lambdatestOptions: {
+    build: 'Kane CLI on Browser Cloud',
+    name: 'kane-cli run',
+    'LT:Options': {
+      username: process.env.LT_USERNAME,
+      accessKey: process.env.LT_ACCESS_KEY,
+    },
+  },
 });
 
 // The URL contains your access key: capture it, never print it to a log.
@@ -70,20 +70,20 @@ The URL contains your username and access key. Store it in a variable or a CI se
 export LT_BROWSER_WSS="$(node browser-cloud-url.mjs)"
 
 kane-cli run "Search for iPhone and check that the results show at least one product" \
---url https://ecommerce-playground.lambdatest.io/ \
---ws-endpoint "$LT_BROWSER_WSS" \
---username "$LT_USERNAME" \
---access-key "$LT_ACCESS_KEY"
+  --url https://ecommerce-playground.lambdatest.io/ \
+  --ws-endpoint "$LT_BROWSER_WSS" \
+  --username "$LT_USERNAME" \
+  --access-key "$LT_ACCESS_KEY"
 ```
 
 ```powershell
 $env:LT_BROWSER_WSS = node browser-cloud-url.mjs
 
 kane-cli run "Search for iPhone and check that the results show at least one product" `
---url https://ecommerce-playground.lambdatest.io/ `
---ws-endpoint $env:LT_BROWSER_WSS `
---username $env:LT_USERNAME `
---access-key $env:LT_ACCESS_KEY
+  --url https://ecommerce-playground.lambdatest.io/ `
+  --ws-endpoint $env:LT_BROWSER_WSS `
+  --username $env:LT_USERNAME `
+  --access-key $env:LT_ACCESS_KEY
 ```
 
 `--username` and `--access-key` sign Kane CLI in without the OAuth browser window. If you already signed in with `kane-cli login`, you can leave them out. Kane CLI prints the result in your terminal, and the browser session appears on the [Web Automation Dashboard](https://automation.lambdatest.com/logs/) under the build name `Kane CLI on Browser Cloud`.
@@ -96,9 +96,9 @@ kane-cli run "Search for iPhone and check that the results show at least one pro
 export LT_BROWSER_WSS="$(node browser-cloud-url.mjs)"
 
 kane-cli testmd run checkout_test.md \
---ws-endpoint "$LT_BROWSER_WSS" \
---username "$LT_USERNAME" \
---access-key "$LT_ACCESS_KEY"
+  --ws-endpoint "$LT_BROWSER_WSS" \
+  --username "$LT_USERNAME" \
+  --access-key "$LT_ACCESS_KEY"
 ```
 
 `kane-cli testrun run` does not accept `--ws-endpoint`. To run a suite without a local browser, use `--remote`.
@@ -124,28 +124,28 @@ name: kane-cli-on-browser-cloud
 on: [push]
 
 jobs:
-e2e:
-runs-on: ubuntu-latest
-env:
-LT_USERNAME: ${{ secrets.LT_USERNAME }}
-LT_ACCESS_KEY: ${{ secrets.LT_ACCESS_KEY }}
-steps:
-- uses: actions/checkout@v4
-- uses: actions/setup-node@v4
-with:
-node-version: '22'
-- run: npm install -g @testmuai/kane-cli
-- run: npm install @testmuai/browser-cloud
-- name: Run the objective in a Browser Cloud session
-run: |
-export LT_BROWSER_WSS="$(node browser-cloud-url.mjs)"
-kane-cli run "Search for iPhone and check that the results show at least one product" \
---url https://ecommerce-playground.lambdatest.io/ \
---ws-endpoint "$LT_BROWSER_WSS" \
---username "$LT_USERNAME" \
---access-key "$LT_ACCESS_KEY" \
---agent \
---timeout 300
+  e2e:
+    runs-on: ubuntu-latest
+    env:
+      LT_USERNAME: ${{ secrets.LT_USERNAME }}
+      LT_ACCESS_KEY: ${{ secrets.LT_ACCESS_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install -g @testmuai/kane-cli
+      - run: npm install @testmuai/browser-cloud
+      - name: Run the objective in a Browser Cloud session
+        run: |
+          export LT_BROWSER_WSS="$(node browser-cloud-url.mjs)"
+          kane-cli run "Search for iPhone and check that the results show at least one product" \
+            --url https://ecommerce-playground.lambdatest.io/ \
+            --ws-endpoint "$LT_BROWSER_WSS" \
+            --username "$LT_USERNAME" \
+            --access-key "$LT_ACCESS_KEY" \
+            --agent \
+            --timeout 300
 ```
 
 `--agent` prints NDJSON instead of the interactive view. Read the exit code before you parse the output: [Agent Mode](https://www.testmuai.com/docs/kane-cli-agent-mode#exit-codes) lists what `0`, `1`, `2` and `3` mean. [CI/CD Integration](https://www.testmuai.com/docs/kane-cli-cicd) covers GitLab CI, Jenkins, Bitbucket Pipelines and Docker.
@@ -154,7 +154,7 @@ kane-cli run "Search for iPhone and check that the results show at least one pro
 
 ### Kane CLI Rejects a Browser Cloud URL Passed to --cdp-endpoint
 
-`--cdp-endpoint` is for a Chrome that answers HTTP DevTools requests, such as `http://localhost:9222`. Kane CLI requests `/json/version` before it connects and stops when that request fails. A Browser Cloud session URL is a `wss://` Playwright endpoint, so pass it with `--ws-endpoint`.
+`--cdp-endpoint` is for a Chrome that answers HTTP DevTools requests, such as `http://localhost:9222`. Kane CLI requests `<url>/json/version` before it connects and stops when that request fails. A Browser Cloud session URL is a `wss://` Playwright endpoint, so pass it with `--ws-endpoint`.
 
 ### Kane CLI Receives a Log Line Instead of a Browser Cloud URL in LT_BROWSER_WSS
 

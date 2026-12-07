@@ -51,17 +51,17 @@ Functions that have an endpoint in your agent configuration are called by Deepgr
 
 ```json
 [
-{
-"name": "lookup_order",
-"mode": "mock",
-"response": { "order_id": "A1001", "status": "shipped" }
-},
-{
-"name": "check_inventory",
-"mode": "http",
-"url": "https://your-server.example.com/inventory",
-"headers": { "Authorization": "Bearer {{secret:SERVER_TOKEN}}" }
-}
+  {
+    "name": "lookup_order",
+    "mode": "mock",
+    "response": { "order_id": "A1001", "status": "shipped" }
+  },
+  {
+    "name": "check_inventory",
+    "mode": "http",
+    "url": "https://your-server.example.com/inventory",
+    "headers": { "Authorization": "Bearer {{secret:SERVER_TOKEN}}" }
+  }
 ]
 ```
 

@@ -55,7 +55,7 @@ If a failed scenario contains several test cases, all of them are rerun.
 
 - **The same YAML** as the original job, even on the latest commit, so the environment does not change underneath you.
 - **The project** the original job ran in.
-- **The labels** of the original job, with `Rerun-#` added as the first label, so reruns are easy to spot in the Jobs list.
+- **The labels** of the original job, with `Rerun-#<original job number>` added as the first label, so reruns are easy to spot in the Jobs list.
 - **Your policies**, applied fresh to the new job rather than carried over from the original run.
 
 ## When Rerun is unavailable

@@ -107,8 +107,8 @@ call api get "https://jsonplaceholder.typicode.com/users/10" with headers "Conte
 
 ```bash
 curl -X GET "https://jsonplaceholder.typicode.com/users/10" \
--H "Content-Type: application/json" \
--H "Accept: application/json"
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json"
 ```
 
 The curl command covers only the request. Validating it shows the response status. To re-create the value extraction, reference the stored JSON variable in a later step.

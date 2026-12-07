@@ -193,8 +193,8 @@ Policy endpoints use HTTP Basic authentication with your TestMu AI **username** 
 
 ```bash
 curl -u "<YOUR_USERNAME>:<YOUR_ACCESS_KEY>" \
--H "Content-Type: application/json" \
-"https://api.hyperexecute.cloud/logistics/v1.0/policies?limit=5"
+  -H "Content-Type: application/json" \
+  "https://api.hyperexecute.cloud/logistics/v1.0/policies?limit=5"
 ```
 
 Run that list call first to confirm your credentials work. A `200` with a list (possibly empty) means you are set.
@@ -224,7 +224,7 @@ On-prem, ask your admin for your deployment's API base URL, and use credentials 
 | `parameter` | string | One of the [supported parameters](#supported-parameters-and-modes). Cannot be changed after creation. |
 | `mode` | string | `append`, `prepend`, `set`, `require`, or `constrain`. Determined by the parameter: `post` and `afterEachScenario` accept both `append` and `prepend`; `globalPost` only accepts `append`; every other parameter has a single fixed mode. |
 | `value` | varies | Shape depends on the mode; see the table below. |
-| `scope` | object | Specific projects: `{"projects": ["", ""]}`. All projects: `{"projects": ["*"]}`. All projects with exceptions: `{"projects": ["*"], "exclude": [""]}`. Use project IDs, not project names. |
+| `scope` | object | Specific projects: `{"projects": ["<project-id>", "<project-id>"]}`. All projects: `{"projects": ["*"]}`. All projects with exceptions: `{"projects": ["*"], "exclude": ["<project-id>"]}`. Use project IDs, not project names. |
 | `severity` | string | `warn` or `error`. Checking modes only. Omit it for `append`, `prepend`, and `set`. |
 | `enabled` | boolean | Whether the policy governs jobs. |
 
@@ -246,21 +246,21 @@ This example appends a result-logging command to every job in the organization, 
 
 ```json
 {
-"name": "post-job-result-logging",
-"parameter": "globalPost",
-"mode": "append",
-"value": {
-"commands": {
-"linux": ["curl -X POST https://internal.example.com/hyperexecute/results"],
-"win": ["curl.exe -X POST https://internal.example.com/hyperexecute/results"]
-},
-"default": "linux"
-},
-"scope": {
-"projects": ["*"],
-"exclude": []
-},
-"enabled": true
+  "name": "post-job-result-logging",
+  "parameter": "globalPost",
+  "mode": "append",
+  "value": {
+    "commands": {
+      "linux": ["curl -X POST https://internal.example.com/hyperexecute/results"],
+      "win": ["curl.exe -X POST https://internal.example.com/hyperexecute/results"]
+    },
+    "default": "linux"
+  },
+  "scope": {
+    "projects": ["*"],
+    "exclude": []
+  },
+  "enabled": true
 }
 ```
 
@@ -268,10 +268,10 @@ The response returns the created policy's generated `id`, which you use for ever
 
 ```json
 {
-"data": {
-"id": "01KXE0W6EYAV3A9NYNNXPRHP8X"
-},
-"status": "success"
+  "data": {
+    "id": "01KXE0W6EYAV3A9NYNNXPRHP8X"
+  },
+  "status": "success"
 }
 ```
 
@@ -286,17 +286,17 @@ The response returns the created policy's generated `id`, which you use for ever
 
 ```json
 {
-"name": "clean-workspace-before-post",
-"parameter": "post",
-"mode": "prepend",
-"value": {
-"commands": {
-"linux": ["rm -rf ./build-artifacts/tmp"]
-},
-"default": "linux"
-},
-"scope": { "projects": ["*"] },
-"enabled": true
+  "name": "clean-workspace-before-post",
+  "parameter": "post",
+  "mode": "prepend",
+  "value": {
+    "commands": {
+      "linux": ["rm -rf ./build-artifacts/tmp"]
+    },
+    "default": "linux"
+  },
+  "scope": { "projects": ["*"] },
+  "enabled": true
 }
 ```
 
@@ -306,18 +306,18 @@ The response returns the created policy's generated `id`, which you use for ever
 
 ```json
 {
-"name": "capture-scenario-logs",
-"parameter": "afterEachScenario",
-"mode": "append",
-"value": {
-"commands": {
-"linux": ["./scripts/upload-scenario-logs.sh"],
-"win": ["powershell -File .\\scripts\\upload-scenario-logs.ps1"]
-},
-"default": "linux"
-},
-"scope": { "projects": ["*"] },
-"enabled": true
+  "name": "capture-scenario-logs",
+  "parameter": "afterEachScenario",
+  "mode": "append",
+  "value": {
+    "commands": {
+      "linux": ["./scripts/upload-scenario-logs.sh"],
+      "win": ["powershell -File .\\scripts\\upload-scenario-logs.ps1"]
+    },
+    "default": "linux"
+  },
+  "scope": { "projects": ["*"] },
+  "enabled": true
 }
 ```
 
@@ -325,13 +325,13 @@ A checking policy adds a `severity` and drops the per-OS structure:
 
 ```json
 {
-"name": "cap-retries",
-"parameter": "maxRetries",
-"mode": "constrain",
-"value": { "min": 0, "max": 3 },
-"severity": "error",
-"scope": { "projects": ["<project-id>"] },
-"enabled": true
+  "name": "cap-retries",
+  "parameter": "maxRetries",
+  "mode": "constrain",
+  "value": { "min": 0, "max": 3 },
+  "severity": "error",
+  "scope": { "projects": ["<project-id>"] },
+  "enabled": true
 }
 ```
 
@@ -343,12 +343,12 @@ To pause enforcement without losing the policy, use the toggle endpoint. `update
 
 ```json
 {
-"enabled": false,
-"updatedBy": "<your-name-or-service-account>"
+  "enabled": false,
+  "updatedBy": "<your-name-or-service-account>"
 }
 ```
 
-`DELETE /v1.0/policies/{id}?actor=` removes the policy permanently. The `actor` query parameter records who performed the deletion.
+`DELETE /v1.0/policies/{id}?actor=<your-name>` removes the policy permanently. The `actor` query parameter records who performed the deletion.
 
 ### Check which policies acted on a job
 

@@ -41,9 +41,9 @@ concurrency: 1
 globalTimeout: 15
 testSuiteTimeout: 10
 testDiscovery:
-type: raw
-mode: dynamic
-command: echo "test1"
+  type: raw
+  mode: dynamic
+  command: echo "test1"
 testRunnerCommand: echo "Running $test"
 callbackURL: https://your-server.example.com/hyperexecute/callback
 ```
@@ -69,8 +69,8 @@ curl --location 'https://test-manager-api.lambdatest.com/api/atm/v1/hyperexecute
 --header 'Content-Type: application/json' \
 --header 'Authorization: Basic <Base64Auth>' \
 --data '{
-"test_run_id": "YOUR_TEST_RUN_ID",
-"callback_url": "https://your-server.example.com/hyperexecute/callback"
+    "test_run_id": "YOUR_TEST_RUN_ID",
+    "callback_url": "https://your-server.example.com/hyperexecute/callback"
 }'
 ```
 
@@ -82,37 +82,37 @@ The request body is JSON:
 
 ```json
 {
-"job_id": "413484f0-f3c6-41c0-8df6-84f0de604bbe",
-"job": {
-"org_id": "YOUR_ORG_ID",
-"triggered_by": "YOUR_USERNAME",
-"job_number": 7,
-"job_label": "[\"nightly\",\"cli\"]",
-"remark": "",
-"trigger_source": "CLI",
-"type": "autosplit",
-"frameworks": [""],
-"project": {
-"id": "01KJ5ENBVET754KYPAB8GYKEFW",
-"name": "LambdaTest Default Project"
-},
-"created_at": "2026-10-23T14:32:09Z",
-"started_at": "2026-10-23T14:33:56Z",
-"ended_at": "2026-10-23T14:34:05Z",
-"updated_at": "2026-10-23T14:34:05Z",
-"global_timeout": 15,
-"test_suite_timeout": 10,
-"retry_on_failure": false,
-"tunnel_name": ""
-},
-"result": {
-"status": "skipped",
-"total": 1,
-"passed": 0,
-"failed": 0,
-"skipped": 1,
-"job_url": "https://hyperexecute.lambdatest.com/hyperexecute/task?jobId=413484f0-f3c6-41c0-8df6-84f0de604bbe"
-}
+  "job_id": "413484f0-f3c6-41c0-8df6-84f0de604bbe",
+  "job": {
+    "org_id": "YOUR_ORG_ID",
+    "triggered_by": "YOUR_USERNAME",
+    "job_number": 7,
+    "job_label": "[\"nightly\",\"cli\"]",
+    "remark": "",
+    "trigger_source": "CLI",
+    "type": "autosplit",
+    "frameworks": [""],
+    "project": {
+      "id": "01KJ5ENBVET754KYPAB8GYKEFW",
+      "name": "LambdaTest Default Project"
+    },
+    "created_at": "2026-10-23T14:32:09Z",
+    "started_at": "2026-10-23T14:33:56Z",
+    "ended_at": "2026-10-23T14:34:05Z",
+    "updated_at": "2026-10-23T14:34:05Z",
+    "global_timeout": 15,
+    "test_suite_timeout": 10,
+    "retry_on_failure": false,
+    "tunnel_name": ""
+  },
+  "result": {
+    "status": "skipped",
+    "total": 1,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 1,
+    "job_url": "https://hyperexecute.lambdatest.com/hyperexecute/task?jobId=413484f0-f3c6-41c0-8df6-84f0de604bbe"
+  }
 }
 ```
 

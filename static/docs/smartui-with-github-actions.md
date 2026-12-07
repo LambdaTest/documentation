@@ -2,91 +2,7 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-\n\n> Check your output in the [SmartUI Dashboard](https://www.testmuai.com/login/?redirectTo=https://smartui.lambdatest.com/projects)\n\n## Best Practices\n\n\n\n\n**Secret Management**\n\n- Never commit credentials to repository\n- Use GitHub Secrets for all sensitive data\n- Rotate secrets regularly\n- Use different secrets for different environments\n\n<\/TabItem>\n\n\n**Workflow Optimization**\n\n- Use matrix strategies for parallel execution\n- Cache dependencies to speed up workflows\n- Only run visual tests on relevant branches\n- Set up workflow conditions to avoid unnecessary runs\n\n**Example:**\n```yaml\non:\n  push:\n    branches: [ main, develop ]\n  pull_request:\n    branches: [ main ]"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Code sample 2",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "YAML",
-        "text": "- name: Set build name\n  run: |\n    BUILD_NAME=\"PR-${{ github.event.pull_request.number }}-${{ github.sha }}\"\n    echo \"BUILD_NAME=$BUILD_NAME\" >> $GITHUB_ENV"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Pass secret to workflow step",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "YAML",
-        "text": "   env:\n     PROJECT_TOKEN: ${{ secrets.PROJECT_TOKEN }}"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "For manual workflows, add workflow input",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "YAML",
-        "text": "   on:\n     workflow_dispatch:\n       inputs:\n         project_token:\n           required: true\n           type: string"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Check workflow logs for errors",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "YAML",
-        "text": "   - name: View logs\n     if: failure()\n     run: |\n       # Check previous step logs"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Increase workflow timeout",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "YAML",
-        "text": "   timeout-minutes: 60"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Run tests in parallel using matrix",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "YAML",
-        "text": "   strategy:\n     matrix:\n       test-group: [1, 2, 3]"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Use specific Node version",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "YAML",
-        "text": "   - uses: actions/setup-node@v3\n     with:\n       node-version: '18'"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Clear npm cache",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "YAML",
-        "text": "   - run: npm cache clean --force"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Ensure Node.js setup step is included",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "YAML",
-        "text": "   - uses: actions/setup-node@v3\n     with:\n       node-version: '18'"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Verify npm is available",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "YAML",
-        "text": "   - run: npm --version"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Install SmartUI CLI explicitly",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "YAML",
-        "text": "   - run: npm install -g @lambdatest/smartui-cli"
-      }
-    ],
-    "dateModified": "2026-09-09T19:10:37+05:30"
-  }) }}
-/>
-
- Secrets and Variables > Actions. Create your secrets with variable name LTUSERNAME and LTACCESSKEY**. You can fetch your credentials from the Accounts and Settings dashboard.",
+Secrets and Variables > Actions. Create your secrets with variable name LTUSERNAME and LTACCESSKEY**. You can fetch your credentials from the Accounts and Settings dashboard.",
           "url": "https://www.testmuai.com/support/docs/smartui-with-github-actions/#step-1-create-your-secrets"
         },
         {
@@ -167,10 +83,10 @@ To run the new pipeline that you just created, click the **Run workflow** button
 **Example:**
 ```yaml
 on:
-push:
-branches: [ main, develop ]
-pull_request:
-branches: [ main ]
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
 ```
 
 **Build Naming**
@@ -182,9 +98,9 @@ branches: [ main ]
 **Example:**
 ```yaml
 - name: Set build name
-run: |
-BUILD_NAME="PR-${{ github.event.pull_request.number }}-${{ github.sha }}"
-echo "BUILD_NAME=$BUILD_NAME" >> $GITHUB_ENV
+  run: |
+    BUILD_NAME="PR-${{ github.event.pull_request.number }}-${{ github.sha }}"
+    echo "BUILD_NAME=$BUILD_NAME" >> $GITHUB_ENV
 ```
 
 **Error Handling**
@@ -245,17 +161,17 @@ echo "BUILD_NAME=$BUILD_NAME" >> $GITHUB_ENV
 2. Pass secret to workflow step:
 ```yaml
 env:
-PROJECT_TOKEN: ${{ secrets.PROJECT_TOKEN }}
+  PROJECT_TOKEN: ${{ secrets.PROJECT_TOKEN }}
 ```
 
 3. For manual workflows, add workflow input:
 ```yaml
 on:
-workflow_dispatch:
-inputs:
-project_token:
-required: true
-type: string
+  workflow_dispatch:
+    inputs:
+      project_token:
+        required: true
+        type: string
 ```
 
 **Issue: Tests Run But No Results in Dashboard**
@@ -276,9 +192,9 @@ type: string
 2. Check workflow logs for errors:
 ```yaml
 - name: View logs
-if: failure()
-run: |
-# Check previous step logs
+  if: failure()
+  run: |
+    # Check previous step logs
 ```
 
 3. Verify network connectivity in workflow
@@ -304,8 +220,8 @@ timeout-minutes: 60
 2. Run tests in parallel using matrix:
 ```yaml
 strategy:
-matrix:
-test-group: [1, 2, 3]
+  matrix:
+    test-group: [1, 2, 3]
 ```
 
 3. Optimize test execution
@@ -325,8 +241,8 @@ test-group: [1, 2, 3]
 1. Use specific Node version:
 ```yaml
 - uses: actions/setup-node@v3
-with:
-node-version: '18'
+  with:
+    node-version: '18'
 ```
 
 2. Clear npm cache:
@@ -351,8 +267,8 @@ node-version: '18'
 1. Ensure Node.js setup step is included:
 ```yaml
 - uses: actions/setup-node@v3
-with:
-node-version: '18'
+  with:
+    node-version: '18'
 ```
 
 2. Verify npm is available:

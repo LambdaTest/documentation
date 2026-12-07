@@ -47,11 +47,11 @@ If you set a `custom_id` when you upload an app, you can use it in your test in 
 
 ```javascript
 "lt:options": {
-"platformName": "Android",
-"deviceName": "Galaxy A33 5G",
-"platformVersion": "13",
-"app": "Proverbial_1.0",
-"isRealMobile": true,
+    "platformName": "Android",
+    "deviceName": "Galaxy A33 5G",
+    "platformVersion": "13",
+    "app": "Proverbial_1.0",
+    "isRealMobile": true,
 }
 ```
 {/* TODO(PM): confirm that the app capability accepts a custom_id value, and whether the custom_id points to the latest upload of that app. */}
@@ -70,20 +70,20 @@ Shown below is the response to the above cURL request.
 
 ```javascript
 {
-"metaData": {
-"type": "ios",
-"total": 1
-},
-"data": [
-{
-"app_id": "APP100245789181570497850",
-"name": "proverbial_ios.ipa",
-"type": "ios",
-"updated_at": "2022-05-10T11:19:30.000Z",
-"shared": false,
-"source": "web-client"
-}
-]
+  "metaData": {
+    "type": "ios",
+    "total": 1
+  },
+  "data": [
+    {
+      "app_id": "APP100245789181570497850",
+      "name": "proverbial_ios.ipa",
+      "type": "ios",
+      "updated_at": "2022-05-10T11:19:30.000Z",
+      "shared": false,
+      "source": "web-client"
+    }
+  ]
 }
 ```
 
@@ -113,7 +113,7 @@ Shown below is the response to the above cURL request.
 
 ```javascript
 {
-"message": "Deleted successfully."
+  "message": "Deleted successfully."
 }
 ```
 
@@ -143,12 +143,12 @@ The payload allows you to check the processing status for specific features. If 
 
 ```javascript
 {
-"data": {
-"imageinjection_ready": false, //current processing status
-"patched_url": "",
-"screenshotunblock_ready": false, //current processing status
-"status": "success"
-},
-"status": "success"
+    "data": {
+        "imageinjection_ready": false, //current processing status
+        "patched_url": "",
+        "screenshotunblock_ready": false, //current processing status
+        "status": "success"
+    },
+    "status": "success"
 }
 ```

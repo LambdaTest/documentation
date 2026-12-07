@@ -18,7 +18,7 @@ These defaults apply to new test runs. Existing runs keep their own settings. Yo
 2. In the **Run with HyperExecute** drawer, open **Advanced Configurations** > **Test Configuration**.
 3. Turn on **Generate a run output file** and choose the **Format**.
 4. Optionally, turn on **Add instance status as a separate column** to include each instance's final pass or fail result.
-5. Optionally, turn on **Save run output as a reusable File** and enter a unique **File alias**. A later test can reference that File as `{{file.}}`.
+5. Optionally, turn on **Save run output as a reusable File** and enter a unique **File alias**. A later test can reference that File as `{{file.<alias>}}`.
 6. Start the run. KaneAI generates the output after the run completes.
 
 To make the output available as a File for a later test, enable the reusable File option and supply its alias before starting the run.
@@ -33,7 +33,7 @@ If you enabled **Save run output as a reusable File**, the same summary also sho
 
 ## Reuse the output
 
-If you saved the output as a File, you can reference it in a later test step as `{{file.}}`. You can also import a run output file into a Dataset when you need its values as rows for a later run. A scheduled run can replace the File it owns on subsequent executions; a different schedule must use another alias.
+If you saved the output as a File, you can reference it in a later test step as `{{file.<alias>}}`. You can also import a run output file into a Dataset when you need its values as rows for a later run. A scheduled run can replace the File it owns on subsequent executions; a different schedule must use another alias.
 
 The file is generated from completed test instances. KaneAI does not support writing to the output CSV or XLSX from an individual test step.
 

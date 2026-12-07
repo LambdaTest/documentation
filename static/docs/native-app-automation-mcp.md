@@ -47,14 +47,14 @@ Most clients handle this for you: your AI client will either ask you to confirm 
 
 ```json
 {
-"testId": "RMAA-IOS-585984-1767376885020815122FLT",
-"platform": "app"
+  "testId": "RMAA-IOS-585984-1767376885020815122FLT",
+  "platform": "app"
 }
 ```
 
 Command log and network log retrieval for app tests additionally takes the mobile `sessionId`, and command logs are paginated through a `pageNumber` argument. Your client fills these in from the test details.
 
-If your client does not prompt you, state the test type explicitly in your prompt, for example: "This is a mobile app automation test. Pull the failure reason for TestID ``." This avoids the tool defaulting to the web endpoint, which returns a **404 (Unable to find test details)** for a mobile TestID. See [Troubleshooting](#404-unable-to-find-test-details) if you hit this.
+If your client does not prompt you, state the test type explicitly in your prompt, for example: "This is a mobile app automation test. Pull the failure reason for TestID `<testID>`." This avoids the tool defaulting to the web endpoint, which returns a **404 (Unable to find test details)** for a mobile TestID. See [Troubleshooting](#404-unable-to-find-test-details) if you hit this.
 
 ### App and device tools
 
@@ -77,9 +77,9 @@ Alongside the Automation tools, the TestMu AI MCP Server has 10 tools for mobile
 
 ### Example prompts
 
-- "This is a mobile app automation test. What is the failure reason for TestID ``?"
-- "Pull the command logs for app-automation TestID `` and tell me which step failed."
-- "Analyze the result for TestID `` and highlight the root cause."
+- "This is a mobile app automation test. What is the failure reason for TestID `<testID>`?"
+- "Pull the command logs for app-automation TestID `<testID>` and tell me which step failed."
+- "Analyze the result for TestID `<testID>` and highlight the root cause."
 
 Your client routes the request to the Automation tool, pulls the relevant data from TestMu AI, and returns the analysis inline. A typical result looks like a root-cause summary, for example a `NoSuchElementException` where the test could not locate a UI element on the device screen, along with the point in the command log where it failed.
 
@@ -123,19 +123,19 @@ The standard configuration works in most MCP clients. Add the following to your 
 
 ```json
 {
-"mcpServers": {
-"appium-mcp": {
-"disabled": false,
-"timeout": 100,
-"type": "stdio",
-"command": "npx",
-"args": ["appium-mcp@latest"],
-"env": {
-"ANDROID_HOME": "/path/to/android/sdk",
-"CAPABILITIES_CONFIG": "/path/to/your/capabilities.json"
-}
-}
-}
+  "mcpServers": {
+    "appium-mcp": {
+      "disabled": false,
+      "timeout": 100,
+      "type": "stdio",
+      "command": "npx",
+      "args": ["appium-mcp@latest"],
+      "env": {
+        "ANDROID_HOME": "/path/to/android/sdk",
+        "CAPABILITIES_CONFIG": "/path/to/your/capabilities.json"
+      }
+    }
+  }
 }
 ```
 
@@ -159,20 +159,20 @@ Create a `capabilities.json` file to define per-platform device capabilities, an
 
 ```json
 {
-"android": {
-"appium:app": "/path/to/your/android/app.apk",
-"appium:deviceName": "Android Device",
-"appium:platformVersion": "11.0",
-"appium:automationName": "UiAutomator2",
-"appium:udid": "your-device-udid"
-},
-"ios": {
-"appium:app": "/path/to/your/ios/app.ipa",
-"appium:deviceName": "iPhone 15 Pro",
-"appium:platformVersion": "17.0",
-"appium:automationName": "XCUITest",
-"appium:udid": "your-device-udid"
-}
+  "android": {
+    "appium:app": "/path/to/your/android/app.apk",
+    "appium:deviceName": "Android Device",
+    "appium:platformVersion": "11.0",
+    "appium:automationName": "UiAutomator2",
+    "appium:udid": "your-device-udid"
+  },
+  "ios": {
+    "appium:app": "/path/to/your/ios/app.ipa",
+    "appium:deviceName": "iPhone 15 Pro",
+    "appium:platformVersion": "17.0",
+    "appium:automationName": "XCUITest",
+    "appium:udid": "your-device-udid"
+  }
 }
 ```
 
@@ -242,14 +242,14 @@ Also confirm that the authenticated MCP user actually has access to that TestID.
 
 ```json
 {
-"mcp-lambdatest": {
-"autoApprove": [],
-"disabled": false,
-"timeout": 120,
-"command": "npx",
-"args": ["mcp-remote@latest", "https://mcp.lambdatest.com/mcp"],
-"alwaysAllow": []
-}
+  "mcp-lambdatest": {
+    "autoApprove": [],
+    "disabled": false,
+    "timeout": 120,
+    "command": "npx",
+    "args": ["mcp-remote@latest", "https://mcp.lambdatest.com/mcp"],
+    "alwaysAllow": []
+  }
 }
 ```
 
@@ -265,7 +265,7 @@ Also confirm that the authenticated MCP user actually has access to that TestID.
 
 **Fixes:**
 
-- **Ask for the failure reason, not the full log.** Prompt specifically: "Highlight the failure reason for TestID ``," rather than "analyze all logs." This lets the tool return the relevant slice instead of the entire history.
+- **Ask for the failure reason, not the full log.** Prompt specifically: "Highlight the failure reason for TestID `<testID>`," rather than "analyze all logs." This lets the tool return the relevant slice instead of the entire history.
 - **Request a specific page** of command logs rather than iterating through all of them.
 - **Use a model with a larger context window** in your client if you must analyze large logs.
 - **For the Appium MCP server**, enable `NO_UI` mode to strip large base64 and XML payloads out of responses, which cuts per-request token usage substantially.

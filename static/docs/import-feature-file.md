@@ -27,7 +27,7 @@ Each `Scenario`, `Scenario Outline` or `Example` in the file becomes one BDD tes
 | Comments outside a scenario | Not imported |
 | Every other field | The same defaults as a new test case |
 
-`Examples` stay inside their test case. A Scenario Outline with three rows of examples is one test case, not three, and placeholders such as `` are kept as written.
+`Examples` stay inside their test case. A Scenario Outline with three rows of examples is one test case, not three, and placeholders such as `<product>` are kept as written.
 
 Every imported test case also gets a first entry in its [Version History](/support/docs/test-case-versioning/) that records the file it came from and the import date. From then on, an imported test case behaves like any other BDD test case: you can edit it, tag it, move it, add it to test runs and automate it with KaneAI.
 

@@ -44,26 +44,26 @@ Save this script as `cdp-endpoint.mjs`. It prints an endpoint built from your en
 // Prints a TestMu AI Browser Cloud CDP endpoint for tools that take a CDP URL.
 const { LT_USERNAME, LT_ACCESS_KEY } = process.env;
 if (!LT_USERNAME || !LT_ACCESS_KEY) {
-console.error('Set LT_USERNAME and LT_ACCESS_KEY first.');
-process.exit(1);
+  console.error('Set LT_USERNAME and LT_ACCESS_KEY first.');
+  process.exit(1);
 }
 
 const capabilities = {
-browserName: 'Chrome',
-browserVersion: 'latest',
-'LT:Options': {
-platform: 'Windows 11',
-build: 'Playwright',
-name: process.argv[2] || 'Playwright session',
-user: LT_USERNAME,
-accessKey: LT_ACCESS_KEY,
-network: true,
-console: true,
-},
+  browserName: 'Chrome',
+  browserVersion: 'latest',
+  'LT:Options': {
+    platform: 'Windows 11',
+    build: 'Playwright',
+    name: process.argv[2] || 'Playwright session',
+    user: LT_USERNAME,
+    accessKey: LT_ACCESS_KEY,
+    network: true,
+    console: true,
+  },
 };
 
 console.log(
-`wss://cdp.lambdatest.com/puppeteer?capabilities=${encodeURIComponent(JSON.stringify(capabilities))}`
+  `wss://cdp.lambdatest.com/puppeteer?capabilities=${encodeURIComponent(JSON.stringify(capabilities))}`
 );
 ```
 
@@ -81,8 +81,8 @@ Run this from your project folder. The `local` scope stores the server in your o
 
 ```bash
 claude mcp add testmu-browser -s local \
--e PLAYWRIGHT_MCP_CDP_ENDPOINT="$(node cdp-endpoint.mjs 'Playwright MCP')" \
--- npx @playwright/mcp@latest
+  -e PLAYWRIGHT_MCP_CDP_ENDPOINT="$(node cdp-endpoint.mjs 'Playwright MCP')" \
+  -- npx @playwright/mcp@latest
 ```
 
 ```powershell
@@ -99,15 +99,15 @@ Most MCP clients accept this configuration. Replace the value with the endpoint 
 
 ```json
 {
-"mcpServers": {
-"testmu-browser": {
-"command": "npx",
-"args": ["@playwright/mcp@latest"],
-"env": {
-"PLAYWRIGHT_MCP_CDP_ENDPOINT": "<endpoint printed by cdp-endpoint.mjs>"
-}
-}
-}
+  "mcpServers": {
+    "testmu-browser": {
+      "command": "npx",
+      "args": ["@playwright/mcp@latest"],
+      "env": {
+        "PLAYWRIGHT_MCP_CDP_ENDPOINT": "<endpoint printed by cdp-endpoint.mjs>"
+      }
+    }
+  }
 }
 ```
 
@@ -142,15 +142,15 @@ Playwright CLI reads `.playwright/cli.config.json` from the folder it runs in. P
 
 ```json title=".playwright/cli.config.json"
 {
-"browser": {
-"cdpEndpoint": "<endpoint printed by cdp-endpoint.mjs>"
-}
+  "browser": {
+    "cdpEndpoint": "<endpoint printed by cdp-endpoint.mjs>"
+  }
 }
 ```
 
 Add `.playwright/` to your `.gitignore`, because the file holds your access key.
 
-`playwright-cli attach --cdp=` also connects, but it prints the full endpoint, access key included, in its output, where your coding agent reads and logs it. The config file keeps the endpoint out of the output.
+`playwright-cli attach --cdp=<endpoint>` also connects, but it prints the full endpoint, access key included, in its output, where your coding agent reads and logs it. The config file keeps the endpoint out of the output.
 
 ### Run Playwright CLI Commands in a Browser Cloud Session
 

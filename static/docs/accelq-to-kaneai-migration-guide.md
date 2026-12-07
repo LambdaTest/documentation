@@ -61,7 +61,7 @@ This step is optional. ACCELQ runs tests through the ACCELQ Agent, which can use
 3. Enter your TestMu AI username and access key, then save and restart the agent.
 4. In the ACCELQ **Run** modal, select the agent under **AGENT/HOST**. Then choose the browser or device.
 
-From the command line, set these properties in the Agent properties file with `acc properties --agent  --set =`: `web_provider_type=LAMBDATEST`, `web_provider_username`, and `web_provider_password`, which takes your access key. Mobile runs use `mobile_provider_type`, `mobile_provider_username` and `mobile_provider_password`. You can leave out `--agent` when only one agent is installed.
+From the command line, set these properties in the Agent properties file with `acc properties --agent <name> --set <property>=<value>`: `web_provider_type=LAMBDATEST`, `web_provider_username`, and `web_provider_password`, which takes your access key. Mobile runs use `mobile_provider_type`, `mobile_provider_username` and `mobile_provider_password`. You can leave out `--agent` when only one agent is installed.
 
 See [ACCELQ Integration](/support/docs/accelq-integration/) for the TestMu AI side, including mobile view capture on real devices. To start an ACCELQ CI job on HyperExecute, see [ACCELQ Integration with HyperExecute](/support/docs/hyperexecute-accelq-integration/).
 

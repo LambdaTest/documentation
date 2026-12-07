@@ -46,11 +46,11 @@ To begin testing, upload your iOS application (.ipa file) to TestMu AI's servers
 - **Authentication :** You'll need your TestMu AI Username and AccessKey. Combine them in the format `Username:AccessKey`.
 - **Uploading the App :** Use **cURL command** to send a request to our API. The request should include the path to your application file (**appFile**).
 
-  {`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" --location --request POST 'https://manual-api.lambdatest.com/app/uploadFramework' --form 'appFile=@""' --form 'type="xcuit-ios"'`}
+  {`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" --location --request POST 'https://manual-api.lambdatest.com/app/uploadFramework' --form 'appFile=@"<PATH_OF_YOUR_iOS_APP>"' --form 'type="xcuit-ios"'`}
 
-{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/uploadFramework" -F "appFile=@""" -F "type="xcuit-ios""`}
+{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/uploadFramework" -F "appFile=@"<PATH_OF_YOUR_iOS_APP>"" -F "type="xcuit-ios""`}
 
-- Provide the path of your iOS application in the above URL in place of ``
+- Provide the path of your iOS application in the above URL in place of `<PATH_OF_YOUR_iOS_APP>`
 - Response of above cURL will be a **JSON** object containing the `App URL` of the format - `lt://APP123456789123456789` and will be used in the last step.
 
 ### Step 2: Upload Your Test Suite
@@ -59,11 +59,11 @@ Upload your iOS test suite (.ipa) file to TestMu AI servers using our REST API.
 
 The following sample cURL command shows how to upload a test suite:
 
-  {`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" --location --request POST 'https://manual-api.lambdatest.com/app/uploadFramework' --form 'appFile=@""' --form 'type="xcuit-ios"'`}
+  {`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" --location --request POST 'https://manual-api.lambdatest.com/app/uploadFramework' --form 'appFile=@"<PATH_OF_YOUR_TEST_SUITE_APP>"' --form 'type="xcuit-ios"'`}
 
-{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" --location --request POST "https://manual-api.lambdatest.com/app/uploadFramework" --form "appFile=@""" --form "type=\"xcuit-ios\""`}
+{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" --location --request POST "https://manual-api.lambdatest.com/app/uploadFramework" --form "appFile=@"<PATH_OF_YOUR_TEST_SUITE_APP>"" --form "type=\"xcuit-ios\""`}
 
-- Provide the path of your iOS test suite in the above URL in place of ``
+- Provide the path of your iOS test suite in the above URL in place of `<PATH_OF_YOUR_TEST_SUITE_APP>`
 - Response of above cURL will be a **JSON** object containing the `App URL` of the format - `lt://APP123456789123456789` and will be used in the last step.
 
 ### Step 3: Executing The Test
@@ -84,15 +84,15 @@ curl --location --request POST 'https://mobile-api.lambdatest.com/framework/v1/x
 --header 'Authorization: Basic BASIC_AUTH_TOKEN' \
 --header 'Content-Type: application/json' \
 --data-raw '{
-"app": "APP_ID",
-"testSuite": "TEST_SUITE_ID",
-"device":  ["iPhone 11-14"],
-"video": true,
-"queueTimeout": 10800,
-"idleTimeout": 150,
-"devicelog": true,
-"network": false,
-"build": "Proverbial-XCUITest"
+  "app": "APP_ID",
+  "testSuite": "TEST_SUITE_ID",
+  "device":  ["iPhone 11-14"],
+  "video": true,
+  "queueTimeout": 10800,
+  "idleTimeout": 150,
+  "devicelog": true,
+  "network": false,
+  "build": "Proverbial-XCUITest"
 }'
 ```
 
@@ -108,16 +108,16 @@ curl --location --request POST 'https://mobile-api.lambdatest.com/framework/v1/x
 --header 'Authorization: Basic BASIC_AUTH_TOKEN' \
 --header 'Content-Type: application/json' \
 --data-raw '{
-"app": "APP_ID",
-"testSuite": "TEST_SUITE_ID",
-"device":  ["iPhone 11-14.0"],
-"isVirtualDevice": true,
-"video": true,
-"queueTimeout": 10800,
-"idleTimeout": 150,
-"devicelog": true,
-"network": false,
-"build": "Proverbial-XCUITest"
+  "app": "APP_ID",
+  "testSuite": "TEST_SUITE_ID",
+  "device":  ["iPhone 11-14.0"],
+  "isVirtualDevice": true,
+  "video": true,
+  "queueTimeout": 10800,
+  "idleTimeout": 150,
+  "devicelog": true,
+  "network": false,
+  "build": "Proverbial-XCUITest"
 }'
 ```
 
@@ -163,15 +163,15 @@ curl --location --request POST 'https://mobile-api.lambdatest.com/framework/v1/x
 --header 'Authorization: Basic BASIC_AUTH_TOKEN' \
 --header 'Content-Type: application/json' \
 --data-raw '{
-"app": "APP_ID",
-"testSuite": "TEST_SUITE_ID",
-"device": ["iPhone 11-14","iPhone 12 Pro-15","iPhone X-13"],
-"video": true,
-"queueTimeout": 10800,
-"idleTimeout": 150,
-"devicelog": true,
-"network": false,
-"build": "Proverbial-XCUITest"
+  "app": "APP_ID",
+  "testSuite": "TEST_SUITE_ID",
+  "device": ["iPhone 11-14","iPhone 12 Pro-15","iPhone X-13"],
+  "video": true,
+  "queueTimeout": 10800,
+  "idleTimeout": 150,
+  "devicelog": true,
+  "network": false,
+  "build": "Proverbial-XCUITest"
 }'
 ```
 
@@ -187,16 +187,16 @@ curl --location --request POST 'https://mobile-api.lambdatest.com/framework/v1/x
 --header 'Authorization: Basic BASIC_AUTH_TOKEN' \
 --header 'Content-Type: application/json' \
 --data-raw '{
-"app": "APP_ID",
-"testSuite": "TEST_SUITE_ID",
-"device":  ["iPhone 11-14.0","iPhone 12 Pro-15.0","iPhone X-13.0"],
-"isVirtualDevice": true,
-"video": true,
-"queueTimeout": 10800,
-"idleTimeout": 150,
-"devicelog": true,
-"network": false,
-"build": "Proverbial-XCUITest"
+  "app": "APP_ID",
+  "testSuite": "TEST_SUITE_ID",
+  "device":  ["iPhone 11-14.0","iPhone 12 Pro-15.0","iPhone X-13.0"],
+  "isVirtualDevice": true,
+  "video": true,
+  "queueTimeout": 10800,
+  "idleTimeout": 150,
+  "devicelog": true,
+  "network": false,
+  "build": "Proverbial-XCUITest"
 }'
 ```
 

@@ -44,7 +44,7 @@ Once your MCP client is connected, use natural language to interact with the Hyp
 
 - "Analyze this project and create a HyperExecute YAML file."
 - "What does `failFast` mean in HyperExecute?"
-- "Get the status of HyperExecute job ``."
+- "Get the status of HyperExecute job `<jobID>`."
 - "Show me session details for the last failed run."
 - "Generate the test runner command for this Selenium project."
 

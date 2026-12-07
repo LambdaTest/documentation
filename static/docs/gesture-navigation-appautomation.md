@@ -33,15 +33,15 @@ Add the `navigationMode` capability inside `lt:options`:
 
 ```json
 {
-"lt:options": {
-"platformName": "android",
-"deviceName": "Galaxy S24",
-"platformVersion": "14",
-"isRealMobile": true,
-"app": "YOUR_APP_URL",
-// highlight-next-line
-"navigationMode": "gesture"
-}
+  "lt:options": {
+    "platformName": "android",
+    "deviceName": "Galaxy S24",
+    "platformVersion": "14",
+    "isRealMobile": true,
+    "app": "YOUR_APP_URL",
+    // highlight-next-line
+    "navigationMode": "gesture"
+  }
 }
 ```
 
@@ -65,14 +65,14 @@ The example below performs an edge swipe that triggers **Back** in gesture mode,
 
 ```java
 driver.executeScript("mobile: swipeGesture", Map.of(
-"left", 0, "top", 1100, "width", 600, "height", 100,
-"direction", "right", "percent", 0.75, "speed", 2500));
+    "left", 0, "top", 1100, "width", 600, "height", 100,
+    "direction", "right", "percent", 0.75, "speed", 2500));
 ```
 
 ## Errors
 
 | Case | Result |
 |------|--------|
-| Any value other than `gesture` | Session creation fails with HTTP 400: `The capability navigationMode has value  which is not supported. Supported values are [gesture]` |
-| Used with a non-Android platform | Session creation fails with HTTP 400: `navigationMode capability is not supported with  platform` |
+| Any value other than `gesture` | Session creation fails with HTTP 400: `The capability navigationMode has value <x> which is not supported. Supported values are [gesture]` |
+| Used with a non-Android platform | Session creation fails with HTTP 400: `navigationMode capability is not supported with <platform> platform` |
 | Unsupported device make, Android 9 or below, or virtual device | No error. The session runs in 3-button navigation. |

@@ -33,7 +33,7 @@ $ kane-cli context ingest ./prd-online-store.md --mode ci
 created  prd-online-store  source sha256:0661…  blob sha256:3db8…
 ```
 
-Each source gets a stable id — by default the filename slug (`prd-online-store.md` → `prd-online-store`), or the issue key for a ticket (`ENG-42` → `eng-42`). Pass `--as ` to name it yourself.
+Each source gets a stable id — by default the filename slug (`prd-online-store.md` → `prd-online-store`), or the issue key for a ticket (`ENG-42` → `eng-42`). Pass `--as <id>` to name it yourself.
 
 Ingest is deterministic about identity:
 
@@ -99,10 +99,10 @@ Flags:
 |---|---|
 | `--plan` | Stop after the proposal: print it (with `≈ matches` dedup flags) and commit nothing |
 | `--force` | Re-extract sources even if their current snapshot was already extracted |
-| `--source ` | Extract exactly this ingested source instead of the whole corpus |
-| `--mode ` | Ask policy for headless runs: `agent` \| `ci` \| `override` — see [Automation](/support/docs/kane-cli-assurance-automation/) |
-| `--resume ` | Resume a paused session ([sessions](#sessions)) |
-| `--message ""` | With `--resume`: answer the pending questions in plain words |
+| `--source <id>` | Extract exactly this ingested source instead of the whole corpus |
+| `--mode <mode>` | Ask policy for headless runs: `agent` \| `ci` \| `override` — see [Automation](/support/docs/kane-cli-assurance-automation/) |
+| `--resume <sid>` | Resume a paused session ([sessions](#sessions)) |
+| `--message "<text>"` | With `--resume`: answer the pending questions in plain words |
 
 ### The interactive chat
 
@@ -122,7 +122,7 @@ Slash commands (everything else you type is conversation for the agent):
 | Command | Action |
 |---|---|
 | `/view [N \| acs\|scenarios\|tests]` | browse this session's proposals in a view-only explorer |
-| `/explain ` | why a committed item exists — replayed from the record, no agent turn |
+| `/explain <ref>` | why a committed item exists — replayed from the record, no agent turn |
 | `/pause` | save + exit, resumable |
 | `/done` | finish the session cleanly |
 
@@ -163,7 +163,7 @@ Walks existing nodes through the same review checklist, landing every verdict as
 
 In any queue: approve promotes, reject archives (a trusted node *can* be demoted), and edit mints a new version that supersedes the old one — nodes are immutable, so edits never rewrite history and existing references never break.
 
-**Headless verdicts** — `--verdicts ` is the one non-TTY write path: a JSON array of
+**Headless verdicts** — `--verdicts <file.json>` is the one non-TTY write path: a JSON array of
 
 ```json
 [{ "ref": "uc-manage-the-cart", "resolution": "approved" }]
@@ -171,9 +171,9 @@ In any queue: approve promotes, reject archives (a trusted node *can* be demoted
 
 with `resolution` one of `approved | edited | rejected | skipped | supersede` (plus optional `reason`, `edit`, `supersede_target`). It is atomic: every ref must resolve and sit in a verdict queue, or nothing commits (exit `2`). With `--json`, each landed verdict echoes as one NDJSON row. There is deliberately no auto-approve mode for review — trust requires a human decision.
 
-**Archives need explicit consent** *(0.7.1)*. A headless rejection no longer destroys anything: `--verdicts` holds rejected entries as non-destructive `pending_archive` facts (exit `0`, with a loud summary). Actually archiving them requires `--allow-archive` **and** `--because ""` — the reason goes on the record. Under `--mode ci`, archives are refused under any flag (exit `2`, atomic).
+**Archives need explicit consent** *(0.7.1)*. A headless rejection no longer destroys anything: `--verdicts` holds rejected entries as non-destructive `pending_archive` facts (exit `0`, with a loud summary). Actually archiving them requires `--allow-archive` **and** `--because "<reason>"` — the reason goes on the record. Under `--mode ci`, archives are refused under any flag (exit `2`, atomic).
 
-**Structured verdicts** *(0.7.1)* — the flag form for scripted single decisions: `--approve ` lands approvals; `--skip` and `--defer` record nothing and leave the items queued. The three are mutually exclusive with `--verdicts`.
+**Structured verdicts** *(0.7.1)* — the flag form for scripted single decisions: `--approve <refs...>` lands approvals; `--skip` and `--defer` record nothing and leave the items queued. The three are mutually exclusive with `--verdicts`.
 
 ## Inspecting the graph {#inspect}
 
@@ -199,7 +199,7 @@ Renders the whole graph as a **single self-contained HTML page** — swimlanes p
 kane-cli context explain <ref> [--json]
 ```
 
-Replays a node's recorded history straight from the store — **no model call, ever**: when it was minted and why, every review verdict, edits and supersessions, name assignments. `` is a logical id (`uc-manage-the-cart`) or a cid.
+Replays a node's recorded history straight from the store — **no model call, ever**: when it was minted and why, every review verdict, edits and supersessions, name assignments. `<ref>` is a logical id (`uc-manage-the-cart`) or a cid.
 
 ### `context sessions` {#sessions}
 
@@ -207,7 +207,7 @@ Replays a node's recorded history straight from the store — **no model call, e
 kane-cli context sessions [list|show|clean] [<sid>] [--all] [--json]
 ```
 
-Paused extract *and* design sessions live under `.context/sessions/` for 24 hours. `list` shows each with its pending-question count, expiry, and ready-to-paste resume command. `show ` prints everything the paused agent is waiting on — the questions in full, any defaults it assumed in your absence, and both resume forms. `clean` garbage-collects expired sessions (`clean ` removes one; `--all` removes everything).
+Paused extract *and* design sessions live under `.context/sessions/` for 24 hours. `list` shows each with its pending-question count, expiry, and ready-to-paste resume command. `show <sid>` prints everything the paused agent is waiting on — the questions in full, any defaults it assumed in your absence, and both resume forms. `clean` garbage-collects expired sessions (`clean <sid>` removes one; `--all` removes everything).
 
 ## Housekeeping
 
@@ -270,7 +270,7 @@ Freshness is orthogonal: `fresh` / `stale` (the source snapshot moved) / `orphan
 └── signals.ndjson       # internal review bookkeeping (appears once recorded)
 ```
 
-Two rules worth repeating from the [overview](/support/docs/kane-cli-assurance/#the-store-context): the store is **single-writer**, and it is **never merged with git**. Kane CLI adds `.context/` to your `.gitignore` when it creates the store inside a git repository: `kane-cli context ingest`, `kane-cli context clone` and `kane-cli context sync doctor --export` all do it, and say `added .context/ to .gitignore` once. When the line cannot be written, the store is still created and `warning: could not add .context/ to .gitignore: ` says why, so add the line yourself. Set `KANE_CONTEXT_GITIGNORE=0` to keep it out.
+Two rules worth repeating from the [overview](/support/docs/kane-cli-assurance/#the-store-context): the store is **single-writer**, and it is **never merged with git**. Kane CLI adds `.context/` to your `.gitignore` when it creates the store inside a git repository: `kane-cli context ingest`, `kane-cli context clone` and `kane-cli context sync doctor --export` all do it, and say `added .context/ to .gitignore` once. When the line cannot be written, the store is still created and `warning: could not add .context/ to .gitignore: <reason>` says why, so add the line yourself. Set `KANE_CONTEXT_GITIGNORE=0` to keep it out.
 
 To share the store with your team, bind it to a **location**, a GitHub repository, an S3-compatible bucket, or a folder on a shared drive, and use `kane-cli context push`, `kane-cli context pull`, `kane-cli context sync` and `kane-cli context clone`. See [Sharing the context graph with your team](/support/docs/kane-cli-assurance-sharing/). A teammate who has pulled your records has the same use-cases, cited lines and review verdicts you committed, and nothing needs to be re-ingested.
 
@@ -278,9 +278,9 @@ To share the store with your team, bind it to a **location**, a GitHub repositor
 
 ### Tracing a run
 
-Every extract and design run prints a `trace: ` line naming its log file — the first place to look when a run surprises you.
+Every extract and design run prints a `trace: <path>` line naming its log file — the first place to look when a run surprises you.
 
-Every extract run also writes a per-run trace to `.context/logs/extract-.log` (the path is printed at the start of the run) — the first place to look when a run surprises you.
+Every extract run also writes a per-run trace to `.context/logs/extract-<ts>.log` (the path is printed at the start of the run) — the first place to look when a run surprises you.
 
 ## For agents and CI
 

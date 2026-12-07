@@ -2,84 +2,7 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-\n\n## Best Practices\n\n\n\n\n**Secret Management**\n\n- Never commit credentials to repository\n- Use CircleCI Environment Variables for all sensitive data\n- Mark variables as secret to hide values in logs\n- Rotate secrets regularly\n- Use different secrets for different environments\n\n<\/TabItem>\n\n\n**Pipeline Optimization**\n\n- Use parallel jobs for faster execution\n- Cache dependencies to speed up pipelines\n- Only run visual tests on relevant branches\n- Set up pipeline conditions to avoid unnecessary runs\n\n**Example:**\n```yaml\nworkflows:\n  version: 2\n  smartui_pipeline:\n    jobs:\n      - smartui_test:\n          filters:\n            branches:\n              only:\n                - main\n                - develop"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Code sample 2",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "YAML",
-        "text": "environment:\n  BUILD_NAME: \"${CIRCLE_BRANCH}-${CIRCLE_SHA1:0:7}\""
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Pass variable to job",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "YAML",
-        "text": "   environment:\n     PROJECT_TOKEN: $PROJECT_TOKEN"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Check pipeline logs for errors",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "YAML",
-        "text": "   - run:\n       name: Check Logs\n       when: on_failure\n       command: |\n         cat /tmp/*.log || true"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Increase pipeline timeout",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "YAML",
-        "text": "   - run:\n       name: Execute Tests\n       no_output_timeout: 60m"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Run tests in parallel using matrix",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "YAML",
-        "text": "   jobs:\n     smartui_test:\n       matrix:\n         parameters:\n           test_group: [1, 2, 3]"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Use specific Node version",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "YAML",
-        "text": "   docker:\n     - image: circleci/node:18"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Clear npm cache",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "YAML",
-        "text": "   - run:\n       name: Install Dependencies\n       command: |\n         npm cache clean --force\n         npm install"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Ensure Node.js is available in Docker image",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "YAML",
-        "text": "   docker:\n     - image: circleci/node:18"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Verify npm is available",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "YAML",
-        "text": "   - run:\n       name: Check npm\n       command: npm --version"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Install SmartUI CLI explicitly",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "YAML",
-        "text": "   - run:\n       name: Install SmartUI CLI\n       command: npm install -g @lambdatest/smartui-cli"
-      }
-    ],
-    "dateModified": "2026-09-09T19:10:37+05:30"
-  }) }}
-/>
-
- Variables. Add the following variables: LT_USERNAME: Your TestMu AI username. LTACCESSKEY: Your TestMu AI access key.",
+Variables. Add the following variables: LT_USERNAME: Your TestMu AI username. LTACCESSKEY: Your TestMu AI access key.",
           "url": "https://www.testmuai.com/support/docs/smartui-with-circle-ci/#step-3-add-environment-variables"
         },
         {
@@ -131,29 +54,29 @@ Go to Pipeline Settings > Variables. Add the following variables:
 ```yaml title=".circleci/config.yml"
 version: 2.1
 jobs:
-smartui_test:
-docker:
-- image: circleci/node:16
-environment:
-LT_USERNAME: $LT_USERNAME
-LT_ACCESS_KEY: $LT_ACCESS_KEY
-steps:
-- checkout
-- run:
-name: Install Dependencies
-command: npm install @lambdatest/smartui-cli
-- run:
-name: Execute SmartUI Tests
-command: |
-npx smartui --version
-npx smartui config:create smartui-web.json
-npx smartui --config smartui-web.json exec -- mvn --quiet test -D suite=sdk-cloud.xml
+  smartui_test:
+    docker:
+      - image: circleci/node:16
+    environment:
+      LT_USERNAME: $LT_USERNAME
+      LT_ACCESS_KEY: $LT_ACCESS_KEY
+    steps:
+      - checkout
+      - run:
+          name: Install Dependencies
+          command: npm install @lambdatest/smartui-cli
+      - run:
+          name: Execute SmartUI Tests
+          command: |
+            npx smartui --version
+            npx smartui config:create smartui-web.json
+            npx smartui --config smartui-web.json exec -- mvn --quiet test -D suite=sdk-cloud.xml
 
 workflows:
-version: 2
-smartui_pipeline:
-jobs:
-- smartui_test
+  version: 2
+  smartui_pipeline:
+    jobs:
+      - smartui_test
 ```
 
 ### Step 5: Check the output
@@ -180,15 +103,15 @@ jobs:
 **Example:**
 ```yaml
 workflows:
-version: 2
-smartui_pipeline:
-jobs:
-- smartui_test:
-filters:
-branches:
-only:
-- main
-- develop
+  version: 2
+  smartui_pipeline:
+    jobs:
+      - smartui_test:
+          filters:
+            branches:
+              only:
+                - main
+                - develop
 ```
 
 **Build Naming**
@@ -200,7 +123,7 @@ only:
 **Example:**
 ```yaml
 environment:
-BUILD_NAME: "${CIRCLE_BRANCH}-${CIRCLE_SHA1:0:7}"
+  BUILD_NAME: "${CIRCLE_BRANCH}-${CIRCLE_SHA1:0:7}"
 ```
 
 **Error Handling**
@@ -262,7 +185,7 @@ BUILD_NAME: "${CIRCLE_BRANCH}-${CIRCLE_SHA1:0:7}"
 2. Pass variable to job:
 ```yaml
 environment:
-PROJECT_TOKEN: $PROJECT_TOKEN
+  PROJECT_TOKEN: $PROJECT_TOKEN
 ```
 
 3. Check variable is accessible to the job
@@ -287,10 +210,10 @@ PROJECT_TOKEN: $PROJECT_TOKEN
 2. Check pipeline logs for errors:
 ```yaml
 - run:
-name: Check Logs
-when: on_failure
-command: |
-cat /tmp/*.log || true
+    name: Check Logs
+    when: on_failure
+    command: |
+      cat /tmp/*.log || true
 ```
 
 3. Verify network connectivity in pipeline
@@ -311,17 +234,17 @@ cat /tmp/*.log || true
 1. Increase pipeline timeout:
 ```yaml
 - run:
-name: Execute Tests
-no_output_timeout: 60m
+    name: Execute Tests
+    no_output_timeout: 60m
 ```
 
 2. Run tests in parallel using matrix:
 ```yaml
 jobs:
-smartui_test:
-matrix:
-parameters:
-test_group: [1, 2, 3]
+  smartui_test:
+    matrix:
+      parameters:
+        test_group: [1, 2, 3]
 ```
 
 3. Optimize test execution
@@ -341,16 +264,16 @@ test_group: [1, 2, 3]
 1. Use specific Node version:
 ```yaml
 docker:
-- image: circleci/node:18
+  - image: circleci/node:18
 ```
 
 2. Clear npm cache:
 ```yaml
 - run:
-name: Install Dependencies
-command: |
-npm cache clean --force
-npm install
+    name: Install Dependencies
+    command: |
+      npm cache clean --force
+      npm install
 ```
 
 3. Use package-lock.json for consistent installs
@@ -370,21 +293,21 @@ npm install
 1. Ensure Node.js is available in Docker image:
 ```yaml
 docker:
-- image: circleci/node:18
+  - image: circleci/node:18
 ```
 
 2. Verify npm is available:
 ```yaml
 - run:
-name: Check npm
-command: npm --version
+    name: Check npm
+    command: npm --version
 ```
 
 3. Install SmartUI CLI explicitly:
 ```yaml
 - run:
-name: Install SmartUI CLI
-command: npm install -g @lambdatest/smartui-cli
+    name: Install SmartUI CLI
+    command: npm install -g @lambdatest/smartui-cli
 ```
 
 **Getting Help**

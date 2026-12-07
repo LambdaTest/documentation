@@ -109,11 +109,11 @@ KaneAI adds each API call and its selected header assertions as separate steps, 
 
 ```text
 API request 1
-Header assertion 1
-Header assertion 2
+  Header assertion 1
+  Header assertion 2
 API request 2
-Header assertion 1
-Header assertion 2
+  Header assertion 1
+  Header assertion 2
 ```
 
 Review the imported steps and their response variables. You can edit individual API calls and assertions after import.
