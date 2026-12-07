@@ -2,9 +2,11 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-TestMu AI [Agent Testing](https://www.testmuai.com/agent-testing/) Platform provides End-to-End (E2E) testing of AI agents, validating them the way real users interact with them. It deploys 15+ autonomous AI testing agents to evaluate any chat, voice, phone, or image agent against standardized quality metrics, then returns a Green, Yellow, or Red production readiness verdict before and after you deploy.
+TestMu AI [Agent Testing](https://www.testmuai.com/agent-testing/) Platform provides End-to-End (E2E) testing of AI agents, validating them the way real users interact with them. It deploys 15+ autonomous AI testing agents to evaluate any chat, voice, video, phone, IVR, or image agent against standardized quality metrics, then returns a Green, Yellow, or Red production readiness verdict before and after you deploy.
 
-It is the first platform to test chat, voice, phone, and image agents in one place. Connecting an agent takes three inputs and no SDK: upload the documents that describe it, define its intended behavior, and point the platform at its endpoint or phone number.
+It tests all of these agent types in one place. Connecting an agent takes three inputs and no SDK: upload the documents that describe it, define its intended behavior, and point the platform at its endpoint, phone number, or a web URL for a video agent.
+
+Every organization can create chat, voice, image analyzer, and video agents. IVR, phone caller, and WhatsApp agents show on **Create New Agent** as locked cards with a **Request access** button until they are enabled for your organization. Organizations without an Agent Testing plan see a page where they can start a 7-day free trial with 10,000 credits or book a demo.
 
 ## Why AI Agents Need a Dedicated Testing Platform
 
@@ -50,14 +52,17 @@ Go deeper into the workflow and metrics for your specific agent type.
     Chat Agent Testing
     How multi-turn chat conversations are simulated and scored.
 
+    Voice Agent Testing
+    Spoken conversations, transcribed and scored on the same metrics as chat.
+
+    Video Agent Testing
+    A simulated candidate joins your agent's live session, records it, and grades it.
+
     Phone Agent Testing
-    Real calls, voice and noise simulation, and the two phone directions.
+    Inbound and outbound phone agents, tested with live calls or production recordings.
 
-    Inbound Phone Agent Testing
-    The full workflow for an agent that answers calls.
-
-    Outbound Phone Agent Testing
-    The workflow for an agent that places calls.
+    IVR Agent Testing
+    Scripted phone menus, mapped and walked branch by branch with keypad tones and speech.
 
     Image Analyzer Testing
     Score generated images against a prompt, brand rules, and technical specs.

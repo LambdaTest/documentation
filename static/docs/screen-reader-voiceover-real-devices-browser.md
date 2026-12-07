@@ -6,7 +6,7 @@ Manual accessibility testing ensures that your website is fully accessible and c
 
 Ensuring accessibility with VoiceOver is essential for creating inclusive digital experiences that accommodate users with visual impairments. VoiceOver provides spoken feedback, allowing users to navigate, interact, and understand UI elements without relying on visual cues.
 
-This feature is currently in **Beta**. Please reach out to our [Support](https://www.testmuai.com/support/) team for access.
+This feature is currently in **Beta**. Please reach out to our [Support](https://www.testmuai.com/support/docs/) team for access.
 
 ## Accessing Screen Reader in Real Device Browser Testing
 
@@ -31,6 +31,7 @@ The VoiceOver feature is currently supported on selected iOS devices, allowing a
 | iPhone 15 | iOS 17 |
 | iPhone 16 | iOS 18 |
 | iPhone 17 | iOS 26 |
+| iPhone 17 Pro | iOS 26 |
 
 ## How to Navigate using Keyboard Shortcuts
 

@@ -4,19 +4,15 @@
 
 Supported Appium versions and plugins on TestMu AI let you pick the exact Appium version for tests on real and virtual devices and extend Appium with optional plugins. Listed here are supported versions per platform, driver versions, and supported plugins.
 
-- We also provide Support for Appium 3.0.2 on following versions
-  - **Android Devices:** 13, 15, 16
-  - **iOS Devices:** 16, 17, 18, 26
-
 ## Appium Version Configuration for Real Devices
 
 To configure the Appium version for your tests on TestMu AI, use the `appiumVersion` capability in your test scripts. Below is a table of supported Appium versions for different platforms:
 
 | Platform Versions | Supported Versions | Default Version | Latest Version |
 |-------------------|--------------------|-----------------|----------------|
-| Android (All) | 1.21.0, 1.22.0, 1.22.3, 2.0.0, 2.1.3, 2.2.1, 2.3.0, 2.4.1, 2.5.4, 2.6.0, 2.10.3, 2.11.2, 2.11.4, 2.12.1, 3.0.2 | 2.2.1 | 2.3.0 |
+| Android (All) | 1.21.0, 1.22.0, 1.22.3, 2.0.0, 2.1.3, 2.2.1, 2.3.0, 2.4.1, 2.5.4, 2.6.0, 2.10.3, 2.11.2, 2.11.4, 2.12.1, 3.0.2, 3.5.2, 3.9.0 | 2.2.1 | 2.3.0 |
 | iOS (12, 13, 14) | 1.22.3, 2.0.0, 2.1.3, 2.2.1 | 2.2.1 | 2.2.1 |
-| iOS (15, 16, 17, 18) | 1.22.3, 2.0.0, 2.1.3, 2.2.1, 2.3.0, 2.4.1, 2.5.4, 2.6.0, 2.10.3, 2.11.2, 2.11.4, 2.12.1, 3.0.2 | 2.2.1 | 2.3.0 |
+| iOS (15, 16, 17, 18, 26, 27) | 1.22.3, 2.0.0, 2.1.3, 2.2.1, 2.3.0, 2.4.1, 2.5.4, 2.6.0, 2.10.3, 2.11.2, 2.11.4, 2.12.1, 3.0.2, 3.5.2, 3.9.0 | 2.2.1 | 2.3.0 |
 | fireos | 1.21.0, 1.22.0, 1.22.3, 2.0.0, 2.1.3, 2.2.1, 2.3.0 | 2.2.1 | 2.3.0 |
 | tvos | 1.22.3, 2.2.1 | 1.22.3 | 1.22.3 |
 
@@ -30,9 +26,11 @@ capabilities.setCapability("platformName", "ios");
 // Add other capabilities as needed
 ```
 
-**Latest Version**: We update the `latest` version for all platforms, including Android and iOS, to stay aligned with the latest stable releases of Appium. This ensures users always have access to the most current and reliable versions.To use the latest version, pass `latest` in **appiumVersion** capability.
+- **Default and Latest Versions:** The table above lists the **Default** Version and **Latest** Version supported for each platform. The corresponding version will be selected when you explicitly set the `appiumVersion` capability to `default` or `latest`, respectively. These versions apply to the OS versions listed under the respective platform.
 
-**Default Version**: A new `default` version is supported when the user does not explicitly specify a appium version or pass `default` in **appiumVersion** capability.
+For example, for **Android**, setting `appiumVersion: default` selects version `2.2.1`, while setting `appiumVersion: latest` selects version `2.3.0`, as listed in the table above.
+
+- To use a specific **Appium version**, set the `appiumVersion` capability to your preferred version. For example, `appiumVersion: 3.0.2`.
 
 ## Supported Driver Versions
 
@@ -54,6 +52,9 @@ Each Appium version maps to specific iOS and Android driver versions. Use the ta
 | 2.11.2         | appium-xcuitest-driver@7.23.1  | appium-uiautomator2-driver@3.7.2      |
 | 2.11.4         | appium-xcuitest-driver@7.26.4  | appium-uiautomator2-driver@3.7.11     |
 | 2.12.1         | appium-xcuitest-driver@7.28.3  | appium-uiautomator2-driver@3.8.0      |
+| 3.0.2          | appium-xcuitest-driver@7.28.3  | appium-uiautomator2-driver@3.8.0      |
+| 3.5.2          | appium-xcuitest-driver@12.22.2 | appium-uiautomator2-driver@8.7.0      |
+| 3.9.0          | appium-xcuitest-driver@12.22.8 | appium-uiautomator2-driver@8.7.2      |
 
 - If a user passes any Appium version other than the mentioned versions, appropriate error will be thrown.
 - For devices running iOS 17 and newer, it is recommended to use Appium versions `2.2.1` and `above` to ensure the best compatibility and performance.

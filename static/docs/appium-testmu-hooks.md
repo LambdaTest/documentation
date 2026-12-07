@@ -20,6 +20,13 @@
       },
       {
         "@type": "SoftwareSourceCode",
+        "name": "To mark the status of a test case, use the lambda-testCase-status hook",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Java",
+        "text": "// To mark the open test case as passed or failed\n((JavascriptExecutor) driver).executeScript(\"lambda-testCase-status=passed\");"
+      },
+      {
+        "@type": "SoftwareSourceCode",
         "name": "Annotation Start",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Java",
@@ -33,13 +40,13 @@
         "text": "driver.execute_script(\"lambdatest_executor: {\\\"action\\\": \\\"stepcontext\\\", \\\"arguments\\\": {\\\"data\\\": \\\"\\\"}}\");"
       }
     ],
-    "dateModified": "2026-09-09T19:10:37+05:30"
+    "dateModified": "2026-11-23T12:00:00+05:30"
   }) }}
 />
 
 # How to Use Lambda Hooks for Appium on TestMu AI
 
-Lambda Hooks on TestMu AI are JavaScript-executor snippets you drop into Appium scripts to control and annotate a test run without leaving your own code. Set a status and remarks, rename tests, differentiate cases per session, annotate commands, and install apps.
+Lambda Hooks on TestMu AI are JavaScript-executor snippets you drop into Appium scripts to control and annotate a test run without leaving your own code. Set a status and remarks, rename tests, differentiate cases per session, annotate commands, capture screenshots, and install apps.
 
 ## Adding custom status & remark
 
@@ -115,6 +122,8 @@ Arguments | Example
 
 TestMu AI has introduced a LambdaHook to help automation engineers differentiate between multiple test cases within a single Appium session. This feature aims to improve debugging capabilities, making it easier to identify which test cases may be causing errors or taking longer to execute.
 
+The test case hooks (`lambda-testCase-start`, `lambda-testCase-end` and `lambda-testCase-status`) are supported for App Automation on both **Real Devices** and **Virtual Devices**. They are not supported for web automation sessions.
+
 ### Adding Lambda Hooks
 
 You can use Lambda Hooks to start and end a test case within a single Appium session.
@@ -136,6 +145,77 @@ To end a test case, use the `lambda-testCase-end` hook:
 // To end a test case
 ((JavascriptExecutor) driver).executeScript("lambda-testCase-end=find Name");
 ```
+
+### Marking the Status of a Test Case
+
+By default, TestMu AI derives the status of each test case from its commands: if any command executed between `lambda-testCase-start` and `lambda-testCase-end` fails, the test case is marked **Failed**. This is not always the real result. A command may fail and then pass on a retry, or a command may be expected to fail as part of a negative check (for example, verifying that an element is not displayed).
+
+Use the `lambda-testCase-status` hook to send the real result from your framework. The status you send overrides the derived status of the test case in [Test Case Insights](/support/docs/analytics-test-case-insights/).
+
+#### Test Case Status
+
+Call `lambda-testCase-status` after `lambda-testCase-start` and before `lambda-testCase-end`:
+
+```java
+// To mark the open test case as passed or failed
+((JavascriptExecutor) driver).executeScript("lambda-testCase-status=passed");
+```
+
+To store a remark with the status, pass the status as JSON. The `remark` is optional and is limited to `255` bytes; longer remarks are truncated.
+
+```java
+((JavascriptExecutor) driver).executeScript("lambda-testCase-status={\"status\":\"passed\",\"remark\":\"404 on first attempt, retry succeeded\"}");
+```
+
+| Argument | Description |
+|----------|-------------|
+| `status` | `passed` or `failed`. The value is case-insensitive. Any other value, such as `skipped`, is ignored. |
+| `remark` | Optional. Any text explaining the status, limited to `255` bytes. Supported only in the JSON form. |
+
+#### Example
+
+The following examples mark each test case with the result your framework reports, so a retry that passed or an expected failure does not mark the test case as failed.
+
+```java
+for (TestCase tc : suite) {
+    driver.executeScript("lambda-testCase-start=" + tc.getName());
+    boolean passed = tc.run(); // your framework handles retries and negative checks
+    driver.executeScript("lambda-testCase-status=" + (passed ? "passed" : "failed"));
+    driver.executeScript("lambda-testCase-end=" + tc.getName());
+}
+```
+
+```python
+driver.execute_script(f"lambda-testCase-start={name}")
+# ... test steps ...
+driver.execute_script("lambda-testCase-status=passed")
+driver.execute_script(f"lambda-testCase-end={name}")
+```
+
+```java
+@After
+public void markTestCase(Scenario scenario) {
+    String status = scenario.isFailed() ? "failed" : "passed";
+    ((JavascriptExecutor) driver).executeScript("lambda-testCase-status=" + status);
+    ((JavascriptExecutor) driver).executeScript("lambda-testCase-end=" + scenario.getName());
+}
+```
+
+#### How the Final Status is Decided
+
+| Scenario | Final status of the test case |
+|----------|-------------------------------|
+| No `lambda-testCase-status` call | Derived from commands: **Failed** if any command failed, otherwise **Passed**. This is the same behavior as before. |
+| `lambda-testCase-status` called once | The status you sent, even if it differs from the derived status. For example, `failed` marks the test case as **Failed** even when every command passed. |
+| `lambda-testCase-status` called more than once | The last valid status you sent. |
+| Invalid or empty value (for example, `skipped`) | The call is ignored and the test case keeps its previous status. If no valid status was sent, the derived status is used. |
+| Called before any `lambda-testCase-start`, or after `lambda-testCase-end` and before the next start | The call is ignored, because no test case is open. No test case is changed. |
+| Test case started but never ended | The test case is still recorded with the status you sent. |
+| JSON without a `status`, or malformed JSON | The call is ignored. If no valid status was sent, the derived status is used. |
+
+Each call returns a message to your script stating whether the status was set or why it was ignored (for example, `no active test case` or an invalid status). Ignored calls never fail the session and appear in the command logs as warnings, not errors.
+
+`lambda-testCase-status` only sets the status of a test case. It does not change the session status, which you continue to set with `lambda-status` or `setTestStatus`. A session marked **Passed** can still contain test cases marked **Failed**, and the other way around.
 
 ### Labeling and Filtering Command Logs
 
@@ -187,6 +267,50 @@ driver.execute_script("lambdatest_executor: {\"action\": \"stepcontext\", \"argu
 ```
 
 **Mutual exclusivity:** Test case and Command Annotations cannot be used together in the same script. You can only use **one** of them per session.
+
+## Capture Screenshots on Demand
+
+Use the `lambda-screenshot` hook to capture a screenshot exactly where you need one, without turning on visual logs for the whole test. Keep `visual` set to `false` (or leave it out) and call the hook at each point you want a screenshot. Each call captures one screenshot. No extra capability is required. The value is case sensitive: only lowercase `true` captures a screenshot, and `lambda-screenshot=TRUE` is ignored without an error.
+
+```python
+driver.execute_script("lambda-screenshot=true")
+```
+
+```java
+((JavascriptExecutor) driver).executeScript("lambda-screenshot=true");
+```
+
+```javascript
+await driver.executeScript("lambda-screenshot=true", []);
+```
+
+### How the Hook Behaves
+
+| Scenario | Result |
+|----------|--------|
+| `visual: false` and `lambda-screenshot=true` | One screenshot for each hook call. |
+| `visual: false` and `lambda-screenshot=false` | No screenshot. |
+| `visual: false` and no hook | No screenshots. |
+| `visual: true` and `lambda-screenshot=true` | A screenshot for every command, as usual. Hook calls are also captured, without duplicates. |
+| Screenshot capture fails | The test does not fail. The failure is logged and the test continues. |
+
+### Where to Find the Screenshots
+
+Hook screenshots appear in the same places as visual log screenshots:
+
+- **Command Logs**: the command row for the hook links to its screenshot.
+- **Meta Data → Media**: each screenshot is listed with its own download button. Use **Download All** to get them as `.zip`.
+- **API**: `GET https://mobile-api.lambdatest.com/mobile-automation/api/v1/sessions/{sessionId}/screenshots` returns the URL of the zip file.
+
+Screenshots are named by capture time (for example `2026-11-19_08-44-12-123456789.png`), so they sort in the order they were captured.
+
+### Supported Platforms
+
+- Android and iOS apps on real devices.
+- Android emulators and iOS simulators.
+- Hybrid apps, in both webview and native contexts.
+
+For browser tests, see [Lambda Hooks in Selenium](/support/docs/lambda-hooks/#capture-screenshots-on-demand).
 
 ## Install and Uninstall App Hooks
 
@@ -295,6 +419,35 @@ You might encounter some errors while using these features. The following are so
 Multiple errors may occur based on the scenario. Understanding these errors will help you identify and resolve issues more efficiently, ensuring smooth test execution. Once the code snippets are added, the tests can be executed and will appear on the [TestMu AI App Automation Dashboard](https://www.testmuai.com/login/?redirectTo=https://appautomation.lambdatest.com/build).
 
 > **Note:** If the user had enabled any of the following capabilities in the previously installed app, they will remain available and functional in the upgraded app as well : `EnableScreenshotUnblock`,`EnableImageInjection`,`EnableVideoInjection`,`Network`,`AppProfiling`,`EnableWebContentsDebugging`,`EnableBiometricInjection`.This ensures that key testing features continue to work seamlessly after the app is updated, without requiring additional configuration.
+
+## Device Posture Hooks (iOS)
+
+You can change or read the fold position of iOS foldable devices during your automation session using the `setDevicePosture` and `getDevicePosture` hooks. This is useful for testing how your app responds to posture changes mid-session.
+
+### Set Device Posture
+
+Use `setDevicePosture` to change the fold position during the test. Accepted values: `closed`, `open`, `book`.
+
+**Python example:**
+
+```python
+driver.execute_script('lambda_executor: {"action":"setDevicePosture","arguments":{"posture":"open"}}')
+# → "posture set to open"
+```
+
+### Get Device Posture
+
+Use `getDevicePosture` to read the current fold position of the device.
+
+**Python example:**
+
+```python
+driver.execute_script('lambda_executor: {"action":"getDevicePosture"}')
+# → "open"
+```
+
+- These hooks are supported on **virtual devices only**.
+- To set the initial posture at session start, use the `devicePosture` capability. See [Appium Capabilities](/support/docs/desired-capabilities-in-appium/) for details.
 
 ## Next Steps
 
