@@ -83,7 +83,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Step 4: Confirm Apple Pay Payment",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Python",
-        "text": "driver.execute_script(\n    'lambda_executor: {\"action\": \"lambda-applepay\", \"arguments\": {\"confirmPayment\": \"true\"}}'\n)"
+        "text": "driver.execute_script(\"lambda-applepay\", {\"confirmPayment\": \"true\"})"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -123,7 +123,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 3,
           "name": "Step 3: Update Shipping, Billing, and Contact Details (Optional)",
-          "text": "Before confirming the Apple Pay payment, you can optionally update the shipping details, billing details, and contact information using the lambda-applepay-details hook. This allows you to customize the payment information dynamically during your automation test. {`driver.execute_script(\"lambda-applepay-details\", { \"shippingDetails\": { \"firstName\": \"John\", \"lastName\": \"Doe\", \"street\": \"221B Baker Street\", \"city\": \"London\", \"postalCode\": \"NW1 6XE\", \"state\": \"London\", \"country\": \"UK\" }, \"billingDetails\": { \"firstName\": \"John\", \"lastName\": \"Doe\", \"street\": \"221B Baker Street\", \"city\": \"London\", \"postalCode\": \"NW1 6XE\", \"state\": \"London\", \"country\": \"UK\" }, \"contact\": { \"email\": \"john.doe@example.com\", \"phone\": \"+441234567890\" } })`} {`Map shippingDetails = new HashMap<>(); shippingDetails.put(\"firstName\", \"John\"); shippingDetails.put(\"lastName\", \"Doe\"); shippingDetails.put(\"street\", \"221B Baker Street\"); shippingDetails.put(\"city\", \"London\"); shippingDetails.put(\"postalCode\", \"NW1 6XE\"); shippingDetails.put(\"state\", \"London\"); shippingDetails.put(\"country\", \"UK\"); Map billingDetails = new HashMap<>(); billingDetails.put(\"firstName\", \"John\"); billingDetails.put(\"lastName\", \"Doe\"); billingDetails.put(\"street\", \"221B Baker Street\"); billingDetails.put(\"city\", \"London\"); billingDetails.put(\"postalCode\", \"NW1 6XE\"); billingDetails.put(\"state\", \"London\"); billingDetails.put(\"country\", \"UK\"); Map contact = new HashMap<>(); contact.put(\"email\", \"john.doe@example.com\");...",
+          "text": "Before confirming the Apple Pay payment, you can optionally update the shipping details, billing details, and contact information using the applePayDetails action of the lambda_executor hook. Always include shippingDetails with all of its fields. driver.execute_script(\"lambda_executor: \" + json.dumps({\"action\": \"applePayDetails\", \"arguments\": {\"shippingDetails\": address, \"billingDetails\": address, \"contact\": {\"email\": \"john.doe@example.com\", \"phone\": \"+14085551234\"}}})), where address is {\"firstName\": \"John\", \"lastName\": \"Doe\", \"street\": \"1 Infinite Loop\", \"city\": \"Cupertino\", \"postalCode\": \"95014\", \"state\": \"California\", \"country\": \"United States\"}.",
           "url": "https://www.testmuai.com/support/docs/apple-pay-auto/#step-3-update-shipping-billing-and-contact-details-optional"
         },
         {
@@ -252,105 +252,110 @@ To enable Apple Pay automation, include the following capability in your automat
 
 ### Step 3: Update Shipping, Billing, and Contact Details (Optional)
 
-Before confirming the Apple Pay payment, you can optionally update the shipping details, billing details, and contact information using the `applePayDetails` hook. This allows you to customize the payment information dynamically during your automation test.
-
-:::note
-**Note:** The `applePayDetails` hook is not currently supported on iOS 26 devices. Support is under active development and will be available in a future release.
-:::
+Before confirming the Apple Pay payment, you can optionally update the shipping details, billing details, and contact information using the `applePayDetails` action of the `lambda_executor` hook. This allows you to customize the payment information dynamically during your automation test.
 
 <Tabs>
   <TabItem value="python" label="Python">
     <VerifiedTag value="Verified" />
 
     <CodeBlock className="language-python">
-{`driver.execute_script("applePayDetails", {
-    "shippingDetails": {
-        "firstName": "John",
-        "lastName": "Doe",
-        "street": "221B Baker Street",
-        "city": "London",
-        "postalCode": "NW1 6XE",
-        "state": "London",
-        "country": "UK"
-    },
-    "billingDetails": {
-        "firstName": "John",
-        "lastName": "Doe",
-        "street": "221B Baker Street",
-        "city": "London",
-        "postalCode": "NW1 6XE",
-        "state": "London",
-        "country": "UK"
-    },
-    "contact": {
-        "email": "john.doe@example.com",
-        "phone": "+441234567890"
+{`driver.execute_script('''lambda_executor: {
+    "action": "applePayDetails",
+    "arguments": {
+        "shippingDetails": {
+            "firstName": "John",
+            "lastName": "Doe",
+            "street": "1 Infinite Loop",
+            "city": "Cupertino",
+            "postalCode": "95014",
+            "state": "California",
+            "country": "United States"
+        },
+        "billingDetails": {
+            "firstName": "John",
+            "lastName": "Doe",
+            "street": "1 Infinite Loop",
+            "city": "Cupertino",
+            "postalCode": "95014",
+            "state": "California",
+            "country": "United States"
+        },
+        "contact": {
+            "email": "john.doe@example.com",
+            "phone": "+14085551234"
+        }
     }
-})`}
+}''')`}
     </CodeBlock>
   </TabItem>
   <TabItem value="java" label="Java">
     <VerifiedTag value="Verified" />
 
     <CodeBlock className="language-java">
-{`Map<String, Object> shippingDetails = new HashMap<>();
-shippingDetails.put("firstName", "John");
-shippingDetails.put("lastName", "Doe");
-shippingDetails.put("street", "221B Baker Street");
-shippingDetails.put("city", "London");
-shippingDetails.put("postalCode", "NW1 6XE");
-shippingDetails.put("state", "London");
-shippingDetails.put("country", "UK");
+{`String applePayDetails = """
+    lambda_executor: {
+        "action": "applePayDetails",
+        "arguments": {
+            "shippingDetails": {
+                "firstName": "John",
+                "lastName": "Doe",
+                "street": "1 Infinite Loop",
+                "city": "Cupertino",
+                "postalCode": "95014",
+                "state": "California",
+                "country": "United States"
+            },
+            "billingDetails": {
+                "firstName": "John",
+                "lastName": "Doe",
+                "street": "1 Infinite Loop",
+                "city": "Cupertino",
+                "postalCode": "95014",
+                "state": "California",
+                "country": "United States"
+            },
+            "contact": {
+                "email": "john.doe@example.com",
+                "phone": "+14085551234"
+            }
+        }
+    }
+    """;
 
-Map<String, Object> billingDetails = new HashMap<>();
-billingDetails.put("firstName", "John");
-billingDetails.put("lastName", "Doe");
-billingDetails.put("street", "221B Baker Street");
-billingDetails.put("city", "London");
-billingDetails.put("postalCode", "NW1 6XE");
-billingDetails.put("state", "London");
-billingDetails.put("country", "UK");
-
-Map<String, Object> contact = new HashMap<>();
-contact.put("email", "john.doe@example.com");
-contact.put("phone", "+441234567890");
-
-Map<String, Object> applePayDetailsUpdate = new HashMap<>();
-applePayDetailsUpdate.put("shippingDetails", shippingDetails);
-applePayDetailsUpdate.put("billingDetails", billingDetails);
-applePayDetailsUpdate.put("contact", contact);
-
-driver.executeScript("applePayDetails", applePayDetailsUpdate);`}
+driver.executeScript(applePayDetails);`}
     </CodeBlock>
   </TabItem>
   <TabItem value="javascript" label="JavaScript">
     <VerifiedTag value="Verified" />
 
     <CodeBlock className="language-javascript">
-{`await driver.executeScript("applePayDetails", {
-    shippingDetails: {
-        firstName: "John",
-        lastName: "Doe",
-        street: "221B Baker Street",
-        city: "London",
-        postalCode: "NW1 6XE",
-        state: "London",
-        country: "UK"
-    },
-    billingDetails: {
-        firstName: "John",
-        lastName: "Doe",
-        street: "221B Baker Street",
-        city: "London",
-        postalCode: "NW1 6XE",
-        state: "London",
-        country: "UK"
-    },
-    contact: {
-        email: "john.doe@example.com",
-        phone: "+441234567890"
+{`await driver.executeScript(\`lambda_executor: {
+    "action": "applePayDetails",
+    "arguments": {
+        "shippingDetails": {
+            "firstName": "John",
+            "lastName": "Doe",
+            "street": "1 Infinite Loop",
+            "city": "Cupertino",
+            "postalCode": "95014",
+            "state": "California",
+            "country": "United States"
+        },
+        "billingDetails": {
+            "firstName": "John",
+            "lastName": "Doe",
+            "street": "1 Infinite Loop",
+            "city": "Cupertino",
+            "postalCode": "95014",
+            "state": "California",
+            "country": "United States"
+        },
+        "contact": {
+            "email": "john.doe@example.com",
+            "phone": "+14085551234"
+        }
     }
-});`}
+}\`, []);`}
     </CodeBlock>
   </TabItem>
 </Tabs>
@@ -375,13 +380,31 @@ All parameters are optional. You can provide only the details you need to update
 - This can be done using <BrandName /> hooks. A sample script is provided below to trigger confirmation of the Apple Pay payment step:
 
 
-<VerifiedTag value="Verified" />
+<Tabs>
+  <TabItem value="python" label="Python">
+    <VerifiedTag value="Verified" />
 
-```python
-driver.execute_script(
-    'lambda_executor: {"action": "lambda-applepay", "arguments": {"confirmPayment": "true"}}'
-)
-```
+    <CodeBlock className="language-python">
+{`driver.execute_script("lambda-applepay", {"confirmPayment": "true"})`}
+    </CodeBlock>
+  </TabItem>
+  <TabItem value="java" label="Java">
+    <VerifiedTag value="Verified" />
+
+    <CodeBlock className="language-java">
+{`Map<String, Object> args = new HashMap<>();
+args.put("confirmPayment", "true");
+driver.executeScript("lambda-applepay", args);`}
+    </CodeBlock>
+  </TabItem>
+  <TabItem value="javascript" label="JavaScript">
+    <VerifiedTag value="Verified" />
+
+    <CodeBlock className="language-javascript">
+{`await driver.executeScript("lambda-applepay", [{ confirmPayment: "true" }]);`}
+    </CodeBlock>
+  </TabItem>
+</Tabs>
 
 ---
 
