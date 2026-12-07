@@ -218,6 +218,17 @@ function extractRequestBody(requestBody, spec, ctx = {}) {
     }
     schema = merged;
   }
+  // Root-level array bodies (e.g. POST /api/organization/invites/users takes
+  // `[{ email, group_id, role }]`): document the item's fields and flag the
+  // shape so Try it sends one item wrapped in an array.
+  let rootArray = false;
+  if (schema.type === 'array' && schema.items) {
+    const item = schema.items.$ref ? resolveRef(schema.items.$ref, spec) || schema.items : schema.items;
+    if (item.properties) {
+      schema = item;
+      rootArray = true;
+    }
+  }
   // Resolve the example up front (with local override) so derived property names
   // from the example fallback below also pick up the correction.
   const rawExample = bodyContent.example ?? schema.example;
@@ -272,6 +283,7 @@ function extractRequestBody(requestBody, spec, ctx = {}) {
     contentType,
     description: requestBody.description || '',
     properties: finalProperties,
+    ...(rootArray && { rootArray: true }),
     ...(finalExample !== undefined && { example: finalExample }),
     ...(variants && variants.length > 0 && { variants }),
   };
