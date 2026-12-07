@@ -4,9 +4,12 @@
 
 This version introduces several new features and improvements over Version 0.1. This documentation outlines the changes and provides guidance on when to use Version 0.2 instead of Version 0.1.
 
-- Currently supported frameworks are **maven/testng**, **maven/junit4**, **maven/junit5**, **maven/spock**, **gradle/testng**, **gradle/junit4**, **gradle/junit5**, **gradle/spock**, **wdio/mocha**, and **wdio/jasmine** framework.
+- Currently supported frameworks are **maven/testng**, **maven/junit4**, **maven/junit5**, **maven/spock**, **gradle/testng**, **gradle/junit4**, **gradle/junit5**, **gradle/spock**, **dotnet/mstest**, and **dotnet/nunit**. See the per-family pages for runner details: [Java Runners (Maven and Gradle)](/support/docs/hyperexecute-java-runners/) and [.NET Runners (MSTest and NUnit)](/support/docs/hyperexecute-dotnet-runners/).
 - Version 0.2 supports all the fields available in Version 0.1, except for [`testDiscovery`](/support/docs/deep-dive-into-hyperexecute-yaml/#testdiscovery) and [`testRunnerCommand`](/support/docs/deep-dive-into-hyperexecute-yaml/#testrunnercommand)
 - The new [`framework`](/support/docs/hyperexecute-yaml-version0.2/#framework) flag has been introduced to configure the test framework.
+
+**On-premise deployments**
+On-prem, use `runson: linux` or `runson: win` and set `discoveryMode: remote`. See the [On-Premise User Guide](/support/docs/hyperexecute-on-premise-user-guide/#step-4-prepare-your-yaml).
 
 ## Why to use HyperExecute YAML Version 0.2?
 
@@ -22,17 +25,17 @@ The ```framework``` field in HyperExecute YAML Version 0.2 allows you to configu
 |:---|:--|:---|:---|
 | [name](#name) | String | Yes | You need to specify which testing framework you are using in your repo.|
 | [flags](#flags) | Array | No | Command line flags to pass to the custom runner for both test discovery and execution.|
-| [discoveryFlags](#discoveryFlags) | Array | No | Command line flags to pass to the custom runner for test discovery only.|
-| [runnerFlags](#runnerFlags) | Array | No | Command line flags to pass to the custom runner for test execution only. |
-| [discoveryType](#discoveryType) | String | No | Specifies the type of test discovery to use. Supported values are "method" and "class". The default is "method".|
-| [discoveryMode](#discoveryMode) | String | No | Specifies where the test discovery runs. Supported values are "local" and "remote".|
-| [workingDirectory](#workingDirectory) | String | No | Specifies the working directory where all discovery and execution commands will be executed.|
-| [defaultReports](#defaultReports) | Boolean | No | Specifies whether to create default reports for the specified framework.|
+| [discoveryFlags](#discoveryflags) | Array | No | Command line flags to pass to the custom runner for test discovery only.|
+| [runnerFlags](#runnerflags) | Array | No | Command line flags to pass to the custom runner for test execution only. |
+| [discoveryType](#discoverytype) | String | No | Specifies the type of test discovery to use. Supported values are "method" and "class". The default is "method".|
+| [discoveryMode](#discoverymode) | String | No | Specifies where the test discovery runs. Supported values are "local" and "remote".|
+| [workingDirectory](#workingdirectory) | String | No | Specifies the working directory where all discovery and execution commands will be executed.|
+| [defaultReports](#defaultreports) | Boolean | No | Specifies whether to create default reports for the specified framework.|
 | [region](#region) | String | No | Specifies in which region you want to spin your appium tests.|
 | [artifacts](#artifacts) | Boolean | No | Specifies whether to generate artifacts or not |
 | [language](#language) | String | No | Specifies the device’s system language for the test session. This determines the language in which your app’s UI and strings will be displayed. |
 | [locale](#locale) | String | No | Defines the regional format settings such as date, time, currency, and number conventions. |
-| [mitmProxy](#mitmProxy) | Boolean | No | Capture network logs directly from emulator sessions using MITM. |
+| [mitmProxy](#mitmproxy) | Boolean | No | Capture network logs directly from emulator sessions using MITM. |
 
 ### `name`
 Specifies the testing framework used in your repository.
@@ -50,28 +53,17 @@ framework: 
   name: "maven/testng"
 ```
 
-Both **Maven** and **Gradle** build tools are supported for the Java runners:
+Two runner families are supported, each with a dedicated page covering its runners, discovery modes, prerequisites, and complete sample configurations:
 
-| Runner | Build tool | Test framework |
+| Family | Runners | Details |
 |:--|:--|:--|
-| `maven/testng` | Maven | TestNG |
-| `maven/junit4` | Maven | JUnit 4 |
-| `maven/junit5` | Maven | JUnit 5 |
-| `maven/spock` | Maven | Spock |
-| `gradle/testng` | Gradle | TestNG |
-| `gradle/junit4` | Gradle | JUnit 4 |
-| `gradle/junit5` | Gradle | JUnit 5 |
-| `gradle/spock` | Gradle | Spock |
+| **Java** (Maven & Gradle) | `maven/testng`, `maven/junit4`, `maven/junit5`, `maven/spock`, `gradle/testng`, `gradle/junit4`, `gradle/junit5`, `gradle/spock` | [Java Runners (Maven and Gradle)](/support/docs/hyperexecute-java-runners/) |
+| **.NET** | `dotnet/mstest`, `dotnet/nunit` | [.NET Runners (MSTest and NUnit)](/support/docs/hyperexecute-dotnet-runners/) |
 
 ```yaml
 framework:
   name: gradle/testng
 ```
-
-**Prerequisites for the Gradle runners**
-- **Gradle 7.0 or higher** and **JDK 8 or higher**.
-- Apply the `java` plugin in your `build.gradle`.
-- For **gradle/spock**, also apply the `groovy` plugin, since Spock specifications are written in Groovy.
 
 ### `flags`
 Specifies the command line flags to pass to the custom runner for both test discovery and execution.
@@ -113,9 +105,11 @@ framework:
     - "-Dplatname=win"
 ```
 
-- For **maven/testng** the supported discovery types are **method, class** and **xmltest**. The default is **method**.
-- For **maven/junit4** and **maven/junit5**  the supported discovery types are **method** and **class**. The default is **method**.
-- For **wdio/mocha** and **wdio/jasmine** the supported discovery types are **test, spec, suite** and **wdiosuite**. The default is **spec**.
+- For **maven/testng** and **gradle/testng** the supported discovery types are **method, class** and **xmltest**. The default is **method**.
+- For all other Java runners (**maven/junit4**, **maven/junit5**, **maven/spock**, **gradle/junit4**, **gradle/junit5**, **gradle/spock**) the supported discovery types are **method** and **class**. The default is **method**.
+- For **dotnet/mstest** and **dotnet/nunit** the supported discovery types are **method** and **class**. The default is **method**.
+
+See the full per-runner matrices on the [Java Runners](/support/docs/hyperexecute-java-runners/#discoverytype-matrix) and [.NET Runners](/support/docs/hyperexecute-dotnet-runners/#discoverytype--shard-grain) pages.
 
 ### `discoveryMode`
 Specifies where the test discovery runs. Supported values are `local` and `remote`.
@@ -130,7 +124,9 @@ framework:
   discoveryMode: remote
 ```
 
-Remote discovery is supported for all Java runners: **maven/testng**, **maven/junit4**, **maven/junit5**, **maven/spock**, **gradle/testng**, **gradle/junit4**, **gradle/junit5**, and **gradle/spock**.
+Remote discovery is supported for all runners. The `gradle/*` runners, `maven/spock`, and the .NET runners (`dotnet/mstest`, `dotnet/nunit`) are **remote-only** — requesting `local` discovery for them fails. The Maven TestNG/JUnit runners default to `local` and opt into remote.
+
+See the per-runner mode matrices on the [Java Runners](/support/docs/hyperexecute-java-runners/#supported-runners-and-discovery-modes) and [.NET Runners](/support/docs/hyperexecute-dotnet-runners/#supported-frameworks) pages.
 
 ### `workingDirectory`
 
@@ -238,11 +234,6 @@ framework:
   discoveryMode: remote
   workingDirectory: src/main
   defaultReports: false
-  args:
-    region: ap
-    language: es
-    locale: es
-    mitmProxy: true
 
 retryOnFailure: true
 maxRetries: 1
@@ -256,3 +247,7 @@ uploadArtefacts:
    path:
     - target/surefire-reports/html/**
 ```
+
+The `args` values (`region`, `artifacts`, `language`, `locale`, `mitmProxy`) documented above are **Appium/mobile only** — do not add them to a web job.
+
+Complete, independently valid samples for every runner and use case live on the family pages: [Java sample configurations](/support/docs/hyperexecute-java-runners/#sample-configurations) and [.NET sample configurations](/support/docs/hyperexecute-dotnet-runners/#sample-configurations).

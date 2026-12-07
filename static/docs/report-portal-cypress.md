@@ -2,13 +2,13 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-This article guides you on how to integrate the **TestMu AI** platform with the **ReportPortal.io** platform for running your **Cypress** automation tests. Before you get started, make sure you have an account on [ReportPortal.io](http://reportportal.io/).
+This article guides you on how to integrate the **TestMu AI** platform with the **ReportPortal.io** platform for running your **Cypress** automation tests. Before you get started, make sure you have an account on [ReportPortal.io](https://reportportal.io/).
 
 By default, the **TestMu AI** Cypress-Multi-Reporter mechanism generates **mochawesome**. To override it with another reporting option (ReportPortal in this case), create a separate file to define the reporting configuration and add the ReportPortal agent dependency.
 
 ## Steps To Integrate
 
-1. Navigate to [ReportPortal.io](http://reportportal.io/) and log in to your account. Then open your **Report Portal IO Profile**.
+1. Navigate to [ReportPortal.io](https://reportportal.io/) and log in to your account. Then open your **Report Portal IO Profile**.
 
 2. Copy the ReportPortal credentials shown on your profile page.
 

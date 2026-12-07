@@ -24,7 +24,8 @@ The architecture is the same no matter which builder you use, and it has only th
 | Codex CLI | Appended to `~/.codex/AGENTS.md` or the project's `AGENTS.md` |
 | Gemini CLI | `SKILL.md` in `~/.gemini/skills/kane-cli/` or `.gemini/skills/kane-cli/` |
 | Kiro | The **Kane CLI — Browser Automation & AI Test Authoring** Power |
-| Cursor, Lovable, Antigravity, GLM, and others | Point the agent at the hosted skill: `https://www.testmuai.com/kane-cli/agents.md` |
+| Antigravity | The **TestMu AI** plugin from the Antigravity Marketplace, or the hosted skill URL |
+| Cursor, Lovable, GLM, and others | Point the agent at the hosted skill: `https://www.testmuai.com/kane-cli/agents.md` |
 
 ### Install the Skill
 
@@ -111,6 +112,10 @@ Kane CLI ships as a first-class Kiro **Power**, so there is no skill file to pla
 Form validation, the error path, the successful auth, the redirect, and the protected page all verified from one sentence, with the run's `.evidence` pack kept locally for anything you want to inspect afterwards.
 
 ## Antigravity
+
+**Install the plugin.** In the Antigravity App, the TestMu AI plugin from the Antigravity Marketplace includes the Kane CLI skill (`/kanecli-skill`). Open **Customizations**, then the **Marketplace** tab, search for **TestMu AI**, open its card, and click **Add**. The skill needs Node.js 18+ and Kane CLI (`npm install -g @testmuai/kane-cli`). It checks for both and offers to install Kane CLI. Kane CLI has its own sign-in (`kane-cli login`).
+
+The walkthrough below uses the hosted skill URL instead, so no plugin or skill file is needed.
 
 The lightest possible install: hand the agent a URL and let it read the skill for itself.
 

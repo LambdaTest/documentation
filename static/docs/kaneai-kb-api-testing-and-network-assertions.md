@@ -32,7 +32,7 @@ KaneAI supports all standard HTTP methods:
 
 ```bash
 curl -X GET "https://api.example.com/users/123" \
-  -H "Authorization: Bearer {{secret.api_token}}" \
+  -H "Authorization: Bearer {{secrets.api_token}}" \
   -H "Content-Type: application/json"
 ```
 
@@ -40,7 +40,7 @@ curl -X GET "https://api.example.com/users/123" \
 
 ```bash
 curl -X POST "https://api.example.com/users" \
-  -H "Authorization: Bearer {{secret.api_token}}" \
+  -H "Authorization: Bearer {{secrets.api_token}}" \
   -H "Content-Type: application/json" \
   -d '{
     "name": "John Doe",
@@ -244,7 +244,7 @@ For database testing details, see [Database Connections](/support/docs/kaneai-da
 | Practice | Details |
 |---|---|
 | **Use API calls for test data setup** | Faster and more reliable than creating data through the UI |
-| **Store API tokens as secrets** | Never hardcode tokens; use `{{secret.api_token}}` |
+| **Store API tokens as secrets** | Never hardcode tokens; use `{{secrets.api_token}}` |
 | **Validate both UI and API** | A test that only checks UI can miss backend errors |
 | **Use network assertions for passive validation** | Verify what the app is doing under the hood without making separate calls |
 | **Filter network logs by status code** | Quickly find 4xx/5xx errors your app might be making silently |

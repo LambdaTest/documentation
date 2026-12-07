@@ -32,7 +32,7 @@ TestMu AI Tunnel is a secure and encrypted tunneling feature that allows develop
 | [Tunnel with HyperExecute](/support/docs/hyperexecute-how-to-configure-tunnel/) | Steps to set up TestMu AI Tunnel in HyperExecute for advanced test executions.|
 | [Tunnel with SmartUI SDK](/support/docs/smartui-sdk-tunnel/) | Best practices and configurations for integrating TestMu AI Tunnel with SmartUI SDK. |
 | [Maven Tunnel Setup](/support/docs/maven-tunnel-for-locally-hosted-web-applications/) | Instructions to integrate TestMu AI Tunnel with Maven projects for Selenium testing. |
-| [Tunnel with Azure Pipelines](/support/docs/integrate-testmu-extension-with-azure-pipelines/#localhost-testing-using-lambdatest-extension) | Learn how to configure TestMu AI Tunnel within Azure Pipelines for CI/CD workflows.|
+| [Tunnel with Azure Pipelines](/support/docs/integrate-testmu-extension-with-azure-pipelines/#localhost-testing-using--extension) | Learn how to configure TestMu AI Tunnel within Azure Pipelines for CI/CD workflows.|
 
 ## Docker Integration
 | Title | Description|

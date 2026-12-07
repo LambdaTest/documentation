@@ -19,6 +19,16 @@ HyperExecute is an AI Native Test Orchestration Cloud Platform, enabling test au
 | [Version 0.2.249](/support/docs/hyperexecute-cli-release-notes-0-2-249) | January 13, 2025|
 
 ### 2026 releases
+#### November, 2026
+| Release Number | Release Date |
+|----------------|--------------|
+| [November 2026 update](/support/docs/hyperexecute-release-notes-2026/#november-2026-update) | November 19, 2026|
+
+#### October, 2026
+| Release Number | Release Date |
+|----------------|--------------|
+| [October 2026 update](/support/docs/hyperexecute-release-notes-2026/#october-2026-update) | October 15, 2026|
+
 #### September, 2026
 | Release Number | Release Date |
 |----------------|--------------|

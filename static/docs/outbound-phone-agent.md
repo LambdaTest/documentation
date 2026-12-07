@@ -10,12 +10,12 @@ Outbound testing shares the same two modes as inbound, pre-evaluation and post-e
 
 Follow these six steps in the dashboard.
 
-**Step 1: Create the outbound agent.** In the Agent Testing page, click **Create New Agent**, then fill in the form:
+**Step 1: Create the outbound agent.** In the Agent Testing page, click **Create New Agent**. A full page opens. Fill it in:
 
 - **Agent Name** (required).
 - **Description** (optional).
-- **Agent Type** (required): select **Phone Caller Agent**.
-- **Phone Call Type** (required): select **Outbound (Bot makes calls)**. Your bot places the calls and the simulator answers them.
+- Agent type (required): pick the **Phone Caller Agent** card. Until phone caller agents are enabled for your organization, the card is locked and shows a **Request access** button.
+- Call type (required), set next to the card: select **Outbound (Bot makes calls)**. Your bot places the calls and the simulator answers them.
 
 Click **Create New Agent** to confirm.
 
@@ -79,7 +79,7 @@ Aside from the differences above, outbound testing is identical to inbound. Phon
 
 For the full detail on each, see [inbound phone agent testing](/support/docs/inbound-phone-agent/).
 
-[Custom metrics](/support/docs/phone-agent/#custom-metrics) work the same way for outbound agents. [Performance testing](/support/docs/phone-agent/#performance-testing) places calls to your agent, so it applies to agents that answer calls.
+[Custom metrics](/support/docs/agent-features-and-metrics/#custom-metrics) work the same way for outbound agents. [Performance testing](/support/docs/phone-agent/#performance-testing) places calls to your agent, so it applies to agents that answer calls.
 
 ## Metrics
 
