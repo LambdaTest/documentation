@@ -13,6 +13,8 @@ The TestMu AI Agent Testing Platform connects to your chat agent over standard H
 
 It works with any chatbot provider or framework. You provide the endpoint URL, the authentication, and the request and response shape, and the platform matches whatever structure your API uses.
 
+Chat agents that talk over WebSocket, including agents on Genesys Web Messaging, connect through a WebSocket endpoint profile instead. See how to [set up an endpoint profile](#set-up-an-endpoint-profile).
+
 ## How the Platform Sends Requests to Your Chat Agent
 
 The platform sends each message as an HTTP POST request with a JSON body. The example below shows the shape, followed by a breakdown of each component.
@@ -128,7 +130,7 @@ Most chat agent APIs return some variation of the following. The exact field nam
 | Field (typical) | Type | Description |
 |-----------------|------|-------------|
 | `id` | string | Unique identifier for the conversation exchange. |
-| `input` / `messages` | array or string | Echo of the user message that was sent. May include a `role` and `content` pair, or a plain string. |
+| `input` / `messages` | array or string | Echo of the user message that was sent, or, for agents that return the whole conversation, every message with the newest reply last. May include a `role` and `content` pair, or a plain string. |
 | `output` / `response` | array or string | The agent's reply. **This is the primary field the platform evaluates.** May be nested under `role: "assistant"` or returned as a top-level string. |
 | `assistantId` / `botId` | string | Identifies which assistant or bot handled the request, if applicable. |
 | `createdAt` / `timestamp` | ISO 8601 / epoch | When the exchange occurred. |
@@ -136,6 +138,19 @@ Most chat agent APIs return some variation of the following. The exact field nam
 
 **Provider Flexibility**
 The platform is not tied to any specific chat agent provider. Whether your bot runs on a third-party platform or a custom-built API, TestMu AI configures the request and parses the response to match your schema.
+
+### Agents That Return the Whole Conversation {#agents-that-return-the-whole-conversation}
+
+Some agents send back the whole conversation on every turn, with the newest reply last. In an endpoint profile, the reply path can count from the end of a list, so `messages[-1].content` reads the content of the last message.
+
+```json title="Example Response With the Whole Conversation"
+{
+"messages": [
+{ "role": "user", "content": "Hi, I need help with my account" },
+{ "role": "assistant", "content": "Sure! Could you please provide more details?" }
+]
+}
+```
 
 ## What You Provide to Connect a Chat Agent
 
@@ -150,6 +165,17 @@ To connect your agent, provide the following. No code changes or infrastructure 
 | **Request Body Format** | Optional | If your agent expects a different body structure (field names, extra fields), provide it and TestMu AI matches it exactly. |
 
 If your agent needs a login or a session before it accepts messages, configure an endpoint profile with **Suite Setup**, **Scenario Setup**, and **Chat** phases. See the [endpoint profile options](/support/docs/chat-agent/#chat-agent-testing-features).
+
+## Set Up an Endpoint Profile
+
+Endpoint profiles are created on the agent's **Endpoint Profiles** tab, where you can define a profile in JSON or use the options below.
+
+- **Import a Postman collection.** Import any collection. The import finds the chat request, keeps only the login and lookup requests it needs, and shows you the flow to review before you save. Gaps such as expired tokens or undefined variables are named with the fix.
+- **Build a REST profile step by step.** The guided step editor for REST profiles starts from a Postman collection or a cURL command, or lets you build the profile one step at a time. Steps are cards in run order, with pickers for extracted values, the message field, and the reply path. The reply path can count from the end of a list, such as `messages[-1].content`.
+- **Connect over WebSocket.** A WebSocket profile connects a chat agent that talks over WebSocket. Genesys Web Messaging is supported, with optional profile settings that collect split replies until the agent goes quiet, pause between connect messages, and add quick-reply and button labels to the reply text. WebSocket suites run with any maximum turns and against localhost or tunnel targets.
+- **Sign requests with AWS Signature V4.** To test a bot behind API Gateway, Lambda URLs, or Bedrock, paste a `curl --aws-sigv4` command or fill in the **Signing** fields. Keep the keys in the credentials vault.
+- **Test the connection.** **Test connection** sends a real chat message and shows the reply. Each setup step shows its request and response, and every problem names the field and the fix.
+- **Catch problems at save time.** A profile that cannot run is caught when you save it, with the exact field and the fix.
 
 ## How the Platform Runs a Chat Evaluation
 
@@ -170,13 +196,15 @@ Most connection failures come from authentication, the response path, or network
 
 - **What you see:** the platform reports an authentication error and no conversation runs. **Why:** the auth header or token is missing, expired, or wrong. **Fix:** confirm the Authorization header and token, and that the same credentials succeed in a direct curl call.
 
-- **What you see:** requests succeed but the reply is empty or scored as blank. **Why:** the platform is reading the wrong response field. **Fix:** point the response path at the field that holds the reply. For the example above, that is `output`.
+- **What you see:** requests succeed but the reply is empty or scored as blank. **Why:** the platform is reading the wrong response field. **Fix:** point the response path at the field that holds the reply. For the example above, that is `output`. If your agent returns the whole conversation on every turn, count from the end of the list, such as `messages[-1].content`.
 
 - **What you see:** every request fails to reach a private or local agent. **Why:** the proxy agent is not running, or the internal endpoint is wrong. **Fix:** confirm the proxy agent is installed and connected, and that the internal or localhost URL and port are correct.
 
 - **What you see:** requests are rejected before a reply. **Why:** the endpoint returns a non-2xx status such as 401 unauthorized, 404 not found, or 429 rate limited. **Fix:** verify the endpoint URL and method, and that the agent accepts the request body shape you configured.
 
 - **What you see:** the connection fails on a public endpoint. **Why:** the URL is not served over HTTPS, or the TLS certificate is invalid. **Fix:** serve the endpoint over HTTPS with a valid certificate, or use the proxy method for internal agents.
+
+- **What you see:** a scenario is marked **Not scored · Setup failed**. **Why:** a setup step in the endpoint profile, such as a login, failed. The scenario shows which step failed and why, and it does not count against your agent. **Fix:** correct the failing step in the endpoint profile, then use **Test connection** to check the flow before you run again.
 
 ## Related TestMu AI Guides
 

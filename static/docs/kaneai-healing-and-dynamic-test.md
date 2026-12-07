@@ -8,8 +8,8 @@ A recorded test replays the steps it was authored with. When the application cha
 
 | Strategy | Replays the recorded steps | When a step fails to replay | Credits |
 |---|---|---|---|
-| **Off** (default) | Yes | Nothing is re-authored. Auto-Heal still runs, and a step it cannot recover ends the run | Yes |
-| **Adaptive Heal** | Yes | The failing objective and every objective after it are re-authored | Yes |
+| **Off** | Yes | Nothing is re-authored. Auto-Heal still runs, and a step it cannot recover ends the run | Yes |
+| **Adaptive Heal** (default) | Yes | The failing objective and every objective after it are re-authored | Yes |
 | **Dynamic Test** | No | Not applicable, nothing is replayed | Yes |
 | **Retry on Failure** | Yes | The test fails, then runs again from the start | - |
 
@@ -19,7 +19,7 @@ Adaptive Heal and Dynamic Test apply to a test case only when it uses New Experi
 **Only one strategy at a time**
 Adaptive Heal, Dynamic Test and Retry on Failure answer the same question in different ways, so only one can be active. Selecting one clears the others.
 
-Leaving Self-maintenance off is a valid choice and is the default. The recorded steps stay as they are. Auto-Heal still runs, and a step it cannot recover ends the run and is reported.
+Adaptive Heal is the default. Turning Self-maintenance off is still a valid choice: the recorded steps stay as they are. Auto-Heal still runs, and a step it cannot recover ends the run and is reported.
 
 ## Adaptive Heal {#adaptive-heal}
 
@@ -95,6 +95,8 @@ A project follows the organization until someone changes it there. Once changed,
 
 A test run starts from the project's value and can override it for that run. Changing it in a run never writes back to the project or the organization.
 
+Adaptive Heal is on by default for new Evidence Reporting runs and schedules of New Experience tests on Chrome desktop. It stays on unless your organization or project has turned it off. Test runs and schedules that already exist keep the settings they were saved with.
+
 Turning Self-maintenance on at the organization or project level applies from that point forward. Test runs that already exist are not eligible, and only runs created while the toggle is on use Adaptive Heal or Dynamic Test.
 
 Retry on Failure exists only at the run level, so it is chosen per run.
@@ -102,14 +104,13 @@ Retry on Failure exists only at the run level, so it is chosen per run.
 ### Set it for a run
 
 1. On the test run screen, click **Advanced Configurations**.
-2. Turn **Self-maintenance** on.
-3. Select **Adaptive Heal**, **Dynamic Test** or **Retry on Failure**.
-4. For Adaptive Heal or Dynamic Test, set **Auto-approve changes**. For Retry on Failure, set **Maximum Retries**.
-5. Click **Execute**.
+2. Under **Self-maintenance**, **Adaptive Heal** is selected by default. Keep it, select **Dynamic Test** or **Retry on Failure** instead, or turn Self-maintenance off. To change the default for future runs, use the **Organization settings** or **Project settings** links shown above the strategies.
+3. For Adaptive Heal or Dynamic Test, set **Auto-approve changes**. For Retry on Failure, set **Maximum Retries**.
+4. Click **Execute**.
 
 ### Check the strategy before you execute
 
-The **Run with HyperExecute** panel carries a strategy tile in its Overview, beside the number of test instances, unique configurations and concurrency. Confirm the strategy in **Advanced Configurations** before you click **Execute**, because that is where the organization, project and run-level values resolve for this run.
+The **Run with HyperExecute** panel carries a strategy tile in its Overview, beside the number of test instances, unique configurations and concurrency. Under **Build Parameters**, the **Adaptive Heal** switch turns Adaptive Heal on or off for the run without opening Advanced Configurations. Confirm the strategy in **Advanced Configurations** before you click **Execute**, because that is where the organization, project and run-level values resolve for this run.
 
 See [KaneAI Test Runs](/support/docs/kaneai-hyperexecute-test-run-execution/#advanced-configurations) for the rest of the Advanced Configurations panel.
 

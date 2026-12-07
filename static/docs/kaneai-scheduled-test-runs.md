@@ -19,6 +19,8 @@ In this documentation, you will learn how to create a scheduled test run using p
 **Which settings a schedule shows**
 A schedule made of **Classic** test cases shows the full Advanced Configurations panel. A schedule whose test cases are all **New Experience**, on Chrome desktop or a mobile app, can use Evidence Reporting, which shows a shorter **Test Configurations** panel with [Self-maintenance](/support/docs/kaneai-healing-and-dynamic-test/) instead. Retry on Failure is available in both.
 
+In a new Evidence Reporting schedule, [Adaptive Heal](/support/docs/kaneai-healing-and-dynamic-test/#adaptive-heal) is on by default for Chrome desktop tests. Existing schedules keep the settings they were saved with. If you turn on **Email Evidence Report link** under **Reports**, the recipients get a link to that run's Evidence Report after every scheduled run.
+
 **Step 6:** Click on any existing schedule to view detailed information, including a summary of test outcomes, passed and failed cases, and their respective instances. This helps in easily reviewing and proceeding with the tests.
 
 ## Step 1: Open the Test Runs Section
@@ -51,6 +53,8 @@ In the **Build Parameters** box, define the concurrency for the tests. Click **A
 
 **Which settings a schedule shows**
 A schedule made of **Classic** test cases shows the full Advanced Configurations panel. A schedule whose test cases are all **New Experience**, on Chrome desktop or a mobile app, can use Evidence Reporting, which shows a shorter **Test Configurations** panel with [Self-maintenance](/support/docs/kaneai-healing-and-dynamic-test/) instead. Retry on Failure is available in both.
+
+In a new Evidence Reporting schedule, [Adaptive Heal](/support/docs/kaneai-healing-and-dynamic-test/#adaptive-heal) is on by default for Chrome desktop tests. Existing schedules keep the settings they were saved with. If you turn on **Email Evidence Report link** under **Reports**, the recipients get a link to that run's Evidence Report after every scheduled run.
 
 **Result:** The recurring schedule is created and runs automatically at the set times.
 

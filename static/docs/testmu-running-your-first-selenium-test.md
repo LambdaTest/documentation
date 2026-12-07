@@ -2,7 +2,9 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-This guide walks you through running sample Selenium End-to-End (E2E) testing on the TestMu AI cloud grid using Python and the pytest framework. Clone a sample project, set your credentials, and execute a test.
+To run your first automated Selenium test on TestMu AI, clone the pytest sample, set your username and access key as the `LT_USERNAME` and `LT_ACCESS_KEY` environment variables, choose a browser and OS in `conftest.py`, and run `pytest`. The test runs on the TestMu AI cloud grid, and its video, screenshots and logs appear in the Automation Dashboard.
+
+This guide walks you through running sample Selenium End-to-End (E2E) testing on the TestMu AI cloud grid using Python and the pytest framework.
 
 **Sample repo**
 All the code used in this guide is available in the sample repository. Clone it to get started.
@@ -14,7 +16,7 @@ All the code used in this guide is available in the sample repository. Clone it 
 Make sure you have the following set up before you start.
 
 1. [Create a TestMu AI account](https://www.testmuai.com/register/) if you don't have one.
-2. Get your **Username** and **Access Key** from the [TestMu AI Dashboard](https://www.testmuai.com/login/?redirectTo=https://accounts.lambdatest.com/dashboard).
+2. Get your **Username** and **Access Key** from **Profile > Account Settings > [Password & Security](https://accounts.lambdatest.com/security/username-accesskey)**.
 3. Install [Python](https://www.python.org/downloads/) 3.7 or later (`pip` is included).
 
 ## Step 1: Clone the Sample Project
@@ -38,7 +40,7 @@ pip install -r requirements.txt
 
 Add your TestMu AI credentials as environment variables so the test can authenticate with the grid.
 
-Visit the [TestMu AI Dashboard](https://www.testmuai.com/login/?redirectTo=https://accounts.lambdatest.com/dashboard), navigate to the left sidebar, and select **Credentials**. Copy your **Username** and **Access Key**, then set them as environment variables:
+In your TestMu AI account, go to **Profile > Account Settings > [Password & Security](https://accounts.lambdatest.com/security/username-accesskey)**. Copy your **Username** and **Access Key**, then set them as environment variables:
 
   {`export LT_USERNAME="${ YOUR_LAMBDATEST_USERNAME()}"
 export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}

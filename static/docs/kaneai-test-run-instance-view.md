@@ -230,6 +230,16 @@ Open the failed instance from the **Test Instances** tab.
 
 A banner at the top of the instance explains the failure. Click **View failed step** to jump to the step that failed, or **View RCA** to open the root cause analysis. The failed action is marked in red, and actions after it that did not run show a gray marker.
 
+### Share an Evidence Report
+
+To share a run's Evidence Report with someone, including people without a TestMu AI account, click **Share** in the top bar, next to the search and **.evidence**. The **Share Test Run Instance** dialog opens.
+
+- **Expiry Duration** - Choose how long the link stays active: **7 Days**, **15 Days** or **30 Days**.
+- **Email ID(s)** - Enter up to 10 email addresses and click **Invite** to email them the link, with an optional **Message**.
+- **Copy Link** - Copy the link to share it yourself. No email is sent.
+
+Anyone with the link can view the report without logging in, until the link expires. The Evidence Report itself does not expire, only the shared link does. Each link you create has its own expiry, and creating a new one does not change links you have already shared. An expired link shows when it expired and asks the viewer to contact the person who shared it.
+
 ## Limitations
 
 - **Mobile Browser not supported**: The enhanced Test Run Instance view is currently not supported for Mobile Browser test executions.

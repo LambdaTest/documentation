@@ -262,12 +262,19 @@ Receive email notifications whenever there are changes found in your build or th
 
 **Slack Alerts**
 
-Receive Slack alerts whenever there are changes found in your build.
+Receive Slack messages about this project's builds in the channel connected to your organization's Slack integration.
 
 **Setup:**
-1. Connect your Slack workspace in Project Settings
-2. Configure which events trigger Slack notifications
-3. Choose the Slack channel for notifications
+1. Connect Slack from the **Integrations** page and select the channel for alerts
+2. Turn on **Receive Slack alerts for builds in this project**
+3. Under **Send a Slack message when**, tick the events you want and click **Save Settings**
+
+**Events:**
+- **Changes found** (on by default): an alert when a build has screenshots with changes found
+- **New baseline** (on by default): an alert when the project baseline changes
+- **Build completed** (off by default): one message for every build that finishes, such as Build approved, Build needs review or Baseline build completed
+
+The event checkboxes appear only after Slack is connected. See [Slack Integration with SmartUI](/support/docs/smartui-slack-integration/) for the setup steps and examples of each message.
 
 **Use Case**: Integrate visual testing alerts into your team's communication workflow.
 
@@ -290,8 +297,13 @@ The "Delete Project" option allows administrators or project creators to permane
 
 Only the **Admin** or **Creator** of the project can delete a project. Once deleted, a project cannot be retrieved.
 
+## Ignored Rules
+
+The **Ignored Rules** section lists the rules created when you ignore a change in an AI Build Summary. Matching changes are hidden from the project's later builds. You can search the rules and remove the ones you no longer need. See [AI Build Summary: Ignore Rules](/support/docs/smartui-ai-build-summary/#ignore-rules).
+
 ## Additional Resources
 
+- [AI Build Summary](/support/docs/smartui-ai-build-summary/) - Review a whole build with a risk score, grouped changes and ignore rules
 - [Comprehensive Troubleshooting Guide](/support/docs/smartui-troubleshooting-guide) - Solutions for project configuration issues
 - [Baseline Management](/support/docs/smartui-baseline-management) - Learn how to manage baselines effectively
 - [Handling Dynamic Data](/support/docs/smartui-handle-dynamic-data) - Configure ignoreDOM/selectDOM for dynamic content

@@ -10,7 +10,7 @@ The whole flow takes a few minutes. This walkthrough uses a chat agent.
 
 Before you start, make sure you have the following in place.
 
-- A TestMu AI account with access to the Agent Testing platform.
+- A TestMu AI account with access to the Agent Testing platform. If your organization has no Agent Testing plan, the Agent Testing page offers a 7-day free trial with 10,000 credits, or a demo booking.
 - Your agent's API request details: the endpoint URL, method, and headers, ready to enter as a cURL command. For a chat agent, the URL is the one that receives messages.
 - Sources that describe your agent's requirements, such as a PDF, DOCX, or MD file, or pages from Confluence or Jira. The platform uses them to generate relevant scenarios.
 
@@ -18,14 +18,16 @@ Before you start, make sure you have the following in place.
 
 Follow these seven steps in the dashboard. Each step builds on the previous one.
 
-**Step 1: Create the agent.** In the Agent Testing page, click **Create New Agent**, then fill in the form:
+**Step 1: Create the agent.** In the Agent Testing page, click **Create New Agent**. A full page opens. Fill it in:
 
 - **Agent Name** (required).
 - **Description** (optional).
-- **Agent Type** (required): Chat Agent, Voice Agent, IVR Agent, Phone Caller Agent, Image Analyzer, or Video Agent. This walkthrough uses **Chat Agent**.
-- **Evaluation Mode** (required for Chat Agent): select **Pre-production testing**, which uploads requirements, generates test scenarios, and simulates conversations against your agent.
+- **Agent Type** (required): pick its card. The types are Chat Agent, Voice Agent, Video Agent, Phone Caller Agent (inbound or outbound), IVR Agent, WhatsApp Agent, and Image Analyzer. This walkthrough uses **Chat Agent**.
+- **Evaluation Mode** (required for Chat Agent), set next to the chosen card: select **Pre-production testing**, which uploads requirements, generates test scenarios, and simulates conversations against your agent. To grade real production transcripts instead, see [Grade Production Chat Transcripts](/support/docs/chat-agent/#grade-production-chat-transcripts).
 
-Click **Create New Agent** to confirm.
+Click **Create New Agent** to confirm. The page also has a **Quick links** card that links to the [getting-started guide](/support/docs/getting-started-with-agent-testing-platform/), this guide, and the [Agent Testing CLI docs](/support/docs/agent-testing-cli/).
+
+Chat, voice, video, and image analyzer agents are available to every organization. IVR, phone caller, and WhatsApp agents show as locked cards with a **Request access** button until they are enabled for your organization. To keep an agent at the top of the agents list for everyone in your organization, pin it from its card menu with **Pin Agent**. **Unpin Agent** removes the pin.
 
 **Step 2: Upload your sources.** Open the **Workflows** tab. In **Upload Sources**, add the material that describes your agent:
 
@@ -44,14 +46,14 @@ Click **Generate Scenarios**.
 **Step 4: Review the generated scenarios.** The **Scenarios** tab lists every scenario, with a count on the tab.
 
 - Each row shows the scenario name, its persona (such as "The Multitasker"), and its language.
-- Use **Search scenario** or the **Scenario Type** dropdown to narrow the list.
+- Use **Search scenario** or the **Scenario Type** dropdown to narrow the list. The dropdown filters by all five types: **Happy Path**, **Negative**, **Edge Case**, **Red Team**, and **Integration**.
 - Use the pencil icon to edit a scenario, or the trash icon to delete it.
 - Click **Create New Suite** to group scenarios for a run.
 
-**Step 5: Edit a scenario if needed.** Click the pencil icon on a scenario to open **Edit Scenario**.
+**Step 5: Edit a scenario if needed.** Click a scenario, or the pencil icon on it, to open the scenario on its own page. The page shows its name, description, validation criteria, and first message, with its persona, interaction mode, maximum conversation turns, and test profile alongside.
 
 - Change the **Scenario Name**, **Description**, or **Validation Criteria**.
-- Click **Save Scenario** to keep your changes, or **Cancel** to discard them.
+- Click **Save Scenario** to keep your changes, or **Cancel** to discard them. You can also delete the scenario from this page.
 
 **Step 6: Run the evaluation.** Run a suite to open the **Run Suite** dialog, then add your agent's API request.
 
@@ -76,3 +78,4 @@ If you are testing a voice bot, the platform generates audio for each test case 
 
 - See how to [connect a chat agent over its API](/support/docs/chat-agent-api-integration/) for the API URL and authentication used in step 6.
 - See how to [test agents from the terminal](/support/docs/agent-testing-cli/) with the A2A CLI.
+- To test another agent type, see [voice agents](/support/docs/voice-agent/), [phone agents](/support/docs/phone-agent/), [IVR agents](/support/docs/ivr-agent/), [video agents](/support/docs/video-agent/), or the [image analyzer](/support/docs/image-analyzer/).

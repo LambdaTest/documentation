@@ -8,6 +8,8 @@ Looking to move, copy, or delete test runs instead? See [Bulk Move, Copy, and De
 
 A copied test case keeps its linked requirements and starts without defects.
 
+To copy or move whole folders, with their subfolders and test cases, see [Copy and Move Folders Across Projects](/support/docs/copy-and-move-folders/).
+
 Need the same test case in several projects without creating copies? [Share it across projects](/support/docs/share-test-cases-across-projects/) instead. A shared test case keeps its ID, is maintained in one project, and every change reaches the projects it is shared with. Moving a shared test case to another project moves its shares with it. See [how moving affects shared test cases](/support/docs/share-test-cases-across-projects/#move).
 
 **How to Copy Multiple Test Cases to other Projects & Folders**

@@ -299,7 +299,7 @@ Skip the reset when `ROOK_OPEN_REASON` is `fresh_session_probe`. That `open` sta
 ```js
 // open
 if (process.env.ROOK_OPEN_REASON !== 'fresh_session_probe') {
-  await resetFixtures(); // your reset
+await resetFixtures(); // your reset
 }
 ```
 
