@@ -16,21 +16,10 @@ module.exports = {
     require.resolve('./src/js/copy-ips.js')
   ],
   scripts: [
-  
-    {
-      src: 'https://assets.testmuai.com/resources/js/salesforce_chatwidget.js',
-      defer: true,
-    },
     {
       src: 'https://assets.testmuai.com/resources/js/lambda_gtm.js',
       defer: true,
     },
-    {
-      src: 'https://assets.testmuai.com/resources/js/sf_chat.js',
-      defer: true,
-      onload: "sf_messaging()",
-    },
-   
   ],
   themes: ['docusaurus-theme-search-typesense','docusaurus-theme-github-codeblock'],
   plugins: [
