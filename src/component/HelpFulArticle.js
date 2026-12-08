@@ -157,7 +157,7 @@ class HelpFulArticleClass extends React.Component {
                                <div className="social_button">
                         <p className='feedback__box__title feedback__box__title_helpful'>Still need help?</p>
                         <span onClick={() => window.openLTChatWidget()} className="chat_btn"><img loading="lazy" src="/support/img/Chat.svg" alt=" " role="presentation" title='Chat with Us' className='' width="16" height="16" />Chat with Us</span>
-                        {/* <a href="https://testmuai.com/register/" target="_blank"  className="btnlink">Start Free Testing</a> */}
+                        <a href="https://testmuai.com/register/" target="_blank"  className="btnlink">Start Free Testing</a>
                     </div>
                     </div> 
 

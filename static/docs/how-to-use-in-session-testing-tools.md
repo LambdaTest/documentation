@@ -26,7 +26,7 @@ All screenshots and video recordings from test sessions are stored in the Galler
 
 ### IP Geolocation
 
-The **IP Geolocation** feature allows you to emulate website and mobile experiences from more than 45 countries using local IP addresses. This enables you to test localized elements like pricing, languages, and product offerings. With IP Geolocation activated, you can verify that your app's traffic is coming from a particular country, facilitating thorough global testing.
+The **IP Geolocation** feature allows you to emulate website and mobile experiences from 180+ countries using local IP addresses. This enables you to test localized elements like pricing, languages, and product offerings. With IP Geolocation activated, you can verify that your app's traffic is coming from a particular country, facilitating thorough global testing.
 
 Check out our detailed support documentation to know more about the [IP Geolocation](/support/docs/list-of-supported-locales/) feature.
 
@@ -96,11 +96,14 @@ Unified **Test Manager** simplifies test authoring, management, triggering, and 
 
 ### Incognito mode
 
-You can test websites in Chrome's Incognito mode on Android devices. Before opening an Incognito tab, enable the **Incognito Screenshot** flag in Chrome:
+Incognito mode may display a black screen when accessed on real devices. To access Incognito tabs, you must first enable the **Incognito Screenshot** flag in Chrome.
 
-1. Open Chrome and go to `chrome://flags/` in a regular tab.
-2. Search for **Incognito Screenshot** and select **Enabled** from the dropdown.
-3. Click **Relaunch** to restart Chrome.
+Follow these steps to enable it:
+
+1. Open Chrome and navigate to **chrome://flags/** in a regular tab.
+2. Search for Incognito Screenshot.
+3. Select Enabled from the dropdown menu.
+4. Click Relaunch to restart Chrome.
 
 Once Chrome restarts, you can open and use Incognito tabs as usual.
 

@@ -49,7 +49,9 @@ Upload from the App Automation Dashboard and copy the generated `app_url` for yo
 
 To test your **iOS** (.ipa file) or **Android** (.apk or .aab file) application on TestMu AI, you can use our public REST APIs. In this section, we have listed all the operations you can perform with your application via APIs or cURL commands for both Virtual and Real Devices.
 
-The maximum size for application should not exceed 1GB.
+- The maximum size for application should not exceed 1GB.
+- Apps unused for 30 days are automatically removed from the dashboard. Using an app in any test resets its 30 days inactivity period.
+- Only organization admins have permission to delete applications uploaded by any member of the organization. Members with the User or Guest role can only delete their own uploaded applications.
 
 - If you do not have any **.apk** or **.ipa** file, you can run your sample tests on TestMu AI by using our sample :link: [Android app](https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_android.apk) or sample :link: [iOS app](https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_ios.ipa).
 
@@ -83,6 +85,31 @@ Upload a publicly hosted app with the `url` field for either a real or virtual d
 
 **note**
 The upload time of your application can range from a few seconds to a minute, depending on the size of your application. Therefore, do not interrupt the cURL command request until you receive the response.
+
+### Run a test using the custom_id
+
+If you set a `custom_id` when you upload an app, you can use it in your test in place of the `lt://APP…` URL. You do not need to copy the app URL from the upload response into your test.
+
+**Step 1: Upload the app with a `custom_id`.**
+
+{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "appFile=@/Users/macuser/Downloads/proverbial_android.apk" -F "custom_id=Proverbial_1.0"`}
+
+**Step 2: Read the app URL from the response.** The upload response is a **JSON** object. The app URL is returned in the `app_url` field, in the format `lt://APP123456789123456789`. {/* TODO(PM): confirm the exact name of the response field. */}
+
+**Step 3: Use the `custom_id` in your test.** Set the `app` capability to your `custom_id` instead of the app URL.
+
+```javascript
+"lt:options": {
+    "platformName": "Android",
+    "deviceName": "Galaxy A33 5G",
+    "platformVersion": "13",
+    "app": "Proverbial_1.0",
+    "isRealMobile": true,
+}
+```
+{/* TODO(PM): confirm that the app capability accepts a custom_id value, and whether the custom_id points to the latest upload of that app. */}
+
+Use the app URL from Step 2 if you want to pin a test to one specific upload.
 
 ### Fetch your Applications for Real Devices
 
@@ -186,59 +213,7 @@ The payload allows you to check the processing status for specific features. If 
 ```
 
 ## Upload from Firebase
-
-**Firebase** is a platform developed by **Google** for creating mobile and web applications. **TestMu AI cloud platform** provides you various methods to upload your files on a real device like from playstore and appstore. Uploading an app through Firebase is one such method.
-
-### How to Start with Firebase
-
-Before using TestMu AI you should have a Firebase account where you can upload your app and use later. We will demonstrate the steps required to set up a Firebase account.
-
-1. Visit [**official website**](https://firebase.google.com/) of Firebase if you have not used it earlier and get started.
-2. You will find an option to **Add a Project**.
-3. After this you will be asked to name your project. We named it **Proverbial**. You would require to add the parent resource connected to your google account. In our case it would be `lambdatest.com`.
-
-4. If you desire, you can connect your **Google Analytics Account** to your project.
-5. After you have done the above steps successfully you will find yourself redirected to **Firebase Dashboard**. You have successfully set up a Firebase account and created a Project too.
-
-### How to Register App on Firebase Account
-
-After you have created the **Firebase account** and added a project. Now, you need to **Upload/Register your app** in the account so that you can use it further without any link by just logging in to your Firebase account. Let's see how to do so:
-
-1. In the sidebar of the dashboard, you will see a **Build Option**.
-2. Go to **Build** and choose **App Distribution** option from the menu.
-
-3. Choose the application type (ios or android) now add the relevant details on the next page as shown below. In the step 3, click next or feel free to add the Firebase SDK to your project.
-
-4. We are done with the initial setup, please click on **Continue to Console** now and then get started.
-5. We are now at the **App Distribution page**, now just upload your application here!
-
-6. After the app is uploaded, add the relevant testers (these persons will be allowed to use the application through google login). Now, we see that the **Distribution is successful**.
-
-### How to use Firebase App for Real Device App Testing?
-
-After you have uploaded your application to your Firebase account, you can use the same account on a **TestMu AI Real Device** to retrieve your app and start testing. Below are the steps for the same:
-
-1. Go to [**Real Device App Testing**](https://applive.lambdatest.com/app) on TestMu AI console and start the test session.
-2. After you start the test, go to the **Gmail** or any other mail client on the phone and login to your registered **Google Account**. You would have received an invitation if you added yourself as a tester.
-
-3. Post accepting the invite received you will be taken to Firebase console on the real device where you can see your app with a **download link**.
-4. Download the app and **Allow installation of unknown apps** to install the app on the selected real device.
-5. Finally you have your application running on a TestMu AI real device. Continue testing the features of your app.
-
-### How to use Firebase App for App Automation?
-
-After you have uploaded your application to your Firebase account, you can use the same account on a **TestMu AI Real Device** to retrieve your app and start testing. Below are the steps for the same:
-
-1. Get the Firebase **projects.apps.releases.get** API. You can find it from [Firebase official documentation](https://firebase.google.com/docs/reference/app-distribution/rest/v1/projects.apps.releases/get).
-
-2. It will generate a **Release** response containing a public downloadable URI.
-
-3. You can use this downloadable URI while uploading apps using App URL on the TestMu AI cloud.
-
-{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "url=:https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_android.apk" -F "name=Proverbial_App"
-`}
-
-4. Now use the App ID generated in your automation scripts to run App Automation tests on real devices.
+Firebase is a platform developed by Google for creating mobile and web applications. TestMu AI cloud platform provides you various methods to upload your files on a real device like from playstore and appstore. Firebase App Distribution is another way to upload and test your apps on real devices. To learn more, refer to [Test Apps Installed via Firebase App Distribution](/support/docs/install-apps-from-firebase/).
 
 ## Next Steps
 

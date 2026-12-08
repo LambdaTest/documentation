@@ -24,8 +24,10 @@ const session = await client.sessions.create({
   lambdatestOptions: {
     build: 'my-build',
     name: 'my-test',
-    user: process.env.LT_USERNAME,
-    accessKey: process.env.LT_ACCESS_KEY,
+    'LT:Options': {
+      username: process.env.LT_USERNAME,
+      accessKey: process.env.LT_ACCESS_KEY,
+    },
   },
 });
 ```

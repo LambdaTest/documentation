@@ -4,11 +4,15 @@
 
 Real-Time Mobile App Testing allows you to test mobile applications directly on real devices in real time. It ensures that your app functions as intended, performs optimally, and provides a seamless user experience across various mobile operating systems such as Android and iOS. With TestMu AI, developers, testers, and QA professionals can interact with their mobile applications as end users would, on actual devices, without needing to manage an in-house device lab.
 
+**Plan requirement**
+
+The free plan includes 1 parallel session, limited 2-minute live sessions that renew each month, and 2 sessions of native app testing on emulators and simulators. Real devices, opened from **Switch to Real Devices**, are not part of the free plan or the Virtual Live plan: they need the Real Device Plus Live plan or an Enterprise plan. See [pricing](https://www.testmuai.com/pricing/) for the current plans.
+
 ## Launch the Virtual Machine
 
-- Navigate to the Real Time Testing section.
-- Select **Virtual Mobile** from the **App Testing** section.
-- To test your application, enter its URL or upload your application from your local machine and select your **Device** - Andoroid, iOS, or [ChromeOS](/support/docs/chrome-os-testing/), and its version.
+- From the left sidebar, open **Real Time**.
+- Under **App Testing**, select **Virtual Mobile**.
+- To test your application, enter its URL or upload your application from your local machine and select your **Device** - Android, iOS, or [ChromeOS](/support/docs/chrome-os-testing/), and its version.
 - Afterwards click on the **Start** button to initiate the testing process.
 
 ## Dashboard Walkthrough
@@ -28,4 +32,6 @@ The Real-Time Testing dashboard provides an intuitive interface for managing you
 
 - **Start Button :** Located on the right side of the URL field, this button initializes the testing session once you have chosen your device and browser configuration.
 
-Only the app owner (the user who uploaded the app to TestMu AI) can change an app’s visibility. The app name can be changed by either the owner or an admin of the organization.
+- Only the app owner (the user who uploaded the app to TestMu AI) can change its visibility settings. However, the app name can be changed by either the app owner or an organization admin.
+- Only organization admins have permission to delete applications uploaded by any member of the organization. Members with the User or Guest role can only delete their own uploaded applications.
+- Apps unused for 30 days are automatically removed from the dashboard. Using an app in any test resets its 30 days inactivity period.

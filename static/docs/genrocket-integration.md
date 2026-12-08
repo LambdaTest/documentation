@@ -72,7 +72,7 @@ Till now you have learnt how to set up your generators on GenRocket. Now, in ord
 
 >**Note:** The HyperExecute YAML configuration file is already present in the sample project that you have downloaded.
 
-Following two commands have been already added in the "[pre](/support/docs/deep-dive-into-hyperexecute-yaml/#14-predirectives-or-pre)" section of this HyperExecute Yaml.
+Following two commands have been already added in the "[pre](/support/docs/deep-dive-into-hyperexecute-yaml/#predirectives)" section of this HyperExecute Yaml.
 
 * In HyperExecute, every time the tests are run, a new environment is created, and gets destroyed as soon as the tests are completed.
 
@@ -88,7 +88,7 @@ mkdir /home/ltuser/.genrocket
 cp ******Profile.grp /home/ltuser/.genrocket
 ```
 
-* Once done, the [pre section](/support/docs/deep-dive-into-hyperexecute-yaml/#14-predirectives-or-pre) inside the HyperExecute YAML will look like as shown below (already present inside the sample project).
+* Once done, the [pre section](/support/docs/deep-dive-into-hyperexecute-yaml/#predirectives) inside the HyperExecute YAML will look like as shown below (already present inside the sample project).
 
 >**Note:** You will need to create a HyperExecute YAML configuration file specific to your project if you are not using the given sample project. In that case, the pre-section would remain the same however, other commands will need relevant changes. [Learn More](/support/docs/deep-dive-into-hyperexecute-yaml/).
 

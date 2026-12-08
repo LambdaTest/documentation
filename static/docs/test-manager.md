@@ -68,7 +68,7 @@ Start with [Set up your project](/support/docs/create-projects/) to create your 
 
 ### Is Test Manager free?
 
-Yes. TestMu AI offers a no-cost tier that includes core test case creation, management, and execution features. Paid plans unlock advanced AI-powered authoring, unlimited test runs, and priority support. See [Test Manager pricing](https://www.testmuai.com/pricing/?product=test-manager) for details.
+Yes. TestMu AI offers a no-cost tier that includes core test case creation, management, and execution features. Paid plans unlock advanced AI-powered authoring, unlimited test runs, and priority support. You can also try Test Manager Premium free for 7 days. See [Test Manager pricing](https://www.testmuai.com/pricing/?product=test-manager) for details.
 
 ### Can I import my existing test cases?
 

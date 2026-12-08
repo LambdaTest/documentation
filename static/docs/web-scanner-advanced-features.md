@@ -301,7 +301,7 @@ Cookies are available for **Visual UI** scans. Accessibility scans do not show t
 1. In the **Add URLs** step of a new scan, or the **Add URLs** section of the [scan editor](/support/docs/web-scanner-edit-clone-scans/), go to **Advanced Configurations**.
 2. Next to **Cookies**, click **Add Cookies**.
 
-3. In **Domain Name**, enter the domain the cookies belong to, without `www.`. For example, enter `example.com`, not `www.example.com`. If you include `www.`, the field shows "Please remove www. before entering the domain".
+3. In **Domain Name**, enter the domain the cookies belong to, without `www.`. For example, enter `example.com`, not `www.example.com`. If you include `www.`, the field shows "Please remove `www.` before entering the domain".
 4. In **Add Cookies**, enter the cookies as `name=value` pairs separated by `;`. For example:
 
 ```text
