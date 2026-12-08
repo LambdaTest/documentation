@@ -12,6 +12,7 @@ keywords:
  - Milestone Trends
  - Milestone drill down
  - Test run folder hierarchy
+ - Test case folder hierarchy
  - Execution Progress
  - Test Execution Burndown
  - Defects by Severity
@@ -241,7 +242,7 @@ This widget gives you a high-level view of test run health across your project, 
 
 ## Milestone Trends
 
-The Milestone Trends widget displays a stacked bar chart of milestones, with each bar broken down by test instance statuses from the associated test runs. You can drill into a milestone to see the results of individual test instances, or step down through your test run folders to find exactly which area of your suite is failing.
+The Milestone Trends widget displays a stacked bar chart of milestones, with each bar broken down by test instance statuses from the associated test runs. You can drill into a milestone to see the results of individual test instances, or step down through your test run folders and test case folders to find exactly which area of your suite is failing.
 
 <img loading="lazy" src={require('../assets/images/analytics/tms-milestone-trends-bars.webp').default} alt="Milestone Trends widget showing one stacked bar per milestone" width="900" height="392" className="doc_img"/>
 
@@ -265,25 +266,50 @@ Open the **three-dot menu** on the widget, select **Configure Widget**, and use 
 <img loading="lazy" src={require('../assets/images/analytics/tms-milestone-trends-display-options.webp').default} alt="Milestone Drill Down setting under Display Options in Configure Widget" width="900" height="265" className="doc_img"/>
 
 * **Instance List** (default) - clicking a milestone opens the list of test instances for that milestone.
-* **Test Run Folder Hierarchy** - clicking a milestone opens its top-level test run folders as bars, which you can keep drilling into.
+* **Test Run Folder Hierarchy** - clicking a milestone opens its top-level test run folders as bars, which you can keep drilling into, first through test run folders and then through test case folders.
 
 ### Drilling through test run folders
 
-With **Test Run Folder Hierarchy** selected, each click takes you one level deeper into your folder structure:
+With **Test Run Folder Hierarchy** selected, each click takes you one level deeper: first through your test run folders, then through the test case folders of those test runs, and finally to the list of test instances.
 
-* Every bar is a folder, and its value counts the test instances in that folder **and in all of its subfolders**.
-* A folder that has no subfolders is the end of the trail. Clicking it opens the test instance list for that folder.
-* The breadcrumb above the chart shows where you are, for example **All milestones › Regression › Checkout**. Select any entry in the trail to jump straight back to that level.
-* The level indicator on the right of the breadcrumb shows how deep you are and how much further the deepest branch goes, for example **Level 2 of 4 · folders**.
+* Every folder bar counts the test instances in that folder **and in all of its subfolders**.
+* Test runs that sit directly in the folder you opened, rather than in one of its subfolders, get a bar of their own. It is named after the test run and marked **≡**. At the first level, **≡** bars show test runs that are not in any folder.
+* Test runs with the same name share one **≡** bar. These bars are shown after the folder bars.
+* Because of this, the bars at a test run folder level always add up to the bar you clicked.
+* The breadcrumb above the chart shows where you are, for example **All milestones › Regression › Checkout**. Select any entry in the trail to jump straight back to that level. Hover over a **≡** entry to see whether that test run sits directly in a folder or has no folder.
+* The level indicator on the right of the breadcrumb shows how deep you are and what the bars are, for example **Level 3 · folders** for test run folders or **Level 5 · test case folders**.
 
-<img loading="lazy" src={require('../assets/images/analytics/tms-milestone-trends-folder-level.webp').default} alt="Milestone Trends widget drilled into a test run folder, with the breadcrumb and level indicator" width="900" height="387" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/analytics/tms-milestone-trends-run-bars.webp').default} alt="Milestone Trends drilled into a test run folder, showing a subfolder bar and two ≡ test run bars" width="900" height="301" className="doc_img"/>
 
-Individual test runs are not shown as bars. Drilling stops at the deepest folder, and the instance list opens from there.
+### Drilling through test case folders
 
-<img loading="lazy" src={require('../assets/images/analytics/tms-milestone-trends-instance-list.webp').default} alt="Test instance list opened from the deepest test run folder" width="900" height="232" className="doc_img"/>
+When you reach a test run folder that has no subfolders, or click a **≡** test run bar, the next level shows the test case folders of those test runs:
+
+* Test case folders start from the top of your test case repository. Click a folder that has subfolders to go one level deeper.
+* Test cases that are not in any folder are shown under **Untitled**.
+* A test case folder that has no subfolders is the end of the trail. Clicking it opens the test instance list.
+
+<img loading="lazy" src={require('../assets/images/analytics/tms-milestone-trends-case-folder-level.webp').default} alt="Milestone Trends drilled from a ≡ test run bar into its test case folders, with the breadcrumb and level indicator" width="900" height="301" className="doc_img"/>
+
+:::note
+If a test case folder holds test cases of its own and also has subfolders, the test cases held directly in it do not get a bar. The bars at that level can therefore add up to less than the folder you clicked. To see those test instances, switch **Milestone Drill Down** to **Instance List**.
+:::
+
+### Opening the test instance list
+
+The list opens from the last level of the trail and shows only the test instances on the path you drilled through, so its count matches the bar you clicked.
+
+* Click a status segment of the bar to open the list for that status only.
+* Click the bar's name below the bar to open the list with every status.
+
+<img loading="lazy" src={require('../assets/images/analytics/tms-milestone-trends-case-instance-list.webp').default} alt="Test instance list opened from the name of a test case folder bar, listing every status" width="900" height="218" className="doc_img"/>
 
 :::tip
-Prefer to see instance results straight away? Switch **Milestone Drill Down** back to **Instance List**. This is also how you reach test runs that sit directly inside a folder that has subfolders of its own.
+Prefer to see instance results straight away? Switch **Milestone Drill Down** back to **Instance List**.
+:::
+
+:::note
+On shared dashboard links you can drill through every level, but clicking a bar that would open the test instance list does nothing.
 :::
 
 ### Filtering by test run folder
@@ -300,7 +326,7 @@ This mirrors the **Test Case Folder Name** filter used elsewhere in Test Manager
 
 ### Value Proposition
 
-This widget helps you quickly assess milestone health, identify milestones with high failure rates, and monitor release readiness. By tracking status trends across milestones, you can spot regressions early and make data-driven decisions about testing effort. Drilling through your test run folders narrows a failing milestone down to the specific area of your suite responsible, without leaving the dashboard.
+This widget helps you quickly assess milestone health, identify milestones with high failure rates, and monitor release readiness. By tracking status trends across milestones, you can spot regressions early and make data-driven decisions about testing effort. Drilling through your test run folders and test case folders narrows a failing milestone down to the specific area of your suite responsible, without leaving the dashboard.
 
 ## Issue Summary
 
