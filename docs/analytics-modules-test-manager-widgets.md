@@ -275,7 +275,7 @@ With **Test Run Folder Hierarchy** selected, each click takes you one level deep
 * Every folder bar counts the test instances in that folder **and in all of its subfolders**.
 * Test runs that sit directly in the folder you opened, rather than in one of its subfolders, get a bar of their own. It is named after the test run and marked **≡**. At the first level, **≡** bars show test runs that are not in any folder.
 * Test runs with the same name share one **≡** bar. These bars are shown after the folder bars.
-* Because of this, the bars at a test run folder level always add up to the bar you clicked.
+* Because of this, the bars at a test run folder level add up to the bar you clicked.
 * The breadcrumb above the chart shows where you are, for example **All milestones › Regression › Checkout**. Select any entry in the trail to jump straight back to that level. Hover over a **≡** entry to see whether that test run sits directly in a folder or has no folder.
 * The level indicator on the right of the breadcrumb shows how deep you are and what the bars are, for example **Level 3 · folders** for test run folders or **Level 5 · test case folders**.
 
@@ -292,7 +292,7 @@ When you reach a test run folder that has no subfolders, or click a **≡** test
 <img loading="lazy" src={require('../assets/images/analytics/tms-milestone-trends-case-folder-level.webp').default} alt="Milestone Trends drilled from a ≡ test run bar into its test case folders, with the breadcrumb and level indicator" width="900" height="301" className="doc_img"/>
 
 :::note
-If a test case folder holds test cases of its own and also has subfolders, the test cases held directly in it do not get a bar. The bars at that level can therefore add up to less than the folder you clicked. To see those test instances, switch **Milestone Drill Down** to **Instance List**.
+If a test case folder holds test cases of its own and also has subfolders, the test cases held directly in it do not get a bar. The bars at that level can therefore add up to less than the folder you clicked. To see those test instances, switch **Milestone Drill Down** to **Instance List**, which lists every test instance in the milestone.
 :::
 
 ### Opening the test instance list
@@ -300,7 +300,7 @@ If a test case folder holds test cases of its own and also has subfolders, the t
 The list opens from the last level of the trail and shows only the test instances on the path you drilled through, so its count matches the bar you clicked.
 
 * Click a status segment of the bar to open the list for that status only.
-* Click the bar's name below the bar to open the list with every status.
+* On a bar at the last level, click its name below the bar to open the list with every status.
 
 <img loading="lazy" src={require('../assets/images/analytics/tms-milestone-trends-case-instance-list.webp').default} alt="Test instance list opened from the name of a test case folder bar, listing every status" width="900" height="218" className="doc_img"/>
 
