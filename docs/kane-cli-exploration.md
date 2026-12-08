@@ -39,7 +39,7 @@ Each project has **one exploration of one URL**. Every run adds to that explorat
 
 | You need | Why | How to check |
 |---|---|---|
-| kane-cli, signed in ([Installation](https://www.testmuai.com/docs/kane-cli-installation), [Authentication](/support/docs/kane-cli-authentication/)) | the explorer runs as you | `kane-cli whoami` |
+| kane-cli, signed in ([Installation](https://www.testmuai.com/docs/kane-cli-installation), [Authentication](https://www.testmuai.com/docs/kane-cli-authentication)) | the explorer runs as you | `kane-cli whoami` |
 | A Test Manager project for the exploration | the map and the tests belong to one project | `kane-cli projects list --search <name>`, or `kane-cli projects create "<name>"` |
 | Permission to create test cases in that project | the design jobs save tests and cases there | if you can't, the map still builds, but no tests are designed ([below](#no-tests-were-designed)) |
 | Credits | an exploration and each design job spend credits | `kane-cli balance` |
@@ -174,7 +174,7 @@ HyperExecute browsers ── LT tunnel ── your machine ── your app
    ```
 
    (`$LT_USERNAME` and `$LT_ACCESS_KEY` are your <BrandName /> username and access key: set them in your shell first.
-   [Where to find your access key](/support/docs/kane-cli-authentication/#where-to-find-your-access-key).) `--env ht-prod` is required.
+   [Where to find your access key](https://www.testmuai.com/docs/kane-cli-authentication#where-to-find-your-access-key).) `--env ht-prod` is required.
    Wait until LT says the tunnel is connected.
 3. In another terminal, explore through it:
 

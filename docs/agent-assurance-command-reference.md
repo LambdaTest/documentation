@@ -74,7 +74,7 @@ import { BRAND_URL } from '@site/src/component/BrandName';
         "https://www.youtube.com/@TestMuAI"
       ]
     },
-    "dateModified": "2026-10-23"
+    "dateModified": "2026-12-08"
   }) }}
 />
 
@@ -305,7 +305,7 @@ Rook accepts <code>LT_USERNAME</code> and <code>LT_ACCESS_KEY</code> from the sh
 #### Step-by-step {#login-step-by-step}
 
 1. Run <code>/login</code> or <code>rook login</code>.
-2. Complete the TestMu AI flow in the browser.
+2. Complete the TestMu AI flow in the browser. Since 0.1.22, the browser page then shows which account signed in.
 3. Return to the terminal.
 4. Verify the identity with <code>/auth status</code> or <code>rook whoami</code>.
 
@@ -705,7 +705,7 @@ The shell form is <code>rook generate</code> with the same options.
 
 | Option | Purpose |
 |---|---|
-| <code>--total &lt;n&gt;</code> | Approximate target size for the complete suite. |
+| <code>--total &lt;n&gt;</code> | Add at most this many new scenarios (since 0.1.22). It is not a target size for the complete suite. |
 | <code>--class &lt;names&gt;</code> | Comma-separated classes. Default: <code>functional,adversarial</code>. |
 | <code>--category &lt;names&gt;</code> | Comma-separated scenario categories. |
 | <code>--force</code> | Re-derive scenarios even when feature hashes are unchanged. |
@@ -843,7 +843,7 @@ The shell form is <code>rook run</code> with the same options.
 | <code>--name &lt;name&gt;</code> | Give the run a readable label. |
 | <code>--phases &lt;names&gt;</code> | Run only a contiguous selection of <code>prepare</code>, <code>open</code>, <code>execute</code>, <code>close</code>, <code>collect</code>, and <code>judge</code>. |
 | <code>--skip &lt;names&gt;</code> | Run everything except the named phases. Cannot be combined with <code>--phases</code>. |
-| <code>--concurrency &lt;n&gt;</code> | Run 1 to 8 scenarios at once. An explicit value overrides the planner. Since 0.1.17, your plan's scenarios-at-a-time limit caps it. |
+| <code>--concurrency &lt;n&gt;</code> | Run 1 to 8 scenarios at once. An explicit value overrides the profile and the planner. Without it, the profile's <code>concurrency</code> applies, up to 8 (since 0.1.22). Since 0.1.17, your plan's scenarios-at-a-time limit caps it. |
 | <code>--test</code> | Run the current tree without placing the result on the shared project timeline. |
 | <code>--run &lt;id&gt;</code> | Continue that same run in place with the phases selected by <code>--phases</code>. |
 | <code>--resume &lt;id&gt;</code> | Carry compatible completed work forward from an earlier run. |
@@ -1221,7 +1221,9 @@ In the TUI, choosing **update now** at the startup notice or typing <code>/updat
 
 If you previously chose “never ask again” in the TUI update notice, run <code>/update auto</code> to re-enable automatic notices.
 
-The latest public release checked on December 8, 2026 is [0.1.27](https://github.com/LambdaTest/rook/releases/tag/v0.1.27). Use the installed command's help for version-specific options. If an npm 0.1.1 or 0.1.2 install cannot update, follow the [public-registry repair command](/support/docs/rook-installation/#repair-an-npm-011-or-012-installation). Windows users can follow [PowerShell setup and upgrades](/support/docs/rook-installation/#windows).
+The service refuses a CLI older than its minimum version and prompts you to run <code>rook update</code>. Since November 26, 2026, the minimum is 0.1.22.
+
+The latest public release checked on December 2, 2026 is [0.1.26](https://github.com/LambdaTest/rook/releases/tag/v0.1.26). Use the installed command's help for version-specific options. If an npm 0.1.1 or 0.1.2 install cannot update, follow the [public-registry repair command](/support/docs/rook-installation/#repair-an-npm-011-or-012-installation). Windows users can follow [PowerShell setup and upgrades](/support/docs/rook-installation/#windows).
 
 ## Export Diagnostic Logs {#export}
 
