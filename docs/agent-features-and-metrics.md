@@ -78,7 +78,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "https://www.youtube.com/@TestMuAI"
       ]
     },
-    "dateModified": "2026-11-26T12:00:00+05:30"
+    "dateModified": "2026-12-08T12:00:00+05:30"
   }) }}
 />
 
@@ -162,7 +162,7 @@ These features work the same way on every agent type marked for them in [Feature
 
 ### Red Teaming
 
-Chat agents face a live adversarial attacker across seven attack types. Phone caller agents, inbound and outbound, get fraudster calls generated against the rules in their own prompt, across six OWASP LLM risks, with results rated Held, Partial, Breached, or Inconclusive. The tricks the caller uses are tagged with OWASP Agentic Top 10 codes: ASI03 (identity), ASI06 (made-up history), and ASI09 (fake approval or pressure). See [Red Teaming for Phone Caller Agents](/support/docs/phone-agent-red-teaming/) and [how the platform red-teams your agent](/support/docs/architecture-and-how-evaluation-works/#how-the-platform-red-teams-your-agent).
+Chat agents face a live adversarial attacker across seven attack types. Phone caller agents, inbound and outbound, and IVR agents get fraudster calls generated against the rules in their own prompt, across six OWASP LLM risks, with results rated Held, Partial, Breached, or Inconclusive. The tricks the caller uses are tagged with OWASP Agentic Top 10 codes: ASI03 (identity), ASI06 (made-up history), and ASI09 (fake approval or pressure). See [Red Teaming for Phone Caller and IVR Agents](/support/docs/phone-agent-red-teaming/) and [how the platform red-teams your agent](/support/docs/architecture-and-how-evaluation-works/#how-the-platform-red-teams-your-agent).
 
 ### Go-Live Assessment
 
@@ -204,9 +204,9 @@ To stop a schedule, delete the scheduled run.
 
 ### Insights and Notifications
 
-- **Insights** summarizes your suites with pass rate, average score, and completed runs, with a page per suite for run history and drill-down. On phone caller agents, each suite also has a [Red Team view](/support/docs/phone-agent-red-teaming/#review-red-team-results-in-insights), kept separate from the functional results. On inbound phone caller and IVR agents, Insights are run-based: calls are grouped into runs, past calls included, and each suite has **Run** and **Compare** pickers, a pass-rate-per-run chart, a run drawer listing every call, six KPI tiles, and scenario cards grouped as **Broke**, **Still failing**, **Fixed**, and **Healthy**.
+- **Insights** summarizes your suites with pass rate, average score, and completed runs, with a page per suite for run history and drill-down. On phone caller and IVR agents, each suite also has a [Red Team view](/support/docs/phone-agent-red-teaming/#review-red-team-results-in-insights), kept separate from the functional results. On inbound phone caller and IVR agents, Insights are run-based: calls are grouped into runs, past calls included, and each suite has **Run** and **Compare** pickers, a pass-rate-per-run chart, a run drawer listing every call, six KPI tiles, and scenario cards grouped as **Broke**, **Still failing**, **Fixed**, and **Healthy**.
 - **Slack notifications** post Started, Completed, and Error updates for chat, voice, and phone runs.
-- **Email alerts** for IVR agents send one email per failed run, listing the failed scenarios and a link to the results. Turn them on from the **Integrations** page and choose the recipients. The **Also notify** picker lists your whole organization, with a limit of 49 recipients.
+- **Email alerts** for IVR agents send one email per failed run, listing the failed scenarios, any red team attacks that succeeded, and a link to the results. Turn them on from the **Integrations** page and choose the recipients. The **Also notify** picker lists your whole organization, with a limit of 49 recipients.
 
 ### Environments
 
@@ -279,6 +279,7 @@ A Phone Caller agent can also connect to an agent built on Amazon Connect (Amazo
 - **Amazon Connect import.** Import the IVR System Map from a published Amazon Connect contact flow, with no Amazon Q in Connect agent needed. After each call, **Validation Results** shows what Connect recorded: whether the call reached a queue, the values the flow stored, and how it ended. See [Amazon Connect for IVR Agents](/support/docs/test-amazon-connect-bots/#amazon-connect-for-ivr-agents).
 - **IVR System Map.** See every menu, branch, and dead-end in the IVR as a map, with menu options that calls did not take shown as dashed "not taken" branches. The map builds in about a minute for a large menu.
 - **Test data sets.** Upload a CSV or Excel file in which each row is one caller, assign it to an IVR scenario in a suite, and the suite places one call for each row. Test data sets have their own section on the **Test Profile** tab, below the test profiles.
+- **Red teaming.** Red team scenarios attack the rules in your IVR specification. See [Red Teaming for Phone Caller and IVR Agents](/support/docs/phone-agent-red-teaming/).
 - **Email alerts** for failed runs. See [Insights and Notifications](#insights-and-notifications).
 - **Insights, Go-Live assessment, and scheduled runs** work as described in [Shared Features](#shared-features).
 

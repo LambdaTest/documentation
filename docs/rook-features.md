@@ -70,7 +70,7 @@ import { BRAND_URL } from '@site/src/component/BrandName';
         "https://www.youtube.com/@TestMuAI"
       ]
     },
-    "dateModified": "2026-10-13"
+    "dateModified": "2026-12-08"
   }) }}
 />
 
@@ -162,7 +162,7 @@ Useful run controls include:
 - <code>--only</code>, <code>--class</code>, <code>--category</code>, and <code>--tag</code> for deterministic selection.
 - <code>--profile</code> to override the active profile for one run.
 - <code>--name</code> to label the run.
-- <code>--concurrency 1..8</code> to control simultaneous target calls; the default is one unless the planner proposes another value.
+- <code>--concurrency 1..8</code> to control simultaneous target calls. Without it, the profile's <code>concurrency</code> applies, then the planner's proposal, otherwise one.
 - <code>--test</code> to test the current dirty tree without adding the run to the shared project timeline.
 - <code>--phases prepare,open,execute,close</code> to stop before delayed evidence collection, then <code>--run &lt;run-id&gt; --phases collect,judge</code> to continue that run in place.
 - <code>--skip</code> to omit a phase suffix when a verdict or collected evidence is intentionally not needed yet.
