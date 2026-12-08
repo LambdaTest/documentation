@@ -115,7 +115,7 @@ To unlock this feature, purchase or upgrade to the required [plan](https://www.t
 
 **Step 2:** Open **Device Controls** in the session toolbar. The same feature is labeled **Low Power Mode** on iOS and **Battery Saver Mode** on Android.
 
-<img loading="lazy" src={require('../assets/images/real-device-app-testing/low-power-mode-device-controls-ios.png').default} className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/real-device-app-testing/low-power-mode-device-controls-ios.png').default} alt="Device Controls in the session toolbar showing the Low Power Mode toggle on iOS" className="doc_img"/>
 
 **Step 3:** Turn the toggle **On** to enable it on the device. Turn it **Off** at any time to restore normal power behavior.
 
