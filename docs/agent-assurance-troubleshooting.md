@@ -76,7 +76,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "https://www.youtube.com/@TestMuAI"
       ]
     },
-    "dateModified": "2026-10-23"
+    "dateModified": "2026-12-08"
   }) }}
 />
 
@@ -142,6 +142,10 @@ rook.cmd --version
 If the shim exists but is not found, add the printed npm prefix to your **user PATH**, then reopen PowerShell. If installation is missing, follow [Windows setup](/support/docs/rook-installation/#windows). A `rook.ps1 cannot be loaded` error does not require weakening the machine's execution policy: use `rook.cmd`. Do not run the Bash installer in native PowerShell; there is no public `install.ps1`.
 
 Keep Rook, Node.js, the checkout, and local target processes in the same environment. A Windows installation and a WSL installation are separate; see [WSL setup](/support/docs/rook-installation/#windows-wsl).
+
+### Rook refuses an older CLI version
+
+The service refuses a CLI older than its minimum version and prompts you to run `rook update`. Since November 26, 2026, the minimum is 0.1.22. Run `rook update`, then check `rook --version`. See [/update](/support/docs/agent-assurance-command-reference/#update).
 
 ### npm reports a Node.js engine error
 
@@ -371,6 +375,8 @@ Inspect the CLI outcome, <code>run.yaml</code> plan and phases, <code>report.yam
 ### Why is Unable to Verify not Fail?
 
 It means Rook did not have evidence to decide. Marking it Fail would claim the agent violated a criterion that the harness never observed. Improve observation, then rerun.
+
+Since 0.1.22, each Unable to Verify result names its reason, such as an agent timeout, an unreachable agent, or a judge fault, and `rook run` groups these results by who needs to act: the agent, Rook, or the scenario. Fix the part the group names before you rerun.
 
 ### The agent says it created something, but Rook cannot verify it
 
