@@ -169,7 +169,15 @@ pipelines:
           ./hyperexecute --user <your_user_name> --key <your_access_key> --config <your_yaml_file_path>
 ```
 
-### 5. Run Your Job
+- **stages:** Lists the stages of the pipeline. This example has one stage, `test`.
+- **hyperexecute:** The job that runs your tests. It runs in the `test` stage on the `ubuntu:latest` image.
+- **rules:** Runs the job on pushes to the default branch. Change the condition to run it on other branches or on merge requests.
+- **before_script:** Installs curl, downloads the Linux build of the HyperExecute CLI and makes it executable.
+- **script:** Runs the HyperExecute CLI with your <BrandName /> username and access key, read from the masked variables, and the path of the YAML file created for HyperExecute. For every flag the CLI accepts, see the [HyperExecute CLI guide](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/).
+
+To start the HyperExecute job before slower jobs in earlier stages finish, see [GitLab CI stages and needs](https://www.testmuai.com/blog/gitlab-ci-stages/).
+
+### 6. Run Your Job
 - To commit your changes and run your job, click the **Commit Changes** button.
 <p></p>
 <img loading="lazy" src={require('../assets/images/hyperexecute/integration/ci-cd/gitlab/new_yaml_file.png').default} alt="Create New Project" width="" height=""/>
