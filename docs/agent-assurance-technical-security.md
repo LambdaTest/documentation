@@ -76,7 +76,7 @@ Storage data residency and the model inference region are configurable under Ent
 | Run evidence and artifacts | `.testmuai/rook/` | On a recorded run | Normal runs record to the hosted timeline. `--test` runs stay local. |
 | Secrets, credentials, keys | `~/.testmuai/rook/` | Not synced | Never part of a sync |
 | Session transcripts | `~/.testmuai/rook/sessions/` | No | Only if you export them for support |
-| Operational telemetry | Not stored locally | Yes, by default | Background events. Turn off with `ROOK_TELEMETRY=off` or the `telemetry` setting. |
+| Operational telemetry | Not stored locally | Yes, by default | Background events and, since 0.1.27, the error messages of failed commands with recognised credentials removed, including from CI. Turn off with `ROOK_TELEMETRY=off` or the `telemetry` setting. |
 
 ### Controls
 
