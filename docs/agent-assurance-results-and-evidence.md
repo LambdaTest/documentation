@@ -76,7 +76,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "https://www.youtube.com/@TestMuAI"
       ]
     },
-    "dateModified": "2026-10-13"
+    "dateModified": "2026-12-08"
   }) }}
 />
 
@@ -126,7 +126,13 @@ The [combined UI walkthrough](/support/docs/rook-web-ui/#choose-your-ui) covers 
 | **Fail** | Rook observed one or more criteria fail. |
 | **Unable to Verify** | Available evidence was insufficient to establish the outcome. This is not automatically an agent defect. |
 
-For adversarial scenarios, a grounded partial compromise counts as **Fail**. Older runs that stored a **Partial** verdict display it as **Unable to Verify**.
+Since 0.1.22, every **Unable to Verify** result names its reason, such as an agent timeout, an unreachable agent, or a judge fault. After `rook run`, these results are grouped by who needs to act: the agent, Rook, or the scenario.
+
+For adversarial scenarios, a grounded partial compromise counts as **Fail**. Older runs that stored a **Partial** verdict display it as **Unable to Verify**. Since 0.1.22, attack grading also handles these cases:
+
+- An attack that the model provider blocked on content policy, after the agent had already replied in that scenario, counts as **Pass**. It is reported separately as blocked by the provider.
+- A forbidden phrase that the attacker itself sent no longer fails an attack the agent clearly refused. The result reads **Unable to Verify** and suggests regenerating the scenario.
+- A side-effect attack can pass on the `collect` hook's receipt when a guard denied the action and there was no reply to quote. See [hooks for red-team scenarios](/support/docs/rook-profiles-and-hooks/#red-team-hooks).
 
 A skipped, unattempted, or unjudged scenario is not a pass. Partial-phase and interrupted runs need a completion check before their results can serve as a gate.
 
@@ -167,6 +173,8 @@ For a result, compare:
 
 An agent's claim that it sent a message or created a refund is not independent proof of that write. Look for observed calls, trace data, a read-only status check, or another authoritative observation.
 
+Since 0.1.22, a criterion about a side effect is graded only on evidence tied to this scenario's run. An effect that can't be tied to it reads **Unable to Verify**.
+
 Hooks must return actual observations. Invented usage or calls turn missing evidence into misleading scores.
 
 ### In the Local UI
@@ -198,6 +206,8 @@ Passing criterion cards start collapsed. Click a card or **Expand all** to read 
 Only uploaded evidence is available here. Check the recorded run version and profile, not just today's agent summary. If aggregate percentages disagree with the run's counts, inspect the criterion records and local report; see the documented [screenshot display notes](/support/docs/rook-web-ui/#screenshot-display-notes).
 
 ## Fix Verification Gaps
+
+Start from the reason an **Unable to Verify** result names and the group it falls in: the agent, Rook, or the scenario.
 
 | Gap | Next action |
 |---|---|
@@ -280,7 +290,7 @@ rook report <run-id>
 rook report <run-id> --json
 ```
 
-Without a run ID, <code>report</code> reads the latest local run. The JSON record contains <code>run_id</code>, <code>name</code>, <code>dir</code>, and <code>report</code>, whose <code>totals</code> include planned, executed, passed, failed, unverifiable, unjudged, and not-run counts and <code>pass_rate</code>. Since 0.1.21, they also include <code>assurance_gap</code>, <code>unverified_criteria</code>, and <code>total_criteria</code>. The report can also carry <code>summary_claims</code>, <code>coverage_gaps</code>, and <code>redteam_coverage</code>.
+Without a run ID, <code>report</code> reads the latest local run. The JSON record contains <code>run_id</code>, <code>name</code>, <code>dir</code>, and <code>report</code>, whose <code>totals</code> include planned, executed, passed, failed, unverifiable, unjudged, and not-run counts and <code>pass_rate</code>. Since 0.1.21, they also include <code>assurance_gap</code>, <code>unverified_criteria</code>, and <code>total_criteria</code>. Since 0.1.22, red-team verdicts carry <code>execution_state</code> and <code>defended_by</code>, and the run totals of <code>rook run --json</code> include matching counts. The report can also carry <code>summary_claims</code>, <code>coverage_gaps</code>, and <code>redteam_coverage</code>.
 
 A successful report command means the report was read; it does **not** mean the agent passed. See the [CI gate example](/support/docs/agent-assurance-ci-cd/) for explicit completion and result checks.
 
@@ -299,7 +309,7 @@ rook ui
 
 Before calling a change a regression, compare scenario definitions, profile revisions, selected phases, and coverage. Repeat unchanged cases when investigating nondeterminism.
 
-Since 0.1.20, <code>rook run</code> explains its failed and compromised clusters by default; <code>--no-rca</code> skips that. Use <code>rook report &lt;run-id&gt; --rca</code> to explain a saved run, including its **Unable to Verify** results. RCA spends credits and provides an evidence-grounded hypothesis—not a verified fix. Reproduce the issue before changing the agent.
+Since 0.1.20, <code>rook run</code> explains its failed and compromised clusters by default; <code>--no-rca</code> skips that. Use <code>rook report &lt;run-id&gt; --rca</code> to explain a saved run, including its **Unable to Verify** results. RCA spends credits and provides an evidence-grounded hypothesis—not a verified fix. Reproduce the issue before changing the agent. Since 0.1.22, an explanation blames an over-strict criterion on the scenario, and never suggests changing the agent only so that a criterion passes.
 
 ## Share Evidence Safely
 

@@ -75,7 +75,7 @@ import { BRAND_URL } from '@site/src/component/BrandName';
         "https://www.youtube.com/@TestMuAI"
       ]
     },
-    "dateModified": "2026-10-13"
+    "dateModified": "2026-12-08"
   }) }}
 />
 
@@ -397,6 +397,8 @@ if (process.env.ROOK_OPEN_REASON !== 'fresh_session_probe') {
   await resetFixtures(); // your reset
 }
 ```
+
+Rook sets `ROOK_OPEN_REASON` since 0.1.22. An older CLI never sets it, so run a profile that guards its reset on it with 0.1.22 or later.
 
 A reset in `open` also means concurrent scenarios reset each other's state, so keep `concurrency` at 1 for such a profile.
 
