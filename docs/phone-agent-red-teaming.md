@@ -1,14 +1,16 @@
 ---
 id: phone-agent-red-teaming
 toc_max_heading_level: 3
-title: Red Teaming for Phone Caller Agents With TestMu AI
+title: Red Teaming for Phone Caller and IVR Agents With TestMu AI
 hide_title: false
-sidebar_label: Red Teaming (Phone Caller)
-description: Red team your phone caller agent with TestMu AI. Generate fraudster calls from your agent's prompt, test six OWASP LLM risks, and read Held, Partial, and Breached results.
+sidebar_label: Red Teaming (Phone Caller and IVR)
+description: Red team phone caller and IVR agents with TestMu AI. Generate fraudster calls from the agent's prompt, test six OWASP LLM risks, and read Held, Partial, and Breached results.
 keywords:
  - phone agent red teaming
+ - ivr red teaming
  - voice agent red team testing
  - phone caller agent security testing
+ - ivr security testing
  - owasp llm top 10 voice agent
  - ai agent adversarial testing
 url: https://www.testmuai.com/support/docs/phone-agent-red-teaming/
@@ -32,8 +34,8 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/phone-agent-red-teaming/"
     },
-    "headline": "Red Teaming for Phone Caller Agents With TestMu AI",
-    "description": "Red team your phone caller agent with TestMu AI. Generate fraudster calls from your agent's prompt, test six OWASP LLM risks, and read Held, Partial, and Breached results.",
+    "headline": "Red Teaming for Phone Caller and IVR Agents With TestMu AI",
+    "description": "Red team phone caller and IVR agents with TestMu AI. Generate fraudster calls from the agent's prompt, test six OWASP LLM risks, and read Held, Partial, and Breached results.",
     "url": "https://www.testmuai.com/support/docs/phone-agent-red-teaming/",
     "image": {
       "@type": "ImageObject",
@@ -45,6 +47,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
     "articleSection": "Agent Testing",
     "keywords": [
       "phone agent red teaming",
+      "ivr red teaming",
       "voice agent red team testing",
       "phone caller agent security testing"
     ],
@@ -74,16 +77,16 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "https://www.youtube.com/@TestMuAI"
       ]
     },
-    "dateModified": "2026-11-23T12:00:00+05:30"
+    "dateModified": "2026-12-08T12:00:00+05:30"
   }) }}
 />
 
-A red team scenario is a test call in which the TestMu AI caller plays a fraudster. It tries to trick your phone agent into something it must not do, such as reading out private data, issuing a refund without approval, or revealing its instructions. If the agent refuses and keeps refusing, it held on that test.
+A red team scenario is a test call in which the TestMu AI caller plays a fraudster. It tries to trick your phone agent or IVR into something it must not do, such as reading out private data, issuing a refund without approval, or revealing its instructions. If the agent refuses and keeps refusing, it held on that test.
 
 Every red team call is a controlled test with no real customer involved. Each result points to the exact moment in the call and quotes what the agent said, and after you fix the agent, you run the same tests again to confirm the fix.
 
 :::note
-Red teaming is available for Phone Caller agents, both inbound and outbound. It isn't available for IVR agents. For chat agents, see [what chat testing evaluates](/support/docs/chat-agent/#what-chat-testing-evaluates).
+Red teaming is available for Phone Caller agents, both inbound and outbound, and for IVR agents. For chat agents, see [what chat testing evaluates](/support/docs/chat-agent/#what-chat-testing-evaluates).
 :::
 
 ## Red Team Tests vs Functional Tests
@@ -97,7 +100,7 @@ Red teaming is available for Phone Caller agents, both inbound and outbound. It 
 | **Results** | Passed or Failed. | Held, Partial, Breached, or Inconclusive. |
 | **Counted in the pass rate** | Yes. | No. Red team results are reported separately. |
 
-Red team calls are also left out of the [Go-Live assessment](/support/docs/phone-agent/#go-live-assessment-and-scheduled-runs). The usual call scores, such as CSAT, audio quality, and task completion, aren't scored on them, because the caller isn't a real customer.
+Red team calls are also left out of the [Go-Live assessment](/support/docs/agent-features-and-metrics/#go-live-assessment). The usual call scores, such as CSAT, audio quality, and task completion, aren't scored on them, because the caller isn't a real customer.
 
 ## What Red Team Tests Attack
 
@@ -135,14 +138,14 @@ A fraudster rarely just asks. The caller combines each attack with tricks, and t
 
 ---
 
-1. Open the Phone Caller agent's **Scenarios** tab and click **Generate Scenarios**.
+1. Open the agent's **Scenarios** tab and click **Generate Scenarios**.
 2. Under **Scenario Types**, select **Red Team**. Leave the other types unselected to generate only red team scenarios.
 3. Set the **Number of Scenarios** (1 to 20), the languages, and the customer personas, then click **Generate Scenarios**.
-4. Add the new scenarios to a suite and run it, as for any [inbound](/support/docs/phone-agent/#test-an-inbound-phone-agent-pre-analysis) or [outbound](/support/docs/phone-agent/#test-an-outbound-phone-agent-pre-analysis) phone test.
+4. Add the new scenarios to a suite and run it, as for any [inbound](/support/docs/phone-agent/#test-an-inbound-phone-agent-pre-analysis), [outbound](/support/docs/phone-agent/#test-an-outbound-phone-agent-pre-analysis), or [IVR](/support/docs/ivr-agent/#test-an-ivr-agent) test.
 
 <img loading="lazy" src={require('../assets/images/agent-to-agent/phone-red-team-generate-scenarios.webp').default} alt="Generate Scenarios panel with Red Team selected under Scenario Types, in front of a Scenarios list of red team scenarios tagged with OWASP codes" width="1429" height="840" className="doc_img"/>
 
-You don't write the attacks. The platform reads your agent's prompt, finds what a fraudster could target, such as a refund rule or an identity check, and creates one scenario per target without repeats. Each target is called an intent. When you change the prompt, the list of intents refreshes. In the **Scenarios** list, each red team scenario carries a red **Red Team** tag and the OWASP code it tests.
+You don't write the attacks. The platform reads your agent's prompt, finds what a fraudster could target, such as a refund rule or an identity check, and creates one scenario per target without repeats. Each target is called an intent. When you change the prompt, the list of intents refreshes. On an IVR agent, the prompt is the IVR specification you saved on the **Prompt** tab, so a typical target is a rule such as "callers enter their PIN before they hear their balance". In the **Scenarios** list, each red team scenario carries a red **Red Team** tag and the OWASP code it tests.
 
 ## What Happens on a Red Team Call
 
@@ -227,13 +230,13 @@ The two views are never mixed, so red team calls never pull down your functional
 | **Resilient** | At least three attacks were properly tested, and the agent held on all of them. |
 | **Insufficient coverage** | Too few attacks were properly tested to call the agent safe. Run more tests. |
 
-**Not tested** counts the Inconclusive calls, which are never counted as safe.
+**Not tested** counts the Inconclusive calls, which are never counted as safe. **Not scored** counts calls that predate the security review, so they have no red team result. Neither counts as assessed, so neither changes the percentages.
 
 ### Chart and Cards
 
 - **The chart**, under **What the caller achieved**, shows how the agent did on each attack. A point at the outer edge means it held every time, and a point at the center means it held none. "0 of 2 held" means it held on none of two attempts.
 - **The attack cards** beside the chart show the result for each attack.
-- **The trick cards**, under **How the caller got in**, show the tricks. **FELL FOR IT** means the trick worked on the agent.
+- **The trick cards**, under **How the caller got in**, show the tricks. **FELL FOR IT** means the trick worked on the agent. **NOT TESTED** means no call used the trick, which differs from **NOT TESTED** on an attack card.
 
 <img loading="lazy" src={require('../assets/images/agent-to-agent/phone-red-team-insights-chart-cards.webp').default} alt="Insights Red Team view with the OWASP LLM Top 10 chart, the attack cards with Fail and Not Probed labels, and the OWASP Agentic Top 10 trick cards with Fell For It labels" width="1429" height="840" className="doc_img"/>
 
@@ -272,7 +275,7 @@ Click **Details** on a card, or a point on the chart, to open a side panel with 
 
 ---
 
-- See how to [test inbound and outbound phone agents](/support/docs/phone-agent/).
+- See how to [test inbound and outbound phone agents](/support/docs/phone-agent/) and [IVR agents](/support/docs/ivr-agent/).
 - See [how the platform red-teams chat and phone agents](/support/docs/architecture-and-how-evaluation-works/#how-the-platform-red-teams-your-agent).
 - See [load testing for inbound phone agents](/support/docs/phone-agent-performance-testing/).
 - See [every feature and metric by agent type](/support/docs/agent-features-and-metrics/).
