@@ -67,7 +67,7 @@ Run Rook from the intended workspace. The current directory selects the local .t
 
 ### rook ask {#rook-ask}
 
-Use rook ask to ask a question or describe a testing task in natural language. This is Rook's own model-backed operation and can spend Rook credits; it is different from asking a coding assistant that has loaded the Rook skill.
+Use rook ask to ask a question or describe a testing task in natural language. This is Rook's own model-backed operation and can spend Agent Assurance credits; it is different from asking a coding assistant that has loaded the Rook skill.
 
 #### Syntax {#rook-ask-syntax}
 
@@ -569,7 +569,7 @@ The shell form uses rook profile with the same subcommands and options. Pipe a c
 | /profile fix [id] | Run a broken profile, diagnose the response or error, and repair its scripts. Add --what when you already know what changed. |
 | /profile test [id] | Invoke once without a model rewrite, show what came back, and update observed capabilities when it succeeds. |
 
-add, fix, and test also accept --yes, repeatable --allow, --json, and --verbose. All three can invoke the real target. Inspect write-capable calls and use a reply-only test goal before approving them. Profile authoring/repair can spend Rook credits; a profile test can still incur target-provider costs. Use broad approval only within a reviewed, command-scoped task.
+add, fix, and test also accept --yes, repeatable --allow, --json, and --verbose. All three can invoke the real target. Inspect write-capable calls and use a reply-only test goal before approving them. Profile authoring/repair can spend Agent Assurance credits; a profile test can still incur target-provider costs. Use broad approval only within a reviewed, command-scoped task.
 
 Profile creation writes one or more .mjs scripts and maps them to prepare, open, execute, close, or collect. execute is required. Rook reads credential-shaped values from local environment variables and refuses literal assignments in generated scripts.
 
@@ -714,7 +714,7 @@ The shell form is rook run with the same options.
 | Option | Purpose |
 |---|---|
 | --only &lt;ids&gt; | Run only comma-separated scenario IDs. |
-| --class &lt;names&gt; | Filter by functional, non_functional, or adversarial. |
+| --class &lt;names&gt; | Filter by functional or adversarial. non_functional is coming soon and runs nothing. |
 | --category &lt;names&gt; | Filter by comma-separated categories. |
 | --tag &lt;names&gt; | Filter by comma-separated tags. |
 | --profile &lt;ref&gt; | Override the active profile for this run. |
@@ -817,7 +817,7 @@ Use this when you already have a failed run and want to understand its failure c
 rook report <run-id> --json
 ```
 
-**2. Approve and run RCA.** Review the analysis scope and approve the additional Rook credit use. RCA can inspect source and use permitted verification tools; allow only the operations you have reviewed. Then request analysis for that same run:
+**2. Approve and run RCA.** Review the analysis scope and approve the additional Agent Assurance credit use. RCA can inspect source and use permitted verification tools; allow only the operations you have reviewed. Then request analysis for that same run:
 
 ```bash
 rook report <run-id> --rca
@@ -1078,7 +1078,7 @@ In the TUI, choosing **update now** at the startup notice or typing /update clos
 
 If you previously chose “never ask again” in the TUI update notice, run /update auto to re-enable automatic notices.
 
-The latest public release checked on November 13, 2026 is [0.1.20](https://github.com/LambdaTest/rook/releases/tag/v0.1.20). Use the installed command's help for version-specific options. If an npm 0.1.1 or 0.1.2 install cannot update, follow the [public-registry repair command](/support/docs/rook-installation/#repair-an-npm-011-or-012-installation). Windows users can follow [PowerShell setup and upgrades](/support/docs/rook-installation/#windows).
+The latest public release checked on December 2, 2026 is [0.1.26](https://github.com/LambdaTest/rook/releases/tag/v0.1.26). Use the installed command's help for version-specific options. If an npm 0.1.1 or 0.1.2 install cannot update, follow the [public-registry repair command](/support/docs/rook-installation/#repair-an-npm-011-or-012-installation). Windows users can follow [PowerShell setup and upgrades](/support/docs/rook-installation/#windows).
 
 ## Export Diagnostic Logs {#export}
 
@@ -1138,9 +1138,9 @@ Keep stdout and stderr separate when saving JSON: do not use 2>&amp;1 for a mach
 
 ## Exit Codes
 
-Process success and agent quality are separate. Do not use the older 0/1/2/3/4 mapping as a release gate: the current run/report paths can return success when an outcome or report was produced, even if its verdicts require attention.
+Process success and agent quality are separate. Since 0.1.26, rook run exits 2 when the run finished and at least one scenario failed, including an attack the agent was compromised by, and prints one line on stderr with the count and run ID. A run whose only problems are Unable to Verify results still exits 0, so a zero exit is not a release gate on its own.
 
-Treat a non-zero exit as command failure. After a successful run --json, require ok: true, halted: false, a report, and the expected completed and passed counts. Reject missing, discarded, partial, or unverifiable results according to your release policy. A report --json success only confirms the stored report was read.
+Treat any other non-zero exit as command failure: 3 means sign-in is needed, 4 means the account is out of Agent Assurance credits, and 1 covers everything else. After run --json exits 0 or 2, require ok: true, halted: false, a report, and the expected completed and passed counts. Reject missing, discarded, partial, or unverifiable results according to your release policy. A report --json success only confirms the stored report was read.
 
 See the [tested CI gate](/support/docs/agent-assurance-ci-cd/#gate-on-completion-and-verdicts) for an example.
 

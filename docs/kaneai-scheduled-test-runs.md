@@ -151,6 +151,8 @@ In this documentation, you will learn how to create a scheduled test run using p
 
 :::info Which settings a schedule shows
 A schedule made of **Classic** test cases shows the full Advanced Configurations panel. A schedule whose test cases are all **New Experience**, on Chrome desktop or a mobile app, can use Evidence Reporting, which shows a shorter **Test Configurations** panel with [Self-maintenance](/support/docs/kaneai-healing-and-dynamic-test/) instead. Retry on Failure is available in both.
+
+In a new Evidence Reporting schedule, [Adaptive Heal](/support/docs/kaneai-healing-and-dynamic-test/#adaptive-heal) is on by default for Chrome desktop tests. Existing schedules keep the settings they were saved with. If you turn on **Email Evidence Report link** under **Reports**, the recipients get a link to that run's Evidence Report after every scheduled run.
 :::
 
 <img loading="lazy" src={require('../assets/images/kane-ai/features/schedule-tests/5.png').default} alt="testing"  className="doc_img" />
@@ -200,6 +202,8 @@ In the **Build Parameters** box, define the concurrency for the tests. Click **A
 
 :::info Which settings a schedule shows
 A schedule made of **Classic** test cases shows the full Advanced Configurations panel. A schedule whose test cases are all **New Experience**, on Chrome desktop or a mobile app, can use Evidence Reporting, which shows a shorter **Test Configurations** panel with [Self-maintenance](/support/docs/kaneai-healing-and-dynamic-test/) instead. Retry on Failure is available in both.
+
+In a new Evidence Reporting schedule, [Adaptive Heal](/support/docs/kaneai-healing-and-dynamic-test/#adaptive-heal) is on by default for Chrome desktop tests. Existing schedules keep the settings they were saved with. If you turn on **Email Evidence Report link** under **Reports**, the recipients get a link to that run's Evidence Report after every scheduled run.
 :::
 
 <img loading="lazy" src={require('../assets/images/kane-ai/features/schedule-tests/5.png').default} alt="Scheduling a KaneAI test run"  className="doc_img" />

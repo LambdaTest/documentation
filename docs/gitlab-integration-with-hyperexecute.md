@@ -78,13 +78,13 @@ import VerifiedTag from '@site/src/component/verifiedTag';
     "hasPart": [
       {
         "@type": "SoftwareSourceCode",
-        "name": "Below is a sample of GitLab YAML created for your reference",
+        "name": "Sample .gitlab-ci.yml for HyperExecute",
         "codeSampleType": "code snippet",
-        "programmingLanguage": "Shell",
-        "text": "## Define the image to use (adjust for macOS if needed)\nimage: ubuntu:latest\n\n## Define pipelines (can have multiple pipelines)\npipelines:\n  ## Default pipeline (can be named differently)\n  default:\n    ## Branches to trigger this pipeline on (adjust as needed)\n    branches:\n      - master\n\n    ## Define steps in the pipeline\n    steps:\n      ## Download Hyperexecute CLI (descriptive name)\n      - name: Download Hyperexecute CLI\n        script: |\n          wget https://downloads.lambdatest.com/hyperexecute/darwin/hyperexecute\n          chmod u+x hyperexecute\n\n      ## Run Hyperexecute tests (descriptive name)\n      - name: Run Hyperexecute Tests\n        script: |\n          ./hyperexecute --user <your_user_name> --key <your_access_key> --config <your_yaml_file_path>"
+        "programmingLanguage": "YAML",
+        "text": "stages:\n  - test\n\nhyperexecute:\n  stage: test\n  image: ubuntu:latest\n  rules:\n    # Run on the default branch (adjust as needed)\n    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH\n  before_script:\n    # ubuntu:latest does not ship curl, so install it first\n    - apt-get update && apt-get install -y curl ca-certificates\n    # Download the Linux HyperExecute CLI and make it executable\n    - curl -fsSL https://downloads.lambdatest.com/hyperexecute/linux/hyperexecute -o hyperexecute\n    - chmod +x hyperexecute\n  script:\n    # LT_USERNAME and LT_ACCESS_KEY come from the masked CI/CD variables added in step 4\n    # Replace <your_yaml_file_path> with the path of your HyperExecute YAML file\n    - ./hyperexecute --user \"$LT_USERNAME\" --key \"$LT_ACCESS_KEY\" --config <your_yaml_file_path>"
       }
     ],
-    "dateModified": "2026-09-09T19:10:37+05:30"
+    "dateModified": "2026-12-04T12:00:00+05:30"
   }) }}
 />
 
@@ -127,7 +127,19 @@ To connect your external repository by URL, fill in the required information in 
 <img loading="lazy" src={require('../assets/images/hyperexecute/integration/ci-cd/gitlab/connect_gitlab_by_url.png').default} alt="Create New Project" width="" height=""/>
 
 
-### 4. Configure the Pipeline
+### 4. Add Your Credentials as CI/CD Variables
+
+Keep your <BrandName /> username and access key out of the pipeline file. Store them as project variables, and the pipeline reads them at run time.
+
+- In your GitLab project, go to **Settings** > **CI/CD**, expand **Variables**, and click **Add variable**. You need the Maintainer role.
+- Add a variable with the key `LT_USERNAME` and your <BrandName /> username as the value.
+- Add a variable with the key `LT_ACCESS_KEY` and your <BrandName /> access key as the value.
+- Keep the visibility of both variables at **Masked**, the default, so GitLab shows `[MASKED]` in job logs instead of the value. GitLab can mask a value only when it is a single line with no spaces and at least 8 characters long. If your username is shorter than 8 characters, set `LT_USERNAME` to **Visible** and keep `LT_ACCESS_KEY` masked.
+- If you also select **Protect variable**, the variables are passed only to pipelines that run on protected branches or tags, such as your default branch.
+
+To find your username and access key, see [how to get your username and access key](/support/docs/hyperexecute-how-to-get-my-username-and-access-key/).
+
+### 5. Configure the Pipeline
 - To configure the new pipeline that you just created, click the **Configure Pipeline** button in the center of the page.
 <img loading="lazy" src={require('../assets/images/hyperexecute/integration/ci-cd/gitlab/configure_gitlab.png').default} alt="Create New Project" width="" height=""/>
 
@@ -143,30 +155,26 @@ Below is a sample of GitLab YAML created for your reference:
 
 <VerifiedTag value="Verified" />
 
-```bash
-## Define the image to use (adjust for macOS if needed)
-image: ubuntu:latest
+```yaml title=".gitlab-ci.yml"
+stages:
+  - test
 
-## Define pipelines (can have multiple pipelines)
-pipelines:
-  ## Default pipeline (can be named differently)
-  default:
-    ## Branches to trigger this pipeline on (adjust as needed)
-    branches:
-      - master
-
-    ## Define steps in the pipeline
-    steps:
-      ## Download Hyperexecute CLI (descriptive name)
-      - name: Download Hyperexecute CLI
-        script: |
-          wget https://downloads.lambdatest.com/hyperexecute/darwin/hyperexecute
-          chmod u+x hyperexecute
-
-      ## Run Hyperexecute tests (descriptive name)
-      - name: Run Hyperexecute Tests
-        script: |
-          ./hyperexecute --user <your_user_name> --key <your_access_key> --config <your_yaml_file_path>
+hyperexecute:
+  stage: test
+  image: ubuntu:latest
+  rules:
+    # Run on the default branch (adjust as needed)
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  before_script:
+    # ubuntu:latest does not ship curl, so install it first
+    - apt-get update && apt-get install -y curl ca-certificates
+    # Download the Linux HyperExecute CLI and make it executable
+    - curl -fsSL https://downloads.lambdatest.com/hyperexecute/linux/hyperexecute -o hyperexecute
+    - chmod +x hyperexecute
+  script:
+    # LT_USERNAME and LT_ACCESS_KEY come from the masked CI/CD variables added in step 4
+    # Replace <your_yaml_file_path> with the path of your HyperExecute YAML file
+    - ./hyperexecute --user "$LT_USERNAME" --key "$LT_ACCESS_KEY" --config <your_yaml_file_path>
 ```
 
 - **stages:** Lists the stages of the pipeline. This example has one stage, `test`.

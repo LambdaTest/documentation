@@ -28,6 +28,7 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 import VerifiedTag from '@site/src/component/verifiedTag';
+import ScrollToQueryParam from '@site/src/component/ScrollToQueryParam';
 
 
 <script type="application/ld+json"
@@ -292,6 +293,8 @@ Go to **Settings** > **Organization Settings** > **Security** > **SCIM Provision
 
 Paste the SCIM Base URL and Bearer Token into your IDP's provisioning settings.
 
+<ScrollToQueryParam param="idp" targetId="step-2-configure-your-idp" />
+
 <Tabs className="docs__val" groupId="idp-provider" queryString="idp">
 <TabItem value="okta" label="Okta" default>
 
@@ -426,6 +429,8 @@ For PATCH operations, use the fully qualified SCIM path:
 ### User API Operations
 
 <VerifiedTag value="Verified" />
+
+<ScrollToQueryParam param="user-op" targetId="user-api-operations" />
 
 <Tabs className="docs__val" groupId="user-op" queryString="user-op">
 <TabItem value="create-user" label="Create" default>
@@ -729,6 +734,8 @@ One rule can create a team and a concurrency group together, both named after th
 
 #### Match types {#match-types}
 
+<ScrollToQueryParam param="rule" targetId="match-types" />
+
 <Tabs className="docs__val" groupId="rule-type" queryString="rule">
 <TabItem value="prefix" label="Starts with" default>
 
@@ -824,6 +831,8 @@ If the group already lists its entries and shows **Waiting for your approval.**,
 | **Sub-organization** | One | Members move to this sub-organization. It can't be combined with teams or a concurrency group |
 
 Select an entity type for details:
+
+<ScrollToQueryParam param="entity" targetId="mapping-groups-to-lambdatest-entities" />
 
 <Tabs className="docs__val" groupId="entity-type" queryString="entity">
 <TabItem value="team" label="Team" default>
@@ -933,6 +942,8 @@ There are three ways to grant custom roles with SCIM. Use any one of them, or co
 | **Auto-assign roles to new SCIM users** | <BrandName /> (Settings tab of the SCIM Provisioning page) | Each user provisioned after you turn it on | A baseline role every new user should start with |
 
 <img loading="lazy" src={require('../assets/images/lambdatest-scim/v2/scim-settings.webp').default} alt="SCIM Provisioning page on the Settings tab with the Base URL, Bearer Token, Enable SCIM Group Provisioning toggle and Auto-assign roles to new SCIM users toggle with one role selected" width="1280" height="800" className="doc_img img_center"/><br/>
+
+<ScrollToQueryParam param="custom-role" targetId="custom-roles" />
 
 <Tabs className="docs__val" groupId="custom-role-source" queryString="custom-role">
 <TabItem value="rule" label="Roles on a rule" default>
@@ -1107,6 +1118,8 @@ For PATCH operations, use the fully qualified SCIM path:
 ### Group API Operations
 
 <VerifiedTag value="Verified" />
+
+<ScrollToQueryParam param="group-op" targetId="group-api-operations" />
 
 <Tabs className="docs__val" groupId="group-op" queryString="group-op">
 <TabItem value="create-group" label="Create" default>
@@ -1296,6 +1309,8 @@ Filter by name: `?filter=displayName eq "eng-backend"` | Paginate: `?startIndex=
 ## What Happens When... {#sync-behavior}
 
 This section lists what <BrandName /> does when something changes in your IDP or in <BrandName />. No action is needed unless the last column says so.
+
+<ScrollToQueryParam param="sync" targetId="sync-behavior" />
 
 <Tabs className="docs__val" groupId="sync-source" queryString="sync">
 <TabItem value="idp-changes" label="Your IDP changes" default>

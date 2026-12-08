@@ -63,7 +63,7 @@ You will now be routed to the below screen where you can specify device details.
 
 Let's try adding OnePlus 5 to the LT Browser. We will provide the mandatory details to add OnePlus 5 as a custom device.
 
-As you click on add a device, you will find the custom device **One Plus 5** added to your [mobile view](https://www.testmuai.com/mobile-view-website) area on the LT Browser. You will also find it added over the top of sidebar on the left with a bin icon to delete the custom device, if needed.
+As you click on add a device, you will find the custom device **One Plus 5** added to your [mobile view](https://www.testmuai.com/mobile-view-website/) area on the LT Browser. You will also find it added over the top of sidebar on the left with a bin icon to delete the custom device, if needed.
 
 ## How To Search For A Specific Device In The LT Browser?
 
@@ -181,7 +181,7 @@ Here is a screenshot of the TestMu AI web-application which is captured after lo
 
 ## How To Debug My Website In LT Browser?
 
-With LT Browser, not only can you evaluate how your [responsive web design](https://www.testmuai.com/blog/responsive-web-design-all-you-need-to-know/) might look over 50+ device viewports but you can also debug your web-application to figure out the root cause behind a browser or UI bug.
+With LT Browser, not only can you evaluate how your [responsive web design](https://www.testmuai.com/blog/responsive-css-design-all-you-need-to-know/) might look over 50+ device viewports but you can also debug your web-application to figure out the root cause behind a browser or UI bug.
 
 To debug your website, click on the highlighted button with the debug icon.
 

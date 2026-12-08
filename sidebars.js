@@ -52,7 +52,19 @@ module.exports = {
           "deep-dive-into-hyperexecute-yaml",
           "hyperexecute-snooper",
           "hyperexecute-inherit-config",
-          "hyperexecute-yaml-version0.2",
+          {
+            type: "category",
+            collapsed: true,
+            label: "HyperExecute Yaml Version 0.2",
+            link: {
+              type: "doc",
+              id: "hyperexecute-yaml-version0.2",
+            },
+            items: [
+              "hyperexecute-java-runners",
+              "hyperexecute-dotnet-runners",
+            ],
+          },
           "hyperexecute-yaml-capability-overrides",
         ],
       },
@@ -720,6 +732,11 @@ module.exports = {
         items: [
           {
             type: "doc",
+            label: "On-Premise User Guide",
+            id: "hyperexecute-on-premise-user-guide",
+          },
+          {
+            type: "doc",
             label: "HyperExecute Private Cloud Benefits",
             id: "hyperexecute-private-cloud-benefits",
           },
@@ -1135,7 +1152,24 @@ module.exports = {
         label: "Features",
         collapsed: true,
         items: [
+          { type: "doc", label: "Red Teaming (Phone Caller)", id: "phone-agent-red-teaming" },
+          { type: "doc", label: "Post-Call Web Test (Phone Caller)", id: "phone-agent-post-call-web-test" },
           { type: "doc", label: "Performance Testing (Inbound)", id: "phone-agent-performance-testing" },
+          { type: "doc", label: "Data Validation", id: "data-validation" },
+        ],
+      },
+      {
+        type: "category",
+        label: "Integrations",
+        collapsed: true,
+        items: [
+          { type: "doc", label: "Amazon Connect", id: "test-amazon-connect-bots" },
+          { type: "doc", label: "Cartesia", id: "test-cartesia-agents" },
+          { type: "doc", label: "Deepgram Voice Agent", id: "test-deepgram-voice-agents" },
+          { type: "doc", label: "ElevenLabs", id: "test-elevenlabs-agents" },
+          { type: "doc", label: "Retell", id: "test-retell-agents" },
+          { type: "doc", label: "Salesforce Agentforce", id: "test-agentforce-agents" },
+          { type: "doc", label: "Vapi", id: "test-vapi-agents" },
         ],
       },
       {
@@ -1153,17 +1187,12 @@ module.exports = {
         label: "Guides",
         collapsed: true,
         items: [
-          { type: "doc", label: "Test Retell Agents", id: "test-retell-agents" },
-          { type: "doc", label: "Test Vapi Agents", id: "test-vapi-agents" },
           { type: "doc", label: "Test Bland Agents", id: "test-bland-agents" },
-          { type: "doc", label: "Test ElevenLabs Agents", id: "test-elevenlabs-agents" },
           { type: "doc", label: "Test LiveKit Agents", id: "test-livekit-agents" },
           { type: "doc", label: "Test Pipecat Agents", id: "test-pipecat-agents" },
           { type: "doc", label: "Test Synthflow Agents", id: "test-synthflow-agents" },
           { type: "doc", label: "Test Voiceflow Agents", id: "test-voiceflow-agents" },
           { type: "doc", label: "Test Twilio IVR", id: "test-twilio-ivr" },
-          { type: "doc", label: "Test Amazon Connect Bots", id: "test-amazon-connect-bots" },
-          { type: "doc", label: "Test Agentforce Agents", id: "test-agentforce-agents" },
           { type: "doc", label: "Test LangGraph Agents", id: "test-langgraph-agents" },
           { type: "doc", label: "Test Vertex Agent Builder Agents", id: "test-vertex-agent-builder-agents" },
           { type: "doc", label: "Test Copilot Studio Agents", id: "test-copilot-studio-agents" },
@@ -1275,6 +1304,7 @@ module.exports = {
         collapsed: true,
         label: "Features",
         items: [
+          "kane-ai-exploration-guide",
           {
             type: "category",
             collapsed: true,
@@ -2609,6 +2639,7 @@ module.exports = {
         className: "menu-bold",
         items: [
           "csv-import",
+          "import-feature-file",
           "one-click-migration-from-testrail",
           "one-click-migration-from-xray",
           "one-click-migration-from-zephyr-scale",
@@ -2626,6 +2657,7 @@ module.exports = {
           "test-manager-variables-parameters-secrets",
           "test-case-versioning",
           "copy-and-move-support-for-test-cases",
+          "copy-and-move-folders",
           "share-test-cases-across-projects",
           "test-case-archive",
           { type: "doc", id: "update-fields", label: "Bulk Update Test Case Fields" },
@@ -2657,6 +2689,7 @@ module.exports = {
           "sync-test-instance",
           "test-instance-audit-logs",
           "track-issues-in-test-runs",
+          "test-run-report",
         ],
       },
       { type: "doc", id: "milestone-creation-and-management", className: "menu-bold" },
@@ -3357,6 +3390,11 @@ module.exports = {
       },
       {
         type: "doc",
+        label: "Espresso Cucumber",
+        id: "espresso-cucumber",
+      },
+      {
+        type: "doc",
         label: "MockWebServer & Localhost",
         id: "espresso-mockwebserver-localhost",
       },
@@ -3825,6 +3863,11 @@ module.exports = {
             type: "doc",
             label: "Visual AI Agent",
             id: "smartui-visual-ai",
+          },
+          {
+            type: "doc",
+            label: "AI Build Summary",
+            id: "smartui-ai-build-summary",
           },
           {
             type: "doc",
@@ -4432,6 +4475,7 @@ module.exports = {
         "analytics-unique-instances-retry-detection",
         "analytics-smart-tags-test-intelligence",
         "analytics-kpi-threshold-alerts",
+        "analytics-kpi-definitions",
         "analytics-test-failure-classification",
         "analytics-ai-root-cause-analysis",
         {
@@ -5103,6 +5147,40 @@ module.exports = {
       {
         type: "category",
         collapsed: true,
+        label: "Integrations",
+        items: [
+          {
+            type: "doc",
+            label: "Run Stagehand Agents",
+            id: "browser-cloud-stagehand",
+          },
+          {
+            type: "doc",
+            label: "Run Kane CLI Tests",
+            id: "browser-cloud-kane-cli",
+          },
+        ],
+      },
+      {
+        type: "category",
+        collapsed: true,
+        label: "Connect Agent Frameworks",
+        items: [
+          {
+            type: "doc",
+            label: "Browser Use (Python)",
+            id: "browser-cloud-browser-use",
+          },
+          {
+            type: "doc",
+            label: "Playwright CLI and MCP",
+            id: "browser-cloud-playwright-cli-mcp",
+          },
+        ],
+      },
+      {
+        type: "category",
+        collapsed: true,
         label: "Manage Your Sessions",
         items: [
           {
@@ -5588,6 +5666,24 @@ module.exports = {
             id: "kane-cli-changelog",
           },
         ],
+      },
+    ],
+  ],
+
+  AgentSkillsSidebar: [
+    {
+      type: "link",
+      label: "Back",
+      href: "/docs/",
+      customProps: {
+        className: "back-to-main-menu",
+      },
+    },
+    [
+      {
+        type: "doc",
+        label: "Agent Skills",
+        id: "agent-skills",
       },
     ],
   ],

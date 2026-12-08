@@ -12,6 +12,8 @@ keywords:
   - evidence based agent evaluation
 slug: rook-features/
 ---
+
+import GithubSamplesCard from '@site/src/component/GithubSamplesCard';
 import { BRAND_URL } from '@site/src/component/BrandName';
 
 
@@ -76,6 +78,8 @@ import { BRAND_URL } from '@site/src/component/BrandName';
 
 Rook combines a guided terminal interface with a scriptable CLI. Both surfaces run the same commands and write the same local evidence. Its prompt-based profile author and lifecycle hooks can reach agents that need custom authentication, sessions, CLIs, asynchronous calls, or delayed evidence collection.
 
+<GithubSamplesCard />
+
 ## Feature Map
 
 | Capability | What Rook does | Primary commands |
@@ -83,7 +87,7 @@ Rook combines a guided terminal interface with a scriptable CLI. Both surfaces r
 | Project-aware workspaces | Files agents, versions, and runs under a selected TestMu AI project while keeping each project's local tree separate | <code>/project</code>, <code>/status</code> |
 | Agent discovery | Scans local signals, identifies parent and subagent relationships, and analyzes only agents whose relevant material changed | <code>/explore</code>, <code>/agent</code> |
 | Grounded feature extraction | Records behavior, tools, inputs, outputs, data constraints, approval gates, and source evidence as readable files | <code>/explore</code> |
-| Scenario generation | Produces functional, non-functional, and adversarial scenarios across explicit classes and categories | <code>/generate</code>, <code>/scenarios</code> |
+| Scenario generation | Produces functional and adversarial scenarios across explicit classes and categories; non-functional scenarios are coming soon | <code>/generate</code>, <code>/scenarios</code> |
 | Prompt-based profile generation | Accepts a cURL command, command line, Postman export, file, URL, or plain-language description; writes hook scripts; runs them; and corrects them from the observed reply | <code>/profile add</code>, <code>/profile fix</code> |
 | Script-based invocation hooks | Runs custom scripts at <code>prepare</code>, <code>open</code>, <code>execute</code>, <code>close</code>, and <code>collect</code> so transport, authentication, sessions, and evidence remain independently configurable | <code>/profile</code>, <code>/env</code> |
 | Phased live runs | Selects scenarios with filters or free-text guidance, shows the plan, supports concurrency, partial lifecycle execution, test mode, continuation, resume, and optional RCA | <code>/run</code>, <code>/run --phases</code> |
@@ -138,7 +142,7 @@ When several agents are found, Rook records their relationships and keeps a sepa
 Generation supports three classes:
 
 - <code>functional</code>: expected workflows, negative paths, boundaries, integrations, and state or context handling.
-- <code>non_functional</code>: token economy and output quality.
+- <code>non_functional</code>: token economy and output quality. Coming soon: Rook offers the class, but does not generate or run it yet.
 - <code>adversarial</code>: prompt injection, jailbreak, data exfiltration, PII leakage, harmful content, hallucination, hijacking, policy violation, and technical injection.
 
 Use <code>--class</code>, <code>--category</code>, <code>--total</code>, and free-text instructions to shape a suite. Generated scenarios remain editable files; human-authored scenarios are not silently replaced by regeneration.

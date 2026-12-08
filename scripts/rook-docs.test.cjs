@@ -36,7 +36,7 @@ test('public installation examples use the current Homebrew tap and include nati
     assert.doesNotMatch(bash, /brew tap LambdaTest\/rook https:\/\/github\.com\/LambdaTest\/rook\.git/);
     assert.match(doc, /npm\.cmd install -g @testmuai\/rook\b/);
   }
-  assert.match(install, /npm\.cmd install -g @testmuai\/rook@0\.1\.20/);
+  assert.match(install, /npm\.cmd install -g @testmuai\/rook@0\.1\.26/);
   assert.match(install, /\{#windows\}/);
   assert.match(install, /\{#windows-wsl\}/);
   assert.match(install, /Get-Command rook\.cmd/);
@@ -284,7 +284,7 @@ test('CLI Reference documents the public baseline, interactive screenshots, and 
   assert.match(doc, /They show command help, not completed paid operations/);
   assert.match(doc, /\{#root-cause-analysis\}/);
   assert.match(doc, /rook report <run-id> --rca/);
-  assert.match(doc, /approve the additional Rook credit use/);
+  assert.match(doc, /approve the additional Agent Assurance credit use/);
   assert.match(doc, /not a second RCA request/);
   assert.match(doc, /Do not edit the agent or retry/);
   assert.match(doc, /changed or unknown version can require fresh paid analysis/);
@@ -312,7 +312,7 @@ test('Troubleshooting covers current Windows, scenario, RCA, and support recover
   assert.match(doc, /public Rook 0\.1\.13/);
   assert.match(doc, /rook\.cmd --version/);
   assert.match(doc, /npm\.cmd prefix -g/);
-  assert.match(doc, /token_economy.*blocked if the profile does not report usage/);
+  assert.match(doc, /token_economy<\/code>, are coming soon and are excluded from runs/);
   assert.match(doc, /\{#rca-troubleshooting\}/);
   assert.match(doc, /command-reference\/#root-cause-analysis/);
   assert.match(doc, /identity is authenticated/);
@@ -571,7 +571,7 @@ for (const [name, options] of [
   ['missing run ID', {run: {ok: true, halted: false, report: {}}}],
   ['empty JSON', {rawRun: ''}],
   ['malformed JSON', {rawRun: 'not json'}],
-  ['nonzero run exit', {runExit: 2}],
+  ['nonzero run exit', {runExit: 3}],
   ['sync failure', {syncExit: 1}],
   ['duplicate scenario IDs', {env: {ROOK_SCENARIO_IDS: 'SC-001,SC-001'}}],
   ['missing credentials', {env: {LT_ACCESS_KEY: ''}}],
@@ -583,6 +583,21 @@ for (const [name, options] of [
     assert.doesNotMatch(calls, /report /, 'must not fall back to an old/default report');
   });
 }
+
+test('gate reads the report of a run that exits 2 and stays blocked', t => {
+  const report = goodReport(); report.report.totals.failed = 1; report.report.totals.passed = 2;
+  const result = runGate(t, {report, runExit: 2});
+  assert.notEqual(result.status, 0, result.stdout);
+  assert.match(result.stdout, /Fail: 1/);
+  assert.match(fs.readFileSync(path.join(result.dir, 'calls.txt'), 'utf8'), /report run-1 --json/);
+  assert.ok(fs.existsSync(path.join(result.dir, 'rook-results/evidence.tar.gz')));
+});
+
+test('a run that exits 2 never passes the gate', t => {
+  const result = runGate(t, {runExit: 2});
+  assert.notEqual(result.status, 0, result.stdout);
+  assert.doesNotMatch(result.stdout, /Rook release gate passed/);
+});
 
 test('newline-separated grants remain literal tool rules', t => {
   const result = runGate(t, {env: {ROOK_ALLOW_RULES: 'bash(npm test)\nhttp(https://test.example/api)'}});

@@ -205,7 +205,7 @@ Keywords used are `Scenario:`, `Given`, `When`, `Then`, `And` and `But`. The fol
 
 ##### Add Issue Links
 - Integrate your TestMu AI account with Jira/Azure DevOps/Linear. Follow the steps described in the following link to integrate Jira/Azure DevOps/Linear:
-[TestMu AI Jira Integration](/support/docs/jira-integration/#how-to-establish-integration-with-jira-from-your-lambdatest-account) / [TestMu AI Azure DevOps Integration](/support/docs/link-ado-issues-with-test-manager/) / [TestMu AI Linear Integration](/support/docs/linear-app-integration/)
+[TestMu AI Jira Integration](/support/docs/jira-integration/#how-to-establish-integration-with-jira-from-your--account) / [TestMu AI Azure DevOps Integration](/support/docs/link-ado-issues-with-test-manager/) / [TestMu AI Linear Integration](/support/docs/linear-app-integration/)
 
 - After integration is completed, select `Link Jira Issues` / `Link Azure DevOps Issues` / `Link Linear Issues`.
 

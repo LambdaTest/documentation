@@ -50,7 +50,7 @@ The five local agent tabs are **Summary**, **Profiles**, **Features**, **Scenari
 
 ### Local Agents {#local-agents}
 
-Search by agent name or ID, then click the agent card. It shows feature/scenario/run counts and available last-result context. Clear a search before concluding that the workspace has no agents. These counts describe the saved workspace, not coverage of every possible behavior.
+Search by agent name or ID, then click the agent card. It shows feature/scenario/run counts and available last-result context. Since 0.1.21, that context gives the last run's verified pass and assurance gap, for example `75% verified pass · 11.1% assurance gap`. Clear a search before concluding that the workspace has no agents. These counts describe the saved workspace, not coverage of every possible behavior.
 
 ### Local Agent Workspace {#local-agent}
 
@@ -76,11 +76,13 @@ For the definition and evidence used by an older run, follow **Runs**, rather th
 
 ### Local Runs {#local-runs}
 
-Open **Runs** to compare recorded executions by version, result distribution, pass percentage, credits, and duration. This local list shows the latest 20 runs and reports when older runs are omitted; that is not proof that the older files were deleted. Since 0.1.20, runs made with --test are listed only under **Test runs**, which also shows its latest 20.
+Open **Runs** to compare recorded executions by version, result distribution, **Verified pass**, **Assurance gap**, credits, and duration. Since 0.1.21, **Verified pass** replaces the pass percentage, and the ⓘ in each column heading explains it. This local list shows the latest 20 runs and reports when older runs are omitted; that is not proof that the older files were deleted. Since 0.1.20, runs made with --test are listed only under **Test runs**, which also shows its latest 20.
 
-Click a run to inspect its narrative, outcome counts, scenario rows, and metadata. **View plan** opens the recorded selection plan. In the **Profile** row, the profile name opens the run's saved configuration; the adjacent link opens the current profile under **Profiles**. These can differ.
+Click a run to inspect its outcome counts, scenario rows, and metadata. Since 0.1.21, the summary line under the run's title is gone. **View plan** opens the recorded selection plan. In the **Profile** row, the profile name opens the run's saved configuration; the adjacent link opens the current profile under **Profiles**. These can differ.
 
-When a run has coverage gaps, the run page lists them above the outcome tiles: attack patterns, scenarios, or categories with no runnable scenario, each with its reason. A gap is unverified, not passed.
+When a run has coverage gaps, the run page lists them in a **Coverage gaps** panel: attack patterns, scenarios, or categories with no runnable scenario, each with its reason. Since 0.1.21, the panel sits beside the results and starts collapsed; earlier versions list the gaps above the outcome tiles. A gap is unverified, not passed.
+
+Since 0.1.21, a failing row in the run's results has a **View failure** button. It opens a side panel with **Why it failed**, **How to fix**, and **Evidence** tabs, and a pager through the run's failures. The failure cluster cards and **Expand all** are gone from the run page. A link to `#CL-xx` still opens that cluster.
 
 This view includes runs available on disk, including local test-mode results. **completed** describes execution state, not a passing suite. Missing graded results are not a pass: check unfinished phases and `rook report  --json` before treating a result as complete.
 
@@ -174,9 +176,11 @@ For environment selection and authentication, start with [Web UI setup](#open-th
 
 The screenshot is limited to the documentation project's entry to avoid publishing unrelated project names.
 
-Each project entry shows its name, agent count, run count, user count, and last-accessed date when available. **Last Accessed** is not the time of the latest test result. Click the project name to open its [Agents page](#agents). Use pagination when the list spans multiple pages.
+Each project entry shows its name, agent count, run count, last-accessed date when available, and its creator's initials. **Last Accessed** is not the time of the latest test result. Click the project name to open its [Agents page](#agents). Use pagination when the list spans multiple pages.
 
-There is no project creation form or project search field on this Rook page. Create or select the project in the CLI, then synchronize its agent definitions. Before looking for it in the browser, check:
+Since 0.1.18, the page lists every project you can see, including projects with no agents yet. Use **Search Projects** to find a project by name, and **Owners** to show only the projects that the selected people created. A search or filter with no matches says so instead of showing the Get started view.
+
+There is no project creation form on this Rook page. Create or select the project in the CLI, then synchronize its agent definitions. Before looking for it in the browser, check:
 
 ```bash
 export ROOK_ENV=prod
@@ -190,7 +194,7 @@ Run these from the intended workspace. If no project exists yet, follow the [qui
 
 #### First-Use and Empty States {#projects-first-use-and-empty-states}
 
-When no projects are returned, Rook shows the **Agent Assurance Rook** Get started view: a short description of Rook, the installation command, a documentation link, **Schedule Demo**, **Upgrade Now** (opens the billing page, when billing is available), and a GitHub link. This is an onboarding state of Projects, not a separate dashboard or a browser-based test generator. Follow [Install Rook](/support/docs/rook-installation/), then the quickstart to publish your first definition.
+When no projects are returned, Rook shows the **Agent Assurance Rook** Get started view. Since 0.1.26, it walks through installing rook, signing in and a first run, and links to the docs and the samples. Before 0.1.26, it showed a short description of Rook, the installation command, a documentation link, **Schedule Demo**, **Upgrade Now** (opens the billing page, when billing is available), and a GitHub link. This is an onboarding state of Projects, not a separate dashboard or a browser-based test generator. Follow [Install Rook](/support/docs/rook-installation/), then the quickstart to publish your first definition.
 
 If you expected an existing project, first check the account, organization, and CLI environment. Separate deployments do not share a project list. Also return to the first page if you followed an old paginated URL. Do not create another project just because the expected one is missing.
 
@@ -202,16 +206,17 @@ Open **Projects → your project** to see its agent inventory. Use this page to 
 
 #### Read the Inventory {#agents-read-the-inventory}
 
-Use **Search agents** to find an agent by name or description. Clear the search before concluding that the project is empty. Each agent card shows:
+Use **Search Agents** to find an agent by name or description. Since 0.1.18, the **Status** filter selects agents by their last run's outcome (**Pass**, **Fail**, **Unable to Verify** or **No result**), and the **Profile** filter selects agents by invocation profile, including **No profile**. Clear the search and filters before concluding that the project is empty. Each agent row shows:
 
 | Field | What it tells you |
 |---|---|
-| **Agent** | Local agent ID, recorded version, description, and readiness or run-count labels. Click the ID to open Summary. |
-| **Tools** | Discovered tool count and how many can write. A write count describes capability, not operations performed by the last run. |
+| **Outcome mark** | The last run's outcome: ✕ when any result failed, otherwise **?** when any result was Unable to Verify, otherwise ✓ for a run that completed with every result passed. A partial run with only passes, or an agent with no run, has no mark. |
+| **Agent** | Local agent ID, recorded version, and readiness or run-count labels. Click the ID to open Summary. |
 | **Features** | Discovered behaviors. This is not a count of tested behaviors. |
 | **Scenarios** | Generated scenario definitions, including ones that have not run. |
-| **Pass rate** | Recent aggregate result context; verify the underlying run before making a release decision. |
-| **Last run** | Most recent recorded execution, or a readiness state such as **never run** or **discovered only**. |
+| **Last run** | A bar of the last run's results, failures first. Hover over or focus the bar to see how many passed, failed, were Unable to Verify, did not run, or were skipped. |
+
+Tools and pass rate are no longer shown on the row. Open the agent's Summary for its tools, and its runs for results.
 
 The example has five features and two scenarios, but only one run. Open **support-triage-agent** to see the agent's six tabs. Its Summary heading uses the display name **triage-service**; the card and breadcrumb use the local ID. Those labels refer to the same agent.
 
@@ -229,7 +234,7 @@ Open **Projects → your project → your agent → Summary**. This page answers
 
 #### Check the Agent and Source Context {#agent-summary-check-the-agent-and-source-context}
 
-The heading identifies the agent and current version. **Description** summarizes its purpose; the counters show features, scenarios, tools, runs, and last pass rate when available.
+The heading identifies the agent and current version. **Description** summarizes its purpose; the counters show features, scenarios, tools, runs, and, when available, **last verified pass** and **assurance gap**, each with an ⓘ that explains it.
 
 **Context** lists the source materials used for discovery. A checkpoint digest identifies the recorded context; it does not prove that the target currently deployed matches that source. Use **View Full Spec** beneath Context to read the agent definition and **View findings** to inspect recorded discovery findings. If no findings artifact exists, the page says **No findings recorded**—that is not a clean bill of health.
 
@@ -263,7 +268,7 @@ To investigate an old execution, first check **Agent version** on its [run detai
 
 #### Read the Call Graph {#versions-read-the-call-graph}
 
-Click **View call graph** on the relevant version.
+Click **View call graph** on the relevant version. For an older version, the graph shows only that agent's direct calls, because which version of each sub-agent it used is not recorded.
 
 The graph shows declared relationships to tools, subagents, and MCP servers where discovery recorded them. In the triage sample, get_ticket and search_tickets are read-only; set_severity, assign_team, and reply_to_customer can write. Dashed edges indicate unknown mutation status, not a safe operation.
 
@@ -381,11 +386,12 @@ Open **Projects → your project → your agent → Runs**. This is the shared e
 | **Run** | Click the human-readable name to open the run's details. |
 | **Agent version** | Identifies the version this execution used, which may differ from the current version. |
 | **Result** | Outcome distribution across passed, partial, failed, errored/unverifiable, and skipped results where recorded. Hover or focus the bar for its count summary. |
-| **Pass** | Aggregate pass percentage; cross-check the actual run counts if it disagrees with the result bar. |
+| **Verified pass** | Pass ÷ (Pass + Fail); **Unable to Verify** results count neither way. Cross-check the actual run counts if it disagrees with the result bar. |
+| **Assurance gap** | The share of the run's criteria the judge could not verify. Hover over the value to see its counts. A dash means it was not measured, not 0%. |
 | **Credits** | Recorded consumption, not an estimate for your next execution. |
 | **Duration** | Recorded run duration, not just the target agent's response latency. |
 
-Open the run to use **View plan**; the list does not have a Plan or Coverage column. The sample run took about 18 seconds overall, while its scenario result reports 87 ms of agent latency. Those values describe different parts of the workflow and should not be treated as interchangeable.
+Since 0.1.21, **Verified pass** replaces the **Pass** column and **Assurance gap** sits beside it; the ⓘ in each heading explains it. Open the run to use **View plan**; the list does not have a Plan or Coverage column. The sample run took about 18 seconds overall, while its scenario result reports 87 ms of agent latency. Those values describe different parts of the workflow and should not be treated as interchangeable.
 
 Use pagination when more runs are available. To compare two executions, open each run and check its version, profile revision, and scenario selection before interpreting a change in results. This page does not provide a side-by-side diff or a browser Run button.
 
@@ -409,7 +415,7 @@ Open **Projects → your project → your agent → Runs → run name**. This pa
 
 Read the run name and completion state, then the hosted run ID, agent version, concurrency, duration, and credits where supplied. Use the hosted ID when discussing the browser record with your team; it may differ from the local run directory ID.
 
-**completed** describes the run's execution state, not whether every test passed. Read the narrative, outcome tiles, and scenario rows. The example executed one scenario and passed it; the narrative explicitly warns that the test set is narrow. This does not establish full coverage of the five discovered features.
+**completed** describes the run's execution state, not whether every test passed. Read the outcome tiles and scenario rows. The example executed one scenario and passed it; in this capture, the summary line under the title warns that the test set is narrow. Since 0.1.21, the run page no longer shows that line. This does not establish full coverage of the five discovered features.
 
 #### Inspect the Plan {#run-details-inspect-the-plan}
 
@@ -429,7 +435,7 @@ The browser does not edit hooks or resume phases. If you intentionally stopped a
 
 The table shows scenario ID, title, and status. Click the **scenario ID** to open that run's [result and evidence](#results), including criterion decisions, compliance, and latency. These describe the recorded result, not the entire feature catalog.
 
-When available, additional panels show gaps, latency summaries, failures by tool, and adversarial analysis. A skipped-results section gives recorded skip reasons. Missing panels mean that analysis was not supplied; they are not proof that no problems exist. If an **Errored** outcome appears, inspect the result to distinguish execution problems from an inability to verify the response.
+When available, additional panels show gaps, latency summaries, failures by tool, and adversarial analysis. A skipped-results section gives recorded skip reasons. Since 0.1.21, **Coverage gaps** and **Skipped** are collapsible panels beside the results, and both start collapsed. A failing row has a **View failure** button that opens a side panel with **Why it failed**, **How to fix**, and **Evidence** tabs, and a pager through the run's failures. It replaces the failure cluster cards and **Expand all**; a link to `#CL-xx` still opens that cluster. Missing panels mean that analysis was not supplied; they are not proof that no problems exist. If an **Errored** outcome appears, inspect the result to distinguish execution problems from an inability to verify the response.
 
 For **No graded results in this run**, inspect the plan, run state, completed phases, and upload status. Do not interpret an empty results table as all tests passing.
 
@@ -488,7 +494,7 @@ The former Insights tab is not currently available. Use these existing views ins
 2. Use [Scenarios → Result → never run](#scenarios) to find generated tests without execution.
 3. Open a run's **Coverage gaps** panel for attack patterns and categories with no runnable scenario.
 4. Open a run and filter its result criteria to **Fail** or **Unable to Verify**. Read the evidence before changing the agent, hooks, or test expectations.
-5. Compare runs only after checking their scenario selection, agent version, profile revision, and target conditions. A changed pass percentage alone does not explain a regression.
+5. Compare runs only after checking their scenario selection, agent version, profile revision, and target conditions. A changed **Verified pass** alone does not explain a regression.
 
 The sample has one functional smoke test; it establishes neither a trend nor adversarial resilience. Local `--test` runs do not populate shared history.
 

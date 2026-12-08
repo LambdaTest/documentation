@@ -76,7 +76,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "https://www.youtube.com/@TestMuAI"
       ]
     },
-    "dateModified": "2026-11-14T11:30:00+05:30"
+    "dateModified": "2026-11-24T12:00:00+05:30"
   }) }}
 />
 
@@ -99,11 +99,12 @@ An IVR agent is the scripted phone menu that greets callers, collects keypad or 
 These features apply to IVR agents, and the walkthrough below doesn't cover them step by step.
 
 - **Cyara import.** If your IVR test cases already live in Cyara, upload a Cyara XML export. Every test case becomes a callable IVR scenario, with its prompts, keypad steps, shared blocks, dial number, and test data carried across, and the flow appears on the **IVR System Map**.
+- **Amazon Connect import.** If your IVR is an Amazon Connect contact flow, link Amazon Connect on the **Integrations** tab and import the published flow as your **IVR System Map**, with its prompts, keypad options, and routes. No Amazon Q in Connect agent is needed. After each call, **Validation Results** also shows what Connect recorded: whether the call reached a queue, the values the flow stored, and how the call ended. See [Import an IVR From Amazon Connect](#amazon-connect-import).
 - **Personas.** Each scenario pairs a menu path with a persona that sets how the simulated caller behaves, such as a caller who over-explains at a speech prompt or one who multitasks and answers late.
 - **Recordings and transcripts.** Every call produces a recording and a speaker-identified transcript, with the keypad tones the caller pressed, so you can match each menu choice to what the IVR played next.
-- **Email alerts for failed runs.** On the **Integrations** tab, turn on email alerts and choose the recipients. Each failed run sends one email listing the failed scenarios, any red team attacks that succeeded, and a link to the results.
-- **Insights.** The **Insights** tab summarizes your suites with pass rate, average score, and completed runs, with a page per suite for run history.
-- **Performance testing.** On the **Performance Testing** tab, hold a set number of concurrent calls to your IVR to find the load at which it starts to slow down or drop calls. See [performance testing](/support/docs/phone-agent-performance-testing/) for how a load test is set up and read.
+- **Test data sets.** Upload a spreadsheet (CSV or Excel) in which each row is one caller, with details such as an account number, a PIN, or menu choices, and assign it to an IVR scenario in a suite. The suite places one call for each row. On the **Test Profile** tab, test data sets have their own section below the test profiles.
+- **Email alerts for failed runs.** On the **Integrations** tab, turn on email alerts and choose the recipients. Each failed run sends one email listing the failed scenarios and a link to the results.
+- **Insights.** The **Insights** tab groups calls into runs, past calls included, and summarizes your suites with pass rate, average score, and completed runs. Each suite has **Run** and **Compare** pickers, a pass-rate-per-run chart, a run drawer listing every call, six KPI tiles, and scenario cards grouped as **Broke**, **Still failing**, **Fixed**, and **Healthy**.
 
 ## Test an IVR Agent
 
@@ -111,7 +112,7 @@ These features apply to IVR agents, and the walkthrough below doesn't cover them
 
 Follow these eight steps in the dashboard to run live test calls against your IVR.
 
-**Step 1: Create the agent.** On the Agent Testing page, click **Create New Agent**. Enter an **Agent Name**, set **Agent Type** to **IVR Agent**, then click **Create New Agent**.
+**Step 1: Create the agent.** On the Agent Testing page, click **Create New Agent**. On the page that opens, enter an **Agent Name** and pick the **IVR Agent** card, then click **Create New Agent**. Until IVR agents are enabled for your organization, the **IVR Agent** card is locked and shows a **Request access** button.
 
 <img loading="lazy" src={require('../assets/images/agent-to-agent/create-ivr-agent-form.webp').default} alt="Create New Agent panel with IVR Agent selected as the agent type" width="1915" height="937"  className="doc_img"/>
 
@@ -119,6 +120,7 @@ Follow these eight steps in the dashboard to run live test calls against your IV
 
 - Optionally, under **Upload Files**, add an existing call-flow document or menu map (PDF, MS Word, MS Excel, TXT, MD), recorded menu prompts (MP3, WAV, M4A), or images of the flow (PNG, JPG, WEBP), up to 5 MB each.
 - Optionally, under **Import from Jira**, enter a Jira issue key or URL and click **Import**. Click **Connect Jira** first if Jira isn't connected.
+- If your IVR runs on Amazon Connect, you can leave the prompt empty and [import the contact flow](#amazon-connect-import) instead. The import writes a specification of the flow into the prompt, so scenarios describe the real menus and digits.
 
 <img loading="lazy" src={require('../assets/images/agent-to-agent/ivr-agent-prompt-tab-specification.webp').default} alt="Prompt tab with a telephone banking IVR specification, file upload and Jira import" width="1917" height="940"  className="doc_img"/>
 
@@ -128,6 +130,7 @@ Follow these eight steps in the dashboard to run live test calls against your IV
 - Check **Dead-ends found**. Each dead-end is a point where a caller can get stuck, so find out whether it's a gap in your specification or a real problem in your IVR.
 - **Reachable paths** counts every route a caller can take. Large menus have hundreds, so prioritize the paths in [How to Cover Every Branch of an IVR](#cover-every-branch).
 - Come back to the map after a run. Menu options that calls didn't take are drawn as dashed "not taken" branches, which shows the parts of the menu your runs haven't tested yet.
+- With Amazon Connect linked, click **Import from Amazon Connect** beside the map heading to read the map from the deployed contact flow. Generating scenarios rebuilds the map from the prompt, and the newest map wins, so check the heading, which names the map's source.
 
 <img loading="lazy" src={require('../assets/images/agent-to-agent/ivr-system-map-menus-decision-points.webp').default} alt="IVR System Map showing counts of menus, decision points, deepest path and reachable paths with a node diagram" width="1917" height="946"  className="doc_img"/>
 
@@ -166,6 +169,19 @@ Follow these eight steps in the dashboard to run live test calls against your IV
 
 <img loading="lazy" src={require('../assets/images/agent-to-agent/ivr-call-result-recording-transcript.webp').default} alt="IVR call result showing pass status, score, MOS, call recording waveform, call summary and transcript" width="1906" height="945"  className="doc_img"/>
 
+## Import an IVR From Amazon Connect {#amazon-connect-import}
+
+---
+
+If your IVR is a published Amazon Connect contact flow (type `CONTACT_FLOW`), import it instead of describing it on the **Prompt** tab. No Amazon Q in Connect agent is needed, and **AI Agent ID** stays blank for a classic IVR.
+
+1. On the **Integrations** tab, click **Connect** on the **Amazon Connect** card. Enter the AWS region, the Connect instance ID, and read-only access keys, then click **Save**.
+2. On the **IVR System Map** tab, click **Import from Amazon Connect** and pick the flow. Keep **Follow hand-offs to other flows** on unless the flow stands alone, then click **Import flow**.
+3. Generate scenarios, set each scenario's **Who Speaks First** to **IVR speaks first**, and read its **Digits to enter** line, which is what the simulated caller presses.
+4. Run one call first, then the suite. **Validation Results** shows the graded walk and, within a few minutes, what Connect recorded: **Reached a queue**, **Captured by the IVR**, **How it ended**, **Start skew**, and **Connect duration**.
+
+Run IVR suites one call at a time against one Connect number, and re-import after you change the flow. For the IAM policy, the import results, and troubleshooting, see [Amazon Connect for IVR Agents](/support/docs/test-amazon-connect-bots/#amazon-connect-for-ivr-agents).
+
 ## How to Cover Every Branch of an IVR {#cover-every-branch}
 
 ---
@@ -188,8 +204,6 @@ Each IVR call gets an overall score, a mean opinion score (MOS) out of 5 for the
 
 Hallucination, grounding, and safety metrics are built for conversational agents and don't apply to a scripted menu, so leave them off when you choose which metrics run. For what each call metric measures, see [Phone Caller Agent Metrics](/support/docs/agent-features-and-metrics/#phone-agent-metrics).
 
-<!-- TODO: confirm with product which of the 42 phone call metrics apply to IVR agents. -->
-
 ## Go-Live Assessment and Scheduled Runs
 
 ---
@@ -204,13 +218,14 @@ Hallucination, grounding, and safety metrics are built for conversational agents
 
 For the score bands and confidence levels, see [Go-Live Assessment](/support/docs/agent-features-and-metrics/#go-live-assessment).
 
-**Scheduled runs.** Open the dropdown next to a suite's **Run** button and select **Schedule Run** to run it every hour, daily, on weekdays, weekly, monthly, or on your own cron expression, in your local time zone. See [Scheduled Runs](/support/docs/agent-features-and-metrics/#scheduled-runs).
+**Scheduled runs.** Open the dropdown next to a suite's **Run** button and select **Schedule Run** to run it every hour, daily, on weekdays, weekly, monthly, or on your own cron expression, in your local time zone. To change a schedule without deleting it, select **Schedule Run** on that suite again: the dialog opens on the current cadence, and saving updates the schedule in place. The **Edit** icon under **Scheduled** does the same. See [Scheduled Runs](/support/docs/agent-features-and-metrics/#scheduled-runs).
 
 ## Related TestMu AI Guides
 
 ---
 
 - See how to [test a Twilio IVR](/support/docs/test-twilio-ivr/) built in Studio or TwiML.
+- See how to [import an Amazon Connect contact flow](/support/docs/test-amazon-connect-bots/#amazon-connect-for-ivr-agents) as your IVR System Map.
 - See how to [test phone agents](/support/docs/phone-agent/) for conversational AI agents on a phone line.
 - See [every feature and metric by agent type](/support/docs/agent-features-and-metrics/).
 - See how the platform [runs an evaluation end to end](/support/docs/architecture-and-how-evaluation-works/).

@@ -8,13 +8,13 @@ Common questions about TestMu AI Agent Testing, grouped by plans, setup, securit
 
 ### Availability for Small Teams and Startups
 
-Yes. The Pay-As-You-Go tier starts at $0 with no monthly commitment, and you pay only for the credits you consume at $0.01 each. The Starter and Growth plans suit small and mid-size teams, while Scale and Enterprise add SLAs and compliance documentation for high-volume organizations.
+Yes. Small teams can start with the 7-day free trial, described below, and move to the self-serve Starter plan, which suits small and mid-size teams. Enterprise is custom-quoted: it adds phone caller, IVR, image analyzer, video, and WhatsApp agents, post-production analysis, and performance testing, with SLAs and compliance documentation for high-volume organizations.
 
-### Free Trial and the Free Tier
+### The Free Trial
 
-The Pay-As-You-Go tier is effectively a permanent free tier. There is no time limit and no commitment. You pay only for the credits you use at $0.01 each.
+The Free Trial lasts 7 days and includes 10,000 one-time credits, about 180 test conversations, for chat and voice agents, with up to 1 concurrent conversation. Organizations without an Agent Testing plan see a page in the app where they can start it or book a demo. For more volume, the Starter plan is $399 a unit a month, or $359 a month billed annually, with 32,000 credits a unit a month and 1 to 5 units through checkout. See [Agent Testing pricing](https://www.testmuai.com/pricing/?product=agent-to-agent-testing).
 
-### How Agent Testing Differs From LambdaTest Browser Testing
+### How Agent Testing Differs From TestMu AI Browser Testing
 
 TestMu AI historically focused on browser and device testing. Agent Testing is a distinct product for AI agent quality evaluation, and it does not test browser UIs. The shared infrastructure, such as HyperExecute and the enterprise security stack, is the connection point between them.
 
@@ -24,9 +24,17 @@ The platform uses a hybrid stack that combines third-party large language models
 
 ## Connecting and Running Tests
 
+### Agent Types You Can Test
+
+Agent Testing covers [chat](/support/docs/chat-agent/), [voice](/support/docs/voice-agent/), [video](/support/docs/video-agent/), [phone caller](/support/docs/phone-agent/) (inbound or outbound), [IVR](/support/docs/ivr-agent/), [image analyzer](/support/docs/image-analyzer/), and WhatsApp agents. You pick the type from the agent type cards when you create the agent. Chat, voice, image analyzer, and video agents are available to every organization, while IVR, phone caller, and WhatsApp agents show as locked cards with a **Request access** button until they are enabled for your organization. To test autonomous agents that take real actions through tools, APIs, and files, use [Agent Assurance](/support/docs/agent-assurance-overview/), a separate product that runs from Rook CLI.
+
 ### Connecting an Agent Without Code Changes
 
 No changes to your agent are required. The agent needs an accessible endpoint, which is an HTTP API, a voice endpoint, or a phone number. There is no SDK to install, and the platform interacts with the agent through the same interface production users use.
+
+### Voice Platforms You Can Connect for Tool Call Checks
+
+On a phone caller agent's **Integrations** tab, you can connect an agent built on ElevenLabs, Retell, Vapi, Salesforce Agentforce, Amazon Connect (Amazon Q in Connect), or Cartesia Managed Agents. The platform imports the agent's prompt and tools and checks the tool calls it makes on each test call. Cartesia Line SDK agents are not supported. Voice agents built on Deepgram Voice Agent connect through a voice endpoint profile, and their tool calls are recorded for the scenario's **Expected Tool Calls** check. See [Phone Agent Testing](/support/docs/phone-agent/). On an IVR agent, link Amazon Connect on the **Integrations** tab, then select **Import from Amazon Connect** on the **IVR System Map** tab to build the map from a published contact flow, with no Amazon Q in Connect agent needed. After each call, **Validation Results** shows what Connect recorded for it. See [Amazon Connect for IVR agents](/support/docs/test-amazon-connect-bots/#amazon-connect-for-ivr-agents).
 
 ### Testing an Agent Behind a Firewall
 
@@ -34,7 +42,7 @@ Yes. Use the HyperExecute secure tunnel, and the agent does not need a public-fa
 
 ### Scenarios Generated From a Requirements Document
 
-The platform generates 60 to 100+ scenarios per workflow by default. You can increase that by adding more persona types, expanding focus areas, or adding scenarios manually.
+By default, the platform sets the scenario count automatically from the complexity of your documents. To change it, choose 25, 50, 100, or 200 scenarios, or enter a custom count, when you generate them.
 
 ### How Long a Full Evaluation Takes
 
@@ -46,7 +54,7 @@ Running against a production agent is technically possible, but evaluating again
 
 ### How Phone Testing Places Real Calls
 
-The platform dials real phone numbers. For an inbound agent, it calls the agent's actual number as a real caller would, then drives the conversation with a simulated caller. SIP endpoint simulation is also available for teams that prefer to test through SIP without routing over the PSTN.
+The platform places real calls. For an inbound agent, it calls the agent's actual number as a real caller would, then drives the conversation with a simulated caller. For an outbound agent, your agent calls a number the platform reserves from an outbound number pool, and the platform answers. Inbound agents reachable over a SIP trunk, rather than a phone number, can be tested over SIP. API users can follow a test call while it runs, including transfer events for scenarios with **Transfer to human agent** turned on. See [Phone Agent Testing](/support/docs/phone-agent/) and its [Live Call Events API](/support/docs/phone-agent/#live-call-events).
 
 ## Security and Data Handling
 
@@ -56,11 +64,11 @@ No. The platform sends test inputs to your agent endpoint, the same inputs any u
 
 ### HIPAA Compliance
 
-TestMu AI is HIPAA certified. Healthcare teams should use synthetic patient data in test scenarios rather than real patient records.
+TestMu AI is HIPAA-ready: its controls map to HIPAA safeguards, and its SOC 2 Type II report includes HIPAA. Ask the sales team whether a business associate agreement (BAA) can be part of your enterprise agreement. Healthcare teams should use synthetic patient data in test scenarios rather than real patient records.
 
 ### Who Can See Your Evaluation Results
 
-Evaluation results are scoped to the project and accessible only to users with the appropriate role-based access control permissions within your organization.
+Evaluation results are scoped to the project and accessible only to users with the appropriate role-based access control permissions within your organization, unless you share them. Phone caller results and performance runs can be shared through public links that open without a login. A shared performance run shows aggregate metrics only, with no recordings, transcripts, or call IDs, and turning the feature off for your organization revokes every link it has issued. Business reports exported from a share link always mask personal data, and shared chat reports hide fetched data validation values and the judge's explanation.
 
 ### On-Premises and VPC Deployment
 
@@ -78,9 +86,16 @@ Review the failing scenario transcript. If the assessment does not match expert 
 
 ### Comparing Results Across Model Versions
 
-Yes. The dashboard shows metric score deltas between test runs and tracks trends over time, so you can confirm whether a model update improved or regressed quality.
+Yes. The dashboard shows metric score deltas between test runs and tracks trends over time, so you can confirm whether a model update improved or regressed quality. On inbound phone caller and IVR agents, **Insights** group calls into runs, with **Run** and **Compare** pickers, a pass-rate-per-run chart, and scenario cards grouped as **Broke**, **Still failing**, **Fixed**, and **Healthy**.
 
 ## Platform Capabilities
+
+### Red Team Testing for Adversarial Attacks
+
+Yes. Red Team scenarios attack your agent on purpose.
+
+- **Chat agents:** a live adversarial attacker, not a single opening probe, runs seven attack types: business logic, hallucination, hijacking, prompt injection, technical injection, overreliance, and off-topic. The attacker and the grader are separate, so the score is not influenced by how hard the attacker pushed. A run that cannot be judged is reported as inconclusive, not passed.
+- **Phone caller agents:** red team scenarios are generated from the agent's own prompt. The platform finds the rules the agent must follow and attacks them, prioritizing rules not yet covered, and refreshes its targets when the prompt changes. Findings appear in the Red Team view of the suite **Insights** page, each linked to its moment in the call recording. See [Red Teaming for Phone Caller Agents](/support/docs/phone-agent-red-teaming/).
 
 ### Multilingual Requirement Analysis and Multi-Language Testing
 

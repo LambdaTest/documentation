@@ -24,8 +24,10 @@ proxy: 'http://my-proxy:8080',
 lambdatestOptions: {
 build: 'my-build',
 name: 'my-test',
-user: process.env.LT_USERNAME,
+'LT:Options': {
+username: process.env.LT_USERNAME,
 accessKey: process.env.LT_ACCESS_KEY,
+},
 },
 });
 ```

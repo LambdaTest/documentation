@@ -105,11 +105,11 @@ With <BrandName />’s Geolocation Change feature for Real Device Browsers, you 
 
 **Step 3:** Once the session launches, open the **IP Geolocation** option from the top toolbar.
 
-<img loading="lazy" src={require('../assets/images/real-device-browser-testing/Real_device_browser_selection.jpg').default} className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/real-device-browser-testing/Real_device_browser_selection.jpg').default} alt="IP Geolocation option in the real device browser testing toolbar" className="doc_img"/>
 
 **Step 4:** Use the search bar to find the country or location you want to simulate. Select the desired location from the results.
 
-<img loading="lazy" src={require('../assets/images/real-device-browser-testing/Real_device_Browser_geolocation.jpg').default} className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/real-device-browser-testing/Real_device_Browser_geolocation.jpg').default} alt="IP Geolocation search bar for selecting a country on a real device browser session" className="doc_img"/>
 
 ## Supported Web Browsers 
 

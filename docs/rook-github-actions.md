@@ -8,9 +8,13 @@ toc_max_heading_level: 2
 slug: rook-github-actions/
 ---
 
+import GithubSamplesCard from '@site/src/component/GithubSamplesCard';
+
 # Run Rook in GitHub Actions
 
 Run a reviewed Rook suite from a manually triggered GitHub Actions workflow. This example uses the public CLI, a protected environment, explicit scenario selection, and evidence upload even when the gate fails. It does not install a coding-agent skill or require a dedicated Rook action.
+
+<GithubSamplesCard />
 
 ## Set This Up with a Coding Agent {#prompt-led-setup}
 
@@ -22,7 +26,7 @@ You can ask Claude Code or another [configured coding assistant](/support/docs/r
 Use the rook skill to inspect this repository for GitHub Actions integration.
 Identify the existing pipeline, selected Rook project and agent, tested profile,
 reviewed scenario IDs, hooks, possible target writes, and missing prerequisites.
-Ask me to confirm the target, exact suite, tool grants, and Rook credit use.
+Ask me to confirm the target, exact suite, tool grants, and Agent Assurance credit use.
 Do not change files, invoke the target, generate scenarios, or trigger a job yet.
 ```
 
@@ -79,11 +83,11 @@ Configure these values:
 
 The `staging` profile names **your test target**, not the Rook service. `ROOK_ENV=prod` selects the public Rook service. The script uses the LT environment credential pair and isolated `ROOK_HOME`; it does not copy a developer's browser session.
 
-Execution calls the real target and can spend Rook credits. Review the suite, tool grants, fixture isolation, and spending before enabling a job. The script syncs before it runs, so your organization needs an Agent Assurance plan that includes Rook cloud. Since 0.1.13, on a plan without it, such as Starter, <code>rook sync</code> is refused with <code>upgrade_plan</code> and the job fails before running anything; the script does not fall back to a local <code>--test</code> run. See [plan refusals](/support/docs/agent-assurance-troubleshooting/#plan-refusals). Use a fresh checkout/output directory and avoid concurrent jobs against shared mutable fixtures.
+Execution calls the real target and can spend Agent Assurance credits. Review the suite, tool grants, fixture isolation, and spending before enabling a job. The script syncs before it runs, so your organization needs an Agent Assurance plan that includes Rook cloud. Since 0.1.13, on a plan without it, such as Starter, <code>rook sync</code> is refused with <code>upgrade_plan</code> and the job fails before running anything; the script does not fall back to a local <code>--test</code> run. See [plan refusals](/support/docs/agent-assurance-troubleshooting/#plan-refusals). Use a fresh checkout/output directory and avoid concurrent jobs against shared mutable fixtures.
 
 ## What Makes the Job Pass
 
-The shared script selects the project, agent, and profile; syncs the reviewed agent; and runs only the selected scenarios. It checks the process status, `halted`, `discarded`, and the run ID, then fetches **that run's** JSON report.
+The shared script selects the project, agent, and profile; syncs the reviewed agent; and runs only the selected scenarios. It checks the process status, `halted`, `discarded`, and the run ID, then fetches **that run's** JSON report. Exit 2 means the run finished with a failed scenario, so the script still reads that report and the job stays red.
 
 This example deliberately uses a **strict release policy**: every selected scenario must pass, with no Unable to Verify, unjudged, skipped/not-run, unrunnable, or compromised results. Missing fields, malformed JSON, a mismatched run ID, or an unexpected scenario count fail closed. A command exit of zero by itself is insufficient.
 
@@ -135,7 +139,7 @@ jobs:
           set -euo pipefail
           curl -fsSL https://raw.githubusercontent.com/LambdaTest/rook/main/install.sh \
             -o "$RUNNER_TEMP/install-rook.sh"
-          bash "$RUNNER_TEMP/install-rook.sh" --version 0.1.20 --dir "$RUNNER_TEMP/rook-bin"
+          bash "$RUNNER_TEMP/install-rook.sh" --version 0.1.26 --dir "$RUNNER_TEMP/rook-bin"
           echo "$RUNNER_TEMP/rook-bin" >> "$GITHUB_PATH"
           command -v jq
       - name: Run the reviewed suite
@@ -157,7 +161,7 @@ jobs:
 
 Change the `main` branch condition if your reviewed default branch has another name. The manual trigger avoids exposing credentials to untrusted pull-request code. Do not replace it with `pull_request_target` plus a checkout of an untrusted PR. Serialize jobs that share test fixtures.
 
-The workflow pins Rook CLI to the public 0.1.20 release and installs it only in the job's temporary directory. Action major versions are shown for readability; review and pin action commit SHAs for your organization's production policy. The hosted Ubuntu runner provides jq. A self-hosted runner needs the same tools and the minimum runtime requirements of the selected actions.
+The workflow pins Rook CLI to the public 0.1.26 release and installs it only in the job's temporary directory. Action major versions are shown for readability; review and pin action commit SHAs for your organization's production policy. The hosted Ubuntu runner provides jq. A self-hosted runner needs the same tools and the minimum runtime requirements of the selected actions.
 
 ## Run and Check the Workflow
 

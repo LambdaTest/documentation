@@ -83,6 +83,40 @@ Products
     Rook↗
     Evidence-backed assurance checks for your AI agents.
 
+## Workflow skills
+
+`kane-testing-skills` is five skills for the workflow around any test runner, from agreeing what to test to reporting what was tested. They work with whichever framework your repo already uses. No account needed.
+
+kane-testing-skills
+
+    1↗
+    kane-test-intent
+    Writes 3 to 7 acceptance criteria and asks you to approve them.
+
+    2↗
+    kane-write-e2e
+    Writes one test per criterion in the framework your repo already uses.
+
+    3↗
+    kane-run
+    Runs them and reports only what the runner returned.
+
+    4↗
+    kane-failure-triage
+    Classifies a failure before changing a test.
+
+    5↗
+    kane-pr-evidence
+    Writes the "Tested" section of the pull request.
+
+### Install the workflow skills
+
+One command installs all five:
+
+```bash
+npx agentskillsforall add https://github.com/LambdaTest/kane-testing-skills.git
+```
+
 ## Explore the Full Skill Catalog
 
 The skills above are the most common starting points. The framework skills repository ships 70+ skills across eight testing categories.

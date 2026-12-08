@@ -16,6 +16,8 @@ slug: agent-assurance-run-tests/
 canonical: https://www.testmuai.com/support/docs/agent-assurance-run-tests/
 ---
 
+import GithubSamplesCard from '@site/src/component/GithubSamplesCard';
+
 import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 import VerifiedTag from '@site/src/component/verifiedTag';
 
@@ -85,6 +87,8 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 > **Use a test target:** Rook does not undo the target agent's actions. Refunds, messages, tickets, deployments, database updates, and file writes are real.
 >
 > Point every run at a test or staging environment.
+
+<GithubSamplesCard />
 
 ## Preflight Checklist
 
@@ -357,7 +361,7 @@ See [both UI walkthroughs](/support/docs/rook-web-ui/#choose-your-ui) and [crite
 
 #### Local UI: Check the Completed Run {#local-ui-example}
 
-Open the agent's **Runs** tab and select the execution. The saved CommerceCare demo has mixed passing, failed, and unverifiable results; **completed** does not mean every scenario passed. Read the narrative, open **View plan**, and click a scenario for criterion evidence. The profile name opens the run's saved configuration; the adjacent link opens the current profile. See the [local walkthrough and rollout note](/support/docs/rook-web-ui/#local-runs) for layout differences.
+Open the agent's **Runs** tab and select the execution. The saved CommerceCare demo has mixed passing, failed, and unverifiable results; **completed** does not mean every scenario passed. Read the outcome counts, open **View plan**, and click a scenario for criterion evidence. The profile name opens the run's saved configuration; the adjacent link opens the current profile. See the [local walkthrough and rollout note](/support/docs/rook-web-ui/#local-runs) for layout differences.
 
 <img loading="lazy" src={require('../assets/images/rook/rook-local-run.png').default} alt="Local CommerceCare run showing mixed scenario outcomes, narrative, View plan, and profile metadata" width="1440" height="900" className="doc_img"/>
 

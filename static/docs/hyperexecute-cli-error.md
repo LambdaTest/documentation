@@ -8,6 +8,9 @@ If the CLI printed an error code such as `ERR::HTTP::RESP`, look it up in [Error
 
 If you are encountering any error which is properly not detailed, it is recommend to use [**`verbose`**](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/#--verbose) mode in HyperExecute CLI command.
 
+**On-premise deployments**
+On-prem, pass [`--onprem-host`](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/#--onprem-host) on every run and use the credentials from your own dashboard. The hosts in [IPs to be whitelisted](#ips-to-be-whitelisted) are for SaaS. See [Troubleshooting](/support/docs/hyperexecute-on-premise-user-guide/#troubleshooting) in the On-Premise User Guide.
+
 ## Symbolic Link Error
 
 This error will mark your Job as a **Lambda Error**.
@@ -105,6 +108,8 @@ Error: ERR::NO::USER     Unable to find LT username.
 
 The `error` lines are written to standard output, and the `Error:` line to standard error. Most codes have the form `ERR::DOMAIN::REASON`. Search this page for the code you see. Each code can also be written with underscores, such as `ERR_NO_USER`.
 
+In case of task-level failures, where the job runs but one or more tasks fail, the HyperExecute CLI also gives a non-zero exit code of `1`. See [Task-Level Failures](#task-level-failures).
+
 Documented for HyperExecute CLI **v0.2.354**.
 
 **Credentials are checked first**
@@ -192,6 +197,18 @@ error    ERR:HTTP:HOST     Facing problem in connecting with LUMS_HOST :: https:
 error    ERR::JOB::STS     Job lambda_error!
 ```
 
+### Task-Level Failures {#task-level-failures}
+
+| Field | Value |
+|-------|-------|
+| **What happened** | The job ran, but one or more tasks failed. The CLI prints the job summary, then `Exiting with error: Failed tasks found.` |
+| **What to do** | Open the **Job Link** printed below the summary and check the logs of each failed task. |
+| **Exit code** | `1` |
+
+In case of task-level failures, the HyperExecute CLI gives a non-zero exit code of `1`, so a CI pipeline marks the step as failed. The summary shows how many tasks failed and which stage they failed in.
+
+When every task passes, the job summary shows `COMPLETED` with `Failed Tasks: 0`, and the HyperExecute CLI exits with code `0`.
+
 ## Quick Lookup Table
 
 | Code | Alias | What to do |
@@ -202,6 +219,7 @@ error    ERR::JOB::STS     Job lambda_error!
 | `ERR::UP::VER` | `ERR_UP_VER` | Fix the credentials problem reported with it |
 | `ERR:HTTP:HOST` | `ERR_HTTP_HOST` | Run `--scan` and allow the listed hosts |
 | `ERR::JOB::STS` | `ERR_JOB_STS` | Read the status and task remarks after the code |
+| `Failed tasks found.` | - | Exit code `1`. Open the Job Link and check the failed tasks |
 
 ## Handling Error Codes in CI
 
@@ -359,7 +377,7 @@ The CLI can also print the codes below. Their causes are not documented yet. If 
 
 ## Related
 
-- [Kane CLI Error Codes](/support/docs/kane-cli-error-codes/)
+- [Kane CLI Error Codes](https://www.testmuai.com/docs/kane-cli-error-codes)
 - [KaneAI Errors](/support/docs/error-handling-kaneai/)
 - [Platform Error Messages](/support/docs/error-messages/)
 - [Tunnel Error Messages](/support/docs/troubleshooting-lambda-tunnel/#error-messages)

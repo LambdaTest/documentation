@@ -135,6 +135,27 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       },
       {
         "@type": "SoftwareSourceCode",
+        "name": "Run the Same CDP Test in Python With Playwright",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Shell",
+        "text": "pip install playwright"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "cdp_test.py",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Python",
+        "text": "# cdp_test.py\nimport json\nimport os\nfrom urllib.parse import quote\n\nfrom playwright.sync_api import sync_playwright\n\nusername = os.environ[\"LT_USERNAME\"]\naccess_key = os.environ[\"LT_ACCESS_KEY\"]\n\ncapabilities = {\n    \"browserName\": \"Chrome\",\n    \"browserVersion\": \"latest\",\n    \"LT:Options\": {\n        \"platformName\": \"Windows 10\",\n        \"build\": \"CDP Web Automation\",\n        \"name\": \"Product Listing (Python)\",\n        \"username\": username,\n        \"accessKey\": access_key,\n    },\n}\n\nendpoint = (\n    f\"wss://{quote(username, safe='')}:{quote(access_key, safe='')}\"\n    f\"@cdp.lambdatest.com/puppeteer?capabilities={quote(json.dumps(capabilities), safe='')}\"\n)\n\nBASE = \"https://ecommerce-playground.lambdatest.io/index.php?route=product/category&path=25\"\n\n\ndef set_status(page, status, remark):\n    action = {\"action\": \"setTestStatus\", \"arguments\": {\"status\": status, \"remark\": remark}}\n    page.evaluate(\"_ => {}\", \"lambdatest_action: \" + json.dumps(action))\n\n\nwith sync_playwright() as p:\n    browser = p.chromium.connect_over_cdp(endpoint)\n    context = browser.contexts[0]\n    page = context.pages[0] if context.pages else context.new_page()\n    try:\n        page.goto(BASE, wait_until=\"domcontentloaded\")\n        page.wait_for_selector(\".product-thumb\")\n        names = page.locator(\".product-thumb .caption .title a\").all_inner_texts()\n        print(f\"Found {len(names)} products\")\n        for name in names[:3]:\n            print(name.strip())\n        # Mark the test as passed on the TestMu AI dashboard\n        set_status(page, \"passed\", f\"Found {len(names)} products\")\n    except Exception as e:\n        # Mark the test as failed so the dashboard reflects the real outcome\n        set_status(page, \"failed\", str(e))\n        raise\n    finally:\n        browser.close()"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Run the Same CDP Test in Python With Playwright",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Shell",
+        "text": "python cdp_test.py"
+      },
+      {
+        "@type": "SoftwareSourceCode",
         "name": "Running Web Automation With CDP From an AI Agent",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
@@ -176,7 +197,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "text": "Found 15 product images\nSaved product-1.jpg (HTC Touch HD)\nSaved product-2.jpg (Palm Treo Pro)\nSaved product-3.jpg (Canon EOS 5D)\nSaved product-4.jpg (Nikon D300)\nSaved product-5.jpg (iPod Touch)"
       }
     ],
-    "dateModified": "2026-08-17T11:11:51+05:30"
+    "dateModified": "2026-12-04T19:05:00+05:30"
   }) }}
 />
 
@@ -209,6 +230,8 @@ Puppeteer is a CDP client. It connects to a TestMu AI cloud browser over a CDP W
 :::note
 These examples are written in TypeScript. You're free to use plain JavaScript instead (remove the type annotations and save the file as `.js`), or connect over CDP from any other language your stack supports. The connection flow is the same.
 :::
+
+Other CDP tools connect to the same `wss://cdp.lambdatest.com/puppeteer` endpoint: Playwright through `connect_over_cdp` ([Python example below](#run-the-same-cdp-test-in-python-with-playwright)), [Playwright CLI and Playwright MCP](/support/docs/browser-cloud-playwright-cli-mcp/), [Browser Use](/support/docs/browser-cloud-browser-use/), and the open-source agent-browser CLI from Vercel Labs, so you can also [run agent-browser over CDP](https://www.testmuai.com/agent-browser/#agent-browser-skill).
 
 **1. Install the Puppeteer client.** `puppeteer-core` connects to a remote browser without downloading a local one.
 
@@ -376,6 +399,87 @@ To view your test results, navigate to the TestMu AI Web Automation dashboard.
 
 <img loading="lazy" src={require('../assets/images/cdp-tests-on-testmuai.webp').default} alt="CDP test execution on TestMu AI" width="1471" height="871" className="doc_img"/>
 
+
+### Run the Same CDP Test in Python With Playwright
+
+Playwright for Python connects to the same endpoint with `connect_over_cdp`. This script builds the endpoint the same way as `cdp-test.ts`, reads your credentials from the `LT_USERNAME` and `LT_ACCESS_KEY` environment variables you set in step 2, reads the first page of the product listing, and marks the test **passed** or **failed** on the dashboard.
+
+**1. Install Playwright for Python.** It needs Python 3.10 or later.
+
+```bash
+pip install playwright
+```
+
+**2. Create `cdp_test.py`.**
+
+```python title="cdp_test.py"
+# cdp_test.py
+import json
+import os
+from urllib.parse import quote
+
+from playwright.sync_api import sync_playwright
+
+username = os.environ["LT_USERNAME"]
+access_key = os.environ["LT_ACCESS_KEY"]
+
+capabilities = {
+    "browserName": "Chrome",
+    "browserVersion": "latest",
+    "LT:Options": {
+        "platformName": "Windows 10",
+        "build": "CDP Web Automation",
+        "name": "Product Listing (Python)",
+        "username": username,
+        "accessKey": access_key,
+    },
+}
+
+endpoint = (
+    f"wss://{quote(username, safe='')}:{quote(access_key, safe='')}"
+    f"@cdp.lambdatest.com/puppeteer?capabilities={quote(json.dumps(capabilities), safe='')}"
+)
+
+BASE = "https://ecommerce-playground.lambdatest.io/index.php?route=product/category&path=25"
+
+
+def set_status(page, status, remark):
+    action = {"action": "setTestStatus", "arguments": {"status": status, "remark": remark}}
+    page.evaluate("_ => {}", "lambdatest_action: " + json.dumps(action))
+
+
+with sync_playwright() as p:
+    browser = p.chromium.connect_over_cdp(endpoint)
+    context = browser.contexts[0]
+    page = context.pages[0] if context.pages else context.new_page()
+    try:
+        page.goto(BASE, wait_until="domcontentloaded")
+        page.wait_for_selector(".product-thumb")
+        names = page.locator(".product-thumb .caption .title a").all_inner_texts()
+        print(f"Found {len(names)} products")
+        for name in names[:3]:
+            print(name.strip())
+        # Mark the test as passed on the TestMu AI dashboard
+        set_status(page, "passed", f"Found {len(names)} products")
+    except Exception as e:
+        # Mark the test as failed so the dashboard reflects the real outcome
+        set_status(page, "failed", str(e))
+        raise
+    finally:
+        browser.close()
+```
+
+:::warning
+The endpoint contains your access key. Build it from environment variables when the script runs, and keep it out of logs and version control.
+:::
+
+**3. Run it:**
+
+```bash
+python cdp_test.py
+```
+
+The session appears on the TestMu AI Web Automation dashboard under the build **CDP Web Automation**.
 
 ## Running Web Automation With CDP From an AI Agent
 ***

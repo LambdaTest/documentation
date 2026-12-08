@@ -110,7 +110,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Code sample 5",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "$ set LT_ACCESS_KEY=<YOUR_LAMBDATEST_ACCESS_KEY>\n$ set LT_ACCESS_KEY=<YOUR_LAMBDATEST_ACCESS_KEY>"
+        "text": "$ set LT_USERNAME=<YOUR_LAMBDATEST_USERNAME>\n$ set LT_ACCESS_KEY=<YOUR_LAMBDATEST_ACCESS_KEY>"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -211,7 +211,7 @@ $ export LT_ACCESS_KEY=<YOUR_LAMBDATEST_ACCESS_KEY>
 <VerifiedTag value="Verified" />
 
 ```
-$ set LT_ACCESS_KEY=<YOUR_LAMBDATEST_ACCESS_KEY>
+$ set LT_USERNAME=<YOUR_LAMBDATEST_USERNAME>
 $ set LT_ACCESS_KEY=<YOUR_LAMBDATEST_ACCESS_KEY>
 ```
 

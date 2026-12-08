@@ -208,7 +208,7 @@ Example for GitHub Actions:
 ```yaml
 - name: Upload PDFs to SmartUI
 run: |
-smartui upload-pdf ./generated-pdfs/ --buildName "${{ github.sha }}" --fetch-results test-results.json
+smartui upload-pdf ./generated-pdfs/ --buildName "${{ github.sha }}" --sync
 ```
 
 ## Use Cases
@@ -367,7 +367,7 @@ npm --version
 2. Check project name matches exactly (case-sensitive)
 3. Wait a few moments and refresh dashboard
 4. Check CLI output for errors
-5. Use `--fetch-results` to verify upload status
+5. Use `--sync` to verify upload status
 
 **Getting Help**
 
@@ -376,8 +376,8 @@ If you encounter issues not covered here:
 - Review the [Comprehensive Troubleshooting Guide](/support/docs/smartui-troubleshooting-guide) for detailed solutions
 - Check [PDF Comparison Overview](/support/docs/smartui-pdf-comparison) for PDF-specific information
 - See [PDF API Upload](/support/docs/smartui-pdf-api-upload) for alternative upload methods
-- Visit [TestMu AI Support](https://www.testmuai.com/support) for additional resources
-- Contact support at support@testmuai.com or use [24/7 Chat Support](https://www.testmuai.com/support)
+- Visit [TestMu AI Support](https://www.testmuai.com/support/docs/) for additional resources
+- Contact support at support@testmuai.com or use [24/7 Chat Support](https://www.testmuai.com/support/docs/)
 
 ## Additional Resources
 

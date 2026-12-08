@@ -139,7 +139,7 @@ import { CookieTrackingSignup } from '@site/src/component/CookieTracking';
 ---
 **[HyperExecute](https://www.testmuai.com/hyperexecute)** has been a **cornerstone for automation testing**, offering unparalleled flexibility with its YAML configurations and command-line interface. Now, with HyperExecute GUI, you can experience AI-powered test detection, set up test environments with simple clicks and run your tests without coding.
 
-<img src={require('../assets/images/hyperexecute/gui/guilanding.png').default} />
+<img src={require('../assets/images/hyperexecute/gui/guilanding.png').default} alt="HyperExecute GUI landing page" />
 
 ## Prerequisites
 ---
@@ -205,7 +205,7 @@ The GUI will check the system and your project to ensure everything is ready. If
 #### Quick Edit and Run
 At the configuration listing page you can find basic details and tags for each configuration. You can also **make quick changes and run the configuration** without going inside the configuration. There are a few other operations which you can access from this page like **Duplicate, Rename, Delete or Download the configuration as YAML.**
 
-<img src={require('../assets/images/hyperexecute/gui/manage_config.png').default} />
+<img src={require('../assets/images/hyperexecute/gui/manage_config.png').default} alt="HyperExecute GUI configuration listing page with quick edit and run options" />
 
 <details><summary> **What is a Configuration?** </summary>A configuration is essentially a **complete test execution profile** that includes which specific tests to run from your test suite, all execution parameters (OS, concurrency, etc.), environment variables and other settings. Configurations eliminate the need to repeatedly select tests and adjust settings for common testing scenarios. For example, you might create separate configurations for smoke tests and full regression.</details>
 

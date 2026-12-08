@@ -20,6 +20,8 @@ site_name: TestMu AI
 slug: agent-assurance-overview/
 canonical: https://www.testmuai.com/support/docs/agent-assurance-overview/
 ---
+
+import GithubSamplesCard from '@site/src/component/GithubSamplesCard';
 import VerifiedTag from '@site/src/component/verifiedTag';
 import { BRAND_URL } from '@site/src/component/BrandName';
 import ThemedImage from '@theme/ThemedImage';
@@ -110,6 +112,8 @@ Launch `rook` from your agent workspace to open the interactive terminal UI (TUI
 
 This TUI capture shows a signed-in session in a new workspace, before an agent has been explored. If you are not signed in yet, enter `/login` first; then select a project with the arrow keys and Enter. The [quickstart](/support/docs/agent-assurance-quickstart/) shows the actual exploration, profile authoring, generation, approval, execution, and report screens in sequence.
 
+<GithubSamplesCard />
+
 ## Agent Assurance and Agent Testing {#conversation-testing-and-autonomous-testing}
 
 TestMu AI has two agent product lines. They test different things, and they trust different evidence.
@@ -197,7 +201,7 @@ The available evidence therefore depends on the profile you configure. A profile
 | **Fail** | At least one criterion was observed to fail. |
 | **Unable to Verify** | The available profile and evidence could not establish the result. It is not counted as a failure. |
 
-Always read coverage together with pass rate. A high pass rate with low verification coverage is not strong release evidence.
+Always read **Verified pass** together with **Assurance gap**. A high Verified pass with a large Assurance gap is not strong release evidence. See [Verified Pass and Assurance Gap](/support/docs/agent-assurance-results-and-evidence/#verified-pass-and-assurance-gap).
 
 ## Supported Outputs and Current Limits
 
@@ -375,7 +379,7 @@ rook
 ```text
 /explore .
 /agent
-/generate --class functional,non_functional,adversarial
+/generate --class functional,adversarial
 /profile add
 /sync
 /run --concurrency 1
@@ -517,7 +521,7 @@ rook report --json
 
 Pin the CLI version, use an isolated Rook home for CI, and provide explicit permission rules only for exact calls the job should make.
 
-A successful process exit does not establish agent quality. Inspect completion and verdict totals using the [CI gate](/support/docs/agent-assurance-ci-cd/). Keep generation in a separately reviewed workflow.
+A successful process exit does not establish agent quality. Since 0.1.26, <code>rook run</code> exits 2 when the run finished and a scenario failed and 0 when none failed, but Unable to Verify is not a failure, so exit 0 does not mean every criterion was verified. If your job stops on any non-zero exit, accept 2 so that <code>rook report --json</code> still runs, then fail the job on its verdicts. Inspect completion and verdict totals using the [CI gate](/support/docs/agent-assurance-ci-cd/). Keep generation in a separately reviewed workflow.
 
 ## Local and Hosted UIs {#hosted-web-ui}
 

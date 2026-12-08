@@ -106,7 +106,7 @@ The Device Control feature allows you tp perform certain actions with your devic
 ## Screenshot
 Capture clear screenshots of the current screen on your test device. Easily access and download these screenshots for future reference or bug reporting.
  
-<img loading="lazy" src={require('../assets/videos/real-time/chromeos/screenshot.png').default} style={{ height: '350px' }} className="doc_img"/>
+<img loading="lazy" src={require('../assets/videos/real-time/chromeos/screenshot.png').default} style={{ height: '350px' }} alt="Screenshot option in a ChromeOS browser testing session" className="doc_img"/>
 
 ## Record Session
 Record your entire test session for detailed playback. A timer keeps track of recording duration, allowing you to pinpoint specific moments for review. You can click on the stop button to stop the video recording.
@@ -118,7 +118,7 @@ Record your entire test session for detailed playback. A timer keeps track of re
 ## Gallery
 All screenshots and video recordings from test sessions are stored in the Gallery. To access, select Gallery from the left toolbar and you'll find the saved screenshots and videos. To download the screenshots or videos to your local machine, click on the Download icon. You can also mark them as bug by clicking on the Bug icon. To mark multiple screenshots as bugs, select the screenshots using the checkbox option, then click "Mark as Bug."
 
-<img loading="lazy" src={require('../assets/videos/real-time/chromeos/gallery.png').default} style={{ height: '350px' }} className="doc_img"/> 
+<img loading="lazy" src={require('../assets/videos/real-time/chromeos/gallery.png').default} style={{ height: '350px' }} alt="Gallery with saved screenshots and videos in a ChromeOS browser testing session" className="doc_img"/> 
 
 ## Mark as Bug
 This feature allows you to mark any bug in your UI during the session. You can mark the bug in your UI via different shapes, texts and of different colors. You can also configure different project management tools with your session to create a ticket for the same.
@@ -132,7 +132,7 @@ You can also share that bug, save the image to the gallery or download that scre
 ## IP Geolocation
 The IP Geolocation feature enables you to simulate website and mobile experiences from 180+ countries by using local IP addresses. This allows you to test localized features such as pricing, languages, and product offerings. With IP Geolocation enabled, you can verify that your app's traffic is coming from a specific country, allowing for comprehensive global testing.
  
-<img loading="lazy" src={require('../assets/videos/real-time/chromeos/ip.png').default} style={{ height: '350px' }} className="doc_img"/>
+<img loading="lazy" src={require('../assets/videos/real-time/chromeos/ip.png').default} style={{ height: '350px' }} alt="IP Geolocation country selection in a ChromeOS browser testing session" className="doc_img"/>
 
 ## Files and Media
 The [Upload and Download Files](/support/docs/real-time-upload-and-download-files/) feature allows to manage files directly within remote testing environments. This functionality streamlines the testing process by allowing seamless file transfers between local and remote environments across desktop and mobile platforms.
@@ -140,7 +140,7 @@ The [Upload and Download Files](/support/docs/real-time-upload-and-download-file
 ## Network Throttling
 <BrandName />'s network throttling feature empowers you to simulate real-world network conditions (Offline, Slow 3G, Fast 3G, 4G, 5G and Custom) during testing. This allows you to assess your application performance under varying internet speeds, ensuring a seamless user experience across different network environments. You can leverage predefined network profiles or craft custom settings for comprehensive testing.
 
-<img loading="lazy" src={require('../assets/videos/real-time/chromeos/network.png').default} style={{ height: '350px' }}className="doc_img"/>
+<img loading="lazy" src={require('../assets/videos/real-time/chromeos/network.png').default} style={{ height: '350px' }} alt="Network Throttling options in a ChromeOS browser testing session" className="doc_img"/>
  
 
 <!-- ## Projects
@@ -164,12 +164,12 @@ The settings section offer the following features:
 ## Switch
 This feature allows you to switch between devices, browser and their OS versions without exiting your current test session.
 
-<img loading="lazy" src={require('../assets/videos/real-time/chromeos/switch.png').default} style={{ height: '350px' }}className="doc_img"/>
+<img loading="lazy" src={require('../assets/videos/real-time/chromeos/switch.png').default} style={{ height: '350px' }} alt="Switch option for changing device, browser and OS version in a ChromeOS browser testing session" className="doc_img"/>
 
 ## End Session
 By clicking on the end session button, you can close your current test session.
 
-<img loading="lazy" src={require('../assets/videos/real-time/chromeos/end-session.png').default} style={{ height: '350px' }}className="doc_img"/>
+<img loading="lazy" src={require('../assets/videos/real-time/chromeos/end-session.png').default} style={{ height: '350px' }} alt="End Session button in a ChromeOS browser testing session" className="doc_img"/>
 
 ## Advance Tools
 
@@ -182,4 +182,4 @@ Chrome DevTools offer a comprehensive suite of features to inspect and debug web
 - **Inspect & Modify Element Properties:**  View detailed information about each element, including type, class names, IDs, attributes, and JavaScript variable values. Modify properties for testing or temporary adjustments.
 - **Accessibility Tools:**  Identify and address potential accessibility issues with the built-in audit tool, color contrast checker, and vision deficiency simulator.
 
-<img loading="lazy" src={require('../assets/videos/real-time/chromeos/dev-tools.png').default} style={{ height: '350px' }}className="doc_img"/>
+<img loading="lazy" src={require('../assets/videos/real-time/chromeos/dev-tools.png').default} style={{ height: '350px' }} alt="Developer tools in a ChromeOS browser testing session" className="doc_img"/>

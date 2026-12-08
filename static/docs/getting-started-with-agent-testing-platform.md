@@ -6,6 +6,8 @@ TestMu AI [Agent Testing](https://www.testmuai.com/agent-testing/) Platform prov
 
 It is the first platform to test chat, voice, phone, and image agents in one place. Connecting an agent takes three inputs and no SDK: upload the documents that describe it, define its intended behavior, and point the platform at its endpoint or phone number.
 
+Every organization can create chat, voice, image analyzer, and video agents. IVR, phone caller, and WhatsApp agents show on **Create New Agent** as locked cards with a **Request access** button until they are enabled for your organization. Organizations without an Agent Testing plan see a page where they can start a 7-day free trial with 10,000 credits or book a demo.
+
 ## Why AI Agents Need a Dedicated Testing Platform
 
 Traditional QA tests deterministic software: a selector either matches or it does not. AI agents return a different answer every run, so the old assertions no longer apply. Five gaps appear when teams ship agents without agent-specific testing.
@@ -58,6 +60,9 @@ Go deeper into the workflow and metrics for your specific agent type.
 
     Outbound Phone Agent Testing
     The workflow for an agent that places calls.
+
+    IVR Agent Testing
+    Scripted phone menus, mapped and walked branch by branch with keypad tones and speech.
 
     Image Analyzer Testing
     Score generated images against a prompt, brand rules, and technical specs.

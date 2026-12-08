@@ -4,7 +4,7 @@ toc_max_heading_level: 2
 title: Agent Assurance Technical & Security Overview
 hide_title: false
 sidebar_label: Technical & Security
-description: How rook runs, the components and network hosts it talks to, and how it handles your code and data, for engineering and security review.
+description: How the rook CLI runs, which hosts it contacts, and how it handles your code and data. Written for engineering and security review.
 keywords:
   - rook security
   - agent assurance security
@@ -17,103 +17,81 @@ site_name: TestMu AI
 slug: agent-assurance-technical-security/
 canonical: https://www.testmuai.com/support/docs/agent-assurance-technical-security/
 ---
-import { BRAND_URL } from '@site/src/component/BrandName';
 
+import GithubSamplesCard from '@site/src/component/GithubSamplesCard';
+import RookArchitectureDiagram from '@site/src/component/RookArchitectureDiagram';
 
 # Agent Assurance Technical & Security Overview
 
-How rook runs, the components and network it talks to, and how it handles your code and data — for engineering and security review.
+How the `rook` CLI runs, which hosts it contacts, and how it handles your code and data. Written for engineering and security review.
 
-**Product** Agent Assurance (rook CLI) **Vendor** TestMu AI
+<GithubSamplesCard />
 
----
+## 01 At a Glance
 
-## 01 At a glance
+- **Local first.** Rook tests AI agents that you own and run. It runs on your machine or CI runner, and your working files stay in `.testmuai/rook/`.
+- **Only what a task needs.** Model-backed steps send only the context that task needs, over TLS. Rook does not upload your codebase in bulk.
+- **Secrets stay put.** Values that you store with `rook env set` are never synced.
+- **No training.** Your inputs and outputs are never used to train any model.
 
-rook tests AI agents you own — it grades what an agent actually did against evidence, including red-team scenarios. It runs where your code already is: your machine or your CI runner. Your repository stays the system of record.
+## 02 Architecture and Dataflow
 
-| **LOCAL-FIRST** | **YOUR CODE STAYS YOURS** |
-|---|---|
-| Runs on your machine / CI runner. All working files live in `.testmuai/rook/` — readable and committable by you. | No bulk upload of your codebase. Model-backed steps send only the task-necessary context (source excerpts, agent definitions, scenario material, recorded evidence) over TLS. `rook sync` uploads the project's rook files when you run it. |
-| **YOU CONTROL SECRETS** | **NO TRAINING ON YOUR DATA** |
-| Values stored with `rook env set` and your local credential store are never synced; profiles refer to them as `${VAR}`. Profiles and hook scripts upload as written, so keep secrets out of them. You do not supply your own model API key. | Your inputs and outputs are never used to train any LLM. |
+The rook CLI is the only component that crosses your boundary. It connects to TestMu AI over HTTPS (TLS 1.2 or later) through Cloudflare. TestMu AI services call the model providers and use a database, object storage, and authentication.
 
-`ISO 42001 · AI · Stage 1` `SOC 2 Type II` `ISO 27001` `ISO 27017` `ISO 27701` `GDPR`
-`HIPAA` `CCPA` `TLS 1.2+ in transit` `AES-256 at rest` `SSO · SAML 2.0` `SCIM`
-`DPA · SCCs`
+<RookArchitectureDiagram />
 
-*Certifications and controls are TestMu AI company-level; scope covering Agent Assurance available on request.*
+### How Data Moves
 
----
+1. **Sign in.** The rook CLI signs in through Cloudflare to the Sign-in service, which handles your account and identity. All traffic into the TestMu AI cloud enters through Cloudflare.
+2. **Explore.** The rook CLI reads source from the agent source repo and sends task content to the model service. The model service sends a prompt to the AI models and gets a completion back. The rook CLI puts the returned agent spec into the agent context, which writes it to the local workspace.
+3. **Generate.** The rook CLI sends task content to the model service. The model service writes tests with the AI models and returns them. The rook CLI puts the tests into the agent context, which writes them to the local workspace.
+4. **Run.** The rook CLI passes the context for each turn to the agent context. Your agent under test reads it and replies. The agent context returns the replies to the rook CLI, which sends them to the model service to judge. The agent context writes the results to the local workspace. The rook CLI never calls your agent directly.
+5. **Sync.** When you run `rook sync`, the rook CLI sends tests and verdicts through Cloudflare to the Rook service in US East. The Rook service keeps projects, agents, and run records in the database, and reports and evidence files in storage.
+6. **Review.** The Rook service sends records and evidence to Rook Cloud UI, where you and your team view and share results.
 
-## 02 Architecture & network
+The model service and the AI models are transient: they read data only to understand your agent, write tests and judge replies, and store nothing. Only Rook's own output is stored, never model data.
 
-Two zones. Your environment runs the rook CLI — which drives your agent and writes the plain per-project files under `.testmuai/rook/` — and an optional local rook UI ( `rook ui --local` , no hosted login). A global `~/.testmuai/rook/` keeps your sign-in, the values you store with `rook env set`, logs, and each session's transcript (`transcript.jsonl`: prompts, tool results and answers). For the features to work, the CLI talks to TestMu AI over HTTPS (TLS 1.2+); the components and paths are shown below.
+Storage data residency and the model inference region are configurable under Enterprise agreements and commitments.
 
-<img loading="lazy" src={require('../assets/images/rook/rook-architecture-network.png').default} alt="Rook architecture: in your environment the rook CLI (driven optionally by the local rook UI) is the only component that crosses the boundary, sending POST /controller/*, GET/POST /api/* and sign-in over HTTPS through Cloudflare to TestMu AI's Model controller (to LLM providers), Rook backend (to Database + Storage) and Auth; the Rook Cloud UI talks to the Rook backend and Auth" width="2145" height="950" className="doc_img"/>
+### Network Hosts
 
-*The rook CLI is the only component that crosses the boundary — over HTTPS (TLS 1.2+), via Cloudflare — to TestMu AI. The Model controller calls the LLM providers; the Rook backend uses a database and object storage. The model stream uses Server-Sent Events. Run evidence uploads from the CLI straight to object storage through a short-lived presigned URL that the Rook backend issues per file.*
+| Host | Path | Method | Purpose |
+| --- | --- | --- | --- |
+| `rook-api.lambdatest.com` | `/controller/v1/chat/stream` | POST (SSE) | Streamed model generation |
+| `rook-api.lambdatest.com` | `/api/v1/*` | GET, POST | Sessions, data, plan check, telemetry |
+| `rook.lambdatest.com` | `/` | GET | Hosted Rook Cloud UI |
+| `auth.lambdatest.com`, `accounts.lambdatest.com`, `billing.lambdatest.com` | `/`, `/api/user` | GET, POST | Sign-in, identity, billing |
+| Amazon S3 (`*.amazonaws.com`) | Presigned, per file | PUT | Run evidence upload |
+| `registry.npmjs.org` | Package metadata | GET | Check for a newer release |
+| `raw.githubusercontent.com`, `github.com` | `/LambdaTest/rook/…` | GET | `rook update` on shell-installer installs |
 
-### NETWORK HOSTS
+## 03 Security & Data Privacy
 
-rook contacts these hosts over HTTPS (TLS 1.2+); model generation streams back over Server-Sent Events (SSE), everything else is ordinary REST. Allow-list them for rook to operate. The last two rows are needed only for update checks and `rook update`; npm and Homebrew installs update through npm and `brew`, which use their own hosts.
+### What Leaves, What Never Does
 
-| HOST | PATH | METHOD | PURPOSE |
-|---|---|---|---|
-| `rook-api.lambdatest.com` | `/controller/v1/chat/stream` | **POST · SSE** | Model generation (LLM) — streamed back as SSE. |
-| | `/api/v1/∗` | **GET · POST** | Session & data management, plan check, and telemetry events (`/events`). |
-| `rook.lambdatest.com` | `/` | **GET** | Hosted Rook Cloud UI (browser). |
-| `auth.lambdatest.com`<br />`accounts.lambdatest.com`<br />`billing.lambdatest.com` | `/` · `/api/user` | **GET · POST** | Sign-in, identity and billing. |
-| Amazon S3 (`*.amazonaws.com`) | presigned, per file | **PUT** | Run evidence upload on a recorded run. |
-| `registry.npmjs.org` | package metadata | **GET** | Check for a newer rook release. |
-| `raw.githubusercontent.com`<br />`github.com` | `/LambdaTest/rook/…` | **GET** | `rook update` on a shell-installer install: the install script and the release archive. |
+| Data class | Where it lives | Leaves your machine? | When |
+| --- | --- | --- | --- |
+| Agent workspace and context | Your repository | Excerpts only | Excerpts that a model step needs |
+| Rook project files | `.testmuai/rook/` | On sync only | When you run `rook sync` |
+| Run evidence and artifacts | `.testmuai/rook/` | On a recorded run | Normal runs record to the hosted timeline. `--test` runs stay local. |
+| Secrets, credentials, keys | `~/.testmuai/rook/` | Not synced | Never part of a sync |
+| Session transcripts | `~/.testmuai/rook/sessions/` | No | Only if you export them for support |
+| Operational telemetry | Not stored locally | Yes, by default | Background events. Turn off with `ROOK_TELEMETRY=off` or the `telemetry` setting. |
 
----
+### Controls
 
-## 03 Security & data privacy
+- TLS 1.2 or later in transit. AES-256 at rest.
+- Single sign-on through SAML 2.0, and SCIM provisioning.
+- Platform-level audit logs.
+- A data processing agreement with Standard Contractual Clauses.
 
-Model-backed commands send the controller the context that task needs — not your whole tree. Recording to the hosted timeline and `rook sync` are explicit, user-initiated actions. The only background upload is operational telemetry, which you can turn off (see the table below).
+### Compliance
 
-### WHAT LEAVES, WHAT NEVER DOES
+Company-level certifications: ISO/IEC 42001 (Stage 1 audit cleared), SOC 2 Type II, ISO/IEC 27001, 27017, and 27701, plus GDPR, HIPAA, and CCPA. Scope details are available on request.
 
-| DATA CLASS | WHERE IT LIVES | LEAVES YOUR MACHINE? | WHEN & WHERE |
-|---|---|---|---|
-| **Your agent workspace & context**<br />source code, repo files, agent definitions, prompts | Your repository | **EXCERPTS ONLY** | Task-necessary excerpts to the Model controller over TLS for model-backed steps, not stored on TestMu AI. No bulk codebase upload. |
-| **rook project files**<br />scenarios, results, working files | `.testmuai/rook/` | **ON SYNC ONLY** | Yours and committable; `rook ui --local` views them with no login. Leaves only when you run `rook sync`, which uploads agent definitions, scenarios, profiles and hook scripts as written. Sync needs a plan that includes Rook cloud. |
-| **Run evidence / agent artifacts**<br />agent replies, tool output | `.testmuai/rook/` | **ON A RECORDED RUN** | A normal run records to your hosted timeline, so this includes data your agent returned. A `--test` run keeps its scenario results, evidence and report on your machine, and `rook runs sync` never sends them. Since 0.1.20, a `--test` run of a synced agent records one summary row for the **Runs** page: project, agent and synced version, local run ID and name, profile, tree hash, concurrency and scenario count, then status, result counts, pass rate, duration and credits; the server adds the signed-in user who ran it. Nothing is recorded for an agent that has never been synced, or for any run on a plan without Rook cloud such as Starter. |
-| **Secrets, credentials & keys** | Your machine (`~/.testmuai/rook/`) | **NOT SYNCED** | Values stored with `rook env set` and the local credential store are never part of a sync; profiles refer to them as `${VAR}`. Profiles and hook scripts are uploaded as written on `rook sync`, and `profile add` and `profile fix` send the text you paste and hook output to the model, so keep secrets out of them. |
-| **Session transcripts**<br />prompts, tool results, answers | `~/.testmuai/rook/sessions/` | **NO** | Stay on your machine unless you export them with `rook export logs` for a support request. Since 0.1.12, credentials rook holds or recognises are masked before each line is written (best effort; older transcripts are not masked). |
-| **Operational telemetry** | — | **YES, BY DEFAULT** | Background events about rook's own operation, with no prompts, code or command arguments; a small terminal report (terminal name, size, color level, user or root) when a session registers; and, for a failed evidence upload, its stage, status and error code. `ROOK_TELEMETRY=off` or the `telemetry` setting in rook's config turns all of it off. |
+### Retention & Model Providers
 
-*Your inputs and outputs are never used to train any LLM.*
-
-### CONTROLS
-
-| | |
-|---|---|
-| **IN TRANSIT**<br />TLS 1.2+ for all traffic to TestMu AI. | **AT REST**<br />AES-256 for stored data. |
-| **AUTHENTICATION**<br />SSO via SAML 2.0. | **PROVISIONING**<br />SCIM for user lifecycle. |
-| **AUDITABILITY**<br />Audit logs at platform level. | **DATA PROCESSING**<br />DPA with Standard Contractual Clauses. |
-
-### COMPLIANCE
-
-TestMu AI maintains, at the company level:
-
-- **ISO/IEC 42001** — AI management system standard — Stage 1 audit cleared.
-- **SOC 2 Type II**
-- **ISO/IEC 27001** (information security) · **ISO/IEC 27017** (cloud) · **ISO/IEC 27701** (privacy)
-- **GDPR · HIPAA · CCPA** — privacy & regulatory compliance
-- **DPA with Standard Contractual Clauses**
-
-*Scope statement and report excerpts covering Agent Assurance available on request.*
-
-### RETENTION & MODEL PROVIDERS
-
-- Local data under `.testmuai/rook/` is yours — retained, deleted or committed entirely at your discretion.
-- Cloud (synced) data is deleted after 30 days.
-- Model providers: OpenAI and Google Gemini.
-- No training: your inputs and outputs are never used to train any model.
-
----
-
-*Agent Assurance (rook CLI) · TestMu AI · Technical & Security Overview.*
+- **Local data** under `.testmuai/rook/` is yours. Keep it, delete it, or commit it as you choose.
+- **Cloud (synced) data** is deleted after 30 days.
+- **Model providers** are OpenAI and Google Gemini.
+- **No training.** Your inputs and outputs are never used to train any model.

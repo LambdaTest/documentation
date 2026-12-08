@@ -16,6 +16,8 @@ slug: agent-assurance-connect-and-explore-agents/
 canonical: https://www.testmuai.com/support/docs/agent-assurance-connect-and-explore-agents/
 ---
 
+import GithubSamplesCard from '@site/src/component/GithubSamplesCard';
+
 import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 import VerifiedTag from '@site/src/component/verifiedTag';
 
@@ -83,6 +85,8 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 Exploration tells Rook what an agent is supposed to do before you tell it how to invoke the agent. Rook reads local material such as source code, prompts, skills, manifests, tool declarations, tests, README files, and product requirements.
 
 The target can be a complete application, one agent directory, or a documentation-only workspace. Rook works with any agent framework.
+
+<GithubSamplesCard />
 
 ## Explore the Current Workspace
 

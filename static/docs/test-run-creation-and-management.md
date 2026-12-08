@@ -230,7 +230,7 @@ Execute your manual test instances directly on TestMu AI Cloud, no local setup o
 Running test instances on TestMu AI Cloud gives you access to a wide range of real browsers, devices, and OS combinations, without maintaining local infrastructure. It ensures consistent, reliable test execution across environments.
 
 **Track bugs during execution**
-Bugs raised or linked while executing an instance are surfaced under that Test Case instance. To link Jira or Azure DevOps tickets at the instance and step level, see [Track Bugs and Issues in Test Runs](/support/docs/track-issues-in-test-runs/).
+Bugs raised or linked while executing an instance are surfaced under that Test Case instance. To link Jira, Azure DevOps, or Linear tickets at the instance and step level, see [Track Bugs and Issues in Test Runs](/support/docs/track-issues-in-test-runs/).
 
 ## 7. Test Run Options
 
@@ -247,3 +247,6 @@ Archiving a test run is not the same as archiving a test case. An archived test 
 
 **Act on many test runs at once**
 Select several test runs in the list to move them to another folder, copy them into fresh runs for the next cycle, or delete them in one action. You can also drag selected runs onto a folder to move or copy them. A moved run keeps its ID and execution history, and a copied run starts with every test instance at Not Started. See [Bulk Move, Copy, and Delete Test Runs](/support/docs/test-run-bulk-actions/).
+
+**Share the results of a manual run**
+Click **Report** in the header of a manual Test Run to generate an HTML or PDF report with every test instance, step result, tester remark, and screenshot. You can download it or email a download link to your stakeholders. See [Download and Email a Manual Test Run Report](/support/docs/test-run-report/).

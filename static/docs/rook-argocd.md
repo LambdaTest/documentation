@@ -14,7 +14,7 @@ You can ask Claude Code or another [configured coding assistant](/support/docs/r
 Use the rook skill to inspect this repository for Argo CD integration.
 Identify the existing pipeline, selected Rook project and agent, tested profile,
 reviewed scenario IDs, hooks, possible target writes, and missing prerequisites.
-Ask me to confirm the target, exact suite, tool grants, and Rook credit use.
+Ask me to confirm the target, exact suite, tool grants, and Agent Assurance credit use.
 Do not change files, invoke the target, generate scenarios, or trigger a job yet.
 ```
 
@@ -71,11 +71,11 @@ Configure these values:
 
 The `staging` profile names **your test target**, not the Rook service. `ROOK_ENV=prod` selects the public Rook service. The script uses the LT environment credential pair and isolated `ROOK_HOME`; it does not copy a developer's browser session.
 
-Execution calls the real target and can spend Rook credits. Review the suite, tool grants, fixture isolation, and spending before enabling a job. The script syncs before it runs, so your organization needs an Agent Assurance plan that includes Rook cloud. Since 0.1.13, on a plan without it, such as Starter, rook sync is refused with upgrade_plan and the job fails before running anything; the script does not fall back to a local --test run. See [plan refusals](/support/docs/agent-assurance-troubleshooting/#plan-refusals). Use a fresh checkout/output directory and avoid concurrent jobs against shared mutable fixtures.
+Execution calls the real target and can spend Agent Assurance credits. Review the suite, tool grants, fixture isolation, and spending before enabling a job. The script syncs before it runs, so your organization needs an Agent Assurance plan that includes Rook cloud. Since 0.1.13, on a plan without it, such as Starter, rook sync is refused with upgrade_plan and the job fails before running anything; the script does not fall back to a local --test run. See [plan refusals](/support/docs/agent-assurance-troubleshooting/#plan-refusals). Use a fresh checkout/output directory and avoid concurrent jobs against shared mutable fixtures.
 
 ## What Makes the Job Pass
 
-The shared script selects the project, agent, and profile; syncs the reviewed agent; and runs only the selected scenarios. It checks the process status, `halted`, `discarded`, and the run ID, then fetches **that run's** JSON report.
+The shared script selects the project, agent, and profile; syncs the reviewed agent; and runs only the selected scenarios. It checks the process status, `halted`, `discarded`, and the run ID, then fetches **that run's** JSON report. Exit 2 means the run finished with a failed scenario, so the script still reads that report and the job stays red.
 
 This example deliberately uses a **strict release policy**: every selected scenario must pass, with no Unable to Verify, unjudged, skipped/not-run, unrunnable, or compromised results. Missing fields, malformed JSON, a mismatched run ID, or an unexpected scenario count fail closed. A command exit of zero by itself is insufficient.
 
@@ -116,7 +116,7 @@ Download the [Dockerfile](/support/resources/rook/rook.Dockerfile) and save it a
 
 ```dockerfile
 FROM debian:bookworm-slim
-ARG ROOK_VERSION=0.1.20
+ARG ROOK_VERSION=0.1.26
 RUN apt-get update && apt-get install -y --no-install-recommends \
 bash ca-certificates curl jq tar gzip git \
 && curl -fsSL https://raw.githubusercontent.com/LambdaTest/rook/main/install.sh \

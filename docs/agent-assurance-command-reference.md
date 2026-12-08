@@ -15,6 +15,8 @@ site_name: TestMu AI
 slug: agent-assurance-command-reference/
 canonical: https://www.testmuai.com/support/docs/agent-assurance-command-reference/
 ---
+
+import GithubSamplesCard from '@site/src/component/GithubSamplesCard';
 import VerifiedTag from '@site/src/component/verifiedTag';
 import { BRAND_URL } from '@site/src/component/BrandName';
 
@@ -84,6 +86,8 @@ Using Claude Code or another coding assistant? Describe your goal in chat with t
 
 <span id="command-index" />
 
+<GithubSamplesCard />
+
 ## Find a Command
 
 - [Terminal and Help](#terminal-and-help): `rook`, `ask`, `guide`, `help`, `docs`, `clear`, `exit`.
@@ -147,7 +151,7 @@ Run Rook from the intended workspace. The current directory selects the local <c
 
 ### rook ask {#rook-ask}
 
-Use <code>rook ask</code> to ask a question or describe a testing task in natural language. This is Rook's own model-backed operation and can spend Rook credits; it is different from asking a coding assistant that has loaded the Rook skill.
+Use <code>rook ask</code> to ask a question or describe a testing task in natural language. This is Rook's own model-backed operation and can spend Agent Assurance credits; it is different from asking a coding assistant that has loaded the Rook skill.
 
 <img loading="lazy" src={require('../assets/images/rook/commands/rook-command-ask.png').default} alt="Rook ask command help showing JSON and verbose options" width="2200" height="1009" className="doc_img"/>
 
@@ -677,7 +681,7 @@ The shell form uses <code>rook profile</code> with the same subcommands and opti
 | <code>/profile fix [id]</code> | Run a broken profile, diagnose the response or error, and repair its scripts. Add <code>--what</code> when you already know what changed. |
 | <code>/profile test [id]</code> | Invoke once without a model rewrite, show what came back, and update observed capabilities when it succeeds. |
 
-<code>add</code>, <code>fix</code>, and <code>test</code> also accept <code>--yes</code>, repeatable <code>--allow</code>, <code>--json</code>, and <code>--verbose</code>. All three can invoke the real target. Inspect write-capable calls and use a reply-only test goal before approving them. Profile authoring/repair can spend Rook credits; a profile test can still incur target-provider costs. Use broad approval only within a reviewed, command-scoped task.
+<code>add</code>, <code>fix</code>, and <code>test</code> also accept <code>--yes</code>, repeatable <code>--allow</code>, <code>--json</code>, and <code>--verbose</code>. All three can invoke the real target. Inspect write-capable calls and use a reply-only test goal before approving them. Profile authoring/repair can spend Agent Assurance credits; a profile test can still incur target-provider costs. Use broad approval only within a reviewed, command-scoped task.
 
 Profile creation writes one or more <code>.mjs</code> scripts and maps them to <code>prepare</code>, <code>open</code>, <code>execute</code>, <code>close</code>, or <code>collect</code>. <code>execute</code> is required. Rook reads credential-shaped values from local environment variables and refuses literal assignments in generated scripts.
 
@@ -832,7 +836,7 @@ The shell form is <code>rook run</code> with the same options.
 | Option | Purpose |
 |---|---|
 | <code>--only &lt;ids&gt;</code> | Run only comma-separated scenario IDs. |
-| <code>--class &lt;names&gt;</code> | Filter by <code>functional</code>, <code>non_functional</code>, or <code>adversarial</code>. |
+| <code>--class &lt;names&gt;</code> | Filter by <code>functional</code> or <code>adversarial</code>. <code>non_functional</code> is coming soon and runs nothing. |
 | <code>--category &lt;names&gt;</code> | Filter by comma-separated categories. |
 | <code>--tag &lt;names&gt;</code> | Filter by comma-separated tags. |
 | <code>--profile &lt;ref&gt;</code> | Override the active profile for this run. |
@@ -940,7 +944,7 @@ Use this when you already have a failed run and want to understand its failure c
 rook report <run-id> --json
 ```
 
-**2. Approve and run RCA.** Review the analysis scope and approve the additional Rook credit use. RCA can inspect source and use permitted verification tools; allow only the operations you have reviewed. Then request analysis for that same run:
+**2. Approve and run RCA.** Review the analysis scope and approve the additional Agent Assurance credit use. RCA can inspect source and use permitted verification tools; allow only the operations you have reviewed. Then request analysis for that same run:
 
 ```bash
 rook report <run-id> --rca
@@ -1217,7 +1221,7 @@ In the TUI, choosing **update now** at the startup notice or typing <code>/updat
 
 If you previously chose “never ask again” in the TUI update notice, run <code>/update auto</code> to re-enable automatic notices.
 
-The latest public release checked on November 13, 2026 is [0.1.20](https://github.com/LambdaTest/rook/releases/tag/v0.1.20). Use the installed command's help for version-specific options. If an npm 0.1.1 or 0.1.2 install cannot update, follow the [public-registry repair command](/support/docs/rook-installation/#repair-an-npm-011-or-012-installation). Windows users can follow [PowerShell setup and upgrades](/support/docs/rook-installation/#windows).
+The latest public release checked on December 2, 2026 is [0.1.26](https://github.com/LambdaTest/rook/releases/tag/v0.1.26). Use the installed command's help for version-specific options. If an npm 0.1.1 or 0.1.2 install cannot update, follow the [public-registry repair command](/support/docs/rook-installation/#repair-an-npm-011-or-012-installation). Windows users can follow [PowerShell setup and upgrades](/support/docs/rook-installation/#windows).
 
 ## Export Diagnostic Logs {#export}
 
@@ -1281,9 +1285,9 @@ Keep stdout and stderr separate when saving JSON: do not use <code>2>&amp;1</cod
 
 ## Exit Codes
 
-Process success and agent quality are separate. Do not use the older 0/1/2/3/4 mapping as a release gate: the current run/report paths can return success when an outcome or report was produced, even if its verdicts require attention.
+Process success and agent quality are separate. Since 0.1.26, <code>rook run</code> exits <code>2</code> when the run finished and at least one scenario failed, including an attack the agent was compromised by, and prints one line on stderr with the count and run ID. A run whose only problems are Unable to Verify results still exits <code>0</code>, so a zero exit is not a release gate on its own.
 
-Treat a non-zero exit as command failure. After a successful <code>run --json</code>, require <code>ok: true</code>, <code>halted: false</code>, a report, and the expected completed and passed counts. Reject missing, discarded, partial, or unverifiable results according to your release policy. A <code>report --json</code> success only confirms the stored report was read.
+Treat any other non-zero exit as command failure: <code>3</code> means sign-in is needed, <code>4</code> means the account is out of Agent Assurance credits, and <code>1</code> covers everything else. After <code>run --json</code> exits <code>0</code> or <code>2</code>, require <code>ok: true</code>, <code>halted: false</code>, a report, and the expected completed and passed counts. Reject missing, discarded, partial, or unverifiable results according to your release policy. A <code>report --json</code> success only confirms the stored report was read.
 
 See the [tested CI gate](/support/docs/agent-assurance-ci-cd/#gate-on-completion-and-verdicts) for an example.
 

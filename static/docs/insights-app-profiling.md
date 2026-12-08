@@ -128,7 +128,7 @@ Each of the ten per-metric widgets renders a time series over the selected windo
 | **Frame Rate Trends** | Current FPS, Janky Frames, Frozen Frames | — |
 | **Memory Usage** | App Memory (MB), System Memory (MB) | — |
 | **Battery Utilization** | Battery drain (mAh) | Android only |
-| **Network Utilization** | Network Upload (KB), Network Download (KB) | Separate SLA thresholds for upload and download |
+| **Network Utilization** | Network Upload (MB), Network Download (MB) | One SLA threshold covers upload and download |
 | **Battery Temperature** | Temperature (°C) | Android only |
 | **Cold Startup Time** | Cold Startup (ms) | — |
 | **Hot Startup Time** | Hot Startup (ms) | — |
@@ -198,7 +198,7 @@ Admins can override the defaults at the organisation level. Regular users see th
 
 When a session breaches a configured App Profiling threshold, TestMu AI automatically notifies your team over **email** and **Slack** — so you can catch performance regressions without opening the dashboard after every run.
 
-Each alert identifies the run (Test ID, Test Name, Build Name, OS, Device and date) and lists every breached metric with its observed value against the configured threshold, along with a **View Test Details** link that opens the run's App Profiling tab. Metrics that can trigger an alert include Cold Startup, Hot Startup, CPU Utilization, Frame Rate, Memory Usage, Temperature, Battery Power, Thermal State and per-label Page Load. Battery Power is checked against the session's average power, and Thermal State against the worst state the session reached, shown with its name — for example `2 (serious)`.
+Each alert identifies the run (Test ID, Test Name, Build Name, OS, Device and date) and lists every breached metric with its observed value against the configured threshold, along with a **View Test Details** link that opens the run's App Profiling tab. Metrics that can trigger an alert include Cold Startup, Hot Startup, CPU Utilization, Frame Rate, Memory Usage, Temperature, Battery Power, Thermal State, Network, Disk Read, Disk Write and per-label Page Load. Battery Power is checked against the session's average power, and Thermal State against the worst state the session reached, shown with its name — for example `2 (serious)`.
 
 The Slack notification carries the same details:
 
