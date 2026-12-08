@@ -45,12 +45,20 @@ export function coerceBodyValue(raw, type) {
 export function detectFlattenedArrayBody(endpoint) {
   if (!endpoint || !endpoint.requestBody) return null;
   const props = endpoint.requestBody.properties || [];
-  if (props.length !== 1) return null;
-  const only = props[0];
-  if (only.type !== 'array') return null;
   const example = endpoint.requestBody.example;
-  if (!example || typeof example !== 'object' || Array.isArray(example)) return null;
-  const arr = example[only.name];
+  let wrapperKey = null;
+  let arr;
+  if (endpoint.requestBody.rootArray) {
+    // Body is the array itself: `[{ ... }]`.
+    arr = example;
+  } else {
+    if (props.length !== 1) return null;
+    const only = props[0];
+    if (only.type !== 'array') return null;
+    if (!example || typeof example !== 'object' || Array.isArray(example)) return null;
+    wrapperKey = only.name;
+    arr = example[only.name];
+  }
   if (!Array.isArray(arr) || arr.length !== 1) return null;
   const inner = arr[0];
   if (!inner || typeof inner !== 'object' || Array.isArray(inner)) return null;
@@ -64,7 +72,13 @@ export function detectFlattenedArrayBody(endpoint) {
     return { name, type, required: false, description: '' };
   });
   if (innerFields.some((f) => f === null)) return null;
-  return { wrapperKey: only.name, innerFields, innerExample: inner };
+  return { wrapperKey, innerFields, innerExample: inner };
+}
+
+// Wrap the single inner object in the body shape the spec uses:
+// `{ key: [inner] }`, or `[inner]` for root-level array bodies.
+export function wrapFlattenedBody(flattenedBody, inner) {
+  return flattenedBody.wrapperKey ? { [flattenedBody.wrapperKey]: [inner] } : [inner];
 }
 
 // prism language mapping — only use languages bundled in prism-react-renderer
@@ -127,7 +141,7 @@ export function generateCodeExample(endpoint, language, { username, password, pa
         : fromEx;
       if (val !== undefined && val !== '') inner[f.name] = val;
     }
-    bodyExample = { [flattenedBody.wrapperKey]: [inner] };
+    bodyExample = wrapFlattenedBody(flattenedBody, inner);
   } else if (useRawExample) {
     bodyExample = rawExample;
   } else if (bodyProps.length > 0) {
