@@ -3030,6 +3030,7 @@ module.exports = {
         items: [
           { type: "doc", id: "javascript-with-playwright" },
           { type: "doc", id: "typescript-with-playwright" },
+          { type: "doc", id: "vitest-browser-mode" },
           { type: "doc", id: "python-with-playwright" },
           { type: "doc", id: "java-with-playwright" },
           { type: "doc", id: "csharp-with-playwright" },

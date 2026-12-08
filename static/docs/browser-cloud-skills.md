@@ -135,6 +135,8 @@ const results = await parallelResearch([
 | **AutoGen** | Python | Use OpenAI pattern | `browser-cloud/references/integrations/openai-functions.md` |
 | **Custom agent loop** | Any | Drop-in function | Any file in `browser-cloud/examples/` |
 
+Your agent drives Vercel Labs' agent-browser CLI? Use the [agent-browser skill on a cloud browser](https://www.testmuai.com/agent-browser/#agent-browser-skill) instead.
+
 ## Supported Capabilities
 
 | Capability | What It Does |
