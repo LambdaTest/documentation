@@ -103,7 +103,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Run Puppeteer Jest Tests on TestMu AI",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "const caps_chrome = {\n\tbrowserName    : 'Chrome',\n\tbrowserVersion : 'latest',\n\t'LT:Options'   : {\n\t\tplatform   : 'Windows 10',\n\t\tbuild      : 'Sample Puppeteer-Jest',\n\t\tname       : 'Puppeteer-jest test on Chrome',\n\t\tresolution : '1366x768',\n\t\tuser       : process.env.LT_USERNAME,\n\t\taccessKey  : process.env.LT_ACCESS_KEY,\n\t\tnetwork    : true\n\t}\n};\n\nconst caps_edge = {\n\tbrowserName    : 'MicrosoftEdge',\n\tbrowserVersion : 'latest',\n\t'LT:Options'   : {\n\t\tplatform   : 'Windows 10',\n\t\tbuild      : 'Sample Puppeteer-Jest',\n\t\tname       : 'Puppeteer-jest test on Edge',\n\t\tresolution : '1366x768',\n\t\tuser       : process.env.LT_USERNAME,\n\t\taccessKey  : process.env.LT_ACCESS_KEY,\n\t\tnetwork    : true\n\t}\n};\n\nmodule.exports = {\n\tconnect : {\n\t\tbrowserWSEndpoint : `wss://cdp.lambdatest.com/puppeteer?capabilities=${encodeURIComponent(\n\t\t\tJSON.stringify(caps_chrome)\n\t\t)}`\n\t}\n};\n"
+        "text": "const caps_chrome = {\n\tbrowserName: 'Chrome',\n\tbrowserVersion: 'latest',\n\t'LT:Options': {\n\t\tplatform: 'Windows 10',\n\t\tbuild: 'Sample Puppeteer-Jest',\n\t\tname: 'Puppeteer-jest test on Chrome',\n\t\tresolution: '1366x768',\n\t\tuser: process.env.LT_USERNAME,\n\t\taccessKey: process.env.LT_ACCESS_KEY,\n\t\tnetwork: true\n\t}\n};\n\nconst caps_edge = {\n\tbrowserName: 'MicrosoftEdge',\n\tbrowserVersion: 'latest',\n\t'LT:Options': {\n\t\tplatform: 'Windows 10',\n\t\tbuild: 'Sample Puppeteer-Jest',\n\t\tname: 'Puppeteer-jest test on Edge',\n\t\tresolution: '1366x768',\n\t\tuser: process.env.LT_USERNAME,\n\t\taccessKey: process.env.LT_ACCESS_KEY,\n\t\tnetwork: true\n\t}\n};\n\nexport default {\n\tconnect: {\n\t\tbrowserWSEndpoint: `wss://cdp.lambdatest.com/puppeteer?capabilities=${encodeURIComponent(\n\t\t\tJSON.stringify(caps_chrome)\n\t\t)}`\n\t}\n};\n"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -131,7 +131,7 @@ Before you run your first suite, clone the sample repository and set the credent
 <a href="https://github.com/LambdaTest/puppeteer-sample/tree/main/puppeteer-jest" className="github__anchor"><img loading="lazy" src={require('../assets/images/icons/github.png').default} alt="TestMu AI Puppeteer Jest sample on GitHub"  className="doc_img"/> View on GitHub</a>
 :::
 
-1. Install [Node.js](https://nodejs.org/) 20 or newer.
+1. Install [Node.js](https://nodejs.org/) 22.12 or newer.
 
 2. Clone the TestMu AI Puppeteer repository, move into the `puppeteer-jest` folder and install the npm dependencies.
 
@@ -174,41 +174,40 @@ The sample test script searches for TestMu AI on DuckDuckGo and verifies the pag
 
 ```js
 const caps_chrome = {
-	browserName    : 'Chrome',
-	browserVersion : 'latest',
-	'LT:Options'   : {
-		platform   : 'Windows 10',
-		build      : 'Sample Puppeteer-Jest',
-		name       : 'Puppeteer-jest test on Chrome',
-		resolution : '1366x768',
-		user       : process.env.LT_USERNAME,
-		accessKey  : process.env.LT_ACCESS_KEY,
-		network    : true
+	browserName: 'Chrome',
+	browserVersion: 'latest',
+	'LT:Options': {
+		platform: 'Windows 10',
+		build: 'Sample Puppeteer-Jest',
+		name: 'Puppeteer-jest test on Chrome',
+		resolution: '1366x768',
+		user: process.env.LT_USERNAME,
+		accessKey: process.env.LT_ACCESS_KEY,
+		network: true
 	}
 };
 
 const caps_edge = {
-	browserName    : 'MicrosoftEdge',
-	browserVersion : 'latest',
-	'LT:Options'   : {
-		platform   : 'Windows 10',
-		build      : 'Sample Puppeteer-Jest',
-		name       : 'Puppeteer-jest test on Edge',
-		resolution : '1366x768',
-		user       : process.env.LT_USERNAME,
-		accessKey  : process.env.LT_ACCESS_KEY,
-		network    : true
+	browserName: 'MicrosoftEdge',
+	browserVersion: 'latest',
+	'LT:Options': {
+		platform: 'Windows 10',
+		build: 'Sample Puppeteer-Jest',
+		name: 'Puppeteer-jest test on Edge',
+		resolution: '1366x768',
+		user: process.env.LT_USERNAME,
+		accessKey: process.env.LT_ACCESS_KEY,
+		network: true
 	}
 };
 
-module.exports = {
-	connect : {
-		browserWSEndpoint : `wss://cdp.lambdatest.com/puppeteer?capabilities=${encodeURIComponent(
+export default {
+	connect: {
+		browserWSEndpoint: `wss://cdp.lambdatest.com/puppeteer?capabilities=${encodeURIComponent(
 			JSON.stringify(caps_chrome)
 		)}`
 	}
 };
-
 ```
 
 2. Run the following command to execute your test.

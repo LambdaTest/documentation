@@ -32,7 +32,7 @@ Learn how to run your Puppeteer tests with CodeceptJS across real browsers and o
 ## Prerequisites
 ***
 
-1. Install [Node.js](https://nodejs.org/) 20 or newer. You can use your own project to configure and test it. For demo purposes, we are using the sample repository.
+1. Install [Node.js](https://nodejs.org/) 22.12 or newer. You can use your own project to configure and test it. For demo purposes, we are using the sample repository.
 
 :::tip Sample repo
 Download or clone the code sample for the Puppeteer Codecept from the <BrandName /> GitHub repository to run the tests.
@@ -87,49 +87,51 @@ export LT_ACCESS_KEY="YOUR_LAMBDATEST_ACCESS_KEY"
 <VerifiedTag value="Verified" />
 
 ```js
-const { setHeadlessWhen } = require('@codeceptjs/configure');
+import { setHeadlessWhen } from '@codeceptjs/configure';
 
 // turn on headless mode when running with HEADLESS=true environment variable
 // export HEADLESS=true && npx codeceptjs run
 setHeadlessWhen(process.env.HEADLESS);
 
 const caps_chrome = {
-	browserName    : 'Chrome',
-	browserVersion : 'latest',
-	'LT:Options'   : {
-		platform   : 'Windows 10',
-		build      : 'Sample Puppeteer-Codecept',
-		name       : 'Puppeteer-Codecept test on Chrome',
-		resolution : '1366x768',
-		user       : process.env.LT_USERNAME,
-		accessKey  : process.env.LT_ACCESS_KEY,
-		network    : true
-	}
+  browserName: 'Chrome',
+  browserVersion: 'latest',
+  'LT:Options': {
+    platform: 'Windows 10',
+    build: 'Sample Puppeteer-Codecept',
+    name: 'Puppeteer-Codecept test on Chrome',
+    resolution: '1366x768',
+    user: process.env.LT_USERNAME,
+    accessKey: process.env.LT_ACCESS_KEY,
+    network: true
+  }
 };
 
 const caps_edge = {
-	browserName    : 'MicrosoftEdge',
-	browserVersion : 'latest',
-	'LT:Options'   : {
-		platform   : 'Windows 10',
-		build      : 'Sample Puppeteer-Codecept',
-		name       : 'Puppeteer-Codecept test on Edge',
-		resolution : '1366x768',
-		user       : process.env.LT_USERNAME,
-		accessKey  : process.env.LT_ACCESS_KEY,
-		network    : true
-	}
+  browserName: 'MicrosoftEdge',
+  browserVersion: 'latest',
+  'LT:Options': {
+    platform: 'Windows 10',
+    build: 'Sample Puppeteer-Codecept',
+    name: 'Puppeteer-Codecept test on Edge',
+    resolution: '1366x768',
+    user: process.env.LT_USERNAME,
+    accessKey: process.env.LT_ACCESS_KEY,
+    network: true
+  }
 };
 
-exports.config = {
+export const config = {
   tests: './specs/*.spec.js',
   output: './output',
   helpers: {
     Puppeteer: {
       chrome: {
-        browserWSEndpoint : `wss://cdp.lambdatest.com/puppeteer?capabilities=${encodeURIComponent(JSON.stringify(caps_chrome))}`,
+        browserWSEndpoint: `wss://cdp.lambdatest.com/puppeteer?capabilities=${encodeURIComponent(JSON.stringify(caps_chrome))}`,
         "ignoreHTTPSErrors": true
-      }
+      },
+      // CodeceptJS 4.2 looks up the page body in the background after each navigation; on a remote browser the next step can run before it is found
+      waitForAction: 1000
     }
   },
   include: {
@@ -141,12 +143,6 @@ exports.config = {
   plugins: {
     pauseOnFail: {},
     retryFailedStep: {
-      enabled: true
-    },
-    tryTo: {
-      enabled: true
-    },
-    screenshotOnFail: {
       enabled: true
     }
   }
