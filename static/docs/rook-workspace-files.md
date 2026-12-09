@@ -97,13 +97,13 @@ Inside the interactive TUI, enter `/sync` after reviewing the files. This actual
 
 ## Review Files in Either UI
 
-Use `rook ui --local` from this workspace to browse its agents and runs, then open a run's scenario and choose **Request**, **Response**, **Verdict**, or **Artefacts** in the **Evidence** panel. The local UI reads saved records, including unsynchronized and test-mode evidence, but does not list every file in the directory tree above. Keep that tree intact when moving an approved evidence bundle. See the [earlier layout](/support/docs/rook-web-ui/#earlier-local-ui) if your CLI has the old files list.
+Use `rook ui --local` from this workspace to browse its agents and runs, then open a run's scenario and choose **Request**, **Response**, **Verdict**, or **Artefacts** in the **Evidence** panel. The local UI reads saved records, including unsynchronized work and `--local` runs, but does not list every file in the directory tree above. Keep that tree intact when moving an approved evidence bundle. See the [earlier layout](/support/docs/rook-web-ui/#earlier-local-ui) if your CLI has the old files list.
 
-Use `rook ui` for the hosted Web UI's uploaded versions and run artifacts. Local edits are not visible there until synchronized, and `--test` runs keep their evidence local. Since 0.1.20, a synchronized agent's `--test` runs are listed under **Test runs** with their totals only. Hosted IDs may differ from run-directory IDs; use the UI's links instead of constructing URLs. See the [local and hosted walkthrough](/support/docs/rook-web-ui/#choose-your-ui).
+Use `rook ui` for the hosted Web UI's uploaded versions and run artifacts. Local edits are not visible there until synchronized, and `--local` runs (named `--test` before 0.1.29) keep their evidence local. Since 0.1.20, a synchronized agent's local runs are listed with their totals only, under **Local runs** (**Test runs** before 0.1.29). Hosted IDs may differ from run-directory IDs; use the UI's links instead of constructing URLs. See the [local and hosted walkthrough](/support/docs/rook-web-ui/#choose-your-ui).
 
 ### Local UI: Browse the Scenario's Files {#local-ui-example}
 
-On a run's scenario result, open **Evidence → Artefacts**. The CommerceCare sample lists `collect.json` and `judge-working.json`; select **View** to inspect a file and the drawer's return control to go back. Request, response, and verdict have their own drawer tabs. `hooks.json`, `snapshot.yaml`, and nested internal files remain on disk but are not listed here, so keep the original run directory for a complete investigation.
+On a run's scenario result, open **Evidence → Artefacts**. The CommerceCare sample lists `collect.json` and `judge-working.json`; select **View** to inspect a file and the drawer's return control to go back. Request, response, and verdict have their own drawer tabs. Since 0.1.29 the local list also shows `hooks.json`, nested files and the agent's `coverage-gaps.yaml`; `snapshot.yaml`, and nested files past the list's limit, stay on disk only, so keep the original run directory for a complete investigation.
 
 ### Hosted Web UI: Browse Uploaded Artifacts {#hosted-ui-example}
 

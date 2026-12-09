@@ -36,7 +36,7 @@ test('public installation examples use the current Homebrew tap and include nati
     assert.doesNotMatch(bash, /brew tap LambdaTest\/rook https:\/\/github\.com\/LambdaTest\/rook\.git/);
     assert.match(doc, /npm\.cmd install -g @testmuai\/rook\b/);
   }
-  assert.match(install, /npm\.cmd install -g @testmuai\/rook@0\.1\.27/);
+  assert.match(install, /npm\.cmd install -g @testmuai\/rook@0\.1\.29/);
   assert.match(install, /\{#windows\}/);
   assert.match(install, /\{#windows-wsl\}/);
   assert.match(install, /Get-Command rook\.cmd/);
@@ -168,7 +168,7 @@ test('local UI guide covers the tabbed viewer and names the first public release
   assert.match(local, /no local Versions tab/);
   assert.match(local, /profile YAML inline/);
   assert.match(local, /\*\*Evidence\*\* panel to open its drawer/);
-  assert.match(local, /`hooks\.json`, `snapshot\.yaml`.*not listed here/);
+  assert.match(local, /`snapshot\.yaml` stays on disk and is not listed here/);
   assert.match(ui, /ships in public releases from \*\*0\.1\.6\*\*/);
   assert.match(ui, /\{#earlier-local-ui\}/);
   assert.match(ui, /different examples, not two views of the same execution/);

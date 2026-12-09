@@ -101,7 +101,7 @@ For a harmless first check, enter these commands one at a time:
 /env rm DEMO_LABEL
 ```
 
-Keep the outer single quotes around the JSON object, including in the TUI. `env list` masks the middle of each value but can reveal a prefix and suffix; inspect the screen before sharing it. Never capture real secrets or `/env show` output.
+Keep the outer single quotes around the JSON object, including in the TUI. Since 0.1.29, JSON without them is refused and nothing is stored; before, part of it could be stored under a name such as `{DEMO_LABEL:`. `env list` masks the middle of each value but can reveal a prefix and suffix; inspect the screen before sharing it. Never capture real secrets or `/env show` output.
 
 For an actual profile, use the variable names it declares. Shell equivalents are:
 
@@ -117,7 +117,7 @@ rook env rm API_KEY
 | Command | Behavior |
 |---|---|
 | `env list` | Lists configured names with masked values. It is the default subcommand. |
-| `env set` | Stores one or more key-value pairs from a JSON object. |
+| `env set` | Stores one or more values: `KEY value`, `KEY=value …`, `--from <file>`, or a JSON object in single quotes. Since 0.1.29, a name must start with a letter or `_` and contain only letters, digits, `_`, `-` and `.`; if one fails, nothing is stored. |
 | `env show` | Prints one value in full; take care with terminals and logs. |
 | `env rm` | Removes the local value. |
 
