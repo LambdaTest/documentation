@@ -102,7 +102,7 @@ Rook has four application components: the CLI (including its local UI), controll
     <div className="rookArchitecture__connector">
       <span aria-hidden="true">↓</span>
       <strong>Execute hook</strong>
-      <small>Scenario goal on stdin</small>
+      <small>Scenario message on stdin</small>
     </div>
 
     <div className="rookArchitecture__node rookArchitecture__node--blue">
@@ -237,7 +237,7 @@ This keeps model credentials and centrally managed prompts out of the distribute
 <VerifiedTag value="Verified" />
 
 ```text
-scenario goal
+scenario message (a setup message, or the goal)
     ↓ standard input
 profile execute hook
     ↓ real invocation

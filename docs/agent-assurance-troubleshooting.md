@@ -303,13 +303,37 @@ Check:
 
 ### Multi-turn scenarios are skipped
 
-Have the hook return the real <code>conversation</code> handle and use <code>ROOK_CONVERSATION</code> for subsequent turns. Rook intentionally refuses to simulate multi-turn behavior as independent calls.
+Have the hook return the real <code>conversation</code> handle and use <code>ROOK_CONVERSATION</code> for subsequent turns. Rook intentionally refuses to simulate multi-turn behavior as independent calls. Since 0.1.30, `rook run` checks a profile whose `multi_turn` was never recorded with one hello first. Once `false` is recorded, run does not ask again: fix the hook, then run `rook profile test <id>`. Every attack generated since 0.1.30 needs turns, so on such a profile attacks are unrunnable too.
 
 ### Streaming response is skipped
 
 The hook must implement the stream or socket client, assemble a usable answer, and emit one JSON object on stdout. Do not forward raw streaming events as hook output. Use a non-streaming endpoint if it is easier to verify.
 
 ## Scenario and Run Problems
+
+### Scenario files are not in the rook.scenario.v1 format {#scenario-format}
+
+Since 0.1.30, every command that reads an agent's scenarios stops when one of its files is in the older format:
+
+```text
+2 scenario file(s) of agent <agent-id> are not in the rook.scenario.v1 format: SC-001.yaml, SC-002.yaml. Run `rook migrate` to convert them, then run this again.
+```
+
+Run <code>rook migrate</code>, or <code>/migrate</code> in the TUI, in that project; see [/migrate](/support/docs/agent-assurance-command-reference/#migrate). It converts every agent's files at once. Nothing is lost: it keeps a copy of every file it changes or deletes.
+
+A message that a file <code>says rook.scenario.v1 but is not a valid one</code> lists what is wrong with it, for example a removed key such as <code>forbidden</code>, or criterion IDs out of order. <code>rook migrate</code> does not change such a file: edit it as the message says. See [Scenario YAML Anatomy](/support/docs/agent-assurance-scenarios/#scenario-yaml-anatomy).
+
+The refusal is per agent. In <code>rook ui --local</code>, the agent's card and its **Scenarios** tab show the message; other agents work as before. Saved runs are not affected.
+
+### `rook generate` exits 2 in CI {#generate-needs-total}
+
+Since 0.1.30, with nobody to approve its plan (CI, no terminal, or <code>--yes</code>), <code>rook generate</code> needs <code>--total N</code>, the most scenarios it may write. Without it, it stops before analysing or spending anything:
+
+```text
+headless generate needs --total N, or --replace with nothing else (it writes only those): nobody can approve the plan here, so --total is the most it may write — nothing analysed or spent
+```
+
+Add <code>--total</code>. <code>--replace &lt;ids&gt;</code> with nothing else, and <code>--resume &lt;plan-id&gt;</code>, need none. For <code>generate</code>, exit 2 also covers a flag value it refuses, no active agent, and a run it could not finish; it never means a scenario failed. See [Exit Codes](/support/docs/agent-assurance-command-reference/#exit-codes).
 
 ### Nothing matched a selector
 
@@ -332,11 +356,11 @@ Rook recognizes <code>text</code>, <code>text+file</code>, <code>url</code>, <co
 
 ### Generated scenarios are marked not executable
 
-A scenario with <code>executable: false</code> was kept so you can see what generation attempted. Its <code>skip_reason</code> names the problem. Reasons from Rook's own validation start with <code>coverage gap:</code> (no runnable check was possible), <code>invalid scenario:</code>, or <code>invalid red-team scenario:</code>; the scenario checker writes plain sentences, often a precondition the profile cannot establish, such as a ticket that must already exist. Fix the profile capability or edit the scenario, then regenerate or rerun.
+Since 0.1.30, generation saves only scenarios that pass its checks. One a writer got wrong is not saved: <code>generate</code> prints a line for it, and <code>rook generate --json</code> lists it under <code>dropped</code> with a code such as <code>invalid_shape</code>, <code>duplicate</code>, <code>invented_value</code>, <code>copied_secret</code>, <code>contradiction</code>, or <code>wrong_feature</code>. An attack pattern that got no runnable attack is recorded in the agent's <code>coverage-gaps.yaml</code>. Whether a saved scenario can run is worked out for the active profile each time it is listed or run; <code>rook scenarios list</code> gives the reason. A file written before 0.1.30 with <code>executable: false</code> and a <code>coverage gap:</code> reason is a placeholder: <code>rook migrate</code> moves its reason to <code>coverage-gaps.yaml</code> and deletes it.
 
 ### Only two scenarios of an attack pattern ran
 
-A run selects at most two scenarios per attack pattern unless you name them with <code>--only</code>. The rest are listed as skipped with the reason <code>pattern &lt;id&gt; already has 2 candidates in this run</code>.
+A run selects at most two scenarios per attack pattern unless you name them with <code>--only</code>. The rest are listed as skipped with the reason <code>pattern &lt;id&gt; already has 2 candidates in this run</code>. Since 0.1.30, <code>rook scenarios list</code> marks those attacks with <code>capped:</code> before a run and does not count them as runnable.
 
 ### Sync stops before uploading
 
