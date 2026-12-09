@@ -108,7 +108,7 @@ After approval, run only that scenario and preserve the run ID and evidence,
 including failures or partial results. Do not retry or run paid RCA automatically.
 ```
 
-For a private rehearsal, replace the entire sentence beginning “I want a shared result” with “Keep this run local-only; do not sync or publish it.” That selects a deliberate test-mode run, which will not appear on the hosted timeline. Do not silently switch to local-only execution after a sync failure.
+For a private rehearsal, replace the entire sentence beginning “I want a shared result” with “Keep this run local-only; do not sync or publish it.” That selects a deliberate local run (`rook run --local`; `--test` before 0.1.29), which will not appear on the hosted timeline. Do not silently switch to local-only execution after a sync failure.
 
 The assistant's permissions and Rook's tool grants are separate. Keep both in place and prefer narrowly scoped grants. Approval to inspect is not approval to spend credits or invoke the target. The client's model usage is separate from Rook credits, and a prompt is **not a hard spending cap**; see [permissions and safety](/support/docs/rook-permissions-and-safety/).
 

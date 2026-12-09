@@ -220,7 +220,7 @@ rook sync
 
 Replace the IDs with your reviewed project and local agent. Do not use the retired <code>--entity</code> flag.
 
-A normal run needs a synchronized version. An intentional <code>--test</code> run stays off the shared timeline and should not be substituted silently when sync fails. <code>rook sync</code> exits 1 when the plan has no Rook cloud (since 0.1.13) and when Rook's service does not answer for every agent it sent (since 0.1.12); either stops the job before the run.
+A normal run needs a synchronized version. An intentional <code>--local</code> run (named <code>--test</code> before 0.1.29) stays off the shared timeline and should not be substituted silently when sync fails. <code>rook sync</code> exits 1 when the plan has no Rook cloud (since 0.1.13) and when Rook's service does not answer for every agent it sent (since 0.1.12); either stops the job before the run.
 
 ## Authorize Only the Reviewed Work
 

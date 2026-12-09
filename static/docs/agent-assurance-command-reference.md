@@ -23,7 +23,7 @@ Using Claude Code or another coding assistant? Describe your goal in chat with t
 login → project → explore → agent → profile add → generate → scenarios → sync → run → ui
 ```
 
-Follow the [tested quickstart](/support/docs/agent-assurance-quickstart/) for a runnable sample. A normal timeline run needs sync first; `run --test` deliberately stays off the timeline and keeps its evidence local.
+Follow the [tested quickstart](/support/docs/agent-assurance-quickstart/) for a runnable sample. A normal timeline run needs sync first; `run --local` (named `--test` before 0.1.29) deliberately stays off the timeline: its evidence stays on your machine and only its totals are recorded upstream.
 
 ## Discover Syntax From the CLI
 
@@ -110,7 +110,7 @@ The guide covers this sequence:
 login → project → explore → agent → generate → profile → sync → run
 ~~~
 
-A normal timeline run requires an upstream project version, so the guide puts sync before run. In a new project, synchronize the reviewed tree before the first normal run; use run --test only when the draft run should stay off the shared timeline.
+A normal timeline run requires an upstream project version, so the guide puts sync before run. In a new project, synchronize the reviewed tree before the first normal run; use run --local only when the draft run should stay off the shared timeline.
 
 The guide also lists the commands that spend credits (explore, generate, profile add, profile fix, run, ask, and report --rca), where local files live, what leaves the machine, and how to inspect status at any point. It reads command metadata and state; it does not invoke the target or spend credits.
 
@@ -423,7 +423,7 @@ rook project create
 |---|---|
 | /project | Open a TUI picker. In a shell, print available projects and mark the active one. |
 | rook project --workspace --json | List projects selected by this workspace with their upstream state, as structured output. |
-| /project use &lt;id&gt; | Validate the project against TestMu AI and save it as the active project for this workspace. |
+| /project use &lt;name&gt; | Validate the project against TestMu AI and save it as the active project for this workspace. Since 0.1.29 it takes the project's name or its ID: case and extra spaces don't matter, quotes are optional, and an exact ID always wins. If two projects share the name, or Rook could not load every project, it lists the matches and asks for the ID. In scripts, use the ID. |
 | /project create &lt;name&gt; | Create a project and select it immediately. |
 
 The active-project pointer is stored locally, alongside a separate working tree for each selected project. TestMu AI remains the authority for the projects the account can access.
@@ -697,7 +697,7 @@ Use /status before and after synchronization to see the local/upstream relations
 
 #### Run Requirement {#sync-run-requirement}
 
-A timeline run requires the agent to have been synchronized at least once. When the tree changes later, an attended run can ask whether to sync or use test mode. In CI, choose explicitly between rook sync and rook run --test. On a plan without Rook cloud, a normal run says so and continues on this machine only, as --test does.
+A timeline run requires the agent to have been synchronized at least once. When the tree changes later, an attended run can ask whether to sync or run locally. In CI, choose explicitly between rook sync and rook run --local. On a plan without Rook cloud, a normal run says so and continues on this machine only, as --local does.
 
 ### /run {#run}
 
@@ -722,7 +722,7 @@ The shell form is rook run with the same options.
 | --phases &lt;names&gt; | Run only a contiguous selection of prepare, open, execute, close, collect, and judge. |
 | --skip &lt;names&gt; | Run everything except the named phases. Cannot be combined with --phases. |
 | --concurrency &lt;n&gt; | Run 1 to 8 scenarios at once. An explicit value overrides the planner. Since 0.1.17, your plan's scenarios-at-a-time limit caps it. |
-| --test | Run the current tree without placing the result on the shared project timeline. |
+| --local | Run the current tree on this machine only: the detail stays here and only its totals are recorded upstream, out of the shared project timeline. Since 0.1.29; --test is the deprecated old name, still accepted with the warning --test is deprecated; use --local and no longer listed in help. |
 | --run &lt;id&gt; | Continue that same run in place with the phases selected by --phases. |
 | --resume &lt;id&gt; | Carry compatible completed work forward from an earlier run. |
 | --rca | Also explain **Unable to Verify** results. Since 0.1.20, a run explains its failure clusters and what to change by default; this spends additional credits. |
@@ -736,7 +736,7 @@ The shell form is rook run with the same options.
 ```text
 /run --only SC-001,SC-004 --concurrency 1
 /run --class adversarial --profile staging --name security-gate
-/run --test -- investigate the current unsynchronized changes
+/run --local -- investigate the current unsynchronized changes
 /run --phases prepare,open,execute,close
 /run --run 01JABC... --phases collect,judge
 /run --resume 01JABC... --rca
@@ -744,7 +744,7 @@ The shell form is rook run with the same options.
 
 Before target execution, Rook writes and shows a run plan. In the TUI you can proceed, discard it, or describe a change. Headless runs proceed with the written plan, so use explicit filters in version-controlled CI configuration.
 
-A normal timeline run requires an agent that has been synchronized at least once. If the current tree changed, use /sync or intentionally choose --test.
+A normal timeline run requires an agent that has been synchronized at least once. If the current tree changed, use /sync or intentionally choose --local.
 
 #### Lifecycle Phase Selection {#run-lifecycle-phase-selection}
 
@@ -930,11 +930,13 @@ The same commands work from a shell by replacing the leading slash with rook, fo
 | Command | Effect |
 |---|---|
 | /env list | List variable names and masked values. |
-| /env set &#123;"KEY":"value"&#125; | Set one or several string values from one JSON object. Names are normalized to uppercase. |
+| /env set '&#123;"KEY":"value"&#125;' | Set one or several string values from one JSON object. Keep the single quotes in the TUI too: without them the double quotes are removed and the command is refused. Names are normalized to uppercase. |
 | /env set KEY VALUE or /env set KEY=VALUE OTHER_KEY=OTHER_VALUE | Set a single variable or several assignments. Quote values that contain spaces. |
 | /env set --from &lt;file&gt; | Read values from a local .env or JSON file. Keep that file out of version control and shared artifacts. |
 | /env show KEY | Print the complete value into terminal scrollback. |
 | /env rm KEY | Remove the stored value. |
+
+Since 0.1.29, every name must start with a letter or _ and contain only letters, digits, _, - and .. If any name fails, nothing is stored and Rook prints refused: with that name. A --from line that is not NAME=value refuses the whole file with its line number, and --from cannot be combined with names on the command line.
 
 #### Recommended secret flow {#env-recommended-secret-flow}
 
@@ -958,7 +960,7 @@ When /profile add finds a credential in supplied material, the generated script 
 
 #### Common problems {#env-common-problems}
 
-- Missing-variable profile error: set the exact case-sensitive key.
+- Missing-variable profile error: set the name Rook prints with `env set`; stored names are uppercased. Since 0.1.29, when the profile declares a name `env set` cannot store, such as a lower-case one, Rook says to rename the variable in the hook instead of printing a command.
 - Wrong endpoint or account: remove and reset the value, then rerun /profile test.
 - Secret shown in a screenshot: rotate it immediately; masking in /env list does not undo earlier disclosure.
 
