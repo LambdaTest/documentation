@@ -235,7 +235,7 @@ After approval, each active scenario shows its current phase. This is an actual 
 /run --run <run-id> --phases collect,judge
 ```
 
-The second command continues the same run after delayed evidence is ready. <code>--resume</code> instead creates a new run and carries compatible completed work forward. Rook owns judging; the other phases run your profile hooks.
+The second command continues the same run after delayed evidence is ready. Since 0.1.30, selection flags such as <code>--only</code> on a continued run choose from that run's own scenarios. <code>--resume</code> instead creates a new run and carries compatible completed work forward. Rook owns judging; the other phases run your profile hooks.
 
 See [phases and hooks](/support/docs/rook-profiles-and-hooks/#lifecycle) for prerequisites and state. The old <code>--no-narrative</code> option is no longer available.
 
@@ -272,7 +272,7 @@ Use scenarios that exercise both the user journey and externally visible effects
 The lists below include file-input journeys that teams commonly need. Native attachment delivery is not implemented in the current release, so run file-input cases in one of these ways:
 
 - Use a reviewed adapter that incorporates the file into the agent invocation.
-- Place a reachable test-file URL in the goal.
+- Place a reachable test-file URL in the message Rook sends (the scenario's `setup_messages`).
 
 Otherwise, keep these cases documented but exclude them from release-gating runs.
 

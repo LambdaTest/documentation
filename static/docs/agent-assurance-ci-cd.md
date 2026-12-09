@@ -87,7 +87,7 @@ The [public skill's general CI recipe](https://github.com/LambdaTest/rook/blob/m
 ## Prepare a Reviewed Suite
 
 1. Select the correct environment, project, and agent.
-2. Explore, author a profile, generate scenarios, and prove one safe run locally.
+2. Explore, author a profile, generate scenarios, and prove one safe run locally. If the scenarios were written before 0.1.30, run <code>rook migrate</code> first and commit the converted files: 0.1.30 reads only <code>rook.scenario.v1</code> files, and <code>rook sync</code> and <code>rook run</code> stop on any other.
 3. Review the profile hooks and every selected scenario, including their live side effects.
 4. Commit the project definition, scenarios, profiles, and scripts without secrets.
 5. Provide isolated fixtures and a reachable staging target on the runner.
@@ -107,7 +107,7 @@ rook --version
 
 RUNNER_TEMP is a GitHub Actions runner variable. On another CI platform, substitute its job-specific temporary directory. The installer uses public releases and verifies their SHA-256 checksums; no source-repository token is required.
 
-See [release notes](https://github.com/LambdaTest/rook/releases/tag/v0.1.30) before changing the pin.
+See [release notes](https://github.com/LambdaTest/rook/releases/tag/v0.1.30) before changing the pin. Before a job uses 0.1.30, convert the reviewed scenario files with <code>rook migrate</code> and commit them; an older file stops <code>rook sync</code> with exit 1 and a message that names it.
 
 ## Authenticate Without a Browser
 
@@ -244,4 +244,4 @@ rook explore . --force -- "focus on changed refund approval rules"
 rook generate --total 10 --class functional,adversarial -- "cover the changed rules"
 ```
 
-Review the resulting diff, test the profile, and sync before changing the required gate. Generation is model-backed and can spend credits; it is not a deterministic assertion step.
+Review the resulting diff, test the profile, and sync before changing the required gate. Generation is model-backed and can spend credits; it is not a deterministic assertion step. Since 0.1.30, <code>--total</code> is required here: with no terminal, <code>rook generate</code> refuses without it and exits 2 before analysing anything. For <code>generate</code>, exit 2 means it refused the request or could not finish it, not that a scenario failed. Add <code>--json</code> to get one result object with <code>ok</code>, <code>code</code>, and <code>reason</code>.

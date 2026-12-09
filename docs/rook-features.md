@@ -133,7 +133,7 @@ Use <code>--phases</code> or <code>--skip</code> to run a contiguous part of the
 
 ## Incremental by Default
 
-Rook hashes the relevant source and stored model before doing expensive work. Re-running <code>/explore</code>, <code>/generate</code>, or <code>/sync</code> against unchanged content is a no-op. Use <code>--force</code> only when you intentionally want to re-derive discovery or generated scenarios.
+Rook hashes the relevant source and stored model before doing expensive work. Re-running <code>/explore</code> or <code>/sync</code> against unchanged content is a no-op, and a bare <code>/generate</code> writes nothing when every feature already has current scenarios; ask for more with <code>--total</code>, <code>--class</code>, or <code>--category</code>. Use <code>/explore --force</code> only when you intentionally want to re-derive discovery. Since 0.1.30, <code>/generate --force</code> plans every feature and replaces, on their own IDs, the scenarios Rook wrote and nobody edited; scenarios you wrote or edited are never replaced.
 
 When several agents are found, Rook records their relationships and keeps a separate specification, feature set, scenario set, profiles, runs, and sync state for each agent.
 

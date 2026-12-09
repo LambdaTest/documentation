@@ -163,7 +163,7 @@ These flags solve different problems:
 
 | Flag | Scope | Persistence |
 |---|---|---|
-| `--yes` | Approves tool calls for the current command | Writes nothing to settings |
+| `--yes` | Approves tool calls for the current command. Since 0.1.30, for `rook generate` it also skips the plan question, so `--total` is required | Writes nothing to settings |
 | `--allow <rule>` | Supplies one explicit rule to the current process; repeatable | Visible in the launch command or pipeline definition |
 
 <VerifiedTag value="Verified" />
@@ -209,7 +209,7 @@ Rook enters headless mode when any of these are true:
 - standard input is not a TTY;
 - a recognized runner variable is present: `CI`, `GITHUB_ACTIONS`, `GITLAB_CI`, `BUILDKITE`, or `JENKINS_URL`.
 
-In headless mode, an operation not covered by an existing rule is refused with a reason instead of waiting for a prompt no one can answer.
+In headless mode, an operation not covered by an existing rule is refused with a reason instead of waiting for a prompt no one can answer. Since 0.1.30, `rook generate` in headless mode takes its plan as proposed, so it needs `--total N`, the most scenarios it may write. Without it, generate refuses before analysing or spending anything and exits 2. `--replace` with nothing else, and `--resume`, are bounded already and need no `--total`.
 
 ## Future Mediated Execution
 
