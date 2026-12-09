@@ -91,6 +91,8 @@ Installation commands run in your normal terminal. After installation, launch `r
 
 The latest public release checked on December 9, 2026 is [v0.1.30](https://github.com/LambdaTest/rook/releases/tag/v0.1.30). The public npm package and Homebrew formula also publish 0.1.30. Historical walkthroughs and CI examples can name an older, tested version; do not change a pipeline pin without checking its commands and result handling.
 
+Since 0.1.30, Rook reads only scenario files in the `rook.scenario.v1` format. After upgrading, open each project and run `/migrate` (or `rook migrate`) once. Until you do, any command that reads an older file, such as `rook run`, `rook sync`, or `rook scenarios list`, stops with a message that names the files and says to run `rook migrate`; the TUI's start screen counts those files and offers `/migrate`. Commit the converted files before a CI job uses 0.1.30. In scripts, `rook generate` now also needs `--total` when nobody can approve its plan. See [/migrate](/support/docs/agent-assurance-command-reference/#migrate).
+
 | Your environment | Start here |
 |---|---|
 | macOS or Linux, arm64 or x64 | [Homebrew](#install-with-homebrew), [shell installer](#install-with-the-shell-installer), or [npm](#install-with-npm) |

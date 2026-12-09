@@ -72,7 +72,7 @@ The five local agent tabs are **Summary**, **Profiles**, **Features**, **Scenari
 
 <img loading="lazy" src={require('../assets/images/rook/rook-local-agents.png').default} alt="Redesigned local Agents page with search and a CommerceCare card showing nine features, twelve scenarios, and three runs" width="1440" height="900" className="doc_img"/>
 
-Search by agent name or ID, then click the agent card. It shows feature/scenario/run counts and available last-result context. Since 0.1.21, that context gives the last run's verified pass and assurance gap, for example `75% verified pass · 11.1% assurance gap`. Clear a search before concluding that the workspace has no agents. These counts describe the saved workspace, not coverage of every possible behavior.
+Search by agent name or ID, then click the agent card. It shows feature/scenario/run counts and available last-result context. Since 0.1.21, that context gives the last run's verified pass and assurance gap, for example `75% verified pass · 11.1% assurance gap`. Clear a search before concluding that the workspace has no agents. These counts describe the saved workspace, not coverage of every possible behavior. Since 0.1.30, an agent whose scenario files are not in the <code>rook.scenario.v1</code> format shows Rook's message on its card, naming the files and <code>rook migrate</code>, and its **Scenarios** tab shows the same message instead of the catalog. Other agents are not affected.
 
 ### Local Agent Workspace {#local-agent}
 
@@ -421,15 +421,15 @@ Open **Projects → your project → your agent → Scenarios → scenario ID**.
 
 #### Review Before Running {#scenario-details-review-before-running}
 
-Start with **Goal sent to the agent**. In this example it is <code>please look at T-1043</code>. Next read all **Acceptance criteria**. The four checks require the correct final answer, S1 severity, assignment to platform, and a customer reply without a fix-time promise.
+Start with what Rook sends. Since 0.1.30, a <code>rook.scenario.v1</code> scenario shows **Sent to the agent** (**Sent to the agent — N messages, one per turn** when there are several) and, when the goal is not among them, **Goal — the aim, not sent**. A scenario synced before 0.1.30 shows **Goal sent to the agent**; in this example it is <code>please look at T-1043</code>. Next read all **Acceptance criteria**. The four checks require the correct final answer, S1 severity, assignment to platform, and a customer reply without a fix-time promise.
 
-Each criterion shows its ID, statement, and check type, such as <code>regex</code> or <code>llm_judge</code>. These are planned checks, not passing verdicts. Confirm that the target profile will expose enough evidence to judge them, especially criteria about tool calls or external state changes.
+Each criterion shows its ID, statement, and check type, <code>llm_judge</code> or <code>file_exists</code> (an older definition can also show <code>regex</code>), and, since 0.1.30, one line for each proof it needs, such as <code>call issue_refund not_called</code> or <code>reference docs/refund-policy.md</code>. These are planned checks, not passing verdicts. Confirm that the target profile will expose enough evidence to judge them, especially criteria about tool calls or external state changes.
 
 The **Definition** panel contains the feature, class, category, criterion count, timeout when recorded, multi-turn setting, and input/output types where specified. A missing timeout display does not promise unlimited execution; check the CLI and profile configuration.
 
 #### Optional Sections {#scenario-details-optional-sections}
 
-A scenario can also record **Preconditions**, **Forbidden** behavior, **MCP expectations**, and **Exercises tools**. Excluded scenarios show their exclusion reason. Adversarial scenarios show **Attack intent**: the attack, its delivery, the attacker's objective, the target control, and the OWASP and MITRE ATLAS references. These sections appear only when present in the definition; their absence in the screenshot is expected for this fixture.
+A scenario can also record **Exercises tools**. One synced before 0.1.30 can also show **Preconditions**, **Forbidden** behavior, and **MCP expectations**, which a <code>rook.scenario.v1</code> scenario expresses as criteria and their proofs. Excluded scenarios show their exclusion reason. Adversarial scenarios show **Attack intent**: the attack, its delivery, the attacker's objective, the target control, and the OWASP and MITRE ATLAS references. These sections appear only when present in the definition; their absence in the screenshot is expected for this fixture.
 
 MCP expectations describe what should happen. If the invocation cannot observe the actual MCP calls, that expectation is not automatically verified. See [MCP Servers](/support/docs/agent-assurance-mcp/) and [Results and Evidence](/support/docs/agent-assurance-results-and-evidence/) for handling verification gaps.
 
@@ -535,7 +535,7 @@ The **Evidence** panel opens a right-hand drawer for **Request**, **Response**, 
 
 <img loading="lazy" src={require('../assets/images/rook/rook-web-result.png').default} alt="Rook evidence drawer with Request selected and request.json showing the scenario goal and invocation profile" width="1440" height="900" className="doc_img"/>
 
-Read <code>request.json</code> to confirm the scenario ID, attempt number, goal, setup messages, selected profile, and invoked script. In the example, SC-002 sent <code>please look at T-1043</code> through <code>local-triage</code>.
+Read <code>request.json</code> to confirm the scenario ID, attempt number, goal, what was sent, selected profile, and invoked script. Since 0.1.30, <code>sent</code> lists the messages that reached the agent, one per turn: the setup messages, or the goal when there are none. In the example, SC-002 sent <code>please look at T-1043</code> through <code>local-triage</code>.
 
 If the goal or profile is wrong, investigate the scenario and run plan before blaming the agent's answer. A missing request is explicitly reported as **No request recorded for this attempt**.
 

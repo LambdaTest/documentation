@@ -15,7 +15,7 @@ Rook has four application components: the CLI (including its local UI), controll
 
       ↓
       Execute hook
-      Scenario goal on stdin
+      Scenario message on stdin
 
         Your Agent
         Real Target
@@ -103,7 +103,7 @@ This keeps model credentials and centrally managed prompts out of the distribute
 ## Local Invocation Path
 
 ```text
-scenario goal
+scenario message (a setup message, or the goal)
 ↓ standard input
 profile execute hook
 ↓ real invocation

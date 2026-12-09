@@ -104,7 +104,7 @@ feature coverage, acceptance criteria, and any excluded or unrunnable cases.
 Recommend one safe smoke scenario. Do not execute the suite yet.
 ```
 
-Review the actual saved scenarios, not just the assistant's proposed examples. Ask for the missing observation or profile capability when a scenario is unrunnable. Generating scenarios does not execute them, and generation can spend credits.
+Review the actual saved scenarios, not just the assistant's proposed examples. Ask for the missing observation or profile capability when a scenario is unrunnable. Generating scenarios does not execute them, and generation can spend credits. Since 0.1.30, an assistant runs `rook generate` without a terminal, so it must pass `--total N`, the most scenarios Rook may write. Give that number in your request, for example "at most six scenarios"; without it, Rook refuses before analysing or spending anything. If Rook asks for `rook migrate`, approve that step on its own: it converts the existing scenario files and spends nothing.
 
 ### 5. Run Only the Reviewed Scope
 

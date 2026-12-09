@@ -55,7 +55,7 @@ Use --phases or --skip to run a contiguous part of the lifecycle. Use --run &lt;
 
 ## Incremental by Default
 
-Rook hashes the relevant source and stored model before doing expensive work. Re-running /explore, /generate, or /sync against unchanged content is a no-op. Use --force only when you intentionally want to re-derive discovery or generated scenarios.
+Rook hashes the relevant source and stored model before doing expensive work. Re-running /explore or /sync against unchanged content is a no-op, and a bare /generate writes nothing when every feature already has current scenarios; ask for more with --total, --class, or --category. Use /explore --force only when you intentionally want to re-derive discovery. Since 0.1.30, /generate --force plans every feature and replaces, on their own IDs, the scenarios Rook wrote and nobody edited; scenarios you wrote or edited are never replaced.
 
 When several agents are found, Rook records their relationships and keeps a separate specification, feature set, scenario set, profiles, runs, and sync state for each agent.
 

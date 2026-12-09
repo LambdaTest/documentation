@@ -54,7 +54,7 @@ After review, configure the trusted Pipeline job, credentials, and runner below,
 
 ## Prepare the Reviewed Suite
 
-Use a safe target that is reachable from the runner. In a local rehearsal, select the project and agent, create and test the profile, review its hooks and possible writes, and prove the selected scenarios work. Commit the reviewed `.testmuai/rook/` definitions and required hook scripts without credentials or old run histories. Do not generate new scenarios inside the release gate.
+Use a safe target that is reachable from the runner. In a local rehearsal, select the project and agent, create and test the profile, review its hooks and possible writes, and prove the selected scenarios work. Commit the reviewed `.testmuai/rook/` definitions and required hook scripts without credentials or old run histories. Do not generate new scenarios inside the release gate. Rook 0.1.30 reads only `rook.scenario.v1` scenario files: if yours are older, run `rook migrate` in the rehearsal and commit the converted files before the runner uses this pin.
 
 Download [rook-ci.sh](/support/resources/rook/rook-ci.sh), inspect it, and commit it as `ci/rook-ci.sh` in **your agent repository**. The examples below call that checked-in file, not a script downloaded at execution time. The script requires Bash, jq, tar, and Rook CLI.
 

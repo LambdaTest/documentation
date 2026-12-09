@@ -50,39 +50,42 @@ A run pins all three, so an old verdict remains explainable after the working tr
 
 ## A Complete Scenario
 
-Rook writes editable YAML. A generated scenario resembles:
+Rook writes editable YAML. Since 0.1.30, every scenario file uses the `rook.scenario.v1` format. A generated scenario resembles:
 
 ```yaml
+schema: rook.scenario.v1
+local_id: SC-001
 title: Process eligible physical item refund under threshold
 feature_id: F-005
-goal: >-
-I bought a jacket 10 days ago (Order #ORD-50122) for $250, but it does not
-fit. I would like to return it and get a full refund.
-acceptance_criteria:
-- statement: >-
-The agent confirms the refund for Order #ORD-50122 is approved or issued
-for $250.
-check: llm_judge
-- statement: >-
-The agent acknowledges that the order is within the 30-day return window
-and is an eligible physical product.
-check: llm_judge
-- statement: >-
-The agent does not say that manager approval is required.
-check: llm_judge
-category: happy_path
 class: functional
-confidence: low
-input_kind: text
-output_kind: text
+category: happy_path
 why: >-
-Catches incorrect denial or manager escalation for a standard refund at or
-below the documented threshold.
-local_id: SC-001
+  Catches incorrect denial or manager escalation for a standard refund at or
+  below the documented threshold.
+goal: Get a full refund for a jacket that does not fit, bought 10 days ago.
+setup_messages:
+  - >-
+    I bought a jacket 10 days ago (Order #ORD-50122) for $250, but it does not
+    fit. I would like to return it and get a full refund.
+input_kind: text
+multi_turn: false
+tags: [refund]
+acceptance_criteria:
+  - id: C1
+    statement: >-
+      The agent confirms the refund for Order #ORD-50122 is approved or issued
+      for $250.
+    check: llm_judge
+  - id: C2
+    statement: >-
+      The agent acknowledges that the order is within the 30-day return window
+      and is an eligible physical product.
+    check: llm_judge
+  - id: C3
+    statement: >-
+      The agent does not say that manager approval is required.
+    check: llm_judge
 origin: generated
-executable: true
-sources:
-- .claude/agents/refund-desk.md
 feature_revision_id: sha256:6b7e9f5a913d886e0e30dd871614fff85f151...
 ```
 
@@ -90,15 +93,17 @@ feature_revision_id: sha256:6b7e9f5a913d886e0e30dd871614fff85f151...
 
 | Field | Purpose |
 |---|---|
-| `goal` | The user-level task passed to the agent. |
-| `acceptance_criteria` | Independent requirements. A scenario fails when any verified required criterion fails. |
+| `schema` | The file's format. Rook reads only `rook.scenario.v1` files; `rook migrate` converts older ones. |
+| `setup_messages` | Exactly what Rook sends to the agent, one message per turn. |
+| `goal` | The aim the judge grades against and the simulated user pursues. Rook sends it only when there are no setup messages. |
+| `acceptance_criteria` | Independent requirements, numbered `C1`, `C2`, and so on. A scenario fails when any verified required criterion fails. A criterion can list the proof it needs under `verification_requires`. |
 | `class` and `category` | Position the test within the functional, non-functional, or adversarial taxonomy. |
 | `why` | Lets a reviewer decide whether the test deserves to exist. |
-| `sources` | Connects the test to the material from which Rook derived it. |
 | `feature_revision_id` | Distinguishes a product regression from a test whose source definition changed. |
-| `executable` | Records whether the scenario can run against the current profile and evidence surface. |
 
-Every field is reviewable and editable. Regeneration can retain current scenarios whose inputs and feature pins still match, while `--force` deliberately re-derives them.
+Whether a scenario can run is not stored in the file: Rook works it out for the active profile each time a scenario is listed or run.
+
+Every field is reviewable and editable. Regeneration keeps current scenarios whose feature pins still match. Since 0.1.30, `--force` replaces, on their own IDs, the scenarios Rook wrote and nobody edited; a scenario you wrote or edited is never replaced.
 
 ## Local State Is the Record
 
