@@ -346,7 +346,7 @@ While Rook runs, the scenario row shows its current phase. This capture shows `S
 
 Wait for completion before opening the report. Press Esc only if you intend to interrupt; stopping Rook does not undo actions already performed by the target.
 
-A normal run needs a synchronized agent version. <code>--test</code> is for an unsynchronized experiment that keeps its evidence on this machine; it does not add a run to the shared timeline. Since 0.1.20, if the agent was synchronized before, the hosted **Runs** page lists the run's totals under **Test runs**. On a plan without Rook cloud, <code>/sync</code> is refused with <code>upgrade_plan</code> and the run goes on this machine only, as <code>--test</code> does; review it with <code>rook ui --local</code>.
+A normal run needs a synchronized agent version. <code>--local</code> (named <code>--test</code> before 0.1.29) is for an unsynchronized experiment that keeps its evidence on this machine; it does not add a run to the shared timeline. Since 0.1.20, if the agent was synchronized before, the hosted **Runs** page lists the run's totals under **Local runs** (**Test runs** before 0.1.29). On a plan without Rook cloud, <code>/sync</code> is refused with <code>upgrade_plan</code> and the run goes on this machine only, as <code>--local</code> does; review it with <code>rook ui --local</code>.
 
 ### 6. Open the results
 
@@ -365,7 +365,7 @@ In the capture, the completed report for `first-triage-run` shows one executed s
 | Run `/ui --local`. | Run `/ui`. |
 | Open **triage-service → runs → your run → scenario**. | Open **project → triage agent → Runs → first-triage-run → scenario** in the Web UI. |
 | In the redesigned viewer, read **Acceptance criteria**, then choose **Request**, **Response**, **Verdict**, or **Artefacts** from **Evidence**. For older CLI layouts, see the note below. | Read the criteria, then open **Request**, **Response**, **Verdict**, or **Artefacts** from **Evidence**. |
-| Works with on-disk evidence, including `--test` runs; keep the TUI open while reviewing. | Requires browser sign-in and uploaded results; teammates need project access. |
+| Works with on-disk evidence, including `--local` runs; keep the TUI open while reviewing. | Requires browser sign-in and uploaded results; teammates need project access. |
 
 Both routes inspect the recorded evidence without running the agent again. The [local and hosted UI walkthrough](/support/docs/rook-web-ui/#choose-your-ui) shows the different screens and explains missing results.
 

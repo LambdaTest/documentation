@@ -214,7 +214,7 @@ Since 0.1.13, Rook checks your organization's Agent Assurance plan before any mo
 | Code | Meaning | Next step |
 |---|---|---|
 | <code>plan_required</code> | The organization has no active Agent Assurance plan: none, an ended free trial, or an expired subscription. This applies whatever the credit balance. Nothing ran and nothing was charged. | Open the link in the message, or ask your organization admin. Since 0.1.14, an organization that has never had a plan is sent to the onboarding page to start its free trial; an ended trial or expired subscription is sent to the billing plans page. |
-| <code>upgrade_plan</code> | The plan has no Rook cloud, such as Starter. Syncing to Rook cloud, cloud project status, and recording runs on Rook cloud are refused. | Keep working locally: a normal run continues on this machine as <code>--test</code> does, and <code>rook ui --local</code> shows the results. To share results, open the upgrade link in the message. |
+| <code>upgrade_plan</code> | The plan has no Rook cloud, such as Starter. Syncing to Rook cloud, cloud project status, and recording runs on Rook cloud are refused. | Keep working locally: a normal run continues on this machine as <code>--local</code> does, and <code>rook ui --local</code> shows the results. To share results, open the upgrade link in the message. |
 
 The CLI shows that page as the next step and the web app opens it; billing links open the plans page on Agent Assurance. After a trial or plan ends, the organization can still open the projects, agents, scenarios, and runs it made. Rook uses only https links on LambdaTest or TestMu AI hosts. Do not retry the refused command until the plan changes.
 
@@ -276,7 +276,7 @@ Run <code>/profile show &lt;name&gt;</code> and inspect its script. The execute 
 
 ```text
 /env list
-/env set {"VARIABLE_NAME":"value"}
+/env set VARIABLE_NAME value
 ```
 
 The profile should record the variable name; its script reads <code>process.env.VARIABLE_NAME</code>. Prefer your shell or secret manager for sensitive values because command arguments can remain in history. Rook also supports <code>rook env set --from /path/to/private.env</code> or a JSON file. Keep that file outside version control and restrict access. Do not put real secret values in screenshots, assistant prompts, or support tickets.
@@ -426,11 +426,11 @@ For missing hosted projects, runs, or inconsistent summary percentages, use the 
 
 The local UI reads the workspace and selected project on this machine; the hosted UI reads uploaded records. For a missing local run, confirm the original workspace and that its run directory is present. Opening a hosted record does not download it locally.
 
-For a missing hosted run, check `ROOK_ENV`, browser identity, and outstanding normal-run uploads with `rook runs sync`. A `--test` run deliberately keeps its evidence local. Since 0.1.20, if the agent has been synchronized, its hosted **Runs** tab lists the run under **Test runs**, without its detail. Neither UI can recover evidence that was never written. See [how to navigate each UI](/support/docs/rook-web-ui/#choose-your-ui) before rerunning a target that may already have changed state.
+For a missing hosted run, check `ROOK_ENV`, browser identity, and outstanding normal-run uploads with `rook runs sync`. A `--local` run (named `--test` before 0.1.29) deliberately keeps its evidence local. Since 0.1.20, if the agent has been synchronized, its hosted **Runs** tab lists the run under **Local runs** (**Test runs** before 0.1.29), without its detail. Neither UI can recover evidence that was never written. See [how to navigate each UI](/support/docs/rook-web-ui/#choose-your-ui) before rerunning a target that may already have changed state.
 
 #### Local UI: Check What Was Written {#local-ui-example}
 
-On a run's scenario result, open **Evidence** and choose **Request**, **Response**, **Verdict**, or **Artefacts**. This saved CommerceCare demo has collect and judge artifacts. The drawer does not list the full workspace: inspect `hooks.json`, `snapshot.yaml`, and nested records in the [original run directory](/support/docs/rook-workspace-files/) when needed. A missing upload does not mean the target was never invoked. For older layouts, stale bookmarks, or missing viewer assets, see [local UI troubleshooting](/support/docs/rook-web-ui/#earlier-local-ui).
+On a run's scenario result, open **Evidence** and choose **Request**, **Response**, **Verdict**, or **Artefacts**. This saved CommerceCare demo has collect and judge artifacts. The drawer does not list the full workspace: inspect `snapshot.yaml`, and any files the drawer says it left out, in the [original run directory](/support/docs/rook-workspace-files/) when needed. A missing upload does not mean the target was never invoked. For older layouts, stale bookmarks, or missing viewer assets, see [local UI troubleshooting](/support/docs/rook-web-ui/#earlier-local-ui).
 
 <img loading="lazy" src={require('../assets/images/rook/rook-local-evidence.png').default} alt="Local CommerceCare Artefacts drawer used to inspect saved collect and judge evidence before retrying" width="1440" height="900" className="doc_img"/>
 
