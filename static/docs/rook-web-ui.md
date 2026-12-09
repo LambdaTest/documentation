@@ -19,7 +19,7 @@ The redesigned local UI below ships in public releases from **0.1.6** and was ch
 |---|---|---|
 | Open | `rook ui --local` | `rook ui` |
 | Data | Files in the current workspace and selected project | Records uploaded to the selected Rook environment |
-| Best for | Local debugging, offline evidence, unsynchronized work, and `--test` runs | Shared history, recorded versions, trends, and team review |
+| Best for | Local debugging, offline evidence, unsynchronized work, and `--local` runs | Shared history, recorded versions, trends, and team review |
 | Access | No browser sign-in; keep the local serving process running | Browser sign-in and access to the same organization and project |
 | Navigation | Agents → agent → Runs → run → scenario result | Projects → project → agent → Runs → run → scenario result |
 | Sharing | Loopback URLs work only on your machine | Authorized teammates can open the run or result URL |
@@ -76,7 +76,7 @@ For the definition and evidence used by an older run, follow **Runs**, rather th
 
 ### Local Runs {#local-runs}
 
-Open **Runs** to compare recorded executions by version, result distribution, **Verified pass**, **Assurance gap**, credits, and duration. Since 0.1.21, **Verified pass** replaces the pass percentage, and the ⓘ in each column heading explains it. This local list shows the latest 20 runs and reports when older runs are omitted; that is not proof that the older files were deleted. Since 0.1.20, runs made with --test are listed only under **Test runs**, which also shows its latest 20.
+Open **Runs** to compare recorded executions by version, result distribution, **Verified pass**, **Assurance gap**, credits, and duration. Since 0.1.21, **Verified pass** replaces the pass percentage, and the ⓘ in each column heading explains it. This local list shows the latest 20 runs and reports when older runs are omitted; that is not proof that the older files were deleted. Since 0.1.20, runs made with --local (named --test before 0.1.29) are listed only under **Local runs** (**Test runs** before 0.1.29), which also shows its latest 20.
 
 Click a run to inspect its outcome counts, scenario rows, and metadata. Since 0.1.21, the summary line under the run's title is gone. **View plan** opens the recorded selection plan. In the **Profile** row, the profile name opens the run's saved configuration; the adjacent link opens the current profile under **Profiles**. These can differ.
 
@@ -84,7 +84,7 @@ When a run has coverage gaps, the run page lists them in a **Coverage gaps** pan
 
 Since 0.1.21, a failing row in the run's results has a **View failure** button. It opens a side panel with **Why it failed**, **How to fix**, and **Evidence** tabs, and a pager through the run's failures. The failure cluster cards and **Expand all** are gone from the run page. A link to `#CL-xx` still opens that cluster.
 
-This view includes runs available on disk, including local test-mode results. **completed** describes execution state, not a passing suite. Missing graded results are not a pass: check unfinished phases and `rook report  --json` before treating a result as complete.
+This view includes runs available on disk, including `--local` results. **completed** describes execution state, not a passing suite. Missing graded results are not a pass: check unfinished phases and `rook report  --json` before treating a result as complete.
 
 ### Local Results and Evidence Files {#local-results}
 
@@ -94,7 +94,7 @@ The sample distinguishes a response that failed an expectation from two tool/sta
 
 Choose **Request**, **Response**, **Verdict**, or **Artefacts** in the **Evidence** panel to open its drawer. Request identifies what was sent; Response shows the exchange and invocation record; Verdict shows the saved evaluation. Close the drawer to return to the criterion cards.
 
-**Artefacts** lists attached outputs and supporting evidence, not every file in the run directory. Click **View** to inspect a file and the list's return control to go back. In this example, `collect.json` and `judge-working.json` are present. `hooks.json`, `snapshot.yaml`, and nested internal files remain available on disk but are not listed here. See [Workspace Files](/support/docs/rook-workspace-files/) for their locations.
+**Artefacts** lists attached outputs and supporting evidence, not every file in the run directory. Click **View** to inspect a file and the list's return control to go back. In this example, `collect.json` and `judge-working.json` are present. Since 0.1.29, the local list also shows the scenario's `hooks.json`, files in subfolders of `artifacts/` and `evidence/` by their path (up to three folders deep and 200 files in each folder's subfolders, with a note when some are left out), and the agent's current `coverage-gaps.yaml`. `snapshot.yaml` stays on disk and is not listed here. See [Workspace Files](/support/docs/rook-workspace-files/) for their locations.
 
 Large or unsupported files may offer a download instead of an inline preview. HTML and SVG are not rendered as active pages. Keep the original run directory when investigating incomplete evidence, and review file contents for secrets before sharing them. To share with teammates, use an uploaded normal run's hosted URL or an approved, sanitized evidence bundle—not the loopback URL.
 
@@ -145,7 +145,7 @@ rook ui
 
 Replace the placeholders with your own IDs and approve only reviewed operations. Project definitions remain local until sync. A normal run then records results against the synchronized version. Use rook runs sync to retry outstanding uploads after a connection problem.
 
-Runs created with --test intentionally do not appear on the shared timeline. Since 0.1.20, if the agent has been synchronized, its **Runs** tab lists them under **Test runs** with their totals only. Review their results and evidence with rook ui --local.
+Runs created with --local (named --test before 0.1.29) intentionally do not appear on the shared timeline. Since 0.1.20, if the agent has been synchronized, its **Runs** tab lists them with their totals only, under **Local runs** (**Test runs** before 0.1.29). Review their results and evidence with rook ui --local.
 
 ## Follow the Review Workflow
 
@@ -214,7 +214,7 @@ Use **Search Agents** to find an agent by name or description. Since 0.1.18, the
 | **Agent** | Local agent ID, recorded version, and readiness or run-count labels. Click the ID to open Summary. |
 | **Features** | Discovered behaviors. This is not a count of tested behaviors. |
 | **Scenarios** | Generated scenario definitions, including ones that have not run. |
-| **Last run** | A bar of the last run's results, failures first. Hover over or focus the bar to see how many passed, failed, were Unable to Verify, did not run, or were skipped. |
+| **Last run** | A bar of the last run's results, failures first. Hover over or focus the bar to see how many passed, failed, were Unable to Verify, did not run, or were skipped. Since December 9, 2026, a scenario whose result never reached Rook counts as not run when the run ends, for every CLI version, so the row no longer shows a pass with results missing. |
 
 Tools and pass rate are no longer shown on the row. Open the agent's Summary for its tools, and its runs for results.
 
@@ -402,7 +402,7 @@ Use pagination when more runs are available. To compare two executions, open eac
 If you already ran it locally, check:
 
 1. The browser and CLI use the same account, organization, project, and environment.
-2. The run was not created with --test; test-mode runs intentionally stay off the shared timeline. Since 0.1.20, select **Test runs** above the list to see them; their detail stays on the machine that ran them.
+2. The run was not created with --local or --test; local runs intentionally stay off the shared timeline. Since 0.1.20, select **Local runs** (**Test runs** before 0.1.29) above the list to see them; their detail stays on the machine that ran them.
 3. Uploads completed. Use rook runs sync to retry outstanding normal-run uploads, then reload the page.
 
 Use rook ui --local for on-disk evidence. See [Web UI setup and troubleshooting](/support/docs/rook-web-ui/) for the complete environment checklist.
@@ -421,7 +421,7 @@ Read the run name and completion state, then the hosted run ID, agent version, c
 
 Click **View plan** to read the recorded run.yaml.
 
-Check the included scenario IDs and reasons, exclusions, concurrency, test mode, and pinned agent and profile revisions. A run with coverage gaps also shows a **Coverage gaps** panel: attack patterns, scenarios, or categories that have no runnable scenario, with the reason. A gap is unverified, not passed. This answers “What was selected?” before you inspect “What happened?” The plan is not a live phase-progress view.
+Check the included scenario IDs and reasons, exclusions, concurrency, `test_mode` (set by `--local`), and pinned agent and profile revisions. A run with coverage gaps also shows a **Coverage gaps** panel: attack patterns, scenarios, or categories that have no runnable scenario, with the reason. A gap is unverified, not passed. This answers “What was selected?” before you inspect “What happened?” The plan is not a live phase-progress view.
 
 In this smoke test, SC-002 was included and SC-001 was excluded by --only. A selection-time exclusion in the plan is not necessarily counted as an execution-time **Skipped** result. That is why the plan can list SC-001 under skipped while the run's Skipped tile is zero.
 
@@ -443,7 +443,7 @@ For **No graded results in this run**, inspect the plan, run state, completed ph
 
 Open **Projects → your project → your agent → Runs → run → scenario ID**. This page is the evidence for a scenario attempt in that run, not the current scenario definition. Use it to decide whether a failure belongs to the target, the invocation, the test expectation, or missing verification evidence.
 
-Start with the scenario outcome and any judge summary, then read the **Acceptance criteria**. Filter criteria by **All**, **Pass**, **Fail**, or **Unable to Verify**, with additional statuses when recorded. Passing cards start collapsed; click a criterion or **Expand all** to read its evidence. The **Result** panel shows available compliance, latency, and turns. Use the run breadcrumb to return to the execution; expand the breadcrumb's ellipsis if that link is hidden.
+Start with the scenario outcome and any judge summary, then read the **Acceptance criteria**. Filter criteria by **All**, **Pass**, **Fail**, or **Unable to Verify**, with additional statuses when recorded. Passing cards start collapsed; click a criterion or **Expand all** to read its evidence. The **Result** panel shows available compliance, latency, and turns. Since 0.1.29, compliance reads like `100% of checked criteria · 1/3 criteria unverified`, so an unverified criterion is never hidden behind the percentage; with nothing checked it reads `no criteria checked` and has no bar. A **Judge** row shows the fingerprint of the judge that graded the result; see [Compare Runs](/support/docs/agent-assurance-results-and-evidence/#compare-runs-and-use-rca). Use the run breadcrumb to return to the execution; expand the breadcrumb's ellipsis if that link is hidden.
 
 The **Evidence** panel opens a right-hand drawer for **Request**, **Response**, **Verdict**, and **Artefacts**. No file drawer opens by default. Choose the record you need, switch its tabs inside the drawer, and close it to return to the criteria.
 
@@ -496,7 +496,7 @@ The former Insights tab is not currently available. Use these existing views ins
 4. Open a run and filter its result criteria to **Fail** or **Unable to Verify**. Read the evidence before changing the agent, hooks, or test expectations.
 5. Compare runs only after checking their scenario selection, agent version, profile revision, and target conditions. A changed **Verified pass** alone does not explain a regression.
 
-The sample has one functional smoke test; it establishes neither a trend nor adversarial resilience. Local `--test` runs do not populate shared history.
+The sample has one functional smoke test; it establishes neither a trend nor adversarial resilience. `--local` runs do not populate shared history.
 
 ## Share a Result
 
@@ -509,7 +509,7 @@ Review artifacts for secrets and customer information before downloading or shar
 | Symptom | What to check |
 |---|---|
 | Project or agent is missing | Confirm the browser account, ROOK_ENV, selected project, and that rook sync succeeded. |
-| Run exists locally but not in the browser | Check for --test, then use rook runs sync for outstanding normal-run uploads. |
+| Run exists locally but not in the browser | Check for --local or --test, then use rook runs sync for outstanding normal-run uploads. |
 | Local edits are absent | The Web UI shows synchronized records, not your current unsynchronized files. |
 | A file, trace, or metric is missing | Confirm the hook actually collected it, the run completed the relevant phase, and uploads finished. Since 0.1.12, a run whose evidence uploads failed ends with N evidence upload(s) failed — see &lt;log file&gt;. Missing evidence is not an observed failure or zero value. |
 | Sync or a hosted view is refused with an upgrade link | Since 0.1.13, Rook cloud needs an Agent Assurance plan that includes it. On a plan without it, such as Starter, results stay on your machine; open them with rook ui --local. See [plan refusals](/support/docs/agent-assurance-troubleshooting/#plan-refusals). |
