@@ -302,12 +302,12 @@ The test then appears on the [Automation Dashboard](https://www.testmuai.com/log
 
 Test::Unit runs a Ruby test file directly, with capabilities inline, and no Bundler task runner.
 
-1. Clone the [sample GitHub project](https://github.com/LambdaTest-sample-test-frameworks/Ruby-UnitTest-Selenium):
+1. Clone the [sample GitHub project](https://github.com/LambdaTest/Ruby-UnitTest-Selenium):
 
 <VerifiedTag value="Verified" />
 
 ```bash
-git clone https://github.com/LambdaTest-sample-test-frameworks/Ruby-UnitTest-Selenium
+git clone https://github.com/LambdaTest/Ruby-UnitTest-Selenium
 cd Ruby-UnitTest-Selenium
 ```
 
