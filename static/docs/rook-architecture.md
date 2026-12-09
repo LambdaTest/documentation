@@ -36,7 +36,7 @@ Rook has four application components: the CLI (including its local UI), controll
         Local UI
         Read-only
 
-      rook ui --local serves workspace evidence on loopback, including unsynchronized and test-mode runs. Built into the CLI; no hosted login.
+      rook ui --local serves workspace evidence on loopback, including unsynchronized work and --local runs. Built into the CLI; no hosted login.
 
     Explicit Boundary Crossings
 
@@ -180,7 +180,7 @@ If the required observation is unavailable, the result is **Unable to Verify**. 
 
 ## Open the Local or Hosted UI {#open-the-hosted-web-ui}
 
-For local evidence, run `rook ui --local` from the intended workspace and project. Open agent → runs → run → scenario. Keep the process running; its loopback URL is not a team-sharing link. It can display local `--test` runs that never appear in the hosted timeline.
+For local evidence, run `rook ui --local` from the intended workspace and project. Open agent → runs → run → scenario. Keep the process running; its loopback URL is not a team-sharing link. It can display `--local` runs (named `--test` before 0.1.29), whose detail never appears in the hosted timeline.
 
 For shared review, open [rook.lambdatest.com/projects](https://rook.lambdatest.com/projects). Public packages default to ROOK_ENV=prod; use the same service, account, and project when authenticating and synchronizing.
 

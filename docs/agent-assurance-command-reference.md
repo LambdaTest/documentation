@@ -106,7 +106,7 @@ Using Claude Code or another coding assistant? Describe your goal in chat with t
 login → project → explore → agent → profile add → generate → scenarios → sync → run → ui
 ```
 
-Follow the [tested quickstart](/support/docs/agent-assurance-quickstart/) for a runnable sample. A normal timeline run needs sync first; `run --test` deliberately stays off the timeline and keeps its evidence local.
+Follow the [tested quickstart](/support/docs/agent-assurance-quickstart/) for a runnable sample. A normal timeline run needs sync first; `run --local` (named `--test` before 0.1.29) deliberately stays off the timeline: its evidence stays on your machine and only its totals are recorded upstream.
 
 ## Discover Syntax From the CLI
 
@@ -199,7 +199,7 @@ The guide covers this sequence:
 login → project → explore → agent → generate → profile → sync → run
 ~~~
 
-A normal timeline run requires an upstream project version, so the guide puts <code>sync</code> before <code>run</code>. In a new project, synchronize the reviewed tree before the first normal run; use <code>run --test</code> only when the draft run should stay off the shared timeline.
+A normal timeline run requires an upstream project version, so the guide puts <code>sync</code> before <code>run</code>. In a new project, synchronize the reviewed tree before the first normal run; use <code>run --local</code> only when the draft run should stay off the shared timeline.
 
 The guide also lists the commands that spend credits (<code>explore</code>, <code>generate</code>, <code>profile add</code>, <code>profile fix</code>, <code>run</code>, <code>ask</code>, and <code>report --rca</code>), where local files live, what leaves the machine, and how to inspect status at any point. It reads command metadata and state; it does not invoke the target or spend credits.
 
@@ -511,7 +511,7 @@ Use <code>/project</code> to choose the TestMu AI project that owns discovered a
 /project
 /project --workspace
 /project --json
-/project use <id>
+/project use <name>
 /project create <name>
 ~~~
 
@@ -520,7 +520,7 @@ From a shell:
 ~~~bash
 rook project
 rook project --workspace --json
-rook project use <id>
+rook project use <name>
 rook project create <name>
 ~~~
 
@@ -530,7 +530,7 @@ rook project create <name>
 |---|---|
 | <code>/project</code> | Open a TUI picker. In a shell, print available projects and mark the active one. |
 | <code>rook project --workspace --json</code> | List projects selected by this workspace with their upstream state, as structured output. |
-| <code>/project use &lt;id&gt;</code> | Validate the project against TestMu AI and save it as the active project for this workspace. |
+| <code>/project use &lt;name&gt;</code> | Validate the project against TestMu AI and save it as the active project for this workspace. Since 0.1.29 it takes the project's name or its ID: case and extra spaces don't matter, quotes are optional, and an exact ID always wins. If two projects share the name, or Rook could not load every project, it lists the matches and asks for the ID. In scripts, use the ID. |
 | <code>/project create &lt;name&gt;</code> | Create a project and select it immediately. |
 
 The active-project pointer is stored locally, alongside a separate working tree for each selected project. TestMu AI remains the authority for the projects the account can access.
@@ -818,7 +818,7 @@ Use <code>/status</code> before and after synchronization to see the local/upstr
 
 #### Run Requirement {#sync-run-requirement}
 
-A timeline run requires the agent to have been synchronized at least once. When the tree changes later, an attended run can ask whether to sync or use test mode. In CI, choose explicitly between <code>rook sync</code> and <code>rook run --test</code>. On a plan without Rook cloud, a normal run says so and continues on this machine only, as <code>--test</code> does.
+A timeline run requires the agent to have been synchronized at least once. When the tree changes later, an attended run can ask whether to sync or run locally. In CI, choose explicitly between <code>rook sync</code> and <code>rook run --local</code>. On a plan without Rook cloud, a normal run says so and continues on this machine only, as <code>--local</code> does.
 
 ### /run {#run}
 
@@ -845,7 +845,7 @@ The shell form is <code>rook run</code> with the same options.
 | <code>--phases &lt;names&gt;</code> | Run only a contiguous selection of <code>prepare</code>, <code>open</code>, <code>execute</code>, <code>close</code>, <code>collect</code>, and <code>judge</code>. |
 | <code>--skip &lt;names&gt;</code> | Run everything except the named phases. Cannot be combined with <code>--phases</code>. |
 | <code>--concurrency &lt;n&gt;</code> | Run 1 to 8 scenarios at once. An explicit value overrides the profile and the planner. Without it, the profile's <code>concurrency</code> applies, up to 8 (since 0.1.22). Since 0.1.17, your plan's scenarios-at-a-time limit caps it. |
-| <code>--test</code> | Run the current tree without placing the result on the shared project timeline. |
+| <code>--local</code> | Run the current tree on this machine only: the detail stays here and only its totals are recorded upstream, out of the shared project timeline. Since 0.1.29; <code>--test</code> is the deprecated old name, still accepted with the warning <code>--test is deprecated; use --local</code> and no longer listed in help. |
 | <code>--run &lt;id&gt;</code> | Continue that same run in place with the phases selected by <code>--phases</code>. |
 | <code>--resume &lt;id&gt;</code> | Carry compatible completed work forward from an earlier run. |
 | <code>--rca</code> | Also explain **Unable to Verify** results. Since 0.1.20, a run explains its failure clusters and what to change by default; this spends additional credits. |
@@ -859,7 +859,7 @@ The shell form is <code>rook run</code> with the same options.
 ```text
 /run --only SC-001,SC-004 --concurrency 1
 /run --class adversarial --profile staging --name security-gate
-/run --test -- investigate the current unsynchronized changes
+/run --local -- investigate the current unsynchronized changes
 /run --phases prepare,open,execute,close
 /run --run 01JABC... --phases collect,judge
 /run --resume 01JABC... --rca
@@ -867,7 +867,7 @@ The shell form is <code>rook run</code> with the same options.
 
 Before target execution, Rook writes and shows a run plan. In the TUI you can proceed, discard it, or describe a change. Headless runs proceed with the written plan, so use explicit filters in version-controlled CI configuration.
 
-A normal timeline run requires an agent that has been synchronized at least once. If the current tree changed, use <code>/sync</code> or intentionally choose <code>--test</code>.
+A normal timeline run requires an agent that has been synchronized at least once. If the current tree changed, use <code>/sync</code> or intentionally choose <code>--local</code>.
 
 #### Lifecycle Phase Selection {#run-lifecycle-phase-selection}
 
@@ -1056,7 +1056,7 @@ Use <code>/env</code> to manage tokens, endpoint values, and other variables ref
 /env set KEY VALUE
 /env set KEY=VALUE OTHER_KEY=OTHER_VALUE
 /env set --from <file.env>
-/env set <json>
+/env set '<json>'
 /env show <key>
 /env rm <key>
 ~~~
@@ -1068,11 +1068,13 @@ The same commands work from a shell by replacing the leading slash with <code>ro
 | Command | Effect |
 |---|---|
 | <code>/env list</code> | List variable names and masked values. |
-| <code>/env set &#123;"KEY":"value"&#125;</code> | Set one or several string values from one JSON object. Names are normalized to uppercase. |
+| <code>/env set '&#123;"KEY":"value"&#125;'</code> | Set one or several string values from one JSON object. Keep the single quotes in the TUI too: without them the double quotes are removed and the command is refused. Names are normalized to uppercase. |
 | <code>/env set KEY VALUE</code> or <code>/env set KEY=VALUE OTHER_KEY=OTHER_VALUE</code> | Set a single variable or several assignments. Quote values that contain spaces. |
 | <code>/env set --from &lt;file&gt;</code> | Read values from a local <code>.env</code> or JSON file. Keep that file out of version control and shared artifacts. |
 | <code>/env show KEY</code> | Print the complete value into terminal scrollback. |
 | <code>/env rm KEY</code> | Remove the stored value. |
+
+Since 0.1.29, every name must start with a letter or `_` and contain only letters, digits, `_`, `-` and `.`. If any name fails, nothing is stored and Rook prints `refused:` with that name. A `--from` line that is not `NAME=value` refuses the whole file with its line number, and `--from` cannot be combined with names on the command line.
 
 #### Recommended secret flow {#env-recommended-secret-flow}
 
@@ -1096,7 +1098,7 @@ When <code>/profile add</code> finds a credential in supplied material, the gene
 
 #### Common problems {#env-common-problems}
 
-- Missing-variable profile error: set the exact case-sensitive key.
+- Missing-variable profile error: set the name Rook prints with `env set`; stored names are uppercased. Since 0.1.29, when the profile declares a name `env set` cannot store, such as a lower-case one, Rook says to rename the variable in the hook instead of printing a command.
 - Wrong endpoint or account: remove and reset the value, then rerun <code>/profile test</code>.
 - Secret shown in a screenshot: rotate it immediately; masking in <code>/env list</code> does not undo earlier disclosure.
 
@@ -1225,7 +1227,7 @@ If you previously chose “never ask again” in the TUI update notice, run <cod
 
 The service refuses a CLI older than its minimum version and prompts you to run <code>rook update</code>. Since November 26, 2026, the minimum is 0.1.22.
 
-The latest public release checked on December 8, 2026 is [0.1.27](https://github.com/LambdaTest/rook/releases/tag/v0.1.27). Use the installed command's help for version-specific options. If an npm 0.1.1 or 0.1.2 install cannot update, follow the [public-registry repair command](/support/docs/rook-installation/#repair-an-npm-011-or-012-installation). Windows users can follow [PowerShell setup and upgrades](/support/docs/rook-installation/#windows).
+The latest public release checked on December 9, 2026 is [0.1.29](https://github.com/LambdaTest/rook/releases/tag/v0.1.29). Use the installed command's help for version-specific options. If an npm 0.1.1 or 0.1.2 install cannot update, follow the [public-registry repair command](/support/docs/rook-installation/#repair-an-npm-011-or-012-installation). Windows users can follow [PowerShell setup and upgrades](/support/docs/rook-installation/#windows).
 
 ## Export Diagnostic Logs {#export}
 

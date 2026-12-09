@@ -93,7 +93,7 @@ Choose where the evidence lives before interpreting a missing run:
 | | Local UI | Hosted Web UI |
 |---|---|---|
 | Command | `rook ui --local` | `rook ui` |
-| Data | Current workspace's on-disk records, including `--test` runs | Synchronized project history in the selected environment |
+| Data | Current workspace's on-disk records, including `--local` runs | Synchronized project history in the selected environment |
 | Open a result | Agents → agent → runs → run → scenario | Projects → project → agent → Runs → run → scenario |
 | Access | No browser login; local server must stay running | Browser login and access to the project |
 | Share | Review and sanitize the evidence files; loopback URLs are not team links | Copy the hosted run/result URL for authorized teammates |
@@ -105,9 +105,9 @@ export ROOK_ENV=prod
 rook ui
 ```
 
-Use the same environment for CLI authentication, project selection, synchronization, and browser review. A normal run needs its definitions synchronized first; `rook runs sync` retries outstanding normal-run uploads. `--test` runs deliberately stay off the shared timeline.
+Use the same environment for CLI authentication, project selection, synchronization, and browser review. A normal run needs its definitions synchronized first; `rook runs sync` retries outstanding normal-run uploads. `--local` runs (named `--test` before 0.1.29) deliberately stay off the shared timeline.
 
-For on-disk evidence, including unsynchronized test runs:
+For on-disk evidence, including unsynchronized work and `--local` runs:
 
 ```bash
 rook ui --local
@@ -193,7 +193,7 @@ Since 0.1.21, the run's page no longer shows the cluster cards or **Expand all**
 
 <img loading="lazy" src={require('../assets/images/rook/rook-local-result.png').default} alt="Local CommerceCare result with one failed response criterion and two unverifiable tool or state criteria" width="1440" height="900" className="doc_img"/>
 
-This view can show evidence before upload, including a local `--test` run. The redesigned viewer refreshes when workspace records change. The CommerceCare example separates an unmet response requirement from missing tool/state evidence; the hosted triage example below is a different run. An absent verdict or file means it was not recorded or is unavailable; do not turn that absence into a pass. See [local navigation and files](/support/docs/rook-web-ui/#local-results).
+This view can show evidence before upload, including a `--local` run. The redesigned viewer refreshes when workspace records change. The CommerceCare example separates an unmet response requirement from missing tool/state evidence; the hosted triage example below is a different run. An absent verdict or file means it was not recorded or is unavailable; do not turn that absence into a pass. See [local navigation and files](/support/docs/rook-web-ui/#local-results).
 
 ### In the Hosted Web UI
 
@@ -241,7 +241,7 @@ The 0.1.3 smoke test wrote:
     evidence/
 ```
 
-<code>run.yaml</code> preserves the plan, selected phases, pinned versions, included/skipped scenarios, and upstream IDs. <code>report.yaml</code> stores the summary and totals. Since 0.1.11, <code>scenario-inventory.yaml</code> pins the definition of every scenario the run considered, including those it could not run, and <code>run.yaml</code> records the run's <code>inventory</code> and <code>coverage_gaps</code>. The run summary is computed from the recorded verdicts; writing it does not call a model. Each scenario's <code>snapshot.yaml</code> preserves its definition; <code>hooks.json</code> preserves phase records. Additional artifacts and RCA files depend on the run.
+<code>run.yaml</code> preserves the plan, selected phases, pinned versions, included/skipped scenarios, and upstream IDs. <code>report.yaml</code> stores the summary and totals. Since 0.1.11, <code>scenario-inventory.yaml</code> pins the definition of every scenario the run considered, including those it could not run, and <code>run.yaml</code> records the run's <code>inventory</code> and <code>coverage_gaps</code>. The run summary is computed from the recorded verdicts; writing it does not call a model. Each scenario's <code>snapshot.yaml</code> preserves its definition; <code>hooks.json</code> preserves phase records. Additional artifacts and RCA files depend on the run. Since 0.1.29, <code>run.yaml</code> also records <code>rook_version</code>, each <code>verdict.yaml</code> has a <code>judge</code> block naming the judge that graded it, and <code>evidence/answers/</code> keeps the full answer to each of the judge's tool calls. Those answers stay on your machine.
 
 Editing today's scenario or profile does not rewrite the saved input snapshots of an earlier run. Local run IDs and hosted IDs can differ; use the links supplied by the UI rather than constructing URLs from local directory names.
 
@@ -261,7 +261,7 @@ This is the completed report from the Rook 0.1.11 [interactive quickstart](/supp
 
 <img loading="lazy" src={require('../assets/images/rook/guides/rook-tui-report.png').default} alt="Rook's saved first-triage-run report showing one executed and passed scenario, no unverifiable results, credits, agent latency, and the evidence directory" width="2200" height="1128" className="doc_img"/>
 
-Read the run ID and name, execution counts, and verdicts together. When the run includes adversarial scenarios, the report adds an **OWASP red-team coverage** table that maps the scenario inventory to OWASP LLM and Agentic entries, and a **Known coverage gaps (unverified)** list. A control with no mapped scenario remains unverified. `1 of 1 executed · 100% passed` is one passing case, not complete coverage of the agent. Since 0.1.21, the same line reads `1 of 1 executed · Verified pass 100%` and adds the run's Assurance gap. This October 13 terminal run is separate from the saved browser examples above. Use `/help report` for additional output and RCA options.
+Read the run ID and name, execution counts, and verdicts together. Since 0.1.29, the report also prints a <code>judge</code> line with the rook version and the judge fingerprint, or a <code>judges:</code> list with the scenarios each judge graded. When the run includes adversarial scenarios, the report adds an **OWASP red-team coverage** table that maps the scenario inventory to OWASP LLM and Agentic entries, and a **Known coverage gaps (unverified)** list. A control with no mapped scenario remains unverified. `1 of 1 executed · 100% passed` is one passing case, not complete coverage of the agent. Since 0.1.21, the same line reads `1 of 1 executed · Verified pass 100%` and adds the run's Assurance gap. This October 13 terminal run is separate from the saved browser examples above. Use `/help report` for additional output and RCA options.
 
 With adversarial scenarios in the inventory, the same report includes the coverage table. This excerpt is from a Rook 0.1.11 run of the triage-service sample on October 13, 2026, with rows elided:
 
@@ -290,7 +290,7 @@ rook report <run-id>
 rook report <run-id> --json
 ```
 
-Without a run ID, <code>report</code> reads the latest local run. The JSON record contains <code>run_id</code>, <code>name</code>, <code>dir</code>, and <code>report</code>, whose <code>totals</code> include planned, executed, passed, failed, unverifiable, unjudged, and not-run counts and <code>pass_rate</code>. Since 0.1.21, they also include <code>assurance_gap</code>, <code>unverified_criteria</code>, and <code>total_criteria</code>. Since 0.1.22, red-team verdicts carry <code>execution_state</code> and <code>defended_by</code>, and the run totals of <code>rook run --json</code> include matching counts. The report can also carry <code>summary_claims</code>, <code>coverage_gaps</code>, and <code>redteam_coverage</code>.
+Without a run ID, <code>report</code> reads the latest local run. The JSON record contains <code>run_id</code>, <code>name</code>, <code>dir</code>, and <code>report</code>, whose <code>totals</code> include planned, executed, passed, failed, unverifiable, unjudged, and not-run counts and <code>pass_rate</code>. Since 0.1.21, they also include <code>assurance_gap</code>, <code>unverified_criteria</code>, and <code>total_criteria</code>. Since 0.1.22, red-team verdicts carry <code>execution_state</code> and <code>defended_by</code>, and the run totals of <code>rook run --json</code> include matching counts. The report can also carry <code>summary_claims</code>, <code>coverage_gaps</code>, and <code>redteam_coverage</code>. Since 0.1.29, it also carries <code>judges</code>: each judge fingerprint with its rook version and the scenarios it graded.
 
 A successful report command means the report was read; it does **not** mean the agent passed. See the [CI gate example](/support/docs/agent-assurance-ci-cd/) for explicit completion and result checks.
 
@@ -303,11 +303,11 @@ rook runs sync
 rook ui
 ```
 
-<code>sync</code> publishes project definitions; <code>runs sync</code> reconciles finished runs with outstanding uploads. Confirm the same account, environment, project, and agent in the CLI and browser. Runs created with <code>--test</code> deliberately stay off the shared timeline.
+<code>sync</code> publishes project definitions; <code>runs sync</code> reconciles finished runs with outstanding uploads. Confirm the same account, environment, project, and agent in the CLI and browser. Runs created with <code>--local</code> deliberately stay off the shared timeline.
 
 ## Compare Runs and Use RCA
 
-Before calling a change a regression, compare scenario definitions, profile revisions, selected phases, and coverage. Repeat unchanged cases when investigating nondeterminism.
+Before calling a change a regression, compare scenario definitions, profile revisions, selected phases, and coverage. Repeat unchanged cases when investigating nondeterminism. Since 0.1.29, compare the judge fingerprints too. Each verdict's <code>judge.final_hash</code> reads <code>j1-&lt;rook version&gt;_&lt;controller build&gt;_i&lt;hash&gt;_w&lt;hash&gt;</code>. A changed rook or controller part is a change on Rook's side; a changed <code>i</code> part means the scenario's run folder, the scenario or the agent's spec and features changed; a changed <code>w</code> part means the judge's tool access, the files it read or its tool answers changed. If no part changed and the verdict did, the judge decided differently on the same evidence.
 
 Since 0.1.20, <code>rook run</code> explains its failed and compromised clusters by default; <code>--no-rca</code> skips that. Use <code>rook report &lt;run-id&gt; --rca</code> to explain a saved run, including its **Unable to Verify** results. RCA spends credits and provides an evidence-grounded hypothesis—not a verified fix. Reproduce the issue before changing the agent. Since 0.1.22, an explanation blames an over-strict criterion on the scenario, and never suggests changing the agent only so that a criterion passes.
 
