@@ -100,5 +100,10 @@ Here is the detailed comparison of Public Cloud and Private Cloud:
 
 To conclude, both Public Device Cloud and Private Device Cloud are useful for real device testing, but the best choice depends on an organization's needs. Private Device Cloud offers **exclusive access, longer session duration, control over device retention, advanced testing features,** and **clear device usage status** making it ideal for organizations prioritizing security, customization, and thorough testing. By using Private Device Cloud, organizations can improve their testing, work more efficiently, and provide better mobile apps to users.
 
+:::note
+
+On Samsung public and private cloud devices, opening Secure Folder → Settings → PIN displays a black screen. This is expected behavior, as Samsung hides this screen during active screen streaming for security reasons. Since streaming remains active throughout the remote session, the PIN screen appears black.
+:::
+
 
 

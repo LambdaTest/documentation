@@ -114,7 +114,9 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 To test your **iOS** (.ipa file) or **Android** (.apk or .aab file) application on <BrandName />, you can use our public REST APIs. In this documentation, we have listed all the operations you can perform with your application via APIs or cURL commands for both Virtual and Real Devices.
 
 :::note
-The maximum size for application should not exceed 1GB.
+- The maximum size for application should not exceed 1GB.
+- Apps unused for 30 days are automatically removed from the dashboard. Using an app in any test resets its 30 days inactivity period.
+- Only organization admins have permission to delete applications uploaded by any member of the organization. Members with the User or Guest role can only delete their own uploaded applications.
 :::
 
 :::tip
@@ -411,3 +413,9 @@ The payload allows you to check the processing status for specific features. If 
     "status": "success"
 }
 ```
+
+
+## Upload from Firebase
+Firebase is a platform developed by Google for creating mobile and web applications. <BrandName /> cloud platform provides you various methods to upload your files on a real device like from playstore and appstore. Firebase App Distribution is another way to upload and test your apps on real devices. To learn more, refer to [Test Apps Installed via Firebase App Distribution](/support/docs/install-apps-from-firebase/).
+
+
