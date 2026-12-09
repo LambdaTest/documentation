@@ -98,24 +98,18 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       },
       {
         "@type": "SoftwareSourceCode",
-        "name": "Generate the lambdatest-config.json file (Cypress v10)",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "Shell",
-        "text": "lambdatest-cypress init --cv=10"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "lambdatest-config.json (Cypress v10)",
+        "name": "lambdatest-config.json in the Cypress-Cloud sample",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JSON",
-        "text": "{\n  \"lambdatest_auth\": {\n     \"username\": \"<your TestMu AI username>\",\n     \"access_key\": \"<your TestMu AI access key>\"\n  },\n  \"browsers\": [\n     {\n        \"browser\": \"Chrome\",\n        \"platform\": \"Windows 10\",\n        \"versions\": [\n           \"latest-1\"\n        ]\n     },\n     {\n        \"browser\": \"Firefox\",\n        \"platform\": \"Windows 10\",\n        \"versions\": [\n           \"latest-1\"\n        ]\n     }\n  ],\n  \"run_settings\": {\n     \"cypress_config_file\": \"cypress.config.js\",\n     \"reporter_config_file\": \"base_reporter_config.json\",\n     \"build_name\": \"build-name\",\n     \"parallels\": 1,\n     \"specs\": \"./*.cy.js\",\n     \"ignore_files\": \"\",\n     \"network\": false,\n     \"headless\": false,\n     \"npm_dependencies\": {\n        \"cypress\": \"10.0.0\"\n     }\n  },\n  \"tunnel_settings\": {\n     \"tunnel\": false,\n     \"tunnel_name\": null\n  }\n}"
+        "codeRepository": "https://github.com/LambdaTest/Cypress-Cloud",
+        "text": "{\n  \"lambdatest_auth\": {\n    \"username\": \"<Your LambdaTest username>\",\n    \"access_key\": \"<Your LambdaTest access key>\"\n  },\n  \"browsers\": [\n    { \"browser\": \"Chrome\", \"platform\": \"Windows 11\", \"versions\": [\"latest\"] },\n    { \"browser\": \"Firefox\", \"platform\": \"Windows 11\", \"versions\": [\"latest\"] }\n  ],\n  \"run_settings\": {\n    \"build_name\": \"Cypress-Cloud sample\",\n    \"parallels\": 2,\n    \"specs\": \"./cypress/e2e/examples/*.spec.js\",\n    \"npm_dependencies\": {\n      \"cypress\": \"16.5.1\"\n    }\n  }\n}"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Run the test",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "lambdatest-cypress run"
+        "text": "lambdatest-cypress run --sync=true"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -163,8 +157,8 @@ cd Cypress-Cloud
 <VerifiedTag value="Verified" />
 
 ```js
-set LT_USERNAME="YOUR_LAMBDATEST_USERNAME"
-set LT_ACCESS_KEY="YOUR_LAMBDATEST_ACCESS_KEY"
+set LT_USERNAME=YOUR_LAMBDATEST_USERNAME
+set LT_ACCESS_KEY=YOUR_LAMBDATEST_ACCESS_KEY
 ```
 
 **macOS/Linux**
@@ -175,7 +169,7 @@ set LT_ACCESS_KEY="YOUR_LAMBDATEST_ACCESS_KEY"
 export LT_USERNAME="YOUR_LAMBDATEST_USERNAME"
 export LT_ACCESS_KEY="YOUR_LAMBDATEST_ACCESS_KEY"
 ```
-3. Install Node.js version 12 or higher. You can download it from the [official Node.js website](https://nodejs.org/en/download/).
+3. Install Node.js version 22 or higher (Cypress 16 needs Node.js 22, 24 or 26 and newer). You can download it from the [official Node.js website](https://nodejs.org/en/download/).
 
 ## Authentication
 ***
@@ -216,7 +210,7 @@ lambdatest-cypress run --username=<your username> --ak=<your access key>
 ## Running Your First Test
 ***
 
-Follow these steps to run your first Cypress test on the TestMu AI platform. The steps cover both Cypress v10 and Cypress v9 projects, so pick the tab that matches your setup as you go.
+Follow these steps to run the sample's Cypress tests on the TestMu AI platform. Run them from the `Cypress-Cloud` folder you cloned in [Prerequisites](#prerequisites).
 
 1. Install the TestMu AI Cypress CLI using the below command.
 
@@ -226,222 +220,46 @@ Follow these steps to run your first Cypress test on the TestMu AI platform. The
 npm install -g lambdatest-cypress-cli
 ```
 
-2. Clone the Cypress kitchen sink repo using the following command.
+2. The sample already has a `lambdatest-config.json` file with the auth, browsers and run settings. It runs the specs in `cypress/e2e/examples` with Cypress 16.5.1 on the latest Chrome and Firefox on Windows 11. You do not need to run `npm install` locally, because the tests run on the cloud. The key parts:
 
 <VerifiedTag value="Verified" />
 
-<Tabs className="docs__val">
-
-<TabItem value="ios" label="Cypress v10" default>
-
-```bash
-# Clone the kitchen sink repo
-git clone https://github.com/cypress-io/cypress-example-kitchensink.git
-
-# Go to the cloned directory
-cd cypress-example-kitchensink
-```
-
-</TabItem>
-
-<TabItem value="android" label="Cypress v9" default>
-
-```bash
-# Clone the kitchen sink repo
-git clone https://github.com/cypress-io/cypress-example-kitchensink.git
-
-# Go to the cloned directory
-cd cypress-example-kitchensink
-
-# Checkout to this commit
-git checkout ab10094ef7b199ae7febafec413a0626414bcd3c  
-```
-
-</TabItem>
-
-</Tabs>
-
-Once you clone the kitchen sink repo, below will be the structure of your Cypress project.
-
-<VerifiedTag value="Verified" />
-
-<Tabs className="docs__val">
-
-<TabItem value="ios" label="Cypress v10" default>
-
-```bash
-...
-cypress
-|-- fixtures
-|-- e2e
-|-- support
-cypress.config.js
-...
-```
-
-</TabItem>
-
-<TabItem value="android" label="Cypress v9" default>
-
-```bash
-...
-cypress
-|-- fixtures
-|-- integration
-|-- plugins
-|-- support
-cypress.json
-...
-```
-
-</TabItem>
-
-</Tabs>
-
-3. Install the npm dependencies by passing the below command.
-
-<VerifiedTag value="Verified" />
-
-```bash
-npm install
-```
-
-4. Create the `lambdatest-config.json` file that contains configurations like auth, capabilities, and test settings needed to run successfully on TestMu AI.
-
-Use `init` command to generate the sample configuration files.
-
-<VerifiedTag value="Verified" />
-
-<Tabs className="docs__val">
-
-<TabItem value="ios" label="Cypress v10" default>
-
-```bash
-lambdatest-cypress init --cv=10
-```
-
-</TabItem>
-
-<TabItem value="android" label="Cypress v9" default>
-
-```bash
-lambdatest-cypress init 
-```
-
-</TabItem>
-
-</Tabs>
-
-Once you run the above command, below is the project structure for the `lambdatest-config.json` file.
-
-<VerifiedTag value="Verified" />
-
-<Tabs className="docs__val">
-
-<TabItem value="ios" label="Cypress v10" default>
-
-```js
+```json title="lambdatest-config.json"
 {
   "lambdatest_auth": {
-     "username": "<your TestMu AI username>",
-     "access_key": "<your TestMu AI access key>"
+    "username": "<Your LambdaTest username>",
+    "access_key": "<Your LambdaTest access key>"
   },
   "browsers": [
-     {
-        "browser": "Chrome",
-        "platform": "Windows 10",
-        "versions": [
-           "latest-1"
-        ]
-     },
-     {
-        "browser": "Firefox",
-        "platform": "Windows 10",
-        "versions": [
-           "latest-1"
-        ]
-     }
+    { "browser": "Chrome", "platform": "Windows 11", "versions": ["latest"] },
+    { "browser": "Firefox", "platform": "Windows 11", "versions": ["latest"] }
   ],
   "run_settings": {
-     "cypress_config_file": "cypress.config.js",
-     "reporter_config_file": "base_reporter_config.json",
-     "build_name": "build-name",
-     "parallels": 1,
-     "specs": "./*.cy.js",
-     "ignore_files": "",
-     "network": false,
-     "headless": false,
-     "npm_dependencies": {
-        "cypress": "10.0.0"
-     }
-  },
-  "tunnel_settings": {
-     "tunnel": false,
-     "tunnel_name": null
+    "build_name": "Cypress-Cloud sample",
+    "parallels": 2,
+    "specs": "./cypress/e2e/examples/*.spec.js",
+    "npm_dependencies": {
+      "cypress": "16.5.1"
+    }
   }
 }
 ```
 
-</TabItem>
+The CLI fills the `<Your LambdaTest username>` and `<Your LambdaTest access key>` placeholders from `LT_USERNAME` and `LT_ACCESS_KEY`, so leave them as they are. For Cypress 10 and newer, the CLI finds `cypress.config.js` on its own, so the file has no `cypress_config_file` key.
 
-<TabItem value="android" label="Cypress v9" default>
+:::tip Using your own Cypress project
+Run `lambdatest-cypress init` in your project folder to generate a `lambdatest-config.json`, then set the browsers, specs and Cypress version. Do not run it in the sample folder: it replaces the sample's file with placeholder values. See the [Cypress CLI commands](/support/docs/cypress-cli-commands/).
+:::
 
-```bash
-app
-{
-  "lambdatest_auth": {
-     "username": "<your TestMu AI username>",
-     "access_key": "<your TestMu AI access key>"
-  },
-  "browsers": [
-     {
-        "browser": "Chrome",
-        "platform": "Windows 10",
-        "versions": [
-           "latest-1"
-        ]
-     },
-     {
-        "browser": "Firefox",
-        "platform": "Windows 10",
-        "versions": [
-           "latest-1"
-        ]
-     }
-  ],
-  "run_settings": {
-     "cypress_config_file": "cypress.json",
-     "reporter_config_file": "base_reporter_config.json",
-     "build_name": "build-name",
-     "parallels": 1,
-     "specs": "./*.spec.js",
-     "ignore_files": "",
-     "network": false,
-     "headless": false,
-     "npm_dependencies": {
-        "cypress": "9.0.0"
-     }
-  },
-  "tunnel_settings": {
-     "tunnel": false,
-     "tunnel_name": null
-  }
-}
-```
-
-</TabItem>
-
-</Tabs>
-
-5. Pass the below command to run the test.
+3. Pass the below command to run the test. `--sync=true` makes the CLI wait for the build to finish and print the result.
 
 <VerifiedTag value="Verified" />
 
 ```bash
-lambdatest-cypress run
+lambdatest-cypress run --sync=true
 ```
 
-6. Visit the TestMu AI Automation dashboard to view your test results. The CLI also prints a link to view the Cypress test build.
+4. Visit the TestMu AI Automation dashboard to view your test results. The CLI also prints a link to view the Cypress test build.
 
 <img loading="lazy" src={require('../assets/images/cypressten/cypress-test-results.webp').default} alt="TestMu AI Automation Dashboard showing a passed Cypress test with command logs and a video of the run" width="1450" height="776" className="doc_img"/>
 
