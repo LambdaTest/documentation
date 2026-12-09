@@ -81,7 +81,7 @@ import { BRAND_URL } from '@site/src/component/BrandName';
         "name": "Repository Tree",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": ".testmuai/rook/\n\u251c\u2500\u2500 settings.json                         active project and permission rules\n\u251c\u2500\u2500 .gitignore                            machine-only and sensitive exclusions\n\u251c\u2500\u2500 cache/                                derived indexes; safe to rebuild\n\u2514\u2500\u2500 projects/\n    \u2514\u2500\u2500 <project-id>/\n        \u251c\u2500\u2500 project.yaml\n        \u251c\u2500\u2500 active                        selected agent\n        \u251c\u2500\u2500 jobs/                         in-flight upstream writes\n        \u2514\u2500\u2500 agents/\n            \u2514\u2500\u2500 <agent-id>/\n                \u251c\u2500\u2500 agent.yaml            derived agent definition\n                \u251c\u2500\u2500 state.json            machine-local server IDs\n                \u251c\u2500\u2500 features/\n                \u2502   \u251c\u2500\u2500 F-001.yaml\n                \u2502   \u2514\u2500\u2500 F-005.yaml\n                \u251c\u2500\u2500 scenarios/\n                \u2502   \u251c\u2500\u2500 SC-001.yaml\n                \u2502   \u2514\u2500\u2500 SC-011.yaml\n                \u251c\u2500\u2500 profiles/\n                \u2502   \u251c\u2500\u2500 active\n                \u2502   \u2514\u2500\u2500 staging.yaml\n                \u251c\u2500\u2500 scripts/\n                \u2502   \u2514\u2500\u2500 order-desk.mjs\n                \u2514\u2500\u2500 runs/\n                    \u2514\u2500\u2500 01M0VPKFSDC07CWWF51FGAVCCR/\n                        \u251c\u2500\u2500 run.yaml\n                        \u251c\u2500\u2500 agent.yaml\n                        \u251c\u2500\u2500 features.yaml\n                        \u251c\u2500\u2500 profile.yaml\n                        \u251c\u2500\u2500 scenarios/\n                        \u2514\u2500\u2500 report.yaml"
+        "text": ".testmuai/rook/\n\u251c\u2500\u2500 settings.json                         active project and permission rules\n\u251c\u2500\u2500 .gitignore                            machine-only and sensitive exclusions\n\u251c\u2500\u2500 cache/                                derived indexes; safe to rebuild\n\u2514\u2500\u2500 projects/\n    \u2514\u2500\u2500 <project-id>/\n        \u251c\u2500\u2500 project.yaml\n        \u251c\u2500\u2500 active                        selected agent\n        \u251c\u2500\u2500 jobs/                         in-flight upstream writes\n        \u2514\u2500\u2500 agents/\n            \u2514\u2500\u2500 <agent-id>/\n                \u251c\u2500\u2500 agent.yaml            derived agent definition\n                \u251c\u2500\u2500 coverage-gaps.yaml    attack patterns with no scenario\n                \u251c\u2500\u2500 generate-record.json  scenarios generate wrote and still owns\n                \u251c\u2500\u2500 mcp-tools.json        MCP tool schemas kept by rook mcp tools\n                \u251c\u2500\u2500 state.json            machine-local server IDs\n                \u251c\u2500\u2500 features/\n                \u2502   \u251c\u2500\u2500 F-001.yaml\n                \u2502   \u2514\u2500\u2500 F-005.yaml\n                \u251c\u2500\u2500 scenarios/\n                \u2502   \u251c\u2500\u2500 SC-001.yaml\n                \u2502   \u251c\u2500\u2500 SC-011.yaml\n                \u2502   \u2514\u2500\u2500 .migrate-backup/  originals kept by rook migrate\n                \u251c\u2500\u2500 profiles/\n                \u2502   \u251c\u2500\u2500 active\n                \u2502   \u2514\u2500\u2500 staging.yaml\n                \u251c\u2500\u2500 scripts/\n                \u2502   \u2514\u2500\u2500 order-desk.mjs\n                \u2514\u2500\u2500 runs/\n                    \u2514\u2500\u2500 01M0VPKFSDC07CWWF51FGAVCCR/\n                        \u251c\u2500\u2500 run.yaml\n                        \u251c\u2500\u2500 agent.yaml\n                        \u251c\u2500\u2500 features.yaml\n                        \u251c\u2500\u2500 profile.yaml\n                        \u251c\u2500\u2500 scenarios/\n                        \u2514\u2500\u2500 report.yaml"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -119,13 +119,16 @@ Rook uses plain files rather than a hidden workspace database. That makes agents
             └── <agent-id>/
                 ├── agent.yaml            derived agent definition
                 ├── coverage-gaps.yaml    attack patterns with no scenario
+                ├── generate-record.json  scenarios generate wrote and still owns
+                ├── mcp-tools.json        MCP tool schemas kept by rook mcp tools
                 ├── state.json            machine-local server IDs
                 ├── features/
                 │   ├── F-001.yaml
                 │   └── F-005.yaml
                 ├── scenarios/
                 │   ├── SC-001.yaml
-                │   └── SC-011.yaml
+                │   ├── SC-011.yaml
+                │   └── .migrate-backup/  originals kept by rook migrate
                 ├── profiles/
                 │   ├── active
                 │   └── staging.yaml
@@ -141,6 +144,8 @@ Rook uses plain files rather than a hidden workspace database. That makes agents
                         ├── scenarios/
                         └── report.yaml
 ```
+
+Since 0.1.30, scenario files are `rook.scenario.v1` files. Only `rook generate` writes and reads `generate-record.json`: it is how generate knows which scenario files it wrote and nobody has edited since. `mcp-tools.json` appears after `rook mcp tools`. `rook migrate` copies every file it changes or deletes into `scenarios/.migrate-backup/<UTC time>/`, which Rook never reads.
 
 ## Why Runs Copy Their Inputs
 

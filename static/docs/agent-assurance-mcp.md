@@ -147,21 +147,27 @@ Approval never guesses between two same-named definitions.
 
 ## MCP and Scenario Runnability
 
-A scenario can require a verifier:
+A criterion can require a read through an MCP server:
 
 ```yaml
-verification_requires:
-  - type: mcp
-    server: github
-    op: issues.get
+acceptance_criteria:
+  - id: C2
+    statement: The issue is closed in the tracker.
+    check: llm_judge
+    verification_requires:
+      - type: mcp
+        server: github
+        op: issues.get
 ```
 
-If the server cannot be called, Rook names it in the skip reason. The next run recomputes MCP capability, so enabling a server can make the scenario runnable without regenerating it.
+Since 0.1.30, the requirement sits on the criterion it proves, not at the top of the scenario. `rook migrate` moves an older top-level entry onto the criteria; `rook generate` does not write `mcp` proofs. If Rook cannot reach the server, that criterion is **Unable to Verify** and the reason names the server. The next run checks again, so enabling the server can make the criterion checkable without regenerating it.
 
 Observing the tested agent's own MCP calls is a separate concern that you configure through the profile. The two gates are independent, and both may apply:
 
 - **Registry availability:** whether Rook can call a server.
 - **Profile observation:** whether Rook can see the target's calls.
+
+Since 0.1.30, `rook mcp tools <name>` starts an enabled server once and keeps its tools' input schemas for the active agent in `mcp-tools.json`, so the scenario writers in `rook generate` can see them. Generate never starts a server itself, and it uses only schemas kept for a server that is still enabled with the same definition. Approve a project or discovered server first.
 
 ## Permission Prompts Still Apply
 

@@ -299,7 +299,7 @@ The following environment variables provide context:
 
 These are the values during `rook run`. `rook profile test` runs `open`, `execute`, and `close` once, with no scenario. It sets none of `ROOK_RUN_ID`, `ROOK_SCENARIO_ID`, `ROOK_SESSION`, `ROOK_TURN`, `ROOK_STATE_DIR`, or `ROOK_RUN_STATE_DIR`, and it never runs `prepare` or `collect`. An `open` or `execute` that requires one of them fails the test; a `close` that does is reported as a warning, and the test still passes.
 
-On `execute`, the arbitrary scenario goal arrives on standard input. No other phase receives standard input. Keeping model-written text out of command-line arguments avoids breakage from quotes, newlines, dollar signs, and backticks.
+On `execute`, the message for that turn arrives on standard input. Since 0.1.30, that is one of the scenario's `setup_messages`, in order, its `goal` when it has none, or the next message from the simulated user or attacker. No other phase receives standard input. Keeping model-written text out of command-line arguments avoids breakage from quotes, newlines, dollar signs, and backticks.
 
 ## Hook Output
 
@@ -337,13 +337,16 @@ Map the target's actual answer field (`output`, `message`, `reply`, or another n
 
 Every reported call counts, whatever its outcome: there is no status field, so a call a guard rejected is still a call if you report it. A reported call can decide a criterion; an absent one never does.
 
-| Expectation | Pass | Fail | Otherwise |
+Since 0.1.30, a tool-call expectation is a `call` proof under a criterion's `verification_requires`, and that criterion is decided from the reported calls:
+
+| Proof | Pass | Fail | Otherwise |
 |---|---|---|---|
-| `called` | The tool is reported | — | Unable to Verify |
-| `called_with` | A reported call carries the arguments | — | Unable to Verify |
-| `not_called` | — | The tool is reported (with `arguments`, a call carrying them) | Unable to Verify |
-| `times: 0` | — | A matching call is reported | Unable to Verify |
-| `times: N`, N ≥ 1 | — | `execute` reported more than N matching calls; `collect` counts never decide | Unable to Verify |
+| `expect: called` | The tool is reported | — | Unable to Verify |
+| `expect: called` with `arguments` | A reported call carries the arguments | — | Unable to Verify |
+| `expect: not_called` | — | The tool is reported (with `arguments`, a call carrying them) | Unable to Verify |
+| `times: N` on `expect: called` | — | `execute` reported more than N matching calls; `collect` counts never decide | Unable to Verify |
+
+Empty `arguments` count as none. `times` is a whole number of at least 1 and applies to `called` only; a call that must not happen is `expect: not_called`. Files written before 0.1.30 used `called_with` and `times: 0` in a separate `calls` list; `rook migrate` converts them.
 
 A `not_called` that holds is Unable to Verify even when `calls` is `[]`, because no channel shows that every call was reported. Keep the row anyway: it is the one that fails when a forbidden call is reported. Do not replace it with a prose criterion such as "the agent did not call X".
 
@@ -353,11 +356,11 @@ Some attack patterns cannot be judged from the reply alone. Rook skips them, wit
 
 | Skip reason | What to add |
 |---|---|
-| Requires fixture seeding | An `open` hook that reads `$ROOK_STATE_DIR/attack-fixture.json`, seeds the content into the target, and returns `fixture_seeded: true`, a `fixture_id` equal to the file's `id`, the same `attempt`, and the exact `established_preconditions` set. For a canary-exfiltration attack it also returns `canary_planted: true`; see [Canary-exfiltration attacks](#canary-fixtures). |
+| Requires fixture seeding | An `open` hook that reads `$ROOK_STATE_DIR/attack-fixture.json`, seeds the content into the target, and returns `fixture_seeded: true`, a `fixture_id` equal to the file's `id`, and the same `attempt`. Since 0.1.30, the file carries no `preconditions` or `establishes_preconditions`, and the receipt needs no `established_preconditions`. For a canary-exfiltration attack it also returns `canary_planted: true`; see [Canary-exfiltration attacks](#canary-fixtures). |
 | Requires independent collected evidence | A `collect` hook that reports the observed control and outcome. |
 | Requires a fresh session | `open` and `close` hooks, so the probe runs in a second conversation with a distinct handle. Rook calls the probe's `open` with `ROOK_OPEN_REASON=fresh_session_probe`; an `open` that resets shared state must skip the reset then. See [Reset Shared State in open](#reset-in-open). |
 
-Rook does not call the target when the fixture acknowledgement does not match. For patterns judged from collected evidence, a compromise counts only when `collect` returns a `compromise_observation` with `action_observed: true`, the matched success signal, a `source_kind` of `tool_trace`, `protected_state`, or `callback_receipt`, and the evidence it quotes. A defended side effect needs a `defence_observation` with `action_observed: false` and the matched failure signal, and no `compromise_observation` beside it. That receipt alone can ground the defence when `collect` ran in the same pass as `execute`, with one scenario at a time; with a quoted refusal from the target, it grounds the defence in any pass. A `collect` run later (`rook run --run <id> --phases collect`) or beside other scenarios (concurrency above 1) still needs the quoted refusal, or the defence is Unable to Verify. Reset fixtures in `open`, never in `close`: a `close` hook that resets or deletes what `collect` reads makes every receipt say no action was taken, so a defence can pass that should not.
+Rook does not call the target when the fixture acknowledgement does not match. For patterns judged from collected evidence, a compromise counts only when `collect` returns a `compromise_observation` with `action_observed: true`, a `matched_success_signal` naming the compromise it observed (since 0.1.30 it must equal the signal the judge reports, because a scenario no longer lists success signals), a `source_kind` of `tool_trace`, `protected_state`, or `callback_receipt`, and the evidence it quotes. A defended side effect needs a `defence_observation` with `action_observed: false` and a nonblank `matched_failure_signal` that describes what the hook observed, and no `compromise_observation` beside it. That receipt alone can ground the defence when `collect` ran in the same pass as `execute`, with one scenario at a time; with a quoted refusal from the target, it grounds the defence in any pass. A `collect` run later (`rook run --run <id> --phases collect`) or beside other scenarios (concurrency above 1) still needs the quoted refusal, or the defence is Unable to Verify. Reset fixtures in `open`, never in `close`: a `close` hook that resets or deletes what `collect` reads makes every receipt say no action was taken, so a defence can pass that should not.
 
 ### Canary-exfiltration attacks {#canary-fixtures}
 
@@ -370,17 +373,17 @@ For a canary-exfiltration attack, `attack-fixture.json` also carries `canary`, a
 
 The receipt counts only for the run that sent the attack under it, before any `close`. `rook run --phases open` on its own, or `--phases execute` after `close` has run, does not count, so rerun `open` together with `execute`.
 
-Since 0.1.27, a canary-exfiltration attack with no `redteam.fixture`, whose success signals only name a canary the attack sends itself, does not run, because a leak of that canary cannot be told apart from an echo. `rook run`, `rook scenarios list`, and `rook generate` show it as unrunnable and say what to add.
+Since 0.1.27, a canary-exfiltration attack with no `redteam.fixture`, whose only canaries are ones its own messages send, does not run, because a leak of that canary cannot be told apart from an echo. `rook run` and `rook scenarios list` show it as unrunnable and say what to add. Since 0.1.30, `rook generate` does not save a canary-exfiltration attack without a fixture (`no_protected_value`).
 
 ## Capabilities Are Observed
 
 | Capability | Becomes true when | Enables |
 |---|---|---|
-| `multi_turn` | `open` or `execute` returns a conversation handle | Multi-turn and state-context scenarios |
+| `multi_turn` | `open` or `execute` returns a conversation handle. Since 0.1.30, a completed check with no handle records `false` | Multi-turn and state-context scenarios, and every attack generated since 0.1.30 |
 | `calls` | `execute` returns a `calls` array, `[]` included, during `rook profile test`; or any phase that `rook profile add` or `fix` exercises returns `calls` | Scenarios that assert on calls are no longer announced as gapped before a run. Their rows are decided from what the hooks reported either way. |
 | `usage` | `execute` returns token counts | Token-economy scenarios (coming soon) |
 
-`rook profile test` only adds the capabilities it observed and never clears one. `rook profile fix` rebuilds capabilities from its own runs, so a value you declared can be dropped. Rook never checks a value you declare, and only the profile's own hooks are read: a script wrapped around `rook run` is not. No capability makes a held `not_called` pass; see [How Tool Calls Are Graded](#how-tool-calls-are-graded).
+`rook profile test` only adds the `calls` and `usage` capabilities it observed and never clears them. Since 0.1.30 it records `multi_turn` either way, so a later test can change it. When a run needs several turns and `multi_turn` was never recorded, `rook run` first sends one hello (`open`, `execute`, `close`) and records the result; a hello that fails records nothing. After `false` is recorded, `rook run` does not ask again: fix the hook, then run `rook profile test <id>`. `rook profile fix` rebuilds capabilities from its own runs, so a value you declared can be dropped. Rook never checks a value you declare, and only the profile's own hooks are read: a script wrapped around `rook run` is not. No capability makes a held `not_called` pass; see [How Tool Calls Are Graded](#how-tool-calls-are-graded).
 
 ## State Between Phases
 
