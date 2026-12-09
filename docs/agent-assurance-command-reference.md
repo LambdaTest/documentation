@@ -681,7 +681,7 @@ The shell form uses <code>rook profile</code> with the same subcommands and opti
 | <code>/profile fix [id]</code> | Run a broken profile, diagnose the response or error, and repair its scripts. Add <code>--what</code> when you already know what changed. |
 | <code>/profile test [id]</code> | Invoke once without a model rewrite, show what came back, and update observed capabilities when it succeeds. |
 
-<code>add</code>, <code>fix</code>, and <code>test</code> also accept <code>--yes</code>, repeatable <code>--allow</code>, <code>--json</code>, and <code>--verbose</code>. All three can invoke the real target. Inspect write-capable calls and use a reply-only test goal before approving them. Profile authoring/repair can spend Agent Assurance credits; a profile test can still incur target-provider costs. Use broad approval only within a reviewed, command-scoped task.
+<code>add</code>, <code>fix</code>, and <code>test</code> also accept <code>--yes</code>, repeatable <code>--allow</code>, <code>--json</code>, and <code>--verbose</code>. All three can invoke the real target. Inspect write-capable calls and use a reply-only test goal before approving them. Profile authoring/repair can spend Agent Assurance credits; a profile test can still incur target-provider costs. Since 0.1.27, when <code>add</code> or <code>fix</code> reaches its credit ceiling at a terminal, it asks whether to continue, up to three times per command; in CI, or when standard input is not a terminal, it stops. Use broad approval only within a reviewed, command-scoped task.
 
 Profile creation writes one or more <code>.mjs</code> scripts and maps them to <code>prepare</code>, <code>open</code>, <code>execute</code>, <code>close</code>, or <code>collect</code>. <code>execute</code> is required. Rook reads credential-shaped values from local environment variables and refuses literal assignments in generated scripts.
 
@@ -718,7 +718,7 @@ The shell form is <code>rook generate</code> with the same options.
 /generate --category boundary,integration -- emphasize retries and duplicate requests
 ```
 
-Generation reads the current feature model, plans coverage, writes scenarios, and checks runnability. It does not invoke the live target. Unchanged features reuse their scenarios without a model call; <code>--force</code> intentionally bypasses that optimization.
+Generation reads the current feature model, plans coverage, writes scenarios, and checks runnability. It does not invoke the live target. Unchanged features reuse their scenarios without a model call; <code>--force</code> intentionally bypasses that optimization. Since 0.1.27, each scenario writer stops at a credit ceiling and says what it spent and how to retry or raise the ceiling.
 
 Generated files remain editable. A scenario whose origin is human is not silently replaced during later generation.
 
@@ -1192,8 +1192,9 @@ Doctor reports:
 - Active project, interaction mode, and TTY state.
 - Overall connectivity state derived from identity and the two service probes.
 - Since 0.1.12, the terminal: whether stdout is a terminal, the terminal app, the active shell and its version, privilege, color level, and size. A field Doctor cannot detect reads <code>unknown</code>.
+- Since 0.1.27, whether telemetry uploads are on, and why not when they are off or paused.
 
-Since 0.1.12, <code>--json</code> prints the whole report as one JSON object with snake_case keys and no banner. Services appear as <code>controller</code> and <code>api</code> objects with <code>url</code> and <code>status</code>, <code>os</code> has <code>name</code>, <code>version</code>, and <code>arch</code>, <code>tty</code> is a boolean, and the terminal facts are in the <code>env</code> object. Exit codes are unchanged.
+Since 0.1.12, <code>--json</code> prints the whole report as one JSON object with snake_case keys and no banner. Services appear as <code>controller</code> and <code>api</code> objects with <code>url</code> and <code>status</code>, <code>os</code> has <code>name</code>, <code>version</code>, and <code>arch</code>, <code>tty</code> is a boolean, and the terminal facts are in the <code>env</code> object. Since 0.1.27, the upload state is an <code>uploads</code> object. Exit codes are unchanged.
 
 A service that returns an HTTP refusal is still reachable. Doctor distinguishes “the service answered” from “the current credential or project may use it.” It does not test the agent endpoint in an invocation profile; use <code>/profile test</code> for that.
 
