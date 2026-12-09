@@ -232,6 +232,12 @@ Replace `<TestRunID>` with the actual ID from the URL and set additional optiona
 Test case failure retries are supported only for code exported from **May 10, 2026 onwards**. For previously exported code, retries are triggered only on test runner command failure. To use this capability, regenerate the code export for your test cases in Test Manager.
 :::
 
+#### Try it in Postman
+
+Fork the official <BrandName /> Postman collection to send this API call from Postman. It includes this request and a request that checks the job's status.
+
+[![Run in Postman](https://run.pstmn.io/button.svg)](https://app.getpostman.com/run-collection/40904927-46bd3622-c815-4b08-a882-91aa012ad45d?action=collection%2Ffork&source=rip_markdown&collection-url=entityId%3D40904927-46bd3622-c815-4b08-a882-91aa012ad45d%26entityType%3Dcollection%26workspaceId%3D49926c4b-522a-4e24-9689-ed1bebf8d6f9)
+
 #### Example API Call:
 
 <VerifiedTag value="Verified" />
@@ -313,6 +319,7 @@ The API response contains the job ID for both jobs created for desktop web tests
 ### Step 5: Monitor Test Executions
 - Follow the link provided in the API response to view the HyperExecute Job.
 - Monitor running executions in real time through the dashboard.
+- To check the job's status via the API, send the **Get job status** request in the [<BrandName /> Postman collection](https://www.postman.com/testmuai/testmu-ai-apis), or see the GitHub Actions sample below.
 
 <img loading="lazy" src={require('../assets/images/kane-ai/test-manager/test-plan-ci-cd/image7.png').default} alt="Image" className="doc_img"/>
 
