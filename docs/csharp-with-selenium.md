@@ -108,7 +108,7 @@ import ScrollToQueryParam from '@site/src/component/ScrollToQueryParam';
       },
       {
         "@type": "SoftwareSourceCode",
-        "name": "Build the solution and run the test",
+        "name": "Run the NUnit test",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
         "text": "dotnet test"
@@ -206,7 +206,7 @@ Each tab lists the framework-specific pieces. Clone the matching repo (it contai
 
 <TabItem value="nunit" label="NUnit" default>
 
-NUnit runs from the Visual Studio Test Explorer, or from the CLI on Linux/macOS.
+NUnit runs with `dotnet test` on Windows, macOS and Linux. It needs the [.NET SDK](https://dotnet.microsoft.com/download) 8 or newer.
 
 1. Clone the [sample GitHub project](https://github.com/LambdaTest/CSharp-NUnit-Selenium):
 
@@ -235,7 +235,7 @@ var ltOptions = new Dictionary<string, object>
 browserOptions.AddAdditionalOption("LT:Options", ltOptions);
 ```
 
-3. Build the solution, then run in the Test Explorer, or on Linux/macOS:
+3. Run the test:
 
 <VerifiedTag value="Verified" />
 
