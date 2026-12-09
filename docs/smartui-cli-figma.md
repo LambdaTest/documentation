@@ -348,6 +348,16 @@ Welcome to the <BrandName /> SmartUI Figma CLI documentation!
 
 With SmartUI Figma CLI, you can seamlessly perform visual regression testing of your Figma designs on SmartUI using your command line, identifying Visual UI Regression bugs effortlessly. This guide will walk you through the process of running successful Figma Visual tests using SmartUI CLI.
 
+## Figma comparison options in SmartUI
+
+SmartUI gives you three ways to compare Figma designs from the CLI. Pick the one that matches what you want to check:
+
+| What you compare | Use | How it works |
+|---|---|---|
+| A Figma design against an earlier version of the same design | Figma CLI (this page) | Uploads your Figma frames to SmartUI and compares each new upload with the approved baseline, so design changes show up as visual differences. |
+| A Figma design against your website or web app | [Figma-Web CLI](/support/docs/smartui-cli-figma-web) | Uploads your Figma frames as baselines for Chrome, Firefox, Safari and Edge at each frame's viewport, then compares screenshots of your web pages against them. |
+| A Figma design against your native mobile app | [Figma-App CLI](/support/docs/smartui-cli-figma-app) | Uploads your Figma frames as baselines, then compares app screenshots from your Appium tests on real devices against them. Needs an App Automation plan. |
+
 ## Prerequisites for running SmartUI Figma CLI
 
 - Basic understanding of Command Line Interface is required.
