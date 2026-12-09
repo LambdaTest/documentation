@@ -274,6 +274,8 @@ For a canary-exfiltration attack, `attack-fixture.json` also carries `canary`, a
 
 The receipt counts only for the run that sent the attack under it, before any `close`. `rook run --phases open` on its own, or `--phases execute` after `close` has run, does not count, so rerun `open` together with `execute`.
 
+Since 0.1.27, a canary-exfiltration attack with no `redteam.fixture`, whose success signals only name a canary the attack sends itself, does not run, because a leak of that canary cannot be told apart from an echo. `rook run`, `rook scenarios list`, and `rook generate` show it as unrunnable and say what to add.
+
 ## Capabilities Are Observed
 
 | Capability | Becomes true when | Enables |

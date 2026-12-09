@@ -569,7 +569,7 @@ The shell form uses rook profile with the same subcommands and options. Pipe a c
 | /profile fix [id] | Run a broken profile, diagnose the response or error, and repair its scripts. Add --what when you already know what changed. |
 | /profile test [id] | Invoke once without a model rewrite, show what came back, and update observed capabilities when it succeeds. |
 
-add, fix, and test also accept --yes, repeatable --allow, --json, and --verbose. All three can invoke the real target. Inspect write-capable calls and use a reply-only test goal before approving them. Profile authoring/repair can spend Agent Assurance credits; a profile test can still incur target-provider costs. Use broad approval only within a reviewed, command-scoped task.
+add, fix, and test also accept --yes, repeatable --allow, --json, and --verbose. All three can invoke the real target. Inspect write-capable calls and use a reply-only test goal before approving them. Profile authoring/repair can spend Agent Assurance credits; a profile test can still incur target-provider costs. Since 0.1.27, when add or fix reaches its credit ceiling at a terminal, it asks whether to continue, up to three times per command; in CI, or when standard input is not a terminal, it stops. Use broad approval only within a reviewed, command-scoped task.
 
 Profile creation writes one or more .mjs scripts and maps them to prepare, open, execute, close, or collect. execute is required. Rook reads credential-shaped values from local environment variables and refuses literal assignments in generated scripts.
 
@@ -604,7 +604,7 @@ The shell form is rook generate with the same options.
 /generate --category boundary,integration -- emphasize retries and duplicate requests
 ```
 
-Generation reads the current feature model, plans coverage, writes scenarios, and checks runnability. It does not invoke the live target. Unchanged features reuse their scenarios without a model call; --force intentionally bypasses that optimization.
+Generation reads the current feature model, plans coverage, writes scenarios, and checks runnability. It does not invoke the live target. Unchanged features reuse their scenarios without a model call; --force intentionally bypasses that optimization. Since 0.1.27, each scenario writer stops at a credit ceiling and says what it spent and how to retry or raise the ceiling.
 
 Generated files remain editable. A scenario whose origin is human is not silently replaced during later generation.
 
@@ -1051,8 +1051,9 @@ Doctor reports:
 - Active project, interaction mode, and TTY state.
 - Overall connectivity state derived from identity and the two service probes.
 - Since 0.1.12, the terminal: whether stdout is a terminal, the terminal app, the active shell and its version, privilege, color level, and size. A field Doctor cannot detect reads unknown.
+- Since 0.1.27, whether telemetry uploads are on, and why not when they are off or paused.
 
-Since 0.1.12, --json prints the whole report as one JSON object with snake_case keys and no banner. Services appear as controller and api objects with url and status, os has name, version, and arch, tty is a boolean, and the terminal facts are in the env object. Exit codes are unchanged.
+Since 0.1.12, --json prints the whole report as one JSON object with snake_case keys and no banner. Services appear as controller and api objects with url and status, os has name, version, and arch, tty is a boolean, and the terminal facts are in the env object. Since 0.1.27, the upload state is an uploads object. Exit codes are unchanged.
 
 A service that returns an HTTP refusal is still reachable. Doctor distinguishes “the service answered” from “the current credential or project may use it.” It does not test the agent endpoint in an invocation profile; use /profile test for that.
 
