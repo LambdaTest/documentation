@@ -26,7 +26,7 @@ Both interfaces were checked on September 25, 2026. The local screenshots use sa
 Browser screenshots show only the visible webpage, without browser controls or desktop content; the Projects image is limited to the sample project's entry. The TUI capture shows only terminal content. Click or tap a screenshot to enlarge it.
 
 :::note Local UI rollout
-The redesigned local UI below ships in public releases from **0.1.6** and was checked again in **0.1.7**. Since 0.1.11 both viewers add the **Attack intent** and **Coverage gaps** panels described below. Public 0.1.5 and earlier have the single-page viewer. If your screen differs, check `rook --version` and [available public updates](/support/docs/rook-installation/), or see [the earlier layout](#earlier-local-ui) below.
+The redesigned local UI below ships in public releases from **0.1.6** and was checked again in **0.1.7**. Since 0.1.11 both viewers add the **Attack intent** and **Coverage gaps** panels described below. Public 0.1.5 and earlier have the single-page viewer. Since 0.1.27, the agents list, runs list, and run page use the hosted Web UI's layouts, so they differ from the local screenshots below. If your screen differs otherwise, check `rook --version` and [available public updates](/support/docs/rook-installation/), or see [the earlier layout](#earlier-local-ui) below.
 :::
 
 <GithubSamplesCard />
@@ -42,7 +42,7 @@ The redesigned local UI below ships in public releases from **0.1.6** and was ch
 | Navigation | Agents → agent → Runs → run → scenario result | Projects → project → agent → Runs → run → scenario result |
 | Sharing | Loopback URLs work only on your machine | Authorized teammates can open the run or result URL |
 
-Neither viewer downloads missing records into your workspace, uploads local changes, or turns a partial run into a completed result. Their layouts differ; use the [local walkthrough](#local-ui) or [hosted walkthrough](#open-the-right-environment) below.
+Neither viewer downloads missing records into your workspace, uploads local changes, or turns a partial run into a completed result. Their navigation and some layouts differ; use the [local walkthrough](#local-ui) or [hosted walkthrough](#open-the-right-environment) below.
 
 ### Open a Viewer From the Interactive TUI
 
@@ -66,7 +66,7 @@ Open the exact loopback URL printed by Rook. It starts looking for a free port a
 
 Select the intended project in the CLI before opening the viewer. It starts at **Agents**, not the hosted Projects screen. The redesigned viewer detects changes to workspace records and reloads the displayed data. It pauses polling in a hidden browser tab and checks again when you return. If the expected agent is absent, check the workspace and selected project before exploring again.
 
-The five local agent tabs are **Summary**, **Profiles**, **Features**, **Scenarios**, and **Runs**. There is no local Versions tab. Similar styling does not mean shared data: this viewer reads your files, not the hosted API.
+The five local agent tabs are **Summary**, **Profiles**, **Features**, **Scenarios**, and **Runs**. There is no local Versions tab. Since 0.1.27, the viewer's counts leave out test runs and runs that never started. Similar styling does not mean shared data: this viewer reads your files, not the hosted API.
 
 ### Local Agents {#local-agents}
 
@@ -146,7 +146,7 @@ Large or unsupported files may offer a download instead of an inline preview. HT
 
 ### If You Still Have the Earlier Local UI {#earlier-local-ui}
 
-Public CLI 0.1.5 and earlier use a dark, single-page agent view: scroll through profiles, features, scenarios, and runs; result pages have criteria, request/response sections, and a files list. That is an older viewer, not a missing hosted login. The redesigned viewer uses the same `rook ui --local` command; no separate frontend install is needed in a packaged release.
+Public CLI 0.1.5 and earlier use a dark, single-page agent view: scroll through profiles, features, scenarios, and runs; result pages have criteria, request/response sections, and a files list. That is an older viewer, not a missing hosted login. On 0.1.27 or later, the agents list, runs list, and run page use the hosted Web UI's layouts, so they can also differ from the local screenshots on this page. The redesigned viewer uses the same `rook ui --local` command; no separate frontend install is needed in a packaged release.
 
 After upgrading, open the URL printed by the command and navigate from **Agents**. Old `/agent/…` or preview `/next/…` bookmarks do not preserve the previous detail route. If the page says viewer assets are missing, reinstall the appropriate complete CLI package; signing in or syncing cannot add the missing UI files.
 

@@ -92,7 +92,7 @@ rook doctor
 rook auth status
 ```
 
-In the TUI, run `/doctor`. It reports the Rook and Node.js versions, OS, workspace, environment, controller/API reachability, authentication, active project, and interaction mode. Since 0.1.12 it also shows the terminal, shell, privilege, color level, and size, and `rook doctor --json` prints the same report as one JSON object. It does **not** invoke your agent or prove that its profile works. Use `rook status --json` to inspect the selected agent's local state separately.
+In the TUI, run `/doctor`. It reports the Rook and Node.js versions, OS, workspace, environment, controller/API reachability, authentication, active project, and interaction mode. Since 0.1.12 it also shows the terminal, shell, privilege, color level, and size, and since 0.1.27 whether telemetry uploads are on, and why not when they are off or paused; `rook doctor --json` prints the same report as one JSON object. It does **not** invoke your agent or prove that its profile works. Use `rook status --json` to inspect the selected agent's local state separately.
 
 If you use a coding assistant with the [Rook skill](/support/docs/rook-coding-agents/), send this prompt instead of manually running the diagnostic sequence:
 
