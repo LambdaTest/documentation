@@ -103,7 +103,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Run Puppeteer Jest Tests on TestMu AI",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "const caps_chrome = {\n\tbrowserName    : 'Chrome',\n\tbrowserVersion : 'latest',\n\t'LT:Options'   : {\n\t\tplatform   : 'Windows 10',\n\t\tbuild      : 'Sample Puppeteer-Jest',\n\t\tname       : 'Puppeteer-jest test on Chrome',\n\t\tresolution : '1366x768',\n\t\tuser       : process.env.LT_USERNAME,\n\t\taccessKey  : process.env.LT_USER_KEY,\n\t\tnetwork    : true\n\t}\n};\n\nconst caps_edge = {\n\tbrowserName    : 'MicrosoftEdge',\n\tbrowserVersion : 'latest',\n\t'LT:Options'   : {\n\t\tplatform   : 'Windows 10',\n\t\tbuild      : 'Sample Puppeteer-Jest',\n\t\tname       : 'Puppeteer-jest test on Edge',\n\t\tresolution : '1366x768',\n\t\tuser       : process.env.LT_USERNAME,\n\t\taccessKey  : process.env.LT_USER_KEY,\n\t\tnetwork    : true\n\t}\n};\n\nmodule.exports = {\n\tconnect : {\n\t\tbrowserWSEndpoint : `wss://cdp.lambdatest.com/puppeteer?capabilities=${encodeURIComponent(\n\t\t\tJSON.stringify(caps_chrome)\n\t\t)}`\n\t}\n};\n"
+        "text": "const caps_chrome = {\n\tbrowserName    : 'Chrome',\n\tbrowserVersion : 'latest',\n\t'LT:Options'   : {\n\t\tplatform   : 'Windows 10',\n\t\tbuild      : 'Sample Puppeteer-Jest',\n\t\tname       : 'Puppeteer-jest test on Chrome',\n\t\tresolution : '1366x768',\n\t\tuser       : process.env.LT_USERNAME,\n\t\taccessKey  : process.env.LT_ACCESS_KEY,\n\t\tnetwork    : true\n\t}\n};\n\nconst caps_edge = {\n\tbrowserName    : 'MicrosoftEdge',\n\tbrowserVersion : 'latest',\n\t'LT:Options'   : {\n\t\tplatform   : 'Windows 10',\n\t\tbuild      : 'Sample Puppeteer-Jest',\n\t\tname       : 'Puppeteer-jest test on Edge',\n\t\tresolution : '1366x768',\n\t\tuser       : process.env.LT_USERNAME,\n\t\taccessKey  : process.env.LT_ACCESS_KEY,\n\t\tnetwork    : true\n\t}\n};\n\nmodule.exports = {\n\tconnect : {\n\t\tbrowserWSEndpoint : `wss://cdp.lambdatest.com/puppeteer?capabilities=${encodeURIComponent(\n\t\t\tJSON.stringify(caps_chrome)\n\t\t)}`\n\t}\n};\n"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -180,7 +180,7 @@ const caps_chrome = {
 		name       : 'Puppeteer-jest test on Chrome',
 		resolution : '1366x768',
 		user       : process.env.LT_USERNAME,
-		accessKey  : process.env.LT_USER_KEY,
+		accessKey  : process.env.LT_ACCESS_KEY,
 		network    : true
 	}
 };
@@ -194,7 +194,7 @@ const caps_edge = {
 		name       : 'Puppeteer-jest test on Edge',
 		resolution : '1366x768',
 		user       : process.env.LT_USERNAME,
-		accessKey  : process.env.LT_USER_KEY,
+		accessKey  : process.env.LT_ACCESS_KEY,
 		network    : true
 	}
 };
