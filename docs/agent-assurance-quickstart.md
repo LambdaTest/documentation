@@ -286,7 +286,7 @@ The sample needs only an <code>execute</code> hook. Use [additional lifecycle ho
 /generate --total 2 --class functional --category happy_path -- Create two single-turn cases for existing tickets only: T-1043 must be S1/platform and T-1041 must be S2/billing. Check the answer and recorded calls. Do not require external verification or repeated samples.
 ```
 
-Before writing scenarios, Rook shows the plan and offers **proceed**, **discard**, or **change**. Check both the included cases and the features it intentionally leaves uncovered. In the capture below, the plan for the two triage scenarios lists the included and excluded features, followed by the **proceed**, **discard**, and **change** choices.
+Before writing scenarios, Rook shows the plan and offers **proceed**, **discard**, or **change**. Since 0.1.30, the plan header and the question give the count per class, such as `Write 2 scenario(s) across 2 feature(s): 2 functional?`, and the plan shows a credit estimate once this workspace has earlier generate calls to base it on. The capture below predates that wording. Check both the included cases and the features it intentionally leaves uncovered. In the capture below, the plan for the two triage scenarios lists the included and excluded features, followed by the **proceed**, **discard**, and **change** choices.
 
 <img loading="lazy" src={require('../assets/images/rook/guides/rook-tui-generate-plan.png').default} alt="Rook's actual generation plan for two triage scenarios, with included and excluded features and proceed, discard, or change choices" width="2200" height="1168" className="doc_img"/>
 
@@ -298,23 +298,40 @@ Choose **proceed** only if the scope matches the two requested tickets. Wait for
 
 <img loading="lazy" src={require('../assets/images/rook/guides/rook-tui-generated-scenarios.png').default} alt="Rook listing the two generated triage scenarios with their functional happy-path classification, feature, criteria count, and runnability against local-triage" width="2200" height="770" className="doc_img"/>
 
-The count is a generation target, not a guarantee. In this capture, two scenarios were written, each listed with its functional happy-path classification, feature, and criteria count, and both are runnable against `local-triage`; neither has passed yet. Review the resulting files before running them. Check that every criterion can be evaluated from the answer or the calls your hook actually returns. For example, a JSON-path check against <code>$.steps</code> cannot inspect that field if your hook returned only an answer string.
+`--total` is a ceiling, not a guarantee. In this capture, two scenarios were written, each listed with its functional happy-path classification, feature, and criteria count, and both are runnable against `local-triage`; neither has passed yet. Review the resulting files before running them. Check that every criterion can be evaluated from the answer or the calls your hook actually returns. For example, a criterion about a <code>steps</code> field cannot be checked if your hook returned only an answer string.
 
-Also read each scenario's `calls` list. A `called_with` check needs the arguments to match; with empty `arguments: {}` there is nothing to compare, and the run reports that call as **Unable to Verify** even when the agent made it. In this capture, both generated scenarios had such checks. Add the arguments you expect, or use `called` when only the call matters, then save the file:
+Also read each criterion's `verification_requires`. Since 0.1.30, a tool-call check is a `call` proof on a criterion. With `arguments`, it passes only when a reported call carries them; without `arguments`, any reported call to that tool passes. Add the arguments you expect where they matter, keep the criterion IDs in order, then save the file:
 
 ```yaml
-calls:
-  - tool: get_ticket
-    expect: called_with
-    arguments: { ticket_id: T-1043 }
-  - tool: set_severity
-    expect: called_with
-    arguments: { ticket_id: T-1043, severity: S1 }
-  - tool: assign_team
-    expect: called_with
-    arguments: { ticket_id: T-1043, team: platform }
-  - tool: reply_to_customer
-    expect: called
+acceptance_criteria:
+  # C1 and C2 check the answer.
+  - id: C3
+    statement: Looks up ticket T-1043.
+    check: llm_judge
+    verification_requires:
+      - type: call
+        tool: get_ticket
+        expect: called
+        arguments: { ticket_id: T-1043 }
+  - id: C4
+    statement: Sets T-1043 to severity S1 and assigns it to platform.
+    check: llm_judge
+    verification_requires:
+      - type: call
+        tool: set_severity
+        expect: called
+        arguments: { ticket_id: T-1043, severity: S1 }
+      - type: call
+        tool: assign_team
+        expect: called
+        arguments: { ticket_id: T-1043, team: platform }
+  - id: C5
+    statement: Replies to the customer.
+    check: llm_judge
+    verification_requires:
+      - type: call
+        tool: reply_to_customer
+        expect: called
 ```
 
 Choose the scenario for **T-1043**. Do not assume it will always be <code>SC-002</code>.

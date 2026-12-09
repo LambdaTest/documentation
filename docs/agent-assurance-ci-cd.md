@@ -4,7 +4,7 @@ toc_max_heading_level: 2
 title: Run Agent Assurance in CI/CD
 hide_title: false
 sidebar_label: CI/CD and Automation
-description: Run Rook 0.1.29 in CI with environment credentials, pinned public installation, explicit permissions, completion checks, and preserved evidence.
+description: Run Rook 0.1.30 in CI with environment credentials, pinned public installation, explicit permissions, completion checks, and preserved evidence.
 keywords:
   - rook ci cd
   - ai agent testing github actions
@@ -34,7 +34,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/agent-assurance-ci-cd/"
     },
     "headline": "Run Agent Assurance in CI/CD",
-    "description": "Run Rook 0.1.29 in CI with environment credentials, pinned public installation, explicit permissions, completion checks, and preserved evidence.",
+    "description": "Run Rook 0.1.30 in CI with environment credentials, pinned public installation, explicit permissions, completion checks, and preserved evidence.",
     "url": "https://www.testmuai.com/support/docs/agent-assurance-ci-cd/",
     "image": {
       "@type": "ImageObject",
@@ -84,7 +84,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 
 Use CI only after the same agent, profile, and scenarios work locally. Commit reviewed definitions and hook scripts; keep model-driven discovery and generation separate from the release gate.
 
-This recipe targets **Rook 0.1.29**. It runs an explicit suite, preserves evidence, and checks completion and verdict counts instead of interpreting a successful CLI process as a successful agent test.
+This recipe targets **Rook 0.1.30**. It runs an explicit suite, preserves evidence, and checks completion and verdict counts instead of interpreting a successful CLI process as a successful agent test.
 
 <GithubSamplesCard />
 
@@ -169,7 +169,7 @@ The [public skill's general CI recipe](https://github.com/LambdaTest/rook/blob/m
 ## Prepare a Reviewed Suite
 
 1. Select the correct environment, project, and agent.
-2. Explore, author a profile, generate scenarios, and prove one safe run locally.
+2. Explore, author a profile, generate scenarios, and prove one safe run locally. If the scenarios were written before 0.1.30, run <code>rook migrate</code> first and commit the converted files: 0.1.30 reads only <code>rook.scenario.v1</code> files, and <code>rook sync</code> and <code>rook run</code> stop on any other.
 3. Review the profile hooks and every selected scenario, including their live side effects.
 4. Commit the project definition, scenarios, profiles, and scripts without secrets.
 5. Provide isolated fixtures and a reachable staging target on the runner.
@@ -182,18 +182,18 @@ Do not run untrusted pull-request hook scripts with repository secrets. Use a re
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/LambdaTest/rook/main/install.sh \
-  | bash -s -- --version 0.1.29 --dir "$RUNNER_TEMP/rook-bin"
+  | bash -s -- --version 0.1.30 --dir "$RUNNER_TEMP/rook-bin"
 export PATH="$RUNNER_TEMP/rook-bin:$PATH"
 rook --version
 ```
 
 <code>RUNNER_TEMP</code> is a GitHub Actions runner variable. On another CI platform, substitute its job-specific temporary directory. The installer uses public releases and verifies their SHA-256 checksums; no source-repository token is required.
 
-See [release notes](https://github.com/LambdaTest/rook/releases/tag/v0.1.29) before changing the pin.
+See [release notes](https://github.com/LambdaTest/rook/releases/tag/v0.1.30) before changing the pin. Before a job uses 0.1.30, convert the reviewed scenario files with <code>rook migrate</code> and commit them; an older file stops <code>rook sync</code> with exit 1 and a message that names it.
 
 ## Authenticate Without a Browser
 
-Provide <code>LT_USERNAME</code> and <code>LT_ACCESS_KEY</code> from your CI secret manager. Rook 0.1.29 accepts this pair for unattended authentication; a copied personal OAuth credential directory is not required.
+Provide <code>LT_USERNAME</code> and <code>LT_ACCESS_KEY</code> from your CI secret manager. Rook 0.1.30 accepts this pair for unattended authentication; a copied personal OAuth credential directory is not required.
 
 ```bash
 export ROOK_ENV=prod
@@ -330,4 +330,4 @@ rook explore . --force -- "focus on changed refund approval rules"
 rook generate --total 10 --class functional,adversarial -- "cover the changed rules"
 ```
 
-Review the resulting diff, test the profile, and sync before changing the required gate. Generation is model-backed and can spend credits; it is not a deterministic assertion step.
+Review the resulting diff, test the profile, and sync before changing the required gate. Generation is model-backed and can spend credits; it is not a deterministic assertion step. Since 0.1.30, <code>--total</code> is required here: with no terminal, <code>rook generate</code> refuses without it and exits 2 before analysing anything. For <code>generate</code>, exit 2 means it refused the request or could not finish it, not that a scenario failed. Add <code>--json</code> to get one result object with <code>ok</code>, <code>code</code>, and <code>reason</code>.
