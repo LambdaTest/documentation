@@ -48,7 +48,7 @@ Storage data residency and the model inference region are configurable under Ent
 | --- | --- | --- | --- |
 | Agent workspace and context | Your repository | Excerpts only | Excerpts that a model step needs |
 | Rook project files | `.testmuai/rook/` | On sync only | When you run `rook sync` |
-| Run evidence and artifacts | `.testmuai/rook/` | On a recorded run | Normal runs record to the hosted timeline. `--test` runs stay local. |
+| Run evidence and artifacts | `.testmuai/rook/` | On a recorded run | Normal runs record to the hosted timeline. `--local` runs (named `--test` before 0.1.29) send only a summary, such as the run's name and totals. Since 0.1.29, each uploaded verdict carries its judge fingerprint (the rook version, the controller build and two short hashes); the judge's full tool answers in `evidence/answers/` are not uploaded. |
 | Secrets, credentials, keys | `~/.testmuai/rook/` | Not synced | Never part of a sync |
 | Session transcripts | `~/.testmuai/rook/sessions/` | No | Only if you export them for support |
 | Operational telemetry | Not stored locally | Yes, by default | Background events and, since 0.1.27, the error messages of failed commands with recognised credentials removed, including from CI. Turn off with `ROOK_TELEMETRY=off` or the `telemetry` setting. |

@@ -525,7 +525,7 @@ A successful process exit does not establish agent quality. Since 0.1.26, <code>
 
 ## Local and Hosted UIs {#hosted-web-ui}
 
-Use **`rook ui --local`** to review the current workspace's agents, definitions, runs, and evidence without a hosted login. Open agent → runs → run → scenario. This includes local `--test` results and evidence awaiting upload; keep the serving process running.
+Use **`rook ui --local`** to review the current workspace's agents, definitions, runs, and evidence without a hosted login. Open agent → runs → run → scenario. This includes `--local` results and evidence awaiting upload; keep the serving process running.
 
 Open the [hosted Web UI](https://rook.lambdatest.com/projects) for shared projects. Public packages default to <code>ROOK_ENV=prod</code>; use the same service, account, and project in the CLI and browser.
 
