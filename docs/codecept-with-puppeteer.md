@@ -32,7 +32,7 @@ Learn how to run your Puppeteer tests with CodeceptJS across real browsers and o
 ## Prerequisites
 ***
 
-1. You can use your own project to configure and test it. For demo purposes, we are using the sample repository.
+1. Install [Node.js](https://nodejs.org/) 20 or newer. You can use your own project to configure and test it. For demo purposes, we are using the sample repository.
 
 :::tip Sample repo
 Download or clone the code sample for the Puppeteer Codecept from the <BrandName /> GitHub repository to run the tests.
@@ -42,26 +42,18 @@ Download or clone the code sample for the Puppeteer Codecept from the <BrandName
 
 <VerifiedTag value="Verified" />
 
-```js
+```bash
 git clone https://github.com/LambdaTest/puppeteer-sample.git
-cd puppeteer-sample
-cd puppeteer-codecept
-
+cd puppeteer-sample/puppeteer-codecept
 ```
 
 2. Install the npm dependencies.
 
-```
+```bash
 npm install
 ```
 
-3. If you are running Codecept for the first time, run the below command:
-
-```
-npm install codeceptjs puppeteer --save
-```
-
-4. To run Puppeteer tests with CodeceptJS, set your <BrandName /> username and access key in the environment variables. Click the **Access Key** button at the top-right of the Automation Dashboard to access it.
+3. To run Puppeteer tests with CodeceptJS, set your <BrandName /> username and access key in the environment variables. Click the **Access Key** button at the top-right of the Automation Dashboard to access it.
 
 <img loading="lazy" src={require('../assets/images/auth_lt.png').default} alt="Image" width="1444" height="703"  className="doc_img"/>
 
@@ -163,8 +155,8 @@ exports.config = {
 
 2. Now pass the below command to run your test.
 
-```
-npx codeceptjs run
+```bash
+npm test
 ```
 
 3. Visit the [<BrandName /> Web Automation Dashboard](https://www.testmuai.com/login/?redirectTo=https://automation.lambdatest.com/build) to see your test results.
