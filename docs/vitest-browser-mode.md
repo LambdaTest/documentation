@@ -1,10 +1,10 @@
 ---
 id: vitest-browser-mode
-title: Run Vitest Browser Mode Tests on TestMu AI
+title: How to Configure @lambdatest/vitest for Vitest Browser Mode
 hide_title: true
 toc_max_heading_level: 2
 sidebar_label: "Vitest"
-description: Run Vitest Browser Mode tests on real Chrome, Edge, Firefox and WebKit browsers in the TestMu AI cloud with the @lambdatest/vitest package, in parallel and in CI.
+description: Set up the @lambdatest/vitest provider in vitest.config.ts, add your TestMu AI credentials, configure browsers and Safari, and run Vitest Browser Mode in CI.
 keywords:
   - vitest browser mode on testmu ai
   - run vitest tests in real browsers
@@ -18,7 +18,7 @@ slug: vitest-browser-mode/
 canonical: https://www.testmuai.com/support/docs/vitest-browser-mode/
 ---
 
-# Run Vitest Browser Mode Tests on TestMu AI
+# How to Configure @lambdatest/vitest for Vitest Browser Mode
 
 [Vitest Browser Mode](https://vitest.dev/guide/browser/) runs your Vitest tests inside a real browser instead of a simulated DOM such as jsdom or happy-dom. Component tests, DOM interactions, layout, focus handling and browser APIs behave exactly as they do for your users, because a real browser engine executes them.
 
