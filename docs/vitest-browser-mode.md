@@ -24,6 +24,8 @@ canonical: https://www.testmuai.com/support/docs/vitest-browser-mode/
 
 On your own machine, Browser Mode can only use the browsers you have installed locally, usually a single headless Chromium. With the `@lambdatest/vitest` package, the same tests run on real Chrome, Microsoft Edge, Firefox and WebKit browsers in the TestMu AI cloud, on Windows and macOS, in parallel. You change one line in `vitest.config.ts`, and your test files stay exactly as they are.
 
+For an overview of running Vitest tests on cloud browsers, see [run Vitest Browser Mode on cloud browsers](https://www.testmuai.com/vitest-browser-mode/).
+
 Every run on TestMu AI gives you:
 
 - Real browsers on real operating systems, chosen per test instance, including browser versions other than the one installed on your machine
@@ -248,13 +250,40 @@ Install the WebdriverIO provider:
 npm install --save-dev @vitest/browser-webdriverio webdriverio
 ```
 
-Then give the instance a provider with `via: 'selenium'`:
+Then put Safari in its own Vitest project. Vitest requires every browser instance in one project to use the same provider, and the Selenium route uses Vitest's WebdriverIO provider. A Safari instance next to Playwright-route instances stops at startup with `All browser instances within a project must use the same provider`.
 
 ```ts
-instances: [
-  { browser: 'chromium' },
-  { browser: 'safari', provider: lambdatest({ via: 'selenium', platform: 'macOS Tahoe' }) },
-],
+/// <reference types="@vitest/browser-webdriverio" />
+import { defineConfig } from 'vitest/config'
+import { lambdatest } from '@lambdatest/vitest'
+
+export default defineConfig({
+  test: {
+    projects: [
+      {
+        test: {
+          name: 'cloud',
+          browser: {
+            enabled: true,
+            provider: lambdatest(),
+            instances: [{ browser: 'chromium' }, { browser: 'firefox' }],
+          },
+        },
+      },
+      {
+        // Selenium route = Vitest's WebdriverIO provider, so a separate project
+        test: {
+          name: 'safari',
+          browser: {
+            enabled: true,
+            provider: lambdatest({ via: 'selenium', platform: 'macOS Tahoe' }),
+            instances: [{ browser: 'safari' }],
+          },
+        },
+      },
+    ],
+  },
+})
 ```
 
 On the Selenium route, browsers run headed rather than headless, so each one holds its parallel session until Vitest finishes. Keep the number of Selenium instances within your plan's parallel sessions.
@@ -370,13 +399,31 @@ npx vitest run --project unit          # unit tests only, no cloud sessions
 npx vitest run --project browser       # browser tests only, on TestMu AI
 ```
 
-To keep local development fast and use the cloud only in CI, switch the provider with an environment variable:
+To keep local development fast and use the cloud only in CI, switch both the provider and the instance list with an environment variable. Vitest requires one provider per project, so switching only the provider breaks as soon as an instance sets its own `lambdatest({...})` provider, as the Edge instance does here.
 
 ```ts
+import { defineConfig } from 'vitest/config'
 import { playwright } from '@vitest/browser-playwright'
 import { lambdatest } from '@lambdatest/vitest'
 
-const provider = process.env.CI ? lambdatest() : playwright()
+// GitHub Actions and most CI systems set CI=true
+const cloud = !!process.env.CI && process.env.CI !== 'false'
+
+export default defineConfig({
+  test: {
+    browser: {
+      enabled: true,
+      provider: cloud ? lambdatest() : playwright(),
+      instances: cloud
+        ? [
+            { browser: 'chromium' },
+            { browser: 'chromium', name: 'edge', provider: lambdatest({ browserName: 'MicrosoftEdge' }) },
+            { browser: 'firefox' },
+          ]
+        : [{ browser: 'chromium' }],
+    },
+  },
+})
 ```
 
 With this, `npx vitest` on your machine uses your local browser and the browser UI, and the same command in CI runs on TestMu AI.
