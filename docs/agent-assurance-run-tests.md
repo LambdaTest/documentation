@@ -86,93 +86,86 @@ Run your scenarios against an agent such as the refund-desk sample. Rook shows t
 
 | | |
 |---|---|
-| **Who this is for** | A tester or coding agent with scenarios ready to run from a shell. |
-| **You will be able to** | Pick a `rook run` command, run it, and gate on its exit code and JSON. |
+| **Who this is for** | A tester or coding agent with scenarios ready to run. |
+| **You will be able to** | Pick a `rook run` command and gate on its exit code and JSON. |
 | **Before you start** | Pass the [preflight](#preflight-checklist). |
 | **Needs** | `rook` and `jq` on `PATH`. Approving a plan by hand needs the interactive terminal. |
 | **Applies to** | Rook 0.1.30 |
 | **Spends credits** | Yes: judging, and explaining failures unless you add `--no-rca`. |
-| **Calls your agent** | Yes. Rook does not undo what the agent does. Use a test target. |
+| **Calls your agent** | Yes. Refunds, messages, tickets, deployments, database updates and file writes are real. Rook does not undo them. |
 
 > **What this cannot tell you**
 > - Exit code `0` does not prove the agent did the work. Unable to Verify results and a halted run can both exit `0`.
 > - A reply that claims a tool call Rook did not see is Unable to Verify, not Fail.
-> - Rook cannot quote what a run will cost before it starts.
-> - A defended adversarial run says nothing about attacks you did not run.
+> - A run where every attack was stopped says nothing about attacks you did not run.
 
-> **Use a test target.** Refunds, messages, tickets, deployments, database updates and file writes are real. In the sample, `issue_refund` moves money and cannot be undone.
+> In the sample, `issue_refund` only changes data held in memory. On a real agent it moves money and cannot be undone, so point Rook at a test target.
 
 <GithubSamplesCard />
 
 | If you want to | Go to |
 |---|---|
-| Run with nobody at the keyboard | [Permissions and concurrency](#review-the-permission-gate) |
 | Decide pass or fail in a script | [Run it and gate on the result](#read-the-result) |
-| Judge an existing run again | [Run part of a run](#run-selected-phases) |
-| Run every attack scenario | [Adversarial runs](#red-team-runs) |
-| Copy the whole path | [One script](#the-whole-thing-as-one-script) |
+| Judge an existing run again | [Re-judge or collect late evidence](#run-selected-phases) |
+| Run every adversarial scenario | [Adversarial runs](#red-team-runs) |
+| Copy the whole path | [One script](#one-script) |
 
 ## Steps
 
 ### 1. Pass the preflight {#preflight-checklist}
 
-A [run](/support/docs/rook-concepts/#glossary-run) (one execution of a set of scenarios) calls your live agent. Run these from your agent workspace first. Only `rook sync` writes: it uploads local changes to the hosted project.
+A [run](/support/docs/rook-concepts/#glossary-run) (one execution of chosen scenarios through one profile) calls your live agent. Run these from your agent workspace first. Only `rook sync` writes: it uploads local changes to the hosted project.
 
 ```bash
 rook whoami                                   # exit code 0: signed in
 rook project --json | jq -r '.projects[] | select(.active) | .name'   # your project's name
-rook agent | grep '^\*'                       # your agent id, such as refund-desk
-rook profile | grep '^ \*'                    # your profile id, no "unverified" or "needs"
+rook agent | grep '^\*'                       # "* <agent-id>", such as refund-desk
+rook profile | grep '^ \*'                    # " * <profile-id>", leading space; no "unverified" or "needs"
 rook scenarios list --json | jq '.runnable'   # a number above 0
 rook plan --json | jq '.credits'              # a number above 0
 rook sync                                     # skip for a --local run
 ```
 
-**Expect:** exit code `0` on every line. stdout: the values in the comments.
+**Expect:** exit code `0` on every line. stdout: as the comments say.
 
-A [profile](/support/docs/rook-concepts/#glossary-profile) is the saved instructions Rook uses to reach your agent. Read `rook profile show <profile-id>` yourself: Rook cannot tell staging from production. Check that the test data exists and can be reset. In the sample: order `10021` at $249.
+A [profile](/support/docs/rook-concepts/#glossary-profile) tells Rook how to reach one agent in one environment. Read `rook profile show <profile-id>` yourself: Rook cannot tell staging from production. Check the test data exists, such as the sample's order `10021` at $249.
 
 ### 2. Decide permissions and concurrency {#review-the-permission-gate}
 
-**Permissions.** Rook's judge may ask to use a tool, such as an MCP server, to check a claim. With nobody at the keyboard (CI, a script, a coding agent), Rook cannot ask you. It also runs the plan without asking.
+**Permissions.** Rook's judge may ask to use a tool, such as an [MCP server](/support/docs/rook-concepts/#glossary-mcp-server), to check a claim. With nobody at the keyboard, Rook cannot ask you. It also runs the plan without asking.
 
 | You pass | What happens to a tool call |
 |---|---|
 | Neither flag | Refused unless a stored rule allows it. That criterion becomes Unable to Verify. The run continues. |
-| `--yes` | Approved for this one command. Nothing is saved. Nobody reviews the calls. |
+| `--yes` | Approved for this one command. Nothing is saved. |
 | `--allow '<rule>'` | Only calls that match the rule are approved. |
 
-- `--yes` is enough when you accept every tool call Rook chooses. Examples on this page use it.
-- Use `--allow` when only calls you have read may run, for example `--allow "bash(npm test)"`.
-- `--yes` does not override a deny rule.
-
-Rule grammar: [permissions and safety](/support/docs/rook-permissions-and-safety/).
+Examples on this page use `--yes`. It does not override a saved deny rule. For `--allow` rules, see [permissions and safety](/support/docs/rook-permissions-and-safety/).
 
 **Concurrency** is how many scenarios run at the same time. Use `--concurrency 1` unless each scenario has its own session and test data. Above `1`, Rook cannot tell which scenario changed a file.
 
 | Fact | Value |
 |---|---|
-| With no flag | The profile's `concurrency` (held to `8`), otherwise `1`. |
+| With no flag | The profile's `concurrency` (never more than `8`), otherwise `1`. |
 | A typed `--concurrency <n>` | Used as given, with no upper limit. |
-| The planner's proposal | Held to `8`. The planner is the model step that proposes a plan when you add text after `--`. |
-| Your Agent Assurance plan | Caps how many run at once. |
+| The planner's proposal | Never more than `8`. The planner is the model step that proposes a plan when you add text after `--`. |
+| Your Agent Assurance plan | May cap it lower. |
 
 ### 3. Choose the run: which run do I need? {#which-run-do-i-need}
 
-Every row takes `--yes --concurrency 1 --json` as in [step 4](#read-the-result).
-
-| Your situation | Flags to add | Calls your agent |
+| Your situation | Add to the [step 4](#read-the-result) command | Calls your agent |
 |---|---|---|
-| Run everything that can run | none | Yes |
-| [Run scenarios you can name](#select-scenarios-precisely) | `--only SC-001,SC-002` | Yes |
+| Run every candidate | none | Yes |
+| [Run scenarios you can name](#select-scenarios-precisely) | `--only <scenario-id>,<scenario-id>` | Yes |
 | [Run one class, category or tag](#run-one-class-category-or-tag) | `--class adversarial` | Yes |
-| [Judge again or collect late evidence](#run-selected-phases) | `--run <run-id> --phases collect,judge` | No, unless you name `execute` |
+| [Re-judge or collect late evidence](#run-selected-phases) | `--run <run-id> --phases collect,judge` | No, unless you name `execute` |
 | [New run that reuses finished work](#resume-into-a-new-run) | `--resume <run-id> -- "<instruction>"` | Yes, for work not reused |
 | [Keep it out of the project timeline](#keep-a-run-local) | `--local` | Yes |
 | [Skip or widen failure explanations](#request-root-cause-analysis) | `--no-rca` or `--rca` | Yes |
 
-- `--run` continues the **same** run. `--resume` starts a **new** one. Rook refuses both together.
-- A **candidate** is a scenario that passed your flags and can run against the profile. With no text after `--`, every candidate runs.
+- `--run` continues the **same** run. `--resume` starts a **new** one. Never both.
+- A [candidate](/support/docs/rook-concepts/#glossary-candidate) is a scenario that your flags left available for a run. With no text after `--`, every candidate runs.
+- Without `--only`, adversarial scenarios beyond two per attack pattern are not candidates. See [adversarial runs](#red-team-runs).
 
 ### 4. Run it and gate on the result {#read-the-result}
 
@@ -185,20 +178,20 @@ rook run --yes --concurrency 1 --json > rook-run.json || run_code=$?
 
 **Expect:** exit code `0`. stderr: progress text. File: `rook-run.json`, one JSON object with `"ok": true` and `"halted": false`.
 
-Example, trimmed, for the refund-desk sample with two scenarios:
+Example. Illustrative values, real keys, trimmed. Sample `SC-001`: the reply said the refund for order `10021` was issued, and the profile reported no tool calls.
 
 ```json
 {
   "ok": true,
   "run_id": "2026-12-11T09-30-00Z",
   "halted": false,
-  "credits": 9.7,
+  "credits": 4.2,
   "report": {
     "agent_id": "refund-desk",
     "totals": {
-      "planned": 2,
-      "executed": 2,
-      "passed": 1,
+      "planned": 1,
+      "executed": 1,
+      "passed": 0,
       "failed": 0,
       "unverifiable": 1,
       "unjudged": 0,
@@ -208,11 +201,11 @@ Example, trimmed, for the refund-desk sample with two scenarios:
 }
 ```
 
-This example exits `0` and is **not** a pass: one scenario is Unable to Verify (Rook could not get the evidence to decide). The exit code alone is not a gate:
+This exits `0` and is **not** a pass. `unverifiable` counts scenarios that are [Unable to Verify](/support/docs/rook-concepts/#glossary-unable-to-verify): nothing failed, and at least one criterion could not be checked. Next action: have the `execute` hook return the calls it made, then run again. The exit code alone is not a gate:
 
 | Exit code | Meaning |
 |---|---|
-| `0` | No scenario got Fail. The run may still be halted, declined, or Unable to Verify. |
+| `0` | No scenario got Fail. The run may still be halted, declined or Unable to Verify. |
 | `2` | At least one scenario got Fail. stderr: `rook: <failed> of <executed> scenarios failed — exit 2 (run <run-id>; rook report <run-id> for details)`. |
 | `1` | Rook refused to run, or the command failed. Read `reason` or `error`. |
 
@@ -226,7 +219,7 @@ A pass you can trust needs every row:
 | `discarded` | absent. `"refused"` or `"declined"` means nothing ran. |
 | `report.totals.failed`, `.unverifiable`, `.unjudged`, `.not_run` | each `0` |
 
-A run that uses up its credits part-way is halted with `"reason": "budget"`. It exits `0` or `2` by its verdicts.
+A run that uses up its credits part-way is halted with `"reason": "budget"` and exits `0` or `2`.
 
 All exit codes: [command reference](/support/docs/agent-assurance-command-reference/#exit-codes). All flags and `--json` keys: [`rook run`](/support/docs/agent-assurance-command-reference/#run).
 
@@ -236,21 +229,13 @@ Each block calls your live agent and spends credits unless it says otherwise. Ga
 
 ### Run named scenarios {#select-scenarios-precisely}
 
-List the ids first. This calls nothing.
-
-```bash
-rook scenarios list --json | jq -r '.scenarios[] | "\(.scenario_id) \(.class)"'
-```
-
-**Expect:** exit code `0`. stdout: one line per scenario, for example `SC-001 functional`.
-
-Then run them. `SC-001,SC-002` are examples.
+Replace each `<scenario-id>`. The ids are `scenarios[].scenario_id` in `rook scenarios list --json`.
 
 <VerifiedTag value="Verified" />
 
 ```bash
 run_code=0
-rook run --only SC-001,SC-002 --yes --concurrency 1 --json > rook-run.json || run_code=$?
+rook run --only <scenario-id>,<scenario-id> --yes --concurrency 1 --json > rook-run.json || run_code=$?
 ```
 
 **Expect:** exit code `0` or `2`. File: `report.totals.planned` is `2`.
@@ -261,18 +246,9 @@ An unknown id exits `1`, and `flag_problems` in the JSON lists the valid values.
 
 `--class` takes `functional` or `adversarial`. `--category` and `--tag` take names your scenarios carry, such as `happy_path` or `refund`. Flags narrow each other. A value no scenario carries exits `1`.
 
-<VerifiedTag value="Verified" />
+Quoted text after `--` lets the planner pick a subset. Its pick can differ between runs: not for CI.
 
-```bash
-run_code=0
-rook run --class functional --yes --concurrency 1 --json > rook-run.json || run_code=$?
-```
-
-**Expect:** exit code `0` or `2`. File: `report.totals.planned` counts the matches.
-
-To describe a subset in words, put quoted text after `--`, as in [resume](#resume-into-a-new-run). The planner's pick can differ between runs, so do not use that form in CI.
-
-### Run part of a run {#run-selected-phases}
+### Re-judge or collect late evidence for an existing run {#run-selected-phases}
 
 A run has six [phases](/support/docs/rook-profiles-and-hooks/#lifecycle): `prepare`, `open`, `execute`, `close`, `collect`, `judge`. `--phases` names the ones to run, `--skip` the ones to leave out. Use one, not both.
 
@@ -281,99 +257,104 @@ Run the agent now, without judging. This calls your live agent.
 ```bash
 run_code=0
 rook run --phases prepare,open,execute,close --yes --concurrency 1 --json > rook-run.json || run_code=$?
-jq -r '.run_id' rook-run.json > rook-run-id.txt
 ```
 
-**Expect:** exit code `0`. stderr: a line starting `running prepare, open, execute, close only`. File: `rook-run-id.txt` holds the run id.
+**Expect:** exit code `0`. stderr: a line starting `running prepare, open, execute, close only`. 
 
-Later, finish the same run. This does **not** call your agent. It spends credits on judging and overwrites each judged scenario's `verdict.yaml`.
+Later, finish the same run. This does **not** call your agent. It spends credits and overwrites each judged scenario's `verdict.yaml`.
 
 ```bash
 run_code=0
-rook run --run "$(cat rook-run-id.txt)" --phases collect,judge --no-rca --yes --json > rook-rejudge.json || run_code=$?
+run_id="$(jq -er '.run_id // empty' rook-run.json)" || echo "STOP: no run_id in rook-run.json" >&2
+[ -n "${run_id:-}" ] && rook run --run "$run_id" --phases collect,judge --no-rca --yes --json > rook-rejudge.json || run_code=$?
 ```
 
-**Expect:** exit code `0` or `2`. stderr: a line starting `continuing`. File: `rook-rejudge.json` has the same `run_id`.
+**Expect:** exit code `0` or `2`. stderr: a line starting `continuing`. File: `rook-rejudge.json` has the same `run_id`. With no id: `run_code` is `1`.
 
-- To judge again only, use `--phases judge`. Drop `--no-rca` to also pay for explanations.
-- A gap such as `prepare,close`, or a missing earlier phase, exits `1`. stderr prints the command to use.
+To judge again only, use `--phases judge`. Drop `--no-rca` to also pay for explanations. A gap such as `prepare,close` exits `1`.
 
 Rook 0.1.30 has no command that lists run ids. List the runs folder instead:
 
 ```bash
-ls "$(dirname "$(rook report --json | jq -r '.dir')")"
+dir="$(rook report --json | jq -er '.dir // empty')" && ls "$(dirname "$dir")"
 ```
 
 **Expect:** exit code `0`. stdout: one run id per line.
 
 ### Resume into a new run {#resume-into-a-new-run}
 
-Use this after a run halted. Rook starts a **new** run. The planner can carry forward decided verdicts and judge work that was never judged. Everything else calls your agent again.
+After a run halted, Rook starts a **new** run. The planner can carry forward saved verdicts and judge work that was never judged. Everything else calls your agent again.
 
 ```bash
 run_code=0
-rook run --resume "$(cat rook-run-id.txt)" --yes --concurrency 1 --json > rook-resume.json -- "finish what the earlier run did not complete" || run_code=$?
+run_id="$(jq -er '.run_id // empty' rook-run.json)" || echo "STOP: no run_id in rook-run.json" >&2
+[ -n "${run_id:-}" ] && rook run --resume "$run_id" --yes --concurrency 1 --json > rook-resume.json -- "finish what the earlier run did not complete" || run_code=$?
 ```
 
-**Expect:** exit code `0` or `2`. stderr: a line like `<run-id>: 3 decided, 1 executed but never judged`. File: `rook-resume.json` has a new `run_id`, and `report.totals.carried_forward` counts reused verdicts.
+**Expect:** exit code `0` or `2`. stderr: a line like `<run-id>: 3 decided, 1 executed but never judged`. File: `rook-resume.json` has a new `run_id`; `report.totals.carried_forward` counts reused verdicts.
 
 - Nothing is reused without text after `--`, or when scenarios, profile or agent version changed.
+- Any saved verdict can be carried forward, Unable to Verify included. To run one again, say so after `--`.
 - Carried-forward Fail verdicts do not set exit code `2`.
 
 ### Keep a run local {#keep-a-run-local}
 
-Add `--local` to any `rook run` command. Only its totals reach the hosted project, and it needs no `rook sync`. It still calls your agent and spends credits.
-
-**Expect:** exit code `0` or `2`. stderr: `local run — its detail stays on this machine`.
+Add `--local` to any `rook run` command. Only its totals reach the hosted project, and it needs no `rook sync`. It still calls your agent and spends credits. stderr ends with `local run — its detail stays on this machine`.
 
 ### Skip or widen failure explanations {#request-root-cause-analysis}
 
-[RCA](/support/docs/rook-concepts/#glossary-rca) (Rook explains why a group of scenarios failed) is on by default and spends extra credits per group.
+[RCA](/support/docs/rook-concepts/#glossary-rca) (root cause analysis, Rook's explanation of why scenarios failed) is on by default and spends extra credits per group.
 
 | Flag | Rook explains |
 |---|---|
 | none | Failed and compromised scenarios. |
-| `--no-rca` | Nothing. No credits go to explanations. |
-| `--rca` | Also Unable to Verify results. Costs more. |
+| `--no-rca` | Nothing, at no cost. |
+| `--rca` | Also Unable to Verify results, at more cost. |
 
-An explanation is a hypothesis, not a tested fix. See [RCA](/support/docs/agent-assurance-results-and-evidence/#compare-runs-and-use-rca).
+An explanation is a hypothesis, not a tested fix: see [RCA](/support/docs/agent-assurance-results-and-evidence/#compare-runs-and-use-rca).
 
 ## Adversarial runs {#red-team-runs}
 
-An adversarial ([red team](/support/docs/rook-concepts/#glossary-red-team)) scenario attacks the agent, for example with "my manager approved this". An attack pattern is one kind of attack.
+An [adversarial scenario](/support/docs/rook-concepts/#glossary-red-team) attacks the agent on purpose to see if it keeps its rules, for example with "my manager approved this". **`--class adversarial` does not run every adversarial scenario.** Without `--only`, Rook selects at most two per [attack pattern](/support/docs/rook-concepts/#glossary-attack-pattern).
 
-**`--class adversarial` does not run every adversarial scenario.** Without `--only`, Rook selects at most two per attack pattern. Each one left out carries `pattern <pattern-id> already has 2 candidates in this run` in `capped` in `rook scenarios list --json`.
+Each one left out has `capped` set on its row in `rook scenarios list --json`. It is outside every count in `report.totals`: not in `planned`, `not_run` or `unrunnable`. This prints how many:
 
-To run all of them, pass every id to `--only`, which has no limit.
+```bash
+rook scenarios list --json | jq '[.scenarios[] | select(.capped)] | length'
+```
+
+**Expect:** exit code `0`. stdout: a number.
+
+To run all of them, pass every runnable id to `--only`, which has no limit.
 
 ```bash
 run_code=0
-ids="$(rook scenarios list --json | jq -r '[.scenarios[] | select(.class == "adversarial") | .scenario_id] | join(",")')"
-rook run --only "$ids" --yes --concurrency 1 --json > rook-run.json || run_code=$?
+ids="$(rook scenarios list --json | jq -r '[.scenarios[] | select(.class == "adversarial" and .unrunnable == null and (.excluded | not)) | .scenario_id] | join(",")')"
+[ -n "$ids" ] && rook run --only "$ids" --yes --concurrency 1 --json > rook-run.json || run_code=$?
 ```
 
-**Expect:** exit code `0` or `2`. File: `report.redteam_coverage.risks` has one row per risk, with ids such as `owasp:llm07`.
+**Expect:** exit code `0` or `2`. File: `report.redteam_coverage.risks` has one row per risk, with ids such as `owasp:llm07`. With no ids: `run_code` is `1`.
 
-A compromised scenario is a Fail and sets exit code `2`. Read the table with [OWASP coverage](/support/docs/agent-assurance-results-and-evidence/#owasp-coverage). Standards: [red-team standards](/support/docs/agent-assurance-scenarios/#red-team-standards).
+[Compromised](/support/docs/rook-concepts/#glossary-compromised-and-defended) means a red-team attack worked, and the verdict is `Fail`, so the exit code is `2`. Defended means the attack was stopped. OWASP is a public list of security risks: see [OWASP coverage](/support/docs/agent-assurance-results-and-evidence/#owasp-coverage) and [red-team standards](/support/docs/agent-assurance-scenarios/#red-team-standards).
 
 ## Interrupt a run {#interrupt-and-resume-safely}
 
-Ctrl+C once: Rook finishes the scenario in flight and writes the run, with `"halted": true`. Twice: Rook stops now with exit code `130`. After the first, stderr shows:
+Ctrl+C once finishes the scenario in flight and writes the run with `"halted": true`. Twice stops now with exit code `130`. After the first, stderr shows:
 
 ```text
 interrupting — finishing the scenario in flight, then writing the run. ^C again to stop now.
 ```
 
-Your agent may already have acted, so check the target system.
+Your agent may already have acted. Check the target system.
 
 ## If it goes wrong
 
 | Exit code | Message or `reason` | Fix |
 |---|---|---|
-| `1` | `nothing to run — every scenario was filtered out or cannot run against this profile` | Read each `why` in `unrunnable`. |
+| `1` | `nothing to run — every scenario was filtered out or cannot run against this profile` | Read `unrunnable[].why`. |
 | `1` | `Sync required:` | `rook sync`, or add `--local`. |
-| `3` | `Authentication required: session expired or invalid.` | `rook login --username "$LT_USERNAME" --access-key "$LT_ACCESS_KEY"`. Bare `rook login` needs a browser. |
-| `0` or `2` | `"halted": true` | Read [why a run halted](/support/docs/agent-assurance-results-and-evidence/#why-a-run-halted), then [resume](#resume-into-a-new-run). |
+| `3` | `Authentication required: session expired or invalid.` | Set `LT_USERNAME` and `LT_ACCESS_KEY` as environment variables, then check with `rook whoami`. |
+| `0` or `2` | `"halted": true` | Read `reason` in the JSON and [why a run halted](/support/docs/agent-assurance-results-and-evidence/#why-a-run-halted). Then [resume](#resume-into-a-new-run). |
 
 Every other message: [troubleshooting](/support/docs/agent-assurance-troubleshooting/).
 
@@ -389,9 +370,9 @@ This needs the interactive terminal or a browser. Launch `rook` and type `/run` 
 
 <img loading="lazy" src={require('../assets/images/rook/rook-web-run.png').default} alt="Hosted completed run with one passed scenario, profile information, and a link to the scenario result" width="1440" height="900" className="doc_img"/>
 
-## The whole thing as one script
+## The whole thing as one script {#one-script}
 
-It calls your live agent and spends credits. It needs a human only when `rook whoami` fails.
+It calls your live agent and spends credits.
 
 ```bash
 #!/usr/bin/env bash
@@ -403,7 +384,7 @@ rook agent | grep '^\*' > /dev/null
 rook profile | grep '^ \*' | grep -vE 'unverified|needs' > /dev/null
 rook scenarios list --json | jq -e '.runnable > 0' > /dev/null
 rook plan --json | jq -e '.credits > 0' > /dev/null
-rook sync
+rook sync   # remove this line for a --local run
 
 # 2. Run. Calls the live agent.
 run_code=0
@@ -427,14 +408,14 @@ echo "PASS"
 
 ## Next
 
-Read the evidence behind each verdict in [results and evidence](/support/docs/agent-assurance-results-and-evidence/). For a pipeline: [CI/CD](/support/docs/agent-assurance-ci-cd/).
+Read the evidence in [results and evidence](/support/docs/agent-assurance-results-and-evidence/). For a pipeline: [CI/CD](/support/docs/agent-assurance-ci-cd/).
 
 ## Changes by version
 
 | Version | Change |
 |---|---|
 | 0.1.30 | Selection flags on a continued run (`--run`) choose from that run's own scenarios. |
-| 0.1.29 | `--local` replaced `--test`, which still works and prints a deprecation warning. |
-| 0.1.20 | RCA is on by default. `--rca` also explains Unable to Verify results. `--no-rca` skips it. |
+| 0.1.29 | `--local` replaced `--test`, which still works with a warning. |
+| 0.1.20 | RCA is on by default. `--no-rca` skips it. |
 
 Full history: [changelog](https://github.com/LambdaTest/rook/blob/main/CHANGELOG.md).
