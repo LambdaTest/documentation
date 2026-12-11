@@ -73,7 +73,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "https://www.youtube.com/@TestMuAI"
       ]
     },
-    "dateModified": "2026-12-11T18:00:00+05:30"
+    "dateModified": "2026-12-11T20:30:00+05:30"
   }) }}
 />
 
@@ -88,7 +88,7 @@ Examples are an invalid snapshot option, a duplicate snapshot name, a page that 
 ## Before you start
 
 - **Use SmartUI CLI 4.1.93 or newer.** Older versions do not report their errors to the build. Update with `npm install @lambdatest/smartui-cli@latest`.
-- **The build must be created on or after 8 December 2026 (UTC).** Older builds do not have an Issues tab.
+- **The build must be created on or after 10 December 2026 (UTC).** Older builds do not have an Issues tab.
 
 ## Open the Issues tab
 
@@ -104,7 +104,7 @@ Each row is one error.
 | Part | What it tells you |
 |---|---|
 | **Title** | What went wrong, for example "Duplicate snapshot name: this snapshot was skipped". |
-| **Label** | Where the error was raised. `cli-error` comes from the SmartUI CLI on your machine or CI runner. `render-snapshot` comes from the SmartUI cloud while it rendered the screenshot in a browser. |
+| **Label** | Where the error was raised. `cli-error` comes from the SmartUI CLI on your machine or CI runner. `render-snapshot` comes from the SmartUI cloud while it rendered the screenshot in a browser. `process-snapshot` comes from the SmartUI cloud while it processed the snapshot. |
 | **Description** | More detail, and in most cases what to change. |
 | **Screenshot count** | The number of screenshots that hit this error. Hover over the count to see their names. |
 | **How to fix?** | Opens the documentation page for this error. It is shown only for errors that have a matching page. |
@@ -158,7 +158,7 @@ For the full list, see [Snapshot Errors](/support/docs/smartui-troubleshooting-g
 
 ## Limitations
 
-- Builds created before 8 December 2026 (UTC) do not show issues.
+- Builds created before 10 December 2026 (UTC) do not show issues.
 - Errors from SmartUI CLI versions older than 4.1.93 are not listed. Errors raised by the SmartUI cloud are listed for any CLI version.
 - A screenshot that is in the baseline but was never sent in the new build is not listed as an issue. For builds on the baseline branch, see [Handling Builds with Missing Screenshots](/support/docs/smartui-cli-git-branching-strategy/#handling-builds-with-missing-screenshots).
 - If you run the same build again after fixing an error, the errors already recorded for that build stay in the tab.
