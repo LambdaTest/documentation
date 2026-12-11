@@ -3701,6 +3701,11 @@ module.exports = {
           },
           {
             type: "doc",
+            label: "Build Errors",
+            id: "smartui-build-errors",
+          },
+          {
+            type: "doc",
             label: "A/B Testing & Variations",
             id: "smartui-ab-testing-variations",
           },

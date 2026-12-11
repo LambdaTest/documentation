@@ -523,6 +523,14 @@ Ensure no other process is using the default port.
 Review the server logs for error messages.
 
 </TabItem>
+
+<TabItem value='missing-screenshots' label='Missing Screenshots'>
+
+**Missing Screenshots**
+
+If your test command exits with an error, snapshots after that point are not captured. Open the **Issues** tab of the build to see which screenshots failed and why. See [Build Errors](/support/docs/smartui-build-errors/).
+
+</TabItem>
 </Tabs>
 
 ### Getting Help
