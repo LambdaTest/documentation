@@ -212,8 +212,9 @@ The body of a step (everything after the optional `yaml` block) must be exactly 
 
 - **A prose objective**: one or more lines of natural language describing what the agent should do. A step body follows the same rules as any objective, so end it in a check of the result and phrase actions as goals. See [Writing objectives](https://www.testmuai.com/docs/kane-cli-writing-objectives).
 - **An `@import`**: a single line of the form `@import <path>` and nothing else.
+- **An `@executor` script step** (kane-cli 0.10.17+): an `@executor <command>` line, optionally followed by a fenced script block, that runs a command or script on the machine instead of the agent. See [Script steps (@executor)](https://www.testmuai.com/docs/kane-cli-testmd-executor).
 
-Mixing prose and `@import` in the same body is a parse error.
+Mixing prose, `@import` and `@executor` in the same body is a parse error.
 
 ```markdown
 ## OK: prose
