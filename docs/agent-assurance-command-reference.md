@@ -736,7 +736,7 @@ rook update [auto] [--json]
 | Homebrew, global npm, or the shell installer with an install record | Performs the update: `brew upgrade`, `npm install -g`, or the installer. |
 | Any other install, such as `npx` or a project-local copy | Installs nothing. Prints the command to run and exits `1`. |
 
-It also exits `1` when the installer changed nothing or the check failed. The service refuses a CLI older than 0.1.22. stderr then has two lines: first `Unsupported CLI version.`, then the server's sentence naming the installed and required versions. Exit code `1`. A script should match the first line.
+It also exits `1` when the installer changed nothing or the check failed. The service refuses a CLI older than its minimum supported version; the service sets that minimum, and it can rise. stderr then has two lines: first `Unsupported CLI version.`, then the server's sentence naming the installed and required versions. Exit code `1`. A script should match the first line.
 
 ```bash
 rook update

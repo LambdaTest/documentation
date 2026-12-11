@@ -357,9 +357,9 @@ The Rook service holds a minimum CLI version and can raise it. A pinned job then
 | Fact | Value |
 |---|---|
 | stderr, first line | `Unsupported CLI version.` Match this line in a log search. |
-| stderr, second line | `rook <installed> is no longer supported — <minimum> or newer is required (breaking changes: <release link>)` |
+| stderr, second line | `rook <installed> is no longer supported — <minimum> or newer is required`. A link to that release's notes can follow on the same line. |
 | Exit code | `1` |
-| Fix | Read the release link, raise `--version` in the pipeline file, run again |
+| Fix | Read the [changelog](https://github.com/LambdaTest/rook/blob/main/CHANGELOG.md) for the minimum version, raise `--version` in the pipeline file, run again |
 
 Never add `rook update` to the job. More: [minimum version](/support/docs/rook-installation/#minimum-version).
 
