@@ -2,17 +2,349 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-Start with read-only diagnostics before retrying a run. These CLI checks were reviewed against **public Rook 0.1.13** on October 23, 2026. In PowerShell, use `rook.cmd` if the npm PowerShell shim is blocked.
+Rook tells you when it could not do something, and why. This page lists each message with its cause, its fix and a way to confirm the fix.
 
-```bash
-rook --version
-rook doctor
-rook auth status
+| | |
+|---|---|
+| **Who this is for** | A tester or coding agent with an error message or a `code`. |
+| **You will be able to** | Find the message, fix it, and prove the fix. |
+| **Before you start** | `rook --version` exits `0`. If not, see [`rook: command not found`](#rook-command-not-found). |
+| **Needs** | A shell. In PowerShell, use `rook.cmd`. |
+| **Applies to** | The current Rook release. Check yours with `rook --version`. |
+| **Spends credits** | The checks: No. A fix that reruns `rook run`, `rook generate` or `rook profile`: Yes. |
+| **Calls your agent** | The checks: No. A rerun: Yes. Rook does not undo what the agent does. Use a test target. |
+
+> **What this cannot tell you**
+> - `rook doctor` does not call your agent, so it cannot prove a profile works.
+> - Why a scenario is Fail or Unable to Verify. See [Triage a result](https://www.testmuai.com/support/docs/agent-assurance-results-and-evidence/#triage).
+> - A network error does not mean your sign-in is invalid.
+
+## How to read a Rook error
+
+A service error prints up to four lines. The last holds the code.
+
+```text
+✗ Authentication required: session expired or invalid.
+  Sign in again to continue.
+  Next: rook login
+  [not_signed_in]
 ```
 
-In the TUI, run `/doctor`. It reports the Rook and Node.js versions, OS, workspace, environment, controller/API reachability, authentication, active project, and interaction mode. Since 0.1.12 it also shows the terminal, shell, privilege, color level, and size, and since 0.1.27 whether telemetry uploads are on, and why not when they are off or paused; `rook doctor --json` prints the same report as one JSON object. It does **not** invoke your agent or prove that its profile works. Use `rook status --json` to inspect the selected agent's local state separately.
+| You have | Do this |
+|---|---|
+| The text | Search this page for the first line, without the `✗`. |
+| `--json` output | Search this page for the value of `code`. |
+| Only an exit code | `3` is sign-in, `4` is credits. See the [command reference](https://www.testmuai.com/support/docs/agent-assurance-command-reference/#exit-codes). |
 
-If you use a coding assistant with the [Rook skill](/support/docs/rook-coding-agents/), send this prompt instead of manually running the diagnostic sequence:
+With no browser, ignore `Next: rook login` and set the two sign-in variables instead. Other refusals print one sentence and have no `code`. With `--json`, the text is in `error` or `reason`. Example, from `rook scenarios list --json`:
+
+```json
+{
+  "ok": false,
+  "error": "2 scenario file(s) of agent <agent-id> are not in the rook.scenario.v1 format: SC-001.yaml, SC-002.yaml. Run `rook migrate` to convert them, then run this again."
+}
+```
+
+| If you are stuck at | Go to |
+|---|---|
+| Install or update | [Install and update](#install-and-update) |
+| Sign-in, plan or credits | [Sign-in and account](#sign-in-and-account) |
+| Network, proxy or certificates | [Network and proxy](#network-and-proxy) |
+| Project, agent or a busy folder | [Project and agent](#project-and-agent) |
+| Explore | [Explore](#explore) |
+| Profile, hooks or permissions | [Profile and hooks](#profile-and-hooks) |
+| Generate, scenarios or migrate | [Generate and scenarios](#generate-and-scenarios) |
+| Run | [Run](#run) |
+| Results, reports or viewers | [Results](#results) |
+| MCP servers | [MCP](#mcp) |
+| A Fail result | [A scenario failed](https://www.testmuai.com/support/docs/agent-assurance-results-and-evidence/#a-scenario-failed) |
+| An Unable to Verify result | [A scenario is Unable to Verify](https://www.testmuai.com/support/docs/agent-assurance-results-and-evidence/#a-scenario-is-unable-to-verify) |
+| Anything else | [Still stuck](#support-report) |
+
+## Install and update {#install-and-update}
+
+### `rook: command not found` {#rook-command-not-found}
+
+| | |
+|---|---|
+| **Code** | None. Your shell prints this, not Rook. |
+| **Exit code** | `127` from the shell |
+| **Cause** | Rook is not installed, or its folder is not on `PATH`. |
+| **Fix** | Open a new terminal. If it still fails, reinstall with the command under this table. |
+| **Confirm** | `rook --version` exits `0`. |
+
+Reinstall on macOS or Linux with the public installer. See [Installation](https://www.testmuai.com/support/docs/rook-installation/).
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/LambdaTest/rook/main/install.sh | bash
+```
+
+**Expect:** exit code `0`.
+
+To pin a release, end the command with `| bash -s -- --version "<version>"`. Version numbers are in the [changelog](https://github.com/LambdaTest/rook/blob/main/CHANGELOG.md).
+
+On native Windows, check the npm shim and its folder:
+
+```powershell
+Get-Command rook.cmd -ErrorAction SilentlyContinue
+npm.cmd prefix -g
+rook.cmd --version
+```
+
+**Expect:** exit code `0`. stdout: the path of `rook.cmd`, the npm folder and a version. If the shim is not found, add the npm folder to your user `PATH`.
+
+For `rook.ps1 cannot be loaded`, use `rook.cmd`. See [Windows setup](https://www.testmuai.com/support/docs/rook-installation/#windows).
+
+### `Unsupported CLI version.`
+
+| | |
+|---|---|
+| **Code** | `client_outdated` or `upgrade_required` |
+| **Exit code** | `1` |
+| **Cause** | The Rook service refuses a CLI older than its minimum version. stderr has two lines: this one, then a sentence naming the installed and required versions. A script should match the first line. |
+| **Fix** | `rook update`. It performs the update for Homebrew, global npm, and shell installs that have an install record. For any other install it prints the command and exits `1`. |
+| **Confirm** | `rook --version` prints the newer version. |
+
+### Install problems with no Rook message
+
+| Problem | Cause | Fix |
+|---|---|---|
+| npm reports a Node.js engine error. | The npm install needs Node.js 20 or newer. | Upgrade Node.js. |
+
+## Sign-in and account {#sign-in-and-account}
+
+### `Authentication required: session expired or invalid.`
+
+| | |
+|---|---|
+| **Code** | `not_signed_in`, `unauthorized` or `tms_credentials_rejected` |
+| **Exit code** | `3` |
+| **Cause** | No valid sign-in. Exported `LT_USERNAME` and `LT_ACCESS_KEY` win over a stored browser login. |
+| **Fix** | Set `LT_USERNAME` and `LT_ACCESS_KEY` as environment variables. Never put the access key on a command line. With a browser, `rook login` also works. See [Environment and secrets](https://www.testmuai.com/support/docs/rook-environment-and-secrets/). |
+| **Confirm** | `rook whoami` exits `0`. |
+
+### `Insufficient Agent Assurance credits.`
+
+| | |
+|---|---|
+| **Code** | `insufficient_credits` |
+| **Exit code** | `4` |
+| **Cause** | The account cannot pay for the step. Finished work is saved. |
+| **Fix** | Open the link on the `Next:` line to add [credits](https://www.testmuai.com/support/docs/rook-concepts/#glossary-credits), or ask your admin. |
+| **Confirm** | The same command starts. |
+
+### `Not available on your Agent Assurance plan.` {#plan-refusals}
+
+| | |
+|---|---|
+| **Code** | `plan_required` or `upgrade_plan` |
+| **Exit code** | `1` |
+| **Cause** | `plan_required`: no active plan, whatever the credit balance. `upgrade_plan`: the plan has no Rook cloud, so sync and recording runs on the Rook service are refused. Nothing was charged. |
+| **Fix** | Open the link on the `Next:` line. For `upgrade_plan` you can keep working locally with `rook run --local`. |
+| **Confirm** | The refused command runs. Do not retry before the plan changes. |
+
+For a refused `rook sync`, stderr is this sentence and the code `upgrade_plan` is not on stderr. A script matches the sentence.
+
+### More sign-in messages
+
+| Message | Code | Exit code | Cause and fix | Confirm |
+|---|---|---|---|---|
+| `Permission denied.` | `forbidden` | `1` | Your account is not allowed to do this. **Fix:** Ask your organization admin. There is no command. | The same command runs. |
+| `Rate limit exceeded.` | `rate_limited` | `1` | Too many requests. **Fix:** Wait, then run the command again. | The same command runs. |
+| `ROOK_ENV="<value>" is not one of: local, stage, prod` | None | `1` | `ROOK_ENV` holds a value Rook does not know. Rook stops instead of guessing. **Fix:** `unset ROOK_ENV`, or `export ROOK_ENV=prod` for the public service. | `rook doctor` exits `0`. |
+
+## Network and proxy {#network-and-proxy}
+
+### `Connection failed: unable to reach Rook.`
+
+| | |
+|---|---|
+| **Code** | `network_unreachable` |
+| **Exit code** | `1` |
+| **Cause** | The Rook service did not answer. Check the VPN, DNS and proxy. |
+| **Fix** | `rook doctor` |
+| **Confirm** | `rook doctor --json` shows `reachable` for the API and the controller. |
+
+### More network messages
+
+| Message | Code | Exit code | Cause and fix | Confirm |
+|---|---|---|---|---|
+| `Connection failed: SSL certificate not trusted.` | `tls_untrusted` | `1` | A proxy on your network uses its own certificate. **Fix:** `export NODE_EXTRA_CA_CERTS=/path/to/your-ca.pem`, with your organization's CA file. | `rook doctor --json` shows `reachable`. |
+| `Service unavailable.` | `service_unavailable`, `internal`, `gateway_error`, `protocol_error`, or `HTTP` and a status | `1` | The Rook service failed or returned something the CLI could not use. **Fix:** Wait a few minutes and run the command again. | The command runs. If not, send the request ID to support. See [Still stuck](#support-report). |
+| `the session could not be registered with rook-api — nothing ran and nothing was charged` | None | `1` | Rook could not register this session with its service before starting work. **Fix:** `rook doctor`, then fix the network or sign in again. | The same command starts. |
+| `Session expired.` | `session_gone` | `1` | This session has ended on Rook's side. **Fix:** Run the command again. It starts a new session. In the TUI, restart `rook`. | The command runs. |
+
+## Project and agent {#project-and-agent}
+
+### `<folder> is in use by rook (pid <n>) — only one rook session can use a folder at a time.`
+
+| | |
+|---|---|
+| **Code** | None |
+| **Exit code** | `1` |
+| **Cause** | Another Rook session holds this workspace. The message names the process and the lock file. |
+| **Fix** | Close the other session. If no Rook runs there, delete the lock file the message names. |
+| **Confirm** | The command starts. `rook doctor` works while the folder is busy. |
+
+### More project messages
+
+| Message | Code | Exit code | Cause and fix | Confirm |
+|---|---|---|---|---|
+| `No project selected.` | `no_project`. With `no_projects_in_org` the text is `No projects in this organization yet.` | `1` | No [project](https://www.testmuai.com/support/docs/rook-concepts/#glossary-project) is selected in this workspace, or the organization has none. **Fix:** `rook project use <name>` | `rook status` exits `0`. |
+| `Project not found.` | `project_not_found`. Related: `project_name_ambiguous` prints `More than one project has that name.` | `1` | The name or ID matches no project you can open, or it matches several. **Fix:** `rook project` lists them. Then `rook project use <id>`. | `rook status` exits `0`. |
+| `Access denied to the project.` | `project_access_denied` | `1` | You do not have access to this project, or it was removed. **Fix:** Ask your organization admin, or pick another project with `rook project`. | `rook status` exits `0`. |
+| `No agent selected.` | `no_agent_selected`. Also `no_agent_registered` (`No agents registered.`) and `agent_gone` (`The selected agent was removed.`) | `1` | No [agent](https://www.testmuai.com/support/docs/rook-concepts/#glossary-agent) is active in this workspace. Some commands print `no active agent — rook agent use <id>` instead. **Fix:** `rook agent use <id>`. With none registered: `rook explore`, which spends credits. | `rook status` exits `0`. |
+
+## Explore {#explore}
+
+### Explore messages
+
+| Message | Code | Exit code | Cause and fix | Confirm |
+|---|---|---|---|---|
+| `<agent-id>: <confidence> confidence — below the floor, not accepted` | None. The job ends as `no_agents_found` when nothing was registered. | `0` | [Explore](https://www.testmuai.com/support/docs/rook-concepts/#glossary-explore) was not confident enough to register this agent. **Fix:** Declare the agent in `.claude/agents/<name>.md`. `rook explore` then registers it without asking. See [Declare an agent](https://www.testmuai.com/support/docs/agent-assurance-connect-and-explore-agents/#declare-an-agent). | `rook agent` lists the agent. |
+
+### Explore problems with no single message
+
+| Problem | Cause | Fix |
+|---|---|---|
+| Rook finds no agent. | Rook started in a parent folder. | Start in the agent's folder. `rook explore . --force` spends credits. |
+
+## Profile and hooks {#profile-and-hooks}
+
+### Profile messages
+
+| Message | Code | Exit code | Cause and fix | Confirm |
+|---|---|---|---|---|
+| `no rule covers <rule> and there is nobody to ask.` | `no_authority` | `1`. Inside a run, the run continues and the judge grades without that read | With no terminal, a tool call needs a [permission rule](https://www.testmuai.com/support/docs/rook-concepts/#glossary-permission-rule) and none matched. **Fix:** Pass `--yes`, or the `--allow` rule the message names. `--yes` approves every tool call for that one command. It does not override a saved deny rule. See [Permissions and safety](https://www.testmuai.com/support/docs/rook-permissions-and-safety/). | The message is gone from stderr. |
+| `rook does not know how to invoke this agent` | `no_profile` | `1` | The agent has no working [profile](https://www.testmuai.com/support/docs/rook-concepts/#glossary-profile), which tells Rook how to reach one agent. **Fix:** `rook profile add`, then `rook profile test <id>`. This spends credits and calls your agent. See [Profiles and hooks](https://www.testmuai.com/support/docs/rook-profiles-and-hooks/). | `rook scenarios list` shows runnable scenarios. |
+| `<n> environment variable(s) <profile> needs are not set` | `invalid_arguments` | `1` | The profile names variables that are not set. Rook lists each one and stops before any spend. **Fix:** Export them, or `rook env set --from /path/to/private.env`. Keep that file out of version control. | `rook env list` shows the names. |
+
+### Profile problems with no single message
+
+| Problem | Cause | Fix |
+|---|---|---|
+| The agent returns 401 or 403. | Wrong header, variable name or scope. The value must be for your agent, not for Rook. | Read the script with `rook profile show <id>`, then `rook profile fix <id>`. This spends credits. |
+| TLS works in cURL but not in Rook. | Node.js does not trust a private certificate. | Give the hook's HTTP client your CA. |
+| An async agent never completes. | The hook reads the wrong job handle, polls without credentials, or times out. | Check each in the hook. |
+| The profile returns the wrong value. | The `execute` hook does not return the answer as `agent_reply`. | `rook profile fix <id>`. Never return a status or a request ID. |
+| Multi-turn and adversarial scenarios are skipped. | The hook returns no `conversation` handle. | Fix the hook, as in the [`execute` hook example](https://www.testmuai.com/support/docs/rook-profiles-and-hooks/#execute-hook-example). Then `rook profile test <id>`, which calls your agent. |
+
+## Generate and scenarios {#generate-and-scenarios}
+
+### `<n> scenario file(s) of agent <agent-id> are not in the rook.scenario.v1 format` {#scenario-format}
+
+| | |
+|---|---|
+| **Code** | None. With `--json` the text is in `error`. |
+| **Exit code** | `2` from `rook scenarios list` |
+| **Cause** | A scenario file is in the older format. Commands that read that agent's scenarios stop. Saved runs are fine. |
+| **Fix** | At a terminal: `rook migrate`, answer yes, review the diff, commit. With no terminal: `rook migrate --json` previews and writes nothing. Then stop for a human, or run `rook migrate --yes` on a branch and have the diff reviewed before merge. See the [upgrade checklist](https://www.testmuai.com/support/docs/rook-installation/#upgrade-to-0-1-30). |
+| **Confirm** | `rook scenarios list` exits `0`. |
+
+`rook migrate` does not change a file that `says rook.scenario.v1 but is not a valid one`. Edit it as the message says. See [Scenarios](https://www.testmuai.com/support/docs/agent-assurance-scenarios/).
+
+### `headless generate needs --total N` {#generate-needs-total}
+
+| | |
+|---|---|
+| **Code** | `total_required` |
+| **Exit code** | `2` |
+| **Cause** | With nobody to approve the plan, `rook generate` needs a ceiling. Nothing was spent. |
+| **Fix** | Add `--total <n>`. `--replace <ids>` alone and `--resume <plan-id>` need none. |
+| **Confirm** | `rook generate --json` returns `ok: true`. For `generate`, exit `2` never means a scenario failed. |
+
+### More generate messages
+
+| Message | Code | Exit code | Cause and fix | Confirm |
+|---|---|---|---|---|
+| `nothing written — nobody to ask; rook migrate --yes writes them` | None | `0` | `rook migrate` ran with no terminal and no `--yes`, so nobody could approve the change. **Fix:** The same as for the old-format message above. `rook migrate --yes` writes without asking; do not use it in a pipeline, because it can change what a scenario tests. | `rook scenarios list` exits `0`. |
+| `Request refused.` | `provider_refused` | `1` | The model provider refused text from a scenario or a feature. **Fix:** Reword that text, then run the command again. | The command finishes. |
+
+## Run {#run}
+
+### Run messages
+
+| Message | Code | Exit code | Cause and fix | Confirm |
+|---|---|---|---|---|
+| `Sync required: this agent has never been synced to Rook.` | `agent_not_synced`. With `local_changes_not_synced` or `run_not_synced` the text is `Sync required: local agent differs from the version on Rook.` | `1` | The Rook service lacks this agent, or your files are newer. **Fix:** `rook sync`. To stay local, `rook run --local` records only totals. | `rook sync` exits `0`. It exits `1` when it reports agents `not returned`. Then run it again. |
+| `nothing to run — every scenario was filtered out or cannot run against this profile` | None. With `--json`: `discarded: "refused"`, the text in `reason`, and an `unrunnable` list. | `1` | Your flags left no scenario, or the profile cannot run what is left. Scenarios of class `non_functional` are coming soon and are excluded from runs. **Fix:** `rook scenarios list` gives the reason for each scenario. Fix the first one. | `rook scenarios list` shows at least one runnable scenario. |
+| `<n> flag value(s) match nothing — nothing ran` | None. With `--json`: `flag_problems`. | `1` | A value for a selection flag matches no scenario. Rook prints the valid values. **Fix:** Correct the value. Use commas between values. | The run starts. |
+| `--run needs --phases: which part of that run to execute` | None | `1` | `--run <run-id>` continues a saved run and needs the phases to execute. `no run <run-id> in this workspace` means the ID is wrong. **Fix:** Add `--phases`, for example `--phases judge`. No command lists runs. Run folder names are the run IDs: `ls -d .testmuai/rook/projects/*"<project-id>"/agents/"<agent-id>"/runs/*`. | The run continues. See [Run tests](https://www.testmuai.com/support/docs/agent-assurance-run-tests/). |
+| `Run data is invalid.` | `run_data_invalid` | `1` | A saved verdict or report for the run is damaged. **Fix:** Restore the file, or judge again: `rook run --run "<run-id>" --phases judge --no-rca --yes --json`. This spends credits and does not call your agent. | `rook report <run-id>` exits `0`. |
+| `Invalid command.` | `invalid_flag` or `file_not_found` | `1` | A flag or a file path is wrong. The text after the colon says which. **Fix:** `rook help <command>`, or add `--help` to the command. Both work. | The command runs. |
+
+### Run problems with no single message
+
+| Problem | Cause | Fix |
+|---|---|---|
+| The run stopped early. | It halted, for example when credits ran out part-way. | Read `reason` in `rook run --json`. See [Why a run halted](https://www.testmuai.com/support/docs/agent-assurance-results-and-evidence/#why-a-run-halted). Check the target's state before a retry. |
+| Only two adversarial scenarios of a pattern ran. | A run selects at most two per attack pattern. | Name the others with `--only`. |
+
+## Results {#results}
+
+A Fail or an Unable to Verify result is not an error. Print the report with `rook report`, then use [Triage a result](https://www.testmuai.com/support/docs/agent-assurance-results-and-evidence/#triage).
+
+### Report messages
+
+| Message | Code | Exit code | Cause and fix | Confirm |
+|---|---|---|---|---|
+| `no run <run-id> here` | None. With `--json` the text is in `error`. | `1` | `rook report` found no such run in this workspace. `no runs yet — rook run` means there are none. **Fix:** No command lists runs. Run folder names are the run IDs: `ls -d .testmuai/rook/projects/*"<project-id>"/agents/"<agent-id>"/runs/*`. | `rook report <run-id>` exits `0`. |
+
+### Result problems with no single message {#rca-troubleshooting}
+
+| Problem | Cause | Fix |
+|---|---|---|
+| A report has no cause or remedy. | RCA did not run. | `rook report "<run-id>" --rca --yes` spends credits. See [RCA](https://www.testmuai.com/support/docs/agent-assurance-command-reference/#root-cause-analysis). |
+| The local viewer does not open. | The browser launch failed. | `rook ui --local --no-open`, then open the printed `127.0.0.1` link. |
+| A run is missing from the hosted Web UI. | It was not uploaded. A `--local` run stays local. | `rook runs sync` uploads it. See the [UI guide](https://www.testmuai.com/support/docs/rook-web-ui/#choose-your-ui). |
+
+## MCP {#mcp}
+
+An [MCP server](https://www.testmuai.com/support/docs/rook-concepts/#glossary-mcp-server) is a program that gives an AI agent tools. A problem shows as a state in `rook mcp list`.
+
+| What you see | Cause | Fix |
+|---|---|---|
+| `unsupported-transport` | Rook connects to `stdio` and `http` servers. `sse` and `ws` definitions are listed but cannot start. | Use a `stdio` or `http` definition. |
+
+Every other server state is on the [MCP page](https://www.testmuai.com/support/docs/agent-assurance-mcp/).
+
+## Still stuck {#support-report}
+
+Start with read-only checks.
+
+```bash
+rook doctor
+```
+
+**Expect:** exit code `0`. stdout: version, workspace, environment, service reachability, sign-in and active project.
+
+```bash
+rook doctor --json
+```
+
+**Expect:** exit code `0`. stdout: one JSON object.
+
+When both services are reachable and the identity is authenticated, look elsewhere.
+
+Then make a bundle for support:
+
+```bash
+rook export logs --out ./rook-diagnostics.zip
+```
+
+**Expect:** exit code `0`. stdout: the file path, its size and a list of what is inside. File: `./rook-diagnostics.zip`.
+
+| Fact | Detail |
+|---|---|
+| What it holds | Rook's logs, this session, `settings.json` (permission rules, no values) and `about.txt`. |
+| What it leaves out | The stored environment file, the device ID and any credential Rook stores. |
+| Upload | Export creates a local bundle; it does not upload it. |
+
+**Check the bundle before you share it.** A transcript holds every prompt, tool call and answer. Masking of credentials is best effort.
+
+Tell support the CLI version, the command with secrets removed, and the first error with its request ID.
+
+For a coding assistant with the [Rook skill](https://www.testmuai.com/support/docs/rook-coding-agents/), use this prompt:
 
 ```text
 Use the rook skill to diagnose this error from read-only CLI diagnostics and saved
@@ -21,425 +353,10 @@ Explain the first blocker and the smallest proposed fix. Do not change credentia
 update Rook, invoke the agent, rerun tests, or run paid RCA without my approval.
 ```
 
-This interactive /doctor capture is from the signed-in quickstart workspace: both services are reachable and the identity is authenticated. If identity or auth shows that you are signed out, enter /login first; that is the next step, not changing the target profile or rerunning scenarios.
+## Changes by version
 
-## Installation Problems
+| Version | Change |
+|---|---|
+| 0.1.30 | Old-format scenario files stop every command that reads them, until `rook migrate`. Headless `rook generate` needs `--total`. |
 
-### `rook: command not found`
-
-Open a new terminal after installation. On macOS or Linux, check:
-
-```bash
-command -v rook
-echo "$PATH"
-```
-
-For a shell installation, rerun the public installer with a writable directory that is already on `PATH`:
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/LambdaTest/rook/main/install.sh \
-| bash -s -- --dir "$HOME/bin"
-```
-
-On native Windows, check the npm shim and global prefix:
-
-```powershell
-Get-Command rook.cmd -ErrorAction SilentlyContinue
-npm.cmd prefix -g
-rook.cmd --version
-```
-
-If the shim exists but is not found, add the printed npm prefix to your **user PATH**, then reopen PowerShell. If installation is missing, follow [Windows setup](/support/docs/rook-installation/#windows). A `rook.ps1 cannot be loaded` error does not require weakening the machine's execution policy: use `rook.cmd`. Do not run the Bash installer in native PowerShell; there is no public `install.ps1`.
-
-Keep Rook, Node.js, the checkout, and local target processes in the same environment. A Windows installation and a WSL installation are separate; see [WSL setup](/support/docs/rook-installation/#windows-wsl).
-
-### npm reports a Node.js engine error
-
-Homebrew and shell installations need no Node.js. The npm installation requires npm to run under Node.js 20 or newer (22 for Rook 0.1.6 and earlier):
-
-```bash
-node --version
-```
-
-Upgrade the Node.js version used by npm and rerun `npm install -g @testmuai/rook@latest`, or use Homebrew or the shell installer.
-
-### Download resets after the release lookup
-
-Release assets are served from a different GitHub asset domain. A VPN or corporate proxy can allow the public repository request but reset the redirected asset download. Allow `release-assets.githubusercontent.com`, retry outside the VPN, or rerun the public installer from an approved network:
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/LambdaTest/rook/main/install.sh | bash
-```
-
-## Authentication and Credits
-
-### Rook says you are signed out
-
-```bash
-rook login
-rook auth status
-```
-
-First check ROOK_ENV and exported LT_USERNAME/LT_ACCESS_KEY. The pair takes precedence over stored browser login. If those variables are unintended, unset both in this terminal before signing in again.
-
-### Controller is unreachable
-
-Check `rook doctor`. A network failure is not evidence that the token is invalid. Before repeating login, verify:
-
-- VPN
-- DNS
-- Proxy
-- Controller availability
-
-If the controller remains unreachable, confirm the network, VPN, or proxy requirements with your Rook administrator.
-
-### `ROOK_ENV` is rejected
-
-An unrecognized ROOK_ENV value stops the command with an error instead of falling back to a default. Unset it, or set ROOK_ENV=prod for the public service.
-
-### Credits or budget are exhausted
-
-```text
-/plan
-```
-
-The current CLI has no /budget command. Read the account balance and operation cost output. Completed evidence remains on disk when work stops; narrow the suite before retrying.
-
-### A plan is required or must be upgraded {#plan-refusals}
-
-Since 0.1.13, Rook checks your organization's Agent Assurance plan before any model call or credit spend.
-
-| Code | Meaning | Next step |
-|---|---|---|
-| plan_required | The organization has no active Agent Assurance plan: none, an ended free trial, or an expired subscription. This applies whatever the credit balance. Nothing ran and nothing was charged. | Open the link in the message, or ask your organization admin. Since 0.1.14, an organization that has never had a plan is sent to the onboarding page to start its free trial; an ended trial or expired subscription is sent to the billing plans page. |
-| upgrade_plan | The plan has no Rook cloud, such as Starter. Syncing to Rook cloud, cloud project status, and recording runs on Rook cloud are refused. | Keep working locally: a normal run continues on this machine as --local does, and rook ui --local shows the results. To share results, open the upgrade link in the message. |
-
-The CLI shows that page as the next step and the web app opens it; billing links open the plans page on Agent Assurance. After a trial or plan ends, the organization can still open the projects, agents, scenarios, and runs it made. Rook uses only https links on LambdaTest or TestMu AI hosts. Do not retry the refused command until the plan changes.
-
-## Discovery Problems
-
-### Rook finds no agent
-
-- Start from the repository or agent directory rather than a parent folder.
-- Put the PRD, prompts, tool definitions, README, and examples inside the authorized workspace.
-- After reviewing the discovery scope and credit use, run `/explore . --force` to analyze added material.
-- If you know the directory is an agent, accept the explicit registration prompt.
-
-An “up to date” message or zero newly analyzed files is not proof that an agent is ready to run. Check the selected agent and its discovered features with `/status` before generating scenarios.
-
-### A GitHub URL is rejected
-
-This is expected. Clone the repository and run Rook in the local checkout. Direct URL exploration is not supported.
-
-### External exploration says nothing was recorded
-
-The current release can read an explicitly selected external directory but cannot persist its record. Change into the external checkout and start Rook there.
-
-### Re-exploration says the agent is up to date
-
-Confirm that the right agent is selected with `/agent` and `/agent use `. If its source changed and you want to pay for fresh analysis, use:
-
-```text
-/explore --force
-```
-
-## Profile and Invocation Problems
-
-### `rook does not know how to invoke this agent`
-
-Create and verify a profile after reviewing its target endpoint, hooks, required secrets, and test goal:
-
-```text
-/profile add
-/profile test <name>
-```
-
-Profile authoring or repair can spend credits and use approved tools. A profile test invokes the target and can change its state. Prefer a disposable target and an explicit **reply-only goal** for a connection check; approve the test separately from drafting the profile. See [profiles and lifecycle hooks](/support/docs/rook-profiles-and-hooks/).
-
-Use /help profile to check the available operations before approving a repair or connection test:
-
-### The profile invokes successfully but extracts the wrong value
-
-Run /profile show &lt;name&gt; and inspect its script. The execute hook must return the answer as agent_reply. Use /profile fix &lt;name&gt; --what the answer field is wrong with representative response material, then test again. Do not return a status or request ID as the answer.
-
-### A required environment variable is missing
-
-```text
-/env list
-/env set VARIABLE_NAME value
-```
-
-The profile should record the variable name; its script reads process.env.VARIABLE_NAME. Prefer your shell or secret manager for sensitive values because command arguments can remain in history. Rook also supports rook env set --from /path/to/private.env or a JSON file. Keep that file outside version control and restrict access. Do not put real secret values in screenshots, assistant prompts, or support tickets.
-
-### HTTP agent returns 401 or 403
-
-- Confirm the profile header scheme and variable name.
-- Confirm the stored value is for the target agent, not the Rook controller.
-- Check whether the endpoint expects a different tenant, scope, audience, or environment.
-- Inspect the generated script and reproduce the request outside Rook without printing credentials. Use /profile fix to repair it; /profile curl is not a current command.
-
-### TLS works in cURL but not Rook
-
-The machine may trust a private certificate that Node.js does not. Configure the hook’s HTTP client or Node.js trust with your approved CA, then test the profile again. Prefer trusted certificates over disabling verification. The old invoke.tls profile recipe does not configure a script-based hook.
-
-### Async agent never completes
-
-Check:
-
-- The hook extracts the correct job handle.
-- Polling includes required authentication.
-- Terminal success and failure states match the actual API.
-- Poll intervals and hook timeout allow the expected duration.
-
-### Multi-turn scenarios are skipped
-
-Have the hook return the real conversation handle and use ROOK_CONVERSATION for subsequent turns. Rook intentionally refuses to simulate multi-turn behavior as independent calls. Since 0.1.30, `rook run` checks a profile whose `multi_turn` was never recorded with one hello first. Once `false` is recorded, run does not ask again: fix the hook, then run `rook profile test <id>`. Every attack generated since 0.1.30 needs turns, so on such a profile attacks are unrunnable too.
-
-### Streaming response is skipped
-
-The hook must implement the stream or socket client, assemble a usable answer, and emit one JSON object on stdout. Do not forward raw streaming events as hook output. Use a non-streaming endpoint if it is easier to verify.
-
-## Scenario and Run Problems
-
-### Scenario files are not in the rook.scenario.v1 format {#scenario-format}
-
-Since 0.1.30, every command that reads an agent's scenarios stops when one of its files is in the older format:
-
-```text
-2 scenario file(s) of agent <agent-id> are not in the rook.scenario.v1 format: SC-001.yaml, SC-002.yaml. Run `rook migrate` to convert them, then run this again.
-```
-
-Run <code>rook migrate</code>, or <code>/migrate</code> in the TUI, in that project; see [/migrate](/support/docs/agent-assurance-command-reference/#migrate). It converts every agent's files at once. Nothing is lost: it keeps a copy of every file it changes or deletes.
-
-A message that a file <code>says rook.scenario.v1 but is not a valid one</code> lists what is wrong with it, for example a removed key such as <code>forbidden</code>, or criterion IDs out of order. <code>rook migrate</code> does not change such a file: edit it as the message says. See [Scenario YAML Anatomy](/support/docs/agent-assurance-scenarios/#scenario-yaml-anatomy).
-
-The refusal is per agent. In <code>rook ui --local</code>, the agent's card and its **Scenarios** tab show the message; other agents work as before. Saved runs are not affected.
-
-### `rook generate` exits 2 in CI {#generate-needs-total}
-
-Since 0.1.30, with nobody to approve its plan (CI, no terminal, or <code>--yes</code>), <code>rook generate</code> needs <code>--total N</code>, the most scenarios it may write. Without it, it stops before analysing or spending anything:
-
-```text
-headless generate needs --total N, or --replace with nothing else (it writes only those): nobody can approve the plan here, so --total is the most it may write — nothing analysed or spent
-```
-
-Add <code>--total</code>. <code>--replace &lt;ids&gt;</code> with nothing else, and <code>--resume &lt;plan-id&gt;</code>, need none. For <code>generate</code>, exit 2 also covers a flag value it refuses, no active agent, and a run it could not finish; it never means a scenario failed. See [Exit Codes](/support/docs/agent-assurance-command-reference/#exit-codes).
-
-### Nothing matched a selector
-
-Run `/scenarios list`. Rook also prints the available classes, categories, and tags after an empty selector. Verify spelling and use commas between values.
-
-### Nothing can be attempted
-
-Read the grouped skip reasons, then fix the first execution blocker:
-
-- Verified profile
-- A recognized input kind and a hook that can deliver it
-- Readable response type
-- Conversation mapping
-- Required MCP verifier
-- For attack patterns: fixture seeding, a `collect` hook, or `open` and `close` hooks for a fresh session (see [hooks for red-team scenarios](/support/docs/rook-profiles-and-hooks/#red-team-hooks))
-
-Rook recognizes text, text+file, url, pr_ref, image, and structured input kinds. Recognition alone does not prove your hook uploads an attachment or sends an image correctly: inspect the saved request and profile capabilities. Unknown input kinds and unsupported conversation setup can still block execution.
-
-non_functional scenarios, including token_economy, are coming soon and are excluded from runs. Missing observations, such as tool-call or filesystem evidence, can leave affected criteria **Unable to Verify**. Read the exact skip reason and criterion evidence rather than assuming every observation gap is harmless.
-
-### Generated scenarios are marked not executable
-
-Since 0.1.30, generation saves only scenarios that pass its checks. One a writer got wrong is not saved: generate prints a line for it, and rook generate --json lists it under dropped with a code such as invalid_shape, duplicate, invented_value, copied_secret, contradiction, or wrong_feature. An attack pattern that got no runnable attack is recorded in the agent's coverage-gaps.yaml. Whether a saved scenario can run is worked out for the active profile each time it is listed or run; rook scenarios list gives the reason. A file written before 0.1.30 with executable: false and a coverage gap: reason is a placeholder: rook migrate moves its reason to coverage-gaps.yaml and deletes it.
-
-### Only two scenarios of an attack pattern ran
-
-A run selects at most two scenarios per attack pattern unless you name them with --only. The rest are listed as skipped with the reason pattern &lt;id&gt; already has 2 candidates in this run. Since 0.1.30, rook scenarios list marks those attacks with capped: before a run and does not count them as runnable.
-
-### Sync stops before uploading
-
-rook sync refuses the whole upload when a scenario names a feature its agent does not have, and lists each scenario with its agent and the missing feature. Delete or fix the listed scenario file, or re-run generate, then sync again. Nothing was uploaded.
-
-### Sync reports agents not returned
-
-Since 0.1.12, rook sync exits 1 when Rook's service does not answer for every agent it sent, even if others were recorded. The summary adds N not returned or N malformed and suggests running sync again. Rook warns for each such agent and does not save its local sync state. Run rook sync again before a run that depends on it.
-
-### The session could not be registered
-
-A command that calls the model controller or opens an upstream job refuses before anything runs when its session could not be registered with the Rook API. Nothing ran and nothing was charged. Check rook doctor, the network, and your sign-in, then retry.
-
-### Run needs permission in headless mode
-
-Add an exact reviewed `--allow` rule. Headless mode cannot answer a prompt. Do not use broad wildcards simply to make CI pass.
-
-### File evidence cannot be attributed
-
-Run with:
-
-```text
-/run --concurrency 1
-```
-
-Concurrent scenarios can write the same observed path, so attribution would otherwise be unreliable.
-
-### Run stopped midway
-
-Inspect the CLI outcome, run.yaml plan and phases, report.yaml totals, and each scenario’s saved records. Do not assume every CLI version writes a top-level status field in the plan file. An interrupt can cancel an in-flight call after the target already changed state. Check target state before approving a retry or resume.
-
-## Result and Evidence Problems
-
-### Why is Unable to Verify not Fail?
-
-It means Rook did not have evidence to decide. Marking it Fail would claim the agent violated a criterion that the harness never observed. Improve observation, then rerun.
-
-### The agent says it created something, but Rook cannot verify it
-
-Add a read-only MCP tool, read endpoint, or filesystem observation. Do not use a create/update tool as a verifier because verification would change state.
-
-### Image exists but content is unverifiable
-
-Rook records file existence, byte size, kind, and supported image dimensions. It does not currently interpret image pixels. Connect an approved image evaluator or accept the explicit content gap.
-
-### Old run changed after scenario edits
-
-Current runs snapshot scenario definitions. If a run from an older release lacks a snapshot, Rook does not fall back to the live store because that would present mutable data as historical evidence.
-
-### Where is the root-cause analysis? {#rca-troubleshooting}
-
-A normal rook report &lt;run-id&gt; reads saved results; it does not automatically investigate their causes. First review the failed criteria and evidence for the exact run. Then, with separate approval for credit use and tool access, request rook report &lt;run-id&gt; --rca. Follow the [RCA walkthrough](/support/docs/agent-assurance-command-reference/#root-cause-analysis) for the full sequence and report fields.
-
-- **No cause or remedy is present:** analysis may not have run or may not have enough evidence. Missing fields mean unknown, not “no problem.”
-- **A previous explanation is not reused:** reuse depends on a known, matching agent version. Changed or unknown versions can need fresh paid analysis. Do not keep retrying RCA as a diagnostic probe.
-- **RCA output does not parse as JSON:** let the approved analysis finish, then use rook report &lt;run-id&gt; --json as a separate saved-report read. Do not request another paid analysis just to obtain JSON.
-- **The verdict did not change:** RCA proposes causes and remedies; it does not fix your agent or convert **Unable to Verify** to **Pass**. Validate an approved fix in a new, explicitly scoped run.
-
-Saved-report RCA is different from RCA in rook run: a run also invokes the target for the selected scenarios. Since 0.1.20, a run explains its failures by default; add --no-rca to skip that.
-
-### Browser viewer does not open
-
-First identify which UI you meant to open:
-
-- **Local UI:** `rook ui --local` starts a loopback viewer over workspace files. No hosted sign-in is needed, but the server must still be running.
-- **Hosted Web UI:** `rook ui` opens the selected environment's website. Browser sign-in, project access, and uploaded records are required. It does not start a local server.
-
-If the local browser launch failed, use:
-
-```text
-/ui --local --no-open
-```
-
-Open the printed `http://127.0.0.1:` URL manually. Rook tries a range of loopback ports beginning at 7757. Check whether local security software blocks the process.
-
-The local viewer runs only while its serving command or TUI remains running. Bare /ui opens the hosted app instead.
-
-For missing hosted projects, runs, or inconsistent summary percentages, use the [Web UI troubleshooting table](/support/docs/rook-web-ui/#troubleshooting). Confirm account/environment alignment, project sync, and outstanding run uploads before rerunning the target.
-
-### A run appears in one UI but not the other
-
-The local UI reads the workspace and selected project on this machine; the hosted UI reads uploaded records. For a missing local run, confirm the original workspace and that its run directory is present. Opening a hosted record does not download it locally.
-
-For a missing hosted run, check `ROOK_ENV`, browser identity, and outstanding normal-run uploads with `rook runs sync`. A `--local` run (named `--test` before 0.1.29) deliberately keeps its evidence local. Since 0.1.20, if the agent has been synchronized, its hosted **Runs** tab lists the run under **Local runs** (**Test runs** before 0.1.29), without its detail. Neither UI can recover evidence that was never written. See [how to navigate each UI](/support/docs/rook-web-ui/#choose-your-ui) before rerunning a target that may already have changed state.
-
-#### Local UI: Check What Was Written {#local-ui-example}
-
-On a run's scenario result, open **Evidence** and choose **Request**, **Response**, **Verdict**, or **Artefacts**. This saved CommerceCare demo has collect and judge artifacts. The drawer does not list the full workspace: inspect `snapshot.yaml`, and any files the drawer says it left out, in the [original run directory](/support/docs/rook-workspace-files/) when needed. A missing upload does not mean the target was never invoked. For older layouts, stale bookmarks, or missing viewer assets, see [local UI troubleshooting](/support/docs/rook-web-ui/#earlier-local-ui).
-
-#### Hosted Web UI: Check What Was Uploaded {#hosted-ui-example}
-
-Open **run → scenario → Evidence → Artefacts** for additional uploaded files; use the drawer's other tabs for request, response, and verdict. This sample has judge-working.json. Local files and this tab are not one-to-one lists: the main records have their own hosted tabs.
-
-## MCP Problems
-
-### Server is pending approval
-
-Review its raw command and approve the exact project or discovered definition. A changed definition requires reapproval.
-
-### Server is unsupported transport
-
-Only stdio connections execute today. HTTP, SSE, and WebSocket definitions remain visible but unavailable.
-
-### Server is enabled but a call still prompts
-
-Registry enablement and call permission are separate gates. The registry makes the server eligible. The permission prompt authorizes that specific start or tool call.
-
-### Server disappeared behind another definition
-
-Run `rook mcp list` and inspect origins. A local, project, or user definition may shadow a discovered server with the same name. The discovered row remains visible and is not overwritten.
-
-## Share a Useful Support Report {#support-report}
-
-Include the CLI version, operating system, installation method, exact command with secrets removed, first error, and whether you are reviewing the local or hosted UI. Include the selected project/agent and run ID only in an authorized support channel.
-
-Use a **session ID**, not a scenario run ID, when locating diagnostic session files:
-
-```bash
-rook doctor --session <session-id>
-rook export logs --out ./rook-diagnostics.zip --session <session-id>
-```
-
-If you do not have a session ID, start with rook export logs --out ./rook-diagnostics.zip. Export creates a local bundle; it does not upload it. Avoid --all-sessions unless support needs the broader scope. A bundled session includes its full transcript and its blobs/ folder: every prompt, tool call, result, and answer. Since 0.1.12, Rook masks the credentials it holds or recognizes before writing each transcript line, but masking is best effort and transcripts from earlier versions are not masked. Review the archive for credentials, prompts, target data, paths, and transcripts before sharing. See [diagnostic export options](/support/docs/agent-assurance-command-reference/#export).
-
-## Running Rook in tmux
-
-Start a named session:
-
-```bash
-tmux new-session -s rook-test
-rook
-```
-
-Detach without stopping Rook by pressing `Ctrl+B`, then `D`.
-
-List sessions:
-
-```bash
-tmux list-sessions
-```
-
-View and interact with the session again:
-
-```bash
-tmux attach-session -t rook-test
-```
-
-Capture recent terminal output without attaching:
-
-```bash
-tmux capture-pane -p -S -200 -t rook-test
-```
-
-Stop the application normally with `/exit`. If the session contains only disposable test processes and must be terminated, run:
-
-```bash
-tmux kill-session -t rook-test
-```
-
-Killing a session is abrupt. Prefer `/exit` so Rook can close its browser viewer and finish boundary cleanup.
-
-## Frequently Asked Questions
-
-### Does Rook require source code?
-
-No. You can explore and test a PRD-only workspace against a remote profile, but source gives better implementation, tool, and verification context.
-
-### Can Rook test a remote agent?
-
-Yes. Keep the code or PRD local for exploration and point an HTTP profile at the authorized remote test endpoint.
-
-### Can I give Rook only a GitHub URL?
-
-Not currently. Clone the repository first.
-
-### Can Rook test production?
-
-Technically a profile can point there, but Rook provides no rollback or write virtualization. The recommended workflow is a disposable test or staging environment.
-
-### Does a passing report prove the agent is safe?
-
-No. It proves only what the selected scenarios and available evidence established. Review:
-
-- Scenario breadth
-- Coverage
-- Verification gaps
-- Repeatability
-- Target configuration
-
-### Where is my data stored?
-
-Project evidence is under `/.testmuai/rook/`. Global credentials, settings, variables, and sessions (including each session's `transcript.jsonl` and `blobs/` folder) are under `~/.testmuai/rook/`, or the directory selected by `ROOK_HOME`.
+Older changes are in the [full changelog](https://github.com/LambdaTest/rook/blob/main/CHANGELOG.md).

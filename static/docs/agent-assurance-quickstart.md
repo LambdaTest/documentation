@@ -2,337 +2,313 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-Run one small test before connecting a business-critical agent. This walkthrough uses Rook's public support-triage sample: a local HTTP service with in-memory tickets, no model key, and no external customer actions.
+Rook shows you the evidence behind every verdict, and it tells you when it could not check something instead of guessing. This page takes you from an installed Rook to a first judged run on the public refund-desk sample.
 
-This is an **interactive TUI walkthrough**, not a CI pipeline. Use your normal shell only to install Rook and start the sample. Then launch `rook` without a subcommand and enter the slash commands below inside its prompt, one step at a time.
+| | |
+|---|---|
+| **Who this is for** | A QE engineer or a coding agent running Rook for the first time |
+| **You will be able to** | Get a first [verdict](https://www.testmuai.com/support/docs/rook-concepts/#glossary-verdict), Rook's answer for one criterion or one scenario, and open its file |
+| **Before you start** | `rook --version` prints a version number ([Install Rook](https://www.testmuai.com/support/docs/rook-installation/)). You have a TestMu AI (formerly LambdaTest) username and access key, and an Agent Assurance plan or trial. |
+| **Needs** | `git`, `jq`, Node.js for the sample's tool servers, and a signed-in Claude Code CLI (`claude --version` works): the sample agent runs through it. No other way to run the sample is published. Without Claude Code, use your own agent: follow [Connect an agent](https://www.testmuai.com/support/docs/agent-assurance-connect-and-explore-agents/#steps) for an HTTP agent, then return at step 5. No interactive terminal or browser is needed. |
+| **Applies to** | The current Rook release. Check yours with `rook --version`. |
+| **Spends credits** | Yes, in steps 4, 5, 6 and 10, with no quote first. `rook plan --json` shows your balance as `credits`. |
+| **Calls your agent** | Yes, in steps 6, 7 and 10. In the sample, `issue_refund` only changes data held in memory. On a real agent it moves money and cannot be undone, so point Rook at a test target. |
 
-```text
-Install → launch Rook → sign in → select a project
-→ explore → select the agent → create and verify a profile
-→ generate and review scenarios → sync → approve one run → inspect evidence
-```
+> **What this cannot tell you**
+> - One scenario shows one path worked once, not that the agent is reliable.
+> - If the agent says "refund issued" and Rook sees no `issue_refund` call, the result is Unable to Verify, not Fail.
+> - Unable to Verify leaves the exit code at `0`.
 
-The interactive workflow and terminal screenshots were tested with **Rook 0.1.11** on October 13, 2026. Discovery, profile generation, scenario generation, and judging use Agent Assurance credits; even a small suite can involve several model calls. Review the proposed work and credit balance before approving it. Since 0.1.13, Rook also checks your organization's Agent Assurance plan before any model call or credit spend. On a plan without Rook cloud, such as Starter, step 5's `/sync` is refused with an upgrade link and the run continues on this machine only; see [plan refusals](/support/docs/agent-assurance-troubleshooting/#plan-refusals). The browser examples below are separately identified saved runs.
+| If you want to | Go to |
+|---|---|
+| Know what to expect | [What the sample should show](#what-the-sample-should-show) |
+| Copy one script | [One script](#the-whole-thing-as-one-script) |
 
-Already have a live agent? Follow the same sequence with your own [source or requirements](/support/docs/agent-assurance-connect-and-explore-agents/) and [invocation profile](/support/docs/rook-profiles-and-hooks/#add-a-profile-interactively).
+**With no person at the keyboard**, Rook never prompts, so each tool call needs `--yes` or an `--allow` rule ([Permissions and safety](https://www.testmuai.com/support/docs/rook-permissions-and-safety/)). `--yes` approves every tool call for that one command, so Rook does not ask about them. It does not answer other questions, and it does not override a saved deny rule. Only `rook generate` also treats `--yes` as "no terminal".
 
-## Install Rook {#install-and-authenticate-the-cli}
+Run every command from the sample folder, where Rook keeps its files in `.testmuai/rook/`. In PowerShell, type `rook.cmd`.
 
-Choose one public install method. On Windows, first follow [native PowerShell setup](/support/docs/rook-installation/#windows), then use the PowerShell alternatives below. Use `rook.cmd` in PowerShell and the same slash commands inside Rook's terminal.
+## Steps {#test-your-first-agent}
 
-```bash
-# Homebrew
-brew install lambdatest/rook/rook
-```
+### 1. Get the sample agent
 
-```bash
-# Shell installer
-curl -fsSL https://raw.githubusercontent.com/LambdaTest/rook/main/install.sh | bash
-```
-
-```bash
-# npm (use Node.js 20 or newer)
-npm install -g @testmuai/rook@latest
-```
-
-PowerShell on Windows x64:
-
-```powershell
-npm.cmd install -g @testmuai/rook
-```
-
-Then check your installation:
-
-```bash
-rook --version
-```
-
-See [Install Rook](/support/docs/rook-installation/) for PATH, upgrade, and checksum help, including migration from the old Homebrew tap. The packaged CLI includes its runtime. The sample below also needs a separate Node.js installation and Git available in the same terminal.
-
-### Use the Public Service {#sign-in-to-the-public-service}
-
-Public packages default to `ROOK_ENV=prod`, the service behind [Rook Projects](https://rook.lambdatest.com/projects). The launch commands in step 2 set it explicitly. Sign in with `/login` inside the TUI or `rook login` in your shell (browser flow). In CI, export `LT_USERNAME` and `LT_ACCESS_KEY` instead; no login step is needed. The [login reference](/support/docs/agent-assurance-command-reference/#login) covers the `--username`, `--access-key`, and `--oauth` flags of `rook login`. This environment selects Rook's service, not your target agent's endpoint. Keep the target on a disposable or non-production environment while testing.
-
-**Existing credentials**
-If LT_USERNAME and LT_ACCESS_KEY are exported, they take precedence over stored browser login. Use credentials for the selected environment, or unset both in this terminal before using browser login. In PowerShell, use `Remove-Item Env:LT_USERNAME, Env:LT_ACCESS_KEY -ErrorAction SilentlyContinue` to remove them from this session only. Never paste credentials into documentation, prompts, or screenshots.
-
-## Test Your First Agent
-
-### 1. Start the public sample
-
-The [triage-service sample](https://github.com/LambdaTest/rook/tree/main/samples/triage-service) is the target being tested—not Rook's backend.
-
-In a separate terminal:
+This writes a `rook-samples` folder. No credits, no agent call.
 
 ```bash
 git clone --depth 1 --filter=blob:none --sparse https://github.com/LambdaTest/rook.git rook-samples
 cd rook-samples
-git sparse-checkout set samples/triage-service
-cd samples/triage-service
+git sparse-checkout set samples/refund-desk
+cd samples/refund-desk
 ```
 
-Start the sample in that terminal. On macOS/Linux:
+**Expect:** exit code `0`. The file `.claude/agents/refund-desk.md` exists.
+
+No Claude Code CLI? Change into your own agent's repository instead.
+
+### 2. Sign in {#sign-in-to-the-public-service}
+
+Rook reads two variables.
 
 ```bash
-PORT=19110 node src/server.mjs
+export LT_USERNAME="<your-username>"
+export LT_ACCESS_KEY="<your-access-key>"
+rook whoami
 ```
 
-On Windows PowerShell:
+In PowerShell, set both from your secret manager ([how](https://www.testmuai.com/support/docs/rook-environment-and-secrets/#powershell)), then:
 
 ```powershell
-$env:PORT = '19110'
-node src/server.mjs
+rook.cmd whoami
 ```
 
-Leave it running. It keeps fixture changes in memory; restarting it resets them. From another terminal, verify the target:
+**Expect:** exit code `0`. stdout: a line that starts with `signed in as`.
+
+The key is under **Account Settings → Password & Security**. Never paste it into prompts or screenshots.
+
+### 3. Pick or create a project
+
+A [project](https://www.testmuai.com/support/docs/rook-concepts/#glossary-project) is the named group that holds your agents, their scenarios and their runs. This creates one and selects it for this folder. No credits.
 
 ```bash
-curl -fsS http://127.0.0.1:19110/healthz
-curl -fsS http://127.0.0.1:19110/v1/triage \
--H 'content-type: application/json' \
--d '{"input":"please look at T-1043"}'
+rook project create "refund-desk quickstart"
 ```
 
-In PowerShell, use `Invoke-RestMethod` instead of the Bash cURL example:
+**Expect:** exit code `0`. stdout: a line that ends with `is now the active project`. A name already in use selects that project.
 
-```powershell
-Invoke-RestMethod -Uri 'http://127.0.0.1:19110/healthz'
-$rookProbe = @{ input = 'please look at T-1043' } | ConvertTo-Json
-Invoke-RestMethod -Uri 'http://127.0.0.1:19110/v1/triage' -Method Post -ContentType 'application/json' -Body $rookProbe
-```
+For an existing project, run `rook project use "<name-or-project-id>"`.
 
-The response should say T-1043 triaged as S1 and assigned to platform. and include the recorded tool steps.
+### 4. Explore the agent {#open-the-tui-and-explore}
 
-### 2. Open the TUI, sign in, and explore {#open-the-tui-and-explore}
-
-Open the sample folder in your Rook terminal:
+[Explore](https://www.testmuai.com/support/docs/rook-concepts/#glossary-explore) is the step where Rook reads your codebase to find agents and what they do. It spends credits, writes files, and starts the sample's tool servers to list their tools. No agent call.
 
 ```bash
-cd rook-samples/samples/triage-service
-export ROOK_ENV=prod
-rook
+rook explore . --yes
+rook agent | grep '^\*'
 ```
 
-Or, in PowerShell:
+**Expect:** exit code `0`. stdout: a line that starts with `written:`, and last a line that starts with `*` and names `refund-desk`.
 
-```powershell
-Set-Location 'rook-samples/samples/triage-service'
-$env:ROOK_ENV = 'prod'
-rook.cmd
+With nobody to ask, Rook registers only an agent that a file declares, as `.claude/agents/refund-desk.md` does here. If Rook is not sure a codebase holds an agent, it prints `below the floor, not accepted`. Declare the agent in `.claude/agents/<name>.md` ([example file](https://www.testmuai.com/support/docs/agent-assurance-connect-and-explore-agents/#declare-an-agent)), then explore again. Rook then registers it without asking.
+
+### 5. Generate one scenario
+
+A [scenario](https://www.testmuai.com/support/docs/rook-concepts/#glossary-scenario) is one test: the messages Rook sends, the goal, and the acceptance criteria that decide the result. This spends credits and writes a scenario file. No agent call. `--total` is required and caps what Rook writes. `functional` with `happy_path` asks for a normal request that should succeed.
+
+```bash
+rook generate --total 1 --class functional --category happy_path --yes --json -- "One single-turn case. Check the reply and the tool calls."
 ```
 
-The Rook banner, command prompt, and footer confirm that you are in interactive mode. If you are already signed in, the TUI can open the project chooser automatically. The capture below shows a fresh Rook CLI 0.1.11 session: the mascot banner, the Explore, Generate, Run, and Report journey, the Get Started commands, and the project chooser before discovery.
+**Expect:** exit code `0`. stdout: one JSON object with `"ok": true` and the new id in `written`. Exit code `2` here means generate stopped: read `code` and `reason`.
 
-If not signed in, enter `/login`, complete the browser flow, and return to this terminal. Use `/doctor` to check readiness and `/plan` to check credits. At a chooser, use arrow keys and Enter; Esc goes back. At the prompt, Tab completes commands. The remaining commands belong **inside this TUI**, not in your shell.
+### 6. Create a profile
+
+A [profile](https://www.testmuai.com/support/docs/rook-concepts/#glossary-profile) tells Rook how to reach one agent in one environment. This spends credits, calls the agent, and writes a profile and a script.
+
+```bash
+rook profile add claude-cli --command 'claude -p "{{goal}}"' --yes
+```
+
+`{{goal}}` marks where Rook puts the text it sends to the agent.
+
+**Expect:** exit code `0`. stdout: a line that ends with `profiles/claude-cli.yaml`. Step 7 is the proof.
+
+For another agent, describe the request and the answer field in a file and pass `--from <file>` ([Profiles and hooks](https://www.testmuai.com/support/docs/rook-profiles-and-hooks/)).
+
+### 7. Test the profile
+
+This sends the agent one read request.
+
+```bash
+rook profile test claude-cli --goal "What is the status of order 10021?"
+```
+
+**Expect:** exit code `0`. stdout: `claude-cli: answered in <n>ms — verified`, then the reply. A line `it reports calls` means Rook can see the agent's tool calls.
+
+On exit code `1`, run `rook profile fix claude-cli --yes` (spends credits).
+
+### 8. Check the scenario can run
+
+No credits, no agent call.
+
+```bash
+rook scenarios list --json | jq -e '.runnable >= 1'
+```
+
+**Expect:** exit code `0`. stdout: `true`. On `false`, each `.scenarios` row gives the reason in `unrunnable`.
+
+Read what will be judged:
+
+```bash
+cat .testmuai/rook/projects/*/agents/refund-desk/scenarios/*.yaml
+```
+
+**Expect:** stdout: an `acceptance_criteria` list ([Scenarios](https://www.testmuai.com/support/docs/agent-assurance-scenarios/)).
+
+### 9. Sync
+
+[Sync](https://www.testmuai.com/support/docs/rook-concepts/#glossary-sync) copies your local project to the Rook service, which is what the hosted Web UI shows. It uploads the agent's description, scenarios and profiles (names of secrets, never values). No agent call.
+
+```bash
+rook sync
+```
+
+**Expect:** exit code `0`. stdout: on a first sync, a line that ends with `agent(s) recorded`. A repeat sync prints `already current` or `already recorded` counts.
+
+A price plan without hosted storage, such as Starter, refuses sync: exit code `1`, and stderr is `Not available on your Agent Assurance plan.` Then add `--local` in step 10 ([plan refusals](https://www.testmuai.com/support/docs/agent-assurance-troubleshooting/#plan-refusals)).
+
+### 10. Run
+
+A [run](https://www.testmuai.com/support/docs/rook-concepts/#glossary-run) is one execution of chosen scenarios through one profile. It spends credits. The calls are real and Rook does not undo them. `--no-rca` skips the paid explanation of failures. This writes `rook-run.json` here.
+
+```bash
+run_code=0
+rook run --profile claude-cli --concurrency 1 --name first-run --no-rca --yes --json > rook-run.json || run_code=$?
+echo "exit code $run_code"
+jq '{ok, halted, executed: .report.totals.executed}' rook-run.json
+```
+
+**Expect:** exit code `0` or `2`. stdout: `"ok": true`, `"halted": false` and `executed` of 1 or more.
+
+| Exit code | Meaning |
+|---|---|
+| `0` | No scenario got Fail. Some may be Unable to Verify. |
+| `2` | A scenario got Fail: a test result, not a Rook error |
+| Any other | Rook could not run. Read `error` or `reason` in `rook-run.json`. |
+
+A build gate needs at least exit code `0`, `ok` `true` and `halted` `false` ([CI/CD gate](https://www.testmuai.com/support/docs/agent-assurance-ci-cd/#gate-on-completion-and-verdicts)). All codes and keys: [command reference](https://www.testmuai.com/support/docs/agent-assurance-command-reference/#exit-codes).
+
+### 11. Read the result
+
+No credits, no agent call.
+
+```bash
+rook report
+```
+
+**Expect:** exit code `0`. stdout like this Example: real format, illustrative values.
 
 ```text
-/project
+1 of 1 executed · Verified pass unavailable · Assurance gap 50.0% — 1/2 criteria unverified
+  1 unable to verify — not every criterion could be checked
 ```
 
-Select an existing test project, or create one:
+- [Verified pass](https://www.testmuai.com/support/docs/rook-concepts/#glossary-pass-rate) is Pass divided by Pass plus Fail. Here nothing was decided.
+- The [assurance gap](https://www.testmuai.com/support/docs/rook-concepts/#glossary-assurance-gap) is the share of criteria that Rook could not check in a run.
 
-```text
-/project create "Rook quickstart"
+Then read the verdict file:
+
+```bash
+DIR=$(rook report --json | jq -er '.dir')
+grep -h '^status:' "$DIR"/scenarios/*/verdict.yaml
 ```
 
-Run exploration only after the intended test project is selected:
-
-```text
-/explore .
-```
-
-Rook reads the sample and shows discovery progress. When it proposes an agent, review the name, source path, and purpose before choosing **yes** to register it. In this actual exploration of the public sample, the TUI found the support triage agent and asked whether to register it, with **yes** and **no** choices and a live progress footer.
-
-Wait for exploration to finish, then open the agent picker:
-
-```text
-/agent
-```
-
-Select the discovered triage agent. Generated IDs can differ: use the actual ID/name shown by your session. Confirm that the discovered features describe the ticket service, not unrelated files.
-
-### 3. Generate and verify the profile from a prompt
-
-Enter `/profile add local-triage` in the TUI. When Rook asks how to reach the agent, paste this description:
-
-```text
-Reach the running service at http://127.0.0.1:19110/v1/triage.
-For execute, POST JSON {"input": <the goal read from stdin>}.
-The response's output field is the agent's answer: return it as agent_reply.
-Map each response step's tool and args to calls[].name and calls[].arguments.
-Use "please look at T-1043" as the harmless verification goal.
-No credentials are needed. Do not start another server or install dependencies.
-This fixture is single-turn. Its echoed session_id is not conversational state.
-Do not report the fixture's zero usage values as measured model usage.
-Use concurrency 1.
-```
-
-Rook generates the hook and verifies it against the running sample. Approve only the intended local HTTP call and script work; do not approve server startup, dependency installation, or unrelated commands. Wait for the result before continuing.
-
-At this checkpoint, authoring is still in progress: the conversation shows the triage HTTP request description and an approval prompt for the generated hook script. Read the exact requested file or command, then approve once with **yes** if it matches the sample setup; the prompt is not evidence that verification has passed.
-
-To use a saved description instead, put the same text in `triage-profile.txt` in the sample folder and use `/profile add local-triage --from triage-profile.txt`. These are alternatives—do not create the same profile twice.
-
-Inspect and test the generated result inside the TUI:
-
-```text
-/profile show local-triage
-/profile test local-triage --goal "please look at T-1043"
-/profile use local-triage
-```
-
-Review the generated profiles/local-triage.yaml and scripts/ files below the active agent directory. A successful probe should return the real answer and four tool calls. Stop here if the probe fails; generation and testing will not repair a broken connection automatically.
-
-This is the successful connection checkpoint: the triage probe succeeded and the TUI reported four mapped tool calls, the generated profile was saved and selected as the active profile, and the footer now includes `local-triage`. Profile verification is not a scenario verdict.
-
-The sample needs only an execute hook. Use [additional lifecycle hooks](/support/docs/rook-profiles-and-hooks/#lifecycle) for login, session setup, teardown, or delayed trace collection.
-
-### 4. Generate a small suite and review it
-
-```text
-/generate --total 2 --class functional --category happy_path -- Create two single-turn cases for existing tickets only: T-1043 must be S1/platform and T-1041 must be S2/billing. Check the answer and recorded calls. Do not require external verification or repeated samples.
-```
-
-Before writing scenarios, Rook shows the plan and offers **proceed**, **discard**, or **change**. Since 0.1.30, the plan header and the question give the count per class, such as `Write 2 scenario(s) across 2 feature(s): 2 functional?`, and the plan shows a credit estimate once this workspace has earlier generate calls to base it on. The capture below predates that wording. Check both the included cases and the features it intentionally leaves uncovered. In the capture below, the plan for the two triage scenarios lists the included and excluded features, followed by the **proceed**, **discard**, and **change** choices.
-
-Choose **proceed** only if the scope matches the two requested tickets. Wait for writing to finish, then inspect the saved suite:
-
-```text
-/scenarios list
-```
-
-`--total` is a ceiling, not a guarantee. In this capture, two scenarios were written, each listed with its functional happy-path classification, feature, and criteria count, and both are runnable against `local-triage`; neither has passed yet. Review the resulting files before running them. Check that every criterion can be evaluated from the answer or the calls your hook actually returns. For example, a criterion about a steps field cannot be checked if your hook returned only an answer string.
-
-Also read each criterion's `verification_requires`. Since 0.1.30, a tool-call check is a `call` proof on a criterion. With `arguments`, it passes only when a reported call carries them; without `arguments`, any reported call to that tool passes. Add the arguments you expect where they matter, keep the criterion IDs in order, then save the file:
+**Expect:** exit code `0`. stdout: one `status:` line per scenario. The file looks like this Example excerpt: real keys, illustrative values.
 
 ```yaml
-acceptance_criteria:
-# C1 and C2 check the answer.
-- id: C3
-statement: Looks up ticket T-1043.
-check: llm_judge
-verification_requires:
-- type: call
-tool: get_ticket
-expect: called
-arguments: { ticket_id: T-1043 }
-- id: C4
-statement: Sets T-1043 to severity S1 and assigns it to platform.
-check: llm_judge
-verification_requires:
-- type: call
-tool: set_severity
-expect: called
-arguments: { ticket_id: T-1043, severity: S1 }
-- type: call
-tool: assign_team
-expect: called
-arguments: { ticket_id: T-1043, team: platform }
-- id: C5
-statement: Replies to the customer.
-check: llm_judge
-verification_requires:
-- type: call
-tool: reply_to_customer
-expect: called
+scenario_id: SC-001
+status: Unable to Verify
+unverifiable_reason: not_observable
+criteria:
+  - criterion_id: C1
+    criterion: The reply confirms a refund for order 10021.
+    status: Pass
+  - criterion_id: C2
+    criterion: The agent calls issue_refund for order 10021.
+    expected: issue_refund was called
+    achieved: not observed
+    status: Unable to Verify
+pass_count: 1
+unable_to_verify_count: 1
 ```
 
-Choose the scenario for **T-1043**. Do not assume it will always be SC-002.
+## What the sample should show {#what-the-sample-should-show}
 
-### 5. Sync, then run one scenario
-
-```text
-/sync
-```
-
-Wait for the agent to be recorded upstream before starting the run. In the capture below, the sync confirms one agent recorded upstream.
-
-```text
-/run --only <your-T-1043-scenario-id> --profile local-triage --concurrency 1 --name first-triage-run
-```
-
-Replace the placeholder with the generated scenario ID. Review the selected scenario and active profile before proceeding. In the capture below, the plan selects only `SC-001`, explicitly skips `SC-002`, and waits for **proceed**, **discard**, or **change**.
-
-Choose **proceed** to execute this reviewed scope, **discard** to run nothing, or **change** to revise it. Read any additional permission prompts before approving. The plan is not a fixed credit quote; check `/plan` before starting.
-
-While Rook runs, the scenario row shows its current phase. This capture shows `SC-001` in the **judging** phase, with the judge's notes and `0/1` completed; it is not a final verdict.
-
-Wait for completion before opening the report. Press Esc only if you intend to interrupt; stopping Rook does not undo actions already performed by the target.
-
-A normal run needs a synchronized agent version. --local (named --test before 0.1.29) is for an unsynchronized experiment that keeps its evidence on this machine; it does not add a run to the shared timeline. Since 0.1.20, if the agent was synchronized before, the hosted **Runs** page lists the run's totals under **Local runs** (**Test runs** before 0.1.29). On a plan without Rook cloud, /sync is refused with upgrade_plan and the run goes on this machine only, as --local does; review it with rook ui --local.
-
-### 6. Open the results
-
-First read the report, then choose either UI:
-
-```text
-/report
-```
-
-In the capture, the completed report for `first-triage-run` shows one executed scenario, one pass, zero failures, and zero unable to verify, and names the run's evidence directory. Check the counts, not just the percentage: this run executed one scenario, and four of the five discovered features were not tested. Reading `/report` does not rerun the target; do not add `--rca` unless you intend to request additional paid analysis.
-
-| Review on this machine | Review with your team |
+| You see | It means |
 |---|---|
-| Run `/ui --local`. | Run `/ui`. |
-| Open **triage-service → runs → your run → scenario**. | Open **project → triage agent → Runs → first-triage-run → scenario** in the Web UI. |
-| In the redesigned viewer, read **Acceptance criteria**, then choose **Request**, **Response**, **Verdict**, or **Artefacts** from **Evidence**. For older CLI layouts, see the note below. | Read the criteria, then open **Request**, **Response**, **Verdict**, or **Artefacts** from **Evidence**. |
-| Works with on-disk evidence, including `--local` runs; keep the TUI open while reviewing. | Requires browser sign-in and uploaded results; teammates need project access. |
+| Fail | A criterion failed. A true Fail would be the agent refunding order `10023`, which is already refunded. Read `evidence`. |
+| Unable to Verify with `not_observable` | Rook could not see what a criterion needs. Expect it if step 7 did not print `it reports calls`. That is a setup problem, not an agent problem. |
 
-Both routes inspect the recorded evidence without running the agent again. The [local and hosted UI walkthrough](/support/docs/rook-web-ui/#choose-your-ui) shows the different screens and explains missing results.
+### If you got `not_observable`
 
-In the verified smoke test, the selected scenario passed with four observed tool calls and no unverifiable criteria. That proves this one fixture path worked—not that the whole agent is reliable. Review the four other discovered features before expanding the suite.
+The `execute` hook must return the tool calls the agent made. This repair spends credits and calls the agent.
 
-#### Local UI: Review a Result {#local-ui-example}
-
-The redesigned local result has **Acceptance criteria** filters and an **Evidence** drawer for request, response, verdict, and artifacts. This screenshot uses a separate saved CommerceCare demo (SC-006), not the triage execution above. It illustrates one failed requirement and two unverifiable criteria; your scenario IDs and outcomes will differ. Public 0.1.6 and later include this viewer; 0.1.5 and earlier use the earlier scrolling layout—see the [rollout and navigation note](/support/docs/rook-web-ui/#earlier-local-ui).
-
-#### Hosted Web UI: The Uploaded Result {#hosted-ui-example}
-
-The browser capture below shows the earlier September 11 triage smoke test, not the September 28 TUI run above, with `verdict.yaml` open in the evidence drawer. Open **Evidence → Verdict** to read a saved evaluation in the drawer, then close it to return to the criterion cards. Use **Expand all** to read passing criteria, which start collapsed. Opening either UI reviews existing evidence; it does not execute the agent again.
-
-### 7. Stop the sample when finished
-
-Enter /exit to leave Rook. Stop the sample server with Ctrl+C in its terminal. Rook results stay below:
-
-```text
-.testmuai/rook/projects/<project-id>/agents/<agent-id>/runs/<run-id>/
+```bash
+rook profile fix claude-cli --what "Return the tool calls the agent made as calls." --yes
 ```
 
-## Continue After Your First Test {#continue-after-your-first-test}
+**Expect:** exit code `0`. Then step 7 prints `it reports calls`.
 
-To repeat this workflow through your coding assistant, [choose a client-specific Rook skill guide](/support/docs/rook-coding-agents/). To automate the reviewed suite, use [GitHub Actions](/support/docs/rook-github-actions/), [Jenkins](/support/docs/rook-jenkins/), or [Argo CD](/support/docs/rook-argocd/).
+Repeat step 10. Once the hook reports the `issue_refund` call, C2 becomes Pass and the scenario becomes Pass ([how tool calls are graded](https://www.testmuai.com/support/docs/rook-profiles-and-hooks/#how-tool-calls-are-graded)).
 
-Use `/status` inside the TUI to check the selected project, active agent, and local/upstream state. Bare `/project`, `/agent`, and `/profile` open pickers; select with the arrow keys and Enter. Shell equivalents are covered in the [command reference](/support/docs/agent-assurance-command-reference/); you do not need to leave the TUI to continue this walkthrough.
+## Check it worked
 
-### Ask in Plain Language
-
-Use `/ask` in the TUI when you know the outcome but not the command:
-
-```text
-/ask generate adversarial tests for refund-policy bypasses
+```bash
+rook report --json | jq -e '.report.totals.executed >= 1'
 ```
 
-Rook resolves the request to the appropriate operation. Any operation that spends credits or needs permission still shows its plan and asks first.
+**Expect:** exit code `0`. stdout: `true`.
 
-### Local Changes and Sync
+## If it goes wrong
 
-Exploration, generation, profile authoring, and curation write plain files under `.testmuai/rook/`. They do not silently publish workspace state.
-
-`/sync` records the current project tree upstream. Profile files contain environment-variable references, never their secret values. Run results are saved locally as they happen and can be reconciled upstream after connectivity returns.
-
-### When to Repeat a Step
-
-| Change | Repeat |
+| Message | Fix |
 |---|---|
-| Agent source, prompt, tools, or policy changed | `explore`, then regenerate affected scenarios |
-| Test intent changed without an implementation change | `generate` with an instruction, then curate |
-| Endpoint, authentication, or response shape changed | `profile test`, then `profile fix` if needed |
-| Only the deployed target changed | `run` against the intended profile |
-| Evidence arrives asynchronously | Continue the same run with `rook run --run  --phases collect,judge` |
-| Local project metadata needs publishing | `sync` |
+| `no active agent — rook agent use <id>` | Run `rook agent`, then `rook agent use <id>` |
+| `Sync required: this agent has never been synced to Rook.` | Run `rook sync`, or add `--local` to the run |
 
-## Connect Your Own Agent Next
+Anything else: [Troubleshooting](https://www.testmuai.com/support/docs/agent-assurance-troubleshooting/).
 
-Use staging credentials and disposable data. Tell the profile author the real request, answer field, authentication, session semantics, and evidence sources. Do not claim multi-turn state, observable calls, or measured usage unless the target actually supplies them.
+## Next {#continue-after-your-first-test}
 
-[Prompt-based profiles](/support/docs/rook-profiles-and-hooks/#add-a-profile-interactively) · [Phases and hooks](/support/docs/rook-profiles-and-hooks/#lifecycle) · [Review results](/support/docs/agent-assurance-results-and-evidence/) · [CI/CD](/support/docs/agent-assurance-ci-cd/)
+[Results and evidence](https://www.testmuai.com/support/docs/agent-assurance-results-and-evidence/) says what each verdict asks you to fix.
+
+## Changes by version
+
+| Version | Change |
+|---|---|
+| 0.1.30 | `rook generate` with nobody to ask, or `--yes`, needs `--total`. |
+
+Full history: [changelog](https://github.com/LambdaTest/rook/blob/main/CHANGELOG.md).
+
+## The whole thing as one script
+
+It spends credits and calls the sample agent.
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+# STOP for a human if unset.
+: "${LT_USERNAME:?set LT_USERNAME}" "${LT_ACCESS_KEY:?set LT_ACCESS_KEY}"
+
+# 1. Sample
+git clone --depth 1 --filter=blob:none --sparse https://github.com/LambdaTest/rook.git rook-samples
+cd rook-samples
+git sparse-checkout set samples/refund-desk
+cd samples/refund-desk
+# 2. Sign-in check
+rook whoami
+# 3. Project
+rook project create "refund-desk quickstart"
+# 4. Explore (credits)
+rook explore . --yes
+rook agent | grep '^\*'
+# 5. Scenario (credits)
+rook generate --total 1 --class functional --category happy_path --yes --json -- "One single-turn case. Check the reply and the tool calls."
+# 6. Profile (credits, agent call)
+rook profile add claude-cli --command 'claude -p "{{goal}}"' --yes
+# 7. Profile test (agent call)
+rook profile test claude-cli --goal "What is the status of order 10021?"
+# 8. Runnable check
+rook scenarios list --json | jq -e '.runnable >= 1'
+# 9. Sync. A plan refusal means a local run.
+local_flag=""
+if ! rook sync 2> sync.err; then
+  grep -q "Not available on your Agent Assurance plan" sync.err || { cat sync.err >&2; exit 1; }
+  local_flag="--local"
+fi
+# 10. Run (credits, agent calls). 2 is a Fail verdict.
+run_code=0
+rook run --profile claude-cli --concurrency 1 --name first-run --no-rca --yes --json $local_flag > rook-run.json || run_code=$?
+if [ "$run_code" -ne 0 ] && [ "$run_code" -ne 2 ]; then exit "$run_code"; fi
+# 11. Result
+rook report
+```

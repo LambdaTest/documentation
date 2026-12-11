@@ -15,6 +15,7 @@ jobs:
     env:
       ROOK_ENV: prod
       ROOK_HOME: ${{ runner.temp }}/rook-home
+      ROOK_VERSION: ${{ vars.ROOK_VERSION }}
       ROOK_PROJECT_ID: ${{ vars.ROOK_PROJECT_ID }}
       ROOK_AGENT_ID: ${{ vars.ROOK_AGENT_ID }}
       ROOK_PROFILE: ${{ vars.ROOK_PROFILE }}
@@ -29,9 +30,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          : "${ROOK_VERSION:?Set the ROOK_VERSION variable to the Rook version to install}"
           curl -fsSL https://raw.githubusercontent.com/LambdaTest/rook/main/install.sh \
             -o "$RUNNER_TEMP/install-rook.sh"
-          bash "$RUNNER_TEMP/install-rook.sh" --version 0.1.30 --dir "$RUNNER_TEMP/rook-bin"
+          bash "$RUNNER_TEMP/install-rook.sh" --version "$ROOK_VERSION" --dir "$RUNNER_TEMP/rook-bin"
           echo "$RUNNER_TEMP/rook-bin" >> "$GITHUB_PATH"
           command -v jq
       - name: Run the reviewed suite

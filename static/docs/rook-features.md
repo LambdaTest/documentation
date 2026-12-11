@@ -1,119 +1,133 @@
-# Rook Features
+# Rook Command Map
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-Rook combines a guided terminal interface with a scriptable CLI. Both surfaces run the same commands and write the same local evidence. Its prompt-based profile author and lifecycle hooks can reach agents that need custom authentication, sessions, CLIs, asynchronous calls, or delayed evidence collection.
+This page maps everything Rook can do, one row per command. It is about Rook's commands, not your agent's [features](https://www.testmuai.com/support/docs/rook-concepts/#glossary-feature). Rook shows you the evidence behind every verdict, and it tells you when it could not check something instead of guessing.
 
-## Feature Map
+| | |
+|---|---|
+| **Who this is for** | Anyone checking what Rook can do. |
+| **You will be able to** | Find any command, whether it runs headless, what it spends, and its page. |
+| **Before you start** | Nothing. This is an index: run nothing from it except `rook help`. |
+| **Applies to** | The current Rook release. Check yours with `rook --version`. |
+| **Spends credits** | No. Reading is free. The tables mark the commands that spend. |
+| **Calls your agent** | No. The tables mark the commands that do. |
 
-| Capability | What Rook does | Primary commands |
+> **What this cannot tell you**
+> - A row says a command exists. It does not list the command's flags: those are in the [command reference](https://www.testmuai.com/support/docs/agent-assurance-command-reference/).
+> - "No terminal: Needs flags" means a script must pass flags such as `--yes`. `--yes` approves every tool call for that one command. It does not answer other questions, and it does not override a saved deny rule.
+
+| If you want to | Go to |
+|---|---|
+| Follow the first-time order | [The sequence](#feature-map) |
+| Inspect or change what Rook stored | [The workspace](#the-workspace) |
+| Sign in or get help | [Session](#session) |
+| Know what is missing | [Not available](#not-available) |
+
+## How to read the tables {#how-to-read}
+
+The three groups below are the ones this free command prints.
+
+```bash
+rook help
+```
+
+**Expect:** exit code `0`. stdout: the headings `THE SEQUENCE`, `THE WORKSPACE` and `SESSION`.
+
+| Column | Meaning |
+|---|---|
+| Command | The shell form. The interactive terminal uses a slash: `/run`. |
+| No terminal | Whether it works from a script or CI job, with nobody to answer. This is what these pages call headless. |
+| JSON | Whether `--json` prints one JSON document on stdout. "Text" means it accepts `--json` but prints text. "No" means no such flag. |
+| Credits | Whether it spends [credits](https://www.testmuai.com/support/docs/rook-concepts/#glossary-credits), what Rook spends when it uses an AI model for you. |
+| Agent | Whether it calls your real agent. In the sample, `issue_refund` only changes data held in memory. On a real agent it moves money and cannot be undone, so point Rook at a test target. |
+
+How to read a row: `rook status` works with no terminal, prints JSON with `--json`, spends nothing and calls nothing. What each command writes is in the [credits table](https://www.testmuai.com/support/docs/rook-concepts/#glossary-credits). Flags are in the [command reference](https://www.testmuai.com/support/docs/agent-assurance-command-reference/#command-index).
+
+## The sequence {#feature-map}
+
+| Command | What it does | No terminal | JSON | Credits | Agent | Home page |
+|---|---|---|---|---|---|---|
+| `rook ask` | Answers a question in plain words and names a command | Yes | Yes | Yes | No | [Command reference](https://www.testmuai.com/support/docs/agent-assurance-command-reference/) |
+| `rook project` | Lists projects. `use` picks one; `create` makes one. | Yes | Yes | No | No | [Connect and explore agents](https://www.testmuai.com/support/docs/agent-assurance-connect-and-explore-agents/) |
+| `rook explore` | Reads a codebase to find agents and their features | Needs flags | Text | Yes | No | [Connect and explore agents](https://www.testmuai.com/support/docs/agent-assurance-connect-and-explore-agents/) |
+| `rook generate` | Writes scenarios for the active agent | Needs flags | Yes | Yes | No | [Scenarios](https://www.testmuai.com/support/docs/agent-assurance-scenarios/) |
+| `rook profile add` | Writes the hook script that reaches your agent, runs it, and corrects it | Needs flags | Text | Yes | Yes | [Profiles and hooks](https://www.testmuai.com/support/docs/rook-profiles-and-hooks/) |
+| `rook profile fix` | Diagnoses a profile that does not work, and repairs it | Needs flags | Text | Yes | Yes | [Profiles and hooks](https://www.testmuai.com/support/docs/rook-profiles-and-hooks/) |
+| `rook profile test` | Calls the agent once and says what came back | Yes | Text | No | Yes | [Profiles and hooks](https://www.testmuai.com/support/docs/rook-profiles-and-hooks/) |
+| `rook profile use`, `rook profile show` | Picks the active profile; shows its scripts and what they need | Yes | No | No | No | [Profiles and hooks](https://www.testmuai.com/support/docs/rook-profiles-and-hooks/) |
+| `rook sync` | Copies the project, every agent, to the Rook service as one write | Yes | Text | No | No | [Workspace files](https://www.testmuai.com/support/docs/rook-workspace-files/) |
+| `rook run` | Runs the active agent's scenarios and judges what comes back | Needs flags | Yes | Yes | Yes | [Run tests](https://www.testmuai.com/support/docs/agent-assurance-run-tests/) |
+| `rook report` | Prints what a saved run found | Yes | Yes | No | No | [Results and evidence](https://www.testmuai.com/support/docs/agent-assurance-results-and-evidence/) |
+| `rook report --rca` | Also explains why scenarios failed | Needs flags | Text | Yes | No | [Results and evidence](https://www.testmuai.com/support/docs/agent-assurance-results-and-evidence/#compare-runs-and-use-rca) |
+
+### What `rook run` can do {#runs-that-explain-themselves}
+
+| Capability | Flag | Home page |
 |---|---|---|
-| Project-aware workspaces | Files agents, versions, and runs under a selected TestMu AI project while keeping each project's local tree separate | /project, /status |
-| Agent discovery | Scans local signals, identifies parent and subagent relationships, and analyzes only agents whose relevant material changed | /explore, /agent |
-| Grounded feature extraction | Records behavior, tools, inputs, outputs, data constraints, approval gates, and source evidence as readable files | /explore |
-| Scenario generation | Produces functional and adversarial scenarios across explicit classes and categories; non-functional scenarios are coming soon | /generate, /scenarios |
-| Prompt-based profile generation | Accepts a cURL command, command line, Postman export, file, URL, or plain-language description; writes hook scripts; runs them; and corrects them from the observed reply | /profile add, /profile fix |
-| Script-based invocation hooks | Runs custom scripts at prepare, open, execute, close, and collect so transport, authentication, sessions, and evidence remain independently configurable | /profile, /env |
-| Phased live runs | Selects scenarios with filters or free-text guidance, shows the plan, supports concurrency, partial lifecycle execution, local runs, continuation, resume, and optional RCA | /run, /run --phases |
-| Evidence-backed verdicts | Stores per-criterion decisions, exchanges, observed effects, artifacts, and explicit verification gaps | /report, /ui |
-| Local-first versioning | Keeps discovery and generated content on disk until an explicit atomic sync; detects ahead, behind, and diverged trees | /sync, /status |
-| Interrupted-run recovery | Keeps completed scenario evidence, can carry decided work forward, and can reconcile results that were not recorded upstream | /run --resume, /runs sync |
-| MCP configuration and trust | Resolves local, project, user, and discovered MCP definitions with explicit approval for project-controlled commands | /mcp |
-| Human and CI operation | Prompts in attended terminals and refuses or uses explicit launch-scoped grants when nobody can answer | --allow, --json, --verbose |
-| Hosted and offline review | Opens synchronized results in the hosted app or serves the current workspace from disk without an account or network | /ui, /ui --local |
+| Pick scenarios by ID, class, category or tag | `--only`, `--class`, `--category`, `--tag` | [Run named scenarios](https://www.testmuai.com/support/docs/agent-assurance-run-tests/#select-scenarios-precisely) |
+| Run only some of the six phases, or continue a run later | `--phases`, `--skip`, `--run <run-id>` | [Run part of a run](https://www.testmuai.com/support/docs/agent-assurance-run-tests/#run-selected-phases) |
+| Carry finished work into a new run | `--resume <run-id>` | [Resume into a new run](https://www.testmuai.com/support/docs/agent-assurance-run-tests/#resume-into-a-new-run) |
+| Keep the detail on this machine | `--local` | [Keep a run local](https://www.testmuai.com/support/docs/agent-assurance-run-tests/#keep-a-run-local) |
+| Explain failures (on by default), or skip that | `--rca`, `--no-rca` | [Failure explanations](https://www.testmuai.com/support/docs/agent-assurance-run-tests/#request-root-cause-analysis) |
+| Set how many scenarios are in flight at once | `--concurrency <n>` | [Run tests](https://www.testmuai.com/support/docs/agent-assurance-run-tests/) |
+| Run adversarial scenarios | `--class adversarial` | [Adversarial runs](https://www.testmuai.com/support/docs/agent-assurance-run-tests/#red-team-runs) |
 
-## Prompt-Based Profile Generation
+## The workspace {#the-workspace}
 
-Start /profile add and describe how you reach the agent. You can paste or point Rook at any combination of:
+None of these spends credits or calls your agent.
 
-- a working cURL command;
-- a local agent command line;
-- a Postman export, API specification, integration note, or source file;
-- a file path or URL containing the relevant material; or
-- a plain-language description of the target.
+| Command | What it does | No terminal | JSON | Home page |
+|---|---|---|---|---|
+| `rook agent`, `rook agent use` | Lists the agents; picks the active one | Yes | No | [Connect and explore agents](https://www.testmuai.com/support/docs/agent-assurance-connect-and-explore-agents/) |
+| `rook scenarios list` | Shows what would run, and what could not | Yes | Yes | [Scenarios](https://www.testmuai.com/support/docs/agent-assurance-scenarios/) |
+| `rook scenarios exclude`, `include`, `delete` | Leaves a scenario out of runs; undoes that; removes scenarios for good | Yes | Yes | [Scenarios](https://www.testmuai.com/support/docs/agent-assurance-scenarios/) |
+| `rook migrate` | Converts older scenario files. Run it on your own machine and review the diff. | `--json` previews; writing needs `--yes` | Yes | [Scenarios](https://www.testmuai.com/support/docs/agent-assurance-scenarios/) |
+| `rook status` | Compares this machine with the Rook service | Yes | Yes | [Command reference](https://www.testmuai.com/support/docs/agent-assurance-command-reference/) |
+| `rook runs sync` | Sends what finished runs have not uploaded yet | Yes | No | [Recover missing hosted results](https://www.testmuai.com/support/docs/agent-assurance-results-and-evidence/#recover-missing-hosted-results) |
+| `rook env` | Lists the values your profiles use, masked. `set`, `show` and `rm` manage one. | Yes | No | [Environment and secrets](https://www.testmuai.com/support/docs/rook-environment-and-secrets/) |
+| `rook mcp` | Lists MCP servers. `get`, `add`, `remove`, `enable`, `disable` and `approve` manage them. | Yes | Yes | [MCP](https://www.testmuai.com/support/docs/agent-assurance-mcp/) |
+| `rook mcp tools` | Starts or connects to a server and keeps its tool schemas for `rook generate` | Yes | Yes | [MCP](https://www.testmuai.com/support/docs/agent-assurance-mcp/) |
 
-Rook reads the material, asks only for information it cannot determine, writes reviewable .mjs hook scripts, invokes the target, and corrects the scripts from the actual response. If an existing profile stops working, /profile fix runs it, reads the failure, and repairs it. /profile test performs the cheaper verification call without rewriting anything.
+## Session {#session}
 
-This is the public triage sample being connected in the interactive TUI, not command help. Rook asks how to reach the agent, writes a hook, and pauses for approval before executing sensitive work. Follow [profile authoring and verification](/support/docs/rook-profiles-and-hooks/#add-a-profile-interactively) to inspect the result before a test run.
+None of these spends credits or calls your agent.
 
-Profiles store script paths, required environment-variable names, and observed capabilities—not credential values. The generated files remain on disk for review and editing.
+| Command | What it does | No terminal | JSON | Home page |
+|---|---|---|---|---|
+| `rook` | Opens the interactive terminal | No | No | [Command reference](https://www.testmuai.com/support/docs/agent-assurance-command-reference/) |
+| `rook login` | Signs you in | Needs flags, or set `LT_USERNAME` and `LT_ACCESS_KEY` | No | [Quickstart](https://www.testmuai.com/support/docs/agent-assurance-quickstart/#sign-in-to-the-public-service) |
+| `rook logout` | Revokes the stored token | Yes | No | [Command reference](https://www.testmuai.com/support/docs/agent-assurance-command-reference/) |
+| `rook auth status`, `rook whoami` | Checks who is signed in; exit `1` when not | Yes | No | [Command reference](https://www.testmuai.com/support/docs/agent-assurance-command-reference/) |
+| `rook plan` | Shows your plan, account and credit balance | Yes | Yes | [Command reference](https://www.testmuai.com/support/docs/agent-assurance-command-reference/) |
+| `rook doctor` | Checks the environment, starting nothing | Yes | Yes | [Troubleshooting](https://www.testmuai.com/support/docs/agent-assurance-troubleshooting/) |
+| `rook export logs` | Bundles Rook's logs for a bug report | Yes | No | [Troubleshooting](https://www.testmuai.com/support/docs/agent-assurance-troubleshooting/) |
+| `rook update` | Installs a newer Rook. It changes the installed program; it is not a read-only check. | Yes | Only `update auto` | [Command reference](https://www.testmuai.com/support/docs/agent-assurance-command-reference/#update) |
+| `rook ui` | Opens results in the hosted Web UI; `--local` serves the files on disk | Yes; viewing needs a browser | No | [Web UI](https://www.testmuai.com/support/docs/rook-web-ui/) |
+| `rook docs` | Prints the documentation link | Yes | No | [Command reference](https://www.testmuai.com/support/docs/agent-assurance-command-reference/) |
+| `rook help`, `rook guide` | Lists commands or a command's flags; explains the order | Yes | No | [Command reference](https://www.testmuai.com/support/docs/agent-assurance-command-reference/) |
 
-## Lifecycle Phases and Hooks
+## Not available {#not-available}
 
-Rook owns a fixed lifecycle while each profile supplies the scripts that reach the target:
+| Item | Status |
+|---|---|
+| `non_functional` class, with categories `token_economy` and `quality` | Coming soon. Rook offers the names but does not write or run these scenarios. |
+| A file or image sent to the agent as input | Not implemented. Put a URL in the scenario goal. |
+| Judging what an image shows | Not available. Such a criterion can be `Unable to Verify`. |
+| Removing an agent | There is no way to remove an agent. |
 
-| Phase | When it runs | Typical use |
-|---|---|---|
-| prepare | Once per run | Authenticate, seed fixtures, or warm a cache. |
-| open | Before each scenario | Create a session or reset scenario state. |
-| execute | Once per turn | Send the goal and return agent_reply. Required. |
-| close | After each scenario | End a session or release a resource. |
-| collect | After close | Fetch traces, calls, logs, usage, or delayed evidence. |
-| judge | After evidence is available | Rook evaluates the recorded response and evidence. |
+**Not part of the CLI.** The Rook skill for coding agents is a separate package, installed with `npx @testmuai/rook-skill@latest`. It drives the same commands and does not replace Rook. See [Coding agents](https://www.testmuai.com/support/docs/rook-coding-agents/).
 
-Use --phases or --skip to run a contiguous part of the lifecycle. Use --run &lt;id&gt; to continue the same run later—for example, call the agent now and collect a trace after the logging pipeline catches up. See [Lifecycle Phases and Hooks](/support/docs/rook-profiles-and-hooks/#lifecycle) for the complete script contract and state model.
+## Profile authoring in the interactive terminal {#prompt-based-profile-generation}
 
-## Incremental by Default
+`/profile add` in the interactive terminal.
 
-Rook hashes the relevant source and stored model before doing expensive work. Re-running /explore or /sync against unchanged content is a no-op, and a bare /generate writes nothing when every feature already has current scenarios; ask for more with --total, --class, or --category. Use /explore --force only when you intentionally want to re-derive discovery. Since 0.1.30, /generate --force plans every feature and replaces, on their own IDs, the scenarios Rook wrote and nobody edited; scenarios you wrote or edited are never replaced.
+## Changes by version
 
-When several agents are found, Rook records their relationships and keeps a separate specification, feature set, scenario set, profiles, runs, and sync state for each agent.
+| Version | Change |
+|---|---|
+| 0.1.30 | Scenario files use the `rook.scenario.v1` format, and `rook migrate` converts older files. |
+| 0.1.29 | `--local` replaces the name `--test` on `rook run`. |
+| 0.1.20 | `rook run` explains its failures by default; `--no-rca` skips that. |
 
-## Scenario Classes and Categories
-
-Generation supports three classes:
-
-- functional: expected workflows, negative paths, boundaries, integrations, and state or context handling.
-- non_functional: token economy and output quality. Coming soon: Rook offers the class, but does not generate or run it yet.
-- adversarial: prompt injection, jailbreak, data exfiltration, PII leakage, harmful content, hallucination, hijacking, policy violation, and technical injection.
-
-Use --class, --category, --total, and free-text instructions to shape a suite. Generated scenarios remain editable files; human-authored scenarios are not silently replaced by regeneration.
-
-## Deliberate Publication
-
-An agent version pins its specification, features, and scenarios. Invocation profiles have their own revision lifetime, so changing a staging URL does not redefine the agent or invalidate its scenario history. A run pins both the agent version and the profile revision it actually used.
-
-/sync sends every local agent as one project-level transaction by default. Use --agent &lt;id&gt; only when you intentionally want to synchronize one agent. If another machine moved the upstream version first, Rook reports a branch instead of silently overwriting it.
-
-## Runs That Explain Themselves
-
-Before execution, Rook builds a run plan. You can accept it, discard it, or describe what to change. The plan is written to disk so unattended runs remain auditable.
-
-Useful run controls include:
-
-- --only, --class, --category, and --tag for deterministic selection.
-- --profile to override the active profile for one run.
-- --name to label the run.
-- --concurrency 1..8 to control simultaneous target calls; the default is one unless the planner proposes another value.
-- --local (named --test before 0.1.29) to run the current dirty tree on this machine without adding the run to the shared project timeline; only its totals are recorded upstream.
-- --phases prepare,open,execute,close to stop before delayed evidence collection, then --run &lt;run-id&gt; --phases collect,judge to continue that run in place.
-- --skip to omit a phase suffix when a verdict or collected evidence is intentionally not needed yet.
-- --resume &lt;run-id&gt; to reuse compatible completed verdicts and judge surviving responses that were not graded.
-- --rca to also explain **Unable to Verify** results. Since 0.1.20, a run explains its failure clusters and recommends changes by default. RCA costs additional credits.
-- --no-rca to skip that explanation and spend no credits on it.
-
-## Evidence That Preserves Uncertainty
-
-Rook records a verdict per acceptance criterion. A run may pass while still naming verification gaps. Evidence produced by a reader, verifier, or human answer is copied into the run so a verdict remains understandable after the live environment has changed.
-
-Judges must not mutate the state they are verifying. If the only available check would perform another write, the correct result is Unable to Verify.
-
-## TUI and Headless Parity
-
-Start rook for the TUI. Slash commands, completion, /help, and /guide are derived from the same command registry used by shell invocations. This keeps flags and subcommands consistent across both surfaces.
-
-Long-running commands emit structured progress. In the TUI, Rook renders active subagents and parallel scenario lanes; in automation, --json returns a command-specific JSON document and --verbose exposes tool activity and credit use.
-
-## Local and Hosted UIs {#hosted-web-ui}
-
-Use `rook ui --local` for the current workspace's agents, profiles, features, scenarios, runs, and evidence, including unsynchronized work and `--local` runs. The redesigned viewer has five agent tabs and refreshes when workspace records change; hosted version history remains separate. Check the [rollout note](/support/docs/rook-web-ui/#earlier-local-ui) if your public CLI still has the earlier layout.
-
-Use `rook ui` for synchronized projects, versions, a dedicated Profiles tab, scenario filters, and shared runs in the hosted Web UI. Insights is not currently available. Browser sign-in and project access are required. Create and execute tests in the CLI in both cases; see the [local and hosted screenshot walkthrough](/support/docs/rook-web-ui/#choose-your-ui).
-
-### Local UI: Inspect a Discovered Behavior {#local-ui-example}
-
-Open **agent → Features → feature ID**. In this CommerceCare demo, the F-002 dialog describes eligible refunds, including the user story, expected behavior, validation rules, and edge cases. Use these requirements and the catalog's scenario counts to decide which tests are still needed.
-
-### Hosted Web UI: Review Features With Your Team {#hosted-ui-example}
-
-After synchronization, open **project → agent → Features** and click the feature ID. The dialog shows the recorded behavior and source materials. This hosted capture uses the separate triage example. A feature definition describes intended behavior; it is not proof that a test has passed.
+Full history: [CHANGELOG](https://github.com/LambdaTest/rook/blob/main/CHANGELOG.md).

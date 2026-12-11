@@ -1,6 +1,7 @@
 FROM debian:bookworm-slim
-ARG ROOK_VERSION=0.1.30
-RUN apt-get update && apt-get install -y --no-install-recommends \
+ARG ROOK_VERSION
+RUN : "${ROOK_VERSION:?Pass --build-arg ROOK_VERSION=<version>}" \
+    && apt-get update && apt-get install -y --no-install-recommends \
     bash ca-certificates curl jq tar gzip git \
     && curl -fsSL https://raw.githubusercontent.com/LambdaTest/rook/main/install.sh \
        -o /tmp/install-rook.sh \

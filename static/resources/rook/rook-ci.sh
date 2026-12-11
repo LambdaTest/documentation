@@ -23,8 +23,9 @@ expected=$(jq -en --arg ids "$ROOK_SCENARIO_IDS" '
   if ($list | unique | length) == ($list | length)
   then ($list | length) else error("Duplicate scenario IDs") end')
 for dependency in rook jq tar; do command -v "$dependency" >/dev/null; done
-agent_dir=".testmuai/rook/projects/$ROOK_PROJECT_ID/agents/$ROOK_AGENT_ID"
-test -d "$agent_dir" || { echo "Missing committed agent definitions: $agent_dir" >&2; exit 1; }
+# The project folder is <project-id> or <project-name>--<project-id>.
+agent_dir=$(ls -d .testmuai/rook/projects/*"$ROOK_PROJECT_ID"/agents/"$ROOK_AGENT_ID" 2>/dev/null | head -n 1 || true)
+test -d "$agent_dir" || { echo "Missing committed agent definitions for project $ROOK_PROJECT_ID, agent $ROOK_AGENT_ID" >&2; exit 1; }
 
 results=${ROOK_RESULTS_DIR:-rook-results}
 mkdir -p "$(dirname "$results")"
@@ -55,7 +56,7 @@ done <<< "${ROOK_ALLOW_RULES:-}"
 
 run_code=0
 rook "${run_args[@]}" --json > "$results/run.json" || run_code=$?
-# Exit 2 (Rook 0.1.26 and later): the run finished and a scenario failed. Read
+# Exit 2: at least one scenario is Fail, whether or not the run halted. Read
 # that run's report below; the job still fails.
 if test "$run_code" -ne 0 && test "$run_code" -ne 2; then
   echo "Rook command failed (exit $run_code); inspect stderr and retained evidence." >&2
