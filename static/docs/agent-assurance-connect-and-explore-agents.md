@@ -72,7 +72,7 @@ rook explore . --yes
 rook agent | grep '^\*'
 ```
 
-**Expect:** exit code `0`. stdout: a line that starts with `written:`, then a line that starts with `*` and names your agent. Exit code `1` from `grep` means no agent was registered: explore itself exits `0` either way.
+**Expect:** exit code `0`. stdout: a line that starts with `written:`, then a line that starts with `*` and names your agent. Exit code `1` from `grep` means no agent is active: none was registered, or explore found several and nobody was there to pick one (then run `rook agent use "<agent-id>"`). Explore itself exits `0` either way.
 
 **The headless limit.** With nobody to ask, Rook registers only an agent that a file declares. For anything else it prints `below the floor, not accepted`. No flag overrides that.
 

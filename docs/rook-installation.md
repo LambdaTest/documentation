@@ -287,7 +287,7 @@ Rook reads only scenario files in the `rook.scenario.v1` format, which release 0
 
    **Expect:** stdout: a JSON preview. Nothing is written. Then stop for a human to review. The other route is to run `rook migrate --yes --json` on a branch and have the diff reviewed before merge.
 
-   In both forms, exit code `1` with `left to fix by hand` means Rook left some files unchanged. It lists each file with the reason. Edit the file until that reason is gone, then run the command again ([Upgrade old files](/support/docs/agent-assurance-scenarios/#upgrade-old-files)).
+   In both forms, exit code `1` means Rook left some files unchanged. The text form says `left to fix by hand`; `--json` has `left_to_fix` and, for each such file, `action: "fix"` with a `reason`. Edit the file until that reason is gone, then run the command again ([Upgrade old files](/support/docs/agent-assurance-scenarios/#upgrade-old-files)).
 
 3. Review and commit.
 

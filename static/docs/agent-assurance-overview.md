@@ -79,7 +79,7 @@ Each row has one page. Commands are in the form that works with no terminal. `--
 4. `rook agent use`: pick which agent, if it found several. Check: `rook agent` marks the active one with `*`.
 5. `rook generate`: write scenarios, functional and adversarial. Check: with `--json`, `"ok": true` and ids in `written`.
 6. `rook profile add`: say how to reach the agent. Rook writes the script and runs it. Check: `rook profile test <profile-id>` prints `verified`.
-7. `rook sync`: copy the project to the Rook service. A run needs it, unless you pass `--local`. Check: a line ending `agent(s) recorded`.
+7. `rook sync`: copy the project to the Rook service. A run needs it, unless you pass `--local`. Check: exit code `0` and a line containing `agent(s)`; a first sync ends `agent(s) recorded`.
 8. `rook run`: call the agent with each scenario and grade what comes back. Check: with `--json`, `"ok": true` and `"halted": false`.
 
 After the run, `rook report` prints what it found.

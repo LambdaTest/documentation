@@ -131,13 +131,15 @@ Install and sign in first.
 A pin stops a new release from changing a job nobody reviewed. Set `ROOK_VERSION` to the version you rehearsed with (`rook --version`). Version numbers are in the [changelog](https://github.com/LambdaTest/rook/blob/main/CHANGELOG.md).
 
 ```bash
+set -euo pipefail
+: "${ROOK_VERSION:?set ROOK_VERSION}"
 curl -fsSL https://raw.githubusercontent.com/LambdaTest/rook/main/install.sh \
-  | bash -s -- --version "${ROOK_VERSION:?set ROOK_VERSION}" --dir "${RUNNER_TEMP:-/tmp}/rook-bin"
+  | bash -s -- --version "$ROOK_VERSION" --dir "${RUNNER_TEMP:-/tmp}/rook-bin"
 export PATH="${RUNNER_TEMP:-/tmp}/rook-bin:$PATH"
 rook --version
 ```
 
-**Expect:** exit code `0`. stdout: the version in `ROOK_VERSION`. Unset, it stops the block before any install.
+**Expect:** exit code `0`. stdout: the version in `ROOK_VERSION`. Unset or empty, the second line stops the block before any install.
 
 See [installer options](/support/docs/rook-installation/#install-with-the-shell-installer) and [network hosts](/support/docs/agent-assurance-technical-security/#network-hosts).
 

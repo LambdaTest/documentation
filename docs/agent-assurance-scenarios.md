@@ -478,6 +478,7 @@ rook migrate --json
 | `it has no goal or setup message to send` | Add a `goal` |
 | `it has no acceptance criterion with a statement` | Give a criterion a `statement` |
 | `its schema is ..., neither absent nor rook.scenario.v1` | Remove the `schema` line if the file is old, or move the file out of the folder |
+| Any other reason | The file is a symbolic link, or is already labelled `rook.scenario.v1` and is not valid. Fix what the reason names. |
 
 These old keys are gone. A `rook.scenario.v1` file that has one is refused, with the key named:
 

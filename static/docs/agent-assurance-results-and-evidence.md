@@ -364,12 +364,11 @@ The cause is the top-level `reason` in `rook run --json` when `halted` is `true`
 Resume carries finished work into a new run, calls your agent and spends credits.
 
 ```bash
-RUN_ID=$(jq -er '.run_id' rook-run.json)
 run_code=0
-rook run --resume "$RUN_ID" --yes --concurrency 1 --json -- "finish what the earlier run did not complete" > rook-resume.json || run_code=$?
+rook run --resume "<run-id>" --yes --concurrency 1 --json -- "finish what the earlier run did not complete" > rook-resume.json || run_code=$?
 ```
 
-This reads the run ID from the halted run's saved output, `rook-run.json`. A run whose process was killed may have no saved report, so do not rely on `rook report` here.
+The run ID is the name of the halted run's folder ([find run IDs](https://www.testmuai.com/support/docs/agent-assurance-run-tests/#run-selected-phases)). A run whose process was killed prints no JSON and may have no saved report, so take the ID from the folder, not from `rook report`.
 
 **Expect:** exit code `0` or `2`. File: `rook-resume.json` with `halted` and `report.totals.carried_forward`.
 

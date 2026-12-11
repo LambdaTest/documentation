@@ -152,7 +152,7 @@ cat .testmuai/rook/projects/*/agents/refund-desk/scenarios/*.yaml
 rook sync
 ```
 
-**Expect:** exit code `0`. stdout: a line that ends with `agent(s) recorded`.
+**Expect:** exit code `0`. stdout: on a first sync, a line that ends with `agent(s) recorded`. A repeat sync prints `already current` or `already recorded` counts.
 
 A price plan without hosted storage, such as Starter, refuses sync: exit code `1`, and stderr is `Not available on your Agent Assurance plan.` Then add `--local` in step 10 ([plan refusals](https://www.testmuai.com/support/docs/agent-assurance-troubleshooting/#plan-refusals)).
 
