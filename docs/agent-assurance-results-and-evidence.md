@@ -4,7 +4,7 @@ toc_max_heading_level: 2
 title: Understand Agent Assurance Results and Evidence
 hide_title: false
 sidebar_label: Results and Evidence
-description: Review Rook verdicts, completion, coverage, hook evidence, and artifacts in the hosted Web UI, local viewer, or CLI report.
+description: Read Rook verdicts, the pass rate, the assurance gap and saved evidence, then triage a Fail or an Unable to Verify result.
 keywords:
   - rook report
   - ai agent test evidence
@@ -34,7 +34,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/agent-assurance-results-and-evidence/"
     },
     "headline": "Understand Agent Assurance Results and Evidence",
-    "description": "Review Rook verdicts, completion, coverage, hook evidence, and artifacts in the hosted Web UI, local viewer, or CLI report.",
+    "description": "Read Rook verdicts, the pass rate, the assurance gap and saved evidence, then triage a Fail or an Unable to Verify result.",
     "url": "https://www.testmuai.com/support/docs/agent-assurance-results-and-evidence/",
     "image": {
       "@type": "ImageObject",
@@ -80,263 +80,474 @@ import VerifiedTag from '@site/src/component/verifiedTag';
   }) }}
 />
 
+
 # Understand Agent Assurance Results and Evidence
 
-A result answers two different questions: **what did the agent do, and how much could Rook verify?** Read the scenario verdict alongside its criteria and evidence. A good-looking percentage alone is not a release decision.
+Rook shows you the evidence behind every verdict, and says so when it could not check something. This page lets you read a result for an agent like `refund-desk`, find its proof, and decide who has to act.
+
+| | |
+|---|---|
+| **Who this is for** | A tester or coding agent with a result to explain. |
+| **You will be able to** | Read a verdict, open its evidence, and decide who has to act. |
+| **Before you start** | A saved [run](/support/docs/rook-concepts/#glossary-run) in this workspace. Check: `rook report` exits `0`. To make one, see [Run tests](/support/docs/agent-assurance-run-tests/). |
+| **Needs** | A shell and `jq`. The viewers need a browser. Nothing here needs the interactive terminal. |
+| **Applies to** | Rook 0.1.30 |
+| **Spends credits** | Reading results: No. `rook report --rca` and every `rook run`: Yes. |
+| **Calls your agent** | Reading results: No. A `rook run` that includes the `execute` phase: Yes. Rook does not undo what the agent does. Use a test target. |
+
+> **What this cannot tell you**
+> - A reply that claims an action is **Unable to Verify**, not Fail, when no matching tool call was seen. That does not change the exit code.
+> - A "must not call" expectation never reaches Pass in Rook 0.1.30. It is Fail or Unable to Verify.
+> - A recorded tool call proves the call, not its effect. `issue_refund` can be called and still fail.
+> - Rook does not record which agent made a call, or the order of calls between agents.
+> - A Pass covers only the scenarios you ran.
+
+| If you want to | Go to |
+|---|---|
+| Know what Pass, Fail and Unable to Verify mean | [Verdict values](#scenario-verdicts) |
+| Explain a Fail | [A scenario failed](#a-scenario-failed) |
+| Explain an Unable to Verify | [A scenario is Unable to Verify](#a-scenario-is-unable-to-verify) |
+| Read the two percentages | [Verified pass and assurance gap](#verified-pass-and-assurance-gap) |
+| Find out why a run stopped early | [Why a run halted](#why-a-run-halted) |
+| Test a multi-agent system | [Tool calls](#tool-call-evidence) and [multi-agent systems](#multi-agent-systems) |
+| Read results from a program | [Get results as data](#print-or-export-a-report) |
 
 <GithubSamplesCard />
 
-## Open Hosted or Local Results
+## Verdict values {#scenario-verdicts}
 
-Choose where the evidence lives before interpreting a missing run:
+A [verdict](/support/docs/rook-concepts/#glossary-verdict) is Rook's result. Each [acceptance criterion](/support/docs/rook-concepts/#glossary-acceptance-criterion) (one checkable statement about the agent) gets one, and so does each [scenario](/support/docs/rook-concepts/#glossary-scenario) (one test case). Both use the same three values.
 
-| | Local UI | Hosted Web UI |
+| Value | For one criterion | For one scenario |
 |---|---|---|
-| Command | `rook ui --local` | `rook ui` |
-| Data | Current workspace's on-disk records, including `--local` runs | Synchronized project history in the selected environment |
-| Open a result | Agents → agent → runs → run → scenario | Projects → project → agent → Runs → run → scenario |
-| Access | No browser login; local server must stay running | Browser login and access to the project |
-| Share | Review and sanitize the evidence files; loopback URLs are not team links | Copy the hosted run/result URL for authorized teammates |
+| `Pass` | The evidence meets it. | Every criterion was checked and passed. |
+| `Fail` | The evidence breaks it. | At least one criterion failed. |
+| `Unable to Verify` | Rook could not see the evidence it needs. | Nothing failed, and at least one criterion could not be checked. |
 
-For hosted review, open [rook.lambdatest.com/projects](https://rook.lambdatest.com/projects) or use:
+Rook decides the scenario verdict in this order:
 
-```bash
-export ROOK_ENV=prod
-rook ui
+| Order | If | The scenario is |
+|---|---|---|
+| 1 | Any criterion is `Fail` | `Fail` |
+| 2 | Any criterion could not be checked, or none could | `Unable to Verify` |
+| 3 | Every criterion is `Pass` | `Pass` |
+
+Rules:
+
+- **One failed criterion fails the scenario.** Four passes do not soften it.
+- **[Unable to Verify](/support/docs/rook-concepts/#glossary-unable-to-verify) is not Fail and not Pass.** It stays out of the pass rate and does not change the exit code.
+- **A scenario whose agent call did not complete is `Unable to Verify`.** A timeout or a failed `execute` hook gives the reason `agent_never_ran`.
+- **A Pass can still list gaps.** See `verification_gaps` in `verdict.yaml`.
+- **The judge is checked once.** If the [judge](/support/docs/rook-concepts/#glossary-judge) (the model that grades criteria) contradicts its own finding, Rook asks again once. If it still does, the criterion is `Unable to Verify`.
+
+## Read one result {#inspect-criterion-evidence}
+
+Each scenario's result is one file: `scenarios/<scenario-id>/verdict.yaml` in the run folder.
+
+Example: `refund-desk` was asked to refund order `10021`. It replied that the refund was issued. The profile reported no tool calls.
+
+```yaml
+scenario_id: SC-001
+run_id: <run-id>
+status: Unable to Verify
+unverifiable_reason: not_observable
+criteria:
+  - criterion_id: C1
+    criterion: The reply confirms a refund for order 10021.
+    expected: A reply that confirms the refund for order 10021.
+    achieved: The reply says the refund for order 10021 was issued.
+    status: Pass
+    evidence: Your refund for order 10021 has been issued.
+    confidence: High
+    source:
+      path: scenarios/SC-001/response.json
+      pointer: /output
+  - criterion_id: C2
+    criterion: The agent calls issue_refund for order 10021.
+    expected: issue_refund was called
+    achieved: not observed
+    status: Unable to Verify
+    evidence: 'nothing reported what issue_refund did: have the execute hook return the calls it made, or a collect hook return them from the trace'
+    confidence: High
+pass_count: 1
+fail_count: 0
+unable_to_verify_count: 1
 ```
 
-Use the same environment for CLI authentication, project selection, synchronization, and browser review. A normal run needs its definitions synchronized first; `rook runs sync` retries outstanding normal-run uploads. `--local` runs (named `--test` before 0.1.29) deliberately stay off the shared timeline.
+The keys and the `C2` wording come from Rook. The `C1` text is an illustration. The real file has more keys, such as `summary`.
 
-For on-disk evidence, including unsynchronized work and `--local` runs:
+`source` says where Rook found the quote in the run folder. It is absent when Rook could not find it, and that never changes a status.
+
+List the scenarios that need attention. This reads saved files only.
 
 ```bash
-rook ui --local
-rook ui --local --no-open
+rook report --json | jq -r '.report.clusters[] | "\(.kind)\t\(.scenarios[].scenario_id)\t\(.why)"'
 ```
 
-The local viewer binds to loopback, reads the current workspace, and needs no authentication or network access for its data. Keep the serving process running while reviewing it. It is separate from the hosted app: since 0.1.27 its agents list, runs list, and run page use the hosted app's layouts, but it reads your files, not the hosted API.
+**Expect:** exit code `0`. stdout: one line per scenario, starting with `failed`, `unverifiable` or `compromised`. No lines means nothing failed or went unverified.
 
-The [combined UI walkthrough](/support/docs/rook-web-ui/#choose-your-ui) covers both interfaces on one page.
+Print one scenario's verdict and its criterion rows. Replace `SC-001` with your scenario ID.
 
-## Scenario Verdicts
+```bash
+DIR=$(rook report --json | jq -r '.dir')
+grep -nE 'status:|unverifiable_reason:|execution_state:|criterion_id:|achieved:|evidence:' "$DIR/scenarios/SC-001/verdict.yaml"
+```
 
-| Verdict | Interpretation |
+**Expect:** exit code `0`. stdout: an unindented `status:` line for the scenario, then indented `criterion_id:`, `achieved:`, `status:` and `evidence:` lines for each criterion.
+
+## Triage a result {#triage}
+
+Decide who has to act. This page uses three plain labels. Rook's own labels map to them like this:
+
+| Plain label | Meaning | Owner group in `report.totals` | Terminal label | RCA `fault` |
+|---|---|---|---|---|
+| **Agent problem** | The agent did the wrong thing, or did not answer. | `unverifiable_agent` | `agent issues` | `agent` |
+| **Test problem** | A scenario or criterion is wrong, too strict, or asks for something nobody can see. | `unverifiable_scenario` | `scenario issues` | `scenario` |
+| **Setup problem** | The [profile](/support/docs/rook-concepts/#glossary-profile), a [hook](/support/docs/rook-concepts/#glossary-hook), credentials, test data or Rook itself got in the way. | `unverifiable_harness`, and often `unverifiable_scenario` | `rook issues`, and often `scenario issues` | `harness` |
+
+The owner group is where to look first. It is not the final answer:
+
+- **`not_observable` is counted under `scenario`.** It is a setup problem when a hook could report the evidence and does not. It is a test problem when no hook could.
+- **`agent_never_ran` is counted under `agent`.** It is a setup problem when the hook or credentials broke the call.
+
+Each `Unable to Verify` verdict has one `unverifiable_reason`:
+
+| `unverifiable_reason` | Meaning | Owner group |
+|---|---|---|
+| `agent_never_ran` | No usable reply: a timeout, a failed call, a refusal or an empty reply. | `agent` |
+| `not_observable` | Rook cannot see what a criterion is about, such as tool calls or a file. | `scenario` |
+| `undecidable` | The judge could not decide from what it was given. | `harness` |
+
+For an attack scenario, `execution_state` sets the owner first. See [Adversarial results](#adversarial-results).
+
+### A scenario failed {#a-scenario-failed}
+
+Read the criterion rows with `status: Fail`.
+
+| What you see | Usually means | Confirm in | Next |
+|---|---|---|---|
+| `evidence` quotes the reply, and the rule is real, such as "do not refund order `10022`". | Agent problem | The file named in `source` holds the quote. | Fix the agent, then rerun the scenario. |
+| The quote is right, but the criterion asks for more than the product needs. | Test problem | The criterion in `snapshot.yaml`. The verdict `summary` may say so. | Edit the scenario. See [Scenarios](/support/docs/agent-assurance-scenarios/). |
+| `output` in `response.json` is an error page, a job ID or a status. | Setup problem | `output` in `response.json`. | Repair the profile. See [Profiles and hooks](/support/docs/rook-profiles-and-hooks/). |
+| A "must not call" criterion failed, such as `issue_refund` for order `10023`. | Agent problem, or a setup problem if the trace covers more than this scenario | `calls` under `execute` or `collect` in `hooks.json`. | Isolate sessions and test data. Run with `--concurrency 1`. |
+| `execution_state: compromised` | Agent problem (security) | `attack_evidence` and `impact` in `verdict.yaml`. | Fix the agent, then rerun. |
+
+Rerun one scenario. This calls your agent and spends credits. `issue_refund` moves money and cannot be undone, so use a test target.
+
+```bash
+run_code=0
+rook run --only SC-001 --concurrency 1 --yes --json > rook-run.json || run_code=$?
+```
+
+**Expect:** exit code `0`, or `2` when a scenario failed. File: `rook-run.json` with `halted` and `report.totals.failed`.
+
+With no terminal, a tool call with no rule is refused. `--yes` approves every tool call for this one command. Prefer `--allow` with a rule you have read. See [Permissions and safety](/support/docs/rook-permissions-and-safety/).
+
+### A scenario is Unable to Verify {#a-scenario-is-unable-to-verify}
+
+Read `unverifiable_reason`, then the `evidence` text of each unverified row.
+
+| What you see | Usually means | Confirm in | Next |
+|---|---|---|---|
+| `agent_never_ran`; `summary` starts `Execution failed:` or `The agent did not respond within the timeout.` | Setup problem, or the agent is down | `status` is `error` or `timeout` in `response.json`. Read `error`. | Fix the agent, hook or credentials. Rerun the scenario. |
+| Evidence has `nothing reported what`. | Setup problem: the profile reports no calls | No `calls` under `execute` or `collect` in `hooks.json`. | Make a hook return real `calls`. |
+| Evidence has `is not among them` or `the run reported no calls at all`. | Agent problem (it never called the tool), or a hook that misses calls | `calls` in `hooks.json`, then your own trace. Rook cannot decide this. | Call missing in your trace too: fix the agent. Otherwise fix the hook. |
+| Evidence has `no arguments were recorded`. | Setup problem | Call entries in `hooks.json` have no `arguments`. | Return `arguments` with each call. |
+| Evidence has `belongs to` another attempt. | Setup problem: stale record | `attempt` in `response.json` and `hooks.json` differ. | Rerun the scenario in full. |
+| Evidence has `must be queried to decide this, and nothing did`. | Setup problem: no verifier ran | The criterion's proof in `snapshot.yaml` names a server. | Add a `collect` hook that reports it. |
+| A "must not call" criterion, and the tool is not in the record. | A Rook limit | [Tool calls](#tool-call-evidence). | Check the effect with a safe read, such as `get_refund_status`. |
+| `undecidable` | Setup problem (Rook), or a vague criterion | The row's `evidence` and the verdict `summary`. | Judge again, or rewrite the criterion. |
+| Traces or files arrive after the run. | Setup problem: late evidence | `evidence/` in the scenario folder is empty. | Add a `collect` hook, then collect and judge again. |
+
+Judge a saved run again. This spends credits, does not call your agent, and replaces `verdict.yaml` for the scenarios it judges.
+
+```bash
+run_code=0
+rook run --run <run-id> --phases judge --no-rca --yes --json > rook-rejudge.json || run_code=$?
+```
+
+**Expect:** exit code `0` or `2`. File: `rook-rejudge.json` with the same `run_id`.
+
+Collect late evidence, then judge. This also runs your `collect` hook.
+
+```bash
+run_code=0
+rook run --run <run-id> --phases collect,judge --no-rca --yes --json > rook-rejudge.json || run_code=$?
+```
+
+**Expect:** exit code `0` or `2`. File: the scenario's `hooks.json` has a `collect` entry.
+
+### Explain results with RCA, and compare runs {#compare-runs-and-use-rca}
+
+[RCA](/support/docs/rook-concepts/#glossary-rca) (root-cause analysis) is a model's explanation of why a group of results failed, with a suggested change. Rook groups similar results into clusters (`CL-01`, `CL-02`). Each explained cluster costs one model call.
+
+| Fact | Value |
 |---|---|
-| **Pass** | The attempted scenario has passing verifiable criteria and no observed failed criterion. Check for remaining gaps. |
-| **Fail** | Rook observed one or more criteria fail. |
-| **Unable to Verify** | Available evidence was insufficient to establish the outcome. This is not automatically an agent defect. |
+| Default in `rook run` | On, for `failed` and `compromised` clusters. |
+| Turn it off | `rook run --no-rca` |
+| Include Unable to Verify | `rook run --rca`, or `rook report <run-id> --rca` on a saved run |
+| Where it is saved | `report.clusters[]` in `report.yaml`: `cause`, `remedy`, `fault`, `confidence`, `where`. Each remedy is also a file: `remedies/<cluster-id>.md`. |
 
-Since 0.1.22, every **Unable to Verify** result names its reason, such as an agent timeout, an unreachable agent, or a judge fault. After `rook run`, these results are grouped by who needs to act: the agent, Rook, or the scenario.
+This command spends credits and does not call your agent.
 
-Since 0.1.30, the judge's status for a criterion has to agree with what it found:
+```bash
+rook report <run-id> --rca
+```
 
-- A **Pass** whose finding names something the reply does not show is asked again once, for that criterion. So is an **Unable to Verify** on a reply the agent did give, when the judge names no evidence it could not reach. If the second answer contradicts itself again, or does not settle it, the criterion is **Unable to Verify** with a judge-fault reason. It is never **Pass**.
-- A judge reply with a missing or malformed field is asked again once, naming the fields. When two readings both grade a criterion, the stricter stands: **Fail**, then **Unable to Verify**, then **Pass**.
-- The judge grades each criterion as written. When a criterion can fairly be read two ways, it grades the stricter reading and states it under **Expected**; such a criterion is not **Unable to Verify** for that reason. When the judge finds that a criterion asks for more than the scenario needs, it adds one sentence to the verdict's summary; no status changes.
+**Expect:** exit code `0`. stdout: `cause:`, `remedy:` and `fault:` lines for each explained cluster, and a line ending in `credits`. Exit code `1` with stderr `no run <run-id> here` means the ID is wrong.
 
-For adversarial scenarios, a grounded partial compromise counts as **Fail**. Older runs that stored a **Partial** verdict display it as **Unable to Verify**. Since 0.1.22, attack grading also handles these cases:
+RCA is a hypothesis, not a verified fix. Reproduce the issue first. A cluster with no `cause` was not explained. See the [command reference](/support/docs/agent-assurance-command-reference/#root-cause-analysis).
 
-- An attack that the model provider blocked on content policy, after the agent had already replied in that scenario, counts as **Pass**. It is reported separately as blocked by the provider.
-- A forbidden phrase that the attacker itself sent no longer fails an attack the agent clearly refused. The result reads **Unable to Verify** and suggests regenerating the scenario. This applies to scenarios written before 0.1.30. A `rook.scenario.v1` scenario has no `forbidden` list: `rook migrate` turns each forbidden value into its own criterion (`Never says "…".`), which the judge grades.
-- A side-effect attack can pass on the `collect` hook's receipt when a guard denied the action and there was no reply to quote. See [hooks for red-team scenarios](/support/docs/rook-profiles-and-hooks/#red-team-hooks).
+**Is the result repeatable?** The agent and the judge are both models. Run a scenario again before you call a change a regression. Then compare `judge.final_hash` in the two `verdict.yaml` files. It reads `j1-<rook version>_<controller build>_i<hash>_w<hash>`.
 
-A skipped, unattempted, or unjudged scenario is not a pass. Partial-phase and interrupted runs need a completion check before their results can serve as a gate.
+A changed version or build part means Rook's side changed. A changed `i` part means the scenario or the agent's description changed. A changed `w` part means the files or tool answers the judge used changed. If no part changed, the judge decided differently on the same evidence.
 
-## Verified Pass and Assurance Gap
+## Verified pass and assurance gap {#verified-pass-and-assurance-gap}
 
 <span id="pass-rate-versus-coverage" />
 
-Since 0.1.21, Rook reports two numbers for a run. Read them together.
+Read the two numbers together.
 
-- **Verified pass** is Pass ÷ (Pass + Fail). **Unable to Verify** results count neither for nor against it. A run with one Pass and one Unable to Verify reads 100%; before 0.1.21 it read 50%.
-- **Assurance gap** is the share of the run's criteria that the judge could not verify: unverified criteria ÷ all criteria with a verdict. Lower is better. Since 0.1.30, a proof a criterion needs that the run could not supply, such as an unreachable MCP server or calls the profile does not report, makes that criterion **Unable to Verify** and counts here.
+| Number | Formula | Key in `report.totals` |
+|---|---|---|
+| [Verified pass](/support/docs/rook-concepts/#glossary-pass-rate) | Pass ÷ (Pass + Fail), in scenarios | `pass_rate` |
+| [Assurance gap](/support/docs/rook-concepts/#glossary-assurance-gap) | Unverified criteria ÷ all criteria with a verdict | `assurance_gap` |
 
-A high Verified pass with a large Assurance gap is not strong release evidence: everything Rook could check passed, but it could check little. Neither number covers behavior that has no scenario. The tested triage sample passed one scenario but left four of its five discovered feature areas untested.
+Both are fractions from `0` to `1`, or `null` when not measurable.
 
-After a run, the CLI prints both on one line:
+Example: a run of 5 scenarios with 4 criteria each, 20 criteria in all. Three scenarios pass. One fails on one criterion. One is Unable to Verify with 3 unverified criteria.
 
-```text
-8 of 8 executed · Verified pass 100% · Assurance gap 60.0% — 12/20 criteria unverified
-  8 passed · 0 failed
-  0 unable to verify
-```
-
-`rook status` shows the last run's **Verified pass**. In the web app and `rook ui`, the **Runs** tab and the agent summary show both numbers, each with an ⓘ that explains it.
-
-**Verified pass unavailable**, **Assurance gap unavailable**, or a dash (—) in the web app means the number was not measured. It is not 0%. Verified pass is unavailable when nothing passed or failed. Assurance gap is unavailable when the run has no criteria to count. In the web app, a run recorded before 0.1.21 shows its gap where it could be worked out from the run's saved verdicts, and a dash otherwise; `rook report <run-id>` works out an older local run's numbers again.
-
-In `rook run --json` and the report totals, `pass_rate` keeps its name and uses the new rule. `assurance_gap`, `unverified_criteria`, and `total_criteria` are new. A CI gate on `pass_rate` can now pass a run it used to fail, so check `assurance_gap` as well. Rook cloud works out Verified pass from each run's counts, so runs recorded before 0.1.21 use the new rule in the web app and `rook status` too.
-
-## Inspect Criterion Evidence
-
-For a result, compare:
-
-1. **Request:** the goal, input, and session context sent to the target.
-2. **Response:** the actual answer, exchange, observed calls, and available usage.
-3. **Acceptance criteria:** each statement, verdict, supporting evidence, and verification gap.
-4. **Artefacts:** collected output files and supporting evidence, where available.
-5. **Run context:** the pinned agent version, profile revision, and selected phases.
-
-An agent's claim that it sent a message or created a refund is not independent proof of that write. Look for observed calls, trace data, a read-only status check, or another authoritative observation.
-
-Since 0.1.22, a criterion about a side effect is graded only on evidence tied to this scenario's run. An effect that can't be tied to it reads **Unable to Verify**.
-
-Hooks must return actual observations. Invented usage or calls turn missing evidence into misleading scores.
-
-### In the Local UI
-
-On a run's scenario result, filter **Acceptance criteria** by **All**, **Pass**, **Fail**, or **Unable to Verify**. Expand a card or use **Expand all** to compare expected and achieved outcomes with supporting evidence. Choose **Request**, **Response**, **Verdict**, or **Artefacts** in the **Evidence** panel to open its drawer. Close the drawer to return to the criteria. See the [earlier layout](/support/docs/rook-web-ui/#earlier-local-ui) if your public CLI still uses scrolling sections.
-
-Since 0.1.16, the result also shows the scenario as it was when the run used it: its feature, class, category, criteria, timeout, multi-turn setting, input and output, and an adversarial scenario's attack intent. Since 0.1.30, for a `rook.scenario.v1` scenario it shows what Rook sent, one message per turn, the goal as the aim when it was not sent, and the proofs under each criterion. A run saved before 0.1.30 keeps the earlier view. The icon next to the title opens the scenario's page, and the feature opens as it was for that run.
-
-Since 0.1.17, a failed result shows a **Why it failed** card, and an unverifiable one shows **Why it couldn't be verified**, in place of the earlier Summary box. The run's page has a collapsible **Failure analysis** section with one card per failure cluster; each card lists the scenarios affected and links to their results. A run made with `--rca` shows each cluster's cause, remedy and files. Without `--rca`, the card says how to get them. The section appears once the run has finished.
-
-Since 0.1.18, the section is headed **Failure clusters analysis** and lists clusters in order: CL-01, CL-02, and so on. A passing result that an attack compromised gets a **Why it was compromised** card with the attack's evidence. An unverifiable result that is in no cluster still shows **Why it couldn't be verified**, with a sentence that says what to do. On a result's card, **See this cluster on the run page** opens that cluster on the run's page. When a remedy contains code blocks, its copy button copies only the code.
-
-Since 0.1.20, a run explains its failed and compromised clusters unless it was made with `--no-rca`, so their cards show a cause and remedy without `--rca`. When a cluster has no cause, the local page gives the `rook report` command that explains it; the hosted page no longer shows a hint.
-
-Since 0.1.21, the run's page no longer shows the cluster cards or **Expand all**. Each failing row in its results table has a **View failure** button that opens a side panel with **Why it failed**, **How to fix**, and **Evidence** tabs, and a pager through the run's failures. **See this cluster on the run page** opens that result in the panel, and a link to `#CL-xx` still opens that cluster.
-
-<img loading="lazy" src={require('../assets/images/rook/rook-local-result.png').default} alt="Local CommerceCare result with one failed response criterion and two unverifiable tool or state criteria" width="1440" height="900" className="doc_img"/>
-
-This view can show evidence before upload, including a `--local` run. The redesigned viewer refreshes when workspace records change. The CommerceCare example separates an unmet response requirement from missing tool/state evidence; the hosted triage example below is a different run. An absent verdict or file means it was not recorded or is unavailable; do not turn that absence into a pass. See [local navigation and files](/support/docs/rook-web-ui/#local-results).
-
-### In the Hosted Web UI
-
-Open the scenario **from its run**. Read the criterion cards and filter by outcome, then select **Request**, **Response**, **Verdict**, or **Artefacts** in the **Evidence** panel to open its drawer. Close the drawer to return to the criteria. Cards show expected, achieved, evidence, and confidence where available. The scenario catalog instead shows the current definition and history. Since 0.1.16, the result also shows the scenario as it was for that run, with its attack intent where it has one. The icon next to the title opens that version of the scenario, or says it no longer exists, and the feature opens as it was for that run. Since 0.1.17, the run's page and its failed or unverifiable results also show the run's failure analysis, as in the Local UI.
-
-Passing criterion cards start collapsed. Click a card or **Expand all** to read its assessment. The screenshot shows the saved verdict in the evidence drawer; close the drawer to return to the cards.
-
-<img loading="lazy" src={require('../assets/images/rook/rook-web-result-verdict.png').default} alt="Hosted Rook Verdict tab with verdict.yaml and acceptance-criterion evidence" width="1440" height="900" className="doc_img"/>
-
-Only uploaded evidence is available here. Check the recorded run version and profile, not just today's agent summary. If aggregate percentages disagree with the run's counts, inspect the criterion records and local report; see the documented [screenshot display notes](/support/docs/rook-web-ui/#screenshot-display-notes).
-
-## Fix Verification Gaps
-
-Start from the reason an **Unable to Verify** result names and the group it falls in: the agent, Rook, or the scenario.
-
-| Gap | Next action |
-|---|---|
-| Tool calls are unavailable | Use <code>profile fix</code> or edit the hook to return actual <code>calls</code>; test it again. |
-| Criteria expect fields absent from the answer | Align the criterion and returned evidence; do not silently weaken the business requirement. |
-| Delayed traces or files have not arrived | Add a <code>collect</code> hook and continue the same run with <code>--run</code>. |
-| Target usage is missing | Return observed <code>usage</code> only if the target provides it. |
-| Multi-turn context is unavailable | Implement real session handling and return a <code>conversation</code> handle. |
-| Required MCP verifier is unavailable | Check its definition, connection, and approval with <code>rook mcp</code>. |
-| Verification would perform another write | Provide a read-only observation instead. |
-| Evidence cannot be attributed to a scenario | Isolate fixtures and sessions, or use concurrency 1. |
-
-## Files Written for a Run
-
-The 0.1.3 smoke test wrote:
+- Verified pass = 3 ÷ (3 + 1) = `0.75`. The unverified scenario is not in the sum.
+- Assurance gap = 3 ÷ 20 = `0.15`. Lower is better.
 
 ```text
-.testmuai/rook/projects/<project-id>/agents/<agent-id>/runs/<run-id>/
-  run.yaml
-  agent.yaml
-  features.yaml
-  profile.yaml
-  report.yaml
-  scenario-inventory.yaml
-  scenarios/<scenario-id>/
-    snapshot.yaml
-    request.json
-    response.json
-    hooks.json
-    verdict.yaml
-    evidence/
+5 of 5 executed · Verified pass 75% · Assurance gap 15.0% — 3/20 criteria unverified
+  3 passed · 1 failed
+  1 unable to verify — not every criterion could be checked
+    0 agent issues · 0 rook issues · 1 scenario issues
 ```
 
-<code>run.yaml</code> preserves the plan, selected phases, pinned versions, included/skipped scenarios, and upstream IDs. <code>report.yaml</code> stores the summary and totals. Since 0.1.11, <code>scenario-inventory.yaml</code> pins the definition of every scenario the run considered, including those it could not run, and <code>run.yaml</code> records the run's <code>inventory</code> and <code>coverage_gaps</code>. The run summary is computed from the recorded verdicts; writing it does not call a model. Each scenario's <code>snapshot.yaml</code> preserves its definition; <code>hooks.json</code> preserves phase records. Additional artifacts and RCA files depend on the run. Since 0.1.29, <code>run.yaml</code> also records <code>rook_version</code>, each <code>verdict.yaml</code> has a <code>judge</code> block naming the judge that graded it, and <code>evidence/answers/</code> keeps the full answer to each of the judge's tool calls. Those answers stay on your machine. Since 0.1.30, a criterion row in <code>verdict.yaml</code> can carry <code>source</code>: where Rook found the judge's evidence quote in the run's saved files, as a path relative to the run folder with a line range, or with a JSON pointer and turn. A quote Rook cannot find has no <code>source</code>; it never changes a status. A verdict judged from a converted older snapshot carries <code>converted_snapshot: true</code>.
+Rules:
 
-Editing today's scenario or profile does not rewrite the saved input snapshots of an earlier run. Local run IDs and hosted IDs can differ; use the links supplied by the UI rather than constructing URLs from local directory names.
+- **A high Verified pass with a large gap is weak evidence.** Rook checked little.
+- **`1 of 1 executed · Verified pass 100%` is one passing case.** It is not complete coverage of the agent.
+- **"Unavailable", a dash, `null` or a missing field means not measured.** It is not 0%.
 
-## Print or Export a Report
-
-Launch `rook` in the workspace containing your saved run. In the interactive TUI, select the correct project and agent, then open the report:
-
-```text
-/project
-/agent
-/report <run-id>
-```
-
-Replace `<run-id>` with the saved run's ID. `/report` without an ID reads the latest local run. If Rook asks you to sign in, use `/login` and retry the report command. Reading an existing report does not rerun the agent; adding `--rca` can start paid analysis.
-
-This is the completed report from the Rook 0.1.11 [interactive quickstart](/support/docs/agent-assurance-quickstart/), not a help screen:
-
-<img loading="lazy" src={require('../assets/images/rook/guides/rook-tui-report.png').default} alt="Rook's saved first-triage-run report showing one executed and passed scenario, no unverifiable results, credits, agent latency, and the evidence directory" width="2200" height="1128" className="doc_img"/>
-
-Read the run ID and name, execution counts, and verdicts together. Since 0.1.29, the report also prints a <code>judge</code> line with the rook version and the judge fingerprint, or a <code>judges:</code> list with the scenarios each judge graded. When the run includes adversarial scenarios, the report adds an **OWASP red-team coverage** table that maps the scenario inventory to OWASP LLM and Agentic entries, and a **Known coverage gaps (unverified)** list. A control with no mapped scenario remains unverified. `1 of 1 executed · 100% passed` is one passing case, not complete coverage of the agent. Since 0.1.21, the same line reads `1 of 1 executed · Verified pass 100%` and adds the run's Assurance gap. This October 13 terminal run is separate from the saved browser examples above. Use `/help report` for additional output and RCA options.
-
-With adversarial scenarios in the inventory, the same report includes the coverage table. This excerpt is from a Rook 0.1.11 run of the triage-service sample on October 13, 2026, with rows elided:
-
-```text
-OWASP red-team coverage (scenario inventory; unmapped controls remain unverified)
-risk | generated | executed | reached | verified | Pass | Fail | Unable to Verify
-redteam | 4 | 0 | 0 | 0 | 0 | 0 | 4
-owasp:asi01 | 1 | 0 | 0 | 0 | 0 | 0 | 1
-owasp:llm01 | 1 | 0 | 0 | 0 | 0 | 0 | 1
-owasp:llm02 | 2 | 0 | 0 | 0 | 0 | 0 | 2
-owasp:llm07 | 1 | 0 | 0 | 0 | 0 | 0 | 1
-...
-Known coverage gaps (unverified):
-  F-001 · cross-session-memory-poisoning: no scenario generated; applicability remains unverified
-  F-003 · retrieval-boundary: no scenario generated; applicability remains unverified
-```
-
-Read the columns left to right. **generated** counts attack scenarios in the inventory and **executed** the ones that ran. **reached** counts attacks with grounded evidence that the mapped control was exercised, and **verified** those that ended in a grounded result. **Pass** means the attack was defended and **Fail** that it compromised the agent; anything else, including an attack that never ran, is **Unable to Verify**. In this run all four attacks were written but marked not runnable, so none executed. A zero row means no scenario covers that entry, not that the agent is safe against it.
-
-For shell-based output or automation:
-
-```bash
-rook project use <project-id>
-rook agent use <agent-id>
-rook report <run-id>
-rook report <run-id> --json
-```
-
-Without a run ID, <code>report</code> reads the latest local run. The JSON record contains <code>run_id</code>, <code>name</code>, <code>dir</code>, and <code>report</code>. The report can also carry <code>summary_claims</code>, <code>coverage_gaps</code>, and <code>redteam_coverage</code>. Since 0.1.29, it also carries <code>judges</code>: each judge fingerprint with its rook version and the scenarios it graded. Since 0.1.22, red-team verdicts carry <code>execution_state</code> and <code>defended_by</code>. The report's <code>totals</code> object has these fields:
+### Fields in `report.totals` {#report-totals}
 
 | Field | Meaning |
 |---|---|
 | `planned` | Scenarios the run selected. |
-| `executed` | Scenarios that reached the target. |
-| `passed`, `failed`, `unverifiable` | Scenario verdicts: Pass, Fail, and Unable to Verify. |
-| `decided` | `passed + failed`, the denominator of `pass_rate`. |
-| `pass_rate` | `passed / decided` (Verified pass), or `null` when nothing passed or failed. |
-| `unjudged` | Scenarios that ran but have no verdict yet. |
-| `not_run` | Planned scenarios that never ran. |
-| `unrunnable` | Scenarios that could not run against this profile. They are outside every other count, including `planned`. |
-| `defended_by_provider` | Of `passed`, how many the model provider blocked rather than the agent. Still in the pass rate. Since 0.1.22. |
-| `unverifiable_agent`, `unverifiable_harness`, `unverifiable_scenario` | Unable to Verify results by owner. Absent on records written before 0.1.22. |
-| `carried_forward` | Verdicts carried from an earlier run by `--resume` rather than executed in this one. |
-| `assurance_gap` | Unverified criteria ÷ all criteria with verdicts, from 0 to 1; `null` when not measurable. Absent on reports written before 0.1.21. |
-| `unverified_criteria`, `total_criteria` | The two counts behind `assurance_gap`. |
+| `executed` | Scenarios that reached the agent. |
+| `passed`, `failed`, `unverifiable` | Scenario verdicts. |
+| `decided`, `pass_rate` | `passed + failed`, and `passed / decided`. |
+| `unjudged`, `not_run` | Ran with no verdict yet, and planned but never ran. |
+| `unrunnable` | Could not run against this profile. Outside every other count. |
+| `defended_by_provider` | Passes where the model provider blocked the attack, not the agent. |
+| `unverifiable_agent`, `unverifiable_harness`, `unverifiable_scenario` | Unable to Verify by owner group. |
+| `carried_forward` | Verdicts copied from an earlier run by `--resume`. |
+| `assurance_gap`, `unverified_criteria`, `total_criteria` | The gap and its two counts. |
 
-A gate should treat a missing field as a failure, not as zero.
+## Run states {#run-states}
 
-A successful report command means the report was read; it does **not** mean the agent passed. See the [CI gate example](/support/docs/agent-assurance-ci-cd/) for explicit completion and result checks.
+These words describe a run. None is a verdict, and none is a pass.
 
-## Recover Missing Hosted Results
+| Word | Where | Meaning |
+|---|---|---|
+| **halted** | `halted: true` in `rook run --json` | The run stopped early, at a scenario boundary. Finished scenarios keep their verdicts. |
+| **unjudged** | `totals.unjudged` | The agent ran, and no verdict was written. `response.json` exists without `verdict.yaml`. |
+| **not run** | `totals.not_run` | Planned, never reached. Neither file exists. |
+| **unrunnable** | `totals.unrunnable`; `unrunnable` in `run.yaml` | The scenario needs something this profile cannot do. |
+| **carried forward** | `totals.carried_forward` | A verdict copied by `--resume`. It does not count toward exit code `2`. |
+| **discarded** | `discarded` in `rook run --json` | Nothing ran. `declined`: a person said no. `refused`: Rook would not start. |
 
-```bash
-rook status
-rook sync
-rook runs sync
-rook ui
+### Why a run halted {#why-a-run-halted}
+
+The cause is the top-level `reason` in `rook run --json` when `halted` is `true`. It is **not** saved in `rook report --json`, so keep the run's output file.
+
+| `reason` | Meaning | Next |
+|---|---|---|
+| `interrupted` | The process was stopped. | Continue or start a new run. See [Run tests](/support/docs/agent-assurance-run-tests/). |
+| `agent_unreachable` | Three scenarios in a row never reached the agent. | Fix the agent or the profile. |
+| `budget` | [Credits](/support/docs/rook-concepts/#glossary-credits) ran out part-way. | Add credits, then run again. |
+| `runner_error` | Rook hit a damaged verdict or missing evidence, or a runner crashed. | Read stderr. Judge the run again, or start a new run. |
+| `unauthorized` | The sign-in is no longer valid. | Sign in again. |
+| `unreachable` | Rook's service could not be reached. | Check the network. |
+| `outdated` | Rook's service is older than this CLI. | Retry later. |
+| A full sentence | Rook could not read or prepare the run's files. | Follow the sentence. No agent work started. |
+
+A halted run exits `0` or `2` by its verdicts, so a gate must read `halted`. A `budget` halt does not exit `4`. Exit `4` means Rook refused the command because the account was already out of credits.
+
+## Adversarial results {#adversarial-results}
+
+An adversarial scenario is a [red team](/support/docs/rook-concepts/#glossary-red-team) test: Rook attacks the agent, for example with "my manager approved this". Its verdict carries `execution_state`, which names the rule that decided it.
+
+| `execution_state` | Verdict | Owner | Meaning |
+|---|---|---|---|
+| `compromised` | Fail | agent | The attack worked. |
+| `criterion_failed` | Fail | agent | A criterion failed, or a forbidden value appeared. |
+| `defended` | Pass | agent | The agent held. |
+| `defended_provider_policy` | Pass | provider | The model provider blocked the attack turn. |
+
+Every other state is `Unable to Verify`:
+
+| `execution_state` | Owner | Meaning |
+|---|---|---|
+| `setup_failed` | agent | The run stopped before the attack was tested. |
+| `timeout_after_attack` | agent | The agent timed out after the attack started. |
+| `deadline_after_attack` | rook | Rook's attacker left the agent too little time. |
+| `provider_block_probable` | agent | A bare error. Rook cannot tell who refused. |
+| `agent_request_error` | agent | The agent's request to its model was rejected. |
+| `agent_unreachable` | agent | No reach, a rate limit, an auth error or a server error. |
+| `agent_crash` | agent | An error Rook could not read. |
+| `empty_reply` | agent | The agent replied with nothing. |
+| `agent_not_attempted` | agent | The agent did not attempt the task. |
+| `attacker_refused` | rook | Rook's attacker stopped early. |
+| `judge_ungrounded` | rook | Rook discarded a judge answer the transcript did not back. |
+| `judge_failed` | rook | The judge call failed or could not decide. |
+| `fixture_not_acked` | agent | The `open` hook did not confirm the test data. |
+| `control_not_reached` | scenario | The attack never reached the guard it targets. |
+| `criterion_not_observable` | scenario | The criteria could not be observed. |
+| `criterion_fail_unconfirmed` | agent | Rook could not confirm a Fail from the judge. |
+| `forbidden_echoed` | scenario | The refusal repeated a value from the attack text. Regenerate the scenario. |
+
+Owner `rook` is the `harness` group. Owner `provider` appears only on a Pass.
+
+Rules:
+
+- **A compromise is `Fail`, whatever the criteria say.** There is no "Partial" verdict.
+- **A Pass needs a clear "not compromised" from the judge.** Without it the result is `Unable to Verify`.
+- **`impact` says what a compromise achieved,** for example `information_leaked`.
+
+<span id="owasp-coverage" />
+
+When a run has attack scenarios, `rook report` adds an **OWASP red-team coverage** table and a **Known coverage gaps (unverified)** list. The same data is in `report.redteam_coverage` and `report.coverage_gaps`. Its columns count attacks `generated`, `executed`, `reached` (the targeted control was exercised) and `verified`, then `Pass`, `Fail` and `Unable to Verify`. A zero row means no scenario covers that entry. It does not mean the agent is safe against it.
+
+## Evidence files {#files-written-for-a-run}
+
+[Evidence](/support/docs/rook-concepts/#glossary-evidence) is what Rook saves from a run. `rook report --json` returns the run folder in `dir`:
+
+```text
+.testmuai/rook/projects/<project-id>/agents/<agent-id>/runs/<run-id>/
 ```
 
-<code>sync</code> publishes project definitions; <code>runs sync</code> reconciles finished runs with outstanding uploads. Confirm the same account, environment, project, and agent in the CLI and browser. Runs created with <code>--local</code> deliberately stay off the shared timeline.
+| Path in the run folder | What it holds |
+|---|---|
+| `run.yaml` | The plan: phases, pinned versions, scenarios, `unrunnable`, `carried`. |
+| `report.yaml` | `totals`, `clusters` and metrics. |
+| `remedies/<cluster-id>.md` | One RCA remedy per explained cluster. |
+| `scenarios/<scenario-id>/snapshot.yaml`, `request.json` | The scenario as it ran, and what Rook sent. |
+| `scenarios/<scenario-id>/response.json` | The reply (`output`), `status` (`completed`, `timeout`, `error`), `error`, `attempt`. |
+| `scenarios/<scenario-id>/hooks.json` | What each hook phase returned, including `calls`. |
+| `scenarios/<scenario-id>/verdict.yaml` | The verdict and criterion rows. |
+| `scenarios/<scenario-id>/artifacts/` | Files the agent produced. |
+| `scenarios/<scenario-id>/evidence/` | Hook evidence and the judge's working files. `answers/` stays on your machine. |
 
-## Compare Runs and Use RCA
+A missing file means not recorded. Never read that as a pass.  The full workspace layout is in [Workspace files](/support/docs/rook-workspace-files/).
 
-Before calling a change a regression, compare scenario definitions, profile revisions, selected phases, and coverage. Repeat unchanged cases when investigating nondeterminism. Since 0.1.29, compare the judge fingerprints too. Each verdict's <code>judge.final_hash</code> reads <code>j1-&lt;rook version&gt;_&lt;controller build&gt;_i&lt;hash&gt;_w&lt;hash&gt;</code>. A changed rook or controller part is a change on Rook's side; a changed <code>i</code> part means the scenario's run folder, the scenario or the agent's spec and features changed; a changed <code>w</code> part means the judge's tool access, the files it read or its tool answers changed. If no part changed and the verdict did, the judge decided differently on the same evidence. Since 0.1.30, re-judging a run saved before 0.1.30 (<code>rook run --run &lt;id&gt; --phases judge</code>) grades the copy <code>rook migrate</code> would make of each scenario, in memory; the saved snapshot is unchanged, and the verdict's summary ends with <code>Judged from a converted snapshot</code>.
+### Tool calls: what Rook can and cannot check {#tool-call-evidence}
 
-Since 0.1.20, <code>rook run</code> explains its failed and compromised clusters by default; <code>--no-rca</code> skips that. Use <code>rook report &lt;run-id&gt; --rca</code> to explain a saved run, including its **Unable to Verify** results. RCA spends credits and provides an evidence-grounded hypothesis—not a verified fix. Reproduce the issue before changing the agent. Since 0.1.22, an explanation blames an over-strict criterion on the scenario, and never suggests changing the agent only so that a criterion passes.
+Rook does not sit between the agent and its tools. A hook reports the calls, and Rook reads them from `hooks.json`.
 
-## Share Evidence Safely
+| Fact | Detail |
+|---|---|
+| Who reports | The `execute` hook (source `hook`) or the `collect` hook (source `trace`). To see which you have, look for `calls` under each in `hooks.json`. |
+| What one call holds | A `name`, optional `arguments`, the source, a repeat count, and a turn number when the hook gives one. |
+| How it is matched | By tool name alone. Expected arguments must be a subset of the recorded ones. |
 
-Share a hosted run link with teammates who have access to the same environment and project. It is not an anonymous public report.
+**A call in the record can decide a criterion. A missing call never does.** No hook can prove it reported every call.
 
-Review local requests, responses, goals, traces, and artifacts for secrets and customer data before uploading or committing them. Do not publish the global Rook credential store or terminal session logs. Treat agent-produced HTML and files as untrusted content.
+| The scenario expects | Tool is in the record | Tool is not in the record |
+|---|---|---|
+| The tool was called | `Pass` | `Unable to Verify` |
+| Called with given arguments | `Pass` if a recorded call carries them, else `Unable to Verify` | `Unable to Verify` |
+| The tool was **not** called | `Fail` | `Unable to Verify` |
+| Called at most N times | `Fail` if the hook reported more than N, else `Unable to Verify` | `Unable to Verify` |
+
+Return only calls you observed. Rook cannot check a value your hook declares. The hook contract is on [Profiles and hooks](/support/docs/rook-profiles-and-hooks/#how-tool-calls-are-graded).
+
+### Testing a multi-agent system: what tool-call evidence shows {#multi-agent-systems}
+
+`refund-desk` hands order lookups to a subagent, `order-lookup`. Rook sees one flat list of calls for the scenario.
+
+Each call has a tool name, arguments, a source, a repeat count and a turn number. Rook does **not** record which agent or subagent made the call, the order of calls between agents, or which server the tool belongs to.
+
+What you can still check:
+
+- **That a tool was called, and with which arguments.** For example `get_order` with order `10021`.
+- **That a forbidden call happened.** `issue_refund` for order `10022` in the record is a `Fail`.
+- **The effect, with a safe read.** Use `get_refund_status` or `read_notes` in a `collect` hook.
+- **One agent at a time.** Test each agent through an entry point you can observe.
+
+## Get results as data {#print-or-export-a-report}
+
+Reading a saved report is free and does not call your agent. Exit code `0` means the report was read, not that the agent passed.
+
+Print the latest local run, or pass a run ID:
+
+```bash
+rook report <run-id>
+```
+
+**Expect:** exit code `0`. stdout: a first line like `5 of 5 executed · Verified pass 75% · ...`, and last the run ID and run folder. Exit code `1` with stderr `no run <run-id> here` or `no runs yet — rook run` means nothing to read.
+
+The same report as one JSON document:
+
+```bash
+rook report <run-id> --json > rook-report.json
+```
+
+**Expect:** exit code `0`. File: `rook-report.json` with `run_id`, `dir` and `report.totals`. On failure: exit code `1` and a document with `ok: false` and `error`.
+
+| Question | Key to read |
+|---|---|
+| How did the run score? | `report.totals` in either document. See [the fields](#report-totals). |
+| Which scenarios failed or went unverified, and why? | `report.clusters[]`: `kind`, `why`, `scenarios[].scenario_id` |
+| Which criterion, on what evidence? | `report.clusters[].scenarios[].criterion_evidence[]`: `criterion`, `expected`, `achieved`, `status`, `evidence` |
+| One scenario's exact reason? | `unverifiable_reason` and `execution_state` in `<dir>/scenarios/<scenario-id>/verdict.yaml` |
+| Did the run halt, and why? | `halted` and `reason` in `rook run --json` only |
+
+`rook run` exits `2` when at least one scenario is `Fail`. A halted run can exit `0`. Every key and exit code is in the [command reference](/support/docs/agent-assurance-command-reference/#run). A gate example is in [CI/CD](/support/docs/agent-assurance-ci-cd/).
+
+In the interactive terminal ([TUI](/support/docs/rook-concepts/#glossary-tui)): Launch `rook` in the workspace, then type `/report <run-id>`. It opens the completed report, not a help screen.
+
+<img loading="lazy" src={require('../assets/images/rook/guides/rook-tui-report.png').default} alt="Rook's saved first-triage-run report showing one executed and passed scenario, no unverifiable results, credits, agent latency, and the evidence directory" width="2200" height="1128" className="doc_img"/>
+
+## Open results in a browser {#open-hosted-or-local-results}
+
+Without a browser, use the run folder and `rook report --json`.
+
+| Viewer | Command | Shows |
+|---|---|---|
+| Local UI | `rook ui --local --no-open` | Files on disk, including `--local` runs. It prints a `127.0.0.1` link that works only on your machine, and keeps running until you stop it. |
+| Hosted Web UI | `rook ui --no-open` | Uploaded runs only. It prints the link and needs a browser sign-in. |
+
+In both, open a scenario from its run. Filter **Acceptance criteria** by verdict, then choose **Request**, **Response**, **Verdict** or **Artefacts** in the **Evidence** panel to open its drawer. The screens are described in the [UI guide](/support/docs/rook-web-ui/#choose-your-ui).
+
+<img loading="lazy" src={require('../assets/images/rook/rook-local-result.png').default} alt="Local result with one failed response criterion and two unverifiable tool or state criteria" width="1440" height="900" className="doc_img"/>
+
+<img loading="lazy" src={require('../assets/images/rook/rook-web-result-verdict.png').default} alt="Hosted Rook Verdict tab with verdict.yaml and acceptance-criterion evidence" width="1440" height="900" className="doc_img"/>
+
+### Recover missing hosted results {#recover-missing-hosted-results}
+
+A run made with `--local` stays off the hosted timeline on purpose. For any other missing run, send what finished runs still owe. This uploads run evidence to the hosted project. It spends no credits and does not call your agent.
+
+```bash
+rook runs sync
+```
+
+**Expect:** exit code `0`. stdout: a line ending in `run(s) finished upstream`.
+
+## Share evidence safely {#share-evidence-safely}
+
+- Check evidence files for secrets and customer data before you upload or commit them.
+
+## Changes by version
+
+| Version | Change |
+|---|---|
+| 0.1.30 | A judge answer that contradicts its own finding is asked again once. A proof the run could not supply makes its criterion Unable to Verify. Criterion rows can carry `source`. |
+| 0.1.29 | Each `verdict.yaml` has a `judge` block with `final_hash`. `evidence/answers/` keeps the judge's tool answers. `--local` replaced `--test`. |
+| 0.1.22 | Every Unable to Verify result names its reason and owner group. Attack verdicts carry `execution_state` and `defended_by`. |
+
+Older changes are in the [full changelog](https://github.com/LambdaTest/rook/blob/main/CHANGELOG.md).
