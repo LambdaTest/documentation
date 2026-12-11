@@ -190,7 +190,7 @@ A [profile](/support/docs/rook-concepts/#glossary-profile) tells Rook how to rea
 rook profile add claude-cli --command 'claude -p "{{goal}}"' --yes
 ```
 
-Rook replaces `{{goal}}` with each scenario's goal.
+`{{goal}}` marks where Rook puts the text it sends to the agent.
 
 **Expect:** exit code `0`. stdout: a line that ends with `profiles/claude-cli.yaml`. Step 7 is the proof.
 

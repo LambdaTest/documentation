@@ -95,7 +95,7 @@ Both flags approve tool calls for one command. Neither writes anything to a sett
 
 Both flags work on `explore`, `sync`, `profile add`, `profile fix`, `generate`, `run` and `report`. `profile test` accepts them and uses neither.
 
-Use `--yes` on the sample or a disposable target. For a release gate, pass one `--allow` for each call you have read. With neither flag and nobody to ask, uncovered calls are refused, and checks that needed them become Unable to Verify.
+Use `--yes` on the sample or a disposable target. For a release gate, pass one `--allow` for each call you have read. With neither flag and nobody to ask, uncovered calls are refused. The run continues, and the judge grades without them.
 
 A rule that does not parse is rejected with this message:
 
