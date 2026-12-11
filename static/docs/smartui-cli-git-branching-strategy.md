@@ -227,6 +227,8 @@ For builds with missing screenshots that do contain visual changes, you can manu
 
 > **Note**: If a build contains any new screenshots that weren't present in the baseline, SmartUI interprets this as an intentional test case modification. In such cases, the `Missing Screenshots` tooltip will not be displayed, even if some screenshots from the baseline are missing.
 
+To find out why a screenshot was not captured, open the **Issues** tab of the build. It lists the errors that stopped screenshots from being captured or saved. See [Build Errors](https://www.testmuai.com/support/docs/smartui-build-errors/).
+
 ### Auto Updating **Baseline** build for the **Baseline** branch
 
 In this workflow, once all the `Changes Found` are approved by the `approver` for the screenshots in the **Baseline** branch's **Non-Baseline** build then the `latest` approved **Baseline Branch** build will be updated to the `Baseline`.

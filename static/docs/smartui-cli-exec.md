@@ -209,6 +209,10 @@ Ensure no other process is using the default port.
 
 Review the server logs for error messages.
 
+**Missing Screenshots**
+
+If your test command exits with an error, snapshots after that point are not captured. Open the **Issues** tab of the build to see which screenshots failed and why. See [Build Errors](https://www.testmuai.com/support/docs/smartui-build-errors/).
+
 ### Getting Help
 
 If you encounter issues not covered here:
