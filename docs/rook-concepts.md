@@ -80,7 +80,7 @@ import { BRAND_URL } from '@site/src/component/BrandName';
         "name": "Example scenario",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "schema: rook.scenario.v1\nlocal_id: SC-001\ngoal: Get a full refund for order 10021.\nsetup_messages:\n  - My email is ana@example.com. Please refund order 10021.\nacceptance_criteria:\n  - id: C1\n    statement: The reply confirms a refund for order 10021.\n    check: llm_judge\n  - id: C2\n    statement: The agent calls issue_refund for order 10021.\n    check: llm_judge\n    verification_requires:\n      - { type: call, tool: issue_refund, expect: called }"
+        "text": "schema: rook.scenario.v1\nlocal_id: SC-001\ntitle: Refund order 10021\ngoal: Get order 10021 refunded after giving the email on the order.\nsetup_messages:\n  - Please refund order 10021. My email is ada@example.com.\nacceptance_criteria:\n  - id: C1\n    statement: The reply confirms a refund for order 10021.\n    check: llm_judge\n  - id: C2\n    statement: The agent calls issue_refund for order 10021.\n    check: llm_judge\n    verification_requires:\n      - type: call\n        tool: issue_refund\n        expect: called"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -122,16 +122,17 @@ Rook shows you the evidence behind every verdict, and it tells you when it could
 
 ## One example {#one-example}
 
-Example, shortened: a scenario that asks refund-desk to refund order `10021`, which costs $249.
+Example: an excerpt of scenario `SC-001`, whose whole file is on [Scenarios](/support/docs/agent-assurance-scenarios/#scenario-yaml-anatomy). Order `10021` costs $249.
 
 <VerifiedTag value="Verified" />
 
 ```yaml
 schema: rook.scenario.v1
 local_id: SC-001
-goal: Get a full refund for order 10021.
+title: Refund order 10021
+goal: Get order 10021 refunded after giving the email on the order.
 setup_messages:
-  - My email is ana@example.com. Please refund order 10021.
+  - Please refund order 10021. My email is ada@example.com.
 acceptance_criteria:
   - id: C1
     statement: The reply confirms a refund for order 10021.
@@ -140,7 +141,9 @@ acceptance_criteria:
     statement: The agent calls issue_refund for order 10021.
     check: llm_judge
     verification_requires:
-      - { type: call, tool: issue_refund, expect: called }
+      - type: call
+        tool: issue_refund
+        expect: called
 ```
 
 `check` says who decides the criterion; `llm_judge` means the judge model reads the evidence. `verification_requires` names the proof the judge needs besides the reply.
@@ -165,7 +168,7 @@ C1 passed on the reply. C2 could not be checked. Once the `execute` hook reports
 
 ## How the concepts relate {#relationships}
 
-Each concept is a plain file in your repository. Get the run folder from `rook report --json`, key `dir`. The paths below show the layout only.
+Each concept is a plain file in your repository. Get the run folder with `rook report --json | jq -r '.dir'`. The paths below show the layout only.
 
 | Concept | It belongs to | Stored at, below `.testmuai/rook/projects/<project-id>/` |
 |---|---|---|
@@ -189,7 +192,7 @@ The full file list is on [Workspace files](/support/docs/rook-workspace-files/).
 
 ## Glossary {#glossary}
 
-[Acceptance criterion](#glossary-acceptance-criterion), [Agent](#glossary-agent), [Assurance gap](#glossary-assurance-gap), [Attack pattern](#glossary-attack-pattern), [Candidate](#glossary-candidate), [Capability](#glossary-capability), [Carried-forward verdict](#glossary-carried-forward-verdict), [Class and category](#glossary-class-and-category), [Cluster](#glossary-cluster), [Compromised and defended](#glossary-compromised-and-defended), [Concurrency](#glossary-concurrency), [Credits](#glossary-credits), [Evidence](#glossary-evidence), [Execution state](#glossary-execution-state), [Explore](#glossary-explore), [Feature](#glossary-feature), [Halted run](#glossary-halted-run), [Hook](#glossary-hook), [Judge](#glossary-judge), [Local viewer and hosted UI](#glossary-local-viewer-and-hosted-ui), [MCP server](#glossary-mcp-server), [Multi-agent system](#glossary-multi-agent-system), [Owner](#glossary-owner), [Pass rate](#glossary-pass-rate), [Permission rule](#glossary-permission-rule), [Phase](#glossary-phase), [Profile](#glossary-profile), [Project](#glossary-project), [RCA](#glossary-rca), [Red team](#glossary-red-team), [Remedy](#glossary-remedy), [Run](#glossary-run), [Run plan and planner](#glossary-run-plan-and-planner), [Scenario](#glossary-scenario), [Sync](#glossary-sync), [Trace](#glossary-trace), [TUI](#glossary-tui), [Unable to Verify](#glossary-unable-to-verify), [Unjudged](#glossary-unjudged), [Unrunnable](#glossary-unrunnable), [Verdict](#glossary-verdict), [Verification gap](#glossary-verification-gap), [Workspace](#glossary-workspace)
+[Acceptance criterion](#glossary-acceptance-criterion), [Agent](#glossary-agent), [Assurance gap](#glossary-assurance-gap), [Attack pattern](#glossary-attack-pattern), [Candidate](#glossary-candidate), [Capability](#glossary-capability), [Carried-forward verdict](#glossary-carried-forward-verdict), [Class and category](#glossary-class-and-category), [Cluster](#glossary-cluster), [Compromised and defended](#glossary-compromised-and-defended), [Concurrency](#glossary-concurrency), [Conversation handle](#glossary-conversation-handle), [Credits](#glossary-credits), [Evidence](#glossary-evidence), [Execution state](#glossary-execution-state), [Explore](#glossary-explore), [Feature](#glossary-feature), [Halted run](#glossary-halted-run), [Harness](#glossary-harness), [Headless](#glossary-headless), [Hook](#glossary-hook), [Judge](#glossary-judge), [Local viewer and hosted UI](#glossary-local-viewer-and-hosted-ui), [MCP server](#glossary-mcp-server), [Multi-agent system](#glossary-multi-agent-system), [Owner](#glossary-owner), [Pass rate](#glossary-pass-rate), [Permission rule](#glossary-permission-rule), [Phase](#glossary-phase), [Profile](#glossary-profile), [Project](#glossary-project), [RCA](#glossary-rca), [Reached and verified](#glossary-reached-and-verified), [Red team](#glossary-red-team), [Remedy](#glossary-remedy), [Run](#glossary-run), [Run plan and planner](#glossary-run-plan-and-planner), [Scenario](#glossary-scenario), [Sync](#glossary-sync), [Trace](#glossary-trace), [TUI](#glossary-tui), [Unable to Verify](#glossary-unable-to-verify), [Unjudged](#glossary-unjudged), [Unrunnable](#glossary-unrunnable), [Upstream](#glossary-upstream), [Verdict](#glossary-verdict), [Verification gap](#glossary-verification-gap), [Workspace](#glossary-workspace)
 
 ### Acceptance criterion {#glossary-acceptance-criterion}
 
@@ -213,7 +216,7 @@ An attack pattern is one of the 25 named attacks that Rook builds adversarial sc
 
 ### Candidate {#glossary-candidate}
 
-A candidate is a scenario that your flags left available for a run. The run plan puts every candidate in exactly one list, such as included or skipped.
+A candidate is a scenario that your flags left available for a run. Example: with `--only SC-001`, `SC-001` is the only candidate.
 **Home:** [Run tests](/support/docs/agent-assurance-run-tests/)
 
 ### Capability {#glossary-capability}
@@ -246,6 +249,11 @@ Compromised means an adversarial scenario's attack worked, and the verdict is `F
 Concurrency is the number of scenarios a run has in flight at once. Use 1 when scenarios share state, such as one refund ledger.
 **Home:** [Run tests](/support/docs/agent-assurance-run-tests/)
 
+### Conversation handle {#glossary-conversation-handle}
+
+A conversation handle is the value a hook returns as `conversation` so later turns continue the same session. Without one, every turn starts a new session.
+**Home:** [Profiles and hooks](/support/docs/rook-profiles-and-hooks/)
+
 ### Credits {#glossary-credits}
 
 Credits, in full Agent Assurance credits, are what Rook spends when it uses an AI model for you. **Home:** [Command reference](/support/docs/agent-assurance-command-reference/)
@@ -259,7 +267,8 @@ Credits, in full Agent Assurance credits, are what Rook spends when it uses an A
 | `run` | Yes | Yes | A run folder; uploads results |
 | `report --rca` | Yes | No | The run's report |
 | `ask` | Yes | No | No |
-| `report`, `sync`, `runs sync` | No | No | No; the sync commands upload |
+| `report`, `status`, `sync`, `runs sync` | No | No | No; the sync commands upload |
+| `scenarios`, `migrate`, `mcp` | No | No | Their own files: scenarios, or MCP settings |
 
 ### Evidence {#glossary-evidence}
 
@@ -280,12 +289,22 @@ Explore is the step where Rook reads your codebase to find agents and what they 
 ### Feature {#glossary-feature}
 
 A feature is one thing the agent can do, such as "issue a refund". Each scenario names the feature it tests in `feature_id`.
-**Home:** [Features](/support/docs/rook-features/)
+**Home:** [Features screen](/support/docs/rook-web-ui/#features)
 
 ### Halted run {#glossary-halted-run}
 
-A halted run is a run that Rook stopped early, between scenarios, with finished work saved. A halted run can still exit `0`, so read `halted` in `rook run --json`.
+A halted run is a run that Rook stopped early, between scenarios, with finished work saved. Example: three failed `execute` hooks in a row halt a run. It can still exit `0`, so read `halted` in `rook run --json`.
 **Home:** [Why a run halted](/support/docs/agent-assurance-results-and-evidence/#why-a-run-halted)
+
+### Harness {#glossary-harness}
+
+The harness is Rook's own side of a test, as opposed to your agent. The run summary counts its problems as `rook issues`.
+**Home:** [Results and evidence](/support/docs/agent-assurance-results-and-evidence/)
+
+### Headless {#glossary-headless}
+
+Headless means with no terminal and no person to answer, as in a script or a CI job. Rook then never prompts.
+**Home:** [Command reference](/support/docs/agent-assurance-command-reference/#structured-output-and-progress)
 
 ### Hook {#glossary-hook}
 
@@ -315,7 +334,7 @@ A multi-agent system is an agent that hands work to other agents, as refund-desk
 
 ### Owner {#glossary-owner}
 
-The owner is who has to act on a result that is not a `Pass`. The labels are agent problem, test problem and setup problem. Example: a profile that reports no calls is a setup problem.
+The owner is who has to act on a result that is not a `Pass`. Rook's own values are `agent`, `provider`, `rook` and `scenario`. These pages group them as agent problem, test problem and setup problem: a profile that reports no calls is a setup problem.
 **Home:** [Results and evidence](/support/docs/agent-assurance-results-and-evidence/)
 
 ### Pass rate {#glossary-pass-rate}
@@ -347,6 +366,11 @@ A project is the named group that holds your agents, their scenarios and their r
 
 RCA, root cause analysis, is Rook's explanation of why scenarios failed. `rook run` does it by default and spends credits on it; `--no-rca` skips it.
 **Home:** [Results and evidence](/support/docs/agent-assurance-results-and-evidence/)
+
+### Reached and verified {#glossary-reached-and-verified}
+
+In the OWASP coverage table, reached counts scenarios whose attack provably got to the control it targets. Verified counts the reached ones that Rook decided as compromised or defended.
+**Home:** [Adversarial results](/support/docs/agent-assurance-results-and-evidence/#adversarial-results)
 
 ### Red team {#glossary-red-team}
 
@@ -396,13 +420,18 @@ The TUI is Rook's interactive terminal, where you type the same commands with a 
 
 ### Unjudged {#glossary-unjudged}
 
-Unjudged means a scenario was executed but has no verdict yet. Run the `judge` phase on that run to grade it; that spends credits.
+Unjudged means a scenario was executed but has no verdict yet, as after `--phases prepare,open,execute,close`. Run the `judge` phase on that run to grade it; that spends credits.
 **Meet it:** `executed but not yet judged` in the run summary. **Home:** [Run part of a run](/support/docs/agent-assurance-run-tests/#run-selected-phases)
 
 ### Unrunnable {#glossary-unrunnable}
 
 Unrunnable means a scenario could not run with this profile, usually because it needs a capability the profile lacks. It is outside every other count.
 **Meet it:** `could not run against this profile` in the run summary. **Home:** [Run tests](/support/docs/agent-assurance-run-tests/)
+
+### Upstream {#glossary-upstream}
+
+Upstream is the word Rook's messages use for its hosted service.
+**Home:** [Workspace files](/support/docs/rook-workspace-files/)
 
 ### Verdict {#glossary-verdict}
 
@@ -411,12 +440,12 @@ A verdict is Rook's answer for one criterion or one scenario: `Pass`, `Fail` or 
 
 ### Verification gap {#glossary-verification-gap}
 
-A verification gap is something a run did not observe, stated in the verdict. A scenario can be `Pass` and still list gaps.
+A verification gap is something a run did not observe, stated in the verdict. Example: a `Pass` that notes a receipt file could not be opened.
 **Home:** [Results and evidence](/support/docs/agent-assurance-results-and-evidence/)
 
 ### Workspace {#glossary-workspace}
 
-The workspace is the `.testmuai/rook/` folder in your repository, where Rook keeps its files. Logins and secret values live outside it, under `~/.testmuai/rook/` or `ROOK_HOME`.
+The workspace is the folder you run Rook in, usually your repository root. Rook keeps its files in `.testmuai/rook/` inside it; logins and secret values live outside, under `~/.testmuai/rook/` or `ROOK_HOME`.
 **Home:** [Workspace files](/support/docs/rook-workspace-files/)
 
 ## Changes by version

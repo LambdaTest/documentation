@@ -91,7 +91,7 @@ Rook shows you the evidence behind every verdict, and it tells you when it could
 |---|---|
 | **Who this is for** | A QE engineer or a coding agent installing Rook on a laptop or a CI runner |
 | **You will be able to** | Install a pinned Rook, check it, update it, and know when the service will refuse an old one |
-| **Before you start** | macOS or Linux on arm64 or x64, or Windows x64. No Windows ARM64 package is published. |
+| **Before you start** | macOS or Linux on arm64 or x64, or Windows x64. No Windows ARM64 package is published. To run tests later you need a TestMu AI account with an Agent Assurance plan or free trial. |
 | **Needs** | One of: Homebrew; `curl` and `bash`; or `npm` with Node.js 20 or newer. No Docker, cluster, Rook source code or model API key. No interactive terminal or browser. |
 | **Applies to** | Rook 0.1.30 |
 | **Spends credits** | No. Installing, checking and updating spend nothing. |
@@ -105,9 +105,10 @@ Rook shows you the evidence behind every verdict, and it tells you when it could
 |---|---|
 | Install on Windows | [Windows PowerShell](#windows) |
 | Update Rook | [Update](#update-rook) |
+| Move a workspace to 0.1.30 | [Upgrade checklist](#upgrade-to-0-1-30) |
 | Know why an old Rook is refused | [Minimum version](#minimum-version) |
 
-To run tests you also need a TestMu AI account with an Agent Assurance plan or free trial. A new organization can start a 7-day trial with 10,000 [credits](/support/docs/rook-concepts/#glossary-credits) from the Start Trial button in the Rook web app. Plans are on the [pricing page](https://www.testmuai.com/pricing/?product=agent-assurance). Rook checks the plan before any model call. A price plan without hosted storage, such as Starter, runs on your machine only ([plan refusals](/support/docs/agent-assurance-troubleshooting/#plan-refusals)).
+A new organization can start a 7-day trial with 10,000 [credits](/support/docs/rook-concepts/#glossary-credits) from the Start Trial button in the Rook web app. What that buys in runs is not published. Plans are on the [pricing page](https://www.testmuai.com/pricing/?product=agent-assurance). A price plan without hosted storage, such as Starter, runs on your machine only ([plan refusals](/support/docs/agent-assurance-troubleshooting/#plan-refusals)).
 
 <GithubSamplesCard />
 
@@ -123,7 +124,7 @@ Use one method per machine. A second copy can come first on `PATH`.
 | Windows x64 | [npm in PowerShell](#windows) | The only native Windows method |
 | Windows, and your agent needs Linux tools | [WSL](#windows-wsl) | Runs the Linux shell installer |
 
-Rook calls your agent the way you would, so the agent's own tools must already work here.
+The installed executable includes its own Node.js runtime, so Homebrew and shell installs need no Node.js on the machine. Rook calls your agent the way you would, so the agent's own tools must already work here.
 
 ## Steps
 
@@ -137,9 +138,9 @@ brew install lambdatest/rook/rook
 
 **Expect:** exit code `0`. Then `rook --version` prints a version on stdout.
 
-Type the full name: Homebrew can refuse the short name `rook` as an untrusted formula. The formula lives in [LambdaTest/homebrew-rook](https://github.com/LambdaTest/homebrew-rook/blob/main/Formula/rook.rb), and Homebrew adds that tap for you.
+Type the full name: Homebrew can refuse the short name `rook` as an untrusted formula. The formula lives in [LambdaTest/homebrew-rook](https://github.com/LambdaTest/homebrew-rook/blob/main/Formula/rook.rb). Homebrew adds that tap, a third-party formula source, for you.
 
-If you once tapped `LambdaTest/rook` from the main repository, follow the [one-time tap migration](https://github.com/LambdaTest/rook#install) before you upgrade. Do not force-untap or uninstall Rook to migrate.
+If you once tapped `LambdaTest/rook` from the main repository, follow the [one-time tap migration](https://github.com/LambdaTest/rook#install) first. Do not force-untap or uninstall Rook to migrate.
 
 #### Shell installer {#install-with-the-shell-installer}
 
@@ -157,7 +158,7 @@ The [installer](https://github.com/LambdaTest/rook/blob/main/install.sh) downloa
 | `--dir` | A writable folder | `~/.local/bin` | Where the `rook` link goes |
 | `--help` | None | None | Print the usage line |
 
-Options go after `bash -s --`. The installer refuses Windows shells such as Git Bash.
+Options go after `bash -s --`.
 
 #### npm {#install-with-npm}
 
@@ -167,7 +168,7 @@ npm install -g @testmuai/rook@0.1.30
 
 **Expect:** exit code `0`. Then `rook --version` prints `0.1.30` on stdout.
 
-The [`@testmuai/rook` package](https://www.npmjs.com/package/@testmuai/rook) pulls the executable for your platform as an optional dependency, such as `@testmuai/rook-linux-x64`. If a registry mirror or allowlist filters packages, allow `@testmuai/rook-*` too.
+The [`@testmuai/rook` package](https://www.npmjs.com/package/@testmuai/rook) pulls the executable for your platform as a second package that npm adds by itself, such as `@testmuai/rook-linux-x64`. If a registry mirror or allowlist filters packages, allow `@testmuai/rook-*` too.
 
 #### Windows PowerShell {#windows}
 
@@ -205,31 +206,15 @@ If your agent needs Bash or Linux-only packages, install a Linux distribution in
 
 ```bash
 command -v rook
-rook --version
 ```
 
-**Expect:** exit code `0`. stdout: the path of `rook`, then `0.1.30`.
+**Expect:** exit code `0`. stdout: the path of the `rook` you installed.
 
-In PowerShell, use `Get-Command rook.cmd` and `rook.cmd --version`.
-
-### 3. Start Rook {#start-the-interactive-tui}
-
-Pick by who is at the keyboard.
-
-| You are | Do this |
-|---|---|
-| A script or a coding agent | Follow the [quickstart](/support/docs/agent-assurance-quickstart/). Every step there is a shell command. |
-| A person at a terminal | Run `rook` alone in your agent's folder. It opens the [TUI](/support/docs/rook-concepts/#glossary-tui), Rook's interactive terminal. |
-
-In the TUI, type `/login` to sign in through a browser. At **Projects**, pick one with the arrow keys and Enter. Type `/exit` to leave. The picture shows that first screen.
-
-<img loading="lazy" src={require('../assets/images/rook/guides/rook-tui-get-started.png').default} alt="Rook interactive startup with the mascot banner, Explore, Generate, Run and Report, Get Started commands, the project chooser, and no agent selected" width="2200" height="1287" className="doc_img"/>
-
-A TUI without color usually means `NO_COLOR` is set. See [Environment and secrets](/support/docs/rook-environment-and-secrets/).
+In PowerShell, use `Get-Command rook.cmd`. Then sign in and test an agent with the [quickstart](/support/docs/agent-assurance-quickstart/). Every step there is a shell command.
 
 ## Update Rook {#update-rook}
 
-`rook update` changes the installed program. It is not a read-only check. It looks for a newer public release and prints the command for this install. For a Homebrew, shell-installer or global npm install it can identify, it then runs that command and confirms the new version. Otherwise it only prints the command and exits `1`.
+`rook update` changes the installed program. It is not a read-only check. It looks for a newer public release and prints the command for this install. For a Homebrew, shell-installer or global npm install it can identify, it runs that command and confirms the new version. Otherwise it only prints it and exits `1`.
 
 ```bash
 rook update
@@ -252,7 +237,7 @@ Exit code `1` means nothing was updated. stdout says why:
 | `this is a curl install that predates the install record` | Run the printed installer command once. Later updates then work. |
 | `this is the npm package, but` | Not a global install Rook can confirm, such as an `npx` copy. Run the printed `npm install -g` command. |
 
-Rook shows a notice when a newer release exists. If you chose never to be asked again, this turns it back on:
+If you told Rook's update notice never to ask again, this turns it back on:
 
 ```bash
 rook update auto
@@ -260,7 +245,51 @@ rook update auto
 
 **Expect:** exit code `0`. stdout: `update notice re-enabled — you'll be asked again when one is available`.
 
-After moving from 0.1.29 or older, run `rook migrate` once in each project and commit the converted files. Rook 0.1.30 reads only scenario files in the `rook.scenario.v1` format ([migrate](/support/docs/agent-assurance-command-reference/#migrate)).
+After moving from 0.1.29 or older, follow the [upgrade checklist](#upgrade-to-0-1-30).
+
+## Upgrade an existing workspace to 0.1.30 {#upgrade-to-0-1-30}
+
+Rook 0.1.30 reads only scenario files in the `rook.scenario.v1` format. Commands that meet an older file stop and tell you to run `rook migrate`. Do these steps on your own machine, in the workspace folder.
+
+1. Update the CLI.
+
+   ```bash
+   rook update
+   ```
+
+   **Expect:** exit code `0`. Then `rook --version` prints `0.1.30` on stdout.
+
+2. Convert the scenario files. Run `rook migrate` on your own machine, review the diff, commit. `rook migrate --yes` writes without asking; do not use it in a pipeline, because it can change what a scenario tests.
+
+   ```bash
+   rook migrate
+   ```
+
+   **Expect:** Rook lists the files and asks `Migrate them?`. Answer `yes`. Exit code `0`. Exit code `1` with `left to fix by hand` on stderr means some files need editing first. This step needs the interactive terminal. With nobody to ask, it writes nothing.
+
+3. Review and commit.
+
+   ```bash
+   git diff --stat .testmuai/rook
+   git add .testmuai/rook
+   git commit -m "Convert scenarios to rook.scenario.v1"
+   ```
+
+   **Expect:** exit code `0`. The diff lists only scenario files you expect.
+
+4. Add `--total` to every `rook generate` that runs with nobody to ask, such as `rook generate --total 5 --yes`. Without it, generate stops with exit code `2`.
+
+5. Replace `--test` with `--local` on every `rook run`. `--test` still works and prints `--test is deprecated; use --local`.
+
+6. Check the result. It spends nothing.
+
+   ```bash
+   rook scenarios list --json | jq -e '.total >= 1'
+   ```
+
+   **Expect:** exit code `0`. stdout: `true`. Then run your suite as before.
+
+Pipeline-only points: [CI/CD](/support/docs/agent-assurance-ci-cd/#upgrade-to-0-1-30).
 
 ## The minimum version rule {#minimum-version}
 
@@ -268,21 +297,24 @@ The Rook service holds a minimum CLI version and can raise it. On December 9, 20
 
 | Fact | Value |
 |---|---|
-| What an old Rook prints, on stderr | `rook <installed> is no longer supported — <minimum> or newer is required (breaking changes: <release link>)` |
+| stderr, line 1 | `Unsupported CLI version.` |
+| stderr, line 2 | A sentence that names the installed version and the required one |
 | Exit code | `1` |
 | With `--json`, on stdout | An object with `"ok": false` and `"remedy": "update"` |
 | In the TUI | The session stays open, the next command is refused, and `/update` still works |
 | Fix | `rook update`, or install a newer pinned version |
 
-A pinned CI install will fail this way one day. Do not let the job update itself. Raise the pin in the pipeline file, read the release link, and re-check the commands the job uses. See [CI/CD](/support/docs/agent-assurance-ci-cd/).
+A script should match the first stderr line. Rook gives no warning before the minimum rises: the first sign is this refusal.
+
+Do not let a pinned CI job update itself. Raise the pin in the pipeline file, read the release notes, and re-check the commands the job uses ([CI/CD](/support/docs/agent-assurance-ci-cd/)).
 
 ## Check it worked
 
 ```bash
-rook --version
+test "$(rook --version)" = "0.1.30" && echo ok
 ```
 
-**Expect:** exit code `0`. stdout: `0.1.30`.
+**Expect:** exit code `0`. stdout: `ok`.
 
 ## If it goes wrong
 
@@ -299,17 +331,15 @@ rook --version
 
 Release archives are on the [releases page](https://github.com/LambdaTest/rook/releases), named `rook-<version>-<platform>.tar.gz` with a matching `.sha256` file. The platforms are `darwin-arm64`, `darwin-x64`, `linux-arm64`, `linux-x64` and `win-x64`.
 
-### Repair an npm install that cannot update {#repair-an-npm-011-or-012-installation}
+Still failing? [Open a Rook issue](https://github.com/LambdaTest/rook/issues/new/choose) with the OS, method and full error.
 
-An npm install of 0.1.1 or 0.1.2 cannot update itself. Name the public registry:
+## Interactive terminal {#start-the-interactive-tui}
 
-```bash
-npm install -g @testmuai/rook@0.1.30 --registry=https://registry.npmjs.org --@testmuai:registry=https://registry.npmjs.org
-```
+For a person at a terminal: run `rook` alone in your agent's folder. It opens the [TUI](/support/docs/rook-concepts/#glossary-tui), Rook's interactive terminal: a banner, a list of starting commands, and a prompt.
 
-**Expect:** exit code `0`. Then `rook --version` prints `0.1.30` on stdout.
+Type `/login` to sign in through a browser. At **Projects**, pick one with the arrow keys and Enter. Type `/exit` to leave. A TUI without color usually means `NO_COLOR` is set ([Environment and secrets](/support/docs/rook-environment-and-secrets/)).
 
-If an install still fails, [open a Rook issue](https://github.com/LambdaTest/rook/issues/new/choose) with the OS, method and full error.
+<img loading="lazy" src={require('../assets/images/rook/guides/rook-tui-get-started.png').default} alt="Rook interactive startup with the mascot banner, Explore, Generate, Run and Report, Get Started commands, the project chooser, and no agent selected" width="2200" height="1287" className="doc_img"/>
 
 ## Next
 
@@ -319,7 +349,7 @@ Open the [quickstart](/support/docs/agent-assurance-quickstart/) to sign in and 
 
 | Version | Change |
 |---|---|
-| 0.1.30 | Rook reads only `rook.scenario.v1` scenario files: run `rook migrate` after upgrading. `rook generate` with nobody to ask needs `--total`. |
+| 0.1.30 | Rook reads only `rook.scenario.v1` scenario files. `rook generate` with nobody to ask needs `--total`. See the [upgrade checklist](#upgrade-to-0-1-30). |
 | 0.1.26 | The Windows `rook.exe` is signed by LambdaTest, Inc. |
 | 0.1.24 | Every method installs a standalone executable. npm delivers it as an optional `@testmuai/rook-<platform>` package. |
 

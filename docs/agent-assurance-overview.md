@@ -86,7 +86,7 @@ import ThemedImage from '@theme/ThemedImage';
 
 # What is TestMu AI Agent Assurance
 
-Agent Assurance tests an AI agent you own, with a command-line tool called Rook. Rook shows you the evidence behind every verdict, and it tells you when it could not check something instead of guessing.
+Agent Assurance tests an AI agent you own, with a command-line tool called Rook. Rook shows you the evidence behind every verdict, and it tells you when it could not check something instead of guessing. A verdict is Rook's answer for one criterion or one scenario: `Pass`, `Fail` or `Unable to Verify`.
 
 | | |
 |---|---|
@@ -99,7 +99,7 @@ Agent Assurance tests an AI agent you own, with a command-line tool called Rook.
 
 > **What this cannot tell you**
 > - A missing tool call is not a `Fail`; it is `Unable to Verify`.
-> - Rook does not sandbox your agent or undo what it does.
+> - Rook does not run your agent in a safe copy, and it does not undo what the agent does.
 > - Rook records each tool call's name and arguments. It does not record which agent made the call or the order of calls between agents.
 
 | If you want to | Go to |
@@ -120,7 +120,7 @@ A test that reads only the reply sees "Your refund is issued" and stops. Rook al
 |---|---|
 | Read your code or documents to find the agent and its [features](/support/docs/rook-concepts/#glossary-feature) | Read a GitHub URL. Clone the repository and run Rook inside it. |
 | Write [scenarios](/support/docs/rook-concepts/#glossary-scenario), including adversarial scenarios | Write or run the `non_functional` class. It is coming soon. |
-| Call the real agent through a [profile](/support/docs/rook-concepts/#glossary-profile) you review | Sandbox the agent or undo its actions |
+| Call the real agent through a [profile](/support/docs/rook-concepts/#glossary-profile) you review | Run the agent in a safe copy, or undo its actions |
 | Grade each requirement as `Pass`, `Fail` or `Unable to Verify`, with evidence | Call a missing tool call a `Fail`. It is `Unable to Verify`. |
 | Collect text, JSON, files and download links | Judge what an image shows, or send a file or image as input |
 | Keep every result as a plain file in your repository | Record which agent made a call, or the order of calls between agents |
@@ -138,19 +138,19 @@ TestMu AI has two products for agents.
 
 ## How do I… {#how-do-i}
 
-Each row has one page. The command is the shell form; the flags a no-terminal run needs are on the linked page.
+Each row has one page. Commands are in the form that works with no terminal. `--yes` approves every tool call for that one command, so Rook does not ask about them. It does not answer other questions, and it does not override a saved deny rule.
 
 | I want to | Page | Command |
 |---|---|---|
 | Install Rook | [Installation](/support/docs/rook-installation/) | See the page |
 | Get a first verdict on the sample | [Quickstart](/support/docs/agent-assurance-quickstart/) | See the page |
-| Connect my own agent | [Connect and explore agents](/support/docs/agent-assurance-connect-and-explore-agents/) | `rook explore .` |
-| Tell Rook how to call my agent | [Profiles and hooks](/support/docs/rook-profiles-and-hooks/) | `rook profile add` |
-| Write scenarios | [Scenarios](/support/docs/agent-assurance-scenarios/) | `rook generate` |
-| Run tests | [Run tests](/support/docs/agent-assurance-run-tests/) | `rook run` |
+| Connect my own agent | [Connect and explore agents](/support/docs/agent-assurance-connect-and-explore-agents/) | `rook explore . --yes` |
+| Tell Rook how to call my agent | [Profiles and hooks](/support/docs/rook-profiles-and-hooks/) | `rook profile add <profile-name> --from <file> --yes` |
+| Write scenarios | [Scenarios](/support/docs/agent-assurance-scenarios/) | `rook generate --total <n> --yes --json` |
+| Run tests | [Run tests](/support/docs/agent-assurance-run-tests/) | `rook run --yes --json` |
 | Read and triage results | [Results and evidence](/support/docs/agent-assurance-results-and-evidence/#triage) | `rook report` |
-| Red-team my agent against OWASP risks | [Adversarial runs](/support/docs/agent-assurance-run-tests/#red-team-runs) | `rook run --class adversarial` |
-| Test a multi-agent system | [Multi-agent scenarios](/support/docs/agent-assurance-scenarios/#scenarios-for-a-multi-agent-system), then [what the evidence shows](/support/docs/agent-assurance-results-and-evidence/#multi-agent-systems) | `rook generate` |
+| Red-team my agent against OWASP risks | [Adversarial runs](/support/docs/agent-assurance-run-tests/#red-team-runs) | `rook run --class adversarial --yes --json` |
+| Test a multi-agent system | [Multi-agent scenarios](/support/docs/agent-assurance-scenarios/#scenarios-for-a-multi-agent-system), then [what the evidence shows](/support/docs/agent-assurance-results-and-evidence/#multi-agent-systems) | See the pages |
 | Run in CI | [CI/CD](/support/docs/agent-assurance-ci-cd/) | See the page |
 | Use Rook from a coding agent | [Coding agents](/support/docs/rook-coding-agents/) | `npx @testmuai/rook-skill@latest` |
 | Fix an error | [Troubleshooting](/support/docs/agent-assurance-troubleshooting/) | `rook doctor` |
@@ -159,16 +159,18 @@ Each row has one page. The command is the shell form; the flags a no-terminal ru
 
 ## The sequence {#the-end-to-end-journey}
 
-`rook guide` gives this order for a first time. Ask for a later step and Rook says what is missing.
+`rook guide` prints these eight steps for a first time. Ask for a later step and Rook says what is missing.
 
-1. **Sign in.** Set `LT_USERNAME` and `LT_ACCESS_KEY` as environment variables, then check with `rook whoami`.
-2. **Project.** `rook project use` picks the [project](/support/docs/rook-concepts/#glossary-project), the named group that holds your agents, their scenarios and their runs.
-3. **Explore.** `rook explore` reads a codebase and finds the agents. `rook agent use` picks one if it found several.
-4. **Generate.** `rook generate` writes scenarios, functional and adversarial.
-5. **Profile.** `rook profile add` writes the script that reaches your agent, runs it once, and corrects it.
-6. **Sync.** `rook sync` copies the project to Rook's hosted service. A run needs it, unless you pass `--local`.
-7. **Run.** `rook run` calls the agent with each scenario and grades what comes back.
-8. **Report.** `rook report` prints what a run found. With `--rca` it also explains why.
+1. `rook login`: sign in. With no terminal, set `LT_USERNAME` and `LT_ACCESS_KEY` instead, then check with `rook whoami`.
+2. `rook project use`: pick a [project](/support/docs/rook-concepts/#glossary-project), the named group that holds your agents, their scenarios and their runs.
+3. `rook explore`: point Rook at a codebase; it finds the agents.
+4. `rook agent use`: pick which agent, if it found several.
+5. `rook generate`: write scenarios, functional and adversarial.
+6. `rook profile add`: say how to reach the agent. Rook writes the script, runs it, and corrects it.
+7. `rook sync`: copy the project to Rook's hosted service. A run needs it, unless you pass `--local`.
+8. `rook run`: call the agent with each scenario and grade what comes back.
+
+After the run, `rook report` prints what it found. It is not one of the guide's steps.
 
 The [quickstart](/support/docs/agent-assurance-quickstart/) gives each step as a full command with its expected output. To print this order from an installed Rook, run the command below. It is free and calls nothing.
 
@@ -193,7 +195,7 @@ A document tells Rook what should happen. Only a run against the live agent show
 
 ## What a run costs and can damage {#what-a-run-costs-and-can-damage}
 
-Rook does not undo what your agent does. In the sample, `issue_refund` only changes data held in memory. On a real agent it moves money and cannot be undone, so point Rook at a test target. Start with one harmless scenario at `--concurrency 1`.
+Rook does not undo what your agent does. In the sample, `issue_refund` only changes data held in memory. On a real agent it moves money and cannot be undone, so point Rook at a test target. Start with one harmless scenario at `--concurrency 1`. No credit figure per scenario is published.
 
 | Commands | Spend credits | Call your agent |
 |---|---|---|
@@ -204,7 +206,7 @@ Rook does not undo what your agent does. In the sample, `issue_refund` only chan
 
 - **Credits.** `rook run` also explains its failures, which spends more; `--no-rca` skips that. `rook plan` shows your balance. See [credits](/support/docs/rook-concepts/#glossary-credits).
 - **What leaves your machine.** A command that calls a model sends it what it read: code, documents and your agent's replies. `rook sync` uploads profiles and their hook scripts as written, so keep secrets out of them. See [Environment and secrets](/support/docs/rook-environment-and-secrets/).
-- **Permissions.** With no person at the keyboard, Rook never prompts. `--yes` approves a command's tool calls but does not override a saved deny rule. See [Permissions and safety](/support/docs/rook-permissions-and-safety/) for `--allow`.
+- **Permissions.** With no person at the keyboard, Rook never prompts. `--yes` covers Rook's own tool calls only. See [Permissions and safety](/support/docs/rook-permissions-and-safety/) for `--allow`.
 
 ## In the interactive terminal or a browser {#hosted-web-ui}
 
@@ -224,6 +226,6 @@ Open the [quickstart](/support/docs/agent-assurance-quickstart/) for a first ver
 
 | Version | Change |
 |---|---|
-| 0.1.26 | `rook run` exits `2` when the run finished and a scenario failed. `Unable to Verify` does not change the exit code. |
+| 0.1.26 | `rook run` exits `2` when at least one scenario got `Fail`, halted or not. `Unable to Verify` does not change the exit code. |
 
 Full history: [CHANGELOG](https://github.com/LambdaTest/rook/blob/main/CHANGELOG.md).

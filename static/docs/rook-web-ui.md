@@ -31,11 +31,12 @@ Rook shows you the evidence behind every verdict, and says so when it could not 
 
 ## No browser? Use these instead {#headless}
 
-Paths are inside the agent folder, `.testmuai/rook/projects/<project-id>/agents/<agent-id>/`. The full layout is in [Workspace files](https://www.testmuai.com/support/docs/rook-workspace-files/).
+A reader with no browser needs only this section and the "On disk" columns under [Screens](#screens). Paths are inside the agent folder, `.testmuai/rook/projects/<project-id>/agents/<agent-id>/`. The full layout is in [Workspace files](https://www.testmuai.com/support/docs/rook-workspace-files/).
 
 | What the UI shows | Headless source |
 |---|---|
-| Account, selected project, sync state | `rook whoami`, `rook project --json`, `rook status --json` |
+| Account and selected project | `rook whoami`, `rook project --json` |
+| Sync state | `rook status --json`: `project_id`, `offline`, and per agent in `agents[]`: `local_id`, `unfinished_runs`, `owed_runs` (runs with uploads still owed) |
 | Scenarios | `rook scenarios list --json` |
 | One run and its results | `rook report <run-id> --json` |
 | Any other screen | The file in the "On disk" column of [Screens](#screens) |
@@ -57,7 +58,7 @@ Rule: use the local UI for files on this machine. Use the hosted Web UI for anyt
 | | Local UI | Hosted Web UI |
 |---|---|---|
 | Command | `rook ui --local` | `rook ui` |
-| Address | `http://127.0.0.1:<port>`, printed by the command | [rook.lambdatest.com/projects](https://rook.lambdatest.com/projects) |
+| Address | `http://127.0.0.1:<port>`, printed by the command | `https://rook.lambdatest.com`, which opens [Projects](https://rook.lambdatest.com/projects) |
 | Reads | Files in this workspace | Records uploaded by `rook sync` and by normal runs |
 | Sign-in | None | Browser sign-in, same account and organization as the CLI |
 | First screen | **Agents** | **Projects** |
@@ -105,7 +106,7 @@ Launch `rook` in the workspace, then type `/ui --local` or `/ui`. That local vie
 
 ## Screens {#screens}
 
-Local paths follow the printed address. Hosted paths follow `https://rook.lambdatest.com/projects/<project-id>`, except Projects itself at `/projects`.
+The pictures on this page are saved examples, not `refund-desk`. Local paths follow the printed address. Hosted paths follow `https://rook.lambdatest.com/projects/<project-id>`, except Projects itself at `/projects`.
 
 | Screen | Local path | Hosted path |
 |---|---|---|
@@ -210,13 +211,21 @@ Columns: **Run**, **Agent version**, **Result**, **Verified pass**, **Assurance 
 
 | Part | Shows | On disk |
 |---|---|---|
-| Header and tiles | Name, state, run ID, agent version, concurrency, duration, credits. Tiles: **Scenarios**, **Passed**, **Failed**, **Skipped**, **Unable to Verify**. | `runs/<run-id>/report.yaml`, `rook report <run-id> --json` |
+| Header | Name, state, run ID, agent version, concurrency, duration, credits. | `runs/<run-id>/report.yaml`, `rook report <run-id> --json` |
+| Tiles | See the tile table that follows. | `report.totals` |
 | **View plan** | Scenarios included and excluded, concurrency, `test_mode` (set by `--local`), pinned agent and profile versions. | `runs/<run-id>/run.yaml` |
 | **Profile** row | The name opens the copy saved with this run. The link beside it opens today's profile. | `runs/<run-id>/profile.yaml` |
 | **Coverage gaps** panel | Attack patterns, scenarios or categories with no runnable scenario, with reasons. | `report.yaml` |
 | **View failure** | On a failing row: **Why it failed**, **How to fix** and **Evidence** tabs. | `report.yaml`, `runs/<run-id>/remedies/` |
 
-- A scenario left out at planning is in the plan, not in the **Skipped** tile.
+| Tile | Counts | Key |
+|---|---|---|
+| **Scenarios** | Every scenario listed on the page. | None |
+| **Passed** | Scenarios with verdict Pass. | `report.totals.passed` |
+| **Failed** | Scenarios with verdict Fail. | `report.totals.failed` |
+| **Unable to Verify** | Scenarios Rook could not check. Shown only above zero. | `report.totals.unverifiable` |
+| **Skipped** | After the run ends: every scenario with no verdict, plus the plan's `unrunnable` list. | No single key. `unrunnable` is in `run.yaml`. |
+
 - **No graded results in this run** never means everything passed. Check the plan and the run's state.
 
 ### Result page {#results}
@@ -226,8 +235,8 @@ This page is the [evidence](https://www.testmuai.com/support/docs/rook-concepts/
 | Part | Shows | File |
 |---|---|---|
 | **Acceptance criteria** | One card per criterion. Filter by **All**, **Pass**, **Fail** or **Unable to Verify**. Passing cards start collapsed; **Expand all** opens them. | `verdict.yaml`: `criteria[]` |
-| A card | **Expected**, **Achieved**, **Evidence**, and **Check** (the judge's confidence). | `expected`, `achieved`, `evidence`, `confidence` |
-| **Result** panel | Compliance, such as `100% of checked criteria · 1/3 criteria unverified`, or `no criteria checked`. Latency and turns. A **Judge** row with the judge's fingerprint. | `verdict.yaml`, `response.json` |
+| A card | **Expected**, **Achieved**, **Evidence**, and a field labelled **Check** that shows the judge's confidence. | `expected`, `achieved`, `evidence`, `confidence` |
+| **Result** panel | Compliance: the share of checked criteria that passed, always with the unverified count, such as `100% of checked criteria · 1/3 criteria unverified`, or `no criteria checked`. Latency and turns. A **Judge** row with the judge's fingerprint. | `verdict.yaml`, `response.json` |
 
 Choose **Request**, **Response**, **Verdict** or **Artefacts** in the **Evidence** panel to open its drawer.
 
@@ -282,6 +291,7 @@ Copy the address of the run page or result page. The open drawer tab is part of 
 | Who can open it? | Someone signed in, with access to the same organization and project. It is not a public report. |
 | The local viewer's address? | No. It works only on your machine. |
 | A `--local` run? | Not by link. Its detail is only on the machine that ran it. |
+| How long does the link work? | Hosted data is not kept forever. [Technical and security](https://www.testmuai.com/support/docs/agent-assurance-technical-security/) states that synced data is deleted after 30 days. Your run folder stays on disk. |
 
 Before you share, check:
 
@@ -308,14 +318,12 @@ Check `rook --version`. To update, see [Install Rook](https://www.testmuai.com/s
 
 | What you see | Why |
 |---|---|
-| A dark single page per agent | Rook 0.1.5 or earlier. The tabbed local viewer ships in public releases from **0.1.6**. |
-| The local agents list, runs list or run page in the captures here | Rook 0.1.6 to 0.1.26. Later versions use the hosted layouts. |
+| Local agents shown as cards with feature, scenario and run counts, and no **Last run** bar | Rook 0.1.26 or earlier. Later versions use the hosted layouts for the local agents list, runs list and run page. |
 | A local Profiles tab with the profile YAML inline | An earlier release. Rook 0.1.30 shows the phase list. |
 | **Test runs** instead of **Local runs** | Rook 0.1.28 or earlier. |
+| One page per agent with no tabs | Rook 0.1.5 or earlier. The tabbed local viewer ships in public releases from **0.1.6**. Update Rook. |
 
-## About the screenshots {#screenshot-display-notes}
-
-The pictures are saved examples, not `refund-desk`: a CommerceCare demo (local) and a support-triage run (hosted). They are different examples, not two views of the same execution.
+The local pictures are a CommerceCare demo and the hosted ones a support-triage run. They are different examples, not two views of the same execution.
 
 ## Changes by version
 

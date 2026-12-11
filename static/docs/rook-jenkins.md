@@ -9,13 +9,13 @@ Rook shows you the evidence behind every verdict, and it tells you when it could
 | **Who this is for** | A QE engineer or coding agent adding the Rook gate to a Jenkins job |
 | **You will be able to** | Run a build that fails unless every listed scenario passes |
 | **Before you start** | The suite passes on your machine. `.testmuai/rook/` and `ci/rook-ci.sh` are committed on a reviewed branch ([CI/CD](https://www.testmuai.com/support/docs/agent-assurance-ci-cd/)). |
-| **Needs** | A Linux build agent labelled `rook-linux` with Bash, `jq`, `tar`, `curl` and Git. The Pipeline, Git and Credentials Binding plugins. |
+| **Needs** | A Linux build agent labelled `rook-linux` with Bash, `jq`, `tar`, `curl` and Git. No Node.js: Rook runs hook scripts with its own runtime. The Pipeline, Git and Credentials Binding plugins. A browser for the Jenkins steps. |
 | **Applies to** | Rook 0.1.30 |
 | **Spends credits** | Yes, on every build |
 | **Calls your agent** | Yes. Rook does not undo what the agent does. Use a test target. |
 
 > **What this cannot tell you**
-> - Rook's JSON report is not JUnit XML. Jenkins shows one build result, not one result per scenario.
+> - Rook's JSON report is not JUnit XML. Jenkins shows one build result. Results per scenario are in `report.json` and the Rook UI.
 > - A green build covers the scenario IDs you listed, not the whole agent.
 > - `disableConcurrentBuilds()` queues this job only, not other jobs that use the same test data.
 
@@ -25,7 +25,7 @@ The Jenkinsfile calls `ci/rook-ci.sh`, the shared gate script. Its checks, the v
 
 ## What you need
 
-Add three credentials of kind **Secret text**. Do not give them to a job that builds untrusted pull request code.
+In the Jenkins browser UI, add three credentials of kind **Secret text**. Do not give them to a job that builds untrusted pull request code.
 
 | Credential ID | Becomes | Value |
 |---|---|---|
@@ -47,7 +47,7 @@ The script inside sets `ROOK_HOME` and `ROOK_RUN_NAME` itself.
 
 ## Add the Jenkinsfile
 
-Save this as `Jenkinsfile` at the repository root. [Download the Jenkinsfile](/support/resources/rook/Jenkinsfile.groovy).
+Save this as `Jenkinsfile` at the repository root. [Download the Jenkinsfile](https://www.testmuai.com/support/resources/rook/Jenkinsfile.groovy).
 
 ```groovy
 pipeline {
@@ -114,11 +114,14 @@ Use throwaway build agents, or clean their temporary folders, so credentials nev
 
 ## Trigger the first run
 
-This calls your agent and spends credits. Create a Pipeline job on the reviewed branch, then choose **Build Now**.
+Both steps are done in the Jenkins browser UI. Rook has no command for them.
+
+1. Create a Pipeline job that reads `Jenkinsfile` from the reviewed branch. **Expect:** the job page opens with no build yet.
+2. Choose **Build Now**. This calls your agent and spends credits. **Expect:** build `#1` starts on a `rook-linux` agent.
 
 ## Check it worked
 
-Open the build's **Console Output**. A passing build is marked success and the output has these lines, as in this Example, with illustrative counts:
+Open the build's **Console Output**, or fetch the same text from `<jenkins-url>/job/<job-name>/lastBuild/consoleText` and search it for `Rook release gate passed.` A passing build is marked success and the output has these lines, as in this Example, with illustrative counts:
 
 ```text
 Pass: 3 | Fail: 0 | Unable to Verify: 0

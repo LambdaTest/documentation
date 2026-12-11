@@ -1,10 +1,10 @@
 ---
 id: rook-workspace-files
 toc_max_heading_level: 2
-title: Rook Workspace Files and Folders
+title: Rook Workspace Files and Folders and Folders
 hide_title: false
 sidebar_label: What Lands on Disk
-description: "Every file and folder Rook writes: the project folder, the run folder, the global folder, who may edit each, and what to commit to git."
+description: "Every file and folder Rook writes: the project folder, the run folder, the Rook home, who may edit each, and what to commit to git."
 keywords:
   - rook workspace
   - testmuai rook files
@@ -102,6 +102,7 @@ Rook shows you the evidence behind every verdict, and that evidence is plain fil
 |---|---|
 | **Who this is for** | A tester or coding agent who must find, review or commit a Rook file. |
 | **You will be able to** | Find any Rook file and know if you may edit or commit it. |
+| **Before you start** | A workspace with at least one run, so the paths exist. Check: `rook report` exits `0`. |
 | **Needs** | A shell and `jq`. |
 | **Applies to** | Rook 0.1.30 |
 | **Spends credits** | No |
@@ -123,7 +124,7 @@ Rook shows you the evidence behind every verdict, and that evidence is plain fil
 ## Two folders
 
 - **Project folder** ([workspace](/support/docs/rook-concepts/#glossary-workspace)): `.testmuai/rook/` in your repository. Agents, scenarios, profiles, hook scripts and runs.
-- **Global folder:** `~/.testmuai/rook/`, or the folder named by `ROOK_HOME`. Sign-in, secret values, permission grants, logs and transcripts.
+- **Rook home:** `~/.testmuai/rook/`, or the folder named by `ROOK_HOME`. Sign-in, secret values, permission grants, logs and transcripts.
 
 ## Project folder {#project-folder}
 
@@ -180,7 +181,7 @@ Rook shows you the evidence behind every verdict, and that evidence is plain fil
                                 └── evidence/
 ```
 
-The project folder is named by the project ID, or as `<project-name>--<project-id>`. Use the path a command prints.
+The project folder is named by the project ID, or as `<project-name>--<project-id>`. To resolve it, match the ID at the end of the name: `ls -d .testmuai/rook/projects/*"<project-id>"`. For a run, use the `dir` that `rook report --json` prints.
 
 | Path | Holds | Written by | Edit by hand? | Commit? |
 |---|---|---|---|---|
@@ -221,7 +222,7 @@ A run folder is self-contained: it copies the agent, features, profile and scena
 | `profile.yaml` | The profile as it was. Variable names only, never values. |
 | `scenario-inventory.yaml` | The list of scenarios the run was planned against. |
 | `report.yaml` | Totals, failure clusters and metrics. |
-| `remedies/<cluster-id>.md` | One suggested fix per explained cluster. Present after `rook report --rca`. |
+| `remedies/<cluster-id>.md` | One suggested fix per explained cluster. Written by RCA, which a `rook run` does by default for failed clusters and `rook report --rca` does on request. |
 | `scenarios/<scenario-id>/snapshot.yaml` | The whole scenario as it ran. |
 | `scenarios/<scenario-id>/request.json`, `response.json` | What Rook sent, and what the agent replied. |
 | `scenarios/<scenario-id>/hooks.json`, `verdict.yaml` | See [the two files to open first](#verdict-and-hooks). |
@@ -231,7 +232,7 @@ A run folder is self-contained: it copies the agent, features, profile and scena
 Rules:
 
 - **Never edit a run folder.** It is evidence. An edited file no longer proves anything.
-- **The per-run scenario copy is `snapshot.yaml`.** One path helper in the Rook source names it `scenario.yaml`. Rook 0.1.30 never writes a file by that name.
+- **The per-run scenario copy is `snapshot.yaml`.** Rook 0.1.30 writes no `scenario.yaml` in a run folder.
 - **`snapshot.yaml` is never uploaded.** It stays on disk.
 
 ### The two files to open first {#verdict-and-hooks}
@@ -259,7 +260,8 @@ Example: `hooks.json` for that run. Keys are literal; values are illustrative. `
 {
   "version": 1,
   "phases": {
-    "execute": { "ran": true, "ok": true, "at": "2026-12-11T09:30:00.000Z", "durationMs": 4200, "data": {} }
+    "execute": { "ran": true, "ok": true, "at": "2026-12-11T09:30:00.000Z", "durationMs": 4200,
+      "data": { "agent_reply": "Your refund for order 10021 has been issued." } }
   }
 }
 ```
@@ -267,7 +269,7 @@ Example: `hooks.json` for that run. Keys are literal; values are illustrative. `
 Example: the same `data` once the `execute` hook reports the call. `C2` then becomes Pass.
 
 ```json
-"data": { "calls": [{ "name": "issue_refund", "arguments": { "order_id": "10021", "amount": 249 } }] }
+"data": { "agent_reply": "Your refund for order 10021 has been issued.", "calls": [{ "name": "issue_refund", "arguments": { "order_id": "10021", "amount": 249 } }] }
 ```
 
 Print the reported calls for one scenario of the latest run. This reads saved files only.
@@ -281,7 +283,7 @@ jq '.phases.execute.data.calls' "$DIR/scenarios/<scenario-id>/hooks.json"
 
 Every key is in [Results and evidence](/support/docs/agent-assurance-results-and-evidence/#inspect-criterion-evidence).
 
-## Global folder {#global-folder}
+## Rook home {#global-folder}
 
 ```text
 ~/.testmuai/rook/
@@ -338,7 +340,7 @@ Paths: `/Library/Application Support/rook/managed-settings.json` (macOS), `/etc/
 
 A [permission rule](/support/docs/rook-concepts/#glossary-permission-rule) says whether Rook may use one of its own tools without asking.
 
-- **Grants are stored only in the global `settings.json`**, in one section per project, keyed by the workspace's absolute path.
+- **Grants are stored only in the Rook home `settings.json`**, in one section per project, keyed by the workspace's absolute path.
 - **Nothing in the repository grants a permission.** The project `settings.json` records the selected project only.
 - **Why:** Rook runs inside the repository it tests. A repository must not approve its own commands.
 
@@ -367,11 +369,11 @@ Rook never rewrites this file. It only appends missing entries.
 | `agent.yaml`, `features/`, `scenarios/` | The scenarios are the ones you reviewed. |
 | `profiles/` | The file names variables, such as `API_KEY`, and holds no value. Check `hook_env` too. |
 | `scripts/` | No token, password or key is typed into a script. |
-| `runs/` | The evidence holds no data that must stay in the test environment. |
+| `runs/` | The evidence holds no data that must stay in the test environment. A run's `artifacts/` folders can hold copies of files a hook reply pointed at. Check them for credentials and private data. |
 
 ### What never to commit {#never-commit}
 
-- **Anything from the global folder.** That means `credentials`, `env.json`, `settings.json`, logs and session transcripts.
+- **Anything from the Rook home.** That means `credentials`, `env.json`, `settings.json`, logs and session transcripts.
 - **Secret values**, in any file.
 - **Run evidence you have not read.** It can hold customer data.
 

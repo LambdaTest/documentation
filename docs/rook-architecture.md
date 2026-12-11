@@ -87,6 +87,7 @@ Rook shows you the evidence behind every verdict, and says so when it could not 
 |---|---|
 | **Who this is for** | A tester or coding agent who needs to know what runs where. |
 | **You will be able to** | Say what runs on your machine, what runs at TestMu AI, what touches your agent, and where a result comes from. |
+| **Needs** | A shell and `jq` for the one check command. |
 | **Applies to** | Rook 0.1.30 |
 | **Spends credits** | Reading this page: No. Model steps: Yes, they spend [credits](/support/docs/rook-concepts/#glossary-credits). |
 | **Calls your agent** | Only your hook scripts do, during `rook run` and profile tests. Rook does not undo what the agent does. Use a test target. |
@@ -119,7 +120,7 @@ hook script -- real call --> your agent under test (your environment)
    | JSON on standard output: reply, conversation, usage, calls, evidence
    v
 .testmuai/rook/ (local files: the record)
-   |-- sync and recorded runs ---------------->    Rook API (database, object storage)
+   |-- sync and recorded runs ---------------->    Rook API (PostgreSQL, object storage)
    |                                                   |
    |-- local viewer on 127.0.0.1, no upload            v
                                                    hosted Web UI (your browser)
@@ -139,11 +140,21 @@ No TestMu AI service calls your agent. Only your hook scripts do, from your mach
 | **Your hook scripts** | Your machine, started by the CLI | Reach your agent over HTTP, a command, a subprocess, a socket or an adapter. | The message for the turn on standard input, and short-lived `ROOK_*` variables. |
 | **Your agent under test** | Your environment | Receives real messages from the `execute` hook. Its writes have real effects. | Whatever your hook sends it. |
 | **Rook controller** | TestMu AI | Supplies managed prompts, model access, sign-in checks and credit accounting. It keeps no state. | The scoped context of each model step: source excerpts, agent definitions, scenario text or recorded evidence, as the step needs. |
-| **Rook API** | TestMu AI | Stores synced versions, runs, verdicts and artifacts in a database and object storage. | What `rook sync` and recorded runs upload. |
+| **Rook API** | TestMu AI | Stores synced versions, runs, verdicts and artifacts in PostgreSQL and object storage. | What `rook sync` and recorded runs upload. |
 | **Hosted Web UI** | TestMu AI; `rook ui` opens it in your browser | Shows synced projects and run evidence. Needs sign-in and project access. | Records from the Rook API. It does not read your local files. |
 | **Local viewer** | Your machine, on `127.0.0.1`; `rook ui --local` starts it | Shows workspace files, including unsynced work and `--local` runs. Read-only, no account. | Files under `.testmuai/rook/`. Nothing is uploaded. |
 
 Neither viewer runs a test, a hook or your agent. See [Choose your UI](/support/docs/rook-web-ui/#choose-your-ui).
+
+To check that your machine reaches both services, run this. It spends no credits and does not call your agent.
+
+```bash
+rook doctor --json | jq -r '.controller.status, .api.status'
+```
+
+**Expect:** exit code `0`. stdout: two lines, each `reachable`.
+
+To see what is synced, read `tree` for each agent in `rook status --json`. Its values are in the [command reference](/support/docs/agent-assurance-command-reference/).
 
 ## How a model step works {#model-boundary}
 
@@ -202,7 +213,7 @@ Without that proof, the result is `Unable to Verify`. Rook never turns it into a
 
 | Rule | What it means for you |
 |---|---|
-| **Discovery never invents.** | When Rook cannot tell whether a tool writes, it records `unknown`. It does not guess from the tool's name. `unknown` does not mean read-only. |
+| **Explore never invents.** | When Rook cannot tell whether a tool writes, it records `unknown`. It does not guess from the tool's name. `unknown` does not mean read-only. |
 | **[Unable to Verify](/support/docs/rook-concepts/#glossary-unable-to-verify) is not Fail.** | It stays out of the [pass rate](/support/docs/rook-concepts/#glossary-pass-rate), which is Pass divided by Pass plus Fail, and it does not change the exit code. |
 | **During a run, no model writes the command that calls your agent.** | The call is the `execute` hook in your profile, the same script for every scenario. Only the message on standard input changes. `rook profile add` can draft the script with a model, so review it first. |
 | **The CLI holds no model keys.** | Keys and managed prompts stay in the controller. |

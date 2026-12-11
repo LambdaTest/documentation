@@ -8,8 +8,8 @@ Rook shows you the evidence behind every verdict, and it tells you when it could
 |---|---|
 | **Who this is for** | A QE engineer or a coding agent running Rook for the first time |
 | **You will be able to** | Get a first [verdict](https://www.testmuai.com/support/docs/rook-concepts/#glossary-verdict), Rook's answer for one criterion or one scenario, and open its file |
-| **Before you start** | `rook --version` prints `0.1.30` ([Install Rook](https://www.testmuai.com/support/docs/rook-installation/)). You have a TestMu AI (formerly LambdaTest) username and access key. |
-| **Needs** | `git`, `jq`, Node.js for the sample's tool servers, and a signed-in Claude Code CLI (`claude --version` works): the sample agent runs through it. Without it, use your own agent in steps 1 and 6. No interactive terminal or browser is needed. |
+| **Before you start** | `rook --version` prints `0.1.30` ([Install Rook](https://www.testmuai.com/support/docs/rook-installation/)). You have a TestMu AI (formerly LambdaTest) username and access key, and an Agent Assurance plan or trial. |
+| **Needs** | `git`, `jq`, Node.js for the sample's tool servers, and a signed-in Claude Code CLI (`claude --version` works): the sample agent runs through it. No other way to run the sample is published. Without Claude Code, use your own agent: follow [Connect an agent](https://www.testmuai.com/support/docs/agent-assurance-connect-and-explore-agents/#steps) for an HTTP agent, then return at step 5. No interactive terminal or browser is needed. |
 | **Applies to** | Rook 0.1.30 |
 | **Spends credits** | Yes, in steps 4, 5, 6 and 10, with no quote first. `rook plan --json` shows your balance as `credits`. |
 | **Calls your agent** | Yes, in steps 6, 7 and 10. In the sample, `issue_refund` only changes data held in memory. On a real agent it moves money and cannot be undone, so point Rook at a test target. |
@@ -21,10 +21,10 @@ Rook shows you the evidence behind every verdict, and it tells you when it could
 
 | If you want to | Go to |
 |---|---|
-| Know what to expect, and fix `not_observable` | [What the sample should show](#what-the-sample-should-show) |
+| Know what to expect | [What the sample should show](#what-the-sample-should-show) |
 | Copy one script | [One script](#the-whole-thing-as-one-script) |
 
-**With no person at the keyboard**, Rook never prompts. Each tool call needs `--yes`, or an `--allow` rule ([Permissions and safety](https://www.testmuai.com/support/docs/rook-permissions-and-safety/)). `--yes` approves every tool call for one command, unreviewed, and saves nothing. It does not override a saved deny rule or answer a question.
+**With no person at the keyboard**, Rook never prompts, so each tool call needs `--yes` or an `--allow` rule ([Permissions and safety](https://www.testmuai.com/support/docs/rook-permissions-and-safety/)). `--yes` approves every tool call for that one command, so Rook does not ask about them. It does not answer other questions, and it does not override a saved deny rule. Only `rook generate` also treats `--yes` as "no terminal".
 
 Run every command from the sample folder, where Rook keeps its files in `.testmuai/rook/`. In PowerShell, type `rook.cmd`.
 
@@ -43,11 +43,11 @@ cd samples/refund-desk
 
 **Expect:** exit code `0`. The file `.claude/agents/refund-desk.md` exists.
 
-For your own agent, change into its repository instead and use a test target.
+No Claude Code CLI? Change into your own agent's repository instead.
 
 ### 2. Sign in {#sign-in-to-the-public-service}
 
-Rook reads two variables. Nothing is stored.
+Rook reads two variables and stores nothing.
 
 ```bash
 export LT_USERNAME="<your-username>"
@@ -55,13 +55,15 @@ export LT_ACCESS_KEY="<your-access-key>"
 rook whoami
 ```
 
+In PowerShell, set both from your secret manager ([how](https://www.testmuai.com/support/docs/rook-environment-and-secrets/#powershell)), then:
+
 ```powershell
-$env:LT_USERNAME = '<your-username>'; $env:LT_ACCESS_KEY = '<your-access-key>'; rook.cmd whoami
+rook.cmd whoami
 ```
 
 **Expect:** exit code `0`. stdout: a line that starts with `signed in as`.
 
-The key is in the console under **Account Settings → Password & Security**. Never paste it into prompts or screenshots.
+The key is under **Account Settings → Password & Security**. Never paste it into prompts or screenshots.
 
 ### 3. Pick or create a project
 
@@ -85,11 +87,11 @@ rook explore . --yes
 
 **Expect:** exit code `0`. stdout: a line that starts with `written:`. Then `rook agent` prints a line that starts with `*` and names `refund-desk`.
 
-With nobody to ask, Rook registers only an agent that a file declares, as `.claude/agents/refund-desk.md` does here. Otherwise it prints `below the floor, not accepted`: it was not sure this is an agent. No flag overrides that. Add `.claude/agents/<name>.md` that starts with `name:` and `description:` lines between `---` marks, then explore again. Or run `rook explore .` in an interactive terminal and answer `yes`.
+With nobody to ask, Rook registers only an agent that a file declares, as `.claude/agents/refund-desk.md` does here. If Rook is not sure a codebase holds an agent, it prints `below the floor, not accepted`. Declare the agent in `.claude/agents/<name>.md` ([example file](https://www.testmuai.com/support/docs/agent-assurance-connect-and-explore-agents/#declare-an-agent)), then explore again. Rook then registers it without asking.
 
 ### 5. Generate one scenario
 
-A [scenario](https://www.testmuai.com/support/docs/rook-concepts/#glossary-scenario) is one test: the messages Rook sends, the goal, and the acceptance criteria that decide the result. This spends credits and writes a scenario file. No agent call. `--total` is required and caps what Rook writes.
+A [scenario](https://www.testmuai.com/support/docs/rook-concepts/#glossary-scenario) is one test: the messages Rook sends, the goal, and the acceptance criteria that decide the result. This spends credits and writes a scenario file. No agent call. `--total` is required and caps what Rook writes. `functional` with `happy_path` asks for a normal request that should succeed.
 
 ```bash
 rook generate --total 1 --class functional --category happy_path --yes --json -- "One single-turn case. Check the reply and the tool calls."
@@ -99,7 +101,7 @@ rook generate --total 1 --class functional --category happy_path --yes --json --
 
 ### 6. Create a profile
 
-A [profile](https://www.testmuai.com/support/docs/rook-concepts/#glossary-profile) tells Rook how to reach one agent in one environment. This spends credits, calls the agent once or more, and writes a profile file and a script.
+A [profile](https://www.testmuai.com/support/docs/rook-concepts/#glossary-profile) tells Rook how to reach one agent in one environment. This spends credits, calls the agent, and writes a profile file and a script.
 
 ```bash
 rook profile add claude-cli --command 'claude -p "{{goal}}"' --yes
@@ -143,7 +145,7 @@ cat .testmuai/rook/projects/*/agents/refund-desk/scenarios/*.yaml
 
 ### 9. Sync
 
-[Sync](https://www.testmuai.com/support/docs/rook-concepts/#glossary-sync) copies your local project to Rook's hosted service, which is what the hosted Web UI shows. It uploads the agent's description, scenarios and profiles. Profiles hold names of secrets, never values. No agent call.
+[Sync](https://www.testmuai.com/support/docs/rook-concepts/#glossary-sync) copies your local project to Rook's hosted service, which is what the hosted Web UI shows. It uploads the agent's description, scenarios and profiles (names of secrets, never values). No agent call.
 
 ```bash
 rook sync
@@ -151,21 +153,28 @@ rook sync
 
 **Expect:** exit code `0`. stdout: a line that ends with `agent(s) recorded`.
 
-A price plan without hosted storage, such as Starter, refuses sync: exit code `1`, and stderr has `Not available on your Agent Assurance plan.` and the code `upgrade_plan`. Then add `--local` in step 10 ([plan refusals](https://www.testmuai.com/support/docs/agent-assurance-troubleshooting/#plan-refusals)).
+A price plan without hosted storage, such as Starter, refuses sync: exit code `1`, and stderr is `Not available on your Agent Assurance plan.` Then add `--local` in step 10 ([plan refusals](https://www.testmuai.com/support/docs/agent-assurance-troubleshooting/#plan-refusals)).
 
 ### 10. Run
 
-A [run](https://www.testmuai.com/support/docs/rook-concepts/#glossary-run) is one execution of chosen scenarios through one profile. It spends credits. The calls are real and Rook does not undo them. `--no-rca` skips the paid explanation of failures. This writes `run.json` here.
+A [run](https://www.testmuai.com/support/docs/rook-concepts/#glossary-run) is one execution of chosen scenarios through one profile. It spends credits. The calls are real and Rook does not undo them. `--no-rca` skips the paid explanation of failures. This writes `rook-run.json` here.
 
 ```bash
-rc=0
-rook run --profile claude-cli --concurrency 1 --name first-run --no-rca --yes --json > run.json || rc=$?
-echo "exit code $rc"
+run_code=0
+rook run --profile claude-cli --concurrency 1 --name first-run --no-rca --yes --json > rook-run.json || run_code=$?
+echo "exit code $run_code"
+jq '{ok, halted, executed: .report.totals.executed}' rook-run.json
 ```
 
-**Expect:** exit code `0` or `2`. File: `run.json` with `"halted": false` and `report.totals.executed` of 1 or more.
+**Expect:** exit code `0` or `2`. stdout: `"ok": true`, `"halted": false` and `executed` of 1 or more.
 
-Exit code `0`: no scenario got Fail, though some may be Unable to Verify. Exit code `2`: a scenario got Fail, which is a test result. Any other code: read `error` or `reason`. All codes and keys: [command reference](https://www.testmuai.com/support/docs/agent-assurance-command-reference/#exit-codes).
+| Exit code | Meaning |
+|---|---|
+| `0` | No scenario got Fail. Some may be Unable to Verify. |
+| `2` | A scenario got Fail: a test result, not a Rook error |
+| Any other | Rook could not run. Read `error` or `reason` in `rook-run.json`. |
+
+A build gate needs at least exit code `0`, `ok` `true` and `halted` `false` ([CI/CD gate](https://www.testmuai.com/support/docs/agent-assurance-ci-cd/#gate-on-completion-and-verdicts)). All codes and keys: [command reference](https://www.testmuai.com/support/docs/agent-assurance-command-reference/#exit-codes).
 
 ### 11. Read the result
 
@@ -211,11 +220,9 @@ pass_count: 1
 unable_to_verify_count: 1
 ```
 
-The agent said the refund was issued. The profile reported no tool calls, so C2 is Unable to Verify.
+The profile reported no tool calls, so C2 is Unable to Verify.
 
 ## What the sample should show {#what-the-sample-should-show}
-
-Results vary: Rook writes the scenario, and a model answers it.
 
 | You see | It means |
 |---|---|
@@ -295,13 +302,13 @@ rook scenarios list --json | jq -e '.runnable >= 1'
 # 9. Sync. A plan refusal means a local run.
 local_flag=""
 if ! rook sync 2> sync.err; then
-  grep -q "upgrade_plan" sync.err || { cat sync.err >&2; exit 1; }
+  grep -q "Not available on your Agent Assurance plan" sync.err || { cat sync.err >&2; exit 1; }
   local_flag="--local"
 fi
 # 10. Run (credits, agent calls). 2 is a Fail verdict.
-rc=0
-rook run --profile claude-cli --concurrency 1 --name first-run --no-rca --yes --json $local_flag > run.json || rc=$?
-if [ "$rc" -ne 0 ] && [ "$rc" -ne 2 ]; then exit "$rc"; fi
+run_code=0
+rook run --profile claude-cli --concurrency 1 --name first-run --no-rca --yes --json $local_flag > rook-run.json || run_code=$?
+if [ "$run_code" -ne 0 ] && [ "$run_code" -ne 2 ]; then exit "$run_code"; fi
 # 11. Result
 rook report
 ```

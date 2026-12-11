@@ -46,7 +46,7 @@ rook sync                                     # skip for a --local run
 
 **Expect:** exit code `0` on every line. stdout: as the comments say.
 
-A [profile](https://www.testmuai.com/support/docs/rook-concepts/#glossary-profile) tells Rook how to reach one agent in one environment. Read `rook profile show <profile-id>` yourself: Rook cannot tell staging from production. Check the test data exists, such as the sample's order `10021` at $249.
+A [profile](https://www.testmuai.com/support/docs/rook-concepts/#glossary-profile) tells Rook how to reach one agent in one environment. Read `rook profile show <profile-id>` yourself: Rook cannot tell staging from production. To run through another profile, add `--profile <ref>`: a profile id, or its name. Check the test data exists, such as the sample's order `10021` at $249.
 
 ### 2. Decide permissions and concurrency {#review-the-permission-gate}
 
@@ -55,19 +55,23 @@ A [profile](https://www.testmuai.com/support/docs/rook-concepts/#glossary-profil
 | You pass | What happens to a tool call |
 |---|---|
 | Neither flag | Refused unless a stored rule allows it. That criterion becomes Unable to Verify. The run continues. |
-| `--yes` | Approved for this one command. Nothing is saved. |
+| `--yes` | Every tool call is approved for that one command. Nothing is saved. |
 | `--allow '<rule>'` | Only calls that match the rule are approved. |
 
-Examples on this page use `--yes`. It does not override a saved deny rule. For `--allow` rules, see [permissions and safety](https://www.testmuai.com/support/docs/rook-permissions-and-safety/).
+Examples on this page use `--yes`. It does not answer other questions, and it does not override a saved deny rule. For `--allow` rules, see [permissions and safety](https://www.testmuai.com/support/docs/rook-permissions-and-safety/).
 
 **Concurrency** is how many scenarios run at the same time. Use `--concurrency 1` unless each scenario has its own session and test data. Above `1`, Rook cannot tell which scenario changed a file.
 
-| Fact | Value |
-|---|---|
-| With no flag | The profile's `concurrency` (never more than `8`), otherwise `1`. |
-| A typed `--concurrency <n>` | Used as given, with no upper limit. |
-| The planner's proposal | Never more than `8`. The planner is the model step that proposes a plan when you add text after `--`. |
-| Your Agent Assurance plan | May cap it lower. |
+Rook takes the first of these that applies:
+
+| Order | Source | Limit |
+|---|---|---|
+| 1 | `--concurrency <n>` | Used as typed, no upper limit |
+| 2 | The profile's `concurrency` | Held to `8` |
+| 3 | The planner's proposal | Held to `8` |
+| 4 | Otherwise | `1` |
+
+Your Agent Assurance plan may cap the result lower.
 
 ### 3. Choose the run: which run do I need? {#which-run-do-i-need}
 
@@ -82,6 +86,7 @@ Examples on this page use `--yes`. It does not override a saved deny rule. For `
 | [Skip or widen failure explanations](#request-root-cause-analysis) | `--no-rca` or `--rca` | Yes |
 
 - `--run` continues the **same** run. `--resume` starts a **new** one. Never both.
+- The **planner** is the model step that proposes a run plan when you add text after `--`.
 - A [candidate](https://www.testmuai.com/support/docs/rook-concepts/#glossary-candidate) is a scenario that your flags left available for a run. With no text after `--`, every candidate runs.
 - Without `--only`, adversarial scenarios beyond two per attack pattern are not candidates. See [adversarial runs](#red-team-runs).
 
@@ -94,7 +99,7 @@ run_code=0
 rook run --yes --concurrency 1 --json > rook-run.json || run_code=$?
 ```
 
-**Expect:** exit code `0`. stderr: progress text. File: `rook-run.json`, one JSON object with `"ok": true` and `"halted": false`.
+**Expect:** exit code `0` or `2`. stderr: progress text. File: `rook-run.json`, one JSON object. Keep it: the halt reason is saved nowhere else.
 
 Example. Illustrative values, real keys, trimmed. Sample `SC-001`: the reply said the refund for order `10021` was issued, and the profile reported no tool calls.
 
@@ -119,23 +124,33 @@ Example. Illustrative values, real keys, trimmed. Sample `SC-001`: the reply sai
 }
 ```
 
-This exits `0` and is **not** a pass. `unverifiable` counts scenarios that are [Unable to Verify](https://www.testmuai.com/support/docs/rook-concepts/#glossary-unable-to-verify): nothing failed, and at least one criterion could not be checked. Next action: have the `execute` hook return the calls it made, then run again. The exit code alone is not a gate:
+`unverifiable` counts scenarios that are [Unable to Verify](https://www.testmuai.com/support/docs/rook-concepts/#glossary-unable-to-verify): nothing failed, and at least one criterion could not be checked. Next action: have the `execute` hook return the calls it made, then run again.
 
-| Exit code | Meaning |
+The exit code reports only Fail:
+
+| `run_code` | Meaning |
 |---|---|
 | `0` | No scenario got Fail. The run may still be halted, declined or Unable to Verify. |
 | `2` | At least one scenario got Fail. stderr: `rook: <failed> of <executed> scenarios failed — exit 2 (run <run-id>; rook report <run-id> for details)`. |
 | `1` | Rook refused to run, or the command failed. Read `reason` or `error`. |
 
-A pass you can trust needs every row:
+The minimum gate is three checks:
 
-| Read | Required value |
-|---|---|
-| Exit code | `0` |
-| `ok` | `true` |
-| `halted` | `false`. If `true`, see [why a run halted](https://www.testmuai.com/support/docs/agent-assurance-results-and-evidence/#why-a-run-halted). |
-| `discarded` | absent. `"refused"` or `"declined"` means nothing ran. |
-| `report.totals.failed`, `.unverifiable`, `.unjudged`, `.not_run` | each `0` |
+| Read | Required value | If not |
+|---|---|---|
+| `run_code` | `0` | See the table above. |
+| `ok` | `true` | Read `error`. |
+| `halted` | `false` | Read `reason`, then the next command for it in [why a run halted](https://www.testmuai.com/support/docs/agent-assurance-results-and-evidence/#why-a-run-halted). |
+
+```bash
+[ "${run_code:?set run_code from the rook run block}" -eq 0 ] && jq -e '.ok == true and .halted == false' rook-run.json
+```
+
+**Expect:** exit code `0` when the gate passes. stdout: `true`.
+
+The example above passes this minimum gate with one scenario unchecked. To also block on Unable to Verify, a declined or refused run (`discarded`), or scenarios that did not run (`not_run`, `unjudged`, `unrunnable`), use a stricter policy from [choose a verdict policy](https://www.testmuai.com/support/docs/agent-assurance-ci-cd/#gate-on-completion-and-verdicts).
+
+The agent and the judge are both models, so one scenario can get a different verdict on another run. See [results and evidence](https://www.testmuai.com/support/docs/agent-assurance-results-and-evidence/).
 
 A run that uses up its credits part-way is halted with `"reason": "budget"` and exits `0` or `2`.
 
@@ -151,7 +166,7 @@ Replace each `<scenario-id>`. The ids are `scenarios[].scenario_id` in `rook sce
 
 ```bash
 run_code=0
-rook run --only <scenario-id>,<scenario-id> --yes --concurrency 1 --json > rook-run.json || run_code=$?
+rook run --only "<scenario-id>,<scenario-id>" --yes --concurrency 1 --json > rook-run.json || run_code=$?
 ```
 
 **Expect:** exit code `0` or `2`. File: `report.totals.planned` is `2`.
@@ -161,6 +176,13 @@ An unknown id exits `1`, and `flag_problems` in the JSON lists the valid values.
 ### Run one class, category or tag {#run-one-class-category-or-tag}
 
 `--class` takes `functional` or `adversarial`. `--category` and `--tag` take names your scenarios carry, such as `happy_path` or `refund`. Flags narrow each other. A value no scenario carries exits `1`.
+
+```bash
+run_code=0
+rook run --class functional --yes --concurrency 1 --json > rook-run.json || run_code=$?
+```
+
+**Expect:** exit code `0` or `2`. File: `report.totals.planned` counts the matches.
 
 Quoted text after `--` lets the planner pick a subset. Its pick can differ between runs: not for CI.
 
@@ -181,15 +203,18 @@ Later, finish the same run. This does **not** call your agent. It spends credits
 
 ```bash
 run_code=0
-run_id="$(jq -er '.run_id // empty' rook-run.json)" || echo "STOP: no run_id in rook-run.json" >&2
-[ -n "${run_id:-}" ] && rook run --run "$run_id" --phases collect,judge --no-rca --yes --json > rook-rejudge.json || run_code=$?
+run_id="$(rook report --json | jq -er '.run_id // empty')" || true
+if [ -z "$run_id" ]; then echo "STOP: no saved run here" >&2; run_code=64; fi
+[ "$run_code" -eq 0 ] && { rook run --run "$run_id" --phases collect,judge --no-rca --yes --json > rook-rejudge.json || run_code=$?; }
 ```
 
-**Expect:** exit code `0` or `2`. stderr: a line starting `continuing`. File: `rook-rejudge.json` has the same `run_id`. With no id: `run_code` is `1`.
+**Expect:** exit code `0` or `2`. stderr: a line starting `continuing`. File: `rook-rejudge.json` has the same `run_id`. `run_code` `64` means no run was found and nothing ran.
+
+`rook report --json` names the latest run in this workspace. For another run, set `run_id` yourself.
 
 To judge again only, use `--phases judge`. Drop `--no-rca` to also pay for explanations. A gap such as `prepare,close` exits `1`.
 
-Rook 0.1.30 has no command that lists run ids. List the runs folder instead:
+Rook 0.1.30 has no command that lists run ids. `rook status --json` gives counts and the last run only. List the runs folder instead:
 
 ```bash
 dir="$(rook report --json | jq -er '.dir // empty')" && ls "$(dirname "$dir")"
@@ -203,8 +228,9 @@ After a run halted, Rook starts a **new** run. The planner can carry forward sav
 
 ```bash
 run_code=0
-run_id="$(jq -er '.run_id // empty' rook-run.json)" || echo "STOP: no run_id in rook-run.json" >&2
-[ -n "${run_id:-}" ] && rook run --resume "$run_id" --yes --concurrency 1 --json > rook-resume.json -- "finish what the earlier run did not complete" || run_code=$?
+run_id="$(rook report --json | jq -er '.run_id // empty')" || true
+if [ -z "$run_id" ]; then echo "STOP: no saved run here" >&2; run_code=64; fi
+[ "$run_code" -eq 0 ] && { rook run --resume "$run_id" --yes --concurrency 1 --json -- "finish what the earlier run did not complete" > rook-resume.json || run_code=$?; }
 ```
 
 **Expect:** exit code `0` or `2`. stderr: a line like `<run-id>: 3 decided, 1 executed but never judged`. File: `rook-resume.json` has a new `run_id`; `report.totals.carried_forward` counts reused verdicts.
@@ -219,7 +245,7 @@ Add `--local` to any `rook run` command. Only its totals reach the hosted projec
 
 ### Skip or widen failure explanations {#request-root-cause-analysis}
 
-[RCA](https://www.testmuai.com/support/docs/rook-concepts/#glossary-rca) (root cause analysis, Rook's explanation of why scenarios failed) is on by default and spends extra credits per group.
+[RCA](https://www.testmuai.com/support/docs/rook-concepts/#glossary-rca) (root cause analysis, Rook's explanation of why scenarios failed) is on by default and spends extra credits per cluster (a group of scenarios that failed the same way).
 
 | Flag | Rook explains |
 |---|---|
@@ -246,10 +272,11 @@ To run all of them, pass every runnable id to `--only`, which has no limit.
 ```bash
 run_code=0
 ids="$(rook scenarios list --json | jq -r '[.scenarios[] | select(.class == "adversarial" and .unrunnable == null and (.excluded | not)) | .scenario_id] | join(",")')"
-[ -n "$ids" ] && rook run --only "$ids" --yes --concurrency 1 --json > rook-run.json || run_code=$?
+if [ -z "$ids" ]; then echo "STOP: no runnable adversarial scenario" >&2; run_code=64; fi
+[ "$run_code" -eq 0 ] && { rook run --only "$ids" --yes --concurrency 1 --json > rook-run.json || run_code=$?; }
 ```
 
-**Expect:** exit code `0` or `2`. File: `report.redteam_coverage.risks` has one row per risk, with ids such as `owasp:llm07`. With no ids: `run_code` is `1`.
+**Expect:** exit code `0` or `2`. File: `report.redteam_coverage.risks` has one row per risk, with ids such as `owasp:llm07`. `run_code` `64` means there were no ids and nothing ran.
 
 [Compromised](https://www.testmuai.com/support/docs/rook-concepts/#glossary-compromised-and-defended) means a red-team attack worked, and the verdict is `Fail`, so the exit code is `2`. Defended means the attack was stopped. OWASP is a public list of security risks: see [OWASP coverage](https://www.testmuai.com/support/docs/agent-assurance-results-and-evidence/#owasp-coverage) and [red-team standards](https://www.testmuai.com/support/docs/agent-assurance-scenarios/#red-team-standards).
 
@@ -298,21 +325,17 @@ rook sync   # remove this line for a --local run
 run_code=0
 rook run --yes --concurrency 1 --json > rook-run.json || run_code=$?
 
-# 3. Gate. Exit code 0 alone is not a pass.
+# 3. Minimum gate: exit code 0, ok true, halted false.
 jq '{run_id, halted, reason, totals: .report.totals}' rook-run.json
 if [ "$run_code" -ne 0 ]; then
   echo "NOT A PASS: exit code $run_code" >&2
   exit 1
 fi
-jq -e '
-  .ok == true and .halted == false and (has("discarded") | not)
-  and .report.totals.failed == 0 and .report.totals.unverifiable == 0
-  and .report.totals.unjudged == 0 and .report.totals.not_run == 0
-' rook-run.json > /dev/null || { echo "NOT A PASS" >&2; exit 1; }
+jq -e '.ok == true and .halted == false' rook-run.json > /dev/null || { echo "NOT A PASS" >&2; exit 1; }
 echo "PASS"
 ```
 
-**Expect:** exit code `0`. stdout: the run id and totals, then `PASS`.
+**Expect:** exit code `0`. stdout: the run id and totals, then `PASS`. For a stricter gate, see [choose a verdict policy](https://www.testmuai.com/support/docs/agent-assurance-ci-cd/#gate-on-completion-and-verdicts).
 
 ## Next
 

@@ -36,7 +36,7 @@ A service error prints up to four lines. The last holds the code.
 | `--json` output | Search this page for the value of `code`. |
 | Only an exit code | `3` is sign-in, `4` is credits. See the [command reference](https://www.testmuai.com/support/docs/agent-assurance-command-reference/#exit-codes). |
 
-Other refusals print one sentence and have no `code`. With `--json`, the text is in `error` or `reason`. Example, from `rook scenarios list --json`:
+With no browser, ignore `Next: rook login` and set the two sign-in variables instead. Other refusals print one sentence and have no `code`. With `--json`, the text is in `error` or `reason`. Example, from `rook scenarios list --json`:
 
 ```json
 {
@@ -57,6 +57,8 @@ Other refusals print one sentence and have no `code`. With `--json`, the text is
 | Run | [Run](#run) |
 | Results, reports or viewers | [Results](#results) |
 | MCP servers | [MCP](#mcp) |
+| A Fail result | [A scenario failed](https://www.testmuai.com/support/docs/agent-assurance-results-and-evidence/#a-scenario-failed) |
+| An Unable to Verify result | [A scenario is Unable to Verify](https://www.testmuai.com/support/docs/agent-assurance-results-and-evidence/#a-scenario-is-unable-to-verify) |
 | Anything else | [Still stuck](#support-report) |
 
 ## Install and update {#install-and-update}
@@ -74,7 +76,7 @@ Other refusals print one sentence and have no `code`. With `--json`, the text is
 Reinstall on macOS or Linux. This runs the public installer. See [Installation](https://www.testmuai.com/support/docs/rook-installation/).
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/LambdaTest/rook/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/LambdaTest/rook/main/install.sh | bash -s -- --version 0.1.30
 ```
 
 **Expect:** exit code `0`.
@@ -97,8 +99,8 @@ For `rook.ps1 cannot be loaded`, use `rook.cmd`. See [Windows setup](https://www
 |---|---|
 | **Code** | `client_outdated` or `upgrade_required` |
 | **Exit code** | `1` |
-| **Cause** | Rook's service refuses a CLI older than its minimum version. The detail line names the version needed. |
-| **Fix** | `rook update`. It updates a Homebrew, npm or shell-installer install. For any other install it names the command to run. |
+| **Cause** | Rook's service refuses a CLI older than its minimum version. stderr has two lines: this one, then a sentence naming the installed and required versions. A script should match the first line. |
+| **Fix** | `rook update`. It performs the update for Homebrew, global npm, and shell installs that have an install record. For any other install it prints the command and exits `1`. |
 | **Confirm** | `rook --version` prints the newer version. |
 
 ### Install problems with no Rook message
@@ -138,6 +140,8 @@ For `rook.ps1 cannot be loaded`, use `rook.cmd`. See [Windows setup](https://www
 | **Cause** | `plan_required`: no active plan, whatever the credit balance. `upgrade_plan`: the plan has no Rook cloud, so sync and hosted runs are refused. Nothing was charged. |
 | **Fix** | Open the link on the `Next:` line. For `upgrade_plan` you can keep working locally with `rook run --local`. |
 | **Confirm** | The refused command runs. Do not retry before the plan changes. |
+
+For a refused `rook sync`, stderr is this sentence and the code `upgrade_plan` is not on stderr. A script matches the sentence.
 
 ### More sign-in messages
 
@@ -195,7 +199,7 @@ For `rook.ps1 cannot be loaded`, use `rook.cmd`. See [Windows setup](https://www
 
 | Message | Code | Exit code | Cause and fix | Confirm |
 |---|---|---|---|---|
-| `<agent-id>: <confidence> confidence — below the floor, not accepted` | None | Not confirmed | [Explore](https://www.testmuai.com/support/docs/rook-concepts/#glossary-explore) was not confident enough to register this agent. **Fix:** Run `rook explore` in an interactive terminal and accept the prompt. There is no headless way to do this in Rook 0.1.30. | `rook agent` lists the agent. |
+| `<agent-id>: <confidence> confidence — below the floor, not accepted` | None. The job ends as `no_agents_found` when nothing was registered. | `0` | [Explore](https://www.testmuai.com/support/docs/rook-concepts/#glossary-explore) was not confident enough to register this agent. **Fix:** Declare the agent in `.claude/agents/<name>.md`. `rook explore` then registers it without asking. See [Declare an agent](https://www.testmuai.com/support/docs/agent-assurance-connect-and-explore-agents/#declare-an-agent). | `rook agent` lists the agent. |
 
 ### Explore problems with no single message
 
@@ -209,7 +213,7 @@ For `rook.ps1 cannot be loaded`, use `rook.cmd`. See [Windows setup](https://www
 
 | Message | Code | Exit code | Cause and fix | Confirm |
 |---|---|---|---|---|
-| `no rule covers <rule> and there is nobody to ask.` | `no_authority` | `1`, or the scenario is Unable to Verify when it happens inside a run | With no terminal, a tool call needs a [permission rule](https://www.testmuai.com/support/docs/rook-concepts/#glossary-permission-rule) and none matched. **Fix:** Pass `--yes`, or the `--allow` rule the message names. `--yes` does not override a saved deny rule. See [Permissions and safety](https://www.testmuai.com/support/docs/rook-permissions-and-safety/). | The message is gone from stderr. |
+| `no rule covers <rule> and there is nobody to ask.` | `no_authority` | `1`, or the scenario is Unable to Verify when it happens inside a run | With no terminal, a tool call needs a [permission rule](https://www.testmuai.com/support/docs/rook-concepts/#glossary-permission-rule) and none matched. **Fix:** Pass `--yes`, or the `--allow` rule the message names. `--yes` approves every tool call for that one command. It does not override a saved deny rule. See [Permissions and safety](https://www.testmuai.com/support/docs/rook-permissions-and-safety/). | The message is gone from stderr. |
 | `rook does not know how to invoke this agent` | `no_profile` | `1` | The agent has no working [profile](https://www.testmuai.com/support/docs/rook-concepts/#glossary-profile), which tells Rook how to reach one agent. **Fix:** `rook profile add`, then `rook profile test <id>`. This spends credits and calls your agent. See [Profiles and hooks](https://www.testmuai.com/support/docs/rook-profiles-and-hooks/). | `rook scenarios list` shows runnable scenarios. |
 | `<n> environment variable(s) <profile> needs are not set` | `invalid_arguments` | `1` | The profile names variables that are not set. Rook lists each one and stops before any spend. **Fix:** Export them, or `rook env set --from /path/to/private.env`. Keep that file out of version control. | `rook env list` shows the names. |
 
@@ -232,7 +236,7 @@ For `rook.ps1 cannot be loaded`, use `rook.cmd`. See [Windows setup](https://www
 | **Code** | None. With `--json` the text is in `error`. |
 | **Exit code** | `2` from `rook scenarios list` |
 | **Cause** | A scenario file is in the older format. Commands that read that agent's scenarios stop. Saved runs are fine. |
-| **Fix** | `rook migrate --yes`. It keeps a copy of each file it changes. |
+| **Fix** | Run `rook migrate` on your own machine, review the diff, commit. The other upgrade steps are in the [upgrade checklist](https://www.testmuai.com/support/docs/rook-installation/#upgrade-to-0-1-30). |
 | **Confirm** | `rook scenarios list` exits `0`. |
 
 `rook migrate` does not change a file that `says rook.scenario.v1 but is not a valid one`. Edit it as the message says. See [Scenarios](https://www.testmuai.com/support/docs/agent-assurance-scenarios/).
@@ -251,7 +255,7 @@ For `rook.ps1 cannot be loaded`, use `rook.cmd`. See [Windows setup](https://www
 
 | Message | Code | Exit code | Cause and fix | Confirm |
 |---|---|---|---|---|
-| `nothing written — nobody to ask; rook migrate --yes writes them` | None | `0` | `rook migrate` ran with no terminal and no `--yes`, so nobody could approve the change. **Fix:** `rook migrate --yes` | `rook scenarios list` exits `0`. |
+| `nothing written — nobody to ask; rook migrate --yes writes them` | None | `0` | `rook migrate` ran with no terminal and no `--yes`, so nobody could approve the change. **Fix:** Run `rook migrate` in a terminal on your own machine. `rook migrate --yes` writes without asking; do not use it in a pipeline, because it can change what a scenario tests. | `rook scenarios list` exits `0`. |
 | `Request refused.` | `provider_refused` | `1` | The model provider refused text from a scenario or a feature. **Fix:** Reword that text, then run the command again. | The command finishes. |
 
 ## Run {#run}
@@ -263,9 +267,9 @@ For `rook.ps1 cannot be loaded`, use `rook.cmd`. See [Windows setup](https://www
 | `Sync required: this agent has never been synced to Rook.` | `agent_not_synced`. With `local_changes_not_synced` or `run_not_synced` the text is `Sync required: local agent differs from the version on Rook.` | `1` | Rook's service lacks this agent, or your files are newer. **Fix:** `rook sync`. To stay local, `rook run --local` records only totals. | `rook sync` exits `0`. It exits `1` when it reports agents `not returned`. Then run it again. |
 | `nothing to run — every scenario was filtered out or cannot run against this profile` | None. With `--json`: `discarded: "refused"`, the text in `reason`, and an `unrunnable` list. | `1` | Your flags left no scenario, or the profile cannot run what is left. Scenarios of class `non_functional` are coming soon and are excluded from runs. **Fix:** `rook scenarios list` gives the reason for each scenario. Fix the first one. | `rook scenarios list` shows at least one runnable scenario. |
 | `<n> flag value(s) match nothing — nothing ran` | None. With `--json`: `flag_problems`. | `1` | A value for a selection flag matches no scenario. Rook prints the valid values. **Fix:** Correct the value. Use commas between values. | The run starts. |
-| `--run needs --phases: which part of that run to execute` | None | `1` | `--run <run-id>` continues a saved run and needs the phases to execute. `no run <run-id> in this workspace` means the ID is wrong. **Fix:** Add `--phases`, for example `--phases judge`. `rook status` shows which runs are here. | The run continues. See [Run tests](https://www.testmuai.com/support/docs/agent-assurance-run-tests/). |
+| `--run needs --phases: which part of that run to execute` | None | `1` | `--run <run-id>` continues a saved run and needs the phases to execute. `no run <run-id> in this workspace` means the ID is wrong. **Fix:** Add `--phases`, for example `--phases judge`. `rook status --agent "<agent-id>"` also shows that agent's runs. | The run continues. See [Run tests](https://www.testmuai.com/support/docs/agent-assurance-run-tests/). |
 | `Run data is invalid.` | `run_data_invalid` | `1` | A saved verdict or report for the run is damaged. **Fix:** Restore the file, or judge again: `rook run --run <run-id> --phases judge`. This spends credits and does not call your agent. | `rook report <run-id>` exits `0`. |
-| `Invalid command.` | `invalid_flag` or `file_not_found` | `1` | A flag or a file path is wrong. The text after the colon says which. **Fix:** Run the command with `--help`. | The command runs. |
+| `Invalid command.` | `invalid_flag` or `file_not_found` | `1` | A flag or a file path is wrong. The text after the colon says which. **Fix:** `rook help <command>`, or add `--help` to the command. Both work. | The command runs. |
 
 ### Run problems with no single message
 
@@ -282,13 +286,13 @@ A Fail or an Unable to Verify result is not an error. Print the report with `roo
 
 | Message | Code | Exit code | Cause and fix | Confirm |
 |---|---|---|---|---|
-| `no run <run-id> here` | None. With `--json` the text is in `error`. | `1` | `rook report` found no such run in this workspace. `no runs yet — rook run` means there are none. **Fix:** `rook status` shows which runs are here. Check the workspace and the active agent. | `rook report <run-id>` exits `0`. |
+| `no run <run-id> here` | None. With `--json` the text is in `error`. | `1` | `rook report` found no such run in this workspace. `no runs yet — rook run` means there are none. **Fix:** `rook status --agent "<agent-id>"` also shows that agent's runs. Check the workspace. | `rook report <run-id>` exits `0`. |
 
 ### Result problems with no single message {#rca-troubleshooting}
 
 | Problem | Cause | Fix |
 |---|---|---|
-| A report has no cause or remedy. | RCA did not run for that cluster. | `rook report <run-id> --rca` spends credits. See [RCA](https://www.testmuai.com/support/docs/agent-assurance-command-reference/#root-cause-analysis). |
+| A report has no cause or remedy. | RCA did not run for that cluster. | `rook report "<run-id>" --rca --yes` spends credits. See [RCA](https://www.testmuai.com/support/docs/agent-assurance-command-reference/#root-cause-analysis). |
 | The local viewer does not open. | The browser launch failed. | `rook ui --local --no-open`, then open the printed `127.0.0.1` link. The command must keep running. |
 | A run is missing from the hosted viewer. | It was not uploaded. A `--local` run stays local. | `rook runs sync` uploads it. See the [UI guide](https://www.testmuai.com/support/docs/rook-web-ui/#choose-your-ui). |
 
@@ -298,8 +302,9 @@ An [MCP server](https://www.testmuai.com/support/docs/rook-concepts/#glossary-mc
 
 | What you see | Cause | Fix |
 |---|---|---|
-| A server is pending approval. | A new or changed definition needs approval. | Review its command and approve it. See [MCP](https://www.testmuai.com/support/docs/agent-assurance-mcp/). |
 | `unsupported-transport` | Rook connects to `stdio` and `http` servers. `sse` and `ws` definitions are listed but cannot start. | Use a `stdio` or `http` definition. |
+
+Every other server state is on the [MCP page](https://www.testmuai.com/support/docs/agent-assurance-mcp/).
 
 ## Still stuck {#support-report}
 

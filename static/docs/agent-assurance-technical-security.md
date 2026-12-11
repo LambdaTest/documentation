@@ -8,6 +8,7 @@ Rook shows you the evidence behind every verdict, and says so when it could not 
 |---|---|
 | **Who this is for** | An engineer or security reviewer deciding whether Rook may run on a machine or CI runner. |
 | **You will be able to** | Say what leaves the machine, when, to which host, and how to turn telemetry off. |
+| **Needs** | A shell and `jq` for the two check commands. |
 | **Applies to** | Rook 0.1.30 |
 | **Spends credits** | No. Reading this page and running `rook doctor` spend nothing. |
 | **Calls your agent** | No. During `rook run`, only the hook scripts in your profile call it, from your machine or runner. |
@@ -63,7 +64,7 @@ TESTMU AI CLOUD, US EAST
                                prompt <-> completion with the AI models
                                (OpenAI, Gemini; US East; transient; no storage)
   5        tests, verdicts --> Rook service (projects, agents, runs)
-           (rook sync)           Database: projects, agents, run records
+           (sync, runs)          Database: projects, agents, run records
                                  Storage: reports and evidence files.
                                  Only what Rook generates. No model data,
                                  no secrets, no full workspace files.
@@ -78,14 +79,19 @@ Names on this page and on the [architecture page](https://www.testmuai.com/suppo
 | Rook service | Rook API |
 | Rook Cloud UI | Hosted Web UI |
 | Agent context | What the CLI passes to your agent for each turn, through your hook scripts |
+| Agent spec | The agent's description and features |
+| Tests | Scenarios |
 
 ### How data moves {#how-data-moves}
 
 1. **Sign in.** The rook CLI signs in through Cloudflare to the Sign-in service, which handles your account and identity. All traffic into the TestMu AI cloud enters through Cloudflare.
 2. **Explore.** The rook CLI reads source from the agent source repo and sends task content to the model service. The model service sends a prompt to the AI models and gets a completion back. The rook CLI puts the returned agent spec into the agent context, which writes it to the local workspace.
+   In plain words: the returned agent spec is the agent's description and features, and the CLI saves them under `.testmuai/rook/`.
 3. **Generate.** The rook CLI sends task content to the model service. The model service writes tests with the AI models and returns them. The rook CLI puts the tests into the agent context, which writes them to the local workspace.
+   In plain words: the tests are scenarios, and the CLI saves them under `.testmuai/rook/`.
 4. **Run.** The rook CLI passes the context for each turn to the agent context. Your agent under test reads it and replies. The agent context returns the replies to the rook CLI, which sends them to the model service to judge. The agent context writes the results to the local workspace. The rook CLI reaches your agent only through the hook scripts in your profile, which run on your machine or runner. No TestMu AI service calls your agent.
-5. **Sync.** When you run `rook sync`, the rook CLI sends tests and verdicts through Cloudflare to the Rook service in US East. The Rook service keeps projects, agents, and run records in the database, and reports and evidence files in storage. A recorded run also uploads its evidence; see the "Run evidence and artifacts" row in [What is sent and what stays local](#what-leaves-what-never-does).
+   In plain words: the agent context is the message your hook script hands to your agent for each turn. The model service judges the replies, and the CLI saves the results locally.
+5. **Sync.** When you run `rook sync`, the rook CLI sends tests through Cloudflare to the Rook service in US East. Verdicts go the same way with a recorded run, or later with `rook runs sync`. The Rook service keeps projects, agents, and run records in the database, and reports and evidence files in storage. For what a recorded run uploads, see the "Run evidence and artifacts" row in [What is sent and what stays local](#what-leaves-what-never-does).
 6. **Review.** The Rook service sends records and evidence to Rook Cloud UI, where you and your team view and share results.
 
 The model service and the AI models are transient. They read data only to understand your agent, write tests and judge replies, and they store nothing. Only Rook's own output is stored, never model data.
@@ -94,7 +100,13 @@ Storage data residency and the model inference region are configurable under Ent
 
 ### Network hosts {#network-hosts}
 
-Use this table for an egress allow-list.
+Use this table for an egress allow-list. To check that the runner reaches the two Rook service paths, run this. It spends no credits and does not call your agent.
+
+```bash
+rook doctor --json | jq -r '.controller.status, .api.status'
+```
+
+**Expect:** exit code `0`. stdout: two lines, each `reachable`.
 
 | Host | Path | Method | Purpose |
 | --- | --- | --- | --- |
@@ -132,10 +144,10 @@ Use this table for an egress allow-list.
 To check the switch, run this. It does not call your agent and spends no credits.
 
 ```bash
-ROOK_TELEMETRY=off rook doctor
+ROOK_TELEMETRY=off rook doctor --json | jq -r '.uploads.reason'
 ```
 
-**Expect:** the output contains `ROOK_TELEMETRY=off`.
+**Expect:** exit code `0`. stdout: `env`, which means the environment variable turned uploads off.
 
 The home of this variable, the `telemetry` setting and the full list of what an event holds is [Telemetry](https://www.testmuai.com/support/docs/rook-environment-and-secrets/#telemetry).
 

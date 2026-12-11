@@ -89,7 +89,7 @@ Rook shows you the evidence behind every verdict, and it tells you when it could
 | **Who this is for** | A QE engineer or coding agent adding Rook to a pipeline |
 | **You will be able to** | Fail a build on Rook's verdicts and keep each job's evidence |
 | **Before you start** | The [profile](/support/docs/rook-concepts/#glossary-profile) and [scenarios](/support/docs/rook-concepts/#glossary-scenario) pass on your machine ([Quickstart](/support/docs/agent-assurance-quickstart/)). `.testmuai/rook/` is committed, without secrets. |
-| **Needs** | Bash, `jq`, `tar`, `curl`. No interactive terminal or browser. |
+| **Needs** | Bash, `jq`, `tar`, `curl`. No Node.js: the shell-installed `rook` runs hook scripts with its own runtime. No interactive terminal or browser. |
 | **Applies to** | Rook 0.1.30 |
 | **Spends credits** | Yes, on every `rook run`. `--no-rca` skips the paid failure analysis ([RCA](/support/docs/rook-concepts/#glossary-rca)). |
 | **Calls your agent** | Yes. In the sample, `issue_refund` only changes data held in memory. On a real agent it moves money and cannot be undone, so point Rook at a test target. |
@@ -106,6 +106,7 @@ Rook shows you the evidence behind every verdict, and it tells you when it could
 | Read the gate script | [One script](#gate-script) |
 | Fix a refused pin | [Minimum version](#minimum-version) |
 | Move to 0.1.30 | [Upgrade](#upgrade-to-0-1-30) |
+| Generate scenarios in CI | [Separate generation](#separate-generation-from-the-gate) |
 
 <GithubSamplesCard />
 
@@ -123,33 +124,69 @@ Never run hook scripts from an untrusted pull request with these secrets.
 
 ## Choose a verdict policy {#gate-on-completion-and-verdicts}
 
-A [verdict](/support/docs/rook-concepts/#glossary-verdict) is Rook's answer for one criterion or one scenario: `Pass`, `Fail` or `Unable to Verify`. The exit code reports only `Fail`. Your team chooses what else blocks.
+A [verdict](/support/docs/rook-concepts/#glossary-verdict) is Rook's answer for one criterion or one scenario: `Pass`, `Fail` or `Unable to Verify`. The exit code reports only `Fail`, so a gate reads the JSON too.
 
-| Policy | Blocks when | Read |
+**The minimum rule.** A run passes a gate only when all three hold:
+
+| Check | Must be | Where |
 |---|---|---|
-| Fail on any Fail | A scenario is `Fail` | Exit code `2`, or `report.totals.failed` above `0` |
-| Also fail on Unable to Verify | A scenario could not be checked | `report.totals.unverifiable` above `0` |
-| Also need a minimum [pass rate](/support/docs/rook-concepts/#glossary-pass-rate) | Pass ÷ (Pass + Fail) is too low | `report.totals.pass_rate`, from `0` to `1` |
-| Also cap the [assurance gap](/support/docs/rook-concepts/#glossary-assurance-gap) | Too many criteria went unchecked | `report.totals.assurance_gap`, from `0` to `1` |
+| Exit code of `rook run` | `0` | `run_code` |
+| `ok` | `true` | `rook-run.json` |
+| `halted` | `false` | `rook-run.json` |
 
-Every policy also needs these, all under `report.totals` except the first:
+This calls your agent and spends credits. Select the project, agent and profile and run `rook sync` first, as the [gate script](#gate-script) does.
 
-- **The run finished:** `ok: true`, `halted: false`, no `discarded` key.
-- **The size is right:** `planned` equals the IDs you listed. `not_run`, `unjudged` and `unrunnable` are `0`.
-- **No `null` or missing number.** That means not measured, not zero.
+```bash
+run_code=0
+rook run --only SC-001 --profile staging --concurrency 1 \
+  --yes --json > rook-run.json || run_code=$?
+test "$run_code" -eq 0 && jq -e '.ok == true and .halted == false' rook-run.json
+```
 
-The gate script uses a strict release policy: every listed scenario must be `Pass`. The public skill's [CI recipe](https://github.com/LambdaTest/rook/blob/main/skill-installer/skills/references/ci.md) lets Unable to Verify through. Do not weaken a policy to get a green build. Fields: [report totals](/support/docs/agent-assurance-results-and-evidence/#report-totals).
+**Expect:** exit code `0` and stdout `true`: the minimum rule holds. Anything else: fail the job. File: `rook-run.json`. Never add `2>&1`: stderr would break the JSON.
+
+| `run_code` | Meaning |
+|---|---|
+| `0` | No scenario is `Fail`. The run can still be halted or unverified. |
+| `2` | At least one scenario is `Fail`. The JSON is still written. stderr: `rook: 1 of 1 scenarios failed — exit 2`. |
+| Other | The command failed. See [exit codes](/support/docs/agent-assurance-command-reference/#exit-codes). |
+
+`--yes` approves every tool call for that one command, so Rook does not ask about them. It does not answer other questions, and it does not override a saved deny rule. The gate script never passes `--yes`: it passes one `--allow '<rule>'` per reviewed [permission rule](/support/docs/rook-concepts/#glossary-permission-rule) ([Permissions and safety](/support/docs/rook-permissions-and-safety/)). With no terminal, Rook never prompts: an uncovered tool call is refused, and the refusal says `Pass --allow '<rule>'`.
+
+Example `rook-run.json`, shortened, with illustrative values. Scenario `SC-001` asked refund-desk to refund order `10021`. The agent said the refund was issued, and the profile reported no tool calls. One of two criteria could not be checked.
+
+```json
+{
+  "ok": true,
+  "run_id": "<run-id>",
+  "halted": false,
+  "report": {
+    "totals": {
+      "planned": 1, "executed": 1,
+      "passed": 0, "failed": 0, "unverifiable": 1,
+      "unjudged": 0, "not_run": 0, "unrunnable": 0,
+      "pass_rate": null, "assurance_gap": 0.5
+    }
+  }
+}
+```
+
+The minimum rule passes this run, though it proved nothing about the refund. That is why teams add stricter policies:
+
+| Stricter policy | Blocks when | Read in `rook-run.json` |
+|---|---|---|
+| Fail on Unable to Verify | A scenario could not be checked | `report.totals.unverifiable` above `0` |
+| Check the size | Fewer scenarios ran than you listed | `planned` differs from your count, or `not_run`, `unjudged` or `unrunnable` above `0` |
+| Need a minimum [pass rate](/support/docs/rook-concepts/#glossary-pass-rate) | Pass ÷ (Pass + Fail) is too low | `report.totals.pass_rate`, from `0` to `1` |
+| Cap the [assurance gap](/support/docs/rook-concepts/#glossary-assurance-gap) | Too many criteria went unchecked | `report.totals.assurance_gap`, from `0` to `1` |
+
+Block on `null` or a missing number: it means not measured, not zero. Here `pass_rate` is `null` because no scenario reached `Pass` or `Fail`. When `halted` is `true`, `reason` says [why](/support/docs/agent-assurance-results-and-evidence/#why-a-run-halted). Every count is defined in [report totals](/support/docs/agent-assurance-results-and-evidence/#report-totals).
+
+The gate script uses a strict release policy: every listed scenario must be `Pass`. The public skill's [CI recipe](https://github.com/LambdaTest/rook/blob/main/skill-installer/skills/references/ci.md) lets Unable to Verify through. Do not weaken a policy to get a green build.
 
 ## Steps
 
-The [gate script](#gate-script) does steps 3 to 6 for you. **With no terminal, Rook never prompts**, and `rook run` does not ask you to approve its plan. A tool call that no [permission rule](/support/docs/rook-concepts/#glossary-permission-rule) covers is refused. The refusal names the flag: `Pass --allow '<rule>'`.
-
-| Flag | Used by | What it does, for one command |
-|---|---|---|
-| `--yes` | The steps here | Approves every tool call. It does not override a saved deny rule. |
-| `--allow '<rule>'` | The gate script | Grants one reviewed rule, such as `bash(npm test)` |
-
-The gate script never passes `--yes`: it passes only the rules you list. Rule syntax: [Permissions and safety](/support/docs/rook-permissions-and-safety/).
+The [gate script](#gate-script) needs two things done first: install and sign in.
 
 ### 1. Install a pinned version
 
@@ -176,94 +213,26 @@ export ROOK_HOME="${RUNNER_TEMP:-/tmp}/rook-home"
 rook whoami
 ```
 
-**Expect:** exit code `0`. stdout: a line that starts with `signed in as`.
+**Expect:** exit code `0`. stdout: a line that starts with `signed in as`. Exit code `1`: not signed in.
 
 `ROOK_ENV=prod` is the public Rook service, not your agent's environment. `ROOK_HOME` is a fresh folder per job: never upload it. Agent secrets such as `AGENT_TOKEN` are separate.
 
-### 3. Select the project, agent and profile, then sync
-
-[Sync](/support/docs/rook-concepts/#glossary-sync) copies your local project to Rook's hosted service, and a run needs it. Work in the folder that holds `.testmuai/rook/`.
-
-```bash
-rook project use "<project-id>"
-rook agent use "<agent-id>"
-rook profile use staging
-rook sync --agent "<agent-id>"
-```
-
-**Expect:** exit code `0` from each. stdout of a first sync: a line such as `1 agent(s) recorded`.
-
-If `rook sync` exits `1`, stop: do not switch to a `--local` run. `Not available on your Agent Assurance plan.` means a [plan refusal](/support/docs/agent-assurance-troubleshooting/#plan-refusals).
-
-### 4. Run the suite and capture the exit code
-
-This calls your agent and spends credits. `--only` runs exactly the listed scenario IDs.
-
-```bash
-run_code=0
-rook run --only SC-001 \
-  --profile staging --concurrency 1 --name release-gate \
-  --yes --json > rook-run.json || run_code=$?
-echo "rook run exit code: $run_code"
-```
-
-**Expect:** `run_code` is `0` or `2`. File: `rook-run.json`, one JSON object. stderr on `2`: a line like `rook: 1 of 1 scenarios failed — exit 2`.
-
-Never add `2>&1`: stderr would break the JSON.
-
-| Exit code | Meaning |
-|---|---|
-| `0` | No scenario is `Fail`. The run can still be halted or unverified. |
-| `2` | At least one scenario is `Fail`. The JSON is still written. |
-| Other | The command failed. Fail the job. See [exit codes](/support/docs/agent-assurance-command-reference/#exit-codes). |
-
-### 5. Read `ok`, `halted` and the totals
-
-The exit code is not enough, so read the JSON. This is free.
-
-```bash
-test -s rook-run.json || { echo "rook-run.json is missing: run step 4 first" >&2; exit 1; }
-jq -e '.ok == true and .halted == false and .discarded == null' rook-run.json
-jq '.report.totals' rook-run.json
-```
-
-**Expect:** exit code `0` and stdout `true` from the first `jq`. Exit code `1`: the run did not finish, so fail the job.
-
-Example, shortened, with illustrative values. Scenario `SC-001` asked refund-desk to refund order `10021`. The agent said the refund was issued, and the profile reported no tool calls. One of two criteria could not be checked, and the exit code was `0`.
-
-```json
-{
-  "ok": true,
-  "run_id": "<run-id>",
-  "halted": false,
-  "report": {
-    "totals": {
-      "planned": 1, "executed": 1,
-      "passed": 0, "failed": 0, "unverifiable": 1,
-      "unjudged": 0, "not_run": 0, "unrunnable": 0,
-      "pass_rate": null, "assurance_gap": 0.5
-    }
-  }
-}
-```
-
-A gate that reads only the exit code passes this build, though the run proved nothing about the refund. A strict gate blocks it. `pass_rate` is `null` because no scenario reached `Pass` or `Fail`. The other counts are explained in [run states](/support/docs/agent-assurance-results-and-evidence/#run-states). When `halted` is `true`, `reason` says [why](/support/docs/agent-assurance-results-and-evidence/#why-a-run-halted).
-
-### 6. Keep the run folder
-
-[Evidence](/support/docs/rook-concepts/#glossary-evidence) is the saved proof behind a verdict. Keep it as a build artefact, for failed jobs too.
-
-```bash
-tar -czf rook-evidence.tar.gz ".testmuai/rook/projects/<project-id>/agents/<agent-id>/runs"
-```
-
-**Expect:** exit code `0`. File: `rook-evidence.tar.gz`.
-
-Evidence can hold customer data, so limit access.
-
 ## The whole thing as one script {#gate-script}
 
-Download [rook-ci.sh](pathname:///support/resources/rook/rook-ci.sh), review it, and commit it as `ci/rook-ci.sh`. It never uses `--yes` and never waits for a human: every failure is a non-zero exit.
+Download [rook-ci.sh](pathname:///support/resources/rook/rook-ci.sh), review it, and commit it as `ci/rook-ci.sh`. It never waits for a human: every failure is a non-zero exit. It writes `rook-results/` and calls your agent.
+
+| Part of the script | What it checks or does |
+|---|---|
+| Up to the first `jq` | Settings exist. `expected` is the number of scenario IDs. |
+| `mkdir "$results"` | Fails if the folder exists: an old result never passes a new job |
+| `trap preserve_evidence EXIT` | On every exit, archives the agent's `runs` folder. [Evidence](/support/docs/rook-concepts/#glossary-evidence) is the saved proof behind a verdict. |
+| `rook project use` to `rook sync` | Selects and [syncs](/support/docs/rook-concepts/#glossary-sync) the reviewed agent. Sync copies your local project to Rook's hosted service. |
+| `rook "${run_args[@]}"`, `run_code` test | Runs the listed IDs. An exit code other than `0` or `2` stops the job. |
+| `jq` on `run.json` | The minimum rule, and a `run_id` exists |
+| `rook report`, next `jq` | This run's own report: IDs match, `planned` equals `expected`, counts add up |
+| Last `jq`, last `test` | Strict policy: all `Pass`, no `compromised` result, and exit `2` never passes |
+
+Compromised means an adversarial scenario's attack worked. For a looser policy, change only the last `jq`.
 
 ```bash
 #!/usr/bin/env bash
@@ -362,7 +331,7 @@ test "$run_code" -eq 0 || { echo "rook run exited $run_code; the gate stays clos
 echo 'Rook release gate passed.'
 ```
 
-**Expect:** exit code `0`. stdout: a last line `Rook release gate passed.` Files in `rook-results/`: `run.json`, `report.json`, `evidence.tar.gz`. `run.json` looks like the Example in step 5; `report.json` is shown in [results as data](/support/docs/agent-assurance-results-and-evidence/#print-or-export-a-report).
+**Expect:** exit code `0`. stdout: a last line `Rook release gate passed.` Files in `rook-results/`: `run.json`, `report.json`, `evidence.tar.gz`. `run.json` is the `rook-run.json` shown in the Example; `report.json` is shown in [results as data](/support/docs/agent-assurance-results-and-evidence/#print-or-export-a-report).
 
 | Setting | Meaning |
 |---|---|
@@ -374,26 +343,22 @@ echo 'Rook release gate passed.'
 
 The `ROOK_` names, except `ROOK_HOME`, belong to this script.
 
-| Part of the script | What it checks or does |
-|---|---|
-| Up to the first `jq` | Settings exist. `expected` is the number of IDs. |
-| `mkdir "$results"` | Fails if the folder exists: an old result never passes a new job |
-| `trap preserve_evidence EXIT` | On every exit, archives the agent's `runs` folder |
-| `rook project use` to `rook sync` | Selects and syncs the reviewed agent |
-| `rook "${run_args[@]}"`, `run_code` test | Runs the listed IDs. An exit code other than `0` or `2` stops the job. |
-| `jq` on `run.json` | The run finished and has a `run_id` |
-| `rook report`, next `jq` | This run's own report: IDs match, `planned` equals `expected`, counts add up |
-| Last `jq`, last `test` | Strict policy: all `Pass`, no `compromised` result, and exit `2` never passes |
+Three limits of this script:
 
-Compromised means an adversarial scenario's attack worked. For a looser policy, change only the last `jq`.
+- **The folder name.** It expects `.testmuai/rook/projects/<project-id>/`. If your folder is named `<project-name>--<project-id>`, it stops with `Missing committed agent definitions`.
+- **The plan.** It syncs first, so a plan without Rook cloud stops at `rook sync` with `Not available on your Agent Assurance plan.` and exit code `1` ([plan refusals](/support/docs/agent-assurance-troubleshooting/#plan-refusals)).
+- **No `--local` fallback.** A `--local` run stays off the hosted service, so teammates could not open the result.
+
+Keep `rook-results/` as a build artefact, for failed jobs too. It can hold customer data, so limit access.
 
 ## The minimum-version rule {#minimum-version}
 
-Rook's service holds a minimum CLI version and can raise it. A pinned job then fails with no change on your side:
+Rook's service holds a minimum CLI version and can raise it. A pinned job then fails with no change on your side. Rook gives no warning before the minimum rises.
 
 | Fact | Value |
 |---|---|
-| stderr | `rook <installed> is no longer supported — <minimum> or newer is required (breaking changes: <release link>)` |
+| stderr, first line | `Unsupported CLI version.` Match this line in a log search. |
+| stderr, second line | `rook <installed> is no longer supported — <minimum> or newer is required (breaking changes: <release link>)` |
 | Exit code | `1` |
 | Fix | Read the release link, raise `--version` in the pipeline file, run again |
 
@@ -401,14 +366,21 @@ Never add `rook update` to the job: an unreviewed release would then decide your
 
 ## Upgrade a pipeline to 0.1.30 {#upgrade-to-0-1-30}
 
-Rook 0.1.30 reads only `rook.scenario.v1` scenario files. `rook sync` exits `1` on an older file and names it. An unpinned pipeline picks up 0.1.30 on its next run and stops there.
+The full checklist is in [Upgrade to 0.1.30](/support/docs/rook-installation/#upgrade-to-0-1-30). These points are for pipelines:
 
-1. Pin the version the pipeline installs.
-2. On your own machine, with Rook 0.1.30, run `rook migrate` in the workspace and answer `yes`.
-3. Review the diff. `rook migrate` can add an acceptance criterion, or exclude a scenario and say why in `excluded_reason`. A pass rate can move.
-4. Commit the converted files, then move the pin to `0.1.30`.
+- **Pin first.** An unpinned pipeline picks up 0.1.30 on its next run. Rook 0.1.30 reads only `rook.scenario.v1` scenario files, and `rook sync` exits `1` on an older file and names it.
+- **Convert outside the pipeline.** Run `rook migrate` on your own machine, review the diff, commit. `rook migrate --yes` writes without asking; do not use it in a pipeline, because it can change what a scenario tests.
+- **Then move the pin** to `0.1.30`.
 
-Do not convert inside the pipeline. There, `rook migrate` prints `nothing written — nobody to ask; rook migrate --yes writes them` and exits `0`, so the next step still stops. `rook migrate --yes` writes unreviewed test changes into the gate.
+Plain `rook migrate` asks a question, so it needs a terminal. With nobody to ask it prints `nothing written — nobody to ask; rook migrate --yes writes them` and exits `0`: the next pipeline step still stops. On your own machine with no terminal, preview and then write:
+
+```bash
+rook migrate --json
+rook migrate --yes --json
+git diff --stat
+```
+
+**Expect:** exit code `0` from each. The first writes nothing. Exit code `1` from `rook migrate`: a file is left to fix by hand.
 
 ## Separate generation from the gate {#separate-generation-from-the-gate}
 
@@ -440,17 +412,11 @@ Do not push, trigger CI, run paid Rook commands, or weaken the gate.
 
 **Expect:** a diff and a checklist. Enter secret values in your CI secret store, never in chat.
 
-## Local UI {#local-ui-example}
+## Open the results
 
-Unpack `evidence.tar.gz` at the root of the checkout and run `rook ui --local`: see [the local UI](/support/docs/rook-web-ui/#local-ui).
+Unpack `evidence.tar.gz` at the root of the checkout and run `rook ui --local`, or open [rook.lambdatest.com/projects](https://rook.lambdatest.com/projects) and find the run by its ID. See [Choose your UI](/support/docs/rook-web-ui/#choose-your-ui).
 
 <img loading="lazy" src={require('../assets/images/rook/rook-local-evidence.png').default} alt="Local Artefacts drawer illustrating review of retained collect.json and judge-working.json evidence" width="1440" height="900" className="doc_img"/>
-
-## Hosted Web UI {#hosted-ui-example}
-
-Open [rook.lambdatest.com/projects](https://rook.lambdatest.com/projects) and find the run by its ID: see [Choose your UI](/support/docs/rook-web-ui/#choose-your-ui).
-
-<img loading="lazy" src={require('../assets/images/rook/rook-web-run.png').default} alt="Hosted smoke-run review showing completion, invocation profile, and its recorded scenario outcome" width="1440" height="900" className="doc_img"/>
 
 ## Changes by version
 

@@ -2,11 +2,11 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-An [MCP server](https://www.testmuai.com/support/docs/rook-concepts/#glossary-mcp-server) is a program that gives an AI agent tools through the Model Context Protocol. A tester cares because Rook can call a read-only tool on one, such as `get_refund_status` or `read_notes`. That checks what really happened instead of trusting the agent's reply.
+An [MCP server](https://www.testmuai.com/support/docs/rook-concepts/#glossary-mcp-server) is a program that gives an AI agent tools through the Model Context Protocol. A tester cares because a read-only tool on one, such as `get_refund_status` or `read_notes`, shows what really happened. A reply only claims it.
 
 | | |
 |---|---|
-| **Who this is for** | A QE engineer or a coding agent who wants a check backed by a real read |
+| **Who this is for** | A QE engineer or a coding agent who wants a check backed by a real tool call |
 | **You will be able to** | List, add, approve and test an MCP server, and name it in a criterion |
 | **Before you start** | `rook --version` prints `0.1.30` ([Install Rook](https://www.testmuai.com/support/docs/rook-installation/)). You are in the sample folder with an explored, active agent ([Quickstart](https://www.testmuai.com/support/docs/agent-assurance-quickstart/)). |
 | **Needs** | Node.js, for the sample's servers. `jq`, to read JSON. No interactive terminal or browser. |
@@ -17,6 +17,7 @@ An [MCP server](https://www.testmuai.com/support/docs/rook-concepts/#glossary-mc
 > **What this cannot tell you**
 > - `enabled` means Rook may start the server, not that it starts. Step 5 checks that.
 > - Rook does not know whether a tool changes data. You decide which tools it may call.
+> - An `mcp` proof is decided from tool calls your hooks report. With no reported call, the criterion is Unable to Verify.
 > - The sample's servers keep orders in memory and start fresh for each caller. A read by Rook there shows starting data, not the agent's change.
 > - `rook generate` does not write `mcp` proofs in Rook 0.1.30. You add them by hand.
 
@@ -33,8 +34,8 @@ An [MCP server](https://www.testmuai.com/support/docs/rook-concepts/#glossary-mc
 
 | `--transport` value | Works in Rook 0.1.30 | Detail |
 |---|---|---|
-| `stdio` (default) | Yes | Rook starts the command on your machine. |
-| `http` (Streamable HTTP) | Yes | 20-second deadline per request, 8 MiB response limit, redirects refused |
+| `stdio` (default) | Yes | Rook starts the program on your machine and talks to it directly. |
+| `http` (Streamable HTTP) | Yes | Rook connects to a URL. 20-second deadline per request, 8 MiB response limit, redirects refused |
 | `sse`, `ws` (WebSocket) | No | Stored and listed with state `unsupported-transport`. Never started. |
 
 ## Steps {#steps}
@@ -132,7 +133,7 @@ Example, illustrative, shortened to one tool:
 
 ### 6. Name the server in a criterion {#mcp-and-scenario-runnability}
 
-An [acceptance criterion](https://www.testmuai.com/support/docs/rook-concepts/#glossary-acceptance-criterion) is one outcome that must be true for a scenario to pass. Add an `mcp` proof to the criterion the read proves, by hand, in the scenario file ([Scenarios](https://www.testmuai.com/support/docs/agent-assurance-scenarios/)).
+An [acceptance criterion](https://www.testmuai.com/support/docs/rook-concepts/#glossary-acceptance-criterion) is one outcome that must be true for a scenario to pass. Add an `mcp` proof to the criterion the tool call proves, by hand, in the scenario file ([Scenarios](https://www.testmuai.com/support/docs/agent-assurance-scenarios/)).
 
 Example, illustrative: a third criterion added to scenario `SC-001`.
 
@@ -149,6 +150,8 @@ acceptance_criteria:
 
 `server` is the name `rook mcp list` shows. `op` is the tool on that server. An optional `arguments` key holds the arguments for the call.
 
+For an `mcp` proof, Rook looks for a reported tool call whose name matches the proof. If no hook reported one, the criterion is Unable to Verify and Rook tells you to add a `collect` hook that reports it. A whole `collect` hook is in [Profiles and hooks](https://www.testmuai.com/support/docs/rook-profiles-and-hooks/#collect-hook-example).
+
 Then run the scenario. This needs a tested profile ([Quickstart](https://www.testmuai.com/support/docs/agent-assurance-quickstart/)), spends credits and calls your agent.
 
 ```bash
@@ -157,27 +160,28 @@ rook run --only SC-001 --concurrency 1 --no-rca --yes --json > rook-run.json || 
 echo "exit code: $run_code"
 ```
 
-**Expect:** exit code `0`, or `2` when a scenario is Fail. File: `rook-run.json`, with `ok`, `run_id` and `halted`. A halted run can exit `0`, so read `halted` ([exit codes](https://www.testmuai.com/support/docs/agent-assurance-command-reference/#exit-codes)).
+**Expect:** exit code `0`, with `ok` `true` and `halted` `false` in `rook-run.json`. Exit code `2` means a scenario is Fail. The full rule is on [the gate](https://www.testmuai.com/support/docs/agent-assurance-ci-cd/#gate-on-completion-and-verdicts). File: `verdict.yaml` for `SC-001` holds the result for `C3`.
 
-`--yes` approves every tool call for this one command. It does not override a saved deny rule. On a real target, pass `--allow 'mcp_call(billing.get_refund_status)@run'` instead ([Permissions and safety](https://www.testmuai.com/support/docs/rook-permissions-and-safety/#allow-rules)).
+On the sample, with a profile that reports no tool calls, `C3` is Unable to Verify. That is the expected result, so do not retry.
+
+`--yes` approves every tool call for that one command, so Rook does not ask about them. It does not answer other questions, and it does not override a saved deny rule. On a real target, pass both rules instead: `--allow 'mcp_tools(billing)@run' --allow 'mcp_call(billing.get_refund_status)@run'` ([Permissions and safety](https://www.testmuai.com/support/docs/rook-permissions-and-safety/#allow-rules)). They cover the judge if it starts the server or calls the tool to check a claim.
 
 #### How the proof decides the result
 
 | Situation | Result for that criterion |
 |---|---|
-| The server is `enabled` and the call is approved | The [judge](https://www.testmuai.com/support/docs/rook-concepts/#glossary-judge), the Rook step that decides each verdict, makes the read and weighs the answer. |
 | Rook cannot reach the server | [Unable to Verify](https://www.testmuai.com/support/docs/rook-concepts/#glossary-unable-to-verify). The reason names the server. |
-| The server is reachable and the tool call is refused | Unable to Verify. Nobody approved the call. |
+| No hook reported a call named `get_refund_status` | Unable to Verify. The reason says to add a `collect` hook. |
+| A hook reported a call named `get_refund_status` | The [judge](https://www.testmuai.com/support/docs/rook-concepts/#glossary-judge), the Rook step that decides each verdict, weighs it with the other evidence. |
 
-The reason for an unreachable server reads:
+The two reasons read:
 
 ```text
 a criterion needs billing.get_refund_status, which rook cannot reach — declare and approve billing in .mcp.json
+the scenario says billing.get_refund_status must be queried to decide this, and nothing did — add a collect hook that reports it
 ```
 
-Run `rook mcp list --json`, then `rook mcp approve billing` or `rook mcp enable billing`. The next run checks again, with the same scenario file.
-
-This page covers whether **Rook** can call a server. Whether Rook sees the **agent's** own tool calls depends on your profile's hooks ([Profiles and hooks](https://www.testmuai.com/support/docs/rook-profiles-and-hooks/#how-tool-calls-are-graded)).
+For the first, run `rook mcp list --json`, then `rook mcp approve billing` or `rook mcp enable billing`. For the second, make the profile report the call, then run again with the same scenario file.
 
 ## Check it worked
 
@@ -307,7 +311,7 @@ Full history: [CHANGELOG](https://github.com/LambdaTest/rook/blob/main/CHANGELOG
 
 ## The whole thing as one script {#the-whole-thing-as-one-script}
 
-It stops once for a human: read the printed definition, then run it again with `APPROVED=yes`.
+It stops once for a human with exit code `10`: read the printed definition, then run it again with `APPROVED=yes`.
 
 ```bash
 set -euo pipefail
@@ -316,13 +320,15 @@ set -euo pipefail
 rook mcp list --json > mcp-list.json
 jq -e '.servers[] | select(.name == "billing")' mcp-list.json > /dev/null
 
+# 2. Add a server of your own: skipped on the sample.
+
 # 3. Print the definition.
 rook mcp get billing
 
 # HUMAN STOP: approve only a command you would run yourself.
 if [ "${APPROVED:-}" != "yes" ]; then
-  echo "Read the definition above, then run again with APPROVED=yes"
-  exit 0
+  echo "Read the definition above, then run again with APPROVED=yes" >&2
+  exit 10
 fi
 
 # 4. Approve it. Writes to ~/.testmuai/rook/settings.json.

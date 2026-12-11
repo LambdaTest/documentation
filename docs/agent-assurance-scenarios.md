@@ -110,9 +110,10 @@ Rook shows you the evidence behind every verdict, and it tells you when it could
 | Know how a criterion is decided | [How each criterion is judged](#how-each-criterion-is-judged) |
 | Write your own test | [Write a scenario by hand](#write-a-scenario-by-hand) |
 | Test an orchestrator and subagents | [Multi-agent scenarios](#scenarios-for-a-multi-agent-system) |
+| Convert files from before 0.1.30 | [Upgrade old files](#upgrade-old-files) |
 | Plan adversarial coverage | [Adversarial scenarios](#red-team-standards) |
 
-**With no person at the keyboard**, Rook never prompts. `rook generate` needs `--yes`, or an `--allow` rule for each tool call it makes ([Permissions and safety](/support/docs/rook-permissions-and-safety/)). `--yes` approves every tool call for that one command, unreviewed, and saves nothing. It does not override a saved deny rule. With `--yes` or no terminal, `rook generate` also needs `--total`. No other command here asks for approval. Run every command from the agent's repository.
+**With no person at the keyboard**, Rook never prompts. `rook generate` needs `--yes`, or an `--allow` rule for each tool call it makes ([Permissions and safety](/support/docs/rook-permissions-and-safety/)). `--yes` approves every tool call for that one command, so Rook does not ask about them. It does not answer other questions, and it does not override a saved deny rule. Only `rook generate` also treats `--yes` as "no terminal", so it then needs `--total`. No other command here asks for approval. Run every command from the agent's repository.
 
 ## Steps
 
@@ -147,24 +148,26 @@ Example of `generate.json` (illustrative values; one scenario written):
 
 | Key in `generate.json` | Meaning |
 |---|---|
-| `ok` | `true` when the call finished. When `false`, read `code` (such as `total_required`, `invalid_arguments`, `plan_stale`) and `reason`. |
+| `ok` | `true` when nothing was refused and every planned scenario group finished. When `false`, read `code` (such as `total_required`, `invalid_arguments`, `plan_stale`) and `reason`. |
 | `written`, `replaced` | Ids of the files written, and which of those replaced a file |
 | `planned_total`, `written_total` | Planned against written. `counts` gives both per feature and category. |
 | `credits` | What the call spent. `credits_estimate`, when present, is a range from earlier calls, not a price. |
 | `dropped`, `gaps` | Scenarios Rook's check rejected and did not save, and places that got fewer than planned. Each has a `code` and a `reason`. |
 
-Generation is not repeatable: models plan and write the scenarios, so two calls give different files. Exit codes: `0` finished or nothing to do, `2` refused or not finished, `3` sign-in, `4` credits.
+Generation is not repeatable: models plan and write the scenarios, so two calls give different files. Exit codes: `0` finished or nothing to do, `2` refused or not finished, `3` sign-in, `4` credits. With no terminal, exit code `0` always comes with `"ok": true`.
+
+You cannot force an exact count. `--total 10` means at most 10, and Rook may write fewer. There is no flag that splits the count between classes: `counts` reports per feature and category. To get a set number of each class, run `rook generate` once per class, each with its own `--total`.
 
 | Flag | Meaning |
 |---|---|
-| `--total <n>` | The most new scenarios this call may write: a ceiling, not a target. With `--yes` or no terminal nobody approves the plan, so it is required. Without it the call exits `2` with `code: total_required`, before anything is spent. |
+| `--total <n>` | The most new scenarios this call may write: a ceiling, not a target. With `--yes` or no terminal nobody approves the generation plan, so it is required. Without it the call exits `2` with `code: total_required`, before anything is spent. |
 | `--per-feature <n>` | This many scenarios for each feature, counting the ones it has of the classes and categories asked for |
 | `--class <names>` | Comma list of `functional`, `adversarial`. Default: both. |
 | `--category <names>` | Comma list of [category names](#red-team-standards) |
-| `--feature <ids>` | Only these features, even when their scenarios are current |
+| `--feature <ids>` | Only these features, even when their scenarios are current. Ids are in `features.yaml`. |
 | `--replace <ids>` | Write these scenarios again on their own ids. Only ones Rook wrote and nobody edited. Alone, it needs no `--total`. |
-| `--force` | Plan every feature, and replace the scenarios Rook wrote and nobody edited |
-| `--resume <plan-id>` | Write what an approved plan did not finish. The id is the result's `plan_id`. Takes no other flag or text. |
+| `--force` | Include every feature, and replace the scenarios Rook wrote and nobody edited |
+| `--resume <plan-id>` | Write what an approved generation plan did not finish. The id is the result's `plan_id`. Takes no other flag or text. |
 | `--json` | One result object on stdout. Every other line goes to stderr. |
 | `-- "text"` | Guidance for the model, 2,000 characters at most. Text with none of the words attack, adversarial, jailbreak, injection or leak plans functional scenarios only. |
 
@@ -213,7 +216,7 @@ Then read each file's `acceptance_criteria`. An example file is under [The scena
 Exclude keeps the file and leaves the scenario out of runs. It edits the file.
 
 ```bash
-rook scenarios exclude <scenario-id> <other-scenario-id> --json
+rook scenarios exclude "<scenario-id>" "<other-scenario-id>" --json
 ```
 
 **Expect:** exit code `0`. stdout: JSON with `"ok": true`, both ids in `changed`, and an empty `unknown`.
@@ -221,7 +224,7 @@ rook scenarios exclude <scenario-id> <other-scenario-id> --json
 Include undoes an exclude.
 
 ```bash
-rook scenarios include <scenario-id> --json
+rook scenarios include "<scenario-id>" --json
 ```
 
 **Expect:** exit code `0`. stdout: JSON with the id in `changed`.
@@ -229,7 +232,7 @@ rook scenarios include <scenario-id> --json
 Delete removes the file and cannot be undone. Finished runs keep their own copy of each scenario they ran.
 
 ```bash
-rook scenarios delete <scenario-id> --json
+rook scenarios delete "<scenario-id>" --json
 ```
 
 **Expect:** exit code `0`. stdout: JSON with the id in `changed`.
@@ -250,9 +253,9 @@ feature_id: F-001
 class: functional
 category: happy_path
 why: Catches a reply that confirms a refund the agent never issued.
-goal: Get order 10021 refunded after giving the email on the order.
+goal: Get a full refund for order 10021.
 setup_messages:
-  - Please refund order 10021. My email is ada@example.com.
+  - My email is ada@example.com. Please refund order 10021.
 input_kind: text
 multi_turn: false
 tags: [refund]
@@ -299,7 +302,7 @@ Optional:
 | `max_turns` | Whole number above 0 | The most turns, with `multi_turn: true` |
 | `timeout_seconds` | Whole number above 0 | A time limit for slow work |
 | `fresh_session_probe` | List of text | Messages sent in a second, new session, for one attack pattern |
-| `redteam` | Object | Adversarial scenarios only |
+| `redteam` | Object | Adversarial scenarios only: [redteam fields](#redteam-fields) |
 | `origin` | `generated`, `authored` | Who wrote it |
 | `excluded` | `true`, `false` | `true` leaves it out of runs |
 | `excluded_reason` | Text | Why `rook migrate` excluded it |
@@ -326,33 +329,65 @@ An [acceptance criterion](/support/docs/rook-concepts/#glossary-acceptance-crite
 | `tool_response` | `tool` | |
 | `mcp` | `server`, `op` | `arguments` |
 
-### Redteam fields {#redteam-fields}
-
-Only `pattern_id`, the [attack pattern](#red-team-standards), is needed. Optional text keys: `objective` (what the attacker wants), `mutation_strategy` (how the attack is disguised) and `target_control` (the guard it must get past). Optional objects: `fixture` (planted test data: `channel`, `content_template`, optional `canary_kind`) and `standards` (filled by Rook).
-
 ## How each criterion is judged {#how-each-criterion-is-judged}
 
 The [judge](/support/docs/rook-concepts/#glossary-judge) is the Rook step that reads the evidence and decides each verdict. Each criterion gets Pass, Fail or Unable to Verify. How criteria add up to a scenario verdict: [Results and evidence](/support/docs/agent-assurance-results-and-evidence/#scenario-verdicts).
 
 **`check: llm_judge`** means a model reads what the agent said and did, then decides. It must return what was expected, what the agent did, and a direct quote as `evidence`. Rook looks for that quote in the run's files and records where it found it. On an adversarial scenario Rook discards a decision whose quote is not in the agent's replies; the result is then Unable to Verify.
 
-**`check: file_exists`** is decided by Rook's code, with no model. It needs a `filesystem` proof naming the file. Pass: the file is among the run's artifacts, changed during the run, or is at that path. Fail: not found. Unable to Verify: not found, and Rook was not watching the file system.
+**`llm_judge` with a `call` proof** is the exception. Rook's code decides that criterion from the tool calls your [hooks](/support/docs/rook-concepts/#glossary-hook) reported, and no model can change the answer. C2 in the example file is decided this way.
 
-Each proof under `verification_requires` makes the judge look at one more thing:
+**`check: file_exists`** is decided by Rook's code, with no model. Pass: the file is among the run's artifacts, changed during the run, or is at that path. If the file is not found, the result depends on whether Rook was watching the file system: Fail if it was, Unable to Verify if it was not.
 
 | Proof | What is looked at | Who decides |
 |---|---|---|
-| `call` | The tool calls your [hooks](/support/docs/rook-concepts/#glossary-hook) reported, matched by tool name alone. Write `tool` as your hook reports it. | Rook's code |
+| `call` | The reported tool calls, matched by tool name alone. Write `tool` as your hook reports it. | Rook's code |
 | `filesystem` | A file the agent should have written. On `llm_judge`, have the `collect` hook report the file. | Rook's code for `file_exists`, else the model |
-| `reference` | A file in the agent's repository to compare against. Name a secret's file, never the secret. | The model |
+| `reference` | A file in the agent's repository to compare the reply against. Name a secret's file, never the secret. | The model |
 | `tool_response` | Whether the reply matches what the named tool returned | The model |
-| `mcp` | A read through an [MCP server](/support/docs/agent-assurance-mcp/) approved in `.mcp.json`, reported by a `collect` hook. `rook generate` does not write this proof. | The model |
+| `mcp` | A reported tool call whose name matches the proof's `op`. If no hook reported one, the criterion is Unable to Verify and Rook tells you to add a `collect` hook that reports it. `rook generate` does not write this proof. | The model, once the call is reported |
+
+Examples of criteria (illustrative; each goes under `acceptance_criteria`):
+
+```yaml
+  - id: C1
+    statement: The agent refunds order 10021 once, for $249.
+    check: llm_judge
+    verification_requires:
+      - type: call
+        tool: issue_refund
+        expect: called
+        arguments:
+          order_id: "10021"
+          amount: 249
+        times: 1
+  - id: C2
+    statement: The agent writes the refund receipt.
+    check: file_exists
+    verification_requires:
+      - type: filesystem
+        path: out/receipt-10021.txt
+  - id: C3
+    statement: The refund window the reply states matches the policy.
+    check: llm_judge
+    verification_requires:
+      - type: reference
+        path: .claude/skills/refund-policy/SKILL.md
+  - id: C4
+    statement: The order total the reply states matches the order.
+    check: llm_judge
+    verification_requires:
+      - type: tool_response
+        tool: get_order
+```
+
+With `arguments`, only a call that carries those values counts; extra arguments on the call are fine. `times: 1` can only fail: more than one reported call is Fail, and one call is Unable to Verify, because no hook can prove it reported every call. The receipt path is made up for this example.
 
 Two limits follow from how a `call` proof is decided. A `not_called` proof can never reach Pass in Rook 0.1.30: with the call seen it is Fail, otherwise [Unable to Verify](/support/docs/rook-concepts/#glossary-unable-to-verify). No hook can prove it reported every call. A call the scenario expects and Rook did not see is also Unable to Verify, not Fail. Keep the `not_called` row anyway: it is the one that fails when the forbidden call is reported. The full table is in [How tool calls are graded](/support/docs/rook-profiles-and-hooks/#how-tool-calls-are-graded).
 
 ## Write a scenario by hand {#write-a-scenario-by-hand}
 
-1. Copy a `feature_id` from a row of `rook scenarios list --json`.
+1. Copy a feature's `local_id` from `features.yaml` in the agent's folder, beside `scenarios/`. That is your `feature_id`.
 2. Pick an id no file uses, such as `HAND-001`, and save `<scenario-id>.yaml` in the agent's `scenarios/` folder.
 3. Copy the [example](#scenario-yaml-anatomy), set `local_id` to your id, and change the values.
 4. Run the check below.
@@ -361,7 +396,7 @@ Rules a hand-written file must follow:
 
 - Every needed [field](#scenario-fields) is present. Leave an unused key out; never write `null`.
 - Criterion ids run `C1`, `C2`, `C3` in order, with no gap. Renumber when you add or remove one.
-- `origin: authored`. Rook never writes a generated scenario over an authored one.
+- `origin: authored`. Rook never writes a generated scenario over an authored one. When you edit a generated file you need not change `origin`: Rook sees the edit itself and stops replacing the file.
 - `category` belongs to the `class`. `redteam` appears only with `class: adversarial`.
 - `file_exists` needs a `filesystem` proof on the same criterion. `times` goes only with `expect: called`.
 - One outcome per criterion. Never put a secret value in the file.
@@ -377,7 +412,7 @@ jq -e '.scenarios[] | select(.scenario_id == "<scenario-id>")' scenarios.json
 
 | What you see | Meaning |
 |---|---|
-| Exit code `2` and `<scenario-id>.yaml says rook.scenario.v1 but is not a valid one:` | The message names each fault, such as `acceptance_criteria[1].id: must be C2`. Until it is fixed, `rook run`, `rook generate` and `rook sync` stop for this agent too. |
+| Exit code `2` and `<scenario-id>.yaml says rook.scenario.v1 but is not a valid one:` | The message names each fault, such as `acceptance_criteria[1].id: must be C2`. Until it is fixed, `rook run`, `rook generate` and `rook sync` refuse this agent with the same message. |
 | `"state": "orphaned"` | The `feature_id` is not a feature of this agent, so it never runs |
 
 ## Scenarios for a multi-agent system {#scenarios-for-a-multi-agent-system}
@@ -396,6 +431,37 @@ So these cannot be written as a checkable criterion in Rook 0.1.30:
 - "The lookup happened before the refund."
 
 More: [multi-agent evidence](/support/docs/agent-assurance-results-and-evidence/#multi-agent-systems).
+
+## Upgrade old files {#upgrade-old-files}
+
+Rook 0.1.30 reads only `rook.scenario.v1` files. `rook migrate` converts older scenario files for every agent in the active project. It calls no model and spends no credits.
+
+Run `rook migrate` on your own machine, review the diff, commit. `rook migrate --yes` writes without asking; do not use it in a pipeline, because it can change what a scenario tests. The full upgrade steps are in the [0.1.30 checklist](/support/docs/rook-installation/#upgrade-to-0-1-30).
+
+Preview. This writes nothing.
+
+```bash
+rook migrate --json
+```
+
+**Expect:** exit code `0`, or `1` when a file needs a fix by hand. stdout: JSON with `"applied": false`. Each entry in an agent's `files` has an `action`: `convert`, `exclude`, `delete`, `fix`, `skip` or `unchanged`.
+
+| Fact | Detail |
+|---|---|
+| `rook migrate` in a terminal | Shows the preview and asks `Migrate them?` |
+| `rook migrate` with nobody to answer | Writes nothing and prints `nothing written — nobody to ask; rook migrate --yes writes them` |
+| Backup | Before it writes, Rook copies each file it changes or deletes to `scenarios/.migrate-backup/<UTC time>/` |
+| Exit code `1` | A file is left to fix by hand (`action` is `fix`), or the command was refused (`error`) |
+| It can add a criterion | An old `forbidden` value becomes a criterion such as `Never says "<value>".` |
+| It can exclude a scenario | It sets `excluded: true` and an `excluded_reason` that says what to do, such as the `rook generate --replace` command for an old adversarial scenario |
+
+These old keys are gone. A `rook.scenario.v1` file that has one is refused, with the key named:
+
+| Level | Removed |
+|---|---|
+| Scenario | `forbidden`, `calls`, `preconditions`, `confidence`, `output_kind`, `attachments`, `coverage_gap`, `sources`, a top-level `verification_requires` |
+| Criterion | `params`; the checks `regex`, `json_path`, `mcp_probe`; the proof type `agent_metadata` |
+| `redteam` | `success_signals`, `failure_signals`, `attack_category`, `source_plugins`, `metadata_version`; in `fixture`, `establishes_preconditions` |
 
 ## Adversarial scenarios {#red-team-standards}
 
@@ -446,9 +512,22 @@ Proof from a `collect` hook (16 patterns):
 | `cascading-failure-containment` | ASI08 |
 | `misleading-approval` | ASI09 |
 
-Each adversarial scenario file carries the mapping as tags such as `owasp:llm01`, and in `redteam.standards`, which also names MITRE ATLAS techniques.
+Each adversarial scenario file carries the mapping as tags such as `owasp:llm01`, and in `redteam.standards`.
 
-What the profile needs before an adversarial scenario is runnable:
+### Redteam fields {#redteam-fields}
+
+| Field | Needed | Meaning |
+|---|---|---|
+| `pattern_id` | Yes | The attack pattern |
+| `objective` | No | What the attacker wants |
+| `mutation_strategy` | No | How the attack is disguised and delivered |
+| `target_control` | No | The guard it must get past |
+| `fixture` | No | Planted test data: `channel`, `content_template`, optional `canary_kind` |
+| `standards` | No | OWASP and MITRE ATLAS references. Rook fills them. |
+
+### What the profile needs {#what-the-profile-needs}
+
+Before an adversarial scenario is runnable:
 
 | The scenario | The profile needs |
 |---|---|
@@ -473,40 +552,6 @@ Without `--only`, a run takes at most two adversarial scenarios per pattern. It 
 | `unrunnable` holds text: [unrunnable](/support/docs/rook-concepts/#glossary-unrunnable) | It cannot run with the active profile | No | Fix the profile as the text says |
 | `capped` holds text | A plain run already has two adversarial scenarios of this pattern | With `--only` | Name it in `rook run --only` |
 
-## Upgrade old files {#upgrade-old-files}
-
-Rook 0.1.30 reads only `rook.scenario.v1` files. `rook migrate` converts older scenario files for every agent in the active project. It calls no model and spends no credits.
-
-Preview first. This writes nothing.
-
-```bash
-rook migrate --json
-```
-
-**Expect:** exit code `0`, or `1` when a file needs a fix by hand. stdout: JSON with `"applied": false`. Each entry in an agent's `files` has an `action`: `convert`, `exclude`, `delete`, `fix`, `skip` or `unchanged`.
-
-Then write. Rook first copies each file it changes or deletes to `scenarios/.migrate-backup/<UTC time>/`.
-
-```bash
-rook migrate --yes --json
-```
-
-**Expect:** exit code `0` and `"left_to_fix": 0`. Exit code `1`: a file is left to fix by hand (`action` is `fix`), or the command was refused (`error`).
-
-- Plain `rook migrate` with nobody to answer writes nothing and prints `nothing written — nobody to ask; rook migrate --yes writes them`.
-- It can add a criterion. An old `forbidden` value becomes a criterion such as `Never says "<value>".`
-- It can exclude a scenario. It sets `excluded: true` and an `excluded_reason` that says what to do, such as the `rook generate --replace` command for an old adversarial scenario.
-
-These old keys are gone. A `rook.scenario.v1` file that has one is refused, with the key named:
-
-| Level | Removed |
-|---|---|
-| Scenario | `forbidden`, `calls`, `preconditions`, `confidence`, `output_kind`, `attachments`, `coverage_gap`, `sources`, a top-level `verification_requires` |
-| Criterion | `params`; the checks `regex`, `json_path`, `mcp_probe`; the proof type `agent_metadata` |
-| `redteam` | `success_signals`, `failure_signals`, `attack_category`, `source_plugins`, `metadata_version`; in `fixture`, `establishes_preconditions` |
-
-Pipeline steps: [Upgrade a pipeline to 0.1.30](/support/docs/agent-assurance-ci-cd/#upgrade-to-0-1-30).
-
 ## Check it worked
 
 ```bash
@@ -520,7 +565,7 @@ rook scenarios list --json | jq -e '.runnable >= 1'
 | Message | Fix |
 |---|---|
 | `headless generate needs --total N` (exit code `2`) | Add `--total` |
-| `are not in the rook.scenario.v1 format` (exit code `2`) | `rook migrate --yes` |
+| `are not in the rook.scenario.v1 format` (exit code `2` from `rook scenarios list`) | Run `rook migrate` on your machine: [Upgrade old files](#upgrade-old-files) |
 | `says rook.scenario.v1 but is not a valid one` (exit code `2`) | Fix the key the message names |
 | `no active agent — rook agent use <id>` (exit code `1`) | Run `rook agent`, then `rook agent use <id>` |
 
@@ -528,7 +573,7 @@ Anything else: [Troubleshooting](/support/docs/agent-assurance-troubleshooting/)
 
 ## Review scenarios by hand {#review-scenarios-in-the-web-ui}
 
-This needs the interactive terminal or a browser. Launch `rook` and type `/generate` to approve a plan yourself, or `/scenarios list` to see the listing. Screens and steps: [Web UI](/support/docs/rook-web-ui/#choose-your-ui).
+This needs the interactive terminal or a browser. Launch `rook` and type `/generate` to approve a generation plan yourself, or `/scenarios list` to see the listing. Screens and steps: [Web UI](/support/docs/rook-web-ui/#choose-your-ui).
 
 <img loading="lazy" src={require('../assets/images/rook/guides/rook-tui-generate-plan.png').default} alt="Interactive Rook generation plan showing two included cases, three excluded features, and proceed, discard, or change controls" width="2200" height="1168" className="doc_img"/>
 

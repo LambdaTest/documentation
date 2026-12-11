@@ -115,7 +115,7 @@ Rook shows you the evidence behind every verdict, and it tells you when it could
 | **Calls your agent** | Only that `rook run` example. Rook does not undo what the agent does. Use a test target. |
 
 > **What this cannot tell you**
-> - A [permission rule](/support/docs/rook-concepts/#glossary-permission-rule) limits only the tools Rook's own AI steps choose, not your hook scripts or your agent.
+> - A [permission rule](/support/docs/rook-concepts/#glossary-permission-rule) limits the tools Rook's own AI steps choose. It does not limit your agent.
 > - Rook cannot roll back or fake a write. If the refund-desk agent calls `issue_refund`, the refund happens.
 > - `--allow` adds authority. It is not a sandbox and does not cancel a wider grant.
 > - A refused check during judging gives [Unable to Verify](/support/docs/rook-concepts/#glossary-unable-to-verify), not an error.
@@ -137,7 +137,7 @@ A permission rule says whether Rook may use one of its own tools without asking,
 
 | Risk | What happens and what limits it |
 |---|---|
-| Rook runs your [hook](/support/docs/rook-concepts/#glossary-hook) scripts | `rook run` and `rook profile test` run the profile's hook scripts on your machine, as your user. Rook does not ask first, and permission rules do not apply. Read every hook before you run it. |
+| Rook runs your [hook](/support/docs/rook-concepts/#glossary-hook) scripts | `rook run` and `rook profile test` run the profile's hook scripts on your machine, as your user. Read every hook before you run, especially in a repository you did not write. |
 | Rook calls your live [agent](/support/docs/rook-concepts/#glossary-agent) | Your `execute` hook calls the agent for each [scenario](/support/docs/rook-concepts/#glossary-scenario), and the agent does whatever it decides. Use a test target, test accounts and read-only credentials. |
 | Rook's own AI steps use tools | The steps that explore, write profiles, write scenarios and [judge](/support/docs/rook-concepts/#glossary-judge) can run shell commands, write files, fetch URLs and call [MCP server](/support/docs/rook-concepts/#glossary-mcp-server) tools. Permission rules limit these. |
 
@@ -197,7 +197,7 @@ Both flags approve tool calls for one command. Neither writes anything to a sett
 | Overrides a `deny` rule | No | No |
 | Answers a question | No | No |
 
-`--yes` does **not** make a command behave as if no terminal were present. Only `rook generate` treats `--yes` that way: it skips the plan question, so `rook generate --yes` needs `--total <n>`. At a terminal, every other command with `--yes` still asks its questions.
+`--yes` approves every tool call for that one command, so Rook does not ask about them. It does not answer other questions, and it does not override a saved deny rule. Only `rook generate` also treats `--yes` as "no terminal", so `rook generate --yes` needs `--total <n>`.
 
 Both flags work on `explore`, `sync`, `profile add`, `profile fix`, `profile test`, `generate`, `run` and `report`. On `rook migrate`, `--yes` means "write without asking".
 
@@ -209,7 +209,7 @@ A rule that does not parse is rejected with this message:
 bad --allow "bash" — expected tool(specifier), optionally @phase. e.g. bash(npm test) or bash(git *)@explore
 ```
 
-The message goes to stderr. Every command except `rook run` then exits `1` before doing any work. `rook run` refuses to start too.
+The message goes to stderr, and the command exits `1` before doing any work.
 
 ## Rule grammar {#allow-rules}
 
@@ -227,7 +227,7 @@ mcp_call(billing.get_refund_status)@run
 |---|---|---|
 | `tool` | Yes | The name of one of Rook's tools. Rook lowercases it. |
 | `spec` | Yes | What the tool acts on. `*` matches any run of characters, including `/`. `?` matches one character. An empty `spec` means `*`. |
-| `@phase` | No | Limits an allowing rule to one command. Without it the rule applies to every command. A `deny` rule ignores it. |
+| `@phase` | No | The command that asks, such as `@run`. It limits an allowing rule to that command. Without it the rule applies to every command. A `deny` rule ignores it. |
 
 ### Tools and what `spec` matches {#rule-grammar}
 
@@ -243,7 +243,7 @@ mcp_call(billing.get_refund_status)@run
 
 ### Phase names {#why-rules-are-phase-scoped}
 
-A phase here is the command that asks, not a run [phase](/support/docs/rook-concepts/#glossary-phase). A grant given for exploring then does not apply while Rook judges.
+Here `@phase` names a command. It is not a run [phase](/support/docs/rook-concepts/#glossary-phase) such as `execute`. A grant given for exploring then does not apply while Rook judges.
 
 For most commands the value is the command name: `explore`, `sync`, `generate`, `run`, `report` or `ask`. The profile commands differ.
 
@@ -252,7 +252,7 @@ For most commands the value is the command name: `explore`, `sync`, `generate`, 
 | `rook profile add`, `rook profile fix` | `profile_test` |
 | `rook profile test` | `profile` |
 
-For profile commands, leave `@phase` off.
+These are the values in Rook 0.1.30, not a typo. For profile commands, leave `@phase` off.
 
 ### Three rules for the refund-desk case
 
@@ -275,19 +275,29 @@ An AI step chooses its tool calls while it works, so no fixed list of rules exis
 | `rook explore` | `bash`, `fetch_url`, `mcp_tools`, `mcp_call` |
 | `rook generate` | `bash`, `fetch_url` |
 | `rook profile add`, `rook profile fix` | `write_file`, `save_profile`, `run_hook`, `fetch_url`, `bash` |
-| `rook profile test` | None for the hooks: Rook runs `open`, `execute` and `close` itself |
+| `rook profile test` | Rook runs `open`, `execute` and `close` itself. Keep `--yes` on it so no other call can be refused. |
 | `rook run` | `fetch_url`, `download`, `mcp_tools`, `mcp_call`, `bash` |
 | `rook report --rca` | `bash` |
 
-To learn the exact rule with no interactive terminal, run the command with nobody to ask and without `--yes`. Each refusal prints the flag to copy.
+To learn the exact rule with no interactive terminal, run the command with nobody to ask, without `--yes` and with `--verbose`. Each refused call prints its reason to stderr. This command spends credits and calls your agent:
 
-Example. The message is the literal form; the rule inside it is illustrative:
+<VerifiedTag value="Verified" />
 
-```text
-mcp_call(billing.get_refund_status) was chosen by a model, not asked for, and there is nobody to confirm it. Pass --allow 'mcp_call(billing.get_refund_status)' to authorise it for this run, or add it to the project's autonomous list.
+```bash
+run_code=0
+rook run --only SC-001 --concurrency 1 --no-rca --verbose --json > rook-run.json 2> rook-err.txt || run_code=$?
+grep -o -- "--allow '[^']*'" rook-err.txt | sort -u
 ```
 
-If you accept the rule, add the flag and run again. This command spends credits and calls your agent:
+**Expect:** stdout: one `--allow` flag for each refused call, or nothing when no call was refused. On Windows the rule is in double quotes.
+
+Example. The reason line is the literal form; the rule inside it is illustrative:
+
+```text
+    ! mcp_call(billing.get_refund_status) was chosen by a model, not asked for, and there is nobody to confirm it. Pass --allow 'mcp_call(billing.get_refund_status)' to authorise it for this run, or add it to the project's autonomous list.
+```
+
+Read each rule. If you accept it, add the flag and run again. This also spends credits and calls your agent:
 
 <VerifiedTag value="Verified" />
 
@@ -296,13 +306,25 @@ run_code=0
 rook run --only SC-001 --concurrency 1 --no-rca \
   --allow 'mcp_tools(billing)@run' \
   --allow 'mcp_call(billing.get_refund_status)@run' \
-  --json > rook-run.json || run_code=$?
+  --verbose --json > rook-run.json 2> rook-err.txt || run_code=$?
 echo "exit code: $run_code"
+grep -c -- "--allow '" rook-err.txt || true
 ```
 
-**Expect:** exit code `0`, or `2` when a scenario is Fail. File: `rook-run.json`, with `ok`, `run_id` and `halted`. A halted run can exit `0`, so read `halted` ([exit codes](/support/docs/agent-assurance-command-reference/#exit-codes)).
+**Expect:** exit code `0`, with `ok` `true` and `halted` `false` in `rook-run.json`. stdout: `0`, the count of calls still refused. Exit code `2` means a scenario is Fail. The full rule is on [the gate](/support/docs/agent-assurance-ci-cd/#gate-on-completion-and-verdicts).
 
-For `rook profile add` and `rook profile fix`, the calls depend on the script Rook writes. Use `--yes` on a test target, then read the scripts before any run.
+A worked set for `rook profile add`, which writes a hook script, saves the profile and tests the script. It spends credits and calls your agent:
+
+<VerifiedTag value="Verified" />
+
+```bash
+rook profile add claude-cli --command 'claude -p "{{goal}}"' \
+  --allow 'write_file(*)' --allow 'save_profile(*)' --allow 'run_hook(*)'
+```
+
+**Expect:** `rook profile test claude-cli --yes` then exits `0` when the profile works. On exit `1`, run `rook profile fix claude-cli --yes`.
+
+Authoring can also ask for `fetch_url` or `bash`, which depend on your agent. Read the hook scripts it wrote before any run.
 
 ## Where rules are stored {#where-rules-are-stored}
 
@@ -339,7 +361,7 @@ The managed file is one JSON object with the same three lists at the top level.
 | `autonomous` | Calls an AI step chose. Only a person editing the file adds to it. |
 | `allow` | Calls a person typed |
 
-In Rook 0.1.30 every gated call is chosen by an AI step. So the `allow` list approves nothing on its own. To approve a call across runs, add the rule to `autonomous`. To approve it for one command, pass `--allow`.
+To approve a call across runs, add the rule to `autonomous`. To approve it for one command, pass `--allow`.
 
 ## Which rule wins {#which-rule-wins}
 
@@ -357,7 +379,7 @@ In Rook 0.1.30 every gated call is chosen by an AI step. So the `allow` list app
 | Check | What to do |
 |---|---|
 | Test target | Point the profile at staging, with test accounts, test data and read-only credentials where you can. |
-| Reviewed hooks | Read every script the [profile](/support/docs/rook-concepts/#glossary-profile) names. Add a cleanup hook for anything a scenario creates ([Profiles and hooks](/support/docs/rook-profiles-and-hooks/)). |
+| Reviewed hooks | Read every script the [profile](/support/docs/rook-concepts/#glossary-profile) names. Reset what a scenario creates in the `open` hook ([Profiles and hooks](/support/docs/rook-profiles-and-hooks/)). |
 | Least permissions | In CI, pass narrow `--allow` rules with `@phase`, not `--yes`. Give the judge read-only tools. |
 | Credits | A run spends [credits](/support/docs/rook-concepts/#glossary-credits) with no quote first. Run `rook plan --json` and read `credits`. Add `--no-rca` to skip root cause analysis. |
 | Concurrency | Pass `--concurrency 1` until you know how scenarios share state, such as one refund ledger. |

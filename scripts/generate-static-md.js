@@ -177,10 +177,10 @@ function toPlainMarkdown(body) {
   // Plain Markdown readers need an ordinary path, not that framework protocol.
   body = body.replace(/\]\(pathname:\/\/(\/[^)]+)\)/g, ']($1)');
 
-  // 8b. Site links are written host-less (/support/docs/<slug>/) so Docusaurus can
+  // 8b. Site links are written host-less (/support/docs/<slug>/, /support/resources/...) so Docusaurus can
   //     check them. A reader of the standalone export has no site to resolve them
   //     against, so give each one its host.
-  body = body.replace(/\]\((\/support\/docs\/[^)\s]*)\)/g, `](${SITE_ORIGIN}$1)`);
+  body = body.replace(/\]\((\/support\/[^)\s]*)\)/g, `](${SITE_ORIGIN}$1)`);
 
   // 9. Remove standalone thematic-break lines (redundant under ATX headings).
   body = body.replace(/^[ \t]*([-*_])(?:[ \t]*\1){2,}[ \t]*$/gm, '');

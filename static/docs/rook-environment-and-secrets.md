@@ -8,6 +8,7 @@ Rook shows you the evidence behind every verdict, and it tells you when it could
 |---|---|
 | **Who this is for** | A QE engineer or a coding agent that sets up Rook on a laptop or a CI runner |
 | **You will be able to** | Set the right variable, store a profile value, and know what stays on this machine |
+| **Before you start** | `rook --version` prints `0.1.30` ([Install Rook](https://www.testmuai.com/support/docs/rook-installation/)). Run the `rook env` commands from your agent's folder: stored values are kept per folder. |
 | **Applies to** | Rook 0.1.30 |
 | **Spends credits** | No. Nothing on this page spends credits. |
 | **Calls your agent** | No |
@@ -40,12 +41,15 @@ Set these in the shell before you run `rook`. All are optional.
 | `NO_COLOR` | Any value | Unset | Turns color off |
 | `FORCE_COLOR` | `0` | Unset | `0` turns color off |
 | `CI`, `GITHUB_ACTIONS`, `GITLAB_CI`, `BUILDKITE`, `JENKINS_URL` | Any non-empty value | Unset | Any one makes Rook treat the shell as unattended, even `CI=false`. Rook then never prompts. See [Permissions and safety](https://www.testmuai.com/support/docs/rook-permissions-and-safety/). |
-| `HTTP_PROXY`, `HTTPS_PROXY`, `NO_PROXY` | Proxy addresses | Unset | Used by the update check and `rook update` |
+| `HTTP_PROXY`, `HTTPS_PROXY`, `NO_PROXY` | Proxy addresses | Unset | Rook applies them by itself only to the update check and `rook update`. For its other traffic, also set `NODE_USE_ENV_PROXY`. |
+| `NODE_USE_ENV_PROXY` | `1` | Unset | Tells Rook's Node.js runtime to use the proxy variables for every request |
 | `NODE_EXTRA_CA_CERTS` | Path to a CA certificate file | Unset | Rook does not read it; its runtime does. Set it when Rook prints `Connection failed: SSL certificate not trusted.` |
 | `ROOK_API_URL`, `ROOK_CONTROLLER_URL` | A URL | From `ROOK_ENV` | Replace the address of one Rook service. Most users never set these. |
 | `ROOK_AUTH_BASE_URL`, `ROOK_USER_AUTH_URL` | A URL | From `ROOK_ENV` | Replace a sign-in address. `AUTH_URL` and `USER_AUTH_URL` are read when these are unset. |
 
 Rook is also unattended when standard input is not a terminal. No variable is needed for that.
+
+In CI, a missing or wrong sign-in pair ends a command with exit code `3` and `Authentication required: session expired or invalid.` on stderr. A missing profile variable stops a run before the agent is called ([Profile values](#profile-values)).
 
 ## Variables Rook sets for hooks {#hook-variables}
 
@@ -57,7 +61,7 @@ A [hook](https://www.testmuai.com/support/docs/rook-concepts/#glossary-hook) is 
 | `ROOK_RUN_ID` | `prepare` onward | This run |
 | `ROOK_SCENARIO_ID`, `ROOK_SESSION` | `open` onward | The scenario id, and Rook's id for this scenario's session |
 | `ROOK_TURN` | `execute` | `1`, `2`, `3` and so on |
-| `ROOK_CONVERSATION` | `execute`, `close`, `collect` | The last `conversation` value an earlier phase returned |
+| `ROOK_CONVERSATION` | `execute`, `close`, `collect`, and an `open` after one was returned | The last `conversation` value an earlier phase returned |
 | `ROOK_OPEN_REASON` | `open`, on a fresh-session probe only | `fresh_session_probe` |
 | `ROOK_STATE_DIR`, `ROOK_RUN_STATE_DIR` | Every phase | A folder for one scenario, and a folder for the whole run |
 
@@ -119,7 +123,7 @@ rook env rm DEMO_LABEL
 
 **Expect:** exit code `0`. stdout: `DEMO_LABEL removed`.
 
-The picture shows the same commands in the interactive terminal as `/env set` and `/env list`. `DEMO_LABEL` is listed with its middle hidden and its prefix and suffix visible.
+In the interactive terminal the same commands are `/env set` and `/env list`. `rook env list` prints `DEMO_LABEL` with its middle hidden and its prefix and suffix visible.
 
 Before a run or a profile test, Rook checks that every variable the profile names has a value. If one is missing, it stops before calling the agent and prints `not set on this machine`.
 
@@ -175,7 +179,7 @@ A different `ROOK_HOME` does not hide `LT_USERNAME` and `LT_ACCESS_KEY` that the
 Set `ROOK_HOME` when a process must not share sign-in or stored values. Examples are a CI job with its own account, separate staging and production identities, and troubleshooting.
 
 ```bash
-export ROOK_HOME="$RUNNER_TEMP/rook"
+export ROOK_HOME="${RUNNER_TEMP:-/tmp}/rook-home"
 rook whoami
 ```
 

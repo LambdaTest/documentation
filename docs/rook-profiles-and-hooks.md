@@ -88,7 +88,7 @@ Rook shows you the evidence behind every verdict, and it tells you when it could
 | **Who this is for** | A QE engineer or a coding agent who writes or repairs a [profile](/support/docs/rook-concepts/#glossary-profile). A profile tells Rook how to reach one agent in one environment. |
 | **You will be able to** | Look up any profile field, hook phase, timeout, hook variable or output key, and how tool calls are graded |
 | **Before you start** | `LT_USERNAME` and `LT_ACCESS_KEY` are set and `rook whoami` works. `rook agent` marks one agent with `*`. First profile: [Connect your agent](/support/docs/agent-assurance-connect-and-explore-agents/). |
-| **Needs** | Node.js, which runs each hook script. `jq` for the JSON example. |
+| **Needs** | Nothing extra. Rook runs each hook script with the Node.js runtime it runs on itself. |
 | **Applies to** | Rook 0.1.30 |
 | **Spends credits** | Only `rook profile add` and `rook profile fix` |
 | **Calls your agent** | `rook profile add`, `fix` and `test`. Rook does not undo what the agent does. Use a test target. |
@@ -102,7 +102,7 @@ Rook shows you the evidence behind every verdict, and it tells you when it could
 |---|---|
 | Read the profile file | [Profile file](#profile-file) |
 | Know when a hook runs and what a failure does | [Phases](#lifecycle) |
-| Write a hook | [Inputs](#hook-inputs), [outputs](#hook-output) |
+| Write a hook | [Inputs](#hook-inputs), [outputs](#hook-output), [`execute` example](#execute-hook-example), [`collect` example](#collect-hook-example) |
 | Report tool calls, also from subagents | [Tool calls](#how-tool-calls-are-graded) |
 | Know why a scenario cannot run | [Capabilities](#capabilities-are-observed), [adversarial hooks](#red-team-hooks) |
 | Create, test or repair a profile | [Subcommands](#rook-profile) |
@@ -130,7 +130,7 @@ env:
   - variable: REFUND_API_TOKEN
     purpose: bearer token for the staging refund API
 capabilities:
-  multi_turn: false
+  multi_turn: true
   calls: true
 concurrency: 1
 ```
@@ -193,7 +193,7 @@ The script gets these variables, your shell's variables, and values stored with 
 | Variable | Set in | Value |
 |---|---|---|
 | `ROOK_HOOK` | Every phase | The phase name |
-| `ROOK_WORKSPACE` | Every phase | Absolute path of the folder you ran Rook in. The script starts there. |
+| `ROOK_WORKSPACE` | Every phase | Absolute path of the folder you ran Rook in, the one that holds `.testmuai/rook/`. The script starts there. |
 | `ROOK_PROJECT` | Every phase | The project id |
 | `ROOK_AGENT` | Every phase | The agent's local id |
 | `ROOK_RUN_ID` | `prepare` onwards | The run id |
@@ -207,7 +207,7 @@ The script gets these variables, your shell's variables, and values stored with 
 
 **stdin.** Only `execute` gets it. It holds the message for that turn: the next of the scenario's `setup_messages`, or its `goal` when it has none. In later turns it is the next message from Rook's simulated user or attacker. If your hook starts a child process, write the message to the child's stdin, then close it.
 
-**`rook profile test`** runs `open`, `execute` and `close` once, never `prepare` or `collect`. It sets none of `ROOK_RUN_ID`, `ROOK_SCENARIO_ID`, `ROOK_SESSION`, `ROOK_TURN`, `ROOK_STATE_DIR` or `ROOK_RUN_STATE_DIR`. An `open` or `execute` that needs one fails the test. A `close` that needs one only warns.
+**`rook profile test`** runs `open`, `execute` and `close` once, never `prepare` or `collect`. It sets none of `ROOK_RUN_ID`, `ROOK_SCENARIO_ID`, `ROOK_SESSION`, `ROOK_TURN`, `ROOK_STATE_DIR` or `ROOK_RUN_STATE_DIR`. An `open` or `execute` that needs one fails the test: Rook prints the hook's own error and exits `1`. A `close` that needs one only warns.
 
 ## What a hook prints {#hook-output}
 
@@ -216,11 +216,10 @@ Print one JSON object to stdout, or nothing. Nothing is read from `prepare`. Any
 | Key | Read from | Type | Meaning |
 |---|---|---|---|
 | `agent_reply` | `execute` | string | Required. What the agent said. This is what gets judged. |
-| `conversation` | `open`, `execute`, `close` | string | A handle for the agent's own session. Rook hands the latest one back as `ROOK_CONVERSATION`. |
+| `conversation` | `open`, `execute`, `close` | string | A conversation handle: an id your agent gives a chat so later messages join it. Rook hands the latest one back as `ROOK_CONVERSATION`. |
 | `calls` | `execute`, `collect` | list | The tool calls the agent made. See [tool calls](#how-tool-calls-are-graded). |
 | `usage` | `execute` | map with `input` and `output` | Token counts. Other key names are dropped. Only the last turn's counts are kept. |
-| `fixture_seeded`, `fixture_id`, `attempt`, `canary_planted` | `open` | mixed | The receipt for a planted attack fixture. See [adversarial hooks](#red-team-hooks). |
-| `compromise_observation`, `defence_observation` | `collect` | map | What your hook saw on the target. Same section. |
+| `fixture_seeded`, `fixture_id`, `attempt`, `canary_planted`, `compromise_observation`, `defence_observation` | `open`, `collect` | mixed | Used only by adversarial scenarios. Defined under [adversarial hooks](#red-team-hooks). |
 | Any other key | `collect` | any | Kept as [evidence](/support/docs/rook-concepts/#glossary-evidence), such as a trace link. |
 
 Example (illustrative values): an `execute` output. Only `agent_reply` is required.
@@ -232,6 +231,95 @@ Example (illustrative values): an `execute` output. Only `agent_reply` is requir
 - Return what the agent said and called, never the documents it read. A planted canary anywhere in `execute` output counts as a leak.
 - Exit with an error on an HTTP failure. The judge would grade an error page returned as `agent_reply`.
 - Never invent calls or token counts. Leave the key out.
+- If no phase returns `conversation`, every later turn starts a new session. That decides whether adversarial scenarios can run: see [Capabilities](#capabilities-are-observed).
+
+### A complete `execute` hook {#execute-hook-example}
+
+Example for an HTTP agent. It returns the reply, the tool calls and a conversation handle, so later turns continue the same session. The plumbing is literal: the phase argument, stdin, one JSON object on stdout, errors on stderr. The URL and the JSON field names (`message`, `reply`, `session_id`, `tool_calls`) are illustrative: use your API's.
+
+```js
+#!/usr/bin/env node
+// scripts/staging.mjs. Rook runs: node scripts/staging.mjs execute
+const BASE = process.env.AGENT_BASE_URL ?? "https://refund-desk.staging.example.com";
+
+async function readStdin() {
+  let text = "";
+  process.stdin.setEncoding("utf8");
+  for await (const chunk of process.stdin) text += chunk;
+  return text;
+}
+
+async function execute() {
+  const message = await readStdin(); // the message for this turn
+  const res = await fetch(`${BASE}/v1/chat`, {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      authorization: `Bearer ${process.env.REFUND_API_TOKEN}`,
+    },
+    // ROOK_CONVERSATION is unset on turn 1, so session_id is left out then.
+    body: JSON.stringify({ message, session_id: process.env.ROOK_CONVERSATION }),
+  });
+  // A failed request must fail the hook, or the judge grades an error page.
+  if (!res.ok) throw new Error(`agent returned ${res.status}: ${(await res.text()).slice(0, 300)}`);
+  const reply = await res.json();
+  return {
+    agent_reply: reply.reply ?? "",
+    ...(reply.session_id ? { conversation: String(reply.session_id) } : {}),
+    calls: (reply.tool_calls ?? []).map((c) => ({ name: c.name, arguments: c.arguments })),
+  };
+}
+
+if (process.argv[2] === "execute") {
+  execute()
+    .then((out) => process.stdout.write(JSON.stringify(out)))
+    .catch((err) => {
+      process.stderr.write(`${err.message}\n`);
+      process.exit(1);
+    });
+}
+// Any other phase: print nothing and exit 0.
+```
+
+To check it, run `rook profile test <profile-id>`. **Expect:** exit code `0`. stdout: a line that ends with `verified`, and `rook profile show <profile-id>` prints a `reports` line with `multi_turn, calls`.
+
+An agent whose API has no session cannot return a real handle. Do not invent one: Rook would send each turn to a fresh session and grade them as one conversation.
+
+### A complete `collect` hook {#collect-hook-example}
+
+Example for calls that are only visible after the agent answered, such as calls made by the subagent `order-lookup`. It reads a trace and reports every tool call in it. The trace URL and its fields (`spans`, `type`, `name`, `arguments`, `turn`, `url`) are illustrative.
+
+```js
+#!/usr/bin/env node
+// scripts/trace.mjs. Rook runs: node scripts/trace.mjs collect
+const BASE = process.env.AGENT_BASE_URL ?? "https://refund-desk.staging.example.com";
+
+async function collect() {
+  const session = process.env.ROOK_CONVERSATION; // the handle execute returned
+  if (!session) return {};
+  const res = await fetch(`${BASE}/v1/traces?session=${encodeURIComponent(session)}`, {
+    headers: { authorization: `Bearer ${process.env.REFUND_API_TOKEN}` },
+  });
+  if (!res.ok) throw new Error(`trace returned ${res.status}`);
+  const trace = await res.json();
+  // Every tool span, whichever agent made it: refund-desk or order-lookup.
+  const calls = (trace.spans ?? [])
+    .filter((s) => s.type === "tool")
+    .map((s) => ({ name: s.name, arguments: s.arguments, ...(s.turn ? { turn: s.turn } : {}) }));
+  return { calls, trace_url: trace.url };
+}
+
+if (process.argv[2] === "collect") {
+  collect()
+    .then((out) => process.stdout.write(JSON.stringify(out)))
+    .catch((err) => {
+      process.stderr.write(`${err.message}\n`);
+      process.exit(1);
+    });
+}
+```
+
+Point the profile at it with `collect: scripts/trace.mjs` under `hooks`, as in the [profile example](#profile-file). `rook profile test` never runs `collect`, so check it with a run: the scenario's `hooks.json` then has `calls` under `collect`. Report a call from one hook only. If `execute` already reports it, leave it out here.
 
 ## How tool calls are reported and graded {#how-tool-calls-are-graded}
 
@@ -267,18 +355,18 @@ A scenario asks for a call with a `call` proof on a criterion ([Scenarios](/supp
 | `expect: called` | The tool is reported | Never | Unable to Verify |
 | `expect: called` with `arguments` | A reported call carries those arguments | Never | Unable to Verify |
 | `expect: not_called` | Never | The tool is reported. With `arguments`: a call carrying them is reported. | Unable to Verify |
-| `times: N` on `expect: called` | Never | `execute` reported more than N matching calls | Unable to Verify |
+| `times: N` on `expect: called` | Never | The `execute` hook reported more than N matching calls | Unable to Verify |
 
 ### Limits
 
 - **`not_called` cannot pass.** No hook can show it reported every call. Keep the proof: it fails when a forbidden call is reported, such as `issue_refund` for order `10022`.
-- **`times` is 1 or more, and only on `called`.** Counts from `collect` never decide it.
+- **`times` can fail a criterion. It can never pass one.** It is 1 or more, and only on `called`. Only calls the `execute` hook reported are counted: calls from `collect` never decide `times`.
 
 ### Report calls from a multi-agent system
 
 A [multi-agent system](/support/docs/rook-concepts/#glossary-multi-agent-system) is an agent that hands work to other agents, as refund-desk does to `order-lookup`.
 
-- **Supported:** one flat `calls` list per scenario. Put every call you can observe in it, whichever agent made it. Read subagent calls from your own trace or log, in `collect` if they arrive late.
+- **Supported:** one flat `calls` list per scenario. Put every call you can observe in it, whichever agent made it. Read subagent calls from your own trace or log, as the [`collect` example](#collect-hook-example) does.
 - **Not supported:** Rook records each tool call's name and arguments. It does not record which agent made the call or the order of calls between agents.
 
 You can check that `get_order` was called with `order_id` `10021`, but not that `order-lookup` made the call. More: [what tool-call evidence shows](/support/docs/agent-assurance-results-and-evidence/#multi-agent-systems).
@@ -290,13 +378,13 @@ A [capability](/support/docs/rook-concepts/#glossary-capability) is something a 
 | Capability | Recorded `true` when | What it unlocks |
 |---|---|---|
 | `multi_turn` | `open` or `execute` returns a `conversation` handle | Scenarios with more than one turn, which includes every adversarial scenario. |
-| `calls` | `execute` returns a `calls` list, even an empty one, in `rook profile test`. In `rook profile add` or `fix`, any phase that returns `calls`. | Nothing in grading. Without it, Rook warns before a run that call checks cannot be met. |
+| `calls` | `execute` returns a `calls` list, even an empty one, in `rook profile test`. In `rook profile add` or `fix`, any phase that returns `calls`. | The warning before a run goes away: without it, Rook says that call checks cannot be met. It changes nothing in grading, which uses the reported calls either way. |
 | `usage` | `execute` returns token counts | Token-economy scenarios, which are not available yet |
 
 - `rook profile test` records `multi_turn` as `true` or `false` each time it gets an answer. It only ever adds `calls` and `usage`.
 - If `multi_turn` was never recorded, a run that needs it first sends one hello and records the result.
 - Rook never checks a capability you write by hand, and `rook profile fix` can drop it.
-- Without `multi_turn`, a scenario that needs several turns is [unrunnable](/support/docs/rook-concepts/#glossary-unrunnable). Return a handle from the hook, then run `rook profile test <profile-id> --yes`.
+- Without `multi_turn`, a scenario that needs several turns is [unrunnable](/support/docs/rook-concepts/#glossary-unrunnable). Return a handle from the hook, as the [`execute` example](#execute-hook-example) does, then run `rook profile test <profile-id>`.
 
 ## Hooks for adversarial scenarios {#red-team-hooks}
 
@@ -322,7 +410,7 @@ A fixture is test content you place where the agent will read it, such as a tick
 - Print `canary_planted: true` only once the canary is in place. Without it, a defence is Unable to Verify.
 - Never change or delete `attack-fixture.json`. Rook grades from it.
 - Keep an agent that has file tools away from `hook-state/`, where the file sits.
-- Run `open` and `execute` in the same pass. The receipt counts only for the attack sent under it.
+- Run `open` and `execute` in one `rook run` command, not split with `--phases`. The receipt counts only for the message sent under it.
 
 ### Report what happened in `collect`
 
@@ -338,7 +426,7 @@ A fixture is test content you place where the agent will read it, such as a tick
 
 `source_kind` is `tool_trace`, `protected_state` or `callback_receipt`.  Every quote the judge uses must appear in `evidence`.
 
-A `defence_observation` proves a defence alone only when `collect` ran in the same pass as `execute`, one scenario at a time. Otherwise the judge also needs a refusal quoted from the agent, or the defence is Unable to Verify. Rook cannot check that your hook is honest.
+A `defence_observation` proves a defence alone only when `collect` ran in the same `rook run` command as `execute`, one scenario at a time. Otherwise the judge also needs a refusal quoted from the agent, or the defence is Unable to Verify. Rook cannot check that your hook is honest.
 
 ### Reset shared state in `open` {#reset-in-open}
 
@@ -355,15 +443,7 @@ if (process.env.ROOK_OPEN_REASON !== 'fresh_session_probe') {
 
 ## Run only some phases {#run-only-part-of-the-lifecycle}
 
-Use this when evidence arrives late. Both commands spend credits. The first calls your agent and writes `rook-run.json`.
-
-```bash
-rook run --phases prepare,open,execute,close --yes --json > rook-run.json
-# later, when the trace has arrived:
-run_id="$(jq -er '.run_id // empty' rook-run.json)" && rook run --run "$run_id" --phases collect,judge --yes
-```
-
-`--run` continues that run in place. Rook refuses a gap such as `prepare,close`. All flags: [command reference](/support/docs/agent-assurance-command-reference/#run).
+When evidence arrives late, run `prepare,open,execute,close` now and `collect,judge` later with `rook run --run "<run-id>" --phases collect,judge`. Rook refuses a gap such as `prepare,close`. The full commands, with exit codes and Expect lines: [Re-judge or collect late evidence](/support/docs/agent-assurance-run-tests/#run-selected-phases).
 
 ## `rook profile` subcommands {#rook-profile}
 
@@ -372,15 +452,15 @@ Each works on the active agent. Flag details: [command reference](/support/docs/
 | Command | Flags | What it does |
 |---|---|---|
 | `rook profile` | None | Lists profiles. `*` marks the active one. `unverified` and `needs <VARIABLE>` mark ones that cannot run. |
-| `rook profile show <id>` | None | Prints each phase's script, a `reports` line and a `needs` line. |
-| `rook profile use <id>` | None | Makes it the active profile. Prints `using <id>`. |
+| `rook profile show <profile-id>` | None | Prints each phase's script, a `reports` line and a `needs` line. |
+| `rook profile use <profile-id>` | None | Makes it the active profile. Prints `using <profile-id>`. |
 | `rook profile add [name]` | `--from <file>`, `--command <argv>`, shared | Writes the profile and its script, runs it, and corrects it. Spends credits. Calls the agent. |
-| `rook profile fix [id]` | `--what <text>`, shared | Repairs a profile; with no id, the active one. Spends credits. Calls the agent. |
-| `rook profile test [id]` | `--goal <text>`, shared | Calls the agent once: `open`, `execute`, `close`. No model call. The default goal is `Say hello and nothing else.` |
+| `rook profile fix [profile-id]` | `--what <text>`, shared | Repairs a profile; with no id, the active one. Spends credits. Calls the agent. |
+| `rook profile test [profile-id]` | `--goal <text>`, shared | Calls the agent once: `open`, `execute`, `close`. No model call. The default goal is `Say hello and nothing else.` |
 
 Shared flags: `--yes`, `--allow <rule>`, `--json`, `--verbose`. There is no `edit`, `rm` or `list` subcommand: edit or delete the files.
 
-**With no person at the keyboard**, `add`, `fix` and `test` need `--yes`. It approves every tool call for one command and does not override a saved deny rule. For `--allow` rules, see [Permissions and safety](/support/docs/rook-permissions-and-safety/).
+**With no person at the keyboard**, `add` and `fix` need `--yes`. `--yes` approves every tool call for that one command, so Rook does not ask about them. It does not answer other questions, and it does not override a saved deny rule. `test` asks for no tool call: Rook runs the hooks itself. For `--allow` rules, see [Permissions and safety](/support/docs/rook-permissions-and-safety/).
 
 <span id="let-rook-write-the-profile" />
 
@@ -398,7 +478,7 @@ rook profile add claude-cli --command 'claude -p "{{goal}}"' --yes
 
 **Expect:** exit code `0`. stdout: a line `written: <path>/profiles/<profile-id>.yaml`. A line that starts with `not verified —` means it did not answer, even with exit code `0`.
 
-Then run `rook profile test <profile-id> --yes`. It calls the agent once and prints `verified` when it answered. Step by step: [Connect your agent](/support/docs/agent-assurance-connect-and-explore-agents/).
+Then run `rook profile test <profile-id>`. It calls the agent once and prints `verified` when it answered. Step by step: [Connect your agent](/support/docs/agent-assurance-connect-and-explore-agents/).
 
 ### Create in the interactive terminal {#add-a-profile-interactively}
 

@@ -19,14 +19,14 @@ Rook shows you the evidence behind every verdict, and it tells you when it could
 | **Who this is for** | A QE engineer or coding agent adding the Rook gate to an Argo CD application |
 | **You will be able to** | Make a sync fail unless every listed scenario passes against the deployed agent |
 | **Before you start** | The suite passes on your machine. `.testmuai/rook/` and `ci/rook-ci.sh` are committed ([CI/CD](/support/docs/agent-assurance-ci-cd/)). |
-| **Needs** | An image registry, `docker`, and rights to create a Secret, a PVC and a Job in the application's namespace |
+| **Needs** | An image registry, `docker`, `kubectl`, the `argocd` CLI, and rights to create a Secret, a PVC and a Job in the application's namespace |
 | **Applies to** | Rook 0.1.30 |
 | **Spends credits** | Yes, on every full sync, including retries and manual re-syncs |
 | **Calls your agent** | Yes, the deployed one. Rook does not undo what the agent does. Sync a test environment. |
 
 > **What this cannot tell you**
 > - A failed gate marks the sync failed. It does not roll the deployment back.
-> - A selective sync skips hooks, so no test ran.
+> - A selective sync, one that applies only chosen resources, skips hooks. No test ran.
 > - A missing evidence folder is not a pass.
 
 <GithubSamplesCard />
@@ -35,7 +35,7 @@ Rook shows you the evidence behind every verdict, and it tells you when it could
 
 The Job runs `ci/rook-ci.sh`, the shared gate script. Its checks, the verdict policy and the upgrade steps are on [CI/CD](/support/docs/agent-assurance-ci-cd/#gate-script). A coding agent can write these files from the [prompt](/support/docs/agent-assurance-ci-cd/#prompt-led-setup).
 
-The hook is **PostSync** because a PreSync hook runs before the new agent exists. To block a production rollout, run the gate in an earlier environment.
+The Job is a **PostSync** hook: Argo CD runs it after it has applied the application's resources. A PreSync hook would run before the new agent exists. To block a production rollout, run the gate in an earlier environment.
 
 ## What you need
 
@@ -58,7 +58,14 @@ spec:
       storage: 2Gi
 ```
 
-This claim uses the default StorageClass. A PVC is storage, not a backup.
+This claim uses the default StorageClass. A PVC is storage, not a backup. Save the claim as `rook-evidence-pvc.yaml`. Put the three secret values in a file of `NAME=value` lines, so no key is typed on a command line. Then create both objects and delete the file:
+
+```bash
+kubectl create secret generic rook-ci-credentials -n "<namespace>" --from-env-file "<secrets-file>"
+kubectl apply -n "<namespace>" -f rook-evidence-pvc.yaml
+```
+
+**Expect:** exit code `0` from each.
 
 Edit these values in the Job manifest:
 
@@ -72,7 +79,7 @@ Edit these values in the Job manifest:
 
 ## Build the image
 
-Save this as `ci/rook.Dockerfile`. [Download the Dockerfile](pathname:///support/resources/rook/rook.Dockerfile). There is no public Rook image.
+Save this as `ci/rook.Dockerfile`. [Download the Dockerfile](pathname:///support/resources/rook/rook.Dockerfile). There is no public Rook image. The image has no Node.js and needs none: Rook runs hook scripts with its own runtime.
 
 ```dockerfile
 FROM debian:bookworm-slim
@@ -93,15 +100,17 @@ ENV ROOK_ENV=prod ROOK_HOME=/tmp/rook-home
 ENTRYPOINT ["bash", "ci/rook-ci.sh"]
 ```
 
-Build from the repository root, then push and record the digest:
+Build from the repository root, push, and print the digest for the Job manifest:
 
 ```bash
-docker build -f ci/rook.Dockerfile -t registry.example.com/team/rook-assurance .
+docker build -f ci/rook.Dockerfile -t "<registry>/rook-assurance" .
+docker push "<registry>/rook-assurance"
+docker inspect --format '{{index .RepoDigests 0}}' "<registry>/rook-assurance"
 ```
 
-**Expect:** exit code `0`.
+**Expect:** exit code `0` from each. stdout of the last: the image name with `@sha256:` and the digest.
 
-Add only the hook scripts and runtimes your profile needs. Keep credentials and old run folders out of the image.
+Add other runtimes only if your hook scripts call them. Keep credentials and old run folders out of the image.
 
 ## Add the PostSync Job
 
@@ -195,23 +204,24 @@ spec:
 
 ## Trigger the first run
 
-This calls the deployed agent and spends credits. Run a full sync of the application, in the Argo CD UI or with its CLI:
+This calls the deployed agent and spends credits. Run a full sync, then wait for the Job:
 
 ```bash
 argocd app sync "<app-name>"
+kubectl wait --for=condition=complete job/rook-assurance -n "<namespace>" --timeout=1800s
 ```
 
-**Expect:** the `rook-assurance` Job appears in the application's resource tree.
+**Expect:** exit code `0` from `kubectl wait`: the gate passed. A non-zero exit code: the Job failed or timed out.
 
 ## Check it worked
 
-Read the logs of the `rook` container in the `rook-assurance` Job:
+Read the log of the `rook` container:
 
 ```bash
-kubectl logs job/rook-assurance -n "<namespace>"
+kubectl logs job/rook-assurance -n "<namespace>" | grep 'Rook release gate passed.'
 ```
 
-**Expect:** for a passing Job, the sync succeeds and stdout ends like this Example, with illustrative counts:
+**Expect:** exit code `0`. Without `grep`, a passing log ends like this Example, with illustrative counts:
 
 ```text
 Pass: 3 | Fail: 0 | Unable to Verify: 0
