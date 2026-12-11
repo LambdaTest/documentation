@@ -53,19 +53,11 @@ In CI, a missing or wrong sign-in pair ends a command with exit code `3` and `Au
 
 ## Variables Rook sets for hooks {#hook-variables}
 
-A [hook](https://www.testmuai.com/support/docs/rook-concepts/#glossary-hook) is a script that Rook runs at a named phase of a run. Rook sets these for it. A value you set yourself is replaced.
+A [hook](https://www.testmuai.com/support/docs/rook-concepts/#glossary-hook) is a script that Rook runs at a named phase of a run. Rook sets these for it, and replaces any value you set yourself:
 
-| Variable | Set in | Value |
-|---|---|---|
-| `ROOK_HOOK`, `ROOK_WORKSPACE`, `ROOK_PROJECT`, `ROOK_AGENT` | Every phase | The phase name, the workspace path, the project id, the agent's local id |
-| `ROOK_RUN_ID` | `prepare` onward | This run |
-| `ROOK_SCENARIO_ID`, `ROOK_SESSION` | `open` onward | The scenario id, and Rook's id for this scenario's session |
-| `ROOK_TURN` | `execute` | `1`, `2`, `3` and so on |
-| `ROOK_CONVERSATION` | `execute`, `close`, `collect`, and an `open` after one was returned | The last `conversation` value an earlier phase returned |
-| `ROOK_OPEN_REASON` | `open`, on a fresh-session probe only | `fresh_session_probe` |
-| `ROOK_STATE_DIR`, `ROOK_RUN_STATE_DIR` | Every phase | A folder for one scenario, and a folder for the whole run |
+`ROOK_HOOK`, `ROOK_WORKSPACE`, `ROOK_PROJECT`, `ROOK_AGENT`, `ROOK_RUN_ID`, `ROOK_SCENARIO_ID`, `ROOK_SESSION`, `ROOK_TURN`, `ROOK_CONVERSATION`, `ROOK_OPEN_REASON`, `ROOK_STATE_DIR`, `ROOK_RUN_STATE_DIR`.
 
-A variable with no value is left unset, not set to an empty string. [Profiles and hooks](https://www.testmuai.com/support/docs/rook-profiles-and-hooks/) is the home of these and says what each phase receives.
+A variable with no value is left unset, not set to an empty string. What each one holds, and in which phase, is in [Profiles and hooks](https://www.testmuai.com/support/docs/rook-profiles-and-hooks/), their home.
 
 ## Profile values {#profile-values}
 
@@ -88,7 +80,7 @@ Give Rook the value in one of two ways. The shell wins when both exist.
 | Way | How | Where the value lives |
 |---|---|---|
 | Shell | `export BILLING_TOKEN=...` before `rook` | Only in that shell |
-| Stored | `rook env set` | `env.json` in the Rook home, readable by your user only, kept per workspace folder |
+| Stored | `rook env set` | `env.json` in the Rook home, readable by your user only, kept per workspace |
 
 ### `rook env` commands
 
@@ -132,7 +124,7 @@ Before a run or a profile test, Rook checks that every variable the profile name
 | Place | Holds | Leaves this machine? |
 |---|---|---|
 | The Rook home, `~/.testmuai/rook/` unless `ROOK_HOME` is set | Sign-in, stored values, terminal history, logs, settings | No. Sign-in and value files are readable by your user only. On Windows the folder is `.testmuai\rook` under your user home, with Windows file permissions. |
-| The workspace, `.testmuai/rook/` in your repository | Projects, agents, features, scenarios, profiles, hook scripts, runs and evidence | Yes, when you run `rook sync` or commit it. [Workspace files](https://www.testmuai.com/support/docs/rook-workspace-files/) lists every file. |
+| The Rook folder, `.testmuai/rook/` inside your workspace (the folder you run Rook in, usually your repository root) | Projects, agents, features, scenarios, profiles, hook scripts, runs and evidence | Yes, when you run `rook sync` or commit it. [Workspace files](https://www.testmuai.com/support/docs/rook-workspace-files/) lists every file. |
 
 Two paths can still carry a secret off the machine:
 

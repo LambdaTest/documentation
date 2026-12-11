@@ -20,7 +20,7 @@ This page sets up Claude Code to run Rook for you on an agent like refund-desk. 
 > - A listed skill shows that Claude Code found the files. It does not show that a Rook test ran.
 > - Rook's docs do not claim a live end-to-end test in every Claude Code version. Your account policy and environment can differ.
 > - There is no headless way on this page to confirm that Claude Code loaded the skill.
-> - The skill text can be older than Rook 0.1.30. Where it disagrees with these docs, these docs win: see the [command reference](https://www.testmuai.com/support/docs/agent-assurance-command-reference/).
+> - The `0.1.28` skill text does not mention `--total` or `rook migrate`. Send the [correction prompt](https://www.testmuai.com/support/docs/rook-coding-agents/#correct-the-skill) first. Where the skill disagrees with these docs, these docs win.
 
 ## What is the same in every tool
 
@@ -36,7 +36,7 @@ The [public Rook installer](https://github.com/LambdaTest/rook/tree/main/skill-i
 npx @testmuai/rook-skill@latest install --agent claude-code
 ```
 
-**Expect:** exit code `0`. stdout: one line that starts with `Installed v` and names `claude-code`. File: `~/.claude/skills/rook/VERSION` holds the installed skill version.
+**Expect:** exit code `0`. stdout: one line that starts with `Installed v` and names `claude-code`.
 
 ### 2. Start Claude Code
 
@@ -74,6 +74,14 @@ test -f ~/.claude/skills/rook/SKILL.md && test -d ~/.claude/skills/rook/referenc
 ```
 
 **Expect:** exit code `0`.
+
+Print the installed skill version:
+
+```bash
+cat ~/.claude/skills/rook/VERSION
+```
+
+**Expect:** exit code `0`. stdout: the version from step 1, `0.1.28` or newer.
 
 In Claude Code, you should see `rook` in the list after you type `/`. If it is missing, ask “What skills are available?” and check the personal skill folder.
 

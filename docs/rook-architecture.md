@@ -106,11 +106,11 @@ Rook shows you the evidence behind every verdict, and says so when it could not 
 
 ## The short version
 
-Rook is a command-line tool on your machine plus a hosted service at TestMu AI.
+Rook is a command-line tool on your machine plus the Rook service at TestMu AI. Its controller does model work; its API stores what you upload.
 
 ```text
 YOUR MACHINE OR CI RUNNER                          TESTMU AI
-Rook CLI  -- model step: scoped task context -->   Rook controller (models, credits)
+Rook CLI  -- model step: scoped task context -->   Rook service: controller (models, credits)
           <-- the model's answer ---------------
    |
    | runs your hook scripts (local processes)
@@ -120,7 +120,7 @@ hook script -- real call --> your agent under test (your environment)
    | JSON on standard output: reply, conversation, usage, calls, evidence
    v
 .testmuai/rook/ (local files: the record)
-   |-- sync and recorded runs ---------------->    Rook API (PostgreSQL, object storage)
+   |-- sync and recorded runs ---------------->    Rook service: API (PostgreSQL, storage)
    |                                                   |
    |-- local viewer on 127.0.0.1, no upload            v
                                                    hosted Web UI (your browser)
@@ -132,17 +132,17 @@ No TestMu AI service calls your agent. Only your hook scripts do, from your mach
 
 - A [hook](/support/docs/rook-concepts/#glossary-hook) is a script that Rook runs at a named phase of a run.
 - A [profile](/support/docs/rook-concepts/#glossary-profile) tells Rook how to reach one agent in one environment.
-- The [workspace](/support/docs/rook-concepts/#glossary-workspace) is the `.testmuai/rook/` folder in your repository, where Rook keeps its files.
+- The [workspace](/support/docs/rook-concepts/#glossary-workspace) is the folder you run Rook in, usually your repository root. Rook keeps its files in `.testmuai/rook/` inside it.
 
 | Part | Where it runs | What it does | What data it sees |
 |---|---|---|---|
-| **Rook CLI** (`rook`) | Your machine or CI runner | Reads the workspace, writes scenarios and profiles, runs hooks, records evidence, and syncs. | Your source files, the workspace, and what your hooks print. |
+| **Rook CLI** (`rook`) | Your machine or CI runner | Reads your files, writes scenarios and profiles, runs hooks, records evidence, and syncs. | Your source files, the Rook folder, and what your hooks print. |
 | **Your hook scripts** | Your machine, started by the CLI | Reach your agent over HTTP, a command, a subprocess, a socket or an adapter. | The message for the turn on standard input, and short-lived `ROOK_*` variables. |
 | **Your agent under test** | Your environment | Receives real messages from the `execute` hook. Its writes have real effects. | Whatever your hook sends it. |
-| **Rook controller** | TestMu AI | Supplies managed prompts, model access, sign-in checks and credit accounting. It keeps no state. | The scoped context of each model step: source excerpts, agent definitions, scenario text or recorded evidence, as the step needs. |
-| **Rook API** | TestMu AI | Stores synced versions, runs, verdicts and artifacts in PostgreSQL and object storage. | What `rook sync` and recorded runs upload. |
-| **Hosted Web UI** | TestMu AI; `rook ui` opens it in your browser | Shows synced projects and run evidence. Needs sign-in and project access. | Records from the Rook API. It does not read your local files. |
-| **Local viewer** | Your machine, on `127.0.0.1`; `rook ui --local` starts it | Shows workspace files, including unsynced work and `--local` runs. Read-only, no account. | Files under `.testmuai/rook/`. Nothing is uploaded. |
+| **Rook service: controller** | TestMu AI | Supplies managed prompts, model access, sign-in checks and credit accounting. It keeps no state. | The scoped context of each model step: source excerpts, agent definitions, scenario text or recorded evidence, as the step needs. |
+| **Rook service: API** | TestMu AI | Stores synced versions, runs, verdicts and artifacts in PostgreSQL and object storage. | What `rook sync` and recorded runs upload. |
+| **hosted Web UI** | TestMu AI; `rook ui` opens it in your browser | Shows synced projects and run evidence. Needs sign-in and project access. | Records from the Rook service. It does not read your local files. |
+| **Local viewer** | Your machine, on `127.0.0.1`; `rook ui --local` starts it | Shows the Rook folder's files, including unsynced work and `--local` runs. Read-only, no account. | Files under `.testmuai/rook/`. Nothing is uploaded. |
 
 Neither viewer runs a test, a hook or your agent. See [Choose your UI](/support/docs/rook-web-ui/#choose-your-ui).
 
@@ -154,7 +154,7 @@ rook doctor --json | jq -r '.controller.status, .api.status'
 
 **Expect:** exit code `0`. stdout: two lines, each `reachable`.
 
-To see what is synced, read `tree` for each agent in `rook status --json`. Its values are in the [command reference](/support/docs/agent-assurance-command-reference/).
+What is synced: `tree` for each agent in [`rook status --json`](/support/docs/agent-assurance-command-reference/).
 
 ## How a model step works {#model-boundary}
 
@@ -168,20 +168,19 @@ Explore, scenario generation, profile authoring, judging and [RCA](/support/docs
 
 A [run](/support/docs/rook-concepts/#glossary-run) is one execution of chosen scenarios through one profile. A [scenario](/support/docs/rook-concepts/#glossary-scenario) is one test: the messages Rook sends, the goal, and the acceptance criteria that decide the result. A run has six [phases](/support/docs/rook-concepts/#glossary-phase). The first five are hook phases; `judge` is Rook's own.
 
-Before the first phase, the CLI builds the run plan, a model step only when you give `rook run` an instruction. A recorded run is also registered with the Rook API.
+Before the first phase, the CLI builds the run plan, a model step only when you give `rook run` an instruction. A recorded run is also registered with the Rook service.
 
 1. **`prepare`**, once per run. Your hook logs in or seeds test data. Rook sends nothing to TestMu AI.
 2. **`open`**, once per scenario. Your hook starts a session or resets state. Rook sends nothing.
 3. **`execute`**, once per turn. The CLI gives your hook the message on standard input. The hook calls your agent and prints the reply as JSON. For a single-turn scenario, Rook sends nothing. In a multi-turn scenario the simulated user is a model step, so the conversation goes to the controller to get the next message.
 4. **`close`**, once per scenario. Your hook ends the session. Rook sends nothing.
 5. **`collect`**, once per scenario. Your hook fetches traces, tool calls and logs from your systems. Rook sends nothing.
-6. **`judge`**, Rook's own phase. The CLI sends the criteria and the recorded evidence to the controller. A model grades most criteria and Rook's own code decides the rest. The CLI writes the verdict to disk. For a recorded run, the verdict and the scenario's evidence files then go to the Rook API and object storage.
+6. **`judge`**, Rook's own phase. The CLI sends the criteria and the recorded evidence to the controller. A model grades most criteria and Rook's own code decides the rest. The judge can also read through an MCP server you approved, reads only, and each use needs permission. The CLI writes the verdict to disk. For a recorded run, the verdict and the scenario's evidence files then go to the Rook service.
 
-After `judge`, RCA explains the failures, a model step that `--no-rca` skips. A recorded run then sends its totals and report to the Rook API.
+After `judge`, RCA explains the failures, a model step that `--no-rca` skips. A recorded run then sends its totals and report to the Rook service.
 
 Rules:
 
-- **"Rook sends nothing" covers Rook only.** Your hooks and agent make the calls you wrote.
 - **Rook owns the order.** `rook run --phases` chooses which phases run, never their order.
 - **A `--local` run keeps its detail on your machine.** Only a summary, such as its name and totals, reaches the hosted project.
 - **Results are written locally first.** `rook runs sync` sends finished runs that have not reached the service.
@@ -205,7 +204,7 @@ A [verdict](/support/docs/rook-concepts/#glossary-verdict) is Rook's answer for 
 | What the judge read while deciding | The [judge](/support/docs/rook-concepts/#glossary-judge), the Rook step that reads the evidence and decides each verdict | `evidence/` |
 | The verdict | The judge | `verdict.yaml` |
 
-A claimed refund, ticket or file change needs proof from elsewhere: a reported tool call, a file on disk, a read endpoint, a trace, or an approved read-only MCP tool.
+A claimed refund, ticket or file change needs proof from elsewhere: a reported tool call, a file on disk, a read endpoint, a trace, or a read through an approved MCP server.
 
 Without that proof, the result is `Unable to Verify`. Rook never turns it into a pass or a failure to complete a score. File by file: [Results and evidence](/support/docs/agent-assurance-results-and-evidence/).
 
@@ -218,7 +217,7 @@ Without that proof, the result is `Unable to Verify`. Rook never turns it into a
 | **During a run, no model writes the command that calls your agent.** | The call is the `execute` hook in your profile, the same script for every scenario. Only the message on standard input changes. `rook profile add` can draft the script with a model, so review it first. |
 | **The CLI holds no model keys.** | Keys and managed prompts stay in the controller. |
 | **Checking must not change state.** | The judge checks through read-only sources. Calling `issue_refund` to see whether a refund exists would create one. |
-| **Your local files are the record.** | [Sync](/support/docs/rook-concepts/#glossary-sync) copies your local project to Rook's hosted service only when you run `rook sync`. The hosted copy never silently overwrites local files. Rook reports ahead, behind and diverged states so you reconcile on purpose. |
+| **Your local files are the record.** | [Sync](/support/docs/rook-concepts/#glossary-sync) copies your local project to the Rook service only when you run `rook sync`. The hosted copy never silently overwrites local files. Rook reports ahead, behind and diverged states so you reconcile on purpose. |
 
 ## Keep secrets out of what Rook sends {#trust-and-secret-boundaries}
 
@@ -227,8 +226,6 @@ Without that proof, the result is `Unable to Verify`. Rook never turns it into a
 | Profiles and hook scripts | `rook sync` uploads them as written. Never put a literal secret in either. A profile names the environment variables its hooks read, never the values. |
 | Values set with `rook env set` | They stay in the Rook home on your machine and are not part of a sync. |
 | `rook profile add` and `rook profile fix` | They show the model what you paste and what the hook prints. A token in either goes with it. |
-
-Before a model step, a sync or an artifact upload in CI, check your source and evidence for sensitive target data.
 
 Homes for the rest: [what is sent and what stays local](/support/docs/agent-assurance-technical-security/#what-leaves-what-never-does), [telemetry](/support/docs/rook-environment-and-secrets/#telemetry), session transcripts in [Workspace files](/support/docs/rook-workspace-files/), and MCP and permission approvals in [Permissions and safety](/support/docs/rook-permissions-and-safety/).
 

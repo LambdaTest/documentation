@@ -15,7 +15,7 @@ Rook shows you the evidence behind every verdict, and it tells you when it could
 | **Calls your agent** | Yes. Rook does not undo what the agent does. Use a test target. |
 
 > **What this cannot tell you**
-> - Rook's JSON report is not JUnit XML. Jenkins shows one build result. Results per scenario are in `report.json` and the Rook UI.
+> - Rook's JSON report is not JUnit XML. Jenkins shows one build result. Results per scenario are in `report.json`.
 > - A green build covers the scenario IDs you listed, not the whole agent.
 > - `disableConcurrentBuilds()` queues this job only, not other jobs that use the same test data.
 
@@ -110,7 +110,7 @@ bash ci/rook-ci.sh
 | `set +x` | No command tracing. Jenkins masking is only a backup. |
 | `post { always { ... } }` | Results are archived when the gate fails too |
 
-Use throwaway build agents, or clean their temporary folders, so credentials never stay behind.
+Use throwaway build agents, so credentials never stay behind.
 
 ## Trigger the first run
 
@@ -121,7 +121,14 @@ Both steps are done in the Jenkins browser UI. Rook has no command for them.
 
 ## Check it worked
 
-Open the build's **Console Output**, or fetch the same text from `<jenkins-url>/job/<job-name>/lastBuild/consoleText` and search it for `Rook release gate passed.` A passing build is marked success and the output has these lines, as in this Example, with illustrative counts:
+Open the build's **Console Output**, or fetch it. This form assumes your Jenkins accepts a user name and API token:
+
+```bash
+curl -fsS -u "$JENKINS_USER:$JENKINS_TOKEN" "<jenkins-url>/job/<job-name>/lastBuild/consoleText" \
+  | grep 'Rook release gate passed.'
+```
+
+**Expect:** exit code `0`: the gate passed. A passing build's output ends like this Example, with illustrative counts:
 
 ```text
 Pass: 3 | Fail: 0 | Unable to Verify: 0
@@ -138,7 +145,11 @@ A failing build is marked failed, and the output shows which kind:
 | The count lines, then exit code `1` | Another count blocked the gate, such as Unable to Verify |
 | `Rook command failed (exit <n>)`, or a setup message | Rook could not run the suite |
 
-Pass or fail, the build's **Artifacts** hold `rook-results/run.json`, `report.json` and `evidence.tar.gz` under `rook-job-<build-number>/`.
+Pass or fail, the build's **Artifacts** hold `rook-results/run.json`, `report.json` and `evidence.tar.gz` under `rook-job-<build-number>/`. To list each scenario that did not pass, with the reason, from a downloaded `report.json`:
+
+```bash
+jq -r '.report.clusters[] | "\(.kind)\t\(.scenarios[].scenario_id)\t\(.why)"' report.json
+```
 
 ## If it goes wrong
 
@@ -146,12 +157,10 @@ Pass or fail, the build's **Artifacts** hold `rook-results/run.json`, `report.js
 |---|---|
 | The build waits for an executor | Add a build agent with the label `rook-linux` |
 | Credential binding fails | Check the three IDs, the Secret text kind, and the job's access to them |
-| `jq` or Bash is missing | Install it on the build agent, not on the Jenkins controller |
-| The agent cannot be reached | Check the network from the build agent |
 | No artefacts | Checkout, install, sign-in or sync failed before the run. Read the console output. |
 
 Do not add a `junit` step for Rook's report. A converter must never turn Unable to Verify into a passed test.
 
 ## Open the results
 
-Unpack `evidence.tar.gz` at the root of a checkout and run `rook ui --local`, or open [rook.lambdatest.com/projects](https://rook.lambdatest.com/projects). See [Choose your UI](https://www.testmuai.com/support/docs/rook-web-ui/#choose-your-ui).
+Unpack `evidence.tar.gz` at the root of a checkout and run `rook ui --local`, or open the hosted Web UI at [rook.lambdatest.com/projects](https://rook.lambdatest.com/projects). See [Choose your UI](https://www.testmuai.com/support/docs/rook-web-ui/#choose-your-ui).

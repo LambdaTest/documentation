@@ -25,7 +25,7 @@ Rook shows you the evidence behind every verdict, and it tells you when it could
 | **Calls your agent** | Yes, the deployed one. Rook does not undo what the agent does. Sync a test environment. |
 
 > **What this cannot tell you**
-> - A failed gate marks the sync failed. It does not roll the deployment back.
+> - A failed gate marks the sync failed. It does not roll the deployment back: read the evidence, then use your own rollback process.
 > - A selective sync, one that applies only chosen resources, skips hooks. No test ran.
 > - A missing evidence folder is not a pass.
 
@@ -58,10 +58,13 @@ spec:
       storage: 2Gi
 ```
 
-This claim uses the default StorageClass. A PVC is storage, not a backup. Save the claim as `rook-evidence-pvc.yaml`. Put the three secret values in a file of `NAME=value` lines, so no key is typed on a command line. Then create both objects and delete the file:
+This claim uses the default StorageClass. A PVC is storage, not a backup. Save the claim as `rook-evidence-pvc.yaml`. With the three secrets set as environment variables, this writes them to a private file, creates both objects and deletes the file:
 
 ```bash
-kubectl create secret generic rook-ci-credentials -n "<namespace>" --from-env-file "<secrets-file>"
+(umask 077; printf 'LT_USERNAME=%s\nLT_ACCESS_KEY=%s\nAGENT_TOKEN=%s\n' \
+  "${LT_USERNAME:?}" "${LT_ACCESS_KEY:?}" "${AGENT_TOKEN:?}" > rook-secrets.env)
+kubectl create secret generic rook-ci-credentials -n "<namespace>" --from-env-file rook-secrets.env
+rm rook-secrets.env
 kubectl apply -n "<namespace>" -f rook-evidence-pvc.yaml
 ```
 
@@ -198,9 +201,8 @@ spec:
 | Line | Why it is there |
 |---|---|
 | `backoffLimit: 0` | Kubernetes does not retry a paid test. Argo CD sync retries still start new runs. |
-| `BeforeHookCreation` | The old Job is replaced on the next sync. Evidence on the PVC stays. |
+| `BeforeHookCreation` | The next sync replaces the old Job. Evidence stays. |
 | `ROOK_RESULTS_DIR: /evidence/$(POD_UID)` | Each attempt writes its own folder |
-| `automountServiceAccountToken: false` | Hook scripts get no Kubernetes API token |
 
 ## Trigger the first run
 
@@ -232,22 +234,29 @@ Rook release gate passed.
 
 A failing Job fails the sync operation. Its log ends with `rook run exited 2; the gate stays closed.` for a `Fail`, with the count lines alone for another blocked count, or with `Rook command failed (exit <n>)`.
 
-Evidence is in `/evidence/<pod-uid>/` on the PVC: `run.json`, `report.json` and `evidence.tar.gz`. Read it through a backup or a read-only maintenance pod: `kubectl exec` does not work on a finished pod.
+Evidence is in `/evidence/<pod-uid>/` on the PVC: `run.json`, `report.json` and `evidence.tar.gz`. `kubectl exec` does not work on a finished pod, so read a file with a short-lived pod:
+
+```bash
+uid=$(kubectl get pods -n "<namespace>" -l job-name=rook-assurance -o jsonpath='{.items[0].metadata.uid}')
+test -n "$uid" || { echo "no rook-assurance pod found" >&2; exit 1; }
+overrides=$(printf '{"spec":{"containers":[{"name":"reader","image":"busybox","command":["cat","/evidence/%s/run.json"],"volumeMounts":[{"name":"evidence","mountPath":"/evidence","readOnly":true}]}],"volumes":[{"name":"evidence","persistentVolumeClaim":{"claimName":"rook-evidence"}}]}}' "$uid")
+kubectl run rook-evidence-reader -n "<namespace>" --rm -i --restart=Never --image=busybox --overrides="$overrides"
+```
+
+**Expect:** exit code `0`. stdout: the JSON of `run.json`.
 
 ## If it goes wrong
 
 | You see | Fix |
 |---|---|
 | The hook never starts | Check application health and the hook annotation. A selective sync skips hooks. |
-| The image cannot be pulled | Replace the example registry and digest, and give the namespace pull access |
-| The pod stays pending | Check that the PVC is bound and its access mode fits |
+| The image cannot be pulled | Replace the example registry and digest |
 | Permission denied on `/evidence` | Check volume ownership and the storage driver's `fsGroup` support |
-| The agent cannot be reached | Point the profile at the deployed service, not at `localhost` |
-| The sync failed after rollout | The new version may still be running. Use your own rollback process. |
+| The agent cannot be reached | Point the profile at the deployed service |
 | The pod was killed, no archive | Keep the partial JSON and logs. It is not a pass. |
 
 ## Open the results
 
-Unpack `evidence.tar.gz` at the root of a checkout and run `rook ui --local`, or open [rook.lambdatest.com/projects](https://rook.lambdatest.com/projects). See [Choose your UI](/support/docs/rook-web-ui/#choose-your-ui).
+Unpack `evidence.tar.gz` at the root of a checkout and run `rook ui --local`, or open the hosted Web UI at [rook.lambdatest.com/projects](https://rook.lambdatest.com/projects). See [Choose your UI](/support/docs/rook-web-ui/#choose-your-ui).
 
 <img loading="lazy" src={require('../assets/images/rook/rook-local-evidence.png').default} alt="Local Rook Artefacts drawer listing the evidence files saved for one scenario" width="1440" height="900" className="doc_img"/>

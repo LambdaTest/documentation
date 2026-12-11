@@ -122,6 +122,39 @@ Each page has one complete pipeline file. All call the same [gate script](#gate-
 
 Never run hook scripts from an untrusted pull request with these secrets.
 
+## Steps
+
+Install and sign in first.
+
+### 1. Install a pinned version
+
+A pin stops a new release from changing a reviewed job.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/LambdaTest/rook/main/install.sh \
+  | bash -s -- --version 0.1.30 --dir "${RUNNER_TEMP:-/tmp}/rook-bin"
+export PATH="${RUNNER_TEMP:-/tmp}/rook-bin:$PATH"
+rook --version
+```
+
+**Expect:** exit code `0`. stdout: `0.1.30`.
+
+Outside GitHub Actions, `RUNNER_TEMP` is unset and the block uses `/tmp`. See [installer options](/support/docs/rook-installation/#install-with-the-shell-installer) and [network hosts](/support/docs/agent-assurance-technical-security/#network-hosts).
+
+### 2. Sign in from secrets
+
+Set `LT_USERNAME` and `LT_ACCESS_KEY` as environment variables from your CI secret store. One without the other is an error. Never put the key on a command line.
+
+```bash
+export ROOK_ENV=prod
+export ROOK_HOME="${RUNNER_TEMP:-/tmp}/rook-home"
+rook whoami
+```
+
+**Expect:** exit code `0`. stdout: a line that starts with `signed in as`. Exit code `1`: not signed in.
+
+`ROOK_ENV=prod` is the public Rook service, not your agent's environment. `ROOK_HOME` is a fresh folder per job: never upload it. Agent secrets such as `AGENT_TOKEN` are separate.
+
 ## Choose a verdict policy {#gate-on-completion-and-verdicts}
 
 A [verdict](/support/docs/rook-concepts/#glossary-verdict) is Rook's answer for one criterion or one scenario: `Pass`, `Fail` or `Unable to Verify`. The exit code reports only `Fail`, so a gate reads the JSON too.
@@ -184,39 +217,6 @@ Block on `null` or a missing number: it means not measured, not zero. Here `pass
 
 The gate script uses a strict release policy: every listed scenario must be `Pass`. The public skill's [CI recipe](https://github.com/LambdaTest/rook/blob/main/skill-installer/skills/references/ci.md) lets Unable to Verify through. Do not weaken a policy to get a green build.
 
-## Steps
-
-The [gate script](#gate-script) needs two things done first: install and sign in.
-
-### 1. Install a pinned version
-
-A pin stops a new release from changing a reviewed job.
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/LambdaTest/rook/main/install.sh \
-  | bash -s -- --version 0.1.30 --dir "${RUNNER_TEMP:-/tmp}/rook-bin"
-export PATH="${RUNNER_TEMP:-/tmp}/rook-bin:$PATH"
-rook --version
-```
-
-**Expect:** exit code `0`. stdout: `0.1.30`.
-
-`RUNNER_TEMP` is a GitHub Actions variable: elsewhere, the block uses `/tmp`. See [installer options](/support/docs/rook-installation/#install-with-the-shell-installer) and [network hosts](/support/docs/agent-assurance-technical-security/#network-hosts).
-
-### 2. Sign in from secrets
-
-Set `LT_USERNAME` and `LT_ACCESS_KEY` as environment variables from your CI secret store. One without the other is an error. Never put the key on a command line.
-
-```bash
-export ROOK_ENV=prod
-export ROOK_HOME="${RUNNER_TEMP:-/tmp}/rook-home"
-rook whoami
-```
-
-**Expect:** exit code `0`. stdout: a line that starts with `signed in as`. Exit code `1`: not signed in.
-
-`ROOK_ENV=prod` is the public Rook service, not your agent's environment. `ROOK_HOME` is a fresh folder per job: never upload it. Agent secrets such as `AGENT_TOKEN` are separate.
-
 ## The whole thing as one script {#gate-script}
 
 Download [rook-ci.sh](pathname:///support/resources/rook/rook-ci.sh), review it, and commit it as `ci/rook-ci.sh`. It never waits for a human: every failure is a non-zero exit. It writes `rook-results/` and calls your agent.
@@ -226,7 +226,7 @@ Download [rook-ci.sh](pathname:///support/resources/rook/rook-ci.sh), review it,
 | Up to the first `jq` | Settings exist. `expected` is the number of scenario IDs. |
 | `mkdir "$results"` | Fails if the folder exists: an old result never passes a new job |
 | `trap preserve_evidence EXIT` | On every exit, archives the agent's `runs` folder. [Evidence](/support/docs/rook-concepts/#glossary-evidence) is the saved proof behind a verdict. |
-| `rook project use` to `rook sync` | Selects and [syncs](/support/docs/rook-concepts/#glossary-sync) the reviewed agent. Sync copies your local project to Rook's hosted service. |
+| `rook project use` to `rook sync` | Selects and [syncs](/support/docs/rook-concepts/#glossary-sync) the reviewed agent. Sync copies your local project to the Rook service. |
 | `rook "${run_args[@]}"`, `run_code` test | Runs the listed IDs. An exit code other than `0` or `2` stops the job. |
 | `jq` on `run.json` | The minimum rule, and a `run_id` exists |
 | `rook report`, next `jq` | This run's own report: IDs match, `planned` equals `expected`, counts add up |
@@ -343,17 +343,16 @@ echo 'Rook release gate passed.'
 
 The `ROOK_` names, except `ROOK_HOME`, belong to this script.
 
-Three limits of this script:
+Two limits of this script:
 
-- **The folder name.** It expects `.testmuai/rook/projects/<project-id>/`. If your folder is named `<project-name>--<project-id>`, it stops with `Missing committed agent definitions`.
-- **The plan.** It syncs first, so a plan without Rook cloud stops at `rook sync` with `Not available on your Agent Assurance plan.` and exit code `1` ([plan refusals](/support/docs/agent-assurance-troubleshooting/#plan-refusals)).
-- **No `--local` fallback.** A `--local` run stays off the hosted service, so teammates could not open the result.
+- **The folder name.** It expects `.testmuai/rook/projects/<project-id>/`. A folder named `<project-name>--<project-id>` stops it with `Missing committed agent definitions`. In your copy, change that one line to match the ID at the end of the name: `agent_dir=$(ls -d .testmuai/rook/projects/*"$ROOK_PROJECT_ID"/agents/"$ROOK_AGENT_ID")`.
+- **The plan.** It syncs first and has no `--local` fallback. On a plan without sync, `rook sync` prints `Not available on your Agent Assurance plan.` on stderr and exits `1`, and the job stops before any run. This script cannot gate a build on that plan ([plan refusals](/support/docs/agent-assurance-troubleshooting/#plan-refusals)).
 
-Keep `rook-results/` as a build artefact, for failed jobs too. It can hold customer data, so limit access.
+Keep `rook-results/` as a build artefact, for failed jobs too: synced data is deleted from the Rook service after 30 days ([Technical and security](/support/docs/agent-assurance-technical-security/)). It can hold customer data, so limit access.
 
 ## The minimum-version rule {#minimum-version}
 
-Rook's service holds a minimum CLI version and can raise it. A pinned job then fails with no change on your side. Rook gives no warning before the minimum rises.
+The Rook service holds a minimum CLI version and can raise it. A pinned job then fails with no change on your side, and Rook gives no warning first.
 
 | Fact | Value |
 |---|---|
@@ -362,7 +361,7 @@ Rook's service holds a minimum CLI version and can raise it. A pinned job then f
 | Exit code | `1` |
 | Fix | Read the release link, raise `--version` in the pipeline file, run again |
 
-Never add `rook update` to the job: an unreviewed release would then decide your builds. More: [minimum version](/support/docs/rook-installation/#minimum-version).
+Never add `rook update` to the job. More: [minimum version](/support/docs/rook-installation/#minimum-version).
 
 ## Upgrade a pipeline to 0.1.30 {#upgrade-to-0-1-30}
 
@@ -372,19 +371,11 @@ The full checklist is in [Upgrade to 0.1.30](/support/docs/rook-installation/#up
 - **Convert outside the pipeline.** Run `rook migrate` on your own machine, review the diff, commit. `rook migrate --yes` writes without asking; do not use it in a pipeline, because it can change what a scenario tests.
 - **Then move the pin** to `0.1.30`.
 
-Plain `rook migrate` asks a question, so it needs a terminal. With nobody to ask it prints `nothing written — nobody to ask; rook migrate --yes writes them` and exits `0`: the next pipeline step still stops. On your own machine with no terminal, preview and then write:
-
-```bash
-rook migrate --json
-rook migrate --yes --json
-git diff --stat
-```
-
-**Expect:** exit code `0` from each. The first writes nothing. Exit code `1` from `rook migrate`: a file is left to fix by hand.
+At a terminal: run `rook migrate`, answer `yes`, review the diff. With no terminal, `rook migrate --json` previews and writes nothing. A headless reader must then stop for a human to review, or run `rook migrate --yes` on a branch and have the diff reviewed before merge. Exit code `1` from `rook migrate` means a file is left to fix by hand.
 
 ## Separate generation from the gate {#separate-generation-from-the-gate}
 
-Generation uses an AI model, so keep it in its own approved job. Both commands spend credits. `rook generate` writes scenario files.
+Generation uses an AI model, so keep it in its own approved job. Both commands spend credits; `rook generate` writes scenario files.
 
 ```bash
 rook explore . --force --yes -- "focus on the changed refund rules"
@@ -410,11 +401,11 @@ Show the diff and the secret names to set, never values.
 Do not push, trigger CI, run paid Rook commands, or weaken the gate.
 ```
 
-**Expect:** a diff and a checklist. Enter secret values in your CI secret store, never in chat.
+**Expect:** a diff. Enter secret values in your CI secret store, never in chat.
 
 ## Open the results
 
-Unpack `evidence.tar.gz` at the root of the checkout and run `rook ui --local`, or open [rook.lambdatest.com/projects](https://rook.lambdatest.com/projects) and find the run by its ID. See [Choose your UI](/support/docs/rook-web-ui/#choose-your-ui).
+Unpack `evidence.tar.gz` at the root of the checkout and run `rook ui --local`, or open the hosted Web UI at [rook.lambdatest.com/projects](https://rook.lambdatest.com/projects). The gate log prints `Run ID:`, and each folder name under `runs/` is a run ID. See [Choose your UI](/support/docs/rook-web-ui/#choose-your-ui).
 
 <img loading="lazy" src={require('../assets/images/rook/rook-local-evidence.png').default} alt="Local Artefacts drawer illustrating review of retained collect.json and judge-working.json evidence" width="1440" height="900" className="doc_img"/>
 

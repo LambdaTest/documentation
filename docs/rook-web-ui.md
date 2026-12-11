@@ -125,7 +125,7 @@ Launch `rook` in the workspace, then type `/ui --local` or `/ui`. That local vie
 
 ## Screens {#screens}
 
-The pictures on this page are saved examples, not `refund-desk`. Local paths follow the printed address. Hosted paths follow `https://rook.lambdatest.com/projects/<project-id>`, except Projects itself at `/projects`.
+The pictures on this page are saved examples, not `refund-desk`. Local and hosted pictures are different examples, not two views of the same execution. Local paths follow the printed address. Hosted paths follow `https://rook.lambdatest.com/projects/<project-id>`, except Projects itself at `/projects`.
 
 | Screen | Local path | Hosted path |
 |---|---|---|
@@ -280,7 +280,7 @@ Columns: **Run**, **Agent version**, **Result**, **Verified pass**, **Assurance 
 | **View plan** | Scenarios included and excluded, concurrency, `test_mode` (set by `--local`), pinned agent and profile versions. | `runs/<run-id>/run.yaml` |
 | **Profile** row | The name opens the copy saved with this run. The link beside it opens today's profile. | `runs/<run-id>/profile.yaml` |
 | **Coverage gaps** panel | Attack patterns, scenarios or categories with no runnable scenario, with reasons. | `report.yaml` |
-| **View failure** | On a failing row: **Why it failed**, **How to fix** and **Evidence** tabs. | `report.yaml`, `runs/<run-id>/remedies/` |
+| **View failure** | On a failing row: **Why it failed**, **How to fix** and **Evidence** tabs. | `report.yaml` |
 
 | Tile | Counts | Key |
 |---|---|---|
@@ -375,7 +375,7 @@ Copy the address of the run page or result page. The open drawer tab is part of 
 | Who can open it? | Someone signed in, with access to the same organization and project. It is not a public report. |
 | The local viewer's address? | No. It works only on your machine. |
 | A `--local` run? | Not by link. Its detail is only on the machine that ran it. |
-| How long does the link work? | Hosted data is not kept forever. [Technical and security](/support/docs/agent-assurance-technical-security/) states that synced data is deleted after 30 days. Your run folder stays on disk. |
+| How long does the link work? | Uploaded data is not kept forever. [Technical and security](/support/docs/agent-assurance-technical-security/) states that synced data is deleted after 30 days. Your run folder stays on disk. |
 
 Before you share, check:
 
@@ -390,9 +390,9 @@ Before you share, check:
 | `Not this host. The viewer answers 127.0.0.1 and localhost only.` | Open the printed `http://127.0.0.1:<port>` address. |
 | The local page stops updating | The serving command ended. Run `rook ui --local` again. |
 | A project or agent is missing in the hosted Web UI | Match the browser account to `rook whoami`. Run `rook sync`. |
-| A run is on disk but not hosted | Look under **Local runs**. For a normal run, run `rook runs sync` and reload. |
+| A run is on disk but not in the hosted Web UI | Look under **Local runs**. For a normal run, run `rook runs sync` and reload. |
 | A file or number is missing from a result | The hook did not collect it, or an upload failed with `N evidence upload(s) failed — see <log file>`. Missing evidence is not a fail and not a zero. |
-| Sync or a hosted page is refused with an upgrade link | The plan has no Rook cloud. Use `rook ui --local`. See [plan refusals](/support/docs/agent-assurance-troubleshooting/#plan-refusals). |
+| `Not available on your Agent Assurance plan.` | The plan does not include sync or the hosted Web UI. Use `rook ui --local`. See [plan refusals](/support/docs/agent-assurance-troubleshooting/#plan-refusals). |
 
 Do not rerun the agent only to refresh a viewer. A rerun calls the real agent again.
 
@@ -405,7 +405,6 @@ Check `rook --version`. To update, see [Install Rook](/support/docs/rook-install
 | Local agents shown as cards with feature, scenario and run counts, and no **Last run** bar | Rook 0.1.26 or earlier. Later versions use the hosted layouts for the local agents list, runs list and run page. |
 | A local Profiles tab with the profile YAML inline | An earlier release. Rook 0.1.30 shows the phase list. |
 | **Test runs** instead of **Local runs** | Rook 0.1.28 or earlier. |
-| One page per agent with no tabs | Rook 0.1.5 or earlier. The tabbed local viewer ships in public releases from **0.1.6**. Update Rook. |
 
 <img loading="lazy" src={require('../assets/images/rook/rook-local-agents.png').default} alt="Redesigned local Agents page with search and a CommerceCare card showing nine features, twelve scenarios, and three runs" width="1440" height="900" className="doc_img"/>
 
@@ -418,8 +417,6 @@ Check `rook --version`. To update, see [Install Rook](/support/docs/rook-install
 <img loading="lazy" src={require('../assets/images/rook/rook-local-scenario.png').default} alt="Local SC-006 definition for refund verification with three acceptance criteria and two runs in history" width="1440" height="900" className="doc_img"/>
 
 <span id="screenshot-display-notes" />
-
-The local pictures are a CommerceCare demo and the hosted ones a support-triage run. They are different examples, not two views of the same execution.
 
 ## Changes by version
 

@@ -49,7 +49,7 @@ license: Apache-2.0
 
 The skill is not the Rook program, an editor extension or a Rook MCP server. Install the [CLI](/support/docs/rook-installation/) separately. Updating Rook does not update the skill.
 
-The skill text can be older than Rook 0.1.30. Where the skill and these docs disagree, these docs win: see the [command reference](/support/docs/agent-assurance-command-reference/).
+Where the skill and these docs disagree, these docs win: see the [command reference](/support/docs/agent-assurance-command-reference/).
 
 ## Which page for my tool? {#which-page-for-my-tool}
 
@@ -68,9 +68,7 @@ The skill text can be older than Rook 0.1.30. Where the skill and these docs dis
 
 The npm installer `@testmuai/rook-skill` supports the first three tools only. For the other seven, you copy the folder into the project.
 
-The installer gives the text in the latest npm release, `0.1.28` when this page was written. The manual copy gives one pinned revision, dated 2026-10-13 and written for Rook 0.1.11. It uses `--test`, which Rook 0.1.30 calls `--local`.
-
-Neither text mentions `--total` or `rook migrate`.
+The installer gives the text in the latest npm release, `0.1.28` when this page was written. The manual copy gives one pinned revision, dated 2026-10-13 and written for Rook 0.1.11. Both can be older than Rook 0.1.30, so send the [correction prompt](#correct-the-skill) first.
 
 ## Install the skill {#install-the-skill}
 
@@ -80,11 +78,11 @@ For one tool, use the command on its page. This command installs for Claude Code
 npx @testmuai/rook-skill@latest
 ```
 
-**Expect:** exit code `0`. stdout: three lines that start with `Installed v`, one per tool. File: `~/.claude/skills/rook/VERSION` holds the same version.
+**Expect:** exit code `0`. stdout: three lines that start with `Installed v`, one per tool. `cat ~/.claude/skills/rook/VERSION` prints the same version. A manual copy has no `VERSION` file.
 
 Gemini CLI then sees two identical copies, its own and the Codex one.
 
-To update or remove, use the commands on your tool's page. On Windows PowerShell, finish [Rook's Windows setup](/support/docs/rook-installation/#windows) and type `npx.cmd`. The manual copy scripts need Bash: use WSL for the tool, the skill and Rook.
+On Windows PowerShell, finish [Rook's Windows setup](/support/docs/rook-installation/#windows) and type `npx.cmd`. The manual copy scripts need WSL.
 
 ## Check Rook is ready {#check-it-worked}
 
@@ -110,17 +108,26 @@ Type these requests in your coding assistant's chat, not in a terminal, in one c
 
 The coding agent runs Rook with no terminal, so Rook never prompts. `--yes` approves every tool call for that one command, so Rook does not ask about them. It does not answer other questions, and it does not override a saved deny rule. For narrower `--allow` rules, see [Permissions and safety](/support/docs/rook-permissions-and-safety/).
 
-### What the agent runs at each stage {#what-the-agent-runs}
+### Correct an older skill text {#correct-the-skill}
 
-Coding agents: run the check before reporting a stage done.
+Send this before step 1. The list may not be complete.
+
+```text
+Your Rook skill text may be older than Rook 0.1.30. These rules win over it:
+use --local, never --test. Pass --total <n> to every rook generate. If Rook
+asks for rook migrate, stop and tell me: a person reviews that diff. Where the skill and the Rook command reference disagree,
+the command reference is right.
+```
+
+### What the agent runs at each stage {#what-the-agent-runs}
 
 | Stage | Commands | Spends credits | Calls the agent | Check |
 |---|---|---|---|---|
 | 1 | `rook doctor`, `rook status --json`, `rook plan --json` | No | No | Exit code `0`. In the plan, `credits` of `null` means unknown, not unlimited. |
 | 2 | `rook project use "<name-or-project-id>"`, `rook explore . --yes`, `rook agent use "<agent-id>"` | Yes | No | `rook agent` exits `0` and prints a line that starts with `*` |
-| 3 | `rook profile add "<name>" --from "<file>" --yes`, then `rook profile test "<profile-id>" --goal "<reply-only goal>" --yes` | Yes | Yes | Exit code `0`. stdout has `verified`. On exit code `1`, ask before `rook profile fix`. |
+| 3 | `rook profile add "<name>" --from "<file>" --yes`, then `rook profile test "<profile-id>" --goal "<reply-only goal>"` | Yes | Yes | Exit code `0`. stdout has `verified`. On exit code `1`, ask before `rook profile fix`. |
 | 4 | `rook generate --total 6 --yes --json`, then `rook scenarios list --json` | Yes | No | `"ok": true` and IDs in `written`, then `runnable` of 1 or more |
-| 5 | `rook sync`, then `rook run --profile "<profile-id>" --only "<scenario-id>" --concurrency 1 --no-rca --yes --json > rook-run.json` | Yes | Yes | Exit code `0`, `ok` is `true`, `halted` is `false`. Exit code `2` means a scenario got Fail. |
+| 5 | `rook sync`, then `rook run --profile "<profile-id>" --only "<scenario-id>" --concurrency 1 --no-rca --yes --json > rook-run.json; run_code=$?` | Yes | Yes | `run_code` is `0`, `ok` is `true`, `halted` is `false`. `2` means a scenario got Fail. |
 | 6 | `rook report "<run-id>" --json`, then `rook ui --local --no-open` | No | No | Exit code `0`. `report.totals.executed` is 1 or more. |
 | 7 | None. The agent writes pipeline files. | No | No | A diff |
 
@@ -149,7 +156,7 @@ Do not generate scenarios or invoke the target yet.
 
 [Explore](/support/docs/rook-concepts/#glossary-explore) is the step where Rook reads your codebase to find agents and what they do. It spends [credits](/support/docs/rook-concepts/#glossary-credits).
 
-**Read yourself:** the folders the agent wants to explore, and that the feature list marks `issue_refund` as a write.
+**Read yourself:** the folders the agent wants to explore, and the feature list: `issue_refund` is a write.
 
 ### 3. Create or Repair a Profile from a Description
 
@@ -164,7 +171,7 @@ testing, explain costs and possible target writes and wait for my approval.
 After approval, validate with a reply-only goal and show the observed response.
 ```
 
-A [profile](/support/docs/rook-concepts/#glossary-profile) tells Rook how to reach one agent in one environment. A [hook](/support/docs/rook-concepts/#glossary-hook) is a script that Rook runs at a named phase of a run.
+A [profile](/support/docs/rook-concepts/#glossary-profile) tells Rook how to reach one agent in one environment. It does so through [hook](/support/docs/rook-concepts/#glossary-hook) scripts.
 
 **Read yourself:** the hook script, before it runs. A reply-only goal, such as the status of order `10021`, lowers the risk but does not sandbox the target.
 
@@ -183,7 +190,7 @@ A [scenario](/support/docs/rook-concepts/#glossary-scenario) is one test: the me
 
 **Read yourself:** the acceptance criteria in each saved file.
 
-Give the number: with no terminal, `rook generate` needs `--total`. If Rook asks for a migration: run `rook migrate` on your own machine, review the diff, commit.
+If Rook asks for a migration: run `rook migrate` on your own machine, review the diff, commit.
 
 ### 5. Run Only the Reviewed Scope
 
@@ -213,7 +220,7 @@ Pass, Fail, Unable to Verify, incomplete work, and reported credit spend.
 For failures and verification gaps, cite criterion-level saved evidence.
 Open the local Rook UI for this workspace, or give me its local address if you
 cannot open a browser. If the run was uploaded, help me find that same run in
-the hosted UI. Do not rerun tests or start paid analysis.
+the hosted Web UI. Do not rerun tests or start paid analysis.
 ```
 
 A [verdict](/support/docs/rook-concepts/#glossary-verdict) is Rook's answer for one criterion or one scenario. [Evidence](/support/docs/rook-concepts/#glossary-evidence) is the saved proof behind it.
@@ -232,7 +239,7 @@ See [CI/CD](/support/docs/agent-assurance-ci-cd/).
 
 ## Check it worked
 
-Do not accept “passed” with no run ID. Ask for it, then run `rook report "<run-id>" --json`. **Expect:** exit code `0`, and the counts the coding agent gave you.
+Ask for the run ID, or list `.testmuai/rook/projects/<project-id>/agents/<agent-id>/runs/`: each folder name is a run ID. Then run `rook report "<run-id>" --json`. **Expect:** exit code `0` and the counts the agent gave.
 
 ## Safety {#safety}
 
@@ -249,7 +256,7 @@ A prompt is **not a hard spending cap**. Your tool's model usage is billed apart
 
 ## More actions you can ask for {#guided-skill-actions}
 
-Start each with “Use the rook skill to”. Replace each `<...>` with a saved ID.
+Start each with “Use the rook skill to”. Replace each `<...>`.
 
 | Action | Prompt to send | Check in the answer |
 | --- | --- | --- |
@@ -278,9 +285,8 @@ Source: the [public Rook skill](https://github.com/LambdaTest/rook/blob/main/ski
 | What you see | What to do |
 |---|---|
 | The skill is missing, or the wrong one loads | Check the `SKILL.md` name, its `references/` folder and the open workspace. Look for a second `rook` skill. |
-| `rook` is not found | Check `PATH` in the coding agent's shell |
 
-Rook's own messages: [Troubleshooting](/support/docs/agent-assurance-troubleshooting/).
+Other messages: [Troubleshooting](/support/docs/agent-assurance-troubleshooting/).
 
 ## Changes by version
 

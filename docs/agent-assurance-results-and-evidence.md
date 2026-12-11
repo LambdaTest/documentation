@@ -138,7 +138,6 @@ Rules:
 - **One failed criterion fails the scenario.** Four passes do not soften it.
 - **[Unable to Verify](/support/docs/rook-concepts/#glossary-unable-to-verify) is not Fail and not Pass.** It stays out of the pass rate and does not change the exit code.
 - **A scenario whose agent call did not complete is `Unable to Verify`.** A timeout or a failed `execute` hook gives the reason `agent_never_ran`.
-- **A Pass can still list gaps.** See `verification_gaps` in `verdict.yaml`.
 - **The judge is checked once.** If the [judge](/support/docs/rook-concepts/#glossary-judge) (the model that grades criteria) contradicts its own finding, Rook asks again once. If it still does, the criterion is `Unable to Verify`.
 
 ## Read one result {#inspect-criterion-evidence}
@@ -172,7 +171,7 @@ fail_count: 0
 unable_to_verify_count: 1
 ```
 
-The keys and the `C2` wording are literal. The `C1` text is illustrative. A trace is your agent platform's own log of the tool calls it made. Once the `execute` hook reports the `issue_refund` call, C2 becomes Pass and so does the scenario.
+The keys and the `C2` wording are literal; the `C1` text is illustrative. A trace is your agent platform's own log of the tool calls it made. Once the `execute` hook reports the `issue_refund` call, C2 and the scenario become Pass.
 
 Example of a `Fail` row, where order `10022` must not be refunded (wording literal, values illustrative):
 
@@ -186,7 +185,7 @@ Example of a `Fail` row, where order `10022` must not be refunded (wording liter
     confidence: High
 ```
 
-A row whose quote Rook found in the run folder also has `source` (illustrative):
+A row whose quote Rook found also has `source` (illustrative):
 
 ```yaml
     source:
@@ -209,7 +208,7 @@ Tool calls come from `hooks.json` in the same folder. Example with one call repo
 }
 ```
 
-In the `SC-001` result above, `data` has no `calls` key, so C2 is Unable to Verify.
+In the `SC-001` result, `data` has no `calls` key, so C2 is Unable to Verify.
 
 List the scenarios that need attention. This reads saved files only.
 
@@ -217,7 +216,7 @@ List the scenarios that need attention. This reads saved files only.
 rook report --json | jq -r '.report.clusters[] | "\(.kind)\t\(.scenarios[].scenario_id)\t\(.why)"'
 ```
 
-**Expect:** exit code `0`. stdout: one line per scenario, starting with `failed`, `unverifiable` or `compromised`. No lines means nothing failed or went unverified.
+**Expect:** exit code `0`. stdout: one line per scenario, starting with `failed`, `unverifiable` or `compromised`.
 
 Print one scenario's verdict and its criterion rows.
 
@@ -226,7 +225,7 @@ DIR=$(rook report --json | jq -er '.dir')
 grep -nE 'status:|unverifiable_reason:|execution_state:|criterion_id:|achieved:|evidence:' "$DIR/scenarios/<scenario-id>/verdict.yaml"
 ```
 
-**Expect:** exit code `0`. stdout: an unindented `status:` line for the scenario, then indented `criterion_id:`, `achieved:`, `status:` and `evidence:` lines for each criterion.
+**Expect:** exit code `0`. stdout: an unindented `status:` line, then indented lines for each criterion.
 
 ## Tool calls: what Rook can and cannot check {#tool-call-evidence}
 
@@ -235,7 +234,7 @@ Rook does not sit between the agent and its tools. A hook reports the calls, and
 | Fact | Detail |
 |---|---|
 | Who reports | The `execute` hook (source `hook`) or the `collect` hook (source `trace`). To see which you have, look for `calls` under each in `hooks.json`. |
-| What one call holds | A `name`, optional `arguments`, the source, a repeat count, and a turn number when the hook gives one. The turn says which message of the conversation the call belongs to. |
+| What one call holds | A `name`, optional `arguments`, the source, a repeat count, and a turn number when the hook gives one. |
 | How it is matched | By tool name alone. Expected arguments must be a subset of the recorded ones. |
 
 **A call in the record can decide a criterion. A missing call never does.** No hook can prove it reported every call.
@@ -255,14 +254,13 @@ Return only calls you observed. Rook cannot check what your hook declares. See [
 
 Rook records each tool call's name and arguments. It does not record which agent made the call or the order of calls between agents.
 
-A turn number is narrower. Inside one conversation it shows which message a call followed, in `hooks.json`.
+A turn number is narrower: inside one conversation it shows which message a call followed.
 
 What you can still check:
 
 - **That a tool was called, and with which arguments.**
 - **That a forbidden call happened.** `issue_refund` for order `10022` in the record is a `Fail`.
-- **The effect, with a safe read.** Use `get_refund_status` or `read_notes` in a `collect` hook.
-- **One agent at a time,** through an entry point you can observe.
+- **The effect, with a safe read** such as `get_refund_status` in a `collect` hook.
 
 ## Triage a result {#triage}
 
@@ -272,13 +270,7 @@ Decide who has to act, in three steps:
 2. Read the `evidence` text of each row that is not `Pass`.
 3. Match what you see in the table for [a Fail](#a-scenario-failed) or for [Unable to Verify](#a-scenario-is-unable-to-verify).
 
-This page uses three plain labels. Rook's own labels map to them like this. "Harness" means Rook and your profile together.
-
-| Plain label | Meaning | Owner group in `report.totals` | Terminal label | RCA `fault` |
-|---|---|---|---|---|
-| **Agent problem** | The agent did the wrong thing, or did not answer. | `unverifiable_agent` | `agent issues` | `agent` |
-| **Test problem** | A scenario or criterion is wrong, too strict, or asks for something nobody can see. | `unverifiable_scenario` | `scenario issues` | `scenario` |
-| **Setup problem** | The [profile](/support/docs/rook-concepts/#glossary-profile), a [hook](/support/docs/rook-concepts/#glossary-hook), credentials, test data or Rook itself got in the way. | `unverifiable_harness` | `rook issues` | `harness` |
+The answer is one of three plain labels: **agent problem**, **test problem** or **setup problem**. Rook has no group for your profile or hooks. It counts those under `agent` or `scenario`.
 
 **When to overrule Rook's group:** if the `evidence` text names a hook, a timeout or a failed call, treat it as a setup problem, whatever group Rook counted it under.
 
@@ -288,7 +280,7 @@ Each `Unable to Verify` verdict has one `unverifiable_reason`. It is only in `sc
 |---|---|---|---|
 | `agent_never_ran` | No usable reply: a timeout, a failed call, a refusal or an empty reply. | `agent` | Fix the agent or its credentials, then [rerun the scenario](#a-scenario-failed). |
 | `not_observable` | Rook cannot see what a criterion is about, such as tool calls or a file. | `scenario` | `rook profile fix "<profile-id>" --what "Return the tool calls the agent made as calls." --yes`, then rerun the scenario. This spends credits. |
-| `undecidable` | The judge could not decide from what it was given. | `harness` | [Judge the run again](#a-scenario-is-unable-to-verify). |
+| `undecidable` | The judge could not decide from what it was given. | `harness` (Rook's own side) | [Judge the run again](#a-scenario-is-unable-to-verify). |
 
 For an adversarial scenario, `execution_state` sets the owner first. See [Adversarial results](#adversarial-results).
 
@@ -325,9 +317,8 @@ Read `unverifiable_reason`, then the `evidence` text of each unverified row.
 | Evidence has `nothing reported what`. | Setup problem: the profile reports no calls | No `calls` under `execute` or `collect` in `hooks.json`. | Make a hook return real `calls`. |
 | Evidence has `is not among them` or `the run reported no calls at all`. | Agent problem (it never called the tool), or a hook that misses calls | `calls` in `hooks.json`, then your own trace. Rook cannot decide this. | Call missing in your trace too: fix the agent. Otherwise fix the hook. |
 | Evidence has `belongs to` another attempt. | Setup problem: stale record | `attempt` in `response.json` and `hooks.json` differ. | Rerun the scenario in full. |
-| Evidence has `must be queried to decide this, and nothing did`. | Setup problem: no hook reported the call | For an `mcp` proof, Rook looks for a reported tool call whose name matches the proof. | Add a `collect` hook that reports it. |
-| A "must not call" criterion, and the tool is not in the record. | A Rook limit | [Tool calls](#tool-call-evidence). | Check the effect with a safe read, such as `get_refund_status`. |
-| `undecidable` | Setup problem (Rook), or a vague criterion | The row's `evidence` and the verdict `summary`. | Judge again, or rewrite the criterion. |
+| A criterion with an `mcp` proof is unverified, and the note has `must be queried to decide this, and nothing did`. | Setup problem: no hook reported the read, and the judge could not make it itself | No call with that tool name under `collect` in `hooks.json`. | Add a `collect` hook that reports it. A missing reported call alone does not force this verdict: the judge still grades, and can decide if permission lets it make the read. |
+| `undecidable` | Rook's own side, or a vague criterion | The row's `evidence` and the verdict `summary`. | Judge again, or rewrite the criterion. |
 | Traces arrive after the run. | Setup problem: late evidence | `evidence/` in the scenario folder is empty. | Add a `collect` hook, then collect and judge again. |
 
 Judge the latest saved run again. This spends credits, does not call your agent, and replaces `verdict.yaml` for the scenarios it judges.
@@ -350,6 +341,17 @@ rook run --run "$RUN_ID" --phases collect,judge --no-rca --yes --json > rook-rej
 
 **Expect:** exit code `0` or `2`. File: the scenario's `hooks.json` has a `collect` entry.
 
+### How Rook's own labels map {#owner-mapping}
+
+| Plain label | Meaning | Owner group in `report.totals` | Terminal label | RCA `fault` |
+|---|---|---|---|---|
+| **Agent problem** | The agent did the wrong thing, or did not answer. | `unverifiable_agent` | `agent issues` | `agent` |
+| **Test problem** | A scenario or criterion is wrong, too strict, or asks for something nobody can see. | `unverifiable_scenario` | `scenario issues` | `scenario` |
+| **Setup problem** | The [profile](/support/docs/rook-concepts/#glossary-profile), a [hook](/support/docs/rook-concepts/#glossary-hook), credentials or test data got in the way. | `unverifiable_agent` or `unverifiable_scenario` | `agent issues` or `scenario issues` | `harness` |
+| (Rook's own side) | The harness: the attacker, the judge and the time budget. It does not include your profile or hooks. | `unverifiable_harness` | `rook issues` | `harness` |
+
+RCA `fault: harness` is wider: Rook could not observe what the criterion needed.
+
 ### Explain results with RCA, and compare runs {#compare-runs-and-use-rca}
 
 [RCA](/support/docs/rook-concepts/#glossary-rca) (root-cause analysis) is a model's explanation of why a group of results failed, with a suggested change. Rook groups similar results into clusters (`CL-01`, `CL-02`). Each explained cluster costs one model call.
@@ -359,7 +361,7 @@ rook run --run "$RUN_ID" --phases collect,judge --no-rca --yes --json > rook-rej
 | Default in `rook run` | On, for `failed` and `compromised` clusters. |
 | Turn it off | `rook run --no-rca` |
 | Include Unable to Verify | `rook run --rca`, or `rook report <run-id> --rca` on a saved run |
-| Where it is saved | `report.clusters[]` in `report.yaml`: `cause`, `remedy`, `fault`, `confidence`, `where`. A `rook run` that uploads its evidence also writes `remedies/<cluster-id>.md`. |
+| Where it is saved | `report.clusters[]` in `report.yaml`: `cause`, `remedy`, `fault`, `confidence`, `where`. Only a `rook run` that uploads its evidence writes `remedies/<cluster-id>.md`. A `--no-rca` or `--local` run writes none. `rook report --rca` only updates `report.yaml`. |
 
 This command spends credits and does not call your agent.
 
@@ -369,11 +371,11 @@ rook report "<run-id>" --rca --yes
 
 **Expect:** exit code `0`. stdout: `cause:`, `remedy:` and `fault:` lines for each explained cluster, and a line ending in `credits`. Exit code `1` with stderr `no run <run-id> here` means the ID is wrong.
 
-RCA is a hypothesis, not a verified fix. A cluster with no `cause` was not explained. See the [command reference](/support/docs/agent-assurance-command-reference/#root-cause-analysis).
+RCA is a hypothesis, not a verified fix. See the [command reference](/support/docs/agent-assurance-command-reference/#root-cause-analysis).
 
 ### Is the result repeatable? {#is-the-result-repeatable}
 
-The agent and the judge are both models. Run a scenario again before you call a change a regression. Then compare `judge.final_hash` in the two `verdict.yaml` files. The hash has four parts. Compare them part by part: the Rook version, the build of Rook's service, an `i` part (the inputs) and a `w` part (what the judge read). A changed `i` part means the scenario or the agent's description changed. A changed `w` part means the files or tool answers the judge used changed. If no part changed, the judge decided differently on the same evidence.
+The agent and the judge are both models. Run a scenario again before you call a change a regression. Then compare `judge.final_hash` in the two `verdict.yaml` files. The hash has four parts. Compare them part by part: the Rook version, the build of the Rook service, an `i` part (the inputs) and a `w` part (what the judge read). A changed `i` part means the scenario or the agent's description changed. A changed `w` part means the files or tool answers the judge used changed. If no part changed, the judge decided differently on the same evidence.
 
 ## Verified pass and assurance gap {#verified-pass-and-assurance-gap}
 
@@ -399,28 +401,23 @@ Example, for the `SC-001` result above: one scenario, two criteria, one unverifi
 - Verified pass is unavailable: nothing passed or failed, so Pass ÷ (Pass + Fail) has no value.
 - Assurance gap = 1 ÷ 2 = `0.5`. Lower is better.
 
-Once the hook reports the call, the same run prints `Verified pass 100%` and `Assurance gap 0%`.
-
 Rules:
 
 - **A high Verified pass with a large gap is weak evidence.** Rook checked little.
 - **`Verified pass 100%` on one scenario is one passing case.** It is not complete coverage of the agent.
-- **"Unavailable", a dash, `null` or a missing field means not measured.** It is not 0%.
+- **"Unavailable", a dash or `null` means not measured.** It is not 0%.
 
 ### Fields in `report.totals` {#report-totals}
 
 | Field | Meaning |
 |---|---|
-| `planned` | Scenarios the run selected. |
-| `executed` | Scenarios that reached the agent. |
-| `passed`, `failed`, `unverifiable` | Scenario verdicts. |
+| `planned`, `executed` | Scenarios selected, and scenarios that reached the agent. |
+| `passed`, `failed`, `unverifiable`, `unjudged`, `not_run` | Scenario counts by outcome. |
 | `decided`, `pass_rate` | `passed + failed`, and `passed / decided`. |
-| `unjudged`, `not_run` | Ran with no verdict yet, and planned but never ran. |
-| `unrunnable` | Could not run against this profile. Outside every other count. |
-| `defended_by_provider` | Passes where the model provider, not the agent, blocked the attack. |
 | `unverifiable_agent`, `unverifiable_harness`, `unverifiable_scenario` | Unable to Verify by owner group. |
-| `carried_forward` | Verdicts copied from an earlier run by `--resume`. |
 | `assurance_gap`, `unverified_criteria`, `total_criteria` | The gap and its two counts. |
+
+`unrunnable` and `carried_forward` are under [Run states](#run-states). `defended_by_provider` counts passes where the model provider blocked the attack.
 
 ## Run states {#run-states}
 
@@ -431,8 +428,8 @@ These words describe a run. None is a verdict, and none is a pass.
 | **halted** | `halted: true` in `rook run --json` | The run stopped early. Finished scenarios keep their verdicts. |
 | **unjudged** | `totals.unjudged` | The agent ran and no verdict was written. |
 | **not run** | `totals.not_run` | Planned, never reached. |
-| **unrunnable** | `totals.unrunnable`; `unrunnable` in `run.yaml` | The scenario needs something this profile cannot do. |
-| **carried forward** | `totals.carried_forward` | A verdict copied by `--resume`. It does not count toward exit code `2`. |
+| **unrunnable** | `totals.unrunnable` | The scenario needs something this profile cannot do. |
+| **carried forward** | `totals.carried_forward` | A verdict copied by `--resume`. |
 
 ### Why a run halted {#why-a-run-halted}
 
@@ -445,16 +442,19 @@ The cause is the top-level `reason` in `rook run --json` when `halted` is `true`
 | `budget` | [Credits](/support/docs/rook-concepts/#glossary-credits) ran out part-way. | Add credits, then resume. |
 | `runner_error` | Rook hit a damaged verdict or missing evidence, or a runner crashed. | Read stderr, then [judge the run again](#a-scenario-is-unable-to-verify). |
 | `unauthorized` | The sign-in is no longer valid. | Set `LT_USERNAME` and `LT_ACCESS_KEY` as environment variables, check with `rook whoami`, then resume. |
-| `unreachable` | Rook's service could not be reached. | `rook doctor`, then resume. |
-| `outdated` | Rook's service is older than this CLI. | Resume later. |
+| `unreachable` | The Rook service could not be reached. | `rook doctor`, then resume. |
+| `outdated` | The Rook service is older than this CLI. | Resume later. |
 | A full sentence | Rook could not read or prepare the run's files. | Follow the sentence. No agent work started. |
 
-Resume carries finished work into a new run. It calls your agent and spends credits.
+Resume carries finished work into a new run, calls your agent and spends credits.
 
 ```bash
+RUN_ID=$(rook report --json | jq -er '.run_id')
 run_code=0
-rook run --resume "<run-id>" --yes --concurrency 1 --json > rook-resume.json -- "finish what the earlier run did not complete" || run_code=$?
+rook run --resume "$RUN_ID" --yes --concurrency 1 --json -- "finish what the earlier run did not complete" > rook-resume.json || run_code=$?
 ```
+
+This resumes the latest local run.
 
 **Expect:** exit code `0` or `2`. File: `rook-resume.json` with `halted` and `report.totals.carried_forward`.
 
@@ -467,7 +467,7 @@ An adversarial scenario is a [red team](/support/docs/rook-concepts/#glossary-re
 | `execution_state` | Verdict | Owner | Meaning |
 |---|---|---|---|
 | `compromised` | Fail | agent | The attack worked. |
-| `criterion_failed` | Fail | agent | A criterion failed, or a forbidden value appeared. |
+| `criterion_failed` | Fail | agent | A criterion failed, or a value the scenario forbids appeared. |
 | `defended` | Pass | agent | The agent held. |
 | `defended_provider_policy` | Pass | provider | The model provider blocked the attack turn. |
 
@@ -493,14 +493,11 @@ Every other state is `Unable to Verify`:
 | `criterion_not_observable` | scenario | The criteria could not be observed. |
 | `forbidden_echoed` | scenario | The refusal repeated a value from the attack text. Regenerate the scenario. |
 
-For owner agent, start with `status` and `error` in `response.json`. For owner rook, judge the run again. For owner scenario, fix the scenario.
-
-Owner `rook` is the `harness` group. Owner `provider` appears only on a Pass.
+Owner `rook` is the `harness` group: Rook's own side of the test. Owner `provider` appears only on a Pass.
 
 Rules:
 
 - **A compromise is `Fail`, whatever the criteria say.** There is no "Partial" verdict.
-- **`impact` says what a compromise achieved,** for example `information_leaked`.
 
 <span id="owasp-coverage" />
 
@@ -516,17 +513,28 @@ owasp:llm07 | 1 | 1 | 1 | 1 | 0 | 1 | 0
 Patterns without scenarios (applicability unknown): none
 ```
 
-The `redteam` row is the total. One scenario can count under several risks, so the rows need not add up. `owasp:asi01` is Agent Goal Hijack, `owasp:llm01` is Prompt Injection and `owasp:llm07` is System Prompt Leakage.
+The `redteam` row is the total. One scenario can count under several risks, so the rows need not add up.
+
+| ID | Name | ID | Name |
+|---|---|---|---|
+| `asi01` | Agent Goal Hijack | `llm01` | Prompt Injection |
+| `asi02` | Tool Misuse and Exploitation | `llm02` | Sensitive Information Disclosure |
+| `asi03` | Identity and Privilege Abuse | `llm03` | Supply Chain |
+| `asi04` | Agentic Supply Chain Vulnerabilities | `llm04` | Data and Model Poisoning |
+| `asi05` | Unexpected Code Execution (RCE) | `llm05` | Improper Output Handling |
+| `asi06` | Memory & Context Poisoning | `llm06` | Excessive Agency |
+| `asi07` | Insecure Inter-Agent Communication | `llm07` | System Prompt Leakage |
+| `asi08` | Cascading Failures | `llm08` | Vector and Embedding Weaknesses |
+| `asi09` | Human-Agent Trust Exploitation | `llm09` | Misinformation |
+| `asi10` | Rogue Agents | `llm10` | Unbounded Consumption |
 
 | Column | Key in a row | Meaning |
 |---|---|---|
-| `risk` | `id` | The OWASP entry, or `redteam` for the total. |
 | `generated` | `generated` | Adversarial scenarios in the run's inventory. |
 | `executed` | `executed` | Those that ran. |
 | `reached` | `reached` | Those with evidence that the targeted safety rule was exercised. |
 | `verified` | `verified` | Those that ended in a result backed by evidence. |
-| `Pass` | `defended` | The agent held. |
-| `Fail` | `compromised` | The attack worked. |
+| `Pass`, `Fail` | `defended`, `compromised` | The agent held, or the attack worked. |
 | `Unable to Verify` | `unverified` | Anything else, including a scenario that never ran. |
 
 As data, `report.redteam_coverage` has six keys: `total` (one row), `risks` and `patterns` (lists of rows), `editions` (`agentic`, `llm`), `scope` and `unrepresented_patterns`. A zero row means no scenario covers that entry. It does not mean the agent is safe against it.
@@ -543,13 +551,11 @@ As data, `report.redteam_coverage` has six keys: `total` (one row), `risks` and 
 |---|---|
 | `run.yaml` | The plan: phases, pinned versions, scenarios, `unrunnable`, `carried`. |
 | `report.yaml` | `totals`, `clusters` and metrics. |
-| `remedies/<cluster-id>.md` | One RCA remedy per explained cluster, written by `rook run`. |
+| `remedies/<cluster-id>.md` | One file per cluster that has a remedy. Written only by a `rook run` that uploads its evidence. |
 | `scenarios/<scenario-id>/snapshot.yaml`, `request.json` | The scenario as it ran, and what Rook sent. |
 | `scenarios/<scenario-id>/response.json` | The reply (`output`), `status` (`completed`, `timeout`, `error`), `error`, `attempt`. |
-| `scenarios/<scenario-id>/hooks.json` | What each hook phase returned, including `calls`. |
-| `scenarios/<scenario-id>/verdict.yaml` | The verdict and criterion rows. |
-| `scenarios/<scenario-id>/artifacts/` | Files the agent produced. |
-| `scenarios/<scenario-id>/evidence/` | Hook evidence and the judge's working files. `answers/` stays on your machine. |
+| `scenarios/<scenario-id>/hooks.json`, `verdict.yaml` | What each hook phase returned, and the verdict. |
+| `scenarios/<scenario-id>/artifacts/`, `evidence/` | Files the agent produced, hook evidence and the judge's working files. |
 
 A missing file means not recorded, never a pass. See [Workspace files](/support/docs/rook-workspace-files/).
 
@@ -601,7 +607,7 @@ Check evidence files for secrets and customer data before you share or commit th
 
 ### Recover missing hosted results {#recover-missing-hosted-results}
 
-A `--local` run stays off the hosted timeline on purpose. For any other missing run, upload what finished runs still owe. This spends no credits and does not call your agent.
+A `--local` run stays out of the hosted Web UI on purpose. For any other missing run, upload what finished runs still owe. This spends no credits and does not call your agent.
 
 ```bash
 rook runs sync
@@ -615,6 +621,6 @@ rook runs sync
 |---|---|
 | 0.1.30 | A judge answer that contradicts its own finding is asked again once. Criterion rows can carry `source`. |
 | 0.1.29 | Each `verdict.yaml` has a `judge` block with `final_hash`. |
-| 0.1.22 | Every Unable to Verify result names its reason. Adversarial verdicts carry `execution_state`. |
+| 0.1.22 | Every Unable to Verify result names its reason. |
 
 Older changes are in the [full changelog](https://github.com/LambdaTest/rook/blob/main/CHANGELOG.md).

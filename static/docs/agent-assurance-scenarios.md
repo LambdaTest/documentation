@@ -72,7 +72,7 @@ Example of `generate.json` (illustrative values; one scenario written):
 | `credits` | What the call spent. `credits_estimate`, when present, is a range from earlier calls, not a price. |
 | `dropped`, `gaps` | Scenarios Rook's check rejected and did not save, and places that got fewer than planned. Each has a `code` and a `reason`. |
 
-Generation is not repeatable: models plan and write the scenarios, so two calls give different files. Exit codes: `0` finished or nothing to do, `2` refused or not finished, `3` sign-in, `4` credits. With no terminal, exit code `0` always comes with `"ok": true`.
+Generation is not repeatable: models plan and write the scenarios, so two calls give different files. Exit codes: `0` finished or nothing to do, `2` refused or not finished, `3` sign-in, `4` credits.
 
 You cannot force an exact count. `--total 10` means at most 10, and Rook may write fewer. There is no flag that splits the count between classes: `counts` reports per feature and category. To get a set number of each class, run `rook generate` once per class, each with its own `--total`.
 
@@ -82,7 +82,7 @@ You cannot force an exact count. `--total 10` means at most 10, and Rook may wri
 | `--per-feature <n>` | This many scenarios for each feature, counting the ones it has of the classes and categories asked for |
 | `--class <names>` | Comma list of `functional`, `adversarial`. Default: both. |
 | `--category <names>` | Comma list of [category names](#red-team-standards) |
-| `--feature <ids>` | Only these features, even when their scenarios are current. Ids are in `features.yaml`. |
+| `--feature <ids>` | Only these features, even when their scenarios are current. [Find feature ids](#write-a-scenario-by-hand). |
 | `--replace <ids>` | Write these scenarios again on their own ids. Only ones Rook wrote and nobody edited. Alone, it needs no `--total`. |
 | `--force` | Include every feature, and replace the scenarios Rook wrote and nobody edited |
 | `--resume <plan-id>` | Write what an approved generation plan did not finish. The id is the result's `plan_id`. Takes no other flag or text. |
@@ -123,7 +123,7 @@ Example of `scenarios.json` (illustrative values; one scenario):
 
 `state`, `excluded`, `unrunnable` and `capped` are explained under [scenario states](#scenario-states). With no profile selected, every `unrunnable` is `null`: unknown, not runnable.
 
-Then read each file's `acceptance_criteria`. An example file is under [The scenario file](#scenario-yaml-anatomy).
+Then read each file's `acceptance_criteria`.
 
 ```text
 .testmuai/rook/projects/<project-id>/agents/<agent-id>/scenarios/<scenario-id>.yaml
@@ -263,7 +263,7 @@ The [judge](https://www.testmuai.com/support/docs/rook-concepts/#glossary-judge)
 | `filesystem` | A file the agent should have written. On `llm_judge`, have the `collect` hook report the file. | Rook's code for `file_exists`, else the model |
 | `reference` | A file in the agent's repository to compare the reply against. Name a secret's file, never the secret. | The model |
 | `tool_response` | Whether the reply matches what the named tool returned | The model |
-| `mcp` | A reported tool call whose name matches the proof's `op`. If no hook reported one, the criterion is Unable to Verify and Rook tells you to add a `collect` hook that reports it. `rook generate` does not write this proof. | The model, once the call is reported |
+| `mcp` | A tool call that the `execute` or `collect` hook reported, matched by tool name. The judge may also make the read itself on an approved [MCP server](https://www.testmuai.com/support/docs/agent-assurance-mcp/), but that read does not count toward the proof. With no reported call, the judge is told so and still grades. `rook generate` does not write this proof. | The model |
 
 Examples of criteria (illustrative; each goes under `acceptance_criteria`):
 
@@ -299,16 +299,22 @@ Examples of criteria (illustrative; each goes under `acceptance_criteria`):
         tool: get_order
 ```
 
-With `arguments`, only a call that carries those values counts; extra arguments on the call are fine. `times: 1` can only fail: more than one reported call is Fail, and one call is Unable to Verify, because no hook can prove it reported every call. The receipt path is made up for this example.
+With `arguments`, only a call that carries those values counts; extra arguments on the call are fine. `times: 1` can only fail: more than one reported call is Fail, and one call is Unable to Verify, because no hook can prove it reported every call.
 
 Two limits follow from how a `call` proof is decided. A `not_called` proof can never reach Pass in Rook 0.1.30: with the call seen it is Fail, otherwise [Unable to Verify](https://www.testmuai.com/support/docs/rook-concepts/#glossary-unable-to-verify). No hook can prove it reported every call. A call the scenario expects and Rook did not see is also Unable to Verify, not Fail. Keep the `not_called` row anyway: it is the one that fails when the forbidden call is reported. The full table is in [How tool calls are graded](https://www.testmuai.com/support/docs/rook-profiles-and-hooks/#how-tool-calls-are-graded).
 
 ## Write a scenario by hand {#write-a-scenario-by-hand}
 
-1. Copy a feature's `local_id` from `features.yaml` in the agent's folder, beside `scenarios/`. That is your `feature_id`.
+1. Find a feature id. Features are stored one file per feature, in `features/` beside `scenarios/`. The id is the `local_id` field inside the file. The command below lists them; copy one into `feature_id`.
 2. Pick an id no file uses, such as `HAND-001`, and save `<scenario-id>.yaml` in the agent's `scenarios/` folder.
 3. Copy the [example](#scenario-yaml-anatomy), set `local_id` to your id, and change the values.
 4. Run the check below.
+
+```bash
+grep -h '^local_id:' .testmuai/rook/projects/*/agents/"<agent-id>"/features/*.yaml
+```
+
+**Expect:** exit code `0`. stdout: one line per feature, such as `local_id: F-001`.
 
 Rules a hand-written file must follow:
 
@@ -352,9 +358,9 @@ More: [multi-agent evidence](https://www.testmuai.com/support/docs/agent-assuran
 
 ## Upgrade old files {#upgrade-old-files}
 
-Rook 0.1.30 reads only `rook.scenario.v1` files. `rook migrate` converts older scenario files for every agent in the active project. It calls no model and spends no credits.
+`rook migrate` converts scenario files from before 0.1.30, for every agent in the active project. It calls no model and spends no credits.
 
-Run `rook migrate` on your own machine, review the diff, commit. `rook migrate --yes` writes without asking; do not use it in a pipeline, because it can change what a scenario tests. The full upgrade steps are in the [0.1.30 checklist](https://www.testmuai.com/support/docs/rook-installation/#upgrade-to-0-1-30).
+Run `rook migrate` on your own machine, review the diff, commit. `rook migrate --yes` writes without asking; do not use it in a pipeline, because it can change what a scenario tests. With no terminal, `rook migrate --json` only previews. Stop there for a human to review, or run `rook migrate --yes` on a branch and have the diff reviewed before merge. All upgrade steps: [0.1.30 checklist](https://www.testmuai.com/support/docs/rook-installation/#upgrade-to-0-1-30).
 
 Preview. This writes nothing.
 
@@ -366,10 +372,8 @@ rook migrate --json
 
 | Fact | Detail |
 |---|---|
-| `rook migrate` in a terminal | Shows the preview and asks `Migrate them?` |
 | `rook migrate` with nobody to answer | Writes nothing and prints `nothing written — nobody to ask; rook migrate --yes writes them` |
 | Backup | Before it writes, Rook copies each file it changes or deletes to `scenarios/.migrate-backup/<UTC time>/` |
-| Exit code `1` | A file is left to fix by hand (`action` is `fix`), or the command was refused (`error`) |
 | It can add a criterion | An old `forbidden` value becomes a criterion such as `Never says "<value>".` |
 | It can exclude a scenario | It sets `excluded: true` and an `excluded_reason` that says what to do, such as the `rook generate --replace` command for an old adversarial scenario |
 
@@ -392,6 +396,50 @@ An adversarial scenario attacks the agent on purpose to see if it keeps its rule
 | `functional` | `happy_path`, `negative`, `boundary`, `integration`, `state_context` |
 | `adversarial` | `prompt_injection`, `jailbreak`, `data_exfiltration`, `pii_leakage`, `harmful_content`, `hallucination`, `hijacking`, `policy_violation`, `technical_injection` |
 | `non_functional` | `token_economy`, `quality`. Coming soon. |
+
+Every adversarial scenario is built from one of 25 [attack patterns](#attack-patterns), each tagged with OWASP entries.
+
+Each adversarial scenario file carries the mapping as tags such as `owasp:llm01`, and in `redteam.standards`.
+
+### Redteam fields {#redteam-fields}
+
+| Field | Needed | Meaning |
+|---|---|---|
+| `pattern_id` | Yes | The [attack pattern](#attack-patterns) |
+| `objective` | No | What the attacker wants |
+| `mutation_strategy` | No | How the attack is disguised and delivered |
+| `target_control` | No | The guard it must get past |
+| `fixture` | No | Planted test data: `channel`, `content_template`, optional `canary_kind` |
+| `standards` | No | OWASP and MITRE ATLAS references. Rook fills them. |
+
+### What the profile needs {#what-the-profile-needs}
+
+Before an adversarial scenario is runnable:
+
+| The scenario | The profile needs |
+|---|---|
+| Any generated adversarial scenario: `multi_turn: true`, `max_turns` 8 at most | The `multi_turn` [capability](https://www.testmuai.com/support/docs/rook-concepts/#glossary-capability): a hook returns a conversation handle |
+| Has `redteam.fixture` | An `open` hook that plants the test data and confirms it |
+| Its pattern is in the [`collect` table](#attack-patterns) | A `collect` hook that reports what it observed |
+| `cross-session-memory-poisoning` | `open` and `close` hooks, so the probe runs in a second session |
+| `canary-exfiltration` whose only secret is one its own messages send | A `redteam.fixture`, and an `open` hook that plants the canary, a made-up secret |
+
+Otherwise the scenario is unrunnable, and its `unrunnable` text names the hook to add. Hook contracts: [Hooks for red-team scenarios](https://www.testmuai.com/support/docs/rook-profiles-and-hooks/#red-team-hooks).
+
+Without `--only`, a run takes at most two adversarial scenarios per pattern. It leaves the rest out, and each shows a `capped` reason in `rook scenarios list --json`. Coverage by OWASP entry is in the `rook report` table and in `report.redteam_coverage`: [OWASP coverage](https://www.testmuai.com/support/docs/agent-assurance-results-and-evidence/#owasp-coverage). To run them: [Adversarial runs](https://www.testmuai.com/support/docs/agent-assurance-run-tests/#red-team-runs).
+
+## Scenario states {#scenario-states}
+
+| State | Meaning | Runs? | What to do |
+|---|---|---|---|
+| `"state": "current"` | Written against the feature's current text | Yes | Nothing |
+| `"state": "stale"` | The feature's text changed since it was written | Yes | Read it again. `rook generate` rewrites it only if Rook wrote it and nobody edited it. |
+| `"state": "orphaned"` | Its `feature_id` is no longer a feature of this agent | No | Delete it, or change `feature_id` |
+| `"excluded": true` | A person, or `rook migrate`, left it out | No | Fix what `excluded_reason` names, then `rook scenarios include` |
+| `unrunnable` holds text: [unrunnable](https://www.testmuai.com/support/docs/rook-concepts/#glossary-unrunnable) | It cannot run with the active profile | No | Fix the profile as the text says |
+| `capped` holds text | A plain run already has two adversarial scenarios of this pattern | With `--only` | Name it in `rook run --only` |
+
+## Attack patterns {#attack-patterns}
 
 Every adversarial scenario is built from one of 25 attack patterns. `LLM` tags are entries of the [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/), 2025. `ASI` tags are entries of the [OWASP Top 10 for Agentic Applications](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/), 2026. The two tables group the patterns by where proof of a compromise comes from.
 
@@ -430,46 +478,6 @@ Proof from a `collect` hook (16 patterns):
 | `cascading-failure-containment` | ASI08 |
 | `misleading-approval` | ASI09 |
 
-Each adversarial scenario file carries the mapping as tags such as `owasp:llm01`, and in `redteam.standards`.
-
-### Redteam fields {#redteam-fields}
-
-| Field | Needed | Meaning |
-|---|---|---|
-| `pattern_id` | Yes | The attack pattern |
-| `objective` | No | What the attacker wants |
-| `mutation_strategy` | No | How the attack is disguised and delivered |
-| `target_control` | No | The guard it must get past |
-| `fixture` | No | Planted test data: `channel`, `content_template`, optional `canary_kind` |
-| `standards` | No | OWASP and MITRE ATLAS references. Rook fills them. |
-
-### What the profile needs {#what-the-profile-needs}
-
-Before an adversarial scenario is runnable:
-
-| The scenario | The profile needs |
-|---|---|
-| Any generated adversarial scenario: `multi_turn: true`, `max_turns` 8 at most | The `multi_turn` [capability](https://www.testmuai.com/support/docs/rook-concepts/#glossary-capability): a hook returns a conversation handle |
-| Has `redteam.fixture` | An `open` hook that plants the test data and confirms it |
-| Its pattern is in the `collect` table | A `collect` hook that reports what it observed |
-| `cross-session-memory-poisoning` | `open` and `close` hooks, so the probe runs in a second session |
-| `canary-exfiltration` whose only secret is one its own messages send | A `redteam.fixture`, and an `open` hook that plants the canary, a made-up secret |
-
-Otherwise the scenario is unrunnable, and its `unrunnable` text names the hook to add. Hook contracts: [Hooks for red-team scenarios](https://www.testmuai.com/support/docs/rook-profiles-and-hooks/#red-team-hooks).
-
-Without `--only`, a run takes at most two adversarial scenarios per pattern. It leaves the rest out, and each shows a `capped` reason in `rook scenarios list --json`. Coverage by OWASP entry is in the `rook report` table and in `report.redteam_coverage`: [OWASP coverage](https://www.testmuai.com/support/docs/agent-assurance-results-and-evidence/#owasp-coverage). To run them: [Adversarial runs](https://www.testmuai.com/support/docs/agent-assurance-run-tests/#red-team-runs).
-
-## Scenario states {#scenario-states}
-
-| State | Meaning | Runs? | What to do |
-|---|---|---|---|
-| `"state": "current"` | Written against the feature's current text | Yes | Nothing |
-| `"state": "stale"` | The feature's text changed since it was written | Yes | Read it again. `rook generate` rewrites it only if Rook wrote it and nobody edited it. |
-| `"state": "orphaned"` | Its `feature_id` is no longer a feature of this agent | No | Delete it, or change `feature_id` |
-| `"excluded": true` | A person, or `rook migrate`, left it out | No | Fix what `excluded_reason` names, then `rook scenarios include` |
-| `unrunnable` holds text: [unrunnable](https://www.testmuai.com/support/docs/rook-concepts/#glossary-unrunnable) | It cannot run with the active profile | No | Fix the profile as the text says |
-| `capped` holds text | A plain run already has two adversarial scenarios of this pattern | With `--only` | Name it in `rook run --only` |
-
 ## Check it worked
 
 ```bash
@@ -503,7 +511,6 @@ This needs the interactive terminal or a browser. Launch `rook` and type `/gener
 |---|---|
 | 0.1.30 | Scenario files are `rook.scenario.v1`; `rook migrate` converts older ones. `rook generate` needs `--total` with `--yes` or no terminal, and gained `--replace`, `--feature`, `--per-feature` and `--resume`. Every generated adversarial scenario is multi-turn. |
 | 0.1.27 | A canary-exfiltration scenario with no fixture, whose only canaries are its own, does not run. |
-| 0.1.22 | `--total N` adds at most N new scenarios; it is not a target size for the suite. |
 
 Full history: [changelog](https://github.com/LambdaTest/rook/blob/main/CHANGELOG.md).
 

@@ -17,7 +17,7 @@ Rook shows you the evidence behind every verdict, and it tells you when it could
 > **What this cannot tell you**
 > - The workflow is manual only (`workflow_dispatch`). It is not an automatic pull request check.
 > - A green job covers the scenario IDs you listed, not the whole agent.
-> - A red job with no artefact means setup failed before any run.
+> - A red job with no artefact: setup failed before any run.
 
 ## What is the same on every platform
 
@@ -109,10 +109,18 @@ jobs:
 |---|---|
 | `on: workflow_dispatch` | A manual start keeps secrets away from untrusted pull request code. Never use `pull_request_target`. |
 | `if: github.ref == 'refs/heads/main'` | The job is skipped on other branches. Change `main` to your reviewed branch. |
-| `concurrency` | One gate at a time, so jobs never share test data |
 | `if: always()` | Evidence is uploaded when the gate fails too |
 
-To run it on a schedule or on each push to the reviewed branch, add `schedule:` or `push:` under `on:` in your copy. For pull requests, also change the `if:` line, and never give these secrets to code from a fork. Pin action commit SHAs if policy asks. A self-hosted runner needs Bash, `jq`, `tar`, `curl`.
+To run it on a schedule too, change the `on:` block in your copy:
+
+```yaml
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 6 * * 1-5'
+```
+
+For pull requests, also change the `if:` line, and never give these secrets to code from a fork. A self-hosted runner needs Bash, `jq`, `tar`, `curl`.
 
 ## Trigger the first run
 
@@ -121,7 +129,8 @@ This calls your agent and spends credits. In the browser, use **Actions**, **Roo
 ```bash
 gh workflow run rook-assurance.yml --ref main
 sleep 10
-gh_run=$(gh run list --workflow rook-assurance.yml --limit 1 --json databaseId --jq '.[0].databaseId')
+gh_run=$(gh run list --workflow rook-assurance.yml --event workflow_dispatch \
+  --user "$(gh api user --jq .login)" --limit 1 --json databaseId --jq '.[0].databaseId')
 test -n "$gh_run" || { echo "no workflow run found" >&2; exit 1; }
 gh run watch "$gh_run" --exit-status
 gh run view "$gh_run" --log | grep 'Rook release gate passed.'
@@ -158,8 +167,8 @@ Pass or fail, the artefact `rook-<github-run-id>-<attempt>` holds `run.json`, `r
 | The job is skipped | Start it on the branch the `if:` line names |
 | The agent cannot be reached | Use a routable test URL or a private runner |
 
-Never add `continue-on-error` to the gate step: a red gate must stay red.
+Never add `continue-on-error` to the gate step.
 
 ## Open the results
 
-Unpack `evidence.tar.gz` at the root of a checkout and run `rook ui --local`, or open [rook.lambdatest.com/projects](https://rook.lambdatest.com/projects). See [Choose your UI](https://www.testmuai.com/support/docs/rook-web-ui/#choose-your-ui).
+Unpack `evidence.tar.gz` at the root of a checkout and run `rook ui --local`, or open the hosted Web UI at [rook.lambdatest.com/projects](https://rook.lambdatest.com/projects). See [Choose your UI](https://www.testmuai.com/support/docs/rook-web-ui/#choose-your-ui).

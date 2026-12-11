@@ -30,7 +30,7 @@ This page sets up OpenCode to run Rook for you on an agent like refund-desk. Roo
 > - A listed skill shows that OpenCode found the files. It does not show that a Rook test ran.
 > - Rook's docs do not claim a live end-to-end test in every OpenCode version. Your account policy and environment can differ.
 > - There is no headless way on this page to confirm that OpenCode loaded the skill.
-> - The pinned skill text was written for Rook 0.1.11. It uses `--test`, which is now `--local`, and does not mention `--total` or `rook migrate`. Where it disagrees with these docs, these docs win: see the [command reference](/support/docs/agent-assurance-command-reference/).
+> - The pinned skill text uses `--test`, which is now `--local`, and does not mention `--total` or `rook migrate`. Send the [correction prompt](/support/docs/rook-coding-agents/#correct-the-skill) first. Where the skill disagrees with these docs, these docs win.
 
 <GithubSamplesCard />
 
@@ -60,12 +60,14 @@ Run this from the root of your agent repository. It clones the public Rook repos
   git -C "$rook_skill_checkout/rook" checkout --detach 439480f2ef3084fcbc0997a59a70f5f8adcd4ad8
   mkdir -p .opencode/skills
   cp -R "$rook_skill_checkout/rook/skill-installer/skills" .opencode/skills/rook
+  # Delete the temporary download.
+  rm -rf "$rook_skill_checkout"
 )
 ```
 
 **Expect:** exit code `0`. File: `.opencode/skills/rook/SKILL.md`. If the path exists: exit code `1`. stderr: `An existing rook skill needs review; nothing was overwritten.`
 
-The temporary clone holds public source only. Delete it after you have read the copied files. Read them before you commit them for your team.
+Read the copied files before you commit them for your team.
 
 ### 2. Start OpenCode
 

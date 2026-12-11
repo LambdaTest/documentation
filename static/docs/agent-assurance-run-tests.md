@@ -54,7 +54,7 @@ A [profile](https://www.testmuai.com/support/docs/rook-concepts/#glossary-profil
 
 | You pass | What happens to a tool call |
 |---|---|
-| Neither flag | Refused unless a stored rule allows it. That criterion becomes Unable to Verify. The run continues. |
+| Neither flag | Refused unless a stored rule allows it. The run continues, and the judge grades without that read. |
 | `--yes` | Every tool call is approved for that one command. Nothing is saved. |
 | `--allow '<rule>'` | Only calls that match the rule are approved. |
 
@@ -71,7 +71,7 @@ Rook takes the first of these that applies:
 | 3 | The planner's proposal | Held to `8` |
 | 4 | Otherwise | `1` |
 
-Your Agent Assurance plan may cap the result lower.
+Your plan may cap the result lower.
 
 ### 3. Choose the run: which run do I need? {#which-run-do-i-need}
 
@@ -86,7 +86,7 @@ Your Agent Assurance plan may cap the result lower.
 | [Skip or widen failure explanations](#request-root-cause-analysis) | `--no-rca` or `--rca` | Yes |
 
 - `--run` continues the **same** run. `--resume` starts a **new** one. Never both.
-- The **planner** is the model step that proposes a run plan when you add text after `--`.
+- The **planner** is the model step that proposes a plan when you add text after `--`.
 - A [candidate](https://www.testmuai.com/support/docs/rook-concepts/#glossary-candidate) is a scenario that your flags left available for a run. With no text after `--`, every candidate runs.
 - Without `--only`, adversarial scenarios beyond two per attack pattern are not candidates. See [adversarial runs](#red-team-runs).
 
@@ -124,7 +124,7 @@ Example. Illustrative values, real keys, trimmed. Sample `SC-001`: the reply sai
 }
 ```
 
-`unverifiable` counts scenarios that are [Unable to Verify](https://www.testmuai.com/support/docs/rook-concepts/#glossary-unable-to-verify): nothing failed, and at least one criterion could not be checked. Next action: have the `execute` hook return the calls it made, then run again.
+`unverifiable` counts scenarios that are [Unable to Verify](https://www.testmuai.com/support/docs/rook-concepts/#glossary-unable-to-verify): nothing failed, and at least one criterion could not be checked. Next: have the `execute` hook return the calls it made, then run again.
 
 The exit code reports only Fail:
 
@@ -148,17 +148,17 @@ The minimum gate is three checks:
 
 **Expect:** exit code `0` when the gate passes. stdout: `true`.
 
-The example above passes this minimum gate with one scenario unchecked. To also block on Unable to Verify, a declined or refused run (`discarded`), or scenarios that did not run (`not_run`, `unjudged`, `unrunnable`), use a stricter policy from [choose a verdict policy](https://www.testmuai.com/support/docs/agent-assurance-ci-cd/#gate-on-completion-and-verdicts).
+The example passes this gate with one scenario unchecked. To also block on Unable to Verify, a declined or refused run (`discarded`), or scenarios that did not run (`not_run`, `unjudged`, `unrunnable`), use [choose a verdict policy](https://www.testmuai.com/support/docs/agent-assurance-ci-cd/#gate-on-completion-and-verdicts).
 
-The agent and the judge are both models, so one scenario can get a different verdict on another run. See [results and evidence](https://www.testmuai.com/support/docs/agent-assurance-results-and-evidence/).
+The agent and the judge are both models, so one scenario can get a different verdict on another run: see [is the result repeatable?](https://www.testmuai.com/support/docs/agent-assurance-results-and-evidence/#is-the-result-repeatable) No typical duration or credit figure is published.
 
-A run that uses up its credits part-way is halted with `"reason": "budget"` and exits `0` or `2`.
+A run that uses up its credits part-way halts with `"reason": "budget"` and exits `0` or `2`.
 
 All exit codes: [command reference](https://www.testmuai.com/support/docs/agent-assurance-command-reference/#exit-codes). All flags and `--json` keys: [`rook run`](https://www.testmuai.com/support/docs/agent-assurance-command-reference/#run).
 
 ## Run variants
 
-Each block calls your live agent and spends credits unless it says otherwise. Gate each as in [step 4](#read-the-result).
+Each block calls your live agent and spends credits unless stated. Gate each as in [step 4](#read-the-result).
 
 ### Run named scenarios {#select-scenarios-precisely}
 
@@ -203,21 +203,21 @@ Later, finish the same run. This does **not** call your agent. It spends credits
 
 ```bash
 run_code=0
-run_id="$(rook report --json | jq -er '.run_id // empty')" || true
-if [ -z "$run_id" ]; then echo "STOP: no saved run here" >&2; run_code=64; fi
+run_id="$(jq -er '.run_id // empty' rook-run.json)" || true
+if [ -z "$run_id" ]; then echo "STOP: no run_id in rook-run.json" >&2; run_code=64; fi
 [ "$run_code" -eq 0 ] && { rook run --run "$run_id" --phases collect,judge --no-rca --yes --json > rook-rejudge.json || run_code=$?; }
 ```
 
-**Expect:** exit code `0` or `2`. stderr: a line starting `continuing`. File: `rook-rejudge.json` has the same `run_id`. `run_code` `64` means no run was found and nothing ran.
+**Expect:** exit code `0` or `2`. stderr: a line starting `continuing`. File: `rook-rejudge.json` has the same `run_id`. `run_code` `64` means no run id was found and nothing ran.
 
-`rook report --json` names the latest run in this workspace. For another run, set `run_id` yourself.
+The id comes from the `rook-run.json` written above. For another run, set `run_id` yourself. `rook report --json` is no substitute: without a saved report it exits `1` with `no runs yet — rook run`.
 
 To judge again only, use `--phases judge`. Drop `--no-rca` to also pay for explanations. A gap such as `prepare,close` exits `1`.
 
-Rook 0.1.30 has no command that lists run ids. `rook status --json` gives counts and the last run only. List the runs folder instead:
+No command lists runs. `rook status --json` shows counts and the last run's id under `runs.last`. For every run id, list the run folders: their names are the ids, UTC start times such as `2026-08-26T10-45-11Z`.
 
 ```bash
-dir="$(rook report --json | jq -er '.dir // empty')" && ls "$(dirname "$dir")"
+ls .testmuai/rook/projects/*/agents/*/runs/
 ```
 
 **Expect:** exit code `0`. stdout: one run id per line.
@@ -228,8 +228,8 @@ After a run halted, Rook starts a **new** run. The planner can carry forward sav
 
 ```bash
 run_code=0
-run_id="$(rook report --json | jq -er '.run_id // empty')" || true
-if [ -z "$run_id" ]; then echo "STOP: no saved run here" >&2; run_code=64; fi
+run_id="$(jq -er '.run_id // empty' rook-run.json)" || true
+if [ -z "$run_id" ]; then echo "STOP: no run_id in rook-run.json" >&2; run_code=64; fi
 [ "$run_code" -eq 0 ] && { rook run --resume "$run_id" --yes --concurrency 1 --json -- "finish what the earlier run did not complete" > rook-resume.json || run_code=$?; }
 ```
 
@@ -241,7 +241,7 @@ if [ -z "$run_id" ]; then echo "STOP: no saved run here" >&2; run_code=64; fi
 
 ### Keep a run local {#keep-a-run-local}
 
-Add `--local` to any `rook run` command. Only its totals reach the hosted project, and it needs no `rook sync`. It still calls your agent and spends credits. stderr ends with `local run — its detail stays on this machine`.
+Add `--local` to any `rook run`. Only its totals reach the hosted project, and it needs no `rook sync`. It still calls your agent and spends credits. stderr ends with `local run — its detail stays on this machine`.
 
 ### Skip or widen failure explanations {#request-root-cause-analysis}
 
@@ -288,7 +288,7 @@ Ctrl+C once finishes the scenario in flight and writes the run with `"halted": t
 interrupting — finishing the scenario in flight, then writing the run. ^C again to stop now.
 ```
 
-Your agent may already have acted. Check the target system.
+Your agent may already have acted. Check the target.
 
 ## If it goes wrong
 
@@ -332,14 +332,14 @@ if [ "$run_code" -ne 0 ]; then
   exit 1
 fi
 jq -e '.ok == true and .halted == false' rook-run.json > /dev/null || { echo "NOT A PASS" >&2; exit 1; }
-echo "PASS"
+echo "PASS (minimum gate). Unable to Verify: $(jq '.report.totals.unverifiable' rook-run.json)"
 ```
 
-**Expect:** exit code `0`. stdout: the run id and totals, then `PASS`. For a stricter gate, see [choose a verdict policy](https://www.testmuai.com/support/docs/agent-assurance-ci-cd/#gate-on-completion-and-verdicts).
+**Expect:** exit code `0`. stdout: the totals, then `PASS (minimum gate)` and the Unable to Verify count. For a stricter gate, see [choose a verdict policy](https://www.testmuai.com/support/docs/agent-assurance-ci-cd/#gate-on-completion-and-verdicts).
 
 ## Next
 
-Read the evidence in [results and evidence](https://www.testmuai.com/support/docs/agent-assurance-results-and-evidence/). For a pipeline: [CI/CD](https://www.testmuai.com/support/docs/agent-assurance-ci-cd/).
+Read [results and evidence](https://www.testmuai.com/support/docs/agent-assurance-results-and-evidence/). For a pipeline: [CI/CD](https://www.testmuai.com/support/docs/agent-assurance-ci-cd/).
 
 ## Changes by version
 

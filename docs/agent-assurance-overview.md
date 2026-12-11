@@ -92,7 +92,7 @@ Agent Assurance tests an AI agent you own, with a command-line tool called Rook.
 |---|---|
 | **Who this is for** | A tester or a coding agent deciding whether Rook fits, and where to start. |
 | **You will be able to** | Say what Rook tests, what it cannot test, and open the right page for your task. |
-| **Before you start** | Nothing. You do not need Rook installed to read this page. |
+| **Before you start** | Nothing. |
 | **Applies to** | Rook 0.1.30 |
 | **Spends credits** | No. Reading is free. The [cost table](#what-a-run-costs-and-can-damage) names the commands that spend. |
 | **Calls your agent** | No. |
@@ -147,7 +147,7 @@ Each row has one page. Commands are in the form that works with no terminal. `--
 | Connect my own agent | [Connect and explore agents](/support/docs/agent-assurance-connect-and-explore-agents/) | `rook explore . --yes` |
 | Tell Rook how to call my agent | [Profiles and hooks](/support/docs/rook-profiles-and-hooks/) | `rook profile add <profile-name> --from <file> --yes` |
 | Write scenarios | [Scenarios](/support/docs/agent-assurance-scenarios/) | `rook generate --total <n> --yes --json` |
-| Run tests | [Run tests](/support/docs/agent-assurance-run-tests/) | `rook run --yes --json` |
+| Run tests | [Run tests](/support/docs/agent-assurance-run-tests/) | `rook run --concurrency 1 --yes --json` |
 | Read and triage results | [Results and evidence](/support/docs/agent-assurance-results-and-evidence/#triage) | `rook report` |
 | Red-team my agent against OWASP risks | [Adversarial runs](/support/docs/agent-assurance-run-tests/#red-team-runs) | `rook run --class adversarial --yes --json` |
 | Test a multi-agent system | [Multi-agent scenarios](/support/docs/agent-assurance-scenarios/#scenarios-for-a-multi-agent-system), then [what the evidence shows](/support/docs/agent-assurance-results-and-evidence/#multi-agent-systems) | See the pages |
@@ -161,16 +161,16 @@ Each row has one page. Commands are in the form that works with no terminal. `--
 
 `rook guide` prints these eight steps for a first time. Ask for a later step and Rook says what is missing.
 
-1. `rook login`: sign in. With no terminal, set `LT_USERNAME` and `LT_ACCESS_KEY` instead, then check with `rook whoami`.
+1. `rook login`: sign in. With no terminal, set `LT_USERNAME` and `LT_ACCESS_KEY` instead. Check: `rook whoami` exits `0`.
 2. `rook project use`: pick a [project](/support/docs/rook-concepts/#glossary-project), the named group that holds your agents, their scenarios and their runs.
 3. `rook explore`: point Rook at a codebase; it finds the agents.
-4. `rook agent use`: pick which agent, if it found several.
+4. `rook agent use`: pick which agent, if it found several. Check: `rook agent` marks the active one with `*`.
 5. `rook generate`: write scenarios, functional and adversarial.
 6. `rook profile add`: say how to reach the agent. Rook writes the script, runs it, and corrects it.
-7. `rook sync`: copy the project to Rook's hosted service. A run needs it, unless you pass `--local`.
+7. `rook sync`: copy the project to the Rook service. A run needs it, unless you pass `--local`.
 8. `rook run`: call the agent with each scenario and grade what comes back.
 
-After the run, `rook report` prints what it found. It is not one of the guide's steps.
+After the run, `rook report` prints what it found.
 
 The [quickstart](/support/docs/agent-assurance-quickstart/) gives each step as a full command with its expected output. To print this order from an installed Rook, run the command below. It is free and calls nothing.
 
@@ -186,10 +186,10 @@ A profile is always a name and some scripts. Rook has no "HTTP profile" or "comm
 
 | You have | Explore | Connect with |
 |---|---|---|
-| The agent's source code | `rook explore .` in your checkout | `rook profile add` |
-| A requirements document only | `rook explore <path>` on the file or folder | `rook profile add`. A live target is still needed to test anything. |
-| A remote API, no code | A local specification or requirements file | `rook profile add <name> --from <file>`, where the file holds a curl command, a specification or notes |
-| A local command-line agent | Its code or documents | `rook profile add <name> --command '<command>'` |
+| The agent's source code | `rook explore .` in your checkout | `--from` or `--command`, as in the two rows below |
+| A requirements document only | `rook explore <path>` on the file or folder | The same. A live target is still needed to test anything. |
+| A remote API, no code | A local specification or requirements file | `rook profile add <profile-name> --from <file> --yes`, where the file holds a curl command, a specification or notes |
+| A local command-line agent | Its code or documents | `rook profile add <profile-name> --command '<command>' --yes` |
 
 A document tells Rook what should happen. Only a run against the live agent shows what does happen.
 
@@ -210,7 +210,7 @@ Rook does not undo what your agent does. In the sample, `issue_refund` only chan
 
 ## In the interactive terminal or a browser {#hosted-web-ui}
 
-Not for scripts. Launch `rook` from your agent folder to open the interactive terminal, where commands start with a slash, such as `/run`. `rook ui --local` opens results from disk in a browser, and `rook ui` opens the hosted Web UI. Both are described on [Web UI](/support/docs/rook-web-ui/#choose-your-ui).
+Launch `rook` from your agent folder to open the interactive terminal, where commands start with a slash, such as `/run`. `rook ui --local` opens results from disk in a browser, and `rook ui` opens the hosted Web UI. Both are described on [Web UI](/support/docs/rook-web-ui/#choose-your-ui).
 
 <img loading="lazy" src={require('../assets/images/rook/guides/rook-tui-get-started.png').default} alt="Rook 0.1.11 interactive startup with the pixel rook mascot and ROOK banner, the Explore, Generate, Run, and Report journey, Get Started commands, and the project chooser after sign-in" width="2200" height="1287" className="doc_img"/>
 

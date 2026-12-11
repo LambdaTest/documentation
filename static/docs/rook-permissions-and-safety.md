@@ -93,7 +93,7 @@ Both flags approve tool calls for one command. Neither writes anything to a sett
 
 `--yes` approves every tool call for that one command, so Rook does not ask about them. It does not answer other questions, and it does not override a saved deny rule. Only `rook generate` also treats `--yes` as "no terminal", so `rook generate --yes` needs `--total <n>`.
 
-Both flags work on `explore`, `sync`, `profile add`, `profile fix`, `profile test`, `generate`, `run` and `report`. On `rook migrate`, `--yes` means "write without asking".
+Both flags work on `explore`, `sync`, `profile add`, `profile fix`, `generate`, `run` and `report`. `profile test` accepts them and uses neither.
 
 Use `--yes` on the sample or a disposable target. For a release gate, pass one `--allow` for each call you have read. With neither flag and nobody to ask, uncovered calls are refused, and checks that needed them become Unable to Verify.
 
@@ -119,7 +119,7 @@ mcp_call(billing.get_refund_status)@run
 |---|---|---|
 | `tool` | Yes | The name of one of Rook's tools. Rook lowercases it. |
 | `spec` | Yes | What the tool acts on. `*` matches any run of characters, including `/`. `?` matches one character. An empty `spec` means `*`. |
-| `@phase` | No | The command that asks, such as `@run`. It limits an allowing rule to that command. Without it the rule applies to every command. A `deny` rule ignores it. |
+| `@phase` | No | The command that asks, such as `@run`. It limits an allowing rule to that command. Without it the rule applies to every command. A `deny` rule ignores it. Leave it off for `rook profile` commands. |
 
 ### Tools and what `spec` matches {#rule-grammar}
 
@@ -137,14 +137,7 @@ mcp_call(billing.get_refund_status)@run
 
 Here `@phase` names a command. It is not a run [phase](https://www.testmuai.com/support/docs/rook-concepts/#glossary-phase) such as `execute`. A grant given for exploring then does not apply while Rook judges.
 
-For most commands the value is the command name: `explore`, `sync`, `generate`, `run`, `report` or `ask`. The profile commands differ.
-
-| Command | `@phase` value |
-|---|---|
-| `rook profile add`, `rook profile fix` | `profile_test` |
-| `rook profile test` | `profile` |
-
-These are the values in Rook 0.1.30, not a typo. For profile commands, leave `@phase` off.
+For most commands the value is the command name: `explore`, `sync`, `generate`, `run`, `report` or `ask`. For `rook profile add` and `rook profile fix` it is `profile_test`, which is easy to get wrong, so leave `@phase` off for those two.
 
 ### Three rules for the refund-desk case
 
@@ -154,7 +147,7 @@ These are the values in Rook 0.1.30, not a typo. For profile commands, leave `@p
 | Let the judge start the `billing` server and list its tools | `mcp_tools(billing)@run` |
 | Let explore read git history | `bash(git *)@explore` |
 
-`mcp_call(billing.*)` would also allow `issue_refund`.
+The judge picks these calls itself to check a claim, for example when no hook reported the call. `mcp_call(billing.*)` would also allow `issue_refund`.
 
 To set up the `billing` server so the judge can use it, see [MCP servers](https://www.testmuai.com/support/docs/agent-assurance-mcp/).
 
@@ -167,7 +160,7 @@ An AI step chooses its tool calls while it works, so no fixed list of rules exis
 | `rook explore` | `bash`, `fetch_url`, `mcp_tools`, `mcp_call` |
 | `rook generate` | `bash`, `fetch_url` |
 | `rook profile add`, `rook profile fix` | `write_file`, `save_profile`, `run_hook`, `fetch_url`, `bash` |
-| `rook profile test` | Rook runs `open`, `execute` and `close` itself. Keep `--yes` on it so no other call can be refused. |
+| `rook profile test` | None. Rook runs `open`, `execute` and `close` itself, so it needs neither `--yes` nor `--allow`. |
 | `rook run` | `fetch_url`, `download`, `mcp_tools`, `mcp_call`, `bash` |
 | `rook report --rca` | `bash` |
 
@@ -187,7 +180,7 @@ Example. The reason line is the literal form; the rule inside it is illustrative
     ! mcp_call(billing.get_refund_status) was chosen by a model, not asked for, and there is nobody to confirm it. Pass --allow 'mcp_call(billing.get_refund_status)' to authorise it for this run, or add it to the project's autonomous list.
 ```
 
-Read each rule. If you accept it, add the flag and run again. This also spends credits and calls your agent:
+If you accept a rule, add its flag and run again. This spends credits and calls your agent:
 
 ```bash
 run_code=0
@@ -208,9 +201,9 @@ rook profile add claude-cli --command 'claude -p "{{goal}}"' \
   --allow 'write_file(*)' --allow 'save_profile(*)' --allow 'run_hook(*)'
 ```
 
-**Expect:** `rook profile test claude-cli --yes` then exits `0` when the profile works. On exit `1`, run `rook profile fix claude-cli --yes`.
+**Expect:** exit code `0`. `rook profile test claude-cli` then exits `0` when the profile works. On exit `1`, run `rook profile fix claude-cli --yes`. `write_file(*)` allows any file in the folder; narrow it to the path a refusal names.
 
-Authoring can also ask for `fetch_url` or `bash`, which depend on your agent. Read the hook scripts it wrote before any run.
+Read the hook scripts it wrote before any run.
 
 ## Where rules are stored {#where-rules-are-stored}
 

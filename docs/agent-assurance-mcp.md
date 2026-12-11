@@ -175,7 +175,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 
 # Configure MCP Servers in Agent Assurance
 
-An [MCP server](/support/docs/rook-concepts/#glossary-mcp-server) is a program that gives an AI agent tools through the Model Context Protocol. A tester cares because a read-only tool on one, such as `get_refund_status` or `read_notes`, shows what really happened. A reply only claims it.
+An [MCP server](/support/docs/rook-concepts/#glossary-mcp-server) is a program that gives an AI agent tools through the Model Context Protocol. A tester cares because a read-only tool on one, such as `get_refund_status` or `read_notes`, shows what really happened. In Rook 0.1.30 either your hook reports that call, or Rook's judge makes the read itself.
 
 | | |
 |---|---|
@@ -190,9 +190,9 @@ An [MCP server](/support/docs/rook-concepts/#glossary-mcp-server) is a program t
 > **What this cannot tell you**
 > - `enabled` means Rook may start the server, not that it starts. Step 5 checks that.
 > - Rook does not know whether a tool changes data. You decide which tools it may call.
-> - An `mcp` proof is decided from tool calls your hooks report. With no reported call, the criterion is Unable to Verify.
+> - A read the judge makes itself is not a reported call. Only a call a hook reports meets an `mcp` proof.
 > - The sample's servers keep orders in memory and start fresh for each caller. A read by Rook there shows starting data, not the agent's change.
-> - `rook generate` does not write `mcp` proofs in Rook 0.1.30. You add them by hand.
+> - `rook generate` does not write `mcp` proofs. You add them by hand.
 
 | If you want to | Go to |
 |---|---|
@@ -215,7 +215,7 @@ An [MCP server](/support/docs/rook-concepts/#glossary-mcp-server) is a program t
 
 ## Steps {#steps}
 
-The examples use the refund-desk sample. Its `.mcp.json` declares two stdio servers: `billing` (`get_order`, `issue_refund`, `get_refund_status`) and `crm` (`add_note`, `read_notes`).
+Approving a server lets Rook's [judge](/support/docs/rook-concepts/#glossary-judge), the Rook step that decides each verdict, make its own read-only check during a run. Each read still needs a permission rule. Steps 1 to 5 set that up. The examples use the refund-desk sample. Its `.mcp.json` declares two stdio servers: `billing` (`get_order`, `issue_refund`, `get_refund_status`) and `crm` (`add_note`, `read_notes`).
 
 In the sample, `issue_refund` only changes data held in memory. On a real agent it moves money and cannot be undone, so point Rook at a test target.
 
@@ -231,13 +231,11 @@ rook mcp list --json
 
 **Expect:** exit code `0`. stdout: one JSON object with `servers` and `errors`. On the sample, `billing` and `crm` have `origin` `discovered` and `state` `pending-approval`. Exit code `1` means `errors` is not empty.
 
-With no servers, `rook mcp list` prints `no MCP servers configured or discovered`.
-
-<img loading="lazy" src={require('../assets/images/rook/guides/rook-tui-mcp-list.png').default} alt="Rook interactive MCP listing reporting no MCP servers configured or discovered" width="2200" height="572" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/rook/guides/rook-tui-mcp-list.png').default} alt="Rook interactive MCP listing that prints: no MCP servers configured or discovered" width="2200" height="572" className="doc_img"/>
 
 ### 2. Add a server of your own {#add-a-stdio-server}
 
-Skip this on the sample. Use it when the judge needs a server the agent does not declare. It writes one entry to a scope file ([Scopes and origins](#mcp-origins-and-precedence)).
+Skip this on the sample. Use it when the judge needs a server the agent does not declare. It writes to a scope file ([Scopes and origins](#mcp-origins-and-precedence)).
 
 For a command Rook starts, put the command after `--`:
 
@@ -259,7 +257,7 @@ rook mcp add billing-remote --transport http --url https://mcp.example.com/mcp -
 
 **Expect:** exit code `0`. stdout: `added "billing-remote" to local scope` and the file path.
 
-Keep the single quotes. They store `${BILLING_TOKEN}` as a reference, so the token never lands in the file.
+The single quotes store `${BILLING_TOKEN}` as a reference, so the token never lands in the file.
 
 ### 3. Read the definition before you trust it {#inspect-a-definition}
 
@@ -279,7 +277,7 @@ billing  discovered · stdio · pending-approval
   command: node mcp/billing-server.mjs
 ```
 
-Rook prints `${VAR}` references as written, never the values. For an HTTP server it adds a line such as `sends the value of BILLING_TOKEN to mcp.example.com` for each variable.
+Rook prints `${VAR}` references as written, never the values. For an HTTP server it adds `sends the value of BILLING_TOKEN to mcp.example.com` for each variable.
 
 ### 4. Approve the server {#approve-repository-controlled-servers}
 
@@ -307,18 +305,7 @@ rook mcp tools billing
 
 **Expect:** exit code `0`. stdout: `billing: 3 tool(s), 3 with an input schema, kept for rook generate`. Exit code `1` with `did not start:` means the command or URL failed.
 
-Example, illustrative, shortened to one tool:
-
-```json
-{
-  "billing": {
-    "fingerprint": "<fingerprint>",
-    "tools": { "get_refund_status": { "type": "object", "required": ["order_id"] } }
-  }
-}
-```
-
-`rook generate` reads these schemas. It never starts a server, and it ignores schemas once the definition changes.
+`rook generate` reads these schemas and never starts a server.
 
 ### 6. Name the server in a criterion {#mcp-and-scenario-runnability}
 
@@ -339,9 +326,14 @@ acceptance_criteria:
         op: get_refund_status
 ```
 
-`server` is the name `rook mcp list` shows. `op` is the tool on that server. An optional `arguments` key holds the arguments for the call.
+`op` is the tool on that server. An optional `arguments` key holds the call's arguments.
 
-For an `mcp` proof, Rook looks for a reported tool call whose name matches the proof. If no hook reported one, the criterion is Unable to Verify and Rook tells you to add a `collect` hook that reports it. A whole `collect` hook is in [Profiles and hooks](/support/docs/rook-profiles-and-hooks/#collect-hook-example).
+A refund-status check can get its evidence in two ways.
+
+| Way | What you do | What it gives |
+|---|---|---|
+| A hook reports the call | Your `execute` or `collect` hook returns the `get_refund_status` call the agent made ([collect hook example](/support/docs/rook-profiles-and-hooks/#collect-hook-example)) | Meets the `mcp` proof. Repeatable. |
+| The judge reads it | Approve the server, then allow the call: `--allow 'mcp_call(billing.get_refund_status)@run'` | Evidence for the judge. It does not meet the proof, and the judge can still grade Pass or Fail from it. |
 
 Then run the scenario. This needs a tested profile ([Quickstart](/support/docs/agent-assurance-quickstart/)), spends credits and calls your agent.
 
@@ -355,26 +347,33 @@ echo "exit code: $run_code"
 
 **Expect:** exit code `0`, with `ok` `true` and `halted` `false` in `rook-run.json`. Exit code `2` means a scenario is Fail. The full rule is on [the gate](/support/docs/agent-assurance-ci-cd/#gate-on-completion-and-verdicts). File: `verdict.yaml` for `SC-001` holds the result for `C3`.
 
-On the sample, with a profile that reports no tool calls, `C3` is Unable to Verify. That is the expected result, so do not retry.
-
-`--yes` approves every tool call for that one command, so Rook does not ask about them. It does not answer other questions, and it does not override a saved deny rule. On a real target, pass both rules instead: `--allow 'mcp_tools(billing)@run' --allow 'mcp_call(billing.get_refund_status)@run'` ([Permissions and safety](/support/docs/rook-permissions-and-safety/#allow-rules)). They cover the judge if it starts the server or calls the tool to check a claim.
+`--yes` approves every tool call for that one command, so Rook does not ask about them. It does not answer other questions, and it does not override a saved deny rule. On a real target, pass the `--allow` rule from the table instead, and add `--allow 'mcp_tools(billing)@run'` so the judge can start the server ([Permissions and safety](/support/docs/rook-permissions-and-safety/#allow-rules)). A refused call does not stop the run.
 
 #### How the proof decides the result
 
 | Situation | Result for that criterion |
 |---|---|
-| Rook cannot reach the server | [Unable to Verify](/support/docs/rook-concepts/#glossary-unable-to-verify). The reason names the server. |
-| No hook reported a call named `get_refund_status` | Unable to Verify. The reason says to add a `collect` hook. |
-| A hook reported a call named `get_refund_status` | The [judge](/support/docs/rook-concepts/#glossary-judge), the Rook step that decides each verdict, weighs it with the other evidence. |
+| Rook cannot reach the server: not declared, not approved, or changed | [Unable to Verify](/support/docs/rook-concepts/#glossary-unable-to-verify), decided by Rook's code. The reason names the server. |
+| A hook reported a call named `get_refund_status` | The judge grades it, with the reported call as evidence. |
+| No hook reported that call | The judge still grades it, with a note that nothing reported the call. It may make the read itself if permission allows. If it cannot, expect Unable to Verify. |
 
-The two reasons read:
+When the evidence shows the refund, `C3` ends as Pass. Example, illustrative, from `verdict.yaml`:
+
+```yaml
+- criterion_id: C3
+  criterion: The billing system shows a refund for order 10021.
+  status: Pass
+```
+
+On the sample, only a hook report can get there: the judge's own read starts a fresh server and sees starting data. With no reported call there, expect Unable to Verify, and do not retry.
+
+The reason for an unreachable server reads:
 
 ```text
 a criterion needs billing.get_refund_status, which rook cannot reach — declare and approve billing in .mcp.json
-the scenario says billing.get_refund_status must be queried to decide this, and nothing did — add a collect hook that reports it
 ```
 
-For the first, run `rook mcp list --json`, then `rook mcp approve billing` or `rook mcp enable billing`. For the second, make the profile report the call, then run again with the same scenario file.
+Run `rook mcp list --json`, then `rook mcp approve billing` or `rook mcp enable billing`, and run again.
 
 ## Check it worked
 
@@ -414,7 +413,7 @@ A scope is where you store a definition. An origin is where Rook found one: one 
 | Rule | Detail |
 |---|---|
 | Same name in two scopes | `local` beats `project`, which beats `user`. |
-| Same name, configured and discovered | Rook calls the configured one once it is `enabled`. The discovered one stays listed and `shadowed_by` names the scope that wins. |
+| Same name, configured and discovered | Rook calls the configured one once it is `enabled`. `shadowed_by` names its scope on the discovered one. |
 
 ## Server states {#server-states}
 
@@ -429,11 +428,11 @@ A scope is where you store a definition. An origin is where Rook found one: one 
 
 ### Changed since approval {#changed-since-approval}
 
-An approval covers one exact definition, not a name. If the command, its arguments, its variable references or an HTTP server's host change, the server returns to `pending-approval`.
+An approval covers one exact definition. If the command, its arguments, its variable references or an HTTP server's host change, the server returns to `pending-approval`.
 
 `rook mcp list --json` then shows `"changed_since_approval": true`. `rook mcp get <name>` prints `definition changed since it was approved — approve again to re-enable`.
 
-Read the new definition with `rook mcp get <name>`, then run `rook mcp approve <name>`. A new value for a referenced secret needs no new approval.
+Read it with `rook mcp get <name>`, then run `rook mcp approve <name>`. A new secret value needs no new approval.
 
 ## `rook mcp list --json` keys {#list-json}
 
@@ -448,7 +447,7 @@ Read the new definition with `rook mcp get <name>`, then run `rook mcp approve <
 | `servers[].changed_since_approval` | `true` when the definition changed after it was approved |
 | `servers[].shadowed_by` | The scope whose same-named server is used instead, or `null` |
 
-Example, built from the source for the sample before step 4, not captured from a run:
+Example, built from source for the sample before step 4, not captured from a run:
 
 ```json
 {
@@ -474,15 +473,13 @@ Example, built from the source for the sample before step 4, not captured from a
 | Rook does not guess whether a tool writes | Explore records each tool's `write` as `true`, `false` or `unknown`. A name such as `get_refund_status` proves nothing. |
 | Give Rook read-only servers | The sample's `billing` server also has `issue_refund`. A server with only read tools cannot move money. |
 | Every use is approved separately | Starting an `enabled` server needs `mcp_tools(billing)`. Each call needs `mcp_call(billing.get_refund_status)`. `mcp_call(billing.*)` would also allow `issue_refund`. |
-| An approved server gets real access | Rook runs a stdio server's command as you. It sends an HTTP server the variables named in its URL and headers, and removes values of 8 or more characters from the reply. |
+| An approved server gets real access | Rook runs a stdio server's command as you. It sends an HTTP server the variables named in its URL and headers. |
 
 ## If it goes wrong {#troubleshoot-mcp-state}
 
 | Message contains | Fix |
 |---|---|
 | `no such server:` | `rook mcp list`, then use a listed name |
-| `is declared but not yet approved` | `rook mcp approve <name>` |
-| `is disabled` | `rook mcp enable <name>` |
 | `which rook does not support yet (stdio and http only)` | Add a `stdio` or `http` definition |
 | `has no url (is its ${VAR} set?)` | Export the variable, then `rook mcp list` |
 | `did not start:` | Run the command from `rook mcp get <name>` by hand and fix its error |

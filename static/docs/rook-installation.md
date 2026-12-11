@@ -25,7 +25,7 @@ Rook shows you the evidence behind every verdict, and it tells you when it could
 | Move a workspace to 0.1.30 | [Upgrade checklist](#upgrade-to-0-1-30) |
 | Know why an old Rook is refused | [Minimum version](#minimum-version) |
 
-A new organization can start a 7-day trial with 10,000 [credits](https://www.testmuai.com/support/docs/rook-concepts/#glossary-credits) from the Start Trial button in the Rook web app. What that buys in runs is not published. Plans are on the [pricing page](https://www.testmuai.com/pricing/?product=agent-assurance). A price plan without hosted storage, such as Starter, runs on your machine only ([plan refusals](https://www.testmuai.com/support/docs/agent-assurance-troubleshooting/#plan-refusals)).
+A new organization can start a 7-day trial with 10,000 [credits](https://www.testmuai.com/support/docs/rook-concepts/#glossary-credits) from the Start Trial button in the hosted Web UI. What that buys in runs is not published; `credits` in `rook run --json` shows what each run spent. Plans are on the [pricing page](https://www.testmuai.com/pricing/?product=agent-assurance). A price plan without hosted storage, such as Starter, runs on your machine only ([plan refusals](https://www.testmuai.com/support/docs/agent-assurance-troubleshooting/#plan-refusals)).
 
 ## Which install method? {#which-install-method}
 
@@ -53,7 +53,7 @@ brew install lambdatest/rook/rook
 
 **Expect:** exit code `0`. Then `rook --version` prints a version on stdout.
 
-Type the full name: Homebrew can refuse the short name `rook` as an untrusted formula. The formula lives in [LambdaTest/homebrew-rook](https://github.com/LambdaTest/homebrew-rook/blob/main/Formula/rook.rb). Homebrew adds that tap, a third-party formula source, for you.
+Type the full name: Homebrew can refuse the short `rook` as untrusted. The formula lives in [LambdaTest/homebrew-rook](https://github.com/LambdaTest/homebrew-rook/blob/main/Formula/rook.rb). Homebrew adds that tap, a third-party formula source, for you.
 
 If you once tapped `LambdaTest/rook` from the main repository, follow the [one-time tap migration](https://github.com/LambdaTest/rook#install) first. Do not force-untap or uninstall Rook to migrate.
 
@@ -65,13 +65,12 @@ curl -fsSL https://raw.githubusercontent.com/LambdaTest/rook/main/install.sh | b
 
 **Expect:** exit code `0`. Files: the release under `~/.testmuai/rook-0.1.30/` and a link at `~/.local/bin/rook`.
 
-The [installer](https://github.com/LambdaTest/rook/blob/main/install.sh) downloads the archive for your platform and its SHA-256 file, and checks the archive before unpacking it. It needs no GitHub sign-in. If `~/.local/bin` is not on `PATH`, it prints the `export` line to add.
+The [installer](https://github.com/LambdaTest/rook/blob/main/install.sh) downloads the archive for your platform and its SHA-256 file, and checks the archive before unpacking it. If `~/.local/bin` is not on `PATH`, it prints the `export` line to add.
 
 | Option | Value | Default | Meaning |
 |---|---|---|---|
 | `--version` | `X.Y.Z` | The latest release | Install that release |
 | `--dir` | A writable folder | `~/.local/bin` | Where the `rook` link goes |
-| `--help` | None | None | Print the usage line |
 
 Options go after `bash -s --`.
 
@@ -87,7 +86,7 @@ The [`@testmuai/rook` package](https://www.npmjs.com/package/@testmuai/rook) pul
 
 #### Windows PowerShell {#windows}
 
-Use 64-bit Windows and x64 Node.js 20 or newer from the [Node.js download page](https://nodejs.org/en/download). Open a new PowerShell window first.
+Use 64-bit Windows and x64 Node.js 20 or newer ([download](https://nodejs.org/en/download)). Open a new PowerShell window first.
 
 ```powershell
 node -p "process.platform + ' ' + process.arch"
@@ -115,7 +114,7 @@ There is no public `install.ps1`. Each release has a `win-x64.tar.gz` archive, b
 
 #### WSL {#windows-wsl}
 
-If your agent needs Bash or Linux-only packages, install a Linux distribution in [Windows Subsystem for Linux](https://learn.microsoft.com/en-us/windows/wsl/install). In its terminal, use the [shell installer](#install-with-the-shell-installer), and run your agent and Rook there. Windows and WSL keep separate installs, home folders and sign-ins.
+If your agent needs Bash or Linux-only packages, install Linux in [Windows Subsystem for Linux](https://learn.microsoft.com/en-us/windows/wsl/install). In its terminal, use the [shell installer](#install-with-the-shell-installer), and run your agent and Rook there. Windows and WSL keep separate installs, home folders and sign-ins.
 
 ### 2. Check the install {#verify-the-installation}
 
@@ -164,23 +163,36 @@ After moving from 0.1.29 or older, follow the [upgrade checklist](#upgrade-to-0-
 
 ## Upgrade an existing workspace to 0.1.30 {#upgrade-to-0-1-30}
 
-Rook 0.1.30 reads only scenario files in the `rook.scenario.v1` format. Commands that meet an older file stop and tell you to run `rook migrate`. Do these steps on your own machine, in the workspace folder.
+Rook 0.1.30 reads only scenario files in the `rook.scenario.v1` format, and stops on an older file. Do these steps on your own machine, in the workspace.
 
-1. Update the CLI.
+1. Install 0.1.30, pinned. This is the shell-installer form; for npm or Windows use the pinned command in [Steps](#install-with-npm).
 
 ```bash
-rook update
+curl -fsSL https://raw.githubusercontent.com/LambdaTest/rook/main/install.sh | bash -s -- --version 0.1.30
+rook --version
 ```
 
-   **Expect:** exit code `0`. Then `rook --version` prints `0.1.30` on stdout.
+   **Expect:** exit code `0`. stdout ends with `0.1.30`.
 
 2. Convert the scenario files. Run `rook migrate` on your own machine, review the diff, commit. `rook migrate --yes` writes without asking; do not use it in a pipeline, because it can change what a scenario tests.
+
+   At a terminal:
 
 ```bash
 rook migrate
 ```
 
-   **Expect:** Rook lists the files and asks `Migrate them?`. Answer `yes`. Exit code `0`. Exit code `1` with `left to fix by hand` on stderr means some files need editing first. This step needs the interactive terminal. With nobody to ask, it writes nothing.
+   **Expect:** Rook lists the files and asks `Migrate them?`. Answer `yes`. Exit code `0`.
+
+   With no terminal, a bare `rook migrate` writes nothing and still exits `0`. Preview instead:
+
+```bash
+rook migrate --json
+```
+
+   **Expect:** stdout: a JSON preview. Nothing is written. Then stop for a human to review. The other route is to run `rook migrate --yes --json` on a branch and have the diff reviewed before merge.
+
+   In both forms, exit code `1` with `left to fix by hand` means some files need editing first.
 
 3. Review and commit.
 
@@ -190,21 +202,21 @@ git add .testmuai/rook
 git commit -m "Convert scenarios to rook.scenario.v1"
 ```
 
-   **Expect:** exit code `0`. The diff lists only scenario files you expect.
+   **Expect:** exit code `0`. The diff lists only scenario files.
 
-4. Add `--total` to every `rook generate` that runs with nobody to ask, such as `rook generate --total 5 --yes`. Without it, generate stops with exit code `2`.
+4. Add `--total` to every `rook generate` that runs with nobody to ask, such as `rook generate --total 5 --yes`. Without it, generate exits `2`.
 
-5. Replace `--test` with `--local` on every `rook run`. `--test` still works and prints `--test is deprecated; use --local`.
+5. Replace `--test` with `--local` on every `rook run`. `--test` still works and prints `--test is deprecated; use --local`. In profiles, move a top-level `reset` command into the `open` hook: Rook no longer runs it.
 
-6. Check the result. It spends nothing.
+6. Check the result.
 
 ```bash
-rook scenarios list --json | jq -e '.total >= 1'
+rook scenarios list --json | jq -e '.runnable >= 1'
 ```
 
-   **Expect:** exit code `0`. stdout: `true`. Then run your suite as before.
+   **Expect:** exit code `0`. stdout: `true`.
 
-Pipeline-only points: [CI/CD](https://www.testmuai.com/support/docs/agent-assurance-ci-cd/#upgrade-to-0-1-30).
+Pipeline points: [CI/CD](https://www.testmuai.com/support/docs/agent-assurance-ci-cd/#upgrade-to-0-1-30).
 
 ## The minimum version rule {#minimum-version}
 
@@ -219,9 +231,9 @@ The Rook service holds a minimum CLI version and can raise it. On December 9, 20
 | In the TUI | The session stays open, the next command is refused, and `/update` still works |
 | Fix | `rook update`, or install a newer pinned version |
 
-A script should match the first stderr line. Rook gives no warning before the minimum rises: the first sign is this refusal.
+A script should match the first stderr line. Rook gives no warning before the minimum rises.
 
-Do not let a pinned CI job update itself. Raise the pin in the pipeline file, read the release notes, and re-check the commands the job uses ([CI/CD](https://www.testmuai.com/support/docs/agent-assurance-ci-cd/)).
+Do not let a pinned CI job update itself. Raise the pin in the pipeline file and re-check the commands the job uses ([CI/CD](https://www.testmuai.com/support/docs/agent-assurance-ci-cd/)).
 
 ## Check it worked
 
@@ -236,23 +248,15 @@ test "$(rook --version)" = "0.1.30" && echo ok
 | Symptom | Fix |
 |---|---|
 | `rook: command not found` | Add the install folder to `PATH`, open a new terminal, run `command -v rook` |
-| Homebrew refuses an untrusted formula | Install `lambdatest/rook/rook` by its full name |
 | The installer reports an unsupported OS or architecture | Use macOS or Linux on arm64 or x64, or [Windows x64 with npm](#windows) |
 | Windows says `rook.ps1` or `npm.ps1` cannot run | Use `rook.cmd` and `npm.cmd`. Leave the execution policy alone. |
 | Smart App Control blocks `rook.exe` | Use 0.1.26 or newer, which is signed |
 | The release download is reset | Allow GitHub and `release-assets.githubusercontent.com` through the VPN or proxy |
 | Checksum verification fails | Delete the archive and its `.sha256` file and download both again. Never install an unverified archive. |
-| npm reports an engine mismatch | Run npm with Node.js 20 or newer |
 
 Release archives are on the [releases page](https://github.com/LambdaTest/rook/releases), named `rook-<version>-<platform>.tar.gz` with a matching `.sha256` file. The platforms are `darwin-arm64`, `darwin-x64`, `linux-arm64`, `linux-x64` and `win-x64`.
 
 Still failing? [Open a Rook issue](https://github.com/LambdaTest/rook/issues/new/choose) with the OS, method and full error.
-
-## Interactive terminal {#start-the-interactive-tui}
-
-For a person at a terminal: run `rook` alone in your agent's folder. It opens the [TUI](https://www.testmuai.com/support/docs/rook-concepts/#glossary-tui), Rook's interactive terminal: a banner, a list of starting commands, and a prompt.
-
-Type `/login` to sign in through a browser. At **Projects**, pick one with the arrow keys and Enter. Type `/exit` to leave. A TUI without color usually means `NO_COLOR` is set ([Environment and secrets](https://www.testmuai.com/support/docs/rook-environment-and-secrets/)).
 
 ## Next
 
@@ -267,6 +271,12 @@ Open the [quickstart](https://www.testmuai.com/support/docs/agent-assurance-quic
 | 0.1.24 | Every method installs a standalone executable. npm delivers it as an optional `@testmuai/rook-<platform>` package. |
 
 Full history: [changelog](https://github.com/LambdaTest/rook/blob/main/CHANGELOG.md).
+
+## Interactive terminal {#start-the-interactive-tui}
+
+For a person at a terminal: run `rook` alone in your agent's folder. It opens the [TUI](https://www.testmuai.com/support/docs/rook-concepts/#glossary-tui), Rook's interactive terminal: a banner, a list of starting commands, and a prompt.
+
+Type `/login` to sign in through a browser. At **Projects**, pick one with the arrow keys and Enter. Type `/exit` to leave. A TUI without color usually means `NO_COLOR` is set ([Environment and secrets](https://www.testmuai.com/support/docs/rook-environment-and-secrets/)).
 
 ## The whole thing as one script
 

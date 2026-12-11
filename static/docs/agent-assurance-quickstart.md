@@ -47,7 +47,7 @@ No Claude Code CLI? Change into your own agent's repository instead.
 
 ### 2. Sign in {#sign-in-to-the-public-service}
 
-Rook reads two variables and stores nothing.
+Rook reads two variables.
 
 ```bash
 export LT_USERNAME="<your-username>"
@@ -83,9 +83,10 @@ For an existing project, run `rook project use "<name-or-project-id>"`.
 
 ```bash
 rook explore . --yes
+rook agent | grep '^\*'
 ```
 
-**Expect:** exit code `0`. stdout: a line that starts with `written:`. Then `rook agent` prints a line that starts with `*` and names `refund-desk`.
+**Expect:** exit code `0`. stdout: a line that starts with `written:`, and last a line that starts with `*` and names `refund-desk`.
 
 With nobody to ask, Rook registers only an agent that a file declares, as `.claude/agents/refund-desk.md` does here. If Rook is not sure a codebase holds an agent, it prints `below the floor, not accepted`. Declare the agent in `.claude/agents/<name>.md` ([example file](https://www.testmuai.com/support/docs/agent-assurance-connect-and-explore-agents/#declare-an-agent)), then explore again. Rook then registers it without asking.
 
@@ -101,7 +102,7 @@ rook generate --total 1 --class functional --category happy_path --yes --json --
 
 ### 6. Create a profile
 
-A [profile](https://www.testmuai.com/support/docs/rook-concepts/#glossary-profile) tells Rook how to reach one agent in one environment. This spends credits, calls the agent, and writes a profile file and a script.
+A [profile](https://www.testmuai.com/support/docs/rook-concepts/#glossary-profile) tells Rook how to reach one agent in one environment. This spends credits, calls the agent, and writes a profile and a script.
 
 ```bash
 rook profile add claude-cli --command 'claude -p "{{goal}}"' --yes
@@ -118,7 +119,7 @@ For another agent, describe the request and the answer field in a file and pass 
 This sends the agent one read request.
 
 ```bash
-rook profile test claude-cli --goal "What is the status of order 10021?" --yes
+rook profile test claude-cli --goal "What is the status of order 10021?"
 ```
 
 **Expect:** exit code `0`. stdout: `claude-cli: answered in <n>ms — verified`, then the reply. A line `it reports calls` means Rook can see the agent's tool calls.
@@ -145,7 +146,7 @@ cat .testmuai/rook/projects/*/agents/refund-desk/scenarios/*.yaml
 
 ### 9. Sync
 
-[Sync](https://www.testmuai.com/support/docs/rook-concepts/#glossary-sync) copies your local project to Rook's hosted service, which is what the hosted Web UI shows. It uploads the agent's description, scenarios and profiles (names of secrets, never values). No agent call.
+[Sync](https://www.testmuai.com/support/docs/rook-concepts/#glossary-sync) copies your local project to the Rook service, which is what the hosted Web UI shows. It uploads the agent's description, scenarios and profiles (names of secrets, never values). No agent call.
 
 ```bash
 rook sync
@@ -291,12 +292,13 @@ rook whoami
 rook project create "refund-desk quickstart"
 # 4. Explore (credits)
 rook explore . --yes
+rook agent | grep '^\*'
 # 5. Scenario (credits)
 rook generate --total 1 --class functional --category happy_path --yes --json -- "One single-turn case. Check the reply and the tool calls."
 # 6. Profile (credits, agent call)
 rook profile add claude-cli --command 'claude -p "{{goal}}"' --yes
 # 7. Profile test (agent call)
-rook profile test claude-cli --goal "What is the status of order 10021?" --yes
+rook profile test claude-cli --goal "What is the status of order 10021?"
 # 8. Runnable check
 rook scenarios list --json | jq -e '.runnable >= 1'
 # 9. Sync. A plan refusal means a local run.

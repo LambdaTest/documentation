@@ -8,14 +8,14 @@ This page maps everything Rook can do, one row per command. It is about Rook's c
 |---|---|
 | **Who this is for** | Anyone checking whether Rook has a capability. |
 | **You will be able to** | Find any command, whether it runs headless, what it spends, and its page. |
-| **Before you start** | Nothing. This page is an index: run nothing from it except `rook help`. |
+| **Before you start** | Nothing. This is an index: run nothing from it except `rook help`. |
 | **Applies to** | Rook 0.1.30 |
 | **Spends credits** | No. Reading is free. The tables mark the commands that spend. |
 | **Calls your agent** | No. The tables mark the commands that do. |
 
 > **What this cannot tell you**
 > - A row says a command exists. It does not list the command's flags: those are in the [command reference](https://www.testmuai.com/support/docs/agent-assurance-command-reference/).
-> - "No terminal: Needs flags" means the command works from a script only with flags such as `--yes`. `--yes` approves every tool call for that one command. It does not answer other questions, and it does not override a saved deny rule.
+> - "No terminal: Needs flags" means a script must pass flags such as `--yes`. `--yes` approves every tool call for that one command. It does not answer other questions, and it does not override a saved deny rule.
 
 | If you want to | Go to |
 |---|---|
@@ -54,9 +54,9 @@ How to read a row: `rook status` works with no terminal, prints JSON with `--jso
 | `rook generate` | Writes scenarios for the active agent | Needs flags | Yes | Yes | No | [Scenarios](https://www.testmuai.com/support/docs/agent-assurance-scenarios/) |
 | `rook profile add` | Writes the hook script that reaches your agent, runs it, and corrects it | Needs flags | Text | Yes | Yes | [Profiles and hooks](https://www.testmuai.com/support/docs/rook-profiles-and-hooks/) |
 | `rook profile fix` | Diagnoses a profile that does not work, and repairs it | Needs flags | Text | Yes | Yes | [Profiles and hooks](https://www.testmuai.com/support/docs/rook-profiles-and-hooks/) |
-| `rook profile test` | Calls the agent once and says what came back | Needs flags | Text | No | Yes | [Profiles and hooks](https://www.testmuai.com/support/docs/rook-profiles-and-hooks/) |
+| `rook profile test` | Calls the agent once and says what came back | Yes | Text | No | Yes | [Profiles and hooks](https://www.testmuai.com/support/docs/rook-profiles-and-hooks/) |
 | `rook profile use`, `rook profile show` | Picks the active profile; shows its scripts and what they need | Yes | No | No | No | [Profiles and hooks](https://www.testmuai.com/support/docs/rook-profiles-and-hooks/) |
-| `rook sync` | Copies the project, every agent, to Rook's hosted service as one write | Yes | Text | No | No | [Workspace files](https://www.testmuai.com/support/docs/rook-workspace-files/) |
+| `rook sync` | Copies the project, every agent, to the Rook service as one write | Yes | Text | No | No | [Workspace files](https://www.testmuai.com/support/docs/rook-workspace-files/) |
 | `rook run` | Runs the active agent's scenarios and judges what comes back | Needs flags | Yes | Yes | Yes | [Run tests](https://www.testmuai.com/support/docs/agent-assurance-run-tests/) |
 | `rook report` | Prints what a saved run found | Yes | Yes | No | No | [Results and evidence](https://www.testmuai.com/support/docs/agent-assurance-results-and-evidence/) |
 | `rook report --rca` | Also explains why scenarios failed | Needs flags | Text | Yes | No | [Results and evidence](https://www.testmuai.com/support/docs/agent-assurance-results-and-evidence/#compare-runs-and-use-rca) |
@@ -114,13 +114,13 @@ None of these spends credits or calls your agent.
 | `non_functional` class, with categories `token_economy` and `quality` | Coming soon. Rook offers the names but does not write or run these scenarios. |
 | A file or image sent to the agent as input | Not implemented. Put a URL in the scenario goal. |
 | Judging what an image shows | Not available. Such a criterion can be `Unable to Verify`. |
-| Removing an agent | No headless command. See [Connect and explore agents](https://www.testmuai.com/support/docs/agent-assurance-connect-and-explore-agents/). |
+| Removing an agent | There is no way to remove an agent in Rook 0.1.30. |
 
 **Not part of the CLI.** The Rook skill for coding agents is a separate package, installed with `npx @testmuai/rook-skill@latest`. It drives the same commands and does not replace Rook. See [Coding agents](https://www.testmuai.com/support/docs/rook-coding-agents/).
 
 ## Profile authoring in the interactive terminal {#prompt-based-profile-generation}
 
-Not for scripts: `/profile add` in the interactive terminal.
+`/profile add` in the interactive terminal.
 
 ## Changes by version
 

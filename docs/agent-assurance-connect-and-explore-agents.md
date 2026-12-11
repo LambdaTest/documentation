@@ -143,7 +143,7 @@ rm "$HOME/refund-desk.env"
 
 **Expect:** exit code `0`. stdout: `stored: REFUND_API_TOKEN — rook env to list`.
 
-`rook env` lists names with masked values. Other subcommands: [Environment and secrets](/support/docs/rook-environment-and-secrets/).
+More: [Environment and secrets](/support/docs/rook-environment-and-secrets/).
 
 ### 2. Register the agent
 
@@ -179,7 +179,6 @@ rook explore . --yes
 
 **Expect:** exit code `0`. stdout: a line that starts with `written:`. `rook agent` prints a line that starts with `*` and names `refund-desk`.
 
-To steer explore, add free text after `--`: `rook explore . --yes -- "focus on the refund rules"`.
 
 ### 3. Describe the call
 
@@ -249,8 +248,8 @@ Explore reads files in the folder you name: agent declarations (`.claude/agents/
 | Explore never | Detail |
 |---|---|
 | Invents a fact | An unknown stays unknown. If nothing settles whether a tool writes, Rook records `unknown`. |
-| Sends your agent a message | Only a profile's hooks call the agent. Explore can start tool servers the workspace declares, to list their tools. |
-| Removes an agent | Headless explore never deletes one, and no command removes an agent. |
+| Sends your agent a message | Only a profile's hooks call the agent. Explore can start tool servers the folder declares, to list their tools. |
+| Removes an agent | There is no way to remove an agent in Rook 0.1.30. |
 | Uploads the result | It prints `on disk only`. [Sync](/support/docs/rook-concepts/#glossary-sync) uploads. |
 
 Explore again after prompts, tools or policies change: Rook re-reads only what changed. `--force` re-reads everything. Rook does not read a URL: clone the repository first.
@@ -273,9 +272,7 @@ Every other message: [Troubleshooting](/support/docs/agent-assurance-troubleshoo
 
 ## Pick an agent by hand {#manage-multiple-agents}
 
-`rook agent` lists the project's agents, and `rook agent use <id>` selects one.
-
-The rest needs the interactive terminal or a browser. Launch `rook` and type `/explore .` to confirm an agent yourself, or `/agent` to pick one. `rook ui --local` shows what explore wrote: [Web UI](/support/docs/rook-web-ui/#local-agent).
+`rook agent` lists the project's agents, and `rook agent use <id>` selects one. The rest needs the interactive terminal or a browser. Launch `rook` and type `/explore .` to confirm an agent yourself, or `/agent` to pick one. `rook ui --local` shows what explore wrote: [Web UI](/support/docs/rook-web-ui/#local-agent).
 
 <img loading="lazy" src={require('../assets/images/rook/guides/rook-tui-explore-confirm.png').default} alt="Interactive exploration finding the public support triage agent and asking whether to register it before continuing analysis" width="2200" height="850" className="doc_img"/>
 
@@ -295,7 +292,7 @@ Full history: [changelog](https://github.com/LambdaTest/rook/blob/main/CHANGELOG
 
 ## The whole thing as one script
 
-It spends credits and calls your agent. Change the URL and field names first.
+It spends credits and calls your agent. Change the URL, field names and agent name first.
 
 ```bash
 #!/usr/bin/env bash
@@ -303,9 +300,16 @@ set -euo pipefail
 # STOP for a human if the token is not in the environment.
 : "${REFUND_API_TOKEN:?export REFUND_API_TOKEN, a test token}"
 
-# Sign-in check. STOP for a human if it fails.
+# Sign-in and project. STOP for a human if either fails.
+: "${ROOK_PROJECT_NAME:?set ROOK_PROJECT_NAME to the project name}"
 rook whoami
-# 2. Register the agent (credits). STOP for a human if no line starts with *.
+rook project use "$ROOK_PROJECT_NAME"
+# 2a. Declare the agent if no file does. Edit the text for your agent.
+if [ ! -f .claude/agents/refund-desk.md ]; then
+  mkdir -p .claude/agents
+  printf -- '---\nname: refund-desk\ndescription: Support agent that looks up an order and issues a refund.\n---\n' > .claude/agents/refund-desk.md
+fi
+# 2. Register the agent (credits). STOP if no line starts with *.
 rook explore . --yes
 rook agent | grep '^\*'
 # 3. Describe the call (writes call.txt)

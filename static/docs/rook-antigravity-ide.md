@@ -20,7 +20,7 @@ This page sets up Antigravity IDE to run Rook for you on an agent like refund-de
 > - A listed skill shows that the IDE agent found the files. It does not show that a Rook test ran.
 > - Rook's docs do not claim a live end-to-end test inside Antigravity IDE. Your client, account policy and workspace can differ.
 > - There is no headless way on this page to confirm that the IDE agent loaded the skill.
-> - The pinned skill text was written for Rook 0.1.11. It uses `--test`, which is now `--local`, and does not mention `--total` or `rook migrate`. Where it disagrees with these docs, these docs win: see the [command reference](https://www.testmuai.com/support/docs/agent-assurance-command-reference/).
+> - The pinned skill text uses `--test`, which is now `--local`, and does not mention `--total` or `rook migrate`. Send the [correction prompt](https://www.testmuai.com/support/docs/rook-coding-agents/#correct-the-skill) first. Where the skill disagrees with these docs, these docs win.
 
 ## What is the same in every tool
 
@@ -48,12 +48,14 @@ Run this from the root of your agent repository, in the integrated terminal. It 
   git -C "$rook_skill_checkout/rook" checkout --detach 439480f2ef3084fcbc0997a59a70f5f8adcd4ad8
   mkdir -p .agents/skills
   cp -R "$rook_skill_checkout/rook/skill-installer/skills" .agents/skills/rook
+  # Delete the temporary download.
+  rm -rf "$rook_skill_checkout"
 )
 ```
 
 **Expect:** exit code `0`. File: `.agents/skills/rook/SKILL.md`. If the path exists: exit code `1`. stderr: `An existing rook skill needs review; nothing was overwritten.`
 
-The temporary clone holds public source only. Delete it after you have read the copied files. Read them before you commit them for your team. If you already copied the folder with the Antigravity CLI page, check that copy and skip this step.
+Read the copied files before you commit them for your team. If you already copied the folder with the Antigravity CLI page, check that copy and skip this step.
 
 ### 2. Open the agent side panel
 

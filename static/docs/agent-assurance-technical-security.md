@@ -75,9 +75,9 @@ Names on this page and on the [architecture page](https://www.testmuai.com/suppo
 
 | Name on this page | Name on the architecture page |
 |---|---|
-| Model service | Rook controller |
-| Rook service | Rook API |
-| Rook Cloud UI | Hosted Web UI |
+| Model service | Rook service: controller |
+| Rook service | Rook service: API |
+| Rook Cloud UI | hosted Web UI |
 | Agent context | What the CLI passes to your agent for each turn, through your hook scripts |
 | Agent spec | The agent's description and features |
 | Tests | Scenarios |

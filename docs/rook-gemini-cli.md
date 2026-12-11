@@ -30,7 +30,7 @@ This page sets up Gemini CLI to run Rook for you on an agent like refund-desk. R
 > - A listed skill shows that Gemini CLI found the files. It does not show that a Rook test ran.
 > - Rook's docs do not claim a live end-to-end test in every Gemini CLI version. Your account policy and environment can differ.
 > - There is no headless way on this page to confirm that Gemini CLI loaded the skill.
-> - The skill text can be older than Rook 0.1.30. Where it disagrees with these docs, these docs win: see the [command reference](/support/docs/agent-assurance-command-reference/).
+> - The `0.1.28` skill text does not mention `--total` or `rook migrate`. Send the [correction prompt](/support/docs/rook-coding-agents/#correct-the-skill) first. Where the skill disagrees with these docs, these docs win.
 
 <GithubSamplesCard />
 
@@ -48,7 +48,7 @@ The [public Rook installer](https://github.com/LambdaTest/rook/tree/main/skill-i
 npx @testmuai/rook-skill@latest install --agent gemini-cli
 ```
 
-**Expect:** exit code `0`. stdout: one line that starts with `Installed v` and names `gemini-cli`. File: `~/.gemini/skills/rook/VERSION` holds the installed skill version.
+**Expect:** exit code `0`. stdout: one line that starts with `Installed v` and names `gemini-cli`.
 
 Gemini CLI can find a second copy. A `rook` skill in `.agents/skills` or `~/.agents/skills` wins over the `.gemini` copy at the same level. The installer's Codex target writes `~/.agents/skills/rook/`. List any other copies:
 
@@ -94,6 +94,14 @@ test -f ~/.gemini/skills/rook/SKILL.md && test -d ~/.gemini/skills/rook/referenc
 ```
 
 **Expect:** exit code `0`.
+
+Print the installed skill version:
+
+```bash
+cat ~/.gemini/skills/rook/VERSION
+```
+
+**Expect:** exit code `0`. stdout: the version from step 1, `0.1.28` or newer.
 
 In Gemini CLI, you should see `rook` in the output of `/skills list`.
 
