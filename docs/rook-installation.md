@@ -4,7 +4,7 @@ toc_max_heading_level: 2
 title: Install Rook
 hide_title: false
 sidebar_label: Install
-description: Install a pinned Rook CLI on macOS, Linux or Windows, check it, update it, and learn when the service refuses an old version.
+description: Install the Rook CLI on macOS, Linux or Windows, check it, update it, and learn when the service refuses an old version.
 keywords:
   - install rook cli
   - rook homebrew
@@ -35,7 +35,7 @@ import ThemedImage from '@theme/ThemedImage';
       "@id": "https://www.testmuai.com/support/docs/rook-installation/"
     },
     "headline": "Install Rook",
-    "description": "Install a pinned Rook CLI on macOS, Linux or Windows, check it, update it, and learn when the service refuses an old version.",
+    "description": "Install the Rook CLI on macOS, Linux or Windows, check it, update it, and learn when the service refuses an old version.",
     "url": "https://www.testmuai.com/support/docs/rook-installation/",
     "image": {
       "@type": "ImageObject",

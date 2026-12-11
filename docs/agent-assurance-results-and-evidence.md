@@ -93,7 +93,7 @@ Rook shows you the evidence behind every verdict, and says so when it could not 
 | **Needs** | A shell and `jq`. The viewers need a browser. Nothing here needs the interactive terminal. |
 | **Applies to** | The current Rook release. Check yours with `rook --version`. |
 | **Spends credits** | Reading results: No. `rook report --rca` and every `rook run`: Yes. |
-| **Calls your agent** | Reading results: No. A `rook run` that includes the `execute` phase: Yes. Rook does not undo what the agent does. Use a test target. |
+| **Calls your agent** | Reading results: No. A `rook run` that includes the `execute` phase: Yes. `rook profile fix`, which one fix on this page uses: Yes. Rook does not undo what the agent does. Use a test target. |
 
 > **What this cannot tell you**
 > - A reply that claims an action is **Unable to Verify**, not Fail, when no matching tool call was seen. That does not change the exit code.
@@ -279,7 +279,7 @@ Each `Unable to Verify` verdict has one `unverifiable_reason`. It is only in `sc
 | `unverifiable_reason` | Meaning | Owner group | Next command |
 |---|---|---|---|
 | `agent_never_ran` | No usable reply: a timeout, a failed call, a refusal or an empty reply. | `agent` | Fix the agent or its credentials, then [rerun the scenario](#a-scenario-failed). |
-| `not_observable` | Rook cannot see what a criterion is about, such as tool calls or a file. | `scenario` | `rook profile fix "<profile-id>" --what "Return the tool calls the agent made as calls." --yes`, then rerun the scenario. This spends credits. |
+| `not_observable` | Rook cannot see what a criterion is about, such as tool calls or a file. | `scenario` | `rook profile fix "<profile-id>" --what "Return the tool calls the agent made as calls." --yes`, then rerun the scenario. This spends credits and calls your agent. |
 | `undecidable` | The judge could not decide from what it was given. | `harness` (Rook's own side) | [Judge the run again](#a-scenario-is-unable-to-verify). |
 
 For an adversarial scenario, `execution_state` sets the owner first. See [Adversarial results](#adversarial-results).
