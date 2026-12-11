@@ -82,7 +82,7 @@ The response returns the ID that you reference in your capabilities:
 
 The file is validated before it is stored. If it cannot be parsed as a certificate, the upload is rejected immediately instead of failing later on a device.
 
-You can also upload and manage certificates from the **Certificates** section of the App Testing dashboard. Certificates uploaded there are also available to your automation sessions. See [Certificate Injection on Real Devices](/support/docs/certificate-injection-on-realdevice/) for details.
+You can also upload and manage certificates from the **Certificates** section of the App Testing dashboard. Certificates uploaded there are also available to your automation sessions. See [Certificate Injection on Real Devices](https://www.testmuai.com/support/docs/certificate-injection-on-realdevice/) for details.
 
 ## Step 2: Set the `customCertificates` Capability
 
@@ -250,8 +250,8 @@ No. Certificates are installed for a specific session on a specific device, and 
 
 ## Additional Links
 
-- [Certificate Injection on Real Devices (Manual App Testing)](/support/docs/certificate-injection-on-realdevice/)
-- [Desired Capabilities in Appium](/support/docs/desired-capabilities-in-appium/)
-- [Uploading Files and Media on Real Devices](/support/docs/upload-media/)
+- [Certificate Injection on Real Devices (Manual App Testing)](https://www.testmuai.com/support/docs/certificate-injection-on-realdevice/)
+- [Desired Capabilities in Appium](https://www.testmuai.com/support/docs/desired-capabilities-in-appium/)
+- [Uploading Files and Media on Real Devices](https://www.testmuai.com/support/docs/upload-media/)
 
 Need help with something this page does not cover, such as an unlisted certificate format, more than three certificates in a session, or a failed installation? Reach out to our **[24×7 Chat Support]** or email **support@testmuai.com**.

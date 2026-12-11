@@ -72,6 +72,6 @@ You can run your script on any supported browser and OS combination. Specify the
 
 Continue with the guides below to configure and expand your Playwright runs on TestMu AI.
 
-- [Set up the Playwright test execution environment](/support/docs/playwright-test-execution-setup/) covers capabilities for browsers, resolution, and debugging.
-- [Configure Playwright capabilities](/support/docs/playwright-test-execution-setup/) documents the full capability reference.
-- [Use Playwright agent skills](/support/docs/playwright-agent-skills/) extends your runs with agent-based testing.
+- [Set up the Playwright test execution environment](https://www.testmuai.com/support/docs/playwright-test-execution-setup/) covers capabilities for browsers, resolution, and debugging.
+- [Configure Playwright capabilities](https://www.testmuai.com/support/docs/playwright-test-execution-setup/) documents the full capability reference.
+- [Use Playwright agent skills](https://www.testmuai.com/support/docs/playwright-agent-skills/) extends your runs with agent-based testing.

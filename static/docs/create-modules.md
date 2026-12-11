@@ -32,7 +32,7 @@ Don't worry if you don't have all the details now; you can always edit or add th
 
  You must provide **Module name** & create at **least one test step** to be able to create a new module.
 
-Only modules that are **not linked to any test cases** can be deleted. If a module is used in one or more test cases, the delete option is disabled. See [Delete a Module](/support/docs/kane-ai-modules/#delete-a-module).
+Only modules that are **not linked to any test cases** can be deleted. If a module is used in one or more test cases, the delete option is disabled. See [Delete a Module](https://www.testmuai.com/support/docs/kane-ai-modules/#delete-a-module).
 
 ## 2. Update Module
 Modules support duplication, editing and versioning; however, a new version is only triggered when specific fields are edited.
@@ -41,7 +41,7 @@ Modules support duplication, editing and versioning; however, a new version is o
 
  Only **Test Step** or **Expected Outcome** updation will create a new version of the module.
 
-In the Classic experience, for modules authored in KaneAI, steps that create or store a variable and If-Else or While Loop blocks cannot be edited, deleted, or reordered from the Modules page. Edit them from the KaneAI test case the module was authored from. Steps that only use a variable, parameter, or secret can be edited. See [Variables, Parameters, and Secrets in Manual Test Cases and Modules](/support/docs/test-manager-variables-parameters-secrets/).
+In the Classic experience, for modules authored in KaneAI, steps that create or store a variable and If-Else or While Loop blocks cannot be edited, deleted, or reordered from the Modules page. Edit them from the KaneAI test case the module was authored from. Steps that only use a variable, parameter, or secret can be edited. See [Variables, Parameters, and Secrets in Manual Test Cases and Modules](https://www.testmuai.com/support/docs/test-manager-variables-parameters-secrets/).
 
 ## 3. Module Versions
 
@@ -65,7 +65,7 @@ From there, you'll be able to select and import the specific module you need.
 
  Keep in mind that only modules already linked with your project will be available for import.
 
-In the Classic experience, modules that contain If-Else blocks or While Loops run only in KaneAI test cases. Modules that use variables, parameters, or secrets can be added to manual test cases, and their references are kept. See [Add a Module With References to a Manual Test Case](/support/docs/test-manager-variables-parameters-secrets/#add-a-module-with-references-to-a-manual-test-case).
+In the Classic experience, modules that contain If-Else blocks or While Loops run only in KaneAI test cases. Modules that use variables, parameters, or secrets can be added to manual test cases, and their references are kept. See [Add a Module With References to a Manual Test Case](https://www.testmuai.com/support/docs/test-manager-variables-parameters-secrets/#add-a-module-with-references-to-a-manual-test-case).
 
 The **Add Module** dialog lists the modules available to the test case and selects the first one by default. When the selected module contains an If-Else block or a While Loop, the dialog shows *This module can't be imported as it contains a few specific KaneAI instructions* and **Add in step** stays disabled. **Edit Module** is locked for the same module.
 

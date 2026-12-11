@@ -213,7 +213,7 @@ for (const item of elements) {
 
 ## Related Docs
 
-- [Selenium Hooks](/support/docs/selenium-visual-regression/)
-- [Hooks Layout + Full Page](/support/docs/smartui-hooks-layout-fullpage-smartignore/)
-- [Handle Dynamic Data](/support/docs/smartui-handle-dynamic-data/)
-- [SmartUI Troubleshooting Guide](/support/docs/smartui-troubleshooting-guide/)
+- [Selenium Hooks](https://www.testmuai.com/support/docs/selenium-visual-regression/)
+- [Hooks Layout + Full Page](https://www.testmuai.com/support/docs/smartui-hooks-layout-fullpage-smartignore/)
+- [Handle Dynamic Data](https://www.testmuai.com/support/docs/smartui-handle-dynamic-data/)
+- [SmartUI Troubleshooting Guide](https://www.testmuai.com/support/docs/smartui-troubleshooting-guide/)

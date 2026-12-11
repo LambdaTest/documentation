@@ -128,6 +128,6 @@ Your test results, including video, network logs, and command-by-command executi
 
 Continue with these related guides:
 
-- [Run Your Playwright Tests With JavaScript on TestMu AI](/support/docs/javascript-with-playwright/)
-- [Configure Playwright Capabilities for the TestMu AI Grid](/support/docs/playwright-test-execution-setup/)
-- [Get Started With Playwright Testing on TestMu AI](/support/docs/playwright-testing/)
+- [Run Your Playwright Tests With JavaScript on TestMu AI](https://www.testmuai.com/support/docs/javascript-with-playwright/)
+- [Configure Playwright Capabilities for the TestMu AI Grid](https://www.testmuai.com/support/docs/playwright-test-execution-setup/)
+- [Get Started With Playwright Testing on TestMu AI](https://www.testmuai.com/support/docs/playwright-testing/)

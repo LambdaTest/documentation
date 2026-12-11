@@ -84,5 +84,5 @@ The  features are available for limited users only. If you wish to try them out,
 
 ## Related analytics guides
 
-- [Build insights](/support/docs/analytics-build-insights/) — analyze build-level trends and outcomes across your test runs.
-- [Dashboard settings](/support/docs/analytics-dashboard-settings/) — configure and personalize your analytics dashboards.
+- [Build insights](https://www.testmuai.com/support/docs/analytics-build-insights/) — analyze build-level trends and outcomes across your test runs.
+- [Dashboard settings](https://www.testmuai.com/support/docs/analytics-dashboard-settings/) — configure and personalize your analytics dashboards.

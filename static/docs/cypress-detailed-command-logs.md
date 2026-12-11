@@ -160,12 +160,12 @@ installLogsCollector()
 
 After your Cypress tests run, open the test details page to inspect the captured command output. View the detailed command logs in the **Detailed Command Logs** tab on that page.
 
-To download these logs alongside screenshots and videos, see [how to download Cypress artefacts](/support/docs/download-artefacts-cypress/).
+To download these logs alongside screenshots and videos, see [how to download Cypress artefacts](https://www.testmuai.com/support/docs/download-artefacts-cypress/).
 
 ## Related Cypress Guides
 
 Continue with the guides below to download and report on your Cypress runs on TestMu AI.
 
-- [Download Cypress reports and artefacts](/support/docs/download-artefacts-cypress/) retrieves command logs, screenshots, and other test artefacts from the dashboard.
-- [Generate Cypress Mochawesome reports](/support/docs/cypress-mochaawesome-report/) creates consolidated HTML reports for your Cypress test runs.
-- [Reference the Cypress CLI commands](/support/docs/cypress-cli-commands/) documents the CLI flags for running Cypress tests on TestMu AI.
+- [Download Cypress reports and artefacts](https://www.testmuai.com/support/docs/download-artefacts-cypress/) retrieves command logs, screenshots, and other test artefacts from the dashboard.
+- [Generate Cypress Mochawesome reports](https://www.testmuai.com/support/docs/cypress-mochaawesome-report/) creates consolidated HTML reports for your Cypress test runs.
+- [Reference the Cypress CLI commands](https://www.testmuai.com/support/docs/cypress-cli-commands/) documents the CLI flags for running Cypress tests on TestMu AI.

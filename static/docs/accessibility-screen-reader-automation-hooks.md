@@ -8,13 +8,13 @@ The hooks are language-agnostic. Anything that can call `executeScript` on an Ap
 
 ## When to use this
 
-Use Executor Hooks when you need a **deterministic pass or fail** on specific controls or flows: the primary button on every screen speaks a sensible name, a form field announces its label and error, a checkout flow can be completed with screen reader navigation alone, and the traversal order on a critical screen has not regressed. For broad, assertion-free coverage across the whole suite, use [Auto Report](/support/docs/accessibility-screen-reader-automation-auto-report/). Both can run in the same session.
+Use Executor Hooks when you need a **deterministic pass or fail** on specific controls or flows: the primary button on every screen speaks a sensible name, a form field announces its label and error, a checkout flow can be completed with screen reader navigation alone, and the traversal order on a critical screen has not regressed. For broad, assertion-free coverage across the whole suite, use [Auto Report](https://www.testmuai.com/support/docs/accessibility-screen-reader-automation-auto-report/). Both can run in the same session.
 
 ## Prerequisites
 
 - An Appium test project targeting TestMu AI **real devices** (Android 11 or later, iOS 15 or later).
 - `LT_USERNAME` / `LT_ACCESS_KEY` available to the process.
-- Screen Reader Automation enabled for your organization. See [Screen Reader Automation (Overview)](/support/docs/accessibility-screen-reader-automation/#supported-platforms).
+- Screen Reader Automation enabled for your organization. See [Screen Reader Automation (Overview)](https://www.testmuai.com/support/docs/accessibility-screen-reader-automation/#supported-platforms).
 - The screen reader capability for your platform set on the session, as shown below. It makes sure a device that supports screen reader control is allocated.
 
 ## Capabilities
@@ -101,7 +101,7 @@ const capabilities = {
 };
 ```
 
-To also generate a Screen Reader Report in the same session, add the `screenReader` block from [Auto Report](/support/docs/accessibility-screen-reader-automation-auto-report/#capabilities-reference) next to these keys.
+To also generate a Screen Reader Report in the same session, add the `screenReader` block from [Auto Report](https://www.testmuai.com/support/docs/accessibility-screen-reader-automation-auto-report/#capabilities-reference) next to these keys.
 
 ## Executor contract
 
@@ -430,13 +430,13 @@ driver.executeScript("lambda_executor: {\"action\": \"voiceOverToggle\", \"argum
 - **Wait for a stable screen before a gesture.** Spinners and animations change what receives focus. Put your explicit waits before the first screen reader command on each screen.
 - **Assert on `spokenOutput`, not on `text`.** The spoken output is what a user hears. It includes role, state and hint, which is exactly what static rules miss.
 - **Prefer `screenReaderSpokenDescription` for single controls.** It does not move focus, so it can be called in any order without affecting a traversal check.
-- **Keep traversal checks short.** Assert the order of the five or six controls that matter on a screen rather than walking every element. Long walks are what [Auto Report](/support/docs/accessibility-screen-reader-automation-auto-report/) is for.
+- **Keep traversal checks short.** Assert the order of the five or six controls that matter on a screen rather than walking every element. Long walks are what [Auto Report](https://www.testmuai.com/support/docs/accessibility-screen-reader-automation-auto-report/) is for.
 - **Disable the screen reader in a `finally` block.** If an assertion fails mid-check, the rest of the test still runs without TalkBack or VoiceOver slowing it down.
 - **Use the same gesture names on both platforms.** Write the check once and swap only the action names (`screenReader` / `voiceOverToggle`, `screenReaderGesture` / `voiceOverGesture`) per platform.
 
 ## Combining with Auto Report
 
-Executor Hooks and [Auto Report](/support/docs/accessibility-screen-reader-automation-auto-report/) can be enabled in the same session. Set both the platform capability (`screenReaderAutomation.talkBack` or `screenReaderAutomation.voiceover`) and the `screenReader` block with `autoReport: true`. Your executor calls control the screen reader as described here, and the report is still generated for every screen the test reaches. The gestures your script performs do not add extra entries to the report.
+Executor Hooks and [Auto Report](https://www.testmuai.com/support/docs/accessibility-screen-reader-automation-auto-report/) can be enabled in the same session. Set both the platform capability (`screenReaderAutomation.talkBack` or `screenReaderAutomation.voiceover`) and the `screenReader` block with `autoReport: true`. Your executor calls control the screen reader as described here, and the report is still generated for every screen the test reaches. The gestures your script performs do not add extra entries to the report.
 
 ## Troubleshooting
 
@@ -445,15 +445,15 @@ Executor Hooks and [Auto Report](/support/docs/accessibility-screen-reader-autom
 | Hook returns an entitlement error | Screen Reader Automation is not enabled for your organization. Contact support. |
 | Hook returns *"Screen reader is not enabled for this session."* | Call `screenReader` or `voiceOverToggle` with `enable: "true"` before other commands, and make sure `accessibility: true` and the platform capability are in `LT:Options`. |
 | Gesture returns the same element every time | Focus is at the end of the list or inside a container that needs `scroll_down` first. Check `spokenOutput` to confirm where focus is. |
-| Spoken output is empty for an element that has a label | The element may not be focusable by the screen reader, so it is skipped. Check the `properties` in the response and the [rule repository](/support/docs/accessibility-android-rule-repository/) guidance for focusable containers. |
+| Spoken output is empty for an element that has a label | The element may not be focusable by the screen reader, so it is skipped. Check the `properties` in the response and the [rule repository](https://www.testmuai.com/support/docs/accessibility-android-rule-repository/) guidance for focusable containers. |
 | iOS session cannot be allocated | The `screenReaderAutomation.voiceover` capability requires a device that supports VoiceOver control. Widen the device or OS selection, or ask support which devices in your pool support it. |
 | Command fails with a platform mismatch error | The action name belongs to the other platform. Use `screenReader*` actions on Android and `voiceOver*` / `getVoiceOverElement` on iOS. |
 
 ## Related docs
 
-- [Screen Reader Automation (Overview)](/support/docs/accessibility-screen-reader-automation/)
-- [Screen Reader Automation: Auto Report](/support/docs/accessibility-screen-reader-automation-auto-report/)
-- [Native App Automation Appium (Overview)](/support/docs/accessibility-native-app-automation-test/)
-- [Appium TestNG](/support/docs/accessibility-appium-testng/)
-- [Appium WebdriverIO](/support/docs/accessibility-appium-webdriverio/)
-- [Lambda Hooks for Appium](/support/docs/appium-testmu-hooks/)
+- [Screen Reader Automation (Overview)](https://www.testmuai.com/support/docs/accessibility-screen-reader-automation/)
+- [Screen Reader Automation: Auto Report](https://www.testmuai.com/support/docs/accessibility-screen-reader-automation-auto-report/)
+- [Native App Automation Appium (Overview)](https://www.testmuai.com/support/docs/accessibility-native-app-automation-test/)
+- [Appium TestNG](https://www.testmuai.com/support/docs/accessibility-appium-testng/)
+- [Appium WebdriverIO](https://www.testmuai.com/support/docs/accessibility-appium-webdriverio/)
+- [Lambda Hooks for Appium](https://www.testmuai.com/support/docs/appium-testmu-hooks/)

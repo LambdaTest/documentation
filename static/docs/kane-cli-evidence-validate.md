@@ -61,5 +61,5 @@ If a pack will not open in the viewer, validate it. An unsealed pack, for exampl
 
 ## Next steps
 
-- [Merging packs](/support/docs/kane-cli-evidence-merge/) — combine several runs into one file.
-- [The .evidence format](/support/docs/kane-cli-evidence-format/) — what the profiles mean.
+- [Merging packs](https://www.testmuai.com/support/docs/kane-cli-evidence-merge/) — combine several runs into one file.
+- [The .evidence format](https://www.testmuai.com/support/docs/kane-cli-evidence-format/) — what the profiles mean.

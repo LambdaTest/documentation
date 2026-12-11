@@ -50,7 +50,7 @@ The sections below describe every available option in detail.
 | `stealthConfig.randomizeViewport` | `boolean` | `true` | Add ±20px jitter to viewport |
 | `stealthConfig.skipFingerprintInjection` | `boolean` | `false` | Disable all stealth |
 
-→ Learn more: [Avoid bot detection with Stealth Mode](/support/docs/browser-cloud-stealth/)
+→ Learn more: [Avoid bot detection with Stealth Mode](https://www.testmuai.com/support/docs/browser-cloud-stealth/)
 
 ## Persistence Options
 

@@ -30,7 +30,7 @@ interface SessionContext {
 
 You need an active session with a connected page before you can extract or
 inject context. If you have not set that up yet, see
-[Connect to a session](/support/docs/connect-to-session/).
+[Connect to a session](https://www.testmuai.com/support/docs/connect-to-session/).
 
 ## Framework Agnostic
 
@@ -129,4 +129,4 @@ await page2.goto('https://app.example.com/dashboard');
 
 The Context Service transfers state **within a single script run** (in memory).
 If you need state to persist **across separate script runs** (on disk), use the
-[Profiles for persistent state](/support/docs/browser-cloud-profiles/) instead.
+[Profiles for persistent state](https://www.testmuai.com/support/docs/browser-cloud-profiles/) instead.

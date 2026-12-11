@@ -7,21 +7,21 @@ CSV import in Test Manager allows seamless import of existing test cases from va
 A CSV import can do two things:
 
 - **Create new test cases** — the behaviour when no match key is chosen. Every row becomes a new test case.
-- **Update existing test cases** — choose a **match key** while mapping fields, and Test Manager uses it to check each row against the test cases that already exist in the project or folder you're importing into. Rows that match update the existing test case in place instead of creating a duplicate, and each change is saved as a [new version](/support/docs/test-case-versioning/), so nothing is overwritten silently.
+- **Update existing test cases** — choose a **match key** while mapping fields, and Test Manager uses it to check each row against the test cases that already exist in the project or folder you're importing into. Rows that match update the existing test case in place instead of creating a duplicate, and each change is saved as a [new version](https://www.testmuai.com/support/docs/test-case-versioning/), so nothing is overwritten silently.
 
 This lets you keep a spreadsheet as the source of truth for your suite: export your test cases, edit them in bulk, and re-import the same file to push the changes back.
 
 **Keep a spreadsheet in sync with Test Manager**
-The most reliable loop is **export → edit → re-import**. An [exported CSV](/support/docs/export-test-cases/) already contains the `TestCaseId` column, which is the safest thing to match on.
+The most reliable loop is **export → edit → re-import**. An [exported CSV](https://www.testmuai.com/support/docs/export-test-cases/) already contains the `TestCaseId` column, which is the safest thing to match on.
 
 **Importing Gherkin scenarios?**
-If your scenarios are in a `.feature` file, you don't need to convert them to CSV. [Import the feature file](/support/docs/import-feature-file/) directly, and each scenario becomes a BDD test case.
+If your scenarios are in a `.feature` file, you don't need to convert them to CSV. [Import the feature file](https://www.testmuai.com/support/docs/import-feature-file/) directly, and each scenario becomes a BDD test case.
 
 ## Before you begin
 
 - Your file must be a valid `.csv`, up to **10 MB**. If it's larger, split it into smaller files and import them one after another.
 - To map **Custom Fields**, create the custom fields and link them to the project before starting the import.
-- To import **Jira Tickets**, connect your Jira instance to Test Manager (refer [here](/support/docs/link-jira-issues-with-test-manager/)). If you forget to connect it before starting the import, don't worry, the test cases will automatically link to the appropriate Jira tickets once the integration is set up.
+- To import **Jira Tickets**, connect your Jira instance to Test Manager (refer [here](https://www.testmuai.com/support/docs/link-jira-issues-with-test-manager/)). If you forget to connect it before starting the import, don't worry, the test cases will automatically link to the appropriate Jira tickets once the integration is set up.
 - Updating existing test cases requires permission to edit test cases in that project. Without it, your import can only create new test cases.
 
 ## Steps for Importing Test Cases:
@@ -76,7 +76,7 @@ No match key is selected for you — you have to choose one. If you don't select
 - **Matched nothing** → the row creates a new test case. This includes rows with a blank match key value and rows carrying a Test Case ID that doesn't exist in the scope, so a row is never silently dropped.
 - **Matched more than one** → the row is skipped and nothing is modified. This can only happen when matching on Title.
 - Values are compared after trimming spaces and ignoring letter casing, so `" tc-1358 "` still matches `TC-1358`.
-- Test Case IDs are assigned when a test case is created. If you created test cases through a CSV import, [export them](/support/docs/export-test-cases/) first to get their IDs before your next update import.
+- Test Case IDs are assigned when a test case is created. If you created test cases through a CSV import, [export them](https://www.testmuai.com/support/docs/export-test-cases/) first to get their IDs before your next update import.
 
 ### 3. Map values
 Once you've mapped the CSV headers to Test Manager fields, it's time to map the CSV field values to the selected fields.
@@ -125,7 +125,7 @@ A matched test case is updated only when a **mapped** field's value actually dif
 
 Every test case updated by a CSV import gets a new entry in its **Version History**, exactly like a manual edit. The version carries an auto-generated commit message identifying the import (the file name and date), and you can optionally set a single commit message for the whole import.
 
-All the usual actions apply to these versions — compare, view an older version, and revert. Nothing is ever erased, so an unwanted change can always be rolled back. See [Test Case Versioning](/support/docs/test-case-versioning/) for details.
+All the usual actions apply to these versions — compare, view an older version, and revert. Nothing is ever erased, so an unwanted change can always be rolled back. See [Test Case Versioning](https://www.testmuai.com/support/docs/test-case-versioning/) for details.
 
 ## Troubleshooting
 

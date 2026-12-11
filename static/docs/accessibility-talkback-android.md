@@ -33,5 +33,5 @@ Use TalkBack when validating Android accessibility behavior on mobile devices, e
 
 ## Related docs
 
-- [Screen Reader](/support/docs/screen-reader-on-accessibility/)
-- [Accessibility App Scanner (Overview)](/support/docs/accessibility-app-scanner/)
+- [Screen Reader](https://www.testmuai.com/support/docs/screen-reader-on-accessibility/)
+- [Accessibility App Scanner (Overview)](https://www.testmuai.com/support/docs/accessibility-app-scanner/)

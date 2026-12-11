@@ -106,7 +106,7 @@ export default defineConfig(config);
 - `autoGrantPermissions` (Android) and `autoAcceptAlerts` (iOS) stop permission prompts from blocking the test.
 - On iOS, the sample sets `autoAppLaunch` to `false` so that the app launch done when the session starts is kept, and a permission alert cannot interrupt an extra relaunch.
 
-For every option you can pass, see [Driver options](/support/docs/mobilewright-references/#driver-options).
+For every option you can pass, see [Driver options](https://www.testmuai.com/support/docs/mobilewright-references/#driver-options).
 
 The test itself is plain Mobilewright. It taps through the Proverbial app and asserts that the label changes:
 
@@ -151,7 +151,7 @@ Open the [App Automation dashboard](https://appautomation.lambdatest.com/build) 
 
 */}
 
-For more about the dashboard, see [App Automation Dashboard](/support/docs/app-automation-dashboard/).
+For more about the dashboard, see [App Automation Dashboard](https://www.testmuai.com/support/docs/app-automation-dashboard/).
 
 ## Run your own project
 
@@ -185,7 +185,7 @@ export default defineConfig({
 });
 ```
 
-For app options and device matching, see [Set up your test environment](/support/docs/mobilewright-set-up-test-environment/).
+For app options and device matching, see [Set up your test environment](https://www.testmuai.com/support/docs/mobilewright-set-up-test-environment/).
 
 ## Run tests in parallel
 
@@ -357,10 +357,10 @@ mobilewright:
   # Set LT_USERNAME and LT_ACCESS_KEY as masked CI/CD variables
 ```
 
-Upload your app once at the start of the pipeline and pass the `lt://` app ID through the `TESTMU_APP` or `LT_APP` environment variable. Later jobs can then reuse the same upload. See [Upload your app](/support/docs/mobilewright-set-up-test-environment/#upload-your-app).
+Upload your app once at the start of the pipeline and pass the `lt://` app ID through the `TESTMU_APP` or `LT_APP` environment variable. Later jobs can then reuse the same upload. See [Upload your app](https://www.testmuai.com/support/docs/mobilewright-set-up-test-environment/#upload-your-app).
 
 ## Next steps
 
-- [Set up your test environment](/support/docs/mobilewright-set-up-test-environment/) to manage apps, device selection, and test features.
-- Review every option in the [References](/support/docs/mobilewright-references/).
-- See [known differences](/support/docs/mobilewright-references/#known-differences-from-local-runs) between cloud and local runs before you move a suite over.
+- [Set up your test environment](https://www.testmuai.com/support/docs/mobilewright-set-up-test-environment/) to manage apps, device selection, and test features.
+- Review every option in the [References](https://www.testmuai.com/support/docs/mobilewright-references/).
+- See [known differences](https://www.testmuai.com/support/docs/mobilewright-references/#known-differences-from-local-runs) between cloud and local runs before you move a suite over.

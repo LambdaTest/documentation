@@ -210,10 +210,10 @@ Validated: the page issued 56 network responses over BiDi
 You can view your test results in the TestMu AI Web Automation dashboard.
 
 **Get started faster with ready-made cookbooks**
-The [Browser Cloud agent skills](/support/docs/browser-cloud-skills/) are ready-made cookbooks that teach any AI agent (Claude, Cursor, and other LLM tools) to generate production-grade cloud browser automation for you. Drop the skill into your assistant and it writes integrations like the ones above, so you can get started with Browser Cloud at the earliest.
+The [Browser Cloud agent skills](https://www.testmuai.com/support/docs/browser-cloud-skills/) are ready-made cookbooks that teach any AI agent (Claude, Cursor, and other LLM tools) to generate production-grade cloud browser automation for you. Drop the skill into your assistant and it writes integrations like the ones above, so you can get started with Browser Cloud at the earliest.
 
 ## Related TestMu AI Guides
 
-- [How to run web automation tests with CDP](/support/docs/run-tests-with-chrome-devtools-protocol/) for the Chrome DevTools Protocol path on Chromium browsers.
-- [How to run BiDi tests with the WebdriverIO sample project](/support/docs/selenium-bidi-integration/) for a ready-to-clone repository.
-- [How to run BiDi tests on HyperExecute](/support/docs/hyperexecute-bidi-testing/) to scale BiDi runs across a test matrix.
+- [How to run web automation tests with CDP](https://www.testmuai.com/support/docs/run-tests-with-chrome-devtools-protocol/) for the Chrome DevTools Protocol path on Chromium browsers.
+- [How to run BiDi tests with the WebdriverIO sample project](https://www.testmuai.com/support/docs/selenium-bidi-integration/) for a ready-to-clone repository.
+- [How to run BiDi tests on HyperExecute](https://www.testmuai.com/support/docs/hyperexecute-bidi-testing/) to scale BiDi runs across a test matrix.

@@ -206,10 +206,10 @@ You can see the SmartUI dashboard to view the results. This will help you identi
 
 Now that you've run your first project, explore these resources to enhance your visual testing:
 
-- **Configure Your Project**: Learn about [Project Settings](/support/docs/smartui-project-settings) to customize comparison parameters
-- **Handle Dynamic Content**: See [Handling Dynamic Data](/support/docs/smartui-handle-dynamic-data) for pages with changing content
-- **Manage Baselines**: Understand [Baseline Management](/support/docs/smartui-baseline-management) for effective test comparisons
-- **Troubleshooting**: If you encounter issues, check the [Comprehensive Troubleshooting Guide](/support/docs/smartui-troubleshooting-guide)
+- **Configure Your Project**: Learn about [Project Settings](https://www.testmuai.com/support/docs/smartui-project-settings) to customize comparison parameters
+- **Handle Dynamic Content**: See [Handling Dynamic Data](https://www.testmuai.com/support/docs/smartui-handle-dynamic-data) for pages with changing content
+- **Manage Baselines**: Understand [Baseline Management](https://www.testmuai.com/support/docs/smartui-baseline-management) for effective test comparisons
+- **Troubleshooting**: If you encounter issues, check the [Comprehensive Troubleshooting Guide](https://www.testmuai.com/support/docs/smartui-troubleshooting-guide)
 
 ## Using the SmartUI Agent Skill with TestMu AI
 
@@ -251,9 +251,9 @@ cp -r agent-skills/smartui-skill .cursor/skills/
 
 ## Additional Resources
 
-- [Comprehensive Troubleshooting Guide](/support/docs/smartui-troubleshooting-guide) - Solutions for common issues
-- [Project Settings](/support/docs/smartui-project-settings) - Configure your project settings
-- [Configuration Options](/support/docs/smartui-sdk-config-options) - Learn about all available configuration options
-- [Handling Dynamic Data](/support/docs/smartui-handle-dynamic-data) - Handle pages with dynamic content
-- [Baseline Management](/support/docs/smartui-baseline-management) - Manage your test baselines
-- [SDK Documentation](/support/docs/smartui-selenium-java-sdk) - Framework-specific integration guides
+- [Comprehensive Troubleshooting Guide](https://www.testmuai.com/support/docs/smartui-troubleshooting-guide) - Solutions for common issues
+- [Project Settings](https://www.testmuai.com/support/docs/smartui-project-settings) - Configure your project settings
+- [Configuration Options](https://www.testmuai.com/support/docs/smartui-sdk-config-options) - Learn about all available configuration options
+- [Handling Dynamic Data](https://www.testmuai.com/support/docs/smartui-handle-dynamic-data) - Handle pages with dynamic content
+- [Baseline Management](https://www.testmuai.com/support/docs/smartui-baseline-management) - Manage your test baselines
+- [SDK Documentation](https://www.testmuai.com/support/docs/smartui-selenium-java-sdk) - Framework-specific integration guides

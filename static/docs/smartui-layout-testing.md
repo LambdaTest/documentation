@@ -61,7 +61,7 @@ If you use **SmartUI Hooks** (visual tests through Selenium / Playwright / Cypre
 
 For **`LT:Options`**, you still set **`smartUI.project`** (and `visual`, credentials). **Do not** assume `LT:Options.ignoreType: ['layout']` or similar capability-only snippets alone will enable layout for Hooks; that does not match current supported behavior.
 
-**See:** [SmartUI Hooks - Layout, Full Page, and Smart Ignore](/support/docs/smartui-hooks-layout-fullpage-smartignore/) for Java, JavaScript, and C# hook examples.
+**See:** [SmartUI Hooks - Layout, Full Page, and Smart Ignore](https://www.testmuai.com/support/docs/smartui-hooks-layout-fullpage-smartignore/) for Java, JavaScript, and C# hook examples.
 
 ### 2. Using SmartUI SDK (smartUISnapshot command)
 If you are using the SmartUI SDK (`smartui exec`), you need to set the `ignoreType` option to `"layout"` when taking a specific screenshot within your code:
@@ -120,7 +120,7 @@ smartui_snapshot(driver, "ScreenshotName", options)
 
 Layout comparison as described above applies to the entire capture, so content and color regressions anywhere on the page stop being reported. When only part of the page has dynamic content, draw a **Layout Region** on that area in the SmartUI dashboard instead. Inside the region SmartUI reports structural changes only, and the rest of the capture keeps its normal comparison mode.
 
-Layout Regions work for both web captures and PDF comparisons, and they persist across builds like any other annotated region. For web comparisons they need the DOM to have been recorded at capture time, which SmartUI CLI and SDK captures do automatically. See [Layout Regions](/support/docs/smartui-layout-regions/) for the full workflow.
+Layout Regions work for both web captures and PDF comparisons, and they persist across builds like any other annotated region. For web comparisons they need the DOM to have been recorded at capture time, which SmartUI CLI and SDK captures do automatically. See [Layout Regions](https://www.testmuai.com/support/docs/smartui-layout-regions/) for the full workflow.
 
 ## Known Limitations
 
@@ -173,6 +173,6 @@ describe('Layout Structure Test', () => {
 ## Additional Resources
 
 - [SmartUI SDK Documentation](/docs/smartui-sdk-config-options)
-- [Visual Regression Testing Guide](/support/docs/smart-visual-regression-testing/)
+- [Visual Regression Testing Guide](https://www.testmuai.com/support/docs/smart-visual-regression-testing/)
 - [Comparison Settings Documentation](/docs/test-settings-options)
-- [Hooks: Layout + Full Page + Smart Ignore](/support/docs/smartui-hooks-layout-fullpage-smartignore/)
+- [Hooks: Layout + Full Page + Smart Ignore](https://www.testmuai.com/support/docs/smartui-hooks-layout-fullpage-smartignore/)

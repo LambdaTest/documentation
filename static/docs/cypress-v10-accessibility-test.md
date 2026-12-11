@@ -8,7 +8,7 @@ This guide takes you step-by-step through the process of using TestMu AI's Acces
 
 ## Prerequisites
 
-- Your [TestMu AI Username and Access key](/support/docs/using-environment-variables-for-authentication-credentials/)
+- Your [TestMu AI Username and Access key](https://www.testmuai.com/support/docs/using-environment-variables-for-authentication-credentials/)
 - Setup your local machine as per your testing framework.
 
 ## Step-by-Step Guide to Trigger Your Test

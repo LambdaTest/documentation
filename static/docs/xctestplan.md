@@ -134,6 +134,6 @@ curl --location --request POST "https://mobile-api.lambdatest.com/framework/v1/x
 
 Once you have run your tests, you can view the test execution along with logs. You will be able to see the test cases passing or failing. You can view the same at TestMu AI Automation.
 
-> **NOTE:** You cannot use XCTestPlan and [Filters](/support/docs/speedup-xcui/) simultaneously
+> **NOTE:** You cannot use XCTestPlan and [Filters](https://www.testmuai.com/support/docs/speedup-xcui/) simultaneously
 
-To learn how to use XCTestPlan with sharding in XCUI, refer to the detailed guide in [Sharding for XCUI](/support/docs/sharding-rd-hyperexec/#xctestplan-in-sharding).
+To learn how to use XCTestPlan with sharding in XCUI, refer to the detailed guide in [Sharding for XCUI](https://www.testmuai.com/support/docs/sharding-rd-hyperexec/#xctestplan-in-sharding).

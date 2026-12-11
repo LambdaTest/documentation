@@ -11,7 +11,7 @@ This is the guide to understand our Git Branching with SmartUI projects which ca
 - You must have created an Project on the SmartUI web app.
 
 **Warning**
-This feature is currently supported for only [**StoryBook**](/support/docs/smart-ui-storybook/) projects on the SmartUI platform. Please contact support@testmuai.com for further information or requests.
+This feature is currently supported for only [**StoryBook**](https://www.testmuai.com/support/docs/smart-ui-storybook/) projects on the SmartUI platform. Please contact support@testmuai.com for further information or requests.
 
 The following steps will guide you in running your Git branching Visual Regression test on TestMu AI SmartUI platform:
 

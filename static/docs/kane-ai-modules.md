@@ -57,17 +57,17 @@ Type a **slash (/)** to invoke the command menu and select **Add Module**.
 
 Browse the list of available modules and select the one you need.
 
-Modules that contain If-Else blocks or While Loops can be imported only into KaneAI test cases, not into manual test cases in Test Manager. This applies to the Classic experience. Modules that use variables, parameters, or secrets can be imported into both. See [Importing Modules into Test Cases](/support/docs/create-modules/#importing-modules-into-test-cases).
+Modules that contain If-Else blocks or While Loops can be imported only into KaneAI test cases, not into manual test cases in Test Manager. This applies to the Classic experience. Modules that use variables, parameters, or secrets can be imported into both. See [Importing Modules into Test Cases](https://www.testmuai.com/support/docs/create-modules/#importing-modules-into-test-cases).
 
 ### Step 3: Execute
 
-Click **Add in Queue** to execute the module's test steps. The steps run automatically as part of the test. Any step that has not run yet carries the **Queued** status until it does — see [Step Statuses](/support/docs/kaneai-authoring-session/#step-statuses).
+Click **Add in Queue** to execute the module's test steps. The steps run automatically as part of the test. Any step that has not run yet carries the **Queued** status until it does — see [Step Statuses](https://www.testmuai.com/support/docs/kaneai-authoring-session/#step-statuses).
 
 ## Include a Network Assertion in a Module
 
-A [Network Logs Assertion](/support/docs/kane-ai-network-assertions/) can be included in a module, so a network-layer check you author once is reused across every test that imports the module instead of being re-authored in each one.
+A [Network Logs Assertion](https://www.testmuai.com/support/docs/kane-ai-network-assertions/) can be included in a module, so a network-layer check you author once is reused across every test that imports the module instead of being re-authored in each one.
 
-Available on **Desktop Web**, **Mobile Web**, and **Mobile App** sessions in the Classic experience. On Mobile Web and Mobile App, enable **Capture Network Logs** before starting the session, as described in [Network Logs Assertions](/support/docs/kane-ai-network-assertions/).
+Available on **Desktop Web**, **Mobile Web**, and **Mobile App** sessions in the Classic experience. On Mobile Web and Mobile App, enable **Capture Network Logs** before starting the session, as described in [Network Logs Assertions](https://www.testmuai.com/support/docs/kane-ai-network-assertions/).
 
 ### Select the Assertion
 
@@ -101,10 +101,10 @@ A module is a **labelled group of ordinary steps**, not a single execution unit.
 
 - **Steps inside a module run individually.** Run This Step, Run From Here, and Run Till Here all work on them, and a run range may start or end inside a module.
 - **The cursor moves freely inside a module.** You can place it between any two internal steps and insert a new step there.
-- **Editing inside a module updates the module.** Adding, editing, or reordering steps creates a new module version, following normal [versioning](/support/docs/kaneai-modules-versions-and-enhancement/) behavior.
+- **Editing inside a module updates the module.** Adding, editing, or reordering steps creates a new module version, following normal [versioning](https://www.testmuai.com/support/docs/kaneai-modules-versions-and-enhancement/) behavior.
 - **A module cannot contain another module.**
 
-For how this compares with the other block types, see [Blocks run as a unit](/support/docs/kaneai-authoring-session/#blocks-run-as-a-unit).
+For how this compares with the other block types, see [Blocks run as a unit](https://www.testmuai.com/support/docs/kaneai-authoring-session/#blocks-run-as-a-unit).
 
 ## Edit a Module
 
@@ -112,7 +112,7 @@ Click on an existing module from the Module listing page to modify its steps or 
 
 Editing a step opens it inline, where you can change the test step and its expected outcome. **Update** applies the change to the step, and the module header then shows an **Unsaved changes** label. Click **Save Changes** to commit them, or **Discard** to drop them.
 
-When you save changes to a module, a new version is created automatically. See [Versioning and Enhancements](/support/docs/kaneai-modules-versions-and-enhancement/) for details on how version history works.
+When you save changes to a module, a new version is created automatically. See [Versioning and Enhancements](https://www.testmuai.com/support/docs/kaneai-modules-versions-and-enhancement/) for details on how version history works.
 
 ### Editing Restrictions
 
@@ -126,7 +126,7 @@ Some steps carry a **Read-Only** label on the module's step listing. Editing, de
 
 Hovering the edit icon on one of these steps shows *Editing Kane instructions is not allowed*.
 
-These steps are part of a larger flow. A variable step feeds values to later steps, and a control flow block carries branches and nested steps that must change together. To modify them, open the test case the module was authored from, make the change there, and save. The module receives a new version automatically. All other steps can be edited, deleted, and reordered as usual, including steps that only use a variable, parameter, or secret. See [Edit Module Steps That Use References](/support/docs/test-manager-variables-parameters-secrets/#edit-module-steps-that-use-references).
+These steps are part of a larger flow. A variable step feeds values to later steps, and a control flow block carries branches and nested steps that must change together. To modify them, open the test case the module was authored from, make the change there, and save. The module receives a new version automatically. All other steps can be edited, deleted, and reordered as usual, including steps that only use a variable, parameter, or secret. See [Edit Module Steps That Use References](https://www.testmuai.com/support/docs/test-manager-variables-parameters-secrets/#edit-module-steps-that-use-references).
 
 Modules authored in a KaneAI session also show an **Author Module to Update Test Cases** banner on the Linked Test Cases tab, noting that linked test cases are updated by authoring and validating the module in a KaneAI session.
 
@@ -192,7 +192,7 @@ Each module should represent a **single, cohesive workflow** (e.g., login, check
 
 ### Use Variables and Parameters
 
-Instead of hard-coding values like usernames, URLs, or test data into module steps, use **variables** and **parameters**. This lets you reuse the same module across different test scenarios by passing in different data at execution time. You can also insert and create these references while editing a module on the Modules page. See [Variables, Parameters, and Secrets in Manual Test Cases and Modules](/support/docs/test-manager-variables-parameters-secrets/).
+Instead of hard-coding values like usernames, URLs, or test data into module steps, use **variables** and **parameters**. This lets you reuse the same module across different test scenarios by passing in different data at execution time. You can also insert and create these references while editing a module on the Modules page. See [Variables, Parameters, and Secrets in Manual Test Cases and Modules](https://www.testmuai.com/support/docs/test-manager-variables-parameters-secrets/).
 
 ### Write Clear Descriptions
 
@@ -200,6 +200,6 @@ Add a meaningful description to every module so other team members understand wh
 
 ## Related Guides
 
-- [Versioning and Enhancements](/support/docs/kaneai-modules-versions-and-enhancement/): Track changes, compare versions, and revert modules
-- [Bulk Module Update](/support/docs/kaneai-bulk-module-update/): Update a module version across multiple test cases in one action
-- [Authoring Session](/support/docs/kaneai-authoring-session/): Session states, the cursor, and how steps are run and verified
+- [Versioning and Enhancements](https://www.testmuai.com/support/docs/kaneai-modules-versions-and-enhancement/): Track changes, compare versions, and revert modules
+- [Bulk Module Update](https://www.testmuai.com/support/docs/kaneai-bulk-module-update/): Update a module version across multiple test cases in one action
+- [Authoring Session](https://www.testmuai.com/support/docs/kaneai-authoring-session/): Session states, the cursor, and how steps are run and verified

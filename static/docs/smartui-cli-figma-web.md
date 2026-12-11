@@ -512,18 +512,18 @@ Check Project Type
 - Ensure project is created as **CLI** type
    - Verify project exists in SmartUI dashboard
 If you encounter issues not covered here:
-- Review the [Comprehensive Troubleshooting Guide](/support/docs/smartui-troubleshooting-guide) for detailed solutions
-- Check [Figma CLI Documentation](/support/docs/smartui-cli-figma) for basic Figma workflows
+- Review the [Comprehensive Troubleshooting Guide](https://www.testmuai.com/support/docs/smartui-troubleshooting-guide) for detailed solutions
+- Check [Figma CLI Documentation](https://www.testmuai.com/support/docs/smartui-cli-figma) for basic Figma workflows
 - Visit [TestMu AI Support](https://www.testmuai.com/support/docs/) for additional resources
 - Contact support at support@testmuai.com or use [24/7 Chat Support](https://www.testmuai.com/support/docs/)
 
 ## Additional Resources
 
-- [Comprehensive Troubleshooting Guide](/support/docs/smartui-troubleshooting-guide)
-- [Figma CLI Documentation](/support/docs/smartui-cli-figma)
-- [Figma-App CLI Documentation](/support/docs/smartui-cli-figma-app)
-- [Baseline Management](/support/docs/smartui-baseline-management)
-- [Running Your First Project](/support/docs/smartui-running-your-first-project)
+- [Comprehensive Troubleshooting Guide](https://www.testmuai.com/support/docs/smartui-troubleshooting-guide)
+- [Figma CLI Documentation](https://www.testmuai.com/support/docs/smartui-cli-figma)
+- [Figma-App CLI Documentation](https://www.testmuai.com/support/docs/smartui-cli-figma-app)
+- [Baseline Management](https://www.testmuai.com/support/docs/smartui-baseline-management)
+- [Running Your First Project](https://www.testmuai.com/support/docs/smartui-running-your-first-project)
 - [SmartUI API Documentation](https://www.testmuai.com/support/api-doc/)
 
 ### View SmartUI Results

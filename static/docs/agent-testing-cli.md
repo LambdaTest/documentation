@@ -367,6 +367,6 @@ agent-testing-cli --project PROJECT_ID run \
 
 ## Related TestMu AI Guides
 
-- Learn how [Agent Testing evaluations work](/support/docs/architecture-and-how-evaluation-works/).
-- Learn how to [connect a Chat agent over its API](/support/docs/chat-agent-api-integration/).
+- Learn how [Agent Testing evaluations work](https://www.testmuai.com/support/docs/architecture-and-how-evaluation-works/).
+- Learn how to [connect a Chat agent over its API](https://www.testmuai.com/support/docs/chat-agent-api-integration/).
 - Open the [agent-testing-cli package on PyPI](https://pypi.org/project/agent-testing-cli/).

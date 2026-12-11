@@ -29,15 +29,15 @@ Every stage is a separate command, so you can stop, review, and resume at any po
 
 | Stage | Command | What it does |
 |---|---|---|
-| Capture | [`kane-cli context ingest`](/support/docs/kane-cli-assurance-context/#ingest) | Snapshot requirement documents into a local, content-addressed store (`.context/`) |
-| Extract | [`kane-cli context extract`](/support/docs/kane-cli-assurance-context/#extract) | An agent reads the sources and proposes **use-cases**, citing the exact lines it read |
-| Review | [`kane-cli context review`](/support/docs/kane-cli-assurance-context/#review) | You promote proposals to **trusted**, edit them, or reject them |
-| Design | [`kane-cli design tests`](/support/docs/kane-cli-assurance-design/) | Turn one use-case into acceptance criteria, scenarios, and runnable tests — each test tagged with the criteria it verifies |
-| Review the design | [`kane-cli context review`](/support/docs/kane-cli-assurance-context/#review) | Design output is `derived` too — approve, edit, or reject the generated ACs, scenarios, and tests |
-| Execute | [`kane-cli testmd run`](/support/docs/kane-cli-testmd/), `kane-cli testrun run` | Author and replay the designed tests; every run seals an evidence pack |
-| Measure | [`kane-cli cover`](/support/docs/kane-cli-assurance-coverage/) | Two axes: what a pack **proved** vs what the design still **owes** |
-| Maintain | [`kane-cli maintain`](/support/docs/kane-cli-assurance-maintain/) | Reconcile the suite when a source document changes |
-| Share | [`kane-cli context sync`](/support/docs/kane-cli-assurance-sharing/) | Share the store with your team through a location, a GitHub repository, an S3-compatible bucket, or a folder, with `kane-cli context push`, `kane-cli context pull` and `kane-cli context clone` |
+| Capture | [`kane-cli context ingest`](https://www.testmuai.com/support/docs/kane-cli-assurance-context/#ingest) | Snapshot requirement documents into a local, content-addressed store (`.context/`) |
+| Extract | [`kane-cli context extract`](https://www.testmuai.com/support/docs/kane-cli-assurance-context/#extract) | An agent reads the sources and proposes **use-cases**, citing the exact lines it read |
+| Review | [`kane-cli context review`](https://www.testmuai.com/support/docs/kane-cli-assurance-context/#review) | You promote proposals to **trusted**, edit them, or reject them |
+| Design | [`kane-cli design tests`](https://www.testmuai.com/support/docs/kane-cli-assurance-design/) | Turn one use-case into acceptance criteria, scenarios, and runnable tests — each test tagged with the criteria it verifies |
+| Review the design | [`kane-cli context review`](https://www.testmuai.com/support/docs/kane-cli-assurance-context/#review) | Design output is `derived` too — approve, edit, or reject the generated ACs, scenarios, and tests |
+| Execute | [`kane-cli testmd run`](https://www.testmuai.com/support/docs/kane-cli-testmd/), `kane-cli testrun run` | Author and replay the designed tests; every run seals an evidence pack |
+| Measure | [`kane-cli cover`](https://www.testmuai.com/support/docs/kane-cli-assurance-coverage/) | Two axes: what a pack **proved** vs what the design still **owes** |
+| Maintain | [`kane-cli maintain`](https://www.testmuai.com/support/docs/kane-cli-assurance-maintain/) | Reconcile the suite when a source document changes |
+| Share | [`kane-cli context sync`](https://www.testmuai.com/support/docs/kane-cli-assurance-sharing/) | Share the store with your team through a location, a GitHub repository, an S3-compatible bucket, or a folder, with `kane-cli context push`, `kane-cli context pull` and `kane-cli context clone` |
 
 ## The vocabulary
 
@@ -57,7 +57,7 @@ Every stage is a separate command, so you can stop, review, and resume at any po
 
 kane-cli has two ways to author tests, for two different jobs:
 
-- **[`kane-cli generate`](/support/docs/kane-cli-generate/)** — quick test cases from a plain-language description. One prompt in, scenarios and cases out. Great for exploring coverage of a feature you can describe in a sentence.
+- **[`kane-cli generate`](https://www.testmuai.com/support/docs/kane-cli-generate/)** — quick test cases from a plain-language description. One prompt in, scenarios and cases out. Great for exploring coverage of a feature you can describe in a sentence.
 - **The assurance lifecycle** — tests derived from your actual requirement documents, with every claim cited, every proposal reviewed, and a permanent, auditable link from each test back to the criteria it verifies. Use it when you need to answer "what exactly is covered, and how do we know?"
 
 If you have a PRD and care about coverage accounting, start with assurance. If you want ten good test ideas in a minute, start with `generate`.
@@ -69,7 +69,7 @@ The assurance commands work over a local store in your project directory, create
 - It is **append-only** in everyday use: no command that writes to it deletes or rewrites a record. Edits create new versions, and mistakes are reverted with compensation records. `kane-cli context explain` can replay the full history of any node. The one exception is a sync rebase, which replaces your records after the last shared one with the location's and reapplies your own on top, and every replaced record is kept in a backup.
 - It is **yours and local**: sources, use-cases, designs, and review verdicts live in your project. The extract and design agents run against the KaneAI service using your login and send it what they need to read, but the store they commit to is on your disk, and the store itself goes elsewhere only when you publish it to a location your team shares.
 - **Never merge `.context/` with git.** The store is single-writer, and two branches appending records will corrupt it on the next read. Kane CLI adds `.context/` to your `.gitignore` when it creates the store inside a git repository, and `KANE_CONTEXT_GITIGNORE=0` keeps it out.
-- **Share it through a location**: bind the store to a GitHub repository, an S3-compatible bucket, or a folder on a shared drive, then `kane-cli context push` publishes your records, `kane-cli context pull` takes your teammates', and `kane-cli context clone` gives a new teammate a store of their own. Nothing on a location is ever overwritten or deleted, and when two people change the same thing the disagreement is a decision you answer, never a silent overwrite. See [Sharing the context graph with your team](/support/docs/kane-cli-assurance-sharing/).
+- **Share it through a location**: bind the store to a GitHub repository, an S3-compatible bucket, or a folder on a shared drive, then `kane-cli context push` publishes your records, `kane-cli context pull` takes your teammates', and `kane-cli context clone` gives a new teammate a store of their own. Nothing on a location is ever overwritten or deleted, and when two people change the same thing the disagreement is a decision you answer, never a silent overwrite. See [Sharing the context graph with your team](https://www.testmuai.com/support/docs/kane-cli-assurance-sharing/).
 - `kane-cli context fsck` verifies the whole store; `kane-cli context rebuild` regenerates the read caches from the verified records.
 
 ## What costs credits
@@ -78,8 +78,8 @@ The assurance commands work over a local store in your project directory, create
 
 ## Next steps
 
-- [Building the context graph](/support/docs/kane-cli-assurance-context/) — ingest, extract, review.
-- [Designing tests](/support/docs/kane-cli-assurance-design/) — from a use-case to runnable `*_test.md` files.
-- [Coverage](/support/docs/kane-cli-assurance-coverage/) — proven vs owed, and how designed tests join execution.
-- [Maintaining the suite](/support/docs/kane-cli-assurance-maintain/) — reconcile a changed source.
-- [Automation](/support/docs/kane-cli-assurance-automation/) — running all of this headless in CI or from an agent.
+- [Building the context graph](https://www.testmuai.com/support/docs/kane-cli-assurance-context/) — ingest, extract, review.
+- [Designing tests](https://www.testmuai.com/support/docs/kane-cli-assurance-design/) — from a use-case to runnable `*_test.md` files.
+- [Coverage](https://www.testmuai.com/support/docs/kane-cli-assurance-coverage/) — proven vs owed, and how designed tests join execution.
+- [Maintaining the suite](https://www.testmuai.com/support/docs/kane-cli-assurance-maintain/) — reconcile a changed source.
+- [Automation](https://www.testmuai.com/support/docs/kane-cli-assurance-automation/) — running all of this headless in CI or from an agent.

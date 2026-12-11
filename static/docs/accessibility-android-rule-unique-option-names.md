@@ -10,7 +10,7 @@ Options within the same selection group — radio buttons, tabs, segments — mu
 
 ## What this rule checks
 
-The scanner examines selection groups — radio groups, tabs, segmented pickers — and reports options within the same group that share an identical accessible name. Unlike [Duplicate Accessibility Label](/support/docs/accessibility-android-rule-duplicate-accessibility-label/), which compares elements across the whole screen, this rule looks specifically inside a single selection group, where identically named options make the choice itself meaningless.
+The scanner examines selection groups — radio groups, tabs, segmented pickers — and reports options within the same group that share an identical accessible name. Unlike [Duplicate Accessibility Label](https://www.testmuai.com/support/docs/accessibility-android-rule-duplicate-accessibility-label/), which compares elements across the whole screen, this rule looks specifically inside a single selection group, where identically named options make the choice itself meaningless.
 
 ## Why it matters
 
@@ -33,5 +33,5 @@ A selection group exists to offer a choice. When three radio buttons all announc
 
 ## Related docs
 
-- [Android Rule Repository](/support/docs/accessibility-android-rule-repository/)
-- [Accessibility Issue Remediation Guide](/support/docs/accessibility-issue-remediation-guide/)
+- [Android Rule Repository](https://www.testmuai.com/support/docs/accessibility-android-rule-repository/)
+- [Accessibility Issue Remediation Guide](https://www.testmuai.com/support/docs/accessibility-issue-remediation-guide/)

@@ -49,8 +49,8 @@ SmartUI gives you three ways to compare Figma designs from the CLI. Pick the one
 | What you compare | Use | How it works |
 |---|---|---|
 | A Figma design against an earlier version of the same design | Figma CLI (this page) | Uploads your Figma frames to SmartUI and compares each new upload with the approved baseline, so design changes show up as visual differences. |
-| A Figma design against your website or web app | [Figma-Web CLI](/support/docs/smartui-cli-figma-web) | Uploads your Figma frames as baselines for Chrome, Firefox, Safari and Edge at each frame's viewport, then compares screenshots of your web pages against them. |
-| A Figma design against your native mobile app | [Figma-App CLI](/support/docs/smartui-cli-figma-app) | Uploads your Figma frames as baselines, then compares app screenshots from your Appium tests on real devices against them. Needs an App Automation plan. |
+| A Figma design against your website or web app | [Figma-Web CLI](https://www.testmuai.com/support/docs/smartui-cli-figma-web) | Uploads your Figma frames as baselines for Chrome, Firefox, Safari and Edge at each frame's viewport, then compares screenshots of your web pages against them. |
+| A Figma design against your native mobile app | [Figma-App CLI](https://www.testmuai.com/support/docs/smartui-cli-figma-app) | Uploads your Figma frames as baselines, then compares app screenshots from your Appium tests on real devices against them. Needs an App Automation plan. |
 
 ## Prerequisites for running SmartUI Figma CLI
 
@@ -411,16 +411,16 @@ Check Project Type
 - Ensure project is created as **CLI** type
    - Verify project exists in SmartUI dashboard
 If you encounter issues not covered here:
-- Review the [Comprehensive Troubleshooting Guide](/support/docs/smartui-troubleshooting-guide) for detailed solutions
-- Check [Figma-Web CLI Documentation](/support/docs/smartui-cli-figma-web) for web comparison workflows
+- Review the [Comprehensive Troubleshooting Guide](https://www.testmuai.com/support/docs/smartui-troubleshooting-guide) for detailed solutions
+- Check [Figma-Web CLI Documentation](https://www.testmuai.com/support/docs/smartui-cli-figma-web) for web comparison workflows
 - Visit [TestMu AI Support](https://www.testmuai.com/support/docs/) for additional resources
 - Contact support at support@testmuai.com or use [24/7 Chat Support](https://www.testmuai.com/support/docs/)
 
 ## Additional Resources
 
-- [Comprehensive Troubleshooting Guide](/support/docs/smartui-troubleshooting-guide)
-- [Figma-Web CLI Documentation](/support/docs/smartui-cli-figma-web)
-- [Figma-App CLI Documentation](/support/docs/smartui-cli-figma-app)
-- [Baseline Management](/support/docs/smartui-baseline-management)
-- [Running Your First Project](/support/docs/smartui-running-your-first-project)
+- [Comprehensive Troubleshooting Guide](https://www.testmuai.com/support/docs/smartui-troubleshooting-guide)
+- [Figma-Web CLI Documentation](https://www.testmuai.com/support/docs/smartui-cli-figma-web)
+- [Figma-App CLI Documentation](https://www.testmuai.com/support/docs/smartui-cli-figma-app)
+- [Baseline Management](https://www.testmuai.com/support/docs/smartui-baseline-management)
+- [Running Your First Project](https://www.testmuai.com/support/docs/smartui-running-your-first-project)
 - [SmartUI API Documentation](https://www.testmuai.com/support/api-doc/)

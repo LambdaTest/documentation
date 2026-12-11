@@ -21,14 +21,14 @@ Use this view when you want to understand report shape and severity before drill
 
 ## How to use Issue Summary (onboarding)
 
-1. From **[Navigating the Dashboard](/support/docs/accessibility-testing-navigating-dashboard/)**, open a completed report.
+1. From **[Navigating the Dashboard](https://www.testmuai.com/support/docs/accessibility-testing-navigating-dashboard/)**, open a completed report.
 2. Select **Issue Summary** (or the equivalent tab/panel name in the UI).
 3. Read **severity totals** first. Critical/serious items usually block users or compliance narratives.
 4. Scan **guideline or rule groupings** to see which WCAG themes dominate (contrast, keyboard, forms, ARIA, etc.).
 5. Use **needs-review** and **best-practice** counts to decide how much manual validation you owe before filing engineering tickets.
-6. When a bucket looks actionable, jump to **[All Issues](/support/docs/accessibility-testing-dashboard-all-issues/)** filtered or grouped by that bucket, or open the **[Web Rule Repository](/support/docs/accessibility-web-rule-repository/)** entry for the rule text.
+6. When a bucket looks actionable, jump to **[All Issues](https://www.testmuai.com/support/docs/accessibility-testing-dashboard-all-issues/)** filtered or grouped by that bucket, or open the **[Web Rule Repository](https://www.testmuai.com/support/docs/accessibility-web-rule-repository/)** entry for the rule text.
 
 ## Related docs
 
-- [All Issues](/support/docs/accessibility-testing-dashboard-all-issues/)
-- [Accessibility Score](/support/docs/accessibility-web-score/)
+- [All Issues](https://www.testmuai.com/support/docs/accessibility-testing-dashboard-all-issues/)
+- [Accessibility Score](https://www.testmuai.com/support/docs/accessibility-web-score/)

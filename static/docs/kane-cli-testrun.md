@@ -2,7 +2,7 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-`kane-cli testrun run` executes many authored `_test.md` files as **one execution** — one summary, one exit code, and one sealed [evidence pack](/support/docs/kane-cli-evidence/) for the whole suite.
+`kane-cli testrun run` executes many authored `_test.md` files as **one execution** — one summary, one exit code, and one sealed [evidence pack](https://www.testmuai.com/support/docs/kane-cli-evidence/) for the whole suite.
 
 ```bash
 kane-cli testrun run                                              # every *_test.md under the cwd
@@ -17,7 +17,7 @@ Use `testrun` when you have a suite of committed tests to run together — night
 Members come either from explicit paths (each must end in `_test.md`) or, when no paths are given, from a recursive walk of the current directory. Two filters then apply, in order:
 
 - **`--match <regex>`** — keep tests whose project-relative path matches the regex.
-- **`--tags <list>`** — keep tests whose [`tags:` frontmatter](/support/docs/kane-cli-testmd/#yaml-frontmatter) matches **any** of the given tags (case-insensitive). Repeat the flag or pass a comma-separated list; `--tags smoke,checkout` and `--tags smoke --tags checkout` are equivalent.
+- **`--tags <list>`** — keep tests whose [`tags:` frontmatter](https://www.testmuai.com/support/docs/kane-cli-testmd/#yaml-frontmatter) matches **any** of the given tags (case-insensitive). Repeat the flag or pass a comma-separated list; `--tags smoke,checkout` and `--tags smoke --tags checkout` are equivalent.
 
 Duplicates are removed and the final list runs in a stable order.
 
@@ -63,14 +63,14 @@ Variable offenders get the full receipt instead of a one-line code: every unreso
   Fill the values and run again.
 ```
 
-In agent mode (stdin is not a TTY) the same information arrives as one `error` event with `code: "unresolved_variables"` right after `testrun_plan`. See [Modes of Operation](/support/docs/kane-cli-modes/#unresolved-variables) for the shape.
+In agent mode (stdin is not a TTY) the same information arrives as one `error` event with `code: "unresolved_variables"` right after `testrun_plan`. See [Modes of Operation](https://www.testmuai.com/support/docs/kane-cli-modes/#unresolved-variables) for the shape.
 
 ## Mobile members
 
-A `_test.md` with a mobile [`target:`](/support/docs/kane-cli-testmd/#mobile-target) (`emulator` or `simulator`) is a normal member:
+A `_test.md` with a mobile [`target:`](https://www.testmuai.com/support/docs/kane-cli-testmd/#mobile-target) (`emulator` or `simulator`) is a normal member:
 
-- **On this machine**, the suite drives the emulators and simulators installed here, so the host must be macOS Apple Silicon with the [mobile setup](/support/docs/kane-cli-mobile/#setup) done. Pick the device with `--device-name` and `--os-version` as `kane-cli devices list --target emulator|simulator` prints it, or set `device_name:` and `os_version:` in the file.
-- **On the cloud grid** (`--remote`), the suite runs on a virtual device on a HyperExecute macOS host, so it works from any machine: Linux, Windows, or a Mac with no Xcode or Android Studio. Pick the device from `kane-cli devices list --target emulator|simulator --remote`. One grid job runs one platform, emulator members on one Android version and simulator members on one HyperExecute pool, and a member's local build is uploaded from your machine before dispatch and handed to the grid as an `APP…` id. Everything else is in [Remote Runs](/support/docs/kane-cli-remote-execution/).
+- **On this machine**, the suite drives the emulators and simulators installed here, so the host must be macOS Apple Silicon with the [mobile setup](https://www.testmuai.com/support/docs/kane-cli-mobile/#setup) done. Pick the device with `--device-name` and `--os-version` as `kane-cli devices list --target emulator|simulator` prints it, or set `device_name:` and `os_version:` in the file.
+- **On the cloud grid** (`--remote`), the suite runs on a virtual device on a HyperExecute macOS host, so it works from any machine: Linux, Windows, or a Mac with no Xcode or Android Studio. Pick the device from `kane-cli devices list --target emulator|simulator --remote`. One grid job runs one platform, emulator members on one Android version and simulator members on one HyperExecute pool, and a member's local build is uploaded from your machine before dispatch and handed to the grid as an `APP…` id. Everything else is in [Remote Runs](https://www.testmuai.com/support/docs/kane-cli-remote-execution/).
 
 ```bash
 kane-cli testrun run tests/app/ --device-name "Pixel 7 API 35" --os-version 15    # devices on this machine
@@ -89,9 +89,9 @@ kane-cli testrun run tests/app/ --remote --device-name "Pixel 7" --os-version 14
 | `--dry-run` | Plan + validate only, execute nothing | off |
 | `--retry` | On replay failure, restart with a shrinking replay window | off |
 | `--retry-count <n>` | Max replay restart attempts before a full re-author | `3` |
-| `--bug-detection <mode>` | `off` \| `stop` \| `continue` — see [Configuration](/support/docs/kane-cli-configuration/#bug-detection) | config value |
+| `--bug-detection <mode>` | `off` \| `stop` \| `continue` — see [Configuration](https://www.testmuai.com/support/docs/kane-cli-configuration/#bug-detection) | config value |
 | `--headless` | Run Chrome without a visible window | off |
-| `--remote [backend]` | Dispatch the suite to the cloud grid instead of Chrome or devices on this machine (default backend: `hyper`). Needs `kane-cli plugin install remote-execution`. See [Remote Runs](/support/docs/kane-cli-remote-execution/) | off |
+| `--remote [backend]` | Dispatch the suite to the cloud grid instead of Chrome or devices on this machine (default backend: `hyper`). Needs `kane-cli plugin install remote-execution`. See [Remote Runs](https://www.testmuai.com/support/docs/kane-cli-remote-execution/) | off |
 | `--device-name <name>` | Device for the suite's mobile members: as `kane-cli devices list --target <kind>` prints it locally, or a grid catalog device with `--remote` | member's `device_name:` |
 | `--os-version <version>` | OS version for the mobile members (`14`, `17.5`). On its own, it matches any device running it | member's `os_version:` |
 | `--username <user>` / `--access-key <key>` | Basic auth (skips OAuth) | — |
@@ -119,7 +119,7 @@ Exit `0` means the plan is valid and a real run would proceed; exit `2` means it
 
 At the end of a run you get a suite summary — totals for passed / failed / broken / skipped members and the overall duration — plus one sealed evidence pack covering every member, created directly in `.testmuai/evidence/`.
 
-In a terminal, kane-cli offers to open the pack in the [evidence viewer](/support/docs/kane-cli-evidence-viewing/); in CI it prints the `evidence serve` hint instead. The pack is also published to your project's execution history in Test Manager.
+In a terminal, kane-cli offers to open the pack in the [evidence viewer](https://www.testmuai.com/support/docs/kane-cli-evidence-viewing/); in CI it prints the `evidence serve` hint instead. The pack is also published to your project's execution history in Test Manager.
 
 `--name` sets the run's title — useful for telling nightly runs apart in the dashboard.
 
@@ -138,7 +138,7 @@ In a terminal, kane-cli offers to open the pack in the [evidence viewer](/suppor
 kane-cli testrun run --tags smoke --parallel 4 --headless --on-failure fail-fast
 ```
 
-The exit code gates the pipeline, and `.testmuai/evidence/*.evidence` is a natural CI artifact — a single file per suite run that anyone can drop into the viewer. Full recipes: [CI/CD](/support/docs/kane-cli-cicd/).
+The exit code gates the pipeline, and `.testmuai/evidence/*.evidence` is a natural CI artifact — a single file per suite run that anyone can drop into the viewer. Full recipes: [CI/CD](https://www.testmuai.com/support/docs/kane-cli-cicd/).
 
 ## For agents: NDJSON events
 
@@ -146,7 +146,7 @@ In agent / non-TTY mode, `testrun run` emits its own typed NDJSON events on stdo
 
 ## Next steps
 
-- [Evidence packs](/support/docs/kane-cli-evidence/) — what's in the pack and how to view it.
-- [Writing test.md files](/support/docs/kane-cli-testmd/) — the file format, including `tags:`.
-- [Running test.md files](/support/docs/kane-cli-testmd-running/) — single-test runs, replay, and flags.
-- [CI/CD recipes](/support/docs/kane-cli-cicd/) — pipeline patterns.
+- [Evidence packs](https://www.testmuai.com/support/docs/kane-cli-evidence/) — what's in the pack and how to view it.
+- [Writing test.md files](https://www.testmuai.com/support/docs/kane-cli-testmd/) — the file format, including `tags:`.
+- [Running test.md files](https://www.testmuai.com/support/docs/kane-cli-testmd-running/) — single-test runs, replay, and flags.
+- [CI/CD recipes](https://www.testmuai.com/support/docs/kane-cli-cicd/) — pipeline patterns.

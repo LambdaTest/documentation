@@ -39,7 +39,7 @@ TestMu AI checks the test suite when you start the build. If you send `cucumberO
 
 ### Step 1: Upload your app and test suite
 
-Upload the app and the test suite with the same API. Each upload returns an `app_url` in the format `lt://APP...`. For details, see [Run Espresso tests](/support/docs/getting-started-with-espresso-testing/).
+Upload the app and the test suite with the same API. Each upload returns an `app_url` in the format `lt://APP...`. For details, see [Run Espresso tests](https://www.testmuai.com/support/docs/getting-started-with-espresso-testing/).
 
 {`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" --location --request POST "https://manual-api.lambdatest.com/app/uploadFramework" --form 'appFile=@"<PATH_OF_YOUR_ANDROID_APP>"' --form 'type="espresso-android"'`}
 
@@ -144,7 +144,7 @@ Pass a regular expression. Every scenario whose name matches the expression runs
 
 ## Run Cucumber Tests with HyperExecute
 
-Add `cucumberOptions` under `framework.args` in your HyperExecute YAML file. The fields are the same as in the REST API. For the rest of the YAML and the CLI setup, see [Espresso on HyperExecute](/support/docs/hyperexecute-espresso-testing/).
+Add `cucumberOptions` under `framework.args` in your HyperExecute YAML file. The fields are the same as in the REST API. For the rest of the YAML and the CLI setup, see [Espresso on HyperExecute](https://www.testmuai.com/support/docs/hyperexecute-espresso-testing/).
 
 ```yaml title="hyperexecute.yaml"
 version: "0.2"
@@ -200,7 +200,7 @@ Each shard runs the scenarios that match the job-level `tags` **and** at least o
 
 You can also use the `tags` shard strategy without job-level `cucumberOptions`. Each shard then runs only its own tags.
 
-A Cucumber suite supports only the `tags` shard strategy. You cannot use the `class`, `package`, `annotation` or `size` strategies with `cucumberOptions`. To learn more about shards, see [Sharding Espresso tests](/support/docs/sharding-espresso-rd-hyperexecute/).
+A Cucumber suite supports only the `tags` shard strategy. You cannot use the `class`, `package`, `annotation` or `size` strategies with `cucumberOptions`. To learn more about shards, see [Sharding Espresso tests](https://www.testmuai.com/support/docs/sharding-espresso-rd-hyperexecute/).
 
 ## Download Cucumber Reports
 

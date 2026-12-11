@@ -204,7 +204,7 @@ Your changes will be triggered and deployed.
    - Verify differences are expected
 
 2. Handle dynamic content:
-   - See [Handling Dynamic Data](/support/docs/smartui-handle-dynamic-data)
+   - See [Handling Dynamic Data](https://www.testmuai.com/support/docs/smartui-handle-dynamic-data)
    - Configure ignoreDOM/selectDOM if needed
 
 3. Check deployment timing:
@@ -219,16 +219,16 @@ Your changes will be triggered and deployed.
 
 If you encounter issues not covered here:
 
-- Review the [Comprehensive Troubleshooting Guide](/support/docs/smartui-troubleshooting-guide) for detailed solutions
-- Check [SmartUI Configuration Options](/support/docs/smartui-sdk-config-options) documentation
-- See [Handling Dynamic Data](/support/docs/smartui-handle-dynamic-data) for dynamic content issues
+- Review the [Comprehensive Troubleshooting Guide](https://www.testmuai.com/support/docs/smartui-troubleshooting-guide) for detailed solutions
+- Check [SmartUI Configuration Options](https://www.testmuai.com/support/docs/smartui-sdk-config-options) documentation
+- See [Handling Dynamic Data](https://www.testmuai.com/support/docs/smartui-handle-dynamic-data) for dynamic content issues
 - Visit [TestMu AI Support](https://www.testmuai.com/support/docs/) for additional resources
 - Contact support at support@testmuai.com or use [24/7 Chat Support](https://www.testmuai.com/support/docs/)
 
 ## Additional Resources
 
-- [Comprehensive Troubleshooting Guide](/support/docs/smartui-troubleshooting-guide)
-- [Project Settings](/support/docs/smartui-project-settings) - Configure comparison settings
-- [Baseline Management](/support/docs/smartui-baseline-management) - Learn how to manage baselines
-- [Handling Dynamic Data](/support/docs/smartui-handle-dynamic-data) - Handle dynamic content
-- [Running Your First Project](/support/docs/smartui-running-your-first-project) - Get started with SmartUI
+- [Comprehensive Troubleshooting Guide](https://www.testmuai.com/support/docs/smartui-troubleshooting-guide)
+- [Project Settings](https://www.testmuai.com/support/docs/smartui-project-settings) - Configure comparison settings
+- [Baseline Management](https://www.testmuai.com/support/docs/smartui-baseline-management) - Learn how to manage baselines
+- [Handling Dynamic Data](https://www.testmuai.com/support/docs/smartui-handle-dynamic-data) - Handle dynamic content
+- [Running Your First Project](https://www.testmuai.com/support/docs/smartui-running-your-first-project) - Get started with SmartUI

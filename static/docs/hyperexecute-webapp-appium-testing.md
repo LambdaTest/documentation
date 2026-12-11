@@ -3,17 +3,17 @@
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
 This page outlines how to execute your Appium tests on HyperExecute for WebApps using TestNG with YAML 0.2
-> HyperExecute uses [YAML 0.2](/support/docs/hyperexecute-yaml-version0.2/) to perform the tests using Appium.
+> HyperExecute uses [YAML 0.2](https://www.testmuai.com/support/docs/hyperexecute-yaml-version0.2/) to perform the tests using Appium.
 
 ## Prerequisites
 
 To run the Tests on HyperExecute from your Local System, you are required:
 
-- Your TestMu AI [Username and Access key](/support/docs/hyperexecute-how-to-get-my-username-and-access-key/)
-- [HyperExecute CLI](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/) in order to initiate a test execution Job .
+- Your TestMu AI [Username and Access key](https://www.testmuai.com/support/docs/hyperexecute-how-to-get-my-username-and-access-key/)
+- [HyperExecute CLI](https://www.testmuai.com/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/) in order to initiate a test execution Job .
 - Setup the Environmental Variable
 - Ensure you have Appium’s [Java client library](https://github.com/appium/java-client) installed.
-- [HyperExecute YAML](/support/docs/hyperexecute-yaml-version0.2/) file which contains all the necessary instructions.
+- [HyperExecute YAML](https://www.testmuai.com/support/docs/hyperexecute-yaml-version0.2/) file which contains all the necessary instructions.
 
 ### Download HyperExecute CLI
 
@@ -36,7 +36,7 @@ export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
 ### Steps to Run Your Test
-**Step 1:** Write your Automation Script in the client language of your choice from the ones supported by [Appium](/support/docs/appium-languages-and-frameworks/). An automation script for the sample applications have been provided below.
+**Step 1:** Write your Automation Script in the client language of your choice from the ones supported by [Appium](https://www.testmuai.com/support/docs/appium-languages-and-frameworks/). An automation script for the sample applications have been provided below.
 
 Here is a sample automation script in Java. Ensure to update the `username` and `accesskey` in the below code.
 

@@ -11,7 +11,7 @@ This page explains what each KPI and metric in TestMu AI Insights counts: on the
 | **Test** | A test name. All runs with the same test name count as one test. |
 | **Run** | One execution of a test. A test that ran 5 times counts as 5 runs. |
 | **Retry** | A run that was retried. Each attempt is stored as its own run; the last attempt is the **final attempt**. |
-| **Final attempt** | The last attempt of a test execution, after its retries. Pages that count each test execution once, after retries, count only final attempts. See [Unique Instances and Retry Detection](/support/docs/analytics-unique-instances-retry-detection/). |
+| **Final attempt** | The last attempt of a test execution, after its retries. Pages that count each test execution once, after retries, count only final attempts. See [Unique Instances and Retry Detection](https://www.testmuai.com/support/docs/analytics-unique-instances-retry-detection/). |
 | **Failed** | A run whose result is exactly *failed*. Results such as error, lambda error or timeouts are counted under **Others**, not **Failed**. |
 
 ## Insights weekly email {#weekly-email}
@@ -59,7 +59,7 @@ All numbers cover the previous calendar day, 00:00 to 23:59 UTC. The email has o
 
 ## Test Insights {#test-insights}
 
-[Test Insights](/support/docs/analytics-test-insights/) shows the health of each test across runs.
+[Test Insights](https://www.testmuai.com/support/docs/analytics-test-insights/) shows the health of each test across runs.
 
 ### Test Stability Snapshot {#test-stability-snapshot}
 
@@ -106,7 +106,7 @@ The table counts **final attempts only**.
 
 ## Build Insights {#build-insights}
 
-[Build Insights](/support/docs/analytics-build-insights/) shows the health of each build. A build name groups every build run with that name.
+[Build Insights](https://www.testmuai.com/support/docs/analytics-build-insights/) shows the health of each build. A build name groups every build run with that name.
 
 ### Build list {#build-list}
 
@@ -130,7 +130,7 @@ With **Latest Build** checked (the default), the tiles count the build you opene
 | **Test Instances** | Test sessions in the build, counting only each session's final attempt | Runs |
 | **Retries** | Attempts that were retried | Runs |
 | **Anomalies** | Final attempts flagged as a performance anomaly | Runs |
-| **Flaky** / **New Failures** / **Always Failing** | Final attempts carrying the **Flaky**, **New Failure** or **Always Failing** [smart tag](/support/docs/analytics-smart-tags-test-intelligence/) | Runs |
+| **Flaky** / **New Failures** / **Always Failing** | Final attempts carrying the **Flaky**, **New Failure** or **Always Failing** [smart tag](https://www.testmuai.com/support/docs/analytics-smart-tags-test-intelligence/) | Runs |
 | **Auto Healed** | Tests in the build that were auto-healed | Runs |
 | **Visual Differences** / **Accessibility Issues** | Visual differences found by SmartUI / accessibility issues found in the build, with a trend across recent builds | Issues |
 | **vs prior build** | Shown on **Flaky**, **New Failures**, **Always Failing**, **Auto Healed**, **Visual Differences** and **Accessibility Issues**: the change from the most recent other build with the same name, in %. **Flaky**, **New Failures** and **Always Failing** hide it when the earlier build's value is 0; **Visual Differences**, **Accessibility Issues** and (with **Latest Build** checked) **Auto Healed** show 100% when the earlier value is 0 and the current value is above 0. | % |
@@ -146,7 +146,7 @@ In **Test Cases** view, the tiles count **test case executions**, not distinct t
 
 ### Build comparison {#build-comparison}
 
-[Build comparison](/support/docs/analytics-build-comparison/) compares a **Compare** build with a **Base** build, using final attempts. Two runs are the same test when they share the test name, OS version, browser version, resolution and device.
+[Build comparison](https://www.testmuai.com/support/docs/analytics-build-comparison/) compares a **Compare** build with a **Base** build, using final attempts. Two runs are the same test when they share the test name, OS version, browser version, resolution and device.
 
 | Metric | What is counted | Counts |
 |---|---|---|
@@ -163,7 +163,7 @@ Here, *failing* means failed, error, lambda error, queue timeout or idle timeout
 
 ## App Profiling {#app-profiling}
 
-[App Profiling](/support/docs/insights-app-profiling/) measures app performance on real devices. Each run stores its own average, minimum, maximum and P90 for every metric.
+[App Profiling](https://www.testmuai.com/support/docs/insights-app-profiling/) measures app performance on real devices. Each run stores its own average, minimum, maximum and P90 for every metric.
 
 ### Performance Overview {#performance-overview}
 
@@ -202,7 +202,7 @@ The **Min**, **Max** and **Avg** under each chart are the lowest, highest and av
 
 ### Comparison {#app-profiling-comparison}
 
-[Comparison](/support/docs/insights-app-profiling-comparison/) shows the selected runs side by side.
+[Comparison](https://www.testmuai.com/support/docs/insights-app-profiling-comparison/) shows the selected runs side by side.
 
 | Metric | What is counted | Counts |
 |---|---|---|
@@ -213,7 +213,7 @@ The **Min**, **Max** and **Avg** under each chart are the lowest, highest and av
 
 ### Usage Report {#usage-report}
 
-[Usage Report](/support/docs/insights-usage-report/) counts usage per product. **Tests** here counts every run, including retried attempts.
+[Usage Report](https://www.testmuai.com/support/docs/insights-usage-report/) counts usage per product. **Tests** here counts every run, including retried attempts.
 
 | Metric | What is counted | Counts |
 |---|---|---|
@@ -227,7 +227,7 @@ The **Min**, **Max** and **Avg** under each chart are the lowest, highest and av
 
 ### Project Report {#project-report}
 
-[Project Report](/support/docs/analytics-project-report/) counts runs across your projects.
+[Project Report](https://www.testmuai.com/support/docs/analytics-project-report/) counts runs across your projects.
 
 | Metric | What is counted | Counts |
 |---|---|---|
@@ -243,7 +243,7 @@ The **Min**, **Max** and **Avg** under each chart are the lowest, highest and av
 
 ### Private Real Devices and Private Desktop {#private-devices}
 
-[Private Real Devices Insights](/support/docs/insights-private-real-devices/) and [Private Desktop Insights](/support/docs/insights-private-desktop/) show usage of your private devices and machines in tables grouped by device, user, group or sub-organization. The Private Real Devices device table shows up to 1,000 rows; every other table shows up to 100.
+[Private Real Devices Insights](https://www.testmuai.com/support/docs/insights-private-real-devices/) and [Private Desktop Insights](https://www.testmuai.com/support/docs/insights-private-desktop/) show usage of your private devices and machines in tables grouped by device, user, group or sub-organization. The Private Real Devices device table shows up to 1,000 rows; every other table shows up to 100.
 
 | Metric | What is counted | Counts |
 |---|---|---|
@@ -253,7 +253,7 @@ The **Min**, **Max** and **Avg** under each chart are the lowest, highest and av
 
 ### Sub Organizations {#sub-organizations}
 
-[Sub Organization widgets](/support/docs/analytics-sub-organization-widgets/) show usage across your sub-organizations.
+[Sub Organization widgets](https://www.testmuai.com/support/docs/analytics-sub-organization-widgets/) show usage across your sub-organizations.
 
 | Widget | What is counted | Counts |
 |---|---|---|
@@ -262,7 +262,7 @@ The **Min**, **Max** and **Avg** under each chart are the lowest, highest and av
 
 ## KPI threshold alerts {#kpi-threshold-alerts}
 
-[KPI threshold alerts](/support/docs/analytics-kpi-threshold-alerts/) check five KPIs every 6, 12 or 24 hours. Each check counts over a rolling window of the last 1 to 15 days, ending at the start of the check slot (00:00, 06:00, 12:00 or 18:00 UTC for 6-hour checks; 00:00 or 12:00 UTC for 12-hour checks; 00:00 UTC for daily checks), not when the alert is sent, and the failure KPIs compare it with the window of the same length just before it. An alert is sent when a count is **above** its threshold; a count equal to the threshold does not alert. While a KPI stays above its threshold, the alert repeats at every check.
+[KPI threshold alerts](https://www.testmuai.com/support/docs/analytics-kpi-threshold-alerts/) check five KPIs every 6, 12 or 24 hours. Each check counts over a rolling window of the last 1 to 15 days, ending at the start of the check slot (00:00, 06:00, 12:00 or 18:00 UTC for 6-hour checks; 00:00 or 12:00 UTC for 12-hour checks; 00:00 UTC for daily checks), not when the alert is sent, and the failure KPIs compare it with the window of the same length just before it. An alert is sent when a count is **above** its threshold; a count equal to the threshold does not alert. While a KPI stays above its threshold, the alert repeats at every check.
 
 The KPIs are counted the same way as in the [weekly email](#weekly-email), over the alert window instead of a week:
 
@@ -278,7 +278,7 @@ Every attempt counts, including retries: a test that failed and then passed on r
 
 ## Anomaly notifications {#anomaly-notifications}
 
-[Anomaly notifications](/support/docs/analytics-build-insights-test-cases/#anomaly-notifications) send one email, Slack or webhook digest per build once the build's [smart tags](/support/docs/analytics-smart-tags-test-intelligence/) are settled. They cover Web Automation, App Automation and HyperExecute builds.
+[Anomaly notifications](https://www.testmuai.com/support/docs/analytics-build-insights-test-cases/#anomaly-notifications) send one email, Slack or webhook digest per build once the build's [smart tags](https://www.testmuai.com/support/docs/analytics-smart-tags-test-intelligence/) are settled. They cover Web Automation, App Automation and HyperExecute builds.
 
 | Count | What is counted | Counts |
 |---|---|---|
@@ -288,7 +288,7 @@ A digest is sent only when the total across the chosen categories is at least yo
 
 ## App Profiling threshold alerts {#app-profiling-alerts}
 
-[App Profiling threshold breach alerts](/support/docs/insights-app-profiling/) are checked once for each completed App Profiling run. A metric breaches when the run's value reaches the red band of your organization's [SLA thresholds](/support/docs/insights-app-profiling/#sla-thresholds).
+[App Profiling threshold breach alerts](https://www.testmuai.com/support/docs/insights-app-profiling/) are checked once for each completed App Profiling run. A metric breaches when the run's value reaches the red band of your organization's [SLA thresholds](https://www.testmuai.com/support/docs/insights-app-profiling/#sla-thresholds).
 
 | Metric | Value checked for the run | Breaches when |
 |---|---|---|
@@ -307,7 +307,7 @@ Battery Power, Temperature and Thermal State are skipped when the run did not re
 
 ## Related
 
-- [Unique Instances and Retry Detection](/support/docs/analytics-unique-instances-retry-detection/) — how final attempts and retries are counted.
-- [Smart Tags](/support/docs/analytics-smart-tags-test-intelligence/) — the Flaky, New Failure, Always Failing and Performance Anomaly tags.
-- [KPI Threshold Alerts](/support/docs/analytics-kpi-threshold-alerts/) — set up alerts on test-health KPIs.
-- [Anomaly notifications](/support/docs/analytics-build-insights-test-cases/#anomaly-notifications) — get a digest when a build finishes with anomalies.
+- [Unique Instances and Retry Detection](https://www.testmuai.com/support/docs/analytics-unique-instances-retry-detection/) — how final attempts and retries are counted.
+- [Smart Tags](https://www.testmuai.com/support/docs/analytics-smart-tags-test-intelligence/) — the Flaky, New Failure, Always Failing and Performance Anomaly tags.
+- [KPI Threshold Alerts](https://www.testmuai.com/support/docs/analytics-kpi-threshold-alerts/) — set up alerts on test-health KPIs.
+- [Anomaly notifications](https://www.testmuai.com/support/docs/analytics-build-insights-test-cases/#anomaly-notifications) — get a digest when a build finishes with anomalies.

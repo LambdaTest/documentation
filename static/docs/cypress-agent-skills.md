@@ -117,6 +117,6 @@ The Cypress Agent Skill works with any assistant that reads local skill files. I
 
 Continue with the guides below to run and configure your Cypress tests on TestMu AI.
 
-- [Run your first Cypress test on TestMu AI](/support/docs/getting-started-with-cypress-testing/) covers cloning the sample project and executing a test.
-- [Reference the Cypress CLI commands](/support/docs/cypress-cli-commands/) documents the full lambdatest-cypress CLI.
-- [Choose supported browsers and operating systems](/support/docs/supported-browsers-and-os/) lists the browsers, versions, and platforms you can target.
+- [Run your first Cypress test on TestMu AI](https://www.testmuai.com/support/docs/getting-started-with-cypress-testing/) covers cloning the sample project and executing a test.
+- [Reference the Cypress CLI commands](https://www.testmuai.com/support/docs/cypress-cli-commands/) documents the full lambdatest-cypress CLI.
+- [Choose supported browsers and operating systems](https://www.testmuai.com/support/docs/supported-browsers-and-os/) lists the browsers, versions, and platforms you can target.

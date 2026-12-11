@@ -291,14 +291,14 @@ commands:
 If you encounter issues not covered here:
 
 - Review [Buildkite Documentation](https://buildkite.com/docs)
-- Check [SmartUI CLI Documentation](/support/docs/smartui-cli) for CLI-specific issues
+- Check [SmartUI CLI Documentation](https://www.testmuai.com/support/docs/smartui-cli) for CLI-specific issues
 - Visit [TestMu AI Support](https://www.testmuai.com/support/docs/) for additional resources
 - Contact support at support@testmuai.com or use [24/7 Chat Support](https://www.testmuai.com/support/docs/)
 
 ## Additional Resources
 
-- [Comprehensive Troubleshooting Guide](/support/docs/smartui-troubleshooting-guide)
-- [SmartUI CLI Documentation](/support/docs/smartui-cli)
+- [Comprehensive Troubleshooting Guide](https://www.testmuai.com/support/docs/smartui-troubleshooting-guide)
+- [SmartUI CLI Documentation](https://www.testmuai.com/support/docs/smartui-cli)
 - [Buildkite Documentation](https://buildkite.com/docs)
-- [Project Settings](/support/docs/smartui-project-settings)
-- [Running Your First Project](/support/docs/smartui-running-your-first-project)
+- [Project Settings](https://www.testmuai.com/support/docs/smartui-project-settings)
+- [Running Your First Project](https://www.testmuai.com/support/docs/smartui-running-your-first-project)

@@ -26,7 +26,7 @@ Kane CLI requires **Google Chrome** installed on your system. Chrome is used as 
 
 ## Install with pnpm or yarn
 
-Installing kane-cli via **pnpm** is not currently supported. pnpm places packages inside a nested `node_modules/.pnpm/` store, so the project-root `node_modules/` ends up deeper on disk than it would with npm. kane-cli's resolver for the platform-specific `v16-runner` binary does not yet search that far up the directory tree, so the runner is never found and the CLI aborts. The symptom is a silent exit with status 2 shortly after startup — see [CLI exits with code 2 and no output](/support/docs/kane-cli-troubleshooting/#cli-exits-with-code-2-and-no-output) in the troubleshooting guide. This limitation is tracked in [issue #24](https://github.com/LambdaTest/kane-cli/issues/24).
+Installing kane-cli via **pnpm** is not currently supported. pnpm places packages inside a nested `node_modules/.pnpm/` store, so the project-root `node_modules/` ends up deeper on disk than it would with npm. kane-cli's resolver for the platform-specific `v16-runner` binary does not yet search that far up the directory tree, so the runner is never found and the CLI aborts. The symptom is a silent exit with status 2 shortly after startup — see [CLI exits with code 2 and no output](https://www.testmuai.com/support/docs/kane-cli-troubleshooting/#cli-exits-with-code-2-and-no-output) in the troubleshooting guide. This limitation is tracked in [issue #24](https://github.com/LambdaTest/kane-cli/issues/24).
 
 Until that is resolved, install kane-cli through one of the supported paths:
 
@@ -60,7 +60,7 @@ If the command is not found, your shell is not seeing the npm global `bin` direc
 | Linux | arm64 (aarch64) | ✅ |
 | Windows | x64 | ✅ |
 
-**Mobile testing**, the iOS Simulator and the Android Emulator, runs on your own machine on **macOS Apple Silicon (arm64) only**. See [Mobile Testing](/support/docs/kane-cli-mobile/) for the simulator and emulator prerequisites. On every other platform, mobile suites run on the cloud grid with [`testrun run --remote`](/support/docs/kane-cli-remote-execution/), which needs no mobile tooling on your machine.
+**Mobile testing**, the iOS Simulator and the Android Emulator, runs on your own machine on **macOS Apple Silicon (arm64) only**. See [Mobile Testing](https://www.testmuai.com/support/docs/kane-cli-mobile/) for the simulator and emulator prerequisites. On every other platform, mobile suites run on the cloud grid with [`testrun run --remote`](https://www.testmuai.com/support/docs/kane-cli-remote-execution/), which needs no mobile tooling on your machine.
 
 ## Update
 
@@ -113,7 +113,7 @@ node --version
 
 ## Plugins
 
-Some capabilities ship as plugins that Kane CLI installs into a versioned local layout under `~/.testmuai/kaneai/plugins/`. The one you are most likely to need is `remote-execution`, which owns the HyperExecute binary behind [`kane-cli testrun run --remote`](/support/docs/kane-cli-remote-execution/):
+Some capabilities ship as plugins that Kane CLI installs into a versioned local layout under `~/.testmuai/kaneai/plugins/`. The one you are most likely to need is `remote-execution`, which owns the HyperExecute binary behind [`kane-cli testrun run --remote`](https://www.testmuai.com/support/docs/kane-cli-remote-execution/):
 
 ```bash
 kane-cli plugin install remote-execution      # install (add --version <v> to pin one)
@@ -124,7 +124,7 @@ kane-cli plugin remove remote-execution
 
 ## Next Step
 
-[Quick Start](/support/docs/kane-cli-quickstart/): Authenticate and run your first test.
+[Quick Start](https://www.testmuai.com/support/docs/kane-cli-quickstart/): Authenticate and run your first test.
 
-- [Authentication](/support/docs/kane-cli-authentication/)
-- [Remote Runs](/support/docs/kane-cli-remote-execution/)
+- [Authentication](https://www.testmuai.com/support/docs/kane-cli-authentication/)
+- [Remote Runs](https://www.testmuai.com/support/docs/kane-cli-remote-execution/)

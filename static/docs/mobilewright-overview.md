@@ -44,6 +44,6 @@ The [`@testmuai/mobilewright`](https://www.npmjs.com/package/@testmuai/mobilewri
 
 ## Get started
 
-- [Run your first test](/support/docs/getting-started-with-mobilewright-testing/): run the sample project on a real device, run tests in parallel, read the results, and set up CI/CD.
-- [Set up your test environment](/support/docs/mobilewright-set-up-test-environment/): manage credentials, apps, device selection, and test features such as tunnels, geolocation, and network throttling.
-- [References](/support/docs/mobilewright-references/): every driver and config option, common errors, and known differences from local runs.
+- [Run your first test](https://www.testmuai.com/support/docs/getting-started-with-mobilewright-testing/): run the sample project on a real device, run tests in parallel, read the results, and set up CI/CD.
+- [Set up your test environment](https://www.testmuai.com/support/docs/mobilewright-set-up-test-environment/): manage credentials, apps, device selection, and test features such as tunnels, geolocation, and network throttling.
+- [References](https://www.testmuai.com/support/docs/mobilewright-references/): every driver and config option, common errors, and known differences from local runs.

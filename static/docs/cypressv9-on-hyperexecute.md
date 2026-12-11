@@ -12,8 +12,8 @@ This guide will cover the basics of getting started with Cypress v9 testing on t
 
 Cypress Tests can be executed on HyperExecute using 2 ways:
 
-1. [**Using Local System**](/support/docs/cypressv9-on-hyperexecute#1-testing-using-local-system) - Requires [HyperExecute CLI](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/) to execute tests from your Local System.
-2. [**Using Gitpod**](/support/docs/cypressv9-on-hyperexecute#2-testing-using-gitpod) -  Execute tests using GitPod. (Requires a [Gitpod](https://gitpod.io/login/) account)
+1. [**Using Local System**](https://www.testmuai.com/support/docs/cypressv9-on-hyperexecute#1-testing-using-local-system) - Requires [HyperExecute CLI](https://www.testmuai.com/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/) to execute tests from your Local System.
+2. [**Using Gitpod**](https://www.testmuai.com/support/docs/cypressv9-on-hyperexecute#2-testing-using-gitpod) -  Execute tests using GitPod. (Requires a [Gitpod](https://gitpod.io/login/) account)
 
 ## 1. Testing Using Local System
 
@@ -21,9 +21,9 @@ Cypress Tests can be executed on HyperExecute using 2 ways:
 
 To run the Tests on HyperExecute from your Local System, you are required:
 
-- [HyperExecute YAML](/support/docs/hyperexecute-yaml-version0.2/) file which contains all the necessary instructions.
-- [HyperExecute CLI](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/) in order to initiate a test execution Job .
-- Your TestMu AI [Username and Access key](/support/docs/hyperexecute-how-to-get-my-username-and-access-key/)
+- [HyperExecute YAML](https://www.testmuai.com/support/docs/hyperexecute-yaml-version0.2/) file which contains all the necessary instructions.
+- [HyperExecute CLI](https://www.testmuai.com/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/) in order to initiate a test execution Job .
+- Your TestMu AI [Username and Access key](https://www.testmuai.com/support/docs/hyperexecute-how-to-get-my-username-and-access-key/)
 - Setup the Environmental Variable
 
 **Sample repo**
@@ -57,7 +57,7 @@ Cypress Tests can be executed on HyperExecute using 2 methods:
 
 The Auto-Split mechanism enables you to run tests at predefined concurrency levels and distribute them across available infrastructure. Concurrency can be achieved at various levels, including file, module, test suite, test, and scenario.
 
-> To learn more about Auto-Split, refer to the [Auto-Split Getting Started Guide](/support/docs/hyperexecute-auto-split-strategy/)
+> To learn more about Auto-Split, refer to the [Auto-Split Getting Started Guide](https://www.testmuai.com/support/docs/hyperexecute-auto-split-strategy/)
 
 #### Core
 
@@ -208,7 +208,7 @@ jobLabel: [cypress-v9, win, autosplit]
 
 Matrix-based test execution is used for running the same tests across different test (or input) combinations. The Matrix directive in HyperExecute YAML file is a *key:value* pair where value is an array of strings. Also, the *key:value* pairs are opaque strings for HyperExecute.
 
-> To learn more about Auto-Split, refer to the [Matrix Getting Started Guide](/support/docs/hyperexecute-matrix-multiplexing-strategy/)
+> To learn more about Auto-Split, refer to the [Matrix Getting Started Guide](https://www.testmuai.com/support/docs/hyperexecute-matrix-multiplexing-strategy/)
 
 #### Core
 
@@ -324,7 +324,7 @@ Follow the below steps to run Cypress Tests on HyperExecute using Gitpod:
 **Step 3:** You will need to login into your Gitpod account, or create a new one.
   (If you are creating a new account, choose your preferred editor. We recommend VS Code)
 
-**Step 4:** As you are running a sample project, Fetching of the Test Scripts, [HyperExecute YAML](/support/docs/deep-dive-into-hyperexecute-yaml/), [HyperExecute CLI](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/) and Triggering your tests using the `Execution Command` will be automated.
+**Step 4:** As you are running a sample project, Fetching of the Test Scripts, [HyperExecute YAML](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/), [HyperExecute CLI](https://www.testmuai.com/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/) and Triggering your tests using the `Execution Command` will be automated.
 
 **Step 5:** Once you see the `Job Link` in the logs, you can visit the [HyperExecute dashboard](https://www.testmuai.com/login/?redirectTo=https://hyperexecute.lambdatest.com/hyperexecute) to see the tests getting executed.
 
@@ -348,7 +348,7 @@ HAR logs offer a comprehensive view of your application's network activity durin
 - Analyzing performance bottlenecks
 - Diagnosing Load Order Issues
 
-Network Logs are disabled by default. To enable it, pass the `Network` and `FullHar` capability to `true` in the [`cypressOps`](/support/docs/deep-dive-into-hyperexecute-yaml/#cypressops) flag.
+Network Logs are disabled by default. To enable it, pass the `Network` and `FullHar` capability to `true` in the [`cypressOps`](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#cypressops) flag.
 
 ```yaml
 cypressOps:
@@ -370,7 +370,7 @@ pre:
   - npm install cypress-terminal-report --save-dev
 ```
 
-For in detailed information on how to configure it properly, visit [Cypress Detailed Command Logs](/support/docs/cypress-detailed-command-logs/#configure-detailed-command-logs-for-cypress-v9-and-below) documentation.
+For in detailed information on how to configure it properly, visit [Cypress Detailed Command Logs](https://www.testmuai.com/support/docs/cypress-detailed-command-logs/#configure-detailed-command-logs-for-cypress-v9-and-below) documentation.
 
 ## Using the Cypress Agent Skill with TestMu AI
 

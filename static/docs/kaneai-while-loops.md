@@ -25,7 +25,7 @@ This feature is being rolled out gradually. If you don't see **While Loop** in t
 ## Prerequisites
 
 - An active KaneAI authoring session.
-- Familiarity with [Conditional Logic (If / Else)](/support/docs/kaneai-conditional-logic/). While Loops reuse the same condition editor.
+- Familiarity with [Conditional Logic (If / Else)](https://www.testmuai.com/support/docs/kaneai-conditional-logic/). While Loops reuse the same condition editor.
 - Any variables, smart variables, or dataset parameters you plan to reference in the loop condition or body.
 
 ## Step‑by‑step Guide
@@ -109,7 +109,7 @@ The cursor decides whether a new step joins the loop body or sits outside it:
 | After **End while** | Yes | Outside the loop, below it |
 | On the condition row | No | The cursor snaps to the nearest valid position |
 
-For the full set of cursor rules, see [Cursor in While loops](/support/docs/kaneai-authoring-session/#cursor-in-while-loops).
+For the full set of cursor rules, see [Cursor in While loops](https://www.testmuai.com/support/docs/kaneai-authoring-session/#cursor-in-while-loops).
 
 ### Step 4: Finalize the Loop with "End While"
 
@@ -124,7 +124,7 @@ Clicking **End While** starts execution immediately. KaneAI re‑evaluates the c
 
 Once a While Loop has been finalized, KaneAI runs it inline in the Playground. Each iteration evaluates the condition, runs the body steps in order if the condition is true, and then re‑evaluates. Execution finishes the moment the condition becomes false or the safety cap is reached.
 
-A While Loop executes as a single unit. Steps inside the body have no individual run control — to run the loop again later, use the **Run block** control on the block header, which evaluates the condition and runs the loop to completion. A run range that passes over the loop runs the whole loop in sequence. See [Blocks run as a unit](/support/docs/kaneai-authoring-session/#blocks-run-as-a-unit).
+A While Loop executes as a single unit. Steps inside the body have no individual run control — to run the loop again later, use the **Run block** control on the block header, which evaluates the condition and runs the loop to completion. A run range that passes over the loop runs the whole loop in sequence. See [Blocks run as a unit](https://www.testmuai.com/support/docs/kaneai-authoring-session/#blocks-run-as-a-unit).
 
 **While the loop is running**, the session is in the **Running** state: the step list is read‑only and the application view is covered. The block header shows the current iteration so you can follow progress as it happens. A **Pause While** control is available during execution, which you can use to interrupt a run and inspect intermediate state.
 
@@ -144,7 +144,7 @@ KaneAI substitutes the counter into the underlying element selector before it is
 
 ## Using Dataset Parameters and Variables in Loops
 
-All existing KaneAI [variables](/support/docs/kane-ai-using-variables/) and [dataset parameters](/support/docs/kane-ai-using-datasets/) are fully usable inside loop conditions and loop body steps. No special configuration is required.
+All existing KaneAI [variables](https://www.testmuai.com/support/docs/kane-ai-using-variables/) and [dataset parameters](https://www.testmuai.com/support/docs/kane-ai-using-datasets/) are fully usable inside loop conditions and loop body steps. No special configuration is required.
 
 - **Variables** use the `{{variable_name}}` syntax, for example, `{{active_count}}`, `{{job_status}}`, or a value extracted from a previous step.
 - **Dataset parameters** use the `${parameter_name}` syntax, for example, `${max_retries}`.
@@ -197,7 +197,7 @@ Use the safety cap as a last line of defense. Design your condition so the loop 
 ## Tips and Recommendations
 
 - **Design for a natural exit.** Write conditions that terminate deterministically. Treat the max iteration limit as a safety net, not a control flow mechanism.
-- **Keep loop bodies small.** Extract repeated logic into a [module](/support/docs/kane-ai-modules/) and call the module inside the loop body instead of duplicating steps.
+- **Keep loop bodies small.** Extract repeated logic into a [module](https://www.testmuai.com/support/docs/kane-ai-modules/) and call the module inside the loop body instead of duplicating steps.
 - **Validate the body first.** Author the steps you intend to repeat outside a loop first, confirm they work, and then move them inside the While block.
 - **Use `{{loop_counter}}` for position‑based targeting.** Prefer `{{loop_counter}}` in selectors over hand‑writing `nth-of-type(…)` indexes. It keeps the intent obvious and avoids off‑by‑one errors.
 - **Extract dynamic counts into variables.** Read the number of items from the page or API into a variable first, then reference it in your condition, rather than hard‑coding an iteration count.
@@ -209,7 +209,7 @@ Once a While Loop has been finalized, you can still change it. The loop itself s
 - **Add, remove, or reorder body steps.** Use the edit instruction action on any step inside the loop; the loop updates automatically to reflect the change. Editing, duplicating, and deleting steps is available while the session is **Paused**.
 - **Change the condition.** Edit the While Loop step directly. The new condition applies on the next test run.
 - **Finalize later.** If you closed the authoring view before clicking **End While**, the loop remains unfinalized. Re‑open the test, add the remaining body steps, and click **End While** when ready.
-- **Loops inside modules.** When a While Loop is part of a [module](/support/docs/kane-ai-modules/), any change to the loop condition or body creates a new module version. Other tests using that module stay on the version they already reference until they accept the new one. In the Classic experience, the loop is read-only on the module's Overview tab. Make changes from the test case the module was authored from, and modules containing While Loops cannot be added to manual test cases in Test Manager.
+- **Loops inside modules.** When a While Loop is part of a [module](https://www.testmuai.com/support/docs/kane-ai-modules/), any change to the loop condition or body creates a new module version. Other tests using that module stay on the version they already reference until they accept the new one. In the Classic experience, the loop is read-only on the module's Overview tab. Make changes from the test case the module was authored from, and modules containing While Loops cannot be added to manual test cases in Test Manager.
 
 ## Nesting Rules
 
@@ -328,7 +328,7 @@ No. Nested loops are not supported, and a While Loop cannot be placed inside an 
 
 ### Can I run one step inside my loop?
 
-No. A While Loop executes as a whole through the **Run block** control on the block header. You can still insert a step anywhere in the body — run the block to verify it, and the step runs in real loop context. Steps inside a [module](/support/docs/kane-ai-modules/) are the exception and do run individually.
+No. A While Loop executes as a whole through the **Run block** control on the block header. You can still insert a step anywhere in the body — run the block to verify it, and the step runs in real loop context. Steps inside a [module](https://www.testmuai.com/support/docs/kane-ai-modules/) are the exception and do run individually.
 
 ### What happens if my condition is already false on the first check?
 

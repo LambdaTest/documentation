@@ -44,7 +44,7 @@ Three files are load-bearing at **L0**, the minimal profile.
 
 | File | Role |
 |---|---|
-| `run.yaml` | The manifest anchor. A directory or zip **is a pack** if and only if it has a top-level `run.yaml`. Holds run identity, lifecycle status, and the derived totals. Being a pack is not the same as passing validation, see [Validating packs](/support/docs/kane-cli-evidence-validate/). |
+| `run.yaml` | The manifest anchor. A directory or zip **is a pack** if and only if it has a top-level `run.yaml`. Holds run identity, lifecycle status, and the derived totals. Being a pack is not the same as passing validation, see [Validating packs](https://www.testmuai.com/support/docs/kane-cli-evidence-validate/). |
 | `tests/<id>/test.md` | The test definition, that is, what was asked of the agent. It is **opaque**: the format references and hashes it, and never parses it. |
 | `tests/<id>/result.yaml` | The structured per-step outcomes for that test. |
 
@@ -81,6 +81,6 @@ The `failed` versus `broken` split is the heart of the model: it separates "the 
 
 ## Next steps
 
-- [Viewing evidence](/support/docs/kane-cli-evidence-viewing/) — open a pack in the viewer.
-- [Validating packs](/support/docs/kane-cli-evidence-validate/) — check a pack's integrity.
-- [The .evidence format](/support/docs/kane-cli-evidence-format/) — the profiles and the open contract.
+- [Viewing evidence](https://www.testmuai.com/support/docs/kane-cli-evidence-viewing/) — open a pack in the viewer.
+- [Validating packs](https://www.testmuai.com/support/docs/kane-cli-evidence-validate/) — check a pack's integrity.
+- [The .evidence format](https://www.testmuai.com/support/docs/kane-cli-evidence-format/) — the profiles and the open contract.

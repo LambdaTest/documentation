@@ -22,7 +22,7 @@ All values are managed in KaneAI under **Variables**. A reference is written wit
 | Smart variable | `{{smart.random_email}}` | Not filled in. Used only when KaneAI runs the test |
 | TOTP variable | `{{totp.okta_mfa}}` | Not filled in. Used only when KaneAI runs the test |
 
-To learn how each type works, see [Variables](/support/docs/kane-ai-using-variables/), [Secrets](/support/docs/kane-ai-secrets/), [Smart Variables](/support/docs/kane-ai-smart-variables/), [TOTP](/support/docs/kaneai-totp/), [Parameters](/support/docs/kane-ai-using-parameters/), and [Datasets](/support/docs/kane-ai-using-datasets/).
+To learn how each type works, see [Variables](https://www.testmuai.com/support/docs/kane-ai-using-variables/), [Secrets](https://www.testmuai.com/support/docs/kane-ai-secrets/), [Smart Variables](https://www.testmuai.com/support/docs/kane-ai-smart-variables/), [TOTP](https://www.testmuai.com/support/docs/kaneai-totp/), [Parameters](https://www.testmuai.com/support/docs/kane-ai-using-parameters/), and [Datasets](https://www.testmuai.com/support/docs/kane-ai-using-datasets/).
 
 ## Insert a Reference in a Step
 
@@ -31,7 +31,7 @@ You can insert references in:
 - The **Test Step** and **Expected Outcome** of a module on the Modules page.
 - The **Step Description** and **Expected Outcome** of a manual test case.
 - The scenario steps of a BDD test case.
-- The steps or objective you write before handing a test to KaneAI: Quick Author, **Automate with KaneAI** on a manual test case, **Create and Automate** when [generating test cases with AI](/support/docs/generate-test-cases-with-ai/), and Bulk Automate.
+- The steps or objective you write before handing a test to KaneAI: Quick Author, **Automate with KaneAI** on a manual test case, **Create and Automate** when [generating test cases with AI](https://www.testmuai.com/support/docs/generate-test-cases-with-ai/), and Bulk Automate.
 
 To insert a reference:
 
@@ -62,7 +62,7 @@ The new value is saved under KaneAI **Variables**, and its reference is inserted
 - Only organization admins can create organization secrets. Other members can create user secrets.
 - On the free plan, you can pick existing parameters and secrets but cannot create new ones.
 - Smart variables, TOTP variables, and JSON variables are created from the [Variables page](https://www.testmuai.com/login/?redirectTo=https://kaneai.lambdatest.com/variables) only.
-- To create many parameters at once, [import them from a CSV](/support/docs/kane-ai-using-parameters/#import-parameters-from-a-csv).
+- To create many parameters at once, [import them from a CSV](https://www.testmuai.com/support/docs/kane-ai-using-parameters/#import-parameters-from-a-csv).
 
 ## Choose an Environment When Automating With KaneAI
 
@@ -70,7 +70,7 @@ Environment variables can hold a different value in each environment, such as De
 
 When you click **Automate with KaneAI** on a manual test case, choose the environment in the **Environment** field before you start testing. The environment cannot be changed once the session starts. You can also choose the environment before automating from **Create and Automate** and Bulk Automate.
 
-To learn how environment variables behave inside a KaneAI session, including importing modules that use them, see [Select an Environment for an Authoring Session](/support/docs/kane-ai-using-variables/#select-an-environment-for-an-authoring-session).
+To learn how environment variables behave inside a KaneAI session, including importing modules that use them, see [Select an Environment for an Authoring Session](https://www.testmuai.com/support/docs/kane-ai-using-variables/#select-an-environment-for-an-authoring-session).
 
 ## Edit Module Steps That Use References
 
@@ -89,7 +89,7 @@ When you save your changes:
 - KaneAI test cases that use the module stay on their current version until you update them. The changed steps must be authored in KaneAI before KaneAI can run the new version.
 - If a step references a value that doesn't exist, you're warned before saving. Tests that use the module fail validation until the value is created.
 
-For more on module versions, see [Create Modules](/support/docs/create-modules/).
+For more on module versions, see [Create Modules](https://www.testmuai.com/support/docs/create-modules/).
 
 ## Add a Module With References to a Manual Test Case
 
@@ -109,7 +109,7 @@ Open the **Test details** tab of a manual test case to see the values its steps 
 - **Parameters**: the parameters the test case uses. Click **View linked dataset** to open the dataset linked to the test case.
 - **Variables & Secrets**: the variables and secrets the test case uses. Secret values are never shown.
 
-When you [compare versions](/support/docs/test-case-versioning/) of a test case, steps show the references only, without values.
+When you [compare versions](https://www.testmuai.com/support/docs/test-case-versioning/) of a test case, steps show the references only, without values.
 
 ## Use Datasets With Manual Test Cases
 
@@ -119,13 +119,13 @@ Manual test cases use datasets the same way KaneAI test cases do.
 - **More variations**: to cover more variations, create a dataset with the same parameters and add a row for each variation. When you add the test case to a test run, you can pick any dataset that contains its parameters.
 - **New parameters**: when you add a parameter to a test case, a column is added to its linked dataset, and every existing row gets the parameter's default value.
 
-To create and edit datasets, see [Datasets](/support/docs/kane-ai-using-datasets/).
+To create and edit datasets, see [Datasets](https://www.testmuai.com/support/docs/kane-ai-using-datasets/).
 
 ## Run Parameterized Manual Test Cases
 
 To run a manual test case that uses parameters in a manual (non-KaneAI) test run:
 
-1. Create a test run and add the test case. See [Test Run Creation and Management](/support/docs/test-run-creation-and-management/).
+1. Create a test run and add the test case. See [Test Run Creation and Management](https://www.testmuai.com/support/docs/test-run-creation-and-management/).
 2. In the **Set Configurations and Assignee** step, click **Set Dataset** on the test case's configuration.
 3. Select a dataset and click **Apply**. Only datasets that contain the parameters the test case uses are listed.
 4. Assign the test instances and save the test run.

@@ -56,7 +56,7 @@ ltOptions.put("smartUI.smartIgnore", true);
 > **Note:** In the web automation Hooks flow, the Smart Ignore comparison mode must be enabled with the `smartUI.smartIgnore: true` capability. The `ignoreType: ['smartignore']` configuration does **not** switch the comparison mode to Smart Ignore for web automation Hooks. Smart Ignore takes effect from the subsequent execution build (the first build establishes the baseline, and the comparison applies on the next build).
 
 For full Hooks examples with Layout, Full Page, and Smart Ignore, see:
-- [Hooks: Layout + Full Page + Smart Ignore](/support/docs/smartui-hooks-layout-fullpage-smartignore/)
+- [Hooks: Layout + Full Page + Smart Ignore](https://www.testmuai.com/support/docs/smartui-hooks-layout-fullpage-smartignore/)
 
 ### 4. Catching Subtle Color Changes with Color Sensitivity
 
@@ -69,7 +69,7 @@ Smart Ignore uses a color difference threshold to decide whether a changed color
 
 In the example below, the **Pay Now** button changed to a slightly lighter green on an Android real device. With CIEDE2000 and **Any color change**, Smart Ignore marks the button:
 
-For every preset value and an example, see [Color Sensitivity in Project Settings](/support/docs/smartui-project-settings/).
+For every preset value and an example, see [Color Sensitivity in Project Settings](https://www.testmuai.com/support/docs/smartui-project-settings/).
 
 ## Use Cases of Smart Ignore
 
@@ -209,9 +209,9 @@ When testing Smart Ignore, use per-screenshot mode to compare results with other
 
 ## Additional Resources
 
-- [Project Settings](/support/docs/smartui-project-settings)
-- [Layout Comparison](/support/docs/smartui-layout-testing)
-- [Handling Dynamic Data](/support/docs/smartui-handle-dynamic-data)
-- [Baseline Management](/support/docs/smartui-baseline-management)
+- [Project Settings](https://www.testmuai.com/support/docs/smartui-project-settings)
+- [Layout Comparison](https://www.testmuai.com/support/docs/smartui-layout-testing)
+- [Handling Dynamic Data](https://www.testmuai.com/support/docs/smartui-handle-dynamic-data)
+- [Baseline Management](https://www.testmuai.com/support/docs/smartui-baseline-management)
 
-> **Note**: Smart Ignore is continuously being improved. Features like element ignoring and enhanced Project Settings integration are planned for future releases. Check the [release notes](/support/docs/) for updates.
+> **Note**: Smart Ignore is continuously being improved. Features like element ignoring and enhanced Project Settings integration are planned for future releases. Check the [release notes](https://www.testmuai.com/support/docs/) for updates.

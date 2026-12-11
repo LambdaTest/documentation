@@ -76,7 +76,7 @@ curl -I https://smartui.lambdatest.com
 ```
 5. **Review Test Execution Logs**: Look for error messages or warnings in test output
 
-**Related Documentation**: [Project Settings](/support/docs/smartui-project-settings), [Running Your First Project](/support/docs/smartui-running-your-first-project)
+**Related Documentation**: [Project Settings](https://www.testmuai.com/support/docs/smartui-project-settings), [Running Your First Project](https://www.testmuai.com/support/docs/smartui-running-your-first-project)
 
 ### Issue: "Project Not Found" Error
 
@@ -113,7 +113,7 @@ curl -I https://smartui.lambdatest.com
    - Ensure token is from the correct project
    - Check if project was moved or renamed
 
-**Related Documentation**: [Project Settings](/support/docs/smartui-project-settings)
+**Related Documentation**: [Project Settings](https://www.testmuai.com/support/docs/smartui-project-settings)
 
 ### Issue: Credentials Not Working (Hooks)
 
@@ -169,7 +169,7 @@ $env:LT_USERNAME="your_username"
 $env:LT_ACCESS_KEY="your_access_key"
 ```
 
-**Related Documentation**: [Selenium Visual Regression](/support/docs/selenium-visual-regression), [Playwright Visual Regression](/support/docs/playwright-visual-regression)
+**Related Documentation**: [Selenium Visual Regression](https://www.testmuai.com/support/docs/selenium-visual-regression), [Playwright Visual Regression](https://www.testmuai.com/support/docs/playwright-visual-regression)
 
 ### Issue: CLI Installation and Version Management
 
@@ -279,7 +279,7 @@ npx smartui exec -- <command>
    - **For Global Use**: Install globally with `-g` flag for convenience
    - **Version Pinning**: Use specific versions in `package.json` for reproducible builds
 
-**Related Documentation**: [CLI Complete Reference](/support/docs/smartui-cli-complete-reference), [Running Your First Project](/support/docs/smartui-running-your-first-project)
+**Related Documentation**: [CLI Complete Reference](https://www.testmuai.com/support/docs/smartui-cli-complete-reference), [Running Your First Project](https://www.testmuai.com/support/docs/smartui-running-your-first-project)
 
 **Issue: Screenshots Show Blank or Incorrect Content**
 
@@ -343,9 +343,9 @@ cy.smartuiSnapshot('Screenshot Name');
 5. **Handle Lazy Loading**:
    - Scroll to bottom before screenshot
    - Use `waitForPageRender` option
-   - See [Handling Lazy Loading](/support/docs/smartui-handle-lazy-loading) for details
+   - See [Handling Lazy Loading](https://www.testmuai.com/support/docs/smartui-handle-lazy-loading) for details
 
-**Related Documentation**: [Handling Lazy Loading](/support/docs/smartui-handle-lazy-loading), [Configuration Options](/support/docs/smartui-sdk-config-options)
+**Related Documentation**: [Handling Lazy Loading](https://www.testmuai.com/support/docs/smartui-handle-lazy-loading), [Configuration Options](https://www.testmuai.com/support/docs/smartui-sdk-config-options)
 
 **Issue: Screenshot Names Not Matching Baseline**
 
@@ -392,7 +392,7 @@ cy.smartuiSnapshot('CheckoutPage-PaymentForm');
 cy.smartuiSnapshot('screenshot1');
 cy.smartuiSnapshot('test-' + Date.now());
 ```
-**Related Documentation**: [Baseline Management](/support/docs/smartui-baseline-management)
+**Related Documentation**: [Baseline Management](https://www.testmuai.com/support/docs/smartui-baseline-management)
 
 **Issue: High Mismatch Percentage or False Positives**
 
@@ -435,11 +435,11 @@ smartuiSnapshot(driver, "Screenshot Name", options);
    - Review Advanced Comparison Settings
 
 5. **Handle Dynamic Data Properly**:
-   - See [Handling Dynamic Data](/support/docs/smartui-handle-dynamic-data) for comprehensive guide
+   - See [Handling Dynamic Data](https://www.testmuai.com/support/docs/smartui-handle-dynamic-data) for comprehensive guide
    - Use `selectDOM` for focused comparisons
    - Document ignored elements
 
-**Related Documentation**: [Handling Dynamic Data](/support/docs/smartui-handle-dynamic-data), [Project Settings](/support/docs/smartui-project-settings), [Smart Ignore](/support/docs/smartui-smartignore)
+**Related Documentation**: [Handling Dynamic Data](https://www.testmuai.com/support/docs/smartui-handle-dynamic-data), [Project Settings](https://www.testmuai.com/support/docs/smartui-project-settings), [Smart Ignore](https://www.testmuai.com/support/docs/smartui-smartignore)
 
 **Issue: Build Execution Fails**
 
@@ -493,7 +493,7 @@ npm install -g @lambdatest/smartui-cli@latest
 npx smartui --help
 npx smartui exec --help
 ```
-**Related Documentation**: [CLI Documentation](/support/docs/smartui-cli), [Configuration Options](/support/docs/smartui-sdk-config-options)
+**Related Documentation**: [CLI Documentation](https://www.testmuai.com/support/docs/smartui-cli), [Configuration Options](https://www.testmuai.com/support/docs/smartui-sdk-config-options)
 
 **Issue: Dependencies Not Resolving**
 
@@ -553,7 +553,7 @@ node --version
    - Use `requirements.txt` with pinned versions for pip
    - Use `pom.xml` with specific versions for Maven
 
-**Related Documentation**: [SDK Documentation](/support/docs/smartui-selenium-java-sdk), [CLI Documentation](/support/docs/smartui-cli)
+**Related Documentation**: [SDK Documentation](https://www.testmuai.com/support/docs/smartui-selenium-java-sdk), [CLI Documentation](https://www.testmuai.com/support/docs/smartui-cli)
 
 **Issue: Pipeline/Workflow Fails with "Secret/Variable Not Found"**
 
@@ -606,7 +606,7 @@ env:
 variables:
   PROJECT_TOKEN: $PROJECT_TOKEN
 ```
-**Related Documentation**: [GitHub Actions Integration](/support/docs/smartui-with-github-actions), [GitLab Integration](/support/docs/smartui-with-gitlab), [Bitbucket Integration](/support/docs/smartui-with-bitbucket)
+**Related Documentation**: [GitHub Actions Integration](https://www.testmuai.com/support/docs/smartui-with-github-actions), [GitLab Integration](https://www.testmuai.com/support/docs/smartui-with-gitlab), [Bitbucket Integration](https://www.testmuai.com/support/docs/smartui-with-bitbucket)
 
 **Issue: Tests Run But No Results in Dashboard (CI/CD)**
 
@@ -643,7 +643,7 @@ variables:
    - Verify command syntax is correct
    - Check for timeout issues
 
-**Related Documentation**: [CI/CD Integration Guides](/support/docs/smartui-with-github-actions)
+**Related Documentation**: [CI/CD Integration Guides](https://www.testmuai.com/support/docs/smartui-with-github-actions)
 
 **Issue: Configuration File Errors**
 
@@ -666,10 +666,10 @@ cat .smartui.json | python -m json.tool
 ```
 2. **Check Property Placement**:
    - `customCSS` must be at top level, not inside `web`
-   - Verify structure matches [Configuration Options](/support/docs/smartui-sdk-config-options)
+   - Verify structure matches [Configuration Options](https://www.testmuai.com/support/docs/smartui-sdk-config-options)
 
 3. **Review Supported Options**:
-   - Check [Configuration Options](/support/docs/smartui-sdk-config-options) for valid properties
+   - Check [Configuration Options](https://www.testmuai.com/support/docs/smartui-sdk-config-options) for valid properties
    - Remove unsupported options
    - Verify option names are correct
 
@@ -678,7 +678,7 @@ cat .smartui.json | python -m json.tool
    - No BOM (Byte Order Mark)
    - Use standard line endings
 
-**Related Documentation**: [Configuration Options](/support/docs/smartui-sdk-config-options), [Custom CSS](/support/docs/smartui-custom-css)
+**Related Documentation**: [Configuration Options](https://www.testmuai.com/support/docs/smartui-sdk-config-options), [Custom CSS](https://www.testmuai.com/support/docs/smartui-custom-css)
 
 **Issue: Environment Variables Not Persisting or Not Working**
 
@@ -890,7 +890,7 @@ Get-ChildItem Env: | Where-Object { $_.Name -like "*PROJECT_TOKEN*" -or $_.Name 
    - **Use CI/CD secrets**: Store sensitive values in CI/CD platform secrets/variables
    - **Validate on startup**: Check if required variables are set before running tests
 
-**Related Documentation**: [CLI Environment Variables](/support/docs/smartui-cli-env-variables), [Running Your First Project](/support/docs/smartui-running-your-first-project)
+**Related Documentation**: [CLI Environment Variables](https://www.testmuai.com/support/docs/smartui-cli-env-variables), [Running Your First Project](https://www.testmuai.com/support/docs/smartui-running-your-first-project)
 
 **Issue: Proxy Configuration Not Working**
 
@@ -923,7 +923,7 @@ export NO_PROXY="localhost,127.0.0.1"
 echo $HTTP_PROXY
 echo $HTTPS_PROXY
 ```
-**Related Documentation**: [CLI Environment Variables](/support/docs/smartui-cli-env-variables)
+**Related Documentation**: [CLI Environment Variables](https://www.testmuai.com/support/docs/smartui-cli-env-variables)
 
 **Issue: Tunnel Connection Issues**
 
@@ -952,7 +952,7 @@ echo $HTTPS_PROXY
    - Ensure no conflicts on tunnel ports
    - Check firewall settings
 
-**Related Documentation**: [Tunnel Documentation](/support/docs/testing-locally-hosted-pages), [SDK Tunnel](/support/docs/smartui-sdk-tunnel)
+**Related Documentation**: [Tunnel Documentation](https://www.testmuai.com/support/docs/testing-locally-hosted-pages), [SDK Tunnel](https://www.testmuai.com/support/docs/smartui-sdk-tunnel)
 
 ## Error Message Reference {#error-message-reference}
 
@@ -978,7 +978,7 @@ Documented for `@lambdatest/smartui-cli` **v4.1.81**.
 |-------|-------|
 | **Message** | `SmartUI capabilities are missing in env variables or in driver capabilities` |
 | **What happened** | An SDK run needed to create a build, but no SmartUI settings were found in environment variables or in driver capabilities. |
-| **What to do** | Set the SmartUI environment variables before the run, or pass them in your driver capabilities. See [SmartUI SDK Environment Variables](/support/docs/smartui-cli-env-variables/). |
+| **What to do** | Set the SmartUI environment variables before the run, or pass them in your driver capabilities. See [SmartUI SDK Environment Variables](https://www.testmuai.com/support/docs/smartui-cli-env-variables/). |
 
 ### Configuration File {#smartui-errors-configuration}
 
@@ -1004,7 +1004,7 @@ Documented for `@lambdatest/smartui-cli` **v4.1.81**.
 |-------|-------|
 | **Message** | `customViewports is only supported for the exec command. Use browsers and viewports instead.` |
 | **What happened** | `customViewports` was set for a command other than `exec`. |
-| **What to do** | Define `browsers` and `viewports` instead, or use [the exec command](/support/docs/smartui-cli-exec/). |
+| **What to do** | Define `browsers` and `viewports` instead, or use [the exec command](https://www.testmuai.com/support/docs/smartui-cli-exec/). |
 
 #### No URLs found in the specified config file {#no-urls}
 
@@ -1012,7 +1012,7 @@ Documented for `@lambdatest/smartui-cli` **v4.1.81**.
 |-------|-------|
 | **Message** | `No URLs found in the specified config file -> …` |
 | **What happened** | The file listing the URLs to capture contains none. |
-| **What to do** | Add at least one URL to the file. See [Capture Static URLs via CLI](/support/docs/smartui-cli/). |
+| **What to do** | Add at least one URL to the file. See [Capture Static URLs via CLI](https://www.testmuai.com/support/docs/smartui-cli/). |
 
 #### Web Static Config file not found {#web-static-config-not-found}
 
@@ -1057,7 +1057,7 @@ Documented for `@lambdatest/smartui-cli` **v4.1.81**.
 |-------|-------|
 | **Message** | `Uploading screenshots failed` |
 | **What happened** | The screenshots could not be uploaded. The reason is printed just above the message. |
-| **What to do** | Fix the problem it names, then run the upload again. See [Upload your Screenshots via CLI](/support/docs/smartui-cli-upload/). |
+| **What to do** | Fix the problem it names, then run the upload again. See [Upload your Screenshots via CLI](https://www.testmuai.com/support/docs/smartui-cli-upload/). |
 
 #### PDF upload failed {#pdf-upload-failed}
 
@@ -1065,7 +1065,7 @@ Documented for `@lambdatest/smartui-cli` **v4.1.81**.
 |-------|-------|
 | **Message** | `PDF upload failed` |
 | **What happened** | The PDFs could not be uploaded. The reason is printed just above the message. |
-| **What to do** | Fix the problem it names, then run the upload again. See [Upload PDFs via CLI](/support/docs/smartui-pdf-cli-upload/). |
+| **What to do** | Fix the problem it names, then run the upload again. See [Upload PDFs via CLI](https://www.testmuai.com/support/docs/smartui-pdf-cli-upload/). |
 
 #### Project ID not found to fetch PDF results {#pdf-project-id}
 
@@ -1134,7 +1134,7 @@ Documented for `@lambdatest/smartui-cli` **v4.1.81**.
 |-------|-------|
 | **Message** | `Merging two similar branch is not possible` |
 | **What happened** | The source and target of the merge are the same branch. |
-| **What to do** | Choose two different branches. See [Branching Strategy](/support/docs/smartui-cli-git-branching-strategy/). |
+| **What to do** | Choose two different branches. See [Branching Strategy](https://www.testmuai.com/support/docs/smartui-cli-git-branching-strategy/). |
 
 #### Error: The --source option cannot be empty. {#merge-source-empty}
 
@@ -1156,7 +1156,7 @@ Documented for `@lambdatest/smartui-cli` **v4.1.81**.
 
 ### Figma {#smartui-errors-figma}
 
-Errors about the Figma token and about Figma config validation are documented on the [SmartUI Figma App CLI](/support/docs/smartui-cli-figma-app/) page: see [Understanding the Tokens and Credentials](/support/docs/smartui-cli-figma-app/#understanding-the-tokens-and-credentials) and [The config file is rejected](/support/docs/smartui-cli-figma-app/#the-config-file-is-rejected).
+Errors about the Figma token and about Figma config validation are documented on the [SmartUI Figma App CLI](https://www.testmuai.com/support/docs/smartui-cli-figma-app/) page: see [Understanding the Tokens and Credentials](https://www.testmuai.com/support/docs/smartui-cli-figma-app/#understanding-the-tokens-and-credentials) and [The config file is rejected](https://www.testmuai.com/support/docs/smartui-cli-figma-app/#the-config-file-is-rejected).
 
 #### Missing LT_USERNAME in Environment Variables {#missing-lt-username}
 
@@ -1164,7 +1164,7 @@ Errors about the Figma token and about Figma config validation are documented on
 |-------|-------|
 | **Message** | `Missing LT_USERNAME in Environment Variables` |
 | **What happened** | A Figma command found `LT_USERNAME` set to an empty value. |
-| **What to do** | Set it to your username, or leave it unset. See [Understanding the Tokens and Credentials](/support/docs/smartui-cli-figma-app/#understanding-the-tokens-and-credentials). |
+| **What to do** | Set it to your username, or leave it unset. See [Understanding the Tokens and Credentials](https://www.testmuai.com/support/docs/smartui-cli-figma-app/#understanding-the-tokens-and-credentials). |
 | **Also seen as** | `Missing LT_ACCESS_KEY in Environment Variables`, the same check for `LT_ACCESS_KEY` |
 
 #### No Figma configuration found in config file {#no-figma-config}
@@ -1173,7 +1173,7 @@ Errors about the Figma token and about Figma config validation are documented on
 |-------|-------|
 | **Message** | `No Figma configuration found in config file` |
 | **What happened** | A Figma command ran against a config file with no Figma section. |
-| **What to do** | Add the Figma configuration to your config file. See [SmartUI Figma CLI](/support/docs/smartui-cli-figma/). |
+| **What to do** | Add the Figma configuration to your config file. See [SmartUI Figma CLI](https://www.testmuai.com/support/docs/smartui-cli-figma/). |
 
 #### Mismatch in Figma Ids and Screenshot Viewports in figma config {#figma-viewport-mismatch}
 
@@ -1189,7 +1189,7 @@ Errors about the Figma token and about Figma config validation are documented on
 |-------|-------|
 | **Message** | `Invalid figma-web config; Invalid figma config; auto_detect_height must be true/false` |
 | **What happened** | `auto_detect_height` in a Figma-Web config is not a boolean, for example `"no"`. |
-| **What to do** | Set it to `true` or `false` without quotes, or remove it. See [Compare tall Figma frames with full-page screenshots](/support/docs/smartui-cli-figma-web/#compare-tall-figma-frames-with-full-page-screenshots). |
+| **What to do** | Set it to `true` or `false` without quotes, or remove it. See [Compare tall Figma frames with full-page screenshots](https://www.testmuai.com/support/docs/smartui-cli-figma-web/#compare-tall-figma-frames-with-full-page-screenshots). |
 
 #### Uploading Figma designs failed {#figma-upload-failed}
 
@@ -1241,8 +1241,8 @@ If you encounter issues not covered in this guide:
 
 1. **Check Related Documentation**:
    - Review framework-specific documentation
-   - Check [Project Settings](/support/docs/smartui-project-settings)
-   - Review [Configuration Options](/support/docs/smartui-sdk-config-options)
+   - Check [Project Settings](https://www.testmuai.com/support/docs/smartui-project-settings)
+   - Review [Configuration Options](https://www.testmuai.com/support/docs/smartui-sdk-config-options)
 
 2. **Search Existing Issues**:
    - Check [TestMu AI Support](https://www.testmuai.com/support/docs/)
@@ -1262,9 +1262,9 @@ If you encounter issues not covered in this guide:
 
 ## Additional Resources
 
-- [Project Settings](/support/docs/smartui-project-settings)
-- [Configuration Options](/support/docs/smartui-sdk-config-options)
-- [Handling Dynamic Data](/support/docs/smartui-handle-dynamic-data)
-- [Baseline Management](/support/docs/smartui-baseline-management)
-- [Running Your First Project](/support/docs/smartui-running-your-first-project)
-- [CLI Documentation](/support/docs/smartui-cli)
+- [Project Settings](https://www.testmuai.com/support/docs/smartui-project-settings)
+- [Configuration Options](https://www.testmuai.com/support/docs/smartui-sdk-config-options)
+- [Handling Dynamic Data](https://www.testmuai.com/support/docs/smartui-handle-dynamic-data)
+- [Baseline Management](https://www.testmuai.com/support/docs/smartui-baseline-management)
+- [Running Your First Project](https://www.testmuai.com/support/docs/smartui-running-your-first-project)
+- [CLI Documentation](https://www.testmuai.com/support/docs/smartui-cli)

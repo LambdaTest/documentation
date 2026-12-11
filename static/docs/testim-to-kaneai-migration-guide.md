@@ -80,7 +80,7 @@ const { expect } = require('@playwright/test');
 })()
 ```
 
-The full walkthrough is in [Migrate Existing Playwright Tests](/support/docs/migrate-existing-playwright-tests/). For Python, follow [Playwright With Python](/support/docs/python-with-playwright/). For a project that uses `playwright.config.js` and the Playwright test runner, follow [Playwright Test Runner](/support/docs/playwright-test-runner/).
+The full walkthrough is in [Migrate Existing Playwright Tests](https://www.testmuai.com/support/docs/migrate-existing-playwright-tests/). For Python, follow [Playwright With Python](https://www.testmuai.com/support/docs/python-with-playwright/). For a project that uses `playwright.config.js` and the Playwright test runner, follow [Playwright Test Runner](https://www.testmuai.com/support/docs/playwright-test-runner/).
 
 ### Keep Running Testim Tests During the Move
 
@@ -90,35 +90,35 @@ You can keep running Testim web tests on the TestMu AI Selenium grid while you m
 testim --label "<YOUR LABEL>" --token "<YOUR ACCESS TOKEN>" --project "<YOUR PROJECT ID>" --grid "<Your grid name>" --report-file test-results/testim-tests-report.xml
 ```
 
-Testim's docs say this integration supports the Selenium testing option only.  For the TestMu AI side, see [Testim Integration](/support/docs/testim-integration/).
+Testim's docs say this integration supports the Selenium testing option only.  For the TestMu AI side, see [Testim Integration](https://www.testmuai.com/support/docs/testim-integration/).
 
 ## Step 3: Bring Test Cases Into Test Manager
 
 Choose the source that matches how your team tracks Testim tests.
 
-- **TestRail, qTest or Xray.** Testim can link a Testim test to a test case in these tools and send run results there.  If your test cases live there, use the one-click importer for [TestRail](/support/docs/one-click-migration-from-testrail/), [qTest](/support/docs/one-click-migration-from-qtest/) or [Xray (Jira Cloud)](/support/docs/one-click-migration-from-xray/). These importers bring in that tool's test cases, not the Testim tests.
-- **PDF run reports.** On the Test Case Listing page of your project, click **Generate With AI** and upload the reports, up to 10 files. The [AI Test Case Generator](/support/docs/generate-test-cases-with-ai/) accepts PDFs and writes new test cases from them. Click **Create** to save the ones you keep.
-- **CSV file.** If the file lists tests rather than runs, import it with [CSV import](/support/docs/csv-import/) from **Add Test Case > Import CSV**. Mapping at least one CSV header to **Title** is mandatory. Each file can be up to 10 MB.
+- **TestRail, qTest or Xray.** Testim can link a Testim test to a test case in these tools and send run results there.  If your test cases live there, use the one-click importer for [TestRail](https://www.testmuai.com/support/docs/one-click-migration-from-testrail/), [qTest](https://www.testmuai.com/support/docs/one-click-migration-from-qtest/) or [Xray (Jira Cloud)](https://www.testmuai.com/support/docs/one-click-migration-from-xray/). These importers bring in that tool's test cases, not the Testim tests.
+- **PDF run reports.** On the Test Case Listing page of your project, click **Generate With AI** and upload the reports, up to 10 files. The [AI Test Case Generator](https://www.testmuai.com/support/docs/generate-test-cases-with-ai/) accepts PDFs and writes new test cases from them. Click **Create** to save the ones you keep.
+- **CSV file.** If the file lists tests rather than runs, import it with [CSV import](https://www.testmuai.com/support/docs/csv-import/) from **Add Test Case > Import CSV**. Mapping at least one CSV header to **Title** is mandatory. Each file can be up to 10 MB.
 
 ## Step 4: Re-create Your Flows in KaneAI
 
 KaneAI does not run Testim steps, so you re-create each flow in a KaneAI session.
 
-- **From a test case.** Open a saved test case and click **Automate with KaneAI** in its **Automate** section. A KaneAI session opens with the test case's steps filled in, where you author and run the test. [This action](/support/docs/manual-test-case-creation/#automate-with-kaneai) works on one test case at a time, and the test case must have steps or scenarios.
+- **From a test case.** Open a saved test case and click **Automate with KaneAI** in its **Automate** section. A KaneAI session opens with the test case's steps filled in, where you author and run the test. [This action](https://www.testmuai.com/support/docs/manual-test-case-creation/#automate-with-kaneai) works on one test case at a time, and the test case must have steps or scenarios.
 - **From the generator.** **Create and Automate** saves the generated test cases you select and sends them to KaneAI for automated authoring. It is an experimental feature, so review the steps afterwards.
-- **From scratch.** Start a [browser test](/support/docs/author-your-first-desktop-browser-test/) or an [app test](/support/docs/author-your-first-mobile-app-test/) and write each step in natural language. [Manual Interaction](/support/docs/kaneai-manual-interaction/) also records your clicks, typing, scrolls and navigation as steps, including in mobile browsers. It cannot record hover actions or checks. Write those as instructions.
+- **From scratch.** Start a [browser test](https://www.testmuai.com/support/docs/author-your-first-desktop-browser-test/) or an [app test](https://www.testmuai.com/support/docs/author-your-first-mobile-app-test/) and write each step in natural language. [Manual Interaction](https://www.testmuai.com/support/docs/kaneai-manual-interaction/) also records your clicks, typing, scrolls and navigation as steps, including in mobile browsers. It cannot record hover actions or checks. Write those as instructions.
 
 Re-create Testim features with their KaneAI counterparts:
 
-- **Groups and shared steps:** build a [module](/support/docs/kane-ai-modules/) once and import it into other tests.
-- **Test data and data-driven tests:** use [parameters](/support/docs/kane-ai-using-parameters/) and [datasets](/support/docs/kane-ai-using-datasets/). A dataset can import rows from a CSV file.
-- **Custom JavaScript steps:** add a [JavaScript step](/support/docs/kane-ai-javascript-execution/) from the `/` menu.
-- **Conditions:** add an [If / Else block](/support/docs/kaneai-conditional-logic/).
-- **Visual validations:** add a [Visual Comparison](/support/docs/kaneai-smartui-visual-testing/) step. Its screenshots go to your SmartUI project.
-- **API steps:** paste a curl command into an [API step](/support/docs/kane-ai-api-testing/).
-- **MySQL and MongoDB validations:** add a [database connection](/support/docs/kaneai-database/) and query it from the test.
+- **Groups and shared steps:** build a [module](https://www.testmuai.com/support/docs/kane-ai-modules/) once and import it into other tests.
+- **Test data and data-driven tests:** use [parameters](https://www.testmuai.com/support/docs/kane-ai-using-parameters/) and [datasets](https://www.testmuai.com/support/docs/kane-ai-using-datasets/). A dataset can import rows from a CSV file.
+- **Custom JavaScript steps:** add a [JavaScript step](https://www.testmuai.com/support/docs/kane-ai-javascript-execution/) from the `/` menu.
+- **Conditions:** add an [If / Else block](https://www.testmuai.com/support/docs/kaneai-conditional-logic/).
+- **Visual validations:** add a [Visual Comparison](https://www.testmuai.com/support/docs/kaneai-smartui-visual-testing/) step. Its screenshots go to your SmartUI project.
+- **API steps:** paste a curl command into an [API step](https://www.testmuai.com/support/docs/kane-ai-api-testing/).
+- **MySQL and MongoDB validations:** add a [database connection](https://www.testmuai.com/support/docs/kaneai-database/) and query it from the test.
 
-When a test is saved as **Ready**, meaning every step has run and passed, KaneAI generates code. In Classic, Selenium Python and Appium Python are available by default. Classic also offers Selenium Java and Playwright Python, C# and JavaScript on request. In New Experience, which is being rolled out in phases, Playwright Python and JavaScript are available. See [KaneAI Automation Code Generation](/support/docs/kane-ai-automation-code-generation/).
+When a test is saved as **Ready**, meaning every step has run and passed, KaneAI generates code. In Classic, Selenium Python and Appium Python are available by default. Classic also offers Selenium Java and Playwright Python, C# and JavaScript on request. In New Experience, which is being rolled out in phases, Playwright Python and JavaScript are available. See [KaneAI Automation Code Generation](https://www.testmuai.com/support/docs/kane-ai-automation-code-generation/).
 
 ## Step 5: Run Your KaneAI Tests
 
@@ -127,18 +127,18 @@ When a test is saved as **Ready**, meaning every step has run and passed, KaneAI
 3. Assign the test cases and set their configurations.
 4. Save the run, click **Run on HyperExecute**, and choose **Run Instances Now** or **Schedule Test Run**.
 
-See [Execute Test Runs on HyperExecute](/support/docs/kaneai-hyperexecute-test-run-execution/).
+See [Execute Test Runs on HyperExecute](https://www.testmuai.com/support/docs/kaneai-hyperexecute-test-run-execution/).
 
-With the **KaneAI** toggle on, a configuration can use Desktop or Real Device. [Configurations](/support/docs/test-runs-configurations/) set these limits:
+With the **KaneAI** toggle on, a configuration can use Desktop or Real Device. [Configurations](https://www.testmuai.com/support/docs/test-runs-configurations/) set these limits:
 
 - Native app testing on Real Devices is available only for KaneAI-generated test runs.
 - Virtual Mobile configurations are available for non-KaneAI test runs only.
 
-To run from CI tools such as GitHub Actions or Jenkins, copy the Test Run ID from the test run URL. Send it in a POST request to `https://test-manager-api.lambdatest.com/api/atm/v1/hyperexecute`, with your TestMu AI username and access key for Basic Authentication. The call starts HyperExecute jobs. See [Test Automation with CI/CD](/support/docs/kaneai-ci-cd-automation/).
+To run from CI tools such as GitHub Actions or Jenkins, copy the Test Run ID from the test run URL. Send it in a POST request to `https://test-manager-api.lambdatest.com/api/atm/v1/hyperexecute`, with your TestMu AI username and access key for Basic Authentication. The call starts HyperExecute jobs. See [Test Automation with CI/CD](https://www.testmuai.com/support/docs/kaneai-ci-cd-automation/).
 
 ## What Does Not Carry Over
 
-- **The tests themselves.** KaneAI does not import or convert Testim tests. KaneAI imports tests only from Katalon, for desktop web tests ([Migration from Katalon](/support/docs/one-click-migration-from-katalon/)).
+- **The tests themselves.** KaneAI does not import or convert Testim tests. KaneAI imports tests only from Katalon, for desktop web tests ([Migration from Katalon](https://www.testmuai.com/support/docs/one-click-migration-from-katalon/)).
 - **Unsupported steps.** Testim says exported Playwright code may need manual adjustments and that some steps may not be supported.
 - **Run history.** Results, screenshots and logs stay in Testim. CSV import in Test Manager creates or updates test cases, not runs. Testim keeps your tests for up to 30 days after you cancel, so export what you need first.
 - **Visual baselines.** A KaneAI Visual Comparison step captures a new baseline the first time the test runs.
@@ -147,9 +147,9 @@ To run from CI tools such as GitHub Actions or Jenkins, copy the Test Run ID fro
 
 ## Related migration guides
 
-- [Migration from Katalon](/support/docs/one-click-migration-from-katalon/): import Katalon Studio desktop web tests into KaneAI.
-- [Migrate Existing Playwright Tests](/support/docs/migrate-existing-playwright-tests/): connect Playwright scripts to TestMu AI.
-- [One Click Migration from TestRail](/support/docs/one-click-migration-from-testrail/): import TestRail projects.
-- [mabl To KaneAI Migration](/support/docs/mabl-to-kaneai-migration-guide/): move from mabl.
-- [testRigor To KaneAI Migration](/support/docs/testrigor-to-kaneai-migration-guide/): move from testRigor.
-- [ACCELQ To KaneAI Migration](/support/docs/accelq-to-kaneai-migration-guide/): move from ACCELQ.
+- [Migration from Katalon](https://www.testmuai.com/support/docs/one-click-migration-from-katalon/): import Katalon Studio desktop web tests into KaneAI.
+- [Migrate Existing Playwright Tests](https://www.testmuai.com/support/docs/migrate-existing-playwright-tests/): connect Playwright scripts to TestMu AI.
+- [One Click Migration from TestRail](https://www.testmuai.com/support/docs/one-click-migration-from-testrail/): import TestRail projects.
+- [mabl To KaneAI Migration](https://www.testmuai.com/support/docs/mabl-to-kaneai-migration-guide/): move from mabl.
+- [testRigor To KaneAI Migration](https://www.testmuai.com/support/docs/testrigor-to-kaneai-migration-guide/): move from testRigor.
+- [ACCELQ To KaneAI Migration](https://www.testmuai.com/support/docs/accelq-to-kaneai-migration-guide/): move from ACCELQ.

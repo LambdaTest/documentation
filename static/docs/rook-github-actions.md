@@ -6,7 +6,7 @@ Run a reviewed Rook suite from a manually triggered GitHub Actions workflow. Thi
 
 ## Set This Up with a Coding Agent {#prompt-led-setup}
 
-You can ask Claude Code or another [configured coding assistant](/support/docs/rook-coding-agents/) to prepare this integration in plain language. Paste the prompts into the assistant's chat. **The assistant authors and reviews the pipeline; the runner executes Rook CLI commands.** No coding assistant or skill package is required on the runner.
+You can ask Claude Code or another [configured coding assistant](https://www.testmuai.com/support/docs/rook-coding-agents/) to prepare this integration in plain language. Paste the prompts into the assistant's chat. **The assistant authors and reviews the pipeline; the runner executes Rook CLI commands.** No coding assistant or skill package is required on the runner.
 
 ### 1. Inspect the Existing Setup
 
@@ -71,7 +71,7 @@ Configure these values:
 
 The `staging` profile names **your test target**, not the Rook service. `ROOK_ENV=prod` selects the public Rook service. The script uses the LT environment credential pair and isolated `ROOK_HOME`; it does not copy a developer's browser session.
 
-Execution calls the real target and can spend Agent Assurance credits. Review the suite, tool grants, fixture isolation, and spending before enabling a job. The script syncs before it runs, so your organization needs an Agent Assurance plan that includes Rook cloud. Since 0.1.13, on a plan without it, such as Starter, rook sync is refused with upgrade_plan and the job fails before running anything; the script does not fall back to a --local run. See [plan refusals](/support/docs/agent-assurance-troubleshooting/#plan-refusals). Use a fresh checkout/output directory and avoid concurrent jobs against shared mutable fixtures.
+Execution calls the real target and can spend Agent Assurance credits. Review the suite, tool grants, fixture isolation, and spending before enabling a job. The script syncs before it runs, so your organization needs an Agent Assurance plan that includes Rook cloud. Since 0.1.13, on a plan without it, such as Starter, rook sync is refused with upgrade_plan and the job fails before running anything; the script does not fall back to a --local run. See [plan refusals](https://www.testmuai.com/support/docs/agent-assurance-troubleshooting/#plan-refusals). Use a fresh checkout/output directory and avoid concurrent jobs against shared mutable fixtures.
 
 ## What Makes the Job Pass
 
@@ -185,16 +185,16 @@ Use trusted artifacts in an isolated copy of the reviewed workspace; inspect arc
 
 The gate prints the run ID and saves `run.json`, `report.json`, and, when a run directory exists, `evidence.tar.gz`. Keep failure output too. The archive contains this agent's run folders, not `ROOK_HOME`; a clean checkout avoids including earlier runs. Set retention and access controls because target responses and evidence can contain sensitive data.
 
-To investigate locally, restore the reviewed checkout and extract the **trusted** evidence archive at its repository root, preserving the `.testmuai/rook/projects/…` hierarchy. Select the matching project and agent, then run `rook report <run-id> --json` or `rook ui --local`. Open the run's scenario, read **Acceptance criteria**, and choose **Request**, **Response**, **Verdict**, or **Artefacts** in **Evidence**. Keep the full archive: hook records, snapshots, and nested files are not all listed in the drawer. See the [earlier local layout](/support/docs/rook-web-ui/#earlier-local-ui) if your CLI predates this viewer.
+To investigate locally, restore the reviewed checkout and extract the **trusted** evidence archive at its repository root, preserving the `.testmuai/rook/projects/…` hierarchy. Select the matching project and agent, then run `rook report <run-id> --json` or `rook ui --local`. Open the run's scenario, read **Acceptance criteria**, and choose **Request**, **Response**, **Verdict**, or **Artefacts** in **Evidence**. Keep the full archive: hook records, snapshots, and nested files are not all listed in the drawer. See the [earlier local layout](https://www.testmuai.com/support/docs/rook-web-ui/#earlier-local-ui) if your CLI predates this viewer.
 
 For uploaded results, open [Rook projects](https://rook.lambdatest.com/projects) → project → agent → Runs → run → scenario. Match the run ID before choosing **Response**, **Verdict**, or **Artefacts** in the **Evidence** drawer. A hosted record is useful for sharing, but the pipeline's validated report determines the gate.
 
-These are saved demo results—CommerceCare locally and the separate triage example online—not screenshots of this CI integration executing. A local URL on a CI runner is not accessible to teammates; do not expose the local UI publicly. If a hosted upload is missing, retain the evidence and investigate [result synchronization](/support/docs/rook-web-ui/#troubleshooting) rather than rerunning paid tests blindly.
+These are saved demo results—CommerceCare locally and the separate triage example online—not screenshots of this CI integration executing. A local URL on a CI runner is not accessible to teammates; do not expose the local UI publicly. If a hosted upload is missing, retain the evidence and investigate [result synchronization](https://www.testmuai.com/support/docs/rook-web-ui/#troubleshooting) rather than rerunning paid tests blindly.
 
 ## Related Guides
 
-- [CI/CD policy and common setup](/support/docs/agent-assurance-ci-cd/)
-- [Profiles, hooks, and phases](/support/docs/rook-profiles-and-hooks/)
+- [CI/CD policy and common setup](https://www.testmuai.com/support/docs/agent-assurance-ci-cd/)
+- [Profiles, hooks, and phases](https://www.testmuai.com/support/docs/rook-profiles-and-hooks/)
 - [Public Rook headless contract](https://github.com/LambdaTest/rook/blob/main/skill-installer/skills/references/headless-contract.md)
 
 These are reference integrations for your reviewed environment. Syntax and gate behavior can be validated locally, but a successful deployment/build must be demonstrated in your own configured platform.

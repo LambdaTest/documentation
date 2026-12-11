@@ -8,7 +8,7 @@ Installation commands run in your normal terminal. After installation, launch `r
 
 The latest public release checked on December 9, 2026 is [v0.1.30](https://github.com/LambdaTest/rook/releases/tag/v0.1.30). The public npm package and Homebrew formula also publish 0.1.30. Historical walkthroughs and CI examples can name an older, tested version; do not change a pipeline pin without checking its commands and result handling.
 
-Since 0.1.30, Rook reads only scenario files in the `rook.scenario.v1` format. After upgrading, open each project and run `/migrate` (or `rook migrate`) once. Until you do, any command that reads an older file, such as `rook run`, `rook sync`, or `rook scenarios list`, stops with a message that names the files and says to run `rook migrate`; the TUI's start screen counts those files and offers `/migrate`. Commit the converted files before a CI job uses 0.1.30. In scripts, `rook generate` now also needs `--total` when nobody can approve its plan. See [/migrate](/support/docs/agent-assurance-command-reference/#migrate).
+Since 0.1.30, Rook reads only scenario files in the `rook.scenario.v1` format. After upgrading, open each project and run `/migrate` (or `rook migrate`) once. Until you do, any command that reads an older file, such as `rook run`, `rook sync`, or `rook scenarios list`, stops with a message that names the files and says to run `rook migrate`; the TUI's start screen counts those files and offers `/migrate`. Commit the converted files before a CI job uses 0.1.30. In scripts, `rook generate` now also needs `--total` when nobody can approve its plan. See [/migrate](https://www.testmuai.com/support/docs/agent-assurance-command-reference/#migrate).
 
 | Your environment | Start here |
 |---|---|
@@ -21,7 +21,7 @@ Since 0.1.30, Rook reads only scenario files in the `rook.scenario.v1` format. A
 | Requirement | Why |
 |---|---|
 | A supported platform above | The shell installer supports macOS/Linux; the npm package also supplies a Windows x64 executable. No Windows ARM64 package is published. |
-| TestMu AI account with an Agent Assurance plan or free trial | Supplies authentication, the plan, and credits. A new organization can start a 7-day free trial with 10,000 credits from the Start Trial button in the Rook web app; Starter, Pro, and Enterprise plans are on the [pricing page](https://www.testmuai.com/pricing/?product=agent-assurance). Since 0.1.13, Rook checks the plan before any model call or credit spend. On a plan without Rook cloud, such as Starter, Rook runs locally; syncing and recording runs on Rook cloud need a plan that includes it. See [plan refusals](/support/docs/agent-assurance-troubleshooting/#plan-refusals). You can sign in after installation. |
+| TestMu AI account with an Agent Assurance plan or free trial | Supplies authentication, the plan, and credits. A new organization can start a 7-day free trial with 10,000 credits from the Start Trial button in the Rook web app; Starter, Pro, and Enterprise plans are on the [pricing page](https://www.testmuai.com/pricing/?product=agent-assurance). Since 0.1.13, Rook checks the plan before any model call or credit spend. On a plan without Rook cloud, such as Starter, Rook runs locally; syncing and recording runs on Rook cloud need a plan that includes it. See [plan refusals](https://www.testmuai.com/support/docs/agent-assurance-troubleshooting/#plan-refusals). You can sign in after installation. |
 | Your agent's dependencies | Rook invokes the target agent as you would. A local command, service, or supporting tool must already be available. |
 
 Rook is a standalone executable, so the Homebrew and shell installations need no Node.js. You do not need Docker, a cluster, the Rook source code, or your own model API key. If you choose npm, `npm` must already be available to run the install command.
@@ -144,7 +144,7 @@ $env:ROOK_ENV = 'prod'
 rook.cmd
 ```
 
-Inside Rook's TUI, use the same slash commands as on macOS and Linux: `/login`, `/doctor`, then `/project`. The [interactive startup walkthrough](#start-the-interactive-tui) below explains the screen and keyboard controls. Follow the [quickstart](/support/docs/agent-assurance-quickstart/) for exploration through results. Discovery, profile authoring, generation, and runs can spend credits or invoke your target; installation alone does neither.
+Inside Rook's TUI, use the same slash commands as on macOS and Linux: `/login`, `/doctor`, then `/project`. The [interactive startup walkthrough](#start-the-interactive-tui) below explains the screen and keyboard controls. Follow the [quickstart](https://www.testmuai.com/support/docs/agent-assurance-quickstart/) for exploration through results. Discovery, profile authoring, generation, and runs can spend credits or invoke your target; installation alone does neither.
 
 If sign-in does not open a browser, open the URL printed by Rook on the same machine and keep the command running. To review saved evidence from another terminal in the same workspace:
 
@@ -175,7 +175,7 @@ npm.cmd install -g @testmuai/rook@latest
 rook.cmd --version
 ```
 
-PowerShell uses `$env:NAME = 'value'`, not Bash's `export NAME=value`. Use `Get-Command rook.cmd -All` to identify conflicting installations. Native Windows stores Rook's home state under your user home at `.testmuai\rook`; workspace records remain inside the repository at `.testmuai\rook`. See [Environment and Secrets](/support/docs/rook-environment-and-secrets/#powershell) for scoped variables and credentials.
+PowerShell uses `$env:NAME = 'value'`, not Bash's `export NAME=value`. Use `Get-Command rook.cmd -All` to identify conflicting installations. Native Windows stores Rook's home state under your user home at `.testmuai\rook`; workspace records remain inside the repository at `.testmuai\rook`. See [Environment and Secrets](https://www.testmuai.com/support/docs/rook-environment-and-secrets/#powershell) for scoped variables and credentials.
 
 **Windows archive is not a native installer**
 Each release includes a `win-x64.tar.gz` archive, but its `bin/rook` launcher is a POSIX shell script, not `rook.exe` or `rook.cmd`. There is no public `install.ps1`. Use the npm installation above for native Windows instead of running `install.sh` in PowerShell or Git Bash.
@@ -218,7 +218,7 @@ You should see the Rook banner and an interactive prompt or a project chooser, n
 1. If prompted to sign in, enter `/login` and complete the browser flow. Return to this same terminal when Rook reports that you are signed in. Browser UI sign-in and CLI sign-in are separate.
 2. At **Projects**, use the arrow keys and Enter to list existing projects or create a new test project. Esc goes back; you can reopen the chooser with `/project`.
 3. Enter `/doctor` to check this interactive session's authentication, services, workspace, and TTY state. Enter `/plan` to check credits before paid work.
-4. Continue with the [first-agent walkthrough](/support/docs/agent-assurance-quickstart/#test-your-first-agent): explore the sample, select its agent, create a profile, generate a small suite, and run one reviewed scenario.
+4. Continue with the [first-agent walkthrough](https://www.testmuai.com/support/docs/agent-assurance-quickstart/#test-your-first-agent): explore the sample, select its agent, create a profile, generate a small suite, and run one reviewed scenario.
 
 Type `/` to see commands, use Tab for completion, and use `/exit` when finished. Do not paste `rook explore` at the TUI prompt; enter `/explore` there. Shell commands remain useful for scripts, but this first-use workflow stays interactive.
 
@@ -260,11 +260,11 @@ The public CLI includes the local viewer: inside the TUI, enter `/ui --local`. N
 
 For shared review, open [rook.lambdatest.com/projects](https://rook.lambdatest.com/projects), or enter `/ui` in the TUI. Public packages default to ROOK_ENV=prod. You do not need a private package or a source-repository installation. If an older CLI opens a different address, use the Projects link above and update to the current public release.
 
-See [local versus hosted review](/support/docs/rook-web-ui/#choose-your-ui) for the data, sign-in, and sharing differences.
+See [local versus hosted review](https://www.testmuai.com/support/docs/rook-web-ui/#choose-your-ui) for the data, sign-in, and sharing differences.
 
 ### Local UI: What You Can Open After Setup {#local-ui-example}
 
-The local viewer starts at **Agents**. This screenshot shows saved CommerceCare demo records; installing Rook alone does not create an agent or test run. If your workspace is empty, complete discovery before expecting this inventory. The screenshot uses the redesigned viewer; see the [rollout note and earlier layout](/support/docs/rook-web-ui/#earlier-local-ui) if your public CLI looks different.
+The local viewer starts at **Agents**. This screenshot shows saved CommerceCare demo records; installing Rook alone does not create an agent or test run. If your workspace is empty, complete discovery before expecting this inventory. The screenshot uses the redesigned viewer; see the [rollout note and earlier layout](https://www.testmuai.com/support/docs/rook-web-ui/#earlier-local-ui) if your public CLI looks different.
 
 ### Hosted Web UI: Your Recorded Projects {#hosted-ui-example}
 
@@ -272,6 +272,6 @@ The hosted UI opens at **Projects** after browser sign-in. The example project a
 
 ## Next Step
 
-If you use a coding assistant, [choose its Rook skill setup guide](/support/docs/rook-coding-agents/) after installing the CLI. Claude Code, Codex, Gemini CLI, Copilot CLI, OpenCode, Cursor CLI, Antigravity CLI, VS Code, Windsurf, and Antigravity IDE each have their own instructions. Installing the skill does not install or authenticate the CLI.
+If you use a coding assistant, [choose its Rook skill setup guide](https://www.testmuai.com/support/docs/rook-coding-agents/) after installing the CLI. Claude Code, Codex, Gemini CLI, Copilot CLI, OpenCode, Cursor CLI, Antigravity CLI, VS Code, Windsurf, and Antigravity IDE each have their own instructions. Installing the skill does not install or authenticate the CLI.
 
-Continue with [How to Get Started With Agent Assurance](/support/docs/agent-assurance-quickstart/).
+Continue with [How to Get Started With Agent Assurance](https://www.testmuai.com/support/docs/agent-assurance-quickstart/).

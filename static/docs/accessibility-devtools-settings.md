@@ -4,7 +4,7 @@
 
 This page covers the settings available in the Accessibility DevTools browser extension. These settings apply when you run scans manually through the DevTools panel.
 
-If you are configuring settings for automated test execution (Selenium, Cypress, Playwright, etc.), see [Configure Accessibility Automation](/support/docs/accessibility-automation-settings/) instead.
+If you are configuring settings for automated test execution (Selenium, Cypress, Playwright, etc.), see [Configure Accessibility Automation](https://www.testmuai.com/support/docs/accessibility-automation-settings/) instead.
 
 ## Access DevTools settings
 
@@ -35,7 +35,7 @@ The **Evaluation Rules** panel in the **Scan Settings** tab lists every rule the
 
 Rules outside the selected WCAG version are silently dropped: they are not listed in the panel and do not appear in the report. Best Practice rules while Best Practices is off are greyed out with a tooltip explaining why. A selection that leaves no rule to run cannot be saved.
 
-See [Rule and Category Exclusion in DevTools and Scheduled Scans](/support/docs/accessibility-devtools-rule-exclusion/) for details.
+See [Rule and Category Exclusion in DevTools and Scheduled Scans](https://www.testmuai.com/support/docs/accessibility-devtools-rule-exclusion/) for details.
 
 ## Autosave Reports
 
@@ -43,7 +43,7 @@ This option is enabled by default. When active, scan results are automatically s
 
 ## Related docs
 
-- [Configure Accessibility Automation](/support/docs/accessibility-automation-settings/)
-- [Rule and Category Exclusion in DevTools and Scheduled Scans](/support/docs/accessibility-devtools-rule-exclusion/)
-- [Run Your Quick Scan](/support/docs/accessibility-testing-run-quick-scan/)
-- [Navigating the Dashboard](/support/docs/accessibility-testing-navigating-dashboard/)
+- [Configure Accessibility Automation](https://www.testmuai.com/support/docs/accessibility-automation-settings/)
+- [Rule and Category Exclusion in DevTools and Scheduled Scans](https://www.testmuai.com/support/docs/accessibility-devtools-rule-exclusion/)
+- [Run Your Quick Scan](https://www.testmuai.com/support/docs/accessibility-testing-run-quick-scan/)
+- [Navigating the Dashboard](https://www.testmuai.com/support/docs/accessibility-testing-navigating-dashboard/)

@@ -394,7 +394,7 @@ The test then appears on the [Automation Dashboard](https://www.testmuai.com/log
 
 ## Run Selenium Tests With Java SDK
 
-The **Java SDK** is the zero-code option: it runs your **existing** TestNG tests on the grid unchanged, injecting credentials and capabilities from a YAML file via a Java agent. Use this when you already have a local suite and don't want to edit test code. See the [SDK reference project on GitHub](https://github.com/Lambdatest/lambdatest-java-selenium-sdk) and the full [Selenium Java SDK guide](/support/docs/selenium-java-sdk/).
+The **Java SDK** is the zero-code option: it runs your **existing** TestNG tests on the grid unchanged, injecting credentials and capabilities from a YAML file via a Java agent. Use this when you already have a local suite and don't want to edit test code. See the [SDK reference project on GitHub](https://github.com/Lambdatest/lambdatest-java-selenium-sdk) and the full [Selenium Java SDK guide](https://www.testmuai.com/support/docs/selenium-java-sdk/).
 
 1. Add the SDK dependency and agent to your `pom.xml` (the agent is attached to Surefire via `-javaagent`):
 
@@ -435,7 +435,7 @@ The test then appears on the [Automation Dashboard](https://www.testmuai.com/log
 
 ## Common Capabilities
 
-Set the W3C capabilities (`browserName`, `browserVersion`, `platformName`) on the browser options object, and TestMu AI capabilities inside `LT:Options`. These are the ones Java suites set most often. The full list, with defaults and aliases, is in [Selenium automation capabilities](/support/docs/selenium-automation-capabilities/).
+Set the W3C capabilities (`browserName`, `browserVersion`, `platformName`) on the browser options object, and TestMu AI capabilities inside `LT:Options`. These are the ones Java suites set most often. The full list, with defaults and aliases, is in [Selenium automation capabilities](https://www.testmuai.com/support/docs/selenium-automation-capabilities/).
 
 | Capability | Set on | Example | What it does |
 |---|---|---|---|
@@ -444,7 +444,7 @@ Set the W3C capabilities (`browserName`, `browserVersion`, `platformName`) on th
 | `platformName` | Browser options or `LT:Options` | `Windows 10`, `macOS Sonoma` | Operating system. Case sensitive. If you leave it out, TestMu AI picks one that suits the browser. |
 | `build` | `LT:Options` | `Java Selenium Build` | Groups tests into one build on the dashboard. Keep it under 255 characters. |
 | `name` | `LT:Options` | `Java Selenium Test` | Test name shown on the dashboard. |
-| `tags` | `LT:Options` | `{"Staging", "Sanity"}` | Labels for grouping and [filtering tests](/support/docs/filter-your-selenium-tests/). |
+| `tags` | `LT:Options` | `{"Staging", "Sanity"}` | Labels for grouping and [filtering tests](https://www.testmuai.com/support/docs/filter-your-selenium-tests/). |
 | `resolution` | `LT:Options` | `1920x1080` | Screen resolution of the VM. Defaults to `1024x768`. |
 | `video` | `LT:Options` | `true` | Records a video of the test. On by default. |
 | `visual` | `LT:Options` | `true` | Captures a screenshot at each step. Off by default; adds run time. |
@@ -466,7 +466,7 @@ ltOptions.put("tags", new String[] { "Staging", "Sanity" });
 
 Open the [TestMu AI Automation Dashboard](https://www.testmuai.com/login/?redirectTo=https://automation.lambdatest.com/build) after `mvn test` finishes. Each run shows as a build named by your `build` capability, with one entry per test named by `name`. Open a test to see its video and command-by-command execution, plus network logs, console logs, and step screenshots if you turned them on.
 
-To mark a test passed or failed, send the `lambda-status` [Lambda Hook](/support/docs/lambda-hooks/) before you quit the driver. The TestNG sample does this in `@AfterMethod`:
+To mark a test passed or failed, send the `lambda-status` [Lambda Hook](https://www.testmuai.com/support/docs/lambda-hooks/) before you quit the driver. The TestNG sample does this in `@AfterMethod`:
 
 ```java
 ((JavascriptExecutor) driver).executeScript("lambda-status=passed");
@@ -478,7 +478,7 @@ Supported values are `passed`, `failed`, `skipped`, `ignored`, `unknown`, and `e
 
 If the site under test runs on `localhost`, a staging server, or a private network, start TestMu AI Tunnel on your machine and tell the test to use it.
 
-1. Download the Tunnel binary for your OS and start it with your credentials and a tunnel name. Step-by-step setup is in the guides for [macOS](/support/docs/local-testing-for-macos/), [Windows](/support/docs/local-testing-for-windows/), and [Linux](/support/docs/local-testing-for-linux/).
+1. Download the Tunnel binary for your OS and start it with your credentials and a tunnel name. Step-by-step setup is in the guides for [macOS](https://www.testmuai.com/support/docs/local-testing-for-macos/), [Windows](https://www.testmuai.com/support/docs/local-testing-for-windows/), and [Linux](https://www.testmuai.com/support/docs/local-testing-for-linux/).
 
   {`LT --user ${ YOUR_LAMBDATEST_USERNAME()} --key ${ YOUR_LAMBDATEST_ACCESS_KEY()} --tunnelName my-java-tunnel`}
 
@@ -491,7 +491,7 @@ ltOptions.put("tunnelName", "my-java-tunnel");
 
 3. Run your tests as usual. If a browser refuses a plain `localhost` URL, open `localhost.lambdatest.com` or your machine's IP address instead.
 
-For flags, proxies, and other options, see [TestMu AI Tunnel](/support/docs/testmu-tunnel/) and [testing locally hosted pages](/support/docs/testing-locally-hosted-pages/).
+For flags, proxies, and other options, see [TestMu AI Tunnel](https://www.testmuai.com/support/docs/testmu-tunnel/) and [testing locally hosted pages](https://www.testmuai.com/support/docs/testing-locally-hosted-pages/).
 
 ## Run in CI
 
@@ -516,21 +516,21 @@ jobs:
         run: mvn test -D suite=parallel.xml
 ```
 
-In Jenkins, bind your credentials to the same two environment variables and run the same Maven command. See [Jenkins with TestMu AI](/support/docs/jenkins-with-testmu/) and the other [CI/CD integrations](/support/docs/integrations-with-ci-cd-tools/).
+In Jenkins, bind your credentials to the same two environment variables and run the same Maven command. See [Jenkins with TestMu AI](https://www.testmuai.com/support/docs/jenkins-with-testmu/) and the other [CI/CD integrations](https://www.testmuai.com/support/docs/integrations-with-ci-cd-tools/).
 
 ## Troubleshooting
 
-Match the message your test prints. The full list is in [common Selenium errors](/support/docs/error-messages/).
+Match the message your test prints. The full list is in [common Selenium errors](https://www.testmuai.com/support/docs/error-messages/).
 
 | Error | Cause | Fix |
 |---|---|---|
 | Authentication error when the session starts | `LT_USERNAME` or `LT_ACCESS_KEY` is missing or wrong in the shell that runs Maven. The TestNG and JUnit samples then send the placeholder `Your LT Username`. | Run `echo $LT_USERNAME` in the same terminal. Copy both values again from the key icon on the Automation Dashboard. In CI, check the secret names. |
 | `SessionNotCreatedException: Could not start a new session` | The browser, driver, Selenium client, or JDK versions don't match. | Check that the browser version and your Selenium and JDK versions are compatible. Build the capabilities with the [Capabilities Generator](https://www.testmuai.com/capabilities-generator/). |
-| `Lambda Error: Uh Oh! Looks like our Grid failed to recognize your test input.` | A capability has the wrong data type (a string where an integer is expected), or no VM was free during a traffic spike. | Check each capability's type in [Selenium automation capabilities](/support/docs/selenium-automation-capabilities/), then retry. |
+| `Lambda Error: Uh Oh! Looks like our Grid failed to recognize your test input.` | A capability has the wrong data type (a string where an integer is expected), or no VM was free during a traffic spike. | Check each capability's type in [Selenium automation capabilities](https://www.testmuai.com/support/docs/selenium-automation-capabilities/), then retry. |
 | Exceeded Queue Limit | More tests started than your plan's concurrency allows, and the runner closed the connection while they waited in the queue. | Lower `thread-count` in `parallel.xml` to your concurrency limit, and raise your client's connection timeout. |
 | Max Duration Exceeded | The test ran longer than the maximum duration (1800 seconds by default), often because of an endless loop. | Split it into smaller tests, check for loops, or set the `maxDuration` capability. |
 | `localhost refused to connect` | Some browsers don't accept `localhost` as the URL through the tunnel. | Open `localhost.lambdatest.com` or your machine's IP address instead. |
-| The test can't reach a local or staging site | The tunnel isn't running, or `tunnelName` doesn't match the name you started it with. | Start the tunnel first and use the same name in `tunnelName`. See [Tunnel troubleshooting](/support/docs/troubleshooting-lambda-tunnel/). |
+| The test can't reach a local or staging site | The tunnel isn't running, or `tunnelName` doesn't match the name you started it with. | Start the tunnel first and use the same name in `tunnelName`. See [Tunnel troubleshooting](https://www.testmuai.com/support/docs/troubleshooting-lambda-tunnel/). |
 
 ## Frequently Asked Questions {#faq}
 
@@ -558,13 +558,13 @@ Set them as the `LT_USERNAME` and `LT_ACCESS_KEY` environment variables and read
 
 Continue with these related guides:
 
-- [Running Your First Selenium Test](/support/docs/testmu-running-your-first-selenium-test/)
-- [Selenium Automation Capabilities](/support/docs/selenium-automation-capabilities/)
-- [Debugging Options](/support/docs/debugging-options/)
-- [Filter Your Selenium Tests](/support/docs/filter-your-selenium-tests/)
-- [Common Selenium Errors](/support/docs/error-messages/)
-- [Lambda Hooks](/support/docs/lambda-hooks/)
-- [TestMu AI Tunnel](/support/docs/testmu-tunnel/)
-- [Selenium Java SDK](/support/docs/selenium-java-sdk/)
+- [Running Your First Selenium Test](https://www.testmuai.com/support/docs/testmu-running-your-first-selenium-test/)
+- [Selenium Automation Capabilities](https://www.testmuai.com/support/docs/selenium-automation-capabilities/)
+- [Debugging Options](https://www.testmuai.com/support/docs/debugging-options/)
+- [Filter Your Selenium Tests](https://www.testmuai.com/support/docs/filter-your-selenium-tests/)
+- [Common Selenium Errors](https://www.testmuai.com/support/docs/error-messages/)
+- [Lambda Hooks](https://www.testmuai.com/support/docs/lambda-hooks/)
+- [TestMu AI Tunnel](https://www.testmuai.com/support/docs/testmu-tunnel/)
+- [Selenium Java SDK](https://www.testmuai.com/support/docs/selenium-java-sdk/)
 
 To see what else the grid offers, read about [Selenium automation on TestMu AI](https://www.testmuai.com/selenium-automation/).

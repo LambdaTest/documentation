@@ -10,12 +10,12 @@ TestMu AI MCP Server provides 110 tools in nine product families. Each tool does
 
 | Product | Tools | What you can do |
 |---|---|---|
-| [Automation](/support/docs/automation-mcp-server/) | 23 | Web and app automation builds, tests, command, network, console and Selenium logs, sessions, tunnels and concurrency. |
-| [HyperExecute](/support/docs/hyperexecute-mcp-server/) | 13 | Generate HyperExecute YAML, search the docs, and inspect jobs, stages, logs and artifacts. |
-| [SmartUI](/support/docs/smartui-mcp-server/) | 13 | Find changed screenshots, summarize comparisons, approve or reject them, and merge baselines. |
-| [Test Manager](/support/docs/test-manager-mcp-server/) | 28 | Generate test cases with AI, build test runs, record results, and track milestones and coverage. |
-| [Mobile apps and devices](/support/docs/native-app-automation-mcp/) | 10 | Upload and list apps, find real devices, and list app builds and sessions. |
-| [Accessibility](/support/docs/accessibility-mcp-server/) | 4 | Scan public URLs or a local app through a tunnel, and read scan reports. |
+| [Automation](https://www.testmuai.com/support/docs/automation-mcp-server/) | 23 | Web and app automation builds, tests, command, network, console and Selenium logs, sessions, tunnels and concurrency. |
+| [HyperExecute](https://www.testmuai.com/support/docs/hyperexecute-mcp-server/) | 13 | Generate HyperExecute YAML, search the docs, and inspect jobs, stages, logs and artifacts. |
+| [SmartUI](https://www.testmuai.com/support/docs/smartui-mcp-server/) | 13 | Find changed screenshots, summarize comparisons, approve or reject them, and merge baselines. |
+| [Test Manager](https://www.testmuai.com/support/docs/test-manager-mcp-server/) | 28 | Generate test cases with AI, build test runs, record results, and track milestones and coverage. |
+| [Mobile apps and devices](https://www.testmuai.com/support/docs/native-app-automation-mcp/) | 10 | Upload and list apps, find real devices, and list app builds and sessions. |
+| [Accessibility](https://www.testmuai.com/support/docs/accessibility-mcp-server/) | 4 | Scan public URLs or a local app through a tunnel, and read scan reports. |
 | [Analytics](#analytics) | 4 | Pass rates, trends, flaky tests and common errors for web automation. |
 | [Agent Testing](#agent-testing) | 5 | Find and run scenarios for chat, voice, phone caller and image analyser agent projects, and read results. |
 | [Agent Assurance](#agent-assurance) | 10 | Read Agent Assurance projects, agents, scenarios and runs. |

@@ -94,7 +94,7 @@ With the session in the **Authoring Steps** state, perform the drag directly on 
 | Movement ≥ 10 px                       | Swipe       |
 | **Hold ≥ 1 second + Movement ≥ 10 px** | **Drag**    |
 
-For tap, long-press, multi-click, and right-click authoring, see [Click Interactions](/support/docs/kane-ai-click-interactions/).
+For tap, long-press, multi-click, and right-click authoring, see [Click Interactions](https://www.testmuai.com/support/docs/kane-ai-click-interactions/).
 
 ### When Manual Interaction is Required
 

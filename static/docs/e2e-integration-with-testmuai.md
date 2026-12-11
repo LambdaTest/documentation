@@ -124,7 +124,7 @@ Pass these options to `testmuBrowsers()` to choose the browser and to send extra
 | Option | Default | Meaning |
 | --- | --- | --- |
 | `browserName` | `'Chrome'` | `'Chrome'` or `'MicrosoftEdge'`. Any other browser fails the config. |
-| `capabilities` | none | `browserVersion`, and TestMu AI's `LT:Options` fields, such as `platform`, `geoLocation`, `timezone`, `video`, `network`, or `tunnel` and `tunnelName` for [TestMu AI Tunnel](/support/docs/testmu-tunnel/). |
+| `capabilities` | none | `browserVersion`, and TestMu AI's `LT:Options` fields, such as `platform`, `geoLocation`, `timezone`, `video`, `network`, or `tunnel` and `tunnelName` for [TestMu AI Tunnel](https://www.testmuai.com/support/docs/testmu-tunnel/). |
 
 Unless `capabilities` sets them, the provider sends:
 
@@ -202,7 +202,7 @@ export default {
 This config has three targets, and each one leases its own device. Keep only the targets you want to run.
 
 - `device` and `osVersion` must match the TestMu AI catalog exactly: `18.0` for a virtual iOS device, `18` for a real one, and `14` for Android. Real and virtual devices have separate catalogs.
-- `app` is the build TestMu AI installs on every session: an `lt://` app ID, an `https` URL, or a local path. A local path is resolved against the directory of `e2e.config.ts` and uploaded. To get an `lt://` ID, [upload your app](/support/docs/upload-apps-on-real-device-cloud/) to TestMu AI first.
+- `app` is the build TestMu AI installs on every session: an `lt://` app ID, an `https` URL, or a local path. A local path is resolved against the directory of `e2e.config.ts` and uploaded. To get an `lt://` ID, [upload your app](https://www.testmuai.com/support/docs/upload-apps-on-real-device-cloud/) to TestMu AI first.
 - Use an `.apk` or `.aab` on Android, a zipped `.app` on an iOS simulator, and a signed `.ipa` on a real iOS device.
 - Leave the target's `app.appPath` out, and keep `app.bundleId` for `app.open()`.
 
@@ -251,7 +251,7 @@ Device features are set when the session starts and hold for the whole session. 
 
 ## Test Local Apps with TestMu AI Tunnel
 
-To let a browser session reach a server on your network, start [TestMu AI Tunnel](/support/docs/testmu-tunnel/) and set `tunnel` and `tunnelName` in `capabilities`. For device sessions, read logs on the dashboard.
+To let a browser session reach a server on your network, start [TestMu AI Tunnel](https://www.testmuai.com/support/docs/testmu-tunnel/) and set `tunnel` and `tunnelName` in `capabilities`. For device sessions, read logs on the dashboard.
 
 ## Videos and Session Names
 

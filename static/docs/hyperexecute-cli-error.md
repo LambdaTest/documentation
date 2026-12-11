@@ -6,10 +6,10 @@ This document will help you debug your failed job if you are facing any CLI issu
 
 If the CLI printed an error code such as `ERR::HTTP::RESP`, look it up in [Error Codes](#error-codes) below.
 
-If you are encountering any error which is properly not detailed, it is recommend to use [**`verbose`**](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/#--verbose) mode in HyperExecute CLI command.
+If you are encountering any error which is properly not detailed, it is recommend to use [**`verbose`**](https://www.testmuai.com/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/#--verbose) mode in HyperExecute CLI command.
 
 **On-premise deployments**
-On-prem, pass [`--onprem-host`](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/#--onprem-host) on every run and use the credentials from your own dashboard. The hosts in [IPs to be whitelisted](#ips-to-be-whitelisted) are for SaaS. See [Troubleshooting](/support/docs/hyperexecute-on-premise-user-guide/#troubleshooting) in the On-Premise User Guide.
+On-prem, pass [`--onprem-host`](https://www.testmuai.com/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/#--onprem-host) on every run and use the credentials from your own dashboard. The hosts in [IPs to be whitelisted](#ips-to-be-whitelisted) are for SaaS. See [Troubleshooting](https://www.testmuai.com/support/docs/hyperexecute-on-premise-user-guide/#troubleshooting) in the On-Premise User Guide.
 
 ## Symbolic Link Error
 
@@ -121,7 +121,7 @@ The CLI checks your credentials **before** it validates your YAML. If your crede
 |-------|-------|
 | **Alias** | `ERR_NO_USER` |
 | **What happened** | The CLI could not find a TestMu AI username. |
-| **What to do** | Set the `LT_USERNAME` environment variable, or pass `--user`. See [how to find your username and access key](/support/docs/hyperexecute-how-to-get-my-username-and-access-key/). |
+| **What to do** | Set the `LT_USERNAME` environment variable, or pass `--user`. See [how to find your username and access key](https://www.testmuai.com/support/docs/hyperexecute-how-to-get-my-username-and-access-key/). |
 | **Exit code** | `1` |
 
 ```text
@@ -135,7 +135,7 @@ Error: ERR::NO::USER     Unable to find LT username.
 |-------|-------|
 | **Alias** | `ERR_NO_KEY` |
 | **What happened** | The CLI could not find a TestMu AI access key. |
-| **What to do** | Set the `LT_ACCESS_KEY` environment variable, or pass `--key`. See [how to find your username and access key](/support/docs/hyperexecute-how-to-get-my-username-and-access-key/). |
+| **What to do** | Set the `LT_ACCESS_KEY` environment variable, or pass `--key`. See [how to find your username and access key](https://www.testmuai.com/support/docs/hyperexecute-how-to-get-my-username-and-access-key/). |
 | **Exit code** | `1` |
 
 ```text
@@ -149,7 +149,7 @@ Error: ERR::NO::KEY     Unable to find LT access key.
 |-------|-------|
 | **Alias** | `ERR_HTTP_RESP` |
 | **What happened** | The HyperExecute API returned an error status. With a wrong username or access key, the CLI prints `non-20x status code 401` and `Invalid user/key credentials`. |
-| **What to do** | Check your username and access key. See [how to find your username and access key](/support/docs/hyperexecute-how-to-get-my-username-and-access-key/). |
+| **What to do** | Check your username and access key. See [how to find your username and access key](https://www.testmuai.com/support/docs/hyperexecute-how-to-get-my-username-and-access-key/). |
 | **You may be seeing this for a different reason** | Credentials are checked before your YAML. A missing `framework:` key, an invalid `partialReports` type, and a `--config` path that does not exist all show this code when the credentials are also wrong. Fix the credentials first. |
 | **Exit code** | `1` |
 
@@ -243,7 +243,7 @@ fi
 
 ## YAML Validation Messages {#yaml-validation-messages}
 
-The CLI includes these validation messages for `hyperexecute.yaml`. Each one names the key to fix. See the [YAML reference](/support/docs/deep-dive-into-hyperexecute-yaml/).
+The CLI includes these validation messages for `hyperexecute.yaml`. Each one names the key to fix. See the [YAML reference](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/).
 
 | Message | What to do |
 |---------|------------|
@@ -378,7 +378,7 @@ The CLI can also print the codes below. Their causes are not documented yet. If 
 ## Related
 
 - [Kane CLI Error Codes](https://www.testmuai.com/docs/kane-cli-error-codes)
-- [KaneAI Errors](/support/docs/error-handling-kaneai/)
-- [Platform Error Messages](/support/docs/error-messages/)
-- [Tunnel Error Messages](/support/docs/troubleshooting-lambda-tunnel/#error-messages)
-- [Timeouts, Issues and Resolutions](/support/docs/timeouts-issues-and-resolutions/)
+- [KaneAI Errors](https://www.testmuai.com/support/docs/error-handling-kaneai/)
+- [Platform Error Messages](https://www.testmuai.com/support/docs/error-messages/)
+- [Tunnel Error Messages](https://www.testmuai.com/support/docs/troubleshooting-lambda-tunnel/#error-messages)
+- [Timeouts, Issues and Resolutions](https://www.testmuai.com/support/docs/timeouts-issues-and-resolutions/)

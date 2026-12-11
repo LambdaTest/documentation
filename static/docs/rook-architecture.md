@@ -159,7 +159,7 @@ Rook uses different outbound paths for model work and persistence:
 - **Run records:** completed run results are written locally first and recorded through the Rook API as the run progresses or during later reconciliation.
 - **Profiles and hook scripts:** `rook sync` uploads profiles and their hook scripts as written. Values stored with `rook env set`, the local credential store, and controller model keys are not part of the sync, so keep literal secrets out of profiles and scripts.
 - **Profile authoring:** `rook profile add` and `rook profile fix` show the model what you paste and what the hook prints. A token in either goes with it.
-- **Telemetry:** operational events (no prompts, no code, no command arguments) are sent by default, including from CI and other runs without a terminal. Since 0.1.27, the error messages of failed commands are sent too, with recognised credentials removed. Since 0.1.12, session registration also sends a small terminal report (terminal name, size, color level, and privilege; no raw environment values). `ROOK_TELEMETRY=off` keeps both on the machine; see [Telemetry](/support/docs/rook-environment-and-secrets/#telemetry).
+- **Telemetry:** operational events (no prompts, no code, no command arguments) are sent by default, including from CI and other runs without a terminal. Since 0.1.27, the error messages of failed commands are sent too, with recognised credentials removed. Since 0.1.12, session registration also sends a small terminal report (terminal name, size, color level, and privilege; no raw environment values). `ROOK_TELEMETRY=off` keeps both on the machine; see [Telemetry](https://www.testmuai.com/support/docs/rook-environment-and-secrets/#telemetry).
 - **Session transcripts:** each session writes `transcript.jsonl` under `~/.testmuai/rook/sessions/`, with strings of 4 KiB or more in a `blobs/` folder beside it. Since 0.1.12, Rook masks the credentials it holds or recognizes before writing each line, best effort. It stays on the machine unless you bundle it with `rook export logs --session` and share the bundle.
 - **Local results UI:** `rook ui --local` serves the on-disk evidence without requiring an account or network connection.
 
@@ -173,10 +173,10 @@ If the required observation is unavailable, the result is **Unable to Verify**. 
 
 ## Related Documentation
 
-- [Profiles and hooks](/support/docs/rook-profiles-and-hooks/)
-- [Permissions and safety](/support/docs/rook-permissions-and-safety/)
-- [Environment and secrets](/support/docs/rook-environment-and-secrets/)
-- [What lands on disk](/support/docs/rook-workspace-files/)
+- [Profiles and hooks](https://www.testmuai.com/support/docs/rook-profiles-and-hooks/)
+- [Permissions and safety](https://www.testmuai.com/support/docs/rook-permissions-and-safety/)
+- [Environment and secrets](https://www.testmuai.com/support/docs/rook-environment-and-secrets/)
+- [What lands on disk](https://www.testmuai.com/support/docs/rook-workspace-files/)
 
 ## Open the Local or Hosted UI {#open-the-hosted-web-ui}
 
@@ -184,11 +184,11 @@ For local evidence, run `rook ui --local` from the intended workspace and projec
 
 For shared review, open [rook.lambdatest.com/projects](https://rook.lambdatest.com/projects). Public packages default to ROOK_ENV=prod; use the same service, account, and project when authenticating and synchronizing.
 
-The hosted browser app reads records and artifacts through the API. Neither UI executes your hook scripts or starts the target agent. See the [combined UI guide](/support/docs/rook-web-ui/#choose-your-ui) for both review paths and screenshots.
+The hosted browser app reads records and artifacts through the API. Neither UI executes your hook scripts or starts the target agent. See the [combined UI guide](https://www.testmuai.com/support/docs/rook-web-ui/#choose-your-ui) for both review paths and screenshots.
 
 ### Local UI: The Workspace Read Path {#local-ui-example}
 
-The local **Summary** reads the description and source context from the selected workspace, with links to the specification and findings. Separate tabs show profiles, features, scenarios, and runs. A recorded version badge does not prove today's working files match the hosted version; displaying a local file does not publish it. See the [local UI rollout note](/support/docs/rook-web-ui/#earlier-local-ui) for older CLI layouts.
+The local **Summary** reads the description and source context from the selected workspace, with links to the specification and findings. Separate tabs show profiles, features, scenarios, and runs. A recorded version badge does not prove today's working files match the hosted version; displaying a local file does not publish it. See the [local UI rollout note](https://www.testmuai.com/support/docs/rook-web-ui/#earlier-local-ui) for older CLI layouts.
 
 ### Hosted Web UI: The API Read Path {#hosted-ui-example}
 

@@ -14,7 +14,7 @@ Welcome to the HyperExecute release notes for 2026. This page rounds up everythi
 
 ### New Features
 - You can now run cucumber-android (4.x and 7.x) Espresso suites on TestMu AI real devices and Android emulators, through HyperExecute or the Espresso REST API. Add `cucumberOptions` under `framework.args` in your HyperExecute YAML to pick scenarios by tag expression, feature file path or scenario name. With `autosplit: true`, HyperExecute splits the selected scenarios across the devices, and the `tags` shard strategy gives each shard its own tag expressions.
-- Set `plugins` in `cucumberOptions` to get Cucumber reports in JUnit XML, JSON and HTML for a whole HyperExecute job or for one shard, and through the REST API for a whole build or one test. Each Scenario Outline example row runs as its own test and is its own `testcase` in the JUnit XML report. See how to [run Cucumber tests with Espresso](/support/docs/espresso-cucumber/).
+- Set `plugins` in `cucumberOptions` to get Cucumber reports in JUnit XML, JSON and HTML for a whole HyperExecute job or for one shard, and through the REST API for a whole build or one test. Each Scenario Outline example row runs as its own test and is its own `testcase` in the JUnit XML report. See how to [run Cucumber tests with Espresso](https://www.testmuai.com/support/docs/espresso-cucumber/).
 
 ## October 2026 Update
 
@@ -22,11 +22,11 @@ Welcome to the HyperExecute release notes for 2026. This page rounds up everythi
 
 ### New Features
 - You can now rerun a finished job from its job page instead of triggering the whole pipeline again: open the job from the **Jobs** page and click **Re-Run**. Pick **All scenarios** to re-validate the entire suite, or **Failed scenarios** to run only what did not pass plus anything that never ran, so a 900-scenario job with 20 failures reruns just those 20. Run it on the **Same commit** to reproduce a failure, or on the **Latest commit** of the branch to verify a fix once it is merged. The dialog shows the scenario count for each option, and you can change the concurrency for the rerun alone; the rest of the YAML stays the same.
-- A rerun is a new job with its own number, logs and results, labelled `Rerun-#` followed by the original job number so the chain stays traceable, and the original job is left untouched for side-by-side comparison. It uses concurrency and minutes for its own size, not for a full-suite run. Rerun works on Git-based jobs that use YAML version 0.1, with no changes to your YAML or pipeline. See [Rerun Failed Jobs on HyperExecute](/support/docs/hyperexecute-rerun-failed-jobs/).
+- A rerun is a new job with its own number, logs and results, labelled `Rerun-#` followed by the original job number so the chain stays traceable, and the original job is left untouched for side-by-side comparison. It uses concurrency and minutes for its own size, not for a full-suite run. Rerun works on Git-based jobs that use YAML version 0.1, with no changes to your YAML or pipeline. See [Rerun Failed Jobs on HyperExecute](https://www.testmuai.com/support/docs/hyperexecute-rerun-failed-jobs/).
 
 ### Improvements
-- HyperExecute now counts tasks in [Custom Concurrency Trends](/support/docs/analytics-modules-resource-utilization/#custom-concurrency-trends), so the Insights widget shows real queue build-ups. Setting the KPI to None gives one Queued and In-Use view for the whole organization, with Browser and OS breakdowns. Click any bar to see the exact tasks or tests that were queued or running, and hover the queue time to see when each one entered and left the queue.
-- In Test Manager test runs on HyperExecute, Advanced Configurations now show which settings apply to desktop browser, mobile browser, and mobile app tests, and each test in a run is tagged by its platform. Runs that mix browser and app tests get an All / Browser / App filter. Evidence Reporting now has parity with Classic run settings for Timezone, Network Settings, and Reports (HTML, Extent, and email), and a few remaining settings are still being evaluated. See how to [run Test Manager tests on HyperExecute](/support/docs/kaneai-hyperexecute-test-run-execution/).
+- HyperExecute now counts tasks in [Custom Concurrency Trends](https://www.testmuai.com/support/docs/analytics-modules-resource-utilization/#custom-concurrency-trends), so the Insights widget shows real queue build-ups. Setting the KPI to None gives one Queued and In-Use view for the whole organization, with Browser and OS breakdowns. Click any bar to see the exact tasks or tests that were queued or running, and hover the queue time to see when each one entered and left the queue.
+- In Test Manager test runs on HyperExecute, Advanced Configurations now show which settings apply to desktop browser, mobile browser, and mobile app tests, and each test in a run is tagged by its platform. Runs that mix browser and app tests get an All / Browser / App filter. Evidence Reporting now has parity with Classic run settings for Timezone, Network Settings, and Reports (HTML, Extent, and email), and a few remaining settings are still being evaluated. See how to [run Test Manager tests on HyperExecute](https://www.testmuai.com/support/docs/kaneai-hyperexecute-test-run-execution/).
 
 ## Version 3.5.7
 
@@ -144,7 +144,7 @@ Welcome to the HyperExecute release notes for 2026. This page rounds up everythi
 17 Aug to 23 Aug 2026
 
 ### New Features
-- Added an [organization-level summary dashboard](/support/docs/hyperexecute-organisation-summary-dashboard/) on the HyperExecute Projects page, with KPI tiles, a job status breakdown, and failure reasons.
+- Added an [organization-level summary dashboard](https://www.testmuai.com/support/docs/hyperexecute-organisation-summary-dashboard/) on the HyperExecute Projects page, with KPI tiles, a job status breakdown, and failure reasons.
 - Added summary widgets to the Workflows and Jobs tabs of a project, shown below the filter row.
 - Added Shift + click (and Shift + Space) inside multi-select filters on the Jobs tab to switch label selection between Match All (AND) and Match Any (OR).
 - Added a per-row Pause / Resume action on the project Workflows tab, and made it respect workflow-level permissions.

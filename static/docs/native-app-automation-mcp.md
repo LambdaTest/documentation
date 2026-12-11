@@ -15,7 +15,7 @@ The rest of this page covers each server in turn, then a shared troubleshooting 
 
 ## Part 1: Debug App Automation Tests with the TestMu AI MCP Server
 
-The [TestMu AI MCP Server](/support/docs/testmu-mcp-server/) connects your AI client to test execution data on TestMu AI. Its [Automation tool](/support/docs/automation-mcp-server/) now supports **app automation** tests in addition to web and desktop, so you can triage a failed mobile app run without leaving your IDE.
+The [TestMu AI MCP Server](https://www.testmuai.com/support/docs/testmu-mcp-server/) connects your AI client to test execution data on TestMu AI. Its [Automation tool](https://www.testmuai.com/support/docs/automation-mcp-server/) now supports **app automation** tests in addition to web and desktop, so you can triage a failed mobile app run without leaving your IDE.
 
 ### What you can do
 
@@ -32,7 +32,7 @@ This is a **read and analyze** capability. The Automation tool does not open app
 
 ### Setup
 
-The Automation tool is part of the TestMu AI MCP Server, so setup is identical to any other TestMu AI MCP tool. Follow the client configuration steps in [Set Up TestMu AI MCP Server](/support/docs/testmu-mcp-server/), then confirm the OAuth flow completes.
+The Automation tool is part of the TestMu AI MCP Server, so setup is identical to any other TestMu AI MCP tool. Follow the client configuration steps in [Set Up TestMu AI MCP Server](https://www.testmuai.com/support/docs/testmu-mcp-server/), then confirm the OAuth flow completes.
 
 - **Server URL:** `https://mcp.lambdatest.com/mcp`
 - **Authentication:** OAuth (you are redirected to testmuai.com on first use)

@@ -206,6 +206,6 @@ Auto Healing enhances test suite robustness but does not replace good test desig
 
 Continue with the guides below to run and configure your Playwright tests on TestMu AI.
 
-- [Run your first Playwright test on TestMu AI](/support/docs/playwright-testing/) walks through executing a Playwright script on the cloud grid.
-- [Migrate existing Playwright tests to TestMu AI](/support/docs/migrate-existing-playwright-tests/) moves your current suite onto the cloud grid.
-- [Configure Playwright capabilities](/support/docs/playwright-test-execution-setup/) covers the `autoHeal` capability and every other test option.
+- [Run your first Playwright test on TestMu AI](https://www.testmuai.com/support/docs/playwright-testing/) walks through executing a Playwright script on the cloud grid.
+- [Migrate existing Playwright tests to TestMu AI](https://www.testmuai.com/support/docs/migrate-existing-playwright-tests/) moves your current suite onto the cloud grid.
+- [Configure Playwright capabilities](https://www.testmuai.com/support/docs/playwright-test-execution-setup/) covers the `autoHeal` capability and every other test option.

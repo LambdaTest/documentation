@@ -31,7 +31,7 @@ The table lists common commands with the syntax to type, an example and where th
 | Submit and close the keyboard | `type "<text>" in <field> and press Enter` | `type "john@example.com" in the email field and press Enter` | iOS apps |
 | Dismiss a popup | `dismiss dialog` | `dismiss dialog` | Mobile apps |
 
-Drag and drop modes, sliders and confirmation gestures are covered in [Drag and Drop in KaneAI](/support/docs/kane-ai-drag-drop/). Keyboard, OTP, picker and scrolling patterns for native Android and iOS apps are in [Mobile App Testing Patterns](/support/docs/kaneai-kb-mobile-app-testing-patterns/).
+Drag and drop modes, sliders and confirmation gestures are covered in [Drag and Drop in KaneAI](https://www.testmuai.com/support/docs/kane-ai-drag-drop/). Keyboard, OTP, picker and scrolling patterns for native Android and iOS apps are in [Mobile App Testing Patterns](https://www.testmuai.com/support/docs/kaneai-kb-mobile-app-testing-patterns/).
 
 ## Navigation & Page Interaction
 
@@ -41,9 +41,9 @@ Use the below commands to move around the page:
 |--------------|------------------------------------------------|
 | Open URL     | `go to https://example.com`  ,  `open https://example.com` |
 | Click        | `click on login button`                        |
-| Double / N-Click | `double click the title`  ,  `click the button 5 times`, see [Click Interactions](/support/docs/kane-ai-click-interactions/) |
-| Right Click  | `right click on the file row` (web only), see [Click Interactions](/support/docs/kane-ai-click-interactions/) |
-| Long Press   | `long press the menu icon for 3 seconds`, see [Click Interactions](/support/docs/kane-ai-click-interactions/) |
+| Double / N-Click | `double click the title`  ,  `click the button 5 times`, see [Click Interactions](https://www.testmuai.com/support/docs/kane-ai-click-interactions/) |
+| Right Click  | `right click on the file row` (web only), see [Click Interactions](https://www.testmuai.com/support/docs/kane-ai-click-interactions/) |
+| Long Press   | `long press the menu icon for 3 seconds`, see [Click Interactions](https://www.testmuai.com/support/docs/kane-ai-click-interactions/) |
 | Type Text    | `enter "user@example.com"`  ,  `type "password123"` |
 | Clear Field  | `clear email input field`                      |
 | Select Date  | `select 21st september date`                   |
@@ -157,7 +157,7 @@ Assertions are used to validate whether your expectations match the actual outco
 
 Since **July 20, 2025**, all assertions fail tests immediately by default.
 Older tests may still use *warn-and-continue* until edited.
-More info: [Failure Conditions](/support/docs/kaneai-failure-conditions)
+More info: [Failure Conditions](https://www.testmuai.com/support/docs/kaneai-failure-conditions)
 
 ## Unsupported Assertions
 
@@ -178,7 +178,7 @@ KaneAI allows you to retrieve specific information from your web page during tes
 
 ## Conditional Actions
 
-Use conditional logic to execute actions based on specific conditions on the page. KaneAI supports **If / Else‑If / Else** blocks with multiple conditions combined via AND / OR logic. You can add modules, JavaScript, API, and DB steps inside each branch. For the full guide, see [Conditional Logic](/support/docs/kaneai-conditional-logic/).
+Use conditional logic to execute actions based on specific conditions on the page. KaneAI supports **If / Else‑If / Else** blocks with multiple conditions combined via AND / OR logic. You can add modules, JavaScript, API, and DB steps inside each branch. For the full guide, see [Conditional Logic](https://www.testmuai.com/support/docs/kaneai-conditional-logic/).
 
 Nested conditions (an If / Else block inside another If / Else block) are not supported.
 

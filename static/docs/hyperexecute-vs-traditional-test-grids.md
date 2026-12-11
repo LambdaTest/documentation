@@ -29,11 +29,11 @@ As seen above, tests are securely run on dedicated machines on the Azure cloud. 
 
 ### Features and Advantages
 
-- [**Auto Split Strategy**](/support/docs/hyperexecute-auto-split-strategy/): Enables parallel test execution by intelligently distributing test scenarios based on custom filters, that reduces test execution time.
+- [**Auto Split Strategy**](https://www.testmuai.com/support/docs/hyperexecute-auto-split-strategy/): Enables parallel test execution by intelligently distributing test scenarios based on custom filters, that reduces test execution time.
 
 - [**Matrix Multiplexing Strategy**](/support/docs/hyperexecute-matrix-multiplexing-strategy/ ): Empowers users to execute a single command across multiple scenarios, conditions, and environments, facilitating efficient regression testing and improving code stability.
 
-- [**Smart Caching**](/support/docs/hyperexecute-how-smart-caching-boosts-tests-speed/) : Optimizes regression testing by intelligently caching test artifacts, speeding up the subsequent test runs.
+- [**Smart Caching**](https://www.testmuai.com/support/docs/hyperexecute-how-smart-caching-boosts-tests-speed/) : Optimizes regression testing by intelligently caching test artifacts, speeding up the subsequent test runs.
 
 - Auto Purging of Environments: Automates the cleanup of test environments after build completion, maintaining a clean and optimized testing setup.
 
@@ -41,4 +41,4 @@ As seen above, tests are securely run on dedicated machines on the Azure cloud. 
 
 - Linux Autoscaling: HyperExecute automatically scales computing resources up or down based on workload. When test demand increases, additional resources are provisioned dynamically, and when demand decreases, resources are released, ensuring optimal performance without manual intervention.
 
-> For more details, please refer to our guide on [Key Features of HyperExecute](/support/docs/key-features-of-hyperexecute/)
+> For more details, please refer to our guide on [Key Features of HyperExecute](https://www.testmuai.com/support/docs/key-features-of-hyperexecute/)

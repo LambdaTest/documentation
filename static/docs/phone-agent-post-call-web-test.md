@@ -18,7 +18,7 @@ The web test is a Test Manager test case that you record with Kane CLI, and it r
 
 ## Prerequisites
 
-- A Phone Caller agent with a scenario and a suite. See [Test an Inbound Phone Agent](/support/docs/phone-agent/#test-an-inbound-phone-agent-pre-analysis).
+- A Phone Caller agent with a scenario and a suite. See [Test an Inbound Phone Agent](https://www.testmuai.com/support/docs/phone-agent/#test-an-inbound-phone-agent-pre-analysis).
 - Kane CLI, installed and signed in to your TestMu AI account. See [Kane CLI installation](https://www.testmuai.com/docs/kane-cli-installation) and [authentication](https://www.testmuai.com/docs/kane-cli-authentication).
 - Access to Test Manager, where the web test and its dataset are saved.
 
@@ -26,7 +26,7 @@ The web test is a Test Manager test case that you record with Kane CLI, and it r
 
 You build the web test once. Its parameters are the values that will come from the call.
 
-**Step 1: Create a dataset with your parameters.** In Test Manager, open your project, select **Datasets**, and click **Create Dataset**. Add one column for each value that will come from the call, such as `book_title` and `book_price`, and add one row of sample values. Kane CLI uses this row while you record the test. Copy the dataset ID and the row ID for the next step. See [Using Datasets on Test Manager](/support/docs/kane-ai-using-datasets/).
+**Step 1: Create a dataset with your parameters.** In Test Manager, open your project, select **Datasets**, and click **Create Dataset**. Add one column for each value that will come from the call, such as `book_title` and `book_price`, and add one row of sample values. Kane CLI uses this row while you record the test. Copy the dataset ID and the row ID for the next step. See [Using Datasets on Test Manager](https://www.testmuai.com/support/docs/kane-ai-using-datasets/).
 
 **Step 2: Record the test with Kane CLI.** Run the test against your website with the dataset, and write each value in the test goal as a parameter, such as `${book_title}`.
 
@@ -100,7 +100,7 @@ To confirm which values the test compared, click **HyperExecute job** on the **W
 
 ## Related TestMu AI Guides
 
-- See how to [test inbound and outbound phone agents](/support/docs/phone-agent/).
+- See how to [test inbound and outbound phone agents](https://www.testmuai.com/support/docs/phone-agent/).
 - See how Kane CLI [saves test cases to Test Manager and exports code](https://www.testmuai.com/docs/kane-cli-tms-integration#code-export).
-- See how to [check a chat agent's facts against your API](/support/docs/data-validation/).
-- See [every feature and metric by agent type](/support/docs/agent-features-and-metrics/).
+- See how to [check a chat agent's facts against your API](https://www.testmuai.com/support/docs/data-validation/).
+- See [every feature and metric by agent type](https://www.testmuai.com/support/docs/agent-features-and-metrics/).

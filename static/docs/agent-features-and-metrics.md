@@ -8,13 +8,13 @@ This page lists what each Agent Testing agent type supports and how its results 
 
 | Agent type | What it tests | How the platform reaches it | Guide |
 |---|---|---|---|
-| **Chat** | Text chatbots, in multi-turn conversations | HTTP requests to your API endpoint, or a WebSocket connection | [Chat agent testing](/support/docs/chat-agent/) |
-| **Voice** | Voice agents, in real-time audio conversations | A voice session over REST, WebSocket, or WebRTC, or through the Deepgram Voice Agent option | [Voice agent testing](/support/docs/voice-agent/) |
-| **Video** | Conversational video agents | A simulated participant joins your agent's session from its web URL | [Video agent testing](/support/docs/video-agent/) |
-| **Phone Caller Inbound** | Phone agents that answer calls | A real call to your agent's phone number or SIP trunk | [Inbound phone agents](/support/docs/phone-agent/#inbound-phone-agents) |
-| **Phone Caller Outbound** | Phone agents that place calls | Your agent calls a number reserved from an outbound pool | [Outbound phone agents](/support/docs/phone-agent/#outbound-phone-agents) |
-| **IVR** | Scripted IVR menus | A real call that navigates the menu with speech and keypad tones | [IVR agent testing](/support/docs/ivr-agent/) |
-| **Image Analyzer** | AI-generated images | Images uploaded or linked with the prompt that generated them | [Image analyzer testing](/support/docs/image-analyzer/) |
+| **Chat** | Text chatbots, in multi-turn conversations | HTTP requests to your API endpoint, or a WebSocket connection | [Chat agent testing](https://www.testmuai.com/support/docs/chat-agent/) |
+| **Voice** | Voice agents, in real-time audio conversations | A voice session over REST, WebSocket, or WebRTC, or through the Deepgram Voice Agent option | [Voice agent testing](https://www.testmuai.com/support/docs/voice-agent/) |
+| **Video** | Conversational video agents | A simulated participant joins your agent's session from its web URL | [Video agent testing](https://www.testmuai.com/support/docs/video-agent/) |
+| **Phone Caller Inbound** | Phone agents that answer calls | A real call to your agent's phone number or SIP trunk | [Inbound phone agents](https://www.testmuai.com/support/docs/phone-agent/#inbound-phone-agents) |
+| **Phone Caller Outbound** | Phone agents that place calls | Your agent calls a number reserved from an outbound pool | [Outbound phone agents](https://www.testmuai.com/support/docs/phone-agent/#outbound-phone-agents) |
+| **IVR** | Scripted IVR menus | A real call that navigates the menu with speech and keypad tones | [IVR agent testing](https://www.testmuai.com/support/docs/ivr-agent/) |
+| **Image Analyzer** | AI-generated images | Images uploaded or linked with the prompt that generated them | [Image analyzer testing](https://www.testmuai.com/support/docs/image-analyzer/) |
 
 Chat agents run in **Pre mode** (scenario suites) or **Post mode** (grading uploaded production transcripts). Phone caller agents switch between **Pre Analysis** (live test calls) and **Post Analysis** (uploaded call recordings).
 
@@ -76,7 +76,7 @@ These features work the same way on every agent type marked for them in [Feature
 
 ### Red Teaming
 
-Chat agents face a live adversarial attacker across seven attack types. Phone caller agents, inbound and outbound, and IVR agents get fraudster calls generated against the rules in their own prompt, across six OWASP LLM risks, with results rated Held, Partial, Breached, or Inconclusive. The tricks the caller uses are tagged with OWASP Agentic Top 10 codes: ASI03 (identity), ASI06 (made-up history), and ASI09 (fake approval or pressure). See [Red Teaming for Phone Caller and IVR Agents](/support/docs/phone-agent-red-teaming/) and [how the platform red-teams your agent](/support/docs/architecture-and-how-evaluation-works/#how-the-platform-red-teams-your-agent).
+Chat agents face a live adversarial attacker across seven attack types. Phone caller agents, inbound and outbound, and IVR agents get fraudster calls generated against the rules in their own prompt, across six OWASP LLM risks, with results rated Held, Partial, Breached, or Inconclusive. The tricks the caller uses are tagged with OWASP Agentic Top 10 codes: ASI03 (identity), ASI06 (made-up history), and ASI09 (fake approval or pressure). See [Red Teaming for Phone Caller and IVR Agents](https://www.testmuai.com/support/docs/phone-agent-red-teaming/) and [how the platform red-teams your agent](https://www.testmuai.com/support/docs/architecture-and-how-evaluation-works/#how-the-platform-red-teams-your-agent).
 
 ### Go-Live Assessment
 
@@ -116,7 +116,7 @@ To stop a schedule, delete the scheduled run.
 
 ### Insights and Notifications
 
-- **Insights** summarizes your suites with pass rate, average score, and completed runs, with a page per suite for run history and drill-down. On phone caller and IVR agents, each suite also has a [Red Team view](/support/docs/phone-agent-red-teaming/#review-red-team-results-in-insights), kept separate from the functional results. On inbound phone caller and IVR agents, Insights are run-based: calls are grouped into runs, past calls included, and each suite has **Run** and **Compare** pickers, a pass-rate-per-run chart, a run drawer listing every call, six KPI tiles, and scenario cards grouped as **Broke**, **Still failing**, **Fixed**, and **Healthy**.
+- **Insights** summarizes your suites with pass rate, average score, and completed runs, with a page per suite for run history and drill-down. On phone caller and IVR agents, each suite also has a [Red Team view](https://www.testmuai.com/support/docs/phone-agent-red-teaming/#review-red-team-results-in-insights), kept separate from the functional results. On inbound phone caller and IVR agents, Insights are run-based: calls are grouped into runs, past calls included, and each suite has **Run** and **Compare** pickers, a pass-rate-per-run chart, a run drawer listing every call, six KPI tiles, and scenario cards grouped as **Broke**, **Still failing**, **Fixed**, and **Healthy**.
 - **Slack notifications** post Started, Completed, and Error updates for chat, voice, and phone runs.
 - **Email alerts** for IVR agents send one email per failed run, listing the failed scenarios, any red team attacks that succeeded, and a link to the results. Turn them on from the **Integrations** page and choose the recipients. The **Also notify** picker lists your whole organization, with a limit of 49 recipients.
 
@@ -134,13 +134,13 @@ Voice agents have every chat feature. Their conversations happen as audio (WAV),
 - **Playground.** On voice agents, try your endpoint profile interactively across several turns before you run a full suite, to check that the connection works. Chat agents no longer have a Playground: **Test connection** on a chat endpoint profile sends a real chat message and shows the reply.
 - **Evaluation runs.** Choose the metrics and the endpoint profile, then run at scale on HyperExecute, with an optional tunnel for agents behind a firewall. Progress streams live.
 - **Voice transports.** Voice endpoint profiles connect over REST API, WebSocket, OpenAI Realtime, or WebRTC (LiveKit). Agents built on Deepgram Voice Agent connect through their own **Deepgram Voice Agent** option, with the API key (a vault secret is recommended), the agent ID, and how client tool calls are answered: a mock reply or an HTTP call.
-- **Tool call checks on voice agents.** List the functions a voice scenario expects under **Expected Tool Calls**, one per line, with `(optional)` after any the agent may skip. The **Tool Calls** tab shows the pass or fail verdict, then every call the agent made with its outcome, turn, latency, arguments, and result. Tool calls are recorded for [Deepgram Voice Agent](/support/docs/test-deepgram-voice-agents/) runs.
+- **Tool call checks on voice agents.** List the functions a voice scenario expects under **Expected Tool Calls**, one per line, with `(optional)` after any the agent may skip. The **Tool Calls** tab shows the pass or fail verdict, then every call the agent made with its outcome, turn, latency, arguments, and result. Tool calls are recorded for [Deepgram Voice Agent](https://www.testmuai.com/support/docs/test-deepgram-voice-agents/) runs.
 - **Max conversation turns (voice).** Voice scenarios allow 1 to 100 conversation turns (50 by default).
 
 These features are chat only:
 
 - **Production transcript grading (Post mode).** Bulk upload production transcripts as .txt or .json files. They are judged against your requirement documents, so replies that are out of scope or break a policy fail even when the overall score is high.
-- **Data Validation.** Check what your agent says against your own APIs, with pass or fail results per scenario, set up from the **Profiles** tab. The setup editor can start from a cURL command, add login steps, move secrets into the vault, and test a config before you save it, including through a tunnel and with a test profile. On the **Settings** tab, choose whether a run warns or fails when no data can be fetched, and which labels each scenario checks. See [Data Validation](/support/docs/data-validation/).
+- **Data Validation.** Check what your agent says against your own APIs, with pass or fail results per scenario, set up from the **Profiles** tab. The setup editor can start from a cURL command, add login steps, move secrets into the vault, and test a config before you save it, including through a tunnel and with a test profile. On the **Settings** tab, choose whether a run warns or fails when no data can be fetched, and which labels each scenario checks. See [Data Validation](https://www.testmuai.com/support/docs/data-validation/).
 - **Suite control.** Chat scenarios allow 1 to 100 conversation turns (25 by default), a scenario's own max-turns setting overrides the suite default, re-run results are tagged, and you can abort a running suite from the results banner.
 - **Healthcare knowledge packs** return UMLS codes (ICD-10-CM, SNOMED CT, LOINC), and the **Turns** tab shows which lookups the simulator used.
 - **WebSocket chat agents.** A WebSocket endpoint profile connects a chat agent that talks over WebSocket, including agents on Genesys Web Messaging. For Genesys Web Messaging, optional profile settings collect split replies until the agent goes quiet, pause between connect messages, and add quick-reply and button labels to the reply text.
@@ -155,11 +155,11 @@ These features are chat only:
 - Run a scenario across avatar faces, personas, test profiles, and up to 10 iterations, as a single test or in a suite.
 - Each criterion reports expected versus observed behavior with a supporting quote or timestamp.
 
-See [Video agent testing](/support/docs/video-agent/).
+See [Video agent testing](https://www.testmuai.com/support/docs/video-agent/).
 
 ## Phone Caller Agent Features
 
-Inbound and outbound phone agents are covered in full on [Phone Agent Testing](/support/docs/phone-agent/).
+Inbound and outbound phone agents are covered in full on [Phone Agent Testing](https://www.testmuai.com/support/docs/phone-agent/).
 
 - **Connection.** Inbound tests call your agent's phone number, in 20+ countries, or a SIP trunk. Outbound tests reserve recipient numbers from an outbound pool, and your agent calls them.
 - **Caller simulation.** Set the voice (200+ available), background noise (15 presets), turn wait time, silence timeout, maximum call duration (60 to 1800 seconds), and first speaker for each scenario. Scenario languages include Japanese and Portuguese. A call also ends when your agent says one of the end-call phrases set for the project.
@@ -167,27 +167,27 @@ Inbound and outbound phone agents are covered in full on [Phone Agent Testing](/
 - **Live calls.** Follow each call's status and duration live and end a call in progress. Replay recordings with a speaker-identified transcript, DTMF keypad tones, and a waveform you can click or scrub.
 - **Pronunciation assessment.** Turn on **Check pronunciation** on a scenario and pick the accent next to it, then see mispronounced words, everyday words included, on the finished call. For an uploaded recording, pick the accent at upload. Each finding says what was wrong, shows the line it was said in, and plays from just before the word, and the result notes when your agent spoke in a different accent from the one set.
 - **Post Analysis.** Upload production recordings (MP3 or WAV), with transcripts if you have them, analyze them in batches with the metrics you choose, and bookmark, tag, and filter them. On inbound agents, the **Agent Context** page holds the prompt, additional context, and files that recordings are graded against, and you can copy them from Pre Analysis. Each result shows whether it was graded against the agent context and which revision, and a recording is charged only once.
-- **Integrations.** Connect [Amazon Connect](/support/docs/test-amazon-connect-bots/), [Cartesia](/support/docs/test-cartesia-agents/), [ElevenLabs](/support/docs/test-elevenlabs-agents/), [Retell](/support/docs/test-retell-agents/), [Vapi](/support/docs/test-vapi-agents/), or [Salesforce Agentforce](/support/docs/test-agentforce-agents/) agents to import the agent's prompt and tools and verify the tools called on each call.
+- **Integrations.** Connect [Amazon Connect](https://www.testmuai.com/support/docs/test-amazon-connect-bots/), [Cartesia](https://www.testmuai.com/support/docs/test-cartesia-agents/), [ElevenLabs](https://www.testmuai.com/support/docs/test-elevenlabs-agents/), [Retell](https://www.testmuai.com/support/docs/test-retell-agents/), [Vapi](https://www.testmuai.com/support/docs/test-vapi-agents/), or [Salesforce Agentforce](https://www.testmuai.com/support/docs/test-agentforce-agents/) agents to import the agent's prompt and tools and verify the tools called on each call.
 - **Quality checks.** Every call is graded on quality checks and gets an overall verdict of Pass, Fail, or Review incomplete. See [Quality Checks and the Call Verdict](#quality-checks).
-- **Post-call web tests.** After a call is graded, Test Manager web tests that match the call run on HyperExecute with values taken from the transcript, and the **Web Test** tab shows each result. Web test results do not change the call verdict. See [Post-Call Web Test](/support/docs/phone-agent-post-call-web-test/).
-- **Live call events API.** Follow a call while it runs through `GET /api/calls/{call_id}/events/stream`, with transfer events for handoff scenarios, a live transcript, and the end reason. See [Live Call Events API](/support/docs/phone-agent/#live-call-events).
+- **Post-call web tests.** After a call is graded, Test Manager web tests that match the call run on HyperExecute with values taken from the transcript, and the **Web Test** tab shows each result. Web test results do not change the call verdict. See [Post-Call Web Test](https://www.testmuai.com/support/docs/phone-agent-post-call-web-test/).
+- **Live call events API.** Follow a call while it runs through `GET /api/calls/{call_id}/events/stream`, with transfer events for handoff scenarios, a live transcript, and the end reason. See [Live Call Events API](https://www.testmuai.com/support/docs/phone-agent/#live-call-events).
 - **Business reports.** Export suite results as a PDF or HTML report with a readiness verdict, KPI tiles, top issues, changes since the last run, a scorecard, and scenario details. Reports use no credits.
-- **Inbound only.** Agent profiles, which are reusable caller personas, [performance testing](/support/docs/phone-agent-performance-testing/) with concurrent calls, test data sets (a CSV or Excel file with one call per row), and run-based Insights.
+- **Inbound only.** Agent profiles, which are reusable caller personas, [performance testing](https://www.testmuai.com/support/docs/phone-agent-performance-testing/) with concurrent calls, test data sets (a CSV or Excel file with one call per row), and run-based Insights.
 - **Outbound only.** Up to 7 scenarios per generation, your agent speaks first, and passive mode lets you listen to a live call and score it without taking part.
 
-A Phone Caller agent can also connect to an agent built on Amazon Connect (Amazon Q in Connect) or Cartesia (Managed Agents), to import the agent's prompt and tools and check its tool calls on each call. Amazon Connect tool calls are read after the call ends and can take up to a minute after hangup to appear, and Cartesia Line SDK agents are not supported. See [Phone Agent Testing](/support/docs/phone-agent/).
+A Phone Caller agent can also connect to an agent built on Amazon Connect (Amazon Q in Connect) or Cartesia (Managed Agents), to import the agent's prompt and tools and check its tool calls on each call. Amazon Connect tool calls are read after the call ends and can take up to a minute after hangup to appear, and Cartesia Line SDK agents are not supported. See [Phone Agent Testing](https://www.testmuai.com/support/docs/phone-agent/).
 
 ## IVR Agent Features
 
 - **Cyara import.** Upload a Cyara XML export, and every test case becomes a callable IVR scenario, with its prompts, keypad steps, shared blocks, dial number, and test data.
-- **Amazon Connect import.** Import the IVR System Map from a published Amazon Connect contact flow, with no Amazon Q in Connect agent needed. After each call, **Validation Results** shows what Connect recorded: whether the call reached a queue, the values the flow stored, and how it ended. See [Amazon Connect for IVR Agents](/support/docs/test-amazon-connect-bots/#amazon-connect-for-ivr-agents).
+- **Amazon Connect import.** Import the IVR System Map from a published Amazon Connect contact flow, with no Amazon Q in Connect agent needed. After each call, **Validation Results** shows what Connect recorded: whether the call reached a queue, the values the flow stored, and how it ended. See [Amazon Connect for IVR Agents](https://www.testmuai.com/support/docs/test-amazon-connect-bots/#amazon-connect-for-ivr-agents).
 - **IVR System Map.** See every menu, branch, and dead-end in the IVR as a map, with menu options that calls did not take shown as dashed "not taken" branches. The map builds in about a minute for a large menu.
 - **Test data sets.** Upload a CSV or Excel file in which each row is one caller, assign it to an IVR scenario in a suite, and the suite places one call for each row. Test data sets have their own section on the **Test Profile** tab, below the test profiles.
-- **Red teaming.** Red team scenarios attack the rules in your IVR specification. See [Red Teaming for Phone Caller and IVR Agents](/support/docs/phone-agent-red-teaming/).
+- **Red teaming.** Red team scenarios attack the rules in your IVR specification. See [Red Teaming for Phone Caller and IVR Agents](https://www.testmuai.com/support/docs/phone-agent-red-teaming/).
 - **Email alerts** for failed runs. See [Insights and Notifications](#insights-and-notifications).
 - **Insights, Go-Live assessment, and scheduled runs** work as described in [Shared Features](#shared-features).
 
-See [IVR agent testing](/support/docs/ivr-agent/) for a full walkthrough.
+See [IVR agent testing](https://www.testmuai.com/support/docs/ivr-agent/) for a full walkthrough.
 
 ## Image Analyzer Features
 
@@ -229,7 +229,7 @@ Every call is scored on 42 metrics, grouped under six questions you would ask ab
 
 Only your agent is judged. The simulated caller may be rude, confused, or difficult on purpose, and that never counts against your agent.
 
-To grade your own business rules alongside these, see [Custom Metrics](#custom-metrics). A [performance test](/support/docs/phone-agent-performance-testing/) produces no conversation quality scores.
+To grade your own business rules alongside these, see [Custom Metrics](#custom-metrics). A [performance test](https://www.testmuai.com/support/docs/phone-agent-performance-testing/) produces no conversation quality scores.
 
 ### Quality Checks and the Call Verdict {#quality-checks}
 
@@ -408,7 +408,7 @@ Choose the grading method that matches what you want to check.
 
 #### Custom Metrics Prerequisites
 
-- An inbound or outbound **Phone Caller** agent. See how to [test an inbound phone agent](/support/docs/phone-agent/#test-an-inbound-phone-agent-pre-analysis) or [test an outbound phone agent](/support/docs/phone-agent/#test-an-outbound-phone-agent-pre-analysis).
+- An inbound or outbound **Phone Caller** agent. See how to [test an inbound phone agent](https://www.testmuai.com/support/docs/phone-agent/#test-an-inbound-phone-agent-pre-analysis) or [test an outbound phone agent](https://www.testmuai.com/support/docs/phone-agent/#test-an-outbound-phone-agent-pre-analysis).
 - At least one phone scenario in the project. A metric grades only the scenarios you attach it to.
 - The rule you want checked, written in a sentence or two of plain language.
 - Optionally, a test profile carrying values such as a customer ID or caller name, if your check should reference the data the call ran with.
@@ -490,7 +490,7 @@ Follow these guidelines when you write a grading prompt.
 - **One rule per metric.** "Asked for a PIN" and "confirmed the new address" are two metrics, so a failure shows which rule broke.
 - **Say what counts as no.** A Yes / No prompt with one sentence of edge-case guidance, such as "if the caller refused, the agent should still have asked at least once", grades more consistently than a bare question.
 - **Give ratings score bands.** Spelling out what 0 to 25, 26 to 50, 51 to 75, and 76 to 100 mean anchors the score and makes runs comparable.
-- **Keep grading prompts about the transcript.** Checks about hold music, voice tone, or backend actions cannot be judged from what was said. Use the audio metrics and tool call validation for those. Tool call validation is available through the [Amazon Connect](/support/docs/test-amazon-connect-bots/), [Cartesia](/support/docs/test-cartesia-agents/), [ElevenLabs](/support/docs/test-elevenlabs-agents/), [Retell](/support/docs/test-retell-agents/), [Vapi](/support/docs/test-vapi-agents/), and [Salesforce Agentforce](/support/docs/test-agentforce-agents/#agentforce-integration) integrations.
+- **Keep grading prompts about the transcript.** Checks about hold music, voice tone, or backend actions cannot be judged from what was said. Use the audio metrics and tool call validation for those. Tool call validation is available through the [Amazon Connect](https://www.testmuai.com/support/docs/test-amazon-connect-bots/), [Cartesia](https://www.testmuai.com/support/docs/test-cartesia-agents/), [ElevenLabs](https://www.testmuai.com/support/docs/test-elevenlabs-agents/), [Retell](https://www.testmuai.com/support/docs/test-retell-agents/), [Vapi](https://www.testmuai.com/support/docs/test-vapi-agents/), and [Salesforce Agentforce](https://www.testmuai.com/support/docs/test-agentforce-agents/#agentforce-integration) integrations.
 
 #### Turn On Pass or Fail Gating
 
@@ -575,7 +575,7 @@ Grading follows these rules.
 
 | What you see | What to do |
 |---|---|
-| A metric never appears on a call's results | Confirm that the call's scenario is ticked for that metric, and that the call was analyzed after the metric was created. Metrics grade new calls only. A performance test produces no custom metrics, because AI does not evaluate performance calls. See [Performance Testing Scope and Exclusions](/support/docs/phone-agent-performance-testing/#performance-testing-scope-and-exclusions). |
+| A metric never appears on a call's results | Confirm that the call's scenario is ticked for that metric, and that the call was analyzed after the metric was created. Metrics grade new calls only. A performance test produces no custom metrics, because AI does not evaluate performance calls. See [Performance Testing Scope and Exclusions](https://www.testmuai.com/support/docs/phone-agent-performance-testing/#performance-testing-scope-and-exclusions). |
 | A metric shows **Skipped** | Read the reason on the row. A call with no usable transcript, or grading that could not complete in time, is skipped rather than failed. |
 | A grade mentions "not set" | The call ran without a test profile value for a `{key}` in your prompt. Add the key to the test profile the scenario runs with, or remove the placeholder. |
 | A metric fails calls, but the verdict does not change | The metric is off in **Metric Config**. Turn it on there to make it decide pass or fail. |

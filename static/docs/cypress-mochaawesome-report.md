@@ -30,7 +30,7 @@ In your Cypress configuration file `cypress.config.js`, add the following code t
 - Ensure the `reportDir` path is set to `"cypress/results"`. This path is used to generate logs that will be visible on the dashboard. **Do not change this path.**
 
 ### Step 2: Configure the HyperExecute YAML File
-In your HyperExecute YAML configuration, define the [`report`](/support/docs/deep-dive-into-hyperexecute-yaml/#report) parameters like this:
+In your HyperExecute YAML configuration, define the [`report`](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#report) parameters like this:
 
 ```yaml title="hyperexecute.yaml"
 report: true

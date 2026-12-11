@@ -75,7 +75,7 @@ The clicked image is black because the **Cameras** of TestMu AI Real Devices are
 
 ## Image Injection in Real Device Browser Testing
 
-You can also inject an image into **web pages** that open the device camera, such as KYC selfie and ID capture steps, document scanners, and QR scanners. The web page sees your uploaded image as a camera named **LambdaTest Injected Camera**, instead of the real device camera. This works in [Browser Testing on real devices](/support/docs/browser-testing-on-real-devices/), and in App Testing for web pages inside Android apps.
+You can also inject an image into **web pages** that open the device camera, such as KYC selfie and ID capture steps, document scanners, and QR scanners. The web page sees your uploaded image as a camera named **LambdaTest Injected Camera**, instead of the real device camera. This works in [Browser Testing on real devices](https://www.testmuai.com/support/docs/browser-testing-on-real-devices/), and in App Testing for web pages inside Android apps.
 
 **Enablement Required**
 Image injection for mobile browsers and in-app web pages is enabled per organization. If the **Media Injection** option does not appear in a browser session, the feature is not yet switched on for your account.
@@ -134,4 +134,4 @@ Chrome on iOS allows image injection only when Chrome's own **Web Inspector** se
 
 On iOS, a failed upload currently shows a generic error message. Use the table above to find the cause.
 
-For automated tests on mobile browsers, see [Camera Image Injection](/support/docs/camera-image-injection/#image-injection-on-mobile-browsers-and-in-app-web-pages).
+For automated tests on mobile browsers, see [Camera Image Injection](https://www.testmuai.com/support/docs/camera-image-injection/#image-injection-on-mobile-browsers-and-in-app-web-pages).

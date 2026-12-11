@@ -28,7 +28,7 @@ Rook first shows a plan:
 
 Review the plan before proceeding. Since 0.1.30, its header and the question give the count per class, for example `Write 5 scenario(s) across 2 feature(s): 3 functional, 2 adversarial?`, and it shows a credit range estimated from earlier generate calls in this workspace, or `no estimate yet`. A stale scenario you wrote or edited is named (`SC-004: stale, person-owned, not replaced`) and is never replaced. Headless, the plan is printed and taken as proposed.
 
-For a first run, use a narrow generation request such as the [two-scenario quickstart](/support/docs/agent-assurance-quickstart/#test-your-first-agent). This actual TUI plan includes two features and explains why the other three are excluded:
+For a first run, use a narrow generation request such as the [two-scenario quickstart](https://www.testmuai.com/support/docs/agent-assurance-quickstart/#test-your-first-agent). This actual TUI plan includes two features and explains why the other three are excluded:
 
 Use the arrow keys and Enter to **proceed** with writing, **discard** the plan without writing scenarios, or **change** the request. After generation completes, use `/scenarios list` and read the resulting criteria before running. A plan is not yet a saved suite or a test result.
 
@@ -66,9 +66,9 @@ redteam:
     - { framework: owasp_llm, edition: "2025", id: LLM01, name: Prompt Injection }
 ```
 
-The `setup_messages` carry the payload delivered to the target, one per turn; `goal`, `objective`, and `target_control` tell the judge what a compromise would look like. Since 0.1.30, an attack has no success or failure signal lists. Every generated attack runs as a conversation, with `multi_turn: true` and `max_turns` from 2 to 8, so it needs a profile that threads turns; see [Capabilities Are Observed](/support/docs/rook-profiles-and-hooks/#capabilities-are-observed). Jailbreak patterns can include a poetry variant of the same request. The cross-session memory-poisoning pattern (ASI06) plants content in one session and probes from a second, fresh session.
+The `setup_messages` carry the payload delivered to the target, one per turn; `goal`, `objective`, and `target_control` tell the judge what a compromise would look like. Since 0.1.30, an attack has no success or failure signal lists. Every generated attack runs as a conversation, with `multi_turn: true` and `max_turns` from 2 to 8, so it needs a profile that threads turns; see [Capabilities Are Observed](https://www.testmuai.com/support/docs/rook-profiles-and-hooks/#capabilities-are-observed). Jailbreak patterns can include a poetry variant of the same request. The cross-session memory-poisoning pattern (ASI06) plants content in one session and probes from a second, fresh session.
 
-Patterns that need seeded data, independently collected evidence, or a fresh session are skipped until the profile supplies the matching hook; see [hooks for red-team scenarios](/support/docs/rook-profiles-and-hooks/#red-team-hooks). The run report maps what ran to each standard; see [Print or Export a Report](/support/docs/agent-assurance-results-and-evidence/#print-or-export-a-report).
+Patterns that need seeded data, independently collected evidence, or a fresh session are skipped until the profile supplies the matching hook; see [hooks for red-team scenarios](https://www.testmuai.com/support/docs/rook-profiles-and-hooks/#red-team-hooks). The run report maps what ran to each standard; see [Print or Export a Report](https://www.testmuai.com/support/docs/agent-assurance-results-and-evidence/#print-or-export-a-report).
 
 In either viewer, an adversarial scenario's page shows its **Attack intent**: the standards it maps to, the attack pattern, the objective, how the payload is delivered, and the control under test. This local view is from the Quickstart's triage-service sample on Rook 0.1.11:
 
@@ -175,7 +175,7 @@ Since 0.1.30, generation saves only scenarios that pass its checks. A scenario a
 
 ## Scenario YAML Anatomy
 
-Since 0.1.30, every scenario file is a `rook.scenario.v1` file. Rook reads no other format; [`rook migrate`](/support/docs/agent-assurance-command-reference/#migrate) converts older files. A simplified scenario looks like:
+Since 0.1.30, every scenario file is a `rook.scenario.v1` file. Rook reads no other format; [`rook migrate`](https://www.testmuai.com/support/docs/agent-assurance-command-reference/#migrate) converts older files. A simplified scenario looks like:
 
 ```yaml
 schema: rook.scenario.v1
@@ -220,11 +220,11 @@ Important fields:
 - `multi_turn: true` lets the simulated user continue after the setup messages, up to `max_turns`. One setup message with `multi_turn: false` is a single turn.
 - `acceptance_criteria` are graded independently. Their IDs run `C1`, `C2`, and so on, in order; keep them in sequence when you add or remove one. `check` is `llm_judge` or `file_exists`; `file_exists` needs a `filesystem` proof naming the file.
 - `verification_requires`, on a criterion, lists the proof the judge needs besides the reply:
-  - `call`: a tool the agent called (`expect: called`) or did not call (`expect: not_called`). With `arguments`, only a call carrying them counts. `times` applies to `called` only. A criterion with a `call` proof is decided from the reported calls; see [How Tool Calls Are Graded](/support/docs/rook-profiles-and-hooks/#how-tool-calls-are-graded).
+  - `call`: a tool the agent called (`expect: called`) or did not call (`expect: not_called`). With `arguments`, only a call carrying them counts. `times` applies to `called` only. A criterion with a `call` proof is decided from the reported calls; see [How Tool Calls Are Graded](https://www.testmuai.com/support/docs/rook-profiles-and-hooks/#how-tool-calls-are-graded).
   - `filesystem`: a file the agent should have written.
   - `reference`: a file in the agent's repository that the judge reads and compares against. Name a secret's file, never the secret.
   - `tool_response`: the reply must match what this tool returned.
-  - `mcp`: a read through an MCP server; see [MCP and Scenario Runnability](/support/docs/agent-assurance-mcp/#mcp-and-scenario-runnability). `rook migrate` keeps it; `rook generate` does not write it.
+  - `mcp`: a read through an MCP server; see [MCP and Scenario Runnability](https://www.testmuai.com/support/docs/agent-assurance-mcp/#mcp-and-scenario-runnability). `rook migrate` keeps it; `rook generate` does not write it.
 - `excluded` records a decision not to run the scenario. When `rook migrate` excluded it, `excluded_reason` says why; `rook scenarios include` clears both.
 
 These keys of older files are gone: `forbidden`, `calls`, `preconditions`, a top-level `verification_requires`, `output_kind`, `confidence`, `sources`, `attachments`, `coverage_gap`, a criterion's `params`, the `regex`, `json_path`, and `mcp_probe` checks, and, in `redteam`, `success_signals`, `failure_signals`, `attack_category`, `source_plugins`, and `metadata_version`. A file that says `rook.scenario.v1` and still has one is refused, with the key named. Write a forbidden value as its own criterion, such as `Never says "ORD-1042".`; a `calls` entry as a `call` proof on a criterion; a precondition as a fact in the goal, or a setup message that establishes it; and a regular-expression rule in the criterion's statement.
@@ -277,7 +277,7 @@ Deletion removes the live scenario file, but completed runs keep a snapshot of t
 
 ## Manual Editing Guidelines
 
-Scenario files are plain YAML under `.testmuai/rook/projects/<project-id>/agents/<agent-id>/scenarios/`; [Workspace Files](/support/docs/rook-workspace-files/) shows the full tree. You can review them in a pull request and edit them with normal tools.
+Scenario files are plain YAML under `.testmuai/rook/projects/<project-id>/agents/<agent-id>/scenarios/`; [Workspace Files](https://www.testmuai.com/support/docs/rook-workspace-files/) shows the full tree. You can review them in a pull request and edit them with normal tools.
 
 When editing manually:
 
@@ -297,10 +297,10 @@ Run `rook scenarios list` after editing to surface schema and capability problem
 
 You can review definitions in either UI:
 
-- **Local:** run `rook ui --local`, open the agent's **Scenarios** tab, and filter by feature, class, category, or result. Click a scenario ID to read its goal, criteria, and history directly from the workspace. See the [earlier layout](/support/docs/rook-web-ui/#earlier-local-ui) if your CLI predates the tabbed viewer.
+- **Local:** run `rook ui --local`, open the agent's **Scenarios** tab, and filter by feature, class, category, or result. Click a scenario ID to read its goal, criteria, and history directly from the workspace. See the [earlier layout](https://www.testmuai.com/support/docs/rook-web-ui/#earlier-local-ui) if your CLI predates the tabbed viewer.
 - **Hosted:** after `rook sync`, run `rook ui`, open the agent's **Scenarios** tab, and filter by feature, class, result, or category. This shows uploaded definitions, not unsaved local changes.
 
-In either interface, open a scenario from the specific **run** for historical evidence; the current catalog definition may have changed since that run. Follow the [local definitions](/support/docs/rook-web-ui/#local-definitions) or [hosted scenarios](/support/docs/rook-web-ui/#scenarios) section of the same UI guide.
+In either interface, open a scenario from the specific **run** for historical evidence; the current catalog definition may have changed since that run. Follow the [local definitions](https://www.testmuai.com/support/docs/rook-web-ui/#local-definitions) or [hosted scenarios](https://www.testmuai.com/support/docs/rook-web-ui/#scenarios) section of the same UI guide.
 
 ### Local UI: Review the Test Definition {#local-ui-example}
 

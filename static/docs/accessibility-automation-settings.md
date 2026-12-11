@@ -79,4 +79,4 @@ accessibility.excludeRuleCategories: "aria"
 
 If the two exclusion lists remove every rule in scope, the session is rejected at creation and no browser is allocated. Keep at least one rule enabled, or set `accessibility` to `false` for that session.
 
-For rule IDs, category slugs, precedence and error handling, see [Rule and Category Exclusion for Web Accessibility Automation](/support/docs/accessibility-web-automation-rule-exclusion/).
+For rule IDs, category slugs, precedence and error handling, see [Rule and Category Exclusion for Web Accessibility Automation](https://www.testmuai.com/support/docs/accessibility-web-automation-rule-exclusion/).

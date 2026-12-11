@@ -4,13 +4,13 @@
 
 Use Antigravity CLI (`agy`) to operate Rook from your agent repository: inspect the implementation, prepare a profile, propose scenarios, and explain recorded results. Antigravity is the coding assistant; Rook CLI performs the agent testing. Installing this skill does not configure Antigravity itself as the agent under test or create a Rook MCP server.
 
-Prefer an editor? Use the [Antigravity IDE guide](/support/docs/rook-antigravity-ide/). Both guides use the same project skill folder, so you only need to copy the bundle once per repository.
+Prefer an editor? Use the [Antigravity IDE guide](https://www.testmuai.com/support/docs/rook-antigravity-ide/). Both guides use the same project skill folder, so you only need to copy the bundle once per repository.
 
 ## Before You Start
 
 - Follow Google's [Antigravity CLI installation and authentication guide](https://antigravity.google/docs/cli/install/). Check `agy --version` and `agy --help` in your terminal. Your Antigravity account and model usage are separate from Rook authentication and credits.
-- [Install the public Rook CLI](/support/docs/rook-installation/) in the environment where the assistant executes commands. The first prompt below checks readiness and guides you through any missing Rook sign-in.
-- Open a repository containing an AI agent you own and a safe test environment. Complete the [sample quickstart](/support/docs/agent-assurance-quickstart/) first if you have not used Rook before.
+- [Install the public Rook CLI](https://www.testmuai.com/support/docs/rook-installation/) in the environment where the assistant executes commands. The first prompt below checks readiness and guides you through any missing Rook sign-in.
+- Open a repository containing an AI agent you own and a safe test environment. Complete the [sample quickstart](https://www.testmuai.com/support/docs/agent-assurance-quickstart/) first if you have not used Rook before.
 - The copy example below requires Git and Bash. On Windows, use a compatible shell such as WSL and keep the client, repository, and Rook installation in the same execution environment. Do not put target credentials in the skill or chat.
 
 ## Install the Rook Skill
@@ -94,7 +94,7 @@ testing, explain costs and possible target writes and wait for my approval.
 After approval, validate with a reply-only goal and show the observed response.
 ```
 
-A profile is how Rook reaches the agent. Only `execute` is required; add other hooks when your target needs them. Profile creation and repair can make real test calls before any scenario run. A reply-only goal reduces risk but does not sandbox the target. Check that execution returned an agent reply and that the claimed evidence capabilities were actually observed. See [profile and hook contracts](/support/docs/rook-profiles-and-hooks/) for implementation details.
+A profile is how Rook reaches the agent. Only `execute` is required; add other hooks when your target needs them. Profile creation and repair can make real test calls before any scenario run. A reply-only goal reduces risk but does not sandbox the target. Check that execution returned an agent reply and that the claimed evidence capabilities were actually observed. See [profile and hook contracts](https://www.testmuai.com/support/docs/rook-profiles-and-hooks/) for implementation details.
 
 ### 4. Generate and Review Scenarios
 
@@ -121,7 +121,7 @@ including failures or partial results. Do not retry or run paid RCA automaticall
 
 For a private rehearsal, replace the entire sentence beginning “I want a shared result” with “Keep this run local-only; do not sync or publish it.” That selects a deliberate local run (`rook run --local`; `--test` before 0.1.29), which will not appear on the hosted timeline. Do not silently switch to local-only execution after a sync failure.
 
-The assistant's permissions and Rook's tool grants are separate. Keep both in place and prefer narrowly scoped grants. Approval to inspect is not approval to spend credits or invoke the target. The client's model usage is separate from Agent Assurance credits, and a prompt is **not a hard spending cap**; see [permissions and safety](/support/docs/rook-permissions-and-safety/).
+The assistant's permissions and Rook's tool grants are separate. Keep both in place and prefer narrowly scoped grants. Approval to inspect is not approval to spend credits or invoke the target. The client's model usage is separate from Agent Assurance credits, and a prompt is **not a hard spending cap**; see [permissions and safety](https://www.testmuai.com/support/docs/rook-permissions-and-safety/).
 
 ## Review the Actual Result {#review-the-actual-result}
 
@@ -143,13 +143,13 @@ The local UI reads workspace evidence. For uploaded runs, open [Rook projects](h
 
 ### Local UI
 
-Filter **Acceptance criteria**, then open the **Evidence** drawer to inspect **Request**, **Response**, **Verdict**, or **Artefacts**. This saved CommerceCare demo illustrates Rook result review; it is not an Antigravity CLI capture or proof of a live Antigravity-driven run. See the [earlier local layout](/support/docs/rook-web-ui/#earlier-local-ui) if your CLI still has scrolling sections.
+Filter **Acceptance criteria**, then open the **Evidence** drawer to inspect **Request**, **Response**, **Verdict**, or **Artefacts**. This saved CommerceCare demo illustrates Rook result review; it is not an Antigravity CLI capture or proof of a live Antigravity-driven run. See the [earlier local layout](https://www.testmuai.com/support/docs/rook-web-ui/#earlier-local-ui) if your CLI still has scrolling sections.
 
 ### Hosted Web UI
 
 Match the uploaded run ID to the CLI report, then choose **Verdict** or **Artefacts** in the **Evidence** drawer. This separate hosted triage example is not client-specific test evidence.
 
-See [results and evidence](/support/docs/agent-assurance-results-and-evidence/) for incomplete or unverifiable outcomes and [both UI walkthroughs](/support/docs/rook-web-ui/) for navigation.
+See [results and evidence](https://www.testmuai.com/support/docs/agent-assurance-results-and-evidence/) for incomplete or unverifiable outcomes and [both UI walkthroughs](https://www.testmuai.com/support/docs/rook-web-ui/) for navigation.
 
 ## More Actions You Can Ask the Skill to Perform {#guided-skill-actions}
 
@@ -185,7 +185,7 @@ Use these follow-ups in the same conversation after checking the project, agent,
 | Find the next step | “Use the rook skill to inspect readiness and explain what is blocking progress. If Rook's paid question-answering operation would help, ask before using it. Do not execute a suggested command automatically.” | A state-based recommendation. The skill's chat workflow is not the same as calling paid `rook ask`. |
 | Prepare a support report | “Use the rook skill to diagnose this saved failure without rerunning it. Prepare a report with CLI version, OS, run/scenario IDs, and relevant evidence. If needed, export logs locally for my review; do not upload them.” | Review/redact logs before sharing. Never include home credentials or session transcripts; a verdict dispute needs the criterion and cited evidence. |
 | Review an update | “Check my installed Rook version against the public release and identify relevant changes. Propose an update only if needed; ask before changing the installation. Check the skill version separately.” | A reviewed compatibility plan; a different version alone does not require an update or paid probe. |
-| Add CI/CD | “Use the rook skill to turn this reviewed suite into a pipeline for my CI platform. Keep discovery and generation out of the gate, preserve evidence, and show the proposed files and secret names. Do not push, trigger, or deploy.” | Review the diff and verdict policy before enabling the job. Follow the prompt-led [CI/CD guide](/support/docs/agent-assurance-ci-cd/) for platform-specific steps. |
+| Add CI/CD | “Use the rook skill to turn this reviewed suite into a pipeline for my CI platform. Keep discovery and generation out of the gate, preserve evidence, and show the proposed files and secret names. Do not push, trigger, or deploy.” | Review the diff and verdict policy before enabling the job. Follow the prompt-led [CI/CD guide](https://www.testmuai.com/support/docs/agent-assurance-ci-cd/) for platform-specific steps. |
 
 These workflows follow the [public Rook skill](https://github.com/LambdaTest/rook/blob/main/skill-installer/skills/SKILL.md) and its [bundled references](https://github.com/LambdaTest/rook/tree/main/skill-installer/skills/references). They describe requests the assistant can carry out with the installed CLI and your permissions, not guarantees that every request will succeed in every environment.
 
@@ -203,8 +203,8 @@ These workflows follow the [public Rook skill](https://github.com/LambdaTest/roo
 
 ## Next Steps and Sources
 
-- [Use the same project skill in Antigravity IDE](/support/docs/rook-antigravity-ide/).
-- [Choose another coding client](/support/docs/rook-coding-agents/) or [automate a reviewed suite in CI/CD](/support/docs/agent-assurance-ci-cd/).
+- [Use the same project skill in Antigravity IDE](https://www.testmuai.com/support/docs/rook-antigravity-ide/).
+- [Choose another coding client](https://www.testmuai.com/support/docs/rook-coding-agents/) or [automate a reviewed suite in CI/CD](https://www.testmuai.com/support/docs/agent-assurance-ci-cd/).
 - [Public Rook skill](https://github.com/LambdaTest/rook/blob/main/skill-installer/skills/SKILL.md), [Antigravity CLI overview](https://antigravity.google/docs/cli/overview/), and [Google's Agent Skills documentation](https://antigravity.google/docs/skills).
 
 Setup instructions were checked against public documentation. The locally available `agy` 1.1.2 version/help commands were checked; this is not a minimum-version recommendation or a live end-to-end integration test. Client versions, account policies, and execution environments can differ.

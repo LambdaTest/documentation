@@ -163,7 +163,7 @@ If the agent's actions change in Salesforce, sync again as described in [Check t
 
 ### Run the Suite
 
-Run the suite as you would for any other Phone Caller agent. See [inbound phone agent testing](/support/docs/phone-agent/#test-an-inbound-phone-agent-pre-analysis) for scenarios, test suites, and live calls.
+Run the suite as you would for any other Phone Caller agent. See [inbound phone agent testing](https://www.testmuai.com/support/docs/phone-agent/#test-an-inbound-phone-agent-pre-analysis) for scenarios, test suites, and live calls.
 
 ### When Results Appear
 
@@ -322,6 +322,6 @@ If a query fails or returns nothing, use this table to find the cause.
 
 ## Other Integrations
 
-- **Phone Caller agents:** [Amazon Connect](/support/docs/test-amazon-connect-bots/), [Cartesia](/support/docs/test-cartesia-agents/), [ElevenLabs](/support/docs/test-elevenlabs-agents/), [Retell](/support/docs/test-retell-agents/), and [Vapi](/support/docs/test-vapi-agents/).
-- **Voice agents:** [Deepgram Voice Agent](/support/docs/test-deepgram-voice-agents/).
-- See [Phone Agent Testing](/support/docs/phone-agent/) for everything else a phone test covers.
+- **Phone Caller agents:** [Amazon Connect](https://www.testmuai.com/support/docs/test-amazon-connect-bots/), [Cartesia](https://www.testmuai.com/support/docs/test-cartesia-agents/), [ElevenLabs](https://www.testmuai.com/support/docs/test-elevenlabs-agents/), [Retell](https://www.testmuai.com/support/docs/test-retell-agents/), and [Vapi](https://www.testmuai.com/support/docs/test-vapi-agents/).
+- **Voice agents:** [Deepgram Voice Agent](https://www.testmuai.com/support/docs/test-deepgram-voice-agents/).
+- See [Phone Agent Testing](https://www.testmuai.com/support/docs/phone-agent/) for everything else a phone test covers.

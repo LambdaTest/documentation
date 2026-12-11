@@ -70,5 +70,5 @@ The standalone `evidence` CLI defaults to the `L0` profile, while `kane-cli evid
 
 ## Next steps
 
-- [Pack structure](/support/docs/kane-cli-evidence-pack-structure/) — the layout in full.
-- [Validating packs](/support/docs/kane-cli-evidence-validate/) — the checks the validator runs.
+- [Pack structure](https://www.testmuai.com/support/docs/kane-cli-evidence-pack-structure/) — the layout in full.
+- [Validating packs](https://www.testmuai.com/support/docs/kane-cli-evidence-validate/) — the checks the validator runs.

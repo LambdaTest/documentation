@@ -87,12 +87,12 @@ Once code is generated, the following actions are available:
 
 ### Execute the Test Case
 
-To execute a single case, open **Test Summary** and click **Quick Run**. Select compatible configurations, review the run settings, and click **Start quick run**. This creates one Test Run with one instance per selected configuration. See [Quick Run](/support/docs/kaneai-quick-run/) for the full walkthrough.
+To execute a single case, open **Test Summary** and click **Quick Run**. Select compatible configurations, review the run settings, and click **Start quick run**. This creates one Test Run with one instance per selected configuration. See [Quick Run](https://www.testmuai.com/support/docs/kaneai-quick-run/) for the full walkthrough.
 
 - **Classic** executes generated code. Execution requires usable code; resolve missing, in-progress, or failed generation first.
 - **New Experience** executes through **Evidence Reporting**, without using generated code. A missing or failed export does not by itself block Evidence execution when the test case and selected configurations are otherwise eligible.
 
-For a run containing multiple test cases, follow [Test Run Execution](/support/docs/kaneai-hyperexecute-test-run-execution/).
+For a run containing multiple test cases, follow [Test Run Execution](https://www.testmuai.com/support/docs/kaneai-hyperexecute-test-run-execution/).
 
 KaneAI code export leverages public libraries. The generated automation scripts depend on these published packages:
 

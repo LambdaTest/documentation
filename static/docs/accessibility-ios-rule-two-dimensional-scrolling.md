@@ -39,5 +39,5 @@ WCAG 1.4.10 requires content to be presentable without scrolling in two dimensio
 
 ## Related docs
 
-- [iOS Rule Repository](/support/docs/accessibility-ios-rule-repository/)
-- [Accessibility Issue Remediation Guide](/support/docs/accessibility-issue-remediation-guide/)
+- [iOS Rule Repository](https://www.testmuai.com/support/docs/accessibility-ios-rule-repository/)
+- [Accessibility Issue Remediation Guide](https://www.testmuai.com/support/docs/accessibility-issue-remediation-guide/)

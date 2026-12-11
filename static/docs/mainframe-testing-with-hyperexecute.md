@@ -15,9 +15,9 @@ The TN3270 suites (`tests/06`-`10`) use the standard [`robotframework-mainframe3
 **What a mainframe suite needs on the grid**
 Three things a standard cloud run does not, all handled in the HyperExecute YAML:
 
-- The native emulator binaries (`s3270`, `x3270`) and X core fonts, installed on the VM by the [`pre`](/support/docs/deep-dive-into-hyperexecute-yaml/#pre) steps.
-- The mock hosts, kept alive for the whole job as [background services](/support/docs/hyperexecute-background-services/).
-- A rendered display for the GUI terminal, provided by [`captureScreenRecordingForScenarios`](/support/docs/deep-dive-into-hyperexecute-yaml/#capturescreenrecordingforscenarios), which `x3270` draws to. Do not add your own `DISPLAY` or `Xvfb`.
+- The native emulator binaries (`s3270`, `x3270`) and X core fonts, installed on the VM by the [`pre`](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#pre) steps.
+- The mock hosts, kept alive for the whole job as [background services](https://www.testmuai.com/support/docs/hyperexecute-background-services/).
+- A rendered display for the GUI terminal, provided by [`captureScreenRecordingForScenarios`](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#capturescreenrecordingforscenarios), which `x3270` draws to. Do not add your own `DISPLAY` or `Xvfb`.
 
 ## Prerequisites
 
@@ -198,7 +198,7 @@ Open the job link printed at the end of the run, or go to the [HyperExecute Dash
 
 - **Job summary** shows pass and fail counts, per-VM timing, and the autosplit distribution.
 - **Reports tab** holds the merged Robot Framework `report.html` and `log.html`.
-- **Artifacts** lets you download the `FNB_Reports` archive with everything under `results/**`. See [HyperExecute Job Artifacts](/support/docs/hyperexecute-artifacts/) and [HyperExecute Job Reports](/support/docs/hyperexecute-reports/).
+- **Artifacts** lets you download the `FNB_Reports` archive with everything under `results/**`. See [HyperExecute Job Artifacts](https://www.testmuai.com/support/docs/hyperexecute-artifacts/) and [HyperExecute Job Reports](https://www.testmuai.com/support/docs/hyperexecute-reports/).
 - **Scenario video** plays the per-scenario recording. For `tests/10` this shows the real `x3270` green screen being driven.
 
 Locally, the CLI also writes `hyperexecute-cli.log` (the full job log, the first place to look on a failure) and a `.hyperexecute/` run directory.

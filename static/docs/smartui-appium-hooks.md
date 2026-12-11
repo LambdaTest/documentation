@@ -116,7 +116,7 @@ let driver = await new webdriver.Builder()
 It is important that the `visual:true` is set your capabilities configuration for capturing the screenshots to SmartUI - Visual Regression tests and add into the build for comparison. If this capability is not added then the build status will be shown as `Error`.
 
 **Smart RCA for native apps**
-Set `smartUI.captureDom` to `true` to save the app's element tree with each screenshot. SmartUI uses it to show which element moved, resized or changed text. See [Smart RCA for Native Apps on Real Devices](/support/docs/smartui-root-cause-analysis/#smart-rca-for-native-apps-on-real-devices).
+Set `smartUI.captureDom` to `true` to save the app's element tree with each screenshot. SmartUI uses it to show which element moved, resized or changed text. See [Smart RCA for Native Apps on Real Devices](https://www.testmuai.com/support/docs/smartui-root-cause-analysis/#smart-rca-for-native-apps-on-real-devices).
 
 - Webhook for taking the screenshot - This part of the code needs to be attached below the required segment of appium script of which we would like to take the screenshot to test on.
 
@@ -557,19 +557,19 @@ await driver.execute("smartui.takeScreenshot=Screen Loaded");
 
 If you encounter issues not covered here:
 
-- Review the [Comprehensive Troubleshooting Guide](/support/docs/smartui-troubleshooting-guide) for detailed solutions
-- Check [SmartUI Configuration Options](/support/docs/smartui-sdk-config-options) documentation
-- See [Handling Dynamic Data](/support/docs/smartui-handle-dynamic-data) for dynamic content issues
+- Review the [Comprehensive Troubleshooting Guide](https://www.testmuai.com/support/docs/smartui-troubleshooting-guide) for detailed solutions
+- Check [SmartUI Configuration Options](https://www.testmuai.com/support/docs/smartui-sdk-config-options) documentation
+- See [Handling Dynamic Data](https://www.testmuai.com/support/docs/smartui-handle-dynamic-data) for dynamic content issues
 - Visit [TestMu AI Support](https://www.testmuai.com/support/docs/) for additional resources
 - Contact support at support@testmuai.com or use [24/7 Chat Support](https://www.testmuai.com/support/docs/)
 
 ## Additional Resources
 
-- [Comprehensive Troubleshooting Guide](/support/docs/smartui-troubleshooting-guide)
-- [SmartUI Configuration Options](/support/docs/smartui-sdk-config-options)
-- [Handling Dynamic Data](/support/docs/smartui-handle-dynamic-data)
-- [Baseline Management](/support/docs/smartui-baseline-management)
-- [Running Your First Project](/support/docs/smartui-running-your-first-project)
-- [Appium Documentation](/support/docs/appium-nodejs/)
+- [Comprehensive Troubleshooting Guide](https://www.testmuai.com/support/docs/smartui-troubleshooting-guide)
+- [SmartUI Configuration Options](https://www.testmuai.com/support/docs/smartui-sdk-config-options)
+- [Handling Dynamic Data](https://www.testmuai.com/support/docs/smartui-handle-dynamic-data)
+- [Baseline Management](https://www.testmuai.com/support/docs/smartui-baseline-management)
+- [Running Your First Project](https://www.testmuai.com/support/docs/smartui-running-your-first-project)
+- [Appium Documentation](https://www.testmuai.com/support/docs/appium-nodejs/)
 
-For additional information about appium framework please explore the documentation [here](/support/docs/appium-nodejs/)
+For additional information about appium framework please explore the documentation [here](https://www.testmuai.com/support/docs/appium-nodejs/)

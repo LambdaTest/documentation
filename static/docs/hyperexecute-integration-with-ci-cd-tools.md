@@ -69,7 +69,7 @@ Bamboo CI Integration
 
 Semaphore Integration
 
-Want to know more about HyperExecute? Here’s a [link](/support/docs/getting-started-with-hyperexecute/) to our Documentation.
+Want to know more about HyperExecute? Here’s a [link](https://www.testmuai.com/support/docs/getting-started-with-hyperexecute/) to our Documentation.
 
 >If your favourite CI/CD tool is not in the list mentioned above, then just give us a shout and we will have it ready shortly for you.
 

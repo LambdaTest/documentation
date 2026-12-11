@@ -19,9 +19,9 @@ Conversational Agents model a conversation as a state machine of flows, pages, a
 
 The same agent serves every surface. Import the flow export to generate scenarios across every route, plus the data store contents for chat, then follow the linked setup for the surface you test:
 
-- **Phone** covers callers arriving on a Google-hosted Phone Gateway number, a CCAI telephony partner, or a SIP trunk: DTMF entry, transfers, and carrier latency, scored against the phone-call speech model the gateway enforces. Setup: [phone agent testing](/support/docs/phone-agent/).
-- **Voice** reaches the agent through streaming audio rather than a phone number, over the streaming detect intent API. It isolates the speech pipeline, so recognition accuracy, turn-taking, and interruption handling get tested without telephony noise. Setup: [voice agent testing](/support/docs/voice-agent/).
-- **Chat** runs text conversations through the Dialogflow Messenger widget or a custom client over the detect intent API, running logic regression on every change. Setup: [chat agent testing](/support/docs/chat-agent/).
+- **Phone** covers callers arriving on a Google-hosted Phone Gateway number, a CCAI telephony partner, or a SIP trunk: DTMF entry, transfers, and carrier latency, scored against the phone-call speech model the gateway enforces. Setup: [phone agent testing](https://www.testmuai.com/support/docs/phone-agent/).
+- **Voice** reaches the agent through streaming audio rather than a phone number, over the streaming detect intent API. It isolates the speech pipeline, so recognition accuracy, turn-taking, and interruption handling get tested without telephony noise. Setup: [voice agent testing](https://www.testmuai.com/support/docs/voice-agent/).
+- **Chat** runs text conversations through the Dialogflow Messenger widget or a custom client over the detect intent API, running logic regression on every change. Setup: [chat agent testing](https://www.testmuai.com/support/docs/chat-agent/).
 
 ## What causes a Vertex test to fail?
 

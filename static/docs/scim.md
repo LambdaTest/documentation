@@ -31,7 +31,7 @@ TestMu AI supports SCIM 2.0 (System for Cross-domain Identity Management) for us
 ## Prerequisites {#prerequisites}
 
 - An Enterprise plan
-- [Single sign-on (SSO)](/support/docs/single-sign-on/) configured for your organization
+- [Single sign-on (SSO)](https://www.testmuai.com/support/docs/single-sign-on/) configured for your organization
 - Admin access to your TestMu AI organization
 - An identity provider that supports SCIM 2.0
 - *(Optional)* **Custom Roles & Permissions** (RBAC) enabled, only if you want SCIM to assign custom roles
@@ -42,10 +42,10 @@ Group provisioning has additional requirements. See [Before You Start](#group-pr
 
 TestMu AI works with any identity provider that supports SCIM 2.0. Step-by-step guides are available for:
 
-- [Okta](/support/docs/scim/okta/)
-- [Microsoft Entra ID (Azure AD)](/support/docs/scim/azure/)
-- [JumpCloud](/support/docs/jumpcloud-scim/)
-- [PingOne](/support/docs/pingone-scim/)
+- [Okta](https://www.testmuai.com/support/docs/scim/okta/)
+- [Microsoft Entra ID (Azure AD)](https://www.testmuai.com/support/docs/scim/azure/)
+- [JumpCloud](https://www.testmuai.com/support/docs/jumpcloud-scim/)
+- [PingOne](https://www.testmuai.com/support/docs/pingone-scim/)
 
 For any other identity provider, follow [Setup](#setup).
 
@@ -75,7 +75,7 @@ Go to **Settings** > **Organization Settings** > **Security** > **SCIM Provision
 
 Paste the SCIM Base URL and Bearer Token into your IDP's provisioning settings.
 
-Full walkthrough: [Okta SCIM Guide](/support/docs/scim/okta/)
+Full walkthrough: [Okta SCIM Guide](https://www.testmuai.com/support/docs/scim/okta/)
 
 1. **Applications** > your TestMu AI app > **Provisioning** tab > **Configure API Integration**
 2. Check **Enable API Integration**, paste credentials, click **Test API Credentials** > **Save**
@@ -85,7 +85,7 @@ Full walkthrough: [Okta SCIM Guide](/support/docs/scim/okta/)
 
 Member changes in pushed Okta groups are automatically synced to TestMu AI.
 
-Full walkthrough: [Microsoft Entra ID SCIM Guide](/support/docs/scim/azure/)
+Full walkthrough: [Microsoft Entra ID SCIM Guide](https://www.testmuai.com/support/docs/scim/azure/)
 
 1. **Enterprise Applications** > your TestMu AI app > **Provisioning** > set to **Automatic**
 2. Under **Admin Credentials**, paste SCIM Base URL (Tenant URL) and Bearer Token (Secret Token) > **Test Connection** > **Save**
@@ -93,14 +93,14 @@ Full walkthrough: [Microsoft Entra ID SCIM Guide](/support/docs/scim/azure/)
 4. Under **Users and groups**, assign what you want to provision
 5. Start a provisioning cycle (or wait for the 40-minute auto sync)
 
-Full walkthrough: [JumpCloud SCIM Guide](/support/docs/jumpcloud-scim/)
+Full walkthrough: [JumpCloud SCIM Guide](https://www.testmuai.com/support/docs/jumpcloud-scim/)
 
 1. **SSO Applications** > your TestMu AI app > **Identity Management** tab
 2. Enable **SCIM Provisioning**, paste credentials
 3. Configure attribute mappings (userName, name, active)
 4. **User Groups** tab > select groups > **Activate** > **Save**
 
-Full walkthrough: [PingOne SCIM Guide](/support/docs/pingone-scim/)
+Full walkthrough: [PingOne SCIM Guide](https://www.testmuai.com/support/docs/pingone-scim/)
 
 1. In PingOne, go to **Integrations** > **Provisioning** > create a new **SCIM Outbound** connection
 2. Enter the **SCIM Base URL** and **Bearer Token** from TestMu AI
@@ -462,7 +462,7 @@ A new, edited, or deleted rule affects only groups that sync after the change. G
 
 ### Step 3: Push Groups and Review Them {#check-groups}
 
-Push or assign your groups in your IDP (see the guides for [Okta](/support/docs/scim/okta/), [Microsoft Entra ID](/support/docs/scim/azure/), [JumpCloud](/support/docs/jumpcloud-scim/), and [PingOne](/support/docs/pingone-scim/)). Each group appears on the **Groups** tab within a few seconds of the push.
+Push or assign your groups in your IDP (see the guides for [Okta](https://www.testmuai.com/support/docs/scim/okta/), [Microsoft Entra ID](https://www.testmuai.com/support/docs/scim/azure/), [JumpCloud](https://www.testmuai.com/support/docs/jumpcloud-scim/), and [PingOne](https://www.testmuai.com/support/docs/pingone-scim/)). Each group appears on the **Groups** tab within a few seconds of the push.
 
 | Status | What it means | What to do |
 |---|---|---|

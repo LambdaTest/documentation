@@ -26,5 +26,5 @@ For Playwright Accessibility Automation, Chrome should be used instead of `pw-ch
 
 ## Related docs
 
-- [Accessibility Automation (Overview)](/support/docs/accessibility-automation/)
-- [Accessibility FAQ](/support/docs/accessibility-faq/)
+- [Accessibility Automation (Overview)](https://www.testmuai.com/support/docs/accessibility-automation/)
+- [Accessibility FAQ](https://www.testmuai.com/support/docs/accessibility-faq/)

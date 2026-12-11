@@ -345,6 +345,6 @@ def run_session(desired_cap):
 
 ```
 
-To re-create your Appium flows as KaneAI app tests in natural language, follow the [Sauce Labs to KaneAI migration guide](/support/docs/saucelabs-to-kaneai-migration-guide/).
+To re-create your Appium flows as KaneAI app tests in natural language, follow the [Sauce Labs to KaneAI migration guide](https://www.testmuai.com/support/docs/saucelabs-to-kaneai-migration-guide/).
 
 >That’s all about Sauce Labs to TestMu AI migration. In case you have any questions or need any additional information, you could reach out at our **24X7 Chat Support** or mail us directly at support@testmuai.com.

@@ -8,8 +8,8 @@ You can configure a secure tunnel in HyperExecute to test applications that are:
 - Behind a private network/firewall.
 
 ## Prerequisites
-- HyperExecute YAML file -> HyperExecute supports multiple ways of setting up tunnels directly from your YAML configuration. You can use any version of [YAML](/support/docs/hyperexecute-yaml-parameters/) to pass the Tunnel parameters.
-- [HyperExecute CLI](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/) to trigger your tests.
+- HyperExecute YAML file -> HyperExecute supports multiple ways of setting up tunnels directly from your YAML configuration. You can use any version of [YAML](https://www.testmuai.com/support/docs/hyperexecute-yaml-parameters/) to pass the Tunnel parameters.
+- [HyperExecute CLI](https://www.testmuai.com/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/) to trigger your tests.
 
 ## Ways to Use Tunnel in HyperExecute
 There are 3 main ways to use a tunnel in HyperExecute:
@@ -32,18 +32,18 @@ tunnelNames: ["lambdatest_tunnel"]
 > Useful when running multiple jobs and you don’t want to spawn new tunnels each time.
 
 ### 3. Advanced `tunnel` Configurations
-These are the parameters you can use to configure your [tunnel](/support/docs/deep-dive-into-hyperexecute-yaml/#tunnel) settings when running it.
+These are the parameters you can use to configure your [tunnel](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#tunnel) settings when running it.
 
 | Options | Type | Description |
 |---------|------|-------------|
-|`args`| List of strings | The arguments to pass to your tunnel. For a list of arguments checkout our [tunnel flags](/support/docs/lambda-tunnel-modifiers/) |
+|`args`| List of strings | The arguments to pass to your tunnel. For a list of arguments checkout our [tunnel flags](https://www.testmuai.com/support/docs/lambda-tunnel-modifiers/) |
 |`preOnly`| Boolean | Should the tunnel be enabled for only the pre step. Default false. |
 |`postOnly`| Boolean | Should the tunnel be enabled for only the post step. Default false. |
 |`global`| Boolean | Should the tunnel be enabled for all the steps? Default true. |
 |`systemProxy`| Boolean | Should the tunnel be OS system wide? Default false. |
 |`checkTunnelOnFailure`| Boolean | Check tunnel on failure adds a check on our system to check the tunnel connection if a test fails and the tunnel is set to true. This option will retry the test 2 times if tunnel connection is flaky. |
 
-> HyperExecute now supports tunnel capabilities for [Maestro](/support/docs/hyperexecute-maestro-testing/) tests running on both virtual devices and real devices using the Raw Framework configuration.
+> HyperExecute now supports tunnel capabilities for [Maestro](https://www.testmuai.com/support/docs/hyperexecute-maestro-testing/) tests running on both virtual devices and real devices using the Raw Framework configuration.
 
 ```yaml title="hyperexecute.yaml"
 tunnel: true

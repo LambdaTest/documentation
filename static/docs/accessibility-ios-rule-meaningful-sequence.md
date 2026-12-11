@@ -10,7 +10,7 @@ The programmatic reading order must match the meaningful visual sequence of the 
 
 ## What this rule checks
 
-The scanner checks whether the programmatic reading order matches the meaningful visual sequence. Where [Traversal Order Does Not Match Visual Layout](/support/docs/accessibility-ios-rule-traversal-order-mismatch/) targets focusable controls, this rule concerns the sequence of the content itself.
+The scanner checks whether the programmatic reading order matches the meaningful visual sequence. Where [Traversal Order Does Not Match Visual Layout](https://www.testmuai.com/support/docs/accessibility-ios-rule-traversal-order-mismatch/) targets focusable controls, this rule concerns the sequence of the content itself.
 
 ## Why it matters
 
@@ -29,6 +29,6 @@ Content whose meaning depends on order — steps in a process, a heading followe
 
 ## Related docs
 
-- [Traversal Order Does Not Match Visual Layout](/support/docs/accessibility-ios-rule-traversal-order-mismatch/)
-- [iOS Rule Repository](/support/docs/accessibility-ios-rule-repository/)
-- [Accessibility Issue Remediation Guide](/support/docs/accessibility-issue-remediation-guide/)
+- [Traversal Order Does Not Match Visual Layout](https://www.testmuai.com/support/docs/accessibility-ios-rule-traversal-order-mismatch/)
+- [iOS Rule Repository](https://www.testmuai.com/support/docs/accessibility-ios-rule-repository/)
+- [Accessibility Issue Remediation Guide](https://www.testmuai.com/support/docs/accessibility-issue-remediation-guide/)

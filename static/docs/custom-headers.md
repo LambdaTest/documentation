@@ -8,7 +8,7 @@ This document covers the customHeaders capability, which lets you add custom hea
 
 ## About CustomHeaders
 
-Custom headers carry information about the request or response, such as the method, URL, and body content. You can modify the parameters of HTTP requests sent by your tests by manipulating these headers, thereby working around firewall restrictions. `customHeaders` is one of many network controls available on the platform; see the full list of [Selenium automation capabilities](/support/docs/selenium-automation-capabilities/) for related options.
+Custom headers carry information about the request or response, such as the method, URL, and body content. You can modify the parameters of HTTP requests sent by your tests by manipulating these headers, thereby working around firewall restrictions. `customHeaders` is one of many network controls available on the platform; see the full list of [Selenium automation capabilities](https://www.testmuai.com/support/docs/selenium-automation-capabilities/) for related options.
 
 ## How to Use CustomHeaders Capability on TestMu AI
 
@@ -256,6 +256,6 @@ Happy testing!
 
 Continue with these related guides:
 
-- [Custom DNS Map](/support/docs/custom-dns-map/)
-- [Run Selenium Tests Behind the Proxy](/support/docs/selenium-tests-behind-proxy/)
-- [Selenium Automation Capabilities](/support/docs/selenium-automation-capabilities/)
+- [Custom DNS Map](https://www.testmuai.com/support/docs/custom-dns-map/)
+- [Run Selenium Tests Behind the Proxy](https://www.testmuai.com/support/docs/selenium-tests-behind-proxy/)
+- [Selenium Automation Capabilities](https://www.testmuai.com/support/docs/selenium-automation-capabilities/)

@@ -250,10 +250,10 @@ Please read the following table for more information about the configuration fil
 | browsers       | You can add all the supported browsers brands here to run your tests for SmartUI.  Ex: `"chrome", "firefox", "safari", "edge", etc..` | Mandatory |
 | viewports    | You can add all the supported browser viewpoints here to run your tests for SmartUI  Ex: `[1920, 1080],[width, height] etc..`  | Mandatory |
 | waitForTimeout | You can add wait time for the page to load DOM of your StoryBook components. This can be added globally to your configuration and to individual stories as well.  Ex: `3000`                                      | Optional  |
-| include        | Capture only the stories that match at least one pattern. A pattern can start with `title:`, `id:`, `path:` or `name:`. Without a prefix it matches the story name. See [Filter Stories with Include and Exclude](/support/docs/smartui-storybook-include-exclude/).  Ex: `"title:/^Components/", "Primary"` | Optional  |
+| include        | Capture only the stories that match at least one pattern. A pattern can start with `title:`, `id:`, `path:` or `name:`. Without a prefix it matches the story name. See [Filter Stories with Include and Exclude](https://www.testmuai.com/support/docs/smartui-storybook-include-exclude/).  Ex: `"title:/^Components/", "Primary"` | Optional  |
 | exclude        | Skip the stories that match at least one pattern. Uses the same patterns as `include`, and is applied after it.  Ex: `"title:/Deprecated/"`                            | Optional  |
-| failOn         | Policy that makes the CLI exit with code `4` when the build has visual changes: `none`, `unreviewed`, `changes` or `rejected`. The `--fail-on` flag and the `SMARTUI_FAIL_ON` variable override it. Needs CLI version `1.3.0` or later. See [CI Gating and Exit Codes](/support/docs/smartui-storybook-ci-gating/).  Ex: `"changes"` | Optional (default: `"none"`) |
-| onlyChanged    | Capture only the stories that your changes since the baseline build can affect, and copy the other screenshots from the baseline build. Same as the `--only-changed` flag. Needs a static build made with `--stats-json` and CLI version `1.4.0` or later. See [Capture Only Changed Stories](/support/docs/smartui-storybook-only-changed/).  Ex: `true` | Optional (default: `false`) |
+| failOn         | Policy that makes the CLI exit with code `4` when the build has visual changes: `none`, `unreviewed`, `changes` or `rejected`. The `--fail-on` flag and the `SMARTUI_FAIL_ON` variable override it. Needs CLI version `1.3.0` or later. See [CI Gating and Exit Codes](https://www.testmuai.com/support/docs/smartui-storybook-ci-gating/).  Ex: `"changes"` | Optional (default: `"none"`) |
+| onlyChanged    | Capture only the stories that your changes since the baseline build can affect, and copy the other screenshots from the baseline build. Same as the `--only-changed` flag. Needs a static build made with `--stats-json` and CLI version `1.4.0` or later. See [Capture Only Changed Stories](https://www.testmuai.com/support/docs/smartui-storybook-only-changed/).  Ex: `true` | Optional (default: `false`) |
 | backgroundTheme | Theme for capturing stories. Options: `"light"`, `"dark"`, or `"both"` (captures both themes)  Ex: `"light"` | Optional (default: `"light"`) |
 | useGlobals     | Enable Storybook global decorators and parameters (required for theme switching)  Ex: `true` | Optional (default: `false`) |
 | chunkSize      | Number of stories SmartUI renders together in one batch. For a Storybook URL, values below `25` are raised to `25` and values above `100` are lowered to `100`. Lower it if you configure many browsers and viewports, because each batch renders every browser and viewport combination. If the stories left over at the end are no more than half of `chunkSize`, they join the last batch, so that batch can be up to 1.5 times `chunkSize`.  Ex: `50` | Optional (default: `50` for a Storybook URL, `100` for a static build) |
@@ -291,7 +291,7 @@ Use `include` and `exclude` in the `storybook` block to choose which stories Sma
 }
 ```
 
-For how patterns are matched, more examples and how filtered builds affect your baseline, see [Filter Stories with Include and Exclude](/support/docs/smartui-storybook-include-exclude/).
+For how patterns are matched, more examples and how filtered builds affect your baseline, see [Filter Stories with Include and Exclude](https://www.testmuai.com/support/docs/smartui-storybook-include-exclude/).
 
 #### Custom Viewport Configuration
 
@@ -384,7 +384,7 @@ From CLI version `1.2.0`, when you pass a Storybook URL the CLI reads the story 
 
 **For Continuous Integration (CI)**
 
-If you are using the Continuous Integration (CI) pipeline for your application and want to integrate `SmartUI StoryBook` execution then the following are the steps needs to be added to your `.yaml` file. To fail the job when SmartUI finds visual changes, and to handle each exit code, see [CI Gating and Exit Codes](/support/docs/smartui-storybook-ci-gating/).
+If you are using the Continuous Integration (CI) pipeline for your application and want to integrate `SmartUI StoryBook` execution then the following are the steps needs to be added to your `.yaml` file. To fail the job when SmartUI finds visual changes, and to handle each exit code, see [CI Gating and Exit Codes](https://www.testmuai.com/support/docs/smartui-storybook-ci-gating/).
 
 ```yaml
 steps:
@@ -419,9 +419,9 @@ The following are supported `CLI (Command Line Interface)` options for Visual Re
 | --help       | This will print all help information for the SmartUI CLI options                    | Optional |
 | --buildName  | Name of the SmartUI build, for example your pipeline or branch name                 | Optional |
 | --force-rebuild | Create a new build even if a build already exists for the same commit and branch. Without it, the CLI exits with code `3` in that case | Optional |
-| --fail-on    | Exit with code `4` when the build breaks a policy: `none`, `unreviewed`, `changes` or `rejected`. With no value it means `unreviewed`. CLI version `1.3.0` or later. See [CI Gating and Exit Codes](/support/docs/smartui-storybook-ci-gating/) | Optional |
+| --fail-on    | Exit with code `4` when the build breaks a policy: `none`, `unreviewed`, `changes` or `rejected`. With no value it means `unreviewed`. CLI version `1.3.0` or later. See [CI Gating and Exit Codes](https://www.testmuai.com/support/docs/smartui-storybook-ci-gating/) | Optional |
 | --fetch-results | Write the build results to a JSON file when the CLI stops waiting for the build. The default file is `results.json`. CLI version `1.3.0` or later | Optional |
-| --only-changed | Capture only the stories that your changes since the baseline build can affect, and copy the other screenshots from the baseline build. Static builds only, and not with `--buildName`. CLI version `1.4.0` or later. See [Capture Only Changed Stories](/support/docs/smartui-storybook-only-changed/) | Optional |
+| --only-changed | Capture only the stories that your changes since the baseline build can affect, and copy the other screenshots from the baseline build. Static builds only, and not with `--buildName`. CLI version `1.4.0` or later. See [Capture Only Changed Stories](https://www.testmuai.com/support/docs/smartui-storybook-only-changed/) | Optional |
 | --userName   | Your TestMu AI username, used to start the tunnel for a Storybook URL. Defaults to `LT_USERNAME` | Required for a Storybook URL, unless `LT_USERNAME` is set |
 | --accessKey  | Your TestMu AI access key, used to start the tunnel for a Storybook URL. Defaults to `LT_ACCESS_KEY` | Required for a Storybook URL, unless `LT_ACCESS_KEY` is set |
 
@@ -454,7 +454,7 @@ These apply to CLI version `1.2.0` and later, when you pass a Storybook URL.
 Check Story Inclusion/Exclusion
 
 - Verify `include` and `exclude` patterns in the `storybook` block of `.smartui.json`.
-- A pattern without a prefix matches the story **name** only, not its title or folder. To filter by folder, use `title:`. See [Filter Stories with Include and Exclude](/support/docs/smartui-storybook-include-exclude/).
+- A pattern without a prefix matches the story **name** only, not its title or folder. To filter by folder, use `title:`. See [Filter Stories with Include and Exclude](https://www.testmuai.com/support/docs/smartui-storybook-include-exclude/).
 - Plain text matches anywhere in the value, so `title:Button` also matches `ButtonGroup`. Use `/^...$/` to match exactly.
 - The CLI prints `Stories found:` with the number of stories left after filtering. If it prints `No stories found`, your patterns removed every story.
 
@@ -509,16 +509,16 @@ Validate Theme Configuration
 - Check `backgroundTheme` value is correct (`light`, `dark`, or `both`)
    - Ensure theme decorators are properly set up in stories
 If you encounter issues not covered here:
-- Review the [Comprehensive Troubleshooting Guide](/support/docs/smartui-troubleshooting-guide) for detailed solutions
+- Review the [Comprehensive Troubleshooting Guide](https://www.testmuai.com/support/docs/smartui-troubleshooting-guide) for detailed solutions
 - Check [Storybook Documentation](https://storybook.js.org/docs) for Storybook-specific issues
 - Visit [TestMu AI Support](https://www.testmuai.com/support/docs/) for additional resources
 - Contact support at support@testmuai.com or use [24/7 Chat Support](https://www.testmuai.com/support/docs/)
 
 ## Additional Resources
 
-- [Comprehensive Troubleshooting Guide](/support/docs/smartui-troubleshooting-guide)
-- [CLI Complete Reference](/support/docs/smartui-cli-complete-reference)
-- [Baseline Management](/support/docs/smartui-baseline-management)
-- [Running Your First Project](/support/docs/smartui-running-your-first-project)
+- [Comprehensive Troubleshooting Guide](https://www.testmuai.com/support/docs/smartui-troubleshooting-guide)
+- [CLI Complete Reference](https://www.testmuai.com/support/docs/smartui-cli-complete-reference)
+- [Baseline Management](https://www.testmuai.com/support/docs/smartui-baseline-management)
+- [Running Your First Project](https://www.testmuai.com/support/docs/smartui-running-your-first-project)
 - [Storybook Documentation](https://storybook.js.org/docs)
 - [SmartUI API Documentation](https://www.testmuai.com/support/api-doc/)

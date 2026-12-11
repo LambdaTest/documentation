@@ -13,7 +13,7 @@ Each custom header has a **Type** field that determines how the value is handled
 | Type | Description |
 |---|---|
 | **String** | A plain-text value that is sent as-is with the request (e.g., `1234567890`). |
-| **Secret** | A reference to an organization-level secret stored in KaneAI. Uses the `{{secrets.org.<secret_name>}}` syntax to keep sensitive values like tokens or API keys out of plain text. See [KaneAI Secrets](/support/docs/kane-ai-secrets/) for more details. |
+| **Secret** | A reference to an organization-level secret stored in KaneAI. Uses the `{{secrets.org.<secret_name>}}` syntax to keep sensitive values like tokens or API keys out of plain text. See [KaneAI Secrets](https://www.testmuai.com/support/docs/kane-ai-secrets/) for more details. |
 
 ## Configure Custom Headers for Desktop Web
 

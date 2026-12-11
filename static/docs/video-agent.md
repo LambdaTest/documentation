@@ -342,7 +342,7 @@ No. The simulated candidate is test equipment. Problems on the TestMu AI side ar
 
 ## Related TestMu AI Guides
 
-- See how to [test a voice agent](/support/docs/voice-agent/) for spoken conversations scored on transcribed audio.
-- See how to [test a phone agent](/support/docs/phone-agent/) for voice agents reached over a real call.
-- See how to [test an image analyzer](/support/docs/image-analyzer/) for scoring generated or uploaded images.
-- See how the platform [runs an evaluation end to end](/support/docs/architecture-and-how-evaluation-works/).
+- See how to [test a voice agent](https://www.testmuai.com/support/docs/voice-agent/) for spoken conversations scored on transcribed audio.
+- See how to [test a phone agent](https://www.testmuai.com/support/docs/phone-agent/) for voice agents reached over a real call.
+- See how to [test an image analyzer](https://www.testmuai.com/support/docs/image-analyzer/) for scoring generated or uploaded images.
+- See how the platform [runs an evaluation end to end](https://www.testmuai.com/support/docs/architecture-and-how-evaluation-works/).

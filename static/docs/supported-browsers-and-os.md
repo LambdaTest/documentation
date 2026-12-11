@@ -21,7 +21,7 @@ TestMu AI supports the browsers, browser versions, and operating systems listed 
 
 >**Note**: TestMu AI Automation also supports Cypress testing on the Electron browser and in WebKit.
 * **Electron**: Supported on all OS.
-* **WebKit**: Supported on Windows 10 and 11, and macOS Big Sur and Monterey. See [how to run Cypress tests on WebKit](/support/docs/cypress-testing-using-webkit/).
+* **WebKit**: Supported on Windows 10 and 11, and macOS Big Sur and Monterey. See [how to run Cypress tests on WebKit](https://www.testmuai.com/support/docs/cypress-testing-using-webkit/).
 
 You can run Cypress tests across multiple browser and OS combinations in two ways.
 
@@ -58,12 +58,12 @@ Pass each combination to the `--brs, --browsers` flag using the `platform:browse
 lambdatest-cypress run --browsers "platform:browser:version"
 ```
 
-For the Cypress versions TestMu AI supports and how to set them, see [Supported Cypress Versions](/support/docs/supported-cypress-versions/).
+For the Cypress versions TestMu AI supports and how to set them, see [Supported Cypress Versions](https://www.testmuai.com/support/docs/supported-cypress-versions/).
 
 ## Related Cypress Guides
 
 Continue with the guides below to configure and run your Cypress tests on TestMu AI.
 
-- [Configure Cypress run settings](/support/docs/run-settings/) covers every run setting and CLI flag, including resolution and environment variables.
-- [Reference the Cypress CLI commands](/support/docs/cypress-cli-commands/) documents the full lambdatest-cypress command reference.
-- [Run your first Cypress test on TestMu AI](/support/docs/getting-started-with-cypress-testing/) covers cloning the sample project and running a test.
+- [Configure Cypress run settings](https://www.testmuai.com/support/docs/run-settings/) covers every run setting and CLI flag, including resolution and environment variables.
+- [Reference the Cypress CLI commands](https://www.testmuai.com/support/docs/cypress-cli-commands/) documents the full lambdatest-cypress command reference.
+- [Run your first Cypress test on TestMu AI](https://www.testmuai.com/support/docs/getting-started-with-cypress-testing/) covers cloning the sample project and running a test.

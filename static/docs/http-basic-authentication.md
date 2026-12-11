@@ -57,7 +57,7 @@ public class BasicAuthUrlTest {
 
 ### Selenium: Authorization Header
 
-To keep the credentials out of the URL, send the `Authorization` header with the `customHeaders` capability, then open the page without credentials. The capability is described in [custom HTTP headers in Selenium](/support/docs/custom-headers/).
+To keep the credentials out of the URL, send the `Authorization` header with the `customHeaders` capability, then open the page without credentials. The capability is described in [custom HTTP headers in Selenium](https://www.testmuai.com/support/docs/custom-headers/).
 
 ```java
 String token = Base64.getEncoder().encodeToString("admin:admin".getBytes(StandardCharsets.UTF_8));
@@ -108,7 +108,7 @@ const capabilities = {
 })()
 ```
 
-To keep the credentials out of the session logs, add `setHTTPCredentials` to the `lambdaMaskCommands` capability, listed in [Playwright test environment setup](/support/docs/playwright-test-execution-setup/).
+To keep the credentials out of the session logs, add `setHTTPCredentials` to the `lambdaMaskCommands` capability, listed in [Playwright test environment setup](https://www.testmuai.com/support/docs/playwright-test-execution-setup/).
 
 ### Playwright: Authorization Header
 
@@ -124,4 +124,4 @@ const context = await browser.newContext({
 
 ### Safari on iOS Real Devices
 
-Safari on iOS real devices needs a different route: a lambda hook for Selenium and the `customHeaders` capability for Playwright. Both are covered in [Basic Authentication for Safari Web Automation](/support/docs/basic-authentication-for-web-automation/).
+Safari on iOS real devices needs a different route: a lambda hook for Selenium and the `customHeaders` capability for Playwright. Both are covered in [Basic Authentication for Safari Web Automation](https://www.testmuai.com/support/docs/basic-authentication-for-web-automation/).

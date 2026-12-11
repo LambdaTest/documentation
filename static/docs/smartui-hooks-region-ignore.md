@@ -146,8 +146,8 @@ Coordinates are validated at two levels. Note that only the **format** check hap
 
 ## Related Docs
 
-- [SmartUI Hooks: Layout, Full-Page Screenshots, and Smart Ignore](/support/docs/smartui-hooks-layout-fullpage-smartignore/)
-- [Set SmartUI Comparison Modes at the Session Level](/support/docs/smartui-comparison-capabilities/)
-- [Take a Screenshot of a Specific Element (SmartUI Hooks)](/support/docs/smartui-hooks-element-screenshot/)
-- [Handling Dynamic Data with DOM Configuration and Options](/support/docs/html-dom-smartui-options/)
-- [Selenium Visual Regression](/support/docs/selenium-visual-regression/)
+- [SmartUI Hooks: Layout, Full-Page Screenshots, and Smart Ignore](https://www.testmuai.com/support/docs/smartui-hooks-layout-fullpage-smartignore/)
+- [Set SmartUI Comparison Modes at the Session Level](https://www.testmuai.com/support/docs/smartui-comparison-capabilities/)
+- [Take a Screenshot of a Specific Element (SmartUI Hooks)](https://www.testmuai.com/support/docs/smartui-hooks-element-screenshot/)
+- [Handling Dynamic Data with DOM Configuration and Options](https://www.testmuai.com/support/docs/html-dom-smartui-options/)
+- [Selenium Visual Regression](https://www.testmuai.com/support/docs/selenium-visual-regression/)

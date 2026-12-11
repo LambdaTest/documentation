@@ -2,7 +2,7 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-A requirement source is any document kane-cli snapshots into the [context graph](/support/docs/kane-cli-assurance-context/) so use-cases can be extracted from it and cited back to it. Sources are ingested with `kane-cli context ingest`, and the same URLs are accepted by [`maintain reconcile --from`](/support/docs/kane-cli-assurance-maintain/) when the source later changes.
+A requirement source is any document kane-cli snapshots into the [context graph](https://www.testmuai.com/support/docs/kane-cli-assurance-context/) so use-cases can be extracted from it and cited back to it. Sources are ingested with `kane-cli context ingest`, and the same URLs are accepted by [`maintain reconcile --from`](https://www.testmuai.com/support/docs/kane-cli-assurance-maintain/) when the source later changes.
 
 Only allowlisted media is accepted. Anything else is rejected with `UNSUPPORTED_MEDIA`, and each type has its own size cap, beyond which the ingest refuses with `FILE_TOO_LARGE`.
 
@@ -124,10 +124,10 @@ Linear pages ingested as **web** sources before 0.8.6 remain separate sources. R
 
 ## Keeping a source current
 
-When a source document changes, prefer [`kane-cli maintain reconcile`](/support/docs/kane-cli-assurance-maintain/) over a bare re-ingest. Reconcile records the same head move and triages what the change means for your suite, in one step. It accepts the same remote URLs listed here.
+When a source document changes, prefer [`kane-cli maintain reconcile`](https://www.testmuai.com/support/docs/kane-cli-assurance-maintain/) over a bare re-ingest. Reconcile records the same head move and triages what the change means for your suite, in one step. It accepts the same remote URLs listed here.
 
 ## Next steps
 
-- [Building the context graph](/support/docs/kane-cli-assurance-context/) — ingest, extract, review.
-- [Maintaining the suite](/support/docs/kane-cli-assurance-maintain/) — what to do when a source changes.
-- [Designing tests](/support/docs/kane-cli-assurance-design/) — turn a trusted use-case into runnable tests.
+- [Building the context graph](https://www.testmuai.com/support/docs/kane-cli-assurance-context/) — ingest, extract, review.
+- [Maintaining the suite](https://www.testmuai.com/support/docs/kane-cli-assurance-maintain/) — what to do when a source changes.
+- [Designing tests](https://www.testmuai.com/support/docs/kane-cli-assurance-design/) — turn a trusted use-case into runnable tests.

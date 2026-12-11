@@ -48,7 +48,7 @@ testRunnerCommand: echo "Running $test"
 callbackURL: https://your-server.example.com/hyperexecute/callback
 ```
 
-**Step 2:** Run the job with the latest [HyperExecute CLI](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/):
+**Step 2:** Run the job with the latest [HyperExecute CLI](https://www.testmuai.com/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/):
 
 ```bash
 ./hyperexecute --user YOUR_USERNAME --key YOUR_ACCESS_KEY --config hyperexecute.yaml
@@ -62,7 +62,7 @@ callbackURL: https://your-server.example.com/hyperexecute/callback
 
 ## Option 2: KaneAI Test Runs
 
-When you [run a KaneAI test run on HyperExecute from your CI/CD pipeline](/support/docs/kaneai-ci-cd-automation/), add `callback_url` to the request body:
+When you [run a KaneAI test run on HyperExecute from your CI/CD pipeline](https://www.testmuai.com/support/docs/kaneai-ci-cd-automation/), add `callback_url` to the request body:
 
 ```bash
 curl --location 'https://test-manager-api.lambdatest.com/api/atm/v1/hyperexecute' \

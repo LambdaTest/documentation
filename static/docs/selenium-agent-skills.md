@@ -186,6 +186,6 @@ Pick the tool you use and install the skill to the corresponding path.
 
 Continue with these related guides:
 
-- [Running Your First Selenium Test](/support/docs/testmu-running-your-first-selenium-test/)
-- [Selenium Automation Capabilities](/support/docs/selenium-automation-capabilities/)
-- [Debugging Options](/support/docs/debugging-options/)
+- [Running Your First Selenium Test](https://www.testmuai.com/support/docs/testmu-running-your-first-selenium-test/)
+- [Selenium Automation Capabilities](https://www.testmuai.com/support/docs/selenium-automation-capabilities/)
+- [Debugging Options](https://www.testmuai.com/support/docs/debugging-options/)

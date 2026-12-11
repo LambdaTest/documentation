@@ -101,7 +101,7 @@ jobLabel: [testsigma]
 
 ### Step 3: Setup the Test Execution Files
 
-- Create a **start-agent.bat** file. This particular **.bat** file will start the agent in [background services](/support/docs/hyperexecute-background-services/).
+- Create a **start-agent.bat** file. This particular **.bat** file will start the agent in [background services](https://www.testmuai.com/support/docs/hyperexecute-background-services/).
 
 ```bash
 @echo off

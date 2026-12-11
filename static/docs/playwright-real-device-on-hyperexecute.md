@@ -7,9 +7,9 @@ This guide explains how to run your **Playwright** tests on **Real devices (Andr
 ## Prerequisites
 Before running your tests, ensure you have:
 
-- Your TestMu AI [Username and Access key](/support/docs/hyperexecute-how-to-get-my-username-and-access-key/)
-- [HyperExecute YAML](/support/docs/hyperexecute-yaml-version0.2/) file with the test configuration.
-- [HyperExecute CLI](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/) in order to initiate a test execution Job .
+- Your TestMu AI [Username and Access key](https://www.testmuai.com/support/docs/hyperexecute-how-to-get-my-username-and-access-key/)
+- [HyperExecute YAML](https://www.testmuai.com/support/docs/hyperexecute-yaml-version0.2/) file with the test configuration.
+- [HyperExecute CLI](https://www.testmuai.com/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/) in order to initiate a test execution Job .
 
 ## Step 1: Set Up Your Test Project
 You can use your own Playwright project or try the sample repo:. For demo purposes, we are using the sample repository.
@@ -91,7 +91,7 @@ Visit the [HyperExecute Dashboard](https://www.testmuai.com/login/?redirectTo=ht
 
 ## Step 6: Download Artifacts and Reports
 
-HyperExecute also facilitates the provision to download the [Artifacts](/support/docs/hyperexecute-artifacts/) and [Reports](/support/docs/hyperexecute-reports/) on your local machine. Click on the corresponding button to download your generated artifacts and reports.
+HyperExecute also facilitates the provision to download the [Artifacts](https://www.testmuai.com/support/docs/hyperexecute-artifacts/) and [Reports](https://www.testmuai.com/support/docs/hyperexecute-reports/) on your local machine. Click on the corresponding button to download your generated artifacts and reports.
 
 ## Using the Playwright Agent Skill with TestMu AI
 

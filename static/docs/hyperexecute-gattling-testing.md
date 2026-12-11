@@ -28,10 +28,10 @@ By integrating Gatling with HyperExecute, you can move beyond traditional limita
 ## Prerequisites
 To run the Tests on HyperExecute from your Local System, you are required:
 
-- Your TestMu AI [Username and Access key](/support/docs/hyperexecute-how-to-get-my-username-and-access-key/)
-- [HyperExecute YAML](/support/docs/hyperexecute-yaml-version0.2/) file which contains all the necessary instructions.
-- [HyperExecute CLI](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/) in order to initiate a test execution Job .
-- Setup the [Environmental Variable](/support/docs/hyperexecute-environment-variable-setup/)
+- Your TestMu AI [Username and Access key](https://www.testmuai.com/support/docs/hyperexecute-how-to-get-my-username-and-access-key/)
+- [HyperExecute YAML](https://www.testmuai.com/support/docs/hyperexecute-yaml-version0.2/) file which contains all the necessary instructions.
+- [HyperExecute CLI](https://www.testmuai.com/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/) in order to initiate a test execution Job .
+- Setup the [Environmental Variable](https://www.testmuai.com/support/docs/hyperexecute-environment-variable-setup/)
 
 ## Run a Sample Project
 ### Step 1: Download Project
@@ -127,7 +127,7 @@ Here is a complete working YAML configuration that runs Gatling performance test
 https://github.com/prateekLambda/Gatling-performance-hyperexecute/blob/main/HYE.yaml
 ```
 
-> 📘 For a deeper understanding and project-specific configurations, check out the [YAML documentation](/support/docs/hyperexecute-yaml-parameters/).
+> 📘 For a deeper understanding and project-specific configurations, check out the [YAML documentation](https://www.testmuai.com/support/docs/hyperexecute-yaml-parameters/).
 
 ### Step 4: Execute your Test Suite
 From the project root directory, execute the below CLI command in your terminal:
@@ -298,6 +298,6 @@ Download or Clone the code sample for the Gatling Performance Testing from the G
 ## Advanced Parameters
 Optimize your test pipeline using the following advanced features:
 
-- ✅ [Smart Test Splitting](/support/docs/hyperexecute-test-splitting-and-multiplexing/) – Automatically distribute tests across parallel runners
-- ⚡ [Fail Fast](/support/docs/hyperexecute-failfast/) – Stop test runs on the first failure
-- 📊 [Detailed Reports](/support/docs/hyperexecute-reports/) – Real-time terminal logs & rich test reports
+- ✅ [Smart Test Splitting](https://www.testmuai.com/support/docs/hyperexecute-test-splitting-and-multiplexing/) – Automatically distribute tests across parallel runners
+- ⚡ [Fail Fast](https://www.testmuai.com/support/docs/hyperexecute-failfast/) – Stop test runs on the first failure
+- 📊 [Detailed Reports](https://www.testmuai.com/support/docs/hyperexecute-reports/) – Real-time terminal logs & rich test reports

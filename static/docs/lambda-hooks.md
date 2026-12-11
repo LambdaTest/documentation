@@ -47,7 +47,7 @@ These capabilities are available in both frameworks. Note that the hook name and
 
 ## Selenium-Only Lambda Hooks
 
-These hooks work only through the Selenium JavascriptExecutor and are not available in Playwright sessions. Some behaviors that these hooks toggle at runtime can also be enabled up front through [Selenium automation capabilities](/support/docs/selenium-automation-capabilities/).
+These hooks work only through the Selenium JavascriptExecutor and are not available in Playwright sessions. Some behaviors that these hooks toggle at runtime can also be enabled up front through [Selenium automation capabilities](https://www.testmuai.com/support/docs/selenium-automation-capabilities/).
 
 | Hook | Description | Example |
 | ---- | ----------- | ------- |
@@ -71,7 +71,7 @@ These hooks work only through the Selenium JavascriptExecutor and are not availa
 | **lambda:network** | Fetches the network log entries in array format during session. | `driver.execute_script("lambda:network");`- Fetch the network log from last fetch request time to current time.`driver.execute_script("lambda:network=all");`- Fetch from start of test session to current time. |
 | **lambda:network=full.har** | Fetches the complete network HAR log at runtime during the test session. | **Syntax :** `driver.execute_script("lambda:network=full.har");`**Note :****Required Capabilities:** Both `network` and `network.full.har` must be set to `true` in your test capabilities |
 | **lambda-test-tags** | Dynamically update your test tags for a test session which can be used to organize and filter your test results. | **Syntax :** `driver.executeScript("lambda-test-tags", "Tag 1,Tag 3,Tag 2");`**Limitations :****1. Maximum Character Length per Tag:** Each tag can have up to 50 characters.**2. Maximum Number of Tags:** A maximum of 15 tags can be assigned to a single test session. |
-| **lambda-heal-start* / *lambda-heal-stop** | Enables / disables [AutoHeal with hooks](/support/docs/auto-healing/) for the portion of the test between the two calls, so locator failures are healed automatically. | `driver.execute_script('lambdatest_executor:{"action":"lambda-heal-start"}')``// ...steps with dynamic locators...``driver.execute_script('lambdatest_executor:{"action":"lambda-heal-stop"}')` |
+| **lambda-heal-start* / *lambda-heal-stop** | Enables / disables [AutoHeal with hooks](https://www.testmuai.com/support/docs/auto-healing/) for the portion of the test between the two calls, so locator failures are healed automatically. | `driver.execute_script('lambdatest_executor:{"action":"lambda-heal-start"}')``// ...steps with dynamic locators...``driver.execute_script('lambdatest_executor:{"action":"lambda-heal-stop"}')` |
 
 ## Playwright-Only Lambda Hooks
 
@@ -88,5 +88,5 @@ These hooks are available only in Playwright (and other CDP-based) sessions, usi
 
 Continue with these related guides:
 
-- [Generate Multiple Lighthouse Reports](/support/docs/generate-multiple-lighthouse-reports/)
-- [Selenium Automation Capabilities](/support/docs/selenium-automation-capabilities/)
+- [Generate Multiple Lighthouse Reports](https://www.testmuai.com/support/docs/generate-multiple-lighthouse-reports/)
+- [Selenium Automation Capabilities](https://www.testmuai.com/support/docs/selenium-automation-capabilities/)

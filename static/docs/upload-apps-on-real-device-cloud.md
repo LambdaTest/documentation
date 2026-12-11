@@ -18,7 +18,7 @@ Upload the .ipa files of your app from your system or from a public URL and ensu
 
 **Via URL:** If your app is hosted online, you can also upload it by simply entering its public URL in the designated **Upload via URL** field.
 
-**Via API:** Upload apps via API onto the real device dashboard. Check out our detailed [support documentation](/support/docs/app-testing-apis/#uploading-your-application) to learn how to upload apps via API.
+**Via API:** Upload apps via API onto the real device dashboard. Check out our detailed [support documentation](https://www.testmuai.com/support/docs/app-testing-apis/#uploading-your-application) to learn how to upload apps via API.
 
 ## Sharing Apps
 

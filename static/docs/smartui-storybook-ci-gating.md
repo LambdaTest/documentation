@@ -10,7 +10,7 @@ From version `1.3.0` of `@lambdatest/smartui-storybook`, the CLI can also make t
 - **`--fetch-results`** writes the build results to a JSON file that later steps can read.
 - **Exit codes** `0` to `5` tell you what happened, and the CLI prints a one-line hint for every non-zero code.
 
-These options work for both a static build directory and a Storybook URL. If you have not set up SmartUI Storybook yet, start with [Storybook Integration](/support/docs/smart-ui-storybook/).
+These options work for both a static build directory and a Storybook URL. If you have not set up SmartUI Storybook yet, start with [Storybook Integration](https://www.testmuai.com/support/docs/smart-ui-storybook/).
 
 ## Prerequisites
 
@@ -90,7 +90,7 @@ The other verdict lines start with `Visual check PASSED`, `Visual check UNKNOWN`
 
 ### After the check fails
 
-Review the build in SmartUI and approve or reject the changes. Whether approved screenshots become the reference for the next build depends on your project's baseline settings. See [Baseline Management](/support/docs/smartui-baseline-management/).
+Review the build in SmartUI and approve or reject the changes. Whether approved screenshots become the reference for the next build depends on your project's baseline settings. See [Baseline Management](https://www.testmuai.com/support/docs/smartui-baseline-management/).
 
 To run the same commit again, pass `--force-rebuild`. Without it, the CLI finds the earlier build for this commit and branch and exits with code `3`.
 
@@ -307,11 +307,11 @@ esac
 | `the file extension for --fetch-results must be .json` | The results file name does not end in `.json`. | Use a name such as `smartui-results.json`. |
 | The job passes although SmartUI found changes | No policy is set, or the policy is `rejected`. | Add `--fail-on changes` or `--fail-on unreviewed`. |
 | The job fails on every new story | The policy is `unreviewed`, which treats New screenshots as unreviewed. | Use `--fail-on changes`, or approve the new screenshots. |
-| Exit code `5` on large static builds | The build took longer than the 30 minutes the CLI waits. | Check the build in SmartUI. To shorten the build, reduce browsers, viewports or `waitForTimeout`, or split the stories across several builds with `include` and `exclude`. Before you approve a filtered build, read [Filtered builds and your baseline](/support/docs/smartui-storybook-include-exclude/#filtered-builds-and-your-baseline). |
+| Exit code `5` on large static builds | The build took longer than the 30 minutes the CLI waits. | Check the build in SmartUI. To shorten the build, reduce browsers, viewports or `waitForTimeout`, or split the stories across several builds with `include` and `exclude`. Before you approve a filtered build, read [Filtered builds and your baseline](https://www.testmuai.com/support/docs/smartui-storybook-include-exclude/#filtered-builds-and-your-baseline). |
 | Exit code `3` when you re-run the job | A build already exists for this commit and branch. | Pass `--force-rebuild`. |
 
 ## Related pages
 
-- [Storybook Integration](/support/docs/smart-ui-storybook/)
-- [Baseline Management](/support/docs/smartui-baseline-management/)
-- [CLI Complete Reference](/support/docs/smartui-cli-complete-reference/)
+- [Storybook Integration](https://www.testmuai.com/support/docs/smart-ui-storybook/)
+- [Baseline Management](https://www.testmuai.com/support/docs/smartui-baseline-management/)
+- [CLI Complete Reference](https://www.testmuai.com/support/docs/smartui-cli-complete-reference/)

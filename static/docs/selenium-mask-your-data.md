@@ -8,7 +8,7 @@ When used, this capability hides all the keystrokes and other required values, a
 
 ## Syntax
 
-Add the maskCommands capability to your capabilities configuration. It sits alongside the other [Selenium automation capabilities](/support/docs/selenium-automation-capabilities/) you can set for a test session.
+Add the maskCommands capability to your capabilities configuration. It sits alongside the other [Selenium automation capabilities](https://www.testmuai.com/support/docs/selenium-automation-capabilities/) you can set for a test session.
 
 **Syntax (Java)**:
 
@@ -169,6 +169,6 @@ Network data masking supports several testing and security scenarios.
 
 Continue with these related guides:
 
-- [Custom Headers](/support/docs/custom-headers/)
-- [Debugging Options](/support/docs/debugging-options/)
-- [Selenium Automation Capabilities](/support/docs/selenium-automation-capabilities/)
+- [Custom Headers](https://www.testmuai.com/support/docs/custom-headers/)
+- [Debugging Options](https://www.testmuai.com/support/docs/debugging-options/)
+- [Selenium Automation Capabilities](https://www.testmuai.com/support/docs/selenium-automation-capabilities/)

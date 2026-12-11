@@ -7,7 +7,7 @@ TestMu AI Tunnel enables secure testing of your local, development, or privately
 **Important**
 Tunnel configuration is only supported with the `exec` mode of SmartUI SDK. It is not compatible with
 `capture`, `upload`, or `figma` commands. For more information about exec mode, refer to our [SmartUI CLI Exec
-documentation](/support/docs/smartui-cli-exec/).
+documentation](https://www.testmuai.com/support/docs/smartui-cli-exec/).
 
 ## Prerequisites
 
@@ -148,7 +148,7 @@ The tunnel configuration automatically uses the following environment variables 
 - Always specify the directory to test when working with local files
    - Ensure the directory path is accessible and contains the necessary files
 
-For more detailed information about TestMu AI Tunnel features and configurations, refer to our [Advanced Tunnel Features documentation](/support/docs/advanced-tunnel-features).
+For more detailed information about TestMu AI Tunnel features and configurations, refer to our [Advanced Tunnel Features documentation](https://www.testmuai.com/support/docs/advanced-tunnel-features).
 
 1. **Automatic vs Manual Mode**
    - Use automatic mode for simple setups and quick testing
@@ -170,4 +170,4 @@ For more detailed information about TestMu AI Tunnel features and configurations
    - Always specify the directory to test when working with local files
    - Ensure the directory path is accessible and contains the necessary files
 
-For more detailed information about TestMu AI Tunnel features and configurations, refer to our [Advanced Tunnel Features documentation](/support/docs/advanced-tunnel-features).
+For more detailed information about TestMu AI Tunnel features and configurations, refer to our [Advanced Tunnel Features documentation](https://www.testmuai.com/support/docs/advanced-tunnel-features).

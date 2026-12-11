@@ -4,7 +4,7 @@
 
 Kane CLI stores persistent settings at `~/.testmuai/kaneai/tui-config.json`. Most settings are managed through `kane-cli config` subcommands; a few are managed through interactive pickers in TUI mode, and one (code export) is toggled from the TUI menu.
 
-Authentication credentials are managed separately under `~/.testmuai/kaneai/profiles/`. See [Authentication](/support/docs/kane-cli-authentication/).
+Authentication credentials are managed separately under `~/.testmuai/kaneai/profiles/`. See [Authentication](https://www.testmuai.com/support/docs/kane-cli-authentication/).
 
 ## Viewing Settings
 
@@ -91,7 +91,7 @@ Bare domains are accepted and normalized — `config set-url example.com` stores
 
 In TUI mode, set the same value with `/config set-url <url>`, or pick **Default URL** from the interactive `/config` menu.
 
-If none of the three sources supplies a URL, kane-cli falls back to a site named in the objective itself (e.g. "Go to amazon.com and …"). When nothing provides a start URL at all, an interactive terminal asks you for one, while a non-interactive (CI) run fails — pass `--allow-missing-url` to a non-TTY run to proceed from the browser's current page instead. See [Run options](/support/docs/kane-cli-modes/#run-options).
+If none of the three sources supplies a URL, kane-cli falls back to a site named in the objective itself (e.g. "Go to amazon.com and …"). When nothing provides a start URL at all, an interactive terminal asks you for one, while a non-interactive (CI) run fails — pass `--allow-missing-url` to a non-TTY run to proceed from the browser's current page instead. See [Run options](https://www.testmuai.com/support/docs/kane-cli-modes/#run-options).
 
 ### Test Manager Project
 
@@ -107,11 +107,11 @@ You can also set a project ID directly without the picker:
 kane-cli config project <project-id>
 ```
 
-In a non-interactive shell (CI, pipes), pass an explicit `<project-id>`. To discover the right ID first, use `kane-cli projects list` (see [Test Manager Integration](/support/docs/kane-cli-tms-integration/)).
+In a non-interactive shell (CI, pipes), pass an explicit `<project-id>`. To discover the right ID first, use `kane-cli projects list` (see [Test Manager Integration](https://www.testmuai.com/support/docs/kane-cli-tms-integration/)).
 
-If you don't configure a project at all, kane-cli auto-resolves a sensible default when the first run starts — see "Auto-default on first run" in [Test Manager Integration](/support/docs/kane-cli-tms-integration/).
+If you don't configure a project at all, kane-cli auto-resolves a sensible default when the first run starts — see "Auto-default on first run" in [Test Manager Integration](https://www.testmuai.com/support/docs/kane-cli-tms-integration/).
 
-See [Test Manager Integration](/support/docs/kane-cli-tms-integration/) for how project selection feeds into uploads.
+See [Test Manager Integration](https://www.testmuai.com/support/docs/kane-cli-tms-integration/) for how project selection feeds into uploads.
 
 ### Test Manager Folder
 
@@ -127,9 +127,9 @@ To set a folder ID without the picker:
 kane-cli config folder <folder-id>
 ```
 
-For scripted discovery in non-TTY contexts, use `kane-cli folders list` — see [Test Manager Integration](/support/docs/kane-cli-tms-integration/).
+For scripted discovery in non-TTY contexts, use `kane-cli folders list` — see [Test Manager Integration](https://www.testmuai.com/support/docs/kane-cli-tms-integration/).
 
-See [Test Manager Integration](/support/docs/kane-cli-tms-integration/) for how folder selection feeds into uploads.
+See [Test Manager Integration](https://www.testmuai.com/support/docs/kane-cli-tms-integration/) for how folder selection feeds into uploads.
 
 ### Self-healing for stale IDs
 
@@ -164,7 +164,7 @@ kane-cli config set-app ./builds/app-debug.apk
 - **`device_name`** and **`os_version`**: the device a mobile run selects, in the vocabulary of `kane-cli devices list --target <kind>`. A name needs a version, and a version on its own matches any device running it. When unset, a TTY run prompts once and saves the choice. Non-interactive runs need them set, either here or with `--device-name` and `--os-version`.
 - **`app`**: the app under test for a mobile run, a build path (emulator `.apk`, simulator `.zip`) or an uploaded app id, `APP` followed by six or more digits. Required for every mobile run. On the `desktop` target, `device` and `app` are ignored.
 
-A run reads these as its defaults. Override any of them for a single run with `--target`, `--device-name`, `--os-version`, and `--app`. Setup and the full list of accepted app formats are in [Mobile Testing](/support/docs/kane-cli-mobile/). These defaults describe devices on this machine. A [`testrun run --remote`](/support/docs/kane-cli-remote-execution/) run names its device from the grid catalog with the same two flags.
+A run reads these as its defaults. Override any of them for a single run with `--target`, `--device-name`, `--os-version`, and `--app`. Setup and the full list of accepted app formats are in [Mobile Testing](https://www.testmuai.com/support/docs/kane-cli-mobile/). These defaults describe devices on this machine. A [`testrun run --remote`](https://www.testmuai.com/support/docs/kane-cli-remote-execution/) run names its device from the grid catalog with the same two flags.
 
 ### Bug detection
 
@@ -176,7 +176,7 @@ kane-cli config set-bug-detection continue
 
 - **`off`** (default) — no bug detection; behaviour is identical to previous releases.
 - **`stop`** — a confirmed product bug fails the step and ends the run.
-- **`continue`** — the confirmed bug is recorded (in the run result and the [evidence pack](/support/docs/kane-cli-evidence/)) and the run keeps going.
+- **`continue`** — the confirmed bug is recorded (in the run result and the [evidence pack](https://www.testmuai.com/support/docs/kane-cli-evidence/)) and the run keeps going.
 
 This applies to **authoring** steps only. Replayed steps don't need it: a failed replay is always investigated automatically, regardless of this setting.
 
@@ -192,7 +192,7 @@ The `code_export` block enables and configures generated code output produced af
   - `--code-language <lang>` to pick the output language (`python` or `javascript`)
   - `--skip-code-validation` / `--no-skip-code-validation` to control post-codegen validation
 
-Code export requires a Test Manager upload, so it is only meaningful when a project is configured. See [Test Manager Integration](/support/docs/kane-cli-tms-integration/) for the full upload pipeline.
+Code export requires a Test Manager upload, so it is only meaningful when a project is configured. See [Test Manager Integration](https://www.testmuai.com/support/docs/kane-cli-tms-integration/) for the full upload pipeline.
 
 ## Chrome Management
 
@@ -241,11 +241,11 @@ A handful of environment variables control how kane-cli locates and launches Chr
 | `KANE_CLI_CDP_TIMEOUT_MS` | Per-attempt timeout, in milliseconds, for Chrome to become reachable over the DevTools Protocol. Default `30000`. Raise it on slow or cold CI runners. |
 | `KANE_CLI_CDP_RETRIES` | Extra Chrome launch attempts after the first when CDP readiness fails. Default `2` (so up to three attempts total); set `0` for a single attempt. Each retry uses a short backoff. |
 
-The CDP timeout and retry settings only affect transient launch failures (Chrome started but did not become reachable in time) — a missing or invalid binary fails immediately without retrying. See [Chrome failed to launch](/support/docs/kane-cli-troubleshooting/#chrome-failed-to-launch) for the matching troubleshooting steps.
+The CDP timeout and retry settings only affect transient launch failures (Chrome started but did not become reachable in time) — a missing or invalid binary fails immediately without retrying. See [Chrome failed to launch](https://www.testmuai.com/support/docs/kane-cli-troubleshooting/#chrome-failed-to-launch) for the matching troubleshooting steps.
 
 ### Context sync environment variables
 
-[Sharing the context graph](/support/docs/kane-cli-assurance-sharing/) reads a few environment variables, never `tui-config.json`.
+[Sharing the context graph](https://www.testmuai.com/support/docs/kane-cli-assurance-sharing/) reads a few environment variables, never `tui-config.json`.
 
 | Variable | Effect |
 |----------|--------|

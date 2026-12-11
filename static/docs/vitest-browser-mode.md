@@ -300,7 +300,7 @@ Vitest then runs two browsers at once, closes each as soon as its tests finish, 
 
 ### Extra Capabilities With ltOptions
 
-`ltOptions` passes any [Playwright capability](/support/docs/playwright-test-execution-setup/) to the session. The ones most useful with Vitest:
+`ltOptions` passes any [Playwright capability](https://www.testmuai.com/support/docs/playwright-test-execution-setup/) to the session. The ones most useful with Vitest:
 
 | Capability | Values | Effect |
 | --- | --- | --- |
@@ -459,7 +459,7 @@ GitLab passes the masked variables to the job as environment variables, and the 
 
 ## Tunnel and Local Testing
 
-In Browser Mode, the test page and your source files are served by Vitest on your own machine, at a `localhost` address the cloud browser cannot reach on its own. The TestMu AI tunnel closes that gap: it opens a secure connection from your machine to TestMu AI, and the cloud browser reaches your local Vitest server through it. Your code never has to be deployed or exposed publicly. For more on how the tunnel works, see [Test locally hosted pages](/support/docs/testing-locally-hosted-pages/).
+In Browser Mode, the test page and your source files are served by Vitest on your own machine, at a `localhost` address the cloud browser cannot reach on its own. The TestMu AI tunnel closes that gap: it opens a secure connection from your machine to TestMu AI, and the cloud browser reaches your local Vitest server through it. Your code never has to be deployed or exposed publicly. For more on how the tunnel works, see [Test locally hosted pages](https://www.testmuai.com/support/docs/testing-locally-hosted-pages/).
 
 ### The Tunnel the Package Manages
 
@@ -487,7 +487,7 @@ That tunnel must be running before Vitest starts, and must be able to reach the 
 
 ### Use Your Own Tunnel Binary
 
-If your network blocks `downloads.lambdatest.com`, download the tunnel for your operating system from the [TestMu AI tunnel docs](/support/docs/testing-locally-hosted-pages/), unzip it, and point the package at the binary:
+If your network blocks `downloads.lambdatest.com`, download the tunnel for your operating system from the [TestMu AI tunnel docs](https://www.testmuai.com/support/docs/testing-locally-hosted-pages/), unzip it, and point the package at the binary:
 
 ```bash
 export LT_TUNNEL_BIN=/path/to/LT
@@ -520,7 +520,7 @@ For anything else, open the failing session on the Automation Dashboard. The vid
 
 ## Using the Vitest Agent Skill With TestMu AI
 
-The [vitest-skill](https://github.com/LambdaTest/agent-skills/tree/main/vitest-skill) is part of [TestMu AI Skills](/support/docs/agent-skills/), a set of skills that guide AI coding assistants such as Claude Code, Cursor and GitHub Copilot in writing production-ready tests. It covers project setup, dependency configuration, local execution, debugging patterns and CI integration for Vitest.
+The [vitest-skill](https://github.com/LambdaTest/agent-skills/tree/main/vitest-skill) is part of [TestMu AI Skills](https://www.testmuai.com/support/docs/agent-skills/), a set of skills that guide AI coding assistants such as Claude Code, Cursor and GitHub Copilot in writing production-ready tests. It covers project setup, dependency configuration, local execution, debugging patterns and CI integration for Vitest.
 
 Install it into your assistant's skills folder:
 
@@ -537,7 +537,7 @@ To install every framework skill instead, clone the repository directly into you
 
 ## Related Guides
 
-- [Playwright Test Runner on TestMu AI](/support/docs/playwright-test-runner/) runs Playwright end-to-end suites on the same grid.
-- [Configure Playwright capabilities](/support/docs/playwright-test-execution-setup/) lists every capability you can pass through `ltOptions`.
-- [Test locally hosted pages](/support/docs/testing-locally-hosted-pages/) explains the TestMu AI tunnel in depth.
+- [Playwright Test Runner on TestMu AI](https://www.testmuai.com/support/docs/playwright-test-runner/) runs Playwright end-to-end suites on the same grid.
+- [Configure Playwright capabilities](https://www.testmuai.com/support/docs/playwright-test-execution-setup/) lists every capability you can pass through `ltOptions`.
+- [Test locally hosted pages](https://www.testmuai.com/support/docs/testing-locally-hosted-pages/) explains the TestMu AI tunnel in depth.
 - [Vitest Browser Mode guide](https://vitest.dev/guide/browser/) covers Browser Mode itself: the `page` API, locators, framework renderers and configuration.

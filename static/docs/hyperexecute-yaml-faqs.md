@@ -3,11 +3,11 @@
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
 **On-premise deployments**
-On-prem runs Linux and Windows only, so do not set `runson` to a macOS value. See the [On-Premise User Guide](/support/docs/hyperexecute-on-premise-user-guide/#step-4-prepare-your-yaml).
+On-prem runs Linux and Windows only, so do not set `runson` to a macOS value. See the [On-Premise User Guide](https://www.testmuai.com/support/docs/hyperexecute-on-premise-user-guide/#step-4-prepare-your-yaml).
 
 ## 1. I want to run all my feature files and scenarios listed in a folder. How can I do that without listing all of them explicitly in the YAML file?
 
-HyperExecute offers you the option to use our AutoSplit mode. You can learn more about the AutoSplit mode by going through [this page](/support/docs/hyperexecute-auto-split-strategy/). A sample YAML file that supports AutoSplit looks like this:
+HyperExecute offers you the option to use our AutoSplit mode. You can learn more about the AutoSplit mode by going through [this page](https://www.testmuai.com/support/docs/hyperexecute-auto-split-strategy/). A sample YAML file that supports AutoSplit looks like this:
 
 ```yaml
 ---
@@ -147,11 +147,11 @@ base:
     - ./<baseConfiguration2.yaml>
 ```
 
-To learn more about how to use this feature, go through [this page](/support/docs/hyperexecute-inherit-config/).
+To learn more about how to use this feature, go through [this page](https://www.testmuai.com/support/docs/hyperexecute-inherit-config/).
 
 ## 10. I want to test the code in my Git repository. Is there a way where I can accomplish that with HyperExecute?
 
-You can use the `sourcePayload` parameter for the same. Your test scripts are directly sourced from your Git provider with the help of secure access tokens and only your HyperExecute YAML file is encrypted and uploaded through the HyperExecute CLI. To learn more about how this feature works, go through [this page](/support/docs/hyperexecute-how-to-configure-sourcePayload/).
+You can use the `sourcePayload` parameter for the same. Your test scripts are directly sourced from your Git provider with the help of secure access tokens and only your HyperExecute YAML file is encrypted and uploaded through the HyperExecute CLI. To learn more about how this feature works, go through [this page](https://www.testmuai.com/support/docs/hyperexecute-how-to-configure-sourcePayload/).
 
 ```bash
 sourcePayload:
@@ -163,7 +163,7 @@ sourcePayload:
 
 ## 11. I am running a non-hub based test on HyperExecute. How can I capture a video of it?
 
-You can use HyperExecute’s video recording feature even while running non-hub based tests (Selenium, Cypress, CDP are all hub-based). All you need to do is, set the `captureScreenRecordingForScenarios` flag to `true` in your [HyperExecute YAML](/support/docs/deep-dive-into-hyperexecute-yaml/) file to capture the video of your test scenarios.
+You can use HyperExecute’s video recording feature even while running non-hub based tests (Selenium, Cypress, CDP are all hub-based). All you need to do is, set the `captureScreenRecordingForScenarios` flag to `true` in your [HyperExecute YAML](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/) file to capture the video of your test scenarios.
 
 `captureScreenRecordingForScenarios: true`
 
@@ -187,6 +187,6 @@ Pass this maven arguments which require to handle mvn ssl cert errors
 
 No, your XML configurations are not overwritten by YAML parameters.
 
-For more information on the HyperExecute YAML file, visit this [page](/support/docs/deep-dive-into-hyperexecute-yaml/).
+For more information on the HyperExecute YAML file, visit this [page](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/).
 
 >If you have more questions, then just give us a shout and we will answer them for you.

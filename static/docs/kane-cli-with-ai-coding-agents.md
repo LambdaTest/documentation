@@ -244,9 +244,9 @@ Test suites rot when the UI moves faster than the tests. A coding agent that can
 
 ## Next Steps
 
-- [Skills](/support/docs/kane-cli-skills/): install and customize the skill for Claude Code, Codex CLI, or Gemini CLI
-- [Agent Mode](/support/docs/kane-cli-agent-mode/): the `--agent` flag, the NDJSON event schema, and the `run_end` event
-- [Test.md](/support/docs/kane-cli-testmd/): committable, replay-cached tests and the cascade rule
-- [Generate Test Cases](/support/docs/kane-cli-generate/): author scenarios and cases from a plain-English description
-- [Parallel Execution](/support/docs/kane-cli-parallel-execution/): fan out independent runs and consolidate the results
-- [Error Codes](/support/docs/kane-cli-error-codes/): `result_code` values and the recommended action for each
+- [Skills](https://www.testmuai.com/support/docs/kane-cli-skills/): install and customize the skill for Claude Code, Codex CLI, or Gemini CLI
+- [Agent Mode](https://www.testmuai.com/support/docs/kane-cli-agent-mode/): the `--agent` flag, the NDJSON event schema, and the `run_end` event
+- [Test.md](https://www.testmuai.com/support/docs/kane-cli-testmd/): committable, replay-cached tests and the cascade rule
+- [Generate Test Cases](https://www.testmuai.com/support/docs/kane-cli-generate/): author scenarios and cases from a plain-English description
+- [Parallel Execution](https://www.testmuai.com/support/docs/kane-cli-parallel-execution/): fan out independent runs and consolidate the results
+- [Error Codes](https://www.testmuai.com/support/docs/kane-cli-error-codes/): `result_code` values and the recommended action for each

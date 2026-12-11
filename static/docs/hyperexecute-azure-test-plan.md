@@ -21,12 +21,12 @@ Integrate the Azure Test Plan with HyperExecute in just 3 simple steps 🚀
 
 ### Step 1: Setup the Azure Test Plan
 
-You will have to [setup your test plan](/support/docs/hyperexecute-azure-setup-test-plan/) in the Azure Test Plan Dashboard.
+You will have to [setup your test plan](https://www.testmuai.com/support/docs/hyperexecute-azure-setup-test-plan/) in the Azure Test Plan Dashboard.
 
 ### Step 2: Associate the Test Cases with Azure Test Plan
 
-Now, [associate your test cases](/support/docs/hyperexecute-azure-associate-test-case/) in order to integrate it.
+Now, [associate your test cases](https://www.testmuai.com/support/docs/hyperexecute-azure-associate-test-case/) in order to integrate it.
 
 ### Step 3: Integrate the Test Plan with HyperExecute
 
-Now, [integrate your associated test plan](/support/docs/hyperexecute-integrate-azure-test-plan) with HyperExecute
+Now, [integrate your associated test plan](https://www.testmuai.com/support/docs/hyperexecute-integrate-azure-test-plan) with HyperExecute

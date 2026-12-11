@@ -17,7 +17,7 @@ Run your own Karate (Java + Maven) project or the ready-made sample used in the 
 
 Before you start, make sure you have:
 
-- **A TestMu AI account.** Get your `LT_USERNAME` and `LT_ACCESS_KEY` from [Username and Access Key](/support/docs/hyperexecute-how-to-get-my-username-and-access-key/).
+- **A TestMu AI account.** Get your `LT_USERNAME` and `LT_ACCESS_KEY` from [Username and Access Key](https://www.testmuai.com/support/docs/hyperexecute-how-to-get-my-username-and-access-key/).
 - **Git**, to clone the sample repository.
 
 HyperExecute builds and runs the suite on the grid, so you do not need Java or Maven installed locally. Install them only if you want to run the suite on your own machine first.
@@ -126,7 +126,7 @@ The full configuration also defines a `background` step that starts the Karate m
 https://github.com/LambdaTest/hyperexecute-karate-sample/blob/main/HyperExecute.yaml
 ```
 
-For every YAML key and project-specific option, see the [YAML parameters reference](/support/docs/hyperexecute-yaml-parameters/).
+For every YAML key and project-specific option, see the [YAML parameters reference](https://www.testmuai.com/support/docs/hyperexecute-yaml-parameters/).
 
 ### Step 4: Trigger the run from the CLI
 

@@ -28,5 +28,5 @@ Screen readers announce emoji and symbols by their Unicode names, which are ofte
 
 ## Related docs
 
-- [Android Rule Repository](/support/docs/accessibility-android-rule-repository/)
-- [Accessibility Issue Remediation Guide](/support/docs/accessibility-issue-remediation-guide/)
+- [Android Rule Repository](https://www.testmuai.com/support/docs/accessibility-android-rule-repository/)
+- [Accessibility Issue Remediation Guide](https://www.testmuai.com/support/docs/accessibility-issue-remediation-guide/)

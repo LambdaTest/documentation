@@ -158,13 +158,13 @@ The test then appears on the [Automation Dashboard](https://www.testmuai.com/log
 
 Your test results, including video, network logs, and command-by-command execution, appear on the [TestMu AI Automation Dashboard](https://www.testmuai.com/login/?redirectTo=https://automation.lambdatest.com/build).
 
-**Next steps:** If this is your first run, walk through [running your first Selenium test](/support/docs/testmu-running-your-first-selenium-test/) end to end. From there, explore the full set of [Selenium automation capabilities](/support/docs/selenium-automation-capabilities/) you can pass to the grid, learn how to [debug your Selenium tests](/support/docs/debugging-options/), and organize and [filter your Selenium tests](/support/docs/filter-your-selenium-tests/) as your suite grows.
+**Next steps:** If this is your first run, walk through [running your first Selenium test](https://www.testmuai.com/support/docs/testmu-running-your-first-selenium-test/) end to end. From there, explore the full set of [Selenium automation capabilities](https://www.testmuai.com/support/docs/selenium-automation-capabilities/) you can pass to the grid, learn how to [debug your Selenium tests](https://www.testmuai.com/support/docs/debugging-options/), and organize and [filter your Selenium tests](https://www.testmuai.com/support/docs/filter-your-selenium-tests/) as your suite grows.
 
 ## Next Steps
 
 Continue with these related guides:
 
-- [Running Your First Selenium Test](/support/docs/testmu-running-your-first-selenium-test/)
-- [Selenium Automation Capabilities](/support/docs/selenium-automation-capabilities/)
-- [Debugging Options](/support/docs/debugging-options/)
-- [Filter Your Selenium Tests](/support/docs/filter-your-selenium-tests/)
+- [Running Your First Selenium Test](https://www.testmuai.com/support/docs/testmu-running-your-first-selenium-test/)
+- [Selenium Automation Capabilities](https://www.testmuai.com/support/docs/selenium-automation-capabilities/)
+- [Debugging Options](https://www.testmuai.com/support/docs/debugging-options/)
+- [Filter Your Selenium Tests](https://www.testmuai.com/support/docs/filter-your-selenium-tests/)

@@ -19,7 +19,7 @@ To unlock this feature, purchase or upgrade to the required [plan](https://www.t
 ## Smart Heal Workflow
 
 1. **Baseline Creation**
-   Smart Heal requires at least one successful (**Passed**) test run to establish a baseline. On this initial run, TestMu AI captures a **baseline snapshot** of all element locators in your script. Make sure to include the [TestMu AI Hook](/support/docs/appium-testmu-hooks/#adding-custom-status--remark) to explicitly mark tests as passed during execution.
+   Smart Heal requires at least one successful (**Passed**) test run to establish a baseline. On this initial run, TestMu AI captures a **baseline snapshot** of all element locators in your script. Make sure to include the [TestMu AI Hook](https://www.testmuai.com/support/docs/appium-testmu-hooks/#adding-custom-status--remark) to explicitly mark tests as passed during execution.
    - The **project name** and **test name** must remain the same across runs for the baseline to apply.
    - Since Smart Heal uses AI-driven analysis, expect executions to take slightly longer than usual.
 
@@ -41,7 +41,7 @@ To unlock this feature, purchase or upgrade to the required [plan](https://www.t
 
 Before enabling Smart Heal, ensure your app is uploaded to TestMu AI.
 
-1. Follow the [Upload Your Application](/support/docs/upload-apps-on-real-device-cloud/) guide.
+1. Follow the [Upload Your Application](https://www.testmuai.com/support/docs/upload-apps-on-real-device-cloud/) guide.
 2. Once uploaded, **note the App ID** returned by the API or dashboard.
 3. Use this **App ID** in the `"app"` capability in your automation script.
 
@@ -77,7 +77,7 @@ desired_caps = {
 }
 ```
 
-You can generate capabilities for your test requirements with the help of our inbuilt [**Capabilities Generator tool**](https://www.testmuai.com/capabilities-generator/). For more details, please refer to our guide on [**Desired Capabilities in Appium**](/support/docs/desired-capabilities-in-appium/).
+You can generate capabilities for your test requirements with the help of our inbuilt [**Capabilities Generator tool**](https://www.testmuai.com/capabilities-generator/). For more details, please refer to our guide on [**Desired Capabilities in Appium**](https://www.testmuai.com/support/docs/desired-capabilities-in-appium/).
 
 ### 3. Enable Smart Heal with Runtime Hooks
 
@@ -123,7 +123,7 @@ Smart Heal delivers the best results when applied to **static components** such 
 
 ## Related Docs
 
-- [Selenium Auto Healing](/support/docs/auto-healing/):Auto-heal for Selenium web automation tests
-- [Playwright Auto Healing](/support/docs/playwright-auto-healing/):Auto-heal for Playwright web automation tests
-- [Auto Healing in HyperExecute](/support/docs/hyperexecute-auto-healing/):Auto-heal for tests executed via HyperExecute
-- [Auto-Heal in KaneAI](/support/docs/kaneai-auto-heal/):AI-native auto-heal with natural language understanding for KaneAI-authored tests
+- [Selenium Auto Healing](https://www.testmuai.com/support/docs/auto-healing/):Auto-heal for Selenium web automation tests
+- [Playwright Auto Healing](https://www.testmuai.com/support/docs/playwright-auto-healing/):Auto-heal for Playwright web automation tests
+- [Auto Healing in HyperExecute](https://www.testmuai.com/support/docs/hyperexecute-auto-healing/):Auto-heal for tests executed via HyperExecute
+- [Auto-Heal in KaneAI](https://www.testmuai.com/support/docs/kaneai-auto-heal/):AI-native auto-heal with natural language understanding for KaneAI-authored tests

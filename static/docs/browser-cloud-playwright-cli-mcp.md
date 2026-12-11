@@ -36,7 +36,7 @@ $env:LT_ACCESS_KEY = "your_access_key"
 
 ## Generate a Browser Cloud CDP Endpoint With Node.js
 
-Browser Cloud accepts CDP connections at `wss://cdp.lambdatest.com/puppeteer`. The session settings go in a `capabilities` query parameter as URL-encoded JSON, in the same format as the [Puppeteer capabilities](/support/docs/capabilities-for-puppeteer/). Each new connection to the endpoint starts a new session.
+Browser Cloud accepts CDP connections at `wss://cdp.lambdatest.com/puppeteer`. The session settings go in a `capabilities` query parameter as URL-encoded JSON, in the same format as the [Puppeteer capabilities](https://www.testmuai.com/support/docs/capabilities-for-puppeteer/). Each new connection to the endpoint starts a new session.
 
 Save this script as `cdp-endpoint.mjs`. It prints an endpoint built from your environment variables:
 
@@ -182,7 +182,7 @@ Edit `LT:Options` in `cdp-endpoint.mjs`, then generate a new endpoint:
 | `idleTimeout` | Seconds without a command before the session ends (default 300, maximum 1800) | `600` |
 | `tunnel`, `tunnelName` | Send traffic through a running tunnel to reach `localhost` or staging | `true`, `'my-tunnel'` |
 
-[Capabilities for Puppeteer](/support/docs/capabilities-for-puppeteer/) lists every option. To reach private sites, start a tunnel first: [Testing Locally Hosted Pages](/support/docs/testing-locally-hosted-pages/) shows how.
+[Capabilities for Puppeteer](https://www.testmuai.com/support/docs/capabilities-for-puppeteer/) lists every option. To reach private sites, start a tunnel first: [Testing Locally Hosted Pages](https://www.testmuai.com/support/docs/testing-locally-hosted-pages/) shows how.
 
 ## Troubleshoot Playwright MCP and Playwright CLI Connections
 
@@ -197,8 +197,8 @@ When the connection fails, Playwright MCP repeats the full endpoint in its error
 
 ## Browser Use, SDK and Capability Guides for Browser Cloud
 
-- [Browser Use on Browser Cloud](/support/docs/browser-cloud-browser-use/): run Browser Use agents in Python through the same CDP endpoint.
-- [Connect to a Session](/support/docs/connect-to-session/): drive Browser Cloud from Node.js with the Playwright library and the TestMu AI Browser SDK.
-- [Capabilities for Puppeteer](/support/docs/capabilities-for-puppeteer/): every option you can set in `LT:Options`.
-- [Replay and Debug Sessions](/support/docs/browser-cloud-debugging/): video, console logs and network logs for each session.
+- [Browser Use on Browser Cloud](https://www.testmuai.com/support/docs/browser-cloud-browser-use/): run Browser Use agents in Python through the same CDP endpoint.
+- [Connect to a Session](https://www.testmuai.com/support/docs/connect-to-session/): drive Browser Cloud from Node.js with the Playwright library and the TestMu AI Browser SDK.
+- [Capabilities for Puppeteer](https://www.testmuai.com/support/docs/capabilities-for-puppeteer/): every option you can set in `LT:Options`.
+- [Replay and Debug Sessions](https://www.testmuai.com/support/docs/browser-cloud-debugging/): video, console logs and network logs for each session.
 - [Playwright MCP Guide](https://www.testmuai.com/blog/playwright-mcp/) and [Playwright CLI Guide](https://www.testmuai.com/blog/playwright-cli/): how each tool works outside Browser Cloud.

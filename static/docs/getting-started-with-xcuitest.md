@@ -35,7 +35,7 @@ cp -r <YOUR_TEST_RUNNER>.app Payload/
 zip -r <YOUR_TEST_SUITE>.ipa Payload
 ```
 
-Set the same **iOS Deployment Target** in **Build Settings** for the app and the test runner. If they differ, the tests run locally but cannot run on TestMu AI real devices. The full steps, including how to package the app itself from a .app bundle, are in [How to Create iOS IPA Files](/support/docs/ios-ipa-files-xcui/).
+Set the same **iOS Deployment Target** in **Build Settings** for the app and the test runner. If they differ, the tests run locally but cannot run on TestMu AI real devices. The full steps, including how to package the app itself from a .app bundle, are in [How to Create iOS IPA Files](https://www.testmuai.com/support/docs/ios-ipa-files-xcui/).
 
 ## Running Your First Test: A Step-by-Step Guide
 
@@ -149,7 +149,7 @@ The build request body takes the capabilities below. The values in the commands 
 | `network` | Boolean | Captures network logs. |
 | `build` | String | The build name shown on the dashboard. |
 
-For geolocation, GPS location, tunnels, Bluetooth, retries, region and the other options, see [XCUI Supported Capabilities](/support/docs/xcui-supported-capabilities/).
+For geolocation, GPS location, tunnels, Bluetooth, retries, region and the other options, see [XCUI Supported Capabilities](https://www.testmuai.com/support/docs/xcui-supported-capabilities/).
 
 ## Running Tests in Parallel
 
@@ -207,7 +207,7 @@ curl --location --request POST "https://mobile-api.lambdatest.com/framework/v1/x
 --data "{\"app\":\"APP_ID\",\"testSuite\":\"TEST_SUITE_ID\",\"device\":[\"iPhone 11-14.0\",\"iPhone 12 Pro-15.0\",\"iPhone X-13.0\"],\"video\":true,\"queueTimeout\":10800,\"isVirtualDevice\":true,\"idleTimeout\":150,\"devicelog\":true,\"network\":false,\"build\":\"Proverbial-XCUITest\"}"
 ```
 
-To run only some of your tests, upload an XCTestPlan file and pass its ID in the `xctestplan` capability, as described in [filter XCUITest runs with an XCTestPlan file](/support/docs/xctestplan/). XCTestPlan and filters cannot be used in the same build. To split a large suite into shards that run in parallel on real devices, see [Sharding for XCUI](/support/docs/sharding-rd-hyperexec/), which needs App Automation and HyperExecute plans on your account.
+To run only some of your tests, upload an XCTestPlan file and pass its ID in the `xctestplan` capability, as described in [filter XCUITest runs with an XCTestPlan file](https://www.testmuai.com/support/docs/xctestplan/). XCTestPlan and filters cannot be used in the same build. To split a large suite into shards that run in parallel on real devices, see [Sharding for XCUI](https://www.testmuai.com/support/docs/sharding-rd-hyperexec/), which needs App Automation and HyperExecute plans on your account.
 
 ## Troubleshooting
 

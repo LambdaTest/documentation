@@ -14,9 +14,9 @@ Use this page when you already know you are working on a web accessibility issue
 
 | Rule page | WCAG | Use it for |
 | --- | --- | --- |
-| [Non-text Content (1.1.1)](/support/docs/accessibility-web-rule-1-1-1-non-text-content/) | 1.1.1 | Missing or weak text alternatives for meaningful non-text content |
-| [Contrast (Minimum) (1.4.3)](/support/docs/accessibility-web-rule-1-4-3-contrast-minimum/) | 1.4.3 | Low contrast text and visual elements |
-| [Focus Visible (2.4.7)](/support/docs/accessibility-web-rule-2-4-7-focus-visible/) | 2.4.7 | Missing or unclear keyboard focus indicators |
+| [Non-text Content (1.1.1)](https://www.testmuai.com/support/docs/accessibility-web-rule-1-1-1-non-text-content/) | 1.1.1 | Missing or weak text alternatives for meaningful non-text content |
+| [Contrast (Minimum) (1.4.3)](https://www.testmuai.com/support/docs/accessibility-web-rule-1-4-3-contrast-minimum/) | 1.4.3 | Low contrast text and visual elements |
+| [Focus Visible (2.4.7)](https://www.testmuai.com/support/docs/accessibility-web-rule-2-4-7-focus-visible/) | 2.4.7 | Missing or unclear keyboard focus indicators |
 
 ## How to use this repository
 
@@ -27,5 +27,5 @@ Use this page when you already know you are working on a web accessibility issue
 
 ## Related docs
 
-- [Web checklist](/support/docs/accessibility-web-what-we-cover/)
-- [Accessibility Issue Remediation Guide](/support/docs/accessibility-issue-remediation-guide/)
+- [Web checklist](https://www.testmuai.com/support/docs/accessibility-web-what-we-cover/)
+- [Accessibility Issue Remediation Guide](https://www.testmuai.com/support/docs/accessibility-issue-remediation-guide/)

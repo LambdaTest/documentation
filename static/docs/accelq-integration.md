@@ -8,7 +8,7 @@ By integrating TestMu AI with ACCELQ, you can perform web and mobile app automat
 
 Comparing ACCELQ and TestMu AI? See our [ACCELQ alternatives](https://www.testmuai.com/accelq-alternative/) comparison.
 
-If you plan to move off ACCELQ, the [ACCELQ to KaneAI migration guide](/support/docs/accelq-to-kaneai-migration-guide/) shows how to keep these tests running while you re-create them in KaneAI.
+If you plan to move off ACCELQ, the [ACCELQ to KaneAI migration guide](https://www.testmuai.com/support/docs/accelq-to-kaneai-migration-guide/) shows how to keep these tests running while you re-create them in KaneAI.
 
 ## Prerequisites
 

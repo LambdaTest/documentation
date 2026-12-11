@@ -68,7 +68,7 @@ By setting these parameters, QAs can ensure that the Appium server accurately ta
 | KEY | VALUES | CAPABILITY DESCRIPTION | SUPPORTED ON |
 |-----|--------| -----------------------|--------------|
 | language | TYPE: STRING  `fr` | Language to set for iOS (XCUITest driver only) and Android. |    |
-| locale | TYPE: STRING  `fr_CA, CA` | Locale to set for iOS (XCUITest driver only) and Android. fr_CA format (language code and country name abbreviationfor iOS). CA format (country name abbreviation) for Android. For more info, [click here.](/support/docs/list-of-supported-locales/) |    |
+| locale | TYPE: STRING  `fr_CA, CA` | Locale to set for iOS (XCUITest driver only) and Android. fr_CA format (language code and country name abbreviationfor iOS). CA format (country name abbreviation) for Android. For more info, [click here.](https://www.testmuai.com/support/docs/list-of-supported-locales/) |    |
 | disableAnimation | TYPE: BOOLEAN  DEFAULT: False `disableAnimation = true` | Disable all kinds of animations on the complete device [including all applications] that is running the test.|    |
 | lambdaMaskCommands | TYPE: Array of Strings  DEFAULT: Empty Array `["setValues", "setCookies", "getCookies"]` | Used to make sure that the values aren't shown on the device. The text could be a Password.|    |
 | timezone | TYPE: String `timezone=UTC+13:00``timezone=UTC-0400` | Used to set the timezone on the device using the UTC Time. If this capability is not passed, the device will auto update the timezone based on the physical location of the device.|    |

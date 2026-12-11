@@ -4,7 +4,7 @@
 
 ## Overview
 
-A single test session often runs several scenarios — sign in, search, checkout. When you report each scenario as a **test case** (with lambda-hooks, a webhook or a supported reporter — see [Test Case Insights](/support/docs/analytics-test-case-insights/)), TestMu AI tracks every test case on its own: its status, duration and history, and the smart tags, flakiness and failure category that apply to it.
+A single test session often runs several scenarios — sign in, search, checkout. When you report each scenario as a **test case** (with lambda-hooks, a webhook or a supported reporter — see [Test Case Insights](https://www.testmuai.com/support/docs/analytics-test-case-insights/)), TestMu AI tracks every test case on its own: its status, duration and history, and the smart tags, flakiness and failure category that apply to it.
 
 This page covers where test cases appear and what you can do with them:
 
@@ -88,7 +88,7 @@ Click a test case to open its drilldown. Alongside the date range, **Status**, *
 
 ### Smart tags for test cases {#smart-tags-for-test-cases}
 
-[Smart Tags](/support/docs/analytics-smart-tags-test-intelligence/) are computed for each test case, not just for each test session:
+[Smart Tags](https://www.testmuai.com/support/docs/analytics-smart-tags-test-intelligence/) are computed for each test case, not just for each test session:
 
 | Smart tag | When a test case gets it |
 |---|---|
@@ -120,7 +120,7 @@ The detection window, the flake rate threshold and the grouping come from **Orga
 
 ### Failure categories for test cases {#failure-categories-for-test-cases}
 
-You can categorise the failure of an individual test case, the same way [Failure Categorization](/support/docs/analytics-test-failure-classification/) works for test sessions. On a failed test case, open **Choose Test Case Failure Type** and pick **Product bug**, **Automation bug**, **Environment issue** or **No defect**. The category applies to that test case run only — other test cases in the same session and the parent test session keep their own categories.
+You can categorise the failure of an individual test case, the same way [Failure Categorization](https://www.testmuai.com/support/docs/analytics-test-failure-classification/) works for test sessions. On a failed test case, open **Choose Test Case Failure Type** and pick **Product bug**, **Automation bug**, **Environment issue** or **No defect**. The category applies to that test case run only — other test cases in the same session and the parent test session keep their own categories.
 
 When the same test case later fails again on the same failing command, the category you chose is carried forward to the new run automatically. A category is never applied to a passed test case, and it never overwrites a category already set on a run.
 
@@ -143,7 +143,7 @@ Go to **Organization Settings → Org Product Preferences → Insights → Smart
 
 **Update** stays disabled until you have selected at least one level, one anomaly type and one channel.
 
-If [KPI threshold alerts](/support/docs/analytics-kpi-threshold-alerts/) are enabled for your organization, the card shows two switches under **Enable anomaly notifications**: **Build anomaly digest** for the notifications on this page, and **KPI threshold alerts**. Turn on **Build anomaly digest** to get these digests.
+If [KPI threshold alerts](https://www.testmuai.com/support/docs/analytics-kpi-threshold-alerts/) are enabled for your organization, the card shows two switches under **Enable anomaly notifications**: **Build anomaly digest** for the notifications on this page, and **KPI threshold alerts**. Turn on **Build anomaly digest** to get these digests.
 
 Webhook payloads include test and build names and are delivered to your endpoint wherever it is hosted, so webhook delivery is outside TestMu AI's data residency guarantee.
 
@@ -164,8 +164,8 @@ Each entry names the test, or the test case and the test that contains it, along
 
 ## Related
 
-- [Test Case Insights](/support/docs/analytics-test-case-insights/) — how to report test cases from your tests.
-- [Build Insights](/support/docs/analytics-build-insights/) — the build list and build details.
-- [Smart Tags](/support/docs/analytics-smart-tags-test-intelligence/) — smart tags for test sessions.
-- [KPI Threshold Alerts](/support/docs/analytics-kpi-threshold-alerts/) — alerts when a test-health KPI goes above a count you set.
-- [Failure Categorization AI](/support/docs/analytics-test-failure-classification/) — failure categories for test sessions.
+- [Test Case Insights](https://www.testmuai.com/support/docs/analytics-test-case-insights/) — how to report test cases from your tests.
+- [Build Insights](https://www.testmuai.com/support/docs/analytics-build-insights/) — the build list and build details.
+- [Smart Tags](https://www.testmuai.com/support/docs/analytics-smart-tags-test-intelligence/) — smart tags for test sessions.
+- [KPI Threshold Alerts](https://www.testmuai.com/support/docs/analytics-kpi-threshold-alerts/) — alerts when a test-health KPI goes above a count you set.
+- [Failure Categorization AI](https://www.testmuai.com/support/docs/analytics-test-failure-classification/) — failure categories for test sessions.

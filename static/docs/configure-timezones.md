@@ -6,7 +6,7 @@ Many applications display dates, schedule events, or trigger time-sensitive logi
 
 ## Set the Timezone Using the `timezone` Capability
 
-Pass a UTC offset string in `LT:Options` to configure the test VM's system timezone. The `timezone` capability works alongside the other [Selenium automation capabilities](/support/docs/selenium-automation-capabilities/) you set in `LT:Options`.
+Pass a UTC offset string in `LT:Options` to configure the test VM's system timezone. The `timezone` capability works alongside the other [Selenium automation capabilities](https://www.testmuai.com/support/docs/selenium-automation-capabilities/) you set in `LT:Options`.
 
 Add the `timezone` capability to your `LT:Options` configuration. The value is a UTC offset string in the format `UTC+HH:MM` or `UTC-HH:MM` (e.g., `UTC+05:30`). The default is `UTC+00:00`.
 
@@ -192,5 +192,5 @@ Combine the `timezone` capability with geolocation to simulate a complete locale
 
 Continue with these related guides:
 
-- [Selenium Geolocation Capabilities](/support/docs/selenium-geolocation-capabilities/)
-- [Selenium Automation Capabilities](/support/docs/selenium-automation-capabilities/)
+- [Selenium Geolocation Capabilities](https://www.testmuai.com/support/docs/selenium-geolocation-capabilities/)
+- [Selenium Automation Capabilities](https://www.testmuai.com/support/docs/selenium-automation-capabilities/)

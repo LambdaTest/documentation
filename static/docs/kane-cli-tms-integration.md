@@ -15,7 +15,7 @@ When a session ends, Kane CLI runs an upload pipeline that finalises the test ca
 
 You see a short progress indicator at exit covering these stages: `convert` (preparing metadata), `zip` (packaging run directories), `presign` (requesting upload URLs), `upload` (sending the zip and metadata), and `finalize` (committing the test case in Test Manager). If code export is enabled, a `code_export` stage runs after `finalize`. If it is disabled, that stage is reported as skipped.
 
-The run's sealed [evidence pack](/support/docs/kane-cli-evidence/) rides along with the upload, and the pack records who ran the test (user name/email) and the share link. **Replayed `testmd` runs publish evidence too**: a pure replay skips the authoring upload pipeline entirely, but its sealed pack is still published to the test's own project, so the dashboard shows execution history even for cache-replayed runs. The same applies to `testrun` executions.
+The run's sealed [evidence pack](https://www.testmuai.com/support/docs/kane-cli-evidence/) rides along with the upload, and the pack records who ran the test (user name/email) and the share link. **Replayed `testmd` runs publish evidence too**: a pure replay skips the authoring upload pipeline entirely, but its sealed pack is still published to the test's own project, so the dashboard shows execution history even for cache-replayed runs. The same applies to `testrun` executions.
 
 If the upload fails, Kane CLI prints the error and exits. The local session directory is preserved either way, see [Session History on Disk](#session-history-on-disk).
 

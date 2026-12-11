@@ -14,7 +14,7 @@ The scanner checks children of recognized option group containers for duplicate 
 
 Within each container, the rule collects visible, interactive children (buttons, tabs, radio buttons, menu items, picker wheels) and checks for children with the same `accessibilityLabel`. Custom views with the `.adjustable` trait are also treated as option-like children. Duplicate labels are reported with a `groupId` that clusters the matching elements together.
 
-Unlike [Duplicate Accessibility Label](/support/docs/accessibility-ios-rule-duplicate-accessibility-label/), which checks the entire screen, this rule looks specifically inside a single selection group, where identically named options make the choice itself meaningless.
+Unlike [Duplicate Accessibility Label](https://www.testmuai.com/support/docs/accessibility-ios-rule-duplicate-accessibility-label/), which checks the entire screen, this rule looks specifically inside a single selection group, where identically named options make the choice itself meaningless.
 
 ## Why it matters
 
@@ -33,6 +33,6 @@ A selection group exists to offer a choice. When three radio buttons all announc
 
 ## Related docs
 
-- [Duplicate Accessibility Label](/support/docs/accessibility-ios-rule-duplicate-accessibility-label/)
-- [iOS Rule Repository](/support/docs/accessibility-ios-rule-repository/)
-- [Accessibility Issue Remediation Guide](/support/docs/accessibility-issue-remediation-guide/)
+- [Duplicate Accessibility Label](https://www.testmuai.com/support/docs/accessibility-ios-rule-duplicate-accessibility-label/)
+- [iOS Rule Repository](https://www.testmuai.com/support/docs/accessibility-ios-rule-repository/)
+- [Accessibility Issue Remediation Guide](https://www.testmuai.com/support/docs/accessibility-issue-remediation-guide/)

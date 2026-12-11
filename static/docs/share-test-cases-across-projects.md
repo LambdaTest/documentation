@@ -21,7 +21,7 @@ TestMu AI Test Manager lets you keep a test case in one project, the **source pr
 | **Available in** | The source project and every project it is shared with | The source and the destination, as two separate test cases | Only the destination project |
 | **Test runs and results** | Separate in each project | Separate in each project | Belong to the project that ran them |
 
-Use sharing when several projects need the same test case and it must stay identical everywhere. Use [copy](/support/docs/copy-and-move-support-for-test-cases/) when a project needs its own version that it can change freely.
+Use sharing when several projects need the same test case and it must stay identical everywhere. Use [copy](https://www.testmuai.com/support/docs/copy-and-move-support-for-test-cases/) when a project needs its own version that it can change freely.
 
 ## At a glance
 
@@ -54,7 +54,7 @@ Sharing uses the existing Test Manager permissions. There is no separate permiss
 | Execute a shared test case | Execute test run | Receiving project |
 | Remove a project's access to a shared test case | Delete test case | Receiving project |
 
-If you don't have create test case permission in a selected receiving project, that project is skipped and the share completes for the others. For details on roles, see [RBAC Roles and Permissions](/support/docs/rbac-roles-and-permissions/).
+If you don't have create test case permission in a selected receiving project, that project is skipped and the share completes for the others. For details on roles, see [RBAC Roles and Permissions](https://www.testmuai.com/support/docs/rbac-roles-and-permissions/).
 
 ## Turn on sharing in project settings
 
@@ -115,7 +115,7 @@ To move a single project's folder for a test case that is already shared, share 
 
 In the receiving project's **Test Cases** tab:
 
-- **Shared Incoming** in the folder panel lists every test case shared into the project, with its own count. It is a flat list with no folders, and you can filter it by source project. Switch the **Project** filter to **Not Equals** to hide the test cases shared from the projects you select. See [Include or Exclude Values](/support/docs/manual-test-case-creation/#include-or-exclude-values).
+- **Shared Incoming** in the folder panel lists every test case shared into the project, with its own count. It is a flat list with no folders, and you can filter it by source project. Switch the **Project** filter to **Not Equals** to hide the test cases shared from the projects you select. See [Include or Exclude Values](https://www.testmuai.com/support/docs/manual-test-case-creation/#include-or-exclude-values).
 - **All Test Cases** also includes shared test cases, and they can be found by title and ID in search.
 - A folder includes the shared test cases added to it.
 
@@ -161,7 +161,7 @@ Shared test cases use the same versioning as any other test case:
 
 Each project controls its own timing. For example, the Android team can keep a release test run on version 2 while the iOS team updates to version 3. A new test instance always uses the latest version.
 
-For more on versions, see [Test Case Versioning](/support/docs/test-case-versioning/).
+For more on versions, see [Test Case Versioning](https://www.testmuai.com/support/docs/test-case-versioning/).
 
 ## Unshare test cases
 
@@ -185,7 +185,7 @@ After unsharing, the test case is also removed from the receiving project's fold
 - In receiving projects, an archived shared test case is hidden from **All Test Cases** and folders, and remains under **Shared Incoming** marked as archived.
 - Only the source project can restore it. Once restored, it can be used again everywhere without sharing it again.
 
-For more, see [Archive and Restore Test Cases](/support/docs/test-case-archive/).
+For more, see [Archive and Restore Test Cases](https://www.testmuai.com/support/docs/test-case-archive/).
 
 ### Move
 
@@ -195,7 +195,7 @@ For more, see [Archive and Restore Test Cases](/support/docs/test-case-archive/)
 | **To another project** | Allowed after a warning. The destination project becomes the new source project, and every share moves with the test case, so receiving projects keep their access. The original project loses access to the test case |
 | **To a project the test case is already shared with** | Allowed. That project now owns the test case instead of receiving it. The folder it was added to in that project is pre-selected as the destination. Other receiving projects keep access |
 
-For more, see [Copy and Move Test Cases](/support/docs/copy-and-move-support-for-test-cases/).
+For more, see [Copy and Move Test Cases](https://www.testmuai.com/support/docs/copy-and-move-support-for-test-cases/).
 
 ### Delete
 
@@ -231,9 +231,9 @@ The project still has test cases shared in that direction. Unshare them, or remo
 
 | Topic | Doc |
 |---|---|
-| Copying and moving test cases between projects | [Copy and Move Test Cases](/support/docs/copy-and-move-support-for-test-cases/) |
-| Versions of a test case | [Test Case Versioning](/support/docs/test-case-versioning/) |
-| Archiving and restoring test cases | [Archive and Restore Test Cases](/support/docs/test-case-archive/) |
-| Creating and managing test runs | [Test Run Creation and Management](/support/docs/test-run-creation-and-management/) |
-| Keeping test instances up to date | [Sync Test Instances](/support/docs/sync-test-instance/) |
-| Assigning permissions | [RBAC Roles and Permissions](/support/docs/rbac-roles-and-permissions/) |
+| Copying and moving test cases between projects | [Copy and Move Test Cases](https://www.testmuai.com/support/docs/copy-and-move-support-for-test-cases/) |
+| Versions of a test case | [Test Case Versioning](https://www.testmuai.com/support/docs/test-case-versioning/) |
+| Archiving and restoring test cases | [Archive and Restore Test Cases](https://www.testmuai.com/support/docs/test-case-archive/) |
+| Creating and managing test runs | [Test Run Creation and Management](https://www.testmuai.com/support/docs/test-run-creation-and-management/) |
+| Keeping test instances up to date | [Sync Test Instances](https://www.testmuai.com/support/docs/sync-test-instance/) |
+| Assigning permissions | [RBAC Roles and Permissions](https://www.testmuai.com/support/docs/rbac-roles-and-permissions/) |

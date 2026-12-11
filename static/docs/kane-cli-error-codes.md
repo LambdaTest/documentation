@@ -207,7 +207,7 @@ An external obstacle on the target website prevented the agent from completing t
 | **Reason code** | `blocker.paywall` |
 | **Status** | `ERROR` |
 | **What happened** | The page requires a paid subscription to access the content the objective needs. |
-| **Action** | Provide credentials for a subscribed account via [variables](/support/docs/kane-cli-variables-and-context/), or test against a non-paywalled environment. |
+| **Action** | Provide credentials for a subscribed account via [variables](https://www.testmuai.com/support/docs/kane-cli-variables-and-context/), or test against a non-paywalled environment. |
 
 ### 640 BLOCKED
 
@@ -234,7 +234,7 @@ An external obstacle on the target website prevented the agent from completing t
 | **Reason code** | `blocker.auth_no_credentials` |
 | **Status** | `ERROR` |
 | **What happened** | The agent encountered a login page but no credentials were provided in the objective or variables. |
-| **Action** | Provide login credentials using [variables](/support/docs/kane-cli-variables-and-context/): |
+| **Action** | Provide login credentials using [variables](https://www.testmuai.com/support/docs/kane-cli-variables-and-context/): |
 
 ```bash
 kane-cli run "Log in and navigate to dashboard" \
@@ -324,6 +324,6 @@ esac
 
 ## Related Resources
 
-- [Agent Mode](/support/docs/kane-cli-agent-mode/): NDJSON output format and event schema
-- [Troubleshooting](/support/docs/kane-cli-troubleshooting/): Common issues and fixes
-- [CLI Reference](/support/docs/kane-cli-cli-reference/): Full flag and command reference
+- [Agent Mode](https://www.testmuai.com/support/docs/kane-cli-agent-mode/): NDJSON output format and event schema
+- [Troubleshooting](https://www.testmuai.com/support/docs/kane-cli-troubleshooting/): Common issues and fixes
+- [CLI Reference](https://www.testmuai.com/support/docs/kane-cli-cli-reference/): Full flag and command reference

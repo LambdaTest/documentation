@@ -2,7 +2,7 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-Cucumber scenarios still execute **ordinary Selenium** code under the hood. Enable Accessibility once on the **shared WebDriver** (usually in a **@Before** hook), then call **`lambda-accessibility-scan`** from step definitions or a small helper when a screen is stable. Behavior matches [Selenium Accessibility Automation](/support/docs/accessibility-automation-test/).
+Cucumber scenarios still execute **ordinary Selenium** code under the hood. Enable Accessibility once on the **shared WebDriver** (usually in a **@Before** hook), then call **`lambda-accessibility-scan`** from step definitions or a small helper when a screen is stable. Behavior matches [Selenium Accessibility Automation](https://www.testmuai.com/support/docs/accessibility-automation-test/).
 
 > **Browsers:** Chrome or Edge, supported versions only.
 
@@ -56,7 +56,7 @@ Tag scenarios that should run Accessibility (`@a11y`) so pipelines stay fast; ke
 
 ## Related docs
 
-- [Selenium](/support/docs/accessibility-automation-test/)
-- [Configure Accessibility Automation](/support/docs/accessibility-automation-settings/)
-- [JUnit 5](/support/docs/accessibility-junit5-test/) (often the JUnit Platform runner behind Cucumber)
-- [CI/CD Integration Guide](/support/docs/accessibility-cicd-integration-guide/)
+- [Selenium](https://www.testmuai.com/support/docs/accessibility-automation-test/)
+- [Configure Accessibility Automation](https://www.testmuai.com/support/docs/accessibility-automation-settings/)
+- [JUnit 5](https://www.testmuai.com/support/docs/accessibility-junit5-test/) (often the JUnit Platform runner behind Cucumber)
+- [CI/CD Integration Guide](https://www.testmuai.com/support/docs/accessibility-cicd-integration-guide/)

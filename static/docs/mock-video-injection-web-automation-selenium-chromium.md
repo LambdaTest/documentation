@@ -56,7 +56,7 @@ The `/mfs/v1.0/media/upload` endpoint is for mobile and app automation. For web 
 
 ## Step 2: Configure Selenium Capabilities
 
-Add the video file and Chrome flags to your Selenium capabilities configuration. For the complete reference of options you can set here, see the [Selenium automation capabilities](/support/docs/selenium-automation-capabilities/).
+Add the video file and Chrome flags to your Selenium capabilities configuration. For the complete reference of options you can set here, see the [Selenium automation capabilities](https://www.testmuai.com/support/docs/selenium-automation-capabilities/).
 
 ### Java (Selenium 4, W3C)
 
@@ -206,5 +206,5 @@ Refer to the following table for common issues and solutions.
 
 Continue with these related guides:
 
-- [Selenium Automation Capabilities](/support/docs/selenium-automation-capabilities/)
-- [Running Your First Selenium Test](/support/docs/testmu-running-your-first-selenium-test/)
+- [Selenium Automation Capabilities](https://www.testmuai.com/support/docs/selenium-automation-capabilities/)
+- [Running Your First Selenium Test](https://www.testmuai.com/support/docs/testmu-running-your-first-selenium-test/)

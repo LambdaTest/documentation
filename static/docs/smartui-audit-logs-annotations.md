@@ -47,5 +47,5 @@ When a screenshot carries more than one annotation, the preview shows every draw
 
 ## Related documentation
 
-- [SmartUI Audit & Activity Logs](/support/docs/smartui-audit-logs/): The full audit trail across projects, builds, and screenshots.
-- [Ignore Regions](/support/docs/smartui-hooks-region-ignore/): How to draw and manage ignore regions on your screenshots.
+- [SmartUI Audit & Activity Logs](https://www.testmuai.com/support/docs/smartui-audit-logs/): The full audit trail across projects, builds, and screenshots.
+- [Ignore Regions](https://www.testmuai.com/support/docs/smartui-hooks-region-ignore/): How to draw and manage ignore regions on your screenshots.

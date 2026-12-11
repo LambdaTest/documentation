@@ -122,6 +122,6 @@ After a run finishes, the TestMu AI Automation Dashboard is where you see the re
 
 Continue with these related guides to configure and extend your Puppeteer runs on TestMu AI.
 
-- [Configure your environment to execute Puppeteer tests](/support/docs/puppeteer-test-execution-setup/) walks through the setup needed before a cloud run.
-- [Set browser, OS, and build capabilities for Puppeteer](/support/docs/capabilities-for-puppeteer/) covers the full capabilities reference.
-- [Run Puppeteer tests with the Mocha framework](/support/docs/puppeteer-testing-with-mocha/) shows how to structure tests with Mocha.
+- [Configure your environment to execute Puppeteer tests](https://www.testmuai.com/support/docs/puppeteer-test-execution-setup/) walks through the setup needed before a cloud run.
+- [Set browser, OS, and build capabilities for Puppeteer](https://www.testmuai.com/support/docs/capabilities-for-puppeteer/) covers the full capabilities reference.
+- [Run Puppeteer tests with the Mocha framework](https://www.testmuai.com/support/docs/puppeteer-testing-with-mocha/) shows how to structure tests with Mocha.

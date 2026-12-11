@@ -12,13 +12,13 @@ This guide covers your Momentic migration to KaneAI: how to re-create your end-t
 |---|---|---|
 | Web tests (`*.test.yaml`) | KaneAI web tests | Re-create each test in natural language |
 | Mobile tests (`momentic-mobile`) | KaneAI app tests | Upload your app, then re-create the steps |
-| Modules (`*.module.yaml`) | [KaneAI modules](/support/docs/kane-ai-modules/) | Save authored steps as a module |
-| Environments, variables and secrets | [KaneAI variables](/support/docs/kane-ai-using-variables/) and [secrets](/support/docs/kane-ai-secrets/) | Re-create the values |
-| `assert` steps | [Natural-language assertions](/support/docs/kaneai-kb-assertions-and-validation/) | Write each check as an assertion |
-| `if` and `while` steps | [If / Else-If / Else blocks](/support/docs/kaneai-conditional-logic/) and [While Loops](/support/docs/kaneai-while-loops/) | Insert them from the `/` menu. If **While Loop** is missing, ask Support to enable it |
-| `javascript` steps | [JavaScript steps](/support/docs/kane-ai-javascript-execution/) | Paste page-level code, and rework Node sandbox code |
-| `request` steps | [API steps](/support/docs/kane-ai-api-testing/) | Rewrite each request as a curl command and paste it |
-| `visualDiff` steps | [Visual Comparison steps](/support/docs/kaneai-smartui-visual-testing/) | Add the step; its first run sets a baseline |
+| Modules (`*.module.yaml`) | [KaneAI modules](https://www.testmuai.com/support/docs/kane-ai-modules/) | Save authored steps as a module |
+| Environments, variables and secrets | [KaneAI variables](https://www.testmuai.com/support/docs/kane-ai-using-variables/) and [secrets](https://www.testmuai.com/support/docs/kane-ai-secrets/) | Re-create the values |
+| `assert` steps | [Natural-language assertions](https://www.testmuai.com/support/docs/kaneai-kb-assertions-and-validation/) | Write each check as an assertion |
+| `if` and `while` steps | [If / Else-If / Else blocks](https://www.testmuai.com/support/docs/kaneai-conditional-logic/) and [While Loops](https://www.testmuai.com/support/docs/kaneai-while-loops/) | Insert them from the `/` menu. If **While Loop** is missing, ask Support to enable it |
+| `javascript` steps | [JavaScript steps](https://www.testmuai.com/support/docs/kane-ai-javascript-execution/) | Paste page-level code, and rework Node sandbox code |
+| `request` steps | [API steps](https://www.testmuai.com/support/docs/kane-ai-api-testing/) | Rewrite each request as a curl command and paste it |
+| `visualDiff` steps | [Visual Comparison steps](https://www.testmuai.com/support/docs/kaneai-smartui-visual-testing/) | Add the step; its first run sets a baseline |
 | Playwright code from an Enterprise eject | TestMu AI cloud grid | Connect to the CDP endpoint |
 
 ## Before You Start
@@ -85,7 +85,7 @@ const { expect } = require('@playwright/test');
 })()
 ```
 
-The `capabilities` object selects the browser, browser version and platform, and the comment lists the allowed browser names. See [How to Migrate Existing Playwright Tests](/support/docs/migrate-existing-playwright-tests/), [Playwright With Python](/support/docs/python-with-playwright/) and [Playwright Test Runner](/support/docs/playwright-test-runner/).
+The `capabilities` object selects the browser, browser version and platform, and the comment lists the allowed browser names. See [How to Migrate Existing Playwright Tests](https://www.testmuai.com/support/docs/migrate-existing-playwright-tests/), [Playwright With Python](https://www.testmuai.com/support/docs/python-with-playwright/) and [Playwright Test Runner](https://www.testmuai.com/support/docs/playwright-test-runner/).
 
 ## Step 3: Re-create Your Tests in KaneAI
 
@@ -95,17 +95,17 @@ Re-create each Momentic test as a new KaneAI test written in natural language. K
 
 Open [KaneAI](https://www.testmuai.com/login/?redirectTo=https://kaneai.lambdatest.com/objective) and click **Author Browser Test**. For a mobile app, click **Author App Test**, select the **Android** or **iOS** tab, and add your app. Write each YAML step as an instruction, such as `Click the Checkout button`, then save the test to a project and folder.
 
-Write each `assert` step as a natural-language assertion, such as `assert "Your order has been placed" is displayed`. Momentic AI actions describe a goal rather than steps.  KaneAI's guidance is that more specific instructions give more accurate tests, so break each goal into explicit steps. See [Author Your First Desktop Browser Test](/support/docs/author-your-first-desktop-browser-test/) and [Author Your First Mobile App Test](/support/docs/author-your-first-mobile-app-test/).
+Write each `assert` step as a natural-language assertion, such as `assert "Your order has been placed" is displayed`. Momentic AI actions describe a goal rather than steps.  KaneAI's guidance is that more specific instructions give more accurate tests, so break each goal into explicit steps. See [Author Your First Desktop Browser Test](https://www.testmuai.com/support/docs/author-your-first-desktop-browser-test/) and [Author Your First Mobile App Test](https://www.testmuai.com/support/docs/author-your-first-mobile-app-test/).
 
 ### Start From a Test Case
 
-You can also start in Test Manager. Create a test case, add each YAML step as a test step with its check as the expected result, and save it. Then click **Automate with KaneAI** in the test case's **Automate** section. KaneAI opens a session pre-filled with the steps, where you author and run the test. The action works on one saved test case at a time, and the test case needs steps. See [Automate with KaneAI](/support/docs/manual-test-case-creation/#automate-with-kaneai).
+You can also start in Test Manager. Create a test case, add each YAML step as a test step with its check as the expected result, and save it. Then click **Automate with KaneAI** in the test case's **Automate** section. KaneAI opens a session pre-filled with the steps, where you author and run the test. The action works on one saved test case at a time, and the test case needs steps. See [Automate with KaneAI](https://www.testmuai.com/support/docs/manual-test-case-creation/#automate-with-kaneai).
 
 ### Rebuild Modules, Variables and Secrets
 
 Re-create each Momentic module as a KaneAI module. Author the steps, pause the session, select the steps and click **Create Module**. In other tests, type `/` and select **Add Module**. Modules support variables, parameters and secrets.
 
-A Momentic environment holds a base URL and variables.  Re-create those values as KaneAI [environment variables](/support/docs/kane-ai-using-variables/#environments). Selecting an environment before an authoring session starts is available on request, so ask Support to enable it. Store passwords and tokens as [KaneAI secrets](/support/docs/kane-ai-secrets/).
+A Momentic environment holds a base URL and variables.  Re-create those values as KaneAI [environment variables](https://www.testmuai.com/support/docs/kane-ai-using-variables/#environments). Selecting an environment before an authoring session starts is available on request, so ask Support to enable it. Store passwords and tokens as [KaneAI secrets](https://www.testmuai.com/support/docs/kane-ai-secrets/).
 
 ### Keep Tests in Your Repository With Kane CLI
 
@@ -166,7 +166,7 @@ KaneAI generates code for a test saved as **Ready**, where every step has run an
 | Playwright JavaScript | Available on request | Available |
 | Appium Python | Available (default) | Coming soon |
 
-"Available on request" means you ask Support to enable it. To save the code, click **Download** on the test's **Code** tab. Kane CLI exports Playwright code in Python or JavaScript with `--code-export`, after a successful upload to Test Manager. See [KaneAI Automation Code Generation](/support/docs/kane-ai-automation-code-generation/) and [Kane CLI code export](/support/docs/kane-cli-tms-integration/#code-export).
+"Available on request" means you ask Support to enable it. To save the code, click **Download** on the test's **Code** tab. Kane CLI exports Playwright code in Python or JavaScript with `--code-export`, after a successful upload to Test Manager. See [KaneAI Automation Code Generation](https://www.testmuai.com/support/docs/kane-ai-automation-code-generation/) and [Kane CLI code export](https://www.testmuai.com/support/docs/kane-cli-tms-integration/#code-export).
 
 ## Step 4: Run Your KaneAI Tests
 
@@ -179,7 +179,7 @@ Momentic runs web tests on Chromium, Google Chrome or Chrome for Testing, and mo
 3. Add test cases that have generated code, then assign people and configurations.
 4. Save the run, click **Run on HyperExecute**, and choose **Run Instances Now** or **Schedule Test Run**.
 
-With the **KaneAI** toggle on, configurations offer the **Desktop** and **Real Device** platforms. Desktop configurations cover browsers such as Chrome, Firefox, Safari and Edge. Native app testing on Real Devices is available only for KaneAI-generated test runs. Virtual Mobile configurations are available for non-KaneAI test runs only. See [Configurations](/support/docs/test-runs-configurations/) and [Execute Test Runs on HyperExecute](/support/docs/kaneai-hyperexecute-test-run-execution/).
+With the **KaneAI** toggle on, configurations offer the **Desktop** and **Real Device** platforms. Desktop configurations cover browsers such as Chrome, Firefox, Safari and Edge. Native app testing on Real Devices is available only for KaneAI-generated test runs. Virtual Mobile configurations are available for non-KaneAI test runs only. See [Configurations](https://www.testmuai.com/support/docs/test-runs-configurations/) and [Execute Test Runs on HyperExecute](https://www.testmuai.com/support/docs/kaneai-hyperexecute-test-run-execution/).
 
 ### Trigger Test Runs From CI
 
@@ -195,11 +195,11 @@ curl --location 'https://test-manager-api.lambdatest.com/api/atm/v1/hyperexecute
 }'
 ```
 
-The response returns links to the HyperExecute jobs. For apps on localhost or behind a firewall, start a [TestMu AI Tunnel](/support/docs/kane-ai-geolocation-tunnel-proxy/#tunnel-support) and pass its name in the `tunnel` parameter. See [Automating Test Runs Execution with CI/CD](/support/docs/kaneai-ci-cd-automation/).
+The response returns links to the HyperExecute jobs. For apps on localhost or behind a firewall, start a [TestMu AI Tunnel](https://www.testmuai.com/support/docs/kane-ai-geolocation-tunnel-proxy/#tunnel-support) and pass its name in the `tunnel` parameter. See [Automating Test Runs Execution with CI/CD](https://www.testmuai.com/support/docs/kaneai-ci-cd-automation/).
 
 ## What Does Not Carry Over
 
-- **Test source.** KaneAI and Kane CLI do not import or convert Momentic YAML. KaneAI imports tests only from Katalon, for desktop web tests ([Migration from Katalon](/support/docs/one-click-migration-from-katalon/)).
+- **Test source.** KaneAI and Kane CLI do not import or convert Momentic YAML. KaneAI imports tests only from Katalon, for desktop web tests ([Migration from Katalon](https://www.testmuai.com/support/docs/one-click-migration-from-katalon/)).
 - **Momentic state.** Dashboard run history, AI memory and step caches stay in Momentic.
 - **Results.** For standard report files, pass `--reporter junit` or `--reporter json` to `momentic run` or `momentic-mobile run`. Web runs also support `--reporter playwright-json`.
 - **AI steps in a Playwright eject.** Momentic says AI actions, AI checks, the step cache, in-flow classification and auto-maintenance have no open-source equivalent. A Playwright port must express each as code, or drop it.
@@ -208,7 +208,7 @@ The response returns links to the HyperExecute jobs. For apps on localhost or be
 
 ## Related migration guides
 
-- [How to Migrate Existing Playwright Tests to TestMu AI](/support/docs/migrate-existing-playwright-tests/): run Playwright scripts through the CDP endpoint.
-- [Migration from Katalon](/support/docs/one-click-migration-from-katalon/): import Katalon Studio desktop web test cases into KaneAI New Experience.
-- [mabl To KaneAI Migration](/support/docs/mabl-to-kaneai-migration-guide/): re-create mabl tests in KaneAI.
-- [testRigor To KaneAI Migration](/support/docs/testrigor-to-kaneai-migration-guide/): re-create testRigor tests in KaneAI.
+- [How to Migrate Existing Playwright Tests to TestMu AI](https://www.testmuai.com/support/docs/migrate-existing-playwright-tests/): run Playwright scripts through the CDP endpoint.
+- [Migration from Katalon](https://www.testmuai.com/support/docs/one-click-migration-from-katalon/): import Katalon Studio desktop web test cases into KaneAI New Experience.
+- [mabl To KaneAI Migration](https://www.testmuai.com/support/docs/mabl-to-kaneai-migration-guide/): re-create mabl tests in KaneAI.
+- [testRigor To KaneAI Migration](https://www.testmuai.com/support/docs/testrigor-to-kaneai-migration-guide/): re-create testRigor tests in KaneAI.

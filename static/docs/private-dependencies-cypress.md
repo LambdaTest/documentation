@@ -9,7 +9,7 @@ This guide uses the TestMu AI [sample Cypress Cloud repository](https://github.c
 
 ## Execute Cypress Tests With Private Dependencies
 
-These steps assume you have already run a Cypress test on TestMu AI. If you have not, see [how to run your first Cypress test](/support/docs/getting-started-with-cypress-testing/) first, then return here to add private dependencies.
+These steps assume you have already run a Cypress test on TestMu AI. If you have not, see [how to run your first Cypress test](https://www.testmuai.com/support/docs/getting-started-with-cypress-testing/) first, then return here to add private dependencies.
 
 ### Update the TestMu AI Cypress CLI
 
@@ -45,12 +45,12 @@ You can declare a private dependency in either the `package.json` file or the `l
 
 After completing this setup, run your tests on the TestMu AI platform. The tests now execute with the private dependencies installed.
 
-To download packages over a tunnel, see [how to install npm packages via a tunnel](/support/docs/run-settings/#install-npm-packages-via-a-tunnel). To set environment variables or change screen resolution, see [how to configure Cypress run settings](/support/docs/run-settings/).
+To download packages over a tunnel, see [how to install npm packages via a tunnel](https://www.testmuai.com/support/docs/run-settings/#install-npm-packages-via-a-tunnel). To set environment variables or change screen resolution, see [how to configure Cypress run settings](https://www.testmuai.com/support/docs/run-settings/).
 
 ## Related Cypress Guides
 
 Continue with the guides below to run and debug your Cypress tests on TestMu AI.
 
-- [Download artefacts from a Cypress run](/support/docs/download-artefacts-cypress/) pulls screenshots, videos, and logs from the cloud machine after a run.
-- [Reference the Cypress CLI commands](/support/docs/cypress-cli-commands/) documents every `lambdatest-cypress` command and flag.
-- [Run your first Cypress test](/support/docs/getting-started-with-cypress-testing/) clones the sample project and runs a test end to end.
+- [Download artefacts from a Cypress run](https://www.testmuai.com/support/docs/download-artefacts-cypress/) pulls screenshots, videos, and logs from the cloud machine after a run.
+- [Reference the Cypress CLI commands](https://www.testmuai.com/support/docs/cypress-cli-commands/) documents every `lambdatest-cypress` command and flag.
+- [Run your first Cypress test](https://www.testmuai.com/support/docs/getting-started-with-cypress-testing/) clones the sample project and runs a test end to end.

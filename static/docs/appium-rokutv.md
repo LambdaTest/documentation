@@ -175,7 +175,7 @@ Please check at the end of the doc.
 **Note**
 
 - You must add the generated **APP_URL** to the `"app"` capability in the config file.
-- You can generate capabilities for your test requirements with the help of our inbuilt **Capabilities Generator**.For more details, please refer to our guide on [Desired Capabilities in Appium](/support/docs/desired-capabilities-in-appium/).
+- You can generate capabilities for your test requirements with the help of our inbuilt **Capabilities Generator**.For more details, please refer to our guide on [Desired Capabilities in Appium](https://www.testmuai.com/support/docs/desired-capabilities-in-appium/).
 
 ### 5. Execute your test case
 
@@ -227,6 +227,6 @@ We utilise the Appium Roku Driver to run tests on Roku via Appium, here's a list
 
 ## Additional Links
 
-- [Advanced Configuration for Capabilities](/support/docs/desired-capabilities-in-appium/)
-- [How to test locally hosted apps](/support/docs/testing-locally-hosted-pages/)
-- [How to integrate TestMu AI with CI/CD](/support/docs/integrations-with-ci-cd-tools/)
+- [Advanced Configuration for Capabilities](https://www.testmuai.com/support/docs/desired-capabilities-in-appium/)
+- [How to test locally hosted apps](https://www.testmuai.com/support/docs/testing-locally-hosted-pages/)
+- [How to integrate TestMu AI with CI/CD](https://www.testmuai.com/support/docs/integrations-with-ci-cd-tools/)

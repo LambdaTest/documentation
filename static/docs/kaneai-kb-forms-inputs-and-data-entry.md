@@ -25,7 +25,7 @@ create a parameter using /(slash) command called username
 type ${username} in the username field
 ```
 
-Parameters once used in authoring can be used to input different data values via dataset. See the [Parameters](/support/docs/kane-ai-using-parameters/) guide for more information.
+Parameters once used in authoring can be used to input different data values via dataset. See the [Parameters](https://www.testmuai.com/support/docs/kane-ai-using-parameters/) guide for more information.
 
 For test data that needs to be unique each run, use **smart variables**:
 
@@ -34,7 +34,7 @@ type {{smart.random_email}} in the email field
 type {{smart.random_phone}} in the phone number field
 ```
 
-Smart variables like `{{smart.random_email}}` generate unique values every run, which is ideal for registration flows where duplicate emails would fail. See the [Smart Variables](/support/docs/kane-ai-smart-variables/) guide for the full list.
+Smart variables like `{{smart.random_email}}` generate unique values every run, which is ideal for registration flows where duplicate emails would fail. See the [Smart Variables](https://www.testmuai.com/support/docs/kane-ai-smart-variables/) guide for the full list.
 
 ## Dropdown & Select Menus
 
@@ -170,7 +170,7 @@ KaneAI supports uploading files during test authoring. Use the `/` command to ac
 upload file {{FILE_sample_report_pd}} to the file input
 ```
 
-For detailed instructions, refer to [File Upload & Download Testing](/support/docs/kaneai-upload-and-download-files).
+For detailed instructions, refer to [File Upload & Download Testing](https://www.testmuai.com/support/docs/kaneai-upload-and-download-files).
 
 ## OTP & PIN Fields
 
@@ -194,7 +194,7 @@ click on "Verify" button
 assert "Welcome, John" is visible
 ```
 
-For real TOTP-based MFA, see the [TOTP Authentication](/support/docs/kaneai-totp) guide.
+For real TOTP-based MFA, see the [TOTP Authentication](https://www.testmuai.com/support/docs/kaneai-totp) guide.
 
 ## Sliders & Range Inputs
 

@@ -20,7 +20,7 @@ This guide covers the **SmartUI SDK/Exec approach**, where you use `npx smartui 
 - No `npx smartui exec` command needed
 - Tests run normally (e.g., `npm test`, `mvn test`, `pytest`)
 - SmartUI integration happens automatically through capabilities
-- See [GitLab PR Checks with SmartUI Hooks](/support/docs/smartui-gitlab-pr-checks-hooks) for Hooks approach
+- See [GitLab PR Checks with SmartUI Hooks](https://www.testmuai.com/support/docs/smartui-gitlab-pr-checks-hooks) for Hooks approach
 
 ## Prerequisites
 
@@ -556,14 +556,14 @@ visual_regression_tests:
 
 ## Next Steps
 
-- Learn about [SmartUI CLI Exec Commands](/support/docs/smartui-cli-exec) for detailed exec usage
-- Check the [SmartUI Troubleshooting Guide](/support/docs/smartui-troubleshooting-guide/) for common issues
+- Learn about [SmartUI CLI Exec Commands](https://www.testmuai.com/support/docs/smartui-cli-exec) for detailed exec usage
+- Check the [SmartUI Troubleshooting Guide](https://www.testmuai.com/support/docs/smartui-troubleshooting-guide/) for common issues
 - Review [GitLab CI/CD Documentation](https://docs.gitlab.com/ee/ci/) for advanced pipeline configuration
 
 ## Related Documentation
 
-- [GitLab PR Checks with SmartUI Hooks](/support/docs/smartui-gitlab-pr-checks-hooks) - Hooks approach for GitLab integration
-- [SmartUI with GitLab](/support/docs/smartui-with-gitlab) - General GitLab integration guide
-- [SmartUI CLI Exec Commands](/support/docs/smartui-cli-exec) - Detailed exec command reference
-- [SmartUI Project Settings](/support/docs/smartui-project-settings) - Configure SmartUI projects
-- [SmartUI Appium Java SDK](/support/docs/smartui-appium-java-sdk) - Java SDK documentation
+- [GitLab PR Checks with SmartUI Hooks](https://www.testmuai.com/support/docs/smartui-gitlab-pr-checks-hooks) - Hooks approach for GitLab integration
+- [SmartUI with GitLab](https://www.testmuai.com/support/docs/smartui-with-gitlab) - General GitLab integration guide
+- [SmartUI CLI Exec Commands](https://www.testmuai.com/support/docs/smartui-cli-exec) - Detailed exec command reference
+- [SmartUI Project Settings](https://www.testmuai.com/support/docs/smartui-project-settings) - Configure SmartUI projects
+- [SmartUI Appium Java SDK](https://www.testmuai.com/support/docs/smartui-appium-java-sdk) - Java SDK documentation

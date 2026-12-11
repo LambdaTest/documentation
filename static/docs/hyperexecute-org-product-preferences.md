@@ -5,7 +5,7 @@
 In this detailed documentation, learn how you can access and change organization product preferences as per your requirements.
 
 **On-premise deployments**
-On-prem, open org preferences from your organization's own HyperExecute dashboard. See the [On-Premise User Guide](/support/docs/hyperexecute-on-premise-user-guide/).
+On-prem, open org preferences from your organization's own HyperExecute dashboard. See the [On-Premise User Guide](https://www.testmuai.com/support/docs/hyperexecute-on-premise-user-guide/).
 
 Now, to access your organization product preferences, follow the below mentioned steps:
 
@@ -20,4 +20,4 @@ Now, to access your organization product preferences, follow the below mentioned
 **Step 5:** Select HyperExecute and you will be presented with two options - **Auto-mute tests** and **Test Viewing Preferences**.
 
 **Session Expiry**
-To configure automatic session expiry for your organization, navigate to **Organization Settings → Security → Session Expiry**. You can set the duration for session expiration from predefined options (default: 30 days). Admins can also allow team members to customize their own session expiry settings. Learn more in [Settings and Security](/support/docs/settings-and-security/).
+To configure automatic session expiry for your organization, navigate to **Organization Settings → Security → Session Expiry**. You can set the duration for session expiration from predefined options (default: 30 days). Admins can also allow team members to customize their own session expiry settings. Learn more in [Settings and Security](https://www.testmuai.com/support/docs/settings-and-security/).

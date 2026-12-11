@@ -11,7 +11,7 @@ ACCELQ is the most powerful software testing tool to achieve Codeless test autom
 ### Prerequisites
 
 - Sample scripts in ACCELQ
-- Ensure that you have integrated [ACCELQ with TestMu AI](/support/docs/accelq-integration/) Cloud Selenium Grid
+- Ensure that you have integrated [ACCELQ with TestMu AI](https://www.testmuai.com/support/docs/accelq-integration/) Cloud Selenium Grid
 - Parameters- accelq url, userId, apiKey, tenant code, Job Id
 - Agent.properties file for you configured agent with TestMu AI
 
@@ -43,7 +43,7 @@ ACCELQ is the most powerful software testing tool to achieve Codeless test autom
 ### Agent.properties file
 Agent.property file is a type of file that gets generated when you configures the agents from the ACCELQ to the TestMu AI.
 
-- You can configure your [TestMu AI from ACCELQ Agent Dashboard](/support/docs/accelq-integration/#integrating--from-accelq-agent-dashboard)
+- You can configure your [TestMu AI from ACCELQ Agent Dashboard](https://www.testmuai.com/support/docs/accelq-integration/#integrating--from-accelq-agent-dashboard)
 - You can also find the same at the location `(ACCELQAgent/AgentInstances/<agent folder>/agent.properties)` in your local system.
 
 #### Sample File

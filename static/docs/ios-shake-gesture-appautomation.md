@@ -20,8 +20,8 @@ By the end of this document, you will be able to:
 |---|---|---|---|---|
 | App Automation (Appium) | Your uploaded app, including its WebViews | Your uploaded app | iOS 16 and above | All iOS versions |
 | Web Automation (Appium) | Chrome | Chrome | iOS 16 and above | Not supported |
-| App Live (manual) | **Shake Device** button | Not supported | [AssistiveTouch](/support/docs/assistive-touch-on-real-ios-devices/) | Not supported |
-| Browser Live (manual) | **Shake Device** button, Chrome only | Not supported | [AssistiveTouch](/support/docs/assistive-touch-on-real-ios-browser/) | Not supported |
+| App Live (manual) | **Shake Device** button | Not supported | [AssistiveTouch](https://www.testmuai.com/support/docs/assistive-touch-on-real-ios-devices/) | Not supported |
+| Browser Live (manual) | **Shake Device** button, Chrome only | Not supported | [AssistiveTouch](https://www.testmuai.com/support/docs/assistive-touch-on-real-ios-browser/) | Not supported |
 
 Appium tests running on HyperExecute work the same way. No YAML change is needed.
 
@@ -102,7 +102,7 @@ The page receives the shake as `devicemotion` events. No app setting is needed.
 
 ### Shake an iOS device in App Live and Browser Live
 
-On iOS real devices, trigger a shake from the **Shake Gesture** option in AssistiveTouch. See [AssistiveTouch on real iOS devices](/support/docs/assistive-touch-on-real-ios-devices/) for App Live and [AssistiveTouch on real iOS browsers](/support/docs/assistive-touch-on-real-ios-browser/) for Browser Live.
+On iOS real devices, trigger a shake from the **Shake Gesture** option in AssistiveTouch. See [AssistiveTouch on real iOS devices](https://www.testmuai.com/support/docs/assistive-touch-on-real-ios-devices/) for App Live and [AssistiveTouch on real iOS browsers](https://www.testmuai.com/support/docs/assistive-touch-on-real-ios-browser/) for Browser Live.
 
 ## Response Reference
 

@@ -39,7 +39,7 @@ Apple retains a defined set of entitlements when your app is re-signed. Some ent
 | `com.apple.developer.team-identifier` | Identifies the signing team | Included automatically |
 | `keychain-access-groups` | Lets your app and its extensions share keychain items | Enable **Keychain Access Groups support** at upload |
 
-For setup steps and requirements, refer to [Keychain Access Groups support](/support/docs/ios-keychain-cleanup/).
+For setup steps and requirements, refer to [Keychain Access Groups support](https://www.testmuai.com/support/docs/ios-keychain-cleanup/).
 
 ### Features that may be affected
 

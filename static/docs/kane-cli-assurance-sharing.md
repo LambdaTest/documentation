@@ -4,7 +4,7 @@
 
 `kane-cli context sync` shares your `.context/` store with your team through a **location**: a GitHub repository, an S3-compatible bucket, or a folder on a shared drive. Every person keeps their own store on their own machine, and the location holds the team's shared history. `kane-cli context push` publishes your new records, `kane-cli context pull` takes your teammates', and `kane-cli context clone` makes a new store from the location. Nothing on a location is ever overwritten or deleted, so a published record can never be un-published by mistake.
 
-Sharing starts from a store you already have. `kane-cli context ingest <file> --mode ci` creates one from a first document, see [Building the context graph](/support/docs/kane-cli-assurance-context/). Then:
+Sharing starts from a store you already have. `kane-cli context ingest <file> --mode ci` creates one from a first document, see [Building the context graph](https://www.testmuai.com/support/docs/kane-cli-assurance-context/). Then:
 
 ```bash
 kane-cli context sync setup     # guided: share this store, or join your team's
@@ -62,7 +62,7 @@ The location is bound under the name `origin`. If this store already has a locat
 | `kane-cli context sync [name] [--answer <id>=<choice>]` | the everyday verb: finish an open rebase, pull, then push | the pull and push lines |
 | `kane-cli context clone <address> [dir] [--credential-env <VAR> \| --credential-file <path>]` | join: make a new store from a location, bound as `origin`. `dir` defaults to the location's last path segment (`team-context` for `../shared/team-context`), and the two flags pass an S3 key pair the same way `kane-cli context sync add` takes it | `cloned into …/bob: 2 records (1..2), 2 blobs, 0 proposals` |
 
-`[name]` defaults to the only location; with several, to the one called `origin`; otherwise the command asks you to name one. Every command takes `--mode agent` for an NDJSON stream, see [Agents and CI](/support/docs/kane-cli-assurance-automation/#the-sync-verbs-on-the-stream).
+`[name]` defaults to the only location; with several, to the one called `origin`; otherwise the command asks you to name one. Every command takes `--mode agent` for an NDJSON stream, see [Agents and CI](https://www.testmuai.com/support/docs/kane-cli-assurance-automation/#the-sync-verbs-on-the-stream).
 
 `kane-cli context sync add` and `kane-cli context clone` check a location before binding it: that it can be read, and whether a small test write lands there and reads back. `kane-cli context sync add` prints `added <name>: <kind> tier <n> (<what the checks found>)`, `kane-cli context clone` prints `bound origin: …` in the same shape, and each line of `kane-cli context sync list` repeats the kind and tier:
 
@@ -183,7 +183,7 @@ Every sync refusal prints a plain reason, nearly all add a `next:` line with the
 | a message saying an object *on the location* does not hash to its name | `SYNC_OBJECT_CORRUPT` | a file at the location is damaged | nothing was changed on your side, and a person has to look at the location before anything more is pushed to it |
 | a message saying a *local* record or blob does not hash to its file name | `SYNC_LOCAL_RECORD_CORRUPT` or `SYNC_LOCAL_BLOB_CORRUPT` | a file in your own store is damaged, which says nothing about the location's copy | run `kane-cli context fsck`, then restore that record or blob from a backup or a clone of your store |
 
-Exit `3` means a person has to decide something, exit `2` a precondition, and exit `1` a record that cannot be used. A refusal says what stopped, not that nothing happened: `kane-cli context sync` finishes its pull before its push can be refused, and a push can land before its confirmation is lost. A refusal this table does not list still says what stopped and what to run next. How an agent handles these codes is in [Agents and CI](/support/docs/kane-cli-assurance-automation/#the-sync-verbs-on-the-stream), and the entries a person meets most are in [Troubleshooting](/support/docs/kane-cli-troubleshooting/#context-sync-a-location-cannot-be-reached-or-refuses-you).
+Exit `3` means a person has to decide something, exit `2` a precondition, and exit `1` a record that cannot be used. A refusal says what stopped, not that nothing happened: `kane-cli context sync` finishes its pull before its push can be refused, and a push can land before its confirmation is lost. A refusal this table does not list still says what stopped and what to run next. How an agent handles these codes is in [Agents and CI](https://www.testmuai.com/support/docs/kane-cli-assurance-automation/#the-sync-verbs-on-the-stream), and the entries a person meets most are in [Troubleshooting](https://www.testmuai.com/support/docs/kane-cli-troubleshooting/#context-sync-a-location-cannot-be-reached-or-refuses-you).
 
 ## When two people changed the same thing {#rebase}
 
@@ -345,7 +345,7 @@ A `_test.md` that a reapplied record created is **restored**, and the summary's 
 
 ## For agents and CI
 
-Every sync command in the table above takes `--mode agent` and speaks NDJSON: `sync_status`, `sync_pull_done`, `sync_push_done`, the `sync_rebase_*` family, `sync_error{code, detail, remedy}`, and `done` last, and a rebase that stops on decisions ends with `done` carrying `paused` and exit `3`. The contract and the events are in [Agents and CI](/support/docs/kane-cli-assurance-automation/#the-sync-verbs-on-the-stream), and the CI recipe with a GitHub token or deploy key is in [CI/CD](/support/docs/kane-cli-cicd/#a-shared-context-store-in-ci).
+Every sync command in the table above takes `--mode agent` and speaks NDJSON: `sync_status`, `sync_pull_done`, `sync_push_done`, the `sync_rebase_*` family, `sync_error{code, detail, remedy}`, and `done` last, and a rebase that stops on decisions ends with `done` carrying `paused` and exit `3`. The contract and the events are in [Agents and CI](https://www.testmuai.com/support/docs/kane-cli-assurance-automation/#the-sync-verbs-on-the-stream), and the CI recipe with a GitHub token or deploy key is in [CI/CD](https://www.testmuai.com/support/docs/kane-cli-cicd/#a-shared-context-store-in-ci).
 
 ## FAQ
 
@@ -353,7 +353,7 @@ Every sync command in the table above takes `--mode agent` and speaks NDJSON: `s
 
 ## Next Steps
 
-- [Building the context graph](/support/docs/kane-cli-assurance-context/) for ingest, extract and review
-- [Agents and CI](/support/docs/kane-cli-assurance-automation/) for the headless contract, including the sync verbs
-- [Configuration](/support/docs/kane-cli-configuration/#context-sync-environment-variables) for the sync environment variables and on-disk paths
-- [Troubleshooting](/support/docs/kane-cli-troubleshooting/) for the sync entries
+- [Building the context graph](https://www.testmuai.com/support/docs/kane-cli-assurance-context/) for ingest, extract and review
+- [Agents and CI](https://www.testmuai.com/support/docs/kane-cli-assurance-automation/) for the headless contract, including the sync verbs
+- [Configuration](https://www.testmuai.com/support/docs/kane-cli-configuration/#context-sync-environment-variables) for the sync environment variables and on-disk paths
+- [Troubleshooting](https://www.testmuai.com/support/docs/kane-cli-troubleshooting/) for the sync entries

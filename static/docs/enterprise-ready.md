@@ -29,12 +29,12 @@ TestMu AI supports enterprise Single Sign-On (SSO) to centralize user authentica
 - **Supported identity providers**: Okta, Azure AD, PingOne, JumpCloud, and any SAML 2.0 compliant IdP
 
 **Documentation:**
-- [Getting Started with SSO](/support/docs/single-sign-on/)
-- [SCIM Overview](/support/docs/scim/)
-- [Okta SCIM Integration](/support/docs/scim/okta/)
-- [Azure AD SCIM Integration](/support/docs/scim/azure/)
-- [PingOne SCIM Integration](/support/docs/pingone-scim/)
-- [JumpCloud SCIM Integration](/support/docs/jumpcloud-scim/)
+- [Getting Started with SSO](https://www.testmuai.com/support/docs/single-sign-on/)
+- [SCIM Overview](https://www.testmuai.com/support/docs/scim/)
+- [Okta SCIM Integration](https://www.testmuai.com/support/docs/scim/okta/)
+- [Azure AD SCIM Integration](https://www.testmuai.com/support/docs/scim/azure/)
+- [PingOne SCIM Integration](https://www.testmuai.com/support/docs/pingone-scim/)
+- [JumpCloud SCIM Integration](https://www.testmuai.com/support/docs/jumpcloud-scim/)
 
 ## Audit Logs
 
@@ -47,8 +47,8 @@ TestMu AI provides comprehensive audit logging to track user and organization-le
 - Retention: 60 days (extended retention available for Enterprise customers)
 
 **Documentation:**
-- [Audit Logs](/support/docs/audit-logs/)
-- [Data Retention Policy](/support/docs/data-retention-policy/)
+- [Audit Logs](https://www.testmuai.com/support/docs/audit-logs/)
+- [Data Retention Policy](https://www.testmuai.com/support/docs/data-retention-policy/)
 
 ## Role-Based Access Control
 
@@ -62,7 +62,7 @@ TestMu AI provides granular RBAC to control who can access, view, and manage res
 - **Pre-built roles**: Admin, Manager, User, and Guest with sensible defaults
 
 **Documentation:**
-- [Roles and Permissions (RBAC)](/support/docs/rbac-roles-and-permissions/)
+- [Roles and Permissions (RBAC)](https://www.testmuai.com/support/docs/rbac-roles-and-permissions/)
 
 ## Product Security
 
@@ -88,7 +88,7 @@ TestMu AI maintains enterprise-grade security across the platform with industry-
 
 **Resources:**
 - [Security & Trust Page](https://www.testmuai.com/trust/security/#platform-security)
-- [Secrets Management](/support/docs/hyperexecute-how-to-save-and-manage-secrets/)
+- [Secrets Management](https://www.testmuai.com/support/docs/hyperexecute-how-to-save-and-manage-secrets/)
 
 ## Deployment Options
 
@@ -106,9 +106,9 @@ TestMu AI offers flexible deployment options to meet your organization's infrast
 - Custom data retention policies
 
 **Documentation:**
-- [HyperExecute Private Cloud Setup](/support/docs/hyperexecute-private-cloud-setup/)
-- [Network Whitelisting Guide](/support/docs/network-whitelisting-and-tunnel-guide/)
-- [Public IP Ranges](/support/docs/testmu-public-ip/)
+- [HyperExecute Private Cloud Setup](https://www.testmuai.com/support/docs/hyperexecute-private-cloud-setup/)
+- [Network Whitelisting Guide](https://www.testmuai.com/support/docs/network-whitelisting-and-tunnel-guide/)
+- [Public IP Ranges](https://www.testmuai.com/support/docs/testmu-public-ip/)
 
 ### Data residency & deployment isolation
 
@@ -125,9 +125,9 @@ TestMu AI provides comprehensive team management capabilities to organize users,
 - **User Management**: invite, manage, and remove users with role-based permissions
 
 **Documentation:**
-- [Team Management](/support/docs/team-management/)
-- [Sub Organizations](/support/docs/sub-organizations/)
-- [Account Management](/support/docs/account-management/)
+- [Team Management](https://www.testmuai.com/support/docs/team-management/)
+- [Sub Organizations](https://www.testmuai.com/support/docs/sub-organizations/)
+- [Account Management](https://www.testmuai.com/support/docs/account-management/)
 
 ## Integrations
 
@@ -151,8 +151,8 @@ TestMu AI integrates with the tools your enterprise already uses, from project m
 - Webhook support for real-time event notifications
 
 **Documentation:**
-- [Integrations Overview](/support/docs/integrations-with-ci-cd-tools/)
-- [GitHub App Integration](/support/docs/github-app-integration/)
+- [Integrations Overview](https://www.testmuai.com/support/docs/integrations-with-ci-cd-tools/)
+- [GitHub App Integration](https://www.testmuai.com/support/docs/github-app-integration/)
 
 ## Test Data Generation
 
@@ -164,11 +164,11 @@ TestMu AI provides built-in capabilities to generate, manage, and protect the te
 - **Parameterization**: pass dynamic values into test cases at runtime using variables, secrets (encrypted), smart variables (resolved at execution), parameters, and datasets to reuse the same test across environments such as staging, pre-prod, and prod
 
 **Documentation:**
-- [Test Data Generation Overview](/support/docs/test-data-generation/)
-- [KaneAI Datasets](/support/docs/kane-ai-using-datasets/)
-- [KaneAI Variables & Parameters](/support/docs/kaneai-variables-and-parameters/)
-- [Network Data Masking for Selenium](/support/docs/selenium-mask-your-data/#network-data-masking)
-- [HyperExecute Lambda Masking](/support/docs/hyperexecute-release-notes-2024/#version-231)
+- [Test Data Generation Overview](https://www.testmuai.com/support/docs/test-data-generation/)
+- [KaneAI Datasets](https://www.testmuai.com/support/docs/kane-ai-using-datasets/)
+- [KaneAI Variables & Parameters](https://www.testmuai.com/support/docs/kaneai-variables-and-parameters/)
+- [Network Data Masking for Selenium](https://www.testmuai.com/support/docs/selenium-mask-your-data/#network-data-masking)
+- [HyperExecute Lambda Masking](https://www.testmuai.com/support/docs/hyperexecute-release-notes-2024/#version-231)
 
 ## Reporting & Analytics
 
@@ -185,10 +185,10 @@ TestMu AI provides enterprise-grade reporting and analytics with AI-powered insi
 - **Data export**: export up to 1,000 records for external analysis
 
 **Documentation:**
-- [Insights Overview](/support/docs/analytics-overview/)
-- [Custom Widgets](/support/docs/dashboards-custom-widgets/)
-- [AI Root Cause Analysis](/support/docs/analytics-ai-root-cause-analysis/)
-- [Defect Analysis and Prediction](/support/docs/defect-analysis-prediction/)
+- [Insights Overview](https://www.testmuai.com/support/docs/analytics-overview/)
+- [Custom Widgets](https://www.testmuai.com/support/docs/dashboards-custom-widgets/)
+- [AI Root Cause Analysis](https://www.testmuai.com/support/docs/analytics-ai-root-cause-analysis/)
+- [Defect Analysis and Prediction](https://www.testmuai.com/support/docs/defect-analysis-prediction/)
 
 ### Machine-readable outputs
 
@@ -237,7 +237,7 @@ TestMu AI is GDPR compliant and provides comprehensive data protection controls 
 - Encrypted data storage and transmission
 
 **Documentation:**
-- [Data Retention Policy](/support/docs/data-retention-policy/)
+- [Data Retention Policy](https://www.testmuai.com/support/docs/data-retention-policy/)
 - [Privacy Policy](https://www.testmuai.com/legal/privacy)
 - [Data Processing Agreement](https://www.testmuai.com/resources/LambdaTest_DPA_with_SCC_V2.4.pdf)
 
@@ -253,8 +253,8 @@ TestMu AI provides tools for controlled test execution management and scheduled 
 - **Version control integration**: GitHub and Bitbucket integration for branch-level test execution
 
 **Documentation:**
-- [HyperExecute Workflows](/support/docs/hyperexecute-workflows/)
-- [Test Chains](/support/docs/hyperexecute-test-chains/)
+- [HyperExecute Workflows](https://www.testmuai.com/support/docs/hyperexecute-workflows/)
+- [Test Chains](https://www.testmuai.com/support/docs/hyperexecute-test-chains/)
 
 ## Product Assortment
 

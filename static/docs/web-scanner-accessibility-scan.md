@@ -12,9 +12,9 @@ Use this page when you are already in Web Scanner and want to run an Accessibili
 
 ## Prerequisites (onboarding)
 
-1. You can open the **Web Scanner** product and see **[Getting Started with Web Scanner](/support/docs/web-scanner-getting-started/)** flows without errors.
+1. You can open the **Web Scanner** product and see **[Getting Started with Web Scanner](https://www.testmuai.com/support/docs/web-scanner-getting-started/)** flows without errors.
 2. You have a **URL list** or plan to add URLs through the wizard, and permission to scan those hosts.
-3. For private environments, install or enable **TestMu AI Tunnel** per [Testing Locally Hosted Pages](/support/docs/testing-locally-hosted-pages/) **before** starting a scan that depends on local routing.
+3. For private environments, install or enable **TestMu AI Tunnel** per [Testing Locally Hosted Pages](https://www.testmuai.com/support/docs/testing-locally-hosted-pages/) **before** starting a scan that depends on local routing.
 4. For authenticated sites, collect **login steps** or credentials formats the wizard supports (see **Login Configurations** on this page).
 5. Decide the **WCAG target** and whether **best-practice** or **needs-review** items belong in the first run. Narrower scopes make first triage faster.
 
@@ -36,10 +36,10 @@ Use this page when you are already in Web Scanner and want to run an Accessibili
 
 ## Product boundary
 
-Web Scanner is an integrated product surface for Accessibility scans. If you want browser-based manual analysis, use [Accessibility DevTools](/support/docs/accessibility-devtools/). If you want recurring Accessibility-native scheduling outside Web Scanner, use [Test Scheduling - Sitemap (Overview)](/support/docs/accessibility-test-scheduling/).
+Web Scanner is an integrated product surface for Accessibility scans. If you want browser-based manual analysis, use [Accessibility DevTools](https://www.testmuai.com/support/docs/accessibility-devtools/). If you want recurring Accessibility-native scheduling outside Web Scanner, use [Test Scheduling - Sitemap (Overview)](https://www.testmuai.com/support/docs/accessibility-test-scheduling/).
 
 ## Related docs
 
-- [Getting Started with Web Scanner](/support/docs/web-scanner-getting-started/)
-- [Test Scheduling - Sitemap (Overview)](/support/docs/accessibility-test-scheduling/)
-- [Navigating the Dashboard](/support/docs/accessibility-testing-navigating-dashboard/)
+- [Getting Started with Web Scanner](https://www.testmuai.com/support/docs/web-scanner-getting-started/)
+- [Test Scheduling - Sitemap (Overview)](https://www.testmuai.com/support/docs/accessibility-test-scheduling/)
+- [Navigating the Dashboard](https://www.testmuai.com/support/docs/accessibility-testing-navigating-dashboard/)

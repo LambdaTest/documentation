@@ -24,7 +24,7 @@ Specifically, each session gives you:
 
 ## Before You Begin
 
-If you have not set up your account and installed the SDK yet, [launch your first session](/support/docs/launch-first-session/) before working with sessions.
+If you have not set up your account and installed the SDK yet, [launch your first session](https://www.testmuai.com/support/docs/launch-first-session/) before working with sessions.
 
 ## How It Works
 

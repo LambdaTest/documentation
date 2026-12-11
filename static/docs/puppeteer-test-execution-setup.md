@@ -200,6 +200,6 @@ The TestMu AI Capability Generator can auto-create the capabilities class for yo
 
 Continue with the guides below to run and scale your Puppeteer tests on TestMu AI.
 
-- [Run your first Puppeteer test on TestMu AI](/support/docs/puppeteer-testing/) walks through the end-to-end setup.
-- [Run Puppeteer tests with Mocha](/support/docs/puppeteer-testing-with-mocha/) covers the Mocha test runner integration.
-- [Run Puppeteer tests with Jest](/support/docs/puppeteer-testing-with-jest/) covers the Jest test runner integration.
+- [Run your first Puppeteer test on TestMu AI](https://www.testmuai.com/support/docs/puppeteer-testing/) walks through the end-to-end setup.
+- [Run Puppeteer tests with Mocha](https://www.testmuai.com/support/docs/puppeteer-testing-with-mocha/) covers the Mocha test runner integration.
+- [Run Puppeteer tests with Jest](https://www.testmuai.com/support/docs/puppeteer-testing-with-jest/) covers the Jest test runner integration.

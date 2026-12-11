@@ -4,7 +4,7 @@
 
 Most Appium failures on the TestMu AI real device cloud trace back to five causes: incomplete capabilities, the wrong hub endpoint, missing authentication, an unresolved `app` URL, or an unavailable device and OS-version combination. Each issue below maps the behavior you see to its cause and fix.
 
-Generate a known-good capabilities block for your device and OS combination from the [Appium desired capabilities reference](/support/docs/desired-capabilities-in-appium/) before debugging by hand. A mistyped `deviceName` or `platformVersion` is the single most common cause of a failed session.
+Generate a known-good capabilities block for your device and OS combination from the [Appium desired capabilities reference](https://www.testmuai.com/support/docs/desired-capabilities-in-appium/) before debugging by hand. A mistyped `deviceName` or `platformVersion` is the single most common cause of a failed session.
 
 ## Common Issues
 
@@ -112,7 +112,7 @@ Confirm the value is a boolean, not the string `"true"`, in clients that disting
 
 **Why it happens:** The requested `deviceName` and `platformVersion` combination is not offered, or the exact string does not match the platform's naming (for example `"Galaxy S20"` with `platformVersion "11"`). An unmatched combination fails session creation.
 
-**Fix:** Pick a device and version that exist on the platform and copy the exact strings rather than guessing. Cross-check your `deviceName` and `platformVersion` against the [Appium desired capabilities reference](/support/docs/desired-capabilities-in-appium/). Real Android and iOS device names and versions must be spelled exactly as the platform lists them.
+**Fix:** Pick a device and version that exist on the platform and copy the exact strings rather than guessing. Cross-check your `deviceName` and `platformVersion` against the [Appium desired capabilities reference](https://www.testmuai.com/support/docs/desired-capabilities-in-appium/). Real Android and iOS device names and versions must be spelled exactly as the platform lists them.
 
 ### Session times out or drops mid-run
 
@@ -145,7 +145,7 @@ Confirm the value is a boolean, not the string `"true"`, in clients that disting
 }
 ```
 
-`tunnelName` is only required when you run more than one named tunnel; a single default tunnel needs `tunnel: true` alone. For connection failures on the tunnel itself, see [Troubleshooting TestMu AI Tunnel](/support/docs/troubleshooting-lambda-tunnel/).
+`tunnelName` is only required when you run more than one named tunnel; a single default tunnel needs `tunnel: true` alone. For connection failures on the tunnel itself, see [Troubleshooting TestMu AI Tunnel](https://www.testmuai.com/support/docs/troubleshooting-lambda-tunnel/).
 
 ### TerminateApp command error
 
@@ -223,7 +223,7 @@ driver.executeScript("mobile: alert", Map.of(
 
 For details on the **settings[respectSystemAlerts]** capability, see the [Appium XCUITest driver troubleshooting guide](https://appium.github.io/appium-xcuitest-driver/11.17/troubleshooting/#interact-with-dialogs-managed-by-comapplespringboard).
 
-### Using WebView commands with the [`updateLanguageLocale`](/support/docs/list-of-supported-locales/#enabling-locales-and-language-via-hook) hook
+### Using WebView commands with the [`updateLanguageLocale`](https://www.testmuai.com/support/docs/list-of-supported-locales/#enabling-locales-and-language-via-hook) hook
 
 **Why it's needed:** The `lambda_executor: updateLanguageLocale` hook closes and relaunches the application for the changes to take effect, creating a new WebView context with a different process ID. However, Appium remains attached to the previous WebView context and its associated process ID because it does not automatically detect the application relaunch. As a result, subsequent WebView related commands may fail.
 

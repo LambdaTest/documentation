@@ -51,7 +51,7 @@ Add the `navigationMode` capability inside `lt:options`:
 
 - There is no `threeButton` value. To run in 3-button navigation, leave the capability out.
 - For browser automation, replace the `app` capability with `browserName`.
-- You can generate capabilities for your test requirements with the help of our inbuilt [**Capabilities Generator tool**](https://www.testmuai.com/capabilities-generator/). For more details, please refer to our guide on [**Desired Capabilities in Appium**](/support/docs/desired-capabilities-in-appium/).
+- You can generate capabilities for your test requirements with the help of our inbuilt [**Capabilities Generator tool**](https://www.testmuai.com/capabilities-generator/). For more details, please refer to our guide on [**Desired Capabilities in Appium**](https://www.testmuai.com/support/docs/desired-capabilities-in-appium/).
 
 ## What Changes in Gesture Mode
 

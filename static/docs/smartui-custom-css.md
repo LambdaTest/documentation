@@ -284,7 +284,7 @@ header, footer, nav { background: rgba(0,0,0,.45) !important; box-shadow: none !
 
 ## Additional Resources
 
-- [SmartUI CLI Documentation](/support/docs/smartui-cli/)
-- [SmartUI Configuration Options](/support/docs/smartui-cli/)
-- [Visual Regression Testing Guide](/support/docs/smart-visual-testing/)
-- [Layout Comparison Documentation](/support/docs/smartui-layout-testing/)
+- [SmartUI CLI Documentation](https://www.testmuai.com/support/docs/smartui-cli/)
+- [SmartUI Configuration Options](https://www.testmuai.com/support/docs/smartui-cli/)
+- [Visual Regression Testing Guide](https://www.testmuai.com/support/docs/smart-visual-testing/)
+- [Layout Comparison Documentation](https://www.testmuai.com/support/docs/smartui-layout-testing/)

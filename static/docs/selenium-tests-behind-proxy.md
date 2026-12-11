@@ -83,7 +83,7 @@ namespace TestSelenium3
 }
 ```
 
-Execute the above NUnit test scripts, and you can run your Selenium tests directly on the TestMu AI Selenium grid behind the proxy server. Proxy configuration is one of several network-level options; explore the full range of [Selenium automation capabilities](/support/docs/selenium-automation-capabilities/) to tune the rest of your session.
+Execute the above NUnit test scripts, and you can run your Selenium tests directly on the TestMu AI Selenium grid behind the proxy server. Proxy configuration is one of several network-level options; explore the full range of [Selenium automation capabilities](https://www.testmuai.com/support/docs/selenium-automation-capabilities/) to tune the rest of your session.
 
 ## Whitelist the Proxy
 
@@ -101,6 +101,6 @@ If you have any questions or require an additional information, you can contact 
 
 Continue with these related guides:
 
-- [Custom DNS Map](/support/docs/custom-dns-map/)
-- [Custom Headers](/support/docs/custom-headers/)
-- [Selenium Automation Capabilities](/support/docs/selenium-automation-capabilities/)
+- [Custom DNS Map](https://www.testmuai.com/support/docs/custom-dns-map/)
+- [Custom Headers](https://www.testmuai.com/support/docs/custom-headers/)
+- [Selenium Automation Capabilities](https://www.testmuai.com/support/docs/selenium-automation-capabilities/)

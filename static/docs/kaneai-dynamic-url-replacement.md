@@ -28,7 +28,7 @@ As a QA Engineer, you may need to run test cases on different environments (e.g.
 > This feature is applicable only for Web Tests
 
 ## Prerequisites
-You must have [created a test run for KaneAI Generated Tests](/support/docs/kaneai-hyperexecute-test-run-execution/).
+You must have [created a test run for KaneAI Generated Tests](https://www.testmuai.com/support/docs/kaneai-hyperexecute-test-run-execution/).
 
 ## How to Use Dynamic URL Replacement
 

@@ -2,9 +2,9 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-This page covers the **Java** runners of the HyperExecute YAML [Version 0.2](/support/docs/hyperexecute-yaml-version0.2/) `framework` field — the Maven and Gradle families. It documents which runners exist, where their discovery runs (local vs remote), which `discoveryType` values each supports, the Gradle-specific constraints, and complete sample configurations.
+This page covers the **Java** runners of the HyperExecute YAML [Version 0.2](https://www.testmuai.com/support/docs/hyperexecute-yaml-version0.2/) `framework` field — the Maven and Gradle families. It documents which runners exist, where their discovery runs (local vs remote), which `discoveryType` values each supports, the Gradle-specific constraints, and complete sample configurations.
 
-Shared v0.2 concepts and the full `framework` field reference live on the [YAML Version 0.2](/support/docs/hyperexecute-yaml-version0.2/) page.
+Shared v0.2 concepts and the full `framework` field reference live on the [YAML Version 0.2](https://www.testmuai.com/support/docs/hyperexecute-yaml-version0.2/) page.
 
 ## Supported Runners and Discovery Modes
 
@@ -233,7 +233,7 @@ framework:
 
 The framework feature caches by default — you do not need to specify any directories. **Maven** runners cache the entire `~/.m2` directory; **Gradle** runners cache `~/.gradle/caches`, so subsequent tasks run faster.
 
-Setting **both** [`cacheKey`](/support/docs/deep-dive-into-hyperexecute-yaml/#cachekey) and [`cacheDirectories`](/support/docs/deep-dive-into-hyperexecute-yaml/#cachedirectories) disables the default caching entirely and your configuration takes over.
+Setting **both** [`cacheKey`](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#cachekey) and [`cacheDirectories`](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#cachedirectories) disables the default caching entirely and your configuration takes over.
 
 Maven:
 

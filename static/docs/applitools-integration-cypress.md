@@ -72,6 +72,6 @@ Applitools compares the base image with this test and highlights the difference.
 
 Continue with the guides below to run and report on your Cypress tests on TestMu AI.
 
-- [Run your first Cypress test on TestMu AI](/support/docs/getting-started-with-cypress-testing/) sets up and executes your initial Cypress run on the cloud grid.
-- [Integrate the Cypress Dashboard with TestMu AI](/support/docs/integrate-testmu-with-cypress/) views and analyzes your Cypress results across both dashboards.
-- [Generate Mochawesome reports for Cypress](/support/docs/cypress-mochaawesome-report/) produces detailed reports for your Cypress test runs.
+- [Run your first Cypress test on TestMu AI](https://www.testmuai.com/support/docs/getting-started-with-cypress-testing/) sets up and executes your initial Cypress run on the cloud grid.
+- [Integrate the Cypress Dashboard with TestMu AI](https://www.testmuai.com/support/docs/integrate-testmu-with-cypress/) views and analyzes your Cypress results across both dashboards.
+- [Generate Mochawesome reports for Cypress](https://www.testmuai.com/support/docs/cypress-mochaawesome-report/) produces detailed reports for your Cypress test runs.

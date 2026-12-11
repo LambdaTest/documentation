@@ -436,18 +436,18 @@ for (String pdfPath : pdfPaths) {
 
 If you encounter issues not covered here:
 
-- Review the [Comprehensive Troubleshooting Guide](/support/docs/smartui-troubleshooting-guide) for detailed solutions
-- Check [PDF Comparison Overview](/support/docs/smartui-pdf-comparison) for PDF-specific information
-- See [PDF API Upload](/support/docs/smartui-pdf-api-upload) for alternative upload methods
+- Review the [Comprehensive Troubleshooting Guide](https://www.testmuai.com/support/docs/smartui-troubleshooting-guide) for detailed solutions
+- Check [PDF Comparison Overview](https://www.testmuai.com/support/docs/smartui-pdf-comparison) for PDF-specific information
+- See [PDF API Upload](https://www.testmuai.com/support/docs/smartui-pdf-api-upload) for alternative upload methods
 - Visit [TestMu AI Support](https://www.testmuai.com/support/docs/) for additional resources
 - Contact support at support@testmuai.com or use [24/7 Chat Support](https://www.testmuai.com/support/docs/)
 
 ## Additional Resources
 
-- [Comprehensive Troubleshooting Guide](/support/docs/smartui-troubleshooting-guide)
-- [PDF Comparison Overview](/support/docs/smartui-pdf-comparison)
-- [PDF API Upload](/support/docs/smartui-pdf-api-upload)
-- [PDF CLI Upload](/support/docs/smartui-pdf-cli-upload)
-- [Baseline Management](/support/docs/smartui-baseline-management)
-- [Running Your First Project](/support/docs/smartui-running-your-first-project)
+- [Comprehensive Troubleshooting Guide](https://www.testmuai.com/support/docs/smartui-troubleshooting-guide)
+- [PDF Comparison Overview](https://www.testmuai.com/support/docs/smartui-pdf-comparison)
+- [PDF API Upload](https://www.testmuai.com/support/docs/smartui-pdf-api-upload)
+- [PDF CLI Upload](https://www.testmuai.com/support/docs/smartui-pdf-cli-upload)
+- [Baseline Management](https://www.testmuai.com/support/docs/smartui-baseline-management)
+- [Running Your First Project](https://www.testmuai.com/support/docs/smartui-running-your-first-project)
 - [SmartUI API Documentation](https://www.testmuai.com/support/api-doc/)

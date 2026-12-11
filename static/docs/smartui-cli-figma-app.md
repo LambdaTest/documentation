@@ -13,7 +13,7 @@ The workflow has two halves. First you upload your Figma frames to SmartUI as th
 - Your TestMu AI Username and Access Key from the [Account Settings](https://accounts.lambdatest.com/security/username-accesskey) page
 - Figma Personal Access Token ([how to get one](https://help.figma.com/hc/en-us/articles/8085703771159-Manage-personal-access-tokens))
 - An Appium test suite for your app
-- Your app uploaded to the real device cloud so you have an `app_url`. See [Upload your app](/support/docs/upload-apps-on-real-device-cloud/)
+- Your app uploaded to the real device cloud so you have an `app_url`. See [Upload your app](https://www.testmuai.com/support/docs/upload-apps-on-real-device-cloud/)
 
 ## Understanding the Tokens and Credentials
 
@@ -168,7 +168,7 @@ curl -u "$LT_USERNAME:$LT_ACCESS_KEY" \
 -F "name=YourAppName"
 ```
 
-The response contains an `app_url` field, already in `lt://APP...` form, which is the value you pass as the `app` capability in the next step. For other upload options see [Upload your app](/support/docs/upload-apps-on-real-device-cloud/).
+The response contains an `app_url` field, already in `lt://APP...` form, which is the value you pass as the `app` capability in the next step. For other upload options see [Upload your app](https://www.testmuai.com/support/docs/upload-apps-on-real-device-cloud/).
 
 ### 7. Configure your Appium capabilities
 
@@ -376,25 +376,25 @@ If the message is `Invalid token` rather than a rate limit, the token itself is 
 
 If you encounter issues not covered here:
 
-- Review the [Comprehensive Troubleshooting Guide](/support/docs/smartui-troubleshooting-guide/) for detailed solutions
-- Check [Figma CLI Documentation](/support/docs/smartui-cli-figma/) for basic Figma workflows
-- Check [Figma-Web CLI Documentation](/support/docs/smartui-cli-figma-web/) for web comparison workflows
+- Review the [Comprehensive Troubleshooting Guide](https://www.testmuai.com/support/docs/smartui-troubleshooting-guide/) for detailed solutions
+- Check [Figma CLI Documentation](https://www.testmuai.com/support/docs/smartui-cli-figma/) for basic Figma workflows
+- Check [Figma-Web CLI Documentation](https://www.testmuai.com/support/docs/smartui-cli-figma-web/) for web comparison workflows
 - Visit [TestMu AI Support](https://www.testmuai.com/support/docs/) for additional resources
 - Contact support at support@testmuai.com or use [24/7 Chat Support](https://www.testmuai.com/support/docs/)
 
 ## Additional Resources
 
-- [Comprehensive Troubleshooting Guide](/support/docs/smartui-troubleshooting-guide/)
-- [Figma CLI Documentation](/support/docs/smartui-cli-figma/)
-- [Figma-Web CLI Documentation](/support/docs/smartui-cli-figma-web/)
-- [Appium Hooks Documentation](/support/docs/smartui-appium-hooks/)
-- [SmartUI Appium SDK](/support/docs/smartui-appium-sdk/)
-- [Upload your app to the real device cloud](/support/docs/upload-apps-on-real-device-cloud/)
-- [Baseline Management](/support/docs/smartui-baseline-management/)
-- [Running Your First Project](/support/docs/smartui-running-your-first-project/)
+- [Comprehensive Troubleshooting Guide](https://www.testmuai.com/support/docs/smartui-troubleshooting-guide/)
+- [Figma CLI Documentation](https://www.testmuai.com/support/docs/smartui-cli-figma/)
+- [Figma-Web CLI Documentation](https://www.testmuai.com/support/docs/smartui-cli-figma-web/)
+- [Appium Hooks Documentation](https://www.testmuai.com/support/docs/smartui-appium-hooks/)
+- [SmartUI Appium SDK](https://www.testmuai.com/support/docs/smartui-appium-sdk/)
+- [Upload your app to the real device cloud](https://www.testmuai.com/support/docs/upload-apps-on-real-device-cloud/)
+- [Baseline Management](https://www.testmuai.com/support/docs/smartui-baseline-management/)
+- [Running Your First Project](https://www.testmuai.com/support/docs/smartui-running-your-first-project/)
 - [SmartUI API Documentation](https://www.testmuai.com/support/api-doc/)
 - [How to generate a Figma token](https://help.figma.com/hc/en-us/articles/8085703771159-Manage-personal-access-tokens)
-- [SmartUI CLI Docs](/support/docs/smartui-cli/)
+- [SmartUI CLI Docs](https://www.testmuai.com/support/docs/smartui-cli/)
 - [Appium + SmartUI Node Sample](https://github.com/LambdaTest/smartui-appium-nodejs)
 
 **Run seamless visual comparisons between real device screenshots and Figma designs with SmartUI CLI. Start validating your mobile UI today!**

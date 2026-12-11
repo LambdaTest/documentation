@@ -7,7 +7,7 @@ Running **Espresso** tests sequentially can be laborious and time-intensive. Thi
 Furthermore, this document provides insights on executing Espresso Tests on real devices using the innovative **HyperExecute** platform. Designed with precision, HyperExecute stands out as a test orchestration solution, tailored to execute end-to-end tests at breakneck speed. To streamline its setup and configuration, a user-friendly `YAML` file is employed. Dive into this guide to make your testing process more agile and efficient.
 
 **Note**
-You can learn more about the HyperExecute portal and UI by going through our [Guided Walkthrough](/support/docs/hyperexecute-guided-walkthrough/) page. It contains all the relevant information that you need to optimize your testing process with HyperExecute.
+You can learn more about the HyperExecute portal and UI by going through our [Guided Walkthrough](https://www.testmuai.com/support/docs/hyperexecute-guided-walkthrough/) page. It contains all the relevant information that you need to optimize your testing process with HyperExecute.
 
 ## Objectives
 
@@ -348,10 +348,10 @@ framework:
 
 To download these artifacts in your local machine, you can pass the `--download-artifacts` and `--download-report` flag with the CLI command to execute the tests as shown in the next step.
 
-> Learn more about it in the [HyperExecute Espresso Documentation](/support/docs/hyperexecute-espresso-testing/)
+> Learn more about it in the [HyperExecute Espresso Documentation](https://www.testmuai.com/support/docs/hyperexecute-espresso-testing/)
 
 ## Additional Links
 
-- [Advanced Configuration for Capabilities](/support/docs/desired-capabilities-in-appium/)
-- [How to test locally hosted apps](/support/docs/testing-locally-hosted-pages/)
-- [How to integrate TestMu AI with CI/CD](/support/docs/integrations-with-ci-cd-tools/)
+- [Advanced Configuration for Capabilities](https://www.testmuai.com/support/docs/desired-capabilities-in-appium/)
+- [How to test locally hosted apps](https://www.testmuai.com/support/docs/testing-locally-hosted-pages/)
+- [How to integrate TestMu AI with CI/CD](https://www.testmuai.com/support/docs/integrations-with-ci-cd-tools/)

@@ -11,8 +11,8 @@ TestMu AI Analytics uses Failure Categorization AI to classify test failures int
 3. You should add the `remark` capability in your test script to enable the Failure Categorization AI. The `remark` capability is used to add comments or notes to the test execution data. This helps in providing additional context to the AI model and improves the accuracy of the failure categorization.
 
 Here is the link to the documentation for the remark capability:
-* [Web Automation](/support/docs/appium-testmu-hooks/#adding-custom-status--remark)
-* [App Automation](/support/docs/appium-testmu-hooks/#adding-custom-status--remark)
+* [Web Automation](https://www.testmuai.com/support/docs/appium-testmu-hooks/#adding-custom-status--remark)
+* [App Automation](https://www.testmuai.com/support/docs/appium-testmu-hooks/#adding-custom-status--remark)
 
 4. You should have at least one test failure in your test execution data. The AI model requires a minimum of one test failure to categorize the failures. If there are no test failures, the AI model will not be able to categorize the failures.
 5. You should have access to the TestMu AI Insights platform.
@@ -33,7 +33,7 @@ For the first failure as a user you will need to select the type of failure from
 
 Once the user selects the category for the first failure, the AI model will learn from the user's selection and will automatically categorize the subsequent failures based on the user's selection. This helps in reducing the manual effort required to categorize the failures and improves the overall efficiency of the test automation process.
 
-Failures can also be categorized for individual test cases. See [Failure categories for test cases](/support/docs/analytics-build-insights-test-cases/#failure-categories-for-test-cases).
+Failures can also be categorized for individual test cases. See [Failure categories for test cases](https://www.testmuai.com/support/docs/analytics-build-insights-test-cases/#failure-categories-for-test-cases).
 
 ## How will the Failure Categorization AI help you?
 

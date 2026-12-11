@@ -58,7 +58,7 @@ To know more about Real-time Testing, refer to the documentation [Real Time Brow
 
 Screenshot testing through the Slack App has been deprecated and is no longer available. This includes both the **Run Screenshot Test** button flow and the earlier `/screenshot` slash command.
 
-To capture screenshots of a URL, use [Web Scanner](/support/docs/web-scanner-getting-started/) instead, which runs Visual UI scans across browsers and viewports.
+To capture screenshots of a URL, use [Web Scanner](https://www.testmuai.com/support/docs/web-scanner-getting-started/) instead, which runs Visual UI scans across browsers and viewports.
 
 ## Removing/Uninstalling The Slack App
 

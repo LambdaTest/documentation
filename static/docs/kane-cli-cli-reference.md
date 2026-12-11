@@ -52,7 +52,7 @@ kane-cli run "<objective>" [options]
 | `--os-version <version>` | The device's OS version, for example `14` or `17.5`. On its own, it matches any device running that version | Config value |
 | `--app <path\|APPid>` | The app under test. A build (emulator `.apk`, simulator `.zip`) or an uploaded app id | Config value. Required for every mobile run |
 
-On the `desktop` target, the device flags and `--app` are ignored. See [Mobile Testing](/support/docs/kane-cli-mobile/) for setup.
+On the `desktop` target, the device flags and `--app` are ignored. See [Mobile Testing](https://www.testmuai.com/support/docs/kane-cli-mobile/) for setup.
 
 ### `kane-cli doctor`
 
@@ -63,7 +63,7 @@ kane-cli doctor --target emulator              # required checks, each with a fi
 kane-cli doctor --target simulator --install   # install the test tooling Kane CLI manages
 ```
 
-`doctor` prints one line per required check, each with a fix. Run `kane-cli login` before `--install`. See [Mobile Testing](/support/docs/kane-cli-mobile/).
+`doctor` prints one line per required check, each with a fix. Run `kane-cli login` before `--install`. See [Mobile Testing](https://www.testmuai.com/support/docs/kane-cli-mobile/).
 
 ### `kane-cli devices list`
 
@@ -74,7 +74,7 @@ kane-cli devices list --target emulator             # the emulators on this mach
 kane-cli devices list --target simulator --remote   # the simulators the cloud grid can provision
 ```
 
-See [Remote Runs](/support/docs/kane-cli-remote-execution/) for the grid catalog.
+See [Remote Runs](https://www.testmuai.com/support/docs/kane-cli-remote-execution/) for the grid catalog.
 
 ### `kane-cli apps list`
 
@@ -96,7 +96,7 @@ kane-cli login [--profile <name>]
 kane-cli login --username <user> --access-key <key> [--profile <name>]
 ```
 
-See [Authentication](/support/docs/kane-cli-authentication/) for details on profiles and auth methods.
+See [Authentication](https://www.testmuai.com/support/docs/kane-cli-authentication/) for details on profiles and auth methods.
 
 ### `kane-cli logout`
 
@@ -134,7 +134,7 @@ kane-cli profiles switch <name>  # Switch the active profile
 kane-cli profiles delete <name>  # Delete a profile
 ```
 
-See [Authentication: Profiles](/support/docs/kane-cli-authentication/#profiles) for details.
+See [Authentication: Profiles](https://www.testmuai.com/support/docs/kane-cli-authentication/#profiles) for details.
 
 ### `kane-cli config`
 
@@ -155,7 +155,7 @@ kane-cli config set-app <path|APPid>       # Set default app under test for mobi
 
 Commands without arguments (`chrome-profile`, `project`, `folder`) launch an interactive picker UI. AI agents cannot run these. Ask the user to run them directly.
 
-See [Configuration](/support/docs/kane-cli-configuration/) for the full settings reference.
+See [Configuration](https://www.testmuai.com/support/docs/kane-cli-configuration/) for the full settings reference.
 
 ### `kane-cli feedback`
 
@@ -225,7 +225,7 @@ kane-cli feedback \
 | `code_export.language` | `python` | `--code-language` flag |
 | `code_export.skip_validation` | `true` | TUI menu or `--skip-code-validation` flag |
 
-Settings are stored at `~/.testmuai/kaneai/tui-config.json`. See [Configuration](/support/docs/kane-cli-configuration/) for details.
+Settings are stored at `~/.testmuai/kaneai/tui-config.json`. See [Configuration](https://www.testmuai.com/support/docs/kane-cli-configuration/) for details.
 
 ## Directory Structure
 

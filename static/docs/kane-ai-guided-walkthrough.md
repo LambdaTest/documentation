@@ -2,9 +2,9 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-This guided walkthrough will help you understand the various components and features available, ensuring you can efficiently navigate and use the platform for managing your automated tests after you have successfully [run your first test](/support/docs/kane-ai-web-test/).
+This guided walkthrough will help you understand the various components and features available, ensuring you can efficiently navigate and use the platform for managing your automated tests after you have successfully [run your first test](https://www.testmuai.com/support/docs/kane-ai-web-test/).
 
-> Navigate to the [Test Manager](https://www.testmuai.com/login/?redirectTo=https://test-manager.lambdatest.com/projects) and [select your project and folder](/support/docs/kane-ai-web-test/#step-3-save-your-test-case) into which you have saved your tests to manage your tests.
+> Navigate to the [Test Manager](https://www.testmuai.com/login/?redirectTo=https://test-manager.lambdatest.com/projects) and [select your project and folder](https://www.testmuai.com/support/docs/kane-ai-web-test/#step-3-save-your-test-case) into which you have saved your tests to manage your tests.
 
 ## Projects Page
 All the Test Cases generated are accessible from the Test Manager page in the Test Cases section. Each of the Test Case has a unique `Test Case ID` and `Labels` to uniquely identify them. The top section displays the project name, number of Test Cases in that particular project folder, Test Plans, Builds and its creation details.
@@ -23,7 +23,7 @@ The test case dashboard provides a comprehensive view of a specific test case, i
 - **Created:** When was the test case created.
 - **Description:** A brief overview of the test case's purpose and steps.
 - **Steps Performed:** List of all the steps performed during that session.
-- **HyperExecute:** This button will trigger your steps to the [HyperExecute](/support/docs/getting-started-with-hyperexecute/).
+- **HyperExecute:** This button will trigger your steps to the [HyperExecute](https://www.testmuai.com/support/docs/getting-started-with-hyperexecute/).
 - **Edit Test Steps:** This button will open the playground where you can edit your test cases.
 
 ### Code

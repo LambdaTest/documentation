@@ -32,5 +32,5 @@ Users with dyslexia and other reading disabilities use custom text spacing to im
 
 ## Related docs
 
-- [Web Rule Repository](/support/docs/accessibility-web-rule-repository/)
-- [Accessibility Issue Remediation Guide](/support/docs/accessibility-issue-remediation-guide/)
+- [Web Rule Repository](https://www.testmuai.com/support/docs/accessibility-web-rule-repository/)
+- [Accessibility Issue Remediation Guide](https://www.testmuai.com/support/docs/accessibility-issue-remediation-guide/)

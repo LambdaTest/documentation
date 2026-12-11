@@ -5,7 +5,7 @@
 Run Lettuce tests on the TestMu AI cloud grid. This guide covers setup, running a sample test, configuring capabilities, and testing locally hosted pages.
 
 **Deprecated Framework**
-Lettuce has not been updated since 2016 and only supports Python 2. Consider migrating to [Behave](/support/docs/python-with-selenium-running-python-automation-scripts-on-testmu-selenium-grid/?framework=behave) or [PyTest](/support/docs/python-with-selenium-running-python-automation-scripts-on-testmu-selenium-grid/?framework=pytest). This guide is maintained for existing users.
+Lettuce has not been updated since 2016 and only supports Python 2. Consider migrating to [Behave](https://www.testmuai.com/support/docs/python-with-selenium-running-python-automation-scripts-on-testmu-selenium-grid/?framework=behave) or [PyTest](https://www.testmuai.com/support/docs/python-with-selenium-running-python-automation-scripts-on-testmu-selenium-grid/?framework=pytest). This guide is maintained for existing users.
 
 **Sample repo**
 All the code used in this guide is available in the sample repository.

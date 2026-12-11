@@ -118,7 +118,7 @@ Admins can define **org‑wide controls** to prevent unexpected consumption:
 
 |  | Sub-organization budget | Group budget |
 |--|-------------------------|--------------|
-| What it does | Reserves credits for a [sub-organization](/support/docs/sub-organizations/) | Caps what a [group](/support/docs/group-management/) can spend |
+| What it does | Reserves credits for a [sub-organization](https://www.testmuai.com/support/docs/sub-organizations/) | Caps what a [group](https://www.testmuai.com/support/docs/group-management/) can spend |
 | Do credits move? | **Yes.** They are carved out of the organization balance | **No.** Credits stay in the organization balance |
 | Where the team spends from | Its own reserved balance | The organization balance |
 | Shown on Overview as | **Reserved for Sub-Org.** | Nothing |
@@ -201,7 +201,7 @@ Below are the currently supported features and how they consume credits.
 
 ### SmartUI Visual AI
 
-TestMu AI **SmartUI Visual AI** simulates human perception for visual regression. Rather than flagging every pixel change, it highlights **meaningful, human‑relevant** differences between baseline and new screenshots. [Learn more](/support/docs/smartui-visual-ai/).
+TestMu AI **SmartUI Visual AI** simulates human perception for visual regression. Rather than flagging every pixel change, it highlights **meaningful, human‑relevant** differences between baseline and new screenshots. [Learn more](https://www.testmuai.com/support/docs/smartui-visual-ai/).
 
 #### How credits are consumed?
 
@@ -220,7 +220,7 @@ TestMu AI **SmartUI Visual AI** simulates human perception for visual regression
 
 ### SmartUI AI Build Summary
 
-TestMu AI **SmartUI AI Build Summary** analyzes the changed screenshots of a build with AI and generates one build-level report: a risk score, every change classified by type, and similar changes grouped across screenshots. [Learn more](/support/docs/smartui-ai-build-summary/).
+TestMu AI **SmartUI AI Build Summary** analyzes the changed screenshots of a build with AI and generates one build-level report: a risk score, every change classified by type, and similar changes grouped across screenshots. [Learn more](https://www.testmuai.com/support/docs/smartui-ai-build-summary/).
 
 #### How credits are consumed
 
@@ -244,7 +244,7 @@ TestMu AI **SmartUI AI Build Summary** analyzes the changed screenshots of a bui
 
 ### AI Test Case Generator
 
-The **AI Test Case Generator** converts diverse inputs (text, PDFs, audio, videos, images, Jira tickets, and more) into **structured, contextual test cases**, accelerating authoring while improving coverage. [Learn more](/support/docs/generate-test-cases-with-ai/).
+The **AI Test Case Generator** converts diverse inputs (text, PDFs, audio, videos, images, Jira tickets, and more) into **structured, contextual test cases**, accelerating authoring while improving coverage. [Learn more](https://www.testmuai.com/support/docs/generate-test-cases-with-ai/).
 
 #### How credits are consumed
 
@@ -270,7 +270,7 @@ The AI Test Case Generator includes a **Conversational Layer** that lets you ref
 
 ### Test Case Deduplication
 
-The **duplicate scan** in Test Manager finds test cases that already exist in your repository more than once, groups them by similarity, and lets you review and delete the duplicates you no longer need. [Learn more](/support/docs/test-case-deduplication/).
+The **duplicate scan** in Test Manager finds test cases that already exist in your repository more than once, groups them by similarity, and lets you review and delete the duplicates you no longer need. [Learn more](https://www.testmuai.com/support/docs/test-case-deduplication/).
 
 #### How credits are consumed
 
@@ -283,7 +283,7 @@ The **duplicate scan** in Test Manager finds test cases that already exist in yo
 
 ### KaneAI Authoring
 
-**KaneAI** lets you author and edit automated tests in natural language. With the new pricing model, **authoring is metered in credits** — a single subscription plus a single credit balance covers each step you generate or edit, along with any remote browser or real‑device time and AI assists (vision validation, auto‑heal). [Learn more](/support/docs/getting-started-with-kane-ai/).
+**KaneAI** lets you author and edit automated tests in natural language. With the new pricing model, **authoring is metered in credits** — a single subscription plus a single credit balance covers each step you generate or edit, along with any remote browser or real‑device time and AI assists (vision validation, auto‑heal). [Learn more](https://www.testmuai.com/support/docs/getting-started-with-kane-ai/).
 
 #### How credits are consumed
 

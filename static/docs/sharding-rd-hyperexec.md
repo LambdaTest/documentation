@@ -7,7 +7,7 @@ Generally the XCUI tests are run in sequence which is a time taking process. Thi
 This document will cover how to execute **XCUI Tests** on real devices with **HyperExecute**. HyperExecute is a smart test orchestration platform to run end-to-end tests at the fastest speed possible. HyperExecute is configured using a YAML file.
 
 **Note**
-You can learn more about the HyperExecute portal and UI by going through our [Guided Walkthrough](/support/docs/hyperexecute-guided-walkthrough/) page. It contains all the relevant information that you need to optimise your testing process with HyperExecute.
+You can learn more about the HyperExecute portal and UI by going through our [Guided Walkthrough](https://www.testmuai.com/support/docs/hyperexecute-guided-walkthrough/) page. It contains all the relevant information that you need to optimise your testing process with HyperExecute.
 
 ## Objectives
 
@@ -61,7 +61,7 @@ Response of above cURL will be a **JSON** object containing the `App URL` of the
 
 1. Firstly, create a folder on your local.
 2. Download the HyperExecute CLI file and put it under this folder. You may download HyperExecute CLI from either of the following ways:
-- Download it from our HyperExecute documentation page [here](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/), or
+- Download it from our HyperExecute documentation page [here](https://www.testmuai.com/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/), or
 - "Get Started" through HyperExecute [onboarding](https://www.testmuai.com/login/?redirectTo=https://hyperexecute.lambdatest.com/quickstart) and download the CLI.
 3. Refer to the sample `.ipa` files and `.yaml` file given below. Put all of them under this folder.
 - [ProverbialTest.ipa](https://prod-mobile-artefacts.lambdatest.com/assets/docs/ProverbialTest.ipa)
@@ -235,7 +235,7 @@ filters:
 This example will run only the 2 classes & one test as mentioned from the TestSuite.
 
 ## XCTestPlan in Sharding
-To implement the XCTestPlan in Sharding, add the `xctestplan` flag along with `app` and `testSuite` in the [framework](/support/docs/hyperexecute-yaml-version0.2/#framework) flag as shown below:
+To implement the XCTestPlan in Sharding, add the `xctestplan` flag along with `app` and `testSuite` in the [framework](https://www.testmuai.com/support/docs/hyperexecute-yaml-version0.2/#framework) flag as shown below:
 
 ```yaml
 framework:
@@ -246,9 +246,9 @@ framework:
     "xctestplan" : "lt://YOUR_XC_TEST_PLAN_ID" #only when you want to use XCTestPlan
 ```
 
-> Refer the documentation to learn how to use [XCTestPlan feature](/support/docs/xctestplan/).
+> Refer the documentation to learn how to use [XCTestPlan feature](https://www.testmuai.com/support/docs/xctestplan/).
 
 ## Additional Links
-- [Advanced Configuration for Capabilities](/support/docs/desired-capabilities-in-appium/)
-- [How to test locally hosted apps](/support/docs/testing-locally-hosted-pages/)
-- [How to integrate TestMu AI with CI/CD](/support/docs/integrations-with-ci-cd-tools/)
+- [Advanced Configuration for Capabilities](https://www.testmuai.com/support/docs/desired-capabilities-in-appium/)
+- [How to test locally hosted apps](https://www.testmuai.com/support/docs/testing-locally-hosted-pages/)
+- [How to integrate TestMu AI with CI/CD](https://www.testmuai.com/support/docs/integrations-with-ci-cd-tools/)

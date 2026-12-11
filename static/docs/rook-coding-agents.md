@@ -4,7 +4,7 @@
 
 The Rook skill teaches a coding assistant to use Rook CLI to test an AI agent in your repository. You describe the testing goal; the assistant follows Rook's setup, execution, permission, and evidence workflow. You still review the target, spending, and real-world effects before execution.
 
-The skill is **not** the Rook executable, an editor extension, or a Rook MCP server. Install the [public CLI](/support/docs/rook-installation/) separately. Testing the coding assistant itself also requires a suitable agent profile; installing this skill alone does not configure that target.
+The skill is **not** the Rook executable, an editor extension, or a Rook MCP server. Install the [public CLI](https://www.testmuai.com/support/docs/rook-installation/) separately. Testing the coding assistant itself also requires a suitable agent profile; installing this skill alone does not configure that target.
 
 ## Choose Your Client
 
@@ -12,16 +12,16 @@ Each page includes its own installation, discovery check, first prompt, troubles
 
 | Client | Setup provided here | Skill location |
 | --- | --- | --- |
-| [Claude Code](/support/docs/rook-claude-code/) | Rook npm skill installer | `~/.claude/skills/rook/` |
-| [Codex CLI](/support/docs/rook-codex/) | Rook npm skill installer | `~/.agents/skills/rook/` |
-| [Gemini CLI](/support/docs/rook-gemini-cli/) | Rook npm skill installer | `~/.gemini/skills/rook/` |
-| [GitHub Copilot CLI](/support/docs/rook-copilot-cli/) | Public skill in a project directory | `.github/skills/rook/` |
-| [OpenCode](/support/docs/rook-opencode/) | Public skill in a project directory | `.opencode/skills/rook/` |
-| [Cursor CLI](/support/docs/rook-cursor-cli/) | Public skill in a project directory | `.cursor/skills/rook/` |
-| [Antigravity CLI](/support/docs/rook-antigravity-cli/) | Public skill in a project directory | `.agents/skills/rook/` |
-| [VS Code with GitHub Copilot](/support/docs/rook-vscode/) | Public skill in a project directory | `.github/skills/rook/` |
-| [Windsurf Cascade](/support/docs/rook-windsurf/) | Public skill in a project directory | `.windsurf/skills/rook/` |
-| [Antigravity IDE](/support/docs/rook-antigravity-ide/) | Public skill in a project directory | `.agents/skills/rook/` |
+| [Claude Code](https://www.testmuai.com/support/docs/rook-claude-code/) | Rook npm skill installer | `~/.claude/skills/rook/` |
+| [Codex CLI](https://www.testmuai.com/support/docs/rook-codex/) | Rook npm skill installer | `~/.agents/skills/rook/` |
+| [Gemini CLI](https://www.testmuai.com/support/docs/rook-gemini-cli/) | Rook npm skill installer | `~/.gemini/skills/rook/` |
+| [GitHub Copilot CLI](https://www.testmuai.com/support/docs/rook-copilot-cli/) | Public skill in a project directory | `.github/skills/rook/` |
+| [OpenCode](https://www.testmuai.com/support/docs/rook-opencode/) | Public skill in a project directory | `.opencode/skills/rook/` |
+| [Cursor CLI](https://www.testmuai.com/support/docs/rook-cursor-cli/) | Public skill in a project directory | `.cursor/skills/rook/` |
+| [Antigravity CLI](https://www.testmuai.com/support/docs/rook-antigravity-cli/) | Public skill in a project directory | `.agents/skills/rook/` |
+| [VS Code with GitHub Copilot](https://www.testmuai.com/support/docs/rook-vscode/) | Public skill in a project directory | `.github/skills/rook/` |
+| [Windsurf Cascade](https://www.testmuai.com/support/docs/rook-windsurf/) | Public skill in a project directory | `.windsurf/skills/rook/` |
+| [Antigravity IDE](https://www.testmuai.com/support/docs/rook-antigravity-ide/) | Public skill in a project directory | `.agents/skills/rook/` |
 
 The first three are explicit targets of the [public Rook skill installer](https://github.com/LambdaTest/rook/tree/main/skill-installer). The other guides use the clients' documented Agent Skills compatibility; they do not add new installer flags or imply a live certification of every client/version. Their pages link the corresponding vendor documentation.
 
@@ -35,7 +35,7 @@ npx @testmuai/rook-skill@latest
 
 This installs for Claude Code, Codex, and Gemini CLI under your home directory. To avoid installing all three, follow the selected client's page and use its `--agent` flag. `@latest` installs the current skill package. Its version is independent of the CLI's and can trail it. Compare `rook --version` with the [CLI releases](https://github.com/LambdaTest/rook/releases) and the skill's [npm page](https://www.npmjs.com/package/@testmuai/rook-skill).
 
-On Windows, complete [Rook's native setup](/support/docs/rook-installation/#windows) first and use `npx.cmd` for the installer in PowerShell. Each coding client has its own platform requirements. The manual-copy recipes and CI examples in these docs use Bash; run them in a supported Bash environment such as WSL, keeping the client and skill in that same environment.
+On Windows, complete [Rook's native setup](https://www.testmuai.com/support/docs/rook-installation/#windows) first and use `npx.cmd` for the installer in PowerShell. Each coding client has its own platform requirements. The manual-copy recipes and CI examples in these docs use Bash; run them in a supported Bash environment such as WSL, keeping the client and skill in that same environment.
 
 For a team-scoped installation or another compatible client, copy the complete `skill-installer/skills` bundle from [LambdaTest/rook](https://github.com/LambdaTest/rook/tree/main/skill-installer/skills), including `references/`. The individual guides provide non-overwriting, revision-pinned examples. Do not substitute a similarly named skill from an unrelated repository.
 
@@ -83,7 +83,7 @@ testing, explain costs and possible target writes and wait for my approval.
 After approval, validate with a reply-only goal and show the observed response.
 ```
 
-A profile is how Rook reaches the agent. Only `execute` is required; add other hooks when your target needs them. Profile creation and repair can make real test calls before any scenario run. A reply-only goal reduces risk but does not sandbox the target. Check that execution returned an agent reply and that the claimed evidence capabilities were actually observed. See [profile and hook contracts](/support/docs/rook-profiles-and-hooks/) for implementation details.
+A profile is how Rook reaches the agent. Only `execute` is required; add other hooks when your target needs them. Profile creation and repair can make real test calls before any scenario run. A reply-only goal reduces risk but does not sandbox the target. Check that execution returned an agent reply and that the claimed evidence capabilities were actually observed. See [profile and hook contracts](https://www.testmuai.com/support/docs/rook-profiles-and-hooks/) for implementation details.
 
 ### 4. Generate and Review Scenarios
 
@@ -110,7 +110,7 @@ including failures or partial results. Do not retry or run paid RCA automaticall
 
 For a private rehearsal, replace the entire sentence beginning “I want a shared result” with “Keep this run local-only; do not sync or publish it.” That selects a deliberate local run (`rook run --local`; `--test` before 0.1.29), which will not appear on the hosted timeline. Do not silently switch to local-only execution after a sync failure.
 
-The assistant's permissions and Rook's tool grants are separate. Keep both in place and prefer narrowly scoped grants. Approval to inspect is not approval to spend credits or invoke the target. The client's model usage is separate from Agent Assurance credits, and a prompt is **not a hard spending cap**; see [permissions and safety](/support/docs/rook-permissions-and-safety/).
+The assistant's permissions and Rook's tool grants are separate. Keep both in place and prefer narrowly scoped grants. Approval to inspect is not approval to spend credits or invoke the target. The client's model usage is separate from Agent Assurance credits, and a prompt is **not a hard spending cap**; see [permissions and safety](https://www.testmuai.com/support/docs/rook-permissions-and-safety/).
 
 ## Review the Actual Result {#review-the-actual-result}
 
@@ -164,10 +164,10 @@ Use these follow-ups in the same conversation after checking the project, agent,
 | Find the next step | “Use the rook skill to inspect readiness and explain what is blocking progress. If Rook's paid question-answering operation would help, ask before using it. Do not execute a suggested command automatically.” | A state-based recommendation. The skill's chat workflow is not the same as calling paid `rook ask`. |
 | Prepare a support report | “Use the rook skill to diagnose this saved failure without rerunning it. Prepare a report with CLI version, OS, run/scenario IDs, and relevant evidence. If needed, export logs locally for my review; do not upload them.” | Review/redact logs before sharing. Never include home credentials or session transcripts; a verdict dispute needs the criterion and cited evidence. |
 | Review an update | “Check my installed Rook version against the public release and identify relevant changes. Propose an update only if needed; ask before changing the installation. Check the skill version separately.” | A reviewed compatibility plan; a different version alone does not require an update or paid probe. |
-| Add CI/CD | “Use the rook skill to turn this reviewed suite into a pipeline for my CI platform. Keep discovery and generation out of the gate, preserve evidence, and show the proposed files and secret names. Do not push, trigger, or deploy.” | Review the diff and verdict policy before enabling the job. Follow the prompt-led [CI/CD guide](/support/docs/agent-assurance-ci-cd/) for platform-specific steps. |
+| Add CI/CD | “Use the rook skill to turn this reviewed suite into a pipeline for my CI platform. Keep discovery and generation out of the gate, preserve evidence, and show the proposed files and secret names. Do not push, trigger, or deploy.” | Review the diff and verdict policy before enabling the job. Follow the prompt-led [CI/CD guide](https://www.testmuai.com/support/docs/agent-assurance-ci-cd/) for platform-specific steps. |
 
 These workflows follow the [public Rook skill](https://github.com/LambdaTest/rook/blob/main/skill-installer/skills/SKILL.md) and its [bundled references](https://github.com/LambdaTest/rook/tree/main/skill-installer/skills/references). They describe requests the assistant can carry out with the installed CLI and your permissions, not guarantees that every request will succeed in every environment.
 
 ## Take the Reviewed Suite into CI/CD
 
-Ask your assistant to prepare [GitHub Actions](/support/docs/rook-github-actions/), [Jenkins](/support/docs/rook-jenkins/), or [Argo CD](/support/docs/rook-argocd/) using the same reviewed profiles and scenarios. Each guide starts with prompts for authoring and reviewing the integration, then shows the files the runner executes. A coding assistant and skill installer are not required on the runner.
+Ask your assistant to prepare [GitHub Actions](https://www.testmuai.com/support/docs/rook-github-actions/), [Jenkins](https://www.testmuai.com/support/docs/rook-jenkins/), or [Argo CD](https://www.testmuai.com/support/docs/rook-argocd/) using the same reviewed profiles and scenarios. Each guide starts with prompts for authoring and reviewing the integration, then shows the files the runner executes. A coding assistant and skill installer are not required on the runner.

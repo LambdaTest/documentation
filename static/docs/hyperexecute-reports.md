@@ -5,7 +5,7 @@
 Reports provide summarized job information, including status counts and links to tests. You can generate and download detailed reports at the end of job execution that helps you analyze the outcome of your tests based on your framework.
 
 **note**
-Refer to this detailed [Job Reports](/support/docs/hyperexecute-job-reports/) page to learn more about the types of reports being offered and how to configure them.
+Refer to this detailed [Job Reports](https://www.testmuai.com/support/docs/hyperexecute-job-reports/) page to learn more about the types of reports being offered and how to configure them.
 
 ## Steps to Generate and Download Reports
 
@@ -34,7 +34,7 @@ partialReports:
 Here is the sample report generated.
 
 ## Generate Multiple Reports
-If you want to generate multiple reports of different types [supported by HyperExecute](/support/docs/hyperexecute-job-reports/), simply add the required specifications in the `partialReports` field as shown below:
+If you want to generate multiple reports of different types [supported by HyperExecute](https://www.testmuai.com/support/docs/hyperexecute-job-reports/), simply add the required specifications in the `partialReports` field as shown below:
 
 ```yaml
 partialReports:
@@ -70,4 +70,4 @@ plugin = {
 ```
 
 **On-premise deployments**
-On-prem, open reports from your organization's own HyperExecute dashboard, not the public dashboard link on this page. When you download reports with the CLI, keep `--onprem-host` in the command so the CLI talks to your deployment. See the [On-Premise User Guide](/support/docs/hyperexecute-on-premise-user-guide/#step-8-review-results-and-rerun-failures).
+On-prem, open reports from your organization's own HyperExecute dashboard, not the public dashboard link on this page. When you download reports with the CLI, keep `--onprem-host` in the command so the CLI talks to your deployment. See the [On-Premise User Guide](https://www.testmuai.com/support/docs/hyperexecute-on-premise-user-guide/#step-8-review-results-and-rerun-failures).

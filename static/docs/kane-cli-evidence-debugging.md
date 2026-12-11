@@ -45,7 +45,7 @@ unzip -p <execution_id>.evidence tests/<test-id>/result.yaml
 
 ## When the pack itself looks wrong
 
-If a pack will not open, run [`kane-cli evidence validate`](/support/docs/kane-cli-evidence-validate/). An unsealed pack, for example from a run that was killed hard, is checked for structure only and can still report valid. A truncated pack cannot be read at all. Either way the session directory still holds that run's pack:
+If a pack will not open, run [`kane-cli evidence validate`](https://www.testmuai.com/support/docs/kane-cli-evidence-validate/). An unsealed pack, for example from a run that was killed hard, is checked for structure only and can still report valid. A truncated pack cannot be read at all. Either way the session directory still holds that run's pack:
 
 ```text
 ~/.testmuai/kaneai/sessions/<session-id>/evidence/
@@ -53,5 +53,5 @@ If a pack will not open, run [`kane-cli evidence validate`](/support/docs/kane-c
 
 ## Next steps
 
-- [Pack structure](/support/docs/kane-cli-evidence-pack-structure/) — where each artifact lives.
-- [Validating packs](/support/docs/kane-cli-evidence-validate/) — check a suspect pack.
+- [Pack structure](https://www.testmuai.com/support/docs/kane-cli-evidence-pack-structure/) — where each artifact lives.
+- [Validating packs](https://www.testmuai.com/support/docs/kane-cli-evidence-validate/) — check a suspect pack.

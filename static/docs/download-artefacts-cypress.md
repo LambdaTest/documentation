@@ -11,7 +11,7 @@ This guide uses the TestMu AI [sample Cypress Cloud repository](https://github.c
 
 ## Download Artefacts From the TestMu AI Cloud Machine
 
-These steps assume you have already run a Cypress test on TestMu AI. If you have not, see [how to run your first Cypress test](/support/docs/getting-started-with-cypress-testing/) first, then return here to fetch its artefacts.
+These steps assume you have already run a Cypress test on TestMu AI. If you have not, see [how to run your first Cypress test](https://www.testmuai.com/support/docs/getting-started-with-cypress-testing/) first, then return here to fetch its artefacts.
 
 ### Update the TestMu AI Cypress CLI
 
@@ -62,6 +62,6 @@ Each file is named with the `session_id` combined with the browser name, browser
 
 Continue with the guides below to configure and debug your Cypress runs on TestMu AI.
 
-- [Configure Cypress run settings](/support/docs/run-settings/) covers the downloads capability, the sync flag, and every other run option.
-- [Run Cypress tests with private dependencies](/support/docs/private-dependencies-cypress/) handles tests that install from a private registry.
-- [Reference the Cypress CLI commands](/support/docs/cypress-cli-commands/) documents `generate-report` and the other commands used here.
+- [Configure Cypress run settings](https://www.testmuai.com/support/docs/run-settings/) covers the downloads capability, the sync flag, and every other run option.
+- [Run Cypress tests with private dependencies](https://www.testmuai.com/support/docs/private-dependencies-cypress/) handles tests that install from a private registry.
+- [Reference the Cypress CLI commands](https://www.testmuai.com/support/docs/cypress-cli-commands/) documents `generate-report` and the other commands used here.

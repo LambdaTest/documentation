@@ -97,7 +97,7 @@ This structure provides logical groupings for different aspects of API testing w
 
 For file-based import and response validation, use these guides:
 
-- [Bulk API Import](/support/docs/kaneai-bulk-api-import/): Import Postman collections or OpenAPI specifications, map variables from optional environment files, and add header assertions to the imported APIs.
-- [API Response Assertions](/support/docs/kaneai-api-response-assertions/): Check response values with JSONPath or validate a response against a JSON Schema.
+- [Bulk API Import](https://www.testmuai.com/support/docs/kaneai-bulk-api-import/): Import Postman collections or OpenAPI specifications, map variables from optional environment files, and add header assertions to the imported APIs.
+- [API Response Assertions](https://www.testmuai.com/support/docs/kaneai-api-response-assertions/): Check response values with JSONPath or validate a response against a JSON Schema.
 
-To validate network requests made by the application during UI interactions, see [Network Logs Assertions](/support/docs/kane-ai-network-assertions/).
+To validate network requests made by the application during UI interactions, see [Network Logs Assertions](https://www.testmuai.com/support/docs/kane-ai-network-assertions/).

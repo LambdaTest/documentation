@@ -48,5 +48,5 @@ The result is one sealed pack holding the tests from every pack that passed the 
 
 ## Next steps
 
-- [Validating packs](/support/docs/kane-cli-evidence-validate/) — confirm the merged pack before handing it over.
-- [Viewing evidence](/support/docs/kane-cli-evidence-viewing/) — open the merged pack.
+- [Validating packs](https://www.testmuai.com/support/docs/kane-cli-evidence-validate/) — confirm the merged pack before handing it over.
+- [Viewing evidence](https://www.testmuai.com/support/docs/kane-cli-evidence-viewing/) — open the merged pack.

@@ -5,7 +5,7 @@
 This document will help you debug your failed job if you are facing any errors in the Scenario stage.
 
 **On-premise deployments**
-On-prem, use the username and access key from **Credentials** on your organization's own dashboard. See [Copy your username and access key](/support/docs/hyperexecute-on-premise-user-guide/#copy-your-username-and-access-key).
+On-prem, use the username and access key from **Credentials** on your organization's own dashboard. See [Copy your username and access key](https://www.testmuai.com/support/docs/hyperexecute-on-premise-user-guide/#copy-your-username-and-access-key).
 
 ## Invalid Credentials
 

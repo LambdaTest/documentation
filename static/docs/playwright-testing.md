@@ -131,7 +131,7 @@ npm run test
 
 ## Run Tests in Parallel
 
-Once your first test runs, you can execute the same test across multiple [supported browser and OS configurations](/support/docs/playwright-bundled-browser-support/) at once. Define a `capabilities` array with one entry per configuration, then run each through a shared function.
+Once your first test runs, you can execute the same test across multiple [supported browser and OS configurations](https://www.testmuai.com/support/docs/playwright-bundled-browser-support/) at once. Define a `capabilities` array with one entry per configuration, then run each through a shared function.
 
 The example below runs the DuckDuckGo search test on three configurations: Chrome on Windows 10, Microsoft Edge on Windows 11, and Chrome on macOS Sonoma.
 
@@ -398,7 +398,7 @@ tunnelSettings:
   loglevel: "debug"
 ```
 
-Set `tunnel: true` to route traffic through the tunnel, and `tunnelName` to reuse an already-running tunnel by name. The `verbose` and `loglevel` keys control the tunnel's logging output. See [how to test locally hosted pages](/support/docs/testing-locally-hosted-pages/).
+Set `tunnel: true` to route traffic through the tunnel, and `tunnelName` to reuse an already-running tunnel by name. The `verbose` and `loglevel` keys control the tunnel's logging output. See [how to test locally hosted pages](https://www.testmuai.com/support/docs/testing-locally-hosted-pages/).
 
 ### Viewing the BDD Results
 
@@ -464,7 +464,7 @@ tunnelSettings:
   loglevel: "debug"
 ```
 
-Set `tunnel: true` to route traffic through the tunnel, and `tunnelName` to reuse an already-running tunnel by name. The `verbose` and `loglevel` keys control the tunnel's logging output. See [how to test locally hosted pages](/support/docs/testing-locally-hosted-pages/).
+Set `tunnel: true` to route traffic through the tunnel, and `tunnelName` to reuse an already-running tunnel by name. The `verbose` and `loglevel` keys control the tunnel's logging output. See [how to test locally hosted pages](https://www.testmuai.com/support/docs/testing-locally-hosted-pages/).
 
 ### Viewing the BDD Results
 
@@ -477,11 +477,11 @@ Each scenario appears on the TestMu AI Automation Dashboard with its name, statu
 
 ## Related Playwright guides
 
-- [Playwright WebView Testing](/support/docs/playwright-webview-test/) - automate WebView components using Playwright on TestMu AI.
-- [Migrate Existing Playwright Tests](/support/docs/migrate-existing-playwright-tests/) - move your existing Playwright suite to the TestMu AI cloud.
+- [Playwright WebView Testing](https://www.testmuai.com/support/docs/playwright-webview-test/) - automate WebView components using Playwright on TestMu AI.
+- [Migrate Existing Playwright Tests](https://www.testmuai.com/support/docs/migrate-existing-playwright-tests/) - move your existing Playwright suite to the TestMu AI cloud.
 
-- [Migrate your existing Playwright suite to the cloud](/support/docs/migrate-existing-playwright-tests/) moves tests you already run locally onto the TestMu AI grid.
-- [Set up Playwright test execution on TestMu AI](/support/docs/playwright-test-execution-setup/) configures your project to run Playwright tests on the cloud.
-- [Configure Playwright capabilities](/support/docs/playwright-test-execution-setup/) customizes browser, OS, and session options for your runs.
-- [Automate WebView components with Playwright](/support/docs/playwright-webview-test/) tests WebView apps on the TestMu AI grid.
+- [Migrate your existing Playwright suite to the cloud](https://www.testmuai.com/support/docs/migrate-existing-playwright-tests/) moves tests you already run locally onto the TestMu AI grid.
+- [Set up Playwright test execution on TestMu AI](https://www.testmuai.com/support/docs/playwright-test-execution-setup/) configures your project to run Playwright tests on the cloud.
+- [Configure Playwright capabilities](https://www.testmuai.com/support/docs/playwright-test-execution-setup/) customizes browser, OS, and session options for your runs.
+- [Automate WebView components with Playwright](https://www.testmuai.com/support/docs/playwright-webview-test/) tests WebView apps on the TestMu AI grid.
 - [Playwright testing tutorial](https://www.testmuai.com/playwright/) covers setup, a first test and CI if you are new to the framework.

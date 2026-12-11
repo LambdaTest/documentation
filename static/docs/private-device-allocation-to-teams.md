@@ -12,8 +12,8 @@ The Teams feature for Private Cloud Devices enables organization admins to divid
 
 ### Step 1:  Create or Select a Team
 - Go to the Teams section under the Organization Settings
-- Create your [Organization](/support/docs/team-management/#create-an-organization)
-- Then, create your [Team](/support/docs/team-management/#create-your-first-team) and assign members by selecting users from your organization.
+- Create your [Organization](https://www.testmuai.com/support/docs/team-management/#create-an-organization)
+- Then, create your [Team](https://www.testmuai.com/support/docs/team-management/#create-your-first-team) and assign members by selecting users from your organization.
 
 ### Step 2: Allocate Devices to the Team
 In the **Private Cloud Devices** tab section, distribute your devices amongst your teams for restricted access via:

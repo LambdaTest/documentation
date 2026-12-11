@@ -6,13 +6,13 @@ Auto Report generates a **Screen Reader Report** for an Appium session with no c
 
 ## When to use this
 
-Use Auto Report when you want screen reader coverage across **everything your suite already touches**, on every build, without writing assertions. It is the fastest way to get audit evidence and to spot screens where focus skips a control or the spoken output is empty or generic. When you need a hard pass or fail on a specific control, add [Executor Hooks](/support/docs/accessibility-screen-reader-automation-hooks/) on top.
+Use Auto Report when you want screen reader coverage across **everything your suite already touches**, on every build, without writing assertions. It is the fastest way to get audit evidence and to spot screens where focus skips a control or the spoken output is empty or generic. When you need a hard pass or fail on a specific control, add [Executor Hooks](https://www.testmuai.com/support/docs/accessibility-screen-reader-automation-hooks/) on top.
 
 ## Prerequisites
 
 - An Appium test project targeting TestMu AI **real devices** (Android 11 or later, iOS 15 or later).
 - `LT_USERNAME` / `LT_ACCESS_KEY` available to the process.
-- Screen Reader Automation enabled for your organization. See [Screen Reader Automation (Overview)](/support/docs/accessibility-screen-reader-automation/#supported-platforms).
+- Screen Reader Automation enabled for your organization. See [Screen Reader Automation (Overview)](https://www.testmuai.com/support/docs/accessibility-screen-reader-automation/#supported-platforms).
 
 ## Capabilities reference
 
@@ -123,7 +123,7 @@ accessibilityOptions:
     linearNavigationTimeout: 300000
 ```
 
-The same key paths work across every TestMu AI configuration surface: W3C capabilities, YAML config, framework service config, and [HyperExecute](/support/docs/selenium-hyperexecute-accessibility-tests/) YAML.
+The same key paths work across every TestMu AI configuration surface: W3C capabilities, YAML config, framework service config, and [HyperExecute](https://www.testmuai.com/support/docs/selenium-hyperexecute-accessibility-tests/) YAML.
 
 ## How the report is captured
 
@@ -173,7 +173,7 @@ Every focus step is evaluated against the seven checks below. Each check maps to
 | Duplicate type info | The element type is not repeated in the spoken output, for example "button, button". | 4.1.2 |
 | Missing visible label | The visible on-screen label is contained in the spoken output. | 2.5.3 |
 
-See the [iOS rule repository](/support/docs/accessibility-ios-rule-repository/) and the [Android rule repository](/support/docs/accessibility-android-rule-repository/) for the full rule catalogue.
+See the [iOS rule repository](https://www.testmuai.com/support/docs/accessibility-ios-rule-repository/) and the [Android rule repository](https://www.testmuai.com/support/docs/accessibility-android-rule-repository/) for the full rule catalogue.
 
 ## What the report contains
 
@@ -198,11 +198,11 @@ You can reach a Screen Reader Report from two places.
 
 */}
 
-Reports can be shared with a link and exported. The shared view includes the **Screen Reader** tab, and the export contains the full traversal with the spoken output for every step. See [Exporting & Sharing Reports](/support/docs/accessibility-exporting-sharing-reports/).
+Reports can be shared with a link and exported. The shared view includes the **Screen Reader** tab, and the export contains the full traversal with the spoken output for every step. See [Exporting & Sharing Reports](https://www.testmuai.com/support/docs/accessibility-exporting-sharing-reports/).
 
 ## Auto Report and rule scans together
 
-Screen Reader Automation and the App Accessibility rule scan (the `lambda-accessibility-scan` hook described in [Native App Automation](/support/docs/accessibility-native-app-automation-test/)) are **not supported together** in the same session. Only one of them runs. If you need both a Screen Reader Report and a rule scan report, run them as two separate tests.
+Screen Reader Automation and the App Accessibility rule scan (the `lambda-accessibility-scan` hook described in [Native App Automation](https://www.testmuai.com/support/docs/accessibility-native-app-automation-test/)) are **not supported together** in the same session. Only one of them runs. If you need both a Screen Reader Report and a rule scan report, run them as two separate tests.
 
 ## Troubleshooting
 
@@ -217,9 +217,9 @@ Screen Reader Automation and the App Accessibility rule scan (the `lambda-access
 
 ## Related docs
 
-- [Screen Reader Automation (Overview)](/support/docs/accessibility-screen-reader-automation/)
-- [Screen Reader Automation: Executor Hooks](/support/docs/accessibility-screen-reader-automation-hooks/)
-- [Native App Automation Appium (Overview)](/support/docs/accessibility-native-app-automation-test/)
-- [Appium TestNG](/support/docs/accessibility-appium-testng/)
-- [Appium WebdriverIO](/support/docs/accessibility-appium-webdriverio/)
-- [Exporting & Sharing Reports](/support/docs/accessibility-exporting-sharing-reports/)
+- [Screen Reader Automation (Overview)](https://www.testmuai.com/support/docs/accessibility-screen-reader-automation/)
+- [Screen Reader Automation: Executor Hooks](https://www.testmuai.com/support/docs/accessibility-screen-reader-automation-hooks/)
+- [Native App Automation Appium (Overview)](https://www.testmuai.com/support/docs/accessibility-native-app-automation-test/)
+- [Appium TestNG](https://www.testmuai.com/support/docs/accessibility-appium-testng/)
+- [Appium WebdriverIO](https://www.testmuai.com/support/docs/accessibility-appium-webdriverio/)
+- [Exporting & Sharing Reports](https://www.testmuai.com/support/docs/accessibility-exporting-sharing-reports/)

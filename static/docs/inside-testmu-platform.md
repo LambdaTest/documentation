@@ -35,9 +35,9 @@ It displays:
 
 Use the action buttons next to the test ID to copy the ID, create an issue, rename, share, or delete the test.
 
-Use the **Re-Run** button to execute the test again from the dashboard. See [Re-Run Automation Tests](/support/docs/debugging-options/#re-run-automation-tests).
+Use the **Re-Run** button to execute the test again from the dashboard. See [Re-Run Automation Tests](https://www.testmuai.com/support/docs/debugging-options/#re-run-automation-tests).
 
-Use **Mute Test...** in the test's options menu to keep a known-broken or known-flaky test out of the build's pass/fail verdict and counts. The test still runs and still reports its real result. See [Mute Test Scenarios](/support/docs/mute-test-scenarios/).
+Use **Mute Test...** in the test's options menu to keep a known-broken or known-flaky test out of the build's pass/fail verdict and counts. The test still runs and still reports its real result. See [Mute Test Scenarios](https://www.testmuai.com/support/docs/mute-test-scenarios/).
 
 ### Command Logs and Network
 
@@ -57,6 +57,6 @@ Watch a full video playback of your test execution to see exactly what happened 
 
 Continue with these related guides:
 
-- [Filter Your Selenium Tests](/support/docs/filter-your-selenium-tests/)
-- [Debugging Options](/support/docs/debugging-options/)
-- [Error Messages](/support/docs/error-messages/)
+- [Filter Your Selenium Tests](https://www.testmuai.com/support/docs/filter-your-selenium-tests/)
+- [Debugging Options](https://www.testmuai.com/support/docs/debugging-options/)
+- [Error Messages](https://www.testmuai.com/support/docs/error-messages/)

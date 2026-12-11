@@ -46,7 +46,7 @@ The other entries you will see on a variant are **Baseline screenshot created**,
 The full walkthrough, from the baseline lineage to a single event:
 
 **What is recorded**
-Events are recorded for the actions that actually change a reference image or move the baseline, such as a build becoming the baseline or a screenshot being promoted into it. Two things that look like they should appear here do not: approving a screenshot in a build that is not the baseline, which leaves the reference image untouched, and adding an [A/B variation](/support/docs/smartui-ab-testing-variations/), which is tracked on the screenshot rather than on the baseline. For the approval and rejection trail itself, use [Audit Logs](/support/docs/smartui-audit-logs-annotations/).
+Events are recorded for the actions that actually change a reference image or move the baseline, such as a build becoming the baseline or a screenshot being promoted into it. Two things that look like they should appear here do not: approving a screenshot in a build that is not the baseline, which leaves the reference image untouched, and adding an [A/B variation](https://www.testmuai.com/support/docs/smartui-ab-testing-variations/), which is tracked on the screenshot rather than on the baseline. For the approval and rejection trail itself, use [Audit Logs](https://www.testmuai.com/support/docs/smartui-audit-logs-annotations/).
 
 ## How the history is derived
 
@@ -54,7 +54,7 @@ Baseline History does not maintain a separate record of its own. Every screen is
 
 The consequence worth knowing is that the lineage always agrees with what the comparison engine did, because both read the same pointers. If a build compared against a baseline you did not expect, the timeline holds the event that put that reference in place.
 
-For the approval actions themselves, with actor and timestamp, see [Audit Logs and Annotations](/support/docs/smartui-audit-logs-annotations/).
+For the approval actions themselves, with actor and timestamp, see [Audit Logs and Annotations](https://www.testmuai.com/support/docs/smartui-audit-logs-annotations/).
 
 ## Reading a baseline that moved
 
@@ -71,7 +71,7 @@ Baseline History is rolled out progressively. If you expect it on a project row 
 
 ## Additional Resources
 
-- [Baseline Management](/support/docs/smartui-baseline-management/)
-- [Baseline Strategy for Omni Projects](/support/docs/smartui-baseline-strategy/)
-- [Audit Logs and Annotations](/support/docs/smartui-audit-logs-annotations/)
-- [Approval and Baseline Management Guide](/support/docs/smartui-approval-workflow-guide/)
+- [Baseline Management](https://www.testmuai.com/support/docs/smartui-baseline-management/)
+- [Baseline Strategy for Omni Projects](https://www.testmuai.com/support/docs/smartui-baseline-strategy/)
+- [Audit Logs and Annotations](https://www.testmuai.com/support/docs/smartui-audit-logs-annotations/)
+- [Approval and Baseline Management Guide](https://www.testmuai.com/support/docs/smartui-approval-workflow-guide/)

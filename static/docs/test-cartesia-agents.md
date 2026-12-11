@@ -26,9 +26,9 @@ Without the integration, TestMu AI still tests any Cartesia agent that answers a
 
 ### In TestMu AI
 
-- A Phone Caller agent with the call type **Inbound (Bot receives calls)**, with the Cartesia agent's phone number added on its **Phone Numbers** tab. See [Test an Inbound Phone Agent](/support/docs/phone-agent/#test-an-inbound-phone-agent-pre-analysis).
+- A Phone Caller agent with the call type **Inbound (Bot receives calls)**, with the Cartesia agent's phone number added on its **Phone Numbers** tab. See [Test an Inbound Phone Agent](https://www.testmuai.com/support/docs/phone-agent/#test-an-inbound-phone-agent-pre-analysis).
 
-Agents built with the Cartesia Line SDK are self-hosted and don't expose their prompt or tools, so they can't be connected. You can still test them as a [phone caller agent](/support/docs/phone-agent/) without the integration, with transcripts, recordings, grading, and call quality metrics, but without the prompt import or tool call checks.
+Agents built with the Cartesia Line SDK are self-hosted and don't expose their prompt or tools, so they can't be connected. You can still test them as a [phone caller agent](https://www.testmuai.com/support/docs/phone-agent/) without the integration, with transcripts, recordings, grading, and call quality metrics, but without the prompt import or tool call checks.
 
 API keys are secrets. Enter them only in the integration form, never in a scenario, prompt, test data file, or source code.
 
@@ -67,7 +67,7 @@ Open a scenario and, in the scenario editor, select each tool from the imported 
 
 ## Run a Test and Read the Tool Calls
 
-Start with one short scenario and one expected tool in a small suite, to confirm that the right agent answers and the tool check works. Then run your suites as for any [inbound phone agent](/support/docs/phone-agent/#test-an-inbound-phone-agent-pre-analysis).
+Start with one short scenario and one expected tool in a small suite, to confirm that the right agent answers and the tool check works. Then run your suites as for any [inbound phone agent](https://www.testmuai.com/support/docs/phone-agent/#test-an-inbound-phone-agent-pre-analysis).
 
 Open a call and select the **Tool Calls** tab.
 
@@ -100,6 +100,6 @@ Open a call and select the **Tool Calls** tab.
 
 ## Other Integrations
 
-- **Phone Caller agents:** [Amazon Connect](/support/docs/test-amazon-connect-bots/), [ElevenLabs](/support/docs/test-elevenlabs-agents/), [Retell](/support/docs/test-retell-agents/), [Vapi](/support/docs/test-vapi-agents/), and [Salesforce Agentforce](/support/docs/test-agentforce-agents/).
-- **Voice agents:** [Deepgram Voice Agent](/support/docs/test-deepgram-voice-agents/).
-- See [Phone Agent Testing](/support/docs/phone-agent/) for everything else a phone test covers.
+- **Phone Caller agents:** [Amazon Connect](https://www.testmuai.com/support/docs/test-amazon-connect-bots/), [ElevenLabs](https://www.testmuai.com/support/docs/test-elevenlabs-agents/), [Retell](https://www.testmuai.com/support/docs/test-retell-agents/), [Vapi](https://www.testmuai.com/support/docs/test-vapi-agents/), and [Salesforce Agentforce](https://www.testmuai.com/support/docs/test-agentforce-agents/).
+- **Voice agents:** [Deepgram Voice Agent](https://www.testmuai.com/support/docs/test-deepgram-voice-agents/).
+- See [Phone Agent Testing](https://www.testmuai.com/support/docs/phone-agent/) for everything else a phone test covers.

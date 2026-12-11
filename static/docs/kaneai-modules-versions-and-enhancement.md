@@ -4,20 +4,20 @@
 
 Every time you modify a module in KaneAI, a new version is created automatically. This version history lets you track what changed, compare any two versions side by side, and revert to a previous version when needed. Version control is especially valuable when multiple team members work with the same modules across test cases.
 
-For an overview of creating, using, and managing modules, see [Modules](/support/docs/kane-ai-modules/).
+For an overview of creating, using, and managing modules, see [Modules](https://www.testmuai.com/support/docs/kane-ai-modules/).
 
 ## How Versioning Works
 
 When you edit an existing module (for example, by adding, removing, or modifying a test step), KaneAI automatically increments the version number (e.g., from 1.1 to 1.2). You do not need to manually create versions.
 
-In the Classic experience, some steps are locked on the Modules page and must be changed from the test case the module was authored from. See [Editing Restrictions](/support/docs/kane-ai-modules/#editing-restrictions). Editing them there still increments the module version in the same way.
+In the Classic experience, some steps are locked on the Modules page and must be changed from the test case the module was authored from. See [Editing Restrictions](https://www.testmuai.com/support/docs/kane-ai-modules/#editing-restrictions). Editing them there still increments the module version in the same way.
 
 After a new version is created, test cases that use the module can either:
 
 - **Accept the new version**: Update the test case to use the latest module version
 - **Continue using the current version**: Keep the existing version without changes
 
-To update a module version across many test cases at once, use the [Bulk Module Update](/support/docs/kaneai-bulk-module-update/) feature.
+To update a module version across many test cases at once, use the [Bulk Module Update](https://www.testmuai.com/support/docs/kaneai-bulk-module-update/) feature.
 
 ## Viewing Version History
 
@@ -54,5 +54,5 @@ From this tab you can navigate directly to individual test case summary pages.
 
 ## Related Guides
 
-- [Modules](/support/docs/kane-ai-modules/): Create, use, and manage modules
-- [Bulk Module Update](/support/docs/kaneai-bulk-module-update/): Update a module version across multiple test cases in one action
+- [Modules](https://www.testmuai.com/support/docs/kane-ai-modules/): Create, use, and manage modules
+- [Bulk Module Update](https://www.testmuai.com/support/docs/kaneai-bulk-module-update/): Update a module version across multiple test cases in one action

@@ -47,7 +47,7 @@ When you enable **network logging** on TestMu AI, traffic passes through a **sec
 
 Before enabling network configurations, ensure your app is uploaded to TestMu AI.
 
-1. **Uploading Your App** – Follow the detailed steps in our [Upload Your Application](/support/docs/upload-apps-on-real-device-cloud/) guide.
+1. **Uploading Your App** – Follow the detailed steps in our [Upload Your Application](https://www.testmuai.com/support/docs/upload-apps-on-real-device-cloud/) guide.
 2. Once uploaded, **note the App ID** returned by the API or dashboard.
 3. Use this **App ID** in the `"app"` capability in your automation script.
 

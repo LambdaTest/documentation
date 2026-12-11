@@ -31,5 +31,5 @@ Without a label, TalkBack users hear "Checkbox" but cannot tell what option they
 
 ## Related docs
 
-- [Android Rule Repository](/support/docs/accessibility-android-rule-repository/)
-- [Accessibility Issue Remediation Guide](/support/docs/accessibility-issue-remediation-guide/)
+- [Android Rule Repository](https://www.testmuai.com/support/docs/accessibility-android-rule-repository/)
+- [Accessibility Issue Remediation Guide](https://www.testmuai.com/support/docs/accessibility-issue-remediation-guide/)

@@ -106,11 +106,11 @@ The current model directly invokes your agent. A mediated mode in which Rook hos
 
 Both the **local UI** (`rook ui --local`) and **hosted Web UI** (`rook ui`) are read-only review surfaces. Opening a result does not run the target, grant hook permissions, or approve a verifier. Local review reads workspace files; hosted review reads uploaded records and requires project access.
 
-Read-only viewing does not make captured data safe to share. Inspect requests, responses, and artifacts for secrets and customer data, and treat agent-produced files as untrusted. Use authorized hosted links or approved evidence bundles, never a publicly exposed loopback server. See the [combined UI guide](/support/docs/rook-web-ui/#choose-your-ui).
+Read-only viewing does not make captured data safe to share. Inspect requests, responses, and artifacts for secrets and customer data, and treat agent-produced files as untrusted. Use authorized hosted links or approved evidence bundles, never a publicly exposed loopback server. See the [combined UI guide](https://www.testmuai.com/support/docs/rook-web-ui/#choose-your-ui).
 
 ### Local UI: Review Observed Effects {#local-ui-example}
 
-Open **agent → Runs → run → scenario** to inspect what the evidence says happened. This CommerceCare result distinguishes a failed response requirement from two unverifiable tool/state assertions. Missing evidence does not prove that an action was blocked or never happened. Neither viewer grants permission or undoes the target's writes. See the [local UI rollout note](/support/docs/rook-web-ui/#earlier-local-ui) if your screen differs.
+Open **agent → Runs → run → scenario** to inspect what the evidence says happened. This CommerceCare result distinguishes a failed response requirement from two unverifiable tool/state assertions. Missing evidence does not prove that an action was blocked or never happened. Neither viewer grants permission or undoes the target's writes. See the [local UI rollout note](https://www.testmuai.com/support/docs/rook-web-ui/#earlier-local-ui) if your screen differs.
 
 ### Hosted Web UI: Identify Write-Capable Tools {#hosted-ui-example}
 
@@ -118,6 +118,6 @@ Open **Versions → View call graph**. The graph marks declared read-only and wr
 
 ## Related Documentation
 
-- [Architecture and trust boundaries](/support/docs/rook-architecture/)
-- [CI and automation](/support/docs/agent-assurance-ci-cd/)
-- [MCP servers](/support/docs/agent-assurance-mcp/)
+- [Architecture and trust boundaries](https://www.testmuai.com/support/docs/rook-architecture/)
+- [CI and automation](https://www.testmuai.com/support/docs/agent-assurance-ci-cd/)
+- [MCP servers](https://www.testmuai.com/support/docs/agent-assurance-mcp/)

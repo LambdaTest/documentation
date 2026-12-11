@@ -81,7 +81,7 @@ KEY|VALUE|DESCRIPTION
 --|--|--
 | video            | TYPE: BOOLEAN  DEFAULT: TRUE  `video= TRUE` OR `video = FALSE` | Video recording of the complete screen |
 
-Refer to our [Espresso testing documentation](/support/docs/getting-started-with-espresso-testing/#capabilities-supported) for more capabilities.
+Refer to our [Espresso testing documentation](https://www.testmuai.com/support/docs/getting-started-with-espresso-testing/#capabilities-supported) for more capabilities.
 
 >
 If you still have any questions for us, please feel free to let us know via our **24X7 Chat Portal** or mail us to support@testmuai.com

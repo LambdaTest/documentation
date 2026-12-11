@@ -6,8 +6,8 @@ Already have Selenium End-to-End (E2E) testing running locally? You can run it o
 
 If you are moving from BrowserStack or Sauce Labs, use these dedicated migration guides with capability mapping tables.
 
-- [Migrate from BrowserStack to TestMu AI](/support/docs/browserstack-to-testmu-migration-guide/) - hub URL, capability mapping, and feature equivalents
-- [Migrate from Sauce Labs to TestMu AI](/support/docs/saucelabs-to-testmu-migration-guide/) - hub URL, capability mapping, and feature equivalents
+- [Migrate from BrowserStack to TestMu AI](https://www.testmuai.com/support/docs/browserstack-to-testmu-migration-guide/) - hub URL, capability mapping, and feature equivalents
+- [Migrate from Sauce Labs to TestMu AI](https://www.testmuai.com/support/docs/saucelabs-to-testmu-migration-guide/) - hub URL, capability mapping, and feature equivalents
 
 ## Prerequisites
 
@@ -29,7 +29,7 @@ $env:LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
 ## Step 2: Replace Your Local Driver With RemoteWebDriver
 
-Point your tests to the TestMu AI hub instead of launching a local browser. The values you pass in `LT:Options` come from the full list of [Selenium automation capabilities](/support/docs/selenium-automation-capabilities/), so you can tune build name, platform, and logging to match your suite.
+Point your tests to the TestMu AI hub instead of launching a local browser. The values you pass in `LT:Options` come from the full list of [Selenium automation capabilities](https://www.testmuai.com/support/docs/selenium-automation-capabilities/), so you can tune build name, platform, and logging to match your suite.
 
 Find where your test creates the WebDriver instance and replace it with a `RemoteWebDriver` pointing to the TestMu AI hub URL:
 
@@ -255,6 +255,6 @@ Everything except the driver setup. Here is what does not change when you move t
 
 Continue with these related guides:
 
-- [Running Your First Selenium Test](/support/docs/testmu-running-your-first-selenium-test/)
-- [Selenium Automation Capabilities](/support/docs/selenium-automation-capabilities/)
-- [Debugging Options](/support/docs/debugging-options/)
+- [Running Your First Selenium Test](https://www.testmuai.com/support/docs/testmu-running-your-first-selenium-test/)
+- [Selenium Automation Capabilities](https://www.testmuai.com/support/docs/selenium-automation-capabilities/)
+- [Debugging Options](https://www.testmuai.com/support/docs/debugging-options/)

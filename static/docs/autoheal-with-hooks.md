@@ -11,9 +11,9 @@ Autoheal can be started or stopped at any point in your test script using hooks.
 Insert Autoheal hooks anywhere in the script depending on where you need dynamic element handling.
 
 - Navigate to your test page.
-- [Start Autoheal](/support/docs/autoheal-with-hooks/#enable-autoheal) before interacting with elements that may change.
+- [Start Autoheal](https://www.testmuai.com/support/docs/autoheal-with-hooks/#enable-autoheal) before interacting with elements that may change.
 - Perform element actions (find, click, send keys, etc.).
-- [Stop Autoheal](/support/docs/autoheal-with-hooks/#disable-autoheal) after these actions.
+- [Stop Autoheal](https://www.testmuai.com/support/docs/autoheal-with-hooks/#disable-autoheal) after these actions.
 - Continue the rest of your test normally.
 
 This gives you fine-grained control over Autoheal, improving test stability without affecting unrelated test steps.

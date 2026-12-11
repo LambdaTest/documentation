@@ -12,7 +12,7 @@ The free plan includes 1 parallel session, limited 2-minute live sessions that r
 
 - From the left sidebar, open **Real Time**.
 - Under **App Testing**, select **Virtual Mobile**.
-- To test your application, enter its URL or upload your application from your local machine and select your **Device** - Android, iOS, or [ChromeOS](/support/docs/chrome-os-testing/), and its version.
+- To test your application, enter its URL or upload your application from your local machine and select your **Device** - Android, iOS, or [ChromeOS](https://www.testmuai.com/support/docs/chrome-os-testing/), and its version.
 - Afterwards click on the **Start** button to initiate the testing process.
 
 ## Dashboard Walkthrough

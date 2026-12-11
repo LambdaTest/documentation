@@ -111,7 +111,7 @@ When the TestMu AI Tunnel fails, it prints a plain-text message. This section li
 
 Many messages are followed by details from your run, such as a host, a port, or the underlying network error. Match on the beginning of your message.
 
-Documented for tunnel binary **v3.2.34**. For every flag mentioned below, see [Tunnel Modifiers](/support/docs/lambda-tunnel-modifiers/). To see more detail for any message, turn on [verbose logging](#6-enable-verbose-logging).
+Documented for tunnel binary **v3.2.34**. For every flag mentioned below, see [Tunnel Modifiers](https://www.testmuai.com/support/docs/lambda-tunnel-modifiers/). To see more detail for any message, turn on [verbose logging](#6-enable-verbose-logging).
 
 ### Authentication {#tunnel-authentication}
 
@@ -121,7 +121,7 @@ Documented for tunnel binary **v3.2.34**. For every flag mentioned below, see [T
 |-------|-------|
 | **Message** | `Invalid Credentials, Please try again!` |
 | **What happened** | The tunnel could not authenticate with the username and access key it was given. |
-| **What to do** | Check the values passed to `--user` and `--key`. See [how to find your username and access key](/support/docs/hyperexecute-how-to-get-my-username-and-access-key/). |
+| **What to do** | Check the values passed to `--user` and `--key`. See [how to find your username and access key](https://www.testmuai.com/support/docs/hyperexecute-how-to-get-my-username-and-access-key/). |
 | **Also seen as** | `Invalid Credentials` |
 
 #### Username not specified {#username-not-specified}
@@ -313,7 +313,7 @@ Documented for tunnel binary **v3.2.34**. For every flag mentioned below, see [T
 |-------|-------|
 | **Message** | `Error while parsing flags from args` |
 | **What happened** | One of the flags passed to the tunnel could not be read. |
-| **What to do** | Check each flag against [Tunnel Modifiers](/support/docs/lambda-tunnel-modifiers/), or run the tunnel with `--help`. |
+| **What to do** | Check each flag against [Tunnel Modifiers](https://www.testmuai.com/support/docs/lambda-tunnel-modifiers/), or run the tunnel with `--help`. |
 
 ### Local Ports {#tunnel-local-ports}
 
@@ -388,7 +388,7 @@ These messages do not come from the tunnel program. They appear in your test res
 |-------|-------|
 | **Message** | `Either tunnel is not running or disconnected` |
 | **What happened** | The test asked to run through a tunnel, but no connected tunnel was found for it. |
-| **What to do** | Start the tunnel before your tests, and set up your test to use it as described in [Test Locally Hosted Web Pages](/support/docs/testing-locally-hosted-pages/). |
+| **What to do** | Start the tunnel before your tests, and set up your test to use it as described in [Test Locally Hosted Web Pages](https://www.testmuai.com/support/docs/testing-locally-hosted-pages/). |
 
 #### ERR_TUNNEL_CONNECTION_FAILED {#err-tunnel-connection-failed}
 

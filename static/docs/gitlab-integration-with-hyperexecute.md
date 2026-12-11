@@ -39,7 +39,7 @@ Keep your TestMu AI username and access key out of the pipeline file. Store them
 - Keep the visibility of both variables at **Masked**, the default, so GitLab shows `[MASKED]` in job logs instead of the value. GitLab can mask a value only when it is a single line with no spaces and at least 8 characters long. If your username is shorter than 8 characters, set `LT_USERNAME` to **Visible** and keep `LT_ACCESS_KEY` masked.
 - If you also select **Protect variable**, the variables are passed only to pipelines that run on protected branches or tags, such as your default branch.
 
-To find your username and access key, see [how to get your username and access key](/support/docs/hyperexecute-how-to-get-my-username-and-access-key/).
+To find your username and access key, see [how to get your username and access key](https://www.testmuai.com/support/docs/hyperexecute-how-to-get-my-username-and-access-key/).
 
 ### 5. Configure the Pipeline
 - To configure the new pipeline that you just created, click the **Configure Pipeline** button in the center of the page.
@@ -76,7 +76,7 @@ hyperexecute:
 - **hyperexecute:** The job that runs your tests. It runs in the `test` stage on the `ubuntu:latest` image.
 - **rules:** Runs the job on pushes to the default branch. Change the condition to run it on other branches or on merge requests.
 - **before_script:** Installs curl, downloads the Linux build of the HyperExecute CLI and makes it executable.
-- **script:** Runs the HyperExecute CLI with your TestMu AI username and access key, read from the masked variables, and the path of the YAML file created for HyperExecute. For every flag the CLI accepts, see the [HyperExecute CLI guide](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/).
+- **script:** Runs the HyperExecute CLI with your TestMu AI username and access key, read from the masked variables, and the path of the YAML file created for HyperExecute. For every flag the CLI accepts, see the [HyperExecute CLI guide](https://www.testmuai.com/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/).
 
 To start the HyperExecute job before slower jobs in earlier stages finish, see [GitLab CI stages and needs](https://www.testmuai.com/blog/gitlab-ci-stages/).
 

@@ -83,7 +83,7 @@ Within the fixture, `selenium_endpoint`, `test_name`, and `build` are derived fr
 
 You can customize these values to test on any browser, version, or OS. Use the [Capabilities Generator](https://www.testmuai.com/capabilities-generator/) to auto-generate the capabilities code for your target configuration.
 
-For the full list of supported capabilities, see [Selenium automation capabilities](/support/docs/selenium-automation-capabilities/).
+For the full list of supported capabilities, see [Selenium automation capabilities](https://www.testmuai.com/support/docs/selenium-automation-capabilities/).
 
 ## Step 5: Run the Test
 
@@ -109,7 +109,7 @@ Visit the [TestMu AI Automation Dashboard](https://www.testmuai.com/login/?redir
 
 Continue with these related guides:
 
-- [Selenium Automation Capabilities](/support/docs/selenium-automation-capabilities/)
-- [Debugging Options](/support/docs/debugging-options/)
-- [Filter Your Selenium Tests](/support/docs/filter-your-selenium-tests/)
-- [Selenium Agent Skills](/support/docs/selenium-agent-skills/)
+- [Selenium Automation Capabilities](https://www.testmuai.com/support/docs/selenium-automation-capabilities/)
+- [Debugging Options](https://www.testmuai.com/support/docs/debugging-options/)
+- [Filter Your Selenium Tests](https://www.testmuai.com/support/docs/filter-your-selenium-tests/)
+- [Selenium Agent Skills](https://www.testmuai.com/support/docs/selenium-agent-skills/)

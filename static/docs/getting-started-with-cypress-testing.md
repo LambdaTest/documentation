@@ -105,7 +105,7 @@ npm install -g lambdatest-cypress-cli
 The CLI fills the `<Your LambdaTest username>` and `<Your LambdaTest access key>` placeholders from `LT_USERNAME` and `LT_ACCESS_KEY`, so leave them as they are. For Cypress 10 and newer, the CLI finds `cypress.config.js` on its own, so the file has no `cypress_config_file` key.
 
 **Using your own Cypress project**
-Run `lambdatest-cypress init` in your project folder to generate a `lambdatest-config.json`, then set the browsers, specs and Cypress version. Do not run it in the sample folder: it replaces the sample's file with placeholder values. See the [Cypress CLI commands](/support/docs/cypress-cli-commands/).
+Run `lambdatest-cypress init` in your project folder to generate a `lambdatest-config.json`, then set the browsers, specs and Cypress version. Do not run it in the sample folder: it replaces the sample's file with placeholder values. See the [Cypress CLI commands](https://www.testmuai.com/support/docs/cypress-cli-commands/).
 
 3. Pass the below command to run the test. `--sync=true` makes the CLI wait for the build to finish and print the result.
 
@@ -163,6 +163,6 @@ You can provide the name of the **TestMu AI tunnel** as per your requirements.
 
 Continue with the guides below to generate, configure, and scale your Cypress runs on TestMu AI.
 
-- [Generate Cypress tests with AI coding assistants](/support/docs/cypress-agent-skills/) using Cypress Agent Skills.
-- [Reference the Cypress CLI commands](/support/docs/cypress-cli-commands/) for the full lambdatest-cypress command and flag list.
-- [Check the supported browsers and OS](/support/docs/supported-browsers-and-os/) to see the versions and platforms you can target.
+- [Generate Cypress tests with AI coding assistants](https://www.testmuai.com/support/docs/cypress-agent-skills/) using Cypress Agent Skills.
+- [Reference the Cypress CLI commands](https://www.testmuai.com/support/docs/cypress-cli-commands/) for the full lambdatest-cypress command and flag list.
+- [Check the supported browsers and OS](https://www.testmuai.com/support/docs/supported-browsers-and-os/) to see the versions and platforms you can target.

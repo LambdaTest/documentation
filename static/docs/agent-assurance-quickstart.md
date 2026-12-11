@@ -12,13 +12,13 @@ Install → launch Rook → sign in → select a project
   → generate and review scenarios → sync → approve one run → inspect evidence
 ```
 
-The interactive workflow and terminal screenshots were tested with **Rook 0.1.11** on October 13, 2026. Discovery, profile generation, scenario generation, and judging use Agent Assurance credits; even a small suite can involve several model calls. Review the proposed work and credit balance before approving it. Since 0.1.13, Rook also checks your organization's Agent Assurance plan before any model call or credit spend. On a plan without Rook cloud, such as Starter, step 5's `/sync` is refused with an upgrade link and the run continues on this machine only; see [plan refusals](/support/docs/agent-assurance-troubleshooting/#plan-refusals). The browser examples below are separately identified saved runs.
+The interactive workflow and terminal screenshots were tested with **Rook 0.1.11** on October 13, 2026. Discovery, profile generation, scenario generation, and judging use Agent Assurance credits; even a small suite can involve several model calls. Review the proposed work and credit balance before approving it. Since 0.1.13, Rook also checks your organization's Agent Assurance plan before any model call or credit spend. On a plan without Rook cloud, such as Starter, step 5's `/sync` is refused with an upgrade link and the run continues on this machine only; see [plan refusals](https://www.testmuai.com/support/docs/agent-assurance-troubleshooting/#plan-refusals). The browser examples below are separately identified saved runs.
 
-Already have a live agent? Follow the same sequence with your own [source or requirements](/support/docs/agent-assurance-connect-and-explore-agents/) and [invocation profile](/support/docs/rook-profiles-and-hooks/#add-a-profile-interactively).
+Already have a live agent? Follow the same sequence with your own [source or requirements](https://www.testmuai.com/support/docs/agent-assurance-connect-and-explore-agents/) and [invocation profile](https://www.testmuai.com/support/docs/rook-profiles-and-hooks/#add-a-profile-interactively).
 
 ## Install Rook {#install-and-authenticate-the-cli}
 
-Choose one public install method. On Windows, first follow [native PowerShell setup](/support/docs/rook-installation/#windows), then use the PowerShell alternatives below. Use `rook.cmd` in PowerShell and the same slash commands inside Rook's terminal.
+Choose one public install method. On Windows, first follow [native PowerShell setup](https://www.testmuai.com/support/docs/rook-installation/#windows), then use the PowerShell alternatives below. Use `rook.cmd` in PowerShell and the same slash commands inside Rook's terminal.
 
 ```bash
 # Homebrew
@@ -47,11 +47,11 @@ Then check your installation:
 rook --version
 ```
 
-See [Install Rook](/support/docs/rook-installation/) for PATH, upgrade, and checksum help, including migration from the old Homebrew tap. The packaged CLI includes its runtime. The sample below also needs a separate Node.js installation and Git available in the same terminal.
+See [Install Rook](https://www.testmuai.com/support/docs/rook-installation/) for PATH, upgrade, and checksum help, including migration from the old Homebrew tap. The packaged CLI includes its runtime. The sample below also needs a separate Node.js installation and Git available in the same terminal.
 
 ### Use the Public Service {#sign-in-to-the-public-service}
 
-Public packages default to `ROOK_ENV=prod`, the service behind [Rook Projects](https://rook.lambdatest.com/projects). The launch commands in step 2 set it explicitly. Sign in with `/login` inside the TUI or `rook login` in your shell (browser flow). In CI, export `LT_USERNAME` and `LT_ACCESS_KEY` instead; no login step is needed. The [login reference](/support/docs/agent-assurance-command-reference/#login) covers the `--username`, `--access-key`, and `--oauth` flags of `rook login`. This environment selects Rook's service, not your target agent's endpoint. Keep the target on a disposable or non-production environment while testing.
+Public packages default to `ROOK_ENV=prod`, the service behind [Rook Projects](https://rook.lambdatest.com/projects). The launch commands in step 2 set it explicitly. Sign in with `/login` inside the TUI or `rook login` in your shell (browser flow). In CI, export `LT_USERNAME` and `LT_ACCESS_KEY` instead; no login step is needed. The [login reference](https://www.testmuai.com/support/docs/agent-assurance-command-reference/#login) covers the `--username`, `--access-key`, and `--oauth` flags of `rook login`. This environment selects Rook's service, not your target agent's endpoint. Keep the target on a disposable or non-production environment while testing.
 
 **Existing credentials**
 If LT_USERNAME and LT_ACCESS_KEY are exported, they take precedence over stored browser login. Use credentials for the selected environment, or unset both in this terminal before using browser login. In PowerShell, use `Remove-Item Env:LT_USERNAME, Env:LT_ACCESS_KEY -ErrorAction SilentlyContinue` to remove them from this session only. Never paste credentials into documentation, prompts, or screenshots.
@@ -185,7 +185,7 @@ Review the generated profiles/local-triage.yaml and scripts/ files below the act
 
 This is the successful connection checkpoint: the triage probe succeeded and the TUI reported four mapped tool calls, the generated profile was saved and selected as the active profile, and the footer now includes `local-triage`. Profile verification is not a scenario verdict.
 
-The sample needs only an execute hook. Use [additional lifecycle hooks](/support/docs/rook-profiles-and-hooks/#lifecycle) for login, session setup, teardown, or delayed trace collection.
+The sample needs only an execute hook. Use [additional lifecycle hooks](https://www.testmuai.com/support/docs/rook-profiles-and-hooks/#lifecycle) for login, session setup, teardown, or delayed trace collection.
 
 ### 4. Generate a small suite and review it
 
@@ -278,13 +278,13 @@ In the capture, the completed report for `first-triage-run` shows one executed s
 | In the redesigned viewer, read **Acceptance criteria**, then choose **Request**, **Response**, **Verdict**, or **Artefacts** from **Evidence**. For older CLI layouts, see the note below. | Read the criteria, then open **Request**, **Response**, **Verdict**, or **Artefacts** from **Evidence**. |
 | Works with on-disk evidence, including `--local` runs; keep the TUI open while reviewing. | Requires browser sign-in and uploaded results; teammates need project access. |
 
-Both routes inspect the recorded evidence without running the agent again. The [local and hosted UI walkthrough](/support/docs/rook-web-ui/#choose-your-ui) shows the different screens and explains missing results.
+Both routes inspect the recorded evidence without running the agent again. The [local and hosted UI walkthrough](https://www.testmuai.com/support/docs/rook-web-ui/#choose-your-ui) shows the different screens and explains missing results.
 
 In the verified smoke test, the selected scenario passed with four observed tool calls and no unverifiable criteria. That proves this one fixture path worked—not that the whole agent is reliable. Review the four other discovered features before expanding the suite.
 
 #### Local UI: Review a Result {#local-ui-example}
 
-The redesigned local result has **Acceptance criteria** filters and an **Evidence** drawer for request, response, verdict, and artifacts. This screenshot uses a separate saved CommerceCare demo (SC-006), not the triage execution above. It illustrates one failed requirement and two unverifiable criteria; your scenario IDs and outcomes will differ. Public 0.1.6 and later include this viewer; 0.1.5 and earlier use the earlier scrolling layout—see the [rollout and navigation note](/support/docs/rook-web-ui/#earlier-local-ui).
+The redesigned local result has **Acceptance criteria** filters and an **Evidence** drawer for request, response, verdict, and artifacts. This screenshot uses a separate saved CommerceCare demo (SC-006), not the triage execution above. It illustrates one failed requirement and two unverifiable criteria; your scenario IDs and outcomes will differ. Public 0.1.6 and later include this viewer; 0.1.5 and earlier use the earlier scrolling layout—see the [rollout and navigation note](https://www.testmuai.com/support/docs/rook-web-ui/#earlier-local-ui).
 
 #### Hosted Web UI: The Uploaded Result {#hosted-ui-example}
 
@@ -300,9 +300,9 @@ Enter /exit to leave Rook. Stop the sample server with Ctrl+C in its terminal. R
 
 ## Continue After Your First Test {#continue-after-your-first-test}
 
-To repeat this workflow through your coding assistant, [choose a client-specific Rook skill guide](/support/docs/rook-coding-agents/). To automate the reviewed suite, use [GitHub Actions](/support/docs/rook-github-actions/), [Jenkins](/support/docs/rook-jenkins/), or [Argo CD](/support/docs/rook-argocd/).
+To repeat this workflow through your coding assistant, [choose a client-specific Rook skill guide](https://www.testmuai.com/support/docs/rook-coding-agents/). To automate the reviewed suite, use [GitHub Actions](https://www.testmuai.com/support/docs/rook-github-actions/), [Jenkins](https://www.testmuai.com/support/docs/rook-jenkins/), or [Argo CD](https://www.testmuai.com/support/docs/rook-argocd/).
 
-Use `/status` inside the TUI to check the selected project, active agent, and local/upstream state. Bare `/project`, `/agent`, and `/profile` open pickers; select with the arrow keys and Enter. Shell equivalents are covered in the [command reference](/support/docs/agent-assurance-command-reference/); you do not need to leave the TUI to continue this walkthrough.
+Use `/status` inside the TUI to check the selected project, active agent, and local/upstream state. Bare `/project`, `/agent`, and `/profile` open pickers; select with the arrow keys and Enter. Shell equivalents are covered in the [command reference](https://www.testmuai.com/support/docs/agent-assurance-command-reference/); you do not need to leave the TUI to continue this walkthrough.
 
 ### Ask in Plain Language
 
@@ -335,4 +335,4 @@ Exploration, generation, profile authoring, and curation write plain files under
 
 Use staging credentials and disposable data. Tell the profile author the real request, answer field, authentication, session semantics, and evidence sources. Do not claim multi-turn state, observable calls, or measured usage unless the target actually supplies them.
 
-[Prompt-based profiles](/support/docs/rook-profiles-and-hooks/#add-a-profile-interactively) · [Phases and hooks](/support/docs/rook-profiles-and-hooks/#lifecycle) · [Review results](/support/docs/agent-assurance-results-and-evidence/) · [CI/CD](/support/docs/agent-assurance-ci-cd/)
+[Prompt-based profiles](https://www.testmuai.com/support/docs/rook-profiles-and-hooks/#add-a-profile-interactively) · [Phases and hooks](https://www.testmuai.com/support/docs/rook-profiles-and-hooks/#lifecycle) · [Review results](https://www.testmuai.com/support/docs/agent-assurance-results-and-evidence/) · [CI/CD](https://www.testmuai.com/support/docs/agent-assurance-ci-cd/)

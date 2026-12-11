@@ -177,7 +177,7 @@ The rule stands: there is no auto-approve. These paths land **your** decisions f
 
 ## The sync verbs on the stream {#the-sync-verbs-on-the-stream}
 
-`kane-cli context sync`, `kane-cli context push`, `kane-cli context pull`, `kane-cli context clone` and the subcommands `kane-cli context sync add`, `kane-cli context sync list`, `kane-cli context sync remove`, `kane-cli context sync status` and `kane-cli context sync doctor` all take `--mode agent` and speak the same strict envelope with `verb: "sync"`: stdout is NDJSON only, stderr stays empty, and `done` is last. None of them calls the agent or spends credits. `kane-cli context sync setup` is the one command that needs a terminal, and under `--mode agent` it answers `error{code: TTY_REQUIRED}` naming `kane-cli context sync add` and `kane-cli context clone` as the alternatives. What these commands do is in [Sharing the context graph with your team](/support/docs/kane-cli-assurance-sharing/).
+`kane-cli context sync`, `kane-cli context push`, `kane-cli context pull`, `kane-cli context clone` and the subcommands `kane-cli context sync add`, `kane-cli context sync list`, `kane-cli context sync remove`, `kane-cli context sync status` and `kane-cli context sync doctor` all take `--mode agent` and speak the same strict envelope with `verb: "sync"`: stdout is NDJSON only, stderr stays empty, and `done` is last. None of them calls the agent or spends credits. `kane-cli context sync setup` is the one command that needs a terminal, and under `--mode agent` it answers `error{code: TTY_REQUIRED}` naming `kane-cli context sync add` and `kane-cli context clone` as the alternatives. What these commands do is in [Sharing the context graph with your team](https://www.testmuai.com/support/docs/kane-cli-assurance-sharing/).
 
 | type | payload highlights |
 |---|---|
@@ -208,13 +208,13 @@ Sessions bind to the kane-cli release that created them, and the refusals are lo
 
 ## Machine-readable reads
 
-These read commands have structured forms: `context list --json` and `context sessions --json` (one JSON object per line), `context explain --json`, `context view --json` (the full computed graph payload), `context view --no-open --out graph.html` (render without a browser), `cover --json`, and `cover gaps --json` (the nested coverage document — see [Coverage](/support/docs/kane-cli-assurance-coverage/)).
+These read commands have structured forms: `context list --json` and `context sessions --json` (one JSON object per line), `context explain --json`, `context view --json` (the full computed graph payload), `context view --no-open --out graph.html` (render without a browser), `cover --json`, and `cover gaps --json` (the nested coverage document — see [Coverage](https://www.testmuai.com/support/docs/kane-cli-assurance-coverage/)).
 
 ## Headless maintain
 
 - `maintain reconcile --from <file> --source-id <id> --plan` — safe preview: records the source change, stages every proposed row into a stored plan, touches nothing else. Exit `0`; when the source actually changed, the plan path is the last stdout line (an unchanged source is a no-op that stores nothing).
 - `maintain reconcile … --mode override` (or `--mode ci`) — unattended application: ADD and MODIFY rows apply, archiving never happens headless, and `ci` fail-closes the moment human judgement is needed (the plan is stored; exit `2`).
-- Re-running the same reconcile command is idempotent — it resumes a pending plan, reports an applied one, and recomputes a superseded one ([details](/support/docs/kane-cli-assurance-maintain/#running-again)).
+- Re-running the same reconcile command is idempotent — it resumes a pending plan, reports an applied one, and recomputes a superseded one ([details](https://www.testmuai.com/support/docs/kane-cli-assurance-maintain/#running-again)).
 - Bare headless runs without an explicit `--mode` refuse with exit `2` — by design.
 
 ## A CI shape that works
@@ -236,9 +236,9 @@ kane-cli design tests --use-case uc-checkout --max 8 --mode ci
 kane-cli maintain reconcile --from ./docs/prd.md --source-id prd --plan
 ```
 
-Author and batch the resulting tests with the same CI patterns as any other test — see [testrun](/support/docs/kane-cli-testrun/) and the [CI/CD recipes](/support/docs/kane-cli-cicd/).
+Author and batch the resulting tests with the same CI patterns as any other test — see [testrun](https://www.testmuai.com/support/docs/kane-cli-testrun/) and the [CI/CD recipes](https://www.testmuai.com/support/docs/kane-cli-cicd/).
 
 ## Next steps
 
-- [The assurance overview](/support/docs/kane-cli-assurance/) — where each command sits.
-- [Building the context graph](/support/docs/kane-cli-assurance-context/) · [Designing tests](/support/docs/kane-cli-assurance-design/) · [Maintaining the suite](/support/docs/kane-cli-assurance-maintain/).
+- [The assurance overview](https://www.testmuai.com/support/docs/kane-cli-assurance/) — where each command sits.
+- [Building the context graph](https://www.testmuai.com/support/docs/kane-cli-assurance-context/) · [Designing tests](https://www.testmuai.com/support/docs/kane-cli-assurance-design/) · [Maintaining the suite](https://www.testmuai.com/support/docs/kane-cli-assurance-maintain/).

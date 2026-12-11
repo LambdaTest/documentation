@@ -20,7 +20,7 @@ IE Mode is available only on Windows. The Edge browser version must support IE M
 
 Configure `InternetExplorerOptions` with Edge attachment to run tests in IE Mode on TestMu AI.
 
-To run tests in IE Mode, use the `InternetExplorerOptions` class with `platformName` set to `Windows 11` and `browserVersion` set to `11.0`. TestMu AI handles the Edge attachment server-side. Pass your credentials in `LT:Options` as usual. For the complete set of options you can combine with these settings, see the supported [Selenium automation capabilities](/support/docs/selenium-automation-capabilities/).
+To run tests in IE Mode, use the `InternetExplorerOptions` class with `platformName` set to `Windows 11` and `browserVersion` set to `11.0`. TestMu AI handles the Edge attachment server-side. Pass your credentials in `LT:Options` as usual. For the complete set of options you can combine with these settings, see the supported [Selenium automation capabilities](https://www.testmuai.com/support/docs/selenium-automation-capabilities/).
 
 ```java title="IEModeTest.java"
 import org.openqa.selenium.ie.InternetExplorerOptions;
@@ -103,5 +103,5 @@ IE Mode does not support all Selenium features available in modern browsers. Fea
 
 Continue with these related guides:
 
-- [Upload Custom Chrome Profile](/support/docs/upload-custom-chrome-profile/)
-- [Selenium Automation Capabilities](/support/docs/selenium-automation-capabilities/)
+- [Upload Custom Chrome Profile](https://www.testmuai.com/support/docs/upload-custom-chrome-profile/)
+- [Selenium Automation Capabilities](https://www.testmuai.com/support/docs/selenium-automation-capabilities/)

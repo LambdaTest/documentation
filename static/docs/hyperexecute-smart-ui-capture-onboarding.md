@@ -11,7 +11,7 @@ Before you begin, ensure you have the following:
 - **Node.js v20.3 or higher** (required for SmartUI CLI v4.x.x)
 - **npm** or **yarn** package manager
 - **TestMu AI account** with active subscription
-- **HyperExecute CLI** installed ([Download Guide](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/))
+- **HyperExecute CLI** installed ([Download Guide](https://www.testmuai.com/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/))
 - Basic understanding of:
   - Command Line Interface (CLI)
   - YAML configuration files
@@ -288,7 +288,7 @@ Create `config.json` with your desired settings:
 - **scrollStep**: Pixels to scroll per step
 
 **Advanced Configuration**
-For more configuration options, refer to the [SmartUI SDK Config Options](/support/docs/smartui-sdk-config-options/) documentation.
+For more configuration options, refer to the [SmartUI SDK Config Options](https://www.testmuai.com/support/docs/smartui-sdk-config-options/) documentation.
 
 ## Step 7: Create HyperExecute YAML Configuration
 
@@ -387,7 +387,7 @@ jobLabel: ['HYP', 'SmartUI', 'Capture', 'Parallel']
 | `matrix` | Matrix for parallel execution | Multiple URL files |
 
 **HyperExecute YAML Documentation**
-For detailed YAML configuration options, refer to the [HyperExecute YAML Documentation](/support/docs/hyperexecute-yaml-version0.2/).
+For detailed YAML configuration options, refer to the [HyperExecute YAML Documentation](https://www.testmuai.com/support/docs/hyperexecute-yaml-version0.2/).
 
 ## Step 8: Execute Tests on HyperExecute
 
@@ -505,7 +505,7 @@ GET /build/screenshots?project_id=YOUR_PROJECT_ID&build_id=YOUR_BUILD_ID
 - **Export to PDF**: Generate a comprehensive PDF report for sharing
 - **Export to CSV**: Export data for analysis in spreadsheet applications
 
-For detailed information, see the [Fetch Results Documentation](/support/docs/smartui-sdk-fetch-results/#using-smartui-reporter-tool).
+For detailed information, see the [Fetch Results Documentation](https://www.testmuai.com/support/docs/smartui-sdk-fetch-results/#using-smartui-reporter-tool).
 
 ## Best Practices
 
@@ -557,7 +557,7 @@ Use a single SmartUI project and leverage SmartUI's branching capabilities to or
 #### How It Works
 
 - **Single Project**: All URL groups/sections are managed in one SmartUI project
-- **Branching Strategy**: Use SmartUI's [Smart Git feature](/support/docs/smartui-smart-git-strategy/) to create separate branches for each section/group
+- **Branching Strategy**: Use SmartUI's [Smart Git feature](https://www.testmuai.com/support/docs/smartui-smart-git-strategy/) to create separate branches for each section/group
 - **Unified Tracking**: All URLs and automation are tracked in a single project dashboard
 - **Independent Baselines**: Each branch maintains its own baseline and comparison history
 
@@ -972,7 +972,7 @@ concurrency: 1  # Start with 1, increase gradually
 1. Validate YAML syntax using online validators
 2. Check indentation (YAML is space-sensitive)
 3. Verify all required fields are present
-4. Review [HyperExecute YAML documentation](/support/docs/hyperexecute-yaml-version0.2/)
+4. Review [HyperExecute YAML documentation](https://www.testmuai.com/support/docs/hyperexecute-yaml-version0.2/)
 
 ### Debugging Tips
 
@@ -1053,19 +1053,19 @@ testSuites:
 
 Now that you've set up SmartUI Capture with HyperExecute, explore these resources:
 
-- **[SmartUI Dashboard Guide](/support/docs/smartui-guided-walkthrough/)**: Learn to manage tests and approve changes
-- **[Baseline Management](/support/docs/smartui-baseline-management/)**: Understand baseline workflows
-- **[Handling Dynamic Content](/support/docs/smartui-handle-dynamic-data/)**: Test pages with dynamic elements
-- **[Troubleshooting Guide](/support/docs/smartui-troubleshooting-guide/)**: Comprehensive troubleshooting solutions
-- **[SmartUI CLI Reference](/support/docs/smartui-cli-complete-reference/)**: Complete CLI command reference
-- **[HyperExecute Documentation](/support/docs/hyperexecute-running-your-first-job/)**: Learn more about HyperExecute
-- **[SmartUI SDK with Playwright on HyperExecute](/support/docs/hyperexecute-smart-ui-sdk-using-playwright/)**: Run SmartUI SDK visual tests with Playwright on HyperExecute
-- **[SmartUI SDK with Cypress on HyperExecute](/support/docs/hyperexecute-smart-ui-sdk-using-cypress/)**: Run SmartUI SDK visual tests with Cypress on HyperExecute
+- **[SmartUI Dashboard Guide](https://www.testmuai.com/support/docs/smartui-guided-walkthrough/)**: Learn to manage tests and approve changes
+- **[Baseline Management](https://www.testmuai.com/support/docs/smartui-baseline-management/)**: Understand baseline workflows
+- **[Handling Dynamic Content](https://www.testmuai.com/support/docs/smartui-handle-dynamic-data/)**: Test pages with dynamic elements
+- **[Troubleshooting Guide](https://www.testmuai.com/support/docs/smartui-troubleshooting-guide/)**: Comprehensive troubleshooting solutions
+- **[SmartUI CLI Reference](https://www.testmuai.com/support/docs/smartui-cli-complete-reference/)**: Complete CLI command reference
+- **[HyperExecute Documentation](https://www.testmuai.com/support/docs/hyperexecute-running-your-first-job/)**: Learn more about HyperExecute
+- **[SmartUI SDK with Playwright on HyperExecute](https://www.testmuai.com/support/docs/hyperexecute-smart-ui-sdk-using-playwright/)**: Run SmartUI SDK visual tests with Playwright on HyperExecute
+- **[SmartUI SDK with Cypress on HyperExecute](https://www.testmuai.com/support/docs/hyperexecute-smart-ui-sdk-using-cypress/)**: Run SmartUI SDK visual tests with Cypress on HyperExecute
 
 ## Additional Resources
 
-- [SmartUI CLI Documentation](/support/docs/smartui-cli/) - Complete CLI guide
-- [SmartUI Configuration Options](/support/docs/smartui-sdk-config-options/) - All configuration options
-- [HyperExecute YAML Reference](/support/docs/hyperexecute-yaml-version0.2/) - YAML configuration details
-- [SmartUI Troubleshooting Guide](/support/docs/smartui-troubleshooting-guide/) - Common issues and solutions
+- [SmartUI CLI Documentation](https://www.testmuai.com/support/docs/smartui-cli/) - Complete CLI guide
+- [SmartUI Configuration Options](https://www.testmuai.com/support/docs/smartui-sdk-config-options/) - All configuration options
+- [HyperExecute YAML Reference](https://www.testmuai.com/support/docs/hyperexecute-yaml-version0.2/) - YAML configuration details
+- [SmartUI Troubleshooting Guide](https://www.testmuai.com/support/docs/smartui-troubleshooting-guide/) - Common issues and solutions
 - [TestMu AI Support](https://www.testmuai.com/support/docs/) - Get help from our support team

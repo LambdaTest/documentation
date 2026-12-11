@@ -28,8 +28,8 @@
 
 ## 7. **Can I use HyperExecute to run test cases on Microsoft Excel?**
 
-  Yes, you can configure HyperExecute to run your Microsoft Excel test cases. However, this feature is only available on request at this moment. Visit [our documentation](/support/docs/hyperexecute-winapp-integration/) for this feature or contact support@testmuai.com to know more.
+  Yes, you can configure HyperExecute to run your Microsoft Excel test cases. However, this feature is only available on request at this moment. Visit [our documentation](https://www.testmuai.com/support/docs/hyperexecute-winapp-integration/) for this feature or contact support@testmuai.com to know more.
 
-For more information on HyperExecute features, visit this [page](/support/docs/key-features-of-hyperexecute/).
+For more information on HyperExecute features, visit this [page](https://www.testmuai.com/support/docs/key-features-of-hyperexecute/).
 
 >If you have more questions, then just give us a shout and we will answer them for you.

@@ -23,7 +23,7 @@ Upload files to the cloud-based Selenium Grid using the [API for uploading user-
 
 ## Test the Uploaded File on the TestMu AI Platform
 
-Test the uploaded file on the TestMu AI platform to perform automation testing on the cloud-based Selenium Grid. To learn how each capability shapes your test session, review the full list of [Selenium automation capabilities](/support/docs/selenium-automation-capabilities/).
+Test the uploaded file on the TestMu AI platform to perform automation testing on the cloud-based Selenium Grid. To learn how each capability shapes your test session, review the full list of [Selenium automation capabilities](https://www.testmuai.com/support/docs/selenium-automation-capabilities/).
 
 Add the [capability](https://www.testmuai.com/capabilities-generator/) into your automation script for file upload.
 
@@ -726,5 +726,5 @@ You can now successfully upload files and use them with Selenium Automation test
 
 Continue with these related guides:
 
-- [Selenium Automation Capabilities](/support/docs/selenium-automation-capabilities/)
-- [Running Your First Selenium Test](/support/docs/testmu-running-your-first-selenium-test/)
+- [Selenium Automation Capabilities](https://www.testmuai.com/support/docs/selenium-automation-capabilities/)
+- [Running Your First Selenium Test](https://www.testmuai.com/support/docs/testmu-running-your-first-selenium-test/)

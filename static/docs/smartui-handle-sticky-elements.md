@@ -215,7 +215,7 @@ await smartuiSnapshot(driver, 'Page');
 
 ## Additional Resources
 
-- [Handling Dynamic Data](/support/docs/smartui-handle-dynamic-data)
-- [Handling Videos](/support/docs/smartui-handle-videos)
-- [Handling Lazy Loading](/support/docs/smartui-handle-lazy-loading)
-- [SmartUI Configuration Options](/support/docs/smartui-sdk-config-options)
+- [Handling Dynamic Data](https://www.testmuai.com/support/docs/smartui-handle-dynamic-data)
+- [Handling Videos](https://www.testmuai.com/support/docs/smartui-handle-videos)
+- [Handling Lazy Loading](https://www.testmuai.com/support/docs/smartui-handle-lazy-loading)
+- [SmartUI Configuration Options](https://www.testmuai.com/support/docs/smartui-sdk-config-options)

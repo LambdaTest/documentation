@@ -41,8 +41,8 @@ Beyond the defaults, use the following capabilities to configure browser, platfo
 | `driver_version` | Example: "driver_version" : "99.0" | Specifies the driver version of the browser you want to run the test on. Provide a valid driver version corresponding to the browser used.   ``` capabilities.setCapability("driver_version","99.0");|
 | `build` | build: "Regression Job #567" Example: 5. | Represents the build number for your test.   ` capabilities.setCapability("build", "5.1");`  Note: Build string should be less than 255 characters. |Untitled Build |buildName,job,jobName |String |`capabilities.setCapability("build", "5.1");` Note: Build string should be less than 255 characters. |Case Sensitive > 255 char
 | `projectName` |Example: My Test projectName: "Xaviar Project" |Represents the name of a project. ` capabilities.setCapability("projectName", "Test");`  | Untitled |projectName,project |String |`caps.setCapability("projectName","Test");` |Case Sensitive > 255 char |
-| tags       | Example: &lbrace;"Tag 1", "Tag 2", "Tag 3"&rbrace;  tags: &lbrace;"Staging", "Critical", "Sanity"&rbrace;  | Groups your automation tests.   `String[] tags = {"Tags"};``caps.setCapability("tags", tags);`  For more details, visit our [group tests using custom tags](/support/docs/filter-your-selenium-tests/#group-tests-using-custom-tags) guide.| | |String |```String[] tags = {"Tags"};``` ```caps.setCapability("tags", tags);```For more details, visit our documentation. |Case Sensitive > 50 char |
-| `buildTags` | Example: &lbrace;"Build Tags"&rbrace; buildTags: &lbrace;"Build Tags","Staging"&rbrace;   | Groups your test builds.  `String[] buildTagList = {"Build Tag"};`  `caps.setCapability("buildTags", buildTagList);`  For more details, visit our [group and filter test builds using build tags](/support/docs/filter-your-selenium-tests/#group-and-filter-builds-using-build-tags) guide. | | |String |```String[] buildTagList = {"Build Tag"};``` ```caps.setCapability("buildTags", buildTagList);``` For more details, visit our documentation.
+| tags       | Example: &lbrace;"Tag 1", "Tag 2", "Tag 3"&rbrace;  tags: &lbrace;"Staging", "Critical", "Sanity"&rbrace;  | Groups your automation tests.   `String[] tags = {"Tags"};``caps.setCapability("tags", tags);`  For more details, visit our [group tests using custom tags](https://www.testmuai.com/support/docs/filter-your-selenium-tests/#group-tests-using-custom-tags) guide.| | |String |```String[] tags = {"Tags"};``` ```caps.setCapability("tags", tags);```For more details, visit our documentation. |Case Sensitive > 50 char |
+| `buildTags` | Example: &lbrace;"Build Tags"&rbrace; buildTags: &lbrace;"Build Tags","Staging"&rbrace;   | Groups your test builds.  `String[] buildTagList = {"Build Tag"};`  `caps.setCapability("buildTags", buildTagList);`  For more details, visit our [group and filter test builds using build tags](https://www.testmuai.com/support/docs/filter-your-selenium-tests/#group-and-filter-builds-using-build-tags) guide. | | |String |```String[] buildTagList = {"Build Tag"};``` ```caps.setCapability("buildTags", buildTagList);``` For more details, visit our documentation.
 |`lambda:loadExtension`| Example: `https://automation-prod-user-files.s3.amazonaws.com/extensions/orgId-XXXX/2.1.0_0.zip` | Tests `.zip` extension files uploaded on TestMu AI storage. ```String[] extension = {"https://automation-prod-user-files.s3.amazonaws.com/extensions/orgId-XXXX/2.1.0_0.zip"};``````capabilities.setCapability("lambda:loadExtension", extension);```To upload an extension on TestMu AI storage, refer to the [upload extensions API](/support/api-doc/#/extensions/UploadExtensions).         |
 |`lambda:userFiles`| Example:804402.png | Tests the uploaded files on TestMu AI.   ``` capabilities.setCapability("lambda:userFiles", file); ```  For more details about uploading files, visit our upload files using TestMu AI guide. | -|
 |`commandLog`| Example: true/false | Hides or shows the command logs.   ``` capabilities.setCapability("commandLog", false); ```   | FALSE |commandLogs |Boolean |
@@ -153,11 +153,11 @@ Please reach out at our **24x7 Chat Support** or you could also mail us at suppo
 
 Continue with these related guides:
 
-- [Running Your First Selenium Test](/support/docs/testmu-running-your-first-selenium-test/)
-- [Debugging Options](/support/docs/debugging-options/)
-- [IE Mode on Edge](/support/docs/ie-mode-on-edge/)
-- [Run Selenium Tests Behind the Proxy](/support/docs/selenium-tests-behind-proxy/)
-- [Custom DNS Map](/support/docs/custom-dns-map/)
+- [Running Your First Selenium Test](https://www.testmuai.com/support/docs/testmu-running-your-first-selenium-test/)
+- [Debugging Options](https://www.testmuai.com/support/docs/debugging-options/)
+- [IE Mode on Edge](https://www.testmuai.com/support/docs/ie-mode-on-edge/)
+- [Run Selenium Tests Behind the Proxy](https://www.testmuai.com/support/docs/selenium-tests-behind-proxy/)
+- [Custom DNS Map](https://www.testmuai.com/support/docs/custom-dns-map/)
 
 [1]: https://www.testmuai.com/capabilities-generator/
 

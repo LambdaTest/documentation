@@ -26,7 +26,7 @@ Re-Run is not generally available yet and may not be enabled for your account. I
 Use Replay to:
 
 - **Confirm a fix** - re-run a previously failing test after deploying a change.
-- **Identify flaky tests** - run the same test repeatedly to see whether failures are intermittent. For a broader view, see [Flaky Test Detection](/support/docs/test-intelligence-flakiness-test-detection/).
+- **Identify flaky tests** - run the same test repeatedly to see whether failures are intermittent. For a broader view, see [Flaky Test Detection](https://www.testmuai.com/support/docs/test-intelligence-flakiness-test-detection/).
 - **Re-test after an environment change** - verify a test once a dependency or test environment issue is resolved.
 
 ## Reproduce
@@ -54,7 +54,7 @@ If the original test ran without this capability, **Reproduce** appears greyed o
 
 In this case, add the capability and run the test again. The new run is then eligible for Reproduce.
 
-`network.full.har` applies to web tests. Enabling it also populates the **Network** tab with a waterfall chart. See [HAR Log Viewer With Waterfall](/support/docs/debugging-options/#har-log-viewer) for how to read it.
+`network.full.har` applies to web tests. Enabling it also populates the **Network** tab with a waterfall chart. See [HAR Log Viewer With Waterfall](https://www.testmuai.com/support/docs/debugging-options/#har-log-viewer) for how to read it.
 
 ## Choosing Between Replay and Reproduce
 
@@ -73,6 +73,6 @@ The **Re-runs** field in the test summary shows how many times a test has been r
 
 ## Next Steps
 
-- [Explore the Automation Dashboard](/support/docs/inside-testmu-platform/)
-- [HAR Log Viewer With Waterfall](/support/docs/debugging-options/#har-log-viewer)
-- [Debugging Options](/support/docs/debugging-options/)
+- [Explore the Automation Dashboard](https://www.testmuai.com/support/docs/inside-testmu-platform/)
+- [HAR Log Viewer With Waterfall](https://www.testmuai.com/support/docs/debugging-options/#har-log-viewer)
+- [Debugging Options](https://www.testmuai.com/support/docs/debugging-options/)

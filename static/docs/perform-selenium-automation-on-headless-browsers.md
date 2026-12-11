@@ -8,7 +8,7 @@ TestMu AI lets you run headless browser tests on its cloud-based Selenium Grid. 
 
 Set the headless capability to run tests without a graphical user interface.
 
-For headless browser testing on TestMu AI, enable the capability for headless browsing. Headless is one of many toggles you can set through the [Selenium automation capabilities](/support/docs/selenium-automation-capabilities/) supported by the platform. You can enable this capability using either of the two methods below:
+For headless browser testing on TestMu AI, enable the capability for headless browsing. Headless is one of many toggles you can set through the [Selenium automation capabilities](https://www.testmuai.com/support/docs/selenium-automation-capabilities/) supported by the platform. You can enable this capability using either of the two methods below:
 
 ### Enable Headless Browser Testing on Capabilities Generator
 
@@ -205,5 +205,5 @@ That's it folks! If you have any doubt or questions, feel free to contact our ex
 
 Continue with these related guides:
 
-- [Upload Custom Chrome Profile](/support/docs/upload-custom-chrome-profile/)
-- [Selenium Automation Capabilities](/support/docs/selenium-automation-capabilities/)
+- [Upload Custom Chrome Profile](https://www.testmuai.com/support/docs/upload-custom-chrome-profile/)
+- [Selenium Automation Capabilities](https://www.testmuai.com/support/docs/selenium-automation-capabilities/)

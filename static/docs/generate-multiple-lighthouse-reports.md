@@ -61,7 +61,7 @@ Complete these steps before generating Lighthouse reports.
 
 Add the `performance` capability to your capabilities to enable Lighthouse metrics.
 
-You can add Lighthouse performance metrics for the website you want to test using the [Selenium automation capabilities](/support/docs/selenium-automation-capabilities/). Use the **`Performance`** feature of the **Capabilities Generator**.
+You can add Lighthouse performance metrics for the website you want to test using the [Selenium automation capabilities](https://www.testmuai.com/support/docs/selenium-automation-capabilities/). Use the **`Performance`** feature of the **Capabilities Generator**.
 
 For example, if you are using **TestNG** for Selenium Automation on TestMu AI, include the **Lighthouse** performance feature with the below code snippet:
 
@@ -119,6 +119,6 @@ That's it folks! That's all about the Lighthouse Performance Metrics with TestMu
 
 Continue with these related guides:
 
-- [Performance Tips](/support/docs/performance-tips/)
-- [Lambda Hooks](/support/docs/lambda-hooks/)
-- [Selenium Automation Capabilities](/support/docs/selenium-automation-capabilities/)
+- [Performance Tips](https://www.testmuai.com/support/docs/performance-tips/)
+- [Lambda Hooks](https://www.testmuai.com/support/docs/lambda-hooks/)
+- [Selenium Automation Capabilities](https://www.testmuai.com/support/docs/selenium-automation-capabilities/)

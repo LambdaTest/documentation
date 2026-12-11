@@ -405,7 +405,7 @@ Once enabled, npm automatically routes all of its traffic through the tunnel.
 - **Reliability:** In a restricted environment, the tunnel helps ensure npm can still reach the registry and download the packages you need.
 - **Flexibility:** You can access npm packages from any source, including public registries, private registries, and local repositories.
 
-You must already have a tunnel configured and running. To download private dependencies, see [how to use private dependencies in Cypress](/support/docs/private-dependencies-cypress/).
+You must already have a tunnel configured and running. To download private dependencies, see [how to use private dependencies in Cypress](https://www.testmuai.com/support/docs/private-dependencies-cypress/).
 
 **Troubleshooting**
 
@@ -493,6 +493,6 @@ lambdatest-cypress run --envs "CYPRESS_BASE_URL=https://example.cypress.io/,ACTI
 
 Continue with the guides below to run and manage your Cypress tests on TestMu AI.
 
-- [Reference the Cypress CLI commands](/support/docs/cypress-cli-commands/) documents every CLI command and flag in one place.
-- [Choose supported browsers and operating systems](/support/docs/supported-browsers-and-os/) lists the browsers, versions, and platforms you can test on.
-- [Use private dependencies in Cypress](/support/docs/private-dependencies-cypress/) runs tests that need packages from a private registry.
+- [Reference the Cypress CLI commands](https://www.testmuai.com/support/docs/cypress-cli-commands/) documents every CLI command and flag in one place.
+- [Choose supported browsers and operating systems](https://www.testmuai.com/support/docs/supported-browsers-and-os/) lists the browsers, versions, and platforms you can test on.
+- [Use private dependencies in Cypress](https://www.testmuai.com/support/docs/private-dependencies-cypress/) runs tests that need packages from a private registry.

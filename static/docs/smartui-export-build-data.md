@@ -37,7 +37,7 @@ Column and field names in CSV/JSON follow the current SmartUI release; if you au
 
 ## Related docs
 
-- [Running Your First SmartUI Project](/support/docs/smartui-running-your-first-project/)
-- [Multiselect & Bulk Operations](/support/docs/smartui-multiselect-bulkops/)
-- [Audit & Activity Logs](/support/docs/smartui-audit-logs/)
-- [Fetching Results through SmartUI SDK](/support/docs/smartui-sdk-fetch-results/)
+- [Running Your First SmartUI Project](https://www.testmuai.com/support/docs/smartui-running-your-first-project/)
+- [Multiselect & Bulk Operations](https://www.testmuai.com/support/docs/smartui-multiselect-bulkops/)
+- [Audit & Activity Logs](https://www.testmuai.com/support/docs/smartui-audit-logs/)
+- [Fetching Results through SmartUI SDK](https://www.testmuai.com/support/docs/smartui-sdk-fetch-results/)

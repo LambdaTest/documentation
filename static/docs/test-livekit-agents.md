@@ -18,8 +18,8 @@ LiveKit is infrastructure, so the unit under test is a room, not a hosted agent 
 
 ## Do you reach a LiveKit agent by room or by number?
 
-- **Phone** covers inbound and outbound callers arriving over a SIP trunk: DTMF entry, SIP REFER transfers, voicemail handling, and carrier latency. Setup: [phone agent testing](/support/docs/phone-agent/).
-- **Voice** reaches the agent by joining its room directly rather than over a phone number, through a voice endpoint profile that uses the WebRTC transport for LiveKit-hosted agents. The transport is set with a server and a room-token endpoint, and it gives the same transcript, per-turn latency, recording, and evaluation as the other voice transports. Keep the profile's secrets in the vault rather than in plain text. It isolates the speech pipeline, so STT and TTS accuracy, turn-taking, and interruption handling get tested without telephony noise. Setup: [voice agent testing](/support/docs/voice-agent/).
+- **Phone** covers inbound and outbound callers arriving over a SIP trunk: DTMF entry, SIP REFER transfers, voicemail handling, and carrier latency. Setup: [phone agent testing](https://www.testmuai.com/support/docs/phone-agent/).
+- **Voice** reaches the agent by joining its room directly rather than over a phone number, through a voice endpoint profile that uses the WebRTC transport for LiveKit-hosted agents. The transport is set with a server and a room-token endpoint, and it gives the same transcript, per-turn latency, recording, and evaluation as the other voice transports. Keep the profile's secrets in the vault rather than in plain text. It isolates the speech pipeline, so STT and TTS accuracy, turn-taking, and interruption handling get tested without telephony noise. Setup: [voice agent testing](https://www.testmuai.com/support/docs/voice-agent/).
 
 ## What breaks in a LiveKit call?
 
@@ -32,5 +32,5 @@ Common failure modes to watch for:
 
 ## Related TestMu AI Guides
 
-- [Phone agent testing](/support/docs/phone-agent/)
-- [Voice agent testing](/support/docs/voice-agent/)
+- [Phone agent testing](https://www.testmuai.com/support/docs/phone-agent/)
+- [Voice agent testing](https://www.testmuai.com/support/docs/voice-agent/)

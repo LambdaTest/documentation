@@ -4,7 +4,7 @@
 
 The insights section provides a comprehensive project level data overview of key Test Manager features, including Projects, Test Plans, Builds, and Test Cases, available at both the project and organizational levels.
 
-Archived test cases are excluded from every count and coverage metric on this dashboard. The exclusion applies to historical data as well, so archiving a test case changes the numbers for past periods. Reports you have already generated are not affected. See [Archive and Restore Test Cases](/support/docs/test-case-archive/).
+Archived test cases are excluded from every count and coverage metric on this dashboard. The exclusion applies to historical data as well, so archiving a test case changes the numbers for past periods. Reports you have already generated are not affected. See [Archive and Restore Test Cases](https://www.testmuai.com/support/docs/test-case-archive/).
 
 1. The insights is segregated on various parameters such as
 
@@ -41,7 +41,7 @@ Test Manager has three reports for manual testing. They answer different questio
 | **Steps and evidence** | Every step, with tester remarks and screenshots | One CSV row per step, with its status and expected outcome | Not included |
 | **Best for** | Proof of testing for a sign-off, a client, or an auditor | Analysing results across runs in a spreadsheet | Showing that every requirement is tested |
 
-This section covers the Execution History and Traceability Reports. For a report of one manual run with its step screenshots, see [Download and Email a Manual Test Run Report](/support/docs/test-run-report/). KaneAI and automation runs have their own reports: see [Test Run Output](/support/docs/kaneai-test-run-output/) and [HyperExecute Job Reports](/support/docs/hyperexecute-job-reports/).
+This section covers the Execution History and Traceability Reports. For a report of one manual run with its step screenshots, see [Download and Email a Manual Test Run Report](https://www.testmuai.com/support/docs/test-run-report/). KaneAI and automation runs have their own reports: see [Test Run Output](https://www.testmuai.com/support/docs/kaneai-test-run-output/) and [HyperExecute Job Reports](https://www.testmuai.com/support/docs/hyperexecute-job-reports/).
 
 To access the reports you need to go inside the `Reports` section present inside a Project.
 

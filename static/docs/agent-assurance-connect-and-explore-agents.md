@@ -105,7 +105,7 @@ Then run:
 
 If no structural agent signal is found, Rook can ask whether to register the directory anyway. A documentation-only exploration generates requirement-grounded scenarios, but it has less evidence about implementation details, tool behavior, and side effects than a source-backed exploration.
 
-You still need an invocation profile that reaches the deployed agent. See [Configure Rook Profiles](/support/docs/rook-profiles-and-hooks/#add-a-profile-interactively).
+You still need an invocation profile that reaches the deployed agent. See [Configure Rook Profiles](https://www.testmuai.com/support/docs/rook-profiles-and-hooks/#add-a-profile-interactively).
 
 ## Explore a GitHub Repository
 
@@ -200,9 +200,9 @@ After exploration, run `/generate` to refresh scenarios. Rook shows a plan and n
 
 ## Review Discovered Agents Locally or Online
 
-Run `rook ui --local` to see the current workspace's **Agents** list. Open an agent and use **Summary**, **Profiles**, **Features**, **Scenarios**, and **Runs**. This does not require publishing the discovery result. See the [rollout note for earlier CLI layouts](/support/docs/rook-web-ui/#earlier-local-ui) if your screen differs.
+Run `rook ui --local` to see the current workspace's **Agents** list. Open an agent and use **Summary**, **Profiles**, **Features**, **Scenarios**, and **Runs**. This does not require publishing the discovery result. See the [rollout note for earlier CLI layouts](https://www.testmuai.com/support/docs/rook-web-ui/#earlier-local-ui) if your screen differs.
 
-For team review, sync the reviewed definitions and run `rook ui`. In the hosted Web UI, open project → agent → **Summary**, **Versions**, or **Features**. Those screens show uploaded records, not your latest unsynchronized exploration. Neither UI performs discovery or edits the definition. See [local agents](/support/docs/rook-web-ui/#local-agent) and [hosted agent configuration](/support/docs/rook-web-ui/#agent-configuration) in the same walkthrough.
+For team review, sync the reviewed definitions and run `rook ui`. In the hosted Web UI, open project → agent → **Summary**, **Versions**, or **Features**. Those screens show uploaded records, not your latest unsynchronized exploration. Neither UI performs discovery or edits the definition. See [local agents](https://www.testmuai.com/support/docs/rook-web-ui/#local-agent) and [hosted agent configuration](https://www.testmuai.com/support/docs/rook-web-ui/#agent-configuration) in the same walkthrough.
 
 ### Local UI: Discovery Findings {#local-ui-example}
 
@@ -212,4 +212,4 @@ Open **Agents → CommerceCare → Summary** in this saved demo workspace. Read 
 
 Open **project → agent → Summary**. **Context** identifies the source files used for discovery; **View Full Spec** and **View findings** open uploaded artifacts when available. Changes from a new exploration are not visible here until synchronized. Use the separate **Profiles** tab to inspect invocation hooks and phase configuration.
 
-The capture's empty tool detail list conflicts with its five-tool counter. Inspect the saved specification and Versions call graph; see [screenshot display notes](/support/docs/rook-web-ui/#screenshot-display-notes). This is not evidence that discovery or the smoke run failed.
+The capture's empty tool detail list conflicts with its five-tool counter. Inspect the saved specification and Versions call graph; see [screenshot display notes](https://www.testmuai.com/support/docs/rook-web-ui/#screenshot-display-notes). This is not evidence that discovery or the smoke run failed.

@@ -2,13 +2,13 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-Projects serve as a centralized platform for organizing and managing test executions. By grouping similar tests, controlling access, and tracking progress, Projects streamline the testing process. You can configure [custom project](/support/docs/hyperexecute-projects/#setup-custom-project) and [workflow setups](/support/docs/hyperexecute-projects/#schedule-your-workflows), as well as [integrate Tosca, Tosca DEX, and JMeter tests](/support/docs/hyperexecute-projects/#setting-up-specialized-projects) for unified management. This enables efficient test script creation, automated execution scheduling, and valuable insights into test results.
+Projects serve as a centralized platform for organizing and managing test executions. By grouping similar tests, controlling access, and tracking progress, Projects streamline the testing process. You can configure [custom project](https://www.testmuai.com/support/docs/hyperexecute-projects/#setup-custom-project) and [workflow setups](https://www.testmuai.com/support/docs/hyperexecute-projects/#schedule-your-workflows), as well as [integrate Tosca, Tosca DEX, and JMeter tests](https://www.testmuai.com/support/docs/hyperexecute-projects/#setting-up-specialized-projects) for unified management. This enables efficient test script creation, automated execution scheduling, and valuable insights into test results.
 
 **Org-wide health check**
-Organisation admins on the enterprise plan can click **View Summary** at the top of the project list to open the [Organisation Summary Dashboard](/support/docs/hyperexecute-organisation-summary-dashboard/). It shows KPI tiles, a job status donut and a failure-reason breakdown across every project in your organisation, with a PDF export.
+Organisation admins on the enterprise plan can click **View Summary** at the top of the project list to open the [Organisation Summary Dashboard](https://www.testmuai.com/support/docs/hyperexecute-organisation-summary-dashboard/). It shows KPI tiles, a job status donut and a failure-reason breakdown across every project in your organisation, with a PDF export.
 
 **On-premise deployments**
-On-prem, open **Projects** from your organization's own HyperExecute dashboard. Which Git providers you can connect depends on your deployment, so ask your admin (see [GitHub App integration](/support/docs/hyperexecute-github-app-integration/)). See [Create a Project](/support/docs/hyperexecute-on-premise-user-guide/#step-2-create-a-project) in the On-Premise User Guide.
+On-prem, open **Projects** from your organization's own HyperExecute dashboard. Which Git providers you can connect depends on your deployment, so ask your admin (see [GitHub App integration](https://www.testmuai.com/support/docs/hyperexecute-github-app-integration/)). See [Create a Project](https://www.testmuai.com/support/docs/hyperexecute-on-premise-user-guide/#step-2-create-a-project) in the On-Premise User Guide.
 
 ## Link Jobs to Projects Using YAML
 When you run jobs on HyperExecute, connecting them to projects helps you track performance trends, compare results over time, and get valuable insights from your test history. You can link jobs to projects in two ways using your YAML configuration file.
@@ -63,7 +63,7 @@ Once the project is created, the project header displays key details including t
 ## Schedule your Workflows
 Within each HyperExecute Project, you can set up one or more workflows. These workflows allow for scheduled execution of your tests, providing you with the flexibility to automate your testing process according to your development and release cycles.
 
-> To learn more about Workflows in HyperExecute, refer to our [detailed documentation](/support/docs/hyperexecute-workflows)
+> To learn more about Workflows in HyperExecute, refer to our [detailed documentation](https://www.testmuai.com/support/docs/hyperexecute-workflows)
 
 ## Project Summary Widgets
 

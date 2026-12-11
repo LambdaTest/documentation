@@ -103,7 +103,7 @@ Use higher concurrency only when the target isolates sessions and fixtures. Conc
 
 ## Review the Permission Gate
 
-First review the run plan. This actual [quickstart](/support/docs/agent-assurance-quickstart/) capture selects one scenario, excludes the other, and waits for a decision:
+First review the run plan. This actual [quickstart](https://www.testmuai.com/support/docs/agent-assurance-quickstart/) capture selects one scenario, excludes the other, and waits for a decision:
 
 Use the arrow keys and Enter to choose **proceed**, **discard**, or **change**. Check the active project, agent, and profile in the footer. A selected plan does not prove that the endpoint is safe: inspect the profile and its scripts first. The plan is not a fixed credit quote.
 
@@ -124,7 +124,7 @@ Deny rules override allow rules, and more specific rules win. Permission state i
 
 After approval, each active scenario shows its current phase. This is an actual `SC-001` execution against the public triage fixture, captured while Rook was judging the response and recorded hook evidence:
 
-`0/1` means the scenario has not finished; it does not mean it failed. Wait for completion, then enter `/report` to inspect pass, fail, unverifiable, and unjudged counts. See [results and evidence](/support/docs/agent-assurance-results-and-evidence/#print-or-export-a-report) for the completed report from this demo.
+`0/1` means the scenario has not finished; it does not mean it failed. Wait for completion, then enter `/report` to inspect pass, fail, unverifiable, and unjudged counts. See [results and evidence](https://www.testmuai.com/support/docs/agent-assurance-results-and-evidence/#print-or-export-a-report) for the completed report from this demo.
 
 ## Run Selected Phases
 
@@ -135,7 +135,7 @@ After approval, each active scenario shows its current phase. This is an actual 
 
 The second command continues the same run after delayed evidence is ready. Since 0.1.30, selection flags such as --only on a continued run choose from that run's own scenarios. --resume instead creates a new run and carries compatible completed work forward. Rook owns judging; the other phases run your profile hooks.
 
-See [phases and hooks](/support/docs/rook-profiles-and-hooks/#lifecycle) for prerequisites and state. The old --no-narrative option is no longer available.
+See [phases and hooks](https://www.testmuai.com/support/docs/rook-profiles-and-hooks/#lifecycle) for prerequisites and state. The old --no-narrative option is no longer available.
 
 ## Request Root-Cause Analysis
 
@@ -239,7 +239,7 @@ The same selectors and lifecycle controls are available in a shell:
 rook run --only SC-001 --profile staging --concurrency 1 --name smoke --json
 ```
 
-Select the project and agent before running; there is no --entity flag. Supply reviewed permissions when running unattended. See [CI/CD](/support/docs/agent-assurance-ci-cd/) for authentication, JSON, and completion checks.
+Select the project and agent before running; there is no --entity flag. Supply reviewed permissions when running unattended. See [CI/CD](https://www.testmuai.com/support/docs/agent-assurance-ci-cd/) for authentication, JSON, and completion checks.
 
 ### Review the Run Locally or Online
 
@@ -251,11 +251,11 @@ Select the project and agent before running; there is no --entity flag. Supply r
 
 Neither command completes unfinished phases or retries the target. Keep the local serving process running. For the hosted UI, check the same account and `ROOK_ENV`; use `rook runs sync` for outstanding normal-run uploads. Do not expect a `--local` run's detail to appear there.
 
-See [both UI walkthroughs](/support/docs/rook-web-ui/#choose-your-ui) and [criterion evidence in each interface](/support/docs/agent-assurance-results-and-evidence/#inspect-criterion-evidence).
+See [both UI walkthroughs](https://www.testmuai.com/support/docs/rook-web-ui/#choose-your-ui) and [criterion evidence in each interface](https://www.testmuai.com/support/docs/agent-assurance-results-and-evidence/#inspect-criterion-evidence).
 
 #### Local UI: Check the Completed Run {#local-ui-example}
 
-Open the agent's **Runs** tab and select the execution. The saved CommerceCare demo has mixed passing, failed, and unverifiable results; **completed** does not mean every scenario passed. Read the outcome counts, open **View plan**, and click a scenario for criterion evidence. The profile name opens the run's saved configuration; the adjacent link opens the current profile. See the [local walkthrough and rollout note](/support/docs/rook-web-ui/#local-runs) for layout differences.
+Open the agent's **Runs** tab and select the execution. The saved CommerceCare demo has mixed passing, failed, and unverifiable results; **completed** does not mean every scenario passed. Read the outcome counts, open **View plan**, and click a scenario for criterion evidence. The profile name opens the run's saved configuration; the adjacent link opens the current profile. See the [local walkthrough and rollout note](https://www.testmuai.com/support/docs/rook-web-ui/#local-runs) for layout differences.
 
 #### Hosted Web UI: Review the Shared Execution {#hosted-ui-example}
 

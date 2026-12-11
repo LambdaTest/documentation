@@ -18,8 +18,8 @@ HyperExecute is an AI Native Test Orchestration Cloud Platform that empowers you
 
 This guide details how to execute your **Reqnroll** framework tests on **HyperExecute** via two different methods:
 
-- [**Using Local System**](/support/docs/reqnroll-on-hyperexecute-grid/#testing-using-local-system) - You can use your own local machine to execute tests.
-- [**Using Gitpod Platform**](/support/docs/reqnroll-on-hyperexecute-grid/#2-testing-using-gitpod) -  Execute tests using GitPod. (Requires a [Gitpod](https://gitpod.io/login/) account)
+- [**Using Local System**](https://www.testmuai.com/support/docs/reqnroll-on-hyperexecute-grid/#testing-using-local-system) - You can use your own local machine to execute tests.
+- [**Using Gitpod Platform**](https://www.testmuai.com/support/docs/reqnroll-on-hyperexecute-grid/#2-testing-using-gitpod) -  Execute tests using GitPod. (Requires a [Gitpod](https://gitpod.io/login/) account)
 
 ## Testing Using Local System
 
@@ -29,10 +29,10 @@ Follow the step-by-step guide to execute your test on HyperExecute.
 
 To run the Tests on HyperExecute from your Local System, you are required:
 
-- Your TestMu AI [Username and Access key](/support/docs/hyperexecute-how-to-get-my-username-and-access-key/)
-- [HyperExecute YAML](/support/docs/hyperexecute-yaml-version0.2/) file which contains all the necessary instructions.
-- [HyperExecute CLI](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/) in order to initiate a test execution Job .
-- Setup the [Environmental Variable](/support/docs/hyperexecute-environment-variable-setup/)
+- Your TestMu AI [Username and Access key](https://www.testmuai.com/support/docs/hyperexecute-how-to-get-my-username-and-access-key/)
+- [HyperExecute YAML](https://www.testmuai.com/support/docs/hyperexecute-yaml-version0.2/) file which contains all the necessary instructions.
+- [HyperExecute CLI](https://www.testmuai.com/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/) in order to initiate a test execution Job .
+- Setup the [Environmental Variable](https://www.testmuai.com/support/docs/hyperexecute-environment-variable-setup/)
 
 ### Step 1: Configure Your Test Suite
 
@@ -95,7 +95,7 @@ In this sample YAML file, we have mentioned:
 
 - **version** of the YAML file
 - **Timeouts** for executing your project
-- **Mode of execution** is [Autosplit](/support/docs/hyperexecute-auto-split-strategy/). You can also opt for [Matrix](/support/docs/hyperexecute-matrix-multiplexing-strategy/) or [Hybrid](/support/docs/hyperexecute-hybrid-strategy/) mode.
+- **Mode of execution** is [Autosplit](https://www.testmuai.com/support/docs/hyperexecute-auto-split-strategy/). You can also opt for [Matrix](https://www.testmuai.com/support/docs/hyperexecute-matrix-multiplexing-strategy/) or [Hybrid](https://www.testmuai.com/support/docs/hyperexecute-hybrid-strategy/) mode.
 - **Pre and Post** commands
 - **Reports and Artefacts** that will be generated after the completion of tests
 - and other necessary YAML Parameters
@@ -176,7 +176,7 @@ You can seamlessly navigate between JobId's and taskId's. You need to click on t
 
 ### Step 6: Download Artifacts and Reports
 
-HyperExecute also facilitates the provision to download the [Artifacts](/support/docs/hyperexecute-artifacts/) and [Reports](/support/docs/hyperexecute-reports/) on your local machine. Click on the corresponding button to download your generated artifacts and reports.
+HyperExecute also facilitates the provision to download the [Artifacts](https://www.testmuai.com/support/docs/hyperexecute-artifacts/) and [Reports](https://www.testmuai.com/support/docs/hyperexecute-reports/) on your local machine. Click on the corresponding button to download your generated artifacts and reports.
 
 > For any query or doubt, please feel free to contact us via **24×7 chat support** or you can also drop a mail to **support@testmuai.com**.
 Happy testing!

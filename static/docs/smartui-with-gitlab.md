@@ -268,13 +268,13 @@ before_script:
 If you encounter issues not covered here:
 
 - Review [GitLab CI/CD Documentation](https://docs.gitlab.com/ee/ci/)
-- Check [SmartUI CLI Documentation](/support/docs/smartui-cli) for CLI-specific issues
+- Check [SmartUI CLI Documentation](https://www.testmuai.com/support/docs/smartui-cli) for CLI-specific issues
 - Visit [TestMu AI Support](https://www.testmuai.com/support/docs/) for additional resources
 - Contact support at support@testmuai.com or use [24/7 Chat Support](https://www.testmuai.com/support/docs/)
 
 ## Additional Resources
 
-- [SmartUI CLI Documentation](/support/docs/smartui-cli)
+- [SmartUI CLI Documentation](https://www.testmuai.com/support/docs/smartui-cli)
 - [GitLab CI/CD Documentation](https://docs.gitlab.com/ee/ci/)
-- [Project Settings](/support/docs/smartui-project-settings)
-- [Running Your First Project](/support/docs/smartui-running-your-first-project)
+- [Project Settings](https://www.testmuai.com/support/docs/smartui-project-settings)
+- [Running Your First Project](https://www.testmuai.com/support/docs/smartui-running-your-first-project)

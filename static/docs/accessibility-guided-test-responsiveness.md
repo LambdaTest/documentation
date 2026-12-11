@@ -14,7 +14,7 @@ Use this test on any page that people open on a phone or zoom in on, and on page
 
 ## Prerequisites
 
-- The TestMu AI Accessibility Toolkit is installed. See [Install Toolkit](/support/docs/accessibility-testing-install-devtools/).
+- The TestMu AI Accessibility Toolkit is installed. See [Install Toolkit](https://www.testmuai.com/support/docs/accessibility-testing-install-devtools/).
 - The page is in its normal desktop layout when you start the test.
 
 ## What the test checks
@@ -36,7 +36,7 @@ Use this test on any page that people open on a phone or zoom in on, and on page
 
 The three **Reviewer reports content or functionality lost** rules are not measured. They are raised only when you answer that content or functionality was lost in that state. All other rules come from the measurements.
 
-The report includes only the rules that fall within the WCAG version and level you set in [DevTools Settings](/support/docs/accessibility-devtools-settings/#wcag-version). WCAG 2.0 does not include success criteria 1.4.10 and 1.3.4.
+The report includes only the rules that fall within the WCAG version and level you set in [DevTools Settings](https://www.testmuai.com/support/docs/accessibility-devtools-settings/#wcag-version). WCAG 2.0 does not include success criteria 1.4.10 and 1.3.4.
 
 ## States the test emulates
 
@@ -53,7 +53,7 @@ The test measures each state about 450 ms after it applies the state. Content th
 
 ### Start the test
 
-Open **Assisted Tests** in Accessibility DevTools and select **Responsiveness**. See [Start a guided test](/support/docs/accessibility-guided-tests/#start-a-guided-test).
+Open **Assisted Tests** in Accessibility DevTools and select **Responsiveness**. See [Start a guided test](https://www.testmuai.com/support/docs/accessibility-guided-tests/#start-a-guided-test).
 
 Do not resize the window or touch the page while the states are emulated.
 
@@ -104,7 +104,7 @@ Your progress is saved, so you can close the panel and continue later.
 
 ## Related docs
 
-- [Guided Tests](/support/docs/accessibility-guided-tests/)
-- [Layout Guided Test](/support/docs/accessibility-guided-test-layout/)
-- [Modals Guided Test](/support/docs/accessibility-guided-test-modals/)
-- [DevTools Settings](/support/docs/accessibility-devtools-settings/)
+- [Guided Tests](https://www.testmuai.com/support/docs/accessibility-guided-tests/)
+- [Layout Guided Test](https://www.testmuai.com/support/docs/accessibility-guided-test-layout/)
+- [Modals Guided Test](https://www.testmuai.com/support/docs/accessibility-guided-test-modals/)
+- [DevTools Settings](https://www.testmuai.com/support/docs/accessibility-devtools-settings/)

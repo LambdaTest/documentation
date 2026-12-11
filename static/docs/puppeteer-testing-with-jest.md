@@ -93,6 +93,6 @@ npm test
 
 Continue with the guides below to configure and scale your Puppeteer runs on TestMu AI.
 
-* [Run your first Puppeteer test on TestMu AI](/support/docs/puppeteer-testing/)
-* [Run Puppeteer tests with Mocha](/support/docs/puppeteer-testing-with-mocha/)
-* [Configure Puppeteer capabilities](/support/docs/capabilities-for-puppeteer/)
+* [Run your first Puppeteer test on TestMu AI](https://www.testmuai.com/support/docs/puppeteer-testing/)
+* [Run Puppeteer tests with Mocha](https://www.testmuai.com/support/docs/puppeteer-testing-with-mocha/)
+* [Configure Puppeteer capabilities](https://www.testmuai.com/support/docs/capabilities-for-puppeteer/)

@@ -63,8 +63,8 @@ Test Manager's **Precondition**, **Status**, and **Type** have no Zephyr Enterpr
 
 **TestMu AI Test Manager:** Test Manager access, permission to create projects and edit test cases, and two things done before import:
 
-- [Custom fields](/support/docs/system-and-custom-fields/) created and linked to the target project
-- [Jira instance connected](/support/docs/link-jira-issues-with-test-manager/), if you want ticket links
+- [Custom fields](https://www.testmuai.com/support/docs/system-and-custom-fields/) created and linked to the target project
+- [Jira instance connected](https://www.testmuai.com/support/docs/link-jira-issues-with-test-manager/), if you want ticket links
 
 ## Step 1: Export from Zephyr Enterprise
 
@@ -131,7 +131,7 @@ A folder called `Login / Logout` split by `/` silently becomes two folders. This
 
 1. Go to **Test Manager Projects** and create the project.
 2. Go to **Project Settings > Custom Fields** and create every custom field your CSV carries, with the right type (dropdown, date, user, checkbox). You can create them inline during import via **Add New Field**, but doing it now gives you control over field types and speeds up mapping.
-3. [Connect Jira](/support/docs/link-jira-issues-with-test-manager/) if you use it. If you forget, links resolve automatically once the integration is added later.
+3. [Connect Jira](https://www.testmuai.com/support/docs/link-jira-issues-with-test-manager/) if you use it. If you forget, links resolve automatically once the integration is added later.
 
 Decide whether Zephyr releases become separate projects or top-level folders. Folders usually win — everything stays searchable in one place.
 
@@ -163,7 +163,7 @@ On a first migration into an empty project, every row should fall under **Will b
 
 Keep the tab open while the file prepares — closing or refreshing cancels preparation. Once the import is running you can navigate away; it continues in the background.
 
-For the full behaviour of each import step, see [Import Test Cases from CSV](/support/docs/csv-import/).
+For the full behaviour of each import step, see [Import Test Cases from CSV](https://www.testmuai.com/support/docs/csv-import/).
 
 ## Step 5: Verify
 
@@ -265,7 +265,7 @@ Do the same for any custom dropdown fields. Where a Zephyr value has no sensible
 
 ## Why this migration uses CSV
 
-Test Manager offers [one-click migration](/support/docs/one-click-migration-from-zephyr-scale/) for some tools, which works by calling the source tool's API directly from our servers. That approach isn't available for Zephyr Enterprise:
+Test Manager offers [one-click migration](https://www.testmuai.com/support/docs/one-click-migration-from-zephyr-scale/) for some tools, which works by calling the source tool's API directly from our servers. That approach isn't available for Zephyr Enterprise:
 
 - Your instance is self-hosted. Its API lives at `https://your-zephyr-server/flex/services/rest/`, usually behind a corporate firewall, so our servers have no route to it.
 - Authentication uses your Zephyr username and password, or a session cookie that expires in ~9 minutes — not a model suited to a third-party service.
@@ -279,9 +279,9 @@ Behaviour described in this guide comes from the Test Manager product docs:
 
 | Topic | Doc |
 |---|---|
-| Layouts, field mapping, preview, skipped rows | [Import Test Cases from CSV](/support/docs/csv-import/) |
-| Creating custom fields before import | [System and Custom Fields](/support/docs/system-and-custom-fields/) |
-| Connecting Jira before import | [Link Jira Issues with Test Manager](/support/docs/link-jira-issues-with-test-manager/) |
-| Editing fields in bulk after import | [Bulk Update Test Case Fields](/support/docs/bulk-update-fields/) |
-| Exporting from Test Manager to verify results | [Export Test Cases](/support/docs/export-test-cases/) |
-| Organizing test cases after import | [Copy and Move Test Cases](/support/docs/copy-and-move-support-for-test-cases/) |
+| Layouts, field mapping, preview, skipped rows | [Import Test Cases from CSV](https://www.testmuai.com/support/docs/csv-import/) |
+| Creating custom fields before import | [System and Custom Fields](https://www.testmuai.com/support/docs/system-and-custom-fields/) |
+| Connecting Jira before import | [Link Jira Issues with Test Manager](https://www.testmuai.com/support/docs/link-jira-issues-with-test-manager/) |
+| Editing fields in bulk after import | [Bulk Update Test Case Fields](https://www.testmuai.com/support/docs/bulk-update-fields/) |
+| Exporting from Test Manager to verify results | [Export Test Cases](https://www.testmuai.com/support/docs/export-test-cases/) |
+| Organizing test cases after import | [Copy and Move Test Cases](https://www.testmuai.com/support/docs/copy-and-move-support-for-test-cases/) |

@@ -9,7 +9,7 @@ There are two places that device can live:
 | | Where the device runs | What the machine needs | How to run |
 |---|---|---|---|
 | **Local** | A simulator or emulator on your machine | **macOS on Apple Silicon (arm64)** with Xcode, Android Studio, or both | `kane-cli run … --target emulator\|simulator`, `kane-cli testmd run`, `kane-cli testrun run` |
-| **Cloud grid** | A virtual device on a HyperExecute macOS host | **Any machine**: Linux, Windows, or an Intel or Apple Silicon Mac, with no mobile tooling. Your TestMu AI plan must include HyperExecute with macOS runners | `kane-cli testrun run … --remote`, see [Remote Runs](/support/docs/kane-cli-remote-execution/) |
+| **Cloud grid** | A virtual device on a HyperExecute macOS host | **Any machine**: Linux, Windows, or an Intel or Apple Silicon Mac, with no mobile tooling. Your TestMu AI plan must include HyperExecute with macOS runners | `kane-cli testrun run … --remote`, see [Remote Runs](https://www.testmuai.com/support/docs/kane-cli-remote-execution/) |
 
 Local mobile runs require **macOS on Apple Silicon (arm64)**. Intel Macs, Linux, and Windows cannot boot the simulator or emulator locally. On those machines, run mobile suites on the cloud grid with `--remote`. The setup steps below cover the local path.
 
@@ -50,7 +50,7 @@ Both targets require macOS on Apple Silicon and a one-time `kane-cli doctor --ta
 
 ## Setup
 
-Prefer not to set up a device on your machine? `kane-cli testrun run … --remote` runs the same mobile tests on a virtual device on a HyperExecute macOS host, from any machine and with none of the steps below. See [Remote Runs](/support/docs/kane-cli-remote-execution/).
+Prefer not to set up a device on your machine? `kane-cli testrun run … --remote` runs the same mobile tests on a virtual device on a HyperExecute macOS host, from any machine and with none of the steps below. See [Remote Runs](https://www.testmuai.com/support/docs/kane-cli-remote-execution/).
 
 ### Step 1: Prepare the Virtual Device
 
@@ -157,7 +157,7 @@ You also need a device. Pick it with `--device-name` and `--os-version`, as `kan
 
 In the interactive TUI, switch targets with `/mobile` and `/desktop`, and run `/doctor` to check mobile tooling and devices.
 
-For the full flag list and the app formats each target accepts, see the [CLI Reference](/support/docs/kane-cli-cli-reference/#kane-cli-run). To save a default target, device, and app instead of passing flags every time, see [Configuration](/support/docs/kane-cli-configuration/#mobile-target). To run a mobile test from a file, see [Test.md](/support/docs/kane-cli-testmd/#mobile-target), and to run a folder of them, see [Batch Runs](/support/docs/kane-cli-testrun/#mobile-members).
+For the full flag list and the app formats each target accepts, see the [CLI Reference](https://www.testmuai.com/support/docs/kane-cli-cli-reference/#kane-cli-run). To save a default target, device, and app instead of passing flags every time, see [Configuration](https://www.testmuai.com/support/docs/kane-cli-configuration/#mobile-target). To run a mobile test from a file, see [Test.md](https://www.testmuai.com/support/docs/kane-cli-testmd/#mobile-target), and to run a folder of them, see [Batch Runs](https://www.testmuai.com/support/docs/kane-cli-testrun/#mobile-members).
 
 ## Running a Mobile Suite on the Cloud Grid
 
@@ -176,7 +176,7 @@ Three things differ from a run on your own machine:
 - **One job runs one platform.** Emulator members run on one Android version, and simulator members run on one HyperExecute pool.
 - **A local build is uploaded** from your machine before dispatch and handed to the grid as an `APP…` id.
 
-The prerequisites, the app rules, and what one job can hold are in [Remote Runs](/support/docs/kane-cli-remote-execution/).
+The prerequisites, the app rules, and what one job can hold are in [Remote Runs](https://www.testmuai.com/support/docs/kane-cli-remote-execution/).
 
 ## Evidence for a Mobile Run
 
@@ -196,8 +196,8 @@ The result summary records the **device** in the run environment, for example th
 
 ## Next Steps
 
-- [Remote Runs](/support/docs/kane-cli-remote-execution/) to run mobile suites from any machine
-- [Batch Runs](/support/docs/kane-cli-testrun/) to run a folder of mobile tests as one execution
-- [CLI Reference](/support/docs/kane-cli-cli-reference/) for the full flag and command list
-- [Configuration](/support/docs/kane-cli-configuration/) to save a default target, device, and app
-- [Troubleshooting](/support/docs/kane-cli-troubleshooting/) for wider setup and run problems
+- [Remote Runs](https://www.testmuai.com/support/docs/kane-cli-remote-execution/) to run mobile suites from any machine
+- [Batch Runs](https://www.testmuai.com/support/docs/kane-cli-testrun/) to run a folder of mobile tests as one execution
+- [CLI Reference](https://www.testmuai.com/support/docs/kane-cli-cli-reference/) for the full flag and command list
+- [Configuration](https://www.testmuai.com/support/docs/kane-cli-configuration/) to save a default target, device, and app
+- [Troubleshooting](https://www.testmuai.com/support/docs/kane-cli-troubleshooting/) for wider setup and run problems

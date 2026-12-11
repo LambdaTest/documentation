@@ -106,7 +106,7 @@ To end a test case, use the `lambda-testCase-end` hook:
 
 By default, TestMu AI derives the status of each test case from its commands: if any command executed between `lambda-testCase-start` and `lambda-testCase-end` fails, the test case is marked **Failed**. This is not always the real result. A command may fail and then pass on a retry, or a command may be expected to fail as part of a negative check (for example, verifying that an element is not displayed).
 
-Use the `lambda-testCase-status` hook to send the real result from your framework. The status you send overrides the derived status of the test case in [Test Case Insights](/support/docs/analytics-test-case-insights/).
+Use the `lambda-testCase-status` hook to send the real result from your framework. The status you send overrides the derived status of the test case in [Test Case Insights](https://www.testmuai.com/support/docs/analytics-test-case-insights/).
 
 #### Test Case Status
 
@@ -240,7 +240,7 @@ driver.execute_script("lambda-install-app=lt://APP100000000123456789123456789")
 driver.execute_script("lambda-install-app=filename=MyApp.apk")
 ```
 
-You can also pass `filename=<file-name>` to install the latest uploaded app with that File Name, as shown in App Manager. Installing by file name during a session is not available on iOS simulators. For details on how the app is selected, see [Use the File Name Instead of the App ID](/support/docs/test-setup-and-execution/#use-the-file-name-instead-of-the-app-id).
+You can also pass `filename=<file-name>` to install the latest uploaded app with that File Name, as shown in App Manager. Installing by file name during a session is not available on iOS simulators. For details on how the app is selected, see [Use the File Name Instead of the App ID](https://www.testmuai.com/support/docs/test-setup-and-execution/#use-the-file-name-instead-of-the-app-id).
 
 **JavaScript example:**
 
@@ -359,13 +359,13 @@ driver.execute_script('lambda_executor: {"action":"getDevicePosture"}')
 ```
 
 - These hooks are supported on **virtual devices only**.
-- To set the initial posture at session start, use the `devicePosture` capability. See [Appium Capabilities](/support/docs/desired-capabilities-in-appium/) for details.
+- To set the initial posture at session start, use the `devicePosture` capability. See [Appium Capabilities](https://www.testmuai.com/support/docs/desired-capabilities-in-appium/) for details.
 
 ## Next Steps
 
 Continue with these related guides:
 
-- [Run your first Appium test](/support/docs/getting-started-with-appium-testing/)
-- [Appium automation capabilities](/support/docs/desired-capabilities-in-appium/)
-- [Upload apps to the real device cloud](/support/docs/application-setup-via-api/)
-- [App Automation Dashboard](/support/docs/app-automation-dashboard/)
+- [Run your first Appium test](https://www.testmuai.com/support/docs/getting-started-with-appium-testing/)
+- [Appium automation capabilities](https://www.testmuai.com/support/docs/desired-capabilities-in-appium/)
+- [Upload apps to the real device cloud](https://www.testmuai.com/support/docs/application-setup-via-api/)
+- [App Automation Dashboard](https://www.testmuai.com/support/docs/app-automation-dashboard/)

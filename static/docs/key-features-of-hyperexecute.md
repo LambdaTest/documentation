@@ -2,7 +2,7 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-HyperExecute provides you with the tools that you need to run your tests at the fastest speeds possible. In addition to all of the core features that TestMu AI cloud provides to your tests (for example: detailed logs, smart CI features, network insights, video recording, access to browsers & platforms on the cloud), HyperExecute takes a step forward to improve your experience. It supports all [programming languages and major test automation frameworks](/support/docs/hyperexecute-supported-languages-and-frameworks/).
+HyperExecute provides you with the tools that you need to run your tests at the fastest speeds possible. In addition to all of the core features that TestMu AI cloud provides to your tests (for example: detailed logs, smart CI features, network insights, video recording, access to browsers & platforms on the cloud), HyperExecute takes a step forward to improve your experience. It supports all [programming languages and major test automation frameworks](https://www.testmuai.com/support/docs/hyperexecute-supported-languages-and-frameworks/).
 
 >Check out [TestMu AI HyperExecute on Microsoft Azure Marketplace](https://azuremarketplace.microsoft.com/en-us/marketplace/apps/lambdatestinc1584019832435.hyper_execute?exp=ubp8&tab=Overview)
 
@@ -53,7 +53,7 @@ HyperExecute provides you with the tools that you need to run your tests at the 
 HyperExecute is available on Windows, Linux and Mac. You can use HyperExecute in more than 60 regions that are supported by Microsoft Azure.
 
 ## Integrations
-To ensure that your testing environment can be optimised, HyperExecute provides you with multiple [Integrations](/support/docs/integration-with-hyperexecute/), such as:
+To ensure that your testing environment can be optimised, HyperExecute provides you with multiple [Integrations](https://www.testmuai.com/support/docs/integration-with-hyperexecute/), such as:
 
     Integrations with CI/CD Tool
     Explore a range of CI/CD tool integrations to optimize your testing pipeline.
@@ -72,8 +72,8 @@ HyperExecute prioritises the safety and security of your data above everything e
 - **Automatic Tunnel Management :** Maintain data security for private websites with automatic tunnel management through Network Address Translation (NAT) instances.
 
 ## Enterprise
-For enterprises that want to keep everything behind their own firewalls, HyperExecute comes with [private cloud facilities](/support/docs/hyperexecute-private-cloud-setup/). You can set up your own cloud runners and storage which ensures that no data leaves your organisation’s firewalls.
+For enterprises that want to keep everything behind their own firewalls, HyperExecute comes with [private cloud facilities](https://www.testmuai.com/support/docs/hyperexecute-private-cloud-setup/). You can set up your own cloud runners and storage which ensures that no data leaves your organisation’s firewalls.
 
 You can use HyperExecute’s [Quickstart feature](https://www.testmuai.com/login/?redirectTo=https://hyperexecute.lambdatest.com/quickstart) to run your first test, and go through our Concepts page to understand the ins and out of HyperExecute.
 
-[Frequently asked questions](/support/docs/hyperexecute-feature-faqs/) about HyperExecute Features.
+[Frequently asked questions](https://www.testmuai.com/support/docs/hyperexecute-feature-faqs/) about HyperExecute Features.

@@ -12,10 +12,10 @@ You can also generate the HyperExecute YAML directly from the HyperExecute Porta
 
 **Step 4:**  Once done, you can download the YAML file using the small icon on top. Alternatively, you can copy the contents of the file and modify them further according to your needs on your favorite IDE.
 
-> HyperExecute supports multiple languages and testing frameworks. See the comprehensive list & samples [here](/support/docs/hyperexecute-supported-languages-and-frameworks/).
+> HyperExecute supports multiple languages and testing frameworks. See the comprehensive list & samples [here](https://www.testmuai.com/support/docs/hyperexecute-supported-languages-and-frameworks/).
 
 **On-premise deployments**
-On-prem deployments run on Linux and Windows only, so set `runson` to a Linux or Windows value, such as `linux` or `win`. Do not use `mac` or `mac13`. See the [On-Premise User Guide](/support/docs/hyperexecute-on-premise-user-guide/#step-4-prepare-your-yaml).
+On-prem deployments run on Linux and Windows only, so set `runson` to a Linux or Windows value, such as `linux` or `win`. Do not use `mac` or `mac13`. See the [On-Premise User Guide](https://www.testmuai.com/support/docs/hyperexecute-on-premise-user-guide/#step-4-prepare-your-yaml).
 
 ## Sample HyperExecute YAML
 A sample HyperExecute YAML file looks like this:

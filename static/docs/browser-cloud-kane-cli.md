@@ -168,5 +168,5 @@ Browser Cloud rejected the credentials in the session URL. When `LT_USERNAME` or
 
 - [CI/CD Integration](https://www.testmuai.com/docs/kane-cli-cicd): run Kane CLI in GitHub Actions, GitLab CI, Jenkins and Bitbucket Pipelines.
 - [Remote Runs](https://www.testmuai.com/docs/kane-cli-remote-execution): move a whole test suite to the TestMu AI grid with `--remote`.
-- [Run Stagehand on Browser Cloud](/support/docs/browser-cloud-stagehand/): attach Stagehand to a Browser Cloud session through its CDP URL.
-- [Replay and Debug Sessions](/support/docs/browser-cloud-debugging/): watch the video and read the logs of a Browser Cloud session.
+- [Run Stagehand on Browser Cloud](https://www.testmuai.com/support/docs/browser-cloud-stagehand/): attach Stagehand to a Browser Cloud session through its CDP URL.
+- [Replay and Debug Sessions](https://www.testmuai.com/support/docs/browser-cloud-debugging/): watch the video and read the logs of a Browser Cloud session.

@@ -2,9 +2,9 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-HyperExecute YAML [Version 0.2](/support/docs/hyperexecute-yaml-version0.2/) supports framework-based **remote test discovery** for .NET: declare a `framework` block and HyperExecute discovers your MSTest or NUnit tests on the worker from the built assembly, then shards them across your `concurrency` automatically. You do not write a grep-based discovery command or a `testRunnerCommand`.
+HyperExecute YAML [Version 0.2](https://www.testmuai.com/support/docs/hyperexecute-yaml-version0.2/) supports framework-based **remote test discovery** for .NET: declare a `framework` block and HyperExecute discovers your MSTest or NUnit tests on the worker from the built assembly, then shards them across your `concurrency` automatically. You do not write a grep-based discovery command or a `testRunnerCommand`.
 
-Shared v0.2 concepts and the full `framework` field reference live on the [YAML Version 0.2](/support/docs/hyperexecute-yaml-version0.2/) page. This page covers the two .NET framework names, how they discover and shard tests, how to point them at your project, and complete sample configurations.
+Shared v0.2 concepts and the full `framework` field reference live on the [YAML Version 0.2](https://www.testmuai.com/support/docs/hyperexecute-yaml-version0.2/) page. This page covers the two .NET framework names, how they discover and shard tests, how to point them at your project, and complete sample configurations.
 
 ## Quick Start
 
@@ -27,7 +27,7 @@ runtime:
   version: "8.0"
 ```
 
-Run it with the [HyperExecute CLI](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/):
+Run it with the [HyperExecute CLI](https://www.testmuai.com/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/):
 
 ```bash
 ./hyperexecute --user $LT_USERNAME --key $LT_ACCESS_KEY --config .hyperexecute.yaml

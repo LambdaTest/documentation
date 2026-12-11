@@ -60,7 +60,7 @@ When you click **Highlight**:
 
 Diff navigation and highlight use **precomputed diff regions** from the comparison. Today these are available for **Smart Ignore** only. Support for **Strict** and **Layout** modes is planned for a future release.
 
-To use diff navigation and highlight, ensure the screenshot is compared with **Smart Ignore**. You can enable Smart Ignore in [Project Settings](/support/docs/smartui-project-settings) or choose it per screenshot from the **Diff options** dropdown on the comparison page.
+To use diff navigation and highlight, ensure the screenshot is compared with **Smart Ignore**. You can enable Smart Ignore in [Project Settings](https://www.testmuai.com/support/docs/smartui-project-settings) or choose it per screenshot from the **Diff options** dropdown on the comparison page.
 
 ## Tips
 
@@ -78,6 +78,6 @@ To use diff navigation and highlight, ensure the screenshot is compared with **S
 
 ## Related docs
 
-- [Smart Ignore](/support/docs/smartui-smartignore) — Reduce noise and use diff regions for navigation.
-- [Layout Testing](/support/docs/smartui-layout-testing) — Compare layout structure (diff navigation for this mode coming later).
-- [View comparison and issues](/support/docs/smart-visual-testing#view-comparison-and-issues) — Basics of the comparison view.
+- [Smart Ignore](https://www.testmuai.com/support/docs/smartui-smartignore) — Reduce noise and use diff regions for navigation.
+- [Layout Testing](https://www.testmuai.com/support/docs/smartui-layout-testing) — Compare layout structure (diff navigation for this mode coming later).
+- [View comparison and issues](https://www.testmuai.com/support/docs/smart-visual-testing#view-comparison-and-issues) — Basics of the comparison view.

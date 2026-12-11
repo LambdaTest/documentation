@@ -61,4 +61,4 @@ partialReports:
 
 This helps you to get an overview of the test execution results using the Allure reports. This widget provides insights into the test execution results, test status, and test duration.
 
-> **NOTE :** Refer to the [Allure API Test Insights with HyperExecute documentation](/support/docs/analytics-allure-api-widgets/) for a comprehensive explanation
+> **NOTE :** Refer to the [Allure API Test Insights with HyperExecute documentation](https://www.testmuai.com/support/docs/analytics-allure-api-widgets/) for a comprehensive explanation

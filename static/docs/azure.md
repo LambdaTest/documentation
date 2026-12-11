@@ -6,7 +6,7 @@
 Integrate SCIM With TestMu AI:
 
 * You will need an Enterprise plan with TestMu AI.
-* SSO must be already integrated. Please complete [TestMu AI SSO & Azure AD Integration](/support/docs/sso-azure-integration/)
+* SSO must be already integrated. Please complete [TestMu AI SSO & Azure AD Integration](https://www.testmuai.com/support/docs/sso-azure-integration/)
 
 ## Integrating SCIM with Azure AD
 **Step 1:** Sign in to your TestMu AI account. Don't have an account, register for free.
@@ -93,7 +93,7 @@ Azure AD sends roles via the SCIM group extension `urn:ietf:params:scim:schemas:
 | Group renamed | Group renamed, mapped entity renamed to match, rules re-evaluated |
 | Group deprovisioned | Group soft-deleted, members safely unassigned, roles recomputed |
 
-> For details on mapping, conflicts, and rules, see the [SCIM Provisioning guide](/support/docs/scim/#group-provisioning).
+> For details on mapping, conflicts, and rules, see the [SCIM Provisioning guide](https://www.testmuai.com/support/docs/scim/#group-provisioning).
 
 **Step 10:** To enable the Azure AD provisioning service for TestMu AI, change the Provisioning Status to On in the Settings section.
 

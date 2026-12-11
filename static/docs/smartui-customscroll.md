@@ -205,9 +205,9 @@ Yes. CustomScroll helps preserve the visible scroll state, but your test should 
 
 ## Related documentation
 
-- [SmartUI Configuration Options](/support/docs/smartui-sdk-config-options/)
-- [SmartUI CLI Documentation](/support/docs/smartui-cli/)
-- [Handle Lazy Loading](/support/docs/smartui-handle-lazy-loading/)
-- [Handle Sticky Elements](/support/docs/smartui-handle-sticky-elements/)
-- [Custom CSS Injection in SmartUI](/support/docs/smartui-custom-css/)
-- [PDF Comparison in SmartUI](/support/docs/smartui-pdf-comparison/)
+- [SmartUI Configuration Options](https://www.testmuai.com/support/docs/smartui-sdk-config-options/)
+- [SmartUI CLI Documentation](https://www.testmuai.com/support/docs/smartui-cli/)
+- [Handle Lazy Loading](https://www.testmuai.com/support/docs/smartui-handle-lazy-loading/)
+- [Handle Sticky Elements](https://www.testmuai.com/support/docs/smartui-handle-sticky-elements/)
+- [Custom CSS Injection in SmartUI](https://www.testmuai.com/support/docs/smartui-custom-css/)
+- [PDF Comparison in SmartUI](https://www.testmuai.com/support/docs/smartui-pdf-comparison/)

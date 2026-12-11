@@ -34,7 +34,7 @@ Start /profile add and describe how you reach the agent. You can paste or point 
 
 Rook reads the material, asks only for information it cannot determine, writes reviewable .mjs hook scripts, invokes the target, and corrects the scripts from the actual response. If an existing profile stops working, /profile fix runs it, reads the failure, and repairs it. /profile test performs the cheaper verification call without rewriting anything.
 
-This is the public triage sample being connected in the interactive TUI, not command help. Rook asks how to reach the agent, writes a hook, and pauses for approval before executing sensitive work. Follow [profile authoring and verification](/support/docs/rook-profiles-and-hooks/#add-a-profile-interactively) to inspect the result before a test run.
+This is the public triage sample being connected in the interactive TUI, not command help. Rook asks how to reach the agent, writes a hook, and pauses for approval before executing sensitive work. Follow [profile authoring and verification](https://www.testmuai.com/support/docs/rook-profiles-and-hooks/#add-a-profile-interactively) to inspect the result before a test run.
 
 Profiles store script paths, required environment-variable names, and observed capabilities—not credential values. The generated files remain on disk for review and editing.
 
@@ -51,7 +51,7 @@ Rook owns a fixed lifecycle while each profile supplies the scripts that reach t
 | collect | After close | Fetch traces, calls, logs, usage, or delayed evidence. |
 | judge | After evidence is available | Rook evaluates the recorded response and evidence. |
 
-Use --phases or --skip to run a contiguous part of the lifecycle. Use --run <id> to continue the same run later—for example, call the agent now and collect a trace after the logging pipeline catches up. See [Lifecycle Phases and Hooks](/support/docs/rook-profiles-and-hooks/#lifecycle) for the complete script contract and state model.
+Use --phases or --skip to run a contiguous part of the lifecycle. Use --run <id> to continue the same run later—for example, call the agent now and collect a trace after the logging pipeline catches up. See [Lifecycle Phases and Hooks](https://www.testmuai.com/support/docs/rook-profiles-and-hooks/#lifecycle) for the complete script contract and state model.
 
 ## Incremental by Default
 
@@ -106,9 +106,9 @@ Long-running commands emit structured progress. In the TUI, Rook renders active 
 
 ## Local and Hosted UIs {#hosted-web-ui}
 
-Use `rook ui --local` for the current workspace's agents, profiles, features, scenarios, runs, and evidence, including unsynchronized work and `--local` runs. The redesigned viewer has five agent tabs and refreshes when workspace records change; hosted version history remains separate. Check the [rollout note](/support/docs/rook-web-ui/#earlier-local-ui) if your public CLI still has the earlier layout.
+Use `rook ui --local` for the current workspace's agents, profiles, features, scenarios, runs, and evidence, including unsynchronized work and `--local` runs. The redesigned viewer has five agent tabs and refreshes when workspace records change; hosted version history remains separate. Check the [rollout note](https://www.testmuai.com/support/docs/rook-web-ui/#earlier-local-ui) if your public CLI still has the earlier layout.
 
-Use `rook ui` for synchronized projects, versions, a dedicated Profiles tab, scenario filters, and shared runs in the hosted Web UI. Insights is not currently available. Browser sign-in and project access are required. Create and execute tests in the CLI in both cases; see the [local and hosted screenshot walkthrough](/support/docs/rook-web-ui/#choose-your-ui).
+Use `rook ui` for synchronized projects, versions, a dedicated Profiles tab, scenario filters, and shared runs in the hosted Web UI. Insights is not currently available. Browser sign-in and project access are required. Create and execute tests in the CLI in both cases; see the [local and hosted screenshot walkthrough](https://www.testmuai.com/support/docs/rook-web-ui/#choose-your-ui).
 
 ### Local UI: Inspect a Discovered Behavior {#local-ui-example}
 

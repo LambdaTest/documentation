@@ -13,7 +13,7 @@ Fewer stories means a shorter build and fewer screenshots used from your plan.
 ## Prerequisites
 
 - `@lambdatest/smartui-storybook` version `1.3.0` or later for the `title:`, `id:`, `path:` and `name:` prefixes. Run `smartui --version` to check.
-- A SmartUI config file that you pass with `--config`. If you do not have one, see [Storybook Integration](/support/docs/smart-ui-storybook/).
+- A SmartUI config file that you pass with `--config`. If you do not have one, see [Storybook Integration](https://www.testmuai.com/support/docs/smart-ui-storybook/).
 
 In earlier versions, every pattern is matched against the story name only. A pattern with a prefix, such as `title:Components/Button`, is then also read as a story name, so it usually matches nothing.
 
@@ -128,13 +128,13 @@ If every story was filtered out, the CLI stops before the build starts:
 [smartui] Error: No stories found
 ```
 
-The CLI then exits with code `1`. See [CI Gating and Exit Codes](/support/docs/smartui-storybook-ci-gating/).
+The CLI then exits with code `1`. See [CI Gating and Exit Codes](https://www.testmuai.com/support/docs/smartui-storybook-ci-gating/).
 
 ## Filtered builds and your baseline
 
 A filtered build has screenshots only for the stories it captured. If a filtered build becomes your baseline, the stories that were left out have no baseline screenshot. The next full build then shows those stories as new instead of comparing them.
 
-Before you approve a filtered build, check whether approving it makes it the baseline for your project. If your project uses a baseline branch, run filtered builds on other branches, for example by setting `CURRENT_BRANCH` to your feature branch. Run full builds, with no `include` or `exclude`, on the baseline branch. See [Baseline Management](/support/docs/smartui-baseline-management/).
+Before you approve a filtered build, check whether approving it makes it the baseline for your project. If your project uses a baseline branch, run filtered builds on other branches, for example by setting `CURRENT_BRANCH` to your feature branch. Run full builds, with no `include` or `exclude`, on the baseline branch. See [Baseline Management](https://www.testmuai.com/support/docs/smartui-baseline-management/).
 
 ## Troubleshooting
 
@@ -149,6 +149,6 @@ Before you approve a filtered build, check whether approving it makes it the bas
 
 ## Related pages
 
-- [Storybook Integration](/support/docs/smart-ui-storybook/)
-- [CI Gating and Exit Codes](/support/docs/smartui-storybook-ci-gating/)
-- [Baseline Management](/support/docs/smartui-baseline-management/)
+- [Storybook Integration](https://www.testmuai.com/support/docs/smart-ui-storybook/)
+- [CI Gating and Exit Codes](https://www.testmuai.com/support/docs/smartui-storybook-ci-gating/)
+- [Baseline Management](https://www.testmuai.com/support/docs/smartui-baseline-management/)

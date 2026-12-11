@@ -16,7 +16,7 @@ The required device data is available on Android 11+ only; on older devices the 
 
 ## Why it matters
 
-This rule is the counterpart to [Dynamic Type Support](/support/docs/accessibility-android-rule-dynamic-type-support/): even when text is correctly sized in `sp`, a hard-sized parent container cannot grow with it. When the user enlarges their font scale, the text expands but the container does not — the result is clipped, truncated, or overlapping text, and content can become unreadable or actions unreachable. WCAG 1.4.10 requires content to reflow without loss of information or functionality.
+This rule is the counterpart to [Dynamic Type Support](https://www.testmuai.com/support/docs/accessibility-android-rule-dynamic-type-support/): even when text is correctly sized in `sp`, a hard-sized parent container cannot grow with it. When the user enlarges their font scale, the text expands but the container does not — the result is clipped, truncated, or overlapping text, and content can become unreadable or actions unreachable. WCAG 1.4.10 requires content to reflow without loss of information or functionality.
 
 ## Common failure patterns
 
@@ -30,6 +30,6 @@ This rule is the counterpart to [Dynamic Type Support](/support/docs/accessibili
 
 ## Related docs
 
-- [Dynamic Type Support](/support/docs/accessibility-android-rule-dynamic-type-support/)
-- [Android Rule Repository](/support/docs/accessibility-android-rule-repository/)
-- [Accessibility Issue Remediation Guide](/support/docs/accessibility-issue-remediation-guide/)
+- [Dynamic Type Support](https://www.testmuai.com/support/docs/accessibility-android-rule-dynamic-type-support/)
+- [Android Rule Repository](https://www.testmuai.com/support/docs/accessibility-android-rule-repository/)
+- [Accessibility Issue Remediation Guide](https://www.testmuai.com/support/docs/accessibility-issue-remediation-guide/)

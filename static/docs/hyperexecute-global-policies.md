@@ -2,7 +2,7 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-Every HyperExecute job is configured by a [YAML file](/support/docs/deep-dive-into-hyperexecute-yaml/), and that file belongs to the team that owns it. So enforcing an organization-wide rule has traditionally meant asking every team to edit their own YAML, one team at a time.
+Every HyperExecute job is configured by a [YAML file](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/), and that file belongs to the team that owns it. So enforcing an organization-wide rule has traditionally meant asking every team to edit their own YAML, one team at a time.
 
 **Global Policies** let an organization admin define a rule once and have it govern every HyperExecute job across the projects they choose. The rule is applied when a job is submitted, so no developer has to touch their YAML.
 
@@ -18,10 +18,10 @@ Creating, editing, and deleting policies is **admin-only**. Developers can see w
 | **Mandate** a practice | `require` | Caching must be configured in every job |
 | **Bound** a value | `constrain` | Cap max retries at 3 |
 
-Policies are **API-first**, so you can create and maintain them from your automation (Harness, Jenkins, a Git-managed script) exactly like the rest of your pipeline. You can also manage them from the TestMu AI dashboard under [Org Product Preferences](/support/docs/hyperexecute-org-product-preferences/).
+Policies are **API-first**, so you can create and maintain them from your automation (Harness, Jenkins, a Git-managed script) exactly like the rest of your pipeline. You can also manage them from the TestMu AI dashboard under [Org Product Preferences](https://www.testmuai.com/support/docs/hyperexecute-org-product-preferences/).
 
 **On-premise deployments**
-On-prem runs Linux and Windows only, so a `mac` command block is never used, and `default` should name `linux` or `win`. See the [On-Premise User Guide](/support/docs/hyperexecute-on-premise-user-guide/#step-4-prepare-your-yaml).
+On-prem runs Linux and Windows only, so a `mac` command block is never used, and `default` should name `linux` or `win`. See the [On-Premise User Guide](https://www.testmuai.com/support/docs/hyperexecute-on-premise-user-guide/#step-4-prepare-your-yaml).
 
 ## What a policy is
 
@@ -41,13 +41,13 @@ Phase 1 covers seven YAML parameters. The applicable mode follows from the param
 
 | Parameter | Mode | What a policy does |
 | :---- | :---- | :---- |
-| [`globalPost`](/support/docs/deep-dive-into-hyperexecute-yaml/#globalpost) | `append` | Adds your commands after the job's own global post-run steps. If the job has no `globalPost` block, one is created. |
-| [`post`](/support/docs/deep-dive-into-hyperexecute-yaml/#post) | `append` or `prepend` | Injects your commands into every task's `post` step, the cleanup that runs after each task inside its own test environment. `append` runs them **after** the developer's commands; `prepend` runs them **before**. If the task has no `post` block, one is created. Pair with **Always Run Post Step** to force the step to run even when the task failed. |
-| [`afterEachScenario`](/support/docs/deep-dive-into-hyperexecute-yaml/#aftereachscenario) | `append` or `prepend` | Injects your commands into every job's `afterEachScenario` step, the teardown that runs after every scenario, useful for clearing cookies, resetting databases, or capturing logs. `append` runs them **after** the developer's commands; `prepend` runs them **before**. If the job has no `afterEachScenario` block, one is created. |
-| [`failFast`](/support/docs/deep-dive-into-hyperexecute-yaml/#failfast) | `set` | Forces the fail-fast setting: a maximum failure count and a failure level (scenario or test). |
-| [`report`](/support/docs/deep-dive-into-hyperexecute-yaml/#report) | `set` | Forces reporting on or off. |
-| [`cacheKey`](/support/docs/deep-dive-into-hyperexecute-yaml/#cachekey) and [`cacheDirectories`](/support/docs/deep-dive-into-hyperexecute-yaml/#cachedirectories) | `require` | Requires that [caching](/support/docs/hyperexecute-how-smart-caching-boosts-tests-speed/) is configured, by checking that both parameters are present in the YAML. |
-| [`maxRetries`](/support/docs/deep-dive-into-hyperexecute-yaml/#maxretries) | `constrain` | Bounds the retry count within a range, so a runaway retry setting can't choke your concurrency. |
+| [`globalPost`](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#globalpost) | `append` | Adds your commands after the job's own global post-run steps. If the job has no `globalPost` block, one is created. |
+| [`post`](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#post) | `append` or `prepend` | Injects your commands into every task's `post` step, the cleanup that runs after each task inside its own test environment. `append` runs them **after** the developer's commands; `prepend` runs them **before**. If the task has no `post` block, one is created. Pair with **Always Run Post Step** to force the step to run even when the task failed. |
+| [`afterEachScenario`](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#aftereachscenario) | `append` or `prepend` | Injects your commands into every job's `afterEachScenario` step, the teardown that runs after every scenario, useful for clearing cookies, resetting databases, or capturing logs. `append` runs them **after** the developer's commands; `prepend` runs them **before**. If the job has no `afterEachScenario` block, one is created. |
+| [`failFast`](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#failfast) | `set` | Forces the fail-fast setting: a maximum failure count and a failure level (scenario or test). |
+| [`report`](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#report) | `set` | Forces reporting on or off. |
+| [`cacheKey`](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#cachekey) and [`cacheDirectories`](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#cachedirectories) | `require` | Requires that [caching](https://www.testmuai.com/support/docs/hyperexecute-how-smart-caching-boosts-tests-speed/) is configured, by checking that both parameters are present in the YAML. |
+| [`maxRetries`](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#maxretries) | `constrain` | Bounds the retry count within a range, so a runaway retry setting can't choke your concurrency. |
 
 ## How severity works
 
@@ -200,7 +200,7 @@ curl -u "<YOUR_USERNAME>:<YOUR_ACCESS_KEY>" \
 Run that list call first to confirm your credentials work. A `200` with a list (possibly empty) means you are set.
 
 **On-premise deployments**
-On-prem, ask your admin for your deployment's API base URL, and use credentials from your organization's own dashboard. See the [On-Premise User Guide](/support/docs/hyperexecute-on-premise-user-guide/).
+On-prem, ask your admin for your deployment's API base URL, and use credentials from your organization's own dashboard. See the [On-Premise User Guide](https://www.testmuai.com/support/docs/hyperexecute-on-premise-user-guide/).
 
 ### Endpoints
 
@@ -233,7 +233,7 @@ The `value` field takes a different shape for each parameter:
 | Parameter | Mode | `value` |
 | :---- | :---- | :---- |
 | `globalPost` | `append` | `{"commands": {"linux": ["..."], "win": ["..."]}, "default": "linux"}` |
-| `post` | `append` or `prepend` | `{"commands": {"linux": ["..."], "win": ["..."]}, "default": "linux"}`. The UI's **Always Run Post Step** toggle corresponds to the YAML [`alwaysRunPostSteps`](/support/docs/deep-dive-into-hyperexecute-yaml/#alwaysrunpoststeps) flag; check the toggle to force the post step to run even on task failure. |
+| `post` | `append` or `prepend` | `{"commands": {"linux": ["..."], "win": ["..."]}, "default": "linux"}`. The UI's **Always Run Post Step** toggle corresponds to the YAML [`alwaysRunPostSteps`](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#alwaysrunpoststeps) flag; check the toggle to force the post step to run even on task failure. |
 | `afterEachScenario` | `append` or `prepend` | `{"commands": {"linux": ["..."], "win": ["..."]}, "default": "linux"}` |
 | `failFast` | `set` | `{"maxNumberOfTests": 5, "level": "scenario"}`. `level` is `scenario` or `test` |
 | `report` | `set` | `true` or `false` |

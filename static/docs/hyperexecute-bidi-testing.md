@@ -15,9 +15,9 @@ BiDi brings modern automation capabilities that were missing in Selenium until n
 - DOM and page lifecycle tracking
 - Ensures your tests are aligned with the latest W3C standards.
 
-[HyperExecute](/support/docs/getting-started-with-hyperexecute/) is an AI Native Test Orchestration Cloud Platform that empowers you to run **end-to-end** tests **quickly** and **efficiently**. It provides Just-in-Time (JIT) testing infrastructure with fast execution **speeds**, **smart orchestration**, and **detailed logs**.
+[HyperExecute](https://www.testmuai.com/support/docs/getting-started-with-hyperexecute/) is an AI Native Test Orchestration Cloud Platform that empowers you to run **end-to-end** tests **quickly** and **efficiently**. It provides Just-in-Time (JIT) testing infrastructure with fast execution **speeds**, **smart orchestration**, and **detailed logs**.
 
-This guide details how to execute your **BiDi** tests on **HyperExecute** using [YAML 0.1](/support/docs/hyperexecute-yaml-parameters/)
+This guide details how to execute your **BiDi** tests on **HyperExecute** using [YAML 0.1](https://www.testmuai.com/support/docs/hyperexecute-yaml-parameters/)
 
 ## Run a Sample Project
 ### Step 1: Clone Sample Repository
@@ -77,9 +77,9 @@ Visit the [HyperExecute Dashboard](https://www.testmuai.com/login/?redirectTo=ht
 ## Advanced Parameters
 Optimize your test pipeline using the following advanced features:
 
-- ✅ [Smart Test Splitting](/support/docs/hyperexecute-test-splitting-and-multiplexing/) – Automatically distribute tests across parallel runners
-- ⚡ [Fail Fast](/support/docs/hyperexecute-failfast/) – Stop test runs on the first failure
-- 📊 [Detailed Reports](/support/docs/hyperexecute-reports/) – Real-time terminal logs & rich test reports
-- 🔄 [Auto-Healing](/support/docs/hyperexecute-auto-healing/) – Automatically recover from certain failures
+- ✅ [Smart Test Splitting](https://www.testmuai.com/support/docs/hyperexecute-test-splitting-and-multiplexing/) – Automatically distribute tests across parallel runners
+- ⚡ [Fail Fast](https://www.testmuai.com/support/docs/hyperexecute-failfast/) – Stop test runs on the first failure
+- 📊 [Detailed Reports](https://www.testmuai.com/support/docs/hyperexecute-reports/) – Real-time terminal logs & rich test reports
+- 🔄 [Auto-Healing](https://www.testmuai.com/support/docs/hyperexecute-auto-healing/) – Automatically recover from certain failures
 
 > For any query or doubt, please feel free to contact us via **24×7 chat support** or you can also drop a mail to **support@testmuai.com**.

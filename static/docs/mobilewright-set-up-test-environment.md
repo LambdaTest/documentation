@@ -85,7 +85,7 @@ To get an `lt://` app ID before the run, upload your app with the TestMu AI REST
 
 {`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "appFile=@"/path/to/app.apk"" -F "name="sample_app""`}
 
-The response contains an `app_url` of the form `lt://APP123456789123456789`. Pass this value to the `app` option. To upload from a URL instead, see [Step 3 of Run your first test](/support/docs/getting-started-with-mobilewright-testing/#step-3-upload-your-app) or [Upload Apps on Real Device Cloud](/support/docs/upload-apps-on-real-device-cloud/).
+The response contains an `app_url` of the form `lt://APP123456789123456789`. Pass this value to the `app` option. To upload from a URL instead, see [Step 3 of Run your first test](https://www.testmuai.com/support/docs/getting-started-with-mobilewright-testing/#step-3-upload-your-app) or [Upload Apps on Real Device Cloud](https://www.testmuai.com/support/docs/upload-apps-on-real-device-cloud/).
 
 ## Select devices
 
@@ -110,7 +110,7 @@ The `deviceName` pattern is sent to TestMu AI as a regular expression, so you do
 | `/Galaxy S2[34]/` | Any Galaxy S23 or Galaxy S24 model |
 | `/Pixel/` | Any Pixel device |
 
-For more on regular expressions in device names, see [Regular Expressions in Appium](/support/docs/regular-expression-appium/).
+For more on regular expressions in device names, see [Regular Expressions in Appium](https://www.testmuai.com/support/docs/regular-expression-appium/).
 
 ### How OS versions are matched
 
@@ -158,7 +158,7 @@ driver: testMuDriver({
 }),
 ```
 
-For download links and tunnel flags, see [Testing Locally Hosted Apps](/support/docs/testing-locally-hosted-apps/).
+For download links and tunnel flags, see [Testing Locally Hosted Apps](https://www.testmuai.com/support/docs/testing-locally-hosted-apps/).
 
 ### Test from another country
 
@@ -172,7 +172,7 @@ driver: testMuDriver({
 }),
 ```
 
-For the list of supported countries, see [IP Geolocation](/support/docs/appium-ip-geolocation/).
+For the list of supported countries, see [IP Geolocation](https://www.testmuai.com/support/docs/appium-ip-geolocation/).
 
 ### Set the device timezone
 
@@ -186,7 +186,7 @@ driver: testMuDriver({
 }),
 ```
 
-For the list of supported values, see [Supported Timezones](/support/docs/supported-timezone/).
+For the list of supported values, see [Supported Timezones](https://www.testmuai.com/support/docs/supported-timezone/).
 
 ### Capture network logs
 
@@ -216,7 +216,7 @@ driver: testMuDriver({
 }),
 ```
 
-Set `networkProfile` to `'offline'` to start the session with no network. For the list of profiles and how to set custom speeds, see [Network Throttling](/support/docs/app-auto-network-throttling/).
+Set `networkProfile` to `'offline'` to start the session with no network. For the list of profiles and how to set custom speeds, see [Network Throttling](https://www.testmuai.com/support/docs/app-auto-network-throttling/).
 
 ### Video and device logs
 
@@ -274,10 +274,10 @@ driver: testMuDriver({
 }),
 ```
 
-For the list of available capabilities, see [Desired Capabilities in Appium](/support/docs/desired-capabilities-in-appium/).
+For the list of available capabilities, see [Desired Capabilities in Appium](https://www.testmuai.com/support/docs/desired-capabilities-in-appium/).
 
 ## Related docs
 
-- [Run your first test](/support/docs/getting-started-with-mobilewright-testing/)
-- [Driver options](/support/docs/mobilewright-references/#driver-options)
-- [Troubleshooting](/support/docs/mobilewright-references/#troubleshooting)
+- [Run your first test](https://www.testmuai.com/support/docs/getting-started-with-mobilewright-testing/)
+- [Driver options](https://www.testmuai.com/support/docs/mobilewright-references/#driver-options)
+- [Troubleshooting](https://www.testmuai.com/support/docs/mobilewright-references/#troubleshooting)

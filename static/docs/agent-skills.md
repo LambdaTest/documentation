@@ -29,7 +29,7 @@ npx agentskillsforall list https://github.com/LambdaTest/agent-skills.git
 Once installed, ask your assistant to write and run tests. It picks up the matching skill automatically.
 
 **Installing the Rook skill**
-Rook's skill ships from the [public Rook repository](https://github.com/LambdaTest/rook/tree/main/skill-installer/skills), separately from the framework skills above, so `agentskillsforall` does not install it. Follow the [Rook coding-agent setup guides](/support/docs/rook-coding-agents/) for Claude Code, Codex, Gemini CLI, GitHub Copilot CLI, OpenCode, Cursor CLI, Antigravity CLI, VS Code, Windsurf, or Antigravity IDE. The Rook skill installer is `npx @testmuai/rook-skill@latest` for Claude Code, Codex, and Gemini CLI; the other guides use manual project installation. Install Rook CLI separately.
+Rook's skill ships from the [public Rook repository](https://github.com/LambdaTest/rook/tree/main/skill-installer/skills), separately from the framework skills above, so `agentskillsforall` does not install it. Follow the [Rook coding-agent setup guides](https://www.testmuai.com/support/docs/rook-coding-agents/) for Claude Code, Codex, Gemini CLI, GitHub Copilot CLI, OpenCode, Cursor CLI, Antigravity CLI, VS Code, Windsurf, or Antigravity IDE. The Rook skill installer is `npx @testmuai/rook-skill@latest` for Claude Code, Codex, and Gemini CLI; the other guides use manual project installation. Install Rook CLI separately.
 
 ## Core Skills by Frameworks and Products
 

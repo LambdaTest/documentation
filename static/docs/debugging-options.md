@@ -167,7 +167,7 @@ The Concurrency Trends widget allows you to view the tests kept in the queue and
 
 View detailed analytics for your HyperExecute test runs.
 
-For details about HyperExecute Analytics, refer to our tutorial - [HyperExecute Analytics Modules](/support/docs/analytics-modules-hyperexecute/).
+For details about HyperExecute Analytics, refer to our tutorial - [HyperExecute Analytics Modules](https://www.testmuai.com/support/docs/analytics-modules-hyperexecute/).
 
 ## Extended Debugging Options
 
@@ -660,7 +660,7 @@ The **Re-runs** field in the test summary shows how many times a test has been r
 Use Replay to:
 
 - **Confirm a fix** - re-run a previously failing test after deploying a change.
-- **Identify flaky tests** - run the same test repeatedly to see whether failures are intermittent. For a broader view, see [Flaky Test Detection](/support/docs/test-intelligence-flakiness-test-detection/).
+- **Identify flaky tests** - run the same test repeatedly to see whether failures are intermittent. For a broader view, see [Flaky Test Detection](https://www.testmuai.com/support/docs/test-intelligence-flakiness-test-detection/).
 - **Re-test after an environment change** - verify a test once a dependency or test environment issue is resolved.
 
 ### Reproduce
@@ -986,6 +986,6 @@ That’s it! You can now easily handle and manage exceptions using the Lambda Ex
 
 Continue with these related guides:
 
-- [Error Messages](/support/docs/error-messages/)
-- [Performance Tips](/support/docs/performance-tips/)
-- [Selenium Automation Capabilities](/support/docs/selenium-automation-capabilities/)
+- [Error Messages](https://www.testmuai.com/support/docs/error-messages/)
+- [Performance Tips](https://www.testmuai.com/support/docs/performance-tips/)
+- [Selenium Automation Capabilities](https://www.testmuai.com/support/docs/selenium-automation-capabilities/)

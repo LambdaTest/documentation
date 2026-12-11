@@ -142,8 +142,8 @@ No. Certificates are installed for a specific session on a specific device, and 
 
 ## Additional Links
 
-- [Certificate Injection in App Automation on Real Devices](/support/docs/certificate-injection-appautomation/)
-- [App Testing on Real Devices](/support/docs/app-testing-on-real-devices/)
-- [How to Use Testing Tools in a Session](/support/docs/how-to-use-testing-tools-in-session/)
+- [Certificate Injection in App Automation on Real Devices](https://www.testmuai.com/support/docs/certificate-injection-appautomation/)
+- [App Testing on Real Devices](https://www.testmuai.com/support/docs/app-testing-on-real-devices/)
+- [How to Use Testing Tools in a Session](https://www.testmuai.com/support/docs/how-to-use-testing-tools-in-session/)
 
 Need help with something this page does not cover, such as an unlisted certificate format, more than three certificates in a session, or a failed installation? Reach out to our **[24×7 Chat Support]** or email **support@testmuai.com**.

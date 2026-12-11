@@ -33,6 +33,6 @@ When two tappable elements occupy the same pixels, which one receives a tap is d
 
 ## Related docs
 
-- [Touch Target Sizing](/support/docs/accessibility-ios-rule-touch-target-sizing/)
-- [iOS Rule Repository](/support/docs/accessibility-ios-rule-repository/)
-- [Accessibility Issue Remediation Guide](/support/docs/accessibility-issue-remediation-guide/)
+- [Touch Target Sizing](https://www.testmuai.com/support/docs/accessibility-ios-rule-touch-target-sizing/)
+- [iOS Rule Repository](https://www.testmuai.com/support/docs/accessibility-ios-rule-repository/)
+- [Accessibility Issue Remediation Guide](https://www.testmuai.com/support/docs/accessibility-issue-remediation-guide/)

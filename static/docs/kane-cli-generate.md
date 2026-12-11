@@ -9,7 +9,7 @@ A generation produces:
 - **Test Scenarios**: logical groupings of related checks (e.g. "Login", "Checkout").
 - **Test Cases**: the individual checks inside each scenario, each typed **Positive**, **Negative**, or **Edge**.
 
-You generate, review the result, **refine** it in plain language as many times as you like, and optionally **save** the functional cases as runnable `_test.md` files that [`kane-cli testmd`](/support/docs/kane-cli-testmd/) can execute and replay.
+You generate, review the result, **refine** it in plain language as many times as you like, and optionally **save** the functional cases as runnable `_test.md` files that [`kane-cli testmd`](https://www.testmuai.com/support/docs/kane-cli-testmd/) can execute and replay.
 
 For the full picture of AI test-case generation, including richer inputs (files, PDFs, issue links) and pushing cases into Test Manager or automation, see the [AI test-case generation guide](https://www.testmuai.com/support/docs/generate-test-cases-with-ai/). The **CLI here takes a text description** (optionally with local files attached via [`--files`](#attaching-files-for-context)) and writes local `_test.md` files. See [Limits and scope](#limits-and-scope).
 
@@ -57,7 +57,7 @@ The request id (`23271` above) is printed at the end of each generation and is h
 | `--files <paths>` | Comma-separated local files to attach as context (new generations and refines only). See [Attaching files for context](#attaching-files-for-context). |
 | `--project <id>` / `--folder <id>` | Test Manager project / folder. |
 | `--agent` | Emit structured NDJSON on stdout (auto-on when run non-interactively / piped). |
-| `--username`, `--access-key` | Authentication, same as [`kane-cli run`](/support/docs/kane-cli-quickstart/). See [Authentication](/support/docs/kane-cli-authentication/). |
+| `--username`, `--access-key` | Authentication, same as [`kane-cli run`](https://www.testmuai.com/support/docs/kane-cli-quickstart/). See [Authentication](https://www.testmuai.com/support/docs/kane-cli-authentication/). |
 
 ## Attaching files for context
 
@@ -93,7 +93,7 @@ Unlike the one-turn command-line surface, the TUI is a **live session**: generat
 
 In the scenario browser: `↑↓` move · `↵` open · `◂ ▸` previous/next sibling · `x` remove a case · `←`/`esc` back. **Non-functional cases** (Security, Performance, …) show a **gray `✓`** with a "won't be saved" note. `/save` writes only functional cases (see [Saving is functional-only](#saving-is-functional-only)).
 
-If generation asks a **clarifying question**, just type your answer to continue. After `/save`, the files are ordinary `_test.md` tests under `.testmuai/tests/`, run them with [`kane-cli testmd run`](/support/docs/kane-cli-testmd/).
+If generation asks a **clarifying question**, just type your answer to continue. After `/save`, the files are ordinary `_test.md` tests under `.testmuai/tests/`, run them with [`kane-cli testmd run`](https://www.testmuai.com/support/docs/kane-cli-testmd/).
 
 ## How a result is shaped
 
@@ -110,7 +110,7 @@ Scenarios are ordered by importance. The full result is returned at the end of t
 
 `--save` writes **only test cases whose category is *Functional***: those are the ones that translate into runnable `_test.md` tests. Non-functional cases (Security, Performance, and so on) are still generated and shown, but they are **not** written to disk. If a request has no functional cases, `--save` writes nothing and tells you so.
 
-Saved files are ordinary `_test.md` tests in the standard format, identical to a hand-written one. From there everything in [the testmd docs](/support/docs/kane-cli-testmd/) applies: run them, edit them, replay them from cache, commit them to git.
+Saved files are ordinary `_test.md` tests in the standard format, identical to a hand-written one. From there everything in [the testmd docs](https://www.testmuai.com/support/docs/kane-cli-testmd/) applies: run them, edit them, replay them from cache, commit them to git.
 
 This is the intended path: **generate authors test cases → testmd runs them.**
 
@@ -122,6 +122,6 @@ This is the intended path: **generate authors test cases → testmd runs them.**
 
 ## Next steps
 
-- [The generate workflow](/support/docs/kane-cli-generate-workflow/): the new → refine → save → run loop, worked examples, and exit codes.
-- [Running tests with testmd](/support/docs/kane-cli-testmd/): run and replay the `_test.md` files `--save` produces.
-- [Authentication](/support/docs/kane-cli-authentication/): logging in and choosing an environment.
+- [The generate workflow](https://www.testmuai.com/support/docs/kane-cli-generate-workflow/): the new → refine → save → run loop, worked examples, and exit codes.
+- [Running tests with testmd](https://www.testmuai.com/support/docs/kane-cli-testmd/): run and replay the `_test.md` files `--save` produces.
+- [Authentication](https://www.testmuai.com/support/docs/kane-cli-authentication/): logging in and choosing an environment.

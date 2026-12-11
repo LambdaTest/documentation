@@ -35,5 +35,5 @@ Screen reader users build a mental model of the screen from the order in which e
 
 ## Related docs
 
-- [Android Rule Repository](/support/docs/accessibility-android-rule-repository/)
-- [Accessibility Issue Remediation Guide](/support/docs/accessibility-issue-remediation-guide/)
+- [Android Rule Repository](https://www.testmuai.com/support/docs/accessibility-android-rule-repository/)
+- [Accessibility Issue Remediation Guide](https://www.testmuai.com/support/docs/accessibility-issue-remediation-guide/)

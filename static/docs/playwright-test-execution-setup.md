@@ -55,7 +55,7 @@ View compatible bundled browsers for each Playwright version
 
 ### Bundled Browser Versions
 
-For running tests on Playwright's bundled browsers, see [Playwright Bundled Browser Support](/support/docs/playwright-bundled-browser-support/).
+For running tests on Playwright's bundled browsers, see [Playwright Bundled Browser Support](https://www.testmuai.com/support/docs/playwright-bundled-browser-support/).
 
 ## Organizing Tests
 
@@ -256,13 +256,13 @@ This is the complete set of capabilities you can configure for Playwright tests 
 | geoLocation | AR (Argentina) | Specify country code | `const capability = { "LT:Options": {"geoLocation": "AR",}}`|
 | idleTimeout | number| Specifies the timeout of the commands in seconds.  Default value: 300  Max value: 1800 If a value greater than 1800 is added, idleTimeout will be set to 1800.| `const capability = { "LT:Options": {"idleTimeout": "<number>",}}`|
 | lambdaMaskCommands | array |  `sendType` or `sendFill`  Masks the type method of the ElementHandle and Locator class.  `sendPress` Masks the press method of the ElementHandle and Locator class.  `setHTTPCredentials` Masks the HTTP credentials parameter in the newContext and newPage method of the browser class.  `setStorageState` Masks the storage state parameter in the newContext and newPage method of the browser class  `setGeolocation` Masks the Geolocation parameter in the newContext and newPage method of the browser class.|`const capability = { "LT:Options": {'lambdaMaskCommands': ["sendType", "sendFill", "sendPress", "setHTTPCredentials", "setStorageState", "setGeolocation"]}}`  |
-| useSpecificBundleVersion | Boolean | If set **`true`:** TestMu AI will select the playwright server version as per the browser version you have passed in the capabilities. Check the [supported browser version list](/support/docs/playwright-test-execution-setup/#playwright-supported-browsers).  If the value set in the `browser version` capability is supported by multiple Playwright versions, TestMu AI checks your Playwright client version and sets the Playwright version accordingly.  If set **`false` :** TestMu AI will run your playwright tests with the same version as setup in your local system and the browser version will also be used the compatible one as per the [supported browser version list](/support/docs/playwright-test-execution-setup/#playwright-supported-browsers) and not your defined one. | `const capability = { "LT:Options": {"useSpecificBundleVersion": true,}}` |
+| useSpecificBundleVersion | Boolean | If set **`true`:** TestMu AI will select the playwright server version as per the browser version you have passed in the capabilities. Check the [supported browser version list](https://www.testmuai.com/support/docs/playwright-test-execution-setup/#playwright-supported-browsers).  If the value set in the `browser version` capability is supported by multiple Playwright versions, TestMu AI checks your Playwright client version and sets the Playwright version accordingly.  If set **`false` :** TestMu AI will run your playwright tests with the same version as setup in your local system and the browser version will also be used the compatible one as per the [supported browser version list](https://www.testmuai.com/support/docs/playwright-test-execution-setup/#playwright-supported-browsers) and not your defined one. | `const capability = { "LT:Options": {"useSpecificBundleVersion": true,}}` |
 | lambdaSetBrowserPosition | | The `lambdaSetBrowserPosition` function is designed to arrange two browser windows on the screen, ensuring each occupies exactly half of the available screen space. This layout facilitates side-by-side browser comparisons or multitasking workflows.   OS Supported - Windows  Browsers supported : Chrome, Microsoft Edge , pw-chroium, pw-webkit & pw-firefox | `const capability = {action: 'lambdaSetBrowserPosition',}` |
 
 ## Related Playwright Guides
 
 Continue with the guides below to configure and run your Playwright tests on TestMu AI.
 
-- [Configure Playwright capabilities](/support/docs/playwright-test-execution-setup/) documents the full capability reference.
-- [Migrate existing Playwright tests to TestMu AI](/support/docs/migrate-existing-playwright-tests/) moves your local tests to the cloud grid.
-- [Get started with Playwright testing on TestMu AI](/support/docs/playwright-testing/) walks through your first cloud run.
+- [Configure Playwright capabilities](https://www.testmuai.com/support/docs/playwright-test-execution-setup/) documents the full capability reference.
+- [Migrate existing Playwright tests to TestMu AI](https://www.testmuai.com/support/docs/migrate-existing-playwright-tests/) moves your local tests to the cloud grid.
+- [Get started with Playwright testing on TestMu AI](https://www.testmuai.com/support/docs/playwright-testing/) walks through your first cloud run.

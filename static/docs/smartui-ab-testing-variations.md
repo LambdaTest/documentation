@@ -13,12 +13,12 @@ A/B variations use the **same in-product panel** whether the asset is a **standa
 | Capture type | Typical source | Notes |
 |--------------|----------------|--------|
 | **Web / app screenshots** | Automation (Selenium, Playwright, Cypress, Hooks, SDK, CLI), manual capture, Storybook, and similar | Use a stable **screenshot name** per page or state; open that screenshot in a build to manage variations. |
-| **PDF pages** | [PDF comparison](/support/docs/smartui-pdf-comparison/) projects (upload, Java SDK, CLI, or API) | A/B applies **per PDF page** in the build—the same **Add new**, **Matched with**, and **End A/B testing** controls as for web screenshots. |
+| **PDF pages** | [PDF comparison](https://www.testmuai.com/support/docs/smartui-pdf-comparison/) projects (upload, Java SDK, CLI, or API) | A/B applies **per PDF page** in the build—the same **Add new**, **Matched with**, and **End A/B testing** controls as for web screenshots. |
 
 You do **not** need a separate project type for A/B. Create or open the screenshot or PDF page in your existing SmartUI build, then use the **A/B** icon on that asset’s review screen.
 
 **PDF projects**
-Set up PDF ingestion first if you are new to PDF comparison: [PDF Comparison in SmartUI](/support/docs/smartui-pdf-comparison/), [Upload PDFs via Java SDK](/support/docs/smartui-pdf-java-sdk/), or [PDF CLI upload](/support/docs/smartui-pdf-cli-upload/).
+Set up PDF ingestion first if you are new to PDF comparison: [PDF Comparison in SmartUI](https://www.testmuai.com/support/docs/smartui-pdf-comparison/), [Upload PDFs via Java SDK](https://www.testmuai.com/support/docs/smartui-pdf-java-sdk/), or [PDF CLI upload](https://www.testmuai.com/support/docs/smartui-pdf-cli-upload/).
 
 ## Key terms
 
@@ -61,7 +61,7 @@ Button names may vary slightly (**End experiment**, **End A/B testing**, **Pick 
 - **Web:** A homepage runs a light/dark theme test. Run #1 matches the light **default**; run #2 flags a mismatch until you **Add new** for dark. Later runs auto-match light or dark; **End A/B testing** keeps only the winning theme.
 - **PDF:** A statement PDF ships two footer layouts. Page 3 mismatches until you **Add new** from the alternate upload; later builds show **Matched with** the correct layout; **End A/B testing** promotes the winner and removes the other variation.
 
-For **build-level** baselines (branches, approvals, Smart Git), see [Baseline Management](/support/docs/smartui-baseline-management/) and [Approval & Baseline Workflow](/support/docs/smartui-approval-workflow-guide/).
+For **build-level** baselines (branches, approvals, Smart Git), see [Baseline Management](https://www.testmuai.com/support/docs/smartui-baseline-management/) and [Approval & Baseline Workflow](https://www.testmuai.com/support/docs/smartui-approval-workflow-guide/).
 
 ## Prerequisites
 
@@ -104,7 +104,7 @@ When a new build processes this screenshot, the pane shows **Matched with** and 
 Only **one** variation is shown as the match for triage at a time—the best fit for that capture.
 
 **Unmatched captures**
-If **no** variation is within threshold, the screenshot may still show as **changes found** or unmatched. Add a new variation from that capture, adjust thresholds, or **end A/B** once you know the intended winner. See [Mismatch Thresholds](/support/docs/smartui-mismatch-thresholds/).
+If **no** variation is within threshold, the screenshot may still show as **changes found** or unmatched. Add a new variation from that capture, adjust thresholds, or **end A/B** once you know the intended winner. See [Mismatch Thresholds](https://www.testmuai.com/support/docs/smartui-mismatch-thresholds/).
 
 ### How many variations?
 
@@ -141,7 +141,7 @@ When the experiment is finished:
 
 - **20 variations maximum** per screenshot (1 default + 19 user-added).
 - **Comparison mode** (pixel, layout, Smart Ignore, and so on) applies at the **screenshot** level for all variations on that screenshot.
-- **Branch and merge** behavior for baselines still follows your project settings; see [Baseline Management](/support/docs/smartui-baseline-management/) and [Branch merging](/support/docs/smartui-branch-merging/) for Git-linked workflows.
+- **Branch and merge** behavior for baselines still follows your project settings; see [Baseline Management](https://www.testmuai.com/support/docs/smartui-baseline-management/) and [Branch merging](https://www.testmuai.com/support/docs/smartui-branch-merging/) for Git-linked workflows.
 
 ## Troubleshooting
 
@@ -153,7 +153,7 @@ Confirm you are on the **screenshot detail** view with the **A/B** icon visible,
 
 - Ensure A/B was **activated** (at least one **Add new** besides default, or an active multi-variation state).
 - Wait for the build to finish processing the screenshot.
-- Check [Mismatch Thresholds](/support/docs/smartui-mismatch-thresholds/) if diffs are above your allowed percentage.
+- Check [Mismatch Thresholds](https://www.testmuai.com/support/docs/smartui-mismatch-thresholds/) if diffs are above your allowed percentage.
 
 ### I hit the variation limit
 
@@ -165,10 +165,10 @@ No. The **default** card tracks the **platform baseline** for the build. User-ad
 
 ## Related documentation
 
-- [Baseline Management](/support/docs/smartui-baseline-management/)
-- [Approval & Baseline Workflow Guide](/support/docs/smartui-approval-workflow-guide/)
-- [Mismatch Thresholds](/support/docs/smartui-mismatch-thresholds/)
-- [PDF Comparison in SmartUI](/support/docs/smartui-pdf-comparison/)
-- [Layout Comparison in SmartUI SDK](/support/docs/smartui-layout-testing/)
-- [Draw on UI](/support/docs/smartui-draw-on-ui/)
-- [Group by Test Cases](/support/docs/smartui-group-by-test-cases/)
+- [Baseline Management](https://www.testmuai.com/support/docs/smartui-baseline-management/)
+- [Approval & Baseline Workflow Guide](https://www.testmuai.com/support/docs/smartui-approval-workflow-guide/)
+- [Mismatch Thresholds](https://www.testmuai.com/support/docs/smartui-mismatch-thresholds/)
+- [PDF Comparison in SmartUI](https://www.testmuai.com/support/docs/smartui-pdf-comparison/)
+- [Layout Comparison in SmartUI SDK](https://www.testmuai.com/support/docs/smartui-layout-testing/)
+- [Draw on UI](https://www.testmuai.com/support/docs/smartui-draw-on-ui/)
+- [Group by Test Cases](https://www.testmuai.com/support/docs/smartui-group-by-test-cases/)

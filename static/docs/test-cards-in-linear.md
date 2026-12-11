@@ -34,7 +34,7 @@ If Linear is already connected to your account, skip to [Step 2](#step-2-share-t
 3. In Linear, open **Settings > API**. Under **Personal API keys**, create a key and copy it.
 4. Back in TestMu AI, paste the key into **API Token** and click **Install**.
 
-When the connection is ready, the **Linear App** card shows **Connected**. For more details, see [Linear App Integration](/support/docs/linear-app-integration/).
+When the connection is ready, the **Linear App** card shows **Connected**. For more details, see [Linear App Integration](https://www.testmuai.com/support/docs/linear-app-integration/).
 
 ### Step 2: Share the Linear Connection With Your Team (Recommended)
 
@@ -77,7 +77,7 @@ The issue appears in the test case's list of linked issues.
 2. Open the **Issues** tab and click **Link Issue**.
 3. Select **Linear**, enter the issue key or link, and click **Link Issue**.
 
-Within a few seconds, the cards appear under **Resources** in the Linear issue. To learn more about linking, see [Link Linear Issues with Test Manager](/support/docs/link-linear-issues-with-test-manager/).
+Within a few seconds, the cards appear under **Resources** in the Linear issue. To learn more about linking, see [Link Linear Issues with Test Manager](https://www.testmuai.com/support/docs/link-linear-issues-with-test-manager/).
 
 ## Understand the Cards
 
@@ -206,5 +206,5 @@ Yes. Link as many test cases and test runs as you need. Each gets its own card, 
 For any queries or issues related to test cards in Linear, reach out to our [24/7 customer support](mailto:support@testmuai.com).
 
 **Related Documentation:**
-- [Linear App Integration](/support/docs/linear-app-integration/)
-- [Link Linear Issues with Test Manager](/support/docs/link-linear-issues-with-test-manager/)
+- [Linear App Integration](https://www.testmuai.com/support/docs/linear-app-integration/)
+- [Link Linear Issues with Test Manager](https://www.testmuai.com/support/docs/link-linear-issues-with-test-manager/)

@@ -439,15 +439,15 @@ Use the [Playwright Android Capability Generator](https://www.testmuai.com/playw
 
 ### Using a REGEX for the Device Name
 
-When you run a test on a specific device, the exact model you selected may not be available. A regular expression (REGEX) widens the device search so you get any matching device. For example, to run on any Pixel device rather than one specific model, use a REGEX for `deviceName`. See [how to match devices with a REGEX](/support/docs/regular-expression-appium/) for details.
+When you run a test on a specific device, the exact model you selected may not be available. A regular expression (REGEX) widens the device search so you get any matching device. For example, to run on any Pixel device rather than one specific model, use a REGEX for `deviceName`. See [how to match devices with a REGEX](https://www.testmuai.com/support/docs/regular-expression-appium/) for details.
 
 ## Related Playwright Guides
 
 Continue with these related guides to extend your Playwright coverage on TestMu AI.
 
-- [How to test WebView apps with Playwright](/support/docs/playwright-webview-test/) covers the `isPwMobileWebviewTest` capability for hybrid apps.
-- [How to run Playwright tests on real iOS devices](/support/docs/playwright-ios-device/) mirrors this setup for iOS.
-- [How to configure Playwright capabilities](/support/docs/playwright-test-execution-setup/) documents every supported capability key.
+- [How to test WebView apps with Playwright](https://www.testmuai.com/support/docs/playwright-webview-test/) covers the `isPwMobileWebviewTest` capability for hybrid apps.
+- [How to run Playwright tests on real iOS devices](https://www.testmuai.com/support/docs/playwright-ios-device/) mirrors this setup for iOS.
+- [How to configure Playwright capabilities](https://www.testmuai.com/support/docs/playwright-test-execution-setup/) documents every supported capability key.
 
 ## Handle Pop-ups During Test Execution
 

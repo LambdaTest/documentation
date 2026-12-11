@@ -45,7 +45,7 @@ TestMu AI lets you group automation tests with custom tags. Add a `tags` capabil
 
 Pass a `tags` capability with a String array of tag names inside `LT:Options`.
 
-Add custom tags while writing your Selenium test. When you build your [Selenium capabilities](/support/docs/selenium-automation-capabilities/), set the `tags` capability to a String array of the tag names you want on the test:
+Add custom tags while writing your Selenium test. When you build your [Selenium capabilities](https://www.testmuai.com/support/docs/selenium-automation-capabilities/), set the `tags` capability to a String array of the tag names you want on the test:
 
 ```java
 // The tags you want to apply to this test
@@ -79,7 +79,7 @@ With TestMu AI, you can group test builds with build tags. Add a `buildTags` cap
 
 Pass a `buildTags` capability with a String array of tag names inside `LT:Options`.
 
-While building your [Selenium capabilities](/support/docs/selenium-automation-capabilities/), set the `buildTags` capability to a String array of the tag names you want on the build:
+While building your [Selenium capabilities](https://www.testmuai.com/support/docs/selenium-automation-capabilities/), set the `buildTags` capability to a String array of the tag names you want on the build:
 
 ```java
 // The build tags you want to apply (max 5 per build)
@@ -640,6 +640,6 @@ The issue is created in the connected tool with the test details attached. The a
 
 Continue with these related guides:
 
-- [Selenium Automation Capabilities](/support/docs/selenium-automation-capabilities/)
-- [Running Your First Selenium Test](/support/docs/testmu-running-your-first-selenium-test/)
-- [Inside the TestMu Platform](/support/docs/inside-testmu-platform/)
+- [Selenium Automation Capabilities](https://www.testmuai.com/support/docs/selenium-automation-capabilities/)
+- [Running Your First Selenium Test](https://www.testmuai.com/support/docs/testmu-running-your-first-selenium-test/)
+- [Inside the TestMu Platform](https://www.testmuai.com/support/docs/inside-testmu-platform/)

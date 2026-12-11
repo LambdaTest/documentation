@@ -12,7 +12,7 @@ To use certificates for Selenium tests, you need 3 things:
 
 ## Instructions
 
-Upload your certificate file, installation, and uninstallation script using the below steps. The `prerun` and `lambda:userFiles` keys shown here are part of the broader set of [Selenium automation capabilities](/support/docs/selenium-automation-capabilities/) you can pass to a test.
+Upload your certificate file, installation, and uninstallation script using the below steps. The `prerun` and `lambda:userFiles` keys shown here are part of the broader set of [Selenium automation capabilities](https://www.testmuai.com/support/docs/selenium-automation-capabilities/) you can pass to a test.
 
 1. Upload your certificate using the below command.
 
@@ -134,5 +134,5 @@ Please reach out at our **24x7 Chat Support** or you could also mail us at suppo
 
 Continue with these related guides:
 
-- [Selenium Automation Capabilities](/support/docs/selenium-automation-capabilities/)
-- [Running Your First Selenium Test](/support/docs/testmu-running-your-first-selenium-test/)
+- [Selenium Automation Capabilities](https://www.testmuai.com/support/docs/selenium-automation-capabilities/)
+- [Running Your First Selenium Test](https://www.testmuai.com/support/docs/testmu-running-your-first-selenium-test/)

@@ -15,7 +15,7 @@ Workflow Scan allows you to record multiple real-time interactions and page load
 
 ### Prerequisite
 
-- You have to [setup the Accessibility DevTools](/support/docs/accessibility-testing-install-devtools) in your browser.
+- You have to [setup the Accessibility DevTools](https://www.testmuai.com/support/docs/accessibility-testing-install-devtools) in your browser.
 
 ### Trigger the Accessibility DevTool
 

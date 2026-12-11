@@ -19,9 +19,9 @@ Synthflow runs on its own telephony stack with modular flows, so a few behaviour
 
 One Synthflow agent runs across channels on its own telephony stack. Paste the agent's prompt or import the flow to generate scenarios, then follow the linked setup for the surface you test:
 
-- **Phone** covers inbound and outbound callers over Synthflow's own telephony stack: DTMF entry, transfers, voicemail detection, and latency measured against in-house routing rather than a carrier's. Setup: [phone agent testing](/support/docs/phone-agent/).
-- **Voice** reaches the agent through the embedded web widget rather than a phone number, with the endpoint profile created against the widget's agent. It drops telephony out of the path and isolates the speech pipeline, so STT and TTS accuracy, turn-taking, and interruption handling get tested without telephony noise. Setup: [voice agent testing](/support/docs/voice-agent/).
-- **Chat** runs text conversations through the chat widget, SMS, or WhatsApp Business, with the endpoint profile created using the chat widget or the messaging channel. It catches reasoning and branching failures, and the text channel runs shallower logic than voice on the same agent. Setup: [chat agent testing](/support/docs/chat-agent/).
+- **Phone** covers inbound and outbound callers over Synthflow's own telephony stack: DTMF entry, transfers, voicemail detection, and latency measured against in-house routing rather than a carrier's. Setup: [phone agent testing](https://www.testmuai.com/support/docs/phone-agent/).
+- **Voice** reaches the agent through the embedded web widget rather than a phone number, with the endpoint profile created against the widget's agent. It drops telephony out of the path and isolates the speech pipeline, so STT and TTS accuracy, turn-taking, and interruption handling get tested without telephony noise. Setup: [voice agent testing](https://www.testmuai.com/support/docs/voice-agent/).
+- **Chat** runs text conversations through the chat widget, SMS, or WhatsApp Business, with the endpoint profile created using the chat widget or the messaging channel. It catches reasoning and branching failures, and the text channel runs shallower logic than voice on the same agent. Setup: [chat agent testing](https://www.testmuai.com/support/docs/chat-agent/).
 
 ## What makes a Synthflow test fail?
 
@@ -34,6 +34,6 @@ Common failure modes to watch for:
 
 ## Related TestMu AI Guides
 
-- [Phone agent testing](/support/docs/phone-agent/)
-- [Voice agent testing](/support/docs/voice-agent/)
-- [Chat agent testing](/support/docs/chat-agent/)
+- [Phone agent testing](https://www.testmuai.com/support/docs/phone-agent/)
+- [Voice agent testing](https://www.testmuai.com/support/docs/voice-agent/)
+- [Chat agent testing](https://www.testmuai.com/support/docs/chat-agent/)

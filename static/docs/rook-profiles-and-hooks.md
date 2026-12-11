@@ -56,7 +56,7 @@ rook profile add local --command 'my-agent --test-mode'
 
 The file can contain a cURL command, API notes, representative response, Postman export, or pointers to relevant files and URLs. The command example assumes my-agent is already installed.
 
-Rook writes scripts, invokes the target, and corrects mistakes found during verification. Review the changes and permissions; do not approve unrelated installation, credential access, or server startup. In unattended authoring, supply enough material and narrowly reviewed --allow rules. See the [command options](/support/docs/agent-assurance-command-reference/#profile).
+Rook writes scripts, invokes the target, and corrects mistakes found during verification. Review the changes and permissions; do not approve unrelated installation, credential access, or server startup. In unattended authoring, supply enough material and narrowly reviewed --allow rules. See the [command options](https://www.testmuai.com/support/docs/agent-assurance-command-reference/#profile).
 
 ## Inspect and Test the Result
 
@@ -362,7 +362,7 @@ Repair can change scripts and spend credits. Inspect the diff and test it before
 
 Use your shell or CI secret manager to provide target credentials. Generated hooks should read process.env.AGENT_TOKEN; the profile records the variable's name and purpose, not its value.
 
-For local stored values, see [Environment and Secrets](/support/docs/rook-environment-and-secrets/). rook env list masks values; rook env show exposes them. Do not place real tokens in command examples, prompt files, logs, or screenshots.
+For local stored values, see [Environment and Secrets](https://www.testmuai.com/support/docs/rook-environment-and-secrets/). rook env list masks values; rook env show exposes them. Do not place real tokens in command examples, prompt files, logs, or screenshots.
 
 ## Script Location
 
@@ -383,10 +383,10 @@ Scripts belong to the agent. One script can switch on the phase argument, or sep
 
 Use either interface to check the profile context without invoking it:
 
-- **Local:** run `rook ui --local`, open the agent's **Profiles** tab, and expand a profile to read its YAML inline. The execute-script link opens its source in a dialog. You can also use `rook profile show <name>` in the CLI. See the [earlier layout](/support/docs/rook-web-ui/#earlier-local-ui) if your CLI predates this viewer.
+- **Local:** run `rook ui --local`, open the agent's **Profiles** tab, and expand a profile to read its YAML inline. The execute-script link opens its source in a dialog. You can also use `rook profile show <name>` in the CLI. See the [earlier layout](https://www.testmuai.com/support/docs/rook-web-ui/#earlier-local-ui) if your CLI predates this viewer.
 - **Hosted:** after `rook sync`, run `rook ui` and open the agent's **Profiles** tab. Expand the intended profile to see its hook phases, then click **profile.yaml** for the saved specification. On a run, the profile name opens the revision used for that run; the adjacent link opens the current profile instead.
 
-Neither UI creates, repairs, or tests hooks. Continue authoring and phase execution in the CLI. The [combined walkthrough](/support/docs/rook-web-ui/#choose-your-ui) shows both layouts.
+Neither UI creates, repairs, or tests hooks. Continue authoring and phase execution in the CLI. The [combined walkthrough](https://www.testmuai.com/support/docs/rook-web-ui/#choose-your-ui) shows both layouts.
 
 ### Local UI: Check the Profile and Script {#local-ui-example}
 
@@ -400,4 +400,4 @@ Click **profile.yaml** to inspect the recorded hook mappings, environment requir
 
 ## Next Steps
 
-[Run a reviewed suite](/support/docs/agent-assurance-run-tests/) · [Review results in the Web UI](/support/docs/rook-web-ui/#agent-summary) · [CLI syntax and options](/support/docs/agent-assurance-command-reference/#profile)
+[Run a reviewed suite](https://www.testmuai.com/support/docs/agent-assurance-run-tests/) · [Review results in the Web UI](https://www.testmuai.com/support/docs/rook-web-ui/#agent-summary) · [CLI syntax and options](https://www.testmuai.com/support/docs/agent-assurance-command-reference/#profile)

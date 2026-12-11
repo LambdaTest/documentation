@@ -101,9 +101,9 @@ When you initiate a test case generation session, the following process occurs a
 - **Contextual Relevance**: New test cases are informed by the language, structure, and patterns used in your existing test suite.
 - **Incremental Improvement**: Each generation session builds upon your accumulated testing knowledge.
 
-The Memory Layer prevents duplicates from being created. To find and remove duplicates that already exist in your repository, see [Find and Remove Duplicate Test Cases](/support/docs/test-case-deduplication/).
+The Memory Layer prevents duplicates from being created. To find and remove duplicates that already exist in your repository, see [Find and Remove Duplicate Test Cases](https://www.testmuai.com/support/docs/test-case-deduplication/).
 
-Archived test cases are excluded from the Memory Layer, so they neither inform generation nor count as existing coverage. See [Archive and Restore Test Cases](/support/docs/test-case-archive/).
+Archived test cases are excluded from the Memory Layer, so they neither inform generation nor count as existing coverage. See [Archive and Restore Test Cases](https://www.testmuai.com/support/docs/test-case-archive/).
 
 The Memory Layer operates automatically in the background, you can choose to enable or disable Memory enhancement feature before triggering a session.
 
@@ -205,7 +205,7 @@ Keywords used are `Scenario:`, `Given`, `When`, `Then`, `And` and `But`. The fol
 
 ##### Add Issue Links
 - Integrate your TestMu AI account with Jira/Azure DevOps/Linear. Follow the steps described in the following link to integrate Jira/Azure DevOps/Linear:
-[TestMu AI Jira Integration](/support/docs/jira-integration/#how-to-establish-integration-with-jira-from-your--account) / [TestMu AI Azure DevOps Integration](/support/docs/link-ado-issues-with-test-manager/) / [TestMu AI Linear Integration](/support/docs/linear-app-integration/)
+[TestMu AI Jira Integration](https://www.testmuai.com/support/docs/jira-integration/#how-to-establish-integration-with-jira-from-your--account) / [TestMu AI Azure DevOps Integration](https://www.testmuai.com/support/docs/link-ado-issues-with-test-manager/) / [TestMu AI Linear Integration](https://www.testmuai.com/support/docs/linear-app-integration/)
 
 - After integration is completed, select `Link Jira Issues` / `Link Azure DevOps Issues` / `Link Linear Issues`.
 
@@ -462,7 +462,7 @@ Select the target environment for your tests. Mobile Browser and Mobile App tabs
 
 **Advanced Settings**
 
-Configure environment-level settings for your test run. All platforms support **Network Configuration** to connect via a tunnel or proxy, and **Timezone** to set the execution timezone. Each platform also includes additional settings specific to that environment. For a full reference of available options per platform, see [Advanced Settings in KaneAI](/support/docs/kaneai-advanced-settings/).
+Configure environment-level settings for your test run. All platforms support **Network Configuration** to connect via a tunnel or proxy, and **Timezone** to set the execution timezone. Each platform also includes additional settings specific to that environment. For a full reference of available options per platform, see [Advanced Settings in KaneAI](https://www.testmuai.com/support/docs/kaneai-advanced-settings/).
 
 The **Create and Automate** option requires KaneAI access. If you do not have KaneAI enabled on your account, use the **Create** option to save test cases manually.
 

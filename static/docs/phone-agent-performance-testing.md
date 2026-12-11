@@ -9,11 +9,11 @@ Performance testing on the TestMu AI Agent Testing Platform measures how an AI p
 Choose the test that matches what you want to check.
 
 - Use a performance test to measure how your agent behaves under concurrent load: whether the requested number of concurrent calls is sustained, whether calls connect and conversations end as expected, and how quickly the agent responds as load changes.
-- Use a standard [inbound phone agent test](/support/docs/phone-agent/#test-an-inbound-phone-agent-pre-analysis) on the same suite to confirm that your agent behaves correctly on an individual call. A performance test does not evaluate conversation content. See [Performance Testing Scope and Exclusions](#performance-testing-scope-and-exclusions).
+- Use a standard [inbound phone agent test](https://www.testmuai.com/support/docs/phone-agent/#test-an-inbound-phone-agent-pre-analysis) on the same suite to confirm that your agent behaves correctly on an individual call. A performance test does not evaluate conversation content. See [Performance Testing Scope and Exclusions](#performance-testing-scope-and-exclusions).
 
 ## Performance Testing Prerequisites
 
-- A phone suite that contains at least one scenario. To set up scenarios and test suites, see [Test an Inbound Phone Agent](/support/docs/phone-agent/#test-an-inbound-phone-agent-pre-analysis).
+- A phone suite that contains at least one scenario. To set up scenarios and test suites, see [Test an Inbound Phone Agent](https://www.testmuai.com/support/docs/phone-agent/#test-an-inbound-phone-agent-pre-analysis).
 - Enough available parallels to cover the target load. A parallel is the capacity for one concurrent call. See [Parallels](#parallels).
 
 ## Configure a Performance Test
@@ -183,5 +183,5 @@ A parallel is the capacity for one concurrent call. The number of available para
 
 ## Related TestMu AI Guides
 
-- See how to [test an inbound phone agent](/support/docs/phone-agent/#test-an-inbound-phone-agent-pre-analysis) step by step, including scenarios and test suites.
-- See the [phone agent testing overview](/support/docs/phone-agent/) for inbound and outbound agents, live test calls, and production call analysis.
+- See how to [test an inbound phone agent](https://www.testmuai.com/support/docs/phone-agent/#test-an-inbound-phone-agent-pre-analysis) step by step, including scenarios and test suites.
+- See the [phone agent testing overview](https://www.testmuai.com/support/docs/phone-agent/) for inbound and outbound agents, live test calls, and production call analysis.

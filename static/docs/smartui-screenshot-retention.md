@@ -36,7 +36,7 @@ You have three options.
 
 | Option | What it does |
 |---|---|
-| **Mark a recent build as baseline** | Your newer build becomes the baseline, so comparisons use fresh screenshots. See [Baseline Management](/support/docs/smartui-baseline-management/#mark-as-baseline). |
+| **Mark a recent build as baseline** | Your newer build becomes the baseline, so comparisons use fresh screenshots. See [Baseline Management](https://www.testmuai.com/support/docs/smartui-baseline-management/#mark-as-baseline). |
 | **Retain Build** | Restarts the 365 day period for the baseline screenshots that are about to expire. Requires permission to update builds in the project. |
 | **Auto Extend Baseline Expiry timer by 365 days** | Renews the current baseline of every project in your organization before it expires. Set by an organization admin. |
 
@@ -104,7 +104,7 @@ Select **View Project** in the email to open the project and retain the build or
 
 ### Slack
 
-The Slack message has the same content as the email. It is posted to the channel set for the project, so the project must have Slack alerts turned on. See [SmartUI Slack Integration](/support/docs/smartui-slack-integration/).
+The Slack message has the same content as the email. It is posted to the channel set for the project, so the project must have Slack alerts turned on. See [SmartUI Slack Integration](https://www.testmuai.com/support/docs/smartui-slack-integration/).
 
 ## Limitations
 

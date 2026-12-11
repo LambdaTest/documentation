@@ -17,9 +17,9 @@ Workflows are schedule and platform driven, not commit-driven yet. Workflows can
 - Chaining suites across multiple repositories or projects.
 
 ## Prerequisites
-- A [HyperExecute Project](/support/docs/hyperexecute-projects/) connected to **GitHub** or **Bitbucket**.
-- A HyperExecute YAML present on the specified branch, or provide a Custom YAML during setup. New to YAML? See [Generate YAML](/support/docs/hyperexecute-generate-sample-yaml/) and the [Deep Dive](/support/docs/deep-dive-into-hyperexecute-yaml/).
-- Note: Workflows currently work with the [remote mode of test discovery](/support/docs/deep-dive-into-hyperexecute-yaml/#testdiscovery).
+- A [HyperExecute Project](https://www.testmuai.com/support/docs/hyperexecute-projects/) connected to **GitHub** or **Bitbucket**.
+- A HyperExecute YAML present on the specified branch, or provide a Custom YAML during setup. New to YAML? See [Generate YAML](https://www.testmuai.com/support/docs/hyperexecute-generate-sample-yaml/) and the [Deep Dive](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/).
+- Note: Workflows currently work with the [remote mode of test discovery](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#testdiscovery).
 
 ## Create a Workflow
 1) In your Project, click **Setup Workflow**.
@@ -103,7 +103,7 @@ Click the **three dots menu** (⋯) on any workflow to access the following acti
 ## Connected Workflows (Test Chains)
 Use Workflow Linking to form test chains. For example, run a daily smoke suite first and trigger a broader regression only if smoke passes. You can link across projects you own to coordinate multi-repo testing.
 
-- Learn the pattern with real examples: [Test Chains](/support/docs/hyperexecute-test-chains/)
+- Learn the pattern with real examples: [Test Chains](https://www.testmuai.com/support/docs/hyperexecute-test-chains/)
 
 ## Workflow Variables
 Variables let you customize job runs without the need of creating multiple workflows with different YAML configurations for the same project or editing YAML before every run. To set workflow variables for a single workflow, you need to follow the following steps:
@@ -124,6 +124,6 @@ Variables let you customize job runs without the need of creating multiple workf
 
 ## FAQ
 - **Which repos are supported for Projects?** Currently **GitHub** and **Bitbucket**.
-- **Is remote test discovery required?** Yes, Workflows currently work with the [remote mode of test discovery](/support/docs/deep-dive-into-hyperexecute-yaml/#testdiscovery).
-- **Can I trigger other workflows automatically?** Yes, via Workflow Linking to build [Test Chains](/support/docs/hyperexecute-test-chains/).
+- **Is remote test discovery required?** Yes, Workflows currently work with the [remote mode of test discovery](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#testdiscovery).
+- **Can I trigger other workflows automatically?** Yes, via Workflow Linking to build [Test Chains](https://www.testmuai.com/support/docs/hyperexecute-test-chains/).
 - **Among runtime and workflow variables, what takes precedence?** Runtime value > Workflow‑level defaults.

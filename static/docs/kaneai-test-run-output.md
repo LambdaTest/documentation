@@ -37,4 +37,4 @@ If you saved the output as a File, you can reference it in a later test step as 
 
 The file is generated from completed test instances. KaneAI does not support writing to the output CSV or XLSX from an individual test step.
 
-See [Using Datasets](/support/docs/kane-ai-using-datasets/) for input rows and [Upload and Download Files](/support/docs/kaneai-upload-and-download-files/) for File aliases.
+See [Using Datasets](https://www.testmuai.com/support/docs/kane-ai-using-datasets/) for input rows and [Upload and Download Files](https://www.testmuai.com/support/docs/kaneai-upload-and-download-files/) for File aliases.

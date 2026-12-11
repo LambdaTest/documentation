@@ -16,7 +16,7 @@ Write your project code and all the other necessary dependencies in your code-re
 
 ## Step 2: Configure your HyperExecute YAML
 
-Here is a sample YAML file, you can configure it with different [YAML flags](/support/docs/hyperexecute-yaml-parameters/) as per your requirements.
+Here is a sample YAML file, you can configure it with different [YAML flags](https://www.testmuai.com/support/docs/hyperexecute-yaml-parameters/) as per your requirements.
 
 ```yaml
 ---

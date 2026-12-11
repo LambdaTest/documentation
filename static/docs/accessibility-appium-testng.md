@@ -27,7 +27,7 @@ AppiumDriver driver = new AndroidDriver(new URL("https://mobile-hub.lambdatest.c
 
 Use the **official capability set** your account documentation lists for the current Appium version. The critical addition is `"accessibility": true`.
 
-To scan every screen your test reaches without a hook call at each one, set `accessibility.autoScan` to `true` on the session. See [AutoScan for Mobile App Accessibility](/support/docs/accessibility-mobile-autoscan/). Keep the hook where you need a scan at an exact moment.
+To scan every screen your test reaches without a hook call at each one, set `accessibility.autoScan` to `true` on the session. See [AutoScan for Mobile App Accessibility](https://www.testmuai.com/support/docs/accessibility-mobile-autoscan/). Keep the hook where you need a scan at an exact moment.
 
 ### 2. Call the scan hook after navigation
 
@@ -45,17 +45,17 @@ mvn test
 
 ### 4. Review reports
 
-Open **[Navigating the Dashboard](/support/docs/accessibility-testing-navigating-dashboard/)** and locate the session’s accessibility results.
+Open **[Navigating the Dashboard](https://www.testmuai.com/support/docs/accessibility-testing-navigating-dashboard/)** and locate the session’s accessibility results.
 
 ## Troubleshooting
 
 | Symptom | What to check |
 |--------|----------------|
 | Hook throws | Driver must be a session where accessibility capability was set; verify spelling `lambda-accessibility-scan`. |
-| Empty report | Hook never called, or the screen never reached a stable state. To cover every screen without per-screen hooks, enable [AutoScan](/support/docs/accessibility-mobile-autoscan/). |
+| Empty report | Hook never called, or the screen never reached a stable state. To cover every screen without per-screen hooks, enable [AutoScan](https://www.testmuai.com/support/docs/accessibility-mobile-autoscan/). |
 
 ## Related docs
 
-- [Native App Automation Appium (Overview)](/support/docs/accessibility-native-app-automation-test/)
-- [Appium WebdriverIO](/support/docs/accessibility-appium-webdriverio/)
-- [Tag Support for Accessibility Scans](/support/docs/accessibility-tag-support/)
+- [Native App Automation Appium (Overview)](https://www.testmuai.com/support/docs/accessibility-native-app-automation-test/)
+- [Appium WebdriverIO](https://www.testmuai.com/support/docs/accessibility-appium-webdriverio/)
+- [Tag Support for Accessibility Scans](https://www.testmuai.com/support/docs/accessibility-tag-support/)

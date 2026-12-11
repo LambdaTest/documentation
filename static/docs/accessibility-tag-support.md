@@ -148,7 +148,7 @@ You can call the scan multiple times in the same test and use different tags for
 
 ## Related Docs
 
-- [Native App Accessibility Automation](/support/docs/accessibility-native-app-automation-test/)
-- [Accessibility App Scanner](/support/docs/accessibility-app-scanner/)
-- [Navigating Dashboard](/support/docs/accessibility-testing-navigating-dashboard/)
-- [All Issues](/support/docs/accessibility-testing-dashboard-all-issues/)
+- [Native App Accessibility Automation](https://www.testmuai.com/support/docs/accessibility-native-app-automation-test/)
+- [Accessibility App Scanner](https://www.testmuai.com/support/docs/accessibility-app-scanner/)
+- [Navigating Dashboard](https://www.testmuai.com/support/docs/accessibility-testing-navigating-dashboard/)
+- [All Issues](https://www.testmuai.com/support/docs/accessibility-testing-dashboard-all-issues/)

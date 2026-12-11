@@ -6,7 +6,7 @@ TestMu AI Agent Assurance helps teams gather evidence about whether an AI agent 
 
 Agent Assurance does not grade the agent on what it says it did. An agent's own reply is the weakest available signal, because an agent can produce a confident, well-written summary of work it never completed. Agent Assurance goes inside the system and verifies the actual effects: the recorded tool calls, the command output and exit status, the files that changed, the artifacts that were produced, and read-only checks against the target's real state. How much it can observe depends on the access and the profile you give it; where no stronger evidence is available, a criterion is reported as **Unable to Verify** rather than passed on the agent's word.
 
-Agent Assurance uses the rook CLI for authoring and execution, with a [local UI and hosted Web UI](/support/docs/rook-web-ui/#choose-your-ui) for reviewing evidence on your machine or with your team. Give it the materials that describe the agent and connect a live test target. It can then:
+Agent Assurance uses the rook CLI for authoring and execution, with a [local UI and hosted Web UI](https://www.testmuai.com/support/docs/rook-web-ui/#choose-your-ui) for reviewing evidence on your machine or with your team. Give it the materials that describe the agent and connect a live test target. It can then:
 
 - Discover capabilities.
 - Generate scenarios.
@@ -21,7 +21,7 @@ Commands and stored file formats can still change between releases. Test against
 
 Launch `rook` from your agent workspace to open the interactive terminal UI (TUI). Enter slash commands such as `/agent`, `/profile`, and `/report` at its prompt; commands beginning with `rook` belong in your regular shell.
 
-This TUI capture shows a signed-in session in a new workspace, before an agent has been explored. If you are not signed in yet, enter `/login` first; then select a project with the arrow keys and Enter. The [quickstart](/support/docs/agent-assurance-quickstart/) shows the actual exploration, profile authoring, generation, approval, execution, and report screens in sequence.
+This TUI capture shows a signed-in session in a new workspace, before an agent has been explored. If you are not signed in yet, enter `/login` first; then select a project with the arrow keys and Enter. The [quickstart](https://www.testmuai.com/support/docs/agent-assurance-quickstart/) shows the actual exploration, profile authoring, generation, approval, execution, and report screens in sequence.
 
 ## Agent Assurance and Agent Testing {#conversation-testing-and-autonomous-testing}
 
@@ -29,7 +29,7 @@ TestMu AI has two agent product lines. They test different things, and they trus
 
 | Product line | What it tests | What it treats as evidence |
 |---|---|---|
-| **[Agent Testing](/support/docs/getting-started-with-agent-testing-platform/)** | Black-box testing of conversational agents — chat, voice, video, and phone — through configured turns, intents, assertions, and conversation quality. | The agent's responses in the conversation. |
+| **[Agent Testing](https://www.testmuai.com/support/docs/getting-started-with-agent-testing-platform/)** | Black-box testing of conversational agents — chat, voice, video, and phone — through configured turns, intents, assertions, and conversation quality. | The agent's responses in the conversation. |
 | **Agent Assurance** (this section) | White-box testing of agents that plan, call tools, change external state, create files, ask for missing information, or delegate to subagents. | Observed effects: recorded tool calls, command output and exit status, file changes, artifacts, and read-only verification — not the agent's own account of its work. |
 
 For example, a refund assistant may ask for an order ID, verify eligibility, issue a refund through a tool, and return both an explanation and a PDF receipt. Agent Assurance checks whether the refund actually happened, what the recorded calls show, and whether the receipt exists. It does not accept the closing sentence as proof.
@@ -78,7 +78,7 @@ Setup is one command, once per machine. With Node.js 22 or newer:
 npx @testmuai/rook-skill@latest
 ```
 
-That installs the skill for Claude Code (`~/.claude/skills/rook/`), Codex CLI (`~/.agents/skills/rook/`), and Gemini CLI (`~/.gemini/skills/rook/`). Use the installer's --agent flag to set up a single client instead of all three. For GitHub Copilot CLI, OpenCode, Cursor CLI, Antigravity, VS Code, or Windsurf, copy the public skill bundle into the project directory that client reads; each [coding-agent guide](/support/docs/rook-coding-agents/) gives the exact path and its discovery check.
+That installs the skill for Claude Code (`~/.claude/skills/rook/`), Codex CLI (`~/.agents/skills/rook/`), and Gemini CLI (`~/.gemini/skills/rook/`). Use the installer's --agent flag to set up a single client instead of all three. For GitHub Copilot CLI, OpenCode, Cursor CLI, Antigravity, VS Code, or Windsurf, copy the public skill bundle into the project directory that client reads; each [coding-agent guide](https://www.testmuai.com/support/docs/rook-coding-agents/) gives the exact path and its discovery check.
 
 After that, describe the outcome instead of the commands. In Claude Code, type / and select `rook`; in Codex CLI, run /skills or prefix the prompt with $rook.
 
@@ -92,9 +92,9 @@ Unable to Verify, and criterion-level evidence. Do not run paid RCA or retry
 automatically.
 ```
 
-The skill is an interface to Rook, not a replacement for it. Install and authenticate the [Rook CLI](/support/docs/rook-installation/) first: the skill is not the Rook executable, an editor extension, or an MCP server, and installing it alone does not configure a profile for your target. Your client's own approval settings still apply — loading the skill does not authorize shell commands, network access, target writes, or credit spending, and a prompt is not a spending cap. Ask for the run ID and the saved verdict before believing a result; a natural-language "it passed" is not evidence.
+The skill is an interface to Rook, not a replacement for it. Install and authenticate the [Rook CLI](https://www.testmuai.com/support/docs/rook-installation/) first: the skill is not the Rook executable, an editor extension, or an MCP server, and installing it alone does not configure a profile for your target. Your client's own approval settings still apply — loading the skill does not authorize shell commands, network access, target writes, or credit spending, and a prompt is not a spending cap. Ask for the run ID and the saved verdict before believing a result; a natural-language "it passed" is not evidence.
 
-See [Use Rook with Coding Agents](/support/docs/rook-coding-agents/) to choose a client and follow its setup, discovery check, and troubleshooting.
+See [Use Rook with Coding Agents](https://www.testmuai.com/support/docs/rook-coding-agents/) to choose a client and follow its setup, discovery check, and troubleshooting.
 
 ## Evidence and Verdicts
 
@@ -108,7 +108,7 @@ The available evidence therefore depends on the profile you configure. A profile
 | **Fail** | At least one criterion was observed to fail. |
 | **Unable to Verify** | The available profile and evidence could not establish the result. It is not counted as a failure. |
 
-Always read **Verified pass** together with **Assurance gap**. A high Verified pass with a large Assurance gap is not strong release evidence. See [Verified Pass and Assurance Gap](/support/docs/agent-assurance-results-and-evidence/#verified-pass-and-assurance-gap).
+Always read **Verified pass** together with **Assurance gap**. A high Verified pass with a large Assurance gap is not strong release evidence. See [Verified Pass and Assurance Gap](https://www.testmuai.com/support/docs/agent-assurance-results-and-evidence/#verified-pass-and-assurance-gap).
 
 ## Supported Outputs and Current Limits
 
@@ -244,7 +244,7 @@ curl https://travel-agent.staging.example.com/v2/trips \
 
 Use a conversation field when the agent returns a thread or session ID. Without that mapping, a scenario that requires follow-up questions cannot run as a real conversation.
 
-For both HTTP examples, supply target credentials through environment variables and tell the profile author their names. The generated script should read them from process.env, never embed the values. See [Environment and Secrets](/support/docs/rook-environment-and-secrets/).
+For both HTTP examples, supply target credentials through environment variables and tell the profile author their names. The generated script should read them from process.env, never embed the values. See [Environment and Secrets](https://www.testmuai.com/support/docs/rook-environment-and-secrets/).
 
 Rook cannot explore the remote URL itself. It explores local material and invokes the remote target through the profile.
 
@@ -391,7 +391,7 @@ rook report --json
 
 Pin the CLI version, use an isolated Rook home for CI, and provide explicit permission rules only for exact calls the job should make.
 
-A successful process exit does not establish agent quality. Since 0.1.26, rook run exits 2 when the run finished and a scenario failed and 0 when none failed, but Unable to Verify is not a failure, so exit 0 does not mean every criterion was verified. If your job stops on any non-zero exit, accept 2 so that rook report --json still runs, then fail the job on its verdicts. Inspect completion and verdict totals using the [CI gate](/support/docs/agent-assurance-ci-cd/). Keep generation in a separately reviewed workflow.
+A successful process exit does not establish agent quality. Since 0.1.26, rook run exits 2 when the run finished and a scenario failed and 0 when none failed, but Unable to Verify is not a failure, so exit 0 does not mean every criterion was verified. If your job stops on any non-zero exit, accept 2 so that rook report --json still runs, then fail the job on its verdicts. Inspect completion and verdict totals using the [CI gate](https://www.testmuai.com/support/docs/agent-assurance-ci-cd/). Keep generation in a separately reviewed workflow.
 
 ## Local and Hosted UIs {#hosted-web-ui}
 
@@ -401,11 +401,11 @@ Open the [hosted Web UI](https://rook.lambdatest.com/projects) for shared projec
 
 Use **`rook ui`** to open the hosted app for uploaded project history, versions, and team review. Open project → agent → Runs → run → scenario. Teammates need access to the same environment and project.
 
-The [combined UI walkthrough](/support/docs/rook-web-ui/#choose-your-ui) shows both layouts and their evidence views. Neither UI creates or executes tests; those operations stay in the CLI.
+The [combined UI walkthrough](https://www.testmuai.com/support/docs/rook-web-ui/#choose-your-ui) shows both layouts and their evidence views. Neither UI creates or executes tests; those operations stay in the CLI.
 
 ### Local UI: Start With Your Workspace {#local-ui-example}
 
-The local landing page lists agents from the selected project on this machine. Click an agent to review its definitions and results. This saved CommerceCare demo has nine features, twelve scenarios, and three runs; a new workspace starts without these records. See the [local UI rollout note](/support/docs/rook-web-ui/#earlier-local-ui) if your public CLI still has the earlier viewer.
+The local landing page lists agents from the selected project on this machine. Click an agent to review its definitions and results. This saved CommerceCare demo has nine features, twelve scenarios, and three runs; a new workspace starts without these records. See the [local UI rollout note](https://www.testmuai.com/support/docs/rook-web-ui/#earlier-local-ui) if your public CLI still has the earlier viewer.
 
 ### Hosted Web UI: Start With Your Team's Project {#hosted-ui-example}
 
@@ -413,14 +413,14 @@ The hosted landing page starts with shared **Projects**. Open a project, then an
 
 ## Next Steps
 
-- [Get started with Agent Assurance](/support/docs/agent-assurance-quickstart/)
-- [Follow the complete Rook sequence](/support/docs/agent-assurance-quickstart/#continue-after-your-first-test)
-- [Drive Rook from Claude Code, Codex CLI, or another coding assistant](/support/docs/rook-coding-agents/)
-- [Understand the local and cloud architecture](/support/docs/rook-architecture/)
-- [Connect and explore agents](/support/docs/agent-assurance-connect-and-explore-agents/)
-- [Configure invocation profiles](/support/docs/rook-profiles-and-hooks/#add-a-profile-interactively)
-- [Generate profiles and configure lifecycle hooks](/support/docs/rook-profiles-and-hooks/)
-- [Generate and curate scenarios](/support/docs/agent-assurance-scenarios/)
-- [Run tests safely](/support/docs/agent-assurance-run-tests/)
-- [Review permissions, secrets, and workspace files](/support/docs/rook-permissions-and-safety/)
-- [Browse every command](/support/docs/agent-assurance-command-reference/)
+- [Get started with Agent Assurance](https://www.testmuai.com/support/docs/agent-assurance-quickstart/)
+- [Follow the complete Rook sequence](https://www.testmuai.com/support/docs/agent-assurance-quickstart/#continue-after-your-first-test)
+- [Drive Rook from Claude Code, Codex CLI, or another coding assistant](https://www.testmuai.com/support/docs/rook-coding-agents/)
+- [Understand the local and cloud architecture](https://www.testmuai.com/support/docs/rook-architecture/)
+- [Connect and explore agents](https://www.testmuai.com/support/docs/agent-assurance-connect-and-explore-agents/)
+- [Configure invocation profiles](https://www.testmuai.com/support/docs/rook-profiles-and-hooks/#add-a-profile-interactively)
+- [Generate profiles and configure lifecycle hooks](https://www.testmuai.com/support/docs/rook-profiles-and-hooks/)
+- [Generate and curate scenarios](https://www.testmuai.com/support/docs/agent-assurance-scenarios/)
+- [Run tests safely](https://www.testmuai.com/support/docs/agent-assurance-run-tests/)
+- [Review permissions, secrets, and workspace files](https://www.testmuai.com/support/docs/rook-permissions-and-safety/)
+- [Browse every command](https://www.testmuai.com/support/docs/agent-assurance-command-reference/)

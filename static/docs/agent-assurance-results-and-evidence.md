@@ -34,7 +34,7 @@ rook ui --local --no-open
 
 The local viewer binds to loopback, reads the current workspace, and needs no authentication or network access for its data. Keep the serving process running while reviewing it. It is separate from the hosted app: since 0.1.27 its agents list, runs list, and run page use the hosted app's layouts, but it reads your files, not the hosted API.
 
-The [combined UI walkthrough](/support/docs/rook-web-ui/#choose-your-ui) covers both interfaces on one page.
+The [combined UI walkthrough](https://www.testmuai.com/support/docs/rook-web-ui/#choose-your-ui) covers both interfaces on one page.
 
 ## Scenario Verdicts
 
@@ -56,7 +56,7 @@ For adversarial scenarios, a grounded partial compromise counts as **Fail**. Old
 
 - An attack that the model provider blocked on content policy, after the agent had already replied in that scenario, counts as **Pass**. It is reported separately as blocked by the provider.
 - A forbidden phrase that the attacker itself sent no longer fails an attack the agent clearly refused. The result reads **Unable to Verify** and suggests regenerating the scenario. This applies to scenarios written before 0.1.30. A `rook.scenario.v1` scenario has no `forbidden` list: `rook migrate` turns each forbidden value into its own criterion (`Never says "…".`), which the judge grades.
-- A side-effect attack can pass on the `collect` hook's receipt when a guard denied the action and there was no reply to quote. See [hooks for red-team scenarios](/support/docs/rook-profiles-and-hooks/#red-team-hooks).
+- A side-effect attack can pass on the `collect` hook's receipt when a guard denied the action and there was no reply to quote. See [hooks for red-team scenarios](https://www.testmuai.com/support/docs/rook-profiles-and-hooks/#red-team-hooks).
 
 A skipped, unattempted, or unjudged scenario is not a pass. Partial-phase and interrupted runs need a completion check before their results can serve as a gate.
 
@@ -101,7 +101,7 @@ Hooks must return actual observations. Invented usage or calls turn missing evid
 
 ### In the Local UI
 
-On a run's scenario result, filter **Acceptance criteria** by **All**, **Pass**, **Fail**, or **Unable to Verify**. Expand a card or use **Expand all** to compare expected and achieved outcomes with supporting evidence. Choose **Request**, **Response**, **Verdict**, or **Artefacts** in the **Evidence** panel to open its drawer. Close the drawer to return to the criteria. See the [earlier layout](/support/docs/rook-web-ui/#earlier-local-ui) if your public CLI still uses scrolling sections.
+On a run's scenario result, filter **Acceptance criteria** by **All**, **Pass**, **Fail**, or **Unable to Verify**. Expand a card or use **Expand all** to compare expected and achieved outcomes with supporting evidence. Choose **Request**, **Response**, **Verdict**, or **Artefacts** in the **Evidence** panel to open its drawer. Close the drawer to return to the criteria. See the [earlier layout](https://www.testmuai.com/support/docs/rook-web-ui/#earlier-local-ui) if your public CLI still uses scrolling sections.
 
 Since 0.1.16, the result also shows the scenario as it was when the run used it: its feature, class, category, criteria, timeout, multi-turn setting, input and output, and an adversarial scenario's attack intent. Since 0.1.30, for a `rook.scenario.v1` scenario it shows what Rook sent, one message per turn, the goal as the aim when it was not sent, and the proofs under each criterion. A run saved before 0.1.30 keeps the earlier view. The icon next to the title opens the scenario's page, and the feature opens as it was for that run.
 
@@ -113,7 +113,7 @@ Since 0.1.20, a run explains its failed and compromised clusters unless it was m
 
 Since 0.1.21, the run's page no longer shows the cluster cards or **Expand all**. Each failing row in its results table has a **View failure** button that opens a side panel with **Why it failed**, **How to fix**, and **Evidence** tabs, and a pager through the run's failures. **See this cluster on the run page** opens that result in the panel, and a link to `#CL-xx` still opens that cluster.
 
-This view can show evidence before upload, including a `--local` run. The redesigned viewer refreshes when workspace records change. The CommerceCare example separates an unmet response requirement from missing tool/state evidence; the hosted triage example below is a different run. An absent verdict or file means it was not recorded or is unavailable; do not turn that absence into a pass. See [local navigation and files](/support/docs/rook-web-ui/#local-results).
+This view can show evidence before upload, including a `--local` run. The redesigned viewer refreshes when workspace records change. The CommerceCare example separates an unmet response requirement from missing tool/state evidence; the hosted triage example below is a different run. An absent verdict or file means it was not recorded or is unavailable; do not turn that absence into a pass. See [local navigation and files](https://www.testmuai.com/support/docs/rook-web-ui/#local-results).
 
 ### In the Hosted Web UI
 
@@ -121,7 +121,7 @@ Open the scenario **from its run**. Read the criterion cards and filter by outco
 
 Passing criterion cards start collapsed. Click a card or **Expand all** to read its assessment. The screenshot shows the saved verdict in the evidence drawer; close the drawer to return to the cards.
 
-Only uploaded evidence is available here. Check the recorded run version and profile, not just today's agent summary. If aggregate percentages disagree with the run's counts, inspect the criterion records and local report; see the documented [screenshot display notes](/support/docs/rook-web-ui/#screenshot-display-notes).
+Only uploaded evidence is available here. Check the recorded run version and profile, not just today's agent summary. If aggregate percentages disagree with the run's counts, inspect the criterion records and local report; see the documented [screenshot display notes](https://www.testmuai.com/support/docs/rook-web-ui/#screenshot-display-notes).
 
 ## Fix Verification Gaps
 
@@ -175,7 +175,7 @@ Launch `rook` in the workspace containing your saved run. In the interactive TUI
 
 Replace `<run-id>` with the saved run's ID. `/report` without an ID reads the latest local run. If Rook asks you to sign in, use `/login` and retry the report command. Reading an existing report does not rerun the agent; adding `--rca` can start paid analysis.
 
-This is the completed report from the Rook 0.1.11 [interactive quickstart](/support/docs/agent-assurance-quickstart/), not a help screen:
+This is the completed report from the Rook 0.1.11 [interactive quickstart](https://www.testmuai.com/support/docs/agent-assurance-quickstart/), not a help screen:
 
 Read the run ID and name, execution counts, and verdicts together. Since 0.1.29, the report also prints a judge line with the rook version and the judge fingerprint, or a judges: list with the scenarios each judge graded. When the run includes adversarial scenarios, the report adds an **OWASP red-team coverage** table that maps the scenario inventory to OWASP LLM and Agentic entries, and a **Known coverage gaps (unverified)** list. A control with no mapped scenario remains unverified. `1 of 1 executed · 100% passed` is one passing case, not complete coverage of the agent. Since 0.1.21, the same line reads `1 of 1 executed · Verified pass 100%` and adds the run's Assurance gap. This October 13 terminal run is separate from the saved browser examples above. Use `/help report` for additional output and RCA options.
 
@@ -226,7 +226,7 @@ Without a run ID, report reads the latest local run. The JSON record contains ru
 
 A gate should treat a missing field as a failure, not as zero.
 
-A successful report command means the report was read; it does **not** mean the agent passed. See the [CI gate example](/support/docs/agent-assurance-ci-cd/) for explicit completion and result checks.
+A successful report command means the report was read; it does **not** mean the agent passed. See the [CI gate example](https://www.testmuai.com/support/docs/agent-assurance-ci-cd/) for explicit completion and result checks.
 
 ## Recover Missing Hosted Results
 

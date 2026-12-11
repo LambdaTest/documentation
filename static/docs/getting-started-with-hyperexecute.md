@@ -7,7 +7,7 @@ Welcome to HyperExecute, **an AI-Native Test Orchestration Cloud Platform**, des
 If you want to learn more about HyperExecute and how it can enable your team, then you are the right place. This guide will help you take your first steps with HyperExecute, from understanding the basics to running your first test.
 
 **On-premise teams start here**
-If your organization runs HyperExecute on-premise, start with the [On-Premise User Guide](/support/docs/hyperexecute-on-premise-user-guide/). It covers your own dashboard, the `--onprem-host` CLI flag and the main differences from the public cloud.
+If your organization runs HyperExecute on-premise, start with the [On-Premise User Guide](https://www.testmuai.com/support/docs/hyperexecute-on-premise-user-guide/). It covers your own dashboard, the `--onprem-host` CLI flag and the main differences from the public cloud.
 
 ## What is HyperExecute?
 
@@ -43,13 +43,13 @@ Ready to experience the power of HyperExecute? Getting started is easy. We’ve 
 
      Learn More
 
-The same three options appear on the HyperExecute **Quickstart** page. Each one is explained step by step in [Running Your First Job on HyperExecute](/support/docs/hyperexecute-running-your-first-job/):
+The same three options appear on the HyperExecute **Quickstart** page. Each one is explained step by step in [Running Your First Job on HyperExecute](https://www.testmuai.com/support/docs/hyperexecute-running-your-first-job/):
 
-- **Quick Run**: [run a sample project from the HyperExecute portal](/support/docs/hyperexecute-running-your-first-job/#1-using-quick-run).
-- **Run on Local System**: [run a sample project from your machine with the HyperExecute CLI](/support/docs/hyperexecute-running-your-first-job/#2-using-local-system).
-- **Run via Agent Skills**: [let an AI coding assistant run your tests with the HyperExecute Agent Skill](/support/docs/hyperexecute-running-your-first-job/#3-using-the-hyperexecute-agent-skill).
+- **Quick Run**: [run a sample project from the HyperExecute portal](https://www.testmuai.com/support/docs/hyperexecute-running-your-first-job/#1-using-quick-run).
+- **Run on Local System**: [run a sample project from your machine with the HyperExecute CLI](https://www.testmuai.com/support/docs/hyperexecute-running-your-first-job/#2-using-local-system).
+- **Run via Agent Skills**: [let an AI coding assistant run your tests with the HyperExecute Agent Skill](https://www.testmuai.com/support/docs/hyperexecute-running-your-first-job/#3-using-the-hyperexecute-agent-skill).
 
-Once the [HyperExecute CLI](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/) and a [HyperExecute YAML](/support/docs/deep-dive-into-hyperexecute-yaml/) file are in your project root, and your username and access key are exported as `LT_USERNAME` and `LT_ACCESS_KEY`, one command starts a job:
+Once the [HyperExecute CLI](https://www.testmuai.com/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/) and a [HyperExecute YAML](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/) file are in your project root, and your username and access key are exported as `LT_USERNAME` and `LT_ACCESS_KEY`, one command starts a job:
 
 ```bash
 ./hyperexecute --user "$LT_USERNAME" --key "$LT_ACCESS_KEY" --config hyperexecute.yaml
@@ -116,17 +116,17 @@ Already using one of these frameworks? Follow the dedicated guide to run it on t
 
 Once your first job is running, these guides cover day-to-day configuration, monitoring, and private-cloud setup:
 
-- [HyperExecute CLI errors](/support/docs/hyperexecute-cli-error/) — diagnose and resolve common HyperExecute CLI errors.
-- [GUI query](/support/docs/hyperexecute-gui-query/) — filter and search your jobs from the HyperExecute UI.
-- [YAML capability overrides](/support/docs/hyperexecute-yaml-capability-overrides/) — override capabilities per job in your HyperExecute YAML.
-- [Task metrics](/support/docs/hyperexecute-task-metrics/) — read the per-task performance metrics for a run.
-- [Task widgets](/support/docs/hyperexecute-task-widgets/) — customize the task widgets on your dashboard.
-- [Org product preferences](/support/docs/hyperexecute-org-product-preferences/) — set organization-level HyperExecute preferences.
-- [MCP server release notes 1.0.0](/support/docs/hyperexecute-mcp-server-release-notes-1-0-0/) — what shipped in the HyperExecute MCP server 1.0.0.
-- [Slack integration](/support/docs/hyperexecute-slack-integration/) — get HyperExecute job notifications in Slack.
-- [Private Cloud setup on Azure](/support/docs/hyperexecute-private-cloud-setup-with-azure/) — deploy HyperExecute Private Cloud on Microsoft Azure.
-- [VNet peering for Private Cloud](/support/docs/hyperexecute-vnet-peering-for-private-cloud/) — connect your VNet to HyperExecute Private Cloud.
-- [Migrate from Sauce Labs to HyperExecute](/support/docs/saucelabs-to-hyperexecute-migrate/) — move your Sauce Labs suite to HyperExecute.
+- [HyperExecute CLI errors](https://www.testmuai.com/support/docs/hyperexecute-cli-error/) — diagnose and resolve common HyperExecute CLI errors.
+- [GUI query](https://www.testmuai.com/support/docs/hyperexecute-gui-query/) — filter and search your jobs from the HyperExecute UI.
+- [YAML capability overrides](https://www.testmuai.com/support/docs/hyperexecute-yaml-capability-overrides/) — override capabilities per job in your HyperExecute YAML.
+- [Task metrics](https://www.testmuai.com/support/docs/hyperexecute-task-metrics/) — read the per-task performance metrics for a run.
+- [Task widgets](https://www.testmuai.com/support/docs/hyperexecute-task-widgets/) — customize the task widgets on your dashboard.
+- [Org product preferences](https://www.testmuai.com/support/docs/hyperexecute-org-product-preferences/) — set organization-level HyperExecute preferences.
+- [MCP server release notes 1.0.0](https://www.testmuai.com/support/docs/hyperexecute-mcp-server-release-notes-1-0-0/) — what shipped in the HyperExecute MCP server 1.0.0.
+- [Slack integration](https://www.testmuai.com/support/docs/hyperexecute-slack-integration/) — get HyperExecute job notifications in Slack.
+- [Private Cloud setup on Azure](https://www.testmuai.com/support/docs/hyperexecute-private-cloud-setup-with-azure/) — deploy HyperExecute Private Cloud on Microsoft Azure.
+- [VNet peering for Private Cloud](https://www.testmuai.com/support/docs/hyperexecute-vnet-peering-for-private-cloud/) — connect your VNet to HyperExecute Private Cloud.
+- [Migrate from Sauce Labs to HyperExecute](https://www.testmuai.com/support/docs/saucelabs-to-hyperexecute-migrate/) — move your Sauce Labs suite to HyperExecute.
 
 **We’re Already in Your Favorite Cloud!**
 Deploy our cloud-native test orchestration platform directly from your trusted marketplace:

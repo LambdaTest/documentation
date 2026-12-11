@@ -8,7 +8,7 @@ Build Insights is your build-level health dashboard. It shows how stable each bu
 
 With Build Insights, you can view all your unique builds in a centralized list, then drill down into individual build details to explore comprehensive metrics and test-level insights. The feature is designed to be intuitive and accessible, whether you're a QA engineer analyzing test results or a team lead tracking overall build health.
 
-Build Insights also supports **Unique Instances** view, which consolidates retry runs by grouping tests by name and environment (browser + OS + device + resolution), showing only the final run result for cleaner, more accurate reporting. For a comprehensive guide on how unique instances and retry attempts are detected, see [Unique Test Instances and Intelligent Retry Detection](/support/docs/analytics-unique-instances-retry-detection/).
+Build Insights also supports **Unique Instances** view, which consolidates retry runs by grouping tests by name and environment (browser + OS + device + resolution), showing only the final run result for cleaner, more accurate reporting. For a comprehensive guide on how unique instances and retry attempts are detected, see [Unique Test Instances and Intelligent Retry Detection](https://www.testmuai.com/support/docs/analytics-unique-instances-retry-detection/).
 
 ## Build Insights Flow
 
@@ -114,7 +114,7 @@ Your Show Unique Instances preference is automatically saved, so you don't need 
 Retry run consolidation requires a small amount of processing time after test execution completes. If you've just finished a build, wait a moment before toggling on Unique Instances to ensure all data is consolidated.
 
 **Learn More**
-Want to understand exactly how unique instances and retry attempts are detected? See our comprehensive guide on [Unique Test Instances and Intelligent Retry Detection](/support/docs/analytics-unique-instances-retry-detection/) for step-by-step examples and best practices.
+Want to understand exactly how unique instances and retry attempts are detected? See our comprehensive guide on [Unique Test Instances and Intelligent Retry Detection](https://www.testmuai.com/support/docs/analytics-unique-instances-retry-detection/) for step-by-step examples and best practices.
 
 ## Tab 1: Insights
 
@@ -179,10 +179,10 @@ Each metric points you directly to tests that need attention (for example, focus
 Use the **Tests** tab when you are ready to debug at the individual test level.
 
 **Test Cases**
-If your tests report test cases, use the **Test Sessions / Test Cases** toggle on the Insights and Tests tabs to analyze the build test case by test case. See [Test Cases in Build Insights](/support/docs/analytics-build-insights-test-cases/).
+If your tests report test cases, use the **Test Sessions / Test Cases** toggle on the Insights and Tests tabs to analyze the build test case by test case. See [Test Cases in Build Insights](https://www.testmuai.com/support/docs/analytics-build-insights-test-cases/).
 
 **Build Comparison**
-Want to compare two builds side by side? Use the **Compare** tab to identify new failures, fixed tests, and stability changes between any two builds. This is especially useful for release validation and regression detection. Learn more in the [Build Comparison](/support/docs/analytics-build-comparison/) documentation.
+Want to compare two builds side by side? Use the **Compare** tab to identify new failures, fixed tests, and stability changes between any two builds. This is especially useful for release validation and regression detection. Learn more in the [Build Comparison](https://www.testmuai.com/support/docs/analytics-build-comparison/) documentation.
 
 ### Search Functionality
 

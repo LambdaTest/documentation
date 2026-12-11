@@ -195,9 +195,9 @@ await smartuiSnapshot(driver, 'Video Page');
 
 ## Additional Resources
 
-- [Comprehensive Troubleshooting Guide](/support/docs/smartui-troubleshooting-guide) - Solutions for video-related issues
-- [Handling Dynamic Data](/support/docs/smartui-handle-dynamic-data) - Handle other dynamic content types
-- [Handling Lazy Loading](/support/docs/smartui-handle-lazy-loading) - Handle lazy-loaded content
-- [SmartUI Configuration Options](/support/docs/smartui-sdk-config-options) - Configure `waitForTimeout` and other options
-- [Smart Ignore Feature](/support/docs/smartui-smartignore) - Automatically ignore layout shifts
-- [Project Settings](/support/docs/smartui-project-settings) - Configure comparison settings and thresholds
+- [Comprehensive Troubleshooting Guide](https://www.testmuai.com/support/docs/smartui-troubleshooting-guide) - Solutions for video-related issues
+- [Handling Dynamic Data](https://www.testmuai.com/support/docs/smartui-handle-dynamic-data) - Handle other dynamic content types
+- [Handling Lazy Loading](https://www.testmuai.com/support/docs/smartui-handle-lazy-loading) - Handle lazy-loaded content
+- [SmartUI Configuration Options](https://www.testmuai.com/support/docs/smartui-sdk-config-options) - Configure `waitForTimeout` and other options
+- [Smart Ignore Feature](https://www.testmuai.com/support/docs/smartui-smartignore) - Automatically ignore layout shifts
+- [Project Settings](https://www.testmuai.com/support/docs/smartui-project-settings) - Configure comparison settings and thresholds

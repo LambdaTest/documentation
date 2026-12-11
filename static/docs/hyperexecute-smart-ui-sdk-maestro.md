@@ -38,7 +38,7 @@ This document guides you on how to perform visual regression testing for your An
 Before you begin, ensure you have the following prerequisites in place:
 
 * Your TestMu AI Username and Access Key. You can find these on your dashboard -> left side bar -> credentials.
-* The [HyperExecute CLI](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/) downloaded to your local machine.
+* The [HyperExecute CLI](https://www.testmuai.com/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/) downloaded to your local machine.
 * An existing Android application file (`.apk`).
 * Node.js and npm installed on your system.
 

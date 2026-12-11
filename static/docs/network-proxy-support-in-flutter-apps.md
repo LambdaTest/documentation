@@ -2,7 +2,7 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-When you run Flutter tests on TestMu AI real devices with a proxy enabled (such as [**Network**](/support/docs/debugging-logs/#network-logs), [**Tunnel**](/support/docs/testmu-tunnel/), or [**Dedicated Proxy**](/support/docs/dedicated-proxy/)), the device’s traffic is routed through the proxy. Unlike most native **Android** and **iOS** apps, **Flutter** apps do not automatically use the device’s proxy settings.
+When you run Flutter tests on TestMu AI real devices with a proxy enabled (such as [**Network**](https://www.testmuai.com/support/docs/debugging-logs/#network-logs), [**Tunnel**](https://www.testmuai.com/support/docs/testmu-tunnel/), or [**Dedicated Proxy**](https://www.testmuai.com/support/docs/dedicated-proxy/)), the device’s traffic is routed through the proxy. Unlike most native **Android** and **iOS** apps, **Flutter** apps do not automatically use the device’s proxy settings.
 
 This section explains why this happens and how to configure your app to use the device proxy.
 
@@ -108,7 +108,7 @@ Future<http.Client> createProxyAwareClient() async {
 }
 ```
 
-The `kTestMuBuild` lines configure your **Flutter app** to trust the certificate used by the proxy for `HTTPS` traffic inspection. This configuration is required when using [**Network**](/support/docs/debugging-logs/#network-logs), [**Tunnel**](/support/docs/testmu-tunnel/), or [**Dedicated Proxy**](/support/docs/dedicated-proxy/) in [App Live](/support/docs/app-testing-on-real-devices/) or [Automation session](/support/docs/getting-started-with-appium-testing/). Without it, HTTPS requests may fail with certificate-related errors, such as `CERTIFICATE_VERIFY_FAILED`.
+The `kTestMuBuild` lines configure your **Flutter app** to trust the certificate used by the proxy for `HTTPS` traffic inspection. This configuration is required when using [**Network**](https://www.testmuai.com/support/docs/debugging-logs/#network-logs), [**Tunnel**](https://www.testmuai.com/support/docs/testmu-tunnel/), or [**Dedicated Proxy**](https://www.testmuai.com/support/docs/dedicated-proxy/) in [App Live](https://www.testmuai.com/support/docs/app-testing-on-real-devices/) or [Automation session](https://www.testmuai.com/support/docs/getting-started-with-appium-testing/). Without it, HTTPS requests may fail with certificate-related errors, such as `CERTIFICATE_VERIFY_FAILED`.
 
 ### Step 3: Use the configured client
 

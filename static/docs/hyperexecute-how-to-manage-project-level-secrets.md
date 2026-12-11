@@ -17,7 +17,7 @@ Project-level secrets are bound to a specific HyperExecute project instead of a 
 ## How to Add Project Level Secrets?
 ### Step 1: Create a Project
 
-To begin, create a new project on the TestMu AI platform. Follow the instructions to [Create a Project](/support/docs/hyperexecute-projects/#setup-custom-project)
+To begin, create a new project on the TestMu AI platform. Follow the instructions to [Create a Project](https://www.testmuai.com/support/docs/hyperexecute-projects/#setup-custom-project)
 
 ### Step 2: Add Secrets to the Project
 Once your project is created:
@@ -52,7 +52,7 @@ env:
 ```
 
 **On-premise deployments**
-On-prem, open the Project from your organization's own dashboard to manage its secrets. See [Add Project secrets](/support/docs/hyperexecute-on-premise-user-guide/#add-project-secrets).
+On-prem, open the Project from your organization's own dashboard to manage its secrets. See [Add Project secrets](https://www.testmuai.com/support/docs/hyperexecute-on-premise-user-guide/#add-project-secrets).
 
 ## User-Level Secrets vs. Project-Level Secrets
 

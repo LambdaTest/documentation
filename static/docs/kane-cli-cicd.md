@@ -29,7 +29,7 @@ kane-cli testrun run tests/app/ --remote \
   --on-failure fail-fast
 ```
 
-  It needs a TestMu AI plan with HyperExecute macOS runners. Web and mobile members go in separate runs. Pick devices with `kane-cli devices list --target emulator|simulator --remote`, and allow a timeout of about 10 minutes. See [Remote Runs](/support/docs/kane-cli-remote-execution/).
+  It needs a TestMu AI plan with HyperExecute macOS runners. Web and mobile members go in separate runs. Pick devices with `kane-cli devices list --target emulator|simulator --remote`, and allow a timeout of about 10 minutes. See [Remote Runs](https://www.testmuai.com/support/docs/kane-cli-remote-execution/).
 - **Check the exit code**. `0` passed, `1` failed, `2` error, `3` timeout or cancellation.
 
 **Chrome Requirement**
@@ -223,7 +223,7 @@ kane-cli run "Open the pricing page and verify the Pro plan is listed" \
     --variables-file ./tests/variables.json
 ```
 
-If your CI image cannot install Chrome (for example, a minimal Node Alpine image), either run a whole suite on the grid with `kane-cli testrun run … --remote` (see [Remote Runs](/support/docs/kane-cli-remote-execution/)), or point a single run at a remote browser:
+If your CI image cannot install Chrome (for example, a minimal Node Alpine image), either run a whole suite on the grid with `kane-cli testrun run … --remote` (see [Remote Runs](https://www.testmuai.com/support/docs/kane-cli-remote-execution/)), or point a single run at a remote browser:
 
 ```bash
 kane-cli run "Open the pricing page and verify the Pro plan is listed" \
@@ -237,7 +237,7 @@ kane-cli run "Open the pricing page and verify the Pro plan is listed" \
 
 `--cdp-endpoint <url>` works the same way for browsers that expose a Chrome DevTools Protocol URL. With either flag, Kane CLI skips its own Chrome launch and connects to the endpoint you provide.
 
-To create `LT_BROWSER_WSS` from a TestMu AI Browser Cloud session, follow [Run Kane CLI Tests on Browser Cloud](/support/docs/browser-cloud-kane-cli/).
+To create `LT_BROWSER_WSS` from a TestMu AI Browser Cloud session, follow [Run Kane CLI Tests on Browser Cloud](https://www.testmuai.com/support/docs/browser-cloud-kane-cli/).
 
 ## Running Multiple Tests
 
@@ -304,11 +304,11 @@ kane-cli run "Log in as {{email}} with {{password}} and verify dashboard" \
 
 ## A shared context store in CI {#a-shared-context-store-in-ci}
 
-When your team [shares the context graph](/support/docs/kane-cli-assurance-sharing/) through a location, a pipeline works on the same store: clone it once, pull before each run, and push the facts the run produced after. The sync commands never call the agent or spend credits, while the run between them, `kane-cli context extract` below, is an ordinary extraction and consumes credits like any other.
+When your team [shares the context graph](https://www.testmuai.com/support/docs/kane-cli-assurance-sharing/) through a location, a pipeline works on the same store: clone it once, pull before each run, and push the facts the run produced after. The sync commands never call the agent or spend credits, while the run between them, `kane-cli context extract` below, is an ordinary extraction and consumes credits like any other.
 
-- **Sign in without a person.** For a GitHub location over HTTPS, set `KANE_SYNC_GIT_TOKEN` from a CI secret: a repository-scoped personal access token with Contents read and write, or a GitHub App installation token. A workflow's own `GITHUB_TOKEN` only reaches the workflow's repository, so a separate context repository needs its own token. Over SSH, an SSH deploy key on the context repository works with no token. Kane CLI never answers an SSH prompt, so the runner must have the key loaded and the host's key already accepted (`ssh-keyscan github.com >> ~/.ssh/known_hosts`). Repository rules must also allow the connection check's scratch reference under `refs/kane/probe/`, see [Three kinds of location](/support/docs/kane-cli-assurance-sharing/#locations). For an S3-compatible location, set `KANE_SYNC_S3_ACCESS_KEY_ID` and `KANE_SYNC_S3_SECRET_ACCESS_KEY`. Neither is ever written to disk by Kane CLI. See [Context sync environment variables](/support/docs/kane-cli-configuration/#context-sync-environment-variables).
+- **Sign in without a person.** For a GitHub location over HTTPS, set `KANE_SYNC_GIT_TOKEN` from a CI secret: a repository-scoped personal access token with Contents read and write, or a GitHub App installation token. A workflow's own `GITHUB_TOKEN` only reaches the workflow's repository, so a separate context repository needs its own token. Over SSH, an SSH deploy key on the context repository works with no token. Kane CLI never answers an SSH prompt, so the runner must have the key loaded and the host's key already accepted (`ssh-keyscan github.com >> ~/.ssh/known_hosts`). Repository rules must also allow the connection check's scratch reference under `refs/kane/probe/`, see [Three kinds of location](https://www.testmuai.com/support/docs/kane-cli-assurance-sharing/#locations). For an S3-compatible location, set `KANE_SYNC_S3_ACCESS_KEY_ID` and `KANE_SYNC_S3_SECRET_ACCESS_KEY`. Neither is ever written to disk by Kane CLI. See [Context sync environment variables](https://www.testmuai.com/support/docs/kane-cli-configuration/#context-sync-environment-variables).
 - **Use `--mode agent`** for structured output, and read the exit code: `0` done, `3` a person has to decide (the runner is behind or diverged, or a rebase stopped on decisions), `2` a precondition (the location cannot be reached, keys missing, a rebase still open).
-- **Do not answer decisions blindly.** A rebase that stops on a decision is a job that stops. Save `kane-cli context sync status origin --json` as a build artifact: it is a report of what is waiting, not something a later job can replay on its own, because answers go to the store that holds the open rebase. The follow-up job must run on the same persisted `.context/`, a workspace or cache that survives between jobs, where a person or an agent answers with `kane-cli context sync origin --answer <id>=<choice>`. `keep-theirs` writes nothing, but it is a choice: the local change stays in the backup. The full contract is in [Agents and CI](/support/docs/kane-cli-assurance-automation/#the-sync-verbs-on-the-stream).
+- **Do not answer decisions blindly.** A rebase that stops on a decision is a job that stops. Save `kane-cli context sync status origin --json` as a build artifact: it is a report of what is waiting, not something a later job can replay on its own, because answers go to the store that holds the open rebase. The follow-up job must run on the same persisted `.context/`, a workspace or cache that survives between jobs, where a person or an agent answers with `kane-cli context sync origin --answer <id>=<choice>`. `keep-theirs` writes nothing, but it is a choice: the local change stays in the backup. The full contract is in [Agents and CI](https://www.testmuai.com/support/docs/kane-cli-assurance-automation/#the-sync-verbs-on-the-stream).
 - **Keep `.context/` out of version control.** The store never goes through a git merge, and the location is where it is shared.
 
 ```bash

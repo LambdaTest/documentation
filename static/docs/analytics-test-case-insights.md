@@ -79,7 +79,7 @@ By default, a test case is marked **Failed** if any command between its start an
 
 The status you send overrides the derived status in the Test Case Insights widgets. If you never call the hook, the derived status is used as before. The hook does not change the session status.
 
-To know more about the hooks and how to use them, you can refer to the [LambdaHooks for Appium](/support/docs/appium-testmu-hooks/#differentiating-test-cases-in-single-session) documentation.
+To know more about the hooks and how to use them, you can refer to the [LambdaHooks for Appium](https://www.testmuai.com/support/docs/appium-testmu-hooks/#differentiating-test-cases-in-single-session) documentation.
 
 ## Capture Test Case Insights for HyperExecute
 
@@ -170,7 +170,7 @@ You can analyze the test cases by their group by using the `Test Case Group View
 
 ### Test cases in builds
 
-Once test cases are captured, you can also analyze them build by build — with history, drilldowns, smart tags, flakiness, failure categories and anomaly notifications. See [Test Cases in Build Insights](/support/docs/analytics-build-insights-test-cases/).
+Once test cases are captured, you can also analyze them build by build — with history, drilldowns, smart tags, flakiness, failure categories and anomaly notifications. See [Test Cases in Build Insights](https://www.testmuai.com/support/docs/analytics-build-insights-test-cases/).
 
 ## Test Case Use Cases
 

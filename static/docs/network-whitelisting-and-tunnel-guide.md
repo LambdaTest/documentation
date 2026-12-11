@@ -20,7 +20,7 @@ Inbound IP whitelisting allows TestMu AI cloud browsers and devices to directly 
 - A staging environment at staging.company.com is accessible only from a set of static IPs.
 - By whitelisting TestMu AI’s shared public IPs, your QA team can test directly on the cloud grid.
 
-> Refer to [TestMu AI Public IP](/support/docs/testmu-public-ip/) for list for the IP addresses.
+> Refer to [TestMu AI Public IP](https://www.testmuai.com/support/docs/testmu-public-ip/) for list for the IP addresses.
 
 ## 2. When Dedicated Proxy Whitelisting Has to Be Done
 Dedicated Proxy Whitelisting provides an extra layer of security by assigning a unique static IP exclusively for your organization.

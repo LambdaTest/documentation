@@ -5,7 +5,7 @@
 The **Accessibility Web Score** is a unified metric that represents the accessibility health of your website or application workflow. Instead of only reading long reports, the score gives you a **clear, actionable number** for where the product stands relative to the issues found in that scan. Use it to **track progress over time**, **compare releases**, and **show improvement trends** to stakeholders, **together** with issue detail and any manual testing your program requires.
 
 **Not legal or WCAG certification**
-The score is **not** the same as WCAG conformance sign-off, VPAT completion, or legal accessibility certification. A score of 100 means **no automated findings were detected**—automated tools catch roughly 30–40% of WCAG issues, so a manual audit is still required for full conformance. Always interpret the score with **[Issue Summary](/support/docs/accessibility-testing-dashboard-issue-summary/)**, **[All Issues](/support/docs/accessibility-testing-dashboard-all-issues/)**, and your own manual coverage ([compliance guide](/support/docs/accessibility-compliance-guide/)).
+The score is **not** the same as WCAG conformance sign-off, VPAT completion, or legal accessibility certification. A score of 100 means **no automated findings were detected**—automated tools catch roughly 30–40% of WCAG issues, so a manual audit is still required for full conformance. Always interpret the score with **[Issue Summary](https://www.testmuai.com/support/docs/accessibility-testing-dashboard-issue-summary/)**, **[All Issues](https://www.testmuai.com/support/docs/accessibility-testing-dashboard-all-issues/)**, and your own manual coverage ([compliance guide](https://www.testmuai.com/support/docs/accessibility-compliance-guide/)).
 
 ## Available across all accessibility products
 
@@ -41,9 +41,9 @@ Open any **completed** accessibility test in your TestMu AI **Accessibility** fl
 
 - The **overall score** for the run, its **label**, and a **color indicator** on the test report.
 - A **per-page (web) or per-screen (mobile) score** below the overall score, so you can prioritize which pages to fix first.
-- The same scores on **scheduled scans**, **[shared reports](/support/docs/accessibility-exporting-sharing-reports/)**, and **merged reports**.
+- The same scores on **scheduled scans**, **[shared reports](https://www.testmuai.com/support/docs/accessibility-exporting-sharing-reports/)**, and **merged reports**.
 
-Start from **[Navigating the Dashboard](/support/docs/accessibility-testing-navigating-dashboard/)** if you are unsure how reports are listed.
+Start from **[Navigating the Dashboard](https://www.testmuai.com/support/docs/accessibility-testing-navigating-dashboard/)** if you are unsure how reports are listed.
 
 **Severity is a separate item from the score**
 In the report, **Severity** (the accessibility level—Critical, Serious, Moderate, Minor) is a **distinct item** shown alongside the Accessibility Score, not part of the score number itself. Severity classifies **individual issues** by how badly they affect users; the **score** is the single aggregate, density-adjusted number for the whole page or screen. Severity *feeds into* how the score is weighted (see [Step 3](#step-3--calculate-deductions)), but the two are displayed and used independently—so a report can show a high-severity issue **and** its own separate score. In the API these map to the separate `accessibility_level` and `accessibility_score` fields.
@@ -209,27 +209,27 @@ Focus on **high-impact** changes:
 
 1. **Fix critical issues first**: They carry the most weight and usually block real users.
 2. **Reduce density**: Systematic patterns (wrong component library defaults, shared header issues) hurt more than one-off edge cases.
-3. **Re-scan after meaningful fixes**: Compare score **and** issue lists run-over-run; use **[Exporting & Sharing Reports](/support/docs/accessibility-exporting-sharing-reports/)** for audit trails.
+3. **Re-scan after meaningful fixes**: Compare score **and** issue lists run-over-run; use **[Exporting & Sharing Reports](https://www.testmuai.com/support/docs/accessibility-exporting-sharing-reports/)** for audit trails.
 
-For fix order and rule context, use the **[Accessibility Issue Remediation Guide](/support/docs/accessibility-issue-remediation-guide/)** and platform checklists: [Web](/support/docs/accessibility-web-what-we-cover/) · [iOS](/support/docs/accessibility-ios-what-we-cover/) · [Android](/support/docs/accessibility-android-what-we-cover/).
+For fix order and rule context, use the **[Accessibility Issue Remediation Guide](https://www.testmuai.com/support/docs/accessibility-issue-remediation-guide/)** and platform checklists: [Web](https://www.testmuai.com/support/docs/accessibility-web-what-we-cover/) · [iOS](https://www.testmuai.com/support/docs/accessibility-ios-what-we-cover/) · [Android](https://www.testmuai.com/support/docs/accessibility-android-what-we-cover/).
 
 ## How to use the score in reviews (short checklist)
 
-1. Open the report from **[Navigating the Dashboard](/support/docs/accessibility-testing-navigating-dashboard/)** and note the score **vs** the previous comparable build.
-2. Open **[Issue Summary](/support/docs/accessibility-testing-dashboard-issue-summary/)** to see **which severities and rules** moved.
-3. Only then decide if the score alone is enough for a stakeholder update, or if you need **[Passed Test Cases](/support/docs/accessibility-passed-test-cases/)** and manual notes.
+1. Open the report from **[Navigating the Dashboard](https://www.testmuai.com/support/docs/accessibility-testing-navigating-dashboard/)** and note the score **vs** the previous comparable build.
+2. Open **[Issue Summary](https://www.testmuai.com/support/docs/accessibility-testing-dashboard-issue-summary/)** to see **which severities and rules** moved.
+3. Only then decide if the score alone is enough for a stakeholder update, or if you need **[Passed Test Cases](https://www.testmuai.com/support/docs/accessibility-passed-test-cases/)** and manual notes.
 
 ## Remember
 
 - The Accessibility Score is a **TestMu AI proprietary** metric; it is **unique to this platform** and is meant for **product and engineering prioritization**, not as a substitute for legal analysis.
-- It does **not** replace manual testing, screen reader validation ([overview](/support/docs/screen-reader-on-accessibility/)), or documented compliance processes.
+- It does **not** replace manual testing, screen reader validation ([overview](https://www.testmuai.com/support/docs/screen-reader-on-accessibility/)), or documented compliance processes.
 
 ## Related docs
 
-- [Issue Summary](/support/docs/accessibility-testing-dashboard-issue-summary/)
-- [All Issues](/support/docs/accessibility-testing-dashboard-all-issues/)
-- [Passed Test Cases](/support/docs/accessibility-passed-test-cases/)
-- [Hide and Restore Issues](/support/docs/accessibility-hide-restore-issues/)
-- [Exporting & Sharing Reports](/support/docs/accessibility-exporting-sharing-reports/)
-- [Accessibility Compliance Guide (ADA / WCAG / EAA / 508)](/support/docs/accessibility-compliance-guide/)
-- [VPAT and ACR evidence (customer-owned templates)](/support/docs/accessibility-vpat-report-generation/)
+- [Issue Summary](https://www.testmuai.com/support/docs/accessibility-testing-dashboard-issue-summary/)
+- [All Issues](https://www.testmuai.com/support/docs/accessibility-testing-dashboard-all-issues/)
+- [Passed Test Cases](https://www.testmuai.com/support/docs/accessibility-passed-test-cases/)
+- [Hide and Restore Issues](https://www.testmuai.com/support/docs/accessibility-hide-restore-issues/)
+- [Exporting & Sharing Reports](https://www.testmuai.com/support/docs/accessibility-exporting-sharing-reports/)
+- [Accessibility Compliance Guide (ADA / WCAG / EAA / 508)](https://www.testmuai.com/support/docs/accessibility-compliance-guide/)
+- [VPAT and ACR evidence (customer-owned templates)](https://www.testmuai.com/support/docs/accessibility-vpat-report-generation/)

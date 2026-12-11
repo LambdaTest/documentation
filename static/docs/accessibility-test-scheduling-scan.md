@@ -2,7 +2,7 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-Scheduled scans are supported on **desktop only**. You can schedule scans for websites and web apps that run on desktop browsers. **Native Android and iOS apps are not supported** in this flow. For mobile apps, see [Accessibility App Scanner](/support/docs/accessibility-app-scanner/) or [Native App Automation](/support/docs/accessibility-native-app-automation-test/).
+Scheduled scans are supported on **desktop only**. You can schedule scans for websites and web apps that run on desktop browsers. **Native Android and iOS apps are not supported** in this flow. For mobile apps, see [Accessibility App Scanner](https://www.testmuai.com/support/docs/accessibility-app-scanner/) or [Native App Automation](https://www.testmuai.com/support/docs/accessibility-native-app-automation-test/).
 
 ## Step 1: Access the Scheduled Scan Feature
 - Open the Accessibility Testing Dashboard.
@@ -11,7 +11,7 @@ Scheduled scans are supported on **desktop only**. You can schedule scans for we
 ## Step 2: Configure the Scan
 - Enter the Scan Name for identification.
 - Select the desired WCAG version for compliance.
-- Optionally open **Evaluation Rules** beside the WCAG selector to switch off individual rules or whole categories for every run of this schedule. Rules outside the selected WCAG version are not shown in the panel or in the report's Applied Settings, and at least one rule must stay on. See [Rule and Category Exclusion in DevTools and Scheduled Scans](/support/docs/accessibility-devtools-rule-exclusion/).
+- Optionally open **Evaluation Rules** beside the WCAG selector to switch off individual rules or whole categories for every run of this schedule. Rules outside the selected WCAG version are not shown in the panel or in the report's Applied Settings, and at least one rule must stay on. See [Rule and Category Exclusion in DevTools and Scheduled Scans](https://www.testmuai.com/support/docs/accessibility-devtools-rule-exclusion/).
 
 ## Step 3. Add Pages for the Scan
 
@@ -26,7 +26,7 @@ Scheduled scans are supported on **desktop only**. You can schedule scans for we
 
 ### Advanced Options
 - **Local Testing Setup (Tunnel) :** If scanning locally hosted URLs, add a Local Testing Setup/Tunnel to access non-public environments.
-- **Login Configuration :** For pages behind authentication, use **Add login configurations** to open the login modal, pick a saved profile, or create one (**Basic**, **Form**, or **Multi-page**). You can also manage profiles from the dashboard **Login configurations** entry. See **[Login & Authentication for Scheduled Scans](/support/docs/accessibility-test-scheduling-login-authentication/)**.
+- **Login Configuration :** For pages behind authentication, use **Add login configurations** to open the login modal, pick a saved profile, or create one (**Basic**, **Form**, or **Multi-page**). You can also manage profiles from the dashboard **Login configurations** entry. See **[Login & Authentication for Scheduled Scans](https://www.testmuai.com/support/docs/accessibility-test-scheduling-login-authentication/)**.
 - **Review Issues :** Enable Needs Review for areas requiring manual inspection.
 - **Best Practices Issues :** Check Best Practices to include suggestions for better accessibility.
 

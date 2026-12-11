@@ -6,7 +6,7 @@ TestMu AI Tunnel creates a secure, encrypted connection between your local machi
 
 ## How It Works
 
-The tunnel binary runs on your machine and establishes an encrypted connection to the TestMu AI cloud. When you set `tunnel: true` in your test capabilities, the cloud browser routes traffic through this connection to reach your local app. This works alongside the other [Selenium automation capabilities](/support/docs/selenium-automation-capabilities/) you configure for a test.
+The tunnel binary runs on your machine and establishes an encrypted connection to the TestMu AI cloud. When you set `tunnel: true` in your test capabilities, the cloud browser routes traffic through this connection to reach your local app. This works alongside the other [Selenium automation capabilities](https://www.testmuai.com/support/docs/selenium-automation-capabilities/) you configure for a test.
 
 ```
 Your Machine (localhost:3000) <-- Encrypted Tunnel --> TestMu AI Grid <--> Cloud Browser
@@ -151,12 +151,12 @@ Quick fixes for problems you might hit with local testing. If your local environ
 | Multiple tunnels conflicting | Use named tunnels with `--tunnelName` and reference the name in capabilities with `"tunnelName"`. |
 | SSL certificate errors on localhost | Start the tunnel with `--mitm` flag to test sites with self-signed certificates on your local machine or internal network. |
 
-For YAML-based configuration, verbose logging, Info APIs, MITM mode, and all advanced options, see the [TestMu AI Tunnel documentation](/support/docs/testing-locally-hosted-pages/) and [TestMu AI Tunnel Features](/support/docs/advanced-tunnel-features/).
+For YAML-based configuration, verbose logging, Info APIs, MITM mode, and all advanced options, see the [TestMu AI Tunnel documentation](https://www.testmuai.com/support/docs/testing-locally-hosted-pages/) and [TestMu AI Tunnel Features](https://www.testmuai.com/support/docs/advanced-tunnel-features/).
 
 ## Next Steps
 
 Continue with these related guides:
 
-- [Selenium Automation Capabilities](/support/docs/selenium-automation-capabilities/)
-- [Run Selenium Tests Behind the Proxy](/support/docs/selenium-tests-behind-proxy/)
-- [Custom DNS Map](/support/docs/custom-dns-map/)
+- [Selenium Automation Capabilities](https://www.testmuai.com/support/docs/selenium-automation-capabilities/)
+- [Run Selenium Tests Behind the Proxy](https://www.testmuai.com/support/docs/selenium-tests-behind-proxy/)
+- [Custom DNS Map](https://www.testmuai.com/support/docs/custom-dns-map/)

@@ -4,7 +4,7 @@
 
 **AI Build Summary** evaluates the screenshots of a SmartUI build with AI and generates one build-level report. Instead of opening every changed screenshot, you get a risk score for the build, every change classified by type, similar changes grouped across screenshots, and a way to hide changes you do not want to see again.
 
-Each screenshot still gets its own diff analysis from the [Visual AI Agent](/support/docs/smartui-visual-ai/). AI Build Summary collects those per-screenshot results into a single view of the build.
+Each screenshot still gets its own diff analysis from the [Visual AI Agent](https://www.testmuai.com/support/docs/smartui-visual-ai/). AI Build Summary collects those per-screenshot results into a single view of the build.
 
 ## What You Get
 
@@ -97,7 +97,7 @@ Each change group has three actions. Every action asks for confirmation before i
 
 After an action is applied, the group shows its status (**Approved**, **Rejected** or **Ignored**) with an **Undo** button. Undoing an approval or rejection sets the screenshots back to their previous review state, except for screenshots someone has changed since. Undoing an ignore removes the rule.
 
-Group approval works alongside the standard review flow. For how approvals affect baselines, see the [Approval Workflow Guide](/support/docs/smartui-approval-workflow-guide/).
+Group approval works alongside the standard review flow. For how approvals affect baselines, see the [Approval Workflow Guide](https://www.testmuai.com/support/docs/smartui-approval-workflow-guide/).
 
 ## Ignore Rules
 
@@ -148,7 +148,7 @@ In the **Screenshots** tab of a build, set **Group By** to **Diff Type** to brow
 
 ## Credits
 
-AI Build Summary uses your organization's AI credits, the same credits used by the [Visual AI Agent](/support/docs/smartui-visual-ai/).
+AI Build Summary uses your organization's AI credits, the same credits used by the [Visual AI Agent](https://www.testmuai.com/support/docs/smartui-visual-ai/).
 
 ### How credits are consumed
 
@@ -163,7 +163,7 @@ AI Build Summary uses your organization's AI credits, the same credits used by t
 - A screenshot is analyzed once. Opening **Visual AI** or the **AI Summary** panel for an already analyzed screenshot does not consume credits again.
 - A screenshot whose analysis fails is not charged.
 
-For balances, limits and how to buy credits, see [Credits Management](/support/docs/credits-management/#smartui-ai-build-summary).
+For balances, limits and how to buy credits, see [Credits Management](https://www.testmuai.com/support/docs/credits-management/#smartui-ai-build-summary).
 
 ### When credits run out
 
@@ -184,8 +184,8 @@ For balances, limits and how to buy credits, see [Credits Management](/support/d
 
 ## Related Resources
 
-- [Visual AI Agent](/support/docs/smartui-visual-ai/)
-- [Smart RCA (Root Cause Analysis)](/support/docs/smartui-root-cause-analysis/)
-- [Smart Ignore](/support/docs/smartui-smartignore/)
-- [Project Settings](/support/docs/smartui-project-settings/)
-- [Approval Workflow Guide](/support/docs/smartui-approval-workflow-guide/)
+- [Visual AI Agent](https://www.testmuai.com/support/docs/smartui-visual-ai/)
+- [Smart RCA (Root Cause Analysis)](https://www.testmuai.com/support/docs/smartui-root-cause-analysis/)
+- [Smart Ignore](https://www.testmuai.com/support/docs/smartui-smartignore/)
+- [Project Settings](https://www.testmuai.com/support/docs/smartui-project-settings/)
+- [Approval Workflow Guide](https://www.testmuai.com/support/docs/smartui-approval-workflow-guide/)

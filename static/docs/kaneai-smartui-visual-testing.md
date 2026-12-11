@@ -93,7 +93,7 @@ KaneAI opens the saved test case, with its steps, including the **Visual Compari
 
 ### Execution and Scheduling
 
-Once your test case is saved, navigate to the **Test Runs** tab to configure and launch its execution. For a complete guide on the initial setup, refer to our documentation on [Test Run Execution](/support/docs/kaneai-hyperexecute-test-run-execution/).
+Once your test case is saved, navigate to the **Test Runs** tab to configure and launch its execution. For a complete guide on the initial setup, refer to our documentation on [Test Run Execution](https://www.testmuai.com/support/docs/kaneai-hyperexecute-test-run-execution/).
 
 Open the test run and click **Run on HyperExecute**. You can execute your test using one of two methods:
 
@@ -101,7 +101,7 @@ Open the test run and click **Run on HyperExecute**. You can execute your test u
 This option triggers an immediate, one-time execution of your test. It is ideal for quick validations or debugging a specific change.
 
 * **Schedule Test Run**
-This option allows you to automate your visual regression testing by setting up a recurring schedule. Learn more in our guide to [Scheduled Test Runs](/support/docs/kaneai-scheduled-test-runs/).
+This option allows you to automate your visual regression testing by setting up a recurring schedule. Learn more in our guide to [Scheduled Test Runs](https://www.testmuai.com/support/docs/kaneai-scheduled-test-runs/).
 
 ### Using Advanced Configurations for Visual Regression
 When you click **Run Instances Now**, the **Run with HyperExecute** panel opens. Click **Advanced Configurations** to open the **Visual Regression** settings.
@@ -118,7 +118,7 @@ For a more flexible usage you may use the **JSON** tab where you can set your ow
 1. Click **Save**. The **Save Test Case** dialog asks whether to run a sample execution of the generated code.
 2. Click **Save & Run Execution** to save the test and run it once on HyperExecute. To save without running it, select **Skip sample execution of code** first.
 
-To run the test again, click **Execute test case** on the test case page, or create a test run as described in [Test Run Execution](/support/docs/kaneai-hyperexecute-test-run-execution/). App test runs capture screenshots on the devices you run the test on. **Execute test case** can pick a different device on each run, and baselines are kept per device, so use a test run with a device configuration when you want every run compared on the same device. The **Visual Regression** settings in **Advanced Configurations** (custom browsers, viewports and devices) apply to web tests only.
+To run the test again, click **Execute test case** on the test case page, or create a test run as described in [Test Run Execution](https://www.testmuai.com/support/docs/kaneai-hyperexecute-test-run-execution/). App test runs capture screenshots on the devices you run the test on. **Execute test case** can pick a different device on each run, and baselines are kept per device, so use a test run with a device configuration when you want every run compared on the same device. The **Visual Regression** settings in **Advanced Configurations** (custom browsers, viewports and devices) apply to web tests only.
 
 ## View Your Visual Test Results on SmartUI
 

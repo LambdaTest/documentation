@@ -12,7 +12,7 @@ rook auth status
 
 In the TUI, run `/doctor`. It reports the Rook and Node.js versions, OS, workspace, environment, controller/API reachability, authentication, active project, and interaction mode. Since 0.1.12 it also shows the terminal, shell, privilege, color level, and size, and since 0.1.27 whether telemetry uploads are on, and why not when they are off or paused; `rook doctor --json` prints the same report as one JSON object. It does **not** invoke your agent or prove that its profile works. Use `rook status --json` to inspect the selected agent's local state separately.
 
-If you use a coding assistant with the [Rook skill](/support/docs/rook-coding-agents/), send this prompt instead of manually running the diagnostic sequence:
+If you use a coding assistant with the [Rook skill](https://www.testmuai.com/support/docs/rook-coding-agents/), send this prompt instead of manually running the diagnostic sequence:
 
 ```text
 Use the rook skill to diagnose this error from read-only CLI diagnostics and saved
@@ -49,13 +49,13 @@ npm.cmd prefix -g
 rook.cmd --version
 ```
 
-If the shim exists but is not found, add the printed npm prefix to your **user PATH**, then reopen PowerShell. If installation is missing, follow [Windows setup](/support/docs/rook-installation/#windows). A `rook.ps1 cannot be loaded` error does not require weakening the machine's execution policy: use `rook.cmd`. Do not run the Bash installer in native PowerShell; there is no public `install.ps1`.
+If the shim exists but is not found, add the printed npm prefix to your **user PATH**, then reopen PowerShell. If installation is missing, follow [Windows setup](https://www.testmuai.com/support/docs/rook-installation/#windows). A `rook.ps1 cannot be loaded` error does not require weakening the machine's execution policy: use `rook.cmd`. Do not run the Bash installer in native PowerShell; there is no public `install.ps1`.
 
-Keep Rook, Node.js, the checkout, and local target processes in the same environment. A Windows installation and a WSL installation are separate; see [WSL setup](/support/docs/rook-installation/#windows-wsl).
+Keep Rook, Node.js, the checkout, and local target processes in the same environment. A Windows installation and a WSL installation are separate; see [WSL setup](https://www.testmuai.com/support/docs/rook-installation/#windows-wsl).
 
 ### Rook refuses an older CLI version
 
-The service refuses a CLI older than its minimum version and prompts you to run `rook update`. Since November 26, 2026, the minimum is 0.1.22. Run `rook update`, then check `rook --version`. See [/update](/support/docs/agent-assurance-command-reference/#update).
+The service refuses a CLI older than its minimum version and prompts you to run `rook update`. Since November 26, 2026, the minimum is 0.1.22. Run `rook update`, then check `rook --version`. See [/update](https://www.testmuai.com/support/docs/agent-assurance-command-reference/#update).
 
 ### npm reports a Node.js engine error
 
@@ -158,7 +158,7 @@ Create and verify a profile after reviewing its target endpoint, hooks, required
 /profile test <name>
 ```
 
-Profile authoring or repair can spend credits and use approved tools. A profile test invokes the target and can change its state. Prefer a disposable target and an explicit **reply-only goal** for a connection check; approve the test separately from drafting the profile. See [profiles and lifecycle hooks](/support/docs/rook-profiles-and-hooks/).
+Profile authoring or repair can spend credits and use approved tools. A profile test invokes the target and can change its state. Prefer a disposable target and an explicit **reply-only goal** for a connection check; approve the test separately from drafting the profile. See [profiles and lifecycle hooks](https://www.testmuai.com/support/docs/rook-profiles-and-hooks/).
 
 Use /help profile to check the available operations before approving a repair or connection test:
 
@@ -213,9 +213,9 @@ Since 0.1.30, every command that reads an agent's scenarios stops when one of it
 2 scenario file(s) of agent <agent-id> are not in the rook.scenario.v1 format: SC-001.yaml, SC-002.yaml. Run `rook migrate` to convert them, then run this again.
 ```
 
-Run rook migrate, or /migrate in the TUI, in that project; see [/migrate](/support/docs/agent-assurance-command-reference/#migrate). It converts every agent's files at once. Nothing is lost: it keeps a copy of every file it changes or deletes.
+Run rook migrate, or /migrate in the TUI, in that project; see [/migrate](https://www.testmuai.com/support/docs/agent-assurance-command-reference/#migrate). It converts every agent's files at once. Nothing is lost: it keeps a copy of every file it changes or deletes.
 
-A message that a file says rook.scenario.v1 but is not a valid one lists what is wrong with it, for example a removed key such as forbidden, or criterion IDs out of order. rook migrate does not change such a file: edit it as the message says. See [Scenario YAML Anatomy](/support/docs/agent-assurance-scenarios/#scenario-yaml-anatomy).
+A message that a file says rook.scenario.v1 but is not a valid one lists what is wrong with it, for example a removed key such as forbidden, or criterion IDs out of order. rook migrate does not change such a file: edit it as the message says. See [Scenario YAML Anatomy](https://www.testmuai.com/support/docs/agent-assurance-scenarios/#scenario-yaml-anatomy).
 
 The refusal is per agent. In rook ui --local, the agent's card and its **Scenarios** tab show the message; other agents work as before. Saved runs are not affected.
 
@@ -227,7 +227,7 @@ Since 0.1.30, with nobody to approve its plan (CI, no terminal, or --yes), rook 
 headless generate needs --total N, or --replace with nothing else (it writes only those): nobody can approve the plan here, so --total is the most it may write — nothing analysed or spent
 ```
 
-Add --total. --replace <ids> with nothing else, and --resume <plan-id>, need none. For generate, exit 2 also covers a flag value it refuses, no active agent, and a run it could not finish; it never means a scenario failed. See [Exit Codes](/support/docs/agent-assurance-command-reference/#exit-codes).
+Add --total. --replace <ids> with nothing else, and --resume <plan-id>, need none. For generate, exit 2 also covers a flag value it refuses, no active agent, and a run it could not finish; it never means a scenario failed. See [Exit Codes](https://www.testmuai.com/support/docs/agent-assurance-command-reference/#exit-codes).
 
 ### Nothing matched a selector
 
@@ -242,7 +242,7 @@ Read the grouped skip reasons, then fix the first execution blocker:
 - Readable response type
 - Conversation mapping
 - Required MCP verifier
-- For attack patterns: fixture seeding, a `collect` hook, or `open` and `close` hooks for a fresh session (see [hooks for red-team scenarios](/support/docs/rook-profiles-and-hooks/#red-team-hooks))
+- For attack patterns: fixture seeding, a `collect` hook, or `open` and `close` hooks for a fresh session (see [hooks for red-team scenarios](https://www.testmuai.com/support/docs/rook-profiles-and-hooks/#red-team-hooks))
 
 Rook recognizes text, text+file, url, pr_ref, image, and structured input kinds. Recognition alone does not prove your hook uploads an attachment or sends an image correctly: inspect the saved request and profile capabilities. Unknown input kinds and unsupported conversation setup can still block execution.
 
@@ -308,7 +308,7 @@ Current runs snapshot scenario definitions. If a run from an older release lacks
 
 ### Where is the root-cause analysis? {#rca-troubleshooting}
 
-A normal rook report <run-id> reads saved results; it does not automatically investigate their causes. First review the failed criteria and evidence for the exact run. Then, with separate approval for credit use and tool access, request rook report <run-id> --rca. Follow the [RCA walkthrough](/support/docs/agent-assurance-command-reference/#root-cause-analysis) for the full sequence and report fields.
+A normal rook report <run-id> reads saved results; it does not automatically investigate their causes. First review the failed criteria and evidence for the exact run. Then, with separate approval for credit use and tool access, request rook report <run-id> --rca. Follow the [RCA walkthrough](https://www.testmuai.com/support/docs/agent-assurance-command-reference/#root-cause-analysis) for the full sequence and report fields.
 
 - **No cause or remedy is present:** analysis may not have run or may not have enough evidence. Missing fields mean unknown, not “no problem.”
 - **A previous explanation is not reused:** reuse depends on a known, matching agent version. Changed or unknown versions can need fresh paid analysis. Do not keep retrying RCA as a diagnostic probe.
@@ -334,17 +334,17 @@ Open the printed `http://127.0.0.1:<port>` URL manually. Rook tries a range of l
 
 The local viewer runs only while its serving command or TUI remains running. Bare /ui opens the hosted app instead.
 
-For missing hosted projects, runs, or inconsistent summary percentages, use the [Web UI troubleshooting table](/support/docs/rook-web-ui/#troubleshooting). Confirm account/environment alignment, project sync, and outstanding run uploads before rerunning the target.
+For missing hosted projects, runs, or inconsistent summary percentages, use the [Web UI troubleshooting table](https://www.testmuai.com/support/docs/rook-web-ui/#troubleshooting). Confirm account/environment alignment, project sync, and outstanding run uploads before rerunning the target.
 
 ### A run appears in one UI but not the other
 
 The local UI reads the workspace and selected project on this machine; the hosted UI reads uploaded records. For a missing local run, confirm the original workspace and that its run directory is present. Opening a hosted record does not download it locally.
 
-For a missing hosted run, check `ROOK_ENV`, browser identity, and outstanding normal-run uploads with `rook runs sync`. A `--local` run (named `--test` before 0.1.29) deliberately keeps its evidence local. Since 0.1.20, if the agent has been synchronized, its hosted **Runs** tab lists the run under **Local runs** (**Test runs** before 0.1.29), without its detail. Neither UI can recover evidence that was never written. See [how to navigate each UI](/support/docs/rook-web-ui/#choose-your-ui) before rerunning a target that may already have changed state.
+For a missing hosted run, check `ROOK_ENV`, browser identity, and outstanding normal-run uploads with `rook runs sync`. A `--local` run (named `--test` before 0.1.29) deliberately keeps its evidence local. Since 0.1.20, if the agent has been synchronized, its hosted **Runs** tab lists the run under **Local runs** (**Test runs** before 0.1.29), without its detail. Neither UI can recover evidence that was never written. See [how to navigate each UI](https://www.testmuai.com/support/docs/rook-web-ui/#choose-your-ui) before rerunning a target that may already have changed state.
 
 #### Local UI: Check What Was Written {#local-ui-example}
 
-On a run's scenario result, open **Evidence** and choose **Request**, **Response**, **Verdict**, or **Artefacts**. This saved CommerceCare demo has collect and judge artifacts. The drawer does not list the full workspace: inspect `snapshot.yaml`, and any files the drawer says it left out, in the [original run directory](/support/docs/rook-workspace-files/) when needed. A missing upload does not mean the target was never invoked. For older layouts, stale bookmarks, or missing viewer assets, see [local UI troubleshooting](/support/docs/rook-web-ui/#earlier-local-ui).
+On a run's scenario result, open **Evidence** and choose **Request**, **Response**, **Verdict**, or **Artefacts**. This saved CommerceCare demo has collect and judge artifacts. The drawer does not list the full workspace: inspect `snapshot.yaml`, and any files the drawer says it left out, in the [original run directory](https://www.testmuai.com/support/docs/rook-workspace-files/) when needed. A missing upload does not mean the target was never invoked. For older layouts, stale bookmarks, or missing viewer assets, see [local UI troubleshooting](https://www.testmuai.com/support/docs/rook-web-ui/#earlier-local-ui).
 
 #### Hosted Web UI: Check What Was Uploaded {#hosted-ui-example}
 
@@ -379,7 +379,7 @@ rook doctor --session <session-id>
 rook export logs --out ./rook-diagnostics.zip --session <session-id>
 ```
 
-If you do not have a session ID, start with rook export logs --out ./rook-diagnostics.zip. Export creates a local bundle; it does not upload it. Avoid --all-sessions unless support needs the broader scope. A bundled session includes its full transcript and its blobs/ folder: every prompt, tool call, result, and answer. Since 0.1.12, Rook masks the credentials it holds or recognizes before writing each transcript line, but masking is best effort and transcripts from earlier versions are not masked. Review the archive for credentials, prompts, target data, paths, and transcripts before sharing. See [diagnostic export options](/support/docs/agent-assurance-command-reference/#export).
+If you do not have a session ID, start with rook export logs --out ./rook-diagnostics.zip. Export creates a local bundle; it does not upload it. Avoid --all-sessions unless support needs the broader scope. A bundled session includes its full transcript and its blobs/ folder: every prompt, tool call, result, and answer. Since 0.1.12, Rook masks the credentials it holds or recognizes before writing each transcript line, but masking is best effort and transcripts from earlier versions are not masked. Review the archive for credentials, prompts, target data, paths, and transcripts before sharing. See [diagnostic export options](https://www.testmuai.com/support/docs/agent-assurance-command-reference/#export).
 
 ## Running Rook in tmux
 

@@ -58,7 +58,7 @@ Use the sample YAML below to configure your execution:
 https://github.com/LambdaTest/LT-detox/blob/main/yaml/hyperexecute.yaml
 ```
 
-> 📘 To explore more configuration options and tailor settings to your project needs, check out the [YAML documentation](/support/docs/hyperexecute-yaml-parameters/).
+> 📘 To explore more configuration options and tailor settings to your project needs, check out the [YAML documentation](https://www.testmuai.com/support/docs/hyperexecute-yaml-parameters/).
 
 ### Step 3: Monitor the Test Execution
 
@@ -78,15 +78,15 @@ Test applications hosted on your local or private network by routing traffic thr
 tunnel: true
 ```
 
-You can further customize the tunnel behavior (arguments, scope, and more) using `tunnelOpts`. Learn more in the [Tunnel Configuration](/support/docs/hyperexecute-how-to-configure-tunnel/) guide.
+You can further customize the tunnel behavior (arguments, scope, and more) using `tunnelOpts`. Learn more in the [Tunnel Configuration](https://www.testmuai.com/support/docs/hyperexecute-how-to-configure-tunnel/) guide.
 
 ### Dedicated Proxy
 
-Route your test traffic through a dedicated proxy server with a fixed IP that your network administrators can whitelist, giving controlled access to network-restricted resources. This feature is enabled for your account by the TestMu AI support team. Learn more in the [Dedicated Proxy](/support/docs/dedicated-proxy/) guide.
+Route your test traffic through a dedicated proxy server with a fixed IP that your network administrators can whitelist, giving controlled access to network-restricted resources. This feature is enabled for your account by the TestMu AI support team. Learn more in the [Dedicated Proxy](https://www.testmuai.com/support/docs/dedicated-proxy/) guide.
 
 ### IP Geolocation
 
-Run your tests as if from a specific geographic location by passing a supported two-letter country code, letting you validate region-based content and geo-restricted features. Learn more in the [IP Geolocation on Real Devices](/support/docs/ip-geolocation-on-real-devices-app/) guide, and refer to the [supported country codes](/support/docs/appium-ip-geolocation/).
+Run your tests as if from a specific geographic location by passing a supported two-letter country code, letting you validate region-based content and geo-restricted features. Learn more in the [IP Geolocation on Real Devices](https://www.testmuai.com/support/docs/ip-geolocation-on-real-devices-app/) guide, and refer to the [supported country codes](https://www.testmuai.com/support/docs/appium-ip-geolocation/).
 
 > For any query or doubt, please feel free to contact us via **24×7 chat support** or you can also drop a mail to **support@testmuai.com**.
 

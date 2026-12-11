@@ -29,7 +29,7 @@ Each `Scenario`, `Scenario Outline` or `Example` in the file becomes one BDD tes
 
 `Examples` stay inside their test case. A Scenario Outline with three rows of examples is one test case, not three, and placeholders such as `<product>` are kept as written.
 
-Every imported test case also gets a first entry in its [Version History](/support/docs/test-case-versioning/) that records the file it came from and the import date. From then on, an imported test case behaves like any other BDD test case: you can edit it, tag it, move it, add it to test runs and automate it with KaneAI.
+Every imported test case also gets a first entry in its [Version History](https://www.testmuai.com/support/docs/test-case-versioning/) that records the file it came from and the import date. From then on, an imported test case behaves like any other BDD test case: you can edit it, tag it, move it, add it to test runs and automate it with KaneAI.
 
 ## Import a feature file
 
@@ -89,7 +89,7 @@ Every feature file import creates new test cases. The import doesn't compare sce
 
 To bring in only what changed, import a `.feature` file that contains just the new scenarios, or edit the existing test cases directly in Test Manager.
 
-To update existing test cases in bulk, with a new version recorded for each change, use [Import from CSV](/support/docs/csv-import/) with a match key.
+To update existing test cases in bulk, with a new version recorded for each change, use [Import from CSV](https://www.testmuai.com/support/docs/csv-import/) with a match key.
 
 ## Why a scenario is skipped
 
@@ -113,10 +113,10 @@ Some problems stop the entire file from importing, because the file as a whole c
 
 | What you see | Why it happens | What to do |
 |---|---|---|
-| The file is refused when you upload it | Only `.feature` files can be imported here. | To import a CSV, use [Import from CSV](/support/docs/csv-import/). |
+| The file is refused when you upload it | Only `.feature` files can be imported here. | To import a CSV, use [Import from CSV](https://www.testmuai.com/support/docs/csv-import/). |
 | The file is over the size limit | Each import accepts one file of up to 10 MB. | Split the file into smaller `.feature` files and import them separately. |
 | You can't add a second file | Each import takes exactly one file. | Remove the current file to upload a different one, or import the files one after another. |
 | The file has more scenarios than one import allows | Each file can have up to 10,000 scenarios. | Split the file into smaller `.feature` files and import them separately. |
 | Test cases went into **Untitled** | The import started from **All Test Cases** with the feature folder option off. | Move the test cases, or select a folder before importing next time. |
-| The same scenario appears twice in Test Manager | The file was imported more than once. Every import creates new test cases. | Delete or [archive](/support/docs/test-case-archive/) the extra copies. To add new scenarios later, import a file that contains only those scenarios. |
+| The same scenario appears twice in Test Manager | The file was imported more than once. Every import creates new test cases. | Delete or [archive](https://www.testmuai.com/support/docs/test-case-archive/) the extra copies. To add new scenarios later, import a file that contains only those scenarios. |
 | A scenario was skipped | It failed one of the checks Test Manager applies when creating a test case, such as the title length limit. | Download the skipped test cases CSV to see the reason, fix the scenario, and import a file with only the fixed scenarios. |

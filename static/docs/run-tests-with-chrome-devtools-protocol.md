@@ -25,7 +25,7 @@ Puppeteer is a CDP client. It connects to a TestMu AI cloud browser over a CDP W
 
 These examples are written in TypeScript. You're free to use plain JavaScript instead (remove the type annotations and save the file as `.js`), or connect over CDP from any other language your stack supports. The connection flow is the same.
 
-Other CDP tools connect to the same `wss://cdp.lambdatest.com/puppeteer` endpoint: Playwright through `connect_over_cdp` ([Python example below](#run-the-same-cdp-test-in-python-with-playwright)), [Playwright CLI and Playwright MCP](/support/docs/browser-cloud-playwright-cli-mcp/), [Browser Use](/support/docs/browser-cloud-browser-use/), and the open-source agent-browser CLI from Vercel Labs, so you can also [run agent-browser over CDP](https://www.testmuai.com/agent-browser/#agent-browser-skill).
+Other CDP tools connect to the same `wss://cdp.lambdatest.com/puppeteer` endpoint: Playwright through `connect_over_cdp` ([Python example below](#run-the-same-cdp-test-in-python-with-playwright)), [Playwright CLI and Playwright MCP](https://www.testmuai.com/support/docs/browser-cloud-playwright-cli-mcp/), [Browser Use](https://www.testmuai.com/support/docs/browser-cloud-browser-use/), and the open-source agent-browser CLI from Vercel Labs, so you can also [run agent-browser over CDP](https://www.testmuai.com/agent-browser/#agent-browser-skill).
 
 **1. Install the Puppeteer client.** `puppeteer-core` connects to a remote browser without downloading a local one.
 
@@ -448,18 +448,18 @@ Saved product-4.jpg (Nikon D300)
 Saved product-5.jpg (iPod Touch)
 ```
 
-With stealth on, the SDK sets a randomized user-agent and viewport. See [stealth configuration](/support/docs/browser-cloud-stealth/) for the full list of options. To keep an agent logged in across runs, add a `profileId` to persist cookies and session state; see [browser profiles](/support/docs/browser-cloud-profiles/).
+With stealth on, the SDK sets a randomized user-agent and viewport. See [stealth configuration](https://www.testmuai.com/support/docs/browser-cloud-stealth/) for the full list of options. To keep an agent logged in across runs, add a `profileId` to persist cookies and session state; see [browser profiles](https://www.testmuai.com/support/docs/browser-cloud-profiles/).
 
-Any AI agent that can call the SDK drives the browser this way, including Claude, Cursor, Gemini, OpenAI Computer Use, and custom agents. See [how to configure session options](/support/docs/browser-cloud-session-configuration/) for stealth, profiles, and tunnels.
+Any AI agent that can call the SDK drives the browser this way, including Claude, Cursor, Gemini, OpenAI Computer Use, and custom agents. See [how to configure session options](https://www.testmuai.com/support/docs/browser-cloud-session-configuration/) for stealth, profiles, and tunnels.
 
 To see your test results, open the TestMu AI Web Automation dashboard.
 
 **Get started faster with ready-made cookbooks**
-The [Browser Cloud agent skills](/support/docs/browser-cloud-skills/) are ready-made cookbooks that teach any AI agent (Claude, Cursor, and other LLM tools) to generate production-grade Browser Cloud automation for you. Drop the skill into your assistant and it writes integrations like the ones above, so you can get started with Browser Cloud at the earliest.
+The [Browser Cloud agent skills](https://www.testmuai.com/support/docs/browser-cloud-skills/) are ready-made cookbooks that teach any AI agent (Claude, Cursor, and other LLM tools) to generate production-grade Browser Cloud automation for you. Drop the skill into your assistant and it writes integrations like the ones above, so you can get started with Browser Cloud at the earliest.
 
 ## Related TestMu AI Guides
 
-- [How to launch your first Browser Cloud session](/support/docs/launch-first-session/) to verify credentials before your first run.
-- [How to connect Puppeteer, Playwright, or Selenium to a session](/support/docs/connect-to-session/) for the full SDK adapter reference.
-- [How to install and use Browser Cloud agent skills](/support/docs/browser-cloud-skills/) to let a coding assistant write the integration.
+- [How to launch your first Browser Cloud session](https://www.testmuai.com/support/docs/launch-first-session/) to verify credentials before your first run.
+- [How to connect Puppeteer, Playwright, or Selenium to a session](https://www.testmuai.com/support/docs/connect-to-session/) for the full SDK adapter reference.
+- [How to install and use Browser Cloud agent skills](https://www.testmuai.com/support/docs/browser-cloud-skills/) to let a coding assistant write the integration.
 - [How to get started with Kane CLI](/docs/kane-cli-introduction) to run browser tasks from natural language.

@@ -71,7 +71,7 @@ This documentation guides you on how to integrate Provar seamlessly with HyperEx
 
     - Enter the **Name** for your new Browser Provider.
     - Select the **Type** as **TestMu AI**
-    - Enter your [TestMu AI **User Name** and **Access Key**](/support/docs/hyperexecute-how-to-get-my-username-and-access-key/)
+    - Enter your [TestMu AI **User Name** and **Access Key**](https://www.testmuai.com/support/docs/hyperexecute-how-to-get-my-username-and-access-key/)
     - Update all the **browser** options that you want to run your tests on.
     - Update all the **capabilities** that you want to pass through the test.
 
@@ -102,7 +102,7 @@ You have to generate the `build.xml` file using the Provar GUI. You can follow t
 
 ## Step 3: Set the Provar License as Secret
 
-You will have to [create a new secret](/support/docs/hyperexecute-how-to-save-and-manage-secrets/#create-a-new-secret) in HyperExecute.
+You will have to [create a new secret](https://www.testmuai.com/support/docs/hyperexecute-how-to-save-and-manage-secrets/#create-a-new-secret) in HyperExecute.
 
 - Set **Key Name** as `provarLicense`
 - Set the **Value** as the contents of the license file.

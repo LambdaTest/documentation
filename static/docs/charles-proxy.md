@@ -76,7 +76,7 @@ You need to run the above command from the terminal in the directory where you h
 
 ### Through Underpass
 
-Before you can configure and setup the tunnel, you need to download the Underpass application as mentioned in the Prerequisites before. For more details about Underpass, refer to our guide on [getting started with Underpass application](/support/docs/underpass-tunnel-application/). Once you install Underpass, you need to pass your **TestMu AI authentication credentials** as shown below.
+Before you can configure and setup the tunnel, you need to download the Underpass application as mentioned in the Prerequisites before. For more details about Underpass, refer to our guide on [getting started with Underpass application](https://www.testmuai.com/support/docs/underpass-tunnel-application/). Once you install Underpass, you need to pass your **TestMu AI authentication credentials** as shown below.
 
 Now to configure the tunnel with Charles Proxy, we need to add proxy to the tunnel. The **proxy host** : `localhost` and **port** : `8888` can be set using **"Show Advanced Configuration option"** in **Underpass**. You can set more advanced options through this if necessary.
 

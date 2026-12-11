@@ -55,7 +55,7 @@ TestMu AI allows you to select a network profile before running automation tests
 
 ## Configuring Network Throttling in Test Automation
 
-Define network throttle capabilities in your automation scripts to configure network throttling. You can set these together with the other [Selenium automation capabilities](/support/docs/selenium-automation-capabilities/) that control your test environment.
+Define network throttle capabilities in your automation scripts to configure network throttling. You can set these together with the other [Selenium automation capabilities](https://www.testmuai.com/support/docs/selenium-automation-capabilities/) that control your test environment.
 
 To configure network throttling in automation, use the [TestMu AI TestNG GitHub repository](https://github.com/LambdaTest/Java-TestNG-Selenium) to run automation tests.
 
@@ -208,6 +208,6 @@ public class TestNGTodo1 {
 
 Continue with these related guides:
 
-- [Selenium Geolocation Capabilities](/support/docs/selenium-geolocation-capabilities/)
-- [Custom DNS Map](/support/docs/custom-dns-map/)
-- [Selenium Automation Capabilities](/support/docs/selenium-automation-capabilities/)
+- [Selenium Geolocation Capabilities](https://www.testmuai.com/support/docs/selenium-geolocation-capabilities/)
+- [Custom DNS Map](https://www.testmuai.com/support/docs/custom-dns-map/)
+- [Selenium Automation Capabilities](https://www.testmuai.com/support/docs/selenium-automation-capabilities/)

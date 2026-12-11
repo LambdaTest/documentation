@@ -23,7 +23,7 @@ runtime:
     version: '16'
 ```
 
-> Go through the documentation to understand the [runtime](/support/docs/deep-dive-into-hyperexecute-yaml/#runtime) flag.
+> Go through the documentation to understand the [runtime](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#runtime) flag.
 
 ## Version 2.1.0
 
@@ -39,7 +39,7 @@ tunnelOpts:
 ### this flag is mandatory to pass to enable cloning via tunnel
 ```
 
-> Refer to the detailed documentation on [how to clone your private repositories via tunnel](/support/docs/hyperexecute-how-to-configure-tunnel/#clone-a-repository-via-tunnel)
+> Refer to the detailed documentation on [how to clone your private repositories via tunnel](https://www.testmuai.com/support/docs/hyperexecute-how-to-configure-tunnel/#clone-a-repository-via-tunnel)
 
 ## Version 1.140.0
 
@@ -59,7 +59,7 @@ Test Muting is a new feature designed to enhance test efficiency and effectivene
 
 - **Manual Mute/Unmute of Specific Test Cases:** Users retain complete control over Test Muting, with the ability to manually mute or unmute specific test cases as needed.
 
-> For detailed instructions on utilizing Test Muting, including automatic and manual muting and unmuting of test cases, please refer to the comprehensive [Test Muting documentation](/support/docs/hyperexecute-test-muting/).
+> For detailed instructions on utilizing Test Muting, including automatic and manual muting and unmuting of test cases, please refer to the comprehensive [Test Muting documentation](https://www.testmuai.com/support/docs/hyperexecute-test-muting/).
 
 ## Version 1.139.0
 
@@ -149,7 +149,7 @@ Semaphore CI/CD is a popular cloud-based platform that helps engineering teams o
 
 The new integration between Semaphore CI/CD and HyperExecute will allow teams to execute their tests on HyperExecute's cloud infrastructure seamlessly. This can help teams significantly shorten their test cycles and deliver software faster.
 
-> Refer to the detailed documentation on how to integrate [Semaphore CI/CD](/support/docs/semaphore-integration-with-hyperexecute/) with HyperExecute.
+> Refer to the detailed documentation on how to integrate [Semaphore CI/CD](https://www.testmuai.com/support/docs/semaphore-integration-with-hyperexecute/) with HyperExecute.
 
 ### Smart UI Tests for Cypress Framework
 
@@ -157,7 +157,7 @@ Smart UI Testing is a powerful tool that enables you to execute regression testi
 
 HyperExecute now supports the Cypress framework, allowing teams to run their Cypress UI tests on our cloud infrastructure, thus helping teams improve the quality of their UI tests and reduce the time to test their applications.
 
-> To understand the step-by-step guide, follow the documentation to run your [Cypress Tests on Smart UI](/support/docs/hyperexecute-smart-ui-testing-using-cypress/) using HyperExecute.
+> To understand the step-by-step guide, follow the documentation to run your [Cypress Tests on Smart UI](https://www.testmuai.com/support/docs/hyperexecute-smart-ui-testing-using-cypress/) using HyperExecute.
 
 ## Version 1.133.0
 
@@ -167,7 +167,7 @@ Bamboo is a continuous integration (CI) and continuous delivery (CD) server from
 
 The new integration between Bamboo CI and HyperExecute will allow teams to execute their tests on HyperExecute's cloud infrastructure seamlessly. This can help teams significantly shorten their test cycles and deliver software faster.
 
-> Refer to the detailed documentation on how to integrate [Bamboo CI](/support/docs/bamboo-integration-with-hyperexecute/) with HyperExecute.
+> Refer to the detailed documentation on how to integrate [Bamboo CI](https://www.testmuai.com/support/docs/bamboo-integration-with-hyperexecute/) with HyperExecute.
 
 ### GoCD Integration
 
@@ -175,7 +175,7 @@ GoCD, short for "Go Continuous Delivery," is an open-source continuous integrati
 
 The integration between GoCD and HyperExecute will allow teams to execute their tests on HyperExecute's cloud infrastructure seamlessly and shorten the test cycles and deliver software faster.
 
-> Refer to the detailed documentation on how to integrate [GoCD](/support/docs/gocd-integration-with-hyperexecute/) with HyperExecute.
+> Refer to the detailed documentation on how to integrate [GoCD](https://www.testmuai.com/support/docs/gocd-integration-with-hyperexecute/) with HyperExecute.
 
 ## Version 1.131.0
 
@@ -184,10 +184,10 @@ The integration between GoCD and HyperExecute will allow teams to execute their 
 Boost your testing capabilities with Snooper's advanced features for in-depth analysis and debugging.
 About Snooper: A snooper command helps you discover the list of feature file scenarios based on the arguments provided.
 
-> For more details, check the documentation on [Snooper Command](/support/docs/hyperexecute-snooper/).
+> For more details, check the documentation on [Snooper Command](https://www.testmuai.com/support/docs/hyperexecute-snooper/).
 
 ### Android-SDK Runtime Support!
 
 Simplify your validation process, enhance adaptability, and elevate your testing with Android-SDK runtime support.
 
-> For more details, Check the [documentation](/support/docs/deep-dive-into-hyperexecute-yaml/#runtime).
+> For more details, Check the [documentation](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#runtime).

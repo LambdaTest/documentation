@@ -24,7 +24,7 @@ Make sure you have completed the following before connecting to a session:
 
 - **TestMu AI Browser SDK installed** - Run `npm install @testmuai/browser-cloud` if you have not already.
 - **Session credentials configured** - Set your `LT_USERNAME` and `LT_ACCESS_KEY` environment variables.
-- **Quickstart completed** - If this is your first time using TestMu AI Browser Cloud, [launch your first session](/support/docs/launch-first-session/) first.
+- **Quickstart completed** - If this is your first time using TestMu AI Browser Cloud, [launch your first session](https://www.testmuai.com/support/docs/launch-first-session/) first.
 
 ## Basic Usage
 
@@ -340,8 +340,8 @@ the timeout.
 
 ## Related guides
 
-- [Browser Cloud Sessions Overview](/support/docs/browser-cloud-sessions-overview/) — view and manage your Browser Cloud sessions and their details.
-- [Browser Cloud Tunnel](/support/docs/browser-cloud-tunnel/) — reach locally hosted or private environments from a Browser Cloud session.
-- [Bypass Proxy Domains](/support/docs/bypass-proxy-domains/) — exclude specific domains from the tunnel proxy during a session.
-- [Run Stagehand on Browser Cloud](/support/docs/browser-cloud-stagehand/): attach Stagehand 3 to a session through its CDP URL.
-- [Run Kane CLI Tests on Browser Cloud](/support/docs/browser-cloud-kane-cli/): point `kane-cli run` at a session with `--ws-endpoint`.
+- [Browser Cloud Sessions Overview](https://www.testmuai.com/support/docs/browser-cloud-sessions-overview/) — view and manage your Browser Cloud sessions and their details.
+- [Browser Cloud Tunnel](https://www.testmuai.com/support/docs/browser-cloud-tunnel/) — reach locally hosted or private environments from a Browser Cloud session.
+- [Bypass Proxy Domains](https://www.testmuai.com/support/docs/bypass-proxy-domains/) — exclude specific domains from the tunnel proxy during a session.
+- [Run Stagehand on Browser Cloud](https://www.testmuai.com/support/docs/browser-cloud-stagehand/): attach Stagehand 3 to a session through its CDP URL.
+- [Run Kane CLI Tests on Browser Cloud](https://www.testmuai.com/support/docs/browser-cloud-kane-cli/): point `kane-cli run` at a session with `--ws-endpoint`.

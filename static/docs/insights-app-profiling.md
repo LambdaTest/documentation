@@ -6,7 +6,7 @@
 
 The App Profiling dashboard aggregates performance telemetry from Appium tests run with the `appProfiling` capability and surfaces it as cross-test, cross-device analytics. Use it to compare CPU, memory, frame rate, battery, network and startup behaviour across devices, app builds and page transitions, with org-level SLA thresholds rendered directly on each chart.
 
-The data on this dashboard comes from the App Profiling capability on Appium tests. To enable App Profiling on your test runs and review per-session metrics, see [App Performance Analytics](/support/docs/appium-app-performance-analytics/).
+The data on this dashboard comes from the App Profiling capability on Appium tests. To enable App Profiling on your test runs and review per-session metrics, see [App Performance Analytics](https://www.testmuai.com/support/docs/appium-app-performance-analytics/).
 
 App Profiling Insights is available for Appium tests on iOS and Android (version 9+). Set `appProfiling: true` and `resignApp: true` in your capabilities. Battery Utilization and Battery Temperature widgets are populated for Android sessions only.
 
@@ -23,7 +23,7 @@ The page is always scoped to the test you opened. Use the **Test Name** filter t
 The dashboard opens on two tabs:
 
 - **Trends** — the aggregated view described on this page: KPI cards, trend widgets and the device matrix, averaged across every session in the filtered scope.
-- **Comparison** — an overlay view that plots individual test sessions against one another, run by run. See [App Profiling Comparison](/support/docs/insights-app-profiling-comparison/).
+- **Comparison** — an overlay view that plots individual test sessions against one another, run by run. See [App Profiling Comparison](https://www.testmuai.com/support/docs/insights-app-profiling-comparison/).
 
 ## Filter bar
 
@@ -70,7 +70,7 @@ p90 is computed per session at ingestion and then averaged across the sessions i
 
 ### p90 and the Comparison view
 
-The toggle applies to this view only. The Comparison view has no Average / p90 toggle — it reports [Avg, Min, Max and P90](/support/docs/insights-app-profiling-comparison/#avg-min-max-and-p90) side by side for every selected session instead.
+The toggle applies to this view only. The Comparison view has no Average / p90 toggle — it reports [Avg, Min, Max and P90](https://www.testmuai.com/support/docs/insights-app-profiling-comparison/#avg-min-max-and-p90) side by side for every selected session instead.
 
 ## Performance Overview
 
@@ -161,7 +161,7 @@ Compare dimensions:
 - **App Build Version** — for build-over-build comparisons
 - **Label** — for page-transition-level breakdowns
 
-Compare mode overlays a **dimension** on a single widget. It is a different feature from the [App Profiling Comparison](/support/docs/insights-app-profiling-comparison/) view, which overlays whole **test sessions** across every metric at once.
+Compare mode overlays a **dimension** on a single widget. It is a different feature from the [App Profiling Comparison](https://www.testmuai.com/support/docs/insights-app-profiling-comparison/) view, which overlays whole **test sessions** across every metric at once.
 
 Compare is scoped to the widget — enabling it on one chart does not affect others. Performance Overview, Performance Trends and Device Performance Matrix do not expose Compare: the first two are summary widgets (use filters to change the data scope instead), and the matrix already breaks data down per device.
 
@@ -210,6 +210,6 @@ The URL of the dashboard preserves the test it was opened against, and which of 
 
 ## Related
 
-- [App Profiling Comparison](/support/docs/insights-app-profiling-comparison/) — compare individual test sessions run by run against a baseline.
-- [App Performance Analytics](/support/docs/appium-app-performance-analytics/) — how to enable App Profiling on Appium tests and review per-session metrics.
-- [Analytics Overview](/support/docs/analytics-overview/) — the broader Insights module.
+- [App Profiling Comparison](https://www.testmuai.com/support/docs/insights-app-profiling-comparison/) — compare individual test sessions run by run against a baseline.
+- [App Performance Analytics](https://www.testmuai.com/support/docs/appium-app-performance-analytics/) — how to enable App Profiling on Appium tests and review per-session metrics.
+- [Analytics Overview](https://www.testmuai.com/support/docs/analytics-overview/) — the broader Insights module.

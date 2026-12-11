@@ -4,7 +4,7 @@
 
 The **`globalPost`** step can download every task's artifacts onto a VM after your HyperExecute job finishes, run the shell commands you specify against them, and place the processed output back into the job's **Artifacts** section on the dashboard. It can also email the final result to a list of recipients. This lets you turn the raw artifacts a job produced into a custom report or summary, entirely within HyperExecute and without any changes to your test framework code.
 
-> 📘 This page covers the artifact download and processing behavior of `globalPost`. For the base `globalPost` step (running cleanup commands after a job), see [`globalPost`](/support/docs/deep-dive-into-hyperexecute-yaml/#globalpost) in the YAML deep dive.
+> 📘 This page covers the artifact download and processing behavior of `globalPost`. For the base `globalPost` step (running cleanup commands after a job), see [`globalPost`](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#globalpost) in the YAML deep dive.
 
 ## Why Process Artifacts in Global Post?
 
@@ -25,7 +25,7 @@ With artifact processing in `globalPost`, that final step moves inside HyperExec
 
 For the artifact-download step to run, all of the following must be true. If any is missing, the download step is silently skipped and `globalPost` just runs its commands as before, without downloading anything.
 
-- [`uploadArtifacts`](/support/docs/hyperexecute-artifacts/) is configured in your YAML so that your tasks actually produce artifacts to download.
+- [`uploadArtifacts`](https://www.testmuai.com/support/docs/hyperexecute-artifacts/) is configured in your YAML so that your tasks actually produce artifacts to download.
 - `commands` under `globalPost` is not empty.
 - `downloadArtifacts: true` is explicitly set under `globalPost`.
 
@@ -107,7 +107,7 @@ When `email.to` is configured, HyperExecute sends an email after your `globalPos
 
 ### Reusing your `uploadArtifacts` email config
 
-If you do not specify `email` under `globalPost` but your YAML's [`uploadArtifacts`](/support/docs/hyperexecute-artifacts/) section already has its own email configuration, that configuration is reused automatically for the `globalPost` results. You do not need to repeat it.
+If you do not specify `email` under `globalPost` but your YAML's [`uploadArtifacts`](https://www.testmuai.com/support/docs/hyperexecute-artifacts/) section already has its own email configuration, that configuration is reused automatically for the `globalPost` results. You do not need to repeat it.
 
 ### Disabling email
 
@@ -150,11 +150,11 @@ If the total size of the artifacts to download exceeds **10 GB**, the download s
 
 Why aren't my artifacts downloading?
 
-The download step runs only when every prerequisite is met. Confirm that `downloadArtifacts: true` is set, that [`uploadArtifacts`](/support/docs/hyperexecute-artifacts/) is configured, and that `commands` is not empty. If any of these is missing, `globalPost` runs your commands without downloading anything.
+The download step runs only when every prerequisite is met. Confirm that `downloadArtifacts: true` is set, that [`uploadArtifacts`](https://www.testmuai.com/support/docs/hyperexecute-artifacts/) is configured, and that `commands` is not empty. If any of these is missing, `globalPost` runs your commands without downloading anything.
 
 Why is ARTIFACTS_DIR empty?
 
-The directory is populated from the artifacts your tasks upload. If it's empty, your tasks likely didn't produce any artifacts — verify that they actually upload them via [`uploadArtifacts`](/support/docs/hyperexecute-artifacts/).
+The directory is populated from the artifacts your tasks upload. If it's empty, your tasks likely didn't produce any artifacts — verify that they actually upload them via [`uploadArtifacts`](https://www.testmuai.com/support/docs/hyperexecute-artifacts/).
 
 Why didn't I get an email?
 

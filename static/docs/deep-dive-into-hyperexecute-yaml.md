@@ -5,12 +5,12 @@
 This document contains detailed explanations for all YAML flags, providing an in-depth understanding of each configuration parameter.
 
 **On-premise deployments**
-The YAML format is the same on-premise. Keys that behave differently, such as [`runson`](#runson) and [`testDiscovery`](#testdiscovery), have their own on-prem note below. See the [On-Premise User Guide](/support/docs/hyperexecute-on-premise-user-guide/).
+The YAML format is the same on-premise. Keys that behave differently, such as [`runson`](#runson) and [`testDiscovery`](#testdiscovery), have their own on-prem note below. See the [On-Premise User Guide](https://www.testmuai.com/support/docs/hyperexecute-on-premise-user-guide/).
 
 ## Mandatory Parameters
 
 ### `version`
-The version of HyperExecute YAML being used to run the tests. There are two supported versions: [0.1](/support/docs/hyperexecute-yaml-parameters/) and [0.2](/support/docs/hyperexecute-yaml-version0.2/).
+The version of HyperExecute YAML being used to run the tests. There are two supported versions: [0.1](https://www.testmuai.com/support/docs/hyperexecute-yaml-parameters/) and [0.2](https://www.testmuai.com/support/docs/hyperexecute-yaml-version0.2/).
 
 ```yaml
 version: 0.1
@@ -24,7 +24,7 @@ In this flag, you will define your required Operating System on which you want t
 runson: linux # mac, mac13, win, win11
 ```
 
-If you want to run a multi OS job, you can use [matrix method](/support/docs/hyperexecute-matrix-multiplexing-strategy/) as shown below
+If you want to run a multi OS job, you can use [matrix method](https://www.testmuai.com/support/docs/hyperexecute-matrix-multiplexing-strategy/) as shown below
 
 ```yaml
 runson: ${matrix.os}
@@ -33,7 +33,7 @@ matrix:
 ```
 
 **On-premise deployments**
-On-premise deployments run Linux and Windows only. Use `linux` or `win`, and leave macOS values out of `runson` and `matrix.os`. Your admin maps Linux frameworks to queues for each environment. See [Environments and queues](/support/docs/hyperexecute-on-premise-user-guide/#environments-and-queues).
+On-premise deployments run Linux and Windows only. Use `linux` or `win`, and leave macOS values out of `runson` and `matrix.os`. Your admin maps Linux frameworks to queues for each environment. See [Environments and queues](https://www.testmuai.com/support/docs/hyperexecute-on-premise-user-guide/#environments-and-queues).
 
 ### `pre`
 All actions you need to perform before each test execution, such as installing dependencies. You’ll ideally want to use this parameter to "pre" run simple commands like `npm install`, `yarn install`, `mvn install` etc
@@ -44,34 +44,34 @@ pre:
   - mvn install
 ```
 
->📘 Refer to [globalPre](/support/docs/deep-dive-into-hyperexecute-yaml/#globalpre) command to perform a common global setup for all your tasks, such as installing dependencies or configuring environments.
+>📘 Refer to [globalPre](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#globalpre) command to perform a common global setup for all your tasks, such as installing dependencies or configuring environments.
 
 ## AutoSplit Mode Parameters
 
 ### `autosplit`
-Auto-Split mode automatically splits your [`scenarios`](/support/docs/hyperexecute-status/#3-stage-level-status) among the concurrent number of [`tasks`](/support/docs/hyperexecute-status/#2-task-level-status) and executes them parallelly. This ensures optimal utilization of resources and significantly reduces the overall execution time of your test suite.
+Auto-Split mode automatically splits your [`scenarios`](https://www.testmuai.com/support/docs/hyperexecute-status/#3-stage-level-status) among the concurrent number of [`tasks`](https://www.testmuai.com/support/docs/hyperexecute-status/#2-task-level-status) and executes them parallelly. This ensures optimal utilization of resources and significantly reduces the overall execution time of your test suite.
 
 For instance, if you have a concurrency of 10 and you want to run 50 tests in total, AutoSplit mode will distribute these 50 tests on 10 VMs in the most efficient manner possible to reduce your overall job execution time.
 
-> **Note:** In [`local mode`](/support/docs/deep-dive-into-hyperexecute-yaml/#mode), these commands will be smartly distributed among the VMs using history data, such that each VM (`task`) gets to run for almost the same amount of time to reduce your total [`job`](/support/docs/hyperexecute-guided-walkthrough/#jobs-page) time.
+> **Note:** In [`local mode`](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#mode), these commands will be smartly distributed among the VMs using history data, such that each VM (`task`) gets to run for almost the same amount of time to reduce your total [`job`](https://www.testmuai.com/support/docs/hyperexecute-guided-walkthrough/#jobs-page) time.
 
 ```yaml
 autosplit: true
 ```
 
-> 📕 Take a closer look at the [AutoSplit mode](/support/docs/hyperexecute-auto-split-strategy/).
+> 📕 Take a closer look at the [AutoSplit mode](https://www.testmuai.com/support/docs/hyperexecute-auto-split-strategy/).
 
 ### `concurrency`
-This indicates the total number of concurrent sessions that can run in parallel for processing your test-cases. Your job will have as many virtual machines [(`tasks`)](/support/docs/hyperexecute-status/#2-task-level-status) as you have defined for this flag.
+This indicates the total number of concurrent sessions that can run in parallel for processing your test-cases. Your job will have as many virtual machines [(`tasks`)](https://www.testmuai.com/support/docs/hyperexecute-status/#2-task-level-status) as you have defined for this flag.
 
-> if you are using the [AutoSplit strategy](/support/docs/deep-dive-into-hyperexecute-yaml/#autosplit) then it is mandatory for you to define the concurrency.
+> if you are using the [AutoSplit strategy](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#autosplit) then it is mandatory for you to define the concurrency.
 
 ```yaml
 concurrency: 10
 ```
 **Pro Tip**
-- After analyzing your test cases and usage patterns, the platform will automatically recommend the optimal concurrency settings tailored to your needs. These recommendations are displayed in the banner on the left-hand side. [Learn more here.](/support/docs/hyperexecute-how-to-find-correct-concurrency/)
-- You can see the overall concurrency trends using our [analytics widgets.](/support/docs/analytics-modules-resource-utilization/#concurrency-trends-org-level)
+- After analyzing your test cases and usage patterns, the platform will automatically recommend the optimal concurrency settings tailored to your needs. These recommendations are displayed in the banner on the left-hand side. [Learn more here.](https://www.testmuai.com/support/docs/hyperexecute-how-to-find-correct-concurrency/)
+- You can see the overall concurrency trends using our [analytics widgets.](https://www.testmuai.com/support/docs/analytics-modules-resource-utilization/#concurrency-trends-org-level)
 
 ### `testDiscovery`
 This is used to locate or discover relevant tests via class names, filters, file names, etc.
@@ -124,7 +124,7 @@ mode: remote
 ```
 
 **On-premise deployments**
-On-premise supports `mode: remote` only, from the CLI and from Workflows. Discovery runs on Linux or Windows, so do not use macOS-only commands or paths. For a discovery `command` that fits your framework, start from [Frameworks you can run](/support/docs/hyperexecute-on-premise-user-guide/#frameworks-you-can-run).
+On-premise supports `mode: remote` only, from the CLI and from Workflows. Discovery runs on Linux or Windows, so do not use macOS-only commands or paths. For a discovery `command` that fits your framework, start from [Frameworks you can run](https://www.testmuai.com/support/docs/hyperexecute-on-premise-user-guide/#frameworks-you-can-run).
 
 **`mode: local`**
 
@@ -136,9 +136,9 @@ On-premise supports `mode: remote` only, from the CLI and from Workflows. Discov
 
 The `remote` discovery mode addresses the limitations of `local` modes. Instead of running test discovery on your local machine (local), this mode centralizes the process by using a dedicated remote Virtual Machines.
 
-This setup helps to ease the discovery process and makes it more efficient, especially for complex test setups. Additionally, it fully supports [matrix-based testing](/support/docs/hyperexecute-matrix-multiplexing-strategy/), which allows you to discover and manage tests across different configurations more effectively.
+This setup helps to ease the discovery process and makes it more efficient, especially for complex test setups. Additionally, it fully supports [matrix-based testing](https://www.testmuai.com/support/docs/hyperexecute-matrix-multiplexing-strategy/), which allows you to discover and manage tests across different configurations more effectively.
 
-> **NOTE :** [`type`](/support/docs/deep-dive-into-hyperexecute-yaml/#type) is not required with remote discovery.
+> **NOTE :** [`type`](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#type) is not required with remote discovery.
 
 #### Key Features:
 - **Centralized Discovery Tasks:** Tests are discovered remotely in a Virtual Machines designed for this purpose. Discovery tasks focus solely on identifying the tests without executing them, optimizing the discovery process.
@@ -158,8 +158,8 @@ The command that fetches the list of test scenario that would be further execute
 command: grep 'public class' src/test/java/hyperexecute/*.java | awk '{print$3}'
 ```
 
-- Test orchestration will happen with [`mode: local`](/support/docs/deep-dive-into-hyperexecute-yaml/#mode) only.
-- 📕 Learn how to perform [dependent test discovery](/support/docs/hyperexecute-how-to-perform-dependent-test-based-discovery/).
+- Test orchestration will happen with [`mode: local`](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#mode) only.
+- 📕 Learn how to perform [dependent test discovery](https://www.testmuai.com/support/docs/hyperexecute-how-to-perform-dependent-test-based-discovery/).
 
 ### `testRunnerCommand`
 The `testRunnerCommand` used to run a single test entity in isolation. This entity could be a file, module, feature, or scenario. It is defined in the YAML file and tells the system how to run the test entity.
@@ -173,7 +173,7 @@ testRunnerCommand: mvn test -Dcucumber.options="$test" -Dscenario="$test" -DOs="
 ## Matrix Mode Parameters
 
 ### `matrix`
-The [matrix mode](/support/docs/hyperexecute-matrix-multiplexing-strategy/) allows you to run the same set of tests across multiple combinations of environments, configurations, or parameters. This is particularly useful for ensuring that your software works correctly under different conditions, such as various operating systems, browser versions, or dependency files.
+The [matrix mode](https://www.testmuai.com/support/docs/hyperexecute-matrix-multiplexing-strategy/) allows you to run the same set of tests across multiple combinations of environments, configurations, or parameters. This is particularly useful for ensuring that your software works correctly under different conditions, such as various operating systems, browser versions, or dependency files.
 
 ```yaml
 runson: ${matrix.os}
@@ -186,7 +186,7 @@ matrix:
 ```
 
 ### `exclusionMatrix`
-The [exclusion matrix](/support/docs/hyperexecute-matrix-multiplexing-strategy/#exclusion-in-matrix-strategy) allows you to omit specific combinations of parameters from being tested. For instance, if Safari on Windows is not a valid combination, you can exclude it using the exclusionMatrix parameter, ensuring that invalid or irrelevant test combinations are skipped.
+The [exclusion matrix](https://www.testmuai.com/support/docs/hyperexecute-matrix-multiplexing-strategy/#exclusion-in-matrix-strategy) allows you to omit specific combinations of parameters from being tested. For instance, if Safari on Windows is not a valid combination, you can exclude it using the exclusionMatrix parameter, ensuring that invalid or irrelevant test combinations are skipped.
 
 ```yaml
 #runson defines the OS of your test execution node.
@@ -210,7 +210,7 @@ exclusionMatrix:
 
 ### `combineTasksInMatrixMode`
 
-In matrix mode, the [concurrency](/support/docs/deep-dive-into-hyperexecute-yaml/#concurrency) flag is not recognized. Therefore, in order to use the limited concurrencies that come with your license for a matrix-mode job, you need to set `combineTasksInMatrixMode` to `true`. This will run the (matrix-multiplied) combinations as scenarios in the number of HyperExecute machines that was specified in concurrency, as opposed to using one machine per matrix combination.
+In matrix mode, the [concurrency](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#concurrency) flag is not recognized. Therefore, in order to use the limited concurrencies that come with your license for a matrix-mode job, you need to set `combineTasksInMatrixMode` to `true`. This will run the (matrix-multiplied) combinations as scenarios in the number of HyperExecute machines that was specified in concurrency, as opposed to using one machine per matrix combination.
 
 For example, the below-mentioned YAML snippet will generate a total of 8 scenarios, and since the concurrency is set to 2, these 8 scenarios will run in parallel on 2 HyperExecute machines. In each machine (let's say each has 4 scenarios to execute), they will be running sequentially only.
 
@@ -227,7 +227,7 @@ matrix:
 ```
 
 ### `testSuites`
-A command to run the tests that were mentioned in the scenario key for [matrix](/support/docs/deep-dive-into-hyperexecute-yaml/#matrix) based test execution.
+A command to run the tests that were mentioned in the scenario key for [matrix](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#matrix) based test execution.
 
 ```yaml
 testSuites: - mvn test -Dtest=$files
@@ -236,7 +236,7 @@ testSuites: - mvn test -Dtest=$files
 ## Hybrid Mode Parameters
 
 ### `parallelism`
-`parallelism` defines the number of virtual machines [('tasks')](/support/docs/hyperexecute-status/#2-task-level-status) to be spawned in the case of hybrid mode. If you are not defining the parallelism, then you must define operating system-specific parallelism (win, mac, and  Linux). If both are defined, then preference will be given to OS-based parallelism.
+`parallelism` defines the number of virtual machines [('tasks')](https://www.testmuai.com/support/docs/hyperexecute-status/#2-task-level-status) to be spawned in the case of hybrid mode. If you are not defining the parallelism, then you must define operating system-specific parallelism (win, mac, and  Linux). If both are defined, then preference will be given to OS-based parallelism.
 
 ```yaml
 runson: ${matrix.os}
@@ -278,7 +278,7 @@ matrix:
 In the above example linux combinations will run on a parallelism on 2, `windows` combinations will run on a parallelism on 1, and `mac` combinations will run on a parallelism defined of 3.
 
 **On-premise deployments**
-On-premise deployments run Linux and Windows only, so `macParallelism` and `macTestRunnerCommand` do not apply. See the [On-Premise User Guide](/support/docs/hyperexecute-on-premise-user-guide/#step-4-prepare-your-yaml).
+On-premise deployments run Linux and Windows only, so `macParallelism` and `macTestRunnerCommand` do not apply. See the [On-Premise User Guide](https://www.testmuai.com/support/docs/hyperexecute-on-premise-user-guide/#step-4-prepare-your-yaml).
 
 ### `testRunnerCommand`
 The `testRunnerCommand` used to run a single test entity in isolation. This entity could be a file, module, feature, or scenario. It is defined in the YAML file and tells the system how to run the test entity.
@@ -291,7 +291,7 @@ testRunnerCommand: mvn test -Dcucumber.options="$test" -Dscenario="$test" -DOs="
 
 #### Platform specific `testRunnerCommand`
 
-In [hybrid mode](/support/docs/hyperexecute-hybrid-strategy/), you can run your tests on multiple operating system using the same yaml. You can provide different `testRunnerCommand` for macOS, linux and windows.
+In [hybrid mode](https://www.testmuai.com/support/docs/hyperexecute-hybrid-strategy/), you can run your tests on multiple operating system using the same yaml. You can provide different `testRunnerCommand` for macOS, linux and windows.
 
 If any of the specific operating system `testRunnerCommand` is not present it will consider the `testRunnerCommand` as the default value.
 
@@ -327,7 +327,7 @@ cacheDirectories:
   - .m2
 ```
 
-In [version 0.2 YAML](/support/docs/hyperexecute-yaml-version0.2/), the support for caching is by default, you don't have to specify any directories to cache for faster performance. For example, in Maven, we cache the entire .m2 directory in the home folder so that subsequent tasks run faster.
+In [version 0.2 YAML](https://www.testmuai.com/support/docs/hyperexecute-yaml-version0.2/), the support for caching is by default, you don't have to specify any directories to cache for faster performance. For example, in Maven, we cache the entire .m2 directory in the home folder so that subsequent tasks run faster.
 
 If you add the `cacheDirectories` and `cacheKey` keys in your YAML file, then the default caching gets disabled and preference is given your specified cache.
 
@@ -347,7 +347,7 @@ env:
 ```
 
 **On-premise deployments**
-Your admin can limit which environment variables jobs may use. If you set one that is not allowed, the CLI shows a warning. Remove the variable or ask your admin to allow it. See the [On-Premise User Guide](/support/docs/hyperexecute-on-premise-user-guide/#step-4-prepare-your-yaml).
+Your admin can limit which environment variables jobs may use. If you set one that is not allowed, the CLI shows a warning. Remove the variable or ask your admin to allow it. See the [On-Premise User Guide](https://www.testmuai.com/support/docs/hyperexecute-on-premise-user-guide/#step-4-prepare-your-yaml).
 
 #### Special Character Encoding
 
@@ -378,7 +378,7 @@ The `runtime` flag is used to:
 
 Current Languages Supported: **maven, java, dotnet, node**, **ruby**, **android-sdk**, **katalon** and **python**
 
-> 📕 Check the [supported versions](/support/docs/hyperexecute-supported-languages-and-packages/) of all the languages along with the respective operating system.
+> 📕 Check the [supported versions](https://www.testmuai.com/support/docs/hyperexecute-supported-languages-and-packages/) of all the languages along with the respective operating system.
 
 ```yaml
 runtime:
@@ -417,7 +417,7 @@ runtime:
 ```
 
 ### `retryOnFailure`
-The `retryOnFailure` enables automatic retries for failed test scenarios only when the [testRunnerCommand](/support/docs/deep-dive-into-hyperexecute-yaml/#testrunnercommand) itself fails. When set to `true`, the system will retry failed commands based on the [`maxRetries`](/support/docs/deep-dive-into-hyperexecute-yaml/#maxretries) value defined. The default setting is `false`.
+The `retryOnFailure` enables automatic retries for failed test scenarios only when the [testRunnerCommand](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#testrunnercommand) itself fails. When set to `true`, the system will retry failed commands based on the [`maxRetries`](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#maxretries) value defined. The default setting is `false`.
 
 ```yaml
 retryOnFailure: true
@@ -457,7 +457,7 @@ post:
   - curl https://www.example.com
 ```
 
->📘 Refer to [globalPost](/support/docs/deep-dive-into-hyperexecute-yaml/#globalpost) command to perform a common global setup for all your tasks, such as clean up tasks and or killing the environments.
+>📘 Refer to [globalPost](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#globalpost) command to perform a common global setup for all your tasks, such as clean up tasks and or killing the environments.
 
 ### `report`
 This allows you to generate a consolidated report across the VMs. To use this feature, provide `report: true`, and the relative path of the data where it is expected to store and generate the reports after your test execution. You can also define the type and frameworkName of the report inside `partialReports` as shown in below example.
@@ -470,9 +470,9 @@ partialReports:
  frameworkName: extent
 ```
 
-It helps you to view the report on the dashboard itself. You can download the report either from the [jobs detail page](/support/docs/hyperexecute-guided-walkthrough/#job-details-page) or you can pass[`-–download-report`](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/#--download-report) flag in the job triggering command from [HyperExecute CLI](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/).
+It helps you to view the report on the dashboard itself. You can download the report either from the [jobs detail page](https://www.testmuai.com/support/docs/hyperexecute-guided-walkthrough/#job-details-page) or you can pass[`-–download-report`](https://www.testmuai.com/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/#--download-report) flag in the job triggering command from [HyperExecute CLI](https://www.testmuai.com/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/).
 
-If you want to generate multiple reports of different types [supported by HyperExecute](/support/docs/hyperexecute-job-reports/):
+If you want to generate multiple reports of different types [supported by HyperExecute](https://www.testmuai.com/support/docs/hyperexecute-job-reports/):
 
 ```yaml
 partialReports:
@@ -485,7 +485,7 @@ partialReports:
     frameworkName: testng
 ```
 
-Set `defaultReport` as false in the [`framework`](/support/docs/hyperexecute-yaml-version0.2/#framework) if you are using [`YAML version 0.2`](/support/docs/hyperexecute-yaml-version0.2/) and you want to generate a report using `partialReports` as shown below.
+Set `defaultReport` as false in the [`framework`](https://www.testmuai.com/support/docs/hyperexecute-yaml-version0.2/#framework) if you are using [`YAML version 0.2`](https://www.testmuai.com/support/docs/hyperexecute-yaml-version0.2/) and you want to generate a report using `partialReports` as shown below.
 
 ```yaml
 framework:
@@ -515,9 +515,9 @@ plugin = {
 }
 ```
 
-- 📕 Take a closer look at the [HyperExecute Reports](/support/docs/hyperexecute-reports/)
-- Understand how you can [email the generated report](/support/docs/hyperexecute-email-reports/)
-- How you can generate [different types of report](/support/docs/hyperexecute-job-reports/) based on your requirements
+- 📕 Take a closer look at the [HyperExecute Reports](https://www.testmuai.com/support/docs/hyperexecute-reports/)
+- Understand how you can [email the generated report](https://www.testmuai.com/support/docs/hyperexecute-email-reports/)
+- How you can generate [different types of report](https://www.testmuai.com/support/docs/hyperexecute-job-reports/) based on your requirements
 
 ### `errorCategorizedOnFailureOnly`
 
@@ -538,7 +538,7 @@ errorCategorizedReport:
   enabled: true
 ```
 
-> Refer to the [Error Categorized Report documentation](/support/docs/error-categorization-report/) for detailed instructions on generating this RCA report.
+> Refer to the [Error Categorized Report documentation](https://www.testmuai.com/support/docs/error-categorization-report/) for detailed instructions on generating this RCA report.
 
 ### `jobLabel`
 The `jobLabel` YAML key is used to add tags or labels to jobs. This allows you to search your jobs using the labels or tags assigned to them.
@@ -589,7 +589,7 @@ The `globalPre` flag allows you to define a pre-execution step that runs once be
 
 #### Functionality
 - Runs before any test execution starts, ensuring the environment is properly configured.
-- Executes on a separate machine (VM) or the local machine, based on the [test discovery mode](/support/docs/deep-dive-into-hyperexecute-yaml/#mode) selected.
+- Executes on a separate machine (VM) or the local machine, based on the [test discovery mode](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#mode) selected.
 - Useful for setup tasks, such as fetching credentials, initializing databases, or downloading required files.
 
 #### Limitations
@@ -610,7 +610,7 @@ globalPre:
 #### Parameters
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| mode | string | Defines where the pre-step commands will be executed.  Options: [local or remote](/support/docs/deep-dive-into-hyperexecute-yaml/#mode). Default `mode` is `remote`.|
+| mode | string | Defines where the pre-step commands will be executed.  Options: [local or remote](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#mode). Default `mode` is `remote`.|
 | commands | list | List of shell commands to execute before test execution begins. |
 | runson | string | It specifies the operating system on which all the task would run in case of `remote mode`. By default, it is set to `linux`. |
 | cache | boolean | It is used to cache the payload after all commands have executed. It is useful in cases like:  &nbsp;&nbsp;&nbsp; - If you want to made some modification in the payload at runtime by executing some set of commands.  &nbsp;&nbsp;&nbsp; - If the payload is fetched from git source. By caching the payload, git rate limiting can be avoided as the payload will only be fetched once per job with `cache: true`. |
@@ -645,12 +645,12 @@ globalPost:
   runson: linux
 ```
 
->📘 `globalPost` can also download every task's artifacts onto a VM, run custom commands against them, upload the processed output to the dashboard, and email the result. See [Download and Process Job Artifacts in Global Post](/support/docs/hyperexecute-global-post-artifacts/).
+>📘 `globalPost` can also download every task's artifacts onto a VM, run custom commands against them, upload the processed output to the dashboard, and email the result. See [Download and Process Job Artifacts in Global Post](https://www.testmuai.com/support/docs/hyperexecute-global-post-artifacts/).
 
 #### Parameters
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| mode | string | Defines where the post-step commands will be executed.  Options: [local or remote](/support/docs/deep-dive-into-hyperexecute-yaml/#mode). Default `mode` is `remote`. |
+| mode | string | Defines where the post-step commands will be executed.  Options: [local or remote](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#mode). Default `mode` is `remote`. |
 | commands | list | List of shell commands to execute after test execution completes. |
 | runson | string | It specifies the operating system on which all the task would run in case of `remote mode`. By default, it is set to `linux`. |
 
@@ -710,7 +710,7 @@ failFast:
 > **NOTE :** You can specify `failFast` at either the test level or scenario level, depending on your requirements. Both configurations will work, but can lead to unexpected results, only one should be used at a time.
 
 ### `base`
-This feature allows you to use one YAML as a base for another YAML file. By inheriting the configurations of the base (or parent) YAML file, you don't need to specify those fields in the inheriting (child) file again. [Learn more](/support/docs/hyperexecute-inherit-config/).
+This feature allows you to use one YAML as a base for another YAML file. By inheriting the configurations of the base (or parent) YAML file, you don't need to specify those fields in the inheriting (child) file again. [Learn more](https://www.testmuai.com/support/docs/hyperexecute-inherit-config/).
 
 ```yaml
 base:
@@ -720,7 +720,7 @@ base:
 ```
 
 ### `sourcePayload`
-You can use this flag to use to define the source of your test scripts so that the scripts can directly be fetched from your git directly for execution on HyperExecute. Your test code is directly sourced from your Git provider with the help of secure access tokens and only your HyperExecute YAML file is encrypted and uploaded through the HyperExecute CLI. To learn more about how this feature works, go through [this page](/support/docs/hyperexecute-how-to-configure-sourcePayload/).
+You can use this flag to use to define the source of your test scripts so that the scripts can directly be fetched from your git directly for execution on HyperExecute. Your test code is directly sourced from your Git provider with the help of secure access tokens and only your HyperExecute YAML file is encrypted and uploaded through the HyperExecute CLI. To learn more about how this feature works, go through [this page](https://www.testmuai.com/support/docs/hyperexecute-how-to-configure-sourcePayload/).
 
 ```yaml
 sourcePayload:
@@ -732,7 +732,7 @@ sourcePayload:
 ```
 
 **On-premise deployments**
-On-prem, the Git providers you can use depend on your deployment. Ask your admin before you set `sourcePayload`. See the [On-Premise User Guide](/support/docs/hyperexecute-on-premise-user-guide/).
+On-prem, the Git providers you can use depend on your deployment. Ask your admin before you set `sourcePayload`. See the [On-Premise User Guide](https://www.testmuai.com/support/docs/hyperexecute-on-premise-user-guide/).
 
 ### `hostsOverride`
 This field allows you to add domain mappings which are required to be added in the local DNS entry represented by the /etc/hosts file. This is required if you want to map a custom domain name to an ip (local or otherwise) so that any requests on this domain name resolves to the provided ip on HyperExecute machines where your tests are running. For instance, suppose for a domain "example.com", global DNS is having the entry which resolves the network call to the public IP address. With hostsOverride flag you can explicitly route the network call to a local IP address, instead of allowing the call to go through a public IP address.
@@ -829,11 +829,11 @@ alwaysRunPostSteps: true
 
 ### `project`
 
-This flag is used to set the Name of your Projects which would later allow you to see all jobs of that Project at one place. To know more about Projects [click here](/support/docs/hyperexecute-projects).
+This flag is used to set the Name of your Projects which would later allow you to see all jobs of that Project at one place. To know more about Projects [click here](https://www.testmuai.com/support/docs/hyperexecute-projects).
 
 **note**
 - Once you have created a project, you can pass in your project ID and project name to trigger your job on the same project.
-- If you are using   [**Project Level Secrets**](/support/docs/hyperexecute-how-to-manage-project-level-secrets/), you must include the id field in your project configuration.
+- If you are using   [**Project Level Secrets**](https://www.testmuai.com/support/docs/hyperexecute-how-to-manage-project-level-secrets/), you must include the id field in your project configuration.
 
 ```yaml
 # 'id' is mandatory; 'name' is optional. You can pass both or just the 'id'.
@@ -987,7 +987,7 @@ cypress: true
 ```
 
 ### `cypressOps`
-This parameter is used to pass cypress specific options from the CLI. [Learn more](/support/docs/cypressv10-on-hyperexecute/)
+This parameter is used to pass cypress specific options from the CLI. [Learn more](https://www.testmuai.com/support/docs/cypressv10-on-hyperexecute/)
 
 Additional options include:
 - **Dedicated Proxy**: This is a boolean parameter to be passed in cypressOps. When  enabled user’s traffic will be passed to a dedicated proxy server, this feature has to be enabled from customer support team.
@@ -1263,7 +1263,7 @@ if your test loads jquery static library multiple times and for some reason it i
 > **Note**: These cached resources are not yet shared across VMs. So, each VM has its own copy of cache.
 
 ### `afterAll`
-> This flag is deprecated, instead use [`globalPost`](/support/docs/deep-dive-into-hyperexecute-yaml/#globalpost)
+> This flag is deprecated, instead use [`globalPost`](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#globalpost)
 
 It is used to run commands after the job has finished. Currently only local directive is allowed, means that all the commands would be run on the same host on which HyperExecute CLI was run. Running commands in `afterAll` on HyperExecute VMs(remote commands) is not yet supported. Users will have access to all the artifacts when these commands would be run.
 
@@ -1279,7 +1279,7 @@ For instance you want to further process the artifacts and create a custom PDF. 
 - Want to run these commands from the same host from which hyperexecute-cli is run.
 
 ## `beforeAll`
-> This flag is deprecated, instead use [`globalPre`](/support/docs/deep-dive-into-hyperexecute-yaml/#globalpre)
+> This flag is deprecated, instead use [`globalPre`](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#globalpre)
 
 BeforeAll is used for running pre operations like discovery and payload_update. It can be executed either on local system or on hyperexecute beforeAll VM.
 
@@ -1316,7 +1316,7 @@ buildConfig:
   buildName : "name=${name}"
 ```
 
-  > The value for `${name}` in the above command can be passed through the vars command either by the [CLI](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/#--vars) as mentioned below or through [YAML](/support/docs/deep-dive-into-hyperexecute-yaml/#vars).
+  > The value for `${name}` in the above command can be passed through the vars command either by the [CLI](https://www.testmuai.com/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/#--vars) as mentioned below or through [YAML](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#vars).
 
 **Dynamic Build Naming via CLI**
 
@@ -1454,7 +1454,7 @@ background:
   - mysql-server
 ```
 
-> To learn more about it, refer to the [Background Service](/support/docs/hyperexecute-background-services/) page.
+> To learn more about it, refer to the [Background Service](https://www.testmuai.com/support/docs/hyperexecute-background-services/) page.
 
 ###  `vars`
 This method allows you to name your variables. This will make the process of modifying the YAML file easier. You can use these variables in the YAML file as &#36;&lbrace;your_variable_name&rbrace;.
@@ -1471,7 +1471,7 @@ preDirectives:
   - echo ${framework}
 ```
 
-> You can also use the vars method using the [CLI](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/#--vars).
+> You can also use the vars method using the [CLI](https://www.testmuai.com/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/#--vars).
 
 ### `tunnel`
 Indicates whether to enable a tunnel for accessing your applications which are  locally hosted or behind a firewall. The cli will launch a tunnel as sub process if tunnel is set to true
@@ -1481,11 +1481,11 @@ tunnel: true
 ```
 
 ### `tunnelOpts`
-The options to use when running the [tunnel](/support/docs/deep-dive-into-hyperexecute-yaml/#tunnel).
+The options to use when running the [tunnel](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#tunnel).
 
 | Options | Type | Description |
 |---------|------|-------------|
-|`args`| List of strings | The arguments to pass to your tunnel. For a list of arguments checkout our [tunnel flags](/support/docs/lambda-tunnel-modifiers/) |
+|`args`| List of strings | The arguments to pass to your tunnel. For a list of arguments checkout our [tunnel flags](https://www.testmuai.com/support/docs/lambda-tunnel-modifiers/) |
 |`preOnly`| Boolean | Should the tunnel be enabled for only the pre step. Default false. |
 |`postOnly`| Boolean | Should the tunnel be enabled for only the post step. Default false. |
 |`global`| Boolean | Should the tunnel be enabled for all the steps? Default true. |
@@ -1569,7 +1569,7 @@ execution:
   - If all VMs are allocated within this window → tasks start together.
   - If some VMs are still pending after 15 minutes → the job proceeds with the allocated VMs.
 
-> This feature is supported only in [`autosplit`](/support/docs/deep-dive-into-hyperexecute-yaml/#autosplit) and [`matrix`](/support/docs/deep-dive-into-hyperexecute-yaml/#matrix) mode and not in hybrid mode
+> This feature is supported only in [`autosplit`](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#autosplit) and [`matrix`](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#matrix) mode and not in hybrid mode
 
 ### `callbackURL`
 An HTTPS URL that HyperExecute calls once, with a `POST`, when the job finishes. The request contains the job status, test counts and a link to the job.
@@ -1578,4 +1578,4 @@ An HTTPS URL that HyperExecute calls once, with a `POST`, when the job finishes.
 callbackURL: https://your-server.example.com/hyperexecute/callback
 ```
 
-The URL must use `https://`, be 255 characters or fewer, contain no username or password, and point to a public address. See [Receive the Job Status via a Callback URL](/support/docs/hyperexecute-job-callback/) for the request body and how to respond.
+The URL must use `https://`, be 255 characters or fewer, contain no username or password, and point to a public address. See [Receive the Job Status via a Callback URL](https://www.testmuai.com/support/docs/hyperexecute-job-callback/) for the request body and how to respond.

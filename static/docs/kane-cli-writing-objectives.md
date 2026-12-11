@@ -12,7 +12,7 @@ The objective string is the most important input to Kane CLI. How you phrase it 
 | ✅ **Assertion** | assert, verify, confirm, check that, ensure | Validates a condition: produces pass/fail |
 | 📦 **Extraction** | store X as 'name' | Reads a value from the page, persists in output |
 
-**Assertions** and **extractions** are evaluated as [Checkpoints](/support/docs/kane-cli-checkpoints/). See the reference for all analyze methods (Visual, Textual, URL, Title, DevTools) and comparison operators.
+**Assertions** and **extractions** are evaluated as [Checkpoints](https://www.testmuai.com/support/docs/kane-cli-checkpoints/). See the reference for all analyze methods (Visual, Textual, URL, Title, DevTools) and comparison operators.
 
 ### Actions
 
@@ -159,7 +159,7 @@ Objectives are written the same way for a native mobile app as for the browser. 
 kane-cli run "Sign in and open the account tab" --target simulator --app ./builds/MyApp.zip
 ```
 
-Pointing a mobile run at a website is not supported yet. WebViews inside the app under test are handled. See [Mobile Testing](/support/docs/kane-cli-mobile/).
+Pointing a mobile run at a website is not supported yet. WebViews inside the app under test are handled. See [Mobile Testing](https://www.testmuai.com/support/docs/kane-cli-mobile/).
 
 ## Splitting Long Objectives
 

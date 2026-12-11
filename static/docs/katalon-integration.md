@@ -130,5 +130,5 @@ Once you have run your tests, you can view the test execution along with logs. Y
 
 ## Additional Links
 
-- [Advanced Configuration for Capabilities](/support/docs/desired-capabilities-in-appium/)
+- [Advanced Configuration for Capabilities](https://www.testmuai.com/support/docs/desired-capabilities-in-appium/)
 - [Automation Capabilities Generator](https://www.testmuai.com/capabilities-generator/)

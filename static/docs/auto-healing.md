@@ -6,7 +6,7 @@ The TestMu AI Auto Healing feature for Selenium testing automatically recovers f
 
 ## Enabling Auto Healing
 
-Pass the `autoHeal: true` capability in your WebDriver configuration to enable this feature. For the full set of options you can combine with it, see the [Selenium automation capabilities](/support/docs/selenium-automation-capabilities/).
+Pass the `autoHeal: true` capability in your WebDriver configuration to enable this feature. For the full set of options you can combine with it, see the [Selenium automation capabilities](https://www.testmuai.com/support/docs/selenium-automation-capabilities/).
 
 ```js
 const capability = {
@@ -278,10 +278,10 @@ The Auto Healing feature enhances your test suite, but it does not replace good 
 
 ## Related Docs
 
-- [Playwright Auto Healing](/support/docs/playwright-auto-healing/):Auto-heal for Playwright web automation tests
-- [Smart Heal for Appium](/support/docs/smart-heal-appium/):AI-powered self-healing for mobile app automation on real devices
-- [Auto Healing in HyperExecute](/support/docs/hyperexecute-auto-healing/):Auto-heal for tests executed via HyperExecute
-- [Auto-Heal in KaneAI](/support/docs/kaneai-auto-heal/):AI-native auto-heal with natural language understanding for KaneAI-authored tests
+- [Playwright Auto Healing](https://www.testmuai.com/support/docs/playwright-auto-healing/):Auto-heal for Playwright web automation tests
+- [Smart Heal for Appium](https://www.testmuai.com/support/docs/smart-heal-appium/):AI-powered self-healing for mobile app automation on real devices
+- [Auto Healing in HyperExecute](https://www.testmuai.com/support/docs/hyperexecute-auto-healing/):Auto-heal for tests executed via HyperExecute
+- [Auto-Heal in KaneAI](https://www.testmuai.com/support/docs/kaneai-auto-heal/):AI-native auto-heal with natural language understanding for KaneAI-authored tests
 
 > If you have any questions, please feel free to let us know. Our experts are always available on **chat** to help you out with any roadblock regarding our product. Happy testing!
 
@@ -289,6 +289,6 @@ The Auto Healing feature enhances your test suite, but it does not replace good 
 
 Continue with these related guides:
 
-- [SmartWait](/support/docs/smart-wait/)
-- [Debugging Options](/support/docs/debugging-options/)
-- [Selenium Automation Capabilities](/support/docs/selenium-automation-capabilities/)
+- [SmartWait](https://www.testmuai.com/support/docs/smart-wait/)
+- [Debugging Options](https://www.testmuai.com/support/docs/debugging-options/)
+- [Selenium Automation Capabilities](https://www.testmuai.com/support/docs/selenium-automation-capabilities/)

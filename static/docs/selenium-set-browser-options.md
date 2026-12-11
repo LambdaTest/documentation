@@ -83,4 +83,4 @@ ltOptions.put("w3c", true);
 browserOptions.setCapability("LT:Options", ltOptions);
 ```
 
-For a detailed guide on IE Mode testing, see [Test in IE Mode on Edge](/support/docs/ie-mode-on-edge/).
+For a detailed guide on IE Mode testing, see [Test in IE Mode on Edge](https://www.testmuai.com/support/docs/ie-mode-on-edge/).

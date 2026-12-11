@@ -102,9 +102,9 @@ Inside the interactive TUI, enter `/sync` after reviewing the files. This actual
 
 ## Review Files in Either UI
 
-Use `rook ui --local` from this workspace to browse its agents and runs, then open a run's scenario and choose **Request**, **Response**, **Verdict**, or **Artefacts** in the **Evidence** panel. The local UI reads saved records, including unsynchronized work and `--local` runs, but does not list every file in the directory tree above. Keep that tree intact when moving an approved evidence bundle. See the [earlier layout](/support/docs/rook-web-ui/#earlier-local-ui) if your CLI has the old files list.
+Use `rook ui --local` from this workspace to browse its agents and runs, then open a run's scenario and choose **Request**, **Response**, **Verdict**, or **Artefacts** in the **Evidence** panel. The local UI reads saved records, including unsynchronized work and `--local` runs, but does not list every file in the directory tree above. Keep that tree intact when moving an approved evidence bundle. See the [earlier layout](https://www.testmuai.com/support/docs/rook-web-ui/#earlier-local-ui) if your CLI has the old files list.
 
-Use `rook ui` for the hosted Web UI's uploaded versions and run artifacts. Local edits are not visible there until synchronized, and `--local` runs (named `--test` before 0.1.29) keep their evidence local. Since 0.1.20, a synchronized agent's local runs are listed with their totals only, under **Local runs** (**Test runs** before 0.1.29). Hosted IDs may differ from run-directory IDs; use the UI's links instead of constructing URLs. See the [local and hosted walkthrough](/support/docs/rook-web-ui/#choose-your-ui).
+Use `rook ui` for the hosted Web UI's uploaded versions and run artifacts. Local edits are not visible there until synchronized, and `--local` runs (named `--test` before 0.1.29) keep their evidence local. Since 0.1.20, a synchronized agent's local runs are listed with their totals only, under **Local runs** (**Test runs** before 0.1.29). Hosted IDs may differ from run-directory IDs; use the UI's links instead of constructing URLs. See the [local and hosted walkthrough](https://www.testmuai.com/support/docs/rook-web-ui/#choose-your-ui).
 
 ### Local UI: Browse the Scenario's Files {#local-ui-example}
 
@@ -116,7 +116,7 @@ Open **run → scenario → Evidence → Artefacts** for additional uploaded fil
 
 ## Related Documentation
 
-- [Concepts and data model](/support/docs/rook-concepts/)
-- [Architecture](/support/docs/rook-architecture/)
-- [Environment and secrets](/support/docs/rook-environment-and-secrets/)
-- [Verdicts and reports](/support/docs/agent-assurance-results-and-evidence/)
+- [Concepts and data model](https://www.testmuai.com/support/docs/rook-concepts/)
+- [Architecture](https://www.testmuai.com/support/docs/rook-architecture/)
+- [Environment and secrets](https://www.testmuai.com/support/docs/rook-environment-and-secrets/)
+- [Verdicts and reports](https://www.testmuai.com/support/docs/agent-assurance-results-and-evidence/)

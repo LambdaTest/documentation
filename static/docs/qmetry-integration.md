@@ -56,8 +56,8 @@ For each test executed overthe TestMu AI platform, you can view logs, [mark bugs
 
 ## Running QMetry Tests on HyperExecute
 
-If you have completed the QMetry setup above, you can also run your QMetry test scripts on [HyperExecute](/support/docs/getting-started-with-hyperexecute/) for faster, parallelized test execution. HyperExecute supports the QMetry framework and its native reporting, so your existing QMetry test suite can be executed at scale without any changes to your test scripts.
+If you have completed the QMetry setup above, you can also run your QMetry test scripts on [HyperExecute](https://www.testmuai.com/support/docs/getting-started-with-hyperexecute/) for faster, parallelized test execution. HyperExecute supports the QMetry framework and its native reporting, so your existing QMetry test suite can be executed at scale without any changes to your test scripts.
 
-To get started, create a [HyperExecute Project](/support/docs/hyperexecute-projects/) connected to your repository containing the QMetry test scripts, configure your [HyperExecute YAML](/support/docs/hyperexecute-yaml-parameters/), and trigger the job via the [CLI](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/) or a [Workflow](/support/docs/hyperexecute-workflows/).
+To get started, create a [HyperExecute Project](https://www.testmuai.com/support/docs/hyperexecute-projects/) connected to your repository containing the QMetry test scripts, configure your [HyperExecute YAML](https://www.testmuai.com/support/docs/hyperexecute-yaml-parameters/), and trigger the job via the [CLI](https://www.testmuai.com/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/) or a [Workflow](https://www.testmuai.com/support/docs/hyperexecute-workflows/).
 
 > Congrats! You have successfully integrated the QMetry app with your TestMu AI account and ran your test cases over the TestMu AI's cloud based Seleniunm Grid. If you come across any doubts or questions, reach out to us via our **24/7 chat support** or mail us at [support@testmuai.com](mailto:support@testmuai.com). Happy testing! 🙂

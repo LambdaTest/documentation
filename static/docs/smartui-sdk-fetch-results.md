@@ -316,11 +316,11 @@ npx smartui capture urlTest.json --config config.json --fetch-results results.js
 
 ## Additional Resources
 
-- [Comprehensive Troubleshooting Guide](/support/docs/smartui-troubleshooting-guide)
-- [CLI Documentation](/support/docs/smartui-cli)
-- [CLI Exec Commands](/support/docs/smartui-cli-exec)
-- [Baseline Management](/support/docs/smartui-baseline-management)
-- [Running Your First Project](/support/docs/smartui-running-your-first-project)
+- [Comprehensive Troubleshooting Guide](https://www.testmuai.com/support/docs/smartui-troubleshooting-guide)
+- [CLI Documentation](https://www.testmuai.com/support/docs/smartui-cli)
+- [CLI Exec Commands](https://www.testmuai.com/support/docs/smartui-cli-exec)
+- [Baseline Management](https://www.testmuai.com/support/docs/smartui-baseline-management)
+- [Running Your First Project](https://www.testmuai.com/support/docs/smartui-running-your-first-project)
 - [SmartUI API Documentation](https://www.testmuai.com/support/api-doc/)
 - [SmartUI Reporter Tool](https://smartui-reporter.netlify.app/)
 - [SmartUI API Swagger Documentation](https://swagger-api-support.lambdatest.com/smartui/index.html#/Fetch%20Build%20Screenshots)

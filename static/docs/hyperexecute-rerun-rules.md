@@ -3,7 +3,7 @@
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
 **Reference page**
-This is the deep-dive reference for how HyperExecute decides whether a job can be rerun, how much of it can be rerun, and what warnings the Rerun dialog shows. For the step-by-step walkthrough on using the Rerun button, see [Rerun Failed Tests on HyperExecute](/support/docs/hyperexecute-rerun-failed-tests/).
+This is the deep-dive reference for how HyperExecute decides whether a job can be rerun, how much of it can be rerun, and what warnings the Rerun dialog shows. For the step-by-step walkthrough on using the Rerun button, see [Rerun Failed Tests on HyperExecute](https://www.testmuai.com/support/docs/hyperexecute-rerun-failed-tests/).
 
 Rerun has three independent outcomes, not one. The **Re-Run** button may be hidden, the **Failed & Non Executed Scenarios** option may be disabled so only **All Scenarios** can be chosen, or the dialog may show a warning you need to act on. The same checks apply whether the dialog is just previewing or you have clicked **Rerun**, so the dialog never offers a scope that is then rejected on submit. This page documents every rule the Rerun dialog can emit.
 
@@ -42,7 +42,7 @@ Each row below is a property of the job itself. Any one of them is enough on its
 | Triggered by KaneAI | Rerun it from KaneAI. |
 | Job ran without a project | A rerun needs the original job's project to fetch the suite from Git. Jobs that ran outside any project (for example, a CLI job that did not set a project) cannot be rerun from the dashboard. Run the suite again from within a project. |
 | Project deleted | A rerun belongs to the original project; if that project is gone, start the suite in a current one. |
-| Tunnel opened by the CLI on the submitting machine | A rerun cannot reopen that tunnel. Run again from the CLI, or use a [named tunnel](/support/docs/hyperexecute-how-to-configure-tunnel/). |
+| Tunnel opened by the CLI on the submitting machine | A rerun cannot reopen that tunnel. Run again from the CLI, or use a [named tunnel](https://www.testmuai.com/support/docs/hyperexecute-how-to-configure-tunnel/). |
 | `globalPre` or `globalPost` with `mode: local` | Those steps run on the machine that started the job, which a rerun cannot reach. Run again from the CLI. |
 | Not from Git | Rerun fetches the suite again from Git. A job that did not run from a Git repository cannot be fetched again. |
 | Uncommitted local changes at submit time | The exact code the job ran on is not reproducible. Commit or stash and run again. |
@@ -149,7 +149,7 @@ You can raise or lower this before clicking **Rerun**. The maximum is your organ
 ## Known gap
 
 **When this gap applies**
-This affects CLI jobs where `tunnel: true` opened an ephemeral tunnel on the machine that submitted the job. Jobs that used a [named tunnel](/support/docs/hyperexecute-how-to-configure-tunnel/), that used no tunnel at all, or that ran on-prem are not affected.
+This affects CLI jobs where `tunnel: true` opened an ephemeral tunnel on the machine that submitted the job. Jobs that used a [named tunnel](https://www.testmuai.com/support/docs/hyperexecute-how-to-configure-tunnel/), that used no tunnel at all, or that ran on-prem are not affected.
 
 The CLI generates a random tunnel name, starts the tunnel locally and submits the job with `tunnel: false` plus that name in the configuration. Because the stored configuration shows `tunnel: false`, Rerun does not catch this. The job is admitted, the rerun starts, and it then fails about three minutes later with:
 
@@ -169,6 +169,6 @@ If you hit this, run the job again from the CLI, or switch the job to a named tu
 
 ## Related
 
-- [Rerun Failed Tests on HyperExecute](/support/docs/hyperexecute-rerun-failed-tests/) - the step-by-step user walkthrough.
-- [Workflows in HyperExecute](/support/docs/hyperexecute-workflows/) - scheduling jobs on a cadence.
-- [Global Policies in HyperExecute](/support/docs/hyperexecute-global-policies/) - org-level rules applied to each job.
+- [Rerun Failed Tests on HyperExecute](https://www.testmuai.com/support/docs/hyperexecute-rerun-failed-tests/) - the step-by-step user walkthrough.
+- [Workflows in HyperExecute](https://www.testmuai.com/support/docs/hyperexecute-workflows/) - scheduling jobs on a cadence.
+- [Global Policies in HyperExecute](https://www.testmuai.com/support/docs/hyperexecute-global-policies/) - org-level rules applied to each job.

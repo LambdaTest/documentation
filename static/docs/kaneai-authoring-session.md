@@ -18,7 +18,7 @@ This model is the same across Desktop Web, Mobile Web, and Mobile App authoring,
 
 The device or browser is being brought up and your application is being installed or loaded. This happens when you start a session and again after you use [Reset Session](#resume-and-reset-session). It is transient — nothing is interactive while it lasts, and the session moves on automatically once the environment is ready.
 
-If you selected a variable environment before starting the session, the session is locked to it from this point. Every `{{environment.X}}` variable resolves from that environment until the session ends. See [Select an Environment for an Authoring Session](/support/docs/kane-ai-using-variables/#select-an-environment-for-an-authoring-session).
+If you selected a variable environment before starting the session, the session is locked to it from this point. Every `{{environment.X}}` variable resolves from that environment until the session ends. See [Select an Environment for an Authoring Session](https://www.testmuai.com/support/docs/kane-ai-using-variables/#select-an-environment-for-an-authoring-session).
 
 ### Authoring Steps
 
@@ -85,7 +85,7 @@ These are different things and only one of them sets the Error flag.
 | **Error** | The agent could not execute the step on the application. | Session goes to Paused with the Error flag. |
 | **Assertion failure** | The step ran, but its check returned false. | The step's configured failure condition applies. The Error flag is **not** set. |
 
-See [Failure Conditions](/support/docs/kaneai-failure-conditions/) for how to choose what an assertion failure should do.
+See [Failure Conditions](https://www.testmuai.com/support/docs/kaneai-failure-conditions/) for how to choose what an assertion failure should do.
 
 ## The Cursor
 
@@ -166,7 +166,7 @@ A module is a labelled group of ordinary steps, not a single unit. Its steps are
 | Immediately after the module | Yes | Below the module, outside it |
 | Between the module's internal steps | Yes | Inside the module, at that point |
 
-Adding or editing steps inside a module updates the module and creates a new module version, following normal [module versioning](/support/docs/kaneai-modules-versions-and-enhancement/). A module cannot contain another module.
+Adding or editing steps inside a module updates the module and creates a new module version, following normal [module versioning](https://www.testmuai.com/support/docs/kaneai-modules-versions-and-enhancement/). A module cannot contain another module.
 
 ### Cursor and generative instructions
 
@@ -307,7 +307,7 @@ Code generation needs a step to have run at least once — that is how the agent
 
 The requirement is per step, not per run. A test whose steps all ran, but in separate runs rather than one continuous pass, still has everything code generation needs. This is the out-of-sync case: inserting a step above executed ones saves the test as **Unverified**, because it never completed as a single flow, yet code is still generated because every individual step has executed. The save modal states this, so you can tell it apart from an Unverified test that produces nothing.
 
-The save state is not the same thing as the state of the generated code. Once a test saves as Ready and code is produced, the **Code** tab tracks that code through its own states. See [Code Generation](/support/docs/kane-ai-automation-code-generation/) for those.
+The save state is not the same thing as the state of the generated code. Once a test saves as Ready and code is produced, the **Code** tab tracks that code through its own states. See [Code Generation](https://www.testmuai.com/support/docs/kane-ai-automation-code-generation/) for those.
 
 ## The Steps Panel
 
@@ -317,7 +317,7 @@ Two counts sit directly above the step list in both Authoring Steps and Paused: 
 
 Multi-select is available only while the session is Paused. Each step shows a checkbox and a select-all checkbox sits in the panel header. Selecting one or more steps replaces the counts row with a toolbar showing how many are selected, along with two actions:
 
-- **Create Module** — wraps the selected steps into a new module. The selection must be contiguous, with no gaps, and must not already be inside a conditional block, loop, module, or generative instruction. If it does not qualify, an explanation tells you why. This creates a module the same way the standard [Create Module](/support/docs/kane-ai-modules/) flow does.
+- **Create Module** — wraps the selected steps into a new module. The selection must be contiguous, with no gaps, and must not already be inside a conditional block, loop, module, or generative instruction. If it does not qualify, an explanation tells you why. This creates a module the same way the standard [Create Module](https://www.testmuai.com/support/docs/kane-ai-modules/) flow does.
 - **Delete** — removes all selected steps in one action.
 
 Checkboxes do not appear in Authoring Steps, Running, or Setting up, and any selection is dropped when you leave Paused. Selecting steps is independent of the cursor — ticking a checkbox does not move it.
@@ -357,7 +357,7 @@ While the session is in Authoring Steps, interacting directly with your applicat
 | Mobile app on iOS | Supported |
 | Mobile browser | Supported |
 
-On platforms where capture is not supported, build the test with natural language instructions and slash commands. For gesture-level detail, limitations, and use cases, see [Manual Interaction](/support/docs/kaneai-manual-interaction/).
+On platforms where capture is not supported, build the test with natural language instructions and slash commands. For gesture-level detail, limitations, and use cases, see [Manual Interaction](https://www.testmuai.com/support/docs/kaneai-manual-interaction/).
 
 ## Messages You May See
 
@@ -413,7 +413,7 @@ No. Those run as a whole through the **Run block** control on the block header. 
 
 ### What is the difference between an error and a failed assertion?
 
-An error means the agent could not execute the step at all, and it sets the Error flag. A failed assertion means the step ran but its check returned false, which follows the [failure condition](/support/docs/kaneai-failure-conditions/) you configured and does not set the flag.
+An error means the agent could not execute the step at all, and it sets the Error flag. A failed assertion means the step ran but its check returned false, which follows the [failure condition](https://www.testmuai.com/support/docs/kaneai-failure-conditions/) you configured and does not set the flag.
 
 ### Why is my application back at the start after Reset Session?
 
@@ -421,13 +421,13 @@ Reset Session reinstalls the application, so it comes up fresh. Steps that had a
 
 ## Related Guides
 
-- [Manual Interaction](/support/docs/kaneai-manual-interaction/)
-- [Conditional Logic](/support/docs/kaneai-conditional-logic/)
-- [While Loops](/support/docs/kaneai-while-loops/)
-- [Modules](/support/docs/kane-ai-modules/)
-- [Failure Conditions](/support/docs/kaneai-failure-conditions/)
-- [Code Generation](/support/docs/kane-ai-automation-code-generation/)
-- [Rename Steps](/support/docs/kaneai-rename-instructions/)
-- [Advanced Settings](/support/docs/kaneai-advanced-settings/)
-- [Variables and Environments](/support/docs/kane-ai-using-variables/)
-- [Error Handling](/support/docs/error-handling-kaneai/)
+- [Manual Interaction](https://www.testmuai.com/support/docs/kaneai-manual-interaction/)
+- [Conditional Logic](https://www.testmuai.com/support/docs/kaneai-conditional-logic/)
+- [While Loops](https://www.testmuai.com/support/docs/kaneai-while-loops/)
+- [Modules](https://www.testmuai.com/support/docs/kane-ai-modules/)
+- [Failure Conditions](https://www.testmuai.com/support/docs/kaneai-failure-conditions/)
+- [Code Generation](https://www.testmuai.com/support/docs/kane-ai-automation-code-generation/)
+- [Rename Steps](https://www.testmuai.com/support/docs/kaneai-rename-instructions/)
+- [Advanced Settings](https://www.testmuai.com/support/docs/kaneai-advanced-settings/)
+- [Variables and Environments](https://www.testmuai.com/support/docs/kane-ai-using-variables/)
+- [Error Handling](https://www.testmuai.com/support/docs/error-handling-kaneai/)

@@ -168,10 +168,10 @@ npx smartui upload <directoryName>  --buildName "Sample Build Name"
 
 ## Additional Resources
 
-- [Comprehensive Troubleshooting Guide](/support/docs/smartui-troubleshooting-guide)
-- [CLI Documentation](/support/docs/smartui-cli)
-- [CLI Exec Commands](/support/docs/smartui-cli-exec)
-- [Environment Variables](/support/docs/smartui-cli-env-variables)
-- [Baseline Management](/support/docs/smartui-baseline-management)
-- [Running Your First Project](/support/docs/smartui-running-your-first-project)
+- [Comprehensive Troubleshooting Guide](https://www.testmuai.com/support/docs/smartui-troubleshooting-guide)
+- [CLI Documentation](https://www.testmuai.com/support/docs/smartui-cli)
+- [CLI Exec Commands](https://www.testmuai.com/support/docs/smartui-cli-exec)
+- [Environment Variables](https://www.testmuai.com/support/docs/smartui-cli-env-variables)
+- [Baseline Management](https://www.testmuai.com/support/docs/smartui-baseline-management)
+- [Running Your First Project](https://www.testmuai.com/support/docs/smartui-running-your-first-project)
 - [SmartUI API Documentation](https://www.testmuai.com/support/api-doc/)

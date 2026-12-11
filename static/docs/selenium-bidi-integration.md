@@ -50,7 +50,7 @@ npm install
 ### Step 2: Set Up Your Credentials
 
 1. Create a `.env` file in the root folder of your project.
-2. Add your TestMu AI [Username and Access Key](/support/docs/using-environment-variables-for-authentication-credentials/) in place of `<YOUR_USERNAME>` and `<YOUR_ACCESS_KEY>`.
+2. Add your TestMu AI [Username and Access Key](https://www.testmuai.com/support/docs/using-environment-variables-for-authentication-credentials/) in place of `<YOUR_USERNAME>` and `<YOUR_ACCESS_KEY>`.
 
 ```yaml
 LT_USERNAME = <YOUR_USERNAME>

@@ -28,4 +28,4 @@ This document provides guidelines on managing access to KaneAI and Test Manager 
 **Step 1 :** Locate the user from the User List.
 **Step 2 :** You can select multiple users or for individual users click on the **...** button.
 **Step 3 :** Click **Revoke License** to remove access.
-> The freed-up license will be available for reassignment. To assign it to another user, follow the [Assigning a License to a User](/support/docs/kaneai-test-manager-access-management/#assigning-a-license-to-a-user) steps.
+> The freed-up license will be available for reassignment. To assign it to another user, follow the [Assigning a License to a User](https://www.testmuai.com/support/docs/kaneai-test-manager-access-management/#assigning-a-license-to-a-user) steps.

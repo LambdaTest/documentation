@@ -156,7 +156,7 @@ Runs using a **project token** may show the **project creator**. Use the intende
 
 ## Related Docs
 
-- [Layout Comparison in SmartUI SDK](/support/docs/smartui-layout-testing/) (SDK `smartuiSnapshot` path, different from Hooks).
-- [Smart Ignore](/support/docs/smartui-smartignore/)
-- [SmartUI SDK Config Options](/support/docs/smartui-sdk-config-options/)
-- [Troubleshooting Guide](/support/docs/smartui-troubleshooting-guide/)
+- [Layout Comparison in SmartUI SDK](https://www.testmuai.com/support/docs/smartui-layout-testing/) (SDK `smartuiSnapshot` path, different from Hooks).
+- [Smart Ignore](https://www.testmuai.com/support/docs/smartui-smartignore/)
+- [SmartUI SDK Config Options](https://www.testmuai.com/support/docs/smartui-sdk-config-options/)
+- [Troubleshooting Guide](https://www.testmuai.com/support/docs/smartui-troubleshooting-guide/)

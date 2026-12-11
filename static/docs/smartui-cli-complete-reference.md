@@ -444,9 +444,9 @@ smartui storybook [options] <url|directory>
 | `--force-rebuild` | | Force rebuild of existing build | `false` |
 | `--buildName <string>` | | Build name for pipeline | Random |
 | `--env <prod\|stage>` | | Runtime environment | `prod` |
-| `--fail-on [policy]` | | Exit with code `4` when the build breaks a policy: `none`, `unreviewed`, `changes` or `rejected`. No value means `unreviewed`. Also set by `SMARTUI_FAIL_ON` or `failOn` in the config. Version `1.3.0` or later. See [CI Gating and Exit Codes](/support/docs/smartui-storybook-ci-gating/) | `none` |
+| `--fail-on [policy]` | | Exit with code `4` when the build breaks a policy: `none`, `unreviewed`, `changes` or `rejected`. No value means `unreviewed`. Also set by `SMARTUI_FAIL_ON` or `failOn` in the config. Version `1.3.0` or later. See [CI Gating and Exit Codes](https://www.testmuai.com/support/docs/smartui-storybook-ci-gating/) | `none` |
 | `--fetch-results [filename]` | | Write the build results to a JSON file. Version `1.3.0` or later | `results.json` |
-| `--only-changed` | | Capture only the stories that changes since the baseline build can affect, and copy the others from the baseline build. Static builds made with `--stats-json` only. Also set by `onlyChanged` in the config. Version `1.4.0` or later. See [Capture Only Changed Stories](/support/docs/smartui-storybook-only-changed/) | `false` |
+| `--only-changed` | | Capture only the stories that changes since the baseline build can affect, and copy the others from the baseline build. Static builds made with `--stats-json` only. Also set by `onlyChanged` in the config. Version `1.4.0` or later. See [Capture Only Changed Stories](https://www.testmuai.com/support/docs/smartui-storybook-only-changed/) | `false` |
 
 **Examples:**
 ```bash
@@ -757,7 +757,7 @@ npx smartui capture urls.json --config config.json --fetch-results results.json
 
 **Alternative**: Fetch results via [SmartUI API](https://swagger-api-support.lambdatest.com/smartui/index.html#/Fetch%20Build%20Screenshots)
 
-For detailed steps, see [Fetch Results Documentation](/support/docs/smartui-sdk-fetch-results/#using-smartui-reporter-tool).
+For detailed steps, see [Fetch Results Documentation](https://www.testmuai.com/support/docs/smartui-sdk-fetch-results/#using-smartui-reporter-tool).
 
 **URL Grouping for Large Test Suites**
 
@@ -798,7 +798,7 @@ npx smartui capture kitchens/urls.json --config config.json
 - **Single Project**: Unified dashboard, cross-section analysis, shared configs
 - **Separate Projects**: Complete isolation, independent workflows, different configs
 
-For detailed guidance, see [SmartUI Capture Onboarding with HyperExecute](/support/docs/hyperexecute-smart-ui-capture-onboarding/#11-url-grouping-strategies-for-large-test-suites).
+For detailed guidance, see [SmartUI Capture Onboarding with HyperExecute](https://www.testmuai.com/support/docs/hyperexecute-smart-ui-capture-onboarding/#11-url-grouping-strategies-for-large-test-suites).
 
 ## Troubleshooting
 
@@ -843,10 +843,10 @@ npx smartui capture urls.json --config .smartui.json
 
 ## Additional Resources
 
-- [SmartUI CLI Documentation](/support/docs/smartui-cli)
-- [CLI Exec Commands](/support/docs/smartui-cli-exec)
-- [CLI Upload](/support/docs/smartui-cli-upload)
-- [Environment Variables](/support/docs/smartui-cli-env-variables)
-- [Storybook Integration](/support/docs/smart-ui-storybook)
-- [Configuration Options](/support/docs/smartui-sdk-config-options)
-- [Troubleshooting Guide](/support/docs/smartui-troubleshooting-guide)
+- [SmartUI CLI Documentation](https://www.testmuai.com/support/docs/smartui-cli)
+- [CLI Exec Commands](https://www.testmuai.com/support/docs/smartui-cli-exec)
+- [CLI Upload](https://www.testmuai.com/support/docs/smartui-cli-upload)
+- [Environment Variables](https://www.testmuai.com/support/docs/smartui-cli-env-variables)
+- [Storybook Integration](https://www.testmuai.com/support/docs/smart-ui-storybook)
+- [Configuration Options](https://www.testmuai.com/support/docs/smartui-sdk-config-options)
+- [Troubleshooting Guide](https://www.testmuai.com/support/docs/smartui-troubleshooting-guide)

@@ -34,7 +34,7 @@ All screenshots and video recordings from test sessions are stored in the Galler
 
 The **IP Geolocation** feature allows you to emulate website and mobile experiences from 180+ countries using local IP addresses. This enables you to test localized elements like pricing, languages, and product offerings. With IP Geolocation activated, you can verify that your app's traffic is coming from a particular country, facilitating thorough global testing.
 
-Check out our detailed support documentation to know more about the [IP Geolocation](/support/docs/list-of-supported-locales/) feature.
+Check out our detailed support documentation to know more about the [IP Geolocation](https://www.testmuai.com/support/docs/list-of-supported-locales/) feature.
 
 ### GPS Location
 
@@ -48,11 +48,11 @@ With TestMu AI's **Network Throttling**, you can test mobile applications across
 
 You can simulate these network environments using either pre-defined profiles or by creating custom network profiles to suit your needs.
 
-Check out our detailed support documentation to know more about the [Network Throttling](/support/docs/app-auto-network-throttling/) feature.
+Check out our detailed support documentation to know more about the [Network Throttling](https://www.testmuai.com/support/docs/app-auto-network-throttling/) feature.
 
 ### iOS Settings
 
-With the **iOS settings**, you can enable the Accessibility Testing. It focuses on ensuring that applications and web content are usable by individuals with different abilities. Learn in detailed way about [Accessibility in iOS devices.](/support/docs/accessibility-settings-ios)
+With the **iOS settings**, you can enable the Accessibility Testing. It focuses on ensuring that applications and web content are usable by individuals with different abilities. Learn in detailed way about [Accessibility in iOS devices.](https://www.testmuai.com/support/docs/accessibility-settings-ios)
 
 ### Device Controls
 

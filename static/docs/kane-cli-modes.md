@@ -144,7 +144,7 @@ The customer-facing flags accepted by `kane-cli run`:
 | `--headless` | Run Chrome in headless mode. | Off |
 | `--max-steps <n>` | Maximum agent steps. | `30` |
 | `--timeout <seconds>` | Kill the run after N seconds. | None |
-| `--url <url>` | Start URL for the run. Overrides the configured `default_url`; bare domains are normalized to `https://`. See [Default start URL](/support/docs/kane-cli-configuration/). | Config `default_url` |
+| `--url <url>` | Start URL for the run. Overrides the configured `default_url`; bare domains are normalized to `https://`. See [Default start URL](https://www.testmuai.com/support/docs/kane-cli-configuration/). | Config `default_url` |
 | `--allow-missing-url` | Non-TTY only: proceed from the browser's current page instead of failing when no start URL resolves (a provided `--url` is still used). | Off |
 | `--cdp-endpoint <url>` | Connect to an existing Chrome via CDP. | None |
 | `--ws-endpoint <url>` | Connect to a Playwright WebSocket endpoint (e.g. TestmuAI `wss://`). | None |
@@ -156,7 +156,7 @@ The customer-facing flags accepted by `kane-cli run`:
 | `--username <user>` | Basic auth username (skip OAuth). | None |
 | `--access-key <key>` | Basic auth access key (skip OAuth). | None |
 | `--mode <name>` | Run mode: `action` (strict) or `testing` (lenient). | Config value, otherwise `testing` |
-| `--bug-detection <mode>` | Detect product bugs while authoring: `off`, `stop` (halt the run on a confirmed bug), or `continue` (record it and keep going). Overrides `config set-bug-detection`. See [Configuration](/support/docs/kane-cli-configuration/). | Config value, otherwise `off` |
+| `--bug-detection <mode>` | Detect product bugs while authoring: `off`, `stop` (halt the run on a confirmed bug), or `continue` (record it and keep going). Overrides `config set-bug-detection`. See [Configuration](https://www.testmuai.com/support/docs/kane-cli-configuration/). | Config value, otherwise `off` |
 | `--agent` | Plain NDJSON output, no colors or UI. | Off |
 | `--code-export` | Generate code export after upload. | Off |
 | `--code-language <lang>` | Code export language (currently `python`). | `python` |
@@ -173,11 +173,11 @@ Every `{{name}}` in the objective must have a value before the run starts. A nam
 
 `reason` is `value_missing` (the key exists in `file`, with no value) or `not_declared` (the key is in no file, and `suggested_file` is where to add it). Names an earlier step stores, and the `{{smart.*}}`, `{{environment.*}}`, `{{secrets.*}}` and `{{totp.*}}` namespaces, are never checked.
 
-For variables and context file behavior, see [Variables and context](/support/docs/kane-cli-variables-and-context/). For code export and the run mode toggle, see [Configuration](/support/docs/kane-cli-configuration/).
+For variables and context file behavior, see [Variables and context](https://www.testmuai.com/support/docs/kane-cli-variables-and-context/). For code export and the run mode toggle, see [Configuration](https://www.testmuai.com/support/docs/kane-cli-configuration/).
 
 ### Mobile runs
 
-By default a run targets the **desktop** browser (Chrome), so every example above is unchanged. On macOS Apple Silicon you can instead point a run at a virtual mobile device on this machine: an `emulator` (a virtual Android device) or a `simulator` (a virtual iOS device). Every mobile run needs an app under test. From any other machine, run a saved mobile suite on the cloud grid with [`testrun run --remote`](/support/docs/kane-cli-remote-execution/).
+By default a run targets the **desktop** browser (Chrome), so every example above is unchanged. On macOS Apple Silicon you can instead point a run at a virtual mobile device on this machine: an `emulator` (a virtual Android device) or a `simulator` (a virtual iOS device). Every mobile run needs an app under test. From any other machine, run a saved mobile suite on the cloud grid with [`testrun run --remote`](https://www.testmuai.com/support/docs/kane-cli-remote-execution/).
 
 ```bash
 # desktop (default): nothing changes for web runs
@@ -198,7 +198,7 @@ The mobile run flags:
 
 In the interactive TUI, a first run offers a Desktop / Emulator / Simulator chooser, and you can switch targets at any time with `/mobile` and `/desktop`. Run `/doctor` to check mobile tooling and devices.
 
-For setup (Xcode or Android Studio, `kane-cli login`, and `kane-cli doctor --target emulator|simulator --install`) and the app formats each target accepts, see [Mobile testing](/support/docs/kane-cli-mobile/).
+For setup (Xcode or Android Studio, `kane-cli login`, and `kane-cli doctor --target emulator|simulator --install`) and the app formats each target accepts, see [Mobile testing](https://www.testmuai.com/support/docs/kane-cli-mobile/).
 
 ### Output Streams
 
@@ -249,13 +249,13 @@ Below the summary, Kane CLI prints any of the following links:
 | `TestCase` | The test case detail page in TestMu AI Test Manager |
 | `CodeExport` | The local directory containing generated code (when code export is enabled) |
 
-Modern terminals render these as clickable hyperlinks. For details on what each link leads to, see [Test Manager integration](/support/docs/kane-cli-tms-integration/).
+Modern terminals render these as clickable hyperlinks. For details on what each link leads to, see [Test Manager integration](https://www.testmuai.com/support/docs/kane-cli-tms-integration/).
 
-The run is also captured as a sealed [evidence pack](/support/docs/kane-cli-evidence/) — screenshots, per-step console/network logs, and failure records. In a terminal, kane-cli offers to open it in the browser viewer; in agent or non-interactive runs it prints a one-line `evidence: view locally with …` hint to stderr instead.
+The run is also captured as a sealed [evidence pack](https://www.testmuai.com/support/docs/kane-cli-evidence/) — screenshots, per-step console/network logs, and failure records. In a terminal, kane-cli offers to open it in the browser viewer; in agent or non-interactive runs it prints a one-line `evidence: view locally with …` hint to stderr instead.
 
 ### Feedback Prompt
 
-After the result and links print, Kane CLI prompts you to rate the session with thumbs up or thumbs down. Use the left and right arrow keys to choose, Enter to submit, or Esc to skip. See [Test Manager Integration](/support/docs/kane-cli-tms-integration/) for details.
+After the result and links print, Kane CLI prompts you to rate the session with thumbs up or thumbs down. Use the left and right arrow keys to choose, Enter to submit, or Esc to skip. See [Test Manager Integration](https://www.testmuai.com/support/docs/kane-cli-tms-integration/) for details.
 
 ## Agent Mode
 
@@ -273,6 +273,6 @@ With `--agent`:
 
 This mode is how Claude Code, Codex CLI, and Gemini CLI consume Kane CLI results. The agent reads the NDJSON stream, parses the final `run_end` event, and presents results to you.
 
-See [Agent Mode](/support/docs/kane-cli-agent-mode/) for the full event schema and parsing guide.
+See [Agent Mode](https://www.testmuai.com/support/docs/kane-cli-agent-mode/) for the full event schema and parsing guide.
 
 Always combine `--agent` with `--headless` in non-interactive environments to prevent display server errors.

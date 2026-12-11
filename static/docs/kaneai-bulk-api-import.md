@@ -10,7 +10,7 @@ Open the import wizard from the `/API` command in the instruction input. The wiz
 
 Each imported request becomes an editable API step. If you select header assertions, KaneAI adds separate assertion steps immediately after each API step. You can combine these steps with UI interactions in the same test.
 
-For creating an individual request or pasting a cURL command, see [API Testing](/support/docs/kane-ai-api-testing/).
+For creating an individual request or pasting a cURL command, see [API Testing](https://www.testmuai.com/support/docs/kane-ai-api-testing/).
 
 ## Before you begin
 
@@ -97,7 +97,7 @@ Total steps = API steps + assertion steps
 
 For example, 12 APIs with two selected headers create 24 assertion steps, for a total of 36 steps. These counts depend on your selections.
 
-A passing header check does not establish that the API returned a successful status or the expected response body. An error response can also include Content-Type or Cache-Control. Add checks for the response values your test requires using [API Response Assertions](/support/docs/kaneai-api-response-assertions/).
+A passing header check does not establish that the API returned a successful status or the expected response body. An error response can also include Content-Type or Cache-Control. Add checks for the response values your test requires using [API Response Assertions](https://www.testmuai.com/support/docs/kaneai-api-response-assertions/).
 
 ### 6. Review and import
 
@@ -123,7 +123,7 @@ Review the imported steps and their response variables. You can edit individual 
 | Issue | What to check |
 | --- | --- |
 | The file cannot be parsed. | Confirm it is a supported collection or specification, with valid JSON or YAML, rather than an arbitrary JSON file. |
-| A request reaches the wrong endpoint. | Check the mapped base URL and other reused values. Use the [API Console](/support/docs/kane-ai-api-testing/#8-inspecting-api-requests-in-the-console) to inspect the resolved request. |
+| A request reaches the wrong endpoint. | Check the mapped base URL and other reused values. Use the [API Console](https://www.testmuai.com/support/docs/kane-ai-api-testing/#8-inspecting-api-requests-in-the-console) to inspect the resolved request. |
 | A request returns an authentication error. | Review its Authorization and Headers settings, variable values, and any authentication skipped during import. |
 | An API returns an error while its header assertion passes. | Inspect the status and body. Header presence alone does not validate the business outcome. |
 | A header assertion fails on some APIs. | Confirm those endpoints return the selected header and value. Bulk header checks apply to every imported request; edit individual assertions where needed. |
@@ -137,10 +137,10 @@ Review the imported steps and their response variables. You can edit individual 
 
 ## Related resources
 
-- [API Testing](/support/docs/kane-ai-api-testing/)
-- [API Response Assertions](/support/docs/kaneai-api-response-assertions/)
-- [Using Variables](/support/docs/kane-ai-using-variables/)
-- [Secrets](/support/docs/kane-ai-secrets/)
-- [Network Logs Assertions](/support/docs/kane-ai-network-assertions/)
+- [API Testing](https://www.testmuai.com/support/docs/kane-ai-api-testing/)
+- [API Response Assertions](https://www.testmuai.com/support/docs/kaneai-api-response-assertions/)
+- [Using Variables](https://www.testmuai.com/support/docs/kane-ai-using-variables/)
+- [Secrets](https://www.testmuai.com/support/docs/kane-ai-secrets/)
+- [Network Logs Assertions](https://www.testmuai.com/support/docs/kane-ai-network-assertions/)
 
 > _Have any feedback or request? Reach out to us via support@testmuai.com and we would be happy to hear from you._

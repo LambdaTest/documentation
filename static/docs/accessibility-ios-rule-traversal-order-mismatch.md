@@ -32,6 +32,6 @@ Screen reader users build a mental model of a screen from the order in which its
 
 ## Related docs
 
-- [Meaningful Sequence](/support/docs/accessibility-ios-rule-meaningful-sequence/)
-- [iOS Rule Repository](/support/docs/accessibility-ios-rule-repository/)
-- [Accessibility Issue Remediation Guide](/support/docs/accessibility-issue-remediation-guide/)
+- [Meaningful Sequence](https://www.testmuai.com/support/docs/accessibility-ios-rule-meaningful-sequence/)
+- [iOS Rule Repository](https://www.testmuai.com/support/docs/accessibility-ios-rule-repository/)
+- [Accessibility Issue Remediation Guide](https://www.testmuai.com/support/docs/accessibility-issue-remediation-guide/)

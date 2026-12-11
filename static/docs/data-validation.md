@@ -13,10 +13,10 @@ You declare read-only API lookups and the facts each one is authoritative for. A
 
 ## Prerequisites
 
-- A **Chat** agent in TestMu AI. See [Run a Chat Agent Test](/support/docs/chat-agent/#run-a-chat-agent-test).
+- A **Chat** agent in TestMu AI. See [Run a Chat Agent Test](https://www.testmuai.com/support/docs/chat-agent/#run-a-chat-agent-test).
 - A read-only API endpoint (GET or POST) that returns the authoritative values as JSON. It can be public, authenticated, or reachable through a TestMu AI tunnel.
 - The facts your agent states that you want checked, such as prices, statuses, dates, or quantities.
-- A [test profile](/support/docs/agent-features-and-metrics/#test-suites-and-test-profiles) that carries the identifiers your lookups need, such as an order ID or customer ID, when they vary per scenario.
+- A [test profile](https://www.testmuai.com/support/docs/agent-features-and-metrics/#test-suites-and-test-profiles) that carries the identifiers your lookups need, such as an order ID or customer ID, when they vary per scenario.
 
 ## Create a Data Validation Config
 
@@ -188,6 +188,6 @@ Expand a criterion to see its evidence: the transcript quote, **Agent stated** n
 
 ## Related TestMu AI Guides
 
-- See how to [test a chat agent](/support/docs/chat-agent/) step by step.
-- See how to [connect a chat agent over its API](/support/docs/chat-agent-api-integration/).
-- See [every feature and metric by agent type](/support/docs/agent-features-and-metrics/).
+- See how to [test a chat agent](https://www.testmuai.com/support/docs/chat-agent/) step by step.
+- See how to [connect a chat agent over its API](https://www.testmuai.com/support/docs/chat-agent-api-integration/).
+- See [every feature and metric by agent type](https://www.testmuai.com/support/docs/agent-features-and-metrics/).

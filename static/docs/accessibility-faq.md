@@ -12,7 +12,7 @@ Yes, we provide screen reader support:
 - **macOS:** VoiceOver.
 - **Android:** TalkBack.
 
-See [Screen Reader Overview](/support/docs/screen-reader-on-accessibility/) for setup and usage details.
+See [Screen Reader Overview](https://www.testmuai.com/support/docs/screen-reader-on-accessibility/) for setup and usage details.
 
 ## Which browsers are supported?
 Our accessibility testing tools are optimized for **Chromium-based** browsers, **version 90 and above**. This includes **Google Chrome, Microsoft Edge, and other Chromium-based browsers**. Using the latest version ensures the best compatibility and performance with our tools.
@@ -45,7 +45,7 @@ Our system uses a proprietary algorithm to assign severity statuses to accessibi
 This nuanced approach helps you prioritize your accessibility improvements effectively.
 
 ## What frameworks are supported for web automation?
-Accessibility Automation supports Selenium, Cypress (v9 and v10+), Playwright, WebdriverIO, TestNG, JUnit 5, NUnit (C#), Robot Framework, and Cucumber (Java). All of these can also run on HyperExecute. See [Accessibility Automation](/support/docs/accessibility-automation/) for the full list.
+Accessibility Automation supports Selenium, Cypress (v9 and v10+), Playwright, WebdriverIO, TestNG, JUnit 5, NUnit (C#), Robot Framework, and Cucumber (Java). All of these can also run on HyperExecute. See [Accessibility Automation](https://www.testmuai.com/support/docs/accessibility-automation/) for the full list.
 
 ## Can I share the dashboard link with anyone?
 Yes, you can share dashboard links with anyone within your organization. However, for security reasons, access is limited to members of your organization to protect potentially sensitive information about your web applications.
@@ -63,31 +63,31 @@ The number of parallel automated accessibility tests you can run depends on the 
 ## Can I run tests on mobile apps?
 Yes. Mobile app accessibility testing is supported through:
 
-- **App Scanner (Manual):** Interactive screen-by-screen scanning on real devices. See [Accessibility App Scanner](/support/docs/accessibility-app-scanner/).
-- **Native App Automation:** Automated accessibility checks via Appium during test execution. See [Native App Automation](/support/docs/accessibility-native-app-automation-test/).
-- **KaneAI:** Insert accessibility scan instructions into KaneAI-authored mobile test flows. See [KaneAI Mobile Accessibility](/support/docs/kaneai-mobile-app-accessibility/).
+- **App Scanner (Manual):** Interactive screen-by-screen scanning on real devices. See [Accessibility App Scanner](https://www.testmuai.com/support/docs/accessibility-app-scanner/).
+- **Native App Automation:** Automated accessibility checks via Appium during test execution. See [Native App Automation](https://www.testmuai.com/support/docs/accessibility-native-app-automation-test/).
+- **KaneAI:** Insert accessibility scan instructions into KaneAI-authored mobile test flows. See [KaneAI Mobile Accessibility](https://www.testmuai.com/support/docs/kaneai-mobile-app-accessibility/).
 
 Mobile web browser accessibility testing through automation is not currently supported.
 
 ## Can I schedule accessibility scans for native mobile apps?
-No. [Test Scheduling](/support/docs/accessibility-test-scheduling/) is supported on **desktop only**. Scheduled scans run against websites and web apps on desktop browsers, and native Android or iOS apps cannot be added to a scheduled scan.
+No. [Test Scheduling](https://www.testmuai.com/support/docs/accessibility-test-scheduling/) is supported on **desktop only**. Scheduled scans run against websites and web apps on desktop browsers, and native Android or iOS apps cannot be added to a scheduled scan.
 
 To cover a mobile app, use one of the mobile surfaces instead:
 
-- **App Scanner (Manual):** [Accessibility App Scanner](/support/docs/accessibility-app-scanner/)
-- **Native App Automation:** [Native App Automation](/support/docs/accessibility-native-app-automation-test/)
+- **App Scanner (Manual):** [Accessibility App Scanner](https://www.testmuai.com/support/docs/accessibility-app-scanner/)
+- **Native App Automation:** [Native App Automation](https://www.testmuai.com/support/docs/accessibility-native-app-automation-test/)
 
 ## Can I exclude specific rules or rule categories from a scan?
 Yes, on every surface, and the exclusion is applied **before** the scan runs, so an excluded rule never appears in the findings or the score.
 
-- **Web automation (Selenium, Playwright):** pass `accessibility.excludeRules` and `accessibility.excludeRuleCategories` as capabilities. See [Rule and Category Exclusion for Web Accessibility Automation](/support/docs/accessibility-web-automation-rule-exclusion/).
-- **DevTools and scheduled scans:** use the **Evaluation Rules** panel. See [Rule and Category Exclusion in DevTools and Scheduled Scans](/support/docs/accessibility-devtools-rule-exclusion/).
-- **Mobile apps (Appium and the manual App Scanner):** pass the same two capabilities, or use the category checkbox in the App Scanner. See [Rule and Category Exclusion for Mobile App Accessibility](/support/docs/accessibility-mobile-rule-exclusion/).
+- **Web automation (Selenium, Playwright):** pass `accessibility.excludeRules` and `accessibility.excludeRuleCategories` as capabilities. See [Rule and Category Exclusion for Web Accessibility Automation](https://www.testmuai.com/support/docs/accessibility-web-automation-rule-exclusion/).
+- **DevTools and scheduled scans:** use the **Evaluation Rules** panel. See [Rule and Category Exclusion in DevTools and Scheduled Scans](https://www.testmuai.com/support/docs/accessibility-devtools-rule-exclusion/).
+- **Mobile apps (Appium and the manual App Scanner):** pass the same two capabilities, or use the category checkbox in the App Scanner. See [Rule and Category Exclusion for Mobile App Accessibility](https://www.testmuai.com/support/docs/accessibility-mobile-rule-exclusion/).
 
-If the exclusions remove every rule in scope, an automation session is rejected at creation, and the DevTools and scheduler panels refuse to save the selection. To suppress a single finding after a scan instead, use [Hide and Restore Issues](/support/docs/accessibility-hide-restore-issues/).
+If the exclusions remove every rule in scope, an automation session is rejected at creation, and the DevTools and scheduler panels refuse to save the selection. To suppress a single finding after a scan instead, use [Hide and Restore Issues](https://www.testmuai.com/support/docs/accessibility-hide-restore-issues/).
 
 ## Do you support accessibility testing for PDFs?
-Yes. PDF Accessibility Scanning is available as part of the Accessibility product. See [PDF Accessibility Scanning](/support/docs/accessibility-pdf-accessibility-scanning/) for details on supported capabilities and how to use this feature.
+Yes. PDF Accessibility Scanning is available as part of the Accessibility product. See [PDF Accessibility Scanning](https://www.testmuai.com/support/docs/accessibility-pdf-accessibility-scanning/) for details on supported capabilities and how to use this feature.
 
 ## How many pages can be scanned for accessibility in a workflow scan?
 There is currently no limitation on the number of pages that can be scanned in a workflow scan. This allows you to:

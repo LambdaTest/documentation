@@ -31,5 +31,5 @@ Keyboard and screen-reader users move focus to explore the page before deciding 
 
 ## Related docs
 
-- [Web Rule Repository](/support/docs/accessibility-web-rule-repository/)
-- [Accessibility Issue Remediation Guide](/support/docs/accessibility-issue-remediation-guide/)
+- [Web Rule Repository](https://www.testmuai.com/support/docs/accessibility-web-rule-repository/)
+- [Accessibility Issue Remediation Guide](https://www.testmuai.com/support/docs/accessibility-issue-remediation-guide/)

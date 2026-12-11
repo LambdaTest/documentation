@@ -19,7 +19,7 @@ This guide covers the **SmartUI Hooks** approach, where you pass SmartUI capabil
 **SmartUI SDK:**
 - Requires `npx smartui exec -- <your-test-command>`
 - Used for Java SDK and CLI-based projects
-- See [SmartUI Appium Java SDK](/support/docs/smartui-appium-java-sdk) for SDK approach
+- See [SmartUI Appium Java SDK](https://www.testmuai.com/support/docs/smartui-appium-java-sdk) for SDK approach
 
 ## Prerequisites
 
@@ -1050,14 +1050,14 @@ public class BaseClassWebhook {
 
 ## Next Steps
 
-- Learn about [SmartUI Appium Hooks](/support/docs/smartui-appium-hooks) for detailed mobile testing guide
-- Check the [SmartUI Troubleshooting Guide](/support/docs/smartui-troubleshooting-guide/) for common issues
+- Learn about [SmartUI Appium Hooks](https://www.testmuai.com/support/docs/smartui-appium-hooks) for detailed mobile testing guide
+- Check the [SmartUI Troubleshooting Guide](https://www.testmuai.com/support/docs/smartui-troubleshooting-guide/) for common issues
 - Review [GitLab CI/CD Documentation](https://docs.gitlab.com/ee/ci/) for advanced pipeline configuration
 
 ## Related Documentation
 
-- [SmartUI with GitLab](/support/docs/smartui-with-gitlab) - General GitLab integration guide
-- [SmartUI Appium Hooks](/support/docs/smartui-appium-hooks) - Mobile testing with Appium Hooks
-- [SmartUI Mobile Testing Overview](/support/docs/smartui-appium-sdk) - Mobile testing frameworks overview
-- [SmartUI Project Settings](/support/docs/smartui-project-settings) - Configure SmartUI projects
-- [GitHub App Integration](/support/docs/smartui-github-app-integration) - Similar integration pattern for GitHub
+- [SmartUI with GitLab](https://www.testmuai.com/support/docs/smartui-with-gitlab) - General GitLab integration guide
+- [SmartUI Appium Hooks](https://www.testmuai.com/support/docs/smartui-appium-hooks) - Mobile testing with Appium Hooks
+- [SmartUI Mobile Testing Overview](https://www.testmuai.com/support/docs/smartui-appium-sdk) - Mobile testing frameworks overview
+- [SmartUI Project Settings](https://www.testmuai.com/support/docs/smartui-project-settings) - Configure SmartUI projects
+- [GitHub App Integration](https://www.testmuai.com/support/docs/smartui-github-app-integration) - Similar integration pattern for GitHub

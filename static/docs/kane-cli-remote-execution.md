@@ -2,12 +2,12 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-`kane-cli testrun run --remote` dispatches a suite of `_test.md` files to TestMu AI **HyperExecute** instead of running it on your machine. The grid provisions the runtime, runs every member, and streams the job back to your terminal: one job, one exit code, one sealed [evidence pack](/support/docs/kane-cli-evidence/), and the same recordings and evidence you get from a run on your own machine.
+`kane-cli testrun run --remote` dispatches a suite of `_test.md` files to TestMu AI **HyperExecute** instead of running it on your machine. The grid provisions the runtime, runs every member, and streams the job back to your terminal: one job, one exit code, one sealed [evidence pack](https://www.testmuai.com/support/docs/kane-cli-evidence/), and the same recordings and evidence you get from a run on your own machine.
 
 Remote runs cover both kinds of test:
 
 - **Web suites** run on **Chrome on a HyperExecute macOS runner**, with no Chrome on your machine or CI runner, headless by construction, and `--parallel N` spreads the members across N grid runners.
-- **Mobile suites** (`target: emulator` or `target: simulator`) run on a **virtual Android emulator or iOS simulator on a HyperExecute macOS host**, so you can author and run mobile tests **from any machine**: Linux, Windows, Intel Macs, or a Mac without Xcode or Android Studio. The [macOS Apple Silicon requirement](/support/docs/kane-cli-mobile/) applies only to mobile runs on your own machine.
+- **Mobile suites** (`target: emulator` or `target: simulator`) run on a **virtual Android emulator or iOS simulator on a HyperExecute macOS host**, so you can author and run mobile tests **from any machine**: Linux, Windows, Intel Macs, or a Mac without Xcode or Android Studio. The [macOS Apple Silicon requirement](https://www.testmuai.com/support/docs/kane-cli-mobile/) applies only to mobile runs on your own machine.
 
 ```bash
 kane-cli plugin install remote-execution                                          # once
@@ -16,7 +16,7 @@ kane-cli testrun run tests/app/ --remote --device-name "Pixel 7" --os-version 14
 kane-cli testrun run tests/ios/ --remote --device-name "iPhone 15" --os-version 17.5
 ```
 
-`--remote` is not the same as `--ws-endpoint` or `--cdp-endpoint`. Those attach a **remote browser** to a run that still executes on your machine (`kane-cli run`, `kane-cli testmd run`). `--remote` moves the **whole suite** to the grid: kane-cli itself runs there, and nothing but Node and the plugin is needed locally. To attach a Browser Cloud browser to a single run instead, see [Run Kane CLI Tests on Browser Cloud](/support/docs/browser-cloud-kane-cli/).
+`--remote` is not the same as `--ws-endpoint` or `--cdp-endpoint`. Those attach a **remote browser** to a run that still executes on your machine (`kane-cli run`, `kane-cli testmd run`). `--remote` moves the **whole suite** to the grid: kane-cli itself runs there, and nothing but Node and the plugin is needed locally. To attach a Browser Cloud browser to a single run instead, see [Run Kane CLI Tests on Browser Cloud](https://www.testmuai.com/support/docs/browser-cloud-kane-cli/).
 
 ## Prerequisites
 
@@ -32,7 +32,7 @@ The project and folder the run uploads to are the ones configured on your profil
 
 ## How a remote run works
 
-1. **Preflight, then remote preflight.** The normal `testrun` plan is built (one organisation, one project, see [Preflight](/support/docs/kane-cli-testrun/#preflight)); then kane-cli checks the selection can be **one grid job** ([What one job can hold](#what-one-job-can-hold)) and, for mobile, resolves the device against the grid catalog. Anything wrong stops here, nothing is dispatched, exit `2`.
+1. **Preflight, then remote preflight.** The normal `testrun` plan is built (one organisation, one project, see [Preflight](https://www.testmuai.com/support/docs/kane-cli-testrun/#preflight)); then kane-cli checks the selection can be **one grid job** ([What one job can hold](#what-one-job-can-hold)) and, for mobile, resolves the device against the grid catalog. Anything wrong stops here, nothing is dispatched, exit `2`.
 2. **Payload.** The current directory is zipped (respecting `.gitignore`) and uploaded with a generated job definition. The dispatch leaves `.hyperexecute/`, `hyperexecute-cli.log` and `.updatedhyperexecute.yaml` in that directory: add them to `.gitignore`, they are not inputs.
 3. **On the grid** (a macOS runner): a pre-step installs kane-cli and logs in with your credentials and project; for mobile it installs the device tooling and boots the device. Then **each member runs as its own `kane-cli testmd run`**, headless, exactly as it would on your machine. A member with recordings replays them, a member without authors on the grid.
 4. **Back to you.** The job streams progress and the dashboard link to your terminal. When it ends, the members' `output-<stem>/` recordings and the sealed evidence pack are downloaded into your project, the pack is published to Test Manager, and the suite summary and exit code are the same as a local `testrun`.
@@ -92,7 +92,7 @@ Each row is a device **name** plus the **OS versions** it ships with. Address on
 |---|---|
 | `--device-name "<name>"` | The name exactly as the catalog prints it (`"Pixel 7"`, `"iPhone 15"`). Validated before dispatch |
 | `--os-version <v>` | The OS version (`14`, `17.5`). On its own, it means any catalog device running that version |
-| `device_name:` or `os_version:` in a `_test.md` | Per-test defaults, used when the flags are absent. See [Mobile target](/support/docs/kane-cli-testmd/#mobile-target) |
+| `device_name:` or `os_version:` in a `_test.md` | Per-test defaults, used when the flags are absent. See [Mobile target](https://www.testmuai.com/support/docs/kane-cli-testmd/#mobile-target) |
 
 If you pass neither, kane-cli picks a catalog default for the platform and prints it on the device line. Read it before relying on it.
 
@@ -143,7 +143,7 @@ Every reason arrives with the offending paths, both in the terminal and as a `re
 
 ## When a remote run fails
 
-- **A member failed or broke** (exit `1`): read it like any other failure. `output-<stem>/Result.md` names the failing step and reason, and the evidence pack has the screenshots and logs. See [Debugging with a pack](/support/docs/kane-cli-troubleshooting/#debugging-a-failed-run-with-its-evidence-pack).
+- **A member failed or broke** (exit `1`): read it like any other failure. `output-<stem>/Result.md` names the failing step and reason, and the evidence pack has the screenshots and logs. See [Debugging with a pack](https://www.testmuai.com/support/docs/kane-cli-troubleshooting/#debugging-a-failed-run-with-its-evidence-pack).
 - **A member is `broken` with no steps** and nothing was published: the grid-side kane-cli refused before launching. Open the job link and read the scenario stage log. For mobile, the usual cause is an `APP…` id that belongs to a different organisation than the account running the job.
 - **Nothing was dispatched** (exit `2`): the printed reason is one of the preflight codes above, or `kane-cli plugin doctor remote-execution` shows what is missing (plugin, binary, login).
 
@@ -165,11 +165,11 @@ kane-cli testrun run tests/app/ --remote \
   --username "$LT_USERNAME" --access-key "$LT_ACCESS_KEY" --on-failure fail-fast
 ```
 
-Archive `.testmuai/evidence/*.evidence` as the build artifact. More pipeline shapes are in [CI/CD](/support/docs/kane-cli-cicd/).
+Archive `.testmuai/evidence/*.evidence` as the build artifact. More pipeline shapes are in [CI/CD](https://www.testmuai.com/support/docs/kane-cli-cicd/).
 
 ## For agents: NDJSON events
 
-In agent or non-TTY mode a remote run adds typed events around the normal `testrun_*` stream (see [For agents](/support/docs/kane-cli-testrun/#for-agents-ndjson-events)):
+In agent or non-TTY mode a remote run adds typed events around the normal `testrun_*` stream (see [For agents](https://www.testmuai.com/support/docs/kane-cli-testrun/#for-agents-ndjson-events)):
 
 | `type` | Payload | Notes |
 |---|---|---|
@@ -186,8 +186,8 @@ In agent or non-TTY mode a remote run adds typed events around the normal `testr
 
 ## Next Steps
 
-- [Batch Runs (testrun)](/support/docs/kane-cli-testrun/) for selection, preflight, flags and exit codes
-- [Mobile Testing](/support/docs/kane-cli-mobile/) for setup on your own machine, or skip it with `--remote`
-- [Writing test.md files](/support/docs/kane-cli-testmd/#mobile-target) for `target:`, `app:`, `device_name:` and `os_version:`
-- [Evidence Packs](/support/docs/kane-cli-evidence/) for what comes back and how to view it
-- [CI/CD](/support/docs/kane-cli-cicd/) for pipeline patterns, including runners with no Chrome
+- [Batch Runs (testrun)](https://www.testmuai.com/support/docs/kane-cli-testrun/) for selection, preflight, flags and exit codes
+- [Mobile Testing](https://www.testmuai.com/support/docs/kane-cli-mobile/) for setup on your own machine, or skip it with `--remote`
+- [Writing test.md files](https://www.testmuai.com/support/docs/kane-cli-testmd/#mobile-target) for `target:`, `app:`, `device_name:` and `os_version:`
+- [Evidence Packs](https://www.testmuai.com/support/docs/kane-cli-evidence/) for what comes back and how to view it
+- [CI/CD](https://www.testmuai.com/support/docs/kane-cli-cicd/) for pipeline patterns, including runners with no Chrome

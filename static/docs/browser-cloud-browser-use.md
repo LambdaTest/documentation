@@ -38,7 +38,7 @@ Pin the exact version. The Browser Use README asks for an exact pin because a ne
 
 ## Build a Browser Cloud CDP URL in Python
 
-Browser Cloud accepts Chrome DevTools Protocol (CDP) connections at `wss://cdp.lambdatest.com/puppeteer`. The session settings go in a `capabilities` query parameter as URL-encoded JSON, in the same format as the [Puppeteer capabilities](/support/docs/capabilities-for-puppeteer/). Each new connection to the URL starts a new session.
+Browser Cloud accepts Chrome DevTools Protocol (CDP) connections at `wss://cdp.lambdatest.com/puppeteer`. The session settings go in a `capabilities` query parameter as URL-encoded JSON, in the same format as the [Puppeteer capabilities](https://www.testmuai.com/support/docs/capabilities-for-puppeteer/). Each new connection to the URL starts a new session.
 
 Save this helper as `testmu_cdp.py`:
 
@@ -80,7 +80,7 @@ These `LT:Options` settings change the session:
 | `idleTimeout` | Seconds without a command before the session ends (default 300, maximum 1800) | `600` |
 | `tunnel`, `tunnelName` | Send traffic through a running tunnel to reach private sites | `True`, `"my-tunnel"` |
 
-[Capabilities for Puppeteer](/support/docs/capabilities-for-puppeteer/) lists every option and its allowed values.
+[Capabilities for Puppeteer](https://www.testmuai.com/support/docs/capabilities-for-puppeteer/) lists every option and its allowed values.
 
 ## Run a Browser Use Agent on a Cloud Browser
 
@@ -117,7 +117,7 @@ Always pass `browser=`. An `Agent` without it does not use Browser Cloud: browse
 
 ## Replay Each Browser Use Run's Video and Logs
 
-Each session appears on the [Web Automation Dashboard](https://automation.lambdatest.com/logs/) under the build name you set (`Browser Use` in `testmu_cdp.py`) and the session name you pass to `testmu_cdp_url()`. Open a session to replay its video and read the console, network and command logs. [Replay and Debug Sessions](/support/docs/browser-cloud-debugging/) explains each view.
+Each session appears on the [Web Automation Dashboard](https://automation.lambdatest.com/logs/) under the build name you set (`Browser Use` in `testmu_cdp.py`) and the session name you pass to `testmu_cdp_url()`. Open a session to replay its video and read the console, network and command logs. [Replay and Debug Sessions](https://www.testmuai.com/support/docs/browser-cloud-debugging/) explains each view.
 
 ## Keep One Cloud Browser Across Several Browser Use Runs
 
@@ -152,7 +152,7 @@ In our run the second agent started on the page the first one opened, and `brows
 
 ## Reach Localhost From Browser Use With a Tunnel
 
-A cloud browser reaches public URLs only. To let the agent open `localhost` or a staging server, start a TestMu AI tunnel on the machine that can reach the site, then add `"tunnel": True` and `"tunnelName": "<your tunnel name>"` to `LT:Options` in `testmu_cdp.py`. [Testing Locally Hosted Pages](/support/docs/testing-locally-hosted-pages/) shows how to start the tunnel.
+A cloud browser reaches public URLs only. To let the agent open `localhost` or a staging server, start a TestMu AI tunnel on the machine that can reach the site, then add `"tunnel": True` and `"tunnelName": "<your tunnel name>"` to `LT:Options` in `testmu_cdp.py`. [Testing Locally Hosted Pages](https://www.testmuai.com/support/docs/testing-locally-hosted-pages/) shows how to start the tunnel.
 
 ## Troubleshoot Browser Use Connections to Browser Cloud
 
@@ -167,8 +167,8 @@ A cloud browser reaches public URLs only. To let the agent open `localhost` or a
 
 ## Playwright, SDK and Capability Guides for Browser Cloud
 
-- [Playwright CLI and Playwright MCP on Browser Cloud](/support/docs/browser-cloud-playwright-cli-mcp/): connect coding agents to the same CDP endpoint.
-- [Connect to a Session](/support/docs/connect-to-session/): drive Browser Cloud from Node.js with the TestMu AI Browser SDK.
-- [Capabilities for Puppeteer](/support/docs/capabilities-for-puppeteer/): every option you can set in `LT:Options`.
+- [Playwright CLI and Playwright MCP on Browser Cloud](https://www.testmuai.com/support/docs/browser-cloud-playwright-cli-mcp/): connect coding agents to the same CDP endpoint.
+- [Connect to a Session](https://www.testmuai.com/support/docs/connect-to-session/): drive Browser Cloud from Node.js with the TestMu AI Browser SDK.
+- [Capabilities for Puppeteer](https://www.testmuai.com/support/docs/capabilities-for-puppeteer/): every option you can set in `LT:Options`.
 - [Set Up Browser Cloud in Your Coding Agent](https://www.testmuai.com/browser-cloud/agents/): the setup page written for coding agents.
 - [Browser Infrastructure for AI Agents](https://www.testmuai.com/blog/browser-infrastructure-for-ai-agents/): why agents need real, recorded browser sessions.

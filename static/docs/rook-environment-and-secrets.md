@@ -76,7 +76,7 @@ Public packages use ROOK_ENV=prod for the service behind the [hosted Web UI](htt
 
 ## Windows PowerShell Variables {#powershell}
 
-Complete [Windows installation](/support/docs/rook-installation/#windows) first. PowerShell sets process environment variables with `$env:`, rather than `export`:
+Complete [Windows installation](https://www.testmuai.com/support/docs/rook-installation/#windows) first. PowerShell sets process environment variables with `$env:`, rather than `export`:
 
 ```powershell
 $env:ROOK_ENV = 'prod'
@@ -142,11 +142,11 @@ Turn telemetry, including the terminal report, off for one process with `ROOK_TE
 
 The **local UI** (`rook ui --local`) reads workspace evidence on loopback without a hosted browser login. The **hosted Web UI** (`rook ui`) requires browser access to the chosen environment and project; its sign-in is separate from CLI credentials. `ROOK_ENV` selects the hosted environment, not a different target-agent endpoint or a remote data source for the local viewer.
 
-Requests, responses, and artifacts in either UI can contain sensitive target data even when profile YAML contains only variable references. Review evidence before upload or sharing; never expose the local server as a public report. See [both UI access paths](/support/docs/rook-web-ui/#choose-your-ui).
+Requests, responses, and artifacts in either UI can contain sensitive target data even when profile YAML contains only variable references. Review evidence before upload or sharing; never expose the local server as a public report. See [both UI access paths](https://www.testmuai.com/support/docs/rook-web-ui/#choose-your-ui).
 
 ### Local UI: Identify the Hook to Inspect {#local-ui-example}
 
-Open the agent's **Profiles** tab and expand the profile. Its inline YAML identifies the hook script and required variable names; the CommerceCare demo requires `COMMERCE_BASE_URL` and `DEMO_API_TOKEN`. These declarations do not show the stored values. Manage values in the CLI—there is no local UI secret editor. See the [earlier layout](/support/docs/rook-web-ui/#earlier-local-ui) if your CLI still shows the single-page viewer.
+Open the agent's **Profiles** tab and expand the profile. Its inline YAML identifies the hook script and required variable names; the CommerceCare demo requires `COMMERCE_BASE_URL` and `DEMO_API_TOKEN`. These declarations do not show the stored values. Manage values in the CLI—there is no local UI secret editor. See the [earlier layout](https://www.testmuai.com/support/docs/rook-web-ui/#earlier-local-ui) if your CLI still shows the single-page viewer.
 
 ### Hosted Web UI: Review Environment Requirements {#hosted-ui-example}
 
@@ -154,6 +154,6 @@ Open **Profiles**, expand the profile, and click **profile.yaml**. It records en
 
 ## Related Documentation
 
-- [Profiles and hooks](/support/docs/rook-profiles-and-hooks/)
-- [Workspace files](/support/docs/rook-workspace-files/)
-- [CLI variables and defaults](/support/docs/agent-assurance-command-reference/#structured-output-and-progress)
+- [Profiles and hooks](https://www.testmuai.com/support/docs/rook-profiles-and-hooks/)
+- [Workspace files](https://www.testmuai.com/support/docs/rook-workspace-files/)
+- [CLI variables and defaults](https://www.testmuai.com/support/docs/agent-assurance-command-reference/#structured-output-and-progress)

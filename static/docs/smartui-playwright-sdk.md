@@ -562,15 +562,15 @@ npm cache clean --force
 
 If you encounter issues not covered here:
 
-- Review the [SmartUI Configuration Options](/support/docs/smartui-sdk-config-options) documentation
-- Check [Handling Dynamic Data](/support/docs/smartui-handle-dynamic-data) for dynamic content issues
+- Review the [SmartUI Configuration Options](https://www.testmuai.com/support/docs/smartui-sdk-config-options) documentation
+- Check [Handling Dynamic Data](https://www.testmuai.com/support/docs/smartui-handle-dynamic-data) for dynamic content issues
 - Visit [TestMu AI Support](https://www.testmuai.com/support/docs/) for additional resources
 - Contact support at support@testmuai.com or use [24/7 Chat Support](https://www.testmuai.com/support/docs/)
 
 ## Additional Resources
 
-- [SmartUI Configuration Options](/support/docs/smartui-sdk-config-options)
-- [Handling Dynamic Data](/support/docs/smartui-handle-dynamic-data)
-- [Handling Lazy Loading](/support/docs/smartui-handle-lazy-loading)
-- [Running Your First Project](/support/docs/smartui-running-your-first-project)
+- [SmartUI Configuration Options](https://www.testmuai.com/support/docs/smartui-sdk-config-options)
+- [Handling Dynamic Data](https://www.testmuai.com/support/docs/smartui-handle-dynamic-data)
+- [Handling Lazy Loading](https://www.testmuai.com/support/docs/smartui-handle-lazy-loading)
+- [Running Your First Project](https://www.testmuai.com/support/docs/smartui-running-your-first-project)
 - [SmartUI API Documentation](https://www.testmuai.com/support/api-doc/)

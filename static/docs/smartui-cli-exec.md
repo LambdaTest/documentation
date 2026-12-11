@@ -212,18 +212,18 @@ Review the server logs for error messages.
 ### Getting Help
 
 If you encounter issues not covered here:
-- Review the [Comprehensive Troubleshooting Guide](/support/docs/smartui-troubleshooting-guide) for detailed solutions
-- Check [CLI Documentation](/support/docs/smartui-cli) for general CLI usage
+- Review the [Comprehensive Troubleshooting Guide](https://www.testmuai.com/support/docs/smartui-troubleshooting-guide) for detailed solutions
+- Check [CLI Documentation](https://www.testmuai.com/support/docs/smartui-cli) for general CLI usage
 - Visit [TestMu AI Support](https://www.testmuai.com/support/docs/) for additional resources
 - Contact support at support@testmuai.com or use [24/7 Chat Support](https://www.testmuai.com/support/docs/)
 
 ## Additional Resources
 
-- [Comprehensive Troubleshooting Guide](/support/docs/smartui-troubleshooting-guide)
-- [CLI Documentation](/support/docs/smartui-cli)
-- [CLI Upload](/support/docs/smartui-cli-upload)
-- [Environment Variables](/support/docs/smartui-cli-env-variables)
-- [Basic Authentication in SmartUI CLI](/support/docs/smartui-cli-basic-auth/)
-- [Custom Request Headers in SmartUI CLI](/support/docs/smartui-cli-request-headers/)
-- [Baseline Management](/support/docs/smartui-baseline-management)
-- [Running Your First Project](/support/docs/smartui-running-your-first-project)
+- [Comprehensive Troubleshooting Guide](https://www.testmuai.com/support/docs/smartui-troubleshooting-guide)
+- [CLI Documentation](https://www.testmuai.com/support/docs/smartui-cli)
+- [CLI Upload](https://www.testmuai.com/support/docs/smartui-cli-upload)
+- [Environment Variables](https://www.testmuai.com/support/docs/smartui-cli-env-variables)
+- [Basic Authentication in SmartUI CLI](https://www.testmuai.com/support/docs/smartui-cli-basic-auth/)
+- [Custom Request Headers in SmartUI CLI](https://www.testmuai.com/support/docs/smartui-cli-request-headers/)
+- [Baseline Management](https://www.testmuai.com/support/docs/smartui-baseline-management)
+- [Running Your First Project](https://www.testmuai.com/support/docs/smartui-running-your-first-project)

@@ -26,10 +26,10 @@ Users with low vision commonly increase Android's font-size setting (up to 200%)
 ## Remediation guidance
 
 - replace fixed-unit text sizes with scale-independent units so the accessibility font-scale takes effect — use `sp` for `android:textSize` instead of `dp` or `px`, and avoid setting a fixed text size on `TextView` / `Button` / `EditText`
-- test at the system's largest font-size setting and confirm no text clips or truncates (see [Non-Responsive Container Clips Text](/support/docs/accessibility-android-rule-non-responsive-container/) for the layout side of this)
+- test at the system's largest font-size setting and confirm no text clips or truncates (see [Non-Responsive Container Clips Text](https://www.testmuai.com/support/docs/accessibility-android-rule-non-responsive-container/) for the layout side of this)
 
 ## Related docs
 
-- [Non-Responsive Container Clips Text](/support/docs/accessibility-android-rule-non-responsive-container/)
-- [Android Rule Repository](/support/docs/accessibility-android-rule-repository/)
-- [Accessibility Issue Remediation Guide](/support/docs/accessibility-issue-remediation-guide/)
+- [Non-Responsive Container Clips Text](https://www.testmuai.com/support/docs/accessibility-android-rule-non-responsive-container/)
+- [Android Rule Repository](https://www.testmuai.com/support/docs/accessibility-android-rule-repository/)
+- [Accessibility Issue Remediation Guide](https://www.testmuai.com/support/docs/accessibility-issue-remediation-guide/)

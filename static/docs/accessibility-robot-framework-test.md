@@ -66,6 +66,6 @@ Then open the [Automation Dashboard](https://www.testmuai.com/login/?redirectTo=
 
 ## Related docs
 
-- [Accessibility Automation (Overview)](/support/docs/accessibility-automation/)
-- [Selenium](/support/docs/accessibility-automation-test/)
-- [Configure Accessibility Automation](/support/docs/accessibility-automation-settings/)
+- [Accessibility Automation (Overview)](https://www.testmuai.com/support/docs/accessibility-automation/)
+- [Selenium](https://www.testmuai.com/support/docs/accessibility-automation-test/)
+- [Configure Accessibility Automation](https://www.testmuai.com/support/docs/accessibility-automation-settings/)

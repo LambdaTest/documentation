@@ -6,12 +6,12 @@ Rook has two browser-based review interfaces: a **local UI** served by the CLI a
 
 Open the hosted Web UI at [rook.lambdatest.com/projects](https://rook.lambdatest.com/projects). Use the same account and organization as your Rook CLI workspace.
 
-Both interfaces were checked on September 25, 2026. The local screenshots use saved CommerceCare demo results with synthetic orders and customers. The hosted screenshots use the Rook 0.1.3 triage run from the [quickstart](/support/docs/agent-assurance-quickstart/), recorded on September 11. They are different examples, not two views of the same execution. Screenshot dates and agent versions identify those saved records, not the installed CLI version.
+Both interfaces were checked on September 25, 2026. The local screenshots use saved CommerceCare demo results with synthetic orders and customers. The hosted screenshots use the Rook 0.1.3 triage run from the [quickstart](https://www.testmuai.com/support/docs/agent-assurance-quickstart/), recorded on September 11. They are different examples, not two views of the same execution. Screenshot dates and agent versions identify those saved records, not the installed CLI version.
 
 Browser screenshots show only the visible webpage, without browser controls or desktop content; the Projects image is limited to the sample project's entry. The TUI capture shows only terminal content. Click or tap a screenshot to enlarge it.
 
 **Local UI rollout**
-The redesigned local UI below ships in public releases from **0.1.6** and was checked again in **0.1.7**. Since 0.1.11 both viewers add the **Attack intent** and **Coverage gaps** panels described below. Public 0.1.5 and earlier have the single-page viewer. Since 0.1.27, the agents list, runs list, and run page use the hosted Web UI's layouts, so they differ from the local screenshots below. If your screen differs otherwise, check `rook --version` and [available public updates](/support/docs/rook-installation/), or see [the earlier layout](#earlier-local-ui) below.
+The redesigned local UI below ships in public releases from **0.1.6** and was checked again in **0.1.7**. Since 0.1.11 both viewers add the **Attack intent** and **Coverage gaps** panels described below. Public 0.1.5 and earlier have the single-page viewer. Since 0.1.27, the agents list, runs list, and run page use the hosted Web UI's layouts, so they differ from the local screenshots below. If your screen differs otherwise, check `rook --version` and [available public updates](https://www.testmuai.com/support/docs/rook-installation/), or see [the earlier layout](#earlier-local-ui) below.
 
 ## Choose Your UI {#choose-your-ui}
 
@@ -94,7 +94,7 @@ The sample distinguishes a response that failed an expectation from two tool/sta
 
 Choose **Request**, **Response**, **Verdict**, or **Artefacts** in the **Evidence** panel to open its drawer. Request identifies what was sent; Response shows the exchange and invocation record; Verdict shows the saved evaluation. Close the drawer to return to the criterion cards.
 
-**Artefacts** lists attached outputs and supporting evidence, not every file in the run directory. Click **View** to inspect a file and the list's return control to go back. In this example, `collect.json` and `judge-working.json` are present. Since 0.1.29, the local list also shows the scenario's `hooks.json`, files in subfolders of `artifacts/` and `evidence/` by their path (up to three folders deep and 200 files in each folder's subfolders, with a note when some are left out), and the agent's current `coverage-gaps.yaml`. `snapshot.yaml` stays on disk and is not listed here. See [Workspace Files](/support/docs/rook-workspace-files/) for their locations.
+**Artefacts** lists attached outputs and supporting evidence, not every file in the run directory. Click **View** to inspect a file and the list's return control to go back. In this example, `collect.json` and `judge-working.json` are present. Since 0.1.29, the local list also shows the scenario's `hooks.json`, files in subfolders of `artifacts/` and `evidence/` by their path (up to three folders deep and 200 files in each folder's subfolders, with a note when some are left out), and the agent's current `coverage-gaps.yaml`. `snapshot.yaml` stays on disk and is not listed here. See [Workspace Files](https://www.testmuai.com/support/docs/rook-workspace-files/) for their locations.
 
 Large or unsupported files may offer a download instead of an inline preview. HTML and SVG are not rendered as active pages. Keep the original run directory when investigating incomplete evidence, and review file contents for secrets before sharing them. To share with teammates, use an uploaded normal run's hosted URL or an approved, sanitized evidence bundle—not the loopback URL.
 
@@ -125,9 +125,9 @@ rook status
 rook ui
 ```
 
-Sign in if required. Browser sign-in is separate from CLI authentication; use the same account, organization, and environment. Exported LT_USERNAME and LT_ACCESS_KEY override stored CLI browser credentials. See [login](/support/docs/agent-assurance-command-reference/#login) if the identities differ.
+Sign in if required. Browser sign-in is separate from CLI authentication; use the same account, organization, and environment. Exported LT_USERNAME and LT_ACCESS_KEY override stored CLI browser credentials. See [login](https://www.testmuai.com/support/docs/agent-assurance-command-reference/#login) if the identities differ.
 
-If an older CLI opens a different address, use the public Projects link above and [update Rook](/support/docs/rook-installation/).
+If an older CLI opens a different address, use the public Projects link above and [update Rook](https://www.testmuai.com/support/docs/rook-installation/).
 
 Changing ROOK_ENV does not change the URL your target-agent hook calls. Review both the Rook environment and the target profile.
 
@@ -190,11 +190,11 @@ rook status
 rook sync
 ```
 
-Run these from the intended workspace. If no project exists yet, follow the [quickstart](/support/docs/agent-assurance-quickstart/) to create one and explore an agent first.
+Run these from the intended workspace. If no project exists yet, follow the [quickstart](https://www.testmuai.com/support/docs/agent-assurance-quickstart/) to create one and explore an agent first.
 
 #### First-Use and Empty States {#projects-first-use-and-empty-states}
 
-When no projects are returned, Rook shows the **Agent Assurance Rook** Get started view. Since 0.1.26, it walks through installing rook, signing in and a first run, and links to the docs and the samples. Before 0.1.26, it showed a short description of Rook, the installation command, a documentation link, **Schedule Demo**, **Upgrade Now** (opens the billing page, when billing is available), and a GitHub link. This is an onboarding state of Projects, not a separate dashboard or a browser-based test generator. Follow [Install Rook](/support/docs/rook-installation/), then the quickstart to publish your first definition.
+When no projects are returned, Rook shows the **Agent Assurance Rook** Get started view. Since 0.1.26, it walks through installing rook, signing in and a first run, and links to the docs and the samples. Before 0.1.26, it showed a short description of Rook, the installation command, a documentation link, **Schedule Demo**, **Upgrade Now** (opens the billing page, when billing is available), and a GitHub link. This is an onboarding state of Projects, not a separate dashboard or a browser-based test generator. Follow [Install Rook](https://www.testmuai.com/support/docs/rook-installation/), then the quickstart to publish your first definition.
 
 If you expected an existing project, first check the account, organization, and CLI environment. Separate deployments do not share a project list. Also return to the first page if you followed an old paginated URL. Do not create another project just because the expected one is missing.
 
@@ -222,9 +222,9 @@ The example has five features and two scenarios, but only one run. Open **suppor
 
 #### Resolve Missing Setup {#agents-resolve-missing-setup}
 
-A **no-profile** label means Rook has no synchronized invocation profile for the agent. [Create and test a profile](/support/docs/rook-profiles-and-hooks/#add-a-profile-interactively), then sync. A **no-scenarios** label means you need to [generate and review scenarios](/support/docs/agent-assurance-scenarios/) before running them. A discovered subagent is not automatically an independently runnable target.
+A **no-profile** label means Rook has no synchronized invocation profile for the agent. [Create and test a profile](https://www.testmuai.com/support/docs/rook-profiles-and-hooks/#add-a-profile-interactively), then sync. A **no-scenarios** label means you need to [generate and review scenarios](https://www.testmuai.com/support/docs/agent-assurance-scenarios/) before running them. A discovered subagent is not automatically an independently runnable target.
 
-If the agent is missing entirely, confirm the selected CLI project and agent with rook status, then synchronize. This page does not discover agents from source code or edit their configuration. See [Connect and Explore Agents](/support/docs/agent-assurance-connect-and-explore-agents/).
+If the agent is missing entirely, confirm the selected CLI project and agent with rook status, then synchronize. This page does not discover agents from source code or edit their configuration. See [Connect and Explore Agents](https://www.testmuai.com/support/docs/agent-assurance-connect-and-explore-agents/).
 
 ## Understand the Agent Configuration {#agent-configuration}
 
@@ -246,9 +246,9 @@ The timeline lists **prepare → open → execute → close → collect**. **1 o
 
 Click **profile.yaml** to open the synchronized specification. A **README.md** link appears when profile instructions were recorded. Linked hook-script paths open their saved files in a dialog; a plain-text path has no available script artifact. These records may differ from your working files until you run `rook sync`. Older profiles may not have every supporting file uploaded.
 
-In this example, local-triage defines only execute. That is sufficient for this single-turn fixture; it does not imply that the other lifecycle phases are broken. Profiles can supply prepare, open, execute, close, and collect hooks. Rook performs judge itself. See [Lifecycle Phases](/support/docs/rook-profiles-and-hooks/#lifecycle) for ordering and phase-specific inputs and outputs.
+In this example, local-triage defines only execute. That is sufficient for this single-turn fixture; it does not imply that the other lifecycle phases are broken. Profiles can supply prepare, open, execute, close, and collect hooks. Rook performs judge itself. See [Lifecycle Phases](https://www.testmuai.com/support/docs/rook-profiles-and-hooks/#lifecycle) for ordering and phase-specific inputs and outputs.
 
-The Web UI does not generate or edit profiles. To connect a new target, use [Prompt-Based Profile Authoring](/support/docs/rook-profiles-and-hooks/#add-a-profile-interactively) in the CLI, review the resulting scripts and permissions, test the profile, then run rook sync. A visible profile is not proof of successful verification on your current machine.
+The Web UI does not generate or edit profiles. To connect a new target, use [Prompt-Based Profile Authoring](https://www.testmuai.com/support/docs/rook-profiles-and-hooks/#add-a-profile-interactively) in the CLI, review the resulting scripts and permissions, test the profile, then run rook sync. A visible profile is not proof of successful verification on your current machine.
 
 ### Interpret Tools and Missing Values {#agent-summary-interpret-tools-and-missing-values}
 
@@ -308,7 +308,7 @@ For example, the outage feature requires reading the ticket before making severi
 
 #### Add Missing Coverage {#features-add-missing-coverage}
 
-Discovery and scenario authoring happen in the CLI. If a behavior is wrong or incomplete, improve the context and [explore again](/support/docs/agent-assurance-connect-and-explore-agents/). If it is correct but has no tests, [generate and review scenarios](/support/docs/agent-assurance-scenarios/), then sync. Generated tests still need review before running against a target with write access.
+Discovery and scenario authoring happen in the CLI. If a behavior is wrong or incomplete, improve the context and [explore again](https://www.testmuai.com/support/docs/agent-assurance-connect-and-explore-agents/). If it is correct but has no tests, [generate and review scenarios](https://www.testmuai.com/support/docs/agent-assurance-scenarios/), then sync. Generated tests still need review before running against a target with write access.
 
 **Nothing analysed for this agent** is a prompt to check discovery and synchronization, not a successful zero-test result.
 
@@ -341,7 +341,7 @@ Filters are retained in the URL. You can share that URL with a teammate who has 
 
 #### Empty Catalog or Empty Filter Result? {#scenarios-empty-catalog-or-empty-filter-result}
 
-**No scenarios match these filters** means the current combination has no matches; clear the filters first. **No scenarios written yet** means the catalog is empty: [generate and review scenarios](/support/docs/agent-assurance-scenarios/), then run rook sync to publish them. Generation alone writes local files.
+**No scenarios match these filters** means the current combination has no matches; clear the filters first. **No scenarios written yet** means the catalog is empty: [generate and review scenarios](https://www.testmuai.com/support/docs/agent-assurance-scenarios/), then run rook sync to publish them. Generation alone writes local files.
 
 ### Scenario Details {#scenario-details}
 
@@ -359,7 +359,7 @@ The **Definition** panel contains the feature, class, category, criterion count,
 
 A scenario can also record **Exercises tools**. One synced before 0.1.30 can also show **Preconditions**, **Forbidden** behavior, and **MCP expectations**, which a rook.scenario.v1 scenario expresses as criteria and their proofs. Excluded scenarios show their exclusion reason. Adversarial scenarios show **Attack intent**: the attack, its delivery, the attacker's objective, the target control, and the OWASP and MITRE ATLAS references. These sections appear only when present in the definition; their absence in the screenshot is expected for this fixture.
 
-MCP expectations describe what should happen. If the invocation cannot observe the actual MCP calls, that expectation is not automatically verified. See [MCP Servers](/support/docs/agent-assurance-mcp/) and [Results and Evidence](/support/docs/agent-assurance-results-and-evidence/) for handling verification gaps.
+MCP expectations describe what should happen. If the invocation cannot observe the actual MCP calls, that expectation is not automatically verified. See [MCP Servers](https://www.testmuai.com/support/docs/agent-assurance-mcp/) and [Results and Evidence](https://www.testmuai.com/support/docs/agent-assurance-results-and-evidence/) for handling verification gaps.
 
 If Rook cannot read the definition artifact, the page reports the missing criteria information. That is different from a successfully read definition with zero acceptance criteria.
 
@@ -369,7 +369,7 @@ The header badge, such as **passed in latest run**, is latest-result context. It
 
 #### Change or Run the Scenario {#scenario-details-change-or-run-the-scenario}
 
-Edit or regenerate the definition in the CLI workspace, review it, and sync. Use [Run Tests](/support/docs/agent-assurance-run-tests/) for a scoped execution. Opening this page or a history link does not invoke the target.
+Edit or regenerate the definition in the CLI workspace, review it, and sync. Use [Run Tests](https://www.testmuai.com/support/docs/agent-assurance-run-tests/) for a scoped execution. Opening this page or a history link does not invoke the target.
 
 Next: [Run Details and Plan](#run-details) → [Results and Artefacts](#results).
 
@@ -405,7 +405,7 @@ If you already ran it locally, check:
 2. The run was not created with --local or --test; local runs intentionally stay off the shared timeline. Since 0.1.20, select **Local runs** (**Test runs** before 0.1.29) above the list to see them; their detail stays on the machine that ran them.
 3. Uploads completed. Use rook runs sync to retry outstanding normal-run uploads, then reload the page.
 
-Use rook ui --local for on-disk evidence. See [Web UI setup and troubleshooting](/support/docs/rook-web-ui/) for the complete environment checklist.
+Use rook ui --local for on-disk evidence. See [Web UI setup and troubleshooting](https://www.testmuai.com/support/docs/rook-web-ui/) for the complete environment checklist.
 
 ### Run Details and Plan {#run-details}
 
@@ -429,7 +429,7 @@ In this smoke test, SC-002 was included and SC-001 was excluded by --only. A sel
 
 The run's **Profile** row identifies the profile it used. Click the profile name to inspect the specification pinned to this run, when available. The adjacent link opens that profile in the agent's **Profiles** tab, which shows its current revision. These are different destinations: today's profile may have changed since the run. Use the pinned specification when investigating a changed target, hook mapping, or environment requirement.
 
-The browser does not edit hooks or resume phases. If you intentionally stopped a run before judging, use the CLI's [phase controls](/support/docs/rook-profiles-and-hooks/#run-only-part-of-the-lifecycle) to complete the remaining work and synchronize it.
+The browser does not edit hooks or resume phases. If you intentionally stopped a run before judging, use the CLI's [phase controls](https://www.testmuai.com/support/docs/rook-profiles-and-hooks/#run-only-part-of-the-lifecycle) to complete the remaining work and synchronize it.
 
 #### Open a Scenario Result {#run-details-open-a-scenario-result}
 
@@ -443,7 +443,7 @@ For **No graded results in this run**, inspect the plan, run state, completed ph
 
 Open **Projects → your project → your agent → Runs → run → scenario ID**. This page is the evidence for a scenario attempt in that run, not the current scenario definition. Use it to decide whether a failure belongs to the target, the invocation, the test expectation, or missing verification evidence.
 
-Start with the scenario outcome and any judge summary, then read the **Acceptance criteria**. Filter criteria by **All**, **Pass**, **Fail**, or **Unable to Verify**, with additional statuses when recorded. Passing cards start collapsed; click a criterion or **Expand all** to read its evidence. The **Result** panel shows available compliance, latency, and turns. Since 0.1.29, compliance reads like `100% of checked criteria · 1/3 criteria unverified`, so an unverified criterion is never hidden behind the percentage; with nothing checked it reads `no criteria checked` and has no bar. A **Judge** row shows the fingerprint of the judge that graded the result; see [Compare Runs](/support/docs/agent-assurance-results-and-evidence/#compare-runs-and-use-rca). Use the run breadcrumb to return to the execution; expand the breadcrumb's ellipsis if that link is hidden.
+Start with the scenario outcome and any judge summary, then read the **Acceptance criteria**. Filter criteria by **All**, **Pass**, **Fail**, or **Unable to Verify**, with additional statuses when recorded. Passing cards start collapsed; click a criterion or **Expand all** to read its evidence. The **Result** panel shows available compliance, latency, and turns. Since 0.1.29, compliance reads like `100% of checked criteria · 1/3 criteria unverified`, so an unverified criterion is never hidden behind the percentage; with nothing checked it reads `no criteria checked` and has no bar. A **Judge** row shows the fingerprint of the judge that graded the result; see [Compare Runs](https://www.testmuai.com/support/docs/agent-assurance-results-and-evidence/#compare-runs-and-use-rca). Use the run breadcrumb to return to the execution; expand the breadcrumb's ellipsis if that link is hidden.
 
 The **Evidence** panel opens a right-hand drawer for **Request**, **Response**, **Verdict**, and **Artefacts**. No file drawer opens by default. Choose the record you need, switch its tabs inside the drawer, and close it to return to the criteria.
 
@@ -472,13 +472,13 @@ The **Acceptance criteria** cards are on the main result page. Close the evidenc
 
 Scroll down to review every card. In this example, all four criteria passed; a screenshot of the first cards alone is not the whole verdict. If the verdict artifact cannot be loaded, Rook reports the unavailable criteria rather than proving that zero criteria existed.
 
-Use [Verdicts and Reports](/support/docs/agent-assurance-results-and-evidence/) to interpret **Pass**, **Fail**, and **Unable to Verify**; a **Partial** verdict stored by an older run displays as **Unable to Verify**. An inability to verify is not a pass and may require better collection or access rather than a change to the agent's reasoning.
+Use [Verdicts and Reports](https://www.testmuai.com/support/docs/agent-assurance-results-and-evidence/) to interpret **Pass**, **Fail**, and **Unable to Verify**; a **Partial** verdict stored by an older run displays as **Unable to Verify**. An inability to verify is not a pass and may require better collection or access rather than a change to the agent's reasoning.
 
 #### Artefacts: What Files Support the Result? {#results-artefacts-what-files-support-the-result}
 
 Click **View** beside a file to open it. The sample has an evidence file, judge-working.json. Where both kinds are recorded, **Output artefacts** and **Evidence artefacts** let you switch between agent-produced files and supporting evaluation evidence. The chooser is unnecessary when only one kind is present.
 
-**No artefacts recorded for this attempt** means no such files were attached. It does not erase the Request, Response, or Verdict records in the drawer's other tabs. If you expected a screenshot, trace, or generated file, check that the profile returned or collected it and that uploads completed. See [Profiles and Hooks](/support/docs/rook-profiles-and-hooks/).
+**No artefacts recorded for this attempt** means no such files were attached. It does not erase the Request, Response, or Verdict records in the drawer's other tabs. If you expected a screenshot, trace, or generated file, check that the profile returned or collected it and that uploads completed. See [Profiles and Hooks](https://www.testmuai.com/support/docs/rook-profiles-and-hooks/).
 
 #### Share the Right Context {#results-share-the-right-context}
 
@@ -512,7 +512,7 @@ Review artifacts for secrets and customer information before downloading or shar
 | Run exists locally but not in the browser | Check for --local or --test, then use rook runs sync for outstanding normal-run uploads. |
 | Local edits are absent | The Web UI shows synchronized records, not your current unsynchronized files. |
 | A file, trace, or metric is missing | Confirm the hook actually collected it, the run completed the relevant phase, and uploads finished. Since 0.1.12, a run whose evidence uploads failed ends with N evidence upload(s) failed — see <log file>. Missing evidence is not an observed failure or zero value. |
-| Sync or a hosted view is refused with an upgrade link | Since 0.1.13, Rook cloud needs an Agent Assurance plan that includes it. On a plan without it, such as Starter, results stay on your machine; open them with rook ui --local. See [plan refusals](/support/docs/agent-assurance-troubleshooting/#plan-refusals). |
+| Sync or a hosted view is refused with an upgrade link | Since 0.1.13, Rook cloud needs an Agent Assurance plan that includes it. On a plan without it, such as Starter, results stay on your machine; open them with rook ui --local. See [plan refusals](https://www.testmuai.com/support/docs/agent-assurance-troubleshooting/#plan-refusals). |
 | Sign-in loops or access is denied | Match the browser account and organization to the CLI. Browser login and exported CLI credentials may belong to different accounts. |
 | You need offline or exact on-disk evidence | Run rook ui --local from the correct workspace. |
 
@@ -529,4 +529,4 @@ If values disagree, cross-check `rook report <run-id> --json` and the recorded s
 
 ## Next Steps
 
-[Understand verdicts and coverage](/support/docs/agent-assurance-results-and-evidence/) · [Profiles and hook contract](/support/docs/rook-profiles-and-hooks/) · [Architecture](/support/docs/rook-architecture/) · [CI completion checks](/support/docs/agent-assurance-ci-cd/)
+[Understand verdicts and coverage](https://www.testmuai.com/support/docs/agent-assurance-results-and-evidence/) · [Profiles and hook contract](https://www.testmuai.com/support/docs/rook-profiles-and-hooks/) · [Architecture](https://www.testmuai.com/support/docs/rook-architecture/) · [CI completion checks](https://www.testmuai.com/support/docs/agent-assurance-ci-cd/)

@@ -7,7 +7,7 @@ With Slack Notifications for App Automation, you can receive real-time updates a
 ## Prerequisites
 
 - A TestMu AI account with App Automation access.
-- [Slack Integration](/support/docs/slack-integration/) enabled on your TestMu AI account.
+- [Slack Integration](https://www.testmuai.com/support/docs/slack-integration/) enabled on your TestMu AI account.
 - The Slack channel(s) you want to send notifications to must already exist in your Slack workspace.
 
 ## Setting Up Slack Notifications
@@ -83,7 +83,7 @@ When multiple users or multiple sessions specify different channels concurrently
 If the `slackChannel` capability is not provided or the specified channel is invalid, TestMu AI follows this fallback logic:
 
 1. **Channel provided and valid** &rarr; Notifications are sent to the specified channel.
-2. **Channel provided but invalid** (e.g., channel doesn't exist or fails validation) &rarr; Notifications fall back to the default channel configured in your [Slack Integration settings](/support/docs/slack-integration/).
+2. **Channel provided but invalid** (e.g., channel doesn't exist or fails validation) &rarr; Notifications fall back to the default channel configured in your [Slack Integration settings](https://www.testmuai.com/support/docs/slack-integration/).
 3. **No channel provided** &rarr; Notifications are sent to the default channel if one is configured; otherwise, notifications are skipped silently.
 
 **Important**
@@ -91,9 +91,9 @@ Slack notifications never block or impact your test execution. If a notification
 
 ## Related Resources
 
-- [Slack Integration Setup](/support/docs/slack-integration/)
-- [Desired Capabilities in App Automation](/support/docs/desired-capabilities-in-appium/)
-- [Getting Started with App Automation](/support/docs/getting-started-with-appium-testing/)
+- [Slack Integration Setup](https://www.testmuai.com/support/docs/slack-integration/)
+- [Desired Capabilities in App Automation](https://www.testmuai.com/support/docs/desired-capabilities-in-appium/)
+- [Getting Started with App Automation](https://www.testmuai.com/support/docs/getting-started-with-appium-testing/)
 
 > Got any questions?
 > Please reach out at our **24x7 Chat Support** or you could also mail us at [support@testmuai.com](mailto:support@testmuai.com).

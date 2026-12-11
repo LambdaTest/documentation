@@ -2,7 +2,7 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-Test Manager MCP Tool is part of the [TestMu AI MCP Server](/support/docs/testmu-mcp-server/). It connects your AI client to [Test Manager](/support/docs/test-manager/) so an assistant can run the complete test management lifecycle on your behalf: generate test cases from requirements with AI, organize them into folders, build test runs with the right configurations, record results in bulk, track milestones, link work to Jira or Azure DevOps, and report on coverage, without leaving your IDE or chat.
+Test Manager MCP Tool is part of the [TestMu AI MCP Server](https://www.testmuai.com/support/docs/testmu-mcp-server/). It connects your AI client to [Test Manager](https://www.testmuai.com/support/docs/test-manager/) so an assistant can run the complete test management lifecycle on your behalf: generate test cases from requirements with AI, organize them into folders, build test runs with the right configurations, record results in bulk, track milestones, link work to Jira or Azure DevOps, and report on coverage, without leaving your IDE or chat.
 
 Everything the assistant does happens in your own Test Manager projects, filtered to what your account is allowed to see.
 
@@ -38,7 +38,7 @@ Modules are reusable step blocks shared across projects. The assistant reference
 | `tm_list_folders` | Returns a folder tree with ids, names, and nesting. Three trees exist: per-project `test-cases` (default) and `test-runs`, and the organization-level `modules`. `project_id` is required for the two per-project trees. | `tree`, `project_id` | "Show the test case folder tree for the Payments project." |
 | `tm_create_folder` | Creates a folder in any of the three trees, optionally nested under a parent. Returns the new folder id. | **`name`**, `tree`, `project_id`, `parent_folder_id`, `description` | "Create a P0 Regression folder under Checkout in the Payments project." |
 | `tm_update_folder` | Renames a folder, changes its description, or moves it under a different parent (`root` moves it to top level). | **`folder_id`**, `name`, `description`, `parent_folder_id`, `tree`, `project_id` | "Move the Smoke folder under Regression and rename it to Smoke Pack." |
-| `tm_list_modules` | Lists the organization's reusable step [Modules](/support/docs/create-modules/) with their ids, paginated. | `search`, `folder_id`, `include_subfolders`, `page`, `limit` | "List our shared step Modules that mention login." |
+| `tm_list_modules` | Lists the organization's reusable step [Modules](https://www.testmuai.com/support/docs/create-modules/) with their ids, paginated. | `search`, `folder_id`, `include_subfolders`, `page`, `limit` | "List our shared step Modules that mention login." |
 
 ### Test Cases
 
@@ -70,7 +70,7 @@ Each test case included in a run becomes a **test run instance**: the executable
 
 | Tool | Description | Inputs | Example prompt |
 |---|---|---|---|
-| `tm_create_milestone` | Creates a [milestone](/support/docs/milestone-creation-and-management/), starting as Open, with optional dates, owner, tags, and attached runs. Returns the new milestone id. | **`project_id`**, **`title`**, `description`, `start_at`, `end_at`, `owner`, `tags`, `test_run_ids` | "Create a Sprint 47 milestone from 2026-07-20 to 2026-08-02 owned by priya@example.com." |
+| `tm_create_milestone` | Creates a [milestone](https://www.testmuai.com/support/docs/milestone-creation-and-management/), starting as Open, with optional dates, owner, tags, and attached runs. Returns the new milestone id. | **`project_id`**, **`title`**, `description`, `start_at`, `end_at`, `owner`, `tags`, `test_run_ids` | "Create a Sprint 47 milestone from 2026-07-20 to 2026-08-02 owned by priya@example.com." |
 | `tm_update_milestone` | Updates a milestone or flips its status between `Open` and `Complete` (`Active` and `Completed` are accepted as aliases and normalized). | **`milestone_id`**, **`project_id`**, `title`, `description`, `start_at`, `end_at`, `status`, `owner`, `tags` | "Mark the Sprint 47 milestone as Complete." |
 | `tm_list_milestones` | Lists the milestones in a project, paginated. | **`project_id`**, `page`, `limit` | "List the milestones in the Payments project." |
 | `tm_get_milestone` | One milestone's detail with attached runs and live completion progress. | **`milestone_id`** | "How far along is the Sprint 47 milestone?" |
@@ -81,13 +81,13 @@ Linking a run result also links its test case and run. Both linking tools need t
 
 | Tool | Description | Inputs | Example prompt |
 |---|---|---|---|
-| `tm_link_jira_issue` | Links a case, run, or run result to a [Jira issue](/support/docs/link-jira-issues-with-test-manager/) for coverage and traceability. `entity_type` is `test_case`, `test_run`, or `test_run_instance`. | **`entity_type`**, **`entity_id`**, **`issue_id`** | "Link test case TC-88 to Jira issue PROJ-456." |
-| `tm_link_ado_issue` | Links a case, run, or run result to an [Azure DevOps work item](/support/docs/link-ado-issues-with-test-manager/) by its URL. | **`entity_type`**, **`entity_id`**, **`project_id`**, **`work_item_url`** | "Link the Sprint 47 run to this Azure DevOps work item URL." |
+| `tm_link_jira_issue` | Links a case, run, or run result to a [Jira issue](https://www.testmuai.com/support/docs/link-jira-issues-with-test-manager/) for coverage and traceability. `entity_type` is `test_case`, `test_run`, or `test_run_instance`. | **`entity_type`**, **`entity_id`**, **`issue_id`** | "Link test case TC-88 to Jira issue PROJ-456." |
+| `tm_link_ado_issue` | Links a case, run, or run result to an [Azure DevOps work item](https://www.testmuai.com/support/docs/link-ado-issues-with-test-manager/) by its URL. | **`entity_type`**, **`entity_id`**, **`project_id`**, **`work_item_url`** | "Link the Sprint 47 run to this Azure DevOps work item URL." |
 | `tm_get_coverage_summary` | Test coverage computed live: case totals and automation percentage, overall and per folder. With `jira_id`, that requirement's linked-case coverage (zero linked cases means uncovered). An empty scope returns zeros, not an error. | **`project_id`**, `folder_id`, `jira_id` | "Which folders in the Payments project have the lowest automation coverage?" |
 
 ## Generating Test Cases with AI
 
-`tm_generate_test_cases` drives the same [AI test case generation](/support/docs/generate-test-cases-with-ai/) you get in the Test Manager UI, applying your Project and Organization Instructions automatically. A few behaviors worth knowing:
+`tm_generate_test_cases` drives the same [AI test case generation](https://www.testmuai.com/support/docs/generate-test-cases-with-ai/) you get in the Test Manager UI, applying your Project and Organization Instructions automatically. A few behaviors worth knowing:
 
 - **Generation is asynchronous.** `tm_generate_test_cases` returns fast with a `request_id` and a browser progress URL. Generation takes roughly 30 to 90 seconds. The assistant checks progress and reads the results with `tm_get_test_case_generation`.
 - **Volume is capped at 50 cases per call.** Volume = scenarios x cases per scenario (both default to 3).

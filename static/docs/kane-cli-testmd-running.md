@@ -4,7 +4,7 @@
 
 This page covers the `kane-cli testmd` command family: how to run a test, what the flags do, how replay works, what shows up in the output directory, and what the exit codes mean.
 
-To learn the `_test.md` file format, see [Writing test.md files](/support/docs/kane-cli-testmd/). To reuse flows across tests, see [Composing tests with @import](/support/docs/kane-cli-testmd-composition/).
+To learn the `_test.md` file format, see [Writing test.md files](https://www.testmuai.com/support/docs/kane-cli-testmd/). To reuse flows across tests, see [Composing tests with @import](https://www.testmuai.com/support/docs/kane-cli-testmd-composition/).
 
 ## Commands
 
@@ -17,7 +17,7 @@ kane-cli testmd export <path>        # regenerate code export from existing reco
 kane-cli testmd sync <path>          # push the test bundle (test + imports + outputs) to the cloud
 ```
 
-To run **many** tests as one execution — selected by path or `tags:` — use [`kane-cli testrun run`](/support/docs/kane-cli-testrun/).
+To run **many** tests as one execution — selected by path or `tags:` — use [`kane-cli testrun run`](https://www.testmuai.com/support/docs/kane-cli-testrun/).
 
 In a TTY, `kane-cli testmd` with no subcommand opens an interactive picker that walks the current directory and lets you pick a `_test.md` to run.
 
@@ -68,11 +68,11 @@ Every flag accepted by `kane-cli testmd run`:
 | `--retry` | flag | off | On replay failure, restart the run with a shrinking replay window. |
 | `--retry-count <n>` | integer | `3` | Maximum replay restart attempts before falling back to a full re-author. |
 | `--author` | flag | off | Skip the replay decision and author every step from scratch. |
-| `--bug-detection <mode>` | `off` \| `stop` \| `continue` | config value (`off`) | Detect product bugs while authoring: `stop` halts the run on a confirmed bug; `continue` records it and keeps going. Overrides `config set-bug-detection`. Authoring steps only — replay failures always investigate. See [Configuration](/support/docs/kane-cli-configuration/#bug-detection). |
+| `--bug-detection <mode>` | `off` \| `stop` \| `continue` | config value (`off`) | Detect product bugs while authoring: `stop` halts the run on a confirmed bug; `continue` records it and keeps going. Overrides `config set-bug-detection`. Authoring steps only — replay failures always investigate. See [Configuration](https://www.testmuai.com/support/docs/kane-cli-configuration/#bug-detection). |
 
-Most flags have a frontmatter counterpart with the same name (with underscores). Where both are set, the CLI flag wins — except for `variables`, which the file owns; see [Writing test.md files](/support/docs/kane-cli-testmd/#variables).
+Most flags have a frontmatter counterpart with the same name (with underscores). Where both are set, the CLI flag wins — except for `variables`, which the file owns; see [Writing test.md files](https://www.testmuai.com/support/docs/kane-cli-testmd/#variables).
 
-Before any step runs, every `{{name}}` the authored steps reference must have a value, from the file's own `variables:` frontmatter, a variable file, `--variables-file`, or `--variables`. A name with no value stops the run before the browser starts, with exit `2` and a receipt naming the variable, the file waiting for its value, and the step. Replayed steps are not checked. See [Before a run](/support/docs/kane-cli-variables-and-context/#before-a-run-unresolved-variables).
+Before any step runs, every `{{name}}` the authored steps reference must have a value, from the file's own `variables:` frontmatter, a variable file, `--variables-file`, or `--variables`. A name with no value stops the run before the browser starts, with exit `2` and a receipt naming the variable, the file waiting for its value, and the step. Replayed steps are not checked. See [Before a run](https://www.testmuai.com/support/docs/kane-cli-variables-and-context/#before-a-run-unresolved-variables).
 
 ## How a run works
 
@@ -118,7 +118,7 @@ A replay can fail if the site changed under you — a button moved, the page is 
 - **`--retry`** — on replay failure, kane-cli restarts the run with a smaller replay window: it authors the failing step and replays fewer earlier steps. This often recovers transient issues without a full re-author.
 - **`--retry-count <n>`** — maximum restart attempts. Default `3`. After this many retries, kane-cli falls back to a full re-author.
 
-Every failed replay is also **investigated automatically**: a failure record — the error, the page state at failure, and pointers into the step's console/network logs — is written into the run's [evidence pack](/support/docs/kane-cli-evidence-debugging/), so you can see *why* the replay broke, not just that it did.
+Every failed replay is also **investigated automatically**: a failure record — the error, the page state at failure, and pointers into the step's console/network logs — is written into the run's [evidence pack](https://www.testmuai.com/support/docs/kane-cli-evidence-debugging/), so you can see *why* the replay broke, not just that it did.
 
 ### Replays don't need a project or folder
 
@@ -147,11 +147,11 @@ output-amazon/
 
 `Result.md` is the human-readable run report. `.internal/` holds the recordings kane-cli replays on the next run. The whole `output-<stem>/` directory is safe — and recommended — to commit to git: it makes your tests reproducibly replayable on any teammate's machine and on CI.
 
-For tests that `@import` helpers, kane-cli also writes one `helper-output-...` directory per call site next to the helper file. See [Composing tests with @import](/support/docs/kane-cli-testmd-composition/#helper-outputs).
+For tests that `@import` helpers, kane-cli also writes one `helper-output-...` directory per call site next to the helper file. See [Composing tests with @import](https://www.testmuai.com/support/docs/kane-cli-testmd-composition/#helper-outputs).
 
 ### The evidence pack
 
-Besides the output directory, every `testmd run` seals an [evidence pack](/support/docs/kane-cli-evidence/) — screenshots, per-step console/network logs, and failure records for the whole run — and copies it into `<cwd>/.testmuai/evidence/`. In a terminal you're offered to open it in the browser viewer at the end of the run; replayed runs also publish their pack to your project's execution history in Test Manager. Do **not** commit `.testmuai/evidence/` to git — packs are run artifacts, not test sources.
+Besides the output directory, every `testmd run` seals an [evidence pack](https://www.testmuai.com/support/docs/kane-cli-evidence/) — screenshots, per-step console/network logs, and failure records for the whole run — and copies it into `<cwd>/.testmuai/evidence/`. In a terminal you're offered to open it in the browser viewer at the end of the run; replayed runs also publish their pack to your project's execution history in Test Manager. Do **not** commit `.testmuai/evidence/` to git — packs are run artifacts, not test sources.
 
 ## `Result.md`
 
@@ -233,7 +233,7 @@ kane-cli testmd run amazon_test.md --code-export --code-language python
 
 The generated project lands at `output-<stem>/playwright-<lang>-code/`. Code export requires a successful Test Manager upload to run, and only meaningful when a project and folder are configured.
 
-For the configurable options (default language, validation toggle, persistent enable from the TUI), see [Configuration](/support/docs/kane-cli-configuration/#code-export).
+For the configurable options (default language, validation toggle, persistent enable from the TUI), see [Configuration](https://www.testmuai.com/support/docs/kane-cli-configuration/#code-export).
 
 ## Running in CI
 
@@ -254,7 +254,7 @@ kane-cli testmd run ./tests/checkout_test.md \
 
 In a non-interactive run (stdin is not a TTY), there is no one to answer an interactive `ask_user` prompt, so kane-cli disables it: a step that would otherwise wait for input fails cleanly instead of blocking forever. Write test steps that do not depend on mid-run prompts when running in CI.
 
-If the runner cannot have Chrome at all, run the tests as a suite on the cloud grid instead. `kane-cli testrun run tests/ --remote` executes every `testmd run` on a HyperExecute macOS runner and returns the recordings and the evidence pack. See [Remote Runs](/support/docs/kane-cli-remote-execution/).
+If the runner cannot have Chrome at all, run the tests as a suite on the cloud grid instead. `kane-cli testrun run tests/ --remote` executes every `testmd run` on a HyperExecute macOS runner and returns the recordings and the evidence pack. See [Remote Runs](https://www.testmuai.com/support/docs/kane-cli-remote-execution/).
 
 Capture exit code in a shell script:
 
@@ -331,9 +331,9 @@ You rarely need to run this by hand: after every successful authored commit, kan
 
 ## Next steps
 
-- [Writing test.md files](/support/docs/kane-cli-testmd/) — file format, frontmatter, steps, variables.
-- [Batch runs with testrun](/support/docs/kane-cli-testrun/) — run many tests as one execution with one evidence pack.
-- [Evidence packs](/support/docs/kane-cli-evidence/) — what every run captures and how to view it.
-- [Composition with @import](/support/docs/kane-cli-testmd-composition/) — reusable helpers across tests.
-- [Configuration](/support/docs/kane-cli-configuration/) — persistent settings: Chrome profile, window size, code export defaults.
-- [Test Manager integration](/support/docs/kane-cli-tms-integration/) — what happens during the upload.
+- [Writing test.md files](https://www.testmuai.com/support/docs/kane-cli-testmd/) — file format, frontmatter, steps, variables.
+- [Batch runs with testrun](https://www.testmuai.com/support/docs/kane-cli-testrun/) — run many tests as one execution with one evidence pack.
+- [Evidence packs](https://www.testmuai.com/support/docs/kane-cli-evidence/) — what every run captures and how to view it.
+- [Composition with @import](https://www.testmuai.com/support/docs/kane-cli-testmd-composition/) — reusable helpers across tests.
+- [Configuration](https://www.testmuai.com/support/docs/kane-cli-configuration/) — persistent settings: Chrome profile, window size, code export defaults.
+- [Test Manager integration](https://www.testmuai.com/support/docs/kane-cli-tms-integration/) — what happens during the upload.

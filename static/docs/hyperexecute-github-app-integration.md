@@ -14,7 +14,7 @@ This integration supports three onboarding paths:
 - **Private GitHub App Dedicated to Your Organization** (On-Prem / Air-Gapped)
 
 **On-premise deployments**
-On-prem, which Git providers and GitHub App setup you can use depends on your deployment, so ask your admin which approach applies. For GitHub Enterprise Server, also read [Multi-Tenant GitHub Support](#multi-tenant-github-support). See the [On-Premise User Guide](/support/docs/hyperexecute-on-premise-user-guide/#step-2-create-a-project).
+On-prem, which Git providers and GitHub App setup you can use depends on your deployment, so ask your admin which approach applies. For GitHub Enterprise Server, also read [Multi-Tenant GitHub Support](#multi-tenant-github-support). See the [On-Premise User Guide](https://www.testmuai.com/support/docs/hyperexecute-on-premise-user-guide/#step-2-create-a-project).
 
 ## How It Works
 1. Install a GitHub App using one of the three supported approaches.
@@ -173,7 +173,7 @@ If you use the Marketplace GitHub App (Approach 1) on `github.com`, the platform
 
 ## Add the private key as an org-level secret
 
-For your own GitHub App (Approach 2), HyperExecute needs the app's private key to generate installation tokens. Store it as an [org-level secret](/support/docs/hyperexecute-how-to-save-and-manage-secrets/#org-level-secrets).
+For your own GitHub App (Approach 2), HyperExecute needs the app's private key to generate installation tokens. Store it as an [org-level secret](https://www.testmuai.com/support/docs/hyperexecute-how-to-save-and-manage-secrets/#org-level-secrets).
 
 ### Secret name {#secret-name}
 

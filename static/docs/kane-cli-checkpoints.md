@@ -20,11 +20,11 @@ Each checkpoint uses an analyze method to determine *where* to look for the data
 
 | Method | Data Source | When to Use |
 |--------|-----------|-------------|
-| [Visual](/support/docs/kane-cli-checkpoint-visual/) | Screenshot (what you see on screen) | Text, labels, prices, counts, colors, visibility checks |
-| [Textual (DOM)](/support/docs/kane-cli-checkpoint-textual/) | Page DOM elements | Element states (disabled, checked), CSS properties, HTML attributes |
-| [URL](/support/docs/kane-cli-checkpoint-url/) | Browser URL bar | URL path, query params, redirects |
-| [Title](/support/docs/kane-cli-checkpoint-title/) | Page title | Document title verification |
-| [DevTools](/support/docs/kane-cli-checkpoint-devtools/) | Browser internals | Network traffic, console logs, performance, cookies, localStorage, clipboard |
+| [Visual](https://www.testmuai.com/support/docs/kane-cli-checkpoint-visual/) | Screenshot (what you see on screen) | Text, labels, prices, counts, colors, visibility checks |
+| [Textual (DOM)](https://www.testmuai.com/support/docs/kane-cli-checkpoint-textual/) | Page DOM elements | Element states (disabled, checked), CSS properties, HTML attributes |
+| [URL](https://www.testmuai.com/support/docs/kane-cli-checkpoint-url/) | Browser URL bar | URL path, query params, redirects |
+| [Title](https://www.testmuai.com/support/docs/kane-cli-checkpoint-title/) | Page title | Document title verification |
+| [DevTools](https://www.testmuai.com/support/docs/kane-cli-checkpoint-devtools/) | Browser internals | Network traffic, console logs, performance, cookies, localStorage, clipboard |
 
 ## How to Use
 
@@ -67,8 +67,8 @@ Assertions support these comparison operators:
 
 ## Learn More
 
-- [Visual Assertions](/support/docs/kane-cli-checkpoint-visual/): screenshot-based text and visibility checks
-- [Textual (DOM) Assertions](/support/docs/kane-cli-checkpoint-textual/): element states and attributes
-- [URL Assertions](/support/docs/kane-cli-checkpoint-url/): URL-based checks
-- [Title Assertions](/support/docs/kane-cli-checkpoint-title/): page title checks
-- [DevTools Assertions](/support/docs/kane-cli-checkpoint-devtools/): network, console, performance, cookies, localStorage, clipboard
+- [Visual Assertions](https://www.testmuai.com/support/docs/kane-cli-checkpoint-visual/): screenshot-based text and visibility checks
+- [Textual (DOM) Assertions](https://www.testmuai.com/support/docs/kane-cli-checkpoint-textual/): element states and attributes
+- [URL Assertions](https://www.testmuai.com/support/docs/kane-cli-checkpoint-url/): URL-based checks
+- [Title Assertions](https://www.testmuai.com/support/docs/kane-cli-checkpoint-title/): page title checks
+- [DevTools Assertions](https://www.testmuai.com/support/docs/kane-cli-checkpoint-devtools/): network, console, performance, cookies, localStorage, clipboard

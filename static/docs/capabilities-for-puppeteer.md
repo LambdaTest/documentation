@@ -29,6 +29,6 @@ The TestMu AI Capability Generator can auto-create the capabilities class for yo
 
 Continue with the guides below to run and configure your Puppeteer tests on TestMu AI.
 
-- [Run your first Puppeteer test on TestMu AI](/support/docs/puppeteer-testing/) walks through the end-to-end setup.
-- [Set up the Puppeteer test environment](/support/docs/puppeteer-test-execution-setup/) covers browser selection, test organization, and debugging logs.
-- [Run Puppeteer tests with Mocha](/support/docs/puppeteer-testing-with-mocha/) covers the Mocha test runner integration.
+- [Run your first Puppeteer test on TestMu AI](https://www.testmuai.com/support/docs/puppeteer-testing/) walks through the end-to-end setup.
+- [Set up the Puppeteer test environment](https://www.testmuai.com/support/docs/puppeteer-test-execution-setup/) covers browser selection, test organization, and debugging logs.
+- [Run Puppeteer tests with Mocha](https://www.testmuai.com/support/docs/puppeteer-testing-with-mocha/) covers the Mocha test runner integration.

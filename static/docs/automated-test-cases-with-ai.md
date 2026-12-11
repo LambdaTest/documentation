@@ -34,7 +34,7 @@ You can link an automation run to a test case in three ways: **automatically** w
 
 Test Manager supports linking automated test runs directly to specific test cases using Test Case IDs. This feature enables better traceability and management of your automated testing workflow.
 
-> Currently, this feature is supported on [HyperExecute](/support/docs/getting-started-with-hyperexecute/) and Web Automation tests.
+> Currently, this feature is supported on [HyperExecute](https://www.testmuai.com/support/docs/getting-started-with-hyperexecute/) and Web Automation tests.
 
 ### How to Link a Test Case ID
 

@@ -5,7 +5,7 @@
 This document will help you debug your failed job if you are facing any errors in the pre-command stage.
 
 **On-premise deployments**
-If your deployment cannot reach public registries such as npm, PyPI or Maven Central, ask your admin for your internal registry, and see [Registry error](#registry-error) and [SSL certificate error](#ssl-certificate-error). See the [On-Premise User Guide](/support/docs/hyperexecute-on-premise-user-guide/#troubleshooting).
+If your deployment cannot reach public registries such as npm, PyPI or Maven Central, ask your admin for your internal registry, and see [Registry error](#registry-error) and [SSL certificate error](#ssl-certificate-error). See the [On-Premise User Guide](https://www.testmuai.com/support/docs/hyperexecute-on-premise-user-guide/#troubleshooting).
 
 ## Lambda Error
 

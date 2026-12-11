@@ -157,7 +157,7 @@ To connect your agent, provide the following. No code changes or infrastructure 
 | **Additional Headers** | Optional | Any extra headers your agent requires, such as a session token, API version, workspace ID, or custom tracking header. Provide as many as needed. |
 | **Request Body Format** | Optional | If your agent expects a different body structure (field names, extra fields), provide it and TestMu AI matches it exactly. |
 
-If your agent needs a login or a session before it accepts messages, configure an endpoint profile with **Suite Setup**, **Scenario Setup**, and **Chat** phases. See the [endpoint profile options](/support/docs/chat-agent/#chat-agent-testing-features).
+If your agent needs a login or a session before it accepts messages, configure an endpoint profile with **Suite Setup**, **Scenario Setup**, and **Chat** phases. See the [endpoint profile options](https://www.testmuai.com/support/docs/chat-agent/#chat-agent-testing-features).
 
 ## Set Up an Endpoint Profile
 
@@ -201,5 +201,5 @@ Most connection failures come from authentication, the response path, or network
 
 ## Related TestMu AI Guides
 
-- See how to [test chat agents from the terminal](/support/docs/agent-testing-cli/), including custom body templates and response paths.
-- See how the platform [runs an evaluation end to end](/support/docs/architecture-and-how-evaluation-works/).
+- See how to [test chat agents from the terminal](https://www.testmuai.com/support/docs/agent-testing-cli/), including custom body templates and response paths.
+- See how the platform [runs an evaluation end to end](https://www.testmuai.com/support/docs/architecture-and-how-evaluation-works/).

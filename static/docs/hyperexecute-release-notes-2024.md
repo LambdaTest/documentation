@@ -13,14 +13,14 @@ The new regions are:
 - **Argentina** - South America (Brazil South)
 - **Mexico** - Mexico Central
 
-> 📕 Visit our [Performance Testing Documentation](/support/docs/hyperexecute-run-jmeter-tests/) for step-by-step instructions on configuring your tests and making the most of HyperExecute's enhanced regional coverage.
+> 📕 Visit our [Performance Testing Documentation](https://www.testmuai.com/support/docs/hyperexecute-run-jmeter-tests/) for step-by-step instructions on configuring your tests and making the most of HyperExecute's enhanced regional coverage.
 
 ### Download Reports for XCUI Framework
-Now, you can download the [JUnit XML report](/support/docs/junit-xml-report/) for your test runs on the XCUI framework.
+Now, you can download the [JUnit XML report](https://www.testmuai.com/support/docs/junit-xml-report/) for your test runs on the XCUI framework.
 
-To generate reports for your XCUI tests, add the `reports: true` flag in your [HyperExecute YAML](/support/docs/hyperexecute-yaml-parameters/) file and pass the `--download-report` flag with the CLI command.
+To generate reports for your XCUI tests, add the `reports: true` flag in your [HyperExecute YAML](https://www.testmuai.com/support/docs/hyperexecute-yaml-parameters/) file and pass the `--download-report` flag with the CLI command.
 
-> 📕 Refer to our detailed documentation to [Generate XCUI Reports](/support/docs/hyperexecute-xcui-testing/#step-5-generate-reports-and-artifacts)
+> 📕 Refer to our detailed documentation to [Generate XCUI Reports](https://www.testmuai.com/support/docs/hyperexecute-xcui-testing/#step-5-generate-reports-and-artifacts)
 
 ## Version 2.6.2
 
@@ -40,7 +40,7 @@ framework:
     isRealMobile: false
 ```
 
-> Refer to our detailed documentation for [Appium](/support/docs/hyperexecute-appium-virtual-device/) and [Maestro](/support/docs/hyperexecute-maestro-testing/) on configuring and running tests with Android emulators.
+> Refer to our detailed documentation for [Appium](https://www.testmuai.com/support/docs/hyperexecute-appium-virtual-device/) and [Maestro](https://www.testmuai.com/support/docs/hyperexecute-maestro-testing/) on configuring and running tests with Android emulators.
 
 ### New Version Release for Beta and Dev Edge Browser
 HyperExecute expands its support for the latest versions of dev and beta browsers for the Windows platform. With this expanded compatibility, you can streamline your testing process and deliver exceptional user experiences with confidence!
@@ -64,18 +64,18 @@ Some of the specific benefits of the Test History Labels feature include:
 ### Consolidated JUnit XML Report Generation
 The consolidated JUnit XML report includes detailed information on all executed tests, i.e., which tests passed, failed, or were skipped, along with any error messages and stack traces for failed tests. It is widely supported across CI/CD tools, which makes it easy to integrate with existing workflows and with other tools or systems.
 
-> 📕 Refer to our documentation for detailed instructions on setting up your project and using the new [JUnit XML report](/support/docs/junit-xml-report/)
+> 📕 Refer to our documentation for detailed instructions on setting up your project and using the new [JUnit XML report](https://www.testmuai.com/support/docs/junit-xml-report/)
 
 ###  Generate Artifacts for Espresso & XCUI Frameworks
 Now, you can download artifacts for your test runs on both **Espresso** and **XCUI** frameworks and detailed reports for your **Espresso** test executions.
 
 - To generate artifacts and reports for your Espresso tests, add the `artifacts: true` and `reports: true` flag in your YAML file and pass the `--download-artifacts` and `--download-report` flag with the CLI command
 
-  > 📕 Refer to our detailed documentation to generate [Espresso Artifacts and Reports](/support/docs/hyperexecute-espresso-testing/#step-6-generate-reports-and-artifacts)
+  > 📕 Refer to our detailed documentation to generate [Espresso Artifacts and Reports](https://www.testmuai.com/support/docs/hyperexecute-espresso-testing/#step-6-generate-reports-and-artifacts)
 
 - To generate artifacts for your XCUI tests, add the `artifacts: true` flag in your YAML file and pass the `--download-artifacts` flag with the CLI command
 
-  > 📕 Refer to our detailed documentation to generate [XCUI Artifacts](/support/docs/hyperexecute-xcui-testing/#step-5-generate-reports-and-artifacts)
+  > 📕 Refer to our detailed documentation to generate [XCUI Artifacts](https://www.testmuai.com/support/docs/hyperexecute-xcui-testing/#step-5-generate-reports-and-artifacts)
 
 ### Browser and Selenium Updates
 
@@ -97,7 +97,7 @@ HyperExecute Projects now supports Bitbucket repositories for workflow schedulin
 - Connect Bitbucket repositories using Repository Access Tokens
 - Schedule and automate workflows from Bitbucket repositories
 - Maintain existing GitHub integration with unchanged functionality
-> 📕 Refer to the [Projects Documentation](/support/docs/hyperexecute-projects/)
+> 📕 Refer to the [Projects Documentation](https://www.testmuai.com/support/docs/hyperexecute-projects/)
 
 ## Version 2.5.7
 
@@ -109,7 +109,7 @@ HyperExecute now includes a Remote Test Discovery Mode to enhance the test disco
 - **Orchestration Support :** Efficient distribution of discovered tests across VMs to reduce idle time and improve resource usage.
 - **Optimized Caching :** Reduces redundant cache operations by sharing caches across execution tasks.
 
-> For more details, go through the [Remote Discovery Documentation](/support/docs/deep-dive-into-hyperexecute-yaml/#testdiscovery)
+> For more details, go through the [Remote Discovery Documentation](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#testdiscovery)
 
 ## Version 2.5.6
 
@@ -165,12 +165,12 @@ The top panel now displays detailed information about the latest commit, includi
 ### 1. Cypress Detailed Command Logs for Enhanced Debugging
 **Detailed Cypress Command Logs** in HyperExecute generate an extensive, human-readable record of all Cypress commands and their corresponding results, both in the console and as a file. It helps narrow down test logs, making debugging and troubleshooting Cypress tests easier.
 
-> 📕 Learn how to enable [Detailed Command Logs](/support/docs/cypress-detailed-command-logs/) for your Cypress tests.
+> 📕 Learn how to enable [Detailed Command Logs](https://www.testmuai.com/support/docs/cypress-detailed-command-logs/) for your Cypress tests.
 
 ### 2. Parameterized Report Email Handling in YAML
 HyperExecute now supports an enhanced approach for managing multiple email addresses within the YAML configuration file. Previously, you needed to define multiple variables for email addresses (`${email1}`, `${email2}`, etc.). With this update, a single variable can now hold multiple email addresses, separated by commas or underscores, simplifying report sharing. This enhancement eliminates the need for multiple variables, making maintaining and modifying email configurations easier.
 
-> 📕 Check the [Reports documentation](/support/docs/hyperexecute-email-reports/#how-to-dynamically-set-your-email-address) to learn more about it.
+> 📕 Check the [Reports documentation](https://www.testmuai.com/support/docs/hyperexecute-email-reports/#how-to-dynamically-set-your-email-address) to learn more about it.
 
 ### 3. Browser and Selenium Updates for Linux, Windows, and macOS
 Updated the browser versions across multiple platforms and upgraded the Selenium jars. This ensures compatibility with the latest features and security updates, improving test stability across different environments.
@@ -194,7 +194,7 @@ HyperExecute Projects is now generally available (GA), moving beyond the Beta ph
 - **GitHub Integration :** Support for GitHub repositories with easy setup for collaborative testing.
 - **Framework Support :** Integration with Tosca, Tosca DEX, and JMeter for unified test management.
 
-> 📕 Read the [documentation](/support/docs/hyperexecute-projects/) to learn more about it.
+> 📕 Read the [documentation](https://www.testmuai.com/support/docs/hyperexecute-projects/) to learn more about it.
 
 ### New Version Release for Beta and Dev Edge Browser
 HyperExecute expands its support for the latest versions of dev and beta browsers for the Windows platform. With this expanded compatibility, you can streamline your testing process and deliver exceptional user experiences with confidence!
@@ -213,7 +213,7 @@ HyperExecute expands its support for the latest versions of dev and beta browser
 ## Version 2.4.8
 
 ### HyperExecute: Set Dynamic Email Address for Report Sharing
-HyperExecute CLI added an enhancement in the [`--vars`](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/#--vars) flag providing greater flexibility in specifying email addresses for report and artifact sharing. You can now use a variable to dynamically set the email address used to share reports or artifacts. This gives you more flexibility than hardcoding the email address in the YAML configuration file.
+HyperExecute CLI added an enhancement in the [`--vars`](https://www.testmuai.com/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/#--vars) flag providing greater flexibility in specifying email addresses for report and artifact sharing. You can now use a variable to dynamically set the email address used to share reports or artifacts. This gives you more flexibility than hardcoding the email address in the YAML configuration file.
 
 ```yaml title="hyperexecute.yaml"
 partialReports:
@@ -234,7 +234,7 @@ Pass the value of your email address via CLI by running the command
 ./hyperexecute --vars "email=xyz@abc.com" --vars "email1=abc@xyz.com"
 ```
 
-> 📕 Read the documentation - [How to dynamically set your email address?](/support/docs/hyperexecute-email-reports/#how-to-dynamically-set-your-email-address) to learn more about it.
+> 📕 Read the documentation - [How to dynamically set your email address?](https://www.testmuai.com/support/docs/hyperexecute-email-reports/#how-to-dynamically-set-your-email-address) to learn more about it.
 
 ## Version 2.4.7
 
@@ -252,22 +252,22 @@ With this feature, you can seamlessly validate a range of accessibility issues t
 ### How to Use:
 - **For Selenium Users:**
 To start accessibility testing with Selenium, you have to pass `"accessibility", true` capability in your test files.
-> 📕 Check out our detailed guide on [HyperExecute integration: Selenium accessibility automation](/support/docs/selenium-hyperexecute-accessibility-tests/).
+> 📕 Check out our detailed guide on [HyperExecute integration: Selenium accessibility automation](https://www.testmuai.com/support/docs/selenium-hyperexecute-accessibility-tests/).
 
 - **For Cypress Users:**
-To start accessibility testing with Cypress, you have to pass `accessibility: true` capability in the [cypressOps](/support/docs/deep-dive-into-hyperexecute-yaml/#cypressops) flag of your YAML file as well as update other necessary configurations in your project.
+To start accessibility testing with Cypress, you have to pass `accessibility: true` capability in the [cypressOps](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#cypressops) flag of your YAML file as well as update other necessary configurations in your project.
 
-> 📕 Follow our step-by-step documentation to set up and run accessibility checks in [Cypress v10](/support/docs/cypress-v10-hyprerexecute-accessibility-tests/) or [Cypress v9](/support/docs/cypress-v9-hyprerexecute-accessibility-tests/) on HyperExecute.
+> 📕 Follow our step-by-step documentation to set up and run accessibility checks in [Cypress v10](https://www.testmuai.com/support/docs/cypress-v10-hyprerexecute-accessibility-tests/) or [Cypress v9](https://www.testmuai.com/support/docs/cypress-v9-hyprerexecute-accessibility-tests/) on HyperExecute.
 
 ## Version 2.4.6
 
 ### HyperExecute CLI `--runson` flag
 
-The HyperExecute CLI now supports a [`--runson`](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/#--runson) flag, allowing you to override the [`runson`](/support/docs/deep-dive-into-hyperexecute-yaml/#runson) value specified in the YAML configuration file.
+The HyperExecute CLI now supports a [`--runson`](https://www.testmuai.com/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/#--runson) flag, allowing you to override the [`runson`](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#runson) value specified in the YAML configuration file.
 
 **Key Values**
 - **OS Override**: Overrides the OS value defined in the YAML file's `runson` flag
-- **Multi-Mode Support**: Compatible with all execution modes: [AutoSplit](/support/docs/hyperexecute-auto-split-strategy/), [Matrix](/support/docs/hyperexecute-matrix-multiplexing-strategy/), and [Hybrid](/support/docs/hyperexecute-hybrid-strategy/).
+- **Multi-Mode Support**: Compatible with all execution modes: [AutoSplit](https://www.testmuai.com/support/docs/hyperexecute-auto-split-strategy/), [Matrix](https://www.testmuai.com/support/docs/hyperexecute-matrix-multiplexing-strategy/), and [Hybrid](https://www.testmuai.com/support/docs/hyperexecute-hybrid-strategy/).
 - **Multi-OS Specification**: Enables defining multiple operating systems for Matrix and Hybrid modes.
 
 **Usage**
@@ -277,7 +277,7 @@ Add the `--runson` flag to your HyperExecute CLI command, followed by the desire
 --runson YOUR_OS_NAME
 ```
 
-> 📕 Read the documentation - [HyperExecute CLI `runson`](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/#--runson) to learn more about it.
+> 📕 Read the documentation - [HyperExecute CLI `runson`](https://www.testmuai.com/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/#--runson) to learn more about it.
 
 ## Version 2.4.5
 
@@ -291,7 +291,7 @@ To maintain browser compatibility and access the newest features, we've incorpor
 
 ### HyperExecute now integrates with k6
 
-HyperExecute now supports k6, a powerful open-source performance testing tool. HyperExecute supports all versions of k6 (till 0.52). To use any particular version, all you have to do is mention that specific version in the [runson flag](/support/docs/deep-dive-into-hyperexecute-yaml/#runson) in your [HyperExecute YAML](/support/docs/deep-dive-into-hyperexecute-yaml/) file.
+HyperExecute now supports k6, a powerful open-source performance testing tool. HyperExecute supports all versions of k6 (till 0.52). To use any particular version, all you have to do is mention that specific version in the [runson flag](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#runson) in your [HyperExecute YAML](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/) file.
 
 ```yaml
 runtime:
@@ -309,7 +309,7 @@ env:
   HE_CONTEXT_K6_SETUP_DEFAULT_BROWSER_PATH: true
 ```
 
-📕 Check the [k6 integration documentation](/support/docs/hyperexecute-k6-testing/) to learn more about it.
+📕 Check the [k6 integration documentation](https://www.testmuai.com/support/docs/hyperexecute-k6-testing/) to learn more about it.
 
 ## Version 2.4.0
 
@@ -325,7 +325,7 @@ Benefits of Network HAR Logs:
 - **Performance Optimization:** Identify performance bottlenecks by pinpointing slow requests and optimizing network interactions.
 - **Improved Load Order Diagnosis:** Gain insights into load order issues that might affect your application's functionality.
 
-📕 Check the [Cypress documentation](/support/docs/cypressv10-on-hyperexecute/#har-logs) to learn more about it.
+📕 Check the [Cypress documentation](https://www.testmuai.com/support/docs/cypressv10-on-hyperexecute/#har-logs) to learn more about it.
 
 ## Version 2.3.8
 
@@ -350,13 +350,13 @@ Now, you can simply set:
 capabilities.setCapability("timezone", "Kolkata");
 ```
 
-📕 Learn how to use [timezone capability](/support/docs/selenium-automation-capabilities/#lambdatest-advanced-selenium-capabilities:~:text=Name%20not%20exists-,timezone,-Example%3A%20UTC%2B07)
+📕 Learn how to use [timezone capability](https://www.testmuai.com/support/docs/selenium-automation-capabilities/#lambdatest-advanced-selenium-capabilities:~:text=Name%20not%20exists-,timezone,-Example%3A%20UTC%2B07)
 
 ## Version 2.3.7
 
 ### Improved Data Handling for Distributed Tests
 
-[`dataJsonBuilder`](/support/docs/deep-dive-into-hyperexecute-yaml/#datajsonbuilder) flag provides you a more efficient way to manage JSON data for distributed testing scenarios.
+[`dataJsonBuilder`](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#datajsonbuilder) flag provides you a more efficient way to manage JSON data for distributed testing scenarios.
 
 It empowers you to:
 
@@ -406,7 +406,7 @@ partialReports:
           - johndoe@example.com
 ```
 
-> 📕 Read the documentation - [Test Reports](/support/docs/hyperexecute-reports/) to learn more about it.
+> 📕 Read the documentation - [Test Reports](https://www.testmuai.com/support/docs/hyperexecute-reports/) to learn more about it.
 
 ## Version 2.3.1
 
@@ -420,13 +420,13 @@ Test recordings often capture all user interactions, including potentially sensi
 
 - **Improved Compliance:** This feature can help you adhere to stricter data security regulations and best practices.
 
-📕 Check the documentation - [Playwright Capabilities](/support/docs/playwright-test-execution-setup/) to learn more about it.
+📕 Check the documentation - [Playwright Capabilities](https://www.testmuai.com/support/docs/playwright-test-execution-setup/) to learn more about it.
 
 ## Version 2.3.0
 
 ### Test Summary Hyperlinks for Enhanced Debugging Efficiency
 
-[Test Summary Hyperlinks](/support/docs/hyperexecute-guided-walkthrough/#test-summary-hyperlink) provide a seamless redirection from your test summary to detailed test information within the automation dashboard. This eliminates the need for time-consuming navigation, allowing you to focus on what matters most - analyzing results and optimizing your tests.
+[Test Summary Hyperlinks](https://www.testmuai.com/support/docs/hyperexecute-guided-walkthrough/#test-summary-hyperlink) provide a seamless redirection from your test summary to detailed test information within the automation dashboard. This eliminates the need for time-consuming navigation, allowing you to focus on what matters most - analyzing results and optimizing your tests.
 
 ### Benefits:
 
@@ -447,7 +447,7 @@ runtime:
     version: 8.6.5
 ```
 
-📕 Refer to our [runtime YAML flag](/support/docs/deep-dive-into-hyperexecute-yaml/#runtime) to know more!
+📕 Refer to our [runtime YAML flag](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#runtime) to know more!
 
 ## Version 2.2.8
 
@@ -461,7 +461,7 @@ Here's why Team Management can be a game changer for your automation testing eff
 
 - **Enhanced Team Collaboration:** This feature fosters better communication and knowledge sharing within teams, enabling a more integrated and informed testing process.
 
-📕 Refer to our comprehensive [Team Management documentation](/support/docs/team-management/) to know more!
+📕 Refer to our comprehensive [Team Management documentation](https://www.testmuai.com/support/docs/team-management/) to know more!
 
 ## Version 2.2.7
 
@@ -471,7 +471,7 @@ HyperExecute integrates seamlessly with SmartUI SDK to deliver effortless visual
 
 You can seamlessly integrate SmartUI with your favorite frameworks - Selenium, Playwright, Puppeteer, Cypress, or Appium.
 
-📕 Refer to our comprehensive documentation - [HyperExecute with SmartUI SDK](/support/docs/hyperexecute-smart-ui-sdk-selenium-javascript/)
+📕 Refer to our comprehensive documentation - [HyperExecute with SmartUI SDK](https://www.testmuai.com/support/docs/hyperexecute-smart-ui-sdk-selenium-javascript/)
 
 ### Support for Chrome and Edge Beta Versions 🧑‍💻
 
@@ -483,7 +483,7 @@ HyperExecute now supports the beta versions of Chrome and Edge, allowing you to 
 
 HyperExecute now supports the Native TestNG Reports that offer a standardized and easily accessible summary of information extracted from raw Extent reports per Virtual Machine (VM) at the end of a HyperExecute job.
 
-> Read the [Native TestNG documentation](/support/docs/hyperexecute-native-testng-report/) to understand how to generate it.
+> Read the [Native TestNG documentation](https://www.testmuai.com/support/docs/hyperexecute-native-testng-report/) to understand how to generate it.
 
 ## Version 2.2.5
 
@@ -492,7 +492,7 @@ You can now specify a dedicated secrets file containing sensitive information li
 
 These secrets within the designated file are accessible only within the scope of that particular job execution. This significantly reduces the risk of accidental exposure and improves overall security.
 
-📗 Refer to our comprehensive [documentation](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/#--job-secret-file) for a better understanding.
+📗 Refer to our comprehensive [documentation](https://www.testmuai.com/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/#--job-secret-file) for a better understanding.
 
 ### Microsoft Edge Canary Support for macOS 🚀
 HyperExecute users running macOS can now leverage Microsoft Edge Canary for testing.
@@ -503,18 +503,18 @@ HyperExecute users running macOS can now leverage Microsoft Edge Canary for test
 
 HyperExecute now natively supports local Selenium drivers. This means you can run your tests without having to set up and use a remote Webdriver. This simplifies the setup process and can improve test execution performance.
 
-> 📕 Refer to the detailed [documentation](/support/docs/hyperexecute-how-to-run-tests-using-local-selenium-drivers/).
+> 📕 Refer to the detailed [documentation](https://www.testmuai.com/support/docs/hyperexecute-how-to-run-tests-using-local-selenium-drivers/).
 
 ### Playwright Real Device Support 📲
 HyperExecute now supports running Playwright tests on real devices. This allows you to test your web applications on actual devices, ensuring they function correctly in real-world scenarios.
 
-> 📘 Read the [documentation](/support/docs/playwright-real-device-on-hyperexecute/) to understand the step-by-step guidance.
+> 📘 Read the [documentation](https://www.testmuai.com/support/docs/playwright-real-device-on-hyperexecute/) to understand the step-by-step guidance.
 
 ### Smart UI Testing in HyperExecute using Playwright
 
 HyperExecute now supports integration with SmartUI for your Playwright tests. This allows you to use SmartUI's visual verification capabilities to ensure that your web applications are visually consistent and functional.
 
-> :green_book: Check the [documentation](/support/docs/hyperexecute-smart-ui-test-using-playwright/) to trigger your tests.
+> :green_book: Check the [documentation](https://www.testmuai.com/support/docs/hyperexecute-smart-ui-test-using-playwright/) to trigger your tests.
 
 ## Version 2.2.2
 
@@ -522,7 +522,7 @@ HyperExecute now supports integration with SmartUI for your Playwright tests. Th
 
 Testsigma is an AI Native, cloud-based test automation platform designed to help testers create, run, and maintain automated tests for various applications. It caters to web, mobile, and API testing, aiming to simplify the automation process for users of all experience levels.
 
-> Refer to the detailed documentation on how to integrate [Testsigma](/support/docs/hyperexecute-testsigma-integration/) with HyperExecute.
+> Refer to the detailed documentation on how to integrate [Testsigma](https://www.testmuai.com/support/docs/hyperexecute-testsigma-integration/) with HyperExecute.
 
 ## Version 2.2.1
 
@@ -530,7 +530,7 @@ Testsigma is an AI Native, cloud-based test automation platform designed to help
 
 The `errorCategorizedOnFailureOnly` flag lets you control when error categorization happens after a job runs. Normally, errors are categorized for every stage, even if the stage succeeded. Enabling this flag ensures that errors are only categorized for stages that failed (not green).
 
-> Refer to the documentation for more details on the [errorCategorizedOnFailureOnly](/support/docs/deep-dive-into-hyperexecute-yaml/#errorcategorizedonfailureonly)
+> Refer to the documentation for more details on the [errorCategorizedOnFailureOnly](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#errorcategorizedonfailureonly)
 
 ## Version 2.2.0
 
@@ -546,7 +546,7 @@ Supercharge your development workflow by significantly reducing codebase upload 
 
 - **Efficient Resource Utilization :** Reduce strain on your network and platform resources. 👨🏻‍💻🧑‍💻
 
-> 📕 Check the documentation of [differentialUpload](/support/docs/deep-dive-into-hyperexecute-yaml/#differentialupload) flag
+> 📕 Check the documentation of [differentialUpload](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#differentialupload) flag
 
 ### Enhance your UI Testing Experience
 
@@ -560,7 +560,7 @@ You can selectively exclude specific elements from visual comparisons during you
 
 - **Testing Specific Sections :** Target a particular area of your webpage for more granular testing.
 
-> 📕 Learn more about the [ignoreDOM](/support/docs/hyperexecute-smart-ui-testing-using-selenium/#smart-ui-test-keywords) flag
+> 📕 Learn more about the [ignoreDOM](https://www.testmuai.com/support/docs/hyperexecute-smart-ui-testing-using-selenium/#smart-ui-test-keywords) flag
 
 ## Version 2.1.6
 
@@ -574,7 +574,7 @@ This enhancement streamlines your testing workflow by ensuring essential post-st
 alwaysRunPostSteps: true
 ```
 
-> 📕 Check the documentation to understand more about the [alwaysRunPostSteps](/support/docs/deep-dive-into-hyperexecute-yaml/#alwaysrunpoststeps) flag
+> 📕 Check the documentation to understand more about the [alwaysRunPostSteps](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#alwaysrunpoststeps) flag
 
 ## Version 2.1.5
 
@@ -582,19 +582,19 @@ alwaysRunPostSteps: true
 
 Optimize your development workflow with HyperExecute's streamlined Maven runtime integration. Benefit from seamless integration and performance enhancements designed specifically for Maven-driven projects, refining your execution processes to increase efficiency.
 
-> Check the [documentation](/support/docs/deep-dive-into-hyperexecute-yaml/#runtime) for detailed understanding.
+> Check the [documentation](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#runtime) for detailed understanding.
 
 ### Refined Test Control Through Regex Retry Option ⚙️
 
 Regular expressions offer precise control, allowing you to fine-tune when test retries are triggered. This allows you to precisely define scenarios where retests are triggered, optimizing resource utilization and ensuring targeted test execution.
 
-> For more details, Check the documentation on [retryOptions](/support/docs/deep-dive-into-hyperexecute-yaml/#retryoptions) flag.
+> For more details, Check the documentation on [retryOptions](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#retryoptions) flag.
 
 ### Simplified Artifact Naming with Matrix Parameter Values 📝
 
 Artifact management is simplified by allowing you to replace artifact names with browser parameter values. This enhancement ensures consistency and clarity in your project, making it easier to manage and track artifacts associated with different parameters.
 
-> Go through the documentation to learn [how to change the artifacts folder name value](/support/docs/hyperexecute-artifacts/#:~:text=You%20can%20replace%20the%20Artifacts%20folder%20name%20value%20with%20any%20of%20the%20Matrix%20parameters%20value.)
+> Go through the documentation to learn [how to change the artifacts folder name value](https://www.testmuai.com/support/docs/hyperexecute-artifacts/#:~:text=You%20can%20replace%20the%20Artifacts%20folder%20name%20value%20with%20any%20of%20the%20Matrix%20parameters%20value.)
 
 ## Version 2.1.3
 
@@ -614,7 +614,7 @@ You can now test your web applications on the latest beta versions of popular br
 
 ### Email Delivery of HyperExecute Job Artifacts
 
-You can now receive [Job Artifacts](/support/docs/hyperexecute-artifacts/) directly via email, streamlining the process of accessing and managing your execution results.
+You can now receive [Job Artifacts](https://www.testmuai.com/support/docs/hyperexecute-artifacts/) directly via email, streamlining the process of accessing and managing your execution results.
 
 To receive the Artifacts via mail, you simply need to pass a `email` flag in your YAML file.
 
@@ -627,4 +627,4 @@ uploadArtifacts:
         - <another_email_id@example.com>
 ```
 
-> Refer to the detailed documentation on [how to receive artifacts via email](/support/docs/hyperexecute-email-reports/#how-to-receive-your-artifacts-via-email)
+> Refer to the detailed documentation on [how to receive artifacts via email](https://www.testmuai.com/support/docs/hyperexecute-email-reports/#how-to-receive-your-artifacts-via-email)

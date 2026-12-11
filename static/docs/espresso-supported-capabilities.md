@@ -4,7 +4,7 @@
 
 This document provide details about the features and capabilities supported for Espresso Framework on TestMu AI.
 
-> The capabilities listed in this document are also supported for [Virtual Devices](/support/docs/app-automation-on-emulators-simulators/)
+> The capabilities listed in this document are also supported for [Virtual Devices](https://www.testmuai.com/support/docs/app-automation-on-emulators-simulators/)
 
 | Capability Name | Data Type | Description |
 |------|-----------|-------------|
@@ -18,7 +18,7 @@ This document provide details about the features and capabilities supported for 
 | network | Boolean | To generate the network logs , pass the value as `network: true` |
 | network.har | Boolean | To generate the network logs in .har format, pass the value as `network.har: true` only works with `network:true` |
 | build | String | To set the Espresso build name. Example: `build: My Espresso Build`. |
-| geoLocation | String | Set the geolocation [country code](/support/docs/appium-ip-geolocation/#supported-ip-geolocations) if you want to enable the same in your test. Example - `geoLocation: FR`|
+| geoLocation | String | Set the geolocation [country code](https://www.testmuai.com/support/docs/appium-ip-geolocation/#supported-ip-geolocations) if you want to enable the same in your test. Example - `geoLocation: FR`|
 | gpsLocation | Decimal | The capability should be defined to override the device’s default GPS coordinates and should be provided as a comma-separated string. Example: `"location": {"lat": "-50","long": "150.028333"}`|
 | enableBluetooth | Boolean | Used to enable the bluetooth functionality during the session. Example: `enableBluetooth: true`|
 | tunnel, tunnelName | Boolean | To activate the tunnel mode, pass the value as `tunnel: true` and provide the name of your tunnel as `tunnelName: NewTunnel` |
@@ -28,8 +28,8 @@ This document provide details about the features and capabilities supported for 
 | testRemarks   | Boolean | Set to `true` to surface failure remarks at the top of the dashboard when a test fails. Has no effect on passing tests. **Default**: `false`. |
 | retries   | Integer |Defines the number of times a test should automatically retry if it fails. Maximum allowed value: 5.|
 | region | String | Set the region for the test execution data center. Supported values: `US`, `EU`, `AP`. **Default:** Nearest data center. Example: `region: EU` |
-| networkProfile Real| String | Set a predefined [network throttling](/support/docs/app-auto-network-throttling/) profile during test execution. Requires `network: true`. **Default:** `null`. Example: `networkProfile: 2g-gprs-good` |
-| uploadMedia | String | Upload media files to the device for testing. Provide the media URL generated after [uploading the file](/support/docs/upload-media/). Accepts up to 10 media URLs per session. **Default:** `null`. Example: `uploadMedia: lt://MEDIA123456789` |
+| networkProfile Real| String | Set a predefined [network throttling](https://www.testmuai.com/support/docs/app-auto-network-throttling/) profile during test execution. Requires `network: true`. **Default:** `null`. Example: `networkProfile: 2g-gprs-good` |
+| uploadMedia | String | Upload media files to the device for testing. Provide the media URL generated after [uploading the file](https://www.testmuai.com/support/docs/upload-media/). Accepts up to 10 media URLs per session. **Default:** `null`. Example: `uploadMedia: lt://MEDIA123456789` |
 
 Ensure that the latitude is between -90 and 90, and the longitude is between -180 and 180. Otherwise, an error will occur like "Invalid GPS location: Latitude must be between -90 and +90, Longitude must be between -180 and +180."
 

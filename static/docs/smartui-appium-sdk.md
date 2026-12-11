@@ -33,7 +33,7 @@ The SmartUI App SDK provides a native Java library for integrating visual regres
 - Type-safe integration with your existing test framework
 - Comprehensive error handling and logging
 
-**Documentation**: [Appium Java SDK](/support/docs/smartui-appium-java-sdk) - Complete guide with best practices and troubleshooting
+**Documentation**: [Appium Java SDK](https://www.testmuai.com/support/docs/smartui-appium-java-sdk) - Complete guide with best practices and troubleshooting
 
 ### Hooks Integration (JavaScript, Python, Ruby, C#)
 
@@ -43,7 +43,7 @@ For languages other than Java, SmartUI uses Hooks integration, which leverages A
 - Uses simple execute commands for screenshot capture
 - Supports both viewport and full-page screenshots
 
-**Documentation**: [Appium Hooks](/support/docs/smartui-appium-hooks) - Complete guide for JavaScript, Python, Ruby, and C# implementations
+**Documentation**: [Appium Hooks](https://www.testmuai.com/support/docs/smartui-appium-hooks) - Complete guide for JavaScript, Python, Ruby, and C# implementations
 
 #### Quick Start with Hooks
 
@@ -132,12 +132,12 @@ $env:PROJECT_TOKEN="your_project_token"
 
 After selecting your preferred language, refer to the specific documentation for detailed integration steps:
 
-- **[Java SDK](/support/docs/smartui-appium-java-sdk)** - Complete guide with best practices and troubleshooting
-- **[Appium Hooks](/support/docs/smartui-appium-hooks)** - For JavaScript, Python, Ruby, and C# implementations
+- **[Java SDK](https://www.testmuai.com/support/docs/smartui-appium-java-sdk)** - Complete guide with best practices and troubleshooting
+- **[Appium Hooks](https://www.testmuai.com/support/docs/smartui-appium-hooks)** - For JavaScript, Python, Ruby, and C# implementations
 
 ## Additional Resources
 
-- [Comprehensive Troubleshooting Guide](/support/docs/smartui-troubleshooting-guide) - Solutions for common issues
-- [Handling Dynamic Data](/support/docs/smartui-handle-dynamic-data) - Handle dynamic content in mobile apps
-- [Baseline Management](/support/docs/smartui-baseline-management) - Manage your test baselines
-- [Running Your First Project](/support/docs/smartui-running-your-first-project) - Get started with SmartUI
+- [Comprehensive Troubleshooting Guide](https://www.testmuai.com/support/docs/smartui-troubleshooting-guide) - Solutions for common issues
+- [Handling Dynamic Data](https://www.testmuai.com/support/docs/smartui-handle-dynamic-data) - Handle dynamic content in mobile apps
+- [Baseline Management](https://www.testmuai.com/support/docs/smartui-baseline-management) - Manage your test baselines
+- [Running Your First Project](https://www.testmuai.com/support/docs/smartui-running-your-first-project) - Get started with SmartUI

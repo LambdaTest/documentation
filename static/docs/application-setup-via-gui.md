@@ -13,7 +13,7 @@ Wait for the file to upload and process. A success message will indicate when yo
 - **Open App Settings :** Once uploaded, find your application in the list and click on the Settings button.
 - **Copy the App ID :** In the settings, locate the App ID field. Copy this ID, as it will be required to reference your app in automated tests or other configurations.
 
-> Learn how to [Upload Apps on TestMu AI’s Real Device Cloud](/support/docs/upload-apps-on-real-device-cloud/) in detail.
+> Learn how to [Upload Apps on TestMu AI’s Real Device Cloud](https://www.testmuai.com/support/docs/upload-apps-on-real-device-cloud/) in detail.
 
 - You can access the [**Virtual Device Dashboard**](https://www.testmuai.com/login/?redirectTo=https://app.lambdatest.com/console/realtime/app).
 - For **Virtual Devices**, the steps remain identical to those for Real Devices.

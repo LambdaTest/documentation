@@ -2,13 +2,13 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-Use this guide when your **Selenium** tests use **JUnit 5 (Jupiter)**. Accessibility is still driven entirely by **grid capabilities** and the **`lambda-accessibility-scan`** hook (or **auto-scan**), identical to the [Selenium Accessibility Automation](/support/docs/accessibility-automation-test/) flow. Only the test lifecycle annotations differ.
+Use this guide when your **Selenium** tests use **JUnit 5 (Jupiter)**. Accessibility is still driven entirely by **grid capabilities** and the **`lambda-accessibility-scan`** hook (or **auto-scan**), identical to the [Selenium Accessibility Automation](https://www.testmuai.com/support/docs/accessibility-automation-test/) flow. Only the test lifecycle annotations differ.
 
 > **Browsers:** Use **Chrome or Edge** with supported versions for Accessibility Automation.
 
 ## Prerequisites
 
-- TestMu AI credentials as **environment variables** ([guide](/support/docs/using-environment-variables-for-authentication-credentials/))
+- TestMu AI credentials as **environment variables** ([guide](https://www.testmuai.com/support/docs/using-environment-variables-for-authentication-credentials/))
 - JUnit 5 on the classpath (`junit-jupiter-api`, etc.) driving Selenium
 - Accessibility enabled for your account
 
@@ -25,7 +25,7 @@ capabilities.setCapability("accessibility", true);
 capabilities.setCapability("accessibility.wcagVersion", "wcag21aa"); // optional
 ```
 
-See [Configure Accessibility Automation](/support/docs/accessibility-automation-settings/) for all flags.
+See [Configure Accessibility Automation](https://www.testmuai.com/support/docs/accessibility-automation-settings/) for all flags.
 
 ### 3. Trigger scans
 
@@ -62,7 +62,7 @@ Add `@Tag("a11y")` or parallel config if you want selective Accessibility runs i
 
 ## Related docs
 
-- [Selenium](/support/docs/accessibility-automation-test/)
-- [Configure Accessibility Automation](/support/docs/accessibility-automation-settings/)
-- [TestNG](/support/docs/accessibility-testng-test/)
-- [CI/CD Integration Guide](/support/docs/accessibility-cicd-integration-guide/)
+- [Selenium](https://www.testmuai.com/support/docs/accessibility-automation-test/)
+- [Configure Accessibility Automation](https://www.testmuai.com/support/docs/accessibility-automation-settings/)
+- [TestNG](https://www.testmuai.com/support/docs/accessibility-testng-test/)
+- [CI/CD Integration Guide](https://www.testmuai.com/support/docs/accessibility-cicd-integration-guide/)

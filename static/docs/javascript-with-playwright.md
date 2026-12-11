@@ -42,7 +42,7 @@ wsEndpoint: `wss://cdp.lambdatest.com/playwright?capabilities=${encodeURICompone
 
 What changes between them is only the setup file that holds this connection: a Playwright test fixture, a runner config, or a Cucumber.js world. That is what each tab covers.
 
-Use the [Capabilities Generator](https://www.testmuai.com/capabilities-generator/) to build a capabilities block for any [supported browser, version, and OS combination](/support/docs/playwright-bundled-browser-support/).
+Use the [Capabilities Generator](https://www.testmuai.com/capabilities-generator/) to build a capabilities block for any [supported browser, version, and OS combination](https://www.testmuai.com/support/docs/playwright-bundled-browser-support/).
 
 ## Run a Test with Playwright Using JavaScript
 

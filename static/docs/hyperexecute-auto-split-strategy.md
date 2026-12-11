@@ -8,7 +8,7 @@ The Smart **Auto Split Strategy** enables you to distribute tests across multipl
 - Efficient distribution of tests across nodes.
 - Fine-grained control over test distribution.
 - Maximization of concurrency for faster results.
-- [Automatic reordering of test cases](/support/docs/hyperexecute-auto-split-strategy/#automatic-reordering-of-test-cases), prioritizing failed ones for faster feedback in subsequent executions.
+- [Automatic reordering of test cases](https://www.testmuai.com/support/docs/hyperexecute-auto-split-strategy/#automatic-reordering-of-test-cases), prioritizing failed ones for faster feedback in subsequent executions.
 
 > HyperExecute provides flexibility to distribute tests at file level, scenario level, module level, and practically anything, provided you have a way to list down all the possible values of the entity that has to be distributed.
 
@@ -20,7 +20,7 @@ For enabling auto-test splitting, set the `autosplit` key to *true*  in the Hype
 autosplit: true
 ```
 
-Along with that, you need to provide [`testDiscovery`](/support/docs/deep-dive-into-hyperexecute-yaml/#testdiscovery) and [`testRunnerCommand`](/support/docs/deep-dive-into-hyperexecute-yaml/#testrunnercommand) flags in your YAML file as well.
+Along with that, you need to provide [`testDiscovery`](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#testdiscovery) and [`testRunnerCommand`](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#testrunnercommand) flags in your YAML file as well.
 
 ### Configuration Parameters
 
@@ -35,7 +35,7 @@ concurrency: 7
 
 #### 2. `testDiscovery`
 - It is used to list down all the values to be distributed. HyperExecute will execute the **`testDiscovery`** command verbatim and expects distinct values to be on separate lines. It can be as simple as a list of files on different lines.
-- This can be used later to split tests over files, modules, or any level supported by your [language and framework](/support/docs/hyperexecute-supported-languages-and-frameworks/).
+- This can be used later to split tests over files, modules, or any level supported by your [language and framework](https://www.testmuai.com/support/docs/hyperexecute-supported-languages-and-frameworks/).
 - It is used for locating/discovering the tests that are a part of the project. You can use the combination of *grep*, **`awk`**, **`sed`**, or any valid command to locate the tests that you intend to run. For NodeJS, usually at file level, for Python at class level, in Java  at class and module level. For Cucumber based frameworks at scenario level or feature level or at tag level.
 
 A few samples are given below:

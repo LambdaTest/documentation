@@ -31,7 +31,7 @@ Use instruction:
 
 If issues arise:
 
-- Use TestMu AI App Live [UI Inspector](/support/docs/ui-inspector/) to verify if the element class is supported.
+- Use TestMu AI App Live [UI Inspector](https://www.testmuai.com/support/docs/ui-inspector/) to verify if the element class is supported.
 
 ## Dismissing Popups
 
@@ -56,7 +56,7 @@ Example:
 
 ## Wait Instructions
 
-- Always insert explicit `wait` commands if a screen or element load takes time after an action. Refer [this doc](/support/docs/kane-ai-command-guide/#waits--timeouts).
+- Always insert explicit `wait` commands if a screen or element load takes time after an action. Refer [this doc](https://www.testmuai.com/support/docs/kane-ai-command-guide/#waits--timeouts).
 
 Example:
 

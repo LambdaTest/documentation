@@ -7,7 +7,7 @@ Testing your webapp or applications often involves using sensitive data like pas
 HyperExecute provides a secure **Secret Management Vault** to keep your sensitive information safe. This doc covers **user-level secrets** that are tied to your individual account.
 
 **On-premise deployments**
-On-prem, manage secrets from your organization's own HyperExecute dashboard. The `${{.secrets.<KEY_NAME>}}` syntax is the same. See [Add Project secrets](/support/docs/hyperexecute-on-premise-user-guide/#add-project-secrets).
+On-prem, manage secrets from your organization's own HyperExecute dashboard. The `${{.secrets.<KEY_NAME>}}` syntax is the same. See [Add Project secrets](https://www.testmuai.com/support/docs/hyperexecute-on-premise-user-guide/#add-project-secrets).
 
 ## Secret Scopes
 
@@ -16,10 +16,10 @@ HyperExecute supports secrets at multiple levels:
 | Scope | Access | Use Case |
 |-------|--------|----------|
 | **User-Level** (this doc) | Tied to your individual account, available to all your jobs | Personal credentials, user-specific API keys |
-| **[Org-Level](/support/docs/hyperexecute-how-to-save-and-manage-secrets/#org-level-secrets)** *(Enterprise only)* | Shared across all users and projects in the organization, managed by admins | Org-wide API keys, shared access tokens |
-| **[Project-Level](/support/docs/hyperexecute-how-to-manage-project-level-secrets/)** | Scoped to a specific project, shared across all users on the project | Project-specific credentials, team-shared keys |
+| **[Org-Level](https://www.testmuai.com/support/docs/hyperexecute-how-to-save-and-manage-secrets/#org-level-secrets)** *(Enterprise only)* | Shared across all users and projects in the organization, managed by admins | Org-wide API keys, shared access tokens |
+| **[Project-Level](https://www.testmuai.com/support/docs/hyperexecute-how-to-manage-project-level-secrets/)** | Scoped to a specific project, shared across all users on the project | Project-specific credentials, team-shared keys |
 
-Secrets are stored as `key:value` pairs where **values** are encrypted and not visible to anyone. They can only be [updated](/support/docs/hyperexecute-how-to-save-and-manage-secrets/#update-your-existing-secrets) with a new value.
+Secrets are stored as `key:value` pairs where **values** are encrypted and not visible to anyone. They can only be [updated](https://www.testmuai.com/support/docs/hyperexecute-how-to-save-and-manage-secrets/#update-your-existing-secrets) with a new value.
 
 ## Create a New Secret
 
@@ -111,7 +111,7 @@ Project-level secrets are bound to a specific HyperExecute project instead of a 
 ## How to Add Project Level Secrets?
 ### Step 1: Create a Project
 
-To begin, create a new project on the TestMu AI platform. Follow the instructions to [Create a Project](/support/docs/hyperexecute-projects/#setup-custom-project)
+To begin, create a new project on the TestMu AI platform. Follow the instructions to [Create a Project](https://www.testmuai.com/support/docs/hyperexecute-projects/#setup-custom-project)
 
 ### Step 2: Add Secrets to the Project
 Once your project is created:

@@ -277,7 +277,7 @@ Resolve common issues when running tests with the SDK.
 
 Find related guides and tools for further configuration.
 
-- [TestMu AI Selenium Grid Documentation](/support/docs/testmu-running-your-first-selenium-test/)
+- [TestMu AI Selenium Grid Documentation](https://www.testmuai.com/support/docs/testmu-running-your-first-selenium-test/)
 - [Capabilities Generator](https://www.testmuai.com/capabilities-generator/)
 - [GitHub Repository](https://github.com/Lambdatest/lambdatest-java-selenium-sdk)
 - [TestMu AI Support](https://www.testmuai.com/support)

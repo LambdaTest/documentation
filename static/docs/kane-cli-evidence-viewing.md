@@ -61,5 +61,5 @@ It remembers your recently opened packs, and reads packs with ranged requests, s
 
 ## Next steps
 
-- [Debugging a failed run](/support/docs/kane-cli-evidence-debugging/) — what to look at first.
-- [Validating packs](/support/docs/kane-cli-evidence-validate/) — if a pack will not open.
+- [Debugging a failed run](https://www.testmuai.com/support/docs/kane-cli-evidence-debugging/) — what to look at first.
+- [Validating packs](https://www.testmuai.com/support/docs/kane-cli-evidence-validate/) — if a pack will not open.

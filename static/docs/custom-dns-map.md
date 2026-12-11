@@ -56,12 +56,12 @@ The `customDnsMap` capability offers the following benefits.
 
 ## Conclusion
 
-The `customDnsMap` capability improves the efficiency and flexibility of testing and development workflows on the TestMu AI platform. Use it to redirect domains, simulate server failures, and test against specific backend servers. For other environment options, see the full list of [Selenium automation capabilities](/support/docs/selenium-automation-capabilities/) and how to route tests through a Selenium proxy.
+The `customDnsMap` capability improves the efficiency and flexibility of testing and development workflows on the TestMu AI platform. Use it to redirect domains, simulate server failures, and test against specific backend servers. For other environment options, see the full list of [Selenium automation capabilities](https://www.testmuai.com/support/docs/selenium-automation-capabilities/) and how to route tests through a Selenium proxy.
 
 ## Next Steps
 
 Continue with these related guides:
 
-- [Custom Headers](/support/docs/custom-headers/)
-- [Run Selenium Tests Behind the Proxy](/support/docs/selenium-tests-behind-proxy/)
-- [Selenium Automation Capabilities](/support/docs/selenium-automation-capabilities/)
+- [Custom Headers](https://www.testmuai.com/support/docs/custom-headers/)
+- [Run Selenium Tests Behind the Proxy](https://www.testmuai.com/support/docs/selenium-tests-behind-proxy/)
+- [Selenium Automation Capabilities](https://www.testmuai.com/support/docs/selenium-automation-capabilities/)

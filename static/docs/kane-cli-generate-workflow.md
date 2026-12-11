@@ -2,7 +2,7 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-`kane-cli generate` is built around a simple loop: **generate → refine → save → run**. Each command is one turn that exits when done; you move between turns with the request id. This page walks the loop end to end. For the feature overview and option reference, see [Generating test cases with AI](/support/docs/kane-cli-generate/).
+`kane-cli generate` is built around a simple loop: **generate → refine → save → run**. Each command is one turn that exits when done; you move between turns with the request id. This page walks the loop end to end. For the feature overview and option reference, see [Generating test cases with AI](https://www.testmuai.com/support/docs/kane-cli-generate/).
 
 ## 1. Generate
 
@@ -88,7 +88,7 @@ Choose a different location with `--out`, and name the suite with `--name`:
 kane-cli generate --save --req 23271 --out ./tests --name checkout-suite
 ```
 
-Only functional cases are written: non-functional cases (Security, Performance, …) are part of the generated result but are not saved as runnable tests. See [Saving is functional-only](/support/docs/kane-cli-generate/#saving-is-functional-only).
+Only functional cases are written: non-functional cases (Security, Performance, …) are part of the generated result but are not saved as runnable tests. See [Saving is functional-only](https://www.testmuai.com/support/docs/kane-cli-generate/#saving-is-functional-only).
 
 ## 4. Run
 
@@ -98,7 +98,7 @@ The saved files are ordinary `_test.md` tests. Run any of them with `testmd`:
 kane-cli testmd run .testmuai/tests/checkout-23271/checkout/guest-checkout_test.md
 ```
 
-From here, everything in the [testmd docs](/support/docs/kane-cli-testmd/) applies: replay from cache, edit steps, compose with `@import`, and commit the output to git.
+From here, everything in the [testmd docs](https://www.testmuai.com/support/docs/kane-cli-testmd/) applies: replay from cache, edit steps, compose with `@import`, and commit the output to git.
 
 ## Automating it (agents / CI)
 
@@ -126,5 +126,5 @@ Invalid flag combinations exit `2` with a message explaining the fix, for exampl
 
 ## Next steps
 
-- [Generating test cases with AI](/support/docs/kane-cli-generate/): overview, modes, and the full option reference.
-- [Running tests with testmd](/support/docs/kane-cli-testmd/): run and replay the files `--save` produces.
+- [Generating test cases with AI](https://www.testmuai.com/support/docs/kane-cli-generate/): overview, modes, and the full option reference.
+- [Running tests with testmd](https://www.testmuai.com/support/docs/kane-cli-testmd/): run and replay the files `--save` produces.

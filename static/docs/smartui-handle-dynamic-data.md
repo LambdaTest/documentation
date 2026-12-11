@@ -12,7 +12,7 @@ SmartUI provides two powerful options to handle dynamic data:
 - **Select DOM Elements**: Include only specific elements in visual comparison
 
 **Related Documentation**
-If you're experiencing high mismatch percentages or false positives, see our [Comprehensive Troubleshooting Guide](/support/docs/smartui-troubleshooting-guide) for solutions. For project-level settings, check [Project Settings](/support/docs/smartui-project-settings).
+If you're experiencing high mismatch percentages or false positives, see our [Comprehensive Troubleshooting Guide](https://www.testmuai.com/support/docs/smartui-troubleshooting-guide) for solutions. For project-level settings, check [Project Settings](https://www.testmuai.com/support/docs/smartui-project-settings).
 
 ## When to Use Dynamic Data Handling
 
@@ -488,10 +488,10 @@ await smartuiSnapshot(driver, 'Page', options);
 
 ## Additional Resources
 
-- [Comprehensive Troubleshooting Guide](/support/docs/smartui-troubleshooting-guide) - Detailed solutions for common issues
-- [SmartUI SDK Configuration Options](/support/docs/smartui-sdk-config-options)
-- [Handling Videos](/support/docs/smartui-handle-videos)
-- [Handling Lazy Loading](/support/docs/smartui-handle-lazy-loading)
-- [Smart Ignore Feature](/support/docs/smartui-smartignore)
-- [Project Settings](/support/docs/smartui-project-settings) - Configure pixel thresholds and comparison settings
-- [Baseline Management](/support/docs/smartui-baseline-management) - Learn how to manage baselines effectively
+- [Comprehensive Troubleshooting Guide](https://www.testmuai.com/support/docs/smartui-troubleshooting-guide) - Detailed solutions for common issues
+- [SmartUI SDK Configuration Options](https://www.testmuai.com/support/docs/smartui-sdk-config-options)
+- [Handling Videos](https://www.testmuai.com/support/docs/smartui-handle-videos)
+- [Handling Lazy Loading](https://www.testmuai.com/support/docs/smartui-handle-lazy-loading)
+- [Smart Ignore Feature](https://www.testmuai.com/support/docs/smartui-smartignore)
+- [Project Settings](https://www.testmuai.com/support/docs/smartui-project-settings) - Configure pixel thresholds and comparison settings
+- [Baseline Management](https://www.testmuai.com/support/docs/smartui-baseline-management) - Learn how to manage baselines effectively

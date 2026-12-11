@@ -81,7 +81,7 @@ In this guide, we will walk through integrating PingOne SCIM provisioning with T
 ## Prerequisites
 
 - You will need an Enterprise plan with TestMu AI.
-- The SSO connection must be already established with TestMu AI. Learn how to [create a SSO Connection with TestMu AI](/support/docs/testmu-sso-self-serve/).
+- The SSO connection must be already established with TestMu AI. Learn how to [create a SSO Connection with TestMu AI](https://www.testmuai.com/support/docs/testmu-sso-self-serve/).
 
 ## Integrating SCIM User Provisioning with PingOne
 
@@ -204,7 +204,7 @@ Set an **is any group → Team** rule with **Approve automatically** on to map a
 
 Once PingOne pushes the groups, go to **SCIM Provisioning** > **Groups** tab to see the synced groups.
 
-If you configured a rule with **Approve automatically** on, the groups will be automatically approved and members synced. To add a group to more teams, click it and pick the teams on its **Mappings** tab. See [Mapping Groups](/support/docs/scim/#mapping-groups-to-lambdatest-entities).
+If you configured a rule with **Approve automatically** on, the groups will be automatically approved and members synced. To add a group to more teams, click it and pick the teams on its **Mappings** tab. See [Mapping Groups](https://www.testmuai.com/support/docs/scim/#mapping-groups-to-lambdatest-entities).
 
 Verify that the teams (or concurrency groups / sub-orgs) were created:
 
@@ -220,6 +220,6 @@ Once the provisioning rule runs, group members will appear in the mapped entitie
 | Group renamed | Group renamed, mapped entity renamed to match, rules re-evaluated |
 | Group removed from rule / deleted | Group soft-deleted, members safely unassigned, roles recomputed |
 
-> For details on mapping, conflicts, and rules, see the [SCIM Provisioning guide](/support/docs/scim/#group-provisioning).
+> For details on mapping, conflicts, and rules, see the [SCIM Provisioning guide](https://www.testmuai.com/support/docs/scim/#group-provisioning).
 
 > That's all you need to know about TestMu AI SCIM Provisioning with PingOne. In case you have any questions please feel free to reach out to us via the **24/7 chat support** or email us over [support@testmuai.com](mailto:support@testmuai.com).

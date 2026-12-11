@@ -11,15 +11,15 @@ You can go through the table below to understand exactly why HyperExecute Privat
 | Feature | HyperExecute Standard Cloud | HyperExecute Private Cloud |
 | --------| --------------------------- | -------------------------- |
 | Unlimited end to end automation testing over multiple OS | Linux, Windows, and macOS | Linux and Windows |
-| Smart test orchestration features including [Auto-splitting of tests](/support/docs/hyperexecute-auto-split-strategy/), automatic reordering of tests for [Fail Fast](/support/docs/hyperexecute-failfast/), and more. | ✅ | ✅ |
-| [YAML driven](/support/docs/deep-dive-into-hyperexecute-yaml/) Test orchestration driven. | ✅ | ✅ |
-| [Powerful CLI](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/) to trigger tests. | ✅ | ✅ |
+| Smart test orchestration features including [Auto-splitting of tests](https://www.testmuai.com/support/docs/hyperexecute-auto-split-strategy/), automatic reordering of tests for [Fail Fast](https://www.testmuai.com/support/docs/hyperexecute-failfast/), and more. | ✅ | ✅ |
+| [YAML driven](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/) Test orchestration driven. | ✅ | ✅ |
+| [Powerful CLI](https://www.testmuai.com/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/) to trigger tests. | ✅ | ✅ |
 | Real time streaming of Terminal Logs | ✅ | ✅ |
 | Comprehensive Test Artifacts management | ✅ | ✅ |
 | Automated report generation for all testing frameworks. | ✅ | ✅ |
 | User Workflow Management | ✅ | ✅ |
 | Intelligent Test Analytics | ✅ |  ❌ |
-| Integration with major [CI/CD platforms and products](/support/docs/integration-with-hyperexecute/) | ✅ | ✅ |
+| Integration with major [CI/CD platforms and products](https://www.testmuai.com/support/docs/integration-with-hyperexecute/) | ✅ | ✅ |
 | Includes all features from TestMu AI's Web + Mobile Automation Plan, along with exclusive HyperExecute benefits | ✅ |  ❌ |
 | 24/7 dedicated customer support for uninterrupted assistance. | ✅ | ✅ |
 | Support for custom testing frameworks |  ❌ | ✅ |

@@ -34,7 +34,7 @@ It will launch the TestMu AI Tunnel where you can notice different running Tunne
 
 Visit the [TestMu AI Dashboard](https://www.testmuai.com/login/?redirectTo=https://automation.lambdatest.com/build), you'll find the Active Tunnel icon on right-side corner. Now that you have set up your TestMu AI Docker Tunnel, you can begin local testing of your website and web pages.
 
-Head over to our documentation to get started: [Testing Locally Hosted Pages](/support/docs/testing-locally-hosted-pages/).
+Head over to our documentation to get started: [Testing Locally Hosted Pages](https://www.testmuai.com/support/docs/testing-locally-hosted-pages/).
 
 ## Advanced Configurations in TestMu AI Docker Tunnel Extension
 

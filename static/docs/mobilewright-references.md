@@ -25,7 +25,7 @@ These are the options you can pass to `testMuDriver()` from the [`@testmuai/mobi
 | `app` | `string` | `TESTMU_APP`, then `LT_APP` | The app under test: an `lt://` app ID, a local `.apk`, `.aab`, or `.ipa` path (uploaded once per run), or a public https URL. |
 | `apps` | `object` | – | Per-platform apps, keyed `android`, `ios`, `android-real`, or `ios-real`. A `-real` key takes precedence when `deviceType` is `'real'`. Each value can be a string or an array; extra entries in an array are installed as helper apps (up to 3). Takes precedence over `app`. |
 
-For details, see [Provide your app](/support/docs/mobilewright-set-up-test-environment/#provide-your-app).
+For details, see [Provide your app](https://www.testmuai.com/support/docs/mobilewright-set-up-test-environment/#provide-your-app).
 
 ### Build and session details
 
@@ -37,7 +37,7 @@ For details, see [Provide your app](/support/docs/mobilewright-set-up-test-envir
 | `tags` | `string[]` | – | Tags added to every session. |
 | `testResults` | `boolean` | `true` | Push the pass or fail status of each session to the dashboard. |
 
-See [Test status and reports](/support/docs/getting-started-with-mobilewright-testing/#test-status-and-reports).
+See [Test status and reports](https://www.testmuai.com/support/docs/getting-started-with-mobilewright-testing/#test-status-and-reports).
 
 ### Timeouts
 
@@ -56,8 +56,8 @@ See [Test status and reports](/support/docs/getting-started-with-mobilewright-te
 | `region` | `'US' \| 'EU' \| 'AP'` | Nearest data center | Data center the session runs in. |
 | `tunnel` | `boolean` | – | Route device traffic through a TestMu AI Tunnel. |
 | `tunnelName` | `string` | – | Name of the tunnel to use. |
-| `geoLocation` | `string` | – | Two-letter country code for [IP geolocation](/support/docs/appium-ip-geolocation/). |
-| `timezone` | `string` | Device default | Device timezone. See [Supported Timezones](/support/docs/supported-timezone/). |
+| `geoLocation` | `string` | – | Two-letter country code for [IP geolocation](https://www.testmuai.com/support/docs/appium-ip-geolocation/). |
+| `timezone` | `string` | Device default | Device timezone. See [Supported Timezones](https://www.testmuai.com/support/docs/supported-timezone/). |
 | `networkLog` | `boolean` | – | Capture network logs. Maps to the `network` capability. |
 | `deviceLog` | `boolean` | – | Capture device logs. Maps to the `devicelog` capability. |
 | `video` | `boolean` | – | Record a video of the session. |
@@ -67,13 +67,13 @@ See [Test status and reports](/support/docs/getting-started-with-mobilewright-te
 | `autoDismissAlerts` | `boolean` | – | iOS only. Dismiss system alerts automatically. |
 | `appiumVersion` | `string` | Platform default | Automation server version used for the session. |
 
-See [Test features](/support/docs/mobilewright-set-up-test-environment/#test-features) for examples.
+See [Test features](https://www.testmuai.com/support/docs/mobilewright-set-up-test-environment/#test-features) for examples.
 
 ### Element visibility and snapshots
 
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
-| `visibility` | `'native' \| 'bounds'` | `'native'` | How iOS element visibility is judged. `'native'` uses the visibility reported by iOS. `'bounds'` treats any element with on-screen size as visible, which matches local Mobilewright runs. See [Known differences](/support/docs/mobilewright-references/#known-differences-from-local-runs). |
+| `visibility` | `'native' \| 'bounds'` | `'native'` | How iOS element visibility is judged. `'native'` uses the visibility reported by iOS. `'bounds'` treats any element with on-screen size as visible, which matches local Mobilewright runs. See [Known differences](https://www.testmuai.com/support/docs/mobilewright-references/#known-differences-from-local-runs). |
 | `snapshotTuning` | `object \| false` | Tuned for speed | Controls how the screen hierarchy is read. The defaults are tuned for Mobilewright; pass `false` to use the device's default settings. |
 
 ### Capability overrides
@@ -145,7 +145,7 @@ The `use` block accepts the device fields from the table above (`platform`, `bun
 
 ### Projects
 
-Each project runs the matching tests with its own settings. A project accepts `name` (required), `use`, `timeout`, `testDir`, `testMatch`, `testIgnore`, `outputDir`, `retries`, `grep`, `grepInvert`, and `dependencies`. For an Android and iOS example, see [Run tests in parallel](/support/docs/getting-started-with-mobilewright-testing/#run-tests-in-parallel).
+Each project runs the matching tests with its own settings. A project accepts `name` (required), `use`, `timeout`, `testDir`, `testMatch`, `testIgnore`, `outputDir`, `retries`, `grep`, `grepInvert`, and `dependencies`. For an Android and iOS example, see [Run tests in parallel](https://www.testmuai.com/support/docs/getting-started-with-mobilewright-testing/#run-tests-in-parallel).
 
 ## Troubleshooting
 
@@ -189,8 +189,8 @@ The driver runs your tests on the same automation stack that TestMu AI uses for 
 
 ## Related docs
 
-- [Mobilewright testing overview](/support/docs/mobilewright-overview/)
-- [Run your first test](/support/docs/getting-started-with-mobilewright-testing/)
-- [Set up your test environment](/support/docs/mobilewright-set-up-test-environment/)
+- [Mobilewright testing overview](https://www.testmuai.com/support/docs/mobilewright-overview/)
+- [Run your first test](https://www.testmuai.com/support/docs/getting-started-with-mobilewright-testing/)
+- [Set up your test environment](https://www.testmuai.com/support/docs/mobilewright-set-up-test-environment/)
 - [`@testmuai/mobilewright` on npm](https://www.npmjs.com/package/@testmuai/mobilewright)
 - [Mobilewright on GitHub](https://github.com/mobile-next/mobilewright)

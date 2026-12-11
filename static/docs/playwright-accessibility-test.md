@@ -15,7 +15,7 @@ With **Playwright's bundled Chromium (`pw-chromium`)**, the required extension i
 
 ## Prerequisites
 
-- Your [TestMu AI Username and Access key](/support/docs/using-environment-variables-for-authentication-credentials/)
+- Your [TestMu AI Username and Access key](https://www.testmuai.com/support/docs/using-environment-variables-for-authentication-credentials/)
 - Setup your local machine as per your testing framework.
 
 ## Step-by-Step Guide to Trigger Your Test

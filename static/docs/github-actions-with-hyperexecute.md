@@ -69,7 +69,7 @@ jobs:
 In the steps section, you should declare the execution commands.
   - The first step in the above sample YAML changes the path of the root directory.
   - In the second step it downloads the HyperExecute CLI binary.
-  - The third step runs the HyperExecute CLI binary with the path of the YAML created for HyperExecute. Its `env` block passes your TestMu AI username and access key from the repository secrets as `LT_USERNAME` and `LT_ACCESS_KEY`, which the CLI reads, so they stay off the command line. You can find more information on this [here.](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/)
+  - The third step runs the HyperExecute CLI binary with the path of the YAML created for HyperExecute. Its `env` block passes your TestMu AI username and access key from the repository secrets as `LT_USERNAME` and `LT_ACCESS_KEY`, which the CLI reads, so they stay off the command line. You can find more information on this [here.](https://www.testmuai.com/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/)
 
 ### 4. Run the Workflow
 To run the new pipeline that you just created, click the **Run workflow** button on the workflow page.

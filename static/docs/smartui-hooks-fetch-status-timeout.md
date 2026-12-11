@@ -83,7 +83,7 @@ console.log(result);
 
 ## Related Docs
 
-- [Selenium Visual Regression](/support/docs/selenium-visual-regression/)
-- [Playwright Visual Regression](/support/docs/playwright-visual-regression/)
-- [SmartUI Hooks: Layout, Full-Page Screenshots, and Smart Ignore](/support/docs/smartui-hooks-layout-fullpage-smartignore/)
-- [Take a Screenshot of a Specific Element (SmartUI Hooks)](/support/docs/smartui-hooks-element-screenshot/)
+- [Selenium Visual Regression](https://www.testmuai.com/support/docs/selenium-visual-regression/)
+- [Playwright Visual Regression](https://www.testmuai.com/support/docs/playwright-visual-regression/)
+- [SmartUI Hooks: Layout, Full-Page Screenshots, and Smart Ignore](https://www.testmuai.com/support/docs/smartui-hooks-layout-fullpage-smartignore/)
+- [Take a Screenshot of a Specific Element (SmartUI Hooks)](https://www.testmuai.com/support/docs/smartui-hooks-element-screenshot/)

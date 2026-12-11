@@ -129,7 +129,7 @@ View all supported countries (100+)
 
 ## List of Supported Timezones
 
-The following timezones are supported for automation testing on the TestMu AI platform. Pair the `geoLocation` capability with a timezone override to test across different timezones and validate locale-specific behavior. To reproduce real-world regional conditions more closely, you can also simulate network conditions such as 2G, 3G, or LTE alongside the location. See the full set of [Selenium automation capabilities](/support/docs/selenium-automation-capabilities/) to combine geolocation with other test configurations.
+The following timezones are supported for automation testing on the TestMu AI platform. Pair the `geoLocation` capability with a timezone override to test across different timezones and validate locale-specific behavior. To reproduce real-world regional conditions more closely, you can also simulate network conditions such as 2G, 3G, or LTE alongside the location. See the full set of [Selenium automation capabilities](https://www.testmuai.com/support/docs/selenium-automation-capabilities/) to combine geolocation with other test configurations.
 
 View all supported timezones
 
@@ -566,6 +566,6 @@ View all supported timezones
 
 Continue with these related guides:
 
-- [Configure Timezones](/support/docs/configure-timezones/)
-- [Network Throttling](/support/docs/network-throttling/)
-- [Selenium Automation Capabilities](/support/docs/selenium-automation-capabilities/)
+- [Configure Timezones](https://www.testmuai.com/support/docs/configure-timezones/)
+- [Network Throttling](https://www.testmuai.com/support/docs/network-throttling/)
+- [Selenium Automation Capabilities](https://www.testmuai.com/support/docs/selenium-automation-capabilities/)

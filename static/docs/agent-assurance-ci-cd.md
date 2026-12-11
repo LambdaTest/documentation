@@ -8,7 +8,7 @@ This recipe targets **Rook 0.1.30**. It runs an explicit suite, preserves eviden
 
 ## Set Up CI/CD Through Prompts {#prompt-led-setup}
 
-If you use the [Rook skill in a coding assistant](/support/docs/rook-coding-agents/), describe the outcome in chat. You do not need to type each Rook command below. **The assistant authors and reviews the pipeline; the runner executes Rook CLI commands.** Installing a skill alone does not create a CI job or give the assistant access to your CI account.
+If you use the [Rook skill in a coding assistant](https://www.testmuai.com/support/docs/rook-coding-agents/), describe the outcome in chat. You do not need to type each Rook command below. **The assistant authors and reviews the pipeline; the runner executes Rook CLI commands.** Installing a skill alone does not create a CI job or give the assistant access to your CI account.
 
 ### 1. Establish the Inputs
 
@@ -72,11 +72,11 @@ The command sections later on this page explain **what the assistant automates a
 
 | Platform | What the dedicated guide provides |
 | --- | --- |
-| [GitHub Actions](/support/docs/rook-github-actions/) | A protected-environment workflow, secret configuration, and evidence upload after success or failure. |
-| [Jenkins](/support/docs/rook-jenkins/) | A declarative Jenkinsfile with scoped credentials, isolated Rook state, and archived results. |
-| [Argo CD](/support/docs/rook-argocd/) | A PostSync Kubernetes Job, a reviewed-suite image, secret references, and persistent evidence. |
+| [GitHub Actions](https://www.testmuai.com/support/docs/rook-github-actions/) | A protected-environment workflow, secret configuration, and evidence upload after success or failure. |
+| [Jenkins](https://www.testmuai.com/support/docs/rook-jenkins/) | A declarative Jenkinsfile with scoped credentials, isolated Rook state, and archived results. |
+| [Argo CD](https://www.testmuai.com/support/docs/rook-argocd/) | A PostSync Kubernetes Job, a reviewed-suite image, secret references, and persistent evidence. |
 
-These guides share a downloadable [reviewed-suite gate script](/support/resources/rook/rook-ci.sh), which you review and commit as `ci/rook-ci.sh` in your agent repository. It calls the CLI directly; a coding-agent skill is not required on the runner. For interactive authoring, use the [coding-agent setup guides](/support/docs/rook-coding-agents/).
+These guides share a downloadable [reviewed-suite gate script](/support/resources/rook/rook-ci.sh), which you review and commit as `ci/rook-ci.sh` in your agent repository. It calls the CLI directly; a coding-agent skill is not required on the runner. For interactive authoring, use the [coding-agent setup guides](https://www.testmuai.com/support/docs/rook-coding-agents/).
 
 ### Choose a Verdict Policy Deliberately
 
@@ -92,7 +92,7 @@ The [public skill's general CI recipe](https://github.com/LambdaTest/rook/blob/m
 4. Commit the project definition, scenarios, profiles, and scripts without secrets.
 5. Provide isolated fixtures and a reachable staging target on the runner.
 6. Sync the reviewed tree before a normal timeline run.
-7. Confirm that your organization's Agent Assurance plan includes Rook cloud. Since 0.1.13, sync and recording runs on Rook cloud are refused with upgrade_plan on a plan without it, such as Starter; see [plan refusals](/support/docs/agent-assurance-troubleshooting/#plan-refusals).
+7. Confirm that your organization's Agent Assurance plan includes Rook cloud. Since 0.1.13, sync and recording runs on Rook cloud are refused with upgrade_plan on a plan without it, such as Starter; see [plan refusals](https://www.testmuai.com/support/docs/agent-assurance-troubleshooting/#plan-refusals).
 
 Do not run untrusted pull-request hook scripts with repository secrets. Use a reviewed branch and a protected CI environment. Restrict access to self-hosted runners.
 
@@ -109,7 +109,7 @@ RUNNER_TEMP is a GitHub Actions runner variable. On another CI platform, substit
 
 See [release notes](https://github.com/LambdaTest/rook/releases/tag/v0.1.30) before changing the pin. Before a job uses 0.1.30, convert the reviewed scenario files with rook migrate and commit them; an older file stops rook sync with exit 1 and a message that names it.
 
-A runner behind an egress allowlist must reach the Rook hosts listed in [Network Hosts](/support/docs/agent-assurance-technical-security/#network-hosts), plus GitHub release assets for the installer.
+A runner behind an egress allowlist must reach the Rook hosts listed in [Network Hosts](https://www.testmuai.com/support/docs/agent-assurance-technical-security/#network-hosts), plus GitHub release assets for the installer.
 
 ### Upgrade a Pipeline to 0.1.30 {#upgrade-to-0-1-30}
 
@@ -176,7 +176,7 @@ Use an explicit shell error policy, such as set -euo pipefail in Bash. Do not us
 
 ## Gate on Completion and Verdicts
 
-rook run --json produces one JSON document on stdout, not NDJSON; see [structured output](/support/docs/agent-assurance-command-reference/#structured-output-and-progress) for the other commands that do. The document includes ok, run_id, halted, and, when available, report.totals. Every totals field is defined in [Print or Export a Report](/support/docs/agent-assurance-results-and-evidence/#print-or-export-a-report).
+rook run --json produces one JSON document on stdout, not NDJSON; see [structured output](https://www.testmuai.com/support/docs/agent-assurance-command-reference/#structured-output-and-progress) for the other commands that do. The document includes ok, run_id, halted, and, when available, report.totals. Every totals field is defined in [Print or Export a Report](https://www.testmuai.com/support/docs/agent-assurance-results-and-evidence/#print-or-export-a-report).
 
 A process exit code of zero is **not** an agent-quality gate: a halted run, or one whose only problems are Unable to Verify results, can still exit 0. Since 0.1.26, a run that finished with a failed scenario exits 2 and still writes its outcome document. Inspect its contents.
 
@@ -236,15 +236,15 @@ rook runs sync
 rook ui --no-open
 ```
 
-Share the run URL with authorized teammates. Open shared projects at [rook.lambdatest.com/projects](https://rook.lambdatest.com/projects). See [Web UI troubleshooting](/support/docs/rook-web-ui/#troubleshooting) if counts or results differ from the local report.
+Share the run URL with authorized teammates. Open shared projects at [rook.lambdatest.com/projects](https://rook.lambdatest.com/projects). See [Web UI troubleshooting](https://www.testmuai.com/support/docs/rook-web-ui/#troubleshooting) if counts or results differ from the local report.
 
 For local investigation, restore the approved workspace evidence with its project/agent directory structure intact, select that project, and run `rook ui --local` on your workstation. Open agent → runs → run → scenario to inspect criteria and files. A loopback URL printed on a CI runner is not a report your teammates can open; do not expose that server publicly. Keep the serving process running only during review.
 
-The [local and hosted UI guide](/support/docs/rook-web-ui/#choose-your-ui) explains both paths. Neither interface replaces the JSON completion and verdict checks used by the CI gate.
+The [local and hosted UI guide](https://www.testmuai.com/support/docs/rook-web-ui/#choose-your-ui) explains both paths. Neither interface replaces the JSON completion and verdict checks used by the CI gate.
 
 ### Local UI: Investigate Retained Evidence {#local-ui-example}
 
-Open a restored run's scenario and choose **Request**, **Response**, **Verdict**, or **Artefacts** in **Evidence**. Keep the original run directory: hook records, snapshots, and nested files are not all listed in the drawer. This screenshot uses saved CommerceCare demo evidence, not a CI execution. See the [earlier local layout](/support/docs/rook-web-ui/#earlier-local-ui) if your CLI predates the redesigned viewer.
+Open a restored run's scenario and choose **Request**, **Response**, **Verdict**, or **Artefacts** in **Evidence**. Keep the original run directory: hook records, snapshots, and nested files are not all listed in the drawer. This screenshot uses saved CommerceCare demo evidence, not a CI execution. See the [earlier local layout](https://www.testmuai.com/support/docs/rook-web-ui/#earlier-local-ui) if your CLI predates the redesigned viewer.
 
 ### Hosted Web UI: Share the Recorded Outcome {#hosted-ui-example}
 

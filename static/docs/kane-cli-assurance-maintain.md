@@ -2,7 +2,7 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-Products change; tests shouldn't rot. `kane-cli maintain` closes the [assurance loop](/support/docs/kane-cli-assurance/): when a requirement document changes, `maintain reconcile` turns that one changed source into an honest, row-by-row update plan for your suite, and `maintain evolve` re-designs a use-case whose design went stale. Everything works over the same `.context/` store — maintain adds no new knowledge kinds, it moves the existing ones.
+Products change; tests shouldn't rot. `kane-cli maintain` closes the [assurance loop](https://www.testmuai.com/support/docs/kane-cli-assurance/): when a requirement document changes, `maintain reconcile` turns that one changed source into an honest, row-by-row update plan for your suite, and `maintain evolve` re-designs a use-case whose design went stale. Everything works over the same `.context/` store — maintain adds no new knowledge kinds, it moves the existing ones.
 
 ```bash
 kane-cli maintain reconcile --from <file> --source-id <id>          # the interactive session (TTY default)
@@ -20,7 +20,7 @@ Reconcile is the on-change front door: a requirement document changed — what s
 
 It takes **two explicit inputs** — reconcile never guesses which source a file belongs to:
 
-- `--from <file|url>` — the **new** version of the document: a file path, or a remote source URL — a Jira issue, a Confluence page, a Linear issue or document, or a public web page. These are the same URLs [`context ingest`](/support/docs/kane-cli-assurance-sources/) takes. See [Remote sources](#remote-sources) below.
+- `--from <file|url>` — the **new** version of the document: a file path, or a remote source URL — a Jira issue, a Confluence page, a Linear issue or document, or a public web page. These are the same URLs [`context ingest`](https://www.testmuai.com/support/docs/kane-cli-assurance-sources/) takes. See [Remote sources](#remote-sources) below.
 - `--source-id <id>` — the **existing** source this file succeeds; its head moves. Find ids with `kane-cli context list --type source`. Required with a file; optional beside a URL, whose id is intrinsic.
 
 Both are required on a fresh run. `--apply <path>` alone is enough to continue a stored plan — the plan remembers its source.
@@ -35,9 +35,9 @@ Before anything runs — no questions asked, nothing written, identical in every
 2. the file exists and is a regular file;
 3. it is an ingestable document type;
 4. the source id names a known source;
-5. that source isn't retired (restore it first with [`kane-cli context revert`](/support/docs/kane-cli-assurance-context/#housekeeping));
+5. that source isn't retired (restore it first with [`kane-cli context revert`](https://www.testmuai.com/support/docs/kane-cli-assurance-context/#housekeeping));
 6. the file doesn't already back a **different** live source — the fork guard: the error suggests the `--source-id` you probably meant, so one document's history never silently forks into another's;
-7. *(0.7.2)* the **held-source guard**: a live session already holding review work pinned to this source refuses the head move and names the session to finish first (`kane-cli context extract --resume <sid>`) — the head never moves under held evidence. A session file that can't be read fails **closed**, with the [`context sessions`](/support/docs/kane-cli-assurance-context/#sessions) list/clean remedy: a file that can't be read can't prove the absence of a hold.
+7. *(0.7.2)* the **held-source guard**: a live session already holding review work pinned to this source refuses the head move and names the session to finish first (`kane-cli context extract --resume <sid>`) — the head never moves under held evidence. A session file that can't be read fails **closed**, with the [`context sessions`](https://www.testmuai.com/support/docs/kane-cli-assurance-context/#sessions) list/clean remedy: a file that can't be read can't prove the absence of a hold.
 
 Any failure exits `2` with a message naming the next command to run. In `--mode agent`, validation failures ride the NDJSON stream (`error` + `done`), never stderr alone.
 
@@ -66,7 +66,7 @@ Interactive reconcile is a **card walk**: one ADD / MODIFY / ARCHIVE card at a t
 The verdicts per card:
 
 - **ADD / MODIFY** — **approve** (an ADD runs a design session for the new use-case right there; a MODIFY commits the update, or re-designs via [`maintain evolve`](#evolve) when the break is structural, blast radius stated first) · **reject** (drop the staged proposal) · **defer** (park it — the stored plan keeps it and a later run re-offers it) · or type to **steer** the re-design in your own words.
-- **ARCHIVE** — **retire** (the explicit verdict; reversible any time with [`kane-cli context revert`](/support/docs/kane-cli-assurance-context/#housekeeping) — nothing is ever deleted) · **skip** · **defer**.
+- **ARCHIVE** — **retire** (the explicit verdict; reversible any time with [`kane-cli context revert`](https://www.testmuai.com/support/docs/kane-cli-assurance-context/#housekeeping) — nothing is ever deleted) · **skip** · **defer**.
 
 After the last card the composer wakes: type `<uc-ref> <what to change>` to route one more re-design through the same session. **Nothing lands unapproved** — beyond recording the source change itself, everything a reconcile proposes is staged until you decide. Ctrl+C pauses cleanly (pending work lives in the stored plan, and the same reconcile command picks it back up), and the session ends with an honest summary of what was applied, rejected, deferred, and retired.
 
@@ -88,7 +88,7 @@ Walk the plan later with `--apply <path>` — or bare `--apply`, which picks the
 
 ### Remote sources — `--from <url>` {#remote-sources}
 
-`--from` also accepts a remote source URL: a Jira issue, a Confluence page, a Linear issue or document, or a public web page. These are the same URLs [`context ingest`](/support/docs/kane-cli-assurance-sources/) takes.
+`--from` also accepts a remote source URL: a Jira issue, a Confluence page, a Linear issue or document, or a public web page. These are the same URLs [`context ingest`](https://www.testmuai.com/support/docs/kane-cli-assurance-sources/) takes.
 
 Remote sources ride the same flow as files. Reconcile fetches the latest content through the provider, the head moves if anything you would cite changed, and everything downstream — the cards, `--plan` and `--apply` — is identical.
 
@@ -123,11 +123,11 @@ A plan stored by an earlier kane-cli version is refused with a hint to recompute
 
 ### Headless modes
 
-`--mode agent|ci|override` is the same ask-policy matrix extract and design use — see [Automation](/support/docs/kane-cli-assurance-automation/) for the full contract and reconcile's NDJSON stream. Two things are specific to reconcile:
+`--mode agent|ci|override` is the same ask-policy matrix extract and design use — see [Automation](https://www.testmuai.com/support/docs/kane-cli-assurance-automation/) for the full contract and reconcile's NDJSON stream. Two things are specific to reconcile:
 
 - Headless runs don't stage: the re-extract commits as it goes, and rows apply per mode — `override` and `ci` auto-apply ADD and MODIFY rows; `ci` fail-closes when a run needs human judgement; `agent` streams typed events and pauses. The in-chat review is a terminal surface — headless verdict behavior is unchanged in 0.7.2 (the stream itself tightened; next bullet).
 - **Archiving is never automatic.** No headless mode archives anything; ARCHIVE decisions wait for an interactive session.
-- *(0.7.2)* The `--mode agent` stream is **pure NDJSON**: it opens with a minimal `run_start`, nothing else prints on either output, and the re-extract child rides the same stream — its extract events interleave with the `reconcile_*` events, each stamped `verb: "reconcile"`. See [Automation](/support/docs/kane-cli-assurance-automation/) for the event vocabulary.
+- *(0.7.2)* The `--mode agent` stream is **pure NDJSON**: it opens with a minimal `run_start`, nothing else prints on either output, and the re-extract child rides the same stream — its extract events interleave with the `reconcile_*` events, each stamped `verb: "reconcile"`. See [Automation](https://www.testmuai.com/support/docs/kane-cli-assurance-automation/) for the event vocabulary.
 
 A bare non-TTY run refuses (exit `2`) and asks for an explicit `--mode` — or `--plan` for a preview.
 
@@ -152,7 +152,7 @@ Evolve re-designs the **parent use-case** of whatever you point it at — a test
 - `--from-stale` collects every use-case with stale designed entities and walks them one confirm at a time.
 - *(0.8.2)* Evolve's terminal output leads with an aligned diff report, brackets its child design runs with progress-dot lines, and closes with the same session summary every interactive session prints.
 - After a clean run, evolve reports the diff between the two design generations — what was superseded, what was minted, what was **retained** unchanged, and which criteria's verifying tests moved. A re-design doesn't break what it didn't change.
-- Reconcile's MODIFY rows route here automatically — reach for evolve directly when staleness arrived outside a reconcile (an older change, a retired source). [`kane-cli cover gaps`](/support/docs/kane-cli-assurance-coverage/) lists stale designed entities in its ranked worklist.
+- Reconcile's MODIFY rows route here automatically — reach for evolve directly when staleness arrived outside a reconcile (an older change, a retired source). [`kane-cli cover gaps`](https://www.testmuai.com/support/docs/kane-cli-assurance-coverage/) lists stale designed entities in its ranked worklist.
 
 ## Exit codes
 
@@ -165,7 +165,7 @@ Evolve re-designs the **parent use-case** of whatever you point it at — a test
 
 ## Next steps
 
-- [Requirement sources](/support/docs/kane-cli-assurance-sources/) — every file type and remote URL reconcile accepts.
-- [Coverage](/support/docs/kane-cli-assurance-coverage/) — `cover gaps --stage design` is the standing worklist between reconciles.
-- [Designing tests](/support/docs/kane-cli-assurance-design/) — what an approved ADD row actually runs.
-- [Automation](/support/docs/kane-cli-assurance-automation/) — reconcile in CI, and its NDJSON stream.
+- [Requirement sources](https://www.testmuai.com/support/docs/kane-cli-assurance-sources/) — every file type and remote URL reconcile accepts.
+- [Coverage](https://www.testmuai.com/support/docs/kane-cli-assurance-coverage/) — `cover gaps --stage design` is the standing worklist between reconciles.
+- [Designing tests](https://www.testmuai.com/support/docs/kane-cli-assurance-design/) — what an approved ADD row actually runs.
+- [Automation](https://www.testmuai.com/support/docs/kane-cli-assurance-automation/) — reconcile in CI, and its NDJSON stream.

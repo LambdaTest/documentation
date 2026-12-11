@@ -51,7 +51,7 @@ curl -X POST "https://api.example.com/users" \
 
 ## API Response Variables
 
-For importing a collection or specification instead of authoring requests individually, see [Bulk API Import](/support/docs/kaneai-bulk-api-import/). For JSONPath checks and JSON Schema validation, see [API Response Assertions](/support/docs/kaneai-api-response-assertions/).
+For importing a collection or specification instead of authoring requests individually, see [Bulk API Import](https://www.testmuai.com/support/docs/kaneai-bulk-api-import/). For JSONPath checks and JSON Schema validation, see [API Response Assertions](https://www.testmuai.com/support/docs/kaneai-api-response-assertions/).
 
 After a successful API call, the response is automatically stored as a **JSON variable**. You can reference it in subsequent steps using `{{variable_name}}` syntax.
 
@@ -107,7 +107,7 @@ The **Network Logs Assertions** feature lets you validate actual network calls t
 
 Once you add a network assertion, the request data is stored as a **variable** in JSON format. You can reuse it later with `{{variable}}` syntax and access nested values with dot notation (e.g., `{{network_req.response.data.userId}}`).
 
-Network log assertions are currently only supported on desktop web authoring in KaneAI. You can find more details in [Network Logs Assertion](/support/docs/kane-ai-network-assertions/) guide.
+Network log assertions are currently only supported on desktop web authoring in KaneAI. You can find more details in [Network Logs Assertion](https://www.testmuai.com/support/docs/kane-ai-network-assertions/) guide.
 
 ## Real-World API + UI Scenarios
 
@@ -237,7 +237,7 @@ KaneAI also supports database queries. You can combine API calls, UI interaction
 -- Assert the database record matches the API response --
 ```
 
-For database testing details, see [Database Connections](/support/docs/kaneai-database).
+For database testing details, see [Database Connections](https://www.testmuai.com/support/docs/kaneai-database).
 
 ## Best Practices
 

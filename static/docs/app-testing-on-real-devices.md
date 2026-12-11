@@ -24,7 +24,7 @@ In the case of **iOS**, you can install from the App Store, Test Flight or from 
 
 **Step 5**: Select the **Tunnel** option in the top right corner (optional) to test your locally hosted and privately hosted websites.
 
-Check out our detailed [support documentation](/support/docs/testing-locally-hosted-pages/) to learn how to activate the LT Tunnel.
+Check out our detailed [support documentation](https://www.testmuai.com/support/docs/testing-locally-hosted-pages/) to learn how to activate the LT Tunnel.
 
 **Step 6**: Select the preferred **Brand**, **Device Name** and **OS Version** to easily navigate to your required device. You can also use the search bar to select your devices.
 
@@ -66,6 +66,6 @@ desired_caps = {
 }
 ```
 
-- Set `app` to your app's `app_url`, of the form `lt://APP123456789123456789`, which the [app upload API](/support/docs/application-setup-via-api/) returns. For an app you uploaded on the Real Device dashboard, copy the App ID from the app's **Settings**, as shown in [uploading apps from the dashboard](/support/docs/application-setup-via-gui/).
+- Set `app` to your app's `app_url`, of the form `lt://APP123456789123456789`, which the [app upload API](https://www.testmuai.com/support/docs/application-setup-via-api/) returns. For an app you uploaded on the Real Device dashboard, copy the App ID from the app's **Settings**, as shown in [uploading apps from the dashboard](https://www.testmuai.com/support/docs/application-setup-via-gui/).
 - Set `isRealMobile` to `False` to run on virtual devices instead of real ones.
-- Generate a capabilities set for any device and OS with the [Capabilities Generator](https://www.testmuai.com/capabilities-generator/). For every supported key, see [Appium automation capabilities](/support/docs/desired-capabilities-in-appium/), and for the full test that uses these capabilities, see how to [run your first Appium test](/support/docs/getting-started-with-appium-testing/).
+- Generate a capabilities set for any device and OS with the [Capabilities Generator](https://www.testmuai.com/capabilities-generator/). For every supported key, see [Appium automation capabilities](https://www.testmuai.com/support/docs/desired-capabilities-in-appium/), and for the full test that uses these capabilities, see how to [run your first Appium test](https://www.testmuai.com/support/docs/getting-started-with-appium-testing/).

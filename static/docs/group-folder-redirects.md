@@ -18,7 +18,7 @@ This feature is being rolled out gradually. Please contact your TestMu AI suppor
 
 ### 1. Upload Your Application
 - Upload your iOS app to TestMu AI following standard procedures.
-- Refer to the [**Upload your Application**](/support/docs/application-setup-via-api/#upload-your-application) documentation for detailed instructions.
+- Refer to the [**Upload your Application**](https://www.testmuai.com/support/docs/application-setup-via-api/#upload-your-application) documentation for detailed instructions.
 - Note the **App ID** returned after uploading, you will use this in your automation scripts.
 
 ### 2. Configure Desired Capabilities

@@ -2,7 +2,7 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-This page is the **HyperExecute** integration guide for **Accessibility Automation** when your tests use **Selenium**. It assumes you already run Selenium jobs on HyperExecute (YAML + CLI) and need the same **accessibility** session capabilities and reporting behavior on the grid, not a generic Selenium-only tutorial. For framework setup on local or other grids, start with **[Accessibility Automation](/support/docs/accessibility-automation/)** and the **[Selenium](/support/docs/accessibility-automation-test/)** setup doc.
+This page is the **HyperExecute** integration guide for **Accessibility Automation** when your tests use **Selenium**. It assumes you already run Selenium jobs on HyperExecute (YAML + CLI) and need the same **accessibility** session capabilities and reporting behavior on the grid, not a generic Selenium-only tutorial. For framework setup on local or other grids, start with **[Accessibility Automation](https://www.testmuai.com/support/docs/accessibility-automation/)** and the **[Selenium](https://www.testmuai.com/support/docs/accessibility-automation-test/)** setup doc.
 
 **Scope:** Selenium test code + `hyperexecute.yaml` orchestration on HyperExecute. If the Accessibility tab never appears on sessions, confirm `accessibility: true` (and related caps) in the process HyperExecute actually runs, and that Accessibility is enabled for your organization. Contact support if needed.
 
@@ -10,7 +10,7 @@ This page is the **HyperExecute** integration guide for **Accessibility Automati
 
 - A valid HyperExecute YAML file
 - HyperExecute CLI installed locally
-- Your [TestMu AI Username and Access key](/support/docs/using-environment-variables-for-authentication-credentials/)
+- Your [TestMu AI Username and Access key](https://www.testmuai.com/support/docs/using-environment-variables-for-authentication-credentials/)
 - A Selenium project that already runs on HyperExecute
 
 ## High-level flow (HyperExecute)
@@ -23,7 +23,7 @@ This page is the **HyperExecute** integration guide for **Accessibility Automati
 ## Onboarding checklist (first HE + Accessibility run)
 
 1. **Confirm Selenium on HyperExecute** already runs a green build **without** Accessibility (isolate grid/YAML issues first).
-2. **Add the same capability keys** you would use locally: `accessibility: true`, optional `accessibility.wcagVersion`, `accessibility.bestPractice`, `accessibility.needsReview`, and either **`lambda-accessibility-scan`** hooks in code or **`accessibility.autoscan`** ([settings reference](/support/docs/accessibility-automation-settings/)).
+2. **Add the same capability keys** you would use locally: `accessibility: true`, optional `accessibility.wcagVersion`, `accessibility.bestPractice`, `accessibility.needsReview`, and either **`lambda-accessibility-scan`** hooks in code or **`accessibility.autoscan`** ([settings reference](https://www.testmuai.com/support/docs/accessibility-automation-settings/)).
 3. **Propagate credentials** in the HyperExecute job the same way as your other HE runs (`LT_USERNAME` / `LT_ACCESS_KEY` in env or secrets).
 4. **Run a short suite** (one class or smoke tag) so the HE dashboard shows a single session to inspect.
 5. Open the [Automation Dashboard](https://www.testmuai.com/login/?redirectTo=https://accounts.lambdatest.com/dashboard) → session → **Accessibility** tab. If the tab is missing, verify the session capabilities in the build log.
@@ -57,8 +57,8 @@ If your team keeps caps in **environment-specific property files**, inject those
 
 ## Related docs
 
-- [Accessibility Automation (Overview)](/support/docs/accessibility-automation/)
-- [Selenium: Accessibility Automation setup](/support/docs/accessibility-automation-test/)
-- [Configure Accessibility Automation](/support/docs/accessibility-automation-settings/)
-- [HyperExecute CLI](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/)
-- [HyperExecute YAML parameters](/support/docs/hyperexecute-yaml-parameters/)
+- [Accessibility Automation (Overview)](https://www.testmuai.com/support/docs/accessibility-automation/)
+- [Selenium: Accessibility Automation setup](https://www.testmuai.com/support/docs/accessibility-automation-test/)
+- [Configure Accessibility Automation](https://www.testmuai.com/support/docs/accessibility-automation-settings/)
+- [HyperExecute CLI](https://www.testmuai.com/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/)
+- [HyperExecute YAML parameters](https://www.testmuai.com/support/docs/hyperexecute-yaml-parameters/)

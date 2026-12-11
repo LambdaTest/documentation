@@ -87,4 +87,4 @@ While authoring, you can type **/Upload file** to choose an existing File or upl
 
 Open **Variables & secrets** > **Files** in the session to see available Files and download a local copy. The global Files list also lets you download or replace a File. Replacing its content can change the file type, so review tests that use the alias afterward.
 
-A test run can save its CSV or XLSX output as a reusable File. See [Test Run Output](/support/docs/kaneai-test-run-output/) for that workflow.
+A test run can save its CSV or XLSX output as a reusable File. See [Test Run Output](https://www.testmuai.com/support/docs/kaneai-test-run-output/) for that workflow.

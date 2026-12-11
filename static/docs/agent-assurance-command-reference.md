@@ -4,7 +4,7 @@
 
 Use `rook` to start the interactive terminal, or `rook <command>` from your shell. This reference was checked against the **public Rook 0.1.13 CLI** on October 23, 2026. It groups command syntax, examples, RCA, state changes, diagnostics, and output handling on one page. Commands that invoke the target or spend credits still require appropriate approval.
 
-Using Claude Code or another coding assistant? Describe your goal in chat with the [Rook skill](/support/docs/rook-coding-agents/#guided-skill-actions); the assistant handles these commands. This page is the explicit CLI reference, not a list of commands you must manually repeat while using a skill.
+Using Claude Code or another coding assistant? Describe your goal in chat with the [Rook skill](https://www.testmuai.com/support/docs/rook-coding-agents/#guided-skill-actions); the assistant handles these commands. This page is the explicit CLI reference, not a list of commands you must manually repeat while using a skill.
 
 ## Find a Command
 
@@ -23,7 +23,7 @@ Using Claude Code or another coding assistant? Describe your goal in chat with t
 login → project → explore → agent → profile add → generate → scenarios → sync → run → ui
 ```
 
-Follow the [tested quickstart](/support/docs/agent-assurance-quickstart/) for a runnable sample. A normal timeline run needs sync first; `run --local` (named `--test` before 0.1.29) deliberately stays off the timeline: its evidence stays on your machine and only its totals are recorded upstream.
+Follow the [tested quickstart](https://www.testmuai.com/support/docs/agent-assurance-quickstart/) for a runnable sample. A normal timeline run needs sync first; `run --local` (named `--test` before 0.1.29) deliberately stays off the timeline: its evidence stays on your machine and only its totals are recorded upstream.
 
 ## Discover Syntax From the CLI
 
@@ -390,7 +390,7 @@ Nothing in the project is changed. The command reads the authenticated account a
 - If authentication is missing or expired, run /login and /auth status.
 - If the controller cannot be reached, run /doctor.
 - In automation, use rook plan --json and inspect the response as well as the exit status. A null credit balance means unknown, not zero or unlimited. The account balance is not an enforced task-wide spending cap.
-- Since 0.1.13, Rook checks your organization's Agent Assurance plan before any model call or credit spend. With no plan, an ended free trial, or an expired subscription, work is refused with plan_required whatever the credit balance. On a plan without Rook cloud, such as Starter, syncing, cloud project status, and recording runs on Rook cloud are refused with upgrade_plan. Each refusal names the page that lifts it: the billing plans page, or, since 0.1.14, the onboarding page that starts the free trial for an organization that has never had a plan; see [plan refusals](/support/docs/agent-assurance-troubleshooting/#plan-refusals).
+- Since 0.1.13, Rook checks your organization's Agent Assurance plan before any model call or credit spend. With no plan, an ended free trial, or an expired subscription, work is refused with plan_required whatever the credit balance. On a plan without Rook cloud, such as Starter, syncing, cloud project status, and recording runs on Rook cloud are refused with upgrade_plan. Each refusal names the page that lifts it: the billing plans page, or, since 0.1.14, the onboarding page that starts the free trial for an organization that has never had a plan; see [plan refusals](https://www.testmuai.com/support/docs/agent-assurance-troubleshooting/#plan-refusals).
 
 ## Projects and Discovery {#projects-and-discovery}
 
@@ -579,7 +579,7 @@ Rook does not provide profile edit or remove commands. Profiles are plain files 
 
 ### /generate {#generate}
 
-Use /generate after exploration to write test scenarios for the active agent's discovered features. Since 0.1.30 it writes rook.scenario.v1 files; see [Scenario YAML Anatomy](/support/docs/agent-assurance-scenarios/#scenario-yaml-anatomy).
+Use /generate after exploration to write test scenarios for the active agent's discovered features. Since 0.1.30 it writes rook.scenario.v1 files; see [Scenario YAML Anatomy](https://www.testmuai.com/support/docs/agent-assurance-scenarios/#scenario-yaml-anatomy).
 
 #### Syntax {#generate-syntax}
 
@@ -740,7 +740,7 @@ An agent version pins its specification, features, and scenarios. Profile revisi
 - If another machine advanced the same agent first, Rook records the local version as a branch and reports the conflict instead of overwriting upstream state.
 - An agent directory with no readable specification is skipped and reported.
 - Since 0.1.12, if Rook's service does not answer for every agent it was sent, sync exits 1 even when others were recorded. The summary adds N not returned or N malformed and suggests running /sync again. Rook warns for each such agent and does not save its local sync state.
-- Since 0.1.13, sync needs an Agent Assurance plan that includes Rook cloud. On a plan without it, such as Starter, sync is refused with upgrade_plan and the upgrade link; see [plan refusals](/support/docs/agent-assurance-troubleshooting/#plan-refusals).
+- Since 0.1.13, sync needs an Agent Assurance plan that includes Rook cloud. On a plan without it, such as Starter, sync is refused with upgrade_plan and the upgrade link; see [plan refusals](https://www.testmuai.com/support/docs/agent-assurance-troubleshooting/#plan-refusals).
 
 Use /status before and after synchronization to see the local/upstream relationship.
 
@@ -902,9 +902,9 @@ Since 0.1.20, a new scenario run includes RCA for its failed and compromised clu
 
 #### Automation and Hosted Review {#rook-report-automation-and-hosted-review}
 
-Use rook report <run-id> --json to read the structured local report. Successful command completion means the report was read, not that the agent passed. Besides totals, the report can carry summary_claims (the computed headline statements), coverage_gaps, and redteam_coverage for adversarial scenarios. Inspect its totals and the run’s completion using the [CI checks](/support/docs/agent-assurance-ci-cd/).
+Use rook report <run-id> --json to read the structured local report. Successful command completion means the report was read, not that the agent passed. Besides totals, the report can carry summary_claims (the computed headline statements), coverage_gaps, and redteam_coverage for adversarial scenarios. Inspect its totals and the run’s completion using the [CI checks](https://www.testmuai.com/support/docs/agent-assurance-ci-cd/).
 
-Use rook ui to open synchronized results in the [Web UI](/support/docs/rook-web-ui/) or rook ui --local for the files on this machine.
+Use rook ui to open synchronized results in the [Web UI](https://www.testmuai.com/support/docs/rook-web-ui/) or rook ui --local for the files on this machine.
 
 ### /ui {#ui}
 
@@ -939,11 +939,11 @@ export ROOK_ENV=prod
 rook ui
 ```
 
-Use the same environment for login, project selection, sync, and runs. Sign into the browser separately if prompted. If an older CLI opens a different address, use the public Projects link above and [update Rook](/support/docs/rook-installation/#verify-the-installation).
+Use the same environment for login, project selection, sync, and runs. Sign into the browser separately if prompted. If an older CLI opens a different address, use the public Projects link above and [update Rook](https://www.testmuai.com/support/docs/rook-installation/#verify-the-installation).
 
-For local review, open **agent → Runs → run → scenario**; for hosted review, start with **project → agent → Runs → run → scenario**. Read the acceptance criteria, then select **Request**, **Response**, **Verdict**, or **Artefacts** in the **Evidence** panel to open the drawer. See the [earlier local layout](/support/docs/rook-web-ui/#earlier-local-ui) if your public CLI still has scrolling evidence sections.
+For local review, open **agent → Runs → run → scenario**; for hosted review, start with **project → agent → Runs → run → scenario**. Read the acceptance criteria, then select **Request**, **Response**, **Verdict**, or **Artefacts** in the **Evidence** panel to open the drawer. See the [earlier local layout](https://www.testmuai.com/support/docs/rook-web-ui/#earlier-local-ui) if your public CLI still has scrolling evidence sections.
 
-The [combined UI walkthrough](/support/docs/rook-web-ui/#choose-your-ui) shows both layouts, screenshots, and missing-result troubleshooting. A loopback URL is not shareable with teammates; use an authorized hosted run link or an approved evidence bundle.
+The [combined UI walkthrough](https://www.testmuai.com/support/docs/rook-web-ui/#choose-your-ui) shows both layouts, screenshots, and missing-result troubleshooting. A loopback URL is not shareable with teammates; use an authorized hosted run link or an approved evidence bundle.
 
 #### Local UI: What --local Opens {#local-ui-example}
 
@@ -1136,7 +1136,7 @@ If you previously chose “never ask again” in the TUI update notice, run /upd
 
 The service refuses a CLI older than its minimum version and prompts you to run rook update. Since November 26, 2026, the minimum is 0.1.22.
 
-The latest public release checked on December 9, 2026 is [0.1.30](https://github.com/LambdaTest/rook/releases/tag/v0.1.30). Use the installed command's help for version-specific options. If an npm 0.1.1 or 0.1.2 install cannot update, follow the [public-registry repair command](/support/docs/rook-installation/#repair-an-npm-011-or-012-installation). Windows users can follow [PowerShell setup and upgrades](/support/docs/rook-installation/#windows).
+The latest public release checked on December 9, 2026 is [0.1.30](https://github.com/LambdaTest/rook/releases/tag/v0.1.30). Use the installed command's help for version-specific options. If an npm 0.1.1 or 0.1.2 install cannot update, follow the [public-registry repair command](https://www.testmuai.com/support/docs/rook-installation/#repair-an-npm-011-or-012-installation). Windows users can follow [PowerShell setup and upgrades](https://www.testmuai.com/support/docs/rook-installation/#windows).
 
 ## Export Diagnostic Logs {#export}
 
@@ -1220,7 +1220,7 @@ The codes in one table:
 | `4` | The account is out of Agent Assurance credits. |
 | `130` | The command was stopped by a second interrupt. The first Ctrl+C or termination signal asks Rook to stop in an orderly way; a second one exits at once with this code. |
 
-See the [tested CI gate](/support/docs/agent-assurance-ci-cd/#gate-on-completion-and-verdicts) for an example.
+See the [tested CI gate](https://www.testmuai.com/support/docs/agent-assurance-ci-cd/#gate-on-completion-and-verdicts) for an example.
 
 ## User-Configured Environment Variables
 
@@ -1234,11 +1234,11 @@ See the [tested CI gate](/support/docs/agent-assurance-ci-cd/#gate-on-completion
 | `ROOK_AUTH_BASE_URL` / `AUTH_URL` | Overrides the authentication base URL. |
 | `ROOK_USER_AUTH_URL` / `USER_AUTH_URL` | Supplies a full user-auth endpoint rather than a base. |
 | `ROOK_SPRITE` | Controls boot animation; `--no-animation` disables it for one launch. |
-| `ROOK_TELEMETRY` | `off` stops operational telemetry for this process. See [Telemetry](/support/docs/rook-environment-and-secrets/#telemetry). |
+| `ROOK_TELEMETRY` | `off` stops operational telemetry for this process. See [Telemetry](https://www.testmuai.com/support/docs/rook-environment-and-secrets/#telemetry). |
 | `ROOK_LOG_LEVEL` | `info` (default) or `debug`. `debug` writes additional safe diagnostic metadata to the local diagnostic log, like `--debug`. Any other value is ignored with a warning. |
 | `NODE_EXTRA_CA_CERTS` | Path to your organization's CA certificate file. Set it when Rook reports `Connection failed: SSL certificate not trusted.` behind a proxy that re-signs TLS. This is a Node.js variable, not a Rook one. |
 
-The public shell installer accepts `--version` and `--dir` command-line options. It does not require a GitHub token or use installer-specific `ROOK_*` variables. See [Install Rook](/support/docs/rook-installation/).
+The public shell installer accepts `--version` and `--dir` command-line options. It does not require a GitHub token or use installer-specific `ROOK_*` variables. See [Install Rook](https://www.testmuai.com/support/docs/rook-installation/).
 
 ## Hook Context Variables
 
@@ -1259,7 +1259,7 @@ Rook sets these for profile hooks:
 | `ROOK_AGENT` | Active local agent ID |
 | `ROOK_OPEN_REASON` | `fresh_session_probe` on the second `open` of a fresh-session probe; unset otherwise |
 
-Rook-owned values override conflicting hook configuration. See [Profiles and Hooks](/support/docs/rook-profiles-and-hooks/) for phase availability.
+Rook-owned values override conflicting hook configuration. See [Profiles and Hooks](https://www.testmuai.com/support/docs/rook-profiles-and-hooks/) for phase availability.
 
 ## Interactive Keys
 
@@ -1301,4 +1301,4 @@ Rook refuses uncovered prompts instead of hanging when `--yes` is present, stand
 
 ## Next Steps
 
-[Run tests](/support/docs/agent-assurance-run-tests/) · [Profiles, hooks, and lifecycle](/support/docs/rook-profiles-and-hooks/) · [CI completion checks](/support/docs/agent-assurance-ci-cd/) · [Troubleshooting](/support/docs/agent-assurance-troubleshooting/)
+[Run tests](https://www.testmuai.com/support/docs/agent-assurance-run-tests/) · [Profiles, hooks, and lifecycle](https://www.testmuai.com/support/docs/rook-profiles-and-hooks/) · [CI completion checks](https://www.testmuai.com/support/docs/agent-assurance-ci-cd/) · [Troubleshooting](https://www.testmuai.com/support/docs/agent-assurance-troubleshooting/)

@@ -308,9 +308,9 @@ await smartuiSnapshot(driver, "Lazy Loaded Images");
 
 ## Additional Resources
 
-- [Comprehensive Troubleshooting Guide](/support/docs/smartui-troubleshooting-guide) - Solutions for lazy loading issues
-- [SmartUI Configuration Options](/support/docs/smartui-sdk-config-options) - Configure `waitForTimeout` and other options
-- [Handling Dynamic Data](/support/docs/smartui-handle-dynamic-data) - Handle other dynamic content types
-- [Handling Videos](/support/docs/smartui-handle-videos) - Handle video content in tests
-- [Handling Sticky Elements](/support/docs/smartui-handle-sticky-elements) - Handle sticky headers/footers
-- [Project Settings](/support/docs/smartui-project-settings) - Configure comparison settings
+- [Comprehensive Troubleshooting Guide](https://www.testmuai.com/support/docs/smartui-troubleshooting-guide) - Solutions for lazy loading issues
+- [SmartUI Configuration Options](https://www.testmuai.com/support/docs/smartui-sdk-config-options) - Configure `waitForTimeout` and other options
+- [Handling Dynamic Data](https://www.testmuai.com/support/docs/smartui-handle-dynamic-data) - Handle other dynamic content types
+- [Handling Videos](https://www.testmuai.com/support/docs/smartui-handle-videos) - Handle video content in tests
+- [Handling Sticky Elements](https://www.testmuai.com/support/docs/smartui-handle-sticky-elements) - Handle sticky headers/footers
+- [Project Settings](https://www.testmuai.com/support/docs/smartui-project-settings) - Configure comparison settings

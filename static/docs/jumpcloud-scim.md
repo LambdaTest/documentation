@@ -8,7 +8,7 @@ In the documentation, we will discuss how to integrate JumpCloud with TestMu AI:
 
 ## Prerequisites​
 - You will need an Enterprise plan with TestMu AI.
-- The SSO connection must be already established with TestMu AI. Learn how to [create a SSO Connection with TestMu AI](/support/docs/testmu-sso-self-serve/).
+- The SSO connection must be already established with TestMu AI. Learn how to [create a SSO Connection with TestMu AI](https://www.testmuai.com/support/docs/testmu-sso-self-serve/).
 
 ## Steps to Integrate SCIM with JumpCloud
 
@@ -85,6 +85,6 @@ Group Provisioning must be enabled for your org. Contact **24/7 chat support** t
 | Group renamed | Group renamed, mapped entity renamed to match, rules re-evaluated |
 | Group deactivated/deleted | Group soft-deleted, members safely unassigned, roles recomputed |
 
-> For details on mapping, conflicts, and rules, see the [SCIM Provisioning guide](/support/docs/scim/#group-provisioning).
+> For details on mapping, conflicts, and rules, see the [SCIM Provisioning guide](https://www.testmuai.com/support/docs/scim/#group-provisioning).
 
 - **Step 14:** Enter email that does not exist on TestMu AI platform and provide test email details, and click **Test Connection** and activate button.

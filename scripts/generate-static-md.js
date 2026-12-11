@@ -31,6 +31,9 @@ const LLMS_TXT_URL = 'https://www.testmuai.com/support/docs/llms.txt';
 
 // Agent-facing directive inserted near the top of every generated Markdown file
 // so LLMs/crawlers can discover the machine-readable index.
+// Origin that host-less /support/docs/ links in the export are resolved against.
+const SITE_ORIGIN = new URL(LLMS_TXT_URL).origin;
+
 const MD_DIRECTIVE = `> For the full site index for AI agents, see [llms.txt](${LLMS_TXT_URL}).`;
 
 /** Parse the leading `--- ... ---` YAML frontmatter block (shallow key: value). */
@@ -173,6 +176,11 @@ function toPlainMarkdown(body) {
   // Static downloads use Docusaurus' pathname:// escape to avoid route rewriting.
   // Plain Markdown readers need an ordinary path, not that framework protocol.
   body = body.replace(/\]\(pathname:\/\/(\/[^)]+)\)/g, ']($1)');
+
+  // 8b. Site links are written host-less (/support/docs/<slug>/) so Docusaurus can
+  //     check them. A reader of the standalone export has no site to resolve them
+  //     against, so give each one its host.
+  body = body.replace(/\]\((\/support\/docs\/[^)\s]*)\)/g, `](${SITE_ORIGIN}$1)`);
 
   // 9. Remove standalone thematic-break lines (redundant under ATX headings).
   body = body.replace(/^[ \t]*([-*_])(?:[ \t]*\1){2,}[ \t]*$/gm, '');

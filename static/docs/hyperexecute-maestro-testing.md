@@ -60,15 +60,15 @@
   ]) }}
 />
 
-Run your Maestro tests on HyperExecute with [YAML 0.2](/support/docs/hyperexecute-yaml-version0.2/). The [Prerequisites](#prerequisites), [CLI setup](#setting-up-hyperexecute-cli-for-maestro), and [app upload](#uploading-your-app-for-maestro) apply to every run. From there, execute your suite as standard [Maestro flows](#running-maestro-tests), or with [Maestro and Cucumber (BDD)](#running-maestro-tests-with-cucumber-bdd) if your tests are written in Gherkin. Both approaches conclude with the shared reporting step.
+Run your Maestro tests on HyperExecute with [YAML 0.2](https://www.testmuai.com/support/docs/hyperexecute-yaml-version0.2/). The [Prerequisites](#prerequisites), [CLI setup](#setting-up-hyperexecute-cli-for-maestro), and [app upload](#uploading-your-app-for-maestro) apply to every run. From there, execute your suite as standard [Maestro flows](#running-maestro-tests), or with [Maestro and Cucumber (BDD)](#running-maestro-tests-with-cucumber-bdd) if your tests are written in Gherkin. Both approaches conclude with the shared reporting step.
 
 ## Prerequisites
 To run the Tests on HyperExecute from your Local System, you are required:
 
-- Your TestMu AI [Username and Access key](/support/docs/hyperexecute-how-to-get-my-username-and-access-key/)
-- [HyperExecute CLI](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/) in order to initiate a test execution Job .
-- Setup the [Environmental Variable](/support/docs/hyperexecute-environment-variable-setup/)
-- [HyperExecute YAML](/support/docs/hyperexecute-yaml-version0.2/) file which contains all the necessary instructions.
+- Your TestMu AI [Username and Access key](https://www.testmuai.com/support/docs/hyperexecute-how-to-get-my-username-and-access-key/)
+- [HyperExecute CLI](https://www.testmuai.com/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/) in order to initiate a test execution Job .
+- Setup the [Environmental Variable](https://www.testmuai.com/support/docs/hyperexecute-environment-variable-setup/)
+- [HyperExecute YAML](https://www.testmuai.com/support/docs/hyperexecute-yaml-version0.2/) file which contains all the necessary instructions.
 
 ## Setting Up HyperExecute CLI for Maestro
 The CLI triggers your tests on HyperExecute. Download the binary on the host system and keep it in the root directory of your test suite.
@@ -120,7 +120,7 @@ https://github.com/LambdaTest/hyperexecute-maestro-sample-test/blob/main/yaml/an
 https://github.com/LambdaTest/hyperexecute-maestro-sample-test/blob/main/yaml/ios/ios-simulator.yaml
 ```
 
-> HyperExecute now supports [tunnel capabilities](/support/docs/hyperexecute-how-to-configure-tunnel/) for Maestro tests running on both virtual devices and real devices using the Raw Framework configuration.
+> HyperExecute now supports [tunnel capabilities](https://www.testmuai.com/support/docs/hyperexecute-how-to-configure-tunnel/) for Maestro tests running on both virtual devices and real devices using the Raw Framework configuration.
 
 **Running Tests on iOS Virtual Devices**
 To run tests on iOS Virtual Devices, make the following changes in your `hyperexecute.yaml` file:
@@ -489,9 +489,9 @@ framework:
     platformName: android
 ```
 
-To let specific domains bypass the proxy and resolve locally, such as `localhost` or internal test endpoints, pair it with `bypassProxyDomains`. See [how to bypass domains on a dedicated proxy](/support/docs/bypass-proxy-domains/).
+To let specific domains bypass the proxy and resolve locally, such as `localhost` or internal test endpoints, pair it with `bypassProxyDomains`. See [how to bypass domains on a dedicated proxy](https://www.testmuai.com/support/docs/bypass-proxy-domains/).
 
 ### Verifying the Dedicated Proxy Egress IP
 After the run starts, confirm where traffic exits by opening the **Network** tab on the run and inspecting a request that returns the device's outbound IP. Without a dedicated proxy, traffic exits from a standard TestMu AI cloud address, AWS `us-east-1` (`44.214.175.17`) in this example. With `dedicatedProxy` enabled, it exits from your whitelisted proxy IP.
 
-For the full setup and IP whitelisting steps, see [how dedicated proxy IP whitelisting works](/support/docs/dedicated-proxy/).
+For the full setup and IP whitelisting steps, see [how dedicated proxy IP whitelisting works](https://www.testmuai.com/support/docs/dedicated-proxy/).

@@ -24,7 +24,7 @@ Set any of these in the `LT:Options` block for the session:
 | Capability | Type | Effect |
 |------------|------|--------|
 | `smartUI.ignoreType` | array | Comparison type applied to every screenshot, for example `["layout"]` for layout comparison. |
-| `smartUI.smartIgnore` | boolean | Enables [Smart Ignore](/support/docs/smartui-smartignore/) for the whole session. |
+| `smartUI.smartIgnore` | boolean | Enables [Smart Ignore](https://www.testmuai.com/support/docs/smartui-smartignore/) for the whole session. |
 
 Over the CDP-based drivers (Puppeteer and Playwright via CDP), `smartUI.ignoreType` is also accepted under its alias **`smartUIIgnoreType`**. Both keys are equivalent; use whichever your driver expects.
 
@@ -88,7 +88,7 @@ options.put("screenshotName", "home-page");
 
 ## 2. Smart Ignore for the whole session
 
-Set `smartUI.smartIgnore` to `true` in `LT:Options` to apply [Smart Ignore](/support/docs/smartui-smartignore/) across the session.
+Set `smartUI.smartIgnore` to `true` in `LT:Options` to apply [Smart Ignore](https://www.testmuai.com/support/docs/smartui-smartignore/) across the session.
 
 ```java
 ltOptions.put("smartUI.project", "Your_Project_Name");
@@ -128,7 +128,7 @@ options.put("ignoreDOM", ignoreByCoord); // applies to this screenshot only
 ((JavascriptExecutor) driver).executeScript("smartui.takeScreenshot", options);
 ```
 
-For the full set of coordinate, selector, and `WebElement` options on the Web Hooks path, see [Ignore and Select Regions on Web Hooks](/support/docs/smartui-hooks-region-ignore/).
+For the full set of coordinate, selector, and `WebElement` options on the Web Hooks path, see [Ignore and Select Regions on Web Hooks](https://www.testmuai.com/support/docs/smartui-hooks-region-ignore/).
 
 ## 4. Override the session default for one screenshot
 
@@ -157,8 +157,8 @@ options.put("ignoreType", Arrays.asList()); // override: compare this one in ful
 
 ## Related Docs
 
-- [SmartUI Hooks: Layout, Full-Page Screenshots, and Smart Ignore](/support/docs/smartui-hooks-layout-fullpage-smartignore/)
-- [Ignore and Select Regions on Web Hooks](/support/docs/smartui-hooks-region-ignore/)
-- [Smart Ignore](/support/docs/smartui-smartignore/)
-- [Handling Dynamic Data with DOM Configuration and Options](/support/docs/html-dom-smartui-options/)
-- [Selenium Visual Regression](/support/docs/selenium-visual-regression/)
+- [SmartUI Hooks: Layout, Full-Page Screenshots, and Smart Ignore](https://www.testmuai.com/support/docs/smartui-hooks-layout-fullpage-smartignore/)
+- [Ignore and Select Regions on Web Hooks](https://www.testmuai.com/support/docs/smartui-hooks-region-ignore/)
+- [Smart Ignore](https://www.testmuai.com/support/docs/smartui-smartignore/)
+- [Handling Dynamic Data with DOM Configuration and Options](https://www.testmuai.com/support/docs/html-dom-smartui-options/)
+- [Selenium Visual Regression](https://www.testmuai.com/support/docs/selenium-visual-regression/)
