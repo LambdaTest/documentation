@@ -74,7 +74,7 @@ Each row has one page. Commands are in the form that works with no terminal. `--
 `rook guide` prints these eight steps for a first time. Each check is what the command prints on success.
 
 1. `rook login`: sign in. With no terminal, set `LT_USERNAME` and `LT_ACCESS_KEY` instead. Check: `rook whoami` exits `0`.
-2. `rook project use`: pick a [project](https://www.testmuai.com/support/docs/rook-concepts/#glossary-project), the named group that holds your agents, their scenarios and their runs. Check: a line ending `is now the active project`.
+2. `rook project use`: pick a [project](https://www.testmuai.com/support/docs/rook-concepts/#glossary-project), the named group that holds your agents, their scenarios and their runs. Check: stdout `using <name>`.
 3. `rook explore`: point Rook at a codebase; it finds the agents. Check: a line starting `written:`.
 4. `rook agent use`: pick which agent, if it found several. Check: `rook agent` marks the active one with `*`.
 5. `rook generate`: write scenarios, functional and adversarial. Check: with `--json`, `"ok": true` and ids in `written`.

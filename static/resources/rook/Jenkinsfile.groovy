@@ -7,6 +7,7 @@ pipeline {
   }
   environment {
     ROOK_ENV = 'prod'
+    ROOK_VERSION = 'REPLACE_ROOK_VERSION'
     ROOK_PROJECT_ID = 'REPLACE_PROJECT_ID'
     ROOK_AGENT_ID = 'REPLACE_AGENT_ID'
     ROOK_PROFILE = 'staging'

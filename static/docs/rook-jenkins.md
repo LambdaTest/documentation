@@ -37,13 +37,14 @@ Edit these values in the `environment` block of the Jenkinsfile:
 
 | Name | Value in the file | Set it to |
 |---|---|---|
+| `ROOK_VERSION` | `REPLACE_ROOK_VERSION` | The Rook version you rehearsed with (`rook --version`; [changelog](https://github.com/LambdaTest/rook/blob/main/CHANGELOG.md)). Empty stops the build. |
 | `ROOK_PROJECT_ID` | `REPLACE_PROJECT_ID` | The reviewed project ID |
 | `ROOK_AGENT_ID` | `REPLACE_AGENT_ID` | The reviewed agent ID |
 | `ROOK_PROFILE` | `staging` | The reviewed profile name |
 | `ROOK_SCENARIO_IDS` | `SC-001,SC-004,SC-014` | Your scenario IDs |
 | `ROOK_ALLOW_RULES` | Empty | One permission rule per line, if your hooks need any |
 
-The script inside sets `ROOK_HOME` and `ROOK_RUN_NAME` itself. Add `ROOK_VERSION` as a job parameter or Jenkins environment variable: the version you rehearsed with (`rook --version`; [changelog](https://github.com/LambdaTest/rook/blob/main/CHANGELOG.md)). Empty stops the build.
+The script inside sets `ROOK_HOME` and `ROOK_RUN_NAME` itself.
 
 ## Add the Jenkinsfile
 
@@ -59,6 +60,7 @@ pipeline {
   }
   environment {
     ROOK_ENV = 'prod'
+    ROOK_VERSION = 'REPLACE_ROOK_VERSION'
     ROOK_PROJECT_ID = 'REPLACE_PROJECT_ID'
     ROOK_AGENT_ID = 'REPLACE_AGENT_ID'
     ROOK_PROFILE = 'staging'

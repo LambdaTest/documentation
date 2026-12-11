@@ -178,8 +178,9 @@ expected=$(jq -en --arg ids "$ROOK_SCENARIO_IDS" '
   if ($list | unique | length) == ($list | length)
   then ($list | length) else error("Duplicate scenario IDs") end')
 for dependency in rook jq tar; do command -v "$dependency" >/dev/null; done
-agent_dir=".testmuai/rook/projects/$ROOK_PROJECT_ID/agents/$ROOK_AGENT_ID"
-test -d "$agent_dir" || { echo "Missing committed agent definitions: $agent_dir" >&2; exit 1; }
+# The project folder is <project-id> or <project-name>--<project-id>.
+agent_dir=$(ls -d .testmuai/rook/projects/*"$ROOK_PROJECT_ID"/agents/"$ROOK_AGENT_ID" 2>/dev/null | head -n 1 || true)
+test -d "$agent_dir" || { echo "Missing committed agent definitions for project $ROOK_PROJECT_ID, agent $ROOK_AGENT_ID" >&2; exit 1; }
 
 results=${ROOK_RESULTS_DIR:-rook-results}
 mkdir -p "$(dirname "$results")"
@@ -263,7 +264,7 @@ The `ROOK_` names, except `ROOK_HOME`, belong to this script.
 
 Two limits of this script:
 
-- **The folder name.** It expects `.testmuai/rook/projects/<project-id>/`. A folder named `<project-name>--<project-id>` stops it with `Missing committed agent definitions`. In your copy, change that one line to match the ID at the end of the name: `agent_dir=$(ls -d .testmuai/rook/projects/*"$ROOK_PROJECT_ID"/agents/"$ROOK_AGENT_ID")`.
+- **The folder name.** It finds the project folder by the ID at the end of its name, so `<project-id>` and `<project-name>--<project-id>` both work.
 - **The plan.** It syncs first and has no `--local` fallback. On a plan without sync, `rook sync` prints `Not available on your Agent Assurance plan.` on stderr and exits `1`, and the job stops before any run. This script cannot gate a build on that plan ([plan refusals](https://www.testmuai.com/support/docs/agent-assurance-troubleshooting/#plan-refusals)).
 
 Keep `rook-results/` as a build artefact: synced data is deleted from the Rook service after 30 days ([Technical and security](https://www.testmuai.com/support/docs/agent-assurance-technical-security/)). It can hold customer data, so limit access.

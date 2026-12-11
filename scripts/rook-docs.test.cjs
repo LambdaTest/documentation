@@ -508,12 +508,12 @@ const goodReport = () => ({run_id: 'run-1', dir: '.testmuai/rook/projects/projec
 }});
 const goodRun = () => ({ok: true, halted: false, run_id: 'run-1', report: {totals: goodReport().report.totals}});
 
-function runGate(t, {run = goodRun(), report = goodReport(), runExit = 0, env = {}, rawRun, syncExit = 0} = {}) {
+function runGate(t, {run = goodRun(), report = goodReport(), runExit = 0, env = {}, rawRun, syncExit = 0, folder = 'project-1'} = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rook-gate-test-'));
   t.after(() => fs.rmSync(dir, {recursive: true, force: true}));
   const bin = path.join(dir, 'bin');
   fs.mkdirSync(bin);
-  const runDir = path.join(dir, '.testmuai/rook/projects/project-1/agents/agent-1/runs/run-1');
+  const runDir = path.join(dir, `.testmuai/rook/projects/${folder}/agents/agent-1/runs/run-1`);
   fs.mkdirSync(runDir, {recursive: true});
   fs.writeFileSync(path.join(runDir, 'verdict.yaml'), 'fixture: true\n');
   fs.writeFileSync(path.join(dir, 'mock-run.json'), rawRun ?? JSON.stringify(run));
@@ -537,6 +537,12 @@ esac
   assert.equal(result.error, undefined);
   return {...result, dir};
 }
+
+test('gate finds a project folder named <project-name>--<project-id>', t => {
+  const result = runGate(t, {folder: 'refund-desk--project-1'});
+  assert.equal(result.status, 0, result.stderr);
+  assert.ok(fs.existsSync(path.join(result.dir, 'rook-results/evidence.tar.gz')));
+});
 
 test('gate passes a complete suite, fetches its exact report, and archives evidence', t => {
   const result = runGate(t);
