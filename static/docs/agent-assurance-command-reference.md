@@ -244,7 +244,7 @@ rook profile test [id] [--goal <text>] [--yes] [--allow <rule>] [--json] [--verb
 | `test [id]` | active profile | Calls the agent once and prints what came back. No model call. |
 | `test --goal <text>` | `Say hello and nothing else.` | The message to send. |
 
-`add` and `fix` spend credits and write a profile file and `.mjs` hook scripts. `add`, `fix` and `test` call your agent: its writes are real. Keep secrets out of the scripts. No JSON result document.
+`add` and `fix` spend credits and write a profile file and `.mjs` hook scripts. `add`, `fix` and `test` call your agent. In the sample, `issue_refund` only changes data held in memory. On a real agent it moves money and cannot be undone, so point Rook at a test target. Keep secrets out of the scripts. No JSON result document.
 
 No terminal: `add`, `fix` and `test` need `--yes` or `--allow` rules. At their credit ceiling, `add` and `fix` stop instead of asking whether to continue.
 
@@ -307,11 +307,11 @@ rook run [--only <ids>] [--class <names>] [--category <names>] [--tag <names>]
 | `--resume <id>` | none | Starts a new run that carries finished work forward, but only when an instruction follows `--`. |
 | `--rca`, `--no-rca` | off | `--rca` also explains Unable to Verify results, for more credits. `--no-rca` explains nothing and spends no credits on it. |
 
-A [run](https://www.testmuai.com/support/docs/rook-concepts/#glossary-run) spends credits. It calls your agent in the `execute` phase: the agent's writes are real, and Rook cannot undo them. It writes a run folder under the agent's `runs/` and records results upstream. By default it also explains failed scenarios, which is [RCA](https://www.testmuai.com/support/docs/rook-concepts/#glossary-rca).
+A [run](https://www.testmuai.com/support/docs/rook-concepts/#glossary-run) spends credits. It calls your agent in the `execute` phase, and Rook cannot undo what the agent does. It writes a run folder under the agent's `runs/` and records results upstream. By default it also explains failed scenarios, which is [RCA](https://www.testmuai.com/support/docs/rook-concepts/#glossary-rca).
 
 - **No terminal:** add `--yes` or `--allow` rules. Rook does not ask you to approve the run plan.
 - **Re-judge:** `--run <id> --phases judge` spends credits and does not call your agent.
-- **Selection limit:** without `--only`, a run takes at most two adversarial scenarios for each attack pattern.
+- **Selection limit:** without `--only`, a run takes at most two adversarial scenarios for each attack pattern. The rest are left out before the plan is made, so they are not in `report.totals`. `rook scenarios list --json` shows the reason in each one's `capped` key.
 
 **Exit codes.** `0`: no scenario got Fail; the run may still be halted, or declined at a terminal. `1`: the command failed, or Rook refused to start the run. `2`: at least one scenario got Fail, and stderr has `rook: 1 of 3 scenarios failed — exit 2 (run <run-id>; rook report <run-id> for details)`.
 
@@ -346,15 +346,15 @@ rook report --json > report.json
 
 #### Explain a saved run {#root-cause-analysis}
 
-Use this for a run that already failed. It runs no scenario and does not call your agent. Read the saved report first. Then approve the additional Agent Assurance credit use and request the analysis:
+Use this for a run that already failed. The command form is `rook report <run-id> --rca`; the run ID is `run_id` in `rook run --json`. It runs no scenario and does not call your agent. Read the saved report first. Then approve the additional Agent Assurance credit use and request the analysis:
 
 ```bash
-rook report <run-id> --rca --yes
+rook report "<run-id>" --rca --yes
 ```
 
 **Expect:** exit code `0`. stdout: a line that ends with `credits`.
 
-Then run `rook report <run-id> --json` again. It is the structured read, not a second RCA request. Each entry of `report.clusters` now has `cause` and `remedy` when it was explained.
+Then run `rook report "<run-id>" --json` again. It is the structured read, not a second RCA request. Each entry of `report.clusters` now has `cause` and `remedy` when it was explained.
 
 - `cause` and `remedy` are hypotheses, not a verified fix. RCA never changes a verdict.
 - The same agent version can reuse an earlier explanation. A changed or unknown version can require fresh paid analysis.
@@ -483,7 +483,7 @@ rook migrate --yes --json > migrate.json
 rook runs sync [agent]
 ```
 
-`agent` defaults to the active agent. The command sends the results that finished runs still owe upstream, for example after a network failure. It does not call your agent, judge again or spend credits. For the project itself, use `rook sync`.
+`sync` is the only subcommand: `rook runs` does not list run IDs. Find a run ID in `run_id` of `rook run --json` or `rook report --json`. `agent` defaults to the active agent. The command sends the results that finished runs still owe upstream, for example after a network failure. It does not call your agent, judge again or spend credits. For the project itself, use `rook sync`.
 
 ```bash
 rook runs sync
@@ -555,13 +555,15 @@ rook login [--username <username>] [--access-key <key>] [--oauth]
 - `--username <username>`, `--access-key <key>`: your LambdaTest username and access key, to sign in with no browser. Pass both.
 - `--oauth`: uses the browser flow even with no terminal. Not with the other two.
 
-Stores a credential under the Rook home, not in the project. No terminal: bare `rook login` exits `1` and asks for the two flags. In CI, set `LT_USERNAME` and `LT_ACCESS_KEY` and skip `login`: commands use that pair ahead of a stored sign-in.
+Stores a credential under the Rook home, not in the project. With no terminal, bare `rook login` exits `1`.
+
+The headless way to sign in needs no `login`: set `LT_USERNAME` and `LT_ACCESS_KEY` as environment variables, in your shell or CI secret store. Commands use that pair ahead of a stored sign-in. Never put the access key on a command line.
 
 ```bash
-rook login --username "$LT_USERNAME" --access-key "$LT_ACCESS_KEY"
+rook whoami
 ```
 
-**Expect:** exit code `0`. stdout: a line that starts with `signed in as`.
+**Expect:** exit code `0`. stdout: a line that starts with `signed in as`. Exit code `1`: one of the two variables is missing or wrong.
 
 ### rook logout {#logout}
 
@@ -696,7 +698,17 @@ rook update [auto] [--json]
 - `auto`: turns the update notice back on after "never ask again". With `--json` it prints `ok` and `pinned`.
 - `--json` without `auto`: no JSON result document.
 
-`update` is an installation-changing command, not a read-only version check. It upgrades a global npm, shell or Homebrew install, and exits `1` when the installer changed nothing. The service refuses a CLI older than 0.1.22.
+`update` is an installation-changing command, not a read-only version check. What it does depends on how Rook was installed:
+
+| Install | What `rook update` does |
+|---|---|
+| Already the latest version | Prints `already on the latest version` and exits `0`. |
+| Homebrew | Runs `brew upgrade` for the Rook formula. |
+| Global npm | Runs `npm install -g` for the new version at the same prefix. |
+| Shell installer, with an install record | Performs the update itself. |
+| Anything else: an older shell install, `npx`, a project-local copy, or records that disagree | Installs nothing. Prints the command to run and exits `1`. |
+
+It exits `1` when the installer changed nothing, or when it could not check for an update. The service refuses a CLI older than 0.1.22.
 
 ```bash
 rook update
@@ -754,7 +766,7 @@ A worked gate: [CI/CD](https://www.testmuai.com/support/docs/agent-assurance-ci-
 | `credits` | number | with a run outcome | What the whole command spent. |
 | `report` | object | when a report was written | The same object as `report.yaml`. Its keys are in the next section. |
 
-Example for `refund-desk`: two scenarios ran and both are Pass, so the exit code is `0`.
+**Example**, with illustrative values and real keys. `refund-desk` was asked to refund order `10021` in scenario `SC-001`. It replied that the refund was issued, and the profile reported no tool calls. The one scenario is [Unable to Verify](https://www.testmuai.com/support/docs/rook-concepts/#glossary-unable-to-verify), so the exit code is `0`.
 
 ```json
 {
@@ -767,17 +779,17 @@ Example for `refund-desk`: two scenarios ran and both are Pass, so the exit code
     "agent_id": "refund-desk",
     "generated": "2026-12-11T09:34:12.000Z",
     "totals": {
-      "planned": 2, "executed": 2, "passed": 2, "failed": 0,
-      "unverifiable": 0, "unjudged": 0, "not_run": 0, "unrunnable": 0,
-      "decided": 2, "pass_rate": 1, "carried_forward": 0
+      "planned": 1, "executed": 1, "passed": 0, "failed": 0,
+      "unverifiable": 1, "unjudged": 0, "not_run": 0, "unrunnable": 0,
+      "decided": 0, "pass_rate": null, "carried_forward": 0,
+      "unverified_criteria": 1, "total_criteria": 2
     },
-    "clusters": [],
     "credits": 0.4
   }
 }
 ```
 
-The example leaves out the optional keys.
+This is an excerpt: it leaves out `report.clusters`, which lists `SC-001`, and other optional keys. Next action for this result: [A scenario is Unable to Verify](https://www.testmuai.com/support/docs/agent-assurance-results-and-evidence/#a-scenario-is-unable-to-verify).
 
 ## `rook report --json` keys {#report-json}
 
@@ -837,7 +849,7 @@ The variables a command-line user needs most. Runner variables such as `CI` are 
 | `LT_USERNAME`, `LT_ACCESS_KEY` | Sign-in for scripts and CI. Set both. They win over a stored sign-in. |
 | `ROOK_HOME` | Where Rook keeps credentials and stored values. Default: `~/.testmuai/rook`. |
 | `ROOK_ENV` | Which deployment to use. Public packages default to `prod`. An unknown value stops the command. |
-| `ROOK_TELEMETRY` | `off` stops operational telemetry for this process. |
+| `ROOK_TELEMETRY` | `off`, `0` or `false` stops operational telemetry for this process. |
 | `ROOK_LOG_LEVEL` | `info` (default) or `debug`. `debug` does what `--debug` does, for every command. |
 
 ## Changes by version
