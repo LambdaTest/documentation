@@ -18,11 +18,10 @@ This page sets up Cursor CLI to run Rook for you on an agent like refund-desk. R
 |---|---|
 | **Who this is for** | A tester who wants Cursor CLI to run Rook for them |
 | **You will be able to** | Install the Rook skill for Cursor CLI, invoke it, and check that it loaded |
-| **Before you start** | Cursor CLI is installed and signed in. Its account is separate from your Rook account. `rook --version` prints `0.1.30` in the shell Cursor CLI uses ([Install Rook](/support/docs/rook-installation/)). |
+| **Before you start** | Cursor CLI is installed and signed in. Its account is separate from your Rook account. `rook --version` prints a version number in the shell Cursor CLI uses ([Install Rook](/support/docs/rook-installation/)). |
 | **Needs** | Git, Bash and network access to GitHub. On Windows, use a shell such as WSL. Every step after step 1 needs the interactive terminal. |
 | **Type** | CLI |
-| **Applies to** | Rook 0.1.30 |
-| **Skill text** | Pinned revision `439480f`, dated 2026-10-13, written for Rook 0.1.11 |
+| **Applies to** | The current Rook release. Check yours with `rook --version`. |
 | **Spends credits** | No, on this page. The [shared workflow](/support/docs/rook-coding-agents/#test-your-agent-through-a-prompt) does. |
 | **Calls your agent** | No, on this page. The shared workflow does. |
 
@@ -30,7 +29,6 @@ This page sets up Cursor CLI to run Rook for you on an agent like refund-desk. R
 > - A listed skill shows that Cursor CLI found the files. It does not show that a Rook test ran.
 > - Rook's docs do not claim a live end-to-end test in every Cursor CLI version. Your account policy and environment can differ.
 > - There is no headless way on this page to confirm that Cursor CLI loaded the skill.
-> - The pinned skill text uses `--test`, which is now `--local`, and does not mention `--total` or `rook migrate`. Send the [correction prompt](/support/docs/rook-coding-agents/#correct-the-skill) first. Where the skill disagrees with these docs, these docs win.
 
 <GithubSamplesCard />
 
@@ -44,7 +42,7 @@ The prompts for each stage, what the coding agent must ask you first, and the sh
 
 The npm installer cannot install for Cursor CLI: it is **not a named target of `@testmuai/rook-skill`**. You copy the unchanged skill folder from the [public Rook repository](https://github.com/LambdaTest/rook/tree/main/skill-installer/skills) yourself. Cursor CLI reads it through the Agent Skills format.
 
-Run this from the root of your agent repository. It clones the public Rook repository into a temporary folder and writes `.cursor/skills/rook/`. It stops before cloning if that path exists.
+Run this from the root of your agent repository. It clones the default branch of the public Rook repository into a temporary folder and writes `.cursor/skills/rook/`. It stops before cloning if that path exists.
 
 ```bash
 (
@@ -56,8 +54,6 @@ Run this from the root of your agent repository. It clones the public Rook repos
   rook_skill_checkout=$(mktemp -d)
   # Download the public Rook repository, fetching file contents only when needed.
   git clone --filter=blob:none https://github.com/LambdaTest/rook.git "$rook_skill_checkout/rook"
-  # Switch to the one pinned revision, without creating a branch.
-  git -C "$rook_skill_checkout/rook" checkout --detach 439480f2ef3084fcbc0997a59a70f5f8adcd4ad8
   mkdir -p .cursor/skills
   cp -R "$rook_skill_checkout/rook/skill-installer/skills" .cursor/skills/rook
   # Delete the temporary download.
@@ -114,7 +110,7 @@ In Cursor CLI, the answer should show that it read `.cursor/skills/rook/SKILL.md
 | Shared folder | Cursor's editor Agent can use the same folder |
 | Cloud Agent | Not covered. This page does not set one up or copy your local credentials to one. |
 | npm installer | Not supported. It does not update or remove this copy. |
-| Update | Review a newer public revision, back up the folder, and replace the whole folder in a reviewed change |
+| Update | Back up the folder, remove it, run the step 1 script again, and review the change |
 | Remove | Save any custom changes, then remove only this project's `.cursor/skills/rook` |
 
 If `rook` is not found, check `PATH` in the shell Cursor CLI uses. If the skill is missing, check the folder name and that `references/` sits next to `SKILL.md`. More: [shared fixes](/support/docs/rook-coding-agents/#if-it-goes-wrong).

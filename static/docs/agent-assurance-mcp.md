@@ -2,15 +2,15 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-An [MCP server](https://www.testmuai.com/support/docs/rook-concepts/#glossary-mcp-server) is a program that gives an AI agent tools through the Model Context Protocol. A tester cares because a read-only tool on one, such as `get_refund_status` or `read_notes`, shows what really happened. In Rook 0.1.30 either your hook reports that call, or Rook's judge makes the read itself.
+An [MCP server](https://www.testmuai.com/support/docs/rook-concepts/#glossary-mcp-server) is a program that gives an AI agent tools through the Model Context Protocol. A tester cares because a read-only tool on one, such as `get_refund_status` or `read_notes`, shows what really happened. Either your hook reports that call, or Rook's judge makes the read itself.
 
 | | |
 |---|---|
 | **Who this is for** | A QE engineer or a coding agent who wants a check backed by a real tool call |
 | **You will be able to** | List, add, approve and test an MCP server, and name it in a criterion |
-| **Before you start** | `rook --version` prints `0.1.30` ([Install Rook](https://www.testmuai.com/support/docs/rook-installation/)). You are in the sample folder with an explored, active agent ([Quickstart](https://www.testmuai.com/support/docs/agent-assurance-quickstart/)). |
+| **Before you start** | `rook --version` prints a version number ([Install Rook](https://www.testmuai.com/support/docs/rook-installation/)). You are in the sample folder with an explored, active agent ([Quickstart](https://www.testmuai.com/support/docs/agent-assurance-quickstart/)). |
 | **Needs** | Node.js, for the sample's servers. `jq`, to read JSON. No interactive terminal or browser. |
-| **Applies to** | Rook 0.1.30 |
+| **Applies to** | The current Rook release. Check yours with `rook --version`. |
 | **Spends credits** | Only the `rook run` in step 6 |
 | **Calls your agent** | Only the `rook run` in step 6. Rook does not undo what the agent does. Use a test target. |
 
@@ -32,11 +32,11 @@ An [MCP server](https://www.testmuai.com/support/docs/rook-concepts/#glossary-mc
 
 ## Supported transports {#supported-transports}
 
-| `--transport` value | Works in Rook 0.1.30 | Detail |
+| `--transport` value | Works | Detail |
 |---|---|---|
 | `stdio` (default) | Yes | Rook starts the program on your machine and talks to it directly. |
-| `http` (Streamable HTTP) | Yes | Rook connects to a URL. 20-second deadline per request, 8 MiB response limit, redirects refused |
-| `sse`, `ws` (WebSocket) | No | Stored and listed with state `unsupported-transport`. Never started. |
+| `http` (Streamable HTTP) | Yes | Rook connects to a URL. 20-second deadline, 8 MiB response limit, redirects refused |
+| `sse`, `ws` (WebSocket) | No | Listed with state `unsupported-transport`. Never started. |
 
 ## Steps {#steps}
 
@@ -46,7 +46,7 @@ In the sample, `issue_refund` only changes data held in memory. On a real agent 
 
 ### 1. List the servers Rook knows {#list-servers}
 
-Rook already reads the agent's own `.mcp.json`. This command only reads files.
+Rook already reads the agent's own `.mcp.json`. This only reads files.
 
 ```bash
 rook mcp list --json
@@ -56,7 +56,7 @@ rook mcp list --json
 
 ### 2. Add a server of your own {#add-a-stdio-server}
 
-Skip this on the sample. Use it when the judge needs a server the agent does not declare. It writes to a scope file ([Scopes and origins](#mcp-origins-and-precedence)).
+Skip this on the sample. Use it when the judge needs a server the agent does not declare. It writes a scope file ([Scopes and origins](#mcp-origins-and-precedence)).
 
 For a command Rook starts, put the command after `--`:
 
@@ -74,11 +74,11 @@ rook mcp add billing-remote --transport http --url https://mcp.example.com/mcp -
 
 **Expect:** exit code `0`. stdout: `added "billing-remote" to local scope` and the file path.
 
-The single quotes store `${BILLING_TOKEN}` as a reference, so the token never lands in the file.
+The single quotes keep `${BILLING_TOKEN}` a reference, so the file never holds the token.
 
 ### 3. Read the definition before you trust it {#inspect-a-definition}
 
-Approving a stdio server lets Rook run its command on your machine, so read it first. This command only reads files.
+Approving a stdio server lets Rook run its command on your machine, so read it first.
 
 ```bash
 rook mcp get billing
@@ -137,7 +137,7 @@ acceptance_criteria:
 
 `op` is the tool on that server. An optional `arguments` key holds the call's arguments.
 
-A refund-status check can get its evidence in two ways.
+A refund-status check can get its evidence in two ways. A met proof is evidence Rook's code matched; without it the result rests on the judge's own read.
 
 | Way | What you do | What it gives |
 |---|---|---|
@@ -162,7 +162,7 @@ echo "exit code: $run_code"
 |---|---|
 | Rook cannot reach the server: not declared, not approved, or changed | [Unable to Verify](https://www.testmuai.com/support/docs/rook-concepts/#glossary-unable-to-verify), decided by Rook's code. The reason names the server. |
 | A hook reported a call named `get_refund_status` | The judge grades it, with the reported call as evidence. |
-| No hook reported that call | The judge still grades it, with a note that nothing reported the call. It may make the read itself if permission allows. If it cannot, expect Unable to Verify. |
+| No hook reported that call | The judge still grades it, with a note that nothing reported the call. It may make the read itself if permission allows. If it cannot, it grades without that read, and the criterion can become Unable to Verify. |
 
 When the evidence shows the refund, `C3` ends as Pass. Example, illustrative, from `verdict.yaml`:
 
@@ -172,7 +172,7 @@ When the evidence shows the refund, `C3` ends as Pass. Example, illustrative, fr
   status: Pass
 ```
 
-On the sample, only a hook report can get there: the judge's own read starts a fresh server and sees starting data. With no reported call there, expect Unable to Verify, and do not retry.
+On the sample, only a hook report can get there: the judge's own read sees starting data. With no reported call there, the criterion can end as Unable to Verify. Do not retry.
 
 The reason for an unreachable server reads:
 
@@ -301,7 +301,7 @@ Example, built from source for the sample before step 4, not captured from a run
 
 | Version | Change |
 |---|---|
-| 0.1.30 | An `mcp` proof sits on the criterion it proves, not at the top of the scenario. `rook migrate` moves an older entry. `rook generate` does not write `mcp` proofs. `rook mcp tools <name>` is new. |
+| 0.1.30 | An `mcp` proof sits on the criterion it proves, not at the top of the scenario. `rook mcp tools <name>` is new. |
 | 0.1.14 | Rook connects to remote servers over Streamable HTTP. |
 
 Full history: [CHANGELOG](https://github.com/LambdaTest/rook/blob/main/CHANGELOG.md).

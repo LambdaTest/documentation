@@ -8,15 +8,16 @@ Rook shows you the evidence behind every verdict, and it tells you when it could
 |---|---|
 | **Who this is for** | A tester who wants a coding agent, such as Claude Code or Codex, to run Rook for them |
 | **You will be able to** | Install the Rook skill and prompt your coding agent through each stage of a test |
-| **Before you start** | `rook --version` prints `0.1.30` ([Install Rook](https://www.testmuai.com/support/docs/rook-installation/)). You own the agent and have a safe test environment. |
+| **Before you start** | `rook --version` prints a version number ([Install Rook](https://www.testmuai.com/support/docs/rook-installation/)). You own the agent and have a safe test environment. |
 | **Needs** | A signed-in coding tool. The installer needs Node.js 22 or newer, newer than Rook itself needs. A manual copy needs Git and Bash. |
-| **Applies to** | Rook 0.1.30 |
+| **Applies to** | The current Rook release. Check yours with `rook --version`. |
 | **Spends credits** | Yes, in stages 2 to 5 |
 | **Calls your agent** | Yes, in stages 3 and 5. Rook does not undo what the agent does. Use a test target. |
 
 > **What this cannot tell you**
 > - The coding agent's summary is not evidence. Only a run ID and the saved verdict files are.
 > - Exit code `0` does not prove a passing run. A halted run can exit `0`.
+> - The skill and the CLI are released separately. If the skill tells the coding agent to use a flag the CLI rejects, the [command reference](https://www.testmuai.com/support/docs/agent-assurance-command-reference/) is right.
 
 | If you want to | Go to |
 |---|---|
@@ -37,8 +38,6 @@ license: Apache-2.0
 
 The skill is not the Rook program, an editor extension or a Rook MCP server. Install the [CLI](https://www.testmuai.com/support/docs/rook-installation/) separately. Updating Rook does not update the skill.
 
-Where the skill and these docs disagree, these docs win: see the [command reference](https://www.testmuai.com/support/docs/agent-assurance-command-reference/).
-
 ## Which page for my tool? {#which-page-for-my-tool}
 
 | Tool and its page | Type | Install method | Skill location |
@@ -55,8 +54,6 @@ Where the skill and these docs disagree, these docs win: see the [command refere
 | [Antigravity IDE](https://www.testmuai.com/support/docs/rook-antigravity-ide/) | IDE | Manual copy | `.agents/skills/rook/` |
 
 The npm installer `@testmuai/rook-skill` supports the first three tools only. For the other seven, you copy the folder into the project.
-
-The installer gives the text in the latest npm release, `0.1.28` when this page was written. The manual copy gives one pinned revision, dated 2026-10-13 and written for Rook 0.1.11. Both can be older than Rook 0.1.30, so send the [correction prompt](#correct-the-skill) first.
 
 ## Install the skill {#install-the-skill}
 
@@ -80,7 +77,7 @@ Run these in the shell your coding agent uses.
 rook --version
 ```
 
-**Expect:** exit code `0`. stdout: `0.1.30`.
+**Expect:** exit code `0`. stdout: a version number.
 
 Sign in by setting `LT_USERNAME` and `LT_ACCESS_KEY` as environment variables. Never put the access key on a command line or in chat.
 
@@ -95,17 +92,6 @@ rook whoami
 Type these requests in your coding assistant's chat, not in a terminal, in one conversation. In the prompts, "discovery" means explore, "the target" means your agent, and "tool grants" means `--allow` rules.
 
 The coding agent runs Rook with no terminal, so Rook never prompts. `--yes` approves every tool call for that one command, so Rook does not ask about them. It does not answer other questions, and it does not override a saved deny rule. For narrower `--allow` rules, see [Permissions and safety](https://www.testmuai.com/support/docs/rook-permissions-and-safety/).
-
-### Correct an older skill text {#correct-the-skill}
-
-Send this before step 1. The list may not be complete.
-
-```text
-Your Rook skill text may be older than Rook 0.1.30. These rules win over it:
-use --local, never --test. Pass --total <n> to every rook generate. If Rook
-asks for rook migrate, stop and tell me: a person reviews that diff. Where the skill and the Rook command reference disagree,
-the command reference is right.
-```
 
 ### What the agent runs at each stage {#what-the-agent-runs}
 
@@ -178,7 +164,7 @@ A [scenario](https://www.testmuai.com/support/docs/rook-concepts/#glossary-scena
 
 **Read yourself:** the acceptance criteria in each saved file.
 
-If Rook asks for a migration: run `rook migrate` on your own machine, review the diff, commit.
+Give the number: with no terminal, `rook generate` needs `--total`. If Rook asks for a migration: run `rook migrate` on your own machine, review the diff, commit.
 
 ### 5. Run Only the Reviewed Scope
 
@@ -249,7 +235,7 @@ Start each with “Use the rook skill to”. Replace each `<...>`.
 | Action | Prompt to send | Check in the answer |
 | --- | --- | --- |
 | Refresh changed features | “inspect the changed refund code and propose a focused rediscovery. Refresh only stale scenarios after I approve the credit use. Show the definition diff; do not run tests.” | The definition diff |
-| Broaden test coverage | “propose functional boundary tests and adversarial prompt-injection tests. Ask before paid generation.” | No `non_functional` scenarios: 0.1.30 cannot generate them |
+| Broaden test coverage | “propose functional boundary tests and adversarial prompt-injection tests. Ask before paid generation.” | No `non_functional` scenarios: Rook cannot generate them |
 | Curate the suite | “list scenarios, exclude `<scenario-id>` from future runs and re-include `<other-scenario-id>`. Keep both on disk; do not permanently delete anything.” | Which IDs changed |
 | Choose a filtered run | “preview runnable adversarial scenarios tagged refunds. Wait for approval before running only that selection.” | Exact IDs and count |
 | Manage target credentials | “name this profile's environment variables and check their masked values. Never reveal values in chat, logs, or committed files.” | No value shown |
@@ -273,6 +259,7 @@ Source: the [public Rook skill](https://github.com/LambdaTest/rook/blob/main/ski
 | What you see | What to do |
 |---|---|
 | The skill is missing, or the wrong one loads | Check the `SKILL.md` name, its `references/` folder and the open workspace. Look for a second `rook` skill. |
+| `rook` is not found | Check `PATH` in the coding agent's shell |
 
 Other messages: [Troubleshooting](https://www.testmuai.com/support/docs/agent-assurance-troubleshooting/).
 

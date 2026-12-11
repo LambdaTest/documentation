@@ -8,11 +8,10 @@ This page sets up Windsurf Cascade to run Rook for you on an agent like refund-d
 |---|---|
 | **Who this is for** | A tester who wants Windsurf Cascade to run Rook for them |
 | **You will be able to** | Install the Rook skill for Windsurf Cascade, invoke it, and check that it loaded |
-| **Before you start** | Windsurf Cascade is installed and signed in. Its account is separate from your Rook account. `rook --version` prints `0.1.30` in the shell Cascade uses ([Install Rook](https://www.testmuai.com/support/docs/rook-installation/)). |
+| **Before you start** | Windsurf Cascade is installed and signed in. Its account is separate from your Rook account. `rook --version` prints a version number in the shell Cascade uses ([Install Rook](https://www.testmuai.com/support/docs/rook-installation/)). |
 | **Needs** | Git, Bash and network access to GitHub. On Windows, use a shell such as WSL. Every step after step 1 needs the editor window. |
 | **Type** | IDE |
-| **Applies to** | Rook 0.1.30 |
-| **Skill text** | Pinned revision `439480f`, dated 2026-10-13, written for Rook 0.1.11 |
+| **Applies to** | The current Rook release. Check yours with `rook --version`. |
 | **Spends credits** | No, on this page. The [shared workflow](https://www.testmuai.com/support/docs/rook-coding-agents/#test-your-agent-through-a-prompt) does. |
 | **Calls your agent** | No, on this page. The shared workflow does. |
 
@@ -20,7 +19,6 @@ This page sets up Windsurf Cascade to run Rook for you on an agent like refund-d
 > - A listed skill shows that Cascade found the files. It does not show that a Rook test ran.
 > - Rook's docs do not claim a live end-to-end test in every Windsurf version. Your account policy and environment can differ.
 > - There is no headless way on this page to confirm that Cascade loaded the skill.
-> - The pinned skill text uses `--test`, which is now `--local`, and does not mention `--total` or `rook migrate`. Send the [correction prompt](https://www.testmuai.com/support/docs/rook-coding-agents/#correct-the-skill) first. Where the skill disagrees with these docs, these docs win.
 
 ## What is the same in every tool
 
@@ -32,7 +30,7 @@ The prompts for each stage, what the coding agent must ask you first, and the sh
 
 The npm installer cannot install for Windsurf Cascade: it is **not a named target of `@testmuai/rook-skill`**. You copy the unchanged skill folder from the [public Rook repository](https://github.com/LambdaTest/rook/tree/main/skill-installer/skills) yourself. Windsurf Cascade reads it through the Agent Skills format.
 
-Run this from the root of your agent repository. It clones the public Rook repository into a temporary folder and writes `.windsurf/skills/rook/`. It stops before cloning if that path exists.
+Run this from the root of your agent repository. It clones the default branch of the public Rook repository into a temporary folder and writes `.windsurf/skills/rook/`. It stops before cloning if that path exists.
 
 ```bash
 (
@@ -44,8 +42,6 @@ Run this from the root of your agent repository. It clones the public Rook repos
   rook_skill_checkout=$(mktemp -d)
   # Download the public Rook repository, fetching file contents only when needed.
   git clone --filter=blob:none https://github.com/LambdaTest/rook.git "$rook_skill_checkout/rook"
-  # Switch to the one pinned revision, without creating a branch.
-  git -C "$rook_skill_checkout/rook" checkout --detach 439480f2ef3084fcbc0997a59a70f5f8adcd4ad8
   mkdir -p .windsurf/skills
   cp -R "$rook_skill_checkout/rook/skill-installer/skills" .windsurf/skills/rook
   # Delete the temporary download.
@@ -103,7 +99,7 @@ In Windsurf, you should see `rook` as a workspace skill in Cascade's customizati
 | Global install | Uses `~/.codeium/windsurf/skills/rook`, not `~/.windsurf/skills`. This page covers workspace skills only. |
 | Vendor docs | Windsurf's documentation may redirect to the Devin Desktop documentation. Follow the Cascade instructions. Other agents in that editor may be set up differently. |
 | npm installer | Not supported. It does not update or remove this copy. |
-| Update | Review a newer public revision, back up the folder, and replace the whole folder in a reviewed change |
+| Update | Back up the folder, remove it, run the step 1 script again, and review the change |
 | Remove | Save any custom changes, then remove only this project's `.windsurf/skills/rook` |
 
 If `rook` is not found, check `PATH` in the shell Cascade uses. If the skill is missing, check the folder name and that `references/` sits next to `SKILL.md`. More: [shared fixes](https://www.testmuai.com/support/docs/rook-coding-agents/#if-it-goes-wrong).

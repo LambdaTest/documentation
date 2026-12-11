@@ -10,7 +10,7 @@ Rook shows you the evidence behind every verdict, and it tells you when it could
 | **You will be able to** | Run a build that fails unless every listed scenario passes |
 | **Before you start** | The suite passes on your machine. `.testmuai/rook/` and `ci/rook-ci.sh` are committed on a reviewed branch ([CI/CD](https://www.testmuai.com/support/docs/agent-assurance-ci-cd/)). |
 | **Needs** | A Linux build agent labelled `rook-linux` with Bash, `jq`, `tar`, `curl` and Git. No Node.js: Rook runs hook scripts with its own runtime. The Pipeline, Git and Credentials Binding plugins. A browser for the Jenkins steps. |
-| **Applies to** | Rook 0.1.30 |
+| **Applies to** | The current Rook release. Check yours with `rook --version`. |
 | **Spends credits** | Yes, on every build |
 | **Calls your agent** | Yes. Rook does not undo what the agent does. Use a test target. |
 
@@ -43,7 +43,7 @@ Edit these values in the `environment` block of the Jenkinsfile:
 | `ROOK_SCENARIO_IDS` | `SC-001,SC-004,SC-014` | Your scenario IDs |
 | `ROOK_ALLOW_RULES` | Empty | One permission rule per line, if your hooks need any |
 
-The script inside sets `ROOK_HOME` and `ROOK_RUN_NAME` itself.
+The script inside sets `ROOK_HOME` and `ROOK_RUN_NAME` itself. Add `ROOK_VERSION` as a job parameter or Jenkins environment variable: the version you rehearsed with (`rook --version`; [changelog](https://github.com/LambdaTest/rook/blob/main/CHANGELOG.md)). Empty stops the build.
 
 ## Add the Jenkinsfile
 
@@ -79,12 +79,13 @@ pipeline {
             sh '''#!/usr/bin/env bash
 set -euo pipefail
 set +x
+: "${ROOK_VERSION:?Set ROOK_VERSION to the Rook version to install}"
 job_temp=$(mktemp -d "${TMPDIR:-/tmp}/rook-jenkins.XXXXXX")
 export ROOK_HOME="$job_temp/home"
 export ROOK_RUN_NAME="jenkins-$BUILD_NUMBER"
 curl -fsSL https://raw.githubusercontent.com/LambdaTest/rook/main/install.sh \
   -o "$job_temp/install-rook.sh"
-bash "$job_temp/install-rook.sh" --version 0.1.30 --dir "$job_temp/bin"
+bash "$job_temp/install-rook.sh" --version "$ROOK_VERSION" --dir "$job_temp/bin"
 export PATH="$job_temp/bin:$PATH"
 bash ci/rook-ci.sh
 '''
@@ -107,7 +108,6 @@ bash ci/rook-ci.sh
 |---|---|
 | `dir("rook-job-${env.BUILD_NUMBER}")` | A new folder per build, so an old result file cannot pass a new build |
 | `sh '''...'''` in single quotes | Bash reads the secrets. Groovy never puts them into a string. |
-| `set +x` | No command tracing. Jenkins masking is only a backup. |
 | `post { always { ... } }` | Results are archived when the gate fails too |
 
 Use throwaway build agents, so credentials never stay behind.
@@ -128,7 +128,7 @@ curl -fsS -u "$JENKINS_USER:$JENKINS_TOKEN" "<jenkins-url>/job/<job-name>/lastBu
   | grep 'Rook release gate passed.'
 ```
 
-**Expect:** exit code `0`: the gate passed. A passing build's output ends like this Example, with illustrative counts:
+**Expect:** exit code `0`: the gate passed. The same URL ending `/lastBuild/api/json` has the build's `result`, `SUCCESS` or `FAILURE`. A passing build's output ends like this Example, with illustrative counts:
 
 ```text
 Pass: 3 | Fail: 0 | Unable to Verify: 0
@@ -155,11 +155,10 @@ jq -r '.report.clusters[] | "\(.kind)\t\(.scenarios[].scenario_id)\t\(.why)"' re
 
 | You see | Fix |
 |---|---|
-| The build waits for an executor | Add a build agent with the label `rook-linux` |
 | Credential binding fails | Check the three IDs, the Secret text kind, and the job's access to them |
-| No artefacts | Checkout, install, sign-in or sync failed before the run. Read the console output. |
+| No artefacts | Checkout, install, sign-in or sync failed first. Read the console output. |
 
-Do not add a `junit` step for Rook's report. A converter must never turn Unable to Verify into a passed test.
+Do not add a `junit` step for Rook's report.
 
 ## Open the results
 

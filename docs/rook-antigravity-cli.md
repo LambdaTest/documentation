@@ -18,19 +18,17 @@ This page sets up Antigravity CLI to run Rook for you on an agent like refund-de
 |---|---|
 | **Who this is for** | A tester who wants Antigravity CLI to run Rook for them |
 | **You will be able to** | Install the Rook skill for Antigravity CLI, invoke it, and check that it loaded |
-| **Before you start** | Antigravity CLI is installed and signed in ([Google's guide](https://antigravity.google/docs/cli/install/)): `agy --version` and `agy --help` work. Its account is separate from your Rook account. `rook --version` prints `0.1.30` in the shell Antigravity uses ([Install Rook](/support/docs/rook-installation/)). |
+| **Before you start** | Antigravity CLI is installed and signed in ([Google's guide](https://antigravity.google/docs/cli/install/)): `agy --version` and `agy --help` work. Its account is separate from your Rook account. `rook --version` prints a version number in the shell Antigravity uses ([Install Rook](/support/docs/rook-installation/)). |
 | **Needs** | Git, Bash and network access to GitHub. On Windows, use a shell such as WSL. Every step after step 1 needs the interactive terminal. |
 | **Type** | CLI. For the editor, use [Antigravity IDE](/support/docs/rook-antigravity-ide/). |
-| **Applies to** | Rook 0.1.30 |
-| **Skill text** | Pinned revision `439480f`, dated 2026-10-13, written for Rook 0.1.11 |
+| **Applies to** | The current Rook release. Check yours with `rook --version`. |
 | **Spends credits** | No, on this page. The [shared workflow](/support/docs/rook-coding-agents/#test-your-agent-through-a-prompt) does. |
 | **Calls your agent** | No, on this page. The shared workflow does. |
 
 > **What this cannot tell you**
 > - A listed skill shows that Antigravity found the files. It does not show that a Rook test ran.
-> - Only the version and help commands of `agy` 1.1.2 were checked. That is not a minimum version or a live end-to-end test: these steps are untested end to end.
+> - Only `agy --version` and `agy --help` were checked. That is not a live end-to-end test: these steps are untested end to end.
 > - There is no headless way on this page to confirm that Antigravity loaded the skill.
-> - The pinned skill text uses `--test`, which is now `--local`, and does not mention `--total` or `rook migrate`. Send the [correction prompt](/support/docs/rook-coding-agents/#correct-the-skill) first. Where the skill disagrees with these docs, these docs win.
 
 <GithubSamplesCard />
 
@@ -44,7 +42,7 @@ The prompts for each stage, what the coding agent must ask you first, and the sh
 
 Antigravity is **not a named target of `@testmuai/rook-skill`**. You copy the complete [public Rook skill folder](https://github.com/LambdaTest/rook/tree/main/skill-installer/skills) into the project. The installer's `--agent gemini-cli` option installs for Gemini CLI, not Antigravity.
 
-Run this from the root of your agent repository. It clones the public Rook repository into a temporary folder and writes `.agents/skills/rook/`. It stops before cloning if that path exists.
+Run this from the root of your agent repository. It clones the default branch of the public Rook repository into a temporary folder and writes `.agents/skills/rook/`. It stops before cloning if that path exists.
 
 ```bash
 (
@@ -56,8 +54,6 @@ Run this from the root of your agent repository. It clones the public Rook repos
   rook_skill_checkout=$(mktemp -d)
   # Download the public Rook repository, fetching file contents only when needed.
   git clone --filter=blob:none https://github.com/LambdaTest/rook.git "$rook_skill_checkout/rook"
-  # Switch to the one pinned revision, without creating a branch.
-  git -C "$rook_skill_checkout/rook" checkout --detach 439480f2ef3084fcbc0997a59a70f5f8adcd4ad8
   mkdir -p .agents/skills
   cp -R "$rook_skill_checkout/rook/skill-installer/skills" .agents/skills/rook
   # Delete the temporary download.
@@ -118,7 +114,7 @@ In Antigravity CLI, you should see `rook` in the `/skills` list, and the answer 
 | How it is found | Enter `/skills` inside `agy` ([CLI reference](https://antigravity.google/docs/cli/reference/), [skill locations](https://antigravity.google/docs/skills#cli-skill-locations)) |
 | Approvals | Keep Antigravity's command review on. Do not use `--dangerously-skip-permissions` for this. |
 | npm installer | Not supported. It does not update or remove this copy. |
-| Update | Review a newer public revision, back up the folder, and replace the whole folder in a reviewed change |
+| Update | Back up the folder, remove it, run the step 1 script again, and review the change |
 | Remove | Save any custom changes, then remove only this project's `.agents/skills/rook`. Other tools may use it too. |
 
 ## If it goes wrong

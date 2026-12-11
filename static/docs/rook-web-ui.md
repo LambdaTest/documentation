@@ -10,7 +10,7 @@ Rook shows you the evidence behind every verdict, and says so when it could not 
 | **You will be able to** | Open the right viewer, find the evidence for one criterion, and share a hosted run safely. |
 | **Before you start** | A [workspace](https://www.testmuai.com/support/docs/rook-concepts/#glossary-workspace) with a saved run. Check: `rook report` exits `0`. |
 | **Needs** | A browser, for every screen on this page. With only a shell, use `rook report --json`, `rook status --json` and the run folder: see [No browser?](#headless) Shell examples use `jq`. |
-| **Applies to** | Rook 0.1.30 |
+| **Applies to** | The current Rook release. Check yours with `rook --version`. |
 | **Spends credits** | No |
 | **Calls your agent** | No |
 
@@ -274,7 +274,7 @@ Next: [triage the result](https://www.testmuai.com/support/docs/agent-assurance-
 
 ## Find coverage gaps {#insights}
 
-There is no Insights tab in Rook 0.1.30.
+There is no Insights tab.
 
 | Gap | Where to look | Headless |
 |---|---|---|
@@ -314,13 +314,13 @@ Do not rerun the agent only to refresh a viewer. A rerun calls the real agent ag
 
 ## If your viewer looks different {#earlier-local-ui}
 
-Check `rook --version`. To update, see [Install Rook](https://www.testmuai.com/support/docs/rook-installation/).
+Update Rook: see [Install Rook](https://www.testmuai.com/support/docs/rook-installation/).
 
 | What you see | Why |
 |---|---|
-| Local agents shown as cards with feature, scenario and run counts, and no **Last run** bar | Rook 0.1.26 or earlier. Later versions use the hosted layouts for the local agents list, runs list and run page. |
-| A local Profiles tab with the profile YAML inline | An earlier release. Rook 0.1.30 shows the phase list. |
-| **Test runs** instead of **Local runs** | Rook 0.1.28 or earlier. |
+| Local agents shown as cards with feature, scenario and run counts, and no **Last run** bar | An older Rook. The local agents list, runs list and run page now use the hosted layouts. |
+| A local Profiles tab with the profile YAML inline | An older Rook. The Profiles tab shows the phase list and opens files in a dialog. |
+| **Test runs** instead of **Local runs** | An older Rook. |
 
 ## Changes by version
 

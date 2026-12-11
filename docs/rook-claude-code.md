@@ -18,11 +18,10 @@ This page sets up Claude Code to run Rook for you on an agent like refund-desk. 
 |---|---|
 | **Who this is for** | A tester who wants Claude Code to run Rook for them |
 | **You will be able to** | Install the Rook skill for Claude Code, invoke it, and check that it loaded |
-| **Before you start** | Claude Code is installed and signed in. Its account is separate from your Rook account. `rook --version` prints `0.1.30` in the shell Claude Code uses ([Install Rook](/support/docs/rook-installation/)). |
+| **Before you start** | Claude Code is installed and signed in. Its account is separate from your Rook account. `rook --version` prints a version number in the shell Claude Code uses ([Install Rook](/support/docs/rook-installation/)). |
 | **Needs** | Node.js 22 or newer and npm. Every step after step 1 needs the interactive terminal. |
 | **Type** | CLI |
-| **Applies to** | Rook 0.1.30 |
-| **Skill text** | The latest npm release of `@testmuai/rook-skill`: `0.1.28` when this page was written. Its number does not track the Rook version. |
+| **Applies to** | The current Rook release. Check yours with `rook --version`. |
 | **Spends credits** | No, on this page. The [shared workflow](/support/docs/rook-coding-agents/#test-your-agent-through-a-prompt) does. |
 | **Calls your agent** | No, on this page. The shared workflow does. |
 
@@ -30,7 +29,6 @@ This page sets up Claude Code to run Rook for you on an agent like refund-desk. 
 > - A listed skill shows that Claude Code found the files. It does not show that a Rook test ran.
 > - Rook's docs do not claim a live end-to-end test in every Claude Code version. Your account policy and environment can differ.
 > - There is no headless way on this page to confirm that Claude Code loaded the skill.
-> - The `0.1.28` skill text does not mention `--total` or `rook migrate`. Send the [correction prompt](/support/docs/rook-coding-agents/#correct-the-skill) first. Where the skill disagrees with these docs, these docs win.
 
 <GithubSamplesCard />
 
@@ -93,7 +91,7 @@ Print the installed skill version:
 cat ~/.claude/skills/rook/VERSION
 ```
 
-**Expect:** exit code `0`. stdout: the version from step 1, `0.1.28` or newer.
+**Expect:** exit code `0`. stdout: the version that step 1 printed after `Installed v`.
 
 In Claude Code, you should see `rook` in the list after you type `/`. If it is missing, ask “What skills are available?” and check the personal skill folder.
 

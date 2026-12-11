@@ -34,7 +34,7 @@ test('public installation examples use the current Homebrew tap and include nati
   assert.match(installBash, /brew install lambdatest\/rook\/rook/);
   assert.doesNotMatch(installBash, /brew tap LambdaTest\/rook https:\/\/github\.com\/LambdaTest\/rook\.git/);
   assert.match(install, /npm\.cmd install -g @testmuai\/rook\b/);
-  assert.match(install, /npm\.cmd install -g @testmuai\/rook@0\.1\.30/);
+  assert.match(install, /npm\.cmd install -g "@testmuai\/rook@<version>"/);
   // Quickstart links to the installation page and contains no installation commands.
   assert.match(quickstart, /\/support\/docs\/rook-installation\//);
   const quickstartBash = [...quickstart.matchAll(/```bash\n([\s\S]*?)\n```/g)].map(m => m[1]).join('\n');
@@ -184,7 +184,7 @@ test('local UI guide covers the tabbed viewer and keeps the earlier-layout secti
   const local = ui.split('### If You Still Have the Earlier Local UI')[0];
   assert.match(local, /\*\*Summary\*\*, \*\*Profiles\*\*, \*\*Features\*\*, \*\*Scenarios\*\*, and \*\*Runs\*\*/);
   assert.match(local, /no local Versions tab/);
-  assert.match(ui, /Rook 0\.1\.30 shows the phase list/);
+  assert.match(ui, /The Profiles tab shows the phase list/);
   assert.match(local, /\*\*Evidence\*\* panel to open its drawer/);
   assert.match(local, /`snapshot\.yaml` stays on disk and is not listed here/);
   assert.match(ui, /\{#earlier-local-ui\}/);
@@ -284,7 +284,7 @@ test('supporting workflow pages show real checkpoints with honest scope and perm
 
 test('CLI Reference documents the public baseline, interactive screenshots, and approved saved-run RCA', () => {
   const doc = fs.readFileSync(path.join(root, 'docs/agent-assurance-command-reference.md'), 'utf8');
-  assert.match(doc, /\*\*Applies to\*\*.*Rook 0\.1\.30/);
+  assert.match(doc, /\*\*Applies to\*\* \| The current Rook release\. Check yours with `rook --version`\. \|/);
   assert.match(doc, /\{#exit-codes\}/);
   assert.match(doc, /\{#root-cause-analysis\}/);
   assert.match(doc, /rook report <run-id> --rca/);
@@ -315,7 +315,7 @@ test('CLI Reference documents the public baseline, interactive screenshots, and 
 
 test('Troubleshooting covers current Windows, scenario, RCA, and support recovery paths', () => {
   const doc = fs.readFileSync(path.join(root, 'docs/agent-assurance-troubleshooting.md'), 'utf8');
-  assert.match(doc, /\*\*Applies to\*\*.*Rook 0\.1\.30/);
+  assert.match(doc, /\*\*Applies to\*\* \| The current Rook release\. Check yours with `rook --version`\. \|/);
   assert.match(doc, /rook\.cmd --version/);
   assert.match(doc, /npm\.cmd prefix -g/);
   assert.match(doc, /non_functional.*are coming soon and are excluded from runs/);
@@ -433,11 +433,6 @@ case "$1" in
     test "$2" = --filter=blob:none
     test "$3" = https://github.com/LambdaTest/rook.git
     cp -R "$MOCK_SKILL_SOURCE" "$4"
-    ;;
-  -C)
-    test "$3" = checkout
-    test "$4" = --detach
-    test "$5" = 439480f2ef3084fcbc0997a59a70f5f8adcd4ad8
     ;;
   *) exit 99 ;;
 esac
@@ -693,8 +688,13 @@ test('every Rook page follows the agent-first format', () => {
     if (meta.id !== slug) problems.push(`${slug}: front matter id must stay "${slug}"`);
     if (meta.slug !== undefined && String(meta.slug).replace(/^\/|\/$/g, '') !== slug) problems.push(`${slug}: front matter slug must stay "${slug}/"`);
 
-    if (!/\*\*Applies to\*\*.*Rook 0\.1\.30/.test(doc)) problems.push(`${slug}: no "Applies to | Rook 0.1.30" row`);
+    if (!doc.includes('| **Applies to** | The current Rook release. Check yours with `rook --version`. |')) problems.push(`${slug}: no version-free "Applies to" row`);
     const body = doc.split(/^## Changes by version/m)[0];
+    // Pages carry no pinned release: one mention is allowed where an upgrade section names the release that changed the scenario format.
+    const versionMentions = (body.match(/(?<![\d.])0\.\d+\.\d+(?![\d.])/g) || []).length;
+    const allowedMentions = ['agent-assurance-ci-cd', 'rook-installation', 'agent-assurance-scenarios'].includes(slug) ? 1 : 0;
+    if (versionMentions > allowedMentions) problems.push(`${slug}: ${versionMentions} version numbers before Changes by version (allowed ${allowedMentions})`);
+    if (/\b[0-9a-f]{40}\b/.test(doc)) problems.push(`${slug}: pinned commit hash`);
     if (/\b[Ss]ince 0\.1\.\d/.test(body)) problems.push(`${slug}: "since 0.1.x" before Changes by version`);
     if (/tested with Rook 0\.1\./i.test(doc)) problems.push(`${slug}: "tested with Rook 0.1.x" stamp`);
     if (/^[ \t]*~~~/m.test(doc)) problems.push(`${slug}: tilde code fence`);

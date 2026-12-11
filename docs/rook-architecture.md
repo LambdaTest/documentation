@@ -88,7 +88,7 @@ Rook shows you the evidence behind every verdict, and says so when it could not 
 | **Who this is for** | A tester or coding agent who needs to know what runs where. |
 | **You will be able to** | Say what runs on your machine, what runs at TestMu AI, what touches your agent, and where a result comes from. |
 | **Needs** | A shell and `jq` for the one check command. |
-| **Applies to** | Rook 0.1.30 |
+| **Applies to** | The current Rook release. Check yours with `rook --version`. |
 | **Spends credits** | Reading this page: No. Model steps: Yes, they spend [credits](/support/docs/rook-concepts/#glossary-credits). |
 | **Calls your agent** | Only your hook scripts do, during `rook run` and profile tests. Rook does not undo what the agent does. Use a test target. |
 

@@ -10,7 +10,7 @@ Rook shows you the evidence behind every verdict, and it tells you when it could
 | **You will be able to** | Start a workflow that goes red unless every listed scenario passes |
 | **Before you start** | The suite passes on your machine. `.testmuai/rook/` and `ci/rook-ci.sh` are committed on the default branch ([CI/CD](https://www.testmuai.com/support/docs/agent-assurance-ci-cd/)). |
 | **Needs** | Rights to create an environment and its secrets. A runner that can reach your test agent. The `gh` CLI for the shell commands. No Node.js. |
-| **Applies to** | Rook 0.1.30 |
+| **Applies to** | The current Rook release. Check yours with `rook --version`. |
 | **Spends credits** | Yes, on every workflow run and every re-run |
 | **Calls your agent** | Yes. Rook does not undo what the agent does. Use a test target. |
 
@@ -32,6 +32,7 @@ Create an environment named `rook-assurance` and limit it to your reviewed branc
 | `LT_USERNAME` | Secret | Your TestMu AI username |
 | `LT_ACCESS_KEY` | Secret | Your TestMu AI access key |
 | `AGENT_TOKEN` | Secret | An example agent secret. Rename or remove it. |
+| `ROOK_VERSION` | Variable | The Rook version you rehearsed with (`rook --version`; [changelog](https://github.com/LambdaTest/rook/blob/main/CHANGELOG.md)). Empty stops the job. |
 | `ROOK_PROJECT_ID` | Variable | The reviewed project ID |
 | `ROOK_AGENT_ID` | Variable | The reviewed agent ID |
 | `ROOK_PROFILE` | Variable | The reviewed profile name, such as `staging` |
@@ -69,6 +70,7 @@ jobs:
     env:
       ROOK_ENV: prod
       ROOK_HOME: ${{ runner.temp }}/rook-home
+      ROOK_VERSION: ${{ vars.ROOK_VERSION }}
       ROOK_PROJECT_ID: ${{ vars.ROOK_PROJECT_ID }}
       ROOK_AGENT_ID: ${{ vars.ROOK_AGENT_ID }}
       ROOK_PROFILE: ${{ vars.ROOK_PROFILE }}
@@ -83,9 +85,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          : "${ROOK_VERSION:?Set the ROOK_VERSION variable to the Rook version to install}"
           curl -fsSL https://raw.githubusercontent.com/LambdaTest/rook/main/install.sh \
             -o "$RUNNER_TEMP/install-rook.sh"
-          bash "$RUNNER_TEMP/install-rook.sh" --version 0.1.30 --dir "$RUNNER_TEMP/rook-bin"
+          bash "$RUNNER_TEMP/install-rook.sh" --version "$ROOK_VERSION" --dir "$RUNNER_TEMP/rook-bin"
           echo "$RUNNER_TEMP/rook-bin" >> "$GITHUB_PATH"
           command -v jq
       - name: Run the reviewed suite
@@ -109,7 +112,6 @@ jobs:
 |---|---|
 | `on: workflow_dispatch` | A manual start keeps secrets away from untrusted pull request code. Never use `pull_request_target`. |
 | `if: github.ref == 'refs/heads/main'` | The job is skipped on other branches. Change `main` to your reviewed branch. |
-| `if: always()` | Evidence is uploaded when the gate fails too |
 
 To run it on a schedule too, change the `on:` block in your copy:
 
@@ -120,17 +122,23 @@ on:
     - cron: '0 6 * * 1-5'
 ```
 
-For pull requests, also change the `if:` line, and never give these secrets to code from a fork. A self-hosted runner needs Bash, `jq`, `tar`, `curl`.
+For pull requests, also change the `if:` line, and never give these secrets to code from a fork.
 
 ## Trigger the first run
 
 This calls your agent and spends credits. In the browser, use **Actions**, **Rook assurance**, **Run workflow**. From a shell:
 
 ```bash
+started=$(date -u +%Y-%m-%dT%H:%M:%SZ)
 gh workflow run rook-assurance.yml --ref main
-sleep 10
-gh_run=$(gh run list --workflow rook-assurance.yml --event workflow_dispatch \
-  --user "$(gh api user --jq .login)" --limit 1 --json databaseId --jq '.[0].databaseId')
+gh_run=
+for try in 1 2 3 4 5 6; do
+  gh_run=$(gh run list --workflow rook-assurance.yml --event workflow_dispatch \
+    --user "$(gh api user --jq .login)" --created ">=$started" --limit 1 \
+    --json databaseId --jq '.[0].databaseId // empty')
+  test -n "$gh_run" && break
+  sleep 5
+done
 test -n "$gh_run" || { echo "no workflow run found" >&2; exit 1; }
 gh run watch "$gh_run" --exit-status
 gh run view "$gh_run" --log | grep 'Rook release gate passed.'
@@ -164,8 +172,6 @@ Pass or fail, the artefact `rook-<github-run-id>-<attempt>` holds `run.json`, `r
 | You see | Fix |
 |---|---|
 | `Set LT_USERNAME through your CI secret store` | Put the secret in the `rook-assurance` environment, and approve the environment |
-| The job is skipped | Start it on the branch the `if:` line names |
-| The agent cannot be reached | Use a routable test URL or a private runner |
 
 Never add `continue-on-error` to the gate step.
 

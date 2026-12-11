@@ -104,7 +104,7 @@ Rook shows you the evidence behind every verdict, and that evidence is plain fil
 | **You will be able to** | Find any Rook file and know if you may edit or commit it. |
 | **Before you start** | A workspace with at least one run, so the paths exist. Check: `rook report` exits `0`. |
 | **Needs** | A shell and `jq`. |
-| **Applies to** | Rook 0.1.30 |
+| **Applies to** | The current Rook release. Check yours with `rook --version`. |
 | **Spends credits** | No |
 | **Calls your agent** | No. But `rook run` executes the hook scripts stored here: see [who should review them](#review-before-you-trust). |
 
@@ -181,7 +181,7 @@ Rook shows you the evidence behind every verdict, and that evidence is plain fil
                                 └── evidence/
 ```
 
-The project folder is named by the project ID, or as `<project-name>--<project-id>`. To resolve it, match the ID at the end of the name: `ls -d .testmuai/rook/projects/*"<project-id>"`. For a run, use the `dir` that `rook report --json` prints.
+The project folder is named by the project ID, or as `<project-name>--<project-id>`. To resolve it, match the ID at the end of the name: `PROJECT_DIR=$(ls -d .testmuai/rook/projects/*"<project-id>")`. For a run, use `dir` from `rook report --json`.
 
 | Path | Holds | Written by | Edit by hand? | Commit? |
 |---|---|---|---|---|
@@ -232,7 +232,7 @@ A run folder is self-contained: it copies the agent, features, profile and scena
 Rules:
 
 - **Never edit a run folder.** It is evidence. An edited file no longer proves anything.
-- **The per-run scenario copy is `snapshot.yaml`.** Rook 0.1.30 writes no `scenario.yaml` in a run folder.
+- **The per-run scenario copy is `snapshot.yaml`.** Rook writes no `scenario.yaml` in a run folder.
 - **`snapshot.yaml` is never uploaded.** It stays on disk.
 
 ### The two files to open first {#verdict-and-hooks}
@@ -342,7 +342,7 @@ A [permission rule](/support/docs/rook-concepts/#glossary-permission-rule) says 
 
 - **Grants are stored only in the Rook home `settings.json`**, in one section per project, keyed by the workspace's absolute path.
 - **Nothing in the repository grants a permission.** The project `settings.json` records the selected project only.
-- **Why:** a repository must not approve its own commands.
+- A repository must not approve its own commands.
 
 Who writes the file, the rule grammar and the three lists are in [Permissions and safety](/support/docs/rook-permissions-and-safety/#where-rules-are-stored).
 

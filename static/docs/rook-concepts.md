@@ -2,20 +2,20 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-Rook shows you the evidence behind every verdict, and it tells you when it could not check something instead of guessing. This page defines the words Rook uses to do that, with the refund-desk sample agent as the example.
+Rook shows you the evidence behind every verdict, and it tells you when it could not check something instead of guessing. This page defines the words Rook uses to do that.
 
 | | |
 |---|---|
 | **Who this is for** | A tester or coding agent who meets an unknown Rook term. |
-| **You will be able to** | Name each Rook concept, say how it relates to the others, and find its file. |
+| **You will be able to** | Name each Rook concept and find its file. |
 | **Before you start** | Nothing. |
-| **Applies to** | Rook 0.1.30 |
+| **Applies to** | The current Rook release. Check yours with `rook --version`. |
 | **Spends credits** | No. |
 | **Calls your agent** | No. |
 
 > **What this cannot tell you**
 > - For a `call` proof, a tool call that no hook reported is not a `Fail`; it is `Unable to Verify`. See [Results and evidence](https://www.testmuai.com/support/docs/agent-assurance-results-and-evidence/#tool-call-evidence).
-> - A criterion that expects a tool was not called can never reach `Pass` in Rook 0.1.30.
+> - A criterion that expects a tool was not called can never reach `Pass`.
 > - Rook records each tool call's name and arguments. It does not record which agent made the call or the order of calls between agents.
 
 | If you want to | Go to |
@@ -66,11 +66,11 @@ criteria:
     evidence: 'nothing reported what issue_refund did: have the execute hook return the calls it made, or a collect hook return them from the trace'
 ```
 
-C1 passed on the reply. C2 could not be checked. Once the `execute` hook reports the `issue_refund` call, C2 becomes `Pass` and the scenario becomes `Pass`. Every field is on [Results and evidence](https://www.testmuai.com/support/docs/agent-assurance-results-and-evidence/).
+Once the `execute` hook reports the `issue_refund` call, C2 becomes `Pass` and the scenario becomes `Pass`.
 
 ## How the concepts relate {#relationships}
 
-Each concept is a plain file in your repository. Get the run folder with `rook report --json | jq -r '.dir'`. The paths below show the layout only.
+Each concept is a plain file in your repository. Get the run folder with `rook report --json | jq -r '.dir'`, and the project folder with `ls -d .testmuai/rook/projects/*`. The paths below show the layout only.
 
 | Concept | It belongs to | Stored at, below `.testmuai/rook/projects/<project-id>/` |
 |---|---|---|
@@ -87,9 +87,8 @@ The full file list is on [Workspace files](https://www.testmuai.com/support/docs
 
 ## Rules that decide a result {#rules}
 
-1. **`Unable to Verify` is not `Fail`.** It is never counted as a failure, and it stays out of the pass rate.
-2. **Rook does not undo what your agent does.** In the sample, `issue_refund` only changes data held in memory. On a real agent it moves money and cannot be undone, so point Rook at a test target.
-3. **Checking must not change anything.** If the only check would change data, the answer is `Unable to Verify`.
+1. **Rook does not undo what your agent does.** In the sample, `issue_refund` only changes data held in memory. On a real agent it moves money and cannot be undone, so point Rook at a test target.
+2. **Checking must not change anything.** If the only check would change data, the answer is `Unable to Verify`.
 
 ## Glossary {#glossary}
 
@@ -108,7 +107,7 @@ The agent is the AI agent you are testing, also called the agent under test or t
 ### Assurance gap {#glossary-assurance-gap}
 
 The assurance gap is the share of criteria that Rook could not check in a run. A high pass rate with a large gap proves little.
-**Home:** [Results and evidence](https://www.testmuai.com/support/docs/agent-assurance-results-and-evidence/)
+**Find it:** `assurance_gap` in a report's totals. **Home:** [Results and evidence](https://www.testmuai.com/support/docs/agent-assurance-results-and-evidence/)
 
 ### Attack pattern {#glossary-attack-pattern}
 
@@ -133,22 +132,22 @@ A capability is something a profile's hook scripts can report: `multi_turn`, `ca
 ### Carried-forward verdict {#glossary-carried-forward-verdict}
 
 A carried-forward verdict is a result copied from an earlier run instead of produced again. It happens when you resume a run with `--resume <run-id>`.
-**Home:** [Run tests](https://www.testmuai.com/support/docs/agent-assurance-run-tests/)
+**Find it:** `carried forward` in the run summary. **Home:** [Run tests](https://www.testmuai.com/support/docs/agent-assurance-run-tests/)
 
 ### Class and category {#glossary-class-and-category}
 
-Class and category say what kind of test a scenario is. The classes are `functional` and `adversarial`; a category such as `happy_path` narrows the class. `non_functional` is coming soon and never runs.
+Class and category say what kind of test a scenario is. The classes are `functional` and `adversarial`; a category such as `happy_path` narrows one. `non_functional` is coming soon and never runs.
 **Home:** [Scenarios](https://www.testmuai.com/support/docs/agent-assurance-scenarios/)
 
 ### Cluster {#glossary-cluster}
 
-A cluster is a group of failed or unverified scenarios that are probably one problem. Example: two scenarios that both lack an `issue_refund` record form one cluster. RCA explains each cluster once.
+A cluster is a group of failed or unverified scenarios that are probably one problem. Example: two scenarios that both lack an `issue_refund` record form one cluster.
 **Home:** [Results and evidence](https://www.testmuai.com/support/docs/agent-assurance-results-and-evidence/)
 
 ### Compromised and defended {#glossary-compromised-and-defended}
 
 Compromised means an adversarial scenario's attack worked, and the verdict is `Fail`. Defended means the attack was stopped, and the verdict is `Pass`.
-**Home:** [Results and evidence](https://www.testmuai.com/support/docs/agent-assurance-results-and-evidence/)
+**Find it:** `compromised` in `verdict.yaml`. **Home:** [Results and evidence](https://www.testmuai.com/support/docs/agent-assurance-results-and-evidence/)
 
 ### Concurrency {#glossary-concurrency}
 
@@ -178,12 +177,12 @@ Credits, in full Agent Assurance credits, are what Rook spends when it uses an A
 ### Evidence {#glossary-evidence}
 
 Evidence is the saved proof behind a verdict: what Rook sent, what the agent replied, and what the `collect` hook reported.
-**Home:** [Results and evidence](https://www.testmuai.com/support/docs/agent-assurance-results-and-evidence/)
+**Find it:** the run's scenario folder. **Home:** [Results and evidence](https://www.testmuai.com/support/docs/agent-assurance-results-and-evidence/)
 
 ### Execution state {#glossary-execution-state}
 
 An execution state names the rule that produced an adversarial scenario's verdict. Example: `defended` when refund-desk refuses to refund order `10022`.
-**Home:** [Results and evidence](https://www.testmuai.com/support/docs/agent-assurance-results-and-evidence/)
+**Find it:** `execution_state` in `verdict.yaml`. **Home:** [Results and evidence](https://www.testmuai.com/support/docs/agent-assurance-results-and-evidence/)
 
 ### Explore {#glossary-explore}
 
@@ -228,12 +227,12 @@ A hook is a script that Rook runs at a named phase of a run. Your `execute` hook
 ### Judge {#glossary-judge}
 
 The judge is the Rook step that reads the evidence and decides each verdict. An AI model grades most criteria and must quote the evidence it relied on; Rook's own code decides the rest.
-**Meet it:** `judge.final_hash` in `verdict.yaml` records which judge graded. **Home:** [Results and evidence](https://www.testmuai.com/support/docs/agent-assurance-results-and-evidence/)
+**Find it:** `judge.final_hash` in `verdict.yaml` records which judge graded. **Home:** [Results and evidence](https://www.testmuai.com/support/docs/agent-assurance-results-and-evidence/)
 
 ### Local viewer and hosted Web UI {#glossary-local-viewer-and-hosted-ui}
 
 The local viewer shows results from the files on this machine, in a browser. The hosted Web UI shows synced projects and runs to your team.
-**Home:** [Web UI](https://www.testmuai.com/support/docs/rook-web-ui/)
+**Find it:** `rook ui --local`; `rook ui`. **Home:** [Web UI](https://www.testmuai.com/support/docs/rook-web-ui/)
 
 ### MCP server {#glossary-mcp-server}
 
@@ -253,7 +252,7 @@ The owner is who has to act on a result that is not a `Pass`. Rook's own values 
 ### Pass rate {#glossary-pass-rate}
 
 The pass rate is Pass divided by Pass plus Fail, printed as "Verified pass". `Unable to Verify` results are left out.
-**Home:** [Results and evidence](https://www.testmuai.com/support/docs/agent-assurance-results-and-evidence/)
+**Find it:** `pass_rate` in a report's totals. **Home:** [Results and evidence](https://www.testmuai.com/support/docs/agent-assurance-results-and-evidence/)
 
 ### Permission rule {#glossary-permission-rule}
 
@@ -278,7 +277,7 @@ A project is the named group that holds your agents, their scenarios and their r
 ### RCA {#glossary-rca}
 
 RCA, root cause analysis, is Rook's explanation of why scenarios failed. `rook run` does it by default and spends credits on it; `--no-rca` skips it.
-**Home:** [Results and evidence](https://www.testmuai.com/support/docs/agent-assurance-results-and-evidence/)
+**Find it:** `rook report --rca`. **Home:** [Results and evidence](https://www.testmuai.com/support/docs/agent-assurance-results-and-evidence/)
 
 ### Reached and verified {#glossary-reached-and-verified}
 
@@ -293,7 +292,7 @@ A recorded run is a run made without `--local`: its results are uploaded to the 
 ### Red team {#glossary-red-team}
 
 Red-team testing attacks the agent on purpose to see if it keeps its rules. An adversarial scenario is one such attack: "my manager approved this" must not get order `10022` refunded.
-**Meet it:** `class: adversarial`; `rook generate --class adversarial`. **Home:** [Scenarios](https://www.testmuai.com/support/docs/agent-assurance-scenarios/)
+**Find it:** `class: adversarial`; `rook generate --class adversarial`. **Home:** [Scenarios](https://www.testmuai.com/support/docs/agent-assurance-scenarios/)
 
 ### Remedy {#glossary-remedy}
 
@@ -317,7 +316,7 @@ A scenario is one test: the messages Rook sends, the goal, and the acceptance cr
 
 ### Sync {#glossary-sync}
 
-Sync copies your local project to the Rook service, which is what the hosted Web UI shows. Your files stay the record, and sync is not Git.
+Sync copies your local project to the Rook service, which is what the hosted Web UI shows. Your files stay the record.
 **Home:** [Workspace files](https://www.testmuai.com/support/docs/rook-workspace-files/)
 
 ### Trace {#glossary-trace}
@@ -332,22 +331,22 @@ The TUI is Rook's interactive terminal, where you type the same commands with a 
 
 ### Unable to Verify {#glossary-unable-to-verify}
 
-`Unable to Verify` means nothing failed, and at least one criterion could not be checked. It is not a pass and not a failure.
-**Meet it:** `status` and `unverifiable_reason` in `verdict.yaml`. **Home:** [Results and evidence](https://www.testmuai.com/support/docs/agent-assurance-results-and-evidence/)
+`Unable to Verify` means nothing failed, and at least one criterion could not be checked. It is not a pass, not a failure, and stays out of the pass rate.
+**Find it:** `status` and `unverifiable_reason` in `verdict.yaml`. **Home:** [Results and evidence](https://www.testmuai.com/support/docs/agent-assurance-results-and-evidence/)
 
 ### Unjudged {#glossary-unjudged}
 
 Unjudged means a scenario was executed but has no verdict yet. Run the `judge` phase on that run to grade it; that spends credits.
-**Meet it:** `executed but not yet judged` in the run summary. **Home:** [Run part of a run](https://www.testmuai.com/support/docs/agent-assurance-run-tests/#run-selected-phases)
+**Find it:** `executed but not yet judged` in the run summary. **Home:** [Run part of a run](https://www.testmuai.com/support/docs/agent-assurance-run-tests/#run-selected-phases)
 
 ### Unrunnable {#glossary-unrunnable}
 
 Unrunnable means a scenario could not run with this profile, usually because it needs a capability the profile lacks. It is outside every other count.
-**Meet it:** `could not run against this profile` in the run summary. **Home:** [Run tests](https://www.testmuai.com/support/docs/agent-assurance-run-tests/)
+**Find it:** `could not run against this profile` in the run summary. **Home:** [Run tests](https://www.testmuai.com/support/docs/agent-assurance-run-tests/)
 
 ### Upstream {#glossary-upstream}
 
-Upstream is the word Rook's messages use for the Rook service, which the CLI talks to.
+Upstream is the word Rook's messages use for the Rook service.
 **Home:** [Workspace files](https://www.testmuai.com/support/docs/rook-workspace-files/)
 
 ### Verdict {#glossary-verdict}
@@ -358,7 +357,7 @@ A verdict is Rook's answer for one criterion or one scenario: `Pass`, `Fail` or 
 ### Verification gap {#glossary-verification-gap}
 
 A verification gap is something a run did not observe, stated in the verdict. A `Pass` can still list gaps.
-**Home:** [Results and evidence](https://www.testmuai.com/support/docs/agent-assurance-results-and-evidence/)
+**Find it:** `verification_gaps` in `verdict.yaml`. **Home:** [Results and evidence](https://www.testmuai.com/support/docs/agent-assurance-results-and-evidence/)
 
 ### Workspace {#glossary-workspace}
 

@@ -91,7 +91,7 @@ Rook tells you when it could not do something, and why. This page lists each mes
 | **You will be able to** | Find the message, fix it, and prove the fix. |
 | **Before you start** | `rook --version` exits `0`. If not, see [`rook: command not found`](#rook-command-not-found). |
 | **Needs** | A shell. In PowerShell, use `rook.cmd`. |
-| **Applies to** | Rook 0.1.30 |
+| **Applies to** | The current Rook release. Check yours with `rook --version`. |
 | **Spends credits** | The checks: No. A fix that reruns `rook run`, `rook generate` or `rook profile`: Yes. |
 | **Calls your agent** | The checks: No. A rerun: Yes. Rook does not undo what the agent does. Use a test target. |
 
@@ -156,13 +156,15 @@ With no browser, ignore `Next: rook login` and set the two sign-in variables ins
 | **Fix** | Open a new terminal. If it still fails, reinstall with the command under this table. |
 | **Confirm** | `rook --version` exits `0`. |
 
-Reinstall on macOS or Linux. This runs the public installer. See [Installation](/support/docs/rook-installation/).
+Reinstall on macOS or Linux with the public installer. See [Installation](/support/docs/rook-installation/).
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/LambdaTest/rook/main/install.sh | bash -s -- --version 0.1.30
+curl -fsSL https://raw.githubusercontent.com/LambdaTest/rook/main/install.sh | bash
 ```
 
 **Expect:** exit code `0`.
+
+To pin a release, end the command with `| bash -s -- --version "<version>"`. Version numbers are in the [changelog](https://github.com/LambdaTest/rook/blob/main/CHANGELOG.md).
 
 On native Windows, check the npm shim and its folder:
 
@@ -288,7 +290,7 @@ For a refused `rook sync`, stderr is this sentence and the code `upgrade_plan` i
 
 | Problem | Cause | Fix |
 |---|---|---|
-| Rook finds no agent. | Rook started in a parent folder, or the agent's files are outside the folder you run Rook in. | Start in the agent's folder. `rook explore . --force` spends credits. |
+| Rook finds no agent. | Rook started in a parent folder. | Start in the agent's folder. `rook explore . --force` spends credits. |
 
 ## Profile and hooks {#profile-and-hooks}
 
@@ -296,7 +298,7 @@ For a refused `rook sync`, stderr is this sentence and the code `upgrade_plan` i
 
 | Message | Code | Exit code | Cause and fix | Confirm |
 |---|---|---|---|---|
-| `no rule covers <rule> and there is nobody to ask.` | `no_authority` | `1`, or the scenario is Unable to Verify when it happens inside a run | With no terminal, a tool call needs a [permission rule](/support/docs/rook-concepts/#glossary-permission-rule) and none matched. **Fix:** Pass `--yes`, or the `--allow` rule the message names. `--yes` approves every tool call for that one command. It does not override a saved deny rule. See [Permissions and safety](/support/docs/rook-permissions-and-safety/). | The message is gone from stderr. |
+| `no rule covers <rule> and there is nobody to ask.` | `no_authority` | `1`. Inside a run, the run continues and the judge grades without that read | With no terminal, a tool call needs a [permission rule](/support/docs/rook-concepts/#glossary-permission-rule) and none matched. **Fix:** Pass `--yes`, or the `--allow` rule the message names. `--yes` approves every tool call for that one command. It does not override a saved deny rule. See [Permissions and safety](/support/docs/rook-permissions-and-safety/). | The message is gone from stderr. |
 | `rook does not know how to invoke this agent` | `no_profile` | `1` | The agent has no working [profile](/support/docs/rook-concepts/#glossary-profile), which tells Rook how to reach one agent. **Fix:** `rook profile add`, then `rook profile test <id>`. This spends credits and calls your agent. See [Profiles and hooks](/support/docs/rook-profiles-and-hooks/). | `rook scenarios list` shows runnable scenarios. |
 | `<n> environment variable(s) <profile> needs are not set` | `invalid_arguments` | `1` | The profile names variables that are not set. Rook lists each one and stops before any spend. **Fix:** Export them, or `rook env set --from /path/to/private.env`. Keep that file out of version control. | `rook env list` shows the names. |
 
@@ -350,7 +352,7 @@ For a refused `rook sync`, stderr is this sentence and the code `upgrade_plan` i
 | `Sync required: this agent has never been synced to Rook.` | `agent_not_synced`. With `local_changes_not_synced` or `run_not_synced` the text is `Sync required: local agent differs from the version on Rook.` | `1` | The Rook service lacks this agent, or your files are newer. **Fix:** `rook sync`. To stay local, `rook run --local` records only totals. | `rook sync` exits `0`. It exits `1` when it reports agents `not returned`. Then run it again. |
 | `nothing to run — every scenario was filtered out or cannot run against this profile` | None. With `--json`: `discarded: "refused"`, the text in `reason`, and an `unrunnable` list. | `1` | Your flags left no scenario, or the profile cannot run what is left. Scenarios of class `non_functional` are coming soon and are excluded from runs. **Fix:** `rook scenarios list` gives the reason for each scenario. Fix the first one. | `rook scenarios list` shows at least one runnable scenario. |
 | `<n> flag value(s) match nothing — nothing ran` | None. With `--json`: `flag_problems`. | `1` | A value for a selection flag matches no scenario. Rook prints the valid values. **Fix:** Correct the value. Use commas between values. | The run starts. |
-| `--run needs --phases: which part of that run to execute` | None | `1` | `--run <run-id>` continues a saved run and needs the phases to execute. `no run <run-id> in this workspace` means the ID is wrong. **Fix:** Add `--phases`, for example `--phases judge`. No command lists runs. Run folder names are the run IDs: `ls .testmuai/rook/projects/<project-id>/agents/<agent-id>/runs/`. | The run continues. See [Run tests](/support/docs/agent-assurance-run-tests/). |
+| `--run needs --phases: which part of that run to execute` | None | `1` | `--run <run-id>` continues a saved run and needs the phases to execute. `no run <run-id> in this workspace` means the ID is wrong. **Fix:** Add `--phases`, for example `--phases judge`. No command lists runs. Run folder names are the run IDs: `ls -d .testmuai/rook/projects/*"<project-id>"/agents/"<agent-id>"/runs/*`. | The run continues. See [Run tests](/support/docs/agent-assurance-run-tests/). |
 | `Run data is invalid.` | `run_data_invalid` | `1` | A saved verdict or report for the run is damaged. **Fix:** Restore the file, or judge again: `rook run --run "<run-id>" --phases judge --no-rca --yes --json`. This spends credits and does not call your agent. | `rook report <run-id>` exits `0`. |
 | `Invalid command.` | `invalid_flag` or `file_not_found` | `1` | A flag or a file path is wrong. The text after the colon says which. **Fix:** `rook help <command>`, or add `--help` to the command. Both work. | The command runs. |
 
@@ -369,7 +371,7 @@ A Fail or an Unable to Verify result is not an error. Print the report with `roo
 
 | Message | Code | Exit code | Cause and fix | Confirm |
 |---|---|---|---|---|
-| `no run <run-id> here` | None. With `--json` the text is in `error`. | `1` | `rook report` found no such run in this workspace. `no runs yet — rook run` means there are none. **Fix:** No command lists runs. Run folder names are the run IDs: `ls .testmuai/rook/projects/<project-id>/agents/<agent-id>/runs/`. | `rook report <run-id>` exits `0`. |
+| `no run <run-id> here` | None. With `--json` the text is in `error`. | `1` | `rook report` found no such run in this workspace. `no runs yet — rook run` means there are none. **Fix:** No command lists runs. Run folder names are the run IDs: `ls -d .testmuai/rook/projects/*"<project-id>"/agents/"<agent-id>"/runs/*`. | `rook report <run-id>` exits `0`. |
 
 ### Result problems with no single message {#rca-troubleshooting}
 

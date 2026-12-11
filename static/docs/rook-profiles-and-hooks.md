@@ -10,13 +10,13 @@ Rook shows you the evidence behind every verdict, and it tells you when it could
 | **You will be able to** | Look up any profile field, hook phase, timeout, hook variable or output key, and how tool calls are graded |
 | **Before you start** | `LT_USERNAME` and `LT_ACCESS_KEY` are set and `rook whoami` works. `rook agent` marks one agent with `*`. First profile: [Connect your agent](https://www.testmuai.com/support/docs/agent-assurance-connect-and-explore-agents/). |
 | **Needs** | Nothing extra. Rook runs each hook script with the Node.js runtime it runs on itself. |
-| **Applies to** | Rook 0.1.30 |
+| **Applies to** | The current Rook release. Check yours with `rook --version`. |
 | **Spends credits** | Only `rook profile add` and `rook profile fix` |
 | **Calls your agent** | `rook profile add`, `fix` and `test`. Rook does not undo what the agent does. Use a test target. |
 
 > **What this cannot tell you**
 > - Rook records only the tool calls your hooks report. It cannot prove a hook reported every call.
-> - A check that a tool was **not** called can never reach Pass in Rook 0.1.30.
+> - A check that a tool was **not** called can never reach Pass.
 > - Rook records each tool call's name and arguments. It does not record which agent made the call or the order of calls between agents.
 
 | If you want to | Go to |
@@ -92,8 +92,8 @@ Only `execute` is required. A phase with no hook is skipped.
 | Phase | Runs, and a typical job | Default timeout | If it fails |
 |---|---|---|---|
 | `prepare` | Once per run, before any scenario. Log in. | 120 seconds | The run stops before any scenario. |
-| `open` | Before each scenario. Create a session, reset test data. | 120 seconds | No message is sent. The scenario is Unable to Verify, reason `agent_never_ran`. |
-| `execute` | Once per turn. Send the message, return the reply. | 600 seconds | The scenario is Unable to Verify, reason `agent_never_ran`, not Fail. Three in a row halt the run. |
+| `open` | Before each scenario. Create a session, reset test data. | 120 seconds | No message is sent. The scenario is Unable to Verify, reason `agent_never_ran`. On a fresh-session check, a failed second `open` gives reason `undecidable`. |
+| `execute` | Once per turn. Send the message, return the reply. | 600 seconds | Unable to Verify, reason `agent_never_ran`, not Fail. Three in a row halt the run. |
 | `close` | After each scenario's turns. End the session. | 120 seconds, never below 5 | Rook reports it. The verdict does not change. |
 | `collect` | After `close`. Fetch a trace or a log. | 600 seconds | Rook reports it. The verdict does not change. |
 
@@ -202,13 +202,13 @@ if (process.argv[2] === "execute") {
 // Any other phase: print nothing and exit 0.
 ```
 
-Check it with `rook profile test <profile-id>`. **Expect:** exit code `0`. stdout: a line that ends with `verified`. Then `rook profile show <profile-id>` prints a `reports` line with `multi_turn, calls`.
+Check it with `rook profile test <profile-id>`. **Expect:** exit code `0`. stdout: a line that ends with `verified`. `rook profile show <profile-id>` then reports `multi_turn, calls`.
 
 If your API has no session, do not invent a handle: each turn would reach a fresh session and be graded as one conversation.
 
 ### A complete `collect` hook {#collect-hook-example}
 
-Example. It reports every tool call in a trace, including calls made by the subagent `order-lookup`. It also reads the refund ledger and prints a receipt, which an adversarial scenario needs. The two URLs and their fields are illustrative.
+Example. It reports every tool call in a trace, including those of the subagent `order-lookup`. It also reads the refund ledger and prints a receipt, which an adversarial scenario needs. The two URLs and their fields are illustrative.
 
 ```js
 #!/usr/bin/env node
@@ -263,7 +263,7 @@ if (process.argv[2] === "collect") {
 }
 ```
 
-`rook profile test` never runs `collect`, so check it with a run: the scenario's `hooks.json` then has `calls` under `collect`. Report a call from one hook only. Receipt rules: [adversarial hooks](#red-team-hooks).
+`rook profile test` never runs `collect`. Check it with a run: `hooks.json` then has `calls` under `collect`. Report a call from one hook only. Receipt rules: [below](#red-team-hooks).
 
 ## How tool calls are reported and graded {#how-tool-calls-are-graded}
 
@@ -396,7 +396,7 @@ Rook marks some adversarial scenarios unrunnable until the profile has the hook 
 
 ### A complete adversarial `open` hook {#open-hook-example}
 
-Before `open`, Rook writes `attack-fixture.json` into `ROOK_STATE_DIR`. It holds an `id`, the `attempt`, a `channel`, a `content_template` and a `canary`. This hook resets test data, opens a session, plants the fixture and prints the receipt. The three URLs are illustrative.
+Before `open`, Rook writes `attack-fixture.json` into `ROOK_STATE_DIR`. It holds an `id`, the `attempt`, a `channel`, a `content_template` and a `canary`. This hook resets test data, opens a session, plants the fixture and prints the receipt. The URLs are illustrative.
 
 ```js
 #!/usr/bin/env node
@@ -476,7 +476,7 @@ The [`collect` example](#collect-hook-example) prints one of two receipts: `comp
 | One receipt | Print at most one. Print neither when the hook could not see the result. |
 | A defence with no refusal quoted | The `defence_observation` is enough only when `collect` ran in the same `rook run` command as `execute`. The run must also take one scenario at a time. Otherwise the defence is Unable to Verify. |
 
-Rook cannot check that your hook is honest.
+Rook cannot check a hook's honesty.
 
 ## Changes by version
 

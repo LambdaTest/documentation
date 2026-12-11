@@ -109,16 +109,16 @@ Rook shows you the evidence behind every verdict, and it tells you when it could
 |---|---|
 | **Who this is for** | A QE engineer or a coding agent about to run Rook against an agent that can change real data |
 | **You will be able to** | Choose between `--yes` and `--allow`, write an `--allow` rule, and check a target is safe to test |
-| **Before you start** | `rook --version` prints `0.1.30` ([Install Rook](/support/docs/rook-installation/)) |
-| **Applies to** | Rook 0.1.30 |
+| **Before you start** | `rook --version` prints a version number ([Install Rook](/support/docs/rook-installation/)) |
+| **Applies to** | The current Rook release. Check yours with `rook --version`. |
 | **Spends credits** | Only the `rook run` example in [Find the rule a command needs](#find-the-rule) |
 | **Calls your agent** | Only that `rook run` example. Rook does not undo what the agent does. Use a test target. |
 
 > **What this cannot tell you**
 > - A [permission rule](/support/docs/rook-concepts/#glossary-permission-rule) limits the tools Rook's own AI steps choose. It does not limit your agent.
 > - Rook cannot roll back or fake a write. If the refund-desk agent calls `issue_refund`, the refund happens.
-> - `--allow` adds authority. It is not a sandbox and does not cancel a wider grant.
-> - A refused check during judging gives [Unable to Verify](/support/docs/rook-concepts/#glossary-unable-to-verify), not an error.
+> - `--allow` adds authority. It is not a sandbox.
+> - A refused check does not stop a run. The judge grades without that read, and the criterion can become [Unable to Verify](/support/docs/rook-concepts/#glossary-unable-to-verify).
 
 | If you want to | Go to |
 |---|---|
@@ -142,7 +142,7 @@ A permission rule says whether Rook may use one of its own tools without asking,
 | Rook's own AI steps use tools | The steps that explore, write profiles, write scenarios and [judge](/support/docs/rook-concepts/#glossary-judge) can run shell commands, write files, fetch URLs and call [MCP server](/support/docs/rook-concepts/#glossary-mcp-server) tools. Permission rules limit these. |
 
 :::danger Agent actions are not rolled back
-Rook calls the agent the way a user would. Refunds, tickets, messages, file and database changes can be real. Rook 0.1.30 cannot fake or reverse a write.
+Rook calls the agent the way a user would. Refunds, tickets, messages, file and database changes can be real. Rook cannot fake or reverse a write.
 :::
 
 In the sample, `issue_refund` only changes data held in memory. On a real agent it moves money and cannot be undone, so point Rook at a test target.
@@ -201,7 +201,7 @@ Both flags approve tool calls for one command. Neither writes anything to a sett
 
 Both flags work on `explore`, `sync`, `profile add`, `profile fix`, `generate`, `run` and `report`. `profile test` accepts them and uses neither.
 
-Use `--yes` on the sample or a disposable target. For a release gate, pass one `--allow` for each call you have read. With neither flag and nobody to ask, uncovered calls are refused. The run continues, and the judge grades without them.
+Use `--yes` on a disposable target. For a release gate, pass one `--allow` per call you have read. With neither flag and nobody to ask, uncovered calls are refused. The run continues, and the judge grades without them.
 
 A rule that does not parse is rejected with this message:
 
@@ -315,7 +315,7 @@ rook profile add claude-cli --command 'claude -p "{{goal}}"' \
   --allow 'write_file(*)' --allow 'save_profile(*)' --allow 'run_hook(*)'
 ```
 
-**Expect:** exit code `0`. `rook profile test claude-cli` then exits `0` when the profile works. On exit `1`, run `rook profile fix claude-cli --yes`. `write_file(*)` allows any file in the folder; narrow it to the path a refusal names.
+**Expect:** exit code `0`. `rook profile test claude-cli` then exits `0` when the profile works. On exit `1`, run `rook profile fix claude-cli --yes`. `write_file(*)` allows any file; narrow it to the path a refusal names.
 
 Read the hook scripts it wrote before any run.
 

@@ -10,8 +10,8 @@ Rook shows you the evidence behind every verdict, and it tells you when it could
 | **You will be able to** | Register an [agent](https://www.testmuai.com/support/docs/rook-concepts/#glossary-agent), create a profile that reaches it, and prove one real reply came back |
 | **Before you start** | `LT_USERNAME` and `LT_ACCESS_KEY` are set, and `rook whoami` prints `signed in as`. A [project](https://www.testmuai.com/support/docs/rook-concepts/#glossary-project) is active: `rook project use "<name>"` ([Quickstart](https://www.testmuai.com/support/docs/agent-assurance-quickstart/)). You have a test URL and token for the agent. |
 | **Needs** | Nothing extra: Rook runs hook scripts with its own Node.js runtime. No interactive terminal or browser. |
-| **Applies to** | Rook 0.1.30 |
-| **Spends credits** | Yes, in steps 2 and 4, with no quote first |
+| **Applies to** | The current Rook release. Check yours with `rook --version`. |
+| **Spends credits** | Yes, in steps 2 and 4 |
 | **Calls your agent** | Yes, in steps 4 and 5. In the sample, `issue_refund` only changes data held in memory. On a real agent it moves money and cannot be undone, so point Rook at a test target. |
 
 > **What this cannot tell you**
@@ -69,17 +69,18 @@ More: [Environment and secrets](https://www.testmuai.com/support/docs/rook-envir
 
 ```bash
 rook explore . --yes
+rook agent | grep '^\*'
 ```
 
-**Expect:** exit code `0`. stdout: a line that starts with `written:`. Then `rook agent` prints a line that starts with `*` and names your agent.
+**Expect:** exit code `0`. stdout: a line that starts with `written:`, then a line that starts with `*` and names your agent. Exit code `1` from `grep` means no agent was registered: explore itself exits `0` either way.
 
-**The headless limit.** With nobody to ask, Rook registers only an agent it is highly confident about: one that a file declares. For anything else it prints `below the floor, not accepted`. No flag overrides that.
+**The headless limit.** With nobody to ask, Rook registers only an agent that a file declares. For anything else it prints `below the floor, not accepted`. No flag overrides that.
 
 Declaring files are `.claude/agents/<name>.md`, `.github/agents/<name>.md` and `agents.yaml`. With only code, prompts or a requirements document, [declare the agent](#declare-an-agent) and explore again. Or run `rook explore .` in an interactive terminal and answer `yes`.
 
 #### Declare an agent in a file {#declare-an-agent}
 
-This writes one file. Rook needs the `name` line. The description and the text below it tell explore what the agent does, so write what is true for your agent.
+This writes one file. Rook needs the `name` line. Write a description and text that are true for your agent.
 
 ```bash
 mkdir -p .claude/agents
@@ -93,9 +94,10 @@ You are refund-desk. You look up orders with get_order and issue refunds with is
 Verify the customer's email before a refund. Never refund a downloaded digital good.
 EOF_AGENT
 rook explore . --yes
+rook agent | grep '^\*'
 ```
 
-**Expect:** exit code `0`. stdout: a line that starts with `written:`. `rook agent` prints a line that starts with `*` and names `refund-desk`.
+**Expect:** exit code `0`. stdout: a line that starts with `written:`, then a line that starts with `*` and names `refund-desk`.
 
 ### 3. Describe the call
 
@@ -166,7 +168,7 @@ Explore reads files in the folder you name: agent declarations (`.claude/agents/
 |---|---|
 | Invents a fact | An unknown stays unknown. If nothing settles whether a tool writes, Rook records `unknown`. |
 | Sends your agent a message | Only a profile's hooks call the agent. Explore can start tool servers the folder declares, to list their tools. |
-| Removes an agent | There is no way to remove an agent in Rook 0.1.30. |
+| Removes an agent | There is no way to remove an agent. |
 | Uploads the result | It prints `on disk only`. [Sync](https://www.testmuai.com/support/docs/rook-concepts/#glossary-sync) uploads. |
 
 Explore again after prompts, tools or policies change: Rook re-reads only what changed. `--force` re-reads everything. Rook does not read a URL: clone the repository first.

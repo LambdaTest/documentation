@@ -8,9 +8,9 @@ Rook shows you the evidence behind every verdict, and it tells you when it could
 |---|---|
 | **Who this is for** | A QE engineer or a coding agent running Rook for the first time |
 | **You will be able to** | Get a first [verdict](https://www.testmuai.com/support/docs/rook-concepts/#glossary-verdict), Rook's answer for one criterion or one scenario, and open its file |
-| **Before you start** | `rook --version` prints `0.1.30` ([Install Rook](https://www.testmuai.com/support/docs/rook-installation/)). You have a TestMu AI (formerly LambdaTest) username and access key, and an Agent Assurance plan or trial. |
+| **Before you start** | `rook --version` prints a version number ([Install Rook](https://www.testmuai.com/support/docs/rook-installation/)). You have a TestMu AI (formerly LambdaTest) username and access key, and an Agent Assurance plan or trial. |
 | **Needs** | `git`, `jq`, Node.js for the sample's tool servers, and a signed-in Claude Code CLI (`claude --version` works): the sample agent runs through it. No other way to run the sample is published. Without Claude Code, use your own agent: follow [Connect an agent](https://www.testmuai.com/support/docs/agent-assurance-connect-and-explore-agents/#steps) for an HTTP agent, then return at step 5. No interactive terminal or browser is needed. |
-| **Applies to** | Rook 0.1.30 |
+| **Applies to** | The current Rook release. Check yours with `rook --version`. |
 | **Spends credits** | Yes, in steps 4, 5, 6 and 10, with no quote first. `rook plan --json` shows your balance as `credits`. |
 | **Calls your agent** | Yes, in steps 6, 7 and 10. In the sample, `issue_refund` only changes data held in memory. On a real agent it moves money and cannot be undone, so point Rook at a test target. |
 
@@ -195,14 +195,14 @@ rook report
 - [Verified pass](https://www.testmuai.com/support/docs/rook-concepts/#glossary-pass-rate) is Pass divided by Pass plus Fail. Here nothing was decided.
 - The [assurance gap](https://www.testmuai.com/support/docs/rook-concepts/#glossary-assurance-gap) is the share of criteria that Rook could not check in a run.
 
-Then open the verdict file:
+Then read the verdict file:
 
 ```bash
 DIR=$(rook report --json | jq -er '.dir')
-cat "$DIR"/scenarios/*/verdict.yaml
+grep -h '^status:' "$DIR"/scenarios/*/verdict.yaml
 ```
 
-**Expect:** exit code `0`. stdout like this Example excerpt: real keys, illustrative values.
+**Expect:** exit code `0`. stdout: one `status:` line per scenario. The file looks like this Example excerpt: real keys, illustrative values.
 
 ```yaml
 scenario_id: SC-001
@@ -220,8 +220,6 @@ criteria:
 pass_count: 1
 unable_to_verify_count: 1
 ```
-
-The profile reported no tool calls, so C2 is Unable to Verify.
 
 ## What the sample should show {#what-the-sample-should-show}
 

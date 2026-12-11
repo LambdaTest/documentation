@@ -90,10 +90,10 @@ Rook shows you the evidence behind every verdict, and it tells you when it could
 | | |
 |---|---|
 | **Who this is for** | A QE engineer or a coding agent installing Rook on a laptop or a CI runner |
-| **You will be able to** | Install a pinned Rook, check it, update it, and know when the service will refuse an old one |
+| **You will be able to** | Install Rook, pin a version, update it, and know when the service will refuse an old one |
 | **Before you start** | macOS or Linux on arm64 or x64, or Windows x64. No Windows ARM64 package is published. To run tests later you need a TestMu AI account with an Agent Assurance plan or free trial. |
 | **Needs** | One of: Homebrew; `curl` and `bash`; or `npm` with Node.js 20 or newer. No Docker, cluster, Rook source code or model API key. No interactive terminal or browser. |
-| **Applies to** | Rook 0.1.30 |
+| **Applies to** | The current Rook release. Check yours with `rook --version`. |
 | **Spends credits** | No. Installing, checking and updating spend nothing. |
 | **Calls your agent** | No |
 
@@ -105,7 +105,7 @@ Rook shows you the evidence behind every verdict, and it tells you when it could
 |---|---|
 | Install on Windows | [Windows PowerShell](#windows) |
 | Update Rook | [Update](#update-rook) |
-| Move a workspace to 0.1.30 | [Upgrade checklist](#upgrade-to-0-1-30) |
+| Convert older scenario files | [Upgrade checklist](#upgrade-to-0-1-30) |
 | Know why an old Rook is refused | [Minimum version](#minimum-version) |
 
 A new organization can start a 7-day trial with 10,000 [credits](/support/docs/rook-concepts/#glossary-credits) from the Start Trial button in the hosted Web UI. What that buys in runs is not published; `credits` in `rook run --json` shows what each run spent. Plans are on the [pricing page](https://www.testmuai.com/pricing/?product=agent-assurance). A price plan without hosted storage, such as Starter, runs on your machine only ([plan refusals](/support/docs/agent-assurance-troubleshooting/#plan-refusals)).
@@ -114,19 +114,21 @@ A new organization can start a 7-day trial with 10,000 [credits](/support/docs/r
 
 ## Which install method? {#which-install-method}
 
-Use one method per machine. A second copy can come first on `PATH`.
+Use one method per machine.
 
 | Your machine | Use | Why |
 |---|---|---|
 | macOS or Linux, and you use Homebrew | [Homebrew](#install-with-homebrew) | One command. It installs the current release, not a pinned one. |
-| macOS or Linux, CI, or no Node.js | [Shell installer](#install-with-the-shell-installer) | Pins a version, checks the download's checksum, needs no Node.js |
-| You manage CLIs with npm | [npm](#install-with-npm) | Pins a version. Needs Node.js 20 or newer. |
+| macOS or Linux, CI, or no Node.js | [Shell installer](#install-with-the-shell-installer) | Can pin a version, checks the download's checksum, needs no Node.js |
+| You manage CLIs with npm | [npm](#install-with-npm) | Can pin a version. Needs Node.js 20 or newer. |
 | Windows x64 | [npm in PowerShell](#windows) | The only native Windows method |
 | Windows, and your agent needs Linux tools | [WSL](#windows-wsl) | Runs the Linux shell installer |
 
 The installed executable includes its own Node.js runtime, so Homebrew and shell installs need no Node.js on the machine. Rook calls your agent the way you would, so the agent's own tools must already work here.
 
 ## Steps
+
+Each command below installs the current release. A team pins a version so that a release cannot change a job nobody reviewed. Version numbers are in the [changelog](https://github.com/LambdaTest/rook/blob/main/CHANGELOG.md).
 
 ### 1. Install with one method
 
@@ -136,7 +138,7 @@ The installed executable includes its own Node.js runtime, so Homebrew and shell
 brew install lambdatest/rook/rook
 ```
 
-**Expect:** exit code `0`. Then `rook --version` prints a version on stdout.
+**Expect:** exit code `0`.
 
 Type the full name: Homebrew can refuse the short `rook` as untrusted. The formula lives in [LambdaTest/homebrew-rook](https://github.com/LambdaTest/homebrew-rook/blob/main/Formula/rook.rb). Homebrew adds that tap, a third-party formula source, for you.
 
@@ -145,27 +147,34 @@ If you once tapped `LambdaTest/rook` from the main repository, follow the [one-t
 #### Shell installer {#install-with-the-shell-installer}
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/LambdaTest/rook/main/install.sh | bash -s -- --version 0.1.30
+curl -fsSL https://raw.githubusercontent.com/LambdaTest/rook/main/install.sh | bash
 ```
 
-**Expect:** exit code `0`. Files: the release under `~/.testmuai/rook-0.1.30/` and a link at `~/.local/bin/rook`.
+**Expect:** exit code `0`. Files: the release under `~/.testmuai/rook-<version>/` and a link at `~/.local/bin/rook`.
+
+To pin a release:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/LambdaTest/rook/main/install.sh | bash -s -- --version "<version>"
+```
 
 The [installer](https://github.com/LambdaTest/rook/blob/main/install.sh) downloads the archive for your platform and its SHA-256 file, and checks the archive before unpacking it. If `~/.local/bin` is not on `PATH`, it prints the `export` line to add.
 
 | Option | Value | Default | Meaning |
 |---|---|---|---|
-| `--version` | `X.Y.Z` | The latest release | Install that release |
+| `--version` | A release number | The latest release | Install that release |
 | `--dir` | A writable folder | `~/.local/bin` | Where the `rook` link goes |
 
-Options go after `bash -s --`.
 
 #### npm {#install-with-npm}
 
 ```bash
-npm install -g @testmuai/rook@0.1.30
+npm install -g @testmuai/rook
 ```
 
-**Expect:** exit code `0`. Then `rook --version` prints `0.1.30` on stdout.
+**Expect:** exit code `0`.
+
+To pin a release, name it: `npm install -g "@testmuai/rook@<version>"`.
 
 The [`@testmuai/rook` package](https://www.npmjs.com/package/@testmuai/rook) pulls the executable for your platform as a second package that npm adds by itself, such as `@testmuai/rook-linux-x64`. If a registry mirror or allowlist filters packages, allow `@testmuai/rook-*` too.
 
@@ -175,14 +184,14 @@ Use 64-bit Windows and x64 Node.js 20 or newer ([download](https://nodejs.org/en
 
 ```powershell
 node -p "process.platform + ' ' + process.arch"
-npm.cmd install -g @testmuai/rook@0.1.30
+npm.cmd install -g @testmuai/rook
 Get-Command rook.cmd
 rook.cmd --version
 ```
 
-**Expect:** stdout: `win32 x64` from the first line and `0.1.30` from the last.
+**Expect:** stdout: `win32 x64` from the first line and a version number from the last. To pin a release, use `npm.cmd install -g "@testmuai/rook@<version>"`.
 
-Type `rook.cmd` and `npm.cmd` everywhere in PowerShell, as in `rook.cmd ui --local --no-open`. The `.cmd` form avoids the "running scripts is disabled" error, so leave the execution policy alone. `rook.exe` is signed by LambdaTest, Inc.
+Type `rook.cmd` and `npm.cmd` everywhere in PowerShell, as in `rook.cmd ui --local --no-open`. The `.cmd` form avoids the "running scripts is disabled" error, so leave the execution policy alone. 
 
 If `rook.cmd` is not found, add npm's global folder to `PATH` for this window:
 
@@ -193,9 +202,9 @@ $env:Path = "$rookNpmPrefix;$env:Path"
 Get-Command rook.cmd
 ```
 
-**Expect:** stdout: `True`, then the path of `rook.cmd`. `False` means the npm install failed. To keep the change, add the folder to your user Path in Windows settings. See also [variables in PowerShell](/support/docs/rook-environment-and-secrets/#powershell).
+**Expect:** stdout: `True`, then the path of `rook.cmd`. `False` means the npm install failed. To keep the change, add the folder to your user Path ([variables in PowerShell](/support/docs/rook-environment-and-secrets/#powershell)).
 
-There is no public `install.ps1`. Each release has a `win-x64.tar.gz` archive, but its `bin/rook` launcher is a POSIX shell script, not `rook.exe` or `rook.cmd`. Do not run `install.sh` in PowerShell or Git Bash.
+There is no public `install.ps1`. Each release has a `win-x64.tar.gz` archive, but its `bin/rook` launcher is a POSIX shell script, not `rook.exe` or `rook.cmd`. Do not run `install.sh` in PowerShell.
 
 #### WSL {#windows-wsl}
 
@@ -219,7 +228,7 @@ In PowerShell, use `Get-Command rook.cmd`. Then sign in and test an agent with t
 rook update
 ```
 
-**Expect:** exit code `0`. stdout: `already on the latest version (0.1.30).`, or `updated: <old> → <new>.` followed by `run rook again to use the new version.`
+**Expect:** exit code `0`. stdout: `already on the latest version (<version>).`, or `updated: <old> → <new>.` followed by `run rook again to use the new version.`
 
 | Installed with | What `rook update` runs | Do it by hand |
 |---|---|---|
@@ -236,7 +245,7 @@ Exit code `1` means nothing was updated. stdout says why:
 | `this is a curl install that predates the install record` | Run the printed installer command once. Later updates then work. |
 | `this is the npm package, but` | Not a global install Rook can confirm, such as an `npx` copy. Run the printed `npm install -g` command. |
 
-If you told Rook's update notice never to ask again, this turns it back on:
+To turn the update notice back on after "never ask again":
 
 ```bash
 rook update auto
@@ -244,20 +253,21 @@ rook update auto
 
 **Expect:** exit code `0`. stdout: `update notice re-enabled — you'll be asked again when one is available`.
 
-After moving from 0.1.29 or older, follow the [upgrade checklist](#upgrade-to-0-1-30).
+If the workspace has scenario files from an older release, follow the [upgrade checklist](#upgrade-to-0-1-30).
 
-## Upgrade an existing workspace to 0.1.30 {#upgrade-to-0-1-30}
+## Upgrade a workspace that has older scenario files {#upgrade-to-0-1-30}
 
-Rook 0.1.30 reads only scenario files in the `rook.scenario.v1` format, and stops on an older file. Do these steps on your own machine, in the workspace.
+Rook reads only scenario files in the `rook.scenario.v1` format, which release 0.1.30 introduced. It stops on an older file. Do these steps on your own machine, in the workspace.
 
-1. Install 0.1.30, pinned. This is the shell-installer form; for npm or Windows use the pinned command in [Steps](#install-with-npm).
+1. Install the release you chose, pinned. This is the shell-installer form; for npm or Windows use the pinned form in [Steps](#install-with-npm).
 
    ```bash
-   curl -fsSL https://raw.githubusercontent.com/LambdaTest/rook/main/install.sh | bash -s -- --version 0.1.30
+   curl -fsSL https://raw.githubusercontent.com/LambdaTest/rook/main/install.sh | bash -s -- --version "<version>"
+   export PATH="$HOME/.local/bin:$PATH"
    rook --version
    ```
 
-   **Expect:** exit code `0`. stdout ends with `0.1.30`.
+   **Expect:** exit code `0`. stdout ends with the version you chose.
 
 2. Convert the scenario files. Run `rook migrate` on your own machine, review the diff, commit. `rook migrate --yes` writes without asking; do not use it in a pipeline, because it can change what a scenario tests.
 
@@ -267,7 +277,7 @@ Rook 0.1.30 reads only scenario files in the `rook.scenario.v1` format, and stop
    rook migrate
    ```
 
-   **Expect:** Rook lists the files and asks `Migrate them?`. Answer `yes`. Exit code `0`.
+   **Expect:** Rook asks `Migrate them?`. Answer `yes`. Exit code `0`.
 
    With no terminal, a bare `rook migrate` writes nothing and still exits `0`. Preview instead:
 
@@ -277,7 +287,7 @@ Rook 0.1.30 reads only scenario files in the `rook.scenario.v1` format, and stop
 
    **Expect:** stdout: a JSON preview. Nothing is written. Then stop for a human to review. The other route is to run `rook migrate --yes --json` on a branch and have the diff reviewed before merge.
 
-   In both forms, exit code `1` with `left to fix by hand` means some files need editing first.
+   In both forms, exit code `1` with `left to fix by hand` means Rook left some files unchanged. It lists each file with the reason. Edit the file until that reason is gone, then run the command again ([Upgrade old files](/support/docs/agent-assurance-scenarios/#upgrade-old-files)).
 
 3. Review and commit.
 
@@ -305,7 +315,7 @@ Pipeline points: [CI/CD](/support/docs/agent-assurance-ci-cd/#upgrade-to-0-1-30)
 
 ## The minimum version rule {#minimum-version}
 
-The Rook service holds a minimum CLI version and can raise it. On December 9, 2026 the oldest accepted version was 0.1.22.
+The Rook service holds a minimum CLI version and can raise it.
 
 | Fact | Value |
 |---|---|
@@ -323,25 +333,24 @@ Do not let a pinned CI job update itself. Raise the pin in the pipeline file and
 ## Check it worked
 
 ```bash
-test "$(rook --version)" = "0.1.30" && echo ok
+rook --version
 ```
 
-**Expect:** exit code `0`. stdout: `ok`.
+**Expect:** exit code `0`. stdout: a version number.
 
 ## If it goes wrong
 
 | Symptom | Fix |
 |---|---|
 | `rook: command not found` | Add the install folder to `PATH`, open a new terminal, run `command -v rook` |
-| The installer reports an unsupported OS or architecture | Use macOS or Linux on arm64 or x64, or [Windows x64 with npm](#windows) |
 | Windows says `rook.ps1` or `npm.ps1` cannot run | Use `rook.cmd` and `npm.cmd`. Leave the execution policy alone. |
-| Smart App Control blocks `rook.exe` | Use 0.1.26 or newer, which is signed |
+| Smart App Control blocks `rook.exe` | Update Rook. Its `rook.exe` is signed. |
 | The release download is reset | Allow GitHub and `release-assets.githubusercontent.com` through the VPN or proxy |
 | Checksum verification fails | Delete the archive and its `.sha256` file and download both again. Never install an unverified archive. |
 
-Release archives are on the [releases page](https://github.com/LambdaTest/rook/releases), named `rook-<version>-<platform>.tar.gz` with a matching `.sha256` file. The platforms are `darwin-arm64`, `darwin-x64`, `linux-arm64`, `linux-x64` and `win-x64`.
+Release archives are on the [releases page](https://github.com/LambdaTest/rook/releases), named `rook-<version>-<platform>.tar.gz`, each with a `.sha256` file.
 
-Still failing? [Open a Rook issue](https://github.com/LambdaTest/rook/issues/new/choose) with the OS, method and full error.
+Still failing? [Open a Rook issue](https://github.com/LambdaTest/rook/issues/new/choose).
 
 ## Next
 
@@ -372,10 +381,10 @@ For macOS or Linux. It writes under `~/.testmuai/` and `~/.local/bin`.
 ```bash
 #!/usr/bin/env bash
 set -euo pipefail
-# 1. Install a pinned release with the shell installer.
-curl -fsSL https://raw.githubusercontent.com/LambdaTest/rook/main/install.sh | bash -s -- --version 0.1.30
+# 1. Install the current release. To pin, add: -s -- --version "<version>"
+curl -fsSL https://raw.githubusercontent.com/LambdaTest/rook/main/install.sh | bash
 export PATH="$HOME/.local/bin:$PATH"
 # 2. Check it.
 command -v rook
-test "$(rook --version)" = "0.1.30"
+rook --version
 ```

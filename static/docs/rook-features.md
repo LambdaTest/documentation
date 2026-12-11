@@ -6,10 +6,10 @@ This page maps everything Rook can do, one row per command. It is about Rook's c
 
 | | |
 |---|---|
-| **Who this is for** | Anyone checking whether Rook has a capability. |
+| **Who this is for** | Anyone checking what Rook can do. |
 | **You will be able to** | Find any command, whether it runs headless, what it spends, and its page. |
 | **Before you start** | Nothing. This is an index: run nothing from it except `rook help`. |
-| **Applies to** | Rook 0.1.30 |
+| **Applies to** | The current Rook release. Check yours with `rook --version`. |
 | **Spends credits** | No. Reading is free. The tables mark the commands that spend. |
 | **Calls your agent** | No. The tables mark the commands that do. |
 
@@ -22,7 +22,7 @@ This page maps everything Rook can do, one row per command. It is about Rook's c
 | Follow the first-time order | [The sequence](#feature-map) |
 | Inspect or change what Rook stored | [The workspace](#the-workspace) |
 | Sign in or get help | [Session](#session) |
-| Know what is missing today | [Not available in Rook 0.1.30](#not-available) |
+| Know what is missing | [Not available](#not-available) |
 
 ## How to read the tables {#how-to-read}
 
@@ -82,8 +82,8 @@ None of these spends credits or calls your agent.
 | `rook agent`, `rook agent use` | Lists the agents; picks the active one | Yes | No | [Connect and explore agents](https://www.testmuai.com/support/docs/agent-assurance-connect-and-explore-agents/) |
 | `rook scenarios list` | Shows what would run, and what could not | Yes | Yes | [Scenarios](https://www.testmuai.com/support/docs/agent-assurance-scenarios/) |
 | `rook scenarios exclude`, `include`, `delete` | Leaves a scenario out of runs; undoes that; removes scenarios for good | Yes | Yes | [Scenarios](https://www.testmuai.com/support/docs/agent-assurance-scenarios/) |
-| `rook migrate` | Converts older scenario files. Run it on your own machine and review the diff. | Needs `--yes` | Yes | [Scenarios](https://www.testmuai.com/support/docs/agent-assurance-scenarios/) |
-| `rook status` | Compares this machine with the hosted project | Yes | Yes | [Command reference](https://www.testmuai.com/support/docs/agent-assurance-command-reference/) |
+| `rook migrate` | Converts older scenario files. Run it on your own machine and review the diff. | `--json` previews; writing needs `--yes` | Yes | [Scenarios](https://www.testmuai.com/support/docs/agent-assurance-scenarios/) |
+| `rook status` | Compares this machine with the Rook service | Yes | Yes | [Command reference](https://www.testmuai.com/support/docs/agent-assurance-command-reference/) |
 | `rook runs sync` | Sends what finished runs have not uploaded yet | Yes | No | [Recover missing hosted results](https://www.testmuai.com/support/docs/agent-assurance-results-and-evidence/#recover-missing-hosted-results) |
 | `rook env` | Lists the values your profiles use, masked. `set`, `show` and `rm` manage one. | Yes | No | [Environment and secrets](https://www.testmuai.com/support/docs/rook-environment-and-secrets/) |
 | `rook mcp` | Lists MCP servers. `get`, `add`, `remove`, `enable`, `disable` and `approve` manage them. | Yes | Yes | [MCP](https://www.testmuai.com/support/docs/agent-assurance-mcp/) |
@@ -107,14 +107,14 @@ None of these spends credits or calls your agent.
 | `rook docs` | Prints the documentation link | Yes | No | [Command reference](https://www.testmuai.com/support/docs/agent-assurance-command-reference/) |
 | `rook help`, `rook guide` | Lists commands or a command's flags; explains the order | Yes | No | [Command reference](https://www.testmuai.com/support/docs/agent-assurance-command-reference/) |
 
-## Not available in Rook 0.1.30 {#not-available}
+## Not available {#not-available}
 
 | Item | Status |
 |---|---|
 | `non_functional` class, with categories `token_economy` and `quality` | Coming soon. Rook offers the names but does not write or run these scenarios. |
 | A file or image sent to the agent as input | Not implemented. Put a URL in the scenario goal. |
 | Judging what an image shows | Not available. Such a criterion can be `Unable to Verify`. |
-| Removing an agent | There is no way to remove an agent in Rook 0.1.30. |
+| Removing an agent | There is no way to remove an agent. |
 
 **Not part of the CLI.** The Rook skill for coding agents is a separate package, installed with `npx @testmuai/rook-skill@latest`. It drives the same commands and does not replace Rook. See [Coding agents](https://www.testmuai.com/support/docs/rook-coding-agents/).
 

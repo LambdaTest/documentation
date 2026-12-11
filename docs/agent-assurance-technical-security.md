@@ -30,7 +30,7 @@ Rook shows you the evidence behind every verdict, and says so when it could not 
 | **Who this is for** | An engineer or security reviewer deciding whether Rook may run on a machine or CI runner. |
 | **You will be able to** | Say what leaves the machine, when, to which host, and how to turn telemetry off. |
 | **Needs** | A shell and `jq` for the two check commands. |
-| **Applies to** | Rook 0.1.30 |
+| **Applies to** | The current Rook release. Check yours with `rook --version`. |
 | **Spends credits** | No. Reading this page and running `rook doctor` spend nothing. |
 | **Calls your agent** | No. During `rook run`, only the hook scripts in your profile call it, from your machine or runner. |
 

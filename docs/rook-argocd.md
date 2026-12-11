@@ -20,7 +20,7 @@ Rook shows you the evidence behind every verdict, and it tells you when it could
 | **You will be able to** | Make a sync fail unless every listed scenario passes against the deployed agent |
 | **Before you start** | The suite passes on your machine. `.testmuai/rook/` and `ci/rook-ci.sh` are committed ([CI/CD](/support/docs/agent-assurance-ci-cd/)). |
 | **Needs** | An image registry, `docker`, `kubectl`, the `argocd` CLI, and rights to create a Secret, a PVC and a Job in the application's namespace |
-| **Applies to** | Rook 0.1.30 |
+| **Applies to** | The current Rook release. Check yours with `rook --version`. |
 | **Spends credits** | Yes, on every full sync, including retries and manual re-syncs |
 | **Calls your agent** | Yes, the deployed one. Rook does not undo what the agent does. Sync a test environment. |
 
@@ -82,12 +82,13 @@ Edit these values in the Job manifest:
 
 ## Build the image
 
-Save this as `ci/rook.Dockerfile`. [Download the Dockerfile](pathname:///support/resources/rook/rook.Dockerfile). There is no public Rook image. The image has no Node.js and needs none: Rook runs hook scripts with its own runtime.
+Save this as `ci/rook.Dockerfile`. [Download the Dockerfile](pathname:///support/resources/rook/rook.Dockerfile). There is no public Rook image. The image needs no Node.js: Rook runs hook scripts with its own runtime. Pass `ROOK_VERSION`, the version you rehearsed with (`rook --version`; [changelog](https://github.com/LambdaTest/rook/blob/main/CHANGELOG.md)): the build stops without it.
 
 ```dockerfile
 FROM debian:bookworm-slim
-ARG ROOK_VERSION=0.1.30
-RUN apt-get update && apt-get install -y --no-install-recommends \
+ARG ROOK_VERSION
+RUN : "${ROOK_VERSION:?Pass --build-arg ROOK_VERSION=<version>}" \
+    && apt-get update && apt-get install -y --no-install-recommends \
     bash ca-certificates curl jq tar gzip git \
     && curl -fsSL https://raw.githubusercontent.com/LambdaTest/rook/main/install.sh \
        -o /tmp/install-rook.sh \
@@ -106,14 +107,14 @@ ENTRYPOINT ["bash", "ci/rook-ci.sh"]
 Build from the repository root, push, and print the digest for the Job manifest:
 
 ```bash
-docker build -f ci/rook.Dockerfile -t "<registry>/rook-assurance" .
+docker build -f ci/rook.Dockerfile --build-arg ROOK_VERSION="<version>" -t "<registry>/rook-assurance" .
 docker push "<registry>/rook-assurance"
 docker inspect --format '{{index .RepoDigests 0}}' "<registry>/rook-assurance"
 ```
 
 **Expect:** exit code `0` from each. stdout of the last: the image name with `@sha256:` and the digest.
 
-Add other runtimes only if your hook scripts call them. Keep credentials and old run folders out of the image.
+Keep credentials and old run folders out of the image.
 
 ## Add the PostSync Job
 
@@ -237,7 +238,8 @@ A failing Job fails the sync operation. Its log ends with `rook run exited 2; th
 Evidence is in `/evidence/<pod-uid>/` on the PVC: `run.json`, `report.json` and `evidence.tar.gz`. `kubectl exec` does not work on a finished pod, so read a file with a short-lived pod:
 
 ```bash
-uid=$(kubectl get pods -n "<namespace>" -l job-name=rook-assurance -o jsonpath='{.items[0].metadata.uid}')
+uid=$(kubectl get pods -n "<namespace>" -l job-name=rook-assurance \
+  --sort-by=.metadata.creationTimestamp -o jsonpath='{.items[-1:].metadata.uid}')
 test -n "$uid" || { echo "no rook-assurance pod found" >&2; exit 1; }
 overrides=$(printf '{"spec":{"containers":[{"name":"reader","image":"busybox","command":["cat","/evidence/%s/run.json"],"volumeMounts":[{"name":"evidence","mountPath":"/evidence","readOnly":true}]}],"volumes":[{"name":"evidence","persistentVolumeClaim":{"claimName":"rook-evidence"}}]}}' "$uid")
 kubectl run rook-evidence-reader -n "<namespace>" --rm -i --restart=Never --image=busybox --overrides="$overrides"
@@ -250,7 +252,6 @@ kubectl run rook-evidence-reader -n "<namespace>" --rm -i --restart=Never --imag
 | You see | Fix |
 |---|---|
 | The hook never starts | Check application health and the hook annotation. A selective sync skips hooks. |
-| The image cannot be pulled | Replace the example registry and digest |
 | Permission denied on `/evidence` | Check volume ownership and the storage driver's `fsGroup` support |
 | The agent cannot be reached | Point the profile at the deployed service |
 | The pod was killed, no archive | Keep the partial JSON and logs. It is not a pass. |

@@ -93,7 +93,7 @@ Agent Assurance tests an AI agent you own, with a command-line tool called Rook.
 | **Who this is for** | A tester or a coding agent deciding whether Rook fits, and where to start. |
 | **You will be able to** | Say what Rook tests, what it cannot test, and open the right page for your task. |
 | **Before you start** | Nothing. |
-| **Applies to** | Rook 0.1.30 |
+| **Applies to** | The current Rook release. Check yours with `rook --version`. |
 | **Spends credits** | No. Reading is free. The [cost table](#what-a-run-costs-and-can-damage) names the commands that spend. |
 | **Calls your agent** | No. |
 
@@ -125,11 +125,9 @@ A test that reads only the reply sees "Your refund is issued" and stops. Rook al
 | Collect text, JSON, files and download links | Judge what an image shows, or send a file or image as input |
 | Keep every result as a plain file in your repository | Record which agent made a call, or the order of calls between agents |
 
-A scenario is one test. A feature is one thing the agent can do. A profile tells Rook how to reach one agent in one environment. Every term is in the [glossary](/support/docs/rook-concepts/#glossary).
+Every term is in the [glossary](/support/docs/rook-concepts/#glossary).
 
 ### Agent Assurance and Agent Testing {#conversation-testing-and-autonomous-testing}
-
-TestMu AI has two products for agents.
 
 | Product | Tests | Treats as evidence |
 |---|---|---|
@@ -149,7 +147,7 @@ Each row has one page. Commands are in the form that works with no terminal. `--
 | Write scenarios | [Scenarios](/support/docs/agent-assurance-scenarios/) | `rook generate --total <n> --yes --json` |
 | Run tests | [Run tests](/support/docs/agent-assurance-run-tests/) | `rook run --concurrency 1 --yes --json` |
 | Read and triage results | [Results and evidence](/support/docs/agent-assurance-results-and-evidence/#triage) | `rook report` |
-| Red-team my agent against OWASP risks | [Adversarial runs](/support/docs/agent-assurance-run-tests/#red-team-runs) | `rook run --class adversarial --yes --json` |
+| Red-team my agent against OWASP risks | [Adversarial runs](/support/docs/agent-assurance-run-tests/#red-team-runs) | `rook run --class adversarial --concurrency 1 --yes --json` |
 | Test a multi-agent system | [Multi-agent scenarios](/support/docs/agent-assurance-scenarios/#scenarios-for-a-multi-agent-system), then [what the evidence shows](/support/docs/agent-assurance-results-and-evidence/#multi-agent-systems) | See the pages |
 | Run in CI | [CI/CD](/support/docs/agent-assurance-ci-cd/) | See the page |
 | Use Rook from a coding agent | [Coding agents](/support/docs/rook-coding-agents/) | `npx @testmuai/rook-skill@latest` |
@@ -159,20 +157,20 @@ Each row has one page. Commands are in the form that works with no terminal. `--
 
 ## The sequence {#the-end-to-end-journey}
 
-`rook guide` prints these eight steps for a first time. Ask for a later step and Rook says what is missing.
+`rook guide` prints these eight steps for a first time. Each check is what the command prints on success.
 
 1. `rook login`: sign in. With no terminal, set `LT_USERNAME` and `LT_ACCESS_KEY` instead. Check: `rook whoami` exits `0`.
-2. `rook project use`: pick a [project](/support/docs/rook-concepts/#glossary-project), the named group that holds your agents, their scenarios and their runs.
-3. `rook explore`: point Rook at a codebase; it finds the agents.
+2. `rook project use`: pick a [project](/support/docs/rook-concepts/#glossary-project), the named group that holds your agents, their scenarios and their runs. Check: a line ending `is now the active project`.
+3. `rook explore`: point Rook at a codebase; it finds the agents. Check: a line starting `written:`.
 4. `rook agent use`: pick which agent, if it found several. Check: `rook agent` marks the active one with `*`.
-5. `rook generate`: write scenarios, functional and adversarial.
-6. `rook profile add`: say how to reach the agent. Rook writes the script, runs it, and corrects it.
-7. `rook sync`: copy the project to the Rook service. A run needs it, unless you pass `--local`.
-8. `rook run`: call the agent with each scenario and grade what comes back.
+5. `rook generate`: write scenarios, functional and adversarial. Check: with `--json`, `"ok": true` and ids in `written`.
+6. `rook profile add`: say how to reach the agent. Rook writes the script and runs it. Check: `rook profile test <profile-id>` prints `verified`.
+7. `rook sync`: copy the project to the Rook service. A run needs it, unless you pass `--local`. Check: a line ending `agent(s) recorded`.
+8. `rook run`: call the agent with each scenario and grade what comes back. Check: with `--json`, `"ok": true` and `"halted": false`.
 
 After the run, `rook report` prints what it found.
 
-The [quickstart](/support/docs/agent-assurance-quickstart/) gives each step as a full command with its expected output. To print this order from an installed Rook, run the command below. It is free and calls nothing.
+The [quickstart](/support/docs/agent-assurance-quickstart/) gives each step as a full command. This free command prints the order.
 
 ```bash
 rook guide
@@ -190,8 +188,6 @@ A profile is always a name and some scripts. Rook has no "HTTP profile" or "comm
 | A requirements document only | `rook explore <path>` on the file or folder | The same. A live target is still needed to test anything. |
 | A remote API, no code | A local specification or requirements file | `rook profile add <profile-name> --from <file> --yes`, where the file holds a curl command, a specification or notes |
 | A local command-line agent | Its code or documents | `rook profile add <profile-name> --command '<command>' --yes` |
-
-A document tells Rook what should happen. Only a run against the live agent shows what does happen.
 
 ## What a run costs and can damage {#what-a-run-costs-and-can-damage}
 
@@ -212,7 +208,7 @@ Rook does not undo what your agent does. In the sample, `issue_refund` only chan
 
 Launch `rook` from your agent folder to open the interactive terminal, where commands start with a slash, such as `/run`. `rook ui --local` opens results from disk in a browser, and `rook ui` opens the hosted Web UI. Both are described on [Web UI](/support/docs/rook-web-ui/#choose-your-ui).
 
-<img loading="lazy" src={require('../assets/images/rook/guides/rook-tui-get-started.png').default} alt="Rook 0.1.11 interactive startup with the pixel rook mascot and ROOK banner, the Explore, Generate, Run, and Report journey, Get Started commands, and the project chooser after sign-in" width="2200" height="1287" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/rook/guides/rook-tui-get-started.png').default} alt="Rook interactive startup with the pixel rook mascot and ROOK banner, the Explore, Generate, Run, and Report journey, Get Started commands, and the project chooser after sign-in" width="2200" height="1287" className="doc_img"/>
 
 <img loading="lazy" src={require('../assets/images/rook/rook-local-agents.png').default} alt="Local Rook Agents page listing CommerceCare and its feature, scenario, and run counts" width="1440" height="900" className="doc_img"/>
 

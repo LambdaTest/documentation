@@ -86,11 +86,11 @@ Run your scenarios against an agent such as the refund-desk sample. Rook shows t
 
 | | |
 |---|---|
-| **Who this is for** | A tester or coding agent with scenarios ready to run. |
+| **Who this is for** | A tester or coding agent with scenarios ready. |
 | **You will be able to** | Pick a `rook run` command and gate on its exit code and JSON. |
 | **Before you start** | Pass the [preflight](#preflight-checklist). |
 | **Needs** | `rook` and `jq` on `PATH`. Approving a plan by hand needs the interactive terminal. |
-| **Applies to** | Rook 0.1.30 |
+| **Applies to** | The current Rook release. Check yours with `rook --version`. |
 | **Spends credits** | Yes: judging, and explaining failures unless you add `--no-rca`. |
 | **Calls your agent** | Yes. Refunds, messages, tickets, deployments, database updates and file writes are real. Rook does not undo them. |
 
@@ -114,7 +114,7 @@ Run your scenarios against an agent such as the refund-desk sample. Rook shows t
 
 ### 1. Pass the preflight {#preflight-checklist}
 
-A [run](/support/docs/rook-concepts/#glossary-run) (one execution of chosen scenarios through one profile) calls your live agent. Run these from your agent workspace first. Only `rook sync` writes: it uploads local changes to the hosted project.
+A [run](/support/docs/rook-concepts/#glossary-run) (one execution of chosen scenarios through one profile) calls your live agent. Run these from your workspace first. Only `rook sync` writes: it uploads local changes to the Rook service.
 
 ```bash
 rook whoami                                   # exit code 0: signed in
@@ -268,7 +268,7 @@ rook run --class functional --yes --concurrency 1 --json > rook-run.json || run_
 
 **Expect:** exit code `0` or `2`. File: `report.totals.planned` counts the matches.
 
-Quoted text after `--` lets the planner pick a subset. Its pick can differ between runs: not for CI.
+Quoted text after `--` lets the planner pick a subset. Its pick can differ between runs.
 
 ### Re-judge or collect late evidence for an existing run {#run-selected-phases}
 
@@ -294,17 +294,18 @@ if [ -z "$run_id" ]; then echo "STOP: no run_id in rook-run.json" >&2; run_code=
 
 **Expect:** exit code `0` or `2`. stderr: a line starting `continuing`. File: `rook-rejudge.json` has the same `run_id`. `run_code` `64` means no run id was found and nothing ran.
 
-The id comes from the `rook-run.json` written above. For another run, set `run_id` yourself. `rook report --json` is no substitute: without a saved report it exits `1` with `no runs yet — rook run`.
+The id comes from the `rook-run.json` written above. For another run, set `run_id`. `rook report --json` is no substitute: with no saved report it exits `1`.
 
 To judge again only, use `--phases judge`. Drop `--no-rca` to also pay for explanations. A gap such as `prepare,close` exits `1`.
 
 No command lists runs. `rook status --json` shows counts and the last run's id under `runs.last`. For every run id, list the run folders: their names are the ids, UTC start times such as `2026-08-26T10-45-11Z`.
 
 ```bash
-ls .testmuai/rook/projects/*/agents/*/runs/
+agent_id="$(rook agent | awk '/^\*/ {print $2}')"
+ls .testmuai/rook/projects/*/agents/"${agent_id:?no active agent}"/runs/
 ```
 
-**Expect:** exit code `0`. stdout: one run id per line.
+**Expect:** exit code `0`. stdout: the active agent's run ids, one per line.
 
 ### Resume into a new run {#resume-into-a-new-run}
 
@@ -325,7 +326,7 @@ if [ -z "$run_id" ]; then echo "STOP: no run_id in rook-run.json" >&2; run_code=
 
 ### Keep a run local {#keep-a-run-local}
 
-Add `--local` to any `rook run`. Only its totals reach the hosted project, and it needs no `rook sync`. It still calls your agent and spends credits. stderr ends with `local run — its detail stays on this machine`.
+Add `--local` to any `rook run`. Only its totals reach the Rook service, and it needs no `rook sync`. It still calls your agent and spends credits. stderr ends with `local run — its detail stays on this machine`.
 
 ### Skip or widen failure explanations {#request-root-cause-analysis}
 
@@ -372,7 +373,7 @@ Ctrl+C once finishes the scenario in flight and writes the run with `"halted": t
 interrupting — finishing the scenario in flight, then writing the run. ^C again to stop now.
 ```
 
-Your agent may already have acted. Check the target.
+Your agent may already have acted.
 
 ## If it goes wrong
 

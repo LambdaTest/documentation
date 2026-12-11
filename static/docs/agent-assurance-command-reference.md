@@ -8,9 +8,9 @@ Rook shows you the evidence behind every verdict, and says so when it could not 
 |---|---|
 | **Who this is for** | A tester or coding agent that needs the exact form of a command. |
 | **You will be able to** | Write any `rook` command and check its result in a script. |
-| **Before you start** | Rook is installed: `rook --version` prints `0.1.30`. See [Install Rook](https://www.testmuai.com/support/docs/rook-installation/). |
+| **Before you start** | Rook is installed: `rook --version` prints a version number. See [Install Rook](https://www.testmuai.com/support/docs/rook-installation/). |
 | **Needs** | A shell. Examples that read JSON use `jq`. Bare `rook` needs the interactive terminal. |
-| **Applies to** | Rook 0.1.30 |
+| **Applies to** | The current Rook release. Check yours with `rook --version`. |
 | **Spends credits** | Only `explore`, `generate`, `profile add`, `profile fix`, `run`, `ask` and `report --rca`. |
 | **Calls your agent** | Only `profile add`, `profile fix`, `profile test` and `run`. Rook does not undo what the agent does. Use a test target. |
 
@@ -120,9 +120,9 @@ The second row can emit text even when they accept `--json`. Progress goes to st
 rook ask [prompt...] [--json] [--verbose]
 ```
 
-`prompt...` is your question. Spends [credits](https://www.testmuai.com/support/docs/rook-concepts/#glossary-credits). With no terminal or with `--json`, it prints the answer and any suggested command without executing that suggestion. At a terminal it asks **Run it?** first.
+`prompt...` is your question. Spends [credits](https://www.testmuai.com/support/docs/rook-concepts/#glossary-credits). With no terminal or with `--json`, it prints the answer and any suggested command without executing that suggestion.
 
-`--json` keys: `answer`; `command`, when it suggests one; `blocked_by`, when something is missing first.
+`--json` keys: `answer`; `command`, when it suggests one; `blocked_by`, when something is missing first. **Expect:** `rook ask "Which agent is active?" --json` exits `0` with `answer` on stdout.
 
 ### rook project {#project}
 
@@ -294,7 +294,7 @@ rook run [--only <ids>] [--class <names>] [--category <names>] [--tag <names>]
 A [run](https://www.testmuai.com/support/docs/rook-concepts/#glossary-run) spends credits. It calls your agent in the `execute` phase, and Rook cannot undo what the agent does. It writes a run folder under the agent's `runs/` and records results upstream. [RCA](https://www.testmuai.com/support/docs/rook-concepts/#glossary-rca) is Rook's explanation of why scenarios failed.
 
 - **No terminal:** add `--yes` or `--allow` rules. Rook does not ask you to approve the run plan.
-- **Re-judge:** `--run <id> --phases judge` spends credits and does not call your agent.
+- **Re-judge:** `--run <id> --phases judge` spends credits, with no agent call.
 - **Selection limit:** without `--only`, a run takes at most two adversarial scenarios for each attack pattern. The rest are left out before the plan, so they are not in `report.totals`. See them in the `capped` key of `rook scenarios list --json`.
 
 **Exit codes.** `0`: no scenario got Fail; the run may still be halted, or declined at a terminal. `1`: the command failed, or Rook refused to start the run. `2`: at least one scenario got Fail, and stderr has `rook: 1 of 3 scenarios failed — exit 2 (run <run-id>; rook report <run-id> for details)`.
@@ -336,7 +336,7 @@ rook report "<run-id>" --rca --yes
 
 **Expect:** exit code `0`. stdout: a line that ends with `credits`.
 
-`--rca` updates `report.yaml` and writes no `remedies/` files. Then run `rook report "<run-id>" --json` again. It is the structured read, not a second RCA request. Each explained entry of `report.clusters` now has `cause` and `remedy`.
+`--rca` updates `report.yaml` and writes no `remedies/` files. Then run `rook report "<run-id>" --json` again: the structured read, not a second RCA request. Each explained cluster now has `cause` and `remedy`.
 
 - `cause` and `remedy` are hypotheses. RCA never changes a verdict.
 - A changed or unknown version can require fresh paid analysis.
@@ -351,7 +351,7 @@ rook agent
 rook agent use <id>
 ```
 
-With no subcommand it lists the agents in the active project; `*` marks the active one. `use <id>` makes that agent active for later commands. There is no `agent list`. There is no way to remove an agent in Rook 0.1.30.
+With no subcommand it lists the agents in the active project. `use <id>` makes that agent active for later commands. There is no `agent list`. There is no way to remove an agent. **Expect:** `rook agent use refund-desk` exits `0`; `rook agent` then marks `refund-desk` with `*`.
 
 ### rook env {#env}
 
@@ -371,9 +371,9 @@ rook env rm <key>
 - `show <key>`: prints one value in full on stdout. Exits `1` when the name is not set.
 - `rm <key>`: removes one value. Exits `0`.
 
-Values are stored under the Rook home, for the folder you run Rook in. A variable your shell exports wins over a stored one. A name starts with a letter or `_` and holds only letters, digits, `_`, `-` and `.`. Names are stored in upper case. If one name fails, nothing is stored.
+Values are stored under the Rook home, for the folder you run Rook in. A variable your shell exports wins. A name starts with a letter or `_` and holds only letters, digits, `_`, `-` and `.`, and is stored in upper case. If one name fails, nothing is stored.
 
-Keep a `--from` file outside the repository, such as `"$HOME/refund-desk.env"`.
+Keep a `--from` file outside the repository. **Expect:** `rook env set --from "$HOME/refund-desk.env"` exits `0`; `rook env list` then prints each name, masked.
 
 ### rook mcp {#mcp}
 
@@ -419,7 +419,7 @@ rook migrate [--yes] [--json]
 - `--yes`: writes without asking.
 - `--json`: prints one JSON document. Without `--yes` it is a preview: nothing is written.
 
-Converts every agent's scenario files in the active project to the `rook.scenario.v1` format, the only one Rook 0.1.30 reads. It first copies each file it changes or deletes into `.migrate-backup/<UTC time>/` in that agent's `scenarios/` folder. The write is all or nothing. No sign-in, network or credits.
+Converts every agent's scenario files in the active project to the `rook.scenario.v1` format, the only one Rook reads. It first copies each file it changes or deletes into `.migrate-backup/<UTC time>/` in that agent's `scenarios/` folder. The write is all or nothing.
 
 Each file gets one `action`: `convert`; `exclude`, converted with `excluded: true` and an `excluded_reason`; `delete`, a coverage-gap placeholder whose reason moves to `coverage-gaps.yaml`; `fix`, left as it is because it cannot become valid; `skip` or `unchanged`.
 
@@ -460,7 +460,7 @@ rook scenarios include <ids...> [--json]
 rook scenarios delete <ids...> [--json]
 ```
 
-- `list`, the default: what would run, and what could not, with the reason.
+- `list`, the default: what would run, and what could not, with why.
 - `exclude <ids...>`: keeps the scenarios on disk but leaves them out of runs.
 - `include <ids...>`: undoes an exclude, and clears the reason `migrate` recorded.
 - `delete <ids...>`: removes the scenario files. This cannot be undone.
@@ -471,7 +471,7 @@ Here IDs are separate arguments, not a comma list.
 
 `--json` keys of `list`: `agent_id`, `profile_id`, `total`, `runnable`, and `scenarios`, each with `scenario_id`, `title`, `feature_id`, `class`, `category`, `state`, `excluded`, `excluded_reason`, `unrunnable`, `capped`, `multi_turn`, `criteria`.
 
-`--json` keys of the other three: `ok`, `verb`, `changed`, `unknown`. `unknown` lists IDs Rook did not find, so `ok: true` alone does not prove an ID changed.
+`--json` keys of the other three: `ok`, `verb`, `changed`, `unknown`. `unknown` lists IDs Rook did not find, so `ok: true` alone does not prove an ID changed. **Expect:** `rook scenarios exclude "<scenario-id>" --json` exits `0` with that ID in `changed`.
 
 ### rook status {#status}
 
@@ -522,7 +522,7 @@ rook whoami
 rook logout
 ```
 
-Takes no options. Revokes the stored token and clears the local credential, for every workspace that uses this Rook home. It does not unset `LT_USERNAME` or `LT_ACCESS_KEY`.
+Revokes the stored token and clears the local credential, for every folder that uses this Rook home. It does not unset `LT_USERNAME` or `LT_ACCESS_KEY`. **Expect:** exit code `0`; `rook whoami` then exits `1` unless those are set.
 
 ### rook auth {#auth}
 
@@ -635,7 +635,7 @@ rook update [auto] [--json]
 | Homebrew, global npm, or the shell installer with an install record | Performs the update: `brew upgrade`, `npm install -g`, or the installer. |
 | Any other install, such as `npx` or a project-local copy | Installs nothing. Prints the command to run and exits `1`. |
 
-It also exits `1` when the installer changed nothing or the check failed. The service refuses a CLI older than its minimum supported version; the service sets that minimum, and it can rise. stderr then has two lines: first `Unsupported CLI version.`, then the server's sentence naming the installed and required versions. Exit code `1`. A script should match the first line.
+It also exits `1` when the installer changed nothing or the check failed. The service sets a minimum CLI version and can raise it. For an older CLI, stderr has two lines: first `Unsupported CLI version.`, then the server's sentence naming the installed and required versions. Exit code `1`. A script should match the first line.
 
 ```bash
 rook update
@@ -654,7 +654,7 @@ rook --version
 - `--no-animation`: starts without the animated banner.
 - `-v`, `--version`: prints the version number and exits.
 
-There is no headless way to use bare `rook` in Rook 0.1.30.
+There is no headless way to use bare `rook`.
 
 ### Interactive terminal commands {#interactive-keys}
 
@@ -670,11 +670,11 @@ Clears the screen. Deletes no data.
 
 #### /budget {#budget}
 
-Removed: Rook 0.1.30 has no `/budget`. Use `/plan`, or `rook plan` in a shell.
+Removed. Use `/plan`, or `rook plan` in a shell.
 
 #### /new {#new}
 
-Removed: Rook 0.1.30 has no `/new`. Exit and start `rook` again.
+Removed. Exit and start `rook` again.
 
 ## Exit codes {#exit-codes}
 
@@ -800,6 +800,6 @@ The variables a command-line user needs most. Runner variables such as `CI`: [No
 | Version | Change |
 |---|---|
 | 0.1.30 | `rook migrate` is new. Every command reads only `rook.scenario.v1` scenario files. `rook generate`: new `--per-feature`, `--feature`, `--replace`, `--resume`. `--force` replaces only Rook's own unedited scenarios. `--yes` skips the plan question, so `--total` is required. Exit code `2` for a refusal. `rook mcp tools` is new. |
-| 0.1.29 | `rook run --local` replaces `--test`. `--test` still works, prints `--test is deprecated; use --local`, and is hidden from help. `rook project use` accepts a project name. `rook env set` checks names. |
+| 0.1.29 | `rook run --local` replaces `--test`. `--test` still works, prints `--test is deprecated; use --local`, and is hidden from help. |
 
 Full history: [CHANGELOG](https://github.com/LambdaTest/rook/blob/main/CHANGELOG.md).

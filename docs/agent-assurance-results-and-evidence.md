@@ -91,13 +91,13 @@ Rook shows you the evidence behind every verdict, and says so when it could not 
 | **You will be able to** | Read a verdict, open its evidence, and decide who has to act. |
 | **Before you start** | A saved [run](/support/docs/rook-concepts/#glossary-run) in this workspace. Check: `rook report` exits `0`. To make one, see [Run tests](/support/docs/agent-assurance-run-tests/). |
 | **Needs** | A shell and `jq`. The viewers need a browser. Nothing here needs the interactive terminal. |
-| **Applies to** | Rook 0.1.30 |
+| **Applies to** | The current Rook release. Check yours with `rook --version`. |
 | **Spends credits** | Reading results: No. `rook report --rca` and every `rook run`: Yes. |
 | **Calls your agent** | Reading results: No. A `rook run` that includes the `execute` phase: Yes. Rook does not undo what the agent does. Use a test target. |
 
 > **What this cannot tell you**
 > - A reply that claims an action is **Unable to Verify**, not Fail, when no matching tool call was seen. That does not change the exit code.
-> - A "must not call" expectation never reaches Pass in Rook 0.1.30. It is Fail or Unable to Verify.
+> - A "must not call" expectation never reaches Pass. It is Fail or Unable to Verify.
 > - A recorded tool call proves the call, not its effect. `issue_refund` can be called and still fail.
 > - Rook does not record which agent made a call, or the order of calls between agents.
 > - A Pass covers only the scenarios you ran.
@@ -350,7 +350,7 @@ rook run --run "$RUN_ID" --phases collect,judge --no-rca --yes --json > rook-rej
 | **Setup problem** | The [profile](/support/docs/rook-concepts/#glossary-profile), a [hook](/support/docs/rook-concepts/#glossary-hook), credentials or test data got in the way. | `unverifiable_agent` or `unverifiable_scenario` | `agent issues` or `scenario issues` | `harness` |
 | (Rook's own side) | The harness: the attacker, the judge and the time budget. It does not include your profile or hooks. | `unverifiable_harness` | `rook issues` | `harness` |
 
-RCA `fault: harness` is wider: Rook could not observe what the criterion needed.
+RCA uses the word `harness` more widely: Rook could not observe what the criterion needed.
 
 ### Explain results with RCA, and compare runs {#compare-runs-and-use-rca}
 
@@ -449,12 +449,12 @@ The cause is the top-level `reason` in `rook run --json` when `halted` is `true`
 Resume carries finished work into a new run, calls your agent and spends credits.
 
 ```bash
-RUN_ID=$(rook report --json | jq -er '.run_id')
+RUN_ID=$(jq -er '.run_id' rook-run.json)
 run_code=0
 rook run --resume "$RUN_ID" --yes --concurrency 1 --json -- "finish what the earlier run did not complete" > rook-resume.json || run_code=$?
 ```
 
-This resumes the latest local run.
+This reads the run ID from the halted run's saved output, `rook-run.json`. A run whose process was killed may have no saved report, so do not rely on `rook report` here.
 
 **Expect:** exit code `0` or `2`. File: `rook-resume.json` with `halted` and `report.totals.carried_forward`.
 
@@ -549,15 +549,14 @@ As data, `report.redteam_coverage` has six keys: `total` (one row), `risks` and 
 
 | Path in the run folder | What it holds |
 |---|---|
-| `run.yaml` | The plan: phases, pinned versions, scenarios, `unrunnable`, `carried`. |
-| `report.yaml` | `totals`, `clusters` and metrics. |
+| `run.yaml`, `report.yaml` | The plan, and the totals and clusters. |
 | `remedies/<cluster-id>.md` | One file per cluster that has a remedy. Written only by a `rook run` that uploads its evidence. |
 | `scenarios/<scenario-id>/snapshot.yaml`, `request.json` | The scenario as it ran, and what Rook sent. |
 | `scenarios/<scenario-id>/response.json` | The reply (`output`), `status` (`completed`, `timeout`, `error`), `error`, `attempt`. |
 | `scenarios/<scenario-id>/hooks.json`, `verdict.yaml` | What each hook phase returned, and the verdict. |
 | `scenarios/<scenario-id>/artifacts/`, `evidence/` | Files the agent produced, hook evidence and the judge's working files. |
 
-A missing file means not recorded, never a pass. See [Workspace files](/support/docs/rook-workspace-files/).
+A missing file means not recorded, never a pass. Every file is described on [Workspace files](/support/docs/rook-workspace-files/).
 
 ## Get results as data {#print-or-export-a-report}
 
@@ -577,13 +576,12 @@ The same report as one JSON document:
 rook report "<run-id>" --json > rook-report.json
 ```
 
-**Expect:** exit code `0`. File: `rook-report.json` with `run_id`, `dir` and `report.totals`. On failure: exit code `1` and a document with `ok: false` and `error`.
+**Expect:** exit code `0`. File: `rook-report.json` with `run_id`, `dir` and `report.totals`.
 
 | Question | Key to read |
 |---|---|
-| How did the run score? | `report.totals` in either document. See [the fields](#report-totals). |
 | Which scenarios failed or went unverified, and why? | `report.clusters[]`: `kind`, `why`, `scenarios[].scenario_id` |
-| Which criterion, on what evidence? | `report.clusters[].scenarios[].criterion_evidence[]`: `criterion`, `expected`, `achieved`, `status`, `evidence` |
+| Which criterion, on what evidence? | `report.clusters[].scenarios[].criterion_evidence[]` |
 | One scenario's exact reason? | `unverifiable_reason` and `execution_state` in `<dir>/scenarios/<scenario-id>/verdict.yaml` |
 | Did the run halt, and why? | `halted` and `reason` in `rook run --json` only |
 

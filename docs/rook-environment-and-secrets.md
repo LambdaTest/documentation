@@ -86,8 +86,8 @@ Rook shows you the evidence behind every verdict, and it tells you when it could
 |---|---|
 | **Who this is for** | A QE engineer or a coding agent that sets up Rook on a laptop or a CI runner |
 | **You will be able to** | Set the right variable, store a profile value, and know what stays on this machine |
-| **Before you start** | `rook --version` prints `0.1.30` ([Install Rook](/support/docs/rook-installation/)). Run the `rook env` commands from your agent's folder: stored values are kept per folder. |
-| **Applies to** | Rook 0.1.30 |
+| **Before you start** | `rook --version` prints a version number ([Install Rook](/support/docs/rook-installation/)). Run the `rook env` commands from your agent's folder: stored values are kept per folder. |
+| **Applies to** | The current Rook release. Check yours with `rook --version`. |
 | **Spends credits** | No. Nothing on this page spends credits. |
 | **Calls your agent** | No |
 
@@ -213,7 +213,7 @@ Two paths can still carry a secret off the machine:
 - `rook sync` uploads profiles and hook scripts as written. A token typed into a profile, into `hook_env` or into a hook script is uploaded with it.
 - `rook profile add` and `rook profile fix` show the model what you paste and what the hook prints. A pasted curl with a live token, or a hook that prints its credentials, sends that value too.
 
-Requests, replies and saved files in the evidence can also hold sensitive data from your agent. Review evidence before you sync or share it. Never expose the local viewer as a public report ([Web UI](/support/docs/rook-web-ui/)).
+Requests, replies and saved files in the evidence can also hold sensitive data from your agent. Review evidence before you share it. Never expose the local viewer as a public report ([Web UI](/support/docs/rook-web-ui/)).
 
 ### Secret checklist
 
@@ -244,13 +244,13 @@ A stored sign-in is shared by every process that uses the same Rook home and `RO
 - Several terminals share one sign-in.
 - `rook logout` in one terminal signs the others out. `rook login` signs them all back in.
 - Token renewal runs one at a time, so terminals end on the same token.
-- A run that was interrupted is saved where it stopped. Signing in does not resume it.
+- An interrupted run is saved where it stopped. Signing in does not resume it.
 
 A different `ROOK_HOME` does not hide `LT_USERNAME` and `LT_ACCESS_KEY` that the shell already exports. Signing in to the hosted Web UI in a browser is separate from the CLI.
 
 ### Isolate Rook state
 
-Set `ROOK_HOME` when a process must not share sign-in or stored values. Examples are a CI job with its own account, separate staging and production identities, and troubleshooting.
+Set `ROOK_HOME` when a process must not share sign-in or stored values. Examples are a CI job with its own account and separate staging and production identities.
 
 ```bash
 export ROOK_HOME="${RUNNER_TEMP:-/tmp}/rook-home"
@@ -312,10 +312,10 @@ Example `config.json` (literal content):
 ```
 
 ```bash
-ROOK_TELEMETRY=off rook doctor
+ROOK_TELEMETRY=off rook doctor --json | jq -e '.uploads.reason == "env"'
 ```
 
-**Expect:** stdout: the uploads row gives `ROOK_TELEMETRY=off` as the reason.
+**Expect:** exit code `0`. stdout: `true`.
 
 ## Changes by version
 

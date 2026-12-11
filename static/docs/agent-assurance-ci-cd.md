@@ -10,7 +10,7 @@ Rook shows you the evidence behind every verdict, and it tells you when it could
 | **You will be able to** | Fail a build on Rook's verdicts and keep each job's evidence |
 | **Before you start** | The [profile](https://www.testmuai.com/support/docs/rook-concepts/#glossary-profile) and [scenarios](https://www.testmuai.com/support/docs/rook-concepts/#glossary-scenario) pass on your machine ([Quickstart](https://www.testmuai.com/support/docs/agent-assurance-quickstart/)). `.testmuai/rook/` is committed, without secrets. |
 | **Needs** | Bash, `jq`, `tar`, `curl`. No Node.js: the shell-installed `rook` runs hook scripts with its own runtime. No interactive terminal or browser. |
-| **Applies to** | Rook 0.1.30 |
+| **Applies to** | The current Rook release. Check yours with `rook --version`. |
 | **Spends credits** | Yes, on every `rook run`. `--no-rca` skips the paid failure analysis ([RCA](https://www.testmuai.com/support/docs/rook-concepts/#glossary-rca)). |
 | **Calls your agent** | Yes. In the sample, `issue_refund` only changes data held in memory. On a real agent it moves money and cannot be undone, so point Rook at a test target. |
 
@@ -25,7 +25,7 @@ Rook shows you the evidence behind every verdict, and it tells you when it could
 | Decide what blocks a build | [Choose a verdict policy](#gate-on-completion-and-verdicts) |
 | Read the gate script | [One script](#gate-script) |
 | Fix a refused pin | [Minimum version](#minimum-version) |
-| Move to 0.1.30 | [Upgrade](#upgrade-to-0-1-30) |
+| Upgrade older scenario files | [Upgrade](#upgrade-to-0-1-30) |
 | Generate scenarios in CI | [Separate generation](#separate-generation-from-the-gate) |
 
 ## Choose your CI platform
@@ -46,18 +46,18 @@ Install and sign in first.
 
 ### 1. Install a pinned version
 
-A pin stops a new release from changing a reviewed job.
+A pin stops a new release from changing a job nobody reviewed. Set `ROOK_VERSION` to the version you rehearsed with (`rook --version`). Version numbers are in the [changelog](https://github.com/LambdaTest/rook/blob/main/CHANGELOG.md).
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/LambdaTest/rook/main/install.sh \
-  | bash -s -- --version 0.1.30 --dir "${RUNNER_TEMP:-/tmp}/rook-bin"
+  | bash -s -- --version "${ROOK_VERSION:?set ROOK_VERSION}" --dir "${RUNNER_TEMP:-/tmp}/rook-bin"
 export PATH="${RUNNER_TEMP:-/tmp}/rook-bin:$PATH"
 rook --version
 ```
 
-**Expect:** exit code `0`. stdout: `0.1.30`.
+**Expect:** exit code `0`. stdout: the version in `ROOK_VERSION`. Unset, it stops the block before any install.
 
-Outside GitHub Actions, `RUNNER_TEMP` is unset and the block uses `/tmp`. See [installer options](https://www.testmuai.com/support/docs/rook-installation/#install-with-the-shell-installer) and [network hosts](https://www.testmuai.com/support/docs/agent-assurance-technical-security/#network-hosts).
+See [installer options](https://www.testmuai.com/support/docs/rook-installation/#install-with-the-shell-installer) and [network hosts](https://www.testmuai.com/support/docs/agent-assurance-technical-security/#network-hosts).
 
 ### 2. Sign in from secrets
 
@@ -71,7 +71,7 @@ rook whoami
 
 **Expect:** exit code `0`. stdout: a line that starts with `signed in as`. Exit code `1`: not signed in.
 
-`ROOK_ENV=prod` is the public Rook service, not your agent's environment. `ROOK_HOME` is a fresh folder per job: never upload it. Agent secrets such as `AGENT_TOKEN` are separate.
+`ROOK_ENV=prod` is the public Rook service, not your agent's environment. `ROOK_HOME` is a fresh folder per job: never upload it.
 
 ## Choose a verdict policy {#gate-on-completion-and-verdicts}
 
@@ -210,7 +210,7 @@ done <<< "${ROOK_ALLOW_RULES:-}"
 
 run_code=0
 rook "${run_args[@]}" --json > "$results/run.json" || run_code=$?
-# Exit 2 (Rook 0.1.26 and later): the run finished and a scenario failed. Read
+# Exit 2: at least one scenario is Fail, whether or not the run halted. Read
 # that run's report below; the job still fails.
 if test "$run_code" -ne 0 && test "$run_code" -ne 2; then
   echo "Rook command failed (exit $run_code); inspect stderr and retained evidence." >&2
@@ -266,7 +266,7 @@ Two limits of this script:
 - **The folder name.** It expects `.testmuai/rook/projects/<project-id>/`. A folder named `<project-name>--<project-id>` stops it with `Missing committed agent definitions`. In your copy, change that one line to match the ID at the end of the name: `agent_dir=$(ls -d .testmuai/rook/projects/*"$ROOK_PROJECT_ID"/agents/"$ROOK_AGENT_ID")`.
 - **The plan.** It syncs first and has no `--local` fallback. On a plan without sync, `rook sync` prints `Not available on your Agent Assurance plan.` on stderr and exits `1`, and the job stops before any run. This script cannot gate a build on that plan ([plan refusals](https://www.testmuai.com/support/docs/agent-assurance-troubleshooting/#plan-refusals)).
 
-Keep `rook-results/` as a build artefact, for failed jobs too: synced data is deleted from the Rook service after 30 days ([Technical and security](https://www.testmuai.com/support/docs/agent-assurance-technical-security/)). It can hold customer data, so limit access.
+Keep `rook-results/` as a build artefact: synced data is deleted from the Rook service after 30 days ([Technical and security](https://www.testmuai.com/support/docs/agent-assurance-technical-security/)). It can hold customer data, so limit access.
 
 ## The minimum-version rule {#minimum-version}
 
@@ -277,17 +277,17 @@ The Rook service holds a minimum CLI version and can raise it. A pinned job then
 | stderr, first line | `Unsupported CLI version.` Match this line in a log search. |
 | stderr, second line | `rook <installed> is no longer supported — <minimum> or newer is required`. A link to that release's notes can follow on the same line. |
 | Exit code | `1` |
-| Fix | Read the [changelog](https://github.com/LambdaTest/rook/blob/main/CHANGELOG.md) for the minimum version, raise `--version` in the pipeline file, run again |
+| Fix | Read the [changelog](https://github.com/LambdaTest/rook/blob/main/CHANGELOG.md) for the minimum version, raise `ROOK_VERSION`, run again |
 
 Never add `rook update` to the job. More: [minimum version](https://www.testmuai.com/support/docs/rook-installation/#minimum-version).
 
-## Upgrade a pipeline to 0.1.30 {#upgrade-to-0-1-30}
+## Upgrade a pipeline that has older scenario files {#upgrade-to-0-1-30}
 
-The full checklist is in [Upgrade to 0.1.30](https://www.testmuai.com/support/docs/rook-installation/#upgrade-to-0-1-30). These points are for pipelines:
+Rook reads only `rook.scenario.v1` scenario files, a format that Rook 0.1.30 introduced. The full checklist is the [upgrade checklist](https://www.testmuai.com/support/docs/rook-installation/#upgrade-to-0-1-30). These points are for pipelines:
 
-- **Pin first.** An unpinned pipeline picks up 0.1.30 on its next run. Rook 0.1.30 reads only `rook.scenario.v1` scenario files, and `rook sync` exits `1` on an older file and names it.
+- **Pin first.** `rook sync` exits `1` on an older file and names it.
 - **Convert outside the pipeline.** Run `rook migrate` on your own machine, review the diff, commit. `rook migrate --yes` writes without asking; do not use it in a pipeline, because it can change what a scenario tests.
-- **Then move the pin** to `0.1.30`.
+- **Then raise `ROOK_VERSION`** to the release you converted with.
 
 At a terminal: run `rook migrate`, answer `yes`, review the diff. With no terminal, `rook migrate --json` previews and writes nothing. A headless reader must then stop for a human to review, or run `rook migrate --yes` on a branch and have the diff reviewed before merge. Exit code `1` from `rook migrate` means a file is left to fix by hand.
 
