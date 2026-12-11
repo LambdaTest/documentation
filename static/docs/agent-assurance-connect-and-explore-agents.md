@@ -8,11 +8,11 @@ Rook shows you the evidence behind every verdict, and it tells you when it could
 |---|---|
 | **Who this is for** | A QE engineer or a coding agent connecting their own agent to Rook |
 | **You will be able to** | Register an [agent](https://www.testmuai.com/support/docs/rook-concepts/#glossary-agent), create a profile that reaches it, and prove one real reply came back |
-| **Before you start** | `rook whoami` prints `signed in as`. A [project](https://www.testmuai.com/support/docs/rook-concepts/#glossary-project) is active: `rook project use "<name>"` ([Quickstart](https://www.testmuai.com/support/docs/agent-assurance-quickstart/)). You have a test URL and token for the agent. |
+| **Before you start** | `LT_USERNAME` and `LT_ACCESS_KEY` are set, and `rook whoami` prints `signed in as`. A [project](https://www.testmuai.com/support/docs/rook-concepts/#glossary-project) is active: `rook project use "<name>"` ([Quickstart](https://www.testmuai.com/support/docs/agent-assurance-quickstart/)). You have a test URL and token for the agent. |
 | **Needs** | Node.js, which runs the hook scripts. No interactive terminal or browser. |
 | **Applies to** | Rook 0.1.30 |
 | **Spends credits** | Yes, in steps 2 and 4, with no quote first |
-| **Calls your agent** | Yes, in steps 4 and 5. Rook does not undo what the agent does. Use a test target and a read-only question. |
+| **Calls your agent** | Yes, in steps 4 and 5. In the sample, `issue_refund` only changes data held in memory. On a real agent it moves money and cannot be undone, so point Rook at a test target. |
 
 > **What this cannot tell you**
 > - `verified` means the agent answered once. It does not mean the answer was right.
@@ -41,7 +41,7 @@ There are no profile "types": you describe your agent, and `rook profile add` wr
 | Behind a login, or keeps its own session | `--from <file>`: describe the login and session calls | Also uses the `prepare`, `open` and `close` hooks |
 | Something else | A file that describes it, or a hook you write yourself | Can call anything Node.js can. See the [hook contract](https://www.testmuai.com/support/docs/rook-profiles-and-hooks/#hook-output). |
 
-**With no person at the keyboard**, Rook never prompts. Each tool call it wants needs `--yes`, or an `--allow` rule naming it ([Permissions and safety](https://www.testmuai.com/support/docs/rook-permissions-and-safety/)). `--yes` approves every tool call for one command and saves nothing. It does not override a saved deny rule.
+**With no person at the keyboard**, Rook never prompts: add `--yes`. It approves every tool call for one command and does not override a saved deny rule. For `--allow` rules, see [Permissions and safety](https://www.testmuai.com/support/docs/rook-permissions-and-safety/).
 
 ## Steps {#steps}
 
@@ -59,9 +59,7 @@ rook env set --from "$HOME/refund-desk.env"
 
 **Expect:** exit code `0`. stdout: `stored: REFUND_API_TOKEN — rook env to list`.
 
-Skip this step when your shell or CI already exports the variable: the shell's value wins.
-
-`rook env` lists names with masked values. `rook env show <NAME>` prints a value in full. `rook env rm <NAME>` forgets one. More: [Environment and secrets](https://www.testmuai.com/support/docs/rook-environment-and-secrets/).
+Skip this step when your shell or CI already exports the variable: the shell's value wins. `rook env` lists names with masked values, `rook env show <NAME>` prints one in full, and `rook env rm <NAME>` forgets one. More: [Environment and secrets](https://www.testmuai.com/support/docs/rook-environment-and-secrets/).
 
 ### 2. Register the agent
 
@@ -99,9 +97,7 @@ Never call issue_refund while verifying.
 EOF_CALL
 ```
 
-**Expect:** exit code `0`. File: `call.txt`.
-
-Use a URL and field names you have seen work.
+**Expect:** exit code `0`. File: `call.txt`. The values are illustrative: use a URL and field names you have seen work.
 
 ### 4. Create the profile
 
@@ -129,7 +125,7 @@ rook profile test staging --goal "What is the status of order 10021?" --yes
 |---|---|
 | `verified` | The hooks ran and returned a reply that was not empty. Rook records this on your machine only. Read the reply: it must be the agent's answer, not a job id or a status. |
 | `it reports calls` | The `execute` hook returned a list of tool calls, so Rook can check criteria such as "`get_order` was called". The line shows the first time Rook sees it. |
-| No `calls` on the `reports` line of `rook profile show staging` | Rook sees only the reply. A criterion about a tool will be [Unable to Verify](https://www.testmuai.com/support/docs/rook-concepts/#glossary-unable-to-verify). |
+| No `calls` on the `reports` line of `rook profile show staging` | Rook sees only the reply. A criterion about a tool will be [Unable to Verify](https://www.testmuai.com/support/docs/rook-concepts/#glossary-unable-to-verify). Next: `rook profile fix staging --what "return the tool calls as calls" --yes`. |
 | `it returned no conversation handle` | Scenarios with several turns, and all adversarial scenarios, will not run. |
 
 How calls are reported and graded: [tool calls](https://www.testmuai.com/support/docs/rook-profiles-and-hooks/#how-tool-calls-are-graded).
@@ -148,13 +144,13 @@ Explore reads files in the folder you name: agent declarations (`.claude/agents/
 
 | Explore never | Detail |
 |---|---|
-| Invents a fact | An unknown stays unknown. If nothing settles whether a tool writes, Rook records `unknown` instead of guessing from its name. |
+| Invents a fact | An unknown stays unknown. If nothing settles whether a tool writes, Rook records `unknown`. |
 | Sends your agent a message | Only a profile's hooks call the agent. Explore can start tool servers the workspace declares, to list their tools. |
-| Reads a URL | Clone the repository and run Rook inside the checkout. |
-| Removes an agent with no terminal | Headless explore does not delete. |
+| Reads a URL | Clone the repository first. |
+| Removes an agent | Not with no terminal. |
 | Uploads the result | It prints `on disk only — nothing has been recorded upstream`. [Sync](https://www.testmuai.com/support/docs/rook-concepts/#glossary-sync) uploads. |
 
-Explore again after prompts, tools or policies change. Rook re-reads only what changed. `rook explore . --force --yes` re-reads everything and spends credits.
+Explore again after prompts, tools or policies change: Rook re-reads only what changed. `--force` re-reads everything.
 
 ## If it goes wrong
 
@@ -188,7 +184,7 @@ Full history: [changelog](https://github.com/LambdaTest/rook/blob/main/CHANGELOG
 
 ## The whole thing as one script
 
-It spends credits and calls your agent. Change the URL, field names and question first.
+It spends credits and calls your agent. Change the URL and field names first.
 
 ```bash
 #!/usr/bin/env bash

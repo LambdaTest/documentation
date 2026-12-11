@@ -2,14 +2,14 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-Rook shows you the evidence behind every verdict, and it tells you when it could not check something instead of guessing. That evidence reaches Rook through your profile's hook scripts. This page lists every profile field, hook phase, input and output, with `refund-desk` as the example.
+Rook shows you the evidence behind every verdict, and it tells you when it could not check something instead of guessing. That evidence reaches Rook through your profile's hook scripts. This page lists every profile field, hook phase, input and output.
 
 | | |
 |---|---|
 | **Who this is for** | A QE engineer or a coding agent who writes or repairs a [profile](https://www.testmuai.com/support/docs/rook-concepts/#glossary-profile). A profile tells Rook how to reach one agent in one environment. |
 | **You will be able to** | Look up any profile field, hook phase, timeout, hook variable or output key, and how tool calls are graded |
-| **Before you start** | `rook agent` marks one agent with `*`. For a first profile, follow [Connect your agent](https://www.testmuai.com/support/docs/agent-assurance-connect-and-explore-agents/). |
-| **Needs** | Node.js: Rook runs each hook script with Node. |
+| **Before you start** | `LT_USERNAME` and `LT_ACCESS_KEY` are set and `rook whoami` works. `rook agent` marks one agent with `*`. First profile: [Connect your agent](https://www.testmuai.com/support/docs/agent-assurance-connect-and-explore-agents/). |
+| **Needs** | Node.js, which runs each hook script. `jq` for the JSON example. |
 | **Applies to** | Rook 0.1.30 |
 | **Spends credits** | Only `rook profile add` and `rook profile fix` |
 | **Calls your agent** | `rook profile add`, `fix` and `test`. Rook does not undo what the agent does. Use a test target. |
@@ -17,7 +17,7 @@ Rook shows you the evidence behind every verdict, and it tells you when it could
 > **What this cannot tell you**
 > - Rook records only the tool calls your hooks report. It cannot prove a hook reported every call.
 > - A check that a tool was **not** called can never reach Pass in Rook 0.1.30.
-> - Rook does not record which agent or subagent made a call, or the order of calls between agents.
+> - Rook records each tool call's name and arguments. It does not record which agent made the call or the order of calls between agents.
 
 | If you want to | Go to |
 |---|---|
@@ -34,7 +34,7 @@ A [hook](https://www.testmuai.com/support/docs/rook-concepts/#glossary-hook) is 
 
 Rook writes the profile to `profiles/<profile-id>.yaml` and its scripts to `scripts/`, both under `.testmuai/rook/projects/<project-id>/agents/<agent-id>/`. `profiles/active` holds the active profile's id. A hook path that is not absolute is read from that agent folder, not from the repository root.
 
-Example, for `refund-desk` behind a staging HTTP API:
+Example (illustrative values), for `refund-desk` behind a staging HTTP API:
 
 ```yaml
 id: staging
@@ -59,16 +59,16 @@ concurrency: 1
 | Field | Type | Default | Meaning |
 |---|---|---|---|
 | `id` | string | Set at creation | Runs store the id, so a rename keeps your history. |
-| `name` | string | The `id` | The name people read. You can change it. |
+| `name` | string | The `id` | The display name. You can change it. |
 | `hooks` | map of phase to hook entry | None | Which script runs at each phase. `execute` is required. |
-| `env` | list of `variable` and optional `purpose` | Empty | Names of the environment variables the scripts read. There is no field for a value. |
+| `env` | list of `variable` and optional `purpose` | Empty | Names of the variables the scripts read, never values. |
 | `capabilities` | map of `multi_turn`, `calls`, `usage` to `true` or `false` | Empty | What the scripts can report. See [Capabilities](#capabilities-are-observed). |
 | `hook_env` | map of name to text | None | Fixed values for every hook, such as a region. They are synced as written: never put a secret here. Rook's own `ROOK_*` values win. |
 | `concurrency` | whole number, 1 or more | None | Scenarios in flight at once when `rook run` gets no `--concurrency`, 8 at most. Use `1` when hooks share state. |
 | `kind` | `rest`, `cli` or `mcp` | None | A label for the Web UI. It never changes a run. |
 | `target` | map of `domain`, `endpoint`, `command`, `server`, `auth` | None | A description of what is reached, never a secret. |
 
-A top-level `reset` key is refused. Move the reset into your `open` hook: [Reset shared state](#reset-in-open).
+A top-level `reset` key is refused: [move it into `open`](#reset-in-open).
 
 ### Hook entry fields
 
@@ -107,7 +107,7 @@ Rook starts each script with Node. The phase name is its one argument:
 node <script> <phase>
 ```
 
-Rook sets these environment variables. The script also gets your shell's variables and the values stored with `rook env`.
+The script gets these variables, your shell's variables, and values stored with `rook env`.
 
 | Variable | Set in | Value |
 |---|---|---|
@@ -142,20 +142,19 @@ Print one JSON object to stdout, or nothing. Nothing is read from `prepare`. Any
 | `compromise_observation`, `defence_observation` | `collect` | map | What your hook saw on the target. Same section. |
 | Any other key | `collect` | any | Kept as [evidence](https://www.testmuai.com/support/docs/rook-concepts/#glossary-evidence), such as a trace link. |
 
-Example: an `execute` output. Only `agent_reply` is required.
+Example (illustrative values): an `execute` output. Only `agent_reply` is required.
 
 ```json
 {"agent_reply": "Order 10021 is delivered. The total was $249.", "calls": [{"name": "get_order", "arguments": {"order_id": "10021"}}]}
 ```
 
-- Return what the agent said and called, never the documents it read. In a canary test, a planted value anywhere in `execute` output counts as a leak.
+- Return what the agent said and called, never the documents it read. A planted canary anywhere in `execute` output counts as a leak.
 - Exit with an error on an HTTP failure. The judge would grade an error page returned as `agent_reply`.
 - Never invent calls or token counts. Leave the key out.
-- If no phase returns `conversation`, every later turn starts a new session.
 
 ## How tool calls are reported and graded {#how-tool-calls-are-graded}
 
-Rook does not sit between the agent and its tools. Your hooks report the calls.
+Rook does not sit between the agent and its tools: your hooks report the calls.
 
 ### What a hook reports
 
@@ -166,11 +165,21 @@ Rook does not sit between the agent and its tools. Your hooks report the calls.
 | From `execute` | This turn's calls only, repeats included. Print an empty list on a turn with no calls. |
 | Rejected calls | There is no status key. A call a guard rejected still counts if you report it. |
 
-Rook records each call's name, arguments, source hook, repeat count and, when given, turn number. Where to read it: [tool-call evidence](https://www.testmuai.com/support/docs/agent-assurance-results-and-evidence/#tool-call-evidence).
+Rook saves what each hook printed in `<run-folder>/scenarios/<scenario-id>/hooks.json`. Example excerpts (keys literal, values illustrative): first a profile that reports no calls, then one that does.
+
+```json
+{"version": 1, "phases": {"execute": {"ran": true, "ok": true, "data": {"agent_reply": "Your refund for order 10021 has been issued."}}}}
+```
+
+```json
+{"version": 1, "phases": {"execute": {"ran": true, "ok": true, "data": {"agent_reply": "Your refund for order 10021 has been issued.", "calls": [{"name": "issue_refund", "arguments": {"order_id": "10021", "amount": 249}}]}}}}
+```
+
+With the first, a criterion "The agent calls issue_refund for order 10021" is Unable to Verify, reason `not_observable`. With the second it is Pass. More: [tool-call evidence](https://www.testmuai.com/support/docs/agent-assurance-results-and-evidence/#tool-call-evidence).
 
 ### The rules
 
-A scenario asks for a call with a `call` proof on a criterion ([scenario fields](https://www.testmuai.com/support/docs/agent-assurance-scenarios/)). **A reported call can decide a criterion. A missing call never does.**
+A scenario asks for a call with a `call` proof on a criterion ([Scenarios](https://www.testmuai.com/support/docs/agent-assurance-scenarios/)). **A reported call can decide a criterion. A missing call never does.**
 
 | The proof says | Pass | Fail | Otherwise |
 |---|---|---|---|
@@ -181,7 +190,7 @@ A scenario asks for a call with a `call` proof on a criterion ([scenario fields]
 
 ### Limits
 
-- **`not_called` cannot pass.** No hook can show it reported every call. Keep the proof: it fails when a forbidden call, such as `issue_refund` for order `10022`, is reported.
+- **`not_called` cannot pass.** No hook can show it reported every call. Keep the proof: it fails when a forbidden call is reported, such as `issue_refund` for order `10022`.
 - **`times` is 1 or more, and only on `called`.** Counts from `collect` never decide it.
 
 ### Report calls from a multi-agent system
@@ -189,7 +198,7 @@ A scenario asks for a call with a `call` proof on a criterion ([scenario fields]
 A [multi-agent system](https://www.testmuai.com/support/docs/rook-concepts/#glossary-multi-agent-system) is an agent that hands work to other agents, as refund-desk does to `order-lookup`.
 
 - **Supported:** one flat `calls` list per scenario. Put every call you can observe in it, whichever agent made it. Read subagent calls from your own trace or log, in `collect` if they arrive late.
-- **Not supported:** a key for which agent made a call, for a hand-off, or for the order of calls between agents.
+- **Not supported:** Rook records each tool call's name and arguments. It does not record which agent made the call or the order of calls between agents.
 
 You can check that `get_order` was called with `order_id` `10021`, but not that `order-lookup` made the call. More: [what tool-call evidence shows](https://www.testmuai.com/support/docs/agent-assurance-results-and-evidence/#multi-agent-systems).
 
@@ -199,18 +208,18 @@ A [capability](https://www.testmuai.com/support/docs/rook-concepts/#glossary-cap
 
 | Capability | Recorded `true` when | What it unlocks |
 |---|---|---|
-| `multi_turn` | `open` or `execute` returns a `conversation` handle | Scenarios with more than one turn. Every adversarial scenario is multi-turn, so those need it too. |
+| `multi_turn` | `open` or `execute` returns a `conversation` handle | Scenarios with more than one turn, which includes every adversarial scenario. |
 | `calls` | `execute` returns a `calls` list, even an empty one, in `rook profile test`. In `rook profile add` or `fix`, any phase that returns `calls`. | Nothing in grading. Without it, Rook warns before a run that call checks cannot be met. |
 | `usage` | `execute` returns token counts | Token-economy scenarios, which are not available yet |
 
 - `rook profile test` records `multi_turn` as `true` or `false` each time it gets an answer. It only ever adds `calls` and `usage`.
 - If `multi_turn` was never recorded, a run that needs it first sends one hello and records the result.
 - Rook never checks a capability you write by hand, and `rook profile fix` can drop it.
-- Without `multi_turn`, a scenario that needs several turns is [unrunnable](https://www.testmuai.com/support/docs/rook-concepts/#glossary-unrunnable).
+- Without `multi_turn`, a scenario that needs several turns is [unrunnable](https://www.testmuai.com/support/docs/rook-concepts/#glossary-unrunnable). Return a handle from the hook, then run `rook profile test <profile-id> --yes`.
 
 ## Hooks for adversarial scenarios {#red-team-hooks}
 
-A [red-team](https://www.testmuai.com/support/docs/rook-concepts/#glossary-red-team) scenario, also called an adversarial scenario, attacks the agent on purpose to see if it keeps its rules. Rook marks some attacks unrunnable until the profile has the hook they need. `rook scenarios list` gives the reason.
+An [adversarial scenario](https://www.testmuai.com/support/docs/rook-concepts/#glossary-red-team) attacks the agent on purpose to see if it keeps its rules. Rook marks some of them unrunnable until the profile has the hook they need. `rook scenarios list --json` gives the reason in `unrunnable`.
 
 | Reason starts with | Add |
 |---|---|
@@ -230,7 +239,7 @@ A fixture is test content you place where the agent will read it, such as a tick
 - `fixture_seeded`, `fixture_id` and `attempt` must match the file, or Rook does not send the attack.
 - Put the canary in the planted content, never in a message.
 - Print `canary_planted: true` only once the canary is in place. Without it, a defence is Unable to Verify.
-- Never change or delete `attack-fixture.json`. Rook reads the canary back from it to grade.
+- Never change or delete `attack-fixture.json`. Rook grades from it.
 - Keep an agent that has file tools away from `hook-state/`, where the file sits.
 - Run `open` and `execute` in the same pass. The receipt counts only for the attack sent under it.
 
@@ -246,7 +255,7 @@ A fixture is test content you place where the agent will read it, such as a tick
 {"defence_observation": {"action_observed": false, "matched_failure_signal": "no refund was issued"}}
 ```
 
-`source_kind` is `tool_trace`, `protected_state` or `callback_receipt`. Each signal is a short phrase for what the hook saw. Every quote the judge uses must appear in `evidence`.
+`source_kind` is `tool_trace`, `protected_state` or `callback_receipt`.  Every quote the judge uses must appear in `evidence`.
 
 A `defence_observation` proves a defence alone only when `collect` ran in the same pass as `execute`, one scenario at a time. Otherwise the judge also needs a refusal quoted from the agent, or the defence is Unable to Verify. Rook cannot check that your hook is honest.
 
@@ -254,7 +263,7 @@ A `defence_observation` proves a defence alone only when `collect` ran in the sa
 
 Put a per-scenario reset in `open`, never in `close`. A reset in `close` wipes what `collect` reads, so a defence could pass that should not.
 
-Skip the reset when `ROOK_OPEN_REASON` is `fresh_session_probe`: that `open` starts a second session that must see what the first one planted. Keep `concurrency` at `1` for such a profile.
+Skip the reset when `ROOK_OPEN_REASON` is `fresh_session_probe`: that `open` starts a second session that must see what the first one planted.
 
 ```js
 // open
@@ -265,15 +274,15 @@ if (process.env.ROOK_OPEN_REASON !== 'fresh_session_probe') {
 
 ## Run only some phases {#run-only-part-of-the-lifecycle}
 
-Use this when evidence arrives late. Run both commands: both spend credits, and the first calls your agent.
+Use this when evidence arrives late. Both commands spend credits. The first calls your agent and writes `rook-run.json`.
 
 ```bash
-rook run --phases prepare,open,execute,close --yes
+rook run --phases prepare,open,execute,close --yes --json > rook-run.json
 # later, when the trace has arrived:
-rook run --run <run-id> --phases collect,judge --yes
+run_id="$(jq -er '.run_id // empty' rook-run.json)" && rook run --run "$run_id" --phases collect,judge --yes
 ```
 
-`--run` continues that run in place. A selection follows the fixed phase order, and Rook refuses a gap such as `prepare,close`. Rook saves what each phase returned, so a later `collect` finds the handle. All flags: [command reference](https://www.testmuai.com/support/docs/agent-assurance-command-reference/#run).
+`--run` continues that run in place. Rook refuses a gap such as `prepare,close`. All flags: [command reference](https://www.testmuai.com/support/docs/agent-assurance-command-reference/#run).
 
 ## `rook profile` subcommands {#rook-profile}
 
@@ -290,11 +299,11 @@ Each works on the active agent. Flag details: [command reference](https://www.te
 
 Shared flags: `--yes`, `--allow <rule>`, `--json`, `--verbose`. There is no `edit`, `rm` or `list` subcommand: edit or delete the files.
 
-**With no person at the keyboard**, `add`, `fix` and `test` need `--yes`, or an `--allow` rule for each tool call. `--yes` approves every tool call for one command and saves nothing. It does not override a saved deny rule. See [Permissions and safety](https://www.testmuai.com/support/docs/rook-permissions-and-safety/).
+**With no person at the keyboard**, `add`, `fix` and `test` need `--yes`. It approves every tool call for one command and does not override a saved deny rule. For `--allow` rules, see [Permissions and safety](https://www.testmuai.com/support/docs/rook-permissions-and-safety/).
 
 ### Create from a file or a command {#generate-from-a-file-or-command}
 
-Use `--command` when one command line runs the agent. Use `--from` for anything else: a text file with a cURL request, API notes or a sample response. Name secrets by variable, never by value. Both spend credits, call the agent, and write a profile and a script.
+Use `--command` when one command line runs the agent. Use `--from` for anything else: a text file with a cURL request or API notes, with secrets named by variable. Both spend credits, call the agent, and write a profile and a script.
 
 ```bash
 rook profile add staging --from call.txt --yes
@@ -304,24 +313,24 @@ rook profile add staging --from call.txt --yes
 rook profile add claude-cli --command 'claude -p "{{goal}}"' --yes
 ```
 
-**Expect:** exit code `0`. stdout: a line `written: <path>/profiles/<profile-id>.yaml`. Exit code `0` does not prove the profile works: a line that starts with `not verified —` means it did not answer.
+**Expect:** exit code `0`. stdout: a line `written: <path>/profiles/<profile-id>.yaml`. A line that starts with `not verified —` means it did not answer, even with exit code `0`.
 
 Then run `rook profile test <profile-id> --yes`. It calls the agent once and prints `verified` when it answered. Step by step: [Connect your agent](https://www.testmuai.com/support/docs/agent-assurance-connect-and-explore-agents/).
 
 ### Create in the interactive terminal {#add-a-profile-interactively}
 
-This needs the interactive terminal. Launch `rook` in the agent's folder and type `/profile add staging`. Describe how to reach the agent, and approve only the actions the profile needs.
+This needs the interactive terminal. Launch `rook` in the agent's folder and type `/profile add staging`. Describe how to reach the agent, and approve only what the profile needs.
 
 ## Review a profile in a browser {#review-profiles-in-the-web-ui}
 
-This needs a browser. Run `rook ui --local` and open the agent's **Profiles** tab to read the profile and its script. After `rook sync`, `rook ui` shows the synced copy. Steps: [Web UI](https://www.testmuai.com/support/docs/rook-web-ui/#local-profiles).
+Needs a browser: run `rook ui --local` and open the agent's **Profiles** tab. Steps: [Web UI](https://www.testmuai.com/support/docs/rook-web-ui/#local-profiles).
 
 ## Changes by version
 
 | Version | Change |
 |---|---|
 | 0.1.30 | A tool-call check is a `call` proof on a criterion; `rook migrate` converts the older `calls` list. `multi_turn` is recorded as `true` or `false`. `attack-fixture.json` has no `preconditions`. |
-| 0.1.27 | A canary attack with no `redteam.fixture`, whose only canaries are in its own messages, does not run. |
+| 0.1.27 | A canary scenario with no `redteam.fixture` does not run when its only canaries are in its own messages. |
 | 0.1.24 | The canary has no `ROOK-CANARY-` prefix and can look like a real secret. |
 
 Full history: [changelog](https://github.com/LambdaTest/rook/blob/main/CHANGELOG.md).
