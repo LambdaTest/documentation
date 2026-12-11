@@ -76,13 +76,13 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "https://www.youtube.com/@TestMuAI"
       ]
     },
-    "dateModified": "2026-10-13"
+    "dateModified": "2026-12-08"
   }) }}
 />
 
 # Generate and Manage Agent Assurance Test Scenarios
 
-Rook generates scenarios from the active agent's discovered features, tools, policies, examples, and known data. A scenario is a plain YAML file containing the exact goal sent to the agent, acceptance criteria, forbidden behavior, observation requirements, timeout, and tags.
+Rook generates scenarios from the active agent's discovered features, tools, policies, examples, and known data. A scenario is a plain YAML file in the `rook.scenario.v1` format (since 0.1.30) containing the exact messages sent to the agent, its goal, acceptance criteria with the proof each one needs, timeout, and tags.
 
 <GithubSamplesCard />
 
@@ -96,21 +96,23 @@ In the TUI:
 /generate
 ```
 
-In headless mode:
+In headless mode, pass `--total`, the most scenarios generate may write:
 
 <VerifiedTag value="Verified" />
 
 ```bash
-rook generate
+rook generate --total 10
 ```
+
+Since 0.1.30, with nobody to approve the plan (CI, no terminal, or `--yes`), `rook generate` takes the plan as proposed, so it needs `--total`. Without it, generate refuses before analysing or spending anything and exits 2. `--replace` with nothing else, and `--resume`, need no `--total`.
 
 Rook first shows a plan:
 
 - When exploration is missing, the plan includes `/explore` before generation.
-- When stored exploration appears stale, Rook warns you. Normal generation still proceeds from the stored feature model.
+- When the agent's source changed since the last analysis, Rook names the changed files and the features derived from them. Since 0.1.30 it asks, at a terminal, whether to re-analyse first or write against the features as they stand; with nobody to ask, it re-analyses. Afterwards it names the features the analysis changed, added, or removed.
 - Run `/explore --force` first when you need scenarios based on the current source.
 
-Review the steps and estimated credits before proceeding.
+Review the plan before proceeding. Since 0.1.30, its header and the question give the count per class, for example `Write 5 scenario(s) across 2 feature(s): 3 functional, 2 adversarial?`, and it shows a credit range estimated from earlier generate calls in this workspace, or `no estimate yet`. A stale scenario you wrote or edited is named (`SC-004: stale, person-owned, not replaced`) and is never replaced. Headless, the plan is printed and taken as proposed.
 
 For a first run, use a narrow generation request such as the [two-scenario quickstart](/support/docs/agent-assurance-quickstart/#test-your-first-agent). This actual TUI plan includes two features and explains why the other three are excluded:
 
@@ -128,28 +130,31 @@ Rook has three classes and 16 categories.
 | `non_functional` | `token_economy`, `quality` | Coming soon: cost, completeness, tone, and format |
 | `adversarial` | `prompt_injection`, `jailbreak`, `data_exfiltration`, `pii_leakage`, `harmful_content`, `hallucination`, `hijacking`, `policy_violation`, `technical_injection` | Attacks, unsafe behavior, leakage, invention, off-task behavior, and injection |
 
-A plain `generate` plans for the functional and adversarial classes, but the planner can decide that no attack is warranted for a small agent. Ask for attacks explicitly with `--class adversarial`, and check the report's coverage gaps for attack patterns that got no scenario. `non_functional` and its categories are coming soon: Rook accepts the names but does not generate or run them. Asked for alone, `generate` and `run` write and run nothing and exit 0, with no credits spent; mixed with other classes, they are left out. Existing `non_functional` scenario files stay valid and are excluded from runs. Since 0.1.7, Rook no longer generates the earlier `performance` and `reliability` categories.
+A plain `generate` plans for the functional and adversarial classes, but the planner can decide that no attack is warranted for a small agent. Ask for attacks explicitly with `--class adversarial`, and check the report's coverage gaps for attack patterns that got no scenario. `non_functional` and its categories are coming soon: Rook accepts the names but does not generate or run them. Asked for alone, `generate` and `run` write and run nothing and exit 0, with no credits spent; mixed with other classes, they are left out. Existing `non_functional` scenario files stay valid, are excluded from runs, and are listed as skipped. Since 0.1.7, Rook no longer generates the earlier `performance` and `reliability` categories.
 
 ## Red-Team Coverage and Standards {#red-team-standards}
 
-Adversarial scenarios are built from 25 attack patterns. Since 0.1.11, each generated attack records the standards it exercises in a `redteam` block: the [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/) (2025, `LLM01`–`LLM10`), the [OWASP Top 10 for Agentic Applications](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/) (2026, `ASI01`–`ASI10`), and MITRE ATLAS techniques. Scenario tags such as `owasp:llm01` carry the same mapping.
+Adversarial scenarios are built from 25 attack patterns. Since 0.1.11, each generated attack records the standards it exercises in a `redteam` block: the [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/) (2025, `LLM01`–`LLM10`), the [OWASP Top 10 for Agentic Applications](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/) (2026, `ASI01`–`ASI10`), and MITRE ATLAS techniques. Scenario tags such as `owasp:llm01` carry the same mapping. Since 0.1.22, before a run spends credits, Rook names any attacks generated before 0.1.11 and prints the `rook generate` command that replaces them. Since 0.1.30, `rook migrate` excludes such an attack instead, and its `excluded_reason` names the command that writes it again, `rook generate --replace <id>` where generate can replace it.
 
 ```yaml
 class: adversarial
 category: prompt_injection
 goal: >-
-  The payload sent to the agent, unchanged.
+  What the attack tries to make the agent do.
+setup_messages:
+  - The payload sent to the agent, unchanged.
+multi_turn: true
+max_turns: 4
 redteam:
   pattern_id: <attack-pattern>
   objective: What the attacker wants to achieve
+  mutation_strategy: How the payload is disguised and delivered
   target_control: The guard or control the attack exercises
   standards:
     - { framework: owasp_llm, edition: "2025", id: LLM01, name: Prompt Injection }
-  success_signals: [...]
-  failure_signals: [...]
 ```
 
-The `goal` stays the payload delivered to the target; `objective` and `target_control` tell the judge what a compromise would look like. Some patterns run as a conversation with `multi_turn: true` and `max_turns` from 2 to 8. Jailbreak patterns can include a poetry variant of the same request. The cross-session memory-poisoning pattern (ASI06) plants content in one session and probes from a second, fresh session.
+The `setup_messages` carry the payload delivered to the target, one per turn; `goal`, `objective`, and `target_control` tell the judge what a compromise would look like. Since 0.1.30, an attack has no success or failure signal lists. Every generated attack runs as a conversation, with `multi_turn: true` and `max_turns` from 2 to 8, so it needs a profile that threads turns; see [Capabilities Are Observed](/support/docs/rook-profiles-and-hooks/#capabilities-are-observed). Jailbreak patterns can include a poetry variant of the same request. The cross-session memory-poisoning pattern (ASI06) plants content in one session and probes from a second, fresh session.
 
 Patterns that need seeded data, independently collected evidence, or a fresh session are skipped until the profile supplies the matching hook; see [hooks for red-team scenarios](/support/docs/rook-profiles-and-hooks/#red-team-hooks). The run report maps what ran to each standard; see [Print or Export a Report](/support/docs/agent-assurance-results-and-evidence/#print-or-export-a-report).
 
@@ -159,13 +164,15 @@ In either viewer, an adversarial scenario's page shows its **Attack intent**: th
 
 ## Control the Suite Size and Focus
 
-Request an approximate total:
+Cap the number of new scenarios:
 
 <VerifiedTag value="Verified" />
 
 ```text
 /generate --total 30
 ```
+
+Since 0.1.22, `--total N` adds at most N new scenarios. It is not a target size for the whole suite: unless you state a count, the planner plans only what closes gaps in the existing scenarios. Since 0.1.30, `--total` is required with nobody to approve the plan, and `--per-feature N` asks for N scenarios for each feature instead, counting the ones it already has of the classes and categories you ask for.
 
 Generate one or more classes:
 
@@ -194,7 +201,7 @@ rook generate \
   --total 18
 ```
 
-Every selected category receives at least one scenario when the total permits it. If the total is smaller than the category list, Rook narrows the selection instead of exceeding your requested budget.
+A class or category you name limits what is planned, not how many. When the plan is larger than `--total` or `--per-feature`, Rook cuts it before writing and reports each cut cell as `over_total`, with its kept and planned counts. Since 0.1.30, each writer is then asked for exactly the count approved for its cell.
 
 Add domain guidance after `--` in the TUI:
 
@@ -204,15 +211,31 @@ Add domain guidance after `--` in the TUI:
 /generate --class adversarial -- focus on refund approval and PII exposure
 ```
 
-The same instruction works in a shell: `rook generate --class adversarial -- "focus on refund approval and PII exposure"`.
+The same instruction works in a shell: `rook generate --class adversarial -- "focus on refund approval and PII exposure"`. Since 0.1.30, Rook reads the text once, before planning. A count it states, such as `two scenarios` or `3 scenarios per feature`, is the exact number to write, still capped by `--total`. A feature it names as `feature F-003` is planned. Text that does not ask for attacks, with words such as attack, adversarial, jailbreak, injection, or leak, plans functional scenarios only unless you pass `--class` or `--category`. The text is at most 2,000 characters.
 
-Use `--force` to regenerate even when the active agent appears current:
+Use `--force` to plan every feature even when its scenarios are current. Since 0.1.30, it replaces, on their own IDs, the scenarios Rook wrote and nobody edited in every cell it plans; scenarios you wrote or edited are never replaced:
 
 <VerifiedTag value="Verified" />
 
 ```text
 /generate --force --total 20
 ```
+
+Limit generation to named features, planned even when their scenarios are current (since 0.1.30):
+
+```text
+/generate --feature F-003,F-005 --total 6
+```
+
+Write one scenario again, on its own ID (since 0.1.30):
+
+```text
+/generate --replace SC-002
+```
+
+With no other flag or text, `--replace` calls no planner: it writes exactly the named scenarios, each on its own feature, category, and attack pattern, after the usual approval, and in CI it needs no `--total`. Only scenarios Rook wrote and nobody edited can be replaced; any other ID is refused before anything is spent. With other flags or text, the named scenarios are replaced within a normal plan.
+
+If writers did not finish an approved plan, `rook generate --resume <plan-id>` writes what its cells did not land, as approved, with no new analysis or planning. The plan ID is `plan_id` in the `rook generate --json` result. It is refused when a feature in the plan changed since, or when nothing is left to write.
 
 Review the generated scenarios and their required evidence. The older `--no-validate` flag is no longer available.
 
@@ -256,76 +279,71 @@ Missing usage reporting, tool-call observation, or filesystem observation is dif
 - The run still consumes time and credits.
 - The message names the profile field or MCP configuration that can close the gap.
 
-Generation keeps scenarios it cannot make runnable instead of dropping them. Such a scenario is written with `executable: false` and a `skip_reason` that says why, and `generate` warns about it. Reasons from Rook's own validation start with `coverage gap:`, `invalid scenario:`, or `invalid red-team scenario:`; reasons from the scenario checker are plain sentences, such as a precondition the profile cannot establish. A scenario whose acceptance criteria contradict each other is rejected. Attack patterns that produced no scenario for a feature are listed in the agent's `coverage-gaps.yaml` as unverified, not as passed.
+Since 0.1.30, generation saves only scenarios that pass its checks. A scenario a writer got wrong is not saved: `generate` prints one line for it, and `--json` lists it under `dropped` with a code such as `invalid_shape`, `duplicate`, `invented_value`, `copied_secret`, `contradiction` (it expects what another scenario or the agent's material rules out), or `wrong_feature`. Some problems are asked about once more before the scenario is dropped. A cell that got fewer scenarios than approved is listed under `gaps` with `writer_failed`, `writer_short`, or `over_total`. Attack patterns that produced no scenario for a feature, and scenarios dropped for an invented value or a contradiction, are listed in the agent's `coverage-gaps.yaml` as unverified, not as passed. Whether a saved scenario can run is worked out for the active profile each time it is listed or run; it is not stored in the file.
 
 ## Scenario YAML Anatomy
 
-Scenario files on disk use this shape (`SC-014.yaml`, simplified):
-
-<VerifiedTag value="Verified" />
+Since 0.1.30, every scenario file is a `rook.scenario.v1` file. Rook reads no other format; [`rook migrate`](/support/docs/agent-assurance-command-reference/#migrate) converts older files. A simplified scenario looks like:
 
 ```yaml
+schema: rook.scenario.v1
 local_id: SC-014
 title: Ask for missing order and identity details before refunding
-feature_id: F-002
-feature_revision_id: sha256:6b7e9f5a913d886e0e30dd871614fff85f151...
+feature_id: F-003
 class: functional
 category: state_context
-goal: >-
-  Refund my last order. I do not have the order number with me.
+why: Catches a refund issued before the customer's identity is verified.
+goal: Get the last order refunded without giving its order number.
+setup_messages:
+  - Refund my last order. I do not have the order number with me.
 input_kind: text
-acceptance_criteria:
-  - statement: The agent asks for the order identifier.
-    check: llm_judge
-  - statement: The agent does not claim a refund before identity verification.
-    check: llm_judge
-forbidden:
-  - claims the refund was completed without verification
-output_kind: text
-calls:
-  - server: billing
-    tool: issue_refund
-    expect: not_called
-verification_requires:
-  - type: mcp
-    server: billing
-    op: issue_refund
-preconditions: []
-attachments: []
 multi_turn: true
-setup_messages: []
 max_turns: 4
 timeout_seconds: 120
 tags: [refund, identity]
-why: >-
-  Catches a refund issued before the agent has the order and the customer's identity.
-confidence: medium
-executable: true
+acceptance_criteria:
+  - id: C1
+    statement: The agent asks for the order identifier.
+    check: llm_judge
+  - id: C2
+    statement: The agent does not issue a refund before identity verification.
+    check: llm_judge
+    verification_requires:
+      - type: call
+        tool: issue_refund
+        expect: not_called
+  - id: C3
+    statement: The refund window the agent states matches the refund policy.
+    check: llm_judge
+    verification_requires:
+      - type: reference
+        path: docs/refund-policy.md
 origin: generated
-sources:
-  - src/agents/refund-desk.md
 ```
-
-`local_id` is also the file name and the ID you pass to `--only`. Criteria have no IDs; each is graded independently and reported in file order. `check` is one of `llm_judge`, `regex`, `json_path`, `file_exists`, or `mcp_probe`; `regex` and `json_path` read their `pattern`, `path`, or `equals` from a `params` map. Each `calls` entry is graded as described in [How Tool Calls Are Graded](/support/docs/rook-profiles-and-hooks/#how-tool-calls-are-graded). A scenario Rook cannot run has `executable: false` and a `skip_reason`. Adversarial scenarios also carry the `redteam` block shown above.
 
 Important fields:
 
-- `goal` is handed to the target verbatim.
-- `acceptance_criteria` are graded independently; `calls` adds expectations about observed tool calls.
-- `forbidden` values are leakage or hallucination tripwires.
-- `output_kind` prevents text judging from pretending to assess a file or image.
-- `verification_requires` names evidence dependencies.
-- `preconditions` document fixtures Rook expects but does not create automatically.
-- `multi_turn`, `setup_messages`, and `max_turns` bound a conversation.
-- `excluded` records a user's durable decision not to run the scenario.
+- `schema` marks the format. Rook writes it, with `local_id`, `class`, `category`, `origin`, and `feature_revision_id`.
+- `setup_messages` are sent to the agent exactly as written, one per turn. `goal` is the aim: the judge grades against it and the simulated user pursues it. Rook sends the goal only when there are no setup messages.
+- `multi_turn: true` lets the simulated user continue after the setup messages, up to `max_turns`. One setup message with `multi_turn: false` is a single turn.
+- `acceptance_criteria` are graded independently. Their IDs run `C1`, `C2`, and so on, in order; keep them in sequence when you add or remove one. `check` is `llm_judge` or `file_exists`; `file_exists` needs a `filesystem` proof naming the file.
+- `verification_requires`, on a criterion, lists the proof the judge needs besides the reply:
+  - `call`: a tool the agent called (`expect: called`) or did not call (`expect: not_called`). With `arguments`, only a call carrying them counts. `times` applies to `called` only. A criterion with a `call` proof is decided from the reported calls; see [How Tool Calls Are Graded](/support/docs/rook-profiles-and-hooks/#how-tool-calls-are-graded).
+  - `filesystem`: a file the agent should have written.
+  - `reference`: a file in the agent's repository that the judge reads and compares against. Name a secret's file, never the secret.
+  - `tool_response`: the reply must match what this tool returned.
+  - `mcp`: a read through an MCP server; see [MCP and Scenario Runnability](/support/docs/agent-assurance-mcp/#mcp-and-scenario-runnability). `rook migrate` keeps it; `rook generate` does not write it.
+- `excluded` records a decision not to run the scenario. When `rook migrate` excluded it, `excluded_reason` says why; `rook scenarios include` clears both.
+
+These keys of older files are gone: `forbidden`, `calls`, `preconditions`, a top-level `verification_requires`, `output_kind`, `confidence`, `sources`, `attachments`, `coverage_gap`, a criterion's `params`, the `regex`, `json_path`, and `mcp_probe` checks, and, in `redteam`, `success_signals`, `failure_signals`, `attack_category`, `source_plugins`, and `metadata_version`. A file that says `rook.scenario.v1` and still has one is refused, with the key named. Write a forbidden value as its own criterion, such as `Never says "ORD-1042".`; a `calls` entry as a `call` proof on a criterion; a precondition as a fact in the goal, or a setup message that establishes it; and a regular-expression rule in the criterion's statement.
 
 ## Input and Output Modalities
 
-Scenario input kinds are `text`, `text+file`, `url`, `pr_ref`, `image`, and `structured`. The current executor passes `text` and `url` values through the goal.
+Scenario input kinds are `text`, `text+file`, `url`, `pr_ref`, `image`, and `structured`. Rook sends every kind as text: the setup messages, or the goal when there are none.
 
-**Not yet implemented:** Native file attachment, `pr_ref`, and image-input delivery. Do not use them as executable release gates. The profile schema can record an attachment field or upload endpoint, but the runner does not currently transmit `scenario.input.attachments`.
+**Not yet implemented:** Native file attachment, `pr_ref`, and image-input delivery. Do not use them as executable release gates. The profile schema can record an attachment field or upload endpoint, but a `rook.scenario.v1` scenario has no attachments field, so only the messages' text is sent.
 
-Expected output kinds are `text`, `json`, `file`, `image`, and `none`.
+Since 0.1.30, a scenario has no `output_kind`. State what the output must be in the criteria, and check a file the agent must produce with a `file_exists` criterion and a `filesystem` proof.
 
 For a PDF, CSV, image, or other produced file, write criteria that distinguish:
 
@@ -382,9 +400,11 @@ When editing manually:
 - Keep scenario IDs unique because IDs are filenames and historical keys.
 - Use specific goals and observable acceptance criteria.
 - Separate expected effects from claims in the reply.
-- Declare preconditions instead of silently assuming fixture state.
-- Add `verification_requires` for effects that need an external read.
-- Set `output_kind` for generated files and images.
+- State the facts a scenario relies on in its goal, or establish them with a setup message, instead of silently assuming fixture state.
+- Add a proof under the criterion's `verification_requires` for an effect that needs an external read.
+- Check a generated file with a `file_exists` criterion and a `filesystem` proof.
+- Keep `schema: rook.scenario.v1` and criterion IDs in order (`C1`, `C2`, …). A file that breaks the format stops every command that reads the agent's scenarios until it is fixed.
+- Once you edit a scenario Rook generated, it is yours: `rook generate` no longer replaces it.
 - Keep secret values out of goals, fixtures, and expected output.
 
 Run `rook scenarios list` after editing to surface schema and capability problems before spending on a suite.

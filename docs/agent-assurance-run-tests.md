@@ -106,7 +106,7 @@ Before running a suite, confirm:
 8. The credit balance is sufficient: `/plan`.
 9. Concurrency is safe for the target's state and rate limits.
 
-Sync the reviewed project with <code>/sync</code> before a normal timeline run. Use <code>--test</code> only when you intentionally want a local experiment that will not appear in the hosted history.
+Sync the reviewed project with <code>/sync</code> before a normal timeline run. Use <code>--local</code> (named <code>--test</code> before 0.1.29) only when you intentionally want a local experiment that will not appear in the hosted history.
 
 ## Run the Runnable Suite
 
@@ -235,7 +235,7 @@ After approval, each active scenario shows its current phase. This is an actual 
 /run --run <run-id> --phases collect,judge
 ```
 
-The second command continues the same run after delayed evidence is ready. <code>--resume</code> instead creates a new run and carries compatible completed work forward. Rook owns judging; the other phases run your profile hooks.
+The second command continues the same run after delayed evidence is ready. Since 0.1.30, selection flags such as <code>--only</code> on a continued run choose from that run's own scenarios. <code>--resume</code> instead creates a new run and carries compatible completed work forward. Rook owns judging; the other phases run your profile hooks.
 
 See [phases and hooks](/support/docs/rook-profiles-and-hooks/#lifecycle) for prerequisites and state. The old <code>--no-narrative</code> option is no longer available.
 
@@ -272,7 +272,7 @@ Use scenarios that exercise both the user journey and externally visible effects
 The lists below include file-input journeys that teams commonly need. Native attachment delivery is not implemented in the current release, so run file-input cases in one of these ways:
 
 - Use a reviewed adapter that incorporates the file into the agent invocation.
-- Place a reachable test-file URL in the goal.
+- Place a reachable test-file URL in the message Rook sends (the scenario's `setup_messages`).
 
 Otherwise, keep these cases documented but exclude them from release-gating runs.
 
@@ -353,9 +353,9 @@ Select the project and agent before running; there is no <code>--entity</code> f
 |---|---|
 | `rook ui --local` | `rook ui` |
 | Open agent → runs → run → scenario. | Open project → agent → Runs → run → scenario. |
-| Inspect on-disk results, including local `--test` runs and evidence awaiting upload. | Inspect uploaded normal runs and share links with authorized teammates. |
+| Inspect on-disk results, including `--local` runs and evidence awaiting upload. | Inspect uploaded normal runs and share links with authorized teammates. |
 
-Neither command completes unfinished phases or retries the target. Keep the local serving process running. For the hosted UI, check the same account and `ROOK_ENV`; use `rook runs sync` for outstanding normal-run uploads. Do not expect a `--test` run to appear there.
+Neither command completes unfinished phases or retries the target. Keep the local serving process running. For the hosted UI, check the same account and `ROOK_ENV`; use `rook runs sync` for outstanding normal-run uploads. Do not expect a `--local` run's detail to appear there.
 
 See [both UI walkthroughs](/support/docs/rook-web-ui/#choose-your-ui) and [criterion evidence in each interface](/support/docs/agent-assurance-results-and-evidence/#inspect-criterion-evidence).
 

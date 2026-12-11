@@ -12,6 +12,8 @@ You can enable performance tracking in your existing automation tests with the f
 
 > This feature is available for Appium tests on **iOS and Android (version 9+)**. For full functionality, ensure the `resignApp` capability is set to `true`.
 
+App Profiling records metrics during Appium runs on cloud devices; for call-stack profiling on a local device, see our [Xcode Instruments guide](https://www.testmuai.com/blog/xcode-instruments/).
+
 ## App Performance Metrics and Units
 
 The table lists each metric App Profiling records during an Appium session on a real device and the unit the dashboard shows it in.

@@ -196,7 +196,7 @@ rook explore . --allow 'bash(npm test)'
 
 Run `/explore` again when prompts, tools, policies, skills, or agent source change. Rook compares the current files with the stored index and updates the existing record, so it keeps your scenario and run history.
 
-After exploration, run `/generate` to refresh scenarios. Rook shows a plan and names the stale prerequisite before it spends credits.
+After exploration, run `/generate` to refresh scenarios. Rook shows a plan and names the stale prerequisite before it spends credits. Since 0.1.30, when the source changed after the last analysis, `/generate` names the changed files and the features derived from them, and asks whether to re-analyse first or write against the features as they stand; with nobody to ask, it re-analyses. Afterwards it names the features the analysis changed, added, or removed.
 
 ## Review Discovered Agents Locally or Online
 

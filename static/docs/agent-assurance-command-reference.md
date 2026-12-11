@@ -11,7 +11,7 @@ Using Claude Code or another coding assistant? Describe your goal in chat with t
 - [Terminal and Help](#terminal-and-help): `rook`, `ask`, `guide`, `help`, `docs`, `clear`, `exit`.
 - [Account and Authentication](#account-and-authentication): `login`, `auth`, `whoami`, `logout`, `plan`.
 - [Projects and Discovery](#projects-and-discovery): `project`, `explore`, `agent`.
-- [Profiles and Scenarios](#profiles-and-scenarios): `profile`, `generate`, `scenarios`.
+- [Profiles and Scenarios](#profiles-and-scenarios): `profile`, `generate`, `scenarios`, `migrate`.
 - [Synchronization, Runs, and Results](#synchronization-runs-and-results): `status`, `sync`, `run`, `runs`, `report`, `ui`.
 - [Environment and Diagnostics](#environment-and-diagnostics): `env`, `mcp`, `doctor`, `update`; [export diagnostic logs](#export).
 - [RCA for an existing run](#root-cause-analysis): approval, analysis, and interpreting the saved result without rerunning tests.
@@ -23,7 +23,7 @@ Using Claude Code or another coding assistant? Describe your goal in chat with t
 login → project → explore → agent → profile add → generate → scenarios → sync → run → ui
 ```
 
-Follow the [tested quickstart](/support/docs/agent-assurance-quickstart/) for a runnable sample. A normal timeline run needs sync first; `run --test` deliberately stays off the timeline and keeps its evidence local.
+Follow the [tested quickstart](/support/docs/agent-assurance-quickstart/) for a runnable sample. A normal timeline run needs sync first; `run --local` (named `--test` before 0.1.29) deliberately stays off the timeline: its evidence stays on your machine and only its totals are recorded upstream.
 
 ## Discover Syntax From the CLI
 
@@ -110,7 +110,7 @@ The guide covers this sequence:
 login → project → explore → agent → generate → profile → sync → run
 ~~~
 
-A normal timeline run requires an upstream project version, so the guide puts sync before run. In a new project, synchronize the reviewed tree before the first normal run; use run --test only when the draft run should stay off the shared timeline.
+A normal timeline run requires an upstream project version, so the guide puts sync before run. In a new project, synchronize the reviewed tree before the first normal run; use run --local only when the draft run should stay off the shared timeline.
 
 The guide also lists the commands that spend credits (explore, generate, profile add, profile fix, run, ask, and report --rca), where local files live, what leaves the machine, and how to inspect status at any point. It reads command metadata and state; it does not invoke the target or spend credits.
 
@@ -122,14 +122,14 @@ Use /help to list the current command surface or inspect one command in full.
 
 ~~~text
 /help
-/help
+/help <command>
 ~~~
 
 From a shell:
 
 ~~~bash
 rook help
-rook help
+rook help <command>
 ~~~
 
 The overview groups commands into the testing sequence, workspace operations, and session/product operations. Command-specific help lists subcommands separately from cumulative options.
@@ -211,7 +211,7 @@ rook login also accepts --username, --access-key, and --oauth. Prefer secret-man
 #### Step-by-step {#login-step-by-step}
 
 1. Run /login or rook login.
-2. Complete the TestMu AI flow in the browser.
+2. Complete the TestMu AI flow in the browser. Since 0.1.22, the browser page then shows which account signed in.
 3. Return to the terminal.
 4. Verify the identity with /auth status or rook whoami.
 
@@ -404,8 +404,8 @@ Use /project to choose the TestMu AI project that owns discovered agents, versio
 /project
 /project --workspace
 /project --json
-/project use
-/project create
+/project use <name>
+/project create <name>
 ~~~
 
 From a shell:
@@ -413,8 +413,8 @@ From a shell:
 ~~~bash
 rook project
 rook project --workspace --json
-rook project use
-rook project create
+rook project use <name>
+rook project create <name>
 ~~~
 
 #### Behavior {#project-behavior}
@@ -423,7 +423,7 @@ rook project create
 |---|---|
 | /project | Open a TUI picker. In a shell, print available projects and mark the active one. |
 | rook project --workspace --json | List projects selected by this workspace with their upstream state, as structured output. |
-| /project use <id> | Validate the project against TestMu AI and save it as the active project for this workspace. |
+| /project use <name> | Validate the project against TestMu AI and save it as the active project for this workspace. Since 0.1.29 it takes the project's name or its ID: case and extra spaces don't matter, quotes are optional, and an exact ID always wins. If two projects share the name, or Rook could not load every project, it lists the matches and asks for the ID. In scripts, use the ID. |
 | /project create <name> | Create a project and select it immediately. |
 
 The active-project pointer is stored locally, alongside a separate working tree for each selected project. TestMu AI remains the authority for the projects the account can access.
@@ -511,14 +511,14 @@ Use /agent when the selected project contains several discovered agents or when 
 
 ~~~text
 /agent
-/agent use
+/agent use <id>
 ~~~
 
 From a shell:
 
 ~~~bash
 rook agent
-rook agent use
+rook agent use <id>
 ~~~
 
 Bare /agent opens a picker and marks the active agent. Bare rook agent prints the same inventory. There is no separate list subcommand.
@@ -545,13 +545,13 @@ A profile names the reviewable hook scripts Rook uses to invoke a live agent. Us
 
 ~~~text
 /profile
-/profile use
-/profile show
+/profile use <id>
+/profile show <id>
 /profile add [name]
-/profile add  --command ''
-/profile add  --from
-/profile fix [id] [--what ]
-/profile test [id] [--goal ]
+/profile add <name> --command '<argv>'
+/profile add <name> --from <material-file>
+/profile fix [id] [--what <text>]
+/profile test [id] [--goal <text>]
 ~~~
 
 The shell form uses rook profile with the same subcommands and options. Pipe a cURL command, integration description, or other material to rook profile add <name> when --from is omitted.
@@ -569,7 +569,7 @@ The shell form uses rook profile with the same subcommands and options. Pipe a c
 | /profile fix [id] | Run a broken profile, diagnose the response or error, and repair its scripts. Add --what when you already know what changed. |
 | /profile test [id] | Invoke once without a model rewrite, show what came back, and update observed capabilities when it succeeds. |
 
-add, fix, and test also accept --yes, repeatable --allow, --json, and --verbose. All three can invoke the real target. Inspect write-capable calls and use a reply-only test goal before approving them. Profile authoring/repair can spend Agent Assurance credits; a profile test can still incur target-provider costs. Use broad approval only within a reviewed, command-scoped task.
+add, fix, and test also accept --yes, repeatable --allow, --json, and --verbose. All three can invoke the real target. Inspect write-capable calls and use a reply-only test goal before approving them. Profile authoring/repair can spend Agent Assurance credits; a profile test can still incur target-provider costs. Since 0.1.27, when add or fix reaches its credit ceiling at a terminal, it asks whether to continue, up to three times per command; in CI, or when standard input is not a terminal, it stops. Use broad approval only within a reviewed, command-scoped task.
 
 Profile creation writes one or more .mjs scripts and maps them to prepare, open, execute, close, or collect. execute is required. Rook reads credential-shaped values from local environment variables and refuses literal assignments in generated scripts.
 
@@ -579,7 +579,7 @@ Rook does not provide profile edit or remove commands. Profiles are plain files 
 
 ### /generate {#generate}
 
-Use /generate after exploration to write test scenarios for the active agent's discovered features.
+Use /generate after exploration to write test scenarios for the active agent's discovered features. Since 0.1.30 it writes rook.scenario.v1 files; see [Scenario YAML Anatomy](/support/docs/agent-assurance-scenarios/#scenario-yaml-anatomy).
 
 #### Syntax {#generate-syntax}
 
@@ -587,26 +587,41 @@ Use /generate after exploration to write test scenarios for the active agent's d
 /generate [options] [-- free-text instruction]
 ```
 
-The shell form is rook generate with the same options.
+The shell form is rook generate with the same options. The text after -- is at most 2,000 characters.
 
 | Option | Purpose |
 |---|---|
-| --total <n> | Approximate target size for the complete suite. |
+| --total <n> | The most new scenarios this call may write (since 0.1.22): a ceiling, not a target size for the suite. Since 0.1.30 it is required with nobody to approve the plan (CI, no terminal, or --yes), except with --replace alone or --resume. |
+| --per-feature <n> | Since 0.1.30: this many scenarios for each feature, counting the ones it already has of the classes and categories asked for. |
 | --class <names> | Comma-separated classes. Default: functional,adversarial. |
 | --category <names> | Comma-separated scenario categories. |
-| --force | Re-derive scenarios even when feature hashes are unchanged. |
+| --feature <ids> | Since 0.1.30: only these features, comma-separated, planned even when their scenarios are current. |
+| --replace <ids> | Since 0.1.30: write these scenarios again, each on its own ID. Only scenarios Rook wrote and nobody edited can be replaced. |
+| --force | Plan every feature, and replace, on their own IDs, the scenarios Rook wrote and nobody edited in every cell it plans (since 0.1.30). Scenarios you wrote or edited are never replaced. |
+| --resume <plan-id> | Since 0.1.30: write what an approved plan's cells did not finish, as it was approved. The ID is plan_id in the --json result. Takes no other request flag or text. |
+| --yes | Approve every tool call for this command without asking. Since 0.1.30 it also skips the plan question, so --total is required. |
 | --allow <rule> | Pre-authorize one exact tool rule for this launch. Repeatable. |
-| --json | Return machine-readable output for this command. |
+| --json | Since 0.1.30, print one result object on stdout on every path, and progress on stderr. |
 | --verbose | Show subagent activity and credits as work happens. |
 
 ```text
 /generate --total 20 --class functional,adversarial
 /generate --category boundary,integration -- emphasize retries and duplicate requests
+/generate --feature F-003 --per-feature 4
+/generate --replace SC-002
 ```
 
-Generation reads the current feature model, plans coverage, writes scenarios, and checks runnability. It does not invoke the live target. Unchanged features reuse their scenarios without a model call; --force intentionally bypasses that optimization.
+Generation reads the current feature model, plans coverage, writes scenarios, and checks them. It does not invoke the live target. A bare /generate plans only features without current scenarios; --total, --per-feature, --class, --category, --feature, or text after -- asks the planner about current features too. When the agent's source changed since the last analysis, generate asks at a terminal whether to re-analyse first or write against the features as they stand; with nobody to ask, it re-analyses. Since 0.1.27, each scenario writer stops at a credit ceiling and says what it spent and how to retry or raise the ceiling.
 
-Generated files remain editable. A scenario whose origin is human is not silently replaced during later generation.
+**Approval.** At a terminal, Rook shows the plan before anything is written: each feature with its count per category, and a header and question with the count per class, for example Write 5 scenario(s) across 2 feature(s): 3 functional, 2 adversarial? It shows a credit range estimated from earlier generate calls in this workspace, or no estimate yet. Answer **proceed**, **discard**, or **change**. Headless, the plan is printed and taken as proposed.
+
+**What generate owns.** Since 0.1.30, generate keeps a record of the scenarios it wrote, in the agent's generate-record.json. It replaces or edits only a file whose content is still what it wrote. A file you edited, or one without origin: generated, is yours: generate never replaces it, names a stale one in the plan (SC-004: stale, person-owned, not replaced), and does not save a writer's edit to it (edit_blocked). New scenarios never reuse an ID that was used before.
+
+**What gets written.** Each writer is asked for exactly the count approved for its cell. A cell that got fewer is reported with a code: writer_failed, writer_short, or over_total when --total or --per-feature cut it. A scenario that fails Rook's checks is not saved; it is reported under dropped with a code such as invalid_shape, duplicate, invented_value, copied_secret, contradiction, or wrong_feature.
+
+**Replace one scenario.** --replace SC-002 with no other flag or text calls no planner. It writes exactly the named scenarios again, each on its own ID, feature, category, and attack pattern, after the usual approval; headless, it needs no --total. An ID it cannot replace (none such, one you wrote or edited, one outside --class or --category, or one whose feature is gone) is refused before anything is spent.
+
+**Result.** With --json, the result carries ok, plan_id, written, replaced, per-cell counts, planned_total, written_total, coded skipped, declined, gaps, and dropped notes, credits, and, when it stopped, code and reason. It exits 0 when it finished, when you declined the plan, or when there was nothing to do, and 2 when it refused or could not finish; see [Exit Codes](#exit-codes).
 
 ### /scenarios {#scenarios}
 
@@ -617,21 +632,55 @@ Use /scenarios to inspect the active agent's suite and curate what runs by defau
 ~~~text
 /scenarios
 /scenarios list [--json]
-/scenarios exclude  [--json]
-/scenarios include  [--json]
-/scenarios delete  [--json]
+/scenarios exclude <ids...> [--json]
+/scenarios include <ids...> [--json]
+/scenarios delete <ids...> [--json]
 ~~~
 
 The shell form uses rook scenarios. list is the default subcommand, so /scenarios and /scenarios list are equivalent.
 
 | Subcommand | Effect |
 |---|---|
-| list | Show what would run, stale or blocked scenarios, and reasons a profile cannot execute a scenario. |
+| list | Show what would run, stale or blocked scenarios, and reasons a profile cannot execute a scenario. Since 0.1.30 it also shows why migrate excluded a scenario, and marks with capped: each attack a plain run leaves out because its pattern already has two candidates; those are not counted as runnable. |
 | exclude | Keep scenarios on disk and in history, but omit them from default runs. |
-| include | Return excluded scenarios to the default run set. |
+| include | Return excluded scenarios to the default run set. Since 0.1.30 it also clears the reason migrate recorded. |
 | delete | Permanently remove the named local scenario files. |
 
-Pass IDs as separate arguments for include, exclude, and delete, for example rook scenarios exclude SC-004 SC-009 --json. This differs from run --only SC-004,SC-009, which takes one comma-separated argument. Inspect changed and unknown: ok: true alone does not prove that a requested ID changed. Deletion is permanent; prefer exclusion when you only want to skip a case.
+Pass IDs as separate arguments for include, exclude, and delete, for example rook scenarios exclude SC-004 SC-009 --json. This differs from run --only SC-004,SC-009, which takes one comma-separated argument. Inspect changed and unknown: ok: true alone does not prove that a requested ID changed. Deletion is permanent; prefer exclusion when you only want to skip a case. Since 0.1.30, every subcommand refuses, with exit 2, while the agent has scenario files that are not in the rook.scenario.v1 format; run [/migrate](#migrate) first.
+
+### /migrate {#migrate}
+
+Since 0.1.30, every command reads only scenario files in the rook.scenario.v1 format. Use /migrate once after upgrading, in each project, to convert older files. When the TUI finds older files, its start screen counts them and offers /migrate.
+
+#### Syntax {#migrate-syntax}
+
+~~~text
+/migrate
+rook migrate [--yes] [--json]
+~~~
+
+| Option | Purpose |
+|---|---|
+| --yes | Write without asking. |
+| --json | Print one JSON document. Without --yes it is a preview, and nothing is written. |
+
+#### What It Does {#migrate-what-it-does}
+
+migrate plans every scenario file of every agent in the active project, shows what will change, and asks before writing. To migrate another project, select it with /project use and run /migrate there. Each file gets one of these outcomes:
+
+| Outcome | When |
+|---|---|
+| Convert | An older scenario. The messages it sent become its setup_messages: its setup messages, then its goal. Preconditions become facts for the simulated user in the goal. Each forbidden value and each attack success signal becomes a criterion such as Never says "…". Each calls entry becomes a call proof on a criterion, and regex and json_path checks become judged statements that state the rule. Criteria are numbered C1, C2, and so on. |
+| Convert and exclude | A file Rook would refuse to run as it stands, such as an attack it cannot grade or a tool-call check it cannot decide. It is converted with excluded: true and an excluded_reason. For a generated attack, the reason names the rook generate command that writes it again, usually rook generate --replace <id>. Otherwise fix the file, then run rook scenarios include <id>. |
+| Delete | A coverage-gap placeholder, whose reason moves to the agent's coverage-gaps.yaml, and a mapping with no local_id, which is not a scenario. |
+| Fix by hand | A file that cannot become a valid rook.scenario.v1 file, such as one with no category, nothing to send, or no criterion with a statement; a file labelled rook.scenario.v1 that is not valid; or a file with an unknown schema. It is left as it is and listed with the reason. Fix it, then run /migrate again. |
+| Leave as it is | A file already in the format, a file that is not YAML or not a mapping, and a symbolic link, which migrate never follows. |
+
+Before writing, migrate copies every file it changes or deletes into a new .migrate-backup/<UTC time>/ folder inside that agent's scenarios/ folder. Rook never reads that folder, so keep it or remove it as you prefer. The write is all or nothing across agents: if a folder on the way is a symbolic link, a file changed since the preview, or coverage-gaps.yaml cannot be read, nothing is written. Running migrate again changes nothing.
+
+migrate needs a selected project but no sign-in, network, or credits, and it does not touch saved runs. With nobody to answer and no --yes, it prints the preview and writes nothing. It exits 1 while any file is left to fix by hand, after converting the rest, so rook migrate --yes && rook run stops at the migrate. --json prints applied, left_to_fix, and, for each agent, every file's action (convert, exclude, delete, fix, skip, or unchanged) with its reason.
+
+Review the diff and commit the converted files. The next rook sync records a new version of each converted scenario.
 
 ## Synchronization, Runs, and Results {#synchronization-runs-and-results}
 
@@ -643,7 +692,7 @@ Use /status to understand where the current machine stands before synchronizing 
 
 ~~~text
 /status
-/status --agent
+/status --agent <id>
 /status --json
 ~~~
 
@@ -672,7 +721,7 @@ Use /sync after exploration, generation, profile changes, or manual edits to rec
 
 ~~~text
 /sync
-/sync --agent
+/sync --agent <id>
 /sync --json
 ~~~
 
@@ -697,7 +746,7 @@ Use /status before and after synchronization to see the local/upstream relations
 
 #### Run Requirement {#sync-run-requirement}
 
-A timeline run requires the agent to have been synchronized at least once. When the tree changes later, an attended run can ask whether to sync or use test mode. In CI, choose explicitly between rook sync and rook run --test. On a plan without Rook cloud, a normal run says so and continues on this machine only, as --test does.
+A timeline run requires the agent to have been synchronized at least once. When the tree changes later, an attended run can ask whether to sync or run locally. In CI, choose explicitly between rook sync and rook run --local. On a plan without Rook cloud, a normal run says so and continues on this machine only, as --local does.
 
 ### /run {#run}
 
@@ -721,9 +770,9 @@ The shell form is rook run with the same options.
 | --name <name> | Give the run a readable label. |
 | --phases <names> | Run only a contiguous selection of prepare, open, execute, close, collect, and judge. |
 | --skip <names> | Run everything except the named phases. Cannot be combined with --phases. |
-| --concurrency <n> | Run 1 to 8 scenarios at once. An explicit value overrides the planner. Since 0.1.17, your plan's scenarios-at-a-time limit caps it. |
-| --test | Run the current tree without placing the result on the shared project timeline. |
-| --run <id> | Continue that same run in place with the phases selected by --phases. |
+| --concurrency <n> | Run 1 to 8 scenarios at once. An explicit value overrides the profile and the planner. Without it, the profile's concurrency applies, up to 8 (since 0.1.22). Since 0.1.17, your plan's scenarios-at-a-time limit caps it. |
+| --local | Run the current tree on this machine only: the detail stays here and only its totals are recorded upstream, out of the shared project timeline. Since 0.1.29; --test is the deprecated old name, still accepted with the warning --test is deprecated; use --local and no longer listed in help. |
+| --run <id> | Continue that same run in place with the phases selected by --phases. Since 0.1.30, --only, --class, --category, and --tag choose from that run's own scenarios, as the run saved them; only those go through the pass, and the others keep their verdicts. On a run saved before 0.1.30, --phases judge judges, in memory, the copy migrate would make of each scenario and says so in the verdict's summary; a scenario migrate would not convert is not judged, and the run says why. Any other phase on such a run is refused. |
 | --resume <id> | Carry compatible completed work forward from an earlier run. |
 | --rca | Also explain **Unable to Verify** results. Since 0.1.20, a run explains its failure clusters and what to change by default; this spends additional credits. |
 | --no-rca | Since 0.1.20, don't explain why the failures failed, and spend no credits on it. |
@@ -736,15 +785,15 @@ The shell form is rook run with the same options.
 ```text
 /run --only SC-001,SC-004 --concurrency 1
 /run --class adversarial --profile staging --name security-gate
-/run --test -- investigate the current unsynchronized changes
+/run --local -- investigate the current unsynchronized changes
 /run --phases prepare,open,execute,close
 /run --run 01JABC... --phases collect,judge
 /run --resume 01JABC... --rca
 ```
 
-Before target execution, Rook writes and shows a run plan. In the TUI you can proceed, discard it, or describe a change. Headless runs proceed with the written plan, so use explicit filters in version-controlled CI configuration.
+Before target execution, Rook writes and shows a run plan. Since 0.1.30, when a selected scenario needs several turns and the profile has never recorded whether it threads them, rook run first sends the agent one hello (open, execute, close) and records the answer in the profile's multi_turn. This is the only call to the target before you confirm the plan. In the TUI you can proceed, discard it, or describe a change. Headless runs proceed with the written plan, so use explicit filters in version-controlled CI configuration.
 
-A normal timeline run requires an agent that has been synchronized at least once. If the current tree changed, use /sync or intentionally choose --test.
+A normal timeline run requires an agent that has been synchronized at least once. If the current tree changed, use /sync or intentionally choose --local.
 
 #### Lifecycle Phase Selection {#run-lifecycle-phase-selection}
 
@@ -771,14 +820,14 @@ Use /runs sync when a run completed locally but a network or service interruptio
 
 ~~~text
 /runs sync
-/runs sync
+/runs sync <agent-id>
 ~~~
 
 From a shell:
 
 ~~~bash
 rook runs sync
-rook runs sync
+rook runs sync <agent-id>
 ~~~
 
 The active agent is used when no ID is supplied.
@@ -917,10 +966,10 @@ Use /env to manage tokens, endpoint values, and other variables referenced by pr
 /env list
 /env set KEY VALUE
 /env set KEY=VALUE OTHER_KEY=OTHER_VALUE
-/env set --from
-/env set
-/env show
-/env rm
+/env set --from <file.env>
+/env set '<json>'
+/env show <key>
+/env rm <key>
 ~~~
 
 The same commands work from a shell by replacing the leading slash with rook, for example rook env list and rook env set '&#123;"API_KEY":"…"&#125;'.
@@ -930,11 +979,13 @@ The same commands work from a shell by replacing the leading slash with rook, fo
 | Command | Effect |
 |---|---|
 | /env list | List variable names and masked values. |
-| /env set &#123;"KEY":"value"&#125; | Set one or several string values from one JSON object. Names are normalized to uppercase. |
+| /env set '&#123;"KEY":"value"&#125;' | Set one or several string values from one JSON object. Keep the single quotes in the TUI too: without them the double quotes are removed and the command is refused. Names are normalized to uppercase. |
 | /env set KEY VALUE or /env set KEY=VALUE OTHER_KEY=OTHER_VALUE | Set a single variable or several assignments. Quote values that contain spaces. |
 | /env set --from <file> | Read values from a local .env or JSON file. Keep that file out of version control and shared artifacts. |
 | /env show KEY | Print the complete value into terminal scrollback. |
 | /env rm KEY | Remove the stored value. |
+
+Since 0.1.29, every name must start with a letter or `_` and contain only letters, digits, `_`, `-` and `.`. If any name fails, nothing is stored and Rook prints `refused:` with that name. A `--from` line that is not `NAME=value` refuses the whole file with its line number, and `--from` cannot be combined with names on the command line.
 
 #### Recommended secret flow {#env-recommended-secret-flow}
 
@@ -958,7 +1009,7 @@ When /profile add finds a credential in supplied material, the generated script 
 
 #### Common problems {#env-common-problems}
 
-- Missing-variable profile error: set the exact case-sensitive key.
+- Missing-variable profile error: set the name Rook prints with `env set`; stored names are uppercased. Since 0.1.29, when the profile declares a name `env set` cannot store, such as a lower-case one, Rook says to rename the variable in the hook instead of printing a command.
 - Wrong endpoint or account: remove and reset the value, then rerun /profile test.
 - Secret shown in a screenshot: rotate it immediately; masking in /env list does not undo earlier disclosure.
 
@@ -971,26 +1022,30 @@ Use /mcp to manage MCP servers that Rook can discover or use for read-only verif
 ~~~text
 /mcp
 /mcp list
-/mcp enable
-/mcp disable
-/mcp approve
+/mcp enable <name>
+/mcp disable <name>
+/mcp approve <name>
+/mcp tools <name>
 ~~~
 
 #### Headless syntax {#mcp-headless-syntax}
 
 ~~~bash
 rook mcp list [--json]
-rook mcp get  [--json]
-rook mcp add  [command...] [--scope local|project|user] \
-  [--transport stdio|http|sse|ws] [--url ] \
-  [--env ] [--header ] [--json]
-rook mcp remove  [--scope local|project|user] [--json]
-rook mcp enable  [--json]
-rook mcp disable  [--json]
-rook mcp approve  [--origin project|discovered] [--json]
+rook mcp get <name> [--json]
+rook mcp add <name> [command...] [--scope local|project|user] \
+  [--transport stdio|http|sse|ws] [--url <url>] \
+  [--env <KEY=VALUE>] [--header <NAME:VALUE>] [--json]
+rook mcp remove <name> [--scope local|project|user] [--json]
+rook mcp enable <name> [--json]
+rook mcp disable <name> [--json]
+rook mcp approve <name> [--origin project|discovered] [--json]
+rook mcp tools <name> [--json]
 ~~~
 
 For stdio servers, pass the command after the server name, using -- to separate its arguments from Rook's options. The registry accepts declarations for stdio, http, sse, and ws; remote declarations require --url. Since 0.1.14, only stdio and http connections execute; an http server connects over Streamable HTTP after the same approval as a stdio server. sse and ws remain listed as unsupported-transport; accepting a declaration is not a successful connection.
+
+Since 0.1.30, tools <name> starts or connects to one enabled server and keeps its tools' input schemas for the active agent, so rook generate's scenario writers see them. Generate never starts a server itself. A project or discovered server needs mcp approve first.
 
 #### Real-world verification example {#mcp-real-world-verification-example}
 
@@ -1025,7 +1080,7 @@ Use /doctor as the first diagnostic when Rook cannot authenticate, select a proj
 ~~~text
 /doctor
 /doctor --json
-/doctor --session
+/doctor --session <session-id>
 ~~~
 
 From a shell:
@@ -1033,7 +1088,7 @@ From a shell:
 ~~~bash
 rook doctor
 rook doctor --json
-rook doctor --session
+rook doctor --session <session-id>
 ~~~
 
 Doctor is intentionally ungated. It remains available when identity, project, connectivity, update, or budget state would block another command.
@@ -1049,8 +1104,9 @@ Doctor reports:
 - Active project, interaction mode, and TTY state.
 - Overall connectivity state derived from identity and the two service probes.
 - Since 0.1.12, the terminal: whether stdout is a terminal, the terminal app, the active shell and its version, privilege, color level, and size. A field Doctor cannot detect reads unknown.
+- Since 0.1.27, whether telemetry uploads are on, and why not when they are off or paused.
 
-Since 0.1.12, --json prints the whole report as one JSON object with snake_case keys and no banner. Services appear as controller and api objects with url and status, os has name, version, and arch, tty is a boolean, and the terminal facts are in the env object. Exit codes are unchanged.
+Since 0.1.12, --json prints the whole report as one JSON object with snake_case keys and no banner. Services appear as controller and api objects with url and status, os has name, version, and arch, tty is a boolean, and the terminal facts are in the env object. Since 0.1.27, the upload state is an uploads object. Exit codes are unchanged.
 
 A service that returns an HTTP refusal is still reachable. Doctor distinguishes “the service answered” from “the current credential or project may use it.” It does not test the agent endpoint in an invocation profile; use /profile test for that.
 
@@ -1078,7 +1134,9 @@ In the TUI, choosing **update now** at the startup notice or typing /update clos
 
 If you previously chose “never ask again” in the TUI update notice, run /update auto to re-enable automatic notices.
 
-The latest public release checked on December 2, 2026 is [0.1.26](https://github.com/LambdaTest/rook/releases/tag/v0.1.26). Use the installed command's help for version-specific options. If an npm 0.1.1 or 0.1.2 install cannot update, follow the [public-registry repair command](/support/docs/rook-installation/#repair-an-npm-011-or-012-installation). Windows users can follow [PowerShell setup and upgrades](/support/docs/rook-installation/#windows).
+The service refuses a CLI older than its minimum version and prompts you to run rook update. Since November 26, 2026, the minimum is 0.1.22.
+
+The latest public release checked on December 9, 2026 is [0.1.30](https://github.com/LambdaTest/rook/releases/tag/v0.1.30). Use the installed command's help for version-specific options. If an npm 0.1.1 or 0.1.2 install cannot update, follow the [public-registry repair command](/support/docs/rook-installation/#repair-an-npm-011-or-012-installation). Windows users can follow [PowerShell setup and upgrades](/support/docs/rook-installation/#windows).
 
 ## Export Diagnostic Logs {#export}
 
@@ -1106,6 +1164,8 @@ Use rook doctor --session <session-id> to identify relevant paths first. Start w
 | Fixed kind/invoke/result profile YAML | Generate reviewable hooks scripts with profile add. |
 | explore --instruction, --all | Supply guidance after --; use current help for unattended approvals. |
 | generate --no-validate | Removed. Review generated scenarios and current runnability. |
+| Scenario files without schema: rook.scenario.v1 | Since 0.1.30, every command refuses them. Run migrate once in each project. |
+| generate --force to re-derive current scenarios | Since 0.1.30, --force replaces, on their own IDs, only the scenarios Rook wrote and nobody edited. Use generate --replace <id> for one scenario. |
 | run --no-narrative | Removed. |
 | ui for a local server | Use ui --local; bare ui opens the hosted app. |
 
@@ -1129,10 +1189,11 @@ Active project and agent selections, profiles, scenarios, runs, credentials, and
 | `--verbose` | Writes detailed human progress to standard error, including role activity, tool calls, and credit use. |
 | `--yes` | Broadly approves tool calls for the current command without writing a persistent grant. Existing deny policy still applies; this is not a spending cap or sandbox. |
 | `--allow <rule>` | Adds a reviewed permission rule for the current process; repeat the flag for several rules. |
+| `--debug` | A root option, written before the command: `rook --debug run`. Writes additional safe diagnostic metadata to the local diagnostic log for that command. `ROOK_LOG_LEVEL=debug` does the same for every command in the shell. |
 
 Only use a flag where `rook help <command>` lists it.
 
-With --json, plan, status, run, a normal report, scenarios list, project --workspace, mcp, ask, and (since 0.1.12) doctor write one JSON document to stdout. Commands such as explore, generate, sync, profile operations, paid report --rca, and update can emit text even when they accept --json. Check the actual stdout before parsing it, then inspect the relevant saved files or make a separate structured read.
+With --json, plan, status, run, a normal report, scenarios list, project --workspace, mcp, ask, (since 0.1.12) doctor, and (since 0.1.30) generate and migrate write one JSON document to stdout; generate writes its progress to stderr. Commands such as explore, sync, profile operations, paid report --rca, and update can emit text even when they accept --json. Check the actual stdout before parsing it, then inspect the relevant saved files or make a separate structured read.
 
 Keep stdout and stderr separate when saving JSON: do not use 2>&1 for a machine-readable result file. Refusals and parser errors can leave stdout empty. A failure document may contain error or reason; ok: true can accompany a discarded run, so it is not sufficient to establish success. See the [public headless contract](https://github.com/LambdaTest/rook/blob/main/skill-installer/skills/references/headless-contract.md).
 
@@ -1141,6 +1202,23 @@ Keep stdout and stderr separate when saving JSON: do not use 2>&1 for a machine-
 Process success and agent quality are separate. Since 0.1.26, rook run exits 2 when the run finished and at least one scenario failed, including an attack the agent was compromised by, and prints one line on stderr with the count and run ID. A run whose only problems are Unable to Verify results still exits 0, so a zero exit is not a release gate on its own.
 
 Treat any other non-zero exit as command failure: 3 means sign-in is needed, 4 means the account is out of Agent Assurance credits, and 1 covers everything else. After run --json exits 0 or 2, require ok: true, halted: false, a report, and the expected completed and passed counts. Reject missing, discarded, partial, or unverifiable results according to your release policy. A report --json success only confirms the stored report was read.
+
+Since 0.1.30, three commands use these codes differently:
+
+- rook generate judges no agent, so its 2 is not a failed scenario. It means generate refused the request before spending anything (no --total with nobody to approve the plan, a flag value it refuses, no active agent, a workspace another session holds, or an ID --replace cannot replace) or could not finish it (a writer failed, the scenario check did not answer, or it stopped part way). It exits 0 when it finished, when you declined the plan, or when there was nothing to do. Sign-in and credit problems keep 3 and 4. With --json, read ok, code, and reason from its result.
+- rook scenarios exits 2 when it refuses the agent's scenario files, for example files in the older format.
+- rook migrate exits 1 while any file is left to fix by hand, after converting the rest.
+
+The codes in one table:
+
+| Exit code | Meaning |
+|---|---|
+| `0` | The command finished. For `rook run`, no scenario failed; Unable to Verify results do not change the code. |
+| `1` | The command failed for any reason not listed below. |
+| `2` | `rook run`: the run finished and at least one scenario failed. `rook generate` and `rook scenarios`: the request was refused or could not finish, as described above. |
+| `3` | Sign-in is needed: there is no session, or it expired or was rejected. |
+| `4` | The account is out of Agent Assurance credits. |
+| `130` | The command was stopped by a second interrupt. The first Ctrl+C or termination signal asks Rook to stop in an orderly way; a second one exits at once with this code. |
 
 See the [tested CI gate](/support/docs/agent-assurance-ci-cd/#gate-on-completion-and-verdicts) for an example.
 
@@ -1157,6 +1235,8 @@ See the [tested CI gate](/support/docs/agent-assurance-ci-cd/#gate-on-completion
 | `ROOK_USER_AUTH_URL` / `USER_AUTH_URL` | Supplies a full user-auth endpoint rather than a base. |
 | `ROOK_SPRITE` | Controls boot animation; `--no-animation` disables it for one launch. |
 | `ROOK_TELEMETRY` | `off` stops operational telemetry for this process. See [Telemetry](/support/docs/rook-environment-and-secrets/#telemetry). |
+| `ROOK_LOG_LEVEL` | `info` (default) or `debug`. `debug` writes additional safe diagnostic metadata to the local diagnostic log, like `--debug`. Any other value is ignored with a warning. |
+| `NODE_EXTRA_CA_CERTS` | Path to your organization's CA certificate file. Set it when Rook reports `Connection failed: SSL certificate not trusted.` behind a proxy that re-signs TLS. This is a Node.js variable, not a Rook one. |
 
 The public shell installer accepts `--version` and `--dir` command-line options. It does not require a GitHub token or use installer-specific `ROOK_*` variables. See [Install Rook](/support/docs/rook-installation/).
 

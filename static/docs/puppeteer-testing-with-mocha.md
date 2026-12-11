@@ -2,7 +2,7 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-If you write Puppeteer tests with Mocha, you can run the same specs across real browsers and operating systems on TestMu AI instead of a single local machine. This gives you serial, structured Mocha reporting on a browser farm that maps failures back to the right test cases. You connect Puppeteer to the TestMu AI cloud grid through a `browserWSEndpoint`, define your browser capabilities, and run the suite with the standard `npm run test` command.
+If you write Puppeteer tests with Mocha, you can run the same specs across real browsers and operating systems on TestMu AI instead of a single local machine. This gives you serial, structured Mocha reporting on a browser farm that maps failures back to the right test cases. You connect Puppeteer to the TestMu AI cloud grid through a `browserWSEndpoint`, define your browser capabilities, and run the suite with the standard `npm test` command.
 
 ## Prerequisites
 
@@ -11,11 +11,13 @@ Before you run your first suite, clone the sample repository and set the credent
 **Sample repo**
  View on GitHub
 
-1. Clone the TestMu AI Puppeteer repository on your system.
+1. Install [Node.js](https://nodejs.org/) 22.12 or newer.
 
-2. Install the npm dependencies.
+2. Clone the TestMu AI Puppeteer repository, move into the `puppeteer-mocha` folder and install the npm dependencies.
 
-```
+```bash
+git clone https://github.com/LambdaTest/puppeteer-sample.git
+cd puppeteer-sample/puppeteer-mocha
 npm install
 ```
 
@@ -24,8 +26,8 @@ npm install
 **Windows**
 
 ```js
-set LT_USERNAME="YOUR_LAMBDATEST_USERNAME"
-set LT_ACCESS_KEY="YOUR_LAMBDATEST_ACCESS_KEY"
+set LT_USERNAME=YOUR_LAMBDATEST_USERNAME
+set LT_ACCESS_KEY=YOUR_LAMBDATEST_ACCESS_KEY
 ```
 
 **macOS/Linux**
@@ -42,8 +44,8 @@ The sample test script searches for TestMu AI on DuckDuckGo and verifies the pag
 1. To run the Puppeteer Mocha tests on TestMu AI, make the required changes to the `google.spec.js` file.
 
 ```js
-const puppeteer = require('puppeteer');
-const expect = require('chai').expect;
+import puppeteer from 'puppeteer';
+import { expect } from 'chai';
 const caps_chrome = {
 	browserName    : 'Chrome',
 	browserVersion : 'latest',
@@ -124,7 +126,7 @@ describe('Search Text', () => {
 2. Run the following command to execute your test.
 
 ```bash
-npm run test
+npm test
 ```
 
 3. Visit the TestMu AI Automation Dashboard to see the results of your Puppeteer Mocha tests.

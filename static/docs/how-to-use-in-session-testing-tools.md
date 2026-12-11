@@ -100,4 +100,17 @@ TestMu AI's real device browser testing offers in-built **Safari Web Inspector**
 
 Unified **Test Manager** simplifies test authoring, management, triggering, and reporting, boosting efficiency throughout all testing phases.
 
+### Incognito mode
+
+Incognito mode may display a black screen when accessed on real devices. To access Incognito tabs, you must first enable the **Incognito Screenshot** flag in Chrome.
+
+Follow these steps to enable it:
+
+1. Open Chrome and navigate to **chrome://flags/** in a regular tab.
+2. Search for Incognito Screenshot.
+3. Select Enabled from the dropdown menu.
+4. Click Relaunch to restart Chrome.
+
+Once Chrome restarts, you can open and use Incognito tabs as usual.
+
 > **Notes:** The max duration for running manual tests on TestMu AI Real Device Cloud is 2 hours. In order to extend the duration, you can opt for our dedicated real device cloud.

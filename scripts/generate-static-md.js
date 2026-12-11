@@ -91,7 +91,9 @@ function toPlainMarkdown(body) {
   //    prefix (the opening fence's indent) so YAML, Groovy, JSON, and Bash keep
   //    their own indentation and stay valid when copied from the export.
   const codeBlocks = [];
-  body = body.replace(/^([ \t]*)```[\s\S]*?```/gm, (block, fenceIndent) => {
+  //    Tilde fences (~~~) are shielded too: the CLI Reference uses them for
+  //    syntax blocks whose `<name>` arguments the tag stripper would delete.
+  body = body.replace(/^([ \t]*)(```|~~~)[\s\S]*?\2/gm, (block, fenceIndent) => {
     codeBlocks.push(dedentBy(block, fenceIndent));
     return `\u0000CODE${codeBlocks.length - 1}\u0000`;
   });

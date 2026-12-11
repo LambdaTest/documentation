@@ -27,7 +27,7 @@ When two different applications interact with each other, a server-to-server com
 
 **Step 7:** Provide a token name and hit the button that says "Generate Token".
 
-> You can keep a note of this API token with you for future authentication. Although, in case you forget to do so, or you end up neglecting it due to some reason. Then there is no need to panic! You can create a new token by defining a new label. You can also delete a previously declared API Key, in case you feel that your API Key has been placed in some wrong hands. You can delete an API Key by hovering over the label and clicking on the bin icon.
+> You can keep a note of this API token with you for future authentication. Although, in case you forget to do so, or you end up neglecting it due to some reason. Then there is no need to panic! You can create a new token by defining a new label. You can also delete a previously declared API Key, in case you feel that your API Key has been placed in some wrong hands. You can delete an API Key by hovering over the label and clicking on the bin icon. If you delete or replace the API token that the integration uses, bugs can no longer be pushed to Shortcut: remove the Shortcut integration from TestMu AI and add it again with the new token, pasted exactly as copied.
 
 **Step 8:** Your API token will be derived from the value you provided as an input. Copy your API Token.
 

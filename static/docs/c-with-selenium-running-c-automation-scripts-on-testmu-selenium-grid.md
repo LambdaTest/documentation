@@ -50,7 +50,7 @@ Use the [Capabilities Generator](https://www.testmuai.com/capabilities-generator
 
 Each tab lists the framework-specific pieces. Clone the matching repo (it contains the full, ready-to-run project), then build and run.
 
-NUnit runs from the Visual Studio Test Explorer, or from the CLI on Linux/macOS.
+NUnit runs with `dotnet test` on Windows, macOS and Linux. It needs the [.NET SDK](https://dotnet.microsoft.com/download) 8 or newer.
 
 1. Clone the [sample GitHub project](https://github.com/LambdaTest/CSharp-NUnit-Selenium):
 
@@ -75,7 +75,7 @@ var ltOptions = new Dictionary<string, object>
 browserOptions.AddAdditionalOption("LT:Options", ltOptions);
 ```
 
-3. Build the solution, then run in the Test Explorer, or on Linux/macOS:
+3. Run the test:
 
 ```bash
 dotnet test

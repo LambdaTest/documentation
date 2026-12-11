@@ -14,7 +14,7 @@ Rook combines a guided terminal interface with a scriptable CLI. Both surfaces r
 | Scenario generation | Produces functional and adversarial scenarios across explicit classes and categories; non-functional scenarios are coming soon | /generate, /scenarios |
 | Prompt-based profile generation | Accepts a cURL command, command line, Postman export, file, URL, or plain-language description; writes hook scripts; runs them; and corrects them from the observed reply | /profile add, /profile fix |
 | Script-based invocation hooks | Runs custom scripts at prepare, open, execute, close, and collect so transport, authentication, sessions, and evidence remain independently configurable | /profile, /env |
-| Phased live runs | Selects scenarios with filters or free-text guidance, shows the plan, supports concurrency, partial lifecycle execution, test mode, continuation, resume, and optional RCA | /run, /run --phases |
+| Phased live runs | Selects scenarios with filters or free-text guidance, shows the plan, supports concurrency, partial lifecycle execution, local runs, continuation, resume, and optional RCA | /run, /run --phases |
 | Evidence-backed verdicts | Stores per-criterion decisions, exchanges, observed effects, artifacts, and explicit verification gaps | /report, /ui |
 | Local-first versioning | Keeps discovery and generated content on disk until an explicit atomic sync; detects ahead, behind, and diverged trees | /sync, /status |
 | Interrupted-run recovery | Keeps completed scenario evidence, can carry decided work forward, and can reconcile results that were not recorded upstream | /run --resume, /runs sync |
@@ -55,7 +55,7 @@ Use --phases or --skip to run a contiguous part of the lifecycle. Use --run <id>
 
 ## Incremental by Default
 
-Rook hashes the relevant source and stored model before doing expensive work. Re-running /explore, /generate, or /sync against unchanged content is a no-op. Use --force only when you intentionally want to re-derive discovery or generated scenarios.
+Rook hashes the relevant source and stored model before doing expensive work. Re-running /explore or /sync against unchanged content is a no-op, and a bare /generate writes nothing when every feature already has current scenarios; ask for more with --total, --class, or --category. Use /explore --force only when you intentionally want to re-derive discovery. Since 0.1.30, /generate --force plans every feature and replaces, on their own IDs, the scenarios Rook wrote and nobody edited; scenarios you wrote or edited are never replaced.
 
 When several agents are found, Rook records their relationships and keeps a separate specification, feature set, scenario set, profiles, runs, and sync state for each agent.
 
@@ -84,8 +84,8 @@ Useful run controls include:
 - --only, --class, --category, and --tag for deterministic selection.
 - --profile to override the active profile for one run.
 - --name to label the run.
-- --concurrency 1..8 to control simultaneous target calls; the default is one unless the planner proposes another value.
-- --test to test the current dirty tree without adding the run to the shared project timeline.
+- --concurrency 1..8 to control simultaneous target calls. Without it, the profile's concurrency applies, then the planner's proposal, otherwise one.
+- --local (named --test before 0.1.29) to run the current dirty tree on this machine without adding the run to the shared project timeline; only its totals are recorded upstream.
 - --phases prepare,open,execute,close to stop before delayed evidence collection, then --run <run-id> --phases collect,judge to continue that run in place.
 - --skip to omit a phase suffix when a verdict or collected evidence is intentionally not needed yet.
 - --resume <run-id> to reuse compatible completed verdicts and judge surviving responses that were not graded.
@@ -106,7 +106,7 @@ Long-running commands emit structured progress. In the TUI, Rook renders active 
 
 ## Local and Hosted UIs {#hosted-web-ui}
 
-Use `rook ui --local` for the current workspace's agents, profiles, features, scenarios, runs, and evidence, including unsynchronized work and `--test` runs. The redesigned viewer has five agent tabs and refreshes when workspace records change; hosted version history remains separate. Check the [rollout note](/support/docs/rook-web-ui/#earlier-local-ui) if your public CLI still has the earlier layout.
+Use `rook ui --local` for the current workspace's agents, profiles, features, scenarios, runs, and evidence, including unsynchronized work and `--local` runs. The redesigned viewer has five agent tabs and refreshes when workspace records change; hosted version history remains separate. Check the [rollout note](/support/docs/rook-web-ui/#earlier-local-ui) if your public CLI still has the earlier layout.
 
 Use `rook ui` for synchronized projects, versions, a dedicated Profiles tab, scenario filters, and shared runs in the hosted Web UI. Insights is not currently available. Browser sign-in and project access are required. Create and execute tests in the CLI in both cases; see the [local and hosted screenshot walkthrough](/support/docs/rook-web-ui/#choose-your-ui).
 

@@ -149,6 +149,7 @@ Once your apps are uploaded, you can easily search and filter them using the too
 
 <img loading="lazy" src={require('../assets/images/real-device-app-testing/APP_MANAGER_FILTER_SEARCH_BAR.png').default} alt="App Manager search bar and platform filter for Android and iOS apps" className="doc_img"/>
 
+
 ---
 ## Version Control
 

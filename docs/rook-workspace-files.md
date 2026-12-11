@@ -80,7 +80,7 @@ import { BRAND_URL } from '@site/src/component/BrandName';
         "name": "Repository Tree",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": ".testmuai/rook/\n\u251c\u2500\u2500 settings.json                         active project and permission rules\n\u251c\u2500\u2500 .gitignore                            machine-only and sensitive exclusions\n\u251c\u2500\u2500 cache/                                derived indexes; safe to rebuild\n\u2514\u2500\u2500 projects/\n    \u2514\u2500\u2500 <project-id>/\n        \u251c\u2500\u2500 project.yaml\n        \u251c\u2500\u2500 active                        selected agent\n        \u251c\u2500\u2500 jobs/                         in-flight upstream writes\n        \u2514\u2500\u2500 agents/\n            \u2514\u2500\u2500 <agent-id>/\n                \u251c\u2500\u2500 agent.yaml            derived agent definition\n                \u251c\u2500\u2500 state.json            machine-local server IDs\n                \u251c\u2500\u2500 features/\n                \u2502   \u251c\u2500\u2500 F-001.yaml\n                \u2502   \u2514\u2500\u2500 F-005.yaml\n                \u251c\u2500\u2500 scenarios/\n                \u2502   \u251c\u2500\u2500 SC-001.yaml\n                \u2502   \u2514\u2500\u2500 SC-011.yaml\n                \u251c\u2500\u2500 profiles/\n                \u2502   \u251c\u2500\u2500 active\n                \u2502   \u2514\u2500\u2500 staging.yaml\n                \u251c\u2500\u2500 scripts/\n                \u2502   \u2514\u2500\u2500 order-desk.mjs\n                \u2514\u2500\u2500 runs/\n                    \u2514\u2500\u2500 01M0VPKFSDC07CWWF51FGAVCCR/\n                        \u251c\u2500\u2500 run.yaml\n                        \u251c\u2500\u2500 agent.yaml\n                        \u251c\u2500\u2500 features.yaml\n                        \u251c\u2500\u2500 profile.yaml\n                        \u251c\u2500\u2500 scenarios/\n                        \u2514\u2500\u2500 report.yaml"
+        "text": ".testmuai/rook/\n\u251c\u2500\u2500 settings.json                         active project and permission rules\n\u251c\u2500\u2500 .gitignore                            machine-only and sensitive exclusions\n\u251c\u2500\u2500 cache/                                derived indexes; safe to rebuild\n\u2514\u2500\u2500 projects/\n    \u2514\u2500\u2500 <project-id>/\n        \u251c\u2500\u2500 project.yaml\n        \u251c\u2500\u2500 active                        selected agent\n        \u251c\u2500\u2500 jobs/                         in-flight upstream writes\n        \u2514\u2500\u2500 agents/\n            \u2514\u2500\u2500 <agent-id>/\n                \u251c\u2500\u2500 agent.yaml            derived agent definition\n                \u251c\u2500\u2500 coverage-gaps.yaml    attack patterns with no scenario\n                \u251c\u2500\u2500 generate-record.json  scenarios generate wrote and still owns\n                \u251c\u2500\u2500 mcp-tools.json        MCP tool schemas kept by rook mcp tools\n                \u251c\u2500\u2500 state.json            machine-local server IDs\n                \u251c\u2500\u2500 features/\n                \u2502   \u251c\u2500\u2500 F-001.yaml\n                \u2502   \u2514\u2500\u2500 F-005.yaml\n                \u251c\u2500\u2500 scenarios/\n                \u2502   \u251c\u2500\u2500 SC-001.yaml\n                \u2502   \u251c\u2500\u2500 SC-011.yaml\n                \u2502   \u2514\u2500\u2500 .migrate-backup/  originals kept by rook migrate\n                \u251c\u2500\u2500 profiles/\n                \u2502   \u251c\u2500\u2500 active\n                \u2502   \u2514\u2500\u2500 staging.yaml\n                \u251c\u2500\u2500 scripts/\n                \u2502   \u2514\u2500\u2500 order-desk.mjs\n                \u2514\u2500\u2500 runs/\n                    \u2514\u2500\u2500 01M0VPKFSDC07CWWF51FGAVCCR/\n                        \u251c\u2500\u2500 run.yaml\n                        \u251c\u2500\u2500 agent.yaml\n                        \u251c\u2500\u2500 features.yaml\n                        \u251c\u2500\u2500 profile.yaml\n                        \u251c\u2500\u2500 scenarios/\n                        \u2514\u2500\u2500 report.yaml"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -118,13 +118,16 @@ Rook uses plain files rather than a hidden workspace database. That makes agents
             └── <agent-id>/
                 ├── agent.yaml            derived agent definition
                 ├── coverage-gaps.yaml    attack patterns with no scenario
+                ├── generate-record.json  scenarios generate wrote and still owns
+                ├── mcp-tools.json        MCP tool schemas kept by rook mcp tools
                 ├── state.json            machine-local server IDs
                 ├── features/
                 │   ├── F-001.yaml
                 │   └── F-005.yaml
                 ├── scenarios/
                 │   ├── SC-001.yaml
-                │   └── SC-011.yaml
+                │   ├── SC-011.yaml
+                │   └── .migrate-backup/  originals kept by rook migrate
                 ├── profiles/
                 │   ├── active
                 │   └── staging.yaml
@@ -140,6 +143,8 @@ Rook uses plain files rather than a hidden workspace database. That makes agents
                         ├── scenarios/
                         └── report.yaml
 ```
+
+Since 0.1.30, scenario files are `rook.scenario.v1` files. Only `rook generate` writes and reads `generate-record.json`: it is how generate knows which scenario files it wrote and nobody has edited since. `mcp-tools.json` appears after `rook mcp tools`. `rook migrate` copies every file it changes or deletes into `scenarios/.migrate-backup/<UTC time>/`, which Rook never reads.
 
 ## Why Runs Copy Their Inputs
 
@@ -199,13 +204,13 @@ Inside the interactive TUI, enter `/sync` after reviewing the files. This actual
 
 ## Review Files in Either UI
 
-Use `rook ui --local` from this workspace to browse its agents and runs, then open a run's scenario and choose **Request**, **Response**, **Verdict**, or **Artefacts** in the **Evidence** panel. The local UI reads saved records, including unsynchronized and test-mode evidence, but does not list every file in the directory tree above. Keep that tree intact when moving an approved evidence bundle. See the [earlier layout](/support/docs/rook-web-ui/#earlier-local-ui) if your CLI has the old files list.
+Use `rook ui --local` from this workspace to browse its agents and runs, then open a run's scenario and choose **Request**, **Response**, **Verdict**, or **Artefacts** in the **Evidence** panel. The local UI reads saved records, including unsynchronized work and `--local` runs, but does not list every file in the directory tree above. Keep that tree intact when moving an approved evidence bundle. See the [earlier layout](/support/docs/rook-web-ui/#earlier-local-ui) if your CLI has the old files list.
 
-Use `rook ui` for the hosted Web UI's uploaded versions and run artifacts. Local edits are not visible there until synchronized, and `--test` runs keep their evidence local. Since 0.1.20, a synchronized agent's `--test` runs are listed under **Test runs** with their totals only. Hosted IDs may differ from run-directory IDs; use the UI's links instead of constructing URLs. See the [local and hosted walkthrough](/support/docs/rook-web-ui/#choose-your-ui).
+Use `rook ui` for the hosted Web UI's uploaded versions and run artifacts. Local edits are not visible there until synchronized, and `--local` runs (named `--test` before 0.1.29) keep their evidence local. Since 0.1.20, a synchronized agent's local runs are listed with their totals only, under **Local runs** (**Test runs** before 0.1.29). Hosted IDs may differ from run-directory IDs; use the UI's links instead of constructing URLs. See the [local and hosted walkthrough](/support/docs/rook-web-ui/#choose-your-ui).
 
 ### Local UI: Browse the Scenario's Files {#local-ui-example}
 
-On a run's scenario result, open **Evidence → Artefacts**. The CommerceCare sample lists `collect.json` and `judge-working.json`; select **View** to inspect a file and the drawer's return control to go back. Request, response, and verdict have their own drawer tabs. `hooks.json`, `snapshot.yaml`, and nested internal files remain on disk but are not listed here, so keep the original run directory for a complete investigation.
+On a run's scenario result, open **Evidence → Artefacts**. The CommerceCare sample lists `collect.json` and `judge-working.json`; select **View** to inspect a file and the drawer's return control to go back. Request, response, and verdict have their own drawer tabs. Since 0.1.29 the local list also shows `hooks.json`, nested files and the agent's `coverage-gaps.yaml`; `snapshot.yaml`, and nested files past the list's limit, stay on disk only, so keep the original run directory for a complete investigation.
 
 <img loading="lazy" src={require('../assets/images/rook/rook-local-evidence.png').default} alt="Local Artefacts drawer listing the CommerceCare collect.json and judge-working.json files" width="1440" height="900" className="doc_img"/>
 

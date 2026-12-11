@@ -101,7 +101,7 @@ For a harmless first check, enter these commands one at a time:
 /env rm DEMO_LABEL
 ```
 
-Keep the outer single quotes around the JSON object, including in the TUI. `env list` masks the middle of each value but can reveal a prefix and suffix; inspect the screen before sharing it. Never capture real secrets or `/env show` output.
+Keep the outer single quotes around the JSON object, including in the TUI. Since 0.1.29, JSON without them is refused and nothing is stored; before, part of it could be stored under a name such as `{DEMO_LABEL:`. `env list` masks the middle of each value but can reveal a prefix and suffix; inspect the screen before sharing it. Never capture real secrets or `/env show` output.
 
 For an actual profile, use the variable names it declares. Shell equivalents are:
 
@@ -117,7 +117,7 @@ rook env rm API_KEY
 | Command | Behavior |
 |---|---|
 | `env list` | Lists configured names with masked values. It is the default subcommand. |
-| `env set` | Stores one or more key-value pairs from a JSON object. |
+| `env set` | Stores one or more values: `KEY value`, `KEY=value …`, `--from <file>`, or a JSON object in single quotes. Since 0.1.29, a name must start with a letter or `_` and contain only letters, digits, `_`, `-` and `.`; if one fails, nothing is stored. |
 | `env show` | Prints one value in full; take care with terminals and logs. |
 | `env rm` | Removes the local value. |
 
@@ -220,7 +220,7 @@ Variables such as `ROOK_HOOK`, `ROOK_RUN_ID`, `ROOK_SCENARIO_ID`, `ROOK_SESSION`
 
 ## Telemetry {#telemetry}
 
-Rook records operational events (no prompts, no code, no command arguments) and sends them to TestMu AI, attributed to your organization, to find failures. The first interactive session prints a one-time notice, and no events are uploaded until that notice has been shown. Logged-out and local-mode sessions do not upload events.
+Rook records operational events (no prompts, no code, no command arguments) and the error messages of failed commands, and sends them to TestMu AI, attributed to your organization, to find failures. Rook removes the credentials it recognises from error text and shows your home folder as `~`; other paths and quoted text in an error can remain. In a terminal, the first session prints a one-time notice and uploads start with the next session. Since 0.1.27, a run without a terminal (CI, scripts, IDE and coding-agent tools) prints the notice on stderr and uploads from that first run, so set `ROOK_TELEMETRY=off` before the first `rook` command to keep events on the machine. Logged-out and local-mode sessions do not upload events. `rook doctor` shows whether uploads are on.
 
 Since 0.1.12, registering a session with Rook's service also sends a small terminal report: a known terminal name, whether stdout is a terminal, its columns and rows, color level, and user or root on macOS and Linux. Raw values such as `TERM_PROGRAM`, `SHELL`, user name, and host name are never sent. This report does not wait for the one-time notice. A failed evidence upload during a run is also reported, once telemetry uploading is allowed, with only the failing stage, HTTP status, error code, evidence kind, and run ID.
 

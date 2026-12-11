@@ -26,6 +26,8 @@ If you want to share any app with your team members, simply click on the checkbo
 
 Once your app is uploaded, you can see various app details such as App Name, Version, Bundle ID for iOS devices, App Package for android devices, the time and name of the person by whom it was uploaded.
 
+Apps unused for 30 days are automatically removed from the dashboard. Using an app in any test resets its 30 days inactivity period.
+
 ## App Settings
 
 You can customize the app settings based on your app requirements and testing scenarios.
@@ -40,3 +42,6 @@ Hover over the app, click on the settings icon for the app settings to open.
 - Use the **App Version Code** to differentiate between different builds.
 
 You can edit the information at any time and save the changes. If an app is no longer needed, you have the option to delete it permanently from your account.
+
+- Only the app owner (the user who uploaded the app to TestMu AI) can change its visibility settings. However, the app name can be changed by either the app owner or an organization admin.
+- Only organization admins have permission to delete applications uploaded by any member of the organization. Members with the User or Guest role can only delete their own uploaded applications.

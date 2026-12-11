@@ -79,17 +79,17 @@ import VerifiedTag from '@site/src/component/verifiedTag';
     "hasPart": [
       {
         "@type": "SoftwareSourceCode",
-        "name": "Install the npm dependencies",
+        "name": "Clone the sample and install the npm dependencies",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "npm install"
+        "text": "git clone https://github.com/LambdaTest/puppeteer-sample.git\ncd puppeteer-sample/puppeteer-jest\nnpm install"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Set credentials on Windows",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "set LT_USERNAME=\"YOUR_LAMBDATEST_USERNAME\"\nset LT_ACCESS_KEY=\"YOUR_LAMBDATEST_ACCESS_KEY\""
+        "text": "set LT_USERNAME=YOUR_LAMBDATEST_USERNAME\nset LT_ACCESS_KEY=YOUR_LAMBDATEST_ACCESS_KEY"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -103,14 +103,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Run Puppeteer Jest Tests on TestMu AI",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "const caps_chrome = {\n\tbrowserName    : 'Chrome',\n\tbrowserVersion : 'latest',\n\t'LT:Options'   : {\n\t\tplatform   : 'Windows 10',\n\t\tbuild      : 'Sample Puppeteer-Jest',\n\t\tname       : 'Puppeteer-jest test on Chrome',\n\t\tresolution : '1366x768',\n\t\tuser       : process.env.LT_USERNAME,\n\t\taccessKey  : process.env.LT_USER_KEY,\n\t\tnetwork    : true\n\t}\n};\n\nconst caps_edge = {\n\tbrowserName    : 'MicrosoftEdge',\n\tbrowserVersion : 'latest',\n\t'LT:Options'   : {\n\t\tplatform   : 'Windows 10',\n\t\tbuild      : 'Sample Puppeteer-Jest',\n\t\tname       : 'Puppeteer-jest test on Edge',\n\t\tresolution : '1366x768',\n\t\tuser       : process.env.LT_USERNAME,\n\t\taccessKey  : process.env.LT_USER_KEY,\n\t\tnetwork    : true\n\t}\n};\n\nmodule.exports = {\n\tconnect : {\n\t\tbrowserWSEndpoint : `wss://cdp.lambdatest.com/puppeteer?capabilities=${encodeURIComponent(\n\t\t\tJSON.stringify(caps_chrome)\n\t\t)}`\n\t}\n};\n"
+        "text": "const caps_chrome = {\n\tbrowserName: 'Chrome',\n\tbrowserVersion: 'latest',\n\t'LT:Options': {\n\t\tplatform: 'Windows 10',\n\t\tbuild: 'Sample Puppeteer-Jest',\n\t\tname: 'Puppeteer-jest test on Chrome',\n\t\tresolution: '1366x768',\n\t\tuser: process.env.LT_USERNAME,\n\t\taccessKey: process.env.LT_ACCESS_KEY,\n\t\tnetwork: true\n\t}\n};\n\nconst caps_edge = {\n\tbrowserName: 'MicrosoftEdge',\n\tbrowserVersion: 'latest',\n\t'LT:Options': {\n\t\tplatform: 'Windows 10',\n\t\tbuild: 'Sample Puppeteer-Jest',\n\t\tname: 'Puppeteer-jest test on Edge',\n\t\tresolution: '1366x768',\n\t\tuser: process.env.LT_USERNAME,\n\t\taccessKey: process.env.LT_ACCESS_KEY,\n\t\tnetwork: true\n\t}\n};\n\nexport default {\n\tconnect: {\n\t\tbrowserWSEndpoint: `wss://cdp.lambdatest.com/puppeteer?capabilities=${encodeURIComponent(\n\t\t\tJSON.stringify(caps_chrome)\n\t\t)}`\n\t}\n};\n"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Run the test",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "npm run test"
+        "text": "npm test"
       }
     ],
     "dateModified": "2026-09-09T19:13:32+05:30"
@@ -120,7 +120,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 # How to Run Puppeteer Tests With Jest on TestMu AI
 ***
 
-If you write Puppeteer tests with Jest, you can run the same specs across real browsers and operating systems on TestMu AI instead of a single local machine. This gives you Jest's structured output and assertions on a browser farm, whether you target a single test or an entire suite. You connect Puppeteer to the TestMu AI cloud grid through a `browserWSEndpoint` in your Jest configuration, then run the suite with the standard `npm run test` command.
+If you write Puppeteer tests with Jest, you can run the same specs across real browsers and operating systems on TestMu AI instead of a single local machine. This gives you Jest's structured output and assertions on a browser farm, whether you target a single test or an entire suite. You connect Puppeteer to the TestMu AI cloud grid through a `browserWSEndpoint` in your Jest configuration, then run the suite with the standard `npm test` command.
 
 ## Prerequisites
 ***
@@ -131,13 +131,15 @@ Before you run your first suite, clone the sample repository and set the credent
 <a href="https://github.com/LambdaTest/puppeteer-sample/tree/main/puppeteer-jest" className="github__anchor"><img loading="lazy" src={require('../assets/images/icons/github.png').default} alt="TestMu AI Puppeteer Jest sample on GitHub"  className="doc_img"/> View on GitHub</a>
 :::
 
-1. Clone the TestMu AI Puppeteer repository on your system.
+1. Install [Node.js](https://nodejs.org/) 22.12 or newer.
 
-2. Install the npm dependencies.
+2. Clone the TestMu AI Puppeteer repository, move into the `puppeteer-jest` folder and install the npm dependencies.
 
 <VerifiedTag value="Verified" />
 
-```
+```bash
+git clone https://github.com/LambdaTest/puppeteer-sample.git
+cd puppeteer-sample/puppeteer-jest
 npm install
 ```
 
@@ -148,8 +150,8 @@ npm install
 <VerifiedTag value="Verified" />
 
 ```js
-set LT_USERNAME="YOUR_LAMBDATEST_USERNAME"
-set LT_ACCESS_KEY="YOUR_LAMBDATEST_ACCESS_KEY"
+set LT_USERNAME=YOUR_LAMBDATEST_USERNAME
+set LT_ACCESS_KEY=YOUR_LAMBDATEST_ACCESS_KEY
 ```
 
 **macOS/Linux**
@@ -172,41 +174,40 @@ The sample test script searches for TestMu AI on DuckDuckGo and verifies the pag
 
 ```js
 const caps_chrome = {
-	browserName    : 'Chrome',
-	browserVersion : 'latest',
-	'LT:Options'   : {
-		platform   : 'Windows 10',
-		build      : 'Sample Puppeteer-Jest',
-		name       : 'Puppeteer-jest test on Chrome',
-		resolution : '1366x768',
-		user       : process.env.LT_USERNAME,
-		accessKey  : process.env.LT_USER_KEY,
-		network    : true
+	browserName: 'Chrome',
+	browserVersion: 'latest',
+	'LT:Options': {
+		platform: 'Windows 10',
+		build: 'Sample Puppeteer-Jest',
+		name: 'Puppeteer-jest test on Chrome',
+		resolution: '1366x768',
+		user: process.env.LT_USERNAME,
+		accessKey: process.env.LT_ACCESS_KEY,
+		network: true
 	}
 };
 
 const caps_edge = {
-	browserName    : 'MicrosoftEdge',
-	browserVersion : 'latest',
-	'LT:Options'   : {
-		platform   : 'Windows 10',
-		build      : 'Sample Puppeteer-Jest',
-		name       : 'Puppeteer-jest test on Edge',
-		resolution : '1366x768',
-		user       : process.env.LT_USERNAME,
-		accessKey  : process.env.LT_USER_KEY,
-		network    : true
+	browserName: 'MicrosoftEdge',
+	browserVersion: 'latest',
+	'LT:Options': {
+		platform: 'Windows 10',
+		build: 'Sample Puppeteer-Jest',
+		name: 'Puppeteer-jest test on Edge',
+		resolution: '1366x768',
+		user: process.env.LT_USERNAME,
+		accessKey: process.env.LT_ACCESS_KEY,
+		network: true
 	}
 };
 
-module.exports = {
-	connect : {
-		browserWSEndpoint : `wss://cdp.lambdatest.com/puppeteer?capabilities=${encodeURIComponent(
+export default {
+	connect: {
+		browserWSEndpoint: `wss://cdp.lambdatest.com/puppeteer?capabilities=${encodeURIComponent(
 			JSON.stringify(caps_chrome)
 		)}`
 	}
 };
-
 ```
 
 2. Run the following command to execute your test.
@@ -214,7 +215,7 @@ module.exports = {
 <VerifiedTag value="Verified" />
 
 ```bash
-npm run test
+npm test
 ```
 
 3. Visit the TestMu AI Automation Dashboard to see the results of your Puppeteer Jest tests.

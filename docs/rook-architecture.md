@@ -102,7 +102,7 @@ Rook has four application components: the CLI (including its local UI), controll
     <div className="rookArchitecture__connector">
       <span aria-hidden="true">↓</span>
       <strong>Execute hook</strong>
-      <small>Scenario goal on stdin</small>
+      <small>Scenario message on stdin</small>
     </div>
 
     <div className="rookArchitecture__node rookArchitecture__node--blue">
@@ -136,7 +136,7 @@ Rook has four application components: the CLI (including its local UI), controll
         <strong>Local UI</strong>
         <span className="rookArchitecture__badge">Read-only</span>
       </div>
-      <p><code>rook ui --local</code> serves workspace evidence on loopback, including unsynchronized and test-mode runs. Built into the CLI; no hosted login.</p>
+      <p><code>rook ui --local</code> serves workspace evidence on loopback, including unsynchronized work and <code>--local</code> runs. Built into the CLI; no hosted login.</p>
     </div>
   </section>
 
@@ -237,7 +237,7 @@ This keeps model credentials and centrally managed prompts out of the distribute
 <VerifiedTag value="Verified" />
 
 ```text
-scenario goal
+scenario message (a setup message, or the goal)
     ↓ standard input
 profile execute hook
     ↓ real invocation
@@ -296,7 +296,7 @@ Rook uses different outbound paths for model work and persistence:
 - **Run records:** completed run results are written locally first and recorded through the Rook API as the run progresses or during later reconciliation.
 - **Profiles and hook scripts:** `rook sync` uploads profiles and their hook scripts as written. Values stored with `rook env set`, the local credential store, and controller model keys are not part of the sync, so keep literal secrets out of profiles and scripts.
 - **Profile authoring:** `rook profile add` and `rook profile fix` show the model what you paste and what the hook prints. A token in either goes with it.
-- **Telemetry:** operational events (no prompts, no code, no command arguments) are sent by default. Since 0.1.12, session registration also sends a small terminal report (terminal name, size, color level, and privilege; no raw environment values). `ROOK_TELEMETRY=off` keeps both on the machine; see [Telemetry](/support/docs/rook-environment-and-secrets/#telemetry).
+- **Telemetry:** operational events (no prompts, no code, no command arguments) are sent by default, including from CI and other runs without a terminal. Since 0.1.27, the error messages of failed commands are sent too, with recognised credentials removed. Since 0.1.12, session registration also sends a small terminal report (terminal name, size, color level, and privilege; no raw environment values). `ROOK_TELEMETRY=off` keeps both on the machine; see [Telemetry](/support/docs/rook-environment-and-secrets/#telemetry).
 - **Session transcripts:** each session writes `transcript.jsonl` under `~/.testmuai/rook/sessions/`, with strings of 4 KiB or more in a `blobs/` folder beside it. Since 0.1.12, Rook masks the credentials it holds or recognizes before writing each line, best effort. It stays on the machine unless you bundle it with `rook export logs --session` and share the bundle.
 - **Local results UI:** `rook ui --local` serves the on-disk evidence without requiring an account or network connection.
 
@@ -318,7 +318,7 @@ If the required observation is unavailable, the result is **Unable to Verify**. 
 
 ## Open the Local or Hosted UI {#open-the-hosted-web-ui}
 
-For local evidence, run `rook ui --local` from the intended workspace and project. Open agent → runs → run → scenario. Keep the process running; its loopback URL is not a team-sharing link. It can display local `--test` runs that never appear in the hosted timeline.
+For local evidence, run `rook ui --local` from the intended workspace and project. Open agent → runs → run → scenario. Keep the process running; its loopback URL is not a team-sharing link. It can display `--local` runs (named `--test` before 0.1.29), whose detail never appears in the hosted timeline.
 
 For shared review, open [rook.lambdatest.com/projects](https://rook.lambdatest.com/projects). Public packages default to <code>ROOK_ENV=prod</code>; use the same service, account, and project when authenticating and synchronizing.
 

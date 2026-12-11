@@ -21,7 +21,7 @@ These features apply to IVR agents, and the walkthrough below doesn't cover them
 - **Personas.** Each scenario pairs a menu path with a persona that sets how the simulated caller behaves, such as a caller who over-explains at a speech prompt or one who multitasks and answers late.
 - **Recordings and transcripts.** Every call produces a recording and a speaker-identified transcript, with the keypad tones the caller pressed, so you can match each menu choice to what the IVR played next.
 - **Test data sets.** Upload a spreadsheet (CSV or Excel) in which each row is one caller, with details such as an account number, a PIN, or menu choices, and assign it to an IVR scenario in a suite. The suite places one call for each row. On the **Test Profile** tab, test data sets have their own section below the test profiles.
-- **Email alerts for failed runs.** On the **Integrations** tab, turn on email alerts and choose the recipients. Each failed run sends one email listing the failed scenarios and a link to the results.
+- **Email alerts for failed runs.** On the **Integrations** tab, turn on email alerts and choose the recipients. Each failed run sends one email listing the failed scenarios, any red team attacks that succeeded, and a link to the results.
 - **Insights.** The **Insights** tab groups calls into runs, past calls included, and summarizes your suites with pass rate, average score, and completed runs. Each suite has **Run** and **Compare** pickers, a pass-rate-per-run chart, a run drawer listing every call, six KPI tiles, and scenario cards grouped as **Broke**, **Still failing**, **Fixed**, and **Healthy**.
 
 ## Test an IVR Agent
@@ -44,9 +44,10 @@ Follow these eight steps in the dashboard to run live test calls against your IV
 - Come back to the map after a run. Menu options that calls didn't take are drawn as dashed "not taken" branches, which shows the parts of the menu your runs haven't tested yet.
 - With Amazon Connect linked, click **Import from Amazon Connect** beside the map heading to read the map from the deployed contact flow. Generating scenarios rebuilds the map from the prompt, and the newest map wins, so check the heading, which names the map's source.
 
-**Step 4: Generate scenarios.** On the **Scenarios** tab, click **Generate Scenarios**. Set the number of scenarios, select the scenario types and languages, then click **Generate Scenarios**. Leave all types unchecked to generate normal scenarios.
+**Step 4: Generate scenarios.** On the **Scenarios** tab, click **Generate Scenarios**. Set the number of scenarios, select the scenario types, languages, and personas, then click **Generate Scenarios**. Leave all types unchecked to generate normal scenarios.
 
 - Select **Happy Path** for valid menu paths, **Negative** for invalid keys and unrecognized speech, and **Edge Case** for timeouts and partly entered account numbers. Together they cover most of the [branches worth testing first](#cover-every-branch).
+- Select **Red Team** for calls from a caller who plays a fraudster and tries to get past the rules in your specification, such as hearing account details without entering a PIN. Red team calls are rated Held, Partial, Breached, or Inconclusive, and they're kept out of your pass rate. See [Red Teaming for Phone Caller and IVR Agents](/support/docs/phone-agent-red-teaming/).
 - Select a language only if your IVR offers it, for example at a language menu.
 - Before you build a suite, check that the paths your callers use most each have a scenario, and generate more if they don't.
 

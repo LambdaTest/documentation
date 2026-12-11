@@ -48,6 +48,10 @@ Replace `<TestRunID>` with the actual ID from the URL and set additional optiona
 
 Test case failure retries are supported only for code exported from **May 10, 2026 onwards**. For previously exported code, retries are triggered only on test runner command failure. To use this capability, regenerate the code export for your test cases in Test Manager.
 
+#### Try it in Postman
+
+Fork the official TestMu AI Postman collection to send this API call from Postman. It includes this request and a request that checks the job's status.
+
 #### Example API Call:
 
 ```yaml
@@ -123,6 +127,7 @@ The API response contains the job ID for both jobs created for desktop web tests
 ### Step 5: Monitor Test Executions
 - Follow the link provided in the API response to view the HyperExecute Job.
 - Monitor running executions in real time through the dashboard.
+- To check the job's status via the API, send the **Get job status** request in the [TestMu AI Postman collection](https://www.postman.com/testmuai/testmu-ai-apis), or see the GitHub Actions sample below.
 
 ## Github Actions sample
 Here is a sample that you can use on how to integrate the API with Github Actions in your Github repository:

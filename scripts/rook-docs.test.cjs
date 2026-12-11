@@ -36,7 +36,7 @@ test('public installation examples use the current Homebrew tap and include nati
     assert.doesNotMatch(bash, /brew tap LambdaTest\/rook https:\/\/github\.com\/LambdaTest\/rook\.git/);
     assert.match(doc, /npm\.cmd install -g @testmuai\/rook\b/);
   }
-  assert.match(install, /npm\.cmd install -g @testmuai\/rook@0\.1\.26/);
+  assert.match(install, /npm\.cmd install -g @testmuai\/rook@0\.1\.30/);
   assert.match(install, /\{#windows\}/);
   assert.match(install, /\{#windows-wsl\}/);
   assert.match(install, /Get-Command rook\.cmd/);
@@ -170,7 +170,7 @@ test('local UI guide covers the tabbed viewer and names the first public release
   assert.match(local, /no local Versions tab/);
   assert.match(local, /profile YAML inline/);
   assert.match(local, /\*\*Evidence\*\* panel to open its drawer/);
-  assert.match(local, /`hooks\.json`, `snapshot\.yaml`.*not listed here/);
+  assert.match(local, /`snapshot\.yaml` stays on disk and is not listed here/);
   assert.match(ui, /ships in public releases from \*\*0\.1\.6\*\*/);
   assert.match(ui, /\{#earlier-local-ui\}/);
   assert.match(ui, /different examples, not two views of the same execution/);
@@ -641,6 +641,11 @@ test('Markdown exports keep code indentation, inline placeholders, and no JSON-L
       assert.ok(exported.includes(span), `${slug}: inline code preserved: ${span}`);
     }
     assert.doesNotMatch(exported, /--run  --|`rook (?:report|profile show) `/, `${slug}: no emptied placeholders`);
+
+    // Tilde-fenced syntax blocks keep their <arguments> too.
+    for (const [block] of doc.matchAll(/^~~~[\s\S]*?^~~~$/gm)) {
+      assert.ok(exported.includes(block), `${slug}: tilde-fenced block preserved: ${block.split('\n')[1]}`);
+    }
 
     // Structured-data scripts never leak into the agent-facing export.
     assert.doesNotMatch(exported, /dateModified|"@context"|\}\)\s*\}\}/, `${slug}: no JSON-LD in export`);

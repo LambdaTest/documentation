@@ -1152,7 +1152,7 @@ module.exports = {
         label: "Features",
         collapsed: true,
         items: [
-          { type: "doc", label: "Red Teaming (Phone Caller)", id: "phone-agent-red-teaming" },
+          { type: "doc", label: "Red Teaming (Phone Caller and IVR)", id: "phone-agent-red-teaming" },
           { type: "doc", label: "Post-Call Web Test (Phone Caller)", id: "phone-agent-post-call-web-test" },
           { type: "doc", label: "Performance Testing (Inbound)", id: "phone-agent-performance-testing" },
           { type: "doc", label: "Data Validation", id: "data-validation" },
@@ -3024,6 +3024,7 @@ module.exports = {
         items: [
           { type: "doc", id: "javascript-with-playwright" },
           { type: "doc", id: "typescript-with-playwright" },
+          { type: "doc", id: "vitest-browser-mode" },
           { type: "doc", id: "python-with-playwright" },
           { type: "doc", id: "java-with-playwright" },
           { type: "doc", id: "csharp-with-playwright" },
@@ -3493,6 +3494,11 @@ module.exports = {
         type: "doc",
         label: "Flutter Supported Capabilities",
         id: "flutter-supported-capabilities",
+      },
+      {
+        type: "doc",
+        label: "Network Proxy Support",
+        id: "network-proxy-support-in-flutter-apps",
       },
     ],
   ],

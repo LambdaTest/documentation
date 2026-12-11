@@ -10,7 +10,7 @@ rook doctor
 rook auth status
 ```
 
-In the TUI, run `/doctor`. It reports the Rook and Node.js versions, OS, workspace, environment, controller/API reachability, authentication, active project, and interaction mode. Since 0.1.12 it also shows the terminal, shell, privilege, color level, and size, and `rook doctor --json` prints the same report as one JSON object. It does **not** invoke your agent or prove that its profile works. Use `rook status --json` to inspect the selected agent's local state separately.
+In the TUI, run `/doctor`. It reports the Rook and Node.js versions, OS, workspace, environment, controller/API reachability, authentication, active project, and interaction mode. Since 0.1.12 it also shows the terminal, shell, privilege, color level, and size, and since 0.1.27 whether telemetry uploads are on, and why not when they are off or paused; `rook doctor --json` prints the same report as one JSON object. It does **not** invoke your agent or prove that its profile works. Use `rook status --json` to inspect the selected agent's local state separately.
 
 If you use a coding assistant with the [Rook skill](/support/docs/rook-coding-agents/), send this prompt instead of manually running the diagnostic sequence:
 
@@ -52,6 +52,10 @@ rook.cmd --version
 If the shim exists but is not found, add the printed npm prefix to your **user PATH**, then reopen PowerShell. If installation is missing, follow [Windows setup](/support/docs/rook-installation/#windows). A `rook.ps1 cannot be loaded` error does not require weakening the machine's execution policy: use `rook.cmd`. Do not run the Bash installer in native PowerShell; there is no public `install.ps1`.
 
 Keep Rook, Node.js, the checkout, and local target processes in the same environment. A Windows installation and a WSL installation are separate; see [WSL setup](/support/docs/rook-installation/#windows-wsl).
+
+### Rook refuses an older CLI version
+
+The service refuses a CLI older than its minimum version and prompts you to run `rook update`. Since November 26, 2026, the minimum is 0.1.22. Run `rook update`, then check `rook --version`. See [/update](/support/docs/agent-assurance-command-reference/#update).
 
 ### npm reports a Node.js engine error
 
@@ -112,7 +116,7 @@ Since 0.1.13, Rook checks your organization's Agent Assurance plan before any mo
 | Code | Meaning | Next step |
 |---|---|---|
 | plan_required | The organization has no active Agent Assurance plan: none, an ended free trial, or an expired subscription. This applies whatever the credit balance. Nothing ran and nothing was charged. | Open the link in the message, or ask your organization admin. Since 0.1.14, an organization that has never had a plan is sent to the onboarding page to start its free trial; an ended trial or expired subscription is sent to the billing plans page. |
-| upgrade_plan | The plan has no Rook cloud, such as Starter. Syncing to Rook cloud, cloud project status, and recording runs on Rook cloud are refused. | Keep working locally: a normal run continues on this machine as --test does, and rook ui --local shows the results. To share results, open the upgrade link in the message. |
+| upgrade_plan | The plan has no Rook cloud, such as Starter. Syncing to Rook cloud, cloud project status, and recording runs on Rook cloud are refused. | Keep working locally: a normal run continues on this machine as --local does, and rook ui --local shows the results. To share results, open the upgrade link in the message. |
 
 The CLI shows that page as the next step and the web app opens it; billing links open the plans page on Agent Assurance. After a trial or plan ends, the organization can still open the projects, agents, scenarios, and runs it made. Rook uses only https links on LambdaTest or TestMu AI hosts. Do not retry the refused command until the plan changes.
 
@@ -166,7 +170,7 @@ Run /profile show <name> and inspect its script. The execute hook must return th
 
 ```text
 /env list
-/env set {"VARIABLE_NAME":"value"}
+/env set VARIABLE_NAME value
 ```
 
 The profile should record the variable name; its script reads process.env.VARIABLE_NAME. Prefer your shell or secret manager for sensitive values because command arguments can remain in history. Rook also supports rook env set --from /path/to/private.env or a JSON file. Keep that file outside version control and restrict access. Do not put real secret values in screenshots, assistant prompts, or support tickets.
@@ -193,13 +197,37 @@ Check:
 
 ### Multi-turn scenarios are skipped
 
-Have the hook return the real conversation handle and use ROOK_CONVERSATION for subsequent turns. Rook intentionally refuses to simulate multi-turn behavior as independent calls.
+Have the hook return the real conversation handle and use ROOK_CONVERSATION for subsequent turns. Rook intentionally refuses to simulate multi-turn behavior as independent calls. Since 0.1.30, `rook run` checks a profile whose `multi_turn` was never recorded with one hello first. Once `false` is recorded, run does not ask again: fix the hook, then run `rook profile test <id>`. Every attack generated since 0.1.30 needs turns, so on such a profile attacks are unrunnable too.
 
 ### Streaming response is skipped
 
 The hook must implement the stream or socket client, assemble a usable answer, and emit one JSON object on stdout. Do not forward raw streaming events as hook output. Use a non-streaming endpoint if it is easier to verify.
 
 ## Scenario and Run Problems
+
+### Scenario files are not in the rook.scenario.v1 format {#scenario-format}
+
+Since 0.1.30, every command that reads an agent's scenarios stops when one of its files is in the older format:
+
+```text
+2 scenario file(s) of agent <agent-id> are not in the rook.scenario.v1 format: SC-001.yaml, SC-002.yaml. Run `rook migrate` to convert them, then run this again.
+```
+
+Run rook migrate, or /migrate in the TUI, in that project; see [/migrate](/support/docs/agent-assurance-command-reference/#migrate). It converts every agent's files at once. Nothing is lost: it keeps a copy of every file it changes or deletes.
+
+A message that a file says rook.scenario.v1 but is not a valid one lists what is wrong with it, for example a removed key such as forbidden, or criterion IDs out of order. rook migrate does not change such a file: edit it as the message says. See [Scenario YAML Anatomy](/support/docs/agent-assurance-scenarios/#scenario-yaml-anatomy).
+
+The refusal is per agent. In rook ui --local, the agent's card and its **Scenarios** tab show the message; other agents work as before. Saved runs are not affected.
+
+### `rook generate` exits 2 in CI {#generate-needs-total}
+
+Since 0.1.30, with nobody to approve its plan (CI, no terminal, or --yes), rook generate needs --total N, the most scenarios it may write. Without it, it stops before analysing or spending anything:
+
+```text
+headless generate needs --total N, or --replace with nothing else (it writes only those): nobody can approve the plan here, so --total is the most it may write — nothing analysed or spent
+```
+
+Add --total. --replace <ids> with nothing else, and --resume <plan-id>, need none. For generate, exit 2 also covers a flag value it refuses, no active agent, and a run it could not finish; it never means a scenario failed. See [Exit Codes](/support/docs/agent-assurance-command-reference/#exit-codes).
 
 ### Nothing matched a selector
 
@@ -222,11 +250,11 @@ non_functional scenarios, including token_economy, are coming soon and are exclu
 
 ### Generated scenarios are marked not executable
 
-A scenario with executable: false was kept so you can see what generation attempted. Its skip_reason names the problem. Reasons from Rook's own validation start with coverage gap: (no runnable check was possible), invalid scenario:, or invalid red-team scenario:; the scenario checker writes plain sentences, often a precondition the profile cannot establish, such as a ticket that must already exist. Fix the profile capability or edit the scenario, then regenerate or rerun.
+Since 0.1.30, generation saves only scenarios that pass its checks. One a writer got wrong is not saved: generate prints a line for it, and rook generate --json lists it under dropped with a code such as invalid_shape, duplicate, invented_value, copied_secret, contradiction, or wrong_feature. An attack pattern that got no runnable attack is recorded in the agent's coverage-gaps.yaml. Whether a saved scenario can run is worked out for the active profile each time it is listed or run; rook scenarios list gives the reason. A file written before 0.1.30 with executable: false and a coverage gap: reason is a placeholder: rook migrate moves its reason to coverage-gaps.yaml and deletes it.
 
 ### Only two scenarios of an attack pattern ran
 
-A run selects at most two scenarios per attack pattern unless you name them with --only. The rest are listed as skipped with the reason pattern <id> already has 2 candidates in this run.
+A run selects at most two scenarios per attack pattern unless you name them with --only. The rest are listed as skipped with the reason pattern <id> already has 2 candidates in this run. Since 0.1.30, rook scenarios list marks those attacks with capped: before a run and does not count them as runnable.
 
 ### Sync stops before uploading
 
@@ -263,6 +291,8 @@ Inspect the CLI outcome, run.yaml plan and phases, report.yaml totals, and each 
 ### Why is Unable to Verify not Fail?
 
 It means Rook did not have evidence to decide. Marking it Fail would claim the agent violated a criterion that the harness never observed. Improve observation, then rerun.
+
+Since 0.1.22, each Unable to Verify result names its reason, such as an agent timeout, an unreachable agent, or a judge fault, and `rook run` groups these results by who needs to act: the agent, Rook, or the scenario. Fix the part the group names before you rerun.
 
 ### The agent says it created something, but Rook cannot verify it
 
@@ -310,11 +340,11 @@ For missing hosted projects, runs, or inconsistent summary percentages, use the 
 
 The local UI reads the workspace and selected project on this machine; the hosted UI reads uploaded records. For a missing local run, confirm the original workspace and that its run directory is present. Opening a hosted record does not download it locally.
 
-For a missing hosted run, check `ROOK_ENV`, browser identity, and outstanding normal-run uploads with `rook runs sync`. A `--test` run deliberately keeps its evidence local. Since 0.1.20, if the agent has been synchronized, its hosted **Runs** tab lists the run under **Test runs**, without its detail. Neither UI can recover evidence that was never written. See [how to navigate each UI](/support/docs/rook-web-ui/#choose-your-ui) before rerunning a target that may already have changed state.
+For a missing hosted run, check `ROOK_ENV`, browser identity, and outstanding normal-run uploads with `rook runs sync`. A `--local` run (named `--test` before 0.1.29) deliberately keeps its evidence local. Since 0.1.20, if the agent has been synchronized, its hosted **Runs** tab lists the run under **Local runs** (**Test runs** before 0.1.29), without its detail. Neither UI can recover evidence that was never written. See [how to navigate each UI](/support/docs/rook-web-ui/#choose-your-ui) before rerunning a target that may already have changed state.
 
 #### Local UI: Check What Was Written {#local-ui-example}
 
-On a run's scenario result, open **Evidence** and choose **Request**, **Response**, **Verdict**, or **Artefacts**. This saved CommerceCare demo has collect and judge artifacts. The drawer does not list the full workspace: inspect `hooks.json`, `snapshot.yaml`, and nested records in the [original run directory](/support/docs/rook-workspace-files/) when needed. A missing upload does not mean the target was never invoked. For older layouts, stale bookmarks, or missing viewer assets, see [local UI troubleshooting](/support/docs/rook-web-ui/#earlier-local-ui).
+On a run's scenario result, open **Evidence** and choose **Request**, **Response**, **Verdict**, or **Artefacts**. This saved CommerceCare demo has collect and judge artifacts. The drawer does not list the full workspace: inspect `snapshot.yaml`, and any files the drawer says it left out, in the [original run directory](/support/docs/rook-workspace-files/) when needed. A missing upload does not mean the target was never invoked. For older layouts, stale bookmarks, or missing viewer assets, see [local UI troubleshooting](/support/docs/rook-web-ui/#earlier-local-ui).
 
 #### Hosted Web UI: Check What Was Uploaded {#hosted-ui-example}
 

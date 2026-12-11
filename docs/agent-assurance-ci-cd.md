@@ -4,7 +4,7 @@ toc_max_heading_level: 2
 title: Run Agent Assurance in CI/CD
 hide_title: false
 sidebar_label: CI/CD and Automation
-description: Run Rook 0.1.26 in CI with environment credentials, pinned public installation, explicit permissions, completion checks, and preserved evidence.
+description: Run Rook 0.1.30 in CI with environment credentials, pinned public installation, explicit permissions, completion checks, and preserved evidence.
 keywords:
   - rook ci cd
   - ai agent testing github actions
@@ -34,7 +34,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/agent-assurance-ci-cd/"
     },
     "headline": "Run Agent Assurance in CI/CD",
-    "description": "Run Rook 0.1.26 in CI with environment credentials, pinned public installation, explicit permissions, completion checks, and preserved evidence.",
+    "description": "Run Rook 0.1.30 in CI with environment credentials, pinned public installation, explicit permissions, completion checks, and preserved evidence.",
     "url": "https://www.testmuai.com/support/docs/agent-assurance-ci-cd/",
     "image": {
       "@type": "ImageObject",
@@ -84,7 +84,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 
 Use CI only after the same agent, profile, and scenarios work locally. Commit reviewed definitions and hook scripts; keep model-driven discovery and generation separate from the release gate.
 
-This recipe targets **Rook 0.1.26**. It runs an explicit suite, preserves evidence, and checks completion and verdict counts instead of interpreting a successful CLI process as a successful agent test.
+This recipe targets **Rook 0.1.30**. It runs an explicit suite, preserves evidence, and checks completion and verdict counts instead of interpreting a successful CLI process as a successful agent test.
 
 <GithubSamplesCard />
 
@@ -169,7 +169,7 @@ The [public skill's general CI recipe](https://github.com/LambdaTest/rook/blob/m
 ## Prepare a Reviewed Suite
 
 1. Select the correct environment, project, and agent.
-2. Explore, author a profile, generate scenarios, and prove one safe run locally.
+2. Explore, author a profile, generate scenarios, and prove one safe run locally. If the scenarios were written before 0.1.30, run <code>rook migrate</code> first and commit the converted files: 0.1.30 reads only <code>rook.scenario.v1</code> files, and <code>rook sync</code> and <code>rook run</code> stop on any other.
 3. Review the profile hooks and every selected scenario, including their live side effects.
 4. Commit the project definition, scenarios, profiles, and scripts without secrets.
 5. Provide isolated fixtures and a reachable staging target on the runner.
@@ -182,20 +182,33 @@ Do not run untrusted pull-request hook scripts with repository secrets. Use a re
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/LambdaTest/rook/main/install.sh \
-  | bash -s -- --version 0.1.26 --dir "$RUNNER_TEMP/rook-bin"
+  | bash -s -- --version 0.1.30 --dir "$RUNNER_TEMP/rook-bin"
 export PATH="$RUNNER_TEMP/rook-bin:$PATH"
 rook --version
 ```
 
 <code>RUNNER_TEMP</code> is a GitHub Actions runner variable. On another CI platform, substitute its job-specific temporary directory. The installer uses public releases and verifies their SHA-256 checksums; no source-repository token is required.
 
-See [release notes](https://github.com/LambdaTest/rook/releases/tag/v0.1.26) before changing the pin.
+See [release notes](https://github.com/LambdaTest/rook/releases/tag/v0.1.30) before changing the pin. Before a job uses 0.1.30, convert the reviewed scenario files with <code>rook migrate</code> and commit them; an older file stops <code>rook sync</code> with exit 1 and a message that names it.
 
 A runner behind an egress allowlist must reach the Rook hosts listed in [Network Hosts](/support/docs/agent-assurance-technical-security/#network-hosts), plus GitHub release assets for the installer.
 
+### Upgrade a Pipeline to 0.1.30 {#upgrade-to-0-1-30}
+
+Rook 0.1.30 reads only `rook.scenario.v1` scenario files. A pipeline that installs Rook without a pinned version picks up 0.1.30 on its next run and stops at `rook sync` or `rook run` until the scenario files are converted. Upgrade in this order:
+
+1. Pin the Rook version the pipeline installs, so a new release cannot change a job you did not review.
+2. On your own machine, with Rook 0.1.30, run `rook migrate` in the agent workspace and answer `yes`.
+3. Review the diff. `rook migrate` can change what a scenario tests: it can add an acceptance criterion taken from an older field, and it can exclude a scenario and record why in `excluded_reason`. A pass rate can move on the same agent after conversion.
+4. Commit the converted files, then move the pin to 0.1.30.
+
+Do not convert inside the pipeline. With nobody to answer, plain `rook migrate` writes nothing, prints `nothing written — nobody to ask; rook migrate --yes writes them`, and exits `0`, so the next step still stops on the old files. `rook migrate --yes` does write them, but it puts unreviewed changes to your scenarios into a release gate.
+
+If the pipeline also generates scenarios, add `--total <n>` to `rook generate`; see [Separate Generation From the Gate](#separate-generation-from-the-gate).
+
 ## Authenticate Without a Browser
 
-Provide <code>LT_USERNAME</code> and <code>LT_ACCESS_KEY</code> from your CI secret manager. Rook 0.1.26 accepts this pair for unattended authentication; a copied personal OAuth credential directory is not required.
+Provide <code>LT_USERNAME</code> and <code>LT_ACCESS_KEY</code> from your CI secret manager. Rook 0.1.30 accepts this pair for unattended authentication; a copied personal OAuth credential directory is not required.
 
 ```bash
 export ROOK_ENV=prod
@@ -222,7 +235,7 @@ rook sync
 
 Replace the IDs with your reviewed project and local agent. Do not use the retired <code>--entity</code> flag.
 
-A normal run needs a synchronized version. An intentional <code>--test</code> run stays off the shared timeline and should not be substituted silently when sync fails. <code>rook sync</code> exits 1 when the plan has no Rook cloud (since 0.1.13) and when Rook's service does not answer for every agent it sent (since 0.1.12); either stops the job before the run.
+A normal run needs a synchronized version. An intentional <code>--local</code> run (named <code>--test</code> before 0.1.29) stays off the shared timeline and should not be substituted silently when sync fails. <code>rook sync</code> exits 1 when the plan has no Rook cloud (since 0.1.13) and when Rook's service does not answer for every agent it sent (since 0.1.12); either stops the job before the run.
 
 ## Authorize Only the Reviewed Work
 
@@ -332,4 +345,4 @@ rook explore . --force -- "focus on changed refund approval rules"
 rook generate --total 10 --class functional,adversarial -- "cover the changed rules"
 ```
 
-Review the resulting diff, test the profile, and sync before changing the required gate. Generation is model-backed and can spend credits; it is not a deterministic assertion step.
+Review the resulting diff, test the profile, and sync before changing the required gate. Generation is model-backed and can spend credits; it is not a deterministic assertion step. Since 0.1.30, <code>--total</code> is required here: with no terminal, <code>rook generate</code> refuses without it and exits 2 before analysing anything. For <code>generate</code>, exit 2 means it refused the request or could not finish it, not that a scenario failed. Add <code>--json</code> to get one result object with <code>ok</code>, <code>code</code>, and <code>reason</code>.
