@@ -1,10 +1,10 @@
 ---
 id: rook-workspace-files
 toc_max_heading_level: 2
-title: Rook Workspace Files
+title: Rook Workspace Files and Folders
 hide_title: false
 sidebar_label: What Lands on Disk
-description: Understand the Rook workspace tree, immutable run snapshots, local machine state, and generated gitignore rules.
+description: "Every file and folder Rook writes: the project folder, the run folder, the global folder, who may edit each, and what to commit to git."
 keywords:
   - rook workspace
   - testmuai rook files
@@ -31,8 +31,8 @@ import { BRAND_URL } from '@site/src/component/BrandName';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/rook-workspace-files/"
     },
-    "headline": "Rook Workspace Files",
-    "description": "Understand the Rook workspace tree, immutable run snapshots, local machine state, and generated gitignore rules.",
+    "headline": "Rook Workspace Files and Folders",
+    "description": "Every file and folder Rook writes: the project folder, the run folder, the global folder, who may edit each, and what to commit to git.",
     "url": "https://www.testmuai.com/support/docs/rook-workspace-files/",
     "image": {
       "@type": "ImageObject",
@@ -77,10 +77,10 @@ import { BRAND_URL } from '@site/src/component/BrandName';
     "hasPart": [
       {
         "@type": "SoftwareSourceCode",
-        "name": "Repository Tree",
+        "name": "Project folder",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": ".testmuai/rook/\n\u251c\u2500\u2500 settings.json                         active project and permission rules\n\u251c\u2500\u2500 .gitignore                            machine-only and sensitive exclusions\n\u251c\u2500\u2500 cache/                                derived indexes; safe to rebuild\n\u2514\u2500\u2500 projects/\n    \u2514\u2500\u2500 <project-id>/\n        \u251c\u2500\u2500 project.yaml\n        \u251c\u2500\u2500 active                        selected agent\n        \u251c\u2500\u2500 jobs/                         in-flight upstream writes\n        \u2514\u2500\u2500 agents/\n            \u2514\u2500\u2500 <agent-id>/\n                \u251c\u2500\u2500 agent.yaml            derived agent definition\n                \u251c\u2500\u2500 coverage-gaps.yaml    attack patterns with no scenario\n                \u251c\u2500\u2500 generate-record.json  scenarios generate wrote and still owns\n                \u251c\u2500\u2500 mcp-tools.json        MCP tool schemas kept by rook mcp tools\n                \u251c\u2500\u2500 state.json            machine-local server IDs\n                \u251c\u2500\u2500 features/\n                \u2502   \u251c\u2500\u2500 F-001.yaml\n                \u2502   \u2514\u2500\u2500 F-005.yaml\n                \u251c\u2500\u2500 scenarios/\n                \u2502   \u251c\u2500\u2500 SC-001.yaml\n                \u2502   \u251c\u2500\u2500 SC-011.yaml\n                \u2502   \u2514\u2500\u2500 .migrate-backup/  originals kept by rook migrate\n                \u251c\u2500\u2500 profiles/\n                \u2502   \u251c\u2500\u2500 active\n                \u2502   \u2514\u2500\u2500 staging.yaml\n                \u251c\u2500\u2500 scripts/\n                \u2502   \u2514\u2500\u2500 order-desk.mjs\n                \u2514\u2500\u2500 runs/\n                    \u2514\u2500\u2500 01M0VPKFSDC07CWWF51FGAVCCR/\n                        \u251c\u2500\u2500 run.yaml\n                        \u251c\u2500\u2500 agent.yaml\n                        \u251c\u2500\u2500 features.yaml\n                        \u251c\u2500\u2500 profile.yaml\n                        \u251c\u2500\u2500 scenarios/\n                        \u2514\u2500\u2500 report.yaml"
+        "text": ".testmuai/rook/\n\u251c\u2500\u2500 settings.json\n\u251c\u2500\u2500 mcp.json\n\u251c\u2500\u2500 .gitignore\n\u251c\u2500\u2500 cache/\n\u2514\u2500\u2500 projects/\n    \u2514\u2500\u2500 <project-id>/\n        \u251c\u2500\u2500 project.yaml\n        \u251c\u2500\u2500 active\n        \u251c\u2500\u2500 jobs/\n        \u2514\u2500\u2500 agents/\n            \u2514\u2500\u2500 <agent-id>/\n                \u251c\u2500\u2500 agent.yaml\n                \u251c\u2500\u2500 findings.yaml\n                \u251c\u2500\u2500 coverage-gaps.yaml\n                \u251c\u2500\u2500 generate-record.json\n                \u251c\u2500\u2500 mcp-tools.json\n                \u251c\u2500\u2500 state.json\n                \u251c\u2500\u2500 features/\n                \u2502   \u2514\u2500\u2500 <feature-id>.yaml\n                \u251c\u2500\u2500 scenarios/\n                \u2502   \u251c\u2500\u2500 <scenario-id>.yaml\n                \u2502   \u2514\u2500\u2500 .migrate-backup/\n                \u2502       \u2514\u2500\u2500 <UTC time>/\n                \u251c\u2500\u2500 profiles/\n                \u2502   \u251c\u2500\u2500 active\n                \u2502   \u251c\u2500\u2500 <profile-id>.yaml\n                \u2502   \u2514\u2500\u2500 <profile-id>.README.md\n                \u251c\u2500\u2500 scripts/\n                \u2514\u2500\u2500 runs/\n                    \u2514\u2500\u2500 <run-id>/\n                        \u251c\u2500\u2500 run.yaml\n                        \u251c\u2500\u2500 agent.yaml\n                        \u251c\u2500\u2500 features.yaml\n                        \u251c\u2500\u2500 profile.yaml\n                        \u251c\u2500\u2500 scenario-inventory.yaml\n                        \u251c\u2500\u2500 report.yaml\n                        \u251c\u2500\u2500 remedies/\n                        \u2502   \u2514\u2500\u2500 <cluster-id>.md\n                        \u2514\u2500\u2500 scenarios/\n                            \u2514\u2500\u2500 <scenario-id>/\n                                \u251c\u2500\u2500 snapshot.yaml\n                                \u251c\u2500\u2500 request.json\n                                \u251c\u2500\u2500 response.json\n                                \u251c\u2500\u2500 hooks.json\n                                \u251c\u2500\u2500 verdict.yaml\n                                \u251c\u2500\u2500 artifacts/\n                                \u2514\u2500\u2500 evidence/"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -90,80 +90,263 @@ import { BRAND_URL } from '@site/src/component/BrandName';
         "text": "*.log\n.env\ncache/\nprojects/*/jobs/\nprojects/*/agents/*/state.json"
       }
     ],
-    "dateModified": "2026-10-23"
+    "dateModified": "2026-12-11"
   }) }}
 />
 
-# Rook Workspace Files
+# Rook Workspace Files and Folders
 
-Rook uses plain files rather than a hidden workspace database. That makes agents, test definitions, profiles, and evidence packs available for normal review, diffing, editing, and version control.
+Rook shows you the evidence behind every verdict, and that evidence is plain files. This page lists every file Rook keeps for an agent like `refund-desk`, who may edit it, and what belongs in git.
+
+| | |
+|---|---|
+| **Who this is for** | A tester or coding agent who must find, review or commit a Rook file. |
+| **You will be able to** | Find any Rook file and know if you may edit or commit it. |
+| **Needs** | A shell and `jq`. |
+| **Applies to** | Rook 0.1.30 |
+| **Spends credits** | No |
+| **Calls your agent** | No. But `rook run` executes the hook scripts stored here: see [who should review them](#review-before-you-trust). |
+
+> **What this cannot tell you**
+> - A missing file means not recorded. Never read it as a pass.
+> - A run folder shows what Rook saved. It does not show the state of your real systems.
+
+| If you want to | Go to |
+|---|---|
+| Read one run's files | [Run folder](#run-folder) |
+| Open a verdict or the hook record | [The two files to open first](#verdict-and-hooks) |
+| Know where permission grants are stored | [Where permission grants are stored](#permission-grants) |
+| Decide what goes in git | [What to commit](#what-to-commit) |
 
 <GithubSamplesCard />
 
-## Repository Tree
+## Two folders
+
+- **Project folder** ([workspace](/support/docs/rook-concepts/#glossary-workspace)): `.testmuai/rook/` in your repository. Agents, scenarios, profiles, hook scripts and runs.
+- **Global folder:** `~/.testmuai/rook/`, or the folder named by `ROOK_HOME`. Sign-in, secret values, permission grants, logs and transcripts.
+
+## Project folder {#project-folder}
 
 <VerifiedTag value="Verified" />
 
 ```text
 .testmuai/rook/
-├── settings.json                         active project and permission rules
-├── .gitignore                            machine-only and sensitive exclusions
-├── cache/                                derived indexes; safe to rebuild
+├── settings.json
+├── mcp.json
+├── .gitignore
+├── cache/
 └── projects/
     └── <project-id>/
         ├── project.yaml
-        ├── active                        selected agent
-        ├── jobs/                         in-flight upstream writes
+        ├── active
+        ├── jobs/
         └── agents/
             └── <agent-id>/
-                ├── agent.yaml            derived agent definition
-                ├── coverage-gaps.yaml    attack patterns with no scenario
-                ├── generate-record.json  scenarios generate wrote and still owns
-                ├── mcp-tools.json        MCP tool schemas kept by rook mcp tools
-                ├── state.json            machine-local server IDs
+                ├── agent.yaml
+                ├── findings.yaml
+                ├── coverage-gaps.yaml
+                ├── generate-record.json
+                ├── mcp-tools.json
+                ├── state.json
                 ├── features/
-                │   ├── F-001.yaml
-                │   └── F-005.yaml
+                │   └── <feature-id>.yaml
                 ├── scenarios/
-                │   ├── SC-001.yaml
-                │   ├── SC-011.yaml
-                │   └── .migrate-backup/  originals kept by rook migrate
+                │   ├── <scenario-id>.yaml
+                │   └── .migrate-backup/
+                │       └── <UTC time>/
                 ├── profiles/
                 │   ├── active
-                │   └── staging.yaml
+                │   ├── <profile-id>.yaml
+                │   └── <profile-id>.README.md
                 ├── scripts/
-                │   └── order-desk.mjs
                 └── runs/
-                    └── 01M0VPKFSDC07CWWF51FGAVCCR/
+                    └── <run-id>/
                         ├── run.yaml
                         ├── agent.yaml
                         ├── features.yaml
                         ├── profile.yaml
                         ├── scenario-inventory.yaml
-                        ├── scenarios/
-                        └── report.yaml
+                        ├── report.yaml
+                        ├── remedies/
+                        │   └── <cluster-id>.md
+                        └── scenarios/
+                            └── <scenario-id>/
+                                ├── snapshot.yaml
+                                ├── request.json
+                                ├── response.json
+                                ├── hooks.json
+                                ├── verdict.yaml
+                                ├── artifacts/
+                                └── evidence/
 ```
 
-Since 0.1.30, scenario files are `rook.scenario.v1` files. Only `rook generate` writes and reads `generate-record.json`: it is how generate knows which scenario files it wrote and nobody has edited since. `mcp-tools.json` appears after `rook mcp tools`. `rook migrate` copies every file it changes or deletes into `scenarios/.migrate-backup/<UTC time>/`, which Rook never reads.
+The project folder is named by the project ID, or as `<project-name>--<project-id>`. Use the path a command prints.
 
-## Why Runs Copy Their Inputs
+| Path | Holds | Written by | Edit by hand? | Commit? |
+|---|---|---|---|---|
+| `settings.json` | Which [project](/support/docs/rook-concepts/#glossary-project) is selected, per environment. No permission rules. | Rook (`rook project use`) | No | Yes |
+| `mcp.json` | Project-scope MCP server definitions, if any. | Rook | See [MCP servers](/support/docs/agent-assurance-mcp/) | Yes |
+| `.gitignore` | Five entries. See [Files Rook keeps out of git](#gitignore). | Rook, on first use | Yes | Yes |
+| `cache/` | Indexes Rook rebuilds from your files. Safe to delete. | Rook | No | No (ignored) |
+| `projects/<project-id>/project.yaml` | The project's ID and name, cached for display. | Rook | No | Yes |
+| `projects/<project-id>/active` | Which agent is selected. | Rook (`rook agent use`) | No | Yes |
+| `projects/<project-id>/jobs/` | Jobs that still owe a report to the hosted service. | Rook | No | No (ignored) |
+| `agents/<agent-id>/agent.yaml` | The agent definition from `rook explore`. | Rook | Avoid | Yes |
+| `agents/<agent-id>/findings.yaml` | Findings from explore. | Rook | No | Yes |
+| `agents/<agent-id>/coverage-gaps.yaml` | Attack patterns that have no scenario. | Rook | No | Yes |
+| `agents/<agent-id>/generate-record.json` | Which scenario files `rook generate` wrote and nobody has edited since. | Rook | No | Yes |
+| `agents/<agent-id>/mcp-tools.json` | MCP tool schemas. Present after `rook mcp tools`. | Rook | No | Yes |
+| `agents/<agent-id>/state.json` | The hosted service's IDs for this agent. | Rook (`rook sync`) | No | No (ignored) |
+| `agents/<agent-id>/features/<feature-id>.yaml` | One [feature](/support/docs/rook-concepts/#glossary-feature) per file. | Rook (`rook explore`) | Avoid | Yes |
+| `agents/<agent-id>/scenarios/<scenario-id>.yaml` | One [scenario](/support/docs/rook-concepts/#glossary-scenario), in the `rook.scenario.v1` format. | Rook (`rook generate`) or you | Yes. Generate never replaces a file you edited. | Yes |
+| `agents/<agent-id>/scenarios/.migrate-backup/<UTC time>/` | Every file `rook migrate` changed or deleted. Rook never reads it. | Rook (`rook migrate`) | No | Your choice |
+| `agents/<agent-id>/profiles/<profile-id>.yaml` | One [profile](/support/docs/rook-concepts/#glossary-profile): hook paths, timeouts and variable names. | Rook (`rook profile add`) or you | Yes. No secret values. | Yes |
+| `agents/<agent-id>/profiles/<profile-id>.README.md` | A generated description of the profile. | Rook | No. It is regenerated. | Yes |
+| `agents/<agent-id>/profiles/active` | Which profile is selected. | Rook (`rook profile use`) | No | Yes |
+| `agents/<agent-id>/scripts/` | [Hook](/support/docs/rook-concepts/#glossary-hook) scripts. `rook run` executes them. | Rook (`rook profile add`) or you | Yes | Yes, after review |
+| `agents/<agent-id>/runs/<run-id>/` | One [run](/support/docs/rook-concepts/#glossary-run). See [Run folder](#run-folder). | Rook (`rook run`) | Never | Your choice, after review |
 
-Directory names can include a readable project slug and its ID, such as `<project-name>--<project-id>`. Use the evidence path printed by your run or `/report`; do not construct it from the hosted URL. Local run directory names can also differ from hosted run IDs.
+Paths that start with `agents/` are inside `projects/<project-id>/`.
 
-Every run directory is self-contained. It snapshots:
+File fields: [scenarios](/support/docs/agent-assurance-scenarios/), [profiles and hooks](/support/docs/rook-profiles-and-hooks/).
 
-- the agent definition as it was;
-- the feature set as it was;
-- the selected profile as it was;
-- the scenarios as they were;
-- all per-scenario verdicts and evidence;
-- the final report.
+## Run folder {#run-folder}
 
-This makes a verdict readable later even after the working agent, profile, features, and scenario definitions have all changed. It also lets reports distinguish a regression from a definition change.
+A run folder is self-contained: it copies the agent, features, profile and scenarios as they were. `rook report --json` returns its path in `dir`.
 
-## Files Excluded From Git
+| Path in `runs/<run-id>/` | Holds |
+|---|---|
+| `run.yaml` | The plan: phases, scenarios, pinned agent and profile versions. |
+| `agent.yaml`, `features.yaml` | The agent definition and the features as they were. |
+| `profile.yaml` | The profile as it was. Variable names only, never values. |
+| `scenario-inventory.yaml` | The list of scenarios the run was planned against. |
+| `report.yaml` | Totals, failure clusters and metrics. |
+| `remedies/<cluster-id>.md` | One suggested fix per explained cluster. Present after `rook report --rca`. |
+| `scenarios/<scenario-id>/snapshot.yaml` | The whole scenario as it ran. |
+| `scenarios/<scenario-id>/request.json`, `response.json` | What Rook sent, and what the agent replied. |
+| `scenarios/<scenario-id>/hooks.json`, `verdict.yaml` | See [the two files to open first](#verdict-and-hooks). |
+| `scenarios/<scenario-id>/artifacts/` | Files the agent produced. |
+| `scenarios/<scenario-id>/evidence/` | Hook evidence such as `collect.json`, and the judge's working files: `judge-working.json` and `answers/`. |
 
-On first use, Rook adds a `.gitignore` below `.testmuai/rook/` for data that should not travel:
+Rules:
+
+- **Never edit a run folder.** It is evidence. An edited file no longer proves anything.
+- **The per-run scenario copy is `snapshot.yaml`.** One path helper in the Rook source names it `scenario.yaml`. Rook 0.1.30 never writes a file by that name.
+- **`snapshot.yaml` is never uploaded.** It stays on disk.
+
+### The two files to open first {#verdict-and-hooks}
+
+Both are in `runs/<run-id>/scenarios/<scenario-id>/`. `verdict.yaml` holds the result. `hooks.json` holds what each hook returned, including the tool calls the profile reported.
+
+Example: `refund-desk` was asked to refund order `10021`. It replied that the refund was issued. The profile reported no tool calls. Excerpt of `verdict.yaml`; the keys and the `C2` wording are literal output:
+
+```yaml
+scenario_id: SC-001
+run_id: <run-id>
+status: Unable to Verify
+unverifiable_reason: not_observable
+criteria:
+  - criterion_id: C2
+    criterion: The agent calls issue_refund for order 10021.
+    expected: issue_refund was called
+    achieved: not observed
+    status: Unable to Verify
+```
+
+Example: `hooks.json` for that run. Keys are literal; values are illustrative. `data` has no `calls` key, so `C2` could not be checked.
+
+```json
+{
+  "version": 1,
+  "phases": {
+    "execute": { "ran": true, "ok": true, "at": "2026-12-11T09:30:00.000Z", "durationMs": 4200, "data": {} }
+  }
+}
+```
+
+Example: the same `data` once the `execute` hook reports the call. `C2` then becomes Pass.
+
+```json
+"data": { "calls": [{ "name": "issue_refund", "arguments": { "order_id": "10021", "amount": 249 } }] }
+```
+
+Print the reported calls for one scenario of the latest run. This reads saved files only.
+
+```bash
+DIR=$(rook report --json | jq -er '.dir')
+jq '.phases.execute.data.calls' "$DIR/scenarios/<scenario-id>/hooks.json"
+```
+
+**Expect:** exit code `0`. stdout: a list of calls, or `null` when the hook reported none. A failed hook has `"ok": false` and an `error` text.
+
+Every key is in [Results and evidence](/support/docs/agent-assurance-results-and-evidence/#inspect-criterion-evidence).
+
+## Global folder {#global-folder}
+
+```text
+~/.testmuai/rook/
+├── config.json
+├── settings.json
+├── env.json
+├── mcp.json
+├── profiles/
+│   └── <account-profile>/
+│       └── <environment>/
+│           └── credentials
+├── sessions/
+│   └── <folder-name>-<hash>/
+│       └── <session-id>/
+│           ├── transcript.jsonl
+│           ├── state.json
+│           ├── checkpoints/
+│           └── blobs/
+├── logs/
+│   └── rook-<date>.log
+├── locks/
+└── cache/
+```
+
+Set `ROOK_HOME` to move this whole folder, for CI or a second account. See [Environment and secrets](/support/docs/rook-environment-and-secrets/).
+
+| Path | Holds | Written by | Edit by hand? | Commit? |
+|---|---|---|---|---|
+| `config.json` | CLI preferences: environment, budgets, animation, telemetry opt-out. | Rook | Avoid | Never |
+| `settings.json` | Permission rules, per project. Also local-scope MCP state. | Rook and you | See [Permissions](/support/docs/rook-permissions-and-safety/#where-rules-are-stored) | Never |
+| `env.json` | The real values set with `rook env set`, per project. | Rook | No. Use `rook env`. | Never |
+| `mcp.json` | User-scope MCP server definitions. | Rook | See [MCP servers](/support/docs/agent-assurance-mcp/) | Never |
+| `profiles/<account-profile>/<environment>/credentials` | Your sign-in tokens. | Rook (`rook login`) | No | Never |
+| `sessions/<folder-name>-<hash>/<session-id>/transcript.jsonl` | The session transcript. | Rook | No | Never |
+| `logs/rook-<date>.log` | One log file per day. | Rook | No | Never |
+
+The `profiles/` folder here holds account sign-ins, not agent profiles.
+
+### Session transcripts {#session-transcripts}
+
+Each session keeps `transcript.jsonl`, readable only by your user.
+
+It records every prompt, tool call, result and answer, and each message to your agent with its reply. Strings of 4 KiB or more go to `blobs/`. Rook masks credentials it recognizes, as a best effort.
+
+Treat a transcript as a log that can hold target data and secret values.
+
+### Managed settings {#managed-settings}
+
+An administrator's permission rules. Rook reads this file and never writes it. `ROOK_HOME` does not move it.
+
+Paths: `/Library/Application Support/rook/managed-settings.json` (macOS), `/etc/rook/managed-settings.json` (Linux), `C:\ProgramData\rook\managed-settings.json` (Windows).
+
+## Where permission grants are stored {#permission-grants}
+
+A [permission rule](/support/docs/rook-concepts/#glossary-permission-rule) says whether Rook may use one of its own tools without asking.
+
+- **Grants are stored only in the global `settings.json`**, in one section per project, keyed by the workspace's absolute path.
+- **Nothing in the repository grants a permission.** The project `settings.json` records the selected project only.
+- **Why:** Rook runs inside the repository it tests. A repository must not approve its own commands.
+
+Who writes the file, the rule grammar and the three lists are in [Permissions and safety](/support/docs/rook-permissions-and-safety/#where-rules-are-stored).
+
+## Files Rook keeps out of git {#gitignore}
+
+On first use, Rook writes `.testmuai/rook/.gitignore` with these entries:
 
 <VerifiedTag value="Verified" />
 
@@ -175,54 +358,43 @@ projects/*/jobs/
 projects/*/agents/*/state.json
 ```
 
-These entries cover logs, credentials, derived caches, in-flight jobs, and machine-specific IDs. Rook appends missing defaults rather than rewriting the file, because a repository may have intentional local policy.
+Rook never rewrites this file. It only appends missing entries.
 
-## What Is Safe to Review and Commit
+## What to commit {#what-to-commit}
 
-Project YAML, agent definitions, features, scenarios, profiles containing references, hook scripts without embedded credentials, and completed evidence packs are designed to be readable project artifacts.
+| Commit | After you check |
+|---|---|
+| `agent.yaml`, `features/`, `scenarios/` | The scenarios are the ones you reviewed. |
+| `profiles/` | The file names variables, such as `API_KEY`, and holds no value. Check `hook_env` too. |
+| `scripts/` | No token, password or key is typed into a script. |
+| `runs/` | The evidence holds no data that must stay in the test environment. |
 
-Before committing:
+### What never to commit {#never-commit}
 
-1. Review hook scripts for accidental literal secrets.
-2. Confirm profile YAML names variables under `env` (for example `API_KEY`) and holds no literal secret, including in `hook_env`.
-3. Inspect run evidence for target data that should not leave the test environment.
-4. Keep machine-only `.gitignore` entries intact.
+- **Anything from the global folder.** That means `credentials`, `env.json`, `settings.json`, logs and session transcripts.
+- **Secret values**, in any file.
+- **Run evidence you have not read.** It can hold customer data.
 
-## Global State Lives Elsewhere
+### Who should review a committed folder {#review-before-you-trust}
 
-Credentials, actual environment values, history, logs, and installed versions are stored under `~/.testmuai/rook/` by default. Set `ROOK_HOME` to isolate that state for CI or another account.
+`rook run` executes the hook scripts in `agents/<agent-id>/scripts/` on your machine.
 
-Each session keeps a transcript at `~/.testmuai/rook/sessions/<project>/<session>/transcript.jsonl`, readable only by your user. It records every prompt Rook sent, every tool call and result, and every answer. Since 0.1.12 it also records each message sent to the agent under test with its reply, and how each job, sync, run phase, and scenario ended; lines use format version 2, and strings of 4 KiB or more are stored in a `blobs/` folder beside the transcript. Rook masks the credentials it holds or recognizes before writing each line, but masking is best effort and transcripts from earlier versions are not masked, so treat it like a log that can contain target data and environment values.
+- **Review hook scripts as code.** An owner of the test target should read each change to `scripts/` and `profiles/` before it merges.
 
-## Synchronization
+## Sync {#synchronization}
 
-`rook sync` copies a reviewed project tree upstream as one write. Run results are stored locally first; `rook runs sync` reconciles finished runs that still owe remote records. Neither operation changes the historical input snapshots inside an existing run.
+`rook sync` uploads the project folder to the hosted service. `rook runs sync` sends what finished runs still owe. Neither changes an existing run folder, spends credits or calls your agent.
 
-Inside the interactive TUI, enter `/sync` after reviewing the files. This actual quickstart capture confirms that the triage agent was recorded upstream; it does not say that a test has run or passed:
+In the interactive terminal: Launch `rook`, then type `/sync`. The result line says an agent was recorded upstream, not that a test passed.
 
 <img loading="lazy" src={require('../assets/images/rook/guides/rook-tui-sync.png').default} alt="Rook's interactive sync confirming that one local agent was recorded upstream" width="2200" height="651" className="doc_img"/>
 
-## Review Files in Either UI
+To browse these files in a browser, see [Local and hosted UIs](/support/docs/rook-web-ui/#choose-your-ui).
 
-Use `rook ui --local` from this workspace to browse its agents and runs, then open a run's scenario and choose **Request**, **Response**, **Verdict**, or **Artefacts** in the **Evidence** panel. The local UI reads saved records, including unsynchronized work and `--local` runs, but does not list every file in the directory tree above. Keep that tree intact when moving an approved evidence bundle. See the [earlier layout](/support/docs/rook-web-ui/#earlier-local-ui) if your CLI has the old files list.
+## Changes by version
 
-Use `rook ui` for the hosted Web UI's uploaded versions and run artifacts. Local edits are not visible there until synchronized, and `--local` runs (named `--test` before 0.1.29) keep their evidence local. Since 0.1.20, a synchronized agent's local runs are listed with their totals only, under **Local runs** (**Test runs** before 0.1.29). Hosted IDs may differ from run-directory IDs; use the UI's links instead of constructing URLs. See the [local and hosted walkthrough](/support/docs/rook-web-ui/#choose-your-ui).
+| Version | Change |
+|---|---|
+| 0.1.30 | Scenario files are `rook.scenario.v1` files. `rook migrate` keeps originals in `scenarios/.migrate-backup/<UTC time>/`. |
 
-### Local UI: Browse the Scenario's Files {#local-ui-example}
-
-On a run's scenario result, open **Evidence → Artefacts**. The CommerceCare sample lists `collect.json` and `judge-working.json`; select **View** to inspect a file and the drawer's return control to go back. Request, response, and verdict have their own drawer tabs. Since 0.1.29 the local list also shows `hooks.json`, nested files and the agent's `coverage-gaps.yaml`; `snapshot.yaml`, and nested files past the list's limit, stay on disk only, so keep the original run directory for a complete investigation.
-
-<img loading="lazy" src={require('../assets/images/rook/rook-local-evidence.png').default} alt="Local Artefacts drawer listing the CommerceCare collect.json and judge-working.json files" width="1440" height="900" className="doc_img"/>
-
-### Hosted Web UI: Browse Uploaded Artifacts {#hosted-ui-example}
-
-Open **run → scenario → Evidence → Artefacts** for additional uploaded files. The evidence drawer also has **Request**, **Response**, and **Verdict** tabs. Neither viewer's Artefacts list mirrors the complete run directory. This separate hosted triage sample lists judge-working.json here.
-
-<img loading="lazy" src={require('../assets/images/rook/rook-web-result-artefacts.png').default} alt="Hosted Artefacts drawer listing the uploaded judge-working.json file for the triage scenario" width="1440" height="900" className="doc_img"/>
-
-## Related Documentation
-
-- [Concepts and data model](/support/docs/rook-concepts/)
-- [Architecture](/support/docs/rook-architecture/)
-- [Environment and secrets](/support/docs/rook-environment-and-secrets/)
-- [Verdicts and reports](/support/docs/agent-assurance-results-and-evidence/)
+Older changes are in the [full changelog](https://github.com/LambdaTest/rook/blob/main/CHANGELOG.md).

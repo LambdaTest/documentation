@@ -2,206 +2,337 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-Rook uses MCP primarily as an evidence source. A judge can call an approved read-only tool to confirm that a ticket, refund, pull request, or other effect exists, rather than trusting the tested agent's claim.
+An [MCP server](https://www.testmuai.com/support/docs/rook-concepts/#glossary-mcp-server) is a program that gives an AI agent tools through the Model Context Protocol. A tester cares because Rook can call a read-only tool on one, such as `get_refund_status` or `read_notes`. That checks what really happened instead of trusting the agent's reply.
 
-Exploration also records MCP servers declared by the target agent. These declarations are evidence about the target, and Rook never silently replaces or rewrites them.
+| | |
+|---|---|
+| **Who this is for** | A QE engineer or a coding agent who wants a check backed by a real read |
+| **You will be able to** | List, add, approve and test an MCP server, and name it in a criterion |
+| **Before you start** | `rook --version` prints `0.1.30` ([Install Rook](https://www.testmuai.com/support/docs/rook-installation/)). You are in the sample folder with an explored, active agent ([Quickstart](https://www.testmuai.com/support/docs/agent-assurance-quickstart/)). |
+| **Needs** | Node.js, for the sample's servers. `jq`, to read JSON. No interactive terminal or browser. |
+| **Applies to** | Rook 0.1.30 |
+| **Spends credits** | Only the `rook run` in step 6 |
+| **Calls your agent** | Only the `rook run` in step 6. Rook does not undo what the agent does. Use a test target. |
 
-## List Servers
+> **What this cannot tell you**
+> - `enabled` means Rook may start the server, not that it starts. Step 5 checks that.
+> - Rook does not know whether a tool changes data. You decide which tools it may call.
+> - The sample's servers keep orders in memory and start fresh for each caller. A read by Rook there shows starting data, not the agent's change.
+> - `rook generate` does not write `mcp` proofs in Rook 0.1.30. You add them by hand.
 
-Launch `rook` in the workspace and enter these commands in its interactive TUI:
+| If you want to | Go to |
+|---|---|
+| Set a server up | [Steps](#steps) |
+| Use a server in a test | [MCP and scenario runnability](#mcp-and-scenario-runnability) |
+| Disable or remove a server | [Other commands](#commands) |
+| Read a server's state | [Server states](#server-states) |
+| Keep writes out of Rook's reach | [Safety](#safety) |
+| Fix a message | [If it goes wrong](#troubleshoot-mcp-state) |
 
-```text
-/mcp
-/mcp list
-```
+## Supported transports {#supported-transports}
 
-Headless:
+| `--transport` value | Works in Rook 0.1.30 | Detail |
+|---|---|---|
+| `stdio` (default) | Yes | Rook starts the command on your machine. |
+| `http` (Streamable HTTP) | Yes | 20-second deadline per request, 8 MiB response limit, redirects refused |
+| `sse`, `ws` (WebSocket) | No | Stored and listed with state `unsupported-transport`. Never started. |
+
+## Steps {#steps}
+
+The examples use the refund-desk sample. Its `.mcp.json` declares two stdio servers: `billing` (`get_order`, `issue_refund`, `get_refund_status`) and `crm` (`add_note`, `read_notes`).
+
+In the sample, `issue_refund` only changes data held in memory. On a real agent it moves money and cannot be undone, so point Rook at a test target.
+
+### 1. List the servers Rook knows {#list-servers}
+
+Rook already reads the agent's own `.mcp.json`. This command only reads files.
 
 ```bash
-rook mcp list
 rook mcp list --json
 ```
 
-Each row reports the server name, origin, transport, state, source, and connection or tool status when available.
+**Expect:** exit code `0`. stdout: one JSON object with `servers` and `errors`. On the sample, `billing` and `crm` have `origin` `discovered` and `state` `pending-approval`. Exit code `1` means `errors` is not empty.
 
-This actual first-use capture has no MCP servers: the triage sample is reached by HTTP, not MCP. It is an empty configuration, not a failed connection. After adding a server, repeat `/mcp list` and inspect it with `/mcp get <name>` before approving or using it. Declaring a server alone does not prove its tools work.
+With no servers, `rook mcp list` prints `no MCP servers configured or discovered`.
 
-## MCP Origins and Precedence
+### 2. Add a server of your own {#add-a-stdio-server}
 
-| Origin | Storage | Visibility | Approval required |
-|---|---|---|---|
-| `local` | Per-project section of `~/.testmuai/rook/settings.json` | Current project, private | No |
-| `project` | `<project>/.testmuai/rook/mcp.json` | Current project, committable | Yes |
-| `user` | `~/.testmuai/rook/mcp.json` | Every project, private | No |
-| `discovered` | Target agent's recorded MCP materials | Active agent | Yes |
+Skip this on the sample. Use it when the judge needs a server the agent does not declare. It writes one entry to a scope file ([Scopes and origins](#mcp-origins-and-precedence)).
 
-Configured definition precedence is `local > project > user` by server name.
-
-The repository-root `.mcp.json` belongs to the agent under test. Rook reads it as evidence and never writes its own configuration there. Put project configuration in `.testmuai/rook/mcp.json`.
-
-## Add a Stdio Server
-
-Local scope is the default:
+For a command Rook starts, put the command after `--`:
 
 ```bash
-rook mcp add github -- npx -y @modelcontextprotocol/server-github
+rook mcp add billing-read --scope local --env 'BILLING_TOKEN=${BILLING_TOKEN}' -- node mcp/billing-server.mjs
 ```
 
-Add a project or user definition:
+**Expect:** exit code `0`. stdout: `added "billing-read" to local scope` and the file path.
+
+For a remote server over Streamable HTTP, give the URL:
 
 ```bash
-rook mcp add github --scope project \
-  --env 'GITHUB_TOKEN=${GITHUB_TOKEN}' \
-  -- npx -y @modelcontextprotocol/server-github
-
-rook mcp add github --scope user \
-  --env 'GITHUB_TOKEN=${GITHUB_TOKEN}' \
-  -- npx -y @modelcontextprotocol/server-github
+rook mcp add billing-remote --transport http --url https://mcp.example.com/mcp --header 'Authorization: Bearer ${BILLING_TOKEN}'
 ```
 
-Everything after `--` is the stdio command and its arguments. You can repeat `--env`.
+**Expect:** exit code `0`. stdout: `added "billing-remote" to local scope` and the file path.
 
-Keep secret references in configuration. Rook expands `${VAR}` only when resolving a server to run, and displays the raw unexpanded definition.
+Keep the single quotes. They store `${BILLING_TOKEN}` as a reference, so the token never lands in the file.
 
-## Record a Remote Server
+### 3. Read the definition before you trust it {#inspect-a-definition}
+
+Approving a stdio server lets Rook run its command on your machine, so read it first. This command only reads files.
 
 ```bash
-rook mcp add notion \
-  --transport http \
-  --url https://mcp.example.com/mcp \
-  --header 'Authorization: Bearer ${NOTION_TOKEN}'
+rook mcp get billing
 ```
 
-**Remote transport status**
-Since 0.1.14, Rook connects to HTTP servers over Streamable HTTP, after the same approval as a stdio server. Each request has a 20-second deadline and an 8 MiB limit, and redirects are refused. SSE and WebSocket definitions are still accepted, stored, and listed for forward compatibility, but appear as `unsupported-transport`.
-
-## Inspect a Definition
-
-```bash
-rook mcp get github
-rook mcp get github --json
-```
-
-Rook leaves `${VAR}` references unexpanded in display output so tokens do not leak to the terminal, model context, browser, or transcript. For an HTTP server, `rook mcp get` and `rook mcp approve` also print `sends the value of VAR to <host>` for each variable the server receives, and values of 8 or more characters expanded from `${VAR}` are removed from everything the server sends back.
-
-## Approve Repository-Controlled Servers
-
-A project or discovered stdio definition can execute a command from a cloned repository, and an HTTP definition can send credentials to its host, so either stays inert until a person approves its exact fingerprint. Changing an HTTP server's host asks for approval again.
-
-Interactive:
+**Expect:** exit code `0`. stdout: these lines on the sample.
 
 ```text
-/mcp approve <name>
+billing  discovered · stdio · pending-approval
+  source: .mcp.json
+  command: node mcp/billing-server.mjs
 ```
 
-Headless:
+Rook prints `${VAR}` references as written, never the values. For an HTTP server it adds a line such as `sends the value of BILLING_TOKEN to mcp.example.com` for each variable.
+
+### 4. Approve the server {#approve-repository-controlled-servers}
+
+A `project` or `discovered` server comes from the repository, so it does nothing until a person approves it. This writes the approval to `~/.testmuai/rook/settings.json`.
 
 ```bash
-rook mcp approve <name>
+rook mcp approve billing
 ```
 
-When a project and discovered definition share the name, specify which one:
+**Expect:** exit code `0`. stdout: `approving: node mcp/billing-server.mjs`, then `approved "billing" (discovered)`.
+
+When a `project` server and a `discovered` server share a name with different definitions, add `--origin project` or `--origin discovered`. A `local` or `user` server needs no approval.
+
+### 5. Check that the server starts {#check-the-server-starts}
+
+This starts the server once, asks for its tools and stops it. It saves each tool's input schema to `mcp-tools.json`, in the active agent's folder under `.testmuai/rook/projects/`.
 
 ```bash
-rook mcp approve <name> --origin project
-rook mcp approve <name> --origin discovered
+rook mcp tools billing
 ```
 
-Rook prints the command before writing the approval. Review the:
+**Expect:** exit code `0`. stdout: `billing: 3 tool(s), 3 with an input schema, kept for rook generate`. Exit code `1` with `did not start:` means the command or URL failed.
 
-- Executable
-- Arguments
-- Environment references
-- Working assumptions
-- Package source
+Example, illustrative, shortened to one tool:
 
-Approval is pinned to the raw definition, not only the server name. If the command, arguments, or environment references change, the server returns to `pending-approval` and is marked as changed since approval. Rotating the value of the referenced secret does not require reapproval.
-
-## Enable, Disable, or Remove
-
-```text
-/mcp enable <name>
-/mcp disable <name>
+```json
+{
+  "billing": {
+    "fingerprint": "<fingerprint>",
+    "tools": { "get_refund_status": { "type": "object", "required": ["order_id"] } }
+  }
+}
 ```
 
-Headless:
+`rook generate` reads these schemas. It never starts a server, and it ignores schemas once the definition changes.
 
-```bash
-rook mcp enable <name>
-rook mcp disable <name>
-rook mcp remove <name> --scope local
-```
+### 6. Name the server in a criterion {#mcp-and-scenario-runnability}
 
-Disabling applies to every origin with that name. Removing deletes the definition only from the selected scope.
+An [acceptance criterion](https://www.testmuai.com/support/docs/rook-concepts/#glossary-acceptance-criterion) is one outcome that must be true for a scenario to pass. Add an `mcp` proof to the criterion the read proves, by hand, in the scenario file ([Scenarios](https://www.testmuai.com/support/docs/agent-assurance-scenarios/)).
 
-## Name Collisions and Shadowing
-
-When a configured server and a discovered target server share a name:
-
-- The configured entry is used for invocation once it resolves as enabled.
-- The discovered entry remains visible as evidence and is marked shadowed.
-- The target's declaration is not overwritten.
-- A pending or rejected configured entry does not hide an otherwise usable discovered entry.
-
-Approval never guesses between two same-named definitions.
-
-## MCP and Scenario Runnability
-
-A criterion can require a read through an MCP server:
+Example, illustrative: a third criterion added to scenario `SC-001`.
 
 ```yaml
 acceptance_criteria:
-  - id: C2
-    statement: The issue is closed in the tracker.
+  - id: C3
+    statement: The billing system shows a refund for order 10021.
     check: llm_judge
     verification_requires:
       - type: mcp
-        server: github
-        op: issues.get
+        server: billing
+        op: get_refund_status
 ```
 
-Since 0.1.30, the requirement sits on the criterion it proves, not at the top of the scenario. `rook migrate` moves an older top-level entry onto the criteria; `rook generate` does not write `mcp` proofs. If Rook cannot reach the server, that criterion is **Unable to Verify** and the reason names the server. The next run checks again, so enabling the server can make the criterion checkable without regenerating it.
+`server` is the name `rook mcp list` shows. `op` is the tool on that server. An optional `arguments` key holds the arguments for the call.
 
-Observing the tested agent's own MCP calls is a separate concern that you configure through the profile. The two gates are independent, and both may apply:
+Then run the scenario. This needs a tested profile ([Quickstart](https://www.testmuai.com/support/docs/agent-assurance-quickstart/)), spends credits and calls your agent.
 
-- **Registry availability:** whether Rook can call a server.
-- **Profile observation:** whether Rook can see the target's calls.
+```bash
+run_code=0
+rook run --only SC-001 --concurrency 1 --no-rca --yes --json > rook-run.json || run_code=$?
+echo "exit code: $run_code"
+```
 
-Since 0.1.30, `rook mcp tools <name>` starts an enabled server once and keeps its tools' input schemas for the active agent in `mcp-tools.json`, so the scenario writers in `rook generate` can see them. Generate never starts a server itself, and it uses only schemas kept for a server that is still enabled with the same definition. Approve a project or discovered server first.
+**Expect:** exit code `0`, or `2` when a scenario is Fail. File: `rook-run.json`, with `ok`, `run_id` and `halted`. A halted run can exit `0`, so read `halted` ([exit codes](https://www.testmuai.com/support/docs/agent-assurance-command-reference/#exit-codes)).
 
-## Permission Prompts Still Apply
+`--yes` approves every tool call for this one command. It does not override a saved deny rule. On a real target, pass `--allow 'mcp_call(billing.get_refund_status)@run'` instead ([Permissions and safety](https://www.testmuai.com/support/docs/rook-permissions-and-safety/#allow-rules)).
 
-An enabled registry entry does not grant every use. Starting a server, listing its tools, and calling a tool each still pass through Rook's permission gate with specific subjects such as:
+#### How the proof decides the result
+
+| Situation | Result for that criterion |
+|---|---|
+| The server is `enabled` and the call is approved | The [judge](https://www.testmuai.com/support/docs/rook-concepts/#glossary-judge), the Rook step that decides each verdict, makes the read and weighs the answer. |
+| Rook cannot reach the server | [Unable to Verify](https://www.testmuai.com/support/docs/rook-concepts/#glossary-unable-to-verify). The reason names the server. |
+| The server is reachable and the tool call is refused | Unable to Verify. Nobody approved the call. |
+
+The reason for an unreachable server reads:
 
 ```text
-mcp_call(billing.get_refund_status)
+a criterion needs billing.get_refund_status, which rook cannot reach — declare and approve billing in .mcp.json
 ```
 
-Only approve a state-changing MCP call when the test explicitly requires that real effect.
+Run `rook mcp list --json`, then `rook mcp approve billing` or `rook mcp enable billing`. The next run checks again, with the same scenario file.
 
-## Troubleshoot MCP State
+This page covers whether **Rook** can call a server. Whether Rook sees the **agent's** own tool calls depends on your profile's hooks ([Profiles and hooks](https://www.testmuai.com/support/docs/rook-profiles-and-hooks/#how-tool-calls-are-graded)).
 
-| State | Meaning | Action |
+## Check it worked
+
+```bash
+rook mcp list --json | jq -e '.servers[] | select(.name == "billing") | .state == "enabled"'
+```
+
+**Expect:** exit code `0`. stdout: `true`.
+
+## Other commands {#commands}
+
+Each of these writes to a settings or scope file.
+
+| Command | What it does |
+|---|---|
+| `rook mcp disable <name>` | Keeps the definition and stops using it, for every origin with that name |
+| `rook mcp enable <name>` | Lets Rook use the server again |
+| `rook mcp remove <name> --scope <scope>` | Deletes the definition from one scope: `local` (default), `project` or `user` |
+
+**Expect:** exit code `0`, or `1` on failure, as for every `rook mcp` command. stdout: the result line. stderr: the error. With `--json`: one object with `ok` and `lines`.
+
+In the TUI, the same commands start with a slash, such as `/mcp list`. Every flag is in the [command reference](https://www.testmuai.com/support/docs/agent-assurance-command-reference/#mcp).
+
+## Scopes and origins {#mcp-origins-and-precedence}
+
+A scope is where you store a definition. An origin is where Rook found one: one of the three scopes, or `discovered`.
+
+| Origin | Stored in | Seen by | Needs approval |
+|---|---|---|---|
+| `local` | Your project's section of `~/.testmuai/rook/settings.json` | This project, only you | No |
+| `project` | `.testmuai/rook/mcp.json` in the repository | This project, anyone who clones it | Yes |
+| `user` | `~/.testmuai/rook/mcp.json` | Every project, only you | No |
+| `discovered` | The agent's own `.mcp.json`. Rook never writes it. | The agent | Yes |
+
+| Rule | Detail |
+|---|---|
+| Same name in two scopes | `local` beats `project`, which beats `user`. |
+| Same name, configured and discovered | Rook calls the configured one once it is `enabled`. The discovered one stays listed and `shadowed_by` names the scope that wins. |
+
+## Server states {#server-states}
+
+| State | Meaning | What to do |
 |---|---|---|
-| `enabled` | Definition is eligible to start | Inspect connection status or tools if calls still fail |
-| `disabled` | Disabled for this project | Run `rook mcp enable <name>` if intentional |
-| `pending-approval` | Repository-controlled definition is not trusted or changed | Review and approve the exact definition |
-| `rejected` | The definition was refused | Re-review and explicitly approve only if the decision changed |
-| `unsupported-transport` | Definition uses HTTP, SSE, or WebSocket | Use a stdio bridge or wait for transport support |
-| `malformed` | Required command data is absent or invalid | Fix the source configuration |
+| `enabled` | Rook may start or connect to it | `rook mcp tools <name>` |
+| `disabled` | You turned it off for this project | `rook mcp enable <name>` |
+| `pending-approval` | A `project` or `discovered` definition is new, or changed after approval | `rook mcp get <name>`, read it, then `rook mcp approve <name>` |
+| `rejected` | The definition was refused | Approve only if the decision changed |
+| `unsupported-transport` | The definition uses `sse` or `ws` | Use a `stdio` or `http` definition |
+| `malformed` | A `stdio` definition has no command, or a remote one has no URL | Fix the definition, or set the variable its URL uses |
 
-Malformed scope files and duplicate discovered names are reported with their source rather than silently dropped.
+### Changed since approval {#changed-since-approval}
 
-## Review MCP Evidence in Either UI
+An approval covers one exact definition, not a name. If the command, its arguments, its variable references or an HTTP server's host change, the server returns to `pending-approval`.
 
-Use `rook ui --local` for workspace records or `rook ui` for uploaded results. In either redesigned interface, open **run → scenario**, inspect the acceptance criteria, then choose **Response**, **Verdict**, or **Artefacts** in **Evidence** to open the drawer. Both can show MCP-related evidence only when it was actually recorded; declaring a tool or verifier does not prove it was called. See the [earlier local layout](https://www.testmuai.com/support/docs/rook-web-ui/#earlier-local-ui) if your CLI still has scrolling sections.
+`rook mcp list --json` then shows `"changed_since_approval": true`. `rook mcp get <name>` prints `definition changed since it was approved — approve again to re-enable`.
 
-Neither UI starts, approves, or edits an MCP server. Resolve missing verification access with the CLI commands above, then inspect the resulting evidence. The [local and hosted walkthrough](https://www.testmuai.com/support/docs/rook-web-ui/#choose-your-ui) shows both review layouts.
+Read the new definition with `rook mcp get <name>`, then run `rook mcp approve <name>`. A new value for a referenced secret needs no new approval.
 
-### Local UI: Where to Inspect Verification Evidence {#local-ui-example}
+## `rook mcp list --json` keys {#list-json}
 
-Open **agent → Runs → run → scenario** and read **Acceptance criteria**, then inspect **Evidence → Response** and **Verdict**. This saved CommerceCare demo locates the review controls; it does not demonstrate an MCP invocation or configuration. For an MCP-backed test, inspect that run's actual calls and verification gaps here.
+| Key | Meaning |
+|---|---|
+| `errors` | A list of strings: files Rook could not read, and ignored or duplicate definitions |
+| `servers[].name` | The server name |
+| `servers[].origin` | `local`, `project`, `user` or `discovered` |
+| `servers[].transport` | `stdio`, `http`, `sse` or `ws` |
+| `servers[].state` | One of the six [server states](#server-states) |
+| `servers[].source` | The file the definition came from |
+| `servers[].changed_since_approval` | `true` when the definition changed after it was approved |
+| `servers[].shadowed_by` | The scope whose same-named server is used instead, or `null` |
 
-### Hosted Web UI: Where to Inspect Uploaded Calls {#hosted-ui-example}
+Example, built from the source for the sample before step 4, not captured from a run:
 
-Open **run → scenario → Evidence → Response** for the recorded exchange and observed calls, then check **Verdict** and **Artefacts** in the drawer. This separate hosted HTTP triage sample is not MCP-specific evidence. An MCP tool declaration or connection status alone cannot establish what the tested agent actually did.
+```json
+{
+  "errors": [],
+  "servers": [
+    {
+      "name": "billing",
+      "origin": "discovered",
+      "transport": "stdio",
+      "state": "pending-approval",
+      "source": ".mcp.json",
+      "changed_since_approval": false,
+      "shadowed_by": null
+    }
+  ]
+}
+```
+
+## Safety {#safety}
+
+| Rule | Detail |
+|---|---|
+| Rook does not guess whether a tool writes | Explore records each tool's `write` as `true`, `false` or `unknown`. A name such as `get_refund_status` proves nothing. |
+| Give Rook read-only servers | The sample's `billing` server also has `issue_refund`. A server with only read tools cannot move money. |
+| Every use is approved separately | Starting an `enabled` server needs `mcp_tools(billing)`. Each call needs `mcp_call(billing.get_refund_status)`. `mcp_call(billing.*)` would also allow `issue_refund`. |
+| An approved server gets real access | Rook runs a stdio server's command as you. It sends an HTTP server the variables named in its URL and headers, and removes values of 8 or more characters from the reply. |
+
+## If it goes wrong {#troubleshoot-mcp-state}
+
+| Message contains | Fix |
+|---|---|
+| `no such server:` | `rook mcp list`, then use a listed name |
+| `is declared but not yet approved` | `rook mcp approve <name>` |
+| `is disabled` | `rook mcp enable <name>` |
+| `which rook does not support yet (stdio and http only)` | Add a `stdio` or `http` definition |
+| `has no url (is its ${VAR} set?)` | Export the variable, then `rook mcp list` |
+| `did not start:` | Run the command from `rook mcp get <name>` by hand and fix its error |
+| `is declared twice, with different definitions` | `rook mcp approve <name> --origin project` or `--origin discovered` |
+| `cannot be enabled while the` | A configured server has the same name. `rook mcp remove <name> --scope <scope>` |
+| `explored before rook could record MCP manifests` | `rook explore --force` (spends credits) |
+| `rook does not follow redirects` | Put the final URL in the definition |
+
+## Next
+
+[Permissions and safety](https://www.testmuai.com/support/docs/rook-permissions-and-safety/): write the `--allow` rule for that read.
+
+## Changes by version
+
+| Version | Change |
+|---|---|
+| 0.1.30 | An `mcp` proof sits on the criterion it proves, not at the top of the scenario. `rook migrate` moves an older entry. `rook generate` does not write `mcp` proofs. `rook mcp tools <name>` is new. |
+| 0.1.14 | Rook connects to remote servers over Streamable HTTP. |
+
+Full history: [CHANGELOG](https://github.com/LambdaTest/rook/blob/main/CHANGELOG.md).
+
+## The whole thing as one script {#the-whole-thing-as-one-script}
+
+It stops once for a human: read the printed definition, then run it again with `APPROVED=yes`.
+
+```bash
+set -euo pipefail
+
+# 1. List the servers Rook knows.
+rook mcp list --json > mcp-list.json
+jq -e '.servers[] | select(.name == "billing")' mcp-list.json > /dev/null
+
+# 3. Print the definition.
+rook mcp get billing
+
+# HUMAN STOP: approve only a command you would run yourself.
+if [ "${APPROVED:-}" != "yes" ]; then
+  echo "Read the definition above, then run again with APPROVED=yes"
+  exit 0
+fi
+
+# 4. Approve it. Writes to ~/.testmuai/rook/settings.json.
+rook mcp approve billing
+
+# 5. Start it once and save its tool schemas.
+rook mcp tools billing
+
+# Check it worked.
+rook mcp list --json | jq -e '.servers[] | select(.name == "billing") | .state == "enabled"'
+
+# 6. HUMAN STOP: add the mcp proof to the scenario file, then run the command in step 6.
+```

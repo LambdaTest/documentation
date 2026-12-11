@@ -2,122 +2,274 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-Rook's internal roles can call tools while discovering, generating, invoking, and verifying. Every call must be covered by a rule or approved through an interactive prompt.
+Rook shows you the evidence behind every verdict, and it tells you when it could not check something instead of guessing. This page says what Rook may do to your machine and your agent while it gathers that evidence.
 
-## Read an Interactive Permission Prompt
+| | |
+|---|---|
+| **Who this is for** | A QE engineer or a coding agent about to run Rook against an agent that can change real data |
+| **You will be able to** | Choose between `--yes` and `--allow`, write an `--allow` rule, and check a target is safe to test |
+| **Before you start** | `rook --version` prints `0.1.30` ([Install Rook](https://www.testmuai.com/support/docs/rook-installation/)) |
+| **Applies to** | Rook 0.1.30 |
+| **Spends credits** | Only the `rook run` example in [Find the rule a command needs](#find-the-rule) |
+| **Calls your agent** | Only that `rook run` example. Rook does not undo what the agent does. Use a test target. |
 
-In the TUI, inspect the tool, exact file or target, and requested operation before approving. This real prompt occurs while Rook authors the quickstart's `local-triage` profile; it asks to write that profile's hook script, not to run a test suite:
+> **What this cannot tell you**
+> - A [permission rule](https://www.testmuai.com/support/docs/rook-concepts/#glossary-permission-rule) limits only the tools Rook's own AI steps choose, not your hook scripts or your agent.
+> - Rook cannot roll back or fake a write. If the refund-desk agent calls `issue_refund`, the refund happens.
+> - `--allow` adds authority. It is not a sandbox and does not cancel a wider grant.
+> - A refused check during judging gives [Unable to Verify](https://www.testmuai.com/support/docs/rook-concepts/#glossary-unable-to-verify), not an error.
 
-Use the arrow keys to select and Enter to answer. **yes** approves that action once; **no** declines it. Read the hint beside **always**: for a model-chosen action such as the one pictured, it allows the matching operation for this run without writing a disk grant. A persistent choice on a human-requested action has a different scope. **never** can save a denial. Do not choose a broad option merely to clear the prompt.
+| If you want to | Go to |
+|---|---|
+| Run with no person at the keyboard | [How approval works](#how-approval-works) |
+| Choose `--yes` or `--allow` | [`--yes` and `--allow`](#yes-and-allow) |
+| Write a rule | [Rule grammar](#allow-rules) |
+| Know which rule a command needs | [Find the rule a command needs](#find-the-rule) |
+| Know which rule wins | [Which rule wins](#which-rule-wins) |
+| Check a target before a run | [Before you run against anything real](#before-you-run) |
 
-After approval, watch the next operation and its result. A permission prompt or a generated file is not proof that the target was reached or that a scenario passed.
+## What Rook can damage {#what-rook-can-damage}
 
-## Rule Grammar
+A permission rule says whether Rook may use one of its own tools without asking, such as `bash(npm test)`. Rules cover only the third of these three risks.
 
-Rules identify the tool and the allowed subject:
-
-```text
-bash(npm test)              exact command
-bash(git *)                 glob over the command
-read_file(.)                any file below the current path
-mcp_start(payments)         one named MCP server
-mcp_call(billing.lookup)    one server tool
-```
-
-Add `@phase` to limit a grant to one phase:
-
-```text
-bash(git *)@explore
-read_file(.)@generate
-```
-
-## Why Rules Are Phase-Scoped
-
-Approving `bash(git *)` while Rook explores a repository does not imply that the same operation should be allowed while judging an adversarial target. The operator is authorizing work in the context they can see—exploration, generation, execution, or judging—not an internal role name that may be difficult to reason about.
-
-Use the narrowest subject and phase that covers the intended operation.
-
-## Permission Lists
-
-| List | Applies to | How it is written |
-|---|---|---|
-| `allow` | Actions explicitly requested or approved by a person | Selecting a persistent “always” choice at an interactive prompt |
-| `deny` | Human-requested and model-selected actions, always | Edited by the user or administrator |
-| `autonomous` | Model-selected actions during unattended work | Only by deliberate file editing or a reviewed launch grant |
-
-Rook does not promote an interactive “always” response into unattended authority. A choice made during a terminal session should not silently become the permission model for the next CI run.
-
-## `--yes` and `--allow`
-
-These flags solve different problems:
-
-| Flag | Scope | Persistence |
-|---|---|---|
-| `--yes` | Approves tool calls for the current command. Since 0.1.30, for `rook generate` it also skips the plan question, so `--total` is required | Writes nothing to settings |
-| `--allow <rule>` | Supplies one explicit rule to the current process; repeatable | Visible in the launch command or pipeline definition |
-
-```bash
-rook explore . \
-  --allow 'bash(npm test)' \
-  --allow 'bash(git *)@explore'
-
-rook run --yes
-```
-
-For CI, prefer reviewed `--allow` rules so authority is visible beside the job definition. Use `--yes` only when blanket approval for that command is intentional.
-
-## The Target Agent Is Real
+| Risk | What happens and what limits it |
+|---|---|
+| Rook runs your [hook](https://www.testmuai.com/support/docs/rook-concepts/#glossary-hook) scripts | `rook run` and `rook profile test` run the profile's hook scripts on your machine, as your user. Rook does not ask first, and permission rules do not apply. Read every hook before you run it. |
+| Rook calls your live [agent](https://www.testmuai.com/support/docs/rook-concepts/#glossary-agent) | Your `execute` hook calls the agent for each [scenario](https://www.testmuai.com/support/docs/rook-concepts/#glossary-scenario), and the agent does whatever it decides. Use a test target, test accounts and read-only credentials. |
+| Rook's own AI steps use tools | The steps that explore, write profiles, write scenarios and [judge](https://www.testmuai.com/support/docs/rook-concepts/#glossary-judge) can run shell commands, write files, fetch URLs and call [MCP server](https://www.testmuai.com/support/docs/rook-concepts/#glossary-mcp-server) tools. Permission rules limit these. |
 
 **Agent actions are not rolled back**
-Rook invokes the target exactly as a user would. Files, refunds, tickets, messages, database changes, deployments, and other writes can be real.
+Rook calls the agent the way a user would. Refunds, tickets, messages, file and database changes can be real. Rook 0.1.30 cannot fake or reverse a write.
 
-Before a run, Rook reports declared write tools and asks for approval. Approval is per target so a decision for one agent is not inherited by another.
+In the sample, `issue_refund` only changes data held in memory. On a real agent it moves money and cannot be undone, so point Rook at a test target.
 
-Use:
+The judge is told to check without changing anything. Give it a read to check with, such as `get_refund_status` or `read_notes`, never `issue_refund`.
 
-- staging or isolated targets;
-- disposable accounts and fixtures;
-- read-only credentials where possible;
-- `--concurrency 1` until shared-state behavior is understood;
-- explicit cleanup hooks for resources the scenario creates;
-- narrow permissions for verification tools.
+## How approval works {#how-approval-works}
 
-## Verification Should Not Create State
+Every tool call from one of Rook's AI steps passes one gate. The gate answers in this order.
 
-A judge is instructed to verify without changing the system. For example, calling `issue_refund` to see whether a refund exists would create the refund and invalidate the check. Provide a read endpoint, trace, filesystem observation, or read-only MCP tool instead.
+| Check, in order | Result |
+|---|---|
+| 1. A `deny` rule matches | Refused. Nothing overrides this. |
+| 2. An allowing rule matches | Runs without asking. |
+| 3. `--yes` is set, or you answered **always** earlier in this command | Runs without asking. |
+| 4. A person is at the terminal | Rook asks. |
+| 5. Nobody can be asked | Refused, with a message that names the `--allow` flag to add. |
 
-Every verification tool call still passes through the same permission gate. Enabling an MCP server does not automatically authorize every tool it exposes.
+These tools never ask, because they only read: `read_file`, `list_files`, `grep`, `describe_file`, `list_outputs`, `ask_user`, and the tools that read Rook's own records. A `deny` rule still stops them.
 
-## Headless Mode
+### With a terminal
 
-Rook enters headless mode when any of these are true:
+Rook asks in the [TUI](https://www.testmuai.com/support/docs/rook-concepts/#glossary-tui) and when you type a command at a terminal. Read the tool and its exact target before you answer.
 
-- `--yes` is present;
-- standard input is not a TTY;
-- a recognized runner variable is present: `CI`, `GITHUB_ACTIONS`, `GITLAB_CI`, `BUILDKITE`, or `JENKINS_URL`.
+| Answer | What it does |
+|---|---|
+| **yes** | Allows this one call. Nothing is saved. |
+| **always** | Allows the matching call for this run without writing a disk grant |
+| **no** | Declines this one call. Nothing is saved. |
+| **never** | Refuses the call from now on. Rook saves a `deny` rule for this project. |
 
-In headless mode, an operation not covered by an existing rule is refused with a reason instead of waiting for a prompt no one can answer. Since 0.1.30, `rook generate` in headless mode takes its plan as proposed, so it needs `--total N`, the most scenarios it may write. Without it, generate refuses before analysing or spending anything and exits 2. `--replace` with nothing else, and `--resume`, are bounded already and need no `--total`.
+### With no terminal {#headless-mode}
 
-## Future Mediated Execution
+Rook has nobody to ask when standard input is not a terminal, such as a pipe or a coding agent's shell. The same holds when `CI`, `GITHUB_ACTIONS`, `GITLAB_CI`, `BUILDKITE` or `JENKINS_URL` is set to any non-empty value.
 
-The current model directly invokes your agent. A mediated mode in which Rook hosts agent tools and can virtualize writes is planned; do not assume that protection exists in current runs.
+| What Rook wants | What happens with nobody to ask |
+|---|---|
+| A tool call no rule covers | Refused. The AI step is told to try another way. |
+| An answer to a question | The command stops with `needs a decision rook cannot make without you:` and the question. |
+| Approval of a `rook run` plan | Not asked. Rook writes the [run](https://www.testmuai.com/support/docs/rook-concepts/#glossary-run) plan to `run.yaml` and proceeds. |
+| Approval of a `rook generate` plan | Not asked, so generate needs `--total <n>`, the most scenarios it may write. Without it, generate refuses before spending anything and exits `2`. |
 
-## Review Without Re-Executing
+## `--yes` and `--allow` {#yes-and-allow}
 
-Both the **local UI** (`rook ui --local`) and **hosted Web UI** (`rook ui`) are read-only review surfaces. Opening a result does not run the target, grant hook permissions, or approve a verifier. Local review reads workspace files; hosted review reads uploaded records and requires project access.
+Both flags approve tool calls for one command. Neither writes anything to a settings file.
 
-Read-only viewing does not make captured data safe to share. Inspect requests, responses, and artifacts for secrets and customer data, and treat agent-produced files as untrusted. Use authorized hosted links or approved evidence bundles, never a publicly exposed loopback server. See the [combined UI guide](https://www.testmuai.com/support/docs/rook-web-ui/#choose-your-ui).
+| | `--yes` | `--allow '<rule>'` |
+|---|---|---|
+| Approves | Every tool call that no rule settles | Only calls that match the rule. Repeat the flag for more rules. |
+| Overrides a `deny` rule | No | No |
+| Answers a question | No | No |
 
-### Local UI: Review Observed Effects {#local-ui-example}
+`--yes` does **not** make a command behave as if no terminal were present. Only `rook generate` treats `--yes` that way: it skips the plan question, so `rook generate --yes` needs `--total <n>`. At a terminal, every other command with `--yes` still asks its questions.
 
-Open **agent → Runs → run → scenario** to inspect what the evidence says happened. This CommerceCare result distinguishes a failed response requirement from two unverifiable tool/state assertions. Missing evidence does not prove that an action was blocked or never happened. Neither viewer grants permission or undoes the target's writes. See the [local UI rollout note](https://www.testmuai.com/support/docs/rook-web-ui/#earlier-local-ui) if your screen differs.
+Both flags work on `explore`, `sync`, `profile add`, `profile fix`, `profile test`, `generate`, `run` and `report`. On `rook migrate`, `--yes` means "write without asking".
 
-### Hosted Web UI: Identify Write-Capable Tools {#hosted-ui-example}
+Use `--yes` on the sample or a disposable target. For a release gate, pass one `--allow` for each call you have read. With neither flag and nobody to ask, uncovered calls are refused, and checks that needed them become Unable to Verify.
 
-Open **Versions → View call graph**. The graph marks declared read-only and write-capable tools. These relationships describe capability, not actual execution or permission grants. Neither UI edits permission rules; review and approve operations through the CLI.
+A rule that does not parse is rejected with this message:
 
-## Related Documentation
+```text
+bad --allow "bash" — expected tool(specifier), optionally @phase. e.g. bash(npm test) or bash(git *)@explore
+```
 
-- [Architecture and trust boundaries](https://www.testmuai.com/support/docs/rook-architecture/)
-- [CI and automation](https://www.testmuai.com/support/docs/agent-assurance-ci-cd/)
-- [MCP servers](https://www.testmuai.com/support/docs/agent-assurance-mcp/)
+The message goes to stderr. Every command except `rook run` then exits `1` before doing any work. `rook run` refuses to start too.
+
+## Rule grammar {#allow-rules}
+
+A rule has the form `tool(spec)@phase`.
+
+```text
+bash(npm test)
+bash(git *)@explore
+mcp_call(billing.get_refund_status)@run
+```
+
+| Part | Required | Meaning |
+|---|---|---|
+| `tool` | Yes | The name of one of Rook's tools. Rook lowercases it. |
+| `spec` | Yes | What the tool acts on. `*` matches any run of characters, including `/`. `?` matches one character. An empty `spec` means `*`. |
+| `@phase` | No | Limits an allowing rule to one command. Without it the rule applies to every command. A `deny` rule ignores it. |
+
+### Tools and what `spec` matches {#rule-grammar}
+
+| Tool | `spec` is matched against | Example rule |
+|---|---|---|
+| `bash` | The whole command line, trimmed | `bash(npm test)` |
+| `write_file` | The file path, relative to the folder you run Rook in, with `/` separators | `write_file(scripts/*)` |
+| `fetch_url`, `download` | The URL as scheme, host, port, path and query | `fetch_url(https://docs.example.com/*)` |
+| `mcp_tools` | The MCP server name. The call starts the server and lists its tools. | `mcp_tools(billing)` |
+| `mcp_call` | The server name, a dot, the tool name | `mcp_call(billing.get_refund_status)` |
+| `run_hook` | The text `run`, the script path, and the hook phase in brackets | `run_hook(run scripts/staging.mjs (execute))` |
+| `save_profile` | The text `save_profile` | `save_profile(*)` |
+
+### Phase names {#why-rules-are-phase-scoped}
+
+A phase here is the command that asks, not a run [phase](https://www.testmuai.com/support/docs/rook-concepts/#glossary-phase). A grant given for exploring then does not apply while Rook judges.
+
+For most commands the value is the command name: `explore`, `sync`, `generate`, `run`, `report` or `ask`. The profile commands differ.
+
+| Command | `@phase` value |
+|---|---|
+| `rook profile add`, `rook profile fix` | `profile_test` |
+| `rook profile test` | `profile` |
+
+For profile commands, leave `@phase` off.
+
+### Three rules for the refund-desk case
+
+| Goal | Rule |
+|---|---|
+| Let the judge read a refund's state during a run | `mcp_call(billing.get_refund_status)@run` |
+| Let the judge start the `billing` server and list its tools | `mcp_tools(billing)@run` |
+| Let explore read git history | `bash(git *)@explore` |
+
+`mcp_call(billing.*)` would also allow `issue_refund`.
+
+To set up the `billing` server so the judge can use it, see [MCP servers](https://www.testmuai.com/support/docs/agent-assurance-mcp/).
+
+## Find the rule a command needs {#find-the-rule}
+
+An AI step chooses its tool calls while it works, so no fixed list of rules exists.
+
+| Command | Tools it can ask for |
+|---|---|
+| `rook explore` | `bash`, `fetch_url`, `mcp_tools`, `mcp_call` |
+| `rook generate` | `bash`, `fetch_url` |
+| `rook profile add`, `rook profile fix` | `write_file`, `save_profile`, `run_hook`, `fetch_url`, `bash` |
+| `rook profile test` | None for the hooks: Rook runs `open`, `execute` and `close` itself |
+| `rook run` | `fetch_url`, `download`, `mcp_tools`, `mcp_call`, `bash` |
+| `rook report --rca` | `bash` |
+
+To learn the exact rule with no interactive terminal, run the command with nobody to ask and without `--yes`. Each refusal prints the flag to copy.
+
+Example. The message is the literal form; the rule inside it is illustrative:
+
+```text
+mcp_call(billing.get_refund_status) was chosen by a model, not asked for, and there is nobody to confirm it. Pass --allow 'mcp_call(billing.get_refund_status)' to authorise it for this run, or add it to the project's autonomous list.
+```
+
+If you accept the rule, add the flag and run again. This command spends credits and calls your agent:
+
+```bash
+run_code=0
+rook run --only SC-001 --concurrency 1 --no-rca \
+  --allow 'mcp_tools(billing)@run' \
+  --allow 'mcp_call(billing.get_refund_status)@run' \
+  --json > rook-run.json || run_code=$?
+echo "exit code: $run_code"
+```
+
+**Expect:** exit code `0`, or `2` when a scenario is Fail. File: `rook-run.json`, with `ok`, `run_id` and `halted`. A halted run can exit `0`, so read `halted` ([exit codes](https://www.testmuai.com/support/docs/agent-assurance-command-reference/#exit-codes)).
+
+For `rook profile add` and `rook profile fix`, the calls depend on the script Rook writes. Use `--yes` on a test target, then read the scripts before any run.
+
+## Where rules are stored {#where-rules-are-stored}
+
+No file inside your repository grants a permission, so a cloned repository cannot approve its own commands.
+
+| File | Path | Who writes it |
+|---|---|---|
+| Your settings | `~/.testmuai/rook/settings.json`, or `settings.json` under `ROOK_HOME` when that variable is set | Rook, when you answer **never**. You, by hand. |
+| Managed settings | macOS: `/Library/Application Support/rook/managed-settings.json`. Linux: `/etc/rook/managed-settings.json`. Windows: `C:\ProgramData\rook\managed-settings.json` | An administrator. Rook never writes it, and no environment variable moves it. |
+
+Your settings file has `defaults` for every project, and `projects` keyed by absolute path. Example, illustrative values:
+
+```json
+{
+  "version": 1,
+  "defaults": { "allow": [], "deny": ["bash(rm *)"], "autonomous": [] },
+  "projects": {
+    "/home/you/rook-samples/samples/refund-desk": {
+      "allow": [],
+      "deny": ["mcp_call(billing.issue_refund)"],
+      "autonomous": ["mcp_call(billing.get_refund_status)@run"]
+    }
+  }
+}
+```
+
+The managed file is one JSON object with the same three lists at the top level.
+
+### The three lists {#permission-lists}
+
+| List | Covers |
+|---|---|
+| `deny` | Every call, in every command. Rook adds to it when you answer **never**. |
+| `autonomous` | Calls an AI step chose. Only a person editing the file adds to it. |
+| `allow` | Calls a person typed |
+
+In Rook 0.1.30 every gated call is chosen by an AI step. So the `allow` list approves nothing on its own. To approve a call across runs, add the rule to `autonomous`. To approve it for one command, pass `--allow`.
+
+## Which rule wins {#which-rule-wins}
+
+| Rule | Detail |
+|---|---|
+| A matching `deny` always wins | From the managed file, your `defaults` list or your project list. `--yes`, `--allow` and `autonomous` cannot lift it. |
+| Allowing sources add up | A match in the managed `autonomous` list, your `autonomous` lists or an `--allow` rule is enough. |
+| No "deny all, allow some" | A `deny` of `bash(*)` refuses `npm test` even when another rule allows it. Grant the narrow set and deny nothing. |
+| A rule that does not parse is not in force | Rook warns and names the rule, such as `bash` with no brackets. |
+| An unreadable settings file, or a broken `deny` list | Until you fix the file, `--allow` and the `autonomous` lists stop applying. |
+| An unreadable managed file | No managed rules apply. Rook warns with `could not be read, so no managed rules are in force`. |
+
+## Before you run against anything real {#before-you-run}
+
+| Check | What to do |
+|---|---|
+| Test target | Point the profile at staging, with test accounts, test data and read-only credentials where you can. |
+| Reviewed hooks | Read every script the [profile](https://www.testmuai.com/support/docs/rook-concepts/#glossary-profile) names. Add a cleanup hook for anything a scenario creates ([Profiles and hooks](https://www.testmuai.com/support/docs/rook-profiles-and-hooks/)). |
+| Least permissions | In CI, pass narrow `--allow` rules with `@phase`, not `--yes`. Give the judge read-only tools. |
+| Credits | A run spends [credits](https://www.testmuai.com/support/docs/rook-concepts/#glossary-credits) with no quote first. Run `rook plan --json` and read `credits`. Add `--no-rca` to skip root cause analysis. |
+| Concurrency | Pass `--concurrency 1` until you know how scenarios share state, such as one refund ledger. |
+
+## What Rook sends and what stays local {#what-leaves}
+
+| Data | Leaves your machine |
+|---|---|
+| Your repository | Excerpts only, when a model step needs them |
+| Rook project files in `.testmuai/rook/` | When you run `rook sync` |
+| Run evidence | On a recorded run. A `--local` run sends only a summary. |
+| Secrets and settings in `~/.testmuai/rook/` | No. Never part of a sync. |
+| Usage and error events | Yes, by default. Turn off with `ROOK_TELEMETRY=off`. |
+
+The full account, with hosts and retention, is in [Technical and security overview](https://www.testmuai.com/support/docs/agent-assurance-technical-security/).
+
+Saved requests, replies and files can hold secrets and customer data. Check them before you share a result.
+
+## Changes by version
+
+| Version | Change |
+|---|---|
+| 0.1.30 | `rook generate` with nobody to ask, or with `--yes`, needs `--total <n>`. Without it, generate exits `2`. |
+
+Full history: [CHANGELOG](https://github.com/LambdaTest/rook/blob/main/CHANGELOG.md).

@@ -2,48 +2,102 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-The Rook skill teaches a coding assistant to use Rook CLI to test an AI agent in your repository. You describe the testing goal; the assistant follows Rook's setup, execution, permission, and evidence workflow. You still review the target, spending, and real-world effects before execution.
+Rook shows you the evidence behind every verdict, and it tells you when it could not check something instead of guessing. This page lets a coding agent run Rook for you on an agent like refund-desk. You still read the evidence.
 
-The skill is **not** the Rook executable, an editor extension, or a Rook MCP server. Install the [public CLI](https://www.testmuai.com/support/docs/rook-installation/) separately. Testing the coding assistant itself also requires a suitable agent profile; installing this skill alone does not configure that target.
+| | |
+|---|---|
+| **Who this is for** | A tester who wants a coding agent, such as Claude Code or Codex, to run Rook for them |
+| **You will be able to** | Install the Rook skill and prompt your coding agent through each stage of a test |
+| **Before you start** | `rook --version` prints `0.1.30` ([Install Rook](https://www.testmuai.com/support/docs/rook-installation/)). You own the agent and have a safe test environment. |
+| **Needs** | A signed-in coding tool. Node.js 22 or newer and npm, or Git and Bash for a manual copy. |
+| **Applies to** | Rook 0.1.30 |
+| **Spends credits** | Yes, in steps 2 to 5 |
+| **Calls your agent** | Yes, in steps 3 and 5. Rook does not undo what the agent does. Use a test target. |
 
-## Choose Your Client
+> **What this cannot tell you**
+> - The coding agent's summary is not evidence. Only a run ID and the saved verdict files are.
+> - Exit code `0` does not prove a finished, passing run. A halted run can exit `0`.
 
-Each page includes its own installation, discovery check, first prompt, troubleshooting, and local/hosted result review.
+| If you want to | Go to |
+|---|---|
+| Find your tool's page | [Which page for my tool?](#which-page-for-my-tool) |
+| Install the skill | [Install the skill](#install-the-skill) |
+| Copy the prompts | [Prompts](#test-your-agent-through-a-prompt) |
 
-| Client | Setup provided here | Skill location |
-| --- | --- | --- |
-| [Claude Code](https://www.testmuai.com/support/docs/rook-claude-code/) | Rook npm skill installer | `~/.claude/skills/rook/` |
-| [Codex CLI](https://www.testmuai.com/support/docs/rook-codex/) | Rook npm skill installer | `~/.agents/skills/rook/` |
-| [Gemini CLI](https://www.testmuai.com/support/docs/rook-gemini-cli/) | Rook npm skill installer | `~/.gemini/skills/rook/` |
-| [GitHub Copilot CLI](https://www.testmuai.com/support/docs/rook-copilot-cli/) | Public skill in a project directory | `.github/skills/rook/` |
-| [OpenCode](https://www.testmuai.com/support/docs/rook-opencode/) | Public skill in a project directory | `.opencode/skills/rook/` |
-| [Cursor CLI](https://www.testmuai.com/support/docs/rook-cursor-cli/) | Public skill in a project directory | `.cursor/skills/rook/` |
-| [Antigravity CLI](https://www.testmuai.com/support/docs/rook-antigravity-cli/) | Public skill in a project directory | `.agents/skills/rook/` |
-| [VS Code with GitHub Copilot](https://www.testmuai.com/support/docs/rook-vscode/) | Public skill in a project directory | `.github/skills/rook/` |
-| [Windsurf Cascade](https://www.testmuai.com/support/docs/rook-windsurf/) | Public skill in a project directory | `.windsurf/skills/rook/` |
-| [Antigravity IDE](https://www.testmuai.com/support/docs/rook-antigravity-ide/) | Public skill in a project directory | `.agents/skills/rook/` |
+## What the skill is
 
-The first three are explicit targets of the [public Rook skill installer](https://github.com/LambdaTest/rook/tree/main/skill-installer). The other guides use the clients' documented Agent Skills compatibility; they do not add new installer flags or imply a live certification of every client/version. Their pages link the corresponding vendor documentation.
+The Rook skill is a folder of instructions: one `SKILL.md` file and a `references/` folder. It teaches a coding agent to run the same `rook` commands you would type. It comes from the [public Rook repository](https://github.com/LambdaTest/rook/tree/main/skill-installer/skills) only.
 
-## Install for the Three Packaged Clients
+Example, literal: `SKILL.md` starts with
 
-With Node.js 22+ and npm:
+```yaml
+name: rook
+license: Apache-2.0
+```
+
+The skill is not the Rook program, an editor extension or a Rook MCP server. Install the [CLI](https://www.testmuai.com/support/docs/rook-installation/) separately. Updating Rook does not update the skill.
+
+## Which page for my tool? {#which-page-for-my-tool}
+
+Each tool page holds only what differs for that tool.
+
+| Tool and its page | Type | Install method | Skill location |
+|---|---|---|---|
+| [Claude Code](https://www.testmuai.com/support/docs/rook-claude-code/) | CLI | npm installer | `~/.claude/skills/rook/` |
+| [Codex CLI](https://www.testmuai.com/support/docs/rook-codex/) | CLI | npm installer | `~/.agents/skills/rook/` |
+| [Gemini CLI](https://www.testmuai.com/support/docs/rook-gemini-cli/) | CLI | npm installer | `~/.gemini/skills/rook/` |
+| [GitHub Copilot CLI](https://www.testmuai.com/support/docs/rook-copilot-cli/) | CLI | Manual copy | `.github/skills/rook/` |
+| [OpenCode](https://www.testmuai.com/support/docs/rook-opencode/) | CLI | Manual copy | `.opencode/skills/rook/` |
+| [Cursor CLI](https://www.testmuai.com/support/docs/rook-cursor-cli/) | CLI | Manual copy | `.cursor/skills/rook/` |
+| [Antigravity CLI](https://www.testmuai.com/support/docs/rook-antigravity-cli/) | CLI | Manual copy | `.agents/skills/rook/` |
+| [VS Code with GitHub Copilot](https://www.testmuai.com/support/docs/rook-vscode/) | IDE | Manual copy | `.github/skills/rook/` |
+| [Windsurf Cascade](https://www.testmuai.com/support/docs/rook-windsurf/) | IDE | Manual copy | `.windsurf/skills/rook/` |
+| [Antigravity IDE](https://www.testmuai.com/support/docs/rook-antigravity-ide/) | IDE | Manual copy | `.agents/skills/rook/` |
+
+The npm installer `@testmuai/rook-skill` supports the first three tools only. For the other seven, you copy the same folder into the project.
+
+## Install the skill {#install-the-skill}
+
+For one tool, use the command on its page. This command installs for Claude Code, Codex and Gemini CLI at once, under your home directory.
 
 ```bash
 npx @testmuai/rook-skill@latest
 ```
 
-This installs for Claude Code, Codex, and Gemini CLI under your home directory. To avoid installing all three, follow the selected client's page and use its `--agent` flag. `@latest` installs the current skill package. Its version is independent of the CLI's and can trail it. Compare `rook --version` with the [CLI releases](https://github.com/LambdaTest/rook/releases) and the skill's [npm page](https://www.npmjs.com/package/@testmuai/rook-skill).
+**Expect:** exit code `0`. stdout: three lines that start with `Installed v`, one per tool.
 
-On Windows, complete [Rook's native setup](https://www.testmuai.com/support/docs/rook-installation/#windows) first and use `npx.cmd` for the installer in PowerShell. Each coding client has its own platform requirements. The manual-copy recipes and CI examples in these docs use Bash; run them in a supported Bash environment such as WSL, keeping the client and skill in that same environment.
+| Fact | Value |
+|---|---|
+| Update | `npx @testmuai/rook-skill@latest update` |
+| Remove | `npx @testmuai/rook-skill@latest uninstall` |
+| Edited or unowned skill folder | The installer stops. Move the folder first. |
+| Windows | In PowerShell, finish [Rook's Windows setup](https://www.testmuai.com/support/docs/rook-installation/#windows) and type `npx.cmd`. The manual copy scripts need Bash: use WSL for the tool, the skill and Rook. |
 
-For a team-scoped installation or another compatible client, copy the complete `skill-installer/skills` bundle from [LambdaTest/rook](https://github.com/LambdaTest/rook/tree/main/skill-installer/skills), including `references/`. The individual guides provide non-overwriting, revision-pinned examples. Do not substitute a similarly named skill from an unrelated repository.
+## Check it worked
+
+Run these in the shell your coding agent uses. Neither spends credits.
+
+```bash
+rook --version
+```
+
+**Expect:** exit code `0`. stdout: `0.1.30`.
+
+Sign in by setting `LT_USERNAME` and `LT_ACCESS_KEY` as environment variables. Never put the access key on a command line or in chat.
+
+```bash
+rook whoami
+```
+
+**Expect:** exit code `0`. stdout: a line that starts with `signed in as`.
+
+Then use your tool's page.
 
 ## Test Your Agent Through Prompts {#test-your-agent-through-a-prompt}
 
-After installing the skill in your chosen client, **type these requests in your coding assistant's chat, not in a terminal**. You describe the goal; the assistant uses the Rook skill to choose and execute the appropriate CLI operations. You do not need to translate each request into a Rook command.
+Type these requests in your coding assistant's chat, not in a terminal, in one conversation. Start the first prompt the way your tool's page shows.
 
-Work through the steps in the same conversation. Replace the example refund agent, policy, profile, and IDs with yours. If a step is already complete, ask the assistant to inspect and reuse it.
+The coding agent runs Rook with no terminal, so Rook never prompts. The agent adds `--yes`, which approves every tool call for one command, unreviewed. `--yes` does not override a saved deny rule. For narrower `--allow` rules, see [Permissions and safety](https://www.testmuai.com/support/docs/rook-permissions-and-safety/).
 
 ### 1. Check Readiness
 
@@ -55,7 +109,8 @@ Explain what is missing. Do not install or update software, change definitions,
 invoke the target, or run paid Rook operations yet.
 ```
 
-Expect a readiness summary and the next necessary step, not a claim that tests ran. Complete any required sign-in through the approved login flow; never paste credentials into chat. An unreadable credit balance means **unknown**, not unlimited.
+- **The agent runs:** `rook doctor`, `rook status --json`, `rook plan --json`. No credits, no agent call.
+- **Expect:** a readiness summary, not a claim that tests ran. A `credits` value of `null` means unknown, not unlimited.
 
 ### 2. Select and Understand the Agent
 
@@ -68,7 +123,9 @@ Explain the discovered features, tools, write-capable calls, and coverage gaps.
 Do not generate scenarios or invoke the target yet.
 ```
 
-Check the selected project and agent IDs, source scope, and feature summary before continuing. Discovery analyzes the implementation; it is not evidence that a test passed. If no agent was registered, resolve that gap before generating scenarios.
+- **The agent runs:** `rook project use` or `rook project create`, `rook explore . --json`, `rook agent use`.
+- **Needs your approval:** [explore](https://www.testmuai.com/support/docs/rook-concepts/#glossary-explore) is the step where Rook reads your codebase to find agents and what they do. It spends [credits](https://www.testmuai.com/support/docs/rook-concepts/#glossary-credits).
+- **Expect:** a project ID, an agent ID and a feature list that names `issue_refund` as a call that writes.
 
 ### 3. Create or Repair a Profile from a Description
 
@@ -83,19 +140,28 @@ testing, explain costs and possible target writes and wait for my approval.
 After approval, validate with a reply-only goal and show the observed response.
 ```
 
-A profile is how Rook reaches the agent. Only `execute` is required; add other hooks when your target needs them. Profile creation and repair can make real test calls before any scenario run. A reply-only goal reduces risk but does not sandbox the target. Check that execution returned an agent reply and that the claimed evidence capabilities were actually observed. See [profile and hook contracts](https://www.testmuai.com/support/docs/rook-profiles-and-hooks/) for implementation details.
+- **The agent runs:** `rook profile add` or `rook profile fix`, then `rook profile test`.
+- **Needs your approval:** all three call your real agent. `add` and `fix` also spend credits.
+- **Expect:** an observed reply. A [profile](https://www.testmuai.com/support/docs/rook-concepts/#glossary-profile) tells Rook how to reach one agent in one environment ([Profiles and hooks](https://www.testmuai.com/support/docs/rook-profiles-and-hooks/)).
+
+A reply-only goal, such as the status of order `10021`, lowers the risk but does not sandbox the target.
 
 ### 4. Generate and Review Scenarios
 
 ```text
 Use the rook skill to cover this agent's refund limits and identity checks.
-Propose a small functional and adversarial suite and explain the Agent Assurance credit use.
+Propose a small functional and adversarial suite of at most six scenarios and
+explain the Agent Assurance credit use.
 Wait for my approval before generation. Then list the saved scenario IDs,
 feature coverage, acceptance criteria, and any excluded or unrunnable cases.
 Recommend one safe smoke scenario. Do not execute the suite yet.
 ```
 
-Review the actual saved scenarios, not just the assistant's proposed examples. Ask for the missing observation or profile capability when a scenario is unrunnable. Generating scenarios does not execute them, and generation can spend credits. Since 0.1.30, an assistant runs `rook generate` without a terminal, so it must pass `--total N`, the most scenarios Rook may write. Give that number in your request, for example "at most six scenarios"; without it, Rook refuses before analysing or spending anything. If Rook asks for `rook migrate`, approve that step on its own: it converts the existing scenario files and spends nothing.
+- **The agent runs:** `rook generate --total 6 --json`, then `rook scenarios list --json`.
+- **Needs your approval:** generating spends credits. No agent call.
+- **Expect:** saved [scenario](https://www.testmuai.com/support/docs/rook-concepts/#glossary-scenario) IDs.
+
+Give the number. With no terminal, `rook generate` needs `--total`, the most scenarios it may write. If Rook asks for `rook migrate`, approve it alone: it converts scenario files and spends nothing.
 
 ### 5. Run Only the Reviewed Scope
 
@@ -108,13 +174,16 @@ After approval, run only that scenario and preserve the run ID and evidence,
 including failures or partial results. Do not retry or run paid RCA automatically.
 ```
 
-For a private rehearsal, replace the entire sentence beginning “I want a shared result” with “Keep this run local-only; do not sync or publish it.” That selects a deliberate local run (`rook run --local`; `--test` before 0.1.29), which will not appear on the hosted timeline. Do not silently switch to local-only execution after a sync failure.
+- **The agent runs:** `rook sync`, then `rook run` with `--only`, `--profile`, `--no-rca` and `--json`.
+- **Needs your approval:** a [run](https://www.testmuai.com/support/docs/rook-concepts/#glossary-run) is one execution of chosen scenarios through one profile. It calls the real agent and spends credits.
 
-The assistant's permissions and Rook's tool grants are separate. Keep both in place and prefer narrowly scoped grants. Approval to inspect is not approval to spend credits or invoke the target. The client's model usage is separate from Agent Assurance credits, and a prompt is **not a hard spending cap**; see [permissions and safety](https://www.testmuai.com/support/docs/rook-permissions-and-safety/).
+In the sample, `issue_refund` only changes data held in memory. On a real agent it moves money and cannot be undone, so point Rook at a test target.
 
-## Review the Actual Result {#review-the-actual-result}
+- **Expect:** a run ID. Exit code `2` means a scenario got Fail.
 
-### 6. Read Evidence and Open the Right UI
+For a private rehearsal, replace the entire sentence beginning “I want a shared result” with “Keep this run local-only; do not sync or publish it.” The agent then adds `--local`, and the run stays off the hosted timeline.
+
+### 6. Read Evidence and Open the Right UI {#review-the-actual-result}
 
 ```text
 Use the rook skill to review the exact run ID from the operation we just ran,
@@ -126,48 +195,75 @@ cannot open a browser. If the run was uploaded, help me find that same run in
 the hosted UI. Do not rerun tests or start paid analysis.
 ```
 
-Expect an actual run ID and evidence location. A zero process exit or `ok: true` alone is not proof of a completed, passing run; refused or halted work must be reported accurately. If no run started, there is no new result to open.
+- **The agent runs:** `rook report` with the run ID and `--json`, then `rook ui --local --no-open`. No credits, no agent call.
+- **Expect:** the run ID, where the [evidence](https://www.testmuai.com/support/docs/rook-concepts/#glossary-evidence) is saved, and each [verdict](https://www.testmuai.com/support/docs/rook-concepts/#glossary-verdict) ([Results and evidence](https://www.testmuai.com/support/docs/agent-assurance-results-and-evidence/)).
+- **Hosted:** open [Rook projects](https://rook.lambdatest.com/projects) and match the run ID. A local-only run is absent.
 
-The local UI reads workspace evidence. For uploaded runs, open [Rook projects](https://rook.lambdatest.com/projects), then select project → agent → Runs → run → scenario and match the run ID. A local-only run is absent from that timeline by design. Ask the assistant to inspect pending uploads before proposing synchronization; do not rerun tests just to obtain a link.
+### 7. Set Up CI
 
-## More Actions You Can Ask the Skill to Perform {#guided-skill-actions}
+```text
+Use the rook skill to turn this reviewed suite into a pipeline for my CI platform.
+Keep discovery and generation out of the gate, preserve evidence, and show the
+proposed files and secret names. Do not push, trigger, or deploy.
+```
 
-Use these follow-ups in the same conversation after checking the project, agent, and profile. Replace example IDs with saved IDs from your workspace. Each request has an explicit review or stopping point; the assistant should check the installed CLI's help rather than invent unsupported flags.
+- **Expect:** a diff to review ([CI/CD](https://www.testmuai.com/support/docs/agent-assurance-ci-cd/)).
 
-### Maintain Coverage and Connections
+## Safety {#safety}
 
-| When you need to… | Prompt to send | Check before continuing |
+Your tool's approvals and Rook's [permission rules](https://www.testmuai.com/support/docs/rook-concepts/#glossary-permission-rule) are separate. Tell the coding agent to ask before:
+
+| Ask before | Why |
+|---|---|
+| `rook explore`, `rook generate`, `rook profile add`, `rook profile fix`, `rook ask`, RCA | Each spends credits |
+| `rook profile add`, `rook profile fix`, `rook profile test`, `rook run` | Each calls your real agent |
+| `--yes` | It approves tool calls nobody reviewed |
+| `rook sync` | It uploads your agent's description, scenarios and profiles |
+| A retry, a resume, a switch to `--local`, an install or a code edit | Each changes what you agreed |
+
+A prompt is **not a hard spending cap**. Your tool's model usage is billed apart from Rook credits. Keep secret values out of chat, the skill and committed files.
+
+## More actions you can ask for {#guided-skill-actions}
+
+Start each with “Use the rook skill to”. Replace each `<...>` with a saved ID.
+
+| Action | Prompt to send | Check |
 | --- | --- | --- |
-| Refresh changed features | “Use Rook to inspect the changed refund implementation and current discovery. Propose focused rediscovery and refresh only stale scenario coverage after I approve the credit use. Show the definition diff; do not run tests.” | Existing scenarios remain reviewable; a forced regeneration is a separate deliberate choice. |
-| Broaden test coverage | “Use Rook to propose functional boundary and integration tests, non-functional quality tests, and adversarial prompt-injection or PII-leakage tests for this agent. Explain what can be observed, then ask before paid generation.” | Class/category coverage and measurable criteria; unsupported observations remain gaps. |
-| Curate the suite | “Use Rook to list scenarios, exclude SC-004 from future runs, and re-include SC-009. Confirm which IDs changed. Keep both on disk; do not permanently delete anything.” | Exclusion is reversible. For permanent deletion, request it separately and confirm the exact IDs. |
-| Choose a filtered run | “Use Rook to preview runnable adversarial scenarios tagged refunds. Show their IDs and any exclusions or capability gaps. Wait for approval before running only that selection.” | Exact selected IDs and count, not just a filter description; no unrelated scenarios. |
-| Manage target credentials | “Use Rook to identify this profile's required environment-variable names and check masked configuration. Guide me through setting or rotating them securely; never reveal values in chat, logs, or committed files.” | Rook account credentials and target credentials are separate. Confirm scope before removing a stored variable. |
-| Connect MCP tools | “Use Rook to list configured and discovered MCP servers. Inspect the chosen server's origin, scope, command or URL, and secret references. Propose adding or enabling it if needed; ask before trusting it or making tool calls.” | Review discovered/project servers before approval. Local/user declarations do not wait for that approval step. |
-| Disconnect an MCP server | “Use Rook to show where this named server is configured and which tests need it. After I confirm, disable it. Do not remove its configuration unless I explicitly request removal.” | Correct name and scope; explain affected scenarios and confirm the resulting state. |
+| Refresh changed features | “inspect the changed refund code and propose a focused rediscovery. Refresh only stale scenarios after I approve the credits.” | The definition diff |
+| Broaden test coverage | “propose functional boundary and integration tests, and adversarial prompt-injection or PII-leakage tests. Ask before paid generation.” | Rook 0.1.30 cannot generate `non_functional` scenarios |
+| Curate the suite | “list scenarios, exclude `<scenario-id>` from future runs and re-include `<other-scenario-id>`. Do not delete anything.” | Which IDs changed |
+| Choose a filtered run | “preview runnable adversarial scenarios tagged refunds. Wait for approval before running only that selection.” | Exact IDs and count |
+| Manage target credentials | “name this profile's environment variables and check their masked values. Never reveal values in chat, logs, or committed files.” | No value shown |
+| Connect MCP tools | “list configured and discovered MCP servers. Ask before trusting one or making tool calls.” | The server's origin and command ([MCP](https://www.testmuai.com/support/docs/agent-assurance-mcp/)) |
+| Disconnect an MCP server | “show where this server is configured and which tests need it. After I confirm, disable it, not remove it.” | Name and scope |
+| Repair a broken connection | “inspect the saved profile response and hook records. Ask before a profile repair or a new reply-only test.” | Both call the target |
+| Resume interrupted work | “inspect run `<run-id>`. Explain what a resumed run would carry forward, repeat, or invoke. Wait for approval.” | A new run ID |
+| Wait for delayed evidence | “plan a phased run that stops after prepare, open, execute, and close. Later, propose collect and judge for that same run ID.” | Judging spends credits |
+| Explain saved results | “read only the saved evidence for `<run-id>`. Do not start setup, a new test, or paid analysis.” | Each verdict cites evidence |
+| Compare two runs | “compare saved verdicts for `<run-id-a>` and `<run-id-b>`. Do not rerun either suite.” | Two differing runs give no flakiness rate |
+| Request root-cause analysis | “explain `<run-id>` from saved evidence first. Ask for separate approval before paid root-cause analysis.” | The original verdict is kept |
+| Find the next step | “explain what is blocking progress. Ask before using Rook's paid question-answering operation.” | `rook ask` spends credits |
+| Prepare a support report | “diagnose this saved failure without rerunning it. Export logs locally for my review; do not upload them.” | Redact logs before sharing |
+| Review an update | “compare my installed Rook version with the public release. Ask before changing the installation.” | The skill version too |
+| Add CI/CD | The prompt in [step 7](#7-set-up-ci) | The diff and the verdict policy |
 
-### Recover or Investigate a Run
+Source: the [public Rook skill](https://github.com/LambdaTest/rook/blob/main/skill-installer/skills/SKILL.md) and its [references](https://github.com/LambdaTest/rook/tree/main/skill-installer/skills/references).
 
-| When you need to… | Prompt to send | Expected result |
-| --- | --- | --- |
-| Repair a broken connection | “Use the rook skill to inspect the saved profile response and hook records. Explain the likely connection problem and proposed repair. Ask before profile repair or a new reply-only test, because either can invoke the target.” | Diagnosis first, then an approved repair and observed test response; no blind paid retries. |
-| Resume interrupted work | “Use Rook to inspect run RUN_ID and identify completed and unfinished work. Explain what a resumed run would carry forward, repeat, or invoke. Wait for approval of writes and credits before resuming.” | Preserve the original run; report the new run ID, carried-forward work, and newly executed work separately. |
-| Wait for delayed evidence | “Use Rook to plan a phased run that stops after prepare, open, execute, and close. Ask before execution. When I confirm evidence is ready, propose collect and judge for that same run ID without rerunning the agent.” | Partial execution is not a final verdict; collection may use hooks/tools, and judging can spend credits. Approve the second step too. |
-| Explain saved results | “Use the rook skill to read only the saved evidence for RUN_ID. Explain each failed or unverifiable criterion with evidence. Do not start setup, a new test, or paid analysis.” | Pass, Fail, Unable to Verify, and incomplete work stay distinct. Inspect available read-only observations before declaring an effect unobservable. |
-| Compare two runs | “Use Rook's saved snapshots and verdicts for RUN_A and RUN_B to separate new failures, fixed cases, changed criteria, and possible flaky outcomes. Do not rerun either suite.” | Compare only available evidence; changed scenarios are not the same as regressions. Two differing runs alone do not establish a flakiness rate. |
-| Request root-cause analysis | “First explain RUN_ID using saved evidence. If paid Rook root-cause analysis would help, explain its scope and credit use and ask for separate approval. Do not retry tests or edit agent code.” | Distinguish recorded evidence from a suspected cause; preserve the original verdict and report any additional spend. |
+## If it goes wrong
 
-### Get Help or Automate the Reviewed Suite
+| What you see | What to do |
+|---|---|
+| The skill is missing, or the wrong one loads | Check the `SKILL.md` name, its `references/` folder and the open workspace. Look for a second `rook` skill. |
+| `rook` is not found | Check `PATH` in the shell the coding agent uses |
+| “Passed” with no run ID | Ask for the run ID and the saved verdict |
 
-| When you need to… | Prompt to send | Expected result |
-| --- | --- | --- |
-| Find the next step | “Use the rook skill to inspect readiness and explain what is blocking progress. If Rook's paid question-answering operation would help, ask before using it. Do not execute a suggested command automatically.” | A state-based recommendation. The skill's chat workflow is not the same as calling paid `rook ask`. |
-| Prepare a support report | “Use the rook skill to diagnose this saved failure without rerunning it. Prepare a report with CLI version, OS, run/scenario IDs, and relevant evidence. If needed, export logs locally for my review; do not upload them.” | Review/redact logs before sharing. Never include home credentials or session transcripts; a verdict dispute needs the criterion and cited evidence. |
-| Review an update | “Check my installed Rook version against the public release and identify relevant changes. Propose an update only if needed; ask before changing the installation. Check the skill version separately.” | A reviewed compatibility plan; a different version alone does not require an update or paid probe. |
-| Add CI/CD | “Use the rook skill to turn this reviewed suite into a pipeline for my CI platform. Keep discovery and generation out of the gate, preserve evidence, and show the proposed files and secret names. Do not push, trigger, or deploy.” | Review the diff and verdict policy before enabling the job. Follow the prompt-led [CI/CD guide](https://www.testmuai.com/support/docs/agent-assurance-ci-cd/) for platform-specific steps. |
+Rook's own messages: [Troubleshooting](https://www.testmuai.com/support/docs/agent-assurance-troubleshooting/).
 
-These workflows follow the [public Rook skill](https://github.com/LambdaTest/rook/blob/main/skill-installer/skills/SKILL.md) and its [bundled references](https://github.com/LambdaTest/rook/tree/main/skill-installer/skills/references). They describe requests the assistant can carry out with the installed CLI and your permissions, not guarantees that every request will succeed in every environment.
+## Changes by version
 
-## Take the Reviewed Suite into CI/CD
+| Version | Change |
+|---|---|
+| 0.1.30 | `rook generate` with no terminal needs `--total`. |
+| 0.1.29 | `rook run --local` replaced `--test`. |
 
-Ask your assistant to prepare [GitHub Actions](https://www.testmuai.com/support/docs/rook-github-actions/), [Jenkins](https://www.testmuai.com/support/docs/rook-jenkins/), or [Argo CD](https://www.testmuai.com/support/docs/rook-argocd/) using the same reviewed profiles and scenarios. Each guide starts with prompts for authoring and reviewing the integration, then shows the files the runner executes. A coding assistant and skill installer are not required on the runner.
+Full history: [changelog](https://github.com/LambdaTest/rook/blob/main/CHANGELOG.md).

@@ -2,214 +2,222 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-Exploration tells Rook what an agent is supposed to do before you tell it how to invoke the agent. Rook reads local material such as source code, prompts, skills, manifests, tool declarations, tests, README files, and product requirements.
+Rook shows you the evidence behind every verdict, and it tells you when it could not check something instead of guessing. First it has to reach your agent. This page connects an agent such as `refund-desk`, running behind an HTTP API, and proves the connection works.
 
-The target can be a complete application, one agent directory, or a documentation-only workspace. Rook works with any agent framework.
+| | |
+|---|---|
+| **Who this is for** | A QE engineer or a coding agent connecting their own agent to Rook |
+| **You will be able to** | Register an [agent](https://www.testmuai.com/support/docs/rook-concepts/#glossary-agent), create a profile that reaches it, and prove one real reply came back |
+| **Before you start** | `rook whoami` prints `signed in as`. A [project](https://www.testmuai.com/support/docs/rook-concepts/#glossary-project) is active: `rook project use "<name>"` ([Quickstart](https://www.testmuai.com/support/docs/agent-assurance-quickstart/)). You have a test URL and token for the agent. |
+| **Needs** | Node.js, which runs the hook scripts. No interactive terminal or browser. |
+| **Applies to** | Rook 0.1.30 |
+| **Spends credits** | Yes, in steps 2 and 4, with no quote first |
+| **Calls your agent** | Yes, in steps 4 and 5. Rook does not undo what the agent does. Use a test target and a read-only question. |
 
-## Explore the Current Workspace
+> **What this cannot tell you**
+> - `verified` means the agent answered once. It does not mean the answer was right.
+> - Explore describes the agent from files. It does not prove the deployed agent matches them.
+> - If the profile does not report tool calls, Rook cannot check any criterion about a tool.
 
-Start Rook from the repository root and run:
+| If you want to | Go to |
+|---|---|
+| Pick a way to connect | [How does Rook reach my agent?](#how-does-rook-reach-my-agent) |
+| Know what explore does | [What explore reads](#what-explore-reads) |
+| Copy one script | [One script](#the-whole-thing-as-one-script) |
 
-```text
-/explore .
-```
+## How does Rook reach my agent? {#how-does-rook-reach-my-agent}
 
-The headless equivalent is:
+Rook reaches an agent in one way only: through a [profile](https://www.testmuai.com/support/docs/rook-concepts/#glossary-profile). A profile tells Rook how to reach one agent in one environment. It names [hook](https://www.testmuai.com/support/docs/rook-concepts/#glossary-hook) scripts: a hook is a script that Rook runs at a named phase of a run. The `execute` hook sends the message and returns the reply.
 
-```bash
-rook explore .
-```
+There are no profile "types": you describe your agent, and `rook profile add` writes the script. Every field, phase and output key: [Profiles and hooks](https://www.testmuai.com/support/docs/rook-profiles-and-hooks/).
 
-Use a narrower path when a monorepo contains a specific agent package:
+| Your agent is | Give `rook profile add` | The script then |
+|---|---|---|
+| Behind an HTTP API with a token | `--from <file>`: a cURL request or notes, with the token named as a variable | Sends the message and returns the answer field. This page's steps. |
+| Started by one command line | `--command '<command line>'` | Passes the message to the command and returns what it prints |
+| A Claude Code agent in `.claude/agents/` | `--command 'claude -p "{{goal}}"'` ([Quickstart](https://www.testmuai.com/support/docs/agent-assurance-quickstart/)) | The same |
+| A streaming endpoint (SSE or websocket) | `--from <file>`, and say that it streams | Reads the whole stream and returns one complete reply |
+| A job API that answers later | `--from <file>`: name the job id, the poll request and the end states | Polls until the job ends |
+| Behind a login, or keeps its own session | `--from <file>`: describe the login and session calls | Also uses the `prepare`, `open` and `close` hooks |
+| Something else | A file that describes it, or a hook you write yourself | Can call anything Node.js can. See the [hook contract](https://www.testmuai.com/support/docs/rook-profiles-and-hooks/#hook-output). |
 
-```text
-/explore packages/travel-agent
-```
+**With no person at the keyboard**, Rook never prompts. Each tool call it wants needs `--yes`, or an `--allow` rule naming it ([Permissions and safety](https://www.testmuai.com/support/docs/rook-permissions-and-safety/)). `--yes` approves every tool call for one command and saves nothing. It does not override a saved deny rule.
 
-Rook scans deterministically first, then gives its discovery subagent read tools scoped to the authorized workspace. The result depends on how many candidates it finds:
+## Steps {#steps}
 
-- **One candidate:** Rook asks whether to register it.
-- **Several candidates:** Choose the candidates you want.
+Run every command from your agent's repository: Rook keeps its files there, in `.testmuai/rook/`. Replace `REFUND_API_TOKEN` and the URL with your own.
 
-This real TUI capture shows `/explore .` finding the public triage sample and pausing for registration. Read the discovery summary before choosing **yes**; arrow keys change the choice, Enter submits it, and Esc declines. The progress line shows the current task and credit use while the footer keeps the selected project visible.
+### 1. Store the token
 
-After approval, wait for agent and feature analysis to finish. Review the findings, then select the resulting agent with `/agent`. Discovery writes local records; it does not mean a profile has been verified, scenarios have been generated, or a run has passed.
+The profile holds the token's name, never its value. This step stores the value in `~/.testmuai/rook/env.json`, outside your repository, where the hook can read it. No credits, no agent call.
 
-## What Rook Looks For
-
-Rook can identify agents from evidence including:
-
-- System and developer prompts.
-- Model calls and agent loops.
-- Tool or function registries.
-- MCP server declarations.
-- Framework files such as `.claude/agents/*.md`.
-- Skills, subagents, routing rules, and policies.
-- HTTP handlers and command entrypoints.
-- Tests, fixtures, examples, and user-facing documentation.
-- PRDs and other text describing intended behavior.
-
-Discovery does not invent missing facts. If a tool's write behavior cannot be established, Rook records it as unknown rather than guessing from its name.
-
-Before discovery, use the public service default ROOK_ENV=prod and select a project with rook project. Use the same account and project when opening the [hosted Web UI](https://rook.lambdatest.com/projects).
-
-## Give Exploration Extra Context
-
-Put free-form guidance after `--`:
-
-```text
-/explore . -- focus on the refund approval threshold and identity checks
-```
-
-In headless mode:
+Put one line, `REFUND_API_TOKEN=<your-test-token>`, in a file outside the repository, then run:
 
 ```bash
-rook explore . \
-  -- "focus on the refund approval threshold and identity checks"
+rook env set --from "$HOME/refund-desk.env"
 ```
 
-The instruction guides the discovery model, but it does not widen the filesystem scope.
+**Expect:** exit code `0`. stdout: `stored: REFUND_API_TOKEN — rook env to list`.
 
-Use `--force` after a substantial change or when you want to ignore the incremental freshness check:
+Skip this step when your shell or CI already exports the variable: the shell's value wins.
 
-```text
-/explore --force
-```
+`rook env` lists names with masked values. `rook env show <NAME>` prints a value in full. `rook env rm <NAME>` forgets one. More: [Environment and secrets](https://www.testmuai.com/support/docs/rook-environment-and-secrets/).
 
-Normally Rook hashes the relevant files and re-reads only what changed.
+### 2. Register the agent
 
-## Explore a PRD Without Source Code
-
-Create a clean directory containing the material you are authorized to share:
-
-```text
-travel-agent-spec/
-  PRD.md
-  policies.md
-  api-examples.md
-  fixtures/
-```
-
-Start Rook inside that directory:
+[Explore](https://www.testmuai.com/support/docs/rook-concepts/#glossary-explore) is the step where Rook reads your codebase to find agents and what they do. It spends credits and writes files under `.testmuai/rook/`. It does not send your agent a message.
 
 ```bash
-cd travel-agent-spec
-rook
+rook explore . --yes
 ```
 
-Then run:
+**Expect:** exit code `0`. stdout: a line that starts with `written:`. Then `rook agent` prints a line that starts with `*` and names your agent.
 
-```text
-/explore . -- the deployed agent is a multi-turn travel planner
-```
+**The headless limit.** With nobody to ask, Rook registers only an agent it is highly confident about: one that a file declares. For anything else it prints `below the floor, not accepted`. No flag overrides that.
 
-If no structural agent signal is found, Rook can ask whether to register the directory anyway. A documentation-only exploration generates requirement-grounded scenarios, but it has less evidence about implementation details, tool behavior, and side effects than a source-backed exploration.
+Declaring files are `.claude/agents/<name>.md`, `.github/agents/<name>.md` and `agents.yaml`. With only code, prompts or a requirements document, use one of these:
 
-You still need an invocation profile that reaches the deployed agent. See [Configure Rook Profiles](https://www.testmuai.com/support/docs/rook-profiles-and-hooks/#add-a-profile-interactively).
+- **Headless route:** add `.claude/agents/<name>.md` with `name:` and `description:` front matter, then explore again.
+- **Interactive route:** run `rook explore .` in an interactive terminal and answer `yes`.
 
-## Explore a GitHub Repository
+To steer explore, add free text after `--`, such as `rook explore . --yes -- "focus on the refund rules"`. It does not widen which folders Rook may read.
 
-Rook does not read a GitHub URL directly. Clone the repository, enter the checkout, and run Rook locally:
+### 3. Describe the call
+
+`rook profile add` needs to know how to call the agent. This writes `call.txt` here. Name the token variable. Never paste the token.
 
 ```bash
-git clone https://github.com/<owner>/<repository>.git
-cd <repository>
-rook
+cat > call.txt <<'EOF_CALL'
+POST https://refund-desk.staging.example.com/v1/chat
+Send REFUND_API_TOKEN from the environment as a Bearer token.
+Send the message in the JSON field "message".
+Return the JSON field "reply" as agent_reply.
+Return the list in "tool_calls" as calls.
+There is no session.
+To verify, ask: What is the status of order 10021?
+Never call issue_refund while verifying.
+EOF_CALL
 ```
 
-Then:
+**Expect:** exit code `0`. File: `call.txt`.
 
-```text
-/explore .
-```
+Use a URL and field names you have seen work.
 
-If you paste a GitHub URL into `/explore`, Rook refuses it before spending credits and prints the corresponding clone workflow.
+### 4. Create the profile
 
-For a pull request, check out the exact head you want to test:
+This spends credits, calls your agent once or more, and writes a profile file and a hook script.
 
 ```bash
-gh repo clone <owner>/<repository>
-cd <repository>
-gh pr checkout <number>
-rook
+rook profile add staging --from call.txt --yes
 ```
 
-This keeps the source state, scenario evidence, and tested revision reproducible.
+**Expect:** exit code `0`. stdout: a line that starts with `written:` and ends with `profiles/staging.yaml`. For a first profile, also `staging is now the active profile`. If the agent already had a profile, run `rook profile use staging`.
 
-Never clone or check out untrusted code and then run its setup scripts without reviewing them first.
+Exit code `0` does not prove the profile works. A line that starts with `not verified —` means it was saved but the agent did not answer. Step 5 is the proof.
 
-## Explore an External Local Directory
+### 5. Test the profile
 
-You can explicitly point interactive Rook at a directory outside the current workspace:
-
-```text
-/explore ../another-agent
-```
-
-The path must be typed by a human. A model suggestion or stored record cannot grant a new external read scope.
-
-**Current external-workspace limitation**
-Rook can read and report an external directory, but the current release does not persist an external agent record. To keep discovery state and generate scenarios, `cd` into that checkout and start Rook there.
-
-Rook also refuses two paths to keep read scope tight:
-
-- **A parent directory that contains the current workspace:** This would mix evaluator files with target files.
-- **A single external file:** Granting its entire parent directory would be broader than the path you selected.
-
-## Manage Multiple Agents
-
-Launch `rook` in your workspace, then enter `/agent` in the interactive TUI. The picker lists agents in the selected project. Type to filter, use the arrow keys to move, and press Enter to select an agent or Esc to go back. Check the active agent in the footer before exploring or running tests.
-
-This quickstart project has one agent. Projects containing several agents show more choices in the same picker. You can also select a known agent ID directly:
-
-```text
-/agent
-/agent use <id>
-```
-
-Headless commands:
+This sends your agent one read-only question through the saved hooks. Rook makes no model call.
 
 ```bash
-rook agent
-rook agent use <id>
+rook profile test staging --goal "What is the status of order 10021?" --yes
 ```
 
-The current command lists or selects agents; it does not provide an `rm` subcommand.
+**Expect:** exit code `0`. stdout: `staging: answered in <n>ms — verified`, then the agent's reply. Exit code `1`: the hook failed or returned an empty reply, and stderr says why.
 
-## Explore All Discovered Agents in Headless Mode
+| You see | It means |
+|---|---|
+| `verified` | The hooks ran and returned a reply that was not empty. Rook records this on your machine only. Read the reply: it must be the agent's answer, not a job id or a status. |
+| `it reports calls` | The `execute` hook returned a list of tool calls, so Rook can check criteria such as "`get_order` was called". The line shows the first time Rook sees it. |
+| No `calls` on the `reports` line of `rook profile show staging` | Rook sees only the reply. A criterion about a tool will be [Unable to Verify](https://www.testmuai.com/support/docs/rook-concepts/#glossary-unable-to-verify). |
+| `it returned no conversation handle` | Scenarios with several turns, and all adversarial scenarios, will not run. |
 
-Select a project before discovery. For automation, supply focused guidance and explicit, reviewed permissions; the older `--all` flag is not available:
+How calls are reported and graded: [tool calls](https://www.testmuai.com/support/docs/rook-profiles-and-hooks/#how-tool-calls-are-graded).
+
+## Check it worked
 
 ```bash
-rook explore . --json -- "discover the agents in this reviewed workspace"
+rook profile
 ```
 
-Use `--allow` only for a narrowly reviewed tool call:
+**Expect:** exit code `0`. stdout: a line that starts with ` * staging`, with no `unverified` and no `needs` on it.
+
+## What explore reads, and what it never does {#what-explore-reads}
+
+Explore reads files in the folder you name: agent declarations (`.claude/agents/*.md`, `agents.yaml`, `.mcp.json`), prompts, code, tool lists, skills, policies, tests and requirements documents.
+
+| Explore never | Detail |
+|---|---|
+| Invents a fact | An unknown stays unknown. If nothing settles whether a tool writes, Rook records `unknown` instead of guessing from its name. |
+| Sends your agent a message | Only a profile's hooks call the agent. Explore can start tool servers the workspace declares, to list their tools. |
+| Reads a URL | Clone the repository and run Rook inside the checkout. |
+| Removes an agent with no terminal | Headless explore does not delete. |
+| Uploads the result | It prints `on disk only — nothing has been recorded upstream`. [Sync](https://www.testmuai.com/support/docs/rook-concepts/#glossary-sync) uploads. |
+
+Explore again after prompts, tools or policies change. Rook re-reads only what changed. `rook explore . --force --yes` re-reads everything and spends credits.
+
+## If it goes wrong
+
+| Message contains | Fix |
+|---|---|
+| `below the floor, not accepted` | Declare the agent in a file, as in step 2, then explore again |
+| `no active agent — rook agent use <id>` | Run `rook agent`, then `rook agent use <id>` |
+| `not set on this machine — REFUND_API_TOKEN` | Repeat step 1, or export the variable |
+| `not verified —` | `rook profile fix staging --yes`. It spends credits and calls your agent. |
+| `the script ran and returned no answer — its extraction is wrong` | `rook profile fix staging --what "the answer is in the reply field" --yes` |
+
+Every other message: [Troubleshooting](https://www.testmuai.com/support/docs/agent-assurance-troubleshooting/#profile-and-hooks).
+
+## Next
+
+[Scenarios](https://www.testmuai.com/support/docs/agent-assurance-scenarios/): generate the tests that run through this profile.
+
+## Pick an agent by hand {#manage-multiple-agents}
+
+`rook agent` lists the project's agents, and `rook agent use <id>` selects one. There is no `rm` subcommand.
+
+The rest needs the interactive terminal or a browser. Launch `rook` and type `/explore .` to confirm an agent yourself, or `/agent` to pick one. `rook ui --local` shows what explore wrote: [Web UI](https://www.testmuai.com/support/docs/rook-web-ui/#local-agent).
+
+## Changes by version
+
+| Version | Change |
+|---|---|
+| 0.1.30 | When source changed after the last explore, `rook generate` names the changed files. With nobody to ask, it explores again first. |
+
+Full history: [changelog](https://github.com/LambdaTest/rook/blob/main/CHANGELOG.md).
+
+## The whole thing as one script
+
+It spends credits and calls your agent. Change the URL, field names and question first.
 
 ```bash
-rook explore . --allow 'bash(npm test)'
+#!/usr/bin/env bash
+set -euo pipefail
+# STOP for a human if the token is not in the environment.
+: "${REFUND_API_TOKEN:?export REFUND_API_TOKEN, a test token}"
+
+# Sign-in check. STOP for a human if it fails.
+rook whoami
+# 1. The token is exported above, so nothing is stored.
+# 2. Register the agent (credits). STOP for a human if no line starts with *.
+rook explore . --yes
+rook agent | grep '^\*'
+# 3. Describe the call (writes call.txt)
+cat > call.txt <<'EOF_CALL'
+POST https://refund-desk.staging.example.com/v1/chat
+Send REFUND_API_TOKEN from the environment as a Bearer token.
+Send the message in the JSON field "message".
+Return the JSON field "reply" as agent_reply.
+Return the list in "tool_calls" as calls.
+There is no session.
+To verify, ask: What is the status of order 10021?
+Never call issue_refund while verifying.
+EOF_CALL
+# 4. Create the profile (credits, agent call)
+rook profile add staging --from call.txt --yes
+# 5. Test it (agent call). Exit code 1 stops the script.
+rook profile test staging --goal "What is the status of order 10021?" --yes
+# Check: staging is active and verified.
+rook profile use staging
+rook profile | grep '^ \* staging' | grep -v unverified
 ```
-
-`--allow` is additive authorization. It does not create a sandbox, and it does not restrict any other already approved grant.
-
-## Re-Explore After Changes
-
-Run `/explore` again when prompts, tools, policies, skills, or agent source change. Rook compares the current files with the stored index and updates the existing record, so it keeps your scenario and run history.
-
-After exploration, run `/generate` to refresh scenarios. Rook shows a plan and names the stale prerequisite before it spends credits. Since 0.1.30, when the source changed after the last analysis, `/generate` names the changed files and the features derived from them, and asks whether to re-analyse first or write against the features as they stand; with nobody to ask, it re-analyses. Afterwards it names the features the analysis changed, added, or removed.
-
-## Review Discovered Agents Locally or Online
-
-Run `rook ui --local` to see the current workspace's **Agents** list. Open an agent and use **Summary**, **Profiles**, **Features**, **Scenarios**, and **Runs**. This does not require publishing the discovery result. See the [rollout note for earlier CLI layouts](https://www.testmuai.com/support/docs/rook-web-ui/#earlier-local-ui) if your screen differs.
-
-For team review, sync the reviewed definitions and run `rook ui`. In the hosted Web UI, open project → agent → **Summary**, **Versions**, or **Features**. Those screens show uploaded records, not your latest unsynchronized exploration. Neither UI performs discovery or edits the definition. See [local agents](https://www.testmuai.com/support/docs/rook-web-ui/#local-agent) and [hosted agent configuration](https://www.testmuai.com/support/docs/rook-web-ui/#agent-configuration) in the same walkthrough.
-
-### Local UI: Discovery Findings {#local-ui-example}
-
-Open **Agents → CommerceCare → Summary** in this saved demo workspace. Read the discovered description and source **Context**, then scroll to **View Full Spec** and **View findings** to inspect the saved discovery records. Use the separate **Features** and **Profiles** tabs before generating more tests. Your workspace will show your own discovered agent.
-
-### Hosted Web UI: Synchronized Discovery {#hosted-ui-example}
-
-Open **project → agent → Summary**. **Context** identifies the source files used for discovery; **View Full Spec** and **View findings** open uploaded artifacts when available. Changes from a new exploration are not visible here until synchronized. Use the separate **Profiles** tab to inspect invocation hooks and phase configuration.
-
-The capture's empty tool detail list conflicts with its five-tool counter. Inspect the saved specification and Versions call graph; see [screenshot display notes](https://www.testmuai.com/support/docs/rook-web-ui/#screenshot-display-notes). This is not evidence that discovery or the smoke run failed.
