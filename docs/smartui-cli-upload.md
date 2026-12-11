@@ -317,6 +317,10 @@ Please read the following table for more information about the options available
 You may use the `smartui upload --help` command in case you are facing issues during the execution of SmartUI Upload options in the CLI.
 :::
 
+:::note
+Files that are not valid images, or that have a file type that is not uploaded, are skipped. The CLI prints each skipped file in the terminal, and the build lists them in its **Issues** tab. See [Build Errors](/support/docs/smartui-build-errors/).
+:::
+
 ## Setup with Continuous Integration (CI)
 
 If you are using the Continuous Integration (CI) pipeline for your application and want to integrate `SmartUI CLI` execution then the following are the steps needs to be added to your `.yaml` file:

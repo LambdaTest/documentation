@@ -558,7 +558,7 @@ npx smartui --markBaseline --baselineBuild "rollback-target"
 
 ### "Screenshots missing from baseline"
 **Cause**: Moved screenshots from builds that don't contain all required images
-**Solution**: Ensure target baseline build has complete screenshot set
+**Solution**: Ensure target baseline build has complete screenshot set. To see why a screenshot was not captured in a build, open its **Issues** tab. See [Build Errors](/support/docs/smartui-build-errors/).
 
 ### "Unexpected rejections in new builds"
 **Cause**: Baseline updated with incomplete or incorrect screenshots
