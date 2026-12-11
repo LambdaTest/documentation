@@ -65,7 +65,7 @@ Set different values for each environment:
 - **Staging**: `login_email` = `test@staging.example.com`
 - **Production**: `login_email` = `readonly@example.com`
 
-You can find more information about environment variables in [this guide](https://www.testmuai.com/support/docs/kane-ai-using-variables/#environments).
+You can find more information about environment variables in [this guide](/support/docs/kane-ai-using-variables/#environments).
 
 ### Secrets (For Sensitive Data)
 
@@ -252,10 +252,10 @@ For session timeout testing, consider setting a short timeout in your test envir
 
 ## Custom Headers for Authentication
 
-For applications that require auth tokens in headers, use KaneAI's [Custom Headers](https://www.testmuai.com/support/docs/kaneai-custom-headers) feature:
+For applications that require auth tokens in headers, use KaneAI's [Custom Headers](/support/docs/kaneai-custom-headers) feature:
 
 1. In session settings, add custom headers
-2. Example: `Authorization: Bearer <your-token>`
+2. Example: `Authorization: Bearer `
 3. All requests from the browser will include this header
 
 This is useful for:

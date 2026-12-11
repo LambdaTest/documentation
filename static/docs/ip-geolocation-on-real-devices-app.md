@@ -34,7 +34,7 @@ TestMu AI's Geolocation Simulation feature allows you to manually set and update
 
 ## Supported Country
 
-You can simulate geolocation for the following countries in TestMu AI's Real Device App Testing. Set the geolocation [country code](https://www.testmuai.com/support/docs/appium-ip-geolocation/#supported-ip-geolocations) if you want to enable the same in your test.
+You can simulate geolocation for the following countries in TestMu AI's Real Device App Testing. Set the geolocation [country code](/support/docs/appium-ip-geolocation/#supported-ip-geolocations) if you want to enable the same in your test.
 
 ## Use Cases
 

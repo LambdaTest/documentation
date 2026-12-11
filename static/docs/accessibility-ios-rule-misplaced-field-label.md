@@ -10,7 +10,7 @@ A control's visible text should lead its accessible name, not trail behind other
 
 ## What this rule checks
 
-This is the companion to [Mismatched Label Text](https://www.testmuai.com/support/docs/accessibility-ios-rule-mismatched-label-text/), using the same visible-text recognition and the same interactivity and visibility filters. This rule applies only when that one passes: it reports elements whose label **contains** the visible text but does **not begin** with it. If the label does not contain the visible text at all, Mismatched Label Text owns that finding and this one stays silent. *(Beta rule)*
+This is the companion to [Mismatched Label Text](/support/docs/accessibility-ios-rule-mismatched-label-text/), using the same visible-text recognition and the same interactivity and visibility filters. This rule applies only when that one passes: it reports elements whose label **contains** the visible text but does **not begin** with it. If the label does not contain the visible text at all, Mismatched Label Text owns that finding and this one stays silent. *(Beta rule)*
 
 ## Why it matters
 
@@ -28,6 +28,6 @@ Voice control matches names from the front, and screen reader users hear extra c
 
 ## Related docs
 
-- [Mismatched Label Text](https://www.testmuai.com/support/docs/accessibility-ios-rule-mismatched-label-text/)
-- [iOS Rule Repository](https://www.testmuai.com/support/docs/accessibility-ios-rule-repository/)
-- [Accessibility Issue Remediation Guide](https://www.testmuai.com/support/docs/accessibility-issue-remediation-guide/)
+- [Mismatched Label Text](/support/docs/accessibility-ios-rule-mismatched-label-text/)
+- [iOS Rule Repository](/support/docs/accessibility-ios-rule-repository/)
+- [Accessibility Issue Remediation Guide](/support/docs/accessibility-issue-remediation-guide/)

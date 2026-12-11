@@ -25,12 +25,12 @@ TalkBack announces the screen title when a user navigates to a new screen. Witho
 
 ## Remediation guidance
 
-- set `android:label` on every `<activity>` in `AndroidManifest.xml`
+- set `android:label` on every `` in `AndroidManifest.xml`
 - for fragment-based navigation, call `ViewCompat.setAccessibilityPaneTitle(view, "Screen Name")`
 - ensure toolbar titles reflect the specific screen, not just the app name
 - test by navigating between screens with TalkBack to confirm announcements
 
 ## Related docs
 
-- [Android Rule Repository](https://www.testmuai.com/support/docs/accessibility-android-rule-repository/)
-- [Accessibility Issue Remediation Guide](https://www.testmuai.com/support/docs/accessibility-issue-remediation-guide/)
+- [Android Rule Repository](/support/docs/accessibility-android-rule-repository/)
+- [Accessibility Issue Remediation Guide](/support/docs/accessibility-issue-remediation-guide/)

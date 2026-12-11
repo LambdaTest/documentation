@@ -52,7 +52,7 @@ Allows you to browse and select tests individually or in groups. Tests can be or
 
 #### Query Selection
 For larger test suites, the query selection provides powerful filtering capabilities to **automatically select tests based on specified criteria**.
-For detailed instructions on creating and using advanced queries, refer to our [Query Selection Guide](https://www.testmuai.com/support/docs/hyperexecute-gui-query).
+For detailed instructions on creating and using advanced queries, refer to our [Query Selection Guide](/support/docs/hyperexecute-gui-query).
 
  - **Orchestration Level:** When using query selection, you can define the orchestration level to determine how tests are **distributed and executed** across multiple parallel instances. This feature helps optimize execution time by intelligently grouping and distributing tests.
 
@@ -60,7 +60,7 @@ For detailed instructions on creating and using advanced queries, refer to our [
 The **Run Config tab** in HyperExecute GUI offers an intuitive visual interface to configure your test environment and execution settings.
 You’ll find the basic preset configurations displayed just below your project name. If you need to modify or customize these settings, simply navigate to the Run Config tab and adjust your execution environment effortlessly, _no YAML editing required_.
 
-To learn about any configuration in detail, please search for the keyword in the **[HyperExecute YAML Documentation](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml)**. Please note that the GUI follows version 0.2 YAML parameters instead of discovery and runner commands as in version 0.1 YAML which you can find [here](https://www.testmuai.com/support/docs/hyperexecute-yaml-version0.2).
+To learn about any configuration in detail, please search for the keyword in the **[HyperExecute YAML Documentation](/support/docs/deep-dive-into-hyperexecute-yaml)**. Please note that the GUI follows version 0.2 YAML parameters instead of discovery and runner commands as in version 0.1 YAML which you can find [here](/support/docs/hyperexecute-yaml-version0.2).
 
 ### Step 5: Run Tests and View Job
 Once you've set up your configuration by selecting the appropriate tests and reviewing your execution settings, you're ready to run your tests. The **"Run Tests"** button is available both from the configuration details screen and directly from the configurations listing page for quick access.

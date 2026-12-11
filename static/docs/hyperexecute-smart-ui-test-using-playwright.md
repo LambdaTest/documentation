@@ -6,10 +6,10 @@ This documentation will guide you step-by-step to execute the SmartUI tests on t
 
 ## Prerequisites
 
-- Your TestMu AI [Username and Access key](https://www.testmuai.com/support/docs/hyperexecute-how-to-get-my-username-and-access-key/)
-- [HyperExecute CLI](https://www.testmuai.com/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/) in order to initiate a test execution Job .
-- Setup the [Environment Variable](https://www.testmuai.com/support/docs/hyperexecute-environment-variable-setup/)
-- [HyperExecute YAML](https://www.testmuai.com/support/docs/hyperexecute-yaml-version0.2/) file which contains all the necessary instructions.
+- Your TestMu AI [Username and Access key](/support/docs/hyperexecute-how-to-get-my-username-and-access-key/)
+- [HyperExecute CLI](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/) in order to initiate a test execution Job .
+- Setup the [Environment Variable](/support/docs/hyperexecute-environment-variable-setup/)
+- [HyperExecute YAML](/support/docs/hyperexecute-yaml-version0.2/) file which contains all the necessary instructions.
 - To run SmartUI tests, you need to have a **Baseline Image** and a **Comparison Image**. A baseline image is the reference image with which you want to compare. You can either upload this image from your computer or take a screenshot from your browser.
 
 After creating the project, you will get your `PROJECT_TOKEN`. You need to keep this project token safe as it will be used in the further steps below.
@@ -35,20 +35,20 @@ Configure the desired capabilities based on your test requirements. For example:
 
 ```bash
 const capabilities = {
-  'browserName': 'Chrome', // Browsers allowed: `Chrome`, `MicrosoftEdge`, `pw-chromium`, `pw-firefox` and `pw-webkit`
-  'browserVersion': 'latest',
-  'LT:Options': {
-    'platform': process.env.HYPEREXECUTE_PLATFORM,
-    'build': 'Playwright SmartUI Build',
-    'name': 'Playwright SmartUI Test',
-    'user': process.env.LT_USERNAME,
-    'accessKey': process.env.LT_ACCESS_KEY,
-    'network': true,
-    'video': true,
-    'console': true,
-    'smartUIProjectName': process.env.SMARTUI_PROJECT || 'SmartUI-PW',
-    'smartUIBaseline': true
-  }
+'browserName': 'Chrome', // Browsers allowed: `Chrome`, `MicrosoftEdge`, `pw-chromium`, `pw-firefox` and `pw-webkit`
+'browserVersion': 'latest',
+'LT:Options': {
+'platform': process.env.HYPEREXECUTE_PLATFORM,
+'build': 'Playwright SmartUI Build',
+'name': 'Playwright SmartUI Test',
+'user': process.env.LT_USERNAME,
+'accessKey': process.env.LT_ACCESS_KEY,
+'network': true,
+'video': true,
+'console': true,
+'smartUIProjectName': process.env.SMARTUI_PROJECT || 'SmartUI-PW',
+'smartUIBaseline': true
+}
 }
 ```
 
@@ -108,22 +108,22 @@ maxRetries: 1
 concurrency: 1
 
 env:
-  CACHE_DIR: m2_cache_dir
+CACHE_DIR: m2_cache_dir
 
 # Dependency caching for Windows
 cacheKey: '{{ checksum "pom.xml" }}'
 cacheDirectories:
-  - ${CACHE_DIR}
+- ${CACHE_DIR}
 
 matrix:
-  classname: ["pw-smartui.js"]
+classname: ["pw-smartui.js"]
 
 pre:
-  # install playwright version to be used.
-  - npm install playwright@1.42.0 --save-exact
+# install playwright version to be used.
+- npm install playwright@1.42.0 --save-exact
 
 testSuites:
-  - node hooks/pw-smartui.js
+- node hooks/pw-smartui.js
 
 jobLabel: ['HYP', 'Playwright' 'SmartUI']
 

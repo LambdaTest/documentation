@@ -2,6 +2,90 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
+\n\n\n```js title=\"This is a sample for your webhook configuration for JavaScript to ignore by Class\"\nlet config = {\n  screenshotName: \"Ignore-Class\",\n  fullPage: false, //You can make this property as true in case of Chrome browser\n  ignoreDOM: {\n    class: [\"Class-1\", \"Class-2\"], // Ignoring elements by class, you can ignore multiple at once\n  },\n};\nawait driver.executeScript(\"smartui.takeScreenshot\", config);"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Ignore XPath",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "text": "\n<\/TabItem>\n\n\n\n```js title=\"This is a sample for your webhook configuration for JavaScript to ignore by CSS Selector\"\nlet config = {\n  screenshotName: \"Ignore-cssSelector\",\n  fullPage: false, //You can make this property as true in case of Chrome browser\n  ignoreDOM: {\n    cssSelector: [\"CSS-Selector-1\", \"CSS-Selector-2\"], // Ignoring elements by CSS selector, you can ignore multiple at once\n  },\n};\nawait driver.executeScript(\"smartui.takeScreenshot\", config);"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Select ID",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "text": "\n<\/TabItem>\n\n\n```js title=\"This is a sample for your webhook configuration for JavaScript to select by Class\"\nlet config = {\n  screenshotName: \"Select-Class\",\n  fullPage: false, //You can make this property as true in case of Chrome browser\n  selectDOM: {\n    class: [\"Class-1\", \"Class-2\"], // Selecting elements by class, you can select multiple at once\n  },\n};\nawait driver.executeScript(\"smartui.takeScreenshot\", config);"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Select XPath",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "text": "\n<\/TabItem>\n\n\n\n```js title=\"This is a sample for your webhook configuration for JavaScript to select by CSS Selector\"\nlet config = {\n  screenshotName: \"Select-cssSelector\",\n  fullPage: false, //You can make this property as true in case of Chrome browser\n  selectDOM: {\n    cssSelector: [\"CSS-Selector-1\", \"CSS-Selector-2\"], // Selecting elements by CSS selector, you can select multiple at once\n  },\n};\nawait driver.executeScript(\"smartui.takeScreenshot\", config);"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Configuration for Puppeteer (Ignore ID)",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "text": "\n<\/TabItem>\n\n\n```js title=\"This is a sample for your webhook configuration for Puppeteer\"\nawait page.evaluate((_) => {},\n    `lambdatest_action: ${JSON.stringify({ action: 'smartui.takeScreenshot', arguments: { fullPage: false, screenshotName: 'dom-screenshot', ignoreDOM : {class:[\"\"]} }})}`)"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Ignore XPath",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "text": "<\/TabItem>\n\n\n\n```js title=\"This is a sample for your webhook configuration for Puppeteer\"\nawait page.evaluate((_) => {},\n    `lambdatest_action: ${JSON.stringify({ action: 'smartui.takeScreenshot', arguments: { fullPage: false, screenshotName: 'dom-screenshot', ignoreDOM : {cssSelector:[\"\"]} }})}`)"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Select ID",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "text": "\n<\/TabItem>\n\n\n```js title=\"This is a sample for your webhook configuration for Puppeteer\"\nawait page.evaluate((_) => {},\n    `lambdatest_action: ${JSON.stringify({ action: 'smartui.takeScreenshot', arguments: { fullPage: false, screenshotName: 'dom-screenshot', selectDOM : {class:[\"\"]} }})}`)"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Select XPath",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "text": "\n<\/TabItem>\n\n\n\n```js title=\"This is a sample for your webhook configuration for Puppeteer\"\nawait page.evaluate((_) => {},\n    `lambdatest_action: ${JSON.stringify({ action: 'smartui.takeScreenshot', arguments: { fullPage: false, screenshotName: 'dom-screenshot', selectDOM : {cssSelector:[\"\"]} }})}`)"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Configuration for Playwright (Ignore ID)",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "text": "\n<\/TabItem>\n\n\n```js title=\"This is a sample for your webhook configuration for Playwright\"\nawait page.evaluate((_) => {},\n    `lambdatest_action: ${JSON.stringify({ action: 'smartui.takeScreenshot', arguments: { fullPage: false, screenshotName: 'dom-screenshot', ignoreDOM : {class:[\"\"]} }})}`)"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Ignore XPath",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "text": "<\/TabItem>\n\n\n\n```js title=\"This is a sample for your webhook configuration for Playwright\"\nawait page.evaluate((_) => {},\n    `lambdatest_action: ${JSON.stringify({ action: 'smartui.takeScreenshot', arguments: { fullPage: false, screenshotName: 'dom-screenshot', ignoreDOM : {cssSelector:[\"\"]} }})}`)"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Select ID",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "text": "\n<\/TabItem>\n\n\n```js title=\"This is a sample for your webhook configuration for Playwright\"\nawait page.evaluate((_) => {},\n    `lambdatest_action: ${JSON.stringify({ action: 'smartui.takeScreenshot', arguments: { fullPage: false, screenshotName: 'dom-screenshot', selectDOM : {class:[\"\"]} }})}`)"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Select XPath",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "text": "\n<\/TabItem>\n\n\n\n```js title=\"This is a sample for your webhook configuration for Playwright\"\nawait page.evaluate((_) => {},\n    `lambdatest_action: ${JSON.stringify({ action: 'smartui.takeScreenshot', arguments: { fullPage: false, screenshotName: 'dom-screenshot', selectDOM : {cssSelector:[\"\"]} }})}`)"
+      }
+    ],
+    "dateModified": "2026-09-09T19:10:37+05:30"
+  }) }}
+/>
+
 Using the TestMu AI platform, perform regression testing in just one click and explore various possible solutions for grouping your screenshots into different builds and map as per your testing suite needs.
 
 In case if you have any dynamic elements that are not in the same position across test runs, you can ignore / select a specific area to be removed from the comparison.
@@ -19,88 +103,88 @@ The following are the different options which are currently supported:
 
 ```js title="This is a sample for your webhook configuration for JavaScript to ignore by ID"
 let config = {
-  screenshotName: "Ignore-ID",
-  fullPage: false, //You can make this property as true in case of Chrome browser
-  ignoreDOM: {
-    id: ["ID-1", "ID-2"], // Ignoring elements by ID, you can ignore multiple at once
-  },
+screenshotName: "Ignore-ID",
+fullPage: false, //You can make this property as true in case of Chrome browser
+ignoreDOM: {
+id: ["ID-1", "ID-2"], // Ignoring elements by ID, you can ignore multiple at once
+},
 };
 await driver.executeScript("smartui.takeScreenshot", config);
 ```
 
 ```js title="This is a sample for your webhook configuration for JavaScript to ignore by Class"
 let config = {
-  screenshotName: "Ignore-Class",
-  fullPage: false, //You can make this property as true in case of Chrome browser
-  ignoreDOM: {
-    class: ["Class-1", "Class-2"], // Ignoring elements by class, you can ignore multiple at once
-  },
+screenshotName: "Ignore-Class",
+fullPage: false, //You can make this property as true in case of Chrome browser
+ignoreDOM: {
+class: ["Class-1", "Class-2"], // Ignoring elements by class, you can ignore multiple at once
+},
 };
 await driver.executeScript("smartui.takeScreenshot", config);
 ```
 
 ```js title="This is a sample for your webhook configuration for JavaScript to ignore by XPath"
 let config = {
-  screenshotName: "Ignore-XPath",
-  fullPage: false, //You can make this property as true in case of Chrome browser
-  ignoreDOM: {
-    xpath: ["Xpath-1", "Xpath-2"], // Ignoring elements by XPath, you can ignore multiple at once
-  },
+screenshotName: "Ignore-XPath",
+fullPage: false, //You can make this property as true in case of Chrome browser
+ignoreDOM: {
+xpath: ["Xpath-1", "Xpath-2"], // Ignoring elements by XPath, you can ignore multiple at once
+},
 };
 await driver.executeScript("smartui.takeScreenshot", config);
 ```
 
 ```js title="This is a sample for your webhook configuration for JavaScript to ignore by CSS Selector"
 let config = {
-  screenshotName: "Ignore-cssSelector",
-  fullPage: false, //You can make this property as true in case of Chrome browser
-  ignoreDOM: {
-    cssSelector: ["CSS-Selector-1", "CSS-Selector-2"], // Ignoring elements by CSS selector, you can ignore multiple at once
-  },
+screenshotName: "Ignore-cssSelector",
+fullPage: false, //You can make this property as true in case of Chrome browser
+ignoreDOM: {
+cssSelector: ["CSS-Selector-1", "CSS-Selector-2"], // Ignoring elements by CSS selector, you can ignore multiple at once
+},
 };
 await driver.executeScript("smartui.takeScreenshot", config);
 ```
 
 ```js title="This is a sample for your webhook configuration for JavaScript to select by ID."
 let config = {
-  screenshotName: "Select-ID",
-  fullPage: false, //You can make this property as true in case of Chrome browser
-  selectDOM: {
-    id: ["ID-1", "ID-2"], // Selecting elements by ID, you can select multiple at once
-  },
+screenshotName: "Select-ID",
+fullPage: false, //You can make this property as true in case of Chrome browser
+selectDOM: {
+id: ["ID-1", "ID-2"], // Selecting elements by ID, you can select multiple at once
+},
 };
 await driver.executeScript("smartui.takeScreenshot", config);
 ```
 
 ```js title="This is a sample for your webhook configuration for JavaScript to select by Class"
 let config = {
-  screenshotName: "Select-Class",
-  fullPage: false, //You can make this property as true in case of Chrome browser
-  selectDOM: {
-    class: ["Class-1", "Class-2"], // Selecting elements by class, you can select multiple at once
-  },
+screenshotName: "Select-Class",
+fullPage: false, //You can make this property as true in case of Chrome browser
+selectDOM: {
+class: ["Class-1", "Class-2"], // Selecting elements by class, you can select multiple at once
+},
 };
 await driver.executeScript("smartui.takeScreenshot", config);
 ```
 
 ```js title="This is a sample for your webhook configuration for JavaScript to select by XPath"
 let config = {
-  screenshotName: "Select-XPath",
-  fullPage: false, //You can make this property as true in case of Chrome browser
-  selectDOM: {
-    xpath: ["Xpath-1", "Xpath-2"], // Selecting elements by XPath, you can select multiple at once
-  },
+screenshotName: "Select-XPath",
+fullPage: false, //You can make this property as true in case of Chrome browser
+selectDOM: {
+xpath: ["Xpath-1", "Xpath-2"], // Selecting elements by XPath, you can select multiple at once
+},
 };
 await driver.executeScript("smartui.takeScreenshot", config);
 ```
 
 ```js title="This is a sample for your webhook configuration for JavaScript to select by CSS Selector"
 let config = {
-  screenshotName: "Select-cssSelector",
-  fullPage: false, //You can make this property as true in case of Chrome browser
-  selectDOM: {
-    cssSelector: ["CSS-Selector-1", "CSS-Selector-2"], // Selecting elements by CSS selector, you can select multiple at once
-  },
+screenshotName: "Select-cssSelector",
+fullPage: false, //You can make this property as true in case of Chrome browser
+selectDOM: {
+cssSelector: ["CSS-Selector-1", "CSS-Selector-2"], // Selecting elements by CSS selector, you can select multiple at once
+},
 };
 await driver.executeScript("smartui.takeScreenshot", config);
 ```
@@ -119,42 +203,42 @@ The following are the different options which are currently supported:
 
 ```js title="This is a sample for your webhook configuration for Puppeteer"
 await page.evaluate((_) => {},
-    `lambdatest_action: ${JSON.stringify({ action: 'smartui.takeScreenshot', arguments: { fullPage: false, screenshotName: 'dom-screenshot', ignoreDOM : {id:["HTML DOM Id"]} }})}`)
+`lambdatest_action: ${JSON.stringify({ action: 'smartui.takeScreenshot', arguments: { fullPage: false, screenshotName: 'dom-screenshot', ignoreDOM : {id:["HTML DOM Id"]} }})}`)
 ```
 
 ```js title="This is a sample for your webhook configuration for Puppeteer"
 await page.evaluate((_) => {},
-    `lambdatest_action: ${JSON.stringify({ action: 'smartui.takeScreenshot', arguments: { fullPage: false, screenshotName: 'dom-screenshot', ignoreDOM : {class:["<CSS Class>"]} }})}`)
+`lambdatest_action: ${JSON.stringify({ action: 'smartui.takeScreenshot', arguments: { fullPage: false, screenshotName: 'dom-screenshot', ignoreDOM : {class:["<CSS Class>"]} }})}`)
 ```
 
 ```js title="This is a sample for your webhook configuration for Puppeteer"
 await page.evaluate((_) => {},
-    `lambdatest_action: ${JSON.stringify({ action: 'smartui.takeScreenshot', arguments: { fullPage: false, screenshotName: 'dom-screenshot',  ignoreXPath: ['Xpath-1', 'Xpath-2']} })}`)
+`lambdatest_action: ${JSON.stringify({ action: 'smartui.takeScreenshot', arguments: { fullPage: false, screenshotName: 'dom-screenshot',  ignoreXPath: ['Xpath-1', 'Xpath-2']} })}`)
 ```
 
 ```js title="This is a sample for your webhook configuration for Puppeteer"
 await page.evaluate((_) => {},
-    `lambdatest_action: ${JSON.stringify({ action: 'smartui.takeScreenshot', arguments: { fullPage: false, screenshotName: 'dom-screenshot', ignoreDOM : {cssSelector:["<CSS Selector>"]} }})}`)
+`lambdatest_action: ${JSON.stringify({ action: 'smartui.takeScreenshot', arguments: { fullPage: false, screenshotName: 'dom-screenshot', ignoreDOM : {cssSelector:["<CSS Selector>"]} }})}`)
 ```
 
 ```js title="This is a sample for your webhook configuration for Puppeteer"
 await page.evaluate((_) => {},
-    `lambdatest_action: ${JSON.stringify({ action: 'smartui.takeScreenshot', arguments: { fullPage: false, screenshotName: 'dom-screenshot', selectDOM : {id:["HTML DOM Id"]} }})}`)
+`lambdatest_action: ${JSON.stringify({ action: 'smartui.takeScreenshot', arguments: { fullPage: false, screenshotName: 'dom-screenshot', selectDOM : {id:["HTML DOM Id"]} }})}`)
 ```
 
 ```js title="This is a sample for your webhook configuration for Puppeteer"
 await page.evaluate((_) => {},
-    `lambdatest_action: ${JSON.stringify({ action: 'smartui.takeScreenshot', arguments: { fullPage: false, screenshotName: 'dom-screenshot', selectDOM : {class:["<CSS Class>"]} }})}`)
+`lambdatest_action: ${JSON.stringify({ action: 'smartui.takeScreenshot', arguments: { fullPage: false, screenshotName: 'dom-screenshot', selectDOM : {class:["<CSS Class>"]} }})}`)
 ```
 
 ```js title="This is a sample for your webhook configuration for Puppeteer"
 await page.evaluate((_) => {},
-    `lambdatest_action: ${JSON.stringify({ action: 'smartui.takeScreenshot', arguments: { fullPage: false, screenshotName: 'dom-screenshot',  selectXPath: ['Xpath-1', 'Xpath-2']} })}`)
+`lambdatest_action: ${JSON.stringify({ action: 'smartui.takeScreenshot', arguments: { fullPage: false, screenshotName: 'dom-screenshot',  selectXPath: ['Xpath-1', 'Xpath-2']} })}`)
 ```
 
 ```js title="This is a sample for your webhook configuration for Puppeteer"
 await page.evaluate((_) => {},
-    `lambdatest_action: ${JSON.stringify({ action: 'smartui.takeScreenshot', arguments: { fullPage: false, screenshotName: 'dom-screenshot', selectDOM : {cssSelector:["<CSS Selector>"]} }})}`)
+`lambdatest_action: ${JSON.stringify({ action: 'smartui.takeScreenshot', arguments: { fullPage: false, screenshotName: 'dom-screenshot', selectDOM : {cssSelector:["<CSS Selector>"]} }})}`)
 ```
 
 ## Configuration for Playwright
@@ -171,40 +255,40 @@ The following are the different options which are currently supported:
 
 ```js title="This is a sample for your webhook configuration for Playwright"
 await page.evaluate((_) => {},
-    `lambdatest_action: ${JSON.stringify({ action: 'smartui.takeScreenshot', arguments: { fullPage: false, screenshotName: 'dom-screenshot', ignoreDOM : {id:["HTML DOM Id"]} }})}`)
+`lambdatest_action: ${JSON.stringify({ action: 'smartui.takeScreenshot', arguments: { fullPage: false, screenshotName: 'dom-screenshot', ignoreDOM : {id:["HTML DOM Id"]} }})}`)
 ```
 
 ```js title="This is a sample for your webhook configuration for Playwright"
 await page.evaluate((_) => {},
-    `lambdatest_action: ${JSON.stringify({ action: 'smartui.takeScreenshot', arguments: { fullPage: false, screenshotName: 'dom-screenshot', ignoreDOM : {class:["<CSS Class>"]} }})}`)
+`lambdatest_action: ${JSON.stringify({ action: 'smartui.takeScreenshot', arguments: { fullPage: false, screenshotName: 'dom-screenshot', ignoreDOM : {class:["<CSS Class>"]} }})}`)
 ```
 
 ```js title="This is a sample for your webhook configuration for Playwright"
 await page.evaluate((_) => {},
-    `lambdatest_action: ${JSON.stringify({ action: 'smartui.takeScreenshot', arguments: { fullPage: false, screenshotName: 'dom-screenshot',  ignoreXPath: ['Xpath-1', 'Xpath-2']} })}`)
+`lambdatest_action: ${JSON.stringify({ action: 'smartui.takeScreenshot', arguments: { fullPage: false, screenshotName: 'dom-screenshot',  ignoreXPath: ['Xpath-1', 'Xpath-2']} })}`)
 ```
 
 ```js title="This is a sample for your webhook configuration for Playwright"
 await page.evaluate((_) => {},
-    `lambdatest_action: ${JSON.stringify({ action: 'smartui.takeScreenshot', arguments: { fullPage: false, screenshotName: 'dom-screenshot', ignoreDOM : {cssSelector:["<CSS Selector>"]} }})}`)
+`lambdatest_action: ${JSON.stringify({ action: 'smartui.takeScreenshot', arguments: { fullPage: false, screenshotName: 'dom-screenshot', ignoreDOM : {cssSelector:["<CSS Selector>"]} }})}`)
 ```
 
 ```js title="This is a sample for your webhook configuration for Playwright"
 await page.evaluate((_) => {},
-    `lambdatest_action: ${JSON.stringify({ action: 'smartui.takeScreenshot', arguments: { fullPage: false, screenshotName: 'dom-screenshot', selectDOM : {id:["HTML DOM Id"]} }})}`)
+`lambdatest_action: ${JSON.stringify({ action: 'smartui.takeScreenshot', arguments: { fullPage: false, screenshotName: 'dom-screenshot', selectDOM : {id:["HTML DOM Id"]} }})}`)
 ```
 
 ```js title="This is a sample for your webhook configuration for Playwright"
 await page.evaluate((_) => {},
-    `lambdatest_action: ${JSON.stringify({ action: 'smartui.takeScreenshot', arguments: { fullPage: false, screenshotName: 'dom-screenshot', selectDOM : {class:["<CSS Class>"]} }})}`)
+`lambdatest_action: ${JSON.stringify({ action: 'smartui.takeScreenshot', arguments: { fullPage: false, screenshotName: 'dom-screenshot', selectDOM : {class:["<CSS Class>"]} }})}`)
 ```
 
 ```js title="This is a sample for your webhook configuration for Playwright"
 await page.evaluate((_) => {},
-    `lambdatest_action: ${JSON.stringify({ action: 'smartui.takeScreenshot', arguments: { fullPage: false, screenshotName: 'dom-screenshot',  selectXPath: ['Xpath-1', 'Xpath-2']} })}`)
+`lambdatest_action: ${JSON.stringify({ action: 'smartui.takeScreenshot', arguments: { fullPage: false, screenshotName: 'dom-screenshot',  selectXPath: ['Xpath-1', 'Xpath-2']} })}`)
 ```
 
 ```js title="This is a sample for your webhook configuration for Playwright"
 await page.evaluate((_) => {},
-    `lambdatest_action: ${JSON.stringify({ action: 'smartui.takeScreenshot', arguments: { fullPage: false, screenshotName: 'dom-screenshot', selectDOM : {cssSelector:["<CSS Selector>"]} }})}`)
+`lambdatest_action: ${JSON.stringify({ action: 'smartui.takeScreenshot', arguments: { fullPage: false, screenshotName: 'dom-screenshot', selectDOM : {cssSelector:["<CSS Selector>"]} }})}`)
 ```

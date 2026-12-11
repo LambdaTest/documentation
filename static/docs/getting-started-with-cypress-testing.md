@@ -26,8 +26,8 @@ cd Cypress-Cloud
 **Windows**
 
 ```js
-set LT_USERNAME=YOUR_LAMBDATEST_USERNAME
-set LT_ACCESS_KEY=YOUR_LAMBDATEST_ACCESS_KEY
+set LT_USERNAME="YOUR_LAMBDATEST_USERNAME"
+set LT_ACCESS_KEY="YOUR_LAMBDATEST_ACCESS_KEY"
 ```
 
 **macOS/Linux**
@@ -36,7 +36,7 @@ set LT_ACCESS_KEY=YOUR_LAMBDATEST_ACCESS_KEY
 export LT_USERNAME="YOUR_LAMBDATEST_USERNAME"
 export LT_ACCESS_KEY="YOUR_LAMBDATEST_ACCESS_KEY"
 ```
-3. Install Node.js version 22 or higher (Cypress 16 needs Node.js 22, 24 or 26 and newer). You can download it from the [official Node.js website](https://nodejs.org/en/download/).
+3. Install Node.js version 12 or higher. You can download it from the [official Node.js website](https://nodejs.org/en/download/).
 
 ## Authentication
 
@@ -53,8 +53,8 @@ TestMu AI reads your credentials in one of three ways. When more than one is set
 
 ```json title="lambdatest-config.json"
 "lambdatest_auth": {
-   "username": "<your username>",
-   "access_key": "<your access key>"
+"username": "<your username>",
+"access_key": "<your access key>"
 }
 ```
 
@@ -71,7 +71,7 @@ lambdatest-cypress run --username=<your username> --ak=<your access key>
 
 ## Running Your First Test
 
-Follow these steps to run the sample's Cypress tests on the TestMu AI platform. Run them from the `Cypress-Cloud` folder you cloned in [Prerequisites](#prerequisites).
+Follow these steps to run your first Cypress test on the TestMu AI platform. The steps cover both Cypress v10 and Cypress v9 projects, so pick the tab that matches your setup as you go.
 
 1. Install the TestMu AI Cypress CLI using the below command.
 
@@ -79,41 +79,162 @@ Follow these steps to run the sample's Cypress tests on the TestMu AI platform. 
 npm install -g lambdatest-cypress-cli
 ```
 
-2. The sample already has a `lambdatest-config.json` file with the auth, browsers and run settings. It runs the specs in `cypress/e2e/examples` with Cypress 16.5.1 on the latest Chrome and Firefox on Windows 11. You do not need to run `npm install` locally, because the tests run on the cloud. The key parts:
+2. Clone the Cypress kitchen sink repo using the following command.
 
-```json title="lambdatest-config.json"
+```bash
+# Clone the kitchen sink repo
+git clone https://github.com/cypress-io/cypress-example-kitchensink.git
+
+# Go to the cloned directory
+cd cypress-example-kitchensink
+```
+
+```bash
+# Clone the kitchen sink repo
+git clone https://github.com/cypress-io/cypress-example-kitchensink.git
+
+# Go to the cloned directory
+cd cypress-example-kitchensink
+
+# Checkout to this commit
+git checkout ab10094ef7b199ae7febafec413a0626414bcd3c
+```
+
+Once you clone the kitchen sink repo, below will be the structure of your Cypress project.
+
+```bash
+...
+cypress
+|-- fixtures
+|-- e2e
+|-- support
+cypress.config.js
+...
+```
+
+```bash
+...
+cypress
+|-- fixtures
+|-- integration
+|-- plugins
+|-- support
+cypress.json
+...
+```
+
+3. Install the npm dependencies by passing the below command.
+
+```bash
+npm install
+```
+
+4. Create the `lambdatest-config.json` file that contains configurations like auth, capabilities, and test settings needed to run successfully on TestMu AI.
+
+Use `init` command to generate the sample configuration files.
+
+```bash
+lambdatest-cypress init --cv=10
+```
+
+```bash
+lambdatest-cypress init
+```
+
+Once you run the above command, below is the project structure for the `lambdatest-config.json` file.
+
+```js
 {
-  "lambdatest_auth": {
-    "username": "<Your LambdaTest username>",
-    "access_key": "<Your LambdaTest access key>"
-  },
-  "browsers": [
-    { "browser": "Chrome", "platform": "Windows 11", "versions": ["latest"] },
-    { "browser": "Firefox", "platform": "Windows 11", "versions": ["latest"] }
-  ],
-  "run_settings": {
-    "build_name": "Cypress-Cloud sample",
-    "parallels": 2,
-    "specs": "./cypress/e2e/examples/*.spec.js",
-    "npm_dependencies": {
-      "cypress": "16.5.1"
-    }
-  }
+"lambdatest_auth": {
+"username": "<your TestMu AI username>",
+"access_key": "<your TestMu AI access key>"
+},
+"browsers": [
+{
+"browser": "Chrome",
+"platform": "Windows 10",
+"versions": [
+"latest-1"
+]
+},
+{
+"browser": "Firefox",
+"platform": "Windows 10",
+"versions": [
+"latest-1"
+]
+}
+],
+"run_settings": {
+"cypress_config_file": "cypress.config.js",
+"reporter_config_file": "base_reporter_config.json",
+"build_name": "build-name",
+"parallels": 1,
+"specs": "./*.cy.js",
+"ignore_files": "",
+"network": false,
+"headless": false,
+"npm_dependencies": {
+"cypress": "10.0.0"
+}
+},
+"tunnel_settings": {
+"tunnel": false,
+"tunnel_name": null
+}
 }
 ```
 
-The CLI fills the `<Your LambdaTest username>` and `<Your LambdaTest access key>` placeholders from `LT_USERNAME` and `LT_ACCESS_KEY`, so leave them as they are. For Cypress 10 and newer, the CLI finds `cypress.config.js` on its own, so the file has no `cypress_config_file` key.
-
-**Using your own Cypress project**
-Run `lambdatest-cypress init` in your project folder to generate a `lambdatest-config.json`, then set the browsers, specs and Cypress version. Do not run it in the sample folder: it replaces the sample's file with placeholder values. See the [Cypress CLI commands](https://www.testmuai.com/support/docs/cypress-cli-commands/).
-
-3. Pass the below command to run the test. `--sync=true` makes the CLI wait for the build to finish and print the result.
-
 ```bash
-lambdatest-cypress run --sync=true
+app
+{
+"lambdatest_auth": {
+"username": "<your TestMu AI username>",
+"access_key": "<your TestMu AI access key>"
+},
+"browsers": [
+{
+"browser": "Chrome",
+"platform": "Windows 10",
+"versions": [
+"latest-1"
+]
+},
+{
+"browser": "Firefox",
+"platform": "Windows 10",
+"versions": [
+"latest-1"
+]
+}
+],
+"run_settings": {
+"cypress_config_file": "cypress.json",
+"reporter_config_file": "base_reporter_config.json",
+"build_name": "build-name",
+"parallels": 1,
+"specs": "./*.spec.js",
+"ignore_files": "",
+"network": false,
+"headless": false,
+"npm_dependencies": {
+"cypress": "9.0.0"
+}
+},
+"tunnel_settings": {
+"tunnel": false,
+"tunnel_name": null
+}
+}
 ```
 
-4. Visit the TestMu AI Automation dashboard to view your test results. The CLI also prints a link to view the Cypress test build.
+5. Pass the below command to run the test.
+
+```bash
+lambdatest-cypress run
+```
+
+6. Visit the TestMu AI Automation dashboard to view your test results. The CLI also prints a link to view the Cypress test build.
 
 ## Run Your Tests in Parallel
 
@@ -135,9 +256,9 @@ lambdatest-cypress run --parallels 5
 
 ```json
 {
-  "run_settings": {
-    "parallels": 5
-  }
+"run_settings": {
+"parallels": 5
+}
 }
 ```
 
@@ -151,10 +272,10 @@ To test locally hosted websites on the TestMu AI platform, set up the [TestMu AI
 Next, activate the tunnel capability in the `lambdatest-config.json` file under the `tunnel_settings` section as shown below.
 
 ```json
-  "tunnel_settings": {
-		"tunnel": true,
-		"tunnel_name": "LT_Tunnel"
-	}
+"tunnel_settings": {
+"tunnel": true,
+"tunnel_name": "LT_Tunnel"
+}
 ```
 
 You can provide the name of the **TestMu AI tunnel** as per your requirements.
@@ -163,6 +284,6 @@ You can provide the name of the **TestMu AI tunnel** as per your requirements.
 
 Continue with the guides below to generate, configure, and scale your Cypress runs on TestMu AI.
 
-- [Generate Cypress tests with AI coding assistants](https://www.testmuai.com/support/docs/cypress-agent-skills/) using Cypress Agent Skills.
-- [Reference the Cypress CLI commands](https://www.testmuai.com/support/docs/cypress-cli-commands/) for the full lambdatest-cypress command and flag list.
-- [Check the supported browsers and OS](https://www.testmuai.com/support/docs/supported-browsers-and-os/) to see the versions and platforms you can target.
+- [Generate Cypress tests with AI coding assistants](/support/docs/cypress-agent-skills/) using Cypress Agent Skills.
+- [Reference the Cypress CLI commands](/support/docs/cypress-cli-commands/) for the full lambdatest-cypress command and flag list.
+- [Check the supported browsers and OS](/support/docs/supported-browsers-and-os/) to see the versions and platforms you can target.

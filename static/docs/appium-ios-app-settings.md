@@ -115,23 +115,23 @@ Pass `updateAppSettings` inside `lt:options` (W3C). Below shown is an example wr
 
 ```python
 options = {
-    "platformName": "iOS",
-    "lt:options": {
-        "deviceName": "iPhone 15",
-        "platformVersion": "17",
-        "isRealMobile": True,
-        "app": "lt://APP_ID",
-        "updateAppSettings": {
-            "Permission Settings": {
-                "Location": "While using the app",
-                "Precise Location": "On"
-            },
-            "Allow Cross-Website Tracking": "On",
-            "Environment": "QA_1",
-            "Slider-1": "0.5",
-            "TextField-1": "sample text"
-        }
-    }
+"platformName": "iOS",
+"lt:options": {
+"deviceName": "iPhone 15",
+"platformVersion": "17",
+"isRealMobile": True,
+"app": "lt://APP_ID",
+"updateAppSettings": {
+"Permission Settings": {
+"Location": "While using the app",
+"Precise Location": "On"
+},
+"Allow Cross-Website Tracking": "On",
+"Environment": "QA_1",
+"Slider-1": "0.5",
+"TextField-1": "sample text"
+}
+}
 }
 ```
 
@@ -143,13 +143,13 @@ The keys and values follow the same rules as the hook: setting **titles must mat
 
 | Scenario | Error message |
 |---|---|
-| App has no Settings Bundle | `Invalid test parameters: updateAppSettings capability is not supported for the app_id <app> specified in the 'app' params - the app does not have a Settings Bundle. Remove the updateAppSettings capability or upload a build that includes Settings.bundle.` |
+| App has no Settings Bundle | `Invalid test parameters: updateAppSettings capability is not supported for the app_id  specified in the 'app' params - the app does not have a Settings Bundle. Remove the updateAppSettings capability or upload a build that includes Settings.bundle.` |
 | Web / no-app session | `updateAppSettings capability is only supported for iOS real device app automation tests` |
 | Android session | `updateAppSettings capability is not supported with android platform` |
 
 ## Additional Links
 
-- [Advanced Configuration for Capabilities](https://www.testmuai.com/support/docs/desired-capabilities-in-appium/)
-- [How to test locally hosted apps](https://www.testmuai.com/support/docs/testing-locally-hosted-pages/)
-- [How to integrate TestMu AI with CI/CD](https://www.testmuai.com/support/docs/integrations-with-ci-cd-tools/)
+- [Advanced Configuration for Capabilities](/support/docs/desired-capabilities-in-appium/)
+- [How to test locally hosted apps](/support/docs/testing-locally-hosted-pages/)
+- [How to integrate TestMu AI with CI/CD](/support/docs/integrations-with-ci-cd-tools/)
 - [Building a settings bundle for your app (Apple Developer)](https://developer.apple.com/documentation/foundation/building-a-settings-bundle-for-your-app)

@@ -38,7 +38,7 @@ To Integrate Tosca with HyperExecute using YAML, follow the below mentioned step
 
 ### Prerequisite
 
--  Ensure that you have integrated Tosca with [TestMu AI's cloud-based Selenium Grid](https://www.testmuai.com/support/docs/tricentis-tosca-integration-testmu-selenium-grid/).
+-  Ensure that you have integrated Tosca with [TestMu AI's cloud-based Selenium Grid](/support/docs/tricentis-tosca-integration-testmu-selenium-grid/).
 
 **Step 1:** Create an Execution List:
 
@@ -115,8 +115,8 @@ post:
 
 uploadArtefacts:
 - name: Logs
-  path:
-    - Demo_Sample/**
+path:
+- Demo_Sample/**
 
 ```
 > Each machine has a Tosca commander Client installed on HyperExecute. To successfully run your tests, your Tosca licenses must be pre-configured on the machine. To do so, we use the **ToscaLicenseConfiguration.exe** along with the **connect-cloud** parameter to validate the licenses as a **pre-step** before triggering the tests. The complete command is added under **pre** in the above sample.

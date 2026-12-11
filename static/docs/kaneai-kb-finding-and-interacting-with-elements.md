@@ -195,7 +195,7 @@ drag "Card A" to "Column B"
 
 Use **Manual Interaction** to capture sliders, slide-to-confirm gestures, and other dynamic-target drags that NL cannot resolve reliably on supported platforms. Manual drag recording is available on Desktop Web, Android apps, and iOS apps. On Mobile Web, drag and drop must be authored using natural language; Manual Interaction does not capture drag gestures.
 
-See the [Drag and Drop](https://www.testmuai.com/support/docs/kane-ai-drag-drop/) guide for the full platform matrix, gesture classification rules, and replay behavior.
+See the [Drag and Drop](/support/docs/kane-ai-drag-drop/) guide for the full platform matrix, gesture classification rules, and replay behavior.
 
 ## When Natural Language Isn't Enough
 
@@ -211,16 +211,16 @@ Use the `/` command and select **"Add JS Snippet"** to execute JavaScript direct
 document.querySelector('my-component').shadowRoot.querySelector('.hidden-btn').click();
 ```
 
-See the [JS Snippets & Workarounds](https://www.testmuai.com/support/docs/kaneai-kb-js-snippets-and-workarounds) guide for a comprehensive list of scenarios where JS scripting is the recommended approach.
+See the [JS Snippets & Workarounds](/support/docs/kaneai-kb-js-snippets-and-workarounds) guide for a comprehensive list of scenarios where JS scripting is the recommended approach.
 
 ## Quick Reference: Element Interaction Commands
 
 | Action | Example Instructions |
 |---|---|
 | **Click** | `click on the "Submit" button` |
-| **Double / N-Click** | `double click the title` , `click the button 5 times`, see [Click Interactions](https://www.testmuai.com/support/docs/kane-ai-click-interactions/) |
-| **Right Click** | `right click on the file row` (web only), see [Click Interactions](https://www.testmuai.com/support/docs/kane-ai-click-interactions/) |
-| **Long Press** | `long press the menu icon for 3 seconds`, see [Click Interactions](https://www.testmuai.com/support/docs/kane-ai-click-interactions/) |
+| **Double / N-Click** | `double click the title` , `click the button 5 times`, see [Click Interactions](/support/docs/kane-ai-click-interactions/) |
+| **Right Click** | `right click on the file row` (web only), see [Click Interactions](/support/docs/kane-ai-click-interactions/) |
+| **Long Press** | `long press the menu icon for 3 seconds`, see [Click Interactions](/support/docs/kane-ai-click-interactions/) |
 | **Type** | `type "hello world" in the search input` |
 | **Clear** | `clear the email input field` |
 | **Hover** | `hover on the "Products" menu` |

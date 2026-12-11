@@ -141,11 +141,11 @@ Use the following arguments in your command line.
 
 Here is how the format of full command would look like:
 
-`<b>LT --user {user login email} --key {user key} --proxy-host {full proxy hostname} --proxy-user {proxy username} -proxy-pass {proxy password} -proxy-port {port number}</b>`
+`LT --user {user login email} --key {user key} --proxy-host {full proxy hostname} --proxy-user {proxy username} -proxy-pass {proxy password} -proxy-port {port number}`
 
 Example of full command:
 
-`<b>LT --user example@lambdatest.com --key 123asd123 --proxy-host abc.wonderproxy.com --proxy-user abcdefg --proxy-pass hijklmnop --proxy-port 12345</b>`
+`LT --user example@lambdatest.com --key 123asd123 --proxy-host abc.wonderproxy.com --proxy-user abcdefg --proxy-pass hijklmnop --proxy-port 12345`
 
 ### Command References
 Following is the list of command arguments which can be used as modifiers while executing the binary file:

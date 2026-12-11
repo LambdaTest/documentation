@@ -2,6 +2,34 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
+\ndescribe('Test Case name', () => {\n  beforeEach(() => {\n\n    cy.visit('Required URL')\n  })\n\n  it('SmartUI Snapshot', () => {\n    cy.smartuiSnapshot('Screenshot Name');\n  })\n})"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Step 4: Configure YAML in your Test Suite",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "YAML",
+        "text": "---\nversion: 0.1\nglobalTimeout: 90\ntestSuiteTimeout: 90\ntestSuiteStep: 90\n\nrunson: linux\n\nautosplit: true\n\n# highlight-next-line\ncypress: true\n\nretryOnFailure: true\nmaxRetries: 1\n\nconcurrency: 1\n\nenv:\n  CYPRESS_CACHE_FOLDER: cypressCache\n  PROJECT_TOKEN: \"YOUR_PROJECT_TOKEN\"\n\ncacheKey: '{{ checksum \"package.json\" }}'\ncacheDirectories:\n  - node_modules\n  - cypressCache\n\npre:\n  - npm install @lambdatest/smartui-cli @lambdatest/cypress-driver cypress@v13\n  - npx smartui config:create smartui-web.json\n\npost:\n  - cat hyp-smartui-sdk-cypress.yaml\n\ntestDiscovery:\n  type: raw\n  mode: static\n  command: ls cypress/e2e\n\ntestRunnerCommand: npx smartui --config smartui-web.json exec -- npx cypress run --spec cypress/e2e/smartuiSDKLocal.cy.js --browser chrome --headed\n\njobLabel: [\"smart-ui-sdk\", \"hyperexecute\", \"cypress\"]"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Code sample 3",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Shell",
+        "text": "pre:\n  - npm install @lambdatest/smartui-cli @lambdatest/cypress-driver cypress@v13\n  - npx smartui config:create smartui-web.json"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Run the below command in your terminal at the root folder of the project",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Shell",
+        "text": "./hyperexecute --config RELATIVE_PATH_OF_YOUR_YAML_FILE"
+      }
+    ],
+    "dateModified": "2026-09-09T19:10:37+05:30"
+  }) }}
+/>
+
 This documentation will guide you step-by-step to execute the SmartUI tests on the HyperExecute platform using Selenium
 
 > **Note :** SmartUI SDK only supports Cypress versions >= 10.0.0
@@ -10,10 +38,10 @@ This documentation will guide you step-by-step to execute the SmartUI tests on t
 
 To run the Tests on HyperExecute from your Local System, you are required:
 
-- Your TestMu AI [Username and Access key](https://www.testmuai.com/support/docs/hyperexecute-how-to-get-my-username-and-access-key/)
-- [HyperExecute CLI](https://www.testmuai.com/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/) in order to initiate a test execution Job .
-- Setup the [Environmental Variable](https://www.testmuai.com/support/docs/hyperexecute-environment-variable-setup/)
-- [HyperExecute YAML](https://www.testmuai.com/support/docs/hyperexecute-yaml-version0.2/) file which contains all the necessary instructions.
+- Your TestMu AI [Username and Access key](/support/docs/hyperexecute-how-to-get-my-username-and-access-key/)
+- [HyperExecute CLI](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/) in order to initiate a test execution Job .
+- Setup the [Environmental Variable](/support/docs/hyperexecute-environment-variable-setup/)
+- [HyperExecute YAML](/support/docs/hyperexecute-yaml-version0.2/) file which contains all the necessary instructions.
 - Login to [TestMu AI SmartUI](https://www.testmuai.com/login/?redirectTo=https://smartui.lambdatest.com/) with your credentials.
 
 ## Step 1: Create a SmartUI Project
@@ -44,14 +72,14 @@ You can incorporate SmartUI into your custom `Cypress` test script, as shown bel
 ```javascript
 /// <reference types="cypress" />
 describe('Test Case name', () => {
-  beforeEach(() => {
+beforeEach(() => {
 
-    cy.visit('Required URL')
-  })
+cy.visit('Required URL')
+})
 
-  it('SmartUI Snapshot', () => {
-    cy.smartuiSnapshot('Screenshot Name');
-  })
+it('SmartUI Snapshot', () => {
+cy.smartuiSnapshot('Screenshot Name');
+})
 })
 ```
 
@@ -107,25 +135,25 @@ maxRetries: 1
 concurrency: 1
 
 env:
-  CYPRESS_CACHE_FOLDER: cypressCache
-  PROJECT_TOKEN: "YOUR_PROJECT_TOKEN"
+CYPRESS_CACHE_FOLDER: cypressCache
+PROJECT_TOKEN: "YOUR_PROJECT_TOKEN"
 
 cacheKey: '{{ checksum "package.json" }}'
 cacheDirectories:
-  - node_modules
-  - cypressCache
+- node_modules
+- cypressCache
 
 pre:
-  - npm install @lambdatest/smartui-cli @lambdatest/cypress-driver cypress@v13
-  - npx smartui config:create smartui-web.json
+- npm install @lambdatest/smartui-cli @lambdatest/cypress-driver cypress@v13
+- npx smartui config:create smartui-web.json
 
 post:
-  - cat hyp-smartui-sdk-cypress.yaml
+- cat hyp-smartui-sdk-cypress.yaml
 
 testDiscovery:
-  type: raw
-  mode: static
-  command: ls cypress/e2e
+type: raw
+mode: static
+command: ls cypress/e2e
 
 testRunnerCommand: npx smartui --config smartui-web.json exec -- npx cypress run --spec cypress/e2e/smartuiSDKLocal.cy.js --browser chrome --headed
 
@@ -136,8 +164,8 @@ It is mandatory to mention these commands in the pre flag to download all the ne
 
 ```bash
 pre:
-  - npm install @lambdatest/smartui-cli @lambdatest/cypress-driver cypress@v13
-  - npx smartui config:create smartui-web.json
+- npm install @lambdatest/smartui-cli @lambdatest/cypress-driver cypress@v13
+- npx smartui config:create smartui-web.json
 ```
 
 ## Step 5: Execute your Test Suite

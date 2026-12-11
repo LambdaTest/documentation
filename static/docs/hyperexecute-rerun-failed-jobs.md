@@ -5,7 +5,7 @@
 When a job finishes with failures, you do not have to trigger the whole pipeline again to check a fix. From the job page you can **rerun the job**. A rerun is a whole new HyperExecute job, not a retry of individual tests inside the original one: it checks the code out again, uses the same YAML the original job ran with, and gets its own job number, logs and results.
 
 **On-premise deployments**
-Rerun is available on-prem, with the same [prerequisites](#prerequisites). If you do not see it on a failed job, check that the job's code came from Git and that it used YAML version 0.1. See the [On-Premise User Guide](https://www.testmuai.com/support/docs/hyperexecute-on-premise-user-guide/#step-8-review-results-and-rerun-failures).
+Rerun is available on-prem, with the same [prerequisites](#prerequisites). If you do not see it on a failed job, check that the job's code came from Git and that it used YAML version 0.1. See the [On-Premise User Guide](/support/docs/hyperexecute-on-premise-user-guide/#step-8-review-results-and-rerun-failures).
 
 ## Two ways to rerun a job
 
@@ -19,7 +19,7 @@ Either type can run on the commit the original job ran or on the latest commit o
 ## Prerequisites
 
 - Your test suite is on **Git** (GitHub, Azure Repos and Bitbucket are supported). A rerun checks the code out again, so it needs somewhere to check it out from.
-- A Git token the checkout can use. HyperExecute uses the [project's PAT](https://www.testmuai.com/support/docs/hyperexecute-projects/) first. If the project has no PAT, it falls back to a secret named `git_token`, which can be saved at the **user**, **project** or **organization** level. If neither is found, the rerun cannot check the code out.
+- A Git token the checkout can use. HyperExecute uses the [project's PAT](/support/docs/hyperexecute-projects/) first. If the project has no PAT, it falls back to a secret named `git_token`, which can be saved at the **user**, **project** or **organization** level. If neither is found, the rerun cannot check the code out.
 - The job uses **YAML version 0.1**.
 - You can open the job's project and run jobs in it.
 
@@ -55,7 +55,7 @@ If a failed scenario contains several test cases, all of them are rerun.
 
 - **The same YAML** as the original job, even on the latest commit, so the environment does not change underneath you.
 - **The project** the original job ran in.
-- **The labels** of the original job, with `Rerun-#<original job number>` added as the first label, so reruns are easy to spot in the Jobs list.
+- **The labels** of the original job, with `Rerun-#` added as the first label, so reruns are easy to spot in the Jobs list.
 - **Your policies**, applied fresh to the new job rather than carried over from the original run.
 
 ## When Rerun is unavailable

@@ -8,7 +8,7 @@ KPI threshold alerts are being rolled out gradually. If you don't see the **KPI 
 
 ## KPIs you can watch {#kpis-you-can-watch}
 
-You can watch the five **Test States** KPIs from the Insights weekly report. For exactly how each one is counted, see [KPI Definitions](https://www.testmuai.com/support/docs/analytics-kpi-definitions/#kpi-threshold-alerts).
+You can watch the five **Test States** KPIs from the Insights weekly report. For exactly how each one is counted, see [KPI Definitions](/support/docs/analytics-kpi-definitions/#kpi-threshold-alerts).
 
 | KPI | What is counted | Counts |
 |---|---|---|
@@ -20,14 +20,14 @@ You can watch the five **Test States** KPIs from the Insights weekly report. For
 
 New Failures and Consistent Failures compare the window with the same number of days just before it. For example, with a 7-day window, the last 7 days are compared with the 7 days before them.
 
-The **New Failures** KPI is different from the **New Failure** [smart tag](https://www.testmuai.com/support/docs/analytics-smart-tags-test-intelligence/). The smart tag marks a single test whose latest run failed after a run of passes. The KPI counts tests across the whole window, compared with the window before it.
+The **New Failures** KPI is different from the **New Failure** [smart tag](/support/docs/analytics-smart-tags-test-intelligence/). The smart tag marks a single test whose latest run failed after a run of passes. The KPI counts tests across the whole window, compared with the window before it.
 
 ## Set up KPI threshold alerts {#set-up-kpi-threshold-alerts}
 
 Go to **Organization Settings → Org Product Preferences → Insights → Smart Tags**. The **Smart Tags and Anomaly Notifications** card holds the settings, which apply to the whole organization:
 
 1. Turn on **Enable anomaly notifications**.
-2. Turn on **KPI threshold alerts**. The **Build anomaly digest** above it is a separate switch for [anomaly notifications](https://www.testmuai.com/support/docs/analytics-build-insights-test-cases/#anomaly-notifications); you can turn on either or both.
+2. Turn on **KPI threshold alerts**. The **Build anomaly digest** above it is a separate switch for [anomaly notifications](/support/docs/analytics-build-insights-test-cases/#anomaly-notifications); you can turn on either or both.
 3. Under **Window and check frequency**:
    - **Count tests in the last** — the window, from 1 to 15 days. The default is 7 days.
    - **Check every** — **6h**, **12h** or **Daily**. The default is **Daily**.
@@ -71,21 +71,21 @@ After you save, the first check runs within about an hour.
 
 ```json
 {
-  "schema_version": 1,
-  "event": "insights_kpi_alert",
-  "environment": "production",
-  "org_id": 123456,
-  "slot": "2026-10-14T06:00:00Z",
-  "window": { "from": "2026-10-07T06:00:00Z", "to": "2026-10-14T06:00:00Z", "days": 7 },
-  "frequency_hours": 6,
-  "breaches": [
-    { "kpi": "consistent_failures", "label": "Consistent Failures", "count": 49, "threshold": 20 }
-  ],
-  "watched": [
-    { "kpi": "consistent_failures", "label": "Consistent Failures", "count": 49, "threshold": 20 },
-    { "kpi": "unstable", "label": "Unstable", "count": 4, "threshold": 25 }
-  ],
-  "insights_url": "https://…"
+"schema_version": 1,
+"event": "insights_kpi_alert",
+"environment": "production",
+"org_id": 123456,
+"slot": "2026-10-14T06:00:00Z",
+"window": { "from": "2026-10-07T06:00:00Z", "to": "2026-10-14T06:00:00Z", "days": 7 },
+"frequency_hours": 6,
+"breaches": [
+{ "kpi": "consistent_failures", "label": "Consistent Failures", "count": 49, "threshold": 20 }
+],
+"watched": [
+{ "kpi": "consistent_failures", "label": "Consistent Failures", "count": 49, "threshold": 20 },
+{ "kpi": "unstable", "label": "Unstable", "count": 4, "threshold": 25 }
+],
+"insights_url": "https://…"
 }
 ```
 
@@ -93,6 +93,6 @@ Webhook payloads are delivered to your endpoint wherever it is hosted, so webhoo
 
 ## Related
 
-- [Anomaly notifications](https://www.testmuai.com/support/docs/analytics-build-insights-test-cases/#anomaly-notifications) — a digest when a build finishes with anomalies.
-- [Smart Tags](https://www.testmuai.com/support/docs/analytics-smart-tags-test-intelligence/) — smart tags for test sessions and how to configure them.
-- [Build Insights](https://www.testmuai.com/support/docs/analytics-build-insights/) — the build list and build details.
+- [Anomaly notifications](/support/docs/analytics-build-insights-test-cases/#anomaly-notifications) — a digest when a build finishes with anomalies.
+- [Smart Tags](/support/docs/analytics-smart-tags-test-intelligence/) — smart tags for test sessions and how to configure them.
+- [Build Insights](/support/docs/analytics-build-insights/) — the build list and build details.

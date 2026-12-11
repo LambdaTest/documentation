@@ -13,7 +13,7 @@ The workflow has two halves. First you upload your Figma frames to SmartUI as th
 - Your TestMu AI Username and Access Key from the [Account Settings](https://accounts.lambdatest.com/security/username-accesskey) page
 - Figma Personal Access Token ([how to get one](https://help.figma.com/hc/en-us/articles/8085703771159-Manage-personal-access-tokens))
 - An Appium test suite for your app
-- Your app uploaded to the real device cloud so you have an `app_url`. See [Upload your app](https://www.testmuai.com/support/docs/upload-apps-on-real-device-cloud/)
+- Your app uploaded to the real device cloud so you have an `app_url`. See [Upload your app](/support/docs/upload-apps-on-real-device-cloud/)
 
 ## Understanding the Tokens and Credentials
 
@@ -75,23 +75,23 @@ The file must have a `.json` extension, and the command refuses to overwrite a f
 
 ```json title="designs.json"
 {
-  "mobile": [
-    {
-      "name": "Pixel 8",
-      "platform": ["android 14"],
-      "orientation": "portrait"
-    }
-  ],
-  "figma": {
-    "depth": 1,
-    "configs": [
-      {
-        "figma_file_token": "abc12345",
-        "figma_ids": ["2417-58969"],
-        "screenshot_names": ["homepage"]
-      }
-    ]
-  }
+"mobile": [
+{
+"name": "Pixel 8",
+"platform": ["android 14"],
+"orientation": "portrait"
+}
+],
+"figma": {
+"depth": 1,
+"configs": [
+{
+"figma_file_token": "abc12345",
+"figma_ids": ["2417-58969"],
+"screenshot_names": ["homepage"]
+}
+]
+}
 }
 ```
 
@@ -108,7 +108,7 @@ The file must have a `.json` extension, and the command refuses to overwrite a f
 | `figma.configs[].screenshot_names` | Names given to the uploaded frames. If you supply this array it must have exactly the same number of entries as `figma_ids`, in the same order. Names must be unique across the whole file. | Optional |
 | `smartIgnore` | Top level boolean accepted by the config schema and forwarded with the upload. | Optional |
 
-If you add a property that is not listed above, the CLI logs `Additional property "<name>" is not allowed` as a warning and then continues with the upload. The extra key is ignored rather than applied, so check for this warning if a setting you added appears to have no effect.
+If you add a property that is not listed above, the CLI logs `Additional property "" is not allowed` as a warning and then continues with the upload. The extra key is ignored rather than applied, so check for this warning if a setting you added appears to have no effect.
 
 ### 4. Set Environment Variables
 
@@ -168,7 +168,7 @@ curl -u "$LT_USERNAME:$LT_ACCESS_KEY" \
 -F "name=YourAppName"
 ```
 
-The response contains an `app_url` field, already in `lt://APP...` form, which is the value you pass as the `app` capability in the next step. For other upload options see [Upload your app](https://www.testmuai.com/support/docs/upload-apps-on-real-device-cloud/).
+The response contains an `app_url` field, already in `lt://APP...` form, which is the value you pass as the `app` capability in the next step. For other upload options see [Upload your app](/support/docs/upload-apps-on-real-device-cloud/).
 
 ### 7. Configure your Appium capabilities
 
@@ -176,33 +176,33 @@ This is the half that produces the app screenshots. Use the same device here as 
 
 ```javascript title="NodeJS example"
 let capabilities = {
-  deviceName: "Pixel 8",          // must match mobile[].name in designs.json
-  platformName: "android",
-  platformVersion: "14",          // must match mobile[].platform
-  isRealMobile: true,             // Mandatory
-  app: "lt://APP_ID",             // Mandatory
-  //highlight-next-line
-  visual: true,                   // Mandatory
-  name: "Figma app comparison",
-  build: "Real Device App Build",
-  //highlight-start
-  "smartUI.project": "<Your Project Name>", // Mandatory, the project NAME not the project token
-  "smartUI.build": "<Your Build Name>",     // Optional
-  "smartUI.baseline": false,                // Leave false, your Figma build is the baseline
-  //highlight-end
+deviceName: "Pixel 8",          // must match mobile[].name in designs.json
+platformName: "android",
+platformVersion: "14",          // must match mobile[].platform
+isRealMobile: true,             // Mandatory
+app: "lt://APP_ID",             // Mandatory
+//highlight-next-line
+visual: true,                   // Mandatory
+name: "Figma app comparison",
+build: "Real Device App Build",
+//highlight-start
+"smartUI.project": "<Your Project Name>", // Mandatory, the project NAME not the project token
+"smartUI.build": "<Your Build Name>",     // Optional
+"smartUI.baseline": false,                // Leave false, your Figma build is the baseline
+//highlight-end
 };
 
 let gridUrl =
-  "https://" +
-  "<Your Username>" +
-  ":" +
-  "<Your Access Key>" +
-  `@mobile-hub.lambdatest.com/wd/hub`;
+"https://" +
+"<Your Username>" +
+":" +
+"<Your Access Key>" +
+`@mobile-hub.lambdatest.com/wd/hub`;
 
 let driver = await new webdriver.Builder()
-  .usingServer(gridUrl)
-  .withCapabilities(capabilities)
-  .build();
+.usingServer(gridUrl)
+.withCapabilities(capabilities)
+.build();
 ```
 
 The app side is identified by `smartUI.project`, which takes the project **name**. The `PROJECT_TOKEN` you exported in Step 4 authenticates the CLI upload only. It is not used by the Appium capabilities.
@@ -334,7 +334,7 @@ Ensure the Figma token is valid and has not expired. Generate a new token from [
 
 If you supply `screenshot_names`, it must have the same number of entries as `figma_ids`. A mismatch fails with `Mismatch in Figma Ids and Screenshot Names in figma config`.
 
-An unrecognised key does not stop the upload, it only logs `Additional property "<name>" is not allowed` and is then ignored. If a setting seems to have no effect, look for that warning and check it against the Configuration Options table above.
+An unrecognised key does not stop the upload, it only logs `Additional property "" is not allowed` and is then ignored. If a setting seems to have no effect, look for that warning and check it against the Configuration Options table above.
 
 ### The upload fails while fetching from Figma
 
@@ -376,25 +376,25 @@ If the message is `Invalid token` rather than a rate limit, the token itself is 
 
 If you encounter issues not covered here:
 
-- Review the [Comprehensive Troubleshooting Guide](https://www.testmuai.com/support/docs/smartui-troubleshooting-guide/) for detailed solutions
-- Check [Figma CLI Documentation](https://www.testmuai.com/support/docs/smartui-cli-figma/) for basic Figma workflows
-- Check [Figma-Web CLI Documentation](https://www.testmuai.com/support/docs/smartui-cli-figma-web/) for web comparison workflows
+- Review the [Comprehensive Troubleshooting Guide](/support/docs/smartui-troubleshooting-guide/) for detailed solutions
+- Check [Figma CLI Documentation](/support/docs/smartui-cli-figma/) for basic Figma workflows
+- Check [Figma-Web CLI Documentation](/support/docs/smartui-cli-figma-web/) for web comparison workflows
 - Visit [TestMu AI Support](https://www.testmuai.com/support/docs/) for additional resources
 - Contact support at support@testmuai.com or use [24/7 Chat Support](https://www.testmuai.com/support/docs/)
 
 ## Additional Resources
 
-- [Comprehensive Troubleshooting Guide](https://www.testmuai.com/support/docs/smartui-troubleshooting-guide/)
-- [Figma CLI Documentation](https://www.testmuai.com/support/docs/smartui-cli-figma/)
-- [Figma-Web CLI Documentation](https://www.testmuai.com/support/docs/smartui-cli-figma-web/)
-- [Appium Hooks Documentation](https://www.testmuai.com/support/docs/smartui-appium-hooks/)
-- [SmartUI Appium SDK](https://www.testmuai.com/support/docs/smartui-appium-sdk/)
-- [Upload your app to the real device cloud](https://www.testmuai.com/support/docs/upload-apps-on-real-device-cloud/)
-- [Baseline Management](https://www.testmuai.com/support/docs/smartui-baseline-management/)
-- [Running Your First Project](https://www.testmuai.com/support/docs/smartui-running-your-first-project/)
+- [Comprehensive Troubleshooting Guide](/support/docs/smartui-troubleshooting-guide/)
+- [Figma CLI Documentation](/support/docs/smartui-cli-figma/)
+- [Figma-Web CLI Documentation](/support/docs/smartui-cli-figma-web/)
+- [Appium Hooks Documentation](/support/docs/smartui-appium-hooks/)
+- [SmartUI Appium SDK](/support/docs/smartui-appium-sdk/)
+- [Upload your app to the real device cloud](/support/docs/upload-apps-on-real-device-cloud/)
+- [Baseline Management](/support/docs/smartui-baseline-management/)
+- [Running Your First Project](/support/docs/smartui-running-your-first-project/)
 - [SmartUI API Documentation](https://www.testmuai.com/support/api-doc/)
 - [How to generate a Figma token](https://help.figma.com/hc/en-us/articles/8085703771159-Manage-personal-access-tokens)
-- [SmartUI CLI Docs](https://www.testmuai.com/support/docs/smartui-cli/)
+- [SmartUI CLI Docs](/support/docs/smartui-cli/)
 - [Appium + SmartUI Node Sample](https://github.com/LambdaTest/smartui-appium-nodejs)
 
 **Run seamless visual comparisons between real device screenshots and Figma designs with SmartUI CLI. Start validating your mobile UI today!**

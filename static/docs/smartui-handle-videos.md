@@ -85,11 +85,11 @@ If videos take time to load, you can add a wait timeout to ensure the first fram
 
 ```json
 {
-  "web": {
-    "browsers": ["chrome"],
-    "viewports": [[1920, 1080]]
-  },
-  "waitForTimeout": 3000
+"web": {
+"browsers": ["chrome"],
+"viewports": [[1920, 1080]]
+},
+"waitForTimeout": 3000
 }
 ```
 
@@ -101,9 +101,9 @@ You can combine video handling with other SmartUI features:
 
 ```javascript
 let options = {
-    ignoreDOM: {
-        cssSelector: [".video-controls", ".play-button"]
-    }
+ignoreDOM: {
+cssSelector: [".video-controls", ".play-button"]
+}
 };
 await smartuiSnapshot(driver, 'Video Page', options);
 ```
@@ -113,7 +113,7 @@ await smartuiSnapshot(driver, 'Video Page', options);
 ### Supported Video Formats
 
 SmartUI handles standard HTML5 video elements:
-- `<video>` tags with standard formats (MP4, WebM, OGG)
+- `` tags with standard formats (MP4, WebM, OGG)
 - Embedded videos via iframe (YouTube, Vimeo, etc.)
 - Video elements with autoplay attributes
 
@@ -195,9 +195,9 @@ await smartuiSnapshot(driver, 'Video Page');
 
 ## Additional Resources
 
-- [Comprehensive Troubleshooting Guide](https://www.testmuai.com/support/docs/smartui-troubleshooting-guide) - Solutions for video-related issues
-- [Handling Dynamic Data](https://www.testmuai.com/support/docs/smartui-handle-dynamic-data) - Handle other dynamic content types
-- [Handling Lazy Loading](https://www.testmuai.com/support/docs/smartui-handle-lazy-loading) - Handle lazy-loaded content
-- [SmartUI Configuration Options](https://www.testmuai.com/support/docs/smartui-sdk-config-options) - Configure `waitForTimeout` and other options
-- [Smart Ignore Feature](https://www.testmuai.com/support/docs/smartui-smartignore) - Automatically ignore layout shifts
-- [Project Settings](https://www.testmuai.com/support/docs/smartui-project-settings) - Configure comparison settings and thresholds
+- [Comprehensive Troubleshooting Guide](/support/docs/smartui-troubleshooting-guide) - Solutions for video-related issues
+- [Handling Dynamic Data](/support/docs/smartui-handle-dynamic-data) - Handle other dynamic content types
+- [Handling Lazy Loading](/support/docs/smartui-handle-lazy-loading) - Handle lazy-loaded content
+- [SmartUI Configuration Options](/support/docs/smartui-sdk-config-options) - Configure `waitForTimeout` and other options
+- [Smart Ignore Feature](/support/docs/smartui-smartignore) - Automatically ignore layout shifts
+- [Project Settings](/support/docs/smartui-project-settings) - Configure comparison settings and thresholds

@@ -53,7 +53,7 @@ The widgets above provide standard, pre-built dashboards for private real device
 
 All custom widgets for private devices use the filter `is_dedicated = Equals = true` to scope data to your dedicated devices only.
 
-For step-by-step instructions and recommended widget configurations, see [Custom Widgets: Private/Dedicated Device Widgets](https://www.testmuai.com/support/docs/dashboards-custom-widgets/#privatededicated-device-widgets).
+For step-by-step instructions and recommended widget configurations, see [Custom Widgets: Private/Dedicated Device Widgets](/support/docs/dashboards-custom-widgets/#privatededicated-device-widgets).
 
 ## Support
 

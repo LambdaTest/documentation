@@ -1,15 +1,52 @@
-# Running Capybara Framework Tests on HyperExecute
+# Run automation tests on HyperExecute using Capybara
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
+lt_browser,\n  \"version\"=>lt_browser_version,\n  \"platform\"=>lt_os,\n  \"resolution\"=>lt_res,\n  \"build\"=>\"capybara-lambdatest\",\n  \"name\"=>\"single-Test-Jenkins\",\n  \"video\"=>true,\n  \"network\"=>true,\n  \"console\"=>true,\n  \"visual\"=>true \n}  "
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "In this sample YAML file, we have mentioned",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "YAML",
+        "text": "---\nversion: \"0.1\"\n\nglobalTimeout: 90\ntestSuiteTimeout: 90\ntestSuiteStep: 90\n\nrunson: linux\n\nautosplit: true\n\nretryOnFailure: true\nmaxRetries: 5\n\nconcurrency: 2\n\npre:\n  - bundle install --deployment\n\nenv:\n   CONFIG_NAME: \"linux\"\n\ncacheKey: '{{ checksum \"Gemfile.lock\" }}'\ncacheDirectories:\n  - ./vendor/bundle\n\nuploadArtefacts:\n - name: report\n   path:\n     - cucumber_results.html\n\nreport: true\npartialReports:\n location: cucumber_results.html\n type: html\n\ntestDiscovery:\n  type: raw\n  mode: remote\n  command: snooper --featureFilePaths=features/ --frameWork=java\n  \ntestRunnerCommand: bundle exec cucumber \"$test\" --format html --out cucumber_results.html\n\njobLabel: [selenium-capybara, linux, autosplit]"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Run the below command in your terminal at the root folder of the project",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Shell",
+        "text": "./hyperexecute --config RELATIVE_PATH_OF_YOUR_YAML_FILE"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "The capybara-skill package includes",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "text": "capybara-skill/\n\u251c\u2500\u2500 SKILL.md\n\u2514\u2500\u2500 reference/\n    \u251c\u2500\u2500 playbook.md\n    \u2514\u2500\u2500 advanced-patterns.md"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Install a Capybara Agent Skill using the command below",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "codeRepository": "https://github.com/LambdaTest/agent-skills",
+        "text": "# Clone the repo and copy the skill you need\ngit clone https://github.com/LambdaTest/agent-skills.git\ncp -r agent-skills/capybara-skill .claude/skills/\n\n# Or for Cursor / Copilot\ncp -r agent-skills/capybara-skill .cursor/skills/"
+      }
+    ],
+    "dateModified": "2026-09-09T19:10:37+05:30"
+  }) }}
+/>
+
+# Running Capybara Framework Tests on HyperExecute
 Capybara is a Ruby-based testing framework commonly used with Selenium for end-to-end web application testing. It provides a clean and expressive DSL (Domain-Specific Language) for interacting with web pages and handling common browser interactions.
 
 HyperExecute is an AI Native Test Orchestration Cloud Platform that empowers you to run **end-to-end** tests **quickly** and **efficiently**. It provides Just-in-Time (JIT) testing infrastructure with fast execution **speeds**, **smart orchestration**, and **detailed logs**.
 
 This guide details how to execute your **Capybara** framework tests on **HyperExecute** via two different methods:
 
-- [**Using Local System**](https://www.testmuai.com/support/docs/capybara-on-hyperexecute-grid/#1-testing-using-local-system) - You can use your own local machine to execute tests.
-- [**Using Gitpod Platform**](https://www.testmuai.com/support/docs/capybara-on-hyperexecute-grid/#2-testing-using-gitpod) -  Execute tests using GitPod. (Requires a [Gitpod](https://gitpod.io/login/) account)
+- [**Using Local System**](/support/docs/capybara-on-hyperexecute-grid/#1-testing-using-local-system) - You can use your own local machine to execute tests.
+- [**Using Gitpod Platform**](/support/docs/capybara-on-hyperexecute-grid/#2-testing-using-gitpod) -  Execute tests using GitPod. (Requires a [Gitpod](https://gitpod.io/login/) account)
 
 ## 1. Testing Using Local System
 
@@ -19,10 +56,10 @@ Follow the step-by-step guide to execute your test on HyperExecute.
 
 To run the Tests on HyperExecute from your Local System, you are required:
 
-- Your TestMu AI [Username and Access key](https://www.testmuai.com/support/docs/hyperexecute-how-to-get-my-username-and-access-key/)
-- [HyperExecute YAML](https://www.testmuai.com/support/docs/hyperexecute-yaml-version0.2/) file which contains all the necessary instructions.
-- [HyperExecute CLI](https://www.testmuai.com/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/) in order to initiate a test execution Job .
-- Setup the [Environmental Variable](https://www.testmuai.com/support/docs/hyperexecute-environment-variable-setup/)
+- Your TestMu AI [Username and Access key](/support/docs/hyperexecute-how-to-get-my-username-and-access-key/)
+- [HyperExecute YAML](/support/docs/hyperexecute-yaml-version0.2/) file which contains all the necessary instructions.
+- [HyperExecute CLI](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/) in order to initiate a test execution Job .
+- Setup the [Environmental Variable](/support/docs/hyperexecute-environment-variable-setup/)
 
 ### Step 1: Configure Your Test Suite
 
@@ -42,16 +79,16 @@ Configure the desired capabilities based on your test requirements. For example:
 
 ```bash
 @caps = {
-  "browserName"=>lt_browser,
-  "version"=>lt_browser_version,
-  "platform"=>lt_os,
-  "resolution"=>lt_res,
-  "build"=>"capybara-lambdatest",
-  "name"=>"single-Test-Jenkins",
-  "video"=>true,
-  "network"=>true,
-  "console"=>true,
-  "visual"=>true
+"browserName"=>lt_browser,
+"version"=>lt_browser_version,
+"platform"=>lt_os,
+"resolution"=>lt_res,
+"build"=>"capybara-lambdatest",
+"name"=>"single-Test-Jenkins",
+"video"=>true,
+"network"=>true,
+"console"=>true,
+"visual"=>true
 }
 ```
 
@@ -93,7 +130,7 @@ In this sample YAML file, we have mentioned:
 
 - **version** of the YAML file
 - **Timeouts** for executing your project
-- **Mode of execution** is [Autosplit](https://www.testmuai.com/support/docs/hyperexecute-auto-split-strategy/). You can also opt for [Matrix](https://www.testmuai.com/support/docs/hyperexecute-matrix-multiplexing-strategy/) or [Hybrid](https://www.testmuai.com/support/docs/hyperexecute-hybrid-strategy/) mode.
+- **Mode of execution** is [Autosplit](/support/docs/hyperexecute-auto-split-strategy/). You can also opt for [Matrix](/support/docs/hyperexecute-matrix-multiplexing-strategy/) or [Hybrid](/support/docs/hyperexecute-hybrid-strategy/) mode.
 - **Pre and Post** commands
 - **Reports and Artefacts** that will be generated after the completion of tests
 - and other necessary YAML Parameters
@@ -116,29 +153,29 @@ maxRetries: 5
 concurrency: 2
 
 pre:
-  - bundle install --deployment
+- bundle install --deployment
 
 env:
-   CONFIG_NAME: "linux"
+CONFIG_NAME: "linux"
 
 cacheKey: '{{ checksum "Gemfile.lock" }}'
 cacheDirectories:
-  - ./vendor/bundle
+- ./vendor/bundle
 
 uploadArtefacts:
- - name: report
-   path:
-     - cucumber_results.html
+- name: report
+path:
+- cucumber_results.html
 
 report: true
 partialReports:
- location: cucumber_results.html
- type: html
+location: cucumber_results.html
+type: html
 
 testDiscovery:
-  type: raw
-  mode: remote
-  command: snooper --featureFilePaths=features/ --frameWork=java
+type: raw
+mode: remote
+command: snooper --featureFilePaths=features/ --frameWork=java
 
 testRunnerCommand: bundle exec cucumber "$test" --format html --out cucumber_results.html
 
@@ -165,7 +202,7 @@ Visit the [HyperExecute Dashboard](https://www.testmuai.com/login/?redirectTo=ht
 
 ### Step 6: Download Artifacts and Reports
 
-HyperExecute also facilitates the provision to download the [Artifacts](https://www.testmuai.com/support/docs/hyperexecute-artifacts/) and [Reports](https://www.testmuai.com/support/docs/hyperexecute-reports/) on your local machine. Click on the corresponding button to download your generated artifacts and reports.
+HyperExecute also facilitates the provision to download the [Artifacts](/support/docs/hyperexecute-artifacts/) and [Reports](/support/docs/hyperexecute-reports/) on your local machine. Click on the corresponding button to download your generated artifacts and reports.
 
 ## 2. Testing Using Gitpod
 
@@ -179,11 +216,11 @@ Follow the below steps to run Test using Gitpod:
 
 **Step 3:** Choose your preferred editor (we recommend VS Code Editor)
 
-**Step 4:**  As you are running a sample project, Fetching of the Test Scripts, [HyperExecute YAML](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/), [HyperExecute CLI](https://www.testmuai.com/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/) and Triggering your tests using the `Execution Command` will be automated.
+**Step 4:**  As you are running a sample project, Fetching of the Test Scripts, [HyperExecute YAML](/support/docs/deep-dive-into-hyperexecute-yaml/), [HyperExecute CLI](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/) and Triggering your tests using the `Execution Command` will be automated.
 
 **Step 5:**  Once you see the `Job Link` in the logs, you can visit the [HyperExecute dashboard](https://www.testmuai.com/login/?redirectTo=https://hyperexecute.lambdatest.com/hyperexecute) to see the tests getting executed.
 
-You can also implement [Secret Keys](https://www.testmuai.com/support/docs/hyperexecute-how-to-save-and-manage-secrets/) in your YAML file.
+You can also implement [Secret Keys](/support/docs/hyperexecute-how-to-save-and-manage-secrets/) in your YAML file.
 
 ## Navigation in Automation Dashboard
 
@@ -206,8 +243,8 @@ The capybara-skill package includes:
 capybara-skill/
 ├── SKILL.md
 └── reference/
-    ├── playbook.md
-    └── advanced-patterns.md
+├── playbook.md
+└── advanced-patterns.md
 ```
 
 It provides structured guidance for:

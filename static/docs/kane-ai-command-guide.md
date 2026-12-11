@@ -10,28 +10,28 @@ The table lists common commands with the syntax to type, an example and where th
 
 | Command | Syntax | Example | Web or mobile |
 |---|---|---|---|
-| Open a URL | `go to <url>` or `open <url>` | `go to https://example.com` | Web |
-| Click | `click on <element>` | `click on login button` | Web and mobile apps |
-| Double or N-click | `double click <element>` or `click <element> <N> times` | `click the button 5 times` | Desktop web, mobile web, Android and iOS apps |
-| Right click | `right click on <element>` | `right click on the file row` | Desktop web only |
-| Long press | `long press <element> for <N> seconds` | `long press the menu icon for 3 seconds` | Desktop web, mobile web, Android and iOS apps |
-| Type text | `type "<text>" in <field>` | `type "2" in "username" input field` | Web and mobile apps |
-| Clear a field | `clear <field>` | `clear email input field` | Web and mobile apps |
-| Hover | `hover on <element>` | `hover on shop by category option` | Web |
-| Drag and drop | `drag "<item>" to "<target>"` | `drag "Card A" to "Column B"` | Desktop web, mobile web, Android and iOS apps |
-| Wait | `wait for <N> seconds` | `wait for 5 seconds` | Web and mobile apps |
-| Open a new tab | `open <url> in a new tab` | `open amazon.com in a new tab` | Web |
-| Switch tab | `switch to <position> tab` or `switch to <name> tab` | `switch to 2nd tab` | Web |
-| Close a tab | `close <position> tab` or `close <name> tab` | `close 2nd tab` | Web |
-| Scroll a set amount | `scroll by <N>px` or `scroll by <N> percent` | `scroll by 100px` | Web (mobile apps scroll by count, not by pixels) |
-| Scroll a number of times | `scroll down <N> times` | `scroll down 3 times` | Web and mobile apps |
-| Assert text | `assert "<text>" is visible` | `assert "Welcome Back!" is visible` | Web and mobile apps |
-| Enter an OTP | `enter OTP "<digits>"` | `enter OTP "1234"` | Mobile apps |
+| Open a URL | `go to ` or `open ` | `go to https://example.com` | Web |
+| Click | `click on ` | `click on login button` | Web and mobile apps |
+| Double or N-click | `double click ` or `click   times` | `click the button 5 times` | Desktop web, mobile web, Android and iOS apps |
+| Right click | `right click on ` | `right click on the file row` | Desktop web only |
+| Long press | `long press  for  seconds` | `long press the menu icon for 3 seconds` | Desktop web, mobile web, Android and iOS apps |
+| Type text | `type "" in ` | `type "2" in "username" input field` | Web and mobile apps |
+| Clear a field | `clear ` | `clear email input field` | Web and mobile apps |
+| Hover | `hover on ` | `hover on shop by category option` | Web |
+| Drag and drop | `drag "" to ""` | `drag "Card A" to "Column B"` | Desktop web, mobile web, Android and iOS apps |
+| Wait | `wait for  seconds` | `wait for 5 seconds` | Web and mobile apps |
+| Open a new tab | `open  in a new tab` | `open amazon.com in a new tab` | Web |
+| Switch tab | `switch to  tab` or `switch to  tab` | `switch to 2nd tab` | Web |
+| Close a tab | `close  tab` or `close  tab` | `close 2nd tab` | Web |
+| Scroll a set amount | `scroll by px` or `scroll by  percent` | `scroll by 100px` | Web (mobile apps scroll by count, not by pixels) |
+| Scroll a number of times | `scroll down  times` | `scroll down 3 times` | Web and mobile apps |
+| Assert text | `assert "" is visible` | `assert "Welcome Back!" is visible` | Web and mobile apps |
+| Enter an OTP | `enter OTP ""` | `enter OTP "1234"` | Mobile apps |
 | Hide the keyboard | `hide keyboard` | `hide keyboard` | Android apps |
-| Submit and close the keyboard | `type "<text>" in <field> and press Enter` | `type "john@example.com" in the email field and press Enter` | iOS apps |
+| Submit and close the keyboard | `type "" in  and press Enter` | `type "john@example.com" in the email field and press Enter` | iOS apps |
 | Dismiss a popup | `dismiss dialog` | `dismiss dialog` | Mobile apps |
 
-Drag and drop modes, sliders and confirmation gestures are covered in [Drag and Drop in KaneAI](https://www.testmuai.com/support/docs/kane-ai-drag-drop/). Keyboard, OTP, picker and scrolling patterns for native Android and iOS apps are in [Mobile App Testing Patterns](https://www.testmuai.com/support/docs/kaneai-kb-mobile-app-testing-patterns/).
+Drag and drop modes, sliders and confirmation gestures are covered in [Drag and Drop in KaneAI](/support/docs/kane-ai-drag-drop/). Keyboard, OTP, picker and scrolling patterns for native Android and iOS apps are in [Mobile App Testing Patterns](/support/docs/kaneai-kb-mobile-app-testing-patterns/).
 
 ## Navigation & Page Interaction
 
@@ -41,9 +41,9 @@ Use the below commands to move around the page:
 |--------------|------------------------------------------------|
 | Open URL     | `go to https://example.com`  ,  `open https://example.com` |
 | Click        | `click on login button`                        |
-| Double / N-Click | `double click the title`  ,  `click the button 5 times`, see [Click Interactions](https://www.testmuai.com/support/docs/kane-ai-click-interactions/) |
-| Right Click  | `right click on the file row` (web only), see [Click Interactions](https://www.testmuai.com/support/docs/kane-ai-click-interactions/) |
-| Long Press   | `long press the menu icon for 3 seconds`, see [Click Interactions](https://www.testmuai.com/support/docs/kane-ai-click-interactions/) |
+| Double / N-Click | `double click the title`  ,  `click the button 5 times`, see [Click Interactions](/support/docs/kane-ai-click-interactions/) |
+| Right Click  | `right click on the file row` (web only), see [Click Interactions](/support/docs/kane-ai-click-interactions/) |
+| Long Press   | `long press the menu icon for 3 seconds`, see [Click Interactions](/support/docs/kane-ai-click-interactions/) |
 | Type Text    | `enter "user@example.com"`  ,  `type "password123"` |
 | Clear Field  | `clear email input field`                      |
 | Select Date  | `select 21st september date`                   |
@@ -157,7 +157,7 @@ Assertions are used to validate whether your expectations match the actual outco
 
 Since **July 20, 2025**, all assertions fail tests immediately by default.
 Older tests may still use *warn-and-continue* until edited.
-More info: [Failure Conditions](https://www.testmuai.com/support/docs/kaneai-failure-conditions)
+More info: [Failure Conditions](/support/docs/kaneai-failure-conditions)
 
 ## Unsupported Assertions
 
@@ -178,7 +178,7 @@ KaneAI allows you to retrieve specific information from your web page during tes
 
 ## Conditional Actions
 
-Use conditional logic to execute actions based on specific conditions on the page. KaneAI supports **If / Else‑If / Else** blocks with multiple conditions combined via AND / OR logic. You can add modules, JavaScript, API, and DB steps inside each branch. For the full guide, see [Conditional Logic](https://www.testmuai.com/support/docs/kaneai-conditional-logic/).
+Use conditional logic to execute actions based on specific conditions on the page. KaneAI supports **If / Else‑If / Else** blocks with multiple conditions combined via AND / OR logic. You can add modules, JavaScript, API, and DB steps inside each branch. For the full guide, see [Conditional Logic](/support/docs/kaneai-conditional-logic/).
 
 Nested conditions (an If / Else block inside another If / Else block) are not supported.
 

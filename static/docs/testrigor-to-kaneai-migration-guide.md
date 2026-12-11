@@ -60,7 +60,7 @@ While you re-create tests, testRigor can keep running your existing suite on the
 2. Open **Settings** > **Multiple browsers** for desktop web, or **Settings** > **Multiple devices** for mobile.
 3. Select the provider, add browsers or devices, and click **Save**. testRigor's guide labels the provider `LAMBDA_TEST`.
 
-For each test case run, testRigor creates one build on TestMu AI per browser or device.  See [testRigor Integration](https://www.testmuai.com/support/docs/testrigor-integration/).
+For each test case run, testRigor creates one build on TestMu AI per browser or device.  See [testRigor Integration](/support/docs/testrigor-integration/).
 
 ## Step 3: Bring Test Cases Into Test Manager (Optional)
 
@@ -72,34 +72,34 @@ testRigor documents CSV exports for Data Sets and run summaries, not test case s
 4. Map the name column to **Title**, which is mandatory, and the steps column to **Steps**.
 5. Map the values, review the preview, and start the import. Each file can be up to 10 MB.
 
-See [Import Test Cases from CSV](https://www.testmuai.com/support/docs/csv-import/).
+See [Import Test Cases from CSV](/support/docs/csv-import/).
 
 ## Step 4: Re-create Your Tests in KaneAI
 
 ### Start From a Test Case
 
-Open a saved test case and click **Automate with KaneAI** in its **Automate** section. This opens a KaneAI session pre-filled with the test case's steps, where you author the automated test and then execute it. This works on one test case at a time, and the test case must have steps. See [Automate with KaneAI](https://www.testmuai.com/support/docs/manual-test-case-creation/#automate-with-kaneai).
+Open a saved test case and click **Automate with KaneAI** in its **Automate** section. This opens a KaneAI session pre-filled with the test case's steps, where you author the automated test and then execute it. This works on one test case at a time, and the test case must have steps. See [Automate with KaneAI](/support/docs/manual-test-case-creation/#automate-with-kaneai).
 
 ### Start a New Test
 
 You can also start in KaneAI. Match each testRigor suite type to a KaneAI test:
 
-- **Desktop Web Testing:** create a [desktop browser test](https://www.testmuai.com/support/docs/author-your-first-desktop-browser-test/).
-- **Mobile Web Testing:** create a [mobile browser test](https://www.testmuai.com/support/docs/author-your-first-mobile-browser-test/).
-- **Native and Hybrid Mobile:** for a native Android or iOS app, create an [app test](https://www.testmuai.com/support/docs/author-your-first-mobile-app-test/) and add the app.
+- **Desktop Web Testing:** create a [desktop browser test](/support/docs/author-your-first-desktop-browser-test/).
+- **Mobile Web Testing:** create a [mobile browser test](/support/docs/author-your-first-mobile-browser-test/).
+- **Native and Hybrid Mobile:** for a native Android or iOS app, create an [app test](/support/docs/author-your-first-mobile-app-test/) and add the app.
 
 Type each testRigor step as a natural language instruction and run it in the session.
 
 ### Rebuild Rules, Test Data and Data Sets
 
-- **Reusable rules:** A module groups test steps into one reusable unit. Author and run the rule's steps, pause the session, select them, and click **Create Module**. Add it to other tests with `/` and **Add Module**. See [Modules](https://www.testmuai.com/support/docs/kane-ai-modules/).
-- **Test Data:** Global variables work across test cases in your organization, and environment variables change by environment. Create them with `/` and **Add a variable**, or on the Variables page. A step such as `Set username as John` creates a local variable. See [Variables in KaneAI](https://www.testmuai.com/support/docs/kane-ai-using-variables/) and [Secrets](https://www.testmuai.com/support/docs/kane-ai-secrets/).
-- **Data Sets:** In your Test Manager project, open **Datasets**. Use **Import Data** in the dataset editor to load the testRigor CSV, verify the data, and save. See [Datasets](https://www.testmuai.com/support/docs/kane-ai-using-datasets/).
-- **Authenticator-app 2FA:** Create a TOTP variable from the Base32 secret key, then use `{{totp.variable_name}}` in a step. See [TOTP Authentication](https://www.testmuai.com/support/docs/kaneai-totp/).
+- **Reusable rules:** A module groups test steps into one reusable unit. Author and run the rule's steps, pause the session, select them, and click **Create Module**. Add it to other tests with `/` and **Add Module**. See [Modules](/support/docs/kane-ai-modules/).
+- **Test Data:** Global variables work across test cases in your organization, and environment variables change by environment. Create them with `/` and **Add a variable**, or on the Variables page. A step such as `Set username as John` creates a local variable. See [Variables in KaneAI](/support/docs/kane-ai-using-variables/) and [Secrets](/support/docs/kane-ai-secrets/).
+- **Data Sets:** In your Test Manager project, open **Datasets**. Use **Import Data** in the dataset editor to load the testRigor CSV, verify the data, and save. See [Datasets](/support/docs/kane-ai-using-datasets/).
+- **Authenticator-app 2FA:** Create a TOTP variable from the Base32 secret key, then use `{{totp.variable_name}}` in a step. See [TOTP Authentication](/support/docs/kaneai-totp/).
 
 ### Re-create API Steps
 
-Re-create each testRigor `call api` step as a KaneAI API step. Add an API through the slash command, paste a curl command, and validate it. KaneAI fills in the request details and stores a successful response as a [JSON variable](https://www.testmuai.com/support/docs/kaneai-kb-api-testing-and-network-assertions/). See [API Testing](https://www.testmuai.com/support/docs/kane-ai-api-testing/).
+Re-create each testRigor `call api` step as a KaneAI API step. Add an API through the slash command, paste a curl command, and validate it. KaneAI fills in the request details and stores a successful response as a [JSON variable](/support/docs/kaneai-kb-api-testing-and-network-assertions/). See [API Testing](/support/docs/kane-ai-api-testing/).
 
 ```text
 call api get "https://jsonplaceholder.typicode.com/users/10" with headers "Content-Type:application/json" and "Accept:application/json" and get "$..catchPhrase" and save it as "searchWord" and then check that http code is 200
@@ -107,8 +107,8 @@ call api get "https://jsonplaceholder.typicode.com/users/10" with headers "Conte
 
 ```bash
 curl -X GET "https://jsonplaceholder.typicode.com/users/10" \
-  -H "Content-Type: application/json" \
-  -H "Accept: application/json"
+-H "Content-Type: application/json" \
+-H "Accept: application/json"
 ```
 
 The curl command covers only the request. Validating it shows the response status. To re-create the value extraction, reference the stored JSON variable in a later step.
@@ -126,7 +126,7 @@ KaneAI generates code only for a test saved as **Ready**, which means every step
 | Playwright | JavaScript | Available on request | Available |
 | Appium | Python | Available (default) | Coming soon |
 
-To enable an option marked "Available on request", or the New Experience, contact support. See [Code Generation](https://www.testmuai.com/support/docs/kane-ai-automation-code-generation/).
+To enable an option marked "Available on request", or the New Experience, contact support. See [Code Generation](/support/docs/kane-ai-automation-code-generation/).
 
 ## Step 5: Run Your KaneAI Tests
 
@@ -135,30 +135,30 @@ To enable an option marked "Available on request", or the New Experience, contac
 3. Assign each test case, add configurations, and save the run.
 4. Click **Run on HyperExecute** and choose **Run Instances Now** or **Schedule Test Run**.
 
-See [Execute Test Runs on HyperExecute](https://www.testmuai.com/support/docs/kaneai-hyperexecute-test-run-execution/).
+See [Execute Test Runs on HyperExecute](/support/docs/kaneai-hyperexecute-test-run-execution/).
 
-With the **KaneAI** toggle on, test run configurations offer **Desktop** and **Real Device**. As [Configurations](https://www.testmuai.com/support/docs/test-runs-configurations/) states:
+With the **KaneAI** toggle on, test run configurations offer **Desktop** and **Real Device**. As [Configurations](/support/docs/test-runs-configurations/) states:
 
 - "Native app testing on Real Devices is available only for KaneAI-generated test runs."
 - "Virtual Mobile configurations are available for non-KaneAI test runs only."
 
-To trigger a saved run from CI/CD tools such as GitHub Actions or Jenkins, send a POST request with its test run ID to `https://test-manager-api.lambdatest.com/api/atm/v1/hyperexecute`. Copy the ID from the test run's URL, and authenticate with your TestMu AI username and access key. See [Test Automation with CI/CD](https://www.testmuai.com/support/docs/kaneai-ci-cd-automation/).
+To trigger a saved run from CI/CD tools such as GitHub Actions or Jenkins, send a POST request with its test run ID to `https://test-manager-api.lambdatest.com/api/atm/v1/hyperexecute`. Copy the ID from the test run's URL, and authenticate with your TestMu AI username and access key. See [Test Automation with CI/CD](/support/docs/kaneai-ci-cd-automation/).
 
-In place of testRigor's localhost tunnel, KaneAI supports tunneling for websites hosted locally or behind a firewall.  See [Geolocation, Tunnel and Proxy](https://www.testmuai.com/support/docs/kane-ai-geolocation-tunnel-proxy/).
+In place of testRigor's localhost tunnel, KaneAI supports tunneling for websites hosted locally or behind a firewall.  See [Geolocation, Tunnel and Proxy](/support/docs/kane-ai-geolocation-tunnel-proxy/).
 
 ## What Does Not Carry Over
 
 - **Tests, rules and test data.** KaneAI does not import or convert testRigor tests. You re-create each test, rule and value.
 - **Run history and reports.** testRigor exports executions as `.docx` or `.pdf` files and run summaries as CSV. These stay as files.
 - **Version history.** testRigor's Version History for each test case stays in testRigor.
-- **Native Windows apps and mainframe tests.** testRigor covers native Windows applications in paid versions, and mainframe apps.  [Code Generation](https://www.testmuai.com/support/docs/kane-ai-automation-code-generation/) says KaneAI "is available for desktop web applications as well as native mobile applications currently". These tests have no KaneAI target.
-- **Email, SMS and phone calls.** testRigor runs these through its own commands and a Twilio integration.  This guide does not map them to KaneAI. [TOTP variables](https://www.testmuai.com/support/docs/kaneai-totp/) generate authenticator-app codes from a shared secret key.- **Labels.** testRigor labels do not transfer.  Add tags when you save each KaneAI test.
+- **Native Windows apps and mainframe tests.** testRigor covers native Windows applications in paid versions, and mainframe apps.  [Code Generation](/support/docs/kane-ai-automation-code-generation/) says KaneAI "is available for desktop web applications as well as native mobile applications currently". These tests have no KaneAI target.
+- **Email, SMS and phone calls.** testRigor runs these through its own commands and a Twilio integration.  This guide does not map them to KaneAI. [TOTP variables](/support/docs/kaneai-totp/) generate authenticator-app codes from a shared secret key.- **Labels.** testRigor labels do not transfer.  Add tags when you save each KaneAI test.
 
 ## Related migration guides
 
-- [Import Test Cases from CSV](https://www.testmuai.com/support/docs/csv-import/): load test case titles and steps into Test Manager.
-- [Migration from Katalon](https://www.testmuai.com/support/docs/one-click-migration-from-katalon/): the one-click importer for Katalon Studio desktop web tests.
-- [Testim To KaneAI Migration](https://www.testmuai.com/support/docs/testim-to-kaneai-migration-guide/): the matching guide for Testim tests.
-- [mabl To KaneAI Migration](https://www.testmuai.com/support/docs/mabl-to-kaneai-migration-guide/): the matching guide for mabl tests.
-- [Momentic To KaneAI Migration](https://www.testmuai.com/support/docs/momentic-to-kaneai-migration-guide/): the matching guide for Momentic tests.
-- [ACCELQ To KaneAI Migration](https://www.testmuai.com/support/docs/accelq-to-kaneai-migration-guide/): the matching guide for ACCELQ tests.
+- [Import Test Cases from CSV](/support/docs/csv-import/): load test case titles and steps into Test Manager.
+- [Migration from Katalon](/support/docs/one-click-migration-from-katalon/): the one-click importer for Katalon Studio desktop web tests.
+- [Testim To KaneAI Migration](/support/docs/testim-to-kaneai-migration-guide/): the matching guide for Testim tests.
+- [mabl To KaneAI Migration](/support/docs/mabl-to-kaneai-migration-guide/): the matching guide for mabl tests.
+- [Momentic To KaneAI Migration](/support/docs/momentic-to-kaneai-migration-guide/): the matching guide for Momentic tests.
+- [ACCELQ To KaneAI Migration](/support/docs/accelq-to-kaneai-migration-guide/): the matching guide for ACCELQ tests.

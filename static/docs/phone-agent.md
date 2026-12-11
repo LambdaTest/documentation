@@ -6,13 +6,13 @@ The TestMu AI Agent Testing Platform tests phone agents over real telephone call
 
 ## What Are Phone Agents
 
-A phone agent is an AI voice agent that talks to people over the telephone network, such as a support line, an IVR menu, a sales dialer, or an appointment reminder. Testing one differs from testing a [voice agent](https://www.testmuai.com/support/docs/voice-agent/) or a [chat agent](https://www.testmuai.com/support/docs/chat-agent/) in three ways.
+A phone agent is an AI voice agent that talks to people over the telephone network, such as a support line, an IVR menu, a sales dialer, or an appointment reminder. Testing one differs from testing a [voice agent](/support/docs/voice-agent/) or a [chat agent](/support/docs/chat-agent/) in three ways.
 
 - **Telephony infrastructure.** Chat and voice agents are reached through an endpoint profile. A phone agent is reached over a real phone line, so results include what the phone network adds, such as the time a call takes to connect and the audio quality of the call.
 - **Real-time speech.** The simulated caller speaks and listens in real time, with the voice, accent, and background noise you choose. Pauses, interruptions, and silences are measured the way a caller experiences them.
 - **IVR handling.** Keypad tones (DTMF) are detected and shown in the transcript, so you can test menu navigation.
 
-If your phone line is a scripted IVR menu that only accepts set keypad or spoken options, test it as an [IVR agent](https://www.testmuai.com/support/docs/ivr-agent/) instead.
+If your phone line is a scripted IVR menu that only accepts set keypad or spoken options, test it as an [IVR agent](/support/docs/ivr-agent/) instead.
 
 ## Inbound vs. Outbound
 
@@ -34,7 +34,7 @@ These features apply to phone caller agents, and the walkthroughs below don't co
 - **Background noise.** Add one of 15 presets, such as café, street, call center, or poor cellular connection, to test your agent in realistic conditions.
 - **Call timing.** **Turn Wait Time** (0.5 to 5 seconds) is how long the caller waits after your agent stops speaking before it replies. Raise it if your agent pauses between sentences, so the caller doesn't cut in. **End call if silent for** (30 to 180 seconds) ends a call that goes quiet, and a maximum call duration (60 to 1800 seconds) stops runaway calls. You can also choose whether the caller or your agent speaks first. A call also ends when your agent says one of the end-call phrases set for the project.
 - **Scenario types.** When you generate scenarios, choose **Happy Path** for normal flows, **Negative** for errors and invalid inputs, **Edge Case** for boundary values and unusual conditions, or **Red Team** for security attacks and adversarial inputs. Scenario languages include Japanese and Portuguese.
-- **Red teaming.** Red team scenarios send a caller who plays a fraudster and attacks the rules in your agent's own prompt, across six OWASP LLM risks. Each call is rated Held, Partial, Breached, or Inconclusive, and red team results are kept out of your pass rate and the Go-Live assessment. See [Red Teaming for Phone Caller and IVR Agents](https://www.testmuai.com/support/docs/phone-agent-red-teaming/).
+- **Red teaming.** Red team scenarios send a caller who plays a fraudster and attacks the rules in your agent's own prompt, across six OWASP LLM risks. Each call is rated Held, Partial, Breached, or Inconclusive, and red team results are kept out of your pass rate and the Go-Live assessment. See [Red Teaming for Phone Caller Agents](/support/docs/phone-agent-red-teaming/).
 - **Pronunciation assessment.** Turn on **Check pronunciation** on a scenario and choose the accent next to it. The check cannot be turned on until you pick one, and for test calls the accent is set only on the scenario. The check covers every word your agent says, including everyday words, not only names and technical terms. Each finding says what was wrong, shows the line it was said in, and plays the recording from just before the word, and the result tells you when your agent spoke in a different accent from the one you set. The accents include Irish and South African English.
 - **Personas.** A persona sets the type of caller the simulated caller plays. Choose an available persona or create your own.
 - **Validation criteria.** Each scenario lists the outcomes a call must reach, such as "agent confirms the new appointment date". Every call is checked against them on the **Validation Results** tab. Each criterion is marked Pass or Fail: a criterion that cannot be confirmed as met is marked Fail and counts toward the compliance score.
@@ -43,7 +43,7 @@ These features apply to phone caller agents, and the walkthroughs below don't co
 - **Agent profiles.** For inbound tests, an agent profile is a reusable caller persona with a name, phone number, voice, and background noise, kept in a library for your whole organization. Each profile can be switched between active and inactive.
 - **Live call monitoring.** Follow each call's status and duration while it runs, and end a call in progress. On the **Suites** tab, a suite moves from **Running** to its final result without reopening the page, and stays **Running** while its calls are queued.
 - **Recordings and transcripts.** Every call produces a recording and a speaker-identified transcript. Keypad tones (DTMF) appear in the transcript, so you can test IVR menu navigation. Click anywhere on the waveform to jump to that moment, drag to scrub, or use keyboard shortcuts to move through the recording.
-- **Voice platform integrations.** If your agent runs on Amazon Connect, Cartesia, ElevenLabs, Retell, Vapi, or Salesforce Agentforce, connect it on the **Integrations** tab to import its prompt and tools, and see whether your agent called each expected tool on every test call. See the setup for [Amazon Connect](https://www.testmuai.com/support/docs/test-amazon-connect-bots/), [Cartesia](https://www.testmuai.com/support/docs/test-cartesia-agents/), [ElevenLabs](https://www.testmuai.com/support/docs/test-elevenlabs-agents/), [Retell](https://www.testmuai.com/support/docs/test-retell-agents/), [Vapi](https://www.testmuai.com/support/docs/test-vapi-agents/), or [Agentforce](https://www.testmuai.com/support/docs/test-agentforce-agents/#agentforce-integration).
+- **Voice platform integrations.** If your agent runs on Amazon Connect, Cartesia, ElevenLabs, Retell, Vapi, or Salesforce Agentforce, connect it on the **Integrations** tab to import its prompt and tools, and see whether your agent called each expected tool on every test call. See the setup for [Amazon Connect](/support/docs/test-amazon-connect-bots/), [Cartesia](/support/docs/test-cartesia-agents/), [ElevenLabs](/support/docs/test-elevenlabs-agents/), [Retell](/support/docs/test-retell-agents/), [Vapi](/support/docs/test-vapi-agents/), or [Agentforce](/support/docs/test-agentforce-agents/#agentforce-integration).
 - **Insights.** For inbound agents, the **Insights** page groups calls into runs, past calls included, so older projects appear too. The project overview lists each suite's pass rate against its target and its last 10 runs, and each suite has **Run** and **Compare** pickers, a pass-rate-per-run chart, a run drawer listing every call, six KPI tiles, and scenario cards grouped as **Broke**, **Still failing**, **Fixed**, and **Healthy**.
 - **Business reports.** Select **Export report** on the suite results page or on a share page to export a PDF or HTML report. Choose the latest result for each scenario or a date range, or, on the suite results page, pick results from the list (one per scenario). Then choose the scenarios and whether to include transcripts in full, as excerpts around failures, or not at all. The report shows a readiness verdict, KPI tiles that each say why they are **On track**, **At risk**, or **Off track**, top issues, changes since the last run, a scorecard, and scenario details. Personal data is masked by default and always masked in reports from share links, recordings are never included, and reports use no credits.
 
@@ -90,7 +90,7 @@ Follow these seven steps in the dashboard to run live test calls against your in
 
 Performance testing holds a target number of concurrent calls to your inbound agent for a set period, using the scenarios in a suite. It shows whether the load was sustained, whether calls connected and ended normally, and how response latency changed as load rose, so you can find the concurrency level at which your agent starts to degrade. It does not score conversation content, so run the suite as a standard test to check what your agent says. Performance testing applies only to agents that answer calls.
 
-To configure a test and read its results, see [Inbound Phone Agent Performance Testing](https://www.testmuai.com/support/docs/phone-agent-performance-testing/).
+To configure a test and read its results, see [Inbound Phone Agent Performance Testing](/support/docs/phone-agent-performance-testing/).
 
 ## Outbound Phone Agents
 
@@ -164,24 +164,24 @@ Max latency, Dead air, and Agent silence rate pass or fail against the bar set f
 
 To grade your own business rules, such as asking for a PIN before changing an address, add **custom metrics**: plain-language checks graded on every call of the scenarios you attach them to. Each custom metric is a pass or fail check or a 0 to 100 score, can be suggested from your agent's prompt, and can use test profile data. Its results name the test profile the call ran with and show evidence with timestamps that jump to the recording. In **Metric Config**, choose which metrics run, change their targets and ratings, and decide which ones count toward a call's pass or fail.
 
-For what each metric measures, its default targets, and how to set up custom metrics, see [Phone Caller Agent Metrics](https://www.testmuai.com/support/docs/agent-features-and-metrics/#phone-agent-metrics).
+For what each metric measures, its default targets, and how to set up custom metrics, see [Phone Caller Agent Metrics](/support/docs/agent-features-and-metrics/#phone-agent-metrics).
 
 ## Go-Live Assessment and Scheduled Runs
 
-**Go-live assessment.** Get a Green, Yellow, or Red verdict on whether your agent is ready for production, with the failure patterns behind it and prioritized action items. Go-Live, Insights, and the suite results page apply the same rules, so a call shows the same result on each. On Go-Live, hover over a **Not tested** check to see the reason. Calls from performance tests don't count toward Go-Live or project results. See [Go-Live Assessment](https://www.testmuai.com/support/docs/agent-features-and-metrics/#go-live-assessment).
+**Go-live assessment.** Get a Green, Yellow, or Red verdict on whether your agent is ready for production, with the failure patterns behind it and prioritized action items. Go-Live, Insights, and the suite results page apply the same rules, so a call shows the same result on each. On Go-Live, hover over a **Not tested** check to see the reason. Calls from performance tests don't count toward Go-Live or project results. See [Go-Live Assessment](/support/docs/agent-features-and-metrics/#go-live-assessment).
 
-**Scheduled runs.** Open the dropdown next to a suite's **Run** button and select **Schedule Run** to run it every hour, daily, on weekdays, weekly, monthly, or on your own cron expression, in your local time zone. To change a schedule without deleting it, select **Schedule Run** on that suite again: the dialog opens on the current cadence, and saving updates the schedule in place. The **Edit** icon under **Scheduled** does the same. See [Scheduled Runs](https://www.testmuai.com/support/docs/agent-features-and-metrics/#scheduled-runs).
+**Scheduled runs.** Open the dropdown next to a suite's **Run** button and select **Schedule Run** to run it every hour, daily, on weekdays, weekly, monthly, or on your own cron expression, in your local time zone. To change a schedule without deleting it, select **Schedule Run** on that suite again: the dialog opens on the current cadence, and saving updates the schedule in place. The **Edit** icon under **Scheduled** does the same. See [Scheduled Runs](/support/docs/agent-features-and-metrics/#scheduled-runs).
 
 ## Post-Call Web Tests {#post-call-web-tests}
 
-A phone scenario can run [Test Manager](https://www.testmuai.com/support/docs/test-manager/) web tests after a call is graded, so you can compare what the call said with what your website shows.
+A phone scenario can run [Test Manager](/support/docs/test-manager/) web tests after a call is graded, so you can compare what the call said with what your website shows.
 
 - **Set up.** In the scenario editor, pick a Test Manager project, the test cases the scenario can choose from, and a start delay. The scenario panel lists the parameters each selected test reads, and warns when a test reads none.
 - **Run.** After the call is graded, the test cases that match the call run on HyperExecute, using values taken from the call transcript.
 - **Review.** The **Web Test** tab shows each result with the values used and links to Test Manager and HyperExecute. For each test case, it shows what the call said, what the website showed, and each check with a ✓ or ✗. A test is reported as matching the call only when the run confirms that it used the call's values.
 - **Verdict.** Web test results do not change the call verdict.
 
-To build the web test with Kane CLI and set it up step by step, see [Post-Call Web Test for Phone Caller Agents](https://www.testmuai.com/support/docs/phone-agent-post-call-web-test/).
+To build the web test with Kane CLI and set it up step by step, see [Post-Call Web Test for Phone Caller Agents](/support/docs/phone-agent-post-call-web-test/).
 
 ## Live Call Events API {#live-call-events}
 
@@ -193,8 +193,8 @@ API users can follow a test call while it runs through its call events stream, `
 
 ## Related TestMu AI Guides
 
-- See how to [load test an inbound phone agent](https://www.testmuai.com/support/docs/phone-agent-performance-testing/) with concurrent calls.
-- See how to [run phone agent tests from the terminal](https://www.testmuai.com/support/docs/agent-testing-cli/) with the CLI.
-- See how to [test a scripted IVR menu](https://www.testmuai.com/support/docs/ivr-agent/), including [Twilio IVRs](https://www.testmuai.com/support/docs/test-twilio-ivr/).
-- See how to connect [Amazon Connect](https://www.testmuai.com/support/docs/test-amazon-connect-bots/), [Cartesia](https://www.testmuai.com/support/docs/test-cartesia-agents/), [ElevenLabs](https://www.testmuai.com/support/docs/test-elevenlabs-agents/), [Retell](https://www.testmuai.com/support/docs/test-retell-agents/), [Vapi](https://www.testmuai.com/support/docs/test-vapi-agents/), or [Salesforce Agentforce](https://www.testmuai.com/support/docs/test-agentforce-agents/#agentforce-integration) agents for tool call validation.
-- See how the platform [runs an evaluation end to end](https://www.testmuai.com/support/docs/architecture-and-how-evaluation-works/).
+- See how to [load test an inbound phone agent](/support/docs/phone-agent-performance-testing/) with concurrent calls.
+- See how to [run phone agent tests from the terminal](/support/docs/agent-testing-cli/) with the CLI.
+- See how to [test a scripted IVR menu](/support/docs/ivr-agent/), including [Twilio IVRs](/support/docs/test-twilio-ivr/).
+- See how to connect [Amazon Connect](/support/docs/test-amazon-connect-bots/), [Cartesia](/support/docs/test-cartesia-agents/), [ElevenLabs](/support/docs/test-elevenlabs-agents/), [Retell](/support/docs/test-retell-agents/), [Vapi](/support/docs/test-vapi-agents/), or [Salesforce Agentforce](/support/docs/test-agentforce-agents/#agentforce-integration) agents for tool call validation.
+- See how the platform [runs an evaluation end to end](/support/docs/architecture-and-how-evaluation-works/).

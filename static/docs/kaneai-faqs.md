@@ -16,11 +16,11 @@ Every run is saved to Test Manager, and KaneAI gives you a shareable Test Summar
 
 ### Where did the Manual Interaction toggle go?
 
-It has been removed. Interaction capture is always active while your session is in the **Authoring Steps** state, so there is nothing to switch on. Use **Pause Recording** when you want to interact with your application without those actions becoming test steps. See [Manual Interaction](https://www.testmuai.com/support/docs/kaneai-manual-interaction/).
+It has been removed. Interaction capture is always active while your session is in the **Authoring Steps** state, so there is nothing to switch on. Use **Pause Recording** when you want to interact with your application without those actions becoming test steps. See [Manual Interaction](/support/docs/kaneai-manual-interaction/).
 
 ### Why is Resume unavailable in my session?
 
-A step has errored, which sets the Error flag on the session. Authoring Steps cannot be entered while a step is errored. Re-run, edit, or delete every errored step and Resume becomes available again. See [The Error flag](https://www.testmuai.com/support/docs/kaneai-authoring-session/#the-error-flag).
+A step has errored, which sets the Error flag on the session. Authoring Steps cannot be entered while a step is errored. Re-run, edit, or delete every errored step and Resume becomes available again. See [The Error flag](/support/docs/kaneai-authoring-session/#the-error-flag).
 
 ## Bot protection and CAPTCHAs
 
@@ -41,7 +41,7 @@ Use whichever option fits your setup:
 3. **Allowlist automation with a request header.** If your application supports it, allow a known custom request header on your test environment so requests carrying it skip the challenge. Keep this to test environments only.
 
 **Get your IPs whitelisted**
-Follow the [TestMu AI Public IP Ranges](https://www.testmuai.com/support/docs/testmu-public-ip/) for the current IP ranges and the exact steps.
+Follow the [TestMu AI Public IP Ranges](/support/docs/testmu-public-ip/) for the current IP ranges and the exact steps.
 
 ### Do I need a separate, CAPTCHA free environment?
 
@@ -49,7 +49,7 @@ No. Whitelisting TestMu AI's cloud IPs in your existing setup is a configuration
 
 ### How do I test an app on a private network or localhost?
 
-Whitelisting only works for applications reachable on the public internet. If your environment is on a private network, behind a VPN, or on localhost, use the [TestMu AI Tunnel](https://www.testmuai.com/support/docs/network-whitelisting-and-tunnel-guide/) instead.
+Whitelisting only works for applications reachable on the public internet. If your environment is on a private network, behind a VPN, or on localhost, use the [TestMu AI Tunnel](/support/docs/network-whitelisting-and-tunnel-guide/) instead.
 
 ## Billing and plans
 

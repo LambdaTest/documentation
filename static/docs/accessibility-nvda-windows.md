@@ -36,5 +36,5 @@ Use NVDA on Windows when you want to understand how screen-reader users experien
 
 ## Related docs
 
-- [Screen Reader](https://www.testmuai.com/support/docs/screen-reader-on-accessibility/)
-- [Keyboard Scan](https://www.testmuai.com/support/docs/accessibility-keyboard-scan/)
+- [Screen Reader](/support/docs/screen-reader-on-accessibility/)
+- [Keyboard Scan](/support/docs/accessibility-keyboard-scan/)

@@ -14,7 +14,7 @@ Use this test on pages with dialogs, confirmation pop-ups, cookie or consent ove
 
 ## Prerequisites
 
-The TestMu AI Accessibility Toolkit is installed. See [Install Toolkit](https://www.testmuai.com/support/docs/accessibility-testing-install-devtools/).
+The TestMu AI Accessibility Toolkit is installed. See [Install Toolkit](/support/docs/accessibility-testing-install-devtools/).
 
 ## What the test checks
 
@@ -31,15 +31,15 @@ The TestMu AI Accessibility Toolkit is installed. See [Install Toolkit](https://
 | Modal cannot be closed with the keyboard | 2.1.2 (A) | Critical |
 | Focus does not return to the trigger when the modal closes | 2.4.3 (A) | Serious |
 
-The Escape rule is a best practice. It follows the best-practice switch in [DevTools Settings](https://www.testmuai.com/support/docs/accessibility-devtools-settings/#best-practices), like the best-practice rules of a normal scan.
+The Escape rule is a best practice. It follows the best-practice switch in [DevTools Settings](/support/docs/accessibility-devtools-settings/#best-practices), like the best-practice rules of a normal scan.
 
-The report includes only the rules that fall within the WCAG version and level you set in [DevTools Settings](https://www.testmuai.com/support/docs/accessibility-devtools-settings/#wcag-version).
+The report includes only the rules that fall within the WCAG version and level you set in [DevTools Settings](/support/docs/accessibility-devtools-settings/#wcag-version).
 
 ## Run the test
 
 ### Start the test
 
-Open **Assisted Tests** in Accessibility DevTools and select **Modals**. See [Start a guided test](https://www.testmuai.com/support/docs/accessibility-guided-tests/#start-a-guided-test).
+Open **Assisted Tests** in Accessibility DevTools and select **Modals**. See [Start a guided test](/support/docs/accessibility-guided-tests/#start-a-guided-test).
 
 ### Pick the modal
 
@@ -121,7 +121,7 @@ Your progress is saved, so you can close the panel and continue later. If you le
 
 ## Related docs
 
-- [Guided Tests](https://www.testmuai.com/support/docs/accessibility-guided-tests/)
-- [Keyboard Guided Test](https://www.testmuai.com/support/docs/accessibility-guided-test-keyboard/)
-- [Responsiveness Guided Test](https://www.testmuai.com/support/docs/accessibility-guided-test-responsiveness/)
-- [DevTools Settings](https://www.testmuai.com/support/docs/accessibility-devtools-settings/)
+- [Guided Tests](/support/docs/accessibility-guided-tests/)
+- [Keyboard Guided Test](/support/docs/accessibility-guided-test-keyboard/)
+- [Responsiveness Guided Test](/support/docs/accessibility-guided-test-responsiveness/)
+- [DevTools Settings](/support/docs/accessibility-devtools-settings/)

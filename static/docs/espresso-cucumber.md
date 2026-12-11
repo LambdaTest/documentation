@@ -21,13 +21,13 @@ You can use `cucumberOptions` with the [Espresso REST API](#run-cucumber-tests-w
 
 ```groovy title="app/build.gradle"
 android {
-    defaultConfig {
-        testInstrumentationRunner "io.cucumber.android.runner.CucumberAndroidJUnitRunner"
-    }
+defaultConfig {
+testInstrumentationRunner "io.cucumber.android.runner.CucumberAndroidJUnitRunner"
+}
 }
 
 dependencies {
-    androidTestImplementation "io.cucumber:cucumber-android:7.18.1"
+androidTestImplementation "io.cucumber:cucumber-android:7.18.1"
 }
 ```
 
@@ -39,11 +39,11 @@ TestMu AI checks the test suite when you start the build. If you send `cucumberO
 
 ### Step 1: Upload your app and test suite
 
-Upload the app and the test suite with the same API. Each upload returns an `app_url` in the format `lt://APP...`. For details, see [Run Espresso tests](https://www.testmuai.com/support/docs/getting-started-with-espresso-testing/).
+Upload the app and the test suite with the same API. Each upload returns an `app_url` in the format `lt://APP...`. For details, see [Run Espresso tests](/support/docs/getting-started-with-espresso-testing/).
 
-{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" --location --request POST "https://manual-api.lambdatest.com/app/uploadFramework" --form 'appFile=@"<PATH_OF_YOUR_ANDROID_APP>"' --form 'type="espresso-android"'`}
+{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" --location --request POST "https://manual-api.lambdatest.com/app/uploadFramework" --form 'appFile=@""' --form 'type="espresso-android"'`}
 
-{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" --location --request POST "https://manual-api.lambdatest.com/app/uploadFramework" --form 'appFile=@"<PATH_OF_YOUR_TEST_SUITE_APP>"' --form 'type="espresso-android"'`}
+{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" --location --request POST "https://manual-api.lambdatest.com/app/uploadFramework" --form 'appFile=@""' --form 'type="espresso-android"'`}
 
 ### Step 2: Start the build with `cucumberOptions`
 
@@ -54,17 +54,17 @@ curl -u "YOUR_USERNAME:YOUR_ACCESS_KEY" \
 --location --request POST 'https://mobile-api.lambdatest.com/framework/v1/espresso/build' \
 --header 'Content-Type: application/json' \
 --data-raw '{
-    "app": "lt://APP_ID",
-    "testSuite": "lt://TEST_SUITE_ID",
-    "device": ["Pixel 8-14", "Galaxy S23-13"],
-    "build": "Cucumber smoke tests",
-    "singleRunnerInvocation": false,
-    "cucumberOptions": {
-      "tags": "@smoke and not @wip",
-      "features": ["features/login.feature"],
-      "name": "^Login",
-      "plugins": ["json", "junit", "html"]
-    }
+"app": "lt://APP_ID",
+"testSuite": "lt://TEST_SUITE_ID",
+"device": ["Pixel 8-14", "Galaxy S23-13"],
+"build": "Cucumber smoke tests",
+"singleRunnerInvocation": false,
+"cucumberOptions": {
+"tags": "@smoke and not @wip",
+"features": ["features/login.feature"],
+"name": "^Login",
+"plugins": ["json", "junit", "html"]
+}
 }'
 ```
 
@@ -77,7 +77,7 @@ All parameters are optional. If you set more than one filter, only the scenarios
 | Parameter | Type | Description | Example |
 |---|---|---|---|
 | `tags` | String | A Cucumber tag expression. Only the scenarios that match the expression run. | `"@smoke and not @wip"` |
-| `features` | Array of strings | The feature files or folders to run, relative to the test APK assets. Add `:<line>` to run the scenario at that line. | `["features/login.feature", "features/cart.feature:12"]` |
+| `features` | Array of strings | The feature files or folders to run, relative to the test APK assets. Add `:` to run the scenario at that line. | `["features/login.feature", "features/cart.feature:12"]` |
 | `name` | String | A regular expression. Only the scenarios with a matching name run. | `"^Checkout"` |
 | `plugins` | Array of strings | The Cucumber reports to generate. Allowed values: `json`, `junit`, `html`. If you do not set `plugins`, no Cucumber report is generated. | `["json", "junit"]` |
 
@@ -102,7 +102,7 @@ Run every feature file in one or more folders:
 
 ```json
 "cucumberOptions": {
-  "features": ["features/login", "features/checkout"]
+"features": ["features/login", "features/checkout"]
 }
 ```
 
@@ -110,7 +110,7 @@ Run specific feature files:
 
 ```json
 "cucumberOptions": {
-  "features": ["features/login.feature", "features/cart.feature"]
+"features": ["features/login.feature", "features/cart.feature"]
 }
 ```
 
@@ -118,7 +118,7 @@ Run the single scenario at a given line of a feature file:
 
 ```json
 "cucumberOptions": {
-  "features": ["features/cart.feature:12"]
+"features": ["features/cart.feature:12"]
 }
 ```
 
@@ -128,7 +128,7 @@ Pass a Cucumber tag expression. You can combine tags with `and`, `or`, `not` and
 
 ```json
 "cucumberOptions": {
-  "tags": "@smoke and not @wip"
+"tags": "@smoke and not @wip"
 }
 ```
 
@@ -138,13 +138,13 @@ Pass a regular expression. Every scenario whose name matches the expression runs
 
 ```json
 "cucumberOptions": {
-  "name": "^Checkout"
+"name": "^Checkout"
 }
 ```
 
 ## Run Cucumber Tests with HyperExecute
 
-Add `cucumberOptions` under `framework.args` in your HyperExecute YAML file. The fields are the same as in the REST API. For the rest of the YAML and the CLI setup, see [Espresso on HyperExecute](https://www.testmuai.com/support/docs/hyperexecute-espresso-testing/).
+Add `cucumberOptions` under `framework.args` in your HyperExecute YAML file. The fields are the same as in the REST API. For the rest of the YAML and the CLI setup, see [Espresso on HyperExecute](/support/docs/hyperexecute-espresso-testing/).
 
 ```yaml title="hyperexecute.yaml"
 version: "0.2"
@@ -153,19 +153,19 @@ runson: android
 autosplit: true
 
 framework:
-  name: "android/espresso"
-  args:
-    buildName: "Cucumber regression"
-    appPath: app.apk
-    testSuitePath: test-suite.apk
-    singleRunnerInvocation: false
-    deviceSelectionStrategy: any
-    devices: ["Pixel 8-14", "Galaxy S23-13"]
-    #highlight-start
-    cucumberOptions:
-      tags: "not @wip"
-      plugins: ["json", "junit"]
-    #highlight-end
+name: "android/espresso"
+args:
+buildName: "Cucumber regression"
+appPath: app.apk
+testSuitePath: test-suite.apk
+singleRunnerInvocation: false
+deviceSelectionStrategy: any
+devices: ["Pixel 8-14", "Galaxy S23-13"]
+#highlight-start
+cucumberOptions:
+tags: "not @wip"
+plugins: ["json", "junit"]
+#highlight-end
 ```
 
 With `autosplit: true`, HyperExecute splits the selected scenarios across the devices.
@@ -176,19 +176,19 @@ Use the `tags` shard strategy to give each shard its own tag expressions.
 
 ```yaml title="hyperexecute.yaml"
 framework:
-  name: "android/espresso"
-  args:
-    cucumberOptions:
-      tags: "not @wip"
-      plugins: ["json"]
-    shards:
-      mappings:
-        - name: smoke
-          strategy: tags
-          values: ["@smoke"]
-        - name: payments
-          strategy: tags
-          values: ["@payments", "@refunds"]
+name: "android/espresso"
+args:
+cucumberOptions:
+tags: "not @wip"
+plugins: ["json"]
+shards:
+mappings:
+- name: smoke
+strategy: tags
+values: ["@smoke"]
+- name: payments
+strategy: tags
+values: ["@payments", "@refunds"]
 ```
 
 Each shard runs the scenarios that match the job-level `tags` **and** at least one of its shard `values`. In this example:
@@ -200,7 +200,7 @@ Each shard runs the scenarios that match the job-level `tags` **and** at least o
 
 You can also use the `tags` shard strategy without job-level `cucumberOptions`. Each shard then runs only its own tags.
 
-A Cucumber suite supports only the `tags` shard strategy. You cannot use the `class`, `package`, `annotation` or `size` strategies with `cucumberOptions`. To learn more about shards, see [Sharding Espresso tests](https://www.testmuai.com/support/docs/sharding-espresso-rd-hyperexecute/).
+A Cucumber suite supports only the `tags` shard strategy. You cannot use the `class`, `package`, `annotation` or `size` strategies with `cucumberOptions`. To learn more about shards, see [Sharding Espresso tests](/support/docs/sharding-espresso-rd-hyperexecute/).
 
 ## Download Cucumber Reports
 
@@ -222,18 +222,18 @@ The report APIs are available after the build or the job has ended. Authenticate
 ```bash
 # JUnit XML of a build
 curl -u "YOUR_USERNAME:YOUR_ACCESS_KEY" \
-  "https://mobile-api.lambdatest.com/mobile-automation/api/v1/framework/builds/<buildId>/report/cucumber"
+"https://mobile-api.lambdatest.com/mobile-automation/api/v1/framework/builds/<buildId>/report/cucumber"
 
 # ZIP of all the reports of a build
 curl -u "YOUR_USERNAME:YOUR_ACCESS_KEY" -o cucumber_reports.zip \
-  "https://mobile-api.lambdatest.com/mobile-automation/api/v1/framework/builds/<buildId>/report/cucumber/assets"
+"https://mobile-api.lambdatest.com/mobile-automation/api/v1/framework/builds/<buildId>/report/cucumber/assets"
 ```
 
 To get the test IDs of a build, list its sessions:
 
 ```bash
 curl -u "YOUR_USERNAME:YOUR_ACCESS_KEY" \
-  "https://mobile-api.lambdatest.com/mobile-automation/api/v1/sessions?build_id=<buildId>"
+"https://mobile-api.lambdatest.com/mobile-automation/api/v1/sessions?build_id=<buildId>"
 ```
 
 ### Reports of a HyperExecute job
@@ -248,21 +248,21 @@ curl -u "YOUR_USERNAME:YOUR_ACCESS_KEY" \
 ```bash
 # JUnit XML of one HyperExecute shard
 curl -u "YOUR_USERNAME:YOUR_ACCESS_KEY" \
-  "https://mobile-api.lambdatest.com/mobile-automation/api/v1/framework/jobs/<jobId>/report/cucumber?shard=<shardId>"
+"https://mobile-api.lambdatest.com/mobile-automation/api/v1/framework/jobs/<jobId>/report/cucumber?shard=<shardId>"
 ```
 
 Run the HyperExecute CLI with the `--verbose` flag to print the job ID and the shard IDs in the logs.
 
 ### JUnit XML format
 
-The XML has the same format as the Cucumber `JUnitFormatter`: one `<testcase>` for each scenario. A failed scenario has a `<failure>` element with the error message.
+The XML has the same format as the Cucumber `JUnitFormatter`: one `` for each scenario. A failed scenario has a `` element with the error message.
 
 ```xml
 <testsuite failures="1" name="cucumber.runtime.formatter.JUnitFormatter" skipped="0" tests="2" time="1.84">
-  <testcase classname="Subtraction" name="Subtract to a negative result" time="0.83"/>
-  <testcase classname="Subtraction" name="Deliberately wrong subtraction" time="1.00">
-    <failure message="...">...</failure>
-  </testcase>
+<testcase classname="Subtraction" name="Subtract to a negative result" time="0.83"/>
+<testcase classname="Subtraction" name="Deliberately wrong subtraction" time="1.00">
+<failure message="...">...</failure>
+</testcase>
 </testsuite>
 ```
 
@@ -271,9 +271,9 @@ The XML has the same format as the Cucumber `JUnitFormatter`: one `<testcase>` f
 ```text
 assets_<buildId>/
 └── reports/
-    ├── json/<testId>.json
-    ├── xml/<testId>.xml
-    └── html/<testId>/index.html
+├── json/<testId>.json
+├── xml/<testId>.xml
+└── html/<testId>/index.html
 ```
 
 Open `index.html` in a browser to see the Cucumber HTML report of a scenario.
@@ -315,7 +315,7 @@ TestMu AI validates the request before it creates the build. If the request is n
 | `clearPackageData` is sent with `singleRunnerInvocation: true` | `cannot use cucumberOptions with clearPackageData when singleRunnerInvocation is true. Please provide a valid input` |
 | A comma in one `features` value | `cucumberOptions features cannot have a comma in one value. Please provide a valid input` |
 | Both `'` and `"` in one value | `cucumberOptions tags, features and name cannot have both ' and " in one value. Please provide a valid input` |
-| A `plugins` value that is not `json`, `junit` or `html` | `invalid cucumberOptions plugin "<value>". Allowed values are json, junit, html` |
+| A `plugins` value that is not `json`, `junit` or `html` | `invalid cucumberOptions plugin "". Allowed values are json, junit, html` |
 
 ### HyperExecute YAML errors
 
@@ -323,7 +323,7 @@ The HyperExecute CLI validates the YAML before it uploads anything.
 
 | Cause | Error message |
 |---|---|
-| A `plugins` value that is not allowed | `Invalid yaml content: invalid cucumberOptions plugin "<value>"; allowed values are json, junit, html` |
+| A `plugins` value that is not allowed | `Invalid yaml content: invalid cucumberOptions plugin ""; allowed values are json, junit, html` |
 | Both `'` and `"` in one value | `Invalid yaml content: cucumberOptions tags, features and name cannot have both ' and " in one value` |
 | A shard strategy other than `tags` with a Cucumber suite | `Invalid yaml content: shards of a Cucumber suite support only the tags strategy` |
 
@@ -345,8 +345,8 @@ In these cases the build status is `error` and the remark gives the cause.
 |---|---|
 | No scenario matches the filters (REST API) | `No tests found in the test suite. Please check your test suite or applied filters.` |
 | No scenario matches the filters (HyperExecute) | `No tests matched your filters. Please verify that your filters are correctly configured and that the test suite contains the expected tests.` |
-| A feature or scenario name has a comma or `#`, with `singleRunnerInvocation: false` | `Cucumber test <Feature>#<Scenario> cannot run on its own because its feature or scenario name has a comma or a hash (#). Please rename it.` |
-| A feature or scenario name is too long | `Cucumber test <name> has a feature or scenario name longer than <n> characters, so its result cannot be stored. Please shorten the name.` |
+| A feature or scenario name has a comma or `#`, with `singleRunnerInvocation: false` | `Cucumber test # cannot run on its own because its feature or scenario name has a comma or a hash (#). Please rename it.` |
+| A feature or scenario name is too long | `Cucumber test  has a feature or scenario name longer than  characters, so its result cannot be stored. Please shorten the name.` |
 | Cucumber cannot start with the given options, for example an incorrect tag expression | `Cucumber could not start with the given cucumberOptions. Please check the tags expression, the feature paths and the name regular expression.` |
 
 ## Limitations
@@ -378,4 +378,4 @@ Yes. With `singleRunnerInvocation: false`, each scenario is retried as a separat
 
 **Does a Scenario Outline give one test for each example row?**
 
-Yes. Each example row is a separate test on the dashboard and a separate `<testcase>` in the report.
+Yes. Each example row is a separate test on the dashboard and a separate `` in the report.

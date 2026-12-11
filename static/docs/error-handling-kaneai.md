@@ -100,7 +100,7 @@ A failing `elif` is reported rather than skipped, so a broken middle branch does
 
 ### While loops
 
-Each while loop error, with its code and fix, is listed on the [While Loops](https://www.testmuai.com/support/docs/kaneai-while-loops/#error-messages-and-troubleshooting) page.
+Each while loop error, with its code and fix, is listed on the [While Loops](/support/docs/kaneai-while-loops/#error-messages-and-troubleshooting) page.
 
 A `while` loop is rejected when both sides of its condition are parameters. Parameter values do not change during a run, so the loop could never end. You are told this when you create the loop, not after it runs.
 
@@ -122,7 +122,7 @@ Exported code does not apply the comparison rule above. A comparison such as `5 
 
 ### Failure conditions
 
-While you author or replay a test, a soft [failure condition](https://www.testmuai.com/support/docs/kaneai-failure-conditions/), meaning Warn or Fail but continue, applies to **Close Tab** steps only. Every other step fails the test whatever its failure condition is.
+While you author or replay a test, a soft [failure condition](/support/docs/kaneai-failure-conditions/), meaning Warn or Fail but continue, applies to **Close Tab** steps only. Every other step fails the test whatever its failure condition is.
 
 A step with no failure condition set, or with an invalid one, is treated as **Fail test immediately**. Your organization default applies to assertions only.
 
@@ -172,7 +172,7 @@ This is a **data error**, not an element or instruction problem, because the ste
 
 Continue with these guides:
 
-- Review the full [KaneAI command reference](https://www.testmuai.com/support/docs/kane-ai-command-guide/).
-- Understand assertion failure behavior in [KaneAI failure conditions](https://www.testmuai.com/support/docs/kaneai-failure-conditions/).
+- Review the full [KaneAI command reference](/support/docs/kane-ai-command-guide/).
+- Understand assertion failure behavior in [KaneAI failure conditions](/support/docs/kaneai-failure-conditions/).
 
 > _Have any feedback or request? Reach out to us via support@testmuai.com and we would be happy to hear from you._

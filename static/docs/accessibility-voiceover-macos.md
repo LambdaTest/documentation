@@ -34,5 +34,5 @@ Use VoiceOver on macOS when your team needs to understand how desktop macOS user
 
 ## Related docs
 
-- [Screen Reader](https://www.testmuai.com/support/docs/screen-reader-on-accessibility/)
-- [Accessibility DevTools (Overview)](https://www.testmuai.com/support/docs/accessibility-devtools/)
+- [Screen Reader](/support/docs/screen-reader-on-accessibility/)
+- [Accessibility DevTools (Overview)](/support/docs/accessibility-devtools/)

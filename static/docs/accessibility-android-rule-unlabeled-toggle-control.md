@@ -31,5 +31,5 @@ Hearing "Switch, off" without knowing what the switch controls is useless. TalkB
 
 ## Related docs
 
-- [Android Rule Repository](https://www.testmuai.com/support/docs/accessibility-android-rule-repository/)
-- [Accessibility Issue Remediation Guide](https://www.testmuai.com/support/docs/accessibility-issue-remediation-guide/)
+- [Android Rule Repository](/support/docs/accessibility-android-rule-repository/)
+- [Accessibility Issue Remediation Guide](/support/docs/accessibility-issue-remediation-guide/)

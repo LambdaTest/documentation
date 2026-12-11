@@ -55,7 +55,7 @@ The longest of these walkthroughs, and the one that covers the whole loop: stati
 3. **Read the failure instead of reporting it.** The run fails at step 9 of 9 after 101.5s. Claude reads the evidence, sees the app threw `Failed to fetch` on **Send code**, greps `.env.local` for the Supabase URL, and resolves the hostname: `NXDOMAIN`. Conclusive diagnosis, in its own words: the configured project URL is dead, so the page can never reach the backend.
 4. **Reconcile the two passes.** Claude ties the live failure back to its own static review: the front-end wiring really was correct, and the failure sits entirely at the config layer. That is the pairing that makes the loop worth running, because neither pass alone gets you there.
 5. **Author test cases from the real page.** With the `kane-cli` skill loaded, Claude runs `kane-cli generate` against the Buy Pro checkout flow and gets back 3 scenarios and 9 test cases, each tagged Positive, Negative, or Edge with a priority. It also flags a genuine discrepancy it noticed while grounding the cases: the landing page advertises `$19` while checkout charges `$29`.
-6. **Save and commit the ones worth keeping.** `kane-cli generate --save --req <id>` writes them as runnable `_test.md` files, and `--refine --req <id>` adjusts coverage before saving. A committed `checkout_test.md` carries its own frontmatter, `mode: testing`, `max_steps: 25`, `timeout: 180`, and an `app_url` variable, with steps that assert the Pro total shows `$19.00`.
+6. **Save and commit the ones worth keeping.** `kane-cli generate --save --req ` writes them as runnable `_test.md` files, and `--refine --req ` adjusts coverage before saving. A committed `checkout_test.md` carries its own frontmatter, `mode: testing`, `max_steps: 25`, `timeout: 180`, and an `app_url` variable, with steps that assert the Pro total shows `$19.00`.
 7. **Replay the suite and let the agent maintain it.** `kane-cli testmd run .testmuai/tests/kanecli-demo_test.md --agent` replays 12 cached steps with no LLM cost. On a later run it fails at step 7: the New-project modal's submit button had been renamed from **Create** to **Add project**, so the cached locator no longer matched. Claude reads the failure screenshot, correctly calls it an app change rather than a bug, and edits that one step so it re-authors against the current UI on the next run.
 8. **Finish on a verdict you can act on.** The final session reports Passed in 18 steps and 127.2s, with an assertions table listing each expectation against what was actually found, and a link straight into the KaneAI dashboard.
 
@@ -194,7 +194,7 @@ An ad-hoc verification disappears when the conversation ends. This use case prom
 
 1. Ask your agent to keep the run, for example *"That checkout verification was good, save it as a test."*
 2. The agent re-runs the objective with the `--name` flag, for example `--name checkout-flow`, which writes a `_test.md` file to `.testmuai/tests/`.
-3. It moves the file into your repo, typically under `tests/`, and commits it alongside its `output-<stem>/` recording directory, which is commit-safe by design.
+3. It moves the file into your repo, typically under `tests/`, and commits it alongside its `output-/` recording directory, which is commit-safe by design.
 4. From then on the test replays from cache: no AI agent, no LLM cost, and much faster execution, as long as the step prose and config are unchanged.
 5. Ask the agent to run the suite whenever you need it, for example `kane-cli testmd run ./tests/checkout_test.md --agent --headless`.
 6. When a flow changes, ask the agent to edit only the affected step. Editing step N re-authors step N and every step after it, so a targeted edit keeps re-authoring cheap.
@@ -240,13 +240,13 @@ Test suites rot when the UI moves faster than the tests. A coding agent that can
 3. It separates the two categories: a flow that genuinely broke, and a test whose expectations no longer match an intentional product change.
 4. For genuine breakages it reports the bug with the failing step and screenshot as evidence.
 5. For stale tests it edits the affected step's prose in the `_test.md` file. On the next run that step and everything after it re-author automatically, refreshing the recordings.
-6. It commits the updated test files and their `output-<stem>/` directories so teammates and CI replay the corrected recordings.
+6. It commits the updated test files and their `output-/` directories so teammates and CI replay the corrected recordings.
 
 ## Next Steps
 
-- [Skills](https://www.testmuai.com/support/docs/kane-cli-skills/): install and customize the skill for Claude Code, Codex CLI, or Gemini CLI
-- [Agent Mode](https://www.testmuai.com/support/docs/kane-cli-agent-mode/): the `--agent` flag, the NDJSON event schema, and the `run_end` event
-- [Test.md](https://www.testmuai.com/support/docs/kane-cli-testmd/): committable, replay-cached tests and the cascade rule
-- [Generate Test Cases](https://www.testmuai.com/support/docs/kane-cli-generate/): author scenarios and cases from a plain-English description
-- [Parallel Execution](https://www.testmuai.com/support/docs/kane-cli-parallel-execution/): fan out independent runs and consolidate the results
-- [Error Codes](https://www.testmuai.com/support/docs/kane-cli-error-codes/): `result_code` values and the recommended action for each
+- [Skills](/support/docs/kane-cli-skills/): install and customize the skill for Claude Code, Codex CLI, or Gemini CLI
+- [Agent Mode](/support/docs/kane-cli-agent-mode/): the `--agent` flag, the NDJSON event schema, and the `run_end` event
+- [Test.md](/support/docs/kane-cli-testmd/): committable, replay-cached tests and the cascade rule
+- [Generate Test Cases](/support/docs/kane-cli-generate/): author scenarios and cases from a plain-English description
+- [Parallel Execution](/support/docs/kane-cli-parallel-execution/): fan out independent runs and consolidate the results
+- [Error Codes](/support/docs/kane-cli-error-codes/): `result_code` values and the recommended action for each

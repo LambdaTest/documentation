@@ -10,12 +10,12 @@ HyperExecute's Auto Healing feature automatically recovers from locator failures
 
 ```javascript
 const capability = {
-    "browserName": "Chrome",
-    "LT:Options": {
-        "platformName": "Windows 10",
-        # highlight-next-line
-        "autoHeal": true
-    }
+"browserName": "Chrome",
+"LT:Options": {
+"platformName": "Windows 10",
+# highlight-next-line
+"autoHeal": true
+}
 }
 ```
 **Step 2:** Now, trigger your test on HyperExecute using the mentioned command. Please replace the placeholder values with your details.
@@ -48,7 +48,7 @@ By using these hooks, you can:
 
 This provides precise control over when element healing should be applied, improving reliability and reducing flakiness without impacting unrelated steps.
 
-> To learn how to use AutoHeal hooks in your Selenium scripts, refer to the detailed guide: [How to Use AutoHeal using Hooks](https://www.testmuai.com/support/docs/auto-healing/)
+> To learn how to use AutoHeal hooks in your Selenium scripts, refer to the detailed guide: [How to Use AutoHeal using Hooks](/support/docs/auto-healing/)
 
 ## Benefits of Auto Healing
 
@@ -64,7 +64,7 @@ This provides precise control over when element healing should be applied, impro
 
 ## Related Docs
 
-- [Selenium Auto Healing](https://www.testmuai.com/support/docs/auto-healing/):Auto-heal for Selenium web automation tests
-- [Playwright Auto Healing](https://www.testmuai.com/support/docs/playwright-auto-healing/):Auto-heal for Playwright web automation tests
-- [Smart Heal for Appium](https://www.testmuai.com/support/docs/smart-heal-appium/):AI-powered self-healing for mobile app automation on real devices
-- [Auto-Heal in KaneAI](https://www.testmuai.com/support/docs/kaneai-auto-heal/):AI-native auto-heal with natural language understanding for KaneAI-authored tests
+- [Selenium Auto Healing](/support/docs/auto-healing/):Auto-heal for Selenium web automation tests
+- [Playwright Auto Healing](/support/docs/playwright-auto-healing/):Auto-heal for Playwright web automation tests
+- [Smart Heal for Appium](/support/docs/smart-heal-appium/):AI-powered self-healing for mobile app automation on real devices
+- [Auto-Heal in KaneAI](/support/docs/kaneai-auto-heal/):AI-native auto-heal with natural language understanding for KaneAI-authored tests

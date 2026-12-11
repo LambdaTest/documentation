@@ -32,5 +32,5 @@ Keyboard users need to see which element has focus to understand where they are 
 
 ## Related docs
 
-- [Web Rule Repository](https://www.testmuai.com/support/docs/accessibility-web-rule-repository/)
-- [Accessibility Issue Remediation Guide](https://www.testmuai.com/support/docs/accessibility-issue-remediation-guide/)
+- [Web Rule Repository](/support/docs/accessibility-web-rule-repository/)
+- [Accessibility Issue Remediation Guide](/support/docs/accessibility-issue-remediation-guide/)

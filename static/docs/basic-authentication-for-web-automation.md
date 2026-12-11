@@ -4,7 +4,7 @@
 
 ## Introduction
 
-Basic Authentication is a method for an HTTP user agent to provide a username and password when making a request. In basic HTTP authentication, a request contains a header field in the form of `Authorization: Basic <credentials>`, where credentials is the **Base64** encoding of ID and password joined by a single colon `:`.
+Basic Authentication is a method for an HTTP user agent to provide a username and password when making a request. In basic HTTP authentication, a request contains a header field in the form of `Authorization: Basic `, where credentials is the **Base64** encoding of ID and password joined by a single colon `:`.
 
 To provide support for Basic Authentication in Safari during Web Automation, we have introduced a new lambda hook in our `iOS` Real Device (RD) web sessions.
 
@@ -18,13 +18,13 @@ To provide support for Basic Authentication in Safari during Web Automation, we 
 Here is an example of how to use the Basic Authentication hook in Python:
 
 * It is important to note that all three parameters (username, password, URL) are mandatory and must be passed to the script.
-* The HTTP Basic Auth hook is not supported for Playwright iOS. To handle Basic Authentication in Playwright, follow these [steps](https://www.testmuai.com/support/docs/basic-authentication-for-web-automation/#for-playwright).
+* The HTTP Basic Auth hook is not supported for Playwright iOS. To handle Basic Authentication in Playwright, follow these [steps](/support/docs/basic-authentication-for-web-automation/#for-playwright).
 
 ```python
 data = {
-  "username": "admin",
-  "password": "admin",
-  "url": "https://the-internet.herokuapp.com/basic_auth",
+"username": "admin",
+"password": "admin",
+"url": "https://the-internet.herokuapp.com/basic_auth",
 }
 driver.execute_script("lambda-ios-set-basic-auth", data)
 ```
@@ -41,11 +41,11 @@ echo -n 'username:password' | base64
 
 For example, `username:password` becomes `dXNlcm5hbWU...`
 
-**Step 2:** To enable Basic authentication, add a customHeaders capability to your Playwright capabilities and set the Authorization header to `Basic <encoded-value>`.
+**Step 2:** To enable Basic authentication, add a customHeaders capability to your Playwright capabilities and set the Authorization header to `Basic `.
 
 ```json
 "customHeaders": {
-  "Authorization": "Basic dXNlcm5hbWU..."
+"Authorization": "Basic dXNlcm5hbWU..."
 }
 ```
 
@@ -55,7 +55,7 @@ For example, `username:password` becomes `dXNlcm5hbWU...`
 
 Basic Authentication is natively supported on Google Chrome. For manual testing on Safari, use the following workaround with the TestMu AI Tunnel.
 
-**Step 1:** Download the tunnel binary from the TestMu AI dashboard. For detailed instructions, refer to the [TestMu AI Tunnel](https://www.testmuai.com/support/docs/testmu-tunnel/) documentation.
+**Step 1:** Download the tunnel binary from the TestMu AI dashboard. For detailed instructions, refer to the [TestMu AI Tunnel](/support/docs/testmu-tunnel/) documentation.
 
 **Step 2:** After installing the tunnel binary, start the tunnel using the following command:
 
@@ -63,7 +63,7 @@ Basic Authentication is natively supported on Google Chrome. For manual testing 
 LT --user <username> --key <access_key> -b https://admin:admin@the-internet.herokuapp.com/basic_auth --mitm
 ```
 
-* Replace `<username>` and `<access_key>` with your TestMu AI credentials.
+* Replace `` and `` with your TestMu AI credentials.
 * Replace `admin:admin` with your website's Basic Authentication username and password, and replace the URL with your website's URL.
 
 **Step 3:** Once the tunnel is active, navigate to the TestMu AI Real Device → Browser Testing dashboard and enter your website URL in the URL field.

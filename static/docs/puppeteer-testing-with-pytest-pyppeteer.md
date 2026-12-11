@@ -65,7 +65,7 @@ Run the following command in the terminal to run the Pyppeteer tests in parallel
 
 ```bash
 pytest --verbose --capture=no -s -n 2 tests/test_pytest_pyppeteer_1.py \
-    tests/test_pytest_pyppeteer_2.py
+tests/test_pytest_pyppeteer_2.py
 ```
 
 ## View Your Pyppeteer Test Results
@@ -76,6 +76,6 @@ Open the [TestMu AI Automation Dashboard](https://www.testmuai.com/login/?redire
 
 Continue with the guides below to configure and scale your Puppeteer runs on TestMu AI.
 
-* [Run your first Puppeteer test on TestMu AI](https://www.testmuai.com/support/docs/puppeteer-testing/)
-* [Explore the Puppeteer agent skills](https://www.testmuai.com/support/docs/puppeteer-agent-skills/)
-* [Set up Puppeteer test execution](https://www.testmuai.com/support/docs/puppeteer-test-execution-setup/)
+* [Run your first Puppeteer test on TestMu AI](/support/docs/puppeteer-testing/)
+* [Explore the Puppeteer agent skills](/support/docs/puppeteer-agent-skills/)
+* [Set up Puppeteer test execution](/support/docs/puppeteer-test-execution-setup/)

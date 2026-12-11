@@ -9,7 +9,7 @@ Flaky Test Detection serves various use cases, including:
 1. **Identifying Flaky Tests:** Detecting tests that produce inconsistent results due to environmental factors, manual errors or other factors.
 2. **Improving Test Reliability:** Providing insights into the reliability of your automated tests.
 3. **Identifying Sources of Flakiness:** Pinpointing potential sources of flakiness, such as specific commands within a test.
-4.  ** [Customization:](https://www.testmuai.com/support/docs/test-intelligence-flakiness-test-detection/#customizing-flaky-test-detection-)** Allowing you to tailor Flaky Test Detection settings to your specific testing environment and requirements.
+4.  ** [Customization:](/support/docs/test-intelligence-flakiness-test-detection/#customizing-flaky-test-detection-)** Allowing you to tailor Flaky Test Detection settings to your specific testing environment and requirements.
 5. **Flaky Test Analytics:** Analysing the flaky tests and the number of times the test has changed in the past with pattern analysis using Flaky Test Analytics.
 
 **Flaky Test Analytics**
@@ -126,17 +126,17 @@ Go to the `Test Intelligence` section in `Org Product Preferences` under `Organi
 
 ```
 const capability = {
-  "browserName": "Chrome",
-  "browserVersion": "118.0",
-  "LT:Options": {
-    "username": "<USERNAME>",
-    "accessKey": "<ACCESS_KEY>",
-    "platformName": "Windows 10",
-    "project": "Flaky Test Detection",
-    "name": "Login",
-    "w3c": true,
-    "plugin": "node_js-node_js"
-  }
+"browserName": "Chrome",
+"browserVersion": "118.0",
+"LT:Options": {
+"username": "<USERNAME>",
+"accessKey": "<ACCESS_KEY>",
+"platformName": "Windows 10",
+"project": "Flaky Test Detection",
+"name": "Login",
+"w3c": true,
+"plugin": "node_js-node_js"
+}
 }
 ```
 

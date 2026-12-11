@@ -4,7 +4,7 @@
 
 TestMu AI integrates the open-source **Appium Inspector** directly into manual app testing sessions on real devices. You can inspect your app's element hierarchy, find locators, and run element actions from the same session panel, without installing Appium Inspector on your machine or configuring desired capabilities.
 
-Appium Inspector opens next to [UI Inspector](https://www.testmuai.com/support/docs/ui-inspector/) in the same docked panel, so the device screen stays visible and your session layout doesn't change. The integrated version works the same as the standalone tool, so locators and workflows you already use carry over unchanged.
+Appium Inspector opens next to [UI Inspector](/support/docs/ui-inspector/) in the same docked panel, so the device screen stays visible and your session layout doesn't change. The integrated version works the same as the standalone tool, so locators and workflows you already use carry over unchanged.
 
 ## Use Cases
 
@@ -27,7 +27,7 @@ Both inspectors are available in the same panel, and you can switch between them
 
 ## Steps to use Appium Inspector
 
-**Step 1:** Start a manual app testing session on a real device. For more information, see [App Testing on Real Devices](https://www.testmuai.com/support/docs/app-testing-on-real-devices/).
+**Step 1:** Start a manual app testing session on a real device. For more information, see [App Testing on Real Devices](/support/docs/app-testing-on-real-devices/).
 
 **Step 2:** In the top toolbar of the session, click the **Inspect** icon to open the inspector panel.
 
@@ -79,6 +79,6 @@ The screenshot view shows the app screen at the time of the last capture. Click 
 
 ## Related docs
 
-- [UI Inspector](https://www.testmuai.com/support/docs/ui-inspector/)
-- [DevTools on Real Devices](https://www.testmuai.com/support/docs/devtools-on-real-devices-app/)
-- [Appium Inspector Integration with App Automation](https://www.testmuai.com/support/docs/appium-inspector-integration/)
+- [UI Inspector](/support/docs/ui-inspector/)
+- [DevTools on Real Devices](/support/docs/devtools-on-real-devices-app/)
+- [Appium Inspector Integration with App Automation](/support/docs/appium-inspector-integration/)

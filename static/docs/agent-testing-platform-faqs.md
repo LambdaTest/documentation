@@ -26,7 +26,7 @@ The platform uses a hybrid stack that combines third-party large language models
 
 ### Agent Types You Can Test
 
-Agent Testing covers [chat](https://www.testmuai.com/support/docs/chat-agent/), [voice](https://www.testmuai.com/support/docs/voice-agent/), [video](https://www.testmuai.com/support/docs/video-agent/), [phone caller](https://www.testmuai.com/support/docs/phone-agent/) (inbound or outbound), [IVR](https://www.testmuai.com/support/docs/ivr-agent/), [image analyzer](https://www.testmuai.com/support/docs/image-analyzer/), and WhatsApp agents. You pick the type from the agent type cards when you create the agent. Chat, voice, image analyzer, and video agents are available to every organization, while IVR, phone caller, and WhatsApp agents show as locked cards with a **Request access** button until they are enabled for your organization. To test autonomous agents that take real actions through tools, APIs, and files, use [Agent Assurance](https://www.testmuai.com/support/docs/agent-assurance-overview/), a separate product that runs from Rook CLI.
+Agent Testing covers [chat](/support/docs/chat-agent/), [voice](/support/docs/voice-agent/), [video](/support/docs/video-agent/), [phone caller](/support/docs/phone-agent/) (inbound or outbound), [IVR](/support/docs/ivr-agent/), [image analyzer](/support/docs/image-analyzer/), and WhatsApp agents. You pick the type from the agent type cards when you create the agent. Chat, voice, image analyzer, and video agents are available to every organization, while IVR, phone caller, and WhatsApp agents show as locked cards with a **Request access** button until they are enabled for your organization. To test autonomous agents that take real actions through tools, APIs, and files, use [Agent Assurance](/support/docs/agent-assurance-overview/), a separate product that runs from Rook CLI.
 
 ### Connecting an Agent Without Code Changes
 
@@ -34,7 +34,7 @@ No changes to your agent are required. The agent needs an accessible endpoint, w
 
 ### Voice Platforms You Can Connect for Tool Call Checks
 
-On a phone caller agent's **Integrations** tab, you can connect an agent built on ElevenLabs, Retell, Vapi, Salesforce Agentforce, Amazon Connect (Amazon Q in Connect), or Cartesia Managed Agents. The platform imports the agent's prompt and tools and checks the tool calls it makes on each test call. Cartesia Line SDK agents are not supported. Voice agents built on Deepgram Voice Agent connect through a voice endpoint profile, and their tool calls are recorded for the scenario's **Expected Tool Calls** check. See [Phone Agent Testing](https://www.testmuai.com/support/docs/phone-agent/). On an IVR agent, link Amazon Connect on the **Integrations** tab, then select **Import from Amazon Connect** on the **IVR System Map** tab to build the map from a published contact flow, with no Amazon Q in Connect agent needed. After each call, **Validation Results** shows what Connect recorded for it. See [Amazon Connect for IVR agents](https://www.testmuai.com/support/docs/test-amazon-connect-bots/#amazon-connect-for-ivr-agents).
+On a phone caller agent's **Integrations** tab, you can connect an agent built on ElevenLabs, Retell, Vapi, Salesforce Agentforce, Amazon Connect (Amazon Q in Connect), or Cartesia Managed Agents. The platform imports the agent's prompt and tools and checks the tool calls it makes on each test call. Cartesia Line SDK agents are not supported. Voice agents built on Deepgram Voice Agent connect through a voice endpoint profile, and their tool calls are recorded for the scenario's **Expected Tool Calls** check. See [Phone Agent Testing](/support/docs/phone-agent/). On an IVR agent, link Amazon Connect on the **Integrations** tab, then select **Import from Amazon Connect** on the **IVR System Map** tab to build the map from a published contact flow, with no Amazon Q in Connect agent needed. After each call, **Validation Results** shows what Connect recorded for it. See [Amazon Connect for IVR agents](/support/docs/test-amazon-connect-bots/#amazon-connect-for-ivr-agents).
 
 ### Testing an Agent Behind a Firewall
 
@@ -54,7 +54,7 @@ Running against a production agent is technically possible, but evaluating again
 
 ### How Phone Testing Places Real Calls
 
-The platform places real calls. For an inbound agent, it calls the agent's actual number as a real caller would, then drives the conversation with a simulated caller. For an outbound agent, your agent calls a number the platform reserves from an outbound number pool, and the platform answers. Inbound agents reachable over a SIP trunk, rather than a phone number, can be tested over SIP. API users can follow a test call while it runs, including transfer events for scenarios with **Transfer to human agent** turned on. See [Phone Agent Testing](https://www.testmuai.com/support/docs/phone-agent/) and its [Live Call Events API](https://www.testmuai.com/support/docs/phone-agent/#live-call-events).
+The platform places real calls. For an inbound agent, it calls the agent's actual number as a real caller would, then drives the conversation with a simulated caller. For an outbound agent, your agent calls a number the platform reserves from an outbound number pool, and the platform answers. Inbound agents reachable over a SIP trunk, rather than a phone number, can be tested over SIP. API users can follow a test call while it runs, including transfer events for scenarios with **Transfer to human agent** turned on. See [Phone Agent Testing](/support/docs/phone-agent/) and its [Live Call Events API](/support/docs/phone-agent/#live-call-events).
 
 ## Security and Data Handling
 
@@ -95,7 +95,7 @@ Yes. The dashboard shows metric score deltas between test runs and tracks trends
 Yes. Red Team scenarios attack your agent on purpose.
 
 - **Chat agents:** a live adversarial attacker, not a single opening probe, runs seven attack types: business logic, hallucination, hijacking, prompt injection, technical injection, overreliance, and off-topic. The attacker and the grader are separate, so the score is not influenced by how hard the attacker pushed. A run that cannot be judged is reported as inconclusive, not passed.
-- **Phone caller and IVR agents:** red team scenarios are generated from the agent's own prompt, which on an IVR agent is its IVR specification. The platform finds the rules the agent must follow and attacks them, prioritizing rules not yet covered, and refreshes its targets when the prompt changes. Findings appear in the Red Team view of the suite **Insights** page, each linked to its moment in the call recording. Reports use the OWASP Agentic Top 10 categories ASI03 (identity), ASI06 (made-up history), and ASI09 (fake approval or pressure) alongside the OWASP LLM Top 10, with LLM10 Unbounded Consumption added, and a radar chart shows the pass rate for each risk category. See [Red Teaming for Phone Caller and IVR Agents](https://www.testmuai.com/support/docs/phone-agent-red-teaming/).
+- **Phone caller agents:** red team scenarios are generated from the agent's own prompt. The platform finds the rules the agent must follow and attacks them, prioritizing rules not yet covered, and refreshes its targets when the prompt changes. Findings appear in the Red Team view of the suite **Insights** page, each linked to its moment in the call recording. See [Red Teaming for Phone Caller Agents](/support/docs/phone-agent-red-teaming/).
 
 ### Multilingual Requirement Analysis and Multi-Language Testing
 
@@ -135,5 +135,5 @@ The three native connectors are:
 
 ## Related TestMu AI Guides
 
-- See how to [run your first evaluation from the dashboard](https://www.testmuai.com/support/docs/testing-your-first-ai-agent/).
-- See how the platform [runs an evaluation end to end](https://www.testmuai.com/support/docs/architecture-and-how-evaluation-works/).
+- See how to [run your first evaluation from the dashboard](/support/docs/testing-your-first-ai-agent/).
+- See how the platform [runs an evaluation end to end](/support/docs/architecture-and-how-evaluation-works/).

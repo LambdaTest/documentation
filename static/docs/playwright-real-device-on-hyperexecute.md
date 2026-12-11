@@ -2,14 +2,51 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
+\n\n  \n    ```javascript title=\"playwright-ios-real-device.js\" reference\n    https://github.com/LambdaTest/LambdaTest-HyperExecute-Playwright-Appium-Sample/blob/main/playwright-ios-real-device.js"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Configure the CDP URL",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "codeRepository": "https://github.com/LambdaTest/LambdaTest-HyperExecute-Playwright-Appium-Sample",
+        "text": "\n## Step 2: Download the CLI in your Project\nThe CLI is used for triggering the tests on HyperExecute. It is recommend to download the CLI binary on the host system and keep it in the root directory of the project to execute the tests on HyperExecute.\n\nYou can download the CLI for your desired platform from the below mentioned links:\n\n| Host Machine | HyperExecute CLI |\n| ---------| ---------------- |\n| Windows | https://downloads.lambdatest.com/hyperexecute/windows/hyperexecute.exe |\n| MacOS | https://downloads.lambdatest.com/hyperexecute/darwin/hyperexecute |\n| Linux | https://downloads.lambdatest.com/hyperexecute/linux/hyperexecute |\n\n## Step 3: Configure YAML in your Test Suite\nUse the sample YAML below to configure your execution:\n\n\n  \n    ```yaml title=\"hyperexecute_android.yaml\" reference\n    https://github.com/LambdaTest/LambdaTest-HyperExecute-Playwright-Appium-Sample/blob/main/hyperexecute_android.yaml"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Step 3: Configure YAML in your Test Suite (iOS)",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "text": "  <\/TabItem>\n<\/Tabs>\n\n:::info\nTo Run test on Mobile Containers in a Particular Region\n\n```yaml title=\"hyperexecute.yaml\"\ndynamicAllocation: true\n\nframework:\n  name: appium\n  args:\n    playwrightRD : true\n    region: ap       # supported regions -> ap, eu, us \n    reservation: false"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "The playwright-skill package includes",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "text": "playwright-skill/\n\u251c\u2500\u2500 SKILL.md\n\u2514\u2500\u2500 reference/\n    \u251c\u2500\u2500 playbook.md\n    \u2514\u2500\u2500 advanced-patterns.md"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Install a Playwright Agent Skill using the command below",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "codeRepository": "https://github.com/LambdaTest/agent-skills",
+        "text": "# Clone the repo and copy the skill you need\ngit clone https://github.com/LambdaTest/agent-skills.git\ncp -r agent-skills/playwright-skill .claude/skills/\n\n# Or for Cursor / Copilot\ncp -r agent-skills/playwright-skill .cursor/skills/"
+      }
+    ],
+    "dateModified": "2026-09-09T19:10:37+05:30"
+  }) }}
+/>
+
 This guide explains how to run your **Playwright** tests on **Real devices (Android and iOS)**  using HyperExecute:
 
 ## Prerequisites
 Before running your tests, ensure you have:
 
-- Your TestMu AI [Username and Access key](https://www.testmuai.com/support/docs/hyperexecute-how-to-get-my-username-and-access-key/)
-- [HyperExecute YAML](https://www.testmuai.com/support/docs/hyperexecute-yaml-version0.2/) file with the test configuration.
-- [HyperExecute CLI](https://www.testmuai.com/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/) in order to initiate a test execution Job .
+- Your TestMu AI [Username and Access key](/support/docs/hyperexecute-how-to-get-my-username-and-access-key/)
+- [HyperExecute YAML](/support/docs/hyperexecute-yaml-version0.2/) file with the test configuration.
+- [HyperExecute CLI](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/) in order to initiate a test execution Job .
 
 ## Step 1: Set Up Your Test Project
 You can use your own Playwright project or try the sample repo:. For demo purposes, we are using the sample repository.
@@ -37,7 +74,7 @@ You will have to update the **CDP (Chrome DevTools Protocol) URL** which is a pr
 
 ```javascript title="playwright-ios-real-device.js"
 const browser = await chromium.connect({
-  wsEndpoint: `wss://cdp.lambdatest.com/playwright?capabilities=${encodeURIComponent(JSON.stringify(capabilities))}`
+wsEndpoint: `wss://cdp.lambdatest.com/playwright?capabilities=${encodeURIComponent(JSON.stringify(capabilities))}`
 })
 ```
 
@@ -69,11 +106,11 @@ To Run test on Mobile Containers in a Particular Region
 dynamicAllocation: true
 
 framework:
-  name: appium
-  args:
-    playwrightRD : true
-    region: ap       # supported regions -> ap, eu, us
-    reservation: false
+name: appium
+args:
+playwrightRD : true
+region: ap       # supported regions -> ap, eu, us
+reservation: false
 ```
 - If **`reservation : false`**, it means that it will allocate the device from any region. If you want to allocate the device of any specific region, keep the **`reservation : true`**.
 
@@ -91,7 +128,7 @@ Visit the [HyperExecute Dashboard](https://www.testmuai.com/login/?redirectTo=ht
 
 ## Step 6: Download Artifacts and Reports
 
-HyperExecute also facilitates the provision to download the [Artifacts](https://www.testmuai.com/support/docs/hyperexecute-artifacts/) and [Reports](https://www.testmuai.com/support/docs/hyperexecute-reports/) on your local machine. Click on the corresponding button to download your generated artifacts and reports.
+HyperExecute also facilitates the provision to download the [Artifacts](/support/docs/hyperexecute-artifacts/) and [Reports](/support/docs/hyperexecute-reports/) on your local machine. Click on the corresponding button to download your generated artifacts and reports.
 
 ## Using the Playwright Agent Skill with TestMu AI
 
@@ -103,8 +140,8 @@ The playwright-skill package includes:
 playwright-skill/
 ├── SKILL.md
 └── reference/
-    ├── playbook.md
-    └── advanced-patterns.md
+├── playbook.md
+└── advanced-patterns.md
 ```
 
 It provides structured guidance for:

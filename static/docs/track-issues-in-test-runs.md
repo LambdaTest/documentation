@@ -6,7 +6,7 @@
 
 Test Manager connects the bugs found during testing to the test instances that exposed them. Any issue raised or linked on a test instance or a step is a **defect**, whatever its type in the tracker. Every test instance in a Test Run carries its own defects, so the run becomes a traceable map of test results and the bugs behind them. You can see which tests have known bugs and open any of them in one click.
 
-Issues linked on a test case or on the Test Run itself are **requirements**: what the test validates. See [Link Jira Issues](https://www.testmuai.com/support/docs/link-jira-issues-with-test-manager/), [Link Azure DevOps Issues](https://www.testmuai.com/support/docs/link-ado-issues-with-test-manager/), or [Link Linear Issues](https://www.testmuai.com/support/docs/link-linear-issues-with-test-manager/).
+Issues linked on a test case or on the Test Run itself are **requirements**: what the test validates. See [Link Jira Issues](/support/docs/link-jira-issues-with-test-manager/), [Link Azure DevOps Issues](/support/docs/link-ado-issues-with-test-manager/), or [Link Linear Issues](/support/docs/link-linear-issues-with-test-manager/).
 
 Requirements and defects are currently in slow rollout. To get early access, raise a request to our support team. Until they are enabled for your organization, linked issues appear in a single list.
 
@@ -20,10 +20,10 @@ This works in Manual, KaneAI, and Automation Test Runs.
 ## Before you begin
 
 - To link or raise bugs that are visible inside Test Manager, integrate **Jira**, **Azure DevOps**, or **Linear** with your TestMu AI account:
-  - [Link Jira Issues with Test Manager](https://www.testmuai.com/support/docs/link-jira-issues-with-test-manager/)
-  - [Link Azure DevOps Issues with Test Manager](https://www.testmuai.com/support/docs/link-ado-issues-with-test-manager/)
-  - [Link Linear Issues with Test Manager](https://www.testmuai.com/support/docs/link-linear-issues-with-test-manager/)
-- Mark as Bug can also create tickets in other [bug tracking tools](https://www.testmuai.com/support/docs/bug-tracking-tools/). See [Supported trackers and visibility](#supported-trackers-and-visibility) for what that means inside Test Manager.
+  - [Link Jira Issues with Test Manager](/support/docs/link-jira-issues-with-test-manager/)
+  - [Link Azure DevOps Issues with Test Manager](/support/docs/link-ado-issues-with-test-manager/)
+  - [Link Linear Issues with Test Manager](/support/docs/link-linear-issues-with-test-manager/)
+- Mark as Bug can also create tickets in other [bug tracking tools](/support/docs/bug-tracking-tools/). See [Supported trackers and visibility](#supported-trackers-and-visibility) for what that means inside Test Manager.
 
 ## How bug tracking works in a Test Run
 

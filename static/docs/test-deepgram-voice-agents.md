@@ -26,7 +26,7 @@ Voice agents built on Deepgram Voice Agent connect to the TestMu AI Agent Testin
 
 ### In TestMu AI
 
-- A **Voice Agent** with at least one scenario and one suite. See [Voice Agent Testing](https://www.testmuai.com/support/docs/voice-agent/).
+- A **Voice Agent** with at least one scenario and one suite. See [Voice Agent Testing](/support/docs/voice-agent/).
 - Your Deepgram API key saved in the vault, for example as `DEEPGRAM_API_KEY`. You can also add it when you [save the profile](#save-the-profile).
 
 ## Create a Deepgram Voice Agent Endpoint Profile
@@ -51,17 +51,17 @@ Functions that have an endpoint in your agent configuration are called by Deepgr
 
 ```json
 [
-  {
-    "name": "lookup_order",
-    "mode": "mock",
-    "response": { "order_id": "A1001", "status": "shipped" }
-  },
-  {
-    "name": "check_inventory",
-    "mode": "http",
-    "url": "https://your-server.example.com/inventory",
-    "headers": { "Authorization": "Bearer {{secret:SERVER_TOKEN}}" }
-  }
+{
+"name": "lookup_order",
+"mode": "mock",
+"response": { "order_id": "A1001", "status": "shipped" }
+},
+{
+"name": "check_inventory",
+"mode": "http",
+"url": "https://your-server.example.com/inventory",
+"headers": { "Authorization": "Bearer {{secret:SERVER_TOKEN}}" }
+}
 ]
 ```
 
@@ -156,5 +156,5 @@ Click the suite name to open its results, and select a scenario. Play the record
 
 ## Other Integrations
 
-- **Phone Caller agents:** [Amazon Connect](https://www.testmuai.com/support/docs/test-amazon-connect-bots/), [Cartesia](https://www.testmuai.com/support/docs/test-cartesia-agents/), [ElevenLabs](https://www.testmuai.com/support/docs/test-elevenlabs-agents/), [Retell](https://www.testmuai.com/support/docs/test-retell-agents/), [Vapi](https://www.testmuai.com/support/docs/test-vapi-agents/), and [Salesforce Agentforce](https://www.testmuai.com/support/docs/test-agentforce-agents/).
-- See [Voice Agent Testing](https://www.testmuai.com/support/docs/voice-agent/) for everything else a voice test covers.
+- **Phone Caller agents:** [Amazon Connect](/support/docs/test-amazon-connect-bots/), [Cartesia](/support/docs/test-cartesia-agents/), [ElevenLabs](/support/docs/test-elevenlabs-agents/), [Retell](/support/docs/test-retell-agents/), [Vapi](/support/docs/test-vapi-agents/), and [Salesforce Agentforce](/support/docs/test-agentforce-agents/).
+- See [Voice Agent Testing](/support/docs/voice-agent/) for everything else a voice test covers.

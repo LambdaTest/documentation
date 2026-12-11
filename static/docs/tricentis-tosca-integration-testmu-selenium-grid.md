@@ -58,7 +58,7 @@ For demonstrating Tosca-TestMu AI integration, we would be considering the follo
 
 **Step 15:**  To add commonly used modules in the test case, go back to the **Modules** tab. Click **HOME** in the menu bar, then click **Import Subset**.
 
-**Step 16:**  Select **standard.tsu** file from *<installation_path>/Tosca_Projects/ToscaCommander* folder.
+**Step 16:**  Select **standard.tsu** file from *&lt;installation_path&gt;/Tosca_Projects/ToscaCommander* folder.
 
 **Step 17:**  Navigate back to TestCases Details tab, update the test step names:
  - **New TestCase** to  LT_PlayGroudTest_1

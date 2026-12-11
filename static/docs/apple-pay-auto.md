@@ -2,6 +2,30 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
+(); shippingDetails.put(\"firstName\", \"John\"); shippingDetails.put(\"lastName\", \"Doe\"); shippingDetails.put(\"street\", \"221B Baker Street\"); shippingDetails.put(\"city\", \"London\"); shippingDetails.put(\"postalCode\", \"NW1 6XE\"); shippingDetails.put(\"state\", \"London\"); shippingDetails.put(\"country\", \"UK\"); Map billingDetails = new HashMap<>(); billingDetails.put(\"firstName\", \"John\"); billingDetails.put(\"lastName\", \"Doe\"); billingDetails.put(\"street\", \"221B Baker Street\"); billingDetails.put(\"city\", \"London\"); billingDetails.put(\"postalCode\", \"NW1 6XE\"); billingDetails.put(\"state\", \"London\"); billingDetails.put(\"country\", \"UK\"); Map contact = new HashMap<>(); contact.put(\"email\", \"john.doe@example.com\");...",
+          "url": "https://www.testmuai.com/support/docs/apple-pay-auto/#step-3-update-shipping-billing-and-contact-details-optional"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Step 4: Confirm Apple Pay Payment",
+          "text": "To confirm Apple Pay payment at the payment step, add a hook to confirm and complete the payment. This can be done using TestMu AI hooks. A sample script is provided below to trigger confirmation of the Apple Pay payment step:",
+          "url": "https://www.testmuai.com/support/docs/apple-pay-auto/#step-4-confirm-apple-pay-payment"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 5,
+          "name": "Step 5: Enter Passcode to Complete Payment",
+          "text": "After confirming the Apple Pay payment, the device will prompt for the passcode to securely authorize the transaction. Your automation script must handle this prompt by entering the passcode using Appium's keyboard input methods to simulate the user securely confirming the payment. The default passcode is 123456 unless configured differently on the device. This step is essential to simulate secure confirmation and complete the Apple Pay transaction during automation.",
+          "url": "https://www.testmuai.com/support/docs/apple-pay-auto/#step-5-enter-passcode-to-complete-payment"
+        }
+      ]
+    }
+  ]) }}
+/>
+
+# Apple Pay Automation on Real Devices
+
 **Apple Pay** is Apple’s secure digital wallet and payment system that enables purchases, one-click checkouts, and adds an extra layer of protection for financial transactions. In real-world apps and websites, Apple Pay is widely used for simplifying checkout experiences, reducing friction, and improving user trust.
 
 For **testing payment flows**, validating Apple Pay becomes critical. Automation of Apple Pay ensures you can reliably test end-to-end purchase scenarios, confirm that payment sheets open correctly, details are pre-filled, and transactions are processed securely, without relying on production cards.
@@ -14,7 +38,7 @@ This feature is available exclusively with the **Real Device Plus Automation Clo
 To unlock this feature, purchase or upgrade to the required [plan](https://www.testmuai.com/pricing/). If you need assistance, please contact your TestMu AI support representative, reach out to our **[24×7 Chat Support]**, or email us at **support@testmuai.com**.
 
 **Automating with Playwright?**
-This guide covers the **Appium** flow. Apple Pay is also supported for **Playwright** tests on real iOS devices (Safari, Node.js) over the CDP endpoint. See [Apple Pay Automation in the Playwright iOS guide](https://www.testmuai.com/support/docs/playwright-ios-device/#apple-pay-automation).
+This guide covers the **Appium** flow. Apple Pay is also supported for **Playwright** tests on real iOS devices (Safari, Node.js) over the CDP endpoint. See [Apple Pay Automation in the Playwright iOS guide](/support/docs/playwright-ios-device/#apple-pay-automation).
 
 ## Use Cases
 
@@ -50,7 +74,7 @@ The `applePayCardType` array follows a **priority order**. The order you provide
 
 ### Step 1: Upload Your App to TestMu AI
 
-1. **Uploading Your App** – Follow the detailed steps in our [Upload Your Application](https://www.testmuai.com/support/docs/application-setup-via-api/) guide.
+1. **Uploading Your App** – Follow the detailed steps in our [Upload Your Application](/support/docs/application-setup-via-api/) guide.
 2. Once uploaded, **note the App ID** returned by the API or dashboard.
 3. Use this **App ID** in the `"app"` capability in your automation script.
 
@@ -73,99 +97,92 @@ To enable Apple Pay automation, include the following capability in your automat
 }`}
 
 - You must add the generated **APP_URL** to the `app` capability in the config file.
-- You can generate capabilities for your test requirements with the help of our inbuilt [**Capabilities Generator tool**](https://www.testmuai.com/capabilities-generator/). For more details, please refer to our guide on [**Desired Capabilities in Appium**](https://www.testmuai.com/support/docs/desired-capabilities-in-appium/).
+- You can generate capabilities for your test requirements with the help of our inbuilt [**Capabilities Generator tool**](https://www.testmuai.com/capabilities-generator/). For more details, please refer to our guide on [**Desired Capabilities in Appium**](/support/docs/desired-capabilities-in-appium/).
 
 ### Step 3: Update Shipping, Billing, and Contact Details (Optional)
 
-Before confirming the Apple Pay payment, you can optionally update the shipping details, billing details, and contact information using the `applePayDetails` action of the `lambda_executor` hook. This allows you to customize the payment information dynamically during your automation test.
+Before confirming the Apple Pay payment, you can optionally update the shipping details, billing details, and contact information using the `applePayDetails` hook. This allows you to customize the payment information dynamically during your automation test.
 
-{`driver.execute_script('''lambda_executor: {
-    "action": "applePayDetails",
-    "arguments": {
-        "shippingDetails": {
-            "firstName": "John",
-            "lastName": "Doe",
-            "street": "1 Infinite Loop",
-            "city": "Cupertino",
-            "postalCode": "95014",
-            "state": "California",
-            "country": "United States"
-        },
-        "billingDetails": {
-            "firstName": "John",
-            "lastName": "Doe",
-            "street": "1 Infinite Loop",
-            "city": "Cupertino",
-            "postalCode": "95014",
-            "state": "California",
-            "country": "United States"
-        },
-        "contact": {
-            "email": "john.doe@example.com",
-            "phone": "+14085551234"
-        }
+**Note:** The `applePayDetails` hook is not currently supported on iOS 26 devices. Support is under active development and will be available in a future release.
+
+{`driver.execute_script("applePayDetails", {
+    "shippingDetails": {
+        "firstName": "John",
+        "lastName": "Doe",
+        "street": "221B Baker Street",
+        "city": "London",
+        "postalCode": "NW1 6XE",
+        "state": "London",
+        "country": "UK"
+    },
+    "billingDetails": {
+        "firstName": "John",
+        "lastName": "Doe",
+        "street": "221B Baker Street",
+        "city": "London",
+        "postalCode": "NW1 6XE",
+        "state": "London",
+        "country": "UK"
+    },
+    "contact": {
+        "email": "john.doe@example.com",
+        "phone": "+441234567890"
     }
-}''')`}
+})`}
 
-{`String applePayDetails = """
-    lambda_executor: {
-        "action": "applePayDetails",
-        "arguments": {
-            "shippingDetails": {
-                "firstName": "John",
-                "lastName": "Doe",
-                "street": "1 Infinite Loop",
-                "city": "Cupertino",
-                "postalCode": "95014",
-                "state": "California",
-                "country": "United States"
-            },
-            "billingDetails": {
-                "firstName": "John",
-                "lastName": "Doe",
-                "street": "1 Infinite Loop",
-                "city": "Cupertino",
-                "postalCode": "95014",
-                "state": "California",
-                "country": "United States"
-            },
-            "contact": {
-                "email": "john.doe@example.com",
-                "phone": "+14085551234"
-            }
-        }
+{`Map shippingDetails = new HashMap<>();
+shippingDetails.put("firstName", "John");
+shippingDetails.put("lastName", "Doe");
+shippingDetails.put("street", "221B Baker Street");
+shippingDetails.put("city", "London");
+shippingDetails.put("postalCode", "NW1 6XE");
+shippingDetails.put("state", "London");
+shippingDetails.put("country", "UK");
+
+Map billingDetails = new HashMap<>();
+billingDetails.put("firstName", "John");
+billingDetails.put("lastName", "Doe");
+billingDetails.put("street", "221B Baker Street");
+billingDetails.put("city", "London");
+billingDetails.put("postalCode", "NW1 6XE");
+billingDetails.put("state", "London");
+billingDetails.put("country", "UK");
+
+Map contact = new HashMap<>();
+contact.put("email", "john.doe@example.com");
+contact.put("phone", "+441234567890");
+
+Map applePayDetailsUpdate = new HashMap<>();
+applePayDetailsUpdate.put("shippingDetails", shippingDetails);
+applePayDetailsUpdate.put("billingDetails", billingDetails);
+applePayDetailsUpdate.put("contact", contact);
+
+driver.executeScript("applePayDetails", applePayDetailsUpdate);`}
+
+{`await driver.executeScript("applePayDetails", {
+    shippingDetails: {
+        firstName: "John",
+        lastName: "Doe",
+        street: "221B Baker Street",
+        city: "London",
+        postalCode: "NW1 6XE",
+        state: "London",
+        country: "UK"
+    },
+    billingDetails: {
+        firstName: "John",
+        lastName: "Doe",
+        street: "221B Baker Street",
+        city: "London",
+        postalCode: "NW1 6XE",
+        state: "London",
+        country: "UK"
+    },
+    contact: {
+        email: "john.doe@example.com",
+        phone: "+441234567890"
     }
-    """;
-
-driver.executeScript(applePayDetails);`}
-
-{`await driver.executeScript(\`lambda_executor: {
-    "action": "applePayDetails",
-    "arguments": {
-        "shippingDetails": {
-            "firstName": "John",
-            "lastName": "Doe",
-            "street": "1 Infinite Loop",
-            "city": "Cupertino",
-            "postalCode": "95014",
-            "state": "California",
-            "country": "United States"
-        },
-        "billingDetails": {
-            "firstName": "John",
-            "lastName": "Doe",
-            "street": "1 Infinite Loop",
-            "city": "Cupertino",
-            "postalCode": "95014",
-            "state": "California",
-            "country": "United States"
-        },
-        "contact": {
-            "email": "john.doe@example.com",
-            "phone": "+14085551234"
-        }
-    }
-}\`, []);`}
+});`}
 
 #### Hook Parameters
 
@@ -182,13 +199,11 @@ All parameters are optional. You can provide only the details you need to update
 - To confirm Apple Pay payment at the payment step, add a hook to confirm and complete the payment.
 - This can be done using TestMu AI hooks. A sample script is provided below to trigger confirmation of the Apple Pay payment step:
 
-{`driver.execute_script("lambda-applepay", {"confirmPayment": "true"})`}
-
-{`Map args = new HashMap<>();
-args.put("confirmPayment", "true");
-driver.executeScript("lambda-applepay", args);`}
-
-{`await driver.executeScript("lambda-applepay", [{ confirmPayment: "true" }]);`}
+```python
+driver.execute_script(
+'lambda_executor: {"action": "lambda-applepay", "arguments": {"confirmPayment": "true"}}'
+)
+```
 
 ### Step 5: Enter Passcode to Complete Payment
 

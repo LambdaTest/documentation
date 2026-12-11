@@ -2,7 +2,7 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-If your application dynamically changes the DOM based on viewport size or specific breakpoints, SmartUI SDKs can be configured to adapt accordingly. When using the SmartUI CLI, the SDK captures the DOM state at the specified viewport size within the test browser, then renders it across the browsers and resolutions defined in your [configuration file](https://www.testmuai.com/support/docs/smartui-sdk-config-options/).
+If your application dynamically changes the DOM based on viewport size or specific breakpoints, SmartUI SDKs can be configured to adapt accordingly. When using the SmartUI CLI, the SDK captures the DOM state at the specified viewport size within the test browser, then renders it across the browsers and resolutions defined in your [configuration file](/support/docs/smartui-sdk-config-options/).
 
 Therefore, if your application adjusts DOM elements between different screen sizes, ensure that you resize the viewport of your test browser and capture a snapshot at each required width.
 
@@ -29,39 +29,39 @@ Resize your viewport according to your framework and take the screenshot. For ex
 
 ```js
 
-        let options =
-        {
-            "web": {
-                "browsers": [
-                    "chrome",
-                    "firefox",
-                    "safari"
-                ],
-                "viewports": [[768]], //required resized dom viewport
-            },
-            ignoreDOM: {
-                class: ["required-class"],
-              }
-        };
-  await driver.manage().window().setSize(768, 1024);
-  await smartuiSnapshot(driver, 'Screenshot Name', options);
+let options =
+{
+"web": {
+"browsers": [
+"chrome",
+"firefox",
+"safari"
+],
+"viewports": [[768]], //required resized dom viewport
+},
+ignoreDOM: {
+class: ["required-class"],
+}
+};
+await driver.manage().window().setSize(768, 1024);
+await smartuiSnapshot(driver, 'Screenshot Name', options);
 
-  let mobileOptions=
-        {
-            "mobile": {
-                "devices": [
-                    "iPhone 14",
-                    "Galaxy S23"
-                ],
-                "fullPage": true,
-                "orientation": "portrait"
-            },
-            ignoreDOM: {
-                class: ["nextAvailDate"],
-              }
-        };
-    await driver.manage().window().setSize(360, 1024);
-    await smartuiSnapshot(driver, 'Screenshot Name', mobileOptions);
+let mobileOptions=
+{
+"mobile": {
+"devices": [
+"iPhone 14",
+"Galaxy S23"
+],
+"fullPage": true,
+"orientation": "portrait"
+},
+ignoreDOM: {
+class: ["nextAvailDate"],
+}
+};
+await driver.manage().window().setSize(360, 1024);
+await smartuiSnapshot(driver, 'Screenshot Name', mobileOptions);
 ```
 
 >Note :: Any existing screenshots with same screenshot name,browser and resolution will get over-written.

@@ -3,11 +3,11 @@
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
 **On-premise deployments**
-On-prem runs Linux and Windows only, so do not set `runson` to a macOS value. See the [On-Premise User Guide](https://www.testmuai.com/support/docs/hyperexecute-on-premise-user-guide/#step-4-prepare-your-yaml).
+On-prem runs Linux and Windows only, so do not set `runson` to a macOS value. See the [On-Premise User Guide](/support/docs/hyperexecute-on-premise-user-guide/#step-4-prepare-your-yaml).
 
 ## 1. I want to run all my feature files and scenarios listed in a folder. How can I do that without listing all of them explicitly in the YAML file?
 
-HyperExecute offers you the option to use our AutoSplit mode. You can learn more about the AutoSplit mode by going through [this page](https://www.testmuai.com/support/docs/hyperexecute-auto-split-strategy/). A sample YAML file that supports AutoSplit looks like this:
+HyperExecute offers you the option to use our AutoSplit mode. You can learn more about the AutoSplit mode by going through [this page](/support/docs/hyperexecute-auto-split-strategy/). A sample YAML file that supports AutoSplit looks like this:
 
 ```yaml
 ---
@@ -16,18 +16,18 @@ runson: linux
 concurrency: 2
 autosplit: true
 pre:
-  - npm install
+- npm install
 
 cacheKey: '{{ checksum "package-lock.json" }}'
 cacheDirectories:
-  - node_modules
+- node_modules
 testDiscovery:
-  type: automatic
-  mode: static
-  args:
-    featureFilePaths: <the_path_to_your_folder>
-    frameWork: javascript
-    specificTags: ["@ToDoOne", "@ToDoTwo", "@ToDoThree"]
+type: automatic
+mode: static
+args:
+featureFilePaths: <the_path_to_your_folder>
+frameWork: javascript
+specificTags: ["@ToDoOne", "@ToDoTwo", "@ToDoThree"]
 
 testRunnerCommand: <your_test_execution_command>
 ```
@@ -64,11 +64,11 @@ runson: linux
 concurrency: 2
 autosplit: true
 tunnelOpts:
-  global: true
+global: true
 
 preDirectives:
-  commands:
-  - mvn -Dmaven.repo.local=$CACHE_DIR -Dmaven.test.skip=true clean install -DproxyHost=${LT_PROXY_HOST} -DproxyPort=${LT_PROXY_PORT}
+commands:
+- mvn -Dmaven.repo.local=$CACHE_DIR -Dmaven.test.skip=true clean install -DproxyHost=${LT_PROXY_HOST} -DproxyPort=${LT_PROXY_PORT}
 ```
 
 > **Note**: The variables ‘LT_PROXY_HOST’ and ‘LT_PROXY_PORT’ are exposed with the tunnel proxy value by default on HyperExecute machines when the tunnel flag is set to _true_ in the HyperExecute YAML.
@@ -79,11 +79,11 @@ You can do this by adding the following command in the preDirectives section of 
 
 ```bash
 preDirectives:
-  commands:
-    - npm config set registry <artifactory_URL>
+commands:
+- npm config set registry <artifactory_URL>
 ```
 
-**Note**: Replace the placeholder value <artifactory_URL> with the link to your private node registry.
+**Note**: Replace the placeholder value &lt;artifactory_URL&gt; with the link to your private node registry.
 
 ## 5. Can I run WDIO tests on HyperExecute via proxy?
 
@@ -99,11 +99,11 @@ You can set up your Gradle project with HyperExecute by configuring the runtime 
 
 ```bash
 runtime:
-  language: java
-  version: 17
-  addons:
-    - name: "gradle"
-	  version: "7.0"
+language: java
+version: 17
+addons:
+- name: "gradle"
+version: "7.0"
 ```
 
 ## 7. I want to pass a specific package through npm in the YAML file,  instead of npm picking the package present in the directory. Can I do that with HyperExecute?
@@ -112,8 +112,8 @@ You can accomplish this by running the following command in the preDirectives se
 
 ```bash
 preDirectives:
-  commands:
-    - npm --prefix /path/to/project/my_package.json
+commands:
+- npm --prefix /path/to/project/my_package.json
 ```
 This command will install a package called **my_package.json** from the path that you have provided.
 
@@ -129,9 +129,9 @@ In this example, **browser** and **version** are the two choice parameters from 
 
 ```bash
 testDiscovery:
-    type: raw
-    mode: remote
-    command: grep 'test name' src/test/java/${xml} | awk '{print$2}' | sed 's/name=//g' | sed 's/\x3e//g'
+type: raw
+mode: remote
+command: grep 'test name' src/test/java/${xml} | awk '{print$2}' | sed 's/name=//g' | sed 's/\x3e//g'
 
 testRunnerCommand: mvn test `-DselectedTests="$test" `-Dmaven.repo.local=./.m2 dependency:resolve `-Dbrowser=${browser} `-Dversion=${version}
 ```
@@ -142,28 +142,28 @@ You can solve this problem by using HyperExecute's inheritance feature. This fea
 
 ```bash
 base:
-  yamls:
-    - ./<baseConfiguration1.yaml>
-    - ./<baseConfiguration2.yaml>
+yamls:
+- ./<baseConfiguration1.yaml>
+- ./<baseConfiguration2.yaml>
 ```
 
-To learn more about how to use this feature, go through [this page](https://www.testmuai.com/support/docs/hyperexecute-inherit-config/).
+To learn more about how to use this feature, go through [this page](/support/docs/hyperexecute-inherit-config/).
 
 ## 10. I want to test the code in my Git repository. Is there a way where I can accomplish that with HyperExecute?
 
-You can use the `sourcePayload` parameter for the same. Your test scripts are directly sourced from your Git provider with the help of secure access tokens and only your HyperExecute YAML file is encrypted and uploaded through the HyperExecute CLI. To learn more about how this feature works, go through [this page](https://www.testmuai.com/support/docs/hyperexecute-how-to-configure-sourcePayload/).
+You can use the `sourcePayload` parameter for the same. Your test scripts are directly sourced from your Git provider with the help of secure access tokens and only your HyperExecute YAML file is encrypted and uploaded through the HyperExecute CLI. To learn more about how this feature works, go through [this page](/support/docs/hyperexecute-how-to-configure-sourcePayload/).
 
 ```bash
 sourcePayload:
-  platform: git
-  link: https://--------
-  ref: master
-  accessToken: <your_personal_access_token>
+platform: git
+link: https://--------
+ref: master
+accessToken: <your_personal_access_token>
 ```
 
 ## 11. I am running a non-hub based test on HyperExecute. How can I capture a video of it?
 
-You can use HyperExecute’s video recording feature even while running non-hub based tests (Selenium, Cypress, CDP are all hub-based). All you need to do is, set the `captureScreenRecordingForScenarios` flag to `true` in your [HyperExecute YAML](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/) file to capture the video of your test scenarios.
+You can use HyperExecute’s video recording feature even while running non-hub based tests (Selenium, Cypress, CDP are all hub-based). All you need to do is, set the `captureScreenRecordingForScenarios` flag to `true` in your [HyperExecute YAML](/support/docs/deep-dive-into-hyperexecute-yaml/) file to capture the video of your test scenarios.
 
 `captureScreenRecordingForScenarios: true`
 
@@ -187,6 +187,6 @@ Pass this maven arguments which require to handle mvn ssl cert errors
 
 No, your XML configurations are not overwritten by YAML parameters.
 
-For more information on the HyperExecute YAML file, visit this [page](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/).
+For more information on the HyperExecute YAML file, visit this [page](/support/docs/deep-dive-into-hyperexecute-yaml/).
 
 >If you have more questions, then just give us a shout and we will answer them for you.

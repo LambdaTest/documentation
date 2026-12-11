@@ -2,16 +2,16 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-This page outlines how to execute your XCUI tests on HyperExecute with [YAML 0.2](https://www.testmuai.com/support/docs/hyperexecute-yaml-version0.2/)
+This page outlines how to execute your XCUI tests on HyperExecute with [YAML 0.2](/support/docs/hyperexecute-yaml-version0.2/)
 
 ## Prerequisites
 
 To run the Tests on HyperExecute from your Local System, you are required:
 
-- Your TestMu AI [Username and Access key](https://www.testmuai.com/support/docs/hyperexecute-how-to-get-my-username-and-access-key/)
-- [HyperExecute CLI](https://www.testmuai.com/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/) in order to initiate a test execution Job .
-- Setup the [Environmental Variable](https://www.testmuai.com/support/docs/hyperexecute-environment-variable-setup/)
-- [HyperExecute YAML](https://www.testmuai.com/support/docs/hyperexecute-yaml-version0.2/) file which contains all the necessary instructions.
+- Your TestMu AI [Username and Access key](/support/docs/hyperexecute-how-to-get-my-username-and-access-key/)
+- [HyperExecute CLI](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/) in order to initiate a test execution Job .
+- Setup the [Environmental Variable](/support/docs/hyperexecute-environment-variable-setup/)
+- [HyperExecute YAML](/support/docs/hyperexecute-yaml-version0.2/) file which contains all the necessary instructions.
 
 ## Step 1: Setup Your Test Suite
 
@@ -83,7 +83,7 @@ Response of above cURL will be a **JSON** object containing the `App URL` of the
 
 ## Step 4: Configure YAML in your Test Suite
 
-Enter your `<RELATIVE_APP_PATH>` and `<RELATIVE_TEST_SUITE_PATH>` in the YAML file
+Enter your `` and `` in the YAML file
 
 ```yaml
 ---
@@ -99,31 +99,31 @@ retryOnFailure: true
 maxRetries: 2
 
 framework:
-  name: "ios/xcui"
-  args:
-  # highlight-next-line
-    appPath: <RELATIVE_APP_PATH>
-    # highlight-next-line
-    testSuitePath: <RELATIVE_TEST_SUITE_PATH>
-    video: true
-    filters:
-      attributes:
-      - type: className
-        values: ["LambdaUiKitIOSUITestsLaunchTests"]
-      - type: testName
-        values: ["LambdaUiKitIOSUITests/testverifyAppLaunch"]
-    deviceSelectionStrategy: any
-    devices: [".*"]
-    artifacts: true
+name: "ios/xcui"
+args:
+# highlight-next-line
+appPath: <RELATIVE_APP_PATH>
+# highlight-next-line
+testSuitePath: <RELATIVE_TEST_SUITE_PATH>
+video: true
+filters:
+attributes:
+- type: className
+values: ["LambdaUiKitIOSUITestsLaunchTests"]
+- type: testName
+values: ["LambdaUiKitIOSUITests/testverifyAppLaunch"]
+deviceSelectionStrategy: any
+devices: [".*"]
+artifacts: true
 
-    shards:
-      mappings:
-      - name: shard1
-        strategy: "only-testing/skip-testing"
-        values: ["<className>/<className/testName>"]
-     - name: shard2
-       strategy: "only-testing/skip-testing"
-       values: ["<className>/<className/testName>", "<className>/<className/testName>"]
+shards:
+mappings:
+- name: shard1
+strategy: "only-testing/skip-testing"
+values: ["<className>/<className/testName>"]
+- name: shard2
+strategy: "only-testing/skip-testing"
+values: ["<className>/<className/testName>", "<className>/<className/testName>"]
 
 jobLabel: ['HyperExecute', 'XCUI', 'Real Device']
 ```
@@ -151,10 +151,10 @@ To generate artifacts for your XCUI tests, add the `artifacts: true` and `report
 report: true
 
 framework:
-  name: "ios/xcui"
-  args:
-    artifacts: true
-    ...//
+name: "ios/xcui"
+args:
+artifacts: true
+...//
 ```
 
 To download these artifacts in your local machine, you can pass the `--download-artifacts` and `--download-report` flag with the CLI command to execute the tests as shown in the next step.

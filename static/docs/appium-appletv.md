@@ -36,8 +36,8 @@ Before you can start performing App automation testing with Appium, you would ne
 
 | Device                      | OS Version             |
 |-----------------------------|------------------------|
-|        Apple TV             | 26                     |
-|        Apple TV 4K          | 26                     |
+|        Apple TV             | 18                     |
+|        Apple TV 4K          | 18                     |
 
 ## Run your first test
 
@@ -82,93 +82,93 @@ import time
 from appium.webdriver.common.appiumby import AppiumBy
 
 def getCaps():
-    ltOPtions = {
-        "deviceName" : "Apple TV",
-        "platformVersion" :  "18",
-        "platform" : "tvos",
-        "isRealMobile": True,
-        "build": "Apple TV Testing",
-        "video": True,
-        "app":"APP_URL",   #Enter app url here
-        "network": True,
-        "devicelog": True,
-        "visual" : True
-    }
+ltOPtions = {
+"deviceName" : "Apple TV",
+"platformVersion" :  "18",
+"platform" : "tvos",
+"isRealMobile": True,
+"build": "Apple TV Testing",
+"video": True,
+"app":"APP_URL",   #Enter app url here
+"network": True,
+"devicelog": True,
+"visual" : True
+}
 
-    desired_caps = {"lt:options": ltOPtions}
+desired_caps = {"lt:options": ltOPtions}
 
-    return desired_caps
+return desired_caps
 
 def runTest():
-    if os.environ.get("LT_USERNAME") is None:
-        # Enter LT username below if environment variables have not been added
-        username = "username"
-    else:
-        username = os.environ.get("LT_USERNAME")
-    if os.environ.get("LT_ACCESS_KEY") is None:
-        # Enter LT accesskey below if environment variables have not been added
-        accesskey = "accesskey"
-    else:
-        accesskey = os.environ.get("LT_ACCESS_KEY")
+if os.environ.get("LT_USERNAME") is None:
+# Enter LT username below if environment variables have not been added
+username = "username"
+else:
+username = os.environ.get("LT_USERNAME")
+if os.environ.get("LT_ACCESS_KEY") is None:
+# Enter LT accesskey below if environment variables have not been added
+accesskey = "accesskey"
+else:
+accesskey = os.environ.get("LT_ACCESS_KEY")
 
-    # grid url
-    gridUrl = "mobile-hub.lambdatest.com/wd/hub"
+# grid url
+gridUrl = "mobile-hub.lambdatest.com/wd/hub"
 
-    # capabilities
-    desired_cap = getCaps()
-    url = "https://"+username+":"+accesskey+"@"+gridUrl
+# capabilities
+desired_cap = getCaps()
+url = "https://"+username+":"+accesskey+"@"+gridUrl
 
-    print("Initiating remote driver on platform: "+desired_cap["lt:options"]["deviceName"])
-    driver = webdriver.Remote(
-        desired_capabilities=desired_cap,
-        command_executor= url
-    )
+print("Initiating remote driver on platform: "+desired_cap["lt:options"]["deviceName"])
+driver = webdriver.Remote(
+desired_capabilities=desired_cap,
+command_executor= url
+)
 
-    # run test
-    print(driver.session_id)
+# run test
+print(driver.session_id)
 
-    element = driver.switch_to.active_element
-    active = element.get_attribute('label')
+element = driver.switch_to.active_element
+active = element.get_attribute('label')
 
-    if active != "Keyboard":
-      element = driver.find_element(by=AppiumBy.ACCESSIBILITY_ID, value="EnterWebsiteName")
-      element.click()
-      time.sleep(1)
+if active != "Keyboard":
+element = driver.find_element(by=AppiumBy.ACCESSIBILITY_ID, value="EnterWebsiteName")
+element.click()
+time.sleep(1)
 
-    element = driver.find_element(by=AppiumBy.ACCESSIBILITY_ID, value="EnterWebsiteName")
-    element.clear()
-    time.sleep(1)
+element = driver.find_element(by=AppiumBy.ACCESSIBILITY_ID, value="EnterWebsiteName")
+element.clear()
+time.sleep(1)
 
-    element = driver.find_element(by=AppiumBy.CLASS_NAME, value="//XCUIElementTypeApplication[@name=\"chief.qaTvTestApp\"]/XCUIElementTypeWindow/XCUIElementTypeOther[2]/XCUIElementTypeOther/XCUIElementTypeOther[3]/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeOther/XCUIElementTypeOther[1]/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeTextView/XCUIElementTypeOther/XCUIElementTypeOther")
-    element.send_keys("https://ifconfig.me")
+element = driver.find_element(by=AppiumBy.CLASS_NAME, value="//XCUIElementTypeApplication[@name=\"chief.qaTvTestApp\"]/XCUIElementTypeWindow/XCUIElementTypeOther[2]/XCUIElementTypeOther/XCUIElementTypeOther[3]/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeOther/XCUIElementTypeOther[1]/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeTextView/XCUIElementTypeOther/XCUIElementTypeOther")
+element.send_keys("https://ifconfig.me")
 
-    driver.execute_script('mobile: pressButton', { 'name': 'Right' })
-    driver.execute_script('mobile: pressButton', { 'name': 'Right' })
-    driver.execute_script('mobile: pressButton', { 'name': 'Right' })
-    driver.execute_script('mobile: pressButton', { 'name': 'Right' })
-    driver.execute_script('mobile: pressButton', { 'name': 'Right' })
-    driver.execute_script('mobile: pressButton', { 'name': 'Right' })
-    driver.execute_script('mobile: pressButton', { 'name': 'Right' })
-    driver.execute_script('mobile: pressButton', { 'name': 'Right' })
-    driver.execute_script('mobile: pressButton', { 'name': 'Right' })
-    driver.execute_script('mobile: pressButton', { 'name': 'Right' })
-    driver.execute_script('mobile: pressButton', { 'name': 'Down' })
-    driver.execute_script('mobile: pressButton', { 'name': 'Down' })
-    driver.execute_script('mobile: pressButton', { 'name': 'Down' })
+driver.execute_script('mobile: pressButton', { 'name': 'Right' })
+driver.execute_script('mobile: pressButton', { 'name': 'Right' })
+driver.execute_script('mobile: pressButton', { 'name': 'Right' })
+driver.execute_script('mobile: pressButton', { 'name': 'Right' })
+driver.execute_script('mobile: pressButton', { 'name': 'Right' })
+driver.execute_script('mobile: pressButton', { 'name': 'Right' })
+driver.execute_script('mobile: pressButton', { 'name': 'Right' })
+driver.execute_script('mobile: pressButton', { 'name': 'Right' })
+driver.execute_script('mobile: pressButton', { 'name': 'Right' })
+driver.execute_script('mobile: pressButton', { 'name': 'Right' })
+driver.execute_script('mobile: pressButton', { 'name': 'Down' })
+driver.execute_script('mobile: pressButton', { 'name': 'Down' })
+driver.execute_script('mobile: pressButton', { 'name': 'Down' })
 
-    element = driver.switch_to.active_element
-    element.click()
-    time.sleep(1)
+element = driver.switch_to.active_element
+element.click()
+time.sleep(1)
 
-    driver.execute_script('mobile: pressButton', { 'name': 'Right' })
-    element = driver.switch_to.active_element
-    element.click()
-    time.sleep(3)
-    driver.execute_script("lambda-status=passed")
-    driver.quit()
+driver.execute_script('mobile: pressButton', { 'name': 'Right' })
+element = driver.switch_to.active_element
+element.click()
+time.sleep(3)
+driver.execute_script("lambda-status=passed")
+driver.quit()
 
 if __name__ == "__main__":
-    runTest()
+runTest()
 ```
 
 ### Configure the test capabilities
@@ -183,26 +183,26 @@ Same as iOS
 
 ```python title="appletv.py"
 def getCaps():
-    ltOPtions = {
-        "deviceName" : "Apple TV",
-        "platformVersion" :  "18",
-        "platform" : "tvos",
-        "isRealMobile": True,
-        "build": "Apple TV Testing",
-        "video": True,
-        "app":"APP_URL",   #Enter app url here
-        "network": True,
-        "devicelog": True,
-        "visual" : True
-    }
+ltOPtions = {
+"deviceName" : "Apple TV",
+"platformVersion" :  "18",
+"platform" : "tvos",
+"isRealMobile": True,
+"build": "Apple TV Testing",
+"video": True,
+"app":"APP_URL",   #Enter app url here
+"network": True,
+"devicelog": True,
+"visual" : True
+}
 
-    desired_caps = {"lt:options": ltOPtions}
+desired_caps = {"lt:options": ltOPtions}
 ```
 
 **Note**
 
 - You must add the generated **APP_URL** to the `"app"` capability in the config file.
-- You can generate capabilities for your test requirements with the help of our inbuilt **Capabilities Generator**.For more details, please refer to our guide on [Desired Capabilities in Appium](https://www.testmuai.com/support/docs/desired-capabilities-in-appium/).
+- You can generate capabilities for your test requirements with the help of our inbuilt **Capabilities Generator**.For more details, please refer to our guide on [Desired Capabilities in Appium](/support/docs/desired-capabilities-in-appium/).
 
 ### 5. Execute your test case
 
@@ -224,6 +224,6 @@ Your test results would be displayed on the test console (or command-line interf
 
 ## Additional Links
 
-- [Advanced Configuration for Capabilities](https://www.testmuai.com/support/docs/desired-capabilities-in-appium/)
-- [How to test locally hosted apps](https://www.testmuai.com/support/docs/testing-locally-hosted-pages/)
-- [How to integrate TestMu AI with CI/CD](https://www.testmuai.com/support/docs/integrations-with-ci-cd-tools/)
+- [Advanced Configuration for Capabilities](/support/docs/desired-capabilities-in-appium/)
+- [How to test locally hosted apps](/support/docs/testing-locally-hosted-pages/)
+- [How to integrate TestMu AI with CI/CD](/support/docs/integrations-with-ci-cd-tools/)

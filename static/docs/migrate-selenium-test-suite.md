@@ -2,12 +2,42 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
+\"Chrome\",\n    \"browserVersion\" => \"latest\",\n    \"LT:Options\" => [\n        \"platformName\" => \"Windows 10\",\n        \"build\" => \"My First Cloud Build\",\n        \"name\" => \"Sample Test\",\n        \"w3c\" => true,\n    ]\n];\n\n$driver = RemoteWebDriver::create($hubURL, $capabilities);"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Before (local) (Ruby)",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Ruby",
+        "text": "driver = Selenium::WebDriver.for :chrome"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "After (cloud) (Ruby)",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Ruby",
+        "text": "username = ENV[\"LT_USERNAME\"]\naccess_key = ENV[\"LT_ACCESS_KEY\"]\nhub_url = \"https://#{username}:#{access_key}@hub.lambdatest.com/wd/hub\"\n\noptions = Selenium::WebDriver::Options.chrome(\n  platform_name: \"Windows 10\",\n  browser_version: \"latest\",\n  \"LT:Options\": {\n    build: \"My First Cloud Build\",\n    name: \"Sample Test\",\n    w3c: true,\n  }\n)\n\ndriver = Selenium::WebDriver.for :remote, url: hub_url, capabilities: options"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Step 3: Run Your Tests",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Shell",
+        "text": "# Java (Maven)\nmvn test\n\n# JavaScript (npm)\nnpm test\n\n# Python (pytest)\npytest\n\n# C# (dotnet)\ndotnet test\n\n# PHP (PHPUnit)\nvendor/bin/phpunit\n\n# Ruby (RSpec)\nbundle exec rspec"
+      }
+    ],
+    "dateModified": "2026-09-09T19:13:32+05:30"
+  }) }}
+/>
+
+# How to Migrate Your Selenium Suite to TestMu AI
+
 Already have Selenium End-to-End (E2E) testing running locally? You can run it on the TestMu AI cloud grid with three changes: swap the driver URL, add your credentials, and set the capabilities. Your test logic stays the same.
 
 If you are moving from BrowserStack or Sauce Labs, use these dedicated migration guides with capability mapping tables.
 
-- [Migrate from BrowserStack to TestMu AI](https://www.testmuai.com/support/docs/browserstack-to-testmu-migration-guide/) - hub URL, capability mapping, and feature equivalents
-- [Migrate from Sauce Labs to TestMu AI](https://www.testmuai.com/support/docs/saucelabs-to-testmu-migration-guide/) - hub URL, capability mapping, and feature equivalents
+- [Migrate from BrowserStack to TestMu AI](/support/docs/browserstack-to-testmu-migration-guide/) - hub URL, capability mapping, and feature equivalents
+- [Migrate from Sauce Labs to TestMu AI](/support/docs/saucelabs-to-testmu-migration-guide/) - hub URL, capability mapping, and feature equivalents
 
 ## Prerequisites
 
@@ -29,7 +59,7 @@ $env:LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
 ## Step 2: Replace Your Local Driver With RemoteWebDriver
 
-Point your tests to the TestMu AI hub instead of launching a local browser. The values you pass in `LT:Options` come from the full list of [Selenium automation capabilities](https://www.testmuai.com/support/docs/selenium-automation-capabilities/), so you can tune build name, platform, and logging to match your suite.
+Point your tests to the TestMu AI hub instead of launching a local browser. The values you pass in `LT:Options` come from the full list of [Selenium automation capabilities](/support/docs/selenium-automation-capabilities/), so you can tune build name, platform, and logging to match your suite.
 
 Find where your test creates the WebDriver instance and replace it with a `RemoteWebDriver` pointing to the TestMu AI hub URL:
 
@@ -79,20 +109,20 @@ const accessKey = process.env.LT_ACCESS_KEY;
 const hubURL = `https://${username}:${accessKey}@hub.lambdatest.com/wd/hub`;
 
 const capabilities = {
-  browserName: 'Chrome',
-  browserVersion: 'latest',
-  'LT:Options': {
-    platformName: 'Windows 10',
-    build: 'My First Cloud Build',
-    name: 'Sample Test',
-    w3c: true,
-  }
+browserName: 'Chrome',
+browserVersion: 'latest',
+'LT:Options': {
+platformName: 'Windows 10',
+build: 'My First Cloud Build',
+name: 'Sample Test',
+w3c: true,
+}
 };
 
 const driver = new Builder()
-  .usingServer(hubURL)
-  .withCapabilities(capabilities)
-  .build();
+.usingServer(hubURL)
+.withCapabilities(capabilities)
+.build();
 ```
 
 **Before (local):**
@@ -116,9 +146,9 @@ options.platform_name = "Windows 10"
 options.browser_version = "latest"
 
 lt_options = {
-    "build": "My First Cloud Build",
-    "name": "Sample Test",
-    "w3c": True,
+"build": "My First Cloud Build",
+"name": "Sample Test",
+"w3c": True,
 }
 options.set_capability("LT:Options", lt_options)
 
@@ -144,9 +174,9 @@ options.BrowserVersion = "latest";
 
 var ltOptions = new Dictionary<string, object>
 {
-    { "build", "My First Cloud Build" },
-    { "name", "Sample Test" },
-    { "w3c", true }
+{ "build", "My First Cloud Build" },
+{ "name", "Sample Test" },
+{ "w3c", true }
 };
 options.AddAdditionalOption("LT:Options", ltOptions);
 
@@ -167,14 +197,14 @@ $accessKey = getenv("LT_ACCESS_KEY");
 $hubURL = "https://{$username}:{$accessKey}@hub.lambdatest.com/wd/hub";
 
 $capabilities = [
-    "browserName" => "Chrome",
-    "browserVersion" => "latest",
-    "LT:Options" => [
-        "platformName" => "Windows 10",
-        "build" => "My First Cloud Build",
-        "name" => "Sample Test",
-        "w3c" => true,
-    ]
+"browserName" => "Chrome",
+"browserVersion" => "latest",
+"LT:Options" => [
+"platformName" => "Windows 10",
+"build" => "My First Cloud Build",
+"name" => "Sample Test",
+"w3c" => true,
+]
 ];
 
 $driver = RemoteWebDriver::create($hubURL, $capabilities);
@@ -194,13 +224,13 @@ access_key = ENV["LT_ACCESS_KEY"]
 hub_url = "https://#{username}:#{access_key}@hub.lambdatest.com/wd/hub"
 
 options = Selenium::WebDriver::Options.chrome(
-  platform_name: "Windows 10",
-  browser_version: "latest",
-  "LT:Options": {
-    build: "My First Cloud Build",
-    name: "Sample Test",
-    w3c: true,
-  }
+platform_name: "Windows 10",
+browser_version: "latest",
+"LT:Options": {
+build: "My First Cloud Build",
+name: "Sample Test",
+w3c: true,
+}
 )
 
 driver = Selenium::WebDriver.for :remote, url: hub_url, capabilities: options
@@ -255,6 +285,6 @@ Everything except the driver setup. Here is what does not change when you move t
 
 Continue with these related guides:
 
-- [Running Your First Selenium Test](https://www.testmuai.com/support/docs/testmu-running-your-first-selenium-test/)
-- [Selenium Automation Capabilities](https://www.testmuai.com/support/docs/selenium-automation-capabilities/)
-- [Debugging Options](https://www.testmuai.com/support/docs/debugging-options/)
+- [Running Your First Selenium Test](/support/docs/testmu-running-your-first-selenium-test/)
+- [Selenium Automation Capabilities](/support/docs/selenium-automation-capabilities/)
+- [Debugging Options](/support/docs/debugging-options/)

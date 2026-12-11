@@ -6,7 +6,7 @@
 Integrate SCIM With TestMu AI:
 
 - You will need an Enterprise plan with TestMu AI.
-- SSO must be already integrated. Please complete [TestMu AI SSO & Okta Integration](https://www.testmuai.com/support/docs/testmu-sso-okta-integration/)
+- SSO must be already integrated. Please complete [TestMu AI SSO & Okta Integration](/support/docs/testmu-sso-okta-integration/)
 
 ## Integrating SCIM with Okta
 **Step 1:** Sign in to your TestMu AI account. Don't have an account, register for free.
@@ -88,6 +88,6 @@ To assign TestMu AI roles (Admin, User, Guest) to all members of an Okta group:
 | Rename group in Okta | Group renamed, mapped entity renamed to match, rules re-evaluated |
 | Unlink/delete pushed group | Group soft-deleted, members safely unassigned, roles recomputed |
 
-> For details on mapping, conflicts, and rules, see the [SCIM Provisioning guide](https://www.testmuai.com/support/docs/scim/#group-provisioning).
+> For details on mapping, conflicts, and rules, see the [SCIM Provisioning guide](/support/docs/scim/#group-provisioning).
 
 > That's all you need to know about TestMu AI SCIM Auto User Provisioning with Okta. In case you have any questions please feel free to reach out to us via the **24/7 chat support** or email us over [support@testmuai.com](mailto:support@testmuai.com).

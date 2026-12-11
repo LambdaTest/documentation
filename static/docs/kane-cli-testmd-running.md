@@ -4,7 +4,7 @@
 
 This page covers the `kane-cli testmd` command family: how to run a test, what the flags do, how replay works, what shows up in the output directory, and what the exit codes mean.
 
-To learn the `_test.md` file format, see [Writing test.md files](https://www.testmuai.com/support/docs/kane-cli-testmd/). To reuse flows across tests, see [Composing tests with @import](https://www.testmuai.com/support/docs/kane-cli-testmd-composition/).
+To learn the `_test.md` file format, see [Writing test.md files](/support/docs/kane-cli-testmd/). To reuse flows across tests, see [Composing tests with @import](/support/docs/kane-cli-testmd-composition/).
 
 ## Commands
 
@@ -17,7 +17,7 @@ kane-cli testmd export <path>        # regenerate code export from existing reco
 kane-cli testmd sync <path>          # push the test bundle (test + imports + outputs) to the cloud
 ```
 
-To run **many** tests as one execution — selected by path or `tags:` — use [`kane-cli testrun run`](https://www.testmuai.com/support/docs/kane-cli-testrun/).
+To run **many** tests as one execution — selected by path or `tags:` — use [`kane-cli testrun run`](/support/docs/kane-cli-testrun/).
 
 In a TTY, `kane-cli testmd` with no subcommand opens an interactive picker that walks the current directory and lets you pick a `_test.md` to run.
 
@@ -43,36 +43,36 @@ Every flag accepted by `kane-cli testmd run`:
 | Flag | Type | Default | Description |
 |---|---|---|---|
 | `--headless` | flag | off | Launch Chrome without a visible window. Per-run; no persistent setting. Equivalent to `headless: true` in frontmatter. |
-| `--max-steps <n>` | integer | `30` | Maximum agent reasoning steps per test step. |
-| `--timeout <s>` | integer | none | Hard kill timer per step, in seconds. |
-| `--url <url>` | string | frontmatter `url:` / config `default_url` | Start URL for the first step. Overrides the frontmatter `url:` key and the configured `default_url`; bare domains are normalized to `https://`. |
+| `--max-steps ` | integer | `30` | Maximum agent reasoning steps per test step. |
+| `--timeout ` | integer | none | Hard kill timer per step, in seconds. |
+| `--url ` | string | frontmatter `url:` / config `default_url` | Start URL for the first step. Overrides the frontmatter `url:` key and the configured `default_url`; bare domains are normalized to `https://`. |
 | `--allow-missing-url` | flag | off | Non-TTY only: proceed from the browser's current page instead of failing when the first step has no start URL (`url:` / `--url` are still used if present). |
-| `--cdp-endpoint <url>` | string | none | Reuse an external Chrome over CDP. |
-| `--ws-endpoint <url>` | string | none | TestMu AI / Playwright WebSocket endpoint. |
-| `--global-context <file>` | path | `~/.testmuai/kaneai/global-memory.md` | Override the global context file. |
-| `--local-context <file>` | path | `<cwd>/.testmuai/context.md` | Override the local context file. |
-| `--variables <json>` | JSON string | none | Inline variables JSON for this run. |
-| `--variables-file <path>` | path | none | Load variables from a JSON file. |
-| `--session-context <json>` | JSON string | none | Pre-loaded prior-run context for the agent. |
-| `--username <user>` | string | profile | Basic-auth username. Skips OAuth for this run. |
-| `--access-key <key>` | string | profile | Basic-auth access key. Skips OAuth for this run. |
-| `--mode <name>` | `action` \| `testing` | profile or `testing` | Agent behaviour on auth walls and error pages. See [Run mode](#run-mode). |
+| `--cdp-endpoint ` | string | none | Reuse an external Chrome over CDP. |
+| `--ws-endpoint ` | string | none | TestMu AI / Playwright WebSocket endpoint. |
+| `--global-context ` | path | `~/.testmuai/kaneai/global-memory.md` | Override the global context file. |
+| `--local-context ` | path | `/.testmuai/context.md` | Override the local context file. |
+| `--variables ` | JSON string | none | Inline variables JSON for this run. |
+| `--variables-file ` | path | none | Load variables from a JSON file. |
+| `--session-context ` | JSON string | none | Pre-loaded prior-run context for the agent. |
+| `--username ` | string | profile | Basic-auth username. Skips OAuth for this run. |
+| `--access-key ` | string | profile | Basic-auth access key. Skips OAuth for this run. |
+| `--mode ` | `action` \| `testing` | profile or `testing` | Agent behaviour on auth walls and error pages. See [Run mode](#run-mode). |
 | `--agent` | flag | auto when stdin not TTY | Plain NDJSON output; no TUI. Use this in CI. |
 | `--code-export` | flag | off | Generate Playwright code after the run. See [Code export](#code-export). |
-| `--code-language <lang>` | `python` \| `javascript` | `python` | Code-export target language. |
+| `--code-language ` | `python` \| `javascript` | `python` | Code-export target language. |
 | `--skip-code-validation` | flag | on | Skip the post-codegen validation pass. |
 | `--no-skip-code-validation` | flag | off | Force the post-codegen validation pass. |
-| `--name <name>` | string | none | Persist a session name. Must match `[a-zA-Z0-9_-]+`. |
-| `--on-lock-conflict <mode>` | `readonly` \| `fail` \| `wait` | none | Policy when another user holds the lock. See [Lock conflicts](#lock-conflicts). |
+| `--name ` | string | none | Persist a session name. Must match `[a-zA-Z0-9_-]+`. |
+| `--on-lock-conflict ` | `readonly` \| `fail` \| `wait` | none | Policy when another user holds the lock. See [Lock conflicts](#lock-conflicts). |
 | `--push` | flag | off | Always commit at the end of the run. |
 | `--retry` | flag | off | On replay failure, restart the run with a shrinking replay window. |
-| `--retry-count <n>` | integer | `3` | Maximum replay restart attempts before falling back to a full re-author. |
+| `--retry-count ` | integer | `3` | Maximum replay restart attempts before falling back to a full re-author. |
 | `--author` | flag | off | Skip the replay decision and author every step from scratch. |
-| `--bug-detection <mode>` | `off` \| `stop` \| `continue` | config value (`off`) | Detect product bugs while authoring: `stop` halts the run on a confirmed bug; `continue` records it and keeps going. Overrides `config set-bug-detection`. Authoring steps only — replay failures always investigate. See [Configuration](https://www.testmuai.com/support/docs/kane-cli-configuration/#bug-detection). |
+| `--bug-detection ` | `off` \| `stop` \| `continue` | config value (`off`) | Detect product bugs while authoring: `stop` halts the run on a confirmed bug; `continue` records it and keeps going. Overrides `config set-bug-detection`. Authoring steps only — replay failures always investigate. See [Configuration](/support/docs/kane-cli-configuration/#bug-detection). |
 
-Most flags have a frontmatter counterpart with the same name (with underscores). Where both are set, the CLI flag wins — except for `variables`, which the file owns; see [Writing test.md files](https://www.testmuai.com/support/docs/kane-cli-testmd/#variables).
+Most flags have a frontmatter counterpart with the same name (with underscores). Where both are set, the CLI flag wins — except for `variables`, which the file owns; see [Writing test.md files](/support/docs/kane-cli-testmd/#variables).
 
-Before any step runs, every `{{name}}` the authored steps reference must have a value, from the file's own `variables:` frontmatter, a variable file, `--variables-file`, or `--variables`. A name with no value stops the run before the browser starts, with exit `2` and a receipt naming the variable, the file waiting for its value, and the step. Replayed steps are not checked. See [Before a run](https://www.testmuai.com/support/docs/kane-cli-variables-and-context/#before-a-run-unresolved-variables).
+Before any step runs, every `{{name}}` the authored steps reference must have a value, from the file's own `variables:` frontmatter, a variable file, `--variables-file`, or `--variables`. A name with no value stops the run before the browser starts, with exit `2` and a receipt naming the variable, the file waiting for its value, and the step. Replayed steps are not checked. See [Before a run](/support/docs/kane-cli-variables-and-context/#before-a-run-unresolved-variables).
 
 ## How a run works
 
@@ -109,16 +109,16 @@ In practice this means: an isolated text fix at the top of a test can re-author 
 Two ways to author everything:
 
 - **`--author`** — bypasses the replay decision for one run. Every step authors.
-- **Delete the output directory** — `rm -rf output-<stem>/` resets the cache for the next run.
+- **Delete the output directory** — `rm -rf output-/` resets the cache for the next run.
 
 ### Handling replay failures
 
 A replay can fail if the site changed under you — a button moved, the page is slower than expected, an extra modal appears. Two flags help:
 
 - **`--retry`** — on replay failure, kane-cli restarts the run with a smaller replay window: it authors the failing step and replays fewer earlier steps. This often recovers transient issues without a full re-author.
-- **`--retry-count <n>`** — maximum restart attempts. Default `3`. After this many retries, kane-cli falls back to a full re-author.
+- **`--retry-count `** — maximum restart attempts. Default `3`. After this many retries, kane-cli falls back to a full re-author.
 
-Every failed replay is also **investigated automatically**: a failure record — the error, the page state at failure, and pointers into the step's console/network logs — is written into the run's [evidence pack](https://www.testmuai.com/support/docs/kane-cli-evidence-debugging/), so you can see *why* the replay broke, not just that it did.
+Every failed replay is also **investigated automatically**: a failure record — the error, the page state at failure, and pointers into the step's console/network logs — is written into the run's [evidence pack](/support/docs/kane-cli-evidence-debugging/), so you can see *why* the replay broke, not just that it did.
 
 ### Replays don't need a project or folder
 
@@ -135,23 +135,23 @@ The `--mode` flag controls how the agent handles authentication walls, blocked p
 
 ## The output directory
 
-A successful run writes everything it needs to replay next time into `output-<stem>/` next to the test file, where `<stem>` is the filename without `_test.md`:
+A successful run writes everything it needs to replay next time into `output-/` next to the test file, where `` is the filename without `_test.md`:
 
 ```
 amazon_test.md
 output-amazon/
-  Result.md
-  .internal/                     # cached recordings — do not edit by hand
-  playwright-python-code/        # only if code export is enabled
+Result.md
+.internal/                     # cached recordings — do not edit by hand
+playwright-python-code/        # only if code export is enabled
 ```
 
-`Result.md` is the human-readable run report. `.internal/` holds the recordings kane-cli replays on the next run. The whole `output-<stem>/` directory is safe — and recommended — to commit to git: it makes your tests reproducibly replayable on any teammate's machine and on CI.
+`Result.md` is the human-readable run report. `.internal/` holds the recordings kane-cli replays on the next run. The whole `output-/` directory is safe — and recommended — to commit to git: it makes your tests reproducibly replayable on any teammate's machine and on CI.
 
-For tests that `@import` helpers, kane-cli also writes one `helper-output-...` directory per call site next to the helper file. See [Composing tests with @import](https://www.testmuai.com/support/docs/kane-cli-testmd-composition/#helper-outputs).
+For tests that `@import` helpers, kane-cli also writes one `helper-output-...` directory per call site next to the helper file. See [Composing tests with @import](/support/docs/kane-cli-testmd-composition/#helper-outputs).
 
 ### The evidence pack
 
-Besides the output directory, every `testmd run` seals an [evidence pack](https://www.testmuai.com/support/docs/kane-cli-evidence/) — screenshots, per-step console/network logs, and failure records for the whole run — and copies it into `<cwd>/.testmuai/evidence/`. In a terminal you're offered to open it in the browser viewer at the end of the run; replayed runs also publish their pack to your project's execution history in Test Manager. Do **not** commit `.testmuai/evidence/` to git — packs are run artifacts, not test sources.
+Besides the output directory, every `testmd run` seals an [evidence pack](/support/docs/kane-cli-evidence/) — screenshots, per-step console/network logs, and failure records for the whole run — and copies it into `/.testmuai/evidence/`. In a terminal you're offered to open it in the browser viewer at the end of the run; replayed runs also publish their pack to your project's execution history in Test Manager. Do **not** commit `.testmuai/evidence/` to git — packs are run artifacts, not test sources.
 
 ## `Result.md`
 
@@ -231,9 +231,9 @@ code_language: "python"   # or "javascript"
 kane-cli testmd run amazon_test.md --code-export --code-language python
 ```
 
-The generated project lands at `output-<stem>/playwright-<lang>-code/`. Code export requires a successful Test Manager upload to run, and only meaningful when a project and folder are configured.
+The generated project lands at `output-/playwright--code/`. Code export requires a successful Test Manager upload to run, and only meaningful when a project and folder are configured.
 
-For the configurable options (default language, validation toggle, persistent enable from the TUI), see [Configuration](https://www.testmuai.com/support/docs/kane-cli-configuration/#code-export).
+For the configurable options (default language, validation toggle, persistent enable from the TUI), see [Configuration](/support/docs/kane-cli-configuration/#code-export).
 
 ## Running in CI
 
@@ -241,10 +241,10 @@ A CI-friendly invocation:
 
 ```bash
 kane-cli testmd run ./tests/checkout_test.md \
-  --agent \
-  --headless \
-  --on-lock-conflict wait \
-  --retry
+--agent \
+--headless \
+--on-lock-conflict wait \
+--retry
 ```
 
 - `--agent` — plain NDJSON to stdout, no TUI redraws. Auto-enabled when stdin is not a TTY, but pass it explicitly for clarity.
@@ -254,7 +254,7 @@ kane-cli testmd run ./tests/checkout_test.md \
 
 In a non-interactive run (stdin is not a TTY), there is no one to answer an interactive `ask_user` prompt, so kane-cli disables it: a step that would otherwise wait for input fails cleanly instead of blocking forever. Write test steps that do not depend on mid-run prompts when running in CI.
 
-If the runner cannot have Chrome at all, run the tests as a suite on the cloud grid instead. `kane-cli testrun run tests/ --remote` executes every `testmd run` on a HyperExecute macOS runner and returns the recordings and the evidence pack. See [Remote Runs](https://www.testmuai.com/support/docs/kane-cli-remote-execution/).
+If the runner cannot have Chrome at all, run the tests as a suite on the cloud grid instead. `kane-cli testrun run tests/ --remote` executes every `testmd run` on a HyperExecute macOS runner and returns the recordings and the evidence pack. See [Remote Runs](/support/docs/kane-cli-remote-execution/).
 
 Capture exit code in a shell script:
 
@@ -262,13 +262,13 @@ Capture exit code in a shell script:
 kane-cli testmd run ./tests/checkout_test.md --agent --headless
 status=$?
 if [ "$status" -eq 0 ]; then
-  echo "passed"
+echo "passed"
 elif [ "$status" -eq 1 ]; then
-  echo "failed; check Result.md"
-  exit 1
+echo "failed; check Result.md"
+exit 1
 else
-  echo "error or cancellation (exit=$status)"
-  exit 1
+echo "error or cancellation (exit=$status)"
+exit 1
 fi
 ```
 
@@ -284,7 +284,7 @@ kane-cli testmd list
 
 Useful for sanity-checking that your tests live where you think they do, and for piping into other commands.
 
-## `kane-cli testmd status <path>`
+## `kane-cli testmd status `
 
 Shows the Test Manager identity of a recorded test: the project, the folder, the testcase ID, and whether the local recordings are in sync with the last upload.
 
@@ -294,9 +294,9 @@ kane-cli testmd status amazon_test.md
 
 If you have never run the test, status reports it as not yet recorded.
 
-## `kane-cli testmd delete <path>`
+## `kane-cli testmd delete `
 
-Removes the test source and its `output-<stem>/` directory:
+Removes the test source and its `output-/` directory:
 
 ```bash
 kane-cli testmd delete amazon_test.md
@@ -304,7 +304,7 @@ kane-cli testmd delete amazon_test.md
 
 This is a local-only delete — it does not remove the test from Test Manager. Use it when you have abandoned a test or want to start over from scratch.
 
-## `kane-cli testmd export <path>`
+## `kane-cli testmd export `
 
 Regenerates the code export from existing recordings without re-running the test:
 
@@ -314,7 +314,7 @@ kane-cli testmd export amazon_test.md --code-language python
 
 This is faster than a full run because the browser is not launched; it reuses what was recorded last time.
 
-## `kane-cli testmd sync <path>`
+## `kane-cli testmd sync `
 
 Pushes a test's replay bundle to the cloud: the `_test.md` itself, every helper it `@import`s, and the replay-required outputs (`Result.md`, recordings). The bundle is tied to the test's last commit.
 
@@ -324,16 +324,16 @@ kane-cli testmd sync ./tests/checkout_test.md
 
 | Flag | Description |
 |---|---|
-| `--username <user>` | Basic-auth username (skips OAuth) |
-| `--access-key <key>` | Basic-auth access key |
+| `--username ` | Basic-auth username (skips OAuth) |
+| `--access-key ` | Basic-auth access key |
 
 You rarely need to run this by hand: after every successful authored commit, kane-cli pushes the same bundle **automatically**. The manual command exists for re-syncing a test whose automatic push failed (for example, a network drop at the end of a run).
 
 ## Next steps
 
-- [Writing test.md files](https://www.testmuai.com/support/docs/kane-cli-testmd/) — file format, frontmatter, steps, variables.
-- [Batch runs with testrun](https://www.testmuai.com/support/docs/kane-cli-testrun/) — run many tests as one execution with one evidence pack.
-- [Evidence packs](https://www.testmuai.com/support/docs/kane-cli-evidence/) — what every run captures and how to view it.
-- [Composition with @import](https://www.testmuai.com/support/docs/kane-cli-testmd-composition/) — reusable helpers across tests.
-- [Configuration](https://www.testmuai.com/support/docs/kane-cli-configuration/) — persistent settings: Chrome profile, window size, code export defaults.
-- [Test Manager integration](https://www.testmuai.com/support/docs/kane-cli-tms-integration/) — what happens during the upload.
+- [Writing test.md files](/support/docs/kane-cli-testmd/) — file format, frontmatter, steps, variables.
+- [Batch runs with testrun](/support/docs/kane-cli-testrun/) — run many tests as one execution with one evidence pack.
+- [Evidence packs](/support/docs/kane-cli-evidence/) — what every run captures and how to view it.
+- [Composition with @import](/support/docs/kane-cli-testmd-composition/) — reusable helpers across tests.
+- [Configuration](/support/docs/kane-cli-configuration/) — persistent settings: Chrome profile, window size, code export defaults.
+- [Test Manager integration](/support/docs/kane-cli-tms-integration/) — what happens during the upload.

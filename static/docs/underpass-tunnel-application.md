@@ -99,7 +99,7 @@ All three fields are required once the toggle is on.
 
 Exposing a database needs the **TCP** connection mode or one of the **SSH** modes. When you turn the toggle on while the connection mode is **Auto** or **WebSocket**, Underpass switches it to **TCP** for you.
 
-When you run tests through this tunnel on HyperExecute, the test machines get two environment variables for the exposed database, named after the Database Type, for example `MYSQL_PROXY_HOST` and `MYSQL_PROXY_PORT`. Point your tests at these values to connect to the database. For more, see the [`--expose` flag](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#tunnelopts).
+When you run tests through this tunnel on HyperExecute, the test machines get two environment variables for the exposed database, named after the Database Type, for example `MYSQL_PROXY_HOST` and `MYSQL_PROXY_PORT`. Point your tests at these values to connect to the database. For more, see the [`--expose` flag](/support/docs/deep-dive-into-hyperexecute-yaml/#tunnelopts).
 
 ## Monitoring Tunnel Logs For Troubleshooting
 

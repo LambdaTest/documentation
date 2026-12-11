@@ -2,13 +2,13 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-Use this guide when your **Selenium** web tests run with **TestNG** and you want **Accessibility Automation** in the same sessions. The runner does not change how Accessibility works on the grid: you still enable it with **capabilities**, then either use **on-demand hooks** or **auto-scan**. Details match the main [Selenium Accessibility Automation](https://www.testmuai.com/support/docs/accessibility-automation-test/) doc; this page adds a **TestNG-shaped onboarding path**.
+Use this guide when your **Selenium** web tests run with **TestNG** and you want **Accessibility Automation** in the same sessions. The runner does not change how Accessibility works on the grid: you still enable it with **capabilities**, then either use **on-demand hooks** or **auto-scan**. Details match the main [Selenium Accessibility Automation](/support/docs/accessibility-automation-test/) doc; this page adds a **TestNG-shaped onboarding path**.
 
 > **Browsers:** Accessibility Automation is supported on **Chrome and Edge** (recent versions). Set `browserName` accordingly.
 
 ## Prerequisites
 
-- TestMu AI **username and access key** ([environment variables](https://www.testmuai.com/support/docs/using-environment-variables-for-authentication-credentials/))
+- TestMu AI **username and access key** ([environment variables](/support/docs/using-environment-variables-for-authentication-credentials/))
 - A **Selenium + TestNG** project already hitting the TestMu AI grid (hub URL and capabilities)
 - **Accessibility** entitlement for your organization
 - Access to the **Automation** dashboard and the **Accessibility** tab for the session build
@@ -21,7 +21,7 @@ Most teams initialize the driver in a **Base test class** (`@BeforeMethod` / `@B
 
 ### 2. Add Accessibility capabilities
 
-Enable Accessibility and optional WCAG / best-practice flags (full reference: [Configure Accessibility Automation](https://www.testmuai.com/support/docs/accessibility-automation-settings/)).
+Enable Accessibility and optional WCAG / best-practice flags (full reference: [Configure Accessibility Automation](/support/docs/accessibility-automation-settings/)).
 
 **Minimal enable:**
 
@@ -69,7 +69,7 @@ mvn test
 
 (or your TestNG CLI / IDE run configuration.)
 
-Then open the [Automation Dashboard](https://www.testmuai.com/login/?redirectTo=https://accounts.lambdatest.com/dashboard), select the session, and use the **Accessibility** tab for the generated report (same flow as the [Selenium guide](https://www.testmuai.com/support/docs/accessibility-automation-test/)).
+Then open the [Automation Dashboard](https://www.testmuai.com/login/?redirectTo=https://accounts.lambdatest.com/dashboard), select the session, and use the **Accessibility** tab for the generated report (same flow as the [Selenium guide](/support/docs/accessibility-automation-test/)).
 
 ## What gets reported
 
@@ -80,12 +80,12 @@ Reports use the **standard Accessibility automation pipeline**: issues, severity
 | Symptom | What to check |
 |--------|----------------|
 | No Accessibility tab / empty report | Confirm `accessibility: true` and that you either call `lambda-accessibility-scan` or set `accessibility.autoscan`. |
-| Wrong WCAG level | Adjust `accessibility.wcagVersion` in [settings reference](https://www.testmuai.com/support/docs/accessibility-automation-settings/). |
+| Wrong WCAG level | Adjust `accessibility.wcagVersion` in [settings reference](/support/docs/accessibility-automation-settings/). |
 | Flaky scans | Prefer **hooks** after explicit waits rather than autoscan on heavy SPAs. |
 
 ## Related docs
 
-- [Selenium](https://www.testmuai.com/support/docs/accessibility-automation-test/)
-- [Configure Accessibility Automation](https://www.testmuai.com/support/docs/accessibility-automation-settings/)
-- [JUnit 5](https://www.testmuai.com/support/docs/accessibility-junit5-test/) (same model, different runner)
-- [CI/CD Integration Guide](https://www.testmuai.com/support/docs/accessibility-cicd-integration-guide/)
+- [Selenium](/support/docs/accessibility-automation-test/)
+- [Configure Accessibility Automation](/support/docs/accessibility-automation-settings/)
+- [JUnit 5](/support/docs/accessibility-junit5-test/) (same model, different runner)
+- [CI/CD Integration Guide](/support/docs/accessibility-cicd-integration-guide/)

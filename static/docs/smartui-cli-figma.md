@@ -42,16 +42,6 @@ Welcome to the TestMu AI SmartUI Figma CLI documentation!
 
 With SmartUI Figma CLI, you can seamlessly perform visual regression testing of your Figma designs on SmartUI using your command line, identifying Visual UI Regression bugs effortlessly. This guide will walk you through the process of running successful Figma Visual tests using SmartUI CLI.
 
-## Figma comparison options in SmartUI
-
-SmartUI gives you three ways to compare Figma designs from the CLI. Pick the one that matches what you want to check:
-
-| What you compare | Use | How it works |
-|---|---|---|
-| A Figma design against an earlier version of the same design | Figma CLI (this page) | Uploads your Figma frames to SmartUI and compares each new upload with the approved baseline, so design changes show up as visual differences. |
-| A Figma design against your website or web app | [Figma-Web CLI](https://www.testmuai.com/support/docs/smartui-cli-figma-web) | Uploads your Figma frames as baselines for Chrome, Firefox, Safari and Edge at each frame's viewport, then compares screenshots of your web pages against them. |
-| A Figma design against your native mobile app | [Figma-App CLI](https://www.testmuai.com/support/docs/smartui-cli-figma-app) | Uploads your Figma frames as baselines, then compares app screenshots from your Appium tests on real devices against them. Needs an App Automation plan. |
-
 ## Prerequisites for running SmartUI Figma CLI
 
 - Basic understanding of Command Line Interface is required.
@@ -112,22 +102,22 @@ Once, the `designs` file will be created, you will be seeing the sample pre-fill
 
 ```json title="/smartui-cli-figma-project/designs.json"
 {
-    "depth":2, //Optional. 2 renders top-level frames; leaving it out renders every layer and uses more Figma API quota
-    "figma_config": [
-      {
-        "figma_file_token": "<Required Figma File token>",
-        "figma_ids":[
-          "Id-1", "Id-2"
-        ]
-      },
-       {
-        "figma_file_token": "<Required Figma File token>",
-        "figma_ids":[
-          "Id-3", "Id-4"
-        ]
-      }
-    ]
-  }
+"depth":2, //Optional. 2 renders top-level frames; leaving it out renders every layer and uses more Figma API quota
+"figma_config": [
+{
+"figma_file_token": "<Required Figma File token>",
+"figma_ids":[
+"Id-1", "Id-2"
+]
+},
+{
+"figma_file_token": "<Required Figma File token>",
+"figma_ids":[
+"Id-3", "Id-4"
+]
+}
+]
+}
 ```
 
 ### **Step 3:** Configure your Project Token and Figma Token
@@ -220,8 +210,8 @@ You can add more screenshots in a build by specifying the particular build name 
 **Build Names**
 
 ```bash
-   npx smartui upload-figma designs.json --buildName "v1.0.0"
-   ```
+npx smartui upload-figma designs.json --buildName "v1.0.0"
+```
 
 **Screenshot Names**
 
@@ -271,11 +261,11 @@ If you are using the Continuous Integration (CI) pipeline for your application a
 
 ```yaml
 steps:
-  - name: Running SmartUI Figma CLI Tests
-    run: |
-      npm install @lambdatest/smartui-cli
-      npx playwright install-deps
-      npx smartui upload-figma designs.json
+- name: Running SmartUI Figma CLI Tests
+run: |
+npm install @lambdatest/smartui-cli
+npx playwright install-deps
+npx smartui upload-figma designs.json
 ```
 
 ### View SmartUI Results
@@ -325,11 +315,11 @@ If you are using the Continuous Integration (CI) pipeline for your application a
 
 ```yaml
 steps:
-  - name: Running SmartUI Figma CLI Tests
-    run: |
-      npm install @lambdatest/smartui-cli
-      npx playwright install-deps
-      npx smartui upload-figma designs.json
+- name: Running SmartUI Figma CLI Tests
+run: |
+npm install @lambdatest/smartui-cli
+npx playwright install-deps
+npx smartui upload-figma designs.json
 ```
 
 ### View SmartUI Results
@@ -340,7 +330,7 @@ You can see the SmartUI dashboard to view the results. This will help you identi
 
 Every upload calls the Figma REST API with your `FIGMA_TOKEN`, and Figma limits how many calls a token can make. When the limit is reached, Figma answers with HTTP 429 and SmartUI cannot fetch your frames.
 
-For each entry in `figma_config`, `upload-figma` makes one `GET /v1/files/<file>` call and one `GET /v1/images/<file>` call that renders every node it read. The number of images Figma has to render depends on `depth`: leaving it out renders every layer, which makes the image call much more expensive on a large file.
+For each entry in `figma_config`, `upload-figma` makes one `GET /v1/files/` call and one `GET /v1/images/` call that renders every node it read. The number of images Figma has to render depends on `depth`: leaving it out renders every layer, which makes the image call much more expensive on a large file.
 
 SmartUI does not wait and retry a rate-limited call. The command fails with Figma's reason, for example `Figma API rate limit reached for your token. Your file is on the 'starter' plan tier ... and your token's rate-limit bucket is 'low'`.
 
@@ -357,8 +347,8 @@ How to stay under the limit:
 Verify Figma Token
 
 ```bash
-   echo $FIGMA_TOKEN
-   ```
+echo $FIGMA_TOKEN
+```
    Ensure the token is valid and has not expired. Generate a new token from [Figma Settings](https://www.figma.com/settings).
 
 Check File Token
@@ -402,8 +392,8 @@ Check Build Names
 Verify Project Token
 
 ```bash
-   echo $PROJECT_TOKEN
-   ```
+echo $PROJECT_TOKEN
+```
    Ensure the token is set correctly and matches your SmartUI project.
 
 Check Project Type
@@ -411,16 +401,16 @@ Check Project Type
 - Ensure project is created as **CLI** type
    - Verify project exists in SmartUI dashboard
 If you encounter issues not covered here:
-- Review the [Comprehensive Troubleshooting Guide](https://www.testmuai.com/support/docs/smartui-troubleshooting-guide) for detailed solutions
-- Check [Figma-Web CLI Documentation](https://www.testmuai.com/support/docs/smartui-cli-figma-web) for web comparison workflows
+- Review the [Comprehensive Troubleshooting Guide](/support/docs/smartui-troubleshooting-guide) for detailed solutions
+- Check [Figma-Web CLI Documentation](/support/docs/smartui-cli-figma-web) for web comparison workflows
 - Visit [TestMu AI Support](https://www.testmuai.com/support/docs/) for additional resources
 - Contact support at support@testmuai.com or use [24/7 Chat Support](https://www.testmuai.com/support/docs/)
 
 ## Additional Resources
 
-- [Comprehensive Troubleshooting Guide](https://www.testmuai.com/support/docs/smartui-troubleshooting-guide)
-- [Figma-Web CLI Documentation](https://www.testmuai.com/support/docs/smartui-cli-figma-web)
-- [Figma-App CLI Documentation](https://www.testmuai.com/support/docs/smartui-cli-figma-app)
-- [Baseline Management](https://www.testmuai.com/support/docs/smartui-baseline-management)
-- [Running Your First Project](https://www.testmuai.com/support/docs/smartui-running-your-first-project)
+- [Comprehensive Troubleshooting Guide](/support/docs/smartui-troubleshooting-guide)
+- [Figma-Web CLI Documentation](/support/docs/smartui-cli-figma-web)
+- [Figma-App CLI Documentation](/support/docs/smartui-cli-figma-app)
+- [Baseline Management](/support/docs/smartui-baseline-management)
+- [Running Your First Project](/support/docs/smartui-running-your-first-project)
 - [SmartUI API Documentation](https://www.testmuai.com/support/api-doc/)

@@ -11,7 +11,7 @@ To run an Appium test on TestMu AI, upload your .apk or .ipa to get an `lt://` a
    - **Python:** Python 3 and the Appium Python Client 2.3.0 or later.
    - **Java:** a JDK and the [Appium Java client](https://github.com/appium/java-client) (`io.appium:java-client`) in your Maven or Gradle project. Use the latest release: this sample was tested with java-client 11.0.0.
 
-Using JavaScript, Ruby, PHP, C#, or a framework such as TestNG or pytest? See [Appium languages and frameworks](https://www.testmuai.com/support/docs/appium-languages-and-frameworks/).
+Using JavaScript, Ruby, PHP, C#, or a framework such as TestNG or pytest? See [Appium languages and frameworks](/support/docs/appium-languages-and-frameworks/).
 
 ## Step 1: Set Your Credentials
 
@@ -25,9 +25,9 @@ $env:LT_ACCESS_KEY="${YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
 ## Step 2: Upload Your App
 
-Appium leverages the WebDriver protocol, similar to how Selenium automates web applications. This makes it compatible with [popular programming languages](https://www.testmuai.com/support/docs/appium-languages-and-frameworks/) for writing test scripts.
+Appium leverages the WebDriver protocol, similar to how Selenium automates web applications. This makes it compatible with [popular programming languages](/support/docs/appium-languages-and-frameworks/) for writing test scripts.
 
-To upload from the dashboard instead, or to check supported file types and the 1 GB size limit, see [upload apps on the real device cloud](https://www.testmuai.com/support/docs/upload-apps-on-real-device-cloud/).
+To upload from the dashboard instead, or to check supported file types and the 1 GB size limit, see [upload apps on the real device cloud](/support/docs/upload-apps-on-real-device-cloud/).
 
       {`curl -u "${YOUR_LAMBDATEST_USERNAME()}:${YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "appFile=@/path/to/your-app.apk" -F "name=my-app"`}
 
@@ -55,15 +55,15 @@ from appium import webdriver
 from appium.options.common import AppiumOptions
 
 lt_options = {
-    "platformName": "android",
-    "deviceName": "Galaxy S23",
-    "platformVersion": "14",
-    "app": os.environ["LT_APP_URL"],
-    "isRealMobile": True,
-    "build": "Appium quickstart",
-    "name": "First Appium test",
-    "devicelog": True,
-    "w3c": True,
+"platformName": "android",
+"deviceName": "Galaxy S23",
+"platformVersion": "14",
+"app": os.environ["LT_APP_URL"],
+"isRealMobile": True,
+"build": "Appium quickstart",
+"name": "First Appium test",
+"devicelog": True,
+"w3c": True,
 }
 
 options = AppiumOptions()
@@ -74,13 +74,13 @@ hub = f"https://{os.environ['LT_USERNAME']}:{os.environ['LT_ACCESS_KEY']}@mobile
 driver = webdriver.Remote(command_executor=hub, options=options)
 
 try:
-    # Add your test steps here
-    driver.execute_script("lambda-status=passed")
+# Add your test steps here
+driver.execute_script("lambda-status=passed")
 except Exception:
-    driver.execute_script("lambda-status=failed")
-    raise
+driver.execute_script("lambda-status=failed")
+raise
 finally:
-    driver.quit()
+driver.quit()
 ```
 
 ```java title="FirstAppiumTest.java"
@@ -92,36 +92,36 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class FirstAppiumTest {
-    public static void main(String[] args) throws Exception {
-        Map<String, Object> ltOptions = new HashMap<>();
-        ltOptions.put("platformName", "android");
-        ltOptions.put("deviceName", "Galaxy S23");
-        ltOptions.put("platformVersion", "14");
-        ltOptions.put("app", System.getenv("LT_APP_URL"));
-        ltOptions.put("isRealMobile", true);
-        ltOptions.put("build", "Appium quickstart");
-        ltOptions.put("name", "First Appium test");
-        ltOptions.put("devicelog", true);
-        ltOptions.put("w3c", true);
+public static void main(String[] args) throws Exception {
+Map<String, Object> ltOptions = new HashMap<>();
+ltOptions.put("platformName", "android");
+ltOptions.put("deviceName", "Galaxy S23");
+ltOptions.put("platformVersion", "14");
+ltOptions.put("app", System.getenv("LT_APP_URL"));
+ltOptions.put("isRealMobile", true);
+ltOptions.put("build", "Appium quickstart");
+ltOptions.put("name", "First Appium test");
+ltOptions.put("devicelog", true);
+ltOptions.put("w3c", true);
 
-        MutableCapabilities caps = new MutableCapabilities();
-        caps.setCapability("platformName", "android");
-        caps.setCapability("LT:Options", ltOptions);
+MutableCapabilities caps = new MutableCapabilities();
+caps.setCapability("platformName", "android");
+caps.setCapability("LT:Options", ltOptions);
 
-        String hub = "https://" + System.getenv("LT_USERNAME") + ":" + System.getenv("LT_ACCESS_KEY")
-                + "@mobile-hub.lambdatest.com/wd/hub";
-        AndroidDriver driver = new AndroidDriver(new URL(hub), caps);
+String hub = "https://" + System.getenv("LT_USERNAME") + ":" + System.getenv("LT_ACCESS_KEY")
++ "@mobile-hub.lambdatest.com/wd/hub";
+AndroidDriver driver = new AndroidDriver(new URL(hub), caps);
 
-        try {
-            // Add your test steps here
-            driver.executeScript("lambda-status=passed");
-        } catch (Exception e) {
-            driver.executeScript("lambda-status=failed");
-            throw e;
-        } finally {
-            driver.quit();
-        }
-    }
+try {
+// Add your test steps here
+driver.executeScript("lambda-status=passed");
+} catch (Exception e) {
+driver.executeScript("lambda-status=failed");
+throw e;
+} finally {
+driver.quit();
+}
+}
 }
 ```
 
@@ -142,7 +142,7 @@ To run on iOS, upload an `.ipa` in Step 2, set `platformName` to `ios` in both p
 | `devicelog` | `true` | Captures device logs. Off by default. |
 | `w3c` | `true` | Uses the W3C WebDriver protocol. |
 
-Video recording (`video`) is on by default, and Appium logs are always captured. Set `network` to `true` for network logs. Generate a capability set for any device and OS version with the [Capabilities Generator](https://www.testmuai.com/capabilities-generator/), and see [Appium desired capabilities on TestMu AI](https://www.testmuai.com/support/docs/desired-capabilities-in-appium/) for every supported key.
+Video recording (`video`) is on by default, and Appium logs are always captured. Set `network` to `true` for network logs. Generate a capability set for any device and OS version with the [Capabilities Generator](https://www.testmuai.com/capabilities-generator/), and see [Appium desired capabilities on TestMu AI](/support/docs/desired-capabilities-in-appium/) for every supported key.
 
 ## Run the Test and View Results
 
@@ -155,7 +155,7 @@ If `python3` is not recognized, use `python` instead.
 
 Add `io.appium:java-client` to your `pom.xml` or `build.gradle`, then run the `FirstAppiumTest` class from your IDE or build tool. Start it from the same shell that holds `LT_USERNAME`, `LT_ACCESS_KEY` and `LT_APP_URL`, or set them in your IDE's run configuration.
 
-Open the [App Automation Dashboard](https://www.testmuai.com/login/?redirectTo=https://appautomation.lambdatest.com/build). The run appears under the build **Appium quickstart** with the test **First Appium test**, marked passed or failed by `lambda-status`. The session holds the video recording, the Appium logs and the device logs. For a tour of the dashboard, see [App Automation Dashboard](https://www.testmuai.com/support/docs/app-automation-dashboard/).
+Open the [App Automation Dashboard](https://www.testmuai.com/login/?redirectTo=https://appautomation.lambdatest.com/build). The run appears under the build **Appium quickstart** with the test **First Appium test**, marked passed or failed by `lambda-status`. The session holds the video recording, the Appium logs and the device logs. For a tour of the dashboard, see [App Automation Dashboard](/support/docs/app-automation-dashboard/).
 
 ## Test a Locally Hosted App With the Tunnel
 
@@ -178,7 +178,7 @@ A real device in the cloud can't reach `localhost`, a private staging server or 
 | `tunnel` | `true` | Routes the session through the Tunnel. |
 | `tunnelName` | `my-tunnel` | The name you passed to `--tunnelName`. With a single tunnel, `tunnel: true` alone is enough. |
 
-For proxies, several tunnels and other options, see [testing locally hosted apps](https://www.testmuai.com/support/docs/testing-locally-hosted-apps/) and [TestMu AI Tunnel](https://www.testmuai.com/support/docs/testmu-tunnel/).
+For proxies, several tunnels and other options, see [testing locally hosted apps](/support/docs/testing-locally-hosted-apps/) and [TestMu AI Tunnel](/support/docs/testmu-tunnel/).
 
 ## Run Appium Tests in CI
 
@@ -190,25 +190,25 @@ name: Appium tests
 on: [push]
 
 jobs:
-  appium:
-    runs-on: ubuntu-latest
-    env:
-      LT_USERNAME: ${{ secrets.LT_USERNAME }}
-      LT_ACCESS_KEY: ${{ secrets.LT_ACCESS_KEY }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - run: pip install Appium-Python-Client
-      - name: Upload the app
-        run: |
-          APP_URL=$(curl -s -u "$LT_USERNAME:$LT_ACCESS_KEY" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "appFile=@path/to/your-app.apk" -F "name=ci-build" | jq -r '.app_url')
-          echo "LT_APP_URL=$APP_URL" >> "$GITHUB_ENV"
-      - run: python first_test.py
+appium:
+runs-on: ubuntu-latest
+env:
+LT_USERNAME: ${{ secrets.LT_USERNAME }}
+LT_ACCESS_KEY: ${{ secrets.LT_ACCESS_KEY }}
+steps:
+- uses: actions/checkout@v4
+- uses: actions/setup-python@v5
+with:
+python-version: "3.12"
+- run: pip install Appium-Python-Client
+- name: Upload the app
+run: |
+APP_URL=$(curl -s -u "$LT_USERNAME:$LT_ACCESS_KEY" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "appFile=@path/to/your-app.apk" -F "name=ci-build" | jq -r '.app_url')
+echo "LT_APP_URL=$APP_URL" >> "$GITHUB_ENV"
+- run: python first_test.py
 ```
 
-Replace `path/to/your-app.apk` with your build output. For Jenkins, GitLab CI, CircleCI, Bitbucket Pipelines and other tools, see [CI/CD integrations](https://www.testmuai.com/support/docs/integrations-with-ci-cd-tools/).
+Replace `path/to/your-app.apk` with your build output. For Jenkins, GitLab CI, CircleCI, Bitbucket Pipelines and other tools, see [CI/CD integrations](/support/docs/integrations-with-ci-cd-tools/).
 
 ## Troubleshooting
 
@@ -222,7 +222,7 @@ Replace `path/to/your-app.apk` with your build output. For Jenkins, GitLab CI, C
 | Python rejects the `desired_capabilities` argument | Appium Python Client 3 and later removed it. | Build the driver with `AppiumOptions`, as in Step 3. |
 | The app can't reach `localhost` or staging | The cloud device can't see your private network. | Start the Tunnel and add `"tunnel": true` to `LT:Options`. |
 
-For more errors and fixes, see [troubleshooting Appium tests on TestMu AI](https://www.testmuai.com/support/docs/appium-troubleshooting/).
+For more errors and fixes, see [troubleshooting Appium tests on TestMu AI](/support/docs/appium-troubleshooting/).
 
 ## FAQ
 
@@ -232,7 +232,7 @@ Upload your `.ipa` in Step 2. In Step 3, set `platformName` to `ios`, and set `d
 
 ### Can I run Appium tests on emulators and simulators?
 
-Yes. Upload the app to `https://manual-api.lambdatest.com/app/upload/virtualDevice` and set `isRealMobile` to `false`. For an iOS simulator, upload a `.zip` of the app instead of an `.ipa`. See [app upload with the REST API](https://www.testmuai.com/support/docs/application-setup-via-api/).
+Yes. Upload the app to `https://manual-api.lambdatest.com/app/upload/virtualDevice` and set `isRealMobile` to `false`. For an iOS simulator, upload a `.zip` of the app instead of an `.ipa`. See [app upload with the REST API](/support/docs/application-setup-via-api/).
 
 ### Do I need a local Appium server?
 
@@ -240,21 +240,21 @@ No. Your test sends its commands to the TestMu AI mobile hub at `mobile-hub.lamb
 
 ### Where do I find the capabilities for a specific device?
 
-Use the [Capabilities Generator](https://www.testmuai.com/capabilities-generator/) to build a capability set for any device and OS version. [Appium desired capabilities on TestMu AI](https://www.testmuai.com/support/docs/desired-capabilities-in-appium/) lists every supported key.
+Use the [Capabilities Generator](https://www.testmuai.com/capabilities-generator/) to build a capability set for any device and OS version. [Appium desired capabilities on TestMu AI](/support/docs/desired-capabilities-in-appium/) lists every supported key.
 
 ### How do I run tests on several devices at once?
 
-Start one Appium session per device. Each device runs one automation session at a time, and your plan's concurrent session limit sets how many run in parallel. Tests above that limit wait in a queue. See [queuing Appium tests](https://www.testmuai.com/support/docs/queuing-appium-tests/).
+Start one Appium session per device. Each device runs one automation session at a time, and your plan's concurrent session limit sets how many run in parallel. Tests above that limit wait in a queue. See [queuing Appium tests](/support/docs/queuing-appium-tests/).
 
 ## Related Docs
 
-- [Set Appium desired capabilities for real devices](https://www.testmuai.com/support/docs/desired-capabilities-in-appium/)
-- [Upload apps to the real device cloud](https://www.testmuai.com/support/docs/upload-apps-on-real-device-cloud/)
-- [Upload and manage apps with the REST API](https://www.testmuai.com/support/docs/application-setup-via-api/)
-- [Troubleshoot Appium tests on TestMu AI](https://www.testmuai.com/support/docs/appium-troubleshooting/)
-- [Run Appium tests in your language and framework](https://www.testmuai.com/support/docs/appium-languages-and-frameworks/)
-- [Read results in the App Automation Dashboard](https://www.testmuai.com/support/docs/app-automation-dashboard/)
-- [Test locally hosted apps with the Tunnel](https://www.testmuai.com/support/docs/testing-locally-hosted-apps/)
+- [Set Appium desired capabilities for real devices](/support/docs/desired-capabilities-in-appium/)
+- [Upload apps to the real device cloud](/support/docs/upload-apps-on-real-device-cloud/)
+- [Upload and manage apps with the REST API](/support/docs/application-setup-via-api/)
+- [Troubleshoot Appium tests on TestMu AI](/support/docs/appium-troubleshooting/)
+- [Run Appium tests in your language and framework](/support/docs/appium-languages-and-frameworks/)
+- [Read results in the App Automation Dashboard](/support/docs/app-automation-dashboard/)
+- [Test locally hosted apps with the Tunnel](/support/docs/testing-locally-hosted-apps/)
 - [Appium testing tutorial](https://www.testmuai.com/appium/)
 
 To test your app on real Android and iOS devices in the cloud, see the [TestMu AI Real Device Cloud](https://www.testmuai.com/real-device-cloud/).

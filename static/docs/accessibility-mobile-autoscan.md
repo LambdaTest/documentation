@@ -6,13 +6,13 @@ AutoScan runs an accessibility scan **automatically** after every Appium command
 
 Because a test usually taps several times on the same screen, AutoScan also ships with **intelligent scan**: before each scan the current screen is compared with every screen scanned so far in the test, and a screen that matches one of them is skipped. Intelligent scan is **on by default**, so the common case is one scan per distinct screen rather than one scan per tap.
 
-AutoScan is the mobile counterpart of the web `accessibility.autoscan` capability described in [Automating Accessibility Testing with Selenium](https://www.testmuai.com/support/docs/accessibility-automation-test/). Both platforms are supported on real devices: **Android** and **iOS**.
+AutoScan is the mobile counterpart of the web `accessibility.autoscan` capability described in [Automating Accessibility Testing with Selenium](/support/docs/accessibility-automation-test/). Both platforms are supported on real devices: **Android** and **iOS**.
 
 ## When to use this
 
 Use AutoScan when you want accessibility coverage across **everything your Appium suite already walks through**, and you do not want to maintain a hook call at every screen. It is the fastest way to go from no mobile accessibility coverage to full-flow coverage, and it removes the most common cause of empty reports, which is a screen that no one remembered to scan.
 
-Keep using the [`lambda-accessibility-scan` hook](https://www.testmuai.com/support/docs/accessibility-native-app-automation-test/) instead when you need **exact control** over when each scan runs, for example on a screen with late-loading asynchronous content, or when you want a fixed, predictable number of scans per run.
+Keep using the [`lambda-accessibility-scan` hook](/support/docs/accessibility-native-app-automation-test/) instead when you need **exact control** over when each scan runs, for example on a screen with late-loading asynchronous content, or when you want a fixed, predictable number of scans per run.
 
 The two can be combined. A session with AutoScan on can still call the hook for a one-off scan at a moment of your choosing, and the hook doubles as a [pause and resume switch](#pausing-and-resuming-autoscan).
 
@@ -34,7 +34,7 @@ The two can be combined. A session with AutoScan on can still call the hook for 
 
 `accessibility.intelligentScan` and `accessibility.intelligentScanThreshold` only have meaning when `accessibility.autoScan` is `true`. In a session where AutoScan is off, both keys are dropped and the session runs as before, with hook-driven scans only.
 
-These capabilities sit alongside the scan-scoping capabilities (`accessibility.wcagVersion`, `accessibility.bestPractice`, `accessibility.betaRules`, `accessibility.aiEnabled`) described in [Scan Configurations via Capabilities](https://www.testmuai.com/support/docs/accessibility-automation-scan-configurations/), and the exclusion capabilities described in [Rule and Category Exclusion for Mobile App Accessibility](https://www.testmuai.com/support/docs/accessibility-mobile-rule-exclusion/). All of them apply to every AutoScan-triggered scan exactly as they apply to a hook-triggered one.
+These capabilities sit alongside the scan-scoping capabilities (`accessibility.wcagVersion`, `accessibility.bestPractice`, `accessibility.betaRules`, `accessibility.aiEnabled`) described in [Scan Configurations via Capabilities](/support/docs/accessibility-automation-scan-configurations/), and the exclusion capabilities described in [Rule and Category Exclusion for Mobile App Accessibility](/support/docs/accessibility-mobile-rule-exclusion/). All of them apply to every AutoScan-triggered scan exactly as they apply to a hook-triggered one.
 
 ## Example: enabling AutoScan
 
@@ -42,18 +42,18 @@ Enable accessibility, turn AutoScan on, target WCAG 2.1 AA, and leave intelligen
 
 ```json
 {
-  "LT:Options": {
-    "platformName": "Android",
-    "deviceName": "Pixel 8",
-    "platformVersion": "14",
-    "isRealMobile": true,
-    "app": "lt://APP1234567890",
-    //highlight-start
-    "accessibility": true,
-    "accessibility.autoScan": true,
-    //highlight-end
-    "accessibility.wcagVersion": "wcag21aa"
-  }
+"LT:Options": {
+"platformName": "Android",
+"deviceName": "Pixel 8",
+"platformVersion": "14",
+"isRealMobile": true,
+"app": "lt://APP1234567890",
+//highlight-start
+"accessibility": true,
+"accessibility.autoScan": true,
+//highlight-end
+"accessibility.wcagVersion": "wcag21aa"
+}
 }
 ```
 
@@ -69,33 +69,33 @@ caps.setCapability("accessibility.wcagVersion", "wcag21aa");
 
 ```python
 lt_options = {
-    "platformName": "iOS",
-    "deviceName": "iPhone 15",
-    "platformVersion": "17",
-    "isRealMobile": True,
-    "app": "lt://APP1234567890",
-    #highlight-start
-    "accessibility": True,
-    "accessibility.autoScan": True,
-    #highlight-end
-    "accessibility.wcagVersion": "wcag21aa",
+"platformName": "iOS",
+"deviceName": "iPhone 15",
+"platformVersion": "17",
+"isRealMobile": True,
+"app": "lt://APP1234567890",
+#highlight-start
+"accessibility": True,
+"accessibility.autoScan": True,
+#highlight-end
+"accessibility.wcagVersion": "wcag21aa",
 }
 ```
 
 ```js
 const capabilities = {
-  'LT:Options': {
-    platformName: 'Android',
-    deviceName: 'Galaxy S23',
-    platformVersion: '14',
-    isRealMobile: true,
-    app: 'lt://APP1234567890',
-    //highlight-start
-    accessibility: true,
-    'accessibility.autoScan': true,
-    //highlight-end
-    'accessibility.wcagVersion': 'wcag21aa',
-  },
+'LT:Options': {
+platformName: 'Android',
+deviceName: 'Galaxy S23',
+platformVersion: '14',
+isRealMobile: true,
+app: 'lt://APP1234567890',
+//highlight-start
+accessibility: true,
+'accessibility.autoScan': true,
+//highlight-end
+'accessibility.wcagVersion': 'wcag21aa',
+},
 };
 ```
 
@@ -109,9 +109,9 @@ To scan after **every** triggering command, including repeated actions on the sa
 
 ```json
 {
-  "accessibility": true,
-  "accessibility.autoScan": true,
-  "accessibility.intelligentScan": false
+"accessibility": true,
+"accessibility.autoScan": true,
+"accessibility.intelligentScan": false
 }
 ```
 
@@ -123,17 +123,17 @@ caps.setCapability("accessibility.intelligentScan", false);
 
 ```python
 caps = {
-    "accessibility": True,
-    "accessibility.autoScan": True,
-    "accessibility.intelligentScan": False,
+"accessibility": True,
+"accessibility.autoScan": True,
+"accessibility.intelligentScan": False,
 }
 ```
 
 ```js
 const capabilities = {
-  accessibility: true,
-  'accessibility.autoScan': true,
-  'accessibility.intelligentScan': false,
+accessibility: true,
+'accessibility.autoScan': true,
+'accessibility.intelligentScan': false,
 };
 ```
 
@@ -160,7 +160,7 @@ AutoScan fires after a command that can **change what is on the screen**, and on
 
 The scan is taken **after** the command completes, so it captures the screen your app arrived at, not the one it left.
 
-A command that changes the screen only after an asynchronous load, for example a tap that opens a screen whose content arrives over the network, can be scanned before that content is painted. Add an explicit wait after the command, or use the `lambda-accessibility-scan` hook for that screen, if the timing matters. This is the same behaviour as autoScan on web. See [Accessibility FAQ](https://www.testmuai.com/support/docs/accessibility-faq/).
+A command that changes the screen only after an asynchronous load, for example a tap that opens a screen whose content arrives over the network, can be scanned before that content is painted. Add an explicit wait after the command, or use the `lambda-accessibility-scan` hook for that screen, if the timing matters. This is the same behaviour as autoScan on web. See [Accessibility FAQ](/support/docs/accessibility-faq/).
 
 ## Intelligent scan
 
@@ -242,15 +242,15 @@ Plan for longer iOS runs before enabling AutoScan on a large suite. Raise any pe
 
 Every scan AutoScan triggers is **one accessibility scan**, the same as a `lambda-accessibility-scan` call. A screen skipped by intelligent scan is not a scan and is not counted.
 
-Consumption is therefore driven by the number of **distinct screens** your suite reaches, not by the number of commands it runs, as long as intelligent scan is on. Switching it off moves consumption back to one scan per triggering command. See [How scan consumption works](https://www.testmuai.com/support/docs/accessibility-testing/#how-scan-consumption-works).
+Consumption is therefore driven by the number of **distinct screens** your suite reaches, not by the number of commands it runs, as long as intelligent scan is on. Switching it off moves consumption back to one scan per triggering command. See [How scan consumption works](/support/docs/accessibility-testing/#how-scan-consumption-works).
 
 ## Working with other accessibility features
 
 - **Scan configuration.** `accessibility.wcagVersion`, `accessibility.bestPractice`, `accessibility.betaRules` and `accessibility.aiEnabled` apply to every AutoScan-triggered scan in the session, exactly as they do to hook-triggered scans.
-- **Rule and category exclusion.** `accessibility.excludeRules` and `accessibility.excludeRuleCategories` are honoured on every AutoScan trigger. See [Rule and Category Exclusion for Mobile App Accessibility](https://www.testmuai.com/support/docs/accessibility-mobile-rule-exclusion/).
+- **Rule and category exclusion.** `accessibility.excludeRules` and `accessibility.excludeRuleCategories` are honoured on every AutoScan trigger. See [Rule and Category Exclusion for Mobile App Accessibility](/support/docs/accessibility-mobile-rule-exclusion/).
 - **AI-powered rules.** Independent of how the scan was triggered. With `accessibility.aiEnabled` on, AI analysis runs for AutoScan scans as well.
-- **Screen Reader Automation.** AutoScan and [Screen Reader Auto Report](https://www.testmuai.com/support/docs/accessibility-screen-reader-automation-auto-report/) are **mutually exclusive** in a session. A session running the screen reader does not trigger AutoScan rule scans. Run them as two tests if you need both.
-- **Tags.** Tags applied to the session apply to every scan it produces. See [Tag Support for Accessibility Scans](https://www.testmuai.com/support/docs/accessibility-tag-support/).
+- **Screen Reader Automation.** AutoScan and [Screen Reader Auto Report](/support/docs/accessibility-screen-reader-automation-auto-report/) are **mutually exclusive** in a session. A session running the screen reader does not trigger AutoScan rule scans. Run them as two tests if you need both.
+- **Tags.** Tags applied to the session apply to every scan it produces. See [Tag Support for Accessibility Scans](/support/docs/accessibility-tag-support/).
 
 ## What to expect in reports
 
@@ -289,7 +289,7 @@ No. Hook calls keep working in an AutoScan session and run a scan immediately. L
 No. AutoScan is a real-device capability, the same as the rest of mobile app accessibility scanning.
 
 **Does AutoScan work with hybrid apps?**
-No. Accessibility scanning supports **native** Android and iOS apps only. To check embedded web content, test the web application directly with [web Automation](https://www.testmuai.com/support/docs/accessibility-automation-test/) or [Manual Testing (DevTools)](https://www.testmuai.com/support/docs/accessibility-devtools/).
+No. Accessibility scanning supports **native** Android and iOS apps only. To check embedded web content, test the web application directly with [web Automation](/support/docs/accessibility-automation-test/) or [Manual Testing (DevTools)](/support/docs/accessibility-devtools/).
 
 **Can I set the threshold per screen?**
 No. `accessibility.intelligentScanThreshold` is a session-level setting. To force a scan on a specific screen regardless of similarity, call the `lambda-accessibility-scan` hook there.
@@ -302,12 +302,12 @@ No. The rules, the WCAG scoping and the exclusions are the same regardless of wh
 
 ## Related docs
 
-- [Native App Automation Appium (Overview)](https://www.testmuai.com/support/docs/accessibility-native-app-automation-test/)
-- [Scan Configurations via Capabilities (Automation)](https://www.testmuai.com/support/docs/accessibility-automation-scan-configurations/)
-- [Rule and Category Exclusion for Mobile App Accessibility](https://www.testmuai.com/support/docs/accessibility-mobile-rule-exclusion/)
-- [Appium TestNG](https://www.testmuai.com/support/docs/accessibility-appium-testng/)
-- [Appium WebdriverIO](https://www.testmuai.com/support/docs/accessibility-appium-webdriverio/)
-- [Screen Reader Automation: Auto Report](https://www.testmuai.com/support/docs/accessibility-screen-reader-automation-auto-report/)
-- [Automating Accessibility Testing with Selenium](https://www.testmuai.com/support/docs/accessibility-automation-test/)
-- [Tag Support for Accessibility Scans](https://www.testmuai.com/support/docs/accessibility-tag-support/)
-- [Accessibility FAQ](https://www.testmuai.com/support/docs/accessibility-faq/)
+- [Native App Automation Appium (Overview)](/support/docs/accessibility-native-app-automation-test/)
+- [Scan Configurations via Capabilities (Automation)](/support/docs/accessibility-automation-scan-configurations/)
+- [Rule and Category Exclusion for Mobile App Accessibility](/support/docs/accessibility-mobile-rule-exclusion/)
+- [Appium TestNG](/support/docs/accessibility-appium-testng/)
+- [Appium WebdriverIO](/support/docs/accessibility-appium-webdriverio/)
+- [Screen Reader Automation: Auto Report](/support/docs/accessibility-screen-reader-automation-auto-report/)
+- [Automating Accessibility Testing with Selenium](/support/docs/accessibility-automation-test/)
+- [Tag Support for Accessibility Scans](/support/docs/accessibility-tag-support/)
+- [Accessibility FAQ](/support/docs/accessibility-faq/)

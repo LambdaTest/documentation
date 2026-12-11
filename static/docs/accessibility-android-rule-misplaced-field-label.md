@@ -12,7 +12,7 @@ This is a **Beta rule**. Coverage and accuracy may continue to change as it matu
 
 ## What this rule checks
 
-The scanner flags controls whose accessible name contains their visible text but does not begin with it. This is the companion to [Mismatched Label Text](https://www.testmuai.com/support/docs/accessibility-android-rule-mismatched-label-text/): where that rule requires the visible text to appear in the accessible name at all, this one requires it to appear at the start.
+The scanner flags controls whose accessible name contains their visible text but does not begin with it. This is the companion to [Mismatched Label Text](/support/docs/accessibility-android-rule-mismatched-label-text/): where that rule requires the visible text to appear in the accessible name at all, this one requires it to appear at the start.
 
 ## Why it matters
 
@@ -30,6 +30,6 @@ Voice control matches names from the front. Screen reader users also hear extra 
 
 ## Related docs
 
-- [Mismatched Label Text](https://www.testmuai.com/support/docs/accessibility-android-rule-mismatched-label-text/)
-- [Android Rule Repository](https://www.testmuai.com/support/docs/accessibility-android-rule-repository/)
-- [Accessibility Issue Remediation Guide](https://www.testmuai.com/support/docs/accessibility-issue-remediation-guide/)
+- [Mismatched Label Text](/support/docs/accessibility-android-rule-mismatched-label-text/)
+- [Android Rule Repository](/support/docs/accessibility-android-rule-repository/)
+- [Accessibility Issue Remediation Guide](/support/docs/accessibility-issue-remediation-guide/)

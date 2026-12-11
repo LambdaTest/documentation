@@ -2,6 +2,48 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
+cell.textContent.trim());\nconst sorted = [...values].sort((a, b) => a.localeCompare(b));\nconst isSorted = JSON.stringify(values) === JSON.stringify(sorted);\nif (isSorted) {\n  return 'PASS: Table is sorted alphabetically by first column';\n} else {\n  throw new Error('FAIL: Table is not sorted. Got: ' + values.join(', '));\n}"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Copy Text to Clipboard",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "JavaScript",
+        "text": "const text = document.querySelector('.referral-code').textContent;\nawait navigator.clipboard.writeText(text);\nreturn 'Copied to clipboard: ' + text;"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Read Clipboard Content",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "JavaScript",
+        "text": "const clipText = await navigator.clipboard.readText();\nreturn 'Clipboard contains: ' + clipText;"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Read a Local Storage Value",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "JavaScript",
+        "text": "const token = localStorage.getItem('authToken');\nif (token) {\n  return 'Auth token exists: ' + token.substring(0, 20) + '...';\n} else {\n  throw new Error('FAIL: No auth token in localStorage');\n}"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Set a Local Storage Value (Test Setup)",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "JavaScript",
+        "text": "localStorage.setItem('feature_flag_newUI', 'true');\nreturn 'Feature flag set';"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Clear Session Storage (Logout Simulation)",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "JavaScript",
+        "text": "sessionStorage.clear();\nreturn 'Session storage cleared';"
+      }
+    ],
+    "dateModified": "2026-09-09T19:16:50+05:30"
+  }) }}
+/>
+
 KaneAI's natural language engine handles the vast majority of web testing scenarios. However, some interactions require direct DOM manipulation or precise programmatic control that natural language can't reliably express. For these cases, KaneAI provides **JS Snippets**: the ability to execute JavaScript code directly on the page.
 
 This guide is organized by common QA scenario, showing you **when** natural language falls short and **exactly what JS snippet** to use as a workaround.
@@ -40,7 +82,7 @@ React components use synthetic events. Use the native input setter:
 ```javascript
 const dateInput = document.querySelector('input[name="date"]');
 const nativeInputValueSetter = Object.getOwnPropertyDescriptor(
-  window.HTMLInputElement.prototype, 'value'
+window.HTMLInputElement.prototype, 'value'
 ).set;
 nativeInputValueSetter.call(dateInput, '2026-03-15');
 dateInput.dispatchEvent(new Event('input', { bubbles: true }));
@@ -54,7 +96,7 @@ const startDate = document.querySelector('input[name="start"]');
 const endDate = document.querySelector('input[name="end"]');
 
 const setter = Object.getOwnPropertyDescriptor(
-  window.HTMLInputElement.prototype, 'value'
+window.HTMLInputElement.prototype, 'value'
 ).set;
 
 setter.call(startDate, '2026-02-01');
@@ -76,9 +118,9 @@ return 'Date range set: Feb 1 - Feb 28, 2026';
 const title = document.querySelector('h1.page-title').textContent;
 const lowercase = title.toLowerCase();
 if (lowercase === 'welcome to dashboard') {
-  return 'PASS: Title in lowercase matches expected value';
+return 'PASS: Title in lowercase matches expected value';
 } else {
-  throw new Error('FAIL: Got "' + lowercase + '"');
+throw new Error('FAIL: Got "' + lowercase + '"');
 }
 ```
 
@@ -89,9 +131,9 @@ const orderText = document.querySelector('.order-id').textContent;
 // Text is "Order #12345", extract just the number
 const orderId = orderText.replace('Order #', '');
 if (orderId.length === 5 && !isNaN(orderId)) {
-  return 'PASS: Order ID is valid: ' + orderId;
+return 'PASS: Order ID is valid: ' + orderId;
 } else {
-  throw new Error('FAIL: Invalid order ID format: ' + orderId);
+throw new Error('FAIL: Invalid order ID format: ' + orderId);
 }
 ```
 
@@ -101,9 +143,9 @@ if (orderId.length === 5 && !isNaN(orderId)) {
 const actual = document.querySelector('.username').textContent.trim();
 const expected = 'john_doe';
 if (actual === expected) {
-  return 'PASS: Username matches';
+return 'PASS: Username matches';
 } else {
-  throw new Error('FAIL: Expected "' + expected + '", got "' + actual + '"');
+throw new Error('FAIL: Expected "' + expected + '", got "' + actual + '"');
 }
 ```
 
@@ -117,9 +159,9 @@ if (actual === expected) {
 const rows = document.querySelectorAll('table.users-table tbody tr');
 const thirdRowFifthCol = rows[2].querySelectorAll('td')[4].textContent.trim();
 if (thirdRowFifthCol === 'Active') {
-  return 'PASS: 3rd row, 5th column is "Active"';
+return 'PASS: 3rd row, 5th column is "Active"';
 } else {
-  throw new Error('FAIL: Got "' + thirdRowFifthCol + '"');
+throw new Error('FAIL: Got "' + thirdRowFifthCol + '"');
 }
 ```
 
@@ -128,9 +170,9 @@ if (thirdRowFifthCol === 'Active') {
 ```javascript
 const rowCount = document.querySelectorAll('table tbody tr').length;
 if (rowCount === 10) {
-  return 'PASS: Table has 10 rows';
+return 'PASS: Table has 10 rows';
 } else {
-  throw new Error('FAIL: Table has ' + rowCount + ' rows, expected 10');
+throw new Error('FAIL: Table has ' + rowCount + ' rows, expected 10');
 }
 ```
 
@@ -142,9 +184,9 @@ const values = cells.map(cell => cell.textContent.trim());
 const sorted = [...values].sort((a, b) => a.localeCompare(b));
 const isSorted = JSON.stringify(values) === JSON.stringify(sorted);
 if (isSorted) {
-  return 'PASS: Table is sorted alphabetically by first column';
+return 'PASS: Table is sorted alphabetically by first column';
 } else {
-  throw new Error('FAIL: Table is not sorted. Got: ' + values.join(', '));
+throw new Error('FAIL: Table is not sorted. Got: ' + values.join(', '));
 }
 ```
 
@@ -176,9 +218,9 @@ return 'Clipboard contains: ' + clipText;
 ```javascript
 const token = localStorage.getItem('authToken');
 if (token) {
-  return 'Auth token exists: ' + token.substring(0, 20) + '...';
+return 'Auth token exists: ' + token.substring(0, 20) + '...';
 } else {
-  throw new Error('FAIL: No auth token in localStorage');
+throw new Error('FAIL: No auth token in localStorage');
 }
 ```
 

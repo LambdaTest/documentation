@@ -1,6 +1,16 @@
-# Run Stagehand on TestMu AI Browser Cloud
+# Stagehand Integration - TestMu AI Browser Cloud
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
+
+{});\n  await stagehand.close();\n  await client.sessions.release(session.id);\n}"
+      }
+    ],
+    "datePublished": "2026-11-23",
+    "dateModified": "2026-11-23"
+  }) }}
+/>
+
+# Run Stagehand on TestMu AI Browser Cloud
 
 Stagehand drives a browser over the Chrome DevTools Protocol (CDP), so it can work in a TestMu AI Browser Cloud session instead of a Chrome on your machine. Create the session with the TestMu AI Browser SDK, give its CDP URL to Stagehand as `cdpUrl`, and keep your `act()`, `extract()` and `observe()` calls as they are. The run happens in a cloud Chrome, and the session is recorded on the Web Automation Dashboard with its video, console logs and network requests.
 
@@ -12,7 +22,7 @@ Stagehand 4 attaches to a browser differently. Its `localBrowser.connect()` look
 ## Requirements for Running Stagehand on Browser Cloud
 
 - **Node.js 20.19 or later, or 22.12 or later.** Stagehand 3.7.4 declares these versions in its `engines` field.
-- **Your TestMu AI username and access key.** [Launch Your First Browser Session](https://www.testmuai.com/support/docs/launch-first-session/) shows where to find them.
+- **Your TestMu AI username and access key.** [Launch Your First Browser Session](/support/docs/launch-first-session/) shows where to find them.
 - **An API key for the model Stagehand calls.** The example uses `openai/gpt-4.1-mini`, which reads `OPENAI_API_KEY`. To use another provider, change `model` to that provider's `provider/model` name and set its key, for example `ANTHROPIC_API_KEY` for an `anthropic/...` model.
 
 ## Step 1: Install Stagehand 3, Zod and the Browser Cloud SDK
@@ -52,42 +62,42 @@ const client = new Browser();
 // 1. Create a Browser Cloud session. The puppeteer adapter gives
 //    session.websocketUrl as a Chrome DevTools Protocol (CDP) URL.
 const session = await client.sessions.create({
-  adapter: 'puppeteer',
-  lambdatestOptions: {
-    build: 'Stagehand on Browser Cloud',
-    name: 'Search the demo store',
-    'LT:Options': {
-      username: process.env.LT_USERNAME,
-      accessKey: process.env.LT_ACCESS_KEY,
-    },
-  },
+adapter: 'puppeteer',
+lambdatestOptions: {
+build: 'Stagehand on Browser Cloud',
+name: 'Search the demo store',
+'LT:Options': {
+username: process.env.LT_USERNAME,
+accessKey: process.env.LT_ACCESS_KEY,
+},
+},
 });
 
 // 2. Attach Stagehand to the cloud browser instead of launching Chrome.
 //    The URL contains your access key, so never print or log it.
 const stagehand = new Stagehand({
-  env: 'LOCAL',
-  localBrowserLaunchOptions: { cdpUrl: session.websocketUrl },
-  model: 'openai/gpt-4.1-mini',
+env: 'LOCAL',
+localBrowserLaunchOptions: { cdpUrl: session.websocketUrl },
+model: 'openai/gpt-4.1-mini',
 });
 
 try {
-  await stagehand.init();
-  const page = stagehand.context.pages()[0];
-  await page.goto('https://ecommerce-playground.lambdatest.io/');
+await stagehand.init();
+const page = stagehand.context.pages()[0];
+await page.goto('https://ecommerce-playground.lambdatest.io/');
 
-  // 3. act() and extract() work as they do on a local browser.
-  await stagehand.act('type "iPhone" into the search box and press Enter');
-  const { products } = await stagehand.extract(
-    'the names of the first three products in the search results',
-    z.object({ products: z.array(z.string()) }),
-  );
-  console.log(products);
+// 3. act() and extract() work as they do on a local browser.
+await stagehand.act('type "iPhone" into the search box and press Enter');
+const { products } = await stagehand.extract(
+'the names of the first three products in the search results',
+z.object({ products: z.array(z.string()) }),
+);
+console.log(products);
 } finally {
-  // 4. stagehand.close() only disconnects. Browser.close ends the cloud browser.
-  await stagehand.context?.conn.send('Browser.close').catch(() => {});
-  await stagehand.close();
-  await client.sessions.release(session.id);
+// 4. stagehand.close() only disconnects. Browser.close ends the cloud browser.
+await stagehand.context?.conn.send('Browser.close').catch(() => {});
+await stagehand.close();
+await client.sessions.release(session.id);
 }
 ```
 
@@ -108,7 +118,7 @@ The script prints the product names that `extract()` returns. What each part doe
 
 ## Step 4: Watch Each Stagehand Run on the TestMu AI Web Automation Dashboard
 
-Open the [Web Automation Dashboard](https://automation.lambdatest.com/logs/) and look for the build name you set, `Stagehand on Browser Cloud` in the example. The session holds the video of the run, the console logs and the network requests, so you can see which page Stagehand was on when an `act()` call failed. [Replay and Debug Sessions](https://www.testmuai.com/support/docs/browser-cloud-debugging/) covers what each view shows.
+Open the [Web Automation Dashboard](https://automation.lambdatest.com/logs/) and look for the build name you set, `Stagehand on Browser Cloud` in the example. The session holds the video of the run, the console logs and the network requests, so you can see which page Stagehand was on when an `act()` call failed. [Replay and Debug Sessions](/support/docs/browser-cloud-debugging/) covers what each view shows.
 
 ## Browser Cloud Session Options That Apply When Stagehand Connects
 
@@ -116,11 +126,11 @@ Stagehand connects to the session URL directly, without the SDK's Puppeteer adap
 
 | Option in `sessions.create()` | Applies with Stagehand | Reason |
 |---|---|---|
-| `tunnel`, `tunnelName` | Yes | Written into the session capabilities. See [Access Localhost and Internal Networks](https://www.testmuai.com/support/docs/browser-cloud-tunnel/). |
+| `tunnel`, `tunnelName` | Yes | Written into the session capabilities. See [Access Localhost and Internal Networks](/support/docs/browser-cloud-tunnel/). |
 | `geoLocation`, `region` | Yes | Written into the session capabilities. |
 | `dimensions` | Yes | Sent as the session resolution. |
 | `headless` | Yes | Written into the session capabilities. |
-| `extensionIds` | Yes | Loaded through the `lambda:loadExtension` capability. See [Load Chrome Extensions](https://www.testmuai.com/support/docs/browser-cloud-extensions/). |
+| `extensionIds` | Yes | Loaded through the `lambda:loadExtension` capability. See [Load Chrome Extensions](/support/docs/browser-cloud-extensions/). |
 | `stealthConfig` | No | The SDK applies stealth settings inside its own Puppeteer and Playwright adapters. |
 | `profileId` | No | The SDK adapters load and save profiles on the page they open. |
 
@@ -140,7 +150,7 @@ Install Stagehand 3 with `npm install @browserbasehq/stagehand@3` and use the `n
 
 ## Related Guides
 
-- [Connect to a Session](https://www.testmuai.com/support/docs/connect-to-session/): drive Browser Cloud sessions with Puppeteer, Playwright or Selenium through the SDK adapters.
-- [Run Kane CLI Tests on Browser Cloud](https://www.testmuai.com/support/docs/browser-cloud-kane-cli/): point Kane CLI at a Browser Cloud session with `--ws-endpoint`.
-- [Run Web Automation Tests With CDP](https://www.testmuai.com/support/docs/run-tests-with-chrome-devtools-protocol/): build a CDP URL by hand and set the session capabilities yourself.
-- [Configure Session Options](https://www.testmuai.com/support/docs/browser-cloud-session-configuration/): every option `sessions.create()` accepts.
+- [Connect to a Session](/support/docs/connect-to-session/): drive Browser Cloud sessions with Puppeteer, Playwright or Selenium through the SDK adapters.
+- [Run Kane CLI Tests on Browser Cloud](/support/docs/browser-cloud-kane-cli/): point Kane CLI at a Browser Cloud session with `--ws-endpoint`.
+- [Run Web Automation Tests With CDP](/support/docs/run-tests-with-chrome-devtools-protocol/): build a CDP URL by hand and set the session capabilities yourself.
+- [Configure Session Options](/support/docs/browser-cloud-session-configuration/): every option `sessions.create()` accepts.

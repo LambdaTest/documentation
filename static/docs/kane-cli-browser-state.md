@@ -46,7 +46,7 @@ Clear the clipboard
 
 ## Verifying state
 
-Each of these has a matching assertion family. See [Cookies](https://www.testmuai.com/support/docs/kane-cli-checkpoint-devtools-cookies/), [localStorage](https://www.testmuai.com/support/docs/kane-cli-checkpoint-devtools-localstorage/), and [Clipboard](https://www.testmuai.com/support/docs/kane-cli-checkpoint-devtools-clipboard/):
+Each of these has a matching assertion family. See [Cookies](/support/docs/kane-cli-checkpoint-devtools-cookies/), [localStorage](/support/docs/kane-cli-checkpoint-devtools-localstorage/), and [Clipboard](/support/docs/kane-cli-checkpoint-devtools-clipboard/):
 
 ```
 Set a cookie named session with value abc123, reload, and verify the page shows you as logged in

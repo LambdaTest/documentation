@@ -59,7 +59,7 @@ Click **Generate Scenarios** to confirm.
 - On the **Validation Results** tab, check which of the scenario's success criteria the call met or missed.
 - If a call failed but its conversation metrics look fine, check the **MOS** badge. A call's pass or fail can be based on the metrics, on the mean opinion score of the call audio, or on both.
 
-For what each metric measures and its default targets, see the [phone agent metrics](https://www.testmuai.com/support/docs/phone-agent/#metrics).
+For what each metric measures and its default targets, see the [phone agent metrics](/support/docs/phone-agent/#metrics).
 
 ## Pre-Evaluation: Live Test Calls
 
@@ -77,11 +77,11 @@ In pre-evaluation, the platform simulates customers calling your voice agent, th
 
 **Call Execution and Monitoring.** Initiate live test calls, track status in real time, watch a live duration counter, and terminate a call in progress.
 
-**Custom Metrics.** Define plain-language checks for your own business rules. Each check is graded Yes / No or on a 0 to 100 rating from the call transcript and returns an explanation, a quote as evidence, and timestamps. See [custom metrics for phone agents](https://www.testmuai.com/support/docs/agent-features-and-metrics/#custom-metrics).
+**Custom Metrics.** Define plain-language checks for your own business rules. Each check is graded Yes / No or on a 0 to 100 rating from the call transcript and returns an explanation, a quote as evidence, and timestamps. See [custom metrics for phone agents](/support/docs/agent-features-and-metrics/#custom-metrics).
 
-**Voice Platform Integrations.** For agents on ElevenLabs, Retell, or Vapi, connect the platform in the **Integrations** tab to import the agent's prompt and tool catalog and to mark each expected tool **Called** or **Not Called** after every test call. See the integration setup for [ElevenLabs](https://www.testmuai.com/support/docs/test-elevenlabs-agents/), [Retell](https://www.testmuai.com/support/docs/test-retell-agents/), or [Vapi](https://www.testmuai.com/support/docs/test-vapi-agents/). For Salesforce Agentforce voice agents, see the [Agentforce integration](https://www.testmuai.com/support/docs/test-agentforce-agents/#agentforce-integration). [Amazon Connect agents (Amazon Q in Connect)](https://www.testmuai.com/support/docs/test-amazon-connect-bots/) and [Cartesia Managed Agents](https://www.testmuai.com/support/docs/test-cartesia-agents/) connect from the same tab: their prompt and tools are imported, and their tool calls are checked against the scenario after each call. On Amazon Connect, tool calls can take up to a minute after hangup to appear. Cartesia Line SDK agents are not supported.
+**Voice Platform Integrations.** For agents on ElevenLabs, Retell, or Vapi, connect the platform in the **Integrations** tab to import the agent's prompt and tool catalog and to mark each expected tool **Called** or **Not Called** after every test call. See the integration setup for [ElevenLabs](/support/docs/test-elevenlabs-agents/), [Retell](/support/docs/test-retell-agents/), or [Vapi](/support/docs/test-vapi-agents/). For Salesforce Agentforce voice agents, see the [Agentforce integration](/support/docs/test-agentforce-agents/#agentforce-integration). [Amazon Connect agents (Amazon Q in Connect)](/support/docs/test-amazon-connect-bots/) and [Cartesia Managed Agents](/support/docs/test-cartesia-agents/) connect from the same tab: their prompt and tools are imported, and their tool calls are checked against the scenario after each call. On Amazon Connect, tool calls can take up to a minute after hangup to appear. Cartesia Line SDK agents are not supported.
 
-**Performance Testing.** Hold a target number of concurrent calls to your agent and see where response latency and reliability degrade as load rises. See [phone agent performance testing](https://www.testmuai.com/support/docs/phone-agent/#performance-testing).
+**Performance Testing.** Hold a target number of concurrent calls to your agent and see where response latency and reliability degrade as load rises. See [phone agent performance testing](/support/docs/phone-agent/#performance-testing).
 
 ## Post-Evaluation: Recording Analysis
 
@@ -103,14 +103,14 @@ In post-evaluation, you upload recordings from real production calls and score t
 
 Inbound calls are scored on the same 42 metrics as every phone agent, grouped under six questions: is it fast, does it sound good, does it hold a good conversation, does it get the facts right, does it get the job done, and is it safe. They range from Time to Connect and Average Latency to Mean opinion score, First call resolution, and PII protection.
 
-For what each metric measures, how it is produced, and its default targets and ratings, see the [phone agent metrics](https://www.testmuai.com/support/docs/phone-agent/#metrics).
+For what each metric measures, how it is produced, and its default targets and ratings, see the [phone agent metrics](/support/docs/phone-agent/#metrics).
 
 ## Related TestMu AI Guides
 
-- See the [phone agent testing overview](https://www.testmuai.com/support/docs/phone-agent/) for both testing modes.
-- See the [full list of phone agent metrics](https://www.testmuai.com/support/docs/phone-agent/#metrics) with their default targets and ratings.
-- See how to [test an outbound phone agent](https://www.testmuai.com/support/docs/outbound-phone-agent/).
-- See how to [run these tests from the terminal](https://www.testmuai.com/support/docs/agent-testing-cli/) with the A2A CLI.
-- See how to [grade your own business rules with custom metrics](https://www.testmuai.com/support/docs/agent-features-and-metrics/#custom-metrics).
-- See how to connect [ElevenLabs](https://www.testmuai.com/support/docs/test-elevenlabs-agents/), [Retell](https://www.testmuai.com/support/docs/test-retell-agents/), [Vapi](https://www.testmuai.com/support/docs/test-vapi-agents/), or [Salesforce Agentforce](https://www.testmuai.com/support/docs/test-agentforce-agents/#agentforce-integration) agents for tool call validation.
-- See how to [load test a phone agent](https://www.testmuai.com/support/docs/phone-agent/#performance-testing) with concurrent calls.
+- See the [phone agent testing overview](/support/docs/phone-agent/) for both testing modes.
+- See the [full list of phone agent metrics](/support/docs/phone-agent/#metrics) with their default targets and ratings.
+- See how to [test an outbound phone agent](/support/docs/outbound-phone-agent/).
+- See how to [run these tests from the terminal](/support/docs/agent-testing-cli/) with the A2A CLI.
+- See how to [grade your own business rules with custom metrics](/support/docs/agent-features-and-metrics/#custom-metrics).
+- See how to connect [ElevenLabs](/support/docs/test-elevenlabs-agents/), [Retell](/support/docs/test-retell-agents/), [Vapi](/support/docs/test-vapi-agents/), or [Salesforce Agentforce](/support/docs/test-agentforce-agents/#agentforce-integration) agents for tool call validation.
+- See how to [load test a phone agent](/support/docs/phone-agent/#performance-testing) with concurrent calls.

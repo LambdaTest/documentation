@@ -2,12 +2,6 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-Web applications often have dynamic elements that can cause unnecessary noise in your visual testing. Take a social media platform, for instance. The number of unread notifications displayed might change with each test run. While these variations are expected, you don't necessarily want them to trigger alerts as potential regressions.
-
-The SmartUI Annotation tool allows you to interact directly with your screenshots through detailed annotations. You can draw over screenshots, define regions with boxes, and choose to ignore or select these regions for current and future comparisons. With advanced features like **Ignore Colors**, **Floating Regions**, **Layout Regions**, **Select Ignore**, and **Element Based Anchoring** for multi-page PDFs, you can handle even the most complex dynamic content scenarios.
-
-By utilizing ignored/selected regions, you can keep your test results focused on the truly important changes, streamlining your workflow and saving you time from chasing irrelevant discrepancies.
-
 ## Quick Start
 
 ### Accessing the Annotation Tool
@@ -158,7 +152,7 @@ Ignoring color differences in a themed navigation bar while testing its structur
 
 **Layout Region** compares a single area for structure only. Inside the region SmartUI reports elements that were added, removed, or moved, while text, values, and colors inside those elements are not compared. Everything outside the region keeps the build's normal comparison mode.
 
-This sits between Ignore Region, which drops the area from validation completely, and [Layout Comparison](https://www.testmuai.com/support/docs/smartui-layout-testing/), which applies structure-only matching to the whole capture.
+This sits between Ignore Region, which drops the area from validation completely, and [Layout Comparison](/support/docs/smartui-layout-testing/), which applies structure-only matching to the whole capture.
 
 **When to Use**
 
@@ -181,13 +175,13 @@ This sits between Ignore Region, which drops the area from validation completely
 
 > **Note:** The Layout Region option is available for web captures and PDF comparisons. It is not offered for real device tests, app SDK tests, Storybook projects, Figma projects, or single image uploads through the API.
 
-> **Important:** On **web** comparisons this works only when the DOM was recorded at capture time. SmartUI CLI and SDK captures record it automatically. Captures taken inside an automation session need DOM recording enabled for your organization, and builds made from an uploaded image never carry a DOM. When it is missing the region quietly behaves like an Ignore Region. See [DOM Recording Requirement](https://www.testmuai.com/support/docs/smartui-layout-regions/#dom-recording-requirement-for-web-comparisons). PDF comparisons are not affected.
+> **Important:** On **web** comparisons this works only when the DOM was recorded at capture time. SmartUI CLI and SDK captures record it automatically. Captures taken inside an automation session need DOM recording enabled for your organization, and builds made from an uploaded image never carry a DOM. When it is missing the region quietly behaves like an Ignore Region. See [DOM Recording Requirement](/support/docs/smartui-layout-regions/#dom-recording-requirement-for-web-comparisons). PDF comparisons are not affected.
 
 **Example**
 
 Validating that an order summary table still has all of its rows and columns, while the order numbers and timestamps inside it change on every run.
 
-See [Layout Regions](https://www.testmuai.com/support/docs/smartui-layout-regions/) for how the matching works and what it does not catch.
+See [Layout Regions](/support/docs/smartui-layout-regions/) for how the matching works and what it does not catch.
 
 ## Advanced: Select Ignore
 
@@ -245,7 +239,7 @@ This is useful when you already know an area is dynamic at the moment you establ
 
 **What Happens:** The region is stored against the baseline screenshot and is applied in every consecutive build that is compared against that baseline. Regions that are not marked as baseline regions continue to behave exactly as before and apply only from the build on which you drew them.
 
-> **Note:** Baseline Regions and the [per-region **Apply to all variants**](https://www.testmuai.com/support/docs/smartui-draw-on-ui/#applying-annotations) scope are independent. A baseline region controls the builds a region applies to (from the baseline forward), while the variant scope controls the browser and viewport combinations a region is copied to.
+> **Note:** Baseline Regions and the [per-region **Apply to all variants**](/support/docs/smartui-draw-on-ui/#applying-annotations) scope are independent. A baseline region controls the builds a region applies to (from the baseline forward), while the variant scope controls the browser and viewport combinations a region is copied to.
 
 > **Tip:** Use a baseline region for content you already know is dynamic before the first comparison ever runs. For areas you discover later while reviewing a comparison, a normal region on that build is the simpler choice.
 
@@ -287,7 +281,7 @@ For a 40-page statement, that is 40 manual regions to place and re-place. Teams 
 
 ### How to Use
 
-**Step 1:** Open a PDF comparison in an [Omni project](https://www.testmuai.com/support/docs/smartui-omni-projects/) and click on the **Actions** button (annotation icon) to open the annotation tool.
+**Step 1:** Open a PDF comparison in an [Omni project](/support/docs/smartui-omni-projects/) and click on the **Actions** button (annotation icon) to open the annotation tool.
 
 > **Note:** Element based anchoring, and page level region propagation generally, are available on PDF comparisons in **Omni projects**. In a standard PDF project the region settings panel offers the region types only, and a region applies to the page it was drawn on.
 
@@ -325,11 +319,11 @@ Regions propagate on both PDF and website comparisons, but the axis they propaga
 
 **On a PDF**, the same document flows across many pages, so the same element lands at a different position on each one. This is what element based anchoring is for: tick the checkbox, set a search area, and the region is placed on the anchored content page by page.
 
-**On a website or app screenshot**, a region propagates across the browser and viewport variants of that screenshot instead. Draw the region, choose [**Apply to all variants**](https://www.testmuai.com/support/docs/smartui-draw-on-ui/#applying-annotations), and it is copied to every browser and viewport combination for that screenshot. Each region carries its own scope, so applying one region to all variants leaves your other annotations untouched.
+**On a website or app screenshot**, a region propagates across the browser and viewport variants of that screenshot instead. Draw the region, choose [**Apply to all variants**](/support/docs/smartui-draw-on-ui/#applying-annotations), and it is copied to every browser and viewport combination for that screenshot. Each region carries its own scope, so applying one region to all variants leaves your other annotations untouched.
 
 > **Tip:** If you are annotating a multi-page PDF, reach for **Apply to all the pages of this PDF** with **Element based anchoring**. If you are annotating a website across Chrome, Firefox and Safari or across desktop and mobile viewports, reach for **Apply to all variants**.
 
-> **Note:** In an [Omni project](https://www.testmuai.com/support/docs/smartui-omni-projects/), where PDF, website, app, Figma, Storybook and image sources all co-exist in one project, both propagation controls are available in the same place. The one you see for a given comparison follows the source of the screenshot you are annotating: PDF artifacts offer **Apply to all the pages of this PDF** together with **Element based anchoring**, and website and app artifacts offer **Apply to all variants**.
+> **Note:** In an [Omni project](/support/docs/smartui-omni-projects/), where PDF, website, app, Figma, Storybook and image sources all co-exist in one project, both propagation controls are available in the same place. The one you see for a given comparison follows the source of the screenshot you are annotating: PDF artifacts offer **Apply to all the pages of this PDF** together with **Element based anchoring**, and website and app artifacts offer **Apply to all variants**.
 
 ### Example
 
@@ -492,17 +486,17 @@ Follow these best practices to get the most out of the annotation tool:
 
 **Solutions:**
 - This is expected for content only changes. A layout region reports elements that were added, removed, or moved, not text or value changes
-- On a web comparison, confirm the DOM was recorded for the build. Without it the region can only behave like an ignore region. See [DOM Recording Requirement](https://www.testmuai.com/support/docs/smartui-layout-regions/#dom-recording-requirement-for-web-comparisons)
+- On a web comparison, confirm the DOM was recorded for the build. Without it the region can only behave like an ignore region. See [DOM Recording Requirement](/support/docs/smartui-layout-regions/#dom-recording-requirement-for-web-comparisons)
 - Verify the region covers the elements you expect. An element belongs to the region when its center falls inside the box
 - Reduce very large regions. A region drawn over an element heavy page falls back to plain ignore behavior
-- See [Layout Regions](https://www.testmuai.com/support/docs/smartui-layout-regions/) for the full behavior and limitations
+- See [Layout Regions](/support/docs/smartui-layout-regions/) for the full behavior and limitations
 
-For more comprehensive troubleshooting, refer to the [SmartUI Troubleshooting Guide](https://www.testmuai.com/support/docs/smartui-troubleshooting-guide).
+For more comprehensive troubleshooting, refer to the [SmartUI Troubleshooting Guide](/support/docs/smartui-troubleshooting-guide).
 
 ## Additional Resources
 
-- [Layout Regions](https://www.testmuai.com/support/docs/smartui-layout-regions/) - Compare a single area for structure only
-- [SmartUI Project Settings](https://www.testmuai.com/support/docs/smartui-project-settings) - Configure comparison settings
-- [Handling Dynamic Data](https://www.testmuai.com/support/docs/smartui-handle-dynamic-data) - Code-based solutions for dynamic content
-- [Smart Ignore](https://www.testmuai.com/support/docs/smartui-smartignore) - Automatic layout shift handling
-- [Troubleshooting Guide](https://www.testmuai.com/support/docs/smartui-troubleshooting-guide) - Comprehensive issue resolution
+- [Layout Regions](/support/docs/smartui-layout-regions/) - Compare a single area for structure only
+- [SmartUI Project Settings](/support/docs/smartui-project-settings) - Configure comparison settings
+- [Handling Dynamic Data](/support/docs/smartui-handle-dynamic-data) - Code-based solutions for dynamic content
+- [Smart Ignore](/support/docs/smartui-smartignore) - Automatic layout shift handling
+- [Troubleshooting Guide](/support/docs/smartui-troubleshooting-guide) - Comprehensive issue resolution

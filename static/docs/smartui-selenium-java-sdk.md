@@ -2,6 +2,174 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
+\n    lambdatest-java-sdk<\/artifactId>\n    1.0.23<\/version>\n<\/dependency>"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Step 3: Install the Dependencies",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Shell",
+        "text": "npm install @lambdatest/smartui-cli"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Step 3: Install the Dependencies",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Shell",
+        "text": "mvn clean compile"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Step 4: Configure your Project Token",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Shell",
+        "text": "export PROJECT_TOKEN=\"123456#1234abcd-****-****-****-************\""
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Step 4: Configure your Project Token",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Shell",
+        "text": "set PROJECT_TOKEN=\"123456#1234abcd-****-****-****-************\""
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Step 4: Configure your Project Token",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "PowerShell",
+        "text": "$env:PROJECT_TOKEN=123456#1234abcd-****-****-****-************\""
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "To generate the configuration file, please execute the following command",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Shell",
+        "text": "npx smartui config:create .smartui.json"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Code sample 9",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "text": ":::info Advanced options in SmartUI configuration\n- For capturing fullpage or viewport screenshots, please refer to this [documentation](/docs/smartui-sdk-config-options/#12-viewports)\n- For the list of available mobile viewports, please refer to this [documentation](/docs/smartui-sdk-config-options/#list-of-supported-device-viewports)\n- For more information about SmartUI config global options, please refer to this [documentation](/docs/smartui-sdk-config-options/#3-global-options-optional).\n:::\n\n### **Step 6:** Adding SmartUI function to take screenshot\n\n- You can incorporate SmartUI into your custom `Selenium` automation test (any platform) script by adding the `smartuiSnapshot` function in the required segment of selenium script of which we would like to take the screenshot, as shown below:\n\n```java\n //Importing the lambdatest-java SDK\n\n//Rest of your code here\n\n@Test\n    public void basicTest() throws Exception {\n        String spanText;\n        System.out.println(\"Loading URL\");\n\n        driver.get(\"\");\n\n        SmartUISnapshot.smartuiSnapshot(driver, \"\");\n\n        Thread.sleep(5000);\n        Thread.sleep(1000);\n        System.out.println(\"TestFinished\");\n\n    }\n"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Step 7: Execute the Tests on SmartUI Cloud",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Shell",
+        "text": "npx smartui --config .smartui.json exec -- mvn test -D suite=\"sdk-cloud.xml\""
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Handling Dynamic Data in SmartUI SDK ****",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "text": "\n<\/TabItem>\n\n\n```java title=\"This is a sample for your configuration for Java to ignore by Class\"\nList cssclass = Arrays.asList(\"\");\nMap options = new HashMap<>();\nMap> ignore = new HashMap<>();\nignore.put(\"class\", cssclass);\noptions.put(\"ignoreDOM\", ignore);\n\ndriver.get(\"Required URL\");\nSmartUISnapshot.smartuiSnapshot(driver, \"Screenshot Name\", options);"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Code sample 12",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "text": "\n<\/TabItem>\n\n\n\n```java title=\"This is a sample for your configuration for Java to ignore by CSS Selector\"\nList selector = Arrays.asList(\"\");\nMap options = new HashMap<>();\nMap> ignore = new HashMap<>();\nignore.put(\"cssSelector\", selector);\noptions.put(\"ignoreDOM\", ignore);\n\ndriver.get(\"Required URL\");\nSmartUISnapshot.smartuiSnapshot(driver, \"Screenshot Name\", options);"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Code sample 13",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "text": "\n<\/TabItem>\n\n\n```java title=\"This is a sample for your configuration for Java to select by Class\"\nList cssclass = Arrays.asList(\"\");\nMap options = new HashMap<>();\nMap> select = new HashMap<>();\nselect.put(\"class\", cssclass);\noptions.put(\"selectDOM\", select);\n\ndriver.get(\"Required URL\");\nSmartUISnapshot.smartuiSnapshot(driver, \"Screenshot Name\", options);"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Code sample 14",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "text": "\n<\/TabItem>\n\n\n\n```java title=\"This is a sample for your webhook configuration for Java to select by CSS Selector\"\nList selector = Arrays.asList(\"\");\nMap options = new HashMap<>();\nMap> select = new HashMap<>();\nselect.put(\"cssSelector\", selector);\noptions.put(\"selectDOM\", select);\n\ndriver.get(\"Required URL\");\nSmartUISnapshot.smartuiSnapshot(driver, \"Screenshot Name\", options);"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "For capturing the screenshot of a specific element",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "text": "\n<\/TabItem>\n\n\n```java title=\"This is a sample for your configuration for Java to capture an element by Class\"\nHashMap options = new HashMap<>();\nHashMap locator = new HashMap<>();\noptions.put(\"element\", locator);\nlocator.put(\"class\", \"Required Class\");\ndriver.get(\"Required URL\");\nSmartUISnapshot.smartuiSnapshot(driver, \"Screenshot Name\", options);"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Code sample 16",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "text": "\n<\/TabItem>\n\n\n\n```java title=\"This is a sample for your configuration for Java to capture an element by CSS Selector\"\nHashMap options = new HashMap<>();\nHashMap locator = new HashMap<>();\noptions.put(\"element\", locator);\nlocator.put(\"cssSelector\", \"Required Selector\");\ndriver.get(\"Required URL\");\nSmartUISnapshot.smartuiSnapshot(driver, \"Screenshot Name\", options);"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Code sample 17",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "text": "<\/TabItem>\n\n<\/Tabs>\n\n## For capturing interactive lazy loading elements\n\nIf you encounter difficulties loading interactive elements that appear on scroll in full-page screenshots, consider functionally incorporating a full-page scroll into your script before capturing the screenshot. This approach ensures the elements load first, facilitating the screenshot processing.\n\n```java Example for scrolling to bottom for lazy elements\n//Rest of your code here\n\n@Test\npublic void basicTest() throws Exception {\n    System.out.println(\"Loading Url\");\n    driver.get(\"Required URL\");\n    quickScrollToBottom();\n\n    SmartUISnapshot.smartuiSnapshot(driver, \"Screenshot Name\");\n    Thread.sleep(5000); // wait for 5 seconds\n    System.out.println(\"Test Finished\");\n}\n\npublic void quickScrollToBottom() throws InterruptedException {\n    long lastHeight = ((Number) ((JavascriptExecutor) driver).executeScript(\"return document.body.scrollHeight\")).longValue();\n    while (true) {\n        ((JavascriptExecutor) driver).executeScript(\"window.scrollTo(0, document.body.scrollHeight);\");\n        Thread.sleep(2000);\n\n        long newHeight = ((Number) ((JavascriptExecutor) driver).executeScript(\"return document.body.scrollHeight\")).longValue();\n        if (newHeight == lastHeight) {\n            break;\n        }\n        lastHeight = newHeight;\n    }\n    ((JavascriptExecutor) driver).executeScript(\"window.scrollTo(0, 0);\");\n    Thread.sleep(1000); // wait for 1 second\n}\n\n@AfterMethod\npublic void tearDown() {\n    if (driver != null) {\n        driver.quit();\n    }\n}\n}"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Best Practices",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Java",
+        "text": "SmartUISnapshot.smartuiSnapshot(driver, \"HomePage-Header\");\nSmartUISnapshot.smartuiSnapshot(driver, \"ProductPage-MainContent\");"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Best Practices",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Java",
+        "text": "driver.get(\"https://example.com\");\nWebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));\nwait.until(ExpectedConditions.presenceOfElementLocated(By.id(\"main-content\")));\nSmartUISnapshot.smartuiSnapshot(driver, \"Page Loaded\");"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Verify PROJECT_TOKEN is set correctly",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Shell",
+        "text": "   echo $PROJECT_TOKEN"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Verify SmartUI CLI is installed",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Shell",
+        "text": "   npx smartui --version"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Add explicit waits before screenshots",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Java",
+        "text": "   WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));\n   wait.until(ExpectedConditions.presenceOfElementLocated(By.id(\"content\")));"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Enable JavaScript in configuration",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "JSON",
+        "text": "   {\n     \"enableJavaScript\": true\n   }"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Try different port if default is in use",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Shell",
+        "text": "   npx smartui exec -P 5000 -- "
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Clear Maven cache",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Shell",
+        "text": "   mvn clean"
+      }
+    ],
+    "dateModified": "2026-09-09T19:10:37+05:30"
+  }) }}
+/>
+
 = v4.x.x, upgrade your Node.js version to v20.3 or above.",
           "url": "https://www.testmuai.com/support/docs/smartui-selenium-java-sdk/#step-3-install-the-dependencies"
         },
@@ -77,9 +245,9 @@ git clone https://github.com/LambdaTest/smartui-java-testng-sample
 
 ```xml
 <dependency>
-    <groupId>io.github.lambdatest</groupId>
-    <artifactId>lambdatest-java-sdk</artifactId>
-    <version>1.0.23</version>
+<groupId>io.github.lambdatest</groupId>
+<artifactId>lambdatest-java-sdk</artifactId>
+<version>1.0.23</version>
 </dependency>
 ```
 
@@ -127,37 +295,37 @@ Once, the configuration file will be created, you will be seeing the default con
 
 ```json title="/smartui-sdk-project/.smartui.json"
 {
-  "web": {
-    "browsers": [
-      "chrome",
-      "firefox",
-      "safari",
-      "edge"
-    ],
-    "viewports": [
-      [
-        1920
-      ],
-      [
-        1366
-      ],
-      [
-        1028
-      ]
-    ] // Full Page screenshots are captured by default for web viewports
-  },
-  "mobile": {
-    "devices": [
-      "iPhone 14",  //iPhone 14 viewport
-      "Galaxy S24"  //Galaxy S24 viewport
-    ],
-    "fullPage": true, //Full Page is true by default for mobile viewports
-    "orientation": "portrait" //Change to "landscape" for landscape snapshot
-  },
-  "waitForTimeout": 1000, //Optional (Should only be used in case lazy-loading/async components are present)
-  "waitForPageRender": 50000, //Optional (Should only be used in case of websites which take more than 30s to load)
-  "enableJavaScript": false, //Enable javascript for all the screenshots of the project
-  "allowedHostnames": [] //Additional hostnames to capture assets from
+"web": {
+"browsers": [
+"chrome",
+"firefox",
+"safari",
+"edge"
+],
+"viewports": [
+[
+1920
+],
+[
+1366
+],
+[
+1028
+]
+] // Full Page screenshots are captured by default for web viewports
+},
+"mobile": {
+"devices": [
+"iPhone 14",  //iPhone 14 viewport
+"Galaxy S24"  //Galaxy S24 viewport
+],
+"fullPage": true, //Full Page is true by default for mobile viewports
+"orientation": "portrait" //Change to "landscape" for landscape snapshot
+},
+"waitForTimeout": 1000, //Optional (Should only be used in case lazy-loading/async components are present)
+"waitForPageRender": 50000, //Optional (Should only be used in case of websites which take more than 30s to load)
+"enableJavaScript": false, //Enable javascript for all the screenshots of the project
+"allowedHostnames": [] //Additional hostnames to capture assets from
 }
 ```
 **Advanced options in SmartUI configuration**
@@ -170,24 +338,24 @@ Once, the configuration file will be created, you will be seeing the default con
 - You can incorporate SmartUI into your custom `Selenium` automation test (any platform) script by adding the `smartuiSnapshot` function in the required segment of selenium script of which we would like to take the screenshot, as shown below:
 
 ```java
- //Importing the lambdatest-java SDK
+//Importing the lambdatest-java SDK
 
 //Rest of your code here
 
 @Test
-    public void basicTest() throws Exception {
-        String spanText;
-        System.out.println("Loading URL");
+public void basicTest() throws Exception {
+String spanText;
+System.out.println("Loading URL");
 
-        driver.get("<Required URL>");
+driver.get("<Required URL>");
 
-        SmartUISnapshot.smartuiSnapshot(driver, "<Screenshot Name>");
+SmartUISnapshot.smartuiSnapshot(driver, "<Screenshot Name>");
 
-        Thread.sleep(5000);
-        Thread.sleep(1000);
-        System.out.println("TestFinished");
+Thread.sleep(5000);
+Thread.sleep(1000);
+System.out.println("TestFinished");
 
-    }
+}
 
 ```
 
@@ -368,36 +536,36 @@ If you encounter difficulties loading interactive elements that appear on scroll
 
 @Test
 public void basicTest() throws Exception {
-    System.out.println("Loading Url");
-    driver.get("Required URL");
-    quickScrollToBottom();
+System.out.println("Loading Url");
+driver.get("Required URL");
+quickScrollToBottom();
 
-    SmartUISnapshot.smartuiSnapshot(driver, "Screenshot Name");
-    Thread.sleep(5000); // wait for 5 seconds
-    System.out.println("Test Finished");
+SmartUISnapshot.smartuiSnapshot(driver, "Screenshot Name");
+Thread.sleep(5000); // wait for 5 seconds
+System.out.println("Test Finished");
 }
 
 public void quickScrollToBottom() throws InterruptedException {
-    long lastHeight = ((Number) ((JavascriptExecutor) driver).executeScript("return document.body.scrollHeight")).longValue();
-    while (true) {
-        ((JavascriptExecutor) driver).executeScript("window.scrollTo(0, document.body.scrollHeight);");
-        Thread.sleep(2000);
+long lastHeight = ((Number) ((JavascriptExecutor) driver).executeScript("return document.body.scrollHeight")).longValue();
+while (true) {
+((JavascriptExecutor) driver).executeScript("window.scrollTo(0, document.body.scrollHeight);");
+Thread.sleep(2000);
 
-        long newHeight = ((Number) ((JavascriptExecutor) driver).executeScript("return document.body.scrollHeight")).longValue();
-        if (newHeight == lastHeight) {
-            break;
-        }
-        lastHeight = newHeight;
-    }
-    ((JavascriptExecutor) driver).executeScript("window.scrollTo(0, 0);");
-    Thread.sleep(1000); // wait for 1 second
+long newHeight = ((Number) ((JavascriptExecutor) driver).executeScript("return document.body.scrollHeight")).longValue();
+if (newHeight == lastHeight) {
+break;
+}
+lastHeight = newHeight;
+}
+((JavascriptExecutor) driver).executeScript("window.scrollTo(0, 0);");
+Thread.sleep(1000); // wait for 1 second
 }
 
 @AfterMethod
 public void tearDown() {
-    if (driver != null) {
-        driver.quit();
-    }
+if (driver != null) {
+driver.quit();
+}
 }
 }
 ```
@@ -513,7 +681,7 @@ wait.until(ExpectedConditions.presenceOfElementLocated(By.id(content")));
 2. Enable JavaScript in configuration:
 ```json
 {
-  "enableJavaScript": true
+"enableJavaScript": true
 }
 ```
 
@@ -577,18 +745,18 @@ mvn clean
 
 If you encounter issues not covered here:
 
-- Review the [Comprehensive Troubleshooting Guide](https://www.testmuai.com/support/docs/smartui-troubleshooting-guide) for detailed solutions
-- Check [SmartUI Configuration Options](https://www.testmuai.com/support/docs/smartui-sdk-config-options) documentation
-- See [Handling Dynamic Data](https://www.testmuai.com/support/docs/smartui-handle-dynamic-data) for dynamic content issues
+- Review the [Comprehensive Troubleshooting Guide](/support/docs/smartui-troubleshooting-guide) for detailed solutions
+- Check [SmartUI Configuration Options](/support/docs/smartui-sdk-config-options) documentation
+- See [Handling Dynamic Data](/support/docs/smartui-handle-dynamic-data) for dynamic content issues
 - Visit [TestMu AI Support](https://www.testmuai.com/support/docs/) for additional resources
 - Contact support at support@testmuai.com or use [24/7 Chat Support](https://www.testmuai.com/support/docs/)
 
 ## Additional Resources
 
-- [Comprehensive Troubleshooting Guide](https://www.testmuai.com/support/docs/smartui-troubleshooting-guide)
-- [SmartUI Configuration Options](https://www.testmuai.com/support/docs/smartui-sdk-config-options)
-- [Handling Dynamic Data](https://www.testmuai.com/support/docs/smartui-handle-dynamic-data)
-- [Handling Lazy Loading](https://www.testmuai.com/support/docs/smartui-handle-lazy-loading)
-- [Baseline Management](https://www.testmuai.com/support/docs/smartui-baseline-management)
-- [Running Your First Project](https://www.testmuai.com/support/docs/smartui-running-your-first-project)
+- [Comprehensive Troubleshooting Guide](/support/docs/smartui-troubleshooting-guide)
+- [SmartUI Configuration Options](/support/docs/smartui-sdk-config-options)
+- [Handling Dynamic Data](/support/docs/smartui-handle-dynamic-data)
+- [Handling Lazy Loading](/support/docs/smartui-handle-lazy-loading)
+- [Baseline Management](/support/docs/smartui-baseline-management)
+- [Running Your First Project](/support/docs/smartui-running-your-first-project)
 - [SmartUI API Documentation](https://www.testmuai.com/support/api-doc/)

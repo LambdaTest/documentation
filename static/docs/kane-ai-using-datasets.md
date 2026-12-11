@@ -28,7 +28,7 @@ Alternatively, you can use the **Autofill with AI** option to automatically popu
 ### Importing Data via CSV Files
 Prepare your data set in CSV format. Use the Import Data feature in the data set editor, verify the imported data, and save the changes to ensure synchronization.
 
-Importing data into a Dataset doesn't create parameters. If the columns in your file don't exist as parameters yet, first [import them as parameters from the CSV](https://www.testmuai.com/support/docs/kane-ai-using-parameters/#import-parameters-from-a-csv).
+Importing data into a Dataset doesn't create parameters. If the columns in your file don't exist as parameters yet, first [import them as parameters from the CSV](/support/docs/kane-ai-using-parameters/#import-parameters-from-a-csv).
 
 ## Utilizing Version History
 - **Version Tracking :** All changes to data sets are recorded.
@@ -41,6 +41,6 @@ Execute test cases using these data sets to simulate diverse input scenarios.
 
 Choose a Dataset for each run configuration that needs data-driven input. The run creates a test instance for every row in the selected Dataset. If no Dataset is selected, it uses row 1 of the Default Dataset.
 
-For Seed Values and per-test-case parameter values, see [Using Parameters](https://www.testmuai.com/support/docs/kane-ai-using-parameters/). To export the values and results used by each instance, see [Test Run Output](https://www.testmuai.com/support/docs/kaneai-test-run-output/).
+For Seed Values and per-test-case parameter values, see [Using Parameters](/support/docs/kane-ai-using-parameters/). To export the values and results used by each instance, see [Test Run Output](/support/docs/kaneai-test-run-output/).
 
 ## Video Explanation

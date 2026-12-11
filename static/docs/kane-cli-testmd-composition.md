@@ -6,7 +6,7 @@ Real test suites repeat themselves. Many tests start with the same login flow. M
 
 `@import` lets you extract a repeating flow into a helper file and reuse it from many tests. Helpers are first-class `_test.md`-style files that live alongside your tests. Editing one helper updates every test that imports it.
 
-This page covers helper files, the `@import` syntax, the rules the resolver enforces, and how recordings work across imports. To learn the file format, see [Writing test.md files](https://www.testmuai.com/support/docs/kane-cli-testmd/). To learn how runs and replays work, see [Running test.md files](https://www.testmuai.com/support/docs/kane-cli-testmd-running/).
+This page covers helper files, the `@import` syntax, the rules the resolver enforces, and how recordings work across imports. To learn the file format, see [Writing test.md files](/support/docs/kane-cli-testmd/). To learn how runs and replays work, see [Running test.md files](/support/docs/kane-cli-testmd-running/).
 
 ## Why split a test
 
@@ -56,7 +56,7 @@ Helpers cannot be run directly — `kane-cli testmd run ./helpers/login.md` is r
 Rules:
 
 - The step body must contain `@import` and nothing else. Mixing prose and `@import` in the same body is a parse error.
-- `<path>` may be relative or absolute. Relative paths resolve against the directory of the **importing file**, not against your shell's working directory.
+- `` may be relative or absolute. Relative paths resolve against the directory of the **importing file**, not against your shell's working directory.
 - The imported file must exist; missing paths are a parse error.
 - The `yaml` block of an `@import` step may only contain `optional`. Any other key is rejected.
 
@@ -93,11 +93,11 @@ Path resolution is relative to the file that contains the `@import`, never to yo
 
 ```
 tests/
-  e2e/
-    checkout_test.md       # contains: @import ../../helpers/login.md
-  helpers/
-    login.md               # contains: @import ./submit-button.md
-    submit-button.md
+e2e/
+checkout_test.md       # contains: @import ../../helpers/login.md
+helpers/
+login.md               # contains: @import ./submit-button.md
+submit-button.md
 
 <VerifiedTag value="Verified" />
 
@@ -135,11 +135,11 @@ The resolver catches structural problems at parse time, before any browser launc
 
 | Rule | What happens if you break it |
 |---|---|
-| Tests cannot be imported. Only files **not** ending in `_test.md` may appear after `@import`. | `cannot @import a test file: only helpers may be imported (got <path>)` |
+| Tests cannot be imported. Only files **not** ending in `_test.md` may appear after `@import`. | `cannot @import a test file: only helpers may be imported (got )` |
 | No cycles. A helper cannot import a chain that eventually comes back to it. | `cyclic reference: a.md → b.md → a.md` |
-| Imports must resolve. The target file must exist. | `@import path not found: <path>` |
-| `optional` is allowed on `@import` only at the root file. | `intermediate-ref 'optional' is not supported in v1: <file>:<line>` |
-| `@import` steps may not carry config other than `optional`. | `step config on @import may only contain 'optional': got <key>` |
+| Imports must resolve. The target file must exist. | `@import path not found: ` |
+| `optional` is allowed on `@import` only at the root file. | `intermediate-ref 'optional' is not supported in v1: :` |
+| `@import` steps may not carry config other than `optional`. | `step config on @import may only contain 'optional': got ` |
 
 There is no built-in depth limit — helpers can import helpers can import helpers. In practice keep nesting shallow; deeply chained helpers are hard to read and hard to debug.
 
@@ -191,10 +191,10 @@ Variables are namespaced flat across the whole run — a single map merged at th
 ---
 # checkout_test.md
 variables:
-  tester_email: "alice@example.com"
-  tester_password:
-    value: "s3cret"
-    secret: true
+tester_email: "alice@example.com"
+tester_password:
+value: "s3cret"
+secret: true
 ---
 
 ## Sign in
@@ -229,13 +229,13 @@ The recording for each call site lives next to the helper file:
 ```
 checkout_test.md
 helpers/
-  login.md
-  helper-output-login-checkout-2/   # for the @import at root step 2
-    Result.md
-    .internal/...                   # cached recordings for this call site
-  helper-output-login-checkout-4/   # for the @import at root step 4
-    Result.md
-    .internal/...
+login.md
+helper-output-login-checkout-2/   # for the @import at root step 2
+Result.md
+.internal/...                   # cached recordings for this call site
+helper-output-login-checkout-4/   # for the @import at root step 4
+Result.md
+.internal/...
 ```
 
 The directory name encodes:
@@ -248,14 +248,14 @@ When you import the same helper from two **different** root tests, the directory
 
 `Result.md` inside a `helper-output-...` directory has the same shape as a top-level `Result.md`. Open it in an editor or Markdown viewer to inspect what the helper did at that call site.
 
-Like the test's own `output-<stem>/`, `helper-output-...` directories are safe — and recommended — to commit to git.
+Like the test's own `output-/`, `helper-output-...` directories are safe — and recommended — to commit to git.
 
 ## Editing a helper
 
 When you edit a step in a helper:
 
 - The cache for **that step inside every call site** invalidates.
-- Subsequent steps in the same helper invocation also re-author (the same "rest of the file" rule from [Running test.md files](https://www.testmuai.com/support/docs/kane-cli-testmd-running/#edits-cascade-to-the-rest-of-the-file) applies inside helpers).
+- Subsequent steps in the same helper invocation also re-author (the same "rest of the file" rule from [Running test.md files](/support/docs/kane-cli-testmd-running/#edits-cascade-to-the-rest-of-the-file) applies inside helpers).
 - The root tests' steps that come **after** the `@import` also re-author, because the helper changed what the browser looks like when control returns to the root test.
 
 In practice: a one-line edit to a heavily-imported helper triggers a lot of re-authoring on the next run. That is by design — the alternative is to replay against state the helper no longer produces.
@@ -278,10 +278,10 @@ A small suite with a shared login helper and two tests that use it:
 
 ```
 tests/
-  checkout_test.md
-  dashboard_test.md
+checkout_test.md
+dashboard_test.md
 helpers/
-  login.md
+login.md
 ```
 
 ### `helpers/login.md`
@@ -306,10 +306,10 @@ Type "{{tester_email}}" in the email field and "{{tester_password}}" in the pass
 ---
 mode: testing
 variables:
-  tester_email: "alice@example.com"
-  tester_password:
-    value: "s3cret-pa55"
-    secret: true
+tester_email: "alice@example.com"
+tester_password:
+value: "s3cret-pa55"
+secret: true
 ---
 
 # Checkout
@@ -330,10 +330,10 @@ Verify the cart icon in the header shows a count of 1 or higher.
 ---
 mode: testing
 variables:
-  tester_email: "alice@example.com"
-  tester_password:
-    value: "s3cret-pa55"
-    secret: true
+tester_email: "alice@example.com"
+tester_password:
+value: "s3cret-pa55"
+secret: true
 ---
 
 # Dashboard
@@ -349,27 +349,27 @@ After running both tests once, the layout on disk is:
 
 ```
 tests/
-  checkout_test.md
-  dashboard_test.md
-  output-checkout/
-    Result.md
-    .internal/...
-  output-dashboard/
-    Result.md
-    .internal/...
+checkout_test.md
+dashboard_test.md
+output-checkout/
+Result.md
+.internal/...
+output-dashboard/
+Result.md
+.internal/...
 helpers/
-  login.md
-  helper-output-login-checkout-1/
-    Result.md
-    .internal/...
-  helper-output-login-dashboard-1/
-    Result.md
-    .internal/...
+login.md
+helper-output-login-checkout-1/
+Result.md
+.internal/...
+helper-output-login-dashboard-1/
+Result.md
+.internal/...
 ```
 
 Editing the login flow in `helpers/login.md` re-authors the login steps and everything after them in both `checkout_test.md` and `dashboard_test.md` on the next run.
 
 ## Next steps
 
-- [Writing test.md files](https://www.testmuai.com/support/docs/kane-cli-testmd/) — frontmatter, step syntax, variables.
-- [Running a test.md](https://www.testmuai.com/support/docs/kane-cli-testmd-running/) — the run command, flags, replay model, output.
+- [Writing test.md files](/support/docs/kane-cli-testmd/) — frontmatter, step syntax, variables.
+- [Running a test.md](/support/docs/kane-cli-testmd-running/) — the run command, flags, replay model, output.

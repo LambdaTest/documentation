@@ -141,9 +141,9 @@ Use staging environments with simplified auth, or other supported access paths, 
 
 ## Related docs
 
-- [Steps to Schedule an Accessibility Scan](https://www.testmuai.com/support/docs/accessibility-test-scheduling-scan/)
-- [Test Scheduling - Sitemap (Overview)](https://www.testmuai.com/support/docs/accessibility-test-scheduling/)
-- [Edit an Accessibility Scan](https://www.testmuai.com/support/docs/accessibility-test-scheduling-edit/)
-- [Crawler](https://www.testmuai.com/support/docs/accessibility-test-crawler/)
-- [Sitemap Extraction & URL Import](https://www.testmuai.com/support/docs/accessibility-sitemap-extraction-url-import/)
-- [Web Scanner Getting Started](https://www.testmuai.com/support/docs/web-scanner-getting-started/)
+- [Steps to Schedule an Accessibility Scan](/support/docs/accessibility-test-scheduling-scan/)
+- [Test Scheduling - Sitemap (Overview)](/support/docs/accessibility-test-scheduling/)
+- [Edit an Accessibility Scan](/support/docs/accessibility-test-scheduling-edit/)
+- [Crawler](/support/docs/accessibility-test-crawler/)
+- [Sitemap Extraction & URL Import](/support/docs/accessibility-sitemap-extraction-url-import/)
+- [Web Scanner Getting Started](/support/docs/web-scanner-getting-started/)

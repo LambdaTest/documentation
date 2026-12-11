@@ -174,7 +174,7 @@ No. This flow creates a new Test Manager project.
 
 **Can I import tests from mabl or other tools?**
 
-No. This importer reads Katalon Studio projects only. For mabl, follow the [mabl to KaneAI migration guide](https://www.testmuai.com/support/docs/mabl-to-kaneai-migration-guide/). It shows how to export your tests as code, run them on TestMu AI, and re-create them in KaneAI.
+No. This importer reads Katalon Studio projects only. For mabl, follow the [mabl to KaneAI migration guide](/support/docs/mabl-to-kaneai-migration-guide/). It shows how to export your tests as code, run them on TestMu AI, and re-create them in KaneAI.
 
 **Will the import modify my Katalon project?**
 

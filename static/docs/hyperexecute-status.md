@@ -64,7 +64,7 @@ A Stage can attain different statuses based on the completion level.
 ||Ignored| It is a user-defined status which indicates that the stage was entirely bypassed during execution, likely due to configuration settings or conditional logic within your test script.
 ||Skipped| It is a user-defined status indicates that the stage was intentionally bypassed, possibly due to configuration settings, conditional execution logic, or irrelevance to the current test scenario.
 ||Failed| One or more assertions within the stage failed, signifying an issue within the tests.
-||Muted| This stage's results are being suppressed due to the HyperExecute [test muting](https://www.testmuai.com/support/docs/hyperexecute-test-muting/) functionality.
+||Muted| This stage's results are being suppressed due to the HyperExecute [test muting](/support/docs/hyperexecute-test-muting/) functionality.
 | |Aborted| An unexpected error or issue caused the stage to terminate prematurely before all actions could be completed.
 | |Cancelled| If you have aborted your job in the middle of test execution, then all the left over tests will be marked as Cancelled.
 | |Lambda Error| An error originating from TestMu AI's side prevented the stage from executing as planned. This could be a temporary glitch or require contacting TestMu AI support for further investigation.
@@ -115,4 +115,4 @@ Consider the following Decreasing Order of Priority among Users with marked stat
 |P4|Skipped|Completed|
 |P5|Unknown|Completed|
 
-Now that you have understood the concepts of HyperExecute, you can [get started](https://www.testmuai.com/support/docs/hyperexecute-running-your-first-job/#1-using-quick-run) with it quickly. Learn more about other [HyperExecute features](https://www.testmuai.com/support/docs/key-features-of-hyperexecute/).
+Now that you have understood the concepts of HyperExecute, you can [get started](/support/docs/hyperexecute-running-your-first-job/#1-using-quick-run) with it quickly. Learn more about other [HyperExecute features](/support/docs/key-features-of-hyperexecute/).

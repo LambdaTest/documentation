@@ -28,7 +28,7 @@ Once you've saved a response under a name, reference it elsewhere in the objecti
 |-----------|-------------|
 | `{{order.status}}` | the HTTP status code (e.g. `201`) |
 | `{{order.response_body}}` | the whole response body |
-| `{{order.response_body.<field>}}` | a field from the JSON response body |
+| `{{order.response_body.}}` | a field from the JSON response body |
 
 Assert on it, or feed it into later actions. API calls and browser actions mix freely in one objective:
 
@@ -46,7 +46,7 @@ then open https://app.example.com/orders and verify an order for "sku_42" is vis
 
 ## Tokens and secrets
 
-Put any API token or credential in a variable marked `secret: true` (see [Variables and Context](https://www.testmuai.com/support/docs/kane-cli-variables-and-context/)) so it is masked in logs and never stored in plain text:
+Put any API token or credential in a variable marked `secret: true` (see [Variables and Context](/support/docs/kane-cli-variables-and-context/)) so it is masked in logs and never stored in plain text:
 
 ```
 curl -X DELETE https://api.example.com/records/42 -H "Authorization: Bearer {{api_token}}"
@@ -57,6 +57,6 @@ curl -X DELETE https://api.example.com/records/42 -H "Authorization: Bearer {{ap
 These are two different things:
 
 - **Make a call (this page)**: *you* tell the agent to send a request: seed a record, call a backend, set up state.
-- **[Network assertions](https://www.testmuai.com/support/docs/kane-cli-checkpoint-devtools-network/)**: *observe* the requests the page itself makes during a UI flow (status codes, bodies, timing).
+- **[Network assertions](/support/docs/kane-cli-checkpoint-devtools-network/)**: *observe* the requests the page itself makes during a UI flow (status codes, bodies, timing).
 
 They compose: seed state with a direct call, drive the UI, then assert on the page's own network traffic.

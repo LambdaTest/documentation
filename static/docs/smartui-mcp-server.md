@@ -2,7 +2,7 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-SmartUI MCP Tool is part of the [TestMu AI MCP Server](https://www.testmuai.com/support/docs/testmu-mcp-server/). It lets you debug visual regressions from SmartUI builds: find the screenshots that changed, summarize each comparison, and approve or reject the result.
+SmartUI MCP Tool is part of the [TestMu AI MCP Server](/support/docs/testmu-mcp-server/). It lets you debug visual regressions from SmartUI builds: find the screenshots that changed, summarize each comparison, and approve or reject the result.
 
 ## How Does It Work?
 
@@ -30,7 +30,7 @@ The SmartUI MCP Tool provides 13 tools.
 | `smartui_upload_screenshots` | Uploads PNG or JPEG screenshots to a SmartUI project as a new build. | Changes data (destructive) |
 | `smartui_approve_screenshot` | Approve screenshots in a SmartUI build. | Changes data (destructive) |
 | `smartui_reject_screenshot` | Reject screenshots in a SmartUI build. | Changes data (destructive) |
-| `smartui_merge_branch_baseline` | Merge the latest approved build of one branch into the latest approved build of another branch in the same SmartUI project, creating a build named merged-branch/<source>-<target>-<id> on the target branch. | Changes data (destructive) |
+| `smartui_merge_branch_baseline` | Merge the latest approved build of one branch into the latest approved build of another branch in the same SmartUI project, creating a build named merged-branch/&lt;source&gt;-&lt;target&gt;-&lt;id&gt; on the target branch. | Changes data (destructive) |
 | `smartui_merge_build_baseline` | Merges one SmartUI build into another in the same project and marks the result as the project baseline. This cannot be undone through the MCP server. | Changes data (destructive) |
 
 **Access** shows what a tool can do to your account: *Read-only* tools only read data; *Changes data* tools create or edit something; *destructive* tools overwrite, delete, stop, approve, merge, spend credits or place calls, so your AI client may ask you to confirm before it runs them.
@@ -40,8 +40,8 @@ The SmartUI MCP Tool provides 13 tools.
 Once your MCP client is connected, use natural language to interact with the SmartUI tool. Example prompts:
 
 - "Did the latest SmartUI build of my Checkout project pass?"
-- "Which screenshots changed in build `<build name>` and by how much?"
-- "Analyze comparison `<comparison_id>` and show me the images."
+- "Which screenshots changed in build `` and by how much?"
+- "Analyze comparison `` and show me the images."
 - "Approve the header screenshot in that build."
 
 Your AI client will route the request to the appropriate tool.

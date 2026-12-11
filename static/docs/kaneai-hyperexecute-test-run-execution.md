@@ -74,7 +74,7 @@ Once every test case has an assignee and at least one configuration, the run is 
 
 The **Run with HyperExecute** panel summarises the run before you start it, including the number of unique tests, the unique configurations, and the concurrency. The execute button names the report you are about to generate. For a run that contains a Classic test case, or an instance that is not on Chrome desktop or a mobile app, the button reads **Run with Classic Report** and the panel notes that Evidence reporting is not part of this run.
 
-For a Classic Report run, open **Advanced Configurations** > **Test Configuration** to enable **Generate a run output file**. Choose CSV or XLSX, optionally include each instance's final status, and optionally save the output as a reusable File. See [Test Run Output](https://www.testmuai.com/support/docs/kaneai-test-run-output/) for the complete workflow.
+For a Classic Report run, open **Advanced Configurations** > **Test Configuration** to enable **Generate a run output file**. Choose CSV or XLSX, optionally include each instance's final status, and optionally save the output as a reusable File. See [Test Run Output](/support/docs/kaneai-test-run-output/) for the complete workflow.
 
 ## Evidence Reporting
 
@@ -87,7 +87,7 @@ Evidence Reporting is available only when both of the following are true for the
 
 If either condition is not met, the run executes with the Classic report instead. Mobile browser instances, and desktop instances on browsers other than Chrome, run with the Classic report.
 
-Evidence Reporting applies both to runs started with **Run Instances Now** and to [scheduled test runs](https://www.testmuai.com/support/docs/kaneai-scheduled-test-runs/).
+Evidence Reporting applies both to runs started with **Run Instances Now** and to [scheduled test runs](/support/docs/kaneai-scheduled-test-runs/).
 
 ### Select only New Experience test cases
 
@@ -109,7 +109,7 @@ A run can mix both, for example a desktop test on Chrome and an Android app test
 When both conditions are met, the saved run shows a note confirming that an Evidence Report is available, and the **Run with HyperExecute** panel defaults to Evidence Reporting.
 
 - Under **Build Parameters**, the **Mode** setting chooses how the run executes. **Evidence Reporting** is selected by default and produces the Evidence Report.
-- The **Adaptive Heal** switch is on by default for Chrome desktop tests. When a page change breaks a step, it uses extra credits to repair the step and keep the run going. Turn it off to run without it. See [Adaptive Heal](https://www.testmuai.com/support/docs/kaneai-healing-and-dynamic-test/#adaptive-heal).
+- The **Adaptive Heal** switch is on by default for Chrome desktop tests. When a page change breaks a step, it uses extra credits to repair the step and keep the run going. Turn it off to run without it. See [Adaptive Heal](/support/docs/kaneai-healing-and-dynamic-test/#adaptive-heal).
 - To run the same test run with the standard report instead, select **Classic Reporting**.
 - Click **Execute** to start the run.
 
@@ -161,9 +161,9 @@ The **Applies to** column shows which test types each setting reaches.
 |---|---|---|
 | **Region** | Desktop browser | Choose a region such as _eastus_ or _centralindia_ for the machine that runs desktop browser tests. |
 | **Mobile Region** | Mobile browser, mobile app | Choose a region such as _us_, _ap_, or _eu_ for the real device that runs mobile browser and app tests. |
-| **Tunnel** | All tests | Add the tunnel name if you want to run using TestMu AI Tunnel for private applications. Either tunnel, dedicated proxy, or geolocation can be used in a single execution. See [Tunnel Support](https://www.testmuai.com/support/docs/kane-ai-geolocation-tunnel-proxy/#tunnel-support) for details. |
+| **Tunnel** | All tests | Add the tunnel name if you want to run using TestMu AI Tunnel for private applications. Either tunnel, dedicated proxy, or geolocation can be used in a single execution. See [Tunnel Support](/support/docs/kane-ai-geolocation-tunnel-proxy/#tunnel-support) for details. |
 | **Dedicated Proxy** | All tests | Add the region of the dedicated proxy such as _us_ or _eu_. Either tunnel, dedicated proxy, or geolocation can be used in a single execution. |
-| **Geolocation** | All tests | Set the geolocation from which you want to run your tests. See the list of supported geolocations [here](https://www.testmuai.com/support/docs/selenium-geolocation-capabilities/). Either tunnel, dedicated proxy, or geolocation can be used in a single execution. |
+| **Geolocation** | All tests | Set the geolocation from which you want to run your tests. See the list of supported geolocations [here](/support/docs/selenium-geolocation-capabilities/). Either tunnel, dedicated proxy, or geolocation can be used in a single execution. |
 | **Mobile App Override** | Mobile app | Pick an app to override the default app in the test instance configuration. One picker appears for each OS of the app tests in the run (Android, iOS). |
 | **Console Logs** | Desktop browser | Record browser console output, including errors and warnings. Options: `false`, `error`, `warn`, `info`, `true`. |
 | **Network Logs** | All tests | Capture the network requests made during the test. |
@@ -171,12 +171,12 @@ The **Applies to** column shows which test types each setting reaches.
 | **Network Throttle** | Mobile browser, mobile app | Throttle the network by defining download speed, upload speed, and latency. |
 | **Timezone** | All tests | Select the timezone the test runs in (e.g., UTC+01:00 format). |
 | **Language** | Mobile browser, mobile app | Set the language for the test session. |
-| **Retry on Failure** | All tests | Enable to retry on failure. When enabled, retries are triggered both on [testRunnerCommand](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#testrunnercommand) failure and individual test case failure. Defaults to true. See [Retry on Failure](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#retryonfailure) for details. |
-| **Max Retries** | All tests | Define the maximum number of retries when retry on failure is enabled. Max value 5, default 1. See [Max Retries](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#maxretries) for details. |
-| **Replace URL** | Desktop browser, mobile browser | Dynamically replace any pattern URL in test cases with a replacement URL for the entire test run. See [Dynamic URL Replacement](https://www.testmuai.com/support/docs/kaneai-dynamic-url-replacement/) for details. |
-| **Performance (Lighthouse)** | Desktop browser | Generate Lighthouse performance reports. Supported on limited OS browser combinations. May slow down execution time. See [Lighthouse Performance Metrics](https://www.testmuai.com/support/docs/generate-multiple-lighthouse-reports/#view-lighthouse-performance-metrics) for details. |
-| **App Performance Profiling** | Mobile browser, mobile app | Track app performance metrics during the test. See [App Performance Analytics](https://www.testmuai.com/support/docs/appium-app-performance-analytics/) for details. |
-| **Visual Regression** | All tests | Add visual testing configuration: select browsers, viewports, devices, and orientation. See [Visual Testing with SmartUI](https://www.testmuai.com/support/docs/kaneai-smartui-visual-testing/) for details. |
+| **Retry on Failure** | All tests | Enable to retry on failure. When enabled, retries are triggered both on [testRunnerCommand](/support/docs/deep-dive-into-hyperexecute-yaml/#testrunnercommand) failure and individual test case failure. Defaults to true. See [Retry on Failure](/support/docs/deep-dive-into-hyperexecute-yaml/#retryonfailure) for details. |
+| **Max Retries** | All tests | Define the maximum number of retries when retry on failure is enabled. Max value 5, default 1. See [Max Retries](/support/docs/deep-dive-into-hyperexecute-yaml/#maxretries) for details. |
+| **Replace URL** | Desktop browser, mobile browser | Dynamically replace any pattern URL in test cases with a replacement URL for the entire test run. See [Dynamic URL Replacement](/support/docs/kaneai-dynamic-url-replacement/) for details. |
+| **Performance (Lighthouse)** | Desktop browser | Generate Lighthouse performance reports. Supported on limited OS browser combinations. May slow down execution time. See [Lighthouse Performance Metrics](/support/docs/generate-multiple-lighthouse-reports/#view-lighthouse-performance-metrics) for details. |
+| **App Performance Profiling** | Mobile browser, mobile app | Track app performance metrics during the test. See [App Performance Analytics](/support/docs/appium-app-performance-analytics/) for details. |
+| **Visual Regression** | All tests | Add visual testing configuration: select browsers, viewports, devices, and orientation. See [Visual Testing with SmartUI](/support/docs/kaneai-smartui-visual-testing/) for details. |
 | **Accessibility Testing** | Desktop browser | Run accessibility checks (WCAG 2.1 AA). Turn on Accessibility Testing first to choose the WCAG version, Best Practices and Needs Review. Chrome and Edge only. May slow down execution time. |
 | **Reports** | All tests | Generate an HTML or Extent report for the run. Only one can be active at a time. Reports are accessible from the HyperExecute Job page after execution. See [below](#reports). |
 | **Email Addresses** | All tests | Send the report to up to 10 email addresses after execution. Available once a report is turned on. |
@@ -206,19 +206,19 @@ Only one of Adaptive Heal, Dynamic Test and Retry on Failure can be active at a 
 **Which panel a run shows**
 A run made of **Classic** test cases shows the full panel described above. A run whose test cases are all **New Experience**, on Chrome desktop or a mobile app, can choose between the Classic report and Evidence Reporting, and choosing Evidence Reporting shows the Evidence panel described here.
 
-See [Adaptive Heal and Dynamic Test](https://www.testmuai.com/support/docs/kaneai-healing-and-dynamic-test/) for what each strategy does, how it is set at the organization and project level, and how re-authored versions are reviewed.
+See [Adaptive Heal and Dynamic Test](/support/docs/kaneai-healing-and-dynamic-test/) for what each strategy does, how it is set at the organization and project level, and how re-authored versions are reviewed.
 
 **Network Settings**
 
 | Setting | Description |
 |---|---|
-| **Tunnel** | Run through a TestMu AI Tunnel to test local or restricted environments. See [Tunnel Support](https://www.testmuai.com/support/docs/kane-ai-geolocation-tunnel-proxy/#tunnel-support) for details. |
-| **Geolocation** | Route test traffic from a specific region. See the list of supported geolocations [here](https://www.testmuai.com/support/docs/selenium-geolocation-capabilities/). |
+| **Tunnel** | Run through a TestMu AI Tunnel to test local or restricted environments. See [Tunnel Support](/support/docs/kane-ai-geolocation-tunnel-proxy/#tunnel-support) for details. |
+| **Geolocation** | Route test traffic from a specific region. See the list of supported geolocations [here](/support/docs/selenium-geolocation-capabilities/). |
 | **Regions** | Pick the region of the machines that run the tests. The **Desktop browsers** row shows how many tests it covers. A desktop region can't be chosen when the run includes macOS or Windows tests. |
 
 **Visual Regression**
 
-Add visual testing to the run: select browsers, viewports, devices, and orientation. See [Visual Testing with SmartUI](https://www.testmuai.com/support/docs/kaneai-smartui-visual-testing/) for details.
+Add visual testing to the run: select browsers, viewports, devices, and orientation. See [Visual Testing with SmartUI](/support/docs/kaneai-smartui-visual-testing/) for details.
 
 **Reports**
 
@@ -227,7 +227,7 @@ Add visual testing to the run: select browsers, viewports, devices, and orientat
 | **Email Evidence Report link** | Email a link to the Evidence Report after the run finishes. Off by default. |
 | **Email Addresses** | Add up to 10 recipients, separated by a space or Enter. Available once **Email Evidence Report link** is on. |
 
-The email shows the run's status and results, with an **Open Evidence Report** button that opens the report in TestMu AI. It has no attachment. Recipients log in to view the report, so forwarding the email does not give anyone else access. To let someone outside your organization view it, [share the Evidence Report](https://www.testmuai.com/support/docs/kaneai-test-run-instance-view/#share-an-evidence-report) instead.
+The email shows the run's status and results, with an **Open Evidence Report** button that opens the report in TestMu AI. It has no attachment. Recipients log in to view the report, so forwarding the email does not give anyone else access. To let someone outside your organization view it, [share the Evidence Report](/support/docs/kaneai-test-run-instance-view/#share-an-evidence-report) instead.
 
 HTML and Extent reports are available with **Classic Reporting** only.
 
@@ -261,7 +261,7 @@ The generated Extent report provides a rich interactive view of test execution r
 
 If you added email addresses to a Classic Reporting run, recipients receive an email with a summary of the test run results along with the HTML report as an attachment. Evidence Reporting runs email a link to the Evidence Report instead. See [Test Configurations for Evidence Reporting runs](#test-configurations-for-evidence-reporting-runs).
 
-Reports are also available when configuring [Scheduled Test Runs](https://www.testmuai.com/support/docs/kaneai-scheduled-test-runs/).
+Reports are also available when configuring [Scheduled Test Runs](/support/docs/kaneai-scheduled-test-runs/).
 
 - Click **Execute** to run the tests.
 

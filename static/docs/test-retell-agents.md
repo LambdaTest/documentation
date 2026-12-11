@@ -25,7 +25,7 @@ Without the integration, TestMu AI still tests any Retell agent that answers a p
 
 ### In TestMu AI
 
-- A Phone Caller agent with the call type **Inbound (Bot receives calls)**, with the Retell agent's phone number added on its **Phone Numbers** tab. See [Test an Inbound Phone Agent](https://www.testmuai.com/support/docs/phone-agent/#test-an-inbound-phone-agent-pre-analysis).
+- A Phone Caller agent with the call type **Inbound (Bot receives calls)**, with the Retell agent's phone number added on its **Phone Numbers** tab. See [Test an Inbound Phone Agent](/support/docs/phone-agent/#test-an-inbound-phone-agent-pre-analysis).
 
 API keys are secrets. Enter them only in the integration form, never in a scenario, prompt, test data file, or source code.
 
@@ -64,7 +64,7 @@ Open a scenario and, in the scenario editor, select each tool from the synced ca
 
 ## Run a Test and Read the Tool Calls
 
-Start with one short scenario and one expected tool in a small suite, to confirm that the right agent answers and the tool check works. Then run your suites as for any [inbound phone agent](https://www.testmuai.com/support/docs/phone-agent/#test-an-inbound-phone-agent-pre-analysis).
+Start with one short scenario and one expected tool in a small suite, to confirm that the right agent answers and the tool check works. Then run your suites as for any [inbound phone agent](/support/docs/phone-agent/#test-an-inbound-phone-agent-pre-analysis).
 
 Open a call and select the **Tool Calls** tab.
 
@@ -100,10 +100,10 @@ Open a call and select the **Tool Calls** tab.
 
 - **Conversation Flow agents are graphs.** Coverage means every node, not every intent, so write scenarios that reach each node.
 - **Press Digit timing.** Press Digit timing decides whether navigation into an external IVR succeeds, so give keypad (DTMF) steps their own scenarios.
-- **Other surfaces.** The integration works on phone calls. To test the same logic without a phone line, connect the agent as a [voice agent](https://www.testmuai.com/support/docs/voice-agent/) through Retell's web call API, or as a [chat agent](https://www.testmuai.com/support/docs/chat-agent/) through the Chat API. Chat agents converted from a voice agent drift apart from it over time, so test both, and check whether the chat widget's public key or the API's private key is in use.
+- **Other surfaces.** The integration works on phone calls. To test the same logic without a phone line, connect the agent as a [voice agent](/support/docs/voice-agent/) through Retell's web call API, or as a [chat agent](/support/docs/chat-agent/) through the Chat API. Chat agents converted from a voice agent drift apart from it over time, so test both, and check whether the chat widget's public key or the API's private key is in use.
 
 ## Other Integrations
 
-- **Phone Caller agents:** [Amazon Connect](https://www.testmuai.com/support/docs/test-amazon-connect-bots/), [Cartesia](https://www.testmuai.com/support/docs/test-cartesia-agents/), [ElevenLabs](https://www.testmuai.com/support/docs/test-elevenlabs-agents/), [Vapi](https://www.testmuai.com/support/docs/test-vapi-agents/), and [Salesforce Agentforce](https://www.testmuai.com/support/docs/test-agentforce-agents/).
-- **Voice agents:** [Deepgram Voice Agent](https://www.testmuai.com/support/docs/test-deepgram-voice-agents/).
-- See [Phone Agent Testing](https://www.testmuai.com/support/docs/phone-agent/) for everything else a phone test covers.
+- **Phone Caller agents:** [Amazon Connect](/support/docs/test-amazon-connect-bots/), [Cartesia](/support/docs/test-cartesia-agents/), [ElevenLabs](/support/docs/test-elevenlabs-agents/), [Vapi](/support/docs/test-vapi-agents/), and [Salesforce Agentforce](/support/docs/test-agentforce-agents/).
+- **Voice agents:** [Deepgram Voice Agent](/support/docs/test-deepgram-voice-agents/).
+- See [Phone Agent Testing](/support/docs/phone-agent/) for everything else a phone test covers.

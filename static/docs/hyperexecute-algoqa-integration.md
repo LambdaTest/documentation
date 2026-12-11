@@ -10,10 +10,10 @@ This document will guide you how to integrate your algoQA project with HyperExec
 
 To run the Tests on HyperExecute from your Local System, you are required:
 
-- Your TestMu AI [Username and Access key](https://www.testmuai.com/support/docs/hyperexecute-how-to-get-my-username-and-access-key/)
-- [HyperExecute CLI](https://www.testmuai.com/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/) in order to initiate a test execution Job .
-- Setup the [Environment Variable](https://www.testmuai.com/support/docs/hyperexecute-environment-variable-setup/)
-- [HyperExecute YAML](https://www.testmuai.com/support/docs/hyperexecute-yaml-version0.2/) file which contains all the necessary instructions.
+- Your TestMu AI [Username and Access key](/support/docs/hyperexecute-how-to-get-my-username-and-access-key/)
+- [HyperExecute CLI](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/) in order to initiate a test execution Job .
+- Setup the [Environment Variable](/support/docs/hyperexecute-environment-variable-setup/)
+- [HyperExecute YAML](/support/docs/hyperexecute-yaml-version0.2/) file which contains all the necessary instructions.
 
 ## Step 1: Setup Your Test Suite
 
@@ -72,28 +72,28 @@ concurrency: 2
 
 cacheKey: '{{ checksum "pom.xml" }}'
 cacheDirectories:
-  - .m2
+- .m2
 
 pre:
-  - mvn -Dmaven.repo.local=./.m2 dependency:resolve
+- mvn -Dmaven.repo.local=./.m2 dependency:resolve
 
 report: true
 partialReports:
-    type: json
-    location: target/
-    frameworkName: extent-native
+type: json
+location: target/
+frameworkName: extent-native
 
 uploadArtifacts:
-  - name: FinalReport
-    path:
-    - ExtentReports/**
+- name: FinalReport
+path:
+- ExtentReports/**
 
 testDiscovery:
-  type: automatic
-  mode: static
-  args:
-    featureFilePaths: src/test/java/features/
-    frameWork: java
+type: automatic
+mode: static
+args:
+featureFilePaths: src/test/java/features/
+frameWork: java
 
 testRunnerCommand: mvn test `-Dplatname=win `-Dmaven.repo.local=./.m2 `-Dcucumber.features="$test"
 

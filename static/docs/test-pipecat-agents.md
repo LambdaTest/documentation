@@ -18,8 +18,8 @@ Pipecat is a hand-assembled, transport-agnostic pipeline, so a few behaviours ar
 
 ## What transport does a Pipecat bot run over?
 
-- **Phone** covers callers arriving over Twilio, Telnyx, or Plivo media streams, bound to the telephony transport: DTMF entry, transfers, voicemail handling, and carrier latency. Setup: [phone agent testing](https://www.testmuai.com/support/docs/phone-agent/).
-- **Voice** reaches the bot over a direct audio stream rather than a phone number, using WebRTC or WebSocket to match the transport the bot was built on. It isolates the speech pipeline, so STT and TTS accuracy, turn-taking, and interruption handling get tested without telephony noise. Setup: [voice agent testing](https://www.testmuai.com/support/docs/voice-agent/).
+- **Phone** covers callers arriving over Twilio, Telnyx, or Plivo media streams, bound to the telephony transport: DTMF entry, transfers, voicemail handling, and carrier latency. Setup: [phone agent testing](/support/docs/phone-agent/).
+- **Voice** reaches the bot over a direct audio stream rather than a phone number, using WebRTC or WebSocket to match the transport the bot was built on. It isolates the speech pipeline, so STT and TTS accuracy, turn-taking, and interruption handling get tested without telephony noise. Setup: [voice agent testing](/support/docs/voice-agent/).
 
 ## Where does a Pipecat run break down?
 
@@ -32,5 +32,5 @@ Common failure modes to watch for:
 
 ## Related TestMu AI Guides
 
-- [Phone agent testing](https://www.testmuai.com/support/docs/phone-agent/)
-- [Voice agent testing](https://www.testmuai.com/support/docs/voice-agent/)
+- [Phone agent testing](/support/docs/phone-agent/)
+- [Voice agent testing](/support/docs/voice-agent/)

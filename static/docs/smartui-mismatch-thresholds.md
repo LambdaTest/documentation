@@ -2,6 +2,41 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
+\n\n\n```java title=\"Add thresholds to your LT:Options capabilities\"\nHashMap ltOptions = new HashMap<>();\nltOptions.put(\"user\", System.getenv(\"LT_USERNAME\"));\nltOptions.put(\"accessKey\", System.getenv(\"LT_ACCESS_KEY\"));\n// highlight-next-line\nltOptions.put(\"smartUI.approvalThreshold\", 2);\n// highlight-next-line\nltOptions.put(\"smartUI.rejectionThreshold\", 5);\n\ncapabilities.setCapability(\"LT:Options\", ltOptions);"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "highlight-next-line",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "text": "\n<\/TabItem>\n\n\n```csharp title=\"Add thresholds to your LT:Options capabilities\"\nvar ltOptions = new Dictionary\n{\n    { \"user\", Environment.GetEnvironmentVariable(\"LT_USERNAME\") },\n    { \"accessKey\", Environment.GetEnvironmentVariable(\"LT_ACCESS_KEY\") },\n    // highlight-next-line\n    { \"smartUI.approvalThreshold\", 2 },\n    // highlight-next-line\n    { \"smartUI.rejectionThreshold\", 5 }\n};\ncapabilities.AddAdditionalOption(\"LT:Options\", ltOptions);"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "highlight-next-line",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "text": "\n<\/TabItem>\n<\/Tabs>\n\n---\n\n## Screenshot-Level Configuration\n\nOverride the build or project thresholds for individual screenshots. This is useful when specific pages contain dynamic content (e.g., live feeds, timestamps, ads) that naturally causes higher mismatch.\n\nThe `smartuiSnapshot` method accepts an optional options object with threshold parameters.\n\n### Options Parameters\n\n| Parameter | Type | Description |\n|---|---|---|\n| `approvalThreshold` | Number | Mismatch percentage at or below which this screenshot is auto-approved. |\n| `rejectionThreshold` | Number | Mismatch percentage at or above which this screenshot is auto-rejected. |\n\n### Examples\n\n\n\n\n```javascript title=\"Pass thresholds as the third argument to smartuiSnapshot\"\n// Screenshot using build/project-level thresholds (no override)\nawait smartuiSnapshot(driver, \"Homepage\");\n\n// Screenshot with a custom threshold for a dynamic page\n// highlight-start\nawait smartuiSnapshot(driver, \"Live Dashboard\", {\n    approvalThreshold: 5,\n    rejectionThreshold: 10\n});\n// highlight-end"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Java",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "text": "\n<\/TabItem>\n\n\n```python title=\"Pass thresholds in the options dictionary\"\n# Screenshot using build/project-level thresholds (no override)\ndriver.execute_script(\"smartui.takeScreenshot\", {\"screenshotName\": \"Homepage\"})\n\n# Screenshot with a custom threshold for a dynamic page\n# highlight-start\noptions = {\n    \"screenshotName\": \"Live Dashboard\",\n    \"approvalThreshold\": 5,\n    \"rejectionThreshold\": 10\n}\ndriver.execute_script(\"smartui.takeScreenshot\", options)\n# highlight-end"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "highlight-end (C#)",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "text": "\n<\/TabItem>\n\n\n```ruby title=\"Pass thresholds as a hash to smartui_snapshot\"\n# Screenshot using build/project-level thresholds (no override)\nsmartui_snapshot(driver, \"Homepage\")\n\n# Screenshot with a custom threshold for a dynamic page\n# highlight-start\nsmartui_snapshot(driver, \"Live Dashboard\", {\n  approvalThreshold: 5,\n  rejectionThreshold: 10\n})\n# highlight-end"
+      }
+    ],
+    "dateModified": "2026-06-09T15:09:24+05:30"
+  }) }}
+/>
+
 ## Mismatch Thresholds
 
 When running visual regression tests, not every pixel-level difference is a real bug. Minor rendering variations such as font anti-aliasing, date/time stamps, or animated content can cause screenshots to fail even when the page looks correct to the human eye.
@@ -63,15 +98,15 @@ Set thresholds for an entire build by adding them to your test capabilities. Thi
 
 ```javascript title="Add thresholds to your LT:Options capabilities"
 let capabilities = {
-    browserName: "chrome",
-    "LT:Options": {
-        user: process.env.LT_USERNAME,
-        accessKey: process.env.LT_ACCESS_KEY,
-        // highlight-next-line
-        "smartUI.approvalThreshold": 2,
-        // highlight-next-line
-        "smartUI.rejectionThreshold": 5
-    }
+browserName: "chrome",
+"LT:Options": {
+user: process.env.LT_USERNAME,
+accessKey: process.env.LT_ACCESS_KEY,
+// highlight-next-line
+"smartUI.approvalThreshold": 2,
+// highlight-next-line
+"smartUI.rejectionThreshold": 5
+}
 };
 ```
 
@@ -89,12 +124,12 @@ capabilities.setCapability("LT:Options", ltOptions);
 
 ```python title="Add thresholds to your LT:Options capabilities"
 lt_options = {
-    "user": os.environ["LT_USERNAME"],
-    "accessKey": os.environ["LT_ACCESS_KEY"],
-    # highlight-next-line
-    "smartUI.approvalThreshold": 2,
-    # highlight-next-line
-    "smartUI.rejectionThreshold": 5
+"user": os.environ["LT_USERNAME"],
+"accessKey": os.environ["LT_ACCESS_KEY"],
+# highlight-next-line
+"smartUI.approvalThreshold": 2,
+# highlight-next-line
+"smartUI.rejectionThreshold": 5
 }
 capabilities["LT:Options"] = lt_options
 ```
@@ -102,24 +137,24 @@ capabilities["LT:Options"] = lt_options
 ```csharp title="Add thresholds to your LT:Options capabilities"
 var ltOptions = new Dictionary<string, object>
 {
-    { "user", Environment.GetEnvironmentVariable("LT_USERNAME") },
-    { "accessKey", Environment.GetEnvironmentVariable("LT_ACCESS_KEY") },
-    // highlight-next-line
-    { "smartUI.approvalThreshold", 2 },
-    // highlight-next-line
-    { "smartUI.rejectionThreshold", 5 }
+{ "user", Environment.GetEnvironmentVariable("LT_USERNAME") },
+{ "accessKey", Environment.GetEnvironmentVariable("LT_ACCESS_KEY") },
+// highlight-next-line
+{ "smartUI.approvalThreshold", 2 },
+// highlight-next-line
+{ "smartUI.rejectionThreshold", 5 }
 };
 capabilities.AddAdditionalOption("LT:Options", ltOptions);
 ```
 
 ```ruby title="Add thresholds to your LT:Options capabilities"
 lt_options = {
-  user: ENV['LT_USERNAME'],
-  accessKey: ENV['LT_ACCESS_KEY'],
-  # highlight-next-line
-  'smartUI.approvalThreshold': 2,
-  # highlight-next-line
-  'smartUI.rejectionThreshold': 5
+user: ENV['LT_USERNAME'],
+accessKey: ENV['LT_ACCESS_KEY'],
+# highlight-next-line
+'smartUI.approvalThreshold': 2,
+# highlight-next-line
+'smartUI.rejectionThreshold': 5
 }
 capabilities['LT:Options'] = lt_options
 ```
@@ -146,8 +181,8 @@ await smartuiSnapshot(driver, "Homepage");
 // Screenshot with a custom threshold for a dynamic page
 // highlight-start
 await smartuiSnapshot(driver, "Live Dashboard", {
-    approvalThreshold: 5,
-    rejectionThreshold: 10
+approvalThreshold: 5,
+rejectionThreshold: 10
 });
 // highlight-end
 ```
@@ -172,9 +207,9 @@ driver.execute_script("smartui.takeScreenshot", {"screenshotName": "Homepage"})
 # Screenshot with a custom threshold for a dynamic page
 # highlight-start
 options = {
-    "screenshotName": "Live Dashboard",
-    "approvalThreshold": 5,
-    "rejectionThreshold": 10
+"screenshotName": "Live Dashboard",
+"approvalThreshold": 5,
+"rejectionThreshold": 10
 }
 driver.execute_script("smartui.takeScreenshot", options)
 # highlight-end
@@ -188,8 +223,8 @@ SmartUISnapshot.smartuiSnapshot(driver, "Homepage");
 // highlight-start
 var options = new Dictionary<string, object>
 {
-    { "approvalThreshold", 5 },
-    { "rejectionThreshold", 10 }
+{ "approvalThreshold", 5 },
+{ "rejectionThreshold", 10 }
 };
 SmartUISnapshot.smartuiSnapshot(driver, "Live Dashboard", options);
 // highlight-end
@@ -202,8 +237,8 @@ smartui_snapshot(driver, "Homepage")
 # Screenshot with a custom threshold for a dynamic page
 # highlight-start
 smartui_snapshot(driver, "Live Dashboard", {
-  approvalThreshold: 5,
-  rejectionThreshold: 10
+approvalThreshold: 5,
+rejectionThreshold: 10
 })
 # highlight-end
 ```
@@ -215,17 +250,17 @@ You can set a strict default at the build level and relax it only for specific s
 ```javascript title="Build-level strict + screenshot-level relaxed"
 // Build-level: strict 1% approval, 3% rejection for most pages
 let capabilities = {
-    browserName: "chrome",
-    "LT:Options": {
-        "smartUI.approvalThreshold": 1,
-        "smartUI.rejectionThreshold": 3
-    }
+browserName: "chrome",
+"LT:Options": {
+"smartUI.approvalThreshold": 1,
+"smartUI.rejectionThreshold": 3
+}
 };
 
 let driver = new webdriver.Builder()
-    .usingServer("https://hub.lambdatest.com/wd/hub")
-    .withCapabilities(capabilities)
-    .build();
+.usingServer("https://hub.lambdatest.com/wd/hub")
+.withCapabilities(capabilities)
+.build();
 
 // This screenshot uses the strict build-level thresholds (1% / 3%)
 await driver.get("https://example.com/checkout");
@@ -234,8 +269,8 @@ await smartuiSnapshot(driver, "Checkout Page");
 // This screenshot overrides with relaxed thresholds for a page with ads
 await driver.get("https://example.com/homepage");
 await smartuiSnapshot(driver, "Homepage with Ads", {
-    approvalThreshold: 5,
-    rejectionThreshold: 15
+approvalThreshold: 5,
+rejectionThreshold: 15
 });
 ```
 
@@ -243,7 +278,7 @@ await smartuiSnapshot(driver, "Homepage with Ads", {
 
 PDFs uploaded with the SmartUI CLI have their own threshold options. You can set approval and rejection thresholds for a whole `smartui upload-pdf` command with `--approvalThreshold` and `--rejectionThreshold`, or for individual PDFs with a `pdf.thresholds` block in the config file. The value for a single PDF wins over the command, and the command wins over the project settings.
 
-See [Per-PDF Approval and Rejection Thresholds](https://www.testmuai.com/support/docs/smartui-pdf-cli-upload/#per-pdf-approval-and-rejection-thresholds) for the config format, precedence and validation rules.
+See [Per-PDF Approval and Rejection Thresholds](/support/docs/smartui-pdf-cli-upload/#per-pdf-approval-and-rejection-thresholds) for the config format, precedence and validation rules.
 
 ## Common Use Cases
 

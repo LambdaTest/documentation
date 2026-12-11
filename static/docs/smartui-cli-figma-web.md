@@ -2,6 +2,238 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
+Note:  Unlike vanilla Figma CLI, designs.json includes browser parameters and auto-fetches viewports of Figma frames for efficient comparison.\n\n### **Step 3:** Configure your Project Token and Figma Token\n\n1. Setup your project token shown in the **SmartUI** app after creating your project.\n\n\n\n\n```bash\nexport PROJECT_TOKEN=\"123456#1234abcd-****-****-****-************\""
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Step 3: Configure your Project Token and Figma Token",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Shell",
+        "text": "set PROJECT_TOKEN=\"123456#1234abcd-****-****-****-************\""
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Step 3: Configure your Project Token and Figma Token",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "PowerShell",
+        "text": "$env:PROJECT_TOKEN=\"123456#1234abcd-****-****-****-************\""
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Code sample 7",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Shell",
+        "text": "export FIGMA_TOKEN=\"123456#1234abcd-****-****-****-************\""
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Code sample 8",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Shell",
+        "text": "set FIGMA_TOKEN=\"123456#1234abcd-****-****-****-************\""
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Code sample 9",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "PowerShell",
+        "text": "$env:FIGMA_TOKEN=\"123456#1234abcd-****-****-****-************\""
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Step 4: Configure your TestMu AI Credentials",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Shell",
+        "text": "export LT_USERNAME=\"YOUR_USERNAME\""
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Step 4: Configure your TestMu AI Credentials",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Shell",
+        "text": "set LT_USERNAME=\"YOUR_USERNAME\""
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Step 4: Configure your TestMu AI Credentials",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "PowerShell",
+        "text": "$env:LT_USERNAME=\"YOUR_USERNAME\""
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Step 5: Uploading the Figma files on SmartUI Cloud using CLI",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "PowerShell",
+        "text": "npx smartui upload-figma-web designs.json"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Working example with actual web comparisons",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Shell",
+        "codeRepository": "https://github.com/LambdaTest/smartui-figma-web-cli-sample",
+        "text": "git clone https://github.com/LambdaTest/smartui-figma-web-cli-sample"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Install the node modules using the command",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Shell",
+        "text": "npm i"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Working example with actual web comparisons",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Shell",
+        "text": "export PROJECT_TOKEN=\"123456#1234abcd-****-****-****-************\""
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Working example with actual web comparisons",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Shell",
+        "text": "set PROJECT_TOKEN=\"123456#1234abcd-****-****-****-************\""
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Code sample 18",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "PowerShell",
+        "text": "$env:PROJECT_TOKEN=\"123456#1234abcd-****-****-****-************\""
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Code sample 19",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Shell",
+        "text": "export FIGMA_TOKEN=\"123456#1234abcd-****-****-****-************\""
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Code sample 20",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Shell",
+        "text": "set FIGMA_TOKEN=\"123456#1234abcd-****-****-****-************\""
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Code sample 21",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "PowerShell",
+        "text": "$env:FIGMA_TOKEN=\"123456#1234abcd-****-****-****-************\""
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Code sample 22",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Shell",
+        "text": "npx smartui upload-figma-web designs.json --buildName=FigmaBaseline2"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Code sample 23",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "text": "npx smartui --config web-config.json exec --buildName=web-build -- node figma-web-local.js"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Best Practices",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Shell",
+        "text": "   npx smartui upload-figma-web designs.json --buildName \"v1.0.0\""
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Figma-uploaded screenshots automatically have .png appended (e.g., homepage.png), so your SDK screenshots must match",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "JavaScript",
+        "text": "// \u274c Wrong - will not match Figma screenshot\nsmartuiSnapshot(driver, \"homepage\");\n\n// \u2705 Correct - matches Figma screenshot name\nsmartuiSnapshot(driver, \"homepage.png\");"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Code sample 26",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Java",
+        "text": "// Java\nSmartUISnapshot.smartuiSnapshot(driver, \"homepage.png\");"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Code sample 27",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "JavaScript",
+        "text": "// JavaScript\nawait smartuiSnapshot(page, \"homepage.png\");"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Code sample 28",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "JavaScript",
+        "text": "// JavaScript\ncy.smartuiSnapshot(\"homepage.png\");"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Code sample 29",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "JSON",
+        "text": "{\n  \"figma\": {\n    \"configs\": [\n      {\n        \"figma_file_token\": \"abc12345\",\n        \"figma_ids\": [\"id-1\", \"id-2\"],\n        \"screenshot_names\": [\"homepage.png\", \"about.png\"]  // Include .png extension\n      }\n    ]\n  }\n}"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Figma-uploaded screenshots automatically have .png appended (e.g., homepage.png), so your SDK screenshots must match",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "JavaScript",
+        "text": "// \u274c Wrong - will not match Figma screenshot\nsmartuiSnapshot(driver, \"homepage\");\n\n// \u2705 Correct - matches Figma screenshot name\nsmartuiSnapshot(driver, \"homepage.png\");"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Screenshot Naming for SDK Comparisons",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Java",
+        "text": "// Java\nSmartUISnapshot.smartuiSnapshot(driver, \"homepage.png\");"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Screenshot Naming for SDK Comparisons",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "JavaScript",
+        "text": "// JavaScript\nawait smartuiSnapshot(page, \"homepage.png\");"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Code sample 33",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "JavaScript",
+        "text": "// JavaScript\ncy.smartuiSnapshot(\"homepage.png\");"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Code sample 34",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "JSON",
+        "text": "{\n  \"figma\": {\n    \"configs\": [\n      {\n        \"figma_file_token\": \"abc12345\",\n        \"figma_ids\": [\"id-1\", \"id-2\"],\n        \"screenshot_names\": [\"homepage.png\", \"about.png\"]  // Include .png extension\n      }\n    ]\n  }\n}"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Troubleshooting",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Shell",
+        "text": "   echo $FIGMA_TOKEN"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Solutions",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Shell",
+        "text": "   echo $PROJECT_TOKEN"
+      }
+    ],
+    "dateModified": "2026-09-29T12:00:00+05:30"
+  }) }}
+/>
+
 Welcome to the TestMu AI SmartUI Figma Web CLI documentation!
 
 With SmartUI Figma-Web CLI, you can seamlessly perform visual regression testing of your Figma designs on SmartUI using your command line, identifying discrepancies between your designs and live websites. This guide will walk you through the process of running successful Figma-Web Visual tests using SmartUI CLI.
@@ -67,41 +299,41 @@ Once, the `designs` file will be created, you will be seeing the sample pre-fill
 
 ```json title="/smartui-cli-figma-project/designs.json"
 {
-  "web": {
-    "browsers": [
-      "chrome",
-      "firefox",
-      "safari",
-      "edge"
-    ]
-  },
-  "figma": {
-    "depth": 2, //Optional. Remove it to capture only figma_ids; each extra level adds more screenshots and Figma API calls
-    "configs": [
-      {
-        "figma_file_token": "<token>",
-        "figma_ids": [
-          "id-1",
-          "id-2"
-        ],
-        "screenshot_names": [
-          "homepage",
-          "about"
-        ]
-      },
-      {
-        "figma_file_token": "<token>",
-        "figma_ids": [
-          "id-3",
-          "id-4"
-        ],
-        "screenshot_names": [
-          "xyz",
-          "abc"
-        ]
-      }
-    ]
-  }
+"web": {
+"browsers": [
+"chrome",
+"firefox",
+"safari",
+"edge"
+]
+},
+"figma": {
+"depth": 2, //Optional. Remove it to capture only figma_ids; each extra level adds more screenshots and Figma API calls
+"configs": [
+{
+"figma_file_token": "<token>",
+"figma_ids": [
+"id-1",
+"id-2"
+],
+"screenshot_names": [
+"homepage",
+"about"
+]
+},
+{
+"figma_file_token": "<token>",
+"figma_ids": [
+"id-3",
+"id-4"
+],
+"screenshot_names": [
+"xyz",
+"abc"
+]
+}
+]
+}
 }
 ```
 >Note:  Unlike vanilla Figma CLI, designs.json includes browser parameters and auto-fetches viewports of Figma frames for efficient comparison.
@@ -247,19 +479,19 @@ Add `auto_detect_height: false` to the entry in `figma.configs`:
 
 ```json title="designs.json"
 {
-  "web": {
-    "browsers": ["chrome"]
-  },
-  "figma": {
-    "configs": [
-      {
-        "figma_file_token": "<token>",
-        "figma_ids": ["id-1"],
-        "screenshot_names": ["homepage.png"],
-        "auto_detect_height": false
-      }
-    ]
-  }
+"web": {
+"browsers": ["chrome"]
+},
+"figma": {
+"configs": [
+{
+"figma_file_token": "<token>",
+"figma_ids": ["id-1"],
+"screenshot_names": ["homepage.png"],
+"auto_detect_height": false
+}
+]
+}
 }
 ```
 
@@ -269,10 +501,10 @@ Capture the website at the same width, without a height, so that SmartUI takes a
 
 ```json title="web-config.json"
 {
-  "web": {
-    "browsers": ["chrome"],
-    "viewports": [[1512]]
-  }
+"web": {
+"browsers": ["chrome"],
+"viewports": [[1512]]
+}
 }
 ```
 
@@ -299,8 +531,8 @@ For a Figma frame of 1512 x 5710 px:
 **Build Names**
 
 ```bash
-   npx smartui upload-figma-web designs.json --buildName "v1.0.0"
-   ```
+npx smartui upload-figma-web designs.json --buildName "v1.0.0"
+```
 
 **Screenshot Names**
 
@@ -347,15 +579,15 @@ cy.smartuiSnapshot("homepage.png");
 
 ```json
 {
-  "figma": {
-    "configs": [
-      {
-        "figma_file_token": "abc12345",
-        "figma_ids": ["id-1", "id-2"],
-        "screenshot_names": ["homepage.png", "about.png"]  // Include .png extension
-      }
-    ]
-  }
+"figma": {
+"configs": [
+{
+"figma_file_token": "abc12345",
+"figma_ids": ["id-1", "id-2"],
+"screenshot_names": ["homepage.png", "about.png"]  // Include .png extension
+}
+]
+}
 }
 ```
 
@@ -400,15 +632,15 @@ cy.smartuiSnapshot("homepage.png");
 
 ```json
 {
-  "figma": {
-    "configs": [
-      {
-        "figma_file_token": "abc12345",
-        "figma_ids": ["id-1", "id-2"],
-        "screenshot_names": ["homepage.png", "about.png"]  // Include .png extension
-      }
-    ]
-  }
+"figma": {
+"configs": [
+{
+"figma_file_token": "abc12345",
+"figma_ids": ["id-1", "id-2"],
+"screenshot_names": ["homepage.png", "about.png"]  // Include .png extension
+}
+]
+}
 }
 ```
 
@@ -424,8 +656,8 @@ For each entry in `figma.configs`, `upload-figma-web` makes:
 
 | Figma API call | How many |
 |----------------|----------|
-| `GET /v1/files/<file>` | 2 (one to check the token and file before the build is created, one to read the frames) |
-| `GET /v1/images/<file>` | 1 for every 10 frames it renders |
+| `GET /v1/files/` | 2 (one to check the token and file before the build is created, one to read the frames) |
+| `GET /v1/images/` | 1 for every 10 frames it renders |
 
 For example, a configuration with two files and 25 frames in each makes 2 x (2 + 3) = 10 Figma API calls. The number of frames rendered is the `figma_ids` you list, plus every node that `depth` adds, so a large `depth` value on a big file multiplies the image calls.
 
@@ -449,8 +681,8 @@ SmartUI does not wait and retry a rate-limited call, so the upload stops at the 
 Verify Figma Token
 
 ```bash
-   echo $FIGMA_TOKEN
-   ```
+echo $FIGMA_TOKEN
+```
    Ensure the token is valid and has not expired. Generate a new token from [Figma Settings](https://www.figma.com/settings).
 
 Check File Token
@@ -503,8 +735,8 @@ Browser-Specific Issues
 Verify Project Token
 
 ```bash
-   echo $PROJECT_TOKEN
-   ```
+echo $PROJECT_TOKEN
+```
    Ensure the token is set correctly and matches your SmartUI project.
 
 Check Project Type
@@ -512,18 +744,18 @@ Check Project Type
 - Ensure project is created as **CLI** type
    - Verify project exists in SmartUI dashboard
 If you encounter issues not covered here:
-- Review the [Comprehensive Troubleshooting Guide](https://www.testmuai.com/support/docs/smartui-troubleshooting-guide) for detailed solutions
-- Check [Figma CLI Documentation](https://www.testmuai.com/support/docs/smartui-cli-figma) for basic Figma workflows
+- Review the [Comprehensive Troubleshooting Guide](/support/docs/smartui-troubleshooting-guide) for detailed solutions
+- Check [Figma CLI Documentation](/support/docs/smartui-cli-figma) for basic Figma workflows
 - Visit [TestMu AI Support](https://www.testmuai.com/support/docs/) for additional resources
 - Contact support at support@testmuai.com or use [24/7 Chat Support](https://www.testmuai.com/support/docs/)
 
 ## Additional Resources
 
-- [Comprehensive Troubleshooting Guide](https://www.testmuai.com/support/docs/smartui-troubleshooting-guide)
-- [Figma CLI Documentation](https://www.testmuai.com/support/docs/smartui-cli-figma)
-- [Figma-App CLI Documentation](https://www.testmuai.com/support/docs/smartui-cli-figma-app)
-- [Baseline Management](https://www.testmuai.com/support/docs/smartui-baseline-management)
-- [Running Your First Project](https://www.testmuai.com/support/docs/smartui-running-your-first-project)
+- [Comprehensive Troubleshooting Guide](/support/docs/smartui-troubleshooting-guide)
+- [Figma CLI Documentation](/support/docs/smartui-cli-figma)
+- [Figma-App CLI Documentation](/support/docs/smartui-cli-figma-app)
+- [Baseline Management](/support/docs/smartui-baseline-management)
+- [Running Your First Project](/support/docs/smartui-running-your-first-project)
 - [SmartUI API Documentation](https://www.testmuai.com/support/api-doc/)
 
 ### View SmartUI Results

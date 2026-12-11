@@ -2,6 +2,76 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
+\n\n## Best Practices\n\n\n\n\n**Secret Management**\n\n- Never commit credentials to repository\n- Use Bitbucket Pipelines Variables for all sensitive data\n- Rotate secrets regularly\n- Use different secrets for different environments\n\n<\/TabItem>\n\n\n**Pipeline Optimization**\n\n- Use parallel steps for faster execution\n- Cache dependencies to speed up pipelines\n- Only run visual tests on relevant branches\n- Set up pipeline conditions to avoid unnecessary runs\n\n**Example:**\n```yaml\nbranches:\n  main:\n    - step:\n        name: Run Visual Tests"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Code sample 2",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "YAML",
+        "text": "variables:\n  BUILD_NAME: \"$BITBUCKET_BRANCH-$BITBUCKET_COMMIT\""
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Pass variable to step",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "YAML",
+        "text": "   variables:\n     PROJECT_TOKEN: $PROJECT_TOKEN"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Check pipeline logs for errors",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "YAML",
+        "text": "   after-script:\n     - echo \"Checking logs...\""
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Run tests in parallel using parallel steps",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "YAML",
+        "text": "   parallel:\n     - step:\n         name: Test Group 1\n     - step:\n         name: Test Group 2"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Use specific Node version",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "YAML",
+        "text": "   image: node:18"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Clear npm cache",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "YAML",
+        "text": "   script:\n     - npm cache clean --force\n     - npm install"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Ensure Node.js is available",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "YAML",
+        "text": "   image: node:18"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Verify npm is available",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "YAML",
+        "text": "   script:\n     - npm --version"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Install SmartUI CLI explicitly",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "YAML",
+        "text": "   script:\n     - npm install -g @lambdatest/smartui-cli"
+      }
+    ],
+    "dateModified": "2026-09-09T19:10:37+05:30"
+  }) }}
+/>
+
 > Project. Enter your Project details and click on Create Project. Now click on the Create Repository button. You can either create a new repository or import your existing repository.",
           "url": "https://www.testmuai.com/support/docs/smartui-with-bitbucket/#step-1-setup-your-projects-and-repository-in-bitbucket"
         },
@@ -75,9 +145,9 @@ You can also store your *LT_USERNAME*, *LT_ACCESS_KEY* and *PROJECT_TOKEN* as se
 **Example:**
 ```yaml
 branches:
-  main:
-    - step:
-        name: Run Visual Tests
+main:
+- step:
+name: Run Visual Tests
 ```
 
 **Build Naming**
@@ -89,7 +159,7 @@ branches:
 **Example:**
 ```yaml
 variables:
-  BUILD_NAME: "$BITBUCKET_BRANCH-$BITBUCKET_COMMIT"
+BUILD_NAME: "$BITBUCKET_BRANCH-$BITBUCKET_COMMIT"
 ```
 
 **Error Handling**
@@ -150,7 +220,7 @@ variables:
 2. Pass variable to step:
 ```yaml
 variables:
-  PROJECT_TOKEN: $PROJECT_TOKEN
+PROJECT_TOKEN: $PROJECT_TOKEN
 ```
 
 3. Check variable is secured if needed
@@ -175,7 +245,7 @@ variables:
 2. Check pipeline logs for errors:
 ```yaml
 after-script:
-  - echo "Checking logs..."
+- echo "Checking logs..."
 ```
 
 3. Verify network connectivity in pipeline
@@ -198,10 +268,10 @@ after-script:
 2. Run tests in parallel using parallel steps:
 ```yaml
 parallel:
-  - step:
-      name: Test Group 1
-  - step:
-      name: Test Group 2
+- step:
+name: Test Group 1
+- step:
+name: Test Group 2
 ```
 
 3. Optimize test execution
@@ -226,8 +296,8 @@ image: node:18
 2. Clear npm cache:
 ```yaml
 script:
-  - npm cache clean --force
-  - npm install
+- npm cache clean --force
+- npm install
 ```
 
 3. Use package-lock.json for consistent installs
@@ -252,13 +322,13 @@ image: node:18
 2. Verify npm is available:
 ```yaml
 script:
-  - npm --version
+- npm --version
 ```
 
 3. Install SmartUI CLI explicitly:
 ```yaml
 script:
-  - npm install -g @lambdatest/smartui-cli
+- npm install -g @lambdatest/smartui-cli
 ```
 
 **Getting Help**
@@ -266,13 +336,13 @@ script:
 If you encounter issues not covered here:
 
 - Review [Bitbucket Pipelines Documentation](https://support.atlassian.com/bitbucket-cloud/docs/get-started-with-bitbucket-pipelines/)
-- Check [SmartUI CLI Documentation](https://www.testmuai.com/support/docs/smartui-cli) for CLI-specific issues
+- Check [SmartUI CLI Documentation](/support/docs/smartui-cli) for CLI-specific issues
 - Visit [TestMu AI Support](https://www.testmuai.com/support/docs/) for additional resources
 - Contact support at support@testmuai.com or use [24/7 Chat Support](https://www.testmuai.com/support/docs/)
 
 ## Additional Resources
 
-- [SmartUI CLI Documentation](https://www.testmuai.com/support/docs/smartui-cli)
+- [SmartUI CLI Documentation](/support/docs/smartui-cli)
 - [Bitbucket Pipelines Documentation](https://support.atlassian.com/bitbucket-cloud/docs/get-started-with-bitbucket-pipelines/)
-- [Project Settings](https://www.testmuai.com/support/docs/smartui-project-settings)
-- [Running Your First Project](https://www.testmuai.com/support/docs/smartui-running-your-first-project)
+- [Project Settings](/support/docs/smartui-project-settings)
+- [Running Your First Project](/support/docs/smartui-running-your-first-project)

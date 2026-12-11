@@ -96,7 +96,7 @@ Common CSS selector patterns:
 
 Dedicated Proxy allows Web Scanner to access network-restricted resources through a whitelisted IP address. This is particularly useful for enterprise environments where resources are protected by IP whitelisting.
 
-For detailed information about dedicated proxy configuration and IP whitelisting, refer to the [Dedicated Proxy Documentation](https://www.testmuai.com/support/docs/dedicated-proxy).
+For detailed information about dedicated proxy configuration and IP whitelisting, refer to the [Dedicated Proxy Documentation](/support/docs/dedicated-proxy).
 
 ### When to Use Dedicated Proxy
 
@@ -159,7 +159,7 @@ Geolocation can be configured in two ways:
 **Method 2: Scheduling Phase**
 - Geolocation can also be configured by selecting the timezone during the scheduling phase. When you set up your scan schedule, you can choose a timezone that corresponds to your desired geographic location.
 
-For more information about geolocation capabilities and supported locations, refer to the [Selenium Geolocation Documentation](https://www.testmuai.com/support/docs/selenium-geolocation-capabilities).
+For more information about geolocation capabilities and supported locations, refer to the [Selenium Geolocation Documentation](/support/docs/selenium-geolocation-capabilities).
 
 ### Supported Locations
 
@@ -188,7 +188,7 @@ Web Scanner supports geolocation simulation for numerous countries and regions w
 
 Tunnel enables Web Scanner to access locally hosted web pages and applications. This is essential for testing development environments, staging servers, or applications behind firewalls.
 
-For comprehensive tunnel setup instructions, configuration options, and troubleshooting, refer to the [Testing Locally Hosted Pages Documentation](https://www.testmuai.com/support/docs/testing-locally-hosted-pages).
+For comprehensive tunnel setup instructions, configuration options, and troubleshooting, refer to the [Testing Locally Hosted Pages Documentation](/support/docs/testing-locally-hosted-pages).
 
 ### When to Use Tunnel
 
@@ -298,7 +298,7 @@ Cookies are available for **Visual UI** scans. Accessibility scans do not show t
 
 ### Add Cookies to a Scan
 
-1. In the **Add URLs** step of a new scan, or the **Add URLs** section of the [scan editor](https://www.testmuai.com/support/docs/web-scanner-edit-clone-scans/), go to **Advanced Configurations**.
+1. In the **Add URLs** step of a new scan, or the **Add URLs** section of the [scan editor](/support/docs/web-scanner-edit-clone-scans/), go to **Advanced Configurations**.
 2. Next to **Cookies**, click **Add Cookies**.
 
 3. In **Domain Name**, enter the domain the cookies belong to, without `www.`. For example, enter `example.com`, not `www.example.com`. If you include `www.`, the field shows "Please remove `www.` before entering the domain".
@@ -345,9 +345,9 @@ You can combine multiple advanced features in a single scan:
 
 ## Additional Resources
 
-- [Web Scanner Overview](https://www.testmuai.com/support/docs/web-scanner-overview)
-- [Starting a Visual UI Scan](https://www.testmuai.com/support/docs/web-scanner-visual-scan)
-- [Testing Locally Hosted Pages](https://www.testmuai.com/support/docs/testing-locally-hosted-pages)
-- [Dedicated Proxy Documentation](https://www.testmuai.com/support/docs/dedicated-proxy)
-- [HTTP Basic Authentication](https://www.testmuai.com/support/docs/http-basic-authentication)
-- [Edit and Clone Scans](https://www.testmuai.com/support/docs/web-scanner-edit-clone-scans)
+- [Web Scanner Overview](/support/docs/web-scanner-overview)
+- [Starting a Visual UI Scan](/support/docs/web-scanner-visual-scan)
+- [Testing Locally Hosted Pages](/support/docs/testing-locally-hosted-pages)
+- [Dedicated Proxy Documentation](/support/docs/dedicated-proxy)
+- [HTTP Basic Authentication](/support/docs/http-basic-authentication)
+- [Edit and Clone Scans](/support/docs/web-scanner-edit-clone-scans)

@@ -6,7 +6,7 @@ The pack is the fastest way to understand a failure, because everything is in on
 
 ## The four steps
 
-1. **Open the pack.** Run `kane-cli evidence serve <pack>` and open the `viewer` URL.
+1. **Open the pack.** Run `kane-cli evidence serve ` and open the `viewer` URL.
 2. **Go to the failed step.** The run overview marks it. The failure record shows the error message and the page state at the moment of failure.
 3. **Check the step's console and network activity.** Logs are sliced per step, so you see exactly what the browser logged and requested while that step ran. A 4xx or 5xx response, or a JS error here, usually explains the failure.
 4. **Look at the annotated screenshot.** It highlights the element the agent was acting on, which makes "clicked the wrong thing" and "element was not there" failures obvious.
@@ -45,7 +45,7 @@ unzip -p <execution_id>.evidence tests/<test-id>/result.yaml
 
 ## When the pack itself looks wrong
 
-If a pack will not open, run [`kane-cli evidence validate`](https://www.testmuai.com/support/docs/kane-cli-evidence-validate/). An unsealed pack, for example from a run that was killed hard, is checked for structure only and can still report valid. A truncated pack cannot be read at all. Either way the session directory still holds that run's pack:
+If a pack will not open, run [`kane-cli evidence validate`](/support/docs/kane-cli-evidence-validate/). An unsealed pack, for example from a run that was killed hard, is checked for structure only and can still report valid. A truncated pack cannot be read at all. Either way the session directory still holds that run's pack:
 
 ```text
 ~/.testmuai/kaneai/sessions/<session-id>/evidence/
@@ -53,5 +53,5 @@ If a pack will not open, run [`kane-cli evidence validate`](https://www.testmuai
 
 ## Next steps
 
-- [Pack structure](https://www.testmuai.com/support/docs/kane-cli-evidence-pack-structure/) — where each artifact lives.
-- [Validating packs](https://www.testmuai.com/support/docs/kane-cli-evidence-validate/) — check a suspect pack.
+- [Pack structure](/support/docs/kane-cli-evidence-pack-structure/) — where each artifact lives.
+- [Validating packs](/support/docs/kane-cli-evidence-validate/) — check a suspect pack.

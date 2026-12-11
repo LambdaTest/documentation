@@ -27,8 +27,8 @@ The dashboard for real-time desktop browser testing is designed to simplify the 
 - **URL Input Field :** Enter the URL of your web application which you want to test in the real time console of TestMu AI.
 
 ### Additional Options
-- The top panel contains advanced settings, including the ability to enable a [Tunnel](https://www.testmuai.com/support/docs/real-time-locally-hosted-pages/) for testing internal or locally hosted applications, as well as a toggle for Private Cloud access if applicable.
-- [Chrome Extensions](https://www.testmuai.com/support/docs/pre-loaded-chrome-extension/) dropdown allows for adding extensions during a test session, making it suitable for testing add-on functionalities.
+- The top panel contains advanced settings, including the ability to enable a [Tunnel](/support/docs/real-time-locally-hosted-pages/) for testing internal or locally hosted applications, as well as a toggle for Private Cloud access if applicable.
+- [Chrome Extensions](/support/docs/pre-loaded-chrome-extension/) dropdown allows for adding extensions during a test session, making it suitable for testing add-on functionalities.
 - The Start button triggers the virtual machine with the chosen settings.
 
 These features provide flexibility for comprehensive browser testing, making it easier to identify issues and ensure a consistent user experience across different configurations.

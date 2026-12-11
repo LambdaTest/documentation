@@ -1,12 +1,6 @@
-# How to Use Testing Tools In-Session?
+# How to use testing tools in-session?
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
-
-With TestMu AI Real Device App Testing, you get access to a plethora of features that helps QA ease their app testing process, without the need of leaving the instance window. From mark as bug and changing IP geolocation, to in-depth device logs and network logs, TestMu AI's real device app testing offers it all.
-
-Let us get an overview of all the features in our real device instance:
-
-## Comprehensive Sidebar
 
 ### Home
 
@@ -44,7 +38,7 @@ All screenshots and video recordings from test sessions are stored in the Galler
 
 The **IP Geolocation** feature allows you to emulate website and mobile experiences from 180+ countries using local IP addresses. This enables you to test localized elements like pricing, languages, and product offerings. With IP Geolocation activated, you can verify that your app's traffic is coming from a particular country, facilitating thorough global testing.
 
-Check out our detailed support documentation to know more about the [IP Geolocation](https://www.testmuai.com/support/docs/list-of-supported-locales/) feature.
+Check out our detailed support documentation to know more about the [IP Geolocation](/support/docs/list-of-supported-locales/) feature.
 
 ### GPS Location
 
@@ -58,13 +52,13 @@ With TestMu AI’s **Network Throttling**, you can test mobile applications acro
 
 You can simulate these network environments using either pre-defined profiles or by creating custom network profiles to suit your needs.
 
-Check out our detailed support documentation to know more about the [Network Throttling](https://www.testmuai.com/support/docs/app-auto-network-throttling/) feature.
+Check out our detailed support documentation to know more about the [Network Throttling](/support/docs/app-auto-network-throttling/) feature.
 
 ### Files Upload
 
 Real device app testing on TestMu AI comes with preloaded media files on remote devices for testing scenarios that need file access. Additionally, you have the option to upload your own media or non-media files to cover your testing scenarios. You can upload files with formats: JPEG, PNG, MP4, 3GP, PDF, CSV, DOC and other major formats.
 
-Check out our detailed support documentation to know more about the [Files Upload](https://www.testmuai.com/support/docs/upload-media/) feature.
+Check out our detailed support documentation to know more about the [Files Upload](/support/docs/upload-media/) feature.
 
 ### iOS Settings
 
@@ -75,7 +69,7 @@ With the **iOS settings**, you can access the crash logs as well as the app sett
 
   The **App Settings** option is shown only for apps that include a Settings Bundle. If the app under test does not have a Settings Bundle, the **App Settings** option is hidden. Legacy apps where the bundle flag is not set continue to show it.
 
-- **Accessibility :** Accessibility testing on iOS devices focuses on ensuring that applications and web content are usable by individuals with different abilities. Learn in detailed way about [Accessibility in iOS devices.](https://www.testmuai.com/support/docs/accessibility-settings-ios)
+- **Accessibility :** Accessibility testing on iOS devices focuses on ensuring that applications and web content are usable by individuals with different abilities. Learn in detailed way about [Accessibility in iOS devices.](/support/docs/accessibility-settings-ios)
 
 - **Select Date and Time :** Opens a modal where you can:
   - Toggle **Set Automatically** to sync with network time.
@@ -94,7 +88,6 @@ Under Device Control, you'll find multiple options to customize your device's se
 2. **Rotate**: Change the screen orientation between landscape and portrait modes.
 3. **Recent Apps** : Available on `iOS 15` and above, this feature allows you to view recent apps. Note that it is not supported on devices that rely on a physical button for accessing recent apps instead of the swipe-up gesture.
 4. **Bluetooth**: Used to enable the bluetooth functionality during the session.
-5. **Fold Device**: Available on Samsung Galaxy foldable devices, this option lets you switch the device between its folded and unfolded states.
 
 ### Settings
 
@@ -132,8 +125,6 @@ In the **Device Logs** panel, you can search the logs, filter them with **Filter
 ### UI Inspector
 
 The Intelligent **UI Inspector** for real device testing streamlines mobile app testing by enabling direct interaction with devices, allowing testers to efficiently inspect app elements without the need of repeatedly opening and closing the inspector. The Intelligent UI Inspector offers the capability to crеatе custom XPaths еffortlеssly for automation test scripts.
-
-To learn more, see the [UI Inspector](https://www.testmuai.com/support/docs/ui-inspector/) and [Appium Inspector](https://www.testmuai.com/support/docs/appium-inspector-on-real-devices-app/) documentation.
 
 ### Test Manager
 

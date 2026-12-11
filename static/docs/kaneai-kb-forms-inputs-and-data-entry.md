@@ -2,6 +2,34 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
+';"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Search Fields with Autocomplete",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "text": "type \"New Yo\" in the search field\nwait for 2 seconds\nclick on \"New York, NY\" in the suggestions dropdown"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Scenario: Address Autocomplete (Google Places)",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "text": "type \"221B Baker\" in the address field\nwait for 3 seconds\nclick on \"221B Baker Street, London\" in the autocomplete suggestions\nassert the city field contains \"London\""
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Hiding the Keyboard (Mobile)",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "text": "type \"test@example.com\" in the email field and press Enter"
+      }
+    ],
+    "dateModified": "2026-09-09T19:16:50+05:30"
+  }) }}
+/>
+
 Forms are at the heart of most web applications: login pages, registration flows, checkout processes, search filters, and admin panels. This guide covers how to handle every type of form element in KaneAI with real-world testing scenarios.
 
 ## Text Input Fields
@@ -25,7 +53,7 @@ create a parameter using /(slash) command called username
 type ${username} in the username field
 ```
 
-Parameters once used in authoring can be used to input different data values via dataset. See the [Parameters](https://www.testmuai.com/support/docs/kane-ai-using-parameters/) guide for more information.
+Parameters once used in authoring can be used to input different data values via dataset. See the [Parameters](/support/docs/kane-ai-using-parameters/) guide for more information.
 
 For test data that needs to be unique each run, use **smart variables**:
 
@@ -34,7 +62,7 @@ type {{smart.random_email}} in the email field
 type {{smart.random_phone}} in the phone number field
 ```
 
-Smart variables like `{{smart.random_email}}` generate unique values every run, which is ideal for registration flows where duplicate emails would fail. See the [Smart Variables](https://www.testmuai.com/support/docs/kane-ai-smart-variables/) guide for the full list.
+Smart variables like `{{smart.random_email}}` generate unique values every run, which is ideal for registration flows where duplicate emails would fail. See the [Smart Variables](/support/docs/kane-ai-smart-variables/) guide for the full list.
 
 ## Dropdown & Select Menus
 
@@ -47,7 +75,7 @@ select "California" from the state dropdown
 
 ### Custom Dropdowns (Non-Native)
 
-Many modern applications use custom-built dropdowns that aren't standard HTML `<select>` elements. For these, use a click-then-select pattern:
+Many modern applications use custom-built dropdowns that aren't standard HTML `` elements. For these, use a click-then-select pattern:
 
 ```
 click on the "Country" dropdown
@@ -170,7 +198,7 @@ KaneAI supports uploading files during test authoring. Use the `/` command to ac
 upload file {{FILE_sample_report_pd}} to the file input
 ```
 
-For detailed instructions, refer to [File Upload & Download Testing](https://www.testmuai.com/support/docs/kaneai-upload-and-download-files).
+For detailed instructions, refer to [File Upload & Download Testing](/support/docs/kaneai-upload-and-download-files).
 
 ## OTP & PIN Fields
 
@@ -194,7 +222,7 @@ click on "Verify" button
 assert "Welcome, John" is visible
 ```
 
-For real TOTP-based MFA, see the [TOTP Authentication](https://www.testmuai.com/support/docs/kaneai-totp) guide.
+For real TOTP-based MFA, see the [TOTP Authentication](/support/docs/kaneai-totp) guide.
 
 ## Sliders & Range Inputs
 

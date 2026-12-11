@@ -26,9 +26,9 @@ To make the most of this feature, follow the steps below.
 
 The URL to view an _Artifact_ in a standard job is:
 
-`https://hyperexecute.lambdatest.com/artifact/view/<job-id>?artifactName=<artifact-name>`
+`https://hyperexecute.lambdatest.com/artifact/view/?artifactName=`
 
-- Insert the **_Job ID_** of your test and the name of your _Artifact_ in place of the `<job-id>` and `<artifact-name>` placeholder values.
+- Insert the **_Job ID_** of your test and the name of your _Artifact_ in place of the `` and `` placeholder values.
 
 - This URL will take you to a page where you can access the _Artifact_ and its contents.
 
@@ -52,7 +52,7 @@ You can also use this feature to cycle through the files in your _Artifacts_.
 
 `https://hyperexecute.lambdatest.com/artifact/view/2d835a95-e7ea-4ea7-83e8-608c2f71d95c?artifactName=ExecutionSnapshots&filter=target/site/*.html&`**view=flat**
 
-**3. `&taskId=<task-id>`:** If you want to access the Artifacts for a particular task, then add this in your URL.
+**3. `&taskId=`:** If you want to access the Artifacts for a particular task, then add this in your URL.
 
 - For example, if you want to view the _Artifacts_ for a task with _Task ID_ `df8604cf-7af2-48b6-903d-786028078640` for the same job that was used above, then your URL will be:
 

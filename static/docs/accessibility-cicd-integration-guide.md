@@ -19,7 +19,7 @@ Use this guide when you want **Accessibility Automation** (Selenium capabilities
 
 ## Onboarding checklist
 
-1. **Store secrets** as `LT_USERNAME` and `LT_ACCESS_KEY` (or your platform’s secret manager) and inject them into the job, never commit keys to the repo ([credentials guide](https://www.testmuai.com/support/docs/using-environment-variables-for-authentication-credentials/)).
+1. **Store secrets** as `LT_USERNAME` and `LT_ACCESS_KEY` (or your platform’s secret manager) and inject them into the job, never commit keys to the repo ([credentials guide](/support/docs/using-environment-variables-for-authentication-credentials/)).
 2. **Reuse the same command** you already use locally (`mvn test`, `dotnet test`, `npm test`, etc.) so CI exercises the identical driver bootstrap that sets `accessibility: true`.
 3. **Start with a smoke slice** (one suite or `@Tag`) so pipeline time stays predictable; expand coverage after reports look correct.
 4. **Open the Automation dashboard** after the first green CI run and confirm the **Accessibility** tab populates; bookmark the filtered view for your team.
@@ -31,22 +31,22 @@ Use this guide when you want **Accessibility Automation** (Selenium capabilities
 name: accessibility-smoke
 on: [pull_request]
 jobs:
-  a11y:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: "17"
-      - name: Run Selenium + Accessibility smoke
-        env:
-          LT_USERNAME: ${{ secrets.LT_USERNAME }}
-          LT_ACCESS_KEY: ${{ secrets.LT_ACCESS_KEY }}
-        run: mvn -q -Dgroups=a11y test
+a11y:
+runs-on: ubuntu-latest
+steps:
+- uses: actions/checkout@v4
+- uses: actions/setup-java@v4
+with:
+distribution: temurin
+java-version: "17"
+- name: Run Selenium + Accessibility smoke
+env:
+LT_USERNAME: ${{ secrets.LT_USERNAME }}
+LT_ACCESS_KEY: ${{ secrets.LT_ACCESS_KEY }}
+run: mvn -q -Dgroups=a11y test
 ```
 
-Adapt `run` to your build tool; the important part is that the invoked tests set Accessibility capabilities per [Selenium](https://www.testmuai.com/support/docs/accessibility-automation-test/) and [settings](https://www.testmuai.com/support/docs/accessibility-automation-settings/).
+Adapt `run` to your build tool; the important part is that the invoked tests set Accessibility capabilities per [Selenium](/support/docs/accessibility-automation-test/) and [settings](/support/docs/accessibility-automation-settings/).
 
 ## Example: Jenkins (pattern)
 
@@ -56,11 +56,11 @@ Adapt `run` to your build tool; the important part is that the invoked tests set
 
 ## Where to review results
 
-- **Automation** build → **Accessibility** tab for the session ([Selenium flow](https://www.testmuai.com/support/docs/accessibility-automation-test/)).
-- For **HyperExecute**, see [HyperExecute integration: Selenium accessibility automation](https://www.testmuai.com/support/docs/selenium-hyperexecute-accessibility-tests/).
+- **Automation** build → **Accessibility** tab for the session ([Selenium flow](/support/docs/accessibility-automation-test/)).
+- For **HyperExecute**, see [HyperExecute integration: Selenium accessibility automation](/support/docs/selenium-hyperexecute-accessibility-tests/).
 
 ## Related docs
 
-- [Accessibility Automation (Overview)](https://www.testmuai.com/support/docs/accessibility-automation/)
-- [Configure Accessibility Automation](https://www.testmuai.com/support/docs/accessibility-automation-settings/)
-- [HyperExecute integration: Selenium accessibility automation](https://www.testmuai.com/support/docs/selenium-hyperexecute-accessibility-tests/)
+- [Accessibility Automation (Overview)](/support/docs/accessibility-automation/)
+- [Configure Accessibility Automation](/support/docs/accessibility-automation-settings/)
+- [HyperExecute integration: Selenium accessibility automation](/support/docs/selenium-hyperexecute-accessibility-tests/)

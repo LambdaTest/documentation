@@ -2,6 +2,75 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
+packages.txt\n#  - chmod 777 /tmp/NuGetScratch\n#  - nuget locals all -clear\n - dotnet build -c Release"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "path",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "text": "\n### What Happens If We Don\u2019t Use It\n- No visual proof or logs\n- Debugging intermittent failures is hard\n- Manual reporting is required\n\n---\n\n## 6. Report Generation\n### Edge Case\nPartial or misconfigured reports can be unreadable, incomplete, or fail to merge in parallel executions.\n\n### Solution\nGenerates human-readable HTML reports showing pass/fail, steps, screenshots, and aggregated results for stakeholders.\n\n```yaml title=\"hyperexecute.yaml\"\nreport: true\npartialReports:\n  location: Report/\n  type: html\n  frameworkName: specflow"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "testDiscovery",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "text": "\n### What Happens If We Don\u2019t Use It\n- Manual selection of tests\n- New tests may never run\n- Reduced test coverage\n  \n---\n\n## 8. testRunnerCommand\n### Edge Case\nRunning all tests every time is inefficient, and category typos or missing attributes can prevent execution.\n\n### Solution\nExecutes only tests with the specified Category. Supports parallelization and selective reruns.\n\n```yaml title=\"hyperexecute.yaml\"\ntestRunnerCommand: dotnet test --filter \"(Category=$test)\""
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "testDiscovery",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "text": "\n- Dynamically extracts test names based on tags\n- Ensures new tests are automatically included\n- Supports parallel execution and CI/CD pipelines\n  \n### What Happens If We Don\u2019t Use It\n- Missing tests due to inconsistent tagging\n- Manual updates required\n- Increased risk of regressions\n  \n---\n\n## 10. Framework Version Compatibility Handling\n### Edge Case\nDifferent .NET versions require different build steps; incorrect handling causes build failures or runner crashes.\n\n### Solution\nBuilds projects correctly based on target framework, ensuring compatibility with HyperExecute runners.\n\n**`.NET 6`+**: Use dotnet build in pre-steps\n**`.NET <6`**: Build locally and upload DLLs\n\n```yaml title=\"hyperexecute.yaml\"\nC:\\PROGRA~2\\Micros~1\\2019\\Community\\MSBuild\\Current\\Bin\\MSBuild.exe /p:Configuration=Release /p:TargetFramework=net472 /t:restore"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Solution",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "XML",
+        "text": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n \n  \n    \n    \n  <\/packageSources>\n  \n    \n        \n        \n    <\/Testplayer>\n  <\/packageSourceCredentials>\n<\/configuration>"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Solution",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "YAML",
+        "text": "vstest.console.exe \"GlobalPolaris\\bin\\Debug\\net472\\GlobalPolaris.dll\" /Settings:GlobalPolaris\\RunSettings.runsettings /TestCaseFilter:\"FullyQualifiedName~$test\""
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Solution",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "YAML",
+        "text": "& \"C:\\PROGRA~2\\NUnit.org\\nunit-console\\nunit3-console.exe\" \"\" --where=\"cat==$tag\" --explore"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "differentialUpload",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "text": "\n### What Happens If We Don\u2019t Use It\n- Slow uploads\n- Wasted resources\n- Longer pipeline durations\n\n---\n\n## 15. Certificate Management for Browser Authentication\n### Edge Case\nBrowser tests requiring client certificates fail without proper installation.\n\n### Solution\nInstalls certificates in browser environment for authenticated sessions.\n\n```yaml title=\"hyperexecute.yaml\"\n%HYPEREXECUTE_WORKING_DIR%//Hyperexecute//cert_manager.exe --chrome -i atest089.pfx"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Solution",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "text": "\n### What Happens If We Don\u2019t Use It\n- Missing or inaccurate test reporting \n- Dashboard metrics incomplete\n\n---\n\n## 17. Custom SpecFlow Reporting Configuration\n### Edge Case\nStandard reports may not provide enough detail for complex SpecFlow tests.\n\n### Solution\nGenerates custom reports with metadata and email notifications.\n\n```yaml title=\"hyperexecute.yaml\"\nreport: true\npartialReports:\n  location: GlobalPolaris/Reports\n  type: html\n  frameworkName: specflow-custom\nemail:\n  to: [\"example@lambdatest.com\"]\nmetaInfo: [\"project-name:Global Polaris Regression\",\"project-env:QA\"]"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "commands",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "text": "\n### What Happens If We Don\u2019t Use It\n- Tests fail\n- New features not executed\n- Manual DLL verification required\n\n---\n\n## 19. Feature File Level Discovery (Matrix)\n### Edge Case\nAll tests running together reduce parallelism and rerun flexibility.\n\n### Solution\nRun each feature individually to enable parallel execution and selective reruns.\n\n```yaml title=\"hyperexecute.yaml\"\nmatrix:\n  featurefile:\n    - \"Features/Login.feature\"\n    - \"Features/Search.feature\"\n    - \"Features/Checkout.feature\"\n\ntest:\n  commands:\n    - nunit3-console.exe \"bin/Release/net6.0/YourProject.dll\" --where \"cat == '$featurefile'\""
+      }
+    ],
+    "dateModified": "2026-09-09T19:10:37+05:30"
+  }) }}
+/>
 This guide provides a complete reference for integrating C# NUnit SpecFlow tests with HyperExecute, covering edge cases, solutions, YAML setup, artifact management, remote test discovery, and reporting.
 
 ## 1. Autosplit
@@ -31,7 +100,7 @@ The matrix runs tests concurrently on Mac, Windows, and Linux, detecting OS-spec
 
 ```yaml title="hyperexecute.yaml"
 matrix:
-  os: [mac, win, linux]
+os: [mac, win, linux]
 
 runson: ${matrix.os}
 ```
@@ -50,9 +119,9 @@ Predefining NuGet paths ensures controlled caching, reliable builds across OSes,
 
 ```yaml title="hyperexecute.yaml"
 env:
-  NUGET_PACKAGES: '/home/ltuser/.nuget/packages/'
-  NUGET_HTTP_CACHE_PATH: '/home/ltuser/.local/share/NuGet/v3-cache'
-  NUGET_PLUGINS_CACHE_PATH: '/home/ltuser/.local/share/NuGet/plugins-cache'
+NUGET_PACKAGES: '/home/ltuser/.nuget/packages/'
+NUGET_HTTP_CACHE_PATH: '/home/ltuser/.local/share/NuGet/v3-cache'
+NUGET_PLUGINS_CACHE_PATH: '/home/ltuser/.local/share/NuGet/plugins-cache'
 ```
 
 ### What Happens If We Don’t Use It
@@ -70,11 +139,11 @@ Dependencies may not be restored or projects may not build correctly if pre-step
 
 ```yaml title="hyperexecute.yaml"
 pre:
- - dotnet restore
- - dotnet list OnlySpecTest.csproj package > packages.txt
+- dotnet restore
+- dotnet list OnlySpecTest.csproj package > packages.txt
 #  - chmod 777 /tmp/NuGetScratch
 #  - nuget locals all -clear
- - dotnet build -c Release
+- dotnet build -c Release
 ```
 
 - **dotnet restore** -> Restores NuGet packages
@@ -96,12 +165,12 @@ Artifacts centralize outputs like HTML reports and screenshots, enabling debug, 
 
 ```yaml title="hyperexecute.yaml"
 uploadArtefacts:
- - name: Execution_Report
-   path:
-    - Report/**
- - name: Execution_Screenshots
-   path:
-    - Screenshots/**/**
+- name: Execution_Report
+path:
+- Report/**
+- name: Execution_Screenshots
+path:
+- Screenshots/**/**
 ```
 
 ### What Happens If We Don’t Use It
@@ -119,9 +188,9 @@ Generates human-readable HTML reports showing pass/fail, steps, screenshots, and
 ```yaml title="hyperexecute.yaml"
 report: true
 partialReports:
-  location: Report/
-  type: html
-  frameworkName: specflow
+location: Report/
+type: html
+frameworkName: specflow
 ```
 
 ### What Happens If We Don’t Use It
@@ -138,9 +207,9 @@ Remote discovery automatically detects new @tags or features, enabling paralleli
 
 ```yaml title="hyperexecute.yaml"
 testDiscovery:
-  type: raw
-  mode: remote
-  command: grep -rni 'Features' -e '@' --include=*.feature | sed 's/.*@//'
+type: raw
+mode: remote
+command: grep -rni 'Features' -e '@' --include=*.feature | sed 's/.*@//'
 ```
 
 ### What Happens If We Don’t Use It
@@ -172,10 +241,10 @@ Projects may have diverse tagging strategies, making standard discovery unreliab
 
 ```yaml title="hyperexecute.yaml"
 testDiscovery:
-  type: raw
-  mode: remote
-  shell: bash
-  command: grep -E -w -R -A10 --include='*.feature.cs' ${tagname} AllInOneProject/features | grep 'public void' | cut -d' ' -f2- | awk '{print $3}' | sed 's/()$//'  | sed 's/TestTearDown//g'
+type: raw
+mode: remote
+shell: bash
+command: grep -E -w -R -A10 --include='*.feature.cs' ${tagname} AllInOneProject/features | grep 'public void' | cut -d' ' -f2- | awk '{print $3}' | sed 's/()$//'  | sed 's/TestTearDown//g'
 ```
 
 - Dynamically extracts test names based on tags
@@ -216,16 +285,16 @@ Configures private feeds securely to ensure reliable dependency resolution acros
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <configuration>
-  <packageSources>
-    <add key="nuget.org" value="https://api.nuget.org/v3/index.json" protocolVersion="3" />
-    <add key="Testplayer" value="http://testplayer.jfrog.io/tcgplayer/api/nuget/nuget" />
-  </packageSources>
-  <packageSourceCredentials>
-    <Testplayer>
-        <add key="Username" value="readonlyuser" />
-        <add key="ClearTextPassword" value="R3dD3ckW1ns" />
-    </Testplayer>
-  </packageSourceCredentials>
+<packageSources>
+<add key="nuget.org" value="https://api.nuget.org/v3/index.json" protocolVersion="3" />
+<add key="Testplayer" value="http://testplayer.jfrog.io/tcgplayer/api/nuget/nuget" />
+</packageSources>
+<packageSourceCredentials>
+<Testplayer>
+<add key="Username" value="readonlyuser" />
+<add key="ClearTextPassword" value="R3dD3ckW1ns" />
+</Testplayer>
+</packageSourceCredentials>
 </configuration>
 ```
 
@@ -274,8 +343,8 @@ Uploads only changed files, reducing upload time and network usage.
 
 ```yaml title="hyperexecute.yaml"
 differentialUpload:
-  enabled: true
-  ttlHours: 300
+enabled: true
+ttlHours: 300
 ```
 
 ### What Happens If We Don’t Use It
@@ -308,14 +377,14 @@ Custom function reports statuses for tracking and dashboards.
 ```java title="test.java"
 public void CleanUp(string[] tagName, ScenarioExecutionStatus scenarioStatus, string scenarioName)
 {
-    string STATUS = scenarioStatus.ToString() switch
-    {
-        "OK" => "passed",
-        "UndefinedStep" => "skipped",
-        "TestError" => "failed",
-        _ => "others"
-    };
-    ((IJavaScriptExecutor)Properties.driver).ExecuteScript($"lambda-status={STATUS}");
+string STATUS = scenarioStatus.ToString() switch
+{
+"OK" => "passed",
+"UndefinedStep" => "skipped",
+"TestError" => "failed",
+_ => "others"
+};
+((IJavaScriptExecutor)Properties.driver).ExecuteScript($"lambda-status={STATUS}");
 }
 ```
 
@@ -333,11 +402,11 @@ Generates custom reports with metadata and email notifications.
 ```yaml title="hyperexecute.yaml"
 report: true
 partialReports:
-  location: GlobalPolaris/Reports
-  type: html
-  frameworkName: specflow-custom
+location: GlobalPolaris/Reports
+type: html
+frameworkName: specflow-custom
 email:
-  to: ["example@lambdatest.com"]
+to: ["example@lambdatest.com"]
 metaInfo: ["project-name:Global Polaris Regression","project-env:QA"]
 ```
 
@@ -357,13 +426,13 @@ Ensures correct DLL is built and executed on the proper runner.
 runson: win
 
 pre:
-  commands:
-    - dotnet restore
-    - dotnet build YourSolution.sln -c Release
+commands:
+- dotnet restore
+- dotnet build YourSolution.sln -c Release
 
 test:
-  commands:
-    - nunit3-console.exe "bin/Release/net6.0/YourProject.dll"
+commands:
+- nunit3-console.exe "bin/Release/net6.0/YourProject.dll"
 ```
 
 ### What Happens If We Don’t Use It
@@ -380,14 +449,14 @@ Run each feature individually to enable parallel execution and selective reruns.
 
 ```yaml title="hyperexecute.yaml"
 matrix:
-  featurefile:
-    - "Features/Login.feature"
-    - "Features/Search.feature"
-    - "Features/Checkout.feature"
+featurefile:
+- "Features/Login.feature"
+- "Features/Search.feature"
+- "Features/Checkout.feature"
 
 test:
-  commands:
-    - nunit3-console.exe "bin/Release/net6.0/YourProject.dll" --where "cat == '$featurefile'"
+commands:
+- nunit3-console.exe "bin/Release/net6.0/YourProject.dll" --where "cat == '$featurefile'"
 ```
 
 ### What Happens If We Don’t Use It
@@ -404,8 +473,8 @@ Properly passing arguments ensures selective execution and saves results for art
 
 ```yaml title="hyperexecute.yaml"
 test:
-  commands:
-    - nunit3-console.exe "bin/Release/net6.0/YourProject.dll" --where "cat == 'Regression'" --result="regression-result.xml"
+commands:
+- nunit3-console.exe "bin/Release/net6.0/YourProject.dll" --where "cat == 'Regression'" --result="regression-result.xml"
 ```
 
 ### What Happens If We Don’t Use It

@@ -1,6 +1,22 @@
-# Deque axe Integration
+# How to perform Accessibility testing using Deque's axe
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
+
+{\n            return axeWdio.analyze()\n            .then(async (result) => {\n              \n             \n                return result\n            })\n            .catch(err => {\n                console.log(err)\n            })\n        })\n \n    },"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Code sample 5",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "JavaScript",
+        "text": " browser.getAxeResults()"
+      }
+    ],
+    "dateModified": "2026-02-12T19:51:34+05:30"
+  }) }}
+/>
+
+# Deque axe Integration
 
 Deque's axe is a world-class digital accessibility toolkit that allows you to integrate functionality into your tests to scan content and generate an a11y score.
 
@@ -33,27 +49,27 @@ key: process.env.LT_ACCESS_KEY,
 const AxeWebdriverIO = require('@axe-core/webdriverio').default;
 
 before: function (capabilities, specs, browser) {
-        const axeWdio = new AxeWebdriverIO({
-            client: browser
-        })
+const axeWdio = new AxeWebdriverIO({
+client: browser
+})
 
-        // Configure Command to run axe
-        browser.addCommand('getAxeResults', async () => {
-            return axeWdio.analyze()
-            .then(async (result) => {
+// Configure Command to run axe
+browser.addCommand('getAxeResults', async () => {
+return axeWdio.analyze()
+.then(async (result) => {
 
-                return result
-            })
-            .catch(err => {
-                console.log(err)
-            })
-        })
+return result
+})
+.catch(err => {
+console.log(err)
+})
+})
 
-    },
- ```
+},
+```
 
  5. Now call the below method in your tests
 
 ```js
- browser.getAxeResults()
+browser.getAxeResults()
 ```

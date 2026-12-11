@@ -21,16 +21,16 @@ Without labels, screen-reader users hear only "edit text" or "combo box" with no
 - input fields that rely on placeholder text as the only label (disappears on focus)
 - labels that exist visually but are not associated with the input (`for`/`id` mismatch)
 - date or phone fields with no format hint (e.g., "MM/DD/YYYY")
-- groups of related fields (address, payment) with no group label or `<fieldset>`
+- groups of related fields (address, payment) with no group label or ``
 
 ## Remediation guidance
 
-- add a visible `<label>` element with a matching `for` attribute for every form control
+- add a visible `` element with a matching `for` attribute for every form control
 - include format instructions or examples near the field (e.g., "Enter date as MM/DD/YYYY")
-- use `<fieldset>` and `<legend>` for logically grouped fields
+- use `` and `` for logically grouped fields
 - never use placeholder as a substitute for a visible label
 
 ## Related docs
 
-- [Web Rule Repository](https://www.testmuai.com/support/docs/accessibility-web-rule-repository/)
-- [Accessibility Issue Remediation Guide](https://www.testmuai.com/support/docs/accessibility-issue-remediation-guide/)
+- [Web Rule Repository](/support/docs/accessibility-web-rule-repository/)
+- [Accessibility Issue Remediation Guide](/support/docs/accessibility-issue-remediation-guide/)

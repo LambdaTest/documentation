@@ -26,7 +26,7 @@ Use the wait command when needed to pause execution, allowing operations or page
 If the AI response is not as expected, refine your prompt by adding more details or increasing clarity. Use iterative refinement to achieve the desired outcome.
 
 ### 7. Tab Targeting
-When interacting with elements that open in a new tab, use the prompt `switch to the <TabTitle> tab` to ensure actions stay on the newly opened tab.
+When interacting with elements that open in a new tab, use the prompt `switch to the  tab` to ensure actions stay on the newly opened tab.
 
 ## DO's & DON'Ts
 
@@ -41,7 +41,7 @@ Example: `Hover over the navigation bar.`
 
 - **Use Numbers to Indicate Positions or Quantities :** When specifying positions or quantities, use numbers for clarity. Example: `Scroll down 100 pixels.`
 
-- **Verify Steps Before Saving Test Cases :** Use **Run** to execute the whole test, or **Run This Step** and the range actions to check part of it, so you know every step passes before saving. A test saves as Ready only when all steps have run and passed. See [Running steps during authoring](https://www.testmuai.com/support/docs/kaneai-authoring-session/#running-steps-during-authoring).
+- **Verify Steps Before Saving Test Cases :** Use **Run** to execute the whole test, or **Run This Step** and the range actions to check part of it, so you know every step passes before saving. A test saves as Ready only when all steps have run and passed. See [Running steps during authoring](/support/docs/kaneai-authoring-session/#running-steps-during-authoring).
 
 - **Validate Test Flow While Editing :** Let the test run to validate if the flow is correct while editing a test case. Click "Resume" only after all steps are completed.
 

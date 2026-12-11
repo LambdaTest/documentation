@@ -22,9 +22,9 @@ Quick Run uses the mode for that experience. New Experience Quick Run does not o
 ## Before you begin
 
 - Save the KaneAI test case you want to run.
-- Have at least one compatible [saved configuration](https://www.testmuai.com/support/docs/test-runs-configurations/). A configuration defines the browser, operating system, resolution, or device used for execution.
+- Have at least one compatible [saved configuration](/support/docs/test-runs-configurations/). A configuration defines the browser, operating system, resolution, or device used for execution.
 - For a **New Experience desktop web** test, use **Chrome** configurations. Firefox, Edge, and Safari cannot run with Evidence Reporting.
-- For a **Classic** test, finish [code generation](https://www.testmuai.com/support/docs/kane-ai-automation-code-generation/) before execution.
+- For a **Classic** test, finish [code generation](/support/docs/kane-ai-automation-code-generation/) before execution.
 
 ## Start a Quick Run
 
@@ -62,7 +62,7 @@ Use **Back** to change your configuration selection.
 
 For **Evidence Reporting**, the sections are **Test configuration**, **Network settings**, and **Reports**. They include settings such as Self-maintenance, Auto-approve changes, Timezone, Tunnel, Geolocation, and report delivery. Available options depend on the test platform and selected configurations.
 
-**Classic** runs use their corresponding execution settings, including console and network logs and retries. For details on both modes, see [Advanced Configurations](https://www.testmuai.com/support/docs/kaneai-hyperexecute-test-run-execution/#advanced-configurations).
+**Classic** runs use their corresponding execution settings, including console and network logs and retries. For details on both modes, see [Advanced Configurations](/support/docs/kaneai-hyperexecute-test-run-execution/#advanced-configurations).
 
 Use the back arrow to return to **Review and start**.
 
@@ -72,7 +72,7 @@ Click **Start quick run**. Test Manager creates the Test Run, starts execution, 
 
 Once an Evidence run finishes, reopening it takes you to the Evidence Report. Select **Test Instances** to inspect the individual results.
 
-Review the run status and each instance's configuration and execution result. Open an instance to inspect its results. New Experience runs provide an Evidence Report; Classic runs provide the [Classic report](https://www.testmuai.com/support/docs/kaneai-test-run-instance-view/#evidence-reporting).
+Review the run status and each instance's configuration and execution result. Open an instance to inspect its results. New Experience runs provide an Evidence Report; Classic runs provide the [Classic report](/support/docs/kaneai-test-run-instance-view/#evidence-reporting).
 
 To find the run later, open the test case's **Runs** tab or the project's **Test Runs** list.
 
@@ -91,10 +91,10 @@ To find the run later, open the test case's **Runs** tab or the project's **Test
 
 ## Related resources
 
-- [Code Generation](https://www.testmuai.com/support/docs/kane-ai-automation-code-generation/)
-- [Test Run Execution](https://www.testmuai.com/support/docs/kaneai-hyperexecute-test-run-execution/)
-- [Test Run Instance View](https://www.testmuai.com/support/docs/kaneai-test-run-instance-view/)
-- [Test Run Configurations](https://www.testmuai.com/support/docs/test-runs-configurations/)
-- [Scheduled Test Runs](https://www.testmuai.com/support/docs/kaneai-scheduled-test-runs/)
+- [Code Generation](/support/docs/kane-ai-automation-code-generation/)
+- [Test Run Execution](/support/docs/kaneai-hyperexecute-test-run-execution/)
+- [Test Run Instance View](/support/docs/kaneai-test-run-instance-view/)
+- [Test Run Configurations](/support/docs/test-runs-configurations/)
+- [Scheduled Test Runs](/support/docs/kaneai-scheduled-test-runs/)
 
 > _Have any feedback or request? Reach out to us via support@testmuai.com and we would be happy to hear from you._

@@ -2,7 +2,7 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-Accessibility MCP Tool is part of the [TestMu AI MCP Server](https://www.testmuai.com/support/docs/testmu-mcp-server/). It runs accessibility checks on publicly hosted URLs and local React applications, and returns a detailed report with remediation guidance.
+Accessibility MCP Tool is part of the [TestMu AI MCP Server](/support/docs/testmu-mcp-server/). It runs accessibility checks on publicly hosted URLs and local React applications, and returns a detailed report with remediation guidance.
 
 ## Key Features
 
@@ -18,7 +18,7 @@ The Accessibility MCP Tool provides 4 tools. Run a new scan with `a11y_run_scan`
 |---|---|---|
 | `a11y_run_scan` | Runs a new accessibility scan (axe-core, with the account's WCAG settings) on the given public URLs in a cloud browser and returns the issues found and a testId. | Changes data (destructive) |
 | `a11y_get_report` | Reads the report of an accessibility scan that already ran, by its testId (from a11y_run_scan), with optional severity and page filters and paging. | Read-only |
-| `a11y_run_local_scan` | Runs an accessibility scan (axe-core) of a web app served on `http://localhost:<port>` on the user's machine, reached by a cloud browser through a TestMu AI tunnel. | Changes data (destructive) |
+| `a11y_run_local_scan` | Runs an accessibility scan (axe-core) of a web app served on `http://localhost:` on the user's machine, reached by a cloud browser through a TestMu AI tunnel. | Changes data (destructive) |
 | `a11y_get_tunnel_setup_steps` | Returns step-by-step shell instructions to build and serve a local web app and open a TestMu AI tunnel to it, for the user to run in their own terminal, so its accessibility can then be scanned with a11y_run_local_scan. | Read-only |
 
 **Access** shows what a tool can do to your account: *Read-only* tools only read data; *Changes data* tools create or edit something; *destructive* tools overwrite, delete, stop, approve, merge, spend credits or place calls, so your AI client may ask you to confirm before it runs them.

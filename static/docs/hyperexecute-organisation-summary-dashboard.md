@@ -8,7 +8,7 @@ The **Organisation Summary Dashboard** gives you a single view of how your whole
 | :---- | :---- |
 | **Who it's for** | Organisation admins |
 | **Plan** | Enterprise only |
-| **Where to open it** | HyperExecute → [Projects](https://www.testmuai.com/support/docs/hyperexecute-projects/) → **View Summary** |
+| **Where to open it** | HyperExecute → [Projects](/support/docs/hyperexecute-projects/) → **View Summary** |
 | **What you get** | KPI tiles, a job status donut, a failure-reason breakdown, a PDF export |
 | **Filterable by** | App-ID, project, time window (7 / 14 / 30 days, custom, or all time) |
 
@@ -16,12 +16,12 @@ The **Organisation Summary Dashboard** gives you a single view of how your whole
 The Organisation Summary Dashboard is an **enterprise-only** feature. Contact your account team or **24×7 chat support** to enable this for your organization.
 
 **Organisation admin only**
-Within an enterprise org, only **organisation admins** can open the dashboard. The **View Summary** button sits at the top of the HyperExecute [Projects](https://www.testmuai.com/support/docs/hyperexecute-projects/) list.
+Within an enterprise org, only **organisation admins** can open the dashboard. The **View Summary** button sits at the top of the HyperExecute [Projects](/support/docs/hyperexecute-projects/) list.
 
-To open it, go to **HyperExecute → [Projects](https://www.testmuai.com/support/docs/hyperexecute-projects/)** and click **View Summary** at the top of the project list. The dashboard opens in a **Summary** dialog.
+To open it, go to **HyperExecute → [Projects](/support/docs/hyperexecute-projects/)** and click **View Summary** at the top of the project list. The dashboard opens in a **Summary** dialog.
 
 **On-premise deployments**
-On-prem, open this dashboard with **View Summary** on the **Projects** page of your organization's own HyperExecute dashboard. Intelligent Test Analytics is not available on-prem (see [Private Cloud benefits](https://www.testmuai.com/support/docs/hyperexecute-private-cloud-benefits/)). See the [On-Premise User Guide](https://www.testmuai.com/support/docs/hyperexecute-on-premise-user-guide/#step-8-review-results-and-rerun-failures).
+On-prem, open this dashboard with **View Summary** on the **Projects** page of your organization's own HyperExecute dashboard. Intelligent Test Analytics is not available on-prem (see [Private Cloud benefits](/support/docs/hyperexecute-private-cloud-benefits/)). See the [On-Premise User Guide](/support/docs/hyperexecute-on-premise-user-guide/#step-8-review-results-and-rerun-failures).
 
 ## What the dashboard shows
 
@@ -52,11 +52,11 @@ The **Job Status** card shows how jobs in the selected window ended. The number 
 
 | Status | What it means |
 | :---- | :---- |
-| **Completed** | The job finished running. For test-level outcomes inside a Completed job, see [HyperExecute Status](https://www.testmuai.com/support/docs/hyperexecute-status/). |
+| **Completed** | The job finished running. For test-level outcomes inside a Completed job, see [HyperExecute Status](/support/docs/hyperexecute-status/). |
 | **Failed** | The job did not finish successfully. Broken down further in the [Failure reasons](#failure-reasons) card. |
-| **Aborted** | The job was stopped before it finished, either by a user action or by a stop-on-failure rule like [`failFast`](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#failfast). |
+| **Aborted** | The job was stopped before it finished, either by a user action or by a stop-on-failure rule like [`failFast`](/support/docs/deep-dive-into-hyperexecute-yaml/#failfast). |
 | **Timed Out** | The job did not complete within its allowed execution window. |
-| **Skipped** | The job was not executed. The [test-level definition](https://www.testmuai.com/support/docs/hyperexecute-status/#user-defined-status) is "not relevant or cannot be executed due to some issues like environment setup, data, or configuration". |
+| **Skipped** | The job was not executed. The [test-level definition](/support/docs/hyperexecute-status/#user-defined-status) is "not relevant or cannot be executed due to some issues like environment setup, data, or configuration". |
 | **Platform Error** | The job failed because of a HyperExecute platform-side issue, not something in the user's test or configuration. |
 
 ## Failure reasons
@@ -106,7 +106,7 @@ The Organisation Summary Dashboard is available to **organisation admins on the 
 
 ### Where do I open the Organisation Summary Dashboard?
 
-Go to **HyperExecute → [Projects](https://www.testmuai.com/support/docs/hyperexecute-projects/)** and click the **View Summary** button at the top of the project list. The dashboard opens in a **Summary** dialog on the same page.
+Go to **HyperExecute → [Projects](/support/docs/hyperexecute-projects/)** and click the **View Summary** button at the top of the project list. The dashboard opens in a **Summary** dialog on the same page.
 
 ### What time windows can I filter the dashboard by?
 

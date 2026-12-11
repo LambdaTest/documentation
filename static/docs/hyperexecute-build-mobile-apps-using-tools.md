@@ -8,22 +8,22 @@ HyperExecute facilitate the development of mobile applications using various too
 
 ## Building Apps with `runtime` Flag
 
-HyperExecute provides a [`runtime`](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#runtime) flag feature that dynamically downloads and installs required language and framework versions based on your needs. This removes the need for pre-installed environments on the execution machines.
+HyperExecute provides a [`runtime`](/support/docs/deep-dive-into-hyperexecute-yaml/#runtime) flag feature that dynamically downloads and installs required language and framework versions based on your needs. This removes the need for pre-installed environments on the execution machines.
 
 ```bash
 runtime:
-  language: java
-  version: ${STATIC_DATA_1_JAVA_VERSION}
-  addons:
-    - name: "gradle"
-      version: "${STATIC_DATA_1_GRADLE_VERSION}"
-    - name: "android-sdk"
-      version: ${STATIC_DATA_1_ANDROID_SDK_VERSION}
+language: java
+version: ${STATIC_DATA_1_JAVA_VERSION}
+addons:
+- name: "gradle"
+version: "${STATIC_DATA_1_GRADLE_VERSION}"
+- name: "android-sdk"
+version: ${STATIC_DATA_1_ANDROID_SDK_VERSION}
 ```
 
 ## Leveraging DataJsonPaths for Dependency Management
 
-[`DataJsonPaths`](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#datajsonpath) helps to distribute data/configs over the VMs. In this you can create a json files and put configurations/data required for your suite as json array inside the file.
+[`DataJsonPaths`](/support/docs/deep-dive-into-hyperexecute-yaml/#datajsonpath) helps to distribute data/configs over the VMs. In this you can create a json files and put configurations/data required for your suite as json array inside the file.
 
 This is useful when you have the project and you have to build it across different java, gradle and android-sdk versions.
 
@@ -31,21 +31,21 @@ To provide multiple versions for each of these dependencies, the DataJson can be
 
 ```bash
 [
-  {
-    "JAVA_VERSION": "11",
-    "ANDROID_SDK_VERSION": "24",
-    "GRADLE_VERSION": "7.5"
-  },
-  {
-    "JAVA_VERSION": "178",
-    "ANDROID_SDK_VERSION": "25",
-    "GRADLE_VERSION": "8"
-  },
-  {
-    "JAVA_VERSION": "20",
-    "ANDROID_SDK_VERSION": "32",
-    "GRADLE_VERSION": "8.4"
-  }
+{
+"JAVA_VERSION": "11",
+"ANDROID_SDK_VERSION": "24",
+"GRADLE_VERSION": "7.5"
+},
+{
+"JAVA_VERSION": "178",
+"ANDROID_SDK_VERSION": "25",
+"GRADLE_VERSION": "8"
+},
+{
+"JAVA_VERSION": "20",
+"ANDROID_SDK_VERSION": "32",
+"GRADLE_VERSION": "8.4"
+}
 ]
 ```
 

@@ -12,7 +12,7 @@ The free plan includes 1 parallel session, limited 2-minute live sessions that r
 
 - From the left sidebar, open **Real Time**.
 - Under **App Testing**, select **Virtual Mobile**.
-- To test your application, enter its URL or upload your application from your local machine and select your **Device** - Android, iOS, or [ChromeOS](https://www.testmuai.com/support/docs/chrome-os-testing/), and its version.
+- To test your application, enter its URL or upload your application from your local machine and select your **Device** - Android, iOS, or [ChromeOS](/support/docs/chrome-os-testing/), and its version.
 - Afterwards click on the **Start** button to initiate the testing process.
 
 ## Dashboard Walkthrough
@@ -31,7 +31,3 @@ The Real-Time Testing dashboard provides an intuitive interface for managing you
 - **Switch to Real Devices :** If you need to perform tests on physical devices, click on the Switch to Real Devices link to access TestMu AI's real device cloud.
 
 - **Start Button :** Located on the right side of the URL field, this button initializes the testing session once you have chosen your device and browser configuration.
-
-- Only the app owner (the user who uploaded the app to TestMu AI) can change its visibility settings. However, the app name can be changed by either the app owner or an organization admin.
-- Only organization admins have permission to delete applications uploaded by any member of the organization. Members with the User or Guest role can only delete their own uploaded applications.
-- Apps unused for 30 days are automatically removed from the dashboard. Using an app in any test resets its 30 days inactivity period.

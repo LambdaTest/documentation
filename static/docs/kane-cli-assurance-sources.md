@@ -2,7 +2,7 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-A requirement source is any document kane-cli snapshots into the [context graph](https://www.testmuai.com/support/docs/kane-cli-assurance-context/) so use-cases can be extracted from it and cited back to it. Sources are ingested with `kane-cli context ingest`, and the same URLs are accepted by [`maintain reconcile --from`](https://www.testmuai.com/support/docs/kane-cli-assurance-maintain/) when the source later changes.
+A requirement source is any document kane-cli snapshots into the [context graph](/support/docs/kane-cli-assurance-context/) so use-cases can be extracted from it and cited back to it. Sources are ingested with `kane-cli context ingest`, and the same URLs are accepted by [`maintain reconcile --from`](/support/docs/kane-cli-assurance-maintain/) when the source later changes.
 
 Only allowlisted media is accepted. Anything else is rejected with `UNSUPPORTED_MEDIA`, and each type has its own size cap, beyond which the ingest refuses with `FILE_TOO_LARGE`.
 
@@ -72,7 +72,7 @@ The same Atlassian connection serves Jira and Confluence, but it needs Confluenc
 
 Ingested: the title, space, labels, the page body with every line citable, and the attachment inventory with image attachments as citable parts.
 
-Re-ingesting reads the latest page version, and identity follows content. An edit that changes nothing you would cite, or a bare version bump, is `unchanged`. A body change is `versioned`, with staleness flowing to items extracted from the old snapshot. The default source id is `page-<id>`.
+Re-ingesting reads the latest page version, and identity follows content. An edit that changes nothing you would cite, or a bare version bump, is `unchanged`. A body change is `versioned`, with staleness flowing to items extracted from the old snapshot. The default source id is `page-`.
 
 Short links such as `/wiki/x/...` are not supported. Open the page and use its full URL.
 
@@ -98,7 +98,7 @@ kane-cli context ingest https://linear.app/<workspace>/document/<slug>
 
 The slug must end in the document's 12-hex id. The connection needs document access, and the refusal carries a resync hint otherwise.
 
-Ingested: the document body with every line citable, plus its inline images. The default id is `doc-<id>`, and `--as` overrides it.
+Ingested: the document body with every line citable, plus its inline images. The default id is `doc-`, and `--as` overrides it.
 
 Workspace pages, meaning project, team or view URLs, are not ingestable and refuse loudly. Ingest their issues or documents individually.
 
@@ -124,10 +124,10 @@ Linear pages ingested as **web** sources before 0.8.6 remain separate sources. R
 
 ## Keeping a source current
 
-When a source document changes, prefer [`kane-cli maintain reconcile`](https://www.testmuai.com/support/docs/kane-cli-assurance-maintain/) over a bare re-ingest. Reconcile records the same head move and triages what the change means for your suite, in one step. It accepts the same remote URLs listed here.
+When a source document changes, prefer [`kane-cli maintain reconcile`](/support/docs/kane-cli-assurance-maintain/) over a bare re-ingest. Reconcile records the same head move and triages what the change means for your suite, in one step. It accepts the same remote URLs listed here.
 
 ## Next steps
 
-- [Building the context graph](https://www.testmuai.com/support/docs/kane-cli-assurance-context/) — ingest, extract, review.
-- [Maintaining the suite](https://www.testmuai.com/support/docs/kane-cli-assurance-maintain/) — what to do when a source changes.
-- [Designing tests](https://www.testmuai.com/support/docs/kane-cli-assurance-design/) — turn a trusted use-case into runnable tests.
+- [Building the context graph](/support/docs/kane-cli-assurance-context/) — ingest, extract, review.
+- [Maintaining the suite](/support/docs/kane-cli-assurance-maintain/) — what to do when a source changes.
+- [Designing tests](/support/docs/kane-cli-assurance-design/) — turn a trusted use-case into runnable tests.

@@ -47,7 +47,7 @@ On running the above command, the CLI generates the `base_reporter_config.json`,
 The `run` command starts a Cypress test build on TestMu AI and accepts a large set of flags to control browsers, parallelism, tunneling, and reporting.
 
 **Note**
-For detailed examples of each Cypress flag, see [how to configure Cypress run settings](https://www.testmuai.com/support/docs/run-settings/).
+For detailed examples of each Cypress flag, see [how to configure Cypress run settings](/support/docs/run-settings/).
 
 To start running the test build, use the command below.
 
@@ -148,6 +148,6 @@ Passing `--session_id` stops the specific session you identify.
 
 Continue with the guides below to run and scale your Cypress tests on TestMu AI.
 
-- [Run your first Cypress test on TestMu AI](https://www.testmuai.com/support/docs/getting-started-with-cypress-testing/) by cloning the sample project and running it on the cloud.
-- [Generate Cypress tests with AI coding assistants](https://www.testmuai.com/support/docs/cypress-agent-skills/) using Cypress Agent Skills.
-- [Check the supported browsers and OS](https://www.testmuai.com/support/docs/supported-browsers-and-os/) to see the versions and platforms you can target.
+- [Run your first Cypress test on TestMu AI](/support/docs/getting-started-with-cypress-testing/) by cloning the sample project and running it on the cloud.
+- [Generate Cypress tests with AI coding assistants](/support/docs/cypress-agent-skills/) using Cypress Agent Skills.
+- [Check the supported browsers and OS](/support/docs/supported-browsers-and-os/) to see the versions and platforms you can target.

@@ -10,7 +10,7 @@ This is especially useful when you need to reach a very specific UI state, handl
 
 Manual Interaction is **always active while your session is in the Authoring Steps state**. There is nothing to switch on. Captured steps append to the end of the step list, exactly like instructions you type in Authoring Steps, because the cursor is pinned to the bottom in that state. When you want to interact with the application *without* those actions becoming steps, use [Pause Recording](#pause-recording).
 
-For the full session model — the states, the cursor, and the run actions — see [Authoring Session](https://www.testmuai.com/support/docs/kaneai-authoring-session/).
+For the full session model — the states, the cursor, and the run actions — see [Authoring Session](/support/docs/kaneai-authoring-session/).
 
 ### Supported platforms
 
@@ -64,7 +64,7 @@ Paused is more than a capture switch — it is where you restructure a test. Alo
 - Place the cursor anywhere and insert steps at that point.
 - Run the whole test, a range of steps, or a single step.
 
-The step list stays exactly as it was at the moment you paused, apart from changes you make deliberately. See the [state capability table](https://www.testmuai.com/support/docs/kaneai-authoring-session/#what-each-state-allows) for the full comparison.
+The step list stays exactly as it was at the moment you paused, apart from changes you make deliberately. See the [state capability table](/support/docs/kaneai-authoring-session/#what-each-state-allows) for the full comparison.
 
 ### Limitations of Instructions
 
@@ -92,7 +92,7 @@ These structured inputs aren't detected during manual steps. You must define or 
 
 Using dataset-driven values or any form of dynamic data requires a written instruction, since they can't be recorded through interactions.
 
-In short, Manual Interaction is great for capturing what you do on the screen, but any logic, validation, or reusable component needs to be added through natural language instructions. Because captured steps are inserted at the [cursor](https://www.testmuai.com/support/docs/kaneai-authoring-session/#the-cursor) like any other step, you can position an assertion exactly where it belongs rather than only at the end.
+In short, Manual Interaction is great for capturing what you do on the screen, but any logic, validation, or reusable component needs to be added through natural language instructions. Because captured steps are inserted at the [cursor](/support/docs/kaneai-authoring-session/#the-cursor) like any other step, you can position an assertion exactly where it belongs rather than only at the end.
 
 ### Visual indicators in test steps
 
@@ -106,7 +106,7 @@ Once a step is recorded through Manual Interaction, editing options are intentio
 
 You cannot modify the action type, element behavior, or interaction flow after recording. If the recorded step does not match the intended behavior, delete the step and record it again, or recreate it using a natural language instruction.
 
-Editing a step that had already run and passed returns it to the **Queued** status and marks it as edited, which means it needs to run again before the test can be saved as Ready. See [Step Statuses](https://www.testmuai.com/support/docs/kaneai-authoring-session/#step-statuses).
+Editing a step that had already run and passed returns it to the **Queued** status and marks it as edited, which means it needs to run again before the test can be saved as Ready. See [Step Statuses](/support/docs/kaneai-authoring-session/#step-statuses).
 
 ## Manual Interaction Limitations
 
@@ -116,11 +116,11 @@ Editing a step that had already run and passed returns it to the **Queued** stat
 
 - **Hover:** Mouse hover actions that trigger tooltips or menus cannot be recorded.
 
-Double click, right click, and press-and-hold (long press) **are now supported** in Manual Interaction. See [Click Interactions](https://www.testmuai.com/support/docs/kane-ai-click-interactions/) for capture rules and platform support.
+Double click, right click, and press-and-hold (long press) **are now supported** in Manual Interaction. See [Click Interactions](/support/docs/kane-ai-click-interactions/) for capture rules and platform support.
 
 ### Mobile Browsers
 
-- **Drag and drop and click and drag:** Both gestures are unsupported through Manual Interaction on mobile browsers. You can author drag and drop using natural language. See [Drag and Drop](https://www.testmuai.com/support/docs/kane-ai-drag-drop/).
+- **Drag and drop and click and drag:** Both gestures are unsupported through Manual Interaction on mobile browsers. You can author drag and drop using natural language. See [Drag and Drop](/support/docs/kane-ai-drag-drop/).
 
 - **iOS keyboard accessory toolbar:** Actions performed on the keyboard accessory toolbar are not supported. KaneAI still attempts to record these actions when you perform them, but the recorded actions will not work.
 
@@ -292,11 +292,11 @@ Check whether recording is paused. When Pause Recording is active the session is
 
 ## Related Guides
 
-- [Authoring Session](https://www.testmuai.com/support/docs/kaneai-authoring-session/)
-- [Click Interactions](https://www.testmuai.com/support/docs/kane-ai-click-interactions/)
-- [Drag and Drop](https://www.testmuai.com/support/docs/kane-ai-drag-drop/)
-- [Conditional Logic](https://www.testmuai.com/support/docs/kaneai-conditional-logic/)
-- [Modules](https://www.testmuai.com/support/docs/kane-ai-modules/)
+- [Authoring Session](/support/docs/kaneai-authoring-session/)
+- [Click Interactions](/support/docs/kane-ai-click-interactions/)
+- [Drag and Drop](/support/docs/kane-ai-drag-drop/)
+- [Conditional Logic](/support/docs/kaneai-conditional-logic/)
+- [Modules](/support/docs/kane-ai-modules/)
 
 ## Video Tutorial
 

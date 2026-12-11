@@ -174,7 +174,7 @@ The shareable links are valid for a period of 7, 15, or 30 days, after which the
 
 To fetch every test session in an Espresso or XCUI build, along with its shard, status, retry count, and duration, run the below cURL command.
 
-{`curl -u "${YOUR_LAMBDATEST_USERNAME()}:${YOUR_LAMBDATEST_ACCESS_KEY()}" -X GET "https://mobile-api.lambdatest.com/mobile-automation/api/v1/framework/builds/<build_id>?include_session=true&limit=100&offset=0"`}
+{`curl -u "${YOUR_LAMBDATEST_USERNAME()}:${YOUR_LAMBDATEST_ACCESS_KEY()}" -X GET "https://mobile-api.lambdatest.com/mobile-automation/api/v1/framework/builds/?include_session=true&limit=100&offset=0"`}
 
 | PARAMETER | DEFAULT | DESCRIPTION |
 |-----------|---------|-------------|

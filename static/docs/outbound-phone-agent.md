@@ -57,7 +57,7 @@ The suite holds its reserved numbers from the [outbound number pool](#outbound-n
 - On the **Validation Results** tab, check which of the scenario's success criteria the call met or missed.
 - Read **User sentiment** together with the scenario. The simulated recipient plays a scripted character, so a recipient written to be skeptical may stay negative even when your agent does well.
 
-For what each metric measures and its default targets, see the [phone agent metrics](https://www.testmuai.com/support/docs/phone-agent/#metrics).
+For what each metric measures and its default targets, see the [phone agent metrics](/support/docs/phone-agent/#metrics).
 
 ## What Differs From Inbound Testing
 
@@ -77,9 +77,9 @@ Outbound test calls originate against numbers reserved from a dedicated pool. Yo
 
 Aside from the differences above, outbound testing is identical to inbound. Phone number management, voice and background-noise configuration, agent profiles, test suites, call execution, post-evaluation recording analysis, the go-live assessment, and scheduling all work the same way.
 
-For the full detail on each, see [inbound phone agent testing](https://www.testmuai.com/support/docs/inbound-phone-agent/).
+For the full detail on each, see [inbound phone agent testing](/support/docs/inbound-phone-agent/).
 
-[Custom metrics](https://www.testmuai.com/support/docs/phone-agent/#custom-metrics) work the same way for outbound agents. [Performance testing](https://www.testmuai.com/support/docs/phone-agent/#performance-testing) places calls to your agent, so it applies to agents that answer calls.
+[Custom metrics](/support/docs/phone-agent/#custom-metrics) work the same way for outbound agents. [Performance testing](/support/docs/phone-agent/#performance-testing) places calls to your agent, so it applies to agents that answer calls.
 
 ## Metrics
 
@@ -87,10 +87,10 @@ Outbound calls are scored on the same 42 metrics as inbound calls, grouped under
 
 Because your agent speaks first on an outbound call, **Opening length** always applies, and **Time to First Word** is timed from the moment the call connects.
 
-For what each metric measures, how it is produced, and its default targets and ratings, see the [phone agent metrics](https://www.testmuai.com/support/docs/phone-agent/#metrics).
+For what each metric measures, how it is produced, and its default targets and ratings, see the [phone agent metrics](/support/docs/phone-agent/#metrics).
 
 ## Related TestMu AI Guides
 
-- See how to [test an inbound phone agent](https://www.testmuai.com/support/docs/inbound-phone-agent/) for the shared features, and the [full list of phone agent metrics](https://www.testmuai.com/support/docs/phone-agent/#metrics).
-- See the [phone agent testing overview](https://www.testmuai.com/support/docs/phone-agent/) for both testing modes.
-- See how to [run these tests from the terminal](https://www.testmuai.com/support/docs/agent-testing-cli/) with the A2A CLI.
+- See how to [test an inbound phone agent](/support/docs/inbound-phone-agent/) for the shared features, and the [full list of phone agent metrics](/support/docs/phone-agent/#metrics).
+- See the [phone agent testing overview](/support/docs/phone-agent/) for both testing modes.
+- See how to [run these tests from the terminal](/support/docs/agent-testing-cli/) with the A2A CLI.

@@ -22,7 +22,7 @@ Before you run the suite, make sure the following are in place.
 - Your TestMu AI **Username** and **Access Key**, found under **Profile** in the dashboard.
 - The **`LT` tunnel binary** at `tunnel/LT`. The sample repo ships the macOS binary. Download the binary for your platform from the [TestMu AI tunnel downloads](https://www.testmuai.com/support/docs/testing-locally-hosted-pages/) if you are on Windows or Linux.
 
-To upload your build and get the `lt://` URL, see [how to upload apps to the Real Device Cloud](https://www.testmuai.com/support/docs/upload-apps-on-real-device-cloud/).
+To upload your build and get the `lt://` URL, see [how to upload apps to the Real Device Cloud](/support/docs/upload-apps-on-real-device-cloud/).
 
 ## How to Set Up the AltTester Unity Project
 
@@ -90,21 +90,21 @@ The capabilities live in the `lt_options` dictionary in `tests/conftest.py`. Thi
 
 ```python
 lt_options = {
-    "user": username,
-    "accessKey": access_key,
-    "app": app_url,
-    "deviceName": "Pixel.*",
-    "platformVersion": "14",
-    "platformName": "android",
-    # "deviceName": "iPhone 14",
-    # "platformVersion": "16",
-    # "platformName": "ios",
-    "build": "AltTester TestMu AI demo with TrashCat",
-    "name": f"tests - {datetime.now().strftime('%B %d - %H:%M')}",
-    "isRealMobile": True,
-    "idleTimeout": 300,
-    "tunnel": True,
-    "tunnelName": TUNNEL_NAME,
+"user": username,
+"accessKey": access_key,
+"app": app_url,
+"deviceName": "Pixel.*",
+"platformVersion": "14",
+"platformName": "android",
+# "deviceName": "iPhone 14",
+# "platformVersion": "16",
+# "platformName": "ios",
+"build": "AltTester TestMu AI demo with TrashCat",
+"name": f"tests - {datetime.now().strftime('%B %d - %H:%M')}",
+"isRealMobile": True,
+"idleTimeout": 300,
+"tunnel": True,
+"tunnelName": TUNNEL_NAME,
 }
 
 options = AppiumOptions()
@@ -112,8 +112,8 @@ options.set_capability("lt:options", lt_options)
 options.set_capability("platformName", "android")
 
 appium_driver = appium_webdriver.Remote(
-    command_executor=f"https://{username}:{access_key}@mobile-hub.lambdatest.com/wd/hub",
-    options=options,
+command_executor=f"https://{username}:{access_key}@mobile-hub.lambdatest.com/wd/hub",
+options=options,
 )
 ```
 
@@ -140,12 +140,12 @@ The tunnel itself is launched by `conftest.py` with the binary at `tunnel/LT`. T
 
 ```python
 [
-    "./tunnel/LT",
-    "--user", username,
-    "--key", access_key,
-    "--tunnelName", TUNNEL_NAME,
-    "--verbose",
-    "--infoAPIPort", str(TUNNEL_INFO_PORT),
+"./tunnel/LT",
+"--user", username,
+"--key", access_key,
+"--tunnelName", TUNNEL_NAME,
+"--verbose",
+"--infoAPIPort", str(TUNNEL_INFO_PORT),
 ]
 ```
 
@@ -201,10 +201,10 @@ The suite runs on **Pixel 8 (Android 14)** by default. To target a different dev
 # "platformName": "ios",
 ```
 
-When you switch platforms, change `LT_APP_URL` to the matching build. An Android `lt://` URL points to an `.apk` and an iOS one to an `.ipa`. The app must be instrumented with AltTester for the platform you target. To confirm the device name and OS version are available, check the [supported real device list](https://www.testmuai.com/support/docs/app-testing-on-real-devices/).
+When you switch platforms, change `LT_APP_URL` to the matching build. An Android `lt://` URL points to an `.apk` and an iOS one to an `.ipa`. The app must be instrumented with AltTester for the platform you target. To confirm the device name and OS version are available, check the [supported real device list](/support/docs/app-testing-on-real-devices/).
 
 ## Related TestMu AI Guides
 
-- See [how to upload apps to the Real Device Cloud](https://www.testmuai.com/support/docs/upload-apps-on-real-device-cloud/) to get the `lt://` app URL this suite needs.
-- See [how to get started with Real Device App Testing](https://www.testmuai.com/support/docs/app-testing-on-real-devices/) for manual testing on the same device pool.
-- See [how to set up the TestMu AI tunnel](https://www.testmuai.com/support/docs/testing-locally-hosted-pages/) for tunnel binaries on Windows and Linux.
+- See [how to upload apps to the Real Device Cloud](/support/docs/upload-apps-on-real-device-cloud/) to get the `lt://` app URL this suite needs.
+- See [how to get started with Real Device App Testing](/support/docs/app-testing-on-real-devices/) for manual testing on the same device pool.
+- See [how to set up the TestMu AI tunnel](/support/docs/testing-locally-hosted-pages/) for tunnel binaries on Windows and Linux.

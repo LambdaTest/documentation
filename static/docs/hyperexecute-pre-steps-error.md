@@ -1,11 +1,27 @@
-# How to Debug your Pre Steps Errors
+# Pre Steps Errors
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
+
+[Help 1]\norg.apache.maven.lifecycle.LifecycleExecutionException: Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.7.0:compile (default-compile) on project My-Project: Fatal error compiling"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Java version Conflict",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Shell",
+        "text": "runtime:\n  language: java\n  version: \"11\""
+      }
+    ],
+    "dateModified": "2026-11-11T14:00:00+05:30"
+  }) }}
+/>
+
+# How to Debug your Pre Steps Errors
 
 This document will help you debug your failed job if you are facing any errors in the pre-command stage.
 
 **On-premise deployments**
-If your deployment cannot reach public registries such as npm, PyPI or Maven Central, ask your admin for your internal registry, and see [Registry error](#registry-error) and [SSL certificate error](#ssl-certificate-error). See the [On-Premise User Guide](https://www.testmuai.com/support/docs/hyperexecute-on-premise-user-guide/#troubleshooting).
+If your deployment cannot reach public registries such as npm, PyPI or Maven Central, ask your admin for your internal registry, and see [Registry error](#registry-error) and [SSL certificate error](#ssl-certificate-error). See the [On-Premise User Guide](/support/docs/hyperexecute-on-premise-user-guide/#troubleshooting).
 
 ## Lambda Error
 
@@ -15,7 +31,7 @@ To resolve this issue, you need to pass the below mentioned command in the pre s
 
 ```bash
 pre:
-  - npx install playwright
+- npx install playwright
 ```
 
 ## .Net Build Issue in C#
@@ -71,7 +87,7 @@ If you incorporate any npm registry related error in the **Pre** stage, then pas
 
 ```bash
 pre:
-  - npm config set registry <artifactory_URL>
+- npm config set registry <artifactory_URL>
 ```
 
 ## Incompatible Node Version
@@ -86,8 +102,8 @@ To resolve this, simply pass the below mentioned command in your YAML file
 
 ```bash
 runtime:
-  language: node
-  version: "15"
+language: node
+version: "15"
 ```
 
 ## Java version Conflict
@@ -103,6 +119,6 @@ To rectify this, you need to simply pass the **runtime** flag with the correct j
 
 ```bash
 runtime:
-  language: java
-  version: "11"
+language: java
+version: "11"
 ```

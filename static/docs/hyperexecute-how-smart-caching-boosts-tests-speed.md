@@ -5,7 +5,7 @@
 Smart Caching significantly reduces test execution times by optimizing resource utilization and minimizing redundant processes. This document provides a comprehensive technical overview of Smart Caching, detailing its architecture, functionalities, and benefits for software development teams.
 
 **On-premise deployments**
-The `cacheKey` and `cacheDirectories` keys are part of the standard YAML. Ask your admin how caching is set up on your deployment. See the [On-Premise User Guide](https://www.testmuai.com/support/docs/hyperexecute-on-premise-user-guide/#step-4-prepare-your-yaml).
+The `cacheKey` and `cacheDirectories` keys are part of the standard YAML. Ask your admin how caching is set up on your deployment. See the [On-Premise User Guide](/support/docs/hyperexecute-on-premise-user-guide/#step-4-prepare-your-yaml).
 
 ## Architecture
 

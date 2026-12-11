@@ -2,6 +2,85 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
+();\nltOptions.put(\"username\", System.getenv(\"LT_USERNAME\"));\nltOptions.put(\"accessKey\", System.getenv(\"LT_ACCESS_KEY\"));\nltOptions.put(\"visual\", true);\nltOptions.put(\"smartUI.project\", \"Your_Project_Name\");\nltOptions.put(\"smartUI.ignoreType\", Arrays.asList(\"layout\")); // applies to every screenshot\n\nbrowserOptions.setCapability(\"LT:Options\", ltOptions);"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "1. Layout comparison for the whole session (NodeJS)",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "JavaScript",
+        "text": "'LT:Options': {\n  user: process.env.LT_USERNAME,\n  accessKey: process.env.LT_ACCESS_KEY,\n  visual: true,\n  'smartUI.project': 'Your_Project_Name',\n  'smartUI.ignoreType': ['layout'], // applies to every screenshot\n},"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Python",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Python",
+        "text": "lt_options = {\n    \"username\": os.getenv(\"LT_USERNAME\"),\n    \"accessKey\": os.getenv(\"LT_ACCESS_KEY\"),\n    \"visual\": True,\n    \"smartUI.project\": \"Your_Project_Name\",\n    \"smartUI.ignoreType\": [\"layout\"],  # applies to every screenshot\n}\noptions.set_capability(\"LT:Options\", lt_options)"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "C#",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "C#",
+        "text": "capabilities.SetCapability(\"visual\", true);\ncapabilities.SetCapability(\"smartUI.project\", \"Your_Project_Name\");\ncapabilities.SetCapability(\"smartUI.ignoreType\", new[] { \"layout\" }); // applies to every screenshot"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "With this set, your screenshot calls stay clean, no comparison option is needed on each one",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Java",
+        "text": "Map options = new HashMap<>();\noptions.put(\"screenshotName\", \"home-page\");\n((JavascriptExecutor) driver).executeScript(\"smartui.takeScreenshot\", options);\n// compared in layout mode because of the session default"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "2. Smart Ignore for the whole session (Java)",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Java",
+        "text": "ltOptions.put(\"smartUI.project\", \"Your_Project_Name\");\nltOptions.put(\"smartUI.smartIgnore\", true); // applies to every screenshot"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "2. Smart Ignore for the whole session (NodeJS)",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "JavaScript",
+        "text": "'LT:Options': {\n  'smartUI.project': 'Your_Project_Name',\n  'smartUI.smartIgnore': true, // applies to every screenshot\n},"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "2. Smart Ignore for the whole session (Python)",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Python",
+        "text": "lt_options = {\n    \"smartUI.project\": \"Your_Project_Name\",\n    \"smartUI.smartIgnore\": True,  # applies to every screenshot\n}"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "C#",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "C#",
+        "text": "capabilities.SetCapability(\"smartUI.project\", \"Your_Project_Name\");\ncapabilities.SetCapability(\"smartUI.smartIgnore\", true); // applies to every screenshot"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "3. Ignore regions are set per screenshot, not per session",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Java",
+        "text": "HashMap ignoreByCoord = new HashMap<>();\nignoreByCoord.put(\"coordinates\", new String[]{\"847,185,1571,734\"});\n\nMap options = new HashMap<>();\noptions.put(\"screenshotName\", \"home-page\");\noptions.put(\"ignoreDOM\", ignoreByCoord); // applies to this screenshot only\n((JavascriptExecutor) driver).executeScript(\"smartui.takeScreenshot\", options);"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "4. Override the session default for one screenshot",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Java",
+        "text": "Map options = new HashMap<>();\noptions.put(\"screenshotName\", \"pricing-table\");\noptions.put(\"ignoreType\", Arrays.asList()); // override: compare this one in full detail\n((JavascriptExecutor) driver).executeScript(\"smartui.takeScreenshot\", options);"
+      }
+    ],
+    "dateModified": "2026-09-09T19:10:37+05:30"
+  }) }}
+/>
+
+# Set SmartUI Comparison Modes at the Session Level
+
 SmartUI now lets you declare a comparison mode **once at the session level** and have it apply to every screenshot in that run. Set the mode in `LT:Options` alongside your other capabilities, and SmartUI uses it as the default for each `smartui.takeScreenshot` call — no need to repeat the option on every screenshot.
 
 This is ideal when a whole project or test suite should share the same comparison behaviour. A team can switch a project between comparison modes by changing a single capability line, while individual screenshots can still opt into a different mode when they need to.
@@ -24,7 +103,7 @@ Set any of these in the `LT:Options` block for the session:
 | Capability | Type | Effect |
 |------------|------|--------|
 | `smartUI.ignoreType` | array | Comparison type applied to every screenshot, for example `["layout"]` for layout comparison. |
-| `smartUI.smartIgnore` | boolean | Enables [Smart Ignore](https://www.testmuai.com/support/docs/smartui-smartignore/) for the whole session. |
+| `smartUI.smartIgnore` | boolean | Enables [Smart Ignore](/support/docs/smartui-smartignore/) for the whole session. |
 
 Over the CDP-based drivers (Puppeteer and Playwright via CDP), `smartUI.ignoreType` is also accepted under its alias **`smartUIIgnoreType`**. Both keys are equivalent; use whichever your driver expects.
 
@@ -52,21 +131,21 @@ browserOptions.setCapability("LT:Options", ltOptions);
 
 ```javascript
 'LT:Options': {
-  user: process.env.LT_USERNAME,
-  accessKey: process.env.LT_ACCESS_KEY,
-  visual: true,
-  'smartUI.project': 'Your_Project_Name',
-  'smartUI.ignoreType': ['layout'], // applies to every screenshot
+user: process.env.LT_USERNAME,
+accessKey: process.env.LT_ACCESS_KEY,
+visual: true,
+'smartUI.project': 'Your_Project_Name',
+'smartUI.ignoreType': ['layout'], // applies to every screenshot
 },
 ```
 
 ```python
 lt_options = {
-    "username": os.getenv("LT_USERNAME"),
-    "accessKey": os.getenv("LT_ACCESS_KEY"),
-    "visual": True,
-    "smartUI.project": "Your_Project_Name",
-    "smartUI.ignoreType": ["layout"],  # applies to every screenshot
+"username": os.getenv("LT_USERNAME"),
+"accessKey": os.getenv("LT_ACCESS_KEY"),
+"visual": True,
+"smartUI.project": "Your_Project_Name",
+"smartUI.ignoreType": ["layout"],  # applies to every screenshot
 }
 options.set_capability("LT:Options", lt_options)
 ```
@@ -88,7 +167,7 @@ options.put("screenshotName", "home-page");
 
 ## 2. Smart Ignore for the whole session
 
-Set `smartUI.smartIgnore` to `true` in `LT:Options` to apply [Smart Ignore](https://www.testmuai.com/support/docs/smartui-smartignore/) across the session.
+Set `smartUI.smartIgnore` to `true` in `LT:Options` to apply [Smart Ignore](/support/docs/smartui-smartignore/) across the session.
 
 ```java
 ltOptions.put("smartUI.project", "Your_Project_Name");
@@ -97,15 +176,15 @@ ltOptions.put("smartUI.smartIgnore", true); // applies to every screenshot
 
 ```javascript
 'LT:Options': {
-  'smartUI.project': 'Your_Project_Name',
-  'smartUI.smartIgnore': true, // applies to every screenshot
+'smartUI.project': 'Your_Project_Name',
+'smartUI.smartIgnore': true, // applies to every screenshot
 },
 ```
 
 ```python
 lt_options = {
-    "smartUI.project": "Your_Project_Name",
-    "smartUI.smartIgnore": True,  # applies to every screenshot
+"smartUI.project": "Your_Project_Name",
+"smartUI.smartIgnore": True,  # applies to every screenshot
 }
 ```
 
@@ -128,7 +207,7 @@ options.put("ignoreDOM", ignoreByCoord); // applies to this screenshot only
 ((JavascriptExecutor) driver).executeScript("smartui.takeScreenshot", options);
 ```
 
-For the full set of coordinate, selector, and `WebElement` options on the Web Hooks path, see [Ignore and Select Regions on Web Hooks](https://www.testmuai.com/support/docs/smartui-hooks-region-ignore/).
+For the full set of coordinate, selector, and `WebElement` options on the Web Hooks path, see [Ignore and Select Regions on Web Hooks](/support/docs/smartui-hooks-region-ignore/).
 
 ## 4. Override the session default for one screenshot
 
@@ -157,8 +236,8 @@ options.put("ignoreType", Arrays.asList()); // override: compare this one in ful
 
 ## Related Docs
 
-- [SmartUI Hooks: Layout, Full-Page Screenshots, and Smart Ignore](https://www.testmuai.com/support/docs/smartui-hooks-layout-fullpage-smartignore/)
-- [Ignore and Select Regions on Web Hooks](https://www.testmuai.com/support/docs/smartui-hooks-region-ignore/)
-- [Smart Ignore](https://www.testmuai.com/support/docs/smartui-smartignore/)
-- [Handling Dynamic Data with DOM Configuration and Options](https://www.testmuai.com/support/docs/html-dom-smartui-options/)
-- [Selenium Visual Regression](https://www.testmuai.com/support/docs/selenium-visual-regression/)
+- [SmartUI Hooks: Layout, Full-Page Screenshots, and Smart Ignore](/support/docs/smartui-hooks-layout-fullpage-smartignore/)
+- [Ignore and Select Regions on Web Hooks](/support/docs/smartui-hooks-region-ignore/)
+- [Smart Ignore](/support/docs/smartui-smartignore/)
+- [Handling Dynamic Data with DOM Configuration and Options](/support/docs/html-dom-smartui-options/)
+- [Selenium Visual Regression](/support/docs/selenium-visual-regression/)

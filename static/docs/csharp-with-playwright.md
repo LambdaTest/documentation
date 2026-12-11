@@ -51,58 +51,58 @@ using Newtonsoft.Json;
 
 class PlaywrightTestSingle
 {
-    public static async Task main(string[] args)
-    {
-        using var playwright = await Playwright.CreateAsync();
+public static async Task main(string[] args)
+{
+using var playwright = await Playwright.CreateAsync();
 
-        string user, accessKey;
-        user = Environment.GetEnvironmentVariable("LT_USERNAME");
-        accessKey = Environment.GetEnvironmentVariable("LT_ACCESS_KEY");
+string user, accessKey;
+user = Environment.GetEnvironmentVariable("LT_USERNAME");
+accessKey = Environment.GetEnvironmentVariable("LT_ACCESS_KEY");
 
-        Dictionary<string, object> capabilities = new Dictionary<string, object>();
-        Dictionary<string, string> ltOptions = new Dictionary<string, string>();
+Dictionary<string, object> capabilities = new Dictionary<string, object>();
+Dictionary<string, string> ltOptions = new Dictionary<string, string>();
 
-        ltOptions.Add("name", "Playwright Test");
-        ltOptions.Add("build", "Playwright C-Sharp tests");
-        ltOptions.Add("platform", "Windows 10");
-        ltOptions.Add("user", user);
-        ltOptions.Add("accessKey", accessKey);
+ltOptions.Add("name", "Playwright Test");
+ltOptions.Add("build", "Playwright C-Sharp tests");
+ltOptions.Add("platform", "Windows 10");
+ltOptions.Add("user", user);
+ltOptions.Add("accessKey", accessKey);
 
-        capabilities.Add("browserName", "Chrome");
-        capabilities.Add("browserVersion", "latest");
-        capabilities.Add("LT:Options", ltOptions);
+capabilities.Add("browserName", "Chrome");
+capabilities.Add("browserVersion", "latest");
+capabilities.Add("LT:Options", ltOptions);
 
-        string capabilitiesJson = JsonConvert.SerializeObject(capabilities);
+string capabilitiesJson = JsonConvert.SerializeObject(capabilities);
 
-        string cdpUrl = "wss://cdp.lambdatest.com/playwright?capabilities=" + Uri.EscapeDataString(capabilitiesJson);
+string cdpUrl = "wss://cdp.lambdatest.com/playwright?capabilities=" + Uri.EscapeDataString(capabilitiesJson);
 
-        await using var browser = await playwright.Chromium.ConnectAsync(cdpUrl);
-        var page = await browser.NewPageAsync();
-        try {
-          await page.GotoAsync("https://www.bing.com");
-          await page.Locator("[aria-label='Enter your search term']").ClickAsync();
-          await page.FillAsync("[aria-label='Enter your search term']", "LambdaTest");
-          await page.Keyboard.PressAsync("Enter");
-          var title = await page.TitleAsync();
+await using var browser = await playwright.Chromium.ConnectAsync(cdpUrl);
+var page = await browser.NewPageAsync();
+try {
+await page.GotoAsync("https://www.bing.com");
+await page.Locator("[aria-label='Enter your search term']").ClickAsync();
+await page.FillAsync("[aria-label='Enter your search term']", "LambdaTest");
+await page.Keyboard.PressAsync("Enter");
+var title = await page.TitleAsync();
 
-          if (title.Contains("LambdaTest"))
-          {
-            // Use the following code to mark the test status.
-            await SetTestStatus("passed", "Title matched", page);
-          }
-          else {
-            await SetTestStatus("failed", "Title not matched", page);
-          }
-        }
-        catch (Exception err) {
-          await SetTestStatus("failed", err.Message, page);
-        }
-        await browser.CloseAsync();
-    }
+if (title.Contains("LambdaTest"))
+{
+// Use the following code to mark the test status.
+await SetTestStatus("passed", "Title matched", page);
+}
+else {
+await SetTestStatus("failed", "Title not matched", page);
+}
+}
+catch (Exception err) {
+await SetTestStatus("failed", err.Message, page);
+}
+await browser.CloseAsync();
+}
 
-    public static async Task SetTestStatus(string status, string remark, IPage page) {
-        await page.EvaluateAsync("_ => {}", "lambdatest_action: {\"action\": \"setTestStatus\", \"arguments\": {\"status\":\"" + status + "\", \"remark\": \"" + remark + "\"}}");
-    }
+public static async Task SetTestStatus(string status, string remark, IPage page) {
+await page.EvaluateAsync("_ => {}", "lambdatest_action: {\"action\": \"setTestStatus\", \"arguments\": {\"status\":\"" + status + "\", \"remark\": \"" + remark + "\"}}");
+}
 }
 ```
 
@@ -134,6 +134,6 @@ Your test results, including video, network logs, and command-by-command executi
 
 Continue with these related guides:
 
-- [Configure Playwright Capabilities for the TestMu AI Grid](https://www.testmuai.com/support/docs/playwright-test-execution-setup/)
-- [Get Started With Playwright Testing on TestMu AI](https://www.testmuai.com/support/docs/playwright-testing/)
-- [Set Up Playwright Test Execution on TestMu AI](https://www.testmuai.com/support/docs/playwright-test-execution-setup/)
+- [Configure Playwright Capabilities for the TestMu AI Grid](/support/docs/playwright-test-execution-setup/)
+- [Get Started With Playwright Testing on TestMu AI](/support/docs/playwright-testing/)
+- [Set Up Playwright Test Execution on TestMu AI](/support/docs/playwright-test-execution-setup/)

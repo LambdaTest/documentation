@@ -78,4 +78,4 @@ Quality Score bands: 90 to 100 excellent, 80 to 89 good, 60 to 79 fair, and 0 to
 
 ## Related TestMu AI Guides
 
-- See how the platform [runs an evaluation end to end](https://www.testmuai.com/support/docs/architecture-and-how-evaluation-works/).
+- See how the platform [runs an evaluation end to end](/support/docs/architecture-and-how-evaluation-works/).

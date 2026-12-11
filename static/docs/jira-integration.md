@@ -16,7 +16,7 @@ For teams, we recommend **sharing the Jira connection across your organization**
 
 **Step 3:** Click on 'ADD' under the block that says 'Jira'.
 
-**Step 4:** Once you click on **Connect**, you will be redirected to the below screen. Where You have to select Instance type. If you have a **Self Hosted Jira** instance, you can prefer this document [Self-hosted](https://www.testmuai.com/support/docs/jira-self-hosted-integration/).
+**Step 4:** Once you click on **Connect**, you will be redirected to the below screen. Where You have to select Instance type. If you have a **Self Hosted Jira** instance, you can prefer this document [Self-hosted](/support/docs/jira-self-hosted-integration/).
 
 **Step 5:** Click on the Install button to be redirected to the Jira dashboard.
 
@@ -99,9 +99,9 @@ If the connection is currently shared with your organization, **Unshare** it fir
 
 ## Related resources
 
-- [TestMu AI Jira App](https://www.testmuai.com/support/docs/testmu-jira-app/) — create and view TestMu AI test cases directly inside Jira.
-- [Link Jira Issues with Test Manager](https://www.testmuai.com/support/docs/link-jira-issues-with-test-manager/) — associate Jira issues with your Test Manager test cases.
-- [KaneAI Jira Integration](https://www.testmuai.com/support/docs/kane-ai-jira-integration/) — connect Jira with KaneAI.
-- [Self-Hosted Jira Integration](https://www.testmuai.com/support/docs/jira-self-hosted-integration/) — set up Jira Data Center / Server instances.
+- [TestMu AI Jira App](/support/docs/testmu-jira-app/) — create and view TestMu AI test cases directly inside Jira.
+- [Link Jira Issues with Test Manager](/support/docs/link-jira-issues-with-test-manager/) — associate Jira issues with your Test Manager test cases.
+- [KaneAI Jira Integration](/support/docs/kane-ai-jira-integration/) — connect Jira with KaneAI.
+- [Self-Hosted Jira Integration](/support/docs/jira-self-hosted-integration/) — set up Jira Data Center / Server instances.
 
 That was all you need to know for TestMu AI + Jira Integration. Increase your productivity with our integrations. If you still have any questions for us, please feel free to let us know. Our experts are always available on **chat** to help you out with any roadblock regarding our product. Happy testing!

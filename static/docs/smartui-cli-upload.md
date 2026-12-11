@@ -97,19 +97,17 @@ Please read the following table for more information about the options available
 
 | Config Key Shortcut  |       Configuration Key     &nbsp;&nbsp;&nbsp;  | Description|               Usage     &nbsp;&nbsp;&nbsp;       |
 | ---------------------| ---------------------------------------------------------------------------|--------------| -------------------- |
-| -R |      --ignoreResolutions | Ignores resolutions to compare only based on screenshot names | `npx smartui upload <directoryName> -R` |
-| -F | --files `extensions`            | Comma-separated list of allowed file extensions| `npx smartui upload <directoryName> -F jpg,png`|
-| -E | --removeExtensions          | Strips file extensions from snapshot names| `npx smartui upload <directoryName>  -E` |
-| -i | --ignoreDir `patterns`        | Comma-separated list of directories to ignore | `npx smartui upload <directoryName> -i dir1/dir2,dir3` |
-|    | --fetch-results [filename] | Live fetched comparison results in a json file | `npx smartui upload <directoryName> --fetch-results [custom-results.json]`|
-|    | --buildName <string> | Specify a custom build name | `npx smartui upload <directoryName> --buildName "Build Name"`|
-|    | --userName <string> | Override TestMu AI username | `npx smartui upload <directoryName> --userName "user"`|
-|    | --accessKey <string> | Override TestMu AI access key | `npx smartui upload <directoryName> --accessKey "key"`|
-|    | --config <filepath> | Configuration file path | `npx smartui upload <directoryName> --config .smartui.json`|
+| -R |      --ignoreResolutions | Ignores resolutions to compare only based on screenshot names | `npx smartui upload  -R` |
+| -F | --files `extensions`            | Comma-separated list of allowed file extensions| `npx smartui upload  -F jpg,png`|
+| -E | --removeExtensions          | Strips file extensions from snapshot names| `npx smartui upload   -E` |
+| -i | --ignoreDir `patterns`        | Comma-separated list of directories to ignore | `npx smartui upload  -i dir1/dir2,dir3` |
+|    | --fetch-results [filename] | Live fetched comparison results in a json file | `npx smartui upload  --fetch-results [custom-results.json]`|
+|    | --buildName &lt;string&gt; | Specify a custom build name | `npx smartui upload  --buildName "Build Name"`|
+|    | --userName &lt;string&gt; | Override TestMu AI username | `npx smartui upload  --userName "user"`|
+|    | --accessKey &lt;string&gt; | Override TestMu AI access key | `npx smartui upload  --accessKey "key"`|
+|    | --config &lt;filepath&gt; | Configuration file path | `npx smartui upload  --config .smartui.json`|
 
 You may use the `smartui upload --help` command in case you are facing issues during the execution of SmartUI Upload options in the CLI.
-
-Files that are not valid images, or that have a file type that is not uploaded, are skipped. The CLI prints each skipped file in the terminal, and the build lists them in its **Issues** tab. See [Build Errors](https://www.testmuai.com/support/docs/smartui-build-errors/).
 
 ## Setup with Continuous Integration (CI)
 
@@ -117,11 +115,11 @@ If you are using the Continuous Integration (CI) pipeline for your application a
 
 ```yaml
 steps:
-  - name: Running SmartUI CLI Tests
-    - run: |
-       npm install @lambdatest/smartui-cli
-       npx playwright install-deps
-       npx smartui upload <Directory Name> --removeExtensions
+- name: Running SmartUI CLI Tests
+- run: |
+npm install @lambdatest/smartui-cli
+npx playwright install-deps
+npx smartui upload <Directory Name> --removeExtensions
 ```
 
 ## SmartUI CLI Options and Keys
@@ -170,10 +168,10 @@ npx smartui upload <directoryName>  --buildName "Sample Build Name"
 
 ## Additional Resources
 
-- [Comprehensive Troubleshooting Guide](https://www.testmuai.com/support/docs/smartui-troubleshooting-guide)
-- [CLI Documentation](https://www.testmuai.com/support/docs/smartui-cli)
-- [CLI Exec Commands](https://www.testmuai.com/support/docs/smartui-cli-exec)
-- [Environment Variables](https://www.testmuai.com/support/docs/smartui-cli-env-variables)
-- [Baseline Management](https://www.testmuai.com/support/docs/smartui-baseline-management)
-- [Running Your First Project](https://www.testmuai.com/support/docs/smartui-running-your-first-project)
+- [Comprehensive Troubleshooting Guide](/support/docs/smartui-troubleshooting-guide)
+- [CLI Documentation](/support/docs/smartui-cli)
+- [CLI Exec Commands](/support/docs/smartui-cli-exec)
+- [Environment Variables](/support/docs/smartui-cli-env-variables)
+- [Baseline Management](/support/docs/smartui-baseline-management)
+- [Running Your First Project](/support/docs/smartui-running-your-first-project)
 - [SmartUI API Documentation](https://www.testmuai.com/support/api-doc/)

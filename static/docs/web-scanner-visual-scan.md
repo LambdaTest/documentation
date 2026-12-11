@@ -89,10 +89,10 @@ Access additional functions for your build:
    Browse older builds with complete stats for quick comparison.
 
 2. **Edit Scan Config**
-   Open the scan in a full-page editor and change its name, browsers, viewports, URLs, advanced configurations and schedule. See [Edit and Clone Scans](https://www.testmuai.com/support/docs/web-scanner-edit-clone-scans/#edit-a-scan).
+   Open the scan in a full-page editor and change its name, browsers, viewports, URLs, advanced configurations and schedule. See [Edit and Clone Scans](/support/docs/web-scanner-edit-clone-scans/#edit-a-scan).
 
 3. **Clone Scan**
-   Create a copy of the scan with the same URLs, settings and schedule. See [Edit and Clone Scans](https://www.testmuai.com/support/docs/web-scanner-edit-clone-scans/#clone-a-scan).
+   Create a copy of the scan with the same URLs, settings and schedule. See [Edit and Clone Scans](/support/docs/web-scanner-edit-clone-scans/#clone-a-scan).
 
 4. **Run Scan Now**
    Run a new scan on demand and create a new build for comparison.

@@ -50,7 +50,7 @@ Stored values work like any other variable. Fill `{{coupon}}` into a field later
 
 ## Writing and Pasting (actions)
 
-The clipboard isn't read-only. Objectives can also drive it. See [Browser State Actions](https://www.testmuai.com/support/docs/kane-cli-browser-state/):
+The clipboard isn't read-only. Objectives can also drive it. See [Browser State Actions](/support/docs/kane-cli-browser-state/):
 
 ```
 Write "John Tester" to the clipboard, click the message field, then paste from the clipboard

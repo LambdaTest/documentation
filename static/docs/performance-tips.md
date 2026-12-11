@@ -95,9 +95,9 @@ If a test exits without calling `driver.quit()`, the session stays open until th
 ```java
 @AfterMethod
 public void tearDown() {
-    if (driver != null) {
-        driver.quit();
-    }
+if (driver != null) {
+driver.quit();
+}
 }
 ```
 
@@ -124,5 +124,5 @@ traceroute hub.lambdatest.com
 
 Continue with these related guides:
 
-- [Generate Multiple Lighthouse Reports](https://www.testmuai.com/support/docs/generate-multiple-lighthouse-reports/)
-- [Debugging Options](https://www.testmuai.com/support/docs/debugging-options/)
+- [Generate Multiple Lighthouse Reports](/support/docs/generate-multiple-lighthouse-reports/)
+- [Debugging Options](/support/docs/debugging-options/)

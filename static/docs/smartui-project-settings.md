@@ -62,7 +62,7 @@ Changing the Project Name will automatically update the `smartUI.project` capabi
 
 Altering Approvers will impact email notifications, which will be sent to the latest approver list for recent builds.
 
-- **Tags:** Add tags to your project for better organization and categorization. You can also [set tags from your test code](https://www.testmuai.com/support/docs/smartui-project-tags/); tags added that way are never removed by later runs.
+- **Tags:** Add tags to your project for better organization and categorization. You can also [set tags from your test code](/support/docs/smartui-project-tags/); tags added that way are never removed by later runs.
 
 **Comparison Settings**
 
@@ -151,7 +151,7 @@ Highlight content changes while smartly ignoring layout shifts and displacement 
 - Focuses on actual content changes
 - Improves test reliability
 
-For detailed information, refer to [Smart Ignore Documentation](https://www.testmuai.com/support/docs/smartui-smartignore).
+For detailed information, refer to [Smart Ignore Documentation](/support/docs/smartui-smartignore).
 
 **Bounding Boxes**
 
@@ -215,7 +215,7 @@ Ability to scale the test screenshot according to baseline.
 Changes to Project Settings will impact builds/comparisons executed after the changes and the previous builds/comparisons remain unaffected.
 
 **Additional Information:**
-For detailed information on these options, refer to our [Comparison Settings Documentation](https://www.testmuai.com/support/docs/test-settings-options/).
+For detailed information on these options, refer to our [Comparison Settings Documentation](/support/docs/test-settings-options/).
 
 **Build Settings**
 
@@ -230,14 +230,14 @@ Smart Baseline is a feature that simplifies and automates the process of updatin
 When **`Smart Baseline`** is turned on, the system automatically updates the baseline for approved screenshots in the baseline build, streamlining the testing process and saving time.
 
 **Warning**
-Please note that this feature is not supported for projects integrated with `Git` as `Git`-based projects follow a [Git branching strategy](https://www.testmuai.com/support/docs/smartui-github-app-integration/).
+Please note that this feature is not supported for projects integrated with `Git` as `Git`-based projects follow a [Git branching strategy](/support/docs/smartui-github-app-integration/).
 
 **Git Settings**
 
 Configure Git-related settings for your project, including the baseline branch name, auto-approval branches, GitHub repository linkage, and run status checks.
 
 **Additional Information:**
-For detailed information on these options, refer to our [Git Baseline Branching Documentation](https://www.testmuai.com/support/docs/smartui-github-app-integration/).
+For detailed information on these options, refer to our [Git Baseline Branching Documentation](/support/docs/smartui-github-app-integration/).
 
 **Overwrite Screenshot**
 
@@ -274,7 +274,7 @@ Receive Slack messages about this project's builds in the channel connected to y
 - **New baseline** (on by default): an alert when the project baseline changes
 - **Build completed** (off by default): one message for every build that finishes, such as Build approved, Build needs review or Baseline build completed
 
-The event checkboxes appear only after Slack is connected. See [Slack Integration with SmartUI](https://www.testmuai.com/support/docs/smartui-slack-integration/) for the setup steps and examples of each message.
+The event checkboxes appear only after Slack is connected. See [Slack Integration with SmartUI](/support/docs/smartui-slack-integration/) for the setup steps and examples of each message.
 
 **Use Case**: Integrate visual testing alerts into your team's communication workflow.
 
@@ -299,15 +299,15 @@ Only the **Admin** or **Creator** of the project can delete a project. Once dele
 
 ## Ignored Rules
 
-The **Ignored Rules** section lists the rules created when you ignore a change in an AI Build Summary. Matching changes are hidden from the project's later builds. You can search the rules and remove the ones you no longer need. See [AI Build Summary: Ignore Rules](https://www.testmuai.com/support/docs/smartui-ai-build-summary/#ignore-rules).
+The **Ignored Rules** section lists the rules created when you ignore a change in an AI Build Summary. Matching changes are hidden from the project's later builds. You can search the rules and remove the ones you no longer need. See [AI Build Summary: Ignore Rules](/support/docs/smartui-ai-build-summary/#ignore-rules).
 
 ## Additional Resources
 
-- [AI Build Summary](https://www.testmuai.com/support/docs/smartui-ai-build-summary/) - Review a whole build with a risk score, grouped changes and ignore rules
-- [Comprehensive Troubleshooting Guide](https://www.testmuai.com/support/docs/smartui-troubleshooting-guide) - Solutions for project configuration issues
-- [Baseline Management](https://www.testmuai.com/support/docs/smartui-baseline-management) - Learn how to manage baselines effectively
-- [Handling Dynamic Data](https://www.testmuai.com/support/docs/smartui-handle-dynamic-data) - Configure ignoreDOM/selectDOM for dynamic content
-- [Smart Ignore Feature](https://www.testmuai.com/support/docs/smartui-smartignore) - Automatically ignore layout shifts
-- [Configuration Options](https://www.testmuai.com/support/docs/smartui-sdk-config-options) - SDK configuration file options
-- [Running Your First Project](https://www.testmuai.com/support/docs/smartui-running-your-first-project) - Get started with SmartUI
-- [Test Settings Options](https://www.testmuai.com/support/docs/test-settings-options/) - Advanced comparison settings
+- [AI Build Summary](/support/docs/smartui-ai-build-summary/) - Review a whole build with a risk score, grouped changes and ignore rules
+- [Comprehensive Troubleshooting Guide](/support/docs/smartui-troubleshooting-guide) - Solutions for project configuration issues
+- [Baseline Management](/support/docs/smartui-baseline-management) - Learn how to manage baselines effectively
+- [Handling Dynamic Data](/support/docs/smartui-handle-dynamic-data) - Configure ignoreDOM/selectDOM for dynamic content
+- [Smart Ignore Feature](/support/docs/smartui-smartignore) - Automatically ignore layout shifts
+- [Configuration Options](/support/docs/smartui-sdk-config-options) - SDK configuration file options
+- [Running Your First Project](/support/docs/smartui-running-your-first-project) - Get started with SmartUI
+- [Test Settings Options](/support/docs/test-settings-options/) - Advanced comparison settings

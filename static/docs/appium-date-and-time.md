@@ -56,4 +56,4 @@ If you encounter this error, retry your automation run on a different Android de
 - Test reminder or calendar event triggering logic.
 - Test 12-hour vs. 24-hour format layout rendering.
 
-> For Configuring Device **Date and Time** during **Manual Testing** on Real Devices, please refer to our [Set Date & Time on Real Devices (Manual)](https://www.testmuai.com/support/docs/set-date-time-hour-format-real-devices/) guide.
+> For Configuring Device **Date and Time** during **Manual Testing** on Real Devices, please refer to our [Set Date & Time on Real Devices (Manual)](/support/docs/set-date-time-hour-format-real-devices/) guide.

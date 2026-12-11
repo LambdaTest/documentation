@@ -2,7 +2,7 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-A recorded test replays the steps it was authored with. When the application changes, a step can stop matching the page. [Auto-Heal](https://www.testmuai.com/support/docs/kaneai-auto-heal/) recovers the element locator where it can. It runs in every test run and consumes credits when it recovers a locator. What happens to a step Auto-Heal cannot recover depends on **Self-maintenance**.
+A recorded test replays the steps it was authored with. When the application changes, a step can stop matching the page. [Auto-Heal](/support/docs/kaneai-auto-heal/) recovers the element locator where it can. It runs in every test run and consumes credits when it recovers a locator. What happens to a step Auto-Heal cannot recover depends on **Self-maintenance**.
 
 **Self-maintenance** decides whether KaneAI re-authors the test as well. You pick one of three strategies, or leave it off. With it off, a step Auto-Heal cannot recover ends the run.
 
@@ -35,7 +35,7 @@ Use it when your application changes often enough that a recorded step goes stal
 Re-authoring is authoring work, so it consumes authoring credits. One trigger re-authors a whole objective and every objective after it, not a single step, so the cost of a trigger grows with how much of the test sits after the failure. A run in which nothing fails to replay does not trigger it at all.
 
 **Adaptive Heal is not Auto-Heal**
-[Auto-Heal](https://www.testmuai.com/support/docs/kaneai-auto-heal/) recovers a broken **element locator** at runtime. It tries the other locators captured for that same element, then rebuilds the locator from the step's original natural language instruction. It changes nothing in your test, creates no version and needs no approval. It runs whatever you select here.
+[Auto-Heal](/support/docs/kaneai-auto-heal/) recovers a broken **element locator** at runtime. It tries the other locators captured for that same element, then rebuilds the locator from the step's original natural language instruction. It changes nothing in your test, creates no version and needs no approval. It runs whatever you select here.
 
 Adaptive Heal re-authors the failing **objective** and every objective after it, and records the result as a version you can review, approve or decline. The two are separate features.
 
@@ -112,7 +112,7 @@ Retry on Failure exists only at the run level, so it is chosen per run.
 
 The **Run with HyperExecute** panel carries a strategy tile in its Overview, beside the number of test instances, unique configurations and concurrency. Under **Build Parameters**, the **Adaptive Heal** switch turns Adaptive Heal on or off for the run without opening Advanced Configurations. Confirm the strategy in **Advanced Configurations** before you click **Execute**, because that is where the organization, project and run-level values resolve for this run.
 
-See [KaneAI Test Runs](https://www.testmuai.com/support/docs/kaneai-hyperexecute-test-run-execution/#advanced-configurations) for the rest of the Advanced Configurations panel.
+See [KaneAI Test Runs](/support/docs/kaneai-hyperexecute-test-run-execution/#advanced-configurations) for the rest of the Advanced Configurations panel.
 
 ## Reviewing a change
 
@@ -146,6 +146,6 @@ Only a test case whose browser configuration is Chrome is eligible for an eviden
 
 ## Next Steps
 
-- [KaneAI Test Runs](https://www.testmuai.com/support/docs/kaneai-hyperexecute-test-run-execution/)
-- [Auto-Heal in KaneAI](https://www.testmuai.com/support/docs/kaneai-auto-heal/)
-- [Scheduled Test Runs](https://www.testmuai.com/support/docs/kaneai-scheduled-test-runs/)
+- [KaneAI Test Runs](/support/docs/kaneai-hyperexecute-test-run-execution/)
+- [Auto-Heal in KaneAI](/support/docs/kaneai-auto-heal/)
+- [Scheduled Test Runs](/support/docs/kaneai-scheduled-test-runs/)

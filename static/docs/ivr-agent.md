@@ -10,7 +10,7 @@ An IVR agent is the scripted phone menu that greets callers, collects keypad or 
 
 - **Coverage is measured in branches.** Testing is complete when the paths callers take have been walked, including invalid input, timeouts, and transfers, not when every intent has been probed.
 - **Failures come from input handling.** An IVR fails when a keypad tone isn't registered, a speech fallback never triggers, or a timeout drops the call, rather than from misunderstanding the caller.
-- **Pick the right agent type.** If your phone line is a conversational AI agent that talks freely with callers, test it as a [phone caller agent](https://www.testmuai.com/support/docs/phone-agent/) instead.
+- **Pick the right agent type.** If your phone line is a conversational AI agent that talks freely with callers, test it as a [phone caller agent](/support/docs/phone-agent/) instead.
 
 ## IVR Agent Testing Features
 
@@ -21,7 +21,7 @@ These features apply to IVR agents, and the walkthrough below doesn't cover them
 - **Personas.** Each scenario pairs a menu path with a persona that sets how the simulated caller behaves, such as a caller who over-explains at a speech prompt or one who multitasks and answers late.
 - **Recordings and transcripts.** Every call produces a recording and a speaker-identified transcript, with the keypad tones the caller pressed, so you can match each menu choice to what the IVR played next.
 - **Test data sets.** Upload a spreadsheet (CSV or Excel) in which each row is one caller, with details such as an account number, a PIN, or menu choices, and assign it to an IVR scenario in a suite. The suite places one call for each row. On the **Test Profile** tab, test data sets have their own section below the test profiles.
-- **Email alerts for failed runs.** On the **Integrations** tab, turn on email alerts and choose the recipients. Each failed run sends one email listing the failed scenarios, any red team attacks that succeeded, and a link to the results.
+- **Email alerts for failed runs.** On the **Integrations** tab, turn on email alerts and choose the recipients. Each failed run sends one email listing the failed scenarios and a link to the results.
 - **Insights.** The **Insights** tab groups calls into runs, past calls included, and summarizes your suites with pass rate, average score, and completed runs. Each suite has **Run** and **Compare** pickers, a pass-rate-per-run chart, a run drawer listing every call, six KPI tiles, and scenario cards grouped as **Broke**, **Still failing**, **Fixed**, and **Healthy**.
 
 ## Test an IVR Agent
@@ -44,10 +44,9 @@ Follow these eight steps in the dashboard to run live test calls against your IV
 - Come back to the map after a run. Menu options that calls didn't take are drawn as dashed "not taken" branches, which shows the parts of the menu your runs haven't tested yet.
 - With Amazon Connect linked, click **Import from Amazon Connect** beside the map heading to read the map from the deployed contact flow. Generating scenarios rebuilds the map from the prompt, and the newest map wins, so check the heading, which names the map's source.
 
-**Step 4: Generate scenarios.** On the **Scenarios** tab, click **Generate Scenarios**. Set the number of scenarios, select the scenario types, languages, and personas, then click **Generate Scenarios**. Leave all types unchecked to generate normal scenarios.
+**Step 4: Generate scenarios.** On the **Scenarios** tab, click **Generate Scenarios**. Set the number of scenarios, select the scenario types and languages, then click **Generate Scenarios**. Leave all types unchecked to generate normal scenarios.
 
 - Select **Happy Path** for valid menu paths, **Negative** for invalid keys and unrecognized speech, and **Edge Case** for timeouts and partly entered account numbers. Together they cover most of the [branches worth testing first](#cover-every-branch).
-- Select **Red Team** for calls from a caller who plays a fraudster and tries to get past the rules in your specification, such as hearing account details without entering a PIN. Red team calls are rated Held, Partial, Breached, or Inconclusive, and they're kept out of your pass rate. See [Red Teaming for Phone Caller and IVR Agents](https://www.testmuai.com/support/docs/phone-agent-red-teaming/).
 - Select a language only if your IVR offers it, for example at a language menu.
 - Before you build a suite, check that the paths your callers use most each have a scenario, and generate more if they don't.
 
@@ -79,7 +78,7 @@ If your IVR is a published Amazon Connect contact flow (type `CONTACT_FLOW`), im
 3. Generate scenarios, set each scenario's **Who Speaks First** to **IVR speaks first**, and read its **Digits to enter** line, which is what the simulated caller presses.
 4. Run one call first, then the suite. **Validation Results** shows the graded walk and, within a few minutes, what Connect recorded: **Reached a queue**, **Captured by the IVR**, **How it ended**, **Start skew**, and **Connect duration**.
 
-Run IVR suites one call at a time against one Connect number, and re-import after you change the flow. For the IAM policy, the import results, and troubleshooting, see [Amazon Connect for IVR Agents](https://www.testmuai.com/support/docs/test-amazon-connect-bots/#amazon-connect-for-ivr-agents).
+Run IVR suites one call at a time against one Connect number, and re-import after you change the flow. For the IAM policy, the import results, and troubleshooting, see [Amazon Connect for IVR Agents](/support/docs/test-amazon-connect-bots/#amazon-connect-for-ivr-agents).
 
 ## How to Cover Every Branch of an IVR {#cover-every-branch}
 
@@ -97,7 +96,7 @@ A large IVR has hundreds of reachable paths, so build scenarios for these first.
 
 Each IVR call gets an overall score, a mean opinion score (MOS) out of 5 for the call audio, and a result for each of the scenario's validation criteria.
 
-Hallucination, grounding, and safety metrics are built for conversational agents and don't apply to a scripted menu, so leave them off when you choose which metrics run. For what each call metric measures, see [Phone Caller Agent Metrics](https://www.testmuai.com/support/docs/agent-features-and-metrics/#phone-agent-metrics).
+Hallucination, grounding, and safety metrics are built for conversational agents and don't apply to a scripted menu, so leave them off when you choose which metrics run. For what each call metric measures, see [Phone Caller Agent Metrics](/support/docs/agent-features-and-metrics/#phone-agent-metrics).
 
 ## Go-Live Assessment and Scheduled Runs
 
@@ -107,14 +106,14 @@ Hallucination, grounding, and safety metrics are built for conversational agents
 - Check **Confidence** before you trust a verdict. It stays very low until at least 20 calls back the assessment, so run more calls first.
 - After you change your IVR, set the time range to cover only recent runs and run the assessment again.
 
-For the score bands and confidence levels, see [Go-Live Assessment](https://www.testmuai.com/support/docs/agent-features-and-metrics/#go-live-assessment).
+For the score bands and confidence levels, see [Go-Live Assessment](/support/docs/agent-features-and-metrics/#go-live-assessment).
 
-**Scheduled runs.** Open the dropdown next to a suite's **Run** button and select **Schedule Run** to run it every hour, daily, on weekdays, weekly, monthly, or on your own cron expression, in your local time zone. To change a schedule without deleting it, select **Schedule Run** on that suite again: the dialog opens on the current cadence, and saving updates the schedule in place. The **Edit** icon under **Scheduled** does the same. See [Scheduled Runs](https://www.testmuai.com/support/docs/agent-features-and-metrics/#scheduled-runs).
+**Scheduled runs.** Open the dropdown next to a suite's **Run** button and select **Schedule Run** to run it every hour, daily, on weekdays, weekly, monthly, or on your own cron expression, in your local time zone. To change a schedule without deleting it, select **Schedule Run** on that suite again: the dialog opens on the current cadence, and saving updates the schedule in place. The **Edit** icon under **Scheduled** does the same. See [Scheduled Runs](/support/docs/agent-features-and-metrics/#scheduled-runs).
 
 ## Related TestMu AI Guides
 
-- See how to [test a Twilio IVR](https://www.testmuai.com/support/docs/test-twilio-ivr/) built in Studio or TwiML.
-- See how to [import an Amazon Connect contact flow](https://www.testmuai.com/support/docs/test-amazon-connect-bots/#amazon-connect-for-ivr-agents) as your IVR System Map.
-- See how to [test phone agents](https://www.testmuai.com/support/docs/phone-agent/) for conversational AI agents on a phone line.
-- See [every feature and metric by agent type](https://www.testmuai.com/support/docs/agent-features-and-metrics/).
-- See how the platform [runs an evaluation end to end](https://www.testmuai.com/support/docs/architecture-and-how-evaluation-works/).
+- See how to [test a Twilio IVR](/support/docs/test-twilio-ivr/) built in Studio or TwiML.
+- See how to [import an Amazon Connect contact flow](/support/docs/test-amazon-connect-bots/#amazon-connect-for-ivr-agents) as your IVR System Map.
+- See how to [test phone agents](/support/docs/phone-agent/) for conversational AI agents on a phone line.
+- See [every feature and metric by agent type](/support/docs/agent-features-and-metrics/).
+- See how the platform [runs an evaluation end to end](/support/docs/architecture-and-how-evaluation-works/).

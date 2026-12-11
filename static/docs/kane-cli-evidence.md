@@ -42,7 +42,7 @@ What lands in the project store depends on the surface:
 | `kane-cli run` / TUI session | Only when the session is **named** (`--name`, or the save prompt at exit) |
 | `kane-cli testmd run` | Always |
 | `kane-cli testrun run` | Always (the pack is created directly in the store) |
-| `kane-cli testrun run --remote` | Always. The suite's pack is sealed on the grid and downloaded into the store when the job ends, alongside the members' `output-<stem>/` recordings. See [Remote Runs](https://www.testmuai.com/support/docs/kane-cli-remote-execution/) |
+| `kane-cli testrun run --remote` | Always. The suite's pack is sealed on the grid and downloaded into the store when the job ends, alongside the members' `output-/` recordings. See [Remote Runs](/support/docs/kane-cli-remote-execution/) |
 
 An interactive TUI session maps to one pack: it accumulates every run in the session and seals when you `/exit` or start over with `/new`.
 
@@ -52,9 +52,9 @@ If kane-cli crashes mid-run, the next start automatically sweeps incomplete or o
 
 | Command | What it does |
 |---|---|
-| [`evidence serve`](https://www.testmuai.com/support/docs/kane-cli-evidence-viewing/) | Serve one or more sealed packs to the hosted viewer from a localhost-only server |
-| [`evidence validate`](https://www.testmuai.com/support/docs/kane-cli-evidence-validate/) | Check a pack's integrity and completeness against a profile |
-| [`evidence merge`](https://www.testmuai.com/support/docs/kane-cli-evidence-merge/) | Combine several packs into one |
+| [`evidence serve`](/support/docs/kane-cli-evidence-viewing/) | Serve one or more sealed packs to the hosted viewer from a localhost-only server |
+| [`evidence validate`](/support/docs/kane-cli-evidence-validate/) | Check a pack's integrity and completeness against a profile |
+| [`evidence merge`](/support/docs/kane-cli-evidence-merge/) | Combine several packs into one |
 
 ## Publishing to the dashboard
 
@@ -62,7 +62,7 @@ Runs that upload to Test Manager attach their sealed pack automatically. Replaye
 
 ## Next steps
 
-- [Pack structure](https://www.testmuai.com/support/docs/kane-cli-evidence-pack-structure/) — every file inside a pack and what it is for.
-- [Viewing evidence](https://www.testmuai.com/support/docs/kane-cli-evidence-viewing/) — open a pack in the viewer.
-- [Debugging a failed run](https://www.testmuai.com/support/docs/kane-cli-evidence-debugging/) — the fastest path from a red run to a cause.
-- [The .evidence format](https://www.testmuai.com/support/docs/kane-cli-evidence-format/) — the open format behind the pack.
+- [Pack structure](/support/docs/kane-cli-evidence-pack-structure/) — every file inside a pack and what it is for.
+- [Viewing evidence](/support/docs/kane-cli-evidence-viewing/) — open a pack in the viewer.
+- [Debugging a failed run](/support/docs/kane-cli-evidence-debugging/) — the fastest path from a red run to a cause.
+- [The .evidence format](/support/docs/kane-cli-evidence-format/) — the open format behind the pack.

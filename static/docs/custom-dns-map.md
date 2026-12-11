@@ -10,15 +10,15 @@ The customDnsMap capability uses the following format:
 
 ```bash
 "customDnsMap": {
-    "google.com": "<IP>",
-    "stackoverflow.com": "<IP>",
-    "<domain1>": "<IP1>",
-    "<domain2>": "<IP2>",
-    ...
+"google.com": "<IP>",
+"stackoverflow.com": "<IP>",
+"<domain1>": "<IP1>",
+"<domain2>": "<IP2>",
+...
 }
 ```
 
-Here `<domain1>` and `<domain2>` are the domain names to be redirected, and `<IP1>` and `<IP2>` are the corresponding IP addresses. When a domain listed in the `customDnsMap` is accessed, it resolves to the specified IP address, overriding any existing DNS resolution for that domain.
+Here `` and `` are the domain names to be redirected, and `` and `` are the corresponding IP addresses. When a domain listed in the `customDnsMap` is accessed, it resolves to the specified IP address, overriding any existing DNS resolution for that domain.
 
 ## Use Cases
 
@@ -38,7 +38,7 @@ The following example shows how to redirect traffic to a staging server for the 
 
 ```bash
 "customDnsMap": {
-  "example.com": "192.168.1.100"
+"example.com": "192.168.1.100"
 }
 ```
 
@@ -56,12 +56,12 @@ The `customDnsMap` capability offers the following benefits.
 
 ## Conclusion
 
-The `customDnsMap` capability improves the efficiency and flexibility of testing and development workflows on the TestMu AI platform. Use it to redirect domains, simulate server failures, and test against specific backend servers. For other environment options, see the full list of [Selenium automation capabilities](https://www.testmuai.com/support/docs/selenium-automation-capabilities/) and how to route tests through a Selenium proxy.
+The `customDnsMap` capability improves the efficiency and flexibility of testing and development workflows on the TestMu AI platform. Use it to redirect domains, simulate server failures, and test against specific backend servers. For other environment options, see the full list of [Selenium automation capabilities](/support/docs/selenium-automation-capabilities/) and how to route tests through a Selenium proxy.
 
 ## Next Steps
 
 Continue with these related guides:
 
-- [Custom Headers](https://www.testmuai.com/support/docs/custom-headers/)
-- [Run Selenium Tests Behind the Proxy](https://www.testmuai.com/support/docs/selenium-tests-behind-proxy/)
-- [Selenium Automation Capabilities](https://www.testmuai.com/support/docs/selenium-automation-capabilities/)
+- [Custom Headers](/support/docs/custom-headers/)
+- [Run Selenium Tests Behind the Proxy](/support/docs/selenium-tests-behind-proxy/)
+- [Selenium Automation Capabilities](/support/docs/selenium-automation-capabilities/)

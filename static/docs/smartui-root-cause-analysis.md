@@ -28,7 +28,7 @@ Visual testing often tells you that something is wrong but not what caused it. S
 Smart RCA needs element data on both the baseline and the comparison screenshot. You get it in one of two ways:
 
 - **Web:** the build was generated with the **TestMu AI CLI (exec)** command.
-- **Native apps on real devices:** the build was generated with [Appium hooks](https://www.testmuai.com/support/docs/smartui-appium-hooks/) and the `smartUI.captureDom` capability. See [Smart RCA for Native Apps on Real Devices](#smart-rca-for-native-apps-on-real-devices).
+- **Native apps on real devices:** the build was generated with [Appium hooks](/support/docs/smartui-appium-hooks/) and the `smartUI.captureDom` capability. See [Smart RCA for Native Apps on Real Devices](#smart-rca-for-native-apps-on-real-devices).
 
 ### Step 1: Activate RCA Mode
 
@@ -58,7 +58,7 @@ Once an element is selected, the RCA panel opens on the right sidebar. It displa
 | **Computed Styles** | A list of all style changes. *Removed properties are highlighted in red*, and *added properties are highlighted in green*. |
 | **Bounding Box** | The exact `left`/`top` position and `width`/`height` of the element, before and after the change. |
 | **Attribute Changes** | A clear view of any added, removed, or modified HTML attributes. |
-| **Tag Transforms** | Structural changes, such as a `<div>` becoming an `<article>`. |
+| **Tag Transforms** | Structural changes, such as a `` becoming an ``. |
 | **Text Modifications** | A word-by-word diff of any edited content. |
 | **Layout Shifts** | Details on how the layout was affected, using CSS diffs for properties like `display`, `transform`, `margin`, etc. |
 
@@ -68,21 +68,21 @@ Smart RCA also works for native Android and iOS apps tested with SmartUI Appium 
 
 ### Turn It On
 
-Add `smartUI.captureDom` to the capabilities you already use for [SmartUI with Appium hooks](https://www.testmuai.com/support/docs/smartui-appium-hooks/). Your test code does not change.
+Add `smartUI.captureDom` to the capabilities you already use for [SmartUI with Appium hooks](/support/docs/smartui-appium-hooks/). Your test code does not change.
 
 ```javascript
 let capabilities = {
-  platformName: "android",
-  "lt:options": {
-    deviceName: "Galaxy S24",
-    platformVersion: "14",
-    isRealMobile: true,
-    app: "lt://APP_ID",
-    visual: true,
-    "smartUI.project": "<Your Project Name>",
-    //highlight-next-line
-    "smartUI.captureDom": true, // Save the element tree with each screenshot for Smart RCA
-  },
+platformName: "android",
+"lt:options": {
+deviceName: "Galaxy S24",
+platformVersion: "14",
+isRealMobile: true,
+app: "lt://APP_ID",
+visual: true,
+"smartUI.project": "<Your Project Name>",
+//highlight-next-line
+"smartUI.captureDom": true, // Save the element tree with each screenshot for Smart RCA
+},
 };
 
 // Take screenshots the same way as before
@@ -145,4 +145,4 @@ Password and secure text fields are never captured: their text and value are lef
 * **Focus on Meaningful Changes**: The system intelligently filters out noise, ensuring you and your team are alerted only to significant changes that impact user experience.
 * **No False Triggers**: RCA works only where DOM diff data is available, ensuring a smooth and guided experience without misleading information.
 
-For a build-level view of changes, with a risk score and similar changes grouped across screenshots, see [AI Build Summary](https://www.testmuai.com/support/docs/smartui-ai-build-summary/).
+For a build-level view of changes, with a risk score and similar changes grouped across screenshots, see [AI Build Summary](/support/docs/smartui-ai-build-summary/).

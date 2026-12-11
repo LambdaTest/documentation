@@ -33,6 +33,6 @@ Voice control users speaking the visible label cannot activate the control, and 
 
 ## Related docs
 
-- [Misplaced Field Label](https://www.testmuai.com/support/docs/accessibility-android-rule-misplaced-field-label/)
-- [Android Rule Repository](https://www.testmuai.com/support/docs/accessibility-android-rule-repository/)
-- [Accessibility Issue Remediation Guide](https://www.testmuai.com/support/docs/accessibility-issue-remediation-guide/)
+- [Misplaced Field Label](/support/docs/accessibility-android-rule-misplaced-field-label/)
+- [Android Rule Repository](/support/docs/accessibility-android-rule-repository/)
+- [Accessibility Issue Remediation Guide](/support/docs/accessibility-issue-remediation-guide/)

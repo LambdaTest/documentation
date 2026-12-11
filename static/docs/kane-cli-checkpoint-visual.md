@@ -46,5 +46,5 @@ If the login button is visible then click it, else click Sign Up
 
 - Use visual assertions for any text or content you can see on screen
 - Be specific about what to look for: "the price in the cart summary" not just "the price"
-- For exact CSS values (like `rgb(255,0,0)` or `#ff0000`), use [Textual (DOM)](https://www.testmuai.com/support/docs/kane-cli-checkpoint-textual/) instead
-- For element states (disabled, checked), use [Textual (DOM)](https://www.testmuai.com/support/docs/kane-cli-checkpoint-textual/) instead
+- For exact CSS values (like `rgb(255,0,0)` or `#ff0000`), use [Textual (DOM)](/support/docs/kane-cli-checkpoint-textual/) instead
+- For element states (disabled, checked), use [Textual (DOM)](/support/docs/kane-cli-checkpoint-textual/) instead

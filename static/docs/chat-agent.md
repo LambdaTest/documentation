@@ -11,8 +11,8 @@ You provide the endpoint, the agent's intended behavior, and any requirement doc
 You can test a chat agent three ways. All three run the same evaluation and produce the same scored results.
 
 - **Dashboard:** create the agent, upload sources, generate scenarios, and run the evaluation. Follow the steps below.
-- **CLI:** run a saved chat suite from the terminal with `agent-testing-cli`, giving the project, workflow, and suite, and optionally an endpoint profile. See how to [test chat agents from the terminal](https://www.testmuai.com/support/docs/agent-testing-cli/).
-- **API integration:** configure the endpoint, authentication, and request or response format directly. See how to [connect a chat agent over its API](https://www.testmuai.com/support/docs/chat-agent-api-integration/).
+- **CLI:** run a saved chat suite from the terminal with `agent-testing-cli`, giving the project, workflow, and suite, and optionally an endpoint profile. See how to [test chat agents from the terminal](/support/docs/agent-testing-cli/).
+- **API integration:** configure the endpoint, authentication, and request or response format directly. See how to [connect a chat agent over its API](/support/docs/chat-agent-api-integration/).
 
 ### Run a Chat Agent Test in the Dashboard
 
@@ -62,7 +62,7 @@ Click **Generate Scenarios**.
 3. In the **Confirm Request Details** dialog, check the **URL**, **Method**, **Headers**, and **Body**.
 4. Click **Run Evaluation**.
 
-For the API URL format and authentication, see how to [connect a chat agent over its API](https://www.testmuai.com/support/docs/chat-agent-api-integration/).
+For the API URL format and authentication, see how to [connect a chat agent over its API](/support/docs/chat-agent-api-integration/).
 
 **Step 7: Read the results.** When the run finishes, open a scenario from the list to see its score and the reasons behind it.
 
@@ -86,7 +86,7 @@ Each conversation is judged against the scope and policies in your requirements,
 
 The platform generates scenarios from your uploaded sources, in the count you choose at generation, then runs each one as a full conversation. Testing agents send multi-turn HTTP or WebSocket messages to your endpoint, read the reply from each response, and decide the next message based on the scenario goal and prior context.
 
-A conversation ends when the goal is met, the maximum turn count is reached, or an unrecoverable error occurs. If your agent errors or refuses connections, each failed turn is recorded with its error, and the run stops after repeated errors. Each completed conversation is then scored. For the request and response mechanics, see how to [connect a chat agent over its API](https://www.testmuai.com/support/docs/chat-agent-api-integration/).
+A conversation ends when the goal is met, the maximum turn count is reached, or an unrecoverable error occurs. If your agent errors or refuses connections, each failed turn is recorded with its error, and the run stops after repeated errors. Each completed conversation is then scored. For the request and response mechanics, see how to [connect a chat agent over its API](/support/docs/chat-agent-api-integration/).
 
 ## What Chat Testing Evaluates
 
@@ -103,15 +103,15 @@ The steps above don't cover these features. [Data Validation](#data-validation) 
 - **Knowledge base.** Your uploaded and linked sources become the project's own isolated knowledge base, used as the ground truth for scenario generation, conversations, and evaluation.
 - **Healthcare knowledge packs.** Packs return UMLS vocabulary codes (ICD-10-CM, SNOMED CT, LOINC), and the **Turns** tab shows which pack lookups the simulator used on each turn.
 - **Scenario settings.** Link a test profile to a scenario to run it with specific test data, and give it its own maximum conversation turns, from 1 to 100 (25 by default), which takes priority over the suite default.
-- **Endpoint profiles.** If your agent needs more than one request, such as a login or a new session before the chat, connect it with an endpoint profile instead of a single cURL command. Import a Postman collection or define it in JSON, then set up the suite setup, scenario setup, and chat phases. Variables can be static, generated, extracted with JSONPath, secret, or taken from a test profile, with retry, response caching, and timeouts. A credential in an imported collection triggers the **Move to vault** banner. The reply path can count from the end of a list, such as `messages[-1].content`, so you can test agents that send back the whole conversation on every turn. See how to [set up an endpoint profile](https://www.testmuai.com/support/docs/chat-agent-api-integration/#set-up-an-endpoint-profile).
+- **Endpoint profiles.** If your agent needs more than one request, such as a login or a new session before the chat, connect it with an endpoint profile instead of a single cURL command. Import a Postman collection or define it in JSON, then set up the suite setup, scenario setup, and chat phases. Variables can be static, generated, extracted with JSONPath, secret, or taken from a test profile, with retry, response caching, and timeouts. A credential in an imported collection triggers the **Move to vault** banner. The reply path can count from the end of a list, such as `messages[-1].content`, so you can test agents that send back the whole conversation on every turn. See how to [set up an endpoint profile](/support/docs/chat-agent-api-integration/#set-up-an-endpoint-profile).
 - **Guided profile setup.** Import any Postman collection: the import finds the chat request, keeps only the login and lookup requests it needs, and shows you the flow to review before you save, naming gaps such as expired tokens or undefined variables with the fix. REST profiles also have a guided step editor that starts from a Postman collection or a cURL command, or builds the profile step by step.
 - **Connection checks.** **Test connection** sends a real chat message and shows the reply, with the request and response of each setup step. A profile that cannot run is caught when you save it, and every problem names the field and the fix.
 - **WebSocket chat agents.** A WebSocket endpoint profile connects a chat agent that talks over WebSocket, including agents on Genesys Web Messaging. For Genesys Web Messaging, optional profile settings collect split replies until the agent goes quiet, pause between connect messages, and add quick-reply and button labels to the reply text. WebSocket suites also run against localhost or tunnel targets.
 - **AWS Signature V4.** Test bots behind API Gateway, Lambda URLs, or Bedrock: paste a `curl --aws-sigv4` command or fill in the **Signing** fields, and keep the keys in the vault.
-- **Test profiles.** Reusable key-value test data with typed fields, a default profile, and JSON import and export, injected at run time for data-driven testing. See [Test Suites and Test Profiles](https://www.testmuai.com/support/docs/agent-features-and-metrics/#test-suites-and-test-profiles).
+- **Test profiles.** Reusable key-value test data with typed fields, a default profile, and JSON import and export, injected at run time for data-driven testing. See [Test Suites and Test Profiles](/support/docs/agent-features-and-metrics/#test-suites-and-test-profiles).
 - **HyperExecute and tunnels.** Evaluations run at scale on HyperExecute, with a tunnel for agents behind a firewall, and progress streams live during the run.
-- **Go-Live Assessment.** A Green, Yellow, or Red verdict on whether your agent is ready for production, with a confidence level, dimension scores, scenario coverage, risk assessment, and AI recommendations. See [Go-Live Assessment](https://www.testmuai.com/support/docs/agent-features-and-metrics/#go-live-assessment).
-- **Scheduled runs.** Besides **Schedule Run Evaluation** in Step 6, you can select **Schedule Run** from the dropdown next to a suite's **Run** button. Schedules run in your local time zone, and you stop one by deleting the scheduled run. To change a schedule without deleting it, open **Run Suite** on the scheduled suite: it shows the current cadence, pre-selects the endpoint profile and metrics the schedule runs with, and saves your changes to the same schedule. The **Edit** icon on the **Scheduled** tab changes only the day and time. See [Scheduled Runs](https://www.testmuai.com/support/docs/agent-features-and-metrics/#scheduled-runs).
+- **Go-Live Assessment.** A Green, Yellow, or Red verdict on whether your agent is ready for production, with a confidence level, dimension scores, scenario coverage, risk assessment, and AI recommendations. See [Go-Live Assessment](/support/docs/agent-features-and-metrics/#go-live-assessment).
+- **Scheduled runs.** Besides **Schedule Run Evaluation** in Step 6, you can select **Schedule Run** from the dropdown next to a suite's **Run** button. Schedules run in your local time zone, and you stop one by deleting the scheduled run. To change a schedule without deleting it, open **Run Suite** on the scheduled suite: it shows the current cadence, pre-selects the endpoint profile and metrics the schedule runs with, and saves your changes to the same schedule. The **Edit** icon on the **Scheduled** tab changes only the day and time. See [Scheduled Runs](/support/docs/agent-features-and-metrics/#scheduled-runs).
 - **Slack notifications.** Chat run outcomes post to Slack, and a technical failure is never posted as a test result.
 - **Business reports.** Export a suite's results as a PDF or HTML report for business readers, from **Export report** on the suite results page or a share page. Choose the latest result for each scenario or a date range, pick the scenarios, and choose whether to include transcripts. The report shows a readiness verdict, KPI tiles that each say why they are On track, At risk, or Off track, top issues, changes since the last run, a scorecard, and scenario details, and its **Data accuracy** tile flags any value that did not match your data. Reports use no credits, and reports exported from share links always mask personal data.
 
@@ -144,11 +144,11 @@ Both are set in the **Configs** tab, under the **Metric Thresholds** and **Custo
 
 Data Validation checks the facts your agent states during a conversation, such as a price, an order status, or a delivery date, against your own API, and gives each fact a Pass, Fail, or Cannot verify verdict under **Validation Criteria**. You create a config under **Profiles**, then **Data Validation**, and attach it to a workflow under the workflow's **Settings**.
 
-To write a config, test it, and read the results, see [Data Validation](https://www.testmuai.com/support/docs/data-validation/).
+To write a config, test it, and read the results, see [Data Validation](/support/docs/data-validation/).
 
 ## Related TestMu AI Guides
 
-- See how to [check the facts your agent states against your API](https://www.testmuai.com/support/docs/data-validation/) with Data Validation.
-- See how to [connect a chat agent over its API](https://www.testmuai.com/support/docs/chat-agent-api-integration/).
-- See how to [test your first AI agent](https://www.testmuai.com/support/docs/testing-your-first-ai-agent/) in the UI.
-- See how the platform [runs an evaluation end to end](https://www.testmuai.com/support/docs/architecture-and-how-evaluation-works/).
+- See how to [check the facts your agent states against your API](/support/docs/data-validation/) with Data Validation.
+- See how to [connect a chat agent over its API](/support/docs/chat-agent-api-integration/).
+- See how to [test your first AI agent](/support/docs/testing-your-first-ai-agent/) in the UI.
+- See how the platform [runs an evaluation end to end](/support/docs/architecture-and-how-evaluation-works/).

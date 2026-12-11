@@ -38,8 +38,8 @@ npx smartui merge build --source build-123 --target build-456
 3. **Content Updates**: Updates target build with merged content
 4. **Confirmation**: Provides detailed merge confirmation
 5. **Build Naming**:
-   - For branch merges: `merged-branch/<source>-<target>`
-   - For build merges: `merged-build/<sourcebuildname>-<targetbuildname>`
+   - For branch merges: `merged-branch/-`
+   - For build merges: `merged-build/-`
 
 ## Build Merge Strategies
 

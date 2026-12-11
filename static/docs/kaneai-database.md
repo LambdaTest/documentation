@@ -26,7 +26,7 @@ KaneAI supports SQL, NoSQL, and Cloud-native (GCP Spanner) database connections.
 
 ### Connecting local databases
 
-For local or private databases, select a tunnel if your tunnel is active. The tunnel can be activated easily by following the details available [here](https://www.testmuai.com/support/docs/kane-ai-geolocation-tunnel-proxy/#tunnel-support). Test the connection and create it to see the sample database added.
+For local or private databases, select a tunnel if your tunnel is active. The tunnel can be activated easily by following the details available [here](/support/docs/kane-ai-geolocation-tunnel-proxy/#tunnel-support). Test the connection and create it to see the sample database added.
 
 *Note: GCP Spanner does not support SSH tunneling since it utilizes Google Cloud's native built-in security and networking.*
 

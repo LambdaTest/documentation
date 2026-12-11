@@ -22,16 +22,16 @@ Add `smartUI.tags` next to your other SmartUI capabilities.
 
 ```javascript title="Selenium: tag the SmartUI project from LT:Options"
 const capabilities = {
-  browserName: "chrome",
-  "LT:Options": {
-    user: process.env.LT_USERNAME,
-    accessKey: process.env.LT_ACCESS_KEY,
-    visual: true,
-    "smartUI.project": "checkout-web",
-    "smartUI.build": "nightly",
-    // highlight-next-line
-    "smartUI.tags": ["regression", "checkout-flow"]
-  }
+browserName: "chrome",
+"LT:Options": {
+user: process.env.LT_USERNAME,
+accessKey: process.env.LT_ACCESS_KEY,
+visual: true,
+"smartUI.project": "checkout-web",
+"smartUI.build": "nightly",
+// highlight-next-line
+"smartUI.tags": ["regression", "checkout-flow"]
+}
 };
 ```
 
@@ -50,29 +50,29 @@ capabilities.setCapability("LT:Options", ltOptions);
 
 ```python title="Selenium: tag the SmartUI project from LT:Options"
 options.set_capability("LT:Options", {
-    "user": os.environ["LT_USERNAME"],
-    "accessKey": os.environ["LT_ACCESS_KEY"],
-    "visual": True,
-    "smartUI.project": "checkout-web",
-    "smartUI.build": "nightly",
-    # highlight-next-line
-    "smartUI.tags": ["regression", "checkout-flow"],
+"user": os.environ["LT_USERNAME"],
+"accessKey": os.environ["LT_ACCESS_KEY"],
+"visual": True,
+"smartUI.project": "checkout-web",
+"smartUI.build": "nightly",
+# highlight-next-line
+"smartUI.tags": ["regression", "checkout-flow"],
 })
 ```
 
 ```javascript title="Playwright: use smartUITags"
 const capabilities = {
-  browserName: "Chrome",
-  browserVersion: "latest",
-  "LT:Options": {
-    platform: "Windows 11",
-    user: process.env.LT_USERNAME,
-    accessKey: process.env.LT_ACCESS_KEY,
-    smartUIProjectName: "checkout-web",
-    smartUIBuildName: "nightly",
-    // highlight-next-line
-    smartUITags: ["regression", "checkout-flow"]
-  }
+browserName: "Chrome",
+browserVersion: "latest",
+"LT:Options": {
+platform: "Windows 11",
+user: process.env.LT_USERNAME,
+accessKey: process.env.LT_ACCESS_KEY,
+smartUIProjectName: "checkout-web",
+smartUIBuildName: "nightly",
+// highlight-next-line
+smartUITags: ["regression", "checkout-flow"]
+}
 };
 ```
 
@@ -85,11 +85,11 @@ Add a top-level `tags` array to the config file you pass with `--config`. The sa
 
 ```json title="smartui.json"
 {
-  "web": {
-    "browsers": ["chrome"],
-    "viewports": [[1280]]
-  },
-  "tags": ["from-cli", "nightly"]
+"web": {
+"browsers": ["chrome"],
+"viewports": [[1280]]
+},
+"tags": ["from-cli", "nightly"]
 }
 ```
 
@@ -101,8 +101,8 @@ For PDF uploads, the config file must also contain a `pdf` block (it can be empt
 
 ```json title="pdf-config.json"
 {
-  "pdf": {},
-  "tags": ["pdf-suite", "release-docs"]
+"pdf": {},
+"tags": ["pdf-suite", "release-docs"]
 }
 ```
 

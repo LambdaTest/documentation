@@ -12,7 +12,7 @@ Custom Roles and Permissions is an enterprise-level feature. Please contact your
 
 - You must be an **Admin** of your TestMu AI organization.
 - Ensure your organization has the RBAC feature enabled by the TestMu AI team.
-- Familiarity with [User Management](https://www.testmuai.com/support/docs/user-management/) and [Team Management](https://www.testmuai.com/support/docs/team-management/) is recommended.
+- Familiarity with [User Management](/support/docs/user-management/) and [Team Management](/support/docs/team-management/) is recommended.
 
 ## Understanding Default Roles
 

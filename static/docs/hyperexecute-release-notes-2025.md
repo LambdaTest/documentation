@@ -2,6 +2,90 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
+\n\n### Muted Test Count & Bulk Unmute Option\nWe've enhanced the Test Muting functionality in HyperExecute with improved visibility and control:\n\n- **Total Muted Test :** The dashboard now shows the number of muted test cases in your suite.\n- **Unmute All :** You can now unmute all tests at once instead of manually unmuting them one by one.\n\nThis update streamlines test management and makes it easier to re-enable muted tests when they are ready to be executed again.\n\n \n\n---\n\n## Version 3.0.1\n### Workflow Variables on HyperExecute\nWith Workflow Variables, you can now customize your workflow execution. This makes it easier to reuse the same workflow across multiple scenarios without editing YAML or creating duplicate workflows.\n\n- **Workflow-level Variables :** Define reusable variables (e.g., ENVIRONMENT, BROWSER) while creating or editing workflows.\n- **Default & Multiple Values :** Assign defaults or provide multiple values per variable.\n- **Runtime Overrides :** Update variable values at run time without changing saved defaults.\n\n> To learn more about Workflow Variables on HyperExecute, refer to our [detailed documentation](/support/docs/hyperexecute-workflows/#workflow-variables)\n\n---\n\n## Version 3.0.0\n### Language Support for Android Real Device Maestro Framework\n\nWe have introduced language support for Maestro tests on Android devices in HyperExecute. Now, you can configure the language parameter directly in your HyperExecute YAML under the [framework](/support/docs/hyperexecute-yaml-version0.2/#framework) flag.\n\nThis enhancement is particularly useful when your testing applications in non-English environments. For example, you can now run tests in Spanish by setting:\n\n```yaml title=\"hyperexecute.yaml\"\nframework:\n  name: raw\n  args:\n    language: es\n    locale: ES"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "partialReports",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "text": "\nThis will successfully match paths like:\n\n```yaml\nreports/2025-07-29/cucumber/\nreports/staging/run_001/cucumber/\nreports/builds/test_42/cucumber/"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "args",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "text": "\n> **Note:** Currently supported on Safari for iOS real devices.\n\n---\n\n## Version 2.9.4\n### YAML-Based Capability Overrides for Selenium Tests\nYou can now override Selenium capabilities directly from your `hyperexecute.yaml` file using the new `ltOptions` flag. This enhancement allows you to define key-value pairs, like browser type, version, logs, video, tunnel, and more without changing your test scripts.\n\n**Why it matters?**\n- Avoid code changes for environment-specific needs.\n- Reuse the same script across different setups.\n- Keep test code clean and capability-agnostic.\n\n```yaml hyperexecute.yaml\nltOptions:\n  browserName: firefox\n  build: 'testng_build_yaml_ltOptions'\n  console: true\n  name: 'testng_test_yaml_ltOptions'\n  network: true\n  selenium_version: 4.20.0\n  tunnel: false\n  version: latest\n  video: false"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Support for customHeaders in HyperExecute",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Java",
+        "text": "caps.setCapability(\"customHeaders\", new HashMap() {{\n  put(\"x-px-access-token\", \"testuil\");\n}});"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Example YAML Configuration",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "YAML",
+        "text": "failFast:\n  maxNumberOfTests: 2\n  level: scenario"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Default Reporter Configuration in CypressOps",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "YAML",
+        "text": "cypressOps:\n  reporterConfigFile: \"reporter_config.json\""
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Value of this JSON",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "JSON",
+        "text": "{\n  \"reporterEnabled\": \"mochawesome,mocha-junit-reporter\",\n  \"mochawesomeReporterOptions\": {\n      \"reportDir\": \"cypress/results\",\n      \"overwrite\": true,\n      \"html\": false,\n      \"json\": true\n  },\n  \"mochaJunitReporterReporterOptions\": {\n        \"mochaFile\": \"cypress/results/my-test-output.xml\",\n        \"toConsole\": true\n  }\n}"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Setup Runtime Updates",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "YAML",
+        "text": "runtime:\n  - language: dotnet\n    version: \"4.7\""
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Support for Project Capability in CypressOps",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "YAML",
+        "text": "cypressOps:\n  ProjectName: \"Cypress_Project\""
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Add the following configurations in your YAML file",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "YAML",
+        "text": "testRunnerCommand: YOUR_RUNNER_COMMAND --outputdir Reports \n\nreport: true\npartialReports:\n  type: json\n  location: Reports\n  frameworkName: robot"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Parameterising appium flag",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "YAML",
+        "text": "version: 0.1\n\nrunson: ${matrix.os}\n\nmatrix:\n  os: [mac, linux]\n  appium: [true,false]\n\nexclusionMatrix:\n  - os: [\"mac\"]\n    appium: [true]\n  - os: [\"linux\"]\n    appium: [false]\n    \nappium: ${matrix.appium}"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "commands",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "text": "\n\n\n> \ud83d\udcd8 Refer to our detailed documentation for [`globalPre`](/support/docs/deep-dive-into-hyperexecute-yaml/#globalpre) and [`globalPost`](/support/docs/deep-dive-into-hyperexecute-yaml/#globalpost) flags.\n\n---\n\n## Version 2.7.1\n### Artifact Extraction on Job Abortion\n- Artifacts will now be extracted even if a job is aborted in the middle of a test.\n- This ensures that partial test results and logs are still available for review, improving debugging and post-test analysis.\n\n\n### `afterEachScenario` Flag for Test Cleanup\n- Introduced the `afterEachScenario` flag to automate post-test scenario tasks. This flag is useful for cleanup activities such as clearing cookies, resetting databases, or capturing logs.\n- Commands or scripts listed under this flag will execute sequentially after each test scenario, ensuring test isolation and consistency.\n\n```yaml\nafterEachScenario:\n  - echo \"Running a script\"\n  - pwsh run.test"
+      }
+    ],
+    "dateModified": "2026-09-09T19:10:37+05:30"
+  }) }}
+/>
+
 ## Version 3.1.8
 ### Firefox Support for Console Logs with Playwright and Selenium
 HyperExecute now captures browser console logs on **Firefox** for both **Playwright** and **Selenium** test runs, extending existing console log support beyond Chrome and Edge. Enable the `console` capability in your test configuration to capture JavaScript and DOM console output when running your tests on Firefox.
@@ -10,7 +94,7 @@ HyperExecute now captures browser console logs on **Firefox** for both **Playwri
 ### Lighthouse Report Support with Playwright on HyperExecute
 HyperExecute now supports generating Lighthouse reports using Playwright, enabling teams to measure and track web performance, accessibility, SEO, and best practices directly within their Playwright test workflows.
 
-> Learn more about [Lighthuouse Playwright Reports](https://www.testmuai.com/support/docs/playwright-lighthouse-library/)
+> Learn more about [Lighthuouse Playwright Reports](/support/docs/playwright-lighthouse-library/)
 
 ## Version 3.1.6
 ### Chrome for Testing Browser Support
@@ -42,38 +126,38 @@ Performance testing often needs more than a single test run. Workflows allow you
 - Reduces manual intervention in performance testing
 - Improves visibility and control over JMeter executions in HyperExecute
 
-> Learn more about Workflows from the [documentation](https://www.testmuai.com/support/docs/hyperexecute-workflows/).
+> Learn more about Workflows from the [documentation](/support/docs/hyperexecute-workflows/).
 
 ## Version 3.1.4
 ### Enhanced Support for Azure Repositories in HyperExecute Projects
-We have introduced an enhancement to the HyperExecute [Custom Project feature](https://www.testmuai.com/support/docs/hyperexecute-projects/#setup-custom-project) to support Azure Repos. This enables you with code repositories hosted in Azure DevOps to execute tests directly on HyperExecute, without relying on Jenkins or any external CI/CD tool.
+We have introduced an enhancement to the HyperExecute [Custom Project feature](/support/docs/hyperexecute-projects/#setup-custom-project) to support Azure Repos. This enables you with code repositories hosted in Azure DevOps to execute tests directly on HyperExecute, without relying on Jenkins or any external CI/CD tool.
 
 With this update, you can now configure Azure Repos in the same intuitive manner as GitHub, or Bitbucket. Simply provide the repository details and Personal Access Token (PAT), and HyperExecute will fetch the code and trigger workflows seamlessly.
 
-> 📘 **Read More:** Learn more about configuring Azure Repos, project setup, workflows, and job triggers in the [HyperExecute documentation](https://www.testmuai.com/support/docs/hyperexecute-projects/).
+> 📘 **Read More:** Learn more about configuring Azure Repos, project setup, workflows, and job triggers in the [HyperExecute documentation](/support/docs/hyperexecute-projects/).
 
 ## Version 3.1.2
 ### Rerun Failed Tests on HyperExecute
 Quickly validate fixes without rerunning your entire test suite. With the new Rerun Failed Tests feature, you can relaunch only the failed scenarios or the full suite directly from the dashboard, drastically reducing execution time and improving feedback cycles. Reruns use the same YAML configuration for consistent, reproducible results, with options to pick the same or latest commit and adjust concurrency.
 
-> **Learn more:** Refer to the detailed [Rerun Failed Tests documentation.](https://www.testmuai.com/support/docs/hyperexecute-rerun-failed-jobs/)
+> **Learn more:** Refer to the detailed [Rerun Failed Tests documentation.](/support/docs/hyperexecute-rerun-failed-jobs/)
 
 ### Snooper Compatibility Update
 Snooper is not compatible with Alpine-based Docker images because Alpine uses musl libc instead of glibc, which Snooper requires. To avoid runtime errors or unexpected failures, ensure your images are built on a non-Alpine base that includes glibc. This helps maintain consistent behavior when updating or troubleshooting Docker environments.
 
-> **Learn more:** Refer to the [Snooper documentation](https://www.testmuai.com/support/docs/hyperexecute-snooper/).
+> **Learn more:** Refer to the [Snooper documentation](/support/docs/hyperexecute-snooper/).
 
 ### View & Verify Code-Signed HyperExecute CLI Binaries
 You can now easily verify the authenticity of downloaded HyperExecute CLI binaries using platform-specific code-signing checks. Each release is digitally signed to ensure integrity and trust, with clear instructions for Linux, macOS, and Windows users to validate the signature or certificate before use.
 
-> **Learn more:** Refer to the [Code Signing Verification Guide](https://www.testmuai.com/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/#verifying-the-authenticity-of-the-cli)
+> **Learn more:** Refer to the [Code Signing Verification Guide](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/#verifying-the-authenticity-of-the-cli)
 
 ## Version 3.1.0
 HyperExecute now supports **Katalon Reports** generation, including all new report formats introduced in Katalon Studio 10 and above with the following support:
 - **Seamless Katalon Report Integration:** You can now generate Katalon HTML reports directly within your HyperExecute workflow.
 - **Support for Latest Report Structure:** HyperExecute is fully compatible with the new report schema and format updates introduced in Katalon Studio 10+.
 
-> 📘 Refer to our [Katalon Report Generation Guide](https://www.testmuai.com/support/docs/hyperexecute-katalon-report/) for a detailed setup walkthrough and examples.
+> 📘 Refer to our [Katalon Report Generation Guide](/support/docs/hyperexecute-katalon-report/) for a detailed setup walkthrough and examples.
 
 ## Version 3.0.8
 ### Job Insights View in HyperExecute
@@ -99,7 +183,7 @@ HyperExecute now supports the `syncStart` directive in the job YAML. When enable
 
 If some VMs are not ready within 15 minutes, the job starts with the available ones.
 
-> **NOTE :** For detailed usage and examples, refer to the detailed [HyperExecute documentation](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#syncstart).
+> **NOTE :** For detailed usage and examples, refer to the detailed [HyperExecute documentation](/support/docs/deep-dive-into-hyperexecute-yaml/#syncstart).
 
 ## Version 3.0.4
 ### New Capability: `bypassProxyDomains`
@@ -107,7 +191,7 @@ You can now use the `bypassProxyDomains` capability to bypass Dedicated Proxy fo
 
 Note: `dedicatedProxy: true` must be enabled for this capability to take effect.
 
-> Visit the [bypassProxyDomains documentation](https://www.testmuai.com/support/docs/bypass-proxy-domains/) page to understand this capability in detail.
+> Visit the [bypassProxyDomains documentation](/support/docs/bypass-proxy-domains/) page to understand this capability in detail.
 
 ### Live Command Logs
 We've improved the way command logs are displayed in the HyperExecute dashboard. Earlier, logs appeared in chunks, which delayed visibility and created a less interactive experience. With the new **Live Command Logs**, you'll now see logs in real-time as they are generated, giving you instant feedback during test execution.
@@ -121,9 +205,9 @@ We've added Man-in-the-Middle (MITM) proxy support in HyperExecute Emulators.
 
 ```yaml title="hyperexecute.yaml"
 framework:
-  name: raw
-  args:
-    mitmProxy: true
+name: raw
+args:
+mitmProxy: true
 ```
 
 This enhancement enables deeper debugging of API calls, request/response payloads, and overall network traffic during test execution.
@@ -153,27 +237,27 @@ With Workflow Variables, you can now customize your workflow execution. This mak
 - **Default & Multiple Values :** Assign defaults or provide multiple values per variable.
 - **Runtime Overrides :** Update variable values at run time without changing saved defaults.
 
-> To learn more about Workflow Variables on HyperExecute, refer to our [detailed documentation](https://www.testmuai.com/support/docs/hyperexecute-workflows/#workflow-variables)
+> To learn more about Workflow Variables on HyperExecute, refer to our [detailed documentation](/support/docs/hyperexecute-workflows/#workflow-variables)
 
 ## Version 3.0.0
 ### Language Support for Android Real Device Maestro Framework
 
-We have introduced language support for Maestro tests on Android devices in HyperExecute. Now, you can configure the language parameter directly in your HyperExecute YAML under the [framework](https://www.testmuai.com/support/docs/hyperexecute-yaml-version0.2/#framework) flag.
+We have introduced language support for Maestro tests on Android devices in HyperExecute. Now, you can configure the language parameter directly in your HyperExecute YAML under the [framework](/support/docs/hyperexecute-yaml-version0.2/#framework) flag.
 
 This enhancement is particularly useful when your testing applications in non-English environments. For example, you can now run tests in Spanish by setting:
 
 ```yaml title="hyperexecute.yaml"
 framework:
-  name: raw
-  args:
-    language: es
-    locale: ES
+name: raw
+args:
+language: es
+locale: ES
 ```
 
 ### BiDi Testing Support with Selenium WebDriver
 HyperExecute now supports BiDi (Bi-Directional) Testing with Selenium WebDriver. BiDi provides a two-way communication channel between the client and the browser, allowing you to go beyond traditional WebDriver commands. With BiDi enabled, you can interact with real-time browser events such as console logs, network traffic, JavaScript exceptions, and more, all directly from your test scripts.
 
-> To learn more about BiDi testing with Selenium WebDriver on HyperExecute, refer to our [detailed documentation](https://www.testmuai.com/support/docs/hyperexecute-bidi-testing/)
+> To learn more about BiDi testing with Selenium WebDriver on HyperExecute, refer to our [detailed documentation](/support/docs/hyperexecute-bidi-testing/)
 
 ## Version 2.9.9
 ### Emulator Support with Chrome for Browser Automation
@@ -203,7 +287,7 @@ With SmartWait on HyperExecute, you can:
 - Optimize test scripts for readability and maintainability.
 - Execute tests with improved reliability in parallel and distributed environments.
 
-> 📌 Learn more about configuring SmartWait: [SmartWait Documentation](https://www.testmuai.com/support/docs/smart-wait/)
+> 📌 Learn more about configuring SmartWait: [SmartWait Documentation](/support/docs/smart-wait/)
 
 ## Version 2.9.7
 ### HyperExecute Security Update
@@ -230,9 +314,9 @@ HyperExecute now supports regex-style directory matching (using **) to recursive
 
 ```yaml title="hyperexecute.yaml"
 partialReports:
-  location: reports/**/cucumber/
-  frameworkName: cucumber
-  type: json
+location: reports/**/cucumber/
+frameworkName: cucumber
+type: json
 ```
 
 This will successfully match paths like:
@@ -270,10 +354,10 @@ You can now run Playwright tests on real iOS devices using HyperExecute. This un
 runson: ios
 
 framework:
-  name: appium
-  args:
-    playwrightRD: true
-    mobileDC: true
+name: appium
+args:
+playwrightRD: true
+mobileDC: true
 ```
 
 > **Note:** Currently supported on Safari for iOS real devices.
@@ -289,18 +373,18 @@ You can now override Selenium capabilities directly from your `hyperexecute.yaml
 
 ```yaml hyperexecute.yaml
 ltOptions:
-  browserName: firefox
-  build: 'testng_build_yaml_ltOptions'
-  console: true
-  name: 'testng_test_yaml_ltOptions'
-  network: true
-  selenium_version: 4.20.0
-  tunnel: false
-  version: latest
-  video: false
+browserName: firefox
+build: 'testng_build_yaml_ltOptions'
+console: true
+name: 'testng_test_yaml_ltOptions'
+network: true
+selenium_version: 4.20.0
+tunnel: false
+version: latest
+video: false
 ```
 
-> 📘 Refer to our detailed documentation for [`ltOptions`](https://www.testmuai.com/support/docs/hyperexecute-yaml-capability-overrides/) flag.
+> 📘 Refer to our detailed documentation for [`ltOptions`](/support/docs/hyperexecute-yaml-capability-overrides/) flag.
 
 ### Network Logs & Tunnel Support for Maestro Framework
 HyperExecute now supports `network logs` and `tunnel` capabilities for Maestro tests running on both virtual devices and real devices using the Raw Framework configuration.
@@ -310,7 +394,7 @@ HyperExecute now supports `network logs` and `tunnel` capabilities for Maestro t
 - **Tunnel Support:** Access internal or staging environments securely using TestMu AI Tunnel.
 - Supported across both virtual and real mobile devices.
 
-> 📘 Refer to our detailed documentation for [`Maestro`](https://www.testmuai.com/support/docs/hyperexecute-maestro-testing/).
+> 📘 Refer to our detailed documentation for [`Maestro`](/support/docs/hyperexecute-maestro-testing/).
 
 ## Version 2.9.1
 ### Support for `customHeaders` in HyperExecute
@@ -318,7 +402,7 @@ You can now inject custom HTTP headers into your test sessions using the `custom
 
 ```java
 caps.setCapability("customHeaders", new HashMap<String, String>() {{
-  put("x-px-access-token", "testuil");
+put("x-px-access-token", "testuil");
 }});
 ```
 
@@ -327,7 +411,7 @@ These headers are attached to your outbound HTTP requests and can help:
 - Pass custom metadata
 - Work around network/firewall restrictions
 
-> 📘 Refer to our detailed documentation, [Custom Headers](https://www.testmuai.com/support/docs/custom-headers/) for detailed explanation and examples.
+> 📘 Refer to our detailed documentation, [Custom Headers](/support/docs/custom-headers/) for detailed explanation and examples.
 
 ## Version 2.9.0
 ### Git Token Support & Git Validation Improvements in HyperExecute Projects
@@ -338,7 +422,7 @@ We've enhanced Projects in HyperExecute to streamline Git integration. You can n
 
 You can now integrate Enterprise GitHub accounts seamlessly into Projects.
 
-> 📘 Refer to our detailed documentation for [`Projects`](https://www.testmuai.com/support/docs/hyperexecute-projects/).
+> 📘 Refer to our detailed documentation for [`Projects`](/support/docs/hyperexecute-projects/).
 
 ## Version 2.8.9
 ### Windows 11 Infrastructure Optimizations
@@ -448,7 +532,7 @@ This feature is enabled by default for all Cypress-based test executions on Hype
 
 ## Version 2.8.2
 ### Validate your HyperExecute YAML with ease !!
-The [`--validate`](https://www.testmuai.com/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/#--validate) flag checks the syntax and structure of your YAML file without executing any tests, allowing you to quickly verify if the file is properly formatted.
+The [`--validate`](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/#--validate) flag checks the syntax and structure of your YAML file without executing any tests, allowing you to quickly verify if the file is properly formatted.
 
 ### How It Works
 When you pass the `--validate` flag along with your YAML file, the CLI will:
@@ -472,8 +556,8 @@ Example YAML Configuration:
 
 ```yaml
 failFast:
-  maxNumberOfTests: 2
-  level: scenario
+maxNumberOfTests: 2
+level: scenario
 ```
 
 > **Note:** You can use `failFast` either at the test level or scenario level, but not both simultaneously.
@@ -482,46 +566,46 @@ This enhancement brings more flexibility to your testing setup, helping you bett
 
 ## Version 2.7.8
 ### Default Reporter Configuration in CypressOps
-You can now explicitly specify a custom reporter setup using the new `reporterConfigFile` option in [`cypressOps`](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#cypressops). If your Cypress project does not have a custom reporter configured, `cypressOps` will automatically enable command logs using the mochawesome reporter by default. This ensures that test results are always captured in a readable format, without requiring manual setup.
+You can now explicitly specify a custom reporter setup using the new `reporterConfigFile` option in [`cypressOps`](/support/docs/deep-dive-into-hyperexecute-yaml/#cypressops). If your Cypress project does not have a custom reporter configured, `cypressOps` will automatically enable command logs using the mochawesome reporter by default. This ensures that test results are always captured in a readable format, without requiring manual setup.
 
 ```yaml
 cypressOps:
-  reporterConfigFile: "reporter_config.json"
+reporterConfigFile: "reporter_config.json"
 ```
 
 Value of this JSON:
 
 ```json
 {
-  "reporterEnabled": "mochawesome,mocha-junit-reporter",
-  "mochawesomeReporterOptions": {
-      "reportDir": "cypress/results",
-      "overwrite": true,
-      "html": false,
-      "json": true
-  },
-  "mochaJunitReporterReporterOptions": {
-        "mochaFile": "cypress/results/my-test-output.xml",
-        "toConsole": true
-  }
+"reporterEnabled": "mochawesome,mocha-junit-reporter",
+"mochawesomeReporterOptions": {
+"reportDir": "cypress/results",
+"overwrite": true,
+"html": false,
+"json": true
+},
+"mochaJunitReporterReporterOptions": {
+"mochaFile": "cypress/results/my-test-output.xml",
+"toConsole": true
+}
 }
 ```
 
 ### Setup Runtime Updates
-HyperExecute expands its support for the dotnet by introducing the versions `4.7` and `4.8` in the [runtime](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#runtime).
+HyperExecute expands its support for the dotnet by introducing the versions `4.7` and `4.8` in the [runtime](/support/docs/deep-dive-into-hyperexecute-yaml/#runtime).
 
 ```yaml
 runtime:
-  - language: dotnet
-    version: "4.7"
+- language: dotnet
+version: "4.7"
 ```
 
 ### Support for Project Capability in CypressOps
-You can now define your [Project](https://www.testmuai.com/support/docs/hyperexecute-projects/) name and autocreate your project via `ProjectName` capability defined in [`cypressOps`](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#cypressops).
+You can now define your [Project](/support/docs/hyperexecute-projects/) name and autocreate your project via `ProjectName` capability defined in [`cypressOps`](/support/docs/deep-dive-into-hyperexecute-yaml/#cypressops).
 
 ```yaml
 cypressOps:
-  ProjectName: "Cypress_Project"
+ProjectName: "Cypress_Project"
 ```
 
 ### Consolidated Native Robot Report Generation
@@ -534,9 +618,9 @@ testRunnerCommand: YOUR_RUNNER_COMMAND --outputdir Reports
 
 report: true
 partialReports:
-  type: json
-  location: Reports
-  frameworkName: robot
+type: json
+location: Reports
+frameworkName: robot
 ```
 
 ## Version 2.7.6
@@ -549,43 +633,43 @@ version: 0.1
 runson: ${matrix.os}
 
 matrix:
-  os: [mac, linux]
-  appium: [true,false]
+os: [mac, linux]
+appium: [true,false]
 
 exclusionMatrix:
-  - os: ["mac"]
-    appium: [true]
-  - os: ["linux"]
-    appium: [false]
+- os: ["mac"]
+appium: [true]
+- os: ["linux"]
+appium: [false]
 
 appium: ${matrix.appium}
 ```
 
 ## Version 2.7.3
 ### `globalPre` and `globalPost` flag in HyperExecute YAML
-The [`globalPre`](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#globalpre) and [`globalPost`](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#globalpost) flags in the HyperExecute YAML configuration allow for global setup and teardown operations for test execution. These flags enable users to define commands that run before any tests begin (globalPre) and after all tests have completed (globalPost), providing greater control over test executions.
+The [`globalPre`](/support/docs/deep-dive-into-hyperexecute-yaml/#globalpre) and [`globalPost`](/support/docs/deep-dive-into-hyperexecute-yaml/#globalpost) flags in the HyperExecute YAML configuration allow for global setup and teardown operations for test execution. These flags enable users to define commands that run before any tests begin (globalPre) and after all tests have completed (globalPost), providing greater control over test executions.
 
 ```yaml title="hyperexecute.yaml"
 # globalPre
 globalPre:
-  mode: remote #local or remote
-  commands:
-    - "echo 'Setting up environment'"
-    - "apt-get update && apt-get install -y curl"
-    - "curl -X POST https://api.example.com/init"
-  runson: linux
+mode: remote #local or remote
+commands:
+- "echo 'Setting up environment'"
+- "apt-get update && apt-get install -y curl"
+- "curl -X POST https://api.example.com/init"
+runson: linux
 
 # globalPost
 globalPost:
-  mode: remote #local or remote
-  commands:
-    - "echo 'Cleaning up test environment'"
-    - "rm -rf /tmp/test-results"
-    - "curl -X POST https://api.example.com/cleanup"
-  runson: linux
+mode: remote #local or remote
+commands:
+- "echo 'Cleaning up test environment'"
+- "rm -rf /tmp/test-results"
+- "curl -X POST https://api.example.com/cleanup"
+runson: linux
 ```
 
-> 📘 Refer to our detailed documentation for [`globalPre`](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#globalpre) and [`globalPost`](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#globalpost) flags.
+> 📘 Refer to our detailed documentation for [`globalPre`](/support/docs/deep-dive-into-hyperexecute-yaml/#globalpre) and [`globalPost`](/support/docs/deep-dive-into-hyperexecute-yaml/#globalpost) flags.
 
 ## Version 2.7.1
 ### Artifact Extraction on Job Abortion
@@ -598,11 +682,11 @@ globalPost:
 
 ```yaml
 afterEachScenario:
-  - echo "Running a script"
-  - pwsh run.test
+- echo "Running a script"
+- pwsh run.test
 ```
 
-> 📘 Refer to our detailed documentation for [`afterEachScenario`](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#aftereachscenario) flag
+> 📘 Refer to our detailed documentation for [`afterEachScenario`](/support/docs/deep-dive-into-hyperexecute-yaml/#aftereachscenario) flag
 
 ### Role-Based Access Control (RBAC) for Projects
 

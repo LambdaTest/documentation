@@ -6,7 +6,7 @@
 
 Navigate to: `https://webscanner.lambdatest.com/webscan/builds`
 
-If you use **Accessibility Test Scheduling** inside the main Accessibility product (sitemaps, crawlers, URL lists there) rather than this Web Scanner web app, follow [Test Scheduling](https://www.testmuai.com/support/docs/accessibility-test-scheduling/) instead.
+If you use **Accessibility Test Scheduling** inside the main Accessibility product (sitemaps, crawlers, URL lists there) rather than this Web Scanner web app, follow [Test Scheduling](/support/docs/accessibility-test-scheduling/) instead.
 
 You will see a unified dashboard with the following primary controls:
 
@@ -51,9 +51,9 @@ Click the **Schedule Scan** button to launch the 4-step wizard. This process app
 
 Depending on the selected platform, you’ll either see Visual UI configuration or Accessibility configuration. You may use “Default“ settings or for more information follow the details provided:
 
-* [Starting a Visual Scan](https://www.testmuai.com/support/docs/web-scanner-visual-scan)
-* [Starting an Accessibility Scan](https://www.testmuai.com/support/docs/web-scanner-accessibility-scan)
-* [Starting a Performance Scan](https://www.testmuai.com/support/docs/web-scanner-performance-scan)
+* [Starting a Visual Scan](/support/docs/web-scanner-visual-scan)
+* [Starting an Accessibility Scan](/support/docs/web-scanner-accessibility-scan)
+* [Starting a Performance Scan](/support/docs/web-scanner-performance-scan)
 
 ### Step 3: Add URLs
 
@@ -64,7 +64,7 @@ You can populate the scan target using three options:
 
 The maximum limit is 1,000 URLs per scan.
 
-For more details you may refer to our guide on [Adding URLs for Web Scanner](https://www.testmuai.com/support/docs/web-scanner-adding-urls).
+For more details you may refer to our guide on [Adding URLs for Web Scanner](/support/docs/web-scanner-adding-urls).
 
 ### Step 4: Schedule the Scan
 

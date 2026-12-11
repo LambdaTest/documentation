@@ -2,6 +2,22 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
+();\n        ltOptions.put(\"username\", System.getenv(\"LT_USERNAME\"));\n        ltOptions.put(\"accessKey\", System.getenv(\"LT_ACCESS_KEY\"));\n        ltOptions.put(\"project\", \"IE Mode Test\");\n        ltOptions.put(\"w3c\", true);\n        browserOptions.setCapability(\"LT:Options\", ltOptions);\n\n        RemoteWebDriver driver = new RemoteWebDriver(\n            new URL(\"https://hub.lambdatest.com/wd/hub\"), browserOptions);\n        driver.get(\"https://example.com\");\n\n        System.out.println(\"Page title: \" + driver.getTitle());\n        driver.quit();\n    }\n}"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Set Up IE Mode Capabilities (C#)",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "C#",
+        "text": "using OpenQA.Selenium;\nusing OpenQA.Selenium.IE;\nusing OpenQA.Selenium.Remote;\n\nInternetExplorerOptions browserOptions = new InternetExplorerOptions();\nbrowserOptions.PlatformName = \"Windows 11\";\nbrowserOptions.BrowserVersion = \"11.0\";\n\nDictionary ltOptions = new Dictionary();\nltOptions.Add(\"username\", Environment.GetEnvironmentVariable(\"LT_USERNAME\"));\nltOptions.Add(\"accessKey\", Environment.GetEnvironmentVariable(\"LT_ACCESS_KEY\"));\nltOptions.Add(\"project\", \"IE Mode Test\");\nltOptions.Add(\"w3c\", true);\nbrowserOptions.AddAdditionalOption(\"LT:Options\", ltOptions);\n\nIWebDriver driver = new RemoteWebDriver(\n    new Uri(\"https://hub.lambdatest.com/wd/hub\"), browserOptions);\ndriver.Navigate().GoToUrl(\"https://example.com\");\n\nConsole.WriteLine(\"Page title: \" + driver.Title);\ndriver.Quit();"
+      }
+    ],
+    "dateModified": "2026-09-09T19:13:32+05:30"
+  }) }}
+/>
+
+# How to Test in IE Mode on Edge With TestMu AI
+
 Microsoft retired Internet Explorer 11 in June 2022, but many enterprise applications still require IE rendering for specific workflows. Microsoft Edge includes an IE Mode that loads pages using the IE11 Trident engine inside an Edge tab. TestMu AI supports IE Mode automation on Windows 11, so you can validate legacy apps without maintaining a standalone IE browser.
 
 ## When to Use IE Mode
@@ -20,7 +36,7 @@ IE Mode is available only on Windows. The Edge browser version must support IE M
 
 Configure `InternetExplorerOptions` with Edge attachment to run tests in IE Mode on TestMu AI.
 
-To run tests in IE Mode, use the `InternetExplorerOptions` class with `platformName` set to `Windows 11` and `browserVersion` set to `11.0`. TestMu AI handles the Edge attachment server-side. Pass your credentials in `LT:Options` as usual. For the complete set of options you can combine with these settings, see the supported [Selenium automation capabilities](https://www.testmuai.com/support/docs/selenium-automation-capabilities/).
+To run tests in IE Mode, use the `InternetExplorerOptions` class with `platformName` set to `Windows 11` and `browserVersion` set to `11.0`. TestMu AI handles the Edge attachment server-side. Pass your credentials in `LT:Options` as usual. For the complete set of options you can combine with these settings, see the supported [Selenium automation capabilities](/support/docs/selenium-automation-capabilities/).
 
 ```java title="IEModeTest.java"
 import org.openqa.selenium.ie.InternetExplorerOptions;
@@ -29,25 +45,25 @@ import java.net.URL;
 import java.util.HashMap;
 
 public class IEModeTest {
-    public static void main(String[] args) throws Exception {
-        InternetExplorerOptions browserOptions = new InternetExplorerOptions();
-        browserOptions.setPlatformName("Windows 11");
-        browserOptions.setBrowserVersion("11.0");
+public static void main(String[] args) throws Exception {
+InternetExplorerOptions browserOptions = new InternetExplorerOptions();
+browserOptions.setPlatformName("Windows 11");
+browserOptions.setBrowserVersion("11.0");
 
-        HashMap<String, Object> ltOptions = new HashMap<>();
-        ltOptions.put("username", System.getenv("LT_USERNAME"));
-        ltOptions.put("accessKey", System.getenv("LT_ACCESS_KEY"));
-        ltOptions.put("project", "IE Mode Test");
-        ltOptions.put("w3c", true);
-        browserOptions.setCapability("LT:Options", ltOptions);
+HashMap<String, Object> ltOptions = new HashMap<>();
+ltOptions.put("username", System.getenv("LT_USERNAME"));
+ltOptions.put("accessKey", System.getenv("LT_ACCESS_KEY"));
+ltOptions.put("project", "IE Mode Test");
+ltOptions.put("w3c", true);
+browserOptions.setCapability("LT:Options", ltOptions);
 
-        RemoteWebDriver driver = new RemoteWebDriver(
-            new URL("https://hub.lambdatest.com/wd/hub"), browserOptions);
-        driver.get("https://example.com");
+RemoteWebDriver driver = new RemoteWebDriver(
+new URL("https://hub.lambdatest.com/wd/hub"), browserOptions);
+driver.get("https://example.com");
 
-        System.out.println("Page title: " + driver.getTitle());
-        driver.quit();
-    }
+System.out.println("Page title: " + driver.getTitle());
+driver.quit();
+}
 }
 ```
 
@@ -68,7 +84,7 @@ ltOptions.Add("w3c", true);
 browserOptions.AddAdditionalOption("LT:Options", ltOptions);
 
 IWebDriver driver = new RemoteWebDriver(
-    new Uri("https://hub.lambdatest.com/wd/hub"), browserOptions);
+new Uri("https://hub.lambdatest.com/wd/hub"), browserOptions);
 driver.Navigate().GoToUrl("https://example.com");
 
 Console.WriteLine("Page title: " + driver.Title);
@@ -103,5 +119,5 @@ IE Mode does not support all Selenium features available in modern browsers. Fea
 
 Continue with these related guides:
 
-- [Upload Custom Chrome Profile](https://www.testmuai.com/support/docs/upload-custom-chrome-profile/)
-- [Selenium Automation Capabilities](https://www.testmuai.com/support/docs/selenium-automation-capabilities/)
+- [Upload Custom Chrome Profile](/support/docs/upload-custom-chrome-profile/)
+- [Selenium Automation Capabilities](/support/docs/selenium-automation-capabilities/)

@@ -10,7 +10,7 @@ From version `1.3.0` of `@lambdatest/smartui-storybook`, the CLI can also make t
 - **`--fetch-results`** writes the build results to a JSON file that later steps can read.
 - **Exit codes** `0` to `5` tell you what happened, and the CLI prints a one-line hint for every non-zero code.
 
-These options work for both a static build directory and a Storybook URL. If you have not set up SmartUI Storybook yet, start with [Storybook Integration](https://www.testmuai.com/support/docs/smart-ui-storybook/).
+These options work for both a static build directory and a Storybook URL. If you have not set up SmartUI Storybook yet, start with [Storybook Integration](/support/docs/smart-ui-storybook/).
 
 ## Prerequisites
 
@@ -49,11 +49,11 @@ You can set the policy in three places. When more than one is set, the first one
 
 ```json title=".smartui.json"
 {
-  "storybook": {
-    "browsers": ["chrome", "firefox"],
-    "viewports": [[1280, 720]],
-    "failOn": "changes"
-  }
+"storybook": {
+"browsers": ["chrome", "firefox"],
+"viewports": [[1280, 720]],
+"failOn": "changes"
+}
 }
 ```
 
@@ -90,7 +90,7 @@ The other verdict lines start with `Visual check PASSED`, `Visual check UNKNOWN`
 
 ### After the check fails
 
-Review the build in SmartUI and approve or reject the changes. Whether approved screenshots become the reference for the next build depends on your project's baseline settings. See [Baseline Management](https://www.testmuai.com/support/docs/smartui-baseline-management/).
+Review the build in SmartUI and approve or reject the changes. Whether approved screenshots become the reference for the next build depends on your project's baseline settings. See [Baseline Management](/support/docs/smartui-baseline-management/).
 
 To run the same commit again, pass `--force-rebuild`. Without it, the CLI finds the earlier build for this commit and branch and exits with code `3`.
 
@@ -114,29 +114,29 @@ Example file:
 
 ```json title="smartui-results.json"
 {
-  "buildId": "21887f64-4a69-44c9-92ec-b12f514ad9b9",
-  "buildName": "feature-login",
-  "buildUrl": "https://smartui.lambdatest.com/builds/<project-id>?searchBuild=feature-login",
-  "baseline": false,
-  "policy": "changes",
-  "verdict": "failed",
-  "counts": {
-    "total": 40,
-    "approved": 37,
-    "changesFound": 2,
-    "underScreening": 0,
-    "rejected": 0,
-    "new": 1
-  },
-  "screenshots": [
-    {
-      "name": "Example/Button: Primary",
-      "browser": "chrome",
-      "viewport": "1280 x 720",
-      "status": "changesFound",
-      "mismatch": 1.42
-    }
-  ]
+"buildId": "21887f64-4a69-44c9-92ec-b12f514ad9b9",
+"buildName": "feature-login",
+"buildUrl": "https://smartui.lambdatest.com/builds/<project-id>?searchBuild=feature-login",
+"baseline": false,
+"policy": "changes",
+"verdict": "failed",
+"counts": {
+"total": 40,
+"approved": 37,
+"changesFound": 2,
+"underScreening": 0,
+"rejected": 0,
+"new": 1
+},
+"screenshots": [
+{
+"name": "Example/Button: Primary",
+"browser": "chrome",
+"viewport": "1280 x 720",
+"status": "changesFound",
+"mismatch": 1.42
+}
+]
 }
 ```
 
@@ -202,61 +202,61 @@ name: SmartUI Storybook
 on: [pull_request]
 
 jobs:
-  visual-tests:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-      - run: npm ci
-      - run: npm run build-storybook
-      - run: npm install -g @lambdatest/smartui-storybook@latest
+visual-tests:
+runs-on: ubuntu-latest
+steps:
+- uses: actions/checkout@v4
+- uses: actions/setup-node@v4
+with:
+node-version: 20
+- run: npm ci
+- run: npm run build-storybook
+- run: npm install -g @lambdatest/smartui-storybook@latest
 
-      - name: SmartUI visual check
-        env:
-          PROJECT_TOKEN: ${{ secrets.PROJECT_TOKEN }}
-          CURRENT_BRANCH: ${{ github.head_ref }}
-        run: |
-          set +e
-          smartui storybook ./storybook-static --config .smartui.json --fail-on changes --fetch-results smartui-results.json
-          code=$?
-          set -e
-          case "$code" in
-            0) echo "Visual check passed" ;;
-            4) echo "::error::SmartUI found visual changes. Review the build in SmartUI."; exit 1 ;;
-            5) echo "::warning::SmartUI had no verdict before the CLI stopped waiting." ;;
-            *) echo "::error::SmartUI CLI failed with exit code $code"; exit "$code" ;;
-          esac
+- name: SmartUI visual check
+env:
+PROJECT_TOKEN: ${{ secrets.PROJECT_TOKEN }}
+CURRENT_BRANCH: ${{ github.head_ref }}
+run: |
+set +e
+smartui storybook ./storybook-static --config .smartui.json --fail-on changes --fetch-results smartui-results.json
+code=$?
+set -e
+case "$code" in
+0) echo "Visual check passed" ;;
+4) echo "::error::SmartUI found visual changes. Review the build in SmartUI."; exit 1 ;;
+5) echo "::warning::SmartUI had no verdict before the CLI stopped waiting." ;;
+*) echo "::error::SmartUI CLI failed with exit code $code"; exit "$code" ;;
+esac
 
-      - name: Keep the results file
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: smartui-results
-          path: smartui-results.json
-          if-no-files-found: ignore
+- name: Keep the results file
+if: always()
+uses: actions/upload-artifact@v4
+with:
+name: smartui-results
+path: smartui-results.json
+if-no-files-found: ignore
 ```
 
 GitLab fails the job on any non-zero exit code. `allow_failure: exit_codes` marks the job as passed with a warning for the codes you list.
 
 ```yaml title=".gitlab-ci.yml"
 smartui-storybook:
-  image: node:20
-  variables:
-    CURRENT_BRANCH: $CI_COMMIT_REF_NAME
-  script:
-    - npm ci
-    - npm run build-storybook
-    - npm install -g @lambdatest/smartui-storybook@latest
-    - smartui storybook ./storybook-static --config .smartui.json --fail-on changes --fetch-results smartui-results.json
-  allow_failure:
-    exit_codes:
-      - 5
-  artifacts:
-    when: always
-    paths:
-      - smartui-results.json
+image: node:20
+variables:
+CURRENT_BRANCH: $CI_COMMIT_REF_NAME
+script:
+- npm ci
+- npm run build-storybook
+- npm install -g @lambdatest/smartui-storybook@latest
+- smartui storybook ./storybook-static --config .smartui.json --fail-on changes --fetch-results smartui-results.json
+allow_failure:
+exit_codes:
+- 5
+artifacts:
+when: always
+paths:
+- smartui-results.json
 ```
 
 Store `PROJECT_TOKEN` as a masked CI/CD variable in your GitLab project settings.
@@ -265,23 +265,23 @@ Store `PROJECT_TOKEN` as a masked CI/CD variable in your GitLab project settings
 
 ```groovy title="Jenkinsfile"
 stage('SmartUI visual check') {
-  steps {
-    withCredentials([string(credentialsId: 'smartui-project-token', variable: 'PROJECT_TOKEN')]) {
-      script {
-        sh 'npm ci && npm run build-storybook'
-        sh 'npm install -g @lambdatest/smartui-storybook@latest'
-        def code = sh(returnStatus: true, script: 'smartui storybook ./storybook-static --config .smartui.json --fail-on changes --fetch-results smartui-results.json')
-        archiveArtifacts artifacts: 'smartui-results.json', allowEmptyArchive: true
-        if (code == 4) {
-          error('SmartUI found visual changes. Review the build in SmartUI.')
-        } else if (code == 5) {
-          unstable('SmartUI had no verdict before the CLI stopped waiting.')
-        } else if (code != 0) {
-          error("SmartUI CLI failed with exit code ${code}")
-        }
-      }
-    }
-  }
+steps {
+withCredentials([string(credentialsId: 'smartui-project-token', variable: 'PROJECT_TOKEN')]) {
+script {
+sh 'npm ci && npm run build-storybook'
+sh 'npm install -g @lambdatest/smartui-storybook@latest'
+def code = sh(returnStatus: true, script: 'smartui storybook ./storybook-static --config .smartui.json --fail-on changes --fetch-results smartui-results.json')
+archiveArtifacts artifacts: 'smartui-results.json', allowEmptyArchive: true
+if (code == 4) {
+error('SmartUI found visual changes. Review the build in SmartUI.')
+} else if (code == 5) {
+unstable('SmartUI had no verdict before the CLI stopped waiting.')
+} else if (code != 0) {
+error("SmartUI CLI failed with exit code ${code}")
+}
+}
+}
+}
 }
 ```
 
@@ -291,10 +291,10 @@ smartui storybook ./storybook-static --config .smartui.json --fail-on changes --
 code=$?
 
 case "$code" in
-  0) echo "Visual check passed" ;;
-  4) echo "Visual changes found. Review the build in SmartUI."; exit 1 ;;
-  5) echo "No verdict yet. Check the build in SmartUI." ;;
-  *) echo "SmartUI CLI failed with exit code $code"; exit "$code" ;;
+0) echo "Visual check passed" ;;
+4) echo "Visual changes found. Review the build in SmartUI."; exit 1 ;;
+5) echo "No verdict yet. Check the build in SmartUI." ;;
+*) echo "SmartUI CLI failed with exit code $code"; exit "$code" ;;
 esac
 ```
 
@@ -307,11 +307,11 @@ esac
 | `the file extension for --fetch-results must be .json` | The results file name does not end in `.json`. | Use a name such as `smartui-results.json`. |
 | The job passes although SmartUI found changes | No policy is set, or the policy is `rejected`. | Add `--fail-on changes` or `--fail-on unreviewed`. |
 | The job fails on every new story | The policy is `unreviewed`, which treats New screenshots as unreviewed. | Use `--fail-on changes`, or approve the new screenshots. |
-| Exit code `5` on large static builds | The build took longer than the 30 minutes the CLI waits. | Check the build in SmartUI. To shorten the build, reduce browsers, viewports or `waitForTimeout`, or split the stories across several builds with `include` and `exclude`. Before you approve a filtered build, read [Filtered builds and your baseline](https://www.testmuai.com/support/docs/smartui-storybook-include-exclude/#filtered-builds-and-your-baseline). |
+| Exit code `5` on large static builds | The build took longer than the 30 minutes the CLI waits. | Check the build in SmartUI. To shorten the build, reduce browsers, viewports or `waitForTimeout`, or split the stories across several builds with `include` and `exclude`. Before you approve a filtered build, read [Filtered builds and your baseline](/support/docs/smartui-storybook-include-exclude/#filtered-builds-and-your-baseline). |
 | Exit code `3` when you re-run the job | A build already exists for this commit and branch. | Pass `--force-rebuild`. |
 
 ## Related pages
 
-- [Storybook Integration](https://www.testmuai.com/support/docs/smart-ui-storybook/)
-- [Baseline Management](https://www.testmuai.com/support/docs/smartui-baseline-management/)
-- [CLI Complete Reference](https://www.testmuai.com/support/docs/smartui-cli-complete-reference/)
+- [Storybook Integration](/support/docs/smart-ui-storybook/)
+- [Baseline Management](/support/docs/smartui-baseline-management/)
+- [CLI Complete Reference](/support/docs/smartui-cli-complete-reference/)

@@ -31,8 +31,8 @@ kane-cli evidence serve .testmuai/evidence/<execution_id>.evidence
 ```text
 serving 1 pack on http://127.0.0.1:54321
 <execution_id>.evidence
-  pack    http://127.0.0.1:54321/<token>/<execution_id>.evidence
-  viewer  https://evidence.lambdatest.com/?pack=http%3A%2F%2F127.0.0.1%3A54321%2F...
+pack    http://127.0.0.1:54321/<token>/<execution_id>.evidence
+viewer  https://evidence.lambdatest.com/?pack=http%3A%2F%2F127.0.0.1%3A54321%2F...
 press Ctrl-C to stop
 ```
 
@@ -40,8 +40,8 @@ Open the `viewer` URL in your browser.
 
 | Flag | Description | Default |
 |---|---|---|
-| `--port <n>` | Pin the local port | ephemeral |
-| `--viewer-url <base>` | Override the hosted viewer base URL | environment's viewer |
+| `--port ` | Pin the local port | ephemeral |
+| `--viewer-url ` | Override the hosted viewer base URL | environment's viewer |
 
 `serve` accepts sealed `.evidence` files only. A live, unsealed pack directory is rejected.
 
@@ -53,7 +53,7 @@ The server binds to `127.0.0.1` only and uses a random per-instance token in the
 
 The viewer at `https://evidence.lambdatest.com` is a static page that opens packs three ways:
 
-- a `?pack=<url>` query parameter, which is what `evidence serve` and the post-run offer construct for you,
+- a `?pack=` query parameter, which is what `evidence serve` and the post-run offer construct for you,
 - drag and drop of a `.evidence` file,
 - a file picker.
 
@@ -61,5 +61,5 @@ It remembers your recently opened packs, and reads packs with ranged requests, s
 
 ## Next steps
 
-- [Debugging a failed run](https://www.testmuai.com/support/docs/kane-cli-evidence-debugging/) — what to look at first.
-- [Validating packs](https://www.testmuai.com/support/docs/kane-cli-evidence-validate/) — if a pack will not open.
+- [Debugging a failed run](/support/docs/kane-cli-evidence-debugging/) — what to look at first.
+- [Validating packs](/support/docs/kane-cli-evidence-validate/) — if a pack will not open.

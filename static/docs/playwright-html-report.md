@@ -15,9 +15,9 @@ In your Playwright configuration file `playwright.config.js`, add the following 
 import { devices } from '@playwright/test';
 
 const config = {
-  ...//
-  reporter: [['html', { open: 'never' }]],
-  ...//
+...//
+reporter: [['html', { open: 'never' }]],
+...//
 };
 ```
 
@@ -26,14 +26,14 @@ const config = {
 - By default, the report is written into the **playwright-report folder** in the current working directory. The same location can be used in the report parameters in the YAML file.
 
 ### Step 2: Configure the HyperExecute YAML File
-In your HyperExecute YAML configuration, define the [`report`](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#report) parameters like this:
+In your HyperExecute YAML configuration, define the [`report`](/support/docs/deep-dive-into-hyperexecute-yaml/#report) parameters like this:
 
 ```yaml title="hyperexecute.yaml"
 report: true
 partialReports:
-  frameworkName: playwright
-  location: playwright-report
-  type: html
+frameworkName: playwright
+location: playwright-report
+type: html
 ```
 
 ### Step 3: Execute Your Tests

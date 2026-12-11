@@ -2,14 +2,42 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
+\n\n\n```js title=\"This is a sample for your webhook configuration for JavaScript to ignore by Class\"\nlet config = {\n  screenshotName: \"Ignore-Class\",\n  fullPage: false, //You can make this property as true in case of Chrome browser\n  ignoreDOM: {\n    class: [\"Class-1\", \"Class-2\"], // Ignoring elements by class, you can ignore multiple at once\n  },\n};\nawait driver.executeScript(\"smartui.takeScreenshot\", config);"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Ignore XPath",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "text": "\n<\/TabItem>\n\n\n\n```js title=\"This is a sample for your webhook configuration for JavaScript to ignore by CSS Selector\"\nlet config = {\n  screenshotName: \"Ignore-cssSelector\",\n  fullPage: false, //You can make this property as true in case of Chrome browser\n  ignoreDOM: {\n    cssSelector: [\"CSS-Selector-1\", \"CSS-Selector-2\"], // Ignoring elements by CSS selector, you can ignore multiple at once\n  },\n};\nawait driver.executeScript(\"smartui.takeScreenshot\", config);"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Select ID",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "text": "\n<\/TabItem>\n\n\n```js title=\"This is a sample for your webhook configuration for JavaScript to select by Class\"\nlet config = {\n  screenshotName: \"Select-Class\",\n  fullPage: false, //You can make this property as true in case of Chrome browser\n  selectDOM: {\n    class: [\"Class-1\", \"Class-2\"], // Selecting elements by class, you can select multiple at once\n  },\n};\nawait driver.executeScript(\"smartui.takeScreenshot\", config);"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Select XPath",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "text": "\n<\/TabItem>\n\n\n\n```js title=\"This is a sample for your webhook configuration for JavaScript to select by CSS Selector\"\nlet config = {\n  screenshotName: \"Select-cssSelector\",\n  fullPage: false, //You can make this property as true in case of Chrome browser\n  selectDOM: {\n    cssSelector: [\"CSS-Selector-1\", \"CSS-Selector-2\"], // Selecting elements by CSS selector, you can select multiple at once\n  },\n};\nawait driver.executeScript(\"smartui.takeScreenshot\", config);"
+      }
+    ],
+    "dateModified": "2026-09-09T19:10:37+05:30"
+  }) }}
+/>
+
 This documentation will guide you step-by-step to execute the SmartUI tests on the HyperExecute platform using Selenium
 
 ## Prerequisites
 
-- Your TestMu AI [Username and Access key](https://www.testmuai.com/support/docs/hyperexecute-how-to-get-my-username-and-access-key/)
-- [HyperExecute CLI](https://www.testmuai.com/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/) in order to initiate a test execution Job .
-- Setup the [Environment Variable](https://www.testmuai.com/support/docs/hyperexecute-environment-variable-setup/)
-- [HyperExecute YAML](https://www.testmuai.com/support/docs/hyperexecute-yaml-version0.2/) file which contains all the necessary instructions.
+- Your TestMu AI [Username and Access key](/support/docs/hyperexecute-how-to-get-my-username-and-access-key/)
+- [HyperExecute CLI](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/) in order to initiate a test execution Job .
+- Setup the [Environment Variable](/support/docs/hyperexecute-environment-variable-setup/)
+- [HyperExecute YAML](/support/docs/hyperexecute-yaml-version0.2/) file which contains all the necessary instructions.
 - To run SmartUI tests, you need to have a **Baseline Image** and a **Comparison** image. A baseline image is the reference image with which you want to compare. You can either upload this image from your computer or take a screenshot from your browser.
 
 ## Step 1: Configure Your Test Suite
@@ -83,7 +111,7 @@ In this sample YAML file, we have mentioned:
 
 - **version** of the YAML file
 - **Timeouts** for executing your project
-- **Mode of execution** is [Autosplit](https://www.testmuai.com/support/docs/hyperexecute-auto-split-strategy/). You can also opt for [Matrix](https://www.testmuai.com/support/docs/hyperexecute-matrix-multiplexing-strategy/) or [Hybrid](https://www.testmuai.com/support/docs/hyperexecute-hybrid-strategy/) mode.
+- **Mode of execution** is [Autosplit](/support/docs/hyperexecute-auto-split-strategy/). You can also opt for [Matrix](/support/docs/hyperexecute-matrix-multiplexing-strategy/) or [Hybrid](/support/docs/hyperexecute-hybrid-strategy/) mode.
 - **Pre and Post** commands
 - **Reports and Artefacts** that will be generated after the completion of tests
 - and other necessary YAML Parameters
@@ -113,26 +141,26 @@ stripParentDirectory: true
 taskIdentifierInNonConflictingArtefacts: true
 
 pre:
-  - pwd
-  - echo ${PAT}
-  - echo ${qa}
-  - echo %PAT%
-  - echo %qa%
-  - sed -i -e 's/MyKey/%PAT%/g' key.txt
-  - cat key.txt
-  - mvn compile
-  - cat longlogs.txt
+- pwd
+- echo ${PAT}
+- echo ${qa}
+- echo %PAT%
+- echo %qa%
+- sed -i -e 's/MyKey/%PAT%/g' key.txt
+- cat key.txt
+- mvn compile
+- cat longlogs.txt
 
 post:
-  - cat hyperexecute.yaml
-  - cat longlogs.txt
+- cat hyperexecute.yaml
+- cat longlogs.txt
 
 testRunnerCommand: mvn test `-Dcucumber.options="$test" `-Dscenario="$test" `-Dmaven.repo.local=m2_cache_dir
 
 testDiscovery:
-  type: raw
-  mode: static
-  command: snooper --featureFilePaths=src/main/**/ --frameWork=java --query="@Addition AND @me"| sed -n 1,'5p'
+type: raw
+mode: static
+command: snooper --featureFilePaths=src/main/**/ --frameWork=java --query="@Addition AND @me"| sed -n 1,'5p'
 
 jobLabel: [ 'HYP', 'Selenium', 'smartUI']
 ```
@@ -168,88 +196,88 @@ Here you can see the difference.
 
 ```js title="This is a sample for your webhook configuration for JavaScript to ignore by ID"
 let config = {
-  screenshotName: "Ignore-ID",
-  fullPage: false, //You can make this property as true in case of Chrome browser
-  ignoreDOM: {
-    id: ["ID-1", "ID-2"], // Ignoring elements by ID, you can ignore multiple at once
-  },
+screenshotName: "Ignore-ID",
+fullPage: false, //You can make this property as true in case of Chrome browser
+ignoreDOM: {
+id: ["ID-1", "ID-2"], // Ignoring elements by ID, you can ignore multiple at once
+},
 };
 await driver.executeScript("smartui.takeScreenshot", config);
 ```
 
 ```js title="This is a sample for your webhook configuration for JavaScript to ignore by Class"
 let config = {
-  screenshotName: "Ignore-Class",
-  fullPage: false, //You can make this property as true in case of Chrome browser
-  ignoreDOM: {
-    class: ["Class-1", "Class-2"], // Ignoring elements by class, you can ignore multiple at once
-  },
+screenshotName: "Ignore-Class",
+fullPage: false, //You can make this property as true in case of Chrome browser
+ignoreDOM: {
+class: ["Class-1", "Class-2"], // Ignoring elements by class, you can ignore multiple at once
+},
 };
 await driver.executeScript("smartui.takeScreenshot", config);
 ```
 
 ```js title="This is a sample for your webhook configuration for JavaScript to ignore by XPath"
 let config = {
-  screenshotName: "Ignore-XPath",
-  fullPage: false, //You can make this property as true in case of Chrome browser
-  ignoreDOM: {
-    xpath: ["Xpath-1", "Xpath-2"], // Ignoring elements by XPath, you can ignore multiple at once
-  },
+screenshotName: "Ignore-XPath",
+fullPage: false, //You can make this property as true in case of Chrome browser
+ignoreDOM: {
+xpath: ["Xpath-1", "Xpath-2"], // Ignoring elements by XPath, you can ignore multiple at once
+},
 };
 await driver.executeScript("smartui.takeScreenshot", config);
 ```
 
 ```js title="This is a sample for your webhook configuration for JavaScript to ignore by CSS Selector"
 let config = {
-  screenshotName: "Ignore-cssSelector",
-  fullPage: false, //You can make this property as true in case of Chrome browser
-  ignoreDOM: {
-    cssSelector: ["CSS-Selector-1", "CSS-Selector-2"], // Ignoring elements by CSS selector, you can ignore multiple at once
-  },
+screenshotName: "Ignore-cssSelector",
+fullPage: false, //You can make this property as true in case of Chrome browser
+ignoreDOM: {
+cssSelector: ["CSS-Selector-1", "CSS-Selector-2"], // Ignoring elements by CSS selector, you can ignore multiple at once
+},
 };
 await driver.executeScript("smartui.takeScreenshot", config);
 ```
 
 ```js title="This is a sample for your webhook configuration for JavaScript to select by ID."
 let config = {
-  screenshotName: "Select-ID",
-  fullPage: false, //You can make this property as true in case of Chrome browser
-  selectDOM: {
-    id: ["ID-1", "ID-2"], // Selecting elements by ID, you can select multiple at once
-  },
+screenshotName: "Select-ID",
+fullPage: false, //You can make this property as true in case of Chrome browser
+selectDOM: {
+id: ["ID-1", "ID-2"], // Selecting elements by ID, you can select multiple at once
+},
 };
 await driver.executeScript("smartui.takeScreenshot", config);
 ```
 
 ```js title="This is a sample for your webhook configuration for JavaScript to select by Class"
 let config = {
-  screenshotName: "Select-Class",
-  fullPage: false, //You can make this property as true in case of Chrome browser
-  selectDOM: {
-    class: ["Class-1", "Class-2"], // Selecting elements by class, you can select multiple at once
-  },
+screenshotName: "Select-Class",
+fullPage: false, //You can make this property as true in case of Chrome browser
+selectDOM: {
+class: ["Class-1", "Class-2"], // Selecting elements by class, you can select multiple at once
+},
 };
 await driver.executeScript("smartui.takeScreenshot", config);
 ```
 
 ```js title="This is a sample for your webhook configuration for JavaScript to select by XPath"
 let config = {
-  screenshotName: "Select-XPath",
-  fullPage: false, //You can make this property as true in case of Chrome browser
-  selectDOM: {
-    xpath: ["Xpath-1", "Xpath-2"], // Selecting elements by XPath, you can select multiple at once
-  },
+screenshotName: "Select-XPath",
+fullPage: false, //You can make this property as true in case of Chrome browser
+selectDOM: {
+xpath: ["Xpath-1", "Xpath-2"], // Selecting elements by XPath, you can select multiple at once
+},
 };
 await driver.executeScript("smartui.takeScreenshot", config);
 ```
 
 ```js title="This is a sample for your webhook configuration for JavaScript to select by CSS Selector"
 let config = {
-  screenshotName: "Select-cssSelector",
-  fullPage: false, //You can make this property as true in case of Chrome browser
-  selectDOM: {
-    cssSelector: ["CSS-Selector-1", "CSS-Selector-2"], // Selecting elements by CSS selector, you can select multiple at once
-  },
+screenshotName: "Select-cssSelector",
+fullPage: false, //You can make this property as true in case of Chrome browser
+selectDOM: {
+cssSelector: ["CSS-Selector-1", "CSS-Selector-2"], // Selecting elements by CSS selector, you can select multiple at once
+},
 };
 await driver.executeScript("smartui.takeScreenshot", config);
 ```

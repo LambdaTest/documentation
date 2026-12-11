@@ -20,8 +20,8 @@ Copilot Studio agents run over messaging channels and, once enabled, over teleph
 
 Copilot Studio deploys one agent across surfaces. Generate scenarios from the topic export and knowledge sources, then follow the linked setup for the surface you test:
 
-- **Phone** covers callers who reach the agent over PSTN or SIP on the telephony channel. It covers what telephony introduces across every topic the agent can trigger: DTMF entry, barge-in, silence detection, transfers, and carrier latency. Setup: [phone agent testing](https://www.testmuai.com/support/docs/phone-agent/).
-- **Chat** covers text conversations on the agent's published web or messaging channel, against the published channel endpoint. It catches topic triggering, knowledge grounding, and tool failures before they reach the voice channel. Setup: [chat agent testing](https://www.testmuai.com/support/docs/chat-agent/).
+- **Phone** covers callers who reach the agent over PSTN or SIP on the telephony channel. It covers what telephony introduces across every topic the agent can trigger: DTMF entry, barge-in, silence detection, transfers, and carrier latency. Setup: [phone agent testing](/support/docs/phone-agent/).
+- **Chat** covers text conversations on the agent's published web or messaging channel, against the published channel endpoint. It catches topic triggering, knowledge grounding, and tool failures before they reach the voice channel. Setup: [chat agent testing](/support/docs/chat-agent/).
 
 ## What stops a Copilot Studio test?
 

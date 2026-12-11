@@ -67,12 +67,12 @@ smartui upload-pdf <directory_or_filename> [options]
 
 ### Options:
 - `--fetch-results [filename]`: Fetch test results after upload. Optionally specify an output file (e.g., `results.json`).
-- `--buildName <string>`: Assign a custom name to the build.
+- `--buildName `: Assign a custom name to the build.
 - `--markBaseline`: Mark this build as the baseline.
-- `--pdfNames <string>`: Comma-separated list of PDF file names to upload.
-- `--config <filepath>`: Path to a config file. Use it for [per-PDF thresholds](#per-pdf-approval-and-rejection-thresholds) and [project tags](https://www.testmuai.com/support/docs/smartui-project-tags/).
-- `--approvalThreshold <number>`: Mismatch percentage (0 to 100) at or below which every PDF in this upload is auto-approved.
-- `--rejectionThreshold <number>`: Mismatch percentage (0 to 100) at or above which every PDF in this upload is auto-rejected.
+- `--pdfNames `: Comma-separated list of PDF file names to upload.
+- `--config `: Path to a config file. Use it for [per-PDF thresholds](#per-pdf-approval-and-rejection-thresholds) and [project tags](/support/docs/smartui-project-tags/).
+- `--approvalThreshold `: Mismatch percentage (0 to 100) at or below which every PDF in this upload is auto-approved.
+- `--rejectionThreshold `: Mismatch percentage (0 to 100) at or above which every PDF in this upload is auto-rejected.
 - `--sync`: Wait until the uploaded PDFs are compared and print the result for every page.
 
 ### Example Usage:
@@ -133,15 +133,15 @@ To mix tolerances inside one folder, list the PDFs in a `pdf.thresholds` block i
 
 ```json title="pdf-thresholds.json"
 {
-  "pdf": {
-    "approvalThreshold": 1,
-    "rejectionThreshold": 20,
-    "thresholds": {
-      "ifu-dosage-EN.pdf":   { "approval": 0,  "rejection": 1 },
-      "brochure-hcp-EN.pdf": { "approval": 10, "rejection": 30 },
-      "label-carton-EN.pdf": { "rejection": 5 }
-    }
-  }
+"pdf": {
+"approvalThreshold": 1,
+"rejectionThreshold": 20,
+"thresholds": {
+"ifu-dosage-EN.pdf":   { "approval": 0,  "rejection": 1 },
+"brochure-hcp-EN.pdf": { "approval": 10, "rejection": 30 },
+"label-carton-EN.pdf": { "rejection": 5 }
+}
+}
 }
 ```
 
@@ -176,7 +176,7 @@ The CLI checks thresholds before anything is uploaded. When a check fails, it pr
 |---|---|
 | A key in `pdf.thresholds` matches no uploaded file | `pdf.thresholds in the config file names PDFs that are not in this upload: typo-lable.pdf. Keys must match the uploaded file names (or --pdfNames) exactly.` |
 | Approval is higher than a non-zero rejection | `thresholds[label-carton-EN.pdf]: approvalThreshold (6) cannot exceed rejectionThreshold (3)` |
-| A config file value outside 0 to 100, or not a number | `Invalid config; pdf.thresholds.<name>.approval must be a number between 0 and 100` |
+| A config file value outside 0 to 100, or not a number | `Invalid config; pdf.thresholds..approval must be a number between 0 and 100` |
 | A flag value that is not a number | `approvalThreshold must be a number between 0 and 100, got "abc"` |
 
 Keys must match the file name exactly, including `.pdf`. If you rename documents with `--pdfNames`, use those names as the keys.
@@ -207,8 +207,8 @@ Example for GitHub Actions:
 
 ```yaml
 - name: Upload PDFs to SmartUI
-  run: |
-    smartui upload-pdf ./generated-pdfs/ --buildName "${{ github.sha }}" --sync
+run: |
+smartui upload-pdf ./generated-pdfs/ --buildName "${{ github.sha }}" --sync
 ```
 
 ## Use Cases
@@ -373,18 +373,18 @@ npm --version
 
 If you encounter issues not covered here:
 
-- Review the [Comprehensive Troubleshooting Guide](https://www.testmuai.com/support/docs/smartui-troubleshooting-guide) for detailed solutions
-- Check [PDF Comparison Overview](https://www.testmuai.com/support/docs/smartui-pdf-comparison) for PDF-specific information
-- See [PDF API Upload](https://www.testmuai.com/support/docs/smartui-pdf-api-upload) for alternative upload methods
+- Review the [Comprehensive Troubleshooting Guide](/support/docs/smartui-troubleshooting-guide) for detailed solutions
+- Check [PDF Comparison Overview](/support/docs/smartui-pdf-comparison) for PDF-specific information
+- See [PDF API Upload](/support/docs/smartui-pdf-api-upload) for alternative upload methods
 - Visit [TestMu AI Support](https://www.testmuai.com/support/docs/) for additional resources
 - Contact support at support@testmuai.com or use [24/7 Chat Support](https://www.testmuai.com/support/docs/)
 
 ## Additional Resources
 
-- [Comprehensive Troubleshooting Guide](https://www.testmuai.com/support/docs/smartui-troubleshooting-guide)
-- [PDF Comparison Overview](https://www.testmuai.com/support/docs/smartui-pdf-comparison)
-- [PDF API Upload](https://www.testmuai.com/support/docs/smartui-pdf-api-upload)
-- [PDF Java SDK Upload](https://www.testmuai.com/support/docs/smartui-pdf-java-sdk)
-- [Baseline Management](https://www.testmuai.com/support/docs/smartui-baseline-management)
-- [Running Your First Project](https://www.testmuai.com/support/docs/smartui-running-your-first-project)
+- [Comprehensive Troubleshooting Guide](/support/docs/smartui-troubleshooting-guide)
+- [PDF Comparison Overview](/support/docs/smartui-pdf-comparison)
+- [PDF API Upload](/support/docs/smartui-pdf-api-upload)
+- [PDF Java SDK Upload](/support/docs/smartui-pdf-java-sdk)
+- [Baseline Management](/support/docs/smartui-baseline-management)
+- [Running Your First Project](/support/docs/smartui-running-your-first-project)
 - [SmartUI API Documentation](https://www.testmuai.com/support/api-doc/)

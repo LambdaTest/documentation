@@ -15,7 +15,7 @@ Using TestMu AI with Bitrise, you can effortlessly perform [Espresso testing](ht
 3. A GitHub / BitBucket / GitLab or other repository to connect with Bitrise.
 
 **Note**
-If you are getting started with Bitrise CI, please refer to our documentation on [running Appium tests in Bitrise CI](https://www.testmuai.com/support/docs/bitrise-integration/).
+If you are getting started with Bitrise CI, please refer to our documentation on [running Appium tests in Bitrise CI](/support/docs/bitrise-integration/).
 
 ## Configuring The TestMu AI App Automate - Espresso Step In Bitrise
 
@@ -53,7 +53,7 @@ Other options:
 | Network logs |   TYPE: BOOLEAN DEFAULT: FALSE`True`OR `False` | Enable Network Logs that will show the information on the data transmitted & received by the device. |
 | Video |   TYPE: BOOLEAN DEFAULT: TRUE`True`OR `False` | Video recording of the screen. |
 
-[Espresso Testing On TestMu AI](https://www.testmuai.com/support/docs/getting-started-with-espresso-testing/)
+[Espresso Testing On TestMu AI](/support/docs/getting-started-with-espresso-testing/)
 
 [Automation Capabilities Generator For Selenium and Appium](https://www.testmuai.com/capabilities-generator/)
 

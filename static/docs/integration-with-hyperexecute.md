@@ -14,4 +14,4 @@ Integration With TestMu AI Products
 
 ## Related integrations
 
-- [HyperExecute GitHub App Integration](https://www.testmuai.com/support/docs/hyperexecute-github-app-integration/) — trigger and manage HyperExecute jobs directly from the GitHub App.
+- [HyperExecute GitHub App Integration](/support/docs/hyperexecute-github-app-integration/) — trigger and manage HyperExecute jobs directly from the GitHub App.

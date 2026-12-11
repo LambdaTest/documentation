@@ -35,36 +35,36 @@ import java.net.URL;
 import java.util.HashMap;
 
 public class BasicAuthUrlTest {
-    public static void main(String[] args) throws Exception {
-        ChromeOptions browserOptions = new ChromeOptions();
-        browserOptions.setPlatformName("Windows 11");
-        browserOptions.setBrowserVersion("latest");
+public static void main(String[] args) throws Exception {
+ChromeOptions browserOptions = new ChromeOptions();
+browserOptions.setPlatformName("Windows 11");
+browserOptions.setBrowserVersion("latest");
 
-        HashMap<String, Object> ltOptions = new HashMap<>();
-        ltOptions.put("username", System.getenv("LT_USERNAME"));
-        ltOptions.put("accessKey", System.getenv("LT_ACCESS_KEY"));
-        ltOptions.put("project", "Basic Auth Test");
-        browserOptions.setCapability("LT:Options", ltOptions);
+HashMap<String, Object> ltOptions = new HashMap<>();
+ltOptions.put("username", System.getenv("LT_USERNAME"));
+ltOptions.put("accessKey", System.getenv("LT_ACCESS_KEY"));
+ltOptions.put("project", "Basic Auth Test");
+browserOptions.setCapability("LT:Options", ltOptions);
 
-        RemoteWebDriver driver = new RemoteWebDriver(
-            new URL("https://hub.lambdatest.com/wd/hub"), browserOptions);
-        driver.get("https://admin:admin@the-internet.herokuapp.com/basic_auth");
-        System.out.println(driver.getTitle());
-        driver.quit();
-    }
+RemoteWebDriver driver = new RemoteWebDriver(
+new URL("https://hub.lambdatest.com/wd/hub"), browserOptions);
+driver.get("https://admin:admin@the-internet.herokuapp.com/basic_auth");
+System.out.println(driver.getTitle());
+driver.quit();
+}
 }
 ```
 
 ### Selenium: Authorization Header
 
-To keep the credentials out of the URL, send the `Authorization` header with the `customHeaders` capability, then open the page without credentials. The capability is described in [custom HTTP headers in Selenium](https://www.testmuai.com/support/docs/custom-headers/).
+To keep the credentials out of the URL, send the `Authorization` header with the `customHeaders` capability, then open the page without credentials. The capability is described in [custom HTTP headers in Selenium](/support/docs/custom-headers/).
 
 ```java
 String token = Base64.getEncoder().encodeToString("admin:admin".getBytes(StandardCharsets.UTF_8));
 
 DesiredCapabilities capabilities = new DesiredCapabilities();
 capabilities.setCapability("customHeaders", new HashMap<String, String>() {{
-    put("Authorization", "Basic " + token);
+put("Authorization", "Basic " + token);
 }});
 
 // After the session starts:
@@ -79,36 +79,36 @@ Playwright answers the authentication challenge itself when you create the brows
 const { chromium } = require('playwright')
 
 const capabilities = {
-  'browserName': 'Chrome',
-  'browserVersion': 'latest',
-  'LT:Options': {
-    'platform': 'Windows 10',
-    'build': 'Playwright Basic Auth',
-    'name': 'Basic Auth Test',
-    'user': process.env.LT_USERNAME,
-    'accessKey': process.env.LT_ACCESS_KEY
-  }
+'browserName': 'Chrome',
+'browserVersion': 'latest',
+'LT:Options': {
+'platform': 'Windows 10',
+'build': 'Playwright Basic Auth',
+'name': 'Basic Auth Test',
+'user': process.env.LT_USERNAME,
+'accessKey': process.env.LT_ACCESS_KEY
+}
 }
 
 ;(async () => {
-  const browser = await chromium.connect({
-    wsEndpoint: `wss://cdp.lambdatest.com/playwright?capabilities=${encodeURIComponent(JSON.stringify(capabilities))}`
-  })
-  const context = await browser.newContext({
-    httpCredentials: {
-      username: 'admin',
-      password: 'admin',
-      origin: 'https://the-internet.herokuapp.com'
-    }
-  })
-  const page = await context.newPage()
-  await page.goto('https://the-internet.herokuapp.com/basic_auth')
-  console.log(await page.title())
-  await browser.close()
+const browser = await chromium.connect({
+wsEndpoint: `wss://cdp.lambdatest.com/playwright?capabilities=${encodeURIComponent(JSON.stringify(capabilities))}`
+})
+const context = await browser.newContext({
+httpCredentials: {
+username: 'admin',
+password: 'admin',
+origin: 'https://the-internet.herokuapp.com'
+}
+})
+const page = await context.newPage()
+await page.goto('https://the-internet.herokuapp.com/basic_auth')
+console.log(await page.title())
+await browser.close()
 })()
 ```
 
-To keep the credentials out of the session logs, add `setHTTPCredentials` to the `lambdaMaskCommands` capability, listed in [Playwright test environment setup](https://www.testmuai.com/support/docs/playwright-test-execution-setup/).
+To keep the credentials out of the session logs, add `setHTTPCredentials` to the `lambdaMaskCommands` capability, listed in [Playwright test environment setup](/support/docs/playwright-test-execution-setup/).
 
 ### Playwright: Authorization Header
 
@@ -116,12 +116,12 @@ You can also send the header on every request of the context with `extraHTTPHead
 
 ```js
 const context = await browser.newContext({
-  extraHTTPHeaders: {
-    Authorization: 'Basic ' + Buffer.from('admin:admin').toString('base64')
-  }
+extraHTTPHeaders: {
+Authorization: 'Basic ' + Buffer.from('admin:admin').toString('base64')
+}
 })
 ```
 
 ### Safari on iOS Real Devices
 
-Safari on iOS real devices needs a different route: a lambda hook for Selenium and the `customHeaders` capability for Playwright. Both are covered in [Basic Authentication for Safari Web Automation](https://www.testmuai.com/support/docs/basic-authentication-for-web-automation/).
+Safari on iOS real devices needs a different route: a lambda hook for Selenium and the `customHeaders` capability for Playwright. Both are covered in [Basic Authentication for Safari Web Automation](/support/docs/basic-authentication-for-web-automation/).

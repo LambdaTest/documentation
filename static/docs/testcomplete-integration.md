@@ -11,7 +11,7 @@ TestMu AI integration with TestComplete lets you perform web and app automation 
 ## Prerequisites
 
 - TestMu AI account. You can sign up for free.
-- TestMu AI [Username and Access Key](https://www.testmuai.com/support/docs/hyperexecute-how-to-get-my-username-and-access-key/).
+- TestMu AI [Username and Access Key](/support/docs/hyperexecute-how-to-get-my-username-and-access-key/).
 - Download TestComplete from its official website and complete the signup process.
 - Generate your App Id by uploading it to the TestMu AI Server.
 
@@ -38,18 +38,18 @@ Update your **APP_ID**, **YOUR_LAMBDATEST_USERNAME**, and **YOUR_LAMBDATEST_ACCE
 
 ```bash title="Sample code for capabilities"
 {
-    "platformName": "android",
-		"deviceName": "Galaxy s21 5G",
-	"lt:options": {
-		"w3c": true,
-		"platformName": "android",
-		"deviceName": "Galaxy s21 5G",
-		"platformVersion": "12",
-		"isRealMobile": true,
-                 "app":"<APP_ID>",
-                 "user":"<YOUR_LAMBDATEST_USERNAME>",
-                 "accessKey":"<YOUR_LAMBDATEST_ACCESS_KEY>"
-	}
+"platformName": "android",
+"deviceName": "Galaxy s21 5G",
+"lt:options": {
+"w3c": true,
+"platformName": "android",
+"deviceName": "Galaxy s21 5G",
+"platformVersion": "12",
+"isRealMobile": true,
+"app":"<APP_ID>",
+"user":"<YOUR_LAMBDATEST_USERNAME>",
+"accessKey":"<YOUR_LAMBDATEST_ACCESS_KEY>"
+}
 }
 ```
 

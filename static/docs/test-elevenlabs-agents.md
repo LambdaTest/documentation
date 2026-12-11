@@ -25,7 +25,7 @@ Without the integration, TestMu AI still tests any ElevenLabs agent that answers
 
 ### In TestMu AI
 
-- A Phone Caller agent with the call type **Inbound (Bot receives calls)**, with the ElevenLabs agent's phone number added on its **Phone Numbers** tab. See [Test an Inbound Phone Agent](https://www.testmuai.com/support/docs/phone-agent/#test-an-inbound-phone-agent-pre-analysis).
+- A Phone Caller agent with the call type **Inbound (Bot receives calls)**, with the ElevenLabs agent's phone number added on its **Phone Numbers** tab. See [Test an Inbound Phone Agent](/support/docs/phone-agent/#test-an-inbound-phone-agent-pre-analysis).
 
 API keys are secrets. Enter them only in the integration form, never in a scenario, prompt, test data file, or source code.
 
@@ -64,7 +64,7 @@ Open a scenario and, in the scenario editor, select each tool from the synced ca
 
 ## Run a Test and Read the Tool Calls
 
-Start with one short scenario and one expected tool in a small suite, to confirm that the right agent answers and the tool check works. Then run your suites as for any [inbound phone agent](https://www.testmuai.com/support/docs/phone-agent/#test-an-inbound-phone-agent-pre-analysis).
+Start with one short scenario and one expected tool in a small suite, to confirm that the right agent answers and the tool check works. Then run your suites as for any [inbound phone agent](/support/docs/phone-agent/#test-an-inbound-phone-agent-pre-analysis).
 
 Open a call and select the **Tool Calls** tab.
 
@@ -100,12 +100,12 @@ Open a call and select the **Tool Calls** tab.
 ## Testing Tips for ElevenLabs Agents
 
 - **Fixed SIP codecs.** SIP audio runs at G711 8 kHz or G722 16 kHz regardless of the agent's WebSocket audio format, so a codec mismatch can look like an audio quality failure.
-- **Other surfaces.** The integration works on phone calls. To test the same agent without a phone line, connect it as a [voice agent](https://www.testmuai.com/support/docs/voice-agent/) over WebRTC or WebSocket, or as a [chat agent](https://www.testmuai.com/support/docs/chat-agent/) in text-only mode over WebSocket.
+- **Other surfaces.** The integration works on phone calls. To test the same agent without a phone line, connect it as a [voice agent](/support/docs/voice-agent/) over WebRTC or WebSocket, or as a [chat agent](/support/docs/chat-agent/) in text-only mode over WebSocket.
 - **Private agents.** Over WebSocket, a private agent needs a signed link, and over WebRTC a conversation token. A public agent needs only its ID.
 - **Text-only mode.** Text-only conversations depend on the agent response event firing, so a silent failure shows up as a timeout.
 
 ## Other Integrations
 
-- **Phone Caller agents:** [Amazon Connect](https://www.testmuai.com/support/docs/test-amazon-connect-bots/), [Cartesia](https://www.testmuai.com/support/docs/test-cartesia-agents/), [Retell](https://www.testmuai.com/support/docs/test-retell-agents/), [Vapi](https://www.testmuai.com/support/docs/test-vapi-agents/), and [Salesforce Agentforce](https://www.testmuai.com/support/docs/test-agentforce-agents/).
-- **Voice agents:** [Deepgram Voice Agent](https://www.testmuai.com/support/docs/test-deepgram-voice-agents/).
-- See [Phone Agent Testing](https://www.testmuai.com/support/docs/phone-agent/) for everything else a phone test covers.
+- **Phone Caller agents:** [Amazon Connect](/support/docs/test-amazon-connect-bots/), [Cartesia](/support/docs/test-cartesia-agents/), [Retell](/support/docs/test-retell-agents/), [Vapi](/support/docs/test-vapi-agents/), and [Salesforce Agentforce](/support/docs/test-agentforce-agents/).
+- **Voice agents:** [Deepgram Voice Agent](/support/docs/test-deepgram-voice-agents/).
+- See [Phone Agent Testing](/support/docs/phone-agent/) for everything else a phone test covers.

@@ -38,7 +38,7 @@ Requirements and defects are currently in slow rollout. To get early access, rai
 Once the integration is complete, follow these steps to link a requirement to your test cases or test runs:
 
 1. Open the **Issues** tab of a test case and click **Link requirement**. On a test run, open its **Issues** tab and click **Link requirement to run**.
-> Note: To link a defect on a test instance or a step, see [Track Bugs and Issues in Test Runs](https://www.testmuai.com/support/docs/track-issues-in-test-runs/).
+> Note: To link a defect on a test instance or a step, see [Track Bugs and Issues in Test Runs](/support/docs/track-issues-in-test-runs/).
 
 2. Select **Azure DevOps**, enter the Azure DevOps Work Item ID or URL, and click **Link requirement**.
 

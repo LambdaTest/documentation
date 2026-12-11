@@ -1,8 +1,6 @@
-# Ignoring Displacement Differences using Smart Ignore
+# Smart Ignore
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
-
-SmartUI's `Smart Ignore` engine is specifically designed to address the challenges that arise when testing dynamic and content-rich web applications. Often, when content is added or removed from a page, it causes other elements to be displaced, leading to numerous false positives in traditional pixel-by-pixel comparisons. Smart Ignore intelligently hides these displacement differences, allowing you to concentrate on actual content changes that impact the user experience.
 
 ## Key Features of Smart Ignore
 
@@ -36,14 +34,14 @@ If you are using SmartUI Hooks for web automation (for example Selenium `execute
 
 ```javascript
 const capabilities = {
-  browserName: 'Chrome',
-  'LT:Options': {
-    user: process.env.LT_USERNAME,
-    accessKey: process.env.LT_ACCESS_KEY,
-    visual: true,
-    'smartUI.project': 'My-Project',
-    'smartUI.smartIgnore': true
-  }
+browserName: 'Chrome',
+'LT:Options': {
+user: process.env.LT_USERNAME,
+accessKey: process.env.LT_ACCESS_KEY,
+visual: true,
+'smartUI.project': 'My-Project',
+'smartUI.smartIgnore': true
+}
 };
 ```
 
@@ -56,7 +54,7 @@ ltOptions.put("smartUI.smartIgnore", true);
 > **Note:** In the web automation Hooks flow, the Smart Ignore comparison mode must be enabled with the `smartUI.smartIgnore: true` capability. The `ignoreType: ['smartignore']` configuration does **not** switch the comparison mode to Smart Ignore for web automation Hooks. Smart Ignore takes effect from the subsequent execution build (the first build establishes the baseline, and the comparison applies on the next build).
 
 For full Hooks examples with Layout, Full Page, and Smart Ignore, see:
-- [Hooks: Layout + Full Page + Smart Ignore](https://www.testmuai.com/support/docs/smartui-hooks-layout-fullpage-smartignore/)
+- [Hooks: Layout + Full Page + Smart Ignore](/support/docs/smartui-hooks-layout-fullpage-smartignore/)
 
 ### 4. Catching Subtle Color Changes with Color Sensitivity
 
@@ -69,7 +67,7 @@ Smart Ignore uses a color difference threshold to decide whether a changed color
 
 In the example below, the **Pay Now** button changed to a slightly lighter green on an Android real device. With CIEDE2000 and **Any color change**, Smart Ignore marks the button:
 
-For every preset value and an example, see [Color Sensitivity in Project Settings](https://www.testmuai.com/support/docs/smartui-project-settings/).
+For every preset value and an example, see [Color Sensitivity in Project Settings](/support/docs/smartui-project-settings/).
 
 ## Use Cases of Smart Ignore
 
@@ -209,9 +207,9 @@ When testing Smart Ignore, use per-screenshot mode to compare results with other
 
 ## Additional Resources
 
-- [Project Settings](https://www.testmuai.com/support/docs/smartui-project-settings)
-- [Layout Comparison](https://www.testmuai.com/support/docs/smartui-layout-testing)
-- [Handling Dynamic Data](https://www.testmuai.com/support/docs/smartui-handle-dynamic-data)
-- [Baseline Management](https://www.testmuai.com/support/docs/smartui-baseline-management)
+- [Project Settings](/support/docs/smartui-project-settings)
+- [Layout Comparison](/support/docs/smartui-layout-testing)
+- [Handling Dynamic Data](/support/docs/smartui-handle-dynamic-data)
+- [Baseline Management](/support/docs/smartui-baseline-management)
 
-> **Note**: Smart Ignore is continuously being improved. Features like element ignoring and enhanced Project Settings integration are planned for future releases. Check the [release notes](https://www.testmuai.com/support/docs/) for updates.
+> **Note**: Smart Ignore is continuously being improved. Features like element ignoring and enhanced Project Settings integration are planned for future releases. Check the [release notes](/support/docs/) for updates.

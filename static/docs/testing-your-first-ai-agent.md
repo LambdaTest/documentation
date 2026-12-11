@@ -23,9 +23,9 @@ Follow these seven steps in the dashboard. Each step builds on the previous one.
 - **Agent Name** (required).
 - **Description** (optional).
 - **Agent Type** (required): pick its card. The types are Chat Agent, Voice Agent, Video Agent, Phone Caller Agent (inbound or outbound), IVR Agent, WhatsApp Agent, and Image Analyzer. This walkthrough uses **Chat Agent**.
-- **Evaluation Mode** (required for Chat Agent), set next to the chosen card: select **Pre-production testing**, which uploads requirements, generates test scenarios, and simulates conversations against your agent. To grade real production transcripts instead, see [Grade Production Chat Transcripts](https://www.testmuai.com/support/docs/chat-agent/#grade-production-chat-transcripts).
+- **Evaluation Mode** (required for Chat Agent), set next to the chosen card: select **Pre-production testing**, which uploads requirements, generates test scenarios, and simulates conversations against your agent. To grade real production transcripts instead, see [Grade Production Chat Transcripts](/support/docs/chat-agent/#grade-production-chat-transcripts).
 
-Click **Create New Agent** to confirm. The page also has a **Quick links** card that links to the [getting-started guide](https://www.testmuai.com/support/docs/getting-started-with-agent-testing-platform/), this guide, and the [Agent Testing CLI docs](https://www.testmuai.com/support/docs/agent-testing-cli/).
+Click **Create New Agent** to confirm. The page also has a **Quick links** card that links to the [getting-started guide](/support/docs/getting-started-with-agent-testing-platform/), this guide, and the [Agent Testing CLI docs](/support/docs/agent-testing-cli/).
 
 Chat, voice, video, and image analyzer agents are available to every organization. IVR, phone caller, and WhatsApp agents show as locked cards with a **Request access** button until they are enabled for your organization. To keep an agent at the top of the agents list for everyone in your organization, pin it from its card menu with **Pin Agent**. **Unpin Agent** removes the pin.
 
@@ -62,7 +62,7 @@ Click **Generate Scenarios**.
 3. In the **Confirm Request Details** dialog, check the **URL**, **Method**, **Headers**, and **Body**.
 4. Click **Run Evaluation**.
 
-For the API URL format and authentication, see how to [connect a chat agent over its API](https://www.testmuai.com/support/docs/chat-agent-api-integration/).
+For the API URL format and authentication, see how to [connect a chat agent over its API](/support/docs/chat-agent-api-integration/).
 
 **Step 7: Read the results.** When the run finishes, open a scenario from the list to see its score and the reasons behind it.
 
@@ -70,12 +70,12 @@ For the API URL format and authentication, see how to [connect a chat agent over
 - Use **Areas for Improvement** and **Recommendations** to decide what to fix in your agent, and **Validation Criteria** to see which of the scenario's criteria it missed. If a criterion is wrong rather than the agent, edit the scenario as in Step 5.
 - After you change your agent, click **Re-run** to run the same scenarios again. Each run is listed separately with its score and time, so you can compare before and after.
 
-See the [chat agent metrics](https://www.testmuai.com/support/docs/chat-agent/#metrics) for what each score measures.
+See the [chat agent metrics](/support/docs/chat-agent/#metrics) for what each score measures.
 
 If you are testing a voice bot, the platform generates audio for each test case automatically, then evaluates the transcribed audio responses from your agent to confirm they are relevant.
 
 ## Related TestMu AI Guides
 
-- See how to [connect a chat agent over its API](https://www.testmuai.com/support/docs/chat-agent-api-integration/) for the API URL and authentication used in step 6.
-- See how to [test agents from the terminal](https://www.testmuai.com/support/docs/agent-testing-cli/) with the A2A CLI.
-- To test another agent type, see [voice agents](https://www.testmuai.com/support/docs/voice-agent/), [phone agents](https://www.testmuai.com/support/docs/phone-agent/), [IVR agents](https://www.testmuai.com/support/docs/ivr-agent/), [video agents](https://www.testmuai.com/support/docs/video-agent/), or the [image analyzer](https://www.testmuai.com/support/docs/image-analyzer/).
+- See how to [connect a chat agent over its API](/support/docs/chat-agent-api-integration/) for the API URL and authentication used in step 6.
+- See how to [test agents from the terminal](/support/docs/agent-testing-cli/) with the A2A CLI.
+- To test another agent type, see [voice agents](/support/docs/voice-agent/), [phone agents](/support/docs/phone-agent/), [IVR agents](/support/docs/ivr-agent/), [video agents](/support/docs/video-agent/), or the [image analyzer](/support/docs/image-analyzer/).

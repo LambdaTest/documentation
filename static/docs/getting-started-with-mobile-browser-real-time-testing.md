@@ -12,7 +12,7 @@ The free plan includes 1 parallel session and 2 live sessions a month, each limi
 
 - From the left sidebar, open **Real Time**.
 - Under **Web Browser Testing**, select **Virtual Mobile**.
-- To test a website, enter its URL and select your **Device** - Android, iOS, or [ChromeOS](https://www.testmuai.com/support/docs/chrome-os-testing/), and its version. To try the flow without your own site, use the TestMu AI sample page [https://www.testmuai.com/selenium-playground/](https://www.testmuai.com/selenium-playground/).
+- To test a website, enter its URL and select your **Device** - Android, iOS, or [ChromeOS](/support/docs/chrome-os-testing/), and its version. To try the flow without your own site, use the TestMu AI sample page [https://www.testmuai.com/selenium-playground/](https://www.testmuai.com/selenium-playground/).
 - Afterwards click on the **Start** button to initiate the testing process.
 
 ## Understanding the Dashboard
@@ -34,4 +34,4 @@ The TestMu AI dashboard is designed to simplify the testing process. Here's a br
 
 ## Related guides
 
-- [Real-Time Mobile Browser Testing Tools](https://www.testmuai.com/support/docs/real-time-mobile-browser-testing-tools/) — explore the developer tools available during a real-time mobile browser session.
+- [Real-Time Mobile Browser Testing Tools](/support/docs/real-time-mobile-browser-testing-tools/) — explore the developer tools available during a real-time mobile browser session.

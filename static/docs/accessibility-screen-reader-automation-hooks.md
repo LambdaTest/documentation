@@ -8,13 +8,13 @@ The hooks are language-agnostic. Anything that can call `executeScript` on an Ap
 
 ## When to use this
 
-Use Executor Hooks when you need a **deterministic pass or fail** on specific controls or flows: the primary button on every screen speaks a sensible name, a form field announces its label and error, a checkout flow can be completed with screen reader navigation alone, and the traversal order on a critical screen has not regressed. For broad, assertion-free coverage across the whole suite, use [Auto Report](https://www.testmuai.com/support/docs/accessibility-screen-reader-automation-auto-report/). Both can run in the same session.
+Use Executor Hooks when you need a **deterministic pass or fail** on specific controls or flows: the primary button on every screen speaks a sensible name, a form field announces its label and error, a checkout flow can be completed with screen reader navigation alone, and the traversal order on a critical screen has not regressed. For broad, assertion-free coverage across the whole suite, use [Auto Report](/support/docs/accessibility-screen-reader-automation-auto-report/). Both can run in the same session.
 
 ## Prerequisites
 
 - An Appium test project targeting TestMu AI **real devices** (Android 11 or later, iOS 15 or later).
 - `LT_USERNAME` / `LT_ACCESS_KEY` available to the process.
-- Screen Reader Automation enabled for your organization. See [Screen Reader Automation (Overview)](https://www.testmuai.com/support/docs/accessibility-screen-reader-automation/#supported-platforms).
+- Screen Reader Automation enabled for your organization. See [Screen Reader Automation (Overview)](/support/docs/accessibility-screen-reader-automation/#supported-platforms).
 - The screen reader capability for your platform set on the session, as shown below. It makes sure a device that supports screen reader control is allocated.
 
 ## Capabilities
@@ -29,21 +29,21 @@ Set `accessibility: true` and the platform's screen reader capability inside `LT
 
 ```json
 {
-  "LT:Options": {
-    "platformName": "Android",
-    "deviceName": "Pixel 8",
-    "platformVersion": "14",
-    "isRealMobile": true,
-    "app": "lt://APP1234567890",
-    //highlight-start
-    "accessibility": true,
-    "accessibilityOptions": {
-      "screenReaderAutomation": {
-        "talkBack": true
-      }
-    }
-    //highlight-end
-  }
+"LT:Options": {
+"platformName": "Android",
+"deviceName": "Pixel 8",
+"platformVersion": "14",
+"isRealMobile": true,
+"app": "lt://APP1234567890",
+//highlight-start
+"accessibility": true,
+"accessibilityOptions": {
+"screenReaderAutomation": {
+"talkBack": true
+}
+}
+//highlight-end
+}
 }
 ```
 
@@ -65,43 +65,43 @@ capabilities.setCapability("LT:Options", ltOptions);
 
 ```python
 lt_options = {
-    "platformName": "iOS",
-    "deviceName": "iPhone 15",
-    "platformVersion": "17",
-    "isRealMobile": True,
-    "app": "lt://APP1234567890",
-    #highlight-start
-    "accessibility": True,
-    "accessibilityOptions": {
-        "screenReaderAutomation": {
-            "voiceover": True,   # iOS. Use "talkBack" on Android.
-        },
-    },
-    #highlight-end
+"platformName": "iOS",
+"deviceName": "iPhone 15",
+"platformVersion": "17",
+"isRealMobile": True,
+"app": "lt://APP1234567890",
+#highlight-start
+"accessibility": True,
+"accessibilityOptions": {
+"screenReaderAutomation": {
+"voiceover": True,   # iOS. Use "talkBack" on Android.
+},
+},
+#highlight-end
 }
 ```
 
 ```js
 const capabilities = {
-  'LT:Options': {
-    platformName: 'Android',
-    deviceName: 'Galaxy S23',
-    platformVersion: '14',
-    isRealMobile: true,
-    app: 'lt://APP1234567890',
-    //highlight-start
-    accessibility: true,
-    accessibilityOptions: {
-      screenReaderAutomation: {
-        talkBack: true, // Android. Use voiceover on iOS.
-      },
-    },
-    //highlight-end
-  },
+'LT:Options': {
+platformName: 'Android',
+deviceName: 'Galaxy S23',
+platformVersion: '14',
+isRealMobile: true,
+app: 'lt://APP1234567890',
+//highlight-start
+accessibility: true,
+accessibilityOptions: {
+screenReaderAutomation: {
+talkBack: true, // Android. Use voiceover on iOS.
+},
+},
+//highlight-end
+},
 };
 ```
 
-To also generate a Screen Reader Report in the same session, add the `screenReader` block from [Auto Report](https://www.testmuai.com/support/docs/accessibility-screen-reader-automation-auto-report/#capabilities-reference) next to these keys.
+To also generate a Screen Reader Report in the same session, add the `screenReader` block from [Auto Report](/support/docs/accessibility-screen-reader-automation-auto-report/#capabilities-reference) next to these keys.
 
 ## Executor contract
 
@@ -168,7 +168,7 @@ Each gesture call moves focus the way a swipe or tap would, waits for TalkBack t
 
 ```java
 Object result = driver.executeScript(
-    "lambda_executor: {\"action\": \"screenReaderGesture\", \"arguments\": {\"gesture\": \"navigate_next\"}}");
+"lambda_executor: {\"action\": \"screenReaderGesture\", \"arguments\": {\"gesture\": \"navigate_next\"}}");
 ```
 
 ```python
@@ -185,7 +185,7 @@ Use `screenReaderSpokenDescription` to read what TalkBack says for a specific el
 
 ```java
 Object spoken = driver.executeScript(
-    "lambda_executor: {\"action\": \"screenReaderSpokenDescription\", \"arguments\": {\"resourceId\": \"com.example.app:id/sign_in\"}}");
+"lambda_executor: {\"action\": \"screenReaderSpokenDescription\", \"arguments\": {\"resourceId\": \"com.example.app:id/sign_in\"}}");
 ```
 
 ```python
@@ -200,14 +200,14 @@ The response lists the spoken output keyed both by resource ID and by the elemen
 
 ```json
 {
-  "spoken_description": {
-    "by_resource_id": {
-      "com.example.app:id/sign_in": ["Sign in, Button, Double tap to activate"]
-    },
-    "by_rect": {
-      "70 1171 1010 1297": ["Sign in, Button, Double tap to activate"]
-    }
-  }
+"spoken_description": {
+"by_resource_id": {
+"com.example.app:id/sign_in": ["Sign in, Button, Double tap to activate"]
+},
+"by_rect": {
+"70 1171 1010 1297": ["Sign in, Button, Double tap to activate"]
+}
+}
 }
 ```
 
@@ -255,7 +255,7 @@ await driver.executeScript('lambda_executor: {"action": "voiceOverToggle", "argu
 
 ```java
 Object result = driver.executeScript(
-    "lambda_executor: {\"action\": \"voiceOverGesture\", \"arguments\": {\"gesture\": \"navigate_next\"}}");
+"lambda_executor: {\"action\": \"voiceOverGesture\", \"arguments\": {\"gesture\": \"navigate_next\"}}");
 ```
 
 ```python
@@ -323,19 +323,19 @@ An illustrative response after `navigate_next` lands on a sign-in button:
 
 ```json
 {
-  "element_description": {
-    "resourceId": "com.example.app:id/sign_in",
-    "className": "android.widget.Button",
-    "text": "Sign in",
-    "contentDescription": "",
-    "bounds": "[70,1171][1010,1297]",
-    "spokenOutput": "Sign in, Button, Double tap to activate",
-    "properties": {
-      "clickable": true,
-      "enabled": true,
-      "focusable": true
-    }
-  }
+"element_description": {
+"resourceId": "com.example.app:id/sign_in",
+"className": "android.widget.Button",
+"text": "Sign in",
+"contentDescription": "",
+"bounds": "[70,1171][1010,1297]",
+"spokenOutput": "Sign in, Button, Double tap to activate",
+"properties": {
+"clickable": true,
+"enabled": true,
+"focusable": true
+}
+}
 }
 ```
 
@@ -363,7 +363,7 @@ driver.execute_script('lambda_executor: {"action": "screenReader", "arguments": 
 driver.executeScript("lambda_executor: {\"action\": \"screenReader\", \"arguments\": {\"enable\": \"true\"}}");
 
 Map<String, Object> out = (Map<String, Object>) driver.executeScript(
-    "lambda_executor: {\"action\": \"screenReaderSpokenDescription\", \"arguments\": {\"resourceId\": \"com.example.app:id/sign_in\"}}");
+"lambda_executor: {\"action\": \"screenReaderSpokenDescription\", \"arguments\": {\"resourceId\": \"com.example.app:id/sign_in\"}}");
 Map<String, Object> spoken = (Map<String, Object>) out.get("spoken_description");
 Map<String, List<String>> byId = (Map<String, List<String>>) spoken.get("by_resource_id");
 String actual = byId.get("com.example.app:id/sign_in").get(0);
@@ -382,10 +382,10 @@ expected_order = ["email_field", "password_field", "sign_in_button"]
 actual_order = []
 
 for _ in expected_order:
-    result = driver.execute_script('lambda_executor: {"action": "voiceOverGesture", "arguments": {"gesture": "navigate_next"}}')
-    element = result["element_description"]
-    actual_order.append(element["resourceId"])
-    assert element["spokenOutput"].strip(), f"{element['resourceId']} was focused but nothing was spoken"
+result = driver.execute_script('lambda_executor: {"action": "voiceOverGesture", "arguments": {"gesture": "navigate_next"}}')
+element = result["element_description"]
+actual_order.append(element["resourceId"])
+assert element["spokenOutput"].strip(), f"{element['resourceId']} was focused but nothing was spoken"
 
 assert actual_order == expected_order, f"Traversal order changed: {actual_order}"
 
@@ -399,12 +399,12 @@ List<String> expectedOrder = List.of("email_field", "password_field", "sign_in_b
 List<String> actualOrder = new ArrayList<>();
 
 for (int i = 0; i < expectedOrder.size(); i++) {
-    Map<String, Object> result = (Map<String, Object>) driver.executeScript(
-        "lambda_executor: {\"action\": \"voiceOverGesture\", \"arguments\": {\"gesture\": \"navigate_next\"}}");
-    Map<String, Object> element = (Map<String, Object>) result.get("element_description");
-    actualOrder.add((String) element.get("resourceId"));
-    Assert.assertFalse(((String) element.get("spokenOutput")).isBlank(),
-        element.get("resourceId") + " was focused but nothing was spoken");
+Map<String, Object> result = (Map<String, Object>) driver.executeScript(
+"lambda_executor: {\"action\": \"voiceOverGesture\", \"arguments\": {\"gesture\": \"navigate_next\"}}");
+Map<String, Object> element = (Map<String, Object>) result.get("element_description");
+actualOrder.add((String) element.get("resourceId"));
+Assert.assertFalse(((String) element.get("spokenOutput")).isBlank(),
+element.get("resourceId") + " was focused but nothing was spoken");
 }
 
 Assert.assertEquals(actualOrder, expectedOrder, "Traversal order changed");
@@ -419,8 +419,8 @@ driver.executeScript("lambda_executor: {\"action\": \"voiceOverToggle\", \"argum
 - **Enable first.** Every gesture and spoken-output command requires the screen reader to be on. Calling one while it is off returns: *"Screen reader is not enabled for this session. Call the enable command first or set the screen reader capability."*
 - **Enable and disable are idempotent.** Repeated calls in the same state return success and are logged as no-ops.
 - **Commands are sequential.** Each call waits for the gesture to settle and the speech to be captured before returning. Do not fire screen reader commands in parallel on one session.
-- **Speech capture has a timeout.** If no speech is captured within the gesture timeout, the command returns with the reason *"No spoken output captured within gestureTimeout for gesture '<name>'."* rather than a partial result.
-- **Unknown locators are explicit.** `screenReaderSpokenDescription` with a resource ID that matches nothing on the current screen returns *"No element matched locator '<locator>' on the current screen."*
+- **Speech capture has a timeout.** If no speech is captured within the gesture timeout, the command returns with the reason *"No spoken output captured within gestureTimeout for gesture '&lt;name&gt;'."* rather than a partial result.
+- **Unknown locators are explicit.** `screenReaderSpokenDescription` with a resource ID that matches nothing on the current screen returns *"No element matched locator '&lt;locator&gt;' on the current screen."*
 - **Elements with no metadata are still reported.** If the element exists but exposes no accessibility metadata, the response flags it so a missing label is debuggable instead of silent.
 - **Platform mismatch is rejected.** Android actions on an iOS device, or VoiceOver actions on an Android device, return an error instead of being ignored.
 - **The screen reader is turned off at session end.** You do not have to disable it yourself, but doing so keeps the rest of a long test faster.
@@ -430,13 +430,13 @@ driver.executeScript("lambda_executor: {\"action\": \"voiceOverToggle\", \"argum
 - **Wait for a stable screen before a gesture.** Spinners and animations change what receives focus. Put your explicit waits before the first screen reader command on each screen.
 - **Assert on `spokenOutput`, not on `text`.** The spoken output is what a user hears. It includes role, state and hint, which is exactly what static rules miss.
 - **Prefer `screenReaderSpokenDescription` for single controls.** It does not move focus, so it can be called in any order without affecting a traversal check.
-- **Keep traversal checks short.** Assert the order of the five or six controls that matter on a screen rather than walking every element. Long walks are what [Auto Report](https://www.testmuai.com/support/docs/accessibility-screen-reader-automation-auto-report/) is for.
+- **Keep traversal checks short.** Assert the order of the five or six controls that matter on a screen rather than walking every element. Long walks are what [Auto Report](/support/docs/accessibility-screen-reader-automation-auto-report/) is for.
 - **Disable the screen reader in a `finally` block.** If an assertion fails mid-check, the rest of the test still runs without TalkBack or VoiceOver slowing it down.
 - **Use the same gesture names on both platforms.** Write the check once and swap only the action names (`screenReader` / `voiceOverToggle`, `screenReaderGesture` / `voiceOverGesture`) per platform.
 
 ## Combining with Auto Report
 
-Executor Hooks and [Auto Report](https://www.testmuai.com/support/docs/accessibility-screen-reader-automation-auto-report/) can be enabled in the same session. Set both the platform capability (`screenReaderAutomation.talkBack` or `screenReaderAutomation.voiceover`) and the `screenReader` block with `autoReport: true`. Your executor calls control the screen reader as described here, and the report is still generated for every screen the test reaches. The gestures your script performs do not add extra entries to the report.
+Executor Hooks and [Auto Report](/support/docs/accessibility-screen-reader-automation-auto-report/) can be enabled in the same session. Set both the platform capability (`screenReaderAutomation.talkBack` or `screenReaderAutomation.voiceover`) and the `screenReader` block with `autoReport: true`. Your executor calls control the screen reader as described here, and the report is still generated for every screen the test reaches. The gestures your script performs do not add extra entries to the report.
 
 ## Troubleshooting
 
@@ -445,15 +445,15 @@ Executor Hooks and [Auto Report](https://www.testmuai.com/support/docs/accessibi
 | Hook returns an entitlement error | Screen Reader Automation is not enabled for your organization. Contact support. |
 | Hook returns *"Screen reader is not enabled for this session."* | Call `screenReader` or `voiceOverToggle` with `enable: "true"` before other commands, and make sure `accessibility: true` and the platform capability are in `LT:Options`. |
 | Gesture returns the same element every time | Focus is at the end of the list or inside a container that needs `scroll_down` first. Check `spokenOutput` to confirm where focus is. |
-| Spoken output is empty for an element that has a label | The element may not be focusable by the screen reader, so it is skipped. Check the `properties` in the response and the [rule repository](https://www.testmuai.com/support/docs/accessibility-android-rule-repository/) guidance for focusable containers. |
+| Spoken output is empty for an element that has a label | The element may not be focusable by the screen reader, so it is skipped. Check the `properties` in the response and the [rule repository](/support/docs/accessibility-android-rule-repository/) guidance for focusable containers. |
 | iOS session cannot be allocated | The `screenReaderAutomation.voiceover` capability requires a device that supports VoiceOver control. Widen the device or OS selection, or ask support which devices in your pool support it. |
 | Command fails with a platform mismatch error | The action name belongs to the other platform. Use `screenReader*` actions on Android and `voiceOver*` / `getVoiceOverElement` on iOS. |
 
 ## Related docs
 
-- [Screen Reader Automation (Overview)](https://www.testmuai.com/support/docs/accessibility-screen-reader-automation/)
-- [Screen Reader Automation: Auto Report](https://www.testmuai.com/support/docs/accessibility-screen-reader-automation-auto-report/)
-- [Native App Automation Appium (Overview)](https://www.testmuai.com/support/docs/accessibility-native-app-automation-test/)
-- [Appium TestNG](https://www.testmuai.com/support/docs/accessibility-appium-testng/)
-- [Appium WebdriverIO](https://www.testmuai.com/support/docs/accessibility-appium-webdriverio/)
-- [Lambda Hooks for Appium](https://www.testmuai.com/support/docs/appium-testmu-hooks/)
+- [Screen Reader Automation (Overview)](/support/docs/accessibility-screen-reader-automation/)
+- [Screen Reader Automation: Auto Report](/support/docs/accessibility-screen-reader-automation-auto-report/)
+- [Native App Automation Appium (Overview)](/support/docs/accessibility-native-app-automation-test/)
+- [Appium TestNG](/support/docs/accessibility-appium-testng/)
+- [Appium WebdriverIO](/support/docs/accessibility-appium-webdriverio/)
+- [Lambda Hooks for Appium](/support/docs/appium-testmu-hooks/)

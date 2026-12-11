@@ -20,7 +20,7 @@ To open either action, go to the **Visual UI** tab of the Web Scanner dashboard 
 1. On the **Visual UI** tab, click **⋯** on the scan you want to change.
 2. Select **Edit scan config**.
 
-The scan opens in a full-page editor titled **Edit <scan name>**. It has the same four sections as the scan creation wizard, listed on the left:
+The scan opens in a full-page editor titled **Edit &lt;scan name&gt;**. It has the same four sections as the scan creation wizard, listed on the left:
 
 - **Scan overview**
 - **Scan Type**
@@ -35,7 +35,7 @@ Click any section to go straight to it. You do not have to step through the sect
 |---------|---------------------|------------------|
 | **Scan overview** | Scan name | The platform (**Visual UI** or **Accessibility**) is greyed out. To scan the same pages for accessibility, create a new scan. |
 | **Scan Type** | Browsers, resolutions, devices, orientation, **Full Page Screenshot** and **Add delay** (up to 30 seconds). Switch to **Advanced** to edit the same settings as SmartUI JSON. | |
-| **Add URLs** | Add URLs, import more from CSV or a sitemap, or delete URLs. Under **Advanced Configurations** you can change the network configuration, login configurations and [cookies](https://www.testmuai.com/support/docs/web-scanner-advanced-features/#cookies). | |
+| **Add URLs** | Add URLs, import more from CSV or a sitemap, or delete URLs. Under **Advanced Configurations** you can change the network configuration, login configurations and [cookies](/support/docs/web-scanner-advanced-features/#cookies). | |
 | **Schedule Scan** | For a recurring scan: the days, the time and the time zone. | A one-time scan shows "This is a quick scan, so it has no schedule to edit." You cannot turn a one-time scan into a recurring one from the editor. |
 
 If you use a SmartUI JSON configuration in **Advanced** mode, it overrides the browser, resolution and delay selections made in **Basic** mode.
@@ -55,7 +55,7 @@ Cloning saves you from setting up a similar scan from scratch. For example, you 
 
 The new scan:
 
-- Is named **Copy-<scan name>**. For example, cloning `smartuiflow` creates `Copy-smartuiflow`.
+- Is named **Copy-&lt;scan name&gt;**. For example, cloning `smartuiflow` creates `Copy-smartuiflow`.
 - Has the same URLs, settings and schedule as the original.
 - Starts its first scan right away. That scan creates new baselines and uses your screenshot quota.
 - Starts with no history. Builds from the original scan are not copied.
@@ -67,7 +67,7 @@ A clone of a recurring scan is also recurring, on the same days and at the same 
 
 ## Additional Resources
 
-- [Starting a Visual UI Scan](https://www.testmuai.com/support/docs/web-scanner-visual-scan)
-- [Adding URLs](https://www.testmuai.com/support/docs/web-scanner-adding-urls)
-- [Scheduling Options](https://www.testmuai.com/support/docs/web-scanner-scheduling-options)
-- [Advanced Features in Web Scanner](https://www.testmuai.com/support/docs/web-scanner-advanced-features)
+- [Starting a Visual UI Scan](/support/docs/web-scanner-visual-scan)
+- [Adding URLs](/support/docs/web-scanner-adding-urls)
+- [Scheduling Options](/support/docs/web-scanner-scheduling-options)
+- [Advanced Features in Web Scanner](/support/docs/web-scanner-advanced-features)

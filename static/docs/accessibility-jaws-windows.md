@@ -25,11 +25,11 @@ Use JAWS when your team needs to validate important desktop screen-reader flows 
 
 ## Pairing with Accessibility reports
 
-1. Pick the **top five** automated issues from **[All Issues](https://www.testmuai.com/support/docs/accessibility-testing-dashboard-all-issues/)**.
+1. Pick the **top five** automated issues from **[All Issues](/support/docs/accessibility-testing-dashboard-all-issues/)**.
 2. Reproduce each with JAWS active; note whether the issue is **real-world blocking** or a false positive.
 3. Update tickets with **JAWS-specific** notes (version, synthesizer) for engineering.
 
 ## Related docs
 
-- [Screen Reader](https://www.testmuai.com/support/docs/screen-reader-on-accessibility/)
-- [Accessibility Issue Remediation Guide](https://www.testmuai.com/support/docs/accessibility-issue-remediation-guide/)
+- [Screen Reader](/support/docs/screen-reader-on-accessibility/)
+- [Accessibility Issue Remediation Guide](/support/docs/accessibility-issue-remediation-guide/)

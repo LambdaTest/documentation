@@ -76,6 +76,6 @@ The saved connection appears in the **Connections** list and can be reused acros
 
 Use these guides to set up other codeless tools or to compare connection options.
 
-* [How to choose a codeless automation integration](https://www.testmuai.com/support/docs/integrations-with-codeless-automation-tools/) covers the full set of TestMu AI codeless tool integrations.
-* [How to run ACCELQ tests on TestMu AI](https://www.testmuai.com/support/docs/accelq-integration/) connects ACCELQ as an external device provider.
-* [How to run Testsigma tests on TestMu AI](https://www.testmuai.com/support/docs/testsigma-integration/) runs Testsigma automation flows on the TestMu AI cloud.
+* [How to choose a codeless automation integration](/support/docs/integrations-with-codeless-automation-tools/) covers the full set of TestMu AI codeless tool integrations.
+* [How to run ACCELQ tests on TestMu AI](/support/docs/accelq-integration/) connects ACCELQ as an external device provider.
+* [How to run Testsigma tests on TestMu AI](/support/docs/testsigma-integration/) runs Testsigma automation flows on the TestMu AI cloud.

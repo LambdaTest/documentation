@@ -2,7 +2,14 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-Credentials. Use this method for environments without a browser (servers, containers, CI/CD). For non-interactive CI pipelines, pass credentials inline: {`kane-cli run \"your objective\" \\\\ --username \"${ YOURLAMBDATESTUSERNAME()}\" \\\\ --access-key \"${ YOURLAMBDATESTACCESS_KEY()}\" \\\\ --headless --agent`} Store LTUSERNAME and LTACCESS_KEY as secrets in your CI/CD platform. See CI/CD Integration for platform-specific guides. Verify authentication at any time: If you prefer username and access key, or need to manage multiple accounts, see Authentication.",
+result.json"
+      }
+    ],
+    "dateModified": "2026-08-12T13:15:00+05:30"
+  }) }}
+/>
+
+ Credentials. Use this method for environments without a browser (servers, containers, CI/CD). For non-interactive CI pipelines, pass credentials inline: {`kane-cli run \"your objective\" \\\\ --username \"${ YOURLAMBDATESTUSERNAME()}\" \\\\ --access-key \"${ YOURLAMBDATESTACCESS_KEY()}\" \\\\ --headless --agent`} Store LTUSERNAME and LTACCESS_KEY as secrets in your CI/CD platform. See CI/CD Integration for platform-specific guides. Verify authentication at any time: If you prefer username and access key, or need to manage multiple accounts, see Authentication.",
           "url": "https://www.testmuai.com/support/docs/kane-cli-quickstart/#step-2-authenticate"
         },
         {
@@ -39,7 +46,7 @@ This guide takes you from a fresh install to a passing run in under five minutes
 npm install -g @testmuai/kane-cli
 ```
 
-Once `kane-cli --version` prints a version number, you are ready. See [Installation](https://www.testmuai.com/support/docs/kane-cli-installation/) for platform requirements and troubleshooting.
+Once `kane-cli --version` prints a version number, you are ready. See [Installation](/support/docs/kane-cli-installation/) for platform requirements and troubleshooting.
 
 ## Step 2: Authenticate
 
@@ -64,7 +71,7 @@ For non-interactive CI pipelines, pass credentials inline:
   --access-key "${ YOUR_LAMBDATEST_ACCESS_KEY()}" \\
   --headless --agent`}
 
-Store `LT_USERNAME` and `LT_ACCESS_KEY` as secrets in your CI/CD platform. See [CI/CD Integration](https://www.testmuai.com/support/docs/kane-cli-cicd/) for platform-specific guides.
+Store `LT_USERNAME` and `LT_ACCESS_KEY` as secrets in your CI/CD platform. See [CI/CD Integration](/support/docs/kane-cli-cicd/) for platform-specific guides.
 
 Verify authentication at any time:
 
@@ -72,7 +79,7 @@ Verify authentication at any time:
 kane-cli whoami
 ```
 
-If you prefer username and access key, or need to manage multiple accounts, see [Authentication](https://www.testmuai.com/support/docs/kane-cli-authentication/).
+If you prefer username and access key, or need to manage multiple accounts, see [Authentication](/support/docs/kane-cli-authentication/).
 
 ## Step 3: Open the TUI
 
@@ -123,15 +130,15 @@ By default each run starts on the KaneAI playground site. The agent navigates fr
 
 ## What Happens at the End of a Run
 
-When the session ends, Kane CLI uploads the run to TestMu AI Test Manager and prints a share link. For details on the upload, the share-link experience, and the run mode toggle, see [Test Manager Integration](https://www.testmuai.com/support/docs/kane-cli-tms-integration/). To change settings like window size, Chrome profile, or the active project and folder, see [Configuration](https://www.testmuai.com/support/docs/kane-cli-configuration/).
+When the session ends, Kane CLI uploads the run to TestMu AI Test Manager and prints a share link. For details on the upload, the share-link experience, and the run mode toggle, see [Test Manager Integration](/support/docs/kane-cli-tms-integration/). To change settings like window size, Chrome profile, or the active project and folder, see [Configuration](/support/docs/kane-cli-configuration/).
 
 Run `kane-cli --tui` to open the interactive TUI: a full terminal UI where you can type objectives, see step-by-step progress, and chain multiple tests in one session with persistent browser state.
 
 ## Next Steps
 
-- [Writing Objectives](https://www.testmuai.com/support/docs/kane-cli-writing-objectives/): Learn the three patterns: actions, assertions, extractions
-- [Modes of Operation](https://www.testmuai.com/support/docs/kane-cli-modes/): Understand Interactive TUI, Headless CLI, and Agent Mode
-- [Authentication](https://www.testmuai.com/support/docs/kane-cli-authentication/): Manage profiles and credential methods
-- [Variables & Context](https://www.testmuai.com/support/docs/kane-cli-variables-and-context/): Parameterize tests with credentials and project-specific context
-- [Mobile Testing](https://www.testmuai.com/support/docs/kane-cli-mobile/): Point the same objective at an Android Emulator or iOS Simulator
-- [CI/CD Integration](https://www.testmuai.com/support/docs/kane-cli-cicd/): Add Kane CLI to your pipeline
+- [Writing Objectives](/support/docs/kane-cli-writing-objectives/): Learn the three patterns: actions, assertions, extractions
+- [Modes of Operation](/support/docs/kane-cli-modes/): Understand Interactive TUI, Headless CLI, and Agent Mode
+- [Authentication](/support/docs/kane-cli-authentication/): Manage profiles and credential methods
+- [Variables & Context](/support/docs/kane-cli-variables-and-context/): Parameterize tests with credentials and project-specific context
+- [Mobile Testing](/support/docs/kane-cli-mobile/): Point the same objective at an Android Emulator or iOS Simulator
+- [CI/CD Integration](/support/docs/kane-cli-cicd/): Add Kane CLI to your pipeline

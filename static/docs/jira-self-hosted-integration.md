@@ -49,7 +49,7 @@ The **'Allow untrusted certificate (self-signed or internal CA)'** option is off
 
 **Step 5**: Back in TestMu AI, select the Jira projects you want to use and click **'Integrate Projects & Install'**. Jira now appears under **'My Integrations'**.
 
-Issues are created in Jira as the Jira user who clicked **'Allow'**, with that user's Jira permissions. If you plan to [share the connection with your organization](https://www.testmuai.com/support/docs/jira-integration/#share-your-jira-integration-across-your-organization), connect with a Jira account meant for the team.
+Issues are created in Jira as the Jira user who clicked **'Allow'**, with that user's Jira permissions. If you plan to [share the connection with your organization](/support/docs/jira-integration/#share-your-jira-integration-across-your-organization), connect with a Jira account meant for the team.
 
 ### View Connection Details
 

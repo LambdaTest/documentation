@@ -2,7 +2,7 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-In this documentation, you will learn how to trigger a automation script of **Gauge** for application testing with **Appium** on TestMu AI, set the [**desired capabilities**](https://www.testmuai.com/support/docs/desired-capabilities-in-appium/) for appium testing, and other advanced features of TestMu AI.
+In this documentation, you will learn how to trigger a automation script of **Gauge** for application testing with **Appium** on TestMu AI, set the [**desired capabilities**](/support/docs/desired-capabilities-in-appium/) for appium testing, and other advanced features of TestMu AI.
 
 ## Prerequisites
 
@@ -55,39 +55,39 @@ from step_impl.utils.driver import Driver
 
 @step("changes color to pink")
 def change_color():
-  colorElement = WebDriverWait(Driver.driver, 20).until(EC.element_to_be_clickable(
-            (MobileBy.ID, "com.lambdatest.proverbial:id/color")))
-  colorElement.click()
+colorElement = WebDriverWait(Driver.driver, 20).until(EC.element_to_be_clickable(
+(MobileBy.ID, "com.lambdatest.proverbial:id/color")))
+colorElement.click()
 
 @step("changes the text to Proverbial")
 def chnage_text():
-    textElement = WebDriverWait(Driver.driver, 20).until(
-            EC.element_to_be_clickable((MobileBy.ID, "com.lambdatest.proverbial:id/Text")))
-    textElement.click()
+textElement = WebDriverWait(Driver.driver, 20).until(
+EC.element_to_be_clickable((MobileBy.ID, "com.lambdatest.proverbial:id/Text")))
+textElement.click()
 
 @step("toast will be visible")
 def toast_visible():
-    toastElement = WebDriverWait(Driver.driver, 20).until(EC.element_to_be_clickable(
-            (MobileBy.ID, "com.lambdatest.proverbial:id/toast")))
-    toastElement.click()
+toastElement = WebDriverWait(Driver.driver, 20).until(EC.element_to_be_clickable(
+(MobileBy.ID, "com.lambdatest.proverbial:id/toast")))
+toastElement.click()
 
 @step("notification will be visible")
 def notification():
-  notification = WebDriverWait(Driver.driver, 20).until(EC.element_to_be_clickable(
-            (MobileBy.ID, "com.lambdatest.proverbial:id/notification")))
-  notification.click()
+notification = WebDriverWait(Driver.driver, 20).until(EC.element_to_be_clickable(
+(MobileBy.ID, "com.lambdatest.proverbial:id/notification")))
+notification.click()
 
 @step("perform the speed test")
 def speedTest():
-  speedTest = WebDriverWait(Driver.driver, 20).until(EC.element_to_be_clickable(
-            (MobileBy.ID, "com.lambdatest.proverbial:id/speedTest")))
-  speedTest.click()
+speedTest = WebDriverWait(Driver.driver, 20).until(EC.element_to_be_clickable(
+(MobileBy.ID, "com.lambdatest.proverbial:id/speedTest")))
+speedTest.click()
 
 @step("back to home")
 def home():
-  home = WebDriverWait(Driver.driver, 20).until(EC.element_to_be_clickable(
-            (MobileBy.ID, "com.lambdatest.proverbial:id/buttonPage")))
-  home.click()
+home = WebDriverWait(Driver.driver, 20).until(EC.element_to_be_clickable(
+(MobileBy.ID, "com.lambdatest.proverbial:id/buttonPage")))
+home.click()
 ```
 
 ### Step 5: Configure the Test Capabilities
@@ -111,7 +111,7 @@ caps['app'] = 'APP_URL'   #add app url here
 
 - You must add the generated **APP_URL** to the `app` capability in the config file.
 - You must set **isRealMobile** capability to `False` in the config file to run on **Virtual Devices**
-- You can generate capabilities for your test requirements with the help of our inbuilt [**Capabilities Generator tool**](https://www.testmuai.com/capabilities-generator/).For more details, please refer to our guide on [**Desired Capabilities in Appium**](https://www.testmuai.com/support/docs/desired-capabilities-in-appium/).
+- You can generate capabilities for your test requirements with the help of our inbuilt [**Capabilities Generator tool**](https://www.testmuai.com/capabilities-generator/).For more details, please refer to our guide on [**Desired Capabilities in Appium**](/support/docs/desired-capabilities-in-appium/).
 
 ### Step 6: Execute and Monitor your Tests
 
@@ -142,8 +142,8 @@ The gauge-skill package includes:
 gauge-skill/
 ├── SKILL.md
 └── reference/
-    ├── playbook.md
-    └── advanced-patterns.md
+├── playbook.md
+└── advanced-patterns.md
 ```
 
 It provides structured guidance for:
@@ -172,6 +172,6 @@ cp -r agent-skills/gauge-skill .cursor/skills/
 
 ## Reference Guides
 
-- [Advanced Configuration for Capabilities](https://www.testmuai.com/support/docs/desired-capabilities-in-appium/)
-- [How to test locally hosted apps](https://www.testmuai.com/support/docs/testing-locally-hosted-pages/)
-- [How to integrate TestMu AI with CI/CD](https://www.testmuai.com/support/docs/integrations-with-ci-cd-tools/)
+- [Advanced Configuration for Capabilities](/support/docs/desired-capabilities-in-appium/)
+- [How to test locally hosted apps](/support/docs/testing-locally-hosted-pages/)
+- [How to integrate TestMu AI with CI/CD](/support/docs/integrations-with-ci-cd-tools/)

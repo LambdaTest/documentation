@@ -19,11 +19,11 @@ Common uses:
 | **Test case IDs** | Copies get new IDs | Test cases keep their IDs |
 | **Folders only** | Available: copies the folder structure without test cases | Not available: a move always includes the test cases |
 
-To copy or move selected test cases rather than whole folders, see [Copy and Move Test Cases](https://www.testmuai.com/support/docs/copy-and-move-support-for-test-cases/). To use the same test cases in several projects without making copies, see [Share Test Cases Across Projects](https://www.testmuai.com/support/docs/share-test-cases-across-projects/).
+To copy or move selected test cases rather than whole folders, see [Copy and Move Test Cases](/support/docs/copy-and-move-support-for-test-cases/). To use the same test cases in several projects without making copies, see [Share Test Cases Across Projects](/support/docs/share-test-cases-across-projects/).
 
 ## Before you begin
 
-- **Roles:** users with the **Admin** or **User** role can copy and move folders. The **Guest** role is read-only and doesn't see these actions. See [RBAC Roles and Permissions](https://www.testmuai.com/support/docs/rbac-roles-and-permissions/).
+- **Roles:** users with the **Admin** or **User** role can copy and move folders. The **Guest** role is read-only and doesn't see these actions. See [RBAC Roles and Permissions](/support/docs/rbac-roles-and-permissions/).
 - **Destination projects:** the **Project** list shows only the projects where you can add folders and test cases.
 - **Which folders:** you can copy and move the folders in your project's test case repository. Shared Incoming isn't a folder you can copy or move.
 - **Size:** one copy or move can include up to 50,000 test cases. For a larger tree, copy or move its subfolders in separate actions.
@@ -117,7 +117,7 @@ When the job finishes, a message states what was copied or moved, for example **
 | **Shortcuts to test cases shared from other projects** | Not included. They stay under **Shared Incoming** | Not included. They stay under **Shared Incoming** |
 | **Test runs and results** | Stay in the source project | Stay in the source project |
 
-For more about how moving affects shared test cases, see [Share Test Cases Across Projects](https://www.testmuai.com/support/docs/share-test-cases-across-projects/#move). For archived test cases, see [Archive and Restore Test Cases](https://www.testmuai.com/support/docs/test-case-archive/).
+For more about how moving affects shared test cases, see [Share Test Cases Across Projects](/support/docs/share-test-cases-across-projects/#move). For archived test cases, see [Archive and Restore Test Cases](/support/docs/test-case-archive/).
 
 ## Troubleshooting
 
@@ -132,6 +132,6 @@ For more about how moving affects shared test cases, see [Share Test Cases Acros
 
 ## Related resources
 
-- [Copy and Move Test Cases](https://www.testmuai.com/support/docs/copy-and-move-support-for-test-cases/)
-- [Share Test Cases Across Projects](https://www.testmuai.com/support/docs/share-test-cases-across-projects/)
-- [Archive and Restore Test Cases](https://www.testmuai.com/support/docs/test-case-archive/)
+- [Copy and Move Test Cases](/support/docs/copy-and-move-support-for-test-cases/)
+- [Share Test Cases Across Projects](/support/docs/share-test-cases-across-projects/)
+- [Archive and Restore Test Cases](/support/docs/test-case-archive/)

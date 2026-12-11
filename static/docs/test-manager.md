@@ -62,7 +62,7 @@ TestMu AI also publishes Test Manager apps on both the Atlassian Marketplace and
 4. **Connect your tools** under Integrations: Jira or Azure DevOps to sync test cases and defects, or Linear to link its issues to your test cases and runs.
 5. **Review results** on the dashboard to track pass rates, coverage, and release readiness.
 
-Start with [Set up your project](https://www.testmuai.com/support/docs/create-projects/) to create your first Test Manager project.
+Start with [Set up your project](/support/docs/create-projects/) to create your first Test Manager project.
 
 ## Frequently asked questions
 
@@ -94,6 +94,6 @@ Jira and Azure DevOps with two-way sync, plus marketplace apps for both. Linear 
 
 ## Related guides
 
-- [Test Case Repository](https://www.testmuai.com/support/docs/test-case-repository/) — organize and reuse test cases in the Test Manager repository.
-- [Sync Test Instance](https://www.testmuai.com/support/docs/sync-test-instance/) — keep test run instances in sync as your test cases evolve.
-- [Test Instance Audit Logs](https://www.testmuai.com/support/docs/test-run-creation-and-management/) — track changes to a test instance with audit logs.
+- [Test Case Repository](/support/docs/test-case-repository/) — organize and reuse test cases in the Test Manager repository.
+- [Sync Test Instance](/support/docs/sync-test-instance/) — keep test run instances in sync as your test cases evolve.
+- [Test Instance Audit Logs](/support/docs/test-run-creation-and-management/) — track changes to a test instance with audit logs.

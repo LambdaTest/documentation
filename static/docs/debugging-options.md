@@ -167,7 +167,7 @@ The Concurrency Trends widget allows you to view the tests kept in the queue and
 
 View detailed analytics for your HyperExecute test runs.
 
-For details about HyperExecute Analytics, refer to our tutorial - [HyperExecute Analytics Modules](https://www.testmuai.com/support/docs/analytics-modules-hyperexecute/).
+For details about HyperExecute Analytics, refer to our tutorial - [HyperExecute Analytics Modules](/support/docs/analytics-modules-hyperexecute/).
 
 ## Extended Debugging Options
 
@@ -226,8 +226,8 @@ Redirect outgoing requests to a different URL using the `lt:intercept:redirect` 
 
 ```python
 driver.execute_script("lt:intercept:redirect", {
-    "url": "https://www.google.com",
-    "redirectUrl": "https://www.bing.com"
+"url": "https://www.google.com",
+"redirectUrl": "https://www.bing.com"
 })
 driver.get("https://www.google.com")
 ```
@@ -236,8 +236,8 @@ driver.get("https://www.google.com")
 
 ```javascript
 await driver.executeScript("lt:intercept:redirect", {
-    url: "https://www.google.com",
-    redirectUrl: "https://www.bing.com"
+url: "https://www.google.com",
+redirectUrl: "https://www.bing.com"
 });
 await driver.get("https://www.google.com");
 ```
@@ -246,8 +246,8 @@ await driver.get("https://www.google.com");
 
 ```json
 {
-    "status": "success",
-    "message": "Requests to 'https://www.google.com' will be redirected to 'https://www.bing.com'"
+"status": "success",
+"message": "Requests to 'https://www.google.com' will be redirected to 'https://www.bing.com'"
 }
 ```
 
@@ -271,15 +271,15 @@ Mock a custom response for the intercepted URL using the `lt:intercept:response`
 
 ```python
 driver.execute_script("lt:intercept:response", {
-    "url": "https://www.amazon.com",
-    "response": {
-        "status": 200,
-        "headers": {
-            "Content-Type": "application/json",
-            "keyheader": "valueheader"
-        },
-        "body": "{\"keybody\":\"valuebody\"}"
-    }
+"url": "https://www.amazon.com",
+"response": {
+"status": 200,
+"headers": {
+"Content-Type": "application/json",
+"keyheader": "valueheader"
+},
+"body": "{\"keybody\":\"valuebody\"}"
+}
 })
 driver.get("https://www.amazon.com")
 ```
@@ -288,18 +288,18 @@ driver.get("https://www.amazon.com")
 
 ```javascript
 await driver.executeScript("lt:intercept:response", {
-    url: "https://jsonplaceholder.typicode.com/todos/1",
-    response: {
-        status: 200,
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-            id: 999,
-            title: "Custom mocked response",
-            completed: true
-        })
-    }
+url: "https://jsonplaceholder.typicode.com/todos/1",
+response: {
+status: 200,
+headers: {
+"Content-Type": "application/json"
+},
+body: JSON.stringify({
+id: 999,
+title: "Custom mocked response",
+completed: true
+})
+}
 });
 await driver.get("https://jsonplaceholder.typicode.com/todos/1");
 ```
@@ -308,8 +308,8 @@ await driver.get("https://jsonplaceholder.typicode.com/todos/1");
 
 ```json
 {
-    "status": "success",
-    "message": "Mock response configured for the specified URL"
+"status": "success",
+"message": "Mock response configured for the specified URL"
 }
 ```
 
@@ -330,8 +330,8 @@ Inject error responses to test how your application handles failures using the `
 
 ```python
 driver.execute_script("lt:intercept:error", {
-    "url": "https://www.testmuai.com",
-    "error": "TimedOut"
+"url": "https://www.testmuai.com",
+"error": "TimedOut"
 })
 driver.get("https://www.lambdatest.com")
 ```
@@ -340,8 +340,8 @@ driver.get("https://www.lambdatest.com")
 
 ```javascript
 await driver.executeScript("lt:intercept:error", {
-    url: "https://example.com/images/*",
-    error: "Failed"
+url: "https://example.com/images/*",
+error: "Failed"
 });
 await driver.get("https://example.com/images/photo.jpg");
 ```
@@ -350,8 +350,8 @@ await driver.get("https://example.com/images/photo.jpg");
 
 ```json
 {
-    "status": "success",
-    "message": "Error 'TimedOut' configured for the specified URL"
+"status": "success",
+"message": "Error 'TimedOut' configured for the specified URL"
 }
 ```
 
@@ -404,8 +404,8 @@ await driver.get("https://www.wikipedia.org");
 
 ```json
 {
-    "status": "success",
-    "message": "CPU throttled to 4x slowdown."
+"status": "success",
+"message": "CPU throttled to 4x slowdown."
 }
 ```
 
@@ -437,9 +437,9 @@ Alternatively, you can pass a predefined network profile name as a string (e.g.,
 
 ```python
 driver.execute_script("lambda-throttle-network", {
-    "download": 1000,
-    "upload": 750,
-    "latency": 20
+"download": 1000,
+"upload": 750,
+"latency": 20
 })
 driver.get("https://lambdatest.com")
 ```
@@ -448,9 +448,9 @@ driver.get("https://lambdatest.com")
 
 ```javascript
 await driver.executeScript("lambda-throttle-network", {
-    download: 1000,
-    upload: 500,
-    latency: 40
+download: 1000,
+upload: 500,
+latency: 40
 });
 await driver.get("https://www.cnn.com");
 ```
@@ -459,8 +459,8 @@ await driver.get("https://www.cnn.com");
 
 ```json
 {
-    "status": "success",
-    "message": "Network conditions set with 1000 kb/s download, 750 kb/s upload, and 20 ms latency."
+"status": "success",
+"message": "Network conditions set with 1000 kb/s download, 750 kb/s upload, and 20 ms latency."
 }
 ```
 
@@ -516,8 +516,8 @@ The `lt:downloadHAR` method downloads network activity data in HAR (HTTP Archive
 
 ```python
 driver.execute_script("lt:downloadHAR", {
-    "job_id": "123456",
-    "output_file": "network.har"
+"job_id": "123456",
+"output_file": "network.har"
 })
 ```
 
@@ -525,8 +525,8 @@ driver.execute_script("lt:downloadHAR", {
 
 ```javascript
 await driver.executeScript("lt:downloadHAR", {
-    job_id: "123456",
-    output_file: "network.har"
+job_id: "123456",
+output_file: "network.har"
 });
 ```
 
@@ -534,8 +534,8 @@ await driver.executeScript("lt:downloadHAR", {
 
 ```json
 {
-    "status": "success",
-    "message": "HAR file downloaded as 'network.har'."
+"status": "success",
+"message": "HAR file downloaded as 'network.har'."
 }
 ```
 
@@ -660,7 +660,7 @@ The **Re-runs** field in the test summary shows how many times a test has been r
 Use Replay to:
 
 - **Confirm a fix** - re-run a previously failing test after deploying a change.
-- **Identify flaky tests** - run the same test repeatedly to see whether failures are intermittent. For a broader view, see [Flaky Test Detection](https://www.testmuai.com/support/docs/test-intelligence-flakiness-test-detection/).
+- **Identify flaky tests** - run the same test repeatedly to see whether failures are intermittent. For a broader view, see [Flaky Test Detection](/support/docs/test-intelligence-flakiness-test-detection/).
 - **Re-test after an environment change** - verify a test once a dependency or test environment issue is resolved.
 
 ### Reproduce
@@ -728,12 +728,12 @@ While performing assertions on GET requests, if the assertion fails, an Assertio
 
 ```java
 try {
-    // some GET request
-    Assert.assertEquals(ActualValue, ExpectedValue);
+// some GET request
+Assert.assertEquals(ActualValue, ExpectedValue);
 } catch (AssertionError e) {
-    Status = "failed";
-    exceptionCapture.add(e.getMessage());
-    ((JavascriptExecutor) driver).executeScript("lambda-exceptions", exceptionCapture);
+Status = "failed";
+exceptionCapture.add(e.getMessage());
+((JavascriptExecutor) driver).executeScript("lambda-exceptions", exceptionCapture);
 }
 ```
 
@@ -771,70 +771,70 @@ import org.testng.annotations.Test;
 
 public class LambdaException {
 
-    private static RemoteWebDriver driver;
-    private static String Status = "failed";
+private static RemoteWebDriver driver;
+private static String Status = "failed";
 
-    @BeforeSuite
-    public void setup() throws MalformedURLException {
+@BeforeSuite
+public void setup() throws MalformedURLException {
 
-        try {
-            String username = System.getenv("LT_USERNAME");
-            String authkey = System.getenv("LT_ACCESS_KEY");
-            String hub = "https://hub.lambdatest.com/wd/hub";
+try {
+String username = System.getenv("LT_USERNAME");
+String authkey = System.getenv("LT_ACCESS_KEY");
+String hub = "https://hub.lambdatest.com/wd/hub";
 
-            // W3C-compliant capabilities using LT:Options (required by Selenium 4)
-            ChromeOptions browserOptions = new ChromeOptions();
-            browserOptions.setBrowserVersion("latest");
-            browserOptions.setPlatformName("Windows 11");
+// W3C-compliant capabilities using LT:Options (required by Selenium 4)
+ChromeOptions browserOptions = new ChromeOptions();
+browserOptions.setBrowserVersion("latest");
+browserOptions.setPlatformName("Windows 11");
 
-            HashMap<String, Object> ltOptions = new HashMap<>();
-            ltOptions.put("username", username);
-            ltOptions.put("accessKey", authkey);
-            ltOptions.put("build", "LambdaException Demo");
-            ltOptions.put("name", "Test 2");
-            ltOptions.put("network", true);
-            ltOptions.put("visual", true);
-            ltOptions.put("video", true);
-            ltOptions.put("console", true);
-            ltOptions.put("w3c", true);
-            browserOptions.setCapability("LT:Options", ltOptions);
+HashMap<String, Object> ltOptions = new HashMap<>();
+ltOptions.put("username", username);
+ltOptions.put("accessKey", authkey);
+ltOptions.put("build", "LambdaException Demo");
+ltOptions.put("name", "Test 2");
+ltOptions.put("network", true);
+ltOptions.put("visual", true);
+ltOptions.put("video", true);
+ltOptions.put("console", true);
+ltOptions.put("w3c", true);
+browserOptions.setCapability("LT:Options", ltOptions);
 
-            System.out.println("Desired Caps: " + browserOptions);
-            driver = new RemoteWebDriver(new URL(hub), browserOptions);
-        } catch (Exception e) {
-            System.out.println("Session creation failed: " + e);
-        }
-    }
+System.out.println("Desired Caps: " + browserOptions);
+driver = new RemoteWebDriver(new URL(hub), browserOptions);
+} catch (Exception e) {
+System.out.println("Session creation failed: " + e);
+}
+}
 
-    @Test
-    public static void testAssertionError() {
+@Test
+public static void testAssertionError() {
 
-        ArrayList<String> exceptionCapture = new ArrayList<>();
-        try {
-            driver.get("https://www.testmuai.com");
+ArrayList<String> exceptionCapture = new ArrayList<>();
+try {
+driver.get("https://www.testmuai.com");
 
-            // Intentionally wrong (truncated) title so the assertion fails - demo purpose
-            String ExpectedTitle = "Most Powerful Cross Browser Testing Tool Online | LambdaT";
-            String TitleValue = driver.getTitle();
-            if (TitleValue.equals(ExpectedTitle)) {
-                Status = "passed";
-            }
+// Intentionally wrong (truncated) title so the assertion fails - demo purpose
+String ExpectedTitle = "Most Powerful Cross Browser Testing Tool Online | LambdaT";
+String TitleValue = driver.getTitle();
+if (TitleValue.equals(ExpectedTitle)) {
+Status = "passed";
+}
 
-            Assert.assertEquals(TitleValue, ExpectedTitle);
-        } catch (AssertionError e) {
-            Status = "failed";
-            exceptionCapture.add(e.getMessage());
-            ((JavascriptExecutor) driver).executeScript("lambda-exceptions", exceptionCapture);
-        }
-    }
+Assert.assertEquals(TitleValue, ExpectedTitle);
+} catch (AssertionError e) {
+Status = "failed";
+exceptionCapture.add(e.getMessage());
+((JavascriptExecutor) driver).executeScript("lambda-exceptions", exceptionCapture);
+}
+}
 
-    @AfterSuite
-    public void tearDown() {
-        if (driver != null) {
-            driver.executeScript("lambda-status=" + Status);
-            driver.quit();
-        }
-    }
+@AfterSuite
+public void tearDown() {
+if (driver != null) {
+driver.executeScript("lambda-status=" + Status);
+driver.quit();
+}
+}
 
 }
 ```
@@ -867,72 +867,72 @@ import org.testng.annotations.Test;
 
 public class LambdaException {
 
-    private static RemoteWebDriver driver;
-    private static String Status = "failed";
+private static RemoteWebDriver driver;
+private static String Status = "failed";
 
-    @BeforeSuite
-    public void setup() throws MalformedURLException {
+@BeforeSuite
+public void setup() throws MalformedURLException {
 
-        try {
-            String username = System.getenv("LT_USERNAME");
-            String authkey = System.getenv("LT_ACCESS_KEY");
-            String hub = "https://hub.lambdatest.com/wd/hub";
+try {
+String username = System.getenv("LT_USERNAME");
+String authkey = System.getenv("LT_ACCESS_KEY");
+String hub = "https://hub.lambdatest.com/wd/hub";
 
-            // W3C-compliant capabilities using LT:Options (required by Selenium 4)
-            ChromeOptions browserOptions = new ChromeOptions();
-            browserOptions.setBrowserVersion("latest");
-            browserOptions.setPlatformName("Windows 11");
+// W3C-compliant capabilities using LT:Options (required by Selenium 4)
+ChromeOptions browserOptions = new ChromeOptions();
+browserOptions.setBrowserVersion("latest");
+browserOptions.setPlatformName("Windows 11");
 
-            HashMap<String, Object> ltOptions = new HashMap<>();
-            ltOptions.put("username", username);
-            ltOptions.put("accessKey", authkey);
-            ltOptions.put("build", "LambdaException Demo");
-            ltOptions.put("name", "Print StackTrace");
-            ltOptions.put("network", true);
-            ltOptions.put("visual", true);
-            ltOptions.put("video", true);
-            ltOptions.put("console", true);
-            ltOptions.put("w3c", true);
-            browserOptions.setCapability("LT:Options", ltOptions);
+HashMap<String, Object> ltOptions = new HashMap<>();
+ltOptions.put("username", username);
+ltOptions.put("accessKey", authkey);
+ltOptions.put("build", "LambdaException Demo");
+ltOptions.put("name", "Print StackTrace");
+ltOptions.put("network", true);
+ltOptions.put("visual", true);
+ltOptions.put("video", true);
+ltOptions.put("console", true);
+ltOptions.put("w3c", true);
+browserOptions.setCapability("LT:Options", ltOptions);
 
-            System.out.println("Desired Caps: " + browserOptions);
-            driver = new RemoteWebDriver(new URL(hub), browserOptions);
-        } catch (Exception e) {
-            System.out.println("Session creation failed: " + e);
-        }
-    }
+System.out.println("Desired Caps: " + browserOptions);
+driver = new RemoteWebDriver(new URL(hub), browserOptions);
+} catch (Exception e) {
+System.out.println("Session creation failed: " + e);
+}
+}
 
-    @Test
-    public static void testAssertionError() {
+@Test
+public static void testAssertionError() {
 
-        ArrayList<String> exceptionCapture = new ArrayList<>();
-        try {
-            driver.get("https://www.testmuai.com");
-            String TitleValue = driver.getTitle();
-            // Intentionally wrong (truncated) title so the assertion fails - demo purpose
-            String ExpectedTitle = "Most Powerful Cross Browser Testing Tool Online | LambdaT";
-            if (TitleValue.equals(ExpectedTitle)) {
-                Status = "passed";
-            }
-            Assert.assertEquals(TitleValue, ExpectedTitle);
-        } catch (AssertionError e) {
-            Status = "failed";
-            StringWriter sw = new StringWriter();
-            PrintWriter pw = new PrintWriter(sw);
-            e.printStackTrace(pw);
-            String sStackTrace = sw.toString();
-            exceptionCapture.add(sStackTrace);
-            ((JavascriptExecutor) driver).executeScript("lambda-exceptions", exceptionCapture);
-        }
-    }
+ArrayList<String> exceptionCapture = new ArrayList<>();
+try {
+driver.get("https://www.testmuai.com");
+String TitleValue = driver.getTitle();
+// Intentionally wrong (truncated) title so the assertion fails - demo purpose
+String ExpectedTitle = "Most Powerful Cross Browser Testing Tool Online | LambdaT";
+if (TitleValue.equals(ExpectedTitle)) {
+Status = "passed";
+}
+Assert.assertEquals(TitleValue, ExpectedTitle);
+} catch (AssertionError e) {
+Status = "failed";
+StringWriter sw = new StringWriter();
+PrintWriter pw = new PrintWriter(sw);
+e.printStackTrace(pw);
+String sStackTrace = sw.toString();
+exceptionCapture.add(sStackTrace);
+((JavascriptExecutor) driver).executeScript("lambda-exceptions", exceptionCapture);
+}
+}
 
-    @AfterSuite
-    public void tearDown() {
-        if (driver != null) {
-            driver.executeScript("lambda-status=" + Status);
-            driver.quit();
-        }
-    }
+@AfterSuite
+public void tearDown() {
+if (driver != null) {
+driver.executeScript("lambda-status=" + Status);
+driver.quit();
+}
+}
 
 }
 ```
@@ -943,41 +943,41 @@ Below is the full StackTrace printed on the TestMu AI platform from the above sc
 
 ```text
 java.lang.AssertionError: expected [Most Powerful Cross Browser Testing Tool Online | LambdaT] but found [TestMu AI (formerly LambdaTest) | Agentic AI Testing Cloud] at
- org.testng.Assert.fail(Assert.java:99) at
- org.testng.Assert.failNotEquals(Assert.java:1037) at
- org.testng.Assert.assertEqualsImpl(Assert.java:140) at
- org.testng.Assert.assertEquals(Assert.java:122) at
- org.testng.Assert.assertEquals(Assert.java:629) at
- org.testng.Assert.assertEquals(Assert.java:639) at
- com.lambdatest.LambdaException.testAssertionError(LambdaException.java:66) at
- java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) at
- java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:64) at
- java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) at
- java.base/java.lang.reflect.Method.invoke(Method.java:564) at
- org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:132) at
- org.testng.internal.TestInvoker.invokeMethod(TestInvoker.java:599) at
- org.testng.internal.TestInvoker.invokeTestMethod(TestInvoker.java:174) at
- org.testng.internal.MethodRunner.runInSequence(MethodRunner.java:46) at
- org.testng.internal.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:822) at
- org.testng.internal.TestInvoker.invokeTestMethods(TestInvoker.java:147) at
- org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:146) at
- org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:128) at
- java.base/java.util.ArrayList.forEach(ArrayList.java:1511) at
- org.testng.TestRunner.privateRun(TestRunner.java:764) at
- org.testng.TestRunner.run(TestRunner.java:585) at
- org.testng.SuiteRunner.runTest(SuiteRunner.java:384) at
- org.testng.SuiteRunner.runSequentially(SuiteRunner.java:378) at
- org.testng.SuiteRunner.privateRun(SuiteRunner.java:337) at
- org.testng.SuiteRunner.run(SuiteRunner.java:286) at
- org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:53) at
- org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:96) at
- org.testng.TestNG.runSuitesSequentially(TestNG.java:1218) at
- org.testng.TestNG.runSuitesLocally(TestNG.java:1140) at
- org.testng.TestNG.runSuites(TestNG.java:1069) at
- org.testng.TestNG.run(TestNG.java:1037) at
- org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115) at
- org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:251) at
- org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:77)
+org.testng.Assert.fail(Assert.java:99) at
+org.testng.Assert.failNotEquals(Assert.java:1037) at
+org.testng.Assert.assertEqualsImpl(Assert.java:140) at
+org.testng.Assert.assertEquals(Assert.java:122) at
+org.testng.Assert.assertEquals(Assert.java:629) at
+org.testng.Assert.assertEquals(Assert.java:639) at
+com.lambdatest.LambdaException.testAssertionError(LambdaException.java:66) at
+java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) at
+java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:64) at
+java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) at
+java.base/java.lang.reflect.Method.invoke(Method.java:564) at
+org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:132) at
+org.testng.internal.TestInvoker.invokeMethod(TestInvoker.java:599) at
+org.testng.internal.TestInvoker.invokeTestMethod(TestInvoker.java:174) at
+org.testng.internal.MethodRunner.runInSequence(MethodRunner.java:46) at
+org.testng.internal.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:822) at
+org.testng.internal.TestInvoker.invokeTestMethods(TestInvoker.java:147) at
+org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:146) at
+org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:128) at
+java.base/java.util.ArrayList.forEach(ArrayList.java:1511) at
+org.testng.TestRunner.privateRun(TestRunner.java:764) at
+org.testng.TestRunner.run(TestRunner.java:585) at
+org.testng.SuiteRunner.runTest(SuiteRunner.java:384) at
+org.testng.SuiteRunner.runSequentially(SuiteRunner.java:378) at
+org.testng.SuiteRunner.privateRun(SuiteRunner.java:337) at
+org.testng.SuiteRunner.run(SuiteRunner.java:286) at
+org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:53) at
+org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:96) at
+org.testng.TestNG.runSuitesSequentially(TestNG.java:1218) at
+org.testng.TestNG.runSuitesLocally(TestNG.java:1140) at
+org.testng.TestNG.runSuites(TestNG.java:1069) at
+org.testng.TestNG.run(TestNG.java:1037) at
+org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115) at
+org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:251) at
+org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:77)
 ```
 
 That’s it! You can now easily handle and manage exceptions using the Lambda Exceptions feature. If you still have any doubt, please feel free to reach out to us via **24/7 chat support** or by mailing to us on [support@testmuai.com](mailto:support@testmuai.com). Happy testing! 🙂
@@ -986,6 +986,6 @@ That’s it! You can now easily handle and manage exceptions using the Lambda Ex
 
 Continue with these related guides:
 
-- [Error Messages](https://www.testmuai.com/support/docs/error-messages/)
-- [Performance Tips](https://www.testmuai.com/support/docs/performance-tips/)
-- [Selenium Automation Capabilities](https://www.testmuai.com/support/docs/selenium-automation-capabilities/)
+- [Error Messages](/support/docs/error-messages/)
+- [Performance Tips](/support/docs/performance-tips/)
+- [Selenium Automation Capabilities](/support/docs/selenium-automation-capabilities/)

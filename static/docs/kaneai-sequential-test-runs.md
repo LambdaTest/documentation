@@ -14,7 +14,7 @@ Sequential test runs let you execute dependent test cases in a specific order. U
 
 ### Step 1: Enable Sequential Execution
 
-Create a test run and add your test cases following the standard [test run setup](https://www.testmuai.com/support/docs/kaneai-hyperexecute-test-run-execution/). After adding the test cases, enable the **Execute instances sequentially** toggle.
+Create a test run and add your test cases following the standard [test run setup](/support/docs/kaneai-hyperexecute-test-run-execution/). After adding the test cases, enable the **Execute instances sequentially** toggle.
 
 Once enabled, you can arrange the test cases in the order you want them to execute. The test cases listed will be executed in this sequence for each configuration assigned.
 
@@ -69,6 +69,6 @@ Save and execute the test run. The test instances will run one after another in 
 
 ## Related Guides
 
-- [Execute Test Runs on HyperExecute](https://www.testmuai.com/support/docs/kaneai-hyperexecute-test-run-execution/): Standard test run creation and execution
-- [Scheduled Test Runs](https://www.testmuai.com/support/docs/kaneai-scheduled-test-runs/): Automate test run scheduling
-- [Test Run Configurations](https://www.testmuai.com/support/docs/test-runs-configurations/): Manage browser and device configurations
+- [Execute Test Runs on HyperExecute](/support/docs/kaneai-hyperexecute-test-run-execution/): Standard test run creation and execution
+- [Scheduled Test Runs](/support/docs/kaneai-scheduled-test-runs/): Automate test run scheduling
+- [Test Run Configurations](/support/docs/test-runs-configurations/): Manage browser and device configurations

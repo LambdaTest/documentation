@@ -60,23 +60,23 @@ Upload your **Android TV** application (.ipa file) to the TestMu AI servers usin
 In your automation script, set up the **platform capability** to specify that you are testing on an Android TV device.
 
 ```java
-  DesiredCapabilities capabilities = new DesiredCapabilities();
-  HashMap<String, Object> ltOptions = new HashMap<String, Object>();
+DesiredCapabilities capabilities = new DesiredCapabilities();
+HashMap<String, Object> ltOptions = new HashMap<String, Object>();
 
-  ltOptions.put("build", "Android TV Demo");
-  ltOptions.put("name", "Android TV Demo");
-  ltOptions.put("deviceName", "Nvidia Shield TV");
-  ltOptions.put("platformVersion", "11");
-  ltOptions.put("platformName", "androidtv");
-  ltOptions.put("isRealMobile", true);
-  ltOptions.put("privateCloud", true);
-  ltOptions.put("w3c", true);
-  ltOptions.put("automationName", "UiAutomator2");
-  ltOptions.put("app", "lt://APP_ID");
-  /* Optional Capability */
-  /* ltOptions.put("appPackage", "org.smarttube.stable"); */
+ltOptions.put("build", "Android TV Demo");
+ltOptions.put("name", "Android TV Demo");
+ltOptions.put("deviceName", "Nvidia Shield TV");
+ltOptions.put("platformVersion", "11");
+ltOptions.put("platformName", "androidtv");
+ltOptions.put("isRealMobile", true);
+ltOptions.put("privateCloud", true);
+ltOptions.put("w3c", true);
+ltOptions.put("automationName", "UiAutomator2");
+ltOptions.put("app", "lt://APP_ID");
+/* Optional Capability */
+/* ltOptions.put("appPackage", "org.smarttube.stable"); */
 
-  capabilities.setCapability("LT:Options", ltOptions);
+capabilities.setCapability("LT:Options", ltOptions);
 ```
 
 What each Android TV capability in the block above does:
@@ -132,6 +132,6 @@ driver.press_keycode(4)   # KEYCODE_BACK: go back one screen
 
 ## Additional Links
 
-- [Advanced Configuration for Capabilities](https://www.testmuai.com/support/docs/desired-capabilities-in-appium/)
-- [How to test locally hosted apps](https://www.testmuai.com/support/docs/testing-locally-hosted-pages/)
-- [How to integrate TestMu AI with CI/CD](https://www.testmuai.com/support/docs/integrations-with-ci-cd-tools/)
+- [Advanced Configuration for Capabilities](/support/docs/desired-capabilities-in-appium/)
+- [How to test locally hosted apps](/support/docs/testing-locally-hosted-pages/)
+- [How to integrate TestMu AI with CI/CD](/support/docs/integrations-with-ci-cd-tools/)

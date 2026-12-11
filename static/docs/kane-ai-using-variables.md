@@ -25,7 +25,7 @@ Global variables are accessible across multiple test cases within the entire org
 ### Environment Variables
 Environment variables are variables that are typically set for a specific environment (e.g., staging, production). They are useful for managing values like URLs, or credentials that differ based on the environment in which the tests are being executed. Using environment variables you can execute your test on multiple environments easily, and you can [select the environment for an authoring session](#select-an-environment-for-an-authoring-session) before it starts. More details about environments are added below.
 
-For passwords, tokens, and other sensitive values that differ by environment, use [environment secrets](https://www.testmuai.com/support/docs/kane-ai-secrets/#environment-secrets) instead. They switch with the environment in the same way, but their values are encrypted and masked.
+For passwords, tokens, and other sensitive values that differ by environment, use [environment secrets](/support/docs/kane-ai-secrets/#environment-secrets) instead. They switch with the environment in the same way, but their values are encrypted and masked.
 
 ## How to create & edit variables
 Variables can be created using the following three methods:
@@ -74,7 +74,7 @@ While reviewing a Manual Interaction step, you can replace any hard-coded value 
 - Existing secrets cannot be reused from the Convert as popover. The Secret tab only exposes the **`+` Create Secret** action. This is enforced for security, so a fresh secret must be created each time one is assigned to a Manual Interaction step.
 - This is only supported for `Click` and `Type` Commands
 
-For details on secrets and parameters, see [KaneAI Secrets](https://www.testmuai.com/support/docs/kane-ai-secrets/) and [KaneAI Parameters](https://www.testmuai.com/support/docs/kane-ai-using-parameters/).
+For details on secrets and parameters, see [KaneAI Secrets](/support/docs/kane-ai-secrets/) and [KaneAI Parameters](/support/docs/kane-ai-using-parameters/).
 
 ## How to leverage variables during authoring
 Variables can be used to enhance your test cases, making them more dynamic.
@@ -117,7 +117,7 @@ The persist check option becomes available only when you change a variable's sco
 ## Environments
 
 ### What are Environments?
-Environments in KaneAI refer to the different configurations under which the tests are executed. Environments typically represent different stages of deployment (e.g., development, staging, production). Each environment can have its own set of variables and [secrets](https://www.testmuai.com/support/docs/kane-ai-secrets/#environment-secrets) tailored to the respective deployment scenario.
+Environments in KaneAI refer to the different configurations under which the tests are executed. Environments typically represent different stages of deployment (e.g., development, staging, production). Each environment can have its own set of variables and [secrets](/support/docs/kane-ai-secrets/#environment-secrets) tailored to the respective deployment scenario.
 
 ### Select an Environment for an Authoring Session
 
@@ -159,17 +159,17 @@ If you import a module that uses environment variables into a session without an
 
 You can also choose the environment before KaneAI starts authoring from:
 
-- **Create and Automate** when [generating test cases with AI](https://www.testmuai.com/support/docs/generate-test-cases-with-ai/).
+- **Create and Automate** when [generating test cases with AI](/support/docs/generate-test-cases-with-ai/).
 - **Bulk Automate**, when automating several manual test cases at once.
-- **Automate with KaneAI** on a [manual test case](https://www.testmuai.com/support/docs/manual-test-case-creation/).
+- **Automate with KaneAI** on a [manual test case](/support/docs/manual-test-case-creation/).
 
-To use environment variables in manual test cases and modules, see [Variables, Parameters, and Secrets in Manual Test Cases and Modules](https://www.testmuai.com/support/docs/test-manager-variables-parameters-secrets/).
+To use environment variables in manual test cases and modules, see [Variables, Parameters, and Secrets in Manual Test Cases and Modules](/support/docs/test-manager-variables-parameters-secrets/).
 
 #### Your last choice is remembered
 
 When you save or close a session, KaneAI stores the environment you used on the test case, including an environment you chose during the session. The next time you open the test for authoring, that environment is pre-selected.
 
-The environment is also saved with the test case's [advanced settings](https://www.testmuai.com/support/docs/kaneai-advanced-settings/). Changes to it are shown in the test case's version history.
+The environment is also saved with the test case's [advanced settings](/support/docs/kaneai-advanced-settings/). Changes to it are shown in the test case's version history.
 
 Sessions started from [Kane CLI](https://www.testmuai.com/docs/kane-cli-introduction) do not support environment selection yet. They use the environment of the first step that references an `{{environment.X}}` variable. Environment secrets (`{{secrets.env.X}}`) are not supported in tests authored or replayed locally with Kane CLI.
 
@@ -182,7 +182,7 @@ While executing a test run or scheduling one, you can choose which environment t
 #### Leveraging API
 You can pass environment name programmatically when initiating test runs via the API. This allows you to automate the execution of tests in different environments without manual intervention. For instance,
 
-* Before running the command, replace `<Base64Auth>` with your Base64-encoded TestMu AI credentials and `YOUR_TEST_RUN_ID` with the relevant test run ID.
+* Before running the command, replace `` with your Base64-encoded TestMu AI credentials and `YOUR_TEST_RUN_ID` with the relevant test run ID.
 * To find the optional `environment_id`, click your desired environment. In the resulting URL, use the value of the `envId` parameter as the `environment_id`.
 * For example, if the URL contains `envId=4133`, use **4133** as the environment_id.
 
@@ -191,9 +191,9 @@ curl --location 'https://test-manager-api.lambdatest.com/api/atm/v1/hyperexecute
 --header 'Content-Type: application/json' \
 --header 'Authorization: Basic <Base64Auth>' \
 --data '{
-    "test_run_id": "<YOUR_TEST_RUN_ID>",
-    "concurrency": 1,
-    "environment_id": <Environment_ID> #Optional
+"test_run_id": "<YOUR_TEST_RUN_ID>",
+"concurrency": 1,
+"environment_id": <Environment_ID> #Optional
 ```
 
 This will run the test case in the environment associated with the specified environment Id.

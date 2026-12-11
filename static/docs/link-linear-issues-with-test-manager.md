@@ -6,7 +6,7 @@ Test Manager connects your testing work to the issues your team already tracks i
 
 ### Before you begin
 
-- Integrate Linear with your TestMu AI account. Follow the steps in [Linear App Integration](https://www.testmuai.com/support/docs/linear-app-integration/).
+- Integrate Linear with your TestMu AI account. Follow the steps in [Linear App Integration](/support/docs/linear-app-integration/).
 - Until Linear is connected, it cannot be selected as a source in the link dialog. The dialog shows the connection state of each tracker.
 - Searching and linking are limited to the Linear projects you selected during setup. Issues from any other project are not returned.
 
@@ -30,7 +30,7 @@ Requirements and defects are currently in slow rollout. To get early access, rai
 Once the integration is complete, follow these steps to link a requirement to your test cases or test runs:
 
 1. Open the **Issues** tab of a test case and click **Link requirement**. On a test run, open its **Issues** tab and click **Link requirement to run**.
-> Note: To link a defect on a test instance or a step, see [Track Bugs and Issues in Test Runs](https://www.testmuai.com/support/docs/track-issues-in-test-runs/).
+> Note: To link a defect on a test instance or a step, see [Track Bugs and Issues in Test Runs](/support/docs/track-issues-in-test-runs/).
 
 2. Select **Linear** as the source, enter the Linear issue key or URL in the input field, and click **Link requirement**.
 

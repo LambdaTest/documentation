@@ -2,6 +2,118 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
+\n\n\n```rb title=\"This is a sample for your configuration for Ruby to ignore by Class\"\noptions = {\n            ignoreDOM: {\n                class: [\"Class-1\", \"Class-2\"],\n            }\n        }\ndriver.navigate.to 'Required URL'\nLambdaTest::Selenium::Driver.smartui_snapshot(driver, \"Screenshot Name\", options)"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Code sample 11",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "text": "\n<\/TabItem>\n\n\n\n```rb title=\"This is a sample for your configuration for Ruby to ignore by CSS Selector\"\noptions = {\n            ignoreDOM: {\n                cssSelector: [\"CSS-Selector-1\", \"CSS-Selector-2\"],\n            }\n        }\ndriver.navigate.to 'Required URL'\nLambdaTest::Selenium::Driver.smartui_snapshot(driver, \"Screenshot Name\", options)"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Code sample 12",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "text": "\n<\/TabItem>\n\n\n```rb title=\"This is a sample for your configuration for Ruby to select by Class\"\noptions = {\n            selectDOM: {\n                class: [\"Class-1\", \"Class-2\"],\n            }\n        }\ndriver.navigate.to 'Required URL'\nLambdaTest::Selenium::Driver.smartui_snapshot(driver, \"Screenshot Name\", options)"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Code sample 13",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "text": "\n<\/TabItem>\n\n\n\n```rb title=\"This is a sample for your webhook configuration for Ruby to select by CSS Selector\"\noptions = {\n            selectDOM: {\n                cssSelector: [\"CSS-Selector-1\", \"CSS-Selector-2\"],\n            }\n        }\ndriver.navigate.to 'Required URL'\nLambdaTest::Selenium::Driver.smartui_snapshot(driver, \"Screenshot Name\", options)"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "For capturing the screenshot of a specific element",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "text": "\n<\/TabItem>\n\n\n```rb title=\"This is a sample for your configuration for Ruby to capture an element by Class\"\noptions = {\n      element: {\n          class: 'Required Class',\n      }\n  }\ndriver.navigate.to 'Required URL'\nLambdaTest::Selenium::Driver.smartui_snapshot(driver, \"Screenshot Name\", options)"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Code sample 15",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "text": "\n<\/TabItem>\n\n\n\n```rb title=\"This is a sample for your webhook configuration for Ruby to capture an element by CSS Selector\"\noptions = {\n      element: {\n          cssSelector: 'Required CSS Selector',\n      }\n  }\ndriver.navigate.to 'Required URL'\nLambdaTest::Selenium::Driver.smartui_snapshot(driver, \"Screenshot Name\", options)"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Now scroll to the top",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "text": "\n## Best Practices\n\n\n\n\n**Screenshot Naming**\n\n- Use descriptive, consistent names for screenshots\n- Include page/component name in screenshot names\n- Avoid special characters that might cause issues\n- Use consistent naming conventions across your test suite\n\n**Example:**\n```ruby\nLambdaTest::Selenium::Driver.smartui_snapshot(driver, \"HomePage-Header\")\nLambdaTest::Selenium::Driver.smartui_snapshot(driver, \"ProductPage-MainContent\")"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Best Practices",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Ruby",
+        "text": "require 'selenium-webdriver'\n\ndriver.navigate.to 'https://example.com'\nwait = Selenium::WebDriver::Wait.new(timeout: 10)\nwait.until { driver.find_element(id: 'main-content') }\nLambdaTest::Selenium::Driver.smartui_snapshot(driver, \"Page Loaded\")"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Verify PROJECT_TOKEN is set correctly",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Shell",
+        "text": "   echo $PROJECT_TOKEN"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Verify SmartUI CLI is installed",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Shell",
+        "text": "   npx smartui --version"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Add explicit waits before screenshots",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Ruby",
+        "text": "   wait = Selenium::WebDriver::Wait.new(timeout: 10)\n   wait.until { driver.find_element(id: 'content') }\n   wait.until { driver.find_element(css: '.main-content').displayed? }"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Enable JavaScript in configuration",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "JSON",
+        "text": "   {\n     \"enableJavaScript\": true\n   }"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Try different port if default is in use",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Shell",
+        "text": "   npx smartui exec -P 5000 -- "
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Clear gem cache",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Shell",
+        "text": "   gem cleanup"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Check Ruby version compatibility",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Shell",
+        "text": "   ruby --version"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Update Gemfile with specific version",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Ruby",
+        "text": "   gem 'lambdatest-selenium-driver', '~> 1.0'"
+      }
+    ],
+    "dateModified": "2026-09-09T19:10:37+05:30"
+  }) }}
+/>
+
 = v4.x.x, upgrade your Node.js version to v20.3 or above.",
           "url": "https://www.testmuai.com/support/docs/smartui-selenium-ruby-sdk/#step-2-install-the-dependencies"
         },
@@ -113,37 +225,37 @@ Once, the configuration file will be created, you will be seeing the default con
 
 ```json title="/smartui-sdk-project/.smartui.json"
 {
-  "web": {
-    "browsers": [
-      "chrome",
-      "firefox",
-      "safari",
-      "edge"
-    ],
-    "viewports": [
-      [
-        1920
-      ],
-      [
-        1366
-      ],
-      [
-        1028
-      ]
-    ] // Full Page screenshots are captured by default for web viewports
-  },
-  "mobile": {
-    "devices": [
-      "iPhone 14",  //iPhone 14 viewport
-      "Galaxy S24"  //Galaxy S24 viewport
-    ],
-    "fullPage": true, //Full Page is true by default for mobile viewports
-    "orientation": "portrait" //Change to "landscape" for landscape snapshot
-  },
-  "waitForTimeout": 1000, //Optional (Should only be used in case lazy-loading/async components are present)
-  "waitForPageRender": 50000, //Optional (Should only be used in case of websites which take more than 30s to load)
-  "enableJavaScript": false, //Enable javascript for all the screenshots of the project
-  "allowedHostnames": [] //Additional hostnames to capture assets from
+"web": {
+"browsers": [
+"chrome",
+"firefox",
+"safari",
+"edge"
+],
+"viewports": [
+[
+1920
+],
+[
+1366
+],
+[
+1028
+]
+] // Full Page screenshots are captured by default for web viewports
+},
+"mobile": {
+"devices": [
+"iPhone 14",  //iPhone 14 viewport
+"Galaxy S24"  //Galaxy S24 viewport
+],
+"fullPage": true, //Full Page is true by default for mobile viewports
+"orientation": "portrait" //Change to "landscape" for landscape snapshot
+},
+"waitForTimeout": 1000, //Optional (Should only be used in case lazy-loading/async components are present)
+"waitForPageRender": 50000, //Optional (Should only be used in case of websites which take more than 30s to load)
+"enableJavaScript": false, //Enable javascript for all the screenshots of the project
+"allowedHostnames": [] //Additional hostnames to capture assets from
 }
 ```
 **Advanced options in SmartUI configuration**
@@ -200,80 +312,80 @@ When conducting visual tests, you may encounter scenarios where certain elements
 
 ```rb title="This is a sample for your configuration for Ruby to ignore by" ID"
 options = {
-            ignoreDOM: {
-                id: ["ID-1", "ID-2"],
-            }
-        }
+ignoreDOM: {
+id: ["ID-1", "ID-2"],
+}
+}
 driver.navigate.to 'Required URL'
 LambdaTest::Selenium::Driver.smartui_snapshot(driver, "Screenshot Name", options)
 ```
 
 ```rb title="This is a sample for your configuration for Ruby to ignore by" Class"
 options = {
-            ignoreDOM: {
-                class: ["Class-1", "Class-2"],
-            }
-        }
+ignoreDOM: {
+class: ["Class-1", "Class-2"],
+}
+}
 driver.navigate.to 'Required URL'
 LambdaTest::Selenium::Driver.smartui_snapshot(driver, "Screenshot Name", options)
 ```
 
 ```rb title="This is a sample for your configuration for Ruby to ignore by" XPath"
 options = {
-            ignoreDOM: {
-                xpath: ["Xpath-1", "Xpath-2"],
-            }
-        }
+ignoreDOM: {
+xpath: ["Xpath-1", "Xpath-2"],
+}
+}
 driver.navigate.to 'Required URL'
 LambdaTest::Selenium::Driver.smartui_snapshot(driver, "Screenshot Name", options)
 ```
 
 ```rb title="This is a sample for your configuration for Ruby to ignore by CSS" Selector"
 options = {
-            ignoreDOM: {
-                cssSelector: ["CSS-Selector-1", "CSS-Selector-2"],
-            }
-        }
+ignoreDOM: {
+cssSelector: ["CSS-Selector-1", "CSS-Selector-2"],
+}
+}
 driver.navigate.to 'Required URL'
 LambdaTest::Selenium::Driver.smartui_snapshot(driver, "Screenshot Name", options)
 ```
 
 ```rb title="This is a sample for your configuration for Ruby to select by" ID."
 options = {
-            selectDOM: {
-                id: ["ID-1", "ID-2"],
-            }
-        }
+selectDOM: {
+id: ["ID-1", "ID-2"],
+}
+}
 driver.navigate.to 'Required URL'
 LambdaTest::Selenium::Driver.smartui_snapshot(driver, "Screenshot Name", options)
 ```
 
 ```rb title="This is a sample for your configuration for Ruby to select by" Class"
 options = {
-            selectDOM: {
-                class: ["Class-1", "Class-2"],
-            }
-        }
+selectDOM: {
+class: ["Class-1", "Class-2"],
+}
+}
 driver.navigate.to 'Required URL'
 LambdaTest::Selenium::Driver.smartui_snapshot(driver, "Screenshot Name", options)
 ```
 
 ```rb title="This is a sample for your configuration for Ruby to select by" XPath"
 options = {
-            selectDOM: {
-                xpath: ["Xpath-1", "Xpath-2"],
-            }
-        }
+selectDOM: {
+xpath: ["Xpath-1", "Xpath-2"],
+}
+}
 driver.navigate.to 'Required URL'
 LambdaTest::Selenium::Driver.smartui_snapshot(driver, "Screenshot Name", options)
 ```
 
 ```rb title="This is a sample for your webhook configuration for Ruby to select by CSS" Selector"
 options = {
-            selectDOM: {
-                cssSelector: ["CSS-Selector-1", "CSS-Selector-2"],
-            }
-        }
+selectDOM: {
+cssSelector: ["CSS-Selector-1", "CSS-Selector-2"],
+}
+}
 driver.navigate.to 'Required URL'
 LambdaTest::Selenium::Driver.smartui_snapshot(driver, "Screenshot Name", options)
 ```
@@ -284,40 +396,40 @@ You can capture screenshots of targeted elements by leveraging various locator m
 
 ```rb title="This is a sample for your configuration for Ruby to capture an element by" ID."
 options = {
-      element: {
-          id: 'Required ID',
-      }
-  }
+element: {
+id: 'Required ID',
+}
+}
 driver.navigate.to 'Required URL'
 LambdaTest::Selenium::Driver.smartui_snapshot(driver, "Screenshot Name", options)
 ```
 
 ```rb title="This is a sample for your configuration for Ruby to capture an element by" Class"
 options = {
-      element: {
-          class: 'Required Class',
-      }
-  }
+element: {
+class: 'Required Class',
+}
+}
 driver.navigate.to 'Required URL'
 LambdaTest::Selenium::Driver.smartui_snapshot(driver, "Screenshot Name", options)
 ```
 
 ```rb title="This is a sample for your configuration for Ruby to capture an element by" XPath"
 options = {
-      element: {
-          xpath: 'Required Xpath',
-      }
-  }
+element: {
+xpath: 'Required Xpath',
+}
+}
 driver.navigate.to 'Required URL'
 LambdaTest::Selenium::Driver.smartui_snapshot(driver, "Screenshot Name", options)
 ```
 
 ```rb title="This is a sample for your webhook configuration for Ruby to capture an element by CSS" Selector"
 options = {
-      element: {
-          cssSelector: 'Required CSS Selector',
-      }
-  }
+element: {
+cssSelector: 'Required CSS Selector',
+}
+}
 driver.navigate.to 'Required URL'
 LambdaTest::Selenium::Driver.smartui_snapshot(driver, "Screenshot Name", options)
 ```
@@ -331,35 +443,35 @@ require 'selenium-webdriver'
 require 'lambdatest/selenium/driver'
 
 def quick_scroll_to_bottom(driver, last_page_wait)
-  height = driver.execute_script("return document.body.scrollHeight")
-  height_of_page = height.to_i
-  size = 200
-  no_of_loop = height_of_page / size
+height = driver.execute_script("return document.body.scrollHeight")
+height_of_page = height.to_i
+size = 200
+no_of_loop = height_of_page / size
 
-  (1..no_of_loop).each do |i|
-    driver.execute_script("window.scrollTo(#{(i - 1) * size}, #{i * size})")
-    sleep 1
-    if i == no_of_loop
-      driver.execute_script("window.scrollTo(#{i * size}, #{height_of_page})")
-      sleep last_page_wait / 1000.0
-    end
-  end
+(1..no_of_loop).each do |i|
+driver.execute_script("window.scrollTo(#{(i - 1) * size}, #{i * size})")
+sleep 1
+if i == no_of_loop
+driver.execute_script("window.scrollTo(#{i * size}, #{height_of_page})")
+sleep last_page_wait / 1000.0
+end
+end
 
-  # Now scroll to the top
-  driver.execute_script("window.scrollTo(0,0)")
-  sleep 10 # Wait for 10 seconds
-  puts "Scroll Completed"
+# Now scroll to the top
+driver.execute_script("window.scrollTo(0,0)")
+sleep 10 # Wait for 10 seconds
+puts "Scroll Completed"
 rescue => e
-  puts "Got some errors: #{e}"
+puts "Got some errors: #{e}"
 end
 
 driver = Selenium::WebDriver.for :chrome
 begin
-  driver.get("Required URL")
-  quick_scroll_to_bottom(driver, 100) # Use wait time accordingly
-  LambdaTest::Selenium::Driver.smartui_snapshot(driver, "Screenshot Name")
+driver.get("Required URL")
+quick_scroll_to_bottom(driver, 100) # Use wait time accordingly
+LambdaTest::Selenium::Driver.smartui_snapshot(driver, "Screenshot Name")
 ensure
-  driver.quit
+driver.quit
 end
 
 ```
@@ -478,7 +590,7 @@ wait.until { driver.find_element(css: '.main-content').displayed? }
 2. Enable JavaScript in configuration:
 ```json
 {
-  enableJavaScript": true
+enableJavaScript": true
 }
 ```
 
@@ -550,18 +662,18 @@ gem 'lambdatest-selenium-driver', '~"> 1.0'
 
 If you encounter issues not covered here:
 
-- Review the [Comprehensive Troubleshooting Guide](https://www.testmuai.com/support/docs/smartui-troubleshooting-guide) for detailed solutions
-- Check [SmartUI Configuration Options](https://www.testmuai.com/support/docs/smartui-sdk-config-options) documentation
-- See [Handling Dynamic Data](https://www.testmuai.com/support/docs/smartui-handle-dynamic-data) for dynamic content issues
+- Review the [Comprehensive Troubleshooting Guide](/support/docs/smartui-troubleshooting-guide) for detailed solutions
+- Check [SmartUI Configuration Options](/support/docs/smartui-sdk-config-options) documentation
+- See [Handling Dynamic Data](/support/docs/smartui-handle-dynamic-data) for dynamic content issues
 - Visit [TestMu AI Support](https://www.testmuai.com/support/docs/) for additional resources
 - Contact support at support@testmuai.com or use [24/7 Chat Support](https://www.testmuai.com/support/docs/)
 
 ## Additional Resources
 
-- [Comprehensive Troubleshooting Guide](https://www.testmuai.com/support/docs/smartui-troubleshooting-guide)
-- [SmartUI Configuration Options](https://www.testmuai.com/support/docs/smartui-sdk-config-options)
-- [Handling Dynamic Data](https://www.testmuai.com/support/docs/smartui-handle-dynamic-data)
-- [Handling Lazy Loading](https://www.testmuai.com/support/docs/smartui-handle-lazy-loading)
-- [Baseline Management](https://www.testmuai.com/support/docs/smartui-baseline-management)
-- [Running Your First Project](https://www.testmuai.com/support/docs/smartui-running-your-first-project)
+- [Comprehensive Troubleshooting Guide](/support/docs/smartui-troubleshooting-guide)
+- [SmartUI Configuration Options](/support/docs/smartui-sdk-config-options)
+- [Handling Dynamic Data](/support/docs/smartui-handle-dynamic-data)
+- [Handling Lazy Loading](/support/docs/smartui-handle-lazy-loading)
+- [Baseline Management](/support/docs/smartui-baseline-management)
+- [Running Your First Project](/support/docs/smartui-running-your-first-project)
 - [SmartUI API Documentation](https://www.testmuai.com/support/api-doc/)

@@ -6,10 +6,10 @@ This documentation will guide you step-by-step to execute the SmartUI tests on t
 
 ## Prerequisites
 
-- Your lambdatest [Username and Access key](https://www.testmuai.com/support/docs/hyperexecute-how-to-get-my-username-and-access-key/)
-- [HyperExecute CLI](https://www.testmuai.com/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/) in order to initiate a test execution Job .
+- Your lambdatest [Username and Access key](/support/docs/hyperexecute-how-to-get-my-username-and-access-key/)
+- [HyperExecute CLI](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/) in order to initiate a test execution Job .
 - Setup the Environment Variable
-- [HyperExecute YAML](https://www.testmuai.com/support/docs/hyperexecute-yaml-version0.2/) file which contains all the necessary instructions.
+- [HyperExecute YAML](/support/docs/hyperexecute-yaml-version0.2/) file which contains all the necessary instructions.
 - To run SmartUI tests, you need to have a **Baseline Image** and a **Comparison** image. A baseline image is the reference image with which you want to compare. You can either upload this image from your computer or take a screenshot from your browser.
 
 ## Step 1: Setup your Project
@@ -60,26 +60,26 @@ Here **'my-image'** is the name of the image which will be rendered on the Dashb
 
 ```bash
 cypressOps:
-    Build: "test_01"
-    Tags: ["smart-ui", "hyperexecute", "cypress"]
-    BuildTags: ["t1"]
-    smartUICaps:
-    # highlight-next-line
-        smartUIProjectName: <Enter your Project Name>
-        smartUIOptions:
-            output:
-                errorColor:
-                    red: 0
-                    green: 200
-                    blue: 0
-                errorType: flat,
-                transparency: 1,
-                largeImageThreshold: 100,
-                useCrossOrigin: false,
-                outputDiff: true
-            scaleToSameSize: true,
-            ignore: antialiasing
-        SmartUIBaseline: true
+Build: "test_01"
+Tags: ["smart-ui", "hyperexecute", "cypress"]
+BuildTags: ["t1"]
+smartUICaps:
+# highlight-next-line
+smartUIProjectName: <Enter your Project Name>
+smartUIOptions:
+output:
+errorColor:
+red: 0
+green: 200
+blue: 0
+errorType: flat,
+transparency: 1,
+largeImageThreshold: 100,
+useCrossOrigin: false,
+outputDiff: true
+scaleToSameSize: true,
+ignore: antialiasing
+SmartUIBaseline: true
 ```
 
 ## Step 3: Execute your Project and Compare the Results

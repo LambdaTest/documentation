@@ -34,10 +34,10 @@ browserOptions.BrowserVersion = "latest";
 
 var ltOptions = new Dictionary<string, object>
 {
-    { "username", LT_USERNAME },
-    { "accessKey", LT_ACCESS_KEY },
-    { "project", "Demo LT" },
-    { "w3c", true }
+{ "username", LT_USERNAME },
+{ "accessKey", LT_ACCESS_KEY },
+{ "project", "Demo LT" },
+{ "w3c", true }
 };
 browserOptions.AddAdditionalOption("LT:Options", ltOptions);
 ```
@@ -50,7 +50,7 @@ Use the [Capabilities Generator](https://www.testmuai.com/capabilities-generator
 
 Each tab lists the framework-specific pieces. Clone the matching repo (it contains the full, ready-to-run project), then build and run.
 
-NUnit runs with `dotnet test` on Windows, macOS and Linux. It needs the [.NET SDK](https://dotnet.microsoft.com/download) 8 or newer.
+NUnit runs from the Visual Studio Test Explorer, or from the CLI on Linux/macOS.
 
 1. Clone the [sample GitHub project](https://github.com/LambdaTest/CSharp-NUnit-Selenium):
 
@@ -68,14 +68,14 @@ browserOptions.BrowserVersion = "latest";
 
 var ltOptions = new Dictionary<string, object>
 {
-    { "build", "NUnit Build" },
-    { "name", "NUnit Test" },
-    { "w3c", true }
+{ "build", "NUnit Build" },
+{ "name", "NUnit Test" },
+{ "w3c", true }
 };
 browserOptions.AddAdditionalOption("LT:Options", ltOptions);
 ```
 
-3. Run the test:
+3. Build the solution, then run in the Test Explorer, or on Linux/macOS:
 
 ```bash
 dotnet test
@@ -101,9 +101,9 @@ browserOptions.BrowserVersion = "latest";
 
 var ltOptions = new Dictionary<string, object>
 {
-    { "build", "MSTest Build" },
-    { "name", "MSTest Test" },
-    { "w3c", true }
+{ "build", "MSTest Build" },
+{ "name", "MSTest Test" },
+{ "w3c", true }
 };
 browserOptions.AddAdditionalOption("LT:Options", ltOptions);
 ```
@@ -137,9 +137,9 @@ browserOptions.BrowserVersion = "latest";
 
 var ltOptions = new Dictionary<string, object>
 {
-    { "build", "SpecFlow Build" },
-    { "name", "SpecFlow Test" },
-    { "w3c", true }
+{ "build", "SpecFlow Build" },
+{ "name", "SpecFlow Test" },
+{ "w3c", true }
 };
 browserOptions.AddAdditionalOption("LT:Options", ltOptions);
 ```
@@ -161,23 +161,23 @@ cd CSharp-xUnit-Selenium
 
 ```json title="config.json"
 {
-  "server": "hub.lambdatest.com",
-  "user": "LT_USERNAME",
-  "key": "LT_ACCESS_KEY",
-  "capabilities": {
-    "lt:options": {
-      "buildName": "xunit build",
-      "sessionName": "lambdatest xunit sample test",
-      "visual": "true",
-      "plugin": "xunit:sample"
-    }
-  },
-  "environments": [
-    { "browserName": "chrome" },
-    { "browserName": "firefox" },
-    { "browserName": "safari" }
-  ],
-  "TunnelOptions": { "tunnel": false }
+"server": "hub.lambdatest.com",
+"user": "LT_USERNAME",
+"key": "LT_ACCESS_KEY",
+"capabilities": {
+"lt:options": {
+"buildName": "xunit build",
+"sessionName": "lambdatest xunit sample test",
+"visual": "true",
+"plugin": "xunit:sample"
+}
+},
+"environments": [
+{ "browserName": "chrome" },
+{ "browserName": "firefox" },
+{ "browserName": "safari" }
+],
+"TunnelOptions": { "tunnel": false }
 }
 ```
 
@@ -217,13 +217,13 @@ Your test results appear on the TestMu AI Automation Dashboard.
 
 Your test results, including video, network logs, and command-by-command execution, appear on the [TestMu AI Automation Dashboard](https://www.testmuai.com/login/?redirectTo=https://automation.lambdatest.com/build).
 
-**Next steps:** If this is your first run, walk through [running your first Selenium test](https://www.testmuai.com/support/docs/testmu-running-your-first-selenium-test/) end to end. From there, explore the full set of [Selenium automation capabilities](https://www.testmuai.com/support/docs/selenium-automation-capabilities/) you can pass to the grid, learn how to [debug your Selenium tests](https://www.testmuai.com/support/docs/debugging-options/), and organize and [filter your Selenium tests](https://www.testmuai.com/support/docs/filter-your-selenium-tests/) as your suite grows.
+**Next steps:** If this is your first run, walk through [running your first Selenium test](/support/docs/testmu-running-your-first-selenium-test/) end to end. From there, explore the full set of [Selenium automation capabilities](/support/docs/selenium-automation-capabilities/) you can pass to the grid, learn how to [debug your Selenium tests](/support/docs/debugging-options/), and organize and [filter your Selenium tests](/support/docs/filter-your-selenium-tests/) as your suite grows.
 
 ## Next Steps
 
 Continue with these related guides:
 
-- [Running Your First Selenium Test](https://www.testmuai.com/support/docs/testmu-running-your-first-selenium-test/)
-- [Selenium Automation Capabilities](https://www.testmuai.com/support/docs/selenium-automation-capabilities/)
-- [Debugging Options](https://www.testmuai.com/support/docs/debugging-options/)
-- [Filter Your Selenium Tests](https://www.testmuai.com/support/docs/filter-your-selenium-tests/)
+- [Running Your First Selenium Test](/support/docs/testmu-running-your-first-selenium-test/)
+- [Selenium Automation Capabilities](/support/docs/selenium-automation-capabilities/)
+- [Debugging Options](/support/docs/debugging-options/)
+- [Filter Your Selenium Tests](/support/docs/filter-your-selenium-tests/)

@@ -2,6 +2,15 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
+-\n        print('Hello world') // provide your python script or command to run your test scripts\n\n  - task: Lambdatest.lambda-azure-pipeline-extention.stopLambdaTunnel-task.stoptunnel@1\n    displayName: LambdaTest Stop Tunnel\n  - task: Lambdatest.lambda-azure-pipeline-extention.showResults-task.LambdatestResults@1\n    displayName: Lambdatest Results\n..."
+      }
+    ],
+    "dateModified": "2026-06-02T12:20:54+05:30"
+  }) }}
+/>
+
+# Integrate TestMu AI Extension With Azure Pipelines
+
 Azure Pipelines, by Microsoft, is a feature of Azure DevOps. It helps to automatically build, test, and deploy your projects, with Continuous Integration or CI, upon various production environments. So your Selenium automation test scripts can run successfully on Azure Pipeline. However, sometimes running your scripts can be a bit tedious. This is where the TestMu AI plugin can be used in the Azure Pipeline to ease the workflow and automate the tests. TestMu AI allows you to perform live interactive and automated cross-browser testing on 3000+ real browsers and operating systems online.
 
 Check TestMu AI Extension On Azure DevOps Marketplace
@@ -129,37 +138,37 @@ To setup your azure pipeline using TestMu AI Azure Pipeline Extension, you can r
 
 ```
 resources:
-  repositories:
-  - repository: self
-    type: git
-    ref: refs/heads/main
+repositories:
+- repository: self
+type: git
+ref: refs/heads/main
 jobs:
 - job: Job_1
-  displayName: Agent job 1
-  pool:
-    vmImage: windows-2019
-  steps:
-  - checkout: self
-    clean: true
-    fetchTags: false
-  - task: Lambdatest.lambda-azure-pipeline-extention.configuration-task.configuration@1
-    displayName: LambdaTest configuration setup
-    inputs:
-      connection: 'connect endpoint'  // provide your connection name
-      isTunnelActivate: true
-      isAppAutomate: false // set true if you want to run your app automate test scripts
+displayName: Agent job 1
+pool:
+vmImage: windows-2019
+steps:
+- checkout: self
+clean: true
+fetchTags: false
+- task: Lambdatest.lambda-azure-pipeline-extention.configuration-task.configuration@1
+displayName: LambdaTest configuration setup
+inputs:
+connection: 'connect endpoint'  // provide your connection name
+isTunnelActivate: true
+isAppAutomate: false // set true if you want to run your app automate test scripts
 
-  - task: PythonScript@0
-    displayName: Run a Python script
-    inputs:
-      scriptSource: inline
-      script: >-
-        print('Hello world') // provide your python script or command to run your test scripts
+- task: PythonScript@0
+displayName: Run a Python script
+inputs:
+scriptSource: inline
+script: >-
+print('Hello world') // provide your python script or command to run your test scripts
 
-  - task: Lambdatest.lambda-azure-pipeline-extention.stopLambdaTunnel-task.stoptunnel@1
-    displayName: LambdaTest Stop Tunnel
-  - task: Lambdatest.lambda-azure-pipeline-extention.showResults-task.LambdatestResults@1
-    displayName: Lambdatest Results
+- task: Lambdatest.lambda-azure-pipeline-extention.stopLambdaTunnel-task.stoptunnel@1
+displayName: LambdaTest Stop Tunnel
+- task: Lambdatest.lambda-azure-pipeline-extention.showResults-task.LambdatestResults@1
+displayName: Lambdatest Results
 ...
 ```
 Also you may use the YAMl assistant to add your tasks in the pipeline YAML file

@@ -21,8 +21,8 @@ Use App Scanner when you want to **inspect** Android or iOS app screens interact
 3. **Launch the session** and wait until the app is installed and foregrounded.
 4. **Navigate critical journeys** (onboarding, login, checkout, settings). After each major screen stabilizes, trigger the **scan** action the UI provides.
 5. **Review issues** in the side panel or overlay, open each item to see rule text, element context, and suggested remediation where available.
-6. **Save or end** the session so results appear under Accessibility **Reports** for dashboard analysis ([Navigating the Dashboard](https://www.testmuai.com/support/docs/accessibility-testing-navigating-dashboard/)).
-7. Optional: run a **[Screen Reader](https://www.testmuai.com/support/docs/screen-reader-on-accessibility/)** pass on the same build for manual confirmation.
+6. **Save or end** the session so results appear under Accessibility **Reports** for dashboard analysis ([Navigating the Dashboard](/support/docs/accessibility-testing-navigating-dashboard/)).
+7. Optional: run a **[Screen Reader](/support/docs/screen-reader-on-accessibility/)** pass on the same build for manual confirmation.
 
 ## Typical workflow (summary)
 
@@ -34,11 +34,11 @@ Use App Scanner when you want to **inspect** Android or iOS app screens interact
 
 ## Product boundary
 
-App Scanner is a manual mobile-app workflow. If you are running Appium code, use [Native App Automation Appium (Overview)](https://www.testmuai.com/support/docs/accessibility-native-app-automation-test/). If you are authoring the flow in KaneAI, use [Mobile App Accessibility Testing](https://www.testmuai.com/support/docs/kaneai-mobile-app-accessibility/).
+App Scanner is a manual mobile-app workflow. If you are running Appium code, use [Native App Automation Appium (Overview)](/support/docs/accessibility-native-app-automation-test/). If you are authoring the flow in KaneAI, use [Mobile App Accessibility Testing](/support/docs/kaneai-mobile-app-accessibility/).
 
 ## Related docs
 
-- [Scan Configurations for Mobile App Accessibility (Manual)](https://www.testmuai.com/support/docs/accessibility-app-scanner-scan-configurations/)
-- [Native App Automation Appium (Overview)](https://www.testmuai.com/support/docs/accessibility-native-app-automation-test/)
-- [Mobile App Accessibility Testing](https://www.testmuai.com/support/docs/kaneai-mobile-app-accessibility/)
-- [Tag Support for Accessibility Scans](https://www.testmuai.com/support/docs/accessibility-tag-support/)
+- [Scan Configurations for Mobile App Accessibility (Manual)](/support/docs/accessibility-app-scanner-scan-configurations/)
+- [Native App Automation Appium (Overview)](/support/docs/accessibility-native-app-automation-test/)
+- [Mobile App Accessibility Testing](/support/docs/kaneai-mobile-app-accessibility/)
+- [Tag Support for Accessibility Scans](/support/docs/accessibility-tag-support/)

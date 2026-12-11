@@ -86,8 +86,8 @@ The skill ships as a small set of Markdown files that the assistant reads to bui
 playwright-skill/
 ├── SKILL.md
 └── reference/
-    ├── playbook.md
-    └── advanced-patterns.md
+├── playbook.md
+└── advanced-patterns.md
 ```
 
 | Section | Details |
@@ -109,7 +109,7 @@ Pick your language to see which skill applies and where its dedicated doc lives.
 
 | Language | Agent Skill | Documentation |
 |----------|------------|---------------|
-| TypeScript (default) | [playwright-skill](https://github.com/LambdaTest/agent-skills/tree/main/playwright-skill) | [TypeScript with Playwright](https://www.testmuai.com/support/docs/typescript-with-playwright/) |
+| TypeScript (default) | [playwright-skill](https://github.com/LambdaTest/agent-skills/tree/main/playwright-skill) | [TypeScript with Playwright](/support/docs/typescript-with-playwright/) |
 | JavaScript | [playwright-skill](https://github.com/LambdaTest/agent-skills/tree/main/playwright-skill) | [JavaScript with Playwright](/docs/javascript-with-playwright/) |
 | Java | [playwright-skill](https://github.com/LambdaTest/agent-skills/tree/main/playwright-skill) | [Java with Playwright](/docs/java-with-playwright/) |
 | Python | [playwright-skill](https://github.com/LambdaTest/agent-skills/tree/main/playwright-skill) | [Python with Playwright](/docs/python-with-playwright/) |
@@ -143,6 +143,6 @@ The skill installs into any of the AI coding tools below. Copy it into the insta
 
 Continue with the guides below to run, scale, and configure Playwright tests on TestMu AI.
 
-- [Run your first Playwright test on the cloud grid](https://www.testmuai.com/support/docs/playwright-testing/) walks through connecting Playwright to TestMu AI from scratch.
-- [Run Playwright tests with the TestMu AI SDK](https://www.testmuai.com/support/docs/playwright-testing/#run-tests-with-the-sdk) runs your existing suite with no code changes.
-- [Configure Playwright capabilities](https://www.testmuai.com/support/docs/playwright-test-execution-setup/) sets browser, OS, and cloud options for your runs.
+- [Run your first Playwright test on the cloud grid](/support/docs/playwright-testing/) walks through connecting Playwright to TestMu AI from scratch.
+- [Run Playwright tests with the TestMu AI SDK](/support/docs/playwright-testing/#run-tests-with-the-sdk) runs your existing suite with no code changes.
+- [Configure Playwright capabilities](/support/docs/playwright-test-execution-setup/) sets browser, OS, and cloud options for your runs.

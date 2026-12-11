@@ -12,7 +12,7 @@ Smart Comments enables real-time collaboration on SmartUI visual test results. A
 - **Draft Comments**: Auto-saved drafts persist across the session
 - **Comment History**: All comments are retained and searchable
 
-> Need help with other SmartUI features? Jump to the [SmartUI Troubleshooting Guide](https://www.testmuai.com/support/docs/smartui-troubleshooting-guide/).
+> Need help with other SmartUI features? Jump to the [SmartUI Troubleshooting Guide](/support/docs/smartui-troubleshooting-guide/).
 
 ## Where Comments Appear
 
@@ -85,7 +85,7 @@ Add comments when moving screenshots to baseline:
 Add comments when performing bulk operations (multiselect):
 
 **Steps:**
-1. Select multiple screenshots using [multiselect](https://www.testmuai.com/support/docs/smartui-multiselect-bulkops/)
+1. Select multiple screenshots using [multiselect](/support/docs/smartui-multiselect-bulkops/)
 2. Choose your bulk action (Approve, Reject, Move to Baseline)
 3. Add an optional comment in the comment box
 4. Confirm the action
@@ -271,7 +271,7 @@ Comments are specific to each screenshot variant (viewport + browser combination
 - Add comments when performing bulk approve/reject operations
 - Explain the reasoning for bulk actions
 - Use bulk comments to document batch approvals or rejections
-- Combine with [multiselect](https://www.testmuai.com/support/docs/smartui-multiselect-bulkops/) for efficient workflows
+- Combine with [multiselect](/support/docs/smartui-multiselect-bulkops/) for efficient workflows
 
 **Manage Drafts**
 
@@ -360,7 +360,7 @@ Comments are specific to each screenshot variant (viewport + browser combination
 
 **Scenario:** Approving multiple screenshots with a bulk comment.
 
-1. Use [multiselect](https://www.testmuai.com/support/docs/smartui-multiselect-bulkops/) to select multiple screenshots
+1. Use [multiselect](/support/docs/smartui-multiselect-bulkops/) to select multiple screenshots
 2. Click **Approve** in the toolbar
 3. Add a comment: "All screenshots approved after design system update"
 4. Confirm the bulk approval
@@ -403,5 +403,5 @@ The following features are planned for future releases:
 
 ## Next Steps
 
-- Learn about [SmartUI Multiselect & Bulk Operations](https://www.testmuai.com/support/docs/smartui-multiselect-bulkops/) to combine comments with bulk actions
-- Check the [SmartUI Troubleshooting Guide](https://www.testmuai.com/support/docs/smartui-troubleshooting-guide/) for common issues
+- Learn about [SmartUI Multiselect & Bulk Operations](/support/docs/smartui-multiselect-bulkops/) to combine comments with bulk actions
+- Check the [SmartUI Troubleshooting Guide](/support/docs/smartui-troubleshooting-guide/) for common issues

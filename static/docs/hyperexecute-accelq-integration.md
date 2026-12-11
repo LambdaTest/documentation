@@ -11,13 +11,13 @@ ACCELQ is the most powerful software testing tool to achieve Codeless test autom
 ### Prerequisites
 
 - Sample scripts in ACCELQ
-- Ensure that you have integrated [ACCELQ with TestMu AI](https://www.testmuai.com/support/docs/accelq-integration/) Cloud Selenium Grid
+- Ensure that you have integrated [ACCELQ with TestMu AI](/support/docs/accelq-integration/) Cloud Selenium Grid
 - Parameters- accelq url, userId, apiKey, tenant code, Job Id
 - Agent.properties file for you configured agent with TestMu AI
 
 ### Steps to Integrate
 
-**Step 1:** Copy your local `agent.properties` file from `<directory path>` to root folder of your HyperExecute project.
+**Step 1:** Copy your local `agent.properties` file from `` to root folder of your HyperExecute project.
 
 **Step 2:** Update your YAML file with your account credentials.
 
@@ -43,8 +43,8 @@ ACCELQ is the most powerful software testing tool to achieve Codeless test autom
 ### Agent.properties file
 Agent.property file is a type of file that gets generated when you configures the agents from the ACCELQ to the TestMu AI.
 
-- You can configure your [TestMu AI from ACCELQ Agent Dashboard](https://www.testmuai.com/support/docs/accelq-integration/#integrating--from-accelq-agent-dashboard)
-- You can also find the same at the location `(ACCELQAgent/AgentInstances/<agent folder>/agent.properties)` in your local system.
+- You can configure your [TestMu AI from ACCELQ Agent Dashboard](/support/docs/accelq-integration/#integrating--from-accelq-agent-dashboard)
+- You can also find the same at the location `(ACCELQAgent/AgentInstances//agent.properties)` in your local system.
 
 #### Sample File
 
@@ -189,13 +189,13 @@ runson: win
 concurrency: 1
 
 pre:
-  - move agent.properties C:\Users\ltuser.ghtestVM\Downloads\acc_installer_win\ACCELQAgent\AgentInstances\agent\agent.properties #move your agent file to hyperex machines agent folder
-  - acc start # start accelq agent on hyperexecute machines
+- move agent.properties C:\Users\ltuser.ghtestVM\Downloads\acc_installer_win\ACCELQAgent\AgentInstances\agent\agent.properties #move your agent file to hyperex machines agent folder
+- acc start # start accelq agent on hyperexecute machines
 
 testDiscovery:
-  type: raw
-  mode: remote
-  command: echo test
+type: raw
+mode: remote
+command: echo test
 
 testRunnerCommand: node $env:ACCELQ --url "https://poc.accelq.io" --userID "<Accelq UserID>" --apiKey "<Accelq API Key>" --tenantCode "poc" --jobID "<Accelq jobID>"; C:\Users\ltuser.ghtestVM\Downloads\acc_installer_win\ACCELQAgent\Dashboard\AQAgentControllerShutdown.exe;
 ```
@@ -211,19 +211,19 @@ testSuiteStep: 150
 runson: win
 
 matrix:
-  jobID: ["<jobID 1>","<jobID 2>"]
-  agent: [hyper1\agent.properties,hyper2\agent.properties]
+jobID: ["<jobID 1>","<jobID 2>"]
+agent: [hyper1\agent.properties,hyper2\agent.properties]
 
 exclusionMatrix:
-  - jobID: ['<jobID 1>']
-    agent: [hyper2\agent.properties]
-  - jobID: ['<jobID 2>']
-    agent: [hyper1\agent.properties]
+- jobID: ['<jobID 1>']
+agent: [hyper2\agent.properties]
+- jobID: ['<jobID 2>']
+agent: [hyper1\agent.properties]
 
 pre:
-  - move agent.properties C:\Users\ltuser.ghtestVM\Downloads\acc_installer_win\ACCELQAgent\AgentInstances\agent\agent.properties #move your agent file to hyperex machines agent folder
-  - acc start # start accelq agent on hyperexecute machines
+- move agent.properties C:\Users\ltuser.ghtestVM\Downloads\acc_installer_win\ACCELQAgent\AgentInstances\agent\agent.properties #move your agent file to hyperex machines agent folder
+- acc start # start accelq agent on hyperexecute machines
 
 testSuites:
-  - node $env:ACCELQ --url "" --userID "" --apiKey "" --tenantCode "poc" --jobID $jobID;
+- node $env:ACCELQ --url "" --userID "" --apiKey "" --tenantCode "poc" --jobID $jobID;
 ```

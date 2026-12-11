@@ -2,6 +2,34 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
+setTimeout(resolve, 1000));\n\n        // Update position\n        currentPosition += scrollStep;\n\n        // Recalculate total height (in case of infinite scroll)\n        let newHeight = await driver.executeScript(\"return document.body.scrollHeight\");\n        if (newHeight > totalHeight) {\n          totalHeight = newHeight;\n        }\n      }\n\n      // Scroll back to top\n      await driver.executeScript(\"window.scrollTo(0, 0)\");\n\n      // Final wait for any remaining content\n      await new Promise(resolve => setTimeout(resolve, 2000));\n    }\n\n    // Scroll to load all lazy content\n    await scrollToLoadLazyContent();\n\n    // Take snapshot\n    await smartuiSnapshot(driver, \"Lazy Loaded Page\");\n\n  } finally {\n    await driver.quit();\n  }\n})();"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Java (Selenium) Example",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Java",
+        "text": "\npublic void handleLazyLoading(WebDriver driver) throws InterruptedException {\n    driver.get(\"https://example.com\");\n\n    JavascriptExecutor js = (JavascriptExecutor) driver;\n\n    // Get total page height\n    Long totalHeight = (Long) js.executeScript(\"return document.body.scrollHeight\");\n    Long viewportHeight = (Long) js.executeScript(\"return window.innerHeight\");\n\n    int scrollStep = 500;\n    long currentPosition = 0;\n\n    // Scroll through the page\n    while (currentPosition < totalHeight) {\n        js.executeScript(\"window.scrollTo(0, \" + currentPosition + \")\");\n        Thread.sleep(1000); // Wait for lazy content\n\n        currentPosition += scrollStep;\n\n        // Recalculate height for infinite scroll\n        Long newHeight = (Long) js.executeScript(\"return document.body.scrollHeight\");\n        if (newHeight > totalHeight) {\n            totalHeight = newHeight;\n        }\n    }\n\n    // Scroll back to top\n    js.executeScript(\"window.scrollTo(0, 0)\");\n    Thread.sleep(2000);\n\n    // Take snapshot\n    SmartUISnapshot.smartuiSnapshot(driver, \"Lazy Loaded Page\");\n}"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Python (Selenium) Example",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Python",
+        "text": "from selenium import webdriver\nfrom selenium.webdriver.common.by import By\nfrom lambdatest import smartui_snapshot\nimport time\n\ndriver = webdriver.Chrome()\ndriver.get(\"https://example.com\")\n\ndef scroll_to_load_lazy_content(driver):\n    # Get total page height\n    total_height = driver.execute_script(\"return document.body.scrollHeight\")\n    viewport_height = driver.execute_script(\"return window.innerHeight\")\n\n    scroll_step = 500\n    current_position = 0\n\n    # Scroll through the page\n    while current_position < total_height:\n        driver.execute_script(f\"window.scrollTo(0, {current_position})\")\n        time.sleep(1)  # Wait for lazy content\n\n        current_position += scroll_step\n\n        # Recalculate height for infinite scroll\n        new_height = driver.execute_script(\"return document.body.scrollHeight\")\n        if new_height > total_height:\n            total_height = new_height\n\n    # Scroll back to top\n    driver.execute_script(\"window.scrollTo(0, 0)\")\n    time.sleep(2)\n\n# Scroll to load all lazy content\nscroll_to_load_lazy_content(driver)\n\n# Take snapshot\nsmartui_snapshot(driver, \"Lazy Loaded Page\")"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "JavaScript Example",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "JavaScript",
+        "text": "const { Builder, By, until } = require('selenium-webdriver');\nconst { smartuiSnapshot } = require('@lambdatest/selenium-driver');\n\nlet driver = await new Builder().forBrowser(\"chrome\").build();\nawait driver.get(\"https://example.com\");\n\n// Wait for lazy-loaded images to load\nawait driver.wait(until.elementsLocated(By.css('img[data-src]')), 10000);\n\n// Trigger lazy loading by scrolling\nlet images = await driver.findElements(By.css('img[data-src]'));\nfor (let img of images) {\n    await driver.executeScript(\"arguments[0].scrollIntoView(true);\", img);\n    await driver.sleep(500);\n}\n\n// Wait for images to actually load\nawait driver.sleep(3000);\n\nawait smartuiSnapshot(driver, \"Lazy Loaded Images\");"
+      }
+    ],
+    "dateModified": "2026-07-22T20:15:59+05:30"
+  }) }}
+/>
+
 ## What is Lazy Loading?
 
 Lazy loading is a web performance optimization technique where content (images, videos, or other elements) is loaded only when it's about to enter the viewport or when the user scrolls near it. While this improves page load performance, it can cause issues in visual regression testing because elements may not be loaded when the snapshot is captured.
@@ -29,11 +57,11 @@ Add `waitForTimeout` to your `.smartui.json` file:
 
 ```json
 {
-  "web": {
-    "browsers": ["chrome"],
-    "viewports": [[1920, 1080]]
-  },
-  "waitForTimeout": 3000
+"web": {
+"browsers": ["chrome"],
+"viewports": [[1920, 1080]]
+},
+"waitForTimeout": 3000
 }
 ```
 
@@ -63,54 +91,54 @@ const { Builder, By, until } = require('selenium-webdriver');
 const { smartuiSnapshot } = require('@lambdatest/selenium-driver');
 
 (async function example() {
-  let driver = await new Builder().forBrowser("chrome").build();
+let driver = await new Builder().forBrowser("chrome").build();
 
-  try {
-    await driver.get("https://example.com");
+try {
+await driver.get("https://example.com");
 
-    // Function to scroll through the entire page
-    async function scrollToLoadLazyContent() {
-      // Get the total page height
-      let totalHeight = await driver.executeScript("return document.body.scrollHeight");
-      let viewportHeight = await driver.executeScript("return window.innerHeight");
+// Function to scroll through the entire page
+async function scrollToLoadLazyContent() {
+// Get the total page height
+let totalHeight = await driver.executeScript("return document.body.scrollHeight");
+let viewportHeight = await driver.executeScript("return window.innerHeight");
 
-      // Scroll in increments
-      let scrollStep = 500;
-      let currentPosition = 0;
+// Scroll in increments
+let scrollStep = 500;
+let currentPosition = 0;
 
-      while (currentPosition < totalHeight) {
-        // Scroll down
-        await driver.executeScript(`window.scrollTo(0, ${currentPosition})`);
+while (currentPosition < totalHeight) {
+// Scroll down
+await driver.executeScript(`window.scrollTo(0, ${currentPosition})`);
 
-        // Wait for lazy content to load
-        await new Promise(resolve => setTimeout(resolve, 1000));
+// Wait for lazy content to load
+await new Promise(resolve => setTimeout(resolve, 1000));
 
-        // Update position
-        currentPosition += scrollStep;
+// Update position
+currentPosition += scrollStep;
 
-        // Recalculate total height (in case of infinite scroll)
-        let newHeight = await driver.executeScript("return document.body.scrollHeight");
-        if (newHeight > totalHeight) {
-          totalHeight = newHeight;
-        }
-      }
+// Recalculate total height (in case of infinite scroll)
+let newHeight = await driver.executeScript("return document.body.scrollHeight");
+if (newHeight > totalHeight) {
+totalHeight = newHeight;
+}
+}
 
-      // Scroll back to top
-      await driver.executeScript("window.scrollTo(0, 0)");
+// Scroll back to top
+await driver.executeScript("window.scrollTo(0, 0)");
 
-      // Final wait for any remaining content
-      await new Promise(resolve => setTimeout(resolve, 2000));
-    }
+// Final wait for any remaining content
+await new Promise(resolve => setTimeout(resolve, 2000));
+}
 
-    // Scroll to load all lazy content
-    await scrollToLoadLazyContent();
+// Scroll to load all lazy content
+await scrollToLoadLazyContent();
 
-    // Take snapshot
-    await smartuiSnapshot(driver, "Lazy Loaded Page");
+// Take snapshot
+await smartuiSnapshot(driver, "Lazy Loaded Page");
 
-  } finally {
-    await driver.quit();
-  }
+} finally {
+await driver.quit();
+}
 })();
 ```
 
@@ -119,37 +147,37 @@ const { smartuiSnapshot } = require('@lambdatest/selenium-driver');
 ```java
 
 public void handleLazyLoading(WebDriver driver) throws InterruptedException {
-    driver.get("https://example.com");
+driver.get("https://example.com");
 
-    JavascriptExecutor js = (JavascriptExecutor) driver;
+JavascriptExecutor js = (JavascriptExecutor) driver;
 
-    // Get total page height
-    Long totalHeight = (Long) js.executeScript("return document.body.scrollHeight");
-    Long viewportHeight = (Long) js.executeScript("return window.innerHeight");
+// Get total page height
+Long totalHeight = (Long) js.executeScript("return document.body.scrollHeight");
+Long viewportHeight = (Long) js.executeScript("return window.innerHeight");
 
-    int scrollStep = 500;
-    long currentPosition = 0;
+int scrollStep = 500;
+long currentPosition = 0;
 
-    // Scroll through the page
-    while (currentPosition < totalHeight) {
-        js.executeScript("window.scrollTo(0, " + currentPosition + ")");
-        Thread.sleep(1000); // Wait for lazy content
+// Scroll through the page
+while (currentPosition < totalHeight) {
+js.executeScript("window.scrollTo(0, " + currentPosition + ")");
+Thread.sleep(1000); // Wait for lazy content
 
-        currentPosition += scrollStep;
+currentPosition += scrollStep;
 
-        // Recalculate height for infinite scroll
-        Long newHeight = (Long) js.executeScript("return document.body.scrollHeight");
-        if (newHeight > totalHeight) {
-            totalHeight = newHeight;
-        }
-    }
+// Recalculate height for infinite scroll
+Long newHeight = (Long) js.executeScript("return document.body.scrollHeight");
+if (newHeight > totalHeight) {
+totalHeight = newHeight;
+}
+}
 
-    // Scroll back to top
-    js.executeScript("window.scrollTo(0, 0)");
-    Thread.sleep(2000);
+// Scroll back to top
+js.executeScript("window.scrollTo(0, 0)");
+Thread.sleep(2000);
 
-    // Take snapshot
-    SmartUISnapshot.smartuiSnapshot(driver, "Lazy Loaded Page");
+// Take snapshot
+SmartUISnapshot.smartuiSnapshot(driver, "Lazy Loaded Page");
 }
 ```
 
@@ -165,28 +193,28 @@ driver = webdriver.Chrome()
 driver.get("https://example.com")
 
 def scroll_to_load_lazy_content(driver):
-    # Get total page height
-    total_height = driver.execute_script("return document.body.scrollHeight")
-    viewport_height = driver.execute_script("return window.innerHeight")
+# Get total page height
+total_height = driver.execute_script("return document.body.scrollHeight")
+viewport_height = driver.execute_script("return window.innerHeight")
 
-    scroll_step = 500
-    current_position = 0
+scroll_step = 500
+current_position = 0
 
-    # Scroll through the page
-    while current_position < total_height:
-        driver.execute_script(f"window.scrollTo(0, {current_position})")
-        time.sleep(1)  # Wait for lazy content
+# Scroll through the page
+while current_position < total_height:
+driver.execute_script(f"window.scrollTo(0, {current_position})")
+time.sleep(1)  # Wait for lazy content
 
-        current_position += scroll_step
+current_position += scroll_step
 
-        # Recalculate height for infinite scroll
-        new_height = driver.execute_script("return document.body.scrollHeight")
-        if new_height > total_height:
-            total_height = new_height
+# Recalculate height for infinite scroll
+new_height = driver.execute_script("return document.body.scrollHeight")
+if new_height > total_height:
+total_height = new_height
 
-    # Scroll back to top
-    driver.execute_script("window.scrollTo(0, 0)")
-    time.sleep(2)
+# Scroll back to top
+driver.execute_script("window.scrollTo(0, 0)")
+time.sleep(2)
 
 # Scroll to load all lazy content
 scroll_to_load_lazy_content(driver)
@@ -214,8 +242,8 @@ await driver.wait(until.elementsLocated(By.css('img[data-src]')), 10000);
 // Trigger lazy loading by scrolling
 let images = await driver.findElements(By.css('img[data-src]'));
 for (let img of images) {
-    await driver.executeScript("arguments[0].scrollIntoView(true);", img);
-    await driver.sleep(500);
+await driver.executeScript("arguments[0].scrollIntoView(true);", img);
+await driver.sleep(500);
 }
 
 // Wait for images to actually load
@@ -308,9 +336,9 @@ await smartuiSnapshot(driver, "Lazy Loaded Images");
 
 ## Additional Resources
 
-- [Comprehensive Troubleshooting Guide](https://www.testmuai.com/support/docs/smartui-troubleshooting-guide) - Solutions for lazy loading issues
-- [SmartUI Configuration Options](https://www.testmuai.com/support/docs/smartui-sdk-config-options) - Configure `waitForTimeout` and other options
-- [Handling Dynamic Data](https://www.testmuai.com/support/docs/smartui-handle-dynamic-data) - Handle other dynamic content types
-- [Handling Videos](https://www.testmuai.com/support/docs/smartui-handle-videos) - Handle video content in tests
-- [Handling Sticky Elements](https://www.testmuai.com/support/docs/smartui-handle-sticky-elements) - Handle sticky headers/footers
-- [Project Settings](https://www.testmuai.com/support/docs/smartui-project-settings) - Configure comparison settings
+- [Comprehensive Troubleshooting Guide](/support/docs/smartui-troubleshooting-guide) - Solutions for lazy loading issues
+- [SmartUI Configuration Options](/support/docs/smartui-sdk-config-options) - Configure `waitForTimeout` and other options
+- [Handling Dynamic Data](/support/docs/smartui-handle-dynamic-data) - Handle other dynamic content types
+- [Handling Videos](/support/docs/smartui-handle-videos) - Handle video content in tests
+- [Handling Sticky Elements](/support/docs/smartui-handle-sticky-elements) - Handle sticky headers/footers
+- [Project Settings](/support/docs/smartui-project-settings) - Configure comparison settings

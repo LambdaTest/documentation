@@ -44,7 +44,7 @@ John Doe,john.doe@example.com,Bengaluru,Pro
 
 If every column already exists or is excluded, there is nothing to import and **Import Parameters** stays disabled.
 
-Imported parameters work the same way as parameters you create one at a time. To load the rest of the rows from your file as test data, see [Importing Data via CSV Files](https://www.testmuai.com/support/docs/kane-ai-using-datasets/#importing-data-via-csv-files).
+Imported parameters work the same way as parameters you create one at a time. To load the rest of the rows from your file as test data, see [Importing Data via CSV Files](/support/docs/kane-ai-using-datasets/#importing-data-via-csv-files).
 
 ### What happens to each column
 
@@ -69,7 +69,7 @@ Each import is a one-time copy of the file, so later changes to the CSV don't up
 
 ### Keep sensitive values out of the file
 
-Parameters are visible to everyone in your organization, and the import doesn't flag columns that look sensitive. Remove passwords, tokens, and similar values from the CSV, and store them as [Secrets](https://www.testmuai.com/support/docs/kane-ai-secrets/) instead.
+Parameters are visible to everyone in your organization, and the import doesn't flag columns that look sensitive. Remove passwords, tokens, and similar values from the CSV, and store them as [Secrets](/support/docs/kane-ai-secrets/) instead.
 
 ## Define Parameters in a Web or App Agent Test
 - Navigate to the specific web agent test URL and configure the test to accept input parameters.
@@ -99,7 +99,7 @@ You can also change the value in an existing step:
 
 Saving a new value replaces row 1 for that parameter in the test case's Default Dataset. It does not change the global Seed Value or another test case's value.
 
-To run the same test case with further values, add rows to a Dataset and select it for the run. See [Using Datasets](https://www.testmuai.com/support/docs/kane-ai-using-datasets/).
+To run the same test case with further values, add rows to a Dataset and select it for the run. See [Using Datasets](/support/docs/kane-ai-using-datasets/).
 
 ## From a Manual Interaction step
 
@@ -115,7 +115,7 @@ You can also convert a hard-coded value in a Manual Interaction step into a Para
 4. Either pick an existing parameter from the searchable list, or click **`+` Create Parameter** to define a new one inline.
 5. The selected text in the step is replaced with the parameter reference (for example, `{{search_query}}`). The parameterized step is now ready for data-driven execution.
 
-This flow is only supported for `Click` and `Type` commands. For the full Convert as popover behavior across Parameters, Variables, and Secrets, see [Creating variables from a Manual Interaction step](https://www.testmuai.com/support/docs/kane-ai-using-variables/#from-a-manual-interaction-step).
+This flow is only supported for `Click` and `Type` commands. For the full Convert as popover behavior across Parameters, Variables, and Secrets, see [Creating variables from a Manual Interaction step](/support/docs/kane-ai-using-variables/#from-a-manual-interaction-step).
 
 ## Test Summary Page
 Upon completing the test, review the Test Summary Page, where all utilized parameters are clearly displayed, and the corresponding generated code is readily available for seamless integration into future test scenarios.

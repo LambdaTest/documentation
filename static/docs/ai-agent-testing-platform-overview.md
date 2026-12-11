@@ -12,10 +12,10 @@ Every completed conversation, voice or chat, is scored by the evaluation engine 
 
 | Agent type | What is scored |
 |---|---|
-| [Chat](https://www.testmuai.com/support/docs/chat-agent/) and [voice](https://www.testmuai.com/support/docs/voice-agent/) | 9 quality metrics, each scored from 0 to 100%. |
-| [Phone caller](https://www.testmuai.com/support/docs/phone-agent/) (inbound or outbound) | 42 metrics in six groups: is it fast, does it sound good, does it hold a good conversation, does it get the facts right, does it get the job done, and is it safe. Each call also gets an overall verdict of Pass, Fail, or Review incomplete. Review incomplete means the call could not be fully evaluated. See [Phone Caller Agent Metrics](https://www.testmuai.com/support/docs/agent-features-and-metrics/#phone-agent-metrics). |
-| [Video](https://www.testmuai.com/support/docs/video-agent/) | Pass or fail against the criteria you define, plus pillar scores from 0 to 10 for conversation flow, question handling, response quality, and avatar presentation. Only your agent is scored. |
-| [Image analyzer](https://www.testmuai.com/support/docs/image-analyzer/) | A quality score from 0 to 100 against the source prompt, plus custom criteria such as brand guidelines and technical specs. |
+| [Chat](/support/docs/chat-agent/) and [voice](/support/docs/voice-agent/) | 9 quality metrics, each scored from 0 to 100%. |
+| [Phone caller](/support/docs/phone-agent/) (inbound or outbound) | 42 metrics in six groups: is it fast, does it sound good, does it hold a good conversation, does it get the facts right, does it get the job done, and is it safe. Each call also gets an overall verdict of Pass, Fail, or Review incomplete. Review incomplete means the call could not be fully evaluated. See [Phone Caller Agent Metrics](/support/docs/agent-features-and-metrics/#phone-agent-metrics). |
+| [Video](/support/docs/video-agent/) | Pass or fail against the criteria you define, plus pillar scores from 0 to 10 for conversation flow, question handling, response quality, and avatar presentation. Only your agent is scored. |
+| [Image analyzer](/support/docs/image-analyzer/) | A quality score from 0 to 100 against the source prompt, plus custom criteria such as brand guidelines and technical specs. |
 
 Commonly scored dimensions include the following.
 
@@ -41,7 +41,7 @@ Threshold profiles are version-controlled and can differ across environments suc
 Custom metrics grade rules specific to your business, such as asking for a PIN before changing an address, alongside the built-in metrics. You choose whether each one counts toward the pass or fail result.
 
 - **Chat agents:** define them on the **Configs** tab, under **Custom Metrics**, and apply them to all or selected scenarios. **Suggest examples** drafts metrics from your scenarios. Grades appear under **Validation Criteria** with an explanation, the evidence turns, and a Pass/Fail override.
-- **Phone caller agents:** each metric is a Yes/No check or a 0 to 100 rating. A project holds up to 50, and up to 20 can be attached to one scenario. See [Custom Metrics](https://www.testmuai.com/support/docs/agent-features-and-metrics/#custom-metrics).
+- **Phone caller agents:** each metric is a Yes/No check or a 0 to 100 rating. A project holds up to 50, and up to 20 can be attached to one scenario. See [Custom Metrics](/support/docs/agent-features-and-metrics/#custom-metrics).
 
 ## Read the Go-Live Readiness Verdict
 
@@ -91,4 +91,4 @@ The platform tracks per-test execution costs, such as call minutes consumed and 
 
 ## Related TestMu AI Guides
 
-- See how the platform [runs an evaluation end to end](https://www.testmuai.com/support/docs/architecture-and-how-evaluation-works/), from context to verdict.
+- See how the platform [runs an evaluation end to end](/support/docs/architecture-and-how-evaluation-works/), from context to verdict.

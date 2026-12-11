@@ -20,8 +20,8 @@ By the end of this document, you will be able to:
 |---|---|---|---|---|
 | App Automation (Appium) | Your uploaded app, including its WebViews | Your uploaded app | iOS 16 and above | All iOS versions |
 | Web Automation (Appium) | Chrome | Chrome | iOS 16 and above | Not supported |
-| App Live (manual) | **Shake Device** button | Not supported | [AssistiveTouch](https://www.testmuai.com/support/docs/assistive-touch-on-real-ios-devices/) | Not supported |
-| Browser Live (manual) | **Shake Device** button, Chrome only | Not supported | [AssistiveTouch](https://www.testmuai.com/support/docs/assistive-touch-on-real-ios-browser/) | Not supported |
+| App Live (manual) | **Shake Device** button | Not supported | [AssistiveTouch](/support/docs/assistive-touch-on-real-ios-devices/) | Not supported |
+| Browser Live (manual) | **Shake Device** button, Chrome only | Not supported | [AssistiveTouch](/support/docs/assistive-touch-on-real-ios-browser/) | Not supported |
 
 Appium tests running on HyperExecute work the same way. No YAML change is needed.
 
@@ -33,12 +33,12 @@ For app automation on Android real devices, add `enableShake: true` to `lt:optio
 
 ```json
 "lt:options": {
-  "platformName": "android",
-  "deviceName": "Galaxy S23",
-  "platformVersion": "13",
-  "app": "lt://APP_ID",
-  "isRealMobile": true,
-  "enableShake": true
+"platformName": "android",
+"deviceName": "Galaxy S23",
+"platformVersion": "13",
+"app": "lt://APP_ID",
+"isRealMobile": true,
+"enableShake": true
 }
 ```
 
@@ -52,21 +52,21 @@ Call the `lambda_executor` hook with the `gestures` action. The command is the s
 
 ```python
 response = driver.execute_script(
-  'lambda_executor: {"action": "gestures", "arguments": {"shake": true}}'
+'lambda_executor: {"action": "gestures", "arguments": {"shake": true}}'
 )
 # response → "shake gesture triggered successfully"
 ```
 
 ```java
 String response = (String) ((JavascriptExecutor) driver).executeScript(
-  "lambda_executor: {\"action\": \"gestures\", \"arguments\": {\"shake\": true}}"
+"lambda_executor: {\"action\": \"gestures\", \"arguments\": {\"shake\": true}}"
 );
 // response → "shake gesture triggered successfully"
 ```
 
 ```javascript
 const response = await driver.execute(
-  'lambda_executor: {"action": "gestures", "arguments": {"shake": true}}'
+'lambda_executor: {"action": "gestures", "arguments": {"shake": true}}'
 );
 // response → "shake gesture triggered successfully"
 ```
@@ -102,7 +102,7 @@ The page receives the shake as `devicemotion` events. No app setting is needed.
 
 ### Shake an iOS device in App Live and Browser Live
 
-On iOS real devices, trigger a shake from the **Shake Gesture** option in AssistiveTouch. See [AssistiveTouch on real iOS devices](https://www.testmuai.com/support/docs/assistive-touch-on-real-ios-devices/) for App Live and [AssistiveTouch on real iOS browsers](https://www.testmuai.com/support/docs/assistive-touch-on-real-ios-browser/) for Browser Live.
+On iOS real devices, trigger a shake from the **Shake Gesture** option in AssistiveTouch. See [AssistiveTouch on real iOS devices](/support/docs/assistive-touch-on-real-ios-devices/) for App Live and [AssistiveTouch on real iOS browsers](/support/docs/assistive-touch-on-real-ios-browser/) for Browser Live.
 
 ## Response Reference
 

@@ -26,42 +26,44 @@ In the left sidebar, click the **New workflow** button.
 
 ### 3. Create the GitHub Actions work-flow YAML file:
 
-Before you create the workflow, add your TestMu AI username and access key as repository secrets named `LT_USERNAME` and `LT_ACCESS_KEY` under **Settings** > **Secrets and variables** > **Actions** > **New repository secret**.
-
 To create the GitHub Actions pipeline YAML file, follow the sample command below:
 
 ```bash
 name: HyperExecute
 on:
-  workflow_dispatch:
+workflow_dispatch:
+inputs:
+username:
+required: true
+description: LT Username
+accessKey:
+description: LT Access Key
+required: true
 
 jobs:
-  HyperExecute:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    strategy:
-      fail-fast: false
-    steps:
-      - name: Checkout sources
-        uses: actions/checkout@v7
+HyperExecute:
+runs-on: ubuntu-latest
+timeout-minutes: 15
+strategy:
+fail-fast: false
+steps:
+- name: Checkout sources
+uses: actions/checkout@v2
 
-      - name: Download CLI and Setting Environment Variables
-        shell: bash
-        run: |
-          curl https://downloads.lambdatest.com/hyperexecute/linux/hyperexecute -o hyperexecute
-          chmod +x hyperexecute
+- name: Download CLI and Setting Environment Variables
+shell: bash
+run: |
+curl https://downloads.lambdatest.com/hyperexecute/linux/hyperexecute -o hyperexecute
+chmod +x hyperexecute
 
-      - name: Executing the Job
-        shell: bash
-        env:
-          LT_USERNAME: ${{ secrets.LT_USERNAME }}
-          LT_ACCESS_KEY: ${{ secrets.LT_ACCESS_KEY }}
-        run: |
-          ./hyperexecute --download-artifacts --config yaml/autosplit_linux.yaml
-          echo "Test completion"
+- name: Executing the Job
+shell: bash
+run: |
+./hyperexecute --user ${{ github.event.inputs.username }} --key ${{ github.event.inputs.accessKey }} --download-artifacts --config yaml/autosplit_linux.yaml
+echo "Test completion"
 ```
 - **On:**
-  - **Workflow_dispatch:** Lets you start the workflow manually with the **Run workflow** button in the **Actions** tab. It takes no inputs, because the job reads your credentials from the repository secrets.
+  - **Workflow_dispatch:** In the **workflow_dispatch** section, you should declare the pre-defined variables that will be used before running the GitHub Actions PipeLine as an input.
 - **Jobs:**
  In the Jobs Section, declare the workflow of the pipeline execution.
   - **runs-on**: Runs-on contains the value of the OS flavor you would like to execute the GitHub Actions Pipeline on.
@@ -69,7 +71,7 @@ jobs:
 In the steps section, you should declare the execution commands.
   - The first step in the above sample YAML changes the path of the root directory.
   - In the second step it downloads the HyperExecute CLI binary.
-  - The third step runs the HyperExecute CLI binary with the path of the YAML created for HyperExecute. Its `env` block passes your TestMu AI username and access key from the repository secrets as `LT_USERNAME` and `LT_ACCESS_KEY`, which the CLI reads, so they stay off the command line. You can find more information on this [here.](https://www.testmuai.com/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/)
+  - The third step is the execution command which executes The HyperExecute CLI binary. This contains TestMu AI username, access key, and path of the Yaml created for HyperExecute. You can find more information on this [here.](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/)
 
 ### 4. Run the Workflow
 To run the new pipeline that you just created, click the **Run workflow** button on the workflow page.

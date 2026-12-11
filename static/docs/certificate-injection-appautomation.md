@@ -2,6 +2,41 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
+();\ncaCert.put(\"certificateId\", \"MEDIA9f2c4b18a7d54e3ba0c6f19d2e8b7c05\");\n\nMap identity = new HashMap<>();\nidentity.put(\"certificateId\", \"MEDIA4a71e0c93f6d48b2915ac8de7b04f6a1\");\nidentity.put(\"password\", System.getenv(\"CERT_PASSWORD\"));\n\nltOptions.put(\"isRealMobile\", true);\n//highlight-next-line\nltOptions.put(\"customCertificates\", List.of(caCert, identity));\n\ncapabilities.setCapability(\"LT:Options\", ltOptions);"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Python",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Python",
+        "text": "lt_options = {\n    \"platformName\": \"iOS\",\n    \"deviceName\": \"iPhone 14\",\n    \"platformVersion\": \"17\",\n    \"isRealMobile\": True,\n    \"app\": \"lt://APP1234567890\",\n    #highlight-start\n    \"customCertificates\": [\n        {\"certificateId\": \"MEDIA9f2c4b18a7d54e3ba0c6f19d2e8b7c05\"},\n        {\"certificateId\": \"MEDIA4a71e0c93f6d48b2915ac8de7b04f6a1\",\n         \"password\": os.environ[\"CERT_PASSWORD\"]},\n    ],\n    #highlight-end\n}"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "JavaScript",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "JavaScript",
+        "text": "const capabilities = {\n  'LT:Options': {\n    platformName: 'Android',\n    deviceName: 'Galaxy S23',\n    platformVersion: '14',\n    isRealMobile: true,\n    app: 'lt://APP1234567890',\n    //highlight-start\n    customCertificates: [\n      { certificateId: 'MEDIA9f2c4b18a7d54e3ba0c6f19d2e8b7c05' },\n      { certificateId: 'MEDIA4a71e0c93f6d48b2915ac8de7b04f6a1',\n        password: process.env.CERT_PASSWORD },\n    ],\n    //highlight-end\n  },\n};"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "YAML",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "YAML",
+        "text": "customCertificates:\n  - certificateId: \"MEDIA9f2c4b18a7d54e3ba0c6f19d2e8b7c05\"\n  - certificateId: \"MEDIA4a71e0c93f6d48b2915ac8de7b04f6a1\"\n    password: \"s3cret\""
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "In the build you are testing, add a network_security_config.xml file that trusts the user certificate store",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "XML",
+        "text": "\n    \n        \n            \n            \n        <\/trust-anchors>\n    <\/base-config>\n<\/network-security-config>"
+      }
+    ],
+    "dateModified": "2026-08-27T03:34:12+05:30"
+  }) }}
+/>
+
 Many apps connect to servers that use certificates issued by a private or corporate certificate authority. Some apps also pin a **self-signed certificate**, or present a **client certificate** to authenticate themselves before a server will respond. On a standard device, these connections fail because the device does not trust your organization's certificates.
 
 TestMu AI's **Certificate Injection** allows you to test certificate-based authentication on real devices. You upload a certificate once and reference it by ID in your Appium capabilities. TestMu AI then installs it on the allocated device before your test begins, with no manual steps on the device and no password entry during the run. Certificates are removed when the session ends.
@@ -75,14 +110,14 @@ The response returns the ID that you reference in your capabilities:
 
 ```json
 {
-  "media_id": "MEDIA9f2c4b18a7d54e3ba0c6f19d2e8b7c05",
-  "name": "corp-root-ca.crt"
+"media_id": "MEDIA9f2c4b18a7d54e3ba0c6f19d2e8b7c05",
+"name": "corp-root-ca.crt"
 }
 ```
 
 The file is validated before it is stored. If it cannot be parsed as a certificate, the upload is rejected immediately instead of failing later on a device.
 
-You can also upload and manage certificates from the **Certificates** section of the App Testing dashboard. Certificates uploaded there are also available to your automation sessions. See [Certificate Injection on Real Devices](https://www.testmuai.com/support/docs/certificate-injection-on-realdevice/) for details.
+You can also upload and manage certificates from the **Certificates** section of the App Testing dashboard. Certificates uploaded there are also available to your automation sessions. See [Certificate Injection on Real Devices](/support/docs/certificate-injection-on-realdevice/) for details.
 
 ## Step 2: Set the `customCertificates` Capability
 
@@ -96,22 +131,22 @@ Pass `customCertificates` inside `LT:Options` as an **array of objects**. Each e
 
 ```json
 {
-  "LT:Options": {
-    "platformName": "Android",
-    "deviceName": "Pixel 7",
-    "platformVersion": "14",
-    "isRealMobile": true,
-    "app": "lt://APP1234567890",
-    //highlight-start
-    "customCertificates": [
-      { "certificateId": "MEDIA9f2c4b18a7d54e3ba0c6f19d2e8b7c05" },
-      {
-        "certificateId": "MEDIA4a71e0c93f6d48b2915ac8de7b04f6a1",
-        "password": "s3cret"
-      }
-    ]
-    //highlight-end
-  }
+"LT:Options": {
+"platformName": "Android",
+"deviceName": "Pixel 7",
+"platformVersion": "14",
+"isRealMobile": true,
+"app": "lt://APP1234567890",
+//highlight-start
+"customCertificates": [
+{ "certificateId": "MEDIA9f2c4b18a7d54e3ba0c6f19d2e8b7c05" },
+{
+"certificateId": "MEDIA4a71e0c93f6d48b2915ac8de7b04f6a1",
+"password": "s3cret"
+}
+]
+//highlight-end
+}
 }
 ```
 
@@ -132,45 +167,45 @@ capabilities.setCapability("LT:Options", ltOptions);
 
 ```python
 lt_options = {
-    "platformName": "iOS",
-    "deviceName": "iPhone 14",
-    "platformVersion": "17",
-    "isRealMobile": True,
-    "app": "lt://APP1234567890",
-    #highlight-start
-    "customCertificates": [
-        {"certificateId": "MEDIA9f2c4b18a7d54e3ba0c6f19d2e8b7c05"},
-        {"certificateId": "MEDIA4a71e0c93f6d48b2915ac8de7b04f6a1",
-         "password": os.environ["CERT_PASSWORD"]},
-    ],
-    #highlight-end
+"platformName": "iOS",
+"deviceName": "iPhone 14",
+"platformVersion": "17",
+"isRealMobile": True,
+"app": "lt://APP1234567890",
+#highlight-start
+"customCertificates": [
+{"certificateId": "MEDIA9f2c4b18a7d54e3ba0c6f19d2e8b7c05"},
+{"certificateId": "MEDIA4a71e0c93f6d48b2915ac8de7b04f6a1",
+"password": os.environ["CERT_PASSWORD"]},
+],
+#highlight-end
 }
 ```
 
 ```js
 const capabilities = {
-  'LT:Options': {
-    platformName: 'Android',
-    deviceName: 'Galaxy S23',
-    platformVersion: '14',
-    isRealMobile: true,
-    app: 'lt://APP1234567890',
-    //highlight-start
-    customCertificates: [
-      { certificateId: 'MEDIA9f2c4b18a7d54e3ba0c6f19d2e8b7c05' },
-      { certificateId: 'MEDIA4a71e0c93f6d48b2915ac8de7b04f6a1',
-        password: process.env.CERT_PASSWORD },
-    ],
-    //highlight-end
-  },
+'LT:Options': {
+platformName: 'Android',
+deviceName: 'Galaxy S23',
+platformVersion: '14',
+isRealMobile: true,
+app: 'lt://APP1234567890',
+//highlight-start
+customCertificates: [
+{ certificateId: 'MEDIA9f2c4b18a7d54e3ba0c6f19d2e8b7c05' },
+{ certificateId: 'MEDIA4a71e0c93f6d48b2915ac8de7b04f6a1',
+password: process.env.CERT_PASSWORD },
+],
+//highlight-end
+},
 };
 ```
 
 ```yaml
 customCertificates:
-  - certificateId: "MEDIA9f2c4b18a7d54e3ba0c6f19d2e8b7c05"
-  - certificateId: "MEDIA4a71e0c93f6d48b2915ac8de7b04f6a1"
-    password: "s3cret"
+- certificateId: "MEDIA9f2c4b18a7d54e3ba0c6f19d2e8b7c05"
+- certificateId: "MEDIA4a71e0c93f6d48b2915ac8de7b04f6a1"
+password: "s3cret"
 ```
 
 Capabilities are validated before a device is allocated. The session request fails with a `400` if an entry is malformed, a `certificateId` is missing, you specify more than three certificates, a format rule is broken, or an ID does not exist on your account. No session time or concurrency slot is used.
@@ -204,12 +239,12 @@ In the build you are testing, add a `network_security_config.xml` file that trus
 
 ```xml
 <network-security-config>
-    <base-config>
-        <trust-anchors>
-            <certificates src="system" />
-            <certificates src="user" />
-        </trust-anchors>
-    </base-config>
+<base-config>
+<trust-anchors>
+<certificates src="system" />
+<certificates src="user" />
+</trust-anchors>
+</base-config>
 </network-security-config>
 ```
 
@@ -250,8 +285,8 @@ No. Certificates are installed for a specific session on a specific device, and 
 
 ## Additional Links
 
-- [Certificate Injection on Real Devices (Manual App Testing)](https://www.testmuai.com/support/docs/certificate-injection-on-realdevice/)
-- [Desired Capabilities in Appium](https://www.testmuai.com/support/docs/desired-capabilities-in-appium/)
-- [Uploading Files and Media on Real Devices](https://www.testmuai.com/support/docs/upload-media/)
+- [Certificate Injection on Real Devices (Manual App Testing)](/support/docs/certificate-injection-on-realdevice/)
+- [Desired Capabilities in Appium](/support/docs/desired-capabilities-in-appium/)
+- [Uploading Files and Media on Real Devices](/support/docs/upload-media/)
 
 Need help with something this page does not cover, such as an unlisted certificate format, more than three certificates in a session, or a failed installation? Reach out to our **[24×7 Chat Support]** or email **support@testmuai.com**.

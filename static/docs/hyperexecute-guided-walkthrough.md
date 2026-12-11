@@ -2,16 +2,16 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-This page gives you a guided walkthrough of all the things on the HyperExecute Dashboard and how you can get the most out of the platform once you have successfully [run your first sample Job](https://www.testmuai.com/support/docs/hyperexecute-running-your-first-job/). The dashboard is built to be **WCAG-compliant**, ensuring an accessible experience for all users.
+This page gives you a guided walkthrough of all the things on the HyperExecute Dashboard and how you can get the most out of the platform once you have successfully [run your first sample Job](/support/docs/hyperexecute-running-your-first-job/). The dashboard is built to be **WCAG-compliant**, ensuring an accessible experience for all users.
 
 **On-premise deployments**
-On-prem, the **HyperExecute** menu has **Jobs** and **Projects**. Intelligent Test Analytics is not available (see [Private Cloud benefits](https://www.testmuai.com/support/docs/hyperexecute-private-cloud-benefits/)), so use job reports and the [Organisation Summary dashboard](https://www.testmuai.com/support/docs/hyperexecute-organisation-summary-dashboard/) for trends. See [Find your way around the dashboard](https://www.testmuai.com/support/docs/hyperexecute-on-premise-user-guide/#step-1-find-your-way-around-the-dashboard).
+On-prem, the **HyperExecute** menu has **Jobs** and **Projects**. Intelligent Test Analytics is not available (see [Private Cloud benefits](/support/docs/hyperexecute-private-cloud-benefits/)), so use job reports and the [Organisation Summary dashboard](/support/docs/hyperexecute-organisation-summary-dashboard/) for trends. See [Find your way around the dashboard](/support/docs/hyperexecute-on-premise-user-guide/#step-1-find-your-way-around-the-dashboard).
 
 ## Jobs Page
 
-All the tests on HyperExecute get executed as a Job. All the Jobs can be found on our [Jobs page](https://www.testmuai.com/login/?redirectTo=https://hyperexecute.lambdatest.com/hyperexecute). Each [Job](https://www.testmuai.com/support/docs/hyperexecute-status/#1-job-level-status) has a [`Status`](https://www.testmuai.com/support/docs/hyperexecute-status/#3-stage-level-status), a unique `Job Number`, a set of [`Labels`](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#joblabel), info on number of [`Tasks`](https://www.testmuai.com/support/docs/hyperexecute-status/#2-task-level-status) executed as part of that Job, and a `Summary` section followed by the details of the `Job Duration` and who initiated the Job.
+All the tests on HyperExecute get executed as a Job. All the Jobs can be found on our [Jobs page](https://www.testmuai.com/login/?redirectTo=https://hyperexecute.lambdatest.com/hyperexecute). Each [Job](/support/docs/hyperexecute-status/#1-job-level-status) has a [`Status`](/support/docs/hyperexecute-status/#3-stage-level-status), a unique `Job Number`, a set of [`Labels`](/support/docs/deep-dive-into-hyperexecute-yaml/#joblabel), info on number of [`Tasks`](/support/docs/hyperexecute-status/#2-task-level-status) executed as part of that Job, and a `Summary` section followed by the details of the `Job Duration` and who initiated the Job.
 
-> Learn more about [Secrets Management](https://www.testmuai.com/support/docs/hyperexecute-how-to-save-and-manage-secrets/), getting [User Name and Access Key](https://www.testmuai.com/support/docs/hyperexecute-how-to-get-my-username-and-access-key/) from our [Knowledge Base](https://www.testmuai.com/support/docs/hyperexecute-knowledge-base/)
+> Learn more about [Secrets Management](/support/docs/hyperexecute-how-to-save-and-manage-secrets/), getting [User Name and Access Key](/support/docs/hyperexecute-how-to-get-my-username-and-access-key/) from our [Knowledge Base](/support/docs/hyperexecute-knowledge-base/)
 
 ### Top Panel
 
@@ -50,11 +50,11 @@ You can click on a particular Job to navigate to the Job Details Page.
   -   **Job Duration**: The time it took to run your entire Job.
   -   **Test Duration**: The time it took to run your tests.
   -   **Type**: The job type (Selenium, Playwright, etc) along with the mode of the job (AutoSplit or Matrix).
-  -   **Git Commit ID** - For jobs triggered via [Workflows](https://www.testmuai.com/support/docs/hyperexecute-workflows/) or [sourcePayload](https://www.testmuai.com/support/docs/hyperexecute-how-to-configure-sourcePayload/), the git commit hash is displayed in the job metadata, providing traceability to the specific code changes tested.
-  -   **[Artifacts](https://www.testmuai.com/support/docs/hyperexecute-artifacts/)**: Can be used to configure and generate custom reports and artifacts.
-  -   **[Report](https://www.testmuai.com/support/docs/hyperexecute-reports/)**: A detailed report for your test execution for the Job.
+  -   **Git Commit ID** - For jobs triggered via [Workflows](/support/docs/hyperexecute-workflows/) or [sourcePayload](/support/docs/hyperexecute-how-to-configure-sourcePayload/), the git commit hash is displayed in the job metadata, providing traceability to the specific code changes tested.
+  -   **[Artifacts](/support/docs/hyperexecute-artifacts/)**: Can be used to configure and generate custom reports and artifacts.
+  -   **[Report](/support/docs/hyperexecute-reports/)**: A detailed report for your test execution for the Job.
 - The left side shows all the Tasks (Just-in-time testing environments) that were a part of the Job.
-- Each Task has 3 types of Stages : [Pre stages, Scenario stages, Post stages](https://www.testmuai.com/support/docs/hyperexecute-status/#3-stage-level-status).
+- Each Task has 3 types of Stages : [Pre stages, Scenario stages, Post stages](/support/docs/hyperexecute-status/#3-stage-level-status).
 
 ## Test Details
 
@@ -106,4 +106,4 @@ Additionally, upon redirection, the automation dashboard opens the relevant tab 
 
 - #### Backend Configuration :
 
-  Update your designated HyperExecute YAML file with [`buildConfig`](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#buildconfig) configuration to activate the "**Test Summary Hyperlink**" feature. This configuration allows you to define specific parameters that govern the behavior of the hyperlinks based on the test summary status.
+  Update your designated HyperExecute YAML file with [`buildConfig`](/support/docs/deep-dive-into-hyperexecute-yaml/#buildconfig) configuration to activate the "**Test Summary Hyperlink**" feature. This configuration allows you to define specific parameters that govern the behavior of the hyperlinks based on the test summary status.

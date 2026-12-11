@@ -47,29 +47,29 @@ capabilities.setCapability("blockSafariPopups", true);    // Enable Block All Po
 
 ```python
 desired_caps = {
-    "platformName": "iOS",
-    "deviceName": "iPhone 15",
-    "platformVersion": "17",
-    "isRealMobile": True,
-    "app": "YOUR_APP_URL",
+"platformName": "iOS",
+"deviceName": "iPhone 15",
+"platformVersion": "17",
+"isRealMobile": True,
+"app": "YOUR_APP_URL",
 
-    # Safari Settings
-    "crossSiteTracking": True,       # Disable Prevent Cross-Site Tracking
-    "blockSafariPopups": True,       # Enable Block All Popups
+# Safari Settings
+"crossSiteTracking": True,       # Disable Prevent Cross-Site Tracking
+"blockSafariPopups": True,       # Enable Block All Popups
 }
 ```
 
 ```javascript
 const capabilities = {
-    platformName: "iOS",
-    deviceName: "iPhone 15",
-    platformVersion: "17",
-    isRealMobile: true,
-    app: "YOUR_APP_URL",
+platformName: "iOS",
+deviceName: "iPhone 15",
+platformVersion: "17",
+isRealMobile: true,
+app: "YOUR_APP_URL",
 
-    // Safari Settings
-    crossSiteTracking: true,         // Disable Prevent Cross-Site Tracking
-    blockSafariPopups: true,         // Enable Block All Popups
+// Safari Settings
+crossSiteTracking: true,         // Disable Prevent Cross-Site Tracking
+blockSafariPopups: true,         // Enable Block All Popups
 };
 ```
 
@@ -88,15 +88,15 @@ capabilities.AddAdditionalCapability("blockSafariPopups", true);    // Enable Bl
 
 ```ruby
 capabilities = {
-    "platformName" => "iOS",
-    "deviceName" => "iPhone 15",
-    "platformVersion" => "17",
-    "isRealMobile" => true,
-    "app" => "YOUR_APP_URL",
+"platformName" => "iOS",
+"deviceName" => "iPhone 15",
+"platformVersion" => "17",
+"isRealMobile" => true,
+"app" => "YOUR_APP_URL",
 
-    # Safari Settings
-    "crossSiteTracking" => true,     # Disable Prevent Cross-Site Tracking
-    "blockSafariPopups" => true,     # Enable Block All Popups
+# Safari Settings
+"crossSiteTracking" => true,     # Disable Prevent Cross-Site Tracking
+"blockSafariPopups" => true,     # Enable Block All Popups
 }
 ```
 
@@ -130,4 +130,4 @@ When set to `false` (default), pop-up windows are allowed to open normally.
 - These settings are applied during test setup and remain active for the entire session duration.
 - Settings reset to their defaults when the session ends.
 - The `crossSiteTracking` capability does **not** bypass CORS restrictions on 3rd-party iFrames. This is an Apple-level restriction that cannot be overridden.
-- For **manual testing**, you can configure these same settings through the Safari Settings panel in the device toolbar during App Live or Browser Live sessions. See [Safari Settings on Real Devices](https://www.testmuai.com/support/docs/safari-settings-on-real-devices/) for more details.
+- For **manual testing**, you can configure these same settings through the Safari Settings panel in the device toolbar during App Live or Browser Live sessions. See [Safari Settings on Real Devices](/support/docs/safari-settings-on-real-devices/) for more details.

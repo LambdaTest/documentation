@@ -2,6 +2,209 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
+ignoreDOM = new HashMap<>();\nArrayList ids = new ArrayList<>();\nids.add(\"timestamp\");\nids.add(\"user-id\");\nids.add(\"session-token\");\nignoreDOM.put(\"id\", ids);\n\nHashMap options = new HashMap<>();\noptions.put(\"ignoreDOM\", ignoreDOM);\n\nSmartUISnapshot.smartuiSnapshot(driver, \"Home Page\", options);"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Code sample 4",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Python",
+        "text": "from lambdatest import smartui_snapshot\n\noptions = {\n    \"ignoreDOM\": {\n        \"id\": [\"timestamp\", \"user-id\", \"session-token\"]\n    }\n}\nsmartui_snapshot(driver, \"Home Page\", options)"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Code sample 5",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "JavaScript",
+        "text": "let options = {\n    ignoreDOM: {\n        class: [\"dynamic-content\", \"timestamp\", \"user-info\"]\n    }\n};\nawait smartuiSnapshot(driver, 'Home Page', options);"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Code sample 6",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Java",
+        "text": "ArrayList classes = new ArrayList<>();\nclasses.add(\"dynamic-content\");\nclasses.add(\"timestamp\");\nclasses.add(\"user-info\");\nignoreDOM.put(\"class\", classes);"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Code sample 7",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Python",
+        "text": "options = {\n    \"ignoreDOM\": {\n        \"class\": [\"dynamic-content\", \"timestamp\", \"user-info\"]\n    }\n}"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Code sample 8",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "JavaScript",
+        "text": "let options = {\n    ignoreDOM: {\n        cssSelector: [\n            \"#timestamp\",\n            \".user-info\",\n            \"[data-testid='session-token']\",\n            \"div.dynamic-content > span\"\n        ]\n    }\n};\nawait smartuiSnapshot(driver, 'Home Page', options);"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Code sample 9",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Java",
+        "text": "ArrayList selectors = new ArrayList<>();\nselectors.add(\"#timestamp\");\nselectors.add(\".user-info\");\nselectors.add(\"[data-testid='session-token']\");\nignoreDOM.put(\"cssSelector\", selectors);"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Code sample 10",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Python",
+        "text": "options = {\n    \"ignoreDOM\": {\n        \"cssSelector\": [\n            \"#timestamp\",\n            \".user-info\",\n            \"[data-testid='session-token']\",\n            \"div.dynamic-content > span\"\n        ]\n    }\n}"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Code sample 11",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "JavaScript",
+        "text": "let options = {\n    ignoreDOM: {\n        xpath: [\n            \"//div[@id='timestamp']\",\n            \"//span[@class='user-id']\",\n            \"//*[@data-testid='session-token']\"\n        ]\n    }\n};\nawait smartuiSnapshot(driver, 'Home Page', options);"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Code sample 12",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Java",
+        "text": "ArrayList xpaths = new ArrayList<>();\nxpaths.add(\"//div[@id='timestamp']\");\nxpaths.add(\"//span[@class='user-id']\");\nxpaths.add(\"//*[@data-testid='session-token']\");\nignoreDOM.put(\"xpath\", xpaths);"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Code sample 13",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Python",
+        "text": "options = {\n    \"ignoreDOM\": {\n        \"xpath\": [\n            \"//div[@id='timestamp']\",\n            \"//span[@class='user-id']\",\n            \"//*[@data-testid='session-token']\"\n        ]\n    }\n}"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Code sample 14",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "JavaScript",
+        "text": "let options = {\n    selectDOM: {\n        id: [\"element-id-1\", \"element-id-2\"],\n        class: [\"class-name-1\", \"class-name-2\"],\n        cssSelector: [\"selector-1\", \"selector-2\"],\n        xpath: [\"xpath-1\", \"xpath-2\"]\n    }\n}\nsmartuiSnapshot(driver, 'Screenshot Name', options);"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Code sample 15",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "JavaScript",
+        "text": "let options = {\n    selectDOM: {\n        id: [\"main-content\", \"header\", \"footer\"]\n    }\n};\nawait smartuiSnapshot(driver, 'Home Page', options);"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Code sample 16",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Java",
+        "text": "HashMap> selectDOM = new HashMap<>();\nArrayList ids = new ArrayList<>();\nids.add(\"main-content\");\nids.add(\"header\");\nids.add(\"footer\");\nselectDOM.put(\"id\", ids);\n\nHashMap options = new HashMap<>();\noptions.put(\"selectDOM\", selectDOM);"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Code sample 17",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Python",
+        "text": "options = {\n    \"selectDOM\": {\n        \"id\": [\"main-content\", \"header\", \"footer\"]\n    }\n}"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Code sample 18",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "JavaScript",
+        "text": "let options = {\n    selectDOM: {\n        class: [\"product-card\", \"price\", \"description\"]\n    }\n};\nawait smartuiSnapshot(driver, 'Product Page', options);"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Code sample 19",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Java",
+        "text": "ArrayList classes = new ArrayList<>();\nclasses.add(\"product-card\");\nclasses.add(\"price\");\nclasses.add(\"description\");\nselectDOM.put(\"class\", classes);"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Code sample 20",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Python",
+        "text": "options = {\n    \"selectDOM\": {\n        \"class\": [\"product-card\", \"price\", \"description\"]\n    }\n}"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Code sample 21",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "JavaScript",
+        "text": "let options = {\n    selectDOM: {\n        cssSelector: [\n            \".main-content\",\n            \"#product-grid\",\n            \"[data-testid='product-list']\"\n        ]\n    }\n};\nawait smartuiSnapshot(driver, 'Product Page', options);"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Code sample 22",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Java",
+        "text": "ArrayList selectors = new ArrayList<>();\nselectors.add(\".main-content\");\nselectors.add(\"#product-grid\");\nselectors.add(\"[data-testid='product-list']\");\nselectDOM.put(\"cssSelector\", selectors);"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Code sample 23",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Python",
+        "text": "options = {\n    \"selectDOM\": {\n        \"cssSelector\": [\n            \".main-content\",\n            \"#product-grid\",\n            \"[data-testid='product-list']\"\n        ]\n    }\n}"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Code sample 24",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "JavaScript",
+        "text": "let options = {\n    selectDOM: {\n        xpath: [\n            \"//div[@class='main-content']\",\n            \"//section[@id='product-grid']\",\n            \"//ul[@data-testid='product-list']\"\n        ]\n    }\n};\nawait smartuiSnapshot(driver, 'Product Page', options);"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Code sample 25",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Java",
+        "text": "ArrayList xpaths = new ArrayList<>();\nxpaths.add(\"//div[@class='main-content']\");\nxpaths.add(\"//section[@id='product-grid']\");\nxpaths.add(\"//ul[@data-testid='product-list']\");\nselectDOM.put(\"xpath\", xpaths);"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Code sample 26",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Python",
+        "text": "options = {\n    \"selectDOM\": {\n        \"xpath\": [\n            \"//div[@class='main-content']\",\n            \"//section[@id='product-grid']\",\n            \"//ul[@data-testid='product-list']\"\n        ]\n    }\n}"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Code sample 27",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "JavaScript",
+        "text": "let options = {\n    selectDOM: {\n        cssSelector: [\".main-content\"]\n    },\n    ignoreDOM: {\n        id: [\"timestamp\", \"user-id\"]\n    }\n};\nawait smartuiSnapshot(driver, 'Home Page', options);"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Code sample 28",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "JavaScript",
+        "text": "let options = {\n    ignoreDOM: {\n        cssSelector: [\n            \".price\",\n            \".stock-count\",\n            \".review-count\",\n            \"[data-testid='timestamp']\"\n        ]\n    }\n};\nawait smartuiSnapshot(driver, 'Product Page', options);"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Code sample 29",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "JavaScript",
+        "text": "let options = {\n    selectDOM: {\n        cssSelector: [\n            \".dashboard-layout\",\n            \".navigation\",\n            \".sidebar\"\n        ]\n    },\n    ignoreDOM: {\n        class: [\"metric-value\", \"timestamp\", \"user-info\"]\n    }\n};\nawait smartuiSnapshot(driver, 'Dashboard', options);"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Code sample 30",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "JavaScript",
+        "text": "let options = {\n    ignoreDOM: {\n        id: [\"article-timestamp\", \"author-info\"],\n        class: [\"related-articles\", \"social-share-count\"]\n    }\n};\nawait smartuiSnapshot(driver, 'Article Page', options);"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Troubleshooting",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "JavaScript",
+        "text": "// Wait for element before snapshot\nawait driver.wait(until.elementLocated(By.id('timestamp')), 5000);\nlet options = {\n    ignoreDOM: {\n        id: [\"timestamp\"]\n    }\n};\nawait smartuiSnapshot(driver, 'Page', options);"
+      }
+    ],
+    "dateModified": "2026-03-02T15:19:46+05:30"
+  }) }}
+/>
+
 ## What is Dynamic Data?
 
 Dynamic data refers to content on your web pages that changes between test runs, such as timestamps, user IDs, session tokens, randomly generated content, or data that updates in real-time. When conducting visual regression tests, these dynamic elements can cause false positives because the content differs between the baseline and current screenshots, even when the actual UI design remains unchanged.
@@ -12,7 +215,7 @@ SmartUI provides two powerful options to handle dynamic data:
 - **Select DOM Elements**: Include only specific elements in visual comparison
 
 **Related Documentation**
-If you're experiencing high mismatch percentages or false positives, see our [Comprehensive Troubleshooting Guide](https://www.testmuai.com/support/docs/smartui-troubleshooting-guide) for solutions. For project-level settings, check [Project Settings](https://www.testmuai.com/support/docs/smartui-project-settings).
+If you're experiencing high mismatch percentages or false positives, see our [Comprehensive Troubleshooting Guide](/support/docs/smartui-troubleshooting-guide) for solutions. For project-level settings, check [Project Settings](/support/docs/smartui-project-settings).
 
 ## When to Use Dynamic Data Handling
 
@@ -37,12 +240,12 @@ Use `ignoreDOM` to exclude specific elements from visual comparison. This is use
 
 ```javascript
 let options = {
-    ignoreDOM: {
-        id: ["element-id-1", "element-id-2"],
-        class: ["class-name-1", "class-name-2"],
-        cssSelector: ["selector-1", "selector-2"],
-        xpath: ["xpath-1", "xpath-2"]
-    }
+ignoreDOM: {
+id: ["element-id-1", "element-id-2"],
+class: ["class-name-1", "class-name-2"],
+cssSelector: ["selector-1", "selector-2"],
+xpath: ["xpath-1", "xpath-2"]
+}
 }
 smartuiSnapshot(driver, 'Screenshot Name', options);
 ```
@@ -58,9 +261,9 @@ let driver = await new Builder().forBrowser("chrome").build();
 await driver.get('https://example.com');
 
 let options = {
-    ignoreDOM: {
-        id: ["timestamp", "user-id", "session-token"]
-    }
+ignoreDOM: {
+id: ["timestamp", "user-id", "session-token"]
+}
 };
 await smartuiSnapshot(driver, 'Home Page', options);
 ```
@@ -86,9 +289,9 @@ SmartUISnapshot.smartuiSnapshot(driver, "Home Page", options);
 from lambdatest import smartui_snapshot
 
 options = {
-    "ignoreDOM": {
-        "id": ["timestamp", "user-id", "session-token"]
-    }
+"ignoreDOM": {
+"id": ["timestamp", "user-id", "session-token"]
+}
 }
 smartui_snapshot(driver, "Home Page", options)
 ```
@@ -96,9 +299,9 @@ smartui_snapshot(driver, "Home Page", options)
 **JavaScript (Selenium)**
 ```javascript
 let options = {
-    ignoreDOM: {
-        class: ["dynamic-content", "timestamp", "user-info"]
-    }
+ignoreDOM: {
+class: ["dynamic-content", "timestamp", "user-info"]
+}
 };
 await smartuiSnapshot(driver, 'Home Page', options);
 ```
@@ -115,23 +318,23 @@ ignoreDOM.put("class", classes);
 **Python (Selenium)**
 ```python
 options = {
-    "ignoreDOM": {
-        "class": ["dynamic-content", "timestamp", "user-info"]
-    }
+"ignoreDOM": {
+"class": ["dynamic-content", "timestamp", "user-info"]
+}
 }
 ```
 
 **JavaScript (Selenium)**
 ```javascript
 let options = {
-    ignoreDOM: {
-        cssSelector: [
-            "#timestamp",
-            ".user-info",
-            "[data-testid='session-token']",
-            "div.dynamic-content > span"
-        ]
-    }
+ignoreDOM: {
+cssSelector: [
+"#timestamp",
+".user-info",
+"[data-testid='session-token']",
+"div.dynamic-content > span"
+]
+}
 };
 await smartuiSnapshot(driver, 'Home Page', options);
 ```
@@ -148,27 +351,27 @@ ignoreDOM.put("cssSelector", selectors);
 **Python (Selenium)**
 ```python
 options = {
-    "ignoreDOM": {
-        "cssSelector": [
-            "#timestamp",
-            ".user-info",
-            "[data-testid='session-token']",
-            "div.dynamic-content > span"
-        ]
-    }
+"ignoreDOM": {
+"cssSelector": [
+"#timestamp",
+".user-info",
+"[data-testid='session-token']",
+"div.dynamic-content > span"
+]
+}
 }
 ```
 
 **JavaScript (Selenium)**
 ```javascript
 let options = {
-    ignoreDOM: {
-        xpath: [
-            "//div[@id='timestamp']",
-            "//span[@class='user-id']",
-            "//*[@data-testid='session-token']"
-        ]
-    }
+ignoreDOM: {
+xpath: [
+"//div[@id='timestamp']",
+"//span[@class='user-id']",
+"//*[@data-testid='session-token']"
+]
+}
 };
 await smartuiSnapshot(driver, 'Home Page', options);
 ```
@@ -185,13 +388,13 @@ ignoreDOM.put("xpath", xpaths);
 **Python (Selenium)**
 ```python
 options = {
-    "ignoreDOM": {
-        "xpath": [
-            "//div[@id='timestamp']",
-            "//span[@class='user-id']",
-            "//*[@data-testid='session-token']"
-        ]
-    }
+"ignoreDOM": {
+"xpath": [
+"//div[@id='timestamp']",
+"//span[@class='user-id']",
+"//*[@data-testid='session-token']"
+]
+}
 }
 ```
 
@@ -203,12 +406,12 @@ Use `selectDOM` to include only specific elements in visual comparison. This is 
 
 ```javascript
 let options = {
-    selectDOM: {
-        id: ["element-id-1", "element-id-2"],
-        class: ["class-name-1", "class-name-2"],
-        cssSelector: ["selector-1", "selector-2"],
-        xpath: ["xpath-1", "xpath-2"]
-    }
+selectDOM: {
+id: ["element-id-1", "element-id-2"],
+class: ["class-name-1", "class-name-2"],
+cssSelector: ["selector-1", "selector-2"],
+xpath: ["xpath-1", "xpath-2"]
+}
 }
 smartuiSnapshot(driver, 'Screenshot Name', options);
 ```
@@ -218,9 +421,9 @@ smartuiSnapshot(driver, 'Screenshot Name', options);
 **JavaScript (Selenium)**
 ```javascript
 let options = {
-    selectDOM: {
-        id: ["main-content", "header", "footer"]
-    }
+selectDOM: {
+id: ["main-content", "header", "footer"]
+}
 };
 await smartuiSnapshot(driver, 'Home Page', options);
 ```
@@ -241,18 +444,18 @@ options.put("selectDOM", selectDOM);
 **Python (Selenium)**
 ```python
 options = {
-    "selectDOM": {
-        "id": ["main-content", "header", "footer"]
-    }
+"selectDOM": {
+"id": ["main-content", "header", "footer"]
+}
 }
 ```
 
 **JavaScript (Selenium)**
 ```javascript
 let options = {
-    selectDOM: {
-        class: ["product-card", "price", "description"]
-    }
+selectDOM: {
+class: ["product-card", "price", "description"]
+}
 };
 await smartuiSnapshot(driver, 'Product Page', options);
 ```
@@ -269,22 +472,22 @@ selectDOM.put("class", classes);
 **Python (Selenium)**
 ```python
 options = {
-    "selectDOM": {
-        "class": ["product-card", "price", "description"]
-    }
+"selectDOM": {
+"class": ["product-card", "price", "description"]
+}
 }
 ```
 
 **JavaScript (Selenium)**
 ```javascript
 let options = {
-    selectDOM: {
-        cssSelector: [
-            ".main-content",
-            "#product-grid",
-            "[data-testid='product-list']"
-        ]
-    }
+selectDOM: {
+cssSelector: [
+".main-content",
+"#product-grid",
+"[data-testid='product-list']"
+]
+}
 };
 await smartuiSnapshot(driver, 'Product Page', options);
 ```
@@ -301,26 +504,26 @@ selectDOM.put("cssSelector", selectors);
 **Python (Selenium)**
 ```python
 options = {
-    "selectDOM": {
-        "cssSelector": [
-            ".main-content",
-            "#product-grid",
-            "[data-testid='product-list']"
-        ]
-    }
+"selectDOM": {
+"cssSelector": [
+".main-content",
+"#product-grid",
+"[data-testid='product-list']"
+]
+}
 }
 ```
 
 **JavaScript (Selenium)**
 ```javascript
 let options = {
-    selectDOM: {
-        xpath: [
-            "//div[@class='main-content']",
-            "//section[@id='product-grid']",
-            "//ul[@data-testid='product-list']"
-        ]
-    }
+selectDOM: {
+xpath: [
+"//div[@class='main-content']",
+"//section[@id='product-grid']",
+"//ul[@data-testid='product-list']"
+]
+}
 };
 await smartuiSnapshot(driver, 'Product Page', options);
 ```
@@ -337,13 +540,13 @@ selectDOM.put("xpath", xpaths);
 **Python (Selenium)**
 ```python
 options = {
-    "selectDOM": {
-        "xpath": [
-            "//div[@class='main-content']",
-            "//section[@id='product-grid']",
-            "//ul[@data-testid='product-list']"
-        ]
-    }
+"selectDOM": {
+"xpath": [
+"//div[@class='main-content']",
+"//section[@id='product-grid']",
+"//ul[@data-testid='product-list']"
+]
+}
 }
 ```
 
@@ -353,12 +556,12 @@ You can combine both `ignoreDOM` and `selectDOM` in the same options object. Whe
 
 ```javascript
 let options = {
-    selectDOM: {
-        cssSelector: [".main-content"]
-    },
-    ignoreDOM: {
-        id: ["timestamp", "user-id"]
-    }
+selectDOM: {
+cssSelector: [".main-content"]
+},
+ignoreDOM: {
+id: ["timestamp", "user-id"]
+}
 };
 await smartuiSnapshot(driver, 'Home Page', options);
 ```
@@ -373,14 +576,14 @@ await smartuiSnapshot(driver, 'Home Page', options);
 
 ```javascript
 let options = {
-    ignoreDOM: {
-        cssSelector: [
-            ".price",
-            ".stock-count",
-            ".review-count",
-            "[data-testid='timestamp']"
-        ]
-    }
+ignoreDOM: {
+cssSelector: [
+".price",
+".stock-count",
+".review-count",
+"[data-testid='timestamp']"
+]
+}
 };
 await smartuiSnapshot(driver, 'Product Page', options);
 ```
@@ -393,16 +596,16 @@ await smartuiSnapshot(driver, 'Product Page', options);
 
 ```javascript
 let options = {
-    selectDOM: {
-        cssSelector: [
-            ".dashboard-layout",
-            ".navigation",
-            ".sidebar"
-        ]
-    },
-    ignoreDOM: {
-        class: ["metric-value", "timestamp", "user-info"]
-    }
+selectDOM: {
+cssSelector: [
+".dashboard-layout",
+".navigation",
+".sidebar"
+]
+},
+ignoreDOM: {
+class: ["metric-value", "timestamp", "user-info"]
+}
 };
 await smartuiSnapshot(driver, 'Dashboard', options);
 ```
@@ -415,10 +618,10 @@ await smartuiSnapshot(driver, 'Dashboard', options);
 
 ```javascript
 let options = {
-    ignoreDOM: {
-        id: ["article-timestamp", "author-info"],
-        class: ["related-articles", "social-share-count"]
-    }
+ignoreDOM: {
+id: ["article-timestamp", "author-info"],
+class: ["related-articles", "social-share-count"]
+}
 };
 await smartuiSnapshot(driver, 'Article Page', options);
 ```
@@ -455,9 +658,9 @@ await smartuiSnapshot(driver, 'Article Page', options);
 // Wait for element before snapshot
 await driver.wait(until.elementLocated(By.id('timestamp')), 5000);
 let options = {
-    ignoreDOM: {
-        id: ["timestamp"]
-    }
+ignoreDOM: {
+id: ["timestamp"]
+}
 };
 await smartuiSnapshot(driver, 'Page', options);
 ```
@@ -488,10 +691,10 @@ await smartuiSnapshot(driver, 'Page', options);
 
 ## Additional Resources
 
-- [Comprehensive Troubleshooting Guide](https://www.testmuai.com/support/docs/smartui-troubleshooting-guide) - Detailed solutions for common issues
-- [SmartUI SDK Configuration Options](https://www.testmuai.com/support/docs/smartui-sdk-config-options)
-- [Handling Videos](https://www.testmuai.com/support/docs/smartui-handle-videos)
-- [Handling Lazy Loading](https://www.testmuai.com/support/docs/smartui-handle-lazy-loading)
-- [Smart Ignore Feature](https://www.testmuai.com/support/docs/smartui-smartignore)
-- [Project Settings](https://www.testmuai.com/support/docs/smartui-project-settings) - Configure pixel thresholds and comparison settings
-- [Baseline Management](https://www.testmuai.com/support/docs/smartui-baseline-management) - Learn how to manage baselines effectively
+- [Comprehensive Troubleshooting Guide](/support/docs/smartui-troubleshooting-guide) - Detailed solutions for common issues
+- [SmartUI SDK Configuration Options](/support/docs/smartui-sdk-config-options)
+- [Handling Videos](/support/docs/smartui-handle-videos)
+- [Handling Lazy Loading](/support/docs/smartui-handle-lazy-loading)
+- [Smart Ignore Feature](/support/docs/smartui-smartignore)
+- [Project Settings](/support/docs/smartui-project-settings) - Configure pixel thresholds and comparison settings
+- [Baseline Management](/support/docs/smartui-baseline-management) - Learn how to manage baselines effectively

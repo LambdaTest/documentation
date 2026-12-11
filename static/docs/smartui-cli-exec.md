@@ -32,14 +32,14 @@ npx smartui exec [options] -- <command>
 
 | Option | Description |
 |--------|-------------|
-| `-P, --port <number>` | Specify a custom port number for the server (default: 49152) |
+| `-P, --port ` | Specify a custom port number for the server (default: 49152) |
 | `--fetch-results [filename]` | Fetch test results and save to a JSON file (default: results.json) |
-| `--buildName <string>` | Specify a custom build name for the test run |
-| `--scheduled <string>` | Specify the schedule ID for scheduled test runs |
+| `--buildName ` | Specify a custom build name for the test run |
+| `--scheduled ` | Specify the schedule ID for scheduled test runs |
 | `--show-render-errors` | Show render errors from SmartUI build |
-| `--userName <string>` | Override TestMu AI username (overrides environment variable) |
-| `--accessKey <string>` | Override TestMu AI access key (overrides environment variable) |
-| `--config <file>` | Specify a configuration file to use |
+| `--userName ` | Override TestMu AI username (overrides environment variable) |
+| `--accessKey ` | Override TestMu AI access key (overrides environment variable) |
+| `--config ` | Specify a configuration file to use |
 | `-h, --help` | Display help information |
 
 ### Examples
@@ -209,25 +209,21 @@ Ensure no other process is using the default port.
 
 Review the server logs for error messages.
 
-**Missing Screenshots**
-
-If your test command exits with an error, snapshots after that point are not captured. Open the **Issues** tab of the build to see which screenshots failed and why. See [Build Errors](https://www.testmuai.com/support/docs/smartui-build-errors/).
-
 ### Getting Help
 
 If you encounter issues not covered here:
-- Review the [Comprehensive Troubleshooting Guide](https://www.testmuai.com/support/docs/smartui-troubleshooting-guide) for detailed solutions
-- Check [CLI Documentation](https://www.testmuai.com/support/docs/smartui-cli) for general CLI usage
+- Review the [Comprehensive Troubleshooting Guide](/support/docs/smartui-troubleshooting-guide) for detailed solutions
+- Check [CLI Documentation](/support/docs/smartui-cli) for general CLI usage
 - Visit [TestMu AI Support](https://www.testmuai.com/support/docs/) for additional resources
 - Contact support at support@testmuai.com or use [24/7 Chat Support](https://www.testmuai.com/support/docs/)
 
 ## Additional Resources
 
-- [Comprehensive Troubleshooting Guide](https://www.testmuai.com/support/docs/smartui-troubleshooting-guide)
-- [CLI Documentation](https://www.testmuai.com/support/docs/smartui-cli)
-- [CLI Upload](https://www.testmuai.com/support/docs/smartui-cli-upload)
-- [Environment Variables](https://www.testmuai.com/support/docs/smartui-cli-env-variables)
-- [Basic Authentication in SmartUI CLI](https://www.testmuai.com/support/docs/smartui-cli-basic-auth/)
-- [Custom Request Headers in SmartUI CLI](https://www.testmuai.com/support/docs/smartui-cli-request-headers/)
-- [Baseline Management](https://www.testmuai.com/support/docs/smartui-baseline-management)
-- [Running Your First Project](https://www.testmuai.com/support/docs/smartui-running-your-first-project)
+- [Comprehensive Troubleshooting Guide](/support/docs/smartui-troubleshooting-guide)
+- [CLI Documentation](/support/docs/smartui-cli)
+- [CLI Upload](/support/docs/smartui-cli-upload)
+- [Environment Variables](/support/docs/smartui-cli-env-variables)
+- [Basic Authentication in SmartUI CLI](/support/docs/smartui-cli-basic-auth/)
+- [Custom Request Headers in SmartUI CLI](/support/docs/smartui-cli-request-headers/)
+- [Baseline Management](/support/docs/smartui-baseline-management)
+- [Running Your First Project](/support/docs/smartui-running-your-first-project)

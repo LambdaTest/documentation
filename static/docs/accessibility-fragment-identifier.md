@@ -48,7 +48,7 @@ The same three URLs are tracked as **distinct** targets:
 
 ## Related docs
 
-- [Accessibility DevTools (Overview)](https://www.testmuai.com/support/docs/accessibility-devtools/)
-- [Test Scheduling - Sitemap (Overview)](https://www.testmuai.com/support/docs/accessibility-test-scheduling/) (when hash-based URLs affect scheduled or aggregated reports)
-- [Navigating the Dashboard](https://www.testmuai.com/support/docs/accessibility-testing-navigating-dashboard/)
-- [Hide and Restore Issues](https://www.testmuai.com/support/docs/accessibility-hide-restore-issues/)
+- [Accessibility DevTools (Overview)](/support/docs/accessibility-devtools/)
+- [Test Scheduling - Sitemap (Overview)](/support/docs/accessibility-test-scheduling/) (when hash-based URLs affect scheduled or aggregated reports)
+- [Navigating the Dashboard](/support/docs/accessibility-testing-navigating-dashboard/)
+- [Hide and Restore Issues](/support/docs/accessibility-hide-restore-issues/)

@@ -2,6 +2,55 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
+\n\n\n\n```json title=\"Add the following in your /project/lambdatest-config.json\"\n\"smart_ui\": {\n      \"project\": \"\" // Add your SmartUI Project Name here\n      \"options\": {\n        // highlight-next-line\n        \"largeImageThreshold\": 100 // The image threshold for comparison the min of 100 and max of 1200\n      }\n    }"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Error Identifier Types (Selenium)",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "text": "\n<\/TabItem>\n\n\n\n```json title=\"Make changes in your /project/lambdatest-config.json\"\n\"smart_ui\": {\n      \"project\": \"\" // Add your SmartUI Project Name here\n      \"options\": {\n        // highlight-next-line\n        \"errorType\": \"movement\" // To set the error identifier\n      }\n    }\n"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Ignore - P2P False Positives (Selenium)",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "text": "\n<\/TabItem>\n\n\n\n```json title=\"Make changes in your /project/lambdatest-config.json\"\n\"smart_ui\": {\n      \"project\": \"\" // Add your SmartUI Project Name here\n      \"options\": {\n        // highlight-next-line\n        \"ignore\": \"antialiasing\" // To set the ignore identifier\n      }\n    }\n"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Transparency (Selenium)",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "text": "\n<\/TabItem>\n\n\n\n```json title=\"Make changes in your /project/lambdatest-config.json\"\n\"smart_ui\": {\n      \"project\": \"\" // Add your SmartUI Project Name here\n      \"options\": {\n        // highlight-next-line\n        \"transparency\": 0.3 // minimum = 0 and maximum = 1 supports upto one decimal such as 0.1 to 0.9\n      }\n    }\n"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Selenium",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "text": "\n<\/TabItem>\n\n\n\n```json title=\"Make changes in your /project/lambdatest-config.json\"\n\"smart_ui\": {\n  \"project\": \"\",\n  \"options\": {\n    \"boundingBoxes\": [\n      {\n        \"left\": 100,\n        \"top\": 500,\n        \"right\": 800,\n        \"bottom\": 300\n      },\n      {\n        \"left\": 800,\n        \"top\": 50,\n        \"right\": 20,\n        \"bottom\": 700\n      }\n    ]\n  }\n}\n"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Selenium",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "text": "\n<\/TabItem>\n\n\n\n```json title=\"Make changes in your /project/lambdatest-config.json\"\n\"smart_ui\": {\n  \"project\": \"\",\n  \"options\": {\n    \"ignoredBoxes\": [\n      {\n        \"left\": 100,\n        \"top\": 500,\n        \"right\": 800,\n        \"bottom\": 300\n      },\n      {\n        \"left\": 800,\n        \"top\": 50,\n        \"right\": 20,\n        \"bottom\": 700\n      }\n    ]\n  }\n}\n"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Selenium",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "text": "\n<\/TabItem>\n\n\n\n```json title=\"Make changes in your /project/lambdatest-config.json\"\n\"smart_ui\": {\n  \"project\": \"\",\n  \"options\": {\n    \"ignoreAreasColoredWith\": {\n      \"r\": 242,\n      \"g\": 201,\n      \"b\": 76,\n      \"a\": 1\n    }\n  }\n}\n"
+      }
+    ],
+    "dateModified": "2026-09-09T19:10:37+05:30"
+  }) }}
+/>
+
 ## Our Pixel to Pixel (P2P) Comparison Options
 
 We offer multiple options for comparing the **Baseline** and the **Test Output** screenshots captured during your automation testing suites.
@@ -13,7 +62,7 @@ Here are common **pixel-to-pixel** comparison options. The first group is **acti
 - `ignore`: Reduces P2P false positives (`antialiasing`, `alpha`, `colors`, `nothing`).
 - `transparency`: Overlay transparency for the diff view.
 
-The sections **[Bounding Boxes](#bounding-boxes---compare-only-specific-area)**, **[Ignore Boxes](#ignore-boxes---ignore-only-specific-area)**, and **[Ignore Areas Colored](#ignore-areas-colored---removes-the-colored-content-from-the-comparison)** describe **region- and color-based** comparison. Examples nest keys under **`smartUI.options`** / **`smart_ui.options`** like the options above; **still validate** with your integration or support, see the warning before **Bounding Boxes**. For region-level control in the product UI, prefer **[Draw on UI / annotations](https://www.testmuai.com/support/docs/smartui-draw-on-ui/)**.
+The sections **[Bounding Boxes](#bounding-boxes---compare-only-specific-area)**, **[Ignore Boxes](#ignore-boxes---ignore-only-specific-area)**, and **[Ignore Areas Colored](#ignore-areas-colored---removes-the-colored-content-from-the-comparison)** describe **region- and color-based** comparison. Examples nest keys under **`smartUI.options`** / **`smart_ui.options`** like the options above; **still validate** with your integration or support, see the warning before **Bounding Boxes**. For region-level control in the product UI, prefer **[Draw on UI / annotations](/support/docs/smartui-draw-on-ui/)**.
 
 ## Examples with comparison settings
 
@@ -26,24 +75,24 @@ You can specify the following `capability` in the following format:
 ```js title="Make changes in your  your test configuration file"
 let capabilities = {
 
-  /*  ....Your Selenium capabilities go here */
+/*  ....Your Selenium capabilities go here */
 
-  "smartUI.project": "<Your Project Name>" // Your SmartUI project name
-  "smartUI.options": {
-    // highlight-next-line
-    "largeImageThreshold": 100 // The image threshold for comparison the min of 100 and max of 1200
-  }
+"smartUI.project": "<Your Project Name>" // Your SmartUI project name
+"smartUI.options": {
+// highlight-next-line
+"largeImageThreshold": 100 // The image threshold for comparison the min of 100 and max of 1200
+}
 };
 ```
 
 ```json title="Add the following in your /project/lambdatest-config.json"
 "smart_ui": {
-      "project": "<Your Project Name>" // Add your SmartUI Project Name here
-      "options": {
-        // highlight-next-line
-        "largeImageThreshold": 100 // The image threshold for comparison the min of 100 and max of 1200
-      }
-    }
+"project": "<Your Project Name>" // Add your SmartUI Project Name here
+"options": {
+// highlight-next-line
+"largeImageThreshold": 100 // The image threshold for comparison the min of 100 and max of 1200
+}
+}
 ```
 
 ### Error Identifier Types
@@ -60,24 +109,24 @@ You can specify the following `capability` in the following format:
 ```js title="Make changes in your  your test configuration file"
 let capabilities = {
 
-  /*  ....Your Selenium capabilities go here */
+/*  ....Your Selenium capabilities go here */
 
-  "smartUI.project": "<Your Project Name>" // Your SmartUI project name
-  "smartUI.options": {
-    // highlight-next-line
-    "errorType": "movement" // To set the error identifier
-  }
+"smartUI.project": "<Your Project Name>" // Your SmartUI project name
+"smartUI.options": {
+// highlight-next-line
+"errorType": "movement" // To set the error identifier
+}
 };
 ```
 
 ```json title="Make changes in your /project/lambdatest-config.json"
 "smart_ui": {
-      "project": "<Your Project Name>" // Add your SmartUI Project Name here
-      "options": {
-        // highlight-next-line
-        "errorType": "movement" // To set the error identifier
-      }
-    }
+"project": "<Your Project Name>" // Add your SmartUI Project Name here
+"options": {
+// highlight-next-line
+"errorType": "movement" // To set the error identifier
+}
+}
 
 ```
 
@@ -97,24 +146,24 @@ You can specify the following `capability` in the following format:
 ```js title="Make changes in your  your test configuration file"
 let capabilities = {
 
-  /*  ....Your Selenium capabilities go here */
+/*  ....Your Selenium capabilities go here */
 
-  "smartUI.project": "<Your Project Name>" // Your SmartUI project name
-  "smartUI.options": {
-    // highlight-next-line
-    "ignore": "antialiasing" // To set the ignore identifier
-  }
+"smartUI.project": "<Your Project Name>" // Your SmartUI project name
+"smartUI.options": {
+// highlight-next-line
+"ignore": "antialiasing" // To set the ignore identifier
+}
 };
 ```
 
 ```json title="Make changes in your /project/lambdatest-config.json"
 "smart_ui": {
-      "project": "<Your Project Name>" // Add your SmartUI Project Name here
-      "options": {
-        // highlight-next-line
-        "ignore": "antialiasing" // To set the ignore identifier
-      }
-    }
+"project": "<Your Project Name>" // Add your SmartUI Project Name here
+"options": {
+// highlight-next-line
+"ignore": "antialiasing" // To set the ignore identifier
+}
+}
 
 ```
 
@@ -127,29 +176,29 @@ You can specify the following `capability` in the following format:
 ```js title="Make changes in your  your test configuration file"
 let capabilities = {
 
-  /*  ....Your Selenium capabilities go here */
+/*  ....Your Selenium capabilities go here */
 
-  "smartUI.project": "<Your Project Name>" // Your SmartUI project name
-  "smartUI.options": {
-    // highlight-next-line
-    "transparency": 0.3 // minimum = 0 and maximum = 1 supports upto one decimal such as 0.1 to 0.9
-  }
+"smartUI.project": "<Your Project Name>" // Your SmartUI project name
+"smartUI.options": {
+// highlight-next-line
+"transparency": 0.3 // minimum = 0 and maximum = 1 supports upto one decimal such as 0.1 to 0.9
+}
 };
 ```
 
 ```json title="Make changes in your /project/lambdatest-config.json"
 "smart_ui": {
-      "project": "<Your Project Name>" // Add your SmartUI Project Name here
-      "options": {
-        // highlight-next-line
-        "transparency": 0.3 // minimum = 0 and maximum = 1 supports upto one decimal such as 0.1 to 0.9
-      }
-    }
+"project": "<Your Project Name>" // Add your SmartUI Project Name here
+"options": {
+// highlight-next-line
+"transparency": 0.3 // minimum = 0 and maximum = 1 supports upto one decimal such as 0.1 to 0.9
+}
+}
 
 ```
 
 **`boundingBoxes`, `ignoredBoxes`, `ignoreAreasColoredWith`**
-These three comparison modes exist in SmartUI’s **pixel-to-pixel** model. The examples below nest them under **`smartUI.options`** (Selenium) and **`smart_ui.options`** (Cypress), the same shape as **Image Threshold** through **Transparency**, but **behavior can still vary by integration**; **do not copy into production** without validating against your session or with **[support](mailto:support@testmuai.com)**. For box/color-style ignores in the UI, use **[Draw on UI](https://www.testmuai.com/support/docs/smartui-draw-on-ui/)** or confirm the supported payload with support.
+These three comparison modes exist in SmartUI’s **pixel-to-pixel** model. The examples below nest them under **`smartUI.options`** (Selenium) and **`smart_ui.options`** (Cypress), the same shape as **Image Threshold** through **Transparency**, but **behavior can still vary by integration**; **do not copy into production** without validating against your session or with **[support](mailto:support@testmuai.com)**. For box/color-style ignores in the UI, use **[Draw on UI](/support/docs/smartui-draw-on-ui/)** or confirm the supported payload with support.
 
 ### Bounding Boxes - Compare only specific area {#bounding-boxes---compare-only-specific-area}
 
@@ -179,36 +228,36 @@ bottom: 700
 
 let capabilities = {
 
-  /*  ....Your Selenium capabilities go here */
+/*  ....Your Selenium capabilities go here */
 
-  "smartUI.project": "<Your Project Name>", // Your SmartUI project name
-  "smartUI.options": {
-    // highlight-next-line
-    "boundingBoxes": [box1, box2] // Compare only these regions (P2P)
-  }
+"smartUI.project": "<Your Project Name>", // Your SmartUI project name
+"smartUI.options": {
+// highlight-next-line
+"boundingBoxes": [box1, box2] // Compare only these regions (P2P)
+}
 };
 
 ```
 
 ```json title="Make changes in your /project/lambdatest-config.json"
 "smart_ui": {
-  "project": "<Your Project Name>",
-  "options": {
-    "boundingBoxes": [
-      {
-        "left": 100,
-        "top": 500,
-        "right": 800,
-        "bottom": 300
-      },
-      {
-        "left": 800,
-        "top": 50,
-        "right": 20,
-        "bottom": 700
-      }
-    ]
-  }
+"project": "<Your Project Name>",
+"options": {
+"boundingBoxes": [
+{
+"left": 100,
+"top": 500,
+"right": 800,
+"bottom": 300
+},
+{
+"left": 800,
+"top": 50,
+"right": 20,
+"bottom": 700
+}
+]
+}
 }
 
 ```
@@ -241,36 +290,36 @@ bottom: 700
 
 let capabilities = {
 
-  /*  ....Your Selenium capabilities go here */
+/*  ....Your Selenium capabilities go here */
 
-  "smartUI.project": "<Your Project Name>", // Your SmartUI project name
-  "smartUI.options": {
-    // highlight-next-line
-    "ignoredBoxes": [box1, box2] // Ignore these regions during P2P compare
-  }
+"smartUI.project": "<Your Project Name>", // Your SmartUI project name
+"smartUI.options": {
+// highlight-next-line
+"ignoredBoxes": [box1, box2] // Ignore these regions during P2P compare
+}
 };
 
 ```
 
 ```json title="Make changes in your /project/lambdatest-config.json"
 "smart_ui": {
-  "project": "<Your Project Name>",
-  "options": {
-    "ignoredBoxes": [
-      {
-        "left": 100,
-        "top": 500,
-        "right": 800,
-        "bottom": 300
-      },
-      {
-        "left": 800,
-        "top": 50,
-        "right": 20,
-        "bottom": 700
-      }
-    ]
-  }
+"project": "<Your Project Name>",
+"options": {
+"ignoredBoxes": [
+{
+"left": 100,
+"top": 500,
+"right": 800,
+"bottom": 300
+},
+{
+"left": 800,
+"top": 50,
+"right": 20,
+"bottom": 700
+}
+]
+}
 }
 
 ```
@@ -286,36 +335,36 @@ You can specify the following `capability` in the following format:
 ```js title="Make changes in your  your test configuration file"
 // Bounding box sample settings
 const color = {
-  r: 242,
-  g: 201,
-  b: 76,
-  a: 1
+r: 242,
+g: 201,
+b: 76,
+a: 1
 };
 
 let capabilities = {
 
-  /*  ....Your Selenium capabilities go here */
+/*  ....Your Selenium capabilities go here */
 
-  "smartUI.project": "<Your Project Name>", // Your SmartUI project name
-  "smartUI.options": {
-    // highlight-next-line
-    "ignoreAreasColoredWith": color // Ignore pixels matching this RGBA in P2P compare
-  }
+"smartUI.project": "<Your Project Name>", // Your SmartUI project name
+"smartUI.options": {
+// highlight-next-line
+"ignoreAreasColoredWith": color // Ignore pixels matching this RGBA in P2P compare
+}
 };
 
 ```
 
 ```json title="Make changes in your /project/lambdatest-config.json"
 "smart_ui": {
-  "project": "<Your Project Name>",
-  "options": {
-    "ignoreAreasColoredWith": {
-      "r": 242,
-      "g": 201,
-      "b": 76,
-      "a": 1
-    }
-  }
+"project": "<Your Project Name>",
+"options": {
+"ignoreAreasColoredWith": {
+"r": 242,
+"g": 201,
+"b": 76,
+"a": 1
+}
+}
 }
 
 ```

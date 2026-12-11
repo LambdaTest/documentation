@@ -11,14 +11,14 @@ Follow these steps to generate a consolidated JUnit XML report:
 Configure all the necessary dependencies and configurations to your project.
 
 ### Step 2: Configure the HyperExecute YAML File
-In your HyperExecute YAML configuration, define the [report](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#report) parameters like this:
+In your HyperExecute YAML configuration, define the [report](/support/docs/deep-dive-into-hyperexecute-yaml/#report) parameters like this:
 
 ```yaml
 report: true
 partialReports:
-    frameworkName: junit
-    location: reports/
-    type: xml
+frameworkName: junit
+location: reports/
+type: xml
 ```
 
 ### Step 3: Execute Your Tests

@@ -2,10 +2,33 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
+\n- John <\n- John johndoe@example.com\n- John Doe"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "highlight-end",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "text": "\nThis is how you can pass the value of your email address via CLI by running the command\n\n```bash\n./hyperexecute --config RELATIVE_PATH_OF_YOUR_YAML_FILE --vars \"email=xyz@abc.com\" --vars \"email1=abc@xyz.com\""
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "highlight-end",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "text": "\n```bash\n./hyperexecute --config RELATIVE_PATH_OF_YOUR_YAML_FILE --vars \"email=xyz@abc.com,abc@xyz.com,def@wxy.com\""
+      }
+    ],
+    "dateModified": "2026-11-11T14:00:00+05:30"
+  }) }}
+/>
+
+# Receive Job Reports and Artifacts via Email
+
 Downloading Job Reports and Artifacts manually from the HyperExecute UI can be a time-consuming and repetitive task. To address this pain point, HyperExecute now provides the convenience of receiving Job Reports and Artifacts directly to your specified email addresses. This eliminates the need for manual downloads, allowing you to access critical job information instantly and effortlessly. Embrace the efficiency of automated delivery and spend less time navigating the UI and more time focusing on your development tasks.
 
 **On-premise deployments**
-On-prem, email reports work only if your deployment is set up to send email. Ask your admin. See the [On-Premise User Guide](https://www.testmuai.com/support/docs/hyperexecute-on-premise-user-guide/#step-8-review-results-and-rerun-failures).
+On-prem, email reports work only if your deployment is set up to send email. Ask your admin. See the [On-Premise User Guide](/support/docs/hyperexecute-on-premise-user-guide/#step-8-review-results-and-rerun-failures).
 
 ## YAML Configuration
 
@@ -13,9 +36,9 @@ To receive the Artifacts and Reports via mail, you will have to add the `email` 
 
 ```yaml
 email:
-  to:
-    - <your_email_id@example.com>
-    - <another_email_id@example.com>
+to:
+- <your_email_id@example.com>
+- <another_email_id@example.com>
 ```
 
 You can also use the `currentUser` tag to send the reports to the email ID of your choice.
@@ -24,8 +47,8 @@ You can also use the `currentUser` tag to send the reports to the email ID of yo
 
 ```yaml
 email:
-  to:
-    - currentUser
+to:
+- currentUser
 ```
 
 ## How to receive your Artifacts via Email?
@@ -38,22 +61,22 @@ Follow the below mentioned steps to receive your Artifacts via email:
 
 ```yaml
 uploadArtifacts:
-  - name: Reports 1
-    path:
-      - ProtractorTestReport.html
-      - xmlresults.xml
-    email:
-      to:
-        - <your_email_id@example.com>
-        - <another_email_id@example.com>
+- name: Reports 1
+path:
+- ProtractorTestReport.html
+- xmlresults.xml
+email:
+to:
+- <your_email_id@example.com>
+- <another_email_id@example.com>
 
-  - name: Reports 2
-    path:
-      - ProtractorTestReport.html
-      - xmlresults.xml
-    email:
-      to:
-        - currentUser
+- name: Reports 2
+path:
+- ProtractorTestReport.html
+- xmlresults.xml
+email:
+to:
+- currentUser
 ```
 
 ## How to receive your Job Report via Email?
@@ -69,13 +92,13 @@ Follow the below mentioned steps to receive your Job Reports via email:
 ```yaml
 report: true
 partialReports:
-  frameworkName: testng
-  location: target/surefire-reports/html
-  type: html
-  email:
-    to:
-      - <your_email_id@example.com>
-      - <another_email_id@example.com>
+frameworkName: testng
+location: target/surefire-reports/html
+type: html
+email:
+to:
+- <your_email_id@example.com>
+- <another_email_id@example.com>
 ```
 
 ## How to send emails based on the job status?
@@ -85,25 +108,25 @@ You can send the report or artifacts to different people depending on how the jo
 ```yaml
 report: true
 partialReports:
-  frameworkName: testng
-  location: target/surefire-reports/html
-  type: html
-  email:
-    to:
-      - qa-lead@example.com
-    failed:
-      - oncall@example.com
-      - dev-team@example.com
-    aborted:
-      - currentUser
+frameworkName: testng
+location: target/surefire-reports/html
+type: html
+email:
+to:
+- qa-lead@example.com
+failed:
+- oncall@example.com
+- dev-team@example.com
+aborted:
+- currentUser
 
 uploadArtifacts:
-  - name: Reports
-    path:
-      - reports/
-    email:
-      failed:
-        - oncall@example.com
+- name: Reports
+path:
+- reports/
+email:
+failed:
+- oncall@example.com
 ```
 
 With the configuration above:
@@ -161,30 +184,30 @@ Now that you have added your email IDs successfully, you can access your job rep
 ## How to dynamically set your email address?
 In your YAML configuration file instead of hardcoding the email address to which you want to share the report or artifacts, you can use a variable that can be set dynamically when you pass the execution command.
 
-In this example, the `${email}` and `${email1}` variables are used to specify the email address. You can pass the value of this variable using the [`vars`](https://www.testmuai.com/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/#--vars) flag as an argument when executing your test via CLI.
+In this example, the `${email}` and `${email1}` variables are used to specify the email address. You can pass the value of this variable using the [`vars`](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/#--vars) flag as an argument when executing your test via CLI.
 
 ```yaml title="hyperexecute.yaml"
 report: true
 partialReports:
-  location: target/surefire-reports/html
-  type: html
-  frameworkName: extent
+location: target/surefire-reports/html
+type: html
+frameworkName: extent
 # highlight-start
-  email:
-      to:
-        - "${email}"
-        - "${email1}"
+email:
+to:
+- "${email}"
+- "${email1}"
 # highlight-end
 
 uploadArtifacts:
-  - name: Reports 1
-    path:
-      - ProtractorTestReport.html
+- name: Reports 1
+path:
+- ProtractorTestReport.html
 # highlight-start
-    email:
-      to:
-        - "${email}"
-        - "${email1}"
+email:
+to:
+- "${email}"
+- "${email1}"
 # highlight-end
 ```
 
@@ -199,23 +222,23 @@ If you have a pipeline that requires multiple email values, consider consolidati
 ```yaml title="hyperexecute.yaml"
 report: true
 partialReports:
-  location: target/surefire-reports/html
-  type: html
-  frameworkName: extent
+location: target/surefire-reports/html
+type: html
+frameworkName: extent
 # highlight-start
-  email:
-      to:
-        - "${email}"
+email:
+to:
+- "${email}"
 # highlight-end
 
 uploadArtifacts:
-  - name: Reports 1
-    path:
-      - ProtractorTestReport.html
+- name: Reports 1
+path:
+- ProtractorTestReport.html
 # highlight-start
-    email:
-      to:
-        - "${email}"
+email:
+to:
+- "${email}"
 # highlight-end
 ```
 

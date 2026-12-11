@@ -2,6 +2,50 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
+\n\n\n\n```yaml reference title=\"hyperexecute.yaml\"\nhttps://github.com/LambdaTest/hyperexecute-maestro-sample-test/blob/main/yaml/android/android-realdevice.yaml"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Step 4: Configure YAML in your Test Suite (iOS-Simulator)",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "text": "<\/TabItem>\n\n<\/Tabs>\n> HyperExecute now supports [tunnel capabilities](/support/docs/hyperexecute-how-to-configure-tunnel/) for Maestro tests running on both virtual devices and real devices using the Raw Framework configuration.\n\n### Run Tests on iOS Virtual Devices\nTo run tests on iOS Virtual Devices, make the following changes in your `hyperexecute.yaml` file:\n\n- Change the `runson` key to `ios26`.\n- Set the `devices` array to `[\"iPhone 17\"]`.\n\nHere is the complete `hyperexecute.yaml` for running Maestro tests on iOS Virtual Devices:\n\n```yaml title=\"hyperexecute.yaml\"\n# Define the version of the configuration file\nversion: \"0.2\"\n\n# Enable autosplit for test execution\nautosplit: true\n\n# Set the concurrency level for test execution (2 devices in parallel)\nconcurrency: 2\n\n# Specify the target platform for test execution (iOS in this case)\n# runson: ios\nrunson: ios26\n\n# Enable dynamic allocation of resources\ndynamicAllocation: true\n\n# Test framework configuration\nframework:\n  # Name of the test framework (raw in this case)\n  name: raw\n  args:\n    # List of devices to run tests on (iPhone 17 on iOS 26.0 in this case)\n    # devices: [\".*-.*\", \".*-.*\", \".*-.*\"]\n    devices: [\"iPhone 17\"]\n    # devices: [\".*-26.0\"]\n    # Enable or disable video recording support\n    video: true\n    # Enable or disable device log support\n    deviceLog: true\n    # App ID to be installed (mandatory field, using )\n    # x86 build\n    # appId: lt://APP10160362031781245339521143 #Need to upload .zip file\n    # ARM Build for iOS 26.0 & above\n    appId: lt://APP123456789012345678901234567\n    # Build name for identification on the automation dashboard\n    buildName: maestro-t1\n    # Timeout for device queue\n    queueTimeout: 600\n    # Configuration fields specific to running raw tests\n    # region: ap\n    disableReleaseDevice: true\n    reservation: false\n    isRealMobile: false\n    network: true\n    platformName: ios\n\nenv:\n  MAESTRO: true\n  MAESTRO_LOGS_DIR: MaestroLogs\n\n# Pre-install required dependencies using pip\n# will need java and maestro inside the container\npre:\n  - chmod +x maestro-test/setup-script-iOS.sh\n  - chmod +x ./maestro-test/runTest_ios.sh\n  - ./maestro-test/setup-script-iOS.sh\n\n# Test discovery configuration\ntestDiscovery:\n  # Command to discover tests from the test.txt file\n  command: cat ./maestro-test/discover-iOS.txt\n  # Test discovery mode can be static/dynamic\n  mode: static\n  # Test type is raw (custom test implementation)\n  type: raw\n\n# Command to run the tests using the testRunnerCommand\ntestRunnerCommand: ./maestro-test/runTest_ios.sh $test \n    \n# Only report the status of the test framework\nframeworkStatusOnly: true\n\nreport: true\npartialReports:\n  - location: .\n    type: xml\n    frameworkName: junit\n\njobLabel: ['HYP', 'Maestro', 'iOS', Simulator]"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Update the runTest.sh file to include the --format junit flag in the maestro test command",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "YAML",
+        "text": "/home/ltuser/.maestro/bin/maestro test $1 --debug-output ./MaestroLogs --format junit"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Step 5: Generate JUnit XML Report",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "codeRepository": "https://github.com/LambdaTest/hyperexecute-maestro-sample-test",
+        "text": "When running on iOS real devices, you need to use a dedicated script since the execution flow differs slightly from iOS simulators and Android.\n\n```yaml reference\nhttps://github.com/LambdaTest/hyperexecute-maestro-sample-test/blob/main/maestro-test/runTest_ios_realdevice.sh"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "partialReports",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "text": "\n### \ud83d\udcd8 Use Cases\n#### Use Case 1: One Test per Task\nIf you're executing one test per task, a single `report.xml` will be generated per job. These individual reports can then be merged later for a consolidated result.\n\n#### Use Case 2: Multiple Tests on the same Task\nIn this case, the `report.xml` file gets overwritten after each test execution. This results in only the last test's results being preserved. To prevent overwriting, update your `testRunnerCommand` in the `hyperexecute.yaml` file to rename the report after each test:\n\n```yaml title=\"hyperexecute.yaml\"\ntestRunnerCommand: ./maestro-test/runTest.sh $test && mv report.xml $test.xml "
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "args",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "codeRepository": "https://github.com/LambdaTest/hyperexecute-maestro-sample-test",
+        "text": "\nand the launcher yaml file to tells maestro to use the pre-installed Wikipedia app.\n\n```yaml reference title=\"android-launch.yaml\"\nhttps://github.com/LambdaTest/hyperexecute-maestro-sample-test/blob/main/yaml/android/android-launch.yaml"
+      }
+    ],
+    "dateModified": "2026-09-09T19:10:37+05:30"
+  }) }}
+/>
+
 24/7 chat support or drop us an email to support@testmuai.com. To enable this for your organizaton, connect with us through our window.openLTChatWidget()}>24/7 chat support or drop us an email to support@testmuai.com. HyperExecute now supports tunnel capabilities for Maestro tests running on both virtual devices and real devices using the Raw Framework configuration. To run tests on iOS Virtual Devices, make the following changes in your hyperexecute.yaml file: Change the runson key to ios26. Set the devices array to [\"iPhone 17\"]. Here is the complete hyperexecute.yaml for running Maestro tests on iOS Virtual Devices: Ensure that the app is built for ARM or Universal (Dual-Architecture) and not as an x86-only binary. As shown in the appId field above, use the ARM build for iOS 26.0 and above.",
           "url": "https://www.testmuai.com/support/docs/hyperexecute-maestro-testing/#step-4-configure-yaml-in-your-test-suite"
         },
@@ -60,15 +104,15 @@
   ]) }}
 />
 
-Run your Maestro tests on HyperExecute with [YAML 0.2](https://www.testmuai.com/support/docs/hyperexecute-yaml-version0.2/). The [Prerequisites](#prerequisites), [CLI setup](#setting-up-hyperexecute-cli-for-maestro), and [app upload](#uploading-your-app-for-maestro) apply to every run. From there, execute your suite as standard [Maestro flows](#running-maestro-tests), or with [Maestro and Cucumber (BDD)](#running-maestro-tests-with-cucumber-bdd) if your tests are written in Gherkin. Both approaches conclude with the shared reporting step.
+Run your Maestro tests on HyperExecute with [YAML 0.2](/support/docs/hyperexecute-yaml-version0.2/). The [Prerequisites](#prerequisites), [CLI setup](#setting-up-hyperexecute-cli-for-maestro), and [app upload](#uploading-your-app-for-maestro) apply to every run. From there, execute your suite as standard [Maestro flows](#running-maestro-tests), or with [Maestro and Cucumber (BDD)](#running-maestro-tests-with-cucumber-bdd) if your tests are written in Gherkin. Both approaches conclude with the shared reporting step.
 
 ## Prerequisites
 To run the Tests on HyperExecute from your Local System, you are required:
 
-- Your TestMu AI [Username and Access key](https://www.testmuai.com/support/docs/hyperexecute-how-to-get-my-username-and-access-key/)
-- [HyperExecute CLI](https://www.testmuai.com/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/) in order to initiate a test execution Job .
-- Setup the [Environmental Variable](https://www.testmuai.com/support/docs/hyperexecute-environment-variable-setup/)
-- [HyperExecute YAML](https://www.testmuai.com/support/docs/hyperexecute-yaml-version0.2/) file which contains all the necessary instructions.
+- Your TestMu AI [Username and Access key](/support/docs/hyperexecute-how-to-get-my-username-and-access-key/)
+- [HyperExecute CLI](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/) in order to initiate a test execution Job .
+- Setup the [Environmental Variable](/support/docs/hyperexecute-environment-variable-setup/)
+- [HyperExecute YAML](/support/docs/hyperexecute-yaml-version0.2/) file which contains all the necessary instructions.
 
 ## Setting Up HyperExecute CLI for Maestro
 The CLI triggers your tests on HyperExecute. Download the binary on the host system and keep it in the root directory of your test suite.
@@ -84,12 +128,12 @@ You can download the CLI for your desired platform from the links below:
 ## Uploading Your App for Maestro
 Upload your _android_ application (.apk file) or iOS application (.ipa file) to the TestMu AI servers using our REST API. You need to provide your Username and AccessKey in the format `Username:AccessKey` in the cURL command for authentication.
 
-Enter your local path of the code repository instead of `<YOUR_LOCAL_APP_PATH>` in the below cURL command.
+Enter your local path of the code repository instead of `` in the below cURL command.
 
 {`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "appFile=@""" -F "name="sampleApp""
 `}
 
-> Response of above cURL will be a **JSON** object containing the `App ID` of the format - `<APP123456789012345678901234567>` and will be used in the next step.
+> Response of above cURL will be a **JSON** object containing the `App ID` of the format - `` and will be used in the next step.
 
 ## Running Maestro Tests
 Your tests are plain **Maestro flow files** that run directly on the grid, with no BDD layer on top.
@@ -120,7 +164,7 @@ https://github.com/LambdaTest/hyperexecute-maestro-sample-test/blob/main/yaml/an
 https://github.com/LambdaTest/hyperexecute-maestro-sample-test/blob/main/yaml/ios/ios-simulator.yaml
 ```
 
-> HyperExecute now supports [tunnel capabilities](https://www.testmuai.com/support/docs/hyperexecute-how-to-configure-tunnel/) for Maestro tests running on both virtual devices and real devices using the Raw Framework configuration.
+> HyperExecute now supports [tunnel capabilities](/support/docs/hyperexecute-how-to-configure-tunnel/) for Maestro tests running on both virtual devices and real devices using the Raw Framework configuration.
 
 **Running Tests on iOS Virtual Devices**
 To run tests on iOS Virtual Devices, make the following changes in your `hyperexecute.yaml` file:
@@ -153,56 +197,56 @@ tunnel: false
 
 # Test framework configuration
 framework:
-  # Name of the test framework (raw in this case)
-  name: raw
-  args:
-    # List of devices to run tests on (iPhone 17 on iOS 26.0 in this case)
-    # devices: [".*-.*", ".*-.*", ".*-.*"]
-    devices: ["iPhone 17"]
-    # devices: [".*-26.0"]
-    # Enable or disable video recording support
-    video: true
-    # Enable or disable device log support
-    deviceLog: true
-    # App ID to be installed (mandatory field, using <app_id>)
-    # x86 build
-    # appId: lt://APP10160362031781245339521143 #Need to upload .zip file
-    # ARM Build for iOS 26.0 & above
-    appId: lt://APP123456789012345678901234567
-    # Build name for identification on the automation dashboard
-    buildName: maestro-t1
-    # Timeout for device queue
-    queueTimeout: 600
-    # Configuration fields specific to running raw tests
-    # region: ap
-    disableReleaseDevice: true
-    reservation: false
-    isRealMobile: false
-    network: true
-    # Route device traffic through your whitelisted dedicated proxy IP.
-    # Requires the Dedicated Proxy paid plan. Set to true to enable.
-    dedicatedProxy: false
-    platformName: ios
+# Name of the test framework (raw in this case)
+name: raw
+args:
+# List of devices to run tests on (iPhone 17 on iOS 26.0 in this case)
+# devices: [".*-.*", ".*-.*", ".*-.*"]
+devices: ["iPhone 17"]
+# devices: [".*-26.0"]
+# Enable or disable video recording support
+video: true
+# Enable or disable device log support
+deviceLog: true
+# App ID to be installed (mandatory field, using <app_id>)
+# x86 build
+# appId: lt://APP10160362031781245339521143 #Need to upload .zip file
+# ARM Build for iOS 26.0 & above
+appId: lt://APP123456789012345678901234567
+# Build name for identification on the automation dashboard
+buildName: maestro-t1
+# Timeout for device queue
+queueTimeout: 600
+# Configuration fields specific to running raw tests
+# region: ap
+disableReleaseDevice: true
+reservation: false
+isRealMobile: false
+network: true
+# Route device traffic through your whitelisted dedicated proxy IP.
+# Requires the Dedicated Proxy paid plan. Set to true to enable.
+dedicatedProxy: false
+platformName: ios
 
 env:
-  MAESTRO: true
-  MAESTRO_LOGS_DIR: MaestroLogs
+MAESTRO: true
+MAESTRO_LOGS_DIR: MaestroLogs
 
 # Pre-install required dependencies using pip
 # will need java and maestro inside the container
 pre:
-  - chmod +x maestro-test/setup-script-iOS.sh
-  - chmod +x ./maestro-test/runTest_ios.sh
-  - ./maestro-test/setup-script-iOS.sh
+- chmod +x maestro-test/setup-script-iOS.sh
+- chmod +x ./maestro-test/runTest_ios.sh
+- ./maestro-test/setup-script-iOS.sh
 
 # Test discovery configuration
 testDiscovery:
-  # Command to discover tests from the test.txt file
-  command: cat ./maestro-test/discover-iOS.txt
-  # Test discovery mode can be static/dynamic
-  mode: static
-  # Test type is raw (custom test implementation)
-  type: raw
+# Command to discover tests from the test.txt file
+command: cat ./maestro-test/discover-iOS.txt
+# Test discovery mode can be static/dynamic
+mode: static
+# Test type is raw (custom test implementation)
+type: raw
 
 # Command to run the tests using the testRunnerCommand
 testRunnerCommand: ./maestro-test/runTest_ios.sh $test
@@ -212,9 +256,9 @@ frameworkStatusOnly: true
 
 report: true
 partialReports:
-  - location: .
-    type: xml
-    frameworkName: junit
+- location: .
+type: xml
+frameworkName: junit
 
 jobLabel: ['HYP', 'Maestro', 'iOS', Simulator]
 ```
@@ -253,21 +297,21 @@ A feature file reads as plain behavior:
 @android @navigation
 Feature: Navigation
 
-  @regression
-  Scenario: User opens search from the home screen
-    Given the Wikipedia app is installed
-    When I launch the app
-    And I skip onboarding if shown
-    And I tap the search icon
-    Then the search input should be visible
+@regression
+Scenario: User opens search from the home screen
+Given the Wikipedia app is installed
+When I launch the app
+And I skip onboarding if shown
+And I tap the search icon
+Then the search input should be visible
 ```
 
 ### Configuring the HyperExecute YAML
 The Cucumber YAML uses the same `raw` framework as the Maestro flow, with a few additions so `cucumber-js` can drive Maestro:
 
 - A `runtime` block (Java + Node) is added so `cucumber-js` can run.
-- Tests are discovered dynamically: `testDiscovery.command` runs `./discover/<platform>.sh`, which lists the `.feature` files to execute.
-- `testRunnerCommand` runs each feature through Cucumber via `./support/run-<target>.sh $test`.
+- Tests are discovered dynamically: `testDiscovery.command` runs `./discover/.sh`, which lists the `.feature` files to execute.
+- `testRunnerCommand` runs each feature through Cucumber via `./support/run-.sh $test`.
 - `partialReports` reads the JUnit XML that Cucumber writes to the `reports/` folder.
 
 ```yaml reference title="hyperexecute.yaml"
@@ -282,7 +326,7 @@ https://github.com/LambdaTest/hyperexecute-maestro-cucumber-sample/blob/main/yam
 https://github.com/LambdaTest/hyperexecute-maestro-cucumber-sample/blob/main/yaml/ios/ios-simulator.yaml
 ```
 
-The Cucumber sample installs the app with `appPath` (drop your build into the `apps/` folder). To run against a build you already uploaded, replace `appPath` with `appId: lt://<APP_ID>`.
+The Cucumber sample installs the app with `appPath` (drop your build into the `apps/` folder). To run against a build you already uploaded, replace `appPath` with `appId: lt://`.
 
 ### Executing Your Test Suite
 Run the CLI exactly as in the Maestro section, pointing `--config` at your Cucumber `hyperexecute.yaml`:
@@ -295,7 +339,7 @@ When the job completes, the HyperExecute dashboard shows your Cucumber run with 
 Both approaches feed HyperExecute a **JUnit XML** report through `partialReports`, with a small difference in setup:
 
 - **Maestro**: add the `--format junit` flag to `runTest.sh` (steps below).
-- **Maestro + Cucumber**: reporting is already wired. `./support/run-<target>.sh` runs `cucumber-js` with `--format junit:reports/<feature>.xml`, and the YAML's `partialReports` (pointing at `reports/`) picks it up. You can skip step 1 below.
+- **Maestro + Cucumber**: reporting is already wired. `./support/run-.sh` runs `cucumber-js` with `--format junit:reports/.xml`, and the YAML's `partialReports` (pointing at `reports/`) picks it up. You can skip step 1 below.
 
 1. Update the `runTest.sh` file to include the `--format junit` flag in the maestro test command:
 
@@ -319,9 +363,9 @@ https://github.com/LambdaTest/hyperexecute-maestro-sample-test/blob/main/maestro
 ```yaml title="hyperexecute.yaml"
 report: true
 partialReports:
-  - location: .
-    type: xml
-    frameworkName: junit
+- location: .
+type: xml
+frameworkName: junit
 ```
 
 ### 📘 Use Cases
@@ -355,10 +399,10 @@ You can configure your YAML files to launch the pre-installed app instead of upl
 ```yaml title="hyperexecute.yaml"
 ...//
 framework:
-  name: raw
-  args:
-    #highlight-next-line
-    appId: stock
+name: raw
+args:
+#highlight-next-line
+appId: stock
 ```
 
 and the launcher yaml file to tells maestro to use the pre-installed Wikipedia app.
@@ -415,15 +459,15 @@ Add the `otherApps` key to the `framework.args` block of the YAML you configured
 
 ```yaml title="hyperexecute.yaml"
 framework:
-  name: raw
-  args:
-    # Main app under test (local build or an uploaded lt:// app ID)
-    appPath: maestro-test/sample.apk
-    #highlight-start
-    # Secondary apps installed on the device for this run
-    otherApps:
-      - lt://APP10160332171786554938778428
-    #highlight-end
+name: raw
+args:
+# Main app under test (local build or an uploaded lt:// app ID)
+appPath: maestro-test/sample.apk
+#highlight-start
+# Secondary apps installed on the device for this run
+otherApps:
+- lt://APP10160332171786554938778428
+#highlight-end
 ```
 
 You can list more than one app under `otherApps`. HyperExecute installs each one before the run begins. This matches the configuration used in the Android real-device sample (`android-realdevice.yaml`) in the TestMu AI [Maestro sample repository](https://github.com/LambdaTest/hyperexecute-maestro-sample-test).
@@ -442,11 +486,11 @@ appId: org.wikipedia
 
 # Launch LambdaTest Proverbial
 - launchApp:
-    appId: com.lambdatest.proverbial
+appId: com.lambdatest.proverbial
 
 # Launch Wikipedia again
 - launchApp:
-    appId: org.wikipedia
+appId: org.wikipedia
 ```
 
 **Explanation:**
@@ -480,18 +524,18 @@ Add `dedicatedProxy: true` to the `framework.args` block, alongside your other d
 
 ```yaml title="hyperexecute.yaml"
 framework:
-  name: raw
-  args:
-    # ...your device capabilities
-    network: true
-    #highlight-next-line
-    dedicatedProxy: true
-    platformName: android
+name: raw
+args:
+# ...your device capabilities
+network: true
+#highlight-next-line
+dedicatedProxy: true
+platformName: android
 ```
 
-To let specific domains bypass the proxy and resolve locally, such as `localhost` or internal test endpoints, pair it with `bypassProxyDomains`. See [how to bypass domains on a dedicated proxy](https://www.testmuai.com/support/docs/bypass-proxy-domains/).
+To let specific domains bypass the proxy and resolve locally, such as `localhost` or internal test endpoints, pair it with `bypassProxyDomains`. See [how to bypass domains on a dedicated proxy](/support/docs/bypass-proxy-domains/).
 
 ### Verifying the Dedicated Proxy Egress IP
 After the run starts, confirm where traffic exits by opening the **Network** tab on the run and inspecting a request that returns the device's outbound IP. Without a dedicated proxy, traffic exits from a standard TestMu AI cloud address, AWS `us-east-1` (`44.214.175.17`) in this example. With `dedicatedProxy` enabled, it exits from your whitelisted proxy IP.
 
-For the full setup and IP whitelisting steps, see [how dedicated proxy IP whitelisting works](https://www.testmuai.com/support/docs/dedicated-proxy/).
+For the full setup and IP whitelisting steps, see [how dedicated proxy IP whitelisting works](/support/docs/dedicated-proxy/).

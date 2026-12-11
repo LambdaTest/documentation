@@ -4,11 +4,11 @@
 
 ## Overview
 
-The **Comparison** view plots individual test sessions against one another instead of averaging them. Use it to answer run-level questions the [App Profiling Trends](https://www.testmuai.com/support/docs/insights-app-profiling/) view cannot: whether a build regressed against the run before it, whether one device is slower than another on the same app, or why a single run behaved differently from the rest.
+The **Comparison** view plots individual test sessions against one another instead of averaging them. Use it to answer run-level questions the [App Profiling Trends](/support/docs/insights-app-profiling/) view cannot: whether a build regressed against the run before it, whether one device is slower than another on the same app, or why a single run behaved differently from the rest.
 
 Where Trends charts a metric over calendar time, Comparison charts it over **elapsed time within each run** — every session starts at `0:00`, so runs of different lengths and different start times line up and can be read against each other.
 
-Comparison is a different feature from **Compare mode** on the Trends widgets. Compare mode overlays a *dimension* — OS, device, build or label — on a single widget. Comparison overlays whole *test sessions* across every metric at once. See [Compare mode](https://www.testmuai.com/support/docs/insights-app-profiling/#compare-mode).
+Comparison is a different feature from **Compare mode** on the Trends widgets. Compare mode overlays a *dimension* — OS, device, build or label — on a single widget. Comparison overlays whole *test sessions* across every metric at once. See [Compare mode](/support/docs/insights-app-profiling/#compare-mode).
 
 ## How to access
 
@@ -49,7 +49,7 @@ Each metric renders as its own card, in this order: **CPU Utilization**, **Memor
 - **A shared elapsed-time X-axis.** Dragging on the **Comparison of Test Sessions** timeline at the top zooms every chart to the same window at once, which is what makes a spike in one metric comparable against another.
 - **Legend toggles.** Click a session in a card's legend to hide or show that series in that card. The last visible series cannot be hidden.
 - **Variant toggles** where a metric has more than one dimension: Application / System on CPU and Memory, Read / Write on Disk, Upload / Download on Network, and Startup Time / Load Time on the startup card.
-- **SLA bands and threshold lines** are drawn from the same org-level thresholds used everywhere else on the dashboard. See [SLA thresholds](https://www.testmuai.com/support/docs/insights-app-profiling/#sla-thresholds).
+- **SLA bands and threshold lines** are drawn from the same org-level thresholds used everywhere else on the dashboard. See [SLA thresholds](/support/docs/insights-app-profiling/#sla-thresholds).
 - **A stats table** under every chart with **Avg**, **Min**, **Max** and **P90** per session.
 
 **Startup Time** is a grouped bar chart rather than a line — it reports one Cold and one Hot value per run, with the Cold and Hot SLA lines drawn across it. Its **Load Time** variant switches to per-page-label load times, plotted by label instead of by elapsed time.
@@ -58,7 +58,7 @@ Each metric renders as its own card, in this order: **CPU Utilization**, **Memor
 
 Every stats table reports all four aggregations **side by side, always**, for each selected session.
 
-There is no Average / p90 toggle on this view. The [Average and p90 views](https://www.testmuai.com/support/docs/insights-app-profiling/#average-and-p90-views) toggle on the Trends view does not carry across, and switching between the two will not change what Comparison shows — it does not need to, because Comparison already shows you every aggregation at once for the handful of runs you have selected. That is the more useful shape when you are looking at individual runs rather than a population.
+There is no Average / p90 toggle on this view. The [Average and p90 views](/support/docs/insights-app-profiling/#average-and-p90-views) toggle on the Trends view does not carry across, and switching between the two will not change what Comparison shows — it does not need to, because Comparison already shows you every aggregation at once for the handful of runs you have selected. That is the more useful shape when you are looking at individual runs rather than a population.
 
 ## Baseline and Baseline Diff
 
@@ -86,5 +86,5 @@ The URL preserves the test and the active view, so a link copied from Comparison
 
 ## Related
 
-- [App Profiling Trends](https://www.testmuai.com/support/docs/insights-app-profiling/) — the aggregated view, its filters, widgets, SLA thresholds and breach alerts.
-- [App Performance Analytics](https://www.testmuai.com/support/docs/appium-app-performance-analytics/) — how to enable App Profiling on Appium tests and review per-session metrics.
+- [App Profiling Trends](/support/docs/insights-app-profiling/) — the aggregated view, its filters, widgets, SLA thresholds and breach alerts.
+- [App Performance Analytics](/support/docs/appium-app-performance-analytics/) — how to enable App Profiling on Appium tests and review per-session metrics.

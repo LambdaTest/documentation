@@ -8,11 +8,11 @@ When used, this capability hides all the keystrokes and other required values, a
 
 ## Syntax
 
-Add the maskCommands capability to your capabilities configuration. It sits alongside the other [Selenium automation capabilities](https://www.testmuai.com/support/docs/selenium-automation-capabilities/) you can set for a test session.
+Add the maskCommands capability to your capabilities configuration. It sits alongside the other [Selenium automation capabilities](/support/docs/selenium-automation-capabilities/) you can set for a test session.
 
 **Syntax (Java)**:
 
-`capabilities.setCapability("lambdaMaskCommands", {"<array of values to be hidden>"});`
+`capabilities.setCapability("lambdaMaskCommands", {""});`
 
 ## Supported Values
 
@@ -82,8 +82,8 @@ capabilities.setCapability("network.mask", "true");
 
 ```python
 capabilities = {
-    "network.mask": "true"
-    # Add other capabilities as needed
+"network.mask": "true"
+# Add other capabilities as needed
 }
 ```
 
@@ -91,8 +91,8 @@ capabilities = {
 
 ```javascript
 const capabilities = {
-    "network.mask": "true"
-    // Add other capabilities as needed
+"network.mask": "true"
+// Add other capabilities as needed
 };
 ```
 
@@ -169,6 +169,6 @@ Network data masking supports several testing and security scenarios.
 
 Continue with these related guides:
 
-- [Custom Headers](https://www.testmuai.com/support/docs/custom-headers/)
-- [Debugging Options](https://www.testmuai.com/support/docs/debugging-options/)
-- [Selenium Automation Capabilities](https://www.testmuai.com/support/docs/selenium-automation-capabilities/)
+- [Custom Headers](/support/docs/custom-headers/)
+- [Debugging Options](/support/docs/debugging-options/)
+- [Selenium Automation Capabilities](/support/docs/selenium-automation-capabilities/)

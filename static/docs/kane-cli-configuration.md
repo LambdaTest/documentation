@@ -4,7 +4,7 @@
 
 Kane CLI stores persistent settings at `~/.testmuai/kaneai/tui-config.json`. Most settings are managed through `kane-cli config` subcommands; a few are managed through interactive pickers in TUI mode, and one (code export) is toggled from the TUI menu.
 
-Authentication credentials are managed separately under `~/.testmuai/kaneai/profiles/`. See [Authentication](https://www.testmuai.com/support/docs/kane-cli-authentication/).
+Authentication credentials are managed separately under `~/.testmuai/kaneai/profiles/`. See [Authentication](/support/docs/kane-cli-authentication/).
 
 ## Viewing Settings
 
@@ -20,20 +20,20 @@ The output groups settings under three headings:
 Configuration
 
 Auth
-  method   oauth | basic (user@example.com) | not configured
-  profile  default
-  env      prod
+method   oauth | basic (user@example.com) | not configured
+profile  default
+env      prod
 
 Defaults
-  url      https://kaneai-playground.lambdatest.io
-  model    v16-alpha
-  mode     testing
-  window   1920x1080
-  project  (none)
-  folder   (none)
+url      https://kaneai-playground.lambdatest.io
+model    v16-alpha
+mode     testing
+window   1920x1080
+project  (none)
+folder   (none)
 
 Paths
-  chrome   /Users/you/.testmuai/kaneai/chrome-profiles/work
+chrome   /Users/you/.testmuai/kaneai/chrome-profiles/work
 ```
 
 Empty fields are shown as `(none)`. The `chrome` path is empty by default, in which case Kane CLI launches Chrome with a temporary profile each run.
@@ -42,23 +42,23 @@ Empty fields are shown as `(none)`. The `chrome` path is empty by default, in wh
 
 | Field | Type | Default | Description | How to Change |
 |-------|------|---------|-------------|---------------|
-| `window_size.width` | integer | `1920` | Chrome window width in pixels (800–3840) | `kane-cli config set-window <WxH>` |
-| `window_size.height` | integer | `1080` | Chrome window height in pixels (600–2160) | `kane-cli config set-window <WxH>` |
+| `window_size.width` | integer | `1920` | Chrome window width in pixels (800–3840) | `kane-cli config set-window ` |
+| `window_size.height` | integer | `1080` | Chrome window height in pixels (600–2160) | `kane-cli config set-window ` |
 | `chrome_profile_path` | string | `""` | Path to a Chrome user-data dir. Empty means a fresh profile per run. | `kane-cli config chrome-profile [path]` |
-| `default_url` | string \| null | `https://kaneai-playground.lambdatest.io` | Starting URL when a run begins. | `kane-cli config set-url <url>` |
+| `default_url` | string \| null | `https://kaneai-playground.lambdatest.io` | Starting URL when a run begins. | `kane-cli config set-url ` |
 | `model` | string | `"v16-alpha"` | Reasoning + vision model used by the agent. | Internal default |
 | `project_id` | string \| null | `null` | TestMu AI Test Manager project ID for upload | `kane-cli config project [id]` |
 | `project_name` | string \| null | `null` | Display name of the selected project | Set by `kane-cli config project` |
 | `folder_id` | string \| null | `null` | TestMu AI Test Manager folder ID for upload | `kane-cli config folder [id]` |
 | `folder_name` | string \| null | `null` | Display name of the selected folder | Set by `kane-cli config folder` |
-| `mode` | `"action"` \| `"testing"` | `"testing"` | Agent behaviour on auth walls, blocked pages, or error pages. | `kane-cli config set-mode <action\|testing>` |
-| `target` | `"desktop"` \| `"emulator"` \| `"simulator"` | `"desktop"` | Default run target. `desktop` runs the Chrome browser; `emulator` and `simulator` run against a virtual Android or iOS device (macOS Apple Silicon only). See [Mobile Target](#mobile-target). | `kane-cli config set-target <desktop\|emulator\|simulator>` |
-| `device_name` | string \| null | `null` | Default mobile device, by the name `kane-cli devices list --target <kind>` prints. Pairs with `os_version`. When empty, a TTY run prompts once and saves the choice; a non-interactive run needs `--device-name` or this key set. Ignored on the `desktop` target. | `kane-cli config set-device-name <name>` |
-| `os_version` | string \| null | `null` | OS version of the default mobile device (`14`, `17.5`). Required alongside `device_name`. | `kane-cli config set-os-version <version>` |
-| `app` | string \| null | `null` | Default app under test for mobile runs: a build path (`.apk` or `.zip`) or an uploaded app id. Ignored on the `desktop` target. | `kane-cli config set-app <path\|APPid>` |
-| `bug_detection` | `"off"` \| `"stop"` \| `"continue"` | `"off"` | Whether the agent flags suspected product bugs while authoring. See [Bug detection](#bug-detection). | `kane-cli config set-bug-detection <mode>`, or per-run `--bug-detection` |
+| `mode` | `"action"` \| `"testing"` | `"testing"` | Agent behaviour on auth walls, blocked pages, or error pages. | `kane-cli config set-mode ` |
+| `target` | `"desktop"` \| `"emulator"` \| `"simulator"` | `"desktop"` | Default run target. `desktop` runs the Chrome browser; `emulator` and `simulator` run against a virtual Android or iOS device (macOS Apple Silicon only). See [Mobile Target](#mobile-target). | `kane-cli config set-target ` |
+| `device_name` | string \| null | `null` | Default mobile device, by the name `kane-cli devices list --target ` prints. Pairs with `os_version`. When empty, a TTY run prompts once and saves the choice; a non-interactive run needs `--device-name` or this key set. Ignored on the `desktop` target. | `kane-cli config set-device-name ` |
+| `os_version` | string \| null | `null` | OS version of the default mobile device (`14`, `17.5`). Required alongside `device_name`. | `kane-cli config set-os-version ` |
+| `app` | string \| null | `null` | Default app under test for mobile runs: a build path (`.apk` or `.zip`) or an uploaded app id. Ignored on the `desktop` target. | `kane-cli config set-app ` |
+| `bug_detection` | `"off"` \| `"stop"` \| `"continue"` | `"off"` | Whether the agent flags suspected product bugs while authoring. See [Bug detection](#bug-detection). | `kane-cli config set-bug-detection `, or per-run `--bug-detection` |
 | `code_export.enabled` | boolean | `false` | Generate code export after upload completes. | TUI menu, or `--code-export` flag |
-| `code_export.language` | `"python"` \| `"javascript"` | `"python"` | Output language for generated code. Accepts `python` or `javascript`. | `--code-language <lang>` |
+| `code_export.language` | `"python"` \| `"javascript"` | `"python"` | Output language for generated code. Accepts `python` or `javascript`. | `--code-language ` |
 | `code_export.skip_validation` | boolean | `true` | Skip post-codegen worker-side validation. | TUI menu, or `--skip-code-validation` |
 
 ## Updating Settings
@@ -79,7 +79,7 @@ In TUI mode, the same setting can be edited through an interactive window-size p
 
 kane-cli needs a start URL for the first navigation of a run. It resolves one in this order, first match wins:
 
-1. The `--url <url>` flag on `kane-cli run` / `kane-cli testmd run`.
+1. The `--url ` flag on `kane-cli run` / `kane-cli testmd run`.
 2. (test.md only) the `url:` key in the file's frontmatter.
 3. The configured `default_url` — set with `config set-url`.
 
@@ -89,9 +89,9 @@ kane-cli config set-url https://app.example.com
 
 Bare domains are accepted and normalized — `config set-url example.com` stores `https://example.com`. The value is rejected without changing the saved config if it is not a valid URL. The built-in playground value (`https://kaneai-playground.lambdatest.io`) counts as "unset", so a fresh install behaves as if no default were configured.
 
-In TUI mode, set the same value with `/config set-url <url>`, or pick **Default URL** from the interactive `/config` menu.
+In TUI mode, set the same value with `/config set-url `, or pick **Default URL** from the interactive `/config` menu.
 
-If none of the three sources supplies a URL, kane-cli falls back to a site named in the objective itself (e.g. "Go to amazon.com and …"). When nothing provides a start URL at all, an interactive terminal asks you for one, while a non-interactive (CI) run fails — pass `--allow-missing-url` to a non-TTY run to proceed from the browser's current page instead. See [Run options](https://www.testmuai.com/support/docs/kane-cli-modes/#run-options).
+If none of the three sources supplies a URL, kane-cli falls back to a site named in the objective itself (e.g. "Go to amazon.com and …"). When nothing provides a start URL at all, an interactive terminal asks you for one, while a non-interactive (CI) run fails — pass `--allow-missing-url` to a non-TTY run to proceed from the browser's current page instead. See [Run options](/support/docs/kane-cli-modes/#run-options).
 
 ### Test Manager Project
 
@@ -107,11 +107,11 @@ You can also set a project ID directly without the picker:
 kane-cli config project <project-id>
 ```
 
-In a non-interactive shell (CI, pipes), pass an explicit `<project-id>`. To discover the right ID first, use `kane-cli projects list` (see [Test Manager Integration](https://www.testmuai.com/support/docs/kane-cli-tms-integration/)).
+In a non-interactive shell (CI, pipes), pass an explicit ``. To discover the right ID first, use `kane-cli projects list` (see [Test Manager Integration](/support/docs/kane-cli-tms-integration/)).
 
-If you don't configure a project at all, kane-cli auto-resolves a sensible default when the first run starts — see "Auto-default on first run" in [Test Manager Integration](https://www.testmuai.com/support/docs/kane-cli-tms-integration/).
+If you don't configure a project at all, kane-cli auto-resolves a sensible default when the first run starts — see "Auto-default on first run" in [Test Manager Integration](/support/docs/kane-cli-tms-integration/).
 
-See [Test Manager Integration](https://www.testmuai.com/support/docs/kane-cli-tms-integration/) for how project selection feeds into uploads.
+See [Test Manager Integration](/support/docs/kane-cli-tms-integration/) for how project selection feeds into uploads.
 
 ### Test Manager Folder
 
@@ -127,13 +127,13 @@ To set a folder ID without the picker:
 kane-cli config folder <folder-id>
 ```
 
-For scripted discovery in non-TTY contexts, use `kane-cli folders list` — see [Test Manager Integration](https://www.testmuai.com/support/docs/kane-cli-tms-integration/).
+For scripted discovery in non-TTY contexts, use `kane-cli folders list` — see [Test Manager Integration](/support/docs/kane-cli-tms-integration/).
 
-See [Test Manager Integration](https://www.testmuai.com/support/docs/kane-cli-tms-integration/) for how folder selection feeds into uploads.
+See [Test Manager Integration](/support/docs/kane-cli-tms-integration/) for how folder selection feeds into uploads.
 
 ### Self-healing for stale IDs
 
-If a previously-configured project or folder later becomes unusable (deleted, renamed, you lost access, or you typed an invalid ID by accident), kane-cli detects the bad ID on the next run, clears it, and auto-resolves a new default instead of letting the run proceed with a dead value and silently failing the upload. To rebind explicitly, run `kane-cli config project` again (or `kane-cli projects list` followed by `kane-cli config project <id>`).
+If a previously-configured project or folder later becomes unusable (deleted, renamed, you lost access, or you typed an invalid ID by accident), kane-cli detects the bad ID on the next run, clears it, and auto-resolves a new default instead of letting the run proceed with a dead value and silently failing the upload. To rebind explicitly, run `kane-cli config project` again (or `kane-cli projects list` followed by `kane-cli config project `).
 
 ### Mode
 
@@ -147,7 +147,7 @@ kane-cli config set-mode testing
 - **`testing`** (default): the agent treats those pages as part of the run and continues. Use this when you expect the agent to push through gates that would otherwise stop a real user.
 - **`action`**: the agent hard-stops on authentication, blocked, and error pages so you can intervene manually before the run proceeds.
 
-You can override the saved mode for a single run with `--mode <action|testing>` on `kane-cli run`.
+You can override the saved mode for a single run with `--mode ` on `kane-cli run`.
 
 ### Mobile Target
 
@@ -161,10 +161,10 @@ kane-cli config set-app ./builds/app-debug.apk
 ```
 
 - **`target`**: `desktop`, the default, runs Chrome. `emulator` runs a virtual Android device and `simulator` a virtual iOS device. Existing web runs are unaffected.
-- **`device_name`** and **`os_version`**: the device a mobile run selects, in the vocabulary of `kane-cli devices list --target <kind>`. A name needs a version, and a version on its own matches any device running it. When unset, a TTY run prompts once and saves the choice. Non-interactive runs need them set, either here or with `--device-name` and `--os-version`.
+- **`device_name`** and **`os_version`**: the device a mobile run selects, in the vocabulary of `kane-cli devices list --target `. A name needs a version, and a version on its own matches any device running it. When unset, a TTY run prompts once and saves the choice. Non-interactive runs need them set, either here or with `--device-name` and `--os-version`.
 - **`app`**: the app under test for a mobile run, a build path (emulator `.apk`, simulator `.zip`) or an uploaded app id, `APP` followed by six or more digits. Required for every mobile run. On the `desktop` target, `device` and `app` are ignored.
 
-A run reads these as its defaults. Override any of them for a single run with `--target`, `--device-name`, `--os-version`, and `--app`. Setup and the full list of accepted app formats are in [Mobile Testing](https://www.testmuai.com/support/docs/kane-cli-mobile/). These defaults describe devices on this machine. A [`testrun run --remote`](https://www.testmuai.com/support/docs/kane-cli-remote-execution/) run names its device from the grid catalog with the same two flags.
+A run reads these as its defaults. Override any of them for a single run with `--target`, `--device-name`, `--os-version`, and `--app`. Setup and the full list of accepted app formats are in [Mobile Testing](/support/docs/kane-cli-mobile/). These defaults describe devices on this machine. A [`testrun run --remote`](/support/docs/kane-cli-remote-execution/) run names its device from the grid catalog with the same two flags.
 
 ### Bug detection
 
@@ -176,11 +176,11 @@ kane-cli config set-bug-detection continue
 
 - **`off`** (default) — no bug detection; behaviour is identical to previous releases.
 - **`stop`** — a confirmed product bug fails the step and ends the run.
-- **`continue`** — the confirmed bug is recorded (in the run result and the [evidence pack](https://www.testmuai.com/support/docs/kane-cli-evidence/)) and the run keeps going.
+- **`continue`** — the confirmed bug is recorded (in the run result and the [evidence pack](/support/docs/kane-cli-evidence/)) and the run keeps going.
 
 This applies to **authoring** steps only. Replayed steps don't need it: a failed replay is always investigated automatically, regardless of this setting.
 
-Override the saved value for a single run with `--bug-detection <off|stop|continue>` on `kane-cli run`, `kane-cli testmd run`, or `kane-cli testrun run`. The setting appears in the TUI Config screen as **Bug Detection** and in `kane-cli config show` output.
+Override the saved value for a single run with `--bug-detection ` on `kane-cli run`, `kane-cli testmd run`, or `kane-cli testrun run`. The setting appears in the TUI Config screen as **Bug Detection** and in `kane-cli config show` output.
 
 ### Code Export
 
@@ -189,10 +189,10 @@ The `code_export` block enables and configures generated code output produced af
 - **The TUI**: open the config menu, choose Code Export, and toggle the `enabled` and `skip_validation` switches. The TUI writes the change back to `tui-config.json`.
 - **Per-run flags** on `kane-cli run`:
   - `--code-export` to enable for this run only
-  - `--code-language <lang>` to pick the output language (`python` or `javascript`)
+  - `--code-language ` to pick the output language (`python` or `javascript`)
   - `--skip-code-validation` / `--no-skip-code-validation` to control post-codegen validation
 
-Code export requires a Test Manager upload, so it is only meaningful when a project is configured. See [Test Manager Integration](https://www.testmuai.com/support/docs/kane-cli-tms-integration/) for the full upload pipeline.
+Code export requires a Test Manager upload, so it is only meaningful when a project is configured. See [Test Manager Integration](/support/docs/kane-cli-tms-integration/) for the full upload pipeline.
 
 ## Chrome Management
 
@@ -200,7 +200,7 @@ Code export requires a Test Manager upload, so it is only meaningful when a proj
 
 By default, `chrome_profile_path` is empty and Kane CLI launches Chrome with a fresh, temporary user-data directory each run. A clean per-run profile isolates cookies and storage between runs and prevents extensions, password autofill, or signed-in sessions from leaking into automation.
 
-When you select a named Chrome profile, Kane CLI stores it under `~/.testmuai/kaneai/chrome-profiles/<name>` and reuses that directory across runs. This is useful when a test depends on having a logged-in session, a saved address, or a specific extension installed.
+When you select a named Chrome profile, Kane CLI stores it under `~/.testmuai/kaneai/chrome-profiles/` and reuses that directory across runs. This is useful when a test depends on having a logged-in session, a saved address, or a specific extension installed.
 
 ### Choosing a Different Profile
 
@@ -241,11 +241,11 @@ A handful of environment variables control how kane-cli locates and launches Chr
 | `KANE_CLI_CDP_TIMEOUT_MS` | Per-attempt timeout, in milliseconds, for Chrome to become reachable over the DevTools Protocol. Default `30000`. Raise it on slow or cold CI runners. |
 | `KANE_CLI_CDP_RETRIES` | Extra Chrome launch attempts after the first when CDP readiness fails. Default `2` (so up to three attempts total); set `0` for a single attempt. Each retry uses a short backoff. |
 
-The CDP timeout and retry settings only affect transient launch failures (Chrome started but did not become reachable in time) — a missing or invalid binary fails immediately without retrying. See [Chrome failed to launch](https://www.testmuai.com/support/docs/kane-cli-troubleshooting/#chrome-failed-to-launch) for the matching troubleshooting steps.
+The CDP timeout and retry settings only affect transient launch failures (Chrome started but did not become reachable in time) — a missing or invalid binary fails immediately without retrying. See [Chrome failed to launch](/support/docs/kane-cli-troubleshooting/#chrome-failed-to-launch) for the matching troubleshooting steps.
 
 ### Context sync environment variables
 
-[Sharing the context graph](https://www.testmuai.com/support/docs/kane-cli-assurance-sharing/) reads a few environment variables, never `tui-config.json`.
+[Sharing the context graph](/support/docs/kane-cli-assurance-sharing/) reads a few environment variables, never `tui-config.json`.
 
 | Variable | Effect |
 |----------|--------|
@@ -260,7 +260,7 @@ Two places on disk belong to sharing and are not touched by a settings reset:
 
 | Path | Holds |
 |------|-------|
-| `~/.testmuai/kaneai/context-sync/<name>.json` | the saved S3 key pair for the location named `<name>`, readable by you only (mode `0600`). `kane-cli context sync remove <name>` deletes it. The file belongs to the name, not to one store: every store on this machine whose location is called `<name>` reads it, and binding another bucket under that name from any store replaces it, so give each bucket its own name. |
+| `~/.testmuai/kaneai/context-sync/.json` | the saved S3 key pair for the location named ``, readable by you only (mode `0600`). `kane-cli context sync remove ` deletes it. The file belongs to the name, not to one store: every store on this machine whose location is called `` reads it, and binding another bucket under that name from any store replaces it, so give each bucket its own name. |
 | `~/.testmuai/kaneai/context-sync/mirrors/` | Kane CLI's own cache of each GitHub location (bare Git objects, no checkout). Safe to delete, and the next command fetches again. |
 
 ## Resetting Settings

@@ -2,6 +2,15 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
+{\n  test('Search LambdaTest on Bing', async ({ page }) => {\n    await page.goto('https://www.bing.com')\n    const element = await page.$('[aria-label=\"Enter your search term\"]')\n    await element.click()\n    await element.type('LambdaTest')\n    await element.press('Enter')\n    const title = await page.title()\n\n    console.log('Page title:: ', title)\n    // Use the expect API for assertions provided by playwright\n    expect(title).toEqual(expect.stringContaining('LambdaTest'))\n  })\n})"
+      }
+    ],
+    "dateModified": "2026-09-09T19:13:32+05:30"
+  }) }}
+/>
+
+# How to Use the Playwright Test Runner on TestMu AI
+
 If you already write end-to-end tests with the Playwright test runner, you can run them on TestMu AI to reach real browser and operating system combinations instead of local ones. You keep parallel execution, context isolation, fixtures, and the video and screenshot artifacts captured on failure. You point the test runner at TestMu AI by naming target browsers in the `projects` array of your `playwright.config.js`.
 
 ## Prerequisites
@@ -47,22 +56,22 @@ testMatch: '**/*.spec.js',
 timeout: 60000,
 projects: [
 // -- LambdaTest Config --
-  // name in the format: browserName:browserVersion:platform@lambdatest
-  // Browsers allowed: `Chrome`, `MicrosoftEdge`, `pw-chromium`, `pw-firefox` and `pw-webkit`
-  // Use additional configuration options provided by Playwright if required: https://playwright.dev/docs/api/class-testconfig
-    {
-      name: 'chrome:latest:MacOS Catalina@lambdatest',
-      use: {
-        viewport: { width: 1920, height: 1080 }
-      }
-    },
-    {
-      name: 'MicrosoftEdge:90:Windows 10@lambdatest',
-      use: {
-        ...devices['iPhone 12 Pro Max']
-      }
-    },
-  ]
+// name in the format: browserName:browserVersion:platform@lambdatest
+// Browsers allowed: `Chrome`, `MicrosoftEdge`, `pw-chromium`, `pw-firefox` and `pw-webkit`
+// Use additional configuration options provided by Playwright if required: https://playwright.dev/docs/api/class-testconfig
+{
+name: 'chrome:latest:MacOS Catalina@lambdatest',
+use: {
+viewport: { width: 1920, height: 1080 }
+}
+},
+{
+name: 'MicrosoftEdge:90:Windows 10@lambdatest',
+use: {
+...devices['iPhone 12 Pro Max']
+}
+},
+]
 }
 
 module.exports = config
@@ -88,49 +97,49 @@ const { devices } = require('@playwright/test')
 
 // Playwright config to run tests on LambdaTest platform and local
 const config = {
-  testDir: 'tests',
-  testMatch: '**/*.spec.js',
-  timeout: 60000,
-  use: {
-    viewport: null
-  },
-  projects: [
-    // -- LambdaTest Config --
-    // name in the format: browserName:browserVersion:platform@lambdatest
-    // Browsers allowed: `Chrome`, `MicrosoftEdge`, `pw-chromium`, `pw-firefox` and `pw-webkit`
-    // Use additional configuration options provided by Playwright if required: https://playwright.dev/docs/api/class-testconfig
-    {
-      name: 'chrome:latest:MacOS Catalina@lambdatest',
-      use: {
-        viewport: { width: 1920, height: 1080 }
-      }
-    },
-    {
-      name: 'chrome:latest:Windows 10@lambdatest',
-      use: {
-        viewport: { width: 1280, height: 720 }
-      }
-    },
-    {
-      name: 'MicrosoftEdge:90:Windows 10@lambdatest',
-      use: {
-        ...devices['iPhone 12 Pro Max']
-      }
-    },
-    {
-      name: 'pw-firefox:latest:Windows 10@lambdatest',
-      use: {
-        viewport: { width: 1280, height: 720 }
-      }
-    },
-    {
-      name: 'pw-webkit:latest:Windows 10@lambdatest',
-      use: {
-        viewport: { width: 1920, height: 1080 }
-      }
-    }
+testDir: 'tests',
+testMatch: '**/*.spec.js',
+timeout: 60000,
+use: {
+viewport: null
+},
+projects: [
+// -- LambdaTest Config --
+// name in the format: browserName:browserVersion:platform@lambdatest
+// Browsers allowed: `Chrome`, `MicrosoftEdge`, `pw-chromium`, `pw-firefox` and `pw-webkit`
+// Use additional configuration options provided by Playwright if required: https://playwright.dev/docs/api/class-testconfig
+{
+name: 'chrome:latest:MacOS Catalina@lambdatest',
+use: {
+viewport: { width: 1920, height: 1080 }
+}
+},
+{
+name: 'chrome:latest:Windows 10@lambdatest',
+use: {
+viewport: { width: 1280, height: 720 }
+}
+},
+{
+name: 'MicrosoftEdge:90:Windows 10@lambdatest',
+use: {
+...devices['iPhone 12 Pro Max']
+}
+},
+{
+name: 'pw-firefox:latest:Windows 10@lambdatest',
+use: {
+viewport: { width: 1280, height: 720 }
+}
+},
+{
+name: 'pw-webkit:latest:Windows 10@lambdatest',
+use: {
+viewport: { width: 1920, height: 1080 }
+}
+}
 
-  ]
+]
 }
 
 ```
@@ -144,27 +153,27 @@ const { test } = require('../lambdatest-setup')
 const { expect } = require('@playwright/test')
 
 test.describe('Browse LambdaTest in different search engines', () => {
-  test('Search LambdaTest on Bing', async ({ page }) => {
-    await page.goto('https://www.bing.com')
-    const element = await page.$('[aria-label="Enter your search term"]')
-    await element.click()
-    await element.type('LambdaTest')
-    await element.press('Enter')
-    const title = await page.title()
+test('Search LambdaTest on Bing', async ({ page }) => {
+await page.goto('https://www.bing.com')
+const element = await page.$('[aria-label="Enter your search term"]')
+await element.click()
+await element.type('LambdaTest')
+await element.press('Enter')
+const title = await page.title()
 
-    console.log('Page title:: ', title)
-    // Use the expect API for assertions provided by playwright
-    expect(title).toEqual(expect.stringContaining('LambdaTest'))
-  })
+console.log('Page title:: ', title)
+// Use the expect API for assertions provided by playwright
+expect(title).toEqual(expect.stringContaining('LambdaTest'))
+})
 })
 ```
 
-To generate Playwright tests with AI coding assistants, see [how to run Playwright tests with agent skills](https://www.testmuai.com/support/docs/playwright-agent-skills/).
+To generate Playwright tests with AI coding assistants, see [how to run Playwright tests with agent skills](/support/docs/playwright-agent-skills/).
 
 ## Related Playwright Guides
 
 Continue with the guides below to extend your Playwright setup on TestMu AI.
 
-- [Get started with Playwright testing on TestMu AI](https://www.testmuai.com/support/docs/playwright-testing/) covers the base setup for cloud runs.
-- [Migrate existing Playwright tests to TestMu AI](https://www.testmuai.com/support/docs/migrate-existing-playwright-tests/) details the full migration path.
-- [Configure Playwright capabilities](https://www.testmuai.com/support/docs/playwright-test-execution-setup/) lists every capability you can set for a run.
+- [Get started with Playwright testing on TestMu AI](/support/docs/playwright-testing/) covers the base setup for cloud runs.
+- [Migrate existing Playwright tests to TestMu AI](/support/docs/migrate-existing-playwright-tests/) details the full migration path.
+- [Configure Playwright capabilities](/support/docs/playwright-test-execution-setup/) lists every capability you can set for a run.

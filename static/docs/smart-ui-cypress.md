@@ -2,6 +2,20 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
+{\n  it(\"Example test\", () => {\n    cy.visit(\"https://demo.lambdatest.com/\");\n    // highlight-next-line\n    cy.screenshot(\"\"); //Add desired Cypress screenshot name\n  });\n});"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Step 5: Run the test on the TestMu AI platform by executing the below-run command",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Shell",
+        "text": "lambdatest-cypress run"
+      }
+    ],
+    "dateModified": "2026-09-09T19:10:37+05:30"
+  }) }}
+/>
+
 Using the TestMu AI platform, perform regression testing in just one click and find Visual UI Regression bugs easily with the help of Smart Testing. This documentation will act as your step-by-step guide in performing successful Visual Regression tests.
 
 ## Prerequisites for running SmartUI with Cypress
@@ -41,47 +55,47 @@ lambdatest-cypress init
 
 ```json title="/cypress-project/lambdatest-config.json"
 {
-  "lambdatest_auth": {
-    "username": "<Your LambdaTest username>",
-    "access_key": "<Your LambdaTest access key>"
-  },
-  "browsers": [
-    {
-      "browser": "Chrome",
-      "platform": "Windows 10",
-      "versions": ["latest-1"]
-    },
-    {
-      "browser": "Firefox",
-      "platform": "Windows 10",
-      "versions": ["latest-1"]
-    }
-  ],
-  "run_settings": {
-    "cypress_config_file": "cypress.json",
-    "build_name": "build-name",
-    "parallels": 2,
-    "specs": "./cypress/integration/examples/*.spec.js",
-    "ignore_files": "",
-    "feature_file_suppport": false,
-    "network": false,
-    "headless": false,
-    "reporter_config_file": "",
-    "npm_dependencies": {
-      "cypress": "9.0.0"
-    },
-    "smart_ui": {
-      // highlight-start
-      "project": "<Your Project Name>", // Add your SmartUI Project Name here
-      "build": "<Your_Build_Name>", // Please add your build name of choice here
-      "baseline": false,// Enable if you want to update to a new baseline build
-      // highlight-end
-    }
-  },
-  "tunnel_settings": {
-    "tunnel": false,
-    "tunnel_name": null
-  }
+"lambdatest_auth": {
+"username": "<Your LambdaTest username>",
+"access_key": "<Your LambdaTest access key>"
+},
+"browsers": [
+{
+"browser": "Chrome",
+"platform": "Windows 10",
+"versions": ["latest-1"]
+},
+{
+"browser": "Firefox",
+"platform": "Windows 10",
+"versions": ["latest-1"]
+}
+],
+"run_settings": {
+"cypress_config_file": "cypress.json",
+"build_name": "build-name",
+"parallels": 2,
+"specs": "./cypress/integration/examples/*.spec.js",
+"ignore_files": "",
+"feature_file_suppport": false,
+"network": false,
+"headless": false,
+"reporter_config_file": "",
+"npm_dependencies": {
+"cypress": "9.0.0"
+},
+"smart_ui": {
+// highlight-start
+"project": "<Your Project Name>", // Add your SmartUI Project Name here
+"build": "<Your_Build_Name>", // Please add your build name of choice here
+"baseline": false,// Enable if you want to update to a new baseline build
+// highlight-end
+}
+},
+"tunnel_settings": {
+"tunnel": false,
+"tunnel_name": null
+}
 }
 ```
 
@@ -89,11 +103,11 @@ lambdatest-cypress init
 
 ```js
 describe("Cypress test with Visual Regression", () => {
-  it("Example test", () => {
-    cy.visit("https://demo.lambdatest.com/");
-    // highlight-next-line
-    cy.screenshot("<Screenshot Name>"); //Add desired Cypress screenshot name
-  });
+it("Example test", () => {
+cy.visit("https://demo.lambdatest.com/");
+// highlight-next-line
+cy.screenshot("<Screenshot Name>"); //Add desired Cypress screenshot name
+});
 });
 ```
 
@@ -105,12 +119,12 @@ lambdatest-cypress run
 
 **Step 6:** You can now see the SmartUI dashboard to view the results.
 
-For additional information about Cypress framework please explore the documentation [here](https://www.testmuai.com/support/docs/getting-started-with-cypress-testing/)
+For additional information about Cypress framework please explore the documentation [here](/support/docs/getting-started-with-cypress-testing/)
 
 ## Advanced Options for Screenshot Comparison
 
-  **Build Configuration** - If you have multiple screenshots running the same test suite and want to run the comparison for the same test suite, want to add a build as a baseline from your test suite or need to access more SmartUI Build Config Options, click [here](https://www.testmuai.com/support/docs/smart-ui-build-options/).
+  **Build Configuration** - If you have multiple screenshots running the same test suite and want to run the comparison for the same test suite, want to add a build as a baseline from your test suite or need to access more SmartUI Build Config Options, click [here](/support/docs/smart-ui-build-options/).
 
-  **Advanced Test Settings** - We offer multiple options for comparing the **Baseline** and the **Test Output** screenshots captured during your automation testing suites. To know more about our advanced P2P comparison options, click [here](https://www.testmuai.com/support/docs/test-settings-options/).
+  **Advanced Test Settings** - We offer multiple options for comparing the **Baseline** and the **Test Output** screenshots captured during your automation testing suites. To know more about our advanced P2P comparison options, click [here](/support/docs/test-settings-options/).
 
-  **HTML DOM Config and Options** - In case if you have any dynamic elements that are not in the same position across test runs, you can ignore or select a specific area to be removed from the comparison. For accessing such HTML DOM Config and Options, click [here](https://www.testmuai.com/support/docs/html-dom-smartui-options/).
+  **HTML DOM Config and Options** - In case if you have any dynamic elements that are not in the same position across test runs, you can ignore or select a specific area to be removed from the comparison. For accessing such HTML DOM Config and Options, click [here](/support/docs/html-dom-smartui-options/).

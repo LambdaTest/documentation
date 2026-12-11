@@ -20,7 +20,7 @@ Use the **upload** endpoint to attach a log file to a session. The file is sent 
 {`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://mobile-api.lambdatest.com/mobile-automation/api/v1/sessions//log/terminallog" --form "file=@/path/to/appium.log"
 `}
 
-Replace `<YOUR_SESSION_ID>` with your actual session ID and `/path/to/appium.log` with the path to your log file.
+Replace `` with your actual session ID and `/path/to/appium.log` with the path to your log file.
 
 On success, the API returns:
 
@@ -43,7 +43,7 @@ To download the uploaded log, add the `download=true` query parameter to the vie
 {`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X GET "https://mobile-api.lambdatest.com/mobile-automation/api/v1/sessions//log/terminallog?download=true" --output terminal-logs.log
 `}
 
-The downloaded file is always named `terminal-logs.<ext>`, where `<ext>` is your original file extension. The original base filename is not retained.
+The downloaded file is always named `terminal-logs.`, where `` is your original file extension. The original base filename is not retained.
 
 ## Delete a terminal log
 

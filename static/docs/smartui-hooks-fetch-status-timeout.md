@@ -1,6 +1,22 @@
-# Auto-Wait and Retry for Screenshot Status
+# Auto-Wait and Retry for Screenshot Status (fetchScreenshotStatus timeout)
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
+
+();\nconfig.put(\"screenshotName\", \"checkout-page\");\nconfig.put(\"timeout\", 120);\n\nObject result = ((JavascriptExecutor) driver)\n    .executeScript(\"smartui.fetchScreenshotStatus\", config);\nSystem.out.println(result);"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Playwright / Puppeteer",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "JavaScript",
+        "text": "const result = await page.evaluate(_ => {}, `lambdatest_action: ${JSON.stringify({\n  action: \"smartui.fetchScreenshotStatus\",\n  arguments: {\n    screenshotName: \"checkout-page\",\n    timeout: 120\n  }\n})}`);\nconsole.log(result);"
+      }
+    ],
+    "dateModified": "2026-07-22T03:53:07+05:30"
+  }) }}
+/>
+
+# Auto-Wait and Retry for Screenshot Status
 
 The `smartui.fetchScreenshotStatus` hook now accepts an optional **`timeout`** option. With a timeout set, SmartUI **polls for the comparison result on the server side** and returns as soon as it is ready, instead of failing immediately when the screenshot is still processing.
 
@@ -28,16 +44,16 @@ Pass a config object with the `screenshotName` and the `timeout` in seconds.
 
 ```javascript
 const result = await driver.executeScript("smartui.fetchScreenshotStatus", {
-  screenshotName: "checkout-page",
-  timeout: 120
+screenshotName: "checkout-page",
+timeout: 120
 });
 console.log("status:", JSON.stringify(result, null, 2));
 ```
 
 ```python
 result = driver.execute_script("smartui.fetchScreenshotStatus", {
-    "screenshotName": "checkout-page",
-    "timeout": 120,
+"screenshotName": "checkout-page",
+"timeout": 120,
 })
 print("status:", result)
 ```
@@ -52,7 +68,7 @@ config.put("screenshotName", "checkout-page");
 config.put("timeout", 120);
 
 Object result = ((JavascriptExecutor) driver)
-    .executeScript("smartui.fetchScreenshotStatus", config);
+.executeScript("smartui.fetchScreenshotStatus", config);
 System.out.println(result);
 ```
 
@@ -60,11 +76,11 @@ System.out.println(result);
 
 ```javascript
 const result = await page.evaluate(_ => {}, `lambdatest_action: ${JSON.stringify({
-  action: "smartui.fetchScreenshotStatus",
-  arguments: {
-    screenshotName: "checkout-page",
-    timeout: 120
-  }
+action: "smartui.fetchScreenshotStatus",
+arguments: {
+screenshotName: "checkout-page",
+timeout: 120
+}
 })}`);
 console.log(result);
 ```
@@ -83,7 +99,7 @@ console.log(result);
 
 ## Related Docs
 
-- [Selenium Visual Regression](https://www.testmuai.com/support/docs/selenium-visual-regression/)
-- [Playwright Visual Regression](https://www.testmuai.com/support/docs/playwright-visual-regression/)
-- [SmartUI Hooks: Layout, Full-Page Screenshots, and Smart Ignore](https://www.testmuai.com/support/docs/smartui-hooks-layout-fullpage-smartignore/)
-- [Take a Screenshot of a Specific Element (SmartUI Hooks)](https://www.testmuai.com/support/docs/smartui-hooks-element-screenshot/)
+- [Selenium Visual Regression](/support/docs/selenium-visual-regression/)
+- [Playwright Visual Regression](/support/docs/playwright-visual-regression/)
+- [SmartUI Hooks: Layout, Full-Page Screenshots, and Smart Ignore](/support/docs/smartui-hooks-layout-fullpage-smartignore/)
+- [Take a Screenshot of a Specific Element (SmartUI Hooks)](/support/docs/smartui-hooks-element-screenshot/)

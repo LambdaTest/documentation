@@ -59,13 +59,13 @@ import { web } from '@e2e-dev/web';
 import { testmuBrowsers } from '@e2e-dev/testmu/web';
 
 export default {
-  targets: [
-    {
-      name: 'testmu-web',
-      engine: web({ browser: testmuBrowsers(), viewport: null }),
-      app: { url: 'https://example.com' },
-    },
-  ],
+targets: [
+{
+name: 'testmu-web',
+engine: web({ browser: testmuBrowsers(), viewport: null }),
+app: { url: 'https://example.com' },
+},
+],
 } satisfies E2EConfig;
 ```
 
@@ -79,8 +79,8 @@ Add a test file next to the config. This test opens the app and checks one eleme
 import { test, expect } from 'e2e';
 
 test('example.com loads', async ({ app, screen }) => {
-  await app.open('/');
-  await expect(screen.getByRole('link', { name: 'Learn more' })).toBeVisible();
+await app.open('/');
+await expect(screen.getByRole('link', { name: 'Learn more' })).toBeVisible();
 });
 ```
 
@@ -99,10 +99,10 @@ A successful run shows the leased TestMu AI session, a passing test, and the bro
 ```text
 ℹ testmu-browsers (1 of 1): TestMu AI session "e2e-<run id>-testmu-web-1" in build "<run id>"
 ℹ testmu-browsers: leased testmu-web:slot-1
- ✓ example.com loads
+✓ example.com loads
 ℹ testmu-browsers: released 1 browser(s)
 
- Tests  1 passed (1)
+Tests  1 passed (1)
 ```
 
 ### Verify Test Results on TestMu AI
@@ -111,7 +111,7 @@ Every run creates a test session on your TestMu AI dashboard. Use it to verify t
 
 1. Open the Automation dashboard in your TestMu AI account.
 2. Open the build named after your run ID.
-3. Open the session `e2e-<run id>-testmu-web-1` to inspect its command log, logs, and video recording.
+3. Open the session `e2e--testmu-web-1` to inspect its command log, logs, and video recording.
 
 The dashboard marks a session **Completed** when it ends, whether or not your test passed. The pass or fail test result appears in the `e2e run` output.
 
@@ -124,7 +124,7 @@ Pass these options to `testmuBrowsers()` to choose the browser and to send extra
 | Option | Default | Meaning |
 | --- | --- | --- |
 | `browserName` | `'Chrome'` | `'Chrome'` or `'MicrosoftEdge'`. Any other browser fails the config. |
-| `capabilities` | none | `browserVersion`, and TestMu AI's `LT:Options` fields, such as `platform`, `geoLocation`, `timezone`, `video`, `network`, or `tunnel` and `tunnelName` for [TestMu AI Tunnel](https://www.testmuai.com/support/docs/testmu-tunnel/). |
+| `capabilities` | none | `browserVersion`, and TestMu AI's `LT:Options` fields, such as `platform`, `geoLocation`, `timezone`, `video`, `network`, or `tunnel` and `tunnelName` for [TestMu AI Tunnel](/support/docs/testmu-tunnel/). |
 
 Unless `capabilities` sets them, the provider sends:
 
@@ -139,8 +139,8 @@ The provider sets `user`, `accessKey`, and `name` itself, so `capabilities` that
 
 ```ts
 testmuBrowsers({
-  browserName: 'MicrosoftEdge',
-  capabilities: { browserVersion: '140', platform: 'Windows 10', build: `checkout ${process.env.GITHUB_SHA}`, video: true },
+browserName: 'MicrosoftEdge',
+capabilities: { browserVersion: '140', platform: 'Windows 10', build: `checkout ${process.env.GITHUB_SHA}`, video: true },
 })
 ```
 
@@ -169,40 +169,40 @@ const apk = 'https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial
 const ipa = 'https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_ios.ipa';
 
 export default {
-  targets: [
-    {
-      name: 'android-emulator',
-      engine: mobile({
-        platform: 'android',
-        device: testmu({ device: 'Galaxy S22 Ultra 5G', osVersion: '14', app: apk }),
-      }),
-      app: { bundleId: 'com.lambdatest.proverbial' },
-    },
-    {
-      name: 'ios-real',
-      engine: mobile({
-        platform: 'ios',
-        device: testmu({ device: 'iPhone 16', osVersion: '18', app: ipa, deviceType: 'real' }),
-      }),
-      app: { bundleId: 'proverbial' },
-    },
-    {
-      name: 'android-real',
-      engine: mobile({
-        platform: 'android',
-        device: testmu({ device: 'Pixel 6', osVersion: '14', app: apk, deviceType: 'real' }),
-      }),
-      app: { bundleId: 'com.lambdatest.proverbial' },
-    },
-  ],
-  workers: 1,
+targets: [
+{
+name: 'android-emulator',
+engine: mobile({
+platform: 'android',
+device: testmu({ device: 'Galaxy S22 Ultra 5G', osVersion: '14', app: apk }),
+}),
+app: { bundleId: 'com.lambdatest.proverbial' },
+},
+{
+name: 'ios-real',
+engine: mobile({
+platform: 'ios',
+device: testmu({ device: 'iPhone 16', osVersion: '18', app: ipa, deviceType: 'real' }),
+}),
+app: { bundleId: 'proverbial' },
+},
+{
+name: 'android-real',
+engine: mobile({
+platform: 'android',
+device: testmu({ device: 'Pixel 6', osVersion: '14', app: apk, deviceType: 'real' }),
+}),
+app: { bundleId: 'com.lambdatest.proverbial' },
+},
+],
+workers: 1,
 } satisfies E2EConfig;
 ```
 
 This config has three targets, and each one leases its own device. Keep only the targets you want to run.
 
 - `device` and `osVersion` must match the TestMu AI catalog exactly: `18.0` for a virtual iOS device, `18` for a real one, and `14` for Android. Real and virtual devices have separate catalogs.
-- `app` is the build TestMu AI installs on every session: an `lt://` app ID, an `https` URL, or a local path. A local path is resolved against the directory of `e2e.config.ts` and uploaded. To get an `lt://` ID, [upload your app](https://www.testmuai.com/support/docs/upload-apps-on-real-device-cloud/) to TestMu AI first.
+- `app` is the build TestMu AI installs on every session: an `lt://` app ID, an `https` URL, or a local path. A local path is resolved against the directory of `e2e.config.ts` and uploaded. To get an `lt://` ID, [upload your app](/support/docs/upload-apps-on-real-device-cloud/) to TestMu AI first.
 - Use an `.apk` or `.aab` on Android, a zipped `.app` on an iOS simulator, and a signed `.ipa` on a real iOS device.
 - Leave the target's `app.appPath` out, and keep `app.bundleId` for `app.open()`.
 
@@ -214,8 +214,8 @@ Add a test file for the app. This test opens the Android Proverbial app and chec
 import { test, expect } from 'e2e';
 
 test('proverbial app opens', async ({ app, screen }) => {
-  await app.open();
-  await expect(screen.getByText('Hello! Welcome to lambdatest Sample App called Proverbial')).toBeVisible();
+await app.open();
+await expect(screen.getByText('Hello! Welcome to lambdatest Sample App called Proverbial')).toBeVisible();
 });
 ```
 
@@ -225,7 +225,7 @@ Run the tests with `LT_USERNAME` and `LT_ACCESS_KEY` set in the same terminal:
 npx e2e run
 ```
 
-Leasing a device takes about 30 to 75 seconds before the test starts. The run shows the leased device and the session name `e2e-<run id>-<target>-<slot>`. Find the session on your TestMu AI dashboard by that name or by the build.
+Leasing a device takes about 30 to 75 seconds before the test starts. The run shows the leased device and the session name `e2e---`. Find the session on your TestMu AI dashboard by that name or by the build.
 
 ### Device Options
 
@@ -239,7 +239,7 @@ Pass these options to `testmu()` to choose the device, the app, and how the sess
 | `deviceType` | `'virtual'` | `'virtual'` for an emulator or simulator, `'real'` for a real device. |
 | `project` | `'e2e'` | Dashboard project the sessions are grouped under. |
 | `build` | the run ID | Dashboard build the sessions are grouped under. |
-| `sessionName` | `e2e-<run id>-<target>-<slot>` | Session name on the dashboard. With more than one worker slot, `-<slot>` is appended. |
+| `sessionName` | `e2e---` | Session name on the dashboard. With more than one worker slot, `-` is appended. |
 | `orientation` | the device's | `'portrait'` or `'landscape'`. |
 | `geoLocation` | TestMu AI's | Country code the device's IP geolocates to (`'US'`). |
 | `timezone` | the device's | Time zone (`'UTC+05:30'`). |
@@ -251,11 +251,11 @@ Device features are set when the session starts and hold for the whole session. 
 
 ## Test Local Apps with TestMu AI Tunnel
 
-To let a browser session reach a server on your network, start [TestMu AI Tunnel](https://www.testmuai.com/support/docs/testmu-tunnel/) and set `tunnel` and `tunnelName` in `capabilities`. For device sessions, read logs on the dashboard.
+To let a browser session reach a server on your network, start [TestMu AI Tunnel](/support/docs/testmu-tunnel/) and set `tunnel` and `tunnelName` in `capabilities`. For device sessions, read logs on the dashboard.
 
 ## Videos and Session Names
 
-By default, each session is named `e2e-<run id>-<target>-<slot>` on the dashboard. Use that name to find a session and its video.
+By default, each session is named `e2e---` on the dashboard. Use that name to find a session and its video.
 
 - **Devices:** an attempt links to TestMu AI's recording of the session, found by its `build` and `sessionName`. The recording covers the whole session, so every attempt on a worker slot links the same video. Runs that overlap and share a fixed `build` and `sessionName` can link each other's videos. The defaults never do.
 - **Browsers:** an attempt gets the web engine's screencast of the page, as in a local run. TestMu AI records the session's screen when you pass `capabilities: { video: true }`.

@@ -18,7 +18,7 @@ If your app has a feature of **saving a file** to the real device and you want t
 
 Refer to the code snippets given below for push and pull commands in different languages.
 
-While using pull and push features of Appium, please copy the files and retrieve them from the given folders, `/sdcard/Downloads/`, `/sdcard/Pictures` and `/sdcard/Android/data/<app_package>`, on the TestMu AI Real Device.
+While using pull and push features of Appium, please copy the files and retrieve them from the given folders, `/sdcard/Downloads/`, `/sdcard/Pictures` and `/sdcard/Android/data/`, on the TestMu AI Real Device.
 
   {` # Push a file
 dest_path = '/sdcard/Downloads/file.txt'
@@ -57,7 +57,7 @@ While using pull and push feature of Appium in iOS, please adhere to the followi
 
 - Copy and save the files in the app's **Documents folder** on the real device.
 - Make sure that the app has `UIFileSharingEnabled` key set to true in the **Info.plist**
-- Follow this specific format for the destination path while using push feature: `@<app_bundle_id>:Documents/<sample_image>.png`
+- Follow this specific format for the destination path while using push feature: `@:Documents/.png`
 
   {` # Push file
 driver.push_file('@com.lambdatest.proverbial:Documents/sample-image1.png', source_path='/Users/macuser/Desktop/sample-image1.png')

@@ -6,7 +6,7 @@ Muting on TestMu AI lets you flag known-broken or flaky tests so they stop faili
 
 Muting is the third option. A muted test **still runs and still reports its real result**, but it is excluded from the build's pass/fail verdict and summary counts. You keep the build green and keep the data to fix the test later.
 
-Muting works for Selenium and Playwright web automation, and for Appium app and web automation on real and virtual devices. It is **not** available for Cypress, or for HyperExecute framework runs (Espresso, XCUITest, Flutter), which have their own [Test Muting](https://www.testmuai.com/support/docs/hyperexecute-test-muting/).
+Muting works for Selenium and Playwright web automation, and for Appium app and web automation on real and virtual devices. It is **not** available for Cypress, or for HyperExecute framework runs (Espresso, XCUITest, Flutter), which have their own [Test Muting](/support/docs/hyperexecute-test-muting/).
 
 **Limited Availability**
 Muting is enabled per organization and may not be turned on for your account yet. To get it enabled, reach out to our **24/7 chat support** or email us at [support@testmuai.com](mailto:support@testmuai.com).
@@ -63,6 +63,6 @@ The app build ID is deliberately excluded. It changes on every upload, so includ
 
 ## Next Steps
 
-- [Explore the Automation Dashboard](https://www.testmuai.com/support/docs/inside-testmu-platform/) - read build and test results for web automation
-- [App Automation Dashboard](https://www.testmuai.com/support/docs/app-automation-dashboard/) - read build and session results for app automation
-- [Flaky Test Detection](https://www.testmuai.com/support/docs/test-intelligence-flakiness-test-detection/) - find the tests worth muting
+- [Explore the Automation Dashboard](/support/docs/inside-testmu-platform/) - read build and test results for web automation
+- [App Automation Dashboard](/support/docs/app-automation-dashboard/) - read build and session results for app automation
+- [Flaky Test Detection](/support/docs/test-intelligence-flakiness-test-detection/) - find the tests worth muting

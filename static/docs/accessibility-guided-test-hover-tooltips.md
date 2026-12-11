@@ -20,8 +20,8 @@ Use this test on pages with tooltips on icons and form fields, help popovers, ho
 
 ## Prerequisites
 
-- The TestMu AI Accessibility Toolkit is installed in Chrome. See [Install Toolkit](https://www.testmuai.com/support/docs/accessibility-testing-install-devtools/).
-- Your WCAG version is set to WCAG 2.1 or WCAG 2.2 in [DevTools Settings](https://www.testmuai.com/support/docs/accessibility-devtools-settings/#wcag-version). WCAG 2.0 does not include success criterion 1.4.13.
+- The TestMu AI Accessibility Toolkit is installed in Chrome. See [Install Toolkit](/support/docs/accessibility-testing-install-devtools/).
+- Your WCAG version is set to WCAG 2.1 or WCAG 2.2 in [DevTools Settings](/support/docs/accessibility-devtools-settings/#wcag-version). WCAG 2.0 does not include success criterion 1.4.13.
 
 ## What the test checks
 
@@ -50,7 +50,7 @@ Elements whose attribute names contain "tooltip" or "popover" are also detected.
 
 ### Start the test
 
-Open **Assisted Tests** in Accessibility DevTools and select **Hover and Tooltips**. See [Start a guided test](https://www.testmuai.com/support/docs/accessibility-guided-tests/#start-a-guided-test).
+Open **Assisted Tests** in Accessibility DevTools and select **Hover and Tooltips**. See [Start a guided test](/support/docs/accessibility-guided-tests/#start-a-guided-test).
 
 Before you start, open any menu, tab, or panel that contains tooltips you want to test, so that their triggers are on the page.
 
@@ -109,8 +109,8 @@ If the test could not open a tooltip, for example because its trigger was remove
 
 ## Related docs
 
-- [Guided Tests](https://www.testmuai.com/support/docs/accessibility-guided-tests/)
-- [Keyboard Guided Test](https://www.testmuai.com/support/docs/accessibility-guided-test-keyboard/)
-- [Interactive Elements Guided Test](https://www.testmuai.com/support/docs/accessibility-guided-test-interactive-elements/)
-- [Images Guided Test](https://www.testmuai.com/support/docs/accessibility-guided-test-images/)
-- [DevTools Settings](https://www.testmuai.com/support/docs/accessibility-devtools-settings/)
+- [Guided Tests](/support/docs/accessibility-guided-tests/)
+- [Keyboard Guided Test](/support/docs/accessibility-guided-test-keyboard/)
+- [Interactive Elements Guided Test](/support/docs/accessibility-guided-test-interactive-elements/)
+- [Images Guided Test](/support/docs/accessibility-guided-test-images/)
+- [DevTools Settings](/support/docs/accessibility-devtools-settings/)

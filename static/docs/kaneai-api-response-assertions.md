@@ -13,7 +13,7 @@ Open **Assert API response** from the instruction input's slash menu. The assert
 | **JSONPath** | A field, nested value, array item, or filtered set of items. | A product's price is greater than zero. |
 | **Schema** | The response's structure and the rules defined in a JSON Schema. | Each product has a required ID and a numeric price. |
 
-You can add these assertions after an individually authored API call or an API created through [Bulk API Import](https://www.testmuai.com/support/docs/kaneai-bulk-api-import/).
+You can add these assertions after an individually authored API call or an API created through [Bulk API Import](/support/docs/kaneai-bulk-api-import/).
 
 ## Before you begin
 
@@ -42,13 +42,13 @@ For example, consider this response body:
 
 ```json
 {
-  "data": {
-    "total": 2,
-    "products": [
-      { "id": 101, "name": "Keyboard", "price": 49.99, "available": true },
-      { "id": 102, "name": "Mouse", "price": 19.99, "available": false }
-    ]
-  }
+"data": {
+"total": 2,
+"products": [
+{ "id": 101, "name": "Keyboard", "price": 49.99, "available": true },
+{ "id": 102, "name": "Mouse", "price": 19.99, "available": false }
+]
+}
 }
 ```
 
@@ -106,14 +106,14 @@ For example, the following schema requires a product ID and price, and accepts a
 
 ```json
 {
-  "type": "object",
-  "properties": {
-    "id": { "type": "integer" },
-    "name": { "type": "string" },
-    "price": { "type": "number" }
-  },
-  "required": ["id", "price"],
-  "additionalProperties": false
+"type": "object",
+"properties": {
+"id": { "type": "integer" },
+"name": { "type": "string" },
+"price": { "type": "number" }
+},
+"required": ["id", "price"],
+"additionalProperties": false
 }
 ```
 
@@ -172,14 +172,14 @@ Use **Delete Schema** on the Overview tab when the schema is no longer used. Del
 | An array-wide comparison fails. | Inspect every matched value; the comparison applies to all matches. Use a filter with **is not empty** for an existence check. |
 | A generated schema rejects a valid response. | Review inferred required fields and array item definitions, especially for arrays with different shapes or types. |
 | A schema passes but the business value is wrong. | Add a JSONPath assertion for that value. A type check alone does not establish the expected value. |
-| An assertion fails and execution continues. | Review the step's configured failure handling. See [Failure Conditions](https://www.testmuai.com/support/docs/kaneai-failure-conditions/). |
+| An assertion fails and execution continues. | Review the step's configured failure handling. See [Failure Conditions](/support/docs/kaneai-failure-conditions/). |
 
 ## Related resources
 
-- [API Testing](https://www.testmuai.com/support/docs/kane-ai-api-testing/)
-- [Bulk API Import](https://www.testmuai.com/support/docs/kaneai-bulk-api-import/)
-- [JSON Variables](https://www.testmuai.com/support/docs/kane-ai-using-json-variables/)
-- [Assertions and Validation](https://www.testmuai.com/support/docs/kaneai-kb-assertions-and-validation/)
-- [Network Logs Assertions](https://www.testmuai.com/support/docs/kane-ai-network-assertions/)
+- [API Testing](/support/docs/kane-ai-api-testing/)
+- [Bulk API Import](/support/docs/kaneai-bulk-api-import/)
+- [JSON Variables](/support/docs/kane-ai-using-json-variables/)
+- [Assertions and Validation](/support/docs/kaneai-kb-assertions-and-validation/)
+- [Network Logs Assertions](/support/docs/kane-ai-network-assertions/)
 
 > _Have any feedback or request? Reach out to us via support@testmuai.com and we would be happy to hear from you._

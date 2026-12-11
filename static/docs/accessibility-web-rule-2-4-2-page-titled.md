@@ -10,7 +10,7 @@ Every web page must have a descriptive title that identifies its topic or purpos
 
 ## What this rule checks
 
-The scanner verifies that each page has a non-empty `<title>` element and that the title text meaningfully describes the page content.
+The scanner verifies that each page has a non-empty `` element and that the title text meaningfully describes the page content.
 
 ## Why it matters
 
@@ -18,7 +18,7 @@ The page title is the first thing a screen reader announces when a page loads. I
 
 ## Common failure patterns
 
-- pages with an empty `<title>` element
+- pages with an empty `` element
 - all pages sharing the same generic title like "Home" or the site name
 - SPA routes that do not update the document title when the view changes
 - titles that describe the site but not the specific page (e.g., "Acme Corp" on every page)
@@ -32,5 +32,5 @@ The page title is the first thing a screen reader announces when a page loads. I
 
 ## Related docs
 
-- [Web Rule Repository](https://www.testmuai.com/support/docs/accessibility-web-rule-repository/)
-- [Accessibility Issue Remediation Guide](https://www.testmuai.com/support/docs/accessibility-issue-remediation-guide/)
+- [Web Rule Repository](/support/docs/accessibility-web-rule-repository/)
+- [Accessibility Issue Remediation Guide](/support/docs/accessibility-issue-remediation-guide/)

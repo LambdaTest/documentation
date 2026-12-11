@@ -24,16 +24,16 @@ You will learn how to translate report findings into an ordered remediation path
 
 | Day | Focus |
 |-----|--------|
-| 1 | Baseline scan on **top 5 URLs**; export snapshot ([exporting](https://www.testmuai.com/support/docs/accessibility-exporting-sharing-reports/)). |
+| 1 | Baseline scan on **top 5 URLs**; export snapshot ([exporting](/support/docs/accessibility-exporting-sharing-reports/)). |
 | 2–3 | Fix **critical** keyboard and name/role issues using rule pages. |
 | 4–5 | Address **serious** contrast and form labeling issues; re-scan. |
-| 6 | Manual pass with **[Screen Reader](https://www.testmuai.com/support/docs/screen-reader-on-accessibility/)** guidance on primary flows. |
-| 7 | Review **needs-review** items; hide accepted risk with rationale ([hide/restore](https://www.testmuai.com/support/docs/accessibility-hide-restore-issues/)). |
+| 6 | Manual pass with **[Screen Reader](/support/docs/screen-reader-on-accessibility/)** guidance on primary flows. |
+| 7 | Review **needs-review** items; hide accepted risk with rationale ([hide/restore](/support/docs/accessibility-hide-restore-issues/)). |
 
-Adjust cadence to your release train; keep evidence in ticketing tools via **[integrations](https://www.testmuai.com/support/docs/accessibility-report-integrations/)**.
+Adjust cadence to your release train; keep evidence in ticketing tools via **[integrations](/support/docs/accessibility-report-integrations/)**.
 
 ## Related docs
 
-- [Web Rule Repository](https://www.testmuai.com/support/docs/accessibility-web-rule-repository/)
-- [Android Rule Repository](https://www.testmuai.com/support/docs/accessibility-android-rule-repository/)
-- [iOS Rule Repository](https://www.testmuai.com/support/docs/accessibility-ios-rule-repository/)
+- [Web Rule Repository](/support/docs/accessibility-web-rule-repository/)
+- [Android Rule Repository](/support/docs/accessibility-android-rule-repository/)
+- [iOS Rule Repository](/support/docs/accessibility-ios-rule-repository/)

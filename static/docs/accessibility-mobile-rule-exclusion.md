@@ -13,9 +13,9 @@ Excluded rules are skipped on the device, so they never appear in the findings, 
 
 Use exclusion when your team has a **known, accepted deviation** that should not fail every scan, for example a design-system contrast token that has been signed off, or an intentionally non-standard traversal order. Without exclusion the only options were to live with permanently failing builds, or to hide the issue in the report afterwards, which distorts the score and cannot be enforced in CI.
 
-Exclusion is part of the **scan configuration**, so it is enforceable in CI and applies consistently to every scan in the session. To suppress a single finding after a scan has run, use [Hide and Restore Issues](https://www.testmuai.com/support/docs/accessibility-hide-restore-issues/) instead.
+Exclusion is part of the **scan configuration**, so it is enforceable in CI and applies consistently to every scan in the session. To suppress a single finding after a scan has run, use [Hide and Restore Issues](/support/docs/accessibility-hide-restore-issues/) instead.
 
-This page covers native Android and iOS apps. For web, see [Rule and Category Exclusion for Web Accessibility Automation](https://www.testmuai.com/support/docs/accessibility-web-automation-rule-exclusion/) and [Rule and Category Exclusion in DevTools and Scheduled Scans](https://www.testmuai.com/support/docs/accessibility-devtools-rule-exclusion/).
+This page covers native Android and iOS apps. For web, see [Rule and Category Exclusion for Web Accessibility Automation](/support/docs/accessibility-web-automation-rule-exclusion/) and [Rule and Category Exclusion in DevTools and Scheduled Scans](/support/docs/accessibility-devtools-rule-exclusion/).
 
 ## Appium automation
 
@@ -23,7 +23,7 @@ This page covers native Android and iOS apps. For web, see [Rule and Category Ex
 
 - An Appium test project targeting TestMu AI **real devices** (Android or iOS).
 - Accessibility enabled on the session with `accessibility: true`.
-- Scans triggered with the `lambda-accessibility-scan` hook at each stable screen. See [Native App Automation (Overview)](https://www.testmuai.com/support/docs/accessibility-native-app-automation-test/).
+- Scans triggered with the `lambda-accessibility-scan` hook at each stable screen. See [Native App Automation (Overview)](/support/docs/accessibility-native-app-automation-test/).
 
 ### Capabilities reference
 
@@ -32,13 +32,13 @@ This page covers native Android and iOS apps. For web, see [Rule and Category Ex
 | `accessibility.excludeRules` | array of rule IDs, or a comma-separated string | Each named rule is removed from the effective rule set for the session |
 | `accessibility.excludeRuleCategories` | array of category slugs, or a comma-separated string | Every rule in each named category is removed from the effective rule set |
 
-Both capabilities are optional and can be combined. They sit alongside the existing scan configuration capabilities (`accessibility.wcagVersion`, `accessibility.bestPractice`, `accessibility.betaRules`, `accessibility.aiEnabled`) described in [Scan Configurations via Capabilities](https://www.testmuai.com/support/docs/accessibility-automation-scan-configurations/).
+Both capabilities are optional and can be combined. They sit alongside the existing scan configuration capabilities (`accessibility.wcagVersion`, `accessibility.bestPractice`, `accessibility.betaRules`, `accessibility.aiEnabled`) described in [Scan Configurations via Capabilities](/support/docs/accessibility-automation-scan-configurations/).
 
 ### Rule IDs
 
 Rule IDs are the mobile rule catalog's own identifiers, passed exactly as the catalog publishes them. Matching is case-insensitive. Examples include `DuplicateAccessibilityCheck`, `TraversalOrderMismatch`, `UndersizedTouchTarget` and `image-in-text`.
 
-The catalog carries more than one naming style: most rules are PascalCase, AI-powered rules are kebab-case, and a few iOS-only rules are camelCase. Use the ID as published rather than inferring it from the display name. The full rule list for each platform is in the [Android Rule Repository](https://www.testmuai.com/support/docs/accessibility-android-rule-repository/) and the [iOS Rule Repository](https://www.testmuai.com/support/docs/accessibility-ios-rule-repository/).
+The catalog carries more than one naming style: most rules are PascalCase, AI-powered rules are kebab-case, and a few iOS-only rules are camelCase. Use the ID as published rather than inferring it from the display name. The full rule list for each platform is in the [Android Rule Repository](/support/docs/accessibility-android-rule-repository/) and the [iOS Rule Repository](/support/docs/accessibility-ios-rule-repository/).
 
 ### Category slugs
 
@@ -65,10 +65,10 @@ Enable accessibility, target WCAG 2.1 AA, skip two specific rules, and skip the 
 
 ```json
 "LT:Options": {
-  "accessibility": true,
-  "accessibility.wcagVersion": "wcag21aa",
-  "accessibility.excludeRules": ["UndersizedTouchTarget", "DuplicateAccessibilityCheck"],
-  "accessibility.excludeRuleCategories": "color-contrast"
+"accessibility": true,
+"accessibility.wcagVersion": "wcag21aa",
+"accessibility.excludeRules": ["UndersizedTouchTarget", "DuplicateAccessibilityCheck"],
+"accessibility.excludeRuleCategories": "color-contrast"
 }
 ```
 
@@ -82,19 +82,19 @@ caps.setCapability("accessibility.excludeRuleCategories", "color-contrast");
 
 ```python
 caps = {
-    "accessibility": True,
-    "accessibility.wcagVersion": "wcag21aa",
-    "accessibility.excludeRules": ["UndersizedTouchTarget", "DuplicateAccessibilityCheck"],
-    "accessibility.excludeRuleCategories": "color-contrast",
+"accessibility": True,
+"accessibility.wcagVersion": "wcag21aa",
+"accessibility.excludeRules": ["UndersizedTouchTarget", "DuplicateAccessibilityCheck"],
+"accessibility.excludeRuleCategories": "color-contrast",
 }
 ```
 
 ```javascript
 const capabilities = {
-  "accessibility": true,
-  "accessibility.wcagVersion": "wcag21aa",
-  "accessibility.excludeRules": ["UndersizedTouchTarget", "DuplicateAccessibilityCheck"],
-  "accessibility.excludeRuleCategories": "color-contrast",
+"accessibility": true,
+"accessibility.wcagVersion": "wcag21aa",
+"accessibility.excludeRules": ["UndersizedTouchTarget", "DuplicateAccessibilityCheck"],
+"accessibility.excludeRuleCategories": "color-contrast",
 };
 ```
 
@@ -177,7 +177,7 @@ Category exclusion is also available in manual mobile tests, through the App Sca
 
 Excluding a category here produces the same effective rule set as passing its slug in `accessibility.excludeRuleCategories` on automation. The panel records **why** each rule is off, whether it was excluded as part of a category or switched off individually, and sends that with the scan. The report's Applied Settings panel uses it to grey out a category that was excluded whole, while rules turned off one by one are listed as before.
 
-Last-used selections, including category exclusions, are remembered per user and per platform and pre-fill the panel the next time it is opened. See [Scan Configurations (Manual)](https://www.testmuai.com/support/docs/accessibility-app-scanner-scan-configurations/) for the rest of the panel.
+Last-used selections, including category exclusions, are remembered per user and per platform and pre-fill the panel the next time it is opened. See [Scan Configurations (Manual)](/support/docs/accessibility-app-scanner-scan-configurations/) for the rest of the panel.
 
 {/* IMAGE PLACEHOLDER: App Scanner scan configuration panel showing the tri-state checkbox on a category header. Save the screenshot at the path below, then uncomment.
 
@@ -193,7 +193,7 @@ Last-used selections, including category exclusions, are remembered per user and
 ## FAQ
 
 **Can I exclude a rule for one screen only?**
-No. Exclusions apply to every scan in the session. To suppress a single finding after the fact, use [Hide and Restore Issues](https://www.testmuai.com/support/docs/accessibility-hide-restore-issues/).
+No. Exclusions apply to every scan in the session. To suppress a single finding after the fact, use [Hide and Restore Issues](/support/docs/accessibility-hide-restore-issues/).
 
 **Is there an include list?**
 No. Exclusion only removes rules. To run a narrower set, lower the WCAG target or switch off group toggles, then exclude what remains.
@@ -209,12 +209,12 @@ No. The capabilities are opt-in. A session that sets neither produces the same r
 
 ## Related docs
 
-- [Scan Configurations via Capabilities (Automation)](https://www.testmuai.com/support/docs/accessibility-automation-scan-configurations/)
-- [Scan Configurations (Manual)](https://www.testmuai.com/support/docs/accessibility-app-scanner-scan-configurations/)
-- [Native App Automation (Overview)](https://www.testmuai.com/support/docs/accessibility-native-app-automation-test/)
-- [Accessibility App Scanner (Overview)](https://www.testmuai.com/support/docs/accessibility-app-scanner/)
-- [Rule and Category Exclusion for Web Accessibility Automation](https://www.testmuai.com/support/docs/accessibility-web-automation-rule-exclusion/)
-- [Rule and Category Exclusion in DevTools and Scheduled Scans](https://www.testmuai.com/support/docs/accessibility-devtools-rule-exclusion/)
-- [Hide and Restore Issues](https://www.testmuai.com/support/docs/accessibility-hide-restore-issues/)
-- [Android Rule Repository](https://www.testmuai.com/support/docs/accessibility-android-rule-repository/)
-- [iOS Rule Repository](https://www.testmuai.com/support/docs/accessibility-ios-rule-repository/)
+- [Scan Configurations via Capabilities (Automation)](/support/docs/accessibility-automation-scan-configurations/)
+- [Scan Configurations (Manual)](/support/docs/accessibility-app-scanner-scan-configurations/)
+- [Native App Automation (Overview)](/support/docs/accessibility-native-app-automation-test/)
+- [Accessibility App Scanner (Overview)](/support/docs/accessibility-app-scanner/)
+- [Rule and Category Exclusion for Web Accessibility Automation](/support/docs/accessibility-web-automation-rule-exclusion/)
+- [Rule and Category Exclusion in DevTools and Scheduled Scans](/support/docs/accessibility-devtools-rule-exclusion/)
+- [Hide and Restore Issues](/support/docs/accessibility-hide-restore-issues/)
+- [Android Rule Repository](/support/docs/accessibility-android-rule-repository/)
+- [iOS Rule Repository](/support/docs/accessibility-ios-rule-repository/)

@@ -10,7 +10,7 @@ The order in which content is announced must match the order in which it visuall
 
 ## What this rule checks
 
-The scanner examines whether the programmatic reading order of the screen matches the meaningful visual sequence of its content. Detection is AI-based, comparing the announced order against the visual layout. *(AI rule)* Where [Traversal Order Does Not Match Visual Layout](https://www.testmuai.com/support/docs/accessibility-android-rule-traversal-order-mismatch/) targets misused traversal overrides on focusable controls, this rule concerns the sequence of the content itself.
+The scanner examines whether the programmatic reading order of the screen matches the meaningful visual sequence of its content. Detection is AI-based, comparing the announced order against the visual layout. *(AI rule)* Where [Traversal Order Does Not Match Visual Layout](/support/docs/accessibility-android-rule-traversal-order-mismatch/) targets misused traversal overrides on focusable controls, this rule concerns the sequence of the content itself.
 
 ## Why it matters
 
@@ -29,6 +29,6 @@ Content whose meaning depends on order — steps in a process, a heading followe
 
 ## Related docs
 
-- [Traversal Order Does Not Match Visual Layout](https://www.testmuai.com/support/docs/accessibility-android-rule-traversal-order-mismatch/)
-- [Android Rule Repository](https://www.testmuai.com/support/docs/accessibility-android-rule-repository/)
-- [Accessibility Issue Remediation Guide](https://www.testmuai.com/support/docs/accessibility-issue-remediation-guide/)
+- [Traversal Order Does Not Match Visual Layout](/support/docs/accessibility-android-rule-traversal-order-mismatch/)
+- [Android Rule Repository](/support/docs/accessibility-android-rule-repository/)
+- [Accessibility Issue Remediation Guide](/support/docs/accessibility-issue-remediation-guide/)

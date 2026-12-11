@@ -37,6 +37,6 @@ WCAG 2.5.8 allows a target smaller than the minimum provided it is surrounded by
 
 ## Related docs
 
-- [Touch Target Sizing](https://www.testmuai.com/support/docs/accessibility-ios-rule-touch-target-sizing/)
-- [iOS Rule Repository](https://www.testmuai.com/support/docs/accessibility-ios-rule-repository/)
-- [Accessibility Issue Remediation Guide](https://www.testmuai.com/support/docs/accessibility-issue-remediation-guide/)
+- [Touch Target Sizing](/support/docs/accessibility-ios-rule-touch-target-sizing/)
+- [iOS Rule Repository](/support/docs/accessibility-ios-rule-repository/)
+- [Accessibility Issue Remediation Guide](/support/docs/accessibility-issue-remediation-guide/)

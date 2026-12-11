@@ -2,6 +2,13 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
+\ud83d\udcd8 For a deeper understanding and project-specific configurations, check out the [YAML documentation](/support/docs/hyperexecute-yaml-parameters/).\n\n### Step 4: Execute your Test Suite\nFrom the project root directory, execute the below CLI command in your terminal:\n\n\n  \n    {`./hyperexecute --user ${ YOUR_LAMBDATEST_USERNAME()} --key ${ YOUR_LAMBDATEST_ACCESS_KEY()} --config hyperexecute.yaml`}\n  <\/CodeBlock>\n<\/div>\n\n> **NOTE :** In case of macOS, if you get a permission denied warning while executing CLI, simply run **`chmod u+x ./hyperexecute`** to allow permission. In case you get a security popup, allow it from your **System Preferences** \u2192 **Security & Privacy** \u2192 **General tab**.\n\n\n\n---\n\n## Run Gatling Tests via HyperExecute UI\n\nIn addition to CLI-based execution, HyperExecute provides a UI-based approach to configure and run Gatling performance tests directly from the dashboard.\n\n### Step 1: Setup your Gatling Project\n\n1. Go to the [HyperExecute Project's Dashboard](https://www.testmuai.com/login/?redirectTo=https://hyperexecute.lambdatest.com/hyperexecute/projects) and click on the **New Project** button.\n2. Select **Gatling** as your performance testing framework.\n3. Browse and upload your Gatling simulation files (`.java`) to create a new performance test project.\n4. Click on the **Save** button.\n\n\n\n<\/video>\n\n### Step 2: Configure Test Load Criteria\n\nSelect your simulation file and click on the **Run** button. A configuration modal will appear with the following options:\n\n\n  \n    \n  <\/TabItem>\n  \n    \n  <\/TabItem>\n  \n    \n  <\/TabItem>\n<\/Tabs>\n\n#### Test Types\n\nHyperExecute supports three types of performance tests:\n\n| Test Type | Description | Use Case |\n|-----------|-------------|----------|\n| **Capacity Test** | Learn how your application scales and monitor when performance starts to decrease | Determine maximum load capacity |\n| **Stress Test** | Simulate a load peak to find out if your application crashes and recovers | Test system stability under extreme conditions |\n| **Soak Test** | Simulate regular production use and monitor how your application behaves over time | Identify memory leaks and performance degradation |\n\n#### Configuration Parameters\n\nDepending on the selected test type, configure the following parameters:\n\n**Capacity Test:**\n- **Duration (min):** Specify the desired duration for the test\n- **Initial Users:** Starting user arrival rate per second\n- **Final Users:** Target user arrival rate per second\n\n**Stress Test:**\n- **Duration (min):** Specify the desired duration for the test\n- **Total Injected Users:** Total number of virtual users to inject\n\n**Soak Test:**\n- **Duration (min):** Specify the desired duration for the test\n- **Constant User Arrival Rate:** Steady rate of users per second throughout the test\n\nClick **Continue** to proceed to load distribution configuration.\n\n### Step 3: Configure Test Load Distribution\n\nConfigure how the load should be distributed across regions and machines:\n\n\n\n- **Region:** Select the geographic region(s) for test execution\n  - East US (Richmond, Virginia) - *default*\n  - West US 2 (Moses Lake, Washington)\n  - Central India (Pune, Maharashtra)\n  - Southeast Asia (Singapore)\n  - Brazil South (S\u00e3o Paulo State, Brazil)\n  - Mexico Central (Quer\u00e9taro State, Mexico)\n\n- **% of Traffic:** Distribute load percentage across selected regions\n\n- **Job Labels:** Add meaningful labels or tags for better identification and traceability\n\n- **Max Users per Engine:** Specify the maximum number of virtual users per engine (default: 2000)\n\n- **Global Timeout:** Set the maximum duration for the HyperExecute job (default: 90 minutes)\n\nClick **Run Test** to start the execution.\n\n### Step 4: Analyze Your Test Results\n\nAfter the test execution completes, navigate to the **Jobs** section to analyze results:\n\n\n\n- **Job Summary:** View job duration, test duration, execution time, and status\n- **Scenarios Tab:** Monitor individual scenario execution and validate if tests ran for the required duration\n- **Logs:** View detailed execution logs including Maven build output and Gatling simulation logs\n- **Artifacts:** Access test artifacts including Gatling HTML reports\n- **Report:** Download the consolidated HTML report for detailed analysis\n\n:::tip Download Reports\nClick the **Report** button in the job details page to download the consolidated Gatling HTML report containing response time distributions, throughput graphs, and error analysis.\n:::\n\n---\n\n### Sample Simulation Code\n\nTo leverage the UI-based configuration, your Gatling simulation should read parameters passed via system properties. Add the following load profile methods to your simulation class:\n\n```java\n/**\n * Open workload model - users arrive at a specified rate\n */\npublic static OpenInjectionStep openLoadProfile() {\n  String injectType = System.getProperty(\"injectType\", \"constantUsersPerSec\");\n  int users = Integer.getInteger(\"users\", 10);\n  int duration = Integer.getInteger(\"duration\", 30);\n  int rampDuration = Integer.getInteger(\"rampDuration\", 60);\n  int usersStart = Integer.getInteger(\"usersStart\", users / 2);\n  int usersEnd = Integer.getInteger(\"usersEnd\", users);\n\n  switch (injectType.toLowerCase()) {\n    case \"soaktest\":\n      // Gradual ramp up followed by sustained load - ideal for soak tests\n      return rampUsers(users).during(Duration.ofSeconds(rampDuration));\n\n    case \"capacitytest\":\n      // Gradual increase to find capacity limits\n      return rampUsersPerSec(1).to(users).during(Duration.ofSeconds(duration));\n\n    case \"stresspeakusers\":\n      return stressPeakUsers(users).during(Duration.ofSeconds(duration));\n\n    case \"rampuserspersec\":\n      return rampUsersPerSec(usersStart).to(usersEnd).during(Duration.ofSeconds(duration));\n\n    case \"constantusers\":\n      return rampUsers(users).during(Duration.ofSeconds(rampDuration));\n\n    default:\n      return constantUsersPerSec(users).during(Duration.ofSeconds(duration));\n  }\n}\n\n/**\n * Closed workload model - maintains constant concurrent users\n */\npublic static ClosedInjectionStep closedLoadProfile() {\n  int users = Integer.getInteger(\"users\", 10);\n  int duration = Integer.getInteger(\"duration\", 30);\n  String injectType = System.getProperty(\"injectType\", \"constantUsersPerSec\");\n\n  switch (injectType.toLowerCase()) {\n    case \"soaktest\":\n    case \"capacitytest\":\n      // For soak/capacity tests, ramp up to target concurrent users then maintain\n      return rampConcurrentUsers(1).to(users).during(Duration.ofSeconds(duration));\n    default:\n      return constantConcurrentUsers(users).during(Duration.ofSeconds(duration));\n  }\n}\n\n/**\n * Determine which workload model to use based on test type\n */\nprivate PopulationBuilder getPopulationBuilder() {\n  String workloadModel = System.getProperty(\"workloadModel\", \"open\");\n  String injectType = System.getProperty(\"injectType\", \"constantUsersPerSec\");\n\n  // Use closed model for soak and capacity tests by default\n  if (\"closed\".equalsIgnoreCase(workloadModel) ||\n      \"soaktest\".equalsIgnoreCase(injectType) ||\n      \"capacitytest\".equalsIgnoreCase(injectType)) {\n    return scenario.injectClosed(closedLoadProfile());\n  } else {\n    return scenario.injectOpen(openLoadProfile());\n  }\n}"
+      }
+    ],
+    "dateModified": "2026-09-09T19:10:37+05:30"
+  }) }}
+/>
+
 Gatling is an open-source load and performance testing framework designed for testing web applications. It uses a powerful Scala-based DSL to define test scenarios and is capable of simulating thousands of concurrent users, making it ideal for stress and performance testing.
 
 ## 🚀 Why Choose HyperExecute for Gatling Performance Testing?
@@ -28,10 +35,10 @@ By integrating Gatling with HyperExecute, you can move beyond traditional limita
 ## Prerequisites
 To run the Tests on HyperExecute from your Local System, you are required:
 
-- Your TestMu AI [Username and Access key](https://www.testmuai.com/support/docs/hyperexecute-how-to-get-my-username-and-access-key/)
-- [HyperExecute YAML](https://www.testmuai.com/support/docs/hyperexecute-yaml-version0.2/) file which contains all the necessary instructions.
-- [HyperExecute CLI](https://www.testmuai.com/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/) in order to initiate a test execution Job .
-- Setup the [Environmental Variable](https://www.testmuai.com/support/docs/hyperexecute-environment-variable-setup/)
+- Your TestMu AI [Username and Access key](/support/docs/hyperexecute-how-to-get-my-username-and-access-key/)
+- [HyperExecute YAML](/support/docs/hyperexecute-yaml-version0.2/) file which contains all the necessary instructions.
+- [HyperExecute CLI](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/) in order to initiate a test execution Job .
+- Setup the [Environmental Variable](/support/docs/hyperexecute-environment-variable-setup/)
 
 ## Run a Sample Project
 ### Step 1: Download Project
@@ -70,7 +77,7 @@ Before running the actual performance test, ensure all project dependencies are 
 
 ```yaml
 pre:
-  - mvn -Dmaven.repo.local=./.m2 dependency:resolve
+- mvn -Dmaven.repo.local=./.m2 dependency:resolve
 ```
 
 #### 3. Configure Test Discovery (Optional)
@@ -78,9 +85,9 @@ Test discovery determines what files or test suites should be run. You can custo
 
 ```yaml
 testDiscovery:
-  type: raw
-  mode: static
-  command: echo "Test"
+type: raw
+mode: static
+command: echo "Test"
 ```
 The `command` is a placeholder here. In advanced setups, you can provide a script to programmatically discover test files.
 
@@ -96,7 +103,7 @@ If your test depends on a backend server or application under test, you can spin
 
 ```yaml
 background:
-  - mvn spring-boot:run -Dspring-boot.run.main-class=dev.simonverhoeven.gatlingdemo.GatlingDemoApplication || true
+- mvn spring-boot:run -Dspring-boot.run.main-class=dev.simonverhoeven.gatlingdemo.GatlingDemoApplication || true
 ```
 
 When `autosplit` is enabled, this command can be intelligently distributed across runners.
@@ -106,9 +113,9 @@ Once the test completes, use uploadArtefacts to store Gatling reports:
 
 ```yaml
 uploadArtefacts:
-  - name: TestReport
-    path:
-    - target/gatling/**
+- name: TestReport
+path:
+- target/gatling/**
 ```
 
 These will be visible in the HyperExecute logs UI after the run.
@@ -127,7 +134,7 @@ Here is a complete working YAML configuration that runs Gatling performance test
 https://github.com/prateekLambda/Gatling-performance-hyperexecute/blob/main/HYE.yaml
 ```
 
-> 📘 For a deeper understanding and project-specific configurations, check out the [YAML documentation](https://www.testmuai.com/support/docs/hyperexecute-yaml-parameters/).
+> 📘 For a deeper understanding and project-specific configurations, check out the [YAML documentation](/support/docs/hyperexecute-yaml-parameters/).
 
 ### Step 4: Execute your Test Suite
 From the project root directory, execute the below CLI command in your terminal:
@@ -221,72 +228,72 @@ To leverage the UI-based configuration, your Gatling simulation should read para
 
 ```java
 /**
- * Open workload model - users arrive at a specified rate
- */
+* Open workload model - users arrive at a specified rate
+*/
 public static OpenInjectionStep openLoadProfile() {
-  String injectType = System.getProperty("injectType", "constantUsersPerSec");
-  int users = Integer.getInteger("users", 10);
-  int duration = Integer.getInteger("duration", 30);
-  int rampDuration = Integer.getInteger("rampDuration", 60);
-  int usersStart = Integer.getInteger("usersStart", users / 2);
-  int usersEnd = Integer.getInteger("usersEnd", users);
+String injectType = System.getProperty("injectType", "constantUsersPerSec");
+int users = Integer.getInteger("users", 10);
+int duration = Integer.getInteger("duration", 30);
+int rampDuration = Integer.getInteger("rampDuration", 60);
+int usersStart = Integer.getInteger("usersStart", users / 2);
+int usersEnd = Integer.getInteger("usersEnd", users);
 
-  switch (injectType.toLowerCase()) {
-    case "soaktest":
-      // Gradual ramp up followed by sustained load - ideal for soak tests
-      return rampUsers(users).during(Duration.ofSeconds(rampDuration));
+switch (injectType.toLowerCase()) {
+case "soaktest":
+// Gradual ramp up followed by sustained load - ideal for soak tests
+return rampUsers(users).during(Duration.ofSeconds(rampDuration));
 
-    case "capacitytest":
-      // Gradual increase to find capacity limits
-      return rampUsersPerSec(1).to(users).during(Duration.ofSeconds(duration));
+case "capacitytest":
+// Gradual increase to find capacity limits
+return rampUsersPerSec(1).to(users).during(Duration.ofSeconds(duration));
 
-    case "stresspeakusers":
-      return stressPeakUsers(users).during(Duration.ofSeconds(duration));
+case "stresspeakusers":
+return stressPeakUsers(users).during(Duration.ofSeconds(duration));
 
-    case "rampuserspersec":
-      return rampUsersPerSec(usersStart).to(usersEnd).during(Duration.ofSeconds(duration));
+case "rampuserspersec":
+return rampUsersPerSec(usersStart).to(usersEnd).during(Duration.ofSeconds(duration));
 
-    case "constantusers":
-      return rampUsers(users).during(Duration.ofSeconds(rampDuration));
+case "constantusers":
+return rampUsers(users).during(Duration.ofSeconds(rampDuration));
 
-    default:
-      return constantUsersPerSec(users).during(Duration.ofSeconds(duration));
-  }
+default:
+return constantUsersPerSec(users).during(Duration.ofSeconds(duration));
+}
 }
 
 /**
- * Closed workload model - maintains constant concurrent users
- */
+* Closed workload model - maintains constant concurrent users
+*/
 public static ClosedInjectionStep closedLoadProfile() {
-  int users = Integer.getInteger("users", 10);
-  int duration = Integer.getInteger("duration", 30);
-  String injectType = System.getProperty("injectType", "constantUsersPerSec");
+int users = Integer.getInteger("users", 10);
+int duration = Integer.getInteger("duration", 30);
+String injectType = System.getProperty("injectType", "constantUsersPerSec");
 
-  switch (injectType.toLowerCase()) {
-    case "soaktest":
-    case "capacitytest":
-      // For soak/capacity tests, ramp up to target concurrent users then maintain
-      return rampConcurrentUsers(1).to(users).during(Duration.ofSeconds(duration));
-    default:
-      return constantConcurrentUsers(users).during(Duration.ofSeconds(duration));
-  }
+switch (injectType.toLowerCase()) {
+case "soaktest":
+case "capacitytest":
+// For soak/capacity tests, ramp up to target concurrent users then maintain
+return rampConcurrentUsers(1).to(users).during(Duration.ofSeconds(duration));
+default:
+return constantConcurrentUsers(users).during(Duration.ofSeconds(duration));
+}
 }
 
 /**
- * Determine which workload model to use based on test type
- */
+* Determine which workload model to use based on test type
+*/
 private PopulationBuilder getPopulationBuilder() {
-  String workloadModel = System.getProperty("workloadModel", "open");
-  String injectType = System.getProperty("injectType", "constantUsersPerSec");
+String workloadModel = System.getProperty("workloadModel", "open");
+String injectType = System.getProperty("injectType", "constantUsersPerSec");
 
-  // Use closed model for soak and capacity tests by default
-  if ("closed".equalsIgnoreCase(workloadModel) ||
-      "soaktest".equalsIgnoreCase(injectType) ||
-      "capacitytest".equalsIgnoreCase(injectType)) {
-    return scenario.injectClosed(closedLoadProfile());
-  } else {
-    return scenario.injectOpen(openLoadProfile());
-  }
+// Use closed model for soak and capacity tests by default
+if ("closed".equalsIgnoreCase(workloadModel) ||
+"soaktest".equalsIgnoreCase(injectType) ||
+"capacitytest".equalsIgnoreCase(injectType)) {
+return scenario.injectClosed(closedLoadProfile());
+} else {
+return scenario.injectOpen(openLoadProfile());
+}
 }
 ```
 
@@ -298,6 +305,6 @@ Download or Clone the code sample for the Gatling Performance Testing from the G
 ## Advanced Parameters
 Optimize your test pipeline using the following advanced features:
 
-- ✅ [Smart Test Splitting](https://www.testmuai.com/support/docs/hyperexecute-test-splitting-and-multiplexing/) – Automatically distribute tests across parallel runners
-- ⚡ [Fail Fast](https://www.testmuai.com/support/docs/hyperexecute-failfast/) – Stop test runs on the first failure
-- 📊 [Detailed Reports](https://www.testmuai.com/support/docs/hyperexecute-reports/) – Real-time terminal logs & rich test reports
+- ✅ [Smart Test Splitting](/support/docs/hyperexecute-test-splitting-and-multiplexing/) – Automatically distribute tests across parallel runners
+- ⚡ [Fail Fast](/support/docs/hyperexecute-failfast/) – Stop test runs on the first failure
+- 📊 [Detailed Reports](/support/docs/hyperexecute-reports/) – Real-time terminal logs & rich test reports

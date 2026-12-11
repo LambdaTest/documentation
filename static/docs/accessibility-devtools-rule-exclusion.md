@@ -13,9 +13,9 @@ A rule that is switched off never runs. It is absent from the findings and from 
 
 Use the panel when your team has a **known, accepted deviation** that should not appear in every scan, for example a design-system colour token whose contrast has been signed off, or a third-party component you cannot change. Switching the rule off at source keeps the score honest and keeps the finding out of every future run, instead of hiding it in each report after the fact.
 
-To suppress a single finding in a report that has already been produced, use [Hide and Restore Issues](https://www.testmuai.com/support/docs/accessibility-hide-restore-issues/) instead.
+To suppress a single finding in a report that has already been produced, use [Hide and Restore Issues](/support/docs/accessibility-hide-restore-issues/) instead.
 
-This page covers the **DevTools extension** and **scheduled scans**. For Selenium and Playwright sessions, the same exclusions are set through capabilities: see [Rule and Category Exclusion for Web Accessibility Automation](https://www.testmuai.com/support/docs/accessibility-web-automation-rule-exclusion/). For mobile apps, see [Rule and Category Exclusion for Mobile App Accessibility](https://www.testmuai.com/support/docs/accessibility-mobile-rule-exclusion/).
+This page covers the **DevTools extension** and **scheduled scans**. For Selenium and Playwright sessions, the same exclusions are set through capabilities: see [Rule and Category Exclusion for Web Accessibility Automation](/support/docs/accessibility-web-automation-rule-exclusion/). For mobile apps, see [Rule and Category Exclusion for Mobile App Accessibility](/support/docs/accessibility-mobile-rule-exclusion/).
 
 ## The Evaluation Rules panel
 
@@ -41,7 +41,7 @@ The AI-powered rules below are supported in both DevTools and scheduled scans. T
 | `alt-descriptive` | 1.1.1 | Whether an image's alt text is meaningful for its context |
 | `alt-decorative-hidden` | 1.1.1 | Whether an element is truly decorative and correctly hidden from assistive technology |
 | `image-in-text` | 1.4.5 | Whether an image contains embedded text |
-| `html-title-descriptive` | 2.4.2 | Whether the page `<title>` describes the page content |
+| `html-title-descriptive` | 2.4.2 | Whether the page `` describes the page content |
 | `html-lang-matches-visible-language` | 3.1.1 | Whether the `lang` attribute matches the visible language on the page |
  Rules that axe-core marks as deprecated are not listed, because they never run.
 
@@ -62,7 +62,7 @@ What to expect:
 - A selection that leaves no rule to run **cannot be saved**. Turn at least one rule back on.
 - The **AI-Enhanced Rules** toggle now persists across sessions as a user setting.
 
-See [Configure Accessibility DevTools](https://www.testmuai.com/support/docs/accessibility-devtools-settings/) for the other DevTools settings.
+See [Configure Accessibility DevTools](/support/docs/accessibility-devtools-settings/) for the other DevTools settings.
 
 {/* IMAGE PLACEHOLDER: DevTools Scan Settings tab with the Evaluation Rules panel and the Save button. Save the screenshot at the path below, then uncomment.
 
@@ -70,7 +70,7 @@ See [Configure Accessibility DevTools](https://www.testmuai.com/support/docs/acc
 
 ## In scheduled scans
 
-1. Start creating a scheduled scan. See [Steps to Schedule an Accessibility Scan](https://www.testmuai.com/support/docs/accessibility-test-scheduling-scan/).
+1. Start creating a scheduled scan. See [Steps to Schedule an Accessibility Scan](/support/docs/accessibility-test-scheduling-scan/).
 2. In **Step 1** of the Create Scheduler wizard, beside the WCAG version selector, open **Evaluation Rules** and switch off the rules or categories you want to skip.
 3. Continue through the wizard and schedule the scan as usual.
 
@@ -107,7 +107,7 @@ A selection made in the panel produces the same effective rule set as the corres
 | Switch off a category with the header checkbox | Name its slug in `accessibility.excludeRuleCategories` |
 | Rule not listed (out of WCAG range) or greyed out (Best Practices off) | Not needed: the WCAG version and `accessibility.bestPractice` already remove it |
 
-Rule IDs and category slugs are listed in [Rule and Category Exclusion for Web Accessibility Automation](https://www.testmuai.com/support/docs/accessibility-web-automation-rule-exclusion/).
+Rule IDs and category slugs are listed in [Rule and Category Exclusion for Web Accessibility Automation](/support/docs/accessibility-web-automation-rule-exclusion/).
 
 ## What to expect in results
 
@@ -118,7 +118,7 @@ Rule IDs and category slugs are listed in [Rule and Category Exclusion for Web A
 
 ## Exclusion versus hiding an issue
 
-| | Evaluation Rules (this page) | [Hide and Restore Issues](https://www.testmuai.com/support/docs/accessibility-hide-restore-issues/) |
+| | Evaluation Rules (this page) | [Hide and Restore Issues](/support/docs/accessibility-hide-restore-issues/) |
 |---|---|---|
 | When it applies | Before the scan runs | After the report is produced |
 | Granularity | Rule or category | Individual issue, element or page |
@@ -144,10 +144,10 @@ It is shown with each finding in the report. The full axe-core list is in the [a
 
 ## Related docs
 
-- [Configure Accessibility DevTools](https://www.testmuai.com/support/docs/accessibility-devtools-settings/)
-- [Steps to Schedule an Accessibility Scan](https://www.testmuai.com/support/docs/accessibility-test-scheduling-scan/)
-- [Edit Scheduled Scan](https://www.testmuai.com/support/docs/accessibility-test-scheduling-edit/)
-- [Rule and Category Exclusion for Web Accessibility Automation](https://www.testmuai.com/support/docs/accessibility-web-automation-rule-exclusion/)
-- [Rule and Category Exclusion for Mobile App Accessibility](https://www.testmuai.com/support/docs/accessibility-mobile-rule-exclusion/)
-- [Hide and Restore Issues](https://www.testmuai.com/support/docs/accessibility-hide-restore-issues/)
-- [Web Rule Repository](https://www.testmuai.com/support/docs/accessibility-web-rule-repository/)
+- [Configure Accessibility DevTools](/support/docs/accessibility-devtools-settings/)
+- [Steps to Schedule an Accessibility Scan](/support/docs/accessibility-test-scheduling-scan/)
+- [Edit Scheduled Scan](/support/docs/accessibility-test-scheduling-edit/)
+- [Rule and Category Exclusion for Web Accessibility Automation](/support/docs/accessibility-web-automation-rule-exclusion/)
+- [Rule and Category Exclusion for Mobile App Accessibility](/support/docs/accessibility-mobile-rule-exclusion/)
+- [Hide and Restore Issues](/support/docs/accessibility-hide-restore-issues/)
+- [Web Rule Repository](/support/docs/accessibility-web-rule-repository/)

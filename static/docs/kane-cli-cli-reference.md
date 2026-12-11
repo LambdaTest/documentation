@@ -22,37 +22,37 @@ kane-cli run "<objective>" [options]
 
 | Flag | Description | Default |
 |------|-------------|---------|
-| `--url <url>` | Starting URL for the browser | Last used or configured URL |
+| `--url ` | Starting URL for the browser | Last used or configured URL |
 | `--headless` | Run Chrome without a visible window | Off |
-| `--max-steps <n>` | Maximum agent reasoning steps | `30` |
-| `--timeout <s>` | Abort after N seconds | No limit |
-| `--cdp-endpoint <url>` | Connect to an existing Chrome via CDP | Auto-launch Chrome |
-| `--ws-endpoint <url>` | Connect via WebSocket (e.g. TestMu AI remote grid `wss://`) | Local Chrome |
-| `--variables <json>` | Inline variable JSON | None |
-| `--variables-file <path>` | Load variables from a JSON file | None |
-| `--global-context <file>` | Override global context markdown | `~/.testmuai/kaneai/global-memory.md` |
-| `--local-context <file>` | Override local context markdown | `.testmuai/context.md` |
-| `--session-context <json>` | Prior runs context JSON | None |
+| `--max-steps ` | Maximum agent reasoning steps | `30` |
+| `--timeout ` | Abort after N seconds | No limit |
+| `--cdp-endpoint ` | Connect to an existing Chrome via CDP | Auto-launch Chrome |
+| `--ws-endpoint ` | Connect via WebSocket (e.g. TestMu AI remote grid `wss://`) | Local Chrome |
+| `--variables ` | Inline variable JSON | None |
+| `--variables-file ` | Load variables from a JSON file | None |
+| `--global-context ` | Override global context markdown | `~/.testmuai/kaneai/global-memory.md` |
+| `--local-context ` | Override local context markdown | `.testmuai/context.md` |
+| `--session-context ` | Prior runs context JSON | None |
 | `--agent` | Output structured NDJSON (for AI coding agents) | Off |
-| `--mode <name>` | Run mode: `action` (strict) or `testing` (lenient) | Config value, otherwise `testing` |
+| `--mode ` | Run mode: `action` (strict) or `testing` (lenient) | Config value, otherwise `testing` |
 | `--code-export` | Generate code export after run uploads | Off |
-| `--code-language <lang>` | Code export language: `python` or `javascript` | `python` |
+| `--code-language ` | Code export language: `python` or `javascript` | `python` |
 | `--skip-code-validation` | Skip post-codegen worker-side validation | On |
 | `--no-skip-code-validation` | Force post-codegen worker-side validation | Off |
-| `--username <user>` | Basic auth username (overrides stored profile) | N/A |
-| `--access-key <key>` | Basic auth access key (overrides stored profile) | N/A |
-| `--env <name>` | Environment (`prod`) | Active profile's env |
+| `--username ` | Basic auth username (overrides stored profile) | N/A |
+| `--access-key ` | Basic auth access key (overrides stored profile) | N/A |
+| `--env ` | Environment (`prod`) | Active profile's env |
 
 **Mobile run flags** (macOS Apple Silicon only):
 
 | Flag | Description | Default |
 |------|-------------|---------|
-| `--target <name>` | Which target to run against: `desktop`, `emulator`, or `simulator` | Saved session target, otherwise `desktop` |
-| `--device-name <name>` | Pick a device as `kane-cli devices list --target emulator\|simulator` prints it. A name needs a version | Config value. When unset, a TTY run opens a one-time picker and saves the choice. Non-interactive runs require a device |
-| `--os-version <version>` | The device's OS version, for example `14` or `17.5`. On its own, it matches any device running that version | Config value |
-| `--app <path\|APPid>` | The app under test. A build (emulator `.apk`, simulator `.zip`) or an uploaded app id | Config value. Required for every mobile run |
+| `--target ` | Which target to run against: `desktop`, `emulator`, or `simulator` | Saved session target, otherwise `desktop` |
+| `--device-name ` | Pick a device as `kane-cli devices list --target emulator\|simulator` prints it. A name needs a version | Config value. When unset, a TTY run opens a one-time picker and saves the choice. Non-interactive runs require a device |
+| `--os-version ` | The device's OS version, for example `14` or `17.5`. On its own, it matches any device running that version | Config value |
+| `--app ` | The app under test. A build (emulator `.apk`, simulator `.zip`) or an uploaded app id | Config value. Required for every mobile run |
 
-On the `desktop` target, the device flags and `--app` are ignored. See [Mobile Testing](https://www.testmuai.com/support/docs/kane-cli-mobile/) for setup.
+On the `desktop` target, the device flags and `--app` are ignored. See [Mobile Testing](/support/docs/kane-cli-mobile/) for setup.
 
 ### `kane-cli doctor`
 
@@ -63,7 +63,7 @@ kane-cli doctor --target emulator              # required checks, each with a fi
 kane-cli doctor --target simulator --install   # install the test tooling Kane CLI manages
 ```
 
-`doctor` prints one line per required check, each with a fix. Run `kane-cli login` before `--install`. See [Mobile Testing](https://www.testmuai.com/support/docs/kane-cli-mobile/).
+`doctor` prints one line per required check, each with a fix. Run `kane-cli login` before `--install`. See [Mobile Testing](/support/docs/kane-cli-mobile/).
 
 ### `kane-cli devices list`
 
@@ -74,7 +74,7 @@ kane-cli devices list --target emulator             # the emulators on this mach
 kane-cli devices list --target simulator --remote   # the simulators the cloud grid can provision
 ```
 
-See [Remote Runs](https://www.testmuai.com/support/docs/kane-cli-remote-execution/) for the grid catalog.
+See [Remote Runs](/support/docs/kane-cli-remote-execution/) for the grid catalog.
 
 ### `kane-cli apps list`
 
@@ -96,7 +96,7 @@ kane-cli login [--profile <name>]
 kane-cli login --username <user> --access-key <key> [--profile <name>]
 ```
 
-See [Authentication](https://www.testmuai.com/support/docs/kane-cli-authentication/) for details on profiles and auth methods.
+See [Authentication](/support/docs/kane-cli-authentication/) for details on profiles and auth methods.
 
 ### `kane-cli logout`
 
@@ -134,7 +134,7 @@ kane-cli profiles switch <name>  # Switch the active profile
 kane-cli profiles delete <name>  # Delete a profile
 ```
 
-See [Authentication: Profiles](https://www.testmuai.com/support/docs/kane-cli-authentication/#profiles) for details.
+See [Authentication: Profiles](/support/docs/kane-cli-authentication/#profiles) for details.
 
 ### `kane-cli config`
 
@@ -155,7 +155,7 @@ kane-cli config set-app <path|APPid>       # Set default app under test for mobi
 
 Commands without arguments (`chrome-profile`, `project`, `folder`) launch an interactive picker UI. AI agents cannot run these. Ask the user to run them directly.
 
-See [Configuration](https://www.testmuai.com/support/docs/kane-cli-configuration/) for the full settings reference.
+See [Configuration](/support/docs/kane-cli-configuration/) for the full settings reference.
 
 ### `kane-cli feedback`
 
@@ -163,9 +163,9 @@ Submit feedback on a completed test run.
 
 ```bash
 kane-cli feedback \
-  --test-id <id> \
-  --feedback-type <positive|negative> \
-  --details "optional message"
+--test-id <id> \
+--feedback-type <positive|negative> \
+--details "optional message"
 ```
 
 ## Exit Codes
@@ -225,7 +225,7 @@ kane-cli feedback \
 | `code_export.language` | `python` | `--code-language` flag |
 | `code_export.skip_validation` | `true` | TUI menu or `--skip-code-validation` flag |
 
-Settings are stored at `~/.testmuai/kaneai/tui-config.json`. See [Configuration](https://www.testmuai.com/support/docs/kane-cli-configuration/) for details.
+Settings are stored at `~/.testmuai/kaneai/tui-config.json`. See [Configuration](/support/docs/kane-cli-configuration/) for details.
 
 ## Directory Structure
 
@@ -250,10 +250,10 @@ Settings are stored at `~/.testmuai/kaneai/tui-config.json`. See [Configuration]
 │       │           └── screenshots/
 │       └── code-export/         # Generated code (when enabled)
 └── variables/                   # Global variable files
-    └── *.json
+└── *.json
 
 .testmuai/                       # Project-local (in cwd)
 ├── context.md                   # Project-specific agent context
 └── variables/
-    └── *.json                   # Project-specific variables
+└── *.json                   # Project-specific variables
 ```

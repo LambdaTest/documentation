@@ -39,11 +39,11 @@ Every framework below connects to the grid at `hub.lambdatest.com/wd/hub` and pa
 
 ```python
 capabilities = {
-    "build": "your build name",
-    "name": "your test name",
-    "platformName": "Windows 10",
-    "browserName": "Chrome",
-    "browserVersion": "latest",
+"build": "your build name",
+"name": "your test name",
+"platformName": "Windows 10",
+"browserName": "Chrome",
+"browserVersion": "latest",
 }
 ```
 
@@ -68,11 +68,11 @@ cd Python-UnitTest-Selenium
 
 ```python
 capabilities = {
-    "build": "UnitTest-Selenium-Sample",
-    "name": "UnitTest-Selenium-Test",
-    "platformName": "Windows 11",
-    "browserName": "Chrome",
-    "browserVersion": "latest",
+"build": "UnitTest-Selenium-Sample",
+"name": "UnitTest-Selenium-Test",
+"platformName": "Windows 11",
+"browserName": "Chrome",
+"browserVersion": "latest",
 }
 ```
 
@@ -103,10 +103,10 @@ cd pytest-selenium-sample
 
 ```python title="conftest.py"
 capabilities = {
-    "build": "Sample PY Build",
-    "platformName": "Windows 11",
-    "browserName": "Chrome",
-    "browserVersion": "latest",
+"build": "Sample PY Build",
+"platformName": "Windows 11",
+"browserName": "Chrome",
+"browserVersion": "latest",
 }
 ```
 
@@ -150,21 +150,21 @@ ${IMPLICIT_WAIT}    9seconds
 
 *** Keywords ***
 Open test browser
-    [Timeout]   ${TIMEOUT}
-    ${options}=    Evaluate    sys.modules['selenium.webdriver'].${BROWSER}Options()    sys, selenium.webdriver
-    Call Method    ${options}    set_capability    LT:Options    ${lt_options}
-    Open Browser    https://www.testmuai.com/selenium-playground/todo-app/
-    ...    browser=${BROWSER}
-    ...    remote_url=${REMOTE_URL}
-    ...    options=${options}
-    Set Selenium Implicit Wait    ${IMPLICIT_WAIT}
+[Timeout]   ${TIMEOUT}
+${options}=    Evaluate    sys.modules['selenium.webdriver'].${BROWSER}Options()    sys, selenium.webdriver
+Call Method    ${options}    set_capability    LT:Options    ${lt_options}
+Open Browser    https://www.testmuai.com/selenium-playground/todo-app/
+...    browser=${BROWSER}
+...    remote_url=${REMOTE_URL}
+...    options=${options}
+Set Selenium Implicit Wait    ${IMPLICIT_WAIT}
 
 Close test browser
-    Run keyword if    '${REMOTE_URL}' != ''
-    ...    Report Lambdatest Status
-    ...    ${TEST_NAME}
-    ...    ${TEST_STATUS}
-    Close All Browsers
+Run keyword if    '${REMOTE_URL}' != ''
+...    Report Lambdatest Status
+...    ${TEST_NAME}
+...    ${TEST_STATUS}
+Close All Browsers
 ```
 
 3. Install the dependencies:
@@ -195,13 +195,13 @@ cd Python-Behave-Selenium
 
 ```json title="config/config.json"
 [
-  {
-    "platformName": "Windows 10",
-    "browserName": "chrome",
-    "browserVersion": "latest",
-    "build": "Behave Selenium Sample",
-    "name": "Behave Sample Test"
-  }
+{
+"platformName": "Windows 10",
+"browserName": "chrome",
+"browserVersion": "latest",
+"build": "Behave Selenium Sample",
+"name": "Behave Sample Test"
+}
 ]
 ```
 
@@ -251,13 +251,13 @@ The test then appears on the [Automation Dashboard](https://www.testmuai.com/log
 
 Your test results, including video, network logs, and command-by-command execution, appear on the [TestMu AI Automation Dashboard](https://www.testmuai.com/login/?redirectTo=https://automation.lambdatest.com/build).
 
-**Next steps:** If this is your first run, walk through [running your first Selenium test](https://www.testmuai.com/support/docs/testmu-running-your-first-selenium-test/) end to end. From there, explore the full set of [Selenium automation capabilities](https://www.testmuai.com/support/docs/selenium-automation-capabilities/) you can pass to the grid, learn how to [debug your Selenium tests](https://www.testmuai.com/support/docs/debugging-options/), and organize and [filter your Selenium tests](https://www.testmuai.com/support/docs/filter-your-selenium-tests/) as your suite grows.
+**Next steps:** If this is your first run, walk through [running your first Selenium test](/support/docs/testmu-running-your-first-selenium-test/) end to end. From there, explore the full set of [Selenium automation capabilities](/support/docs/selenium-automation-capabilities/) you can pass to the grid, learn how to [debug your Selenium tests](/support/docs/debugging-options/), and organize and [filter your Selenium tests](/support/docs/filter-your-selenium-tests/) as your suite grows.
 
 ## Next Steps
 
 Continue with these related guides:
 
-- [Running Your First Selenium Test](https://www.testmuai.com/support/docs/testmu-running-your-first-selenium-test/)
-- [Selenium Automation Capabilities](https://www.testmuai.com/support/docs/selenium-automation-capabilities/)
-- [Debugging Options](https://www.testmuai.com/support/docs/debugging-options/)
-- [Filter Your Selenium Tests](https://www.testmuai.com/support/docs/filter-your-selenium-tests/)
+- [Running Your First Selenium Test](/support/docs/testmu-running-your-first-selenium-test/)
+- [Selenium Automation Capabilities](/support/docs/selenium-automation-capabilities/)
+- [Debugging Options](/support/docs/debugging-options/)
+- [Filter Your Selenium Tests](/support/docs/filter-your-selenium-tests/)

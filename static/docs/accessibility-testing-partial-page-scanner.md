@@ -2,7 +2,7 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-While the [Full Page Scanner](https://www.testmuai.com/support/docs/accessibility-testing-full-page-scanner/) analyzes an entire webpage, the Partial Page Scanner provides a more focused approach to accessibility evaluation.
+While the [Full Page Scanner](/support/docs/accessibility-testing-full-page-scanner/) analyzes an entire webpage, the Partial Page Scanner provides a more focused approach to accessibility evaluation.
 
 It analyzes specific regions or elements within a webpage instead of the entire page. It is Ideal for:
 
@@ -21,7 +21,7 @@ It analyzes specific regions or elements within a webpage instead of the entire 
 
 ### Prerequisite
 
-- You have to [setup the Accessibility DevTools](https://www.testmuai.com/support/docs/accessibility-testing-install-devtools) in your browser.
+- You have to [setup the Accessibility DevTools](/support/docs/accessibility-testing-install-devtools) in your browser.
 
 ### Trigger the Accessibility DevTool
 

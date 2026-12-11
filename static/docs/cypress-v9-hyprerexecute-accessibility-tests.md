@@ -2,6 +2,20 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
+{\n  // `on` is used to hook into various events Cypress emits\n  // `config` is the resolved Cypress config\n  lambdatestAccessibility(on, config);\n  return config;\n};"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Run the below command in your terminal at the root folder of the project",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Shell",
+        "text": "./hyperexecute --config RELATIVE_PATH_OF_YOUR_YAML_FILE"
+      }
+    ],
+    "dateModified": "2026-09-09T19:10:37+05:30"
+  }) }}
+/>
+
 This document provides a detailed, step-by-step walkthrough for executing automated accessibility tests using TestMu AI's Accessibility Tool on HyperExecute using Cypress v9 and below.
 
 This documentation is applicable for **Cypress v9** and **previous versions**.
@@ -9,9 +23,9 @@ This documentation is applicable for **Cypress v9** and **previous versions**.
 Please reach out to our support team to enable the Accessibility feature for your organization.
 
 ## Prerequisites
-- [HyperExecute YAML](https://www.testmuai.com/support/docs/hyperexecute-yaml-version0.2/) file which contains all the necessary instructions.
-- [HyperExecute CLI](https://www.testmuai.com/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/) in order to initiate a test execution Job .
-- Your [TestMu AI Username and Access key](https://www.testmuai.com/support/docs/using-environment-variables-for-authentication-credentials/)
+- [HyperExecute YAML](/support/docs/hyperexecute-yaml-version0.2/) file which contains all the necessary instructions.
+- [HyperExecute CLI](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/) in order to initiate a test execution Job .
+- Your [TestMu AI Username and Access key](/support/docs/using-environment-variables-for-authentication-credentials/)
 - Setup your local machine as per your testing framework.
 
 ## Step-by-Step Guide to Trigger Your Test
@@ -49,26 +63,26 @@ set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 ### Step 2: Update the Necessary Capabilities and Configurations in your project
 
 #### 1. Install the Cypress CLI
-You will have to pass the `npm i lambdatest-cypress-cli` command in your [pre steps](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#pre) to install the TestMu AI Cypress CLI which will be used to execute your Cypress tests.
+You will have to pass the `npm i lambdatest-cypress-cli` command in your [pre steps](/support/docs/deep-dive-into-hyperexecute-yaml/#pre) to install the TestMu AI Cypress CLI which will be used to execute your Cypress tests.
 
 ```yaml title="hyperexecute.yaml"
 pre:
-  - npm install
-  - npm install cypress@9.6.1 --save-dev
+- npm install
+- npm install cypress@9.6.1 --save-dev
 #   highlight-next-line
-  - npm i lambdatest-cypress-cli
+- npm i lambdatest-cypress-cli
 ```
 
 #### 2. Add the capabilities in the YAML file
 
-To enable the accessibility testing within your automated test suite, set the `accessibility: true` in the [cypressOps](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#cypressops) flag of your YAML file. You can also define other settings capabilities as described below.
+To enable the accessibility testing within your automated test suite, set the `accessibility: true` in the [cypressOps](/support/docs/deep-dive-into-hyperexecute-yaml/#cypressops) flag of your YAML file. You can also define other settings capabilities as described below.
 
 ```yaml title="hyperexecute.yaml"
 cypressOps:
-  accessibility: true                 #Enable accessibility testing
-  accessibilityWcagVersion: "wcag21a" #Specify WCAG version (e.g., WCAG 2.1 Level A)
-  accessibilityBestPractice: false    #Exclude best practice issues from results
-  accessibilityNeedsReview: true      #Include issues that need review
+accessibility: true                 #Enable accessibility testing
+accessibilityWcagVersion: "wcag21a" #Specify WCAG version (e.g., WCAG 2.1 Level A)
+accessibilityBestPractice: false    #Exclude best practice issues from results
+accessibilityNeedsReview: true      #Include issues that need review
 ```
 
 #### 3. In the `support/index.js` file
@@ -87,10 +101,10 @@ Add this code snippet in your `cypress/plugins/index.jss` file.
 const lambdatestAccessibility = require('lambdatest-cypress-cli/accessibility/plugin');
 
 module.exports = (on, config) => {
-  // `on` is used to hook into various events Cypress emits
-  // `config` is the resolved Cypress config
-  lambdatestAccessibility(on, config);
-  return config;
+// `on` is used to hook into various events Cypress emits
+// `config` is the resolved Cypress config
+lambdatestAccessibility(on, config);
+return config;
 };
 ```
 

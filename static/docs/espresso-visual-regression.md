@@ -2,6 +2,41 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
+\n<\/div>\n\n<\/TabItem>\n\n\n\n  \n    \n{`curl -u \"${YOUR_LAMBDATEST_USERNAME}:${YOUR_LAMBDATEST_ACCESS_KEY}\" --location --request POST \"https://manual-api.lambdatest.com/app/uploadFramework\" --form \"appFile=@\"\"\" --form \"type=\\\"espresso-android\\\"\"`}\n  <\/CodeBlock>\n<\/div>\n\n<\/TabItem>\n<\/Tabs>\n\n:::info\n- Provide the path of your android application in the above URL in place of ``\n- Response of above cURL will be a **JSON** object containing the `App URL` of the format - `lt://APP123456789123456789` and will be used in the last step.\n:::\n\n## Step 5: Upload Your Test Suite\n\nUpload your Espresso test suite (.apk) file to TestMu AI servers using our REST API.\n\nThe following sample cURL command shows how to upload a test suite:\n\n\n\n\n\n  \n    \n{`curl -u \"${YOUR_LAMBDATEST_USERNAME}:${YOUR_LAMBDATEST_ACCESS_KEY}\" --location --request POST 'https://manual-api.lambdatest.com/app/uploadFramework' --form 'appFile=@\"\"' --form 'type=\"espresso-android\"'`}\n  <\/CodeBlock>\n<\/div>\n\n<\/TabItem>\n\n\n\n  \n    \n{`curl -u \"${YOUR_LAMBDATEST_USERNAME}:${YOUR_LAMBDATEST_ACCESS_KEY}\" --location --request POST \"https://manual-api.lambdatest.com/app/uploadFramework\" --form \"appFile=@\"\"\" --form \"type=\\\"espresso-android\\\"\"`}\n  <\/CodeBlock>\n<\/div>\n\n<\/TabItem>\n<\/Tabs>\n\n:::info\n- Provide the path of your android application in the above URL in place of ``\n- Response of above cURL will be a **JSON** object containing the `App URL` of the format - `lt://APP123456789123456789` and will be used in the last step.\n:::\n\n## Step 6: Executing The Test\n\n- You will need **base64 encoded authentication** in order to execute your Espresso automation test suite. Enter your `username:accesskey`\u00a0in **[Basic Authentication Header Generator](https://mixedanalytics.com/knowledge-base/api-connector-encode-credentials-to-base-64/)** to generate your auth token.\n\nTake note of the\u00a0base64\u00a0encoded authentication which needs to be added in the next step.\n\n\n    \n{`${YOUR_LAMBDATEST_USERNAME}:${YOUR_LAMBDATEST_ACCESS_KEY}`}\n  <\/CodeBlock>\n<\/div>\n\n- Once you have uploaded your app and test suite, you can execute your test by running the following command:\n \n> Enter your **BASIC_AUTH_TOKEN**, **APP_ID** (generated in the fourth step) and **TEST_SUITE_ID** (generated in the fifth step) in the below command.\n\n```javascript\ncurl --location 'https://mobile-api.lambdatest.com/framework/v1/espresso/build' \\\n--header 'Authorization: Basic BASIC_AUTH_TOKEN' \\\n--header 'Content-Type: application/json' \\\n--data '{\n    \"app\": \"APP_ID\", //enter your app-id\n    \"testSuite\": \"TEST_SUITE_ID\", //enter your test-suite id\n    \"device\": [\n        \"Galaxy.*\"\n    ],\n    \"smartUI.project\": \"Espresso-SmartUI-Project\", \n    \"smartUI.build\": \"Espresso-SmartUI-Build\", // Optional\n    \"smartUI.cropNavigationBar\" : true, // Optional (By default false)\n    \"smartUI.cropStatusBar\" : true, // Optional (By default true)\n    \"queueTimeout\": 300,\n    \"IdleTimeout\": 30,\n    \"deviceLog\": true,\n    \"network\": false,\n    \"visual\": true,\n    \"build\": \"Proverbial-Espresso-Test\",\n    \"singleRunnerInvocation\": false\n}'"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "This shard will avoid running tests from the class com.lambdatest.proverbial.BrowserTest.",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "text": "\n\n:::tip When shards are added\n\nIf you are using the `deviceSelectionStrategy: all`,then in that case all the specified shards will be executed on every device available.\n**For example:** If there are 3 shards, 2 devices in list (d1, d2) and test suites contains total 10 test cases.\nThen, d1 has 3 shards, i.e., total 3 devices of d1 configuration will be used. 10 test cases distributed among these 3 shards and similarly d2 also has 3 shards, i.e., total 3 devices of d2 configuration will be used. 10 test cases will be distributed among these 3 shards.\n\nIf you are using the `deviceSelectionStrategy: any`, then in that case all the mentioned shards will be executed on just one device from the provided list.\n**For example:** If there are 2 shards mentioned in `.yaml`and 3 devices mentioned, the system will create 2 shards. These shards might use any 2 devices from the given 3 configurations. It's also possible that the same device configuration could be used for both shards. In this setup, test cases will be distributed between these shards.\n:::\n\n---\n\n\n**Auto Sharding** : The system intelligently determines the distribution of tests across devices, employing specific criteria to optimize the testing process.\n\nRefer to the sample `.yaml` file here\n\n```bash title=\"SampleYamlFile.yaml\"\nversion: \"0.2\"\nconcurrency: 2\nrunson: android\nautosplit: true\nglobalTimeout: 180  #MAXQUEUETIMEOUT\n\nframework:\n  name: \"android/espresso\"\n  args:\n    buildName: \"Espresso\"\n    video: true\n    deviceLog: true\n    \n    # You can use either the appId (lt://APP1234567) or provide the path of the application using appPath. Both examples are given below.\n\n    #highlight-next-line\n    appPath: Proverbial.apk \n\n    testSuitePath: ProverbialExpressoTest.apk\n    # We have used the appPath and testSuitePath here. \n\n    \n    #highlight-next-line\n    appId: lt://APP1010461471690377432133206\n    testSuiteAppId: lt://APP10104592261690377454846669\n    # We have used the appId and testSuiteAppID here.\n\n    smartUI:\n      project: \"Espresso-SmartUI-Project\"\n\n    deviceSelectionStrategy: all\n    devices: [\"Galaxy.*\", \"Pixel.*\"]\n"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Project and Build Naming",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "JSON",
+        "text": "{\n  \"smartUI.project\": \"MyApp-VisualTests\",\n  \"smartUI.build\": \"Release-1.0.0\"\n}"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Verify visual: true is set in API request",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "JSON",
+        "text": "   {\n     \"visual\": true,\n     \"smartUI.project\": \"ProjectName\"\n   }"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Increase queueTimeout and IdleTimeout",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "JSON",
+        "text": "   {\n     \"queueTimeout\": 600,\n     \"IdleTimeout\": 60\n   }"
+      }
+    ],
+    "dateModified": "2026-08-18T16:55:27+05:30"
+  }) }}
+/>
+
 ",
           "url": "https://www.testmuai.com/support/docs/espresso-visual-regression/#step-1-create-a-smartui-project"
         },
@@ -96,12 +131,12 @@ implementation 'io.github.lambdatest:lambdatest-espresso:1.0.1'
 import io.github.lambdatest.LTApp;
 public class BrowserTest {
 
-  LTApp smartUIApp = new LTApp();
+LTApp smartUIApp = new LTApp();
 
-  @Test
-  public void checkBrowserPageIsOpened() throws InterruptedException {
-    String response = smartUIApp.screenshot("LT-Espresso-Test");
-  }
+@Test
+public void checkBrowserPageIsOpened() throws InterruptedException {
+String response = smartUIApp.screenshot("LT-Espresso-Test");
+}
 }
 ```
 
@@ -114,11 +149,11 @@ To begin testing, upload your Android application (.apk file) to TestMu AI's ser
 - **Authentication :** You'll need your TestMu AI Username and AccessKey. Combine them in the format `Username:AccessKey`.
 - **Uploading the App :** Use **cURL command** to send a request to our API. The request should include the path to your application file (**appFile**).
 
-{`curl -u "${YOUR_LAMBDATEST_USERNAME()}:${YOUR_LAMBDATEST_ACCESS_KEY()}" --location --request POST 'https://manual-api.lambdatest.com/app/uploadFramework' --form 'appFile=@"<PATH_OF_YOUR_ANDROID_APP>"' --form 'type="espresso-android"'`}
+{`curl -u "${YOUR_LAMBDATEST_USERNAME()}:${YOUR_LAMBDATEST_ACCESS_KEY()}" --location --request POST 'https://manual-api.lambdatest.com/app/uploadFramework' --form 'appFile=@""' --form 'type="espresso-android"'`}
 
-{`curl -u "${YOUR_LAMBDATEST_USERNAME()}:${YOUR_LAMBDATEST_ACCESS_KEY()}" --location --request POST "https://manual-api.lambdatest.com/app/uploadFramework" --form "appFile=@"<PATH_OF_YOUR_ANDROID_APP>"" --form "type=\"espresso-android\""`}
+{`curl -u "${YOUR_LAMBDATEST_USERNAME()}:${YOUR_LAMBDATEST_ACCESS_KEY()}" --location --request POST "https://manual-api.lambdatest.com/app/uploadFramework" --form "appFile=@""" --form "type=\"espresso-android\""`}
 
-- Provide the path of your android application in the above URL in place of `<PATH_OF_YOUR_ANDROID_APP>`
+- Provide the path of your android application in the above URL in place of ``
 - Response of above cURL will be a **JSON** object containing the `App URL` of the format - `lt://APP123456789123456789` and will be used in the last step.
 
 ## Step 5: Upload Your Test Suite
@@ -127,11 +162,11 @@ Upload your Espresso test suite (.apk) file to TestMu AI servers using our REST 
 
 The following sample cURL command shows how to upload a test suite:
 
-{`curl -u "${YOUR_LAMBDATEST_USERNAME()}:${YOUR_LAMBDATEST_ACCESS_KEY()}" --location --request POST 'https://manual-api.lambdatest.com/app/uploadFramework' --form 'appFile=@"<PATH_OF_YOUR_TEST_SUITE_APP>"' --form 'type="espresso-android"'`}
+{`curl -u "${YOUR_LAMBDATEST_USERNAME()}:${YOUR_LAMBDATEST_ACCESS_KEY()}" --location --request POST 'https://manual-api.lambdatest.com/app/uploadFramework' --form 'appFile=@""' --form 'type="espresso-android"'`}
 
-{`curl -u "${YOUR_LAMBDATEST_USERNAME()}:${YOUR_LAMBDATEST_ACCESS_KEY()}" --location --request POST "https://manual-api.lambdatest.com/app/uploadFramework" --form "appFile=@"<PATH_OF_YOUR_TEST_SUITE_APP>"" --form "type=\"espresso-android\""`}
+{`curl -u "${YOUR_LAMBDATEST_USERNAME()}:${YOUR_LAMBDATEST_ACCESS_KEY()}" --location --request POST "https://manual-api.lambdatest.com/app/uploadFramework" --form "appFile=@""" --form "type=\"espresso-android\""`}
 
-- Provide the path of your android application in the above URL in place of `<PATH_OF_YOUR_TEST_SUITE_APP>`
+- Provide the path of your android application in the above URL in place of ``
 - Response of above cURL will be a **JSON** object containing the `App URL` of the format - `lt://APP123456789123456789` and will be used in the last step.
 
 ## Step 6: Executing The Test
@@ -151,22 +186,22 @@ curl --location 'https://mobile-api.lambdatest.com/framework/v1/espresso/build' 
 --header 'Authorization: Basic BASIC_AUTH_TOKEN' \
 --header 'Content-Type: application/json' \
 --data '{
-    "app": "APP_ID", //enter your app-id
-    "testSuite": "TEST_SUITE_ID", //enter your test-suite id
-    "device": [
-        "Galaxy.*"
-    ],
-    "smartUI.project": "Espresso-SmartUI-Project",
-    "smartUI.build": "Espresso-SmartUI-Build", // Optional
-    "smartUI.cropNavigationBar" : true, // Optional (By default false)
-    "smartUI.cropStatusBar" : true, // Optional (By default true)
-    "queueTimeout": 300,
-    "IdleTimeout": 30,
-    "deviceLog": true,
-    "network": false,
-    "visual": true,
-    "build": "Proverbial-Espresso-Test",
-    "singleRunnerInvocation": false
+"app": "APP_ID", //enter your app-id
+"testSuite": "TEST_SUITE_ID", //enter your test-suite id
+"device": [
+"Galaxy.*"
+],
+"smartUI.project": "Espresso-SmartUI-Project",
+"smartUI.build": "Espresso-SmartUI-Build", // Optional
+"smartUI.cropNavigationBar" : true, // Optional (By default false)
+"smartUI.cropStatusBar" : true, // Optional (By default true)
+"queueTimeout": 300,
+"IdleTimeout": 30,
+"deviceLog": true,
+"network": false,
+"visual": true,
+"build": "Proverbial-Espresso-Test",
+"singleRunnerInvocation": false
 }'
 ```
 
@@ -187,48 +222,48 @@ autosplit: false
 globalTimeout: 180  #MAXQUEUETIMEOUT
 
 framework:
-  name: "android/espresso"
-  args:
-    buildName: "Espresso"
-    video: true
-    deviceLog: true
+name: "android/espresso"
+args:
+buildName: "Espresso"
+video: true
+deviceLog: true
 
-    # You can use either the appId (lt://APP1234567) or provide the path of the application using appPath. Both examples are given below.
+# You can use either the appId (lt://APP1234567) or provide the path of the application using appPath. Both examples are given below.
 
-    #highlight-next-line
-    appPath: Proverbial.apk
+#highlight-next-line
+appPath: Proverbial.apk
 
-    testSuitePath: ProverbialExpressoTest.apk
-    # We have used the appPath and testSuitePath here.
+testSuitePath: ProverbialExpressoTest.apk
+# We have used the appPath and testSuitePath here.
 
-    #highlight-next-line
-    appId: lt://APP1010461471690377432133206
-    testSuiteAppId: lt://APP10104592261690377454846669
-    # We have used the appId and testSuiteAppID here.
+#highlight-next-line
+appId: lt://APP1010461471690377432133206
+testSuiteAppId: lt://APP10104592261690377454846669
+# We have used the appId and testSuiteAppID here.
 
-    deviceSelectionStrategy: all
-    devices: ["Galaxy.*", "Pixel.*"]
+deviceSelectionStrategy: all
+devices: ["Galaxy.*", "Pixel.*"]
 
-    smartUI:
-      project: "Espresso-SmartUI-Project"
+smartUI:
+project: "Espresso-SmartUI-Project"
 
-    shards:
-      mappings:
-     - name: shard1
-        strategy: "class"
-        values: ["com.lambdatest.proverbial.BrowserTest"]
-    # The strategy for this shard is based on "class".
-    # This shard will run all tests from the class com.lambdatest.proverbial.BrowserTest.
-     - name: shard2
-       strategy: "package"
-       values: ["com.lambdatest.proverbial"]
-    # The strategy for this shard is based on "package".
-    # This shard will run all tests that belong to the package com.lambdatest.proverbial.l.
-     - name: shard3
-       strategy: "skipClass"
-       values: ["com.lambdatest.proverbial.BrowserTest"]
-    # The strategy for this shard is to skip a specific class.
-    # This shard will avoid running tests from the class com.lambdatest.proverbial.BrowserTest.
+shards:
+mappings:
+- name: shard1
+strategy: "class"
+values: ["com.lambdatest.proverbial.BrowserTest"]
+# The strategy for this shard is based on "class".
+# This shard will run all tests from the class com.lambdatest.proverbial.BrowserTest.
+- name: shard2
+strategy: "package"
+values: ["com.lambdatest.proverbial"]
+# The strategy for this shard is based on "package".
+# This shard will run all tests that belong to the package com.lambdatest.proverbial.l.
+- name: shard3
+strategy: "skipClass"
+values: ["com.lambdatest.proverbial.BrowserTest"]
+# The strategy for this shard is to skip a specific class.
+# This shard will avoid running tests from the class com.lambdatest.proverbial.BrowserTest.
 ```
 
 **When shards are added**
@@ -252,30 +287,30 @@ autosplit: true
 globalTimeout: 180  #MAXQUEUETIMEOUT
 
 framework:
-  name: "android/espresso"
-  args:
-    buildName: "Espresso"
-    video: true
-    deviceLog: true
+name: "android/espresso"
+args:
+buildName: "Espresso"
+video: true
+deviceLog: true
 
-    # You can use either the appId (lt://APP1234567) or provide the path of the application using appPath. Both examples are given below.
+# You can use either the appId (lt://APP1234567) or provide the path of the application using appPath. Both examples are given below.
 
-    #highlight-next-line
-    appPath: Proverbial.apk
+#highlight-next-line
+appPath: Proverbial.apk
 
-    testSuitePath: ProverbialExpressoTest.apk
-    # We have used the appPath and testSuitePath here.
+testSuitePath: ProverbialExpressoTest.apk
+# We have used the appPath and testSuitePath here.
 
-    #highlight-next-line
-    appId: lt://APP1010461471690377432133206
-    testSuiteAppId: lt://APP10104592261690377454846669
-    # We have used the appId and testSuiteAppID here.
+#highlight-next-line
+appId: lt://APP1010461471690377432133206
+testSuiteAppId: lt://APP10104592261690377454846669
+# We have used the appId and testSuiteAppID here.
 
-    smartUI:
-      project: "Espresso-SmartUI-Project"
+smartUI:
+project: "Espresso-SmartUI-Project"
 
-    deviceSelectionStrategy: all
-    devices: ["Galaxy.*", "Pixel.*"]
+deviceSelectionStrategy: all
+devices: ["Galaxy.*", "Pixel.*"]
 
 ```
 
@@ -310,8 +345,8 @@ By leveraging machine learning algorithms, it accurately detects and crops the s
 **Example:**
 ```json
 {
-  "smartUI.project": "MyApp-VisualTests",
-  "smartUI.build": "Release-1.0.0"
+"smartUI.project": "MyApp-VisualTests",
+"smartUI.build": "Release-1.0.0"
 }
 ```
 
@@ -361,8 +396,8 @@ By leveraging machine learning algorithms, it accurately detects and crops the s
 1. Verify `visual: true` is set in API request:
 ```json
 {
-  visual": true,
-  "smartUI.project": "ProjectName"
+visual": true,
+"smartUI.project": "ProjectName"
 }
 ```
 
@@ -421,8 +456,8 @@ By leveraging machine learning algorithms, it accurately detects and crops the s
 3. Increase `queueTimeout` and `IdleTimeout`:
 ```json
 {
-  queueTimeout: 600,
-  IdleTimeout: 60
+queueTimeout: 600,
+IdleTimeout: 60
 }
 ```
 
@@ -446,17 +481,17 @@ By leveraging machine learning algorithms, it accurately detects and crops the s
 
 If you encounter issues not covered here:
 
-- Review the [Comprehensive Troubleshooting Guide](https://www.testmuai.com/support/docs/smartui-troubleshooting-guide) for detailed solutions
-- Check [SmartUI Configuration Options](https://www.testmuai.com/support/docs/smartui-sdk-config-options) documentation
-- See [Handling Dynamic Data](https://www.testmuai.com/support/docs/smartui-handle-dynamic-data) for dynamic content issues
+- Review the [Comprehensive Troubleshooting Guide](/support/docs/smartui-troubleshooting-guide) for detailed solutions
+- Check [SmartUI Configuration Options](/support/docs/smartui-sdk-config-options) documentation
+- See [Handling Dynamic Data](/support/docs/smartui-handle-dynamic-data) for dynamic content issues
 - Visit [TestMu AI Support](https://www.testmuai.com/support/docs/) for additional resources
 - Contact support at support@testmuai.com or use [24/7 Chat Support](https://www.testmuai.com/support/docs/)
 
 ## Additional Resources
 
-- [Comprehensive Troubleshooting Guide](https://www.testmuai.com/support/docs/smartui-troubleshooting-guide)
-- [SmartUI Configuration Options](https://www.testmuai.com/support/docs/smartui-sdk-config-options)
-- [Handling Dynamic Data](https://www.testmuai.com/support/docs/smartui-handle-dynamic-data)
-- [Baseline Management](https://www.testmuai.com/support/docs/smartui-baseline-management)
-- [Running Your First Project](https://www.testmuai.com/support/docs/smartui-running-your-first-project)
-- [Appium Hooks Documentation](https://www.testmuai.com/support/docs/smartui-appium-hooks)
+- [Comprehensive Troubleshooting Guide](/support/docs/smartui-troubleshooting-guide)
+- [SmartUI Configuration Options](/support/docs/smartui-sdk-config-options)
+- [Handling Dynamic Data](/support/docs/smartui-handle-dynamic-data)
+- [Baseline Management](/support/docs/smartui-baseline-management)
+- [Running Your First Project](/support/docs/smartui-running-your-first-project)
+- [Appium Hooks Documentation](/support/docs/smartui-appium-hooks)

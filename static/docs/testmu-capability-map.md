@@ -1,6 +1,22 @@
-# TestMu AI Capability Map to Migrate from BrowserStack & SauceLabs
+# TestMu AI Capability Map to Migrate from BrowserStack & Sauce Labs
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
+
+();\nsauceOptions.put(\"username\", \"YOUR_USERNAME\");\nsauceOptions.put(\"accessKey\", \"YOUR_ACCESS_KEY\");\nsauceOptions.put(\"build\", \"\");\nsauceOptions.put(\"name\", \"\");\nsauceOptions.put(\"armRequired\", true);\nbrowserOptions.setCapability(\"sauce:options\", sauceOptions);"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "TestMu AI Capabilities",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "JavaScript",
+        "text": "SafariOptions browserOptions = new SafariOptions();\nbrowserOptions.setPlatformName(\"MacOS Tahoe\");\nbrowserOptions.setBrowserVersion(\"26\");\nHashMap ltOptions = new HashMap();\nltOptions.put(\"username\", \"\");\nltOptions.put(\"accessKey\", \"\");\nltOptions.put(\"w3c\", true);\nbrowserOptions.setCapability(\"LT:Options\", ltOptions);"
+      }
+    ],
+    "dateModified": "2026-07-31T21:18:17+05:30"
+  }) }}
+/>
+
+# TestMu AI Capability Map to Migrate from BrowserStack & SauceLabs
 
 Switching automation platforms can seem challenging, but a clear capability comparison helps simplify the decision and migration process. Teams often explore alternative testing platforms to improve speed, scalability, test coverage, and overall efficiency in their delivery pipelines.
 
@@ -64,7 +80,7 @@ ltOptions.put("w3c", true);
 browserOptions.setCapability("LT:Options", ltOptions);
 ```
 
-To migrate your test suites from BrowserStack, checkout this guide on [Migrating from BrowserStack to TestMu AI](https://www.testmuai.com/support/docs/browserstack-to-testmu-migration-guide/). To move Low Code Automation tests and Test Management test cases, or re-create flows in KaneAI, see the [BrowserStack to KaneAI migration guide](https://www.testmuai.com/support/docs/browserstack-to-kaneai-migration-guide/).
+To migrate your test suites from BrowserStack, checkout this guide on [Migrating from BrowserStack to TestMu AI](/support/docs/browserstack-to-testmu-migration-guide/). To move Low Code Automation tests and Test Management test cases, or re-create flows in KaneAI, see the [BrowserStack to KaneAI migration guide](/support/docs/browserstack-to-kaneai-migration-guide/).
 
 ## Migrating from Sauce Labs to TestMu AI
 
@@ -98,6 +114,6 @@ ltOptions.put("w3c", true);
 browserOptions.setCapability("LT:Options", ltOptions);
 ```
 
-To migrate your test suites from Sauce Labs, checkout this guide on [Migrating from Sauce Labs to TestMu AI](https://www.testmuai.com/support/docs/saucelabs-to-testmu-migration-guide/). To re-create your Sauce AI tests and test cases in KaneAI, follow the [Sauce Labs to KaneAI migration guide](https://www.testmuai.com/support/docs/saucelabs-to-kaneai-migration-guide/).
+To migrate your test suites from Sauce Labs, checkout this guide on [Migrating from Sauce Labs to TestMu AI](/support/docs/saucelabs-to-testmu-migration-guide/). To re-create your Sauce AI tests and test cases in KaneAI, follow the [Sauce Labs to KaneAI migration guide](/support/docs/saucelabs-to-kaneai-migration-guide/).
 
 To generate capabilities use [TestMu AI Capabilities Generator](https://www.testmuai.com/capabilities-generator/) to define key automation testing parameters, such as browser, version, operating system, and additional test settings.

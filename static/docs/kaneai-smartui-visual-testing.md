@@ -93,7 +93,7 @@ KaneAI opens the saved test case, with its steps, including the **Visual Compari
 
 ### Execution and Scheduling
 
-Once your test case is saved, navigate to the **Test Runs** tab to configure and launch its execution. For a complete guide on the initial setup, refer to our documentation on [Test Run Execution](https://www.testmuai.com/support/docs/kaneai-hyperexecute-test-run-execution/).
+Once your test case is saved, navigate to the **Test Runs** tab to configure and launch its execution. For a complete guide on the initial setup, refer to our documentation on [Test Run Execution](/support/docs/kaneai-hyperexecute-test-run-execution/).
 
 Open the test run and click **Run on HyperExecute**. You can execute your test using one of two methods:
 
@@ -101,7 +101,7 @@ Open the test run and click **Run on HyperExecute**. You can execute your test u
 This option triggers an immediate, one-time execution of your test. It is ideal for quick validations or debugging a specific change.
 
 * **Schedule Test Run**
-This option allows you to automate your visual regression testing by setting up a recurring schedule. Learn more in our guide to [Scheduled Test Runs](https://www.testmuai.com/support/docs/kaneai-scheduled-test-runs/).
+This option allows you to automate your visual regression testing by setting up a recurring schedule. Learn more in our guide to [Scheduled Test Runs](/support/docs/kaneai-scheduled-test-runs/).
 
 ### Using Advanced Configurations for Visual Regression
 When you click **Run Instances Now**, the **Run with HyperExecute** panel opens. Click **Advanced Configurations** to open the **Visual Regression** settings.
@@ -118,7 +118,7 @@ For a more flexible usage you may use the **JSON** tab where you can set your ow
 1. Click **Save**. The **Save Test Case** dialog asks whether to run a sample execution of the generated code.
 2. Click **Save & Run Execution** to save the test and run it once on HyperExecute. To save without running it, select **Skip sample execution of code** first.
 
-To run the test again, click **Execute test case** on the test case page, or create a test run as described in [Test Run Execution](https://www.testmuai.com/support/docs/kaneai-hyperexecute-test-run-execution/). App test runs capture screenshots on the devices you run the test on. **Execute test case** can pick a different device on each run, and baselines are kept per device, so use a test run with a device configuration when you want every run compared on the same device. The **Visual Regression** settings in **Advanced Configurations** (custom browsers, viewports and devices) apply to web tests only.
+To run the test again, click **Execute test case** on the test case page, or create a test run as described in [Test Run Execution](/support/docs/kaneai-hyperexecute-test-run-execution/). App test runs capture screenshots on the devices you run the test on. **Execute test case** can pick a different device on each run, and baselines are kept per device, so use a test run with a device configuration when you want every run compared on the same device. The **Visual Regression** settings in **Advanced Configurations** (custom browsers, viewports and devices) apply to web tests only.
 
 ## View Your Visual Test Results on SmartUI
 
@@ -134,8 +134,8 @@ Open the [SmartUI Dashboard](https://www.testmuai.com/login/?redirectTo=https://
 
 | Where the step ran | SmartUI project | Device shown in SmartUI |
 |---|---|---|
-| Authoring session | `kane_ai_<id>`, created with the first Visual Comparison step of the test. Each authoring session is one build. | `default` |
-| Sample execution after **Save & Run Execution** | The same `kane_ai_<id>` project, as a new build | The device used for the sample execution, which can differ from the authoring device |
+| Authoring session | `kane_ai_`, created with the first Visual Comparison step of the test. Each authoring session is one build. | `default` |
+| Sample execution after **Save & Run Execution** | The same `kane_ai_` project, as a new build | The device used for the sample execution, which can differ from the authoring device |
 | **Execute** and test runs | A project with the same name as your KaneAI project. Each run is one build. | The device the test ran on, for example `Galaxy S26 Android` |
 
 SmartUI compares an app screenshot only with a baseline of the same name taken on the same device. The first screenshot on a device has no baseline and is shown as a **New Screenshot**. It stays new in later runs until you approve it. After you approve it, later runs on the same device are compared with it.
@@ -151,4 +151,4 @@ To keep the status bar from failing your comparisons, open the SmartUI project's
 * **Bounding Boxes:** Click **Add New Area** to ignore the status bar region.
 * **Custom Mis-Match Acceptance:** Set an accept percentage above the change the status bar causes.
 
-Comparison settings belong to the SmartUI project. The **Mis-Match Threshold** and comparison mode you set in KaneAI apply to the `kane_ai_<id>` project used while authoring. Runs from **Execute** and test runs use the comparison settings of the project named after your KaneAI project, so set these options in that project too.
+Comparison settings belong to the SmartUI project. The **Mis-Match Threshold** and comparison mode you set in KaneAI apply to the `kane_ai_` project used while authoring. Runs from **Execute** and test runs use the comparison settings of the project named after your KaneAI project, so set these options in that project too.

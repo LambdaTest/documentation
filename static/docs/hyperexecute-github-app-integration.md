@@ -14,7 +14,7 @@ This integration supports three onboarding paths:
 - **Private GitHub App Dedicated to Your Organization** (On-Prem / Air-Gapped)
 
 **On-premise deployments**
-On-prem, which Git providers and GitHub App setup you can use depends on your deployment, so ask your admin which approach applies. For GitHub Enterprise Server, also read [Multi-Tenant GitHub Support](#multi-tenant-github-support). See the [On-Premise User Guide](https://www.testmuai.com/support/docs/hyperexecute-on-premise-user-guide/#step-2-create-a-project).
+On-prem, which Git providers and GitHub App setup you can use depends on your deployment, so ask your admin which approach applies. For GitHub Enterprise Server, also read [Multi-Tenant GitHub Support](#multi-tenant-github-support). See the [On-Premise User Guide](/support/docs/hyperexecute-on-premise-user-guide/#step-2-create-a-project).
 
 ## How It Works
 1. Install a GitHub App using one of the three supported approaches.
@@ -78,7 +78,7 @@ The redirect URL includes an `installation_id` parameter required for configurat
 3. Navigate to the TestMu AI setup page:
 
 ```
-   https://{{accounts_base_url}}/org-settings/hyperexecute/git-integration
+https://{{accounts_base_url}}/org-settings/hyperexecute/git-integration
 ```
 
 4. Manually enter:
@@ -104,7 +104,7 @@ Add the GitHub App's private key as an org-level secret. HyperExecute uses it to
 1. Navigate to the private app installation URL:
 
 ```
-   https://github.com/apps/{private-app-name}/installations/new
+https://github.com/apps/{private-app-name}/installations/new
 ```
 
 2. Select your GitHub organization
@@ -173,7 +173,7 @@ If you use the Marketplace GitHub App (Approach 1) on `github.com`, the platform
 
 ## Add the private key as an org-level secret
 
-For your own GitHub App (Approach 2), HyperExecute needs the app's private key to generate installation tokens. Store it as an [org-level secret](https://www.testmuai.com/support/docs/hyperexecute-how-to-save-and-manage-secrets/#org-level-secrets).
+For your own GitHub App (Approach 2), HyperExecute needs the app's private key to generate installation tokens. Store it as an [org-level secret](/support/docs/hyperexecute-how-to-save-and-manage-secrets/#org-level-secrets).
 
 ### Secret name {#secret-name}
 
@@ -185,9 +185,9 @@ github_app_private_key_<git_tenant>_<git_org>_<app_id>
 
 For example, an app with App ID `1234567` for the `my-org` organization on `github.com` uses `github_app_private_key_github.com_my-org_1234567`.
 
-- `<git_tenant>`: the host name of your Git server, as it appears in the repository URL. For example `github.com` or `ghes.yourcompany.com`.
-- `<git_org>`: the GitHub organization (or user) that owns the repositories, as it appears in the repository URL. **Write it in lowercase**, even if the name on GitHub has capital letters. For `https://github.com/My-Org/my-repo`, use `my-org`.
-- `<app_id>`: the **App ID** shown on the GitHub App's settings page. It is not the Installation ID.
+- ``: the host name of your Git server, as it appears in the repository URL. For example `github.com` or `ghes.yourcompany.com`.
+- ``: the GitHub organization (or user) that owns the repositories, as it appears in the repository URL. **Write it in lowercase**, even if the name on GitHub has capital letters. For `https://github.com/My-Org/my-repo`, use `my-org`.
+- ``: the **App ID** shown on the GitHub App's settings page. It is not the Installation ID.
 
 ### Secret value
 
@@ -220,4 +220,4 @@ Paste the output as the secret value.
 
 | What you see | Likely cause | What to do |
 |--------------|--------------|------------|
-| `3003 - Git authentication is not configured or is invalid. Please configure and try again` when you create a Project | The secret name does not match the repository, or the secret value cannot be read | Check that `<git_org>` is in lowercase, that `<app_id>` is the App ID and not the Installation ID, and that `<git_tenant>` matches the host in the repository URL. Re-encode the private key with one of the commands above, so the value is a single base64 line, and save the secret again. |
+| `3003 - Git authentication is not configured or is invalid. Please configure and try again` when you create a Project | The secret name does not match the repository, or the secret value cannot be read | Check that `` is in lowercase, that `` is the App ID and not the Installation ID, and that `` matches the host in the repository URL. Re-encode the private key with one of the commands above, so the value is a single base64 line, and save the secret again. |

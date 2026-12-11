@@ -2,6 +2,48 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
+/dev/null | tail -1 | jq ."
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "For example, instead of \"navigate through the sign-up flow\", be explicit",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "text": "\"click Sign Up, fill email with '{{email}}', fill password with '{{password}}', click Create Account\""
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "kane-cli: command not found after install",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Shell",
+        "text": "npm config get prefix\n\n# Add to PATH (adjust path based on above output)\nexport PATH=\"$(npm config get prefix)/bin:$PATH\"\n\n# Make permanent: add to ~/.zshrc or ~/.bashrc\necho 'export PATH=\"$(npm config get prefix)/bin:$PATH\"' >> ~/.zshrc"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Fix: Check your version and upgrade",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Shell",
+        "text": "node --version   # Must be 18 or higher"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Install fails with \"sharp: Please add node-addon-api\"",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Shell",
+        "text": "# Diagnose: a printed version means libvips is the cause\npkg-config --modversion vips-cpp\n\n# Bypass libvips detection. Uninstall first, since npm considers\n# kane-cli already installed and will not re-resolve sharp otherwise.\nnpm uninstall -g @testmuai/kane-cli\nSHARP_IGNORE_GLOBAL_LIBVIPS=1 npm install -g @testmuai/kane-cli\n\n# Make it permanent\necho 'export SHARP_IGNORE_GLOBAL_LIBVIPS=1' >> ~/.zshrc && source ~/.zshrc"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Start every mobile problem with doctor, which prints one line per required check, each with a fix",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Shell",
+        "text": "# iOS Simulator\nkane-cli doctor --target simulator              # required checks, each with a fix if it fails\nkane-cli doctor --target simulator --install    # install the test tooling Kane CLI manages\nkane-cli devices list --target simulator        # the simulators Kane CLI can run against\n\n# Android Emulator\nkane-cli doctor --target emulator\nkane-cli doctor --target emulator --install\nkane-cli devices list --target emulator"
+      }
+    ],
+    "dateModified": "2026-09-07T15:18:23+05:30"
+  }) }}
+/>
+
 ## Log Locations
 
 Before diagnosing, know where to look:
@@ -33,7 +75,7 @@ Kane CLI manages a Chrome process and connects to it over the Chrome DevTools Pr
 lsof -i :9222-9230
 ```
 3. Quit any extra Chrome processes hoarding the 9222–9230 port range
-4. Pick a different Chrome user-data directory, or quit the Chrome instance using it. See [Chrome Management](https://www.testmuai.com/support/docs/kane-cli-configuration/#chrome-management)
+4. Pick a different Chrome user-data directory, or quit the Chrome instance using it. See [Chrome Management](/support/docs/kane-cli-configuration/#chrome-management)
 5. If you only need to connect to an already-running Chrome:
 
 ```bash
@@ -197,7 +239,7 @@ If your environment also breaks `kane-cli login`, apply the Node-side fix in the
 
 ### "Variables not resolving": `{{key}}` appears literally
 
-A run **refuses to start** when an authored step references a `{{name}}` that has no value. You get a receipt naming each variable, the file that is waiting for its value (or `Not in any variables file`), and the step that uses it, with exit code `2` and nothing dispatched. Read the receipt first: it tells you whether to fill an existing key or add a new one, and which file. See [Before a run](https://www.testmuai.com/support/docs/kane-cli-variables-and-context/#before-a-run-unresolved-variables).
+A run **refuses to start** when an authored step references a `{{name}}` that has no value. You get a receipt naming each variable, the file that is waiting for its value (or `Not in any variables file`), and the step that uses it, with exit code `2` and nothing dispatched. Read the receipt first: it tells you whether to fill an existing key or add a new one, and which file. See [Before a run](/support/docs/kane-cli-variables-and-context/#before-a-run-unresolved-variables).
 
 If a `{{my_var}}` placeholder appears **literally** in a browser action, one of three things is true:
 
@@ -209,12 +251,12 @@ If a `{{my_var}}` placeholder appears **literally** in a browser action, one of 
 
 **Fix:**
 1. **JSON syntax.** Variable files are JSON. A missing comma or unquoted key will cause the file to be skipped silently.
-2. **File location.** Confirm your file is in the right place, see [loading order](https://www.testmuai.com/support/docs/kane-cli-variables-and-context/#loading-order).
+2. **File location.** Confirm your file is in the right place, see [loading order](/support/docs/kane-cli-variables-and-context/#loading-order).
 3. **Inline test.** Bypass file loading by passing the variable on the command line:
 
 ```bash
 kane-cli run "log in as {{user}}" \
-  --variables '{"user":{"value":"alice"}}'
+--variables '{"user":{"value":"alice"}}'
 ```
    If the inline form works, the issue is with file loading, not the variable itself.
 
@@ -232,7 +274,7 @@ kane-cli run "log in as {{user}}" \
 If `kane-cli run` ends with exit status 2 and the run produces no stdout or stderr after the early startup lines, one of two things is usually happening:
 
 1. **Authentication or setup is missing.** This is the common case on a fresh machine. Run `kane-cli whoami`; if it reports "not configured", re-run `kane-cli login` (or pass `--username` / `--access-key` in non-interactive environments). See also ["Authentication failed"](#authentication-failed-exit-code-2) above.
-2. **kane-cli was installed via an unsupported package manager** — most commonly **pnpm**. pnpm stores packages under a nested `node_modules/.pnpm/` directory, and the resolver for the bundled `v16-runner` binary does not yet search that layout, so the CLI aborts before it can print a useful error. This limitation is tracked in [issue #24](https://github.com/LambdaTest/kane-cli/issues/24); switch to one of the supported install paths listed in [Install with pnpm or yarn](https://www.testmuai.com/support/docs/kane-cli-installation/) as a workaround.
+2. **kane-cli was installed via an unsupported package manager** — most commonly **pnpm**. pnpm stores packages under a nested `node_modules/.pnpm/` directory, and the resolver for the bundled `v16-runner` binary does not yet search that layout, so the CLI aborts before it can print a useful error. This limitation is tracked in [issue #24](https://github.com/LambdaTest/kane-cli/issues/24); switch to one of the supported install paths listed in [Install with pnpm or yarn](/support/docs/kane-cli-installation/) as a workaround.
 
 To surface the underlying error instead of a silent exit, re-run the same command with `KANE_DEV_MODE=1`:
 
@@ -345,7 +387,7 @@ Two other triggers: npm configured to skip optional dependencies (`npm config ge
 
 ## Mobile Issues
 
-Mobile runs on your own machine are supported on **macOS Apple Silicon (arm64) only**. On other machines, run mobile suites on the cloud grid with `kane-cli testrun run --remote`, see [Running a Mobile Suite on the Cloud Grid](https://www.testmuai.com/support/docs/kane-cli-mobile/#running-a-mobile-suite-on-the-cloud-grid).
+Mobile runs on your own machine are supported on **macOS Apple Silicon (arm64) only**. On other machines, run mobile suites on the cloud grid with `kane-cli testrun run --remote`, see [Running a Mobile Suite on the Cloud Grid](/support/docs/kane-cli-mobile/#running-a-mobile-suite-on-the-cloud-grid).
 
 Start every local mobile problem with `doctor`, which prints one line per required check, each with a fix. `doctor` checks one target at a time, so pass `--target`:
 
@@ -363,24 +405,24 @@ kane-cli devices list --target emulator
 
 The common setup failures for each platform, and their fixes, are listed on the mobile testing page:
 
-- [Mobile testing common failures](https://www.testmuai.com/support/docs/kane-cli-mobile/#common-failures)
+- [Mobile testing common failures](/support/docs/kane-cli-mobile/#common-failures)
 
 ## "Update available" Notice
 
 Kane CLI checks the public npm registry for a newer release once every 24 hours. The result is cached locally so the check itself is non-blocking and silent on failure. When a newer version exists, Kane CLI surfaces an "update available" notification with the current and latest versions and a severity label (`major`, `minor`, or `patch`).
 
-The notice is informational, your current version still works. To upgrade, follow the steps in [Updates](https://www.testmuai.com/support/docs/kane-cli-installation/#update).
+The notice is informational, your current version still works. To upgrade, follow the steps in [Updates](/support/docs/kane-cli-installation/#update).
 
 ## Debugging a failed run with its evidence pack
 
-Every run seals an [evidence pack](https://www.testmuai.com/support/docs/kane-cli-evidence/) with everything needed to diagnose a failure in one place. The short version:
+Every run seals an [evidence pack](/support/docs/kane-cli-evidence/) with everything needed to diagnose a failure in one place. The short version:
 
-1. Open the pack — accept the post-run "View evidence in browser?" offer, or run `kane-cli evidence serve <pack>` and open the printed `viewer` URL.
+1. Open the pack — accept the post-run "View evidence in browser?" offer, or run `kane-cli evidence serve ` and open the printed `viewer` URL.
 2. Go to the failed step and read its **failure record** — the error and the page state at the moment of failure.
 3. Check the step's **console and network logs** — a 4xx/5xx response or a JS error there usually explains it.
 4. Compare the **annotated screenshot** (what the agent acted on) against what you expected.
 
-The full walkthrough is in [Evidence packs → Debugging a failed run from its pack](https://www.testmuai.com/support/docs/kane-cli-evidence-debugging/), and the pack's file layout is in [Inside the pack](https://www.testmuai.com/support/docs/kane-cli-evidence-pack-structure/). The pack is the only place run logs live — a `.evidence` file is a plain zip, so even without the viewer you can `unzip` it and read the logs directly. If a pack won't open in the viewer, run `kane-cli evidence validate <pack>` — a truncated or unsealed pack reports invalid; the session directory's `tui.log` still has the session narrative.
+The full walkthrough is in [Evidence packs → Debugging a failed run from its pack](/support/docs/kane-cli-evidence-debugging/), and the pack's file layout is in [Inside the pack](/support/docs/kane-cli-evidence-pack-structure/). The pack is the only place run logs live — a `.evidence` file is a plain zip, so even without the viewer you can `unzip` it and read the logs directly. If a pack won't open in the viewer, run `kane-cli evidence validate ` — a truncated or unsealed pack reports invalid; the session directory's `tui.log` still has the session narrative.
 
 One more debugging aid for batch runs: `testrun` members normally run silently — set `KANE_TESTRUN_MEMBER_DEBUG=1` to route their per-member output to stderr (prefixed `[member]`).
 
@@ -389,10 +431,10 @@ One more debugging aid for batch runs: `testrun` members normally run silently �
 Three different situations, told apart by the exit code and what came back:
 
 - **Exit `2` and no job link.** The remote preflight refused the selection before anything was dispatched. The reason is printed with the offending paths: the plugin is missing (`kane-cli plugin install remote-execution`, then `kane-cli plugin doctor remote-execution`), the selection mixes web and device tests or two mobile platforms (run them as two suites), a device test names a build that is not on this machine or that the cloud cannot take (`mobile_app_missing`, `mobile_app_not_uploadable`), the build's upload from your machine failed (`mobile_app_upload_failed`), or required recordings are gitignored (`gitignored_inputs`, un-ignore with `!output-*/`). `--dry-run` reproduces the check without creating a job.
-- **Exit `1` with recordings and a pack.** The job ran and a member failed. Debug it like a failure on your own machine: `output-<stem>/Result.md` names the step and reason, and the pack has the screenshots and logs (next section).
-- **A member reported `broken` with no steps, nothing published.** The grid-side Kane CLI refused before launching. Open the printed job link and read the scenario stage's log. For mobile members the usual cause is an `APP…` id that belongs to a different organisation than the account running the job, and `kane-cli apps list --target <kind>` for the active profile is the authority. The members' session logs are also under `~/.testmuai/kaneai/sessions/remote/<job-id>/`.
+- **Exit `1` with recordings and a pack.** The job ran and a member failed. Debug it like a failure on your own machine: `output-/Result.md` names the step and reason, and the pack has the screenshots and logs (next section).
+- **A member reported `broken` with no steps, nothing published.** The grid-side Kane CLI refused before launching. Open the printed job link and read the scenario stage's log. For mobile members the usual cause is an `APP…` id that belongs to a different organisation than the account running the job, and `kane-cli apps list --target ` for the active profile is the authority. The members' session logs are also under `~/.testmuai/kaneai/sessions/remote//`.
 
-Full reference: [Remote Runs](https://www.testmuai.com/support/docs/kane-cli-remote-execution/).
+Full reference: [Remote Runs](/support/docs/kane-cli-remote-execution/).
 
 ## testrun says "plan invalid" or skips members
 
@@ -400,12 +442,12 @@ Full reference: [Remote Runs](https://www.testmuai.com/support/docs/kane-cli-rem
 
 | Reason | Meaning | Fix |
 |---|---|---|
-| `missing_meta` | The test has no recorded output directory next to it. | Run it once: `kane-cli testmd run <path>`. |
+| `missing_meta` | The test has no recorded output directory next to it. | Run it once: `kane-cli testmd run `. |
 | `not_authored` | The test ran but never committed (no test id). | Run it to completion so it commits. |
-| `org_mismatch` | The test belongs to a different organisation than the other members. | Check identities with `kane-cli testmd status <path>`. |
+| `org_mismatch` | The test belongs to a different organisation than the other members. | Check identities with `kane-cli testmd status `. |
 | `project_mismatch` | The test belongs to a different project than the other members. | Same check; run project-by-project, or re-home the test. |
 
-Use `kane-cli testrun run --dry-run …` to see the full plan and every offender without executing anything. See [Batch runs with testrun](https://www.testmuai.com/support/docs/kane-cli-testrun/#preflight).
+Use `kane-cli testrun run --dry-run …` to see the full plan and every offender without executing anything. See [Batch runs with testrun](/support/docs/kane-cli-testrun/#preflight).
 
 ## Context sync: Git not found or too old
 
@@ -418,7 +460,7 @@ error: This location needs Git 2.31 or newer.
 next: Install or update Git, then run setup again: https://git-scm.com/downloads
 ```
 
-Install Git from the link, or update it (`brew install git`, `apt-get install git`, or the Windows installer), open a new terminal so `git --version` reports 2.31 or newer, and run the same command again. On a CI runner, add a Git install step before Kane CLI. Folder and S3-compatible locations do not need Git at all, see [Sharing the context graph](https://www.testmuai.com/support/docs/kane-cli-assurance-sharing/#locations).
+Install Git from the link, or update it (`brew install git`, `apt-get install git`, or the Windows installer), open a new terminal so `git --version` reports 2.31 or newer, and run the same command again. On a CI runner, add a Git install step before Kane CLI. Folder and S3-compatible locations do not need Git at all, see [Sharing the context graph](/support/docs/kane-cli-assurance-sharing/#locations).
 
 ## Context sync: a location cannot be reached or refuses you
 
@@ -440,7 +482,7 @@ error: the bucket at https://team-context.s3.eu-west-1.amazonaws.com did not acc
 next: ask the owner of the bucket for access, or bind it again with the right keys: kane-cli context sync add origin <descriptor> --credential-env <VAR>
 ```
 
-  `<descriptor>` in that line is the address of the location. Ask the owner for access, or bind the location again under the same name with the right keys: `kane-cli context sync add` on an existing name replaces its keys, and a pair the location refuses never replaces one that worked. For a GitHub location over HTTPS in CI, check that `KANE_SYNC_GIT_TOKEN` grants Contents read and write on *that* repository.
+  `` in that line is the address of the location. Ask the owner for access, or bind the location again under the same name with the right keys: `kane-cli context sync add` on an existing name replaces its keys, and a pair the location refuses never replaces one that worked. For a GitHub location over HTTPS in CI, check that `KANE_SYNC_GIT_TOKEN` grants Contents read and write on *that* repository.
 
 - **Over SSH.** Kane CLI never answers an SSH prompt. A host key this computer has not accepted yet refuses with `this computer has not accepted github.com's SSH host key yet`: run `ssh -T git@github.com` once in a terminal and answer yes. A key that is not loaded, or not on the account, refuses with `github.com did not accept your SSH key`: load it with `ssh-add`, or ask the repository owner to grant your account access. Over HTTPS without a stored login the message is `sign in is needed, or your account has no access to this repository on github.com`: sign in through Git with `gh auth login --hostname github.com --git-protocol https --web`, then `gh auth setup-git --hostname github.com`, and run the command again.
 
@@ -457,15 +499,15 @@ next: run kane-cli context sync or kane-cli context pull to continue, or kane-cl
 
 A `kane-cli context pull origin --rebase` stopped on decisions you have not answered yet, or was interrupted, and until it is finished the store takes writes from the rebase only, exactly like git mid-rebase. `kane-cli context extract`, `kane-cli design tests`, `kane-cli maintain reconcile`, `kane-cli context ingest`, `kane-cli context review`, `kane-cli context name`, `kane-cli context retire` and `kane-cli context revert` refuse with these two lines. `kane-cli context push` refuses with the same code (`SYNC_REBASE_PENDING`) and the same `next:` line, its reason naming the rebase and saying nothing was pushed. A test run does not refuse, and nothing is lost: its results wait to the side and land on the first run after the rebase closes.
 
-1. See what is open: `kane-cli context sync status origin` lists each decision on one line, and `--show <n>` prints one saved record in full.
-2. Answer: `kane-cli context sync origin` walks the cards on a terminal. Headless, use `kane-cli context sync origin --answer <id>=keep-theirs` (or `apply-mine`), one flag per decision. `keep-theirs` writes nothing, but it is a choice, not a default: the local change stays in the backup unapplied, and a later record that was built on it is looked at again.
-3. Or close it: `kane-cli context sync doctor --abort` keeps what was already reapplied and leaves the unanswered records in the backup. A rebase interrupted before it imported origin's records is undone by the same command, and the store is put back as it was. Once the import has landed it can only be finished (`SYNC_RESET_IMPORTED`): run `kane-cli context sync` or `kane-cli context pull` to finish it, then close it if you still want to. `kane-cli context sync doctor --export <dir>` rebuilds the pre-rebase store beside, as its own store.
+1. See what is open: `kane-cli context sync status origin` lists each decision on one line, and `--show ` prints one saved record in full.
+2. Answer: `kane-cli context sync origin` walks the cards on a terminal. Headless, use `kane-cli context sync origin --answer =keep-theirs` (or `apply-mine`), one flag per decision. `keep-theirs` writes nothing, but it is a choice, not a default: the local change stays in the backup unapplied, and a later record that was built on it is looked at again.
+3. Or close it: `kane-cli context sync doctor --abort` keeps what was already reapplied and leaves the unanswered records in the backup. A rebase interrupted before it imported origin's records is undone by the same command, and the store is put back as it was. Once the import has landed it can only be finished (`SYNC_RESET_IMPORTED`): run `kane-cli context sync` or `kane-cli context pull` to finish it, then close it if you still want to. `kane-cli context sync doctor --export ` rebuilds the pre-rebase store beside, as its own store.
 
-Never delete files under `.context/` to get past the refusal. See [When two people changed the same thing](https://www.testmuai.com/support/docs/kane-cli-assurance-sharing/#rebase).
+Never delete files under `.context/` to get past the refusal. See [When two people changed the same thing](/support/docs/kane-cli-assurance-sharing/#rebase).
 
 ## Context sync: publication could not be confirmed
 
-A `kane-cli context push` to a GitHub location can lose the server's answer after the upload, through a dropped connection or a proxy timeout. Kane CLI then refuses with `SYNC_PUBLICATION_UNKNOWN` (exit `2`) rather than guess, because the batch may have landed. Your store is unchanged and nothing needs to be redone. Check connectivity and run the **same** command again: it reads the location first and reconciles what actually landed, so a batch that arrived is recognised as already there and never published twice, and a batch that did not is published now. Only after that should anything else run. If a proxy rejects large uploads, `KANE_SYNC_GIT_HTTP_POST_BUFFER=33554432` raises Git's upload buffer for that command, and a very slow link gets more time with `KANE_SYNC_GIT_TRANSFER_TIMEOUT_SECONDS`. See [Context sync environment variables](https://www.testmuai.com/support/docs/kane-cli-configuration/#context-sync-environment-variables).
+A `kane-cli context push` to a GitHub location can lose the server's answer after the upload, through a dropped connection or a proxy timeout. Kane CLI then refuses with `SYNC_PUBLICATION_UNKNOWN` (exit `2`) rather than guess, because the batch may have landed. Your store is unchanged and nothing needs to be redone. Check connectivity and run the **same** command again: it reads the location first and reconciles what actually landed, so a batch that arrived is recognised as already there and never published twice, and a batch that did not is published now. Only after that should anything else run. If a proxy rejects large uploads, `KANE_SYNC_GIT_HTTP_POST_BUFFER=33554432` raises Git's upload buffer for that command, and a very slow link gets more time with `KANE_SYNC_GIT_TRANSFER_TIMEOUT_SECONDS`. See [Context sync environment variables](/support/docs/kane-cli-configuration/#context-sync-environment-variables).
 
 ## Filing a Bug Report
 

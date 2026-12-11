@@ -32,10 +32,10 @@ Very small text is hard to read for everyone and unreadable for users with low v
 ## Remediation guidance
 
 - increase any non-scalable text below 11pt to at least the recommended minimum
-- prefer Dynamic Type styles so text scales with the user's font preference (see [Dynamic Type Support](https://www.testmuai.com/support/docs/accessibility-ios-rule-dynamic-type-support/))
+- prefer Dynamic Type styles so text scales with the user's font preference (see [Dynamic Type Support](/support/docs/accessibility-ios-rule-dynamic-type-support/))
 
 ## Related docs
 
-- [Dynamic Type Support](https://www.testmuai.com/support/docs/accessibility-ios-rule-dynamic-type-support/)
-- [iOS Rule Repository](https://www.testmuai.com/support/docs/accessibility-ios-rule-repository/)
-- [Accessibility Issue Remediation Guide](https://www.testmuai.com/support/docs/accessibility-issue-remediation-guide/)
+- [Dynamic Type Support](/support/docs/accessibility-ios-rule-dynamic-type-support/)
+- [iOS Rule Repository](/support/docs/accessibility-ios-rule-repository/)
+- [Accessibility Issue Remediation Guide](/support/docs/accessibility-issue-remediation-guide/)

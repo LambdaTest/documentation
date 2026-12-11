@@ -95,14 +95,14 @@ When you select all test cases in a filtered list, bulk actions such as updating
 
 ## Manage Test Case
 
-To retire a test case without deleting it, use **Archive** in the test case's three-dot menu. An archived test case leaves the repository and becomes read-only, but keeps its version history, past run results, and linked issues, and can be restored at any time. See [Archive and Restore Test Cases](https://www.testmuai.com/support/docs/test-case-archive/).
+To retire a test case without deleting it, use **Archive** in the test case's three-dot menu. An archived test case leaves the repository and becomes read-only, but keeps its version history, past run results, and linked issues, and can be restored at any time. See [Archive and Restore Test Cases](/support/docs/test-case-archive/).
 
 ### Test Case Details
 
 When you select a test case, you’ll be redirected to the Test Case Details page, where you can view Test Case details such as: **Test Case Title**, **Description**, **Precondition** , **Attachments**, **System Fields**: **Type**, **Status**, **Priority**, **Tag(s)** & **Custom Fields**
 
 **Reading these details during execution**
-Testers can read the same details from a test instance without leaving the test run, on its **Test case details** tab. See [Read the Test Case Details During Execution](https://www.testmuai.com/support/docs/test-run-creation-and-management/#read-the-test-case-details-during-execution).
+Testers can read the same details from a test instance without leaving the test run, on its **Test case details** tab. See [Read the Test Case Details During Execution](/support/docs/test-run-creation-and-management/#read-the-test-case-details-during-execution).
 
 ### Test Case Steps
 
@@ -122,11 +122,11 @@ The Test Manager offers a comprehensive Steps section with a rich text editor an
 
 - Import existing Modules by clicking on the Modules button.
 
-To know more about how to use Modules refer the [Modules doc](https://www.testmuai.com/support/docs/create-modules/).
+To know more about how to use Modules refer the [Modules doc](/support/docs/create-modules/).
 
-**5. Use Variables, Parameters, and Secrets:** Type `{{` in a step to insert a variable or secret, or `${` to insert a parameter. To learn more, see [Variables, Parameters, and Secrets in Manual Test Cases and Modules](https://www.testmuai.com/support/docs/test-manager-variables-parameters-secrets/).
+**5. Use Variables, Parameters, and Secrets:** Type `{{` in a step to insert a variable or secret, or `${` to insert a parameter. To learn more, see [Variables, Parameters, and Secrets in Manual Test Cases and Modules](/support/docs/test-manager-variables-parameters-secrets/).
 
-In the Classic experience, modules that contain If-Else blocks or While Loops run only in KaneAI test cases. Selecting one in the **Add Module** dialog leaves **Add in step** disabled. Modules that use variables, parameters, or secrets can be added. See [Importing Modules into Test Cases](https://www.testmuai.com/support/docs/create-modules/).
+In the Classic experience, modules that contain If-Else blocks or While Loops run only in KaneAI test cases. Selecting one in the **Add Module** dialog leaves **Add in step** disabled. Modules that use variables, parameters, or secrets can be added. See [Importing Modules into Test Cases](/support/docs/create-modules/).
 
 #### Add New Step:
 
@@ -138,13 +138,13 @@ You can use the **Generate with AI** option to ask agent to analyse your test ca
 
 To save the changes made in the Test Case click on the `Save Changes` button OR use the `Command + /` for Mac & `Ctrl + /` shortcut.
 
- Any change in the Test Case, on **saving** will create a new version for that Test Case. You can add a commit message to note the reason for changes. To know more about how versioning works checkout the [Versioning doc](https://www.testmuai.com/support/docs/test-case-versioning/).
+ Any change in the Test Case, on **saving** will create a new version for that Test Case. You can add a commit message to note the reason for changes. To know more about how versioning works checkout the [Versioning doc](/support/docs/test-case-versioning/).
 
 ### Automate with KaneAI
 
 A saved test case can be handed to **KaneAI** for automated authoring. Open the test case and click **Automate with KaneAI** in the **Automate** section of the test case detail. This opens a KaneAI session pre-filled with the test case's steps, where you author the automated test and then execute it.
 
-If the test case uses environment variables, choose the environment in the **Environment** field before you start testing. The environment cannot be changed once the session starts. See [Choose an Environment When Automating With KaneAI](https://www.testmuai.com/support/docs/test-manager-variables-parameters-secrets/#choose-an-environment-when-automating-with-kaneai).
+If the test case uses environment variables, choose the environment in the **Environment** field before you start testing. The environment cannot be changed once the session starts. See [Choose an Environment When Automating With KaneAI](/support/docs/test-manager-variables-parameters-secrets/#choose-an-environment-when-automating-with-kaneai).
 
 This works for both test case templates:
 
@@ -172,9 +172,9 @@ The action requires KaneAI access, and the test case must have content — a tes
 
 This section lists the issues associated with the Test Case, on two tabs:
 
-- **Requirements**: the Jira, Azure DevOps, and Linear issues linked on the test case, which describe what it validates. For more information, refer to [Link Jira Issues](https://www.testmuai.com/support/docs/link-jira-issues-with-test-manager/), [Link Azure DevOps Issues](https://www.testmuai.com/support/docs/link-ado-issues-with-test-manager/), or [Link Linear Issues](https://www.testmuai.com/support/docs/link-linear-issues-with-test-manager/).
-- **Defects**: the issues raised or linked on the test case's instances and steps during test runs. This list is read-only. For more information, refer to [Track Bugs and Issues in Test Runs](https://www.testmuai.com/support/docs/track-issues-in-test-runs/).
+- **Requirements**: the Jira, Azure DevOps, and Linear issues linked on the test case, which describe what it validates. For more information, refer to [Link Jira Issues](/support/docs/link-jira-issues-with-test-manager/), [Link Azure DevOps Issues](/support/docs/link-ado-issues-with-test-manager/), or [Link Linear Issues](/support/docs/link-linear-issues-with-test-manager/).
+- **Defects**: the issues raised or linked on the test case's instances and steps during test runs. This list is read-only. For more information, refer to [Track Bugs and Issues in Test Runs](/support/docs/track-issues-in-test-runs/).
 
 ### Version History
 
-This section allows you to manage the Version History of the test caase by comparing Versions, Viewing or Reverting to them. For more information refer [this page](https://www.testmuai.com/support/docs/test-case-versioning).
+This section allows you to manage the Version History of the test caase by comparing Versions, Viewing or Reverting to them. For more information refer [this page](/support/docs/test-case-versioning).

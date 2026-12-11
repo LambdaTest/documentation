@@ -2,6 +2,117 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
+\n<\/div>\n\n***\n\n### `--labels`\nThis flag allows you to pass the labels of your Job. \n```bash\n--labels \"testing\""
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "--no-track",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Shell",
+        "text": "--no-track"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "--preserve-payload",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Shell",
+        "text": "--preserve-payload"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "In case of AutoSplit mode",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Shell",
+        "text": "--runson linux"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "In case of Matrix or Hybrid mode",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Shell",
+        "text": "--runson linux,win,win11,mac,mac13"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "-s, --scan",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Shell",
+        "text": "--scan"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "--server-port",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Shell",
+        "text": "--server-port=8080"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "-t, --target-directory",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Shell",
+        "text": "--target-directory \"/home/users/work/yaml/scripts/\""
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "--target-path",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Shell",
+        "text": "--target-path \"src/test-suite/**\""
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "--tests-per-tunnel",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Shell",
+        "text": "--tests-per-tunnel 5"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "-z, --use-zip",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Shell",
+        "text": "--use-zip \"/home/users/work/yaml/zip/\""
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "--vars",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Shell",
+        "text": "--vars \"org=Lambdatest\" --vars \"product=HyperExecute\" --vars \"email=xyz@abc.com\" --vars \"email1=abc@xyz.com\""
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "--verbose",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Shell",
+        "text": "--verbose "
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "--version",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Shell",
+        "text": "--version "
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Trigger your Test from HyperExecute CLI",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "text": ":::\n\n## Running HyperExecute CLI in Quiet Mode\n\nEach time a job is run in HyperExecute, a large number of logs are produced. These logs are sometimes beneficial for thorough debugging and analysis, it occasionally overwhelms Continuous Integration (CI) systems with an excessive amount of logs, especially when handling a large number of test executions.\n\nHyperExecute provides a **\"Quiet mode\"** as a solution to this issue and to give users more control over the logging output. By only displaying significant updates during the test execution, this enables you to run tests with less logs.\n\nTo enable the **Quiet Mode**, you need to paas these commands in your terminal and then trigger the command to execute your job.\n\n\n\n  ```yaml\n  env | grep CI # Used to check if the CI variable is set to true or not\n  export CI=true # If it's not set to true, then use this command to set as true"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Running HyperExecute CLI in Quiet Mode (Windows)",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "YAML",
+        "text": "  env | grep CI # Used to check if the CI variable is set to true or not\n  set CI=true # If it's not set to true, then use this command to set as true"
+      }
+    ],
+    "dateModified": "2026-11-11T14:00:00+05:30"
+  }) }}
+/>
 `HyperExecute CLI` is a command line interface that is required to run your End-to-End (E2E) testing on HyperExecute. This page outlines all you need to know about the CLI and also explains about the different flags & functionalities supported by the HyperExecute CLI.
 
 > HyperExecute CLI credentials (access keys, API tokens, etc.) are private and confidential. A system compromise may result in their unauthorized disclosure; therefore, you must secure the machine running the TestMu AI-HyperExecute CLI. Do not share or expose credentials in public code, repositories, or environments. In the event of a compromise, you are solely responsible for immediately revoking and regenerating the credentials. TestMu AI assumes no liability for any losses arising from failure to comply.
@@ -17,7 +128,7 @@ You can download the `HyperExecute CLI` for your OS from the links given below :
 | macOS | https://downloads.lambdatest.com/hyperexecute/darwin/hyperexecute |
 
 **On-premise and restricted networks**
-On an on-premise deployment, download the CLI from your own dashboard: open **Help** > **Hyperexecute CLI** and pick **MacOS**, **Windows** or **Linux**. If your network blocks downloads, ask your admin for an internal copy of the binary. Verify any copy you receive with the steps below before you use it. See the [On-Premise User Guide](https://www.testmuai.com/support/docs/hyperexecute-on-premise-user-guide/#step-3-install-and-configure-the-cli).
+On an on-premise deployment, download the CLI from your own dashboard: open **Help** > **Hyperexecute CLI** and pick **MacOS**, **Windows** or **Linux**. If your network blocks downloads, ask your admin for an internal copy of the binary. Verify any copy you receive with the steps below before you use it. See the [On-Premise User Guide](/support/docs/hyperexecute-on-premise-user-guide/#step-3-install-and-configure-the-cli).
 
 ## Verifying the Authenticity of the CLI
 To ensure the binary you’ve downloaded is genuine and has not been tampered with, you can verify its digital signature or code signing certificate. TestMu AI signs all official HyperExecute CLI releases for security and integrity assurance.
@@ -129,7 +240,7 @@ hyperexecute --auto-proxy
 ```
 
 ### `--concurrency`
-This flag allows you to define the number of concurrent sessions running on HyperExecute. For more information on concurrency, go to [this page](https://www.testmuai.com/support/docs/hyperexecute-auto-split-strategy/).
+This flag allows you to define the number of concurrent sessions running on HyperExecute. For more information on concurrency, go to [this page](/support/docs/hyperexecute-auto-split-strategy/).
 
 ```bash
 --concurrency 2
@@ -137,7 +248,7 @@ This flag allows you to define the number of concurrent sessions running on Hype
 
 ### `--config`
 
-This flag allows you to enter a custom location where you can download the HyperExecute YAML file. To learn more about the HyperExecute YAML, visit [this page](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/).
+This flag allows you to enter a custom location where you can download the HyperExecute YAML file. To learn more about the HyperExecute YAML, visit [this page](/support/docs/deep-dive-into-hyperexecute-yaml/).
 
 ```bash
 --config "/home/users/work/yaml/"
@@ -206,10 +317,10 @@ The secrets file contains highly sensitive information and must be strictly excl
 
 **Exclude from Version Control**
 
-- Adding the relative path of the file (in which you have stored your secret data) to your [`.gitignore` or `.hyperexecuteignore`](https://www.testmuai.com/support/docs/hyperexecute-gitignore/) file. This prevents accidental inclusion of the file in your code repository.
+- Adding the relative path of the file (in which you have stored your secret data) to your [`.gitignore` or `.hyperexecuteignore`](/support/docs/hyperexecute-gitignore/) file. This prevents accidental inclusion of the file in your code repository.
 
 ### `-k, --key`
-The access key of your TestMu AI account. To find out how to retrieve your access key, visit [this page](https://www.testmuai.com/support/docs/hyperexecute-how-to-get-my-username-and-access-key/).
+The access key of your TestMu AI account. To find out how to retrieve your access key, visit [this page](/support/docs/hyperexecute-how-to-get-my-username-and-access-key/).
 
     {`--key ${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
 
@@ -234,7 +345,7 @@ Use this flag when your organization runs HyperExecute on-premise. It sends the 
 --onprem-host hyperexecute.example.com
 ```
 
-On your on-prem dashboard, **Help** > **Hyperexecute CLI** shows the full command for your deployment. See the [On-Premise User Guide](https://www.testmuai.com/support/docs/hyperexecute-on-premise-user-guide/).
+On your on-prem dashboard, **Help** > **Hyperexecute CLI** shows the full command for your deployment. See the [On-Premise User Guide](/support/docs/hyperexecute-on-premise-user-guide/).
 
 ### `--preserve-payload`
 This flag allows you to preserve the job payload after the job is completed successfully.
@@ -244,15 +355,15 @@ This flag allows you to preserve the job payload after the job is completed succ
 ```
 
 ### `--runson`
-This flag overrides the defined OS value in your YAML file's [`runson`](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#runson) flag. You can also define multiple values for OS (comma separated) in the case of [Matrix](https://www.testmuai.com/support/docs/hyperexecute-matrix-multiplexing-strategy/) and [Hybrid](https://www.testmuai.com/support/docs/hyperexecute-hybrid-strategy/) mode execution.
+This flag overrides the defined OS value in your YAML file's [`runson`](/support/docs/deep-dive-into-hyperexecute-yaml/#runson) flag. You can also define multiple values for OS (comma separated) in the case of [Matrix](/support/docs/hyperexecute-matrix-multiplexing-strategy/) and [Hybrid](/support/docs/hyperexecute-hybrid-strategy/) mode execution.
 
-In case of [AutoSplit](https://www.testmuai.com/support/docs/hyperexecute-auto-split-strategy/) mode:
+In case of [AutoSplit](/support/docs/hyperexecute-auto-split-strategy/) mode:
 
 ```bash
 --runson linux
 ```
 
-In case of [Matrix](https://www.testmuai.com/support/docs/hyperexecute-matrix-multiplexing-strategy/) or [Hybrid](https://www.testmuai.com/support/docs/hyperexecute-hybrid-strategy/) mode:
+In case of [Matrix](/support/docs/hyperexecute-matrix-multiplexing-strategy/) or [Hybrid](/support/docs/hyperexecute-hybrid-strategy/) mode:
 
 ```bash
 --runson linux,win,win11,mac,mac13
@@ -317,7 +428,7 @@ The username of your TestMu AI account.
 ### `--vars`
 This method allows you to name your variables. It helps you optimize the content of your YAML file by allowing for more flexibility.
 
-You can specify the email address for sharing [reports](https://www.testmuai.com/support/docs/hyperexecute-reports/) or [artifacts](https://www.testmuai.com/support/docs/hyperexecute-artifacts/) in a YAML configuration file using a variable. This allows you to dynamically set the email address and pass it via CLI, providing more flexibility than hardcoding the email address in the YAML file. Learn about this in [detail](https://www.testmuai.com/support/docs/hyperexecute-email-reports/#how-to-dynamically-set-your-email-address).
+You can specify the email address for sharing [reports](/support/docs/hyperexecute-reports/) or [artifacts](/support/docs/hyperexecute-artifacts/) in a YAML configuration file using a variable. This allows you to dynamically set the email address and pass it via CLI, providing more flexibility than hardcoding the email address in the YAML file. Learn about this in [detail](/support/docs/hyperexecute-email-reports/#how-to-dynamically-set-your-email-address).
 
 ```bash
 --vars "org=Lambdatest" --vars "product=HyperExecute" --vars "email=xyz@abc.com" --vars "email1=abc@xyz.com"
@@ -392,4 +503,4 @@ set CI=true # If it's not set to true, then use this command to set as true
 
 ### Output
 
-> 📕 Use the HyperExecute CLI's [Frequently Asked Questions](https://www.testmuai.com/support/docs/hyperexecute-cli-faqs/) to gain more knowledge about it.
+> 📕 Use the HyperExecute CLI's [Frequently Asked Questions](/support/docs/hyperexecute-cli-faqs/) to gain more knowledge about it.

@@ -2,6 +2,15 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
+{}, `lambdatest_action: ${JSON.stringify({ action: 'setTestStatus', arguments: { status: 'passed', remark: 'Title matched' } })}`);"
+      }
+    ],
+    "dateModified": "2026-09-09T19:13:32+05:30"
+  }) }}
+/>
+
+# How to Use Lambda Hooks in Selenium on TestMu AI
+
 TestMu AI offers a set of hooks (Lambda Hooks) that you can use to modify your automation test cases and perform multiple operations in your automation scripts: set the test status, verify downloaded files, throttle the network, capture screenshots, and more.
 
 Hooks are grouped into three categories so you can quickly find what applies to your framework:
@@ -47,7 +56,7 @@ These capabilities are available in both frameworks. Note that the hook name and
 
 ## Selenium-Only Lambda Hooks
 
-These hooks work only through the Selenium JavascriptExecutor and are not available in Playwright sessions. Some behaviors that these hooks toggle at runtime can also be enabled up front through [Selenium automation capabilities](https://www.testmuai.com/support/docs/selenium-automation-capabilities/).
+These hooks work only through the Selenium JavascriptExecutor and are not available in Playwright sessions. Some behaviors that these hooks toggle at runtime can also be enabled up front through [Selenium automation capabilities](/support/docs/selenium-automation-capabilities/).
 
 | Hook | Description | Example |
 | ---- | ----------- | ------- |
@@ -58,7 +67,7 @@ These hooks work only through the Selenium JavascriptExecutor and are not availa
 | **lambda-files-delete** | Deletes the file in the download directory in the virtual machines (VMs). | `driver.executeScript("lambda-files-delete=file1.csv,file2.csv);` |
 | **lambda-name** | For changing the test name. | `((JavascriptExecutor) driver).executeScript("lambda-name=TestName");``((JavascriptExecutor) driver).executeScript("lambda-name=" + "name from hooks");` |
 | **lambda-build** | For updating the build name. | `executeScript("lambda-build=BUILD_NAME");` |
-| **lambda-action** | Used to mark a test as passed/failed. Moreover, it allows the option to include a failure reason, which will be visible on the TestMu AI Automation Dashboard inside the session view. | `Map<String, String> action = new HashMap();action.put("status", "failed"); action.put("reason", "tmp reason"); driver.executeScript("lambda-action", action);``((JavascriptExecutor) driver).executeScript("lambda-action=" + "Lambda Error");` |
+| **lambda-action** | Used to mark a test as passed/failed. Moreover, it allows the option to include a failure reason, which will be visible on the TestMu AI Automation Dashboard inside the session view. | `Map action = new HashMap();action.put("status", "failed"); action.put("reason", "tmp reason"); driver.executeScript("lambda-action", action);``((JavascriptExecutor) driver).executeScript("lambda-action=" + "Lambda Error");` |
 | **lambda-perform-keyboard-events** | You can simulate keyboard shortcuts like **ctrl + c**, **ctrl + v** in automation test scenarios. This hook is supported on both Windows and MacOS. | `js.executeScript("lambda-perform-keyboard-events:tab");` |
 | **lambda-breakpoint** | Aborts the test execution to use the live interaction feature. | `driver.executeScript("lambda-breakpoint=true");` |
 | **lambda-screenshot** | Captures the async screenshot during test execution. | `driver.executeScript("lambda-screenshot=true");` |
@@ -71,7 +80,7 @@ These hooks work only through the Selenium JavascriptExecutor and are not availa
 | **lambda:network** | Fetches the network log entries in array format during session. | `driver.execute_script("lambda:network");`- Fetch the network log from last fetch request time to current time.`driver.execute_script("lambda:network=all");`- Fetch from start of test session to current time. |
 | **lambda:network=full.har** | Fetches the complete network HAR log at runtime during the test session. | **Syntax :** `driver.execute_script("lambda:network=full.har");`**Note :****Required Capabilities:** Both `network` and `network.full.har` must be set to `true` in your test capabilities |
 | **lambda-test-tags** | Dynamically update your test tags for a test session which can be used to organize and filter your test results. | **Syntax :** `driver.executeScript("lambda-test-tags", "Tag 1,Tag 3,Tag 2");`**Limitations :****1. Maximum Character Length per Tag:** Each tag can have up to 50 characters.**2. Maximum Number of Tags:** A maximum of 15 tags can be assigned to a single test session. |
-| **lambda-heal-start* / *lambda-heal-stop** | Enables / disables [AutoHeal with hooks](https://www.testmuai.com/support/docs/auto-healing/) for the portion of the test between the two calls, so locator failures are healed automatically. | `driver.execute_script('lambdatest_executor:{"action":"lambda-heal-start"}')``// ...steps with dynamic locators...``driver.execute_script('lambdatest_executor:{"action":"lambda-heal-stop"}')` |
+| **lambda-heal-start* / *lambda-heal-stop** | Enables / disables [AutoHeal with hooks](/support/docs/auto-healing/) for the portion of the test between the two calls, so locator failures are healed automatically. | `driver.execute_script('lambdatest_executor:{"action":"lambda-heal-start"}')``// ...steps with dynamic locators...``driver.execute_script('lambdatest_executor:{"action":"lambda-heal-stop"}')` |
 
 ## Playwright-Only Lambda Hooks
 
@@ -88,5 +97,5 @@ These hooks are available only in Playwright (and other CDP-based) sessions, usi
 
 Continue with these related guides:
 
-- [Generate Multiple Lighthouse Reports](https://www.testmuai.com/support/docs/generate-multiple-lighthouse-reports/)
-- [Selenium Automation Capabilities](https://www.testmuai.com/support/docs/selenium-automation-capabilities/)
+- [Generate Multiple Lighthouse Reports](/support/docs/generate-multiple-lighthouse-reports/)
+- [Selenium Automation Capabilities](/support/docs/selenium-automation-capabilities/)

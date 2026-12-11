@@ -6,7 +6,7 @@ Custom Chrome profiles allow you to simulate a real-user environment with specif
 
 ## Uploading Your Custom Chrome Profile
 
-Zip your Chrome profile folder and upload it to the TestMu AI cloud using the API. The `browserProfile` capability used below is one of the many [Selenium automation capabilities](https://www.testmuai.com/support/docs/selenium-automation-capabilities/) you can pass to a test session.
+Zip your Chrome profile folder and upload it to the TestMu AI cloud using the API. The `browserProfile` capability used below is one of the many [Selenium automation capabilities](/support/docs/selenium-automation-capabilities/) you can pass to a test session.
 
 ### Before You Begin
 
@@ -71,6 +71,6 @@ Once your profile is in place, you can pair it with other run modes, such as whe
 
 Continue with these related guides:
 
-- [Perform Selenium Automation on Headless Browsers](https://www.testmuai.com/support/docs/perform-selenium-automation-on-headless-browsers/)
-- [IE Mode on Edge](https://www.testmuai.com/support/docs/ie-mode-on-edge/)
-- [Selenium Automation Capabilities](https://www.testmuai.com/support/docs/selenium-automation-capabilities/)
+- [Perform Selenium Automation on Headless Browsers](/support/docs/perform-selenium-automation-on-headless-browsers/)
+- [IE Mode on Edge](/support/docs/ie-mode-on-edge/)
+- [Selenium Automation Capabilities](/support/docs/selenium-automation-capabilities/)

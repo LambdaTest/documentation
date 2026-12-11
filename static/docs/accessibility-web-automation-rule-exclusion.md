@@ -15,13 +15,13 @@ Both are optional and can be combined. An excluded rule never runs: it is absent
 
 Use exclusion when your team has a **known, accepted deviation** that should not fail every build, for example a design-system colour token whose contrast has been signed off, or a third-party widget you cannot change. Without exclusion the only options were to live with permanently failing builds, or to hide the finding in the report afterwards, which distorts the score and cannot be enforced in CI.
 
-Exclusion is part of the **scan configuration**, so it is enforceable in CI and applies to every scan in the session, including scans triggered by `accessibility.autoscan`. To suppress a single finding after a scan has run, use [Hide and Restore Issues](https://www.testmuai.com/support/docs/accessibility-hide-restore-issues/) instead.
+Exclusion is part of the **scan configuration**, so it is enforceable in CI and applies to every scan in the session, including scans triggered by `accessibility.autoscan`. To suppress a single finding after a scan has run, use [Hide and Restore Issues](/support/docs/accessibility-hide-restore-issues/) instead.
 
-This page covers **automation** capabilities. For the same controls in the DevTools extension and in scheduled scans, see [Rule and Category Exclusion in DevTools and Scheduled Scans](https://www.testmuai.com/support/docs/accessibility-devtools-rule-exclusion/). For Appium mobile automation, see [Rule and Category Exclusion for Mobile App Accessibility](https://www.testmuai.com/support/docs/accessibility-mobile-rule-exclusion/).
+This page covers **automation** capabilities. For the same controls in the DevTools extension and in scheduled scans, see [Rule and Category Exclusion in DevTools and Scheduled Scans](/support/docs/accessibility-devtools-rule-exclusion/). For Appium mobile automation, see [Rule and Category Exclusion for Mobile App Accessibility](/support/docs/accessibility-mobile-rule-exclusion/).
 
 ## Prerequisites
 
-- A Selenium or Playwright project running on the TestMu AI cloud grid or on HyperExecute, with accessibility enabled through `accessibility: true`. See [Configure Accessibility Automation](https://www.testmuai.com/support/docs/accessibility-automation-settings/).
+- A Selenium or Playwright project running on the TestMu AI cloud grid or on HyperExecute, with accessibility enabled through `accessibility: true`. See [Configure Accessibility Automation](/support/docs/accessibility-automation-settings/).
 - Scans triggered with the `lambda-accessibility-scan` hook, or automatically with `accessibility.autoscan`.
 
 ## Rule IDs
@@ -37,7 +37,7 @@ Web rule IDs are the standard **axe-core rule IDs**, passed as they are. Matchin
 | Links must have discernible text | `link-name` |
 | Links must be distinguishable without relying on colour | `link-in-text-block` |
 
-You can copy a rule ID straight out of a report or from the [axe-core rule descriptions](https://github.com/dequelabs/axe-core/blob/develop/doc/rule-descriptions.md). Rules that axe-core marks as deprecated are not part of the catalog, because they never run. The [Web Rule Repository](https://www.testmuai.com/support/docs/accessibility-web-rule-repository/) maps rules to their WCAG success criteria.
+You can copy a rule ID straight out of a report or from the [axe-core rule descriptions](https://github.com/dequelabs/axe-core/blob/develop/doc/rule-descriptions.md). Rules that axe-core marks as deprecated are not part of the catalog, because they never run. The [Web Rule Repository](/support/docs/accessibility-web-rule-repository/) maps rules to their WCAG success criteria.
 
 The five AI-powered rules that TestMu AI adds on top of axe have their own IDs: `alt-descriptive`, `alt-decorative-hidden`, `image-in-text`, `html-title-descriptive` and `html-lang-matches-visible-language`. AI rules do not run on automation sessions, so these IDs are dropped at validation if they are passed in `accessibility.excludeRules`. They can be switched off in DevTools and in scheduled scans.
 
@@ -70,11 +70,11 @@ Enable accessibility, target WCAG 2.1 AA, skip two specific rules, and skip the 
 
 ```json
 "LT:Options": {
-  "accessibility": true,
-  "accessibility.wcagVersion": "wcag21aa",
-  "accessibility.bestPractice": true,
-  "accessibility.excludeRules": ["color-contrast", "image-alt"],
-  "accessibility.excludeRuleCategories": "aria"
+"accessibility": true,
+"accessibility.wcagVersion": "wcag21aa",
+"accessibility.bestPractice": true,
+"accessibility.excludeRules": ["color-contrast", "image-alt"],
+"accessibility.excludeRuleCategories": "aria"
 }
 ```
 
@@ -88,21 +88,21 @@ capability.setCapability("accessibility.excludeRuleCategories", "aria");
 
 ```python
 capabilities = {
-    "accessibility": True,
-    "accessibility.wcagVersion": "wcag21aa",
-    "accessibility.bestPractice": True,
-    "accessibility.excludeRules": ["color-contrast", "image-alt"],
-    "accessibility.excludeRuleCategories": "aria",
+"accessibility": True,
+"accessibility.wcagVersion": "wcag21aa",
+"accessibility.bestPractice": True,
+"accessibility.excludeRules": ["color-contrast", "image-alt"],
+"accessibility.excludeRuleCategories": "aria",
 }
 ```
 
 ```javascript
 const capabilities = {
-  "accessibility": true,
-  "accessibility.wcagVersion": "wcag21aa",
-  "accessibility.bestPractice": true,
-  "accessibility.excludeRules": ["color-contrast", "image-alt"],
-  "accessibility.excludeRuleCategories": "aria",
+"accessibility": true,
+"accessibility.wcagVersion": "wcag21aa",
+"accessibility.bestPractice": true,
+"accessibility.excludeRules": ["color-contrast", "image-alt"],
+"accessibility.excludeRuleCategories": "aria",
 };
 ```
 
@@ -121,7 +121,7 @@ A comma-separated string is accepted wherever an array is, which is convenient i
 "accessibility.excludeRuleCategories": "aria,tables"
 ```
 
-**HyperExecute.** Pass the same capabilities from your test code. They are read and validated by the same logic as on the cloud grid, so nothing in `hyperexecute.yaml` needs to change. See [HyperExecute: Selenium accessibility automation](https://www.testmuai.com/support/docs/selenium-hyperexecute-accessibility-tests/).
+**HyperExecute.** Pass the same capabilities from your test code. They are read and validated by the same logic as on the cloud grid, so nothing in `hyperexecute.yaml` needs to change. See [HyperExecute: Selenium accessibility automation](/support/docs/selenium-hyperexecute-accessibility-tests/).
 
 ## How the effective rule set is resolved
 
@@ -184,7 +184,7 @@ Remove at least one entry, or set `accessibility` to `false` if that session sho
 ## FAQ
 
 **Can I exclude a rule for one page only?**
-No. Exclusions apply to every scan in the session, including scans triggered by `accessibility.autoscan`. To suppress a single finding after the fact, use [Hide and Restore Issues](https://www.testmuai.com/support/docs/accessibility-hide-restore-issues/).
+No. Exclusions apply to every scan in the session, including scans triggered by `accessibility.autoscan`. To suppress a single finding after the fact, use [Hide and Restore Issues](/support/docs/accessibility-hide-restore-issues/).
 
 **Is there an include list?**
 No. Exclusion only removes rules. To run a narrower set, lower the WCAG target or switch off Best Practices, then exclude what remains.
@@ -203,12 +203,12 @@ No. The capabilities are opt-in. A session that sets neither produces the same r
 
 ## Related docs
 
-- [Configure Accessibility Automation](https://www.testmuai.com/support/docs/accessibility-automation-settings/)
-- [Accessibility Automation (Overview)](https://www.testmuai.com/support/docs/accessibility-automation/)
-- [Selenium: Accessibility Automation setup](https://www.testmuai.com/support/docs/accessibility-automation-test/)
-- [Playwright](https://www.testmuai.com/support/docs/playwright-accessibility-test/)
-- [HyperExecute: Selenium accessibility automation](https://www.testmuai.com/support/docs/selenium-hyperexecute-accessibility-tests/)
-- [Rule and Category Exclusion in DevTools and Scheduled Scans](https://www.testmuai.com/support/docs/accessibility-devtools-rule-exclusion/)
-- [Rule and Category Exclusion for Mobile App Accessibility](https://www.testmuai.com/support/docs/accessibility-mobile-rule-exclusion/)
-- [Hide and Restore Issues](https://www.testmuai.com/support/docs/accessibility-hide-restore-issues/)
-- [Web Rule Repository](https://www.testmuai.com/support/docs/accessibility-web-rule-repository/)
+- [Configure Accessibility Automation](/support/docs/accessibility-automation-settings/)
+- [Accessibility Automation (Overview)](/support/docs/accessibility-automation/)
+- [Selenium: Accessibility Automation setup](/support/docs/accessibility-automation-test/)
+- [Playwright](/support/docs/playwright-accessibility-test/)
+- [HyperExecute: Selenium accessibility automation](/support/docs/selenium-hyperexecute-accessibility-tests/)
+- [Rule and Category Exclusion in DevTools and Scheduled Scans](/support/docs/accessibility-devtools-rule-exclusion/)
+- [Rule and Category Exclusion for Mobile App Accessibility](/support/docs/accessibility-mobile-rule-exclusion/)
+- [Hide and Restore Issues](/support/docs/accessibility-hide-restore-issues/)
+- [Web Rule Repository](/support/docs/accessibility-web-rule-repository/)

@@ -12,11 +12,11 @@ Targets are execution ids or pack paths, and **order matters**. Earlier targets 
 
 | Flag | Description | Default |
 |---|---|---|
-| `--run-id <id>` | Run id for the merged pack, **required** | — |
-| `-o, --out <path>` | Output path | `.testmuai/evidence/<run-id>.evidence` |
-| `--rules <path>` | Custom merge-rules file. Settings you omit keep their default value; the rule list itself is replaced | built-in defaults |
-| `--on-collision <action>` | `error`, `prefer-first`, `prefer-latest`, or `discard` | `error` |
-| `--title <title>` | Title for the merged run | first eligible pack's |
+| `--run-id ` | Run id for the merged pack, **required** | — |
+| `-o, --out ` | Output path | `.testmuai/evidence/.evidence` |
+| `--rules ` | Custom merge-rules file. Settings you omit keep their default value; the rule list itself is replaced | built-in defaults |
+| `--on-collision ` | `error`, `prefer-first`, `prefer-latest`, or `discard` | `error` |
+| `--title ` | Title for the merged run | first eligible pack's |
 | `--no-finalize` | Keep the merged pack live instead of sealing it | seals by default |
 | `--json` | Machine-readable merge report | off |
 
@@ -37,16 +37,16 @@ Out of the box, merge is strict:
 
 ```bash
 kane-cli evidence merge \
-  .testmuai/evidence/*.evidence \
-  --run-id nightly-2026-07-11 \
-  --title "Nightly regression"
+.testmuai/evidence/*.evidence \
+--run-id nightly-2026-07-11 \
+--title "Nightly regression"
 ```
 
-With no `-o`, the merged pack is written to `.testmuai/evidence/<run-id>.evidence`, which stays unique as long as the run id does.
+With no `-o`, the merged pack is written to `.testmuai/evidence/.evidence`, which stays unique as long as the run id does.
 
 The result is one sealed pack holding the tests from every pack that passed the policy. Packs the policy skipped contribute nothing, and the merge report (`--json`) lists what was skipped and why.
 
 ## Next steps
 
-- [Validating packs](https://www.testmuai.com/support/docs/kane-cli-evidence-validate/) — confirm the merged pack before handing it over.
-- [Viewing evidence](https://www.testmuai.com/support/docs/kane-cli-evidence-viewing/) — open the merged pack.
+- [Validating packs](/support/docs/kane-cli-evidence-validate/) — confirm the merged pack before handing it over.
+- [Viewing evidence](/support/docs/kane-cli-evidence-viewing/) — open the merged pack.

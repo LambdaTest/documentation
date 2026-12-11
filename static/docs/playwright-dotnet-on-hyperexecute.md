@@ -1,15 +1,45 @@
-# Running DotNet Framework Tests on HyperExecute
+# Run playwright automation tests on HyperExecute using .Net
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
+packages.txt\n - nuget locals all -clear\n - dotnet build -c Release\n\nruntime:\n  language: dotnet\n  version: \"6.0.303\"\n\ntestDiscovery:\n  type: raw\n  mode: remote\n  command: grep -lr 'GotoAsync' -ir --include=*.cs\n  \npost:\n  - cat yaml/linux/dotnet_playwright_hyperexecute_autosplit_sample.yaml\n\ntestRunnerCommand: dotnet run $test\n\njobLabel: [playwright-Dotnet, linux, autosplit]"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Run the below command in your terminal at the root folder of the project",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Shell",
+        "text": "./hyperexecute --config RELATIVE_PATH_OF_YOUR_YAML_FILE"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "The playwright-skill package includes",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "text": "playwright-skill/\n\u251c\u2500\u2500 SKILL.md\n\u2514\u2500\u2500 reference/\n    \u251c\u2500\u2500 playbook.md\n    \u2514\u2500\u2500 advanced-patterns.md"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Install a Playwright Agent Skill using the command below",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "codeRepository": "https://github.com/LambdaTest/agent-skills",
+        "text": "# Clone the repo and copy the skill you need\ngit clone https://github.com/LambdaTest/agent-skills.git\ncp -r agent-skills/playwright-skill .claude/skills/\n\n# Or for Cursor / Copilot\ncp -r agent-skills/playwright-skill .cursor/skills/"
+      }
+    ],
+    "dateModified": "2026-09-09T19:10:37+05:30"
+  }) }}
+/>
+
+# Running DotNet Framework Tests on HyperExecute
 Playwright for .NET is a framework that enables browser automation and end-to-end testing using the .NET programming language, such as C#. Developed by Microsoft, Playwright offers a comprehensive .NET API for automating interactions with web pages in Chromium, Firefox, and WebKit browsers
 
 HyperExecute is an AI Native Test Orchestration Cloud Platform that empowers you to run **end-to-end** tests **quickly** and **efficiently**. It provides Just-in-Time (JIT) testing infrastructure with fast execution **speeds**, **smart orchestration**, and **detailed logs**.
 
 This guide details how to execute your **DotNet** framework tests on **HyperExecute** via two different methods:
 
-- [**Using Local System**](https://www.testmuai.com/support/docs/playwright-dotnet-on-hyperexecute/#1-testing-using-local-system) - You can use your own local machine to execute tests.
-- [**Using Gitpod Platform**](https://www.testmuai.com/support/docs/playwright-dotnet-on-hyperexecute/#2-testing-using-gitpod) -  Execute tests using GitPod. (Requires a [Gitpod](https://gitpod.io/login/) account)
+- [**Using Local System**](/support/docs/playwright-dotnet-on-hyperexecute/#1-testing-using-local-system) - You can use your own local machine to execute tests.
+- [**Using Gitpod Platform**](/support/docs/playwright-dotnet-on-hyperexecute/#2-testing-using-gitpod) -  Execute tests using GitPod. (Requires a [Gitpod](https://gitpod.io/login/) account)
 
 ## 1. Testing Using Local System
 
@@ -19,10 +49,10 @@ Follow the step-by-step guide to execute your test on HyperExecute.
 
 To run the Tests on HyperExecute from your Local System, you are required:
 
-- Your TestMu AI [Username and Access key](https://www.testmuai.com/support/docs/hyperexecute-how-to-get-my-username-and-access-key/)
-- [HyperExecute YAML](https://www.testmuai.com/support/docs/hyperexecute-yaml-version0.2/) file which contains all the necessary instructions.
-- [HyperExecute CLI](https://www.testmuai.com/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/) in order to initiate a test execution Job .
-- Setup the [Environmental Variable](https://www.testmuai.com/support/docs/hyperexecute-environment-variable-setup/)
+- Your TestMu AI [Username and Access key](/support/docs/hyperexecute-how-to-get-my-username-and-access-key/)
+- [HyperExecute YAML](/support/docs/hyperexecute-yaml-version0.2/) file which contains all the necessary instructions.
+- [HyperExecute CLI](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/) in order to initiate a test execution Job .
+- Setup the [Environmental Variable](/support/docs/hyperexecute-environment-variable-setup/)
 
 ### Step 1: Configure Your Test Suite
 
@@ -76,7 +106,7 @@ In this sample YAML file, we have mentioned:
 
 - **version** of the YAML file
 - **Timeouts** for executing your project
-- **Mode of execution** is [Autosplit](https://www.testmuai.com/support/docs/hyperexecute-auto-split-strategy/). You can also opt for [Matrix](https://www.testmuai.com/support/docs/hyperexecute-matrix-multiplexing-strategy/) or [Hybrid](https://www.testmuai.com/support/docs/hyperexecute-hybrid-strategy/) mode.
+- **Mode of execution** is [Autosplit](/support/docs/hyperexecute-auto-split-strategy/). You can also opt for [Matrix](/support/docs/hyperexecute-matrix-multiplexing-strategy/) or [Hybrid](/support/docs/hyperexecute-hybrid-strategy/) mode.
 - **Pre and Post** commands
 - **Reports and Artefacts** that will be generated after the completion of tests
 - and other necessary YAML Parameters
@@ -99,28 +129,28 @@ retryOnFailure: true
 maxRetries: 5
 
 env:
-  NUGET_PACKAGES: 'C:\nuget_global_cache'
-  NUGET_HTTP_CACHE_PATH: 'C:\nuget_http_cache'
-  NUGET_PLUGINS_CACHE_PATH: 'C:\nuget_plugins_cache'
+NUGET_PACKAGES: 'C:\nuget_global_cache'
+NUGET_HTTP_CACHE_PATH: 'C:\nuget_http_cache'
+NUGET_PLUGINS_CACHE_PATH: 'C:\nuget_plugins_cache'
 
 pre:
- # https://docs.microsoft.com/en-us/dotnet/core/tools/dotnet-list-package
- - npm install playwright@1.25.0 --save-exact
- - dotnet list PlaywrightDotnetTests.csproj package > packages.txt
- - nuget locals all -clear
- - dotnet build -c Release
+# https://docs.microsoft.com/en-us/dotnet/core/tools/dotnet-list-package
+- npm install playwright@1.25.0 --save-exact
+- dotnet list PlaywrightDotnetTests.csproj package > packages.txt
+- nuget locals all -clear
+- dotnet build -c Release
 
 runtime:
-  language: dotnet
-  version: "6.0.303"
+language: dotnet
+version: "6.0.303"
 
 testDiscovery:
-  type: raw
-  mode: remote
-  command: grep -lr 'GotoAsync' -ir --include=*.cs
+type: raw
+mode: remote
+command: grep -lr 'GotoAsync' -ir --include=*.cs
 
 post:
-  - cat yaml/linux/dotnet_playwright_hyperexecute_autosplit_sample.yaml
+- cat yaml/linux/dotnet_playwright_hyperexecute_autosplit_sample.yaml
 
 testRunnerCommand: dotnet run $test
 
@@ -147,7 +177,7 @@ Visit the [HyperExecute Dashboard](https://www.testmuai.com/login/?redirectTo=ht
 
 ### Step 6: Download Artifacts and Reports
 
-HyperExecute also facilitates the provision to download the [Artifacts](https://www.testmuai.com/support/docs/hyperexecute-artifacts/) and [Reports](https://www.testmuai.com/support/docs/hyperexecute-reports/) on your local machine. Click on the corresponding button to download your generated artifacts and reports.
+HyperExecute also facilitates the provision to download the [Artifacts](/support/docs/hyperexecute-artifacts/) and [Reports](/support/docs/hyperexecute-reports/) on your local machine. Click on the corresponding button to download your generated artifacts and reports.
 
 ## 2. Testing Using Gitpod
 
@@ -161,11 +191,11 @@ Follow the below steps to run Test using Gitpod:
 
 **Step 3:** Choose your preferred editor (we recommend VS Code Editor)
 
-**Step 4:**  As you are running a sample project, Fetching of the Test Scripts, [HyperExecute YAML](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/), [HyperExecute CLI](https://www.testmuai.com/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/) and Triggering your tests using the `Execution Command` will be automated.
+**Step 4:**  As you are running a sample project, Fetching of the Test Scripts, [HyperExecute YAML](/support/docs/deep-dive-into-hyperexecute-yaml/), [HyperExecute CLI](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/) and Triggering your tests using the `Execution Command` will be automated.
 
 **Step 5:**  Once you see the `Job Link` in the logs, you can visit the [HyperExecute dashboard](https://www.testmuai.com/login/?redirectTo=https://hyperexecute.lambdatest.com/hyperexecute) to see the tests getting executed.
 
-You can also implement [Secret Keys](https://www.testmuai.com/support/docs/hyperexecute-how-to-save-and-manage-secrets/) in your YAML file.
+You can also implement [Secret Keys](/support/docs/hyperexecute-how-to-save-and-manage-secrets/) in your YAML file.
 
 ## Navigation in Automation Dashboard
 
@@ -188,8 +218,8 @@ The playwright-skill package includes:
 playwright-skill/
 ├── SKILL.md
 └── reference/
-    ├── playbook.md
-    └── advanced-patterns.md
+├── playbook.md
+└── advanced-patterns.md
 ```
 
 It provides structured guidance for:

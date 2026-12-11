@@ -162,7 +162,7 @@ if "Accept Cookies" button is visible then click on it
 
 ### Permission Dialogs
 
-For notification or location permission popups, handle them before they appear using Chrome options or custom headers. See [Chrome Options](https://www.testmuai.com/support/docs/kaneai-chrome-options).
+For notification or location permission popups, handle them before they appear using Chrome options or custom headers. See [Chrome Options](/support/docs/kaneai-chrome-options).
 
 ### Dismissing Popups Without Close Buttons (Mobile)
 
@@ -190,7 +190,7 @@ assert "Report ready for download" is visible
 
 ### Testing Under Poor Network Conditions
 
-Use KaneAI's [Network Throttling](https://www.testmuai.com/support/docs/kaneai-network-throttling) to simulate slow connections:
+Use KaneAI's [Network Throttling](/support/docs/kaneai-network-throttling) to simulate slow connections:
 
 1. Before starting the session, set network profile to **3G** or **Custom**
 2. Add longer waits to account for slower load times

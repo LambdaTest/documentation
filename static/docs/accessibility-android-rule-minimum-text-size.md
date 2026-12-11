@@ -24,7 +24,7 @@ Very small text is hard to read for everyone and unreadable for users with low v
 ## Remediation guidance
 
 - increase any non-scalable text (dp/px) below 16dp to at least the recommended minimum
-- prefer `sp` so text scales with the user's font preference (see [Dynamic Type Support](https://www.testmuai.com/support/docs/accessibility-android-rule-dynamic-type-support/))
+- prefer `sp` so text scales with the user's font preference (see [Dynamic Type Support](/support/docs/accessibility-android-rule-dynamic-type-support/))
 
 ## Limitations
 
@@ -33,6 +33,6 @@ Very small text is hard to read for everyone and unreadable for users with low v
 
 ## Related docs
 
-- [Dynamic Type Support](https://www.testmuai.com/support/docs/accessibility-android-rule-dynamic-type-support/)
-- [Android Rule Repository](https://www.testmuai.com/support/docs/accessibility-android-rule-repository/)
-- [Accessibility Issue Remediation Guide](https://www.testmuai.com/support/docs/accessibility-issue-remediation-guide/)
+- [Dynamic Type Support](/support/docs/accessibility-android-rule-dynamic-type-support/)
+- [Android Rule Repository](/support/docs/accessibility-android-rule-repository/)
+- [Accessibility Issue Remediation Guide](/support/docs/accessibility-issue-remediation-guide/)

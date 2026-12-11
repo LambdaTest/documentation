@@ -35,7 +35,7 @@ DevTools is not the same as:
 
 ## Related docs
 
-- [Install TestMu AI Accessibility Toolkit](https://www.testmuai.com/support/docs/accessibility-testing-install-devtools/)
-- [Run Your Quick Scan](https://www.testmuai.com/support/docs/accessibility-testing-run-quick-scan/)
-- [Keyboard Scan](https://www.testmuai.com/support/docs/accessibility-keyboard-scan/)
-- [Configure Accessibility DevTools](https://www.testmuai.com/support/docs/accessibility-devtools-settings/)
+- [Install TestMu AI Accessibility Toolkit](/support/docs/accessibility-testing-install-devtools/)
+- [Run Your Quick Scan](/support/docs/accessibility-testing-run-quick-scan/)
+- [Keyboard Scan](/support/docs/accessibility-keyboard-scan/)
+- [Configure Accessibility DevTools](/support/docs/accessibility-devtools-settings/)

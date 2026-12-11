@@ -32,5 +32,5 @@ Users with cognitive disabilities may not be able to solve puzzles, remember com
 
 ## Related docs
 
-- [Web Rule Repository](https://www.testmuai.com/support/docs/accessibility-web-rule-repository/)
-- [Accessibility Issue Remediation Guide](https://www.testmuai.com/support/docs/accessibility-issue-remediation-guide/)
+- [Web Rule Repository](/support/docs/accessibility-web-rule-repository/)
+- [Accessibility Issue Remediation Guide](/support/docs/accessibility-issue-remediation-guide/)

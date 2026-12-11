@@ -19,7 +19,7 @@ SmartWait improves your test automation workflow in multiple ways. To further st
 
 ## How to Use SmartWait Functionality
 
-Follow the below steps to configure SmartWait for your tests. SmartWait is set through `LT:Options` like the other [Selenium automation capabilities](https://www.testmuai.com/support/docs/selenium-automation-capabilities/).
+Follow the below steps to configure SmartWait for your tests. SmartWait is set through `LT:Options` like the other [Selenium automation capabilities](/support/docs/selenium-automation-capabilities/).
 
 1. **Set SmartWait Time Limit:** Specify the maximum amount of time you want your test script to wait until an element becomes actionable.
 
@@ -46,6 +46,6 @@ TestMu AI's SmartWait feature enhances automated testing by intelligently managi
 
 Continue with these related guides:
 
-- [Auto-Healing](https://www.testmuai.com/support/docs/auto-healing/)
-- [Debugging Options](https://www.testmuai.com/support/docs/debugging-options/)
-- [Selenium Automation Capabilities](https://www.testmuai.com/support/docs/selenium-automation-capabilities/)
+- [Auto-Healing](/support/docs/auto-healing/)
+- [Debugging Options](/support/docs/debugging-options/)
+- [Selenium Automation Capabilities](/support/docs/selenium-automation-capabilities/)

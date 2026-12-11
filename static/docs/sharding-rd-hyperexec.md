@@ -2,12 +2,47 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
+\n<\/div>\n<\/TabItem>\n\n\n\n\n\n```yaml title=\"SampleYamlFile.yaml\"\nversion: \"0.2\"\nconcurrency: 2\nrunson: ios\n\n# Set autosplit to true to enable auto sharding.\n# The system will automatically split and distribute tests across the selected devices.\n#highlight-next-line\nautosplit: false\n\nmaxRetries: 2\nretryOnFailure: true\nglobalTimeout: 180 #MAXQUEUETIMEOUT\n\nframework:\n  name: \"ios/xcui\"\n  args:\n    buildName: \"XCUIT\"\n    video: true\n    networkLog: true\n    deviceLog: true\n\n    # You can use either the appId (lt://APP1234567) or provide the path of the application using appPath.\n    # Both examples are given below.\n\n    appPath: ProverbialTest.ipa\n    testSuitePath: LambdaUiKitIOS.ipa\n    # We have used the appPath and testSuitePath here.\n\n    appId: lt://APP1010461471690377432133206\n    testSuiteAppId: lt://APP10104592261690377454846669\n    # We have used the appId and testSuiteAppID here.\n\n    deviceSelectionStrategy: all\n    devices: [\"iPhone 12 Pro-14\", \"iPad Air (2019)-16\"]\n\n    #highlight-next-line\n    isVirtualDevice: true\n\n    shards:\n      mappings:\n        - name: shard1\n          strategy: \"only-testing/skip-testing\"\n          values:\n            - \"/\"\n        # The strategy for this shard is based on \"only-testing/skip-testing\".\n        # This shard will either execute only the specified test(s) or skip the specified test(s),\n        # depending on the strategy value configured.\n\n        - name: shard2\n          strategy: \"only-testing/skip-testing\"\n          values:\n            - \"/\"\n            - \"/\"\n        # The strategy for this shard is based on \"only-testing/skip-testing\".\n        # This shard will either execute only the specified test(s) or skip the specified test(s),\n        # depending on the strategy value configured."
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Code sample 2",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Shell",
+        "text": "chmod u+x \n./ --u  --k  --verbose -i .yaml"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "You can refer to this example and screenshot below",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "text": "./hyperexecute --u my_user_name --k xyx123abc --verbose -i hyperexecute.yaml"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Filters in Sharding",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Java",
+        "text": "filters:\n      attributes:\n      - type: className\n        values: [\"LambdaUiKitIOSUITests\",\"LambdaUiKitIOSUITestsLaunchTests\"]\n      - type: testName\n        values: [\"LambdaUiKitIOSUITests/testverifyAppLaunch\"]"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "To implement the XCTestPlan in Sharding, add the xctestplan flag along with app and testSuite in the framework flag as shown below",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "YAML",
+        "text": "framework:\n  name: \"ios/xcui\"\n  args:\n    \"app\" : \"lt://APP_ID\",\n    \"testSuite\": \"lt://TEST_SUITE_ID\",\n    \"xctestplan\" : \"lt://YOUR_XC_TEST_PLAN_ID\" #only when you want to use XCTestPlan"
+      }
+    ],
+    "dateModified": "2026-09-09T19:10:37+05:30"
+  }) }}
+/>
+
 Generally the XCUI tests are run in sequence which is a time taking process. This document explains how you can speed up this process by splitting the tests into **shards**. We can divide the various tests into shards which can run parallelly and save time while running various XCUI tests.
 
 This document will cover how to execute **XCUI Tests** on real devices with **HyperExecute**. HyperExecute is a smart test orchestration platform to run end-to-end tests at the fastest speed possible. HyperExecute is configured using a YAML file.
 
 **Note**
-You can learn more about the HyperExecute portal and UI by going through our [Guided Walkthrough](https://www.testmuai.com/support/docs/hyperexecute-guided-walkthrough/) page. It contains all the relevant information that you need to optimise your testing process with HyperExecute.
+You can learn more about the HyperExecute portal and UI by going through our [Guided Walkthrough](/support/docs/hyperexecute-guided-walkthrough/) page. It contains all the relevant information that you need to optimise your testing process with HyperExecute.
 
 ## Objectives
 
@@ -61,7 +96,7 @@ Response of above cURL will be a **JSON** object containing the `App URL` of the
 
 1. Firstly, create a folder on your local.
 2. Download the HyperExecute CLI file and put it under this folder. You may download HyperExecute CLI from either of the following ways:
-- Download it from our HyperExecute documentation page [here](https://www.testmuai.com/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/), or
+- Download it from our HyperExecute documentation page [here](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/), or
 - "Get Started" through HyperExecute [onboarding](https://www.testmuai.com/login/?redirectTo=https://hyperexecute.lambdatest.com/quickstart) and download the CLI.
 3. Refer to the sample `.ipa` files and `.yaml` file given below. Put all of them under this folder.
 - [ProverbialTest.ipa](https://prod-mobile-artefacts.lambdatest.com/assets/docs/ProverbialTest.ipa)
@@ -84,45 +119,45 @@ retryOnFailure: true
 globalTimeout: 180 #MAXQUEUETIMEOUT
 
 framework:
-  name: "ios/xcui"
-  args:
-    buildName: "XCUIT"
-    video: true
-    networkLog: true
-    deviceLog: true
+name: "ios/xcui"
+args:
+buildName: "XCUIT"
+video: true
+networkLog: true
+deviceLog: true
 
-    # You can use either the appId (lt://APP1234567) or provide the path of the application using appPath.
-    # Both examples are given below.
+# You can use either the appId (lt://APP1234567) or provide the path of the application using appPath.
+# Both examples are given below.
 
-    appPath: ProverbialTest.ipa
-    testSuitePath: LambdaUiKitIOS.ipa
-    # We have used the appPath and testSuitePath here.
+appPath: ProverbialTest.ipa
+testSuitePath: LambdaUiKitIOS.ipa
+# We have used the appPath and testSuitePath here.
 
-    appId: lt://APP1010461471690377432133206
-    testSuiteAppId: lt://APP10104592261690377454846669
-    # We have used the appId and testSuiteAppID here.
+appId: lt://APP1010461471690377432133206
+testSuiteAppId: lt://APP10104592261690377454846669
+# We have used the appId and testSuiteAppID here.
 
-    deviceSelectionStrategy: all
-    devices: ["iPhone 12 Pro-14", "iPad Air (2019)-16"]
+deviceSelectionStrategy: all
+devices: ["iPhone 12 Pro-14", "iPad Air (2019)-16"]
 
-    shards:
-      mappings:
-        - name: shard1
-          strategy: "only-testing/skip-testing"
-          values:
-            - "<className>/<className/testName>"
-        # The strategy for this shard is based on "only-testing/skip-testing".
-        # This shard will either execute only the specified test(s) or skip the specified test(s),
-        # depending on the strategy value configured.
+shards:
+mappings:
+- name: shard1
+strategy: "only-testing/skip-testing"
+values:
+- "<className>/<className/testName>"
+# The strategy for this shard is based on "only-testing/skip-testing".
+# This shard will either execute only the specified test(s) or skip the specified test(s),
+# depending on the strategy value configured.
 
-        - name: shard2
-          strategy: "only-testing/skip-testing"
-          values:
-            - "<className>/<className/testName>"
-            - "<className>/<className/testName>"
-        # The strategy for this shard is based on "only-testing/skip-testing".
-        # This shard will either execute only the specified test(s) or skip the specified test(s),
-        # depending on the strategy value configured.
+- name: shard2
+strategy: "only-testing/skip-testing"
+values:
+- "<className>/<className/testName>"
+- "<className>/<className/testName>"
+# The strategy for this shard is based on "only-testing/skip-testing".
+# This shard will either execute only the specified test(s) or skip the specified test(s),
+# depending on the strategy value configured.
 ```
 
 ```yaml title="SampleYamlFile.yaml"
@@ -140,48 +175,48 @@ retryOnFailure: true
 globalTimeout: 180 #MAXQUEUETIMEOUT
 
 framework:
-  name: "ios/xcui"
-  args:
-    buildName: "XCUIT"
-    video: true
-    networkLog: true
-    deviceLog: true
+name: "ios/xcui"
+args:
+buildName: "XCUIT"
+video: true
+networkLog: true
+deviceLog: true
 
-    # You can use either the appId (lt://APP1234567) or provide the path of the application using appPath.
-    # Both examples are given below.
+# You can use either the appId (lt://APP1234567) or provide the path of the application using appPath.
+# Both examples are given below.
 
-    appPath: ProverbialTest.ipa
-    testSuitePath: LambdaUiKitIOS.ipa
-    # We have used the appPath and testSuitePath here.
+appPath: ProverbialTest.ipa
+testSuitePath: LambdaUiKitIOS.ipa
+# We have used the appPath and testSuitePath here.
 
-    appId: lt://APP1010461471690377432133206
-    testSuiteAppId: lt://APP10104592261690377454846669
-    # We have used the appId and testSuiteAppID here.
+appId: lt://APP1010461471690377432133206
+testSuiteAppId: lt://APP10104592261690377454846669
+# We have used the appId and testSuiteAppID here.
 
-    deviceSelectionStrategy: all
-    devices: ["iPhone 12 Pro-14", "iPad Air (2019)-16"]
+deviceSelectionStrategy: all
+devices: ["iPhone 12 Pro-14", "iPad Air (2019)-16"]
 
-    #highlight-next-line
-    isVirtualDevice: true
+#highlight-next-line
+isVirtualDevice: true
 
-    shards:
-      mappings:
-        - name: shard1
-          strategy: "only-testing/skip-testing"
-          values:
-            - "<className>/<className/testName>"
-        # The strategy for this shard is based on "only-testing/skip-testing".
-        # This shard will either execute only the specified test(s) or skip the specified test(s),
-        # depending on the strategy value configured.
+shards:
+mappings:
+- name: shard1
+strategy: "only-testing/skip-testing"
+values:
+- "<className>/<className/testName>"
+# The strategy for this shard is based on "only-testing/skip-testing".
+# This shard will either execute only the specified test(s) or skip the specified test(s),
+# depending on the strategy value configured.
 
-        - name: shard2
-          strategy: "only-testing/skip-testing"
-          values:
-            - "<className>/<className/testName>"
-            - "<className>/<className/testName>"
-        # The strategy for this shard is based on "only-testing/skip-testing".
-        # This shard will either execute only the specified test(s) or skip the specified test(s),
-        # depending on the strategy value configured.
+- name: shard2
+strategy: "only-testing/skip-testing"
+values:
+- "<className>/<className/testName>"
+- "<className>/<className/testName>"
+# The strategy for this shard is based on "only-testing/skip-testing".
+# This shard will either execute only the specified test(s) or skip the specified test(s),
+# depending on the strategy value configured.
 ```
 
 **When shards are added**
@@ -226,29 +261,29 @@ Here's an example of the same.
 
 ```java
 filters:
-      attributes:
-      - type: className
-        values: ["LambdaUiKitIOSUITests","LambdaUiKitIOSUITestsLaunchTests"]
-      - type: testName
-        values: ["LambdaUiKitIOSUITests/testverifyAppLaunch"]
+attributes:
+- type: className
+values: ["LambdaUiKitIOSUITests","LambdaUiKitIOSUITestsLaunchTests"]
+- type: testName
+values: ["LambdaUiKitIOSUITests/testverifyAppLaunch"]
 ```
 This example will run only the 2 classes & one test as mentioned from the TestSuite.
 
 ## XCTestPlan in Sharding
-To implement the XCTestPlan in Sharding, add the `xctestplan` flag along with `app` and `testSuite` in the [framework](https://www.testmuai.com/support/docs/hyperexecute-yaml-version0.2/#framework) flag as shown below:
+To implement the XCTestPlan in Sharding, add the `xctestplan` flag along with `app` and `testSuite` in the [framework](/support/docs/hyperexecute-yaml-version0.2/#framework) flag as shown below:
 
 ```yaml
 framework:
-  name: "ios/xcui"
-  args:
-    "app" : "lt://APP_ID",
-    "testSuite": "lt://TEST_SUITE_ID",
-    "xctestplan" : "lt://YOUR_XC_TEST_PLAN_ID" #only when you want to use XCTestPlan
+name: "ios/xcui"
+args:
+"app" : "lt://APP_ID",
+"testSuite": "lt://TEST_SUITE_ID",
+"xctestplan" : "lt://YOUR_XC_TEST_PLAN_ID" #only when you want to use XCTestPlan
 ```
 
-> Refer the documentation to learn how to use [XCTestPlan feature](https://www.testmuai.com/support/docs/xctestplan/).
+> Refer the documentation to learn how to use [XCTestPlan feature](/support/docs/xctestplan/).
 
 ## Additional Links
-- [Advanced Configuration for Capabilities](https://www.testmuai.com/support/docs/desired-capabilities-in-appium/)
-- [How to test locally hosted apps](https://www.testmuai.com/support/docs/testing-locally-hosted-pages/)
-- [How to integrate TestMu AI with CI/CD](https://www.testmuai.com/support/docs/integrations-with-ci-cd-tools/)
+- [Advanced Configuration for Capabilities](/support/docs/desired-capabilities-in-appium/)
+- [How to test locally hosted apps](/support/docs/testing-locally-hosted-pages/)
+- [How to integrate TestMu AI with CI/CD](/support/docs/integrations-with-ci-cd-tools/)

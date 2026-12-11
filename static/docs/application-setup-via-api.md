@@ -4,9 +4,7 @@
 
 To test your **iOS** (.ipa file) or **Android** (.apk or .aab file) application on TestMu AI, you can use our public REST APIs. In this documentation, we have listed all the operations you can perform with your application via APIs or cURL commands for both Virtual and Real Devices.
 
-- The maximum size for application should not exceed 1GB.
-- Apps unused for 30 days are automatically removed from the dashboard. Using an app in any test resets its 30 days inactivity period.
-- Only organization admins have permission to delete applications uploaded by any member of the organization. Members with the User or Guest role can only delete their own uploaded applications.
+The maximum size for application should not exceed 1GB.
 
 - If you do not have any **.apk** or **.ipa** file, you can run your sample tests on TestMu AI by using our sample :link: [Android app](https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_android.apk) or sample :link: [iOS app](https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_ios.ipa).
 
@@ -49,11 +47,11 @@ If you set a `custom_id` when you upload an app, you can use it in your test in 
 
 ```javascript
 "lt:options": {
-    "platformName": "Android",
-    "deviceName": "Galaxy A33 5G",
-    "platformVersion": "13",
-    "app": "Proverbial_1.0",
-    "isRealMobile": true,
+"platformName": "Android",
+"deviceName": "Galaxy A33 5G",
+"platformVersion": "13",
+"app": "Proverbial_1.0",
+"isRealMobile": true,
 }
 ```
 {/* TODO(PM): confirm that the app capability accepts a custom_id value, and whether the custom_id points to the latest upload of that app. */}
@@ -72,20 +70,20 @@ Shown below is the response to the above cURL request.
 
 ```javascript
 {
-  "metaData": {
-    "type": "ios",
-    "total": 1
-  },
-  "data": [
-    {
-      "app_id": "APP100245789181570497850",
-      "name": "proverbial_ios.ipa",
-      "type": "ios",
-      "updated_at": "2022-05-10T11:19:30.000Z",
-      "shared": false,
-      "source": "web-client"
-    }
-  ]
+"metaData": {
+"type": "ios",
+"total": 1
+},
+"data": [
+{
+"app_id": "APP100245789181570497850",
+"name": "proverbial_ios.ipa",
+"type": "ios",
+"updated_at": "2022-05-10T11:19:30.000Z",
+"shared": false,
+"source": "web-client"
+}
+]
 }
 ```
 
@@ -115,7 +113,7 @@ Shown below is the response to the above cURL request.
 
 ```javascript
 {
-  "message": "Deleted successfully."
+"message": "Deleted successfully."
 }
 ```
 
@@ -145,15 +143,12 @@ The payload allows you to check the processing status for specific features. If 
 
 ```javascript
 {
-    "data": {
-        "imageinjection_ready": false, //current processing status
-        "patched_url": "",
-        "screenshotunblock_ready": false, //current processing status
-        "status": "success"
-    },
-    "status": "success"
+"data": {
+"imageinjection_ready": false, //current processing status
+"patched_url": "",
+"screenshotunblock_ready": false, //current processing status
+"status": "success"
+},
+"status": "success"
 }
 ```
-
-## Upload from Firebase
-Firebase is a platform developed by Google for creating mobile and web applications. TestMu AI cloud platform provides you various methods to upload your files on a real device like from playstore and appstore. Firebase App Distribution is another way to upload and test your apps on real devices. To learn more, refer to [Test Apps Installed via Firebase App Distribution](https://www.testmuai.com/support/docs/install-apps-from-firebase/).

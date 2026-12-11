@@ -87,11 +87,11 @@ You can also drag the selected runs onto a folder and choose **Copy**. See [Drag
 | Order of test instances | Linked issues |
 | Tags | Archived test cases |
 
-Archived test cases are left out of a copy. See [Archive and Restore Test Cases](https://www.testmuai.com/support/docs/test-case-archive/).
+Archived test cases are left out of a copy. See [Archive and Restore Test Cases](/support/docs/test-case-archive/).
 
 ### How copies are named
 
-Each copy is named `Copy of <original name>`. If a run with that name already exists in the destination folder, a number is added, for example `Copy of Regression Suite (2)`. A run with the same name in a *different* folder does not count as a clash.
+Each copy is named `Copy of `. If a run with that name already exists in the destination folder, a number is added, for example `Copy of Regression Suite (2)`. A run with the same name in a *different* folder does not count as a clash.
 
 Very long names are shortened so the copy stays within the title length limit, and the `Copy of` prefix is always kept.
 
@@ -117,7 +117,7 @@ What to expect:
 - **Runs that are In Progress are never deleted.** They are skipped and listed as skipped, and the rest of the selection is deleted. This also applies to a run that starts executing after you confirm the deletion, so nobody loses work they are in the middle of.
 - **The deletion completes straight away.**
 
-If you want a completed run out of the way but still available for reference, archive it instead of deleting it. See [Test Run Options](https://www.testmuai.com/support/docs/test-run-creation-and-management/#7-test-run-options).
+If you want a completed run out of the way but still available for reference, archive it instead of deleting it. See [Test Run Options](/support/docs/test-run-creation-and-management/#7-test-run-options).
 
 ## While a bulk action is running
 
@@ -156,7 +156,7 @@ Bulk actions use the same test run permissions as their single-run equivalents:
 
 Permissions apply across the whole project. If you can copy or move test runs, you can use any folder in that project as the destination.
 
-See [RBAC Roles and Permissions](https://www.testmuai.com/support/docs/rbac-roles-and-permissions/) for how permissions are assigned.
+See [RBAC Roles and Permissions](/support/docs/rbac-roles-and-permissions/) for how permissions are assigned.
 
 ## Limitations
 
@@ -172,8 +172,8 @@ See [RBAC Roles and Permissions](https://www.testmuai.com/support/docs/rbac-role
 
 | Topic | Doc |
 |---|---|
-| Creating, editing, and archiving a single test run | [Test Run Creation and Management](https://www.testmuai.com/support/docs/test-run-creation-and-management/) |
-| Linking bugs and issues to test runs | [Track Bugs and Issues in Test Runs](https://www.testmuai.com/support/docs/track-issues-in-test-runs/) |
-| Moving and copying test cases | [Copy and Move Test Cases](https://www.testmuai.com/support/docs/copy-and-move-support-for-test-cases/) |
-| Retiring test cases without deleting them | [Archive and Restore Test Cases](https://www.testmuai.com/support/docs/test-case-archive/) |
-| Assigning permissions | [RBAC Roles and Permissions](https://www.testmuai.com/support/docs/rbac-roles-and-permissions/) |
+| Creating, editing, and archiving a single test run | [Test Run Creation and Management](/support/docs/test-run-creation-and-management/) |
+| Linking bugs and issues to test runs | [Track Bugs and Issues in Test Runs](/support/docs/track-issues-in-test-runs/) |
+| Moving and copying test cases | [Copy and Move Test Cases](/support/docs/copy-and-move-support-for-test-cases/) |
+| Retiring test cases without deleting them | [Archive and Restore Test Cases](/support/docs/test-case-archive/) |
+| Assigning permissions | [RBAC Roles and Permissions](/support/docs/rbac-roles-and-permissions/) |

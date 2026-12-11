@@ -6,7 +6,7 @@ Mobile app accessibility testing enables automated accessibility scanning for na
 
 ## Product boundary
 
-This page is for KaneAI-authored mobile flows. If you are triggering scans directly from Appium code, use [Native App Automation Appium (Overview)](https://www.testmuai.com/support/docs/accessibility-native-app-automation-test/). If you want manual screen-by-screen validation on a real device, use [Accessibility App Scanner (Overview)](https://www.testmuai.com/support/docs/accessibility-app-scanner/).
+This page is for KaneAI-authored mobile flows. If you are triggering scans directly from Appium code, use [Native App Automation Appium (Overview)](/support/docs/accessibility-native-app-automation-test/). If you want manual screen-by-screen validation on a real device, use [Accessibility App Scanner (Overview)](/support/docs/accessibility-app-scanner/).
 
 ### Platform Support
 

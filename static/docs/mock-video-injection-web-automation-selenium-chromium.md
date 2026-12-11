@@ -2,6 +2,36 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
+();\nuserFiles.add(\"sample_640x360.mjpeg\");\n\nHashMap ltOptions = new HashMap<>();\nltOptions.put(\"platform\", \"Linux\");\nltOptions.put(\"build\", \"Mock Video Injection Test\");\nltOptions.put(\"name\", \"Fake Camera Feed Test\");\nltOptions.put(\"video\", true);\nltOptions.put(\"w3c\", true);\n\noptions.setCapability(\"LT:Options\", ltOptions);\noptions.setCapability(\"lambda:userFiles\", userFiles);\n\nRemoteWebDriver driver = new RemoteWebDriver(\n    new URL(\"https://\" + LT_USERNAME + \":\" + LT_ACCESS_KEY + \"@hub.lambdatest.com/wd/hub\"),\n    options\n);"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Python",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Python",
+        "text": "from selenium import webdriver\n\noptions = webdriver.ChromeOptions()\noptions.add_argument(\"--use-fake-ui-for-media-stream\")\noptions.add_argument(\"--use-fake-device-for-media-stream\")\noptions.add_argument(\"--use-file-for-fake-video-capture=/home/ltuser/Downloads/sample_640x360.mjpeg\")\n\nlt_options = {\n    \"platform\": \"Linux\",\n    \"build\": \"Mock Video Injection Test\",\n    \"name\": \"Fake Camera Feed Test\",\n    \"video\": True,\n    \"w3c\": True,\n}\n\noptions.set_capability(\"LT:Options\", lt_options)\noptions.set_capability(\"lambda:userFiles\", [\"sample_640x360.mjpeg\"])\n\ndriver = webdriver.Remote(\n    command_executor=f\"https://{LT_USERNAME}:{LT_ACCESS_KEY}@hub.lambdatest.com/wd/hub\",\n    options=options,\n)"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "JavaScript (WebDriverIO or Raw WebDriver)",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "JavaScript",
+        "text": "const capabilities = {\n  browserName: \"Chrome\",\n  browserVersion: \"latest\",\n  platformName: \"Linux\",\n  \"LT:Options\": {\n    platform: \"Linux\",\n    build: \"Mock Video Injection Test\",\n    name: \"Fake Camera Feed Test\",\n    video: true,\n    w3c: true,\n  },\n  \"lambda:userFiles\": [\"sample_640x360.mjpeg\"],\n  \"goog:chromeOptions\": {\n    args: [\n      \"--use-fake-ui-for-media-stream\",\n      \"--use-fake-device-for-media-stream\",\n      \"--use-file-for-fake-video-capture=/home/ltuser/Downloads/sample_640x360.mjpeg\",\n      \"--no-sandbox\",\n      \"--disable-gpu\",\n    ],\n  },\n};"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Step 3: Verify the Video Feed in Your Test",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Java",
+        "text": "driver.get(\"https://www.lambdatest.com/selenium-playground/webrtc-video\");\n\n// Or open your application's camera page\ndriver.get(\"https://your-app.com/video-call\");\n\nBoolean isPlaying = (Boolean) driver.executeScript(\n    \"const video = document.querySelector('video');\" +\n    \"return video && !video.paused && video.readyState >= 2;\"\n);"
+      }
+    ],
+    "dateModified": "2026-09-09T19:13:32+05:30"
+  }) }}
+/>
+
+# How to Inject a Mock Video Stream in Selenium on TestMu AI
+
 Inject a custom video file as a fake camera feed in Chromium-based Selenium tests on TestMu AI. This is useful for testing WebRTC, video conferencing, KYC or identity verification, and any flow that calls `getUserMedia()`.
 
 ## How It Works
@@ -30,23 +60,23 @@ Upload your `.mjpeg` file using the web automation user-files API.
 
 ```bash
 curl -X POST \
-  "https://api.lambdatest.com/automation/api/v1/user-files" \
-  -u "$LT_USERNAME:$LT_ACCESS_KEY" \
-  -F "files=@/path/to/sample_640x360.mjpeg"
+"https://api.lambdatest.com/automation/api/v1/user-files" \
+-u "$LT_USERNAME:$LT_ACCESS_KEY" \
+-F "files=@/path/to/sample_640x360.mjpeg"
 ```
 
 ### Response
 
 ```json
 {
-  "status": "success",
-  "data": [
-    {
-      "error": "",
-      "message": "File have been uploaded successfully to our lambda storage",
-      "key": "sample_640x360.mjpeg"
-    }
-  ]
+"status": "success",
+"data": [
+{
+"error": "",
+"message": "File have been uploaded successfully to our lambda storage",
+"key": "sample_640x360.mjpeg"
+}
+]
 }
 ```
 
@@ -56,7 +86,7 @@ The `/mfs/v1.0/media/upload` endpoint is for mobile and app automation. For web 
 
 ## Step 2: Configure Selenium Capabilities
 
-Add the video file and Chrome flags to your Selenium capabilities configuration. For the complete reference of options you can set here, see the [Selenium automation capabilities](https://www.testmuai.com/support/docs/selenium-automation-capabilities/).
+Add the video file and Chrome flags to your Selenium capabilities configuration. For the complete reference of options you can set here, see the [Selenium automation capabilities](/support/docs/selenium-automation-capabilities/).
 
 ### Java (Selenium 4, W3C)
 
@@ -69,9 +99,9 @@ import java.util.*;
 ChromeOptions options = new ChromeOptions();
 
 options.addArguments(
-    "--use-fake-ui-for-media-stream",
-    "--use-fake-device-for-media-stream",
-    "--use-file-for-fake-video-capture=/home/ltuser/Downloads/sample_640x360.mjpeg"
+"--use-fake-ui-for-media-stream",
+"--use-fake-device-for-media-stream",
+"--use-file-for-fake-video-capture=/home/ltuser/Downloads/sample_640x360.mjpeg"
 );
 
 HashSet<String> userFiles = new HashSet<>();
@@ -88,8 +118,8 @@ options.setCapability("LT:Options", ltOptions);
 options.setCapability("lambda:userFiles", userFiles);
 
 RemoteWebDriver driver = new RemoteWebDriver(
-    new URL("https://" + LT_USERNAME + ":" + LT_ACCESS_KEY + "@hub.lambdatest.com/wd/hub"),
-    options
+new URL("https://" + LT_USERNAME + ":" + LT_ACCESS_KEY + "@hub.lambdatest.com/wd/hub"),
+options
 );
 ```
 
@@ -104,19 +134,19 @@ options.add_argument("--use-fake-device-for-media-stream")
 options.add_argument("--use-file-for-fake-video-capture=/home/ltuser/Downloads/sample_640x360.mjpeg")
 
 lt_options = {
-    "platform": "Linux",
-    "build": "Mock Video Injection Test",
-    "name": "Fake Camera Feed Test",
-    "video": True,
-    "w3c": True,
+"platform": "Linux",
+"build": "Mock Video Injection Test",
+"name": "Fake Camera Feed Test",
+"video": True,
+"w3c": True,
 }
 
 options.set_capability("LT:Options", lt_options)
 options.set_capability("lambda:userFiles", ["sample_640x360.mjpeg"])
 
 driver = webdriver.Remote(
-    command_executor=f"https://{LT_USERNAME}:{LT_ACCESS_KEY}@hub.lambdatest.com/wd/hub",
-    options=options,
+command_executor=f"https://{LT_USERNAME}:{LT_ACCESS_KEY}@hub.lambdatest.com/wd/hub",
+options=options,
 )
 ```
 
@@ -124,26 +154,26 @@ driver = webdriver.Remote(
 
 ```javascript
 const capabilities = {
-  browserName: "Chrome",
-  browserVersion: "latest",
-  platformName: "Linux",
-  "LT:Options": {
-    platform: "Linux",
-    build: "Mock Video Injection Test",
-    name: "Fake Camera Feed Test",
-    video: true,
-    w3c: true,
-  },
-  "lambda:userFiles": ["sample_640x360.mjpeg"],
-  "goog:chromeOptions": {
-    args: [
-      "--use-fake-ui-for-media-stream",
-      "--use-fake-device-for-media-stream",
-      "--use-file-for-fake-video-capture=/home/ltuser/Downloads/sample_640x360.mjpeg",
-      "--no-sandbox",
-      "--disable-gpu",
-    ],
-  },
+browserName: "Chrome",
+browserVersion: "latest",
+platformName: "Linux",
+"LT:Options": {
+platform: "Linux",
+build: "Mock Video Injection Test",
+name: "Fake Camera Feed Test",
+video: true,
+w3c: true,
+},
+"lambda:userFiles": ["sample_640x360.mjpeg"],
+"goog:chromeOptions": {
+args: [
+"--use-fake-ui-for-media-stream",
+"--use-fake-device-for-media-stream",
+"--use-file-for-fake-video-capture=/home/ltuser/Downloads/sample_640x360.mjpeg",
+"--no-sandbox",
+"--disable-gpu",
+],
+},
 };
 ```
 
@@ -160,8 +190,8 @@ driver.get("https://www.lambdatest.com/selenium-playground/webrtc-video");
 driver.get("https://your-app.com/video-call");
 
 Boolean isPlaying = (Boolean) driver.executeScript(
-    "const video = document.querySelector('video');" +
-    "return video && !video.paused && video.readyState >= 2;"
+"const video = document.querySelector('video');" +
+"return video && !video.paused && video.readyState >= 2;"
 );
 ```
 
@@ -185,8 +215,8 @@ The following Chrome flags control fake media device behavior.
 |---|---|
 | `--use-fake-ui-for-media-stream` | Auto-grants `getUserMedia()` permission without a popup |
 | `--use-fake-device-for-media-stream` | Replaces real camera and microphone hardware with fake devices |
-| `--use-file-for-fake-video-capture=<path>` | Uses the specified file as the fake camera feed |
-| `--use-file-for-fake-audio-capture=<path>` | Uses the specified file as fake microphone input (`.wav` format) |
+| `--use-file-for-fake-video-capture=` | Uses the specified file as the fake camera feed |
+| `--use-file-for-fake-audio-capture=` | Uses the specified file as fake microphone input (`.wav` format) |
 
 ## Troubleshooting
 
@@ -206,5 +236,5 @@ Refer to the following table for common issues and solutions.
 
 Continue with these related guides:
 
-- [Selenium Automation Capabilities](https://www.testmuai.com/support/docs/selenium-automation-capabilities/)
-- [Running Your First Selenium Test](https://www.testmuai.com/support/docs/testmu-running-your-first-selenium-test/)
+- [Selenium Automation Capabilities](/support/docs/selenium-automation-capabilities/)
+- [Running Your First Selenium Test](/support/docs/testmu-running-your-first-selenium-test/)

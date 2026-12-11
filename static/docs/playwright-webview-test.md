@@ -51,12 +51,12 @@ Include the following field in the capabilities object to enable WebView testing
 
 ```javascript title="playwrightwebview.js"
 const capabilities = {
-  "LT:Options": {
-    "platformName": "android",
-    "isRealMobile": true, //if true, test will run on real devices
-    // highlight-next-line
-    "isPwMobileWebviewTest": true, //mandatory capability to enable WebView testing
-  },
+"LT:Options": {
+"platformName": "android",
+"isRealMobile": true, //if true, test will run on real devices
+// highlight-next-line
+"isPwMobileWebviewTest": true, //mandatory capability to enable WebView testing
+},
 ```
 
 Use the [Playwright capability generator](https://www.testmuai.com/capabilities-generator/) to select from a range of options for customizing your tests.
@@ -75,6 +75,6 @@ Open the [TestMu AI Automation Dashboard](https://www.testmuai.com/login/?redire
 
 Continue with these related guides to extend your Playwright coverage on TestMu AI.
 
-- [How to run Playwright tests on real Android devices](https://www.testmuai.com/support/docs/playwright-android/) covers browser testing across Node.js, Java, C#, and Python.
-- [How to configure Playwright capabilities](https://www.testmuai.com/support/docs/playwright-test-execution-setup/) documents every supported capability key.
-- [How to set up Playwright test execution](https://www.testmuai.com/support/docs/playwright-test-execution-setup/) walks through connecting Playwright to TestMu AI.
+- [How to run Playwright tests on real Android devices](/support/docs/playwright-android/) covers browser testing across Node.js, Java, C#, and Python.
+- [How to configure Playwright capabilities](/support/docs/playwright-test-execution-setup/) documents every supported capability key.
+- [How to set up Playwright test execution](/support/docs/playwright-test-execution-setup/) walks through connecting Playwright to TestMu AI.

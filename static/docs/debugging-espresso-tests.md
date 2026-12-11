@@ -37,7 +37,7 @@ To access consolidated instrumentation logs for a non-sharded build:
 curl -u "YOUR_LAMBDATEST_USERNAME:YOUR_LAMBDATEST_ACCESSKEY" \
 --location 'https://mobile-api.lambdatest.com/mobile-automation/api/v1/framework/builds/<YOUR_BUILD_ID>/logs/instrumentation'
 ```
-Replace `<YOUR_BUILD_ID>` with your actual build ID.
+Replace `` with your actual build ID.
 #### Sharded Builds
 For sharded builds, use the following curl command:
 
@@ -45,7 +45,7 @@ For sharded builds, use the following curl command:
 curl -u "YOUR_LAMBDATEST_USERNAME:YOUR_LAMBDATEST_ACCESSKEY" \
 --location 'https://mobile-api.lambdatest.com/mobile-automation/api/v1/framework/jobs/<YOUR_JOB_ID>/logs/instrumentation'
 ```
-Replace `<YOUR_JOB_ID>` with your actual job ID.
+Replace `` with your actual job ID.
 
 ### Device Logs
 
@@ -81,7 +81,7 @@ KEY|VALUE|DESCRIPTION
 --|--|--
 | video            | TYPE: BOOLEAN  DEFAULT: TRUE  `video= TRUE` OR `video = FALSE` | Video recording of the complete screen |
 
-Refer to our [Espresso testing documentation](https://www.testmuai.com/support/docs/getting-started-with-espresso-testing/#capabilities-supported) for more capabilities.
+Refer to our [Espresso testing documentation](/support/docs/getting-started-with-espresso-testing/#capabilities-supported) for more capabilities.
 
 >
 If you still have any questions for us, please feel free to let us know via our **24X7 Chat Portal** or mail us to support@testmuai.com

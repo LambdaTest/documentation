@@ -2,6 +2,41 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
+go to https://myapp.com and log in as admin\n  \u2713 PASSED (5 steps, 8.2s)\n\n> navigate to User Management and create a new user \"testuser@example.com\"\n  \u2713 PASSED (7 steps, 12.1s)\n\n> verify the new user appears in the users table\n  \u2713 PASSED (3 steps, 4.5s)"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Non-Interactive CLI Mode",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Shell",
+        "text": "kane-cli run \"Search for 'automation testing' on Google\" \\\n  --url https://google.com \\\n  --headless"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Mobile runs",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Shell",
+        "text": "# desktop (default): nothing changes for web runs\nkane-cli run \"Search for 'noise-cancelling headphones' on amazon.com\"\n\n# emulator (Android): install an .apk build and run against it\nkane-cli run \"Add the first item to the cart\" --target emulator --app ./builds/app-debug.apk\n\n# simulator (iOS): install a .zip build and run against it\nkane-cli run \"Sign in and open the account tab\" --target simulator --app ./builds/MyApp.zip"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "This separation lets you capture each independently",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Shell",
+        "text": "kane-cli run \"...\" > result.json 2> progress.log"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Add --agent to get structured NDJSON output designed for AI coding agents",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Shell",
+        "text": "kane-cli run \"Verify login page loads\" --url https://myapp.com --agent --headless"
+      }
+    ],
+    "dateModified": "2026-09-03T14:41:00+05:30"
+  }) }}
+/>
+
 Kane CLI has three modes. Choose based on who (or what) is running the test.
 
 | Mode | Command | Output | Best For |
@@ -90,13 +125,13 @@ Every run launched from the same TUI invocation shares one Chrome instance and o
 
 ```
 > go to https://myapp.com and log in as admin
-  ✓ PASSED (5 steps, 8.2s)
+✓ PASSED (5 steps, 8.2s)
 
 > navigate to User Management and create a new user "testuser@example.com"
-  ✓ PASSED (7 steps, 12.1s)
+✓ PASSED (7 steps, 12.1s)
 
 > verify the new user appears in the users table
-  ✓ PASSED (3 steps, 4.5s)
+✓ PASSED (3 steps, 4.5s)
 ```
 
 ### Interactive Follow-Ups
@@ -129,8 +164,8 @@ A graceful `/exit` runs the upload pipeline (if applicable) and prints any final
 
 ```bash
 kane-cli run "Search for 'automation testing' on Google" \
-  --url https://google.com \
-  --headless
+--url https://google.com \
+--headless
 ```
 
 This mode is best for shell scripts, CI/CD pipelines, and any scenario where the interactive TUI is not needed.
@@ -142,24 +177,24 @@ The customer-facing flags accepted by `kane-cli run`:
 | Flag | Description | Default |
 |------|-------------|---------|
 | `--headless` | Run Chrome in headless mode. | Off |
-| `--max-steps <n>` | Maximum agent steps. | `30` |
-| `--timeout <seconds>` | Kill the run after N seconds. | None |
-| `--url <url>` | Start URL for the run. Overrides the configured `default_url`; bare domains are normalized to `https://`. See [Default start URL](https://www.testmuai.com/support/docs/kane-cli-configuration/). | Config `default_url` |
+| `--max-steps ` | Maximum agent steps. | `30` |
+| `--timeout ` | Kill the run after N seconds. | None |
+| `--url ` | Start URL for the run. Overrides the configured `default_url`; bare domains are normalized to `https://`. See [Default start URL](/support/docs/kane-cli-configuration/). | Config `default_url` |
 | `--allow-missing-url` | Non-TTY only: proceed from the browser's current page instead of failing when no start URL resolves (a provided `--url` is still used). | Off |
-| `--cdp-endpoint <url>` | Connect to an existing Chrome via CDP. | None |
-| `--ws-endpoint <url>` | Connect to a Playwright WebSocket endpoint (e.g. TestmuAI `wss://`). | None |
-| `--global-context <file>` | Override the global context Markdown file. | `~/.testmuai/kaneai/global-memory.md` |
-| `--local-context <file>` | Override the local context Markdown file. | `<cwd>/.testmuai/context.md` |
-| `--variables <json>` | Inline variables JSON. | None |
-| `--variables-file <path>` | Load variables from a JSON file. | None |
-| `--session-context <json>` | Prior runs context JSON. | None |
-| `--username <user>` | Basic auth username (skip OAuth). | None |
-| `--access-key <key>` | Basic auth access key (skip OAuth). | None |
-| `--mode <name>` | Run mode: `action` (strict) or `testing` (lenient). | Config value, otherwise `testing` |
-| `--bug-detection <mode>` | Detect product bugs while authoring: `off`, `stop` (halt the run on a confirmed bug), or `continue` (record it and keep going). Overrides `config set-bug-detection`. See [Configuration](https://www.testmuai.com/support/docs/kane-cli-configuration/). | Config value, otherwise `off` |
+| `--cdp-endpoint ` | Connect to an existing Chrome via CDP. | None |
+| `--ws-endpoint ` | Connect to a Playwright WebSocket endpoint (e.g. TestmuAI `wss://`). | None |
+| `--global-context ` | Override the global context Markdown file. | `~/.testmuai/kaneai/global-memory.md` |
+| `--local-context ` | Override the local context Markdown file. | `/.testmuai/context.md` |
+| `--variables ` | Inline variables JSON. | None |
+| `--variables-file ` | Load variables from a JSON file. | None |
+| `--session-context ` | Prior runs context JSON. | None |
+| `--username ` | Basic auth username (skip OAuth). | None |
+| `--access-key ` | Basic auth access key (skip OAuth). | None |
+| `--mode ` | Run mode: `action` (strict) or `testing` (lenient). | Config value, otherwise `testing` |
+| `--bug-detection ` | Detect product bugs while authoring: `off`, `stop` (halt the run on a confirmed bug), or `continue` (record it and keep going). Overrides `config set-bug-detection`. See [Configuration](/support/docs/kane-cli-configuration/). | Config value, otherwise `off` |
 | `--agent` | Plain NDJSON output, no colors or UI. | Off |
 | `--code-export` | Generate code export after upload. | Off |
-| `--code-language <lang>` | Code export language (currently `python`). | `python` |
+| `--code-language ` | Code export language (currently `python`). | `python` |
 | `--skip-code-validation` | Skip post-codegen worker-side validation. | On |
 | `--no-skip-code-validation` | Force post-codegen worker-side validation. | Off |
 
@@ -173,11 +208,11 @@ Every `{{name}}` in the objective must have a value before the run starts. A nam
 
 `reason` is `value_missing` (the key exists in `file`, with no value) or `not_declared` (the key is in no file, and `suggested_file` is where to add it). Names an earlier step stores, and the `{{smart.*}}`, `{{environment.*}}`, `{{secrets.*}}` and `{{totp.*}}` namespaces, are never checked.
 
-For variables and context file behavior, see [Variables and context](https://www.testmuai.com/support/docs/kane-cli-variables-and-context/). For code export and the run mode toggle, see [Configuration](https://www.testmuai.com/support/docs/kane-cli-configuration/).
+For variables and context file behavior, see [Variables and context](/support/docs/kane-cli-variables-and-context/). For code export and the run mode toggle, see [Configuration](/support/docs/kane-cli-configuration/).
 
 ### Mobile runs
 
-By default a run targets the **desktop** browser (Chrome), so every example above is unchanged. On macOS Apple Silicon you can instead point a run at a virtual mobile device on this machine: an `emulator` (a virtual Android device) or a `simulator` (a virtual iOS device). Every mobile run needs an app under test. From any other machine, run a saved mobile suite on the cloud grid with [`testrun run --remote`](https://www.testmuai.com/support/docs/kane-cli-remote-execution/).
+By default a run targets the **desktop** browser (Chrome), so every example above is unchanged. On macOS Apple Silicon you can instead point a run at a virtual mobile device on this machine: an `emulator` (a virtual Android device) or a `simulator` (a virtual iOS device). Every mobile run needs an app under test. From any other machine, run a saved mobile suite on the cloud grid with [`testrun run --remote`](/support/docs/kane-cli-remote-execution/).
 
 ```bash
 # desktop (default): nothing changes for web runs
@@ -193,12 +228,12 @@ kane-cli run "Sign in and open the account tab" --target simulator --app ./build
 The mobile run flags:
 
 - `--target desktop|emulator|simulator`: which target to run against. Defaults to the saved session target, otherwise `desktop`.
-- `--device-name <name>` and `--os-version <version>`: pick a device as `kane-cli devices list --target emulator|simulator` prints it. A name needs a version, and a version on its own matches any device running it. In the TUI or an interactive terminal, omitting them opens a one-time picker and the choice is saved. In non-interactive runs a device must already be set, with the flags or with `kane-cli config set-device-name` and `kane-cli config set-os-version`, or the run exits with the fix spelled out.
-- `--app <path|APPid>`: the app under test, required for every mobile run. Pass a build (emulator: `.apk`, simulator: `.zip`) or an uploaded app id (`APP` followed by six or more digits), and `kane-cli apps list --target <kind>` lists yours. On the `desktop` target, the device flags and `--app` are ignored.
+- `--device-name ` and `--os-version `: pick a device as `kane-cli devices list --target emulator|simulator` prints it. A name needs a version, and a version on its own matches any device running it. In the TUI or an interactive terminal, omitting them opens a one-time picker and the choice is saved. In non-interactive runs a device must already be set, with the flags or with `kane-cli config set-device-name` and `kane-cli config set-os-version`, or the run exits with the fix spelled out.
+- `--app `: the app under test, required for every mobile run. Pass a build (emulator: `.apk`, simulator: `.zip`) or an uploaded app id (`APP` followed by six or more digits), and `kane-cli apps list --target ` lists yours. On the `desktop` target, the device flags and `--app` are ignored.
 
 In the interactive TUI, a first run offers a Desktop / Emulator / Simulator chooser, and you can switch targets at any time with `/mobile` and `/desktop`. Run `/doctor` to check mobile tooling and devices.
 
-For setup (Xcode or Android Studio, `kane-cli login`, and `kane-cli doctor --target emulator|simulator --install`) and the app formats each target accepts, see [Mobile testing](https://www.testmuai.com/support/docs/kane-cli-mobile/).
+For setup (Xcode or Android Studio, `kane-cli login`, and `kane-cli doctor --target emulator|simulator --install`) and the app formats each target accepts, see [Mobile testing](/support/docs/kane-cli-mobile/).
 
 ### Output Streams
 
@@ -249,13 +284,13 @@ Below the summary, Kane CLI prints any of the following links:
 | `TestCase` | The test case detail page in TestMu AI Test Manager |
 | `CodeExport` | The local directory containing generated code (when code export is enabled) |
 
-Modern terminals render these as clickable hyperlinks. For details on what each link leads to, see [Test Manager integration](https://www.testmuai.com/support/docs/kane-cli-tms-integration/).
+Modern terminals render these as clickable hyperlinks. For details on what each link leads to, see [Test Manager integration](/support/docs/kane-cli-tms-integration/).
 
-The run is also captured as a sealed [evidence pack](https://www.testmuai.com/support/docs/kane-cli-evidence/) — screenshots, per-step console/network logs, and failure records. In a terminal, kane-cli offers to open it in the browser viewer; in agent or non-interactive runs it prints a one-line `evidence: view locally with …` hint to stderr instead.
+The run is also captured as a sealed [evidence pack](/support/docs/kane-cli-evidence/) — screenshots, per-step console/network logs, and failure records. In a terminal, kane-cli offers to open it in the browser viewer; in agent or non-interactive runs it prints a one-line `evidence: view locally with …` hint to stderr instead.
 
 ### Feedback Prompt
 
-After the result and links print, Kane CLI prompts you to rate the session with thumbs up or thumbs down. Use the left and right arrow keys to choose, Enter to submit, or Esc to skip. See [Test Manager Integration](https://www.testmuai.com/support/docs/kane-cli-tms-integration/) for details.
+After the result and links print, Kane CLI prompts you to rate the session with thumbs up or thumbs down. Use the left and right arrow keys to choose, Enter to submit, or Esc to skip. See [Test Manager Integration](/support/docs/kane-cli-tms-integration/) for details.
 
 ## Agent Mode
 
@@ -273,6 +308,6 @@ With `--agent`:
 
 This mode is how Claude Code, Codex CLI, and Gemini CLI consume Kane CLI results. The agent reads the NDJSON stream, parses the final `run_end` event, and presents results to you.
 
-See [Agent Mode](https://www.testmuai.com/support/docs/kane-cli-agent-mode/) for the full event schema and parsing guide.
+See [Agent Mode](/support/docs/kane-cli-agent-mode/) for the full event schema and parsing guide.
 
 Always combine `--agent` with `--headless` in non-interactive environments to prevent display server errors.

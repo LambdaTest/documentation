@@ -49,7 +49,7 @@ Steps that include sub-actions - such as loops, conditionals, or JavaScript snip
 
 #### Auto-Heal Visibility
 
-When [Auto-Heal](https://www.testmuai.com/support/docs/kaneai-auto-heal/) recovers a step during execution, that step displays an **auto-heal indicator** icon next to its execution duration in the steps panel. This gives you clear, step-level visibility into exactly which steps were healed in a run, without digging through execution logs.
+When [Auto-Heal](/support/docs/kaneai-auto-heal/) recovers a step during execution, that step displays an **auto-heal indicator** icon next to its execution duration in the steps panel. This gives you clear, step-level visibility into exactly which steps were healed in a run, without digging through execution logs.
 
 #### Autoplay Steps
 
@@ -145,7 +145,7 @@ Anyone with an active shared link can view the test run instance (including the 
 When a test run executes with the **Evidence Reporting** mode, the run is sealed into an evidence pack: the steps, screenshots, logs, verdict, and AI failure analysis for every test instance. Opening the run shows the Evidence Report instead of the Classic view.
 
 **Which runs use Evidence Reporting**
-Evidence Reporting is available when every test case in the run is authored with **New Experience** and the run executes on **Chrome**. See [Evidence Reporting](https://www.testmuai.com/support/docs/kaneai-hyperexecute-test-run-execution/#evidence-reporting) to set up and start such a run.
+Evidence Reporting is available when every test case in the run is authored with **New Experience** and the run executes on **Chrome**. See [Evidence Reporting](/support/docs/kaneai-hyperexecute-test-run-execution/#evidence-reporting) to set up and start such a run.
 
 ### Open a Run's Evidence
 
@@ -166,7 +166,7 @@ The **Report** tab summarizes the whole run.
 - **Flaky**, **Always Failing**, **New Failures**, and **Anomalies** - Counts of tests that need a closer look.
 - **History** and **Stability** - Results and stability across runs of this test run.
 - **Failure Categories** - Failures grouped by category.
-- **Total Retries** and **Tests Auto Healed** - How many retries ran, and how many tests [Auto-Heal](https://www.testmuai.com/support/docs/kaneai-auto-heal/) recovered.
+- **Total Retries** and **Tests Auto Healed** - How many retries ran, and how many tests [Auto-Heal](/support/docs/kaneai-auto-heal/) recovered.
 
 Scroll down for **Visual Differences**, **Accessibility Issues**, and the **Browsers** and **OS** the run covered.
 
@@ -248,9 +248,9 @@ Anyone with the link can view the report without logging in, until the link expi
 
 ## Related Guides
 
-- [Execute Test Runs on HyperExecute](https://www.testmuai.com/support/docs/kaneai-hyperexecute-test-run-execution/) - Create and execute test runs
-- [Test Run Output](https://www.testmuai.com/support/docs/kaneai-test-run-output/) - Export the values and status used by each KaneAI test instance
-- [Evidence Reporting](https://www.testmuai.com/support/docs/kaneai-hyperexecute-test-run-execution/#evidence-reporting) - Run a test run with Evidence Reporting
-- [Sequential Test Runs](https://www.testmuai.com/support/docs/kaneai-sequential-test-runs/) - Run dependent test cases in order
-- [Test Run Configurations](https://www.testmuai.com/support/docs/test-runs-configurations/) - Manage browser and device configurations
-- [Scheduled Test Runs](https://www.testmuai.com/support/docs/kaneai-scheduled-test-runs/) - Automate test run scheduling
+- [Execute Test Runs on HyperExecute](/support/docs/kaneai-hyperexecute-test-run-execution/) - Create and execute test runs
+- [Test Run Output](/support/docs/kaneai-test-run-output/) - Export the values and status used by each KaneAI test instance
+- [Evidence Reporting](/support/docs/kaneai-hyperexecute-test-run-execution/#evidence-reporting) - Run a test run with Evidence Reporting
+- [Sequential Test Runs](/support/docs/kaneai-sequential-test-runs/) - Run dependent test cases in order
+- [Test Run Configurations](/support/docs/test-runs-configurations/) - Manage browser and device configurations
+- [Scheduled Test Runs](/support/docs/kaneai-scheduled-test-runs/) - Automate test run scheduling

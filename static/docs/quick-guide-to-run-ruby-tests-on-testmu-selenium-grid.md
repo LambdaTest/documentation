@@ -1,6 +1,15 @@
-# Quick Guide To Run Ruby Tests On TestMu AI Selenium Grid
+# How To Run Ruby Tests On Online Selenium Grid
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
+
+\"chrome\",        \n            :version =>   \"67.0\",        \n            :platform =>  \"win10\",\n            :name =>  \"LambdaTest ruby google search name\",\n            :build =>  \"LambdaTest ruby google search build\",     \n            :network =>  true,\n            :visual =>  true,\n            :video =>  true,\n            :console =>  true\n        } \n  \n        puts (caps)\n        # URL: https://{username}:{accessToken}@hub.lambdatest.com/wd/hub\n        @driver = Selenium::WebDriver.for(:remote,\n            :url => \"https://\"+username+\":\"+accessToken+\"@\"+gridUrl,\n            :desired_capabilities => caps)\n    end\n  \n    def test_Login\n        \"\"\"\n        Setup remote driver\n        Params\n        ----------\n        Execute test:  navigate google.com search LambdaTest\n        Result\n        -------\n        print title\n        \"\"\"\n        puts(\"Searching LambdaTest on google.com \")\n        sleep(15)\n        @driver.get(\"https://www.google.com/ncr\")\n        elem = @driver.find_element(:name, 'q')\n        elem.send_keys(\"LambdaTest.com\")\n        elem.submit()\n \n        puts(\"Printing title of current page :\"+@driver.title)\n    end\n    def teardown\n        \"\"\"\n        Quit selenium driver\n        \"\"\"\n        @driver.quit\n    end\nend"
+      }
+    ],
+    "dateModified": "2026-05-26T08:58:31+05:30"
+  }) }}
+/>
+
+# Quick Guide To Run Ruby Tests On TestMu AI Selenium Grid
 
 TestMu AI Selenium Automation Grid is a secure, scalable, and reliable [Selenium Grid](https://www.testmuai.com/blog/why-selenium-grid-is-ideal-for-automated-browser-testing/) on cloud that can help you run your Ruby automation scripts on 3000+ different browsers and operating system environments. The grid is specifically built for high performance and gives you not only a greater browser coverage but also an ability to run automation tests in parallel. This helps you reduce your automation test execution time significantly. This post will help you quickly get started with running Ruby test scripts on TestMu AI Selenium Grid.
 
@@ -35,78 +44,78 @@ require 'selenium-webdriver'
 require 'test/unit'
 
 class LtTest < Test::Unit::TestCase
-    """
-    LambdaTest selenium automation sample example
-    Configuration
-    ----------
-    username: Username can be found at automation dashboard
-    accessToken:  AccessToken can be generated from automation dashboard or profile section
+"""
+LambdaTest selenium automation sample example
+Configuration
+----------
+username: Username can be found at automation dashboard
+accessToken:  AccessToken can be generated from automation dashboard or profile section
 
-    Result
-    -------
-    Execute Ruby Automation Tests on LambdaTest Distributed Selenium Grid
-    """
+Result
+-------
+Execute Ruby Automation Tests on LambdaTest Distributed Selenium Grid
+"""
 
-    def setup
-        """
-        Setup remote driver
-        Params
-        ----------
-        platform : Supported platform - (Windows 10, Windows 8.1, Windows 8, Windows 7,  macOS High Sierra, macOS Sierra, OS X El Capitan, OS X Yosemite, OS X Mavericks)
-        browserName : Supported platform - (chrome, firefox, Internet Explorer, MicrosoftEdge)
-        version :  Supported list of version can be found at https://www.testmuai.com/capabilities-generator/
+def setup
+"""
+Setup remote driver
+Params
+----------
+platform : Supported platform - (Windows 10, Windows 8.1, Windows 8, Windows 7,  macOS High Sierra, macOS Sierra, OS X El Capitan, OS X Yosemite, OS X Mavericks)
+browserName : Supported platform - (chrome, firefox, Internet Explorer, MicrosoftEdge)
+version :  Supported list of version can be found at https://www.testmuai.com/capabilities-generator/
 
-        Result
-        -------
-        """
-        username= "{YOUR_LAMBDATEST_USERNAME}"
-        accessToken= "{YOUR_LAMBDATEST_ACCESS_KEY}"
-        gridUrl = "hub.lambdatest.com/wd/hub"
+Result
+-------
+"""
+username= "{YOUR_LAMBDATEST_USERNAME}"
+accessToken= "{YOUR_LAMBDATEST_ACCESS_KEY}"
+gridUrl = "hub.lambdatest.com/wd/hub"
 
-        caps = {
-            :browserName => "chrome",
-            :version =>   "67.0",
-            :platform =>  "win10",
-            :name =>  "LambdaTest ruby google search name",
-            :build =>  "LambdaTest ruby google search build",
-            :network =>  true,
-            :visual =>  true,
-            :video =>  true,
-            :console =>  true
-        }
+caps = {
+:browserName => "chrome",
+:version =>   "67.0",
+:platform =>  "win10",
+:name =>  "LambdaTest ruby google search name",
+:build =>  "LambdaTest ruby google search build",
+:network =>  true,
+:visual =>  true,
+:video =>  true,
+:console =>  true
+}
 
-        puts (caps)
-        # URL: https://{username}:{accessToken}@hub.lambdatest.com/wd/hub
-        @driver = Selenium::WebDriver.for(:remote,
-            :url => "https://"+username+":"+accessToken+"@"+gridUrl,
-            :desired_capabilities => caps)
-    end
+puts (caps)
+# URL: https://{username}:{accessToken}@hub.lambdatest.com/wd/hub
+@driver = Selenium::WebDriver.for(:remote,
+:url => "https://"+username+":"+accessToken+"@"+gridUrl,
+:desired_capabilities => caps)
+end
 
-    def test_Login
-        """
-        Setup remote driver
-        Params
-        ----------
-        Execute test:  navigate google.com search LambdaTest
-        Result
-        -------
-        print title
-        """
-        puts("Searching LambdaTest on google.com ")
-        sleep(15)
-        @driver.get("https://www.google.com/ncr")
-        elem = @driver.find_element(:name, 'q')
-        elem.send_keys("LambdaTest.com")
-        elem.submit()
+def test_Login
+"""
+Setup remote driver
+Params
+----------
+Execute test:  navigate google.com search LambdaTest
+Result
+-------
+print title
+"""
+puts("Searching LambdaTest on google.com ")
+sleep(15)
+@driver.get("https://www.google.com/ncr")
+elem = @driver.find_element(:name, 'q')
+elem.send_keys("LambdaTest.com")
+elem.submit()
 
-        puts("Printing title of current page :"+@driver.title)
-    end
-    def teardown
-        """
-        Quit selenium driver
-        """
-        @driver.quit
-    end
+puts("Printing title of current page :"+@driver.title)
+end
+def teardown
+"""
+Quit selenium driver
+"""
+@driver.quit
+end
 end
 ```
 

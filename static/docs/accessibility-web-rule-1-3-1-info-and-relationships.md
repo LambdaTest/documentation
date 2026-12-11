@@ -18,10 +18,10 @@ Screen-reader users navigate by structure: headings, lists, and landmarks act as
 
 ## Common failure patterns
 
-- text styled to look like a heading but using `<div>` or `<span>` instead of `<h1>`–`<h6>`
-- data presented in a grid layout but not using `<table>`, `<th>`, and `<td>`
-- form fields grouped visually but missing `<fieldset>` and `<legend>`
-- navigation and content areas without landmark roles (`<nav>`, `<main>`, `<aside>`)
+- text styled to look like a heading but using `` or `` instead of ``–``
+- data presented in a grid layout but not using ``, ``, and ``
+- form fields grouped visually but missing `` and ``
+- navigation and content areas without landmark roles (``, ``, ``)
 
 ## Remediation guidance
 
@@ -32,5 +32,5 @@ Screen-reader users navigate by structure: headings, lists, and landmarks act as
 
 ## Related docs
 
-- [Web Rule Repository](https://www.testmuai.com/support/docs/accessibility-web-rule-repository/)
-- [Accessibility Issue Remediation Guide](https://www.testmuai.com/support/docs/accessibility-issue-remediation-guide/)
+- [Web Rule Repository](/support/docs/accessibility-web-rule-repository/)
+- [Accessibility Issue Remediation Guide](/support/docs/accessibility-issue-remediation-guide/)

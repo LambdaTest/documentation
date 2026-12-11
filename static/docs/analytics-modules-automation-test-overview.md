@@ -49,7 +49,7 @@ The Test Summary widget supports unique instance calculation, which consolidates
 
 **Example**: If a test fails initially but passes on retry, with the option unchecked, it shows as "Passed" in the summary. With the option checked, both the failed and passed executions appear separately.
 
-For a comprehensive guide on how unique instances and retry attempts are detected, including step-by-step examples, see [Unique Test Instances and Intelligent Retry Detection](https://www.testmuai.com/support/docs/analytics-unique-instances-retry-detection/).
+For a comprehensive guide on how unique instances and retry attempts are detected, including step-by-step examples, see [Unique Test Instances and Intelligent Retry Detection](/support/docs/analytics-unique-instances-retry-detection/).
 
 ## Test Browser Distribution
 

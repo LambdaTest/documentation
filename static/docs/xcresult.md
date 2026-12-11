@@ -18,7 +18,7 @@ On TestMu AI, you can now **generate and download `.xcresult` bundles** for your
 
 To begin testing, you need to upload both your iOS application (.ipa) file and your XCUI test suite (.ipa) file to TestMu AI. These files are required before executing tests.
 
-Detailed upload steps are available here: [Getting Started with XCUI Testing – Running Your First Test](https://www.testmuai.com/support/docs/getting-started-with-xcuitest/#running-your-first-test-a-step-by-step-guide)
+Detailed upload steps are available here: [Getting Started with XCUI Testing – Running Your First Test](/support/docs/getting-started-with-xcuitest/#running-your-first-test-a-step-by-step-guide)
 
 ### Step 2: Execute Your Tests with Result Bundles
 
@@ -41,16 +41,16 @@ curl --location --request POST 'https://mobile-api.lambdatest.com/framework/v1/x
 --header 'Authorization: Basic BASIC_AUTH_TOKEN' \
 --header 'Content-Type: application/json' \
 --data-raw '{
-  "app" : "APP_ID",
-  "testSuite": "TEST_SUITE_ID",
-  "device" :  ["iPhone 11-14"],
-  "video" : true,
-  "queueTimeout": 10800,
-  "idleTimeout": 150,
-  "devicelog": true,
-  "network": false,
-  "build" : "Proverbial-XCUITest",
-  "enableResultBundle": true
+"app" : "APP_ID",
+"testSuite": "TEST_SUITE_ID",
+"device" :  ["iPhone 11-14"],
+"video" : true,
+"queueTimeout": 10800,
+"idleTimeout": 150,
+"devicelog": true,
+"network": false,
+"build" : "Proverbial-XCUITest",
+"enableResultBundle": true
 }'
 ```
 
@@ -59,16 +59,16 @@ curl --location --request POST "https://mobile-api.lambdatest.com/framework/v1/x
 --header "Authorization: Basic BASIC_AUTH_TOKEN" \
 --header "Content-Type: application/json" \
 --data-raw "{
-  "app" : "APP_ID",
-  "testSuite": "TEST_SUITE_ID",
-  "device" :  ["iPhone 11-14"],
-  "video" : true,
-  "queueTimeout": 10800,
-  "idleTimeout": 150,
-  "devicelog": true,
-  "network": false,
-  "build" : "Proverbial-XCUITest",
-  "enableResultBundle": true
+"app" : "APP_ID",
+"testSuite": "TEST_SUITE_ID",
+"device" :  ["iPhone 11-14"],
+"video" : true,
+"queueTimeout": 10800,
+"idleTimeout": 150,
+"devicelog": true,
+"network": false,
+"build" : "Proverbial-XCUITest",
+"enableResultBundle": true
 }"
 ```
 
@@ -76,7 +76,7 @@ curl --location --request POST "https://mobile-api.lambdatest.com/framework/v1/x
 
 Result bundles are generated at the Build level. To download the `.xcresult` bundle for a specific session, use the following GET endpoint:
 
-- In case of sharding, each shard execution is treated as a separate shards and generates its own `.xcresult` bundle. You will need to retrieve each shard's bundle individually. For more information, see [Sharding in HyperExecute](https://www.testmuai.com/support/docs/sharding-rd-hyperexec/).
+- In case of sharding, each shard execution is treated as a separate shards and generates its own `.xcresult` bundle. You will need to retrieve each shard's bundle individually. For more information, see [Sharding in HyperExecute](/support/docs/sharding-rd-hyperexec/).
 - To view the `.xcresult` for a specific shard, you must pass the `shard:shardId` as a query parameter in your request.
 
 ```
@@ -93,7 +93,7 @@ Example cURL command to download the result bundle:
 --output xcui-result-bundle.zip`}
 
 You will need your **BASIC_AUTH_TOKEN** (Base64 encoded `username:accesskey`) in the request header.
-If you’re unsure how to generate it, follow the instructions here: [Executing the Test](https://www.testmuai.com/support/docs/getting-started-with-xcuitest/#step-3-executing-the-test).
+If you’re unsure how to generate it, follow the instructions here: [Executing the Test](/support/docs/getting-started-with-xcuitest/#step-3-executing-the-test).
 
 The response is a binary ZIP file containing the `.xcresult` bundle, which you can unzip and open directly in Xcode for detailed analysis.
 

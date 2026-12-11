@@ -6,7 +6,7 @@ Large test repositories accumulate duplicates over time, exact copies created by
 
 TestMu AI Test Manager includes an AI-powered duplicate scan that reads your existing test cases, groups them into duplicate sets, and scores every match. You review each set, compare test cases side by side, and delete the ones you no longer need.
 
-This is different from the [Smart Context: Memory Layer](https://www.testmuai.com/support/docs/generate-test-cases-with-ai/#smart-context-memory-layer), which prevents duplicates from being created during AI generation. The duplicate scan finds duplicates that already exist in your repository.
+This is different from the [Smart Context: Memory Layer](/support/docs/generate-test-cases-with-ai/#smart-context-memory-layer), which prevents duplicates from being created during AI generation. The duplicate scan finds duplicates that already exist in your repository.
 
 ## How duplicate detection works
 
@@ -148,8 +148,8 @@ Deletion is permanent. Deleted test cases cannot be restored. Review your marked
 
 | Topic | Doc |
 |---|---|
-| Preventing duplicates during AI generation | [Generate Test Cases with AI](https://www.testmuai.com/support/docs/generate-test-cases-with-ai/) |
-| Reorganizing test cases across folders and projects | [Copy and Move Test Cases](https://www.testmuai.com/support/docs/copy-and-move-support-for-test-cases/) |
-| Tracking changes to a test case over time | [Test Case Versioning](https://www.testmuai.com/support/docs/test-case-versioning/) |
-| Creating and editing test cases | [Create and Manage Test Cases](https://www.testmuai.com/support/docs/manual-test-case-creation/) |
-| How credits are consumed across AI features | [Credits Management](https://www.testmuai.com/support/docs/credits-management/) |
+| Preventing duplicates during AI generation | [Generate Test Cases with AI](/support/docs/generate-test-cases-with-ai/) |
+| Reorganizing test cases across folders and projects | [Copy and Move Test Cases](/support/docs/copy-and-move-support-for-test-cases/) |
+| Tracking changes to a test case over time | [Test Case Versioning](/support/docs/test-case-versioning/) |
+| Creating and editing test cases | [Create and Manage Test Cases](/support/docs/manual-test-case-creation/) |
+| How credits are consumed across AI features | [Credits Management](/support/docs/credits-management/) |

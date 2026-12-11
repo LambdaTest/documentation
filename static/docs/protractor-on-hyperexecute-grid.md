@@ -8,8 +8,8 @@ HyperExecute is an AI Native Test Orchestration Cloud Platform that empowers you
 
 This guide details how to execute your **Protractor** framework tests on **HyperExecute** via two different methods:
 
-- [**Using Local System**](https://www.testmuai.com/support/docs/protractor-on-hyperexecute-grid/#1-testing-using-local-system) - You can use your own local machine to execute tests.
-- [**Using Gitpod Platform**](https://www.testmuai.com/support/docs/protractor-on-hyperexecute-grid/#2-testing-using-gitpod) -  Execute tests using GitPod. (Requires a [Gitpod](https://gitpod.io/login/) account)
+- [**Using Local System**](/support/docs/protractor-on-hyperexecute-grid/#1-testing-using-local-system) - You can use your own local machine to execute tests.
+- [**Using Gitpod Platform**](/support/docs/protractor-on-hyperexecute-grid/#2-testing-using-gitpod) -  Execute tests using GitPod. (Requires a [Gitpod](https://gitpod.io/login/) account)
 
 ## 1. Testing Using Local System
 
@@ -19,10 +19,10 @@ Follow the step-by-step guide to execute your test on HyperExecute.
 
 To run the Tests on HyperExecute from your Local System, you are required:
 
-- Your TestMu AI [Username and Access key](https://www.testmuai.com/support/docs/hyperexecute-how-to-get-my-username-and-access-key/)
-- [HyperExecute YAML](https://www.testmuai.com/support/docs/hyperexecute-yaml-version0.2/) file which contains all the necessary instructions.
-- [HyperExecute CLI](https://www.testmuai.com/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/) in order to initiate a test execution Job .
-- Setup the [Environmental Variable](https://www.testmuai.com/support/docs/hyperexecute-environment-variable-setup/)
+- Your TestMu AI [Username and Access key](/support/docs/hyperexecute-how-to-get-my-username-and-access-key/)
+- [HyperExecute YAML](/support/docs/hyperexecute-yaml-version0.2/) file which contains all the necessary instructions.
+- [HyperExecute CLI](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/) in order to initiate a test execution Job .
+- Setup the [Environmental Variable](/support/docs/hyperexecute-environment-variable-setup/)
 
 ### Step 1: Configure Your Test Suite
 
@@ -42,10 +42,10 @@ Configure the desired capabilities based on your test requirements. For example:
 
 ```bash
 capabilities = {
-  build: 'protractor-LambdaTest-Single',
-  browserName: 'chrome',
-  version:'latest',
-  platform: 'Windows 10',
+build: 'protractor-LambdaTest-Single',
+browserName: 'chrome',
+version:'latest',
+platform: 'Windows 10',
 },
 ```
 
@@ -87,7 +87,7 @@ In this sample YAML file, we have mentioned:
 
 - **version** of the YAML file
 - **Timeouts** for executing your project
-- **Mode of execution** is [Autosplit](https://www.testmuai.com/support/docs/hyperexecute-auto-split-strategy/). You can also opt for [Matrix](https://www.testmuai.com/support/docs/hyperexecute-matrix-multiplexing-strategy/) or [Hybrid](https://www.testmuai.com/support/docs/hyperexecute-hybrid-strategy/) mode.
+- **Mode of execution** is [Autosplit](/support/docs/hyperexecute-auto-split-strategy/). You can also opt for [Matrix](/support/docs/hyperexecute-matrix-multiplexing-strategy/) or [Hybrid](/support/docs/hyperexecute-hybrid-strategy/) mode.
 - **Pre and Post** commands
 - **Reports and Artefacts** that will be generated after the completion of tests
 - and other necessary YAML Parameters
@@ -109,30 +109,30 @@ concurrency: 2
 
 cacheKey: '{{ checksum "package-lock.json" }}'
 cacheDirectories:
-  - node_modules
+- node_modules
 
 pre:
-  - npm install -g protractor
-  - npm install
+- npm install -g protractor
+- npm install
 
 mergeArtifacts: true
 
 uploadArtefacts:
-  - name: Reports
-    path:
-      - ProtractorTestReport.html
-      - xmlresults.xml
+- name: Reports
+path:
+- ProtractorTestReport.html
+- xmlresults.xml
 
 report: true
 partialReports:
-    type: json
-    location: /
-    frameworkName: extent
+type: json
+location: /
+frameworkName: extent
 
 testDiscovery:
-  type: raw
-  mode: remote
-  command: grep -nri 'describe' specs -ir --include=*.js | sed 's/:.*//'
+type: raw
+mode: remote
+command: grep -nri 'describe' specs -ir --include=*.js | sed 's/:.*//'
 testRunnerCommand: protractor conf/single.conf.js --specs=$test --browser=chrome
 
 jobLabel: [selenium-protractor, linux, autosplit]
@@ -158,7 +158,7 @@ Visit the [HyperExecute Dashboard](https://www.testmuai.com/login/?redirectTo=ht
 
 ### Step 6: Download Artifacts and Reports
 
-HyperExecute also facilitates the provision to download the [Artifacts](https://www.testmuai.com/support/docs/hyperexecute-artifacts/) and [Reports](https://www.testmuai.com/support/docs/hyperexecute-reports/) on your local machine. Click on the corresponding button to download your generated artifacts and reports.
+HyperExecute also facilitates the provision to download the [Artifacts](/support/docs/hyperexecute-artifacts/) and [Reports](/support/docs/hyperexecute-reports/) on your local machine. Click on the corresponding button to download your generated artifacts and reports.
 
 ## 2. Testing Using Gitpod
 
@@ -172,11 +172,11 @@ Follow the below steps to run Test using Gitpod:
 
 **Step 3:** Choose your preferred editor (we recommend VS Code Editor)
 
-**Step 4:**  As you are running a sample project, Fetching of the Test Scripts, [HyperExecute YAML](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/), [HyperExecute CLI](https://www.testmuai.com/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/) and Triggering your tests using the `Execution Command` will be automated.
+**Step 4:**  As you are running a sample project, Fetching of the Test Scripts, [HyperExecute YAML](/support/docs/deep-dive-into-hyperexecute-yaml/), [HyperExecute CLI](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/) and Triggering your tests using the `Execution Command` will be automated.
 
 **Step 5:**  Once you see the `Job Link` in the logs, you can visit the [HyperExecute dashboard](https://www.testmuai.com/login/?redirectTo=https://hyperexecute.lambdatest.com/hyperexecute) to see the tests getting executed.
 
-You can also implement [Secret Keys](https://www.testmuai.com/support/docs/hyperexecute-how-to-save-and-manage-secrets/) in your YAML file.
+You can also implement [Secret Keys](/support/docs/hyperexecute-how-to-save-and-manage-secrets/) in your YAML file.
 
 ## Navigation in Automation Dashboard
 
@@ -199,8 +199,8 @@ The protractor-skill package includes:
 protractor-skill/
 ├── SKILL.md
 └── reference/
-    ├── playbook.md
-    └── advanced-patterns.md
+├── playbook.md
+└── advanced-patterns.md
 ```
 
 It provides structured guidance for:

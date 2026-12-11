@@ -2,7 +2,7 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-App performance is a critical factor for user satisfaction and adoption. While automated profiling through [Appium tests](https://www.testmuai.com/support/docs/appium-app-performance-analytics/) provides insights during CI/CD pipelines, there are times when you need to manually interact with your app and observe its performance in real-time. TestMu AI's Manual App Profiling feature enables you to profile your app's performance during live manual testing sessions on real devices, giving you instant visibility into CPU, memory, disk, network, and more as you interact with the app.
+App performance is a critical factor for user satisfaction and adoption. While automated profiling through [Appium tests](/support/docs/appium-app-performance-analytics/) provides insights during CI/CD pipelines, there are times when you need to manually interact with your app and observe its performance in real-time. TestMu AI's Manual App Profiling feature enables you to profile your app's performance during live manual testing sessions on real devices, giving you instant visibility into CPU, memory, disk, network, and more as you interact with the app.
 
 You can enable App Profiling from the App Live session toolbar before starting your session. Simply toggle the **Advance App Profiling** option, and profiling will begin capturing metrics as soon as your session starts.
 
@@ -26,7 +26,7 @@ Manual App Profiling is currently in **Beta**. To use this feature, get it enabl
 
 **Step 5:** When done, click **Stop Profiling** to see a summary of captured metrics. Use **View Detailed Report** to navigate to the dashboard for in-depth analysis.
 
-**Step 6:** End the session through the **Session Details** modal (set the test name, status, remark, and tags). Once the session is created, it appears in the **[Manual Tests Sessions Dashboard](https://www.testmuai.com/support/docs/manual-tests-dashboard/)** under the **Real Devices** product, where you and your team can locate it using the dashboard filters. See [Ending a Session](https://www.testmuai.com/support/docs/manual-tests-dashboard/#ending-a-session) for details.
+**Step 6:** End the session through the **Session Details** modal (set the test name, status, remark, and tags). Once the session is created, it appears in the **[Manual Tests Sessions Dashboard](/support/docs/manual-tests-dashboard/)** under the **Real Devices** product, where you and your team can locate it using the dashboard filters. See [Ending a Session](/support/docs/manual-tests-dashboard/#ending-a-session) for details.
 
 ## Basic Summary
 
@@ -71,11 +71,6 @@ The Disk Usage metric provides insights into how much disk space is being utiliz
 
 - **System Disk (MB):** Indicates the total amount of disk space used by the entire system, including the operating system and other background processes, displayed in megabytes (MB).
 - **App Disk (MB):** Shows the disk space specifically consumed by your application (App Under Test) during the session, helping you track how much space your app is utilizing and whether it might cause storage-related issues.
-
-The disk read and disk write metrics in Advanced App Profiling are being rolled out gradually. Once Advanced App Profiling is enabled for your organization, contact support to enable these metrics.
-
-- **iOS:** Disk read and disk write metrics are available by default.
-- **Android:** Your app must be debuggable (`debuggable="true"`) to enable these metrics.
 
 ### 4. Rendering (Frame Rate)
 Smooth rendering directly affects how responsive your app feels to users. Rendering performance is a typical performance issue that any app faces. It is measured at different stages in the app's lifecycle to ensure that users do not have a bad experience with the app.
@@ -148,7 +143,7 @@ When starting profiling, you can optionally enable:
 
 ## Viewing Profiling Results
 
-After profiling is complete and you end the session, the session is created and stored on the **[Manual Tests Sessions Dashboard](https://www.testmuai.com/support/docs/manual-tests-dashboard/)** under the **Real Devices** product. Navigate there to:
+After profiling is complete and you end the session, the session is created and stored on the **[Manual Tests Sessions Dashboard](/support/docs/manual-tests-dashboard/)** under the **Real Devices** product. Navigate there to:
 
 - Locate your session using the dashboard filters: **Date**, **OS**, **Status**, **Session Type**, **Users**, and **Tags**
 - View profiling summary cards with all captured metrics
@@ -156,7 +151,7 @@ After profiling is complete and you end the session, the session is created and 
 - Analyze network logs (HAR viewer) and device logs
 - Compare profiling segments across different user flows
 
-For more details on navigating the dashboard, see the [Manual Tests Sessions Dashboard](https://www.testmuai.com/support/docs/manual-tests-dashboard/) documentation.
+For more details on navigating the dashboard, see the [Manual Tests Sessions Dashboard](/support/docs/manual-tests-dashboard/) documentation.
 
 ## Platform Availability
 

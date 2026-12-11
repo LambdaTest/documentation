@@ -20,8 +20,8 @@ Voiceflow brings the logic while a telephony provider brings the number and audi
 
 Voiceflow is chat-first, with phone available through a telephony provider:
 
-- **Chat** covers text conversations through the web chat widget or a custom channel, which is Voiceflow's native surface. Upload the supporting docs and knowledge base the agent answers from to generate scenarios, then create the endpoint profile using the Dialog API. It catches reasoning, tool call, and grounding failures. Setup: [chat agent testing](https://www.testmuai.com/support/docs/chat-agent/).
-- **Phone** covers callers who arrive through a Twilio or Vonage number pointed at the agent. Paste the agent's prompt or import the flow to generate scenarios. It covers DTMF entry, transfers, and carrier latency, and the speech layer belongs to the telephony provider rather than Voiceflow. Setup: [phone agent testing](https://www.testmuai.com/support/docs/phone-agent/).
+- **Chat** covers text conversations through the web chat widget or a custom channel, which is Voiceflow's native surface. Upload the supporting docs and knowledge base the agent answers from to generate scenarios, then create the endpoint profile using the Dialog API. It catches reasoning, tool call, and grounding failures. Setup: [chat agent testing](/support/docs/chat-agent/).
+- **Phone** covers callers who arrive through a Twilio or Vonage number pointed at the agent. Paste the agent's prompt or import the flow to generate scenarios. It covers DTMF entry, transfers, and carrier latency, and the speech layer belongs to the telephony provider rather than Voiceflow. Setup: [phone agent testing](/support/docs/phone-agent/).
 
 ## Why does a Voiceflow test break?
 
@@ -34,5 +34,5 @@ Common failure modes to watch for:
 
 ## Related TestMu AI Guides
 
-- [Chat agent testing](https://www.testmuai.com/support/docs/chat-agent/)
-- [Phone agent testing](https://www.testmuai.com/support/docs/phone-agent/)
+- [Chat agent testing](/support/docs/chat-agent/)
+- [Phone agent testing](/support/docs/phone-agent/)

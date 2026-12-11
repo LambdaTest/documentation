@@ -31,7 +31,7 @@ These prerequisites are for a Phone Caller agent. An IVR agent needs no Amazon Q
 
 ### In TestMu AI
 
-- A Phone Caller agent with the call type **Inbound (Bot receives calls)**, with the Amazon Connect phone number added on its **Phone Numbers** tab. See [Test an Inbound Phone Agent](https://www.testmuai.com/support/docs/phone-agent/#test-an-inbound-phone-agent-pre-analysis).
+- A Phone Caller agent with the call type **Inbound (Bot receives calls)**, with the Amazon Connect phone number added on its **Phone Numbers** tab. See [Test an Inbound Phone Agent](/support/docs/phone-agent/#test-an-inbound-phone-agent-pre-analysis).
 
 AWS access keys are secrets. Enter them only in the integration form, never in a scenario, prompt, test data file, or source code.
 
@@ -73,7 +73,7 @@ Open a scenario and, in the scenario editor, select each tool from the imported 
 
 ## Run a Test and Read the Tool Calls
 
-Start with one short scenario and one expected tool in a small suite, to confirm that the call reaches the right AI agent and the tool check works. Then run your suites as for any [inbound phone agent](https://www.testmuai.com/support/docs/phone-agent/#test-an-inbound-phone-agent-pre-analysis).
+Start with one short scenario and one expected tool in a small suite, to confirm that the call reaches the right AI agent and the tool check works. Then run your suites as for any [inbound phone agent](/support/docs/phone-agent/#test-an-inbound-phone-agent-pre-analysis).
 
 The transcript, recording, and grading are ready as soon as a call ends. The tool calls take up to a minute longer, because Amazon Connect makes a call searchable only once it ends, and TestMu AI reads the tool calls after that.
 
@@ -118,27 +118,27 @@ The integration never writes to your Connect instance. These are the only permis
 
 ```json
 {
-  "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Sid": "ConnectRead",
-      "Effect": "Allow",
-      "Action": [
-        "connect:ListPhoneNumbersV2",
-        "connect:ListContactFlows",
-        "connect:DescribeContactFlow",
-        "connect:DescribeContactFlowModule",
-        "connect:SearchContacts",
-        "connect:DescribeContact",
-        "connect:ListIntegrationAssociations"
-      ],
-      "Resource": [
-        "arn:aws:connect:REGION:ACCOUNT_ID:instance/INSTANCE_ID",
-        "arn:aws:connect:REGION:ACCOUNT_ID:instance/INSTANCE_ID/*",
-        "arn:aws:connect:REGION:ACCOUNT_ID:phone-number/*"
-      ]
-    }
-  ]
+"Version": "2012-10-17",
+"Statement": [
+{
+"Sid": "ConnectRead",
+"Effect": "Allow",
+"Action": [
+"connect:ListPhoneNumbersV2",
+"connect:ListContactFlows",
+"connect:DescribeContactFlow",
+"connect:DescribeContactFlowModule",
+"connect:SearchContacts",
+"connect:DescribeContact",
+"connect:ListIntegrationAssociations"
+],
+"Resource": [
+"arn:aws:connect:REGION:ACCOUNT_ID:instance/INSTANCE_ID",
+"arn:aws:connect:REGION:ACCOUNT_ID:instance/INSTANCE_ID/*",
+"arn:aws:connect:REGION:ACCOUNT_ID:phone-number/*"
+]
+}
+]
 }
 ```
 
@@ -148,7 +148,7 @@ The integration never writes to your Connect instance. These are the only permis
 
 **In TestMu AI:**
 
-- An agent of type **IVR**. The import and the Connect panel appear only for this agent type. See [IVR Agent Testing](https://www.testmuai.com/support/docs/ivr-agent/).
+- An agent of type **IVR**. The import and the Connect panel appear only for this agent type. See [IVR Agent Testing](/support/docs/ivr-agent/).
 - The Connect phone number added on the agent's **Phone Numbers** tab, so test calls have a number to dial.
 
 AWS access keys are secrets. Enter them only in the Amazon Connect integration form, where they are stored as HyperExecute secrets scoped to this agent. Never put them in a scenario, prompt, test data file, or source code.
@@ -262,10 +262,10 @@ An empty **Captured by the IVR** list is normal. Only values a flow writes with 
 
 - **The contact flow is part of the call.** Queue routing, hold, and transfer to a representative are part of what callers experience, so build scenarios that reach them.
 - **Contact attributes.** Contact attributes carry state between the contact flow and the agent, so a value set in one place and read in another is a real failure point.
-- **Amazon Lex bots.** If your contact flow uses an Amazon Lex bot instead of an AI agent, there is no AI agent to connect on a Phone Caller agent. Test the number as a [phone caller agent](https://www.testmuai.com/support/docs/phone-agent/), and see how to [test Amazon Lex bots](https://www.testmuai.com/support/docs/test-amazon-lex-bots/) for the bot itself. To test the contact flow's keypad menus, create an IVR agent and import the flow, as described in [Amazon Connect for IVR Agents](#amazon-connect-for-ivr-agents).
+- **Amazon Lex bots.** If your contact flow uses an Amazon Lex bot instead of an AI agent, there is no AI agent to connect on a Phone Caller agent. Test the number as a [phone caller agent](/support/docs/phone-agent/), and see how to [test Amazon Lex bots](/support/docs/test-amazon-lex-bots/) for the bot itself. To test the contact flow's keypad menus, create an IVR agent and import the flow, as described in [Amazon Connect for IVR Agents](#amazon-connect-for-ivr-agents).
 
 ## Other Integrations
 
-- **Phone Caller agents:** [Cartesia](https://www.testmuai.com/support/docs/test-cartesia-agents/), [ElevenLabs](https://www.testmuai.com/support/docs/test-elevenlabs-agents/), [Retell](https://www.testmuai.com/support/docs/test-retell-agents/), [Vapi](https://www.testmuai.com/support/docs/test-vapi-agents/), and [Salesforce Agentforce](https://www.testmuai.com/support/docs/test-agentforce-agents/).
-- **Voice agents:** [Deepgram Voice Agent](https://www.testmuai.com/support/docs/test-deepgram-voice-agents/).
-- See [Phone Agent Testing](https://www.testmuai.com/support/docs/phone-agent/) for everything else a phone test covers.
+- **Phone Caller agents:** [Cartesia](/support/docs/test-cartesia-agents/), [ElevenLabs](/support/docs/test-elevenlabs-agents/), [Retell](/support/docs/test-retell-agents/), [Vapi](/support/docs/test-vapi-agents/), and [Salesforce Agentforce](/support/docs/test-agentforce-agents/).
+- **Voice agents:** [Deepgram Voice Agent](/support/docs/test-deepgram-voice-agents/).
+- See [Phone Agent Testing](/support/docs/phone-agent/) for everything else a phone test covers.

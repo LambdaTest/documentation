@@ -97,7 +97,7 @@ The cursor decides which branch a new step belongs to. Inside an If / Else‑If 
 | After **End if** | Yes | Outside the block, below it |
 | On a condition row | No | The cursor snaps to the nearest valid position |
 
-For the full set of cursor rules, see [Cursor in conditional blocks](https://www.testmuai.com/support/docs/kaneai-authoring-session/#cursor-in-conditional-blocks).
+For the full set of cursor rules, see [Cursor in conditional blocks](/support/docs/kaneai-authoring-session/#cursor-in-conditional-blocks).
 
 ### Step 4: Add Else‑If Branches
 
@@ -146,7 +146,7 @@ A conditional block executes as a single unit. You can insert a step anywhere in
 - If a run targets a step that turns out to be in a non‑matching branch at runtime, execution stops at the end of the block and you are told *Target step was in a non-matching branch*.
 - If a step errors while the block runs, the session pauses with the Error flag and everything after the errored step is blocked until it is resolved.
 
-See [Blocks run as a unit](https://www.testmuai.com/support/docs/kaneai-authoring-session/#blocks-run-as-a-unit) for how this compares with While loops, generative instructions, and modules.
+See [Blocks run as a unit](/support/docs/kaneai-authoring-session/#blocks-run-as-a-unit) for how this compares with While loops, generative instructions, and modules.
 
 ## Limitations
 
@@ -163,7 +163,7 @@ Yes. On a conditional block that already exists in your test, you can add Else�
 
 ### Can I run a single step inside a branch?
 
-No. Conditional blocks execute as a whole through the **Run block** control on the block header. If you add a step inside a branch, run the block to verify it — the condition is evaluated and the matching branch runs in real context. Steps inside a [module](https://www.testmuai.com/support/docs/kane-ai-modules/) are the exception and do run individually.
+No. Conditional blocks execute as a whole through the **Run block** control on the block header. If you add a step inside a branch, run the block to verify it — the condition is evaluated and the matching branch runs in real context. Steps inside a [module](/support/docs/kane-ai-modules/) are the exception and do run individually.
 
 ### How many Else‑If branches can I add?
 

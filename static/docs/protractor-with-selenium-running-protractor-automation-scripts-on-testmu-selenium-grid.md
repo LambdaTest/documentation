@@ -5,7 +5,7 @@
 Run Protractor tests on the TestMu AI cloud grid. This guide covers setup, running a sample test, configuring capabilities, and testing locally hosted pages.
 
 **Deprecated Framework**
-Protractor reached end-of-life in August 2023. Consider migrating to [Playwright](https://www.testmuai.com/support/docs/playwright-testing/) or [WebDriverIO](https://www.testmuai.com/support/docs/javascript-with-selenium-running-javascript-automation-scripts-on-testmu-selenium-grid/?framework=webdriverio). This guide is maintained for existing users.
+Protractor reached end-of-life in August 2023. Consider migrating to [Playwright](/support/docs/playwright-testing/) or [WebDriverIO](/support/docs/javascript-with-selenium-running-javascript-automation-scripts-on-testmu-selenium-grid/?framework=webdriverio). This guide is maintained for existing users.
 
 **Sample repo**
 All the code used in this guide is available in the sample repository.
@@ -52,10 +52,10 @@ Update the capabilities object to define the browser and platform settings.
 
 ```js
 capabilities = {
-    build: 'protractor-LambdaTest-Single',
-    browserName: 'chrome',
-    browserVersion: 'latest',
-    platformName: 'Windows 10',
+build: 'protractor-LambdaTest-Single',
+browserName: 'chrome',
+browserVersion: 'latest',
+platformName: 'Windows 10',
 },
 ```
 

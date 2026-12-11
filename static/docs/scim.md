@@ -31,7 +31,7 @@ TestMu AI supports SCIM 2.0 (System for Cross-domain Identity Management) for us
 ## Prerequisites {#prerequisites}
 
 - An Enterprise plan
-- [Single sign-on (SSO)](https://www.testmuai.com/support/docs/single-sign-on/) configured for your organization
+- [Single sign-on (SSO)](/support/docs/single-sign-on/) configured for your organization
 - Admin access to your TestMu AI organization
 - An identity provider that supports SCIM 2.0
 - *(Optional)* **Custom Roles & Permissions** (RBAC) enabled, only if you want SCIM to assign custom roles
@@ -42,10 +42,10 @@ Group provisioning has additional requirements. See [Before You Start](#group-pr
 
 TestMu AI works with any identity provider that supports SCIM 2.0. Step-by-step guides are available for:
 
-- [Okta](https://www.testmuai.com/support/docs/scim/okta/)
-- [Microsoft Entra ID (Azure AD)](https://www.testmuai.com/support/docs/scim/azure/)
-- [JumpCloud](https://www.testmuai.com/support/docs/jumpcloud-scim/)
-- [PingOne](https://www.testmuai.com/support/docs/pingone-scim/)
+- [Okta](/support/docs/scim/okta/)
+- [Microsoft Entra ID (Azure AD)](/support/docs/scim/azure/)
+- [JumpCloud](/support/docs/jumpcloud-scim/)
+- [PingOne](/support/docs/pingone-scim/)
 
 For any other identity provider, follow [Setup](#setup).
 
@@ -75,7 +75,7 @@ Go to **Settings** > **Organization Settings** > **Security** > **SCIM Provision
 
 Paste the SCIM Base URL and Bearer Token into your IDP's provisioning settings.
 
-Full walkthrough: [Okta SCIM Guide](https://www.testmuai.com/support/docs/scim/okta/)
+Full walkthrough: [Okta SCIM Guide](/support/docs/scim/okta/)
 
 1. **Applications** > your TestMu AI app > **Provisioning** tab > **Configure API Integration**
 2. Check **Enable API Integration**, paste credentials, click **Test API Credentials** > **Save**
@@ -85,7 +85,7 @@ Full walkthrough: [Okta SCIM Guide](https://www.testmuai.com/support/docs/scim/o
 
 Member changes in pushed Okta groups are automatically synced to TestMu AI.
 
-Full walkthrough: [Microsoft Entra ID SCIM Guide](https://www.testmuai.com/support/docs/scim/azure/)
+Full walkthrough: [Microsoft Entra ID SCIM Guide](/support/docs/scim/azure/)
 
 1. **Enterprise Applications** > your TestMu AI app > **Provisioning** > set to **Automatic**
 2. Under **Admin Credentials**, paste SCIM Base URL (Tenant URL) and Bearer Token (Secret Token) > **Test Connection** > **Save**
@@ -93,14 +93,14 @@ Full walkthrough: [Microsoft Entra ID SCIM Guide](https://www.testmuai.com/suppo
 4. Under **Users and groups**, assign what you want to provision
 5. Start a provisioning cycle (or wait for the 40-minute auto sync)
 
-Full walkthrough: [JumpCloud SCIM Guide](https://www.testmuai.com/support/docs/jumpcloud-scim/)
+Full walkthrough: [JumpCloud SCIM Guide](/support/docs/jumpcloud-scim/)
 
 1. **SSO Applications** > your TestMu AI app > **Identity Management** tab
 2. Enable **SCIM Provisioning**, paste credentials
 3. Configure attribute mappings (userName, name, active)
 4. **User Groups** tab > select groups > **Activate** > **Save**
 
-Full walkthrough: [PingOne SCIM Guide](https://www.testmuai.com/support/docs/pingone-scim/)
+Full walkthrough: [PingOne SCIM Guide](/support/docs/pingone-scim/)
 
 1. In PingOne, go to **Integrations** > **Provisioning** > create a new **SCIM Outbound** connection
 2. Enter the **SCIM Base URL** and **Bearer Token** from TestMu AI
@@ -143,17 +143,17 @@ Any SCIM 2.0-compliant IDP works. Use these settings:
 
 ```json
 {
-  "schemas": [
-    "urn:ietf:params:scim:schemas:core:2.0:User",
-    "urn:ietf:params:scim:schemas:extension:LambdaTest:2.0:User"
-  ],
-  "userName": "jane@company.com",
-  "active": true,
-  "name": { "givenName": "Jane", "familyName": "Doe", "formatted": "Jane Doe" },
-  "urn:ietf:params:scim:schemas:extension:LambdaTest:2.0:User": {
-    "OrganizationRole": "User",
-    "LambdatestGroup": "Engineering"
-  }
+"schemas": [
+"urn:ietf:params:scim:schemas:core:2.0:User",
+"urn:ietf:params:scim:schemas:extension:LambdaTest:2.0:User"
+],
+"userName": "jane@company.com",
+"active": true,
+"name": { "givenName": "Jane", "familyName": "Doe", "formatted": "Jane Doe" },
+"urn:ietf:params:scim:schemas:extension:LambdaTest:2.0:User": {
+"OrganizationRole": "User",
+"LambdatestGroup": "Engineering"
+}
 }
 ```
 
@@ -186,17 +186,17 @@ For PATCH operations, use the fully qualified SCIM path:
 
 ```json
 {
-  "schemas": [
-    "urn:ietf:params:scim:schemas:core:2.0:User",
-    "urn:ietf:params:scim:schemas:extension:LambdaTest:2.0:User"
-  ],
-  "userName": "jane@company.com",
-  "active": true,
-  "name": { "givenName": "Jane", "familyName": "Doe", "formatted": "Jane Doe" },
-  "urn:ietf:params:scim:schemas:extension:LambdaTest:2.0:User": {
-    "OrganizationRole": "User",
-    "LambdatestGroup": "Engineering"
-  }
+"schemas": [
+"urn:ietf:params:scim:schemas:core:2.0:User",
+"urn:ietf:params:scim:schemas:extension:LambdaTest:2.0:User"
+],
+"userName": "jane@company.com",
+"active": true,
+"name": { "givenName": "Jane", "familyName": "Doe", "formatted": "Jane Doe" },
+"urn:ietf:params:scim:schemas:extension:LambdaTest:2.0:User": {
+"OrganizationRole": "User",
+"LambdatestGroup": "Engineering"
+}
 }
 ```
 
@@ -204,18 +204,18 @@ For PATCH operations, use the fully qualified SCIM path:
 
 ```json
 {
-  "schemas": [
-    "urn:ietf:params:scim:schemas:core:2.0:User",
-    "urn:ietf:params:scim:schemas:extension:LambdaTest:2.0:User"
-  ],
-  "id": "23123",
-  "userName": "jane@company.com",
-  "active": true,
-  "name": { "givenName": "Jane", "familyName": "Doe", "formatted": "Jane Doe" },
-  "urn:ietf:params:scim:schemas:extension:LambdaTest:2.0:User": {
-    "OrganizationRole": "User",
-    "LambdatestGroup": "Engineering"
-  }
+"schemas": [
+"urn:ietf:params:scim:schemas:core:2.0:User",
+"urn:ietf:params:scim:schemas:extension:LambdaTest:2.0:User"
+],
+"id": "23123",
+"userName": "jane@company.com",
+"active": true,
+"name": { "givenName": "Jane", "familyName": "Doe", "formatted": "Jane Doe" },
+"urn:ietf:params:scim:schemas:extension:LambdaTest:2.0:User": {
+"OrganizationRole": "User",
+"LambdatestGroup": "Engineering"
+}
 }
 ```
 
@@ -225,17 +225,17 @@ For PATCH operations, use the fully qualified SCIM path:
 
 ```json
 {
-  "schemas": [
-    "urn:ietf:params:scim:schemas:core:2.0:User",
-    "urn:ietf:params:scim:schemas:extension:LambdaTest:2.0:User"
-  ],
-  "id": "23123",
-  "userName": "jane@company.com",
-  "active": true,
-  "name": { "givenName": "Jane", "familyName": "Doe", "formatted": "Jane Doe" },
-  "urn:ietf:params:scim:schemas:extension:LambdaTest:2.0:User": {
-    "OrganizationRole": "User"
-  }
+"schemas": [
+"urn:ietf:params:scim:schemas:core:2.0:User",
+"urn:ietf:params:scim:schemas:extension:LambdaTest:2.0:User"
+],
+"id": "23123",
+"userName": "jane@company.com",
+"active": true,
+"name": { "givenName": "Jane", "familyName": "Doe", "formatted": "Jane Doe" },
+"urn:ietf:params:scim:schemas:extension:LambdaTest:2.0:User": {
+"OrganizationRole": "User"
+}
 }
 ```
 
@@ -249,25 +249,25 @@ Filter by email: `?filter=userName eq "jane@company.com"`
 
 ```json
 {
-  "schemas": ["urn:ietf:params:scim:api:messages:2.0:ListResponse"],
-  "totalResults": 1,
-  "startIndex": 1,
-  "itemsPerPage": 20,
-  "Resources": [
-    {
-      "schemas": [
-        "urn:ietf:params:scim:schemas:core:2.0:User",
-        "urn:ietf:params:scim:schemas:extension:LambdaTest:2.0:User"
-      ],
-      "id": "23123",
-      "userName": "jane@company.com",
-      "active": true,
-      "name": { "givenName": "Jane", "familyName": "Doe", "formatted": "Jane Doe" },
-      "urn:ietf:params:scim:schemas:extension:LambdaTest:2.0:User": {
-        "OrganizationRole": "User"
-      }
-    }
-  ]
+"schemas": ["urn:ietf:params:scim:api:messages:2.0:ListResponse"],
+"totalResults": 1,
+"startIndex": 1,
+"itemsPerPage": 20,
+"Resources": [
+{
+"schemas": [
+"urn:ietf:params:scim:schemas:core:2.0:User",
+"urn:ietf:params:scim:schemas:extension:LambdaTest:2.0:User"
+],
+"id": "23123",
+"userName": "jane@company.com",
+"active": true,
+"name": { "givenName": "Jane", "familyName": "Doe", "formatted": "Jane Doe" },
+"urn:ietf:params:scim:schemas:extension:LambdaTest:2.0:User": {
+"OrganizationRole": "User"
+}
+}
+]
 }
 ```
 
@@ -279,11 +279,11 @@ Filter by email: `?filter=userName eq "jane@company.com"`
 
 ```json
 {
-  "schemas": ["urn:ietf:params:scim:schemas:core:2.0:User"],
-  "urn:ietf:params:scim:schemas:extension:LambdaTest:2.0:User": {
-    "OrganizationRole": "Admin"
-  },
-  "active": true
+"schemas": ["urn:ietf:params:scim:schemas:core:2.0:User"],
+"urn:ietf:params:scim:schemas:extension:LambdaTest:2.0:User": {
+"OrganizationRole": "Admin"
+},
+"active": true
 }
 ```
 
@@ -295,12 +295,12 @@ Filter by email: `?filter=userName eq "jane@company.com"`
 
 ```json
 {
-  "schemas": ["urn:ietf:params:scim:api:messages:2.0:PatchOp"],
-  "Operations": [
-    { "op": "Replace", "path": "active", "value": false },
-    { "op": "Replace", "path": "urn:ietf:params:scim:schemas:extension:LambdaTest:2.0:User:OrganizationRole", "value": "Guest" },
-    { "op": "Replace", "path": "urn:ietf:params:scim:schemas:extension:LambdaTest:2.0:User:LambdatestGroup", "value": "QA-Team" }
-  ]
+"schemas": ["urn:ietf:params:scim:api:messages:2.0:PatchOp"],
+"Operations": [
+{ "op": "Replace", "path": "active", "value": false },
+{ "op": "Replace", "path": "urn:ietf:params:scim:schemas:extension:LambdaTest:2.0:User:OrganizationRole", "value": "Guest" },
+{ "op": "Replace", "path": "urn:ietf:params:scim:schemas:extension:LambdaTest:2.0:User:LambdatestGroup", "value": "QA-Team" }
+]
 }
 ```
 
@@ -320,10 +320,10 @@ Filter by email: `?filter=userName eq "jane@company.com"`
 
 ```json
 {
-  "schemas": ["urn:ietf:params:scim:api:messages:2.0:PatchOp"],
-  "Operations": [
-    { "op": "Replace", "path": "active", "value": false }
-  ]
+"schemas": ["urn:ietf:params:scim:api:messages:2.0:PatchOp"],
+"Operations": [
+{ "op": "Replace", "path": "active", "value": false }
+]
 }
 ```
 
@@ -462,7 +462,7 @@ A new, edited, or deleted rule affects only groups that sync after the change. G
 
 ### Step 3: Push Groups and Review Them {#check-groups}
 
-Push or assign your groups in your IDP (see the guides for [Okta](https://www.testmuai.com/support/docs/scim/okta/), [Microsoft Entra ID](https://www.testmuai.com/support/docs/scim/azure/), [JumpCloud](https://www.testmuai.com/support/docs/jumpcloud-scim/), and [PingOne](https://www.testmuai.com/support/docs/pingone-scim/)). Each group appears on the **Groups** tab within a few seconds of the push.
+Push or assign your groups in your IDP (see the guides for [Okta](/support/docs/scim/okta/), [Microsoft Entra ID](/support/docs/scim/azure/), [JumpCloud](/support/docs/jumpcloud-scim/), and [PingOne](/support/docs/pingone-scim/)). Each group appears on the **Groups** tab within a few seconds of the push.
 
 | Status | What it means | What to do |
 |---|---|---|
@@ -593,7 +593,7 @@ There are three ways to grant custom roles with SCIM. Use any one of them, or co
 
 Pick **Roles in the team** on a rule that maps to **Team**. When a group matches the rule, TestMu AI creates (or reuses) the team, attaches those roles to it, and adds the group's members. Everyone in the team inherits the roles.
 
-**Example:** your IDP groups follow the convention `acme-qe-web-<squad>` and `acme-qe-mobile-<squad>`.
+**Example:** your IDP groups follow the convention `acme-qe-web-` and `acme-qe-mobile-`.
 
 | Order | When group name | Maps to | Roles | Approval |
 |---|---|---|---|---|
@@ -612,7 +612,7 @@ The group extension attribute `LambdatestRoles` accepts **custom role names** as
 
 ```json
 "urn:ietf:params:scim:schemas:extension:LambdaTest:2.0:Group": {
-  "LambdatestRoles": ["User", "QE-Web-Tester"]
+"LambdatestRoles": ["User", "QE-Web-Tester"]
 }
 ```
 
@@ -694,15 +694,15 @@ When a target is deleted, TestMu AI does not create a replacement automatically,
 
 ```json
 {
-  "schemas": [
-    "urn:ietf:params:scim:schemas:core:2.0:Group",
-    "urn:ietf:params:scim:schemas:extension:LambdaTest:2.0:Group"
-  ],
-  "displayName": "eng-backend",
-  "members": [{ "value": "12345" }, { "value": "67890" }],
-  "urn:ietf:params:scim:schemas:extension:LambdaTest:2.0:Group": {
-    "LambdatestRoles": ["User"]
-  }
+"schemas": [
+"urn:ietf:params:scim:schemas:core:2.0:Group",
+"urn:ietf:params:scim:schemas:extension:LambdaTest:2.0:Group"
+],
+"displayName": "eng-backend",
+"members": [{ "value": "12345" }, { "value": "67890" }],
+"urn:ietf:params:scim:schemas:extension:LambdaTest:2.0:Group": {
+"LambdatestRoles": ["User"]
+}
 }
 ```
 
@@ -711,7 +711,7 @@ When a target is deleted, TestMu AI does not create a replacement automatically,
 | Attribute | Required | Notes |
 |---|---|---|
 | `displayName` | Yes | Must be **unique** within your org |
-| `members` | No | Array of `{ "value": "<user_scim_id>" }` |
+| `members` | No | Array of `{ "value": "" }` |
 
 **Custom Attributes** (TestMu AI Extension)
 
@@ -730,18 +730,18 @@ For PATCH operations, use the fully qualified SCIM path:
 
 ```json
 {
-  "schemas": [
-    "urn:ietf:params:scim:schemas:core:2.0:Group",
-    "urn:ietf:params:scim:schemas:extension:LambdaTest:2.0:Group"
-  ],
-  "displayName": "eng-backend",
-  "members": [
-    { "value": "23123" },
-    { "value": "23456" }
-  ],
-  "urn:ietf:params:scim:schemas:extension:LambdaTest:2.0:Group": {
-    "LambdatestRoles": ["User"]
-  }
+"schemas": [
+"urn:ietf:params:scim:schemas:core:2.0:Group",
+"urn:ietf:params:scim:schemas:extension:LambdaTest:2.0:Group"
+],
+"displayName": "eng-backend",
+"members": [
+{ "value": "23123" },
+{ "value": "23456" }
+],
+"urn:ietf:params:scim:schemas:extension:LambdaTest:2.0:Group": {
+"LambdatestRoles": ["User"]
+}
 }
 ```
 
@@ -749,24 +749,24 @@ For PATCH operations, use the fully qualified SCIM path:
 
 ```json
 {
-  "schemas": [
-    "urn:ietf:params:scim:schemas:core:2.0:Group",
-    "urn:ietf:params:scim:schemas:extension:LambdaTest:2.0:Group"
-  ],
-  "id": "50001",
-  "displayName": "eng-backend",
-  "members": [
-    { "value": "23123", "display": "jane@company.com" },
-    { "value": "23456", "display": "bob@company.com" }
-  ],
-  "urn:ietf:params:scim:schemas:extension:LambdaTest:2.0:Group": {
-    "LambdatestRoles": ["User"]
-  },
-  "meta": {
-    "resourceType": "Group",
-    "created": "2025-01-15T10:30:00Z",
-    "lastModified": "2025-01-15T10:30:00Z"
-  }
+"schemas": [
+"urn:ietf:params:scim:schemas:core:2.0:Group",
+"urn:ietf:params:scim:schemas:extension:LambdaTest:2.0:Group"
+],
+"id": "50001",
+"displayName": "eng-backend",
+"members": [
+{ "value": "23123", "display": "jane@company.com" },
+{ "value": "23456", "display": "bob@company.com" }
+],
+"urn:ietf:params:scim:schemas:extension:LambdaTest:2.0:Group": {
+"LambdatestRoles": ["User"]
+},
+"meta": {
+"resourceType": "Group",
+"created": "2025-01-15T10:30:00Z",
+"lastModified": "2025-01-15T10:30:00Z"
+}
 }
 ```
 
@@ -778,32 +778,32 @@ Filter by name: `?filter=displayName eq "eng-backend"` | Paginate: `?startIndex=
 
 ```json
 {
-  "schemas": ["urn:ietf:params:scim:api:messages:2.0:ListResponse"],
-  "totalResults": 1,
-  "startIndex": 1,
-  "itemsPerPage": 20,
-  "Resources": [
-    {
-      "schemas": [
-        "urn:ietf:params:scim:schemas:core:2.0:Group",
-        "urn:ietf:params:scim:schemas:extension:LambdaTest:2.0:Group"
-      ],
-      "id": "50001",
-      "displayName": "eng-backend",
-      "members": [
-        { "value": "23123", "display": "jane@company.com" },
-        { "value": "23456", "display": "bob@company.com" }
-      ],
-      "urn:ietf:params:scim:schemas:extension:LambdaTest:2.0:Group": {
-        "LambdatestRoles": ["User"]
-      },
-      "meta": {
-        "resourceType": "Group",
-        "created": "2025-01-15T10:30:00Z",
-        "lastModified": "2025-01-15T10:30:00Z"
-      }
-    }
-  ]
+"schemas": ["urn:ietf:params:scim:api:messages:2.0:ListResponse"],
+"totalResults": 1,
+"startIndex": 1,
+"itemsPerPage": 20,
+"Resources": [
+{
+"schemas": [
+"urn:ietf:params:scim:schemas:core:2.0:Group",
+"urn:ietf:params:scim:schemas:extension:LambdaTest:2.0:Group"
+],
+"id": "50001",
+"displayName": "eng-backend",
+"members": [
+{ "value": "23123", "display": "jane@company.com" },
+{ "value": "23456", "display": "bob@company.com" }
+],
+"urn:ietf:params:scim:schemas:extension:LambdaTest:2.0:Group": {
+"LambdatestRoles": ["User"]
+},
+"meta": {
+"resourceType": "Group",
+"created": "2025-01-15T10:30:00Z",
+"lastModified": "2025-01-15T10:30:00Z"
+}
+}
+]
 }
 ```
 
@@ -815,53 +815,53 @@ Filter by name: `?filter=displayName eq "eng-backend"` | Paginate: `?startIndex=
 
 ```json
 {
-  "schemas": ["urn:ietf:params:scim:api:messages:2.0:PatchOp"],
-  "Operations": [
-    {
-      "op": "Add",
-      "path": "members",
-      "value": [{ "value": "99999" }]
-    }
-  ]
+"schemas": ["urn:ietf:params:scim:api:messages:2.0:PatchOp"],
+"Operations": [
+{
+"op": "Add",
+"path": "members",
+"value": [{ "value": "99999" }]
+}
+]
 }
 ```
 
 ```json
 {
-  "schemas": ["urn:ietf:params:scim:api:messages:2.0:PatchOp"],
-  "Operations": [
-    {
-      "op": "Remove",
-      "path": "members",
-      "value": [{ "value": "12345" }]
-    }
-  ]
+"schemas": ["urn:ietf:params:scim:api:messages:2.0:PatchOp"],
+"Operations": [
+{
+"op": "Remove",
+"path": "members",
+"value": [{ "value": "12345" }]
+}
+]
 }
 ```
 
 ```json
 {
-  "schemas": ["urn:ietf:params:scim:api:messages:2.0:PatchOp"],
-  "Operations": [
-    {
-      "op": "Replace",
-      "path": "displayName",
-      "value": "eng-platform"
-    }
-  ]
+"schemas": ["urn:ietf:params:scim:api:messages:2.0:PatchOp"],
+"Operations": [
+{
+"op": "Replace",
+"path": "displayName",
+"value": "eng-platform"
+}
+]
 }
 ```
 
 ```json
 {
-  "schemas": ["urn:ietf:params:scim:api:messages:2.0:PatchOp"],
-  "Operations": [
-    {
-      "op": "Replace",
-      "path": "urn:ietf:params:scim:schemas:extension:LambdaTest:2.0:Group:LambdatestRoles",
-      "value": ["Admin"]
-    }
-  ]
+"schemas": ["urn:ietf:params:scim:api:messages:2.0:PatchOp"],
+"Operations": [
+{
+"op": "Replace",
+"path": "urn:ietf:params:scim:schemas:extension:LambdaTest:2.0:Group:LambdatestRoles",
+"value": ["Admin"]
+}
+]
 }
 ```
 

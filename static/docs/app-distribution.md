@@ -25,7 +25,7 @@ App Distribution is currently in **Beta** and only supports builds signed with a
 
 Before distributing builds, set up the people who'll receive them. This is a one-time setup at the organization level, done from the **Beta Testers** section in the sidebar.
 
-For the full walkthrough of adding individual testers and creating tester teams, see the [Beta Testers Management](https://www.testmuai.com/support/docs/beta-testers-management/) guide.
+For the full walkthrough of adding individual testers and creating tester teams, see the [Beta Testers Management](/support/docs/beta-testers-management/) guide.
 
 At a glance:
 
@@ -53,7 +53,7 @@ You can add builds to App Distribution either from the dashboard or directly fro
 
 ### From Your CI/CD Pipeline
 
-Builds produced by Azure DevOps, GitHub Actions, Jenkins, Bitrise, CircleCI, or any other pipeline can be uploaded to App Distribution using the same Upload App API used by App Manager. See [App Testing APIs](https://www.testmuai.com/support/docs/app-testing-apis/) for the request format.
+Builds produced by Azure DevOps, GitHub Actions, Jenkins, Bitrise, CircleCI, or any other pipeline can be uploaded to App Distribution using the same Upload App API used by App Manager. See [App Testing APIs](/support/docs/app-testing-apis/) for the request format.
 
 ### How Builds Are Organized
 
@@ -110,7 +110,7 @@ Sometimes you want to hand a tester one exact build — a release candidate or a
 
 **Step 1:** In **App Manager**, open the build's actions menu (the **⋯** icon on its row) and click **Distribute**.
 
-**Step 2:** The build's own distribution page opens in a new tab at a per-build URL of the form `https://app-management.lambdatest.com/app-dist/app/<slug>/build/<build-id>`.
+**Step 2:** The build's own distribution page opens in a new tab at a per-build URL of the form `https://app-management.lambdatest.com/app-dist/app//build/`.
 
 This page shows only that build — its version, build number, release notes, a **QR code** to scan, and a **Download** button — with no "Previous Versions" list. Share the link or the QR code, and the tester always lands on exactly the build you picked.
 

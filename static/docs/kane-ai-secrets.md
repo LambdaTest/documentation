@@ -65,7 +65,7 @@ use the value of {{secrets.user.email}} in the email text field
 
 ## Environment Secrets
 
-An environment secret holds a separate, encrypted value for each environment, such as Dev, Stage, and Production. It works like an [environment variable](https://www.testmuai.com/support/docs/kane-ai-using-variables/#environment-variables), but its value is encrypted and masked everywhere.
+An environment secret holds a separate, encrypted value for each environment, such as Dev, Stage, and Production. It works like an [environment variable](/support/docs/kane-ai-using-variables/#environment-variables), but its value is encrypted and masked everywhere.
 
 Use environment secrets for credentials that change between environments. In the following steps, all three values change when you run the test in a different environment, and the password is never shown:
 
@@ -107,12 +107,12 @@ Environment secrets are listed only on their environment's page. The **Secrets**
 
 Reference an environment secret in a test step as `{{secrets.env.NAME}}`. Its value comes from the environment the test uses:
 
-- **Authoring:** the environment you [select for the authoring session](https://www.testmuai.com/support/docs/kane-ai-using-variables/#select-an-environment-for-an-authoring-session).
-- **Test runs:** the environment you choose when you [run or schedule a test run](https://www.testmuai.com/support/docs/kane-ai-using-variables/#how-to-use-environments-during-test-runs), from the UI or through the API.
+- **Authoring:** the environment you [select for the authoring session](/support/docs/kane-ai-using-variables/#select-an-environment-for-an-authoring-session).
+- **Test runs:** the environment you choose when you [run or schedule a test run](/support/docs/kane-ai-using-variables/#how-to-use-environments-during-test-runs), from the UI or through the API.
 
 You don't edit test steps to switch environments. The same reference resolves to the value of the environment selected for the session or run.
 
-Environment secrets follow the same rules as environment variables. For example, the session is locked to one environment, and a step fails if the secret isn't defined in that environment. See [What changes in a session with a selected environment](https://www.testmuai.com/support/docs/kane-ai-using-variables/#what-changes-in-a-session-with-a-selected-environment).
+Environment secrets follow the same rules as environment variables. For example, the session is locked to one environment, and a step fails if the secret isn't defined in that environment. See [What changes in a session with a selected environment](/support/docs/kane-ai-using-variables/#what-changes-in-a-session-with-a-selected-environment).
 
 ### Edit or Delete an Environment Secret
 

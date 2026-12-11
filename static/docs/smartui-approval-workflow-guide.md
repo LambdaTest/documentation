@@ -25,7 +25,7 @@ Every baseline change in SmartUI requires **explicit user action**. There is no 
 
 In CLI-based workflows, approval alone may not be sufficient for baseline persistence across different build contexts.
 
-To approve or reject the same change on many screenshots in one step, use the change groups in [AI Build Summary](https://www.testmuai.com/support/docs/smartui-ai-build-summary/#review-change-groups).
+To approve or reject the same change on many screenshots in one step, use the change groups in [AI Build Summary](/support/docs/smartui-ai-build-summary/#review-change-groups).
 
 ### Reject Function
 **What it does**: Marks screenshots as unacceptable without updating the baseline.
@@ -351,7 +351,7 @@ npx smartui --markBaseline --baselineBuild "rollback-target"
 
 ### "Screenshots missing from baseline"
 **Cause**: Moved screenshots from builds that don't contain all required images
-**Solution**: Ensure target baseline build has complete screenshot set. To see why a screenshot was not captured in a build, open its **Issues** tab. See [Build Errors](https://www.testmuai.com/support/docs/smartui-build-errors/).
+**Solution**: Ensure target baseline build has complete screenshot set
 
 ### "Unexpected rejections in new builds"
 **Cause**: Baseline updated with incomplete or incorrect screenshots
@@ -368,8 +368,8 @@ npx smartui --markBaseline --baselineBuild "rollback-target"
 ## Getting Help
 
 If you encounter issues with baseline management or need clarification on approval workflows:
-- Check the [SmartUI Baseline Management Documentation](https://www.testmuai.com/support/docs/smartui-baseline-management/)
-- Review [Multiselect & Bulk Operations Guide](https://www.testmuai.com/support/docs/smartui-multiselect-bulkops/)
+- Check the [SmartUI Baseline Management Documentation](/support/docs/smartui-baseline-management/)
+- Review [Multiselect & Bulk Operations Guide](/support/docs/smartui-multiselect-bulkops/)
 - Contact support at support@testmuai.com
 
 Understanding these functions and their workflow differences will help you maintain accurate visual regression testing and avoid baseline-related confusion.

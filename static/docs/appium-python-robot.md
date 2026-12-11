@@ -2,7 +2,57 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-In this documentation, you will learn how to trigger a automation script of **Robot** for application testing with **Appium** on TestMu AI, set the [**desired capabilities**](https://www.testmuai.com/support/docs/desired-capabilities-in-appium/) for appium testing, and other advanced features of TestMu AI.
+\n:::\n\n### Step 2: Setup the Environment Variables\n\nYou need to export your environment variables *LT_USERNAME* and *LT_ACCESS_KEY* that are available in your [TestMu AI Profile page](https://www.testmuai.com/login/?redirectTo=https://accounts.lambdatest.com/security). Run the below mentioned commands in your terminal to setup the environment variables.\n\n\n\n  \n    \n  {`export LT_USERNAME=\"${ YOUR_LAMBDATEST_USERNAME()}\"\nexport LT_ACCESS_KEY=\"${ YOUR_LAMBDATEST_ACCESS_KEY()}\"`}\n  <\/CodeBlock>\n<\/div>\n<\/TabItem>\n\n  \n    \n  {`set LT_USERNAME=\"${ YOUR_LAMBDATEST_USERNAME()}\"\nset LT_ACCESS_KEY=\"${ YOUR_LAMBDATEST_ACCESS_KEY()}\"`}\n  <\/CodeBlock>\n<\/div>\n<\/TabItem>\n<\/Tabs>\n\n### Step 3: Upload your Application\nUpload your **_iOS_** application (.ipa file) or **_android_** application (.apk or .aab file) to the TestMu AI servers using our **REST API**. You need to provide your **Username** and **AccessKey** in the format `Username:AccessKey` in the **cURL** command for authentication.\n\nMake sure to add the path of the **appFile** in the cURL request. Below is an example cURL request to upload your app using our REST API:\n\n\n\n\n  \n    \n      {`curl -u \"${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}\" -X POST \"https://manual-api.lambdatest.com/app/upload/realDevice\" -F \"appFile=@\"/Users/macuser/Downloads/proverbial_android.apk\"\" -F \"name=\"proverbial_app\"\"`}\n    <\/CodeBlock>\n  <\/div>\n<\/TabItem>\n\n\n  \n    \n      {`curl -u \"${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}\" -X POST \"https://manual-api.lambdatest.com/app/upload/realDevice\" -F \"url=:https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_android.apk\" -F \"name=Proverbial_App\"`}\n    <\/CodeBlock>\n  <\/div>\n<\/TabItem>\n\n<\/Tabs>\n\n:::tip\n\n- If you do not have any **.apk** or **.ipa** file, you can run your sample tests on TestMu AI by using our sample apps, :link: [Android app](https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_android.apk) or :link: [iOS app](https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_ios.ipa).\n\n- Response of above cURL will be a **JSON** object containing the `APP_URL` of the format - `lt://APP123456789123456789` and will be used in the next step\n\n:::\n\n### Step 4: Update your Automation Script\n\nAn automation script file `*StepDef.py` for the sample application given above has been provided here.\n\n\n\n\n\n```python title=\"IOS.robot\"\n*** Settings ***\n\nResource  ../Resources/Common.robot\n\nTest Setup  Common.Open test app\nTest Teardown  Common.Close test app\n\n*** Variables ***\n${TIMEOUT}          3000\n\n*** Test Cases ***\n\nExample of connecting to Lambdatest via Robot Framework\n\t[Timeout]   ${TIMEOUT}\n\tClick element  id=color\n\tClick element  id=Text\n\tClick element  id=toast\n\tClick element  id=notification\n\tClick element  id=geoLocation"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Code sample 4",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "text": "\n<\/TabItem>\n\n<\/Tabs>\n\n### Step 5: Configure the Test Capabilities\n\nYou can update your custom capabilities in test scripts `Makefile` file. In this sample project, we are passing platform name, platform version, device name and app url _(generated earlier)_ along with other capabilities like build name and test name via capabilities object.\n\n```python title=\"Makefile\"\ntest_Web_ios:\n\trobot --variable version:15 --variable platformName:ios --variable deviceName:\"iPhone.*\" --variable isRealMobile:true --variable visual:true --variable network:true --variable console:true --variable devicelog:true Tests/AndroidIosWeb.robot\n\ntest_Web_Android:\n\trobot --variable version:11 --variable platformName:android --variable deviceName:\"Galaxy.*\" --variable isRealMobile:true --variable visual:true --variable network:true --variable console:true --variable devicelog:true  Tests/AndroidIosWeb.robot\t"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Step 6: Execute and Monitor your Tests",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Shell",
+        "text": "pip install -r requirements.txt"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Step 6: Execute and Monitor your Tests (iOS)",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Shell",
+        "text": "make test_iOS1"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Step 6: Execute and Monitor your Tests (Android)",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Shell",
+        "text": "make test_Android1"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "The robot-framework-skill package includes",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "text": "robot-framework-skill/\n\u251c\u2500\u2500 SKILL.md\n\u2514\u2500\u2500 reference/\n    \u251c\u2500\u2500 playbook.md\n    \u2514\u2500\u2500 advanced-patterns.md"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Install a Robot Framework Agent Skill using the command below",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "codeRepository": "https://github.com/LambdaTest/agent-skills",
+        "text": "# Clone the repo and copy the skill you need\ngit clone https://github.com/LambdaTest/agent-skills.git\ncp -r agent-skills/robot-framework-skill .claude/skills/\n\n# Or for Cursor / Copilot\ncp -r agent-skills/robot-framework-skill .cursor/skills/"
+      }
+    ],
+    "dateModified": "2026-09-09T19:10:37+05:30"
+  }) }}
+/>
+
+In this documentation, you will learn how to trigger a automation script of **Robot** for application testing with **Appium** on TestMu AI, set the [**desired capabilities**](/support/docs/desired-capabilities-in-appium/) for appium testing, and other advanced features of TestMu AI.
 
 ## Prerequisites
 
@@ -48,38 +98,38 @@ ${TIMEOUT}              3000
 *** Keywords ***
 
 Open test app
-    [Timeout]   ${TIMEOUT}
-    ${CAPABILITIES}=    Create Dictionary
-    ...   platformName=${platformName}
-    ...   platformVersion=${version}
-    ...   deviceName=${deviceName}
-    ...   visual=${visual}
-    ...   network=${network}
-    ...   devicelog=${devicelog}
-    ...   isRealMobile=${isRealMobile}
-    ...   name=LT_Appium_Robot_App_iOS
-    ...   build=LT_Appium_Robot_App_Automation
-    ...   app=${LT_APP_ID}
-    TRY
-        ${REMOTE_URL}=    Set Variable If    '%{LT_GRID_URL}' == ''    mobile-hub.lambdatest.com    %{LT_GRID_URL}
-    EXCEPT
-        ${REMOTE_URL}=    Set Variable    mobile-hub.lambdatest.com
-    END
-    TRY
-        ${APP_ID}=    Set Variable If    '%{LT_APP_ID}' == ''    lt://proverbial-ios    %{LT_APP_ID}
-    EXCEPT
-        ${APP_ID}=    Set Variable    lt://proverbial-ios
-    END
-    ${REMOTE_URL}=   Set Variable       https://%{LT_USERNAME}:%{LT_ACCESS_KEY}@${REMOTE_URL}/wd/hub
+[Timeout]   ${TIMEOUT}
+${CAPABILITIES}=    Create Dictionary
+...   platformName=${platformName}
+...   platformVersion=${version}
+...   deviceName=${deviceName}
+...   visual=${visual}
+...   network=${network}
+...   devicelog=${devicelog}
+...   isRealMobile=${isRealMobile}
+...   name=LT_Appium_Robot_App_iOS
+...   build=LT_Appium_Robot_App_Automation
+...   app=${LT_APP_ID}
+TRY
+${REMOTE_URL}=    Set Variable If    '%{LT_GRID_URL}' == ''    mobile-hub.lambdatest.com    %{LT_GRID_URL}
+EXCEPT
+${REMOTE_URL}=    Set Variable    mobile-hub.lambdatest.com
+END
+TRY
+${APP_ID}=    Set Variable If    '%{LT_APP_ID}' == ''    lt://proverbial-ios    %{LT_APP_ID}
+EXCEPT
+${APP_ID}=    Set Variable    lt://proverbial-ios
+END
+${REMOTE_URL}=   Set Variable       https://%{LT_USERNAME}:%{LT_ACCESS_KEY}@${REMOTE_URL}/wd/hub
 
-    Open Application  ${REMOTE_URL}  platformName=ios  platformVersion=${version}  deviceName=${deviceName}  visual=${visual}  network=${network}  devicelog=${devicelog}  isRealMobile=${isRealMobile}  app=${APP_ID}  name=LT_Appium_Robot_App_iOS  build=LT_Appium_Robot_App_Automation
+Open Application  ${REMOTE_URL}  platformName=ios  platformVersion=${version}  deviceName=${deviceName}  visual=${visual}  network=${network}  devicelog=${devicelog}  isRealMobile=${isRealMobile}  app=${APP_ID}  name=LT_Appium_Robot_App_iOS  build=LT_Appium_Robot_App_Automation
 
 Close test app
-    Close All Applications
+Close All Applications
 ```
 
 - You must set **isRealMobile** capability to `False` in the config file to run on **Virtual Devices**
-- You can generate capabilities for your test requirements with the help of our inbuilt [**Capabilities Generator tool**](https://www.testmuai.com/capabilities-generator/). For more details, please refer to our guide on [**Desired Capabilities in Appium**](https://www.testmuai.com/support/docs/desired-capabilities-in-appium/).
+- You can generate capabilities for your test requirements with the help of our inbuilt [**Capabilities Generator tool**](https://www.testmuai.com/capabilities-generator/). For more details, please refer to our guide on [**Desired Capabilities in Appium**](/support/docs/desired-capabilities-in-appium/).
 
 ## Try our Sample Repository
 
@@ -130,12 +180,12 @@ ${TIMEOUT}          3000
 *** Test Cases ***
 
 Example of connecting to Lambdatest via Robot Framework
-	[Timeout]   ${TIMEOUT}
-	Click element  id=color
-	Click element  id=Text
-	Click element  id=toast
-	Click element  id=notification
-	Click element  id=geoLocation
+[Timeout]   ${TIMEOUT}
+Click element  id=color
+Click element  id=Text
+Click element  id=toast
+Click element  id=notification
+Click element  id=geoLocation
 ```
 
 ```python title="Android.robot"
@@ -152,22 +202,22 @@ ${TIMEOUT}          3000
 *** Test Cases ***
 
 Example of connecting to Lambdatest via Robot Framework
-	[Timeout]   ${TIMEOUT}
-	Click element  id=color
-	Click element  id=Text
-	Click element  id=toast
+[Timeout]   ${TIMEOUT}
+Click element  id=color
+Click element  id=Text
+Click element  id=toast
 
-	Click element  id=notification
-	Click element  id=geoLocation
-	Sleep	2 seconds
-	Click element  id=Home
-	Sleep	2 seconds
-	Click element  id=speedTest
-	Sleep	2 seconds
+Click element  id=notification
+Click element  id=geoLocation
+Sleep	2 seconds
+Click element  id=Home
+Sleep	2 seconds
+Click element  id=speedTest
+Sleep	2 seconds
 
-	Click element  id=Browser
-	Input Text   id=url	https://lambdatest.com
-	Click element  id=find
+Click element  id=Browser
+Input Text   id=url	https://lambdatest.com
+Click element  id=find
 
 ```
 
@@ -177,14 +227,14 @@ You can update your custom capabilities in test scripts `Makefile` file. In this
 
 ```python title="Makefile"
 test_Web_ios:
-	robot --variable version:15 --variable platformName:ios --variable deviceName:"iPhone.*" --variable isRealMobile:true --variable visual:true --variable network:true --variable console:true --variable devicelog:true Tests/AndroidIosWeb.robot
+robot --variable version:15 --variable platformName:ios --variable deviceName:"iPhone.*" --variable isRealMobile:true --variable visual:true --variable network:true --variable console:true --variable devicelog:true Tests/AndroidIosWeb.robot
 
 test_Web_Android:
-	robot --variable version:11 --variable platformName:android --variable deviceName:"Galaxy.*" --variable isRealMobile:true --variable visual:true --variable network:true --variable console:true --variable devicelog:true  Tests/AndroidIosWeb.robot
+robot --variable version:11 --variable platformName:android --variable deviceName:"Galaxy.*" --variable isRealMobile:true --variable visual:true --variable network:true --variable console:true --variable devicelog:true  Tests/AndroidIosWeb.robot
 ```
 
 - You must add the generated **APP_URL** to the `app` capability in the config file.
-- You can generate capabilities for your test requirements with the help of our inbuilt [**Capabilities Generator tool**](https://www.testmuai.com/capabilities-generator/).For more details, please refer to our guide on [**Desired Capabilities in Appium**](https://www.testmuai.com/support/docs/desired-capabilities-in-appium/).
+- You can generate capabilities for your test requirements with the help of our inbuilt [**Capabilities Generator tool**](https://www.testmuai.com/capabilities-generator/).For more details, please refer to our guide on [**Desired Capabilities in Appium**](/support/docs/desired-capabilities-in-appium/).
 
 ### Step 6: Execute and Monitor your Tests
 
@@ -216,8 +266,8 @@ The robot-framework-skill package includes:
 robot-framework-skill/
 ├── SKILL.md
 └── reference/
-    ├── playbook.md
-    └── advanced-patterns.md
+├── playbook.md
+└── advanced-patterns.md
 ```
 
 It provides structured guidance for:
@@ -246,6 +296,6 @@ cp -r agent-skills/robot-framework-skill .cursor/skills/
 
 ## Reference Guides
 
-- [Advanced Configuration for Capabilities](https://www.testmuai.com/support/docs/desired-capabilities-in-appium/)
-- [How to test locally hosted apps](https://www.testmuai.com/support/docs/testing-locally-hosted-pages/)
-- [How to integrate TestMu AI with CI/CD](https://www.testmuai.com/support/docs/integrations-with-ci-cd-tools/)
+- [Advanced Configuration for Capabilities](/support/docs/desired-capabilities-in-appium/)
+- [How to test locally hosted apps](/support/docs/testing-locally-hosted-pages/)
+- [How to integrate TestMu AI with CI/CD](/support/docs/integrations-with-ci-cd-tools/)

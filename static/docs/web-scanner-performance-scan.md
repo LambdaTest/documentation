@@ -51,7 +51,7 @@ Add the pages to measure in one of three ways:
 - **Import via CSV**: upload a CSV file of URLs.
 - **Import via Sitemap**: fetch a sitemap and pick URLs from it.
 
-See [Adding URLs](https://www.testmuai.com/support/docs/web-scanner-adding-urls/) for the CSV and sitemap options. A scan takes up to 20,000 URLs. Switching between the three tabs removes the URLs you have already added, and a dialog asks you to confirm first.
+See [Adding URLs](/support/docs/web-scanner-adding-urls/) for the CSV and sitemap options. A scan takes up to 20,000 URLs. Switching between the three tabs removes the URLs you have already added, and a dialog asks you to confirm first.
 
 Below the list, the wizard shows an estimated scan time. PDFs, redirects and pages behind a login are not checked at this step. They are reported on the results page.
 
@@ -63,7 +63,7 @@ Expand **Advanced Configurations** to control how the pages are reached:
 - **Add login configurations**: measure pages in a logged-in state.
 - **Cookies**: set a consent cookie, so the scan measures the page and not the cookie banner.
 
-Keep these settings the same across scans, so the results stay comparable. See [Advanced Features](https://www.testmuai.com/support/docs/web-scanner-advanced-features/) for how to set each option.
+Keep these settings the same across scans, so the results stay comparable. See [Advanced Features](/support/docs/web-scanner-advanced-features/) for how to set each option.
 
 ### Step 4: Schedule Scan
 
@@ -72,7 +72,7 @@ Choose when the scan runs:
 - **Recurring scan**: pick the days, the time and the time zone, then click **Schedule scan**.
 - **Quick scan**: run the scan once, now. Click **Run Scan**.
 
-A performance scan has no baseline to approve. Each scan is rated against fixed thresholds and can be compared with the previous scan. See [Scheduling Options](https://www.testmuai.com/support/docs/web-scanner-scheduling-options/) for more on recurring schedules.
+A performance scan has no baseline to approve. Each scan is rated against fixed thresholds and can be compared with the previous scan. See [Scheduling Options](/support/docs/web-scanner-scheduling-options/) for more on recurring schedules.
 
 ## Manage Performance Scans
 
@@ -88,7 +88,7 @@ Click **⋯** on a row to open its menu:
 |--------|--------------|
 | **View history** | Opens the list of past scans. Clicking the scan name does the same. |
 | **Run scan now** | Starts a scan immediately. Hidden while a scan is running or after the schedule is stopped. |
-| **Edit scan config** | Changes the scan's settings. Hidden after the schedule is stopped. See [Edit and Clone Scans](https://www.testmuai.com/support/docs/web-scanner-edit-clone-scans/). |
+| **Edit scan config** | Changes the scan's settings. Hidden after the schedule is stopped. See [Edit and Clone Scans](/support/docs/web-scanner-edit-clone-scans/). |
 | **Clone scan** | Creates a copy of the scan with the same URLs and settings. |
 | **Stop recurring scan** | Stops future runs of a recurring scan. Shown for recurring scans only. |
 | **Delete scan** | Deletes the scan. |

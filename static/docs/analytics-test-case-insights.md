@@ -79,7 +79,7 @@ By default, a test case is marked **Failed** if any command between its start an
 
 The status you send overrides the derived status in the Test Case Insights widgets. If you never call the hook, the derived status is used as before. The hook does not change the session status.
 
-To know more about the hooks and how to use them, you can refer to the [LambdaHooks for Appium](https://www.testmuai.com/support/docs/appium-testmu-hooks/#differentiating-test-cases-in-single-session) documentation.
+To know more about the hooks and how to use them, you can refer to the [LambdaHooks for Appium](/support/docs/appium-testmu-hooks/#differentiating-test-cases-in-single-session) documentation.
 
 ## Capture Test Case Insights for HyperExecute
 
@@ -110,23 +110,23 @@ Once, you have setup the `reporter` then the following code snippet should be ad
 
 ```js title=lambdatest-
 try {
-        const response = JSON.parse(await ltPage.evaluate(
-          (_, data) => {
-            return window.eval(data)
-          },
-          `lambdatest_action: ${JSON.stringify({ action: 'getTestDetails' })}`
-        ))
+const response = JSON.parse(await ltPage.evaluate(
+(_, data) => {
+return window.eval(data)
+},
+`lambdatest_action: ${JSON.stringify({ action: 'getTestDetails' })}`
+))
 
-        if (response?.data?.test_id) {
-          testInfo.annotations.push({
-            type: 'lt_test_id',
-            description: response.data.test_id,
-          })
-          console.log('LambdaTest Test ID:', response.data.test_id)
-        }
-      } catch (err) {
-        console.warn('Could not fetch LambdaTest test details:', err.message)
-      }
+if (response?.data?.test_id) {
+testInfo.annotations.push({
+type: 'lt_test_id',
+description: response.data.test_id,
+})
+console.log('LambdaTest Test ID:', response.data.test_id)
+}
+} catch (err) {
+console.warn('Could not fetch LambdaTest test details:', err.message)
+}
 ```
 
 #### Step 3 - Execute the tests using HyperExecute
@@ -147,12 +147,12 @@ Now, once the package has been installed, you need to add the following code in 
 
 ```javascript
 exports.config = {
-  // ...
-  services: [
-    ["lambdatest-test-case-analytics", {}], // Add the service
-    // ... other services
-  ],
-  // ...
+// ...
+services: [
+["lambdatest-test-case-analytics", {}], // Add the service
+// ... other services
+],
+// ...
 };
 ```
 
@@ -170,7 +170,7 @@ You can analyze the test cases by their group by using the `Test Case Group View
 
 ### Test cases in builds
 
-Once test cases are captured, you can also analyze them build by build — with history, drilldowns, smart tags, flakiness, failure categories and anomaly notifications. See [Test Cases in Build Insights](https://www.testmuai.com/support/docs/analytics-build-insights-test-cases/).
+Once test cases are captured, you can also analyze them build by build — with history, drilldowns, smart tags, flakiness, failure categories and anomaly notifications. See [Test Cases in Build Insights](/support/docs/analytics-build-insights-test-cases/).
 
 ## Test Case Use Cases
 

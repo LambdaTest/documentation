@@ -12,7 +12,7 @@ Use this test on content-heavy pages, product listings, dashboards with charts, 
 
 ## Prerequisites
 
-The TestMu AI Accessibility Toolkit is installed. See [Install Toolkit](https://www.testmuai.com/support/docs/accessibility-testing-install-devtools/).
+The TestMu AI Accessibility Toolkit is installed. See [Install Toolkit](/support/docs/accessibility-testing-install-devtools/).
 
 ## What the test checks
 
@@ -35,7 +35,7 @@ The TestMu AI Accessibility Toolkit is installed. See [Install Toolkit](https://
 
 ### Start the test
 
-Open **Assisted Tests** in Accessibility DevTools and select **Images**. Turn on **Verify with AI** if you want AI to give the first answers. See [Start a guided test](https://www.testmuai.com/support/docs/accessibility-guided-tests/#start-a-guided-test).
+Open **Assisted Tests** in Accessibility DevTools and select **Images**. Turn on **Verify with AI** if you want AI to give the first answers. See [Start a guided test](/support/docs/accessibility-guided-tests/#start-a-guided-test).
 
 ### Review the detected images
 
@@ -77,12 +77,12 @@ With **Verify with AI** on, AI looks at each image and gives the first answer to
 You can change any answer on the summary screen.
 
 **AI credits**
-**Verify with AI** will require AI credits. See [Credits Management](https://www.testmuai.com/support/docs/credits-management/).
+**Verify with AI** will require AI credits. See [Credits Management](/support/docs/credits-management/).
 
 ## Related docs
 
-- [Guided Tests](https://www.testmuai.com/support/docs/accessibility-guided-tests/)
-- [Keyboard Guided Test](https://www.testmuai.com/support/docs/accessibility-guided-test-keyboard/)
-- [Interactive Elements Guided Test](https://www.testmuai.com/support/docs/accessibility-guided-test-interactive-elements/)
-- [Hover and Tooltips Guided Test](https://www.testmuai.com/support/docs/accessibility-guided-test-hover-tooltips/)
-- [Layout Guided Test](https://www.testmuai.com/support/docs/accessibility-guided-test-layout/)
+- [Guided Tests](/support/docs/accessibility-guided-tests/)
+- [Keyboard Guided Test](/support/docs/accessibility-guided-test-keyboard/)
+- [Interactive Elements Guided Test](/support/docs/accessibility-guided-test-interactive-elements/)
+- [Hover and Tooltips Guided Test](/support/docs/accessibility-guided-test-hover-tooltips/)
+- [Layout Guided Test](/support/docs/accessibility-guided-test-layout/)

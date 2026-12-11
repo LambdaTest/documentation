@@ -2,7 +2,7 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-Every [Omni project](https://www.testmuai.com/support/docs/smartui-omni-projects/) is created with a **baseline strategy**: the rule SmartUI uses to decide which build a new build is compared against. You pick it once, in the New Project drawer, and it cannot be changed afterwards.
+Every [Omni project](/support/docs/smartui-omni-projects/) is created with a **baseline strategy**: the rule SmartUI uses to decide which build a new build is compared against. You pick it once, in the New Project drawer, and it cannot be changed afterwards.
 
 There are two options:
 
@@ -39,14 +39,14 @@ Pass `baselineStrategy` when you create the project. Accepted values are `git_br
 
 ```bash
 curl -X POST "https://api.testmuai.com/des-smartui/3.0/create/project" \
-  -H "Authorization: Basic <base64 of username:accessKey>" \
-  -H "Content-Type: application/json" \
-  -d '{
-        "name": "checkout-release",
-        "projectCategory": "omni",
-        "platform": "omni",
-        "baselineStrategy": "single_baseline"
-      }'
+-H "Authorization: Basic <base64 of username:accessKey>" \
+-H "Content-Type: application/json" \
+-d '{
+"name": "checkout-release",
+"projectCategory": "omni",
+"platform": "omni",
+"baselineStrategy": "single_baseline"
+}'
 ```
 
 If `baselineStrategy` is omitted, the project is created with `git_branching`.
@@ -76,8 +76,8 @@ At build creation SmartUI looks for the most recent build that is **approved**, 
 
 Two controls change the lookup:
 
-- [Smart Git](https://www.testmuai.com/support/docs/smartui-smart-git-strategy/) (`SMART_GIT=true`) swaps the lookup to the build's own branch, so a branch compares against its own last approved build.
-- `--baselineBranch <name>` overwrites the project's baseline branch. It is a project level setting, not a per run override.
+- [Smart Git](/support/docs/smartui-smart-git-strategy/) (`SMART_GIT=true`) swaps the lookup to the build's own branch, so a branch compares against its own last approved build.
+- `--baselineBranch ` overwrites the project's baseline branch. It is a project level setting, not a per run override.
 
 The build list stays one chronological list, and each build carries the branch it ran on.
 
@@ -85,7 +85,7 @@ The build list stays one chronological list, and each build carries the branch i
 
 The project holds one baseline build. The first build in the project becomes it and is approved automatically. Every later build, on any branch, is compared against that same build, and the build list separates the current **Baseline Build** from **Non Baseline Build** entries.
 
-To move the baseline to a different build, use **Mark as Baseline** on the build, or run the build with `--markBaseline`. Individual screenshots can be promoted into the current baseline with **Merge to Baseline**, and `--baselineBuild <build name>` still works for a one off comparison against a named build.
+To move the baseline to a different build, use **Mark as Baseline** on the build, or run the build with `--markBaseline`. Individual screenshots can be promoted into the current baseline with **Merge to Baseline**, and `--baselineBuild ` still works for a one off comparison against a named build.
 
 **Approving a build does not move the baseline**
 In a Single Baseline project the baseline is a build you point at, not the last build anyone approved. Approving the screenshots in a non baseline build sets that build to Approved and leaves the baseline where it is, so the next run still compares against the same reference. Use **Mark as Baseline** when you want the new state to become the reference.
@@ -100,7 +100,7 @@ Standard single source projects are unaffected. A Website, App or PDF project ke
 
 ## Additional Resources
 
-- [Omni Projects](https://www.testmuai.com/support/docs/smartui-omni-projects/)
-- [Baseline Management](https://www.testmuai.com/support/docs/smartui-baseline-management/)
-- [Smart Git Strategy](https://www.testmuai.com/support/docs/smartui-smart-git-strategy/)
-- [Baseline History](https://www.testmuai.com/support/docs/smartui-baseline-history/)
+- [Omni Projects](/support/docs/smartui-omni-projects/)
+- [Baseline Management](/support/docs/smartui-baseline-management/)
+- [Smart Git Strategy](/support/docs/smartui-smart-git-strategy/)
+- [Baseline History](/support/docs/smartui-baseline-history/)

@@ -62,12 +62,12 @@ headless: true
 | Key | Scope | Description |
 |-----|-------|-------------|
 | `mode` | root | `testing` (default) or `action`. Testing mode pushes through auth walls for negative-test assertions. Action mode halts on auth walls. |
-| `url` | root only | Start URL for the test's first step. Bare domains are normalized to `https://`. Overridden by the `--url` flag; falls back to the configured `default_url`. See [Default start URL](https://www.testmuai.com/support/docs/kane-cli-configuration/). |
-| `tags` | root only | Labels for selecting tests in batch runs. Accepts a YAML list, a bracketed inline list (`tags: [smoke, checkout]`), or a bare comma string (`tags: smoke, checkout`). Tags are trimmed, lowercased, and de-duplicated. Shown by `kane-cli testmd list` and the interactive picker; selected with [`testrun --tags`](https://www.testmuai.com/support/docs/kane-cli-testrun/#selecting-tests); recorded in the run's [evidence pack](https://www.testmuai.com/support/docs/kane-cli-evidence/). |
+| `url` | root only | Start URL for the test's first step. Bare domains are normalized to `https://`. Overridden by the `--url` flag; falls back to the configured `default_url`. See [Default start URL](/support/docs/kane-cli-configuration/). |
+| `tags` | root only | Labels for selecting tests in batch runs. Accepts a YAML list, a bracketed inline list (`tags: [smoke, checkout]`), or a bare comma string (`tags: smoke, checkout`). Tags are trimmed, lowercased, and de-duplicated. Shown by `kane-cli testmd list` and the interactive picker; selected with [`testrun --tags`](/support/docs/kane-cli-testrun/#selecting-tests); recorded in the run's [evidence pack](/support/docs/kane-cli-evidence/). |
 | `max_steps` | root + step | Max agent reasoning steps per step. Default: `30` |
 | `timeout` | root + step | Hard kill per step, in seconds |
 | `headless` | root | Run Chrome with no visible window |
-| `variables` | root + step | Variables with `{{name}}` syntax, same format as [Variables & Context](https://www.testmuai.com/support/docs/kane-cli-variables-and-context/) |
+| `variables` | root + step | Variables with `{{name}}` syntax, same format as [Variables & Context](/support/docs/kane-cli-variables-and-context/) |
 | `session_context` | root + per-step | Pre-loaded prior-run context for the agent. |
 | `code_export` | root + step | Generate Playwright code after the run |
 | `code_language` | root + step | `python` or `javascript` for code export |
@@ -75,12 +75,12 @@ headless: true
 | `target` | root | Where the test runs: a browser transport (`chrome`, the default, `cdp`, or `ws`) or a mobile target (`emulator` or `simulator`, a virtual Android or iOS device, on macOS Apple Silicon or on the cloud grid with `testrun run --remote`). See [Mobile Target](#mobile-target). |
 | `app` | root | Mobile only. The app under test: a build path (emulator `.apk`, simulator `.zip`) or an uploaded `APP…` id. Required with a mobile target, rejected with a browser target. |
 | `no_reset` | root | Mobile only. Keep the app's existing state between runs instead of resetting it. |
-| `device_name` | root | Mobile only. The default device for this test, as `kane-cli devices list --target <kind>` prints it (add `--remote` for the grid catalog). Overridden by `--device-name`. |
+| `device_name` | root | Mobile only. The default device for this test, as `kane-cli devices list --target ` prints it (add `--remote` for the grid catalog). Overridden by `--device-name`. |
 | `os_version` | root | Mobile only. The device's OS version (`14`, `17.5`). Overridden by `--os-version`. Required alongside `device_name`. |
 | `chrome_profile` | root only | Named Chrome profile under `~/.testmuai/kaneai/chrome-profiles/`. |
 | `cdp_endpoint` | root only | Reuse an external Chrome over CDP. |
 | `ws_endpoint` | root only | TestMu AI / Playwright WebSocket endpoint. |
-| `on_lock_conflict` | root only | Policy when another user holds the lock on this test in Test Manager. See [Lock conflicts](https://www.testmuai.com/support/docs/kane-cli-testmd-running/#lock-conflicts). |
+| `on_lock_conflict` | root only | Policy when another user holds the lock on this test in Test Manager. See [Lock conflicts](/support/docs/kane-cli-testmd-running/#lock-conflicts). |
 
 ### Mobile Target
 
@@ -99,11 +99,11 @@ no_reset: false              # optional
 - **`target`**: `emulator` runs on an Android emulator, `simulator` on an iOS simulator. The platform never appears separately, the target implies it.
 - **`app`**: the app under test, required with a mobile target and rejected with a browser one. A build path (emulator `.apk`, simulator `.zip`) or an uploaded app id, `APP` followed by six or more digits. On-device package ids are not accepted.
 - **`no_reset`**: optional. Keep the app's existing state between runs instead of resetting it.
-- **`device_name`** and **`os_version`**: optional per-test defaults for the device, in the vocabulary of `kane-cli devices list --target <kind>` for a device on this machine, or `kane-cli devices list --target <kind> --remote` for the grid catalog. The run flags `--device-name` and `--os-version` override them, and a name needs a version.
+- **`device_name`** and **`os_version`**: optional per-test defaults for the device, in the vocabulary of `kane-cli devices list --target ` for a device on this machine, or `kane-cli devices list --target  --remote` for the grid catalog. The run flags `--device-name` and `--os-version` override them, and a name needs a version.
 
 The nested form, `target: {platform, app}`, is not accepted. The parser refuses it and spells out the flat shape above.
 
-Mobile tests run with `kane-cli testmd run`, and a folder of them runs in one execution with [`testrun`](https://www.testmuai.com/support/docs/kane-cli-testrun/#mobile-members). On this machine that needs macOS Apple Silicon, and setup is covered in [Mobile Testing](https://www.testmuai.com/support/docs/kane-cli-mobile/). With [`testrun run --remote`](https://www.testmuai.com/support/docs/kane-cli-remote-execution/), the suite runs on a grid emulator or simulator from any machine.
+Mobile tests run with `kane-cli testmd run`, and a folder of them runs in one execution with [`testrun`](/support/docs/kane-cli-testrun/#mobile-members). On this machine that needs macOS Apple Silicon, and setup is covered in [Mobile Testing](/support/docs/kane-cli-mobile/). With [`testrun run --remote`](/support/docs/kane-cli-remote-execution/), the suite runs on a grid emulator or simulator from any machine.
 
 ### Root-only vs root-or-per-step
 
@@ -114,7 +114,7 @@ Mobile tests run with `kane-cli testmd run`, and a folder of them runs in one ex
 
 After the frontmatter, add a `# H1` title for the test. This is purely decorative. Kane CLI ignores everything before the first `## ` heading.
 
-Each `## H2` heading marks a test step. The heading text is a label for your reference; the agent reads the **step body** underneath it. Write the body as either plain English prose describing what the agent should do, or a single `@import <path>` line to pull in a reusable helper file. Do not mix prose and `@import` in the same step.
+Each `## H2` heading marks a test step. The heading text is a label for your reference; the agent reads the **step body** underneath it. Write the body as either plain English prose describing what the agent should do, or a single `@import ` line to pull in a reusable helper file. Do not mix prose and `@import` in the same step.
 
 ### Per-Step Config Overrides
 
@@ -141,14 +141,14 @@ Setting `optional: true` tells Kane CLI that a failure on this step should not f
 
 Default is `false`, in which case any failure stops the run and marks the remaining steps as skipped.
 
-`optional` is allowed on every prose step. On an `@import` step it is allowed only at the top level of a test file — see [Composing tests with @import](https://www.testmuai.com/support/docs/kane-cli-testmd-composition/#optional-imports).
+`optional` is allowed on every prose step. On an `@import` step it is allowed only at the top level of a test file — see [Composing tests with @import](/support/docs/kane-cli-testmd-composition/#optional-imports).
 
 ### Step body shapes
 
 The body of a step (everything after the optional `yaml` block) must be exactly one of:
 
-- **A prose objective** — one or more lines of natural language describing what the agent should do. A step body follows the same rules as any objective, so end it in a check of the result and phrase actions as goals — see [Writing objectives](https://www.testmuai.com/support/docs/kane-cli-modes/).
-- **An `@import`** — a single line of the form `@import <path>` and nothing else.
+- **A prose objective** — one or more lines of natural language describing what the agent should do. A step body follows the same rules as any objective, so end it in a check of the result and phrase actions as goals — see [Writing objectives](/support/docs/kane-cli-modes/).
+- **An `@import`** — a single line of the form `@import ` and nothing else.
 
 Mixing prose and `@import` in the same body is a parse error.
 
@@ -189,7 +189,7 @@ A one-line tweak at the top of a 20-step test re-authors all 20 steps on the nex
 |--------|-----|
 | Re-record one step | Edit only that step (steps after it cascade automatically) |
 | Force full re-authoring | Use `--author` flag for one run |
-| Wipe cache entirely | Run `rm -rf output-<stem>/` |
+| Wipe cache entirely | Run `rm -rf output-/` |
 
 ## Reusing Flows with `@import`
 
@@ -204,14 +204,14 @@ Extract repeating flows (login, setup, cookie banner dismissal) into helper file
 
 - Helper filename **must not** end in `_test.md`. Only `_test.md` files are valid entry points
 - Path resolves relative to the **importing file**, not the shell's working directory
-- The step body must be exactly `@import <path>` with no mixed prose or extra lines
+- The step body must be exactly `@import ` with no mixed prose or extra lines
 - The step's `yaml` block may contain **only** `optional`
 - `optional: true` on `@import` is allowed only at the root file level, not on nested imports
 - Variables and context propagate into helpers automatically
 
 Editing a helper re-authors that step in **every test that imports it**, plus everything after the import in those tests. The same cascade rule applies.
 
-Full detail: [Composing tests with @import](https://www.testmuai.com/support/docs/kane-cli-testmd-composition/).
+Full detail: [Composing tests with @import](/support/docs/kane-cli-testmd-composition/).
 
 ## Variables
 
@@ -229,11 +229,11 @@ Variables can be set in three places inside a `_test.md` file, in order of incre
 ````markdown
 ---
 variables:
-  tester_email:
-    value: "alice@example.com"
-  tester_password:
-    value: "s3cret-pa55"
-    secret: true
+tester_email:
+value: "alice@example.com"
+tester_password:
+value: "s3cret-pa55"
+secret: true
 ---
 
 ## Switch to the staging tenant
@@ -250,7 +250,7 @@ Shorthand `name: "value"` works too — `tester_email: "alice@example.com"` is e
 |---|---|---|---|---|
 | `value` | yes | string | — | The variable's value. Entries without `value` are rejected. |
 | `secret` | no | boolean | `false` | When `true`, the value is masked in logs and routed to the secrets store. |
-| `syntax` | no | string | `{{<name>}}` | Custom placeholder syntax. |
+| `syntax` | no | string | `{{}}` | Custom placeholder syntax. |
 
 ### Secrets
 
@@ -258,9 +258,9 @@ Secrets are variables with `secret: true`. They are masked in displayed output, 
 
 ```yaml
 variables:
-  api_key:
-    value: "sk-live-abc123"
-    secret: true
+api_key:
+value: "sk-live-abc123"
+secret: true
 ```
 
 ## Context
@@ -274,7 +274,7 @@ local_context: ".testmuai/project-notes.md"
 ---
 ```
 
-You can pass either a file path (resolved at runtime) or inline Markdown text. See [Variables and context](https://www.testmuai.com/support/docs/kane-cli-variables-and-context/#context-files) for the full discovery rules.
+You can pass either a file path (resolved at runtime) or inline Markdown text. See [Variables and context](/support/docs/kane-cli-variables-and-context/#context-files) for the full discovery rules.
 
 ## Recording a Test from a Live Session
 
@@ -294,26 +294,26 @@ Without `--name`, ad-hoc runs are ephemeral and nothing is written to disk.
 
 | Command | Purpose |
 |---------|---------|
-| `kane-cli testmd run <path> --agent` | Run a test file |
+| `kane-cli testmd run  --agent` | Run a test file |
 | `kane-cli testmd list` | List `*_test.md` files under the current directory |
-| `kane-cli testmd status <path>` | Show Test Manager identity and local sync state |
-| `kane-cli testmd export <path>` | Regenerate code export from existing recordings (no browser launch) |
-| `kane-cli testmd delete <path>` | Delete the test and its `output-<stem>/` cache locally. Does NOT delete from Test Manager |
+| `kane-cli testmd status ` | Show Test Manager identity and local sync state |
+| `kane-cli testmd export ` | Regenerate code export from existing recordings (no browser launch) |
+| `kane-cli testmd delete ` | Delete the test and its `output-/` cache locally. Does NOT delete from Test Manager |
 
-Full detail: [Running test.md files](https://www.testmuai.com/support/docs/kane-cli-testmd-running/).
+Full detail: [Running test.md files](/support/docs/kane-cli-testmd-running/).
 
 ## Flags for `testmd run`
 
-All [`kane-cli run` flags](https://www.testmuai.com/support/docs/kane-cli-cli-reference/) apply (`--agent`, `--headless`, `--max-steps`, `--timeout`, `--variables`, etc.), plus these additional flags:
+All [`kane-cli run` flags](/support/docs/kane-cli-cli-reference/) apply (`--agent`, `--headless`, `--max-steps`, `--timeout`, `--variables`, etc.), plus these additional flags:
 
 | Flag | Default | Description |
 |------|---------|-------------|
-| `--name <name>` | none | Persist the run under this name. Must match `[a-zA-Z0-9_-]+` |
-| `--on-lock-conflict <mode>` | none | Behavior when another user holds the test's edit lock: `readonly` (replay-only, no upload), `fail` (exit 2), or `wait` (block until released) |
+| `--name ` | none | Persist the run under this name. Must match `[a-zA-Z0-9_-]+` |
+| `--on-lock-conflict ` | none | Behavior when another user holds the test's edit lock: `readonly` (replay-only, no upload), `fail` (exit 2), or `wait` (block until released) |
 | `--retry` | off | On replay failure, restart with a shrinking replay window |
-| `--retry-count <n>` | `3` | Max retry restarts before falling back to full re-author |
+| `--retry-count ` | `3` | Max retry restarts before falling back to full re-author |
 | `--author` | off | Force authoring every step, skipping replay entirely |
-| `--code-language <lang>` | `python` | Code export language: `python` or `javascript` |
+| `--code-language ` | `python` | Code export language: `python` or `javascript` |
 
 Flag values win over frontmatter for all settings **except** `variables`. The file owns variables. You can add new keys via flags but cannot override file-defined ones.
 
@@ -324,14 +324,14 @@ After a run, Kane CLI creates an output directory next to the test file:
 ```
 amazon_test.md
 output-amazon/
-  Result.md                      # Human-readable run report
-  .internal/                     # Cached recordings, do not edit
-  playwright-python-code/        # Only if code_export is enabled
+Result.md                      # Human-readable run report
+.internal/                     # Cached recordings, do not edit
+playwright-python-code/        # Only if code_export is enabled
 ```
 
-`output-<stem>/` is **commit-safe**. Commit it to git so teammates and CI replay the same recordings.
+`output-/` is **commit-safe**. Commit it to git so teammates and CI replay the same recordings.
 
-For tests using `@import`, helper recordings land next to the helper file in `helper-output-<helper>-<root>-<step>/` directories. These are also commit-safe.
+For tests using `@import`, helper recordings land next to the helper file in `helper-output---/` directories. These are also commit-safe.
 
 ### Result.md
 
@@ -349,10 +349,10 @@ To check whether a test passed or where it failed, read `Result.md` instead of r
 
 ```bash
 kane-cli testmd run ./tests/checkout_test.md \
-  --agent \
-  --headless \
-  --on-lock-conflict wait \
-  --retry
+--agent \
+--headless \
+--on-lock-conflict wait \
+--retry
 ```
 
 | Flag | Purpose |
@@ -380,15 +380,15 @@ Parse errors abort **before** any browser launch with exit code `2`:
 | `frontmatter is missing closing '---'` | Add the trailing `---` |
 | `invalid YAML in frontmatter` | Validate the YAML block |
 | `step-config fenced ```yaml block is not closed` | A per-step `yaml` block is missing its closing ` ``` `. |
-| `invalid YAML in step config: <details>` | Per-step YAML is malformed. |
+| `invalid YAML in step config: ` | Per-step YAML is malformed. |
 | `step body must be exactly one of prose / @import` | Split into two steps |
-| `step config 'optional' must be boolean: got <type>` | `optional` was set to a non-boolean. |
-| `variable '<k>' must be a string or { value: ... } object` | A variable entry is the wrong shape. |
+| `step config 'optional' must be boolean: got ` | `optional` was set to a non-boolean. |
+| `variable '' must be a string or { value: ... } object` | A variable entry is the wrong shape. |
 | `step config on @import may only contain 'optional'` | Remove other keys from the yaml block |
 | `cannot @import a test file` | Imports may only reference helpers (not files ending in `_test.md`) |
 | `cyclic reference` | Restructure helpers to break the circular dependency |
 | `chrome config is global-only` | Move Chrome key to root frontmatter |
-| `'<key>' is run-level and cannot be set per-step` | Move `mode` / `on_lock_conflict` to root frontmatter |
+| `'' is run-level and cannot be set per-step` | Move `mode` / `on_lock_conflict` to root frontmatter |
 | `tags must be a non-empty list of non-empty strings` | `tags:` is present but empty, or one of its entries is empty. |
 | `unknown config key` | Remove or fix the key |
 | `auth/identity keys are CLI-only` | Pass `username` / `access_key` as CLI flags, not in frontmatter |
@@ -402,11 +402,11 @@ Parse errors abort **before** any browser launch with exit code `2`:
 mode: testing
 headless: true
 variables:
-  username:
-    value: "testuser@example.com"
-  password:
-    value: "s3cret!"
-    secret: true
+username:
+value: "testuser@example.com"
+password:
+value: "s3cret!"
+secret: true
 ---
 
 # Checkout flow
@@ -444,9 +444,9 @@ kane-cli testmd run tests/checkout_test.md --agent
 
 ## Next Steps
 
-- [Writing Objectives](https://www.testmuai.com/support/docs/kane-cli-writing-objectives/): Learn how to write effective natural language objectives
-- [Variables & Context](https://www.testmuai.com/support/docs/kane-cli-variables-and-context/): Parameterize tests with variables, secrets, and context files
-- [Agent Mode](https://www.testmuai.com/support/docs/kane-cli-agent-mode/): Parse structured NDJSON output from Kane CLI
-- [CI/CD Integration](https://www.testmuai.com/support/docs/kane-cli-cicd/): Add Kane CLI to your pipeline
-- [CLI Reference](https://www.testmuai.com/support/docs/kane-cli-cli-reference/): Full flag and command reference
-- [Troubleshooting](https://www.testmuai.com/support/docs/kane-cli-troubleshooting/): Debug common issues
+- [Writing Objectives](/support/docs/kane-cli-writing-objectives/): Learn how to write effective natural language objectives
+- [Variables & Context](/support/docs/kane-cli-variables-and-context/): Parameterize tests with variables, secrets, and context files
+- [Agent Mode](/support/docs/kane-cli-agent-mode/): Parse structured NDJSON output from Kane CLI
+- [CI/CD Integration](/support/docs/kane-cli-cicd/): Add Kane CLI to your pipeline
+- [CLI Reference](/support/docs/kane-cli-cli-reference/): Full flag and command reference
+- [Troubleshooting](/support/docs/kane-cli-troubleshooting/): Debug common issues

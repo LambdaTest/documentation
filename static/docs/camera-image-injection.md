@@ -90,7 +90,7 @@ Refer to the code snippets given below to upload the image with the action `Imag
 
 You need to first add a logic to inject the uploaded image in the script. Thereafter add the logic to click the camera button in the mobile app. This will show you the last injected image on your mobile app screen.
 
-> 📕 Check the [documentation for Camera Image Injection](https://www.testmuai.com/support/docs/camera-image-injection-on-real-devices/) feature in Manual App Testing on Real devices
+> 📕 Check the [documentation for Camera Image Injection](/support/docs/camera-image-injection-on-real-devices/) feature in Manual App Testing on Real devices
 
 ## Image Injection on Mobile Browsers and In-App Web Pages
 
@@ -110,7 +110,7 @@ To unlock this feature, please contact your TestMu AI support representative, re
 | Android | **Chrome** | ✅ Web Automation | Chrome is used when `browserName` is omitted. |
 | Android | **Web pages inside native apps** (KYC SDKs, hybrid apps) | ✅ App Automation | Use the native app image injection capabilities. |
 | iOS | **Safari** | ✅ Web Automation | No setup needed. |
-| iOS | **Chrome** | ❌ | iOS Chrome is not available for real device web automation. Use [manual Browser Testing](https://www.testmuai.com/support/docs/camera-image-injection-on-real-devices/#image-injection-in-real-device-browser-testing) instead. |
+| iOS | **Chrome** | ❌ | iOS Chrome is not available for real device web automation. Use [manual Browser Testing](/support/docs/camera-image-injection-on-real-devices/#image-injection-in-real-device-browser-testing) instead. |
 | Android | Other browsers (Samsung Internet, Firefox, and others) | ❌ | The session is refused. |
 | iOS | Web pages inside iOS apps | ❌ | Not supported. |
 
@@ -128,7 +128,7 @@ Upload the image with the same cURL command as [Step 1 for app automation](#step
 |---|---|---|---|
 | `enableImageInjection` | Boolean | `true` | Required. Turns on image injection for the session. |
 | `media` | String | `lt://MEDIA...` | The image the camera shows from the start of the session. Images only. |
-| `browserName` | String | Android: `Chrome`, iOS: `Safari` | Optional. Any other browser is refused with `enableImageInjection capability is not supported with browserName "<name>"`. |
+| `browserName` | String | Android: `Chrome`, iOS: `Safari` | Optional. Any other browser is refused with `enableImageInjection capability is not supported with browserName ""`. |
 
   {`caps = {
     "browserName": "Safari",

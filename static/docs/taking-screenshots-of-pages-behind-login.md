@@ -79,7 +79,7 @@ Kudos, you have successfully configured the Login profile. This profile will be 
 
 ## Running Automated Screenshot After The Login Page
 
-**Step 1:** Login to TestMu AI and go to [Screenshot Testing](https://www.testmuai.com/support/docs/automated-screenshot-testing/). Enable the flag for the profile you wish to test.
+**Step 1:** Login to TestMu AI and go to [Screenshot Testing](/support/docs/automated-screenshot-testing/). Enable the flag for the profile you wish to test.
 
 **Step 2:** Now, enter the Screenshot Test URL and hit the capture button. To carry out the above demonstration, we are making use of the Test URL: [https://integrations.lambdatest.com/](https://integrations.lambdatest.com)
 

@@ -40,18 +40,18 @@ import time
 from appium import webdriver
 
 desired_cap = {
-  'w3c': True,
-  'platformName': 'iOS',
-  'platformVersion': '13',
-  'deviceName':"iPhone 11",
-  'nativeWebScreenshot':True,
-  'build': 'Demo',
-  'isRealMobile' : True,// real mobile device capability
-  'console': True,
-  'visual': True,
-  'network': True,
-  'tunnel' : False,
-  "newCommandTimeout": 300
+'w3c': True,
+'platformName': 'iOS',
+'platformVersion': '13',
+'deviceName':"iPhone 11",
+'nativeWebScreenshot':True,
+'build': 'Demo',
+'isRealMobile' : True,// real mobile device capability
+'console': True,
+'visual': True,
+'network': True,
+'tunnel' : False,
+"newCommandTimeout": 300
 }
 
 url = "https://LT_USERNAME:LT_ACCESS_KEY@mobile-hub.lambdatest.com/wd/hub"
@@ -123,29 +123,29 @@ options = AppiumOptions()
 options.set_capability("platformName", "android")
 options.set_capability("browserName", "Chrome")
 options.set_capability("lt:options", {
-    "deviceName": "Galaxy S24",
-    "platformVersion": "14",
-    "isRealMobile": True,  # real mobile device capability
-    "build": "Mobile Web Automation Demo",
-    "name": "ToDo app in Chrome on a real Android device",
+"deviceName": "Galaxy S24",
+"platformVersion": "14",
+"isRealMobile": True,  # real mobile device capability
+"build": "Mobile Web Automation Demo",
+"name": "ToDo app in Chrome on a real Android device",
 })
 
 driver = webdriver.Remote(
-    command_executor=f"https://{username}:{access_key}@mobile-hub.lambdatest.com/wd/hub",
-    options=options,
+command_executor=f"https://{username}:{access_key}@mobile-hub.lambdatest.com/wd/hub",
+options=options,
 )
 
 try:
-    driver.get("https://www.testmuai.com/selenium-playground/todo-app/")
-    driver.find_element(By.NAME, "li1").click()
-    driver.find_element(By.NAME, "li2").click()
-    driver.find_element(By.ID, "sampletodotext").send_keys("item 1")
-    driver.execute_script("document.getElementById('addbutton').click();")
-    WebDriverWait(driver, 10).until(
-        lambda d: d.find_elements(By.XPATH, "//li/span[text()='item 1']")
-    )
+driver.get("https://www.testmuai.com/selenium-playground/todo-app/")
+driver.find_element(By.NAME, "li1").click()
+driver.find_element(By.NAME, "li2").click()
+driver.find_element(By.ID, "sampletodotext").send_keys("item 1")
+driver.execute_script("document.getElementById('addbutton').click();")
+WebDriverWait(driver, 10).until(
+lambda d: d.find_elements(By.XPATH, "//li/span[text()='item 1']")
+)
 finally:
-    driver.quit()
+driver.quit()
 ```
 
 To run the same test in Safari on a real iPhone, set `platformName` to `ios` and `browserName` to `Safari`, and choose an iOS device in `lt:options`, for example `"deviceName": "iPhone 15"` with `"platformVersion": "18"`. Run the file with `python todo_real_android.py` and find the session in the Automation Dashboard as described above.

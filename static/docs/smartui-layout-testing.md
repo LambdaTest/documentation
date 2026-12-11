@@ -2,6 +2,41 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
+();\n    options.put(\"ignoreType\", Arrays.asList(\"layout\"));\n\n    // Take a screenshot with layout comparison enabled\n    smartuiSnapshot(driver, \"ScreenshotName\", options);"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "2. Using SmartUI SDK (smartUISnapshot command)",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Python",
+        "text": "    # Set options to focus only on layout structure\n    options = {\n        \"ignoreType\": [\"layout\"]\n    }\n\n    # Take a screenshot with layout comparison enabled\n    smartui_snapshot(driver, \"ScreenshotName\", options)"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Take a screenshot with layout comparison enabled",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "C#",
+        "text": "    // Set options to focus only on layout structure\n    var options = new Dictionary\n    {\n        { \"ignoreType\", new List { \"layout\" } }\n    };\n\n    // Take a screenshot with layout comparison enabled\n    await SmartUI.Snapshot(driver, \"ScreenshotName\", options);"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Take a screenshot with layout comparison enabled",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Ruby",
+        "text": "    # Set options to focus only on layout structure\n    options = {\n      ignoreType: [\"layout\"]\n    }\n\n    # Take a screenshot with layout comparison enabled\n    smartui_snapshot(driver, \"ScreenshotName\", options)"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Here's a complete example showing how to implement layout comparison in a test",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "JavaScript",
+        "text": "describe('Layout Structure Test', () => {\n  it('should verify layout structure while ignoring content and style changes', async () => {\n    // Navigate to the page\n    await driver.get('https://example.com');\n\n    // Wait for layout to stabilize (important for dynamic content)\n    await driver.wait(until.elementLocated(By.cssSelector('.main-content')), 5000);\n\n    // Configure options to focus only on layout structure\n    let options = {\n      ignoreType: [\"layout\"]\n    };\n\n    // Take screenshot with layout comparison\n    await smartuiSnapshot(driver, \"HomePageLayout\", options);\n  });\n});"
+      }
+    ],
+    "dateModified": "2026-09-09T19:10:37+05:30"
+  }) }}
+/>
+
 Layout testing is a specialized approach to visual testing that focuses on verifying the structural integrity and arrangement of UI elements rather than their specific content or styling. It ensures that your application's visual hierarchy and element positioning remain consistent across different environments and updates.
 
 The example below demonstrates localisation testing, one of the major use cases of layout testing, where a webpage is tested across languages and locales.
@@ -61,7 +96,7 @@ If you use **SmartUI Hooks** (visual tests through Selenium / Playwright / Cypre
 
 For **`LT:Options`**, you still set **`smartUI.project`** (and `visual`, credentials). **Do not** assume `LT:Options.ignoreType: ['layout']` or similar capability-only snippets alone will enable layout for Hooks; that does not match current supported behavior.
 
-**See:** [SmartUI Hooks - Layout, Full Page, and Smart Ignore](https://www.testmuai.com/support/docs/smartui-hooks-layout-fullpage-smartignore/) for Java, JavaScript, and C# hook examples.
+**See:** [SmartUI Hooks - Layout, Full Page, and Smart Ignore](/support/docs/smartui-hooks-layout-fullpage-smartignore/) for Java, JavaScript, and C# hook examples.
 
 ### 2. Using SmartUI SDK (smartUISnapshot command)
 If you are using the SmartUI SDK (`smartui exec`), you need to set the `ignoreType` option to `"layout"` when taking a specific screenshot within your code:
@@ -69,8 +104,8 @@ If you are using the SmartUI SDK (`smartui exec`), you need to set the `ignoreTy
 ```javascript
 // Set options to focus only on layout structure
 let options = {
-        ignoreType: ["layout"]
-      }
+ignoreType: ["layout"]
+}
 
 // Take a screenshot with layout comparison enabled
 await smartuiSnapshot(driver, "ScreenshotName", options);
@@ -88,7 +123,7 @@ smartuiSnapshot(driver, "ScreenshotName", options);
 ```python
 # Set options to focus only on layout structure
 options = {
-    "ignoreType": ["layout"]
+"ignoreType": ["layout"]
 }
 
 # Take a screenshot with layout comparison enabled
@@ -99,7 +134,7 @@ smartui_snapshot(driver, "ScreenshotName", options)
 // Set options to focus only on layout structure
 var options = new Dictionary<string, object>
 {
-    { "ignoreType", new List<string> { "layout" } }
+{ "ignoreType", new List<string> { "layout" } }
 };
 
 // Take a screenshot with layout comparison enabled
@@ -109,7 +144,7 @@ await SmartUI.Snapshot(driver, "ScreenshotName", options);
 ```ruby
 # Set options to focus only on layout structure
 options = {
-  ignoreType: ["layout"]
+ignoreType: ["layout"]
 }
 
 # Take a screenshot with layout comparison enabled
@@ -120,7 +155,7 @@ smartui_snapshot(driver, "ScreenshotName", options)
 
 Layout comparison as described above applies to the entire capture, so content and color regressions anywhere on the page stop being reported. When only part of the page has dynamic content, draw a **Layout Region** on that area in the SmartUI dashboard instead. Inside the region SmartUI reports structural changes only, and the rest of the capture keeps its normal comparison mode.
 
-Layout Regions work for both web captures and PDF comparisons, and they persist across builds like any other annotated region. For web comparisons they need the DOM to have been recorded at capture time, which SmartUI CLI and SDK captures do automatically. See [Layout Regions](https://www.testmuai.com/support/docs/smartui-layout-regions/) for the full workflow.
+Layout Regions work for both web captures and PDF comparisons, and they persist across builds like any other annotated region. For web comparisons they need the DOM to have been recorded at capture time, which SmartUI CLI and SDK captures do automatically. See [Layout Regions](/support/docs/smartui-layout-regions/) for the full workflow.
 
 ## Known Limitations
 
@@ -152,27 +187,27 @@ Here's a complete example showing how to implement layout comparison in a test:
 
 ```javascript
 describe('Layout Structure Test', () => {
-  it('should verify layout structure while ignoring content and style changes', async () => {
-    // Navigate to the page
-    await driver.get('https://example.com');
+it('should verify layout structure while ignoring content and style changes', async () => {
+// Navigate to the page
+await driver.get('https://example.com');
 
-    // Wait for layout to stabilize (important for dynamic content)
-    await driver.wait(until.elementLocated(By.cssSelector('.main-content')), 5000);
+// Wait for layout to stabilize (important for dynamic content)
+await driver.wait(until.elementLocated(By.cssSelector('.main-content')), 5000);
 
-    // Configure options to focus only on layout structure
-    let options = {
-      ignoreType: ["layout"]
-    };
+// Configure options to focus only on layout structure
+let options = {
+ignoreType: ["layout"]
+};
 
-    // Take screenshot with layout comparison
-    await smartuiSnapshot(driver, "HomePageLayout", options);
-  });
+// Take screenshot with layout comparison
+await smartuiSnapshot(driver, "HomePageLayout", options);
+});
 });
 ```
 
 ## Additional Resources
 
 - [SmartUI SDK Documentation](/docs/smartui-sdk-config-options)
-- [Visual Regression Testing Guide](https://www.testmuai.com/support/docs/smart-visual-regression-testing/)
+- [Visual Regression Testing Guide](/support/docs/smart-visual-regression-testing/)
 - [Comparison Settings Documentation](/docs/test-settings-options)
-- [Hooks: Layout + Full Page + Smart Ignore](https://www.testmuai.com/support/docs/smartui-hooks-layout-fullpage-smartignore/)
+- [Hooks: Layout + Full Page + Smart Ignore](/support/docs/smartui-hooks-layout-fullpage-smartignore/)

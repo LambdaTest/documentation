@@ -246,7 +246,7 @@ assert the profile button's background color is blue
 
 KaneAI supports deep links for navigating directly to specific screens in your app, bypassing the normal navigation flow using the slash command.
 
-Deep links are excellent for test setup. Jump directly to the screen you want to test instead of navigating through the entire app flow. See [Deep Link Support](https://www.testmuai.com/support/docs/kane-ai-deeplink-support).
+Deep links are excellent for test setup. Jump directly to the screen you want to test instead of navigating through the entire app flow. See [Deep Link Support](/support/docs/kane-ai-deeplink-support).
 
 ## Mobile-Specific Testing Scenarios
 
@@ -325,7 +325,7 @@ Set network throttling before or during the test session to simulate real-world 
 - **2G/3G**: Test on slow connections
 - **Custom**: Define specific bandwidth limits
 
-See [Network Throttling](https://www.testmuai.com/support/docs/kaneai-network-throttling) for configuration.
+See [Network Throttling](/support/docs/kaneai-network-throttling) for configuration.
 
 ### GPS Mocking (Mobile)
 
@@ -337,7 +337,7 @@ Test location-dependent features by mocking GPS coordinates:
 assert "Stores near New York" is visible
 ```
 
-See [Geolocation Testing](https://www.testmuai.com/support/docs/kane-ai-geolocation-tunnel-proxy).
+See [Geolocation Testing](/support/docs/kane-ai-geolocation-tunnel-proxy).
 
 ## Best Practices for Mobile App Testing
 

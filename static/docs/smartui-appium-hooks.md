@@ -78,45 +78,45 @@ Once you have created a SmartUI Project, you can generate screenshots by running
 
 ```javascript title="Please replace your capabilities in your Remote Webdriver DesiredCapabilities configuration. This sample is for NodeJS"
 let capabilities = {
-  deviceName: "iPhone 12", // Configure your Device for appium test (Mandatory)
-  platformName: "ios", // Configure your OS for appium test (Mandatory)
-  platformVersion: "14", // Configure your OS Version for appium test (Mandatory)
-  isRealMobile: true, // Configure if you want to test in a real-device (Mandatory)
-  app: "APP_URL", // Set your uploaded App URL for testing (Mandatory)
-  //highlight-next-line
-  visual: true, // Configure your Capture screenshot  for appium test (Mandatory)
-  name: "testing app session ", // Name of the test for appium (Recommended)
-  build: "Real Device App Build", // Name of the build for appium (Recommended)
-  //highlight-start
-  "smartUI.project": "<Your Project Name>", // Replace the name of project with the new project name (Mandatory)
-  "smartUI.build": "<Your Build Name>", // Replace the name of Build with the new Build name (Optional)
-  "smartUI.baseline": false, // Enable if you want to update to a new baseline build (Optional)
-  "smartUI.cropStatusBar" : true, // Optional (By default true)
-  "smartUI.cropFooter" : true, // Optional (By default false)
-  "smartUI.captureDom" : true, // Optional: save the element tree with each screenshot for Smart RCA (By default false)
-  //highlight-end
+deviceName: "iPhone 12", // Configure your Device for appium test (Mandatory)
+platformName: "ios", // Configure your OS for appium test (Mandatory)
+platformVersion: "14", // Configure your OS Version for appium test (Mandatory)
+isRealMobile: true, // Configure if you want to test in a real-device (Mandatory)
+app: "APP_URL", // Set your uploaded App URL for testing (Mandatory)
+//highlight-next-line
+visual: true, // Configure your Capture screenshot  for appium test (Mandatory)
+name: "testing app session ", // Name of the test for appium (Recommended)
+build: "Real Device App Build", // Name of the build for appium (Recommended)
+//highlight-start
+"smartUI.project": "<Your Project Name>", // Replace the name of project with the new project name (Mandatory)
+"smartUI.build": "<Your Build Name>", // Replace the name of Build with the new Build name (Optional)
+"smartUI.baseline": false, // Enable if you want to update to a new baseline build (Optional)
+"smartUI.cropStatusBar" : true, // Optional (By default true)
+"smartUI.cropFooter" : true, // Optional (By default false)
+"smartUI.captureDom" : true, // Optional: save the element tree with each screenshot for Smart RCA (By default false)
+//highlight-end
 };
 
 // Connecting to the LambdaTest appium Cloud Grid with SmartUI
 let gridUrl =
-  "https://" +
-  "<Your Username>" +
-  ":" +
-  "<Your Access Key>" +
-  `@mobile-hub.lambdatest.com/wd/hub`;
+"https://" +
+"<Your Username>" +
+":" +
+"<Your Access Key>" +
+`@mobile-hub.lambdatest.com/wd/hub`;
 
 // Here is your Remote WebDrive Connection
 let driver = await new webdriver.Builder()
-  .usingServer(gridUrl)
-  .withCapabilities(capabilities)
-  .build();
+.usingServer(gridUrl)
+.withCapabilities(capabilities)
+.build();
 ```
 **Important**
 
 It is important that the `visual:true` is set your capabilities configuration for capturing the screenshots to SmartUI - Visual Regression tests and add into the build for comparison. If this capability is not added then the build status will be shown as `Error`.
 
 **Smart RCA for native apps**
-Set `smartUI.captureDom` to `true` to save the app's element tree with each screenshot. SmartUI uses it to show which element moved, resized or changed text. See [Smart RCA for Native Apps on Real Devices](https://www.testmuai.com/support/docs/smartui-root-cause-analysis/#smart-rca-for-native-apps-on-real-devices).
+Set `smartUI.captureDom` to `true` to save the app's element tree with each screenshot. SmartUI uses it to show which element moved, resized or changed text. See [Smart RCA for Native Apps on Real Devices](/support/docs/smartui-root-cause-analysis/#smart-rca-for-native-apps-on-real-devices).
 
 - Webhook for taking the screenshot - This part of the code needs to be attached below the required segment of appium script of which we would like to take the screenshot to test on.
 
@@ -158,15 +158,15 @@ This is especially useful for enterprise applications where certain UI elements 
 
 ```javascript title="Example: Ignoring Dynamic Elements in Node.js"
 let config = {
-  screenshotName: 'Home Screen',
-  ignoreBoxes: JSON.stringify({
-    xpath: [
-      "//*[@text='Backpack']",
-      "//*[@text='Onesie']",
-      "//*[@text='PRODUCTS']",
-      "//*[@text='Terms of Service | Privacy Policy']"
-    ]
-  })
+screenshotName: 'Home Screen',
+ignoreBoxes: JSON.stringify({
+xpath: [
+"//*[@text='Backpack']",
+"//*[@text='Onesie']",
+"//*[@text='PRODUCTS']",
+"//*[@text='Terms of Service | Privacy Policy']"
+]
+})
 };
 
 await driver.execute("smartui.takeScreenshot", config);
@@ -174,13 +174,13 @@ await driver.execute("smartui.takeScreenshot", config);
 
 ```javascript title="Example: Selecting Only Critical Regions in Node.js"
 let config = {
-  screenshotName: 'Checkout Form',
-  selectBoxes: JSON.stringify({
-    xpath: [
-      "//*[@resource-id='checkout-form']",
-      "//*[@resource-id='total-amount']"
-    ]
-  })
+screenshotName: 'Checkout Form',
+selectBoxes: JSON.stringify({
+xpath: [
+"//*[@resource-id='checkout-form']",
+"//*[@resource-id='total-amount']"
+]
+})
 };
 
 await driver.execute("smartui.takeScreenshot", config);
@@ -190,18 +190,18 @@ await driver.execute("smartui.takeScreenshot", config);
 
 ```javascript
 let config = {
-  screenshotName: '<Your Screenshot Name>',
-  ignoreBoxes: JSON.stringify({
-    xpath: ["//*[@text='Dynamic Ad']", "//*[@id='timestamp']"]
-  })
+screenshotName: '<Your Screenshot Name>',
+ignoreBoxes: JSON.stringify({
+xpath: ["//*[@text='Dynamic Ad']", "//*[@id='timestamp']"]
+})
 };
 await driver.execute("smartui.takeScreenshot", config);
 ```
 
 ```python
 config = {
-    'screenshotName': '<Your Screenshot Name>',
-    'ignoreBoxes': '{"xpath": ["//*[@text=\'Dynamic Ad\']", "//*[@id=\'timestamp\']"]}'
+'screenshotName': '<Your Screenshot Name>',
+'ignoreBoxes': '{"xpath": ["//*[@text=\'Dynamic Ad\']", "//*[@id=\'timestamp\']"]}'
 }
 driver.execute_script("smartui.takeScreenshot", config)
 ```
@@ -212,7 +212,7 @@ configIgnore.put("screenshotName", "Screenshot");
 
 Map<String, Object> ignoreBoxes = new HashMap<>();
 ignoreBoxes.put("xpath", new String[]{
-    "//*[@name='Toast']"
+"//*[@name='Toast']"
 });
 
 configIgnore.put("ignoreBoxes", ignoreBoxes);
@@ -222,16 +222,16 @@ configIgnore.put("ignoreBoxes", ignoreBoxes);
 
 ```csharp
 var config = new Dictionary<string, object> {
-  {"screenshotName", "<Your Screenshot Name>"},
-  {"ignoreBoxes", "{\"xpath\": [\"//*[@text='Dynamic Ad']\", \"//*[@id='timestamp']\"]}"}
+{"screenshotName", "<Your Screenshot Name>"},
+{"ignoreBoxes", "{\"xpath\": [\"//*[@text='Dynamic Ad']\", \"//*[@id='timestamp']\"]}"}
 };
 driver.ExecuteScript("smartui.takeScreenshot", config);
 ```
 
 ```ruby
 config = {
-  'screenshotName' => '<Your Screenshot Name>',
-  'ignoreBoxes' => '{"xpath": ["//*[@text=\'Dynamic Ad\']", "//*[@id=\'timestamp\']"]}'
+'screenshotName' => '<Your Screenshot Name>',
+'ignoreBoxes' => '{"xpath": ["//*[@text=\'Dynamic Ad\']", "//*[@id=\'timestamp\']"]}'
 }
 driver.execute_script("smartui.takeScreenshot", config)
 ```
@@ -288,18 +288,18 @@ Add the following **Webhook** to your test cases where we need to capture the sc
 
 ```javascript
 let config = {
-  screenshotName: '<Name of your screenshot>',
-  fullPage: true,
-  pageCount: 15   // Enter the number of pages for the Full Page screenshot (Minimum 1, Maximum 20)
+screenshotName: '<Name of your screenshot>',
+fullPage: true,
+pageCount: 15   // Enter the number of pages for the Full Page screenshot (Minimum 1, Maximum 20)
 };
 await driver.execute("smartui.takeScreenshot", config);
 ```
 
 ```python
 config = {
-  'screenshotName': '<Your Screenshot Name>',
-  'fullPage': True,
-  'pageCount': 15 # Enter the number of pages for the Full Page screenshot (Minimum 1, Maximum 20)
+'screenshotName': '<Your Screenshot Name>',
+'fullPage': True,
+'pageCount': 15 # Enter the number of pages for the Full Page screenshot (Minimum 1, Maximum 20)
 }
 driver.execute("smartui.takeScreenshot", config)
 <TabItem value='ruby-2' label='Ruby' default>
@@ -437,7 +437,7 @@ await driver.execute("smartui.takeScreenshot=Screen Loaded");
 
 **Solutions**:
 1. Verify `visual: true` is set in capabilities:
-   ```javascript
+```javascript
    let capabilities = {
      visual: true, // Must be set
      // ... other capabilities
@@ -557,19 +557,19 @@ await driver.execute("smartui.takeScreenshot=Screen Loaded");
 
 If you encounter issues not covered here:
 
-- Review the [Comprehensive Troubleshooting Guide](https://www.testmuai.com/support/docs/smartui-troubleshooting-guide) for detailed solutions
-- Check [SmartUI Configuration Options](https://www.testmuai.com/support/docs/smartui-sdk-config-options) documentation
-- See [Handling Dynamic Data](https://www.testmuai.com/support/docs/smartui-handle-dynamic-data) for dynamic content issues
+- Review the [Comprehensive Troubleshooting Guide](/support/docs/smartui-troubleshooting-guide) for detailed solutions
+- Check [SmartUI Configuration Options](/support/docs/smartui-sdk-config-options) documentation
+- See [Handling Dynamic Data](/support/docs/smartui-handle-dynamic-data) for dynamic content issues
 - Visit [TestMu AI Support](https://www.testmuai.com/support/docs/) for additional resources
 - Contact support at support@testmuai.com or use [24/7 Chat Support](https://www.testmuai.com/support/docs/)
 
 ## Additional Resources
 
-- [Comprehensive Troubleshooting Guide](https://www.testmuai.com/support/docs/smartui-troubleshooting-guide)
-- [SmartUI Configuration Options](https://www.testmuai.com/support/docs/smartui-sdk-config-options)
-- [Handling Dynamic Data](https://www.testmuai.com/support/docs/smartui-handle-dynamic-data)
-- [Baseline Management](https://www.testmuai.com/support/docs/smartui-baseline-management)
-- [Running Your First Project](https://www.testmuai.com/support/docs/smartui-running-your-first-project)
-- [Appium Documentation](https://www.testmuai.com/support/docs/appium-nodejs/)
+- [Comprehensive Troubleshooting Guide](/support/docs/smartui-troubleshooting-guide)
+- [SmartUI Configuration Options](/support/docs/smartui-sdk-config-options)
+- [Handling Dynamic Data](/support/docs/smartui-handle-dynamic-data)
+- [Baseline Management](/support/docs/smartui-baseline-management)
+- [Running Your First Project](/support/docs/smartui-running-your-first-project)
+- [Appium Documentation](/support/docs/appium-nodejs/)
 
-For additional information about appium framework please explore the documentation [here](https://www.testmuai.com/support/docs/appium-nodejs/)
+For additional information about appium framework please explore the documentation [here](/support/docs/appium-nodejs/)

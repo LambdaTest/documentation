@@ -31,4 +31,4 @@ Found a bug or unexpected behavior? Open an issue on GitHub:
 
 **[github.com/LambdaTest/kane-cli/issues](https://github.com/LambdaTest/kane-cli/issues)**
 
-See [Troubleshooting](https://www.testmuai.com/support/docs/kane-cli-troubleshooting/#filing-a-bug-report) for the information to include in your report.
+See [Troubleshooting](/support/docs/kane-cli-troubleshooting/#filing-a-bug-report) for the information to include in your report.

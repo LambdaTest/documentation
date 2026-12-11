@@ -12,17 +12,17 @@ In your Cypress configuration file `cypress.config.js`, add the following code t
 
 ```javascript title="cypress.config.js"
 "reporter": "cypress-multi-reporters",
-  "reporterOptions": {
-    "reporterEnabled": [
-      "mochawesome"
-    ],
-    "mochawesomeReporterOptions": {
-      "reportDir": "cypress/results",
-      "overwrite": true,
-      "html": false,
-      "json": true
-    }
-  }
+"reporterOptions": {
+"reporterEnabled": [
+"mochawesome"
+],
+"mochawesomeReporterOptions": {
+"reportDir": "cypress/results",
+"overwrite": true,
+"html": false,
+"json": true
+}
+}
 ```
 
 - The `overwrite` parameter should be set to `true` to ensure the report is replaced with the latest run results.
@@ -30,14 +30,14 @@ In your Cypress configuration file `cypress.config.js`, add the following code t
 - Ensure the `reportDir` path is set to `"cypress/results"`. This path is used to generate logs that will be visible on the dashboard. **Do not change this path.**
 
 ### Step 2: Configure the HyperExecute YAML File
-In your HyperExecute YAML configuration, define the [`report`](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#report) parameters like this:
+In your HyperExecute YAML configuration, define the [`report`](/support/docs/deep-dive-into-hyperexecute-yaml/#report) parameters like this:
 
 ```yaml title="hyperexecute.yaml"
 report: true
 partialReports:
-  frameworkName: cypress
-  location: cypress/results
-  type: html
+frameworkName: cypress
+location: cypress/results
+type: html
 ```
 
 ### Step 3: Execute Your Tests

@@ -12,7 +12,7 @@ Use this test on content pages, landing pages, documentation, multilingual pages
 
 ## Prerequisites
 
-The TestMu AI Accessibility Toolkit is installed. See [Install Toolkit](https://www.testmuai.com/support/docs/accessibility-testing-install-devtools/).
+The TestMu AI Accessibility Toolkit is installed. See [Install Toolkit](/support/docs/accessibility-testing-install-devtools/).
 
 ## What the test checks
 
@@ -45,13 +45,13 @@ The TestMu AI Accessibility Toolkit is installed. See [Install Toolkit](https://
 | Video has no audio descriptions | 1.2.5 (AA) | Moderate |
 | Media element has no adequate text alternative | 1.2.2 (A) | Serious |
 
-The report includes only the rules that fall within the WCAG version and level you set in [DevTools Settings](https://www.testmuai.com/support/docs/accessibility-devtools-settings/#wcag-version).
+The report includes only the rules that fall within the WCAG version and level you set in [DevTools Settings](/support/docs/accessibility-devtools-settings/#wcag-version).
 
 ## Run the test
 
 ### Start the test
 
-Open **Assisted Tests** in Accessibility DevTools and select **Layout**. Turn on **Verify with AI** if you want AI to give the first answers. See [Start a guided test](https://www.testmuai.com/support/docs/accessibility-guided-tests/#start-a-guided-test).
+Open **Assisted Tests** in Accessibility DevTools and select **Layout**. Turn on **Verify with AI** if you want AI to give the first answers. See [Start a guided test](/support/docs/accessibility-guided-tests/#start-a-guided-test).
 
 {/* IMAGE PLACEHOLDER: Layout test start screen with Verify with AI switch
 
@@ -107,11 +107,11 @@ With **Verify with AI** on, AI gives the first answer to these questions:
 You can change any answer before you finish.
 
 **AI credits**
-**Verify with AI** will require AI credits. See [Credits Management](https://www.testmuai.com/support/docs/credits-management/).
+**Verify with AI** will require AI credits. See [Credits Management](/support/docs/credits-management/).
 
 ## Related docs
 
-- [Guided Tests](https://www.testmuai.com/support/docs/accessibility-guided-tests/)
-- [Images Guided Test](https://www.testmuai.com/support/docs/accessibility-guided-test-images/)
-- [Tables Guided Test](https://www.testmuai.com/support/docs/accessibility-guided-test-tables/)
-- [DevTools Settings](https://www.testmuai.com/support/docs/accessibility-devtools-settings/)
+- [Guided Tests](/support/docs/accessibility-guided-tests/)
+- [Images Guided Test](/support/docs/accessibility-guided-test-images/)
+- [Tables Guided Test](/support/docs/accessibility-guided-test-tables/)
+- [DevTools Settings](/support/docs/accessibility-devtools-settings/)

@@ -195,9 +195,9 @@ Aggregated scheduled reporting preserves historical audit consistency. Updates a
 
 ## Related docs
 
-- [Navigating the Dashboard](https://www.testmuai.com/support/docs/accessibility-testing-navigating-dashboard/)
-- [Rule and Category Exclusion for Web Accessibility Automation](https://www.testmuai.com/support/docs/accessibility-web-automation-rule-exclusion/) (skip a rule before the scan instead of hiding it afterwards)
-- [All Issues](https://www.testmuai.com/support/docs/accessibility-testing-dashboard-all-issues/)
-- [Exporting & Sharing Reports](https://www.testmuai.com/support/docs/accessibility-exporting-sharing-reports/)
-- [Starting an Accessibility Scan with Web Scanner](https://www.testmuai.com/support/docs/web-scanner-accessibility-scan/)
-- [Test Scheduling - Sitemap (Overview)](https://www.testmuai.com/support/docs/accessibility-test-scheduling/)
+- [Navigating the Dashboard](/support/docs/accessibility-testing-navigating-dashboard/)
+- [Rule and Category Exclusion for Web Accessibility Automation](/support/docs/accessibility-web-automation-rule-exclusion/) (skip a rule before the scan instead of hiding it afterwards)
+- [All Issues](/support/docs/accessibility-testing-dashboard-all-issues/)
+- [Exporting & Sharing Reports](/support/docs/accessibility-exporting-sharing-reports/)
+- [Starting an Accessibility Scan with Web Scanner](/support/docs/web-scanner-accessibility-scan/)
+- [Test Scheduling - Sitemap (Overview)](/support/docs/accessibility-test-scheduling/)

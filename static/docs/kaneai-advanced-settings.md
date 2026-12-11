@@ -28,7 +28,7 @@ The available settings vary depending on the platform of your test case. Refer t
 | **Timezone** | Dropdown | Set the timezone where your tests will run |
 | **Chrome Options** | Toggle + multi-input | Add up to 10 Chrome browser command-line flags |
 | **Custom Headers** | Toggle + multi-input | Add up to 10 custom HTTP headers to inject in your test case |
-| **Environment** | Dropdown | Select the variable environment the test is authored against. See [Select an Environment for an Authoring Session](https://www.testmuai.com/support/docs/kane-ai-using-variables/#select-an-environment-for-an-authoring-session) |
+| **Environment** | Dropdown | Select the variable environment the test is authored against. See [Select an Environment for an Authoring Session](/support/docs/kane-ai-using-variables/#select-an-environment-for-an-authoring-session) |
 
 **Resolution** applies only to Desktop Web authoring and editing sessions. Test runs use the resolution specified in their execution configurations.
 
@@ -57,11 +57,11 @@ The available settings vary depending on the platform of your test case. Refer t
 | **Video Injection** | Toggle | Inject video feed for live detection / face recognition |
 | **Device Orientation** | Dropdown (Auto) | Set device orientation for session |
 | **Capture Network Logs** | Toggle | Capture network logs for network assertions |
-| **Network Throttling** | Dropdown | Select a throttling profile, always honored during authoring and test case execution. See [Network Throttling](https://www.testmuai.com/support/docs/kaneai-network-throttling/). |
+| **Network Throttling** | Dropdown | Select a throttling profile, always honored during authoring and test case execution. See [Network Throttling](/support/docs/kaneai-network-throttling/). |
 | **Timezone** | Dropdown | Set timezone for test session |
 | **Language** | Dropdown | Set language for test session |
 
-For more details on mobile app capabilities like biometric authentication, image injection, and video injection, see [Advanced Mobile Features](https://www.testmuai.com/support/docs/kane-ai-mobile-app-capabilities/).
+For more details on mobile app capabilities like biometric authentication, image injection, and video injection, see [Advanced Mobile Features](/support/docs/kane-ai-mobile-app-capabilities/).
 
 ### iOS App
 
@@ -85,7 +85,7 @@ For more details on mobile app capabilities like biometric authentication, image
 | **Video Injection** | Toggle | Inject recorded video feed |
 | **Device Orientation** | Dropdown (Auto) | Set orientation |
 | **Capture Network Logs** | Toggle | Capture network logs |
-| **Network Throttling** | Dropdown | Select a throttling profile, always honored during authoring and test case execution. See [Network Throttling](https://www.testmuai.com/support/docs/kaneai-network-throttling/). |
+| **Network Throttling** | Dropdown | Select a throttling profile, always honored during authoring and test case execution. See [Network Throttling](/support/docs/kaneai-network-throttling/). |
 | **Timezone** | Dropdown | Set timezone |
 | **Language** | Dropdown | Set language |
 
@@ -109,9 +109,9 @@ Use **App Permissions** to configure access to location, camera, photos, and con
 
 All permissions also offer **No change**, which is the default. **Precise Location** is nested under **Location** and is available when you select a Location value other than **Never** or **No change**. For a test that needs an exact location while using the app, select **Location: While using the app** and **Precise Location: On**.
 
-**Location** controls whether the app can access location data. To choose the coordinates the device reports, configure [GPS Location](https://www.testmuai.com/support/docs/kaneai-gps-location/) separately. App Permissions also operate independently of **Auto-Accept Alerts** and **Auto-Dismiss Alerts**.
+**Location** controls whether the app can access location data. To choose the coordinates the device reports, configure [GPS Location](/support/docs/kaneai-gps-location/) separately. App Permissions also operate independently of **Auto-Accept Alerts** and **Auto-Dismiss Alerts**.
 
-For more details about iOS permissions and settings in App Automation, see [iOS App Settings](https://www.testmuai.com/support/docs/appium-ios-app-settings/).
+For more details about iOS permissions and settings in App Automation, see [iOS App Settings](/support/docs/appium-ios-app-settings/).
 
 To change permissions for a saved test, open **Test Summary → Edit Test Steps → Advanced Settings**, update **App Permissions**, and [save a new version](#step-4-save-your-changes). Subsequent Test Runs use the updated saved configuration. Permissions cannot be overridden when creating or executing a Test Run, or changed during an active session.
 
@@ -168,7 +168,7 @@ Settings that have been modified will display an **Edited** badge next to them.
 Choose one of the two actions at the bottom of the dialog:
 
 - **Apply Settings**: Saves the settings and generates a new version with updated code. The test case remains on the Test Summary page.
-- **Edit Test Steps**: Saves the settings and opens the playground so you can adjust the test steps to reflect the new configuration. The session opens in the **Paused** state with the cursor at the bottom-most step, so step editing is available right away. See [Authoring Session](https://www.testmuai.com/support/docs/kaneai-authoring-session/).
+- **Edit Test Steps**: Saves the settings and opens the playground so you can adjust the test steps to reflect the new configuration. The session opens in the **Paused** state with the cursor at the bottom-most step, so step editing is available right away. See [Authoring Session](/support/docs/kaneai-authoring-session/).
 
 ## Version History
 

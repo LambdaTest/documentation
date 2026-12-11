@@ -31,10 +31,10 @@ npm install -g @lambdatest/smartui-storybook@latest
 
 | Command | Description | Usage |
 |---------|------------|-------|
-| `exec` | Execute test commands with SmartUI server | `smartui exec [options] -- <command>` |
-| `capture` | Capture screenshots of static URLs | `smartui capture [options] <file>` |
-| `upload` | Upload screenshots from directory | `smartui upload [options] <directory>` |
-| `upload-pdf` | Upload PDFs for visual comparison | `smartui upload-pdf [options] <directory>` |
+| `exec` | Execute test commands with SmartUI server | `smartui exec [options] -- ` |
+| `capture` | Capture screenshots of static URLs | `smartui capture [options] ` |
+| `upload` | Upload screenshots from directory | `smartui upload [options] ` |
+| `upload-pdf` | Upload PDFs for visual comparison | `smartui upload-pdf [options] ` |
 
 | Command | Description | Usage |
 |---------|------------|-------|
@@ -53,9 +53,9 @@ npm install -g @lambdatest/smartui-storybook@latest
 
 | Command | Description | Usage |
 |---------|------------|-------|
-| `upload-figma` | Capture Figma screenshots | `smartui upload-figma [options] <file>` |
-| `upload-figma-web` | Capture Figma into CLI build | `smartui upload-figma-web [options] <file>` |
-| `upload-figma-app` | Capture Figma into App build | `smartui upload-figma-app [options] <file>` |
+| `upload-figma` | Capture Figma screenshots | `smartui upload-figma [options] ` |
+| `upload-figma-web` | Capture Figma into CLI build | `smartui upload-figma-web [options] ` |
+| `upload-figma-app` | Capture Figma into App build | `smartui upload-figma-app [options] ` |
 
 | Command | Description | Usage |
 |---------|------------|-------|
@@ -76,19 +76,19 @@ smartui exec [options] -- <command>
 
 | Argument | Description | Example |
 |----------|-------------|---------|
-| `<command>` | Test command to execute | `npm test`, `mvn test`, `python test.py` |
+| `` | Test command to execute | `npm test`, `mvn test`, `python test.py` |
 
 **Options:**
 
 | Option | Short | Description | Default |
 |--------|-------|-------------|---------|
-| `--port <number>` | `-P` | Port number for the server | `49152` |
+| `--port ` | `-P` | Port number for the server | `49152` |
 | `--fetch-results [filename]` | | Fetch results and save to JSON file | `results.json` |
-| `--buildName <string>` | | Custom build name for test run | Random |
-| `--scheduled <string>` | | Specify schedule ID | - |
-| `--userName <string>` | | TestMu AI username (overrides env) | - |
-| `--accessKey <string>` | | TestMu AI access key (overrides env) | - |
-| `--config <file>` | `-c` | Configuration file path | `.smartui.json` |
+| `--buildName ` | | Custom build name for test run | Random |
+| `--scheduled ` | | Specify schedule ID | - |
+| `--userName ` | | TestMu AI username (overrides env) | - |
+| `--accessKey ` | | TestMu AI access key (overrides env) | - |
+| `--config ` | `-c` | Configuration file path | `.smartui.json` |
 
 **Examples:**
 ```bash
@@ -120,7 +120,7 @@ smartui capture [options] <file>
 
 | Argument | Description | Example |
 |----------|-------------|---------|
-| `<file>` | Web static config file | `urls.json` |
+| `` | Web static config file | `urls.json` |
 
 **Options:**
 
@@ -129,11 +129,11 @@ smartui capture [options] <file>
 | `--parallel [number]` | `-C` | Number of parallel instances per browser | Auto-calculated |
 | `--force` | `-F` | Forcefully apply parallel instances | `false` |
 | `--fetch-results [filename]` | | Fetch results and save to JSON | `results.json` |
-| `--buildName <string>` | | Custom build name | Random |
-| `--scheduled <string>` | | Schedule ID | - |
-| `--userName <string>` | | TestMu AI username | - |
-| `--accessKey <string>` | | TestMu AI access key | - |
-| `--config <file>` | `-c` | Configuration file path | `.smartui.json` |
+| `--buildName ` | | Custom build name | Random |
+| `--scheduled ` | | Schedule ID | - |
+| `--userName ` | | TestMu AI username | - |
+| `--accessKey ` | | TestMu AI access key | - |
+| `--config ` | `-c` | Configuration file path | `.smartui.json` |
 
 **Examples:**
 ```bash
@@ -165,20 +165,20 @@ smartui upload [options] <directory>
 
 | Argument | Description | Example |
 |----------|-------------|---------|
-| `<directory>` | Path to directory containing screenshots | `./screenshots` |
+| `` | Path to directory containing screenshots | `./screenshots` |
 
 **Options:**
 
 | Option | Short | Description | Default |
 |--------|-------|-------------|---------|
 | `--ignoreResolutions` | `-R` | Ignore resolutions, compare by name only | `false` |
-| `--files <extensions>` | `-F` | Comma-separated allowed extensions | All image types |
+| `--files ` | `-F` | Comma-separated allowed extensions | All image types |
 | `--removeExtensions` | `-E` | Strip extensions from snapshot names | `false` |
-| `--ignoreDir <patterns>` | `-i` | Comma-separated directories to ignore | - |
+| `--ignoreDir ` | `-i` | Comma-separated directories to ignore | - |
 | `--fetch-results [filename]` | | Fetch results and save to JSON | `results.json` |
-| `--buildName <string>` | | Custom build name | Random |
-| `--userName <string>` | | TestMu AI username | - |
-| `--accessKey <string>` | | TestMu AI access key | - |
+| `--buildName ` | | Custom build name | Random |
+| `--userName ` | | TestMu AI username | - |
+| `--accessKey ` | | TestMu AI access key | - |
 
 **Examples:**
 ```bash
@@ -213,16 +213,16 @@ smartui upload-pdf [options] <directory>
 
 | Argument | Description | Example |
 |----------|-------------|---------|
-| `<directory>` | Path to directory or single PDF file | `./pdfs` or `./document.pdf` |
+| `` | Path to directory or single PDF file | `./pdfs` or `./document.pdf` |
 
 **Options:**
 
 | Option | Description | Default |
 |--------|-------------|---------|
 | `--fetch-results [filename]` | Fetch results and save to JSON | `results.json` |
-| `--buildName <string>` | Custom build name | Random |
+| `--buildName ` | Custom build name | Random |
 | `--markBaseline` | Mark this build as baseline | `false` |
-| `--pdfNames <string>` | Comma-separated list of PDF file names to upload | - |
+| `--pdfNames ` | Comma-separated list of PDF file names to upload | - |
 
 **Examples:**
 ```bash
@@ -251,9 +251,9 @@ smartui exec:start [options]
 
 | Option | Short | Description | Default |
 |--------|-------|-------------|---------|
-| `--port <number>` | `-P` | Port number for server | `49152` |
+| `--port ` | `-P` | Port number for server | `49152` |
 | `--fetch-results [filename]` | | Fetch results and save to JSON | `results.json` |
-| `--buildName <string>` | | Custom build name | Random |
+| `--buildName ` | | Custom build name | Random |
 
 **Examples:**
 ```bash
@@ -324,8 +324,8 @@ smartui merge branch [options]
 
 | Option | Description | Required |
 |--------|-------------|----------|
-| `--source <string>` | Source branch to merge | Yes |
-| `--target <string>` | Target branch to merge into | Yes |
+| `--source ` | Source branch to merge | Yes |
+| `--target ` | Target branch to merge into | Yes |
 
 **Merge Build Syntax:**
 ```bash
@@ -335,8 +335,8 @@ smartui merge build [options]
 
 | Option | Description | Required |
 |--------|-------------|----------|
-| `--source <string>` | Source build to merge | Yes |
-| `--target <string>` | Target build to merge into | Yes |
+| `--source ` | Source build to merge | Yes |
+| `--target ` | Target build to merge into | Yes |
 
 **Examples:**
 ```bash
@@ -359,14 +359,14 @@ smartui upload-figma [options] <file>
 
 | Argument | Description | Example |
 |----------|-------------|---------|
-| `<file>` | Figma design config file | `figma-config.json` |
+| `` | Figma design config file | `figma-config.json` |
 
 **Options:**
 
 | Option | Description | Default |
 |--------|-------------|---------|
 | `--markBaseline` | Mark uploaded images as baseline | `false` |
-| `--buildName <buildName>` | Name of the build | Random |
+| `--buildName ` | Name of the build | Random |
 
 Capture Figma screenshots into CLI build.
 
@@ -378,14 +378,14 @@ smartui upload-figma-web [options] <file>
 
 | Argument | Description | Example |
 |----------|-------------|---------|
-| `<file>` | Figma config file | `figma-config.json` |
+| `` | Figma config file | `figma-config.json` |
 
 **Options:**
 
 | Option | Description | Default |
 |--------|-------------|---------|
 | `--markBaseline` | Mark as baseline | `false` |
-| `--buildName <buildName>` | Build name | Random |
+| `--buildName ` | Build name | Random |
 | `--fetch-results [filename]` | Fetch results and save to JSON | `results.json` |
 
 Capture Figma screenshots into App build.
@@ -398,14 +398,14 @@ smartui upload-figma-app [options] <file>
 
 | Argument | Description | Example |
 |----------|-------------|---------|
-| `<file>` | Figma config file | `figma-config.json` |
+| `` | Figma config file | `figma-config.json` |
 
 **Options:**
 
 | Option | Description | Default |
 |--------|-------------|---------|
 | `--markBaseline` | Mark as baseline | `false` |
-| `--buildName <buildName>` | Build name | Random |
+| `--buildName ` | Build name | Random |
 | `--fetch-results [filename]` | Fetch results and save to JSON | `results.json` |
 
 ## Global Options
@@ -415,11 +415,11 @@ These options can be used with most commands:
 | Option | Short | Description |
 |--------|-------|-------------|
 | `--version` | `-V` | Output version number |
-| `--config <filepath>` | `-c` | Config file path |
+| `--config ` | `-c` | Config file path |
 | `--markBaseline` | | Mark this build as baseline |
-| `--baselineBranch <string>` | | Mark build baseline for branch |
-| `--baselineBuild <string>` | | Mark build baseline |
-| `--githubURL <string>` | | GitHub URL including commit ID |
+| `--baselineBranch ` | | Mark build baseline for branch |
+| `--baselineBuild ` | | Mark build baseline |
+| `--githubURL ` | | GitHub URL including commit ID |
 | `--help` | `-h` | Display help |
 
 ## Storybook CLI Commands
@@ -434,19 +434,19 @@ smartui storybook [options] <url|directory>
 
 | Argument | Description | Example |
 |----------|-------------|---------|
-| `<url\|directory>` | Storybook URL or static build directory | `http://localhost:6006` or `./storybook-static` |
+| `` | Storybook URL or static build directory | `http://localhost:6006` or `./storybook-static` |
 
 **Options:**
 
 | Option | Short | Description | Default |
 |--------|-------|-------------|---------|
-| `--config <file>` | `-c` | Config file path | `.smartui.json` |
+| `--config ` | `-c` | Config file path | `.smartui.json` |
 | `--force-rebuild` | | Force rebuild of existing build | `false` |
-| `--buildName <string>` | | Build name for pipeline | Random |
-| `--env <prod\|stage>` | | Runtime environment | `prod` |
-| `--fail-on [policy]` | | Exit with code `4` when the build breaks a policy: `none`, `unreviewed`, `changes` or `rejected`. No value means `unreviewed`. Also set by `SMARTUI_FAIL_ON` or `failOn` in the config. Version `1.3.0` or later. See [CI Gating and Exit Codes](https://www.testmuai.com/support/docs/smartui-storybook-ci-gating/) | `none` |
+| `--buildName ` | | Build name for pipeline | Random |
+| `--env ` | | Runtime environment | `prod` |
+| `--fail-on [policy]` | | Exit with code `4` when the build breaks a policy: `none`, `unreviewed`, `changes` or `rejected`. No value means `unreviewed`. Also set by `SMARTUI_FAIL_ON` or `failOn` in the config. Version `1.3.0` or later. See [CI Gating and Exit Codes](/support/docs/smartui-storybook-ci-gating/) | `none` |
 | `--fetch-results [filename]` | | Write the build results to a JSON file. Version `1.3.0` or later | `results.json` |
-| `--only-changed` | | Capture only the stories that changes since the baseline build can affect, and copy the others from the baseline build. Static builds made with `--stats-json` only. Also set by `onlyChanged` in the config. Version `1.4.0` or later. See [Capture Only Changed Stories](https://www.testmuai.com/support/docs/smartui-storybook-only-changed/) | `false` |
+| `--only-changed` | | Capture only the stories that changes since the baseline build can affect, and copy the others from the baseline build. Static builds made with `--stats-json` only. Also set by `onlyChanged` in the config. Version `1.4.0` or later. See [Capture Only Changed Stories](/support/docs/smartui-storybook-only-changed/) | `false` |
 
 **Examples:**
 ```bash
@@ -502,10 +502,10 @@ These options are available but may not be prominently documented:
 
 | Option | Commands | Description | Example |
 |--------|----------|-------------|---------|
-| `--scheduled <string>` | `capture`, `exec` | Specify schedule ID for scheduled test runs | `smartui capture urls.json --scheduled "schedule-123"` |
-| `--userName <string>` | `capture`, `exec`, `upload` | Override TestMu AI username (overrides env) | `smartui capture urls.json --userName "user"` |
-| `--accessKey <string>` | `capture`, `exec`, `upload` | Override TestMu AI access key (overrides env) | `smartui exec --accessKey "key" -- npm test` |
-| `--env <prod\|stage>` | `storybook` | Switch between production and staging environments | `smartui storybook http://localhost:6006 --env stage` |
+| `--scheduled ` | `capture`, `exec` | Specify schedule ID for scheduled test runs | `smartui capture urls.json --scheduled "schedule-123"` |
+| `--userName ` | `capture`, `exec`, `upload` | Override TestMu AI username (overrides env) | `smartui capture urls.json --userName "user"` |
+| `--accessKey ` | `capture`, `exec`, `upload` | Override TestMu AI access key (overrides env) | `smartui exec --accessKey "key" -- npm test` |
+| `--env ` | `storybook` | Switch between production and staging environments | `smartui storybook http://localhost:6006 --env stage` |
 | `--force` | `capture` | Forcefully apply parallel instances even if not optimal | `smartui capture urls.json --parallel 10 --force` |
 | `--force-rebuild` | `storybook` | Force rebuild of an already existing Storybook build | `smartui storybook ./storybook-static --force-rebuild` |
 
@@ -637,10 +637,10 @@ npx smartui upload ./screenshots --buildName "Manual-Test"
 
 # 3. With options
 npx smartui upload ./screenshots \
-  --ignoreResolutions \
-  --removeExtensions \
-  --buildName "Test-Run" \
-  --fetch-results results.json
+--ignoreResolutions \
+--removeExtensions \
+--buildName "Test-Run" \
+--fetch-results results.json
 ```
 
 **Storybook Testing**
@@ -679,20 +679,20 @@ npx smartui upload-pdf ./pdfs --markBaseline --buildName "PDF-Baseline"
 **GitHub Actions Example:**
 ```yaml
 - name: Run SmartUI Tests
-  env:
-    PROJECT_TOKEN: ${{ secrets.PROJECT_TOKEN }}
-  run: |
-    npm install -g @lambdatest/smartui-cli
-    npx smartui exec --buildName "${{ github.sha }}" -- npm test
+env:
+PROJECT_TOKEN: ${{ secrets.PROJECT_TOKEN }}
+run: |
+npm install -g @lambdatest/smartui-cli
+npx smartui exec --buildName "${{ github.sha }}" -- npm test
 ```
 **GitLab CI Example:**
 ```yaml
 test:
-  variables:
-    PROJECT_TOKEN: $PROJECT_TOKEN
-  script:
-    - npm install -g @lambdatest/smartui-cli
-    - npx smartui exec --buildName "$CI_COMMIT_SHA" -- npm test
+variables:
+PROJECT_TOKEN: $PROJECT_TOKEN
+script:
+- npm install -g @lambdatest/smartui-cli
+- npx smartui exec --buildName "$CI_COMMIT_SHA" -- npm test
 ```
 
 ## Best Practices
@@ -757,7 +757,7 @@ npx smartui capture urls.json --config config.json --fetch-results results.json
 
 **Alternative**: Fetch results via [SmartUI API](https://swagger-api-support.lambdatest.com/smartui/index.html#/Fetch%20Build%20Screenshots)
 
-For detailed steps, see [Fetch Results Documentation](https://www.testmuai.com/support/docs/smartui-sdk-fetch-results/#using-smartui-reporter-tool).
+For detailed steps, see [Fetch Results Documentation](/support/docs/smartui-sdk-fetch-results/#using-smartui-reporter-tool).
 
 **URL Grouping for Large Test Suites**
 
@@ -798,7 +798,7 @@ npx smartui capture kitchens/urls.json --config config.json
 - **Single Project**: Unified dashboard, cross-section analysis, shared configs
 - **Separate Projects**: Complete isolation, independent workflows, different configs
 
-For detailed guidance, see [SmartUI Capture Onboarding with HyperExecute](https://www.testmuai.com/support/docs/hyperexecute-smart-ui-capture-onboarding/#11-url-grouping-strategies-for-large-test-suites).
+For detailed guidance, see [SmartUI Capture Onboarding with HyperExecute](/support/docs/hyperexecute-smart-ui-capture-onboarding/#11-url-grouping-strategies-for-large-test-suites).
 
 ## Troubleshooting
 
@@ -843,10 +843,10 @@ npx smartui capture urls.json --config .smartui.json
 
 ## Additional Resources
 
-- [SmartUI CLI Documentation](https://www.testmuai.com/support/docs/smartui-cli)
-- [CLI Exec Commands](https://www.testmuai.com/support/docs/smartui-cli-exec)
-- [CLI Upload](https://www.testmuai.com/support/docs/smartui-cli-upload)
-- [Environment Variables](https://www.testmuai.com/support/docs/smartui-cli-env-variables)
-- [Storybook Integration](https://www.testmuai.com/support/docs/smart-ui-storybook)
-- [Configuration Options](https://www.testmuai.com/support/docs/smartui-sdk-config-options)
-- [Troubleshooting Guide](https://www.testmuai.com/support/docs/smartui-troubleshooting-guide)
+- [SmartUI CLI Documentation](/support/docs/smartui-cli)
+- [CLI Exec Commands](/support/docs/smartui-cli-exec)
+- [CLI Upload](/support/docs/smartui-cli-upload)
+- [Environment Variables](/support/docs/smartui-cli-env-variables)
+- [Storybook Integration](/support/docs/smart-ui-storybook)
+- [Configuration Options](/support/docs/smartui-sdk-config-options)
+- [Troubleshooting Guide](/support/docs/smartui-troubleshooting-guide)

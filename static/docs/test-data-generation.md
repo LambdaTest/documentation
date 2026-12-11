@@ -18,7 +18,7 @@ Author and manage datasets directly inside KaneAI Test Manager to drive the same
 - **Version history**: track changes, revert, or restore previous dataset versions for audit and recovery
 
 **Documentation:**
-- [KaneAI Datasets](https://www.testmuai.com/support/docs/kane-ai-using-datasets/)
+- [KaneAI Datasets](/support/docs/kane-ai-using-datasets/)
 
 ## Data Masking
 
@@ -30,8 +30,8 @@ Protect credentials, tokens, and other confidential values from showing up in ne
 - **Compliance-ready logs**: share test results, debug network traffic, and store CI/CD reports without exposing production secrets
 
 **Documentation:**
-- [Network Data Masking for Selenium](https://www.testmuai.com/support/docs/network-data-masking/)
-- [HyperExecute Lambda Masking (Release 2.3.1)](https://www.testmuai.com/support/docs/hyperexecute-release-notes-2024/#version-231)
+- [Network Data Masking for Selenium](/support/docs/network-data-masking/)
+- [HyperExecute Lambda Masking (Release 2.3.1)](/support/docs/hyperexecute-release-notes-2024/#version-231)
 
 ## Parameterization
 
@@ -45,13 +45,13 @@ Pass dynamic values into test cases at runtime so a single test runs across envi
 - **Datasets**: combine parameters into rows for data-driven runs across multiple inputs
 
 **Documentation:**
-- [KaneAI Variables & Parameters Overview](https://www.testmuai.com/support/docs/kaneai-variables-and-parameters/)
-- [Using Variables](https://www.testmuai.com/support/docs/kane-ai-using-variables/)
-- [Using Parameters](https://www.testmuai.com/support/docs/kane-ai-using-parameters/)
-- [Secrets](https://www.testmuai.com/support/docs/kane-ai-secrets/)
+- [KaneAI Variables & Parameters Overview](/support/docs/kaneai-variables-and-parameters/)
+- [Using Variables](/support/docs/kane-ai-using-variables/)
+- [Using Parameters](/support/docs/kane-ai-using-parameters/)
+- [Secrets](/support/docs/kane-ai-secrets/)
 
 ## Related Resources
 
-- [Enterprise Readiness Overview](https://www.testmuai.com/support/docs/enterprise-ready/)
-- [Product Security](https://www.testmuai.com/support/docs/enterprise-ready/#product-security)
-- [Data Protection & GDPR](https://www.testmuai.com/support/docs/enterprise-ready/#data-protection--gdpr)
+- [Enterprise Readiness Overview](/support/docs/enterprise-ready/)
+- [Product Security](/support/docs/enterprise-ready/#product-security)
+- [Data Protection & GDPR](/support/docs/enterprise-ready/#data-protection--gdpr)

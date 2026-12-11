@@ -26,11 +26,11 @@ Execute the hook multiple times with different URLs to generate reports for each
 - Successful generation of the report returns a *200* status and a response body containing:
 
 ``` java
-  {
-    "message": "Lighthouse report generated successfully",
-    "data": "<STRINGIFIED LIGHTHOUSE JSON REPORT>"
-  }
-  ```
+{
+"message": "Lighthouse report generated successfully",
+"data": "<STRINGIFIED LIGHTHOUSE JSON REPORT>"
+}
+```
 
 - Lighthouse reports for all hooks executed are visible on the TestMu AI Web Automation Dashboard under the **Performance** tab. To learn how to use Lambda Hooks for other test operations, refer to the complete hooks reference.
 
@@ -61,7 +61,7 @@ Complete these steps before generating Lighthouse reports.
 
 Add the `performance` capability to your capabilities to enable Lighthouse metrics.
 
-You can add Lighthouse performance metrics for the website you want to test using the [Selenium automation capabilities](https://www.testmuai.com/support/docs/selenium-automation-capabilities/). Use the **`Performance`** feature of the **Capabilities Generator**.
+You can add Lighthouse performance metrics for the website you want to test using the [Selenium automation capabilities](/support/docs/selenium-automation-capabilities/). Use the **`Performance`** feature of the **Capabilities Generator**.
 
 For example, if you are using **TestNG** for Selenium Automation on TestMu AI, include the **Lighthouse** performance feature with the below code snippet:
 
@@ -77,19 +77,19 @@ Below is the code snippet to trigger **Lighthouse** performance metrics on TestM
 
 ```java
 DesiredCapabilities caps = new DesiredCapabilities();
-                    caps.setCapability("browser", "Chrome");
-                    caps.setCapability("version", "86");
-                    caps.setCapability("platform", "macOS Catalina");
-                    caps.setCapability("build", "Lighthouse Performance Demo");
-                    caps.setCapability("name", "TestNG Test 3");
-                    caps.setCapability("network", true);
-                    caps.setCapability("visual", true);
-                    caps.setCapability("video", true);
-                    caps.setCapability("console", true);
-                    caps.setCapability("selenium_version", "4");
+caps.setCapability("browser", "Chrome");
+caps.setCapability("version", "86");
+caps.setCapability("platform", "macOS Catalina");
+caps.setCapability("build", "Lighthouse Performance Demo");
+caps.setCapability("name", "TestNG Test 3");
+caps.setCapability("network", true);
+caps.setCapability("visual", true);
+caps.setCapability("video", true);
+caps.setCapability("console", true);
+caps.setCapability("selenium_version", "4");
 
-                    // To view performance metrics
-                    caps.setCapability("performance", true);
+// To view performance metrics
+caps.setCapability("performance", true);
 ```
 ### How to View Lighthouse Performance Metrics on TestMu AI
 
@@ -119,6 +119,6 @@ That's it folks! That's all about the Lighthouse Performance Metrics with TestMu
 
 Continue with these related guides:
 
-- [Performance Tips](https://www.testmuai.com/support/docs/performance-tips/)
-- [Lambda Hooks](https://www.testmuai.com/support/docs/lambda-hooks/)
-- [Selenium Automation Capabilities](https://www.testmuai.com/support/docs/selenium-automation-capabilities/)
+- [Performance Tips](/support/docs/performance-tips/)
+- [Lambda Hooks](/support/docs/lambda-hooks/)
+- [Selenium Automation Capabilities](/support/docs/selenium-automation-capabilities/)

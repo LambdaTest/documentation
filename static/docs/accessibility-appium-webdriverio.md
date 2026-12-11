@@ -16,20 +16,20 @@ Use this guide when **WebdriverIO** orchestrates **Appium** tests for Android or
 
 ```ts
 export const config = {
-  capabilities: [{
-    platformName: 'Android',
-    'appium:deviceName': 'Pixel.*',
-    'appium:app': 'lt://APP_ID',
-    'accessibility': true,
-    // 'accessibility.autoscan': true,
-  }],
-  // host/user/key per your standard WDIO LambdaTest preset
+capabilities: [{
+platformName: 'Android',
+'appium:deviceName': 'Pixel.*',
+'appium:app': 'lt://APP_ID',
+'accessibility': true,
+// 'accessibility.autoscan': true,
+}],
+// host/user/key per your standard WDIO LambdaTest preset
 };
 ```
 
 Match keys to your Appium server version (`appium:` prefix for W3C caps).
 
-To scan every screen your test reaches without a hook call at each one, set `accessibility.autoScan` to `true` on the session. See [AutoScan for Mobile App Accessibility](https://www.testmuai.com/support/docs/accessibility-mobile-autoscan/). Keep the hook where you need a scan at an exact moment.
+To scan every screen your test reaches without a hook call at each one, set `accessibility.autoScan` to `true` on the session. See [AutoScan for Mobile App Accessibility](/support/docs/accessibility-mobile-autoscan/). Keep the hook where you need a scan at an exact moment.
 
 ### 2. Call the hook after screens load
 
@@ -47,7 +47,7 @@ npx wdio run wdio.conf.ts
 
 ### 4. Review Accessibility results
 
-Same dashboard path as other mobile automation ([overview](https://www.testmuai.com/support/docs/accessibility-native-app-automation-test/)).
+Same dashboard path as other mobile automation ([overview](/support/docs/accessibility-native-app-automation-test/)).
 
 ## Troubleshooting
 
@@ -58,6 +58,6 @@ Same dashboard path as other mobile automation ([overview](https://www.testmuai.
 
 ## Related docs
 
-- [Native App Automation Appium (Overview)](https://www.testmuai.com/support/docs/accessibility-native-app-automation-test/)
-- [Appium TestNG](https://www.testmuai.com/support/docs/accessibility-appium-testng/)
-- [Tag Support for Accessibility Scans](https://www.testmuai.com/support/docs/accessibility-tag-support/)
+- [Native App Automation Appium (Overview)](/support/docs/accessibility-native-app-automation-test/)
+- [Appium TestNG](/support/docs/accessibility-appium-testng/)
+- [Tag Support for Accessibility Scans](/support/docs/accessibility-tag-support/)

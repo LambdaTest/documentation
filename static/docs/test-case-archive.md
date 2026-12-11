@@ -30,13 +30,13 @@ Archiving behaves like deleting everywhere it matters to the rest of the product
 
 This feature is not the same as the **Archived** value in a test case's **Status** field. Status is a label you set on an active test case and has no effect on where the test case appears. Archiving is a lifecycle action taken from the test case menu. Setting Status to Archived does not archive a test case.
 
-Archiving a test case that is [shared with other projects](https://www.testmuai.com/support/docs/share-test-cases-across-projects/) does not unshare it. It can't be added to new test runs in any of those projects, and existing test runs keep their results. See [how archiving affects shared test cases](https://www.testmuai.com/support/docs/share-test-cases-across-projects/#archive).
+Archiving a test case that is [shared with other projects](/support/docs/share-test-cases-across-projects/) does not unshare it. It can't be added to new test runs in any of those projects, and existing test runs keep their results. See [how archiving affects shared test cases](/support/docs/share-test-cases-across-projects/#archive).
 
 ## Permissions
 
 Archiving and unarchiving require both **Create** and **Delete** permission on test cases in the project. If your role can read or edit test cases but cannot delete them, the archive actions are not available to you.
 
-See [RBAC Roles and Permissions](https://www.testmuai.com/support/docs/rbac-roles-and-permissions/) for how permissions are assigned.
+See [RBAC Roles and Permissions](/support/docs/rbac-roles-and-permissions/) for how permissions are assigned.
 
 ## What changes when a test case is archived
 
@@ -109,7 +109,7 @@ Every archive and unarchive is attributed. The **Version History** tab records w
 
 These entries are markers, not versions. They do not create a new version of the test case, the version count on the tab does not change, and they carry no **Compare** or **Revert** action of their own. Your content versions and their compare and revert behaviour are unaffected.
 
-See [Test Case Versioning](https://www.testmuai.com/support/docs/test-case-versioning/) for how versions themselves work.
+See [Test Case Versioning](/support/docs/test-case-versioning/) for how versions themselves work.
 
 ## Archived test cases in test runs
 
@@ -145,16 +145,16 @@ To include an archived test case in a new run, unarchive it first.
 - **Test cases only.** Projects and folders cannot be archived.
 - **Re-importing does not match an archived test case.** An import that would have updated a test case creates a new one instead, because archived test cases are invisible to import matching.
 - **Archived test cases do not count towards module usage.** A module used only by archived test cases will report as unused.
-- **Test run archiving is a separate capability.** Archiving a test run is unrelated to archiving a test case and behaves differently. See [Test Run Creation and Management](https://www.testmuai.com/support/docs/test-run-creation-and-management/).
+- **Test run archiving is a separate capability.** Archiving a test run is unrelated to archiving a test case and behaves differently. See [Test Run Creation and Management](/support/docs/test-run-creation-and-management/).
 
 ## Related resources
 
 | Topic | Doc |
 |---|---|
-| Creating and editing test cases | [Create and Manage Test Cases](https://www.testmuai.com/support/docs/manual-test-case-creation/) |
-| Tracking changes to a test case over time | [Test Case Versioning](https://www.testmuai.com/support/docs/test-case-versioning/) |
-| Removing duplicate test cases permanently | [Find and Remove Duplicate Test Cases](https://www.testmuai.com/support/docs/test-case-deduplication/) |
-| Reorganizing test cases across folders and projects | [Copy and Move Test Cases](https://www.testmuai.com/support/docs/copy-and-move-support-for-test-cases/) |
-| Using one test case in several projects | [Share Test Cases Across Projects](https://www.testmuai.com/support/docs/share-test-cases-across-projects/) |
-| Building and running test runs | [Test Run Creation and Management](https://www.testmuai.com/support/docs/test-run-creation-and-management/) |
-| Coverage and execution metrics | [Insights Dashboard](https://www.testmuai.com/support/docs/insights-dashboard/) |
+| Creating and editing test cases | [Create and Manage Test Cases](/support/docs/manual-test-case-creation/) |
+| Tracking changes to a test case over time | [Test Case Versioning](/support/docs/test-case-versioning/) |
+| Removing duplicate test cases permanently | [Find and Remove Duplicate Test Cases](/support/docs/test-case-deduplication/) |
+| Reorganizing test cases across folders and projects | [Copy and Move Test Cases](/support/docs/copy-and-move-support-for-test-cases/) |
+| Using one test case in several projects | [Share Test Cases Across Projects](/support/docs/share-test-cases-across-projects/) |
+| Building and running test runs | [Test Run Creation and Management](/support/docs/test-run-creation-and-management/) |
+| Coverage and execution metrics | [Insights Dashboard](/support/docs/insights-dashboard/) |

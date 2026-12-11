@@ -2,7 +2,36 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-In this documentation, you will learn how to trigger a automation script of **CSharp** for application testing with **Appium** on TestMu AI, set the [**desired capabilities**](https://www.testmuai.com/support/docs/desired-capabilities-in-appium/) for appium testing, and other advanced features of TestMu AI.
+\n\n\n\n```csharp title=\"csharp-appium-first.sln\"\nusing System;\nusing OpenQA.Selenium.Appium;\nusing OpenQA.Selenium.Support.UI;\nusing OpenQA.Selenium.Appium.Android;\nusing System.Threading;\n\nnamespace csharp_appium {\n  class Program {\n    static void Main(string[] args) {\n        AppiumOptions caps = new AppiumOptions();\n\n        caps.AddAdditionalCapability(\"user\", \"########\"); //Add the LT Username\n        caps.AddAdditionalCapability(\"accessKey\", \"########\"); //Add the LT Access key\n\n        // Set URL of the application under test\n        caps.AddAdditionalCapability(\"app\", \"###########\"); //Add the App ID\n\n        // Specify device and os_version\n        caps.AddAdditionalCapability(\"deviceName\", \"Galaxy S21 Ultra 5G\"); //Add the Device Details\n        caps.AddAdditionalCapability(\"platformVersion\", \"11\");\n        caps.AddAdditionalCapability(\"platformName\", \"Android\");\n        caps.AddAdditionalCapability(\"isRealMobile\", true);\n        caps.AddAdditionalCapability(\"network\", false);\n        caps.AddAdditionalCapability(\"w3c\", true);\n        caps.AddAdditionalCapability(\"visual\", true);\n        caps.AddAdditionalCapability(\"video\", true);\n        caps.AddAdditionalCapability(\"project\", \"CSharp Sample Android\");\n        caps.AddAdditionalCapability(\"build\", \"CSharp Sample Android\");\n        caps.AddAdditionalCapability(\"name\", \"CSharp Sample Android\");\n\n        // Initialize the remote Webdriver using LambdaTest remote URL\n        // and desired capabilities defined above\n        AndroidDriver < AndroidElement > driver = new AndroidDriver < AndroidElement > (\n          new Uri(\"https://mobile-hub.lambdatest.com/wd/hub\"), caps);\n\n        // Test case for the sample Android app.\n        // If you have uploaded your app, update the test case here.\n        AndroidElement color = (AndroidElement) new WebDriverWait(driver, TimeSpan.FromSeconds(30)).Until(\n          SeleniumExtras.WaitHelpers.ExpectedConditions.ElementToBeClickable(MobileBy.Id(\"color\"))\n        );\n        color.Click();\n        color.Click();\n\n        AndroidElement text = (AndroidElement) new WebDriverWait(driver, TimeSpan.FromSeconds(30)).Until(\n          SeleniumExtras.WaitHelpers.ExpectedConditions.ElementToBeClickable(MobileBy.Id(\"Text\"))\n        );\n        text.Click();\n\n        AndroidElement toast = (AndroidElement) new WebDriverWait(driver, TimeSpan.FromSeconds(30)).Until(\n          SeleniumExtras.WaitHelpers.ExpectedConditions.ElementToBeClickable(MobileBy.Id(\"toast\"))\n        );\n        toast.Click();\n\n        AndroidElement nf = (AndroidElement) new WebDriverWait(driver, TimeSpan.FromSeconds(30)).Until(\n          SeleniumExtras.WaitHelpers.ExpectedConditions.ElementToBeClickable(MobileBy.Id(\"notification\"))\n        );\n        nf.Click();\n\n        AndroidElement gl = (AndroidElement) new WebDriverWait(driver, TimeSpan.FromSeconds(30)).Until(\n          SeleniumExtras.WaitHelpers.ExpectedConditions.ElementToBeClickable(MobileBy.Id(\"geoLocation\"))\n        );\n        gl.Click();\n\n        Thread.Sleep(5000);\n\n        driver.Navigate().Back();\n\n        AndroidElement st = (AndroidElement) new WebDriverWait(driver, TimeSpan.FromSeconds(30)).Until(\n          SeleniumExtras.WaitHelpers.ExpectedConditions.ElementToBeClickable(MobileBy.Id(\"speedTest\"))\n        );\n        st.Click();\n\n        Thread.Sleep(5000);\n\n        driver.Navigate().Back();"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Step 5: Configure the Test Capabilities (iOS)",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "text": "\n<\/TabItem>\n\n\n```csharp title=\"Android(.apk)\"\n  AppiumOptions caps = new AppiumOptions(); \n  caps.AddAdditionalCapability(\"LT_USERNAME\", \"username\"); \n  caps.AddAdditionalCapability(\"LT_ACCESSKEY\", \"accessKey\");\n\tcaps.setCapability(\"platformName\", \"Android\");\n\tcaps.setCapability(\"deviceName\", \"Galaxy S20\");\n\tcaps.setCapability(\"isRealMobile\", true);\n\tcaps.setCapability(\"platformVersion\",\"11\");\n\tcaps.setCapability(\"Visual\", true);\n\tcaps.setCapability(\"Console\", true);\n\tcaps.setCapability(\"Network\", false);\n"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "The appium-skill package includes",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "text": "appium-skill/\n\u251c\u2500\u2500 SKILL.md\n\u2514\u2500\u2500 reference/\n    \u251c\u2500\u2500 playbook.md\n    \u2514\u2500\u2500 advanced-patterns.md"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Install a Appium Agent Skill using the command below",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "codeRepository": "https://github.com/LambdaTest/agent-skills",
+        "text": "# Clone the repo and copy the skill you need\ngit clone https://github.com/LambdaTest/agent-skills.git\ncp -r agent-skills/appium-skill .claude/skills/\n\n# Or for Cursor / Copilot\ncp -r agent-skills/appium-skill .cursor/skills/"
+      }
+    ],
+    "dateModified": "2026-09-09T19:10:37+05:30"
+  }) }}
+/>
+
+In this documentation, you will learn how to trigger a automation script of **CSharp** for application testing with **Appium** on TestMu AI, set the [**desired capabilities**](/support/docs/desired-capabilities-in-appium/) for appium testing, and other advanced features of TestMu AI.
 
 ## Prerequisites
 
@@ -56,97 +85,97 @@ using System.Threading;
 namespace csharp_appium_first
 
 {
-    class Program
-    {
-        static void Main(string[] args)
-        {
-            AppiumOptions caps = new AppiumOptions();
+class Program
+{
+static void Main(string[] args)
+{
+AppiumOptions caps = new AppiumOptions();
 
-            // Set your LambdaTest access credentials
-            //highlight-next-line
-            caps.AddAdditionalCapability("LT_USERNAME", "username"); //Enter the Username here
-            //highlight-next-line
-            caps.AddAdditionalCapability("LT_ACCESSKEY", "accessKey");  //Enter the Access key here
+// Set your LambdaTest access credentials
+//highlight-next-line
+caps.AddAdditionalCapability("LT_USERNAME", "username"); //Enter the Username here
+//highlight-next-line
+caps.AddAdditionalCapability("LT_ACCESSKEY", "accessKey");  //Enter the Access key here
 
-            // Set URL of the application under test
-            //highlight-next-line
-            caps.AddAdditionalCapability("app", "APP_URL"); //Enter the App URL here.
+// Set URL of the application under test
+//highlight-next-line
+caps.AddAdditionalCapability("app", "APP_URL"); //Enter the App URL here.
 
-            // Specify device and os_version
-            caps.AddAdditionalCapability("deviceName", "iPhone 12"); //Change the device name here
-            caps.AddAdditionalCapability("platformVersion", "15");
-            caps.AddAdditionalCapability("platformName", "iOS");
-            caps.AddAdditionalCapability("isRealMobile", true);
-            caps.AddAdditionalCapability("network", false);
+// Specify device and os_version
+caps.AddAdditionalCapability("deviceName", "iPhone 12"); //Change the device name here
+caps.AddAdditionalCapability("platformVersion", "15");
+caps.AddAdditionalCapability("platformName", "iOS");
+caps.AddAdditionalCapability("isRealMobile", true);
+caps.AddAdditionalCapability("network", false);
 
-            // Specify the platformName
-            //caps.PlatformName = "iOS";
+// Specify the platformName
+//caps.PlatformName = "iOS";
 
-            // Set other LambdaTest capabilities
-            caps.AddAdditionalCapability("project", "First CSharp project");
-            caps.AddAdditionalCapability("build", "CSharp iOS");
-            caps.AddAdditionalCapability("name", "first_test");
+// Set other LambdaTest capabilities
+caps.AddAdditionalCapability("project", "First CSharp project");
+caps.AddAdditionalCapability("build", "CSharp iOS");
+caps.AddAdditionalCapability("name", "first_test");
 
-            // Initialize the remote Webdriver using LambdaTest remote URL
-            // and desired capabilities defined above
-            IOSDriver<IOSElement> driver = new IOSDriver<IOSElement>(
-                new Uri("https://mobile-hub.lambdatest.com/wd/hub"), caps);
+// Initialize the remote Webdriver using LambdaTest remote URL
+// and desired capabilities defined above
+IOSDriver<IOSElement> driver = new IOSDriver<IOSElement>(
+new Uri("https://mobile-hub.lambdatest.com/wd/hub"), caps);
 
-            // Test case for the sample iOS app.
-            // If you have uploaded your app, update the test case here.
-            IOSElement color = (IOSElement)new WebDriverWait(driver, TimeSpan.FromSeconds(30)).Until(
-                SeleniumExtras.WaitHelpers.ExpectedConditions.ElementToBeClickable(MobileBy.Id("color"))
-            );
-            color.Click();
-            color.Click();
+// Test case for the sample iOS app.
+// If you have uploaded your app, update the test case here.
+IOSElement color = (IOSElement)new WebDriverWait(driver, TimeSpan.FromSeconds(30)).Until(
+SeleniumExtras.WaitHelpers.ExpectedConditions.ElementToBeClickable(MobileBy.Id("color"))
+);
+color.Click();
+color.Click();
 
-            IOSElement text = (IOSElement)new WebDriverWait(driver, TimeSpan.FromSeconds(30)).Until(
-                SeleniumExtras.WaitHelpers.ExpectedConditions.ElementToBeClickable(MobileBy.Id("Text"))
-            );
-            text.Click();
+IOSElement text = (IOSElement)new WebDriverWait(driver, TimeSpan.FromSeconds(30)).Until(
+SeleniumExtras.WaitHelpers.ExpectedConditions.ElementToBeClickable(MobileBy.Id("Text"))
+);
+text.Click();
 
-            IOSElement toast = (IOSElement)new WebDriverWait(driver, TimeSpan.FromSeconds(30)).Until(
-                SeleniumExtras.WaitHelpers.ExpectedConditions.ElementToBeClickable(MobileBy.Id("toast"))
-            );
-            toast.Click();
+IOSElement toast = (IOSElement)new WebDriverWait(driver, TimeSpan.FromSeconds(30)).Until(
+SeleniumExtras.WaitHelpers.ExpectedConditions.ElementToBeClickable(MobileBy.Id("toast"))
+);
+toast.Click();
 
-            IOSElement nf = (IOSElement)new WebDriverWait(driver, TimeSpan.FromSeconds(30)).Until(
-                SeleniumExtras.WaitHelpers.ExpectedConditions.ElementToBeClickable(MobileBy.Id("notification"))
-            );
-            nf.Click();
+IOSElement nf = (IOSElement)new WebDriverWait(driver, TimeSpan.FromSeconds(30)).Until(
+SeleniumExtras.WaitHelpers.ExpectedConditions.ElementToBeClickable(MobileBy.Id("notification"))
+);
+nf.Click();
 
-            IOSElement gl = (IOSElement)new WebDriverWait(driver, TimeSpan.FromSeconds(30)).Until(
-                SeleniumExtras.WaitHelpers.ExpectedConditions.ElementToBeClickable(MobileBy.Id("geoLocation"))
-            );
-            gl.Click();
+IOSElement gl = (IOSElement)new WebDriverWait(driver, TimeSpan.FromSeconds(30)).Until(
+SeleniumExtras.WaitHelpers.ExpectedConditions.ElementToBeClickable(MobileBy.Id("geoLocation"))
+);
+gl.Click();
 
-            Thread.Sleep(5000);
+Thread.Sleep(5000);
 
-            driver.Navigate().Back();
+driver.Navigate().Back();
 
-            IOSElement st = (IOSElement)new WebDriverWait(driver, TimeSpan.FromSeconds(30)).Until(
-                SeleniumExtras.WaitHelpers.ExpectedConditions.ElementToBeClickable(MobileBy.Id("speedTest"))
-            );
-            st.Click();
+IOSElement st = (IOSElement)new WebDriverWait(driver, TimeSpan.FromSeconds(30)).Until(
+SeleniumExtras.WaitHelpers.ExpectedConditions.ElementToBeClickable(MobileBy.Id("speedTest"))
+);
+st.Click();
 
-            Thread.Sleep(5000);
+Thread.Sleep(5000);
 
-            driver.Navigate().Back();
+driver.Navigate().Back();
 
-            IOSElement browser = (IOSElement)new WebDriverWait(driver, TimeSpan.FromSeconds(30)).Until(
-                SeleniumExtras.WaitHelpers.ExpectedConditions.ElementToBeClickable(MobileBy.AccessibilityId("Browser"))
-            );
-            browser.Click();
+IOSElement browser = (IOSElement)new WebDriverWait(driver, TimeSpan.FromSeconds(30)).Until(
+SeleniumExtras.WaitHelpers.ExpectedConditions.ElementToBeClickable(MobileBy.AccessibilityId("Browser"))
+);
+browser.Click();
 
-            IOSElement inputBox = (IOSElement)new WebDriverWait(driver, TimeSpan.FromSeconds(30)).Until(
-                SeleniumExtras.WaitHelpers.ExpectedConditions.ElementToBeClickable(MobileBy.Id("url"))
-            );
-            inputBox.Click();
+IOSElement inputBox = (IOSElement)new WebDriverWait(driver, TimeSpan.FromSeconds(30)).Until(
+SeleniumExtras.WaitHelpers.ExpectedConditions.ElementToBeClickable(MobileBy.Id("url"))
+);
+inputBox.Click();
 
-            driver.Quit();
+driver.Quit();
 
-        }
-    }
+}
+}
 }
 ```
 
@@ -160,74 +189,74 @@ using OpenQA.Selenium.Appium.Android;
 using System.Threading;
 
 namespace csharp_appium {
-  class Program {
-    static void Main(string[] args) {
-        AppiumOptions caps = new AppiumOptions();
+class Program {
+static void Main(string[] args) {
+AppiumOptions caps = new AppiumOptions();
 
-        caps.AddAdditionalCapability("user", "########"); //Add the LT Username
-        caps.AddAdditionalCapability("accessKey", "########"); //Add the LT Access key
+caps.AddAdditionalCapability("user", "########"); //Add the LT Username
+caps.AddAdditionalCapability("accessKey", "########"); //Add the LT Access key
 
-        // Set URL of the application under test
-        caps.AddAdditionalCapability("app", "###########"); //Add the App ID
+// Set URL of the application under test
+caps.AddAdditionalCapability("app", "###########"); //Add the App ID
 
-        // Specify device and os_version
-        caps.AddAdditionalCapability("deviceName", "Galaxy S21 Ultra 5G"); //Add the Device Details
-        caps.AddAdditionalCapability("platformVersion", "11");
-        caps.AddAdditionalCapability("platformName", "Android");
-        caps.AddAdditionalCapability("isRealMobile", true);
-        caps.AddAdditionalCapability("network", false);
-        caps.AddAdditionalCapability("w3c", true);
-        caps.AddAdditionalCapability("visual", true);
-        caps.AddAdditionalCapability("video", true);
-        caps.AddAdditionalCapability("project", "CSharp Sample Android");
-        caps.AddAdditionalCapability("build", "CSharp Sample Android");
-        caps.AddAdditionalCapability("name", "CSharp Sample Android");
+// Specify device and os_version
+caps.AddAdditionalCapability("deviceName", "Galaxy S21 Ultra 5G"); //Add the Device Details
+caps.AddAdditionalCapability("platformVersion", "11");
+caps.AddAdditionalCapability("platformName", "Android");
+caps.AddAdditionalCapability("isRealMobile", true);
+caps.AddAdditionalCapability("network", false);
+caps.AddAdditionalCapability("w3c", true);
+caps.AddAdditionalCapability("visual", true);
+caps.AddAdditionalCapability("video", true);
+caps.AddAdditionalCapability("project", "CSharp Sample Android");
+caps.AddAdditionalCapability("build", "CSharp Sample Android");
+caps.AddAdditionalCapability("name", "CSharp Sample Android");
 
-        // Initialize the remote Webdriver using LambdaTest remote URL
-        // and desired capabilities defined above
-        AndroidDriver < AndroidElement > driver = new AndroidDriver < AndroidElement > (
-          new Uri("https://mobile-hub.lambdatest.com/wd/hub"), caps);
+// Initialize the remote Webdriver using LambdaTest remote URL
+// and desired capabilities defined above
+AndroidDriver < AndroidElement > driver = new AndroidDriver < AndroidElement > (
+new Uri("https://mobile-hub.lambdatest.com/wd/hub"), caps);
 
-        // Test case for the sample Android app.
-        // If you have uploaded your app, update the test case here.
-        AndroidElement color = (AndroidElement) new WebDriverWait(driver, TimeSpan.FromSeconds(30)).Until(
-          SeleniumExtras.WaitHelpers.ExpectedConditions.ElementToBeClickable(MobileBy.Id("color"))
-        );
-        color.Click();
-        color.Click();
+// Test case for the sample Android app.
+// If you have uploaded your app, update the test case here.
+AndroidElement color = (AndroidElement) new WebDriverWait(driver, TimeSpan.FromSeconds(30)).Until(
+SeleniumExtras.WaitHelpers.ExpectedConditions.ElementToBeClickable(MobileBy.Id("color"))
+);
+color.Click();
+color.Click();
 
-        AndroidElement text = (AndroidElement) new WebDriverWait(driver, TimeSpan.FromSeconds(30)).Until(
-          SeleniumExtras.WaitHelpers.ExpectedConditions.ElementToBeClickable(MobileBy.Id("Text"))
-        );
-        text.Click();
+AndroidElement text = (AndroidElement) new WebDriverWait(driver, TimeSpan.FromSeconds(30)).Until(
+SeleniumExtras.WaitHelpers.ExpectedConditions.ElementToBeClickable(MobileBy.Id("Text"))
+);
+text.Click();
 
-        AndroidElement toast = (AndroidElement) new WebDriverWait(driver, TimeSpan.FromSeconds(30)).Until(
-          SeleniumExtras.WaitHelpers.ExpectedConditions.ElementToBeClickable(MobileBy.Id("toast"))
-        );
-        toast.Click();
+AndroidElement toast = (AndroidElement) new WebDriverWait(driver, TimeSpan.FromSeconds(30)).Until(
+SeleniumExtras.WaitHelpers.ExpectedConditions.ElementToBeClickable(MobileBy.Id("toast"))
+);
+toast.Click();
 
-        AndroidElement nf = (AndroidElement) new WebDriverWait(driver, TimeSpan.FromSeconds(30)).Until(
-          SeleniumExtras.WaitHelpers.ExpectedConditions.ElementToBeClickable(MobileBy.Id("notification"))
-        );
-        nf.Click();
+AndroidElement nf = (AndroidElement) new WebDriverWait(driver, TimeSpan.FromSeconds(30)).Until(
+SeleniumExtras.WaitHelpers.ExpectedConditions.ElementToBeClickable(MobileBy.Id("notification"))
+);
+nf.Click();
 
-        AndroidElement gl = (AndroidElement) new WebDriverWait(driver, TimeSpan.FromSeconds(30)).Until(
-          SeleniumExtras.WaitHelpers.ExpectedConditions.ElementToBeClickable(MobileBy.Id("geoLocation"))
-        );
-        gl.Click();
+AndroidElement gl = (AndroidElement) new WebDriverWait(driver, TimeSpan.FromSeconds(30)).Until(
+SeleniumExtras.WaitHelpers.ExpectedConditions.ElementToBeClickable(MobileBy.Id("geoLocation"))
+);
+gl.Click();
 
-        Thread.Sleep(5000);
+Thread.Sleep(5000);
 
-        driver.Navigate().Back();
+driver.Navigate().Back();
 
-        AndroidElement st = (AndroidElement) new WebDriverWait(driver, TimeSpan.FromSeconds(30)).Until(
-          SeleniumExtras.WaitHelpers.ExpectedConditions.ElementToBeClickable(MobileBy.Id("speedTest"))
-        );
-        st.Click();
+AndroidElement st = (AndroidElement) new WebDriverWait(driver, TimeSpan.FromSeconds(30)).Until(
+SeleniumExtras.WaitHelpers.ExpectedConditions.ElementToBeClickable(MobileBy.Id("speedTest"))
+);
+st.Click();
 
-        Thread.Sleep(5000);
+Thread.Sleep(5000);
 
-        driver.Navigate().Back();
+driver.Navigate().Back();
 ```
 
 ### Step 5: Configure the Test Capabilities
@@ -237,30 +266,30 @@ You can update your custom capabilities in test scripts. In this sample project,
 The capabilities object in the sample code are defined as:
 
 ```csharp title="iOS(.ipa)"
-  AppiumOptions caps = new AppiumOptions();
-  caps.AddAdditionalCapability("LT_USERNAME", "username");
-  caps.AddAdditionalCapability("LT_ACCESSKEY", "accessKey");
-	caps.setCapability("platformName", "iOS");
-	caps.setCapability("deviceName", "iPhone 13 Pro");
-	caps.setCapability("isRealMobile", true);
-	caps.setCapability("platformVersion","15.0");
-	caps.setCapability("Visual", true);
-	caps.setCapability("Console", true);
-	caps.setCapability("Network", false);
+AppiumOptions caps = new AppiumOptions();
+caps.AddAdditionalCapability("LT_USERNAME", "username");
+caps.AddAdditionalCapability("LT_ACCESSKEY", "accessKey");
+caps.setCapability("platformName", "iOS");
+caps.setCapability("deviceName", "iPhone 13 Pro");
+caps.setCapability("isRealMobile", true);
+caps.setCapability("platformVersion","15.0");
+caps.setCapability("Visual", true);
+caps.setCapability("Console", true);
+caps.setCapability("Network", false);
 
 ```
 
 ```csharp title="Android(.apk)"
-  AppiumOptions caps = new AppiumOptions();
-  caps.AddAdditionalCapability("LT_USERNAME", "username");
-  caps.AddAdditionalCapability("LT_ACCESSKEY", "accessKey");
-	caps.setCapability("platformName", "Android");
-	caps.setCapability("deviceName", "Galaxy S20");
-	caps.setCapability("isRealMobile", true);
-	caps.setCapability("platformVersion","11");
-	caps.setCapability("Visual", true);
-	caps.setCapability("Console", true);
-	caps.setCapability("Network", false);
+AppiumOptions caps = new AppiumOptions();
+caps.AddAdditionalCapability("LT_USERNAME", "username");
+caps.AddAdditionalCapability("LT_ACCESSKEY", "accessKey");
+caps.setCapability("platformName", "Android");
+caps.setCapability("deviceName", "Galaxy S20");
+caps.setCapability("isRealMobile", true);
+caps.setCapability("platformVersion","11");
+caps.setCapability("Visual", true);
+caps.setCapability("Console", true);
+caps.setCapability("Network", false);
 
 ```
 
@@ -268,7 +297,7 @@ The capabilities object in the sample code are defined as:
 
 - You must add the generated **APP_URL** to the `app` capability in the config file.
 - You must set **isRealMobile** capability to `False` in the config file to run on **Virtual Devices**
-- You can generate capabilities for your test requirements with the help of our inbuilt [**Capabilities Generator tool**](https://www.testmuai.com/capabilities-generator/).For more details, please refer to our guide on [**Desired Capabilities in Appium**](https://www.testmuai.com/support/docs/desired-capabilities-in-appium/).
+- You can generate capabilities for your test requirements with the help of our inbuilt [**Capabilities Generator tool**](https://www.testmuai.com/capabilities-generator/).For more details, please refer to our guide on [**Desired Capabilities in Appium**](/support/docs/desired-capabilities-in-appium/).
 
 ### Step 6: Execute and Monitor your Tests
 
@@ -286,8 +315,8 @@ The appium-skill package includes:
 appium-skill/
 ├── SKILL.md
 └── reference/
-    ├── playbook.md
-    └── advanced-patterns.md
+├── playbook.md
+└── advanced-patterns.md
 ```
 
 It provides structured guidance for:
@@ -316,6 +345,6 @@ cp -r agent-skills/appium-skill .cursor/skills/
 
 ## Reference Guides
 
-- [Advanced Configuration for Capabilities](https://www.testmuai.com/support/docs/desired-capabilities-in-appium/)
-- [How to test locally hosted apps](https://www.testmuai.com/support/docs/testing-locally-hosted-pages/)
-- [How to integrate TestMu AI with CI/CD](https://www.testmuai.com/support/docs/integrations-with-ci-cd-tools/)
+- [Advanced Configuration for Capabilities](/support/docs/desired-capabilities-in-appium/)
+- [How to test locally hosted apps](/support/docs/testing-locally-hosted-pages/)
+- [How to integrate TestMu AI with CI/CD](/support/docs/integrations-with-ci-cd-tools/)

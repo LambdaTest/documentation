@@ -20,8 +20,8 @@ watsonx Assistant is built from actions and steps across separate environments, 
 
 watsonx Assistant is reached over a web chat widget or the message API, with phone available through a telephony integration:
 
-- **Chat** covers text conversations through the web chat widget or a custom client. Upload the action export and supporting docs to generate scenarios, then create the endpoint profile using the message API against the assistant and environment ID. It catches step conditions, search grounding, and tool failures. Setup: [chat agent testing](https://www.testmuai.com/support/docs/chat-agent/).
-- **Phone** covers callers who arrive through the telephony or SIP integration. Upload the action export to generate scenarios. It covers what telephony introduces against the same actions the chat channel uses: DTMF entry, transfers, and carrier latency. Setup: [phone agent testing](https://www.testmuai.com/support/docs/phone-agent/).
+- **Chat** covers text conversations through the web chat widget or a custom client. Upload the action export and supporting docs to generate scenarios, then create the endpoint profile using the message API against the assistant and environment ID. It catches step conditions, search grounding, and tool failures. Setup: [chat agent testing](/support/docs/chat-agent/).
+- **Phone** covers callers who arrive through the telephony or SIP integration. Upload the action export to generate scenarios. It covers what telephony introduces against the same actions the chat channel uses: DTMF entry, transfers, and carrier latency. Setup: [phone agent testing](/support/docs/phone-agent/).
 
 ## What fails in a watsonx Assistant test?
 

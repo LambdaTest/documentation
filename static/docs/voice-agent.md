@@ -48,8 +48,8 @@ Click **Generate Scenarios** to confirm.
 - Click **Create New Endpoint Profile**, or click **Import** to start from a Postman collection.
 - Endpoint profiles define multi-step API flows for complex authentication scenarios: login, session creation, and chat endpoints, with variable extraction and injection.
 - Keep secrets such as tokens and API keys in the vault instead of in plaintext in the profile.
-- For an agent hosted on LiveKit, the profile can connect over WebRTC transport, set with a server and a room-token endpoint. See how to [test LiveKit agents](https://www.testmuai.com/support/docs/test-livekit-agents/).
-- For an agent built on Deepgram Voice Agent, choose the **Deepgram Voice Agent** option, then add the API key (a vault secret is recommended), the agent ID, and how client tool calls are answered: with a mock reply or an HTTP call. See the [Deepgram Voice Agent integration](https://www.testmuai.com/support/docs/test-deepgram-voice-agents/).
+- For an agent hosted on LiveKit, the profile can connect over WebRTC transport, set with a server and a room-token endpoint. See how to [test LiveKit agents](/support/docs/test-livekit-agents/).
+- For an agent built on Deepgram Voice Agent, choose the **Deepgram Voice Agent** option, then add the API key (a vault secret is recommended), the agent ID, and how client tool calls are answered: with a mock reply or an HTTP call. See the [Deepgram Voice Agent integration](/support/docs/test-deepgram-voice-agents/).
 
 **Step 6: Run the suite.** On the **Suites** tab, click **Run** next to your suite. In the **Run Voice Suite** dialog:
 
@@ -71,19 +71,19 @@ The platform conducts a voice-based conversation with your agent, following a ge
 
 ## Voice Agent Testing Features
 
-The steps above don't cover these features. Most of them work the same way as on [chat agents](https://www.testmuai.com/support/docs/chat-agent/).
+The steps above don't cover these features. Most of them work the same way as on [chat agents](/support/docs/chat-agent/).
 
 - **Knowledge sources.** Besides uploading files on the **Prompt** tab, link Confluence, Jira, or S3 bucket sources to generate scenarios from them.
 - **Validation criteria.** Each generated scenario comes with its own validation criteria, and you can edit a scenario or its criteria before you run it.
 - **Maximum conversation turns.** Voice scenarios take a limit from 1 to 100 turns, 50 by default.
-- **Tool call checks.** List the functions a scenario expects under **Expected Tool Calls**, one per line, with `(optional)` after any the agent may skip. The **Tool Calls** tab shows the verdict and every call the agent made. Tool calls are recorded for [Deepgram Voice Agent](https://www.testmuai.com/support/docs/test-deepgram-voice-agents/) runs.
-- **Test profiles.** A test profile holds the data a conversation runs with, such as a customer ID, and its values can be overridden per suite or per scenario. See [Test Suites and Test Profiles](https://www.testmuai.com/support/docs/agent-features-and-metrics/#test-suites-and-test-profiles).
+- **Tool call checks.** List the functions a scenario expects under **Expected Tool Calls**, one per line, with `(optional)` after any the agent may skip. The **Tool Calls** tab shows the verdict and every call the agent made. Tool calls are recorded for [Deepgram Voice Agent](/support/docs/test-deepgram-voice-agents/) runs.
+- **Test profiles.** A test profile holds the data a conversation runs with, such as a customer ID, and its values can be overridden per suite or per scenario. See [Test Suites and Test Profiles](/support/docs/agent-features-and-metrics/#test-suites-and-test-profiles).
 - **Playground.** Try your endpoint profile interactively across several turns before you run a full suite, to check that the connection works.
-- **Metrics and thresholds.** Choose which metrics a run uses and set the minimum passing score for each one. See [Metric Thresholds](https://www.testmuai.com/support/docs/agent-features-and-metrics/#metric-thresholds-and-custom-metrics).
+- **Metrics and thresholds.** Choose which metrics a run uses and set the minimum passing score for each one. See [Metric Thresholds](/support/docs/agent-features-and-metrics/#metric-thresholds-and-custom-metrics).
 - **Live suite status.** Suite progress streams live while a run is in progress. Scenarios show as **Queued**, **Running**, or **Inconclusive**, and the results page and any open scenario panel update on their own. A run interrupted by a platform deploy is marked **Inconclusive**, a fault of the test harness rather than a verdict on your agent, and its credit hold is released automatically.
 - **Insights.** A summary across suites with pass rate, average score, and completed runs, plus a page for each suite with its scenario run history, latency, task completion, and drill-down into individual runs.
-- **Go-Live Assessment.** A Green, Yellow, or Red verdict on whether your agent is ready for production, with Functional, Quality, Risk, and Operational scores, blockers, action items, AI insights, and coverage. See [Go-Live Assessment](https://www.testmuai.com/support/docs/agent-features-and-metrics/#go-live-assessment).
-- **Scheduled runs.** Select **Schedule Run** from the dropdown next to a suite's **Run** button to run it on a preset or cron schedule, in your local time zone. See [Scheduled Runs](https://www.testmuai.com/support/docs/agent-features-and-metrics/#scheduled-runs).
+- **Go-Live Assessment.** A Green, Yellow, or Red verdict on whether your agent is ready for production, with Functional, Quality, Risk, and Operational scores, blockers, action items, AI insights, and coverage. See [Go-Live Assessment](/support/docs/agent-features-and-metrics/#go-live-assessment).
+- **Scheduled runs.** Select **Schedule Run** from the dropdown next to a suite's **Run** button to run it on a preset or cron schedule, in your local time zone. See [Scheduled Runs](/support/docs/agent-features-and-metrics/#scheduled-runs).
 - **Slack notifications.** Voice suite runs post Started, Completed, and Error updates to Slack.
 
 ## Metrics
@@ -106,6 +106,6 @@ Every evaluation result includes the overall score, per-metric scores with pass 
 
 ## Related TestMu AI Guides
 
-- See how to [test a chat agent](https://www.testmuai.com/support/docs/chat-agent/), which shares the same setup and metrics.
-- See how to [test phone agents](https://www.testmuai.com/support/docs/phone-agent/) for spoken agents over the telephone.
-- See how the platform [runs an evaluation end to end](https://www.testmuai.com/support/docs/architecture-and-how-evaluation-works/).
+- See how to [test a chat agent](/support/docs/chat-agent/), which shares the same setup and metrics.
+- See how to [test phone agents](/support/docs/phone-agent/) for spoken agents over the telephone.
+- See how the platform [runs an evaluation end to end](/support/docs/architecture-and-how-evaluation-works/).

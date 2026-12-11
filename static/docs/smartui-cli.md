@@ -47,15 +47,15 @@ Once, the `URLs` file will be created, you will be seeing the sample pre-filled 
 
 ```json title="/smartui-cli-project/urls.json"
 [
-  {
-    "name": "lambdatest-home-page",
-    "url": "https://www.testmuai.com",
-    "waitForTimeout": 1000 //Optional
-  },
-  {
-    "name": "example-page",
-    "url": "https://example.com/"
-  }
+{
+"name": "lambdatest-home-page",
+"url": "https://www.testmuai.com",
+"waitForTimeout": 1000 //Optional
+},
+{
+"name": "example-page",
+"url": "https://example.com/"
+}
 ]
 
 ```
@@ -88,39 +88,39 @@ You can now configure your project settings on using various available options t
 npx smartui config:create .smartui.json
 ```
 
-The file name is your choice: `config:create` writes the file at the path you pass, and the capture command reads it through `--config <file>`. This guide uses `.smartui.json` in every command, in the form `npx smartui capture urls.json --config .smartui.json`.
+The file name is your choice: `config:create` writes the file at the path you pass, and the capture command reads it through `--config `. This guide uses `.smartui.json` in every command, in the form `npx smartui capture urls.json --config .smartui.json`.
 
 Once, the configuration file will be created, you will be seeing the default configuration pre-filled in the configuration file:
 
 ```json title="/smartui-sdk-project/.smartui.json"
 {
-  "web": {
-    "browsers": [
-      "chrome",
-      "firefox",
-      "safari",
-      "edge"
-    ],
-    "viewports": [
-      [
-        1920
-      ],
-      [
-        1366
-      ],
-      [
-        1028
-      ]
-    ] // Full Page screenshots are captured by default for web viewports
-  },
-  "mobile": {
-    "devices": [
-      "iPhone 14",  //iPhone 14 viewport
-      "Galaxy S24"  //Galaxy S24 viewport
-    ],
-    "fullPage": true, //Full Page is true by default for mobile viewports
-    "orientation": "portrait" //Change to "landscape" for landscape snapshot
-  }
+"web": {
+"browsers": [
+"chrome",
+"firefox",
+"safari",
+"edge"
+],
+"viewports": [
+[
+1920
+],
+[
+1366
+],
+[
+1028
+]
+] // Full Page screenshots are captured by default for web viewports
+},
+"mobile": {
+"devices": [
+"iPhone 14",  //iPhone 14 viewport
+"Galaxy S24"  //Galaxy S24 viewport
+],
+"fullPage": true, //Full Page is true by default for mobile viewports
+"orientation": "portrait" //Change to "landscape" for landscape snapshot
+}
 }
 ```
 
@@ -129,20 +129,20 @@ Once, the configuration file will be created, you will be seeing the default con
 To capture a screenshot of the content currently visible in your viewport, rather than the entire page, it's important to define the viewport's width and height in your configuration settings. Specify the desired width and height parameters as demonstrated in the following example to ensure that the screenshot encompasses only the viewport area.
 
 ```json
-    "viewports": [
-      [
-        1920,
-        1080
-      ],
-      [
-        1366,
-        768
-      ],
-      [
-        360,
-        640
-      ]
-    ],
+"viewports": [
+[
+1920,
+1080
+],
+[
+1366,
+768
+],
+[
+360,
+640
+]
+],
 ```
 
 You may use the `smartui --help` command in case you are facing issues during the execution of SmartUI commands in the CLI.
@@ -168,10 +168,10 @@ npx smartui capture urls.json --config .smartui.json
 
 You can also use the following options with the capture command:
 
-- `--scheduled <string>` - Specify schedule ID for scheduled test runs
-- `--userName <string>` - Override TestMu AI username
-- `--accessKey <string>` - Override TestMu AI access key
-- `--buildName <string>` - Specify a custom build name
+- `--scheduled ` - Specify schedule ID for scheduled test runs
+- `--userName ` - Override TestMu AI username
+- `--accessKey ` - Override TestMu AI access key
+- `--buildName ` - Specify a custom build name
 - `--fetch-results [filename]` - Fetch and save results to JSON file
 
 **Example with additional options:**
@@ -209,13 +209,13 @@ Example usage in a configuration:
 
 ```json
 {
-  "name": "Example Page",
-  "url": "https://example.com/",
-  "waitForTimeout": 3000,
-  "execute": {
-    "afterNavigation": "await page.waitForSelector('.loading', { hidden: true })",
-    "beforeSnapshot": "document.querySelector('.cookie-banner').click()"
-  }
+"name": "Example Page",
+"url": "https://example.com/",
+"waitForTimeout": 3000,
+"execute": {
+"afterNavigation": "await page.waitForSelector('.loading', { hidden: true })",
+"beforeSnapshot": "document.querySelector('.cookie-banner').click()"
+}
 }
 ```
 
@@ -259,11 +259,11 @@ If you are using the Continuous Integration (CI) pipeline for your application a
 
 ```yaml
 steps:
-  - name: Running SmartUI CLI Tests
-    run: |
-      npm install -g @lambdatest/smartui-cli
-      npx playwright install-deps
-      smartui capture urls.json --config .smartui.json
+- name: Running SmartUI CLI Tests
+run: |
+npm install -g @lambdatest/smartui-cli
+npx playwright install-deps
+smartui capture urls.json --config .smartui.json
 ```
 
 ## SmartUI CLI Options and Keys
@@ -317,12 +317,12 @@ The maximum number of parallel threads is calculated using the formula: log2(N) 
 
 ## Additional Resources
 
-- [Comprehensive Troubleshooting Guide](https://www.testmuai.com/support/docs/smartui-troubleshooting-guide)
-- [CLI Exec Commands](https://www.testmuai.com/support/docs/smartui-cli-exec)
-- [CLI Upload](https://www.testmuai.com/support/docs/smartui-cli-upload)
-- [Environment Variables](https://www.testmuai.com/support/docs/smartui-cli-env-variables)
-- [Basic Authentication in SmartUI CLI](https://www.testmuai.com/support/docs/smartui-cli-basic-auth/)
-- [Custom Request Headers in SmartUI CLI](https://www.testmuai.com/support/docs/smartui-cli-request-headers/)
-- [Baseline Management](https://www.testmuai.com/support/docs/smartui-baseline-management)
-- [Running Your First Project](https://www.testmuai.com/support/docs/smartui-running-your-first-project)
+- [Comprehensive Troubleshooting Guide](/support/docs/smartui-troubleshooting-guide)
+- [CLI Exec Commands](/support/docs/smartui-cli-exec)
+- [CLI Upload](/support/docs/smartui-cli-upload)
+- [Environment Variables](/support/docs/smartui-cli-env-variables)
+- [Basic Authentication in SmartUI CLI](/support/docs/smartui-cli-basic-auth/)
+- [Custom Request Headers in SmartUI CLI](/support/docs/smartui-cli-request-headers/)
+- [Baseline Management](/support/docs/smartui-baseline-management)
+- [Running Your First Project](/support/docs/smartui-running-your-first-project)
 - [SmartUI API Documentation](https://www.testmuai.com/support/api-doc/)

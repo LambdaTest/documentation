@@ -83,7 +83,7 @@ Your Ultimate Resource for Seamless Cross-Browser Testing Across Desktop and Mob
 
         Overview
         Quickstart
-        Coding Agents & Skills
+        Coding Agents &amp; Skills
         Rook Architecture
 
         Agent Testing

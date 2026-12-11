@@ -2,13 +2,92 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
+();\nheaders.put(\"WebView\", \"Enable\");\nheaders.put(\"X-Custom-Token\", \"secure-token-123\");\n\nList urlFilters = Arrays.asList(\n    \"https://www.xhaus.com/headers\",\n    \"https://.*\\\\.example\\\\.com/.*\"\n);\n\ncapabilities.setCapability(\"customHeaders\", headers);\ncapabilities.setCapability(\"customUrlFilters\", urlFilters);"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "User Identification and Session Management",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "HTTP",
+        "text": "X-Session-ID: 1234567890"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Content Negotiation",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "HTTP",
+        "text": "Accept: application/json"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Rate Limiting",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "HTTP",
+        "text": "X-RateLimit-Remaining: 10"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Debugging and Performance Tracking",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "HTTP",
+        "text": "X-Execution-Time: 150ms"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "CORS (Cross-Origin Resource Sharing)",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "HTTP",
+        "text": "Access-Control-Allow-Origin: *"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Custom Application Logic",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "HTTP",
+        "text": "X-App-Version: v2.3.1"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Bypassing Firewalls/Proxies",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "HTTP",
+        "text": "User-Agent: Mozilla/5.0 (Windows NT 10.0...)"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Server Health",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "HTTP",
+        "text": "X-Server-Status: All systems operational"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "SEO Optimization",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "HTTP",
+        "text": "Link: ; rel=\"canonical\""
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "A/B Testing",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "HTTP",
+        "text": "X-Experiment-ID: variant_b"
+      }
+    ],
+    "dateModified": "2026-09-09T19:13:32+05:30"
+  }) }}
+/>
+
+# How to Set Custom HTTP Headers in Selenium on TestMu AI
+
 Corporate firewalls keep networks secure but can occasionally interfere with your testing process. The customHeaders and customUrlFilters capabilities give developers precise control over network requests and firewall bypassing during testing.
 
 This document covers the customHeaders capability, which lets you add custom headers to your tests and bypass firewall restrictions while performing automated browser testing.
 
 ## About CustomHeaders
 
-Custom headers carry information about the request or response, such as the method, URL, and body content. You can modify the parameters of HTTP requests sent by your tests by manipulating these headers, thereby working around firewall restrictions. `customHeaders` is one of many network controls available on the platform; see the full list of [Selenium automation capabilities](https://www.testmuai.com/support/docs/selenium-automation-capabilities/) for related options.
+Custom headers carry information about the request or response, such as the method, URL, and body content. You can modify the parameters of HTTP requests sent by your tests by manipulating these headers, thereby working around firewall restrictions. `customHeaders` is one of many network controls available on the platform; see the full list of [Selenium automation capabilities](/support/docs/selenium-automation-capabilities/) for related options.
 
 ## How to Use CustomHeaders Capability on TestMu AI
 
@@ -21,7 +100,7 @@ Add custom headers using the Capabilities class.
 ```java
 DesiredCapabilities capabilities = new DesiredCapabilities();
 capabilities.setCapability("customHeaders", new HashMap<String, String>() {{
-    put("headerName", "headerValue");
+put("headerName", "headerValue");
 }});
 ```
 
@@ -139,8 +218,8 @@ headers.put("WebView", "Enable");
 headers.put("X-Custom-Token", "secure-token-123");
 
 List<String> urlFilters = Arrays.asList(
-    "https://www.xhaus.com/headers",
-    "https://.*\\.example\\.com/.*"
+"https://www.xhaus.com/headers",
+"https://.*\\.example\\.com/.*"
 );
 
 capabilities.setCapability("customHeaders", headers);
@@ -256,6 +335,6 @@ Happy testing!
 
 Continue with these related guides:
 
-- [Custom DNS Map](https://www.testmuai.com/support/docs/custom-dns-map/)
-- [Run Selenium Tests Behind the Proxy](https://www.testmuai.com/support/docs/selenium-tests-behind-proxy/)
-- [Selenium Automation Capabilities](https://www.testmuai.com/support/docs/selenium-automation-capabilities/)
+- [Custom DNS Map](/support/docs/custom-dns-map/)
+- [Run Selenium Tests Behind the Proxy](/support/docs/selenium-tests-behind-proxy/)
+- [Selenium Automation Capabilities](/support/docs/selenium-automation-capabilities/)

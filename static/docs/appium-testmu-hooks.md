@@ -2,6 +2,48 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
+\n\n## Update Test Name\n---\n\nTo update the name of the test, just add the code snippet using the ```JavascriptExecutor```.\n\nArguments | Example\n------------- | -----------------------------------------------------------------------------------------\n```lambda-name``` | For changing the Test Name.\n\n```bash\n((JavascriptExecutor) driver).executeScript(\"lambda-name=TestName\");"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "To start a test case, use the lambda-testCase-start hook",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Java",
+        "text": "// To start a test case\n((JavascriptExecutor) driver).executeScript(\"lambda-testCase-start=find Name\");"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "To end a test case, use the lambda-testCase-end hook",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Java",
+        "text": "// To end a test case\n((JavascriptExecutor) driver).executeScript(\"lambda-testCase-end=find Name\");"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "To mark the status of a test case, use the lambda-testCase-status hook",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Java",
+        "text": "// To mark the open test case as passed or failed\n((JavascriptExecutor) driver).executeScript(\"lambda-testCase-status=passed\");"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Annotation Start",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Java",
+        "text": "driver.execute_script(\"lambdatest_executor: {\\\"action\\\": \\\"stepcontext\\\", \\\"arguments\\\": {\\\"data\\\": \\\"youtube\\\", \\\"level\\\": \\\"debug\\\"}}\");"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "To close the executor at the end of your script, pass data as an empty string",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Java",
+        "text": "driver.execute_script(\"lambdatest_executor: {\\\"action\\\": \\\"stepcontext\\\", \\\"arguments\\\": {\\\"data\\\": \\\"\\\"}}\");"
+      }
+    ],
+    "dateModified": "2026-11-11T12:00:00+05:30"
+  }) }}
+/>
+
 This document will help you provide lambdahooks which can be used to improve your test scripts to easily debug your test cases for **App Automation on Real Devices** on **TestMu AI Cloud**.
 
 ## Adding custom status & remark
@@ -30,33 +72,33 @@ import org.openqa.selenium.remote.DesiredCapabilities;
 import java.net.MalformedURLException;
 import java.net.URL;
 public class vanilla_android {
-    private static AppiumDriver driver;
-    public static void main(String args[]) throws MalformedURLException, InterruptedException {
+private static AppiumDriver driver;
+public static void main(String args[]) throws MalformedURLException, InterruptedException {
 
-        try {
-            DesiredCapabilities capabilities = new DesiredCapabilities();
+try {
+DesiredCapabilities capabilities = new DesiredCapabilities();
 
-            capabilities.setCapability("deviceName", "Galaxy S20");
-            capabilities.setCapability("platformVersion", "11");
-            capabilities.setCapability("platformName", "Android");
-            capabilities.setCapability("isRealMobile", true);
-            capabilities.setCapability("app", "APP_ID"); //Enter your app url
-            capabilities.setCapability("build", "Java Vanilla - Android");
-            capabilities.setCapability("name", "Sample Test Java");
+capabilities.setCapability("deviceName", "Galaxy S20");
+capabilities.setCapability("platformVersion", "11");
+capabilities.setCapability("platformName", "Android");
+capabilities.setCapability("isRealMobile", true);
+capabilities.setCapability("app", "APP_ID"); //Enter your app url
+capabilities.setCapability("build", "Java Vanilla - Android");
+capabilities.setCapability("name", "Sample Test Java");
 
-            //Enter your Username & Accesskey here:
-            driver = new AppiumDriver(new URL("https://" +userName + ":" + accessKey + "@mobile-hub.lambdatest.com/wd/hub"), capabilities);
+//Enter your Username & Accesskey here:
+driver = new AppiumDriver(new URL("https://" +userName + ":" + accessKey + "@mobile-hub.lambdatest.com/wd/hub"), capabilities);
 
-            MobileElement color = (MobileElement) driver.findElement(MobileBy.id("com.lambdatest.proverbial:id/color"));
-            color.click();
+MobileElement color = (MobileElement) driver.findElement(MobileBy.id("com.lambdatest.proverbial:id/color"));
+color.click();
 
-            //Javascript Executor for marking the status and custom remark.
-            //highlight-next-line
-            ((JavascriptExecutor) driver).executeScript("lambda-hook: {\"action\": \"setTestStatus\",\"arguments\": {\"status\":\"failed\", \"remark\":\"This is a sample remark for failed test \"}} ");
-        }
-        // The driver.quit statement is required, otherwise the test continues to execute, leading to a timeout.
-        driver.quit();
-    }
+//Javascript Executor for marking the status and custom remark.
+//highlight-next-line
+((JavascriptExecutor) driver).executeScript("lambda-hook: {\"action\": \"setTestStatus\",\"arguments\": {\"status\":\"failed\", \"remark\":\"This is a sample remark for failed test \"}} ");
+}
+// The driver.quit statement is required, otherwise the test continues to execute, leading to a timeout.
+driver.quit();
+}
 }
 ```
 
@@ -106,7 +148,7 @@ To end a test case, use the `lambda-testCase-end` hook:
 
 By default, TestMu AI derives the status of each test case from its commands: if any command executed between `lambda-testCase-start` and `lambda-testCase-end` fails, the test case is marked **Failed**. This is not always the real result. A command may fail and then pass on a retry, or a command may be expected to fail as part of a negative check (for example, verifying that an element is not displayed).
 
-Use the `lambda-testCase-status` hook to send the real result from your framework. The status you send overrides the derived status of the test case in [Test Case Insights](https://www.testmuai.com/support/docs/analytics-test-case-insights/).
+Use the `lambda-testCase-status` hook to send the real result from your framework. The status you send overrides the derived status of the test case in [Test Case Insights](/support/docs/analytics-test-case-insights/).
 
 #### Test Case Status
 
@@ -134,10 +176,10 @@ The following examples mark each test case with the result your framework report
 
 ```java
 for (TestCase tc : suite) {
-    driver.executeScript("lambda-testCase-start=" + tc.getName());
-    boolean passed = tc.run(); // your framework handles retries and negative checks
-    driver.executeScript("lambda-testCase-status=" + (passed ? "passed" : "failed"));
-    driver.executeScript("lambda-testCase-end=" + tc.getName());
+driver.executeScript("lambda-testCase-start=" + tc.getName());
+boolean passed = tc.run(); // your framework handles retries and negative checks
+driver.executeScript("lambda-testCase-status=" + (passed ? "passed" : "failed"));
+driver.executeScript("lambda-testCase-end=" + tc.getName());
 }
 ```
 
@@ -151,9 +193,9 @@ driver.execute_script(f"lambda-testCase-end={name}")
 ```java
 @After
 public void markTestCase(Scenario scenario) {
-    String status = scenario.isFailed() ? "failed" : "passed";
-    ((JavascriptExecutor) driver).executeScript("lambda-testCase-status=" + status);
-    ((JavascriptExecutor) driver).executeScript("lambda-testCase-end=" + scenario.getName());
+String status = scenario.isFailed() ? "failed" : "passed";
+((JavascriptExecutor) driver).executeScript("lambda-testCase-status=" + status);
+((JavascriptExecutor) driver).executeScript("lambda-testCase-end=" + scenario.getName());
 }
 ```
 
@@ -240,16 +282,16 @@ driver.execute_script("lambda-install-app=lt://APP100000000123456789123456789")
 driver.execute_script("lambda-install-app=filename=MyApp.apk")
 ```
 
-You can also pass `filename=<file-name>` to install the latest uploaded app with that File Name, as shown in App Manager. Installing by file name during a session is not available on iOS simulators. For details on how the app is selected, see [Use the File Name Instead of the App ID](https://www.testmuai.com/support/docs/test-setup-and-execution/#use-the-file-name-instead-of-the-app-id).
+You can also pass `filename=` to install the latest uploaded app with that File Name, as shown in App Manager. Installing by file name during a session is not available on iOS simulators. For details on how the app is selected, see [Use the File Name Instead of the App ID](/support/docs/test-setup-and-execution/#use-the-file-name-instead-of-the-app-id).
 
 **JavaScript example:**
 
 ```javascript
 await browser.execute("lambda-install-app", {
-  /* Change the App URL */
-  appUrl: "lt://APP1234567890ABCDEF1234567890",
-  /* Optional */
-  retainData: true
+/* Change the App URL */
+appUrl: "lt://APP1234567890ABCDEF1234567890",
+/* Optional */
+retainData: true
 });
 ```
 
@@ -281,16 +323,16 @@ Testing app upgrades is important because users often update to the latest versi
 ```python
 # Payload required to retain app data while uninstalling it
 data = {
-  "appPackage": "sampleapp.android.app",
-  "retainData": True
+"appPackage": "sampleapp.android.app",
+"retainData": True
 }
 
 driver.execute_script("lambda-uninstall-app", data)
 
 # Payload required to reuse data of the old app while installing the new one
 data = {
-  "appUrl": "lt://APPID",
-  "retainData": True
+"appUrl": "lt://APPID",
+"retainData": True
 }
 driver.execute_script("lambda-install-app", data)
 ```
@@ -301,16 +343,16 @@ driver.background_app(-1)
 
 # Payload required while installing the new upgrade
 data = {
-  "appUrl": "lt://APPID",
-  "retainData": True
+"appUrl": "lt://APPID",
+"retainData": True
 }
 driver.execute_script("lambda-install-app", data)
 
 # Note : In case of enterprise app, user have to pass the below payload
 data = {
-  "appUrl": "lt://APPID",
-  "resignApp": False,
-  "retainData": True
+"appUrl": "lt://APPID",
+"resignApp": False,
+"retainData": True
 }
 
 ```
@@ -359,13 +401,13 @@ driver.execute_script('lambda_executor: {"action":"getDevicePosture"}')
 ```
 
 - These hooks are supported on **virtual devices only**.
-- To set the initial posture at session start, use the `devicePosture` capability. See [Appium Capabilities](https://www.testmuai.com/support/docs/desired-capabilities-in-appium/) for details.
+- To set the initial posture at session start, use the `devicePosture` capability. See [Appium Capabilities](/support/docs/desired-capabilities-in-appium/) for details.
 
 ## Next Steps
 
 Continue with these related guides:
 
-- [Run your first Appium test](https://www.testmuai.com/support/docs/getting-started-with-appium-testing/)
-- [Appium automation capabilities](https://www.testmuai.com/support/docs/desired-capabilities-in-appium/)
-- [Upload apps to the real device cloud](https://www.testmuai.com/support/docs/application-setup-via-api/)
-- [App Automation Dashboard](https://www.testmuai.com/support/docs/app-automation-dashboard/)
+- [Run your first Appium test](/support/docs/getting-started-with-appium-testing/)
+- [Appium automation capabilities](/support/docs/desired-capabilities-in-appium/)
+- [Upload apps to the real device cloud](/support/docs/application-setup-via-api/)
+- [App Automation Dashboard](/support/docs/app-automation-dashboard/)

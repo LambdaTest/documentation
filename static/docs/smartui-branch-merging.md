@@ -21,8 +21,8 @@ npx smartui merge branch --source <source-branch> --target <target-branch>
 3. **Status Updates**: Updates build statuses in both branches
 4. **Audit Trail**: Creates a merge commit with detailed information
 5. **Build Naming**:
-   - For branch merges: `merged-branch/<source>-<target>`
-   - For build merges: `merged-build/<sourcebuildname>-<targetbuildname>`
+   - For branch merges: `merged-branch/-`
+   - For build merges: `merged-build/-`
 
 ### Example Workflow
 
@@ -43,8 +43,8 @@ npx smartui merge branch --source hotfix/security-patch --target staging
 3. **Audit Trail**: Maintains a detailed merge history
 4. **Merged Build Status**: The newly created merged build is always `approved`
 5. **Naming Conventions**:
-   - Branch merges: `merged-branch/<source>-<target>`
-   - Build merges: `merged-build/<sourcebuildname>-<targetbuildname>`
+   - Branch merges: `merged-branch/-`
+   - Build merges: `merged-build/-`
 
 ## Branch Merge Strategies
 
@@ -160,53 +160,53 @@ Here's a GitHub Actions workflow that automates the branch merging process in yo
 name: Visual Regression Tests with Branch Merging
 
 on:
-  pull_request:
-    types: [opened, synchronize, reopened]
-    branches: [ main, develop ]
+pull_request:
+types: [opened, synchronize, reopened]
+branches: [ main, develop ]
 
 jobs:
-  visual-tests:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v2
+visual-tests:
+runs-on: ubuntu-latest
+steps:
+- uses: actions/checkout@v2
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v2
-        with:
-          node-version: '16'
+- name: Setup Node.js
+uses: actions/setup-node@v2
+with:
+node-version: '16'
 
-      - name: Install dependencies
-        run: npm install
+- name: Install dependencies
+run: npm install
 
-      - name: Run SmartUI tests
-        env:
-          PROJECT_TOKEN: ${{ secrets.PROJECT_TOKEN }}
-        run: |
-          # Run different types of tests
-          npx smartui --config .smartui.json exec -- <Your execution command> --buildName "pr-${{ github.event.pull_request.number }}-tests"
+- name: Run SmartUI tests
+env:
+PROJECT_TOKEN: ${{ secrets.PROJECT_TOKEN }}
+run: |
+# Run different types of tests
+npx smartui --config .smartui.json exec -- <Your execution command> --buildName "pr-${{ github.event.pull_request.number }}-tests"
 
-  merge-visual-changes:
-    needs: visual-tests
-    if: github.event.pull_request.merged == true
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v2
+merge-visual-changes:
+needs: visual-tests
+if: github.event.pull_request.merged == true
+runs-on: ubuntu-latest
+steps:
+- uses: actions/checkout@v2
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v2
-        with:
-          node-version: '16'
+- name: Setup Node.js
+uses: actions/setup-node@v2
+with:
+node-version: '16'
 
-      - name: Install dependencies
-        run: npm install
+- name: Install dependencies
+run: npm install
 
-      - name: Merge visual changes
-        env:
-          PROJECT_TOKEN: ${{ secrets.PROJECT_TOKEN }}
-        run: |
-          # Merge visual changes from PR branch to target branch
-          # Creates: merged-branch/<pr-branch>-<target-branch>
-          npx smartui merge branch --source ${{ github.event.pull_request.head.ref }} --target ${{ github.event.pull_request.base.ref }}
+- name: Merge visual changes
+env:
+PROJECT_TOKEN: ${{ secrets.PROJECT_TOKEN }}
+run: |
+# Merge visual changes from PR branch to target branch
+# Creates: merged-branch/<pr-branch>-<target-branch>
+npx smartui merge branch --source ${{ github.event.pull_request.head.ref }} --target ${{ github.event.pull_request.base.ref }}
 ```
 
 ### Best Practices for PR Branch Merging
@@ -216,8 +216,8 @@ jobs:
    - Run final tests on the feature branch
    - Document any special merge considerations
    - Note the expected merge naming conventions:
-     - Branch merges: `merged-branch/<source>-<target>`
-     - Build merges: `merged-build/<sourcebuildname>-<targetbuildname>`
+     - Branch merges: `merged-branch/-`
+     - Build merges: `merged-build/-`
 
 2. **During Merge**:
    - Use descriptive build names

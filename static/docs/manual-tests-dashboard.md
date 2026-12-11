@@ -86,7 +86,7 @@ After you click **Save & End Session**, the session is created and appears on th
 
 ## Performance Sessions View
 
-Sessions with [Manual App Profiling](https://www.testmuai.com/support/docs/manual-app-profiling/) enabled use a **parent-child hierarchy** on the dashboard:
+Sessions with [Manual App Profiling](/support/docs/manual-app-profiling/) enabled use a **parent-child hierarchy** on the dashboard:
 
 - **Parent Session**: Your App Live manual testing session row (for example, `RMAL-AND-164519-...`).
 - **Profiling Tests (Children)**: Each time you start and stop profiling within a session, a new child profiling test is created (for example, `PROF_ANDROID_...` or `PROF_IOS_...`).
@@ -141,7 +141,7 @@ If no artifacts were captured, an empty state message is displayed.
 
 ### App Performance Tab
 
-Available only for sessions with [App Profiling](https://www.testmuai.com/support/docs/manual-app-profiling/) enabled. This is where you view the detailed profiling results for your session.
+Available only for sessions with [App Profiling](/support/docs/manual-app-profiling/) enabled. This is where you view the detailed profiling results for your session.
 
 This tab displays:
 
@@ -220,7 +220,7 @@ All manual testing sessions from Real Devices App Testing and Browser Testing ar
 
 ## Related Documentation
 
-- [Manual App Profiling](https://www.testmuai.com/support/docs/manual-app-profiling/): Enable and use real-time performance profiling during App Live sessions
+- [Manual App Profiling](/support/docs/manual-app-profiling/): Enable and use real-time performance profiling during App Live sessions
 
 > Got any questions?
 > Please reach out at our **24x7 Chat Support** or you could also mail us at [support@testmuai.com](mailto:support@testmuai.com).

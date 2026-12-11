@@ -63,6 +63,6 @@ The change in priority will not reflect in already authored test cases and will 
 
 ## Related Docs
 
-- [Failure Conditions](https://www.testmuai.com/support/docs/kaneai-failure-conditions/)
-- [KaneAI Command Guide](https://www.testmuai.com/support/docs/kane-ai-command-guide/)
-- [Custom Instructions in KaneAI Test Generation](https://www.testmuai.com/support/docs/generate-test-cases-with-ai/)
+- [Failure Conditions](/support/docs/kaneai-failure-conditions/)
+- [KaneAI Command Guide](/support/docs/kane-ai-command-guide/)
+- [Custom Instructions in KaneAI Test Generation](/support/docs/generate-test-cases-with-ai/)

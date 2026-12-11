@@ -1,12 +1,6 @@
-# How to Use In-Session Testing Tools ?
+# How to use in-session testing tools?
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
-
-With TestMu AI's Real Device browser testing, you get access to a plethora of features that helps QA ease their real device browser testing process, without the need of leaving the instance window. From features such as mark as bug and changing IP geolocation, to in-depth Chrome DevTools and Safari Web Inspector, TestMu AI's Real Device browser testing offers it all.
-
-Let us get an overview of all the features in our real device instance:
-
-## Comprehensive Sidebar
 
 ### Home
 
@@ -34,7 +28,7 @@ All screenshots and video recordings from test sessions are stored in the Galler
 
 The **IP Geolocation** feature allows you to emulate website and mobile experiences from 180+ countries using local IP addresses. This enables you to test localized elements like pricing, languages, and product offerings. With IP Geolocation activated, you can verify that your app's traffic is coming from a particular country, facilitating thorough global testing.
 
-Check out our detailed support documentation to know more about the [IP Geolocation](https://www.testmuai.com/support/docs/list-of-supported-locales/) feature.
+Check out our detailed support documentation to know more about the [IP Geolocation](/support/docs/list-of-supported-locales/) feature.
 
 ### GPS Location
 
@@ -48,11 +42,11 @@ With TestMu AI's **Network Throttling**, you can test mobile applications across
 
 You can simulate these network environments using either pre-defined profiles or by creating custom network profiles to suit your needs.
 
-Check out our detailed support documentation to know more about the [Network Throttling](https://www.testmuai.com/support/docs/app-auto-network-throttling/) feature.
+Check out our detailed support documentation to know more about the [Network Throttling](/support/docs/app-auto-network-throttling/) feature.
 
 ### iOS Settings
 
-With the **iOS settings**, you can enable the Accessibility Testing. It focuses on ensuring that applications and web content are usable by individuals with different abilities. Learn in detailed way about [Accessibility in iOS devices.](https://www.testmuai.com/support/docs/accessibility-settings-ios)
+With the **iOS settings**, you can enable the Accessibility Testing. It focuses on ensuring that applications and web content are usable by individuals with different abilities. Learn in detailed way about [Accessibility in iOS devices.](/support/docs/accessibility-settings-ios)
 
 ### Device Controls
 
@@ -99,18 +93,5 @@ TestMu AI's real device browser testing offers in-built **Safari Web Inspector**
 ### Test Manager
 
 Unified **Test Manager** simplifies test authoring, management, triggering, and reporting, boosting efficiency throughout all testing phases.
-
-### Incognito mode
-
-Incognito mode may display a black screen when accessed on real devices. To access Incognito tabs, you must first enable the **Incognito Screenshot** flag in Chrome.
-
-Follow these steps to enable it:
-
-1. Open Chrome and navigate to **chrome://flags/** in a regular tab.
-2. Search for Incognito Screenshot.
-3. Select Enabled from the dropdown menu.
-4. Click Relaunch to restart Chrome.
-
-Once Chrome restarts, you can open and use Incognito tabs as usual.
 
 > **Notes:** The max duration for running manual tests on TestMu AI Real Device Cloud is 2 hours. In order to extend the duration, you can opt for our dedicated real device cloud.

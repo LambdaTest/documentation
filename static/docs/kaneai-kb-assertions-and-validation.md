@@ -4,7 +4,7 @@
 
 Assertions verify that your application behaves correctly after performing actions. In KaneAI, you write assertions in natural language, and the AI evaluates them against the current page state. This guide covers every assertion type, shows how to write them reliably, and explains how to handle tricky validation scenarios.
 
-All assertions have an option for failure behavior. By default, a failure in assertion will fail the test during execution. You can configure the default failure behavior for assertions via Organisation Settings. See more details in [Failure Conditions](https://www.testmuai.com/support/docs/kaneai-failure-conditions/#default-failure-condition-setting).
+All assertions have an option for failure behavior. By default, a failure in assertion will fail the test during execution. You can configure the default failure behavior for assertions via Organisation Settings. See more details in [Failure Conditions](/support/docs/kaneai-failure-conditions/#default-failure-condition-setting).
 
 ## Assertion Categories
 
@@ -321,7 +321,7 @@ if "Login" button is visible then click on it
 if price < 200 then click "Add to Cart" else select the second product
 ```
 
-Nested conditions (an If / Else block inside another If / Else block) are **not supported**. Keep conditional logic simple and flat. For complex branching, use Else‑If branches or break the test into separate test cases. See the full [Conditional Logic](https://www.testmuai.com/support/docs/kaneai-conditional-logic/) guide.
+Nested conditions (an If / Else block inside another If / Else block) are **not supported**. Keep conditional logic simple and flat. For complex branching, use Else‑If branches or break the test into separate test cases. See the full [Conditional Logic](/support/docs/kaneai-conditional-logic/) guide.
 
 ## Unsupported Assertions (Current Limitations)
 
@@ -334,7 +334,7 @@ These assertion types are not yet available via natural language. Use **JS snipp
 | **Nested Conditions** | `assert A is true AND B is visible` | Split into two separate assertions |
 | **Changes Over Time** | `assert the spinner disappears after 5 seconds` | Use wait step, then assert spinner is not visible |
 
-For the full list of JS execution options, see [JS Snippets](https://www.testmuai.com/support/docs/kane-ai-javascript-execution/) guide.
+For the full list of JS execution options, see [JS Snippets](/support/docs/kane-ai-javascript-execution/) guide.
 
 ## Configuring Assertion Failure Behavior
 

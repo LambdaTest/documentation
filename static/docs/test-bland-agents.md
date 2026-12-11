@@ -22,9 +22,9 @@ A Bland agent is a node-based pathway that serves every channel, so a few behavi
 
 One Bland pathway serves every channel. Import the pathway or paste the prompt to generate scenarios across every labeled branch, then follow the linked setup for the surface you test:
 
-- **Phone** covers inbound and outbound callers over the phone network: DTMF entry, warm transfers, voicemail detection, and carrier latency. Setup: [phone agent testing](https://www.testmuai.com/support/docs/phone-agent/).
-- **Voice** reaches web agents in the browser rather than over a phone number, with the endpoint profile created using the Web Agents API. It isolates the speech pipeline, so STT and TTS accuracy, turn-taking, and interruption handling get tested without telephony noise. Setup: [voice agent testing](https://www.testmuai.com/support/docs/voice-agent/).
-- **Chat** runs text conversations through the Bland web chat widget, which runs the same pathway as the phone agent, with the endpoint profile created using the widget ID or the chat API. It catches branching and reasoning failures, and because one pathway serves every channel, it also exercises the voice path. Setup: [chat agent testing](https://www.testmuai.com/support/docs/chat-agent/).
+- **Phone** covers inbound and outbound callers over the phone network: DTMF entry, warm transfers, voicemail detection, and carrier latency. Setup: [phone agent testing](/support/docs/phone-agent/).
+- **Voice** reaches web agents in the browser rather than over a phone number, with the endpoint profile created using the Web Agents API. It isolates the speech pipeline, so STT and TTS accuracy, turn-taking, and interruption handling get tested without telephony noise. Setup: [voice agent testing](/support/docs/voice-agent/).
+- **Chat** runs text conversations through the Bland web chat widget, which runs the same pathway as the phone agent, with the endpoint profile created using the widget ID or the chat API. It catches branching and reasoning failures, and because one pathway serves every channel, it also exercises the voice path. Setup: [chat agent testing](/support/docs/chat-agent/).
 
 ## Which Bland pathway steps break a test?
 

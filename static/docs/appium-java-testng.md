@@ -2,7 +2,64 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-In this documentation, you will learn how to trigger a automation script of **TestNG** for application testing with **Appium** on TestMu AI, set the [**desired capabilities**](https://www.testmuai.com/support/docs/desired-capabilities-in-appium/) for appium testing, and other advanced features of TestMu AI.
+\n\n\n\n```java title=\"iOSApp.java\"\nimport io.appium.java_client.AppiumDriver;\nimport io.appium.java_client.MobileBy;\nimport io.appium.java_client.MobileElement;\nimport io.appium.java_client.android.AndroidElement;\nimport org.openqa.selenium.remote.DesiredCapabilities;\nimport org.openqa.selenium.support.ui.ExpectedConditions;\nimport org.openqa.selenium.support.ui.WebDriverWait;\nimport org.openqa.selenium.JavascriptExecutor;\nimport org.openqa.selenium.remote.DesiredCapabilities;\nimport java.net.URL;\nimport org.testng.annotations.Test;\n\npublic class iOSApp {\n\n    String userName = System.getenv(\"LT_USERNAME\") == null ?\n            \"username\" : System.getenv(\"LT_USERNAME\"); //Add username here\n    String accessKey = System.getenv(\"LT_ACCESS_KEY\") == null ?\n            \"accessKey\" : System.getenv(\"LT_ACCESS_KEY\"); //Add accessKey here\n\n    public String gridURL = \"@mobile-hub.lambdatest.com/wd/hub\";\n\n    AppiumDriver driver;\n\n    @Test\n    @org.testng.annotations.Parameters(value = {\"device\", \"version\", \"platform\"})\n    public void iOSApp1(String device, String version, String platform) {\n\n        try {\n            DesiredCapabilities capabilities = new DesiredCapabilities();\n            capabilities.setCapability(\"build\",\"Java TestNG iOS\");\n            capabilities.setCapability(\"name\",platform+\" \"+device+\" \"+version);\n            capabilities.setCapability(\"deviceName\", device);\n            capabilities.setCapability(\"platformVersion\",version);\n            capabilities.setCapability(\"platformName\", platform);\n            capabilities.setCapability(\"isRealMobile\", true);\n            // highlight-next-line\n            capabilities.setCapability(\"app\", \"APP_URL\"); //Enter your app (.ipa) url\n            capabilities.setCapability(\"deviceOrientation\", \"PORTRAIT\");\n            capabilities.setCapability(\"console\", true);\n            capabilities.setCapability(\"network\", false);\n            capabilities.setCapability(\"visual\", true);\n            capabilities.setCapability(\"devicelog\", true);\n            //capabilities.setCapability(\"geoLocation\", \"HK\");\n\n            String hub = \"https://\" + userName + \":\" + accessKey + gridURL;\n            driver = new AppiumDriver(new URL(hub), capabilities);\n\n            WebDriverWait Wait = new WebDriverWait(driver,30);\n\n            //Changes the color of the text\n            Wait.until(ExpectedConditions.presenceOfElementLocated(MobileBy.AccessibilityId(\"color\"))).click();\n            Thread.sleep(1000);\n\n            //Changes the text to \"Proverbial\"\n            Wait.until(ExpectedConditions.presenceOfElementLocated(MobileBy.AccessibilityId(\"Text\"))).click();\n            Thread.sleep(1000);\n\n            //Toast will be visible\n            Wait.until(ExpectedConditions.presenceOfElementLocated(MobileBy.AccessibilityId(\"toast\"))).click();\n            Thread.sleep(1000);\n\n            //Notification will be visible\n            Wait.until(ExpectedConditions.presenceOfElementLocated(MobileBy.AccessibilityId(\"notification\"))).click();\n            Thread.sleep(4000);\n\n            //Opens the geolocation page\n            Wait.until(ExpectedConditions.presenceOfElementLocated(MobileBy.AccessibilityId(\"geoLocation\"))).click();\n            Thread.sleep(4000);\n\n            //Takes back\n            driver.navigate().back();\n\n            //Takes to speedtest page\n            Wait.until(ExpectedConditions.presenceOfElementLocated(MobileBy.AccessibilityId(\"speedTest\"))).click();\n            Thread.sleep(4000);\n\n            driver.navigate().back();\n\n            //Opens the browser\n            Wait.until(ExpectedConditions.presenceOfElementLocated(MobileBy.AccessibilityId(\"Browser\"))).click();\n            Thread.sleep(1000);\n\n            MobileElement url = (MobileElement) driver.findElementByAccessibilityId(\"url\");\n            url.click();\n            url.sendKeys(\"https://www.testmuai.com\");\n\n            Wait.until(ExpectedConditions.presenceOfElementLocated(MobileBy.AccessibilityId(\"find\"))).click();\n            Thread.sleep(1000);\n\n            driver.quit();\n\n        } catch (Exception e) {\n            e.printStackTrace();\n            try{\n                driver.quit();\n            }catch(Exception e1){\n                e.printStackTrace();\n            }\n        }\n\n\n    }\n}"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "The capabilities object in the sample code are defined as (Android)",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Java",
+        "text": "DesiredCapabilities capabilities = new DesiredCapabilities();\n            capabilities.setCapability(\"build\",\"Java TestNG Android\");\n            capabilities.setCapability(\"name\",platform+\" \"+device+\" \"+version);\n            capabilities.setCapability(\"deviceName\", device);\n            capabilities.setCapability(\"platformVersion\",version);\n            capabilities.setCapability(\"platformName\", platform);\n            capabilities.setCapability(\"isRealMobile\", true);\n            // highlight-next-line\n            capabilities.setCapability(\"app\", \"APP_URL\"); //Enter your app (.apk) url\n            capabilities.setCapability(\"deviceOrientation\", \"PORTRAIT\");\n            capabilities.setCapability(\"console\", true);\n            capabilities.setCapability(\"network\", false);\n            capabilities.setCapability(\"visual\", true);\n            capabilities.setCapability(\"devicelog\", true);"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Step 5: Configure the Test Capabilities (iOS)",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Java",
+        "text": "DesiredCapabilities capabilities = new DesiredCapabilities();\n            capabilities.setCapability(\"build\",\"Java TestNG iOS\");\n            capabilities.setCapability(\"name\",platform+\" \"+device+\" \"+version);\n            capabilities.setCapability(\"deviceName\", device);\n            capabilities.setCapability(\"platformVersion\",version);\n            capabilities.setCapability(\"platformName\", platform);\n            capabilities.setCapability(\"isRealMobile\", true);\n            // highlight-next-line\n            capabilities.setCapability(\"app\", \"APP_URL\"); //Enter your app (.ipa) url\n            capabilities.setCapability(\"deviceOrientation\", \"PORTRAIT\");\n            capabilities.setCapability(\"console\", true);\n            capabilities.setCapability(\"network\", false);\n            capabilities.setCapability(\"visual\", true);\n            capabilities.setCapability(\"devicelog\", true);"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Step 6: Execute and Monitor your Tests",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Shell",
+        "text": "  mvn clean install"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Step 6: Execute and Monitor your Tests (Android)",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Shell",
+        "text": "  mvn test -P android-single"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Step 6: Execute and Monitor your Tests (iOS)",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Shell",
+        "text": "  mvn test -P ios-single"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "The testng-skill package includes",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "text": "testng-skill/\n\u251c\u2500\u2500 SKILL.md\n\u2514\u2500\u2500 reference/\n    \u251c\u2500\u2500 playbook.md\n    \u2514\u2500\u2500 advanced-patterns.md"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Install a TestNG Agent Skill using the command below",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "codeRepository": "https://github.com/LambdaTest/agent-skills",
+        "text": "# Clone the repo and copy the skill you need\ngit clone https://github.com/LambdaTest/agent-skills.git\ncp -r agent-skills/testng-skill .claude/skills/\n\n# Or for Cursor / Copilot\ncp -r agent-skills/testng-skill .cursor/skills/"
+      }
+    ],
+    "dateModified": "2026-09-09T19:10:37+05:30"
+  }) }}
+/>
+
+In this documentation, you will learn how to trigger a automation script of **TestNG** for application testing with **Appium** on TestMu AI, set the [**desired capabilities**](/support/docs/desired-capabilities-in-appium/) for appium testing, and other advanced features of TestMu AI.
 
 ## Prerequisites
 
@@ -60,95 +117,95 @@ import java.util.List;
 
 public class AndroidApp {
 
-    String userName = System.getenv("LT_USERNAME") == null ?
-            "username" : System.getenv("LT_USERNAME"); //Add username here
-    String accessKey = System.getenv("LT_ACCESS_KEY") == null ?
-            "accessKey" : System.getenv("LT_ACCESS_KEY"); //Add accessKey here
+String userName = System.getenv("LT_USERNAME") == null ?
+"username" : System.getenv("LT_USERNAME"); //Add username here
+String accessKey = System.getenv("LT_ACCESS_KEY") == null ?
+"accessKey" : System.getenv("LT_ACCESS_KEY"); //Add accessKey here
 
-    public String gridURL = "@mobile-hub.lambdatest.com/wd/hub";
+public String gridURL = "@mobile-hub.lambdatest.com/wd/hub";
 
-    AppiumDriver driver;
+AppiumDriver driver;
 
-    @Test
-    @org.testng.annotations.Parameters(value = {"device", "version", "platform"})
-    public void AndroidApp1(String device, String version, String platform) {
-        try {
-            DesiredCapabilities capabilities = new DesiredCapabilities();
-            capabilities.setCapability("build","Java TestNG Android");
-            capabilities.setCapability("name",platform+" "+device+" "+version);
-            capabilities.setCapability("deviceName", device);
-            capabilities.setCapability("platformVersion",version);
-            capabilities.setCapability("platformName", platform);
-            capabilities.setCapability("isRealMobile", true);
-            // highlight-next-line
-            capabilities.setCapability("app", "APP_URL"); //Enter your app (.apk) url
-            capabilities.setCapability("deviceOrientation", "PORTRAIT");
-            capabilities.setCapability("console", true);
-            capabilities.setCapability("network", false);
-            capabilities.setCapability("visual", true);
-            capabilities.setCapability("devicelog", true);
+@Test
+@org.testng.annotations.Parameters(value = {"device", "version", "platform"})
+public void AndroidApp1(String device, String version, String platform) {
+try {
+DesiredCapabilities capabilities = new DesiredCapabilities();
+capabilities.setCapability("build","Java TestNG Android");
+capabilities.setCapability("name",platform+" "+device+" "+version);
+capabilities.setCapability("deviceName", device);
+capabilities.setCapability("platformVersion",version);
+capabilities.setCapability("platformName", platform);
+capabilities.setCapability("isRealMobile", true);
+// highlight-next-line
+capabilities.setCapability("app", "APP_URL"); //Enter your app (.apk) url
+capabilities.setCapability("deviceOrientation", "PORTRAIT");
+capabilities.setCapability("console", true);
+capabilities.setCapability("network", false);
+capabilities.setCapability("visual", true);
+capabilities.setCapability("devicelog", true);
 
-            String hub = "https://" + userName + ":" + accessKey + gridURL;
-            driver = new AppiumDriver(new URL(hub), capabilities);
+String hub = "https://" + userName + ":" + accessKey + gridURL;
+driver = new AppiumDriver(new URL(hub), capabilities);
 
-            MobileElement color = (MobileElement) driver.findElementById("com.lambdatest.proverbial:id/color");
-            //Changes color to pink
-            color.click();
-            Thread.sleep(1000);
-            //Back to original color
-            color.click();
+MobileElement color = (MobileElement) driver.findElementById("com.lambdatest.proverbial:id/color");
+//Changes color to pink
+color.click();
+Thread.sleep(1000);
+//Back to original color
+color.click();
 
-            MobileElement text = (MobileElement) driver.findElementById("com.lambdatest.proverbial:id/Text");
-            //Changes the text to "Proverbial"
-            text.click();
+MobileElement text = (MobileElement) driver.findElementById("com.lambdatest.proverbial:id/Text");
+//Changes the text to "Proverbial"
+text.click();
 
-            //toast will be visible
-            MobileElement toast = (MobileElement) driver.findElementById("com.lambdatest.proverbial:id/toast");
-            toast.click();
+//toast will be visible
+MobileElement toast = (MobileElement) driver.findElementById("com.lambdatest.proverbial:id/toast");
+toast.click();
 
-            //notification will be visible
-            MobileElement notification = (MobileElement) driver.findElementById("com.lambdatest.proverbial:id/notification");
-            notification.click();
-            Thread.sleep(2000);
+//notification will be visible
+MobileElement notification = (MobileElement) driver.findElementById("com.lambdatest.proverbial:id/notification");
+notification.click();
+Thread.sleep(2000);
 
-            //Opens the geolocation page
-            MobileElement geo = (MobileElement) driver.findElementById("com.lambdatest.proverbial:id/geoLocation");
-            geo.click();
-            Thread.sleep(5000);
+//Opens the geolocation page
+MobileElement geo = (MobileElement) driver.findElementById("com.lambdatest.proverbial:id/geoLocation");
+geo.click();
+Thread.sleep(5000);
 
-            //takes back to home page
-            MobileElement home = (MobileElement) driver.findElementByAccessibilityId("Home");
-            home.click();
+//takes back to home page
+MobileElement home = (MobileElement) driver.findElementByAccessibilityId("Home");
+home.click();
 
-            //Takes to speed test page
-            MobileElement speedtest = (MobileElement) driver.findElementById("com.lambdatest.proverbial:id/speedTest");
-            speedtest.click();
-            Thread.sleep(5000);
+//Takes to speed test page
+MobileElement speedtest = (MobileElement) driver.findElementById("com.lambdatest.proverbial:id/speedTest");
+speedtest.click();
+Thread.sleep(5000);
 
-            MobileElement Home = (MobileElement) driver.findElementByAccessibilityId("Home");
-            Home.click();
+MobileElement Home = (MobileElement) driver.findElementByAccessibilityId("Home");
+Home.click();
 
-            //Opens the browser
-            MobileElement browser = (MobileElement) driver.findElementByAccessibilityId("Browser");
-            browser.click();
+//Opens the browser
+MobileElement browser = (MobileElement) driver.findElementByAccessibilityId("Browser");
+browser.click();
 
-            MobileElement url = (MobileElement) driver.findElementById("com.lambdatest.proverbial:id/url");
-            url.sendKeys("https://www.testmuai.com");
+MobileElement url = (MobileElement) driver.findElementById("com.lambdatest.proverbial:id/url");
+url.sendKeys("https://www.testmuai.com");
 
-            MobileElement find = (MobileElement) driver.findElementById("com.lambdatest.proverbial:id/find");
-            find.click();
+MobileElement find = (MobileElement) driver.findElementById("com.lambdatest.proverbial:id/find");
+find.click();
 
-            driver.quit();
+driver.quit();
 
-        } catch (Exception e) {
-            e.printStackTrace();
-            try{
-                driver.quit();
-            }catch(Exception e1){
-                e.printStackTrace();
-            }
-        }
-    }
+} catch (Exception e) {
+e.printStackTrace();
+try{
+driver.quit();
+}catch(Exception e1){
+e.printStackTrace();
+}
+}
+}
 }
 ```
 
@@ -167,93 +224,93 @@ import org.testng.annotations.Test;
 
 public class iOSApp {
 
-    String userName = System.getenv("LT_USERNAME") == null ?
-            "username" : System.getenv("LT_USERNAME"); //Add username here
-    String accessKey = System.getenv("LT_ACCESS_KEY") == null ?
-            "accessKey" : System.getenv("LT_ACCESS_KEY"); //Add accessKey here
+String userName = System.getenv("LT_USERNAME") == null ?
+"username" : System.getenv("LT_USERNAME"); //Add username here
+String accessKey = System.getenv("LT_ACCESS_KEY") == null ?
+"accessKey" : System.getenv("LT_ACCESS_KEY"); //Add accessKey here
 
-    public String gridURL = "@mobile-hub.lambdatest.com/wd/hub";
+public String gridURL = "@mobile-hub.lambdatest.com/wd/hub";
 
-    AppiumDriver driver;
+AppiumDriver driver;
 
-    @Test
-    @org.testng.annotations.Parameters(value = {"device", "version", "platform"})
-    public void iOSApp1(String device, String version, String platform) {
+@Test
+@org.testng.annotations.Parameters(value = {"device", "version", "platform"})
+public void iOSApp1(String device, String version, String platform) {
 
-        try {
-            DesiredCapabilities capabilities = new DesiredCapabilities();
-            capabilities.setCapability("build","Java TestNG iOS");
-            capabilities.setCapability("name",platform+" "+device+" "+version);
-            capabilities.setCapability("deviceName", device);
-            capabilities.setCapability("platformVersion",version);
-            capabilities.setCapability("platformName", platform);
-            capabilities.setCapability("isRealMobile", true);
-            // highlight-next-line
-            capabilities.setCapability("app", "APP_URL"); //Enter your app (.ipa) url
-            capabilities.setCapability("deviceOrientation", "PORTRAIT");
-            capabilities.setCapability("console", true);
-            capabilities.setCapability("network", false);
-            capabilities.setCapability("visual", true);
-            capabilities.setCapability("devicelog", true);
-            //capabilities.setCapability("geoLocation", "HK");
+try {
+DesiredCapabilities capabilities = new DesiredCapabilities();
+capabilities.setCapability("build","Java TestNG iOS");
+capabilities.setCapability("name",platform+" "+device+" "+version);
+capabilities.setCapability("deviceName", device);
+capabilities.setCapability("platformVersion",version);
+capabilities.setCapability("platformName", platform);
+capabilities.setCapability("isRealMobile", true);
+// highlight-next-line
+capabilities.setCapability("app", "APP_URL"); //Enter your app (.ipa) url
+capabilities.setCapability("deviceOrientation", "PORTRAIT");
+capabilities.setCapability("console", true);
+capabilities.setCapability("network", false);
+capabilities.setCapability("visual", true);
+capabilities.setCapability("devicelog", true);
+//capabilities.setCapability("geoLocation", "HK");
 
-            String hub = "https://" + userName + ":" + accessKey + gridURL;
-            driver = new AppiumDriver(new URL(hub), capabilities);
+String hub = "https://" + userName + ":" + accessKey + gridURL;
+driver = new AppiumDriver(new URL(hub), capabilities);
 
-            WebDriverWait Wait = new WebDriverWait(driver,30);
+WebDriverWait Wait = new WebDriverWait(driver,30);
 
-            //Changes the color of the text
-            Wait.until(ExpectedConditions.presenceOfElementLocated(MobileBy.AccessibilityId("color"))).click();
-            Thread.sleep(1000);
+//Changes the color of the text
+Wait.until(ExpectedConditions.presenceOfElementLocated(MobileBy.AccessibilityId("color"))).click();
+Thread.sleep(1000);
 
-            //Changes the text to "Proverbial"
-            Wait.until(ExpectedConditions.presenceOfElementLocated(MobileBy.AccessibilityId("Text"))).click();
-            Thread.sleep(1000);
+//Changes the text to "Proverbial"
+Wait.until(ExpectedConditions.presenceOfElementLocated(MobileBy.AccessibilityId("Text"))).click();
+Thread.sleep(1000);
 
-            //Toast will be visible
-            Wait.until(ExpectedConditions.presenceOfElementLocated(MobileBy.AccessibilityId("toast"))).click();
-            Thread.sleep(1000);
+//Toast will be visible
+Wait.until(ExpectedConditions.presenceOfElementLocated(MobileBy.AccessibilityId("toast"))).click();
+Thread.sleep(1000);
 
-            //Notification will be visible
-            Wait.until(ExpectedConditions.presenceOfElementLocated(MobileBy.AccessibilityId("notification"))).click();
-            Thread.sleep(4000);
+//Notification will be visible
+Wait.until(ExpectedConditions.presenceOfElementLocated(MobileBy.AccessibilityId("notification"))).click();
+Thread.sleep(4000);
 
-            //Opens the geolocation page
-            Wait.until(ExpectedConditions.presenceOfElementLocated(MobileBy.AccessibilityId("geoLocation"))).click();
-            Thread.sleep(4000);
+//Opens the geolocation page
+Wait.until(ExpectedConditions.presenceOfElementLocated(MobileBy.AccessibilityId("geoLocation"))).click();
+Thread.sleep(4000);
 
-            //Takes back
-            driver.navigate().back();
+//Takes back
+driver.navigate().back();
 
-            //Takes to speedtest page
-            Wait.until(ExpectedConditions.presenceOfElementLocated(MobileBy.AccessibilityId("speedTest"))).click();
-            Thread.sleep(4000);
+//Takes to speedtest page
+Wait.until(ExpectedConditions.presenceOfElementLocated(MobileBy.AccessibilityId("speedTest"))).click();
+Thread.sleep(4000);
 
-            driver.navigate().back();
+driver.navigate().back();
 
-            //Opens the browser
-            Wait.until(ExpectedConditions.presenceOfElementLocated(MobileBy.AccessibilityId("Browser"))).click();
-            Thread.sleep(1000);
+//Opens the browser
+Wait.until(ExpectedConditions.presenceOfElementLocated(MobileBy.AccessibilityId("Browser"))).click();
+Thread.sleep(1000);
 
-            MobileElement url = (MobileElement) driver.findElementByAccessibilityId("url");
-            url.click();
-            url.sendKeys("https://www.testmuai.com");
+MobileElement url = (MobileElement) driver.findElementByAccessibilityId("url");
+url.click();
+url.sendKeys("https://www.testmuai.com");
 
-            Wait.until(ExpectedConditions.presenceOfElementLocated(MobileBy.AccessibilityId("find"))).click();
-            Thread.sleep(1000);
+Wait.until(ExpectedConditions.presenceOfElementLocated(MobileBy.AccessibilityId("find"))).click();
+Thread.sleep(1000);
 
-            driver.quit();
+driver.quit();
 
-        } catch (Exception e) {
-            e.printStackTrace();
-            try{
-                driver.quit();
-            }catch(Exception e1){
-                e.printStackTrace();
-            }
-        }
+} catch (Exception e) {
+e.printStackTrace();
+try{
+driver.quit();
+}catch(Exception e1){
+e.printStackTrace();
+}
+}
 
-    }
+}
 }
 ```
 
@@ -267,43 +324,43 @@ The capabilities object in the sample code are defined as:
 
 ```java
 DesiredCapabilities capabilities = new DesiredCapabilities();
-            capabilities.setCapability("build","Java TestNG Android");
-            capabilities.setCapability("name",platform+" "+device+" "+version);
-            capabilities.setCapability("deviceName", device);
-            capabilities.setCapability("platformVersion",version);
-            capabilities.setCapability("platformName", platform);
-            capabilities.setCapability("isRealMobile", true);
-            // highlight-next-line
-            capabilities.setCapability("app", "APP_URL"); //Enter your app (.apk) url
-            capabilities.setCapability("deviceOrientation", "PORTRAIT");
-            capabilities.setCapability("console", true);
-            capabilities.setCapability("network", false);
-            capabilities.setCapability("visual", true);
-            capabilities.setCapability("devicelog", true);
+capabilities.setCapability("build","Java TestNG Android");
+capabilities.setCapability("name",platform+" "+device+" "+version);
+capabilities.setCapability("deviceName", device);
+capabilities.setCapability("platformVersion",version);
+capabilities.setCapability("platformName", platform);
+capabilities.setCapability("isRealMobile", true);
+// highlight-next-line
+capabilities.setCapability("app", "APP_URL"); //Enter your app (.apk) url
+capabilities.setCapability("deviceOrientation", "PORTRAIT");
+capabilities.setCapability("console", true);
+capabilities.setCapability("network", false);
+capabilities.setCapability("visual", true);
+capabilities.setCapability("devicelog", true);
 ```
 
 ```java
 DesiredCapabilities capabilities = new DesiredCapabilities();
-            capabilities.setCapability("build","Java TestNG iOS");
-            capabilities.setCapability("name",platform+" "+device+" "+version);
-            capabilities.setCapability("deviceName", device);
-            capabilities.setCapability("platformVersion",version);
-            capabilities.setCapability("platformName", platform);
-            capabilities.setCapability("isRealMobile", true);
-            // highlight-next-line
-            capabilities.setCapability("app", "APP_URL"); //Enter your app (.ipa) url
-            capabilities.setCapability("deviceOrientation", "PORTRAIT");
-            capabilities.setCapability("console", true);
-            capabilities.setCapability("network", false);
-            capabilities.setCapability("visual", true);
-            capabilities.setCapability("devicelog", true);
+capabilities.setCapability("build","Java TestNG iOS");
+capabilities.setCapability("name",platform+" "+device+" "+version);
+capabilities.setCapability("deviceName", device);
+capabilities.setCapability("platformVersion",version);
+capabilities.setCapability("platformName", platform);
+capabilities.setCapability("isRealMobile", true);
+// highlight-next-line
+capabilities.setCapability("app", "APP_URL"); //Enter your app (.ipa) url
+capabilities.setCapability("deviceOrientation", "PORTRAIT");
+capabilities.setCapability("console", true);
+capabilities.setCapability("network", false);
+capabilities.setCapability("visual", true);
+capabilities.setCapability("devicelog", true);
 ```
 
 - You must set **isRealMobile** capability to `False` in the config file to run on **Virtual Devices**
 
 - You must add the generated **APP_URL** to the `app` capability in the config file.
 - You must set **isRealMobile** capability to `False` in the config file to run on **Virtual Devices**
-- You can generate capabilities for your test requirements with the help of our inbuilt [**Capabilities Generator tool**](https://www.testmuai.com/capabilities-generator/).For more details, please refer to our guide on [**Desired Capabilities in Appium**](https://www.testmuai.com/support/docs/desired-capabilities-in-appium/).
+- You can generate capabilities for your test requirements with the help of our inbuilt [**Capabilities Generator tool**](https://www.testmuai.com/capabilities-generator/).For more details, please refer to our guide on [**Desired Capabilities in Appium**](/support/docs/desired-capabilities-in-appium/).
 - TestMu AI follows the Appium and Selenium session model, where each device or browser instance can have only one active automation session at a time. For parallel execution, each test must create an independent WebDriver/AppiumDriver session and use a separate browser or device instance.
 
 ### Step 6: Execute and Monitor your Tests
@@ -336,8 +393,8 @@ The testng-skill package includes:
 testng-skill/
 ├── SKILL.md
 └── reference/
-    ├── playbook.md
-    └── advanced-patterns.md
+├── playbook.md
+└── advanced-patterns.md
 ```
 
 It provides structured guidance for:
@@ -366,6 +423,6 @@ cp -r agent-skills/testng-skill .cursor/skills/
 
 ## Reference Guides
 
-- [Advanced Configuration for Capabilities](https://www.testmuai.com/support/docs/desired-capabilities-in-appium/)
-- [How to test locally hosted apps](https://www.testmuai.com/support/docs/testing-locally-hosted-pages/)
-- [How to integrate TestMu AI with CI/CD](https://www.testmuai.com/support/docs/integrations-with-ci-cd-tools/)
+- [Advanced Configuration for Capabilities](/support/docs/desired-capabilities-in-appium/)
+- [How to test locally hosted apps](/support/docs/testing-locally-hosted-pages/)
+- [How to integrate TestMu AI with CI/CD](/support/docs/integrations-with-ci-cd-tools/)

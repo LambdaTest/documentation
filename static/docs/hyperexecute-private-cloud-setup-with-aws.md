@@ -96,7 +96,7 @@ Once the CloudFormation template is successfully deployed, you can access HyperE
 aws eks --region <region_name> update-kubeconfig --name <cluster_name>
 ```
 
-   Replace `<region_name>` with the appropriate region and `<cluster_name>` with the name of your cluster.
+   Replace `` with the appropriate region and `` with the name of your cluster.
 
 **Step 3:** Execute the command:
 
@@ -118,7 +118,7 @@ kubectl get po -n hyperexecute
 
 **Step 6:** If the emailID you used to setup this deployment is not an existing user on TestMu AI then check your Email, there should be a email titled `Create Password - LambdaTest`, generate a new password using the link provided in the email.
 
-**Step 7:** Login using your email and password and run jobs using the HyperExecute CLI. For further details about HyperExecute, refer to the [documentation](https://www.testmuai.com/support/docs/getting-started-with-hyperexecute/).
+**Step 7:** Login using your email and password and run jobs using the HyperExecute CLI. For further details about HyperExecute, refer to the [documentation](/support/docs/getting-started-with-hyperexecute/).
 
 ## Cleanup the Environment
 

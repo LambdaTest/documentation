@@ -2,6 +2,28 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
+\ud83d\udcd8 To explore more configuration options and tailor settings to your project needs, check out the [YAML documentation](/support/docs/hyperexecute-yaml-parameters/).\n\n### Step 3: Monitor the Test Execution\n\nVisit the [HyperExecute Dashboard](https://www.testmuai.com/login/?redirectTo=https://hyperexecute.lambdatest.com/hyperexecute) and check your Job status. \n\n\n\nYou can click on **View Test** from the **HyperExecute logs**, which will take you to the [App Automation dashboard](https://www.testmuai.com/login/?redirectTo=https://appautomation.lambdatest.com/build). There, you can access detailed **device logs**, **crash logs**, and **Metadata** for your test. You\u2019ll also be able to watch a **video recording** of the Test sessions for better **debugging** and **analysis**.\n\n## Advanced Configuration\n\nHyperExecute supports the following capabilities for your Detox test runs. Add the relevant keys to your `hyperexecute.yaml` file.\n\n### Tunnel\n\nTest applications hosted on your local or private network by routing traffic through a secure TestMu AI Tunnel. Enable it by setting the top-level `tunnel` flag in your YAML:\n\n```yaml\ntunnel: true"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "The detox-skill package includes",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "text": "detox-skill/\n\u251c\u2500\u2500 SKILL.md\n\u2514\u2500\u2500 reference/\n    \u251c\u2500\u2500 playbook.md\n    \u2514\u2500\u2500 advanced-patterns.md"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Install a Detox Agent Skill using the command below",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "text",
+        "codeRepository": "https://github.com/LambdaTest/agent-skills",
+        "text": "# Clone the repo and copy the skill you need\ngit clone https://github.com/LambdaTest/agent-skills.git\ncp -r agent-skills/detox-skill .claude/skills/\n\n# Or for Cursor / Copilot\ncp -r agent-skills/detox-skill .cursor/skills/"
+      }
+    ],
+    "dateModified": "2026-09-09T19:10:37+05:30"
+  }) }}
+/>
+
 Detox is a popular end-to-end testing framework for React Native applications. This documentation will help you run your Detox tests on TestMu AI HyperExecute using your local system setup.
 
 Detox testing on TestMu AI is supported via HyperExecute on **Android real devices** and **iOS simulators**.
@@ -58,7 +80,7 @@ Use the sample YAML below to configure your execution:
 https://github.com/LambdaTest/LT-detox/blob/main/yaml/hyperexecute.yaml
 ```
 
-> 📘 To explore more configuration options and tailor settings to your project needs, check out the [YAML documentation](https://www.testmuai.com/support/docs/hyperexecute-yaml-parameters/).
+> 📘 To explore more configuration options and tailor settings to your project needs, check out the [YAML documentation](/support/docs/hyperexecute-yaml-parameters/).
 
 ### Step 3: Monitor the Test Execution
 
@@ -78,15 +100,15 @@ Test applications hosted on your local or private network by routing traffic thr
 tunnel: true
 ```
 
-You can further customize the tunnel behavior (arguments, scope, and more) using `tunnelOpts`. Learn more in the [Tunnel Configuration](https://www.testmuai.com/support/docs/hyperexecute-how-to-configure-tunnel/) guide.
+You can further customize the tunnel behavior (arguments, scope, and more) using `tunnelOpts`. Learn more in the [Tunnel Configuration](/support/docs/hyperexecute-how-to-configure-tunnel/) guide.
 
 ### Dedicated Proxy
 
-Route your test traffic through a dedicated proxy server with a fixed IP that your network administrators can whitelist, giving controlled access to network-restricted resources. This feature is enabled for your account by the TestMu AI support team. Learn more in the [Dedicated Proxy](https://www.testmuai.com/support/docs/dedicated-proxy/) guide.
+Route your test traffic through a dedicated proxy server with a fixed IP that your network administrators can whitelist, giving controlled access to network-restricted resources. This feature is enabled for your account by the TestMu AI support team. Learn more in the [Dedicated Proxy](/support/docs/dedicated-proxy/) guide.
 
 ### IP Geolocation
 
-Run your tests as if from a specific geographic location by passing a supported two-letter country code, letting you validate region-based content and geo-restricted features. Learn more in the [IP Geolocation on Real Devices](https://www.testmuai.com/support/docs/ip-geolocation-on-real-devices-app/) guide, and refer to the [supported country codes](https://www.testmuai.com/support/docs/appium-ip-geolocation/).
+Run your tests as if from a specific geographic location by passing a supported two-letter country code, letting you validate region-based content and geo-restricted features. Learn more in the [IP Geolocation on Real Devices](/support/docs/ip-geolocation-on-real-devices-app/) guide, and refer to the [supported country codes](/support/docs/appium-ip-geolocation/).
 
 > For any query or doubt, please feel free to contact us via **24×7 chat support** or you can also drop a mail to **support@testmuai.com**.
 
@@ -100,8 +122,8 @@ The detox-skill package includes:
 detox-skill/
 ├── SKILL.md
 └── reference/
-    ├── playbook.md
-    └── advanced-patterns.md
+├── playbook.md
+└── advanced-patterns.md
 ```
 
 It provides structured guidance for:

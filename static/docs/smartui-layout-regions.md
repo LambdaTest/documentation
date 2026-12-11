@@ -6,8 +6,8 @@ A **Layout Region** is an annotation you draw on a capture to compare that one a
 
 This gives you a middle ground that the existing options do not cover:
 
-- [Layout Comparison](https://www.testmuai.com/support/docs/smartui-layout-testing/) applies structure-only matching to the **whole** capture, so genuine content and color regressions elsewhere on the page stop being reported.
-- An [Ignore Region](https://www.testmuai.com/support/docs/smartui-draw-on-ui/) removes the area from validation **entirely**, so a section that disappears or collapses is never flagged.
+- [Layout Comparison](/support/docs/smartui-layout-testing/) applies structure-only matching to the **whole** capture, so genuine content and color regressions elsewhere on the page stop being reported.
+- An [Ignore Region](/support/docs/smartui-draw-on-ui/) removes the area from validation **entirely**, so a section that disappears or collapses is never flagged.
 - A Layout Region keeps the section under validation, checks that its structure is intact, and tolerates the content churn inside it.
 
 ## When to Use
@@ -83,7 +83,7 @@ The structural analysis behind a web Layout Region reads the DOM that was record
 
 DOM recording is on by default for SmartUI CLI and SDK web captures, because those flows capture the page structure and render it on the TestMu AI cloud. It is **not** on by default for captures taken inside an automation session. If you are running SmartUI through Lambda Hooks or through your automation suite and want Layout Regions to analyze structure, contact [support](mailto:support@testmuai.com) to have DOM recording enabled for your organization.
 
-When the DOM was not recorded, the region does not fail or error. It quietly behaves like an [Ignore Region](https://www.testmuai.com/support/docs/smartui-draw-on-ui/), which means the area stops being validated at all. If you drew a Layout Region and it never reports anything, check the capture flow first.
+When the DOM was not recorded, the region does not fail or error. It quietly behaves like an [Ignore Region](/support/docs/smartui-draw-on-ui/), which means the area stops being validated at all. If you drew a Layout Region and it never reports anything, check the capture flow first.
 
 ## Where the Option Is Available
 
@@ -100,12 +100,12 @@ For these test types the dropdown shows the Ignore, Select, Floating, and Ignore
 
 ## Behavior Notes and Limitations
 
-- **Content changes are not reported inside the region.** If you need value changes flagged, a Layout Region is the wrong tool for that area. Use the normal comparison, or scope it with a [Select Region](https://www.testmuai.com/support/docs/smartui-draw-on-ui/).
+- **Content changes are not reported inside the region.** If you need value changes flagged, a Layout Region is the wrong tool for that area. Use the normal comparison, or scope it with a [Select Region](/support/docs/smartui-draw-on-ui/).
 - **Select and Ignore regions win.** If a Layout Region overlaps an Ignore Region, the ignored area stays ignored. If Select Regions are in use, anything outside them is still excluded.
 - **The DOM has to have been recorded for both captures.** A web Layout Region cannot analyze a build that carries only a screenshot image. See [DOM Recording Requirement](#dom-recording-requirement-for-web-comparisons). If the recorded data is missing or cannot be read, the region falls back to behaving like a plain Ignore Region and the comparison still completes. Nothing fails.
 - **Very dense regions fall back too.** A region drawn over an extremely large number of elements is skipped rather than analyzed, and behaves like an Ignore Region for that build. Draw the region around the section you care about rather than the whole page.
 - **Highlights count towards the mismatch percentage.** Structural differences found inside a Layout Region are treated as differences in the build result, the same as any other highlighted change.
-- **Region scope works as it does everywhere else.** A Layout Region belongs to the screenshot variant you drew it on until you choose [Apply to all variants](https://www.testmuai.com/support/docs/smartui-draw-on-ui/#applying-annotations).
+- **Region scope works as it does everywhere else.** A Layout Region belongs to the screenshot variant you drew it on until you choose [Apply to all variants](/support/docs/smartui-draw-on-ui/#applying-annotations).
 
 ## Troubleshooting
 
@@ -141,8 +141,8 @@ For these test types the dropdown shows the Ignore, Select, Floating, and Ignore
 
 ## Additional Resources
 
-- [Ignore or Select Annotated Regions](https://www.testmuai.com/support/docs/smartui-draw-on-ui/) - All annotation types in the SmartUI dashboard
-- [Layout Comparison in SmartUI SDK](https://www.testmuai.com/support/docs/smartui-layout-testing/) - Apply structure-only comparison to a whole capture
-- [Handling Dynamic Data](https://www.testmuai.com/support/docs/smartui-handle-dynamic-data/) - Code based options for dynamic content
-- [Smart Ignore](https://www.testmuai.com/support/docs/smartui-smartignore/) - Automatic layout shift handling
-- [SmartUI Troubleshooting Guide](https://www.testmuai.com/support/docs/smartui-troubleshooting-guide/) - Comprehensive issue resolution
+- [Ignore or Select Annotated Regions](/support/docs/smartui-draw-on-ui/) - All annotation types in the SmartUI dashboard
+- [Layout Comparison in SmartUI SDK](/support/docs/smartui-layout-testing/) - Apply structure-only comparison to a whole capture
+- [Handling Dynamic Data](/support/docs/smartui-handle-dynamic-data/) - Code based options for dynamic content
+- [Smart Ignore](/support/docs/smartui-smartignore/) - Automatic layout shift handling
+- [SmartUI Troubleshooting Guide](/support/docs/smartui-troubleshooting-guide/) - Comprehensive issue resolution

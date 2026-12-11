@@ -55,8 +55,8 @@ Now that you have set up your HyperExecute Private Cloud application, you can ac
 
 To do this, you can either perform VNet peering or VNet linking, or run HyperExecute Private Cloud on a JumpHost virtual machine. You can go through the pages below to understand how to do that.
 
-### [VNet Peering and VNet Links](https://www.testmuai.com/support/docs/hyperexecute-vnet-peering-for-private-cloud/)
+### [VNet Peering and VNet Links](/support/docs/hyperexecute-vnet-peering-for-private-cloud/)
 
-### [Running HyperExecute on a JumpHost VM](https://www.testmuai.com/support/docs/hyperexecute-private-cloud-on-jumphost/)
+### [Running HyperExecute on a JumpHost VM](/support/docs/hyperexecute-private-cloud-on-jumphost/)
 
 > If you have more questions regarding HyperExecute Private Cloud, reach out to us at [hyperexecute-privatecloudsupport@testmuai.com](mailto:hyperexecute-privatecloudsupport@testmuai.com).

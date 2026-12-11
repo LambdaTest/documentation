@@ -6,19 +6,19 @@ The TestMu AI Auto Healing feature for Selenium testing automatically recovers f
 
 ## Enabling Auto Healing
 
-Pass the `autoHeal: true` capability in your WebDriver configuration to enable this feature. For the full set of options you can combine with it, see the [Selenium automation capabilities](https://www.testmuai.com/support/docs/selenium-automation-capabilities/).
+Pass the `autoHeal: true` capability in your WebDriver configuration to enable this feature. For the full set of options you can combine with it, see the [Selenium automation capabilities](/support/docs/selenium-automation-capabilities/).
 
 ```js
 const capability = {
-    "browserName": "Chrome",
-    "browserVersion": "114.0",
-    "LT:Options": {
-        "platformName": "Windows 10",
-        "project": "Untitled",
-        "w3c": true,
-        "plugin": "node_js-node_js",
-        "autoHeal": true
-    }
+"browserName": "Chrome",
+"browserVersion": "114.0",
+"LT:Options": {
+"platformName": "Windows 10",
+"project": "Untitled",
+"w3c": true,
+"plugin": "node_js-node_js",
+"autoHeal": true
+}
 }
 ```
 > **Warning:** The `autoHeal` capability only works when `smartWait` is **disabled**. Both features cannot be enabled together in the same test session. If you need to synchronize on element readiness instead, use SmartWait in a separate session.
@@ -47,17 +47,17 @@ For **NodeJS**, use the following code:
 
 ```javascript
 const capability = {
-	"browserName": "Chrome",
-	"browserVersion": "118.0",
-	"LT:Options": {
-		"username": "YOUR_LAMBDATEST_USERNAME",
-		"accessKey": "YOUR_LAMBDATEST_ACCESS_KEY",
-		"project": "Untitled",
-		"w3c": true,
-		"plugin": "node_js-node_js",
-		// highlight-next-line
-		"autoHeal": true
-	}
+"browserName": "Chrome",
+"browserVersion": "118.0",
+"LT:Options": {
+"username": "YOUR_LAMBDATEST_USERNAME",
+"accessKey": "YOUR_LAMBDATEST_ACCESS_KEY",
+"project": "Untitled",
+"w3c": true,
+"plugin": "node_js-node_js",
+// highlight-next-line
+"autoHeal": true
+}
 }
 ```
 
@@ -81,17 +81,17 @@ For **PHP**, use the following code:
 
 ```php
 $capability = array(
-	"browserName" => "Chrome",
-	"browserVersion" => "118.0",
-	"LT:Options" => array(
-		"username" => "YOUR_LAMBDATEST_USERNAME",
-		"accessKey" => "YOUR_LAMBDATEST_ACCESS_KEY",
-		"project" => "Untitled",
-		"w3c" => true,
-		"plugin" => "php-php",
-		// highlight-next-line
-		"autoHeal" => true
-	)
+"browserName" => "Chrome",
+"browserVersion" => "118.0",
+"LT:Options" => array(
+"username" => "YOUR_LAMBDATEST_USERNAME",
+"accessKey" => "YOUR_LAMBDATEST_ACCESS_KEY",
+"project" => "Untitled",
+"w3c" => true,
+"plugin" => "php-php",
+// highlight-next-line
+"autoHeal" => true
+)
 );
 ```
 
@@ -144,42 +144,42 @@ import assert from 'assert';
 import { Builder, By, until, Capabilities } from 'selenium-webdriver';
 
 describe('Amazon Search Box Test', function () {
-    this.timeout(30000);
-    let driver;
-    let vars;
+this.timeout(30000);
+let driver;
+let vars;
 
-    const capability = {
-        "browserName": "Chrome",
-        "browserVersion": "114.0",
-        "LT:Options": {
-            "platformName": "Windows 10",
-            "project": "Untitled",
-            "w3c": true,
-            "plugin": "node_js-node_js",
-            "autoHeal": true
-        }
-    }
+const capability = {
+"browserName": "Chrome",
+"browserVersion": "114.0",
+"LT:Options": {
+"platformName": "Windows 10",
+"project": "Untitled",
+"w3c": true,
+"plugin": "node_js-node_js",
+"autoHeal": true
+}
+}
 
-    beforeEach(async function () {
-        driver = await new Builder()
-            .usingServer('https://YOUR_LAMBDATEST_USERNAME:YOUR_LAMBDATEST_ACCESS_KEY@hub.lambdatest.com/wd/hub')
-            .withCapabilities(capability)
-            .build();
-        vars = {};
-    });
+beforeEach(async function () {
+driver = await new Builder()
+.usingServer('https://YOUR_LAMBDATEST_USERNAME:YOUR_LAMBDATEST_ACCESS_KEY@hub.lambdatest.com/wd/hub')
+.withCapabilities(capability)
+.build();
+vars = {};
+});
 
-    afterEach(async function () {
-        await driver.quit();
-    });
+afterEach(async function () {
+await driver.quit();
+});
 
-    it('should change id of search box and find element', async function () {
-        await driver.get('https://www.amazon.com');
-        const searchBoxActual = await driver.findElement(By.id('nav-search-submit-button'));
-        await driver.executeScript("document.getElementById('nav-search-submit-button').id='amazonsearchbox'");
-        // const searchBox = await driver.findElement(By.id('amazonsearchbox'));
-        const searchBoxHeal = await driver.findElement(By.id('nav-search-submit-button'));
-        assert(searchBoxHeal, 'Element not found');
-    });
+it('should change id of search box and find element', async function () {
+await driver.get('https://www.amazon.com');
+const searchBoxActual = await driver.findElement(By.id('nav-search-submit-button'));
+await driver.executeScript("document.getElementById('nav-search-submit-button').id='amazonsearchbox'");
+// const searchBox = await driver.findElement(By.id('amazonsearchbox'));
+const searchBoxHeal = await driver.findElement(By.id('nav-search-submit-button'));
+assert(searchBoxHeal, 'Element not found');
+});
 });
 
 ```
@@ -229,11 +229,11 @@ from selenium.webdriver.chrome.options import Options
 options = Options()
 options.browser_version = "latest"
 lt_options = {
-    "build": "Autoheal Hooks Build",
-    "name": "Autoheal Test via Hooks",
-    "platformName": "Windows 10",
-    "w3c": True,
-    "autoHeal": True
+"build": "Autoheal Hooks Build",
+"name": "Autoheal Test via Hooks",
+"platformName": "Windows 10",
+"w3c": True,
+"autoHeal": True
 }
 options.set_capability("LT:Options", lt_options)
 
@@ -278,10 +278,10 @@ The Auto Healing feature enhances your test suite, but it does not replace good 
 
 ## Related Docs
 
-- [Playwright Auto Healing](https://www.testmuai.com/support/docs/playwright-auto-healing/):Auto-heal for Playwright web automation tests
-- [Smart Heal for Appium](https://www.testmuai.com/support/docs/smart-heal-appium/):AI-powered self-healing for mobile app automation on real devices
-- [Auto Healing in HyperExecute](https://www.testmuai.com/support/docs/hyperexecute-auto-healing/):Auto-heal for tests executed via HyperExecute
-- [Auto-Heal in KaneAI](https://www.testmuai.com/support/docs/kaneai-auto-heal/):AI-native auto-heal with natural language understanding for KaneAI-authored tests
+- [Playwright Auto Healing](/support/docs/playwright-auto-healing/):Auto-heal for Playwright web automation tests
+- [Smart Heal for Appium](/support/docs/smart-heal-appium/):AI-powered self-healing for mobile app automation on real devices
+- [Auto Healing in HyperExecute](/support/docs/hyperexecute-auto-healing/):Auto-heal for tests executed via HyperExecute
+- [Auto-Heal in KaneAI](/support/docs/kaneai-auto-heal/):AI-native auto-heal with natural language understanding for KaneAI-authored tests
 
 > If you have any questions, please feel free to let us know. Our experts are always available on **chat** to help you out with any roadblock regarding our product. Happy testing!
 
@@ -289,6 +289,6 @@ The Auto Healing feature enhances your test suite, but it does not replace good 
 
 Continue with these related guides:
 
-- [SmartWait](https://www.testmuai.com/support/docs/smart-wait/)
-- [Debugging Options](https://www.testmuai.com/support/docs/debugging-options/)
-- [Selenium Automation Capabilities](https://www.testmuai.com/support/docs/selenium-automation-capabilities/)
+- [SmartWait](/support/docs/smart-wait/)
+- [Debugging Options](/support/docs/debugging-options/)
+- [Selenium Automation Capabilities](/support/docs/selenium-automation-capabilities/)

@@ -86,8 +86,8 @@ The skill ships as a small set of files, with each part of the reference mapped 
 puppeteer-skill/
 ├── SKILL.md
 └── reference/
-    ├── playbook.md
-    └── advanced-patterns.md
+├── playbook.md
+└── advanced-patterns.md
 ```
 
 | Section | Details |

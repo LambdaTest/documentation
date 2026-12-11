@@ -2,7 +2,84 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-Variables. Add the following variables: LT_USERNAME: Your TestMu AI username. LTACCESSKEY: Your TestMu AI access key.",
+\n\n## Best Practices\n\n\n\n\n**Secret Management**\n\n- Never commit credentials to repository\n- Use Azure Pipeline Variables for all sensitive data\n- Mark variables as secret to hide values in logs\n- Rotate secrets regularly\n- Use different secrets for different environments\n\n<\/TabItem>\n\n\n**Pipeline Optimization**\n\n- Use parallel jobs for faster execution\n- Cache dependencies to speed up pipelines\n- Only run visual tests on relevant branches\n- Set up pipeline conditions to avoid unnecessary runs\n\n**Example:**\n```yaml\ntrigger:\n  branches:\n    include:\n      - main\n      - develop"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Code sample 2",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "YAML",
+        "text": "variables:\n  BUILD_NAME: \"$(Build.SourceBranchName)-$(Build.SourceVersion)\""
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Pass variable to job",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "YAML",
+        "text": "   variables:\n     PROJECT_TOKEN: $(PROJECT_TOKEN)"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Check pipeline logs for errors",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "YAML",
+        "text": "   - task: PowerShell@2\n     displayName: 'Check Logs'\n     condition: failed()\n     inputs:\n       script: |\n         Get-Content $(Agent.TempDirectory)/*.log"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Increase pipeline timeout",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "YAML",
+        "text": "   timeoutInMinutes: 60"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Run tests in parallel using matrix",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "YAML",
+        "text": "   strategy:\n     matrix:\n       TestGroup1:\n         TEST_GROUP: 1\n       TestGroup2:\n         TEST_GROUP: 2"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Use specific Node version",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "YAML",
+        "text": "   - task: UseNode@2\n     inputs:\n       version: '18.x'"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Clear npm cache",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "YAML",
+        "text": "   - script: |\n       npm cache clean --force\n       npm install"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Ensure Node.js setup task is included",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "YAML",
+        "text": "   - task: UseNode@2\n     inputs:\n       version: '18.x'"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Verify npm is available",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "YAML",
+        "text": "   - script: npm --version"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Install SmartUI CLI explicitly",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "YAML",
+        "text": "   - script: |\n       npm install -g @lambdatest/smartui-cli"
+      }
+    ],
+    "dateModified": "2026-09-09T19:10:37+05:30"
+  }) }}
+/>
+
+ Variables. Add the following variables: LT_USERNAME: Your TestMu AI username. LTACCESSKEY: Your TestMu AI access key.",
           "url": "https://www.testmuai.com/support/docs/smartui-with-azure/#step-3-add-environment-variables"
         },
         {
@@ -53,33 +130,33 @@ Go to Pipeline Settings > Variables. Add the following variables:
 
 ```yaml title="azure-pipelines.yml"
 trigger:
-  - '*'
+- '*'
 
 variables:
-  LT_USERNAME: $(LT_USERNAME)
-  LT_ACCESS_KEY: $(LT_ACCESS_KEY)
+LT_USERNAME: $(LT_USERNAME)
+LT_ACCESS_KEY: $(LT_ACCESS_KEY)
 
 jobs:
 - job: SmartUI_Tests
-  pool:
-    vmImage: 'ubuntu-latest'
+pool:
+vmImage: 'ubuntu-latest'
 
-  steps:
-  - task: UseNode@2
-    inputs:
-      version: '16.x'
+steps:
+- task: UseNode@2
+inputs:
+version: '16.x'
 
-  - script: |
-      echo "Installing dependencies"
-      npm install @lambdatest/smartui-cli
-    displayName: 'Install Dependencies'
+- script: |
+echo "Installing dependencies"
+npm install @lambdatest/smartui-cli
+displayName: 'Install Dependencies'
 
-  - script: |
-      echo "Running SmartUI tests"
-      npx smartui --version
-      npx smartui config:create smartui-web.json
-      npx smartui --config smartui-web.json exec -- mvn --quiet test -D suite=sdk-cloud.xml
-    displayName: 'Execute SmartUI Tests'
+- script: |
+echo "Running SmartUI tests"
+npx smartui --version
+npx smartui config:create smartui-web.json
+npx smartui --config smartui-web.json exec -- mvn --quiet test -D suite=sdk-cloud.xml
+displayName: 'Execute SmartUI Tests'
 ```
 
 ### Step 5: Check the output
@@ -106,10 +183,10 @@ jobs:
 **Example:**
 ```yaml
 trigger:
-  branches:
-    include:
-      - main
-      - develop
+branches:
+include:
+- main
+- develop
 ```
 
 **Build Naming**
@@ -121,7 +198,7 @@ trigger:
 **Example:**
 ```yaml
 variables:
-  BUILD_NAME: "$(Build.SourceBranchName)-$(Build.SourceVersion)"
+BUILD_NAME: "$(Build.SourceBranchName)-$(Build.SourceVersion)"
 ```
 
 **Error Handling**
@@ -183,7 +260,7 @@ variables:
 2. Pass variable to job:
 ```yaml
 variables:
-  PROJECT_TOKEN: $(PROJECT_TOKEN)
+PROJECT_TOKEN: $(PROJECT_TOKEN)
 ```
 
 3. Check variable is accessible to the job
@@ -208,11 +285,11 @@ variables:
 2. Check pipeline logs for errors:
 ```yaml
 - task: PowerShell@2
-  displayName: 'Check Logs'
-  condition: failed()
-  inputs:
-    script: |
-      Get-Content $(Agent.TempDirectory)/*.log
+displayName: 'Check Logs'
+condition: failed()
+inputs:
+script: |
+Get-Content $(Agent.TempDirectory)/*.log
 ```
 
 3. Verify network connectivity in pipeline
@@ -238,11 +315,11 @@ timeoutInMinutes: 60
 2. Run tests in parallel using matrix:
 ```yaml
 strategy:
-  matrix:
-    TestGroup1:
-      TEST_GROUP: 1
-    TestGroup2:
-      TEST_GROUP: 2
+matrix:
+TestGroup1:
+TEST_GROUP: 1
+TestGroup2:
+TEST_GROUP: 2
 ```
 
 3. Optimize test execution
@@ -262,15 +339,15 @@ strategy:
 1. Use specific Node version:
 ```yaml
 - task: UseNode@2
-  inputs:
-    version: '18.x'
+inputs:
+version: '18.x'
 ```
 
 2. Clear npm cache:
 ```yaml
 - script: |
-    npm cache clean --force
-    npm install
+npm cache clean --force
+npm install
 ```
 
 3. Use package-lock.json for consistent installs
@@ -290,8 +367,8 @@ strategy:
 1. Ensure Node.js setup task is included:
 ```yaml
 - task: UseNode@2
-  inputs:
-    version: '18.x'
+inputs:
+version: '18.x'
 ```
 
 2. Verify npm is available:
@@ -302,7 +379,7 @@ strategy:
 3. Install SmartUI CLI explicitly:
 ```yaml
 - script: |
-    npm install -g @lambdatest/smartui-cli
+npm install -g @lambdatest/smartui-cli
 ```
 
 **Getting Help**
@@ -310,14 +387,14 @@ strategy:
 If you encounter issues not covered here:
 
 - Review [Azure Pipelines Documentation](https://docs.microsoft.com/en-us/azure/devops/pipelines/)
-- Check [SmartUI CLI Documentation](https://www.testmuai.com/support/docs/smartui-cli) for CLI-specific issues
+- Check [SmartUI CLI Documentation](/support/docs/smartui-cli) for CLI-specific issues
 - Visit [TestMu AI Support](https://www.testmuai.com/support/docs/) for additional resources
 - Contact support at support@testmuai.com or use [24/7 Chat Support](https://www.testmuai.com/support/docs/)
 
 ## Additional Resources
 
-- [Comprehensive Troubleshooting Guide](https://www.testmuai.com/support/docs/smartui-troubleshooting-guide)
-- [SmartUI CLI Documentation](https://www.testmuai.com/support/docs/smartui-cli)
+- [Comprehensive Troubleshooting Guide](/support/docs/smartui-troubleshooting-guide)
+- [SmartUI CLI Documentation](/support/docs/smartui-cli)
 - [Azure Pipelines Documentation](https://docs.microsoft.com/en-us/azure/devops/pipelines/)
-- [Project Settings](https://www.testmuai.com/support/docs/smartui-project-settings)
-- [Running Your First Project](https://www.testmuai.com/support/docs/smartui-running-your-first-project)
+- [Project Settings](/support/docs/smartui-project-settings)
+- [Running Your First Project](/support/docs/smartui-running-your-first-project)

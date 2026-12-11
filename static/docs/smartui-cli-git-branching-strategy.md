@@ -2,6 +2,55 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
+\n\n// Adds a new commit to your current active branch\n$ git commit -m \"Your commit message\"\n\n// Executing the SmartUI SDK/Static CLI/Storybook tests\n$ npx smartui --config .smartui.json exec -- "
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Here is an example of the above workflow",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Shell",
+        "text": "$ git branch\n* master\n\n$ git commit -m \"Second Build Changes\"\n\n$ npx smartui --config .smartui.json exec -- "
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Code sample 11",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Shell",
+        "text": "export CURRENT_BRANCH=\"Required branch\""
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Code sample 12",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Shell",
+        "text": "set CURRENT_BRANCH=\"Required branch\""
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Code sample 13",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "PowerShell",
+        "text": "$env:CURRENT_BRANCH=\"Required branch\""
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Here is an example of the above workflow",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Shell",
+        "text": "// Step 1 - Commit changes to Git\n$ git commit -am \"Changes in login Flow\"\n(git) Changes added to your branch\n\n// Step 2 - Execute SmartUI CLI to trigger Build in the SmartUI project\n$ npx smartui --config .smartui.json exec -- "
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Here is an example of the above workflow",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Shell",
+        "text": "// Baseline Branch\n$ git branch\n* master\n\n// Non-Baseline branch\n$ git checkout -b develop\n* develop\n  master\n\n// Executing SmartUI Build with Non-Baseline Git branch\n$ npx smartui --config .smartui.json exec -- "
+      }
+    ],
+    "dateModified": "2026-09-09T19:10:37+05:30"
+  }) }}
+/>
+
 This is the guide to understand our Git Branching with SmartUI projects which can detect the commit history and execute the appropriate actions for your visual regression testing.
 
 ## Prerequisites for running Git with SmartUI
@@ -11,7 +60,7 @@ This is the guide to understand our Git Branching with SmartUI projects which ca
 - You must have created an Project on the SmartUI web app.
 
 **Warning**
-This feature is supported for tests ran through CLI project type ([SDK](https://www.testmuai.com/support/docs/smartui-selenium-java-sdk/), [Static CLI](https://www.testmuai.com/support/docs/smartui-cli/), [Storybook](https://www.testmuai.com/support/docs/smart-ui-storybook/)) projects on the SmartUI platform. Please contact support@testmuai.com for further information or requests.
+This feature is supported for tests ran through CLI project type ([SDK](/support/docs/smartui-selenium-java-sdk/), [Static CLI](/support/docs/smartui-cli/), [Storybook](/support/docs/smart-ui-storybook/)) projects on the SmartUI platform. Please contact support@testmuai.com for further information or requests.
 
 The following steps will guide you in running your Git branching Visual Regression test on TestMu AI SmartUI platform:
 
@@ -115,7 +164,7 @@ And, if you have created a project and set your **Baseline** branch name to `mas
 // Your current branch name
 $ git branch
 * <Your Current Active branch>
-  <--Other branches-->
+<--Other branches-->
 
 // Adds a new commit to your current active branch
 $ git commit -m "Your commit message"
@@ -211,7 +260,7 @@ $ git branch
 // Non-Baseline branch
 $ git checkout -b develop
 * develop
-  master
+master
 
 // Executing SmartUI Build with Non-Baseline Git branch
 $ npx smartui --config .smartui.json exec -- <Execution command>
@@ -226,8 +275,6 @@ If this build with missing screenshots shows no visual changes compared to the b
 For builds with missing screenshots that do contain visual changes, you can manually approve them to set them as a new baseline if desired.
 
 > **Note**: If a build contains any new screenshots that weren't present in the baseline, SmartUI interprets this as an intentional test case modification. In such cases, the `Missing Screenshots` tooltip will not be displayed, even if some screenshots from the baseline are missing.
-
-To find out why a screenshot was not captured, open the **Issues** tab of the build. It lists the errors that stopped screenshots from being captured or saved. See [Build Errors](https://www.testmuai.com/support/docs/smartui-build-errors/).
 
 ### Auto Updating **Baseline** build for the **Baseline** branch
 

@@ -33,7 +33,7 @@
 
 Maintaining many test cases that share the same module can become slow and error-prone when a module evolves. Each time a module is updated, you would otherwise have to manually open and edit every affected test case and bump the module version one by one.
 
-For an overview of modules, see [Modules](https://www.testmuai.com/support/docs/kane-ai-modules/).
+For an overview of modules, see [Modules](/support/docs/kane-ai-modules/).
 
 The **Bulk Module Update** feature solves this by allowing you to:
 
@@ -189,5 +189,5 @@ The following limitations apply currently to the Bulk Module Update Feature:
 
 ## Related Guides
 
-- [Modules](https://www.testmuai.com/support/docs/kane-ai-modules/): Create, use, and manage modules
-- [Versioning and Enhancements](https://www.testmuai.com/support/docs/kaneai-modules-versions-and-enhancement/): Track changes, compare versions, and revert modules
+- [Modules](/support/docs/kane-ai-modules/): Create, use, and manage modules
+- [Versioning and Enhancements](/support/docs/kaneai-modules-versions-and-enhancement/): Track changes, compare versions, and revert modules

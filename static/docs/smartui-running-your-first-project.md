@@ -69,9 +69,9 @@ Download or Clone the code sample code repository from the TestMu AI GitHub repo
 
 ```xml title="pom.xml"
 <dependency>
-    <groupId>io.github.lambdatest</groupId>
-    <artifactId>lambdatest-java-sdk</artifactId>
-    <version>1.0.23</version>
+<groupId>io.github.lambdatest</groupId>
+<artifactId>lambdatest-java-sdk</artifactId>
+<version>1.0.23</version>
 </dependency>
 ```
 
@@ -134,37 +134,37 @@ Once, the configuration file will be created, you will be seeing the default con
 
 ```javascript title="/smartui-sdk-project/.smartui.json"
 {
-  "web": {
-    "browsers": [
-      "chrome",
-      "firefox",
-      "safari",
-      "edge"
-    ],
-    "viewports": [
-      [
-        1920
-      ],
-      [
-        1366
-      ],
-      [
-        1028
-      ]
-    ] // Full Page screenshots are captured by default for web viewports
-  },
-  "mobile": {
-    "devices": [
-      "iPhone 14",  //iPhone 14 viewport
-      "Galaxy S24"  //Galaxy S24 viewport
-    ],
-    "fullPage": true, //Full Page is true by default for mobile viewports
-    "orientation": "portrait" //Change to "landscape" for landscape snapshot
-  },
-  "waitForTimeout": 1000, //Optional (Should only be used in case lazy-loading/async components are present)
-  "waitForPageRender": 50000, //Optional (Should only be used in case of websites which take more than 30s to load)
-  "enableJavaScript": false, //Enable javascript for all the screenshots of the project
-  "allowedHostnames": [] //Additional hostnames to capture assets from
+"web": {
+"browsers": [
+"chrome",
+"firefox",
+"safari",
+"edge"
+],
+"viewports": [
+[
+1920
+],
+[
+1366
+],
+[
+1028
+]
+] // Full Page screenshots are captured by default for web viewports
+},
+"mobile": {
+"devices": [
+"iPhone 14",  //iPhone 14 viewport
+"Galaxy S24"  //Galaxy S24 viewport
+],
+"fullPage": true, //Full Page is true by default for mobile viewports
+"orientation": "portrait" //Change to "landscape" for landscape snapshot
+},
+"waitForTimeout": 1000, //Optional (Should only be used in case lazy-loading/async components are present)
+"waitForPageRender": 50000, //Optional (Should only be used in case of websites which take more than 30s to load)
+"enableJavaScript": false, //Enable javascript for all the screenshots of the project
+"allowedHostnames": [] //Additional hostnames to capture assets from
 }
 ```
 **Advanced options in SmartUI configuration**
@@ -176,19 +176,19 @@ Once, the configuration file will be created, you will be seeing the default con
 You can incorporate SmartUI into your custom `Selenium` automation test (any platform) script by adding the `smartuiSnapshot` function in the required segment of selenium script of which we would like to take the screenshot, as shown below:
 
 ```java
- //Importing the lambdatest-java SDK
+//Importing the lambdatest-java SDK
 //Rest of your code here
 
 @Test
-    public void basicTest() throws Exception {
-        String spanText;
-        System.out.println("Loading URL");
+public void basicTest() throws Exception {
+String spanText;
+System.out.println("Loading URL");
 
-        driver.get("<Required URL>");
-        // ... test code snippet
-        // highlight-next-line
-        SmartUISnapshot.smartuiSnapshot(driver, "<Screenshot Name>");
-    }
+driver.get("<Required URL>");
+// ... test code snippet
+// highlight-next-line
+SmartUISnapshot.smartuiSnapshot(driver, "<Screenshot Name>");
+}
 ```
 
 ## Step 6: Execute the Tests on SmartUI Cloud
@@ -206,10 +206,10 @@ You can see the SmartUI dashboard to view the results. This will help you identi
 
 Now that you've run your first project, explore these resources to enhance your visual testing:
 
-- **Configure Your Project**: Learn about [Project Settings](https://www.testmuai.com/support/docs/smartui-project-settings) to customize comparison parameters
-- **Handle Dynamic Content**: See [Handling Dynamic Data](https://www.testmuai.com/support/docs/smartui-handle-dynamic-data) for pages with changing content
-- **Manage Baselines**: Understand [Baseline Management](https://www.testmuai.com/support/docs/smartui-baseline-management) for effective test comparisons
-- **Troubleshooting**: If you encounter issues, check the [Comprehensive Troubleshooting Guide](https://www.testmuai.com/support/docs/smartui-troubleshooting-guide)
+- **Configure Your Project**: Learn about [Project Settings](/support/docs/smartui-project-settings) to customize comparison parameters
+- **Handle Dynamic Content**: See [Handling Dynamic Data](/support/docs/smartui-handle-dynamic-data) for pages with changing content
+- **Manage Baselines**: Understand [Baseline Management](/support/docs/smartui-baseline-management) for effective test comparisons
+- **Troubleshooting**: If you encounter issues, check the [Comprehensive Troubleshooting Guide](/support/docs/smartui-troubleshooting-guide)
 
 ## Using the SmartUI Agent Skill with TestMu AI
 
@@ -221,8 +221,8 @@ The smartui-skill package includes:
 smartui-skill/
 ├── SKILL.md
 └── reference/
-    ├── playbook.md
-    └── advanced-patterns.md
+├── playbook.md
+└── advanced-patterns.md
 ```
 
 It provides structured guidance for:
@@ -251,9 +251,9 @@ cp -r agent-skills/smartui-skill .cursor/skills/
 
 ## Additional Resources
 
-- [Comprehensive Troubleshooting Guide](https://www.testmuai.com/support/docs/smartui-troubleshooting-guide) - Solutions for common issues
-- [Project Settings](https://www.testmuai.com/support/docs/smartui-project-settings) - Configure your project settings
-- [Configuration Options](https://www.testmuai.com/support/docs/smartui-sdk-config-options) - Learn about all available configuration options
-- [Handling Dynamic Data](https://www.testmuai.com/support/docs/smartui-handle-dynamic-data) - Handle pages with dynamic content
-- [Baseline Management](https://www.testmuai.com/support/docs/smartui-baseline-management) - Manage your test baselines
-- [SDK Documentation](https://www.testmuai.com/support/docs/smartui-selenium-java-sdk) - Framework-specific integration guides
+- [Comprehensive Troubleshooting Guide](/support/docs/smartui-troubleshooting-guide) - Solutions for common issues
+- [Project Settings](/support/docs/smartui-project-settings) - Configure your project settings
+- [Configuration Options](/support/docs/smartui-sdk-config-options) - Learn about all available configuration options
+- [Handling Dynamic Data](/support/docs/smartui-handle-dynamic-data) - Handle pages with dynamic content
+- [Baseline Management](/support/docs/smartui-baseline-management) - Manage your test baselines
+- [SDK Documentation](/support/docs/smartui-selenium-java-sdk) - Framework-specific integration guides

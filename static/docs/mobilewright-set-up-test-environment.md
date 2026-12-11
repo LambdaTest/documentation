@@ -28,9 +28,9 @@ You can also pass credentials directly. Options passed to the driver take preced
 
 ```ts
 driver: testMuDriver({
-  username: process.env.MY_USERNAME,
-  accessKey: process.env.MY_ACCESS_KEY,
-  app: 'lt://APP123456789123456789',
+username: process.env.MY_USERNAME,
+accessKey: process.env.MY_ACCESS_KEY,
+app: 'lt://APP123456789123456789',
 }),
 ```
 
@@ -56,10 +56,10 @@ When your suite runs on both Android and iOS, use `apps` instead of `app`. The d
 
 ```ts
 driver: testMuDriver({
-  apps: {
-    android: './build/app.apk',
-    ios: './build/app.ipa',
-  },
+apps: {
+android: './build/app.apk',
+ios: './build/app.ipa',
+},
 }),
 ```
 
@@ -71,9 +71,9 @@ If your test needs other apps on the device, such as a companion app or a test a
 
 ```ts
 driver: testMuDriver({
-  apps: {
-    android: ['./build/app.apk', 'lt://APP_ID_OF_HELPER_APP'],
-  },
+apps: {
+android: ['./build/app.apk', 'lt://APP_ID_OF_HELPER_APP'],
+},
 }),
 ```
 
@@ -85,7 +85,7 @@ To get an `lt://` app ID before the run, upload your app with the TestMu AI REST
 
 {`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "appFile=@"/path/to/app.apk"" -F "name="sample_app""`}
 
-The response contains an `app_url` of the form `lt://APP123456789123456789`. Pass this value to the `app` option. To upload from a URL instead, see [Step 3 of Run your first test](https://www.testmuai.com/support/docs/getting-started-with-mobilewright-testing/#step-3-upload-your-app) or [Upload Apps on Real Device Cloud](https://www.testmuai.com/support/docs/upload-apps-on-real-device-cloud/).
+The response contains an `app_url` of the form `lt://APP123456789123456789`. Pass this value to the `app` option. To upload from a URL instead, see [Step 3 of Run your first test](/support/docs/getting-started-with-mobilewright-testing/#step-3-upload-your-app) or [Upload Apps on Real Device Cloud](/support/docs/upload-apps-on-real-device-cloud/).
 
 ## Select devices
 
@@ -110,7 +110,7 @@ The `deviceName` pattern is sent to TestMu AI as a regular expression, so you do
 | `/Galaxy S2[34]/` | Any Galaxy S23 or Galaxy S24 model |
 | `/Pixel/` | Any Pixel device |
 
-For more on regular expressions in device names, see [Regular Expressions in Appium](https://www.testmuai.com/support/docs/regular-expression-appium/).
+For more on regular expressions in device names, see [Regular Expressions in Appium](/support/docs/regular-expression-appium/).
 
 ### How OS versions are matched
 
@@ -150,15 +150,15 @@ If your app talks to a backend on `localhost`, a staging server, or a server beh
 
 ```ts title="mobilewright.config.ts"
 driver: testMuDriver({
-  app: 'lt://APP123456789123456789',
-  //highlight-start
-  tunnel: true,
-  tunnelName: 'my-tunnel',
-  //highlight-end
+app: 'lt://APP123456789123456789',
+//highlight-start
+tunnel: true,
+tunnelName: 'my-tunnel',
+//highlight-end
 }),
 ```
 
-For download links and tunnel flags, see [Testing Locally Hosted Apps](https://www.testmuai.com/support/docs/testing-locally-hosted-apps/).
+For download links and tunnel flags, see [Testing Locally Hosted Apps](/support/docs/testing-locally-hosted-apps/).
 
 ### Test from another country
 
@@ -166,13 +166,13 @@ Set `geoLocation` to a two-letter country code to route the device's traffic thr
 
 ```ts
 driver: testMuDriver({
-  app: 'lt://APP123456789123456789',
-  //highlight-next-line
-  geoLocation: 'FR',
+app: 'lt://APP123456789123456789',
+//highlight-next-line
+geoLocation: 'FR',
 }),
 ```
 
-For the list of supported countries, see [IP Geolocation](https://www.testmuai.com/support/docs/appium-ip-geolocation/).
+For the list of supported countries, see [IP Geolocation](/support/docs/appium-ip-geolocation/).
 
 ### Set the device timezone
 
@@ -180,13 +180,13 @@ Set `timezone` to run your tests with the device clock in a specific timezone:
 
 ```ts
 driver: testMuDriver({
-  app: 'lt://APP123456789123456789',
-  //highlight-next-line
-  timezone: 'London',
+app: 'lt://APP123456789123456789',
+//highlight-next-line
+timezone: 'London',
 }),
 ```
 
-For the list of supported values, see [Supported Timezones](https://www.testmuai.com/support/docs/supported-timezone/).
+For the list of supported values, see [Supported Timezones](/support/docs/supported-timezone/).
 
 ### Capture network logs
 
@@ -194,9 +194,9 @@ Set `networkLog: true` to record the device's network traffic. The logs appear i
 
 ```ts
 driver: testMuDriver({
-  app: 'lt://APP123456789123456789',
-  //highlight-next-line
-  networkLog: true,
+app: 'lt://APP123456789123456789',
+//highlight-next-line
+networkLog: true,
 }),
 ```
 
@@ -206,17 +206,17 @@ To test your app on a slow or unreliable connection, enable network logs and pas
 
 ```ts
 driver: testMuDriver({
-  app: 'lt://APP123456789123456789',
-  networkLog: true,
-  //highlight-start
-  capabilities: {
-    networkProfile: '3g-umts-good',
-  },
-  //highlight-end
+app: 'lt://APP123456789123456789',
+networkLog: true,
+//highlight-start
+capabilities: {
+networkProfile: '3g-umts-good',
+},
+//highlight-end
 }),
 ```
 
-Set `networkProfile` to `'offline'` to start the session with no network. For the list of profiles and how to set custom speeds, see [Network Throttling](https://www.testmuai.com/support/docs/app-auto-network-throttling/).
+Set `networkProfile` to `'offline'` to start the session with no network. For the list of profiles and how to set custom speeds, see [Network Throttling](/support/docs/app-auto-network-throttling/).
 
 ### Video and device logs
 
@@ -224,9 +224,9 @@ Video recordings and device logs help you debug failures. Set `video` and `devic
 
 ```ts
 driver: testMuDriver({
-  app: 'lt://APP123456789123456789',
-  video: true,
-  deviceLog: true,
+app: 'lt://APP123456789123456789',
+video: true,
+deviceLog: true,
 }),
 ```
 
@@ -242,9 +242,9 @@ Permission prompts and system alerts can block your test before it reaches your 
 
 ```ts
 driver: testMuDriver({
-  apps: { android: './build/app.apk', ios: './build/app.ipa' },
-  autoGrantPermissions: true,
-  autoAcceptAlerts: true,
+apps: { android: './build/app.apk', ios: './build/app.ipa' },
+autoGrantPermissions: true,
+autoAcceptAlerts: true,
 }),
 ```
 
@@ -256,8 +256,8 @@ Set `disableAnimation: true` to turn off system animations on the device. This m
 
 ```ts
 driver: testMuDriver({
-  app: 'lt://APP123456789123456789',
-  disableAnimation: true,
+app: 'lt://APP123456789123456789',
+disableAnimation: true,
 }),
 ```
 
@@ -267,17 +267,17 @@ The driver covers the common settings as named options. To use any other TestMu 
 
 ```ts
 driver: testMuDriver({
-  app: 'lt://APP123456789123456789',
-  capabilities: {
-    // any capability from the TestMu AI capabilities generator
-  },
+app: 'lt://APP123456789123456789',
+capabilities: {
+// any capability from the TestMu AI capabilities generator
+},
 }),
 ```
 
-For the list of available capabilities, see [Desired Capabilities in Appium](https://www.testmuai.com/support/docs/desired-capabilities-in-appium/).
+For the list of available capabilities, see [Desired Capabilities in Appium](/support/docs/desired-capabilities-in-appium/).
 
 ## Related docs
 
-- [Run your first test](https://www.testmuai.com/support/docs/getting-started-with-mobilewright-testing/)
-- [Driver options](https://www.testmuai.com/support/docs/mobilewright-references/#driver-options)
-- [Troubleshooting](https://www.testmuai.com/support/docs/mobilewright-references/#troubleshooting)
+- [Run your first test](/support/docs/getting-started-with-mobilewright-testing/)
+- [Driver options](/support/docs/mobilewright-references/#driver-options)
+- [Troubleshooting](/support/docs/mobilewright-references/#troubleshooting)

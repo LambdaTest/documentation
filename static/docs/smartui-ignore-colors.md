@@ -7,7 +7,7 @@
 Teams that ship frequent theme swaps, brand-color rotations, or seasonal palettes usually face a bad trade-off: either every restyle floods the build with visual diffs that reviewers approve blindly, or the whole region gets ignored and real regressions slip through. `ignoreColors` removes that trade-off. The region stays under test for layout, text, and element changes, and only the recolor noise disappears. Reviews stay small, baselines stay meaningful, and a broken layout inside a restyled banner still fails the build.
 
 **Important**
-Works only with the **Smart Ignore** comparison strategy. `ignoreColors` regions are honored by the smart-ignore engine. On the pixel-by-pixel comparison path they are dropped. Set your project or build comparison to Smart Ignore for these regions to take effect. See [Smart Ignore](https://www.testmuai.com/support/docs/smartui-smartignore/).
+Works only with the **Smart Ignore** comparison strategy. `ignoreColors` regions are honored by the smart-ignore engine. On the pixel-by-pixel comparison path they are dropped. Set your project or build comparison to Smart Ignore for these regions to take effect. See [Smart Ignore](/support/docs/smartui-smartignore/).
 
 ## What it does
 
@@ -24,14 +24,14 @@ Pass `ignoreColors` in the snapshot options. All selector types are supported, a
 
 ```javascript
 await smartuiSnapshot(driver, "Home Page", {
-  ignoreColors: {
-    id:            ["price-banner"],
-    class:         ["seasonal-theme"],
-    cssSelector:   ["#hero .cta"],
-    xpath:         ["//div[@data-testid='promo']"],
-    coordinates:   ["200,350,100,400"],   // top,bottom,left,right
-    entireScreenshot: true                // ignore colors across the whole image
-  }
+ignoreColors: {
+id:            ["price-banner"],
+class:         ["seasonal-theme"],
+cssSelector:   ["#hero .cta"],
+xpath:         ["//div[@data-testid='promo']"],
+coordinates:   ["200,350,100,400"],   // top,bottom,left,right
+entireScreenshot: true                // ignore colors across the whole image
+}
 });
 ```
 
@@ -45,16 +45,16 @@ The hooks path additionally accepts a located `webElement` (or an array of them)
 const el = await driver.findElement(By.id("price-banner"));
 
 await driver.executeScript("smartui.takeScreenshot", {
-  screenshotName: "checkout-page",
-  ignoreColors: {
-    id:            ["price-banner"],
-    class:         ["seasonal-theme"],
-    cssSelector:   ["#nav .logo"],
-    xpath:         ["//div[@data-testid='promo']"],
-    coordinates:   ["100,200,400,350"],   // left,top,right,bottom
-    webElement:    el,                    // a located element, or an array of them
-    entireScreenshot: true                // ignore colors across the whole image
-  }
+screenshotName: "checkout-page",
+ignoreColors: {
+id:            ["price-banner"],
+class:         ["seasonal-theme"],
+cssSelector:   ["#nav .logo"],
+xpath:         ["//div[@data-testid='promo']"],
+coordinates:   ["100,200,400,350"],   // left,top,right,bottom
+webElement:    el,                    // a located element, or an array of them
+entireScreenshot: true                // ignore colors across the whole image
+}
 });
 ```
 
@@ -62,17 +62,17 @@ await driver.executeScript("smartui.takeScreenshot", {
 
 ```javascript
 await page.evaluate(`lambdatest_action: ${JSON.stringify({
-  action: "smartui.takeScreenshot",
-  arguments: {
-    screenshotName: "checkout-page",
-    ignoreColors: {
-      id:          ["price-banner"],
-      class:       ["seasonal-theme"],
-      cssSelector: ["#nav .logo"],
-      xpath:       ["//div[@data-testid='promo']"],
-      entireScreenshot: true              // ignore colors across the whole image
-    }
-  }
+action: "smartui.takeScreenshot",
+arguments: {
+screenshotName: "checkout-page",
+ignoreColors: {
+id:          ["price-banner"],
+class:       ["seasonal-theme"],
+cssSelector: ["#nav .logo"],
+xpath:       ["//div[@data-testid='promo']"],
+entireScreenshot: true              // ignore colors across the whole image
+}
+}
 })}`);
 ```
 
@@ -88,7 +88,7 @@ await page.evaluate(`lambdatest_action: ${JSON.stringify({
 
 ## Related Docs
 
-- [Smart Ignore](https://www.testmuai.com/support/docs/smartui-smartignore/)
-- [Region Ignore + Select on Web Hooks](https://www.testmuai.com/support/docs/smartui-hooks-region-ignore/)
-- [Handling Dynamic Data with DOM Configuration and Options](https://www.testmuai.com/support/docs/html-dom-smartui-options/)
-- [Selenium Visual Regression](https://www.testmuai.com/support/docs/selenium-visual-regression/)
+- [Smart Ignore](/support/docs/smartui-smartignore/)
+- [Region Ignore + Select on Web Hooks](/support/docs/smartui-hooks-region-ignore/)
+- [Handling Dynamic Data with DOM Configuration and Options](/support/docs/html-dom-smartui-options/)
+- [Selenium Visual Regression](/support/docs/selenium-visual-regression/)

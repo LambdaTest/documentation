@@ -39,7 +39,7 @@ You're scheduling a scan for every Monday. With "Run Initial Scan" enabled, a ba
 
 * Access from the **Builds Dashboard**.
 * Click the 3-dot menu and select **Edit scan config**.
-* In the **Schedule Scan** section, change the days, time and time zone of a recurring scan. You can also change the scan name, settings and URLs. See [Edit and Clone Scans](https://www.testmuai.com/support/docs/web-scanner-edit-clone-scans/).
+* In the **Schedule Scan** section, change the days, time and time zone of a recurring scan. You can also change the scan name, settings and URLs. See [Edit and Clone Scans](/support/docs/web-scanner-edit-clone-scans/).
 * **Options:** Edit scan config, Clone scan, Stop recurring scan, Delete scan.
 
 ### Accessibility Scans:

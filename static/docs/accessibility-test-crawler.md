@@ -45,7 +45,7 @@ You can drill down into individual URLs for a more detailed analysis of accessib
 
 ## Related docs
 
-- [Test Scheduling - Sitemap (Overview)](https://www.testmuai.com/support/docs/accessibility-test-scheduling/)
-- [Login & Authentication for Scheduled Scans](https://www.testmuai.com/support/docs/accessibility-test-scheduling-login-authentication/)
-- [Create Scheduled Scan](https://www.testmuai.com/support/docs/accessibility-test-scheduling-scan/)
-- [Sitemap Extraction & URL Import](https://www.testmuai.com/support/docs/accessibility-sitemap-extraction-url-import/)
+- [Test Scheduling - Sitemap (Overview)](/support/docs/accessibility-test-scheduling/)
+- [Login & Authentication for Scheduled Scans](/support/docs/accessibility-test-scheduling-login-authentication/)
+- [Create Scheduled Scan](/support/docs/accessibility-test-scheduling-scan/)
+- [Sitemap Extraction & URL Import](/support/docs/accessibility-sitemap-extraction-url-import/)

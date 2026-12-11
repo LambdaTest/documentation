@@ -2,6 +2,13 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
+**Best for:** Production and cloud-hosted bots\n\n### Option B: Secure Proxy (Private Network)\n\nIf your chat agent is not publicly reachable (it sits behind a corporate firewall, within a VPC, or on an internal network), TestMu AI provides a lightweight proxy agent that you install inside your network. The agent establishes a secure outbound tunnel to TestMu AI, so test traffic reaches your agent without exposing it to the public internet.\n\n**Flow:** `Testing Platform` \u2192 `Secure Tunnel` \u2192 `Proxy Agent (Your Network)` \u2192 `Your Chat Agent (Internal)`\n\n| You Provide | Details |\n|-------------|---------|\n| **Internal Endpoint** *(Required)* | The internal URL or hostname of your chat agent (for example `https://chatbot.internal:8443/chat`). |\n| **Auth Headers** *(Required)* | The same authentication headers your chat agent expects. The proxy handles network access, not authentication. Your agent still validates credentials on every request. |\n| **Additional Headers** *(Optional)* | Any extra headers your chat agent requires. |\n| **Proxy Agent** | Provided by TestMu AI. A lightweight service installed on a machine in your network that can reach the agent. Only outbound connectivity is needed, with no inbound firewall rules. |\n\n> **Best for:** Enterprise and on-premise deployments\n\n### Option C: Localhost (Dev / Staging)\n\nFor chat agents running on a local development machine (for example `localhost:3000`), the same proxy agent is installed locally. It creates a secure tunnel from TestMu AI to your machine, so the platform reaches your locally running agent.\n\n**Flow:** `Testing Platform` \u2192 `Secure Tunnel` \u2192 `Proxy Agent (Your Machine)` \u2192 `localhost:port`\n\n| You Provide | Details |\n|-------------|---------|\n| **Local Endpoint** *(Required)* | The localhost URL and port your chat agent runs on (for example `http://localhost:3000/chat`). |\n| **Auth Headers** *(If applicable)* | If your local agent enforces authentication, provide the same auth headers. If auth is disabled in dev mode, skip this. |\n| **Proxy Agent** | Provided by TestMu AI. Installed on your local machine, running as a background process during testing. |\n\n> **Best for:** Development and pre-deployment testing\n\n### Comparison at a Glance\n\n| | Option A: Public API | Option B: Proxy | Option C: Localhost |\n|---|---|---|---|\n| **Chat agent reachable from internet?** | Yes | No | No |\n| **Proxy agent needed?** | No | Yes (installed in your network) | Yes (installed on your machine) |\n| **Auth headers required?** | Required | Required | If enforced |\n| **Additional headers supported?** | Yes | Yes | Yes |\n| **Firewall changes needed?** | None | None (outbound only) | None |\n| **Typical use case** | Production, cloud-hosted | Enterprise, on-premise | Development, staging |\n\n:::tip\nWhatever the connection method, the platform sends the exact authentication and custom headers you configure with every request. The proxy agent handles network reachability only. It does not bypass or replace your agent's authentication.\n:::\n\n## How the Platform Reads Your Chat Agent's Response\n\n---\n\nThe platform reads the reply from each response, uses it to continue the conversation, and scores the result. Response shapes vary by provider, and the platform adapts to yours.\n\n```json title=\"Example Response\"\n{\n  \"id\": \"1310ab59-9477-4311-8f1b-b3eb81105133\",\n  \"input\": [\n    { \"role\": \"user\", \"content\": \"Hi, I need help with my account\" }\n  ],\n  \"output\": [\n    { \"role\": \"assistant\", \"content\": \"Sure! Could you please provide more details\u2026\" }\n  ],\n  \"createdAt\": \"2025-10-29T06:02:45.616Z\",\n  \"cost\": 0.0063\n}"
+      }
+    ],
+    "dateModified": "2026-09-04T12:50:18+05:30"
+  }) }}
+/>
+
 The TestMu AI Agent Testing Platform connects to your chat agent over standard HTTP. It sends multi-turn test conversations to your API endpoint and scores the replies, with no code changes to your agent.
 
 It works with any chatbot provider or framework. You provide the endpoint URL, the authentication, and the request and response shape, and the platform matches whatever structure your API uses.
@@ -14,12 +21,12 @@ The platform sends each message as an HTTP POST request with a JSON body. The ex
 
 ```bash title="Example Request"
 curl -X POST https://api.examplechatbot.com/chat \
-  -H "Authorization: Bearer sk-example-a1b2c3d4e5f6" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "assistantId": "asst_7xG9kPqR2mN4",
-    "input": "Hi, I need help with my account"
-  }'
+-H "Authorization: Bearer sk-example-a1b2c3d4e5f6" \
+-H "Content-Type: application/json" \
+-d '{
+"assistantId": "asst_7xG9kPqR2mN4",
+"input": "Hi, I need help with my account"
+}'
 ```
 
 The field names above (`assistantId`, `input`) are illustrative. Your chat agent may use different field names (for example `message`, `query`, `botId`, `agentId`). The platform adapts to whatever request structure your API expects.
@@ -104,15 +111,15 @@ The platform reads the reply from each response, uses it to continue the convers
 
 ```json title="Example Response"
 {
-  "id": "1310ab59-9477-4311-8f1b-b3eb81105133",
-  "input": [
-    { "role": "user", "content": "Hi, I need help with my account" }
-  ],
-  "output": [
-    { "role": "assistant", "content": "Sure! Could you please provide more details…" }
-  ],
-  "createdAt": "2025-10-29T06:02:45.616Z",
-  "cost": 0.0063
+"id": "1310ab59-9477-4311-8f1b-b3eb81105133",
+"input": [
+{ "role": "user", "content": "Hi, I need help with my account" }
+],
+"output": [
+{ "role": "assistant", "content": "Sure! Could you please provide more details…" }
+],
+"createdAt": "2025-10-29T06:02:45.616Z",
+"cost": 0.0063
 }
 ```
 
@@ -138,10 +145,10 @@ Some agents send back the whole conversation on every turn, with the newest repl
 
 ```json title="Example Response With the Whole Conversation"
 {
-  "messages": [
-    { "role": "user", "content": "Hi, I need help with my account" },
-    { "role": "assistant", "content": "Sure! Could you please provide more details?" }
-  ]
+"messages": [
+{ "role": "user", "content": "Hi, I need help with my account" },
+{ "role": "assistant", "content": "Sure! Could you please provide more details?" }
+]
 }
 ```
 
@@ -157,7 +164,7 @@ To connect your agent, provide the following. No code changes or infrastructure 
 | **Additional Headers** | Optional | Any extra headers your agent requires, such as a session token, API version, workspace ID, or custom tracking header. Provide as many as needed. |
 | **Request Body Format** | Optional | If your agent expects a different body structure (field names, extra fields), provide it and TestMu AI matches it exactly. |
 
-If your agent needs a login or a session before it accepts messages, configure an endpoint profile with **Suite Setup**, **Scenario Setup**, and **Chat** phases. See the [endpoint profile options](https://www.testmuai.com/support/docs/chat-agent/#chat-agent-testing-features).
+If your agent needs a login or a session before it accepts messages, configure an endpoint profile with **Suite Setup**, **Scenario Setup**, and **Chat** phases. See the [endpoint profile options](/support/docs/chat-agent/#chat-agent-testing-features).
 
 ## Set Up an Endpoint Profile
 
@@ -201,5 +208,5 @@ Most connection failures come from authentication, the response path, or network
 
 ## Related TestMu AI Guides
 
-- See how to [test chat agents from the terminal](https://www.testmuai.com/support/docs/agent-testing-cli/), including custom body templates and response paths.
-- See how the platform [runs an evaluation end to end](https://www.testmuai.com/support/docs/architecture-and-how-evaluation-works/).
+- See how to [test chat agents from the terminal](/support/docs/agent-testing-cli/), including custom body templates and response paths.
+- See how the platform [runs an evaluation end to end](/support/docs/architecture-and-how-evaluation-works/).

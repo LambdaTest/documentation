@@ -9,7 +9,7 @@ A generation produces:
 - **Test Scenarios**: logical groupings of related checks (e.g. "Login", "Checkout").
 - **Test Cases**: the individual checks inside each scenario, each typed **Positive**, **Negative**, or **Edge**.
 
-You generate, review the result, **refine** it in plain language as many times as you like, and optionally **save** the functional cases as runnable `_test.md` files that [`kane-cli testmd`](https://www.testmuai.com/support/docs/kane-cli-testmd/) can execute and replay.
+You generate, review the result, **refine** it in plain language as many times as you like, and optionally **save** the functional cases as runnable `_test.md` files that [`kane-cli testmd`](/support/docs/kane-cli-testmd/) can execute and replay.
 
 For the full picture of AI test-case generation, including richer inputs (files, PDFs, issue links) and pushing cases into Test Manager or automation, see the [AI test-case generation guide](https://www.testmuai.com/support/docs/generate-test-cases-with-ai/). The **CLI here takes a text description** (optionally with local files attached via [`--files`](#attaching-files-for-context)) and writes local `_test.md` files. See [Limits and scope](#limits-and-scope).
 
@@ -34,13 +34,13 @@ The request id (`23271` above) is printed at the end of each generation and is h
 
 ## The three modes
 
-`generate` runs **one turn per command, then exits**. You continue a request by running the command again with `--req <id>`. (That's the scripted/headless surface; run interactively, kane-cli opens a live TUI session instead, see [Interactive mode (TUI)](#interactive-mode-tui).)
+`generate` runs **one turn per command, then exits**. You continue a request by running the command again with `--req `. (That's the scripted/headless surface; run interactively, kane-cli opens a live TUI session instead, see [Interactive mode (TUI)](#interactive-mode-tui).)
 
 | Mode | Command | What it does |
 |---|---|---|
-| **New** | `kane-cli generate "<what to test>"` | Starts a fresh request and generates scenarios + cases. Prints a request id. |
-| **Refine** | `kane-cli generate "<change>" --refine --req <id>` | Adjusts an existing request in plain language: add coverage, narrow scope, change focus. |
-| **Save** | `kane-cli generate --save --req <id> [--out <dir>]` | Writes the request's **functional** cases to `_test.md` files. No new generation. |
+| **New** | `kane-cli generate ""` | Starts a fresh request and generates scenarios + cases. Prints a request id. |
+| **Refine** | `kane-cli generate "" --refine --req ` | Adjusts an existing request in plain language: add coverage, narrow scope, change focus. |
+| **Save** | `kane-cli generate --save --req  [--out ]` | Writes the request's **functional** cases to `_test.md` files. No new generation. |
 
 `--refine` and `--save` both require `--req`. `--refine` needs a change description; `--save` takes no description.
 
@@ -48,16 +48,16 @@ The request id (`23271` above) is printed at the end of each generation and is h
 
 | Option | Purpose |
 |---|---|
-| `--req <id>` | The request id to refine or save. |
-| `--out <dir>` | Where `--save` writes. Defaults to `<cwd>/.testmuai/tests` (the same location the TUI uses). |
-| `--name <name>` | Names the run and the saved suite folder. |
-| `--scenario-limit <n>` | Maximum number of scenarios to generate. |
-| `--per-scenario-limit <n>` | Maximum test cases per scenario. |
+| `--req ` | The request id to refine or save. |
+| `--out ` | Where `--save` writes. Defaults to `/.testmuai/tests` (the same location the TUI uses). |
+| `--name ` | Names the run and the saved suite folder. |
+| `--scenario-limit ` | Maximum number of scenarios to generate. |
+| `--per-scenario-limit ` | Maximum test cases per scenario. |
 | `--memory` | Use the **memory layer**: reuse relevant existing test cases and reduce duplicates. |
-| `--files <paths>` | Comma-separated local files to attach as context (new generations and refines only). See [Attaching files for context](#attaching-files-for-context). |
-| `--project <id>` / `--folder <id>` | Test Manager project / folder. |
+| `--files ` | Comma-separated local files to attach as context (new generations and refines only). See [Attaching files for context](#attaching-files-for-context). |
+| `--project ` / `--folder ` | Test Manager project / folder. |
 | `--agent` | Emit structured NDJSON on stdout (auto-on when run non-interactively / piped). |
-| `--username`, `--access-key` | Authentication, same as [`kane-cli run`](https://www.testmuai.com/support/docs/kane-cli-quickstart/). See [Authentication](https://www.testmuai.com/support/docs/kane-cli-authentication/). |
+| `--username`, `--access-key` | Authentication, same as [`kane-cli run`](/support/docs/kane-cli-quickstart/). See [Authentication](/support/docs/kane-cli-authentication/). |
 
 ## Attaching files for context
 
@@ -78,22 +78,22 @@ In the interactive TUI, type `@` in the generate prompt to attach a file inline 
 
 ## Interactive mode (TUI)
 
-The commands above are the scripted surface. The kane-cli TUI **launches in Run mode** (for running tests) by default. Switch to **Generate mode** with **`/generate`**, and back with `/run`. Or jump straight in: running `kane-cli generate "<objective>"` in a terminal (without `--agent`) opens the TUI directly in Generate mode and submits your objective.
+The commands above are the scripted surface. The kane-cli TUI **launches in Run mode** (for running tests) by default. Switch to **Generate mode** with **`/generate`**, and back with `/run`. Or jump straight in: running `kane-cli generate ""` in a terminal (without `--agent`) opens the TUI directly in Generate mode and submits your objective.
 
 Unlike the one-turn command-line surface, the TUI is a **live session**: generated scenarios stay pinned in a **Scenarios** box that you refine and browse in place:
 
 | Input | Action |
 |---|---|
 | *(type any text)* | **Refine**: describe a change in plain language; the set updates in place |
-| `@<file>` | **Attach a file**: type `@` to pick a local file to add as context (same files as `--files`) |
-| `/view [S<n>]` | Open the **scenario browser**: drill scenarios → cases → case detail |
-| `/save` | Save the functional cases to `<cwd>/.testmuai/tests/…` |
+| `@` | **Attach a file**: type `@` to pick a local file to add as context (same files as `--files`) |
+| `/view [S]` | Open the **scenario browser**: drill scenarios → cases → case detail |
+| `/save` | Save the functional cases to `/.testmuai/tests/…` |
 | `/cancel` | Cancel the current generation |
 | `/run` | Switch back to Run mode |
 
 In the scenario browser: `↑↓` move · `↵` open · `◂ ▸` previous/next sibling · `x` remove a case · `←`/`esc` back. **Non-functional cases** (Security, Performance, …) show a **gray `✓`** with a "won't be saved" note. `/save` writes only functional cases (see [Saving is functional-only](#saving-is-functional-only)).
 
-If generation asks a **clarifying question**, just type your answer to continue. After `/save`, the files are ordinary `_test.md` tests under `.testmuai/tests/`, run them with [`kane-cli testmd run`](https://www.testmuai.com/support/docs/kane-cli-testmd/).
+If generation asks a **clarifying question**, just type your answer to continue. After `/save`, the files are ordinary `_test.md` tests under `.testmuai/tests/`, run them with [`kane-cli testmd run`](/support/docs/kane-cli-testmd/).
 
 ## How a result is shaped
 
@@ -110,7 +110,7 @@ Scenarios are ordered by importance. The full result is returned at the end of t
 
 `--save` writes **only test cases whose category is *Functional***: those are the ones that translate into runnable `_test.md` tests. Non-functional cases (Security, Performance, and so on) are still generated and shown, but they are **not** written to disk. If a request has no functional cases, `--save` writes nothing and tells you so.
 
-Saved files are ordinary `_test.md` tests in the standard format, identical to a hand-written one. From there everything in [the testmd docs](https://www.testmuai.com/support/docs/kane-cli-testmd/) applies: run them, edit them, replay them from cache, commit them to git.
+Saved files are ordinary `_test.md` tests in the standard format, identical to a hand-written one. From there everything in [the testmd docs](/support/docs/kane-cli-testmd/) applies: run them, edit them, replay them from cache, commit them to git.
 
 This is the intended path: **generate authors test cases → testmd runs them.**
 
@@ -122,6 +122,6 @@ This is the intended path: **generate authors test cases → testmd runs them.**
 
 ## Next steps
 
-- [The generate workflow](https://www.testmuai.com/support/docs/kane-cli-generate-workflow/): the new → refine → save → run loop, worked examples, and exit codes.
-- [Running tests with testmd](https://www.testmuai.com/support/docs/kane-cli-testmd/): run and replay the `_test.md` files `--save` produces.
-- [Authentication](https://www.testmuai.com/support/docs/kane-cli-authentication/): logging in and choosing an environment.
+- [The generate workflow](/support/docs/kane-cli-generate-workflow/): the new → refine → save → run loop, worked examples, and exit codes.
+- [Running tests with testmd](/support/docs/kane-cli-testmd/): run and replay the `_test.md` files `--save` produces.
+- [Authentication](/support/docs/kane-cli-authentication/): logging in and choosing an environment.

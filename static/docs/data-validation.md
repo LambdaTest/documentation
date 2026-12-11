@@ -13,10 +13,10 @@ You declare read-only API lookups and the facts each one is authoritative for. A
 
 ## Prerequisites
 
-- A **Chat** agent in TestMu AI. See [Run a Chat Agent Test](https://www.testmuai.com/support/docs/chat-agent/#run-a-chat-agent-test).
+- A **Chat** agent in TestMu AI. See [Run a Chat Agent Test](/support/docs/chat-agent/#run-a-chat-agent-test).
 - A read-only API endpoint (GET or POST) that returns the authoritative values as JSON. It can be public, authenticated, or reachable through a TestMu AI tunnel.
 - The facts your agent states that you want checked, such as prices, statuses, dates, or quantities.
-- A [test profile](https://www.testmuai.com/support/docs/agent-features-and-metrics/#test-suites-and-test-profiles) that carries the identifiers your lookups need, such as an order ID or customer ID, when they vary per scenario.
+- A [test profile](/support/docs/agent-features-and-metrics/#test-suites-and-test-profiles) that carries the identifiers your lookups need, such as an order ID or customer ID, when they vary per scenario.
 
 ## Create a Data Validation Config
 
@@ -89,30 +89,30 @@ This config reads the order ID from the test profile, looks up the order, and ma
 
 ```json
 {
-  "description": "Validate agent-stated order values against our system of record",
-  "variables": [
-    {
-      "name": "order_id",
-      "source": "test_profile",
-      "profile_field": "order_id",
-      "description": "Order ID from the test profile driving the conversation"
-    }
-  ],
-  "endpoints": [
-    {
-      "name": "order_lookup",
-      "url": "https://api.example.com/orders/{{order_id}}",
-      "method": "GET",
-      "timeout": 10,
-      "expected_status": [200],
-      "validation_mappings": [
-        { "label": "order_status", "json_path": "$.status", "description": "Order status: processing, shipped, or delivered" },
-        { "label": "order_total", "json_path": "$.total", "description": "Order total in dollars" },
-        { "label": "delivery_date", "json_path": "$.delivery.estimatedDate", "description": "Estimated delivery date (YYYY-MM-DD)" }
-      ]
-    }
-  ],
-  "fetch_budget_seconds": 60
+"description": "Validate agent-stated order values against our system of record",
+"variables": [
+{
+"name": "order_id",
+"source": "test_profile",
+"profile_field": "order_id",
+"description": "Order ID from the test profile driving the conversation"
+}
+],
+"endpoints": [
+{
+"name": "order_lookup",
+"url": "https://api.example.com/orders/{{order_id}}",
+"method": "GET",
+"timeout": 10,
+"expected_status": [200],
+"validation_mappings": [
+{ "label": "order_status", "json_path": "$.status", "description": "Order status: processing, shipped, or delivered" },
+{ "label": "order_total", "json_path": "$.total", "description": "Order total in dollars" },
+{ "label": "delivery_date", "json_path": "$.delivery.estimatedDate", "description": "Estimated delivery date (YYYY-MM-DD)" }
+]
+}
+],
+"fetch_budget_seconds": 60
 }
 ```
 
@@ -188,6 +188,6 @@ Expand a criterion to see its evidence: the transcript quote, **Agent stated** n
 
 ## Related TestMu AI Guides
 
-- See how to [test a chat agent](https://www.testmuai.com/support/docs/chat-agent/) step by step.
-- See how to [connect a chat agent over its API](https://www.testmuai.com/support/docs/chat-agent-api-integration/).
-- See [every feature and metric by agent type](https://www.testmuai.com/support/docs/agent-features-and-metrics/).
+- See how to [test a chat agent](/support/docs/chat-agent/) step by step.
+- See how to [connect a chat agent over its API](/support/docs/chat-agent-api-integration/).
+- See [every feature and metric by agent type](/support/docs/agent-features-and-metrics/).

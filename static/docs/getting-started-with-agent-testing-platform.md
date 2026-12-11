@@ -26,7 +26,7 @@ Traditional QA tests deterministic software: a selector either matches or it doe
 
 Learn what the platform tests and how it scores an agent before you run anything.
 
-    Architecture & How Evaluation Works
+    Architecture &amp; How Evaluation Works
     The five-phase evaluation loop and the 15+ testing agents that score your agent.
 
 ## Run Your First Test

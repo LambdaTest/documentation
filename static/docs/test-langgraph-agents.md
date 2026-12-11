@@ -16,7 +16,7 @@ A LangGraph agent is a graph with state on the thread, so a few behaviours drive
 - **Deployment shape.** Self-hosted, LangGraph Platform, and custom servers each change the endpoint shape.
 - **No voice or phone surface.** Voice metrics and personas do not apply.
 
-Chat testing covers text conversations against a deployed graph, whether streaming or non-streaming. Upload the graph definition and supporting docs to generate scenarios, then create the endpoint profile using the deployment's REST endpoint, with a fresh thread per scenario. It scores reasoning, tool call correctness, grounding, and safety, and runs in CI on every commit. See [chat agent testing](https://www.testmuai.com/support/docs/chat-agent/) for the full setup.
+Chat testing covers text conversations against a deployed graph, whether streaming or non-streaming. Upload the graph definition and supporting docs to generate scenarios, then create the endpoint profile using the deployment's REST endpoint, with a fresh thread per scenario. It scores reasoning, tool call correctness, grounding, and safety, and runs in CI on every commit. See [chat agent testing](/support/docs/chat-agent/) for the full setup.
 
 ## Where does a LangGraph run get stuck?
 

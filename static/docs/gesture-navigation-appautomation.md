@@ -33,15 +33,15 @@ Add the `navigationMode` capability inside `lt:options`:
 
 ```json
 {
-  "lt:options": {
-    "platformName": "android",
-    "deviceName": "Galaxy S24",
-    "platformVersion": "14",
-    "isRealMobile": true,
-    "app": "YOUR_APP_URL",
-    // highlight-next-line
-    "navigationMode": "gesture"
-  }
+"lt:options": {
+"platformName": "android",
+"deviceName": "Galaxy S24",
+"platformVersion": "14",
+"isRealMobile": true,
+"app": "YOUR_APP_URL",
+// highlight-next-line
+"navigationMode": "gesture"
+}
 }
 ```
 
@@ -51,7 +51,7 @@ Add the `navigationMode` capability inside `lt:options`:
 
 - There is no `threeButton` value. To run in 3-button navigation, leave the capability out.
 - For browser automation, replace the `app` capability with `browserName`.
-- You can generate capabilities for your test requirements with the help of our inbuilt [**Capabilities Generator tool**](https://www.testmuai.com/capabilities-generator/). For more details, please refer to our guide on [**Desired Capabilities in Appium**](https://www.testmuai.com/support/docs/desired-capabilities-in-appium/).
+- You can generate capabilities for your test requirements with the help of our inbuilt [**Capabilities Generator tool**](https://www.testmuai.com/capabilities-generator/). For more details, please refer to our guide on [**Desired Capabilities in Appium**](/support/docs/desired-capabilities-in-appium/).
 
 ## What Changes in Gesture Mode
 
@@ -65,14 +65,14 @@ The example below performs an edge swipe that triggers **Back** in gesture mode,
 
 ```java
 driver.executeScript("mobile: swipeGesture", Map.of(
-    "left", 0, "top", 1100, "width", 600, "height", 100,
-    "direction", "right", "percent", 0.75, "speed", 2500));
+"left", 0, "top", 1100, "width", 600, "height", 100,
+"direction", "right", "percent", 0.75, "speed", 2500));
 ```
 
 ## Errors
 
 | Case | Result |
 |------|--------|
-| Any value other than `gesture` | Session creation fails with HTTP 400: `The capability navigationMode has value <x> which is not supported. Supported values are [gesture]` |
-| Used with a non-Android platform | Session creation fails with HTTP 400: `navigationMode capability is not supported with <platform> platform` |
+| Any value other than `gesture` | Session creation fails with HTTP 400: `The capability navigationMode has value  which is not supported. Supported values are [gesture]` |
+| Used with a non-Android platform | Session creation fails with HTTP 400: `navigationMode capability is not supported with  platform` |
 | Unsupported device make, Android 9 or below, or virtual device | No error. The session runs in 3-button navigation. |

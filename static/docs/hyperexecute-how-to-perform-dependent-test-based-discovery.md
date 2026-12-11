@@ -2,6 +2,13 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
+\n        maven-surefire-plugin<\/artifactId>\n        2.22.1<\/version>\n        \n          database,selenium-test<\/groups>\n        <\/configuration>\n      <\/plugin>\n    [...]\n<\/plugins>"
+      }
+    ],
+    "dateModified": "2026-09-09T19:10:37+05:30"
+  }) }}
+/>
+
 Dependent tests signify that one test relies on the outcome of another. To achieve this, TestNG offers the '**dependsOnMethods**' attribute within @Test annotations.
 
 For instance, consider the code snippet in which '**SignIn()**' depends on '**OpenBrowser()**,' and '**LogOut()**' depends on 'SignIn().'
@@ -9,20 +16,20 @@ For instance, consider the code snippet in which '**SignIn()**' depends on '**Op
 ```java
 import org.testng.annotations.Test;
 public class DependsOnTest {
-  @Test
-  public void OpenBrowser() {
-	  System.out.println("The browser is opened");
-  }
+@Test
+public void OpenBrowser() {
+System.out.println("The browser is opened");
+}
 
-  @Test (dependsOnMethods = { "OpenBrowser" })
-  public void SignIn() {
-	  System.out.println("User has signed in successfully");
-  }
+@Test (dependsOnMethods = { "OpenBrowser" })
+public void SignIn() {
+System.out.println("User has signed in successfully");
+}
 
-  @Test (dependsOnMethods = { "SignIn" })
-  public void LogOut() {
-	  System.out.println("The user logged out successfully");
-  }
+@Test (dependsOnMethods = { "SignIn" })
+public void LogOut() {
+System.out.println("The user logged out successfully");
+}
 }
 ```
 
@@ -45,35 +52,35 @@ For example:
 ```java
 public class GroupIntegrationTest {
 
-    @BeforeGroups("database")
-    public void setupDB() {
-        System.out.println("setupDB()");
-    }
+@BeforeGroups("database")
+public void setupDB() {
+System.out.println("setupDB()");
+}
 
-    @AfterGroups("database")
-    public void cleanDB() {
-        System.out.println("cleanDB()");
-    }
+@AfterGroups("database")
+public void cleanDB() {
+System.out.println("cleanDB()");
+}
 
-    @Test(groups = "selenium-test")
-    public void runSelenium() {
-        System.out.println("runSelenium()");
-    }
+@Test(groups = "selenium-test")
+public void runSelenium() {
+System.out.println("runSelenium()");
+}
 
-    @Test(groups = "selenium-test")
-    public void runSelenium1() {
-        System.out.println("runSelenium()1");
-    }
+@Test(groups = "selenium-test")
+public void runSelenium1() {
+System.out.println("runSelenium()1");
+}
 
-    @Test(groups = "database")
-    public void testConnectOracle() {
-        System.out.println("testConnectOracle()");
-    }
+@Test(groups = "database")
+public void testConnectOracle() {
+System.out.println("testConnectOracle()");
+}
 
-    @Test(groups = "database")
-    public void testConnectMsSQL() {
-        System.out.println("testConnectMsSQL");
-    }
+@Test(groups = "database")
+public void testConnectMsSQL() {
+System.out.println("testConnectMsSQL");
+}
 
 }
 ```
@@ -82,8 +89,8 @@ In the HyperExecute YAML Version 0.2 configuration, you can use the ```discovery
 
 ```yaml
 framework:
-  name: "maven/testng"
-  discoveryFlags: ["-Dgroups=database"]
+name: "maven/testng"
+discoveryFlags: ["-Dgroups=database"]
 ```
 
 Here it will only discover tests belonging to the group database. Use comma-separated values if you want to specify multiple groups.
@@ -92,8 +99,8 @@ Similarly, you can use the ```excludedGroups``` parameter that can be used to ru
 
 ```yaml
 framework:
-  name: "maven/testng"
-  discoveryFlags: ["-DexcludedGroups=database"]
+name: "maven/testng"
+discoveryFlags: ["-DexcludedGroups=database"]
 ```
 
 This discovers all test of groups except database.
@@ -102,15 +109,15 @@ Alternatively, you can also specify the groups or excluded groups directly in th
 
 ```yaml
 <plugins>
-    [...]
-      <plugin>
-        <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-surefire-plugin</artifactId>
-        <version>2.22.1</version>
-        <configuration>
-          <groups>database,selenium-test</groups>
-        </configuration>
-      </plugin>
-    [...]
+[...]
+<plugin>
+<groupId>org.apache.maven.plugins</groupId>
+<artifactId>maven-surefire-plugin</artifactId>
+<version>2.22.1</version>
+<configuration>
+<groups>database,selenium-test</groups>
+</configuration>
+</plugin>
+[...]
 </plugins>
 ```

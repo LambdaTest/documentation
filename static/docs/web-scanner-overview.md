@@ -53,7 +53,7 @@ Performance scans run Google Lighthouse on every URL and report the performance 
 * A scan summary with the most common Lighthouse findings across all URLs
 * A per-URL report with metrics, a load filmstrip, audits and the network log
 
-See [Starting a Performance Scan](https://www.testmuai.com/support/docs/web-scanner-performance-scan/).
+See [Starting a Performance Scan](/support/docs/web-scanner-performance-scan/).
 
 ## Ideal Users
 

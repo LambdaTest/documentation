@@ -8,12 +8,12 @@ DevTools assertions let you verify data that isn't visible on the page: HTTP net
 
 | Domain | What It Captures | Documentation |
 |--------|-----------------|---------------|
-| [Network](https://www.testmuai.com/support/docs/kane-cli-checkpoint-devtools-network/) | HTTP requests and responses | Status codes, headers, response bodies, timing |
-| [Console](https://www.testmuai.com/support/docs/kane-cli-checkpoint-devtools-console/) | Browser console messages | Errors, warnings, log messages, JS exceptions |
-| [Performance](https://www.testmuai.com/support/docs/kane-cli-checkpoint-devtools-performance/) | Core Web Vitals | LCP, CLS, INP, FCP, TTFB |
-| [Cookies](https://www.testmuai.com/support/docs/kane-cli-checkpoint-devtools-cookies/) | Browser cookies | Names, values, flags (httpOnly, secure, sameSite) |
-| [localStorage](https://www.testmuai.com/support/docs/kane-cli-checkpoint-devtools-localstorage/) | Browser localStorage | Key-value pairs stored in the browser |
-| [Clipboard](https://www.testmuai.com/support/docs/kane-cli-checkpoint-devtools-clipboard/) | Browser clipboard | Copied text, HTML, image, and formats present |
+| [Network](/support/docs/kane-cli-checkpoint-devtools-network/) | HTTP requests and responses | Status codes, headers, response bodies, timing |
+| [Console](/support/docs/kane-cli-checkpoint-devtools-console/) | Browser console messages | Errors, warnings, log messages, JS exceptions |
+| [Performance](/support/docs/kane-cli-checkpoint-devtools-performance/) | Core Web Vitals | LCP, CLS, INP, FCP, TTFB |
+| [Cookies](/support/docs/kane-cli-checkpoint-devtools-cookies/) | Browser cookies | Names, values, flags (httpOnly, secure, sameSite) |
+| [localStorage](/support/docs/kane-cli-checkpoint-devtools-localstorage/) | Browser localStorage | Key-value pairs stored in the browser |
+| [Clipboard](/support/docs/kane-cli-checkpoint-devtools-clipboard/) | Browser clipboard | Copied text, HTML, image, and formats present |
 
 ## How It Works
 

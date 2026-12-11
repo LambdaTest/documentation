@@ -2,7 +2,77 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-Variables. Add the following variables: LT_USERNAME: Your TestMu AI username. LTACCESSKEY: Your TestMu AI access key.",
+\n\n## Best Practices\n\n\n\n\n**Secret Management**\n\n- Never commit credentials to repository\n- Use Travis CI Environment Variables for all sensitive data\n- Mark variables as secret to hide values in logs\n- Rotate secrets regularly\n- Use different secrets for different environments\n\n<\/TabItem>\n\n\n**Pipeline Optimization**\n\n- Use matrix builds for parallel execution\n- Cache dependencies to speed up pipelines\n- Only run visual tests on relevant branches\n- Set up pipeline conditions to avoid unnecessary runs\n\n**Example:**\n```yaml\nbranches:\n  only:\n    - main\n    - develop"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Code sample 2",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "YAML",
+        "text": "env:\n  global:\n    - BUILD_NAME=\"${TRAVIS_BRANCH}-${TRAVIS_COMMIT:0:7}\""
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Pass variable to build",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "YAML",
+        "text": "   env:\n     global:\n       - PROJECT_TOKEN=$PROJECT_TOKEN"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Check build logs for errors",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "YAML",
+        "text": "   after_failure:\n     - cat /tmp/*.log || true"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Run tests in parallel using matrix",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "YAML",
+        "text": "   matrix:\n     include:\n       - env: TEST_GROUP=1\n       - env: TEST_GROUP=2"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Use specific Node version",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "YAML",
+        "text": "   node_js:\n     - \"18\""
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Clear npm cache",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "YAML",
+        "text": "   before_install:\n     - npm cache clean --force"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Ensure Node.js is specified",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "YAML",
+        "text": "   node_js:\n     - \"18\""
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Verify npm is available",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "YAML",
+        "text": "   before_script:\n     - npm --version"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Install SmartUI CLI explicitly",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "YAML",
+        "text": "   before_script:\n     - npm install -g @lambdatest/smartui-cli"
+      }
+    ],
+    "dateModified": "2026-09-09T19:10:37+05:30"
+  }) }}
+/>
+
+ Variables. Add the following variables: LT_USERNAME: Your TestMu AI username. LTACCESSKEY: Your TestMu AI access key.",
           "url": "https://www.testmuai.com/support/docs/smartui-with-travis-ci/#step-3-add-environment-variables"
         },
         {
@@ -54,20 +124,20 @@ Go to Pipeline Settings > Variables. Add the following variables:
 ```yaml title=".travis.yml"
 language: node_js
 node_js:
-  - "16"
+- "16"
 
 env:
-  global:
-    - LT_USERNAME=${LT_USERNAME}
-    - LT_ACCESS_KEY=${LT_ACCESS_KEY}
+global:
+- LT_USERNAME=${LT_USERNAME}
+- LT_ACCESS_KEY=${LT_ACCESS_KEY}
 
 script:
-  - echo "Installing SmartUI CLI"
-  - npm install @lambdatest/smartui-cli
-  - echo "Running SmartUI tests"
-  - npx smartui --version
-  - npx smartui config:create smartui-web.json
-  - npx smartui --config smartui-web.json exec -- mvn --quiet test -D suite=sdk-cloud.xml
+- echo "Installing SmartUI CLI"
+- npm install @lambdatest/smartui-cli
+- echo "Running SmartUI tests"
+- npx smartui --version
+- npx smartui config:create smartui-web.json
+- npx smartui --config smartui-web.json exec -- mvn --quiet test -D suite=sdk-cloud.xml
 ```
 
 ### Step 5: Check the output
@@ -94,9 +164,9 @@ script:
 **Example:**
 ```yaml
 branches:
-  only:
-    - main
-    - develop
+only:
+- main
+- develop
 ```
 
 **Build Naming**
@@ -108,8 +178,8 @@ branches:
 **Example:**
 ```yaml
 env:
-  global:
-    - BUILD_NAME="${TRAVIS_BRANCH}-${TRAVIS_COMMIT:0:7}"
+global:
+- BUILD_NAME="${TRAVIS_BRANCH}-${TRAVIS_COMMIT:0:7}"
 ```
 
 **Error Handling**
@@ -171,8 +241,8 @@ env:
 2. Pass variable to build:
 ```yaml
 env:
-  global:
-    - PROJECT_TOKEN=$PROJECT_TOKEN
+global:
+- PROJECT_TOKEN=$PROJECT_TOKEN
 ```
 
 3. Check variable is accessible to the build
@@ -197,7 +267,7 @@ env:
 2. Check build logs for errors:
 ```yaml
 after_failure:
-  - cat /tmp/*.log || true
+- cat /tmp/*.log || true
 ```
 
 3. Verify network connectivity in build
@@ -220,9 +290,9 @@ after_failure:
 2. Run tests in parallel using matrix:
 ```yaml
 matrix:
-  include:
-    - env: TEST_GROUP=1
-    - env: TEST_GROUP=2
+include:
+- env: TEST_GROUP=1
+- env: TEST_GROUP=2
 ```
 
 3. Optimize test execution
@@ -242,13 +312,13 @@ matrix:
 1. Use specific Node version:
 ```yaml
 node_js:
-  - "18"
+- "18"
 ```
 
 2. Clear npm cache:
 ```yaml
 before_install:
-  - npm cache clean --force
+- npm cache clean --force
 ```
 
 3. Use package-lock.json for consistent installs
@@ -268,19 +338,19 @@ before_install:
 1. Ensure Node.js is specified:
 ```yaml
 node_js:
-  - "18"
+- "18"
 ```
 
 2. Verify npm is available:
 ```yaml
 before_script:
-  - npm --version
+- npm --version
 ```
 
 3. Install SmartUI CLI explicitly:
 ```yaml
 before_script:
-  - npm install -g @lambdatest/smartui-cli
+- npm install -g @lambdatest/smartui-cli
 ```
 
 **Getting Help**
@@ -288,14 +358,14 @@ before_script:
 If you encounter issues not covered here:
 
 - Review [Travis CI Documentation](https://docs.travis-ci.com/)
-- Check [SmartUI CLI Documentation](https://www.testmuai.com/support/docs/smartui-cli) for CLI-specific issues
+- Check [SmartUI CLI Documentation](/support/docs/smartui-cli) for CLI-specific issues
 - Visit [TestMu AI Support](https://www.testmuai.com/support/docs/) for additional resources
 - Contact support at support@testmuai.com or use [24/7 Chat Support](https://www.testmuai.com/support/docs/)
 
 ## Additional Resources
 
-- [Comprehensive Troubleshooting Guide](https://www.testmuai.com/support/docs/smartui-troubleshooting-guide)
-- [SmartUI CLI Documentation](https://www.testmuai.com/support/docs/smartui-cli)
+- [Comprehensive Troubleshooting Guide](/support/docs/smartui-troubleshooting-guide)
+- [SmartUI CLI Documentation](/support/docs/smartui-cli)
 - [Travis CI Documentation](https://docs.travis-ci.com/)
-- [Project Settings](https://www.testmuai.com/support/docs/smartui-project-settings)
-- [Running Your First Project](https://www.testmuai.com/support/docs/smartui-running-your-first-project)
+- [Project Settings](/support/docs/smartui-project-settings)
+- [Running Your First Project](/support/docs/smartui-running-your-first-project)

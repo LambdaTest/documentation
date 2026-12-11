@@ -37,24 +37,24 @@ trigger:
 - main
 
 pool:
-  vmImage: 'ubuntu-latest'  # Adjust for macOS if needed
+vmImage: 'ubuntu-latest'  # Adjust for macOS if needed
 
 steps:
-  - task: Bash@3
-    inputs:
-      targetType: 'inline'
-      script: |
-        # Download Hyperexecute CLI for macOS (adjust for other OS)
-        name: Download HyperExecute CLI
-        script: wget https://downloads.lambdatest.com/hyperexecute/darwin/hyperexecute
+- task: Bash@3
+inputs:
+targetType: 'inline'
+script: |
+# Download Hyperexecute CLI for macOS (adjust for other OS)
+name: Download HyperExecute CLI
+script: wget https://downloads.lambdatest.com/hyperexecute/darwin/hyperexecute
 
-        # Grant execute permission to the downloaded binary
-        name: Make HyperExecute executable
-        script: chmod +x hyperexecute
+# Grant execute permission to the downloaded binary
+name: Make HyperExecute executable
+script: chmod +x hyperexecute
 
-        # Run Hyperexecute with user credentials and configuration file
-        name: Run Hyperexecute Tests
-        script: ./hyperexecute --user <your_username> --key <your_access_key> --config <your_yaml_file_path>
+# Run Hyperexecute with user credentials and configuration file
+name: Run Hyperexecute Tests
+script: ./hyperexecute --user <your_username> --key <your_access_key> --config <your_yaml_file_path>
 ```
 
 - **Trigger:** In the **trigger** section, state the branch of your your test repository that you would like to trigger.
@@ -63,7 +63,7 @@ Here, the **main** branch is selected as the test repository to commit the Azure
 - **Steps:** In the **steps** section, declare the flow of the pipeline execution.
 - **Script:** In the **script** section, state the command that you would like to execute in the following steps:
     - Download a fresh version of the HyperExecute CLI binary
-    - Execute the HyperExecute CLI binary. (The HyperExecute CLI binary contains TestMu AI username, access key and path   of the Yaml created for HyperExecute. You can find more information on this [here.](https://www.testmuai.com/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid))
+    - Execute the HyperExecute CLI binary. (The HyperExecute CLI binary contains TestMu AI username, access key and path   of the Yaml created for HyperExecute. You can find more information on this [here.](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid))
 
 > **Note**: Ensure that your username and access key for your TestMu AI account is visible in the script.
 

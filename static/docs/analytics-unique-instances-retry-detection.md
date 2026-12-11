@@ -109,7 +109,7 @@ The unique instances view delivers a more precise representation of your test su
 
 ### Build Insights
 
-In [Build Insights](https://www.testmuai.com/support/docs/analytics-build-insights/), the **Show Unique Instances** toggle transforms both the Insights and Tests tabs:
+In [Build Insights](/support/docs/analytics-build-insights/), the **Show Unique Instances** toggle transforms both the Insights and Tests tabs:
 
 - **Insights Tab**: Key metrics, visualizations, and Smart Tags reflect deduplicated counts based on definitive results
 - **Tests Tab**: The test listing displays only the final execution per unique test-environment combination
@@ -118,14 +118,14 @@ The toggle is positioned at the top of the Build Details page and governs all me
 
 ### Test Insights
 
-In [Test Insights](https://www.testmuai.com/support/docs/analytics-test-insights/), the **Show Unique Instances** toggle consolidates retry attempts across your test data:
+In [Test Insights](/support/docs/analytics-test-insights/), the **Show Unique Instances** toggle consolidates retry attempts across your test data:
 
 - When **ON**: Tests are grouped by test name + environment, surfacing only definitive results
 - When **OFF**: All individual executions are displayed, including every retry attempt
 
 ### Dashboard Widgets
 
-The [Test Summary widget](https://www.testmuai.com/support/docs/analytics-modules-automation-test-overview/) in your Analytics dashboard includes a configuration option for retry handling:
+The [Test Summary widget](/support/docs/analytics-modules-automation-test-overview/) in your Analytics dashboard includes a configuration option for retry handling:
 
 **"Show test retries separately"** checkbox in widget configuration:
 
@@ -236,8 +236,8 @@ This clearly reveals Safari has a compatibility issue, while Chrome and Firefox 
 
 ## Related Documentation
 
-- [Build Insights](https://www.testmuai.com/support/docs/analytics-build-insights/) - Build-level health dashboard with unique instance toggle
-- [Test Insights](https://www.testmuai.com/support/docs/analytics-test-insights/) - Test-level analytics with unique instance support
-- [Web & App Automation Modules](https://www.testmuai.com/support/docs/analytics-modules-automation-test-overview/) - Dashboard widgets including Test Summary configuration
-- [Build Comparison](https://www.testmuai.com/support/docs/analytics-build-comparison/) - Compare builds side by side
-- [Flaky Test Analytics](https://www.testmuai.com/support/docs/analytics-modules-test-intelligence-flaky-test-analytics/) - Identify and track flaky tests
+- [Build Insights](/support/docs/analytics-build-insights/) - Build-level health dashboard with unique instance toggle
+- [Test Insights](/support/docs/analytics-test-insights/) - Test-level analytics with unique instance support
+- [Web & App Automation Modules](/support/docs/analytics-modules-automation-test-overview/) - Dashboard widgets including Test Summary configuration
+- [Build Comparison](/support/docs/analytics-build-comparison/) - Compare builds side by side
+- [Flaky Test Analytics](/support/docs/analytics-modules-test-intelligence-flaky-test-analytics/) - Identify and track flaky tests

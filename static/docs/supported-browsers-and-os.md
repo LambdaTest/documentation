@@ -21,7 +21,7 @@ TestMu AI supports the browsers, browser versions, and operating systems listed 
 
 >**Note**: TestMu AI Automation also supports Cypress testing on the Electron browser and in WebKit.
 * **Electron**: Supported on all OS.
-* **WebKit**: Supported on Windows 10 and 11, and macOS Big Sur and Monterey. See [how to run Cypress tests on WebKit](https://www.testmuai.com/support/docs/cypress-testing-using-webkit/).
+* **WebKit**: Supported on Windows 10 and 11, and macOS Big Sur and Monterey. See [how to run Cypress tests on WebKit](/support/docs/cypress-testing-using-webkit/).
 
 You can run Cypress tests across multiple browser and OS combinations in two ways.
 
@@ -33,15 +33,15 @@ You can run Cypress tests across multiple browser and OS combinations in two way
 To run Cypress tests on multiple browser and OS configurations, add the `browsers` object to `lambdatest-config.json` and define a list of browsers, browser versions, and platforms. Each entry sets one browser, its platform, and the versions to run, as shown in the syntax below.
 
 ```js
-   "browsers": [
-      {
-         "browser": "Chrome",
-         "platform": "Windows 10",
-         "versions": [
-            "latest-1"
-         ]
-      },
-   ],
+"browsers": [
+{
+"browser": "Chrome",
+"platform": "Windows 10",
+"versions": [
+"latest-1"
+]
+},
+],
 ```
 
 ## Using the Cypress CLI Command
@@ -58,12 +58,12 @@ Pass each combination to the `--brs, --browsers` flag using the `platform:browse
 lambdatest-cypress run --browsers "platform:browser:version"
 ```
 
-For the Cypress versions TestMu AI supports and how to set them, see [Supported Cypress Versions](https://www.testmuai.com/support/docs/supported-cypress-versions/).
+For the Cypress versions TestMu AI supports and how to set them, see [Supported Cypress Versions](/support/docs/supported-cypress-versions/).
 
 ## Related Cypress Guides
 
 Continue with the guides below to configure and run your Cypress tests on TestMu AI.
 
-- [Configure Cypress run settings](https://www.testmuai.com/support/docs/run-settings/) covers every run setting and CLI flag, including resolution and environment variables.
-- [Reference the Cypress CLI commands](https://www.testmuai.com/support/docs/cypress-cli-commands/) documents the full lambdatest-cypress command reference.
-- [Run your first Cypress test on TestMu AI](https://www.testmuai.com/support/docs/getting-started-with-cypress-testing/) covers cloning the sample project and running a test.
+- [Configure Cypress run settings](/support/docs/run-settings/) covers every run setting and CLI flag, including resolution and environment variables.
+- [Reference the Cypress CLI commands](/support/docs/cypress-cli-commands/) documents the full lambdatest-cypress command reference.
+- [Run your first Cypress test on TestMu AI](/support/docs/getting-started-with-cypress-testing/) covers cloning the sample project and running a test.

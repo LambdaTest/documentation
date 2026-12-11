@@ -83,54 +83,54 @@ const puppeteer = require("puppeteer");
 const expect = require("chai").expect;
 
 (async () => {
-  const capabilities = {
-    browserName: "Chrome",
-    browserVersion: "latest",
-    "LT:Options": {
-      platform: "Windows 10",
-      build: "puppeteer-build-1",
-      name: "My first Puppeteer test",
-      resolution: "1366x768",
-      user: process.env.LT_USERNAME || "Your Username",
-      accessKey: process.env.LT_ACCESS_KEY || "Your Access Key",
-      network: true,
-      smartUIProjectName: "Testing Puppeteer Connection", // Add your SmartUI Project Name here
-      smartUIBuildName: "My First Build", // Replace with your build name of choice here
-      // smartUIBaseline: false, // (Optional) To set your current build as baseline to compare
-    },
-  };
+const capabilities = {
+browserName: "Chrome",
+browserVersion: "latest",
+"LT:Options": {
+platform: "Windows 10",
+build: "puppeteer-build-1",
+name: "My first Puppeteer test",
+resolution: "1366x768",
+user: process.env.LT_USERNAME || "Your Username",
+accessKey: process.env.LT_ACCESS_KEY || "Your Access Key",
+network: true,
+smartUIProjectName: "Testing Puppeteer Connection", // Add your SmartUI Project Name here
+smartUIBuildName: "My First Build", // Replace with your build name of choice here
+// smartUIBaseline: false, // (Optional) To set your current build as baseline to compare
+},
+};
 
-  try {
-    const browser = await puppeteer.connect({
-      browserWSEndpoint: `wss://cdp.lambdatest.com/puppeteer?capabilities=${encodeURIComponent(
-        JSON.stringify(capabilities)
-      )}`,
-    });
+try {
+const browser = await puppeteer.connect({
+browserWSEndpoint: `wss://cdp.lambdatest.com/puppeteer?capabilities=${encodeURIComponent(
+JSON.stringify(capabilities)
+)}`,
+});
 
-    const page = await browser.newPage();
-    await page.setViewport({
-      width: 1024,
-      height: 768,
-      deviceScaleFactor: 1,
-    });
-    console.log("Navigating to LambdaTest");
-    await page.goto("https://www.lambdatest.com/");
-    await page.evaluate((_) => {},
-    `lambdatest_action: ${JSON.stringify({ action: "smartui.takeScreenshot", arguments: { fullPage: true, screenshotName: "Navigating to LambdaTest" } })}`);
-    console.log("Navigating to Pricing");
-    await page.goto("https://www.lambdatest.com/pricing");
-    await page.evaluate((_) => {},
-    `lambdatest_action: ${JSON.stringify({ action: "smartui.takeScreenshot", arguments: { fullPage: true, screenshotName: "Navigating to Pricing" } })}`);
-    console.log("Navigating to Automation");
+const page = await browser.newPage();
+await page.setViewport({
+width: 1024,
+height: 768,
+deviceScaleFactor: 1,
+});
+console.log("Navigating to LambdaTest");
+await page.goto("https://www.lambdatest.com/");
+await page.evaluate((_) => {},
+`lambdatest_action: ${JSON.stringify({ action: "smartui.takeScreenshot", arguments: { fullPage: true, screenshotName: "Navigating to LambdaTest" } })}`);
+console.log("Navigating to Pricing");
+await page.goto("https://www.lambdatest.com/pricing");
+await page.evaluate((_) => {},
+`lambdatest_action: ${JSON.stringify({ action: "smartui.takeScreenshot", arguments: { fullPage: true, screenshotName: "Navigating to Pricing" } })}`);
+console.log("Navigating to Automation");
 
-    await page.goto("https://www.lambdatest.com/automation-testing");
-    await page.evaluate((_) => {},
-    `lambdatest_action: ${JSON.stringify({ action: "smartui.takeScreenshot", arguments: { fullPage: true, screenshotName: "Navigating to Automation" } })}`);
-    console.log("Closing browser");
-    await browser.close();
-  } catch (e) {
-    console.log("Error - ", e);
-  }
+await page.goto("https://www.lambdatest.com/automation-testing");
+await page.evaluate((_) => {},
+`lambdatest_action: ${JSON.stringify({ action: "smartui.takeScreenshot", arguments: { fullPage: true, screenshotName: "Navigating to Automation" } })}`);
+console.log("Closing browser");
+await browser.close();
+} catch (e) {
+console.log("Error - ", e);
+}
 })();
 ```
 
@@ -148,6 +148,6 @@ For additional information about Puppteer framework please explore the documenta
 
 ## Advanced Options for Screenshot Comparison
 
-  **Build Configuration** - If you have multiple screenshots running the same test suite and want to run the comparison for the same test suite, want to add a build as a baseline from your test suite or need to access more SmartUI Build Config Options, click [here](https://www.testmuai.com/support/docs/smart-ui-build-options/).
+  **Build Configuration** - If you have multiple screenshots running the same test suite and want to run the comparison for the same test suite, want to add a build as a baseline from your test suite or need to access more SmartUI Build Config Options, click [here](/support/docs/smart-ui-build-options/).
 
-  **Handling Dynamic Data** - In case if you have any dynamic elements that are not in the same position across test runs, you can ignore or select a specific area to be removed from the comparison. For accessing such HTML DOM Config and Options, see [Handling Dynamic Data with DOM Configuration](https://www.testmuai.com/support/docs/html-dom-smartui-options).
+  **Handling Dynamic Data** - In case if you have any dynamic elements that are not in the same position across test runs, you can ignore or select a specific area to be removed from the comparison. For accessing such HTML DOM Config and Options, see [Handling Dynamic Data with DOM Configuration](/support/docs/html-dom-smartui-options).

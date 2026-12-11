@@ -2,9 +2,9 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-HyperExecute YAML [Version 0.2](https://www.testmuai.com/support/docs/hyperexecute-yaml-version0.2/) supports framework-based **remote test discovery** for .NET: declare a `framework` block and HyperExecute discovers your MSTest or NUnit tests on the worker from the built assembly, then shards them across your `concurrency` automatically. You do not write a grep-based discovery command or a `testRunnerCommand`.
+HyperExecute YAML [Version 0.2](/support/docs/hyperexecute-yaml-version0.2/) supports framework-based **remote test discovery** for .NET: declare a `framework` block and HyperExecute discovers your MSTest or NUnit tests on the worker from the built assembly, then shards them across your `concurrency` automatically. You do not write a grep-based discovery command or a `testRunnerCommand`.
 
-Shared v0.2 concepts and the full `framework` field reference live on the [YAML Version 0.2](https://www.testmuai.com/support/docs/hyperexecute-yaml-version0.2/) page. This page covers the two .NET framework names, how they discover and shard tests, how to point them at your project, and complete sample configurations.
+Shared v0.2 concepts and the full `framework` field reference live on the [YAML Version 0.2](/support/docs/hyperexecute-yaml-version0.2/) page. This page covers the two .NET framework names, how they discover and shard tests, how to point them at your project, and complete sample configurations.
 
 ## Quick Start
 
@@ -16,18 +16,18 @@ autosplit: true
 concurrency: 4
 
 pre:
-  - dotnet build -c Release
+- dotnet build -c Release
 
 framework:
-  name: dotnet/nunit     # or dotnet/mstest
-  discoveryMode: remote
+name: dotnet/nunit     # or dotnet/mstest
+discoveryMode: remote
 
 runtime:
-  language: dotnet
-  version: "8.0"
+language: dotnet
+version: "8.0"
 ```
 
-Run it with the [HyperExecute CLI](https://www.testmuai.com/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/):
+Run it with the [HyperExecute CLI](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/):
 
 ```bash
 ./hyperexecute --user $LT_USERNAME --key $LT_ACCESS_KEY --config .hyperexecute.yaml
@@ -72,7 +72,7 @@ HyperExecute drives your **already-built** assembly; it never builds, restores, 
 
 ```yaml
 pre:
-  - dotnet build -c Release
+- dotnet build -c Release
 ```
 
 NuGet packages are cached between runs automatically, keyed on your project files. The runner binary itself is provisioned on the worker by HyperExecute — there is nothing to install or reference from your repository.
@@ -86,18 +86,18 @@ The runner never guesses: if several projects or several built assemblies are fo
 | Repository shape | What to pass |
 |:--|:--|
 | Single test project — anywhere in the repo, any output layout | nothing |
-| Multiple `.csproj` files | `--project <path-to-csproj>` |
-| Multiple built candidates (e.g. both Debug and Release built) | `--assembly <path-to-dll>` |
+| Multiple `.csproj` files | `--project ` |
+| Multiple built candidates (e.g. both Debug and Release built) | `--assembly ` |
 
 Flags go in `framework.flags` and apply to both discovery and execution:
 
 ```yaml
 framework:
-  name: dotnet/nunit
-  discoveryMode: remote
-  flags:
-    - --project
-    - Tests/MyTests.csproj
+name: dotnet/nunit
+discoveryMode: remote
+flags:
+- --project
+- Tests/MyTests.csproj
 ```
 
 ## Runtime Selection and Supported Versions
@@ -106,8 +106,8 @@ Pick the worker's .NET runtime with the `runtime` block:
 
 ```yaml
 runtime:
-  language: dotnet
-  version: "8.0"     # "6.0" is also validated
+language: dotnet
+version: "8.0"     # "6.0" is also validated
 ```
 
 | Requirement | Detail |
@@ -122,9 +122,9 @@ runtime:
 
 ```yaml
 env:
-  NUGET_PACKAGES: 'C:\nuget_global_cache'
-  NUGET_HTTP_CACHE_PATH: 'C:\nuget_http_cache'
-  NUGET_PLUGINS_CACHE_PATH: 'C:\nuget_plugins_cache'
+NUGET_PACKAGES: 'C:\nuget_global_cache'
+NUGET_HTTP_CACHE_PATH: 'C:\nuget_http_cache'
+NUGET_PLUGINS_CACHE_PATH: 'C:\nuget_plugins_cache'
 ```
 
 ## YAML Validation
@@ -161,25 +161,25 @@ autosplit: true
 concurrency: 2
 
 env:
-  NUGET_PACKAGES: '/home/ltuser/.nuget/packages/'
-  NUGET_HTTP_CACHE_PATH: '/home/ltuser/.local/share/NuGet/v3-cache'
-  NUGET_PLUGINS_CACHE_PATH: '/home/ltuser/.local/share/NuGet/plugins-cache'
+NUGET_PACKAGES: '/home/ltuser/.nuget/packages/'
+NUGET_HTTP_CACHE_PATH: '/home/ltuser/.local/share/NuGet/v3-cache'
+NUGET_PLUGINS_CACHE_PATH: '/home/ltuser/.local/share/NuGet/plugins-cache'
 
 pre:
-  - dotnet restore
-  - dotnet build -c Release --no-restore
+- dotnet restore
+- dotnet build -c Release --no-restore
 
 framework:
-  name: dotnet/nunit
-  discoveryMode: remote
-  discoveryType: method
+name: dotnet/nunit
+discoveryMode: remote
+discoveryType: method
 
 retryOnFailure: true
 maxRetries: 1
 
 runtime:
-  language: dotnet
-  version: "8.0"
+language: dotnet
+version: "8.0"
 ```
 
 ### NUnit + Playwright on Windows
@@ -202,25 +202,25 @@ retryOnFailure: true
 maxRetries: 1
 
 env:
-  HYPEREXECUTE_PLATFORM: "Windows 10"
-  NUGET_PACKAGES: 'C:\nuget_global_cache'
-  NUGET_HTTP_CACHE_PATH: 'C:\nuget_http_cache'
-  NUGET_PLUGINS_CACHE_PATH: 'C:\nuget_plugins_cache'
+HYPEREXECUTE_PLATFORM: "Windows 10"
+NUGET_PACKAGES: 'C:\nuget_global_cache'
+NUGET_HTTP_CACHE_PATH: 'C:\nuget_http_cache'
+NUGET_PLUGINS_CACHE_PATH: 'C:\nuget_plugins_cache'
 
 pre:
-  # the CDP grid session needs a worker-local playwright matching the
-  # Microsoft.Playwright NuGet version in the csproj
-  - npm install playwright@1.49.0 --save-exact
-  - dotnet build -c Release
+# the CDP grid session needs a worker-local playwright matching the
+# Microsoft.Playwright NuGet version in the csproj
+- npm install playwright@1.49.0 --save-exact
+- dotnet build -c Release
 
 framework:
-  name: dotnet/nunit
-  discoveryMode: remote
-  discoveryType: method
+name: dotnet/nunit
+discoveryMode: remote
+discoveryType: method
 
 runtime:
-  language: dotnet
-  version: "8.0"
+language: dotnet
+version: "8.0"
 ```
 
 ### Class-Grain Sharding (net6.0)
@@ -247,16 +247,16 @@ retryOnFailure: true
 maxRetries: 1
 
 pre:
-  - dotnet build HyperTestDemos.sln -c Release
+- dotnet build HyperTestDemos.sln -c Release
 
 framework:
-  name: dotnet/nunit
-  discoveryMode: remote
-  discoveryType: class
+name: dotnet/nunit
+discoveryMode: remote
+discoveryType: class
 
 runtime:
-  language: dotnet
-  version: "6.0"
+language: dotnet
+version: "6.0"
 ```
 
 ## Tips for Selenium / Grid Jobs
@@ -269,11 +269,11 @@ runtime:
 | Symptom | Cause | Fix |
 |:--|:--|:--|
 | Config rejected: `remove the legacy testDiscovery block…` | v0.2 config still carries a v0.1 `testDiscovery:` section | Delete the `testDiscovery:` block; keep only `framework.discoveryMode: remote` |
-| Discovery fails: "anchor … resolves to N .csproj" | Multiple projects in the repository | Add `--project <csproj>` to `framework.flags` |
-| Discovery fails: "found N built assembly candidates" | Several configurations or target frameworks built (e.g. Debug and Release) | Pass `--assembly <dll>` to disambiguate |
+| Discovery fails: "anchor … resolves to N .csproj" | Multiple projects in the repository | Add `--project ` to `framework.flags` |
+| Discovery fails: "found N built assembly candidates" | Several configurations or target frameworks built (e.g. Debug and Release) | Pass `--assembly ` to disambiguate |
 | Discovery fails with an unsupported-runtime error | Project targets an end-of-life runtime (e.g. `netcoreapp3.1`) | Retarget `net6.0`+ and match the `runtime:` block |
 | Zero tests discovered; failing task | Build step missing from `pre:`, or the assembly has no test adapter | Verify `pre:` builds the project and it references `NUnit3TestAdapter` / `MSTest.TestAdapter` |
-| Playwright SetUp fails on win/mac: `failed to setup CDP grid: non-200 status code: 500` | No worker-local playwright npm package for the CDP session | Add `npm install playwright@<Microsoft.Playwright version> --save-exact` to `pre:` |
+| Playwright SetUp fails on win/mac: `failed to setup CDP grid: non-200 status code: 500` | No worker-local playwright npm package for the CDP session | Add `npm install playwright@ --save-exact` to `pre:` |
 | Shards killed with "idle inactivity" while tests run | Batched output with long quiet stretches | Set `idleTimeout` (e.g. `900`) |
 | Grid session-create timeouts | Too many concurrent sessions (`LevelOfParallelism` × `concurrency`) | Lower one of them |
 

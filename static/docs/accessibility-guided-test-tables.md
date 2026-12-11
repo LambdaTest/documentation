@@ -12,7 +12,7 @@ Use this test on pricing tables, reports, dashboards, schedules, comparison tabl
 
 ## Prerequisites
 
-The TestMu AI Accessibility Toolkit is installed. See [Install Toolkit](https://www.testmuai.com/support/docs/accessibility-testing-install-devtools/).
+The TestMu AI Accessibility Toolkit is installed. See [Install Toolkit](/support/docs/accessibility-testing-install-devtools/).
 
 ## What the test checks
 
@@ -34,13 +34,13 @@ The TestMu AI Accessibility Toolkit is installed. See [Install Toolkit](https://
 | Header cell has the wrong scope | 1.3.1 (A) | Serious |
 | Data cell announces the wrong or incomplete headers | 1.3.1 (A) | Serious |
 
-The report includes only the rules that fall within the WCAG version and level you set in [DevTools Settings](https://www.testmuai.com/support/docs/accessibility-devtools-settings/#wcag-version).
+The report includes only the rules that fall within the WCAG version and level you set in [DevTools Settings](/support/docs/accessibility-devtools-settings/#wcag-version).
 
 ## Run the test
 
 ### Start the test
 
-Open **Assisted Tests** in Accessibility DevTools and select **Tables**. Turn on **Verify with AI** if you want AI to give the first answers. See [Start a guided test](https://www.testmuai.com/support/docs/accessibility-guided-tests/#start-a-guided-test).
+Open **Assisted Tests** in Accessibility DevTools and select **Tables**. Turn on **Verify with AI** if you want AI to give the first answers. See [Start a guided test](/support/docs/accessibility-guided-tests/#start-a-guided-test).
 
 ### Confirm data tables and layout tables
 
@@ -76,11 +76,11 @@ With **Verify with AI** on, AI gives the first answer to this question:
 You can change the answer before you finish.
 
 **AI credits**
-**Verify with AI** will require AI credits. See [Credits Management](https://www.testmuai.com/support/docs/credits-management/).
+**Verify with AI** will require AI credits. See [Credits Management](/support/docs/credits-management/).
 
 ## Related docs
 
-- [Guided Tests](https://www.testmuai.com/support/docs/accessibility-guided-tests/)
-- [Layout Guided Test](https://www.testmuai.com/support/docs/accessibility-guided-test-layout/)
-- [Forms Guided Test](https://www.testmuai.com/support/docs/accessibility-guided-test-forms/)
-- [DevTools Settings](https://www.testmuai.com/support/docs/accessibility-devtools-settings/)
+- [Guided Tests](/support/docs/accessibility-guided-tests/)
+- [Layout Guided Test](/support/docs/accessibility-guided-test-layout/)
+- [Forms Guided Test](/support/docs/accessibility-guided-test-forms/)
+- [DevTools Settings](/support/docs/accessibility-devtools-settings/)

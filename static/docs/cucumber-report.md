@@ -13,15 +13,15 @@ In your `TestRunner` file, configure `@CucumberOptions` to specify report format
 
 ```javascript title="TestRunner.java"
 @CucumberOptions(
-        features = "src/main/java/Features",
-        glue = {"Steps"},
-        tags = {"~@Ignore"},
-        format = {
-                "pretty",
-                "html:target/cucumber-reports/cucumber-pretty",
-                "json:target/cucumber-reports/CucumberTestReport.json",
-                "rerun:target/cucumber-reports/rerun.txt"
-        },plugin = "json:target/cucumber-reports/CucumberTestReport.json")
+features = "src/main/java/Features",
+glue = {"Steps"},
+tags = {"~@Ignore"},
+format = {
+"pretty",
+"html:target/cucumber-reports/cucumber-pretty",
+"json:target/cucumber-reports/CucumberTestReport.json",
+"rerun:target/cucumber-reports/rerun.txt"
+},plugin = "json:target/cucumber-reports/CucumberTestReport.json")
 ```
 
 Explanation of plugin Options:
@@ -32,14 +32,14 @@ Explanation of plugin Options:
 - **rerun:target/cucumber-reports/rerun.txt :** Logs any failed scenarios for rerun.
 
 ### Step 2: Configure the HyperExecute YAML File
-In your HyperExecute YAML configuration, define the [`report`](https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/#report) parameters like this:
+In your HyperExecute YAML configuration, define the [`report`](/support/docs/deep-dive-into-hyperexecute-yaml/#report) parameters like this:
 
 ```yaml title="hyperexecute.yaml"
 report: true
 partialReports:
- location: target/cucumber-reports/
- frameworkName: cucumber
- type: json
+location: target/cucumber-reports/
+frameworkName: cucumber
+type: json
 ```
 
 ### Step 3: Execute Your Tests

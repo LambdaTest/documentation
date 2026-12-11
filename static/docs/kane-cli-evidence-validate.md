@@ -2,6 +2,13 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
+report.json || exit 1"
+      }
+    ],
+    "dateModified": "2026-08-21T00:24:19+05:30"
+  }) }}
+/>
+
 `kane-cli evidence validate` checks a pack's integrity and completeness:
 
 ```bash
@@ -12,7 +19,7 @@ The target can be an execution id, resolved against the project store, a live pa
 
 | Flag | Description | Default |
 |---|---|---|
-| `--profile <profile>` | Validation profile, `L0` or `L1` | `L1` |
+| `--profile ` | Validation profile, `L0` or `L1` | `L1` |
 | `--json` | Machine-readable report | off |
 
 Exit codes: `0` valid, `1` invalid, `2` not found. `--json` plus the exit code makes this easy to gate in CI or scripts.
@@ -30,7 +37,7 @@ Validation is **status-gated**. A pack that is still `running` or was `aborted` 
 **Structure, on every run status:**
 
 - the manifest anchor `run.yaml` and its identity fields are present,
-- each test's recorded id equals its `tests/<id>/` directory name,
+- each test's recorded id equals its `tests//` directory name,
 - every test directory has a `result.yaml`, and where a `result.yaml` declares a definition path, the file at that path exists,
 - a declared definition path is contained, with no leading `/`, no `..`, and no escape out of the pack,
 - step ordinals are unique and strictly increasing, with gaps allowed.
@@ -61,5 +68,5 @@ If a pack will not open in the viewer, validate it. An unsealed pack, for exampl
 
 ## Next steps
 
-- [Merging packs](https://www.testmuai.com/support/docs/kane-cli-evidence-merge/) — combine several runs into one file.
-- [The .evidence format](https://www.testmuai.com/support/docs/kane-cli-evidence-format/) — what the profiles mean.
+- [Merging packs](/support/docs/kane-cli-evidence-merge/) — combine several runs into one file.
+- [The .evidence format](/support/docs/kane-cli-evidence-format/) — what the profiles mean.
