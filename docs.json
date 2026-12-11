@@ -69,6 +69,7 @@
                     "pages": [
                       "kane-cli-testmd",
                       "kane-cli-testmd-composition",
+                      "kane-cli-testmd-executor",
                       "kane-cli-testmd-running"
                     ]
                   },
