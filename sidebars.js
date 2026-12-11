@@ -3558,6 +3558,7 @@ module.exports = {
           "smartui-running-your-first-project",
           "smartui-omni-projects",
           "smartui-agent-skills",
+          "smartui-mcp-guide",
           "smartui-guided-walkthrough",
           "smartui-cli-env-variables",
           "smartui-approval-workflow-guide",
@@ -3853,6 +3854,11 @@ module.exports = {
             type: "doc",
             label: "Screenshot Retention",
             id: "smartui-screenshot-retention",
+          },
+          {
+            type: "doc",
+            label: "Build Errors",
+            id: "smartui-build-errors",
           },
           {
             type: "doc",

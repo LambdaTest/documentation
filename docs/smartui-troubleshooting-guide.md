@@ -1590,7 +1590,7 @@ When a SmartUI CLI command fails, it prints a plain-text message. This section l
 
 Some messages end with details from your run, such as a file name or the reason the server gave. Those details are shown here as `…`. For many failures, the CLI prints the underlying reason just above the message.
 
-Documented for `@lambdatest/smartui-cli` **v4.1.81**.
+Documented for `@lambdatest/smartui-cli` **v4.1.81**. The [Snapshot Errors](#smartui-errors-snapshots) section is documented for **v4.1.93**.
 
 ### Authentication and Setup {#smartui-errors-credentials}
 
@@ -1866,6 +1866,85 @@ Errors about the Figma token and about Figma config validation are documented on
 | **Message** | `Page instance not available` |
 | **What happened** | The CLI tried to run a page script, but its browser page was not available. |
 | **What to do** | Run the command again. If it happens again, contact support. |
+
+### Snapshot Errors {#smartui-errors-snapshots}
+
+<!-- Verified 2026-12-11 against @lambdatest/smartui-cli 4.1.93 (src/lib/snapshotFailures.ts, server.ts, schemaValidation.ts, screenshot.ts, tasks/exec.ts) and a production build that holds each error. -->
+
+These errors stop one screenshot from being captured or saved. The rest of the build continues. The CLI prints each one in red in the terminal, and the build lists them in its [Issues tab](/support/docs/smartui-build-errors/).
+
+Documented for `@lambdatest/smartui-cli` **v4.1.93**. The Issues tab shows the same text with a colon in place of the semicolon.
+
+#### Invalid snapshot options {#invalid-snapshot-options}
+
+| Field | Value |
+|-------|-------|
+| **Message** | `Invalid snapshot options; …` |
+| **What happened** | A snapshot was sent with an option that SmartUI does not accept, so the snapshot was not captured. The text after the semicolon names the problem: `unknown option '…'` for a name that does not exist, or `option '…' must be of type …` for a value of the wrong type. |
+| **What to do** | Correct or remove the option named in the message, then run the test again. Option names are case sensitive. See [Handle Dynamic Data](/support/docs/smartui-handle-dynamic-data/) for the ignore and select options, and [Mismatch Thresholds](/support/docs/smartui-mismatch-thresholds/) for thresholds. |
+| **Also seen as** | `Invalid snapshot options; rejectionThreshold (…) must be greater than approvalThreshold (…)`, when the thresholds passed with one snapshot are in the wrong order. See [Threshold Rules](/support/docs/smartui-mismatch-thresholds/#threshold-rules). |
+
+#### Invalid snapshot name; emoji are not supported in snapshot names {#snapshot-name-emoji}
+
+| Field | Value |
+|-------|-------|
+| **Message** | `Invalid snapshot name; emoji are not supported in snapshot names` |
+| **What happened** | The snapshot name contains an emoji or a similar symbol, so the snapshot was not captured. |
+| **What to do** | Remove the emoji from the snapshot name. |
+
+#### Duplicate snapshot name; this snapshot was skipped {#duplicate-snapshot-name}
+
+| Field | Value |
+|-------|-------|
+| **Message** | `Duplicate snapshot name; this snapshot was skipped` |
+| **What happened** | Two snapshots in the same run have the same name. The first one is kept and the second one is skipped, so one screenshot is missing from the build. |
+| **What to do** | Give each snapshot a unique name. If the name is built in a loop or from test data, add the value that changes, such as the page or the test name. |
+
+#### Execution of '…' exited with code … {#exec-exited}
+
+| Field | Value |
+|-------|-------|
+| **Message** | `Execution of '…' exited with code …; snapshots after this point were not captured` |
+| **What happened** | The test command given to `smartui exec` ended with an error. Snapshots taken before the failure are in the build. Snapshots that the tests would have taken after it are missing. |
+| **What to do** | Find the failing test in the output of your test command and fix it, then run the build again. See [SmartUI CLI Exec](/support/docs/smartui-cli-exec/). |
+
+#### File skipped {#file-skipped}
+
+| Field | Value |
+|-------|-------|
+| **Message** | `File skipped: unsupported file type …` |
+| **What happened** | `smartui upload` found a file whose type is not uploaded. By default, only `.png`, `.jpeg` and `.jpg` files are uploaded. |
+| **What to do** | Convert the file to a supported type, or remove it from the folder. To choose which file types are uploaded, use the `--files` option. See [SmartUI CLI Upload Options](/support/docs/smartui-cli-upload/#smartui-cli-upload-options). |
+| **Also seen as** | `File skipped: not a valid … image or the file is corrupted`, when a file has a supported extension but is not a readable image. Replace the file with a valid image and upload again. |
+
+#### Page could not be captured {#capture-failed}
+
+`smartui capture` could not open a URL in one of the browsers, so no screenshot was taken for that browser. The message is one of the following.
+
+| Message | What to do |
+|---------|------------|
+| `Host could not be resolved` | Check the URL, and make sure the machine that runs the CLI can open it. |
+| `Connection refused` | Check that the server is running and listening on this host and port. |
+| `Connection timed out` | Check that the host is reachable from the machine that runs the CLI. For private sites, use a [tunnel](/support/docs/smartui-sdk-tunnel/). |
+| `Port blocked by the browser` | Browsers refuse some ports, such as 9, 25 and 6000. Serve the page on a different port. |
+| `SSL certificate error` | Fix the certificate of the site. |
+| `Page did not finish loading within …s` | The page did not finish loading in time. Increase `waitForPageRender` in the config. See [Configuration Options](/support/docs/smartui-sdk-config-options/#configuration-options). |
+
+#### Element screenshot failed {#element-screenshot-failed}
+
+| Field | Value |
+|-------|-------|
+| **Message** | `Element screenshot failed: no element found for …` |
+| **What happened** | The snapshot captures one element, set by the `element` option. No element matched the selector within 90 seconds, so no screenshot was taken. This error is raised by the SmartUI cloud, so it is shown in the Issues tab and not in the terminal. |
+| **What to do** | Check the selector, and make sure the element is on the page when the snapshot is taken. |
+
+#### snapshot failed; Unable to upload dom to S3 {#dom-upload-failed}
+
+| Field | Value |
+|-------|-------|
+| **Message** | `snapshot failed; Unable to upload dom to S3` |
+| **What happened** | The page was captured, but the CLI could not upload it to SmartUI. |
+| **What to do** | Check the network connection and proxy settings of the machine that runs the CLI, then run the command again. If it happens again, contact support. |
 
 ---
 
