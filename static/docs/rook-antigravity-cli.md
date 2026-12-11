@@ -9,16 +9,18 @@ This page sets up Antigravity CLI to run Rook for you on an agent like refund-de
 | **Who this is for** | A tester who wants Antigravity CLI to run Rook for them |
 | **You will be able to** | Install the Rook skill for Antigravity CLI, invoke it, and check that it loaded |
 | **Before you start** | Antigravity CLI is installed and signed in ([Google's guide](https://antigravity.google/docs/cli/install/)): `agy --version` and `agy --help` work. Its account is separate from your Rook account. `rook --version` prints `0.1.30` in the shell Antigravity uses ([Install Rook](https://www.testmuai.com/support/docs/rook-installation/)). |
-| **Needs** | Git, Bash and network access to GitHub. On Windows, use a shell such as WSL. Steps 2 and 3 need the interactive terminal. |
+| **Needs** | Git, Bash and network access to GitHub. On Windows, use a shell such as WSL. Every step after step 1 needs the interactive terminal. |
 | **Type** | CLI. For the editor, use [Antigravity IDE](https://www.testmuai.com/support/docs/rook-antigravity-ide/). |
 | **Applies to** | Rook 0.1.30 |
+| **Skill text** | Pinned revision `439480f`, dated 2026-10-13, written for Rook 0.1.11 |
 | **Spends credits** | No, on this page. The [shared workflow](https://www.testmuai.com/support/docs/rook-coding-agents/#test-your-agent-through-a-prompt) does. |
 | **Calls your agent** | No, on this page. The shared workflow does. |
 
 > **What this cannot tell you**
 > - A listed skill shows that Antigravity found the files. It does not show that a Rook test ran.
-> - Only the version and help commands of `agy` 1.1.2 were checked. That is not a minimum version or a live end-to-end test.
+> - Only the version and help commands of `agy` 1.1.2 were checked. That is not a minimum version or a live end-to-end test: these steps are untested end to end.
 > - There is no headless way on this page to confirm that Antigravity loaded the skill.
+> - The pinned skill text was written for Rook 0.1.11. It uses `--test`, which is now `--local`, and does not mention `--total` or `rook migrate`. Where it disagrees with these docs, these docs win: see the [command reference](https://www.testmuai.com/support/docs/agent-assurance-command-reference/).
 
 ## What is the same in every tool
 
@@ -40,7 +42,9 @@ Run this from the root of your agent repository. It clones the public Rook repos
     exit 1
   fi
   rook_skill_checkout=$(mktemp -d)
+  # Download the public Rook repository, fetching file contents only when needed.
   git clone --filter=blob:none https://github.com/LambdaTest/rook.git "$rook_skill_checkout/rook"
+  # Switch to the one pinned revision, without creating a branch.
   git -C "$rook_skill_checkout/rook" checkout --detach 439480f2ef3084fcbc0997a59a70f5f8adcd4ad8
   mkdir -p .agents/skills
   cp -R "$rook_skill_checkout/rook/skill-installer/skills" .agents/skills/rook
@@ -49,7 +53,7 @@ Run this from the root of your agent repository. It clones the public Rook repos
 
 **Expect:** exit code `0`. File: `.agents/skills/rook/SKILL.md`. If the path exists: exit code `1`. stderr: `An existing rook skill needs review; nothing was overwritten.`
 
-The script pins one public revision, dated 2026-10-13, whose skill text describes Rook 0.1.11. Newer skill text is on the `main` branch. Read the files before you commit them for your team. If you already copied the folder with the Antigravity IDE page, check that copy and skip this step.
+The temporary clone holds public source only. Delete it after you have read the copied files. Read them before you commit them for your team. If you already copied the folder with the Antigravity IDE page, check that copy and skip this step.
 
 ### 2. Start Antigravity CLI
 
@@ -59,9 +63,15 @@ Start Antigravity from the repository root. This step needs the interactive term
 agy
 ```
 
-**Expect:** the Antigravity prompt opens. Inside it, enter `/skills` and look for `rook`. If you added the skill while a session was open, start a fresh session.
+**Expect:** the Antigravity prompt opens.
 
-### 3. Invoke Rook
+### 3. Check the skill is listed
+
+Inside the prompt, enter `/skills`.
+
+**Expect:** `rook` is in the list. If you added the skill while a session was open, start a fresh session.
+
+### 4. Invoke Rook
 
 Antigravity shows skills as slash commands, so start your request with `/rook`. `/skills` and `/rook` are Antigravity prompt commands, not shell commands.
 
@@ -70,7 +80,7 @@ Antigravity shows skills as slash commands, so start your request with `/rook`. 
 Name the skill file you loaded. Do not invoke the target or run paid Rook operations yet.
 ```
 
-**Expect:** a readiness summary that names `.agents/skills/rook/SKILL.md`. The full prompt for this stage, and the next six, are in the [shared workflow](https://www.testmuai.com/support/docs/rook-coding-agents/#test-your-agent-through-a-prompt).
+**Expect:** a readiness summary that names `.agents/skills/rook/SKILL.md`. Later, do not accept “passed” with no run ID: only a run ID and the saved verdict files are evidence. The full prompts for all seven stages are in the [shared workflow](https://www.testmuai.com/support/docs/rook-coding-agents/#test-your-agent-through-a-prompt).
 
 ## Check it worked
 

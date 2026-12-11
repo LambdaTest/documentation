@@ -700,6 +700,13 @@ test('every Rook page follows the agent-first format', () => {
     if (/^[ \t]*~~~/m.test(doc)) problems.push(`${slug}: tilde code fence`);
     if (/\battack scenarios?\b/i.test(doc)) problems.push(`${slug}: says "attack scenario"; the format says "adversarial scenario"`);
 
+    // Every bash block parses. Placeholders inside bash blocks are quoted ("<run-id>").
+    for (const [, indent, code] of doc.matchAll(/^([ \t]*)```bash\n([\s\S]*?)\n[ \t]*```/gm)) {
+      const script = code.split('\n').map(line => line.startsWith(indent) ? line.slice(indent.length) : line).join('\n');
+      const result = spawnSync('/bin/bash', ['-n'], {input: script, encoding: 'utf8'});
+      if (result.status !== 0) problems.push(`${slug}: a bash block does not parse: ${result.stderr.trim().split('\n')[0]} | starts: ${script.split('\n')[0].slice(0, 60)}`);
+    }
+
     const prose = doc.replace(/^[ \t]*```[\s\S]*?^[ \t]*```/gm, '');
     for (const [, target, anchor] of prose.matchAll(/\]\(\/support\/docs\/([\w-]+)\/?(?:#([\w-]+))?\)/g)) {
       if (!pages[target]) {

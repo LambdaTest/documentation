@@ -70,13 +70,13 @@ npx @testmuai/rook-skill@latest
 
 **Expect:** exit code `0`. stdout: three lines that start with `Installed v`, one per tool. File: `~/.claude/skills/rook/VERSION` holds the same version.
 
-Gemini CLI then sees two identical copies, its own and the Codex one. That is expected.
+Gemini CLI then sees two identical copies, its own and the Codex one.
 
 To update or remove, use the commands on your tool's page. On Windows PowerShell, finish [Rook's Windows setup](https://www.testmuai.com/support/docs/rook-installation/#windows) and type `npx.cmd`. The manual copy scripts need Bash: use WSL for the tool, the skill and Rook.
 
 ## Check Rook is ready {#check-it-worked}
 
-Run these in the shell your coding agent uses. Neither spends credits.
+Run these in the shell your coding agent uses.
 
 ```bash
 rook --version
@@ -100,7 +100,7 @@ The coding agent runs Rook with no terminal, so Rook never prompts. `--yes` appr
 
 ### What the agent runs at each stage {#what-the-agent-runs}
 
-Coding agents: run the commands, then the check, before you report a stage done.
+Coding agents: run the check before reporting a stage done.
 
 | Stage | Commands | Spends credits | Calls the agent | Check |
 |---|---|---|---|---|
@@ -137,7 +137,7 @@ Do not generate scenarios or invoke the target yet.
 
 [Explore](https://www.testmuai.com/support/docs/rook-concepts/#glossary-explore) is the step where Rook reads your codebase to find agents and what they do. It spends [credits](https://www.testmuai.com/support/docs/rook-concepts/#glossary-credits).
 
-**Read yourself:** the folders the agent wants to explore, and whether the feature list names `issue_refund` as a call that writes.
+**Read yourself:** the folders the agent wants to explore, and that the feature list marks `issue_refund` as a write.
 
 ### 3. Create or Repair a Profile from a Description
 
@@ -216,11 +216,11 @@ Keep discovery and generation out of the gate, preserve evidence, and show the
 proposed files and secret names. Do not push, trigger, or deploy.
 ```
 
-**Read yourself:** the diff ([CI/CD](https://www.testmuai.com/support/docs/agent-assurance-ci-cd/)).
+See [CI/CD](https://www.testmuai.com/support/docs/agent-assurance-ci-cd/).
 
 ## Check it worked
 
-Do not accept “passed” with no run ID. Ask for it, then run `rook report "<run-id>" --json` yourself. **Expect:** exit code `0`, and the counts the coding agent gave you.
+Do not accept “passed” with no run ID. Ask for it, then run `rook report "<run-id>" --json`. **Expect:** exit code `0`, and the counts the coding agent gave you.
 
 ## Safety {#safety}
 
@@ -266,7 +266,7 @@ Source: the [public Rook skill](https://github.com/LambdaTest/rook/blob/main/ski
 | What you see | What to do |
 |---|---|
 | The skill is missing, or the wrong one loads | Check the `SKILL.md` name, its `references/` folder and the open workspace. Look for a second `rook` skill. |
-| `rook` is not found | Check `PATH` in the shell the coding agent uses |
+| `rook` is not found | Check `PATH` in the coding agent's shell |
 
 Rook's own messages: [Troubleshooting](https://www.testmuai.com/support/docs/agent-assurance-troubleshooting/).
 

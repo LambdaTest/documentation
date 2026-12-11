@@ -9,9 +9,10 @@ This page sets up Gemini CLI to run Rook for you on an agent like refund-desk. R
 | **Who this is for** | A tester who wants Gemini CLI to run Rook for them |
 | **You will be able to** | Install the Rook skill for Gemini CLI, invoke it, and check that it loaded |
 | **Before you start** | Gemini CLI is installed and signed in. Its account is separate from your Rook account. `rook --version` prints `0.1.30` in the shell Gemini CLI uses ([Install Rook](https://www.testmuai.com/support/docs/rook-installation/)). |
-| **Needs** | Node.js 22 or newer and npm. Steps 2 and 3 need the interactive terminal. |
+| **Needs** | Node.js 22 or newer and npm. Every step after step 1 needs the interactive terminal. |
 | **Type** | CLI |
 | **Applies to** | Rook 0.1.30 |
+| **Skill text** | The latest npm release of `@testmuai/rook-skill`: `0.1.28` when this page was written. Its number does not track the Rook version. |
 | **Spends credits** | No, on this page. The [shared workflow](https://www.testmuai.com/support/docs/rook-coding-agents/#test-your-agent-through-a-prompt) does. |
 | **Calls your agent** | No, on this page. The shared workflow does. |
 
@@ -19,6 +20,7 @@ This page sets up Gemini CLI to run Rook for you on an agent like refund-desk. R
 > - A listed skill shows that Gemini CLI found the files. It does not show that a Rook test ran.
 > - Rook's docs do not claim a live end-to-end test in every Gemini CLI version. Your account policy and environment can differ.
 > - There is no headless way on this page to confirm that Gemini CLI loaded the skill.
+> - The skill text can be older than Rook 0.1.30. Where it disagrees with these docs, these docs win: see the [command reference](https://www.testmuai.com/support/docs/agent-assurance-command-reference/).
 
 ## What is the same in every tool
 
@@ -34,7 +36,15 @@ The [public Rook installer](https://github.com/LambdaTest/rook/tree/main/skill-i
 npx @testmuai/rook-skill@latest install --agent gemini-cli
 ```
 
-**Expect:** exit code `0`. stdout: one line that starts with `Installed v` and names `gemini-cli`.
+**Expect:** exit code `0`. stdout: one line that starts with `Installed v` and names `gemini-cli`. File: `~/.gemini/skills/rook/VERSION` holds the installed skill version.
+
+Gemini CLI can find a second copy. A `rook` skill in `.agents/skills` or `~/.agents/skills` wins over the `.gemini` copy at the same level. The installer's Codex target writes `~/.agents/skills/rook/`. List any other copies:
+
+```bash
+ls -d ~/.agents/skills/rook .agents/skills/rook 2>/dev/null || true
+```
+
+**Expect:** exit code `0`. stdout: nothing when the `.gemini` copy is the only one. A copy from the same installer run is identical to this one.
 
 ### 2. Start Gemini CLI
 
@@ -44,9 +54,15 @@ Start Gemini CLI from your agent repository. This step needs the interactive ter
 gemini
 ```
 
-**Expect:** the Gemini CLI prompt opens. Run `/skills list`. If `rook` is missing, run `/skills reload`.
+**Expect:** the Gemini CLI prompt opens.
 
-### 3. Invoke Rook
+### 3. Check the skill is listed
+
+Run `/skills list`.
+
+**Expect:** `rook` is in the output. If it is missing, run `/skills reload`.
+
+### 4. Invoke Rook
 
 Name the skill in your request. Gemini CLI then asks to activate the skill. Read that request before you allow it to load the instructions and files.
 
@@ -55,7 +71,7 @@ Use the rook skill. Inspect this repository and my Rook setup.
 Name the skill file you loaded. Do not invoke the target or run paid Rook operations yet.
 ```
 
-**Expect:** a readiness summary that names `~/.gemini/skills/rook/SKILL.md`. The full prompt for this stage, and the next six, are in the [shared workflow](https://www.testmuai.com/support/docs/rook-coding-agents/#test-your-agent-through-a-prompt).
+**Expect:** a readiness summary that names `~/.gemini/skills/rook/SKILL.md`. Later, do not accept “passed” with no run ID: only a run ID and the saved verdict files are evidence. The full prompts for all seven stages are in the [shared workflow](https://www.testmuai.com/support/docs/rook-coding-agents/#test-your-agent-through-a-prompt).
 
 ## Check it worked
 
@@ -78,7 +94,7 @@ In Gemini CLI, you should see `rook` in the output of `/skills list`.
 | How to invoke | Name it in the prompt: “Use the rook skill” |
 | How it is found | `/skills list`, and `/skills reload` after a new install |
 | Activation | Gemini CLI asks before it loads a skill's instructions and files |
-| Two copies | A `rook` skill in `.agents/skills` or `~/.agents/skills` wins over the `.gemini` copy at the same level. The installer's Codex target writes `~/.agents/skills/rook/`. Check which copy Gemini CLI selected, and do not keep copies that differ. |
+| Two copies | See step 1. Do not keep copies that differ. |
 | Update | `npx @testmuai/rook-skill@latest update --agent gemini-cli` |
 | Remove | `npx @testmuai/rook-skill@latest uninstall --agent gemini-cli`. Do not run it as a setup step. |
 | Edited skill files | The installer refuses to overwrite an edited or unowned skill. Save your changes first. |

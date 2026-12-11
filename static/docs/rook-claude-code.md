@@ -9,9 +9,10 @@ This page sets up Claude Code to run Rook for you on an agent like refund-desk. 
 | **Who this is for** | A tester who wants Claude Code to run Rook for them |
 | **You will be able to** | Install the Rook skill for Claude Code, invoke it, and check that it loaded |
 | **Before you start** | Claude Code is installed and signed in. Its account is separate from your Rook account. `rook --version` prints `0.1.30` in the shell Claude Code uses ([Install Rook](https://www.testmuai.com/support/docs/rook-installation/)). |
-| **Needs** | Node.js 22 or newer and npm. Steps 2 and 3 need the interactive terminal. |
+| **Needs** | Node.js 22 or newer and npm. Every step after step 1 needs the interactive terminal. |
 | **Type** | CLI |
 | **Applies to** | Rook 0.1.30 |
+| **Skill text** | The latest npm release of `@testmuai/rook-skill`: `0.1.28` when this page was written. Its number does not track the Rook version. |
 | **Spends credits** | No, on this page. The [shared workflow](https://www.testmuai.com/support/docs/rook-coding-agents/#test-your-agent-through-a-prompt) does. |
 | **Calls your agent** | No, on this page. The shared workflow does. |
 
@@ -19,6 +20,7 @@ This page sets up Claude Code to run Rook for you on an agent like refund-desk. 
 > - A listed skill shows that Claude Code found the files. It does not show that a Rook test ran.
 > - Rook's docs do not claim a live end-to-end test in every Claude Code version. Your account policy and environment can differ.
 > - There is no headless way on this page to confirm that Claude Code loaded the skill.
+> - The skill text can be older than Rook 0.1.30. Where it disagrees with these docs, these docs win: see the [command reference](https://www.testmuai.com/support/docs/agent-assurance-command-reference/).
 
 ## What is the same in every tool
 
@@ -34,7 +36,7 @@ The [public Rook installer](https://github.com/LambdaTest/rook/tree/main/skill-i
 npx @testmuai/rook-skill@latest install --agent claude-code
 ```
 
-**Expect:** exit code `0`. stdout: one line that starts with `Installed v` and names `claude-code`.
+**Expect:** exit code `0`. stdout: one line that starts with `Installed v` and names `claude-code`. File: `~/.claude/skills/rook/VERSION` holds the installed skill version.
 
 ### 2. Start Claude Code
 
@@ -44,9 +46,15 @@ Start a new session from your agent repository. This step needs the interactive 
 claude
 ```
 
-**Expect:** the Claude Code prompt opens. Type `/` and select `rook`.
+**Expect:** the Claude Code prompt opens.
 
-### 3. Invoke Rook
+### 3. Check the skill is listed
+
+Type `/`.
+
+**Expect:** `rook` is in the list. Select it.
+
+### 4. Invoke Rook
 
 Start your request with `/rook`.
 
@@ -55,7 +63,7 @@ Start your request with `/rook`.
 Name the skill file you loaded. Do not invoke the target or run paid Rook operations yet.
 ```
 
-**Expect:** a readiness summary that names `~/.claude/skills/rook/SKILL.md`. The full prompt for this stage, and the next six, are in the [shared workflow](https://www.testmuai.com/support/docs/rook-coding-agents/#test-your-agent-through-a-prompt).
+**Expect:** a readiness summary that names `~/.claude/skills/rook/SKILL.md`. Later, do not accept “passed” with no run ID: only a run ID and the saved verdict files are evidence. The full prompts for all seven stages are in the [shared workflow](https://www.testmuai.com/support/docs/rook-coding-agents/#test-your-agent-through-a-prompt).
 
 ## Check it worked
 
