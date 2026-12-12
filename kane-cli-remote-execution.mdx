@@ -14,7 +14,7 @@ import { BrandName } from "/snippets/BrandName.mdx";
 
 Remote runs cover every kind of test:
 
-- **Web suites** run in **Chrome on a HyperExecute macOS runner**. Your machine or CI runner needs no Chrome, the run is always headless, and `--parallel N` spreads the members across N grid runners.
+- **Web suites** run on **<BrandName /> grid browsers, from a HyperExecute Linux runner** (releases up to 0.10.17: Chrome on a macOS runner). Your machine or CI runner needs no Chrome, and `--parallel N` spreads the members across N grid runners. With an LT tunnel they reach `localhost` and your private network. See [Web tests through a tunnel](#web-tests-through-a-tunnel).
 - **Mobile suites** (`target: emulator` or `target: simulator`) run on a **virtual Android emulator or iOS simulator on a HyperExecute macOS host**, so you can author and run mobile tests **from any machine**: Linux, Windows, Intel Macs, or a Mac without Xcode or Android Studio. The [macOS Apple Silicon requirement](https://www.testmuai.com/docs/kane-cli-mobile) applies only to emulator and simulator runs on your own machine.
 - **Real-device suites** (`target: android` or `target: ios`) run on **real devices in the <BrandName /> cloud**, driven from a **HyperExecute Linux runner**. See [Real-Device Suites on the Grid](#real-device-suites-on-the-grid).
 
@@ -34,7 +34,7 @@ kane-cli testrun run --match '^tests/devices/' --remote --parallel 2            
 
 | You need | Why | How to check |
 |---|---|---|
-| A <BrandName /> plan that includes **HyperExecute**, with **macOS runner concurrency** for web, emulator, and simulator suites, or **Linux runner concurrency** for real-device suites | Every remote run is a HyperExecute job | Ask your account owner, or open the HyperExecute dashboard for your organisation |
+| A <BrandName /> plan that includes **HyperExecute**, with **Linux runner concurrency** for web and real-device suites, or **macOS runner concurrency** for emulator and simulator suites (web suites used macOS up to 0.10.17) | Every remote run is a HyperExecute job | Ask your account owner, or open the HyperExecute dashboard for your organisation |
 | For real-device suites: **KaneAI Max** (one real device) or **KaneAI credits + Real Device Plus Automation Cloud** | The devices come from your real-device plan | See [Real Devices: Plan Requirements](https://www.testmuai.com/docs/kane-cli-mobile-real-device#plan-requirements) |
 | The `remote-execution` plugin | It owns the HyperExecute binary kane-cli dispatches with | `kane-cli plugin install remote-execution`, then `kane-cli plugin doctor remote-execution` |
 | A <BrandName /> **username and access key** | HyperExecute authenticates with basic auth. An OAuth profile is exchanged for them automatically; otherwise pass `--username` and `--access-key` | `kane-cli whoami` |
@@ -47,7 +47,7 @@ The run uploads to the project and folder configured on your profile (`kane-cli 
 
 1. **Preflight, then remote preflight.** Kane CLI builds the normal `testrun` plan (one organisation, one project, see [Preflight](https://www.testmuai.com/docs/kane-cli-testrun#preflight)). It then checks that the selection fits in **one grid job** (see [What one job can hold](#what-one-job-can-hold)) and, for mobile, looks up the device in the grid catalog. If anything is wrong, the run stops here with exit `2` and nothing is dispatched.
 2. **Payload.** Kane CLI zips the current directory, respecting `.gitignore`, and uploads it with a generated job definition. Dispatching leaves `.hyperexecute/`, `hyperexecute-cli.log`, and `.updatedhyperexecute.yaml` in that directory. They are not inputs, so add them to `.gitignore`.
-3. **On the grid** (a macOS runner, or a Linux runner for real-device suites), a setup step installs Kane CLI and logs in with your credentials and project. For mobile, it also installs the device tooling and boots the device. Then **each member runs as its own `kane-cli testmd run`**, headless, exactly as it would on your machine. A member with recordings replays them. A member without recordings is authored on the grid.
+3. **On the grid** (a Linux runner for web and real-device suites, a macOS runner for emulator and simulator suites), a setup step installs Kane CLI and logs in with your credentials and project. For mobile, it also installs the device tooling and boots the device. Then **each member runs as its own `kane-cli testmd run`**, headless, exactly as it would on your machine. A member with recordings replays them. A member without recordings is authored on the grid.
 4. **Back to you.** The job streams its progress and the dashboard link to your terminal. When it ends, the members' `output-<stem>/` recordings and the sealed evidence pack are downloaded into your project, and the pack is published to Test Manager. The suite summary and exit code match a local `testrun`.
 
 Allow some time beyond the tests themselves: about 15 seconds of setup for a web job, and a minute or more for a mobile job to boot the device and install the app. In CI, a wall-clock timeout of 10 minutes is a safe starting point.
@@ -78,7 +78,7 @@ job 24fc58b2-… dispatched → https://hyperexecute.lambdatest.com/hyperexecute
 
 ## Web suites on the grid
 
-A web suite needs nothing beyond the prerequisites. The grid runner has Chrome, and Kane CLI finds it and runs each member headless. Use the grid when your runner cannot have Chrome, when you want the suite off your laptop, or when you need more parallel capacity than one machine offers.
+A web suite needs nothing beyond the prerequisites. Each member opens a <BrandName /> grid browser from the Linux runner. Use the grid when your runner cannot have Chrome, when you want the suite off your laptop, or when you need more parallel capacity than one machine offers.
 
 ```bash
 kane-cli plugin install remote-execution
@@ -88,6 +88,21 @@ kane-cli testrun run --match '^tests/web/' --remote --parallel 4
 You get a normal `testrun` summary, plus two extra lines for the dispatch and the job link. A member that is authored on the grid returns its `output-<stem>/` recordings, so the next run, on the grid or on your machine, replays them. Commit those recordings as you would after a local run.
 
 Web tests and device tests cannot share a job (`mobile_remote_mixed`). Run them as two separate suites.
+
+### Web tests through a tunnel
+
+<Note>
+Requires the Kane CLI release after 0.10.17.
+</Note>
+
+If the app is on `localhost` or your private network, start LT on your machine with `--env ht-prod` and pass the same name:
+
+```bash
+LT --user "$LT_USERNAME" --key "$LT_ACCESS_KEY" --env ht-prod --tunnelName dev
+kane-cli testrun run --tags smoke --remote --tunnel-name dev --override-start-url http://localhost:3000
+```
+
+Every web member's browser goes through the tunnel. With a name, HyperExecute checks the tunnel before the job starts. If it isn't running, nothing is dispatched, and agents get a `remote_error` with code `tunnel_refused`. Keep LT and your machine up until the job ends. To see which tunnel every kind of run needs, see [Reaching Localhost or a Private App](https://www.testmuai.com/docs/kane-cli-tunnel).
 
 ## Choosing a grid device (emulator and simulator)
 
@@ -271,6 +286,7 @@ When you parse the stream of a dispatched run, keep reading after `testrun_done`
 - [Batch Runs (testrun)](https://www.testmuai.com/docs/kane-cli-testrun) for selection, preflight, flags and exit codes
 - [Mobile Testing](https://www.testmuai.com/docs/kane-cli-mobile) for setup on your own machine, or skip it with `--remote`
 - [Real Devices](https://www.testmuai.com/docs/kane-cli-mobile-real-device) for real Android and iOS devices, plans, live view and limits
+- [Reaching Localhost or a Private App](https://www.testmuai.com/docs/kane-cli-tunnel) for the LT tunnel each kind of run needs
 - [Writing test.md files](https://www.testmuai.com/docs/kane-cli-testmd#mobile-target) for `target:`, `app:`, `device_name:` and `os_version:`
 - [Evidence Packs](https://www.testmuai.com/docs/kane-cli-evidence) for what comes back and how to view it
 - [CI/CD](https://www.testmuai.com/docs/kane-cli-cicd) for pipeline patterns, including runners with no Chrome
