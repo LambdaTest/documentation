@@ -77,7 +77,8 @@
                     "group": "Batch Runs (testrun)",
                     "pages": [
                       "kane-cli-testrun",
-                      "kane-cli-remote-execution"
+                      "kane-cli-remote-execution",
+                      "kane-cli-tunnel"
                     ]
                   }
                 ]
