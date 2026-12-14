@@ -245,7 +245,7 @@ Use an explicit shell error policy, such as <code>set -euo pipefail</code> in Ba
 
 <code>rook run --json</code> produces one JSON document on stdout, not NDJSON; see [structured output](/support/docs/agent-assurance-command-reference/#structured-output-and-progress) for the other commands that do. The document includes <code>ok</code>, <code>run_id</code>, <code>halted</code>, and, when available, <code>report.totals</code>.
 
-A process exit code of zero is **not** an agent-quality gate: a halted run, or one whose only problems are Unable to Verify results, can still exit 0. Since 0.1.26, a run that finished with a failed scenario exits 2 and still writes its outcome document. Inspect its contents.
+A process exit code of zero is **not** an agent-quality gate: a run whose only problems are Unable to Verify results still exits 0, and so can a run that was interrupted (one Ctrl+C or SIGTERM). Since 0.1.26, a run that finished with a failed scenario exits 2 and still writes its outcome document. Since 0.1.31, a run that halted before it finished exits 1, 3, or 4 instead and also writes its outcome document, with <code>halted: true</code> and a <code>reason</code>; see [Exit Codes](/support/docs/agent-assurance-command-reference/#exit-codes). Inspect its contents.
 
 Save this as <code>check-rook-result.cjs</code> and run it after the command above:
 

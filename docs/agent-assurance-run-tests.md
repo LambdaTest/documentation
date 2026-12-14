@@ -263,7 +263,7 @@ Since 0.1.20, RCA is on by default: a run explains its failed and compromised cl
 
 The target may already have produced an external effect even when no response was recorded.
 
-Authentication revocation, controller failure, and exhausted budget also halt work. Rook does not silently resume a run after authentication returns.
+Authentication revocation, controller failure, and exhausted budget also halt work. Since 0.1.31, such a run exits <code>3</code>, <code>1</code>, or <code>4</code> respectively instead of <code>0</code>, and says why on stderr; a run you interrupt keeps the exit code of the scenarios that finished. Rook does not silently resume a run after authentication returns.
 
 ## Test Common Agent Types Deeply
 
