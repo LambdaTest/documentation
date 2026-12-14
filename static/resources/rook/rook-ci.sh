@@ -56,8 +56,9 @@ done <<< "${ROOK_ALLOW_RULES:-}"
 
 run_code=0
 rook "${run_args[@]}" --json > "$results/run.json" || run_code=$?
-# Exit 2: at least one scenario is Fail, whether or not the run halted. Read
-# that run's report below; the job still fails.
+# Exit 2: at least one scenario is Fail, in a run that finished or was
+# interrupted. Read that run's report below; the job still fails. A run that
+# halted for another reason exits 1, 3 or 4 and stops the job here.
 if test "$run_code" -ne 0 && test "$run_code" -ne 2; then
   echo "Rook command failed (exit $run_code); inspect stderr and retained evidence." >&2
   exit "$run_code"

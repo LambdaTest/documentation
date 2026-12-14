@@ -360,6 +360,7 @@ Open the [quickstart](/support/docs/agent-assurance-quickstart/) to sign in and 
 
 | Version | Change |
 |---|---|
+| 0.1.31 | A halted `rook run` exits `1`, `3` or `4` instead of `0`, so a pipeline that stayed green on such a run now fails. |
 | 0.1.30 | Rook reads only `rook.scenario.v1` scenario files. `rook generate` with nobody to ask needs `--total`. See the [upgrade checklist](#upgrade-to-0-1-30). |
 | 0.1.26 | The Windows `rook.exe` is signed by LambdaTest, Inc. |
 | 0.1.24 | Every method installs a standalone executable. npm delivers it as an optional `@testmuai/rook-<platform>` package. |

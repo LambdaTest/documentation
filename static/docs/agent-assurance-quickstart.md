@@ -173,7 +173,7 @@ jq '{ok, halted, executed: .report.totals.executed}' rook-run.json
 |---|---|
 | `0` | No scenario got Fail. Some may be Unable to Verify. |
 | `2` | A scenario got Fail: a test result, not a Rook error |
-| Any other | Rook could not run. Read `error` or `reason` in `rook-run.json`. |
+| Any other | Rook could not run, or the run halted part-way. Read `error` or `reason` in `rook-run.json`. |
 
 A build gate needs at least exit code `0`, `ok` `true` and `halted` `false` ([CI/CD gate](https://www.testmuai.com/support/docs/agent-assurance-ci-cd/#gate-on-completion-and-verdicts)). All codes and keys: [command reference](https://www.testmuai.com/support/docs/agent-assurance-command-reference/#exit-codes).
 
@@ -265,6 +265,7 @@ Anything else: [Troubleshooting](https://www.testmuai.com/support/docs/agent-ass
 
 | Version | Change |
 |---|---|
+| 0.1.31 | A run that halts part-way exits `1`, `3` or `4`, not `0`. |
 | 0.1.30 | `rook generate` with nobody to ask, or `--yes`, needs `--total`. |
 
 Full history: [changelog](https://github.com/LambdaTest/rook/blob/main/CHANGELOG.md).

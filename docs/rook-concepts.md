@@ -304,7 +304,7 @@ A fresh-session probe is a second session Rook opens inside one adversarial scen
 
 ### Halted run {#glossary-halted-run}
 
-A halted run is a run that Rook stopped early, between scenarios, with finished work saved. It can still exit `0`, so read `halted` in `rook run --json`.
+A halted run is a run that Rook stopped early, between scenarios, with finished work saved. It exits `1`, `3` or `4`; one stopped with Ctrl+C keeps `0` or `2`, so read `halted` in `rook run --json`.
 **Home:** [Why a run halted](/support/docs/agent-assurance-results-and-evidence/#why-a-run-halted)
 
 ### Harness {#glossary-harness}
@@ -466,6 +466,7 @@ The workspace is the folder you run Rook in, usually your repository root. Rook 
 
 | Version | Change |
 |---|---|
+| 0.1.31 | A halted run exits `1`, `3` or `4`, unless it was interrupted. |
 | 0.1.30 | Scenario files use the `rook.scenario.v1` format; `rook migrate` converts older files. |
 
 Full history: [CHANGELOG](https://github.com/LambdaTest/rook/blob/main/CHANGELOG.md).

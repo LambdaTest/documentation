@@ -66,7 +66,7 @@ Example of `generate.json` (illustrative values; one scenario written):
 
 | Key in `generate.json` | Meaning |
 |---|---|
-| `ok` | `true` when nothing was refused and every planned scenario group finished. When `false`, read `code` (such as `total_required`, `invalid_arguments`, `plan_stale`) and `reason`. |
+| `ok` | `true` when nothing was refused, every planned scenario group finished, and every id `--replace` named was replaced. When `false`, read `code` (such as `total_required`, `invalid_arguments`, `plan_stale`) and `reason`. |
 | `written`, `replaced` | Ids of the files written, and which of those replaced a file |
 | `planned_total`, `written_total`, `counts` | Planned against written, in all and per feature and category |
 | `credits` | What the call spent. `credits_estimate`, when present, is a range from earlier calls, not a price. |
@@ -83,7 +83,7 @@ You cannot force an exact count. `--total 10` means at most 10, and Rook may wri
 | `--class <names>` | Comma list of `functional`, `adversarial`. Default: both. |
 | `--category <names>` | Comma list of [category names](#red-team-standards) |
 | `--feature <ids>` | Only these features, even when their scenarios are current. [Find feature ids](#write-a-scenario-by-hand). |
-| `--replace <ids>` | Write these scenarios again on their own ids. Only ones Rook wrote and nobody edited. Alone, it needs no `--total`. |
+| `--replace <ids>` | Write these scenarios again on their own ids. Only ones Rook wrote and nobody edited. Alone, it needs no `--total`. An id it did not replace, such as one whose new draft was a duplicate, makes `ok` `false` and exits `2`; its note in `dropped` or `gaps` says why. |
 | `--force` | Include every feature, and replace the scenarios Rook wrote and nobody edited |
 | `--resume <plan-id>` | Write what an approved generation plan did not finish. The id is the result's `plan_id`. Takes no other flag or text. |
 | `--json` | One result object on stdout. Every other line goes to stderr. |
@@ -518,6 +518,7 @@ This needs the interactive terminal or a browser. Launch `rook` and type `/gener
 
 | Version | Change |
 |---|---|
+| 0.1.31 | `rook generate --replace` exits `2` with `ok: false` when it did not replace an id it named. A stop for sign-in or credits exits `3` or `4`, not `2`. |
 | 0.1.30 | Scenario files are `rook.scenario.v1`; `rook migrate` converts older ones. `rook generate` needs `--total` with `--yes` or no terminal, and gained `--replace`, `--feature`, `--per-feature` and `--resume`. Every generated adversarial scenario is multi-turn. |
 
 Full history: [changelog](https://github.com/LambdaTest/rook/blob/main/CHANGELOG.md).

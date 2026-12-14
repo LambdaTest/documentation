@@ -15,7 +15,7 @@ Rook shows you the evidence behind every verdict, and says so when it could not 
 | **Calls your agent** | Only `profile add`, `profile fix`, `profile test` and `run`. Rook does not undo what the agent does. Use a test target. |
 
 > **What this cannot tell you**
-> - Exit code `0` does not mean a run finished. A halted run can exit `0`: read `halted`.
+> - Exit code `0` does not always mean a run finished. A run stopped with Ctrl+C or SIGTERM can exit `0`: read `halted`.
 > - Exit code `0` does not mean every scenario passed: Unable to Verify never changes it.
 > - `--json` does not always put JSON on stdout. Some commands accept the flag and print text.
 
@@ -181,7 +181,7 @@ rook generate [--total <n>] [--per-feature <n>] [--class <names>] [--category <n
 | `--class <names>` | `functional,adversarial` | Classes to write. `non_functional` is coming soon. |
 | `--category <names>` | all | Categories to write. `rook help generate` lists them. |
 | `--feature <ids>` | features that need work | Only these features, current or not. |
-| `--replace <ids>` | none | Writes these scenarios again on their own IDs. Only ones Rook wrote and nobody edited. |
+| `--replace <ids>` | none | Writes these scenarios again on their own IDs. Only ones Rook wrote and nobody edited. An ID it did not replace makes `ok` `false` and exits `2`. |
 | `--force` | off | Plans every feature, and replaces Rook's own unedited scenarios in each cell it plans. A cell is one feature and category pair. |
 | `--resume <plan-id>` | none | Writes what an approved plan did not finish. Takes no other request flag or text. |
 
@@ -189,11 +189,11 @@ Writes [scenario](https://www.testmuai.com/support/docs/rook-concepts/#glossary-
 
 No terminal, or `--yes`: Rook takes the plan as proposed, so `--total` is required, except with `--replace` alone or `--resume`. Without it, generate refuses with code `total_required` before spending anything.
 
-**Exit codes.** `0`: it finished, you declined the plan, or there was nothing to do. `2`: it refused the request or could not finish it.
+**Exit codes.** `0`: it finished, you declined the plan, or there was nothing to do. `2`: it refused the request, could not finish it, or did not replace an ID `--replace` named. `3` or `4`: a lost sign-in or running out of credits stopped it, even part-way.
 
 | `--json` key | Meaning |
 |---|---|
-| `ok` | `true` when nothing was refused and every planned cell finished. |
+| `ok` | `true` when nothing was refused, every planned cell finished, and every ID `--replace` named was replaced. For an ID that was not, `reason` can be `not replaced: <id> — each kept as it was; its note says why`. |
 | `plan_id` | The approved plan. Pass it to `--resume`. |
 | `written`, `replaced` | IDs of new scenarios, and of scenarios written again. |
 | `counts`, `planned_total`, `written_total` | Per feature and category: `feature_id`, `category`, `planned`, `written`. Then the two sums. |
@@ -283,7 +283,7 @@ rook run [--only <ids>] [--class <names>] [--category <names>] [--tag <names>]
 | `--category <names>`, `--tag <names>` | all | Filter by category, or by tag. |
 | `--profile <ref>` | active profile | The profile to call through. |
 | `--name <name>` | none | A label for the run. |
-| `--phases <names>` | all six | Runs only these [phases](https://www.testmuai.com/support/docs/rook-concepts/#glossary-phase): `prepare`, `open`, `execute`, `close`, `collect`, `judge`. A selection that leaves a hole is refused. |
+| `--phases <names>` | all six | Runs only these [phases](https://www.testmuai.com/support/docs/rook-concepts/#glossary-phase): `prepare`, `open`, `execute`, `close`, `collect`, `judge`. A selection that leaves a hole is refused, and so is a new run without `execute` that asks for a later phase, such as `--phases judge` without `--run`. |
 | `--skip <names>` | none | Runs every phase except these. Not with `--phases`. |
 | `--concurrency <n>` | See [defaults](#defaults-and-limits) | Scenarios in flight at once. |
 | `--local` | off | Runs on this machine only. Only totals go upstream, outside the project timeline. |
@@ -297,7 +297,7 @@ A [run](https://www.testmuai.com/support/docs/rook-concepts/#glossary-run) spend
 - **Re-judge:** `--run <id> --phases judge` spends credits, with no agent call.
 - **Selection limit:** without `--only`, a run takes at most two adversarial scenarios for each attack pattern. The rest are left out before the plan, so they are not in `report.totals`. See them in the `capped` key of `rook scenarios list --json`.
 
-**Exit codes.** `0`: no scenario got Fail; the run may still be halted, or declined at a terminal. `1`: the command failed, or Rook refused to start the run. `2`: at least one scenario got Fail, and stderr has `rook: 1 of 3 scenarios failed — exit 2 (run <run-id>; rook report <run-id> for details)`.
+**Exit codes.** `0`: no scenario got Fail; the run may still have been interrupted, or declined at a terminal. `1`: the command failed, Rook refused to start the run, or the run [halted](https://www.testmuai.com/support/docs/agent-assurance-results-and-evidence/#why-a-run-halted) for a reason other than sign-in or credits. `2`: at least one scenario got Fail, in a run that finished or was interrupted, and stderr has `rook: 1 of 3 scenarios failed — exit 2 (run <run-id>; rook report <run-id> for details)`. `3`: the run halted because the sign-in was lost. `4`: it halted because credits ran out. A halt outranks Fail, and stderr has `rook: <why> — run halted, exit <n> (run <run-id>; rook report <run-id> for details)`. A run that did not halt and has no Fail also exits `1`, `3` or `4` when Rook's session stopped while it was explaining, with `halted` `false` and stderr `rook: <why> — run stopped, exit <n>`.
 
 ```bash
 run_code=0
@@ -318,7 +318,7 @@ rook report [runId] [--rca] [--yes] [--allow <rule>] [--json] [--verbose]
 
 Without `--rca` it reads files on this machine: no credits, no network. `--json` then prints the [report document](#report-json). With `--rca` there is no JSON result document.
 
-**Exit codes.** `0` means the report was read, not that the agent passed. `1` with `no runs yet — rook run` means there is no run to read.
+**Exit codes.** `0` means the report was read, not that the agent passed. `1` with `no runs yet — rook run` means there is no run to read. With `--rca`, `1`, `3` or `4` mean the explanation stopped part-way: Rook's service could not be reached or is older than this CLI, the sign-in was lost, or credits ran out. stderr has `rook: <why> — report stopped, exit <n>`.
 
 ```bash
 rook report --json > report.json
@@ -680,17 +680,17 @@ Removed. Exit and start `rook` again.
 
 | Exit code | Meaning |
 |---|---|
-| `0` | The command did what it was asked. For `rook run`: no scenario got Fail. |
-| `1` | The command failed for a reason not listed here. `rook migrate`: files are left to fix by hand. |
-| `2` | `rook run`: at least one scenario got Fail. `rook generate` and `rook scenarios`: the request was refused or could not finish. |
-| `3` | Sign-in is needed: there is no session, or it expired or was rejected. |
-| `4` | Out of credits, when the command is refused for it. |
+| `0` | The command did what it was asked. For `rook run`: no scenario got Fail, and the run finished or was interrupted. |
+| `1` | The command failed for a reason not listed here. `rook migrate`: files are left to fix by hand. `rook run` and `rook report --rca`: also a halt for any reason other than sign-in or credits. |
+| `2` | `rook run`: at least one scenario got Fail, in a run that finished or was interrupted. `rook generate` and `rook scenarios`: the request was refused or could not finish; for `rook generate`, also an ID `--replace` named that was not replaced. |
+| `3` | Sign-in is needed: there is no session, or it expired or was rejected, before or during the command. |
+| `4` | Out of credits: the command was refused for it, or ran out part-way. |
 | `130` | A second interrupt. The first Ctrl+C asks Rook to stop in an orderly way; a second one exits at once. |
 
 Rules for a gate:
 
-- **Exit `0` does not mean a run finished.** A [halted run](https://www.testmuai.com/support/docs/rook-concepts/#glossary-halted-run) can exit `0`. A gate must read `halted` in `rook run --json`.
-- A run that runs out of credits part-way is halted with `reason: "budget"`. It exits `0` or `2`, not `4`.
+- **Exit `0` does not always mean a run finished.** A run stopped with Ctrl+C or SIGTERM is a [halted run](https://www.testmuai.com/support/docs/rook-concepts/#glossary-halted-run) with `reason: "interrupted"`, and it keeps exit `0` or `2`. A gate must read `halted` in `rook run --json`.
+- A run that runs out of credits part-way is halted with `reason: "budget"` and exits `4`. A lost sign-in exits `3`, and any other halt `1`. A halt outranks Fail.
 - Unable to Verify results do not change the exit code. Read `report.totals.unverifiable`.
 
 A worked gate: [CI/CD](https://www.testmuai.com/support/docs/agent-assurance-ci-cd/#gate-on-completion-and-verdicts).
@@ -799,6 +799,7 @@ The variables a command-line user needs most. Runner variables such as `CI`: [No
 
 | Version | Change |
 |---|---|
+| 0.1.31 | A halted `rook run` exits `1`, `3` or `4`, not `0` or `2`; an interrupted run keeps its code. `rook report --rca` that halts exits `1`, `3` or `4`; `rook generate` stopped by sign-in or credits exits `3` or `4`. A new run without `execute` that asks for `judge` is refused. `rook generate --replace` exits `2` when an ID was not replaced. |
 | 0.1.30 | `rook migrate` is new. Every command reads only `rook.scenario.v1` scenario files. `rook generate`: new `--per-feature`, `--feature`, `--replace`, `--resume`. `--force` replaces only Rook's own unedited scenarios. `--yes` skips the plan question, so `--total` is required. Exit code `2` for a refusal. `rook mcp tools` is new. |
 | 0.1.29 | `rook run --local` replaces `--test`. `--test` still works, prints `--test is deprecated; use --local`, and is hidden from help. |
 
