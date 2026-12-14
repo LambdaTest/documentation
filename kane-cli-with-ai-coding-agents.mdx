@@ -30,7 +30,7 @@ The setup is the same in every builder, and it has three parts.
 | Agent | How Kane CLI plugs in |
 |-------|----------------------|
 | Claude Code | The skill, the kane-qe plugin or a `CLAUDE.md` block. See [Claude Code quickstart](https://www.testmuai.com/docs/kane-cli-claude-code) |
-| Codex CLI | `SKILL.md` in `~/.agents/skills/kane-cli/` or `.agents/skills/kane-cli/` |
+| Codex CLI | `SKILL.md` in `~/.agents/skills/kane-cli/` or `.agents/skills/kane-cli/`. Codex's default sandbox keeps network access off, so allow it first: see the [Codex quickstart](https://www.testmuai.com/docs/kane-cli-codex) |
 | Gemini CLI | `SKILL.md` in `~/.gemini/skills/kane-cli/` or `.gemini/skills/kane-cli/` |
 | Kiro | The Kane CLI Power, installed from Kiro's Powers panel |
 | Cursor, GitHub Copilot | The Kane CLI `AGENTS.md`, appended once to the `AGENTS.md` at your repo root |
