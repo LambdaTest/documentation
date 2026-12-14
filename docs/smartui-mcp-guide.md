@@ -78,7 +78,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "https://www.youtube.com/@TestMuAI"
       ]
     },
-    "dateModified": "2026-12-10T18:30:00+05:30"
+    "dateModified": "2026-12-14T12:00:00+05:30"
   }) }}
 />
 
@@ -86,13 +86,22 @@ The SmartUI MCP server, [`@lambdatest/smartui-mcp`](https://www.npmjs.com/packag
 
 The server runs on your machine. Screenshots and page data are downloaded and processed locally, and only the results are sent to the agent.
 
-:::info
-For claude.ai or ChatGPT, or where you cannot run Node.js, use the SmartUI tools of the hosted <BrandName /> MCP server instead: see [SmartUI MCP Tool](/support/docs/smartui-mcp-server/).
+:::info Two ways to use SmartUI from an AI agent
+This page covers the SmartUI MCP server, which runs on your machine and has 23 tools. The hosted <BrandName /> MCP Server also has 13 SmartUI tools, with nothing to install; see [SmartUI MCP Tool](/support/docs/smartui-mcp-server/).
+
+| | SmartUI tools in <BrandName /> MCP Server | SmartUI MCP server |
+|---|---|---|
+| Where it runs | Hosted by <BrandName />; nothing to install | On your machine, as the npm package [`@lambdatest/smartui-mcp`](https://www.npmjs.com/package/@lambdatest/smartui-mcp) |
+| Tools | 13 | 23 |
+| Works with | Any MCP client, including claude.ai and ChatGPT | Clients that can run a local command: Claude Code, Codex, Gemini CLI, Cursor, Claude Desktop |
+| Best for | Checking builds, CI pass or fail gates, approving or rejecting screenshots, uploading screenshots, merging baselines | Reviewing a build: what changed in each screenshot and why (page changes, image crops, history), ignore regions, approving or rejecting screenshots |
+
+Both use the same <BrandName /> username and access key, and you can add both to the same agent.
 :::
 
 ## Prerequisites
 
-- Node.js 22.23.4 or later, 24.22.1 or later, or 26.12.1 or later.
+- Node.js 22 (22.23.4 or later), 24 (24.22.1 or later) or 26 (26.12.1 or later).
 - Your <BrandName /> **Username** and **Access Key**, from your [profile](https://accounts.lambdatest.com/detail/profile).
 - An MCP client, such as Claude Code, Codex, Gemini CLI, Cursor, Windsurf or Claude Desktop.
 
@@ -167,13 +176,13 @@ These apps have no add command. Add the server to their MCP config file: `~/.cur
 
 ### Step 3: Check the connection
 
-Restart your agent and ask it to list your SmartUI projects. In Claude Code, `/mcp` lists `smartui` as connected.
+Restart your agent and ask it to check the SmartUI MCP setup. It reports whether your credentials are accepted, the write mode and whether your Node.js version is supported. In Claude Code, `/mcp` lists `smartui` as connected.
 
 To update the server later, run `npm install -g @lambdatest/smartui-mcp@latest` and restart your agent.
 
 ## Available Tools
 
-The SmartUI MCP server provides 22 tools.
+The SmartUI MCP server provides 23 tools. The 13 SmartUI tools of the hosted <BrandName /> MCP Server are listed in [SmartUI MCP Tool](/support/docs/smartui-mcp-server/#available-tools).
 
 | Tool | What it does | Access |
 |---|---|---|
@@ -193,9 +202,9 @@ The SmartUI MCP server provides 22 tools.
 | `smartui_submit_review_finding` | Records a verdict for a group of changes: bug, expected (with a reason) or dynamic. | Read-only, keeps review progress locally |
 | `smartui_finish_review` | Gives the outcome of a review (pass, fail, or needs a person) and the actions it proposes. | Read-only |
 | **Stop changes from being flagged again** | | |
-| `smartui_get_screenshot_regions` | Lists the ignore and select regions saved on a screenshot. | Read-only |
+| `smartui_get_screenshot_regions` | Lists the regions saved on a screenshot, with their type. | Read-only |
 | `smartui_propose_regions` | Proposes regions, with element selectors, that would stop a change from being flagged again. | Read-only |
-| `smartui_edit_region` | Adds or removes an ignore or select region on a screenshot. | Changes SmartUI |
+| `smartui_edit_region` | Adds or removes a region on a screenshot: ignore, select, ignore colors, layout or floating. A region drawn by coordinates can be saved on every browser at the same viewport. | Changes SmartUI |
 | **Visual AI** | | |
 | `smartui_get_ai_diff` | Reads the stored Visual AI description of a screenshot's changes. | Read-only |
 | `smartui_run_ai_diff` | Asks Visual AI to describe a screenshot's changes. | Changes SmartUI, can spend AI credits |
@@ -204,8 +213,23 @@ The SmartUI MCP server provides 22 tools.
 | `smartui_set_screenshot_status` | Approves or rejects screenshots, or approves them and moves them to the baseline. | Changes SmartUI |
 | **Set up and housekeeping** | | |
 | `smartui_get_setup_guide` | Gives the steps to add SmartUI screenshots to Playwright, Selenium, Cypress, Puppeteer or WebdriverIO tests, or to a list of URLs. | Read-only |
+| `smartui_check_setup` | Checks that the server is set up: credentials, environment, write mode and Node.js version, with what to fix. | Read-only |
 | `smartui_create_project` | Creates a SmartUI project. | Changes SmartUI |
 | `smartui_clean_local_files` | Deletes the crops, downloads and finished reviews the server keeps on your machine. | Local files only |
+
+### Region types
+
+`smartui_edit_region` adds the same region types as the SmartUI dashboard:
+
+| Type | What it does inside the region |
+|---|---|
+| `ignore` | Changes are not compared. |
+| `select` | Only changes inside select regions are compared. |
+| `ignore_colors` | Color changes that keep the same light and dark pattern are not flagged. A change from light to dark, or a change that alters the shapes, still is. |
+| `layout` | Only the structure is compared: elements added, removed or moved. For screenshots captured with their page structure, such as web pages and PDFs. |
+| `floating` | The content may move by a number of pixels you choose without being flagged. |
+
+`ignore_colors`, `layout` and `floating` regions take effect in builds compared with Smart Ignore. In a build compared pixel by pixel they are saved, and the server tells you they change nothing in that build.
 
 ## Changes to Your Account
 
@@ -233,6 +257,7 @@ Once the server is connected, ask in plain language:
 - "Review build `<build name>` and tell me which changes are expected."
 - "Has the banner text on the Home screenshot changed in earlier builds too?"
 - "The time on the Account page changes on every run. Stop it from failing my builds."
+- "Ignore color changes on the Sign in button in every browser."
 - "Approve the screenshots in that build whose changes are expected."
 - "Set up SmartUI screenshots for my Playwright tests in a new project called `demo-shop`."
 
@@ -289,7 +314,7 @@ Your username and access key are sent only to the SmartUI API, over HTTPS.
 
 | Problem | What to do |
 |---|---|
-| Tools return a setup error about credentials | Run the add command again with both `LT_USERNAME` and `LT_ACCESS_KEY`, then restart your agent. |
+| Tools return a setup error about credentials | Ask your agent to check the SmartUI MCP setup; it says what is missing or refused. Then run the add command again with both `LT_USERNAME` and `LT_ACCESS_KEY`, and restart your agent. |
 | `npm install -g` fails with a permission error | Use Node.js from a version manager such as nvm, or from Homebrew, rather than `sudo`. |
 | npm prints an `EBADENGINE` warning | Your Node.js is older than the versions in [Prerequisites](#prerequisites). Update it. |
 | The agent does not see the `smartui` tools | Restart the agent. Then run `smartui-mcp` in a terminal: it prints a `started` line and waits. Press Ctrl+C to stop it. |
