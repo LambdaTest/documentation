@@ -28,6 +28,7 @@ const SECTIONS = [
   [/^(analytics-|insights-|test-intelligence-)/, 'Analytics', 'analytics-overview'],
   [/^appium-|^smart-heal-appium$/, 'Appium', 'getting-started-with-appium-testing'],
   [/^(agent-assurance-|rook-)/, 'Agent Assurance', 'agent-assurance-overview'],
+  [/^embody-/, 'TestMu Embody', 'embody-overview'],
   [/^playwright-|-with-playwright$/, 'Playwright', 'playwright-testing'],
   [/^selenium-|-with-selenium-/, 'Selenium', 'getting-started-with-selenium-4'],
   [/^browser-cloud-/, 'Browser Cloud', 'what-is-browser-cloud'],
