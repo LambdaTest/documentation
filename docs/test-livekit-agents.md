@@ -118,3 +118,4 @@ Common failure modes to watch for:
 
 - [Phone agent testing](/support/docs/phone-agent/)
 - [Voice agent testing](/support/docs/voice-agent/)
+- [LiveKit Agents: how the framework works and how to test an agent](https://www.testmuai.com/blog/livekit-agent-testing/)

@@ -122,7 +122,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "text": "mvn test"
       }
     ],
-    "dateModified": "2026-09-09T19:10:37+05:30"
+    "dateModified": "2026-12-14T12:00:00+05:30"
   }) }}
 />
 
@@ -168,6 +168,8 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 />
 
 This document walks you through the process of evaluating the accessibility of your website through the execution of automated tests using <BrandName />'s Accessibility Tool.
+
+Each scan runs the axe-core accessibility rules, and every finding in the report carries its axe-core rule ID, the same ID you pass to [exclude a rule](/support/docs/accessibility-web-automation-rule-exclusion/) from later scans.
 
 > Compatible only with Chrome and Edge browser versions >= 90.
 
