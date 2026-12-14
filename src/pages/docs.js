@@ -106,7 +106,7 @@ function Section({ icon, title, tag, blurb, children, id }) {
 // Product lines in the order they appear below, used to build the ToC.
 // Keep this list in sync with the <Section> titles in the catalog.
 const SECTION_NAV = [
-  'KaneAI', 'Kane CLI', 'Agent Testing', 'Agent Assurance', 'Test Manager', 'SmartUI',
+  'KaneAI', 'Kane CLI', 'Agent Testing', 'Agent Assurance', 'TestMu Embody', 'Test Manager', 'SmartUI',
   'HyperExecute', 'Performance Testing', 'Accessibility Testing', 'Web Scanner',
   'Web Automation', 'App Automation', 'Insights', 'Real Time', 'Real Device',
   'Integrations', 'Localhost Testing', 'Settings and Security', 'Other Docs',
@@ -236,6 +236,20 @@ export default function Home() {
             <Card href="/support/docs/rook-architecture/" title="Rook Architecture" desc="How Rook works under hood" />
             <Card href="/support/docs/rook-profiles-and-hooks/" title="Profiles, Phases & Hooks" desc="Configure profiles, phases, and hooks" />
             <Card href="/support/docs/agent-assurance-command-reference/" title="Command Reference" desc="Full Rook command reference" />
+          </Section>
+
+          <Section icon={{ light: 'browserCloud-light-icon.svg', dark: 'browserCloud-dark-icon.svg' }} title="TestMu Embody" blurb="Give your AI agent its own machine: emulators, simulators, Mac, Linux and real phones." tag="NEW">
+            <Card href="/support/docs/embody-overview/" title="Overview" desc="What TestMu Embody is and how it works" />
+            <Card href="/support/docs/embody-quickstart/" title="Quick Start" desc="Connect your agent and lease a machine" />
+            <Card href="/support/docs/embody-use-cases/" title="Use Cases" desc="Build, test, debug and operate with agents" />
+            <Card href="/support/docs/embody-leases-controls/" title="Leases, Look, Act and Wait" desc="How leases and machine controls work" />
+            <Card href="/support/docs/embody-credits-plans/" title="Credits and Plans" desc="Rates, plans and how credits run" />
+            <Card href="/support/docs/embody-security-data/" title="Security and Data" desc="Fair use, and what is kept or wiped" />
+            <Card href="/support/docs/embody-client-setup/" title="Client Setup" desc="Connect Claude Code, Cursor, VS Code and more" />
+            <Card href="/support/docs/embody-agent-instructions/" title="Instructions for Agents" desc="Skills, prompts and rules for agents" />
+            <Card href="/support/docs/embody-tools/" title="Tools" desc="Every tool an agent can call" />
+            <Card href="/support/docs/embody-errors-limits/" title="Errors and Limits" desc="Error codes and platform limits" />
+            <Card href="/support/docs/embody-faqs/" title="FAQs" desc="Common questions and product comparison" />
           </Section>
 
           <Section icon={{ light: 'testManager-light.svg', dark: 'testManager-dark.svg' }} title="Test Manager" blurb="Plan, organize, and run manual and automated tests in one workspace.">
