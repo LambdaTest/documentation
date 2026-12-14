@@ -119,7 +119,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 2,
           "name": "Step 2: Configure the Test Execution URL",
-          "text": "In the Run on HyperExecute side drawer, locate the new field labeled Replace Test Execution URL. Enter the Pattern URL (your original URL used in the tests) and Replacement URL (URL of different environment you want to test) in the text field. You can add multiple URLs for all web tests in the run to execute in different environments",
+          "text": "If the Replace Test Execution URL option is available to you, find it in the Run on HyperExecute side drawer. Enter the Pattern URL (the original URL used in your tests) and Replacement URL (the URL of the environment you want to test). You can add multiple URL replacements for desktop web tests authored in the Classic experience.",
           "url": "https://www.testmuai.com/support/docs/kaneai-dynamic-url-replacement/#step-2-configure-the-test-execution-url"
         },
         {
@@ -133,9 +133,16 @@ import VerifiedTag from '@site/src/component/verifiedTag';
     }
   ]) }}
 />
-As a QA Engineer, you may need to run test cases on different environments (e.g., staging, production) without altering your test scripts. With Dynamic URL Replacement you can execute the same test cases across multiple environments without modifying the test scripts, ensuring seamless execution across different environments.
 
-> This feature is applicable only for Web Tests
+:::warning[Deprecation notice]
+
+Starting **15 December 2026**, we’ll phase out Dynamic URL Replacement. As the change rolls out, customers will no longer see the **Replace Test Execution URL** option in the **Run on HyperExecute** drawer.
+
+Dynamic URL Replacement applies only to **desktop web tests authored in the Classic experience**.
+
+:::
+
+As a QA Engineer, you may need to run test cases on different environments (e.g., staging, production) without altering your test scripts. With Dynamic URL Replacement you can execute the same test cases across multiple environments without modifying the test scripts, ensuring seamless execution across different environments.
 
 ## Prerequisites
 You must have [created a test run for KaneAI Generated Tests](/support/docs/kaneai-hyperexecute-test-run-execution/).
@@ -151,10 +158,10 @@ You must have [created a test run for KaneAI Generated Tests](/support/docs/kane
 <img loading="lazy" src={require('../assets/images/kane-ai/features/dynamic-url-replacement/1.png').default} alt="Image" className="doc_img"/>
 
 ### Step 2: Configure the Test Execution URL
-- In the Run on HyperExecute side drawer, locate the new field labeled **Replace Test Execution URL**.
+- If the **Replace Test Execution URL** option is available to you, find it in the **Run on HyperExecute** side drawer.
 - Enter the **Pattern URL** (your original URL used in the tests) and **Replacement URL** (URL of different environment you want to test) in the text field.
 
-> You can add multiple URLs for all web tests in the run to execute in different environments
+> You can add multiple URL replacements for desktop web tests authored in the Classic experience.
 
 ### Step 3: Execute the Test Run
 - If the **Replace Test Execution URL** field is filled, the entered URL will override the default (Pattern) URL during execution.
@@ -211,16 +218,6 @@ The following JSON payload demonstrates how to use the API to configure Dynamic 
   "accessibility": false
 }
 ```
-
-### Parameters Explained
-| Parameter | Description |
-|-----------|-------------|
-| `test_run_id` | The unique identifier for the test run. |
-| `concurrency` | (Optional) Number of parallel executions. Default is 1. |
-| `title` | (Optional) A unique name for the build. |
-| `region` | The region where the tests will be executed (e.g., eastus, centralindia). |
-| `replaced_url` |  An array of objects containing `pattern_url` and `replacement_url` |
-| `accessibility` | (Optional) Enable or disable accessibility testing. |
 
 ### Example cURL Command
 Here’s an example cURL command to trigger a test run with Dynamic URL Replacement:
