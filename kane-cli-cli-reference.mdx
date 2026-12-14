@@ -398,8 +398,8 @@ kane-cli feedback \
 | Code | Meaning |
 |------|---------|
 | `0` | Run passed |
-| `1` | Run failed (agent reached an unrecoverable failure, or the upload failed) |
-| `2` | Error (auth, TMS credential exchange, configuration, Chrome, unknown subcommand, or unhandled exception) |
+| `1` | Run did not pass, ended with no result, or the upload failed |
+| `2` | Error (sign-in, TMS credential exchange, configuration, no start URL, Chrome, network, an unknown subcommand, or an unhandled error). There may be no `run_end` line |
 | `3` | Run was cancelled or hit the `--timeout` |
 
 Under `--analyzer-only`, exit `0` means all conditions were judged, **not** that all are true. Exit `1` means a result was missing, and `3` means cancelled. An unresolved-variable warning does not change the exit code.
@@ -500,6 +500,21 @@ For `generate` and the assurance commands, see [Generate workflow](https://www.t
 | `code_export.skip_validation` | `true` | TUI menu or `--skip-code-validation` flag |
 
 Settings are stored at `~/.testmuai/kaneai/tui-config.json`. See [Configuration](https://www.testmuai.com/docs/kane-cli-configuration) for details.
+
+---
+
+## Environment Variables
+
+### `KANE_CLI_USER_AGENT`
+
+Sets the name Kane CLI uses to identify the tool or agent that launched it. It is sent as the `host_agent` field in CLI telemetry.
+
+- **Normalization:** the value is lowercased, every character outside `a-z`, `0-9`, `_` and `-` becomes `-`, and the result is cut to 40 characters. For example, `My Agent/2` becomes `my-agent-2`.
+- **When unset or blank:** Kane CLI detects the host from the environment, in this order: `claude-code` (`CLAUDECODE=1` or `CLAUDE_CODE_ENTRYPOINT` set), `cursor` (`CURSOR_TRACE_ID` set or `TERM_PROGRAM=cursor`), `vscode` (`TERM_PROGRAM=vscode` or `VSCODE_PID` set), `ci` (`CI`, `GITHUB_ACTIONS`, `GITLAB_CI`, `CIRCLECI` or `BUILDKITE` set to `true`), otherwise `unknown`.
+
+```bash
+KANE_CLI_USER_AGENT=my-agent kane-cli run "Open the homepage" --agent
+```
 
 ---
 

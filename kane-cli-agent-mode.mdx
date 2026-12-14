@@ -150,8 +150,8 @@ Kane CLI checks every `{{name}}` in the objective before the run starts. If a na
 | Code | Meaning |
 |------|---------|
 | `0` | The run passed |
-| `1` | The run went ahead and did not pass, or the upload failed. Read the failing step's `remark` and the evidence pack to tell a product bug from a test problem |
-| `2` | The run did not start, and no credits were used: sign-in, configuration, no start URL, Chrome, network, or an unknown subcommand. There may be no `run_end` line |
+| `1` | The run went ahead and did not pass, ended with no result, or the upload failed. Read the failing step's `remark` and the evidence pack to tell a product bug from a test problem |
+| `2` | Error, usually before the run starts (a run refused before it starts uses no credits): sign-in, TMS credential exchange, configuration, no start URL, Chrome, network, an unknown subcommand, or an unhandled error. There may be no `run_end` line |
 | `3` | The run was canceled or hit `--timeout` |
 
 `testmd run`, `testrun run`, `generate`, and the assurance commands have their own exit codes. See [CLI Reference: Exit Codes](https://www.testmuai.com/docs/kane-cli-cli-reference#exit-codes).

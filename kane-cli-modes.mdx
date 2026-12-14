@@ -269,8 +269,8 @@ When stdin is not a TTY, Kane CLI automatically switches to plain NDJSON mode (t
 | Exit Code | Meaning |
 |-----------|---------|
 | `0` | Run passed |
-| `1` | Run failed (agent reached an unrecoverable failure, or the upload failed) |
-| `2` | Error (auth, TMS credential exchange, configuration, Chrome, unknown subcommand, or unhandled exception) |
+| `1` | Run did not pass, ended with no result, or the upload failed |
+| `2` | Error (sign-in, TMS credential exchange, configuration, no start URL, Chrome, network, an unknown subcommand, or an unhandled error). There may be no `run_end` line |
 | `3` | Run was cancelled or hit the `--timeout` |
 
 Use these codes to gate downstream CI steps.

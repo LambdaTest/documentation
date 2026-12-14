@@ -21,7 +21,7 @@ Open the raw file as AGENTS.md, CLAUDE.md, or GEMINI.md from [testmuai.com/kane-
 
 ## Short Version: The End-to-End Testing Block
 
-If you only want your agent to use Kane CLI for end-to-end, regression and smoke testing, add this short block to `CLAUDE.md` or `AGENTS.md` at the root of your repository. It is the same block the Kane CLI skill adds when you ask it to.
+If you only want your agent to use Kane CLI for end-to-end, regression and smoke testing, add this short block to `AGENTS.md` at the root of your repository. For Claude Code, see the [Claude Code quickstart](https://www.testmuai.com/docs/kane-cli-claude-code), which has the same block for `CLAUDE.md`. It is the same block the Kane CLI skill adds when you ask it to.
 
 ```markdown
 <!-- kane-cli:start -->
@@ -59,19 +59,7 @@ curl -fsSL https://www.testmuai.com/kane-cli-agent/AGENTS.md >> AGENTS.md
   </Tab>
   <Tab title="CLAUDE.md">
 
-Read by Claude Code.
-
-```bash
-curl -fsSL https://www.testmuai.com/kane-cli-agent/AGENTS.md >> CLAUDE.md
-```
-
-If your repository already has an `AGENTS.md` with the Kane CLI section, add one line to `CLAUDE.md` instead, so you keep a single copy:
-
-```markdown
-@AGENTS.md
-```
-
-To use it in every project, append it to `~/.claude/CLAUDE.md`.
+Read by Claude Code. Append the same file to `CLAUDE.md`, or import an existing `AGENTS.md` with one line. The steps, and how to choose between this, the skill and the kane-qe plugin, are on the [Claude Code quickstart](https://www.testmuai.com/docs/kane-cli-claude-code).
 
   </Tab>
   <Tab title="GEMINI.md">
@@ -134,7 +122,7 @@ Both teach the agent the same commands. Choose by the agent you use and how much
 | Context | Always loaded, about 200 lines | Short core file, references loaded only when a task needs them |
 | Extras | None | Ready check, result cards, first-run tour, saved preferences, live status strip in Claude Code |
 
-You can use both. See [Skills](https://www.testmuai.com/docs/kane-cli-skills) for the skill.
+You can use both. See [Skills](https://www.testmuai.com/docs/kane-cli-skills) for the skill, and [Claude Code quickstart](https://www.testmuai.com/docs/kane-cli-claude-code) for Claude Code.
 
 ---
 

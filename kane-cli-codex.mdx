@@ -1,0 +1,151 @@
+---
+canonical: "https://www.testmuai.com/docs/kane-cli-codex"
+title: "Kane CLI with Codex: Quickstart"
+sidebarTitle: "OpenAI Codex"
+description: "Set up Kane CLI with OpenAI Codex in 5 steps: install, sign in, add the skill or AGENTS.md, run a real-browser test and act on exit codes 0-3."
+keywords: ['kane cli codex', 'openai codex', 'codex cli', 'codex agents.md', 'kane cli agents.md', 'kaneai', 'testmu ai', 'ai coding agent browser testing']
+"og:description": "Set up Kane CLI with OpenAI Codex in 5 steps: install, sign in, add the skill or AGENTS.md, run a real-browser test and act on exit codes 0-3."
+---
+
+import { KaneCliCta } from "/snippets/KaneCliCta.mdx";
+
+Kane CLI gives OpenAI Codex a real browser to test its own changes. Install the CLI, sign in once, allow network access in Codex's sandbox, and add the Kane CLI skill or the `AGENTS.md` block below. Codex then runs `kane-cli run "<objective>" --agent` and acts on the exit code: `0` passed, `1` failed, `2` error (auth, setup, network or infra), `3` timeout or cancelled. To read this page as Markdown, add `.md` to its URL.
+
+## Prerequisites
+
+- Codex CLI installed and working in your repository.
+- Google Chrome on the machine that runs Codex. Kane CLI launches it as the automation browser. The Homebrew install adds it for you.
+
+## 1. Install Kane CLI
+
+Install with npm (Node.js 18 or higher) or Homebrew, then confirm the version. See [Installation](https://www.testmuai.com/docs/kane-cli-installation).
+
+```bash
+npm install -g @testmuai/kane-cli
+# or, on macOS and Linux:
+brew install LambdaTest/kane/kane-cli
+
+kane-cli --version
+```
+
+## 2. Sign in once, yourself
+
+Sign in on your own terminal, then confirm who you are signed in as. See [Authentication](https://www.testmuai.com/docs/kane-cli-authentication).
+
+```bash
+kane-cli login --oauth
+kane-cli whoami
+```
+
+In CI, where a browser sign-in is not possible, use basic auth with both values read from your secret store:
+
+```bash
+kane-cli login --username "$LT_USERNAME" --access-key "$LT_ACCESS_KEY"
+```
+
+Never paste credentials into the Codex chat.
+
+## 3. Give Codex the instructions: skill or AGENTS.md
+
+Pick one, at one scope. Both teach Codex the same commands. See [AGENTS.md or the Kane CLI Skill](https://www.testmuai.com/docs/kane-cli-agents-md#agentsmd-or-the-kane-cli-skill).
+
+**Option A: the skill (user scope).** `npx @testmuai/kane-cli-skill` installs the skill globally, to `~/.agents/skills/kane-cli/`, the folder Codex CLI reads. For repository scope, copy the skill to `.agents/skills/kane-cli/` instead, commit it, and remove the global copy so only one is left. See [Skills](https://www.testmuai.com/docs/kane-cli-skills).
+
+{/* Verified 14 Dec 2026 against the Codex skills docs (learn.chatgpt.com/docs/build-skills): Codex scans .agents/skills from the working directory up to the repository root and from $HOME/.agents/skills; same-name skills are not merged and both can appear in the skill selector. Keeping one scope is therefore correct. */}
+
+**Option B: an AGENTS.md block (repository scope).** Paste this block into your repository's `AGENTS.md`. Paste the block only. Do not append a whole instruction file: Codex shares one size budget across every instruction file it loads, including your own global and nested `AGENTS.md` files.
+
+```markdown
+## Browser verification with Kane CLI
+
+When the user asks for a real-browser check, use kane-cli as follows.
+
+- Run: `kane-cli run "<objective in plain English>" --agent` (add `--headless` in CI).
+- Output is NDJSON; the last line is `run_end` with `status`, `summary` and `test_url`.
+- Read the exit code first: 0 passed, 1 failed, 2 error (auth, setup, network, infra), 3 timeout or cancelled.
+- A run refused before it starts can exit 2 with no `run_end` line.
+- Exit 1: read `summary`, fix the code, run again.
+- Exit 2: report it as an error, not "test failed"; run `kane-cli whoami`.
+- Exit 3: re-run with `--timeout <seconds>`.
+- Never ask the user to paste credentials into chat; they sign in with `kane-cli login`.
+- Docs: https://www.testmuai.com/docs/kane-cli-agent-mode.md
+```
+
+For the full instruction file, see [AGENTS.md](https://www.testmuai.com/docs/kane-cli-agents-md).
+
+## 4. Let Kane CLI reach the network
+
+Codex runs commands in a sandbox. In the default `workspace-write` mode, network access is off, and Kane CLI needs the network to reach TestMu AI and your app. Without it, `kane-cli` exits with code `2`. Check the current Codex docs for the exact setting, then allow network access for the sandbox. For example, in `~/.codex/config.toml`:
+
+{/* Verified 14 Dec 2026 against the Codex config reference (developers.openai.com/codex/config-reference) and the security docs (learn.chatgpt.com/docs/agent-approvals-security): the default workspace-write sandbox keeps network off, `sandbox_workspace_write.network_access` is the key, and `-c 'sandbox_workspace_write.network_access=true'` is the one-session form. The writable-root question is covered by the note below the config example. */}
+
+```toml
+[sandbox_workspace_write]
+network_access = true
+```
+
+For a single session, Codex accepts the same setting as a flag: `codex -c 'sandbox_workspace_write.network_access=true'`. Both come from the Codex documentation and are not verified here, so check the current Codex docs for the exact setting. See [Codex security](https://learn.chatgpt.com/docs/security).
+
+Kane CLI also stores its settings, sign-in profiles and Chrome profiles under `~/.testmuai/kaneai/`, outside the default `workspace-write` writable folders. If a run fails when it writes there, add that folder as a writable root with `sandbox_workspace_write.writable_roots`, using the absolute path of your home folder:
+
+```toml
+[sandbox_workspace_write]
+network_access = true
+writable_roots = ["/home/you/.testmuai"]
+```
+
+{/* Tested 14 Dec 2026 with Kane CLI 0.10.17 in an isolated home folder (no credentials): the CLI writes only under ~/.testmuai/kaneai/ (tls, assurance, tui-config.json), creates missing parent folders itself, and if that folder cannot be created it logs '[config] Failed to save config: EPERM' to stderr and carries on. So a sandbox that cannot write ~/.testmuai will print that warning; whether a signed-in run also needs that folder (credentials, recordings, sessions) is not tested. TODO-verify (DevRel): confirm on a clean-VM Codex run, and whether Codex expands ~ in writable_roots. */}
+
+## 5. Ask for verification in the task
+
+Open Codex in the repository and ask for a check that needs a browser:
+
+```text
+Add the coupon field to checkout, then verify it with kane-cli in a real browser before you finish.
+```
+
+It works when Codex runs `kane-cli run ... --agent`, reads the final `run_end` event and the exit code, and reports a pass or fail with a link to the result. Exit code `0` means the run passed.
+
+## What Codex reads back
+
+| Signal | Meaning | Codex should |
+| --- | --- | --- |
+| Exit `0`, or `run_end.status` passed | Every acceptance criterion held | Finish, and paste `test_url` in the pull request |
+| Exit `1` | A check failed, including a start URL that did not load | Read `summary`, fix the code, run again |
+| Exit `2` | The run did not start, and no credits were used: sign-in, setup, sandbox network or Chrome. May have no `run_end` line | Check the exit code first. Report an error, not a test failure. Run `kane-cli whoami` and `kane-cli balance` |
+| Exit `3` | Timeout or cancelled | Re-run with `--timeout <seconds>` |
+
+{/* Verified 14 Dec 2026: kane-cli-agent-mode.mdx and the live /kane-cli-agent/AGENTS.md both say exit 2 means the run did not start and no credits were used; AGENTS.md also lists kane-cli balance in the readiness check. */}
+
+See [Exit Codes](https://www.testmuai.com/docs/kane-cli-modes#exit-codes) and [Agent Mode](https://www.testmuai.com/docs/kane-cli-agent-mode) for every field.
+
+## FAQ
+
+**Why does Kane CLI exit with code 2 inside Codex?**
+
+Exit `2` is an error before or outside the test. The most common cause inside Codex is the sandbox: with network access off, `kane-cli` cannot reach TestMu AI or your app. Allow network access (step 4), then check `kane-cli whoami` and that Chrome is installed. See [CLI exits with code 2 and no output](https://www.testmuai.com/docs/kane-cli-troubleshooting#cli-exits-with-code-2-and-no-output).
+
+**Should I use the skill or the AGENTS.md block?**
+
+Use the `AGENTS.md` block when you want the instructions committed to the repository and reviewed in a pull request, with nothing to install. Use the skill when you want it available in every repository on your machine. Use one scope only, not both.
+
+**What does a run cost?**
+
+See [TestMu AI pricing](https://www.testmuai.com/pricing/) for current plans and limits.
+
+**Is Kane CLI open source?**
+
+No. The GitHub repo with docs, skills and the installer is Apache-2.0; Kane CLI is a TestMu AI product.
+
+## Next steps
+
+- [Skills](https://www.testmuai.com/docs/kane-cli-skills): install the Kane CLI skill for Codex CLI
+- [AI Coding Agents](https://www.testmuai.com/docs/kane-cli-with-ai-coding-agents): setup for other agents
+- [Error Codes](https://www.testmuai.com/docs/kane-cli-error-codes): what each exit code and `result_code` means
+- [Kane CLI CI/CD](https://www.testmuai.com/docs/kane-cli-cicd): gate pull requests on the exit code
+- [Kane CLI for coding agents](https://www.testmuai.com/kane-cli/agents/): the exit-code contract and what the agent gets back
+- [Gate a pull request in CI](https://www.testmuai.com/kane-cli/agents/gate-ci/) and [save a verified run as a test](https://www.testmuai.com/kane-cli/agents/save-a-test/)
+- [Codex skills guide](https://www.testmuai.com/blog/codex-skills/): background on how Codex skills work
+- [Codex skills](https://learn.chatgpt.com/docs/build-skills) and [Codex security](https://learn.chatgpt.com/docs/security): the vendor docs
+
+<KaneCliCta />

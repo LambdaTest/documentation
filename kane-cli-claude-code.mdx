@@ -1,0 +1,192 @@
+---
+canonical: "https://www.testmuai.com/docs/kane-cli-claude-code"
+title: "Kane CLI with Claude Code: Quickstart"
+sidebarTitle: "Claude Code"
+description: "Set up Kane CLI in Claude Code: install it, add the kane-qe plugin, the skill or a CLAUDE.md block, and let Claude test its changes in a real browser before it ends."
+keywords: ['kane cli claude code', 'claude code browser testing', 'kane-qe', 'claude code skill', 'claude.md', 'kane cli', 'kaneai', 'testmu ai']
+"og:description": "Set up Kane CLI in Claude Code: install it, add the kane-qe plugin, the skill or a CLAUDE.md block, and let Claude test its changes in a real browser before it ends."
+---
+
+import { KaneCliCta } from "/snippets/KaneCliCta.mdx";
+
+Kane CLI lets Claude Code test what it just built in a real browser. Install the CLI, sign in, then add one of three things: the kane-qe plugin, the Kane CLI skill or a `CLAUDE.md` block. Claude runs `kane-cli run "<objective>" --agent` and acts on the exit code.
+
+## Prerequisites
+
+- Claude Code, in the terminal or the desktop app.
+- Google Chrome on the machine that runs Claude Code. Kane CLI launches it as the automation browser.
+- A TestMu AI account. See [Authentication](https://www.testmuai.com/docs/kane-cli-authentication).
+
+## Step 1: Install Kane CLI and Sign In
+
+Install Kane CLI and confirm the version. See [Installation](https://www.testmuai.com/docs/kane-cli-installation).
+
+```bash
+npm install -g @testmuai/kane-cli
+kane-cli --version
+```
+
+Sign in yourself, once, then confirm who you are signed in as. See [Authentication](https://www.testmuai.com/docs/kane-cli-authentication) for basic auth and profiles.
+
+```bash
+kane-cli login --oauth
+kane-cli whoami
+```
+
+On a CI runner, or anywhere no browser window can open, use Basic Auth with both values read from a secret store:
+
+```bash
+kane-cli login --username "$LT_USERNAME" --access-key "$LT_ACCESS_KEY"
+```
+
+Never paste your access key into the Claude Code chat.
+
+## Step 2: Pick One Way to Teach Claude
+
+Pick **one** of the three. The table says which fits you.
+
+| | kane-qe plugin | Kane CLI skill | CLAUDE.md block |
+|---|---|---|---|
+| What it does | Shows what `kane-cli` runs are doing: a live band above the prompt, result cards, a pane for steps, assurance and history, and an optional prompt to test each change | Teaches Claude when and how to run `kane-cli`, with a ready check and result cards | Gives Claude short end-to-end testing instructions in your repository |
+| Lives in | Claude Code plugins | `~/.claude/skills/kane-cli/` or `.claude/skills/kane-cli/` | Your repository |
+| Pick it when | You want to watch runs, see failures and track coverage | You want the default, fullest setup for Claude to run `kane-cli` | You want a small, always-loaded instruction that teammates and CI get from git |
+
+The block is the lightest option. For the full instruction file that also covers reading results and saving tests that replay, see [AGENTS.md](https://www.testmuai.com/docs/kane-cli-agents-md).
+
+### Option A: the kane-qe plugin
+
+Inside Claude Code:
+
+```text
+/plugin install kane-qe --marketplace LambdaTest/kane-claude-plugin
+```
+
+Or from a terminal:
+
+```bash
+claude plugin marketplace add LambdaTest/kane-claude-plugin
+claude plugin install kane-qe@lambdatest
+```
+
+Then run `/reload-plugins` or start a new session. The band appears above the prompt. By default (`offer`), the band offers **Test this change** after Claude edits code. Turn on `/kane auto` for the session and, when a turn ends with untested changes, Claude is asked once to test them, with the changed files and the saved tests that match. `/kane ask` goes back to the offer and `/kane off` turns it off. See [Claude Code Plugin](https://www.testmuai.com/docs/kane-cli-claude-code-plugin) for the band, the cards, settings and limits.
+
+{/* Verified 14 Dec 2026: the marketplace in LambdaTest/kane-claude-plugin is named "lambdatest" and ships the kane-qe plugin, so `kane-qe@lambdatest` is correct. Verified 14 Dec 2026 against https://github.com/LambdaTest/kane-claude-plugin (README.md and kane-qe/README.md, "In auto mode only": the mod asks Claude once, when its turn ends with untested changes, naming the changed files and the matching saved tests; `/kane auto`, `ask` and `off` apply to this session) and kane-cli-claude-code-plugin.mdx. */}
+
+### Option B: the Kane CLI skill
+
+```bash
+npx @testmuai/kane-cli-skill
+```
+
+This installs the skill globally for Claude Code, Codex CLI and Gemini CLI. The Claude Code copy goes in `~/.claude/skills/kane-cli/`.
+
+Install at **one scope only**. For repo scope, copy the skill to `.claude/skills/kane-cli/`, commit it, and delete the global copy. If both exist, Claude Code uses the personal one (`~/.claude/skills/`) over the project one, so your committed copy is ignored on your machine.
+
+{/* Verified 14 Dec 2026: the @testmuai/kane-cli-skill installer (v0.1.8) writes to ~/.claude/skills/kane-cli, ~/.agents/skills/kane-cli and ~/.gemini/skills/kane-cli under the home folder, so it is a global install. Verified 14 Dec 2026 against https://code.claude.com/docs/en/skills: for the same skill name, enterprise wins over personal and personal over project, so with `kane-cli` in both `~/.claude/skills/` and `.claude/skills/` the personal one runs. The docs do not say the skill is loaded twice. */}
+
+The installer also creates the folder that holds your agent preferences. On your first run, the agent shows a ready check, starts the run right away, and asks three quick choices after you see the result. See [Skills](https://www.testmuai.com/docs/kane-cli-skills#what-happens-on-your-first-run) for the first run, your preferences, where results are saved, and the live status strip in Claude Code.
+
+### Option C: a CLAUDE.md block
+
+Add this block to `CLAUDE.md` at the root of your repository. Keep the `kane-cli:start` and `kane-cli:end` markers. It is the same block the Kane CLI skill adds when you ask it to.
+
+```markdown
+<!-- kane-cli:start -->
+## End-to-end testing
+
+Use Kane CLI (`kane-cli`) for end-to-end, regression and smoke testing of web and mobile apps in this repository.
+
+- After changing UI or user-facing behaviour, verify the flow in a real browser or mobile app before committing: `kane-cli run "<objective>" --agent` (add `--target android` or `--target ios` for a mobile app)
+- For features with a PRD or spec, generate the tests with the Kane CLI assurance commands. Do not hand-write E2E test cases.
+- Report the verdict and the evidence link from each run.
+
+Setup for a new teammate: `npm install -g @testmuai/kane-cli`, then `npx @testmuai/kane-cli-skill`.
+<!-- kane-cli:end -->
+```
+
+For the full instruction file, append it instead:
+
+```bash
+curl -fsSL https://www.testmuai.com/kane-cli-agent/AGENTS.md >> CLAUDE.md
+```
+
+If your repository already has an `AGENTS.md` with the Kane CLI section, add one line to `CLAUDE.md` so you keep a single copy:
+
+```markdown
+@AGENTS.md
+```
+
+To use it in every project, append it to `~/.claude/CLAUDE.md`. Commit the file so teammates, CI agents and cloud agents get the same instructions.
+
+## Step 3: Ask Claude to Verify
+
+Ask for the check in the task itself:
+
+```text
+Add the coupon field to checkout, then verify it with kane-cli in a real browser before you finish.
+```
+
+Claude runs `kane-cli run "<objective>" --agent`, reads the stream and reports the verdict and a link to the result. With the plugin, you can also turn on `/kane auto`.
+
+## Step 4: Read the Result
+
+Claude reads the process exit code first, then the final `run_end` line. See [Agent Mode](https://www.testmuai.com/docs/kane-cli-agent-mode#exit-codes-for-kane-cli-run).
+
+| Exit code | Meaning | What Claude does |
+|---|---|---|
+| `0` | The run passed | Finishes and links the result in the summary or pull request |
+| `1` | The run went ahead and did not pass, or the upload failed | Reads the failing step's `remark` and the evidence, fixes the code, runs again. If the start URL did not load, fixes the URL or starts the app first |
+| `2` | The run did not start, and no credits were used: sign-in, configuration, no start URL, Chrome, network or an unknown subcommand. There may be no `run_end` line | Reports it as "did not start" with the fix, not as a test failure. Runs `kane-cli whoami` and `kane-cli balance`, fixes what they show, then runs again |
+| `3` | The run was canceled or hit `--timeout` | If it hit `--timeout`, runs again with a longer `--timeout <seconds>` or splits the objective. If it was canceled, does not re-run on its own |
+
+{/* Verified 14 Dec 2026 against https://www.testmuai.com/kane-cli-agent/AGENTS.md ("Read kane-cli run output and exit codes", "Verify and fix loop", readiness check with `kane-cli whoami` and `kane-cli balance`) and kane-cli-agent-mode.mdx ("Exit Codes for `kane-cli run`"). Exit 3 is "Timeout or cancelled" in AGENTS.md, whose fix is "raise `--timeout` or split the objective"; re-running only after a timeout, not a cancel, is this page's reading of that. */}
+
+## Worked Example: Static Review, Then a Real Run
+
+The recorded walkthrough, on a Next.js app with Supabase email-OTP login, covers the whole loop in one Claude Code session.
+
+<div style={{ position: 'relative', overflow: 'hidden', width: '100%', paddingTop: '56.25%' }}>
+  <iframe
+    src="https://www.youtube.com/embed/cdiPVU2JBEs"
+    title="Claude Code x Kane CLI"
+    style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', border: 0 }}
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    allowFullScreen
+    loading="lazy"
+    referrerPolicy="strict-origin-when-cross-origin"
+  />
+</div>
+
+1. **Start with Kane CLI switched off.** Asked to check the login flow with `kane-cli` disabled, Claude does a static review and lists what static analysis cannot establish: that the project accepts the key, that an email is delivered, that a real code verifies.
+2. **Switch Kane CLI on and run the same check for real.** Claude builds `kane-cli run "Go to http://localhost:3000/login. Verify the page shows the Acme login with a 'Sign in' heading and an email field…"` and streams the NDJSON back.
+3. **Read the failure instead of reporting it.** The run fails at step 9 of 9 after 101.5s. Claude reads the evidence, sees the app threw `Failed to fetch` on **Send code**, resolves the Supabase hostname from `.env.local`, and finds `NXDOMAIN`: the configured project URL is dead.
+4. **Reconcile the two passes.** The front-end wiring was correct, and the failure sits at the config layer. Neither pass alone gets you there.
+5. **Author test cases from the real page.** With the skill loaded, `kane-cli generate` against the checkout flow returns 3 scenarios and 9 test cases, each tagged Positive, Negative or Edge with a priority.
+6. **Save and commit the ones worth keeping.** `kane-cli generate --save --req <id>` writes them as runnable `_test.md` files, and `--refine --req <id>` adjusts coverage before saving.
+7. **Replay the suite and let the agent maintain it.** `kane-cli testmd run .testmuai/tests/kanecli-demo_test.md --agent` replays cached steps with no LLM cost. When a button is renamed, the cached locator fails, Claude calls it an app change rather than a bug, and edits that one step so it re-authors on the next run. See [Test.md](https://www.testmuai.com/docs/kane-cli-testmd).
+8. **Finish on a verdict you can act on.** The final session reports Passed in 18 steps and 127.2s, with an assertions table and a link into the KaneAI dashboard.
+
+## Troubleshooting
+
+| Problem | What to check |
+|---|---|
+| Claude does not use Kane CLI | Check that the block is in `CLAUDE.md` at the repository root (or the skill is installed) and that you opened Claude Code in that repository. Start a new session so it reads the instructions again |
+| `kane-cli: command not found` | The npm global `bin` directory is not on `PATH` for the shell Claude uses. See [Troubleshooting Installation](https://www.testmuai.com/docs/kane-cli-installation#troubleshooting-installation) |
+| Exit code `2` and no output | The run did not start. Check you are signed in (`kane-cli whoami`), Chrome is installed, and the objective has a start URL. See [CLI exits with code 2 and no output](https://www.testmuai.com/docs/kane-cli-troubleshooting#cli-exits-with-code-2-and-no-output) |
+| No band above the prompt | Run `/plugin` to check that kane-qe is installed and enabled, then `/reload-plugins` or start a new session |
+| Your project copy of the skill is ignored | You installed it at both scopes. The personal copy in `~/.claude/skills/` takes precedence over `.claude/skills/`. Keep one and delete the other |
+
+For every `result_code`, see [Error Codes](https://www.testmuai.com/docs/kane-cli-error-codes).
+
+## Next Steps
+
+- [Claude Code Plugin](https://www.testmuai.com/docs/kane-cli-claude-code-plugin): the kane-qe band, cards, pane and settings
+- [Skills](https://www.testmuai.com/docs/kane-cli-skills): install and customize the skill for Claude Code, Codex CLI or Gemini CLI
+- [AGENTS.md](https://www.testmuai.com/docs/kane-cli-agents-md): the full instruction file for coding agents
+- [AI Coding Agents](https://www.testmuai.com/docs/kane-cli-with-ai-coding-agents): setup for Cursor, Gemini CLI, Kiro and others
+- [Agent Mode](https://www.testmuai.com/docs/kane-cli-agent-mode): the NDJSON stream and exit codes
+- [Kane CLI for coding agents](https://www.testmuai.com/kane-cli/agents/): the exit-code contract and what the agent gets back
+- [Gate a pull request in CI](https://www.testmuai.com/kane-cli/agents/gate-ci/) and [save a verified run as a test](https://www.testmuai.com/kane-cli/agents/save-a-test/)
+- [Claude Code plugins guide](https://www.testmuai.com/blog/claude-code-plugins/): background on Claude Code plugins
+
+<KaneCliCta />

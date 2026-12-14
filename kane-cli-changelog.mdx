@@ -15,6 +15,88 @@ Full release notes and version history are published on GitHub:
 
 ---
 
+## Recent Releases
+
+Dates are GitHub release dates in UTC. The [repository CHANGELOG.md](https://github.com/LambdaTest/kane-cli/blob/main/CHANGELOG.md) can list a version a day earlier. Stable releases only; there is no 0.10.10 release.
+
+### 0.10.17 (2026-12-12)
+
+- `@executor` is now a first-class testmd step on web and mobile. It runs in the interactive terminal, the runner and `--remote` grid sessions, and a pure replay re-runs it instead of marking it passed.
+- Executor failures are explicit: an unparseable, empty or unstartable command fails the step, and each step gets an `stdout.log` plus an executor block with outcome, per-check results and timeout output.
+- An `@executor` include that points outside the repo root is refused, and testmd sync refuses a test whose `@executor` steps need included files (`--remote` still runs it).
+- `{{totp.x}}` one-time codes are minted at type time by `kane-cli explore`, never typed into pop-up fills, and an exploration with no seed halts as `secrets_missing`.
+- With `--assertion-failure-mode continue`, `kane-cli testmd` keeps authoring past a failed assertion. Replay still stops at the first failure.
+- Self-hosted Confluence and Jira lookups no longer save Atlassian sign-in pages, and Jira reads no longer report as "not connected".
+
+### 0.10.16 (2026-12-08)
+
+- The default Playwright navigation timeout is now 60 seconds, so heavy apps, cold starts and slow staging environments stop failing on the first hop.
+- Clicks, typing and waits for elements now default to a 60-second action timeout.
+
+### 0.10.15 (2026-12-08)
+
+- Nested Test Manager folders show as a tree in the folder picker, the folder setting in your config and the folders list.
+- Mobile runs can stop and start the app under test, which makes cold-start flows and post-crash recovery testable.
+- A failed Lattice check at run start is retried whether or not context is enabled.
+- An exploration marks its unshared project correctly even with context off.
+
+### 0.10.14 (2026-12-01)
+
+- The first page is judged by what is rendered on screen, and a run that lands on nothing reports a blank page or a bot wall instead of "unreachable".
+- Suggested re-run commands paste cleanly from the terminal, and each value says where it came from.
+- Kane CLI no longer prints an empty error read-back section when there is nothing meaningful to show.
+- A fenced-off section is skipped rather than aborting the run, and several areas can be fenced together in one run.
+
+### 0.10.13 (2026-11-30)
+
+- Failures explain themselves: a read-back that finds nothing says what it looked for, a failed sign-in reports the walk's own error, and every failure carries a re-run command in the terminal, on the end screen and in `kane-cli sessions --run`.
+- `--focus` is removed. The prompt you write is the run's brief and is printed back at the start of the run. A named section in the prompt is a hard fence.
+- Sessions hold up better: a slow session restore no longer loses the session, your app's `localStorage` survives the session seed, and landing on a sign-in page is reported as a lost session.
+- Replayed vision clicks re-locate their target from the step's description, so replays survive small layout shifts.
+- Plain values are substituted only as whole tokens. If setup cannot complete with values written plainly in dependencies or the prompt, the run ends with `setup_failed`.
+- Validation messages never echo your values, and `run.log` holds no personal data.
+
+### 0.10.12 (2026-11-30)
+
+- Mobile replay captures one screenshot per step, and an assert reuses the screenshot from the step before it.
+- The app on screen is read once per replay and re-read when it changes, so evidence is attributed to the right app.
+- A tap discards the previously held app name, and an unknown app on the first read is retried.
+
+### 0.10.11 (2026-11-26)
+
+- After a save in a linked folder, Kane CLI files the session's new use cases (and an exploration's) under the project's entities, creating a top-level entity when none fits.
+- `{{global.x}}` and `{{secrets.user.x}}` behave the same in `kane-cli testmd run` and `kane-cli testrun run --remote`. An empty entry in the variables file no longer erases a Test Manager global.
+- A save refused because the name is taken says so and starts again. Renumbered saves list the new ids.
+- Secrets are redacted in more places: recorded tests, sealed evidence packs and the auth headers in evidence HARs.
+- Evidence packs keep page traffic between steps, and a second Ctrl+C while exiting exits at once.
+
+### 0.10.9 (2026-11-24)
+
+- Help text and the TUI now state that the tunnel is for real devices only.
+- Your organization's private devices appear in the TUI, and recommended targets in the curated catalog carry a TIP badge.
+- The Run bar collapses to one line, with the full context moved into Session details.
+- DevTools queries now work on Windows, and a test that ran zero steps still produces a valid pack.
+
+### 0.10.8 (2026-11-22)
+
+- Every failed run ends with a single red `AGENT_INFO` step that marks where the agent gave up.
+- Generated steps carry a readable label as their error code instead of an internal enum name.
+- The failing step is flagged in place, and the surrounding steps, ids and titles are left as recorded.
+- A re-read budget captured during recording can extend but no longer shortens the default budget.
+
+### 0.10.7 (2026-11-20)
+
+- New `kane-cli bugs` commands record known bugs against a test, and the next RCA run reads them. See [Bugs](https://www.testmuai.com/docs/kane-cli-bugs).
+- `kane-cli bugs categories` lists and manages your organization's root-cause categories, and the known bug ID and category name are carried into `failure.yaml`.
+- `kane-cli explore run --name <name>` labels the exploration, and the name carries through to the export. Retrying without a name keeps the original.
+- `testrun --remote` works from Windows.
+- Custom headers configured for a test are sent on `kane-cli test` runs, and a bad header no longer fails the run.
+- Background worker threads use the OS certificate store like the main thread, so runs behind a proxy or custom CA behave consistently.
+
+For versions before 0.10.7, see the [GitHub releases](https://github.com/LambdaTest/kane-cli/releases).
+
+---
+
 ## Stay Updated
 
 Subscribe to releases on GitHub to get notified when a new version ships:
