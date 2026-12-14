@@ -134,6 +134,7 @@ Click **Generate Scenarios** to confirm.
 - Click **Create New Endpoint Profile**, or click **Import** to start from a Postman collection.
 - Endpoint profiles define multi-step API flows for complex authentication scenarios: login, session creation, and chat endpoints, with variable extraction and injection.
 - Keep secrets such as tokens and API keys in the vault instead of in plaintext in the profile.
+- For a WebSocket profile, set **Agent Input Sample Rate** and **Agent Output Sample Rate**. The output rate defaults to the input rate. Change it if your agent speaks at a different rate than it listens, or turn timings and recording playback speed will be wrong.
 - For an agent hosted on LiveKit, the profile can connect over WebRTC transport, set with a server and a room-token endpoint. See how to [test LiveKit agents](/support/docs/test-livekit-agents/).
 - For an agent built on Deepgram Voice Agent, choose the **Deepgram Voice Agent** option, then add the API key (a vault secret is recommended), the agent ID, and how client tool calls are answered: with a mock reply or an HTTP call. See the [Deepgram Voice Agent integration](/support/docs/test-deepgram-voice-agents/).
 

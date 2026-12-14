@@ -32,6 +32,7 @@ const AGENT_DOC_SLUGS = new Set([
   'test-bland-agents',
   'test-copilot-studio-agents',
   'test-elevenlabs-agents',
+  'test-google-ces-agents',
   'test-langgraph-agents',
   'test-livekit-agents',
   'test-pipecat-agents',

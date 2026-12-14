@@ -1167,6 +1167,7 @@ module.exports = {
           { type: "doc", label: "Cartesia", id: "test-cartesia-agents" },
           { type: "doc", label: "Deepgram Voice Agent", id: "test-deepgram-voice-agents" },
           { type: "doc", label: "ElevenLabs", id: "test-elevenlabs-agents" },
+          { type: "doc", label: "Google CES", id: "test-google-ces-agents" },
           { type: "doc", label: "Retell", id: "test-retell-agents" },
           { type: "doc", label: "Salesforce Agentforce", id: "test-agentforce-agents" },
           { type: "doc", label: "Vapi", id: "test-vapi-agents" },
@@ -1514,7 +1515,6 @@ module.exports = {
         ],
       },
       "troubleshooting-ios-apps",
-      "entitlements",
     ],
   ],
 
@@ -3279,6 +3279,7 @@ module.exports = {
               "appium-ios-app-settings",
               "ios-keychain-cleanup",
               "group-folder-redirects",
+              "ios-entitlements",
               "adb-commands-support",
               "login-google-android",
               "disable-screenshot-block",

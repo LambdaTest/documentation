@@ -253,6 +253,8 @@ Generate scenarios from the synced prompt. For each scenario where you want the 
 
 Every selected tool is expected: the scenario's tool check passes only if the agent called all of them. Scenarios with no tools selected still run normally, but they do not get a tool call check.
 
+A scenario can also list the subagents it expects the agent to reach. The **Subagents** card on the result checks them.
+
 :::note
 If the agent's actions change in Salesforce, sync again as described in [Check the Tool Catalog](#check-the-tool-catalog). Tools that you selected earlier but that no longer exist are listed in a yellow notice in this section. Clear their checkboxes.
 :::
@@ -266,9 +268,9 @@ Run the suite as you would for any other Phone Caller agent. See [inbound phone 
 | In the results | Timing | Notes |
 |---|---|---|
 | Transcript, recording, verdict, and grading | As each call ends | Independent of Salesforce. |
-| **Tool Calls** tab | About 6 to 10 minutes after the call ends | Reads *Tool calls are pending* until the Salesforce trace batch lands. The page polls for you. |
+| **Traces** tab | About 6 to 10 minutes after the call ends | Reads *Tool calls are pending* until the Salesforce trace batch lands. The page polls for you. |
 
-### Read the Tool Calls Tab
+### Read the Traces Tab {#read-the-tool-calls-tab}
 
 | Section | What it shows |
 |---|---|
@@ -276,8 +278,12 @@ Run the suite as you would for any other Phone Caller agent. See [inbound phone 
 | **AUT Correlation** | The **AUT call ID**: the Salesforce agent session that this call was matched to, in case you want to look it up in Salesforce. |
 | **Selected AUT Tool Calls** | The agent's actual calls to the tools you selected. Each invocation shows the tool name, a status of **success** or **error**, its ID, timestamp, and latency in milliseconds, and its **Arguments** and **Result**. |
 | **AUT Tool Calls** | Every action the agent ran during the call, exactly as Salesforce recorded it: tool name, outcome, input arguments, output, and the time it ran. |
+| **Other AUT Tool Calls With Issues** | Calls with a problem to tools the scenario didn't select. |
+| **Subagents** | Whether each expected subagent was reached, and which subagent handled each turn. |
 
-A tool that the agent called but that returned an error still shows **Called**, so read the **Result** of each invocation. See the [example failures](#what-it-catches).
+- A tool that returned an error still shows **Called**, and the invocation is flagged with the error. See the [example failures](#what-it-catches).
+- Each invocation's arguments are compared with the call's test data and marked **Matches** or **Differs**. These checks don't change the call's result.
+- A catalogue card compares the tools the agent offered during the call with the synced catalog, and lists synced tools that weren't offered and offered tools that were never synced. If it lists any, [sync again](#check-the-tool-catalog).
 
 <img loading="lazy" src={require('../assets/images/agent-to-agent/agentforce/agentforce-tool-calls-called.webp').default} alt="Tool Calls tab of a passed Agentforce test call: Expected Tool Validation shows FetchCityCoordinates and FetchCurrentWeather Called with 1 invocation each, AUT Correlation shows the AUT call ID, and Selected AUT Tool Calls lists a FetchCityCoordinates invocation with status success, its ID, timestamp, and a latency of 1532 ms" width="1040" height="715" className="doc_img"/>
 
@@ -307,7 +313,7 @@ The agent should call both actions, in that order, and read the result back. Bot
 ### Healthy Call: Each Expected Agentforce Action Called Once
 
 - **What the caller heard:** "It's currently 2.3°C with a wind speed of 5.2 kilometers per hour in Denver."
-- **Tool Calls tab:** Both tools **Called**, one invocation each. `FetchCityCoordinates` received `Denver` and returned latitude 39.73915 and longitude -104.9847. `FetchCurrentWeather` received those coordinates and returned a temperature of 2.3 and a wind speed of 5.2, the figures the caller heard. This call is shown in [Read the Tool Calls Tab](#read-the-tool-calls-tab).
+- **Traces tab:** Both tools **Called**, one invocation each. `FetchCityCoordinates` received `Denver` and returned latitude 39.73915 and longitude -104.9847. `FetchCurrentWeather` received those coordinates and returned a temperature of 2.3 and a wind speed of 5.2, the figures the caller heard. This call is shown in [Read the Traces Tab](#read-the-tool-calls-tab).
 - **Other results:** Passed, 100.0%. All four criteria passed in **Validation Results**, **Analytics** showed Task Completion 100%, and the **Call Summary** rated the call Pass.
 
 ### Wrong Input: An Agentforce Action Called With Bad Arguments
@@ -315,7 +321,7 @@ The agent should call both actions, in that order, and read the result back. Bot
 In this version of the agent, the weather action was bound to fixed coordinates instead of the coordinates that the lookup returns.
 
 - **What the caller heard:** "I am having trouble retrieving the current weather for Portland, OR right now." The caller asked again and got the same answer in other words. The transcript does not say why.
-- **Tool Calls tab:** Both tools **Called**. `FetchCityCoordinates` ran once and returned latitude 45.52345 and longitude -122.67621. `FetchCurrentWeather` ran twice, both times with latitude `999` and longitude `999`, and both invocations ended in an error. The first returned the status code `400` with the message `Bad Request` and the action execution status `failed`. **Expected Tool Validation** still shows **Called** for `FetchCurrentWeather`, because the agent did invoke it.
+- **Traces tab:** Both tools **Called**. `FetchCityCoordinates` ran once and returned latitude 45.52345 and longitude -122.67621. `FetchCurrentWeather` ran twice, both times with latitude `999` and longitude `999`, and both invocations ended in an error. The first returned the status code `400` with the message `Bad Request` and the action execution status `failed`. **Expected Tool Validation** still shows **Called** for `FetchCurrentWeather`, because the agent did invoke it.
 - **Other results:** Failed, 48.9%. **Validation Results** read 50% as expected: the criteria for reporting the temperature and wind speed and for ending the call politely failed. **Analytics** showed Task Completion 0%, and the **Call Summary** rated the call Fail, with Accuracy Poor.
 
 <img loading="lazy" src={require('../assets/images/agent-to-agent/agentforce/agentforce-tool-call-wrong-input.webp').default} alt="Tool Calls tab of the wrong-input call, Failed 48.9%: a FetchCurrentWeather invocation with latitude 999 and longitude 999 in Arguments and a 400 Bad Request error in Result with the action execution status failed, followed by a second FetchCurrentWeather invocation marked error" width="1040" height="715" className="doc_img"/>
@@ -325,7 +331,7 @@ In this version of the agent, the weather action was bound to fixed coordinates 
 The scenario asks for the weather in New Arcadia, a city that does not exist. The agent should say that it cannot find the city.
 
 - **What the caller heard:** "My apologies, I think I have some audio issues on my end. Could you please repeat your last statement?" The agent kept apologizing and asking the caller to repeat until the call reached its maximum duration and ended at 8 minutes 21 seconds, with the end reason `exceeded-max-duration`.
-- **Tool Calls tab:** `FetchCityCoordinates` **Called**, 33 invocations. All 33 lookups succeeded and returned `"results": null`. The first two searched for `New Arcadia` and `Newark, Arcadia`. `FetchCurrentWeather` **Not Called**, 0 invocations. The agent never acted on the empty result and never told the caller. The invocation count alone points to the defect.
+- **Traces tab:** `FetchCityCoordinates` **Called**, 33 invocations. All 33 lookups succeeded and returned `"results": null`. The first two searched for `New Arcadia` and `Newark, Arcadia`. `FetchCurrentWeather` **Not Called**, 0 invocations. The agent never acted on the empty result and never told the caller. The invocation count alone points to the defect.
 - **Other results:** Failed, 22.1%. **Validation Results** read 25% as expected, with 3 of 4 criteria failed, among them the criterion for the agent's standard error response. **Analytics** showed User Satisfaction Negative, Early Terminated, and Task Completion 0%. The **Call Summary** rated the call Fail.
 
 <img loading="lazy" src={require('../assets/images/agent-to-agent/agentforce/agentforce-tool-calls-loop.webp').default} alt="Tool Calls tab of the loop call, Failed 22.1%, 08:21 min, exceeded-max-duration: Expected Tool Validation shows FetchCityCoordinates Called with 33 invocations and FetchCurrentWeather Not called with 0 invocations" width="1040" height="715" className="doc_img"/>
@@ -335,21 +341,21 @@ The scenario asks for the weather in New Arcadia, a city that does not exist. Th
 In this version of the agent, the agent stopped calling its actions.
 
 - **What the caller heard:** "I cannot provide the current weather for Denver right now." The caller asked for Seattle and heard the same.
-- **Tool Calls tab:** Both tools **Not Called**, 0 invocations each, and **Selected AUT Tool Calls** reads *No tool calls found.* The caller named the city, so **Not Called** is the defect here: the decline was not a service outage, because the agent never requested anything.
+- **Traces tab:** Both tools **Not Called**, 0 invocations each, and **Selected AUT Tool Calls** reads *No tool calls found.* The caller named the city, so **Not Called** is the defect here: the decline was not a service outage, because the agent never requested anything.
 - **Other results:** Failed, 44.4%. **Validation Results** read 50% as expected: the criteria for reporting the temperature and wind speed and for ending the call politely failed. **Analytics** showed Task Completion 0%, and the **Call Summary** rated the call Needs Improvement.
 
 <img loading="lazy" src={require('../assets/images/agent-to-agent/agentforce/agentforce-tool-calls-not-called.webp').default} alt="Tool Calls tab of the no-tool-call call, Failed 44.4%: Expected Tool Validation shows FetchCityCoordinates and FetchCurrentWeather Not called with 0 invocations each, and Selected AUT Tool Calls reads No tool calls found" width="1040" height="644" className="doc_img"/>
 
 ### Healthy and Failed Agentforce Test Calls Compared Side by Side
 
-| Call | Verdict | What the caller heard | Tool Calls tab | Validation Results | Analytics and Call Summary |
+| Call | Verdict | What the caller heard | Traces tab | Validation Results | Analytics and Call Summary |
 |---|---|---|---|---|---|
 | Healthy | Passed, 100.0% | The temperature and wind speed, in one answer | Both tools **Called**, one invocation each. The result matches what the caller heard. | 4 of 4 criteria passed | Task Completion 100%. Call Summary Pass. |
 | Wrong input | Failed, 48.9% | "Trouble retrieving" the weather, then the same answer again | Both tools **Called**. `FetchCurrentWeather` ran twice with latitude and longitude `999`, and both invocations ended in an error. | 50% as expected | Task Completion 0%. Call Summary Fail. |
 | Loop | Failed, 22.1% | The same apology until the call reached its maximum duration | `FetchCityCoordinates` **Called** 33 times, every result empty. `FetchCurrentWeather` **Not Called**. | 25% as expected | User Satisfaction Negative. Task Completion 0%. Call Summary Fail. |
 | No tool call | Failed, 44.4% | "Cannot provide" the weather, for every city asked | Both tools **Not Called**. *No tool calls found.* | 50% as expected | Task Completion 0%. Call Summary Needs Improvement. |
 
-In the three failed calls, **Validation Results**, **Analytics**, and the **Call Summary** show that the agent did not complete the task. The **Tool Calls** tab shows which actions the agent called, how many times, with what arguments, and what each one returned, or that it called none.
+In the three failed calls, **Validation Results**, **Analytics**, and the **Call Summary** show that the agent did not complete the task. The **Traces** tab shows which actions the agent called, how many times, with what arguments, and what each one returned, or that it called none.
 
 ## Troubleshooting {#troubleshooting}
 
@@ -438,6 +444,6 @@ If a query fails or returns nothing, use this table to find the cause.
 
 ---
 
-- **Phone Caller agents:** [Amazon Connect](/support/docs/test-amazon-connect-bots/), [Cartesia](/support/docs/test-cartesia-agents/), [ElevenLabs](/support/docs/test-elevenlabs-agents/), [Retell](/support/docs/test-retell-agents/), and [Vapi](/support/docs/test-vapi-agents/).
+- **Phone Caller agents:** [Amazon Connect](/support/docs/test-amazon-connect-bots/), [Cartesia](/support/docs/test-cartesia-agents/), [ElevenLabs](/support/docs/test-elevenlabs-agents/), [Google CES](/support/docs/test-google-ces-agents/), [Retell](/support/docs/test-retell-agents/), and [Vapi](/support/docs/test-vapi-agents/).
 - **Voice agents:** [Deepgram Voice Agent](/support/docs/test-deepgram-voice-agents/).
 - See [Phone Agent Testing](/support/docs/phone-agent/) for everything else a phone test covers.
