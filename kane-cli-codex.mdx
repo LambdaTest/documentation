@@ -94,7 +94,7 @@ network_access = true
 writable_roots = ["/home/you/.testmuai"]
 ```
 
-{/* TODO-verify (DevRel): the writable-root need is inferred from the documented ~/.testmuai/kaneai/ paths (kane-cli-configuration.mdx) and the Codex writable_roots key; confirm on a clean-VM Codex run and whether Codex expands ~. */}
+{/* Tested 14 Dec 2026 with Kane CLI 0.10.17 in an isolated home folder (no credentials): the CLI writes only under ~/.testmuai/kaneai/ (tls, assurance, tui-config.json), creates missing parent folders itself, and if that folder cannot be created it logs '[config] Failed to save config: EPERM' to stderr and carries on. So a sandbox that cannot write ~/.testmuai will print that warning; whether a signed-in run also needs that folder (credentials, recordings, sessions) is not tested. TODO-verify (DevRel): confirm on a clean-VM Codex run, and whether Codex expands ~ in writable_roots. */}
 
 ## 5. Ask for verification in the task
 
