@@ -77,7 +77,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "https://www.youtube.com/@TestMuAI"
       ]
     },
-    "dateModified": "2026-11-05T00:00:00+05:30"
+    "dateModified": "2026-12-14T12:00:00+05:30"
   }) }}
 />
 
@@ -261,7 +261,7 @@ You can also convert a hard-coded value in a Manual Interaction step into a Para
 <img loading="lazy" src={require('../assets/images/kane-ai/knowledge-base/variables/HighlightScreenshot.png').default} alt="Image" className="doc_img img_center"/>
 3. In the **Convert as** popover that appears, switch to the **`{$}` Parameter** tab.
 4. Either pick an existing parameter from the searchable list, or click **`+` Create Parameter** to define a new one inline.
-5. The selected text in the step is replaced with the parameter reference (for example, `{{search_query}}`). The parameterized step is now ready for data-driven execution.
+5. The selected text in the step is replaced with the parameter reference (for example, `${search_query}`). The parameterized step is now ready for data-driven execution.
 
 :::note
 This flow is only supported for `Click` and `Type` commands. For the full Convert as popover behavior across Parameters, Variables, and Secrets, see [Creating variables from a Manual Interaction step](/support/docs/kane-ai-using-variables/#from-a-manual-interaction-step).
