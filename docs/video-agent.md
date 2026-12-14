@@ -20,10 +20,6 @@ canonical: https://www.testmuai.com/support/docs/video-agent/
 import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 import VerifiedTag from '@site/src/component/verifiedTag';
 
-<head>
-  <meta name="robots" content="noindex, nofollow" />
-</head>
-
 
 <script type="application/ld+json"
   dangerouslySetInnerHTML={{ __html: JSON.stringify({
