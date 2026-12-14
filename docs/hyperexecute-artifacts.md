@@ -86,10 +86,10 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Steps to Generate and Download Artifacts",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "matrix:\n   os: [win]\n   browser: [\"chrome-latest-1\", \"firefox-latest-2\"]\n\nmergeArtifacts: true\nuploadArtefacts:\n  - name: $browser\n    path: \n      - allure-results/"
+        "text": "matrix:\n   os: [win]\n   browser: [\"chrome-latest-1\", \"firefox-latest-2\"]\n\nmergeArtifacts: true\nuploadArtifacts:\n  - name: $browser\n    path: \n      - allure-results/"
       }
     ],
-    "dateModified": "2026-11-11T14:00:00+05:30"
+    "dateModified": "2026-12-14T12:00:00+05:30"
   }) }}
 />
 Artifacts are files generated during test execution, including reports and logs. You can refer to these files for obtaining consolidated information about the executed test cases, and can seamlessly interact with artifacts through the HyperExecute UI.
@@ -118,6 +118,9 @@ uploadArtifacts:
       path:
         - src/collect/info.html
 ```
+
+HyperExecute reads this key under either spelling: `uploadArtifacts`, used on this page, or `uploadArtefacts`, used in the [YAML reference](/support/docs/deep-dive-into-hyperexecute-yaml/#uploadartefacts). Use one spelling throughout your YAML file.
+
 :::note
 - If you are generating multiple artifacts, then it is recommended to use this parameter, [`mergeArtifacts`](/support/docs/deep-dive-into-hyperexecute-yaml/#mergeartifacts) in your YAML, as it will zip all your Artifacts files while downloading from the dashboard.
 
@@ -131,7 +134,7 @@ matrix:
    browser: ["chrome-latest-1", "firefox-latest-2"]
 
 mergeArtifacts: true
-uploadArtefacts:
+uploadArtifacts:
   - name: $browser
     path: 
       - allure-results/
@@ -149,3 +152,5 @@ As shown in the above code, the artifacts folder generated will be named **chrom
 Here is the sample artifact generated.
 
 <img loading="lazy" src={require('../assets/images/hyperexecute/features/artifacts-reports/artifact4.png').default} alt="Image"  className="doc_img"/>
+
+Running HyperExecute from GitLab? Keep the CLI console log as a [GitLab job artifact](https://www.testmuai.com/blog/gitlab-artifacts/) with `when: always`.
