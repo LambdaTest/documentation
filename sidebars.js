@@ -997,6 +997,79 @@ module.exports = {
     ],
   ],
 
+  EmbodySidebar: [
+    {
+      type: "link",
+      label: "Back",
+      href: "/docs/",
+      customProps: {
+        className: "back-to-main-menu",
+      },
+    },
+    [
+      {
+        type: "category",
+        label: "Getting Started",
+        className: "menu-bold",
+        collapsed: false,
+        items: [
+          { type: "doc", label: "Overview", id: "embody-overview" },
+          { type: "doc", label: "Quick Start", id: "embody-quickstart" },
+        ],
+      },
+      {
+        type: "category",
+        label: "Use Cases",
+        className: "menu-bold",
+        collapsed: true,
+        link: { type: "doc", id: "embody-use-cases" },
+        items: [
+          { type: "doc", label: "Build and Run an App", id: "embody-build-app" },
+          { type: "doc", label: "Test on a Real Phone", id: "embody-check-change-real-phone" },
+          { type: "doc", label: "Debug With Device Logs", id: "embody-debug-device-logs" },
+          { type: "doc", label: "Test Many Devices", id: "embody-many-devices" },
+          { type: "doc", label: "Run a Linux Backend", id: "embody-linux-backend" },
+          { type: "doc", label: "Automate an App Task", id: "embody-app-tasks" },
+          { type: "doc", label: "Capture Store Screenshots", id: "embody-store-screenshots" },
+          { type: "doc", label: "Evaluate an Agent", id: "embody-evaluate-agent" },
+          { type: "doc", label: "Record a Session", id: "embody-record-session" },
+        ],
+      },
+      {
+        type: "category",
+        label: "Core Concepts",
+        className: "menu-bold",
+        collapsed: true,
+        items: [
+          { type: "doc", label: "Leases, Look, Act and Wait", id: "embody-leases-controls" },
+          { type: "doc", label: "Credits and Plans", id: "embody-credits-plans" },
+          { type: "doc", label: "Security, Fair Use and Data Retention", id: "embody-security-data" },
+        ],
+      },
+      {
+        type: "category",
+        label: "Coding Agents",
+        className: "menu-bold",
+        collapsed: true,
+        items: [
+          { type: "doc", label: "Client Setup", id: "embody-client-setup" },
+          { type: "doc", label: "Instructions, Skills and Prompts for Agents", id: "embody-agent-instructions" },
+        ],
+      },
+      {
+        type: "category",
+        label: "Reference",
+        className: "menu-bold",
+        collapsed: true,
+        items: [
+          { type: "doc", label: "Tools", id: "embody-tools" },
+          { type: "doc", label: "Errors and Limits", id: "embody-errors-limits" },
+          { type: "doc", label: "FAQs and Product Comparison", id: "embody-faqs" },
+        ],
+      },
+    ],
+  ],
+
   AgentAssuranceSidebar: [
     {
       type: "link",
