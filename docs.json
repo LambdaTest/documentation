@@ -50,7 +50,14 @@
                 "pages": [
                   "kane-cli-introduction",
                   "kane-cli-installation",
-                  "kane-cli-quickstart",
+                  {
+                    "group": "Quick Start",
+                    "root": "kane-cli-quickstart",
+                    "pages": [
+                      "kane-cli-nextjs-quickstart",
+                      "kane-cli-vite-react-quickstart"
+                    ]
+                  },
                   "kane-cli-authentication"
                 ]
               },
