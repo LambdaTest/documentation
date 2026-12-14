@@ -619,9 +619,9 @@ Generation reads the current feature model, plans coverage, writes scenarios, an
 
 **What gets written.** Each writer is asked for exactly the count approved for its cell. A cell that got fewer is reported with a code: writer_failed, writer_short, or over_total when --total or --per-feature cut it. A scenario that fails Rook's checks is not saved; it is reported under dropped with a code such as invalid_shape, duplicate, invented_value, copied_secret, contradiction, or wrong_feature.
 
-**Replace one scenario.** --replace SC-002 with no other flag or text calls no planner. It writes exactly the named scenarios again, each on its own ID, feature, category, and attack pattern, after the usual approval; headless, it needs no --total. An ID it cannot replace (none such, one you wrote or edited, one outside --class or --category, or one whose feature is gone) is refused before anything is spent.
+**Replace one scenario.** --replace SC-002 with no other flag or text calls no planner. It writes exactly the named scenarios again, each on its own ID, feature, category, and attack pattern, after the usual approval; headless, it needs no --total. An ID it cannot replace (none such, one you wrote or edited, one outside --class or --category, or one whose feature is gone) is refused before anything is spent. Since 0.1.31, a named ID that is still not replaced after writing, for example because its new draft was dropped as a duplicate, makes the result ok: false with the reason not replaced: &lt;id&gt; — each kept as it was; its note says why, and generate exits 2.
 
-**Result.** With --json, the result carries ok, plan_id, written, replaced, per-cell counts, planned_total, written_total, coded skipped, declined, gaps, and dropped notes, credits, and, when it stopped, code and reason. It exits 0 when it finished, when you declined the plan, or when there was nothing to do, and 2 when it refused or could not finish; see [Exit Codes](#exit-codes).
+**Result.** With --json, the result carries ok, plan_id, written, replaced, per-cell counts, planned_total, written_total, coded skipped, declined, gaps, and dropped notes, credits, and, when it stopped, code and reason. It exits 0 when it finished, when you declined the plan, or when there was nothing to do, and 2 when it refused or could not finish. Since 0.1.31, a lost sign-in or running out of credits part way exits 3 or 4 instead of 2; see [Exit Codes](#exit-codes).
 
 ### /scenarios {#scenarios}
 
@@ -771,7 +771,7 @@ The shell form is rook run with the same options.
 | --phases &lt;names&gt; | Run only a contiguous selection of prepare, open, execute, close, collect, and judge. |
 | --skip &lt;names&gt; | Run everything except the named phases. Cannot be combined with --phases. |
 | --concurrency &lt;n&gt; | Run 1 to 8 scenarios at once. An explicit value overrides the planner. Since 0.1.17, your plan's scenarios-at-a-time limit caps it. |
-| --local | Run the current tree on this machine only: the detail stays here and only its totals are recorded upstream, out of the shared project timeline. Since 0.1.29; --test is the deprecated old name, still accepted with the warning --test is deprecated; use --local and no longer listed in help. |
+| --local | Run the current tree on this machine only: the detail stays here and only its totals are recorded upstream, out of the shared project timeline. Since 0.1.29; --test is the deprecated old name, still accepted with the warning --test is deprecated; use --local and no longer listed in help. Since 0.1.31, continuing such a run with --run &lt;id&gt; keeps it local without the flag. --resume starts a new run, so pass --local again, or what it carries forward is uploaded. |
 | --run &lt;id&gt; | Continue that same run in place with the phases selected by --phases. Since 0.1.30, --only, --class, --category, and --tag choose from that run's own scenarios, as the run saved them; only those go through the pass, and the others keep their verdicts. On a run saved before 0.1.30, --phases judge judges, in memory, the copy migrate would make of each scenario and says so in the verdict's summary; a scenario migrate would not convert is not judged, and the run says why. Any other phase on such a run is refused. |
 | --resume &lt;id&gt; | Carry compatible completed work forward from an earlier run. |
 | --rca | Also explain **Unable to Verify** results. Since 0.1.20, a run explains its failure clusters and what to change by default; this spends additional credits. |
@@ -807,7 +807,7 @@ The first five points are profile hooks; judge is Rook's evaluation phase. prepa
 
 Partial execution is useful when logs or traces arrive later. Run the target through close, keep the run ID, then use --run to add collect and judge to the same run. This differs from --resume, which starts a new run and carries compatible completed work into it.
 
-Rook sorts selected phases into lifecycle order and refuses an invalid hole when a later phase depends on a defined phase that was skipped.
+Rook sorts selected phases into lifecycle order and refuses an invalid hole when a later phase depends on a defined phase that was skipped. Since 0.1.31, it also refuses, before anything starts, a new run that leaves out `execute` but selects a later phase, such as `--phases judge` without `--run <id>`: `judge needs execute, and this is a new run — nothing was executed here, so there is nothing to judge`. Add `--run <id>` to judge an earlier run.
 
 **Live side effects**
 The target's writes are real. Rook cannot roll them back. Use staging data and start with one harmless scenario.
@@ -834,7 +834,7 @@ The active agent is used when no ID is supplied.
 
 #### What It Does {#runs-what-it-does}
 
-Rook reads completed run evidence already on disk and posts only records still owed upstream. It does not invoke the target, rejudge scenarios, call a model, or spend credits.
+Rook reads completed run evidence already on disk and posts only records still owed upstream. It does not invoke the target, rejudge scenarios, call a model, or spend credits. Since 0.1.31, a saved verdict is posted only after its evidence files upload. If they do not, it stays owed, the run stays open upstream, and the command warns `saved verdict(s) not sent because their files did not upload; retry rook runs sync`; run it again. A file whose name Rook's service cannot store, one that starts with a dot or holds a character other than a letter, a digit, `.`, `-`, or `_`, is left out, named in a warning, and kept on your machine; its verdict is posted without it.
 
 This command repairs result synchronization. Use /sync for agent specifications, features, scenarios, and profile revisions.
 
@@ -1198,11 +1198,13 @@ Keep stdout and stderr separate when saving JSON: do not use 2>&amp;1 for a mach
 
 Process success and agent quality are separate. Since 0.1.26, rook run exits 2 when the run finished and at least one scenario failed, including an attack the agent was compromised by, and prints one line on stderr with the count and run ID. A run whose only problems are Unable to Verify results still exits 0, so a zero exit is not a release gate on its own.
 
+Since 0.1.31, a rook run that halted before it finished exits by why, ahead of any failed scenario: 1 when the agent never answered, Rook's service could not be reached or is older than this CLI, or Rook hit an error running the scenarios; 3 when the sign-in was lost; 4 when credits ran out. It prints rook: &lt;why&gt; — run halted, exit N (run &lt;id&gt;; rook report &lt;id&gt; for details) on stderr. The --json document is unchanged: ok: true, halted: true, and reason. A run interrupted with Ctrl+C or SIGTERM keeps 0 or 2. rook report --rca that halts while explaining exits 1, 3, or 4 instead of 0.
+
 Treat any other non-zero exit as command failure: 3 means sign-in is needed, 4 means the account is out of Agent Assurance credits, and 1 covers everything else. After run --json exits 0 or 2, require ok: true, halted: false, a report, and the expected completed and passed counts. Reject missing, discarded, partial, or unverifiable results according to your release policy. A report --json success only confirms the stored report was read.
 
 Since 0.1.30, three commands use these codes differently:
 
-- rook generate judges no agent, so its 2 is not a failed scenario. It means generate refused the request before spending anything (no --total with nobody to approve the plan, a flag value it refuses, no active agent, a workspace another session holds, or an ID --replace cannot replace) or could not finish it (a writer failed, the scenario check did not answer, or it stopped part way). It exits 0 when it finished, when you declined the plan, or when there was nothing to do. Sign-in and credit problems keep 3 and 4. With --json, read ok, code, and reason from its result.
+- rook generate judges no agent, so its 2 is not a failed scenario. It means generate refused the request before spending anything (no --total with nobody to approve the plan, a flag value it refuses, no active agent, a workspace another session holds, or an ID --replace cannot replace) or could not finish it (a writer failed, the scenario check did not answer, it stopped part way, or, since 0.1.31, an ID --replace named was not replaced). It exits 0 when it finished, when you declined the plan, or when there was nothing to do. Sign-in and credit problems keep 3 and 4, since 0.1.31 also when they stop generate part way. With --json, read ok, code, and reason from its result.
 - rook scenarios exits 2 when it refuses the agent's scenario files, for example files in the older format.
 - rook migrate exits 1 while any file is left to fix by hand, after converting the rest.
 

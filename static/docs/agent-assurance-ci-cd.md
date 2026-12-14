@@ -163,7 +163,7 @@ Use an explicit shell error policy, such as set -euo pipefail in Bash. Do not us
 
 rook run --json produces one JSON document on stdout, not NDJSON; see [structured output](/support/docs/agent-assurance-command-reference/#structured-output-and-progress) for the other commands that do. The document includes ok, run_id, halted, and, when available, report.totals.
 
-A process exit code of zero is **not** an agent-quality gate: a halted run, or one whose only problems are Unable to Verify results, can still exit 0. Since 0.1.26, a run that finished with a failed scenario exits 2 and still writes its outcome document. Inspect its contents.
+A process exit code of zero is **not** an agent-quality gate: a run whose only problems are Unable to Verify results still exits 0, and so can a run that was interrupted (one Ctrl+C or SIGTERM). Since 0.1.26, a run that finished with a failed scenario exits 2 and still writes its outcome document. Since 0.1.31, a run that halted before it finished exits 1, 3, or 4 instead and also writes its outcome document, with `halted: true` and a `reason`; see [Exit Codes](/support/docs/agent-assurance-command-reference/#exit-codes). Inspect its contents.
 
 Save this as check-rook-result.cjs and run it after the command above:
 
