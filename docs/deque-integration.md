@@ -85,7 +85,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Deque axe Integration",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "\"@axe-core/webdriverio\": \"4.1.2-alpha.106\"\n//**or the latest version"
+        "text": "\"@axe-core/webdriverio\": \"4.14.1\"\n//**or the latest version"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -116,7 +116,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "text": " browser.getAxeResults()"
       }
     ],
-    "dateModified": "2026-02-12T19:51:34+05:30"
+    "dateModified": "2026-12-14T12:00:00+05:30"
   }) }}
 />
 
@@ -133,7 +133,7 @@ Learn how to automate your Web Accessibility tests with <BrandName /> and Deque 
 <VerifiedTag value="Verified" />
 
 ```js
-"@axe-core/webdriverio": "4.1.2-alpha.106"
+"@axe-core/webdriverio": "4.14.1"
 //**or the latest version
 ```
 

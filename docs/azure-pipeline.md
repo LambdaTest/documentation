@@ -82,17 +82,17 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Integrating TestMu AI with Azure Pipelines",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "# Node.js\n# Build a general Node.js project with npm.\n# Add steps that analyze code, save build artifacts, deploy, and more:\n# https://docs.microsoft.com/azure/devops/pipelines/languages/javascript\n\ntrigger:\n- master\n\npool:\n  vmImage: 'Ubuntu-16.04'\n\nvariables:\n  LT_USERNAME: 'Your_LambdaTest_Username'\n  LT_ACCESS_KEY: 'Your_LambdaTest_Access_Key'\n\nsteps:\n- task: NodeTool@0\n  inputs:\n    versionSpec: '10.x'\n  displayName: 'Install Node.js'\n\n- script: |\n    npm install\n    npm install -g protractor\n    cd conf\n    protractor single.conf.js\n  displayName: 'npm install and build'"
+        "text": "# Node.js\n# Build a general Node.js project with npm.\n# Add steps that analyze code, save build artifacts, deploy, and more:\n# https://docs.microsoft.com/azure/devops/pipelines/languages/javascript\n\ntrigger:\n- master\n\npool:\n  vmImage: 'ubuntu-latest'\n\nsteps:\n- task: NodeTool@0\n  inputs:\n    versionSpec: '10.x'\n  displayName: 'Install Node.js'\n\n- script: |\n    npm install\n    npm install -g protractor\n    cd conf\n    protractor single.conf.js\n  displayName: 'npm install and build'\n  env:\n    LT_USERNAME: $(LT_USERNAME)\n    LT_ACCESS_KEY: $(LT_ACCESS_KEY)"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Parallel Testing",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "# Node.js\n# Build a general Node.js project with npm.\n# Add steps that analyze code, save build artifacts, deploy, and more:\n# https://docs.microsoft.com/azure/devops/pipelines/languages/javascript\n\ntrigger:\n- master\n\npool:\n  vmImage: 'Ubuntu-16.04'\n\nvariables:\n  LT_USERNAME: 'Your_LambdaTest_Username'\n  LT_ACCESS_KEY: 'Your_LambdaTest_Access_Key'\n\nsteps:\n- task: NodeTool@0\n  inputs:\n    versionSpec: '10.x'\n  displayName: 'Install Node.js'\n\n- script: |\n    npm install\n    npm install -g protractor\n    cd conf\n    protractor parallel.conf.js  //for executing parallel testing\n  displayName: 'npm install and build'"
+        "text": "# Node.js\n# Build a general Node.js project with npm.\n# Add steps that analyze code, save build artifacts, deploy, and more:\n# https://docs.microsoft.com/azure/devops/pipelines/languages/javascript\n\ntrigger:\n- master\n\npool:\n  vmImage: 'ubuntu-latest'\n\nsteps:\n- task: NodeTool@0\n  inputs:\n    versionSpec: '10.x'\n  displayName: 'Install Node.js'\n\n- script: |\n    npm install\n    npm install -g protractor\n    cd conf\n    protractor parallel.conf.js  # runs the tests in parallel\n  displayName: 'npm install and build'\n  env:\n    LT_USERNAME: $(LT_USERNAME)\n    LT_ACCESS_KEY: $(LT_ACCESS_KEY)"
       }
     ],
-    "dateModified": "2026-06-09T15:09:24+05:30"
+    "dateModified": "2026-12-14T12:00:00+05:30"
   }) }}
 />
 
@@ -146,7 +146,7 @@ Azure Pipelines is a service presented by Azure DevOps to help projects ship fas
 
 <VerifiedTag value="Verified" />
 
-```
+```yaml title="azure-pipelines.yml"
 # Node.js
 # Build a general Node.js project with npm.
 # Add steps that analyze code, save build artifacts, deploy, and more:
@@ -156,11 +156,7 @@ trigger:
 - master
 
 pool:
-  vmImage: 'Ubuntu-16.04'
-
-variables:
-  LT_USERNAME: 'Your_LambdaTest_Username'
-  LT_ACCESS_KEY: 'Your_LambdaTest_Access_Key'
+  vmImage: 'ubuntu-latest'
 
 steps:
 - task: NodeTool@0
@@ -174,7 +170,12 @@ steps:
     cd conf
     protractor single.conf.js
   displayName: 'npm install and build'
+  env:
+    LT_USERNAME: $(LT_USERNAME)
+    LT_ACCESS_KEY: $(LT_ACCESS_KEY)
 ```
+
+Keep your <BrandName /> username and access key out of the YAML file. Before you run the pipeline, click **Variables** in the pipeline editor (or **Edit** > **Variables** on a saved pipeline), add `LT_USERNAME` and `LT_ACCESS_KEY` with your credentials as the values, and select **Keep this value secret** for `LT_ACCESS_KEY`. Azure Pipelines does not pass secret variables to scripts as environment variables on its own, so the `env` block of the script step maps both to the `LT_USERNAME` and `LT_ACCESS_KEY` environment variables that the sample's configuration files read. If you cloned the sample repository, replace the contents of its `azure-pipelines.yml` with the YAML above before you run it: the sample's own file still sets `LT_USERNAME` and `LT_ACCESS_KEY` in a `variables:` block, and a variable set in the YAML file overrides one set under **Variables**.
 
 **Step 4:** Executing the above file will run the script in <BrandName /> Grid successfully. See the below image of the output.
 
@@ -186,7 +187,7 @@ For running the test in parallel, replace protractor single.conf.js with protrac
 
 <VerifiedTag value="Verified" />
 
-```
+```yaml title="azure-pipelines.yml"
 # Node.js
 # Build a general Node.js project with npm.
 # Add steps that analyze code, save build artifacts, deploy, and more:
@@ -196,11 +197,7 @@ trigger:
 - master
 
 pool:
-  vmImage: 'Ubuntu-16.04'
-
-variables:
-  LT_USERNAME: 'Your_LambdaTest_Username'
-  LT_ACCESS_KEY: 'Your_LambdaTest_Access_Key'
+  vmImage: 'ubuntu-latest'
 
 steps:
 - task: NodeTool@0
@@ -212,8 +209,11 @@ steps:
     npm install
     npm install -g protractor
     cd conf
-    protractor parallel.conf.js  //for executing parallel testing
+    protractor parallel.conf.js  # runs the tests in parallel
   displayName: 'npm install and build'
+  env:
+    LT_USERNAME: $(LT_USERNAME)
+    LT_ACCESS_KEY: $(LT_ACCESS_KEY)
 ```
 
 Monitor and analyze your test result on the <BrandName /> Automation Dashboard.

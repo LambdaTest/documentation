@@ -101,7 +101,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "text": "chrome_options = webdriver.ChromeOptions()\noption = {\n    \"platform\": \"Windows 10\",\n    \"version\": \"latest\",\n    \"name\": test_name,\n    \"Build\": build,\n    \"video\": True,\n    \"visual\": True,\n    \"network\": True,\n    \"console\": True\n}\nchrome_options.set_capability(\"LT:Options\", option)\nbrowser = webdriver.Remote(\n    command_executor=selenium_endpoint,\n    options=chrome_options\n)"
       }
     ],
-    "dateModified": "2026-11-20T00:00:00+05:30"
+    "dateModified": "2026-12-14T12:00:00+05:30"
   }) }}
 />
 
@@ -286,6 +286,28 @@ You can customize these values to test on any browser, version, or OS. Use the [
 
 :::note
 For the full list of supported capabilities, see [Selenium automation capabilities](/support/docs/selenium-automation-capabilities/).
+:::
+
+:::tip Keep credentials out of the hub URL
+Since Selenium 4.27, the Python bindings warn "Embedding username and password in URL could be insecure, use ClientConfig instead" when the hub URL carries your credentials. Selenium 4.26 and later let you connect to the plain hub URL and pass the credentials in a `ClientConfig` instead:
+
+```python
+from os import environ
+from selenium import webdriver
+from selenium.webdriver.remote.client_config import ClientConfig
+
+hub_url = "https://hub.lambdatest.com/wd/hub"
+client_config = ClientConfig(
+    remote_server_addr=hub_url,
+    username=environ.get("LT_USERNAME"),
+    password=environ.get("LT_ACCESS_KEY"),
+)
+browser = webdriver.Remote(
+    command_executor=hub_url,
+    options=chrome_options,
+    client_config=client_config,
+)
+```
 :::
 
 ## Step 5: Run the Test
