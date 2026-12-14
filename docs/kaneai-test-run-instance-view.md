@@ -249,7 +249,7 @@ Anyone with an active shared link can view the test run instance (including the 
 When a test run executes with the **Evidence Reporting** mode, the run is sealed into an evidence pack: the steps, screenshots, logs, verdict, and AI failure analysis for every test instance. Opening the run shows the Evidence Report instead of the Classic view.
 
 :::info Which runs use Evidence Reporting
-Evidence Reporting is available when every test case in the run is authored with **New Experience** and the run executes on **Chrome**. See [Evidence Reporting](/support/docs/kaneai-hyperexecute-test-run-execution/#evidence-reporting) to set up and start such a run.
+Evidence Reporting is available when every test case in the run is authored with **New Experience** and every instance runs on **Chrome desktop** or a **mobile app on a real device**. See [Evidence Reporting](/support/docs/kaneai-hyperexecute-test-run-execution/#evidence-reporting) to set up and start such a run.
 :::
 
 ### Open a Run's Evidence
@@ -309,12 +309,26 @@ The center panel shows the page at the selected step, with its URL. The bar belo
 
 Click the logs icon in the header to open **Test Execution Logs**.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/features/new-test-run-instance/evidence-reporting/execution-logs-terminal.webp').default} alt="Test Execution Logs panel on the Logs tab with the Terminal view open" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/features/new-test-run-instance/evidence-reporting/execution-logs-console.webp').default} alt="Test Execution Logs panel with the Logs, Network, Accessibility and Performance tabs, open on Logs with the Console view" className="doc_img"/>
 
 - **Logs** - Switch between **Console** output from the browser and **Terminal** output from the test run.
 - **Network** - Every request the page made, with its status, method, domain, type, size, time, and a waterfall. Filter by **All**, **JS**, **CSS**, **Img**, **Media**, or **Doc**, search by URL, turn on **Errors Only**, or download the log.
 
 <img loading="lazy" src={require('../assets/images/kane-ai/features/new-test-run-instance/evidence-reporting/execution-logs-network.webp').default} alt="Network tab listing requests with status, method, type, size, time, and a waterfall" className="doc_img"/>
+
+- **Accessibility** - An **Accessibility Summary** of the pages or screens the test visited: the overall status, the WCAG version checked, total issues, affected views, issue types, affected WCAG guidelines, and affected element groups. Click **Get Full Report** to open the complete accessibility report. Available for desktop web and mobile app tests when **Accessibility Testing** is on for the run.
+
+<img loading="lazy" src={require('../assets/images/kane-ai/features/new-test-run-instance/evidence-reporting/execution-logs-accessibility.webp').default} alt="Accessibility tab showing the Accessibility Summary with status, WCAG version, total issues and the Get Full Report button" className="doc_img"/>
+
+- **Performance** - The Lighthouse report for each URL the test visited, with scores for Performance, Accessibility, Best Practices, SEO, and PWA. Use **View Urls** to switch between URLs, or download the report. Available for desktop Chrome tests when **Lighthouse report** is on for the run.
+
+<img loading="lazy" src={require('../assets/images/kane-ai/features/new-test-run-instance/evidence-reporting/execution-logs-performance.webp').default} alt="Performance tab showing Lighthouse scores for a URL with the View Urls selector" className="doc_img"/>
+
+To turn these on, see [Test Configurations for Evidence Reporting runs](/support/docs/kaneai-hyperexecute-test-run-execution/#test-configurations-for-evidence-reporting-runs).
+
+:::note
+Accessibility and Performance results are not included in the downloaded `.evidence` file.
+:::
 
 ### Coverage
 
