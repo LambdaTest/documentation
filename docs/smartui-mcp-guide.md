@@ -78,7 +78,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "https://www.youtube.com/@TestMuAI"
       ]
     },
-    "dateModified": "2026-12-11T14:00:00+05:30"
+    "dateModified": "2026-12-14T12:00:00+05:30"
   }) }}
 />
 
@@ -86,8 +86,17 @@ The SmartUI MCP server, [`@lambdatest/smartui-mcp`](https://www.npmjs.com/packag
 
 The server runs on your machine. Screenshots and page data are downloaded and processed locally, and only the results are sent to the agent.
 
-:::info
-For claude.ai or ChatGPT, or where you cannot run Node.js, use the SmartUI tools of the hosted <BrandName /> MCP server instead: see [SmartUI MCP Tool](/support/docs/smartui-mcp-server/).
+:::info Two ways to use SmartUI from an AI agent
+This page covers the SmartUI MCP server, which runs on your machine and has 23 tools. The hosted <BrandName /> MCP Server also has 13 SmartUI tools, with nothing to install; see [SmartUI MCP Tool](/support/docs/smartui-mcp-server/).
+
+| | SmartUI tools in <BrandName /> MCP Server | SmartUI MCP server |
+|---|---|---|
+| Where it runs | Hosted by <BrandName />; nothing to install | On your machine, as the npm package [`@lambdatest/smartui-mcp`](https://www.npmjs.com/package/@lambdatest/smartui-mcp) |
+| Tools | 13 | 23 |
+| Works with | Any MCP client, including claude.ai and ChatGPT | Clients that can run a local command: Claude Code, Codex, Gemini CLI, Cursor, Claude Desktop |
+| Best for | Checking builds, CI pass or fail gates, approving or rejecting screenshots, uploading screenshots, merging baselines | Reviewing a build: what changed in each screenshot and why (page changes, image crops, history), ignore regions, approving or rejecting screenshots |
+
+Both use the same <BrandName /> username and access key, and you can add both to the same agent.
 :::
 
 ## Prerequisites
@@ -173,7 +182,7 @@ To update the server later, run `npm install -g @lambdatest/smartui-mcp@latest` 
 
 ## Available Tools
 
-The SmartUI MCP server provides 23 tools.
+The SmartUI MCP server provides 23 tools. The 13 SmartUI tools of the hosted <BrandName /> MCP Server are listed in [SmartUI MCP Tool](/support/docs/smartui-mcp-server/#available-tools).
 
 | Tool | What it does | Access |
 |---|---|---|
