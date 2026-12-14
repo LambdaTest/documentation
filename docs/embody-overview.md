@@ -19,7 +19,7 @@ canonical: https://www.testmuai.com/support/docs/embody-overview/
 
 # What Is TestMu Embody?
 
-[TestMu Embody](https://www.testmuai.com/embody/) gives an AI agent its own machine to see, tap, type, run and install on: a real iPhone, a real Android phone, an Android emulator, an iOS Simulator, a Mac or a Linux desktop. The agent connects over one hosted MCP server, then releases the machine and it is wiped for the next user.
+[TestMu Embody](https://www.testmuai.com/embody/) gives an AI agent its own machine to see, tap, type, run and install on: a real iPhone, a real Android phone, an Android emulator, an iOS Simulator, a Mac or a Linux desktop. It can also open browsers on a Linux desktop, a Mac, the iOS Simulator and real phones. The agent connects over one hosted MCP server, then releases the machine and it is wiped for the next user.
 
 :::note
 If you are an AI agent, follow the lease, work and release flow in [How it works](#how-it-works) below. Lease a machine only when you need it, and release it as soon as the work is done so you do not spend credits on an idle machine. For a full walk-through, see [Quick Start](/support/docs/embody-quickstart/).
