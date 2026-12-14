@@ -82,9 +82,9 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 
 The Amazon Connect integration connects an agentic self-service AI agent built on Amazon Connect (Amazon Q in Connect) to a Phone Caller agent in the TestMu AI Agent Testing Platform. When you save the connection, TestMu AI imports the agent's prompt and tools. After each test call ends, it reads the tool calls the agent made and checks them against the scenario.
 
-On an IVR agent, the same Amazon Connect card imports a published contact flow as the agent's **IVR System Map**. No Amazon Q in Connect agent is needed, and after each test call TestMu AI reads back what Connect recorded for that contact. See [Amazon Connect for IVR Agents](#amazon-connect-for-ivr-agents).
+On an IVR agent, the same Amazon Connect card imports a published contact flow as the agent's **IVR System Map**. No Amazon Q in Connect agent is needed, and after each test call TestMu AI checks the IVR's prompt wording against the flow and reads back what Connect recorded for that contact. See [Amazon Connect for IVR Agents](#amazon-connect-for-ivr-agents).
 
-Without the integration, TestMu AI still tests any Amazon Connect phone number, with transcripts, recordings, grading, and call quality metrics. Connect it on a Phone Caller agent when you also want the prompt imported and the tool calls checked, or on an IVR agent when you want the contact flow imported and the Connect contact read back.
+Without the integration, TestMu AI still tests any Amazon Connect phone number, with transcripts, recordings, grading, and call quality metrics. Connect it on a Phone Caller agent when you also want the prompt imported and the tool calls checked, or on an IVR agent when you want the contact flow imported, the prompt wording checked, and the Connect contact read back.
 
 ## Integration at a Glance
 
@@ -98,6 +98,7 @@ Without the integration, TestMu AI still tests any Amazon Connect phone number, 
 | **What you need** | The AWS region, the Connect instance ID, the AI agent ID (optional on an IVR agent), and read-only AWS access keys. |
 | **What is imported** | The AI agent's prompt and tools, when you save. |
 | **What is checked** | Whether the agent called each tool a scenario expects, with the arguments and result of every call. |
+| **What else you get** | An **Agent Trace** for each call: every agent turn with the model calls and tool calls inside it. |
 | **When tool calls appear** | Up to a minute after the call ends. |
 
 ## Prerequisites
@@ -178,18 +179,21 @@ Open a call and select the **Tool Calls** tab.
 | **Expected Tool Validation** | Each tool selected on the scenario, marked **Called** or **Not Called**. |
 | **Selected AUT Tool Calls** | Each call the agent made to a selected tool, with its status, arguments, and result. |
 | **AUT Tool Calls** | Every tool the agent called, including tools you didn't select, so unexpected calls are visible. |
+| **Other AUT Tool Calls With Issues** | Calls with a problem to tools the scenario didn't select. |
+| **Agent Trace** | The agent's own trace of the call: each turn with its model calls and tool calls as a timeline, and any failed step with the reason. |
 
 - Read the transcript and the tool calls together. If the agent says it updated or transferred something while the tool shows **Not Called**, it claimed an action it didn't take.
-- A tool that ran but returned an error still shows **Called**, so check the result of each call.
+- A tool that returned an error still shows **Called**, and the call is flagged with the error.
+- Each call's arguments are compared with the call's test data and marked **Matches** or **Differs**. These checks don't change the call's result.
 - **Not Called** can be the right outcome, for example when the caller never gave the agent the details it needed.
 
 ## Amazon Connect for IVR Agents {#amazon-connect-for-ivr-agents}
 
 ---
 
-An IVR under test is a contact flow: a keypad menu tree that Amazon Connect runs on its own, with no Amazon Q in Connect agent behind it. So there is no AI agent prompt to import and no tool calls to read back. The flow definition holds every prompt, keypad digit, and route instead, and the integration turns it into the IVR agent's **IVR System Map**. After each test call, TestMu AI reads back what Connect recorded for that contact, which gives you evidence from the IVR's own side that a transcript can't.
+An IVR under test is a contact flow: a keypad menu tree that Amazon Connect runs on its own, with no Amazon Q in Connect agent behind it. So there is no AI agent prompt to import and no tool calls to read back. The flow definition holds every prompt, keypad digit, and route instead, and the integration turns it into the IVR agent's **IVR System Map**. After each test call, TestMu AI compares what the IVR said with the wording in the imported flow, and reads back what Connect recorded for that contact, which gives you evidence from the IVR's own side that a transcript can't.
 
-If you only want to dial the number and grade transcripts, recordings, and call quality, you don't need the integration. Connect it when you want the system map read from the deployed flow, or evidence of what the IVR did.
+If you only want to dial the number and grade transcripts, recordings, and call quality, you don't need the integration. Connect it when you want the system map read from the deployed flow, the prompt wording checked against it, or evidence of what the IVR did.
 
 ### How the IVR Integration Works {#ivr-integration-at-a-glance}
 
@@ -200,8 +204,8 @@ If you only want to dial the number and grade transcripts, recordings, and call 
 | **Where you connect** | The agent's **Integrations** tab, on the **Amazon Connect** card. |
 | **What you need** | The AWS region, the Connect instance ID, and an access key pair for a read-only IAM identity. |
 | **What is imported** | The contact flow as the **IVR System Map**, plus a written specification of the flow as the agent's prompt. |
-| **What is checked** | The scripted keypad walk, and the contact Amazon Connect recorded for the call. |
-| **When results appear** | The graded walk comes with the call result. The Connect read-back follows within a few minutes, because Connect indexes a contact some time after the call ends. |
+| **What is checked** | The scripted keypad walk, the wording the IVR played against the flow's own prompts, and the contact Amazon Connect recorded for the call. |
+| **When results appear** | The graded walk and the prompt wording check come with the call result. The Connect read-back follows within a few minutes, because Connect indexes a contact some time after the call ends. |
 
 ### IVR Prerequisites {#ivr-prerequisites}
 
@@ -255,17 +259,19 @@ AWS access keys are secrets. Enter them only in the Amazon Connect integration f
 
 1. Open the IVR agent and select **Integrations**.
 2. Select **Connect** on the **Amazon Connect** card.
-3. Fill in the fields, then select **Save**. TestMu AI checks the credentials by listing the instance's phone numbers before it stores them.
+3. Fill in the fields, then select **Save**. TestMu AI checks the credentials by listing the instance's phone numbers before it stores them, then points you to the **IVR System Map** tab to [import the contact flow](#import-contact-flow).
 
 | Field | Where to find it |
 |---|---|
 | **AWS Region** | The region your Connect instance runs in, such as `us-west-2`. |
 | **Connect Instance ID** | In the Connect console under **Account overview**, or the UUID after `instance/` in the instance ARN. |
-| **AI Agent ID** (optional) | Leave it blank for a classic IVR. A contact flow has no Amazon Q in Connect agent, so there is no ID to enter. Fill it in only if your flow hands off to an agentic self-service (**ORCHESTRATION**) agent and you also want that agent's tool calls observed. |
-| **Access Key ID** and **Secret Access Key** | The keys of the read-only IAM identity from [IVR Prerequisites](#ivr-prerequisites). The secret access key is shown only once, when the access key is created. |
-| **Session Token** (optional) | Only for temporary credentials from AWS STS. |
+| **AI Agent ID** (optional) | Leave it blank for a classic IVR. A contact flow has no Amazon Q in Connect agent, so there is no ID to enter. Fill it in only if your flow hands off to an agentic self-service (**ORCHESTRATION**) agent and you also want that agent's tool calls observed. A saved ID can be removed. |
+| **Access Key ID** and **Secret Access Key** | The keys of the read-only IAM identity from [IVR Prerequisites](#ivr-prerequisites). Enter both together: they're saved as a pair. The secret access key is shown only once, when the access key is created. |
+| **Session Token** (optional) | Only for temporary credentials from AWS STS. A saved token can be removed. |
 
-One Amazon Connect connection is stored per agent, so saving again replaces it. Once linked, the card shows **Connected**. Select **Re-sync** to re-read the instance after you change anything in AWS.
+One Amazon Connect connection is stored per agent, so saving again replaces it. Once linked, the card shows **Connected**. Select **Re-sync** to re-read the instance after you change anything in AWS. On an IVR agent, the **Prompt** page doesn't offer **Sync from Amazon Connect**: the prompt comes from the flow import.
+
+<img loading="lazy" src={require('../assets/images/agent-to-agent/amazon-connect-ivr-integrations-connected.webp').default} alt="Integrations tab of an IVR agent with the Amazon Connect card showing Connected and a Re-sync button, and the How it works panel linking the IVR agent and Amazon Connect for IVR agents guides" width="1915" height="951" className="doc_img"/>
 
 ### Import the Contact Flow as the IVR System Map {#import-contact-flow}
 
@@ -273,6 +279,9 @@ Without the integration, the platform builds the map by reconstructing the phone
 
 1. Open the **IVR System Map** tab.
 2. Select **Import from Amazon Connect**. It sits beside the map heading, and it also appears in the empty state when no map has been built yet.
+
+<img loading="lazy" src={require('../assets/images/agent-to-agent/amazon-connect-ivr-system-map-import.webp').default} alt="IVR System Map tab of an IVR agent with the Import from Amazon Connect button beside the heading, counts of menus, decision points, deepest path, reachable paths and dead-ends, and the flow drawn as a node diagram" width="1918" height="943" className="doc_img"/>
+
 3. Pick the contact flow that answers your test number. Only flows of type `CONTACT_FLOW` are listed, with archived flows last.
 4. Leave **Follow hand-offs to other flows** on unless the flow stands alone, then select **Import flow**. This option stitches the flows this one transfers to into a single map, so a caller's whole journey is covered.
 
@@ -294,16 +303,33 @@ Generating scenarios rebuilds the map from the prompt, and the newest map wins. 
 
 Generate scenarios as usual from the **Scenarios** tab. Because the prompt now holds the flow's specification, each scenario names a route that exists in the contact flow, such as a billing menu that returns to the main menu.
 
+<img loading="lazy" src={require('../assets/images/agent-to-agent/amazon-connect-ivr-generate-scenarios.webp').default} alt="Generate Scenarios panel open over the Scenarios list of an IVR agent, whose three scenarios each name a route in the imported contact flow, such as Billing Menu to Main Menu navigation" width="1918" height="940" className="doc_img"/>
+
 - Set **Who Speaks First** to **IVR speaks first** on each scenario. An IVR starts talking as soon as it answers, so this keeps the simulated caller from talking over the greeting.
 - Read the **Digits to enter** line in each scenario. That is exactly what the simulated caller presses.
 
-### Run an IVR Test and Read What Connect Recorded {#ivr-connect-read-back}
+### Run an IVR Test and Read the Results {#ivr-connect-read-back}
 
 Start with a single call before you run a whole suite, and check the call count in the **Confirm Run** dialog before anything is dialed. [IVR Testing Tips](#ivr-testing-tips) explains why IVR calls should run one at a time.
 
-Open the call result and select **Validation Results**. It shows the graded walk: each hop the scenario scripted, whether it happened, and when.
+<img loading="lazy" src={require('../assets/images/agent-to-agent/amazon-connect-ivr-confirm-run.webp').default} alt="Confirm Run dialog for an IVR suite that will dial 1 call in region US, listing the scenario with its voice, background noise and iteration, and the Trigger 1 call button" width="1918" height="940" className="doc_img"/>
 
-Below the walk is what Amazon Connect recorded for the same call, read back from your instance. It's the IVR counterpart to [tool call checking](#run-a-test-and-read-the-tool-calls) on a Phone Caller agent, and it doesn't come from the transcript.
+Open the call result and select **Validation Results**. For an IVR run, it shows the graded walk instead of the usual criteria list: each hop the scenario scripted, whether it happened, and when.
+
+#### Prompt Wording {#prompt-wording}
+
+The walk shows whether each step was reached, not whether the IVR said the right words when it got there. Below the walk, **Prompt wording** compares each expected prompt from the imported flow with the transcript, word for word, and scores it. A prompt counts as played at 80% or above, and one that falls short names the word it failed on. The comparison is deterministic, so the same call always gets the same score.
+
+- **As scripted:** the prompt was played as the flow has it, allowing for ordinary transcription noise.
+- **Differs:** read it against the transcript before you treat it as a defect. On a short prompt, a wrong branch and a transcription slip look alike, and transcription often clips the opening greeting at call start.
+
+:::note
+An absent **Prompt wording** panel means nothing was measured, not that everything passed. The expected wording comes from the imported flow, so without an import the panel doesn't appear. Re-import after you change prompts in Connect, so the expected wording matches what callers now hear.
+:::
+
+#### What Amazon Connect Recorded {#what-connect-recorded}
+
+Below that is what Amazon Connect recorded for the same call, read back from your instance. It's the IVR counterpart to [tool call checking](#run-a-test-and-read-the-tool-calls) on a Phone Caller agent, and it doesn't come from the transcript.
 
 | Field | What it shows |
 |---|---|
@@ -326,6 +352,8 @@ An empty **Captured by the IVR** list is normal. Only values a flow writes with 
 | The flow list is empty or missing a flow | Only published flows of type `CONTACT_FLOW` are listed. Check that the flow is published and that the IAM identity can list it. |
 | The map doesn't match the flow you imported | Scenario generation rebuilt it. Check the heading for the map's source, then re-import. |
 | The prompt didn't change after an import | The agent already had a prompt that an import didn't write, so it was kept. Clear it and import again. |
+| The **Prompt wording** panel is missing | There is no imported flow to take the expected wording from, so nothing was measured. Import the contact flow, then run the call again. The check runs when a call is analyzed and isn't added to calls already graded. |
+| A prompt reads **Differs** but sounds right on the recording | Compare it with the transcript. The check reads the transcript, so words that were never transcribed, most often the opening greeting, count as not played. |
 | The Connect panel is missing on a call result | Either the agent has no Amazon Connect integration, or Connect hadn't indexed the contact yet. TestMu AI retries for several minutes after the call. |
 | "No Connect contact could be matched" | The call never reached Connect. If it also ended with no audio, see the first tip in [IVR Testing Tips](#ivr-testing-tips). |
 | Calls end immediately as busy | Two calls from the same caller number to the same Connect number at once are rejected. Run IVR suites one call at a time. |
@@ -333,9 +361,10 @@ An empty **Captured by the IVR** list is normal. Only values a flow writes with 
 ### IVR Testing Tips {#ivr-testing-tips}
 
 - **Run IVR suites one call at a time.** Concurrent calls from the same caller number to the same Connect number are rejected by the carrier, and those calls never reach Connect: they show as busy, with no contact and no transcript.
-- **Re-import after changing the flow.** The map and the prompt are a snapshot, and the heading on the **IVR System Map** tab shows when it was taken.
+- **Re-import after changing the flow.** The map, the prompt, and the expected wording are a snapshot, and the heading on the **IVR System Map** tab shows when it was taken.
 - **Store what you want to verify.** Add an **Update contact attributes** block wherever you want a captured value checkable from outside the transcript, such as stored digits, a chosen branch, or a retry counter.
 - **Read the walk and the Connect panel together.** The walk shows what the caller experienced, and the panel shows what the IVR did about it.
+- **Read a differing prompt before you file it.** Prompt wording is a measurement, not a verdict. It points you to the transcript, and the transcript tells you whether the IVR or the transcription was at fault.
 
 ## Troubleshooting
 
@@ -374,6 +403,6 @@ An empty **Captured by the IVR** list is normal. Only values a flow writes with 
 
 ---
 
-- **Phone Caller agents:** [Cartesia](/support/docs/test-cartesia-agents/), [ElevenLabs](/support/docs/test-elevenlabs-agents/), [Retell](/support/docs/test-retell-agents/), [Vapi](/support/docs/test-vapi-agents/), and [Salesforce Agentforce](/support/docs/test-agentforce-agents/).
+- **Phone Caller agents:** [Cartesia](/support/docs/test-cartesia-agents/), [ElevenLabs](/support/docs/test-elevenlabs-agents/), [Google CES](/support/docs/test-google-ces-agents/), [Retell](/support/docs/test-retell-agents/), [Vapi](/support/docs/test-vapi-agents/), and [Salesforce Agentforce](/support/docs/test-agentforce-agents/).
 - **Voice agents:** [Deepgram Voice Agent](/support/docs/test-deepgram-voice-agents/).
 - See [Phone Agent Testing](/support/docs/phone-agent/) for everything else a phone test covers.
