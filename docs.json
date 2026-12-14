@@ -102,6 +102,8 @@
                   "kane-cli-use-cases",
                   "api-testing-with-kane-cli",
                   "kane-cli-with-ai-coding-agents",
+                  "kane-cli-claude-code",
+                  "kane-cli-codex",
                   "kane-cli-ecommerce-testing",
                   "kane-cli-payments-testing",
                   "kane-cli-devtools-performance-testing",
@@ -316,6 +318,16 @@
     {
       "source": "/docs/kane-cli-mobile-emulator",
       "destination": "/docs/kane-cli-mobile",
+      "permanent": true
+    },
+    {
+      "source": "/docs/kane-cli-getting-started",
+      "destination": "/docs/kane-cli-quickstart",
+      "permanent": true
+    },
+    {
+      "source": "/docs/kane-cli-agent-output",
+      "destination": "/docs/kane-cli-agent-mode",
       "permanent": true
     }
   ]

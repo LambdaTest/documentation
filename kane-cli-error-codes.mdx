@@ -341,8 +341,8 @@ The agent completed its actions but one or more assertions or checkpoints did no
 | Code | Meaning |
 |------|---------|
 | `0` | Run passed |
-| `1` | Run failed (agent reached an unrecoverable failure, or the upload failed) |
-| `2` | Error (auth, TMS credential exchange, configuration, Chrome, unknown subcommand, or unhandled exception) |
+| `1` | Run did not pass, ended with no result, or the upload failed |
+| `2` | Error (sign-in, TMS credential exchange, configuration, no start URL, Chrome, network, an unknown subcommand, or an unhandled error). There may be no `run_end` line |
 | `3` | Run was cancelled or hit the `--timeout` |
 
 - An unresolved-variable warning (`code: "unresolved_variables"`) does not change the exit code. A step that fails on the literal `{{name}}` text still fails the run.

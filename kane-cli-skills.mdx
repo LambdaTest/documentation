@@ -112,7 +112,7 @@ If Claude Code is already running, restart it to load the skill. Then ask for an
 
   <Tab title="Codex CLI">
 
-The Kane CLI skill for Codex CLI is a folder in `~/.agents/skills/`, the skills directory Codex CLI reads. Inside a repository that has its own `.agents/skills/` folder, the project copy wins. The installer writes the skill to `~/.agents/skills/kane-cli/`.
+The Kane CLI skill for Codex CLI is a folder in `~/.agents/skills/`, the skills directory Codex CLI reads. Codex CLI also scans a repository's own `.agents/skills/` folder. It does not merge same-name skills, so a project copy and the global copy can both appear. Keep one copy. The installer writes the skill to `~/.agents/skills/kane-cli/`.
 
 **Global install** (available in all projects):
 
