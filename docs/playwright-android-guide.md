@@ -625,16 +625,12 @@ Use the [Playwright Android Capability Generator](https://www.testmuai.com/playw
 When you run a test on a specific device, the exact model you selected may not be available. A regular expression (REGEX) widens the device search so you get any matching device. For example, to run on any Pixel device rather than one specific model, use a REGEX for `deviceName`. See [how to match devices with a REGEX](/support/docs/regular-expression-appium/) for details.
 
 
-## Related Playwright Guides
-***
 
-Continue with these related guides to extend your Playwright coverage on TestMu AI.
+## FAQs
 
-- [How to test WebView apps with Playwright](/support/docs/playwright-webview-test/) covers the `isPwMobileWebviewTest` capability for hybrid apps.
-- [How to run Playwright tests on real iOS devices](/support/docs/playwright-ios-device/) mirrors this setup for iOS.
-- [How to configure Playwright capabilities](/support/docs/playwright-test-execution-setup/) documents every supported capability key.
+---
 
-## Handle Pop-ups During Test Execution
+**Q: How do I handle pop-ups during test execution?**
 
 Some websites show a pop-up, such as a notification prompt, after the page loads. The pop-up blocks clicks on the elements behind it. Add a notification handler that clicks the pop-up's dismiss button when it appears and continues when it does not. This lets the same test pass whether or not the pop-up is shown. Below is a sample snippet demonstrating how to handle a notification pop-up after the website has loaded.
 
@@ -703,5 +699,15 @@ dismissChromeNotificationPrompt(page);
 
 </TabItem> 
 </Tabs>
+
+
+## Related Playwright Guides
+***
+
+Continue with these related guides to extend your Playwright coverage on TestMu AI.
+
+- [How to test WebView apps with Playwright](/support/docs/playwright-webview-test/) covers the `isPwMobileWebviewTest` capability for hybrid apps.
+- [How to run Playwright tests on real iOS devices](/support/docs/playwright-ios-device/) mirrors this setup for iOS.
+- [How to configure Playwright capabilities](/support/docs/playwright-test-execution-setup/) documents every supported capability key.
 
 

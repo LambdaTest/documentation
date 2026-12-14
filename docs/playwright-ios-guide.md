@@ -729,10 +729,13 @@ After a run finishes, open the TestMu AI Automation Dashboard to review your Pla
 
 :::
 
-## Related Playwright Guides
-***
 
-## Handle Pop-ups During Test Execution
+
+## FAQs
+
+---
+
+**Q: How do I handle pop-ups during test execution?**
 
 Some websites show a pop-up, such as a notification prompt, after the page loads. The pop-up blocks clicks on the elements behind it. Add a notification handler that clicks the pop-up's dismiss button when it appears and continues when it does not. This lets the same test pass whether or not the pop-up is shown. Below is a sample snippet demonstrating how to handle a notification pop-up after the website has loaded.
 
@@ -803,6 +806,8 @@ dismissChromeNotificationPrompt(page);
 </Tabs>
 
 
+## Related Playwright Guides
+***
 
 Continue with the guides below to expand your Playwright mobile and cloud test coverage on TestMu AI.
 
