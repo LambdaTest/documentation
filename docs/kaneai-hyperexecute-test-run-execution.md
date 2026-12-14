@@ -352,7 +352,7 @@ Test case failure retries are supported only for code exported from **May 10, 20
 ### Test Configurations for Evidence Reporting runs
 ***
 
-A run using **Evidence Reporting** shows its own Advanced Configurations panel with five sections: **Test Configurations**, **Policy**, **Network Settings**, **Visual Regression** and **Reports**. Console and network logs are not listed, because every Evidence Report captures them for each step.
+A run using **Evidence Reporting** shows its own Advanced Configurations panel with seven sections: **Test Configurations**, **Policy**, **Network Settings**, **Performance**, **Visual Regression**, **Accessibility Testing** and **Reports**. Console and network logs are not listed, because every Evidence Report captures them for each step.
 
 **Test Configurations**
 
@@ -388,9 +388,37 @@ See [Adaptive Heal and Dynamic Test](/support/docs/kaneai-healing-and-dynamic-te
 | **Geolocation** | Route test traffic from a specific region. See the list of supported geolocations [here](/support/docs/selenium-geolocation-capabilities/). |
 | **Regions** | Pick the region of the machines that run the tests. The **Desktop browsers** row shows how many tests it covers. A desktop region can't be chosen when the run includes macOS or Windows tests. |
 
+**Performance**
+
+<img loading="lazy" src={require('../assets/images/kane-ai/test-manager/test-plan-execute-hyperexecute/evidence-advanced-configurations-performance.webp').default} alt="Performance for an Evidence Reporting run showing the Lighthouse report toggle for desktop Chrome tests" className="doc_img"/>
+
+| Setting | Description |
+|---|---|
+| **Lighthouse report** | Generate a Lighthouse performance report for each desktop Chrome test. Mobile app tests are not covered. May slow down execution time. |
+
+The results appear in the **Performance** tab of the test instance in the Evidence Report. See [Test Execution Logs](/support/docs/kaneai-test-run-instance-view/#test-execution-logs).
+
 **Visual Regression**
 
 Add visual testing to the run: select browsers, viewports, devices, and orientation. See [Visual Testing with SmartUI](/support/docs/kaneai-smartui-visual-testing/) for details.
+
+**Accessibility Testing**
+
+<img loading="lazy" src={require('../assets/images/kane-ai/test-manager/test-plan-execute-hyperexecute/evidence-advanced-configurations-accessibility.webp').default} alt="Accessibility Testing for an Evidence Reporting run with the toggle on, showing WCAG Version, Best Practices and Needs Review" className="doc_img"/>
+
+Run accessibility checks on desktop web and mobile app tests. Turn on **Accessibility Testing** first to change the options below. Accessibility reports for desktop tests need Chrome version 90 or above. May slow down execution time.
+
+| Setting | Description |
+|---|---|
+| **WCAG Version** | Select the WCAG version to check against. The default is WCAG 2.1 AA. |
+| **Best Practices** | Include best-practice checks in addition to the WCAG rules. |
+| **Needs Review** | Include checks that flag issues needing manual review. |
+
+The results appear in the **Accessibility** tab of the test instance in the Evidence Report. See [Test Execution Logs](/support/docs/kaneai-test-run-instance-view/#test-execution-logs).
+
+:::note
+Accessibility and Performance results are shown in the Evidence Report on <BrandName />. They are not included in the downloaded `.evidence` file.
+:::
 
 **Reports**
 
