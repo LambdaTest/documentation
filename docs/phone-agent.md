@@ -126,9 +126,9 @@ These features apply to phone caller agents, and the walkthroughs below don't co
 - **Test profiles.** A test profile holds the data a call runs with, such as a customer ID or a caller name, so you can run data-driven calls. Validation cards show the value each call used, captured when the call is dialed, so editing a profile later doesn't change earlier results.
 - **Test data sets.** For inbound agents, upload a spreadsheet (CSV or Excel) in which each row is one caller, with details such as an account number, a PIN, or menu choices, and assign it to a scenario in a suite. The suite places one call for each row. On the **Test Profile** tab, test data sets have their own section below the test profiles.
 - **Agent profiles.** For inbound tests, an agent profile is a reusable caller persona with a name, phone number, voice, and background noise, kept in a library for your whole organization. Each profile can be switched between active and inactive.
-- **Live call monitoring.** Follow each call's status and duration while it runs, and end a call in progress. On the **Suites** tab, a suite moves from **Running** to its final result without reopening the page, and stays **Running** while its calls are queued.
+- **Live call monitoring.** Follow each call's status and duration while it runs, and end a call in progress. On the **Suites** tab, a suite moves from **Running** to its final result without reopening the page. An inbound suite stays **Running** while its calls are queued.
 - **Recordings and transcripts.** Every call produces a recording and a speaker-identified transcript. Keypad tones (DTMF) appear in the transcript, so you can test IVR menu navigation. Click anywhere on the waveform to jump to that moment, drag to scrub, or use keyboard shortcuts to move through the recording.
-- **Voice platform integrations.** If your agent runs on Amazon Connect, Cartesia, ElevenLabs, Retell, Vapi, or Salesforce Agentforce, connect it on the **Integrations** tab to import its prompt and tools, and see whether your agent called each expected tool on every test call. See the setup for [Amazon Connect](/support/docs/test-amazon-connect-bots/), [Cartesia](/support/docs/test-cartesia-agents/), [ElevenLabs](/support/docs/test-elevenlabs-agents/), [Retell](/support/docs/test-retell-agents/), [Vapi](/support/docs/test-vapi-agents/), or [Agentforce](/support/docs/test-agentforce-agents/#agentforce-integration).
+- **Voice platform integrations.** If your inbound agent runs on Amazon Connect, Cartesia, ElevenLabs, Google CES, Retell, Vapi, or Salesforce Agentforce, connect it on the **Integrations** tab to import its prompt and tools, and see whether your agent called each expected tool on every test call. See the setup for [Amazon Connect](/support/docs/test-amazon-connect-bots/), [Cartesia](/support/docs/test-cartesia-agents/), [ElevenLabs](/support/docs/test-elevenlabs-agents/), [Google CES](/support/docs/test-google-ces-agents/), [Retell](/support/docs/test-retell-agents/), [Vapi](/support/docs/test-vapi-agents/), or [Agentforce](/support/docs/test-agentforce-agents/#agentforce-integration).
 - **Insights.** For inbound agents, the **Insights** page groups calls into runs, past calls included, so older projects appear too. The project overview lists each suite's pass rate against its target and its last 10 runs, and each suite has **Run** and **Compare** pickers, a pass-rate-per-run chart, a run drawer listing every call, six KPI tiles, and scenario cards grouped as **Broke**, **Still failing**, **Fixed**, and **Healthy**.
 - **Business reports.** Select **Export report** on the suite results page or on a share page to export a PDF or HTML report. Choose the latest result for each scenario or a date range, or, on the suite results page, pick results from the list (one per scenario). Then choose the scenarios and whether to include transcripts in full, as excerpts around failures, or not at all. The report shows a readiness verdict, KPI tiles that each say why they are **On track**, **At risk**, or **Off track**, top issues, changes since the last run, a scorecard, and scenario details. Personal data is masked by default and always masked in reports from share links, recordings are never included, and reports use no credits.
 
@@ -238,6 +238,8 @@ Follow these six steps in the dashboard to run live test calls with your outboun
 
 **Step 5: Run the suite.** On the **Suites** tab, click **Run** next to your suite. The platform reserves recipient numbers from the outbound number pool, your agent calls them, and the platform answers as the simulated recipient. Because the platform answers, your agent speaks first.
 
+The suite shows **Queued** until your agent's call connects. A call that is never placed shows **Timed Out**, and a warning appears when only some scenarios of a run started.
+
 The suite holds its reserved numbers until you release them, so click **Clear Reservations** in the suite dialog when the run is done.
 
 <img loading="lazy" src={require('../assets/images/agent-to-agent/outbound-phone-agent-suite-clear-reservations.webp').default} alt="Suite dialog for an outbound phone agent with a selected scenario and the Clear Reservations button for releasing reserved pool numbers" width="1918" height="943"  className="doc_img"/>
@@ -257,9 +259,9 @@ The suite holds its reserved numbers until you release them, so click **Clear Re
 
 Post Analysis scores recordings of real production calls with the same metrics as live test calls, without placing new calls. Use it to check how your agent performs with real customers. It works for inbound and outbound agents.
 
-Follow these steps on the agent whose calls you want to analyze. Step 2 applies to inbound agents only.
+Follow these steps on the agent whose calls you want to analyze. Steps 2 and 6 apply to inbound agents only.
 
-**Step 1: Switch to Post Analysis.** Open the agent and select **Post Analysis** from the analysis dropdown at the top right. The agent then shows **Voice Analysis**, which lists your uploaded recordings, and **Metric Config**. Inbound agents also have an **Agent Context** page.
+**Step 1: Switch to Post Analysis.** Open the agent and select **Post Analysis** from the analysis dropdown at the top right. The agent then shows **Voice Analysis**, which lists your uploaded recordings, and **Metric Config**. Inbound agents also have an **Agent Context** page and an **Insights** tab.
 
 <img loading="lazy" src={require('../assets/images/agent-to-agent/phone-agent-post-analysis-voice-analysis.webp').default} alt="Post Analysis mode of an inbound phone agent showing the Voice Analysis and Metric Config tabs and the Upload Recordings button" width="1918" height="946"  className="doc_img"/>
 
@@ -273,7 +275,9 @@ Follow these steps on the agent whose calls you want to analyze. Step 2 applies 
 - Pick an accent at upload to check your agent's pronunciation. The findings appear on the recording's details page.
 - On inbound agents, each recording is charged only once, and your credit balance is checked before grading starts.
 
-**Step 5: Review a recording.** Open a recording from the list. Play the call, follow the speaker-identified transcript with any keypad inputs (0 to 9, star, pound), and download the audio and transcript if you need them elsewhere. To find calls again later, bookmark and tag them, then search or filter the list by name, status, date, or tag.
+**Step 5: Review a recording.** The list shows each recording's result: pass, fail, or needs improvement. Open a recording to play the call, follow the speaker-identified transcript with any keypad inputs (0 to 9, star, pound), and download the audio and transcript if you need them elsewhere. To find calls again later, bookmark and tag them, then search or filter the list by name, status, date, or tag.
+
+**Step 6: Read the insights (inbound agents).** The **Insights** tab summarizes your analyzed recordings: how many passed, failed, need improvement, or aren't analyzed yet, top issues, sentiment, results by tag and metric, and recordings that need attention. Click a count to open those recordings, and filter by period, tag, or agent context.
 
 ## Phone Agent Metrics {#metrics}
 
@@ -329,5 +333,5 @@ API users can follow a test call while it runs through its call events stream, `
 - See how to [load test an inbound phone agent](/support/docs/phone-agent-performance-testing/) with concurrent calls.
 - See how to [run phone agent tests from the terminal](/support/docs/agent-testing-cli/) with the CLI.
 - See how to [test a scripted IVR menu](/support/docs/ivr-agent/), including [Twilio IVRs](/support/docs/test-twilio-ivr/).
-- See how to connect [Amazon Connect](/support/docs/test-amazon-connect-bots/), [Cartesia](/support/docs/test-cartesia-agents/), [ElevenLabs](/support/docs/test-elevenlabs-agents/), [Retell](/support/docs/test-retell-agents/), [Vapi](/support/docs/test-vapi-agents/), or [Salesforce Agentforce](/support/docs/test-agentforce-agents/#agentforce-integration) agents for tool call validation.
+- See how to connect [Amazon Connect](/support/docs/test-amazon-connect-bots/), [Cartesia](/support/docs/test-cartesia-agents/), [ElevenLabs](/support/docs/test-elevenlabs-agents/), [Google CES](/support/docs/test-google-ces-agents/), [Retell](/support/docs/test-retell-agents/), [Vapi](/support/docs/test-vapi-agents/), or [Salesforce Agentforce](/support/docs/test-agentforce-agents/#agentforce-integration) agents for tool call validation.
 - See how the platform [runs an evaluation end to end](/support/docs/architecture-and-how-evaluation-works/).

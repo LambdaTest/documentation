@@ -165,9 +165,11 @@ Open a call and select the **Tool Calls** tab.
 | **Expected Tool Validation** | Each tool selected on the scenario, marked **Called** or **Not Called**. |
 | **Selected AUT Tool Calls** | Each call the agent made to a selected tool, with its status, arguments, and result. |
 | **AUT Tool Calls** | Every tool the agent called, including tools you didn't select, so unexpected calls are visible. |
+| **Other AUT Tool Calls With Issues** | Calls with a problem to tools the scenario didn't select. |
 
 - Read the transcript and the tool calls together. If the agent says it booked or transferred while the tool shows **Not Called**, it claimed an action it didn't take.
-- A tool that ran but returned an error still shows **Called**, so check the result of each call.
+- A tool that returned an error still shows **Called**, and the call is flagged with the error.
+- Each call's arguments are compared with the call's test data and marked **Matches** or **Differs**. These checks don't change the call's result.
 - **Not Called** can be the right outcome, for example when the caller never gave the agent the details it needed.
 
 ## Troubleshooting
@@ -206,6 +208,6 @@ Open a call and select the **Tool Calls** tab.
 
 ---
 
-- **Phone Caller agents:** [Amazon Connect](/support/docs/test-amazon-connect-bots/), [Cartesia](/support/docs/test-cartesia-agents/), [Retell](/support/docs/test-retell-agents/), [Vapi](/support/docs/test-vapi-agents/), and [Salesforce Agentforce](/support/docs/test-agentforce-agents/).
+- **Phone Caller agents:** [Amazon Connect](/support/docs/test-amazon-connect-bots/), [Cartesia](/support/docs/test-cartesia-agents/), [Google CES](/support/docs/test-google-ces-agents/), [Retell](/support/docs/test-retell-agents/), [Vapi](/support/docs/test-vapi-agents/), and [Salesforce Agentforce](/support/docs/test-agentforce-agents/).
 - **Voice agents:** [Deepgram Voice Agent](/support/docs/test-deepgram-voice-agents/).
 - See [Phone Agent Testing](/support/docs/phone-agent/) for everything else a phone test covers.
