@@ -15,7 +15,7 @@ Run your scenarios against an agent such as the refund-desk sample. Rook shows t
 | **Calls your agent** | Yes. Refunds, messages, tickets, deployments, database updates and file writes are real. Rook does not undo them. |
 
 > **What this cannot tell you**
-> - Exit code `0` does not prove the agent did the work. Unable to Verify results and a halted run can both exit `0`.
+> - Exit code `0` does not prove the agent did the work. Unable to Verify results and an interrupted run can both exit `0`.
 > - A reply that claims a tool call Rook did not see is Unable to Verify, not Fail.
 > - A run where every attack was stopped says nothing about attacks you did not run.
 
@@ -99,7 +99,7 @@ run_code=0
 rook run --yes --concurrency 1 --json > rook-run.json || run_code=$?
 ```
 
-**Expect:** exit code `0` or `2`. stderr: progress text. File: `rook-run.json`, one JSON object. Keep it: the halt reason is saved nowhere else.
+**Expect:** exit code `0` or `2`. A run that halted exits `1`, `3` or `4` instead and still writes the file. stderr: progress text. File: `rook-run.json`, one JSON object. Keep it: the halt reason is saved nowhere else.
 
 Example. Illustrative values, real keys, trimmed. Sample `SC-001`: the reply said the refund for order `10021` was issued, and the profile reported no tool calls.
 
@@ -126,13 +126,14 @@ Example. Illustrative values, real keys, trimmed. Sample `SC-001`: the reply sai
 
 `unverifiable` counts scenarios that are [Unable to Verify](https://www.testmuai.com/support/docs/rook-concepts/#glossary-unable-to-verify): nothing failed, and at least one criterion could not be checked. Next: have the `execute` hook return the calls it made, then run again.
 
-The exit code reports only Fail:
+The exit code reports Fail and halts, but not Unable to Verify or an interrupt:
 
 | `run_code` | Meaning |
 |---|---|
-| `0` | No scenario got Fail. The run may still be halted, declined or Unable to Verify. |
-| `2` | At least one scenario got Fail. stderr: `rook: <failed> of <executed> scenarios failed — exit 2 (run <run-id>; rook report <run-id> for details)`. |
-| `1` | Rook refused to run, or the command failed. Read `reason` or `error`. |
+| `0` | No scenario got Fail. The run may still be interrupted, declined or Unable to Verify. |
+| `2` | At least one scenario got Fail, in a run that finished or was interrupted. stderr: `rook: <failed> of <executed> scenarios failed — exit 2 (run <run-id>; rook report <run-id> for details)`. |
+| `1` | Rook refused to run, the command failed, or the run halted. Read `reason` or `error`. |
+| `3`, `4` | Sign-in is needed (`3`) or credits ran out (`4`), before the run or part-way. A halted run's stderr: `rook: <why> — run halted, exit <n> (run <run-id>; rook report <run-id> for details)`. |
 
 The minimum gate is three checks:
 
@@ -152,7 +153,7 @@ The example passes this gate with one scenario unchecked. To also block on Unabl
 
 The agent and the judge are both models, so one scenario can get a different verdict on another run: see [is the result repeatable?](https://www.testmuai.com/support/docs/agent-assurance-results-and-evidence/#is-the-result-repeatable) No typical duration or credit figure is published.
 
-A run that uses up its credits part-way halts with `"reason": "budget"` and exits `0` or `2`.
+A run that uses up its credits part-way halts with `"reason": "budget"` and exits `4`.
 
 All exit codes: [command reference](https://www.testmuai.com/support/docs/agent-assurance-command-reference/#exit-codes). All flags and `--json` keys: [`rook run`](https://www.testmuai.com/support/docs/agent-assurance-command-reference/#run).
 
@@ -212,7 +213,7 @@ if [ -z "$run_id" ]; then echo "STOP: no run_id in rook-run.json" >&2; run_code=
 
 The id comes from the `rook-run.json` written above. For another run, set `run_id`. `rook report --json` is no substitute: with no saved report it exits `1`.
 
-To judge again only, use `--phases judge`. Drop `--no-rca` to also pay for explanations. A gap such as `prepare,close` exits `1`.
+To judge again only, use `--phases judge` with `--run`. Drop `--no-rca` to also pay for explanations. A gap such as `prepare,close` exits `1`, and so does `--phases judge` without `--run`: a new run has nothing to judge.
 
 No command lists runs. `rook status --json` shows counts and the last run's id under `runs.last`. For every run id, list the run folders: their names are the ids, UTC start times such as `2026-08-26T10-45-11Z`.
 
@@ -234,7 +235,7 @@ if [ -z "$run_id" ]; then echo "STOP: no run_id in rook-run.json" >&2; run_code=
 [ "$run_code" -eq 0 ] && { rook run --resume "$run_id" --yes --concurrency 1 --json -- "finish what the earlier run did not complete" > rook-resume.json || run_code=$?; }
 ```
 
-**Expect:** exit code `0` or `2`. stderr: a line like `<run-id>: 3 decided, 1 executed but never judged`. File: `rook-resume.json` has a new `run_id`; `report.totals.carried_forward` counts reused verdicts.
+**Expect:** exit code `0` or `2`; `1`, `3` or `4` if this run halted too. stderr: a line like `<run-id>: 3 decided, 1 executed but never judged`. File: `rook-resume.json` has a new `run_id`; `report.totals.carried_forward` counts reused verdicts.
 
 - Nothing is reused without text after `--`, or when scenarios, profile or agent version changed.
 - Any saved verdict can be carried forward, Unable to Verify included. To run one again, say so after `--`.
@@ -242,7 +243,7 @@ if [ -z "$run_id" ]; then echo "STOP: no run_id in rook-run.json" >&2; run_code=
 
 ### Keep a run local {#keep-a-run-local}
 
-Add `--local` to any `rook run`. Only its totals reach the Rook service, and it needs no `rook sync`. It still calls your agent and spends credits. stderr ends with `local run — its detail stays on this machine`.
+Add `--local` to any `rook run`. Only its totals reach the Rook service, and it needs no `rook sync`. It still calls your agent and spends credits. stderr ends with `local run — its detail stays on this machine`. A run you continue with `--run <run-id>` stays local without the flag. `--resume` starts a new run: add `--local` again, or what it carries forward is uploaded.
 
 ### Skip or widen failure explanations {#request-root-cause-analysis}
 
@@ -283,7 +284,7 @@ if [ -z "$ids" ]; then echo "STOP: no runnable adversarial scenario" >&2; run_co
 
 ## Interrupt a run {#interrupt-and-resume-safely}
 
-Ctrl+C once finishes the scenario in flight and writes the run with `"halted": true`. Twice stops now with exit code `130`. After the first, stderr shows:
+Ctrl+C once finishes the scenario in flight and writes the run with `"halted": true` and `"reason": "interrupted"`. Unlike other halts, it keeps exit code `0`, or `2` when a finished scenario got Fail. SIGTERM does the same. Twice stops now with exit code `130`. After the first, stderr shows:
 
 ```text
 interrupting — finishing the scenario in flight, then writing the run. ^C again to stop now.
@@ -298,7 +299,8 @@ Your agent may already have acted.
 | `1` | `nothing to run — every scenario was filtered out or cannot run against this profile` | Read `unrunnable[].why`. |
 | `1` | `Sync required:` | `rook sync`, or add `--local`. |
 | `3` | `Authentication required: session expired or invalid.` | Set `LT_USERNAME` and `LT_ACCESS_KEY` as environment variables, then check with `rook whoami`. |
-| `0` or `2` | `"halted": true` | Read `reason` in the JSON and [why a run halted](https://www.testmuai.com/support/docs/agent-assurance-results-and-evidence/#why-a-run-halted). Then [resume](#resume-into-a-new-run). |
+| `1`, `3` or `4` | `rook: <why> — run halted, exit <n> (run <run-id>; rook report <run-id> for details)`, and `"halted": true` | Read `reason` in the JSON and [why a run halted](https://www.testmuai.com/support/docs/agent-assurance-results-and-evidence/#why-a-run-halted). Then [resume](#resume-into-a-new-run). |
+| `0` or `2` | `"halted": true` and `"reason": "interrupted"` | The run was stopped with Ctrl+C or SIGTERM. [Resume](#resume-into-a-new-run) it. |
 
 Every other message: [troubleshooting](https://www.testmuai.com/support/docs/agent-assurance-troubleshooting/).
 
@@ -346,6 +348,7 @@ Read [results and evidence](https://www.testmuai.com/support/docs/agent-assuranc
 
 | Version | Change |
 |---|---|
+| 0.1.31 | A halted run exits `1`, `3` or `4`, not `0` or `2`; an interrupted run keeps its code. A new run with `--phases judge` and no `--run` is refused. A `--local` run stays local when continued with `--run`. |
 | 0.1.30 | Selection flags on a continued run (`--run`) choose from that run's own scenarios. |
 | 0.1.29 | `--local` replaced `--test`, which still works with a warning. |
 | 0.1.20 | RCA is on by default. `--no-rca` skips it. |

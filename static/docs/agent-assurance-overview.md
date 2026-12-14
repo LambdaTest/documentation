@@ -130,6 +130,7 @@ Open the [quickstart](https://www.testmuai.com/support/docs/agent-assurance-quic
 
 | Version | Change |
 |---|---|
+| 0.1.31 | A halted `rook run` exits `1`, `3` or `4`, even with a `Fail`. An interrupted run keeps `0` or `2`. |
 | 0.1.26 | `rook run` exits `2` when at least one scenario got `Fail`, halted or not. `Unable to Verify` does not change the exit code. |
 
 Full history: [CHANGELOG](https://github.com/LambdaTest/rook/blob/main/CHANGELOG.md).

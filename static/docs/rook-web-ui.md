@@ -307,7 +307,7 @@ Before you share, check:
 | The local page stops updating | The serving command ended. Run `rook ui --local` again. |
 | A project or agent is missing in the hosted Web UI | Match the browser account to `rook whoami`. Run `rook sync`. |
 | A run is on disk but not in the hosted Web UI | Look under **Local runs**. For a normal run, run `rook runs sync` and reload. |
-| A file or number is missing from a result | The hook did not collect it, or an upload failed with `N evidence upload(s) failed — see <log file>`. Missing evidence is not a fail and not a zero. |
+| A file or number is missing from a result | The hook did not collect it, an upload failed with `N evidence upload(s) failed — see <log file>`, or the file's name is one the Rook service cannot store: `N file(s) not uploaded and kept on this machine only`. Missing evidence is not a fail and not a zero. |
 | `Not available on your Agent Assurance plan.` | The plan does not include sync or the hosted Web UI. Use `rook ui --local`. See [plan refusals](https://www.testmuai.com/support/docs/agent-assurance-troubleshooting/#plan-refusals). |
 
 Do not rerun the agent only to refresh a viewer. A rerun calls the real agent again.
@@ -326,6 +326,7 @@ Update Rook: see [Install Rook](https://www.testmuai.com/support/docs/rook-insta
 
 | Version | Change |
 |---|---|
+| 0.1.31 | A file whose name the Rook service cannot store is not uploaded and is named in a warning. |
 | 0.1.30 | The scenario page shows criterion IDs, proofs and the messages per turn. `request.json` lists `sent`. |
 | 0.1.29 | **Test runs** became **Local runs**. The result page gained the **Judge** row. The local **Artefacts** list gained `hooks.json` and nested files. |
 | 0.1.27 | The local agents list, runs list and run page use the hosted layouts. |

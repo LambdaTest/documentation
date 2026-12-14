@@ -353,6 +353,8 @@ For a refused `rook sync`, stderr is this sentence and the code `upgrade_plan` i
 | `nothing to run — every scenario was filtered out or cannot run against this profile` | None. With `--json`: `discarded: "refused"`, the text in `reason`, and an `unrunnable` list. | `1` | Your flags left no scenario, or the profile cannot run what is left. Scenarios of class `non_functional` are coming soon and are excluded from runs. **Fix:** `rook scenarios list` gives the reason for each scenario. Fix the first one. | `rook scenarios list` shows at least one runnable scenario. |
 | `<n> flag value(s) match nothing — nothing ran` | None. With `--json`: `flag_problems`. | `1` | A value for a selection flag matches no scenario. Rook prints the valid values. **Fix:** Correct the value. Use commas between values. | The run starts. |
 | `--run needs --phases: which part of that run to execute` | None | `1` | `--run <run-id>` continues a saved run and needs the phases to execute. `no run <run-id> in this workspace` means the ID is wrong. **Fix:** Add `--phases`, for example `--phases judge`. No command lists runs. Run folder names are the run IDs: `ls -d .testmuai/rook/projects/*"<project-id>"/agents/"<agent-id>"/runs/*`. | The run continues. See [Run tests](/support/docs/agent-assurance-run-tests/). |
+| `judge needs execute, and this is a new run — nothing was executed here, so there is nothing to judge` | None. With `--json`: `discarded: "refused"` and the text in `reason`. | `1` | `--phases judge` without `--run` asks a new run to judge what it never executed. Rook refuses it before anything starts. **Fix:** Add `--run <run-id>` to judge an earlier run, or run every phase with `rook run`. | The run starts. |
+| `rook: <why> — run halted, exit <n> (run <run-id>; rook report <run-id> for details)` | `reason` in `rook run --json` | `1`, `3` or `4` | The run stopped part-way. `3`: the sign-in was lost. `4`: credits ran out. `1`: any other reason. **Fix:** Read `reason`, then [Why a run halted](/support/docs/agent-assurance-results-and-evidence/#why-a-run-halted). Check the target's state before you resume. | `rook run --json` has `"halted": false`. |
 | `Run data is invalid.` | `run_data_invalid` | `1` | A saved verdict or report for the run is damaged. **Fix:** Restore the file, or judge again: `rook run --run "<run-id>" --phases judge --no-rca --yes --json`. This spends credits and does not call your agent. | `rook report <run-id>` exits `0`. |
 | `Invalid command.` | `invalid_flag` or `file_not_found` | `1` | A flag or a file path is wrong. The text after the colon says which. **Fix:** `rook help <command>`, or add `--help` to the command. Both work. | The command runs. |
 
@@ -360,7 +362,7 @@ For a refused `rook sync`, stderr is this sentence and the code `upgrade_plan` i
 
 | Problem | Cause | Fix |
 |---|---|---|
-| The run stopped early. | It halted, for example when credits ran out part-way. | Read `reason` in `rook run --json`. See [Why a run halted](/support/docs/agent-assurance-results-and-evidence/#why-a-run-halted). Check the target's state before a retry. |
+| The run stopped early, with exit code `0` or `2`. | It was interrupted with Ctrl+C or SIGTERM: `reason` is `interrupted`. Any other halt exits `1`, `3` or `4` and prints `run halted` on stderr. | Read `reason` in `rook run --json`. See [Why a run halted](/support/docs/agent-assurance-results-and-evidence/#why-a-run-halted). Check the target's state before a retry. |
 | Only two adversarial scenarios of a pattern ran. | A run selects at most two per attack pattern. | Name the others with `--only`. |
 
 ## Results {#results}
@@ -450,6 +452,7 @@ update Rook, invoke the agent, rerun tests, or run paid RCA without my approval.
 
 | Version | Change |
 |---|---|
+| 0.1.31 | A halted run exits `1`, `3` or `4` and prints `run halted` on stderr. A new run with `--phases judge` and no `--run` is refused. |
 | 0.1.30 | Old-format scenario files stop every command that reads them, until `rook migrate`. Headless `rook generate` needs `--total`. |
 
 Older changes are in the [full changelog](https://github.com/LambdaTest/rook/blob/main/CHANGELOG.md).

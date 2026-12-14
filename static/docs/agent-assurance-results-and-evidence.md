@@ -370,9 +370,9 @@ rook run --resume "<run-id>" --yes --concurrency 1 --json -- "finish what the ea
 
 The run ID is the name of the halted run's folder ([find run IDs](https://www.testmuai.com/support/docs/agent-assurance-run-tests/#run-selected-phases)). A run whose process was killed prints no JSON and may have no saved report, so take the ID from the folder, not from `rook report`.
 
-**Expect:** exit code `0` or `2`. File: `rook-resume.json` with `halted` and `report.totals.carried_forward`.
+**Expect:** exit code `0` or `2`; `1`, `3` or `4` if this run halted too. File: `rook-resume.json` with `halted` and `report.totals.carried_forward`.
 
-A halted run exits `0` or `2` by its verdicts, so a gate must read `halted`. A `budget` halt does not exit `4`. Exit `4` means Rook refused the command because the account was already out of credits.
+A halted run exits by its `reason`, whatever its verdicts: `4` for `budget`, `3` for `unauthorized`, and `1` for every other reason except `interrupted`. stderr says why: `rook: <why> — run halted, exit <n> (run <run-id>; rook report <run-id> for details)`. An `interrupted` run keeps `0` or `2` by its verdicts, so a gate must still read `halted`.
 
 ## Adversarial results {#adversarial-results}
 
@@ -497,7 +497,7 @@ rook report "<run-id>" --json > rook-report.json
 | One scenario's exact reason? | `unverifiable_reason` and `execution_state` in `<dir>/scenarios/<scenario-id>/verdict.yaml` |
 | Did the run halt, and why? | `halted` and `reason` in `rook run --json` only |
 
-`rook run` exits `2` when at least one scenario is `Fail`. A halted run can exit `0`. Every key and exit code is in the [command reference](https://www.testmuai.com/support/docs/agent-assurance-command-reference/#run). A gate example is in [CI/CD](https://www.testmuai.com/support/docs/agent-assurance-ci-cd/).
+`rook run` exits `2` when at least one scenario is `Fail`, unless the run halted: a halted run exits `1`, `3` or `4`, and an interrupted one keeps `0` or `2`. Every key and exit code is in the [command reference](https://www.testmuai.com/support/docs/agent-assurance-command-reference/#run). A gate example is in [CI/CD](https://www.testmuai.com/support/docs/agent-assurance-ci-cd/).
 
 In the interactive terminal ([TUI](https://www.testmuai.com/support/docs/rook-concepts/#glossary-tui)): Launch `rook` in the workspace, then type `/report <run-id>`.
 
@@ -515,12 +515,13 @@ A `--local` run stays out of the hosted Web UI on purpose. For any other missing
 rook runs sync
 ```
 
-**Expect:** exit code `0`. stdout: a line ending in `run(s) finished upstream`.
+**Expect:** exit code `0`. stdout: a line ending in `run(s) finished upstream`. A line with `saved verdict(s) not sent because their files did not upload` means that run still owes them and stays open on the Rook service: run `rook runs sync` again. A file whose name the Rook service cannot store, one that starts with a dot or holds a character other than a letter, a digit, `.`, `-` or `_`, is left out, named in a warning, and kept on your machine.
 
 ## Changes by version
 
 | Version | Change |
 |---|---|
+| 0.1.31 | A halted run exits by its `reason`: `1`, `3` or `4`. An interrupted run keeps `0` or `2`. A saved verdict whose files did not upload waits for `rook runs sync`. |
 | 0.1.30 | A judge answer that contradicts its own finding is asked again once. Criterion rows can carry `source`. |
 | 0.1.29 | Each `verdict.yaml` has a `judge` block with `final_hash`. |
 | 0.1.22 | Every Unable to Verify result names its reason. |

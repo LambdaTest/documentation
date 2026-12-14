@@ -15,7 +15,7 @@ Rook shows you the evidence behind every verdict, and it tells you when it could
 | **Calls your agent** | Yes. In the sample, `issue_refund` only changes data held in memory. On a real agent it moves money and cannot be undone, so point Rook at a test target. |
 
 > **What this cannot tell you**
-> - Exit code `0` does not mean the run finished. A [halted run](https://www.testmuai.com/support/docs/rook-concepts/#glossary-halted-run) can exit `0`.
+> - Exit code `0` does not always mean the run finished. A run stopped with Ctrl+C or SIGTERM, such as a cancelled job, is a [halted run](https://www.testmuai.com/support/docs/rook-concepts/#glossary-halted-run) and can exit `0`.
 > - [Unable to Verify](https://www.testmuai.com/support/docs/rook-concepts/#glossary-unable-to-verify) does not fail the build by itself. The exit code stays `0`.
 > - A green gate covers the scenario IDs you listed, not the whole agent.
 
@@ -77,7 +77,7 @@ rook whoami
 
 ## Choose a verdict policy {#gate-on-completion-and-verdicts}
 
-A [verdict](https://www.testmuai.com/support/docs/rook-concepts/#glossary-verdict) is Rook's answer for one criterion or one scenario: `Pass`, `Fail` or `Unable to Verify`. The exit code reports only `Fail`, so a gate reads the JSON too.
+A [verdict](https://www.testmuai.com/support/docs/rook-concepts/#glossary-verdict) is Rook's answer for one criterion or one scenario: `Pass`, `Fail` or `Unable to Verify`. The exit code reports `Fail` and most halts, but not `Unable to Verify` or a run stopped with Ctrl+C, so a gate reads the JSON too.
 
 **The minimum rule.** A run passes a gate only when all three hold:
 
@@ -100,9 +100,9 @@ test "$run_code" -eq 0 && jq -e '.ok == true and .halted == false' rook-run.json
 
 | `run_code` | Meaning |
 |---|---|
-| `0` | No scenario is `Fail`. The run can still be halted or unverified. |
+| `0` | No scenario is `Fail`. The run can still be interrupted or unverified. |
 | `2` | At least one scenario is `Fail`. The JSON is still written. stderr: `rook: 1 of 1 scenarios failed — exit 2`. |
-| Other | The command failed. See [exit codes](https://www.testmuai.com/support/docs/agent-assurance-command-reference/#exit-codes). |
+| Other | The command failed, or the run halted: `1`, `3` (sign-in) or `4` (credits). A halted run still writes the JSON, and stderr has `rook: <why> — run halted, exit <n>`. See [exit codes](https://www.testmuai.com/support/docs/agent-assurance-command-reference/#exit-codes). |
 
 `--yes` approves every tool call for that one command, so Rook does not ask about them. It does not answer other questions, and it does not override a saved deny rule. The gate script never passes `--yes`: it passes one `--allow '<rule>'` per reviewed [permission rule](https://www.testmuai.com/support/docs/rook-concepts/#glossary-permission-rule) ([Permissions and safety](https://www.testmuai.com/support/docs/rook-permissions-and-safety/)). With no terminal, Rook never prompts: an uncovered tool call is refused, and the refusal says `Pass --allow '<rule>'`.
 
@@ -213,8 +213,9 @@ done <<< "${ROOK_ALLOW_RULES:-}"
 
 run_code=0
 rook "${run_args[@]}" --json > "$results/run.json" || run_code=$?
-# Exit 2: at least one scenario is Fail, whether or not the run halted. Read
-# that run's report below; the job still fails.
+# Exit 2: at least one scenario is Fail, in a run that finished or was
+# interrupted. Read that run's report below; the job still fails. A run that
+# halted for another reason exits 1, 3 or 4 and stops the job here.
 if test "$run_code" -ne 0 && test "$run_code" -ne 2; then
   echo "Rook command failed (exit $run_code); inspect stderr and retained evidence." >&2
   exit "$run_code"
@@ -332,6 +333,7 @@ Unpack `evidence.tar.gz` at the root of the checkout and run `rook ui --local`, 
 
 | Version | Change |
 |---|---|
+| 0.1.31 | A halted `rook run` exits `1`, `3` or `4`, not `0` or `2`. An interrupt keeps its code. |
 | 0.1.30 | Reads only `rook.scenario.v1` files. Headless `rook generate` needs `--total`. |
 | 0.1.29 | `--local` replaced `--test`. |
 | 0.1.26 | `rook run` exits `2` when a scenario failed. |

@@ -26,7 +26,7 @@ Rook shows you the evidence behind every verdict, and it tells you when it could
 
 > **What this cannot tell you**
 > - The coding agent's summary is not evidence. Only a run ID and the saved verdict files are.
-> - Exit code `0` does not prove a passing run. A halted run can exit `0`.
+> - Exit code `0` does not prove a passing run. Unable to Verify results and an interrupted run can exit `0`.
 > - The skill and the CLI are released separately. If the skill tells the coding agent to use a flag the CLI rejects, the [command reference](/support/docs/agent-assurance-command-reference/) is right.
 
 | If you want to | Go to |
@@ -279,6 +279,7 @@ Other messages: [Troubleshooting](/support/docs/agent-assurance-troubleshooting/
 
 | Version | Change |
 |---|---|
+| 0.1.31 | A halted `rook run` exits `1`, `3` or `4`, not `0`. |
 | 0.1.30 | `rook generate` with no terminal needs `--total`. |
 | 0.1.29 | `rook run --local` replaced `--test`. |
 
