@@ -79,7 +79,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "https://www.youtube.com/@TestMuAI"
       ]
     },
-    "dateModified": "2026-05-12T15:56:11+05:30"
+    "dateModified": "2026-12-14T12:00:00+05:30"
   }) }}
 />
 
@@ -87,6 +87,19 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 ---
 
 SmartUI MCP Tool is part of the [TestMu AI MCP Server](/support/docs/testmu-mcp-server/). It lets you debug visual regressions from SmartUI builds: find the screenshots that changed, summarize each comparison, and approve or reject the result.
+
+:::info Two ways to use SmartUI from an AI agent
+This page covers the 13 SmartUI tools of the hosted <BrandName /> MCP Server. There is also a separate SmartUI MCP server with 23 tools that runs on your machine; see the [SmartUI MCP Guide](/support/docs/smartui-mcp-guide/).
+
+| | SmartUI tools in <BrandName /> MCP Server | SmartUI MCP server |
+|---|---|---|
+| Where it runs | Hosted by <BrandName />; nothing to install | On your machine, as the npm package [`@lambdatest/smartui-mcp`](https://www.npmjs.com/package/@lambdatest/smartui-mcp) |
+| Tools | 13 | 23 |
+| Works with | Any MCP client, including claude.ai and ChatGPT | Clients that can run a local command: Claude Code, Codex, Gemini CLI, Cursor, Claude Desktop |
+| Best for | Checking builds, CI pass or fail gates, approving or rejecting screenshots, uploading screenshots, merging baselines | Reviewing a build: what changed in each screenshot and why (page changes, image crops, history), ignore regions, approving or rejecting screenshots |
+
+Both use the same <BrandName /> username and access key, and you can add both to the same agent.
+:::
 
 
 <div className="ytframe"> 
@@ -110,7 +123,7 @@ The SmartUI MCP Tool reads your SmartUI projects, builds and comparisons, and ca
 
 ---
 
-The SmartUI MCP Tool provides 13 tools.
+The SmartUI MCP Tool in the hosted <BrandName /> MCP Server provides 13 tools. For the 23 tools of the SmartUI MCP server that runs on your machine, see the [SmartUI MCP Guide](/support/docs/smartui-mcp-guide/#available-tools).
 
 | Tool | What it does | Access |
 |---|---|---|
