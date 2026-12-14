@@ -1,0 +1,184 @@
+---
+canonical: "https://www.testmuai.com/docs/kane-cli-vite-react-quickstart"
+title: "How to Test a Vite and React App with Kane CLI"
+sidebarTitle: "Vite + React Quick Start"
+description: "Test a Vite and React app in a real browser with Kane CLI, catch a bug that only shows after a reload, and end on a passing run."
+keywords: ['kane cli vite', 'test vite react app', 'vite end to end testing', 'kane cli quickstart', 'testmu ai']
+"og:description": "Test a Vite and React app in a real browser with Kane CLI, catch a bug that only shows after a reload, and end on a passing run."
+---
+
+import { BrandName } from "/snippets/BrandName.mdx";
+import { KaneCliCta } from "/snippets/KaneCliCta.mdx";
+
+This guide takes a new Vite and React app to a passing browser test. You build a small task list, describe the test in natural language, run it with Kane CLI, then break the app on purpose to see the test catch it. We ran every step with Vite 8.4.3, React 19.3.1 and Kane CLI 0.10.17.
+
+Already have an app? Skip to [Step 3](#step-3-write-the-test) and use your own page and text.
+
+## Before You Start
+
+- Node.js and Google Chrome on your machine
+- Kane CLI, installed and logged in:
+
+```bash
+npm install -g @testmuai/kane-cli
+kane-cli login
+```
+
+Runs use credits from your <BrandName /> account. `kane-cli balance` shows what you have left. For other ways to log in, see [Authentication](https://www.testmuai.com/docs/kane-cli-authentication).
+
+## Step 1: Create the App
+
+```bash
+npm create vite@latest my-vite-app -- --template react-ts --no-interactive
+cd my-vite-app
+npm install
+```
+
+Replace `src/App.tsx` with a task list that saves to `localStorage`:
+
+```tsx
+import { useEffect, useState } from 'react'
+
+function App() {
+  const [tasks, setTasks] = useState<string[]>(() =>
+    JSON.parse(localStorage.getItem('tasks') ?? '[]'),
+  )
+  const [text, setText] = useState('')
+
+  useEffect(() => {
+    localStorage.setItem('tasks', JSON.stringify(tasks))
+  }, [tasks])
+
+  function addTask(event: React.FormEvent) {
+    event.preventDefault()
+    if (!text.trim()) return
+    setTasks([...tasks, text.trim()])
+    setText('')
+  }
+
+  return (
+    <main>
+      <h1>Tasks</h1>
+      <form onSubmit={addTask}>
+        <label htmlFor="task">New task</label>
+        <input id="task" value={text} onChange={(e) => setText(e.target.value)} />
+        <button type="submit">Add</button>
+      </form>
+      <p>{tasks.length} open</p>
+      <ul>{tasks.map((task, i) => <li key={i}>{task}</li>)}</ul>
+    </main>
+  )
+}
+
+export default App
+```
+
+## Step 2: Start the Dev Server
+
+```bash
+npm run dev
+```
+
+Leave it running and open a second terminal in the same folder. The app is at `http://localhost:5173`. If port 5173 is busy, Vite prints a different port: use that one in the test file.
+
+## Step 3: Write the Test
+
+Create `tasks_test.md` in the project root. The name must end in `_test.md`:
+
+```markdown
+---
+mode: testing
+url: http://localhost:5173
+max_steps: 20
+---
+
+# Task list
+
+## Add a task
+Type "Write release notes" into the New task field and click Add.
+Verify "Write release notes" is in the list and the page shows "1 open".
+
+## Keep the task after a reload
+Reload the page.
+Verify "Write release notes" is still in the list.
+```
+
+There are no selectors. Kane CLI finds the field by its label and the button by its name. The second step reloads the page, which checks that the task was saved and not only shown on screen.
+
+## Step 4: Run the Test
+
+```bash
+kane-cli testmd run tasks_test.md --agent --headless
+```
+
+`--agent` prints one JSON object per line, and `--headless` hides the browser window. Remove `--headless` to watch it work. The last line gives the result (shortened here):
+
+```json
+{"type":"test_md_done","overall_status":"passed","duration_s":67}
+```
+
+The command exits with `0`, and `output-tasks/Result.md` lists each step with its result.
+
+## Step 5: Run It Again
+
+```bash
+kane-cli testmd run tasks_test.md --agent --headless
+```
+
+The first run authors each step and records it. The second run replays the recording without calling the model, so it is much faster:
+
+| Run | What happens | Time in our run |
+|---|---|---|
+| First | Kane CLI works out each step and records it | 67 seconds |
+| Second | Replays the recording | 11 seconds |
+
+Commit `tasks_test.md` and the `output-tasks/` folder to git, so your team and CI replay the same recording.
+
+## Step 6: Break It, Then Fix It
+
+A test is only useful if it fails when the app is wrong. In `src/App.tsx`, change the key the app saves to, and leave the key it reads from as it is:
+
+```tsx
+localStorage.setItem('task', JSON.stringify(tasks)) // was 'tasks'
+```
+
+Run the test again. Adding a task still works, so the first step passes. The second step fails and the command exits with `1`:
+
+```text
+The task list does not keep the existing task when the page is reloaded.
+Investigate task persistence during reload and ensure saved tasks are restored when the page opens.
+```
+
+Change the key back to `'tasks'` and run the test once more. It passes and exits with `0`.
+
+## Let Your Coding Agent Run It
+
+Claude Code, Cursor, Codex and Gemini CLI can run the same test from their terminal. The dev server is the part to watch: `npm run dev` never exits, so an agent that starts it in the foreground waits on it forever. Give the agent the order of steps:
+
+```text
+1. Start `npm run dev` in the background.
+2. Wait until `http://localhost:5173` responds.
+3. Run `kane-cli testmd run tasks_test.md --agent --headless`.
+4. Read the exit code: 0 passed, 1 failed, 2 error, 3 timeout or cancelled.
+5. If it failed, read the reason in the output, fix the app and run it again.
+6. Stop the dev server.
+```
+
+To set this up for a whole repository, see [AGENTS.md](https://www.testmuai.com/docs/kane-cli-agents-md).
+
+## Common Problems
+
+| What you see | What to do |
+|---|---|
+| The page does not load | The dev server is not running, or it is on another port. Check the URL `npm run dev` printed, then update `url:` in the test file. |
+| You want to check the production build | Run `npm run build`, then `npm run preview`, and set `url:` to the address it prints. |
+| A step fails after you changed the wording on the page | The test checks the exact text. Update the `Verify` line to match the new text. |
+
+## Next Steps
+
+- [Writing test.md Files](https://www.testmuai.com/docs/kane-cli-testmd): every setting a test file can use
+- [Debug a Failed Run](https://www.testmuai.com/docs/kane-cli-evidence-debugging): read the screenshots and logs each run saves
+- [CI/CD Integration](https://www.testmuai.com/docs/kane-cli-cicd): run the same file in your pipeline
+- [Next.js Quick Start](https://www.testmuai.com/docs/kane-cli-nextjs-quickstart): the same steps for a Next.js app
+
+<KaneCliCta />

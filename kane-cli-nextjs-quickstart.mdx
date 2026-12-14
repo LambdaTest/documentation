@@ -1,0 +1,171 @@
+---
+canonical: "https://www.testmuai.com/docs/kane-cli-nextjs-quickstart"
+title: "How to Test a Next.js App with Kane CLI"
+sidebarTitle: "Next.js Quick Start"
+description: "Test a Next.js form and its server action in a real browser with Kane CLI, from a new app to a passing run you can replay."
+keywords: ['kane cli nextjs', 'next.js end to end testing', 'test next.js server actions', 'kane cli quickstart', 'testmu ai']
+"og:description": "Test a Next.js form and its server action in a real browser with Kane CLI, from a new app to a passing run you can replay."
+---
+
+import { BrandName } from "/snippets/BrandName.mdx";
+import { KaneCliCta } from "/snippets/KaneCliCta.mdx";
+
+This guide takes a new Next.js app to a passing browser test. You build a small waitlist form with a server action, describe the test in natural language, and run it with Kane CLI. We ran every step with Next.js 16.5.1 and Kane CLI 0.10.17.
+
+Already have an app? Skip to [Step 3](#step-3-write-the-test) and use your own page and text.
+
+## Before You Start
+
+- Node.js and Google Chrome on your machine
+- Kane CLI, installed and logged in:
+
+```bash
+npm install -g @testmuai/kane-cli
+kane-cli login
+```
+
+Runs use credits from your <BrandName /> account. `kane-cli balance` shows what you have left. For other ways to log in, see [Authentication](https://www.testmuai.com/docs/kane-cli-authentication).
+
+## Step 1: Create the App
+
+```bash
+npx create-next-app@latest my-next-app --ts --app --no-tailwind --no-src-dir --use-npm --yes
+cd my-next-app
+```
+
+Add the server action in `app/waitlist/actions.ts`:
+
+```ts
+"use server";
+
+export async function joinWaitlist(_prev: string, formData: FormData) {
+  const email = String(formData.get("email") ?? "");
+  if (!email.endsWith("@example.com")) {
+    return "Use your example.com email";
+  }
+  return `You're on the list, ${email}`;
+}
+```
+
+Add the page in `app/waitlist/page.tsx`:
+
+```tsx
+"use client";
+
+import { useActionState } from "react";
+import { joinWaitlist } from "./actions";
+
+export default function Waitlist() {
+  const [message, formAction, pending] = useActionState(joinWaitlist, "");
+
+  return (
+    <main>
+      <h1>Join the waitlist</h1>
+      <form action={formAction}>
+        <label htmlFor="email">Work email</label>
+        <input id="email" name="email" type="email" required />
+        <button type="submit" disabled={pending}>Join</button>
+      </form>
+      <p role="status">{message}</p>
+    </main>
+  );
+}
+```
+
+## Step 2: Start the Dev Server
+
+```bash
+npm run dev
+```
+
+Leave it running and open a second terminal in the same folder. The form is at `http://localhost:3000/waitlist`. If port 3000 is busy, Next.js prints a different port: use that one in the test file.
+
+## Step 3: Write the Test
+
+Create `waitlist_test.md` in the project root. The name must end in `_test.md`:
+
+```markdown
+---
+mode: testing
+url: http://localhost:3000/waitlist
+max_steps: 20
+---
+
+# Waitlist signup
+
+## Reject a personal email
+Type "sam@gmail.com" into the Work email field and click Join.
+Verify the page shows "Use your example.com email".
+
+## Accept a work email
+Clear the Work email field, type "sam@example.com" and click Join.
+Verify the page shows "You're on the list, sam@example.com".
+```
+
+There are no selectors. Kane CLI finds the field by its label and the button by its name. The server's reply is what the test checks, so it covers the form, the server action and the updated page together.
+
+## Step 4: Run the Test
+
+```bash
+kane-cli testmd run waitlist_test.md --agent --headless
+```
+
+`--agent` prints one JSON object per line, and `--headless` hides the browser window. Remove `--headless` to watch it work. The last line gives the result (shortened here):
+
+```json
+{"type":"test_md_done","overall_status":"passed","duration_s":81}
+```
+
+The command exits with `0`, and `output-waitlist/Result.md` lists each step:
+
+```text
+## Reject a personal email ✓ passed (32.9s)
+## Accept a work email ✓ passed (27.8s)
+```
+
+## Step 5: Run It Again
+
+```bash
+kane-cli testmd run waitlist_test.md --agent --headless
+```
+
+The first run authors each step and records it. The second run replays the recording without calling the model, so it is much faster:
+
+| Run | What happens | Time in our run |
+|---|---|---|
+| First | Kane CLI works out each step and records it | 81 seconds |
+| Second | Replays the recording | 8 seconds |
+
+Commit `waitlist_test.md` and the `output-waitlist/` folder to git, so your team and CI replay the same recording.
+
+## Let Your Coding Agent Run It
+
+Claude Code, Cursor, Codex and Gemini CLI can run the same test from their terminal. The dev server is the part to watch: `npm run dev` never exits, so an agent that starts it in the foreground waits on it forever. Give the agent the order of steps:
+
+```text
+1. Start `npm run dev` in the background.
+2. Wait until `http://localhost:3000/waitlist` responds.
+3. Run `kane-cli testmd run waitlist_test.md --agent --headless`.
+4. Read the exit code: 0 passed, 1 failed, 2 error, 3 timeout or cancelled.
+5. If it failed, read the reason in the output, fix the app and run it again.
+6. Stop the dev server.
+```
+
+To set this up for a whole repository, see [AGENTS.md](https://www.testmuai.com/docs/kane-cli-agents-md).
+
+## Common Problems
+
+| What you see | What to do |
+|---|---|
+| The page does not load | The dev server is not running, or it is on another port. Check the URL `npm run dev` printed, then update `url:` in the test file. |
+| The test passes locally but you want to check the production build | Run `npm run build`, then `npm start`, and run the same test file against it. |
+| A step fails after you changed the wording on the page | The test checks the exact text. Update the `Verify` line to match the new text. |
+
+## Next Steps
+
+- [Writing test.md Files](https://www.testmuai.com/docs/kane-cli-testmd): every setting a test file can use
+- [Debug a Failed Run](https://www.testmuai.com/docs/kane-cli-evidence-debugging): read the screenshots and logs each run saves
+- [CI/CD Integration](https://www.testmuai.com/docs/kane-cli-cicd): run the same file in your pipeline
+- [Vite and React Quick Start](https://www.testmuai.com/docs/kane-cli-vite-react-quickstart): the same steps for a Vite app
+
+<KaneCliCta />
