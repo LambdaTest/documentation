@@ -295,11 +295,9 @@ The instance view replays the execution step by step.
 
 <img loading="lazy" src={require('../assets/images/kane-ai/features/new-test-run-instance/evidence-reporting/test-instance-view.webp').default} alt="Test instance detail view showing the header, the steps panel grouped by authored step, and the screenshot of the page" className="doc_img"/>
 
-The header shows the status, **Duration**, **Configurations** (browser, OS, and resolution), **Test Case ID**, **Version**, **Executed by**, **Labels**, and **Retries**. On the right, you can:
+The header shows the status, **Duration**, **Configurations** (OS and resolution), **Test Case ID**, and who executed the run and when. Above the header, on the right, you can copy a link to the instance or click **View on HyperExecute** to open the job on HyperExecute.
 
-- **Attempt** - Choose an attempt to review when the instance was retried, for example **Attempt 2 : Passed**.
-- **View on HyperExecute** - Open the job on HyperExecute.
-- Copy a link to the instance, switch to full screen, or open the execution logs.
+When the instance was retried, choose an **Attempt** to review, for example **Attempt 2 : Passed**.
 
 The **Steps** panel lists the steps you authored. Expand a step to see each action KaneAI performed to complete it, with its duration. Click **Autoplay** to walk through the steps in order while the screenshot updates.
 
@@ -312,7 +310,7 @@ Click the logs icon in the header to open **Test Execution Logs**.
 <img loading="lazy" src={require('../assets/images/kane-ai/features/new-test-run-instance/evidence-reporting/execution-logs-console.webp').default} alt="Test Execution Logs panel with the Logs, Network, Accessibility and Performance tabs, open on Logs with the Console view" className="doc_img"/>
 
 - **Logs** - Switch between **Console** output from the browser and **Terminal** output from the test run.
-- **Network** - Every request the page made, with its status, method, domain, type, size, time, and a waterfall. Filter by **All**, **JS**, **CSS**, **Img**, **Media**, or **Doc**, search by URL, turn on **Errors Only**, or download the log.
+- **Network** - Every request the page made, with its status, method, domain, type, size, time, and a waterfall. Filter by **All**, **JS**, **CSS**, **Img**, **Media**, or **Doc**, search across all fields or a single one, turn on **Errors Only**, or download the log.
 
 <img loading="lazy" src={require('../assets/images/kane-ai/features/new-test-run-instance/evidence-reporting/execution-logs-network.webp').default} alt="Network tab listing requests with status, method, type, size, time, and a waterfall" className="doc_img"/>
 
