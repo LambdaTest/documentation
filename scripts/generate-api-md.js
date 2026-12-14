@@ -66,18 +66,30 @@ function jsonBlock(value) {
   return `${fence}json\n${text}\n${fence}`;
 }
 
+// Show only the servers named by the endpoint's "(Server N)" tag, e.g. "Server 1" + "Server 1 eu".
+// Same rule as serversForEndpoint() in src/pages/api-doc/_ApiDocPage.jsx; keep the two in sync.
+function serversForEndpoint(ep, servers) {
+  const m = /\(server\s*(\d+)\)/i.exec(ep.name || '');
+  if (!m) return servers; // no tag → unchanged (Selenium etc.)
+  const re = new RegExp(`^server\\s*${m[1]}(\\s+eu)?$`, 'i');
+  const picked = (servers || []).filter((s) => re.test((s.description || '').trim()));
+  return picked.length ? picked : servers; // safety: never return an empty list
+}
+
 function endpointMarkdown(api, groupName, ep, pageUrl) {
+  const servers = serversForEndpoint(ep, api.servers);
+  const baseUrl = servers?.[0]?.url || api.baseUrl;
   const out = [];
   out.push(`# ${ep.name.replace(/\.$/, '')}`);
   out.push(MD_DIRECTIVE);
   out.push(`API: ${api.name}${groupName !== api.name ? ` › ${groupName}` : ''}  \nSource: ${pageUrl}`);
   if (ep.deprecated) out.push('> **Deprecated:** this endpoint is deprecated.');
-  out.push('```http\n' + `${ep.method} ${api.baseUrl || ''}${ep.path}` + '\n```');
+  out.push('```http\n' + `${ep.method} ${baseUrl || ''}${ep.path}` + '\n```');
 
-  if (api.servers && api.servers.length > 1) {
+  if (servers && servers.length > 1) {
     out.push(
       '## Servers\n\n' +
-        api.servers.map((s) => `- \`${s.url}\`${s.description ? ` (${s.description})` : ''}`).join('\n'),
+        servers.map((s) => `- \`${s.url}\`${s.description ? ` (${s.description})` : ''}`).join('\n'),
     );
   }
 

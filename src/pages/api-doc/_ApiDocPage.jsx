@@ -60,6 +60,15 @@ if (typeof window === 'undefined') {
   }
 }
 
+// Show only the servers named by the endpoint's "(Server N)" tag, e.g. "Server 1" + "Server 1 eu".
+function serversForEndpoint(ep, servers) {
+  const m = /\(server\s*(\d+)\)/i.exec(ep.name || '');
+  if (!m) return servers; // no tag → unchanged (Selenium etc.)
+  const re = new RegExp(`^server\\s*${m[1]}(\\s+eu)?$`, 'i');
+  const picked = (servers || []).filter((s) => re.test((s.description || '').trim()));
+  return picked.length ? picked : servers; // safety: never show an empty dropdown
+}
+
 function findEndpointBySlugs(apiSlug, groupSlug, endpointSlug) {
   for (const api of allApisData.apis) {
     if (slugify(api.name) !== apiSlug) continue;
@@ -68,7 +77,8 @@ function findEndpointBySlugs(apiSlug, groupSlug, endpointSlug) {
       if (gSlug !== groupSlug) continue;
       for (const ep of group.endpoints || []) {
         if (slugify(ep.name) === endpointSlug) {
-          return { ...ep, group: group.noHeading ? api.name : group.name, baseUrl: api.baseUrl, servers: api.servers };
+          const servers = serversForEndpoint(ep, api.servers);
+          return { ...ep, group: group.noHeading ? api.name : group.name, baseUrl: servers?.[0]?.url || api.baseUrl, servers };
         }
       }
     }
@@ -81,7 +91,8 @@ function findFirstEndpoint() {
     for (const group of api.groups) {
       if (group.endpoints && group.endpoints.length > 0) {
         const ep = group.endpoints[0];
-        return { ...ep, group: group.noHeading ? api.name : group.name, baseUrl: api.baseUrl, servers: api.servers };
+        const servers = serversForEndpoint(ep, api.servers);
+        return { ...ep, group: group.noHeading ? api.name : group.name, baseUrl: servers?.[0]?.url || api.baseUrl, servers };
       }
     }
   }
@@ -353,12 +364,14 @@ export default function ApiDocPage({ apiSlug, groupSlug, endpointSlug }) {
   function getEndpointMarkdown() {
     const ep = endpoint;
     if (!ep) return '';
-    const parentApi = allApisData.apis.find((a) =>
-      a.groups.some((g) => g.endpoints?.some((e) => e.path === ep.path && e.method === ep.method))
-    );
+    // Prefer the API this page belongs to: 13 method+path pairs (e.g. GET /builds) exist in two APIs.
+    const parentApi = (apiSlug && allApisData.apis.find((a) => slugify(a.name) === apiSlug)) ||
+      allApisData.apis.find((a) =>
+        a.groups.some((g) => g.endpoints?.some((e) => e.path === ep.path && e.method === ep.method))
+      );
     const apiTitle = parentApi ? `TestMu AI ${parentApi.name} Documentation` : 'TestMu AI API Documentation';
     const yamlFile = parentApi ? (API_YAML_FILE_MAP[parentApi.name] || 'openapi.yaml') : 'openapi.yaml';
-    const globalServers = parentApi?.servers || [{ url: ep.baseUrl }];
+    const globalServers = ep.servers || parentApi?.servers || [{ url: ep.baseUrl }];
     const method = (ep.method || 'get').toLowerCase();
     const params = ep.queryParams || ep.parameters || [];
     const resp200raw = ep.responses?.['200'];
