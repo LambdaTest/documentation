@@ -77,7 +77,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 
 # One Click Migration from TestRail
 
-Efficiently importing data from TestRail streamlines your test management process, allowing for seamless project integration. With the Quick Import feature, you can easily transfer your existing TestRail projects from Test Management in just a few steps. This guide will walk you through the process, ensuring a smooth and hassle-free import experience.
+Efficiently importing data from TestRail streamlines your test management process, allowing for seamless project integration. With the Quick Import feature, you can easily transfer your existing TestRail projects from Test Management in just a few steps. This guide will walk you through the process, ensuring a smooth and hassle-free import experience. Weighing the move first? [Compare TestRail and Test Manager costs](https://www.testmuai.com/blog/testrail-pricing/).
 
 1. To perform a Quick Import from TestRail, navigate to the **Projects** section and select the **Import Data** option.
 

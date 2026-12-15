@@ -191,6 +191,8 @@ before: function (capabilities, specs, browser) {
  browser.getAxeResults()
 ```
 
+The call returns the axe-core results object (violations, passes, incomplete and inapplicable). To read it, see this [axe-core guide](https://www.testmuai.com/blog/axe-core/).
+
 ---
 
 
