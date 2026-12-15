@@ -148,8 +148,10 @@ Use the emulator or the Simulator unless the work needs real hardware. Move to a
 | iOS Simulator | `ios-simulator` | Running an iOS app quickly (a macOS VM with the Simulator already booted) | 1.5 | $0.90 |
 | macOS VM with Xcode | `macos-...` | Building iOS and macOS apps, the Simulator inside it, Mac tools | 1.5 | $0.90 |
 | Linux desktop | `ubuntu` | Scripts, CLI tools, browsers on Linux | 0.3 | $0.18 |
-| Real Android phone | `real-android` | Hardware, OEM behavior, real performance, exact models | 7, or 10 for tiered devices | $4.20 or $6.00 |
-| Real iPhone | `real-ios` | Hardware, real performance, what the Simulator cannot show | 7, or 10 for tiered devices | $4.20 or $6.00 |
+| Real Android phone | `real-android` | Hardware, OEM behavior, real performance, exact models | 8 | $4.80 |
+| Real iPhone | `real-ios` | Hardware, real performance, what the Simulator cannot show | 8 | $4.80 |
+| Browser on Mac | None, no lease needed | Playwright or Puppeteer tests in a cloud browser on macOS | 0.8 | $0.48 |
+| Browser on Linux | None, no lease needed | Playwright or Puppeteer tests in a cloud browser on Linux | 0.1 | $0.06 |
 
 The `ios-simulator` template is a macOS VM with the iOS Simulator already booted; its `os_version` is the iOS version and `device` the model. An .ipa needs `real-ios`. Run `lease_get` with no arguments to see the exact template names and OS versions your account can lease.
 
@@ -161,8 +163,8 @@ The `ios-simulator` template is a macOS VM with the iOS Simulator already booted
 | iOS Simulator | Yes | Screenshots; target by position | Yes | Yes | No | Yes |
 | Linux desktop | Yes | Screenshots; target by position | Yes | Yes | No | Yes |
 | Android emulator | Yes | Yes | Yes | Yes | Yes (logcat) | Yes |
-| Real Android phone | Yes | Yes | No | From an https URL | Yes (logcat) | No |
-| Real iPhone | Yes | Per phone; check `capabilities` on the lease | No | From an https URL | Yes (syslog) | No |
+| Real Android phone | Yes | Yes | No | From an https URL | Yes (logcat) | Yes |
+| Real iPhone | Yes | Per phone; check `capabilities` on the lease | No | From an https URL | Yes (syslog) | Yes |
 
 Every lease reports its own `capabilities`, which are the truth for that machine. When `capabilities.tree` is not true, or `look` returns `tree_error`, the agent targets by x,y on the screenshot.
 
