@@ -45,38 +45,6 @@ On an iPhone 17 Pro simulator, install our build and capture the home,
 search and profile screens in English, German and Japanese.
 ```
 
-## What the Agent Does
-
----
-
-The agent leases an iOS Simulator that is already booted, downloads and installs your build, and then loops over the languages and the screens. For each language it sets the language and relaunches the app. For each screen it navigates there, checks the screen and captures a PNG on the machine. It pulls the files and releases the lease.
-
-```text
-lease_create {template: "ios-simulator", device: "iPhone 17 Pro", name: "store screenshots", idempotency_key: "shots-001"}
-exec {command: "curl -fLo ~/agent-apps/App.zip https://builds.example.com/App.zip"}
-simulator {action: "install", path: "~/agent-apps/App.zip"}
-exec {command: "mkdir -p ~/shots"}
-
-for lang in [en, de, ja]:
-    exec {command: "xcrun simctl terminate booted com.you.app"}
-    exec {command: "xcrun simctl spawn booted defaults write -g AppleLanguages '(<lang>)'"}
-    simulator {action: "launch", bundle_id: "com.you.app"}
-
-    for screen in [home, search, profile]:
-        look {target: "simulator"}                                   # find the tab or button
-        act {target: "simulator", screenshot_id, steps: [{action: "tap", selector: "label=<screen>"}]}
-        wait_for {target: "simulator", stable_ms: 1000}               # let the screen settle
-        exec {command: "xcrun simctl io booted screenshot ~/shots/<lang>-<screen>.png"}
-
-for each file in ~/shots:
-    file_transfer {action: "pull", remote_path: "~/shots/<lang>-<screen>.png", offset: 0, length: 262144}
-    # repeat with next_offset until the whole file is read
-
-lease_release {lease_id}
-```
-
-The loop runs three languages by three screens, so it saves nine files. The `<lang>` and `<screen>` values are placeholders the agent fills in. Check the first screenshot of each language before the agent captures the rest.
-
 ## Pull Large Files
 
 ---
