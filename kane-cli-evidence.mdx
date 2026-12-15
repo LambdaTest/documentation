@@ -11,7 +11,9 @@ import { KaneCliCta } from "/snippets/KaneCliCta.mdx";
 
 Each Kane CLI run produces an **evidence pack**: one sealed `.evidence` file that holds everything you need to understand the run, from the test definition to the screenshots, logs, and failure details of every step.
 
-The pack is a self-contained zip file. You can open it in the hosted viewer, share it with a teammate, archive it in CI, validate it, or merge several packs into one.
+The pack is a self-contained zip file. You can open it in the hosted viewer at [evidence.lambdatest.com](https://evidence.lambdatest.com), share it with a teammate, archive it in CI, validate it, or merge several packs into one.
+
+The viewer is a static page, so opening a pack there uploads nothing. Drag a `.evidence` file onto it, or run [`kane-cli evidence serve`](https://www.testmuai.com/docs/kane-cli-evidence-viewing) to open your local packs in it.
 
 ## What's inside a pack
 
@@ -74,7 +76,7 @@ When a run uploads to Test Manager, its sealed pack is attached automatically. R
 ## Next steps
 
 - [Pack structure](https://www.testmuai.com/docs/kane-cli-evidence-pack-structure): every file inside a pack and what it is for.
-- [Viewing evidence](https://www.testmuai.com/docs/kane-cli-evidence-viewing): open a pack in the viewer.
+- [Viewing evidence](https://www.testmuai.com/docs/kane-cli-evidence-viewing): open a pack in the viewer at evidence.lambdatest.com.
 - [Debugging a failed run](https://www.testmuai.com/docs/kane-cli-evidence-debugging): the fastest path from a red run to a cause.
 - [The .evidence format](https://www.testmuai.com/docs/kane-cli-evidence-format): the open format behind the pack.
 - [Batch runs with testrun](https://www.testmuai.com/docs/kane-cli-testrun): many tests, one execution, one pack.

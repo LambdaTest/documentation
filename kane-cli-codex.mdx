@@ -53,14 +53,14 @@ kane-cli --version
 
 ## 3. Sign in once, yourself
 
-Sign in on your own terminal, then confirm who you are signed in as. See [Authentication](https://www.testmuai.com/docs/kane-cli-authentication).
+Sign in on your own terminal before you start Codex, then confirm who you are signed in as. A browser sign-in cannot finish from a session that has no browser window, so do it first. See [Authentication](https://www.testmuai.com/docs/kane-cli-authentication).
 
 ```bash
 kane-cli login --oauth
 kane-cli whoami
 ```
 
-In CI, where a browser sign-in is not possible, use basic auth with both values read from your secret store:
+On a machine with no browser window, such as a CI runner or a container, use basic auth with both values read from your secret store:
 
 ```bash
 kane-cli login --username "$LT_USERNAME" --access-key "$LT_ACCESS_KEY"
@@ -91,6 +91,8 @@ When the user asks for a real-browser check, use kane-cli as follows.
 - Exit 2: report it as an error, not "test failed"; run `kane-cli whoami`.
 - Exit 3: re-run with `--timeout <seconds>`.
 - Never ask the user to paste credentials into chat; they sign in with `kane-cli login`.
+- Put the expected values from the user's request or spec in the objective. Never copy them from the page under test.
+- For a check, use `kane-cli run`. `kane-cli design tests` pauses for the user's approval, so use it only when they ask for a test design.
 - Docs: https://www.testmuai.com/docs/kane-cli-agent-mode.md
 ```
 
@@ -98,13 +100,23 @@ For the full instruction file, see [AGENTS.md](https://www.testmuai.com/docs/kan
 
 ## 5. Ask for verification in the task
 
-Open Codex in the repository and ask for a check that needs a browser:
+Open Codex in the repository and ask for a check that needs a browser. Name kane-cli, and put the expected result from your spec in the request:
 
 ```text
-Add the coupon field to checkout, then verify it with kane-cli in a real browser before you finish.
+Add the coupon field to checkout. Then verify it with kane-cli run in a real browser before you finish: on a $50.00 cart, the coupon SAVE10 must make the total $45.00.
 ```
 
+Three things in that request keep the session moving to a pass or fail:
+
+- **It names kane-cli.** When a request names no tool, Codex picks one itself and may write its own checks instead of a real-browser run. The skill or the `AGENTS.md` block from step 4 helps, and naming the tool settles it.
+- **It states the expected result.** The total comes from your spec, not from the page. A check that copies the values the page shows today passes even when the page is wrong.
+- **It asks for a run.** `kane-cli run` finishes on its own. A request to *add tests* can start a test design with `kane-cli design tests`, which pauses after each phase for your approval, and in `--mode agent` a question pauses it until you resume. Ask for a design when you are there to review it. See [Design Tests](https://www.testmuai.com/docs/kane-cli-assurance-design).
+
 It works when Codex runs `kane-cli run ... --agent`, reads the final `run_end` event and the exit code, and reports a pass or fail with a link to the result. Exit code `0` means the run passed.
+
+We ran the check from this request with Kane CLI 0.10.17, headless, on two copies of a small checkout page. On the correct page it passed with exit `0` in under a minute. On a copy that took $10 off instead of 10%, it failed with exit `1`, and the summary said `the displayed total is $40.00 rather than the required $45.00`.
+
+{/* Tested 15 Dec 2026 with Kane CLI 0.10.17, basic auth, `kane-cli run "<objective>" --agent --headless --timeout 300` on a static checkout page served from 127.0.0.1 (subtotal $50.00, coupon SAVE10). Correct page (10%): exit 0, run_end passed, 53 s wall clock. Buggy page (20%): exit 1, run_end failed, summary "objective_contradiction: SAVE10 applied successfully, but the displayed total is $40.00 rather than the required $45.00." The objective was "Go to <url>. Enter SAVE10 in the coupon field and click Apply. Verify the total is $45.00, because a $50.00 cart with SAVE10 should cost $45.00." Codex itself was not part of this run. Stall points from the sshb-001 agent sessions (Sparsh, Dec 2026): browser sign-in from a session with no browser, test-creation requests routed into design approval, and agents not using Kane CLI when the prompt named no tool. */}
 
 ## What Codex reads back
 
@@ -124,6 +136,14 @@ See [Exit Codes](https://www.testmuai.com/docs/kane-cli-modes#exit-codes) and [A
 **Why does Kane CLI exit with code 2 inside Codex?**
 
 Exit `2` is an error before or outside the test. A likely cause inside Codex is the sandbox: with network access off, `kane-cli` cannot reach TestMu AI or your app. Allow network access (step 1), then check `kane-cli whoami` and that Chrome is installed. See [CLI exits with code 2 and no output](https://www.testmuai.com/docs/kane-cli-troubleshooting#cli-exits-with-code-2-and-no-output).
+
+**Why did Codex not use Kane CLI?**
+
+The request did not name a tool, so Codex chose its own. Name kane-cli in the request (step 5), and add the skill or the `AGENTS.md` block (step 4).
+
+**Why does a Codex session stop and wait?**
+
+Two common causes. A browser sign-in started from a session with no browser window cannot finish, so sign in first (step 3). A test design with `kane-cli design tests` pauses for your approval after each phase, so ask for `kane-cli run` when you are not there to review.
 
 **Should I use the skill or the AGENTS.md block?**
 
