@@ -181,7 +181,7 @@ TestMu AI MCP Server provides 110 tools in nine product families. Each tool does
 |---|---|---|
 | [Automation](/support/docs/automation-mcp-server/) | 23 | Web and app automation builds, tests, command, network, console and Selenium logs, sessions, tunnels and concurrency. |
 | [HyperExecute](/support/docs/hyperexecute-mcp-server/) | 13 | Generate HyperExecute YAML, search the docs, and inspect jobs, stages, logs and artifacts. |
-| [SmartUI](/support/docs/smartui-mcp-server/) | 13 | Find changed screenshots, summarize comparisons, approve or reject them, and merge baselines. |
+| [SmartUI](/support/docs/smartui-mcp-server/) | 13 | Find changed screenshots, summarize comparisons, approve or reject them, and merge baselines. For the full SmartUI toolset (23 tools), use the [SmartUI MCP server](/support/docs/smartui-mcp-guide/), which runs on your machine. |
 | [Test Manager](/support/docs/test-manager-mcp-server/) | 28 | Generate test cases with AI, build test runs, record results, and track milestones and coverage. |
 | [Mobile apps and devices](/support/docs/native-app-automation-mcp/) | 10 | Upload and list apps, find real devices, and list app builds and sessions. |
 | [Accessibility](/support/docs/accessibility-mcp-server/) | 4 | Scan public URLs or a local app through a tunnel, and read scan reports. |

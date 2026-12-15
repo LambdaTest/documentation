@@ -79,7 +79,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "https://www.youtube.com/@TestMuAI"
       ]
     },
-    "dateModified": "2026-05-12T15:56:11+05:30"
+    "dateModified": "2026-12-14T12:00:00+05:30"
   }) }}
 />
 
@@ -87,6 +87,15 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 ---
 
 SmartUI MCP Tool is part of the [TestMu AI MCP Server](/support/docs/testmu-mcp-server/). It lets you debug visual regressions from SmartUI builds: find the screenshots that changed, summarize each comparison, and approve or reject the result.
+
+:::info For the full SmartUI toolset, use the SmartUI MCP server
+This page covers the 13 SmartUI tools of the hosted <BrandName /> MCP Server. The [SmartUI MCP server](/support/docs/smartui-mcp-guide/) has all 23 SmartUI tools, including the newest ones, and is the recommended way to use SmartUI from an AI agent.
+
+The hosted tools do not run compute-heavy analysis, such as page changes, image crops or ignore regions. Use them when:
+
+- your team cannot install npm packages, as in some enterprise environments, or
+- you use Claude apps such as claude.ai, or ChatGPT, for everyday tasks such as checking a build or approving screenshots.
+:::
 
 
 <div className="ytframe"> 
@@ -110,7 +119,7 @@ The SmartUI MCP Tool reads your SmartUI projects, builds and comparisons, and ca
 
 ---
 
-The SmartUI MCP Tool provides 13 tools.
+The SmartUI MCP Tool in the hosted <BrandName /> MCP Server provides 13 tools. For the 23 tools of the SmartUI MCP server that runs on your machine, see the [SmartUI MCP Guide](/support/docs/smartui-mcp-guide/#available-tools).
 
 | Tool | What it does | Access |
 |---|---|---|

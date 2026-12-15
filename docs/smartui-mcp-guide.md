@@ -78,7 +78,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "https://www.youtube.com/@TestMuAI"
       ]
     },
-    "dateModified": "2026-12-11T14:00:00+05:30"
+    "dateModified": "2026-12-14T12:00:00+05:30"
   }) }}
 />
 
@@ -86,13 +86,18 @@ The SmartUI MCP server, [`@lambdatest/smartui-mcp`](https://www.npmjs.com/packag
 
 The server runs on your machine. Screenshots and page data are downloaded and processed locally, and only the results are sent to the agent.
 
-:::info
-For claude.ai or ChatGPT, or where you cannot run Node.js, use the SmartUI tools of the hosted <BrandName /> MCP server instead: see [SmartUI MCP Tool](/support/docs/smartui-mcp-server/).
+:::tip Recommended for SmartUI
+The SmartUI MCP server has all 23 SmartUI tools, including the newest ones, and works for every SmartUI customer. It runs on your machine, so it can do the compute-heavy analysis, such as page changes, image crops and ignore regions, that a hosted server does not.
+
+The hosted <BrandName /> MCP Server has 13 SmartUI tools; see [SmartUI MCP Tool](/support/docs/smartui-mcp-server/). Use it instead when:
+
+- your team cannot install npm packages, as in some enterprise environments, or
+- you use Claude apps such as claude.ai, or ChatGPT, for everyday tasks such as checking a build or approving screenshots.
 :::
 
 ## Prerequisites
 
-- Node.js 22 (22.23.4 or later), 24 (24.22.1 or later) or 26 (26.12.1 or later).
+- Node.js 20, 22, 24 or 26. Node.js 22 (22.23.4 or later), 24 (24.22.1 or later) or 26 (26.12.1 or later) is recommended. On Node.js 20 everything works except comparing the text of PDF pages; npm shows an `EBADENGINE` warning when installing, and the setup check suggests updating, because Node.js 20 no longer gets security fixes.
 - Your <BrandName /> **Username** and **Access Key**, from your [profile](https://accounts.lambdatest.com/detail/profile).
 - An MCP client, such as Claude Code, Codex, Gemini CLI, Cursor, Windsurf or Claude Desktop.
 
@@ -173,7 +178,7 @@ To update the server later, run `npm install -g @lambdatest/smartui-mcp@latest` 
 
 ## Available Tools
 
-The SmartUI MCP server provides 23 tools.
+The SmartUI MCP server provides 23 tools. The 13 SmartUI tools of the hosted <BrandName /> MCP Server are listed in [SmartUI MCP Tool](/support/docs/smartui-mcp-server/#available-tools).
 
 | Tool | What it does | Access |
 |---|---|---|
@@ -260,7 +265,6 @@ Agent skills give your agent step-by-step instructions for a task. These skills 
 |---|---|
 | [`smartui-skill`](/support/docs/smartui-agent-skills/) | Add SmartUI visual tests to an existing test suite. |
 | `percy-migration-skill` | Move a suite's Percy calls, config and CI to SmartUI. |
-| `applitools-migration-skill` | Move a suite's Applitools Eyes calls, config and CI to SmartUI. |
 
 To install the migration skills in Claude Code:
 
@@ -275,7 +279,7 @@ In other agents:
 npx agentskillsforall add https://github.com/LambdaTest/agent-skills.git --skill percy-migration-skill
 ```
 
-Use `--skill applitools-migration-skill` for the Applitools skill. All skills are in the [Agent Skills repository](https://github.com/LambdaTest/agent-skills).
+All skills are in the [Agent Skills repository](https://github.com/LambdaTest/agent-skills).
 
 ## Settings
 
@@ -307,6 +311,6 @@ Your username and access key are sent only to the SmartUI API, over HTTPS.
 |---|---|
 | Tools return a setup error about credentials | Ask your agent to check the SmartUI MCP setup; it says what is missing or refused. Then run the add command again with both `LT_USERNAME` and `LT_ACCESS_KEY`, and restart your agent. |
 | `npm install -g` fails with a permission error | Use Node.js from a version manager such as nvm, or from Homebrew, rather than `sudo`. |
-| npm prints an `EBADENGINE` warning | Your Node.js is older than the versions in [Prerequisites](#prerequisites). Update it. |
+| npm prints an `EBADENGINE` warning | Expected on Node.js 20: the server still works, except comparing the text of PDF pages. On Node.js 18 or older, update to a version in [Prerequisites](#prerequisites). |
 | The agent does not see the `smartui` tools | Restart the agent. Then run `smartui-mcp` in a terminal: it prints a `started` line and waits. Press Ctrl+C to stop it. |
 | A project you expect is missing | Check that the access key belongs to the account that owns the project. |
