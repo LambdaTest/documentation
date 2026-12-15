@@ -101,7 +101,7 @@ Only organization admins can change the settings. Other members see them read-on
 
 The page has two cards: **What the report counts** and **What the report shows**. A note in orange under a setting tells you where the weekly email behaves differently from Test Insights.
 
-<img loading="lazy" src={require('../assets/images/analytics/insights-metrics-customization-page.webp').default} alt="Metrics Customization tab under Organization Settings, Org Product Preferences, Insights" width="1429" height="762" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/analytics/insights-metrics-customization-page.webp').default} alt="Metrics Customization tab under Organization Settings, Org Product Preferences, Insights" width="1512" height="712" className="doc_img"/>
 
 ## What the report counts {#what-the-report-counts}
 
@@ -151,7 +151,7 @@ Platform Errors are results caused by the platform rather than by your test, suc
 | **Show as their own state** | A test whose only non-pass results are Platform Errors goes to **Platform Errors**, never to **Unstable Tests** or **Consistently Failing**. In the weekly email you can show a **Platform Errors** tile; the status bars keep these runs under **Others**. |
 | **Exclude from all counts** | Tests whose only non-pass results are Platform Errors are not counted in any state. In the weekly email, the status bars and the test states leave these statuses out. **Total Retries**, and **Flaky** counted as runs, still count them. |
 
-Under **Statuses that are Platform Errors**, choose which statuses count as Platform Errors. The defaults are **Lambda Error**, **Idle Timeout** and **Queue Timeout**. The list offers the statuses your organization's runs actually have. **Failed** is never a Platform Error, so real failures always stay in Consistently Failing or Unstable Tests.
+Under **Statuses that are Platform Errors**, choose which statuses count as Platform Errors. These statuses apply only when Platform Errors are set to **Show as their own state** or **Exclude from all counts**. The defaults are **Lambda Error**, **Idle Timeout** and **Queue Timeout**. The list offers the statuses your organization's runs actually have. **Failed** is never a Platform Error, so real failures always stay in Consistently Failing or Unstable Tests.
 
 Like the Consistently Failing definition, this setting also applies to the Test Insights snapshot and its **View tests** lists. With **Show as their own state**, Test Insights offers a **Platform Errors** tile.
 
@@ -189,8 +189,8 @@ Choose the sections the weekly email includes: **Test States**, **Test states pe
 ## Preview, save and reset {#preview-save-reset}
 
 - **Preview weekly report** opens the weekly email laid out with the settings on the page, including changes you have not saved yet. The numbers in the preview are sample data, not your organization's.
-- **Save** applies the settings to the next weekly email and to Test Insights. The line at the bottom of the page shows who last changed the settings and when.
-- **Reset to defaults** puts back the default settings in the form. Click **Save** to apply them.
+- **Save** applies the settings to the next weekly email and to Test Insights. After the settings are first saved, the line at the bottom of the page shows who last changed them and when.
+- **Reset to defaults** puts back the default settings in the form. It is available once the settings differ from the defaults. Click **Save** to apply them.
 - If you leave the page with unsaved changes, you are asked whether to stay or leave without saving.
 
 **Save** is blocked until the settings are complete. A message explains what is missing, for example:
