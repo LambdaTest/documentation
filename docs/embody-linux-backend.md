@@ -37,26 +37,6 @@ Clone our API repo on a TestMu Embody Linux machine, install the dependencies
 and run the test suite. Show me any failures.
 ```
 
-## What the Agent Does
-
----
-
-For this ask, the agent leases the machine, runs the commands and pulls the results file. The example of 1 hour is 18 credits. A free account's lease lasts at most 1800 seconds (30 minutes), so the 3600 second example needs a paid plan. On a free account, set `ttl_seconds: 1800` or lower.
-
-```text
-lease_create {template: "ubuntu", ttl_seconds: 3600, name: "api tests", idempotency_key: "api-tests-001"}
-
-exec {command: "command -v git node npm"}
-exec {command: "git clone https://github.com/you/api.git", timeout_seconds: 600}
-exec {command: "npm ci", cwd: "~/api", timeout_seconds: 600}
-exec {command: "npm test", cwd: "~/api", timeout_seconds: 600}
-
-file_transfer {action: "pull", remote_path: "~/api/test-results.xml"}
-lease_release
-```
-
-The first `exec` checks which tools the machine has. The Linux machine has no package manager for the agent to use, so download anything that is missing into the home directory with `curl -fLo` and run it from there. Each `exec` sets its own working directory with `cwd`. The sources for the product do not say a shell keeps its directory between calls, so pass `cwd` instead of chaining `cd`.
-
 ## How exec Behaves
 
 ---
