@@ -207,12 +207,14 @@ The agent calls `lease_get` and lists the templates you can lease. If it does no
 
 ### Set Up Everything With One Prompt
 
-To let your agent connect the server and install the skill for you, paste this prompt into it:
+To let your agent connect the server and read the skill for you, paste this prompt into it:
 
 ```text
-Set me up for TestMu Embody.
-1. Add the TestMu Embody MCP server, named embody: https://embody-mcp.lambdatest.com/mcp
-2. Install the TestMu Embody skill from https://github.com/LambdaTest/embody/tree/main/.claude/skills/embody
-3. Sign me in: tell me the step to authenticate in this client, then wait until I say it is done.
-4. List what my account can lease, start a session on an Android emulator, take a screenshot, and release it.
+Set me up for TestMu Embody
+Add the MCP server, named embody: https://embody-mcp.lambdatest.com/mcp
+Read the skill and the agent instructions:
+      - Skill:  https://raw.githubusercontent.com/LambdaTest/embody/main/SKILL.md
+Sign me in by FOLLOWING the AGENTS "Signing in" section for your environment, in THIS session — local Claude Code uses
+/mcp -> embody -> Authenticate; a cloud/container agent drives the OAuth itself and takes the one-time code I paste back (do NOT use a localhost redirect, a connector, or a new session). First sign-in gives free credits. Tell me the exact step to approve, then wait until I confirm.
+After credits are claimed, start one session: list what my account can lease, pick a real phone if offered else the emulator, 10 minutes max, share the watch link if there is one, show me a screenshot, then release it — even if a check fails.
 ```

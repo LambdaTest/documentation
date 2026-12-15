@@ -58,38 +58,6 @@ To check hardware behavior, ask a direct question:
 Does our app's camera screen work on a real iPhone?
 ```
 
-## What the Agent Does
-
----
-
-The agent leases a real phone, installs the build, walks the screens and releases the lease. An `app` passed to `lease_create` is installed before the lease is ready.
-
-```text
-lease_create {template: "real-android", device: "Pixel 8",
-              app: "https://builds.example.com/app-1432.apk",
-              device_logs: true, name: "onboarding check",
-              idempotency_key: "onboarding-1432"}
-
-lease_get {lease_id, wait_seconds: 30}     # repeat until the state is ready
-
-look {lease_id}
-act {lease_id, screenshot_id: "...", steps: [
-  {action: "tap",  ref: "@e4"},
-  {action: "type", selector: "id=email", text: "qa@example.com"},
-  {action: "type", selector: "id=password", text: "...", sensitive: true},
-  {action: "tap",  selector: "text=Create account"}
-]}
-wait_for {lease_id, text: "Welcome"}
-look {lease_id}
-lease_release {lease_id}
-```
-
-To install a build on a phone that is already leased, the agent calls `app_control {lease_id, action: "install", source: "https://..."}` and then `app_control {action: "launch", app_id}`.
-
-When the lease answer includes a `viewer_url`, the agent shares it so you can watch the phone live. The link is view-only and valid for 1 hour.
-
-For how leases and controls work, see [TestMu Embody leases and controls](/support/docs/embody-leases-controls/).
-
 ## Tips
 
 ---
