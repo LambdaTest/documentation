@@ -169,7 +169,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 
 This document walks you through the process of evaluating the accessibility of your website through the execution of automated tests using <BrandName />'s Accessibility Tool.
 
-Each scan runs the axe-core accessibility rules, and every finding in the report carries its axe-core rule ID, the same ID you pass to [exclude a rule](/support/docs/accessibility-web-automation-rule-exclusion/) from later scans.
+Each scan runs the axe-core accessibility rules, and every finding in the report carries its axe-core rule ID, the same ID you pass to [exclude a rule](/support/docs/accessibility-web-automation-rule-exclusion/) from later scans. For how the engine sorts those rules, see [axe-core rules and tags](https://www.testmuai.com/blog/axe-core/).
 
 > Compatible only with Chrome and Edge browser versions >= 90.
 
