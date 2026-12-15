@@ -4405,6 +4405,7 @@ module.exports = {
         "analytics-smart-tags-test-intelligence",
         "analytics-kpi-threshold-alerts",
         "analytics-kpi-definitions",
+        "analytics-metrics-customization",
         "analytics-test-failure-classification",
         "analytics-ai-root-cause-analysis",
         {
