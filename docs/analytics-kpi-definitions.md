@@ -121,6 +121,10 @@ The arrow or percentage next to a number is the change from the 7 days before: (
 **Unstable** and **Flaky** use automation data only (Web Automation, App Automation and HyperExecute). **Test Execution**, **New Failures**, **Consistent Failures** and **Retried** also include Real Time and Real Device. The SmartUI card shows no change from last week and is hidden when the week had no SmartUI builds or screenshots.
 :::
 
+:::tip
+If your organization uses [Metrics Customization](/support/docs/analytics-metrics-customization/), its weekly email shows the test states, statuses, products and sections chosen there, and counts its test states as Test Insights does. See [Numbers after you save](/support/docs/analytics-metrics-customization/#numbers-after-you-save).
+:::
+
 ### Earlier weekly email layout {#weekly-email-earlier-layout}
 
 Some organizations still receive the earlier layout of the weekly email, headed **Analytics Weekly Report**. It covers the same week and products, and its **Flaky Tests**, **Unstable Tests**, **Consistent Failures** and **New Failures**, when shown, are counted exactly as above. In this layout, any change above −1% is shown in red and a drop of 1% or more in green. It also shows:
