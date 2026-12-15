@@ -43,28 +43,6 @@ A customer on a Galaxy S24 with Android 14 says checkout crashes
 when they apply a coupon. Reproduce it and find the cause.
 ```
 
-## What the Agent Does
-
----
-
-```text
-lease_create {template: "real-android", device: "Galaxy S24", os_version: "14",
-              app: "https://builds.example.com/app.apk",
-              device_logs: true, name: "checkout crash",
-              idempotency_key: "checkout-crash-01"}
-
-look {lease_id} -> act {lease_id, ...} ... reproduce the crash ...
-
-device_logs {lease_id}
-  -> text, next_offset      # the stack trace is in the newest lines
-
-... fix the code, install the new build, try again ...
-app_control {lease_id, action: "install", source: "https://builds.example.com/app-fixed.apk"}
-
-device_logs {lease_id, offset: next_offset}   # only what is new
-lease_release {lease_id}
-```
-
 ## How Device Logs Work
 
 ---
