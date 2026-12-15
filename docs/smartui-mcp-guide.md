@@ -97,7 +97,7 @@ The hosted <BrandName /> MCP Server has 13 SmartUI tools; see [SmartUI MCP Tool]
 
 ## Prerequisites
 
-- Node.js 22 (22.23.4 or later), 24 (24.22.1 or later) or 26 (26.12.1 or later).
+- Node.js 20, 22, 24 or 26. Node.js 22 (22.23.4 or later), 24 (24.22.1 or later) or 26 (26.12.1 or later) is recommended. On Node.js 20 everything works except comparing the text of PDF pages; npm shows an `EBADENGINE` warning when installing, and the setup check suggests updating, because Node.js 20 no longer gets security fixes.
 - Your <BrandName /> **Username** and **Access Key**, from your [profile](https://accounts.lambdatest.com/detail/profile).
 - An MCP client, such as Claude Code, Codex, Gemini CLI, Cursor, Windsurf or Claude Desktop.
 
@@ -311,6 +311,6 @@ Your username and access key are sent only to the SmartUI API, over HTTPS.
 |---|---|
 | Tools return a setup error about credentials | Ask your agent to check the SmartUI MCP setup; it says what is missing or refused. Then run the add command again with both `LT_USERNAME` and `LT_ACCESS_KEY`, and restart your agent. |
 | `npm install -g` fails with a permission error | Use Node.js from a version manager such as nvm, or from Homebrew, rather than `sudo`. |
-| npm prints an `EBADENGINE` warning | Your Node.js is older than the versions in [Prerequisites](#prerequisites). Update it. |
+| npm prints an `EBADENGINE` warning | Expected on Node.js 20: the server still works, except comparing the text of PDF pages. On Node.js 18 or older, update to a version in [Prerequisites](#prerequisites). |
 | The agent does not see the `smartui` tools | Restart the agent. Then run `smartui-mcp` in a terminal: it prints a `started` line and waits. Press Ctrl+C to stop it. |
 | A project you expect is missing | Check that the access key belongs to the account that owns the project. |
