@@ -28,7 +28,7 @@ This page is one of the [TestMu Embody use cases](/support/docs/embody-use-cases
 |---|---|
 | Machine | Android emulator, iOS Simulator, Mac or Linux |
 | Example cost | 100 runs of 4 minutes on an emulator = 600 credits |
-| Plan | Free and up; more parallel sessions on paid plans |
+| Plan | Free and up; 100 runs need Starter, because Free has 500 credits. More parallel sessions on paid plans |
 
 :::note
 Credit rates and limits are subject to change.

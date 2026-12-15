@@ -61,6 +61,8 @@ Use the emulator or the Simulator unless the work needs real hardware. Real phon
 | `real-android` | Hardware, real performance, OEM behavior |
 | `real-ios` | Hardware, real performance, what the Simulator cannot show |
 
+For web-only work with Playwright or Puppeteer, you do not need a lease: connect to a cloud browser instead. Follow the [TestMu Embody browser skill](https://github.com/LambdaTest/embody/tree/main/.agents/skills/embody-browser).
+
 Every lease answer carries `capabilities`. Check it before you rely on a tool. For example, a numbered UI tree exists only where `capabilities.tree` is `true`; without it, or when `look` returns `tree_error`, target x,y. `exec` and `file_transfer` do not work on real phones.
 
 ### While You Work
@@ -133,6 +135,7 @@ Agents that load skills can learn the whole loop from one file. Clients that sup
 | [AGENTS.md on GitHub](https://github.com/LambdaTest/embody/blob/main/AGENTS.md) | Full instructions for agents: every client's setup, CI, tools, limits and errors |
 | [Guide topics on GitHub](https://github.com/LambdaTest/embody/tree/main/docs/guide) | The server's guide topics: getting started, choosing a machine, look and act, apps, desktop, simulator, real phones, errors, limits, security, credits, plans |
 | [TestMu Embody agent skill](https://github.com/LambdaTest/embody/tree/main/.claude/skills/embody) | The skill for Claude Code, with the guide topics in its `references` folder |
+| [TestMu Embody browser skill](https://github.com/LambdaTest/embody/tree/main/.agents/skills/embody-browser) | How to connect Playwright or Puppeteer to a cloud browser, with no lease |
 | [TestMu Embody README](https://github.com/LambdaTest/embody#readme) | Connect steps for every client, the machines and the loop |
 | [`https://www.testmuai.com/embody/llms.txt`](https://www.testmuai.com/embody/llms.txt) | A short index of the TestMu Embody pages for language models |
 | [`https://www.testmuai.com/embody.md`](https://www.testmuai.com/embody.md) | The product page as Markdown |
