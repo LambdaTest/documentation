@@ -88,17 +88,13 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 
 SmartUI MCP Tool is part of the [TestMu AI MCP Server](/support/docs/testmu-mcp-server/). It lets you debug visual regressions from SmartUI builds: find the screenshots that changed, summarize each comparison, and approve or reject the result.
 
-:::info Two ways to use SmartUI from an AI agent
-This page covers the 13 SmartUI tools of the hosted <BrandName /> MCP Server. There is also a separate SmartUI MCP server with 23 tools that runs on your machine; see the [SmartUI MCP Guide](/support/docs/smartui-mcp-guide/).
+:::info For the full SmartUI toolset, use the SmartUI MCP server
+This page covers the 13 SmartUI tools of the hosted <BrandName /> MCP Server. The [SmartUI MCP server](/support/docs/smartui-mcp-guide/) has all 23 SmartUI tools, including the newest ones, and is the recommended way to use SmartUI from an AI agent.
 
-| | SmartUI tools in <BrandName /> MCP Server | SmartUI MCP server |
-|---|---|---|
-| Where it runs | Hosted by <BrandName />; nothing to install | On your machine, as the npm package [`@lambdatest/smartui-mcp`](https://www.npmjs.com/package/@lambdatest/smartui-mcp) |
-| Tools | 13 | 23 |
-| Works with | Any MCP client, including claude.ai and ChatGPT | Clients that can run a local command: Claude Code, Codex, Gemini CLI, Cursor, Claude Desktop |
-| Best for | Checking builds, CI pass or fail gates, approving or rejecting screenshots, uploading screenshots, merging baselines | Reviewing a build: what changed in each screenshot and why (page changes, image crops, history), ignore regions, approving or rejecting screenshots |
+The hosted tools do not run compute-heavy analysis, such as page changes, image crops or ignore regions. Use them when:
 
-Both use the same <BrandName /> username and access key, and you can add both to the same agent.
+- your team cannot install npm packages, as in some enterprise environments, or
+- you use Claude apps such as claude.ai, or ChatGPT, for everyday tasks such as checking a build or approving screenshots.
 :::
 
 

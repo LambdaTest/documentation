@@ -86,17 +86,13 @@ The SmartUI MCP server, [`@lambdatest/smartui-mcp`](https://www.npmjs.com/packag
 
 The server runs on your machine. Screenshots and page data are downloaded and processed locally, and only the results are sent to the agent.
 
-:::info Two ways to use SmartUI from an AI agent
-This page covers the SmartUI MCP server, which runs on your machine and has 23 tools. The hosted <BrandName /> MCP Server also has 13 SmartUI tools, with nothing to install; see [SmartUI MCP Tool](/support/docs/smartui-mcp-server/).
+:::tip Recommended for SmartUI
+The SmartUI MCP server has all 23 SmartUI tools, including the newest ones, and works for every SmartUI customer. It runs on your machine, so it can do the compute-heavy analysis, such as page changes, image crops and ignore regions, that a hosted server does not.
 
-| | SmartUI tools in <BrandName /> MCP Server | SmartUI MCP server |
-|---|---|---|
-| Where it runs | Hosted by <BrandName />; nothing to install | On your machine, as the npm package [`@lambdatest/smartui-mcp`](https://www.npmjs.com/package/@lambdatest/smartui-mcp) |
-| Tools | 13 | 23 |
-| Works with | Any MCP client, including claude.ai and ChatGPT | Clients that can run a local command: Claude Code, Codex, Gemini CLI, Cursor, Claude Desktop |
-| Best for | Checking builds, CI pass or fail gates, approving or rejecting screenshots, uploading screenshots, merging baselines | Reviewing a build: what changed in each screenshot and why (page changes, image crops, history), ignore regions, approving or rejecting screenshots |
+The hosted <BrandName /> MCP Server has 13 SmartUI tools; see [SmartUI MCP Tool](/support/docs/smartui-mcp-server/). Use it instead when:
 
-Both use the same <BrandName /> username and access key, and you can add both to the same agent.
+- your team cannot install npm packages, as in some enterprise environments, or
+- you use Claude apps such as claude.ai, or ChatGPT, for everyday tasks such as checking a build or approving screenshots.
 :::
 
 ## Prerequisites
@@ -269,7 +265,6 @@ Agent skills give your agent step-by-step instructions for a task. These skills 
 |---|---|
 | [`smartui-skill`](/support/docs/smartui-agent-skills/) | Add SmartUI visual tests to an existing test suite. |
 | `percy-migration-skill` | Move a suite's Percy calls, config and CI to SmartUI. |
-| `applitools-migration-skill` | Move a suite's Applitools Eyes calls, config and CI to SmartUI. |
 
 To install the migration skills in Claude Code:
 
@@ -284,7 +279,7 @@ In other agents:
 npx agentskillsforall add https://github.com/LambdaTest/agent-skills.git --skill percy-migration-skill
 ```
 
-Use `--skill applitools-migration-skill` for the Applitools skill. All skills are in the [Agent Skills repository](https://github.com/LambdaTest/agent-skills).
+All skills are in the [Agent Skills repository](https://github.com/LambdaTest/agent-skills).
 
 ## Settings
 
