@@ -332,7 +332,7 @@ Accessibility and Performance results are not included in the downloaded `.evide
 
 The **Coverage** tab shows the business use cases, acceptance criteria, and verification rollup that an evidence pack carries.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/features/new-test-run-instance/evidence-reporting/coverage-empty.webp').default} alt="Coverage tab showing No coverage in this evidence pack" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/features/new-test-run-instance/evidence-reporting/coverage-tab.webp').default} alt="Coverage tab showing the share of acceptance criteria verified and a business use case expanded into its scenarios" className="doc_img"/>
 
 :::note
 Coverage is not yet available for KaneAI test runs. For these runs, the **Coverage** tab shows **No coverage in this evidence pack**.
