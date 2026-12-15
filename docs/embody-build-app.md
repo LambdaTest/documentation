@@ -43,33 +43,6 @@ Build this repo's iOS app on a TestMu Embody Mac, run the unit tests,
 open it in the simulator and tell me if the home screen matches the design.
 ```
 
-## What the Agent Does
-
----
-
-The `ios-simulator` template leases a Mac with the iOS Simulator already booted. It is billed as that Mac. To pick the macOS version yourself, lease a `macos-...` template and boot the Simulator with `simulator {action: "boot"}`.
-
-```text
-lease_create {template: "ios-simulator", device: "iPhone 17 Pro",
-              ttl_seconds: 1800, name: "ios build",
-              idempotency_key: "build-run-01"}
-
-exec {lease_id, command: "git clone https://github.com/you/app.git && cd app && xcodebuild test -scheme App -destination 'platform=iOS Simulator,name=iPhone 17 Pro'",
-      timeout_seconds: 600}
-
-exec {lease_id, command: "cd app && xcodebuild -scheme App -sdk iphonesimulator -derivedDataPath build && ditto -c -k --keepParent build/Build/Products/Debug-iphonesimulator/App.app ~/agent-apps/App.zip"}
-
-simulator {lease_id, action: "install", path: "~/agent-apps/App.zip"}
-simulator {lease_id, action: "launch", bundle_id: "com.you.app"}
-
-look {lease_id, target: "simulator"}
-act  {lease_id, target: "simulator", screenshot_id: "...", steps: [{action: "tap", x: 120, y: 640}]}
-
-lease_release {lease_id}
-```
-
-When the lease answer includes a `viewer_url`, the agent shares it so you can watch the build and the app live. The link is view-only and valid for 1 hour.
-
 ## Install a Build From a URL
 
 ---

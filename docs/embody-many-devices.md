@@ -45,28 +45,6 @@ Run the login flow on a Pixel 8, a Galaxy S24, an iPhone 15 and an iPhone SE
 at the same time and tell me which ones fail.
 ```
 
-## What the Agent Does
-
----
-
-The agent creates one lease per device, then looks at, acts on and waits for each machine, and releases each lease when it is done. For how leases work, see [leases and controls](/support/docs/embody-leases-controls/).
-
-```text
-lease_create {template: "real-android", device: "Pixel 8",    idempotency_key: "run42-pixel8",  name: "login / Pixel 8"}
-lease_create {template: "real-android", device: "Galaxy S24", idempotency_key: "run42-s24",     name: "login / S24"}
-lease_create {template: "real-ios",     device: "iPhone 15",  idempotency_key: "run42-ip15",    name: "login / iPhone 15"}
-lease_create {template: "real-ios",     device: "iPhone SE",  idempotency_key: "run42-ipse",    name: "login / iPhone SE"}
-
-# a lease still provisioning or queued: poll it
-lease_get {lease_id, wait_seconds: 30}
-
-# then, for each lease_id:
-look {lease_id} -> act {lease_id, ...} -> wait_for {lease_id, ...}
-lease_release {lease_id}
-```
-
-When a lease answer includes a `viewer_url`, the agent can share it so you can watch that phone live. The link is view-only and valid for 1 hour.
-
 ## What It Costs
 
 ---

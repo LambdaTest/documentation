@@ -43,25 +43,6 @@ On a real Android phone, install our field-service app from this URL,
 sign in with the test account and close ticket 4471 with the note "Replaced filter".
 ```
 
-## What the Agent Does
-
----
-
-```text
-lease_create {template: "real-android", app: "https://builds.example.com/field.apk", name: "close ticket 4471", idempotency_key: "ticket-4471-001"}
-lease_get {lease_id, wait_seconds: 30}    # repeat until the lease is ready
-look {lease_id}
-act {lease_id, screenshot_id, steps: [
-  {action: "type", selector: "id=username", text: "tester@example.com"},
-  {action: "type", selector: "id=password", text: "...", sensitive: true},
-  {action: "tap",  selector: "text=Sign in"}
-]}
-wait_for {lease_id, text: "Tickets"}
-... open the ticket, type the note, save ...
-look {lease_id}      # confirm the ticket shows Closed
-lease_release {lease_id}
-```
-
 ## Install the App
 
 ---
