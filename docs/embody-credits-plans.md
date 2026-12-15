@@ -1,0 +1,165 @@
+---
+id: embody-credits-plans
+title: How Do Credits and Plans Work in TestMu Embody?
+sidebar_label: Credits and Plans
+description: Learn how TestMu Embody bills credits per minute, how an agent buys credits and plans, and what the Free, Starter, Builder, Team and Enterprise plans include.
+keywords:
+  - testmu embody pricing
+  - testmu embody credits
+  - testmu embody plans
+  - embody credits per minute
+  - embody free plan
+  - embody top-ups
+  - embody buy_credits
+  - embody subscribe_plan
+  - real device cost per minute
+  - android emulator cost
+  - ai agent machine pricing
+url: https://www.testmuai.com/support/docs/embody-credits-plans/
+site_name: TestMu AI
+slug: embody-credits-plans/
+canonical: https://www.testmuai.com/support/docs/embody-credits-plans/
+---
+
+# How Do Credits and Plans Work in TestMu Embody?
+
+TestMu Embody is paid in credits for every minute a machine is held, from ready to release. One balance pays for every machine type, and your plan sets your monthly credits, parallel sessions and longest session.
+
+For an introduction to the product, see [TestMu Embody overview](/support/docs/embody-overview/). To run your first session, see [How to start your first TestMu Embody session](/support/docs/embody-quickstart/).
+
+:::note
+Plans, prices, credit rates and limits on this page are not final and are subject to change. The pricing page is the source of truth. An agent can read the current figures with `guide {topic: "credits"}` and `guide {topic: "plans"}`.
+:::
+
+## What a Minute Costs
+
+---
+
+Each machine type has its own rate per minute. 100 credits cost $1, so dollars an hour is credits an hour divided by 100.
+
+| Machine | Credits a minute | Credits an hour | Dollars an hour |
+| --- | --- | --- | --- |
+| Real device, tiered (Tier 1, 2 and 3) | 10 | 600 | $6.00 |
+| Real device, non-tiered | 7 | 420 | $4.20 |
+| Mac | 1.5 | 90 | $0.90 |
+| iOS Simulator | 1.5 | 90 | $0.90 |
+| Android emulator | 1.5 | 90 | $0.90 |
+| Linux desktop, 2 vCPU and 4 GB | 0.3 | 18 | $0.18 |
+
+The meter starts when the machine is ready and stops when the lease ends. The charge is taken every 5 minutes. Setup is free: queue and boot time are not charged, and neither is the time a real phone spends recovering. Idle time is charged, so release the lease when you are done.
+
+For example, a 20-minute session on an Android emulator costs 20 x 1.5 = 30 credits, which is $0.30.
+
+## Plans
+
+---
+
+| | Free | Starter | Builder | Team | Enterprise |
+| --- | --- | --- | --- | --- | --- |
+| Price a month | $0 | $9 | $49 | $149 | Custom |
+| Credits | 5,000 once | 1,000 a month | 5,500 a month | 20,000 a month | By contract |
+| Parallel sessions | 1 | 2 | 5 | 20 | Custom |
+| Longest session | 30 minutes | 2 hours | 4 hours | 6 hours | Custom |
+| Real devices | A set list | Non-tiered | All, Tier 1 to 3 | All, Tier 1 to 3 | All, plus private |
+| Macs | Older models | Older models | All, latest included | All, latest included | All, plus private |
+| Simulator, emulator, Linux | Yes | Yes | Yes | Yes | Yes |
+| Top-ups | No | Yes | Yes | Yes | Yes |
+| Payment | No card | Card | Card | Card | Invoice |
+
+A new account starts on the Free plan with credits included, and no card is needed to start.
+
+An account holds one TestMu Embody plan at a time. Top-ups cost $1 for 100 credits. Plan credits are used before top-up credits.
+
+The longest session depends on the account. A Free account's lease lasts at most 30 minutes from ready, and that includes the default time to live. Builder allows 4 hours and Team allows 6 hours. A `ttl_seconds` above the account's maximum fails with `INVALID_ARGUMENT`, and `lease_extend` stops at the maximum. For the lease limits, see [What errors and limits does TestMu Embody have?](/support/docs/embody-errors-limits/)
+
+## How Long Credits Run
+
+---
+
+The table shows how many hours of machine time each plan's credits cover, at the rates above. Hours are rounded.
+
+| Plan | Mac, simulator or emulator | Real device, tiered | Real device, non-tiered | Linux |
+| --- | --- | --- | --- | --- |
+| Free, 5,000 credits once | 56 hours | Not included | 11.9 hours | 278 hours |
+| Starter, 1,000 a month | 11 hours | Not included | 2.4 hours | 56 hours |
+| Builder, 5,500 a month | 61 hours | 9.2 hours | 13.1 hours | 306 hours |
+| Team, 20,000 a month | 222 hours | 33 hours | 48 hours | 1,111 hours |
+
+Each figure is the plan's credits divided by the machine's credits an hour. For example, Builder's 5,500 credits divided by 90 credits an hour is about 61 hours on a Mac, simulator or emulator.
+
+## When Credits Run Out
+
+---
+
+- `lease_create` and `lease_extend` fail with `INSUFFICIENT_CREDITS` at 0 credits or fewer.
+- When credits run out during a lease, the lease ends at once with the release reason `credits_exhausted`. Machine calls on it, such as `look`, `act` and `exec`, then fail with `INSUFFICIENT_CREDITS`.
+- Add credits, then call `lease_create` again with a new `idempotency_key` (or none).
+- `BILLING_UNAVAILABLE` means billing could not be reached. Retry in a few seconds. A lease that ends with `billing_unavailable` ended before it was ready and was not charged. Lease again in a few seconds. If it ends that way again, try another template or tell the person.
+
+## How an Agent Buys Credits
+
+---
+
+`credits_balance` returns the credits left and `can_buy`. `buy_credits {quantity}` buys credits for the signed-in account with real money. The agent buys only what the job needs, only when you asked, and within the limit you gave the wallet. A person approves every purchase.
+
+TestMu Embody uses the Machine Payments Protocol, so nothing is charged until a person approves the exact price.
+
+1. The first `buy_credits` call returns a JSON-RPC error `-32042` ("payment required") with the price, the currency and an expiry of 30 minutes, which is the time a wallet gives its owner to approve. Nothing has been charged.
+2. A payment-capable MCP client asks the wallet to approve exactly that price and repeats the same call with the approval attached. A client that cannot do this shows the error as text. Then the person approves a one-time `shared_payment_token` for the `network_id` and amount the message names, and the agent calls `buy_credits` with the token.
+3. The answer carries `credited`, a `payment_id` and a receipt. Call `lease_create` again if a machine was taken back.
+
+```json
+{
+  "quantity": 1000,
+  "shared_payment_token": "<one-time token from the person>",
+  "amount": "<amount from the quote>",
+  "currency": "<currency from the quote>"
+}
+```
+
+- The price and the allowed quantities come from billing, never from the request. A refused quantity says why.
+- An approval pays once, for that price only. Sending the same approval again returns the purchase already made with `already_paid: true` and adds nothing.
+- `PAYMENT_REFUSED` means the payment credential was refused (expired, wrong amount or not issued here). If you sent it before, call `credits_balance` first. Otherwise call `buy_credits` again for a fresh price.
+- `CLAIM_REQUIRED` means an unclaimed trial account cannot buy. Show the person the claim link from when the trial started. After they sign up, connect signed in as them and buy.
+- `CREDITS_NOT_ALLOWED` means this user may not buy for the account. Ask an account admin, or use the billing page.
+- `UNAVAILABLE` from a credit tool: read the message. "Not known whether the payment went through" means call `credits_balance`. If the credits did not arrive, send the same approval again, which never charges twice, and do not pay with a new one. Otherwise nothing was charged.
+- Never put a card number, wallet key or payment credential in a tool argument or on a leased machine. The one exception is the recurring payment token that `subscribe_plan` takes, which is never logged.
+
+## How an Agent Manages Plans
+
+---
+
+A TestMu Embody plan (Starter, Builder or Team) gives monthly credits and a set number of parallel sessions. It is paid with a recurring payment token the person approves in their wallet, and it spends real money each period, so the agent subscribes only when the person asked.
+
+1. `subscribe_plan {}` lists the plans with their price and credits a month.
+2. `subscribe_plan {price_id}` returns the first invoice total and the approval to ask for: a `shared_payment_token` for the given `network_id`, recurring on the plan's interval, with a limit above the total so a tax or price change on a renewal still fits. Nothing is charged.
+3. `subscribe_plan` with `price_id`, `shared_payment_token`, `amount` and `currency` (the last two from the quote) subscribes and pays the first month. The same call again returns the subscription already made (`already_paid: true`) and charges nothing. A plan is bought one at a time (`quantity` 1, the default).
+
+```json
+{
+  "price_id": "<price_id from the plan list>",
+  "shared_payment_token": "<recurring token from the person>",
+  "amount": "<amount from the quote>",
+  "currency": "<currency from the quote>"
+}
+```
+
+- `plan_status {}` shows the plan, its status and the next charge. Call it at least once each period. When it reports an unpaid renewal (`renewal_needed`), ask the person for a new recurring approval for the same plan and send it with `subscribe_plan`, which pays the open renewal. A warning means the stored token will not pay the next renewal, so get the new approval ready.
+- `cancel_plan {}` ends the plan at the end of the paid period. The plan and its credits stay until then. `cancel_plan {subscription_id}` picks one where an account still holds two from before.
+- `PLANS_NOT_ALLOWED` means the account cannot buy a plan this way. Causes are a TestMu Embody plan already held, a card plan on the same interval, a sales plan, an overdue payment, a sub-org, or an account billed in INR. `PLAN_MOVED_TO_CARD` is handled the same way. A person manages plans on the TestMu AI billing page.
+- `NO_PLAN` means the account has no plan to act on.
+
+### Billing details
+
+`BILLING_DETAILS_REQUIRED` means a new account's payment token carries no address. Ask the person for the account's billing name, email and address, call `set_billing_details` with them, then ask for a fresh price, because tax may now apply, and pay. Never invent details. `set_billing_details` only fills missing details. Otherwise it returns `BILLING_DETAILS_SET`, and a person changes them on the billing page.
+
+## What an Agent Can and Cannot Spend
+
+---
+
+Your agent can read your balance, but it cannot spend money on its own.
+
+- `credits_balance` and `plan_status` are read-only. An agent can call them at any time.
+- `buy_credits`, `subscribe_plan`, `cancel_plan` and `set_billing_details` act only when you asked, and within the limit you set. A person approves every purchase.
+
+For how leases work, see [TestMu Embody leases and controls](/support/docs/embody-leases-controls/). For how TestMu Embody protects your work, see [TestMu Embody security and data](/support/docs/embody-security-data/).

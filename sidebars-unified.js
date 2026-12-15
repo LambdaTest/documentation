@@ -60,6 +60,7 @@ const docsSidebar = [
   { type: 'link', label: 'Insights', href: '/docs/analytics-overview/' },
   { type: 'link', label: 'Real Time', href: '/docs/getting-started-with-desktop-browser-real-time-testing/' },
   { type: 'link', label: 'Agent Assurance', href: '/docs/agent-assurance-overview/' },
+  { type: 'link', label: 'TestMu Embody', href: '/docs/embody-overview/' },
   { type: 'link', label: 'Agent Testing', href: '/docs/getting-started-with-agent-testing-platform/' },
   { type: 'link', label: 'Real Device', href: '/docs/app-testing-on-real-devices/' },
   { type: 'link', label: 'Test Manager', href: '/docs/test-manager/' },
@@ -114,6 +115,7 @@ const AgentSkillsSidebar = dedicated(s.AgentSkillsSidebar);
 const WebScannerSidebar = dedicated(s.WebScannerSidebar);
 const RealTimeSidebar = dedicated(s.RealTimeBrowserTestingSiebar);
 const AgentAssuranceSidebar = dedicated(s.AgentAssuranceSidebar);
+const EmbodySidebar = dedicated(s.EmbodySidebar);
 const AgentTestingSidebar = dedicated(s.AgentTestingSidebar);
 const MCPServerSidebar = dedicated(s.LTMCPServerSidebar);
 const IntegrationsSidebar = dedicated(s.IntegrationsSidebar);
@@ -203,6 +205,7 @@ module.exports = {
   WebScannerSidebar,
   RealTimeSidebar,
   AgentAssuranceSidebar,
+  EmbodySidebar,
   AgentTestingSidebar,
   RealDeviceSidebar,
   TestManagerSidebar,
