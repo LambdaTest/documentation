@@ -21,15 +21,15 @@ canonical: https://www.testmuai.com/support/docs/embody-check-change-real-phone/
 
 # How to Check a Change on a Real Phone With TestMu Embody
 
-Before a pull request, ask the TestMu Embody agent to install your new build from an https URL on a real Android phone or real iPhone, walk the changed screen and report what it saw. A 9-minute check costs 63 to 90 credits.
+Before a pull request, ask the TestMu Embody agent to install your new build from an https URL on a real Android phone or real iPhone, walk the changed screen and report what it saw. A 9-minute check costs 72 credits.
 
 For an introduction to the product, see [TestMu Embody overview](/support/docs/embody-overview/). To run your first session, see [How to start your first TestMu Embody session](/support/docs/embody-quickstart/). For more scenarios, see [TestMu Embody use cases](/support/docs/embody-use-cases/).
 
 | Detail | Value |
 | --- | --- |
 | Machine | Real Android phone or real iPhone |
-| Example cost | 9 minutes = 63 to 90 credits |
-| Plan | Free and up; exact tiered models need Builder |
+| Example cost | 9 minutes = 72 credits |
+| Plan | Free and up; the latest models need Builder |
 
 :::note
 Rates and limits are subject to change. See [How do credits and plans work in TestMu Embody?](/support/docs/embody-credits-plans/) for current figures.

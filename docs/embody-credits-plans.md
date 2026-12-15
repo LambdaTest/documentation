@@ -23,7 +23,7 @@ canonical: https://www.testmuai.com/support/docs/embody-credits-plans/
 
 # How Do Credits and Plans Work in TestMu Embody?
 
-TestMu Embody is paid in credits for every minute a machine is held, from ready to release. One balance pays for every machine type, and your plan sets your monthly credits, parallel sessions and longest session.
+TestMu Embody is paid in credits for every minute a machine is held, from ready to release, or a cloud browser session is open. One balance pays for every machine type and for browsers, and your plan sets your monthly credits, parallel sessions and longest session.
 
 For an introduction to the product, see [TestMu Embody overview](/support/docs/embody-overview/). To run your first session, see [How to start your first TestMu Embody session](/support/docs/embody-quickstart/).
 
@@ -39,14 +39,17 @@ Each machine type has its own rate per minute. 100 credits cost $1, so dollars a
 
 | Machine | Credits a minute | Credits an hour | Dollars an hour |
 | --- | --- | --- | --- |
-| Real device, tiered (Tier 1, 2 and 3) | 10 | 600 | $6.00 |
-| Real device, non-tiered | 7 | 420 | $4.20 |
+| Real device | 8 | 480 | $4.80 |
 | Mac | 1.5 | 90 | $0.90 |
 | iOS Simulator | 1.5 | 90 | $0.90 |
 | Android emulator | 1.5 | 90 | $0.90 |
 | Linux desktop, 2 vCPU and 4 GB | 0.3 | 18 | $0.18 |
+| Browser on Mac | 0.8 | 48 | $0.48 |
+| Browser on Linux | 0.1 | 6 | $0.06 |
 
 The meter starts when the machine is ready and stops when the lease ends. The charge is taken every 5 minutes. Setup is free: queue and boot time are not charged, and neither is the time a real phone spends recovering. Idle time is charged, so release the lease when you are done.
+
+The browser rates are for a cloud browser session, where your Playwright or Puppeteer test connects straight to a hosted browser without leasing a machine. Each connection is a separate session, and closing the browser ends it. A browser you open on a leased Mac or Linux desktop is charged at that machine's rate.
 
 For example, a 20-minute session on an Android emulator costs 20 x 1.5 = 30 credits, which is $0.30.
 
@@ -57,10 +60,10 @@ For example, a 20-minute session on an Android emulator costs 20 x 1.5 = 30 cred
 | | Free | Starter | Builder | Team | Enterprise |
 | --- | --- | --- | --- | --- | --- |
 | Price a month | $0 | $9 | $49 | $149 | Custom |
-| Credits | 5,000 once | 1,000 a month | 5,500 a month | 20,000 a month | By contract |
+| Credits | 500 once | 1,000 a month | 5,500 a month | 20,000 a month | By contract |
 | Parallel sessions | 1 | 2 | 5 | 20 | Custom |
 | Longest session | 30 minutes | 2 hours | 4 hours | 6 hours | Custom |
-| Real devices | A set list | Non-tiered | All, Tier 1 to 3 | All, Tier 1 to 3 | All, plus private |
+| Real devices | Limited devices | Standard devices | All, latest included | All, latest included | All, plus private |
 | Macs | Older models | Older models | All, latest included | All, latest included | All, plus private |
 | Simulator, emulator, Linux | Yes | Yes | Yes | Yes | Yes |
 | Top-ups | No | Yes | Yes | Yes | Yes |
@@ -70,6 +73,8 @@ A new account starts on the Free plan with credits included, and no card is need
 
 An account holds one TestMu Embody plan at a time. Top-ups cost $1 for 100 credits. Plan credits are used before top-up credits.
 
+A cloud browser session counts toward your parallel sessions, the same as a leased machine.
+
 The longest session depends on the account. A Free account's lease lasts at most 30 minutes from ready, and that includes the default time to live. Builder allows 4 hours and Team allows 6 hours. A `ttl_seconds` above the account's maximum fails with `INVALID_ARGUMENT`, and `lease_extend` stops at the maximum. For the lease limits, see [What errors and limits does TestMu Embody have?](/support/docs/embody-errors-limits/)
 
 ## How Long Credits Run
@@ -78,12 +83,12 @@ The longest session depends on the account. A Free account's lease lasts at most
 
 The table shows how many hours of machine time each plan's credits cover, at the rates above. Hours are rounded.
 
-| Plan | Mac, simulator or emulator | Real device, tiered | Real device, non-tiered | Linux |
-| --- | --- | --- | --- | --- |
-| Free, 5,000 credits once | 56 hours | Not included | 11.9 hours | 278 hours |
-| Starter, 1,000 a month | 11 hours | Not included | 2.4 hours | 56 hours |
-| Builder, 5,500 a month | 61 hours | 9.2 hours | 13.1 hours | 306 hours |
-| Team, 20,000 a month | 222 hours | 33 hours | 48 hours | 1,111 hours |
+| Plan | Mac, simulator or emulator | Real device | Linux desktop | Browser on Mac | Browser on Linux |
+| --- | --- | --- | --- | --- | --- |
+| Free, 500 credits once | 5.6 hours | 1 hour | 28 hours | 10.4 hours | 83 hours |
+| Starter, 1,000 a month | 11 hours | 2.1 hours | 56 hours | 21 hours | 167 hours |
+| Builder, 5,500 a month | 61 hours | 11.5 hours | 306 hours | 115 hours | 917 hours |
+| Team, 20,000 a month | 222 hours | 42 hours | 1,111 hours | 417 hours | 3,333 hours |
 
 Each figure is the plan's credits divided by the machine's credits an hour. For example, Builder's 5,500 credits divided by 90 credits an hour is about 61 hours on a Mac, simulator or emulator.
 

@@ -27,7 +27,7 @@ Some work lives inside mobile apps and has no API. The agent fills the form, boo
 | | |
 |---|---|
 | Machine | Real phone (`real-android`, `real-ios`) or Android emulator |
-| Example cost | 10 minutes on a real phone = 70 credits |
+| Example cost | 10 minutes on a real phone = 80 credits |
 | Plan | Free and up |
 
 :::note
