@@ -18,7 +18,6 @@ canonical: https://www.testmuai.com/support/docs/smartui-visual-ai/
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import CodeBlock from '@theme/CodeBlock';
-import NewTag from '../src/component/newTag';
 import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 
 
@@ -114,8 +113,6 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 />
 
 # Visual AI Agent
-
-<NewTag value="Beta" color="#000" bgColor="#ffec02" />
 
 The **Visual AI Agent** is an intelligent layer on top of SmartUI that reduces noise in visual testing. Unlike traditional pixel-by-pixel comparison, the AI Agent understands the context of visual elements, allowing it to distinguish between critical visual defects and insignificant rendering differences between your baseline and captured screenshots. This allows you to instantly focus on significant UI shifts and understand the context of the changes without getting lost in minor, irrelevant noise.
 
