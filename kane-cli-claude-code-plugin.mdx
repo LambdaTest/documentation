@@ -12,6 +12,22 @@ import { KaneCliCta } from "/snippets/KaneCliCta.mdx";
 
 **kane-qe** is the Kane CLI plugin for [Claude Code](https://claude.com/claude-code). While Claude works on your code, it shows what `kane-cli` is testing, the step each test is on, why a test failed, and how much of your requirements is proven. When Claude changes code that nothing has tested yet, it says so and offers a test.
 
+<Frame caption="A failed test in Claude Code with kane-qe: the band above the prompt, the result card in the chat, and the pane on the right.">
+  <img loading="lazy" src="/assets/images/kane-cli/claude-code-plugin/hero.png" alt="A Claude Code session with kane-qe. In the chat, a failed result card for checkout_guest_test.md with View steps and View evidence buttons. Above the prompt, the band: idle, 1 failed, checkout_guest failed on Fill the shipping address, assurance 95% proven. On the right, the pane open on the failed run with why, kind, where and the steps." width="1600" height="960" />
+</Frame>
+
+<CardGroup cols={3}>
+  <Card title="① The band" href="#the-band">
+    Three rows above the prompt: what is running, the step it is on, and coverage.
+  </Card>
+  <Card title="② The card" href="#the-card-in-the-chat">
+    Each test Claude runs, drawn in the chat with its result and buttons.
+  </Card>
+  <Card title="③ The pane" href="#the-pane">
+    Steps, assurance coverage and history. Open it with `/kane`.
+  </Card>
+</CardGroup>
+
 kane-qe only watches and offers. It never starts a test by itself: Claude runs `kane-cli`, because you asked or because you pressed a button that asks Claude.
 
 New to Kane CLI in Claude Code? Start with the [Quickstart](https://www.testmuai.com/docs/kane-cli-claude-code), which covers the plugin, the skill and a `CLAUDE.md` block. This page is the kane-qe reference.
@@ -36,26 +52,25 @@ You need:
 
 ## Install
 
-Inside Claude Code:
+<Tabs>
+  <Tab title="In Claude Code">
 
 ```text
 /plugin install kane-qe --marketplace LambdaTest/kane-claude-plugin
 ```
 
-Or from a terminal:
+  </Tab>
+  <Tab title="From a terminal">
 
 ```bash
 claude plugin marketplace add LambdaTest/kane-claude-plugin
 claude plugin install kane-qe@lambdatest
 ```
 
-There is nothing to start after that. Open Claude Code in a project and the band appears above the prompt.
+  </Tab>
+  <Tab title="For a whole team">
 
-<Note>
-Want Claude to answer questions about your runs without the band and pane? **kane-qe-skills** is the skills-only edition: three skills for run status, testing a change and assurance coverage, with no hooks. Install it with `/plugin install kane-qe-skills --marketplace LambdaTest/kane-claude-plugin`.
-</Note>
-
-**For a whole team**, commit this to the project's `.claude/settings.json`. Everyone who opens the project and trusts it is offered the plugin:
+Commit this to the project's `.claude/settings.json`. Everyone who opens the project and trusts it is offered the plugin:
 
 ```json
 {
@@ -71,15 +86,52 @@ Want Claude to answer questions about your runs without the band and pane? **kan
 }
 ```
 
+  </Tab>
+</Tabs>
+
+There is nothing to start after that. Open Claude Code in a project and the band appears above the prompt.
+
+### kane-qe or kane-qe-skills?
+
+The same marketplace has a second, skills-only edition. Pick one:
+
+| | **kane-qe** | **kane-qe-skills** |
+|---|---|---|
+| What you get | The band, result cards, the pane and **Test this change** | Three skills Claude uses when you ask: run status, testing a change, assurance coverage |
+| How it works | A mod: code that runs inside Claude Code | Markdown only: no hooks, no code |
+| What you see | Live, without asking | Claude's answers in the chat |
+| Install | `kane-qe@lambdatest` | `/plugin install kane-qe-skills --marketplace LambdaTest/kane-claude-plugin` |
+| Pick it when | You want to watch runs as they happen | Mods are not allowed where you work, or you only want answers |
+
 ---
 
 ## Your First Five Minutes
 
-1. Open Claude Code in your project. The band shows `idle` and, on its third row, assurance coverage (or `not set up`).
-2. Ask Claude to test something, for example: *"Use kane-cli to check that a guest can add a product to the cart."*
-3. Watch the band: the test's name, its time, and the step it is on. The mascot's eyes move while it runs.
-4. In the chat, Claude's `kane-cli` command becomes a one-line card with a spinner, then a card with the result.
-5. Press **View steps** on the card, or type `/kane`, to see every step.
+<Steps>
+  <Step title="Open Claude Code in your project">
+    The band shows `idle` and, on its third row, assurance coverage (or `not set up`).
+
+    <Frame>
+      <img loading="lazy" src="/assets/images/kane-cli/claude-code-plugin/band-idle.png" alt="The band with nothing running: idle [ Open ] on the first row and assurance 95% proven · 3 use cases on the third" width="801" height="102" />
+    </Frame>
+  </Step>
+  <Step title="Ask Claude to test something">
+    For example: *"Use kane-cli to check that a guest can add a product to the cart."*
+  </Step>
+  <Step title="Watch the band">
+    The test's name, its time, and the step it is on. The mascot's eyes move while it runs.
+  </Step>
+  <Step title="Watch the chat">
+    Claude's `kane-cli` command becomes a one-line card with a spinner, then a card with the result.
+
+    <Frame>
+      <img loading="lazy" src="/assets/images/kane-cli/claude-code-plugin/chat-running-line.png" alt="In the chat, under Claude's kane-cli testmd run command, the running card: a spinner, kane · checkout_guest 27s · Fill the shipping address" width="1140" height="150" />
+    </Frame>
+  </Step>
+  <Step title="Open the steps">
+    Press **View steps** on a failed card, or type `/kane`, to see every step.
+  </Step>
+</Steps>
 
 ---
 
@@ -87,19 +139,43 @@ Want Claude to answer questions about your runs without the band and pane? **kan
 
 Three rows above the prompt, always there, beside the kane mascot. The first row always ends with **[ Open ]**, which opens the pane. The third row is always assurance coverage.
 
-<img loading="lazy" src="/assets/images/kane-cli/claude-code-plugin/band-running.png" alt="The kane-qe band above the Claude Code prompt while one test runs: the mascot on the left, then running checkout_guest 27s [ Open ] on the first row, a spinner and Fill the shipping address on the second, and assurance 95% proven · 3 use cases on the third" width="801" height="102" />
+<Tabs>
+  <Tab title="Idle">
+    <Frame caption="Nothing has run in this session. When there is one, row 2 shows the last result in this project from an earlier session, such as last run ✓ login · 2h ago.">
+      <img loading="lazy" src="/assets/images/kane-cli/claude-code-plugin/band-idle.png" alt="The band with nothing running: idle [ Open ] on the first row and assurance 95% proven · 3 use cases on the third" width="801" height="102" />
+    </Frame>
+  </Tab>
+  <Tab title="One test running">
+    <Frame caption="The test's name and time on row 1; a spinner and the step it is on, on row 2.">
+      <img loading="lazy" src="/assets/images/kane-cli/claude-code-plugin/band-running.png" alt="The band while one test runs: running checkout_guest 27s [ Open ] on the first row, a spinner and Fill the shipping address on the second, and assurance 95% proven · 3 use cases on the third" width="801" height="102" />
+    </Frame>
+  </Tab>
+  <Tab title="A suite running">
+    <Frame caption="One cell per test and the counts on row 1; what is running now on row 2. A failure shows the moment it happens.">
+      <img loading="lazy" src="/assets/images/kane-cli/claude-code-plugin/band-suite-running.png" alt="The band while a suite of three tests runs: suite, three cells, 0 of 3 tests done · 3 running · 0 left [ Open ] on the first row, and now cart_add 10s · checkout_guest 10s · search 10s on the second" width="801" height="102" />
+    </Frame>
+  </Tab>
+  <Tab title="Runs finished">
+    <Frame caption="How many tests passed and failed, each test counted once by its latest result, then the newest failure and the step it failed on.">
+      <img loading="lazy" src="/assets/images/kane-cli/claude-code-plugin/band-failed.png" alt="The band after a failed run: idle ✗ 1 failed [ Open ] on the first row and ✗ checkout_guest failed on Fill the shipping address on the second" width="801" height="102" />
+    </Frame>
+  </Tab>
+  <Tab title="Change untested">
+    <Frame caption="Claude changed code and nothing has tested it. See Testing What Claude Changed.">
+      <img loading="lazy" src="/assets/images/kane-cli/claude-code-plugin/band-change-untested.png" alt="The band after Claude edited code: ⚠ 1 file changed, untested with a [ Test this change ] button on the second row" width="801" height="102" />
+    </Frame>
+  </Tab>
+</Tabs>
 
-| What is happening | Row 1 | Row 2 |
-|---|---|---|
-| Nothing has run in this session | `idle` | The last result in this project from an earlier session, such as `last run ✓ login · 2h ago` |
-| One test running | `running`, its name and time | A spinner and the step it is on |
-| Several tests running | `3 runs`, one coloured cell per run | `now` and each running test with its time |
-| A suite running | `suite`, one cell per test, `5 of 12 tests done · 3 running · 4 left` | What is running now; a failure the moment it happens |
-| A suite on the remote grid | `12 tests on the grid · sent 2m 05s ago` | The grid reports its tests only when the job ends |
-| Runs finished | How many tests passed and failed, each test counted once by its latest result | The newest failure and the step it failed on |
-| Claude changed code, nothing tested it | | `⚠ 2 files changed, untested` **[ Test this change ]** |
+The band has a few more states:
 
-<img loading="lazy" src="/assets/images/kane-cli/claude-code-plugin/band-suite-running.png" alt="The band while a suite of three tests runs: suite, three cells, 0 of 3 tests done · 3 running · 0 left [ Open ] on the first row, and now cart_add 10s · checkout_guest 10s · search 10s on the second" width="801" height="102" />
+| What is happening | What the band shows |
+|---|---|
+| Several tests running | `3 runs` and one coloured cell per run on row 1; `now` and each running test with its time on row 2 |
+| A suite on the remote grid | `12 tests on the grid · sent 2m 05s ago`; row 2 says the grid reports each test when the job ends |
+| A test is waiting for your answer | Row 2 turns orange: `waiting for an answer:` and the question Kane CLI asked. See [Agent Mode](https://www.testmuai.com/docs/kane-cli-agent-mode) |
+| A change is untested, in `auto` mode | `⚠ 2 files changed, untested · Claude will test this before it finishes`, with no button |
+| No requirement store | Row 3: `not set up` **[ Set up now ]**. See [Assurance Coverage](#assurance-coverage) |
 
 A test started anywhere in the project shows up within two seconds: by Claude, in another terminal, or by a script. Runs from other folders do not appear.
 
@@ -111,22 +187,30 @@ Every row fits the width of your terminal: names are shortened first, then items
 
 Every `kane-cli` test that Claude runs (`kane-cli run`, `kane-cli testmd run`, `kane-cli testrun run`) is drawn in the conversation as a card, in place of the plain shell row.
 
-While it runs, the card is one line:
+While it runs, the card is one line with a spinner, the test's name, its time and the step it is on. When it ends, the card shows the result in three rows, with the kane mascot at its left edge:
 
-```text
-⠹ kane · checkout_guest 32s · Fill the shipping address
-```
+<Tabs>
+  <Tab title="Passed">
+    <Frame caption="A green border, the time and credits, and View evidence.">
+      <img loading="lazy" src="/assets/images/kane-cli/claude-code-plugin/card-passed.png" alt="A passed result card in the chat: kane · checkout_guest_test.md, ✓ passed · 1m 03s · 14.8 credits, 3 steps, a View evidence button and the Verified with KaneAI badge" width="954" height="137" />
+    </Frame>
+  </Tab>
+  <Tab title="Failed">
+    <Frame caption="A red border, the step it failed on, KaneAI's reason, and View steps.">
+      <img loading="lazy" src="/assets/images/kane-cli/claude-code-plugin/card-failed.png" alt="A failed result card in the chat: kane · checkout_guest_test.md, ✗ failed · 58s · 16.3 credits, on Fill the shipping address · The checkout postcode check is rejecting the valid postcode, with View steps and View evidence buttons and the Verified with KaneAI badge" width="965" height="137" />
+    </Frame>
+  </Tab>
+  <Tab title="Suite">
+    <Frame caption="One cell per test, the counts, and View tests.">
+      <img loading="lazy" src="/assets/images/kane-cli/claude-code-plugin/card-suite-passed.png" alt="A passed suite card in the chat: kane · suite · --tags smoke, three green cells, ✓ all 3 passed · 28s, View tests and View evidence buttons and the Verified with KaneAI badge" width="954" height="137" />
+    </Frame>
+  </Tab>
+</Tabs>
 
-When it ends, the card shows the result in three rows, with the kane mascot at its left edge:
-
-<img loading="lazy" src="/assets/images/kane-cli/claude-code-plugin/card-passed.png" alt="A passed result card in the chat: kane · checkout_guest_test.md, ✓ passed · 1m 03s · 14.8 credits, 3 steps, a View evidence button and the Verified with KaneAI badge" width="954" height="137" />
-
-<img loading="lazy" src="/assets/images/kane-cli/claude-code-plugin/card-failed.png" alt="A failed result card in the chat: kane · checkout_guest_test.md, ✗ failed · 58s · 16.3 credits, on Fill the shipping address · The checkout postcode check is rejecting the valid postcode, with View steps and View evidence buttons and the Verified with KaneAI badge" width="965" height="137" />
-
-- The border is green for a pass and red for a failure.
 - A failed test shows the step it failed on and KaneAI's own reason, from the run's investigation. kane-qe never guesses it.
-- A suite shows one cell per test, its counts, and up to three failed tests. A suite where every test passed says `✓ all 3 passed`.
-- **View steps** (or **View tests** for a suite) opens the pane on that run. **View evidence** starts Kane CLI's evidence viewer and becomes an **Open evidence viewer** link. See [Evidence](#evidence).
+- A suite shows up to three failed tests, then `+N more`. A suite where every test passed says `✓ all 3 passed`.
+- **View steps** appears on a failed card and **View tests** on a suite; each opens the pane on that run. A passed single test has only **View evidence**.
+- **View evidence** appears a few seconds after the run ends, once Kane CLI has sealed the evidence. See [Evidence](#evidence).
 - Claude Code folds several shell commands into one line ("ran 3 shell commands"). A folded line that holds one `kane-cli` test stays folded, with the card underneath. If it holds two or more tests, it unfolds so each test gets its own card.
 - Only tests that Claude runs in this conversation get a card. Other `kane-cli` commands, and other shell commands, keep their normal rows. A command that never became a test (for example, `kane-cli` was not logged in) keeps its normal row, so the CLI's own error is readable.
 
@@ -134,44 +218,69 @@ When it ends, the card shows the result in three rows, with the kane mascot at i
 
 ## The Pane
 
-Open it with `/kane` or the band's **[ Open ]**. It has three tabs.
+Open it with `/kane` or the band's **[ Open ]**. It has three tabs: Runs, Assurance and History.
 
-**Runs.** A card per run: failed first, then running, passed, waiting. Press a run's name for its detail:
+<Tabs>
+  <Tab title="Runs">
+
+A card per run: failed first, then running, passed, waiting. Press a run's name for its detail:
 
 - Each step with a tick or a cross and its time.
 - The step being worked on, or the one that failed, opens to what the agent thought, the action it took, and each check.
 - For a failure: *why*, *kind* (KaneAI's category, severity and how sure it is) and *where*.
 - **Open evidence**.
 
-<img loading="lazy" src="/assets/images/kane-cli/claude-code-plugin/pane-failed-run.png" alt="The pane on a failed run: why the checkout postcode check rejected a valid postcode, kind validation defect · major · 98% sure, where Fill the shipping address, then the steps with ticks and a cross, the failed step open to what the agent thought and did, and an Open evidence button" width="659" height="530" />
+<Frame caption="A failed run: why, kind and where, then the steps, with the failed step open.">
+  <img loading="lazy" src="/assets/images/kane-cli/claude-code-plugin/pane-failed-run.png" alt="The pane on a failed run: why the checkout postcode check rejected a valid postcode, kind validation defect · major · 98% sure, where Fill the shipping address, then the steps with ticks and a cross, the failed step open to what the agent thought and did, and an Open evidence button" width="659" height="530" />
+</Frame>
 
 A suite shows one row per test. A suite on the remote grid shows the grid, the job and its link. See [Remote Runs](https://www.testmuai.com/docs/kane-cli-remote-execution).
 
-**Assurance.** Designed and proven coverage bars, how many use cases are failing, and a card per use case. Press a use case to see what it still owes, under *To design* and *To run*, each with the reason and the command that does it. **Close these gaps with Claude** puts that list in your prompt for Claude.
+  </Tab>
+  <Tab title="Assurance">
 
-<img loading="lazy" src="/assets/images/kane-cli/claude-code-plugin/pane-assurance.png" alt="The Assurance tab: designed 100% and proven 95% bars, then a card per use case: uc-1 Buy as a guest proven, uc-2 Add products to a cart proven, and uc-3 Find a product by name with 1 to run at 83% proven" width="659" height="429" />
+Designed and proven coverage bars, how many use cases are failing, and a card per use case. A use case with stale acceptance criteria shows `N stale` in orange. Press a use case to see what it still owes, under *To design* and *To run*, each with the reason and the command that does it. **Close these gaps with Claude** puts that list in your prompt for Claude.
 
-<img loading="lazy" src="/assets/images/kane-cli/claude-code-plugin/pane-assurance-usecase.png" alt="A use case opened on the Assurance tab: uc-3 Find a product by name, med risk, 1 to run, designed 100% and proven 83%, then under To run one criterion with why a covering test exists but has not run yet and next kane-cli testrun run, and a Close these gaps with Claude button" width="659" height="388" />
+<Frame caption="Coverage bars and a card per use case.">
+  <img loading="lazy" src="/assets/images/kane-cli/claude-code-plugin/pane-assurance.png" alt="The Assurance tab: designed 100% and proven 95% bars, then a card per use case: uc-1 Buy as a guest proven, uc-2 Add products to a cart proven, and uc-3 Find a product by name with 1 to run at 83% proven" width="659" height="429" />
+</Frame>
 
-**History.** The last 30 finished runs in this project, newest first: when each ran, how long it took, and where it failed or how many of a suite's tests passed.
+<Frame caption="A use case opened: what it still owes, and the button that hands it to Claude.">
+  <img loading="lazy" src="/assets/images/kane-cli/claude-code-plugin/pane-assurance-usecase.png" alt="A use case opened on the Assurance tab: uc-3 Find a product by name, med risk, 1 to run, designed 100% and proven 83%, then under To run one criterion with why a covering test exists but has not run yet and next kane-cli testrun run, and a Close these gaps with Claude button" width="659" height="388" />
+</Frame>
+  </Tab>
+  <Tab title="History">
 
-<img loading="lazy" src="/assets/images/kane-cli/claude-code-plugin/pane-history.png" alt="The History tab: last 4 runs here · 3 passed · 1 failed, listing two passed smoke suites, a passed checkout_guest run and a checkout_guest run that failed on Fill the shipping address" width="659" height="348" />
+The last 30 finished runs in this project, newest first: when each ran, how long it took, and where it failed or how many of a suite's tests passed.
+
+<Frame caption="The last runs in this project.">
+  <img loading="lazy" src="/assets/images/kane-cli/claude-code-plugin/pane-history.png" alt="The History tab: last 4 runs here · 3 passed · 1 failed, listing two passed smoke suites, a passed checkout_guest run and a checkout_guest run that failed on Fill the shipping address" width="659" height="348" />
+</Frame>
+  </Tab>
+</Tabs>
 
 ---
 
 ## Testing What Claude Changed
 
-When Claude edits code and no `kane-cli` test has run since, kane-qe notices. Edits to docs (`.md`, `.txt` and the like), hidden tool folders (`.claude`, `.testmuai`, `.vscode`) and git-ignored files do not count.
+When Claude changes code and no `kane-cli` test has run since, kane-qe notices. Files Claude edits count, and so do files that Claude's own shell commands change. These do not count:
+
+- Docs files: `.md`, `.mdx`, `.markdown`, `.txt`, `.rst` and `.adoc`.
+- Anything under `docs/`, `doc/` or `node_modules/`.
+- Anything in a hidden folder, such as `.claude`, `.testmuai` or `.vscode`.
+- Git-ignored files.
 
 What happens at the end of Claude's turn depends on the **After Claude changes code** setting:
 
 | Setting | What happens |
 |---|---|
 | `offer` (default) | The band shows `⚠ 2 files changed, untested` with **[ Test this change ]** |
-| `auto` | Claude is asked, once, to test the change before it finishes |
+| `auto` | Claude is asked, once, to test the change before it finishes. If the turn still ends untested, the band offers **[ Test this change ]** |
 | `off` | Nothing |
 
-<img loading="lazy" src="/assets/images/kane-cli/claude-code-plugin/band-change-untested.png" alt="The band after Claude edited code: ⚠ 1 file changed, untested with a [ Test this change ] button on the second row" width="801" height="102" />
+<Frame caption="The offer, on the band's second row.">
+  <img loading="lazy" src="/assets/images/kane-cli/claude-code-plugin/band-change-untested.png" alt="The band after Claude edited code: ⚠ 1 file changed, untested with a [ Test this change ] button on the second row" width="801" height="102" />
+</Frame>
 
 **Test this change** opens a card in the pane with:
 
@@ -180,11 +289,15 @@ What happens at the end of Claude's turn depends on the **After Claude changes c
 - **Test with a new objective**: Claude reads the `git diff` of those files, writes one test objective and runs it with `kane-cli run`. It is the first choice when no saved test matches.
 - **Not now** closes the card and takes the warning off the band.
 
-<img loading="lazy" src="/assets/images/kane-cli/claude-code-plugin/pane-test-this-change.png" alt="The Test this change card in the pane: This change has not been tested, changed src/checkout/validate.js, four saved tests that touch it each with a Run it button, and the Test with a new objective and Not now buttons" width="659" height="388" />
+<Frame caption="Saved tests that touch the change, ranked, each with Run it.">
+  <img loading="lazy" src="/assets/images/kane-cli/claude-code-plugin/pane-test-this-change.png" alt="The Test this change card in the pane: This change has not been tested, changed src/checkout/validate.js, four saved tests that touch it each with a Run it button, and the Test with a new objective and Not now buttons" width="659" height="388" />
+</Frame>
 
-**Run it** and **Test with a new objective** put the request in your prompt box. Nothing reaches Claude until you press Enter:
+**Run it** and **Test with a new objective** put the request in your prompt box, and a note says *Prompt ready: press Enter to send it to Claude*. Nothing reaches Claude until you press Enter. **Run it** on the checkout test, for example, fills in:
 
-<img loading="lazy" src="/assets/images/kane-cli/claude-code-plugin/prompt-filled.png" alt="The prompt box filled by Run it: Test my last change with the saved kane-cli test: kane-cli testmd run .testmuai/tests/checkout_guest_test.md --url http://localhost:4173 --agent --headless. Then report the result." width="1608" height="105" />
+```text
+Test my last change with the saved kane-cli test: kane-cli testmd run .testmuai/tests/checkout_guest_test.md --url http://localhost:4173 --agent --headless. Then report the result.
+```
 
 The warning clears as soon as a `kane-cli` test that started after the edit finishes.
 
@@ -192,7 +305,7 @@ The warning clears as soon as a `kane-cli` test that started after the edit fini
 
 ## Assurance Coverage
 
-If your project has a Kane CLI requirement store (a `.context` folder), the band's third row shows coverage, such as `47% proven · 4 use cases`, or `82% designed · nothing run yet` before anything has run. kane-qe reads it with `kane-cli cover gaps --json` when the session starts and after each run. That command is read-only and spends no credits. See [Assurance](https://www.testmuai.com/docs/kane-cli-assurance) and [Coverage](https://www.testmuai.com/docs/kane-cli-assurance-coverage).
+If your project has a Kane CLI requirement store (a `.context` folder), the band's third row shows coverage, such as `47% proven · 4 use cases`, or `82% designed · nothing run yet` before anything has run. kane-qe reads it with `kane-cli cover gaps --json` when the session starts, after each run, and when you type `/kane assurance`. That command is read-only and spends no credits. See [Assurance](https://www.testmuai.com/docs/kane-cli-assurance) and [Coverage](https://www.testmuai.com/docs/kane-cli-assurance-coverage).
 
 Without a requirement store, the row says `not set up` with **[ Set up now ]**. The Assurance tab then offers **Set it up with Claude**, which puts a request in your prompt box for Claude to ingest your requirement (a PRD file, a Jira, Confluence or Linear link, or a web page), extract the use cases and design the tests.
 
@@ -200,7 +313,9 @@ Without a requirement store, the row says `not set up` with **[ Set up now ]**. 
 
 ## Evidence
 
-Kane CLI seals each run's evidence into a pack when it exits. **View evidence** (on a card) and **Open evidence** (in the pane) start Kane CLI's own evidence viewer on your machine, and the button becomes an **Open evidence viewer** link: click it to open the viewer in your browser. The viewer keeps running for the session, so the link keeps working. See [Viewing Evidence](https://www.testmuai.com/docs/kane-cli-evidence-viewing).
+Kane CLI seals each run's evidence into a pack when it exits. kane-qe looks for the pack for up to 30 seconds after the run ends, and **View evidence** appears on the card once it is found.
+
+**View evidence** (on a card) and **Open evidence** (in the pane) start Kane CLI's own evidence viewer on your machine. A note says *Evidence viewer ready*, and the button becomes an **Open evidence viewer** link: click it to open the viewer in your browser. The viewer keeps running for the session, so the link keeps working. See [Viewing Evidence](https://www.testmuai.com/docs/kane-cli-evidence-viewing).
 
 If no viewer can be started, a request to open the evidence is put in your prompt box for you to send to Claude. Where the chat cannot take clicks (see [Limits](#limits)), the card shows the evidence file's path instead of buttons.
 
@@ -211,7 +326,7 @@ If no viewer can be started, a request to open the evidence is put in your promp
 | Command | What it does |
 |---|---|
 | `/kane` | Open the pane |
-| `/kane assurance` | Open the Assurance tab |
+| `/kane assurance` | Open the Assurance tab and refresh coverage |
 | `/kane history` | Open the History tab |
 | `/kane auto` | Claude tests a change before it finishes, for this session |
 | `/kane ask` | The band offers a test after a change, for this session |
@@ -233,16 +348,28 @@ Colours follow Claude Code's theme: the design's palette on dark themes, a darke
 
 kane-qe makes no network requests of its own. It reads files on your machine, starts a few local programs, and puts text in your prompt box for you to send.
 
-- **Reads:** Kane CLI's live-run files under `~/.testmuai/kaneai/sessions/`, your project's `.testmuai/` folder (saved tests, variables, evidence), whether the project has a `.context` folder, and Claude Code's theme setting. It keeps the last 30 results per project in its own store on your machine.
-- **Starts:**
-  - `kill -0` and `ps` to check a run is alive and name it.
-  - `tail` to read new lines of a run's events.
-  - `git check-ignore` to leave out ignored files from a change.
-  - `kane-cli cover gaps --json` for coverage.
-  - `kane-cli evidence serve` for evidence, when you press **View evidence** or **Open evidence**.
-- **Hands to Claude:**
-  - The prompt behind each button you press (**Run it**, **Test with a new objective**, **Close these gaps with Claude**, **Set it up with Claude**), put in your prompt box. Nothing is sent until you press Enter. **Test with a new objective** names the changed files; Claude reads their diff itself.
-  - In `auto` mode, at the end of Claude's turn, a request to test the change.
+<AccordionGroup>
+<Accordion title="What it reads">
+
+Kane CLI's live-run files under `~/.testmuai/kaneai/sessions/`, your project's `.testmuai/` folder (saved tests, variables, evidence), whether the project has a `.context` folder, and Claude Code's theme setting. It keeps the last 30 results per project in its own store on your machine.
+
+</Accordion>
+<Accordion title="What it starts">
+
+- `kill -0` and `ps` to check a run is alive and name it.
+- `tail` to read new lines of a run's events.
+- `git check-ignore` to leave out ignored files from a change.
+- `kane-cli cover gaps --json` for coverage.
+- `kane-cli evidence serve` for evidence, when you press **View evidence** or **Open evidence**.
+
+</Accordion>
+<Accordion title="What it hands to Claude">
+
+- The prompt behind each button you press (**Run it**, **Test with a new objective**, **Close these gaps with Claude**, **Set it up with Claude**), put in your prompt box. Nothing is sent until you press Enter. **Test with a new objective** names the changed files; Claude reads their diff itself.
+- In `auto` mode, at the end of Claude's turn, a request to test the change.
+
+</Accordion>
+</AccordionGroup>
 
 The plugin's [README](https://github.com/LambdaTest/kane-claude-plugin/blob/main/kane-qe/README.md#what-this-mod-runs-and-sends) lists every command and every prompt word for word. The <BrandName /> [privacy policy](https://www.testmuai.com/legal/privacy/) and [terms of service](https://www.testmuai.com/legal/terms-of-service/) apply.
 
@@ -250,11 +377,12 @@ The plugin's [README](https://github.com/LambdaTest/kane-claude-plugin/blob/main
 
 ## Limits
 
-- **Buttons need a surface that takes clicks**: Claude Code's fullscreen terminal or the desktop app. Elsewhere, cards show the evidence path as text instead of buttons, and the band and pane still update.
+- **Buttons need a surface that takes clicks**: Claude Code's fullscreen terminal or the desktop app. Elsewhere, no button works, including the band's **[ Open ]**, **[ Test this change ]** and **[ Set up now ]**. The band and pane still update, cards show the evidence path as text, and `/kane`, `/kane assurance` and `/kane history` open the pane. No command opens **Test this change**, so use `/kane auto` there to have Claude test each change.
 - **`auto` mode needs the end-of-turn hook.** Where an organization manages Claude Code centrally, that hook does not run for plugins people install themselves, so Claude is never asked to test the change. Use `offer` there.
+- **Organizations that allow only approved mods.** If Claude Code's managed settings allow only approved mods, kane-qe does not load unless it is on that list. Use [kane-qe-skills](#kane-qe-or-kane-qe-skills) instead.
 - **This project only.** Runs started in other folders are not shown.
 - **What Kane CLI does not report is left out**: there are no step totals, no credits while a run is going, and no browser name.
-- **A newer Kane CLI** that changes its event format shows only each run's name and time until kane-qe is updated, rather than showing something wrong. See [Agent Output](https://www.testmuai.com/docs/kane-cli-agent-output).
+- **A newer Kane CLI** that changes its event format shows only each run's name and time until kane-qe is updated, rather than showing something wrong. See [NDJSON Output Format](https://www.testmuai.com/docs/kane-cli-agent-mode#ndjson-output-format).
 
 ---
 
@@ -263,10 +391,12 @@ The plugin's [README](https://github.com/LambdaTest/kane-claude-plugin/blob/main
 | Problem | What to check |
 |---|---|
 | No band above the prompt | Run `/plugin` and check that kane-qe is installed and enabled. After installing, run `/reload-plugins` or start a new session |
+| Installed and enabled, still no band | Your organization may allow only approved mods. Ask your Claude Code admin, or use [kane-qe-skills](#kane-qe-or-kane-qe-skills) |
 | A test is not showing | Check that it runs inside the project folder Claude Code was opened in, and that Kane CLI is logged in (`kane-cli whoami`) |
 | The third row says `not set up` | The project has no requirement store yet. Press **[ Set up now ]** |
 | Coverage never appears | kane-qe could not run Kane CLI. Make sure `kane-cli` is on the `PATH` Claude Code starts with: run `! which kane-cli` from the Claude Code prompt |
-| Buttons do nothing | Use Claude Code's fullscreen terminal or the desktop app |
+| Buttons do nothing | Use Claude Code's fullscreen terminal or the desktop app. Elsewhere, use the `/kane` commands |
+| No View evidence button yet | It appears once the evidence pack is sealed, a few seconds after the run ends |
 | A card shows a plain shell row instead | Kane CLI did not start a test (for example, it was not logged in); the row shows the CLI's own error |
 
 To report a problem, open an issue at [github.com/LambdaTest/kane-claude-plugin](https://github.com/LambdaTest/kane-claude-plugin/issues).
@@ -275,7 +405,8 @@ To report a problem, open an issue at [github.com/LambdaTest/kane-claude-plugin]
 
 ## Update and Uninstall
 
-Update:
+<Tabs>
+  <Tab title="Update">
 
 ```bash
 claude plugin update kane-qe@lambdatest
@@ -283,20 +414,35 @@ claude plugin update kane-qe@lambdatest
 
 Then run `/reload-plugins` in any session that is already open.
 
-Uninstall:
+  </Tab>
+  <Tab title="Uninstall">
 
 ```bash
 claude plugin uninstall kane-qe@lambdatest
 ```
 
+  </Tab>
+</Tabs>
+
 ---
 
 ## Next Steps
 
-- [Skills for AI Agents](https://www.testmuai.com/docs/kane-cli-skills): teach Claude Code, Codex CLI and Gemini CLI to run Kane CLI.
-- [Agent Mode](https://www.testmuai.com/docs/kane-cli-agent-mode): the `--agent` output the plugin reads.
-- [Evidence Packs](https://www.testmuai.com/docs/kane-cli-evidence): what every run captures and how to view it.
-- [Assurance](https://www.testmuai.com/docs/kane-cli-assurance): requirement-linked test suites and the coverage on the band's third row.
-- Source code and issues: [github.com/LambdaTest/kane-claude-plugin](https://github.com/LambdaTest/kane-claude-plugin)
+<CardGroup cols={2}>
+  <Card title="🧠 Skills for AI Agents" href="https://www.testmuai.com/docs/kane-cli-skills">
+    Teach Claude Code, Codex CLI and Gemini CLI to run Kane CLI.
+  </Card>
+  <Card title="🤖 Agent Mode" href="https://www.testmuai.com/docs/kane-cli-agent-mode">
+    The `--agent` output the plugin reads.
+  </Card>
+  <Card title="📦 Evidence Packs" href="https://www.testmuai.com/docs/kane-cli-evidence">
+    What every run captures and how to view it.
+  </Card>
+  <Card title="✅ Assurance" href="https://www.testmuai.com/docs/kane-cli-assurance">
+    Requirement-linked test suites and the coverage on the band's third row.
+  </Card>
+</CardGroup>
+
+Source code and issues: [github.com/LambdaTest/kane-claude-plugin](https://github.com/LambdaTest/kane-claude-plugin)
 
 <KaneCliCta />
