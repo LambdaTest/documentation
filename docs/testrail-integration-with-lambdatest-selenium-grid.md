@@ -199,7 +199,7 @@ TestRailHandler trh = new TestRailHandler(testrailusername,testrailpassword, tes
 trh.updateResultToTestRail(executionstatus, run_id, testcase_id);
 ```
 
-**Step 4:**  In above arguments execution status is numeric number that denotes pass, fail statuses defined in TestRail. Example: Pass -> 1, Fail -> 5 etc.
+**Step 4:**  In above arguments execution status is numeric number that denotes pass, fail statuses defined in TestRail. Example: Pass -> 1, Fail -> 5 etc. To post results with these status IDs yourself, see our [TestRail API guide](https://www.testmuai.com/blog/testrail-api/).
 
 **Step 5:**Use the below command to execute a single test.
 
