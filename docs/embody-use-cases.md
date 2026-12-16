@@ -94,9 +94,9 @@ When a lease answer includes a `viewer_url`, the agent shares it with you. It is
 
 | Use case | Machine | Example | Credits | Plan |
 | --- | --- | --- | --- | --- |
-| [Check a change before the pull request](/support/docs/embody-check-change-real-phone/) | Real phone | 9 minutes | 63 to 90 | Free and up |
-| [Cover many devices at once](/support/docs/embody-many-devices/) | Real phones | A 6-minute flow on 4 phones | 240 | Builder and up |
-| [Reproduce a customer bug](/support/docs/embody-debug-device-logs/) | Real phone, exact model | 15 minutes | 150 | Builder and up |
+| [Check a change before the pull request](/support/docs/embody-check-change-real-phone/) | Real phone | 9 minutes | 72 | Free and up; the latest models need Builder |
+| [Cover many devices at once](/support/docs/embody-many-devices/) | Real phones | A 6-minute flow on 4 phones | 192 | Builder and up |
+| [Reproduce a customer bug](/support/docs/embody-debug-device-logs/) | Real phone, exact model | 15 minutes | 120 | Free and up; the latest models need Builder |
 | [Explore an app and report what breaks](/support/docs/embody-check-change-real-phone/) | Real phone or emulator | 15 minutes on an emulator | 23 | Free and up |
 | [Run the tests you already have](/support/docs/embody-build-app/) | Mac, emulator or Linux | 30 minutes on an emulator | 45 | Free and up |
 
@@ -106,10 +106,10 @@ When a lease answer includes a `viewer_url`, the agent shares it with you. It is
 
 | Use case | Machine | Example | Credits | Plan |
 | --- | --- | --- | --- | --- |
-| [Do a task inside an app](/support/docs/embody-app-tasks/) | Real phone or emulator | 10 minutes on a real phone | 70 | Free and up |
+| [Do a task inside an app](/support/docs/embody-app-tasks/) | Real phone or emulator | 10 minutes on a real phone | 80 | Free and up |
 | [Store screenshots in every language](/support/docs/embody-store-screenshots/) | iOS Simulator or Android emulator | 15 minutes | 23 | Free and up |
-| [Evaluate an agent](/support/docs/embody-evaluate-agent/) | Android emulator | 100 runs of 4 minutes | 600 | Free and up |
-| [Record a demo or a proof video](/support/docs/embody-record-session/) | Mac, Linux, simulator, emulator | 10 minutes | 15 | Free and up |
+| [Evaluate an agent](/support/docs/embody-evaluate-agent/) | Android emulator | 100 runs of 4 minutes | 600 | Starter and up for 100 runs |
+| [Record a demo or a proof video](/support/docs/embody-record-session/) | Mac, Linux, simulator, emulator or real phone | 10 minutes on a Mac, simulator or emulator | 15 | Free and up |
 
 ## Give Each of Your Users a Device
 
@@ -132,16 +132,16 @@ Each example is the minutes multiplied by the machine's credits a minute, with t
 | Build and test run on a Mac | 20 minutes x 1.5 | 30 | $0.30 |
 | Preview on a simulator or emulator | 10 minutes x 1.5 | 15 | $0.15 |
 | Backend on Linux | 60 minutes x 0.3 | 18 | $0.18 |
-| Check a change on a real phone | 9 minutes x 7 to 9 minutes x 10 | 63 to 90 | $0.63 to $0.90 |
-| Cover many devices | 4 phones x 6 minutes x 10 | 240 | $2.40 |
-| Reproduce a customer bug | 15 minutes x 10 | 150 | $1.50 |
+| Check a change on a real phone | 9 minutes x 8 | 72 | $0.72 |
+| Cover many devices | 4 phones x 6 minutes x 8 | 192 | $1.92 |
+| Reproduce a customer bug | 15 minutes x 8 | 120 | $1.20 |
 | Explore an app on an emulator | 15 minutes x 1.5 = 22.5, rounded up | 23 | $0.23 |
 | Run the tests you already have | 30 minutes x 1.5 | 45 | $0.45 |
-| Do a task inside an app | 10 minutes x 7 | 70 | $0.70 |
+| Do a task inside an app | 10 minutes x 8 | 80 | $0.80 |
 | Store screenshots in every language | 15 minutes x 1.5 = 22.5, rounded up | 23 | $0.23 |
 | Evaluate an agent | 100 runs x 4 minutes x 1.5 | 600 | $6.00 |
 | Record a demo or a proof video | 10 minutes x 1.5 | 15 | $0.15 |
 
-Real phones come from a shared pool and can queue until one is free, so use an emulator or the iOS Simulator unless the work needs real hardware. Real phones cost 10 credits a minute for tiered models and 7 credits a minute for non-tiered models. Macs, iOS Simulators and Android emulators cost 1.5 credits a minute. A Linux desktop costs 0.3 credits a minute.
+Real phones come from a shared pool and can queue until one is free, so use an emulator or the iOS Simulator unless the work needs real hardware. Real phones cost 8 credits a minute. Macs, iOS Simulators and Android emulators cost 1.5 credits a minute. A Linux desktop costs 0.3 credits a minute. A cloud browser session costs 0.8 credits a minute on Mac and 0.1 on Linux.
 
-The recording example uses the 1.5 credits a minute rate of a Mac, simulator or emulator. On a Linux desktop, the same 10 minutes costs 3 credits.
+The recording example uses the 1.5 credits a minute rate of a Mac, simulator or emulator. On a Linux desktop, the same 10 minutes costs 3 credits, and on a real phone it costs 80.
