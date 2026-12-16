@@ -187,6 +187,8 @@ Follow the below mentioned steps to create your Test package:
 
 This allow you to transform the generated **.app** bundle into an **.ipa** file, suitable for iOS app distribution.
 
+You can also run Step 3 from the command line with `xcodebuild build-for-testing`, or let an AI coding agent run it through [XcodeBuildMCP](https://www.testmuai.com/blog/xcodebuildmcp/).
+
 ## Step 3: Aligning iOS Deployment Target for XCUITest Testing.
 
 Match the iOS version of your app and test runner **iOS Deployment Target**. If they don't match up, the tests will run locally, but won't be able to run on <BrandName /> Real Devices.
