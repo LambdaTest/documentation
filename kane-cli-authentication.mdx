@@ -15,6 +15,32 @@ Kane CLI authenticates against your <BrandName /> account before it can run test
 - **OAuth**: recommended for everyday local use. Opens a browser, you approve once, and tokens are stored on your machine.
 - **Basic auth**: your <BrandName /> username and access key. Use this in CI and other non-interactive environments where no browser is available.
 
+If you don't have an account yet, see [No Account Yet](#no-account-yet).
+
+---
+
+## No Account Yet
+
+With Kane CLI 0.10.19 or later, you can try Kane CLI on a free one-hour trial without creating an account. This command lists the steps and starts nothing:
+
+```bash
+kane-cli --help --free-onboarding
+```
+
+Add `--agent` to get the steps as JSON, for a coding agent to follow. The steps give you a trial token. Pass it to Kane CLI on stdin, with a name for who is using the trial:
+
+```bash
+printf '%s' "$TRIAL_TOKEN" | kane-cli login --token-stdin --identity claude-code
+```
+
+The login is saved to its own profile, named `trial`. To keep your work, claim the trial or buy a plan before the trial ends. The steps explain both.
+
+<Warning>
+If you already have an account, don't use the trial. Sign in with `kane-cli login` instead. Work done in a trial isn't moved into an account that already exists, even if you claim the trial with that account's email.
+</Warning>
+
+If Kane CLI doesn't recognize `--free-onboarding`, update it with `npm install -g @testmuai/kane-cli@latest`.
+
 ---
 
 ## OAuth Login
