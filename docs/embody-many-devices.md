@@ -27,7 +27,7 @@ This guide shows the prompt to give, the tool calls the agent makes, the cost ar
 | Detail | Value |
 |---|---|
 | Machine | Real phones, emulators or both |
-| Example cost | A 6-minute flow on 4 tiered phones = 240 credits |
+| Example cost | A 6-minute flow on 4 real phones = 192 credits |
 | Plan | Builder and up for 4 at a time |
 
 :::note
@@ -49,9 +49,9 @@ at the same time and tell me which ones fail.
 
 ---
 
-The example runs 4 phones for 6 minutes each. If all four are tiered models at 10 credits a minute, the cost is 4 phones x 6 minutes x 10 credits = 240 credits, which is $2.40 at 100 credits for $1. Non-tiered models cost 7 credits a minute, so the same run on 4 non-tiered phones costs 4 x 6 x 7 = 168 credits. Tiered models need the Builder plan or higher. The meter starts when each phone is ready, so queue time is free.
+The example runs 4 phones for 6 minutes each. Real phones cost 8 credits a minute, so the cost is 4 phones x 6 minutes x 8 credits = 192 credits, which is $1.92 at 100 credits for $1. The latest models need the Builder plan or higher. The meter starts when each phone is ready, so queue time is free.
 
-For a flow on 5 phones, the same arithmetic gives 5 x 6 x 10 = 300 credits, which uses all 5 parallel sessions of the Builder plan.
+For a flow on 5 phones, the same arithmetic gives 5 x 6 x 8 = 240 credits, which uses all 5 parallel sessions of the Builder plan.
 
 ## Tips
 

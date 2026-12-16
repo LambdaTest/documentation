@@ -172,7 +172,7 @@ A ready lease with no machine call (`look`, `act`, `exec` and so on) for `idle_t
 | Recording | 1 hour at most, one at a time per lease | Desktops, the Simulator, the Android emulator and real phones |
 | Live view link | `viewer_url` is valid for 1 hour | View-only |
 | Request body | 20 MB at most | On the hosted server |
-| Parallel sessions | 1, 2, 5 or 20 | Free, Starter, Builder, Team |
+| Parallel sessions | 1, 2, 5 or 20 | Free, Starter, Builder, Team. Cloud browser sessions count too |
 
 ### Network
 
