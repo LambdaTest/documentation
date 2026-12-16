@@ -135,7 +135,7 @@ Once uploaded, files are stored in the device’s default locations. **This is t
 
 ### Download
 
-Switch to the **Download** tab in the Files & Media panel and select the files you want to export. Click the **Download** button to save them to your system as a `.zip`, which you can then extract and verify. In a browser session, this retrieves the files the website saved on the device (Android: `Downloads`; iOS: the browser’s Downloads).
+Switch to the **Download** tab in the Files & Media panel and select the files you want to export. Click the **Download** button to save them to your system as a `.zip`, which you can then extract and verify. In a browser session, this retrieves the files the website saved on the device (Android: `Downloads`; iOS: the browser’s Downloads). To do the same from the command line on an Android device you can reach over ADB, see [how adb pull and adb push copy files](https://www.testmuai.com/blog/adb-pull/).
 
    :::info 
     The maximum combined download size per session is 100 MB.
