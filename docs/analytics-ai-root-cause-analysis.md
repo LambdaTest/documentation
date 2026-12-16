@@ -457,6 +457,7 @@ Provide context or specific guidance for the AI to consider during analysis:
 - **Verify test failures**: AI RCA requires actual test failures to analyze
 - **Review configuration**: Confirm AI RCA is enabled in organization settings
 - **Check permissions**: Ensure you have access to Analytics and Test Intelligence features
+- **Running high-volume test runs?** Automatic RCA covers up to 300 failed tests per organization each hour. Use **Generate RCA** on any remaining failure, or contact support and we'll raise it for your organization
 
 </details>
 
