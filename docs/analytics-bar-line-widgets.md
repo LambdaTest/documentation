@@ -191,6 +191,29 @@ This is the most critical step for creating meaningful charts:
    
 2. **Label for X-Axis** (Optional): Provide a custom label for the X-axis to make your chart more readable (e.g., "Test Execution Date", "Browser Type").
 
+#### Select Tags to Show <NewTag value="New" /> {#select-tags-to-show}
+
+For **Test Manager** widgets with `test_case_tags` on the X-axis, you can choose exactly which tags the chart plots. A test case often carries more than one tag, so without a selection the chart shows a bar or point for every tag on the filtered test cases.
+
+1. Select `test_case_tags` as the **X-Axis Field**.
+2. Click **Select tags to show** below the X-axis field.
+3. Search for tags and tick the ones you want, up to **50** tags.
+4. Click **Apply**. The preview now shows only the selected tags.
+
+<img loading="lazy" src={require('../assets/images/analytics/custom-widget-select-tags-panel.webp').default} alt="Select tags to show panel with tags ticked" className="doc_img"/>
+
+<img loading="lazy" src={require('../assets/images/analytics/custom-widget-select-tags-preview.webp').default} alt="Bar chart preview plotting only the selected tags" className="doc_img"/>
+
+- Leave the selection empty to plot every tag, as before.
+- Each selected tag keeps its full count, including tags that would otherwise fall outside the chart's top values.
+- The selection is saved with the widget. To change it, open **Configure Widget**. Click **Reset** to clear it. Changing the X-axis field also clears it.
+- Shared dashboards and PDF exports show the same selected tags.
+- The list offers tags used in the last two months.
+
+:::tip
+Use **Select tags to show** to decide which tags appear on the chart. Use a `test_case_tags` filter in the Filter Menu to decide which test cases are counted.
+:::
+
 #### Y-Axis Configuration
 
 1. **Y-Axis Field*** (Mandatory): Select the field to aggregate and display on the vertical axis.
@@ -472,6 +495,7 @@ Use descriptive names that indicate what the chart shows, including:
 
 - **Reduce Group By Values**: Use filters to limit the number of groups
 - **Simplify X-Axis**: Choose X-axis fields with fewer unique values
+- **Pick Tags**: For Test Manager charts on `test_case_tags`, use [Select tags to show](#select-tags-to-show) to plot only the tags you need
 - **Use Filters**: Narrow down the data using filters
 
 ### Chart Doesn't Show Expected Trends
