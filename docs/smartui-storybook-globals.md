@@ -73,7 +73,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "https://www.youtube.com/@TestMuAI"
       ]
     },
-    "dateModified": "2026-12-15T15:00:00+05:30"
+    "dateModified": "2026-12-16T12:00:00+05:30"
   }) }}
 />
 
@@ -85,7 +85,7 @@ If you have not set up SmartUI Storybook yet, start with [Storybook Integration]
 
 ## How it works
 
-SmartUI opens every story at its own URL, `iframe.html?id=<story>&globals=<name>:<value>;...`, the same way Storybook's toolbar shares a story with a theme selected. Anything your Storybook reads from `context.globals` can be set this way: a theme switcher in `globalTypes`, `@storybook/addon-themes`, the built-in backgrounds, a locale or a density setting.
+SmartUI opens every story at its own URL, `iframe.html?globals=<name>:<value>;<name>.<key>:<value>&args=&id=<story>&viewMode=story`, the same way Storybook's toolbar shares a story with a theme selected. An object value such as `backgrounds` is sent as `backgrounds.value:dark`, and a boolean as `!true` or `!false`. Anything your Storybook reads from `context.globals` can be set this way: a theme switcher in `globalTypes`, `@storybook/addon-themes`, the built-in backgrounds, a locale or a density setting.
 
 - `"globals": { ... }` (an object) applies one set of globals to every story. Each story is captured once, and its screenshot name does not change.
 - `"globals": [ ... ]` (a list) captures every story once for each entry in the list. Each entry gets its own screenshot name, so every theme is compared with the baseline of the same theme.
@@ -143,6 +143,7 @@ How an entry is read:
 - `{}` is the capture without globals. Its screenshots keep the plain story names, so they match the baselines you had before adding the list.
 - `prefix` and `suffix` name the screenshots: the name is `prefix` + story name + `suffix`. Every other key is a Storybook global.
 - An entry with globals and neither `prefix` nor `suffix` gets a suffix made from its globals, for example ` [theme=dark]` or ` [theme=dark, backgrounds.value=navy]`.
+- An entry whose globals send nothing, such as `{ "backgrounds": {} }`, gets no generated suffix and keeps the plain story names. It is captured without globals, and with no background sent. Next to a `{}` entry it is refused, because both give the same names.
 - `"suffix": ""` keeps the plain story names for that entry, for example when your project's baselines were captured in that theme.
 - Nothing is combined for you: to capture `dark` in both `en` and `fr`, list two entries.
 
@@ -196,7 +197,7 @@ Globals are sent in the story URL, so they follow the characters Storybook accep
 | Globals per object or entry | Up to 20 |
 | Entries in a list | Up to 10 |
 | `prefix` and `suffix` | Up to 60 characters: letters, digits, spaces and `[ ] ( ) _ - = , . + : # @` |
-| Screenshot name | Up to 255 characters, `prefix` and `suffix` included |
+| Screenshot name | Up to 255 characters, `prefix` and `suffix` included. In a list, a story whose name for an entry would be longer is skipped for that entry and gets no screenshot |
 
 `prefix` and `suffix` are reserved in a list entry. To set a Storybook global with one of these names, use the object form.
 
@@ -243,6 +244,9 @@ In the build, each theme is a separate screenshot with its own name. To review o
 | `Invalid config, globals must be an object or a list of entries ...` | `globals` is a string or a number. | Use an object or a list. |
 | `Invalid config, globals can list at most 10 entries` | The list has more than 10 entries. | Split the themes over two builds or projects. |
 | `Invalid config, globals entries 1 and 2 give the same screenshot name; set a different "prefix" or "suffix" on one of them` | Two entries give the same names. Names are compared ignoring case and the spaces at the outer ends. | Give each entry its own `prefix` or `suffix`. |
+| `Invalid config, globals can have at most 20 entries`, or `globals entry 2: globals can have at most 20 entries` | The object, or one entry of the list, sets more than 20 globals. | Keep each object or entry to 20 globals. |
+| `Invalid config, globals entry 2: invalid suffix; use up to 60 letters, digits, spaces or [ ] ( ) _ - = , . + : # @` | The `suffix` (or `prefix`, with the same message) is longer than 60 characters or has another character, such as `/`. | Shorten it, and use only the characters listed. |
+| `Invalid config, globals entry 2 gives story "Card: X" the screenshot name "Card: X [dark]", which story "Card: X [dark]" already has under entry 1; change the "prefix" or "suffix" of entry 2` | An entry's `prefix` or `suffix` turns one story's name into the name another story already has. The CLI checks this after it reads the story list, before the build is created. | Change the `prefix` or `suffix` of the entry the message names. |
 | `Invalid config, globals entry 1: "suffix" must be text; ...` | `prefix` or `suffix` is not text. | Use text, or use the object form to set a global named `prefix` or `suffix`. |
 | `... the suffix generated from its globals is longer than 60 characters; set "suffix" for this entry` | The entry has many globals and no `prefix` or `suffix`. | Set `suffix` for the entry. |
 | A theme's screenshots look like the default theme | Storybook ignores a global or a value it does not define, for example a misspelled theme name, and SmartUI does not report it. | Check the name and value against `globalTypes` or your theme addon, and open the story in Storybook with the same `globals` in the URL. |
