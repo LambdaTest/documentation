@@ -3846,6 +3846,11 @@ module.exports = {
                 label: "Capture Only Changed Stories",
                 id: "smartui-storybook-only-changed",
               },
+              {
+                type: "doc",
+                label: "Capture Themes and Globals",
+                id: "smartui-storybook-globals",
+              },
             ],
           },
           {
