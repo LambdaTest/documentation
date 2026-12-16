@@ -183,7 +183,7 @@ AI Root Cause Analysis (AI RCA) in <BrandName /> Analytics uses advanced AI-powe
 
 ## Service Quotas
 
-Every organization starts with automatic RCA for up to **300 failed tests per hour**, which covers the typical test suite end to end. You can analyze any other failed test on demand with **Generate RCA**.
+Every organization starts with automatic RCA for up to **300 failed tests per hour**. You can analyze any other failed test on demand with **Generate RCA**.
 
 As your test volume grows, we grow with you. [Contact support](mailto:support@testmuai.com) and we'll raise your hourly quota, no questions asked.
 
