@@ -1,33 +1,33 @@
-# Puppeteer Testing With Jest
+# How to Run Puppeteer Tests With Jest on TestMu AI
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-Jest is a Facebook-maintained framework for developing frontend and backend unit tests in JavaScript and executing end-to-end testing using Playwright. It provides you with the flexibility to target a single test, delivering structured output, or an entire suite for common assertions.
-
-TestMu AI allows you to run Puppeteer tests with Jest on a browser farm of real browsers and operating system combinations.
-
-This guide will cover the basics of getting started with Puppeteer testing with Jest on the TestMu AI platform.
+If you write Puppeteer tests with Jest, you can run the same specs across real browsers and operating systems on TestMu AI instead of a single local machine. This gives you Jest's structured output and assertions on a browser farm, whether you target a single test or an entire suite. You connect Puppeteer to the TestMu AI cloud grid through a `browserWSEndpoint` in your Jest configuration, then run the suite with the standard `npm test` command.
 
 ## Prerequisites
 
->Note: All the code samples in this documentation can be found in the TestMu AI's Repository on GitHub. You can either download or clone the repository to quickly run your tests.
+Before you run your first suite, clone the sample repository and set the credentials TestMu AI uses to authenticate your session.
+
+**Sample repo**
  View on GitHub
 
-1. Clone the TestMu AI-Puppeteer repository on your system.
+1. Install [Node.js](https://nodejs.org/) 22.12 or newer.
 
-2. Install the npm dependencies.
+2. Clone the TestMu AI Puppeteer repository, move into the `puppeteer-jest` folder and install the npm dependencies.
 
-```
+```bash
+git clone https://github.com/LambdaTest/puppeteer-sample.git
+cd puppeteer-sample/puppeteer-jest
 npm install
 ```
 
-3. In order to run your Puppeteer tests with Jest, you will need to set your TestMu AI username and access key in the environment variables. Click the **Access Key** button at the top-right of the Automation Dashboard to access it.
+3. Set your TestMu AI username and access key in the environment variables. Click the **Access Key** button at the top-right of the Automation Dashboard to find them.
 
 **Windows**
 
 ```js
-set LT_USERNAME="YOUR_LAMBDATEST_USERNAME"
-set LT_ACCESS_KEY="YOUR_LAMBDATEST_ACCESS_KEY"
+set LT_USERNAME=YOUR_LAMBDATEST_USERNAME
+set LT_ACCESS_KEY=YOUR_LAMBDATEST_ACCESS_KEY
 ```
 
 **macOS/Linux**
@@ -37,55 +37,62 @@ export LT_USERNAME="YOUR_LAMBDATEST_USERNAME"
 export LT_ACCESS_KEY="YOUR_LAMBDATEST_ACCESS_KEY"
 ```
 
-## Running Tests Using Jest
+## Run Puppeteer Jest Tests on TestMu AI
 
->**Test Scenario**: The below test script searches TestMu AI on DuckDuckGo and verifies the website title.
+The sample test script searches for TestMu AI on DuckDuckGo and verifies the page title. Configure the capabilities, then run the suite with a single command.
 
-1. To run the Puppeteer tests using Jest on TestMu AI, you need make some tweaks to the `jest-puppeteer.config.js` file.
+1. To run the Puppeteer tests using Jest on TestMu AI, make the required changes to the `jest-puppeteer.config.js` file.
 
 ```js
 const caps_chrome = {
-browserName    : 'Chrome',
-browserVersion : 'latest',
-'LT:Options'   : {
-platform   : 'Windows 10',
-build      : 'Sample Puppeteer-Jest',
-name       : 'Puppeteer-jest test on Chrome',
-resolution : '1366x768',
-user       : process.env.LT_USERNAME,
-accessKey  : process.env.LT_USER_KEY,
-network    : true
+browserName: 'Chrome',
+browserVersion: 'latest',
+'LT:Options': {
+platform: 'Windows 10',
+build: 'Sample Puppeteer-Jest',
+name: 'Puppeteer-jest test on Chrome',
+resolution: '1366x768',
+user: process.env.LT_USERNAME,
+accessKey: process.env.LT_ACCESS_KEY,
+network: true
 }
 };
 
 const caps_edge = {
-browserName    : 'MicrosoftEdge',
-browserVersion : 'latest',
-'LT:Options'   : {
-platform   : 'Windows 10',
-build      : 'Sample Puppeteer-Jest',
-name       : 'Puppeteer-jest test on Edge',
-resolution : '1366x768',
-user       : process.env.LT_USERNAME,
-accessKey  : process.env.LT_USER_KEY,
-network    : true
+browserName: 'MicrosoftEdge',
+browserVersion: 'latest',
+'LT:Options': {
+platform: 'Windows 10',
+build: 'Sample Puppeteer-Jest',
+name: 'Puppeteer-jest test on Edge',
+resolution: '1366x768',
+user: process.env.LT_USERNAME,
+accessKey: process.env.LT_ACCESS_KEY,
+network: true
 }
 };
 
-module.exports = {
-connect : {
-browserWSEndpoint : `wss://cdp.lambdatest.com/puppeteer?capabilities=${encodeURIComponent(
+export default {
+connect: {
+browserWSEndpoint: `wss://cdp.lambdatest.com/puppeteer?capabilities=${encodeURIComponent(
 JSON.stringify(caps_chrome)
 )}`
 }
 };
-
 ```
 
-2. Pass the below command to run the test.
+2. Run the following command to execute your test.
 
-```
-npm run test
+```bash
+npm test
 ```
 
 3. Visit the TestMu AI Automation Dashboard to see the results of your Puppeteer Jest tests.
+
+## Related Puppeteer Guides
+
+Continue with the guides below to configure and scale your Puppeteer runs on TestMu AI.
+
+* [Run your first Puppeteer test on TestMu AI](/support/docs/puppeteer-testing/)
+* [Run Puppeteer tests with Mocha](/support/docs/puppeteer-testing-with-mocha/)
+* [Configure Puppeteer capabilities](/support/docs/capabilities-for-puppeteer/)

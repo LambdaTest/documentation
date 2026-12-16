@@ -73,6 +73,7 @@ We have successfully activated Parallel Testing in Selenium IDE. Now we can exec
 1.  **Set the [Desired Capabilities in Selenium](/docs/selenium-automation-capabilities/).** For this article, we have set the Chrome browser (version 72.0) for Windows 10, to run our Selenium IDE tests.
 
     The [TestMu AI Selenium Desired Capabilities Generator](https://www.testmuai.com/capabilities-generator/) is used to generate the capabilities. Below are the desired capabilities used in this article for the required test combination, provided in Python Language.
+
 ```javascript
 capabilities = {
 "platform" : "Windows 10",
@@ -80,6 +81,7 @@ capabilities = {
 "version" : "72.0"
 }
 ```
+
 ```javascript
 In the string format, it will be represented as: **"browserName='chrome' version='72.0' platform='Windows 10'"**
 ```
@@ -97,6 +99,7 @@ selenium-side-runner --server <lambdatest grid="" url=""> --capabilities </lambd
 ```
 
 4.  **Mention the number of parallel processes to be executed at a time.** You can use any of the below syntax to specify the count of parallel processes to be executed at the above mentioned Grid URL:
+
 ```javascript
 selenium-side-runner --w <num of="" parallel="" processes="">--server https://user-name:access-key@hub.lambdatest.com/wd/hub</num>
 ```

@@ -105,6 +105,8 @@ Pass credentials directly on the run command using environment variables from yo
 
 Get your username and access key from the TestMu AI [dashboard](https://www.testmuai.com/login/?redirectTo=https://accounts.lambdatest.com/dashboard) > **Credentials**.
 
+New to GitHub's secret scopes? See how [GitHub Actions secrets](https://www.testmuai.com/blog/github-actions-secrets/) work.
+
 ## Exit Codes
 
 | Code | Meaning | Pipeline Behavior |
@@ -290,6 +292,8 @@ kane-cli run "Open the pricing page and verify the Pro plan is listed" \
 ```
 
 `--cdp-endpoint ` works the same way for browsers that expose a Chrome DevTools Protocol URL. With either flag, Kane CLI skips its own Chrome launch and connects to the endpoint you provide.
+
+To create `LT_BROWSER_WSS` from a TestMu AI Browser Cloud session, follow [Run Kane CLI Tests on Browser Cloud](/support/docs/browser-cloud-kane-cli/).
 
 ## Running Multiple Tests
 

@@ -22,6 +22,7 @@ Considering a move off qTest? See [qTest alternatives](https://www.testmuai.com/
 3. Setup host and agent
 
   Start the host by running the following command:
+
 ```
 /path/to/agentctl-[version]$ ./agentctl start
 ```

@@ -12,7 +12,7 @@
         "text": " browser.getAxeResults()"
       }
     ],
-    "dateModified": "2026-02-12T19:51:34+05:30"
+    "dateModified": "2026-12-14T12:00:00+05:30"
   }) }}
 />
 
@@ -25,7 +25,7 @@ Learn how to automate your Web Accessibility tests with TestMu AI and Deque usin
 1. Ensure you have the below dependency for running accessibility tests.
 
 ```js
-"@axe-core/webdriverio": "4.1.2-alpha.106"
+"@axe-core/webdriverio": "4.14.1"
 //**or the latest version
 ```
 

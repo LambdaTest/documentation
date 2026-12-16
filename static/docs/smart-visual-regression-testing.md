@@ -2,7 +2,7 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-SmartUI is a visual testing tool that helps in identifying visual regressions in web applications, plugging into your End-to-End (E2E) testing across Selenium, Cypress, and Playwright to catch visual changes automatically. It uses advanced image comparison techniques to detect differences between baseline images and those captured during subsequent test runs.
+[SmartUI](https://www.testmuai.com/visual-testing-tool/) by TestMu AI is a visual testing tool: it captures screenshots of your UI and compares them against approved baselines to catch layout, color and font bugs that functional tests miss. It works on web pages, mobile apps, Figma designs and PDFs, plugs into your End-to-End (E2E) testing across Selenium, Cypress, and Playwright, and uses Visual AI to filter out pixel noise.
 
 You can perform following Visual Regression tests using SmartUI:
 
@@ -32,6 +32,20 @@ You can perform following Visual Regression tests using SmartUI:
 
   In case your favorite framework or tool isn't listed here, just give us a Shout Out Here.
   In case of any other problems, feel free to Contact Us.
+
+## SmartUI guides by test type
+
+Each way to run a visual test with SmartUI has its own guide:
+
+- SDK: add SmartUI snapshots to an existing test suite, for example with [Selenium Java](/support/docs/smartui-selenium-java-sdk/), [Playwright](/support/docs/smartui-playwright-sdk/) or [Cypress](/support/docs/smartui-cypress-sdk/).
+- [Capture static URLs via CLI](/support/docs/smartui-cli/): capture the pages listed in a `urls.json` file with `npx smartui capture`.
+- [Lambda Hooks](/support/docs/selenium-visual-regression/): run visual regression tests with Selenium on SmartUI through hooks.
+- [Figma designs](/support/docs/smartui-cli-figma/): run visual tests on Figma designs.
+- [PDFs](/support/docs/smartui-pdf-comparison/): run visual tests on PDF files.
+- [Upload through API](/support/docs/smartui-upload-api-v2/): upload screenshots through the API for comparison.
+- [Upload through CLI](/support/docs/smartui-cli-upload/): upload screenshots with `npx smartui upload` for comparison.
+- [Storybook](/support/docs/smart-ui-storybook/): run visual tests on Storybook stories.
+- [Git baseline branching](/support/docs/smartui-git-branching-strategy/): set baselines by Git branch in the SmartUI Storybook integration.
 
 ## More SmartUI guides
 

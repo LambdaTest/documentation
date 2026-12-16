@@ -26,7 +26,7 @@ All screenshots and video recordings from test sessions are stored in the Galler
 
 ### IP Geolocation
 
-The **IP Geolocation** feature allows you to emulate website and mobile experiences from more than 45 countries using local IP addresses. This enables you to test localized elements like pricing, languages, and product offerings. With IP Geolocation activated, you can verify that your app's traffic is coming from a particular country, facilitating thorough global testing.
+The **IP Geolocation** feature allows you to emulate website and mobile experiences from 180+ countries using local IP addresses. This enables you to test localized elements like pricing, languages, and product offerings. With IP Geolocation activated, you can verify that your app's traffic is coming from a particular country, facilitating thorough global testing.
 
 Check out our detailed support documentation to know more about the [IP Geolocation](/support/docs/list-of-supported-locales/) feature.
 
@@ -38,7 +38,7 @@ However, if your preferred location is not showing, you can specify the exact lo
 
 ### Network Throttling
 
-With TestMu AI�s **Network Throttling**, you can test mobile applications across a range of network conditions, including offline, as well as specific network profiles like 3G, 3G+, 4G LTE, 4G Advanced and even custom network profile with its extensive real mobile device cloud.
+With TestMu AI's **Network Throttling**, you can test mobile applications across a range of network conditions, including offline, as well as specific network profiles like 3G, 3G+, 4G LTE, 4G Advanced and even custom network profile with its extensive real mobile device cloud.
 
 You can simulate these network environments using either pre-defined profiles or by creating custom network profiles to suit your needs.
 
@@ -84,14 +84,27 @@ With the zoom in-out slider, you can zoom in and out in your real device as per 
 
 ### Chrome DevTools
 
-TestMu AI�s real device browser testing offers in-built developer tools to help QA debug their websites and web applications.
+TestMu AI's real device browser testing offers in-built developer tools to help QA debug their websites and web applications.
 
 ### Safari Web Inspector
 
-TestMu AI�s real device browser testing offers in-built **Safari Web Inspector**, an open-source web development tool to simplify optimizing, prototyping, and debugging web applications for iOS and OS X.
+TestMu AI's real device browser testing offers in-built **Safari Web Inspector**, an open-source web development tool to simplify optimizing, prototyping, and debugging web applications for iOS and OS X.
 
 ### Test Manager
 
 Unified **Test Manager** simplifies test authoring, management, triggering, and reporting, boosting efficiency throughout all testing phases.
+
+### Incognito mode
+
+Incognito mode may display a black screen when accessed on real devices. To access Incognito tabs, you must first enable the **Incognito Screenshot** flag in Chrome.
+
+Follow these steps to enable it:
+
+1. Open Chrome and navigate to **chrome://flags/** in a regular tab.
+2. Search for Incognito Screenshot.
+3. Select Enabled from the dropdown menu.
+4. Click Relaunch to restart Chrome.
+
+Once Chrome restarts, you can open and use Incognito tabs as usual.
 
 > **Notes:** The max duration for running manual tests on TestMu AI Real Device Cloud is 2 hours. In order to extend the duration, you can opt for our dedicated real device cloud.

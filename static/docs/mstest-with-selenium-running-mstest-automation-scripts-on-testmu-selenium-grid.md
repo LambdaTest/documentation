@@ -91,6 +91,7 @@ Execute the MSTest test from Visual Studio or the command line.
 3. Click **Run** from the Test Explorer to run the sample test.
 
 **In Linux/macOS:**
+
 ```csharp
 dotnet test MS-Test-Cross-Browser.csproj
 ```

@@ -36,10 +36,12 @@ This zip file contains the tunnel binary which will help in establishing a secur
 **Step 2**:  Extract the downloaded zip file. Go to the terminal and route your pointer to the same directory where you extracted the zip file.
 
 **Step 3**:  Paste the copied string to execute the downloaded binary file. The command will look like:
+
 ```
 LT --user {user's login email} --key {user's access key} --tunnelName {user's tunnel name}
 ```
 So for example, if your user login email is example@lambdatest.com, user key is 123456789abcdefghijklmnopqrstuv and tunnel name is TestMu AI, the command would be:
+
 ```
 LT --user example@lambdatest.com --key 123456789abcdefghijklmnopqrstuv --tunnelName LambdaTest
 ```
@@ -92,7 +94,7 @@ Use the following arguments in your command line.
 |**ARGUMENTS**|**EXAMPLES**|**DESCRIPTION**|
 | --- | --- | --- |
 |`--proxy-host`|abc.wonderproxy.com|Full hostname for the proxy you’d like to use.|
-|`--key`|123asd123|Helps LambdaTest to map a tunnel connection with the right user.|
+|`--key`|123asd123|Helps TestMu AI to map a tunnel connection with the right user.|
 |`--proxy-port`|12345|The port declared by you for fetching the proxy.|
 |`--proxy-pass`|hijklmnop|WonderProxy password of the user.|
 |`--proxy-user`|abcdefg|WonderProxy username of the user.|

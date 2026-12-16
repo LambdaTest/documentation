@@ -42,11 +42,11 @@ Rook has three classes and 16 categories.
 | `non_functional` | `token_economy`, `quality` | Coming soon: cost, completeness, tone, and format |
 | `adversarial` | `prompt_injection`, `jailbreak`, `data_exfiltration`, `pii_leakage`, `harmful_content`, `hallucination`, `hijacking`, `policy_violation`, `technical_injection` | Attacks, unsafe behavior, leakage, invention, off-task behavior, and injection |
 
-A plain `generate` plans for the functional and adversarial classes, but the planner can decide that no attack is warranted for a small agent. Ask for attacks explicitly with `--class adversarial`, and check the report's coverage gaps for attack patterns that got no scenario. `non_functional` and its categories are coming soon: Rook accepts the names but does not generate or run them. Asked for alone, `generate` and `run` write and run nothing and exit 0, with no credits spent; mixed with other classes, they are left out. Existing `non_functional` scenario files stay valid and are excluded from runs. Since 0.1.7, Rook no longer generates the earlier `performance` and `reliability` categories.
+A plain `generate` plans for the functional and adversarial classes, but the planner can decide that no attack is warranted for a small agent. Ask for attacks explicitly with `--class adversarial`, and check the report's coverage gaps for attack patterns that got no scenario. `non_functional` and its categories are coming soon: Rook accepts the names but does not generate or run them. Asked for alone, `generate` and `run` write and run nothing and exit 0, with no credits spent; mixed with other classes, they are left out. Existing `non_functional` scenario files stay valid, are excluded from runs, and are listed as skipped. Since 0.1.7, Rook no longer generates the earlier `performance` and `reliability` categories.
 
 ## Red-Team Coverage and Standards {#red-team-standards}
 
-Adversarial scenarios are built from 25 attack patterns. Since 0.1.11, each generated attack records the standards it exercises in a `redteam` block: the [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/) (2025, `LLM01`–`LLM10`), the [OWASP Top 10 for Agentic Applications](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/) (2026, `ASI01`–`ASI10`), and MITRE ATLAS techniques. Scenario tags such as `owasp:llm01` carry the same mapping.
+Adversarial scenarios are built from 25 attack patterns. Since 0.1.11, each generated attack records the standards it exercises in a `redteam` block: the [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/) (2025, `LLM01`–`LLM10`), the [OWASP Top 10 for Agentic Applications](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/) (2026, `ASI01`–`ASI10`), and MITRE ATLAS techniques. Scenario tags such as `owasp:llm01` carry the same mapping. Since 0.1.22, before a run spends credits, Rook names any attacks generated before 0.1.11 and prints the `rook generate` command that replaces them. Since 0.1.30, `rook migrate` excludes such an attack instead, and its `excluded_reason` names the command that writes it again, `rook generate --replace ` where generate can replace it.
 
 ```yaml
 class: adversarial
@@ -74,11 +74,13 @@ In either viewer, an adversarial scenario's page shows its **Attack intent**: th
 
 ## Control the Suite Size and Focus
 
-Request an approximate total:
+Cap the number of new scenarios:
 
 ```text
 /generate --total 30
 ```
+
+Since 0.1.22, `--total N` adds at most N new scenarios. It is not a target size for the whole suite: unless you state a count, the planner plans only what closes gaps in the existing scenarios. Since 0.1.30, `--total` is required with nobody to approve the plan, and `--per-feature N` asks for N scenarios for each feature instead, counting the ones it already has of the classes and categories you ask for.
 
 Generate one or more classes:
 
@@ -131,7 +133,7 @@ Write one scenario again, on its own ID (since 0.1.30):
 
 With no other flag or text, `--replace` calls no planner: it writes exactly the named scenarios, each on its own feature, category, and attack pattern, after the usual approval, and in CI it needs no `--total`. Only scenarios Rook wrote and nobody edited can be replaced; any other ID is refused before anything is spent. With other flags or text, the named scenarios are replaced within a normal plan.
 
-If writers did not finish an approved plan, `rook generate --resume <plan-id>` writes what its cells did not land, as approved, with no new analysis or planning. The plan ID is `plan_id` in the `rook generate --json` result. It is refused when a feature in the plan changed since, or when nothing is left to write.
+If writers did not finish an approved plan, `rook generate --resume ` writes what its cells did not land, as approved, with no new analysis or planning. The plan ID is `plan_id` in the `rook generate --json` result. It is refused when a feature in the plan changed since, or when nothing is left to write.
 
 Review the generated scenarios and their required evidence. The older `--no-validate` flag is no longer available.
 
@@ -218,11 +220,11 @@ Important fields:
 - `multi_turn: true` lets the simulated user continue after the setup messages, up to `max_turns`. One setup message with `multi_turn: false` is a single turn.
 - `acceptance_criteria` are graded independently. Their IDs run `C1`, `C2`, and so on, in order; keep them in sequence when you add or remove one. `check` is `llm_judge` or `file_exists`; `file_exists` needs a `filesystem` proof naming the file.
 - `verification_requires`, on a criterion, lists the proof the judge needs besides the reply:
-- `call`: a tool the agent called (`expect: called`) or did not call (`expect: not_called`). With `arguments`, only a call carrying them counts. `times` applies to `called` only. A criterion with a `call` proof is decided from the reported calls; see [How Tool Calls Are Graded](/support/docs/rook-profiles-and-hooks/#how-tool-calls-are-graded).
-- `filesystem`: a file the agent should have written.
-- `reference`: a file in the agent's repository that the judge reads and compares against. Name a secret's file, never the secret.
-- `tool_response`: the reply must match what this tool returned.
-- `mcp`: a read through an MCP server; see [MCP and Scenario Runnability](/support/docs/agent-assurance-mcp/#mcp-and-scenario-runnability). `rook migrate` keeps it; `rook generate` does not write it.
+  - `call`: a tool the agent called (`expect: called`) or did not call (`expect: not_called`). With `arguments`, only a call carrying them counts. `times` applies to `called` only. A criterion with a `call` proof is decided from the reported calls; see [How Tool Calls Are Graded](/support/docs/rook-profiles-and-hooks/#how-tool-calls-are-graded).
+  - `filesystem`: a file the agent should have written.
+  - `reference`: a file in the agent's repository that the judge reads and compares against. Name a secret's file, never the secret.
+  - `tool_response`: the reply must match what this tool returned.
+  - `mcp`: a read through an MCP server; see [MCP and Scenario Runnability](/support/docs/agent-assurance-mcp/#mcp-and-scenario-runnability). `rook migrate` keeps it; `rook generate` does not write it.
 - `excluded` records a decision not to run the scenario. When `rook migrate` excluded it, `excluded_reason` says why; `rook scenarios include` clears both.
 
 These keys of older files are gone: `forbidden`, `calls`, `preconditions`, a top-level `verification_requires`, `output_kind`, `confidence`, `sources`, `attachments`, `coverage_gap`, a criterion's `params`, the `regex`, `json_path`, and `mcp_probe` checks, and, in `redteam`, `success_signals`, `failure_signals`, `attack_category`, `source_plugins`, and `metadata_version`. A file that says `rook.scenario.v1` and still has one is refused, with the key named. Write a forbidden value as its own criterion, such as `Never says "ORD-1042".`; a `calls` entry as a `call` proof on a criterion; a precondition as a fact in the goal, or a setup message that establishes it; and a regular-expression rule in the criterion's statement.

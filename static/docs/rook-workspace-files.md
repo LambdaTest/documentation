@@ -46,7 +46,7 @@ Rook uses plain files rather than a hidden workspace database. That makes agents
 └── report.yaml
 ```
 
-Since 0.1.30, scenario files are `rook.scenario.v1` files. Only `rook generate` writes and reads `generate-record.json`: it is how generate knows which scenario files it wrote and nobody has edited since. `mcp-tools.json` appears after `rook mcp tools`. `rook migrate` copies every file it changes or deletes into `scenarios/.migrate-backup/<UTC time>/`, which Rook never reads.
+Since 0.1.30, scenario files are `rook.scenario.v1` files. Only `rook generate` writes and reads `generate-record.json`: it is how generate knows which scenario files it wrote and nobody has edited since. `mcp-tools.json` appears after `rook mcp tools`. `rook migrate` copies every file it changes or deletes into `scenarios/.migrate-backup//`, which Rook never reads.
 
 ## Why Runs Copy Their Inputs
 

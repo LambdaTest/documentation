@@ -56,6 +56,25 @@ Command log and network log retrieval for app tests additionally takes the mobil
 
 If your client does not prompt you, state the test type explicitly in your prompt, for example: "This is a mobile app automation test. Pull the failure reason for TestID ``." This avoids the tool defaulting to the web endpoint, which returns a **404 (Unable to find test details)** for a mobile TestID. See [Troubleshooting](#404-unable-to-find-test-details) if you hit this.
 
+### App and device tools
+
+Alongside the Automation tools, the TestMu AI MCP Server has 10 tools for mobile apps and devices: upload and list apps, find devices, and list app builds and sessions. They do not open apps or control a device.
+
+| Tool | What it does | Access |
+|---|---|---|
+| `app_upload_real_device` | Uploads an Android or iOS app (APK or IPA) to TestMu AI for real-device testing. | Changes data |
+| `app_list_apps` | Lists the apps of one type uploaded to TestMu AI for mobile testing, one page at a time. | Read-only |
+| `app_delete_apps` | Permanently deletes apps you uploaded to TestMu AI, by app id (as app_list_apps returns them; an lt:// prefix is accepted). | Changes data (destructive) |
+| `app_upload_virtual_device` | Uploads an app to TestMu AI for emulator (APK) or simulator (IPA) testing. | Changes data |
+| `app_list_devices` | Lists the real devices on TestMu AI that can be booked for app testing, 50 per page by default (up to 200). | Read-only |
+| `app_list_device_catalog` | Returns TestMu AI's public real-device catalog: Android, iOS, tvOS and Roku devices grouped by platform and brand, with the OS versions of each. | Read-only |
+| `app_list_builds` | Lists mobile app automation builds, newest first, 10 per page by default (up to 100). | Read-only |
+| `app_list_sessions` | Lists mobile app automation sessions (tests), newest first, 10 per page by default (up to 20), with status, device, duration and build. | Read-only |
+| `app_get_concurrency` | Returns the current concurrency usage and limits of your organization for mobile app automation on real devices. | Read-only |
+| `app_prepare_real_device_features` | Starts or refreshes the processing an uploaded real-device app needs for image injection, network log capture or screenshot unblock, and returns where that processing stands. | Changes data |
+
+**Access** shows what a tool can do to your account: *Read-only* tools only read data; *Changes data* tools create or edit something; *destructive* tools overwrite, delete, stop, approve, merge, spend credits or place calls, so your AI client may ask you to confirm before it runs them.
+
 ### Example prompts
 
 - "This is a mobile app automation test. What is the failure reason for TestID ``?"
@@ -215,7 +234,7 @@ Also confirm that the authenticated MCP user actually has access to that TestID.
 
 ### The MCP tool times out
 
-**Symptom:** Tool calls time out repeatedly, often on `getAutomationTestDetails`, while other MCP servers work fine.
+**Symptom:** Tool calls time out repeatedly, often on `automation_get_test`, while other MCP servers work fine.
 
 **Causes and fixes:**
 

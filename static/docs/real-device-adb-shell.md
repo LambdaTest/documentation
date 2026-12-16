@@ -10,6 +10,8 @@ The integration of Android Debug Bridge (ADB) shell support within the TestMu AI
 - Speed up testing by easily accessing native device capabilities and APIs, reducing reliance on framework-specific commands.
 - Gain better control over device configurations to execute specific commands tailored to your test cases.
 
+This terminal runs inside the cloud session; for mirroring a phone connected to your own computer, see [how to use scrcpy](https://www.testmuai.com/blog/scrcpy/).
+
 ## Accessing ADB Shell Terminal
 
 **Step 1:** Login to your TestMu AI account and navigate to **App Testing** under **Real Device** from the left sidebar.

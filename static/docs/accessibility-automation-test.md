@@ -4,6 +4,8 @@
 
 This document walks you through the process of evaluating the accessibility of your website through the execution of automated tests using TestMu AI's Accessibility Tool.
 
+Each scan runs the axe-core accessibility rules, and every finding in the report carries its axe-core rule ID, the same ID you pass to [exclude a rule](/support/docs/accessibility-web-automation-rule-exclusion/) from later scans.
+
 > Compatible only with Chrome and Edge browser versions >= 90.
 
 ## Prerequisites
@@ -59,11 +61,13 @@ There are two primary ways to run accessibility tests:
 For precise control over which pages are scanned, you can trigger scans manually at specific points in your test execution. This is the recommended approach to reduce test execution time and focus only on relevant pages.
 
 To use this, simply enable accessibility in your capabilities:
+
 ```java
 capability.setCapability("accessibility", true); // Enable accessibility testing
 ```
 
 Then, trigger the scan directly within your test script when the desired page is fully loaded:
+
 ```java
 // Execute the LambdaTest accessibility scan hook
 driver.executeScript("lambda-accessibility-scan");

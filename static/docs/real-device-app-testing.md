@@ -1,8 +1,12 @@
-# Getting Started with Real Device App Testing
+# Install and Test Your App on Real Devices
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-Real device app testing is the process of testing a mobile application to ensure that their functionality and usability is not comprised when installed across multiple Android and iOS devices. With TestMu AI, you can test mobile applications manually to ensure they perform seamlessly across all Android emulators and iOS simulators.
+Real device app testing is the process of testing a mobile application to ensure that their functionality and usability is not compromised when installed across multiple Android and iOS devices. With TestMu AI, you can test mobile applications manually to ensure they perform seamlessly across 50,000+ real Android and iOS devices.
+
+**Plan requirement**
+
+Real devices are not part of the free plan or the Virtual Live plan. Manual app testing on real devices needs the Real Device Plus Live plan or an Enterprise plan. See [pricing](https://www.testmuai.com/pricing/) for the current plans.
 
 **Step 1:** Login to your TestMu AI account. Go to "**App Testing**" under “**Real Device**” from the left navigation menu.
 

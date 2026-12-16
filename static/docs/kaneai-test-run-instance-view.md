@@ -145,7 +145,7 @@ Anyone with an active shared link can view the test run instance (including the 
 When a test run executes with the **Evidence Reporting** mode, the run is sealed into an evidence pack: the steps, screenshots, logs, verdict, and AI failure analysis for every test instance. Opening the run shows the Evidence Report instead of the Classic view.
 
 **Which runs use Evidence Reporting**
-Evidence Reporting is available when every test case in the run is authored with **New Experience** and the run executes on **Chrome**. See [Evidence Reporting](/support/docs/kaneai-hyperexecute-test-run-execution/#evidence-reporting) to set up and start such a run.
+Evidence Reporting is available when every test case in the run is authored with **New Experience** and every instance runs on **Chrome desktop** or a **mobile app on a real device**. See [Evidence Reporting](/support/docs/kaneai-hyperexecute-test-run-execution/#evidence-reporting) to set up and start such a run.
 
 ### Open a Run's Evidence
 
@@ -178,11 +178,9 @@ The **Test Instances** tab lists every instance in the run with its status, test
 
 The instance view replays the execution step by step.
 
-The header shows the status, **Duration**, **Configurations** (browser, OS, and resolution), **Test Case ID**, **Version**, **Executed by**, **Labels**, and **Retries**. On the right, you can:
+The header shows the status, **Duration**, **Configurations** (OS and resolution), **Test Case ID**, and who executed the run and when. Above the header, on the right, you can copy a link to the instance or click **View on HyperExecute** to open the job on HyperExecute.
 
-- **Attempt** - Choose an attempt to review when the instance was retried, for example **Attempt 2 : Passed**.
-- **View on HyperExecute** - Open the job on HyperExecute.
-- Copy a link to the instance, switch to full screen, or open the execution logs.
+When the instance was retried, choose an **Attempt** to review, for example **Attempt 2 : Passed**.
 
 The **Steps** panel lists the steps you authored. Expand a step to see each action KaneAI performed to complete it, with its duration. Click **Autoplay** to walk through the steps in order while the screenshot updates.
 
@@ -193,7 +191,15 @@ The center panel shows the page at the selected step, with its URL. The bar belo
 Click the logs icon in the header to open **Test Execution Logs**.
 
 - **Logs** - Switch between **Console** output from the browser and **Terminal** output from the test run.
-- **Network** - Every request the page made, with its status, method, domain, type, size, time, and a waterfall. Filter by **All**, **JS**, **CSS**, **Img**, **Media**, or **Doc**, search by URL, turn on **Errors Only**, or download the log.
+- **Network** - Every request the page made, with its status, method, domain, type, size, time, and a waterfall. Filter by **All**, **JS**, **CSS**, **Img**, **Media**, or **Doc**, search across all fields or a single one, turn on **Errors Only**, or download the log.
+
+- **Accessibility** - An **Accessibility Summary** of the pages or screens the test visited: the overall status, the WCAG version checked, total issues, affected views, issue types, affected WCAG guidelines, and affected element groups. Click **Get Full Report** to open the complete accessibility report. Available for desktop web and mobile app tests when **Accessibility Testing** is on for the run.
+
+- **Performance** - The Lighthouse report for each URL the test visited, with scores for Performance, Accessibility, Best Practices, SEO, and PWA. Use **View Urls** to switch between URLs, or download the report. Available for desktop Chrome tests when **Lighthouse report** is on for the run.
+
+To turn these on, see [Test Configurations for Evidence Reporting runs](/support/docs/kaneai-hyperexecute-test-run-execution/#test-configurations-for-evidence-reporting-runs).
+
+Accessibility and Performance results are not included in the downloaded `.evidence` file.
 
 ### Coverage
 
@@ -229,6 +235,16 @@ The **RCA** panel explains the failure.
 Open the failed instance from the **Test Instances** tab.
 
 A banner at the top of the instance explains the failure. Click **View failed step** to jump to the step that failed, or **View RCA** to open the root cause analysis. The failed action is marked in red, and actions after it that did not run show a gray marker.
+
+### Share an Evidence Report
+
+To share a run's Evidence Report with someone, including people without a TestMu AI account, click **Share** in the top bar, next to the search and **.evidence**. The **Share Test Run Instance** dialog opens.
+
+- **Expiry Duration** - Choose how long the link stays active: **7 Days**, **15 Days** or **30 Days**.
+- **Email ID(s)** - Enter up to 10 email addresses and click **Invite** to email them the link, with an optional **Message**.
+- **Copy Link** - Copy the link to share it yourself. No email is sent.
+
+Anyone with the link can view the report without logging in, until the link expires. The Evidence Report itself does not expire, only the shared link does. Each link you create has its own expiry, and creating a new one does not change links you have already shared. An expired link shows when it expired and asks the viewer to contact the person who shared it.
 
 ## Limitations
 

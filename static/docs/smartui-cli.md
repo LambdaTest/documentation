@@ -5,6 +5,7 @@
 ## Prerequisites for running SmartUI CLI
 
 - Basic understanding of Command Line Interface is required.
+- Node.js `v20.3` or above and npm, required by SmartUI CLI `v4.x.x` (the current major version of `@lambdatest/smartui-cli`).
 - Login to [TestMu AI SmartUI](https://www.testmuai.com/login/?redirectTo=https://smartui.lambdatest.com/) with your credentials.
 
 The following steps will guide you in running your first Visual Regression test on TestMu AI platform using SmartUI CLI.
@@ -24,11 +25,13 @@ The first step is to create a project with the application in which we will comb
 Install required NPM modules for `TestMu AI SmartUI CLI` globally or in your project:
 
 **Global Installation (Recommended):**
+
 ```bash
 npm install -g @lambdatest/smartui-cli
 ```
 
 **Local Installation:**
+
 ```bash
 npm install @lambdatest/smartui-cli
 ```
@@ -84,6 +87,8 @@ You can now configure your project settings on using various available options t
 ```bash
 npx smartui config:create .smartui.json
 ```
+
+The file name is your choice: `config:create` writes the file at the path you pass, and the capture command reads it through `--config `. This guide uses `.smartui.json` in every command, in the form `npx smartui capture urls.json --config .smartui.json`.
 
 Once, the configuration file will be created, you will be seeing the default configuration pre-filled in the configuration file:
 
@@ -170,6 +175,7 @@ You can also use the following options with the capture command:
 - `--fetch-results [filename]` - Fetch and save results to JSON file
 
 **Example with additional options:**
+
 ```bash
 npx smartui capture urls.json --config .smartui.json --buildName "Release-v1.0" --fetch-results results.json
 ```
@@ -239,7 +245,7 @@ You can add a custom build name by adding the `--buildName` flag to your test ex
 Specify a custom build name to group your screenshots in the following way:
 
 ```bash
-npx smartui capture urls.json --buildName "Sample Build Name" --config .smartui.json
+npx smartui capture urls.json --config .smartui.json --buildName "Sample Build Name"
 ```
 
 > Note:
@@ -257,7 +263,7 @@ steps:
 run: |
 npm install -g @lambdatest/smartui-cli
 npx playwright install-deps
-smartui capture urls.json --config smartui-web.json
+smartui capture urls.json --config .smartui.json
 ```
 
 ## SmartUI CLI Options and Keys

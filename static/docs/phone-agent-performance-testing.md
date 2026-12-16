@@ -18,7 +18,7 @@ Choose the test that matches what you want to check.
 
 ## Configure a Performance Test
 
-Set how many concurrent calls to hold and for how long. The reply-latency bands (**Excellent**, **Good**, and **Poor**) for the **Latency** tab are also set for each run when you start the test, prefilled from **Metric Config**.
+Set two parameters for the test: how many concurrent calls to hold, and for how long. The reply-latency bands (**Excellent**, **Good**, and **Poor**) for the **Latency** tab are also set for each run when you start the test, prefilled from **Metric Config**.
 
 | Parameter | Description | Accepted range |
 |---|---|---|

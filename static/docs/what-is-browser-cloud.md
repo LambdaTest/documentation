@@ -36,6 +36,14 @@ Find all the guides, resources, and examples you need to build on TestMu AI Brow
       🔒 Localhost Tunnel
       Access localhost and internal networks from cloud browsers.
 
+## Integrations
+
+      🤖 Stagehand
+      Attach Stagehand 3 to a cloud session and keep your act() and extract() calls.
+
+      ⌨️ Kane CLI
+      Run Kane CLI objectives and saved tests in a cloud Chrome with --ws-endpoint.
+
 ## Cookbook
 
 Ready-to-run examples to get you started fast.
@@ -57,6 +65,8 @@ Ready-to-run examples to get you started fast.
 
       Quick Actions
       Trigger browser tasks instantly. Scrape, screenshot, and PDF in one line.
+
+Prefer a walkthrough? Read the [step-by-step Gemini Computer Use guide](https://www.testmuai.com/blog/gemini-computer-use-cloud-browser/). To use Anthropic's native computer use toolset instead of text actions, follow the [Claude computer use API guide](https://www.testmuai.com/blog/claude-computer-use-api/).
 
 ## Resources
 

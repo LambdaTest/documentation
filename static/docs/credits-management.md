@@ -68,7 +68,7 @@ Credits do not roll over. Whatever is unused when a batch expires is written off
 
 ## View your credit balance and usage
 
-Everything to do with credits lives under **Credits** in the [Billing console](https://billing.lambdatest.com/billing/credits). Only users with the **Admin** role in your TestMu AI organization can open these screens, and only admins can change budgets and alerts.
+Everything to do with credits lives under **Credits** in the [Billing console](https://billing.lambdatest.com/billing/credits). Only users with the **Admin** role in your TestMu AI organization can open these screens, and only admins can change budgets, alerts and auto-reload.
 
 **Credits > Overview** is the summary screen for your organization. The subtitle shows the plan cycle the figures cover, and the date range picker at the top right changes the window.
 
@@ -99,7 +99,7 @@ Select **Add Credits** at the top right of the Overview page.
 4. Optionally select **Add Company Info** under **Company Information**. These details appear on your invoice and are used to calculate taxes.
 5. Select **Make Payment**.
 
-Credits are added as soon as the payment goes through, and the pack is valid for **one year**. Purchased credits are deliberately kept independent of your subscription, so a plan change or cancellation cannot remove them.
+Credits are added as soon as the payment goes through, and the pack is valid for **one year**. To buy credits automatically when your balance runs low, see [Turn on auto-reload](#turn-on-auto-reload). Purchased credits are deliberately kept independent of your subscription, so a plan change or cancellation cannot remove them.
 
 ## View credit transactions
 
@@ -169,6 +169,32 @@ Both balance thresholds are entered as an absolute number of credits.
 
 **Recommendation:** Start with a soft limit (e.g., 70–80% of your monthly plan) and a hard limit (e.g., 90%).
 
+## Turn on auto-reload (Admins Only)
+
+Auto-reload buys credits for you, using your organization's saved card, whenever the available balance drops below a level you choose, so runs are not blocked by an empty balance. It is off until an admin turns it on, and it is available on the parent organization only, not on sub-organizations.
+
+Before you start, make sure your organization has a saved card set as the default payment method. Cards issued in India cannot be used for auto-reload because of RBI rules on recurring payments; add a card issued outside India, or keep buying credits manually with **Add Credits**.
+
+1. Go to **Credits > Auto-reload**.
+2. Turn on **Reload credits automatically**. The saved card that will be charged is shown under the toggle.
+3. In **Reload when balance falls below**, enter the balance that should trigger a reload. It must be greater than 0. If you have set **Block usage when balance falls below** on the Alerts page, it must also be higher than that value, or runs are blocked before a reload can start.
+4. In **Reload amount**, enter how many credits to buy each time, at least 100. The price per reload is shown under the field.
+5. Select **Save Changes**.
+
+When the balance falls below your threshold, TestMu AI charges the saved card for the reload amount. The credits are added as soon as the payment goes through and appear under **Purchased Credits**, valid for one year. Your organization receives a payment receipt for every reload. Only one reload runs at a time, and there is no monthly limit on how many reloads can happen.
+
+If a reload payment does not go through, no credits are added and you are not charged. Your organization's admins get an email with the reason, and auto-reload waits before trying again.
+
+| What happened | What auto-reload does |
+|---------------|-----------------------|
+| The card was declined | Tries again later. After 3 declines in a row it turns itself off |
+| Your bank asked for authentication (3D Secure) | Turns itself off, because this cannot be completed without you |
+| The card was reported lost or stolen, or the bank refused the payment outright | Turns itself off |
+| No default card is saved, or the default payment method is not a card | Turns itself off |
+| The default card was issued in India | Turns itself off |
+
+To turn auto-reload back on, fix the payment method under billing, then switch auto-reload on again on the **Auto-reload** page. The page shows when the last reload failed and why.
+
 ## AI features that consume credits
 
 Below are the currently supported features and how they consume credits.
@@ -191,6 +217,30 @@ TestMu AI **SmartUI Visual AI** simulates human perception for visual regression
 * **Consumes \~5–8 credits** (less common)
 
 **In summary:** The bigger and more content‑heavy the screenshot, the more credits it consumes.
+
+### SmartUI AI Build Summary
+
+TestMu AI **SmartUI AI Build Summary** analyzes the changed screenshots of a build with AI and generates one build-level report: a risk score, every change classified by type, and similar changes grouped across screenshots. [Learn more](/support/docs/smartui-ai-build-summary/).
+
+#### How credits are consumed
+
+**Screenshot analysis**
+
+* Each screenshot that differs from its baseline is analyzed once, at the same rate as [SmartUI Visual AI](#smartui-visual-ai): **\~1–4 credits** for a small or normal screenshot and **\~5–8 credits** for a large one.
+* Screenshots that match their baseline are not analyzed and consume no credits.
+* At most **100 screenshots** per build are analyzed, so a build is never charged for more than 100 screenshots.
+* The analysis is saved with the screenshot. Opening **Visual AI** or the **AI Summary** panel for a screenshot that is already analyzed does not consume credits again.
+
+**Build summary**
+
+* Grouping the changes and writing the build summary consumes a small additional amount, charged once per build when the summary is generated.
+
+**What is not charged**
+
+* A screenshot whose analysis fails is not charged.
+* If your credits run out part-way through a build, the remaining screenshots are skipped and not charged. The summary covers only the analyzed screenshots until you add credits and analyze the skipped ones.
+
+>**Example:** A build has 60 screenshots, and 20 of them differ from the baseline. Only those 20 screenshots are analyzed and charged, plus the one-time build summary.
 
 ### AI Test Case Generator
 

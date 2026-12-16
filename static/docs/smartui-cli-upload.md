@@ -23,7 +23,7 @@
     }
   ]) }}
 />
-With SmartUI CLI, you can seamlessly perform visual regression testing on the TestMu AI platform using your command line, identifying Visual UI Regression bugs effortlessly. This guide will walk you through the process of uploading and comparing images using the SmartUI CLI.
+With SmartUI CLI, you can seamlessly perform visual regression testing on the TestMu AI platform using your command line, identifying Visual UI Regression bugs effortlessly. This guide will walk you through the process of uploading and comparing images using the SmartUI CLI. Already using an open-source tool? See how to [upload BackstopJS screenshots to SmartUI](https://www.testmuai.com/blog/backstopjs-guide/) without rewriting your scenarios.
 
 ## Prerequisites for running SmartUI CLI
 
@@ -47,11 +47,13 @@ The first step is to create a project with the application in which we will comb
 Install required NPM modules for `TestMu AI SmartUI CLI` globally or in your project:
 
 **Global Installation (Recommended):**
+
 ```bash
 npm install -g @lambdatest/smartui-cli
 ```
 
 **Local Installation:**
+
 ```bash
 npm install @lambdatest/smartui-cli
 ```
@@ -106,6 +108,8 @@ Please read the following table for more information about the options available
 |    | --config &lt;filepath&gt; | Configuration file path | `npx smartui upload  --config .smartui.json`|
 
 You may use the `smartui upload --help` command in case you are facing issues during the execution of SmartUI Upload options in the CLI.
+
+Files that are not valid images, or that have a file type that is not uploaded, are skipped. The CLI prints each skipped file in the terminal, and the build lists them in its **Issues** tab. See [Build Errors](/support/docs/smartui-build-errors/).
 
 ## Setup with Continuous Integration (CI)
 

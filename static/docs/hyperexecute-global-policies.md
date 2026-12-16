@@ -6,8 +6,7 @@ Every HyperExecute job is configured by a [YAML file](/support/docs/deep-dive-in
 
 **Global Policies** let an organization admin define a rule once and have it govern every HyperExecute job across the projects they choose. The rule is applied when a job is submitted, so no developer has to touch their YAML.
 
-**BETA**
-Global Policies is currently in BETA. Phase 1 supports seven YAML parameters, listed in [Supported parameters and modes](#supported-parameters-and-modes). More parameters and policy modes will follow.
+Global Policies support seven YAML parameters, listed in [Supported parameters and modes](#supported-parameters-and-modes). More parameters and policy modes will follow.
 
 Creating, editing, and deleting policies is **admin-only**. Developers can see which policies acted on their jobs, but cannot change them.
 
@@ -20,6 +19,9 @@ Creating, editing, and deleting policies is **admin-only**. Developers can see w
 | **Bound** a value | `constrain` | Cap max retries at 3 |
 
 Policies are **API-first**, so you can create and maintain them from your automation (Harness, Jenkins, a Git-managed script) exactly like the rest of your pipeline. You can also manage them from the TestMu AI dashboard under [Org Product Preferences](/support/docs/hyperexecute-org-product-preferences/).
+
+**On-premise deployments**
+On-prem runs Linux and Windows only, so a `mac` command block is never used, and `default` should name `linux` or `win`. See the [On-Premise User Guide](/support/docs/hyperexecute-on-premise-user-guide/#step-4-prepare-your-yaml).
 
 ## What a policy is
 
@@ -196,6 +198,9 @@ curl -u "<YOUR_USERNAME>:<YOUR_ACCESS_KEY>" \
 ```
 
 Run that list call first to confirm your credentials work. A `200` with a list (possibly empty) means you are set.
+
+**On-premise deployments**
+On-prem, ask your admin for your deployment's API base URL, and use credentials from your organization's own dashboard. See the [On-Premise User Guide](/support/docs/hyperexecute-on-premise-user-guide/).
 
 ### Endpoints
 

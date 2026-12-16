@@ -293,6 +293,7 @@ Run the following command on the terminal to trigger the tests as per your machi
 Visit [HyperExecute Automation Dashboard](https://www.testmuai.com/login/?redirectTo=https://automation.lambdatest.com/hyperexecute) to check the status of execution
 
 #### Sample YAML File for Matrix
+
 ```yaml
 ---
 version: 0.1
@@ -392,7 +393,7 @@ pre:
 - npm install cypress-terminal-report --save-dev
 ```
 
-For in detailed information on how to configure it properly, visit [Cypress Detailed Command Logs](/support/docs/cypress-detailed-command-logs/#for-cypress-v10-and-later-versions) documentation.
+For in detailed information on how to configure it properly, visit [Cypress Detailed Command Logs](/support/docs/cypress-detailed-command-logs/#configure-detailed-command-logs-for-cypress-v10-and-above) documentation.
 
 ## Using the Cypress Agent Skill with TestMu AI
 

@@ -30,7 +30,7 @@ TestMu AI now integrates with Azure to boost your go-to-market delivery. Perform
 
 ## Integrating TestMu AI with Azure Pipelines
 
-> First and foremost, you need to clone our GitHub repository for downloading the relevant code needed to integrate [Azure Pipelines with LambdaTest](https://github.com/LambdaTest/protractor-selenium-azure-sample).
+> First and foremost, you need to clone our GitHub repository for downloading the relevant code needed to integrate [Azure Pipelines with TestMu AI](https://github.com/LambdaTest/protractor-selenium-azure-sample).
 
 **Step 1:** First and foremost, we need to create a project. Populate the relevant fields as you wish and hit the create button.
 
@@ -38,7 +38,7 @@ TestMu AI now integrates with Azure to boost your go-to-market delivery. Perform
 
 **Step 3:** After you choose an option for your code repository, you will be asked to login. Post login, you need to choose the particular repository. The repository will pick the azure-pipelines.yml file.
 
-```
+```yaml title="azure-pipelines.yml"
 # Node.js
 # Build a general Node.js project with npm.
 # Add steps that analyze code, save build artifacts, deploy, and more:
@@ -48,11 +48,7 @@ trigger:
 - master
 
 pool:
-vmImage: 'Ubuntu-16.04'
-
-variables:
-LT_USERNAME: 'Your_LambdaTest_Username'
-LT_ACCESS_KEY: 'Your_LambdaTest_Access_Key'
+vmImage: 'ubuntu-latest'
 
 steps:
 - task: NodeTool@0
@@ -66,7 +62,12 @@ npm install -g protractor
 cd conf
 protractor single.conf.js
 displayName: 'npm install and build'
+env:
+LT_USERNAME: $(LT_USERNAME)
+LT_ACCESS_KEY: $(LT_ACCESS_KEY)
 ```
+
+Keep your TestMu AI username and access key out of the YAML file. Before you run the pipeline, click **Variables** in the pipeline editor (or **Edit** > **Variables** on a saved pipeline), add `LT_USERNAME` and `LT_ACCESS_KEY` with your credentials as the values, and select **Keep this value secret** for `LT_ACCESS_KEY`. Azure Pipelines does not pass secret variables to scripts as environment variables on its own, so the `env` block of the script step maps both to the `LT_USERNAME` and `LT_ACCESS_KEY` environment variables that the sample's configuration files read. If you cloned the sample repository, replace the contents of its `azure-pipelines.yml` with the YAML above before you run it: the sample's own file still sets `LT_USERNAME` and `LT_ACCESS_KEY` in a `variables:` block, and a variable set in the YAML file overrides one set under **Variables**. For how a [secret variable in Azure Pipelines](https://www.testmuai.com/blog/azure-devops-pipeline-variables/) is stored and passed to your tests, see our guide.
 
 **Step 4:** Executing the above file will run the script in TestMu AI Grid successfully. See the below image of the output.
 
@@ -74,7 +75,7 @@ displayName: 'npm install and build'
 
 For running the test in parallel, replace protractor single.conf.js with protractor parallel.conf.js in same YML file.
 
-```
+```yaml title="azure-pipelines.yml"
 # Node.js
 # Build a general Node.js project with npm.
 # Add steps that analyze code, save build artifacts, deploy, and more:
@@ -84,11 +85,7 @@ trigger:
 - master
 
 pool:
-vmImage: 'Ubuntu-16.04'
-
-variables:
-LT_USERNAME: 'Your_LambdaTest_Username'
-LT_ACCESS_KEY: 'Your_LambdaTest_Access_Key'
+vmImage: 'ubuntu-latest'
 
 steps:
 - task: NodeTool@0
@@ -100,8 +97,11 @@ displayName: 'Install Node.js'
 npm install
 npm install -g protractor
 cd conf
-protractor parallel.conf.js  //for executing parallel testing
+protractor parallel.conf.js  # runs the tests in parallel
 displayName: 'npm install and build'
+env:
+LT_USERNAME: $(LT_USERNAME)
+LT_ACCESS_KEY: $(LT_ACCESS_KEY)
 ```
 
 Monitor and analyze your test result on the TestMu AI Automation Dashboard.

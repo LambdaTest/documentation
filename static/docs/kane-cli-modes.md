@@ -257,9 +257,11 @@ When stdin is not a TTY, Kane CLI automatically switches to plain NDJSON mode (t
 | Exit Code | Meaning |
 |-----------|---------|
 | `0` | Test passed |
-| `1` | Test failed (assertion not met) |
+| `1` | Test failed (agent reached an unrecoverable failure, or the upload failed) |
 | `2` | Error (auth failure, Chrome crash) |
 | `3` | Timeout or cancelled |
+
+Use these codes to gate downstream CI steps.
 
 ### What You See at the End of a Run
 
@@ -281,6 +283,10 @@ Below the summary, Kane CLI prints any of the following links:
 | `ShareLink` | A shareable session URL on TestMu AI Test Manager |
 | `TestCase` | The test case detail page in TestMu AI Test Manager |
 | `CodeExport` | The local directory containing generated code (when code export is enabled) |
+
+Modern terminals render these as clickable hyperlinks. For details on what each link leads to, see [Test Manager integration](/support/docs/kane-cli-tms-integration/).
+
+The run is also captured as a sealed [evidence pack](/support/docs/kane-cli-evidence/) — screenshots, per-step console/network logs, and failure records. In a terminal, kane-cli offers to open it in the browser viewer; in agent or non-interactive runs it prints a one-line `evidence: view locally with …` hint to stderr instead.
 
 ### Feedback Prompt
 

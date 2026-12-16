@@ -30,44 +30,51 @@ Next, you need to create a new pipeline. To create a new pipeline, click the **P
 
 ### 4. Configure the Azure Pipeline YAML to Execute HyperExecute CLI Binary:
 
-To configure the Azure DevOps pipeline YAML to execute the HyperExecute CLI Binary, run the following command:
+To configure the Azure DevOps pipeline YAML to execute the HyperExecute CLI Binary, add the following YAML to your `azure-pipelines.yml` file:
 
-```bash
+```yaml title="azure-pipelines.yml"
 trigger:
 - main
 
 pool:
-vmImage: 'ubuntu-latest'  # Adjust for macOS if needed
+vmImage: 'ubuntu-latest'
 
 steps:
-- task: Bash@3
-inputs:
-targetType: 'inline'
-script: |
-# Download Hyperexecute CLI for macOS (adjust for other OS)
-name: Download HyperExecute CLI
-script: wget https://downloads.lambdatest.com/hyperexecute/darwin/hyperexecute
+- bash: |
+# Download the Linux HyperExecute CLI and make it executable
+curl -fsSL https://downloads.lambdatest.com/hyperexecute/linux/hyperexecute -o hyperexecute
+chmod +x hyperexecute
+displayName: 'Download HyperExecute CLI'
 
-# Grant execute permission to the downloaded binary
-name: Make HyperExecute executable
-script: chmod +x hyperexecute
-
-# Run Hyperexecute with user credentials and configuration file
-name: Run Hyperexecute Tests
-script: ./hyperexecute --user <your_username> --key <your_access_key> --config <your_yaml_file_path>
+- bash: ./hyperexecute --config <your_yaml_file_path>
+displayName: 'Run HyperExecute tests'
+env:
+# Map the secret variables added in step 5; the CLI reads LT_USERNAME and LT_ACCESS_KEY
+LT_USERNAME: $(LT_USERNAME)
+LT_ACCESS_KEY: $(LT_ACCESS_KEY)
 ```
 
-- **Trigger:** In the **trigger** section, state the branch of your your test repository that you would like to trigger.
-Here, the **main** branch is selected as the test repository to commit the Azure Pipeline Yaml.
-- **Pool:** In the **pool** section, state the OS flavor of the Virtual Machine Image that you would like to use.
-- **Steps:** In the **steps** section, declare the flow of the pipeline execution.
-- **Script:** In the **script** section, state the command that you would like to execute in the following steps:
-    - Download a fresh version of the HyperExecute CLI binary
-    - Execute the HyperExecute CLI binary. (The HyperExecute CLI binary contains TestMu AI username, access key and path   of the Yaml created for HyperExecute. You can find more information on this [here.](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid))
+- **trigger:** Runs the pipeline on every push to the **main** branch of your repository. Change it to the branch that holds your Azure Pipeline YAML.
+- **pool:** Runs the job on a Microsoft-hosted agent with the `ubuntu-latest` image, so the pipeline downloads the Linux build of the HyperExecute CLI. For a macOS or Windows agent, use the matching download link from the [HyperExecute CLI guide](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/).
+- **steps:** Two Bash steps run in order:
+    - The first downloads a fresh copy of the HyperExecute CLI binary and makes it executable.
+    - The second runs the HyperExecute CLI with the path of the YAML file created for HyperExecute. Its `env` block maps your secret variables to the `LT_USERNAME` and `LT_ACCESS_KEY` environment variables, which the CLI reads, so your credentials stay out of the pipeline file and off the command line.
 
-> **Note**: Ensure that your username and access key for your TestMu AI account is visible in the script.
+### 5. Add Your Credentials as Secret Variables
 
-### 5. Run the Pipeline
+Keep your TestMu AI username and access key out of the pipeline file. Store them as variables of the pipeline, and keep the access key secret:
+
+- On the **Review your pipeline YAML** page, or later from **Pipelines** > your pipeline > **Edit**, click **Variables**.
+
+The YAML in this older screenshot passes the credentials with `-u` and `-k`. Use the YAML from step 4 instead.
+
+- Add a variable named `LT_USERNAME` with your TestMu AI username as the value.
+- Add a variable named `LT_ACCESS_KEY` with your TestMu AI access key as the value, and select **Keep this value secret**. You can keep the username secret too.
+- Save the variables and the pipeline.
+
+Azure Pipelines does not pass secret variables to scripts as environment variables on its own, which is why the run step maps them in its `env` block. It also tries to mask secret values in the job logs. To find your username and access key, see [how to get your username and access key](/support/docs/hyperexecute-how-to-get-my-username-and-access-key/).
+
+### 6. Run the Pipeline
 To run the new pipeline that you just created, click the **Run** or **Save and Run** button at the top-right corner of the page.
 
 **An example of how a test that is run on the Azure DevOps pipeline gets executed:**

@@ -83,6 +83,34 @@ Strike a balance between highlighting important changes and ignoring noise. The 
 
 Adjusting the Pixel Threshold in Comparison Settings will only affect new builds/screenshots captured after the update.
 
+**Color Sensitivity**
+
+Set how different two colors must be before Smart Ignore marks them as a change. Use it to catch subtle color changes, such as a button that moves to a slightly different shade.
+
+**Algorithm:** choose the color difference formula Smart Ignore uses.
+- **YIQ** (default): the formula Smart Ignore has always used. Projects that never change this setting keep their current results.
+- **CIEDE2000**, **CAM16-UCS** and **CAM02-UCS**: perceptual color difference formulas, built to match how people see color differences.
+
+**Sensitivity:** pick a preset or enter your own value. Each value is in the selected algorithm's own units. A lower value is stricter: smaller color differences are marked.
+
+| Algorithm | Default | Only obvious | Any color change | Custom range |
+|-----------|---------|--------------|------------------|--------------|
+| YIQ | 352.15 | 72.4 | 12.5 | 3.31 to 352.15 |
+| CIEDE2000 | Not shown | 5 | 2 | 1 to 10 |
+| CAM16-UCS | Not shown | 5.9 | 2.4 | 1.2 to 11.6 |
+| CAM02-UCS | Not shown | 5.9 | 2.4 | 1.2 to 11.6 |
+
+- **Default** (YIQ only): keeps the original Smart Ignore behavior.
+- **Only obvious**: marks color changes that are clearly visible.
+- **Any color change**: also marks subtle shade changes.
+- **Custom**: enter a value inside the range shown next to the field. A value outside the range shows an error and the settings cannot be saved until it is fixed.
+
+**Example:** a button changes from `#0969DA` to `#1D6EE0` (CIEDE2000 difference of about 2) and another button changes from `#0969DA` to `#2F76E9` (about 5.2). With **CIEDE2000** and **Only obvious** (5), Smart Ignore marks only the second button. With **Any color change** (2), it marks both.
+
+- Color Sensitivity applies to Smart Ignore comparisons only. Strict (pixel-to-pixel) comparisons are not affected.
+- To have screenshot and build statuses follow Smart Ignore results, turn on the **Smart Ignore** toggle in the same section.
+- The setting applies to builds you run after saving it. It works for both web and app projects.
+
 **Error Highlight Color**
 
 Set the color to show/highlight the changes in the pixel differences on your test output.
@@ -234,12 +262,19 @@ Receive email notifications whenever there are changes found in your build or th
 
 **Slack Alerts**
 
-Receive Slack alerts whenever there are changes found in your build.
+Receive Slack messages about this project's builds in the channel connected to your organization's Slack integration.
 
 **Setup:**
-1. Connect your Slack workspace in Project Settings
-2. Configure which events trigger Slack notifications
-3. Choose the Slack channel for notifications
+1. Connect Slack from the **Integrations** page and select the channel for alerts
+2. Turn on **Receive Slack alerts for builds in this project**
+3. Under **Send a Slack message when**, tick the events you want and click **Save Settings**
+
+**Events:**
+- **Changes found** (on by default): an alert when a build has screenshots with changes found
+- **New baseline** (on by default): an alert when the project baseline changes
+- **Build completed** (off by default): one message for every build that finishes, such as Build approved, Build needs review or Baseline build completed
+
+The event checkboxes appear only after Slack is connected. See [Slack Integration with SmartUI](/support/docs/smartui-slack-integration/) for the setup steps and examples of each message.
 
 **Use Case**: Integrate visual testing alerts into your team's communication workflow.
 
@@ -251,7 +286,7 @@ Show the world that you are using TestMu AI for your visual regression testing.
 
 **Badge Code:**
 ```markdown
-[![This project is using Lambda test for visual regression testing.](https://smartui.lambdatest.com/static/media/LTBadge.64a05e73.svg)](https://lambdatest.com)
+[![This project is using Lambda test for visual regression testing.](https://smartui.lambdatest.com/static/media/LTBadge.64a05e73.svg)](https://www.testmuai.com/)
 ```
 
 **Use Case**: Add to your README or documentation to showcase your testing setup.
@@ -262,8 +297,13 @@ The "Delete Project" option allows administrators or project creators to permane
 
 Only the **Admin** or **Creator** of the project can delete a project. Once deleted, a project cannot be retrieved.
 
+## Ignored Rules
+
+The **Ignored Rules** section lists the rules created when you ignore a change in an AI Build Summary. Matching changes are hidden from the project's later builds. You can search the rules and remove the ones you no longer need. See [AI Build Summary: Ignore Rules](/support/docs/smartui-ai-build-summary/#ignore-rules).
+
 ## Additional Resources
 
+- [AI Build Summary](/support/docs/smartui-ai-build-summary/) - Review a whole build with a risk score, grouped changes and ignore rules
 - [Comprehensive Troubleshooting Guide](/support/docs/smartui-troubleshooting-guide) - Solutions for project configuration issues
 - [Baseline Management](/support/docs/smartui-baseline-management) - Learn how to manage baselines effectively
 - [Handling Dynamic Data](/support/docs/smartui-handle-dynamic-data) - Configure ignoreDOM/selectDOM for dynamic content

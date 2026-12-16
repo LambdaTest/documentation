@@ -23,7 +23,7 @@ Optimize your tests for different screen sizes and resolutions to ensure your we
 The Scaling feature allows you to adjust the display scale of your web application during testing to simulate different zoom levels or device pixel ratios. This helps ensure your web application looks and functions correctly at various zoom levels, as users might have different display settings on their devices.
 
 ## IP Geolocation
-Simulate website and mobile experiences from over 45 countries using local IP addresses.
+Simulate website and mobile experiences from 180+ countries using local IP addresses.
 - **Why Use IP Geolocation? :** Test localized features such as language preferences, currency, regional product offerings, and content visibility based on a specific location.
 - **How to Enable? :** Use the IP Geolocation feature to verify that your app's traffic originates from a specific country, providing a comprehensive global testing approach.
 
@@ -45,6 +45,7 @@ Customize your test environment with various settings:
 - **Idle Timeout:** Set the idle timeout duration for your test session (default is 5 minutes, maximum is 60 minutes).
 - **Time Zone:** Select the time zone that aligns with your testing needs to ensure accurate testing across different regions.
 - **Keyboard Input:** Change the keyboard language during the test session for localized testing scenarios.
+- **Self Signed Certificate Support:** It helps to test websites using self-signed certificates on your local system or internal network.
 
 ## Switch
 Efficiently switch between different devices, browsers, and their OS versions without ending the current test session.

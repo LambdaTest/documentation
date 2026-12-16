@@ -167,7 +167,7 @@ Observing the tested agent's own MCP calls is a separate concern that you config
 - **Registry availability:** whether Rook can call a server.
 - **Profile observation:** whether Rook can see the target's calls.
 
-Since 0.1.30, `rook mcp tools <name>` starts an enabled server once and keeps its tools' input schemas for the active agent in `mcp-tools.json`, so the scenario writers in `rook generate` can see them. Generate never starts a server itself, and it uses only schemas kept for a server that is still enabled with the same definition. Approve a project or discovered server first.
+Since 0.1.30, `rook mcp tools ` starts an enabled server once and keeps its tools' input schemas for the active agent in `mcp-tools.json`, so the scenario writers in `rook generate` can see them. Generate never starts a server itself, and it uses only schemas kept for a server that is still enabled with the same definition. Approve a project or discovered server first.
 
 ## Permission Prompts Still Apply
 

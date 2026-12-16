@@ -42,6 +42,16 @@ Welcome to the TestMu AI SmartUI Figma CLI documentation!
 
 With SmartUI Figma CLI, you can seamlessly perform visual regression testing of your Figma designs on SmartUI using your command line, identifying Visual UI Regression bugs effortlessly. This guide will walk you through the process of running successful Figma Visual tests using SmartUI CLI.
 
+## Figma comparison options in SmartUI
+
+SmartUI gives you three ways to compare Figma designs from the CLI. Pick the one that matches what you want to check:
+
+| What you compare | Use | How it works |
+|---|---|---|
+| A Figma design against an earlier version of the same design | Figma CLI (this page) | Uploads your Figma frames to SmartUI and compares each new upload with the approved baseline, so design changes show up as visual differences. |
+| A Figma design against your website or web app | [Figma-Web CLI](/support/docs/smartui-cli-figma-web) | Uploads your Figma frames as baselines for Chrome, Firefox, Safari and Edge at each frame's viewport, then compares screenshots of your web pages against them. |
+| A Figma design against your native mobile app | [Figma-App CLI](/support/docs/smartui-cli-figma-app) | Uploads your Figma frames as baselines, then compares app screenshots from your Appium tests on real devices against them. Needs an App Automation plan. |
+
 ## Prerequisites for running SmartUI Figma CLI
 
 - Basic understanding of Command Line Interface is required.
@@ -80,11 +90,13 @@ The first step is to create a project with the application in which we will comb
 Install required NPM modules for `TestMu AI SmartUI CLI` globally or in your project:
 
 **Global Installation (Recommended):**
+
 ```bash
 npm install -g @lambdatest/smartui-cli
 ```
 
 **Local Installation:**
+
 ```bash
 npm install @lambdatest/smartui-cli
 ```
@@ -100,7 +112,7 @@ Once, the `designs` file will be created, you will be seeing the sample pre-fill
 
 ```json title="/smartui-cli-figma-project/designs.json"
 {
-"depth":2, //Figma Tree depth - (Optional), change the value according to the your file structure
+"depth":2, //Optional. 2 renders top-level frames; leaving it out renders every layer and uses more Figma API quota
 "figma_config": [
 {
 "figma_file_token": "<Required Figma File token>",
@@ -170,7 +182,7 @@ Please read the following table for more information about the configuration fil
 | -------------- | ---------------------------------------------------------------------------------------------------------------------------------- | --------- |
 | figma_file_token       | File token for your required Figma file. You can use multiple figma files in the same configuration.| Mandatory |
 | figma_ids  | Comma separated list of nodes that you care about in the document. If specified, only a subset of the document will be returned corresponding to the nodes listed, their children, and everything between the root node and the listed nodes. | Optional |
-| depth (int)    | Positive integer (>1) representing how deep into the document tree to traverse. For example, setting it to 2 returns Pages and all top level objects on each page. Not setting this parameter returns all nodes | Optional |
+| depth (int)    | How deep into the Figma document tree to read. Every node in the tree that is read becomes a screenshot, so this decides how many images are rendered: `2` renders pages and their top-level frames, and leaving it out renders every layer in the file (or in the listed `figma_ids`). Keep it at `2` unless you need nested layers; see [Figma API usage and rate limits](#figma-api-usage-and-rate-limits). | Optional |
 
 ### **Step 5:** Uploading the Figma files on SmartUI Cloud using CLI
 
@@ -225,6 +237,7 @@ npx smartui upload-figma designs.json --buildName "v1.0.0"
 Figma-uploaded screenshots automatically have `.png` appended (e.g., `homepage.png`), so your SDK screenshots must match:
 
 **In your SDK code:**
+
 ```javascript
 // ❌ Wrong - will not match Figma screenshot
 smartuiSnapshot(driver, "homepage");
@@ -278,6 +291,7 @@ You can see the SmartUI dashboard to view the results. This will help you identi
 Figma-uploaded screenshots automatically have `.png` appended (e.g., `homepage.png`), so your SDK screenshots must match:
 
 **In your SDK code:**
+
 ```javascript
 // ❌ Wrong - will not match Figma screenshot
 smartuiSnapshot(driver, "homepage");
@@ -322,6 +336,22 @@ npx smartui upload-figma designs.json
 
 You can see the SmartUI dashboard to view the results. This will help you identify the Mismatches from the existing `Baseline` build and do the required visual testing.
 
+## Figma API usage and rate limits
+
+Every upload calls the Figma REST API with your `FIGMA_TOKEN`, and Figma limits how many calls a token can make. When the limit is reached, Figma answers with HTTP 429 and SmartUI cannot fetch your frames.
+
+For each entry in `figma_config`, `upload-figma` makes one `GET /v1/files/` call and one `GET /v1/images/` call that renders every node it read. The number of images Figma has to render depends on `depth`: leaving it out renders every layer, which makes the image call much more expensive on a large file.
+
+SmartUI does not wait and retry a rate-limited call. The command fails with Figma's reason, for example `Figma API rate limit reached for your token. Your file is on the 'starter' plan tier ... and your token's rate-limit bucket is 'low'`.
+
+How to stay under the limit:
+
+- Set `depth` to `2` and list only the frames you need in `figma_ids`.
+- Wait before retrying. Figma's limits reset over minutes, not seconds, so an immediate re-run usually fails again.
+- Avoid re-running the Figma upload in every pipeline run when the designs have not changed.
+- Use a token that belongs to an Editor seat on a paid Figma plan. Figma puts tokens of View or Collab seats, and files on the free Starter plan, in its lowest rate-limit bucket.
+- Check Figma's own [rate limit documentation](https://developers.figma.com/docs/rest-api/rate-limits/) for the current limits of your plan.
+
 ## Troubleshooting
 
 Verify Figma Token
@@ -344,6 +374,11 @@ Validate Node IDs
 - Figma screenshots don't match SDK screenshots
 - Comparison shows mismatches even when designs are identical
 **Solutions**:
+
+Figma Rate Limit (429)
+
+- The command fails with `Figma API rate limit reached for your token`
+   - Figma refused a request from your token. See [Figma API usage and rate limits](#figma-api-usage-and-rate-limits) for how many requests an upload makes and how to reduce them
 
 Check Screenshot Names
 
@@ -378,8 +413,8 @@ Check Project Type
 If you encounter issues not covered here:
 - Review the [Comprehensive Troubleshooting Guide](/support/docs/smartui-troubleshooting-guide) for detailed solutions
 - Check [Figma-Web CLI Documentation](/support/docs/smartui-cli-figma-web) for web comparison workflows
-- Visit [TestMu AI Support](https://www.testmuai.com/support) for additional resources
-- Contact support at support@testmuai.com or use [24/7 Chat Support](https://www.testmuai.com/support)
+- Visit [TestMu AI Support](https://www.testmuai.com/support/docs/) for additional resources
+- Contact support at support@testmuai.com or use [24/7 Chat Support](https://www.testmuai.com/support/docs/)
 
 ## Additional Resources
 

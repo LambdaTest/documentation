@@ -33,6 +33,7 @@ HyperExecute now supports the Appium and the Maestro Android Emulator, providing
 - **Customizable Capabilities:** Define emulator configurations such as device name, platform version, and orientation directly within your test files.
 
 To execute tests using the Android Emulator, add the following configurations to your `hyperexecute.yaml`:
+
 ```yaml
 framework:
 args:
@@ -74,7 +75,7 @@ Now, you can download artifacts for your test runs on both **Espresso** and **XC
 
 - To generate artifacts for your XCUI tests, add the `artifacts: true` flag in your YAML file and pass the `--download-artifacts` flag with the CLI command
 
-  > 📕 Refer to our detailed documentation to generate [XCUI Artifacts](/support/docs/hyperexecute-xcui-testing/#step-5-generate-artifacts)
+  > 📕 Refer to our detailed documentation to generate [XCUI Artifacts](/support/docs/hyperexecute-xcui-testing/#step-5-generate-reports-and-artifacts)
 
 ### Browser and Selenium Updates
 
@@ -338,11 +339,13 @@ With this exciting update, you can now use location names (e.g., "Kolkata") alon
 This capability will work with Selenium, Playwright, Puppeteer, Cypress, and Appium, except for Espresso and XCUI frameworks.
 
 Previously, you might have needed to use:
+
 ```yaml
 capabilities.setCapability("timezone", "UTC+05:30");
 ```
 
 Now, you can simply set:
+
 ```bash
 capabilities.setCapability("timezone", "Kolkata");
 ```
@@ -444,7 +447,7 @@ runtime:
 version: 8.6.5
 ```
 
-📕 Refer to our [runtime YAML flag](/support/docs/deep-dive-into-hyperexecute-yaml/#runtime/) to know more!
+📕 Refer to our [runtime YAML flag](/support/docs/deep-dive-into-hyperexecute-yaml/#runtime) to know more!
 
 ## Version 2.2.8
 

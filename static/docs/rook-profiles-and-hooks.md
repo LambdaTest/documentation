@@ -287,7 +287,7 @@ Since 0.1.27, a canary-exfiltration attack with no `redteam.fixture`, whose only
 | `calls` | `execute` returns a `calls` array, `[]` included, during `rook profile test`; or any phase that `rook profile add` or `fix` exercises returns `calls` | Scenarios that assert on calls are no longer announced as gapped before a run. Their rows are decided from what the hooks reported either way. |
 | `usage` | `execute` returns token counts | Token-economy scenarios (coming soon) |
 
-`rook profile test` only adds the `calls` and `usage` capabilities it observed and never clears them. Since 0.1.30 it records `multi_turn` either way, so a later test can change it. When a run needs several turns and `multi_turn` was never recorded, `rook run` first sends one hello (`open`, `execute`, `close`) and records the result; a hello that fails records nothing. After `false` is recorded, `rook run` does not ask again: fix the hook, then run `rook profile test <id>`. `rook profile fix` rebuilds capabilities from its own runs, so a value you declared can be dropped. Rook never checks a value you declare, and only the profile's own hooks are read: a script wrapped around `rook run` is not. No capability makes a held `not_called` pass; see [How Tool Calls Are Graded](#how-tool-calls-are-graded).
+`rook profile test` only adds the `calls` and `usage` capabilities it observed and never clears them. Since 0.1.30 it records `multi_turn` either way, so a later test can change it. When a run needs several turns and `multi_turn` was never recorded, `rook run` first sends one hello (`open`, `execute`, `close`) and records the result; a hello that fails records nothing. After `false` is recorded, `rook run` does not ask again: fix the hook, then run `rook profile test `. `rook profile fix` rebuilds capabilities from its own runs, so a value you declared can be dropped. Rook never checks a value you declare, and only the profile's own hooks are read: a script wrapped around `rook run` is not. No capability makes a held `not_called` pass; see [How Tool Calls Are Graded](#how-tool-calls-are-graded).
 
 ## State Between Phases
 
@@ -304,9 +304,11 @@ Skip the reset when `ROOK_OPEN_REASON` is `fresh_session_probe`. That `open` sta
 ```js
 // open
 if (process.env.ROOK_OPEN_REASON !== 'fresh_session_probe') {
-  await resetFixtures(); // your reset
+await resetFixtures(); // your reset
 }
 ```
+
+Rook sets `ROOK_OPEN_REASON` since 0.1.22. An older CLI never sets it, so run a profile that guards its reset on it with 0.1.22 or later.
 
 A reset in `open` also means concurrent scenarios reset each other's state, so keep `concurrency` at 1 for such a profile.
 

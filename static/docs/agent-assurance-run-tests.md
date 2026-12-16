@@ -133,7 +133,7 @@ After approval, each active scenario shows its current phase. This is an actual 
 /run --run <run-id> --phases collect,judge
 ```
 
-The second command continues the same run after delayed evidence is ready. Since 0.1.30, selection flags such as <code>--only</code> on a continued run choose from that run's own scenarios. --resume instead creates a new run and carries compatible completed work forward. Rook owns judging; the other phases run your profile hooks.
+The second command continues the same run after delayed evidence is ready. Since 0.1.30, selection flags such as --only on a continued run choose from that run's own scenarios. --resume instead creates a new run and carries compatible completed work forward. Rook owns judging; the other phases run your profile hooks.
 
 See [phases and hooks](/support/docs/rook-profiles-and-hooks/#lifecycle) for prerequisites and state. The old --no-narrative option is no longer available.
 
@@ -157,7 +157,7 @@ Since 0.1.20, RCA is on by default: a run explains its failed and compromised cl
 
 The target may already have produced an external effect even when no response was recorded.
 
-Authentication revocation, controller failure, and exhausted budget also halt work. Since 0.1.31, such a run exits `3`, `1`, or `4` respectively instead of `0`, and says why on stderr; a run you interrupt keeps the exit code of the scenarios that finished. Rook does not silently resume a run after authentication returns.
+Authentication revocation, controller failure, and exhausted budget also halt work. Since 0.1.31, such a run exits 3, 1, or 4 respectively instead of 0, and says why on stderr; a run you interrupt keeps the exit code of the scenarios that finished. Rook does not silently resume a run after authentication returns.
 
 ## Test Common Agent Types Deeply
 

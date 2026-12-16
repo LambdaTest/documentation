@@ -38,7 +38,7 @@ To Integrate Tosca with HyperExecute using YAML, follow the below mentioned step
 
 ### Prerequisite
 
--  Ensure that you have integrated Tosca with [TestMu AI�s cloud-based Selenium Grid](/support/docs/tricentis-tosca-integration-testmu-selenium-grid/).
+-  Ensure that you have integrated Tosca with [TestMu AI's cloud-based Selenium Grid](/support/docs/tricentis-tosca-integration-testmu-selenium-grid/).
 
 **Step 1:** Create an Execution List:
 
@@ -93,6 +93,7 @@ save
 Thus, you might see a security popup on whether to allow the execution of the tool or not. You can allow it from your **System Preferences** ? **Security & Privacy** ? **General** tab.
 
   **Sample HyperExecute YAML file for TOSCA**:
+
 ```yaml
 ---
 version: "0.1"

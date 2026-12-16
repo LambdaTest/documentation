@@ -50,7 +50,7 @@ The five local agent tabs are **Summary**, **Profiles**, **Features**, **Scenari
 
 ### Local Agents {#local-agents}
 
-Search by agent name or ID, then click the agent card. It shows feature/scenario/run counts and available last-result context. Since 0.1.21, that context gives the last run's verified pass and assurance gap, for example `75% verified pass · 11.1% assurance gap`. Clear a search before concluding that the workspace has no agents. These counts describe the saved workspace, not coverage of every possible behavior. Since 0.1.30, an agent whose scenario files are not in the <code>rook.scenario.v1</code> format shows Rook's message on its card, naming the files and <code>rook migrate</code>, and its **Scenarios** tab shows the same message instead of the catalog. Other agents are not affected.
+Search by agent name or ID, then click the agent card. It shows feature/scenario/run counts and available last-result context. Since 0.1.21, that context gives the last run's verified pass and assurance gap, for example `75% verified pass · 11.1% assurance gap`. Clear a search before concluding that the workspace has no agents. These counts describe the saved workspace, not coverage of every possible behavior. Since 0.1.30, an agent whose scenario files are not in the rook.scenario.v1 format shows Rook's message on its card, naming the files and rook migrate, and its **Scenarios** tab shows the same message instead of the catalog. Other agents are not affected.
 
 ### Local Agent Workspace {#local-agent}
 
@@ -176,9 +176,11 @@ For environment selection and authentication, start with [Web UI setup](#open-th
 
 The screenshot is limited to the documentation project's entry to avoid publishing unrelated project names.
 
-Each project entry shows its name, agent count, run count, user count, and last-accessed date when available. **Last Accessed** is not the time of the latest test result. Click the project name to open its [Agents page](#agents). Use pagination when the list spans multiple pages.
+Each project entry shows its name, agent count, run count, last-accessed date when available, and its creator's initials. **Last Accessed** is not the time of the latest test result. Click the project name to open its [Agents page](#agents). Use pagination when the list spans multiple pages.
 
-There is no project creation form or project search field on this Rook page. Create or select the project in the CLI, then synchronize its agent definitions. Before looking for it in the browser, check:
+Since 0.1.18, the page lists every project you can see, including projects with no agents yet. Use **Search Projects** to find a project by name, and **Owners** to show only the projects that the selected people created. A search or filter with no matches says so instead of showing the Get started view.
+
+There is no project creation form on this Rook page. Create or select the project in the CLI, then synchronize its agent definitions. Before looking for it in the browser, check:
 
 ```bash
 export ROOK_ENV=prod
@@ -204,16 +206,17 @@ Open **Projects → your project** to see its agent inventory. Use this page to 
 
 #### Read the Inventory {#agents-read-the-inventory}
 
-Use **Search agents** to find an agent by name or description. Clear the search before concluding that the project is empty. Each agent card shows:
+Use **Search Agents** to find an agent by name or description. Since 0.1.18, the **Status** filter selects agents by their last run's outcome (**Pass**, **Fail**, **Unable to Verify** or **No result**), and the **Profile** filter selects agents by invocation profile, including **No profile**. Clear the search and filters before concluding that the project is empty. Each agent row shows:
 
 | Field | What it tells you |
 |---|---|
-| **Agent** | Local agent ID, recorded version, description, and readiness or run-count labels. Click the ID to open Summary. |
-| **Tools** | Discovered tool count and how many can write. A write count describes capability, not operations performed by the last run. |
+| **Outcome mark** | The last run's outcome: ✕ when any result failed, otherwise **?** when any result was Unable to Verify, otherwise ✓ for a run that completed with every result passed. A partial run with only passes, or an agent with no run, has no mark. |
+| **Agent** | Local agent ID, recorded version, and readiness or run-count labels. Click the ID to open Summary. |
 | **Features** | Discovered behaviors. This is not a count of tested behaviors. |
 | **Scenarios** | Generated scenario definitions, including ones that have not run. |
-| **Pass rate** | Recent aggregate result context; verify the underlying run before making a release decision. |
-| **Last run** | Most recent recorded execution, or a readiness state such as **never run** or **discovered only**. |
+| **Last run** | A bar of the last run's results, failures first. Hover over or focus the bar to see how many passed, failed, were Unable to Verify, did not run, or were skipped. Since December 9, 2026, a scenario whose result never reached Rook counts as not run when the run ends, for every CLI version, so the row no longer shows a pass with results missing. |
+
+Tools and pass rate are no longer shown on the row. Open the agent's Summary for its tools, and its runs for results.
 
 The example has five features and two scenarios, but only one run. Open **support-triage-agent** to see the agent's six tabs. Its Summary heading uses the display name **triage-service**; the card and breadcrumb use the local ID. Those labels refer to the same agent.
 
@@ -354,7 +357,7 @@ The **Definition** panel contains the feature, class, category, criterion count,
 
 #### Optional Sections {#scenario-details-optional-sections}
 
-A scenario can also record **Exercises tools**. One synced before 0.1.30 can also show **Preconditions**, **Forbidden** behavior, and **MCP expectations**, which a <code>rook.scenario.v1</code> scenario expresses as criteria and their proofs. Excluded scenarios show their exclusion reason. Adversarial scenarios show **Attack intent**: the attack, its delivery, the attacker's objective, the target control, and the OWASP and MITRE ATLAS references. These sections appear only when present in the definition; their absence in the screenshot is expected for this fixture.
+A scenario can also record **Exercises tools**. One synced before 0.1.30 can also show **Preconditions**, **Forbidden** behavior, and **MCP expectations**, which a rook.scenario.v1 scenario expresses as criteria and their proofs. Excluded scenarios show their exclusion reason. Adversarial scenarios show **Attack intent**: the attack, its delivery, the attacker's objective, the target control, and the OWASP and MITRE ATLAS references. These sections appear only when present in the definition; their absence in the screenshot is expected for this fixture.
 
 MCP expectations describe what should happen. If the invocation cannot observe the actual MCP calls, that expectation is not automatically verified. See [MCP Servers](/support/docs/agent-assurance-mcp/) and [Results and Evidence](/support/docs/agent-assurance-results-and-evidence/) for handling verification gaps.
 

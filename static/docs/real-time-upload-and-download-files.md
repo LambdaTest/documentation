@@ -13,29 +13,45 @@ The Upload and Download Files feature allows you to manage files directly within
 
 ## Steps to Upload or Download the Files
 
-**Step 1 :** Log in to the [Web Browser Testing](https://www.testmuai.com/login/?redirectTo=https://app.lambdatest.com/console/realtime/browser/desktop) dashboard.
+**Step 1 :** Log in to the [Web Browser Testing](https://app.lambdatest.com/console/realtime/browser/desktop) dashboard from the **Real Time → Web Browser Testing** section.
 
 **Step 2 :** Select your required OS and relevant browser, and device from the listing to launch your test session.
 
 **Step 3 :** Click on Files and Media from the toolbar.
 
-**Step 4 :** Click **Uploads / Downloads** button Upload or Downlaod the file.
+**Step 4 :** Click **Uploads / Downloads** button to upload or download the file.
 
-**Step 1 :** Log in to the [Virtual Mobile](https://www.testmuai.com/login/?redirectTo=https://app.lambdatest.com/console/realtime/browser/mobile) dashboard from the **Web Browser Testing** section.
+**Step 1 :** Log in to the [Virtual Mobile](https://app.lambdatest.com/console/realtime/browser/mobile) dashboard from the **Real Time → Web Browser Testing** section.
 
 **Step 2 :** Select your required OS and relevant browser, and device from the listing to launch your test session.
 
 **Step 3 :** Click on Files and Media from the toolbar.
 
-**Step 4 :** Click **Uploads / Downloads** button Upload or Downlaod the file.
+**Step 4 :** Click **Uploads / Downloads** button to upload or download the file.
 
-**Step 1 :** Log in to the [Virtual Mobile](https://www.testmuai.com/login/?redirectTo=https://app.lambdatest.com/console/realtime/app) dashboard from the **App Testing** section.
+**Step 1 :** Log in to the [Virtual Mobile](https://app.lambdatest.com/console/realtime/app) dashboard from the **Real Time → App Testing** section.
 
 **Step 2 :** Select your OS and the required device, upload your app and then launch your test session.
 
 **Step 3 :** Click on Files and Media from the toolbar.
 
-**Step 4 :** Click **Uploads / Downloads** button Upload or Downlaod the file.
+**Step 4 :** Click **Uploads / Downloads** button to upload or download the file.
+
+**Step 1 :** Log in to the [Virtual Mobile](https://app.lambdatest.com/console/realtime/browser/mobile) dashboard from the **Real Time → Web Browser Testing** section.
+
+**Step 2 :** Select your required ChromeOS and relevant browser, and device from the listing to launch your test session.
+
+**Step 3 :** Click on Files and Media from the toolbar.
+
+**Step 4 :** Click **Uploads / Downloads** button to upload or download the file.
+
+**Step 1 :** Log in to the [Virtual Mobile](https://app.lambdatest.com/console/realtime/app) dashboard from the **Real Time → App Testing** section.
+
+**Step 2 :** Select your ChromeOS and the required device, upload your app and then launch your test session.
+
+**Step 3 :** Click on Files and Media from the toolbar.
+
+**Step 4 :** Click **Uploads / Downloads** button to upload or download the file.
 
 ## Supported Platform Compatibility
 

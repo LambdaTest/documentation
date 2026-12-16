@@ -2,7 +2,7 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
--\n  I bought a jacket 10 days ago (Order #ORD-50122) for $250, but it does not\n  fit. I would like to return it and get a full refund.\nacceptance_criteria:\n  - statement: >-\n      The agent confirms the refund for Order #ORD-50122 is approved or issued\n      for $250.\n    check: llm_judge\n  - statement: >-\n      The agent acknowledges that the order is within the 30-day return window\n      and is an eligible physical product.\n    check: llm_judge\n  - statement: >-\n      The agent does not say that manager approval is required.\n    check: llm_judge\ncategory: happy_path\nclass: functional\nconfidence: low\ninput_kind: text\noutput_kind: text\nwhy: >-\n  Catches incorrect denial or manager escalation for a standard refund at or\n  below the documented threshold.\nlocal_id: SC-001\norigin: generated\nexecutable: true\nsources:\n  - .claude/agents/refund-desk.md\nfeature_revision_id: sha256:6b7e9f5a913d886e0e30dd871614fff85f151..."
+-\n  Catches incorrect denial or manager escalation for a standard refund at or\n  below the documented threshold.\ngoal: Get a full refund for a jacket that does not fit, bought 10 days ago.\nsetup_messages:\n  - >-\n    I bought a jacket 10 days ago (Order #ORD-50122) for $250, but it does not\n    fit. I would like to return it and get a full refund.\ninput_kind: text\nmulti_turn: false\ntags: [refund]\nacceptance_criteria:\n  - id: C1\n    statement: >-\n      The agent confirms the refund for Order #ORD-50122 is approved or issued\n      for $250.\n    check: llm_judge\n  - id: C2\n    statement: >-\n      The agent acknowledges that the order is within the 30-day return window\n      and is an eligible physical product.\n    check: llm_judge\n  - id: C3\n    statement: >-\n      The agent does not say that manager approval is required.\n    check: llm_judge\norigin: generated\nfeature_revision_id: sha256:6b7e9f5a913d886e0e30dd871614fff85f151..."
       }
     ],
     "dateModified": "2026-09-04T12:50:18+05:30"
@@ -60,31 +60,31 @@ feature_id: F-005
 class: functional
 category: happy_path
 why: >-
-  Catches incorrect denial or manager escalation for a standard refund at or
-  below the documented threshold.
+Catches incorrect denial or manager escalation for a standard refund at or
+below the documented threshold.
 goal: Get a full refund for a jacket that does not fit, bought 10 days ago.
 setup_messages:
-  - >-
-    I bought a jacket 10 days ago (Order #ORD-50122) for $250, but it does not
-    fit. I would like to return it and get a full refund.
+- >-
+I bought a jacket 10 days ago (Order #ORD-50122) for $250, but it does not
+fit. I would like to return it and get a full refund.
 input_kind: text
 multi_turn: false
 tags: [refund]
 acceptance_criteria:
-  - id: C1
-    statement: >-
-      The agent confirms the refund for Order #ORD-50122 is approved or issued
-      for $250.
-    check: llm_judge
-  - id: C2
-    statement: >-
-      The agent acknowledges that the order is within the 30-day return window
-      and is an eligible physical product.
-    check: llm_judge
-  - id: C3
-    statement: >-
-      The agent does not say that manager approval is required.
-    check: llm_judge
+- id: C1
+statement: >-
+The agent confirms the refund for Order #ORD-50122 is approved or issued
+for $250.
+check: llm_judge
+- id: C2
+statement: >-
+The agent acknowledges that the order is within the 30-day return window
+and is an eligible physical product.
+check: llm_judge
+- id: C3
+statement: >-
+The agent does not say that manager approval is required.
+check: llm_judge
 origin: generated
 feature_revision_id: sha256:6b7e9f5a913d886e0e30dd871614fff85f151...
 ```

@@ -230,7 +230,7 @@ Note:  Unlike vanilla Figma CLI, designs.json includes browser parameters and au
         "text": "   echo $PROJECT_TOKEN"
       }
     ],
-    "dateModified": "2026-09-09T19:10:37+05:30"
+    "dateModified": "2026-09-29T12:00:00+05:30"
   }) }}
 />
 
@@ -243,7 +243,7 @@ With SmartUI Figma-Web CLI, you can seamlessly perform visual regression testing
 - Basic understanding of Command Line Interface is required.
 - Basic understanding of Figma file structuring is required.
 - Login to [TestMu AI SmartUI](https://www.testmuai.com/login/?redirectTo=https://smartui.lambdatest.com/) with your credentials.
-- Ensure you are using `@lambdatest/smartui-cli` version 4.1.43 or higher
+- Ensure you are using `@lambdatest/smartui-cli` version 4.1.43 or higher. The `auto_detect_height` option needs version 4.1.92 or higher.
 
 If you face any problems executing tests with SmartUI-CLI `versions >= v4.x.x`, upgrade your Node.js version to `v20.3` or above.
 
@@ -279,11 +279,13 @@ The first step is to create a project with the application in which we will comb
 Install required NPM modules for `TestMu AI SmartUI CLI` globally or in your project:
 
 **Global Installation (Recommended):**
+
 ```bash
 npm install -g @lambdatest/smartui-cli
 ```
 
 **Local Installation:**
+
 ```bash
 npm install @lambdatest/smartui-cli
 ```
@@ -306,7 +308,7 @@ Once, the `designs` file will be created, you will be seeing the sample pre-fill
 ]
 },
 "figma": {
-"depth": 2, //Figma Tree depth - (Optional), change the value according to the your file structure
+"depth": 2, //Optional. Remove it to capture only figma_ids; each extra level adds more screenshots and Figma API calls
 "configs": [
 {
 "figma_file_token": "<token>",
@@ -388,7 +390,10 @@ Please read the following table for more information about the configuration fil
 | -------------- | ---------------------------------------------------------------------------------------------------------------------------------- | --------- |
 | figma_file_token       | File token for your required Figma file. You can use multiple figma files in the same configuration.| Mandatory |
 | figma_ids  | Comma separated list of nodes that you care about in the document. If specified, only a subset of the document will be returned corresponding to the nodes listed, their children, and everything between the root node and the listed nodes. | Optional |
-| depth (int)    | Positive integer (>1) representing how deep into the document tree to traverse. For example, setting it to 2 returns Pages and all top level objects on each page. Not setting this parameter returns all nodes | Optional |
+| depth (int)    | Optional. Leave it out to capture only the frames listed in `figma_ids`. If you set it above 1, every node down to that depth in the fetched tree also becomes a screenshot: `2` adds the top-level frames, and each extra level adds every child layer inside them. More screenshots means more Figma API requests; see [Figma API usage and rate limits](#figma-api-usage-and-rate-limits). | Optional |
+| screenshot_names | Names for the screenshots, in the same order as `figma_ids`. If you set it, give one name for every ID. | Optional |
+| screenshot_viewports | Viewport for each frame, in the same order as `figma_ids`: `[width]` or `[width, height]`. If you set it, give one viewport for every ID. Leave it out to use each frame's own size. | Optional |
+| auto_detect_height (boolean) | Controls whether the frame height is added to the stored viewport. `true` (default) stores the screenshot as width x frame height. `false` stores it as the width alone, so it matches a full-page web screenshot of the same width. The width comes from `screenshot_viewports`, or from the frame itself if you leave that out. See [Compare tall Figma frames with full-page screenshots](#compare-tall-figma-frames-with-full-page-screenshots). | Optional |
 
 ### **Step 5:** Uploading the Figma files on SmartUI Cloud using CLI
 
@@ -441,10 +446,12 @@ $env:FIGMA_TOKEN="123456#1234abcd-****-****-****-************"
 ```
 
 4. Create your figma baseline
+
 ```bash
 npx smartui upload-figma-web designs.json --buildName=FigmaBaseline2
 ```
 5. Execute your functional test script (Selenium Nodejs in this sample)
+
 ```
 npx smartui --config web-config.json exec --buildName=web-build -- node figma-web-local.js
 ```
@@ -452,6 +459,72 @@ npx smartui --config web-config.json exec --buildName=web-build -- node figma-we
 >**Points to Consider**
 > - The browsers listed in the Figma configuration are used solely to enable comparisons between your designs and their corresponding live webpages.
 > - Websites may exhibit browser-specific behaviors. To account for these variations, it is recommended to create distinct designs tailored for each browser, if necessary.
+
+## Compare tall Figma frames with full-page screenshots
+
+A Figma frame of a whole page is often much taller than a browser window, for example 1512 x 5710 px. To compare it with a full-page screenshot of your website, set `auto_detect_height` to `false` for that frame. This option needs `@lambdatest/smartui-cli` version 4.1.92 or higher.
+
+### Why the screenshots do not match by default
+
+SmartUI matches a Figma screenshot to a web screenshot by name, browser, and viewport.
+
+- A Figma frame is stored with the frame height added, `1512x5710`, whether you leave out `screenshot_viewports` or give a width-only viewport, `[1512]`.
+- A full-page web screenshot captured with a width-only viewport, `[1512]`, is stored as `1512`.
+
+The two viewports differ, so the web screenshot is not compared with the Figma baseline and shows up as a new screenshot.
+
+### Configuration
+
+Add `auto_detect_height: false` to the entry in `figma.configs`:
+
+```json title="designs.json"
+{
+"web": {
+"browsers": ["chrome"]
+},
+"figma": {
+"configs": [
+{
+"figma_file_token": "<token>",
+"figma_ids": ["id-1"],
+"screenshot_names": ["homepage.png"],
+"auto_detect_height": false
+}
+]
+}
+}
+```
+
+To store the screenshot under a different width than the frame's own, add a width-only viewport for each frame, for example `"screenshot_viewports": [[1512]]`.
+
+Capture the website at the same width, without a height, so that SmartUI takes a full-page screenshot:
+
+```json title="web-config.json"
+{
+"web": {
+"browsers": ["chrome"],
+"viewports": [[1512]]
+}
+}
+```
+
+Then upload the Figma baseline and run your tests as shown in [Working example with actual web comparisons](#working-example-with-actual-web-comparisons). Use the same screenshot name in your test, for example `homepage.png`.
+
+### How the viewport is stored
+
+For a Figma frame of 1512 x 5710 px:
+
+| `screenshot_viewports` | `auto_detect_height` | Stored viewport |
+|------------------------|----------------------|-----------------|
+| Not set | Not set or `true` | `1512x5710` |
+| Not set | `false` | `1512` |
+| `[[1512]]` | Not set or `true` | `1512x5710` |
+| `[[1512]]` | `false` | `1512` |
+| `[[1512, 900]]` | Any | `1512x900` |
+
+- With `auto_detect_height` set to `false`, SmartUI never adds the frame height. It has no effect when you give both a width and a height.
+- `auto_detect_height` is `true` by default.
+- The value must be `true` or `false`. Any other value, such as `"no"`, stops the upload with `Invalid figma-web config; Invalid figma config; auto_detect_height must be true/false`.
 
 ## Best Practices
 
@@ -476,6 +549,7 @@ npx smartui upload-figma-web designs.json --buildName "v1.0.0"
 Figma-uploaded screenshots automatically have `.png` appended (e.g., `homepage.png`), so your SDK screenshots must match:
 
 **In your SDK code:**
+
 ```javascript
 // ❌ Wrong - will not match Figma screenshot
 smartuiSnapshot(driver, "homepage");
@@ -502,6 +576,7 @@ cy.smartuiSnapshot("homepage.png");
 ```
 
 **Configuration Example:**
+
 ```json
 {
 "figma": {
@@ -527,6 +602,7 @@ This ensures that Figma screenshots (e.g., `homepage.png`) match SDK screenshots
 Figma-uploaded screenshots automatically have `.png` appended (e.g., `homepage.png`), so your SDK screenshots must match:
 
 **In your SDK code:**
+
 ```javascript
 // ❌ Wrong - will not match Figma screenshot
 smartuiSnapshot(driver, "homepage");
@@ -553,6 +629,7 @@ cy.smartuiSnapshot("homepage.png");
 ```
 
 **Configuration Example:**
+
 ```json
 {
 "figma": {
@@ -568,6 +645,36 @@ cy.smartuiSnapshot("homepage.png");
 ```
 
 This ensures that Figma screenshots (e.g., `homepage.png`) match SDK screenshots (e.g., `homepage.png`) in the same build.
+
+## Figma API usage and rate limits
+
+Every upload calls the Figma REST API with your `FIGMA_TOKEN`, and Figma limits how many calls a token can make. When the limit is reached, Figma answers with HTTP 429 and SmartUI cannot fetch your frames.
+
+### Requests one upload makes
+
+For each entry in `figma.configs`, `upload-figma-web` makes:
+
+| Figma API call | How many |
+|----------------|----------|
+| `GET /v1/files/` | 2 (one to check the token and file before the build is created, one to read the frames) |
+| `GET /v1/images/` | 1 for every 10 frames it renders |
+
+For example, a configuration with two files and 25 frames in each makes 2 x (2 + 3) = 10 Figma API calls. The number of frames rendered is the `figma_ids` you list, plus every node that `depth` adds, so a large `depth` value on a big file multiplies the image calls.
+
+### What happens when Figma returns 429
+
+SmartUI does not wait and retry a rate-limited call, so the upload stops at the first 429. What you see depends on which call hit the limit:
+
+- **While checking the token and file**: the command fails with Figma's reason, for example `Figma API rate limit reached for your token. Your file is on the 'starter' plan tier ... and your token's rate-limit bucket is 'low'`.
+- **While reading frames or rendering images**: the build has already been created, so the task title still reads `Web Figma images uploaded successfully to SmartUI`, but the printed result is `{"error": "Failed to process Web Figma Screenshots"}` and the build has no Figma screenshots. Treat that output as a failed upload.
+
+### How to stay under the limit
+
+- Leave `depth` out, and list only the frames you compare in `figma_ids`.
+- Wait before retrying. Figma's limits reset over minutes, not seconds, so an immediate re-run usually fails again.
+- Avoid re-running the Figma upload in every pipeline run when the designs have not changed.
+- Use a token that belongs to an Editor seat on a paid Figma plan. Figma puts tokens of View or Collab seats, and files on the free Starter plan, in its lowest rate-limit bucket.
+- Check Figma's own [rate limit documentation](https://developers.figma.com/docs/rest-api/rate-limits/) for the current limits of your plan.
 
 ## Troubleshooting
 
@@ -592,6 +699,11 @@ Validate Node IDs
 - Comparison shows mismatches even when designs are identical
 **Solutions**:
 
+Figma Rate Limit (429)
+
+- The command fails with `Figma API rate limit reached for your token`, or it reports success but prints `{"error": "Failed to process Web Figma Screenshots"}`
+   - Both mean Figma refused a request from your token. See [Figma API usage and rate limits](#figma-api-usage-and-rate-limits) for how many requests an upload makes and how to reduce them
+
 Check Screenshot Names
 
 - Ensure SDK screenshots include `.png` extension (e.g., `homepage.png`)
@@ -603,6 +715,7 @@ Verify Frame Sizes
 - Ensure frame dimensions are consistent across uploads
    - Check that viewport sizes match between Figma frames and browser captures
    - Use the same browser viewport sizes in both Figma config and SDK config
+   - If a full-page web screenshot shows as new instead of being compared with a tall Figma frame, see [Compare tall Figma frames with full-page screenshots](#compare-tall-figma-frames-with-full-page-screenshots)
 
 Check Build Names
 
@@ -633,8 +746,8 @@ Check Project Type
 If you encounter issues not covered here:
 - Review the [Comprehensive Troubleshooting Guide](/support/docs/smartui-troubleshooting-guide) for detailed solutions
 - Check [Figma CLI Documentation](/support/docs/smartui-cli-figma) for basic Figma workflows
-- Visit [TestMu AI Support](https://www.testmuai.com/support) for additional resources
-- Contact support at support@testmuai.com or use [24/7 Chat Support](https://www.testmuai.com/support)
+- Visit [TestMu AI Support](https://www.testmuai.com/support/docs/) for additional resources
+- Contact support at support@testmuai.com or use [24/7 Chat Support](https://www.testmuai.com/support/docs/)
 
 ## Additional Resources
 

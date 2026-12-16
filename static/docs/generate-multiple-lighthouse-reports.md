@@ -1,4 +1,4 @@
-# Generating Multiple Lighthouse Reports Using Lambda Hooks
+# How to Generate Lighthouse Reports in Selenium on TestMu AI
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
@@ -32,7 +32,7 @@ Execute the hook multiple times with different URLs to generate reports for each
 }
 ```
 
-- Lighthouse reports for all hooks executed are visible on the TestMu AI Web Automation Dashboard under the **Performance** tab.
+- Lighthouse reports for all hooks executed are visible on the TestMu AI Web Automation Dashboard under the **Performance** tab. To learn how to use Lambda Hooks for other test operations, refer to the complete hooks reference.
 
 ## View Lighthouse Performance Metrics
 

@@ -20,7 +20,7 @@ By the end of this topic, you will know:
 
 ## Prerequisites for Getting Started
 
-Before you can start performing App automation using Katalon Studio with LambdaTest, you would need to follow these steps:
+Before you can start performing App automation using Katalon Studio with TestMu AI, you would need to follow these steps:
 
 - You will need a TestMu AI username and access key. To obtain your access credentials, [purchase a plan](https://billing.lambdatest.com/billing/plans) or access the [automation dashboard](https://www.testmuai.com/login/?redirectTo=https://appautomation.lambdatest.com/).
 - [Katalon Studio](https://katalon.com/)
@@ -67,6 +67,7 @@ For the rest of the details, quickly head over to [Capabilities Generator](https
 Add in all the [Desired Capabilities](https://www.testmuai.com/capabilities-generator/) as shown below, then click Apply and Close.
 
 **Mandatory Capabilities:**
+
 ```java
 "platformName", "android";
 "deviceName", "Pixel 6";

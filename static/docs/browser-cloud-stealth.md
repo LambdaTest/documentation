@@ -1,4 +1,4 @@
-# Avoid Bot Detection with Stealth Mode
+# Configure Stealth Mode in Browser Cloud
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
@@ -17,9 +17,9 @@ detectable fingerprints that these systems check for:
 - Identical user-agent strings across all sessions
 - Inhuman interaction speeds - instant clicks, perfectly uniform typing
 
-Stealth mode in the TestMu AI Browser SDK removes or fakes these fingerprints, so
-the cloud browser is indistinguishable from a regular human user's Chrome
-session.
+Stealth mode in the TestMu AI Browser SDK changes these values. It does not guarantee
+that a site treats the session as a person's: some sites still detect automation. Use it
+on sites you own or have permission to automate.
 
 ## Enabling Stealth
 
@@ -49,10 +49,9 @@ lambdatestOptions: { ... }
 
 ## What Gets Patched
 
-The specific evasions depend on which adapter you're using.
+The specific patches depend on which adapter you're using.
 
-**Puppeteer** uses `puppeteer-extra` with the stealth plugin. This is the most
-comprehensive stealth solution available, patching:
+**Puppeteer** uses `puppeteer-extra` with its stealth plugin, which patches:
 
 - `navigator.webdriver` (set to `undefined`)
 - Chrome runtime objects
@@ -61,13 +60,13 @@ comprehensive stealth solution available, patching:
 - Language and platform strings
 - iframe contentWindow access
 - Console.debug behavior
-- And approximately 15 more evasions
+- About 15 more browser properties
 
 **Playwright** uses custom scripts injected via `page.addInitScript()`. These
-scripts run **before** any page JavaScript executes, so detection scripts
-cannot observe the original values:
+scripts run **before** any page JavaScript executes, so the page reads the
+patched values from the start:
 
-| Evasion | What It Does |
+| Patch | What It Does |
 |---------|----------------|
 | `navigator.webdriver = false` | Hides the automation flag |
 | Fake `chrome.runtime` | Makes it look like Chrome extensions are present |
@@ -77,7 +76,7 @@ cannot observe the original values:
 | WebGL spoofing | Reports "Intel Inc." / "Intel Iris OpenGL Engine" as GPU |
 
 > **Selenium** does not support stealth mode. Use Puppeteer or Playwright if
-> your agent needs anti-detection.
+> you need these patches.
 
 ## User-Agent Randomization
 
@@ -138,6 +137,10 @@ comparison:
 
 Screenshots are saved to `test-output/`. Stealth ON shows green checks; stealth
 OFF shows red failures.
+
+For what these checks look for and a CI-ready script, see [what browser fingerprinting checks](https://www.testmuai.com/blog/browser-fingerprinting/).
+
+To compare Browser Cloud Stealth Mode with the open-source packages, see the [Playwright stealth setup guide](https://www.testmuai.com/blog/playwright-stealth/). For Patchright, the drop-in Playwright fork that hides common automation leaks, read [Patchright setup and limits](https://www.testmuai.com/blog/patchright/).
 
 ## How Stealth Works
 

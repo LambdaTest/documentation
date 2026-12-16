@@ -84,7 +84,7 @@ Useful run controls include:
 - --only, --class, --category, and --tag for deterministic selection.
 - --profile to override the active profile for one run.
 - --name to label the run.
-- --concurrency 1..8 to control simultaneous target calls; the default is one unless the planner proposes another value.
+- --concurrency 1..8 to control simultaneous target calls. Without it, the profile's concurrency applies, then the planner's proposal, otherwise one.
 - --local (named --test before 0.1.29) to run the current dirty tree on this machine without adding the run to the shared project timeline; only its totals are recorded upstream.
 - --phases prepare,open,execute,close to stop before delayed evidence collection, then --run &lt;run-id&gt; --phases collect,judge to continue that run in place.
 - --skip to omit a phase suffix when a verdict or collected evidence is intentionally not needed yet.
