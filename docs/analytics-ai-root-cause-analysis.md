@@ -181,12 +181,6 @@ AI Root Cause Analysis (AI RCA) in <BrandName /> Analytics uses advanced AI-powe
 **Custom RCA Categories** and **Special Instructions** configured in Organization Settings apply to both Automatic and Manual RCA generation. This ensures consistent categorization and analysis context across all RCA results.
 :::
 
-## Service Quotas
-
-Every organization starts with automatic RCA for up to **300 failed tests per hour**. You can analyze any other failed test on demand with **Generate RCA**.
-
-As your test volume grows, we grow with you. [Contact support](mailto:support@testmuai.com) and we'll raise your hourly quota, no questions asked.
-
 ## Generate RCA Manually
 
 You can manually generate RCA for any failed test from the **Test Manager** or **HyperExecute** dashboards.
@@ -463,7 +457,7 @@ Provide context or specific guidance for the AI to consider during analysis:
 - **Verify test failures**: AI RCA requires actual test failures to analyze
 - **Review configuration**: Confirm AI RCA is enabled in organization settings
 - **Check permissions**: Ensure you have access to Analytics and Test Intelligence features
-- **Running high-volume test runs?** Your organization may have used its hourly automatic RCA [quota](#service-quotas). Use **Generate RCA** on any remaining failure, or contact support to increase your quota
+- **Running high-volume test runs?** Automatic RCA covers up to 300 failed tests per organization each hour. Use **Generate RCA** on any remaining failure, or contact support and we'll raise it for your organization
 
 </details>
 
