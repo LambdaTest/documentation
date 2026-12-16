@@ -74,7 +74,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "https://www.youtube.com/@TestMuAI"
       ]
     },
-    "dateModified": "2026-12-14T17:00:00+05:30"
+    "dateModified": "2026-12-16T17:00:00+05:30"
   }) }}
 />
 
@@ -93,6 +93,10 @@ Expiry matters most for your **baseline**. If the screenshots in your baseline b
 - **Expiry dates are in UTC.** The recovery deadline in the build banner is shown in your local time zone.
 
 ## See which baseline is about to expire
+
+:::info
+The expiry labels, the banner, the **Baseline Expiry** filter and the **Retain Build** and **Recover Build** buttons are shown only when Screenshot Retention is enabled for your organization. If you do not see them, contact <BrandName /> support.
+:::
 
 ### On the Builds page
 
@@ -120,7 +124,7 @@ After the recovery period has passed:
 
 **Manage Retention** opens the organization setting described in [Set retention for your organization](#set-retention-for-your-organization).
 
-In the screenshot list of the baseline build, and of builds compared against it, each screenshot whose baseline is about to expire or has expired shows a warning icon. To list only those screenshots, open **Screenshot Filters**, select **Baseline Expiry**, and choose **Expiring soon** or **Expired**.
+In the screenshot list of the baseline build, and of builds compared against it, each screenshot whose baseline is about to expire or has expired shows a warning icon. To list only those screenshots, open **Screenshot Filters**, select **Baseline Expiry**, and choose **Expiring soon** or **Expired**. The **Baseline Expiry** filter is not available for PDFs.
 
 ### On the comparison page
 
@@ -139,7 +143,7 @@ You have three options.
 | Option | What it does |
 |---|---|
 | **Mark a recent build as baseline** | Your newer build becomes the baseline, so comparisons use fresh screenshots. See [Baseline Management](/support/docs/smartui-baseline-management/#mark-as-baseline). |
-| **Retain Build** | Restarts the 365 day period for the baseline screenshots that are about to expire. Requires permission to update builds in the project. |
+| **Retain Build** | Restarts the 365 day period for the baseline screenshots that are about to expire. In organizations that use role-based access control, it requires permission to update builds in the project. |
 | **Auto Extend Baseline Expiry timer by 365 days** | Renews the current baseline of every project in your organization before it expires. Set by an organization admin. |
 
 ### Retain a baseline build
@@ -163,12 +167,15 @@ Recovery is possible for **30 days after a screenshot expires**. The banner show
 
 - **Within the 30 days:** select **Recover Build**. The steps and conditions are the same as for **Retain Build**.
 - **After the 30 days:** the image is deleted permanently. The banner says the screenshots can no longer be recovered and **Recover Build** is not shown. Mark a recent build as baseline instead.
-- **Builds with screenshots of different ages:** a build's recovery deadline is that of its most recently expired screenshot. **Recover Build** restores the screenshots that are still within their 30 days and tells you how many expired more than 30 days ago and could not be recovered.
+- **Builds with screenshots of different ages:** the deadline in the banner is 30 days after the latest expiry date among the build's screenshots that expire within 30 days or have already expired. Screenshots that expired earlier pass their own 30 days before that date. **Recover Build** restores the screenshots that are still within their 30 days and tells you how many expired more than 30 days ago and could not be recovered.
 
 If SmartUI cannot find the image of a screenshot it tried to recover, it shows how many screenshots could not be recovered. Mark a recent build as baseline to replace them.
 
 :::note
-Only one operation can run on a build at a time. If you approve, move or rerun screenshots in the same build while it is being retained, SmartUI asks you to wait for the running operation to finish.
+Only one operation can run on a build at a time.
+
+- If you approve, move or rerun screenshots in a build while it is being retained, SmartUI shows "Build processing is already in progress for this build. Please wait for it to complete."
+- If you select **Retain Build** or **Recover Build** while another operation is running on the build, SmartUI shows "Another operation is already running on this build".
 :::
 
 ## Set retention for your organization
@@ -211,14 +218,14 @@ When it is on, SmartUI checks every day and renews the current baseline build of
 When expiry alerts are on, SmartUI checks every day at 02:30 UTC for baseline builds that are about to expire.
 
 - **When:** a build is alerted once when it enters the **Warn users before expiry** window, and once more when it is 1 day from expiry.
-- **What:** one message per project that lists the baseline builds about to expire, with the branch and the number of screenshots in each build, and the expiry date.
-- **Which builds:** only the current baseline build of each project, and only before it expires. No alert is sent after a build has expired.
+- **What:** one message per project. It gives the number of approved baseline screenshots that are about to expire and the expiry date, and names the baseline build with its branch. The count covers only the approved screenshots inside the alert window, not every screenshot in the build.
+- **Which builds:** only the current baseline build of each project. Alerts cover screenshots that have not expired yet. A build whose screenshots have all expired gets no alert. A build that has partly expired is still alerted for its remaining screenshots.
 
 ### Email
 
-The email subject reads **SmartUI baselines in &lt;project name&gt; expire in N days**. It is sent to the **approvers of the project**, from `no-reply-reports@lambdatest.com`.
+The email subject reads **SmartUI baselines in &lt;project name&gt; expire in N days** (or **in 1 day**). It is sent to the **approvers of the project**, from `no-reply-reports@lambdatest.com`.
 
-<img loading="lazy" src={require('../assets/images/smart-visual-testing/screenshot-retention/expiry-alert-email.png').default} alt="Baseline Screenshots Expiring email listing the number of baseline screenshots that will expire, the expiry date, and the baseline build with its branch and screenshot count" width="900" height="349" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/smart-visual-testing/screenshot-retention/expiry-alert-email.png').default} alt="Expiry alert email with the heading Baseline Screenshots Expiring, listing the number of baseline screenshots that will expire, the expiry date, and the baseline build with its branch and screenshot count" width="900" height="349" className="doc_img"/>
 
 Select **View Project** in the email to open the project and retain the build or mark a newer build as baseline.
 
@@ -238,10 +245,11 @@ The Slack message has the same content as the email. It is posted to the channel
 | Message or symptom | What it means | What to do |
 |---|---|---|
 | **Manage Retention** opens a page that is not found | Screenshot Retention is not yet enabled for your organization. | Contact <BrandName /> support. |
-| **This build is already retained** | The build was retained recently. | No action is needed. |
-| **Another operation is already running on this build** | Another retain, approve, move or rerun is in progress on the build. | Wait for it to finish, then try again. |
+| **This build is already retained** | A retain that was already running on the build finished just as you selected **Retain Build** or **Recover Build**. | No action is needed. |
+| **Another operation is already running on this build** | You selected **Retain Build** or **Recover Build** while another retain, approve, move or rerun was in progress on the build. | Wait for it to finish, then try again. |
+| **Build processing is already in progress for this build. Please wait for it to complete.** | You approved, moved or reran screenshots while the build was being retained. | Wait for the retain to finish, then try again. |
 | **N screenshots expired more than 30 days ago and can no longer be recovered** | Those screenshots are past the 30 day recovery period. Screenshots still inside it are recovered. | Mark a recent build as baseline to replace the screenshots that were not recovered. |
 | **N screenshots could not be recovered because the image no longer exists** | SmartUI could not find the image for those screenshots. | Mark a recent build as baseline to replace them. |
-| The banner has no **Recover Build** button | The build expired more than 30 days ago, or you do not have permission to update builds in the project. | Mark a recent build as baseline. |
-| **Could not retain this build** | The build is not the current baseline, or none of its screenshots expire within 30 days. | Retain is available only for the current baseline when it is close to expiry. |
+| The banner has no **Recover Build** or **Retain Build** button | For **Recover Build**, the build expired more than 30 days ago. For both buttons, your organization uses role-based access control and you do not have permission to update builds in the project. | Mark a recent build as baseline, or ask an admin for permission to update builds. |
+| **Could not retain this build** | SmartUI could not start the retain. Common causes: the build is no longer the current baseline, none of its screenshots expire within 30 days (for example, it was retained a moment ago), or a temporary error. | Reload the page. If the expiry banner is still shown, try again. If it keeps failing, contact <BrandName /> support. |
 | No alert arrived | Alerts are off, **Auto Extend** is on, the build is not the current baseline, or the build has already expired. For email, you must be a project approver. For Slack, the project must have Slack alerts on. | Check the settings in **Org Product Preferences** and the project settings. |
