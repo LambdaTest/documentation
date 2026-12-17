@@ -145,7 +145,7 @@ When the iOS checks pass, setup is complete. To use a simulator in a run, pass `
   <Tab title="Android Emulator">
 
 <Note>
-The values on this page, API 35 and the Pixel device profile, are working examples, not the full list of supported Android API levels and device profiles. Confirm that a specific one is officially supported before you depend on it.
+The values on this page, API 35 and the `medium_phone` and Pixel device profiles, are working examples, not the full list of supported Android API levels and device profiles. Confirm that a specific one is officially supported before you depend on it.
 </Note>
 
 <Warning>
@@ -156,19 +156,35 @@ On Apple Silicon, always use an **`arm64-v8a`** system image. The x86 and x86_64
 
 Kane CLI does not ship an Android SDK, emulator, or system image. Install **Android Studio**, which bundles the Android SDK, the emulator, the system image manager, and the Device Manager. Download it from the Android developer site and run the first-launch setup wizard, which installs the SDK and `platform-tools`.
 
-If you prefer a headless setup, install the command line SDK tools and use `sdkmanager` and `avdmanager` directly.
+If you prefer a headless setup, install Google's [Android CLI](https://developer.android.com/tools/agents/android-cli), then use `android sdk install` and `android emulator create` directly.
 
 #### Step 2: Install an arm64 System Image
 
-Install a system image with the **`arm64-v8a`** ABI. In the Android Studio SDK Manager, tick an API level image whose ABI is `arm64-v8a`. From the command line:
+Install a system image with the **`arm64-v8a`** ABI. In the Android Studio SDK Manager, tick an API level image whose ABI is `arm64-v8a`. From the command line, use [`android sdk install`](https://developer.android.com/tools/agents/android-cli/commands/sdk_install) from Android CLI:
 
 ```bash
-sdkmanager "system-images;android-35;google_apis;arm64-v8a"
+android sdk install "system-images/android-35/google_apis/arm64-v8a"
 ```
+
+The older `sdkmanager` command takes the same package name with semicolons in place of slashes, but Google has [deprecated it](https://developer.android.com/tools/sdkmanager).
 
 #### Step 3: Create a Virtual Device (AVD)
 
-Kane CLI runs against an Android Virtual Device (AVD) that already exists. It does not create one for you, so create an AVD from the image you installed. In Android Studio, use **Device Manager → Create Device** and pick the arm64 image. From the command line:
+Kane CLI runs against an Android Virtual Device (AVD) that already exists. It does not create one for you. In Android Studio, use **Device Manager → Create Device** and pick the arm64 image you installed. From the command line, use [`android emulator create`](https://developer.android.com/tools/agents/android-cli/commands/emulator_create) from Google's Android CLI:
+
+```bash
+android emulator create --list-profiles   # the device profiles you can use
+android emulator create medium_phone      # creates an AVD from the medium_phone profile
+android emulator list                     # shows the name of each AVD
+```
+
+The command takes a device profile and has no option for the system image, so check which image the AVD uses. On Apple Silicon the path must contain `arm64-v8a`:
+
+```bash
+grep image.sysdir ~/.android/avd/medium_phone.avd/config.ini
+```
+
+If the path names another architecture, create the AVD in Device Manager, where you pick the image. Without Android Studio, the older `avdmanager` command also takes an exact image, but Google has [deprecated it](https://developer.android.com/tools/avdmanager). It comes with the SDK command-line tools, which `android sdk install cmdline-tools/latest` adds:
 
 ```bash
 avdmanager create avd -n kane_pixel \
