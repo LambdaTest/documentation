@@ -20,7 +20,7 @@ canonical: https://www.testmuai.com/support/docs/embody-build-app/
 
 # How to Build an App and See It Run With TestMu Embody
 
-Your agent writes the code. On a TestMu Embody Mac lease it can also compile it, run the tests, open the app in the iOS Simulator and look at the result. A 20-minute run costs 30 credits at 1.5 credits a minute.
+Your agent writes the code. On a TestMu Embody Mac lease it can also compile it, run the tests, open the app in the iOS Simulator and look at the result. It is billed per minute in TestMu AI credits; see [How do credits and plans work in TestMu Embody?](/support/docs/embody-credits-plans/)
 
 For other use cases, see [TestMu Embody use cases](/support/docs/embody-use-cases/). To run your first session, see [How to start your first TestMu Embody session](/support/docs/embody-quickstart/).
 
