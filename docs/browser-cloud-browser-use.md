@@ -264,7 +264,7 @@ python agent.py
 The agent connects to a new Browser Cloud session, opens the page and prints its answer. In our run the page title was `Selenium Grid Online | Run Selenium Test On Cloud`. The first connection takes a few seconds while the session starts.
 
 :::note
-Always pass `browser=`. An `Agent` without it does not use Browser Cloud: browser-use 1.0 then starts a browser from Browser Use's own cloud service, which needs a separate Browser Use API key.
+Always pass `browser=`. An `Agent` without it does not use Browser Cloud: browser-use 1.0 then starts a browser from Browser Use's own cloud service, which needs a separate Browser Use API key. The blog explains [how the Browser Use API differs from running the library yourself](https://www.testmuai.com/blog/browser-use-api/).
 :::
 
 
