@@ -107,7 +107,7 @@ This document shows you how to run your Selenium tests behind a proxy server.
 
 ## How to Define Proxy Settings in Selenium C#
 ---
-Add the proxy host and port to the HttpCommandExecutor in your test code.
+Add the host and port of your [web proxy](https://www.testmuai.com/software-testing-questions/what-is-a-web-proxy/) to the HttpCommandExecutor in your test code.
 
 You can define proxy programmatically by adding the below snippet in your code.
 
