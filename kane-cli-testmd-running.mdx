@@ -45,7 +45,7 @@ kane-cli testmd run /Users/me/project/tests/checkout_test.md
 
 ### Flag reference
 
-Every flag accepted by `kane-cli testmd run`:
+The main flags for `kane-cli testmd run`. For the full list in your installed version, run `kane-cli testmd run --help`.
 
 | Flag | Type | Default | Description |
 |---|---|---|---|
@@ -75,6 +75,24 @@ Every flag accepted by `kane-cli testmd run`:
 | `--no-adaptive-heal` | flag | healing enabled | Turn off adaptive healing after a replay failure. See [Replay policy and completion](#replay-policy-and-completion). |
 | `--author` | flag | off | Re-author all authorable steps; steps marked replay-only still replay. |
 | `--bug-detection <mode>` | `off` \| `stop` \| `continue` | config value (`off`) | Detect product bugs while authoring: `stop` halts the run on a confirmed bug; `continue` records it and keeps going. Overrides `config set-bug-detection`. Applies to authoring steps only; replay failures are always investigated. See [Configuration](https://www.testmuai.com/docs/kane-cli-configuration#bug-detection). |
+| `--assertion-mode <mode>` | `dom` \| `visual` | config value (`dom`) | How assertions are checked: `dom` (DOM-based extraction and assertions, vision fallback) or `visual` (vision model only). Overrides `config set-assertion-mode`. |
+| `--final-validation <on\|off>` | `on` \| `off` | config value (`off`) | Append the synthesized `cp_final` checkpoint that verifies the objective as a whole. Overrides `config set-final-validation`. |
+
+**Mobile flags**. Pass these to run the file against an app on a virtual or real device instead of in a browser:
+
+```bash
+kane-cli testmd run tests/checkout_test.md --target emulator --app ./builds/app-debug.apk
+```
+
+| Flag | Type | Default | Description |
+|---|---|---|---|
+| `--target <name>` | `desktop` \| `emulator` \| `simulator` \| `android` \| `ios` | frontmatter `target:` / `desktop` | Where the test runs. `emulator` and `simulator` are virtual devices on a Mac with Apple Silicon. `android` and `ios` are real devices in the TestMu AI cloud. |
+| `--app <path\|APPid>` | path or app id | frontmatter `app:` | The app under test: a build (emulator `.apk`, simulator `.zip`, android `.apk` or `.aab`, ios `.ipa`) or an uploaded app id. Every mobile run needs an app. |
+| `--device-name <name>` | string | frontmatter `device_name:` | The device, named as `kane-cli devices list` prints it. On an emulator or simulator, give the OS version too. On a real device, either one alone is enough. |
+| `--os-version <version>` | string | frontmatter `os_version:` | The device's OS version, for example `14` or `17.5`. |
+| `--no-stream` | flag | off | On a real device, don't open the live view for this run. |
+
+On the `desktop` target, the device flags and `--app` are ignored. On a real device (`android` or `ios`), adaptive healing is off: a replay step that fails is not repaired, and the test fails. For device setup, see [Mobile Testing](https://www.testmuai.com/docs/kane-cli-mobile). For the matching frontmatter keys, see [Mobile Target](https://www.testmuai.com/docs/kane-cli-testmd#mobile-target).
 
 Most flags have a frontmatter key with the same name, written with underscores. When both are set, the CLI flag wins. The exception is `variables`: values in the file win. See [Writing test.md files](https://www.testmuai.com/docs/kane-cli-testmd#variables).
 
@@ -86,7 +104,7 @@ A run proceeds in four phases:
 
 1. **Parse**: kane-cli reads the `_test.md` file (and any helper it imports) and validates frontmatter, step bodies, and the `@import` graph. Parse errors abort here with exit `2`; no browser is launched.
 2. **Decide replay vs author per step**: for each step, kane-cli decides whether to **replay** a cached recording or **author** a fresh one. See [Replay vs author](#replay-vs-author).
-3. **Execute**: kane-cli launches Chrome and works through every step in order. Each step either replays its cached recording or asks the agent to figure it out.
+3. **Execute**: kane-cli launches Chrome, or your app on a mobile target, and works through every step in order. Each step either replays its cached recording or asks the agent to figure it out.
 4. **Finalize**: kane-cli writes `Result.md`, saves recordings, uploads the run to Test Manager, and (if enabled) generates code export.
 
 Each step runs in its own runner process, but all steps share one browser, so cookies, login state, and tabs carry over from step to step.
