@@ -2750,6 +2750,7 @@ module.exports = {
           "sync-test-instance",
           "test-instance-audit-logs",
           "track-issues-in-test-runs",
+          "test-run-report",
         ],
       },
       { type: "doc", id: "milestone-creation-and-management", className: "menu-bold" },
