@@ -66,6 +66,10 @@ kane-cli login --username "<your-username>" --access-key "<your-access-key>"
 
 Confirm with `kane-cli whoami`. The skill runs this check itself before its first browser task. Sandboxed builders such as Lovable ask you to complete the OAuth step in your own terminal and then give them your username and access key.
 
+### Try It Without an Account
+
+If you don't have an account, the agent can run `kane-cli --help --free-onboarding --agent` (Kane CLI 0.10.19 or later) and follow the steps it prints to start a free one-hour trial. The skill tells the agent to ask you before it starts, and to sign you in instead if you already have an account. See [No Account Yet](https://www.testmuai.com/docs/kane-cli-authentication#no-account-yet).
+
 ---
 
 ## Claude Code

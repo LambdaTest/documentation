@@ -269,7 +269,12 @@ kane-cli login [--profile <name>]
 
 # Basic auth (non-interactive)
 kane-cli login --username <user> --access-key <key> [--profile <name>]
+
+# Free trial token, read from stdin (0.10.19 or later)
+kane-cli login --token-stdin --identity <name>
 ```
+
+No account yet? `kane-cli --help --free-onboarding` lists the steps to start a free one-hour trial. Add `--agent` for JSON. See [No Account Yet](https://www.testmuai.com/docs/kane-cli-authentication#no-account-yet).
 
 See [Authentication](https://www.testmuai.com/docs/kane-cli-authentication) for details on profiles and auth methods.
 
