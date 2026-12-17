@@ -81,16 +81,16 @@ See more examples in [TestMu Embody use cases](/support/docs/embody-use-cases/).
 
 ---
 
-| Template | Machine | Best for | Credits a minute |
-| --- | --- | --- | --- |
-| `android-emulator` | Android emulator, with shell and files | Android apps, fast iteration | 1.5 |
-| `ios-simulator` | macOS VM with the iOS Simulator already booted | Running an iOS app quickly | 1.5 |
-| `macos-...` | macOS VM with Xcode; the Simulator runs inside it | Building iOS and macOS apps, Mac tools | 1.5 |
-| `ubuntu` | Linux desktop VM | Scripts, CLI tools, browsers on Linux | 0.3 |
-| `real-android` | A real Android phone | Hardware, OEM behavior, real performance | 8 |
-| `real-ios` | A real iPhone | Hardware, real performance, what the Simulator cannot show | 8 |
+| Template | Machine | Best for |
+| --- | --- | --- |
+| `android-emulator` | Android emulator, with shell and files | Android apps, fast iteration |
+| `ios-simulator` | macOS VM with the iOS Simulator already booted | Running an iOS app quickly |
+| `macos-...` | macOS VM with Xcode; the Simulator runs inside it | Building iOS and macOS apps, Mac tools |
+| `ubuntu` | Linux desktop VM | Scripts, CLI tools, browsers on Linux |
+| `real-android` | A real Android phone | Hardware, OEM behavior, real performance |
+| `real-ios` | A real iPhone | Hardware, real performance, what the Simulator cannot show |
 
-Use the emulator or the Simulator unless the work needs real hardware. Real phones come from a shared pool and can queue until one is free. Run `lease_get` with no arguments to list the templates your account may lease. A cloud browser session needs no template and costs 0.8 credits a minute on Mac and 0.1 on Linux. 100 credits cost $1. Rates are in [TestMu Embody credits and plans](/support/docs/embody-credits-plans/).
+Use the emulator or the Simulator unless the work needs real hardware. Real phones come from a shared pool and can queue until one is free. Run `lease_get` with no arguments to list the templates your account may lease. A cloud browser session needs no template. TestMu Embody bills per minute in TestMu AI credits; see [TestMu Embody credits and plans](/support/docs/embody-credits-plans/) and the [TestMu AI pricing page](https://www.testmuai.com/pricing/).
 
 :::note
 Credit rates and plan limits are subject to change.
