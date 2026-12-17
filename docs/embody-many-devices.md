@@ -49,9 +49,9 @@ at the same time and tell me which ones fail.
 
 ---
 
-The example runs 4 phones for 6 minutes each. Real phones cost 8 credits a minute, so the cost is 4 phones x 6 minutes x 8 credits = 192 credits, which is $1.92 at 100 credits for $1. The latest models need the Builder plan or higher. The meter starts when each phone is ready, so queue time is free.
+The example runs 4 phones for 6 minutes each. Real phones are billed per minute in TestMu AI credits, so the cost is the 4 phones x 6 minutes at the real-phone rate; see [How do credits and plans work in TestMu Embody?](/support/docs/embody-credits-plans/) The latest models need the Builder plan or higher. The meter starts when each phone is ready, so queue time is free.
 
-For a flow on 5 phones, the same arithmetic gives 5 x 6 x 8 = 240 credits, which uses all 5 parallel sessions of the Builder plan.
+A flow on 5 phones uses all 5 parallel sessions of the Builder plan.
 
 ## Tips
 
