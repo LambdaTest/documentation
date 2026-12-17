@@ -422,6 +422,7 @@ module.exports = {
             },
             items: [
               "hyperexecute-run-jmeter-tests",
+              "hyperexecute-performance-sla-trends-compare",
               "hyperexecute-gattling-testing",
               "hyperexecute-k6-ui-testing",
             ],
