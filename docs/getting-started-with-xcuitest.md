@@ -442,6 +442,8 @@ curl --location --request POST "https://mobile-api.lambdatest.com/framework/v1/x
 </TabItem>
 </Tabs>
 
+To [trigger this build from Xcode Cloud](https://www.testmuai.com/blog/xcode-cloud/), call both APIs from a `ci_post_xcodebuild.sh` script.
+
 ### Step 4: View Test Execution
 
 Once you have run your tests, you can view the test execution along with logs. You will be able to see the test cases passing or failing. You can view the same at <a href="https://www.testmuai.com/login/" onClick={CookieTrackingLogin}><BrandName /> Automation</a>.
