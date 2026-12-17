@@ -254,6 +254,7 @@ Verifying one flow at a time is slow when a change touches several areas. Coding
 4. Each sub-task parses its own `run_end` event and returns the status, step count, duration, summary, and, on failure, the failing step and its screenshot from the evidence pack.
 5. The agent merges the results into one pass-rate table so you read a single summary instead of four terminal streams.
 6. Start with about four parallel runs. Each one launches its own Chrome instance at roughly 150 to 300 MB of RAM, so scale up only as your machine allows.
+7. Running agents in separate Git worktrees? [Verify each worktree with Kane CLI](https://www.testmuai.com/blog/claude-code-worktrees/) before you merge its branch.
 
 ### Turn a Verified Run Into a Committed Test
 
