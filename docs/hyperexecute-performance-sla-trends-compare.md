@@ -86,7 +86,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 
 A JMeter job on HyperExecute ends as **Completed** whether its p95 response time was 200 ms or 2 seconds. SLA criteria, Trends and Compare answer the two questions that come after every run:
 
-- **Did this run meet our targets?** Define pass/fail rules (SLA criteria) once per project. HyperExecute checks every job against them after it ends and shows the result in the Jobs list.
+- **Did this run meet our targets?** Define pass/fail rules (SLA criteria) once per project. HyperExecute checks every job against them after it ends and shows the SLA result next to the job in the Jobs list. The SLA result is information only: it never changes the job's status.
 - **Is it better or worse than before?** **Trends** plots response time, error rate and throughput across your recent jobs. **Compare** lays up to five jobs over each other, with differences measured against a baseline job you choose.
 
 These features work on [JMeter performance projects](/support/docs/hyperexecute-run-jmeter-tests/). Gatling and k6 projects don't have them yet.
@@ -97,7 +97,7 @@ SLA criteria, Trends and Compare are being rolled out gradually. If your JMeter 
 
 ## Set SLA Criteria {#set-sla-criteria}
 
-SLA criteria are rules that describe when a job **fails**. A job passes when none of its rules fail. For example, the rule *All labels · Response Time P95 · greater than · 800 ms* fails the job when the 95th percentile response time across all requests is above 800 ms.
+SLA criteria are rules that describe when a job's SLA result **fails**. The SLA result passes when none of its rules fail. For example, the rule *All labels · Response Time P95 · greater than · 800 ms* fails when the 95th percentile response time across all requests is above 800 ms. The job's own status stays as it is.
 
 Rules belong to the project, so every job in the project is checked against the same rules.
 
@@ -154,13 +154,13 @@ The import is blocked if the new rows would take the project over 100 rules. Rul
 
 ## How Jobs Are Evaluated {#how-jobs-are-evaluated}
 
+- The SLA result is separate from the job status. A job whose SLA fails still shows **Completed**, and the exit code of a HyperExecute CLI run is unchanged. The SLA result is shown alongside the job, in the Jobs list and in Trends.
 - HyperExecute checks a job's rules **after the job ends**, never while it runs. A rule never stops a running job.
 - The result is usually ready about 1 minute after the job ends. If the job's metrics can't be read yet, HyperExecute retries, and after 24 hours without metrics it gives up and marks the job as not evaluated.
 - Only **completed** jobs have their rules checked. A job that failed, was aborted or timed out isn't evaluated, but the metrics from the part that ran are kept for Trends and Compare.
-- A job **passes** when every rule passes or has no data, and **fails** when at least one rule fails.
-- A rule whose label doesn't appear in the job has **No data**. It doesn't fail the job.
+- The SLA result **passes** when every rule passes or has no data, and **fails** when at least one rule fails.
+- A rule whose label doesn't appear in the job has **No data**. It doesn't fail the SLA result.
 - The result is final. Editing the rules later doesn't re-evaluate past jobs.
-- An SLA result doesn't change the job's status. A job that fails its SLA still shows **Completed**, and the exit code of a HyperExecute CLI run is unchanged.
 
 ## SLA Status in the Jobs List {#sla-status}
 
@@ -251,7 +251,7 @@ Compare reads each job's detailed metrics. Once a job's detailed data is no long
 - Rules are checked once, after the job ends. Stopping a running job on an SLA breach isn't supported, and past jobs can't be re-evaluated with new rules.
 - Thresholds are fixed values. Rules relative to the baseline, such as "baseline + 10%", aren't available.
 - SLA results are evaluated on the same metrics that the job's reports show. They don't change how metrics are collected.
-- An SLA failure doesn't change the job status or the HyperExecute CLI exit code, so it can't fail a CI pipeline by itself yet.
+- An SLA failure doesn't change the job status or the HyperExecute CLI exit code, so it can't fail a CI pipeline.
 
 ## Frequently Asked Questions {#faqs}
 
@@ -259,13 +259,17 @@ Compare reads each job's detailed metrics. Once a job's detailed data is no long
 
 Rules apply only to jobs started after you save them. A job that was already running, or that started before you clicked **Save SLA**, keeps the rules it started with, which were none.
 
-### Why was my job skipped instead of failed?
+### Does a failed SLA mark my job as failed?
+
+No. The job status is independent of the SLA result. A job whose SLA fails still shows **Completed**. The SLA result is shown next to the job as extra information.
+
+### Why was my job's SLA skipped instead of failed?
 
 Only completed jobs have their rules checked. A job that was aborted, errored or timed out is skipped, and so is a job whose metrics couldn't be read within 24 hours. Hover over the status to see the reason.
 
 ### Why does a rule show No data?
 
-The rule's label didn't appear in that job, for example because the sampler was renamed or disabled in the test plan. A rule with no data doesn't fail the job and isn't counted in the rule totals.
+The rule's label didn't appear in that job, for example because the sampler was renamed or disabled in the test plan. A rule with no data doesn't fail the SLA result and isn't counted in the rule totals.
 
 ### Why can't I select a job in Compare?
 
