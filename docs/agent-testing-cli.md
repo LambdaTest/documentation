@@ -656,6 +656,8 @@ Do not add `--wait` to a Chat evaluation.
 
 Use the exit code to fail a CI/CD job when a command does not complete successfully.
 
+For a Chat evaluation, `agent-testing-cli results --suite` exits with `0` even when tests in the suite fail. It exits with `2`, `3` or `4` only for an input, authentication or API error. Exit code `1` comes from `run --wait`, which applies to Phone Caller runs. A Chat evaluation has no exit-code gate, so read the pass and fail counts from the `results` output to fail a CI/CD job.
+
 ## How to Troubleshoot Common Problems
 
 ---
