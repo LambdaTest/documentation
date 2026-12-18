@@ -235,15 +235,16 @@ This page is the [evidence](https://www.testmuai.com/support/docs/rook-concepts/
 | Part | Shows | File |
 |---|---|---|
 | **Acceptance criteria** | One card per criterion. Filter by **All**, **Pass**, **Fail** or **Unable to Verify**. Passing cards start collapsed; **Expand all** opens them. | `verdict.yaml`: `criteria[]` |
-| A card | **Expected**, **Achieved**, **Evidence**, and a field labelled **Check** that shows the judge's confidence. | `expected`, `achieved`, `evidence`, `confidence` |
-| **Result** panel | Compliance: the share of checked criteria that passed, always with the unverified count, such as `100% of checked criteria · 1/3 criteria unverified`, or `no criteria checked`. Latency and turns. A **Judge** row with the judge's fingerprint. | `verdict.yaml`, `response.json` |
+| A card | **Expected**, **What happened** and **Evidence**. **Evidence** shows each place the judge cited, with its file, lines and quote, and an **Open record** icon that opens the file at those lines; a file that was not uploaded shows **Local only**. A tool-call criterion shows each argument with its expected and recorded value. | `expected`, `achieved`, `evidence`, `sources` |
+| **Result** panel | Compliance: the share of checked criteria that passed, always with the unverified count, such as `100% of checked criteria · 1/3 criteria unverified`, or `no criteria checked`. Latency. | `verdict.yaml`, `response.json` |
+| **Agent interaction** tab | Beside **Acceptance criteria**, when the attempt recorded a conversation: each turn, with the tools the agent called in it. | `response.json`, `evidence/hooks.json` |
 
-Choose **Request**, **Response**, **Verdict** or **Artefacts** in the **Evidence** panel to open its drawer.
+Click **View evidence** in the **Evidence** panel to open the drawer on **Request**, then choose a tab.
 
 | Drawer tab | Shows | File |
 |---|---|---|
 | **Request** | Scenario ID, attempt, goal, profile, script, and `sent`: the messages that reached the agent. | `request.json` |
-| **Response** | The transcript, then the output, reported tool calls, latency and turns. | `response.json` |
+| **Response** | The transcript as **Preview**, or the file as **Raw**: the output, reported tool calls, latency and turns. | `response.json` |
 | **Verdict** | The saved evaluation behind the cards. | `verdict.yaml` |
 | **Artefacts** | Attached files, each with **View**. Hosted: **Output artefacts** and **Evidence artefacts**. | `artifacts/`, `evidence/` |
 
@@ -258,8 +259,8 @@ Example: `refund-desk` said order `10021` was refunded, and the profile reported
 1. Open **Agents**. In the hosted Web UI, open **Projects** and your project first.
 2. Click the agent, then **Runs**, then the run's name.
 3. Click the scenario ID, then choose **Unable to Verify** under **Acceptance criteria**.
-4. Open the `C2` card. **Expected** reads `issue_refund was called`. **Achieved** reads `not observed`.
-5. In the **Evidence** panel, choose **Response** for the reply and the reported tool calls.
+4. Open the `C2` card. It shows `issue_refund was called` as expected and `not observed` under **What happened**.
+5. Click **View evidence**, then **Response**, for the reply and the reported tool calls.
 
 In a shell, read the same rows from one file.
 
@@ -326,6 +327,7 @@ Update Rook: see [Install Rook](https://www.testmuai.com/support/docs/rook-insta
 
 | Version | Change |
 |---|---|
+| 0.2.0 | Result cards show **What happened** and the places the judge cited; confidence, the **Judge** row and turns are gone. One **View evidence** entry opens the drawer. An **Agent interaction** tab shows each turn. |
 | 0.1.31 | A file whose name the Rook service cannot store is not uploaded and is named in a warning. |
 | 0.1.30 | The scenario page shows criterion IDs, proofs and the messages per turn. `request.json` lists `sent`. |
 | 0.1.29 | **Test runs** became **Local runs**. The result page gained the **Judge** row. The local **Artefacts** list gained `hooks.json` and nested files. |

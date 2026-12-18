@@ -121,6 +121,7 @@ rook whoami                                   # exit code 0: signed in
 rook project --json | jq -r '.projects[] | select(.active) | .name'   # your project's name
 rook agent | grep '^\*'                       # "* <agent-id>", such as refund-desk
 rook profile | grep '^ \*'                    # " * <profile-id>", leading space; no "unverified" or "needs"
+rook profile show "<profile-id>" | tail -n 1  # "approved on this machine"; else rook profile approve
 rook scenarios list --json | jq '.runnable'   # a number above 0
 rook plan --json | jq '.credits'              # a number above 0
 rook sync                                     # skip for a --local run
@@ -327,7 +328,7 @@ if [ -z "$run_id" ]; then echo "STOP: no run_id in rook-run.json" >&2; run_code=
 
 ### Keep a run local {#keep-a-run-local}
 
-Add `--local` to any `rook run`. Only its totals reach the Rook service, and it needs no `rook sync`. It still calls your agent and spends credits. stderr ends with `local run — its detail stays on this machine`. A run you continue with `--run <run-id>` stays local without the flag. `--resume` starts a new run: add `--local` again, or what it carries forward is uploaded.
+Add `--local` to any `rook run`. Only its totals reach the Rook service, and it needs no `rook sync`. It still calls your agent and spends credits. stderr ends with `local run — its detail stays on this machine`. A run you continue with `--run <run-id>` stays local without the flag. So does a new run made with `--resume` from a local run, and Rook says `<run-id> was started with --local — this run stays on this machine too`.
 
 ### Skip or widen failure explanations {#request-root-cause-analysis}
 
@@ -440,6 +441,7 @@ Read [results and evidence](/support/docs/agent-assurance-results-and-evidence/)
 
 | Version | Change |
 |---|---|
+| 0.2.0 | A run against a profile not approved on this machine exits `1` before anything runs: `rook profile approve`. `--resume` of a `--local` run stays local. A 5xx the agent answered, reported by the hook, is Unable to Verify and does not halt the run. |
 | 0.1.31 | A halted run exits `1`, `3` or `4`, not `0` or `2`; an interrupted run keeps its code. A new run with `--phases judge` and no `--run` is refused. A `--local` run stays local when continued with `--run`. |
 | 0.1.30 | Selection flags on a continued run (`--run`) choose from that run's own scenarios. |
 | 0.1.29 | `--local` replaced `--test`, which still works with a warning. |

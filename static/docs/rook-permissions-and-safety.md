@@ -34,7 +34,7 @@ A permission rule says whether Rook may use one of its own tools without asking,
 
 | Risk | What happens and what limits it |
 |---|---|
-| Rook runs your [hook](https://www.testmuai.com/support/docs/rook-concepts/#glossary-hook) scripts | `rook run` and `rook profile test` run the profile's hook scripts on your machine, as your user. Read every hook before you run, especially in a repository you did not write. |
+| Rook runs your [hook](https://www.testmuai.com/support/docs/rook-concepts/#glossary-hook) scripts | `rook run`, `rook profile test` and `rook profile fix` run the profile's hook scripts on your machine, as your user. They run only after you approve them on this machine with `rook profile approve <profile-id>`, and again after any change. Read every hook before you approve it, especially in a repository you did not write. |
 | Rook calls your live [agent](https://www.testmuai.com/support/docs/rook-concepts/#glossary-agent) | Your `execute` hook calls the agent for each [scenario](https://www.testmuai.com/support/docs/rook-concepts/#glossary-scenario), and the agent does whatever it decides. Use a test target, test accounts and read-only credentials. |
 | Rook's own AI steps use tools | The steps that explore, write profiles, write scenarios and [judge](https://www.testmuai.com/support/docs/rook-concepts/#glossary-judge) can run shell commands, write files, fetch URLs and call [MCP server](https://www.testmuai.com/support/docs/rook-concepts/#glossary-mcp-server) tools. Permission rules limit these. |
 
@@ -80,6 +80,8 @@ Rook has nobody to ask when standard input is not a terminal, such as a pipe or 
 | An answer to a question | The command stops with `needs a decision rook cannot make without you:` and the question. |
 | Approval of a `rook run` plan | Not asked. Rook writes the [run](https://www.testmuai.com/support/docs/rook-concepts/#glossary-run) plan to `run.yaml` and proceeds. |
 | Approval of a `rook generate` plan | Not asked, so generate needs `--total <n>`, the most scenarios it may write. Without it, generate refuses before spending anything and exits `2`. |
+| A link in a hook's reply that leads to localhost or a private network | Skipped as evidence unless a rule names its host, such as `--allow 'fetch_url(http://localhost:8080/*)'` or a `download(…)` rule. The run ends by listing each skipped link with its rule. At a terminal, Rook asks during the run. Links to the cloud metadata address, redirects into localhost or from `https` to `http`, and more than five redirects are always skipped. |
+| A profile whose hook scripts are not approved here | The command exits `1` before any hook runs. Approve them first with `rook profile approve <profile-id>`. `--yes` and `--allow` do not approve them. |
 
 ## `--yes` and `--allow` {#yes-and-allow}
 
@@ -211,7 +213,7 @@ No file inside your repository grants a permission, so a cloned repository canno
 
 | File | Path | Who writes it |
 |---|---|---|
-| Your settings | `~/.testmuai/rook/settings.json`, or `settings.json` under `ROOK_HOME` when that variable is set | Rook, when you answer **never**. You, by hand. |
+| Your settings | `~/.testmuai/rook/settings.json`, or `settings.json` under `ROOK_HOME` when that variable is set | Rook, when you answer **never**, and `rook profile approve`, which records hook approvals here. You, by hand. |
 | Managed settings | macOS: `/Library/Application Support/rook/managed-settings.json`. Linux: `/etc/rook/managed-settings.json`. Windows: `C:\ProgramData\rook\managed-settings.json` | An administrator. Rook never writes it, and no environment variable moves it. |
 
 Your settings file has `defaults` for every project, and `projects` keyed by absolute path. Example, illustrative values:
@@ -258,7 +260,7 @@ To approve a call across runs, add the rule to `autonomous`. To approve it for o
 | Check | What to do |
 |---|---|
 | Test target | Point the profile at staging, with test accounts, test data and read-only credentials where you can. |
-| Reviewed hooks | Read every script the [profile](https://www.testmuai.com/support/docs/rook-concepts/#glossary-profile) names. Reset what a scenario creates in the `open` hook ([Profiles and hooks](https://www.testmuai.com/support/docs/rook-profiles-and-hooks/)). |
+| Reviewed hooks | Read every script the [profile](https://www.testmuai.com/support/docs/rook-concepts/#glossary-profile) names, then approve them with `rook profile approve <profile-id>`. Reset what a scenario creates in the `open` hook ([Profiles and hooks](https://www.testmuai.com/support/docs/rook-profiles-and-hooks/)). |
 | Least permissions | In CI, pass narrow `--allow` rules with `@phase`, not `--yes`. Give the judge read-only tools. |
 | Credits | A run spends [credits](https://www.testmuai.com/support/docs/rook-concepts/#glossary-credits) with no quote first. Run `rook plan --json` and read `credits`. Add `--no-rca` to skip root cause analysis. |
 | Concurrency | Pass `--concurrency 1` until you know how scenarios share state, such as one refund ledger. |
@@ -281,6 +283,7 @@ Saved requests, replies and files can hold secrets and customer data. Check them
 
 | Version | Change |
 |---|---|
+| 0.2.0 | Hook scripts run only after `rook profile approve` on each machine. Localhost and private-network links in a hook's reply need a yes or an `--allow` rule. |
 | 0.1.30 | `rook generate` with nobody to ask, or with `--yes`, needs `--total <n>`. Without it, generate exits `2`. |
 
 Full history: [CHANGELOG](https://github.com/LambdaTest/rook/blob/main/CHANGELOG.md).

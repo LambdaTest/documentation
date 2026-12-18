@@ -185,7 +185,7 @@ For `rook.ps1 cannot be loaded`, use `rook.cmd`. See [Windows setup](/support/do
 | **Code** | `client_outdated` or `upgrade_required` |
 | **Exit code** | `1` |
 | **Cause** | The Rook service refuses a CLI older than its minimum version. stderr has two lines: this one, then a sentence naming the installed and required versions. A script should match the first line. |
-| **Fix** | `rook update`. It performs the update for Homebrew, global npm, and shell installs that have an install record. For any other install it prints the command and exits `1`. |
+| **Fix** | `rook update`. It performs the update for Homebrew, global npm, and shell installs that have an install record. For any other install it prints the command and exits `1`. If your scenario files predate the `rook.scenario.v1` format, also run `rook migrate`. After the update, approve each profile with `rook profile approve`. |
 | **Confirm** | `rook --version` prints the newer version. |
 
 ### Install problems with no Rook message
@@ -301,6 +301,7 @@ For a refused `rook sync`, stderr is this sentence and the code `upgrade_plan` i
 | `no rule covers <rule> and there is nobody to ask.` | `no_authority` | `1`. Inside a run, the run continues and the judge grades without that read | With no terminal, a tool call needs a [permission rule](/support/docs/rook-concepts/#glossary-permission-rule) and none matched. **Fix:** Pass `--yes`, or the `--allow` rule the message names. `--yes` approves every tool call for that one command. It does not override a saved deny rule. See [Permissions and safety](/support/docs/rook-permissions-and-safety/). | The message is gone from stderr. |
 | `rook does not know how to invoke this agent` | `no_profile` | `1` | The agent has no working [profile](/support/docs/rook-concepts/#glossary-profile), which tells Rook how to reach one agent. **Fix:** `rook profile add`, then `rook profile test <id>`. This spends credits and calls your agent. See [Profiles and hooks](/support/docs/rook-profiles-and-hooks/). | `rook scenarios list` shows runnable scenarios. |
 | `<n> environment variable(s) <profile> needs are not set` | `invalid_arguments` | `1` | The profile names variables that are not set. Rook lists each one and stops before any spend. **Fix:** Export them, or `rook env set --from /path/to/private.env`. Keep that file out of version control. | `rook env list` shows the names. |
+| `<profile-id>: its hook scripts are not approved on this machine — read its profile …, then run: rook profile approve <profile-id>` | None. With `--json`, `rook run` prints `discarded: "refused"` and the text in `reason`. | `1` | Hook scripts run only after approval on each machine, and again after any change: the text then says `changed since you approved them`. `rook run`, `rook profile test` and `rook profile fix` stop before any hook runs. **Fix:** Read the profile and its scripts, then `rook profile approve <profile-id>`. In CI, run it after checkout. A script `outside the repository` cannot be approved: move it into the repository. | `rook profile show <profile-id>` ends with `approved on this machine`. |
 
 ### Profile problems with no single message
 
@@ -325,6 +326,8 @@ For a refused `rook sync`, stderr is this sentence and the code `upgrade_plan` i
 | **Confirm** | `rook scenarios list` exits `0`. |
 
 `rook migrate` does not change a file that `says rook.scenario.v1 but is not a valid one`. Edit it as the message says. See [Scenarios](/support/docs/agent-assurance-scenarios/).
+
+The same holds for a file that is not valid YAML, is empty, or holds a list or a single value: `<file> is not valid YAML (line N: …). Fix it by hand, then run this again.` Every command that reads the agent's scenarios stops on it, and `rook migrate` exits `1`. Earlier versions skipped such a file.
 
 ### `headless generate needs --total N` {#generate-needs-total}
 
@@ -452,6 +455,7 @@ update Rook, invoke the agent, rerun tests, or run paid RCA without my approval.
 
 | Version | Change |
 |---|---|
+| 0.2.0 | A profile not approved on this machine stops `run`, `profile test` and `profile fix`. A scenario file that is not valid YAML stops every command that reads the scenarios. The minimum version is 0.2.0. |
 | 0.1.31 | A halted run exits `1`, `3` or `4` and prints `run halted` on stderr. A new run with `--phases judge` and no `--run` is refused. |
 | 0.1.30 | Old-format scenario files stop every command that reads them, until `rook migrate`. Headless `rook generate` needs `--total`. |
 

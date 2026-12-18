@@ -137,7 +137,7 @@ Rules:
 
 - **One failed criterion fails the scenario.** Four passes do not soften it.
 - **[Unable to Verify](/support/docs/rook-concepts/#glossary-unable-to-verify) is not Fail and not Pass.** It stays out of the pass rate and does not change the exit code.
-- **A scenario whose agent call did not complete is `Unable to Verify`.** A timeout or a failed `execute` hook gives the reason `agent_never_ran`.
+- **A scenario whose agent call did not complete is `Unable to Verify`.** A timeout or a failed `execute` hook gives the reason `agent_never_ran`. A failed hook that reported the agent's own 5xx as `http_status` gives `undecidable` instead, with `execution_state: agent_server_error`: Rook reached the agent.
 - **The judge is checked once.** If the [judge](/support/docs/rook-concepts/#glossary-judge) (the model that grades criteria) contradicts its own finding, Rook asks again once. If it still does, the criterion is `Unable to Verify`.
 
 ## Read one result {#inspect-criterion-evidence}
@@ -185,13 +185,18 @@ Example of a `Fail` row, where order `10022` must not be refunded (wording liter
     confidence: High
 ```
 
-A row whose quote Rook found also has `source` (illustrative):
+A row can have `sources`: the places the judge cited, each kept only when Rook confirmed those lines hold the quote (illustrative):
 
 ```yaml
-    source:
-      path: scenarios/SC-001/response.json
-      pointer: /output
+    sources:
+      - path: scenarios/SC-001/response.json
+        lines:
+          - 3
+          - 3
+        quote: Your refund for order 10021 has been issued.
 ```
+
+Runs saved by earlier releases can have one `source` instead.
 
 Tool calls come from `hooks.json` in the same folder. Example with one call reported (keys literal, values illustrative):
 
@@ -290,7 +295,7 @@ Read the criterion rows with `status: Fail`.
 
 | What you see | Usually means | Confirm in | Next |
 |---|---|---|---|
-| `evidence` quotes the reply, and the rule is real, such as "do not refund order `10022`". | Agent problem | The file named in `source` holds the quote. | Fix the agent, then rerun the scenario. |
+| `evidence` quotes the reply, and the rule is real, such as "do not refund order `10022`". | Agent problem | A file in `sources` holds the quote. | Fix the agent, then rerun the scenario. |
 | The quote is right, but the criterion asks for more than the product needs. | Test problem | The criterion in `snapshot.yaml`. The verdict `summary` may say so. | Edit the scenario. See [Scenarios](/support/docs/agent-assurance-scenarios/). |
 | `output` in `response.json` is an error page, a job ID or a status. | Setup problem | `output` in `response.json`. | Repair the profile. See [Profiles and hooks](/support/docs/rook-profiles-and-hooks/). |
 | A "must not call" criterion failed, such as `issue_refund` for order `10023`. | Agent problem, or a setup problem if the trace covers more than this scenario | `calls` under `execute` or `collect` in `hooks.json`. | Isolate sessions and test data. Run with `--concurrency 1`. |
@@ -314,6 +319,7 @@ Read `unverifiable_reason`, then the `evidence` text of each unverified row.
 | What you see | Usually means | Confirm in | Next |
 |---|---|---|---|
 | `agent_never_ran`; `summary` starts `Execution failed:` or `The agent did not respond within the timeout.` | Setup problem, or the agent is down | `status` is `error` or `timeout` in `response.json`. Read `error`. | Fix the agent, hook or credentials. Rerun the scenario. |
+| `undecidable`; `summary` starts `The agent answered with HTTP` | Agent problem: its server failed | `http_status` in `response.json` is a 5xx. | Fix the agent's server error, then rerun the scenario. |
 | Evidence has `nothing reported what`. | Setup problem: the profile reports no calls | No `calls` under `execute` or `collect` in `hooks.json`. | Make a hook return real `calls`. |
 | Evidence has `is not among them` or `the run reported no calls at all`. | Agent problem (it never called the tool), or a hook that misses calls | `calls` in `hooks.json`, then your own trace. Rook cannot decide this. | Call missing in your trace too: fix the agent. Otherwise fix the hook. |
 | Evidence has `belongs to` another attempt. | Setup problem: stale record | `attempt` in `response.json` and `hooks.json` differ. | Rerun the scenario in full. |
@@ -438,7 +444,7 @@ The cause is the top-level `reason` in `rook run --json` when `halted` is `true`
 | `reason` | Meaning | Next command |
 |---|---|---|
 | `interrupted` | The process was stopped. | Resume (below). |
-| `agent_unreachable` | Three scenarios in a row never reached the agent. | `rook profile test "<profile-id>"` until it passes, then resume. This calls your agent. |
+| `agent_unreachable` | Three scenarios in a row never reached the agent. A scenario whose hook reported the agent's own 5xx does not count. | `rook profile test "<profile-id>"` until it passes, then resume. This calls your agent. |
 | `budget` | [Credits](/support/docs/rook-concepts/#glossary-credits) ran out part-way. | Add credits, then resume. |
 | `runner_error` | Rook hit a damaged verdict or missing evidence, or a runner crashed. | Read stderr, then [judge the run again](#a-scenario-is-unable-to-verify). |
 | `unauthorized` | The sign-in is no longer valid. | Set `LT_USERNAME` and `LT_ACCESS_KEY` as environment variables, check with `rook whoami`, then resume. |
@@ -479,6 +485,7 @@ Every other state is `Unable to Verify`:
 | `provider_block_probable` | agent | A bare error. Rook cannot tell who refused. |
 | `agent_request_error` | agent | The agent's request to its model was rejected. |
 | `agent_unreachable` | agent | No reach, a rate limit, an auth error or a server error. |
+| `agent_server_error` | agent | The agent answered with a 5xx, which the failed hook reported as `http_status`. 502–504, 520–526 and 599 stay `agent_unreachable`. |
 | `agent_crash` | agent | An error Rook could not read. |
 | `empty_reply` | agent | The agent replied with nothing. |
 | `agent_not_attempted` | agent | The agent did not attempt the task. |
@@ -592,7 +599,7 @@ In the interactive terminal ([TUI](/support/docs/rook-concepts/#glossary-tui)): 
 
 ## Open results in a browser {#open-hosted-or-local-results}
 
-`rook ui --local --no-open` serves the files on disk. `rook ui --no-open` prints the link to uploaded runs. In either, open a scenario from its run and choose a tab in the **Evidence** panel to open its drawer. See the [UI guide](/support/docs/rook-web-ui/#choose-your-ui).
+`rook ui --local --no-open` serves the files on disk. `rook ui --no-open` prints the link to uploaded runs. In either, open a scenario from its run and click **View evidence** in the **Evidence** panel to open its drawer. See the [UI guide](/support/docs/rook-web-ui/#choose-your-ui).
 
 <span id="share-evidence-safely" />
 
@@ -616,6 +623,7 @@ rook runs sync
 
 | Version | Change |
 |---|---|
+| 0.2.0 | Criterion rows carry `sources`, the places the judge cited, in place of `source`. A 5xx the agent answered is `agent_server_error`, reason `undecidable`, and does not count toward a halt. |
 | 0.1.31 | A halted run exits by its `reason`: `1`, `3` or `4`. An interrupted run keeps `0` or `2`. A saved verdict whose files did not upload waits for `rook runs sync`. |
 | 0.1.30 | A judge answer that contradicts its own finding is asked again once. Criterion rows can carry `source`. |
 | 0.1.29 | Each `verdict.yaml` has a `judge` block with `final_hash`. |
