@@ -177,6 +177,10 @@ rook run --yes
 
 For CI, prefer reviewed `--allow` rules so authority is visible beside the job definition. Use `--yes` only when blanket approval for that command is intentional.
 
+## Hook Scripts Need Approval on Each Machine {#hook-approval}
+
+Permission rules cover Rook's own tool calls. A profile's hook scripts are different: Rook runs them on your machine, as your user. Since 0.2.0, it runs them only after you approve them on that machine with `rook profile approve <profile-id>` or `rook profile approve --all`, so a cloned repository cannot run its scripts just by bringing a profile. A change to the profile's hook settings or to any file in the agent's `scripts/` folder needs a new approval. `--yes` and `--allow` do not approve hook scripts. Approvals are stored with your permission rules under the Rook home, never in the repository. See [Approve Hook Scripts](/support/docs/rook-profiles-and-hooks/#approve-hook-scripts).
+
 ## The Target Agent Is Real
 
 :::danger Agent actions are not rolled back
@@ -209,6 +213,8 @@ Rook enters headless mode when any of these are true:
 - a recognized runner variable is present: `CI`, `GITHUB_ACTIONS`, `GITLAB_CI`, `BUILDKITE`, or `JENKINS_URL`.
 
 In headless mode, an operation not covered by an existing rule is refused with a reason instead of waiting for a prompt no one can answer. Since 0.1.30, `rook generate` in headless mode takes its plan as proposed, so it needs `--total N`, the most scenarios it may write. Without it, generate refuses before analysing or spending anything and exits 2. `--replace` with nothing else, and `--resume`, are bounded already and need no `--total`.
+
+Since 0.2.0, a link in a hook's reply that leads to localhost or a private network is fetched as evidence only after a yes during the run. In headless mode it is skipped unless a rule names its host, such as `--allow 'fetch_url(http://localhost:8080/*)'` or a `download(…)` rule, and the run ends by listing each skipped link with the rule that would allow it. A link to the cloud metadata address, a redirect into localhost or from `https` to `http`, and more than five redirects are always skipped. A check that needed the skipped file can become Unable to Verify.
 
 ## Future Mediated Execution
 

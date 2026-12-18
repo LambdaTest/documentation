@@ -89,9 +89,11 @@ Rook is publicly available from the [LambdaTest/rook repository](https://github.
 
 Installation commands run in your normal terminal. After installation, launch `rook` (or `rook.cmd` in PowerShell) **without a subcommand** to open the interactive terminal UI (TUI). Stay in that session for sign-in, project selection, exploration, generation, and testing; you do not need CI/headless mode for the walkthrough.
 
-The latest public release checked on December 14, 2026 is [v0.1.31](https://github.com/LambdaTest/rook/releases/tag/v0.1.31). The public npm package and Homebrew formula also publish 0.1.30. Historical walkthroughs and CI examples can name an older, tested version; do not change a pipeline pin without checking its commands and result handling.
+The latest public release checked on December 18, 2026 is [v0.2.0](https://github.com/LambdaTest/rook/releases/tag/v0.2.0). The public npm package and Homebrew formula also publish 0.2.0. Historical walkthroughs and CI examples can name an older, tested version; do not change a pipeline pin without checking its commands and result handling.
 
 Since 0.1.30, Rook reads only scenario files in the `rook.scenario.v1` format. After upgrading, open each project and run `/migrate` (or `rook migrate`) once. Until you do, any command that reads an older file, such as `rook run`, `rook sync`, or `rook scenarios list`, stops with a message that names the files and says to run `rook migrate`; the TUI's start screen counts those files and offers `/migrate`. Commit the converted files before a CI job uses 0.1.30. In scripts, `rook generate` now also needs `--total` when nobody can approve its plan. See [/migrate](/support/docs/agent-assurance-command-reference/#migrate).
+
+Since December 18, 2026, the Rook service accepts only Rook 0.2.0 or later: an older CLI is refused with `Unsupported CLI version.` and exits 1 until you update. Coming from a version before 0.1.30, update, then run `rook migrate` as above. Since 0.2.0, Rook also runs a profile's hook scripts only after someone approves them on that machine. After updating, read the active agent's profiles and scripts, then run `rook profile approve <profile-id>`, or `rook profile approve --all` for every profile of the active agent. Every CI job needs the same step; see [Approve Hook Scripts](/support/docs/rook-profiles-and-hooks/#approve-hook-scripts).
 
 | Your environment | Start here |
 |---|---|
@@ -166,7 +168,7 @@ Pass installer options after `bash -s --`:
 ```bash
 # Pin a specific public release.
 curl -fsSL https://raw.githubusercontent.com/LambdaTest/rook/main/install.sh \
-  | bash -s -- --version 0.1.31
+  | bash -s -- --version 0.2.0
 
 # Link the executable into another writable directory.
 curl -fsSL https://raw.githubusercontent.com/LambdaTest/rook/main/install.sh \
@@ -209,7 +211,7 @@ The npm package installs the `rook` command and, as an optional dependency, the 
 The 0.1.3 release fixes the npm update path. If an older install cannot update normally, use the public registry explicitly:
 
 ```bash
-npm install -g @testmuai/rook@0.1.31 \
+npm install -g @testmuai/rook@0.2.0 \
   --registry=https://registry.npmjs.org \
   --@testmuai:registry=https://registry.npmjs.org
 ```
@@ -220,7 +222,7 @@ Then run <code>command -v rook</code> and <code>rook --version</code> to make su
 
 Use **64-bit Windows and x64 Node.js 20 or newer**. Install Node.js with npm from the [official Node.js download page](https://nodejs.org/en/download), then open a new PowerShell terminal. The public Rook npm package includes the Windows x64 executable; Node.js is still needed to run npm and start its command shim. Since 0.1.26, that executable, `rook.exe`, is signed by LambdaTest, Inc., so Smart App Control lets it start; if Windows still blocks it, `rook` says so instead of printing a stack trace.
 
-Use Rook 0.1.22 or newer on Windows (0.1.22 is the oldest version the service accepts; 0.1.13 added the Windows handling below). It launches commands, hooks, and shims through `cmd.exe`, handles drive roots, case-insensitive folders, short names, and junctions, retries brief file-lock errors, and no longer fails `rook run` with EPERM while writing the scenario inventory.
+Use Rook 0.2.0 or newer on Windows (since December 18, 2026, 0.2.0 is the oldest version the service accepts; 0.1.13 added the Windows handling below). It launches commands, hooks, and shims through `cmd.exe`, handles drive roots, case-insensitive folders, short names, and junctions, retries brief file-lock errors, and no longer fails `rook run` with EPERM while writing the scenario inventory.
 
 ### Install and verify
 
@@ -228,12 +230,12 @@ Use Rook 0.1.22 or newer on Windows (0.1.22 is the oldest version the service ac
 node --version
 node -p "process.platform + ' ' + process.arch"
 npm.cmd --version
-npm.cmd install -g @testmuai/rook@0.1.31
+npm.cmd install -g @testmuai/rook@0.2.0
 Get-Command rook.cmd
 rook.cmd --version
 ```
 
-The platform check should print `win32 x64`, and the pinned install should report `0.1.31`. Use `rook.cmd` in PowerShell throughout this guide. Calling the `.cmd` shim also avoids the “running scripts is disabled” error that can affect npm's `.ps1` shim; you do not need to weaken PowerShell's execution policy.
+The platform check should print `win32 x64`, and the pinned install should report `0.2.0`. Use `rook.cmd` in PowerShell throughout this guide. Calling the `.cmd` shim also avoids the “running scripts is disabled” error that can affect npm's `.ps1` shim; you do not need to weaken PowerShell's execution policy.
 
 ### Sign in and open your workspace
 

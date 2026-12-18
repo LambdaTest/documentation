@@ -145,7 +145,7 @@ Keep Rook, Node.js, the checkout, and local target processes in the same environ
 
 ### Rook refuses an older CLI version
 
-The service refuses a CLI older than its minimum version and prompts you to run `rook update`. Since November 26, 2026, the minimum is 0.1.22. Run `rook update`, then check `rook --version`. See [/update](/support/docs/agent-assurance-command-reference/#update).
+The service refuses a CLI older than its minimum version and prompts you to run `rook update`. Since December 18, 2026, the minimum is 0.2.0. Run `rook update`, then check `rook --version`. If you update from a version before 0.1.30, also run `rook migrate` once in each project. A CI job pinned to an older version needs its pin raised, and since 0.2.0 a `rook profile approve` step after checkout; see [CI/CD](/support/docs/agent-assurance-ci-cd/). See [/update](/support/docs/agent-assurance-command-reference/#update).
 
 ### npm reports a Node.js engine error
 
@@ -266,6 +266,16 @@ Use <code>/help profile</code> to check the available operations before approvin
 
 <img loading="lazy" src={require('../assets/images/rook/commands/rook-command-profile.png').default} alt="Rook 0.1.11 interactive profile help showing use, show, add, fix, test, and test goal options" width="2200" height="1723" className="doc_img"/>
 
+### `its hook scripts are not approved on this machine`
+
+Since 0.2.0, `rook run`, `rook profile test`, and `rook profile fix` refuse a profile whose hook scripts nobody approved on this machine, or that changed since they were approved, and exit 1 before anything runs. The message names the profile, what is not approved or what changed, and the command. Read the profile and its scripts, then run it:
+
+```bash
+rook profile approve <profile-id>
+```
+
+`rook profile show <profile-id>` then ends with `approved on this machine`. In CI, run the approval after checkout; see [CI/CD](/support/docs/agent-assurance-ci-cd/). `rook profile add` stops for the same reason when the agent's `scripts/` folder holds files nobody approved here. A hook script `outside the repository` cannot be approved: move it into the repository. See [Approve Hook Scripts](/support/docs/rook-profiles-and-hooks/#approve-hook-scripts).
+
 ### The profile invokes successfully but extracts the wrong value
 
 Run <code>/profile show &lt;name&gt;</code> and inspect its script. The execute hook must return the answer as <code>agent_reply</code>. Use <code>/profile fix &lt;name&gt; --what the answer field is wrong</code> with representative response material, then test again. Do not return a status or request ID as the answer.
@@ -322,6 +332,8 @@ Since 0.1.30, every command that reads an agent's scenarios stops when one of it
 Run <code>rook migrate</code>, or <code>/migrate</code> in the TUI, in that project; see [/migrate](/support/docs/agent-assurance-command-reference/#migrate). It converts every agent's files at once. Nothing is lost: it keeps a copy of every file it changes or deletes.
 
 A message that a file <code>says rook.scenario.v1 but is not a valid one</code> lists what is wrong with it, for example a removed key such as <code>forbidden</code>, or criterion IDs out of order. <code>rook migrate</code> does not change such a file: edit it as the message says. See [Scenario YAML Anatomy](/support/docs/agent-assurance-scenarios/#scenario-yaml-anatomy).
+
+Since 0.2.0, the same commands also stop on a scenario file that is not valid YAML, is empty, or holds a list or a single value, for example `SC-004.yaml is not valid YAML (line 7: …). Fix it by hand, then run this again.` Earlier versions skipped it. <code>rook migrate</code> does not change such a file and exits <code>1</code> while it is there: fix it by hand, or delete it.
 
 The refusal is per agent. In <code>rook ui --local</code>, the agent's card and its **Scenarios** tab show the message; other agents work as before. Saved runs are not affected.
 
