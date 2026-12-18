@@ -219,6 +219,23 @@ After completing the common steps above, proceed to configure your specific widg
 - **Choose Operators**: Select the operators you want to apply to your data. This allows you to filter and manipulate your data to create the desired visualization.
 - **Select Values**: Choose the values you want to visualize in your custom widget. This allows you to create a more focused view of your data.
 
+### Latest Execution per Test Case <NewTag value="New" /> {#latest-execution-per-test-case}
+
+For **Test Manager** widgets on **Test Run** data, you can count each test case once, by the status of its most recent execution in the selected date range. Without it, every execution is counted, so a test case that ran ten times adds ten to the totals.
+
+1. Select **Test Manager** as the product and **Test Run** as the data source.
+2. Under **Filter Data**, tick **Latest execution per test case**.
+3. Choose the visualisation and fields as usual. The preview now counts each test case once.
+
+<img loading="lazy" src={require('../assets/images/analytics/custom-widget-latest-execution-per-test-case.webp').default} alt="Latest execution per test case ticked in the custom widget builder, with a pie chart preview by test run instance status" className="doc_img"/>
+
+- The option is available only for Test Manager widgets on Test Run data.
+- Filters on other fields, such as project or priority, decide which executions are considered. A status filter applies to the latest execution: filtering on **Failed** shows the test cases whose latest execution failed.
+- For a data-driven test case, the latest run counts once, with the worst status among its rows.
+- The setting is saved with the widget. To change it, open **Configure Widget**.
+- Drill-down is not yet available for widgets that use this option.
+- The option supports up to 50,000 test cases in the selected range. For more, narrow the date range or add filters.
+
 ## Available Visualization Types
 
 Custom widgets support multiple visualization types, each optimized for different use cases:
