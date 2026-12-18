@@ -7,7 +7,6 @@ keywords: ['kane cli modes', 'interactive tui', 'headless cli', 'agent mode', 'k
 "og:description": "Kane CLI has three modes: Interactive TUI for development, Headless CLI for scripts and CI/CD, and Agent Mode for AI coding agent integrations."
 ---
 
-import { BrandName } from "/snippets/BrandName.mdx";
 import { KaneCliCta } from "/snippets/KaneCliCta.mdx";
 
 Kane CLI has three modes. Choose based on who (or what) is running the test.
@@ -177,7 +176,7 @@ The customer-facing flags accepted by `kane-cli run`:
 | `--url <url>` | Start URL for the run. Overrides the configured `default_url`; bare domains are normalized to `https://`. See [Default start URL](https://www.testmuai.com/docs/kane-cli-configuration#default-start-url). | Config `default_url` |
 | `--allow-missing-url` | Non-TTY only. If no start URL resolves, start from the browser's current page instead of failing. A provided `--url` is still used. | Off |
 | `--cdp-endpoint <url>` | Connect to an existing Chrome via CDP. | None |
-| `--ws-endpoint <url>` | Connect to a Playwright WebSocket endpoint (e.g. <BrandName /> `wss://`). The run still executes on this machine and drives that browser; to run a whole suite on the grid instead, see [`testrun run --remote`](https://www.testmuai.com/docs/kane-cli-remote-execution). | None |
+| `--ws-endpoint <url>` | Connect to a Playwright WebSocket endpoint (e.g. TestMu AI `wss://`). The run still executes on this machine and drives that browser; to run a whole suite on the grid instead, see [`testrun run --remote`](https://www.testmuai.com/docs/kane-cli-remote-execution). | None |
 | `--global-context <file>` | Override the global context Markdown file. | `~/.testmuai/kaneai/global-memory.md` |
 | `--local-context <file>` | Override the local context Markdown file. | `<cwd>/.testmuai/context.md` |
 | `--variables <json>` | Inline variables JSON. | None |
@@ -215,7 +214,7 @@ For variables and context file behavior, see [Variables and context](https://www
 
 ### Mobile runs
 
-By default, a run targets the **desktop** browser (Chrome), which is what every example above uses. From any machine, you can instead point a run at a [real device](https://www.testmuai.com/docs/kane-cli-mobile-real-device) in the <BrandName /> cloud: `android` or `ios`. On macOS Apple Silicon, you can also use a virtual mobile device on your machine: an `emulator` (a virtual Android device) or a `simulator` (a virtual iOS device). Every mobile run needs an app under test. From any other machine, you can run a saved emulator or simulator suite on the cloud grid with [`testrun run --remote`](https://www.testmuai.com/docs/kane-cli-mobile#running-a-mobile-suite-on-the-cloud-grid).
+By default, a run targets the **desktop** browser (Chrome), which is what every example above uses. From any machine, you can instead point a run at a [real device](https://www.testmuai.com/docs/kane-cli-mobile-real-device) in the TestMu AI cloud: `android` or `ios`. On macOS Apple Silicon, you can also use a virtual mobile device on your machine: an `emulator` (a virtual Android device) or a `simulator` (a virtual iOS device). Every mobile run needs an app under test. From any other machine, you can run a saved emulator or simulator suite on the cloud grid with [`testrun run --remote`](https://www.testmuai.com/docs/kane-cli-mobile#running-a-mobile-suite-on-the-cloud-grid).
 
 ```bash
 # desktop (default): nothing changes for web runs
@@ -292,8 +291,8 @@ Below the summary, Kane CLI prints any of the following links:
 
 | Label | Points to |
 |-------|-----------|
-| `ShareLink` | A shareable session URL on <BrandName /> Test Manager |
-| `TestCase` | The test case detail page in <BrandName /> Test Manager |
+| `ShareLink` | A shareable session URL on TestMu AI Test Manager |
+| `TestCase` | The test case detail page in TestMu AI Test Manager |
 | `CodeExport` | The local directory containing generated code (when code export is enabled) |
 
 Modern terminals render these as clickable hyperlinks. For details on what each link leads to, see [Test Manager integration](https://www.testmuai.com/docs/kane-cli-tms-integration).
@@ -315,7 +314,7 @@ Code export is on by default, unless your saved configuration turns it off. It s
 
 ### Feedback Prompt
 
-After the result and links print, Kane CLI prompts you to rate the session with thumbs up or thumbs down. Use the left and right arrow keys to choose, Enter to submit, or Esc to skip. The rating is sent to <BrandName /> Test Manager for the active test case; see [Test Manager Integration](https://www.testmuai.com/docs/kane-cli-tms-integration) for what is recorded.
+After the result and links print, Kane CLI prompts you to rate the session with thumbs up or thumbs down. Use the left and right arrow keys to choose, Enter to submit, or Esc to skip. The rating is sent to TestMu AI Test Manager for the active test case; see [Test Manager Integration](https://www.testmuai.com/docs/kane-cli-tms-integration) for what is recorded.
 
 ---
 

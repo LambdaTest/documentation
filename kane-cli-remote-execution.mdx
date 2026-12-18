@@ -8,15 +8,14 @@ keywords: ['kane cli remote', 'kane cli testrun remote', 'hyperexecute', 'cloud 
 ---
 
 import { KaneCliCta } from "/snippets/KaneCliCta.mdx";
-import { BrandName } from "/snippets/BrandName.mdx";
 
-`kane-cli testrun run --remote` sends a suite of `_test.md` files to <BrandName /> **HyperExecute** instead of running it on your machine. The grid sets up the runtime, runs every test in the suite (each one is a *member*), and streams the job back to your terminal. You get one job, one exit code, one sealed [evidence pack](https://www.testmuai.com/docs/kane-cli-evidence), and the same recordings and evidence as a run on your own machine.
+`kane-cli testrun run --remote` sends a suite of `_test.md` files to TestMu AI **HyperExecute** instead of running it on your machine. The grid sets up the runtime, runs every test in the suite (each one is a *member*), and streams the job back to your terminal. You get one job, one exit code, one sealed [evidence pack](https://www.testmuai.com/docs/kane-cli-evidence), and the same recordings and evidence as a run on your own machine.
 
 Remote runs cover every kind of test:
 
 - **Web suites** run in **Chrome on a HyperExecute macOS runner**. Your machine or CI runner needs no Chrome, the run is always headless, and `--parallel N` spreads the members across N grid runners.
 - **Mobile suites** (`target: emulator` or `target: simulator`) run on a **virtual Android emulator or iOS simulator on a HyperExecute macOS host**, so you can author and run mobile tests **from any machine**: Linux, Windows, Intel Macs, or a Mac without Xcode or Android Studio. The [macOS Apple Silicon requirement](https://www.testmuai.com/docs/kane-cli-mobile) applies only to emulator and simulator runs on your own machine.
-- **Real-device suites** (`target: android` or `target: ios`) run on **real devices in the <BrandName /> cloud**, driven from a **HyperExecute Linux runner**. See [Real-Device Suites on the Grid](#real-device-suites-on-the-grid).
+- **Real-device suites** (`target: android` or `target: ios`) run on **real devices in the TestMu AI cloud**, driven from a **HyperExecute Linux runner**. See [Real-Device Suites on the Grid](#real-device-suites-on-the-grid).
 
 ```bash
 kane-cli plugin install remote-execution                                          # once
@@ -34,10 +33,10 @@ kane-cli testrun run --match '^tests/devices/' --remote --parallel 2            
 
 | You need | Why | How to check |
 |---|---|---|
-| A <BrandName /> plan that includes **HyperExecute**, with **macOS runner concurrency** for web, emulator, and simulator suites, or **Linux runner concurrency** for real-device suites | Every remote run is a HyperExecute job | Ask your account owner, or open the HyperExecute dashboard for your organisation |
+| A TestMu AI plan that includes **HyperExecute**, with **macOS runner concurrency** for web, emulator, and simulator suites, or **Linux runner concurrency** for real-device suites | Every remote run is a HyperExecute job | Ask your account owner, or open the HyperExecute dashboard for your organisation |
 | For real-device suites: **KaneAI Max** (one real device) or **KaneAI credits + Real Device Plus Automation Cloud** | The devices come from your real-device plan | See [Real Devices: Plan Requirements](https://www.testmuai.com/docs/kane-cli-mobile-real-device#plan-requirements) |
 | The `remote-execution` plugin | It owns the HyperExecute binary kane-cli dispatches with | `kane-cli plugin install remote-execution`, then `kane-cli plugin doctor remote-execution` |
-| A <BrandName /> **username and access key** | HyperExecute authenticates with basic auth. An OAuth profile is exchanged for them automatically; otherwise pass `--username` and `--access-key` | `kane-cli whoami` |
+| A TestMu AI **username and access key** | HyperExecute authenticates with basic auth. An OAuth profile is exchanged for them automatically; otherwise pass `--username` and `--access-key` | `kane-cli whoami` |
 | A project directory that **contains the tests** | The current directory is zipped and shipped as the job payload | Run from the repository root, or any parent of the tests |
 | Recordings **not gitignored** | The payload respects `.gitignore`, and an ignored `output-<stem>/` never reaches the grid. Builds are not payload, see [The app under test on the grid](#the-app-under-test-on-the-grid) | `--dry-run` reports `gitignored_inputs`; un-ignore with, for example, `!output-*/` |
 
@@ -129,7 +128,7 @@ The two platforms assign devices differently:
 
 ## Real-device suites on the grid
 
-`target: android` and `target: ios` tests run on real devices in the <BrandName /> cloud. The job runs on a **HyperExecute Linux runner**, and each member opens its own device session, so:
+`target: android` and `target: ios` tests run on real devices in the TestMu AI cloud. The job runs on a **HyperExecute Linux runner**, and each member opens its own device session, so:
 
 - `--parallel N` runs N members at once, up to the real devices your plan allows. A session beyond that queues for up to 15 minutes (see [Plan Requirements](https://www.testmuai.com/docs/kane-cli-mobile-real-device#plan-requirements)).
 - Android and iOS real-device members can share one job.
@@ -139,7 +138,7 @@ Kane CLI resolves each member's device on your machine. It picks the device name
 
 1. `--device-name` / `--os-version`
 2. The test file's `device_name:` / `os_version:`
-3. **The hub picks** any free device. The hub is the <BrandName /> service that assigns real devices to sessions.
+3. **The hub picks** any free device. The hub is the TestMu AI service that assigns real devices to sessions.
 
 You can set the name alone or the version alone, and a name can be a pattern. To list the real devices the cloud has:
 

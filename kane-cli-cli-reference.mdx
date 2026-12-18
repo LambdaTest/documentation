@@ -7,7 +7,6 @@ keywords: ['kane cli reference', 'kane cli commands', 'kaneai', 'testmu ai', 'cl
 "og:description": "Complete command and flag reference for Kane CLI: all commands, options, exit codes, TUI slash commands, keyboard shortcuts, and directory structure."
 ---
 
-import { BrandName } from "/snippets/BrandName.mdx";
 import { KaneCliCta } from "/snippets/KaneCliCta.mdx";
 
 ## Commands
@@ -38,7 +37,7 @@ kane-cli run "<objective>" [options]
 | `--max-steps <n>` | Maximum agent reasoning steps | `50` |
 | `--timeout <s>` | Abort after N seconds | No limit |
 | `--cdp-endpoint <url>` | Connect to an existing Chrome via CDP | Auto-launch Chrome |
-| `--ws-endpoint <url>` | Connect to a Playwright WebSocket endpoint (e.g. <BrandName /> `wss://`). The run still executes on this machine and drives that browser; to run a whole suite on the grid, use [`testrun run --remote`](https://www.testmuai.com/docs/kane-cli-remote-execution) | Local Chrome |
+| `--ws-endpoint <url>` | Connect to a Playwright WebSocket endpoint (e.g. TestMu AI `wss://`). The run still executes on this machine and drives that browser; to run a whole suite on the grid, use [`testrun run --remote`](https://www.testmuai.com/docs/kane-cli-remote-execution) | Local Chrome |
 | `--variables <json>` | Inline variable JSON | None |
 | `--variables-file <path>` | Load variables from a JSON file | None |
 | `--global-context <file>` | Override global context markdown | `~/.testmuai/kaneai/global-memory.md` |
@@ -62,7 +61,7 @@ kane-cli run "<objective>" [options]
 
 If a `{{name}}` in the objective has no value, kane-cli prints a warning and the run continues. The name is typed literally as written, unless a step sets its value first. The warning does not change the exit code. See [Unresolved variables](https://www.testmuai.com/docs/kane-cli-modes#unresolved-variables).
 
-**Mobile run flags**. The `emulator` and `simulator` targets need macOS Apple Silicon. The `android` and `ios` targets run on a [real device](https://www.testmuai.com/docs/kane-cli-mobile-real-device) in the <BrandName /> cloud, from any machine. A real device comes from the **device hub**, the cloud service that hands out real devices to test sessions.
+**Mobile run flags**. The `emulator` and `simulator` targets need macOS Apple Silicon. The `android` and `ios` targets run on a [real device](https://www.testmuai.com/docs/kane-cli-mobile-real-device) in the TestMu AI cloud, from any machine. A real device comes from the **device hub**, the cloud service that hands out real devices to test sessions.
 
 | Flag | Description | Default |
 |------|-------------|---------|
@@ -91,7 +90,7 @@ kane-cli doctor --target simulator --install   # install the test tooling Kane C
 
 ### `kane-cli devices list`
 
-List the emulators, simulators, or real devices Kane CLI can run against. `--target` is required: `emulator`, `simulator`, `android`, or `ios`. `android` and `ios` list the real devices in the <BrandName /> cloud and take `--remote`. To choose a device for a run, pass `--device-name` and `--os-version` exactly as the list prints them.
+List the emulators, simulators, or real devices Kane CLI can run against. `--target` is required: `emulator`, `simulator`, `android`, or `ios`. `android` and `ios` list the real devices in the TestMu AI cloud and take `--remote`. To choose a device for a run, pass `--device-name` and `--os-version` exactly as the list prints them.
 
 ```bash
 kane-cli devices list --target emulator             # the emulators on this machine
@@ -261,7 +260,7 @@ kane-cli plugin remove remote-execution
 
 ### `kane-cli login`
 
-Authenticate with <BrandName />. Opens a browser for OAuth, or accepts credentials for basic auth.
+Authenticate with TestMu AI. Opens a browser for OAuth, or accepts credentials for basic auth.
 
 ```bash
 # OAuth (interactive)
@@ -270,9 +269,12 @@ kane-cli login [--profile <name>]
 # Basic auth (non-interactive)
 kane-cli login --username <user> --access-key <key> [--profile <name>]
 
-# Free trial token, read from stdin (0.10.19 or later)
+# Free trial token (0.10.19 or later): read from stdin, or passed as a value
 kane-cli login --token-stdin --identity <name>
+kane-cli login --token <token> --identity <name>
 ```
+
+`--token` with no value at a terminal asks for the token in a hidden prompt. `--identity` names who is using the trial, for example `claude-code`, `codex` or `human`, and both token options need it.
 
 No account yet? `kane-cli --help --free-onboarding` lists the steps to start a free one-hour trial. Add `--agent` for JSON. See [No Account Yet](https://www.testmuai.com/docs/kane-cli-authentication#no-account-yet).
 

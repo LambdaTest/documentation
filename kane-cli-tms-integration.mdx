@@ -7,10 +7,9 @@ keywords: ['kane cli tms', 'kane cli test manager', 'kane cli upload', 'kane cli
 "og:description": "Kane CLI uploads every session to TestMu AI Test Manager as a test case. Learn the upload pipeline, project and folder selection, code export, and share links."
 ---
 
-import { BrandName } from "/snippets/BrandName.mdx";
 import { KaneCliCta } from "/snippets/KaneCliCta.mdx";
 
-By default, Kane CLI uploads each session to <BrandName /> Test Manager as a test case. This happens for every session in both the TUI and the CLI, with no setup needed.
+By default, Kane CLI uploads each session to TestMu AI Test Manager as a test case. This happens for every session in both the TUI and the CLI, with no setup needed.
 
 This page covers what gets uploaded, where it lands, and the features built on the upload: project and folder selection, code export, share links, the feedback prompt after a session, and the local session directory.
 
@@ -18,7 +17,7 @@ This page covers what gets uploaded, where it lands, and the features built on t
 
 ## What Gets Uploaded
 
-When a session ends, Kane CLI runs an upload pipeline that finalises the test case in Test Manager. Two kinds of artefacts move from your machine to <BrandName />:
+When a session ends, Kane CLI runs an upload pipeline that finalises the test case in Test Manager. Two kinds of artefacts move from your machine to TestMu AI:
 
 - **Screenshots**: uploaded one by one while the agent runs, so most of them are already in place when the session ends. PNG screenshots are converted to WebP before upload.
 - **Run artefacts and metadata**: packaged when the session exits. This includes the action logs for each run, an execution record that describes the run (objective, status, steps, durations, variables in scope), and the zipped contents of the session's run directories.
@@ -97,7 +96,7 @@ Kane CLI also picks a default when a configured project or folder was deleted, r
 
 ### Finding Your Test Case in Test Manager
 
-After a successful upload, Kane CLI prints two links to the terminal (see [Share Links at Session Exit](#share-links-at-session-exit)). Both open the new test case in <BrandName /> Test Manager. From there you can browse the project and folder (configured by you or picked by default), view the run summary, and look at individual steps and screenshots.
+After a successful upload, Kane CLI prints two links to the terminal (see [Share Links at Session Exit](#share-links-at-session-exit)). Both open the new test case in TestMu AI Test Manager. From there you can browse the project and folder (configured by you or picked by default), view the run summary, and look at individual steps and screenshots.
 
 ---
 
@@ -152,8 +151,8 @@ The same code is also available alongside the test case in Test Manager.
 
 When the upload finishes successfully, Kane CLI prints a small links block to the terminal. You see up to three links, depending on what was generated:
 
-- **ShareLink**: a shareable session URL on <BrandName /> Test Manager with a short-lived share ID. Anyone you send it to can view the run summary without access to the project. Share links expire after seven days.
-- **TestCase**: a direct URL to the test case dashboard in your Test Manager project. Use it when you are signed in to <BrandName /> and want to look at the run in detail.
+- **ShareLink**: a shareable session URL on TestMu AI Test Manager with a short-lived share ID. Anyone you send it to can view the run summary without access to the project. Share links expire after seven days.
+- **TestCase**: a direct URL to the test case dashboard in your Test Manager project. Use it when you are signed in to TestMu AI and want to look at the run in detail.
 - **CodeExport**: a `file://` link to the directory on your machine that holds the generated Playwright code. It appears only when code export is on and produced files.
 
 The links stay in your terminal scrollback after Kane CLI exits, so you can come back to them later.

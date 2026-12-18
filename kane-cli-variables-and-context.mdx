@@ -7,7 +7,6 @@ keywords: ['kane cli variables', 'kane cli context', 'kaneai', 'testmu ai', 'sec
 "og:description": "Use variables to parameterize objectives with secrets and reusable values. Use context files to give the agent project-specific knowledge."
 ---
 
-import { BrandName } from "/snippets/BrandName.mdx";
 import { KaneCliCta } from "/snippets/KaneCliCta.mdx";
 
 **Variables** keep credentials and test data out of your objectives. You reference a reusable value or secret by name, so you can run the same test with different inputs without editing the objective text. **Context files** give the agent standing background information: guidance, conventions, and notes that apply to every run.
@@ -32,7 +31,7 @@ Variables are defined in JSON, as an object keyed by variable name. Each entry d
 | Field | Required | Type | Default | Description |
 |-------|----------|------|---------|-------------|
 | `value` | Yes | string | None | The variable's value. A number is accepted and loaded as a string (`8080` becomes `"8080"`). A boolean, object, or array is not accepted as a value. Entries without `value` are ignored. |
-| `secret` | No | boolean | `false` | When `true`, the value is masked in logs and sent to the <BrandName /> secrets store instead of being synced as a plain Test Manager variable. |
+| `secret` | No | boolean | `false` | When `true`, the value is masked in logs and sent to the TestMu AI secrets store instead of being synced as a plain Test Manager variable. |
 | `syntax` | No | string | `{{<name>}}` | Custom placeholder syntax. Defaults to the double-brace form with the variable name. |
 
 ### Usage in Objectives
@@ -132,7 +131,7 @@ Mark a variable as secret by setting `"secret": true`:
 }
 ```
 
-Secret values are masked in displayed output and logs, and are routed to the <BrandName /> secrets store instead of being synced to Test Manager as plain variables. Use this for credentials, tokens, and anything else that should not appear in shareable artifacts.
+Secret values are masked in displayed output and logs, and are routed to the TestMu AI secrets store instead of being synced to Test Manager as plain variables. Use this for credentials, tokens, and anything else that should not appear in shareable artifacts.
 
 ### Runtime Namespaces: global, environment, smart
 
@@ -182,7 +181,7 @@ How they behave:
 | `{{smart.random_string_56}}` | `Xk2…` | 56 letters and digits |
 | `{{smart.random_email}}` | `k3j9x0a1bq@example.com` | 10 random characters, then `@example.com` |
 | `{{smart.random_phone}}` | `7294810356` | 10 digits |
-| `{{smart.user_name}}` | `jane` | Your <BrandName /> username |
+| `{{smart.user_name}}` | `jane` | Your TestMu AI username |
 
 - Smart variables take no arguments. For a date format or offset the table does not have, describe it in the objective instead ("pick the date one week from today").
 - Dates and times in a browser run are in **UTC**, not your machine's time zone. Keep that in mind around midnight.

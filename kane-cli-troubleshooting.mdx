@@ -7,7 +7,6 @@ keywords: ['kane cli troubleshooting', 'kaneai errors', 'testmu ai', 'chrome fai
 "og:description": "Fix common Kane CLI issues: Chrome launch failures, auth errors, run timeouts, variables not resolving, upload failures, and Agent Mode output problems."
 ---
 
-import { BrandName } from "/snippets/BrandName.mdx";
 import { KaneCliCta } from "/snippets/KaneCliCta.mdx";
 
 This page lists common problems with Kane CLI, what causes them, and how to fix them. If you are new to the CLI, start with [Installation](https://www.testmuai.com/docs/kane-cli-installation) and [Quick Start](https://www.testmuai.com/docs/kane-cli-quickstart). For setup questions, see [Configuration](https://www.testmuai.com/docs/kane-cli-configuration) and [Authentication](https://www.testmuai.com/docs/kane-cli-authentication).
@@ -97,7 +96,7 @@ This means Kane CLI could not produce a valid auth token for the configured envi
 
 **Fix for CI / non-interactive use:**
 
-Kane CLI can authenticate with username and access key instead of OAuth. Verify both values against the credentials shown in your <BrandName /> dashboard, then pass them on the command line:
+Kane CLI can authenticate with username and access key instead of OAuth. Verify both values against the credentials shown in your TestMu AI dashboard, then pass them on the command line:
 
 ```bash
 kane-cli run "<objective>" \
@@ -117,13 +116,13 @@ If they still do not work, regenerate the access key in the dashboard and retry.
 kane-cli login --username "YOUR_LT_USERNAME" --access-key "YOUR_LT_ACCESS_KEY"
 ```
 
-Get credentials from the <BrandName /> [dashboard](https://accounts.lambdatest.com/dashboard) > **Credentials**.
+Get credentials from the TestMu AI [dashboard](https://accounts.lambdatest.com/dashboard) > **Credentials**.
 
 ### Basic auth not working
 
 **Cause:** Wrong username or access key.
 
-**Fix:** Verify your credentials on the <BrandName /> dashboard. Username and access key are case-sensitive. Make sure you're using the access key (not the password).
+**Fix:** Verify your credentials on the TestMu AI dashboard. Username and access key are case-sensitive. Make sure you're using the access key (not the password).
 
 ### "Login failed — fetch failed" / SSL certificate errors
 
@@ -268,11 +267,11 @@ In dev mode, setup failures and failures to find the runner print an explanation
 
 ### "Upload failed" or "Test Manager error"
 
-**Cause:** Kane CLI uploads run artifacts to <BrandName /> Test Manager at the end of the session, and that upload failed.
+**Cause:** Kane CLI uploads run artifacts to TestMu AI Test Manager at the end of the session, and that upload failed.
 
 **Fix:**
 1. **Authentication.** Check `kane-cli whoami` and log in again if needed. The Test Manager upload needs a valid token (or basic auth) for the configured environment.
-2. **Network connectivity.** The upload connects to the <BrandName /> control plane and a cloud storage endpoint. Make sure a proxy or firewall is not blocking outbound HTTPS.
+2. **Network connectivity.** The upload connects to the TestMu AI control plane and a cloud storage endpoint. Make sure a proxy or firewall is not blocking outbound HTTPS.
 3. **Project and folder.** If `kane-cli config show` reports an empty `project_id`, you do not need to do anything: Kane CLI picks a default project on the first run. To upload to a specific project or folder, set it with `kane-cli config project <id>` / `kane-cli config folder <id>` (use `kane-cli projects list` / `kane-cli folders list` to find IDs), or pick one in the TUI. If a configured project was deleted or renamed, Kane CLI detects it and picks a default instead. An invalid ID typed by mistake is handled the same way. See [Test Manager Integration](https://www.testmuai.com/docs/kane-cli-tms-integration) for the full behavior.
 
 ---

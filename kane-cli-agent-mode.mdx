@@ -7,7 +7,6 @@ keywords: ['kane cli agent mode', 'ndjson', 'kaneai', 'testmu ai', 'ai agent int
 "og:description": "Use the --agent flag to get structured NDJSON output from Kane CLI: designed for AI coding agents like Claude Code, Codex CLI, and Gemini CLI."
 ---
 
-import { BrandName } from "/snippets/BrandName.mdx";
 import { KaneCliCta } from "/snippets/KaneCliCta.mdx";
 
 Agent Mode outputs structured NDJSON instead of the interactive terminal UI. It's how AI coding agents (Claude Code, Codex CLI, Gemini CLI) consume Kane CLI results: parse events programmatically, extract the final result, and present it to the user.
@@ -137,7 +136,7 @@ Kane CLI checks every `{{name}}` in the objective before the run starts. If a na
 | `duration` | Run time in seconds |
 | `credits_consumed` | Credits the run used, as a decimal number, when reported. Round it for display. Older releases called this field `credits` |
 | `final_state` | Values saved with "store ... as" in the objective |
-| `test_url` | Link to the test case in <BrandName /> Test Manager. Present when the upload succeeded |
+| `test_url` | Link to the test case in TestMu AI Test Manager. Present when the upload succeeded |
 | `session_dir` | The session folder. The sealed evidence pack is in its `evidence/` subfolder |
 | `run_dir` | Legacy. The folder it names is no longer created: run logs and screenshots are in the evidence pack |
 | `result_code` | Optional machine classification of the result. See [Error Codes](https://www.testmuai.com/docs/kane-cli-error-codes). With `--bug-detection`, a confirmed product bug arrives as `result_code` `740` with a `verdict` object |

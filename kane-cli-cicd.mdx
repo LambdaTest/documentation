@@ -7,7 +7,6 @@ keywords: ['kane cli cicd', 'github actions browser testing', 'kaneai', 'testmu 
 "og:description": "Integrate Kane CLI into GitHub Actions, GitLab CI, Jenkins, Bitbucket Pipelines, and Docker for automated browser testing."
 ---
 
-import { BrandName } from "/snippets/BrandName.mdx";
 import { KaneCliCta } from "/snippets/KaneCliCta.mdx";
 
 Kane CLI runs headless in CI/CD pipelines, with credentials passed as environment variables or inline flags. Tests fail fast on assertion errors and return standard exit codes that your pipeline can act on.
@@ -49,14 +48,14 @@ These patterns apply to every CI system. The platform recipes below differ only 
     --username "$LT_USERNAME" --access-key "$LT_ACCESS_KEY"
   ```
 
-  This requires a <BrandName /> plan with HyperExecute macOS runners. Web and mobile tests must go in separate runs. Choose devices with `kane-cli devices list --target emulator|simulator --remote`, and allow a timeout of about 10 minutes. See [Remote Runs](https://www.testmuai.com/docs/kane-cli-remote-execution).
+  This requires a TestMu AI plan with HyperExecute macOS runners. Web and mobile tests must go in separate runs. Choose devices with `kane-cli devices list --target emulator|simulator --remote`, and allow a timeout of about 10 minutes. See [Remote Runs](https://www.testmuai.com/docs/kane-cli-remote-execution).
 
 <Warning>
 **Chrome Requirement**
 
 Kane CLI launches Chrome itself, so your CI image must have Chrome on `PATH`. If the image cannot include Chrome, you have two options:
 
-- For a single `kane-cli run` or `testmd run`, connect to a remote browser with `--cdp-endpoint <url>` or `--ws-endpoint <url>`, for example a <BrandName /> `wss://` endpoint. Kane CLI still runs on your runner and drives that browser.
+- For a single `kane-cli run` or `testmd run`, connect to a remote browser with `--cdp-endpoint <url>` or `--ws-endpoint <url>`, for example a TestMu AI `wss://` endpoint. Kane CLI still runs on your runner and drives that browser.
 - For a whole suite, `kane-cli testrun run … --remote` moves the run itself to the grid, as described above.
 </Warning>
 
@@ -81,7 +80,7 @@ kane-cli run "Verify checkout flow completes" \
   --timeout 300
 ```
 
-Get your username and access key from the <BrandName /> [dashboard](https://accounts.lambdatest.com/dashboard) > **Credentials**.
+Get your username and access key from the TestMu AI [dashboard](https://accounts.lambdatest.com/dashboard) > **Credentials**.
 
 New to GitHub's secret scopes? See how [GitHub Actions secrets](https://www.testmuai.com/blog/github-actions-secrets/) work.
 
@@ -135,6 +134,42 @@ jobs:
 ```
 
 To run your committed tests instead, replace `objective` with `test-files: "tests/**/*_test.md"`, and set `parallel` for more Chrome workers. `@main` tracks the latest action. Pin a release tag of the kane-cli repository for a fixed version. Pull requests from forks get a read-only token, so the action skips the comment there. All inputs, outputs, and example workflows are in the [action's README](https://github.com/LambdaTest/kane-cli/tree/main/integrations/github-action/kane-cli-browser-run).
+
+**Test a Next.js app on the runner.** Build and start the app in the same job, wait until it answers, then run your committed tests against it. Add `LT_USERNAME` and `LT_ACCESS_KEY` as repository secrets, then save this as `.github/workflows/kane.yml`.
+
+```yaml
+name: Kane browser check
+on: [pull_request]
+
+permissions:
+  contents: read
+  pull-requests: write   # lets the action post the verdict comment
+
+jobs:
+  verify-ui:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      # Next.js app under test: build and start it on the runner
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm ci
+      - run: npm run build
+      - run: npm run start &
+      - run: npx wait-on http://localhost:3000
+
+      - uses: LambdaTest/kane-cli/integrations/github-action/kane-cli-browser-run@main
+        with:
+          test-files: "tests/**/*_test.md"
+          parallel: "3"
+          username: ${{ secrets.LT_USERNAME }}
+          access-key: ${{ secrets.LT_ACCESS_KEY }}
+```
+
+The build-and-start steps for the Next.js app are ordinary GitHub Actions steps and are not part of the Kane CLI action. `npm run build`, `npm run start` and port 3000 are Next.js defaults; `wait-on` is a separate npm package that holds the job until the app answers. Pull requests from forks get no repository secrets, so the action cannot sign in there. To block merging, mark the `verify-ui` check as required in branch protection.
 
 **Or call Kane CLI yourself.** This workflow installs Chrome and Kane CLI, runs one objective, and uploads the evidence:
 
