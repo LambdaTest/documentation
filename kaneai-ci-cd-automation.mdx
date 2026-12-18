@@ -6,8 +6,6 @@ keywords: ['testmu ai automation', 'testmu ai kaneai', 'kaneai guided walkthroug
 "og:description": "Automate test run execution on KaneAI with CI/CD tools like GitHub Actions and Jenkins. Follow our step-by-step guide for seamless integration."
 ---
 
-import { BrandName } from "/snippets/BrandName.mdx";
-
 ---
 
 This guide provides a detailed walkthrough for automating the execution of test runs using CI/CD tools such as GitHub Actions or Jenkins on the KaneAI platform. By following these steps, you can effortlessly integrate test run executions with your pipelines.
@@ -15,7 +13,7 @@ This guide provides a detailed walkthrough for automating the execution of test 
 ## Prerequisites
 - Access to Test Manager.
 - A project with KaneAI-generated test cases.
-- Credentials for <BrandName /> platform.
+- Credentials for TestMu AI platform.
 
 ## Step-by-Step Guide
 ### Step 1: Navigate to the Test Manager
@@ -41,7 +39,7 @@ Replace `<TestRunID>` with the actual ID from the URL and set additional optiona
 - **title**: Assign a unique job title; a random one will be generated if omitted.
 - **region**: Choose a region for web tests such as _eastus_ or _centralindia_ to select the region from where the VM is allocated.
 - **mobile_region**: Choose a region for mobile app tests such as _us_,_ap_ or _eu_ to select the region from where the device is allocated.
-- **tunnel**: Add the parameter and tunnel name if you want to run using <BrandName /> Tunnel for private applications. See more details for tunnel [here](/kane-ai-geolocation-tunnel-proxy/#tunnel-support).
+- **tunnel**: Add the parameter and tunnel name if you want to run using TestMu AI Tunnel for private applications. See more details for tunnel [here](/kane-ai-geolocation-tunnel-proxy/#tunnel-support).
 - **dedicated_proxy**: Add the region of the dedicated proxy such as _us_ or _eu_, #Optional, either tunnel or dedicated proxy or geolocation can be used in a single API call.
 - **geolocation**: Add the resgion of the geolocation that you want to run your tests from. You can find the list of support geolocations [here](https://www.testmuai.com/support/docs/selenium-geolocation-capabilities/).
 - **environment_id**: Define the environment on which you want to run the test run if required.
@@ -118,7 +116,7 @@ The API response contains the job ID for both jobs created for desktop web tests
 ```
 
 ### Step 4: Authenticate and Trigger the Job
-- Provide your <BrandName /> username and access key for Basic Authentication.
+- Provide your TestMu AI username and access key for Basic Authentication.
 - Submit the API call to trigger the job. The process will start within seconds.
 
 <Warning>

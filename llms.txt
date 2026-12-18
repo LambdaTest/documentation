@@ -1,80 +1,129 @@
-# TestMu AI Documentation
+# Kane CLI and KaneAI documentation
 
-> Documentation for Kane CLI, TestMu AI's AI-powered command-line tool that runs browser and mobile app tests written in plain English. Install with `npm install -g @testmuai/kane-cli` and sign in with `kane-cli login`. `kane-cli run` exits 0 when the run passed, 1 when it went ahead and did not pass or the upload failed, 2 when it did not start (sign-in, configuration, network), and 3 when it was canceled or hit `--timeout`. To read any docs page as Markdown, append `.md` to its URL. For the rest of the TestMu AI documentation, see the [full documentation index](https://www.testmuai.com/support/docs/llms.txt).
+> Documentation index for Kane CLI and KaneAI, two products of TestMu AI (formerly LambdaTest). Kane CLI is a command-line testing agent: it runs a plain-English check in a real Chrome browser or a mobile app and exits 0 (passed), 1 (failed), 2 (did not start) or 3 (timeout or cancelled). KaneAI is a web platform where a person writes web and mobile tests in natural language and runs them on the TestMu AI cloud.
 
-The kane-cli GitHub repo (docs, skills, installer, integrations) and the npm package are licensed Apache-2.0. Kane CLI is a TestMu AI product.
+Kane CLI docs are served at https://www.testmuai.com/docs/ and each page is also available as Markdown by appending `.md` to its URL. KaneAI docs are served at https://www.testmuai.com/support/docs/. For the rest of the TestMu AI documentation, see the [full documentation index](https://www.testmuai.com/support/docs/llms.txt). Kane CLI is a TestMu AI product. The github.com/LambdaTest/kane-cli repository (docs, skills, the installer and integrations) is Apache-2.0; it does not contain the Kane CLI source code. Facts on this page were checked against the live docs and Kane CLI 0.10.19 on 2026-12-17.
 
-## Kane CLI docs
-- [How to Run Your First Kane CLI Test](https://www.testmuai.com/docs/kane-cli-quickstart): Authenticate Kane CLI and run your first browser automation test in under 5 minutes.
-- [How to Install Kane CLI](https://www.testmuai.com/docs/kane-cli-installation): Install Kane CLI using npm or Homebrew. Supports macOS (Apple Silicon and Intel), Linux (x64 and arm64), and Windows (x64).
-- [How to Authenticate Kane CLI](https://www.testmuai.com/docs/kane-cli-authentication): Authenticate Kane CLI with OAuth or basic auth, manage multiple profiles, and securely store credentials.
-- [Kane CLI: AI Test Automation Overview](https://www.testmuai.com/docs/kane-cli-introduction): Kane CLI is an AI-powered command-line tool that runs browser and native mobile app tests in plain English: from your terminal, IDE, or CI pipeline.
-- [How to Use Kane CLI Agent Mode](https://www.testmuai.com/docs/kane-cli-agent-mode): Use the --agent flag to get structured NDJSON output from Kane CLI: designed for AI coding agents like Claude Code, Codex CLI, and Gemini CLI.
-- [Kane CLI run exit codes](https://www.testmuai.com/docs/kane-cli-agent-mode#exit-codes-for-kane-cli-run): `kane-cli run` exits 0 when the run passed, 1 when it went ahead and did not pass or the upload failed, 2 when it did not start (no credits used, and there may be no `run_end` line), and 3 when it was canceled or hit `--timeout`.
-- [Kane CLI Plugin for Claude Code](https://www.testmuai.com/docs/kane-cli-claude-code-plugin): Install kane-qe, the Kane CLI plugin for Claude Code: a live band above the prompt for every Kane CLI test, a result card in the chat, a pane for steps, assurance and history, and a nudge to test what Claude changed.
-- [Kane CLI AGENTS.md: Agent MD File for Coding Agents](https://www.testmuai.com/docs/kane-cli-agents-md): Add the Kane CLI AGENTS.md file to your repository as AGENTS.md, CLAUDE.md, or GEMINI.md so any AI coding agent can test web and mobile apps with Kane CLI.
-- [How to Use Kane CLI in AI Coding Agents](https://www.testmuai.com/docs/kane-cli-skills): Install the Kane CLI skill for Claude Code, Codex CLI, or Gemini CLI to enable browser automation directly from your AI coding agent.
-- [How to Use Kane CLI with AI Coding Agents](https://www.testmuai.com/docs/kane-cli-with-ai-coding-agents): See how Kane CLI gives AI coding agents a real browser, with walkthroughs for Claude Code, Cursor, Gemini CLI, and Kiro, plus patterns that work in any agent.
-- [How to Use Kane CLI with Claude Code](https://www.testmuai.com/docs/kane-cli-claude-code): Set up Kane CLI for Claude Code with the kane-qe plugin, the skill or a CLAUDE.md block, so Claude Code verifies web and mobile changes in a real browser and reports a pass or fail.
-- [How to Use Kane CLI with OpenAI Codex](https://www.testmuai.com/docs/kane-cli-codex): Set up Kane CLI for OpenAI Codex CLI with an AGENTS.md block, so Codex verifies web and mobile changes in a real browser and reports a pass or fail.
-- [Kane CLI Modes: TUI, Headless & Agent](https://www.testmuai.com/docs/kane-cli-modes): Kane CLI has three modes: Interactive TUI for development, Headless CLI for scripts and CI/CD, and Agent Mode for AI coding agent integrations.
-- [How to Write Kane CLI Objectives](https://www.testmuai.com/docs/kane-cli-writing-objectives): Learn the three objective patterns: actions, assertions, and extractions: and how to write natural language objectives that produce reliable test results.
-- [How to Make API Calls with Kane CLI](https://www.testmuai.com/docs/kane-cli-api-calls): Have the Kane CLI agent make HTTP API calls directly inside an objective to seed data, hit a backend, then assert on or reuse the response.
-- [How to Set Browser State in Kane CLI](https://www.testmuai.com/docs/kane-cli-browser-state): Set cookies, localStorage, and the clipboard directly from a Kane CLI objective to seed state before a flow or test copy and paste behavior.
-- [How to Use Variables in Kane CLI](https://www.testmuai.com/docs/kane-cli-variables-and-context): Use variables to parameterize objectives with secrets and reusable values. Use context files to give the agent project-specific knowledge.
-- [How to Configure Kane CLI](https://www.testmuai.com/docs/kane-cli-configuration): Configure Kane CLI settings including window size, Chrome profiles, Test Manager project and folder, run mode, and code export.
-- [How to Upload Kane CLI Tests to Test Manager](https://www.testmuai.com/docs/kane-cli-tms-integration): Kane CLI uploads every session to TestMu AI Test Manager as a test case. Learn the upload pipeline, project and folder selection, code export, and share links.
-- [How to Write Kane CLI Tests in Markdown](https://www.testmuai.com/docs/kane-cli-testmd): Write browser tests as Markdown that replay from cache after the first run: no LLM cost, faster runs. Commit to git, share recordings, and run in CI.
-- [Composing Tests (@import)](https://www.testmuai.com/docs/kane-cli-testmd-composition): Split a test.md into reusable helper files with @import: syntax, path resolution, optional imports, what propagates, variables across imports, helper outputs and sharing helpers across projects.
-- [Running test.md Files](https://www.testmuai.com/docs/kane-cli-testmd-running): Run and replay test.md files with kane-cli testmd: the full flag reference, how a run works, replay versus author, the cascade rule, lock conflicts, output directory, exit codes and the testmd list, status, delete, export and sync commands.
-- [Batch Runs (testrun)](https://www.testmuai.com/docs/kane-cli-testrun): Run many authored _test.md files as one execution with kane-cli testrun run: tag and regex selection, parallel workers, preflight, dry runs, exit codes and a single sealed evidence pack.
-- [Remote Runs on the Cloud Grid](https://www.testmuai.com/docs/kane-cli-remote-execution): Dispatch a suite of _test.md files to HyperExecute with kane-cli testrun run --remote: grid browsers for web suites, grid emulators and simulators, and real Android and iOS devices, from any machine.
-- [How to Test Mobile Apps with Kane CLI](https://www.testmuai.com/docs/kane-cli-mobile): Run Kane CLI tests on mobile virtual devices, locally on macOS Apple Silicon or on the cloud grid from any machine. Set up the iOS Simulator or the Android Emulator and drive a native app.
-- [How to Test on Real Android and iOS Devices with Kane CLI](https://www.testmuai.com/docs/kane-cli-mobile-real-device): Run Kane CLI native app tests on real Android and iOS devices in the TestMu AI cloud from any machine. Pick a device, pass an .apk, .aab, or .ipa build, and run single tests or suites.
-- [Kane CLI Use Cases by Category](https://www.testmuai.com/docs/kane-cli-use-cases): Browse Kane CLI use cases by category, from API testing to everything you can drive with a single natural-language command.
-- [API Testing Use Cases](https://www.testmuai.com/docs/api-testing-with-kane-cli): API testing use cases for Kane CLI, from smoke tests and auth-token chaining to schema validation, SLA gates, and multi-step API transactions, each with the exact steps to follow.
-- [E-commerce Testing Use Cases](https://www.testmuai.com/docs/kane-cli-ecommerce-testing): E-commerce testing use cases for Kane CLI: search, variants, cart, checkout, discounts, grocery slots, orders, returns, and store admin, each with a recorded run and the exact test.md file behind it.
-- [Payments Testing Use Cases](https://www.testmuai.com/docs/kane-cli-payments-testing): Payments testing use cases for Kane CLI: card checkout, declines, stored cards, wallets, bank redirects, UPI, pay later, EMI, payment links, invoices, refunds, disputes, and webhook parity, each with a recorded run and its test.md file.
-- [DevTools and Performance Testing Use Cases](https://www.testmuai.com/docs/kane-cli-devtools-performance-testing): DevTools and performance testing use cases for Kane CLI: assert on network calls, console errors, localStorage, clipboard, Core Web Vitals, page load time, and API response time from a natural language objective.
-- [Security and Access Control Testing Use Cases](https://www.testmuai.com/docs/kane-cli-security-access-testing): Security and access control testing use cases for Kane CLI: role-based access, sign-in gates, rejected credentials, session cookie flags, token storage, sign-out, and keeping secrets out of tests.
-- [CI/CD and DevOps Testing Use Cases](https://www.testmuai.com/docs/kane-cli-cicd-devops-testing): CI/CD and DevOps testing use cases for Kane CLI: gate a deploy in GitHub Actions, monitor production on a schedule, check the UI before a pull request, run suites in parallel, and move suites to the cloud grid.
-- [Regression and End-to-End Testing Use Cases](https://www.testmuai.com/docs/kane-cli-regression-e2e-testing): Regression and end-to-end testing use cases for Kane CLI: UI and API in one run, save once and replay on every build, recover when the UI changes, promote a passing run to a committed test, and separate product bugs from test issues.
-- [Test Generation and Exploration Use Cases](https://www.testmuai.com/docs/kane-cli-test-generation-exploration): Test generation and exploratory testing use cases for Kane CLI: generate test cases from a description, from a screenshot or a spec, design a requirement-linked suite from a PRD, and explore an app to map its screens and design tests.
-- [Mobile App Testing Use Cases](https://www.testmuai.com/docs/kane-cli-mobile-app-testing): Mobile app testing use cases for Kane CLI: run a natural language check on an Android emulator or an iOS simulator, commit mobile test.md files, reuse one flow on web and mobile, and run mobile suites on the cloud grid.
-- [How to Generate Test Cases with Kane CLI](https://www.testmuai.com/docs/kane-cli-generate): Turn a plain-language description of what to test into structured scenarios and test cases with kane-cli generate, then save them as runnable _test.md files.
-- [How to Use the Kane CLI Generate Flow](https://www.testmuai.com/docs/kane-cli-generate-workflow): Walk the kane-cli generate loop end to end: generate, refine in plain language, save functional cases as _test.md files, and run them with testmd.
-- [The Kane CLI Assurance Lifecycle](https://www.testmuai.com/docs/kane-cli-assurance): Go from requirements to designed, runnable tests with the kane-cli assurance commands: every test linked to what it verifies, coverage from evidence.
-- [How to Build the Kane CLI Context Graph](https://www.testmuai.com/docs/kane-cli-assurance-context): Snapshot requirement documents into a local, content-addressed store and extract use-cases with an AI agent using kane-cli context.
-- [Requirement Sources](https://www.testmuai.com/docs/kane-cli-assurance-sources): Every source type kane-cli can ingest as a requirement: text, PDF, Word documents, images, and remote sources by URL including Jira issues, Confluence pages, Linear issues and documents, and public web pages.
-- [How to Design Kane CLI Tests from Use-Cases](https://www.testmuai.com/docs/kane-cli-assurance-design): Turn one use-case into acceptance criteria, scenarios, and one runnable test per scenario with kane-cli design tests: reviewed, cited, and linked.
-- [How to Measure Kane CLI Test Coverage](https://www.testmuai.com/docs/kane-cli-assurance-coverage): Measure Kane CLI coverage on two axes with kane-cli cover: what a sealed evidence pack proved and what the design still owes, plus a gaps worklist.
-- [How to Maintain a Kane CLI Test Suite](https://www.testmuai.com/docs/kane-cli-assurance-maintain): Keep tests aligned with changing requirements: kane-cli maintain reconcile triages each changed source into an ADD/MODIFY/ARCHIVE plan you approve.
-- [Sharing the Context Graph with Your Team](https://www.testmuai.com/docs/kane-cli-assurance-sharing): Share a .context store with your team through a GitHub repository, an S3-compatible bucket or a shared folder: kane-cli context push, pull, sync, clone, and the decisions when two people change the same thing.
-- [How to Run Kane CLI Assurance in CI](https://www.testmuai.com/docs/kane-cli-assurance-automation): The headless contract for kane-cli assurance: the --mode ask policy, exit codes, NDJSON event streams, and the pause-answer-resume loop.
-- [Exploration: Map Your App and Design Tests from It](https://www.testmuai.com/docs/kane-cli-exploration): Point kane-cli explore at your app: it maps screens, flows and findings, and designs tests from what it maps into your Test Manager project. Policies, sign-in, private apps through a tunnel, the map, and getting the tests into a folder.
-- [Kane CLI Evidence Packs Explained](https://www.testmuai.com/docs/kane-cli-evidence): Every kane-cli run seals an evidence pack: a portable .evidence file with the test definition, per-step screenshots, console and network logs, and failures.
-- [Kane CLI Evidence Pack Structure](https://www.testmuai.com/docs/kane-cli-evidence-pack-structure): What is inside a kane-cli .evidence pack and what each part is for, from the run.yaml manifest anchor to per-step screenshots, logs, and failure records.
-- [How to View Kane CLI Evidence Packs](https://www.testmuai.com/docs/kane-cli-evidence-viewing): Open a kane-cli evidence pack in the hosted viewer with kane-cli evidence serve, a localhost-only server that uploads nothing.
-- [How to Validate Kane CLI Evidence Packs](https://www.testmuai.com/docs/kane-cli-evidence-validate): Check a kane-cli evidence pack's integrity and completeness with kane-cli evidence validate, including the L0 and L1 profiles and CI-friendly exit codes.
-- [How to Merge Kane CLI Evidence Packs](https://www.testmuai.com/docs/kane-cli-evidence-merge): Combine several kane-cli evidence packs into a single sealed pack with kane-cli evidence merge, including the strict default policy and collision handling.
-- [How to Debug a Failed Kane CLI Run](https://www.testmuai.com/docs/kane-cli-evidence-debugging): Use a kane-cli evidence pack to find why a run failed: the failed step, its console and network logs, the annotated screenshot, and the failed-vs-broken split.
-- [The Kane CLI .evidence Format](https://www.testmuai.com/docs/kane-cli-evidence-format): The open, framework-agnostic .evidence format behind kane-cli packs: the L0 and L1 profiles, what sealing guarantees, and the Apache-2.0 evidence-cli tooling.
-- [How to Use Checkpoints in Kane CLI](https://www.testmuai.com/docs/kane-cli-checkpoints): Checkpoints are verification points KaneAI evaluates during test execution: assert conditions, branch on results, or extract values for later use.
-- [How to Assert Visuals in Kane CLI](https://www.testmuai.com/docs/kane-cli-checkpoint-visual): Verify what is visible on the screen by analyzing the current screenshot. Request visual assertions explicitly with --assertion-mode visual.
-- [How to Assert DOM Values in Kane CLI](https://www.testmuai.com/docs/kane-cli-checkpoint-textual): Extract data from the DOM (element states, attributes, and computed styles) and assert on values that may not be visible in a screenshot.
-- [How to Assert the URL in Kane CLI](https://www.testmuai.com/docs/kane-cli-checkpoint-url): Check values in the browser address bar: current URL path, query parameters, fragments, and redirect targets.
-- [How to Assert the Page Title in Kane CLI](https://www.testmuai.com/docs/kane-cli-checkpoint-title): Verify the browser tab document.title, useful for confirming navigation reached the expected page.
-- [How to Assert DevTools Data in Kane CLI](https://www.testmuai.com/docs/kane-cli-checkpoint-devtools): Verify data that is not visible on the page: HTTP network traffic, console output, performance metrics, cookies, localStorage, and clipboard.
-- [How to Assert Network Traffic in Kane CLI](https://www.testmuai.com/docs/kane-cli-checkpoint-devtools-network): Verify HTTP traffic (API responses, status codes, headers, response bodies, and request timing) captured by KaneAI in the background.
-- [How to Assert Console Logs in Kane CLI](https://www.testmuai.com/docs/kane-cli-checkpoint-devtools-console): Verify browser console output: errors, warnings, log messages, and JavaScript exceptions captured during test execution.
-- [How to Assert Performance in Kane CLI](https://www.testmuai.com/docs/kane-cli-checkpoint-devtools-performance): Verify Core Web Vitals and other performance metrics (LCP, CLS, INP, FCP, TTFB) captured during test execution.
-- [How to Assert Cookies in Kane CLI](https://www.testmuai.com/docs/kane-cli-checkpoint-devtools-cookies): Verify browser cookies (names, values, and flags such as httpOnly, secure, and sameSite) set during test execution.
-- [How to Assert localStorage in Kane CLI](https://www.testmuai.com/docs/kane-cli-checkpoint-devtools-localstorage): Verify key-value pairs stored in the browser localStorage during test execution: auth tokens, feature flags, cached data.
-- [How to Assert Clipboard in Kane CLI](https://www.testmuai.com/docs/kane-cli-checkpoint-devtools-clipboard): Verify what a Copy button actually copied, extract copied values into variables, and confirm clipboard state, using an isolated test clipboard.
-- [How to Run Kane CLI Tests in Parallel](https://www.testmuai.com/docs/kane-cli-parallel-execution): Run multiple independent Kane CLI browser tests in parallel using shell background processes or AI agent sub-tasks.
-- [How to Run Kane CLI in CI/CD](https://www.testmuai.com/docs/kane-cli-cicd): Integrate Kane CLI into GitHub Actions, GitLab CI, Jenkins, Bitbucket Pipelines, and Docker for automated browser testing.
-- [Kane CLI Command & Flag Reference](https://www.testmuai.com/docs/kane-cli-cli-reference): Complete command and flag reference for Kane CLI: all commands, options, exit codes, TUI slash commands, keyboard shortcuts, and directory structure.
-- [Kane CLI Error & Result Codes Reference](https://www.testmuai.com/docs/kane-cli-error-codes): Complete reference of Kane CLI result codes: what each code means, why it occurred, and what action to take. Designed for both human and AI agent consumption.
-- [How to Troubleshoot Kane CLI Issues](https://www.testmuai.com/docs/kane-cli-troubleshooting): Fix common Kane CLI issues: Chrome launch failures, auth errors, run timeouts, variables not resolving, upload failures, and Agent Mode output problems.
-- [sharp Install Failure](https://www.testmuai.com/docs/kane-cli-troubleshooting-sharp): Why the sharp image library can fail to install with Kane CLI, the three common causes, how to fix each one, and what still works when sharp is unavailable.
-- [Kane CLI Changelog & Release Notes](https://www.testmuai.com/docs/kane-cli-changelog): Kane CLI release history, version notes, and links to GitHub releases.
+## Kane CLI: start here
+
+- [Kane CLI overview](https://www.testmuai.com/docs/kane-cli-introduction): what Kane CLI is, the three modes (interactive TUI, command line, agent mode) and what a run returns
+- [Install Kane CLI](https://www.testmuai.com/docs/kane-cli-installation): `npm install -g @testmuai/kane-cli` (Node.js 18 or higher) or `brew install LambdaTest/kane/kane-cli`; Google Chrome is required for local browser runs
+- [Quick start](https://www.testmuai.com/docs/kane-cli-quickstart): install, sign in and a first run
+- [Next.js quick start](https://www.testmuai.com/docs/kane-cli-nextjs-quickstart): a new Next.js app to a passing `testmd run`, with the test file, the timings of a first run and a replay, and the order of steps for a coding agent
+- [Vite and React quick start](https://www.testmuai.com/docs/kane-cli-vite-react-quickstart): test a Vite and React app and catch a bug that shows only after a reload
+- [Authentication](https://www.testmuai.com/docs/kane-cli-authentication): OAuth sign-in with `kane-cli login --oauth`, basic auth with `--username` and `--access-key`, and named profiles
+- [Writing objectives](https://www.testmuai.com/docs/kane-cli-writing-objectives): actions, assertions and "store ... as" extractions in a plain-English objective
+
+## Kane CLI with coding agents
+
+- [Kane CLI with Claude Code](https://www.testmuai.com/docs/kane-cli-claude-code): the kane-qe plugin, the Kane CLI skill or a CLAUDE.md block, a first run and the exit codes
+- [Kane CLI with Codex](https://www.testmuai.com/docs/kane-cli-codex): Codex sandbox network setting, the skill or an AGENTS.md block, a first run and the exit codes
+- [Other coding agents](https://www.testmuai.com/docs/kane-cli-with-ai-coding-agents): Cursor, Gemini CLI, Kiro, Lovable, Antigravity and GLM walkthroughs
+- [Kane CLI skill](https://www.testmuai.com/docs/kane-cli-skills): `npx @testmuai/kane-cli-skill` installs the skill for Claude Code, Codex CLI and Gemini CLI
+- [AGENTS.md reference](https://www.testmuai.com/docs/kane-cli-agents-md): the instruction file for agents that read AGENTS.md, CLAUDE.md or GEMINI.md
+- [Claude Code plugin](https://www.testmuai.com/docs/kane-cli-claude-code-plugin): the kane-qe plugin band, result cards and settings
+- [Agent mode and NDJSON output](https://www.testmuai.com/docs/kane-cli-agent-mode): the `--agent` flag, every event type and the `run_end` fields
+- [Exit codes for `kane-cli run`](https://www.testmuai.com/docs/kane-cli-agent-mode#exit-codes-for-kane-cli-run): 0 passed; 1 ran and did not pass, or the upload failed; 2 did not start (no credits used, and there may be no `run_end` line); 3 cancelled or hit `--timeout`
+
+## Kane CLI: tests, suites and CI
+
+- [Test.md files](https://www.testmuai.com/docs/kane-cli-testmd): saved `_test.md` tests whose unchanged steps replay from a recording with no LLM call
+- [Running test.md Files](https://www.testmuai.com/docs/kane-cli-testmd-running): Run and replay test.md files with kane-cli testmd: the full flag reference, how a run works, replay versus author, the cascade rule, lock conflicts, output directory, exit codes and the testmd list, status, delete, export and sync commands
+- [Composing Tests (@import)](https://www.testmuai.com/docs/kane-cli-testmd-composition): Split a test.md into reusable helper files with @import: syntax, path resolution, optional imports, what propagates, variables across imports, helper outputs and sharing helpers across projects
+- [Script Steps (@executor)](https://www.testmuai.com/docs/kane-cli-testmd-executor): Run a command or script as a step of a kane-cli test.md with @executor: the executor block, env and secrets, using the output in later steps, replay, evidence, failures, remote runs and Test Manager
+- [Suites with testrun](https://www.testmuai.com/docs/kane-cli-testrun): run many saved tests as one suite with one exit code
+- [CI/CD integration](https://www.testmuai.com/docs/kane-cli-cicd): headless runs with credentials from CI secrets on GitHub Actions, GitLab, Jenkins and Bitbucket
+- [Gate a pull request in CI](https://www.testmuai.com/kane-cli/agents/gate-ci/): the official GitHub Action, the pull request comment and `testrun` exit codes
+- [Parallel execution](https://www.testmuai.com/docs/kane-cli-parallel-execution): independent runs side by side and one merged result
+- [Remote runs](https://www.testmuai.com/docs/kane-cli-remote-execution): `testrun run --remote` on the TestMu AI cloud grid
+- [Variables and context](https://www.testmuai.com/docs/kane-cli-variables-and-context): `{{name}}` variables, secrets and project context files
+- [Make API Calls with Kane CLI](https://www.testmuai.com/docs/kane-cli-api-calls): Have the Kane CLI agent make HTTP API calls directly inside an objective to seed data, hit a backend, then assert on or reuse the response
+- [Set Browser State in Kane CLI](https://www.testmuai.com/docs/kane-cli-browser-state): Set cookies, localStorage, and the clipboard directly from a Kane CLI objective to seed state before a flow or test copy and paste behavior
+- [Test Emails with Kane CLI Test Inbox](https://www.testmuai.com/docs/kane-cli-test-inbox): Give a Kane CLI run a real email address with Test Inbox, then read a verification code, a sign-in link or any value from the email that arrives. Turn it on, name an inbox or let the agent pick one, replay, and limits
+- [Upload Kane CLI Tests to Test Manager](https://www.testmuai.com/docs/kane-cli-tms-integration): Kane CLI uploads every session to TestMu AI Test Manager as a test case. Learn the upload pipeline, project and folder selection, code export, and share links
+
+## Kane CLI: mobile
+
+- [Mobile testing](https://www.testmuai.com/docs/kane-cli-mobile): Android emulator and iOS simulator runs on Apple Silicon Macs
+- [Real devices](https://www.testmuai.com/docs/kane-cli-mobile-real-device): `--target android` and `--target ios` on TestMu AI cloud devices; a plan that includes real devices is required
+
+## Kane CLI: evidence packs
+
+- [Evidence packs](https://www.testmuai.com/docs/kane-cli-evidence): the sealed `.evidence` pack each run writes and how to open it
+- [View Kane CLI Evidence Packs](https://www.testmuai.com/docs/kane-cli-evidence-viewing): Open a kane-cli evidence pack in the hosted viewer with kane-cli evidence serve, a localhost-only server that uploads nothing
+- [Debug a Failed Kane CLI Run](https://www.testmuai.com/docs/kane-cli-evidence-debugging): Use a kane-cli evidence pack to find why a run failed: the failed step, its console and network logs, the annotated screenshot, and the failed-vs-broken split
+- [Bug Memory and RCA Categories in Kane CLI](https://www.testmuai.com/docs/kane-cli-bugs): kane-cli remembers the application bugs its failure diagnosis finds. List them, mark them real or not, correct the root cause, merge duplicates, and manage your organisation's RCA categories with kane-cli bugs
+- [Kane CLI Evidence Pack Structure](https://www.testmuai.com/docs/kane-cli-evidence-pack-structure): What is inside a kane-cli .evidence pack and what each part is for, from the run.yaml manifest anchor to per-step screenshots, logs, and failure records
+- [Validate Kane CLI Evidence Packs](https://www.testmuai.com/docs/kane-cli-evidence-validate): Check a kane-cli evidence pack's integrity and completeness with kane-cli evidence validate, including the L0 and L1 profiles and CI-friendly exit codes
+- [Merge Kane CLI Evidence Packs](https://www.testmuai.com/docs/kane-cli-evidence-merge): Combine several kane-cli evidence packs into a single sealed pack with kane-cli evidence merge, including the strict default policy and collision handling
+- [The Kane CLI .evidence Format](https://www.testmuai.com/docs/kane-cli-evidence-format): The open, framework-agnostic .evidence format behind kane-cli packs: the L0 and L1 profiles, what sealing guarantees, and the Apache-2.0 evidence-cli tooling
+
+## Kane CLI: checkpoints and assertions
+
+- [Use Checkpoints in Kane CLI](https://www.testmuai.com/docs/kane-cli-checkpoints): Checkpoints are verification points KaneAI evaluates during test execution: assert conditions, branch on results, or extract values for later use
+- [Assert Visuals in Kane CLI](https://www.testmuai.com/docs/kane-cli-checkpoint-visual): Verify what is visible on the screen by analyzing the current screenshot. Request visual assertions explicitly with --assertion-mode visual
+- [Assert DOM Values in Kane CLI](https://www.testmuai.com/docs/kane-cli-checkpoint-textual): Extract data from the DOM (element states, attributes, and computed styles) and assert on values that may not be visible in a screenshot
+- [Assert the URL in Kane CLI](https://www.testmuai.com/docs/kane-cli-checkpoint-url): Check values in the browser address bar: current URL path, query parameters, fragments, and redirect targets
+- [Assert the Page Title in Kane CLI](https://www.testmuai.com/docs/kane-cli-checkpoint-title): Verify the browser tab document.title, useful for confirming navigation reached the expected page
+- [Assert DevTools Data in Kane CLI](https://www.testmuai.com/docs/kane-cli-checkpoint-devtools): Verify data that is not visible on the page: HTTP network traffic, console output, performance metrics, cookies, localStorage, and clipboard
+- [Assert Network Traffic in Kane CLI](https://www.testmuai.com/docs/kane-cli-checkpoint-devtools-network): Verify HTTP traffic (API responses, status codes, headers, response bodies, and request timing) captured by KaneAI in the background
+- [Assert Console Logs in Kane CLI](https://www.testmuai.com/docs/kane-cli-checkpoint-devtools-console): Verify browser console output: errors, warnings, log messages, and JavaScript exceptions captured during test execution
+- [Assert Performance in Kane CLI](https://www.testmuai.com/docs/kane-cli-checkpoint-devtools-performance): Verify Core Web Vitals and other performance metrics (LCP, CLS, INP, FCP, TTFB) captured during test execution
+- [Assert Cookies in Kane CLI](https://www.testmuai.com/docs/kane-cli-checkpoint-devtools-cookies): Verify browser cookies (names, values, and flags such as httpOnly, secure, and sameSite) set during test execution
+- [Assert localStorage in Kane CLI](https://www.testmuai.com/docs/kane-cli-checkpoint-devtools-localstorage): Verify key-value pairs stored in the browser localStorage during test execution: auth tokens, feature flags, cached data
+- [Assert Clipboard in Kane CLI](https://www.testmuai.com/docs/kane-cli-checkpoint-devtools-clipboard): Verify what a Copy button actually copied, extract copied values into variables, and confirm clipboard state, using an isolated test clipboard
+
+## Kane CLI: test generation, assurance and exploration
+
+- [Generate Test Cases with Kane CLI](https://www.testmuai.com/docs/kane-cli-generate): Turn a plain-language description of what to test into structured scenarios and test cases with kane-cli generate, then save them as runnable _test.md files
+- [Use the Kane CLI Generate Flow](https://www.testmuai.com/docs/kane-cli-generate-workflow): Walk the kane-cli generate loop end to end: generate, refine in plain language, save functional cases as _test.md files, and run them with testmd
+- [Kane CLI assurance](https://www.testmuai.com/docs/kane-cli-assurance): design tests from a requirements document and measure coverage from evidence
+- [Build the Kane CLI Context Graph](https://www.testmuai.com/docs/kane-cli-assurance-context): Snapshot requirement documents into a local, content-addressed store and extract use-cases with an AI agent using kane-cli context
+- [Requirement Sources](https://www.testmuai.com/docs/kane-cli-assurance-sources): Every source type kane-cli can ingest as a requirement: text, PDF, Word documents, images, and remote sources by URL including Jira issues, Confluence pages, Linear issues and documents, and public web pages
+- [Design Kane CLI Tests from Use-Cases](https://www.testmuai.com/docs/kane-cli-assurance-design): Turn one use-case into acceptance criteria, scenarios, and one runnable test per scenario with kane-cli design tests: reviewed, cited, and linked
+- [Measure Kane CLI Test Coverage](https://www.testmuai.com/docs/kane-cli-assurance-coverage): Measure Kane CLI coverage on two axes with kane-cli cover: what a sealed evidence pack proved and what the design still owes, plus a gaps worklist
+- [Maintain a Kane CLI Test Suite](https://www.testmuai.com/docs/kane-cli-assurance-maintain): Keep tests aligned with changing requirements: kane-cli maintain reconcile triages each changed source into an ADD/MODIFY/ARCHIVE plan you approve
+- [Sharing the Context Graph with Your Team](https://www.testmuai.com/docs/kane-cli-assurance-sharing): Share a .context store with your team through a GitHub repository, an S3-compatible bucket or a shared folder: kane-cli context push, pull, sync, clone, and the decisions when two people change the same thing
+- [Run Kane CLI Assurance in CI](https://www.testmuai.com/docs/kane-cli-assurance-automation): The headless contract for kane-cli assurance: the --mode ask policy, exit codes, NDJSON event streams, and the pause-answer-resume loop
+- [Kane CLI exploration](https://www.testmuai.com/docs/kane-cli-exploration): map a web app and design tests from the map
+
+## Kane CLI: reference
+
+- [Command and flag reference](https://www.testmuai.com/docs/kane-cli-cli-reference): every command, flag, exit code and setting
+- [Modes of operation](https://www.testmuai.com/docs/kane-cli-modes): TUI, command line and agent mode compared
+- [Configuration](https://www.testmuai.com/docs/kane-cli-configuration): persistent settings and environment variables
+- [Error codes](https://www.testmuai.com/docs/kane-cli-error-codes): each `result_code` and the suggested next step
+- [Troubleshooting](https://www.testmuai.com/docs/kane-cli-troubleshooting): common failures, including exit code 2 with no output
+- [sharp install failure](https://www.testmuai.com/docs/kane-cli-troubleshooting-sharp): Why the sharp image library can fail to install with Kane CLI, the three common causes, how to fix each one, and what still works when sharp is unavailable
+- [Changelog](https://www.testmuai.com/docs/kane-cli-changelog): dated release notes
+
+## KaneAI
+
+- [Getting started with KaneAI](https://www.testmuai.com/support/docs/getting-started-with-kane-ai/): what KaneAI does and where to begin
+- [Author your first desktop browser test](https://www.testmuai.com/support/docs/author-your-first-desktop-browser-test/): write a web test in natural language, save it and run it
+- [Author your first mobile app test](https://www.testmuai.com/support/docs/author-your-first-mobile-app-test/): the same flow for a native mobile app
+- [Authoring sessions](https://www.testmuai.com/support/docs/kaneai-authoring-session/): how a session works and the save states (Ready, Unverified, Faulty)
+- [Manual interaction](https://www.testmuai.com/support/docs/kaneai-manual-interaction/): perform a step in the live browser and have it recorded as a test step
+- [Healing and dynamic tests](https://www.testmuai.com/support/docs/kaneai-healing-and-dynamic-test/): how KaneAI handles a locator that changed
+- [Auto-heal](https://www.testmuai.com/support/docs/kaneai-auto-heal/): how auto-heal works in KaneAI
+- [Run KaneAI tests on HyperExecute](https://www.testmuai.com/support/docs/kaneai-hyperexecute-test-run-execution/): run saved tests as a test run on the cloud
+- [KaneAI in CI/CD](https://www.testmuai.com/support/docs/kaneai-ci-cd-automation/): trigger saved test runs from a pipeline
+
+## Optional
+
+- [Kane CLI product page](https://www.testmuai.com/kane-cli/): the page for people, with the trial and plan summary
+- [KaneAI product page](https://www.testmuai.com/kane-ai/): the page for people
+- [Pricing](https://www.testmuai.com/pricing/): KaneAI credit plans; Kane CLI is free to install and its runs use KaneAI credits
+- [Kane CLI vs Playwright](https://www.testmuai.com/kane-cli-vs-playwright/): how the two differ and when each fits
+- [kane-cli on GitHub](https://github.com/LambdaTest/kane-cli): docs, the skill, the installer, the GitHub Action and issues
+- [kane-testing-skills on GitHub](https://github.com/LambdaTest/kane-testing-skills): five Agent Skills for the testing workflow around any runner; Kane CLI is optional
+- [Kane CLI Use Cases by Category](https://www.testmuai.com/docs/kane-cli-use-cases): Browse Kane CLI use cases by category, from API testing to everything you can drive with a single natural-language command
+- [API Testing Use Cases](https://www.testmuai.com/docs/api-testing-with-kane-cli): API testing use cases for Kane CLI, from smoke tests and auth-token chaining to schema validation, SLA gates, and multi-step API transactions, each with the exact steps to follow
+- [E-commerce Testing Use Cases](https://www.testmuai.com/docs/kane-cli-ecommerce-testing): E-commerce testing use cases for Kane CLI: search, variants, cart, checkout, discounts, grocery slots, orders, returns, and store admin, each with a recorded run and the exact test.md file behind it
+- [Payments Testing Use Cases](https://www.testmuai.com/docs/kane-cli-payments-testing): Payments testing use cases for Kane CLI: card checkout, declines, stored cards, wallets, bank redirects, UPI, pay later, EMI, payment links, invoices, refunds, disputes, and webhook parity, each with a recorded run and its test.md file
+- [DevTools and Performance Testing Use Cases](https://www.testmuai.com/docs/kane-cli-devtools-performance-testing): DevTools and performance testing use cases for Kane CLI: assert on network calls, console errors, localStorage, clipboard, Core Web Vitals, page load time, and API response time from a natural language objective
+- [Security and Access Control Testing Use Cases](https://www.testmuai.com/docs/kane-cli-security-access-testing): Security and access control testing use cases for Kane CLI: role-based access, sign-in gates, rejected credentials, session cookie flags, token storage, sign-out, and keeping secrets out of tests
+- [CI/CD and DevOps Testing Use Cases](https://www.testmuai.com/docs/kane-cli-cicd-devops-testing): CI/CD and DevOps testing use cases for Kane CLI: gate a deploy in GitHub Actions, monitor production on a schedule, check the UI before a pull request, run suites in parallel, and move suites to the cloud grid
+- [Regression and End-to-End Testing Use Cases](https://www.testmuai.com/docs/kane-cli-regression-e2e-testing): Regression and end-to-end testing use cases for Kane CLI: UI and API in one run, save once and replay on every build, recover when the UI changes, promote a passing run to a committed test, and separate product bugs from test issues
+- [Test Generation and Exploration Use Cases](https://www.testmuai.com/docs/kane-cli-test-generation-exploration): Test generation and exploratory testing use cases for Kane CLI: generate test cases from a description, from a screenshot or a spec, design a requirement-linked suite from a PRD, and explore an app to map its screens and design tests
+- [Mobile App Testing Use Cases](https://www.testmuai.com/docs/kane-cli-mobile-app-testing): Mobile app testing use cases for Kane CLI: run a natural language check on an Android emulator or an iOS simulator, commit mobile test.md files, reuse one flow on web and mobile, and run mobile suites on the cloud grid

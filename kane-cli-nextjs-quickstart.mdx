@@ -7,7 +7,6 @@ keywords: ['kane cli nextjs', 'next.js end to end testing', 'test next.js server
 "og:description": "Test a Next.js form and its server action in a real browser with Kane CLI, from a new app to a passing run you can replay."
 ---
 
-import { BrandName } from "/snippets/BrandName.mdx";
 import { KaneCliCta } from "/snippets/KaneCliCta.mdx";
 
 This guide takes a new Next.js app to a passing browser test. You build a small waitlist form with a server action, describe the test in natural language, and run it with Kane CLI. We ran every step with Next.js 16.5.1 and Kane CLI 0.10.17.
@@ -21,10 +20,12 @@ Already have an app? Skip to [Step 3](#step-3-write-the-test) and use your own p
 
 ```bash
 npm install -g @testmuai/kane-cli
-kane-cli login
+kane-cli login --oauth
 ```
 
-Runs use credits from your <BrandName /> account. `kane-cli balance` shows what you have left. For other ways to log in, see [Authentication](https://www.testmuai.com/docs/kane-cli-authentication).
+Runs use credits from your TestMu AI account. `kane-cli balance` shows what you have left. For other ways to log in, see [Authentication](https://www.testmuai.com/docs/kane-cli-authentication).
+
+**No account yet?** With Kane CLI 0.10.19 or later, a coding agent can start a free one-hour trial with no sign-up. Run `kane-cli --help --free-onboarding` to see the steps. The agent should ask the person before it starts a trial. To keep the work, open the claim link the trial returns before it expires. If you already have a TestMu AI account, sign in with `kane-cli login --oauth` instead. See [No account yet](https://www.testmuai.com/docs/kane-cli-authentication#no-account-yet) for the full steps.
 
 ## Step 1: Create the App
 
@@ -152,6 +153,44 @@ Claude Code, Cursor, Codex and Gemini CLI can run the same test from their termi
 ```
 
 To set this up for a whole repository, see [AGENTS.md](https://www.testmuai.com/docs/kane-cli-agents-md).
+
+## Run it unattended
+
+With `--username` and `--access-key` on the command, no `kane-cli login` is needed, so this works in a terminal, a container or an agent session. Set `LT_USERNAME` and `LT_ACCESS_KEY` once in your shell or secret store, and never paste them into an agent chat. This version runs against a production build:
+
+```bash
+# In your Next.js project
+npm run build
+npm run start &                       # serves on http://localhost:3000 by default
+npx wait-on http://localhost:3000     # wait until the app answers
+
+kane-cli run "Go to http://localhost:3000 and verify the home page shows its main heading" \
+  --agent --headless --timeout 180 \
+  --username "$LT_USERNAME" --access-key "$LT_ACCESS_KEY"
+echo "exit=$?"
+```
+
+Replace the objective with a check from your own spec, and end it with `verify` or `assert` so the run has a pass or fail outcome. State the expected value yourself ("verify the total shows $45.00"); do not copy it from the page under test. A start URL that does not load ends in exit `1` and still spends credits, so confirm the app answers first. `wait-on` is a separate npm package.
+
+### Keep the check as a committed test
+
+```bash
+# Record the flow as a test file
+kane-cli run "Go to http://localhost:3000 and verify the home page shows its main heading" \
+  --agent --headless --timeout 180 --name home-smoke \
+  --username "$LT_USERNAME" --access-key "$LT_ACCESS_KEY"
+
+# Kane CLI writes .testmuai/tests/home-smoke_test.md and an output-home-smoke/ folder.
+mkdir -p tests
+mv .testmuai/tests/home-smoke_test.md .testmuai/tests/output-home-smoke tests/
+git add tests/
+
+# Replay it.
+kane-cli testmd run tests/home-smoke_test.md --agent --headless \
+  --username "$LT_USERNAME" --access-key "$LT_ACCESS_KEY"
+```
+
+Without the `output-home-smoke/` folder, the next run authors every step again and spends credits.
 
 ## Common Problems
 

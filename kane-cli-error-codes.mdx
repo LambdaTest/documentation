@@ -7,7 +7,6 @@ keywords: ['kane cli error codes', 'kane cli result codes', 'kaneai errors', 'te
 "og:description": "Complete reference of Kane CLI result codes: what each code means, why it occurred, and what action to take. Designed for both human and AI agent consumption."
 ---
 
-import { BrandName } from "/snippets/BrandName.mdx";
 import { KaneCliCta } from "/snippets/KaneCliCta.mdx";
 
 Every Kane CLI run ends with a `result_code` in the `run_end` event. This page lists every code, explains what triggered it, and tells you what to do next.
@@ -191,7 +190,7 @@ Platform or infrastructure failures. These are independent of the objective itse
 |-------|-------|
 | **Reason code** | `infra_error.controller_auth` |
 | **Status** | `ERROR` |
-| **What happened** | The <BrandName /> controller returned a `401 Unauthorized` response. Your authentication token has expired or is invalid. |
+| **What happened** | The TestMu AI controller returned a `401 Unauthorized` response. Your authentication token has expired or is invalid. |
 | **Action** | Refresh your authentication token: |
 
 ```bash
@@ -208,8 +207,8 @@ Verify with `kane-cli whoami`, then retry the run.
 |-------|-------|
 | **Reason code** | `infra_error.credits_exhausted` |
 | **Status** | `ERROR` |
-| **What happened** | The <BrandName /> controller returned a `402 Payment Required` response. Your account has no remaining credits for AI agent runs. |
-| **Action** | Purchase additional credits or upgrade your plan on the [<BrandName /> billing page](https://billing.lambdatest.com/billing/plans/). Contact your account administrator if you are on a team plan. |
+| **What happened** | The TestMu AI controller returned a `402 Payment Required` response. Your account has no remaining credits for AI agent runs. |
+| **Action** | Purchase additional credits or upgrade your plan on the [TestMu AI billing page](https://billing.lambdatest.com/billing/plans/). Contact your account administrator if you are on a team plan. |
 
 ---
 

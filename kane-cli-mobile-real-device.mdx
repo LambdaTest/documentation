@@ -8,11 +8,10 @@ keywords: ['kane cli real device', 'kane cli android', 'kane cli ios', 'real dev
 ---
 
 import { KaneCliCta } from "/snippets/KaneCliCta.mdx";
-import { BrandName } from "/snippets/BrandName.mdx";
 
-Kane CLI runs your native app tests on **real Android and iOS devices in the <BrandName /> cloud**. Use a real device when you want to see how your app behaves on actual hardware. You write and run these tests the same way as an emulator or simulator test, from **any machine**: macOS (Intel or Apple Silicon), Linux, or Windows. You do not need Xcode, Android Studio, or `kane-cli doctor --install`.
+Kane CLI runs your native app tests on **real Android and iOS devices in the TestMu AI cloud**. Use a real device when you want to see how your app behaves on actual hardware. You write and run these tests the same way as an emulator or simulator test, from **any machine**: macOS (Intel or Apple Silicon), Linux, or Windows. You do not need Xcode, Android Studio, or `kane-cli doctor --install`.
 
-Kane CLI asks the <BrandName /> device hub for a device, installs your app on it, and drives it. The **device hub** is the cloud service that hands out real devices to test sessions. A **session** is the period during which Kane CLI holds one device for you.
+Kane CLI asks the TestMu AI device hub for a device, installs your app on it, and drives it. The **device hub** is the cloud service that hands out real devices to test sessions. A **session** is the period during which Kane CLI holds one device for you.
 
 <Note>
 Requires Kane CLI 0.9.0 or later. Check your version with `kane-cli --version`.
@@ -20,14 +19,14 @@ Requires Kane CLI 0.9.0 or later. Check your version with `kane-cli --version`.
 
 | Target | Drives | Builds it takes |
 |---|---|---|
-| `android` | A real Android device in the <BrandName /> cloud | `.apk`, `.aab`, or an `APP…` id |
-| `ios` | A real iOS device in the <BrandName /> cloud | `.ipa`, or an `APP…` id |
+| `android` | A real Android device in the TestMu AI cloud | `.apk`, `.aab`, or an `APP…` id |
+| `ios` | A real iOS device in the TestMu AI cloud | `.ipa`, or an `APP…` id |
 
 `emulator` and `simulator` mean virtual devices on your Mac. See [Mobile Testing](https://www.testmuai.com/docs/kane-cli-mobile). `android` and `ios` always mean real devices.
 
 ## Plan Requirements
 
-To run on real devices, your <BrandName /> account needs one of these plans. See [pricing](https://www.testmuai.com/pricing/).
+To run on real devices, your TestMu AI account needs one of these plans. See [pricing](https://www.testmuai.com/pricing/).
 
 | Plan | What you get |
 |---|---|

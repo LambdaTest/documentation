@@ -6,8 +6,6 @@ keywords: ['kaneai pull request', 'kaneai github integration', 'kaneai gitlab in
 "og:description": "Export KaneAI-generated test code directly to GitHub or GitLab as pull requests. Set up repository integration, configure PR settings, and track PR status from Test Manager."
 ---
 
-import { BrandName } from "/snippets/BrandName.mdx";
-
 KaneAI lets you export generated test code directly to your GitHub or GitLab repository as a pull request (PR) or merge request (MR). Instead of downloading ZIP files and manually copying code, you can raise PRs from the Test Manager in a few clicks — or automatically whenever code is generated.
 
 This guide covers how to integrate your Git provider, configure PR settings, create pull requests from test cases, and track their status.
@@ -18,7 +16,7 @@ This guide covers how to integrate your Git provider, configure PR settings, cre
 
 ## Prerequisites
 
-- A <BrandName /> account with access to KaneAI and Test Manager.
+- A TestMu AI account with access to KaneAI and Test Manager.
 - A GitHub or GitLab account with at least one repository.
 - At least one test case with code generated.
 - Admin role to configure integration and PR settings. Users with appropriate permissions can create PRs for their own test cases.
@@ -33,11 +31,11 @@ This guide covers how to integrate your Git provider, configure PR settings, cre
 
 ## Step 1: Integrate Your Git Provider
 
-Before you can create pull requests, you need to connect your GitHub or GitLab account to <BrandName />.
+Before you can create pull requests, you need to connect your GitHub or GitLab account to TestMu AI.
 
 ### Connect via Integrations Page
 
-Set up your Git provider from the <BrandName /> Integrations page:
+Set up your Git provider from the TestMu AI Integrations page:
 
 - **GitHub**: Supports OAuth, Repo-based OAuth, Cloud/PAT, and Self-Hosted (GitHub Enterprise) connection methods. See the [GitHub Integration guide](https://www.testmuai.com/support/docs/github-integration/) for detailed setup instructions.
 - **GitLab**: Supports OAuth, Personal Access Token, and Self-Managed instance connection methods. See the [GitLab Integration guide](https://www.testmuai.com/support/docs/gitlab-integration/) for detailed setup instructions.

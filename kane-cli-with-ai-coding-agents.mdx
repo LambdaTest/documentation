@@ -64,7 +64,7 @@ With the skill installed, the agent's ready check shows whether you are signed i
 kane-cli login --username "<your-username>" --access-key "<your-access-key>"
 ```
 
-Confirm with `kane-cli whoami`. The skill runs this check itself before its first browser task. Sandboxed builders such as Lovable ask you to complete the OAuth step in your own terminal and then give them your username and access key.
+Confirm with `kane-cli whoami`. The skill runs this check itself before its first browser task. Sandboxed builders such as Lovable ask you to complete the OAuth step in your own terminal. Never paste your username or access key into a builder's chat: use them only in your own terminal or as secrets in your CI system.
 
 ### Try It Without an Account
 
@@ -98,7 +98,7 @@ Lovable builds the app and Kane CLI proves it works, without you opening the pag
 
 1. **Build something.** The prompt is one line: *"Build a waitlist landing page for an AI fitness app. Email signup. Success message."* Lovable ships a dark-themed page with a hero, an email field validated with zod, and an animated success state.
 2. **Ask it to test the page with Kane CLI.** Lovable is straight about the constraint: the OAuth flow needs an interactive browser on your machine and cannot run inside its sandbox.
-3. **Complete the login on your side.** Run `npm install -g @testmuai/kane-cli` and `kane-cli login --oauth` in your own terminal, then give Lovable the username and access key from your dashboard credentials. It uses them only for `kane-cli login` in that sandbox.
+3. **Complete the login on your side.** Run `npm install -g @testmuai/kane-cli` and `kane-cli login --oauth` in your own terminal. Do not paste your username or access key into Lovable's chat.
 4. **Let it find a browser.** Lovable checks for an available Chrome installation, finds Chromium, and points Kane CLI at it with `KANE_CLI_CHROME_PATH` before running anything.
 5. **Run the flow as one sentence.** Navigate to the site, store the main heading as `heading`, verify an email input and a **Join Waitlist** button are present, type a test address, click the button, assert a success message containing "on the list" is visible, and store it as `success_message`, all with `--agent --headless --timeout 240`.
 6. **Watch it adapt.** The Lovable preview URL requires a Lovable login, so the run switches to the public published URL instead and says so in the report.

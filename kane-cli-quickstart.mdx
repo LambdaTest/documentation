@@ -7,10 +7,22 @@ keywords: ['kane cli quickstart', 'kaneai', 'testmu ai', 'browser test', 'first 
 "og:description": "Authenticate Kane CLI and run your first browser automation test in under 5 minutes."
 ---
 
-import { BrandName } from "/snippets/BrandName.mdx";
 import { KaneCliCta } from "/snippets/KaneCliCta.mdx";
 
 This guide takes you from a fresh install to a passing run in under five minutes. It uses desktop web, the default target. For Android and iOS (emulator, simulator, or real device), see [Mobile testing](https://www.testmuai.com/docs/kane-cli-mobile) and [Real devices](https://www.testmuai.com/docs/kane-cli-mobile-real-device). To generate a whole suite from your requirements, see [the assurance lifecycle](https://www.testmuai.com/docs/kane-cli-assurance).
+
+## What You Need
+
+| Need | Detail |
+|---|---|
+| Node.js 18 or higher | For the npm install. The Homebrew install needs no Node.js |
+| Google Chrome | Kane CLI launches it. Homebrew installs Chrome for you; npm does not |
+| A TestMu AI account | Username and access key, from the dashboard under Credentials |
+| Credits | New accounts can claim 10,000 Kane CLI credits, valid for 7 days. Runs use KaneAI credits |
+
+pnpm is not supported for the install (tracked in [LambdaTest/kane-cli issue #24](https://github.com/LambdaTest/kane-cli/issues/24)). Use npm, Homebrew or the shell installer.
+
+{/* Sources (checked 17 Dec 2026; commands rechecked against the Kane CLI 0.10.20 help output on 18 Dec 2026): Node.js, Chrome, Homebrew and pnpm from kane-cli-installation; credentials from kane-cli-authentication; the 10,000-credit, 7-day trial from /pricing.md and /kane-cli/. */}
 
 ## Step 1: Install
 
@@ -20,16 +32,29 @@ npm install -g @testmuai/kane-cli
 
 Once `kane-cli --version` prints a version number, you are ready. See [Installation](https://www.testmuai.com/docs/kane-cli-installation) for platform requirements and troubleshooting.
 
-## Step 2: Authenticate
+## Step 2: Set Your Credentials
+
+Set your username and access key once in your shell or secret store. Never paste them into an agent chat.
+
+```bash
+export LT_USERNAME="your-username"
+export LT_ACCESS_KEY="your-access-key"
+```
+
+Find your username and access key on the TestMu AI [dashboard](https://accounts.lambdatest.com/dashboard) > **Credentials**. In a CI/CD pipeline, store `LT_USERNAME` and `LT_ACCESS_KEY` as secrets in your platform. See [CI/CD Integration](https://www.testmuai.com/docs/kane-cli-cicd) for platform-specific guides.
+
+### Sign In Once With OAuth or Basic Auth
+
+The run in Step 3 passes both values with `--username` and `--access-key`, so it needs no sign-in. To sign in once on your own machine instead, use one of these:
 
 <Tabs>
   <Tab title="OAuth (Recommended)">
 
 ```bash
-kane-cli login
+kane-cli login --oauth
 ```
 
-Your default browser opens a <BrandName /> consent page. Sign in (or confirm, if you are already signed in) and authorise the CLI. The page then tells you it is safe to close the tab. Control returns to your terminal, and your credentials are stored under `~/.testmuai/kaneai/profiles/`.
+Your default browser opens a TestMu AI consent page. Sign in (or confirm, if you are already signed in) and authorise the CLI. The page then tells you it is safe to close the tab. Control returns to your terminal, and your credentials are stored under `~/.testmuai/kaneai/profiles/`.
 
   </Tab>
 
@@ -41,24 +66,7 @@ kane-cli login \
   --access-key "YOUR_LT_ACCESS_KEY"
 ```
 
-Find your username and access key on the <BrandName /> [dashboard](https://accounts.lambdatest.com/dashboard) > **Credentials**.
-
 Use this method for environments without a browser (servers, containers, CI/CD).
-
-  </Tab>
-
-  <Tab title="CI/CD">
-
-For non-interactive CI pipelines, pass credentials inline:
-
-```bash
-kane-cli run "your objective" \
-  --username "YOUR_LT_USERNAME" \
-  --access-key "YOUR_LT_ACCESS_KEY" \
-  --headless --agent
-```
-
-Store `LT_USERNAME` and `LT_ACCESS_KEY` as secrets in your CI/CD platform. See [CI/CD Integration](https://www.testmuai.com/docs/kane-cli-cicd) for platform-specific guides.
 
   </Tab>
 </Tabs>
@@ -69,11 +77,77 @@ Verify authentication at any time:
 kane-cli whoami
 ```
 
-If you prefer username and access key, or need to manage multiple accounts, see [Authentication](https://www.testmuai.com/docs/kane-cli-authentication).
+To manage profiles or multiple accounts, see [Authentication](https://www.testmuai.com/docs/kane-cli-authentication).
 
-## Step 3: Open the TUI
+<Note>
+**No account yet?** With Kane CLI 0.10.19 or later, a coding agent can start a free one-hour trial with no sign-up. Run `kane-cli --help --free-onboarding` to see the steps. The agent should ask the person before it starts a trial. To keep the work, open the claim link the trial returns before it expires. If you already have a TestMu AI account, sign in with `kane-cli login --oauth` instead. See [No account yet](https://www.testmuai.com/docs/kane-cli-authentication#no-account-yet) for the full steps.
+</Note>
 
-Run `kane-cli --tui`:
+## Step 3: Run Your First Test
+
+One run, no prompts, machine-readable output:
+
+```bash
+kane-cli run "Go to https://example.com and verify the page heading says Example Domain" \
+  --agent --headless --timeout 180 \
+  --username "$LT_USERNAME" --access-key "$LT_ACCESS_KEY"
+echo "exit=$?"
+```
+
+What "non-interactive" means here:
+
+- With `--agent`, Kane CLI writes NDJSON to stdout, one JSON object per line, and the last line of a run that started is `run_end`.
+- `--headless` runs Chrome with no window. Use it wherever there is no display.
+- `--timeout <seconds>` stops a stuck run. Without it there is no limit.
+- With `--username` and `--access-key` on the command, no `kane-cli login` is needed. `kane-cli login` with no flags opens a guided wizard, and `kane-cli login --oauth` opens a browser; an unattended session cannot finish either.
+- There is no `--json` flag. `--agent` is the machine-readable mode.
+
+{/* Sources: per-run --username and --access-key from kane-cli-authentication and kane-cli-cicd; --agent, --headless and --timeout from kane-cli-agent-mode and kane-cli-cli-reference (--timeout: "No limit" by default); the example.com objective is the one Agent Mode shows passing. kane-cli run --help on 0.10.20 lists every flag used here. */}
+
+## Step 4: Read the Result
+
+In a script, save stdout to a file, then read the exit code and the `run_end` line:
+
+```bash
+kane-cli run "Go to https://example.com and verify the page heading says Example Domain" \
+  --agent --headless --timeout 180 \
+  --username "$LT_USERNAME" --access-key "$LT_ACCESS_KEY" > run.ndjson
+echo "exit=$?"
+grep '"type":"run_end"' run.ndjson | jq -r '.status, .summary, .test_url'
+```
+
+| Exit code | Meaning | What to do |
+|---|---|---|
+| `0` | Passed | Report `summary` and the `test_url` link |
+| `1` | Ran and did not pass, the start URL did not load, or the upload failed | Read the failing step's `remark`, fix the code, run the same command again |
+| `2` | Did not start: sign-in, configuration, Chrome, network or no start URL. No credits used. There may be no `run_end` line | Run `kane-cli whoami` and `kane-cli balance`, fix what they show |
+| `3` | Timeout or cancelled | Raise `--timeout` or split the objective |
+
+Check the exit code before parsing output. See [Agent Mode](https://www.testmuai.com/docs/kane-cli-agent-mode#exit-codes-for-kane-cli-run) for the full exit codes and the `run_end` fields.
+
+{/* Sources: the parsing pattern from /kane-cli-agent/AGENTS.md; the exit codes from kane-cli-claude-code and kane-cli-agent-mode ("Exit Codes for `kane-cli run`"). */}
+
+## What Happens at the End of a Run
+
+When the session ends, Kane CLI uploads the run to TestMu AI Test Manager and prints a share link. It also saves the run as a sealed [evidence pack](https://www.testmuai.com/docs/kane-cli-evidence): screenshots, logs, and results in one file. When Kane CLI offers to open it, you can view the pack in the browser viewer. For details on the upload, share links, and the run mode toggle, see [Test Manager Integration](https://www.testmuai.com/docs/kane-cli-tms-integration). To change settings like window size, Chrome profile, or the active project and folder, see [Configuration](https://www.testmuai.com/docs/kane-cli-configuration).
+
+## If Something Stalls
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| Exit `2`, no output | Not signed in, Chrome missing, no start URL, or a pnpm install | Pass `--username` and `--access-key`, install Chrome, start the objective with `"Go to https://..."` |
+| The session hangs at sign-in | `kane-cli login` with no flags opened a wizard, or `--oauth` opened a browser | Use the two credential flags on the run, or `kane-cli login --username ... --access-key ...` |
+| `kane-cli: command not found` | npm global `bin` is not on `PATH` | On macOS and Linux: `export PATH="$(npm config get prefix)/bin:$PATH"` |
+| Exit `2` inside Codex | Codex sandbox has network access off | Set `network_access = true` under `[sandbox_workspace_write]` in `~/.codex/config.toml` |
+| `{{name}}` typed literally | A variable has no value | Fill the variables file; see the `unresolved_variables` warning |
+
+For other errors, see [Troubleshooting](https://www.testmuai.com/docs/kane-cli-troubleshooting).
+
+{/* Sources: kane-cli-troubleshooting, kane-cli-installation, kane-cli-authentication, kane-cli-codex and kane-cli-agent-mode. */}
+
+## Explore Interactively
+
+Run `kane-cli --tui` to open the interactive TUI: a full terminal UI where you can type objectives, see step-by-step progress, and chain multiple tests in one session with persistent browser state.
 
 ```bash
 kane-cli --tui
@@ -93,50 +167,15 @@ You see a short startup animation: a small VR-helmet image on the left, with the
 
 The exact characters are decorative. What matters is that you reach the chat prompt at the bottom. Anything you type there is treated as a test objective, except lines that begin with `/`, which are slash commands such as `/help`, `/config`, `/cancel`, and `/exit`.
 
-## Step 4: Run Your First Test
-
 At the chat prompt, type a natural-language objective and press Enter:
 
 ```text
-Search for "wireless headphones" on Amazon and add the first result to cart
+Go to https://example.com and verify the page heading says Example Domain
 ```
 
 Kane CLI launches Chrome, passes the objective to the agent, and streams progress as the run goes. A step tree fills in as the agent thinks, observes the page, and acts: clicking, typing, scrolling, and verifying. When the agent finishes, a result block shows whether the objective passed or failed and how many steps it took.
 
 To stop a run, press `Ctrl+C` once. Pressing it twice exits Kane CLI.
-
-## Step 5: Or Run from the Command Line
-
-For scripting and CI, skip the TUI and use the `run` subcommand:
-
-```bash
-kane-cli run "Click the 'More information' link" --url https://example.com
-```
-
-In CLI mode, Kane CLI streams progress to **stderr**, prints the final result as a single JSON object on **stdout**, and exits with a status code that reflects the outcome:
-
-| Exit Code | Meaning |
-|-----------|---------|
-| `0` | Test passed |
-| `1` | Test failed (assertion not met) |
-| `2` | Error (auth failure, Chrome crash) |
-| `3` | Timeout or cancelled |
-
-Capture results in a shell script:
-
-```bash
-kane-cli run "Verify the homepage loads" > result.json
-```
-
-By default, each run starts on the KaneAI playground site, and the agent navigates from there based on your objective.
-
-## What Happens at the End of a Run
-
-When the session ends, Kane CLI uploads the run to <BrandName /> Test Manager and prints a share link. It also saves the run as a sealed [evidence pack](https://www.testmuai.com/docs/kane-cli-evidence): screenshots, logs, and results in one file. When Kane CLI offers to open it, you can view the pack in the browser viewer. For details on the upload, share links, and the run mode toggle, see [Test Manager Integration](https://www.testmuai.com/docs/kane-cli-tms-integration). To change settings like window size, Chrome profile, or the active project and folder, see [Configuration](https://www.testmuai.com/docs/kane-cli-configuration).
-
-<Tip>
-Run `kane-cli --tui` to open the interactive TUI: a full terminal UI where you can type objectives, see step-by-step progress, and chain multiple tests in one session with persistent browser state.
-</Tip>
 
 ## Make Kane CLI the Default in Your Repository
 
@@ -162,6 +201,8 @@ Keep the `kane-cli:start` and `kane-cli:end` markers. With the [Kane CLI skill](
 
 - [Next.js Quick Start](https://www.testmuai.com/docs/kane-cli-nextjs-quickstart): Test a Next.js form and its server action
 - [Vite and React Quick Start](https://www.testmuai.com/docs/kane-cli-vite-react-quickstart): Test a Vite app and catch a bug that shows after a reload
+- [Kane CLI with Claude Code](https://www.testmuai.com/docs/kane-cli-claude-code): Let Claude Code test what it just built in a real browser
+- [Kane CLI with Codex](https://www.testmuai.com/docs/kane-cli-codex): Allow sandbox network access, add an AGENTS.md block and run a real-browser test
 - [Writing Objectives](https://www.testmuai.com/docs/kane-cli-writing-objectives): Learn the three patterns: actions, assertions, extractions
 - [Modes of Operation](https://www.testmuai.com/docs/kane-cli-modes): Understand Interactive TUI, Headless CLI, and Agent Mode
 - [Authentication](https://www.testmuai.com/docs/kane-cli-authentication): Manage profiles and credential methods

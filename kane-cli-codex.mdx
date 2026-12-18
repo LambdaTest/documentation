@@ -2,12 +2,14 @@
 canonical: "https://www.testmuai.com/docs/kane-cli-codex"
 title: "Kane CLI with Codex: Quickstart"
 sidebarTitle: "OpenAI Codex"
-description: "Set up Kane CLI with OpenAI Codex in 5 steps: allow network access in Codex's sandbox, install, sign in, add the skill or AGENTS.md, then run a real-browser test and act on exit codes 0-3."
+description: "Set up Kane CLI with Codex: allow sandbox network access, install, sign in, add an AGENTS.md block, then run a real-browser test."
 keywords: ['kane cli codex', 'openai codex', 'codex cli', 'codex agents.md', 'kane cli agents.md', 'kaneai', 'testmu ai', 'ai coding agent browser testing']
-"og:description": "Set up Kane CLI with OpenAI Codex in 5 steps: allow network access in Codex's sandbox, install, sign in, add the skill or AGENTS.md, then run a real-browser test and act on exit codes 0-3."
+"og:description": "Set up Kane CLI with Codex: allow sandbox network access, install, sign in, add an AGENTS.md block, then run a real-browser test."
 ---
 
 import { KaneCliCta } from "/snippets/KaneCliCta.mdx";
+
+Updated 17 December 2026. Checked against Kane CLI 0.10.19 and the Codex configuration reference.
 
 Kane CLI gives OpenAI Codex a real browser to test its own changes. First allow network access in Codex's sandbox, which is off by default, then install the CLI, sign in once, and add the Kane CLI skill or the `AGENTS.md` block below. Codex then runs `kane-cli run "<objective>" --agent` and acts on the exit code: `0` passed, `1` failed, `2` error (auth, setup, network or infra), `3` timeout or cancelled. To read this page as Markdown, add `.md` to its URL.
 
@@ -131,6 +133,13 @@ We ran the check from this request with Kane CLI 0.10.17, headless, on two copie
 
 See [Exit Codes](https://www.testmuai.com/docs/kane-cli-modes#exit-codes) and [Agent Mode](https://www.testmuai.com/docs/kane-cli-agent-mode) for every field.
 
+## Where another tool is the better choice
+
+- **You want Codex to control a browser directly.** Codex has its own browser feature, and Playwright MCP gives any MCP client free, open-source browser control.
+- **You already own a Playwright or Cypress suite.** Keep running it with its own runner; Kane CLI adds checks for new flows.
+- **You need Firefox or WebKit on your own machine.** Kane CLI's local browser is Chrome.
+- **Your Codex environment has no network access and you cannot change it.** Kane CLI needs the network to reach TestMu AI, so a local-only runner fits better.
+
 ## FAQ
 
 **Why does Kane CLI exit with code 2 inside Codex?**
@@ -149,6 +158,14 @@ Two common causes. A browser sign-in started from a session with no browser wind
 
 Use the `AGENTS.md` block when you want the instructions committed to the repository and reviewed in a pull request, with nothing to install. Use the skill when you want it available in every repository on your machine. Use one scope only, not both.
 
+**Is Kane CLI an MCP server for Codex?**
+
+No. Kane CLI is a command-line tool that Codex runs as a shell command. Nothing is added to Codex's MCP configuration.
+
+**Does every run call an LLM?**
+
+No. A saved test replays unchanged steps from its recording with no LLM call. A step is authored again when its text or an earlier step changed, or when the page no longer matches.
+
 **What does a run cost?**
 
 See [TestMu AI pricing](https://www.testmuai.com/pricing/) for current plans and limits.
@@ -161,6 +178,7 @@ No. The GitHub repo with docs, skills and the installer is Apache-2.0; Kane CLI 
 
 - [Skills](https://www.testmuai.com/docs/kane-cli-skills): install the Kane CLI skill for Codex CLI
 - [AI Coding Agents](https://www.testmuai.com/docs/kane-cli-with-ai-coding-agents): setup for other agents
+- [Test a Next.js app with Kane CLI](https://www.testmuai.com/docs/kane-cli-nextjs-quickstart): from a new app to a passing run you can replay
 - [Error Codes](https://www.testmuai.com/docs/kane-cli-error-codes): what each exit code and `result_code` means
 - [Kane CLI CI/CD](https://www.testmuai.com/docs/kane-cli-cicd): gate pull requests on the exit code
 - [Kane CLI for coding agents](https://www.testmuai.com/kane-cli/agents/): the exit-code contract and what the agent gets back

@@ -8,15 +8,14 @@ keywords: ['kane cli mobile', 'kane cli emulator', 'kane cli simulator', 'kane c
 ---
 
 import { KaneCliCta } from "/snippets/KaneCliCta.mdx";
-import { BrandName } from "/snippets/BrandName.mdx";
 
-Kane CLI runs tests on **real Android and iOS devices** in the <BrandName /> cloud, and on mobile virtual devices: Apple's **iOS Simulator** and Google's **Android Emulator**. You write and run mobile tests the same way as browser tests. The difference is that a mobile test runs against an **app you provide** on a device instead of a browser.
+Kane CLI runs tests on **real Android and iOS devices** in the TestMu AI cloud, and on mobile virtual devices: Apple's **iOS Simulator** and Google's **Android Emulator**. You write and run mobile tests the same way as browser tests. The difference is that a mobile test runs against an **app you provide** on a device instead of a browser.
 
 The device can run in one of three places:
 
 | | Where the device runs | Host requirement | How |
 |---|---|---|---|
-| **Real device** | A real Android or iOS device in the **<BrandName /> cloud** | **Any machine**, no mobile tooling. Your account needs **KaneAI Max** (one real device) or **KaneAI credits + Real Device Plus Automation Cloud** | `kane-cli run … --target android\|ios`, `testmd run`, `testrun run` (local or `--remote`). See [Real Devices](https://www.testmuai.com/docs/kane-cli-mobile-real-device) |
+| **Real device** | A real Android or iOS device in the **TestMu AI cloud** | **Any machine**, no mobile tooling. Your account needs **KaneAI Max** (one real device) or **KaneAI credits + Real Device Plus Automation Cloud** | `kane-cli run … --target android\|ios`, `testmd run`, `testrun run` (local or `--remote`). See [Real Devices](https://www.testmuai.com/docs/kane-cli-mobile-real-device) |
 | **Local virtual device** | A simulator or emulator on your machine | **macOS on Apple Silicon (arm64)** with Xcode and/or Android Studio | `kane-cli run … --target emulator\|simulator`, `kane-cli testmd run`, `kane-cli testrun run` |
 | **Cloud grid virtual device** | A virtual device on a **HyperExecute macOS host** | **Any machine**: Linux, Windows, Intel or Apple Silicon Mac, no mobile tooling needed. Your TestMu AI plan must include HyperExecute with macOS runners | `kane-cli testrun run … --remote`. See [Remote Runs](https://www.testmuai.com/docs/kane-cli-remote-execution) |
 
@@ -32,15 +31,15 @@ The device can run in one of three places:
 Mobile runs target a native app. Pointing a mobile run at a website or mobile web page is not supported.
 </Warning>
 
-**Four mobile targets.** `emulator` is a virtual Android device and `simulator` is a virtual iOS device, both on your Mac. `android` and `ios` are real devices in the <BrandName /> cloud. The default target is **desktop**, the browser, so web runs need no `--target` flag.
+**Four mobile targets.** `emulator` is a virtual Android device and `simulator` is a virtual iOS device, both on your Mac. `android` and `ios` are real devices in the TestMu AI cloud. The default target is **desktop**, the browser, so web runs need no `--target` flag.
 
 | | `emulator` / `simulator` | `android` / `ios` |
 |---|---|---|
-| Device | Virtual, on your Mac (or the grid with `--remote`) | Real, in the <BrandName /> cloud |
+| Device | Virtual, on your Mac (or the grid with `--remote`) | Real, in the TestMu AI cloud |
 | Host | macOS on Apple Silicon (any machine with `--remote`) | Any machine |
 | Setup | Xcode / Android Studio + `kane-cli doctor --install` | `kane-cli login` |
 | Builds | `.apk` (Android), `.zip` of the `.app` (iOS) | `.apk` / `.aab` (Android), `.ipa` (iOS) |
-| Device choice | `--device-name` **and** `--os-version` | Either one alone, or neither (the <BrandName /> device hub picks) |
+| Device choice | `--device-name` **and** `--os-version` | Either one alone, or neither (the TestMu AI device hub picks) |
 | Adaptive heal on replay | Yes | No |
 | Live view | The simulator or emulator window | A view-only Chrome window |
 | Plan | None (HyperExecute macOS for `--remote`) | KaneAI Max, or KaneAI credits + Real Device Plus Automation Cloud |
@@ -262,7 +261,7 @@ For the full flag list, see the [CLI Reference](https://www.testmuai.com/docs/ka
 
 ## Running a Mobile Suite on the Cloud Grid
 
-You can skip the local setup entirely. `kane-cli testrun run --remote` sends your mobile `_test.md` files to <BrandName /> HyperExecute. HyperExecute boots a virtual device on a macOS host, installs the app, runs the suite, and returns the recordings and evidence pack to your project. Anyone on the team can write and run mobile tests this way, from any operating system.
+You can skip the local setup entirely. `kane-cli testrun run --remote` sends your mobile `_test.md` files to TestMu AI HyperExecute. HyperExecute boots a virtual device on a macOS host, installs the app, runs the suite, and returns the recordings and evidence pack to your project. Anyone on the team can write and run mobile tests this way, from any operating system.
 
 ```bash
 kane-cli plugin install remote-execution                              # once

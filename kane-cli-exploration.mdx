@@ -7,7 +7,6 @@ keywords: ['kane cli explore', 'kane cli exploration', 'app exploration', 'explo
 "og:description": "Point kane-cli explore at your app: it maps screens, flows and findings, and designs tests from what it maps into your Test Manager project. Policies, sign-in, private apps through a tunnel, the map, and getting the tests into a folder."
 ---
 
-import { BrandName } from "/snippets/BrandName.mdx";
 import { KaneCliCta } from "/snippets/KaneCliCta.mdx";
 
 `kane-cli explore` sends an explorer through your app. It clicks, types and follows links the way a curious tester
@@ -142,8 +141,8 @@ kane-cli explore run --project <project-id> --url https://app.example.com \
   `login-email`); `LT_USERNAME` and `LT_ACCESS_KEY` are taken.
 - **Secrets** (`"secret": true`) go to your **HyperExecute Secrets**. Other values go to your organisation's Test
   Manager variables, and **replace any variable of the same name there**, so pick names your team can share. A value
-  never travels in the request itself. kane-cli also keeps your <BrandName /> username and access key in HyperExecute
-  Secrets, for the run to sign in to <BrandName /> with.
+  never travels in the request itself. kane-cli also keeps your TestMu AI username and access key in HyperExecute
+  Secrets, for the run to sign in to TestMu AI with.
 - A `{{name}}` no variables file defines stops the run before it starts. An empty secret stops it as
   `failed:secrets_missing`, so fill in your values first.
 - Keep `--max-parallel` at 1 (the default) if the app allows one session per account: each extra browser signs in on
@@ -153,7 +152,7 @@ kane-cli explore run --project <project-id> --url https://app.example.com \
 
 ## An app on localhost or a private network
 
-The cloud's browsers can't reach `localhost` or your private network on their own. They reach it through a <BrandName />
+The cloud's browsers can't reach `localhost` or your private network on their own. They reach it through a TestMu AI
 tunnel (LT) that runs on **your machine**:
 
 ```
@@ -179,13 +178,13 @@ HyperExecute browsers ── LT tunnel ── your machine ── your app
    ```
 
    If macOS blocks it from opening: `xattr -d com.apple.quarantine /usr/local/bin/LT`.
-2. Start the tunnel as the same <BrandName /> user kane-cli is signed in as, and leave it running:
+2. Start the tunnel as the same TestMu AI user kane-cli is signed in as, and leave it running:
 
    ```bash
    LT --user "$LT_USERNAME" --key "$LT_ACCESS_KEY" --env ht-prod --tunnelName dev
    ```
 
-   (`$LT_USERNAME` and `$LT_ACCESS_KEY` are your <BrandName /> username and access key: set them in your shell first.
+   (`$LT_USERNAME` and `$LT_ACCESS_KEY` are your TestMu AI username and access key: set them in your shell first.
    [Where to find your access key](https://www.testmuai.com/docs/kane-cli-authentication#where-to-find-your-access-key).) `--env ht-prod` is required.
    Wait until LT says the tunnel is connected.
 3. In another terminal, explore through it:

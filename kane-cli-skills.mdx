@@ -7,14 +7,13 @@ keywords: ['kane cli skill', 'claude code skill', 'codex cli', 'gemini cli', 'ka
 "og:description": "Install the Kane CLI skill for Claude Code, Codex CLI, or Gemini CLI to enable browser automation directly from your AI coding agent."
 ---
 
-import { BrandName } from "/snippets/BrandName.mdx";
 import { KaneCliCta } from "/snippets/KaneCliCta.mdx";
 
 ## What Is Kane CLI?
 
-Kane CLI is the <BrandName /> command-line tool for end-to-end testing, browser automation, and native mobile-app testing.
+Kane CLI is the TestMu AI command-line tool for end-to-end testing, browser automation, and native mobile-app testing.
 
-- **Run a user journey.** Describe it in plain English. Kane CLI runs it in a real browser, on an Android emulator, on an iOS simulator, or on a real Android or iOS device in the <BrandName /> cloud.
+- **Run a user journey.** Describe it in plain English. Kane CLI runs it in a real browser, on an Android emulator, on an iOS simulator, or on a real Android or iOS device in the TestMu AI cloud.
 - **Get a verdict you can trust.** Every run returns a pass or fail backed by execution evidence.
 - **Design a test suite.** The assurance commands design requirement-linked, coverage-accounted test suites from the requirements in a PRD or specification.
 
@@ -89,7 +88,7 @@ mkdir -p .claude/skills/kane-cli
 cp -R /tmp/kane-cli/skill-installer/skills/. .claude/skills/kane-cli/
 ```
 
-If Claude Code is already running, restart it to load the skill. Then ask for any browser task, or invoke the skill with `/kane-cli`.
+If Claude Code is already running, restart it to load the skill. Then ask for any browser task, or invoke the skill with `/kane-cli`. To [use the skill in Claude Code step by step](https://www.testmuai.com/docs/kane-cli-claude-code), from sign-in to reading the result, follow the Claude Code quickstart.
 
 **What Claude can do with this skill:**
 
@@ -128,7 +127,7 @@ mkdir -p .agents/skills/kane-cli
 cp -R /tmp/kane-cli/skill-installer/skills/. .agents/skills/kane-cli/
 ```
 
-Restart Codex CLI to load the skill. Then ask for any browser task, or invoke the skill with `$kane-cli`.
+Restart Codex CLI to load the skill. Then ask for any browser task, or invoke the skill with `$kane-cli`. To [use the skill in Codex step by step](https://www.testmuai.com/docs/kane-cli-codex), including the sandbox setting that lets Kane CLI reach the network, follow the Codex quickstart.
 
 <Note>
 Codex CLI runs commands in a sandbox that blocks network access and writes outside the workspace. Kane CLI needs both, so expect to approve each `kane-cli` command, or relax the sandbox for the session.
@@ -279,7 +278,7 @@ kane-cli login \
   --access-key "YOUR_LT_ACCESS_KEY"
 ```
 
-Get credentials from the <BrandName /> [dashboard](https://accounts.lambdatest.com/dashboard) > **Credentials**. Verify with `kane-cli whoami`. See [Authentication](https://www.testmuai.com/docs/kane-cli-authentication) for every sign-in method.
+Get credentials from the TestMu AI [dashboard](https://accounts.lambdatest.com/dashboard) > **Credentials**. Verify with `kane-cli whoami`. See [Authentication](https://www.testmuai.com/docs/kane-cli-authentication) for every sign-in method.
 
 ---
 
@@ -298,7 +297,7 @@ When you ask your AI agent to test something on the web, the skill:
 
 ## What Leaves Your Machine
 
-Kane CLI uploads the same data whether you run it yourself or through an agent. By default, each run is saved to your <BrandName /> account as a Test Manager test case, with its screenshots and run details (see [Test Manager Integration](https://www.testmuai.com/docs/kane-cli-tms-integration)). Evidence packs are sealed on your machine, and the evidence viewer reads them from your machine (see [Evidence Packs](https://www.testmuai.com/docs/kane-cli-evidence)). The agent preferences file and the status strip stay on your machine.
+Kane CLI uploads the same data whether you run it yourself or through an agent. By default, each run is saved to your TestMu AI account as a Test Manager test case, with its screenshots and run details (see [Test Manager Integration](https://www.testmuai.com/docs/kane-cli-tms-integration)). Evidence packs are sealed on your machine, and the evidence viewer reads them from your machine (see [Evidence Packs](https://www.testmuai.com/docs/kane-cli-evidence)). The agent preferences file and the status strip stay on your machine.
 
 ---
 

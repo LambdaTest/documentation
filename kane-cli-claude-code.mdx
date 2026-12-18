@@ -2,20 +2,94 @@
 canonical: "https://www.testmuai.com/docs/kane-cli-claude-code"
 title: "Kane CLI with Claude Code: Quickstart"
 sidebarTitle: "Claude Code"
-description: "Set up Kane CLI in Claude Code: install it, add the kane-qe plugin, the skill or a CLAUDE.md block, and let Claude test its changes in a real browser before it ends."
+description: "Set up Kane CLI in Claude Code: install, sign in, add the skill or a CLAUDE.md block, then let Claude test its change in a real browser."
 keywords: ['kane cli claude code', 'claude code browser testing', 'kane-qe', 'claude code skill', 'claude.md', 'kane cli', 'kaneai', 'testmu ai']
-"og:description": "Set up Kane CLI in Claude Code: install it, add the kane-qe plugin, the skill or a CLAUDE.md block, and let Claude test its changes in a real browser before it ends."
+"og:description": "Set up Kane CLI in Claude Code: install, sign in, add the skill or a CLAUDE.md block, then let Claude test its change in a real browser."
+structuredData:
+  - "@type": "HowTo"
+    "@id": "https://www.testmuai.com/docs/kane-cli-claude-code#howto"
+    name: "How to set up Kane CLI in Claude Code"
+    step:
+      - "@type": "HowToStep"
+        position: 1
+        name: "Install Kane CLI and Sign In"
+        text: "Install Kane CLI with npm install -g @testmuai/kane-cli and confirm the version with kane-cli --version. Sign in yourself, once, with kane-cli login --oauth, then confirm who you are signed in as with kane-cli whoami."
+        url: "https://www.testmuai.com/docs/kane-cli-claude-code#step-1-install-kane-cli-and-sign-in"
+      - "@type": "HowToStep"
+        position: 2
+        name: "Pick One Way to Teach Claude"
+        text: "Pick one of the three: the kane-qe plugin, the Kane CLI skill or a CLAUDE.md block."
+        url: "https://www.testmuai.com/docs/kane-cli-claude-code#step-2-pick-one-way-to-teach-claude"
+      - "@type": "HowToStep"
+        position: 3
+        name: "Ask Claude to Verify"
+        text: "Ask for the check in the task itself. Claude runs kane-cli run \"<objective>\" --agent, reads the stream and reports the verdict and a link to the result."
+        url: "https://www.testmuai.com/docs/kane-cli-claude-code#step-3-ask-claude-to-verify"
+      - "@type": "HowToStep"
+        position: 4
+        name: "Read the Result"
+        text: "Claude reads the process exit code first, then the final run_end line."
+        url: "https://www.testmuai.com/docs/kane-cli-claude-code#step-4-read-the-result"
+  - "@type": "FAQPage"
+    "@id": "https://www.testmuai.com/docs/kane-cli-claude-code#faq"
+    mainEntity:
+      - "@type": "Question"
+        name: "Does Kane CLI work with Claude Code?"
+        acceptedAnswer:
+          "@type": "Answer"
+          text: "Yes. Claude Code calls kane-cli run \"<objective>\" --agent from its terminal. Kane CLI drives a real Chrome browser and returns an exit code and a run_end JSON line that Claude Code reads."
+      - "@type": "Question"
+        name: "Is Kane CLI an MCP server?"
+        acceptedAnswer:
+          "@type": "Answer"
+          text: "No. Kane CLI is a command-line tool. Claude Code runs it as a shell command, so nothing is added to the MCP tool list. TestMu AI has a separate MCP server for its cloud products."
+      - "@type": "Question"
+        name: "What does a Kane CLI run cost?"
+        acceptedAnswer:
+          "@type": "Answer"
+          text: "Kane CLI is free to install and its runs use KaneAI credits. New accounts can claim 10,000 Kane CLI credits, valid for 7 days. See the pricing page for current plans."
+      - "@type": "Question"
+        name: "Does every run call an LLM?"
+        acceptedAnswer:
+          "@type": "Answer"
+          text: "No. The first run of a saved test works out each step. Later runs replay unchanged steps from the recording with no LLM call. A step is authored again when its text or an earlier step changed, or when the page no longer matches. See Replay and Cascade Rule."
+      - "@type": "Question"
+        name: "Can Claude Code sign in to Kane CLI by itself?"
+        acceptedAnswer:
+          "@type": "Answer"
+          text: "Not through the browser sign-in. Sign in once from your own terminal with kane-cli login --oauth, or use --username and --access-key from a secret store."
+      - "@type": "Question"
+        name: "Kane CLI or Playwright MCP for Claude Code?"
+        acceptedAnswer:
+          "@type": "Answer"
+          text: "Playwright MCP gives Claude Code direct browser control and is free and open source. Kane CLI gives Claude Code a pass or fail verdict against a result you state, with evidence and saved tests that replay. The two can be used together."
 ---
 
 import { KaneCliCta } from "/snippets/KaneCliCta.mdx";
 
+Updated 17 December 2026. Checked against Kane CLI 0.10.19.
+
 Kane CLI lets Claude Code test what it just built in a real browser. Install the CLI, sign in, then add one of three things: the kane-qe plugin, the Kane CLI skill or a `CLAUDE.md` block. Claude runs `kane-cli run "<objective>" --agent` and acts on the exit code.
+
+## What Kane CLI is, and what it is not
+
+Kane CLI is a command-line testing agent from TestMu AI. It takes a plain-English objective, drives a real Chrome browser, and returns a pass or fail with an evidence pack.
+
+| Kane CLI is | Kane CLI is not |
+|---|---|
+| A separate tool Claude Code calls from the terminal | A Claude Code feature or an MCP server |
+| A verifier: it checks a result you state against the running app | A browser-control tool for general browsing or scraping |
+| Repeatable: a saved test replays unchanged steps from a recording with no LLM call | A replacement for unit tests or for a Playwright suite you already have |
+| A TestMu AI product that uses KaneAI credits | Unmetered. Every run, local runs included, uses credits |
 
 ## Prerequisites
 
 - Claude Code, in the terminal or the desktop app.
 - Google Chrome on the machine that runs Claude Code. Kane CLI launches it as the automation browser.
-- A TestMu AI account. See [Authentication](https://www.testmuai.com/docs/kane-cli-authentication).
+- A TestMu AI account. Signing up needs no credit card, and new accounts can claim 10,000 Kane CLI credits, valid for 7 days. See [Authentication](https://www.testmuai.com/docs/kane-cli-authentication).
+- No account yet? With Kane CLI 0.10.19 or later, a coding agent can start a free one-hour trial with the person's consent: `kane-cli --help --free-onboarding` prints the steps. See [No Account Yet](https://www.testmuai.com/docs/kane-cli-authentication#no-account-yet).
+
+{/* Verified 18 Dec 2026: /pricing/ (marketing pages/pricing/index.js, KaneAI pricing FAQ, also on upstream/main) says "signing up for TestMu AI needs no credit card, and you can claim 10,000 free Kane CLI credits, valid for 7 days"; /kane-cli/ says runs use KaneAI credits and new users start with 10,000 free credits, valid for 7 days. Local browser runs need Google Chrome (kane-cli-installation.mdx). The no-account trial follows kane-cli-authentication.mdx "No Account Yet" (Kane CLI 0.10.19 or later) and the output of `kane-cli --help --free-onboarding` on 0.10.20: one hour, no account, a claim link to keep the work. No credit cap for the trial is published, so none is stated. */}
 
 ## Step 1: Install Kane CLI and Sign In
 
@@ -166,6 +240,30 @@ The recorded walkthrough, on a Next.js app with Supabase email-OTP login, covers
 7. **Replay the suite and let the agent maintain it.** `kane-cli testmd run .testmuai/tests/kanecli-demo_test.md --agent` replays cached steps with no LLM cost. When a button is renamed, the cached locator fails, Claude calls it an app change rather than a bug, and edits that one step so it re-authors on the next run. See [Test.md](https://www.testmuai.com/docs/kane-cli-testmd).
 8. **Finish on a verdict you can act on.** The final session reports Passed in 18 steps and 127.2s, with an assertions table and a link into the KaneAI dashboard.
 
+## Run the same check in CI
+
+Keep the check as a test file, then run it on every pull request with the official GitHub Action:
+
+```yaml
+- uses: LambdaTest/kane-cli/integrations/github-action/kane-cli-browser-run@main
+  with:
+    test-files: "tests/**/*_test.md"
+    username: ${{ secrets.LT_USERNAME }}
+    access-key: ${{ secrets.LT_ACCESS_KEY }}
+```
+
+The action posts one pull request comment with the results and a link to the evidence pack. Full workflow: [Gate a pull request in CI](https://www.testmuai.com/kane-cli/agents/gate-ci/).
+
+{/* Verified 18 Dec 2026 against kane-cli-cicd.mdx ("Use the official action": the action name, `username`, `access-key`, and `test-files` with a glob of `_test.md` files in place of `objective`; it posts the verdict as a pull request comment) and the /kane-cli/agents/gate-ci/ how-to ("The pull request comment and the job summary report the verdict and link the evidence pack"; the job needs `pull-requests: write` for the comment). */}
+
+## Where another tool is the better choice
+
+- **You want free, open-source browser control inside Claude Code.** Playwright MCP is Microsoft's open-source MCP server and costs nothing to run.
+- **You already own a Playwright or Cypress suite.** Keep running it with its own runner. Kane CLI adds checks for new flows; it does not replace specs you have.
+- **You need Firefox or WebKit on your own machine.** Kane CLI's local browser is Chrome. Playwright runs Chromium, Firefox and WebKit locally.
+- **You want to check a signed-in site in your own browser session.** Claude in Chrome drives your own Chrome with your logins.
+- **You only need unit tests.** Claude Code with Vitest, Jest or pytest needs no extra tool.
+
 ## Troubleshooting
 
 | Problem | What to check |
@@ -178,6 +276,32 @@ The recorded walkthrough, on a Next.js app with Supabase email-OTP login, covers
 
 For every `result_code`, see [Error Codes](https://www.testmuai.com/docs/kane-cli-error-codes).
 
+## FAQ
+
+**Does Kane CLI work with Claude Code?**
+
+Yes. Claude Code calls `kane-cli run "<objective>" --agent` from its terminal. Kane CLI drives a real Chrome browser and returns an exit code and a `run_end` JSON line that Claude Code reads.
+
+**Is Kane CLI an MCP server?**
+
+No. Kane CLI is a command-line tool. Claude Code runs it as a shell command, so nothing is added to the MCP tool list. TestMu AI has a separate MCP server for its cloud products.
+
+**What does a Kane CLI run cost?**
+
+Kane CLI is free to install and its runs use KaneAI credits. New accounts can claim 10,000 Kane CLI credits, valid for 7 days. See the [pricing page](https://www.testmuai.com/pricing/) for current plans.
+
+**Does every run call an LLM?**
+
+No. The first run of a saved test works out each step. Later runs replay unchanged steps from the recording with no LLM call. A step is authored again when its text or an earlier step changed, or when the page no longer matches. See [Replay and Cascade Rule](https://www.testmuai.com/docs/kane-cli-testmd#replay-and-cascade-rule).
+
+**Can Claude Code sign in to Kane CLI by itself?**
+
+Not through the browser sign-in. Sign in once from your own terminal with `kane-cli login --oauth`, or use `--username` and `--access-key` from a secret store.
+
+**Kane CLI or Playwright MCP for Claude Code?**
+
+Playwright MCP gives Claude Code direct browser control and is free and open source. Kane CLI gives Claude Code a pass or fail verdict against a result you state, with evidence and saved tests that replay. The two can be used together.
+
 ## Next Steps
 
 - [Claude Code Plugin](https://www.testmuai.com/docs/kane-cli-claude-code-plugin): the kane-qe band, cards, pane and settings
@@ -187,6 +311,9 @@ For every `result_code`, see [Error Codes](https://www.testmuai.com/docs/kane-cl
 - [Agent Mode](https://www.testmuai.com/docs/kane-cli-agent-mode): the NDJSON stream and exit codes
 - [Kane CLI for coding agents](https://www.testmuai.com/kane-cli/agents/): the exit-code contract and what the agent gets back
 - [Gate a pull request in CI](https://www.testmuai.com/kane-cli/agents/gate-ci/) and [save a verified run as a test](https://www.testmuai.com/kane-cli/agents/save-a-test/)
+- [Kane CLI with Codex](https://www.testmuai.com/docs/kane-cli-codex): the same setup for Codex
+- Walkthrough: [test a Next.js app with Kane CLI](https://www.testmuai.com/docs/kane-cli-nextjs-quickstart), from a new app to a passing run you can replay
+- [Kane CLI vs Playwright](https://www.testmuai.com/kane-cli-vs-playwright/): how the two differ
 - [Claude Code plugins guide](https://www.testmuai.com/blog/claude-code-plugins/): background on Claude Code plugins
 
 <KaneCliCta />
