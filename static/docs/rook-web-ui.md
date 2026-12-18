@@ -88,11 +88,11 @@ This view includes runs available on disk, including `--local` results. **comple
 
 ### Local Results and Evidence Files {#local-results}
 
-Click a scenario under the run. Read **Acceptance criteria**, filtering by **All**, **Pass**, **Fail**, or **Unable to Verify**. Expand individual cards or use **Expand all** for expected outcomes, achieved results, supporting evidence, and confidence. Passing cards start collapsed; failures and unverifiable criteria start expanded.
+Click a scenario under the run. Read **Acceptance criteria**, filtering by **All**, **Pass**, **Fail**, or **Unable to Verify**. Expand individual cards or use **Expand all** for expected outcomes, what happened, and supporting evidence. Since 0.2.0, **Achieved** reads **What happened**, cards no longer show confidence, and a card's **Evidence** shows each place the judge cited, with its file, lines, and quote, and an **Open record** icon that opens the file there. A tool-call criterion shows each argument with its expected and recorded value. Passing cards start collapsed; failures and unverifiable criteria start expanded.
 
 The sample distinguishes a response that failed an expectation from two tool/state assertions the judge could not verify. Do not treat either an unobserved action or an absent file as a pass.
 
-Choose **Request**, **Response**, **Verdict**, or **Artefacts** in the **Evidence** panel to open its drawer. Request identifies what was sent; Response shows the exchange and invocation record; Verdict shows the saved evaluation. Close the drawer to return to the criterion cards.
+Since 0.2.0, click **View evidence** in the **Evidence** panel to open the drawer on **Request**, then switch to **Response**, **Verdict**, or **Artefacts**. Request identifies what was sent; Response shows the exchange as **Preview** or the file as **Raw**; Verdict shows the saved evaluation. Close the drawer to return to the criterion cards. When the attempt recorded a conversation, an **Agent interaction** tab beside **Acceptance criteria** shows each turn with the tools the agent called in it.
 
 **Artefacts** lists attached outputs and supporting evidence, not every file in the run directory. Click **View** to inspect a file and the list's return control to go back. In this example, `collect.json` and `judge-working.json` are present. Since 0.1.29, the local list also shows the scenario's `hooks.json`, files in subfolders of `artifacts/` and `evidence/` by their path (up to three folders deep and 200 files in each folder's subfolders, with a note when some are left out), and the agent's current `coverage-gaps.yaml`. `snapshot.yaml` stays on disk and is not listed here. See [Workspace Files](/support/docs/rook-workspace-files/) for their locations.
 
@@ -443,9 +443,9 @@ For **No graded results in this run**, inspect the plan, run state, completed ph
 
 Open **Projects → your project → your agent → Runs → run → scenario ID**. This page is the evidence for a scenario attempt in that run, not the current scenario definition. Use it to decide whether a failure belongs to the target, the invocation, the test expectation, or missing verification evidence.
 
-Start with the scenario outcome and any judge summary, then read the **Acceptance criteria**. Filter criteria by **All**, **Pass**, **Fail**, or **Unable to Verify**, with additional statuses when recorded. Passing cards start collapsed; click a criterion or **Expand all** to read its evidence. The **Result** panel shows available compliance, latency, and turns. Since 0.1.29, compliance reads like `100% of checked criteria · 1/3 criteria unverified`, so an unverified criterion is never hidden behind the percentage; with nothing checked it reads `no criteria checked` and has no bar. A **Judge** row shows the fingerprint of the judge that graded the result; see [Compare Runs](/support/docs/agent-assurance-results-and-evidence/#compare-runs-and-use-rca). Use the run breadcrumb to return to the execution; expand the breadcrumb's ellipsis if that link is hidden.
+Start with the scenario outcome and any judge summary, then read the **Acceptance criteria**. Filter criteria by **All**, **Pass**, **Fail**, or **Unable to Verify**, with additional statuses when recorded. Passing cards start collapsed; click a criterion or **Expand all** to read its evidence. The **Result** panel shows available compliance and latency; since 0.2.0 it no longer shows turns. Since 0.1.29, compliance reads like `100% of checked criteria · 1/3 criteria unverified`, so an unverified criterion is never hidden behind the percentage; with nothing checked it reads `no criteria checked` and has no bar. Since 0.2.0 the page has no **Judge** row: the judge's fingerprint is in verdict.yaml, under **Verdict** in the evidence drawer; see [Compare Runs](/support/docs/agent-assurance-results-and-evidence/#compare-runs-and-use-rca). Use the run breadcrumb to return to the execution; expand the breadcrumb's ellipsis if that link is hidden.
 
-The **Evidence** panel opens a right-hand drawer for **Request**, **Response**, **Verdict**, and **Artefacts**. No file drawer opens by default. Choose the record you need, switch its tabs inside the drawer, and close it to return to the criteria.
+The **Evidence** panel opens a right-hand drawer for **Request**, **Response**, **Verdict**, and **Artefacts**. No file drawer opens by default. Since 0.2.0, click **View evidence** to open it on **Request**, switch its tabs inside the drawer, and close it to return to the criteria. When the attempt recorded a conversation, the **Agent interaction** tab beside **Acceptance criteria** shows each turn and the tools the agent called in it. On a card, a cited file that was not uploaded shows **Local only**.
 
 #### Request: What Was Sent? {#results-request-what-was-sent}
 
@@ -466,9 +466,9 @@ The sample reply says the ticket was triaged, and the hook also recorded tool-ca
 The **Acceptance criteria** cards are on the main result page. Close the evidence drawer as needed to read them. For every criterion, read:
 
 - **Expected:** the requirement being checked.
-- **Achieved:** the recorded assessment of the actual outcome.
-- **Evidence:** the observation supporting that assessment.
-- **Check:** confidence when provided; confidence is not an additional test result.
+- **What happened:** the recorded assessment of the actual outcome, labelled **Achieved** before 0.2.0. For a tool-call criterion, each argument with its expected and recorded value.
+- **Evidence:** the observation supporting that assessment and, since 0.2.0, each place the judge cited, with its file, lines, and quote. Its **Open record** icon shows those lines in the drawer.
+- Since 0.2.0, cards do not show confidence; it stays in verdict.yaml.
 
 Scroll down to review every card. In this example, all four criteria passed; a screenshot of the first cards alone is not the whole verdict. If the verdict artifact cannot be loaded, Rook reports the unavailable criteria rather than proving that zero criteria existed.
 

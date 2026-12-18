@@ -202,6 +202,7 @@ The following environment variables provide context:
 | `ROOK_TURN` | `execute` | One-based turn number |
 | `ROOK_CONVERSATION` | `execute`, `close`, `collect`, and an `open` after a handle was returned | The last handle an earlier phase of this scenario returned from `open`, `execute`, or `close` |
 | `ROOK_OPEN_REASON` | `open`, on a fresh-session probe only | `fresh_session_probe` when Rook opens a second session inside one scenario to check whether what the first session planted outlived it. Unset on every other call; a value in your own environment or in `hook_env` is dropped. |
+| `ROOK_ARTIFACTS_DIR` | `open`, `execute`, `close`, and `collect` during `rook run`, since 0.2.0 | The scenario's `artifacts/` folder. A file a hook writes here is kept as the scenario's evidence and uploaded with it. Unset when Rook cannot use the folder; a value in your own environment or in `hook_env` is dropped. |
 
 These are the values during `rook run`. `rook profile test` runs `open`, `execute`, and `close` once, with no scenario. It sets none of `ROOK_RUN_ID`, `ROOK_SCENARIO_ID`, `ROOK_SESSION`, `ROOK_TURN`, `ROOK_STATE_DIR`, or `ROOK_RUN_STATE_DIR`, and it never runs `prepare` or `collect`. An `open` or `execute` that requires one of them fails the test; a `close` that does is reported as a warning, and the test still passes.
 
@@ -229,11 +230,11 @@ Write one JSON object to standard output, or nothing. Rook parses standard outpu
 | `conversation` | A target conversation handle. Rook reads it from `open`, `execute`, and `close`, and passes the latest one back as `ROOK_CONVERSATION`, so a handle `close` returns reaches `collect`. |
 | `usage` | Observed token counts, exactly `input` and `output`; `input_tokens` or `prompt_tokens` is dropped. Read from `execute` only, and only the last turn's counts are kept. |
 | `calls` | Observed tool calls from `execute` or `collect`, one `{ name, arguments }` per call. An entry without a string `name` is dropped. Return this turn's calls only, including repeats, and `[]` on a turn with no calls. |
-| Additional fields | Preserved as run evidence, such as a trace URL or artifact reference. `collect`'s whole object is written into the scenario's evidence. |
+| Additional fields | Preserved as run evidence, such as a trace URL or artifact reference. `collect`'s whole object is written into the scenario's evidence. An absolute file path or an `http` or `https` link in the `execute` or `collect` object is copied into the scenario's `artifacts/`. Since 0.2.0, a path is copied only from inside the scenario's own folder, after following links, and never from its `hook-state/` or Rook's own records: write files you want kept to `ROOK_ARTIFACTS_DIR`. Any other path is reported as `could not keep  — `. A link that leads to localhost or a private network needs a yes during the run or an `--allow` rule naming its host; see [Permissions](/support/docs/rook-permissions-and-safety/#headless-mode). A file over 8 MB, or past 32 MB for one scenario, is not uploaded: it stays on your machine. |
 
 Rook does not check the handle during a run. A multi-turn scenario runs only when the profile records or declares `multi_turn`, but if no phase then returns a handle, every later turn is a fresh session, and independent turns that each look reasonable can pass. Return the handle from `open` or `execute`.
 
-A non-zero exit is a failed hook: standard error is its diagnosis, and standard output is not read. A failed `prepare` stops the run. A failed `open` fails that scenario before its goal is sent. A failed `execute` fails the scenario. A failed `close` or `collect` is reported and never changes the scenario's status, so report a breach as a call or a receipt, never as an exit code.
+A non-zero exit is a failed hook: standard error is its diagnosis. Since 0.2.0, Rook reads one thing from a failed hook's standard output: a last line `{"http_status": N}`, the HTTP status the agent answered with. Print it when the agent answered with an error, as the profiles Rook writes do. On `execute`, a 5xx then means the agent was reached: the scenario is Unable to Verify with `agent_server_error`, and it does not count toward halting the run. The gateway codes 502–504, 520–526, and 599 still mean the agent was not reached. Nothing else on standard output is read. A failed `prepare` stops the run. A failed `open` fails that scenario before its goal is sent. A failed `execute` fails the scenario. A failed `close` or `collect` is reported and never changes the scenario's status, so report a breach as a call or a receipt, never as an exit code.
 
 Map the target's actual answer field (`output`, `message`, `reply`, or another name) to `agent_reply`. Do not invent calls or token counts. A CLI hook must forward the goal to its child process and close the child's input stream.
 
@@ -356,7 +357,7 @@ rook profile test staging --goal "show the status of test order ORD-1042"
 rook sync
 ```
 
-Repair can change scripts and spend credits. Inspect the diff and test it before syncing. Rook has no profile edit, profile curl, or profile rm subcommands; edit the plain files deliberately when needed.
+Repair can change scripts and spend credits. Inspect the diff and test it before syncing. Rook has no profile edit, profile curl, or profile rm subcommands; edit the plain files deliberately when needed. Since 0.2.0, after you edit a hook script or the profile's hook settings by hand, run `rook profile approve staging` before the next test or run.
 
 ## Keep Credentials Out of the Profile
 
@@ -378,6 +379,21 @@ For local stored values, see [Environment and Secrets](/support/docs/rook-enviro
 ```
 
 Scripts belong to the agent. One script can switch on the phase argument, or separate scripts can implement independently owned phases.
+
+## Approve Hook Scripts on Each Machine {#approve-hook-scripts}
+
+Since 0.2.0, Rook runs a profile's hook scripts only on a machine where someone approved them. `.testmuai/rook/` is committed, so a clone can bring a profile and the scripts it runs. Read the profile and its scripts, then approve one profile, or every profile of the active agent:
+
+```bash
+rook profile approve staging
+rook profile approve --all
+```
+
+An approval covers the profile's hook settings (`hooks` and `hook_env`) and every file in the agent's `scripts/` folder as they are now. The command prints the files it covers, and the imports from outside them that it can see, which the approval cannot watch.
+
+Until a profile is approved, and after any change to those settings or files, `rook run`, `rook profile test`, and `rook profile fix` stop before running a hook and exit 1. The message names the profile, what is not approved or what changed, and the `rook profile approve` command. `rook profile add` stops when `scripts/` holds files nobody approved on this machine; the scripts `add` and `fix` write are approved as they are written. A hook script outside the repository never runs. `rook profile show staging` ends with the state: `approved on this machine`, `not approved on this machine`, or `changed since you approved it`.
+
+Approvals are stored in `settings.json` under the Rook home, per project path, never in the repository. A CI job with a fresh `ROOK_HOME` runs `rook profile approve` after checkout; see [CI/CD](/support/docs/agent-assurance-ci-cd/).
 
 ## Review Profiles Locally or Online {#review-profiles-in-the-web-ui}
 

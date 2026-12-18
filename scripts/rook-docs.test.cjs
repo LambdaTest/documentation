@@ -36,7 +36,7 @@ test('public installation examples use the current Homebrew tap and include nati
     assert.doesNotMatch(bash, /brew tap LambdaTest\/rook https:\/\/github\.com\/LambdaTest\/rook\.git/);
     assert.match(doc, /npm\.cmd install -g @testmuai\/rook\b/);
   }
-  assert.match(install, /npm\.cmd install -g @testmuai\/rook@0\.1\.31/);
+  assert.match(install, /npm\.cmd install -g @testmuai\/rook@0\.2\.0/);
   assert.match(install, /\{#windows\}/);
   assert.match(install, /\{#windows-wsl\}/);
   assert.match(install, /Get-Command rook\.cmd/);
@@ -150,7 +150,7 @@ test('hosted review directions use Profiles and the evidence drawer, not the ret
   assert.match(ui, /\{#insights\}/, 'old coverage links still resolve');
   assert.match(profiles, /agent's \*\*Profiles\*\* tab/);
   assert.doesNotMatch(profiles, /On \*\*Summary → Profiles\*\*/);
-  assert.match(evidence, /\*\*Evidence\*\* panel to open its drawer/);
+  assert.match(evidence, /\*\*View evidence\*\* in the \*\*Evidence\*\* panel to open (?:its|the) drawer/);
   assert.match(ui, /rook-web-profiles\.png/);
   assert.match(ui, /rook-web-result-criteria\.png/);
   assert.match(ui, /\*\*Expand all\*\*/);
@@ -167,7 +167,7 @@ test('local UI guide covers the tabbed viewer and names the first public release
   assert.match(local, /\*\*Summary\*\*, \*\*Profiles\*\*, \*\*Features\*\*, \*\*Scenarios\*\*, and \*\*Runs\*\*/);
   assert.match(local, /no local Versions tab/);
   assert.match(local, /profile YAML inline/);
-  assert.match(local, /\*\*Evidence\*\* panel to open its drawer/);
+  assert.match(local, /\*\*View evidence\*\* in the \*\*Evidence\*\* panel to open (?:its|the) drawer/);
   assert.match(local, /`snapshot\.yaml` stays on disk and is not listed here/);
   assert.match(ui, /ships in public releases from \*\*0\.1\.6\*\*/);
   assert.match(ui, /\{#earlier-local-ui\}/);

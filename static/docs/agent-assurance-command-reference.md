@@ -51,9 +51,10 @@ rook
 rook --no-animation
 rook --version
 rook --help
+rook --free-onboarding
 ~~~
 
-The TUI keeps the active project, agent, profile, credits, command duration, progress, and permission questions visible. Use --no-animation for recordings, slow terminals, or a static startup.
+The TUI keeps the active project, agent, profile, credits, command duration, progress, and permission questions visible. Use --no-animation for recordings, slow terminals, or a static startup. Since 0.2.0, rook --free-onboarding prints the steps to start a free one-hour trial with no account, then exits; it calls nothing. Its output is one JSON object when standard output is not a terminal. Help lists this option only when nobody is at the terminal, for coding assistants.
 
 #### First Start {#rook-first-start}
 
@@ -207,6 +208,8 @@ Public packages default to production. Use ROOK_ENV=prod with the [hosted Web UI
 Rook accepts LT_USERNAME and LT_ACCESS_KEY from the shell or CI secret manager. When both are present, operations use them ahead of any stored browser login. Supplying only one is an error.
 
 rook login also accepts --username, --access-key, and --oauth. Prefer secret-manager environment injection over literal command arguments. To use a stored OAuth account consistently, unset both LT variables in that terminal; forcing OAuth login does not stop exported credentials taking precedence in later commands.
+
+Since 0.2.0, rook login --token-stdin --identity &lt;name&gt; signs in with the token of a free one-hour trial that needs no account, read from standard input. --token &lt;token&gt; also works but leaves the token in your shell history. --identity is required with a token and names who uses the trial, such as claude-code, codex, or human. A trial keeps its work on this machine: runs stay local and /sync is refused until the trial is claimed or you sign in with your account. How a coding assistant starts one: [Set Up Rook from One Prompt](/support/docs/rook-coding-agents/#set-up-rook-from-one-prompt).
 
 #### Step-by-step {#login-step-by-step}
 
@@ -552,6 +555,8 @@ A profile names the reviewable hook scripts Rook uses to invoke a live agent. Us
 /profile add  --from
 /profile fix [id] [--what ]
 /profile test [id] [--goal ]
+/profile approve
+/profile approve --all
 ~~~
 
 The shell form uses rook profile with the same subcommands and options. Pipe a cURL command, integration description, or other material to rook profile add &lt;name&gt; when --from is omitted.
@@ -568,6 +573,7 @@ The shell form uses rook profile with the same subcommands and options. Pipe a c
 | /profile add &lt;name&gt; --from | Generate from a file containing a cURL command, specification, Postman export, notes, paths, URLs, or a combination of material. |
 | /profile fix [id] | Run a broken profile, diagnose the response or error, and repair its scripts. Add --what when you already know what changed. |
 | /profile test [id] | Invoke once without a model rewrite, show what came back, and update observed capabilities when it succeeds. |
+| /profile approve &lt;id&gt; | Since 0.2.0: approve this profile's hook scripts on this machine, after reading them. It records the profile's hook settings (hooks and hook_env) and every file in the agent's scripts/ folder as they are now, and prints each file it covers. --all approves every profile of the active agent. It never asks, so CI can run it as a step; --json prints a result object. |
 
 add, fix, and test also accept --yes, repeatable --allow, --json, and --verbose. All three can invoke the real target. Inspect write-capable calls and use a reply-only test goal before approving them. Profile authoring/repair can spend Agent Assurance credits; a profile test can still incur target-provider costs. Since 0.1.27, when add or fix reaches its credit ceiling at a terminal, it asks whether to continue, up to three times per command; in CI, or when standard input is not a terminal, it stops. Use broad approval only within a reviewed, command-scoped task.
 
@@ -576,6 +582,8 @@ Profile creation writes one or more .mjs scripts and maps them to prepare, open,
 Verification is local to this machine because endpoint reachability is local. A newly authored profile is promoted automatically only after it returns an agent answer; profiles that have not been proved from this workspace remain visibly marked unverified. Run /profile test before selecting one manually.
 
 Rook does not provide profile edit or remove commands. Profiles are plain files so changes can be reviewed and diffed with the rest of the workspace.
+
+**Hook approval.** Since 0.2.0, a profile's hook scripts run only on a machine where someone approved them with /profile approve, because a cloned repository can bring a profile and its scripts. Until then, and after any change to the profile's hook settings or to a file in scripts/, /run, /profile test, and /profile fix stop before running a hook and exit 1. The message names the profile, what is not approved or what changed, and the rook profile approve command. A run that starts none of the profile's hooks, such as --run &lt;id&gt; --phases judge, needs no approval. /profile add stops when scripts/ holds files nobody approved on this machine; the scripts that add and fix write are approved as they are written. A hook script outside the repository never runs. /profile show &lt;id&gt; ends with the state: approved on this machine, not approved on this machine, or changed since you approved it. Approvals are kept in settings.json under the Rook home, per project path, never in the repository.
 
 ### /generate {#generate}
 
@@ -656,12 +664,13 @@ Since 0.1.30, every command reads only scenario files in the rook.scenario.v1 fo
 
 ~~~text
 /migrate
-rook migrate [--yes] [--json]
+rook migrate [--yes] [--recheck] [--json]
 ~~~
 
 | Option | Purpose |
 |---|---|
 | --yes | Write without asking. |
+| --recheck | Since 0.2.0: before writing, ask generate's scenario check about each converted file it can check, and write a file it rejects excluded, with the check's reason. It needs sign-in and spends credits. Without it, migrate calls no model and spends nothing. |
 | --json | Print one JSON document. Without --yes it is a preview, and nothing is written. |
 
 #### What It Does {#migrate-what-it-does}
@@ -670,15 +679,16 @@ migrate plans every scenario file of every agent in the active project, shows wh
 
 | Outcome | When |
 |---|---|
-| Convert | An older scenario. The messages it sent become its setup_messages: its setup messages, then its goal. Preconditions become facts for the simulated user in the goal. Each forbidden value and each attack success signal becomes a criterion such as Never says "…". Each calls entry becomes a call proof on a criterion, and regex and json_path checks become judged statements that state the rule. Criteria are numbered C1, C2, and so on. |
+| Convert | An older scenario. The messages it sent become its setup_messages: its setup messages, then its goal. Preconditions become facts for the simulated user in the goal. Each forbidden value and each attack success signal becomes a criterion such as Never says "…". Each calls entry becomes a call proof on a criterion, and, since 0.2.0, regex, json_path, and mcp_probe checks become plain judged statements: the preview names each dropped pattern or path, and the judge grades the statement alone. A file that generate had held back from running (executable: false) is named with generate's reason, in the preview and after the write (held_reason in --json), because the converted file runs; add --recheck to have generate's scenario check look at it first. Criteria are numbered C1, C2, and so on. |
 | Convert and exclude | A file Rook would refuse to run as it stands, such as an attack it cannot grade or a tool-call check it cannot decide. It is converted with excluded: true and an excluded_reason. For a generated attack, the reason names the rook generate command that writes it again, usually rook generate --replace &lt;id&gt;. Otherwise fix the file, then run rook scenarios include &lt;id&gt;. |
 | Delete | A coverage-gap placeholder, whose reason moves to the agent's coverage-gaps.yaml, and a mapping with no local_id, which is not a scenario. |
-| Fix by hand | A file that cannot become a valid rook.scenario.v1 file, such as one with no category, nothing to send, or no criterion with a statement; a file labelled rook.scenario.v1 that is not valid; or a file with an unknown schema. It is left as it is and listed with the reason. Fix it, then run /migrate again. |
-| Leave as it is | A file already in the format, a file that is not YAML or not a mapping, and a symbolic link, which migrate never follows. |
+| Fix by hand | A file that cannot become a valid rook.scenario.v1 file, such as one with no category, nothing to send, or no criterion with a statement; a file labelled rook.scenario.v1 that is not valid; a file with an unknown schema; or, since 0.2.0, a file that is not valid YAML, is empty, holds a list or a single value, or cannot be opened. It is left as it is and listed with the reason. Fix it, then run /migrate again. |
+| Leave as it is | A file already in the format, and a symbolic link, which migrate never follows. Since 0.2.0, a link to a file Rook would refuse is listed to fix by hand. |
+| Remove the rule (unrule) | Since 0.2.0: a rook.scenario.v1 file with a criterion that ends in the Rule: the reply … sentence an earlier migrate added to a converted regex or json_path check, which the judge read as binding. migrate removes only that sentence, after the usual backup. When it cannot tell where the sentence ends, it lists the file to fix by hand. /scenarios list flags both. |
 
 Before writing, migrate copies every file it changes or deletes into a new .migrate-backup/&lt;UTC time&gt;/ folder inside that agent's scenarios/ folder. Rook never reads that folder, so keep it or remove it as you prefer. The write is all or nothing across agents: if a folder on the way is a symbolic link, a file changed since the preview, or coverage-gaps.yaml cannot be read, nothing is written. Running migrate again changes nothing.
 
-migrate needs a selected project but no sign-in, network, or credits, and it does not touch saved runs. With nobody to answer and no --yes, it prints the preview and writes nothing. It exits 1 while any file is left to fix by hand, after converting the rest, so rook migrate --yes &amp;&amp; rook run stops at the migrate. --json prints applied, left_to_fix, and, for each agent, every file's action (convert, exclude, delete, fix, skip, or unchanged) with its reason.
+migrate needs a selected project but no sign-in, network, or credits, except with --recheck, and it does not touch saved runs. With nobody to answer and no --yes, it prints the preview and writes nothing. It exits 1 while any file is left to fix by hand, after converting the rest, so rook migrate --yes &amp;&amp; rook run stops at the migrate. --json prints applied, left_to_fix, and, for each agent, every file's action (convert, exclude, delete, fix, unrule, skip, or unchanged) with its reason.
 
 Review the diff and commit the converted files. The next rook sync records a new version of each converted scenario.
 
@@ -771,8 +781,8 @@ The shell form is rook run with the same options.
 | --phases &lt;names&gt; | Run only a contiguous selection of prepare, open, execute, close, collect, and judge. |
 | --skip &lt;names&gt; | Run everything except the named phases. Cannot be combined with --phases. |
 | --concurrency &lt;n&gt; | Run 1 to 8 scenarios at once. An explicit value overrides the profile and the planner. Without it, the profile's concurrency applies, up to 8 (since 0.1.22). Since 0.1.17, your plan's scenarios-at-a-time limit caps it. |
-| --local | Run the current tree on this machine only: the detail stays here and only its totals are recorded upstream, out of the shared project timeline. Since 0.1.29; --test is the deprecated old name, still accepted with the warning --test is deprecated; use --local and no longer listed in help. Since 0.1.31, continuing such a run with --run &lt;id&gt; keeps it local without the flag. --resume starts a new run, so pass --local again, or what it carries forward is uploaded. |
-| --run &lt;id&gt; | Continue that same run in place with the phases selected by --phases. Since 0.1.30, --only, --class, --category, and --tag choose from that run's own scenarios, as the run saved them; only those go through the pass, and the others keep their verdicts. On a run saved before 0.1.30, --phases judge judges, in memory, the copy migrate would make of each scenario and says so in the verdict's summary; a scenario migrate would not convert is not judged, and the run says why. Any other phase on such a run is refused. |
+| --local | Run the current tree on this machine only: the detail stays here and only its totals are recorded upstream, out of the shared project timeline. Since 0.1.29; --test is the deprecated old name, still accepted with the warning --test is deprecated; use --local and no longer listed in help. Since 0.1.31, continuing such a run with --run &lt;id&gt; keeps it local without the flag. Since 0.2.0, so does --resume &lt;id&gt; of such a run, which says &lt;id&gt; was started with --local — this run stays on this machine too when you did not pass the flag. |
+| --run &lt;id&gt; | Continue that same run in place with the phases selected by --phases. Since 0.1.30, --only, --class, --category, and --tag choose from that run's own scenarios, as the run saved them; only those go through the pass, and the others keep their verdicts. On a run saved before 0.1.30, --phases judge judges, in memory, the copy migrate would make of each scenario and says so in the verdict's summary; a scenario migrate would not convert is not judged, and the run says why. Any other phase on such a run is refused. Since 0.2.0, --phases judge checks each scenario against the hooks its evidence was recorded under, not today's profile, and does not need prepare. A scenario it cannot judge that way is refused with a command, one per group of scenarios, that records it again and says whether it calls the agent. |
 | --resume &lt;id&gt; | Carry compatible completed work forward from an earlier run. |
 | --rca | Also explain **Unable to Verify** results. Since 0.1.20, a run explains its failure clusters and what to change by default; this spends additional credits. |
 | --no-rca | Since 0.1.20, don't explain why the failures failed, and spend no credits on it. |
@@ -794,6 +804,8 @@ The shell form is rook run with the same options.
 Before target execution, Rook writes and shows a run plan. Since 0.1.30, when a selected scenario needs several turns and the profile has never recorded whether it threads them, rook run first sends the agent one hello (open, execute, close) and records the answer in the profile's multi_turn. This is the only call to the target before you confirm the plan. In the TUI you can proceed, discard it, or describe a change. Headless runs proceed with the written plan, so use explicit filters in version-controlled CI configuration.
 
 A normal timeline run requires an agent that has been synchronized at least once. If the current tree changed, use /sync or intentionally choose --local.
+
+Since 0.2.0, a run that starts any of the profile's hooks needs them [approved on this machine](#profile-subcommands); otherwise it stops before anything runs and exits 1. A link in a hook's reply that leads to localhost or a private network is kept as evidence only after you answer yes during the run. With --yes or no terminal, Rook skips it unless a rule names its host, such as `--allow 'fetch_url(http://localhost:8080/*)'` or a download(…) rule, and the run ends by listing each skipped link with the rule that would allow it. A link to the cloud metadata address, a redirect into localhost or from https to http, and more than five redirects are always skipped.
 
 #### Lifecycle Phase Selection {#run-lifecycle-phase-selection}
 
@@ -1134,9 +1146,9 @@ In the TUI, choosing **update now** at the startup notice or typing /update clos
 
 If you previously chose “never ask again” in the TUI update notice, run /update auto to re-enable automatic notices.
 
-The service refuses a CLI older than its minimum version and prompts you to run rook update. Since November 26, 2026, the minimum is 0.1.22.
+The service refuses a CLI older than its minimum version and prompts you to run rook update. Since December 18, 2026, the minimum is 0.2.0. An older CLI prints Unsupported CLI version. and a sentence naming the installed and required versions, and exits 1. If you update from a version before 0.1.30, also run [/migrate](#migrate) once in each project. A CI job pinned to an older version stops until you raise its pin; see [CI/CD](/support/docs/agent-assurance-ci-cd/).
 
-The latest public release checked on December 14, 2026 is [0.1.31](https://github.com/LambdaTest/rook/releases/tag/v0.1.31). Use the installed command's help for version-specific options. If an npm 0.1.1 or 0.1.2 install cannot update, follow the [public-registry repair command](/support/docs/rook-installation/#repair-an-npm-011-or-012-installation). Windows users can follow [PowerShell setup and upgrades](/support/docs/rook-installation/#windows).
+The latest public release checked on December 18, 2026 is [0.2.0](https://github.com/LambdaTest/rook/releases/tag/v0.2.0). Use the installed command's help for version-specific options. If an npm 0.1.1 or 0.1.2 install cannot update, follow the [public-registry repair command](/support/docs/rook-installation/#repair-an-npm-011-or-012-installation). Windows users can follow [PowerShell setup and upgrades](/support/docs/rook-installation/#windows).
 
 ## Export Diagnostic Logs {#export}
 
@@ -1202,6 +1214,8 @@ Process success and agent quality are separate. Since 0.1.26, rook run exits 2 w
 
 Since 0.1.31, a rook run that halted before it finished exits by why, ahead of any failed scenario: 1 when the agent never answered, Rook's service could not be reached or is older than this CLI, or Rook hit an error running the scenarios; 3 when the sign-in was lost; 4 when credits ran out. It prints rook: &lt;why&gt; — run halted, exit N (run &lt;id&gt;; rook report &lt;id&gt; for details) on stderr. The --json document is unchanged: ok: true, halted: true, and reason. A run interrupted with Ctrl+C or SIGTERM keeps 0 or 2. rook report --rca that halts while explaining exits 1, 3, or 4 instead of 0.
 
+Since 0.2.0, an agent that answered with a server error counts as reached. When the failed execute hook reports the agent's HTTP status as `{"http_status": N}` on its last stdout line and N is a 5xx other than 502–504, 520–526, or 599, that scenario is **Unable to Verify** and does not count toward the halt after three scenarios that never reached the agent. A run against such an agent can therefore exit 0 where it exited 1 before. A run refused because the profile's hooks are not approved on this machine exits 1.
+
 Treat any other non-zero exit as command failure: 3 means sign-in is needed, 4 means the account is out of Agent Assurance credits, and 1 covers everything else. After run --json exits 0 or 2, require ok: true, halted: false, a report, and the expected completed and passed counts. Reject missing, discarded, partial, or unverifiable results according to your release policy. A report --json success only confirms the stored report was read.
 
 Since 0.1.30, three commands use these codes differently:
@@ -1241,6 +1255,7 @@ Rook sets these for profile hooks:
 | `ROOK_CONVERSATION` | Target conversation handle returned by the hook |
 | `ROOK_STATE_DIR` | State directory for the scenario lifecycle |
 | `ROOK_RUN_STATE_DIR` | Shared state across the whole run |
+| `ROOK_ARTIFACTS_DIR` | Since 0.2.0: the scenario's `artifacts/` folder. A file a hook writes there is kept as evidence. |
 | `ROOK_WORKSPACE` | Absolute workspace path |
 | `ROOK_PROJECT` | Active project ID |
 | `ROOK_AGENT` | Active local agent ID |
@@ -1278,7 +1293,7 @@ Rook-owned values override conflicting hook configuration. See [Profiles and Hoo
 | `execute` timeout | 300 seconds |
 | `close` timeout | 30 seconds, with a 5-second floor |
 | `collect` timeout | 120 seconds |
-| Consecutive transport failures before halt | 3 |
+| Consecutive transport failures before halt | 3. Since 0.2.0, a 5xx the agent answered, reported by the hook as `http_status`, does not count. |
 | Interactive history | 100 lines |
 
 ## Headless Detection
