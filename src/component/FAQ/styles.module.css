@@ -1,0 +1,50 @@
+/* Scoped overrides of the global `details` rules in src/css/custom.css, which
+   use fixed light colors and are unreadable in dark mode. */
+.item {
+  border: 0;
+  border-bottom: 1px solid var(--ifm-color-emphasis-300);
+}
+
+.item > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 4px;
+  color: var(--ifm-font-color-base);
+  background: transparent;
+  font-weight: 600;
+  list-style: none;
+}
+
+.item > summary::-webkit-details-marker {
+  display: none;
+}
+
+.item > summary::after {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-right: 4px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.item[open] > summary::after {
+  transform: rotate(-135deg);
+}
+
+.item > summary:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+.answer {
+  padding: 0 4px 16px;
+}
+
+.answer > :last-child {
+  margin-bottom: 0;
+}
