@@ -117,7 +117,7 @@ Considering a move off Zephyr? See [Zephyr alternatives](https://www.testmuai.co
 
 1. Install the **Zephyr Scale - Test Management for Jira** application from the Atlassian Marketplace.
 
-2. A <BrandName /> account. Don't have an account, <a href="https://www.testmuai.com/register/" onClick={CookieTrackingSignup}>sign up for free</a>.
+2. A <BrandName /> account. Don't have an account, <a href="https://www.testmuai.com/register/?redirectTo=https://test-manager.lambdatest.com" onClick={CookieTrackingSignup}>sign up for free</a>.
 
 3. A Jira Project key.
 

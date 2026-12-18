@@ -108,7 +108,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 
 Running your first [Appium](https://www.testmuai.com/appium/) test on TestMu AI executes native and hybrid mobile app End-to-End (E2E) testing on real Android and iOS devices. Clone a sample project, set credentials, upload your app, configure desired capabilities, and view detailed results on the dashboard.
 
-1. A TestMu AI account. [Sign up](https://www.testmuai.com/register/) if you don't have one.
+1. A TestMu AI account. [Sign up](https://www.testmuai.com/register/?redirectTo=https://appautomation.lambdatest.com/build) if you don't have one.
 2. Your **Username** and **Access Key** from the [TestMu AI Profile page](https://www.testmuai.com/login/?redirectTo=https://accounts.lambdatest.com/security).
 3. An Android app (`.apk` or `.aab`) or an iOS app (`.ipa`). No app yet? Use the sample [Android app](https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_android.apk) or [iOS app](https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_ios.ipa).
 4. The Appium client for your language:

@@ -83,7 +83,7 @@ testRigor is a Generative AI-based codeless test automation tool that helps comp
 ## Prerequisites
 ---
 
-1. Create a <BrandName /> account to begin testing your web application. If you do not have an account, <a href="https://www.testmuai.com/register/" onClick={CookieTrackingSignup}>register for free</a>.
+1. Create a <BrandName /> account to begin testing your web application. If you do not have an account, <a href="https://www.testmuai.com/register/?redirectTo=https://kaneai.lambdatest.com/agent" onClick={CookieTrackingSignup}>register for free</a>.
 
 2. Ensure you have a testRigor account.
 
