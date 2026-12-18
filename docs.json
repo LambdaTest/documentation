@@ -68,6 +68,7 @@
                   "kane-cli-writing-objectives",
                   "kane-cli-api-calls",
                   "kane-cli-browser-state",
+                  "kane-cli-test-inbox",
                   "kane-cli-variables-and-context",
                   "kane-cli-configuration",
                   "kane-cli-tms-integration",
