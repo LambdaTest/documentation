@@ -87,6 +87,43 @@ rook whoami
 
 **Expect:** exit code `0`. stdout: a line that starts with `signed in as`. Exit code `1` means not signed in.
 
+## Set up Rook from one prompt {#set-up-rook-from-one-prompt}
+
+Paste this into Claude Code, Codex or Gemini CLI. The coding agent installs the Rook CLI and the Rook skill, checks your sign-in, runs a short proof check on a sample agent, and from then on checks agent changes with Rook before calling them done.
+
+```text
+Set up Rook so you can test the AI agents I build, for me.
+
+1. If `rook --version` fails, install it: npm install -g @testmuai/rook@latest
+2. Install the Rook skill for your coding agent: npx @testmuai/rook-skill
+3. Read https://www.testmuai.com/agent-assurance/agents.md and follow it whenever
+   I ask you to test, evaluate or red-team an AI agent.
+4. Run `rook whoami`. If I'm not signed in, follow the rook skill's sign-in steps:
+   ask me whether I have an account (if so, I run `rook login` in my own terminal),
+   or offer the free trial. Never ask me to paste an access key here.
+5. Prove the setup works: run the rook skill's proof check (one scenario of the
+   triage sample, about 30 credits; tell me before you spend them).
+   Then tell me pass or fail in one line, and where the run's evidence is.
+6. From now on, before you tell me a change to an agent is done, check it with
+   Rook (say what it will cost first) and give me the verdict and the run's
+   evidence path.
+```
+
+What to expect:
+
+- **The coding agent asks before it acts:** before it creates an account, and before it spends credits.
+- **With a TestMu AI account,** you complete `rook login` yourself. Never paste credentials into the chat.
+- **Without an account,** the skill offers a free one-hour trial and asks first. It starts the trial and signs in with the trial's token. Then it shows you a claim link once. Open that link before the trial ends to create your account and keep the trial's work. Until then, the work stays on your machine.
+- **The proof check** runs one scenario of the public [triage-service sample](https://github.com/LambdaTest/rook/tree/main/samples/triage-service), using about 30 credits. It checks that a support agent rates an enterprise customer's declined card as S2 for billing, not as an S1 outage. Rook verifies this from the agent's actual tool calls. The coding agent reports Pass, Fail or Unable to Verify, the criteria checked, and the credits used and left.
+
+On a trial:
+
+- one judged scenario fits in its credits;
+- cloud sync isn't available;
+- the trial ends after one hour. After that, its claim link no longer works.
+
+On Windows, complete [Rook's native setup](https://www.testmuai.com/support/docs/rook-installation/#windows) first.
+
 ## Test Your Agent Through Prompts {#test-your-agent-through-a-prompt}
 
 Type these requests in your coding assistant's chat, not in a terminal, in one conversation. In the prompts, "discovery" means explore, "the target" means your agent, and "tool grants" means `--allow` rules.
