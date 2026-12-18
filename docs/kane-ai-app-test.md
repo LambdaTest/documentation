@@ -72,7 +72,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "https://www.youtube.com/@TestMuAI"
       ]
     },
-    "dateModified": "2026-09-09T19:16:50+05:30"
+    "dateModified": "2026-12-18T20:25:00+05:30"
   }) }}
 />
 
@@ -121,7 +121,7 @@ In this guide, we'll walk you through the process of generating, and executing a
 ## Steps to generate the test cases
 
 ### Step 1: Create an App Test
-Navigate to the [KaneAI homepage](https://www.testmuai.com/login/?redirectTo=https://kaneai.lambdatest.com/objective) and click on the **Create an App Test** button to initiate the process of generating test cases for your mobile app. Now select your desired operating system (Android, iOS) and upload your application to the platform to start testing.
+Navigate to the [KaneAI homepage](https://www.testmuai.com/login/?redirectTo=https://kaneai.lambdatest.com/objective) and click on the **Create an App Test** button to initiate the process of generating test cases for your mobile app. Now select your desired operating system (Android, iOS) and upload your application to the platform to start testing. You can also install a release from Firebase App Distribution: see [Install an app from Firebase](/support/docs/author-your-first-mobile-app-test/#install-an-app-from-firebase).
 
 <img loading="lazy" src={require('../assets/images/kane-ai/app-test/create-app-test.gif').default} alt="Image" width="1347" height="616"  className="doc_img"/>
 
