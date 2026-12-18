@@ -5268,6 +5268,11 @@ module.exports = {
           },
           {
             type: "doc",
+            label: "Test Inbox (Email)",
+            id: "kane-cli-test-inbox",
+          },
+          {
+            type: "doc",
             label: "Variables & Context",
             id: "kane-cli-variables-and-context",
           },
