@@ -142,23 +142,23 @@ Open a session to see its **Activity** tab. It lists every call the agent made o
 
 Use the emulator or the Simulator unless the work needs real hardware. Move to a real phone for a specific device model, camera or sensors, cellular, or real performance.
 
-| Machine | Template | Best for | Credits a minute | Dollars an hour |
-|---|---|---|---|---|
-| Android emulator | `android-emulator` | Android apps with shell and files, fast iteration, repeated runs | 1.5 | $0.90 |
-| iOS Simulator | `ios-simulator` | Running an iOS app quickly (a macOS VM with the Simulator already booted) | 1.5 | $0.90 |
-| macOS VM with Xcode | `macos-...` | Building iOS and macOS apps, the Simulator inside it, Mac tools | 1.5 | $0.90 |
-| Linux desktop | `ubuntu` | Scripts, CLI tools, browsers on Linux | 0.3 | $0.18 |
-| Real Android phone | `real-android` | Hardware, OEM behavior, real performance, exact models | 8 | $4.80 |
-| Real iPhone | `real-ios` | Hardware, real performance, what the Simulator cannot show | 8 | $4.80 |
-| Browser on Mac | None, no lease needed | Playwright or Puppeteer tests in a cloud browser on macOS | 0.8 | $0.48 |
-| Browser on Linux | None, no lease needed | Playwright or Puppeteer tests in a cloud browser on Linux | 0.1 | $0.06 |
+| Machine | Template | Best for |
+|---|---|---|
+| Android emulator | `android-emulator` | Android apps with shell and files, fast iteration, repeated runs |
+| iOS Simulator | `ios-simulator` | Running an iOS app quickly (a macOS VM with the Simulator already booted) |
+| macOS VM with Xcode | `macos-...` | Building iOS and macOS apps, the Simulator inside it, Mac tools |
+| Linux desktop | `ubuntu` | Scripts, CLI tools, browsers on Linux |
+| Real Android phone | `real-android` | Hardware, OEM behavior, real performance, exact models |
+| Real iPhone | `real-ios` | Hardware, real performance, what the Simulator cannot show |
+| Browser on Mac | None, no lease needed | Playwright or Puppeteer tests in a cloud browser on macOS |
+| Browser on Linux | None, no lease needed | Playwright or Puppeteer tests in a cloud browser on Linux |
 
 The `ios-simulator` template is a macOS VM with the iOS Simulator already booted; its `os_version` is the iOS version and `device` the model. An .ipa needs `real-ios`. Run `lease_get` with no arguments to see the exact template names and OS versions your account can lease.
 
 ### What each machine can do
 
 | Machine | Screen and input | Element list | Shell and files | App installs | Device logs | Recording |
-|---|---|---|---|---|---|---|
+|---|---|---|
 | macOS VM | Yes | Yes | Yes | Yes, plus the iOS Simulator inside | No | Yes |
 | iOS Simulator | Yes | Screenshots; target by position | Yes | Yes | No | Yes |
 | Linux desktop | Yes | Screenshots; target by position | Yes | Yes | No | Yes |

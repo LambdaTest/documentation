@@ -28,30 +28,18 @@ TestMu Embody is paid in credits for every minute a machine is held, from ready 
 For an introduction to the product, see [TestMu Embody overview](/support/docs/embody-overview/). To run your first session, see [How to start your first TestMu Embody session](/support/docs/embody-quickstart/).
 
 :::note
-Plans, prices, credit rates and limits on this page are not final and are subject to change. The pricing page is the source of truth. An agent can read the current figures with `guide {topic: "credits"}` and `guide {topic: "plans"}`.
+Plans, prices and limits on this page are not final and are subject to change. The pricing page is the source of truth. An agent can read the current figures with `guide {topic: "credits"}` and `guide {topic: "plans"}`.
 :::
 
-## What a Minute Costs
+## How Billing Works
 
 ---
 
-Each machine type has its own rate per minute. 100 credits cost $1, so dollars an hour is credits an hour divided by 100.
-
-| Machine | Credits a minute | Credits an hour | Dollars an hour |
-| --- | --- | --- | --- |
-| Real device | 8 | 480 | $4.80 |
-| Mac | 1.5 | 90 | $0.90 |
-| iOS Simulator | 1.5 | 90 | $0.90 |
-| Android emulator | 1.5 | 90 | $0.90 |
-| Linux desktop, 2 vCPU and 4 GB | 0.3 | 18 | $0.18 |
-| Browser on Mac | 0.8 | 48 | $0.48 |
-| Browser on Linux | 0.1 | 6 | $0.06 |
+TestMu Embody bills per minute in TestMu AI credits. Each machine type has its own rate, and 100 credits cost $1. For the current rates, see the [TestMu AI pricing page](https://www.testmuai.com/pricing/). An agent can read them with `guide {topic: "credits"}`.
 
 The meter starts when the machine is ready and stops when the lease ends. The charge is taken every 5 minutes. Setup is free: queue and boot time are not charged, and neither is the time a real phone spends recovering. Idle time is charged, so release the lease when you are done.
 
-The browser rates are for a cloud browser session, where your Playwright or Puppeteer test connects straight to a hosted browser without leasing a machine. Each connection is a separate session, and closing the browser ends it. A browser you open on a leased Mac or Linux desktop is charged at that machine's rate.
-
-For example, a 20-minute session on an Android emulator costs 20 x 1.5 = 30 credits, which is $0.30.
+A cloud browser session is billed at its own rate. It is for Playwright or Puppeteer tests that connect straight to a hosted browser without leasing a machine. Each connection is a separate session, and closing the browser ends it. A browser you open on a leased Mac or Linux desktop is charged at that machine's rate.
 
 ## Plans
 
@@ -76,21 +64,6 @@ An account holds one TestMu Embody plan at a time. Top-ups cost $1 for 100 credi
 A cloud browser session counts toward your parallel sessions, the same as a leased machine.
 
 The longest session depends on the account. A Free account's lease lasts at most 30 minutes from ready, and that includes the default time to live. Builder allows 4 hours and Team allows 6 hours. A `ttl_seconds` above the account's maximum fails with `INVALID_ARGUMENT`, and `lease_extend` stops at the maximum. For the lease limits, see [What errors and limits does TestMu Embody have?](/support/docs/embody-errors-limits/)
-
-## How Long Credits Run
-
----
-
-The table shows how many hours of machine time each plan's credits cover, at the rates above. Hours are rounded.
-
-| Plan | Mac, simulator or emulator | Real device | Linux desktop | Browser on Mac | Browser on Linux |
-| --- | --- | --- | --- | --- | --- |
-| Free, 500 credits once | 5.6 hours | 1 hour | 28 hours | 10.4 hours | 83 hours |
-| Starter, 1,000 a month | 11 hours | 2.1 hours | 56 hours | 21 hours | 167 hours |
-| Builder, 5,500 a month | 61 hours | 11.5 hours | 306 hours | 115 hours | 917 hours |
-| Team, 20,000 a month | 222 hours | 42 hours | 1,111 hours | 417 hours | 3,333 hours |
-
-Each figure is the plan's credits divided by the machine's credits an hour. For example, Builder's 5,500 credits divided by 90 credits an hour is about 61 hours on a Mac, simulator or emulator.
 
 ## When Credits Run Out
 

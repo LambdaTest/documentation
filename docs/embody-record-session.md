@@ -66,4 +66,4 @@ Pair a recording with the action log. `logs` with `source: "actions"` lists what
 
 - [Quick Start](/support/docs/embody-quickstart/) shows how to connect your agent and lease a machine.
 - [Leases and controls](/support/docs/embody-leases-controls/) explains lease time and release.
-- [Credits and plans](/support/docs/embody-credits-plans/) lists what each machine costs per minute.
+- [Credits and plans](/support/docs/embody-credits-plans/) explains how credits are billed per minute.
