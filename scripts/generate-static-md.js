@@ -143,6 +143,9 @@ function toPlainMarkdown(body) {
     return parts.length ? `\n${parts.join('\n\n')}\n` : '';
   });
 
+  // 4b. Keep each FAQ question, which lives in an attribute, as a heading.
+  body = body.replace(/<FAQItem\s+question="([^"]*)"\s*>/g, '\n### $1\n');
+
   // 5. Remove MDX import/export statements.
   body = body.replace(/^[ \t]*import\s[\s\S]*?from\s+['"][^'"]+['"];?[ \t]*$/gm, '');
   body = body.replace(/^[ \t]*export\s+(?:default|const|function|let|var)\b.*$/gm, '');
