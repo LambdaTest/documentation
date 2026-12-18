@@ -120,7 +120,7 @@ Run your Java Playwright tests on the TestMu AI cloud grid to reach 50+ real des
 
 Complete these before running the test below.
 
-1. A TestMu AI **Username** and **Access Key**. Get them from your TestMu AI Profile. Don't have an account? <a href="https://www.testmuai.com/register/" onClick={CookieTrackingSignup}>Sign up for free</a>.
+1. A TestMu AI **Username** and **Access Key**. Get them from your TestMu AI Profile. Don't have an account? <a href="https://www.testmuai.com/register/?redirectTo=https://automation.lambdatest.com/build" onClick={CookieTrackingSignup}>Sign up for free</a>.
 
 2. [JDK](https://www.oracle.com/java/technologies/downloads/) 8 or later and [Apache Maven](https://maven.apache.org/) installed. The sample projects are Maven projects, so Maven resolves the dependencies when you build.
 3. Clone the sample repository. Each framework lives in its own subdirectory.

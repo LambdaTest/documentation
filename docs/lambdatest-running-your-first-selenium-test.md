@@ -181,7 +181,7 @@ All the code used in this guide is available in the sample repository. Clone it 
 
 Make sure you have the following set up before you start.
 
-1. [Create a TestMu AI account](https://www.testmuai.com/register/) if you don't have one.
+1. [Create a TestMu AI account](https://www.testmuai.com/register/?redirectTo=https://automation.lambdatest.com/build) if you don't have one.
 2. Get your **Username** and **Access Key** from **Profile > Account Settings > [Password & Security](https://accounts.lambdatest.com/security/username-accesskey)**.
 3. Install [Python](https://www.python.org/downloads/) 3.7 or later (`pip` is included).
 

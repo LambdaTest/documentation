@@ -109,7 +109,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 
 To run an Appium test on TestMu AI, upload your .apk or .ipa to get an `lt://` app ID, add `LT:Options` capabilities for the device and app, and point your Appium client at the TestMu AI mobile hub. The test runs on a real Android or iOS device, and the video, Appium logs and device logs appear in the App Automation dashboard. Hosts such as `manual-api.lambdatest.com` and `mobile-hub.lambdatest.com`, and the `LT:Options` key, keep their original names and work as shown.
 
-1. A TestMu AI account. [Sign up](https://www.testmuai.com/register/) if you don't have one.
+1. A TestMu AI account. [Sign up](https://www.testmuai.com/register/?redirectTo=https://appautomation.lambdatest.com/build) if you don't have one.
 2. Your **Username** and **Access Key** from the [TestMu AI Profile page](https://www.testmuai.com/login/?redirectTo=https://accounts.lambdatest.com/security).
 3. An Android app (`.apk` or `.aab`) or an iOS app (`.ipa`). No app yet? Use the sample [Android app](https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_android.apk) or [iOS app](https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_ios.ipa).
 4. The Appium client for your language:
