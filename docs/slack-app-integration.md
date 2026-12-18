@@ -87,7 +87,7 @@ By integrating <BrandName /> with Slack App,
 * Perform Real time testing with access to 3000+ browser and operating systems on the <BrandName /> cloud.
 * Reuse the generated test cards and relaunch the test with the same configuration.
 
-*To perform the Real-time testing, you will need to login with your <BrandName /> Account. If you don’t have an account on <BrandName />, visit the <a href="https://www.testmuai.com/register/" onClick={CookieTrackingSignup}><BrandName /> register page</a>.*
+*To perform the Real-time testing, you will need to login with your <BrandName /> Account. If you don’t have an account on <BrandName />, visit the <a href="https://www.testmuai.com/register/?redirectTo=https://app.lambdatest.com/console/realtime" onClick={CookieTrackingSignup}><BrandName /> register page</a>.*
 
 
 ## Integrating Slack With Your <BrandName /> Account

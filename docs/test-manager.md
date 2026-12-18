@@ -138,7 +138,7 @@ Run guided exploratory testing sessions across desktop and mobile. Attach eviden
 
 ## Getting started
 
-1. **Create an account** at [testmuai.com](https://www.testmuai.com/register/) and open Test Manager from your dashboard.
+1. **Create an account** at [testmuai.com](https://www.testmuai.com/register/?redirectTo=https://test-manager.lambdatest.com) and open Test Manager from your dashboard.
 2. **Create your first test case** by clicking **Generate with AI** and describing the scenario in natural language, writing steps manually, or importing existing cases via CSV.
 3. **Organize and run** by grouping test cases into folders, creating a test run, assigning testers, and executing.
 4. **Connect your tools** under Integrations: Jira or Azure DevOps to sync test cases and defects, or Linear to link its issues to your test cases and runs.

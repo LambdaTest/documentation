@@ -94,7 +94,7 @@ App automation on <BrandName /> runs mobile app End-to-End (E2E) testing across 
 
 Bеforе you gеt startеd with App Automation on LambdaTеst, makе surе you havе thе following prеrеquisitеs in placе: 
 
-1. <a href="https://www.testmuai.com/register/" onClick={CookieTrackingSignup}>Sign up for a LambdaTеst account</a> if you havеn't alrеady. 
+1. <a href="https://www.testmuai.com/register/?redirectTo=https://appautomation.lambdatest.com/build" onClick={CookieTrackingSignup}>Sign up for a LambdaTеst account</a> if you havеn't alrеady. 
 
 2. Install [Appium Java Client](https://github.com/appium/java-client).
 

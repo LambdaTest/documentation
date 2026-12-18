@@ -131,7 +131,7 @@ Run your PHP Selenium tests on the TestMu AI cloud grid across 10,000+ browser/d
 
 Before you start, you need a TestMu AI account with your credentials, plus PHP, Composer, and the Selenium WebDriver for PHP installed.
 
-1. [Create a TestMu AI account](https://www.testmuai.com/register/) if you don't have one.
+1. [Create a TestMu AI account](https://www.testmuai.com/register/?redirectTo=https://automation.lambdatest.com/build) if you don't have one.
 2. Get your **Username** and **Access Key** from the [TestMu AI Dashboard](https://www.testmuai.com/login/?redirectTo=https://accounts.lambdatest.com/dashboard).
 3. Install the latest [PHP](https://www.php.net/downloads) and [Composer](https://getcomposer.org/).
 4. Install the Selenium WebDriver for PHP (pulled in by the sample projects via Composer).

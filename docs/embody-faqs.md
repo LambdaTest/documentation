@@ -38,7 +38,7 @@ No. TestMu Embody is a different server. `mcp.lambdatest.com` is the TestMu AI M
 
 ### Do I need a card to start?
 
-A free plan is available when you [sign up](https://www.testmuai.com/register/). A free account's leases last at most 30 minutes (1,800 seconds), and a paid plan may set its own maximum. Credits and plans are covered in [Credits and plans](/support/docs/embody-credits-plans/).
+A free plan is available when you [sign up](https://www.testmuai.com/register/?redirectTo=https://embody.lambdatest.com/). A free account's leases last at most 30 minutes (1,800 seconds), and a paid plan may set its own maximum. Credits and plans are covered in [Credits and plans](/support/docs/embody-credits-plans/).
 
 ### How do credits work?
 

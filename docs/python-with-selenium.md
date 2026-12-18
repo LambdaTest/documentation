@@ -130,7 +130,7 @@ Run your Python Selenium tests on the TestMu AI cloud grid across 10,000+ browse
 
 Have these in place before you run any of the frameworks below.
 
-1. [Create a TestMu AI account](https://www.testmuai.com/register/) if you don't have one.
+1. [Create a TestMu AI account](https://www.testmuai.com/register/?redirectTo=https://automation.lambdatest.com/build) if you don't have one.
 2. Get your **Username** and **Access Key** from the [TestMu AI Dashboard](https://www.testmuai.com/login/?redirectTo=https://accounts.lambdatest.com/dashboard).
 3. Install [Python](https://www.python.org/downloads/) and pip.
 4. Install the Selenium client and WebDriver bindings, and (recommended) `virtualenv` to isolate dependencies.

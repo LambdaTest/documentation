@@ -130,7 +130,7 @@ Run your JavaScript Selenium tests on the TestMu AI cloud grid across 10,000+ br
 
 Before running any framework below, you need a TestMu AI account, your credentials, Node.js and npm, and the Selenium JavaScript bindings.
 
-1. [Create a TestMu AI account](https://www.testmuai.com/register/) if you don't have one.
+1. [Create a TestMu AI account](https://www.testmuai.com/register/?redirectTo=https://automation.lambdatest.com/build) if you don't have one.
 2. Get your **Username** and **Access Key** from the [TestMu AI Dashboard](https://www.testmuai.com/login/?redirectTo=https://accounts.lambdatest.com/dashboard).
 3. Install [Node.js](https://nodejs.org/en/) (v6 or newer) and npm.
 4. Install the [Selenium JavaScript bindings](https://www.selenium.dev/downloads/).

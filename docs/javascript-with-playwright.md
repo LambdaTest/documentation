@@ -141,7 +141,7 @@ Run your Playwright tests on the TestMu AI cloud grid to reach 50+ real desktop 
 
 Before running any framework below, you need a TestMu AI account, your credentials, Node.js and npm, and the Playwright sample repository.
 
-1. A TestMu AI **Username** and **Access Key**. Get them from your TestMu AI Profile section. Don't have an account? <a href="https://www.testmuai.com/register/" onClick={CookieTrackingSignup}>Sign up for free</a>.
+1. A TestMu AI **Username** and **Access Key**. Get them from your TestMu AI Profile section. Don't have an account? <a href="https://www.testmuai.com/register/?redirectTo=https://automation.lambdatest.com/build" onClick={CookieTrackingSignup}>Sign up for free</a>.
 2. [Node.js](https://nodejs.org/en/) and npm installed.
 3. Clone the sample repository. Each framework option lives in its own subdirectory:
 
@@ -572,5 +572,5 @@ Go to the [TestMu AI Web Automation Dashboard](https://www.testmuai.com/login/?r
 Continue with these related guides:
 
 - [How to build a capabilities block with the Capabilities Generator](https://www.testmuai.com/capabilities-generator/)
-- [How to sign up for a free TestMu AI account](https://www.testmuai.com/register/)
+- [How to sign up for a free TestMu AI account](https://www.testmuai.com/register/?redirectTo=https://automation.lambdatest.com/build)
 

@@ -213,7 +213,7 @@ On TestMu AI, you connect to a cloud Chrome browser over CDP and run your web au
 
 Before you start, make sure you have the following in place.
 
-1. A TestMu AI account. [Sign up on TestMu AI](https://www.testmuai.com/register/) if you do not have one.
+1. A TestMu AI account. [Sign up on TestMu AI](https://www.testmuai.com/register/?redirectTo=https://automation.lambdatest.com/build) if you do not have one.
 2. Node.js 18 or later installed.
 
 ## Running Web Automation Tests With CDP
