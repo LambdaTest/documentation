@@ -252,7 +252,7 @@
     "primary": {
       "type": "button",
       "label": "Get Started Free",
-      "href": "https://www.testmuai.com/register/"
+      "href": "https://www.testmuai.com/register/?redirectTo=https://kaneai.lambdatest.com/kane-cli"
     }
   },
   "contextual": {
