@@ -4,7 +4,7 @@
 
 Use CI only after the same agent, profile, and scenarios work locally. Commit reviewed definitions and hook scripts; keep model-driven discovery and generation separate from the release gate.
 
-This recipe targets **Rook 0.1.31**. It runs an explicit suite, preserves evidence, and checks completion and verdict counts instead of interpreting a successful CLI process as a successful agent test.
+This recipe targets **Rook 0.2.0**. It runs an explicit suite, preserves evidence, and checks completion and verdict counts instead of interpreting a successful CLI process as a successful agent test.
 
 ## Set Up CI/CD Through Prompts {#prompt-led-setup}
 
@@ -100,18 +100,18 @@ Do not run untrusted pull-request hook scripts with repository secrets. Use a re
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/LambdaTest/rook/main/install.sh \
-  | bash -s -- --version 0.1.31 --dir "$RUNNER_TEMP/rook-bin"
+  | bash -s -- --version 0.2.0 --dir "$RUNNER_TEMP/rook-bin"
 export PATH="$RUNNER_TEMP/rook-bin:$PATH"
 rook --version
 ```
 
 RUNNER_TEMP is a GitHub Actions runner variable. On another CI platform, substitute its job-specific temporary directory. The installer uses public releases and verifies their SHA-256 checksums; no source-repository token is required.
 
-See [release notes](https://github.com/LambdaTest/rook/releases/tag/v0.1.31) before changing the pin. Before a job uses 0.1.30, convert the reviewed scenario files with <code>rook migrate</code> and commit them; an older file stops <code>rook sync</code> with exit 1 and a message that names it.
+See [release notes](https://github.com/LambdaTest/rook/releases/tag/v0.2.0) before changing the pin. Before a job uses 0.1.30, convert the reviewed scenario files with <code>rook migrate</code> and commit them; an older file stops <code>rook sync</code> with exit 1 and a message that names it.
 
 ## Authenticate Without a Browser
 
-Provide LT_USERNAME and LT_ACCESS_KEY from your CI secret manager. Rook 0.1.31 accepts this pair for unattended authentication; a copied personal OAuth credential directory is not required.
+Provide LT_USERNAME and LT_ACCESS_KEY from your CI secret manager. Rook 0.2.0 accepts this pair for unattended authentication; a copied personal OAuth credential directory is not required.
 
 ```bash
 export ROOK_ENV=prod
@@ -132,11 +132,14 @@ Run from the workspace containing the committed .testmuai/rook/ files:
 rook project use <project-id>
 rook agent use <agent-id>
 rook profile use staging
+rook profile approve staging
 rook scenarios list
 rook sync
 ```
 
 Replace the IDs with your reviewed project and local agent. Do not use the retired --entity flag.
+
+Since 0.2.0, the rook profile approve step is required. Rook runs a profile's hook scripts only on a machine where they were approved, and a fresh ROOK_HOME holds no approvals. Without the step, rook run stops before anything runs, prints staging: its hook scripts are not approved on this machine with the command to run, and exits 1. The step approves the profile's hook settings and every file in the agent's scripts/ folder as they are in this checkout, so run it only on a reviewed branch. If you committed ci/rook-ci.sh before 0.2.0, add rook profile approve "$ROOK_PROFILE" after its rook profile use line, as the [current script](/support/resources/rook/rook-ci.sh) does.
 
 A normal run needs a synchronized version. An intentional --local run (named --test before 0.1.29) stays off the shared timeline and should not be substituted silently when sync fails. rook sync exits 1 when the plan has no Rook cloud (since 0.1.13) and when Rook's service does not answer for every agent it sent (since 0.1.12); either stops the job before the run.
 
