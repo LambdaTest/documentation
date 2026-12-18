@@ -24,6 +24,13 @@ const OPENAPI_MD = path.join(STATIC_DOCS_DIR, 'OpenAPI.md');
 const SITE_ORIGIN = 'https://www.testmuai.com';
 const DOCS_BASE = `${SITE_ORIGIN}/support/docs`;
 
+// The Kane CLI docs moved to https://www.testmuai.com/docs/<slug> and have their
+// own llms.txt there. Their old sources still sit in docs/, but the old pages
+// redirect, so this index links the new one and leaves the old copies out.
+// browser-cloud-kane-cli did not move, so it stays listed.
+const KANE_CLI_INDEX = `${SITE_ORIGIN}/docs/llms.txt`;
+const MOVED_KANE_CLI_DOC = /\/(kane-cli-[^/]+|api-testing-with-kane-cli)\.md$/;
+
 const TITLE = 'TestMu AI (Formerly LambdaTest) Documentation';
 const SUMMARY =
   'Documentation for TestMu AI (formerly LambdaTest) — cross-browser and ' +
@@ -111,6 +118,7 @@ function main() {
     const title = toAscii((data.title || file.replace(/\.mdx?$/, '')).trim());
     const description = toAscii((data.description || '').trim());
     const mdUrl = resolveMdUrl(data, file);
+    if (MOVED_KANE_CLI_DOC.test(mdUrl)) continue; // covered by KANE_CLI_INDEX
     entries.push({ title, description, mdUrl });
   }
 
@@ -137,7 +145,8 @@ function main() {
     `- [TestMu AI Documentation Skill](${DOCS_BASE}/SKILL.md): Product-specific operating guidance for AI agents (agentskills.io format) - how to discover docs, choose the right product area, and follow common testing workflows.`,
     '',
     '## Docs',
-    ''
+    '',
+    `- [Kane CLI documentation](${KANE_CLI_INDEX}): Index of the Kane CLI docs, which live at ${SITE_ORIGIN}/docs/.`
   );
 
   for (const { title, description, mdUrl } of entries) {

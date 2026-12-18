@@ -74,7 +74,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "https://www.youtube.com/@TestMuAI"
       ]
     },
-    "dateModified": "2026-09-09T20:21:05+05:30"
+    "dateModified": "2026-12-17T17:09:46+05:30"
   }) }}
 />
 # Author Your First Desktop Browser Test
@@ -96,13 +96,20 @@ In this guide, we'll walk you through how you can author your desktop browser te
 **Step 3:** You can also do additional customization with some advanced features such as:
 
 - **Chrome Options:** Command-line switches that alter the default behavior of the Chrome browser. 
-- **Custom Headers:**  Kееp crucial information about thе rеquеst or rеsponsе, such as thе mеthod, URL, and body contеnt.
+- **Custom Headers:** Keep crucial information about the request or response, such as the method, URL, and body content.
 
 Once done, click **Author Test.**
 
 <img loading="lazy" src={require('../assets/images/kane-ai/kaneai-author-browser-tests/author-desktop-select.png').default} alt="Image" width="1347" height="616"  className="doc_img"/>
 
 **Step 4:** Now tell KaneAI what you want to author using natural language without the need for coding or scripting knowledge required. KaneAI translates your instructions into executable test steps automatically. 
+
+Copy this starter and change the site and the expected text to your own:
+
+```text
+Go to https://www.testmuai.com/selenium-playground/
+Assert "Selenium Playground" is visible
+```
 
 <img loading="lazy" src={require('../assets/images/kane-ai/kaneai-author-browser-tests/kaneai-desktop-authoring-min.png').default} alt="Image" width="1347" height="616"  className="doc_img"/> 
 
@@ -122,9 +129,26 @@ Your test is saved as **Ready** when every step has run and passed, which is als
 
 <img loading="lazy" src={require('../assets/images/kane-ai/kaneai-author-browser-tests/test-summary-desktop.png').default}  alt="Image" width="1347" height="616"  className="doc_img"/>
 
+## Instructions That Work Well in KaneAI
 
+Put one action or one check in each instruction, and name the exact element.
 
+| Goal | Write it like this |
+|---|---|
+| Go somewhere | `Go to https://your-app.example.com/login` |
+| Act | `Type "tester@example.com" in the email field` and `Click the Sign in button` |
+| Check a result | `Assert "Welcome Back!" is visible` |
+| State the expected value yourself | `Assert the order total shows "$45.00"` |
 
+End each flow with a check on what the user should see. By default, a failed assertion fails the test during execution. For more commands and examples, see the [KaneAI command guide](/support/docs/kane-ai-command-guide/) and the [instruction writing guidelines](/support/docs/kane-ai-web-test-writing-guidelines/).
 
+## When to Use Kane CLI Instead of KaneAI
 
+KaneAI is <BrandName />'s web platform for writing end-to-end tests in natural language. To author and run a test from a terminal or a coding agent, use [Kane CLI](https://www.testmuai.com/kane-cli/).
 
+| You want to | Use |
+|---|---|
+| Write tests in a web app, with no code and no terminal | KaneAI |
+| Let Claude Code, Codex, Cursor or Gemini CLI check a change from the terminal | [Kane CLI with AI coding agents](https://www.testmuai.com/docs/kane-cli-with-ai-coding-agents) |
+| Gate a pull request on an exit code in CI | [Kane CLI in CI/CD](https://www.testmuai.com/docs/kane-cli-cicd) |
+| Run saved KaneAI tests from a pipeline | [KaneAI test runs through the API](/support/docs/kaneai-ci-cd-automation/) |
