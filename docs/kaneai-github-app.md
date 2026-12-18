@@ -228,7 +228,7 @@ Before implementing the <BrandName /> Cloud GitHub App in your development workf
 
 ### Account Requirements
 
-- **<BrandName /> Account**: An active <BrandName /> account with appropriate licensing. <a href="https://www.testmuai.com/register/" onClick={CookieTrackingSignup}>Sign up now</a> if you don't have an account yet.
+- **<BrandName /> Account**: An active <BrandName /> account with appropriate licensing. <a href="https://www.testmuai.com/register/?redirectTo=https://kaneai.lambdatest.com/allocate-kane" onClick={CookieTrackingSignup}>Sign up now</a> if you don't have an account yet.
 
 - **KaneAI Access**: This integration requires KaneAI to be enabled on your <BrandName /> account. New signups can start a 7-day free trial to explore KaneAI's key workflows.
 

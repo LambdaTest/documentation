@@ -173,7 +173,7 @@ This guide covers your mabl migration to KaneAI: what you can move to <BrandName
 
 ## Before You Start
 
-- **A <BrandName /> account with KaneAI access.** The **Automate with KaneAI** action requires it. Create one on the <a href="https://www.testmuai.com/register/" onClick={CookieTrackingSignup}><BrandName /> signup page</a>.
+- **A <BrandName /> account with KaneAI access.** The **Automate with KaneAI** action requires it. Create one on the <a href="https://www.testmuai.com/register/?redirectTo=https://kaneai.lambdatest.com/agent" onClick={CookieTrackingSignup}><BrandName /> signup page</a>.
 - Your Username and Access Key, from Account Settings > [Password & Security](https://www.testmuai.com/login/?redirectTo=https://accounts.lambdatest.com/security/username-accesskey).
 - Node.js for the mabl CLI. mabl requires an actively supported Node.js LTS version, currently 22 or higher. It does not support running its CLI from Windows Subsystem for Linux (WSL). <!-- Source: https://docs.mabl.com/docs/mabl-cli/installing-and-configuring-the-mabl-cli.md, checked 2026-10-16 -->
 
