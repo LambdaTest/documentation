@@ -217,7 +217,15 @@ git commit -m "Convert scenarios to rook.scenario.v1"
 
 5. Replace `--test` with `--local` on every `rook run`. `--test` still works and prints `--test is deprecated; use --local`. In profiles, move a top-level `reset` command into the `open` hook: Rook no longer runs it.
 
-6. Check the result.
+6. Approve each profile's hook scripts on this machine, after reading them. Rook runs them only after approval:
+
+```bash
+rook profile approve --all
+```
+
+   **Expect:** exit code `0`. stdout: an `approved <profile-id> on this machine` line for each profile of the active agent, with the files it covers. Repeat after `rook agent use <agent-id>` for each other agent. Each machine and each CI job needs this step.
+
+7. Check the result.
 
 ```bash
 rook scenarios list --json | jq -e '.runnable >= 1'
@@ -274,6 +282,7 @@ Open the [quickstart](https://www.testmuai.com/support/docs/agent-assurance-quic
 
 | Version | Change |
 |---|---|
+| 0.2.0 | The minimum version is 0.2.0. Each machine approves its profiles' hook scripts with `rook profile approve` (step 6 of the [upgrade checklist](#upgrade-to-0-1-30)). |
 | 0.1.31 | A halted `rook run` exits `1`, `3` or `4` instead of `0`, so a pipeline that stayed green on such a run now fails. |
 | 0.1.30 | Rook reads only `rook.scenario.v1` scenario files. `rook generate` with nobody to ask needs `--total`. See the [upgrade checklist](#upgrade-to-0-1-30). |
 | 0.1.26 | The Windows `rook.exe` is signed by LambdaTest, Inc. |

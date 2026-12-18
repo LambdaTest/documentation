@@ -70,7 +70,7 @@ Example of `generate.json` (illustrative values; one scenario written):
 | `written`, `replaced` | Ids of the files written, and which of those replaced a file |
 | `planned_total`, `written_total`, `counts` | Planned against written, in all and per feature and category |
 | `credits` | What the call spent. `credits_estimate`, when present, is a range from earlier calls, not a price. |
-| `dropped`, `gaps` | Scenarios Rook's check rejected and did not save, and places that got fewer than planned. Each has a `code` and a `reason`. |
+| `dropped`, `gaps` | Scenarios Rook's check rejected and did not save, and places that got fewer than planned. Each has a `code` and a `reason`. `invented_value` also drops a functional scenario whose tool-call proof names an argument value outside the tool's allowed values or found nowhere in the agent's material, after one more try. |
 
 Generation is not repeatable: two calls give different files. Exit codes: `0` finished or nothing to do, `2` refused or not finished, `3` sign-in, `4` credits.
 
@@ -377,7 +377,7 @@ Preview. This writes nothing.
 rook migrate --json
 ```
 
-**Expect:** exit code `0`, or `1` when a file needs a fix by hand. stdout: JSON with `"applied": false`. Each entry in an agent's `files` has an `action`: `convert`, `exclude`, `delete`, `fix`, `skip` or `unchanged`.
+**Expect:** exit code `0`, or `1` when a file needs a fix by hand. stdout: JSON with `"applied": false`. Each entry in an agent's `files` has an `action`: `convert`, `exclude`, `delete`, `fix`, `unrule`, `skip` or `unchanged`.
 
 | Fact | Detail |
 |---|---|
@@ -385,6 +385,9 @@ rook migrate --json
 | Backup | Before it writes, Rook copies each file it changes or deletes to `scenarios/.migrate-backup/<UTC time>/` |
 | It can add a criterion | An old `forbidden` value becomes `Never says "<value>".` |
 | It can exclude a scenario | It sets `excluded: true` and an `excluded_reason` that says what to do, such as the `rook generate --replace` command for an old adversarial scenario |
+| It names held-back scenarios | A file generate had marked not to run (`executable: false`) is named with generate's reason, before and after the write, because the converted file runs. `--json` has `held_reason` |
+| It drops checks done in code | An old `regex`, `json_path` or `mcp_probe` criterion becomes a plain judged statement, and the preview names each dropped pattern. Earlier versions added `Rule: the reply …` to the statement; `migrate` now removes that sentence (`action: "unrule"`), or lists the file to fix by hand when it cannot tell where the sentence ends |
+| `--recheck` | Before writing, asks generate's scenario check about the converted files, and writes a file it rejects as excluded, with the reason. Needs sign-in and spends credits |
 
 ### Fix a file by hand {#fix-a-file-by-hand}
 
@@ -396,6 +399,8 @@ rook migrate --json
 | `it has no goal or setup message to send` | Add a `goal` |
 | `it has no acceptance criterion with a statement` | Give a criterion a `statement` |
 | `its schema is ..., neither absent nor rook.scenario.v1` | Remove the `schema` line if the file is old, or move the file out of the folder |
+| `is not valid YAML (line <n>: …)`, `is empty`, or `is not a scenario: a list or a single value` | Repair the YAML, or delete the file |
+| `holds "Rule: the reply …", which an earlier rook migrate added` | Remove that sentence from the criterion by hand |
 | Any other reason | The file is a symbolic link, or is already labelled `rook.scenario.v1` and is not valid. Fix what the reason names. |
 
 These old keys are gone. A `rook.scenario.v1` file that has one is refused, with the key named:
@@ -503,6 +508,7 @@ rook scenarios list --json | jq -e '.runnable >= 1'
 | `headless generate needs --total N` (exit code `2`) | Add `--total` |
 | `are not in the rook.scenario.v1 format` (exit code `2` from `rook scenarios list`) | Run `rook migrate` on your machine: [Upgrade old files](#upgrade-old-files) |
 | `says rook.scenario.v1 but is not a valid one` (exit code `2`) | Fix the key the message names |
+| `is not valid YAML` (exit code `2` from `rook scenarios list`) | Every command that reads the scenarios stops on it. Repair or delete the file |
 
 Anything else: [Troubleshooting](https://www.testmuai.com/support/docs/agent-assurance-troubleshooting/).
 
@@ -518,6 +524,7 @@ This needs the interactive terminal or a browser. Launch `rook` and type `/gener
 
 | Version | Change |
 |---|---|
+| 0.2.0 | A scenario file that is not valid YAML stops every command that reads the scenarios. `rook migrate` names held-back scenarios, turns `regex`, `json_path` and `mcp_probe` checks into plain statements, removes the `Rule: the reply …` sentence (`unrule`), and has `--recheck`. Generate drops invented call arguments (`invented_value`). |
 | 0.1.31 | `rook generate --replace` exits `2` with `ok: false` when it did not replace an id it named. A stop for sign-in or credits exits `3` or `4`, not `2`. |
 | 0.1.30 | Scenario files are `rook.scenario.v1`; `rook migrate` converts older ones. `rook generate` needs `--total` with `--yes` or no terminal, and gained `--replace`, `--feature`, `--per-feature` and `--resume`. Every generated adversarial scenario is multi-turn. |
 

@@ -168,7 +168,7 @@ test('hosted review directions use Profiles and the evidence drawer, not the ret
   assert.match(ui, /\{#insights\}/, 'old coverage links still resolve');
   assert.match(profiles, /agent's \*\*Profiles\*\* tab/);
   assert.doesNotMatch(profiles, /On \*\*Summary → Profiles\*\*/);
-  assert.match(evidence, /\*\*Evidence\*\* panel to open its drawer/);
+  assert.match(evidence, /\*\*View evidence\*\* in the \*\*Evidence\*\* panel to open (?:its|the) drawer/);
   assert.match(ui, /rook-web-profiles\.png/);
   assert.match(ui, /rook-web-result-criteria\.png/);
   assert.match(ui, /\*\*Expand all\*\*/);
@@ -185,7 +185,7 @@ test('local UI guide covers the tabbed viewer and keeps the earlier-layout secti
   assert.match(local, /\*\*Summary\*\*, \*\*Profiles\*\*, \*\*Features\*\*, \*\*Scenarios\*\*, and \*\*Runs\*\*/);
   assert.match(local, /no local Versions tab/);
   assert.match(ui, /The Profiles tab shows the phase list/);
-  assert.match(local, /\*\*Evidence\*\* panel to open its drawer/);
+  assert.match(local, /\*\*View evidence\*\* in the \*\*Evidence\*\* panel to open (?:its|the) drawer/);
   assert.match(local, /`snapshot\.yaml` stays on disk and is not listed here/);
   assert.match(ui, /\{#earlier-local-ui\}/);
   assert.match(ui, /different examples, not two views of the same execution/);

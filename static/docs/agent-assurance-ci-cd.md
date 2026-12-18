@@ -73,7 +73,7 @@ rook whoami
 
 **Expect:** exit code `0`. stdout: a line that starts with `signed in as`. Exit code `1`: not signed in.
 
-`ROOK_ENV=prod` is the public Rook service, not your agent's environment. `ROOK_HOME` is a fresh folder per job: never upload it.
+`ROOK_ENV=prod` is the public Rook service, not your agent's environment. `ROOK_HOME` is a fresh folder per job: never upload it. Rook runs the committed profile's hook scripts only after they are approved in that `ROOK_HOME`, so every job runs `rook profile approve` after checkout; the [gate script](#gate-script) does. Run the job only on a reviewed branch: the step approves the scripts in that checkout.
 
 ## Choose a verdict policy {#gate-on-completion-and-verdicts}
 
@@ -202,6 +202,8 @@ rook --version
 rook project use "$ROOK_PROJECT_ID"
 rook agent use "$ROOK_AGENT_ID"
 rook profile use "$ROOK_PROFILE"
+# Rook runs hook scripts only after they are approved on this machine.
+rook profile approve "$ROOK_PROFILE"
 # No discovery or generation here: sync only the reviewed checkout.
 rook sync --agent "$ROOK_AGENT_ID"
 
@@ -274,7 +276,7 @@ Keep `rook-results/` as a build artefact: synced data is deleted from the Rook s
 
 ## The minimum-version rule {#minimum-version}
 
-The Rook service holds a minimum CLI version and can raise it. A pinned job then fails with no change on your side, and Rook gives no warning first.
+The Rook service holds a minimum CLI version and can raise it. A pinned job then fails with no change on your side, and Rook gives no warning first. Raise `ROOK_VERSION` to the minimum the refusal names, or later, and follow [Upgrade](#upgrade-to-0-1-30), which also covers the `rook profile approve` step each job needs.
 
 | Fact | Value |
 |---|---|
@@ -292,6 +294,7 @@ Rook reads only `rook.scenario.v1` scenario files, a format that Rook 0.1.30 int
 - **Pin first.** `rook sync` exits `1` on an older file and names it.
 - **Convert outside the pipeline.** Run `rook migrate` on your own machine, review the diff, commit. `rook migrate --yes` writes without asking; do not use it in a pipeline, because it can change what a scenario tests.
 - **Then raise `ROOK_VERSION`** to the release you converted with.
+- **Approve the profile in the job.** A `ci/rook-ci.sh` committed before the gate script gained this step lacks the line `rook profile approve "$ROOK_PROFILE"` after `rook profile use`. Without it, `rook run` exits `1` with `its hook scripts are not approved on this machine`. Add the line, or download the script again.
 
 At a terminal: run `rook migrate`, answer `yes`, review the diff. With no terminal, `rook migrate --json` previews and writes nothing. A headless reader must then stop for a human to review, or run `rook migrate --yes` on a branch and have the diff reviewed before merge. Exit code `1` from `rook migrate` means a file is left to fix by hand.
 
@@ -333,6 +336,7 @@ Unpack `evidence.tar.gz` at the root of the checkout and run `rook ui --local`, 
 
 | Version | Change |
 |---|---|
+| 0.2.0 | The minimum version is 0.2.0. A job runs `rook profile approve` after checkout; the gate script does. A 5xx the agent answered is Unable to Verify, not a halt, so such a run can exit `0` where it exited `1`. |
 | 0.1.31 | A halted `rook run` exits `1`, `3` or `4`, not `0` or `2`. An interrupt keeps its code. |
 | 0.1.30 | Reads only `rook.scenario.v1` files. Headless `rook generate` needs `--total`. |
 | 0.1.29 | `--local` replaced `--test`. |

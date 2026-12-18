@@ -174,13 +174,13 @@ Only `execute` is required. A phase with no hook is skipped.
 |---|---|---|---|
 | `prepare` | Once per run, before any scenario. Log in. | 120 seconds | The run stops before any scenario. |
 | `open` | Before each scenario. Create a session, reset test data. | 120 seconds | No message is sent. The scenario is Unable to Verify, reason `agent_never_ran`. On a fresh-session check, a failed second `open` gives reason `undecidable`. |
-| `execute` | Once per turn. Send the message, return the reply. | 600 seconds | Unable to Verify, reason `agent_never_ran`, not Fail. Three in a row halt the run. |
+| `execute` | Once per turn. Send the message, return the reply. | 600 seconds | Unable to Verify, reason `agent_never_ran`, not Fail. Three in a row halt the run. An agent's own 5xx, reported as `http_status`, gives reason `undecidable` and does not count. |
 | `close` | After each scenario's turns. End the session. | 120 seconds, never below 5 | Rook reports it. The verdict does not change. |
 | `collect` | After `close`. Fetch a trace or a log. | 600 seconds | Rook reports it. The verdict does not change. |
 
 [Unable to Verify](/support/docs/rook-concepts/#glossary-unable-to-verify) means nothing failed, and at least one criterion could not be checked. See [why a run halted](/support/docs/agent-assurance-results-and-evidence/#why-a-run-halted).
 
-A hook fails when it exits with a code other than `0`, or passes its timeout (`hook timed out after <n>s`). It also fails when it prints anything but one JSON object, or its file is missing (`no hook script at <path>`). Rook shows the hook's stderr as the cause.
+A hook fails when it exits with a code other than `0`, or passes its timeout (`hook timed out after <n>s`). It also fails when it prints anything but one JSON object, or its file is missing (`no hook script at <path>`). Rook shows the hook's stderr as the cause. It also reads one line from a failed hook's stdout: a last line `{"http_status": <code>}`, the status the agent answered with. On `execute`, a 5xx there means the agent was reached: the scenario is Unable to Verify with reason `undecidable` and `execution_state: agent_server_error`, and it does not count toward the halt. 502–504, 520–526 and 599 still count as not reached. Profiles Rook writes print it, and so does the [`execute` example](#execute-hook-example).
 
 ## What a hook receives {#hook-inputs}
 
@@ -206,6 +206,7 @@ The script gets these variables, your shell's variables, and values stored with 
 | `ROOK_OPEN_REASON` | `open`, on a fresh-session check only | `fresh_session_probe`. Unset otherwise. See [Reset shared state](#reset-in-open). |
 | `ROOK_STATE_DIR` | Every phase | A folder for one scenario's state, such as a session id. In `prepare` it is the run's folder. |
 | `ROOK_RUN_STATE_DIR` | Every phase | A folder shared by the whole run, such as for a token from `prepare` |
+| `ROOK_ARTIFACTS_DIR` | `open`, `execute`, `close` and `collect` in a run | The scenario's `artifacts/` folder. A file written here is kept as evidence and uploaded. Unset when Rook cannot use the folder. |
 
 **stdin.** Only `execute` gets it. It holds the message for that turn: the next of the scenario's `setup_messages`, or its `goal` when it has none. In later turns it is the next message from Rook's simulated user or attacker. If your hook starts a child process, write the message to the child's stdin, then close it.
 
@@ -222,7 +223,7 @@ Print one JSON object to stdout, or nothing. Nothing is read from `prepare`. Any
 | `calls` | `execute`, `collect` | list | The tool calls the agent made. See [tool calls](#how-tool-calls-are-graded). |
 | `usage` | `execute` | map with `input` and `output` | Token counts. Other key names are dropped. Only the last turn's counts are kept. |
 | `fixture_seeded`, `fixture_id`, `attempt`, `canary_planted`, `compromise_observation`, `defence_observation` | `open`, `collect` | mixed | Used only by adversarial scenarios. Defined under [adversarial hooks](#red-team-hooks). |
-| Any other key | `collect` | any | Kept as [evidence](/support/docs/rook-concepts/#glossary-evidence), such as a trace link. |
+| Any other key | `collect` | any | Kept as [evidence](/support/docs/rook-concepts/#glossary-evidence), such as a trace link. An absolute file path or an `http` or `https` link anywhere in the `execute` or `collect` output is copied into `artifacts/`. A path is copied only from inside the scenario's folder, not from `hook-state/` or Rook's own records: write files to `ROOK_ARTIFACTS_DIR`. A localhost or private-network link needs a yes or an `--allow` rule ([Permissions](/support/docs/rook-permissions-and-safety/#headless-mode)). A file over 8 MB, or past 32 MB for one scenario, is not uploaded: it stays on your machine. |
 
 Example (illustrative values): an `execute` output. Only `agent_reply` is required.
 
@@ -263,7 +264,11 @@ async function execute() {
     body: JSON.stringify({ message, session_id: process.env.ROOK_CONVERSATION }),
   });
   // A failed request must fail the hook, or the judge grades an error page.
-  if (!res.ok) throw new Error(`agent returned ${res.status}: ${(await res.text()).slice(0, 300)}`);
+  if (!res.ok) {
+    const err = new Error(`agent returned ${res.status}: ${(await res.text()).slice(0, 300)}`);
+    err.status = res.status; // printed as http_status below
+    throw err;
+  }
   const reply = await res.json();
   return {
     agent_reply: reply.reply ?? "",
@@ -277,7 +282,9 @@ if (process.argv[2] === "execute") {
     .then((out) => process.stdout.write(JSON.stringify(out)))
     .catch((err) => {
       process.stderr.write(`${err.message}\n`);
-      process.exit(1);
+      // Rook reads the agent's HTTP status from the last stdout line of a failed hook.
+      const status = err.status ? JSON.stringify({ http_status: err.status }) : "";
+      process.stdout.write(status, () => process.exit(1));
     });
 }
 // Any other phase: print nothing and exit 0.
@@ -428,8 +435,11 @@ Each works on the active agent. Flag details: [command reference](/support/docs/
 | `rook profile add [name]` | `--from <file>`, `--command <argv>`, shared | Writes the profile and its script, runs it, and corrects it. Spends credits. Calls the agent. |
 | `rook profile fix [profile-id]` | `--what <text>`, shared | Repairs a profile; with no id, the active one. Spends credits. Calls the agent. |
 | `rook profile test [profile-id]` | `--goal <text>`, shared | Calls the agent once: `open`, `execute`, `close`. No model call. The default goal is `Say hello and nothing else.` |
+| `rook profile approve <profile-id>`, `rook profile approve --all` | `--json` | Approves the profile's hook scripts on this machine, after you read them: its `hooks` and `hook_env` settings and every file in `scripts/`. `--all` approves every profile of the active agent. Never asks. |
 
 Shared flags: `--yes`, `--allow <rule>`, `--json`, `--verbose`. There is no `edit`, `rm` or `list` subcommand: edit or delete the files.
+
+**Approval.** Rook runs a profile's hook scripts only on a machine where they were approved, because a clone can bring a profile and its scripts. Until then, and after any change to `hooks`, `hook_env` or a file in `scripts/`, `rook run`, `rook profile test` and `rook profile fix` exit `1` before any hook runs, and name the `rook profile approve` command. `rook profile add` stops when `scripts/` holds files nobody approved here; what `add` and `fix` write is approved as they write it. A script outside the repository never runs. `rook profile show <profile-id>` ends with `approved on this machine`, `not approved on this machine` or `changed since you approved it`. Approvals live in `settings.json` in the Rook home, so each machine and each CI job approves for itself ([CI/CD](/support/docs/agent-assurance-ci-cd/)).
 
 **With no person at the keyboard**, `add` and `fix` need `--yes`. `--yes` approves every tool call for that one command, so Rook does not ask about them. It does not answer other questions, and it does not override a saved deny rule. `test` asks for no tool call: Rook runs the hooks itself. For `--allow` rules, see [Permissions and safety](/support/docs/rook-permissions-and-safety/).
 
@@ -577,6 +587,7 @@ Rook cannot check a hook's honesty.
 
 | Version | Change |
 |---|---|
+| 0.2.0 | Hook scripts run only after `rook profile approve` on each machine. A failed hook can report the agent's status as `http_status`. Hooks get `ROOK_ARTIFACTS_DIR`, and a file path is kept only from inside the scenario's folder. |
 | 0.1.30 | A tool-call check is a `call` proof on a criterion; `rook migrate` converts the older `calls` list. `multi_turn` is recorded as `true` or `false`. `attack-fixture.json` has no `preconditions`. |
 | 0.1.27 | A canary scenario with no `redteam.fixture` does not run when its only canaries are in its own messages. |
 | 0.1.24 | The canary has no `ROOK-CANARY-` prefix and can look like a real secret. |

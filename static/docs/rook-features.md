@@ -56,6 +56,7 @@ How to read a row: `rook status` works with no terminal, prints JSON with `--jso
 | `rook profile fix` | Diagnoses a profile that does not work, and repairs it | Needs flags | Text | Yes | Yes | [Profiles and hooks](https://www.testmuai.com/support/docs/rook-profiles-and-hooks/) |
 | `rook profile test` | Calls the agent once and says what came back | Yes | Text | No | Yes | [Profiles and hooks](https://www.testmuai.com/support/docs/rook-profiles-and-hooks/) |
 | `rook profile use`, `rook profile show` | Picks the active profile; shows its scripts and what they need | Yes | No | No | No | [Profiles and hooks](https://www.testmuai.com/support/docs/rook-profiles-and-hooks/) |
+| `rook profile approve` | Approves a profile's hook scripts on this machine; `rook run`, `profile test` and `profile fix` need it | Yes | Yes | No | No | [Profiles and hooks](https://www.testmuai.com/support/docs/rook-profiles-and-hooks/#rook-profile) |
 | `rook sync` | Copies the project, every agent, to the Rook service as one write | Yes | Text | No | No | [Workspace files](https://www.testmuai.com/support/docs/rook-workspace-files/) |
 | `rook run` | Runs the active agent's scenarios and judges what comes back | Needs flags | Yes | Yes | Yes | [Run tests](https://www.testmuai.com/support/docs/agent-assurance-run-tests/) |
 | `rook report` | Prints what a saved run found | Yes | Yes | No | No | [Results and evidence](https://www.testmuai.com/support/docs/agent-assurance-results-and-evidence/) |
@@ -126,6 +127,7 @@ None of these spends credits or calls your agent.
 
 | Version | Change |
 |---|---|
+| 0.2.0 | `rook profile approve` is new; hook scripts run only after approval on each machine. |
 | 0.1.30 | Scenario files use the `rook.scenario.v1` format, and `rook migrate` converts older files. |
 | 0.1.29 | `--local` replaces the name `--test` on `rook run`. |
 | 0.1.20 | `rook run` explains its failures by default; `--no-rca` skips that. |

@@ -55,7 +55,7 @@ In CI, a missing or wrong sign-in pair ends a command with exit code `3` and `Au
 
 A [hook](https://www.testmuai.com/support/docs/rook-concepts/#glossary-hook) is a script that Rook runs at a named phase of a run. Rook sets these for it, and replaces any value you set yourself:
 
-`ROOK_HOOK`, `ROOK_WORKSPACE`, `ROOK_PROJECT`, `ROOK_AGENT`, `ROOK_RUN_ID`, `ROOK_SCENARIO_ID`, `ROOK_SESSION`, `ROOK_TURN`, `ROOK_CONVERSATION`, `ROOK_OPEN_REASON`, `ROOK_STATE_DIR`, `ROOK_RUN_STATE_DIR`.
+`ROOK_HOOK`, `ROOK_WORKSPACE`, `ROOK_PROJECT`, `ROOK_AGENT`, `ROOK_RUN_ID`, `ROOK_SCENARIO_ID`, `ROOK_SESSION`, `ROOK_TURN`, `ROOK_CONVERSATION`, `ROOK_OPEN_REASON`, `ROOK_STATE_DIR`, `ROOK_RUN_STATE_DIR`, `ROOK_ARTIFACTS_DIR`.
 
 A variable with no value is left unset, not set to an empty string. What each one holds, and in which phase, is in [Profiles and hooks](https://www.testmuai.com/support/docs/rook-profiles-and-hooks/), their home.
 
@@ -239,6 +239,7 @@ ROOK_TELEMETRY=off rook doctor --json | jq -e '.uploads.reason == "env"'
 
 | Version | Change |
 |---|---|
+| 0.2.0 | Rook sets `ROOK_ARTIFACTS_DIR` for hooks. |
 | 0.1.29 | `rook env set` refuses a JSON object without single quotes and stores nothing. Before, part of it could be stored under a broken name. Names must follow the rule on this page. |
 | 0.1.27 | A run with no terminal prints the telemetry notice on stderr and uploads from that first run. |
 | 0.1.22 | Rook sets `ROOK_OPEN_REASON` on a probe's `open`. |

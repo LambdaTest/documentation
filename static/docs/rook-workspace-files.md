@@ -215,7 +215,7 @@ Set `ROOK_HOME` to move this whole folder, for CI or a second account. See [Envi
 | Path | Holds | Written by | Edit by hand? | Commit? |
 |---|---|---|---|---|
 | `config.json` | CLI preferences: environment, budgets, animation, telemetry opt-out. | Rook | Avoid | Never |
-| `settings.json` | Permission rules, per project. Also local-scope MCP state. | Rook and you | See [Permissions](https://www.testmuai.com/support/docs/rook-permissions-and-safety/#where-rules-are-stored) | Never |
+| `settings.json` | Permission rules and hook approvals, per project. Also local-scope MCP state. | Rook and you | See [Permissions](https://www.testmuai.com/support/docs/rook-permissions-and-safety/#where-rules-are-stored) | Never |
 | `env.json` | The real values set with `rook env set`, per project. | Rook | No. Use `rook env`. | Never |
 | `mcp.json` | User-scope MCP server definitions. | Rook | See [MCP servers](https://www.testmuai.com/support/docs/agent-assurance-mcp/) | Never |
 | `profiles/<account-profile>/<environment>/credentials` | Your sign-in tokens. | Rook (`rook login`) | No | Never |
@@ -295,6 +295,7 @@ To browse these files in a browser, see [Local and hosted UIs](https://www.testm
 
 | Version | Change |
 |---|---|
+| 0.2.0 | The Rook home `settings.json` also holds hook approvals from `rook profile approve`. |
 | 0.1.30 | Scenario files are `rook.scenario.v1` files. `rook migrate` keeps originals in `.migrate-backup/`. |
 
 Older changes are in the [full changelog](https://github.com/LambdaTest/rook/blob/main/CHANGELOG.md).
