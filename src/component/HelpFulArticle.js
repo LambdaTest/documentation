@@ -1,17 +1,23 @@
 ﻿import React from "react";
 import useBaseUrl from "@docusaurus/useBaseUrl";
 import ThemedImage from "@theme/ThemedImage";
+import { useLocation } from "@docusaurus/router";
+import { signUpTargetFor } from "./signUpHref";
 export default function HelpFulArticle() {
     const thumbsUpLight = useBaseUrl("/img/thumbsUp_light.svg");
     const thumbsUpDark = useBaseUrl("/img/thumbsUp_dark.svg");
     const thumbsDownLight = useBaseUrl("/img/thumbsDown_light.svg");
     const thumbsDownDark = useBaseUrl("/img/thumbsDown_dark.svg");
+    // Start Free Testing goes to the page's product app when the page has a sign-up target.
+    const signUpTarget = signUpTargetFor(useLocation().pathname);
+    const signUpHref = signUpTarget ? `https://www.testmuai.com/register/?redirectTo=${signUpTarget}` : "https://testmuai.com/register/";
     return (
         <HelpFulArticleClass 
             thumbsUpLight={thumbsUpLight}
             thumbsUpDark={thumbsUpDark}
             thumbsDownLight={thumbsDownLight}
             thumbsDownDark={thumbsDownDark}
+            signUpHref={signUpHref}
         />
     );
 }
@@ -113,7 +119,8 @@ class HelpFulArticleClass extends React.Component {
             thumbsUpLight,
             thumbsUpDark,
             thumbsDownLight,
-            thumbsDownDark
+            thumbsDownDark,
+            signUpHref
         } = this.props;
         
         const otherSelected = selectedOption === "other";
@@ -157,7 +164,7 @@ class HelpFulArticleClass extends React.Component {
                                <div className="social_button">
                         <p className='feedback__box__title feedback__box__title_helpful'>Still need help?</p>
                         <span onClick={() => window.openLTChatWidget()} className="chat_btn"><img loading="lazy" src="/support/img/Chat.svg" alt=" " role="presentation" title='Chat with Us' className='' width="16" height="16" />Chat with Us</span>
-                        <a href="https://testmuai.com/register/" target="_blank"  className="btnlink">Start Free Testing</a>
+                        <a href={signUpHref} target="_blank"  className="btnlink">Start Free Testing</a>
                     </div>
                     </div> 
 

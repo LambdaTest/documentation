@@ -86,7 +86,7 @@ If you use n8n to automate workflows between apps, you can give those workflows 
 
 Before you install the node, confirm you have the following in place.
 
-1. A TestMu AI account. [Sign up for a free TestMu AI account](https://www.testmuai.com/register/) if you do not have one.
+1. A TestMu AI account. [Sign up for a free TestMu AI account](https://www.testmuai.com/register/?redirectTo=https://app.lambdatest.com/console/realtime) if you do not have one.
 2. An n8n account on n8n Cloud or a self-hosted n8n instance running n8n 1.0 or later. 
 3. Admin access on the n8n instance, or permission from your instance admin to install nodes.
 4. Before installing, check the **TestMu AI Agent** listing in the [n8n integrations directory](https://www.n8n.io/integrations/) for the current version number and any reported compatibility notes.

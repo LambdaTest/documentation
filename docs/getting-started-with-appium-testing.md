@@ -97,7 +97,7 @@ To run an Appium test on TestMu AI, upload your .apk or .ipa to get an `lt://` a
 ## Prerequisites
 ---
 
-1. A TestMu AI account. [Sign up](https://www.testmuai.com/register/) if you don't have one.
+1. A TestMu AI account. [Sign up](https://www.testmuai.com/register/?redirectTo=https://appautomation.lambdatest.com/build) if you don't have one.
 2. Your **Username** and **Access Key** from the [TestMu AI Profile page](https://www.testmuai.com/login/?redirectTo=https://accounts.lambdatest.com/security).
 3. An Android app (`.apk` or `.aab`) or an iOS app (`.ipa`). No app yet? Use the sample [Android app](https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_android.apk) or [iOS app](https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_ios.ipa).
 4. The Appium client for your language:

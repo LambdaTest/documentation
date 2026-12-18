@@ -165,7 +165,7 @@ This guide covers your Momentic migration to KaneAI: how to re-create your end-t
 
 You need:
 
-- A <BrandName /> account. Create one on the <a href="https://www.testmuai.com/register/" onClick={CookieTrackingSignup}><BrandName /> signup page</a>.
+- A <BrandName /> account. Create one on the <a href="https://www.testmuai.com/register/?redirectTo=https://kaneai.lambdatest.com/agent" onClick={CookieTrackingSignup}><BrandName /> signup page</a>.
 - KaneAI access, which the **Automate with KaneAI** action requires.
 - Your <BrandName /> username and access key, from Account Settings > [Password & Security](https://www.testmuai.com/login/?redirectTo=https://accounts.lambdatest.com/security/username-accesskey).
 - For Kane CLI, Google Chrome, plus Node.js 18 or higher for an npm install ([Installing Kane CLI](https://www.testmuai.com/docs/kane-cli-installation)).

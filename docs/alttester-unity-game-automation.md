@@ -178,7 +178,7 @@ This guide assumes you already have an AltTester-instrumented `.apk` or `.ipa`. 
 Before you run the suite, make sure the following are in place.
 
 - **Python 3.9 or higher**, with a virtual environment recommended.
-- A **TestMu AI account.** The free tier works for this sample. If you don't have one, [register for free](https://www.testmuai.com/register/).
+- A **TestMu AI account.** The free tier works for this sample. If you don't have one, [register for free](https://www.testmuai.com/register/?redirectTo=https://applive.lambdatest.com/app).
 - An **AltTester-instrumented TrashCat build** (`.apk` for Android or `.ipa` for iOS) uploaded to TestMu AI App Automation. Note the `lt://` app URL returned after upload. The pre-instrumented TrashCat APK used by this sample is available from the [sample's download link](https://drive.google.com/file/d/1A1cB6KtaeTCY6XRfq148OtP_DPqhHEi5/view?usp=sharing).
 - Your TestMu AI **Username** and **Access Key**, found under **Profile** in the dashboard.
 - The **`LT` tunnel binary** at `tunnel/LT`. The sample repo ships the macOS binary. Download the binary for your platform from the [TestMu AI tunnel downloads](https://www.testmuai.com/support/docs/testing-locally-hosted-pages/) if you are on Windows or Linux.

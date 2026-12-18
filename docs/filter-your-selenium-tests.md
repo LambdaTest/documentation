@@ -304,7 +304,7 @@ Follow these steps to configure Build Active Duration for your account.
 2. Every user within the organization can set their own Build Active Duration.
 :::
 
-1. Log in to your TestMu AI account. Don't have an account? [Sign up for free](https://www.testmuai.com/register/).
+1. Log in to your TestMu AI account. Don't have an account? [Sign up for free](https://www.testmuai.com/register/?redirectTo=https://automation.lambdatest.com/build).
 
 2. Open **Account Settings > Product Preferences** and select **Automation**.
 
