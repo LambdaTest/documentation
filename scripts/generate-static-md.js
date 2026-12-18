@@ -70,6 +70,20 @@ function resolveSlug(data, fileName) {
 const BRAND_NAME = 'TestMu AI';
 const BRAND_URL = 'https://testmuai.com';
 
+// What the pages print for a reader who is not signed in (src/component/keys.js).
+const CODE_PLACEHOLDERS = {
+  'YOUR_LAMBDATEST_USERNAME()': 'YOUR_LAMBDATEST_USERNAME',
+  'YOUR_LAMBDATEST_ACCESS_KEY()': 'YOUR_LAMBDATEST_ACCESS_KEY',
+};
+
+/** Turn the JS template literal inside a <CodeBlock> into the text a reader sees. */
+function templateLiteralToText(literal) {
+  return literal
+    .replace(/(?<!\\)\$\{\s*([^}]*?)\s*\}/g, (expr, name) => CODE_PLACEHOLDERS[name] || expr)
+    .replace(/\\([\\`$])/g, '$1')
+    .replace(/^\n+|\s+$/g, '');
+}
+
 /** Convert MDX/Docusaurus-flavoured Markdown into clean, portable Markdown. */
 function toPlainMarkdown(body) {
   // 1. Shield fenced code blocks (with any leading indent) so later transforms
@@ -83,6 +97,18 @@ function toPlainMarkdown(body) {
     codeBlocks.push(block.replace(outdent, ''));
     return `\u0000CODE${codeBlocks.length - 1}\u0000`;
   });
+
+  // 1a. <CodeBlock className="language-bash">{`...`}</CodeBlock> holds its code in
+  //     a template literal. Write it as a fenced block, so the copy shows the
+  //     command itself and not the template code around the account placeholders.
+  body = body.replace(
+    /<CodeBlock\b([^>]*)>\s*\{\s*`((?:\\[\s\S]|[^`\\])*)`\s*\}\s*<\/CodeBlock>/g,
+    (block, attrs, literal) => {
+      const language = (attrs.match(/language(?:-|=["'])([\w-]+)/) || [])[1] || '';
+      codeBlocks.push(`\`\`\`${language}\n${templateLiteralToText(literal)}\n\`\`\``);
+      return `\n\u0000CODE${codeBlocks.length - 1}\u0000\n`;
+    }
+  );
 
   // 1b. Remove HTML/MDX comments (code blocks are already shielded).
   body = body.replace(/<!--[\s\S]*?-->/g, '');

@@ -135,7 +135,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 
 # Migrating From BrowserStack To KaneAI
 * * *
-This guide covers your BrowserStack migration to KaneAI: how to move your tests to <BrandName /> and re-create the flows you want in KaneAI. It covers Selenium and Playwright scripts on Automate, Appium scripts on App Automate, Low Code Automation tests and Test Management test cases. <!-- Source: https://www.browserstack.com/docs/low-code-automation/advanced-use-cases/export-tests (product menu and framework lists), checked 2026-10-16 -->
+This guide covers your BrowserStack migration to KaneAI, an AI testing product from <BrandName />: how to move your tests to <BrandName /> and re-create the flows you want in KaneAI. It covers Selenium and Playwright scripts on Automate, Appium scripts on App Automate, Low Code Automation tests and Test Management test cases. <!-- Source: https://www.browserstack.com/docs/low-code-automation/advanced-use-cases/export-tests (product menu and framework lists), checked 2026-10-16 -->
 
 
 <b>[Note: KaneAI does not import or convert BrowserStack tests. You run scripts and exported Low Code Automation tests on the <BrandName /> cloud. Then you import test cases into Test Manager and re-create flows in KaneAI in natural language.]</b>
