@@ -133,13 +133,13 @@ Multi Device Sync is currently in **Beta**. If you don't see the option in your 
 
 **Step 1:** Start a manual **App Testing** session on a real device and add more devices with the **Add Device** option. For details, see [Multi-Device Testing](/support/docs/multi-device-testing/). You can run up to 6 devices in a session, depending on your plan's parallel limit.
 
-<img loading="lazy" src={require('../assets/images/real-device-app-testing/multi-device-sync-toolbar.png').default} alt="Multi-device session with Sync Multi Devices in the left toolbar and the Sync off status" className="doc_img" width="1244" height="744"/>
+<img loading="lazy" src={require('../assets/images/real-device-app-testing/multi-device-sync-toolbar.webp').default} alt="Multi-device session with Sync Multi Devices in the left toolbar and the Sync off status" className="doc_img" width="1244" height="744"/>
 
 **Step 2:** Click **Sync Multi Devices** in the left toolbar. The status changes to **Syncing…** while the devices are prepared.
 
 **Step 3:** Wait until the status changes to **Synced** on all devices.
 
-<img loading="lazy" src={require('../assets/images/real-device-app-testing/multi-device-sync-synced.png').default} alt="Two iPhones showing the Synced status and the same app screen" className="doc_img" width="1244" height="744"/>
+<img loading="lazy" src={require('../assets/images/real-device-app-testing/multi-device-sync-synced.webp').default} alt="Two iPhones showing the Synced status and the same app screen" className="doc_img" width="1244" height="744"/>
 
 **Step 4:** Interact with your app on any device. Your actions are mirrored on all the other devices.
 
@@ -165,7 +165,7 @@ A device falls out of sync when it cannot perform an action that was done on the
 
 **Step 1:** Click the **Auto sync** icon next to the **Sync broken** status of the affected device. Your app is relaunched on that device, and the actions you performed earlier are replayed to bring it to the same point as the other devices.
 
-<img loading="lazy" src={require('../assets/images/real-device-app-testing/multi-device-sync-broken.png').default} alt="One device marked Sync broken with the Auto sync icon next to the status" className="doc_img" width="1244" height="744"/>
+<img loading="lazy" src={require('../assets/images/real-device-app-testing/multi-device-sync-broken.webp').default} alt="One device marked Sync broken with the Auto sync icon next to the status" className="doc_img" width="1244" height="744"/>
 
 **Step 2:** Wait until the device shows **Synced** again.
 
@@ -184,7 +184,7 @@ To stay in sync, all devices must run the same platform, with the same version o
 - **Change Selection:** Go back and pick a compatible device or app. Sync stays on.
 - **Proceed:** Add the device anyway. Sync stops for all devices, and the session continues with each device working independently.
 
-<img loading="lazy" src={require('../assets/images/real-device-app-testing/multi-device-sync-stop-prompt.png').default} alt="Stop Multi Device Sync prompt with Change Selection and Proceed buttons" className="doc_img" width="1244" height="744"/>
+<img loading="lazy" src={require('../assets/images/real-device-app-testing/multi-device-sync-stop-prompt.webp').default} alt="Stop Multi Device Sync prompt with Change Selection and Proceed buttons" className="doc_img" width="1244" height="744"/>
 
 **If sync is off:** The device is added without a prompt. **Sync Multi Devices** stays disabled while the devices do not match. Hover over it to see the reason.
 
