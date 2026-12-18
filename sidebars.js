@@ -2871,7 +2871,15 @@ module.exports = {
               "apple-pay-manual",
               "audio-injection-manual",
               "upload-files-media",
-              "multi-device-testing",
+              {
+                type: "category",
+                collapsed: true,
+                label: "Multi-Device Testing",
+                items: [
+                  "multi-device-testing",
+                  { type: "doc", id: "multi-device-sync", customProps: { beta: true } },
+                ],
+              },
               "manual-app-profiling",
             ],
           },
