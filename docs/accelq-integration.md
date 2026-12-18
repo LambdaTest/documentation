@@ -89,7 +89,7 @@ If you plan to move off ACCELQ, the [ACCELQ to KaneAI migration guide](/support/
 ## Prerequisites
 ---
 
-1. Make sure you have a <BrandName /> account.  If you don't have an account yet, <a href="https://www.testmuai.com/register/" onClick={CookieTrackingSignup}>sign up for free</a>.
+1. Make sure you have a <BrandName /> account.  If you don't have an account yet, <a href="https://www.testmuai.com/register/?redirectTo=https://kaneai.lambdatest.com/agent" onClick={CookieTrackingSignup}>sign up for free</a>.
 
 2. To integrate <BrandName /> with ACCELQ, you will need a <BrandName /> username and access key.
 

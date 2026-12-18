@@ -3,6 +3,7 @@ import { useLocation } from '@docusaurus/router';
 import SearchBar from '@theme/SearchBar';
 import CookieTrackingLogin, { CookieTrackingSignup } from '@site/src/component/CookieTracking';
 import styles from './styles.module.css';
+import { signUpTargetFor } from '@site/src/component/signUpHref';
 
 function getStoredTheme() {
   if (typeof document === 'undefined') return 'dark';
@@ -248,8 +249,16 @@ function useMediaQuery(query) {
   return matches;
 }
 
+// Sign-up link per docs page: "/register/?redirectTo=<product app URL>" (see
+// src/component/signUpHref.js). Pages not listed keep /register/.
+function signUpHrefFor(pathname) {
+  const target = signUpTargetFor(pathname);
+  return target ? `/register/?redirectTo=${target}` : '/register/';
+}
+
 export default function Navbar() {
   const location = useLocation();
+  const signUpHref = signUpHrefFor(location.pathname);
   const [colorMode, setColorModeState] = useState(getStoredTheme);
   const [themeChoice, setThemeChoice] = useState(getStoredChoice);
   const [dotsOpen, setDotsOpen] = useState(false);
@@ -362,7 +371,7 @@ export default function Navbar() {
             <span>GitHub</span>
           </a>
           <a href="/login/" className={styles.loginLink} onClick={CookieTrackingLogin}>Login</a>
-          <a id="signbtn" href="/register/" className={styles.getStartedBtn} onClick={CookieTrackingSignup}>
+          <a id="signbtn" href={signUpHref} className={styles.getStartedBtn} onClick={CookieTrackingSignup}>
             <span>Get Started Free</span> <span className={styles.arrow}>&rsaquo;</span>
           </a>
           <div className={styles.themeSegment} role="group" aria-label="Color theme">
@@ -412,7 +421,7 @@ export default function Navbar() {
                   <GithubIcon /><span>GitHub</span>
                 </a>
                 <a href="/login/" className={styles.dotsItem}>Login</a>
-                <a href="/register/" className={`${styles.dotsItem} ${styles.dotsItemCta}`}>Get Started Free</a>
+                <a href={signUpHref} className={`${styles.dotsItem} ${styles.dotsItemCta}`}>Get Started Free</a>
               </div>
             )}
           </div>
@@ -486,7 +495,7 @@ export default function Navbar() {
               </div>
             </div>
 
-            <a id="signbtn-mobile" href="/register/" className={styles.mobileMenuGetStarted} onClick={CookieTrackingSignup}>
+            <a id="signbtn-mobile" href={signUpHref} className={styles.mobileMenuGetStarted} onClick={CookieTrackingSignup}>
               Get Started
             </a>
 

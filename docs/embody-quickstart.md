@@ -56,7 +56,7 @@ This is not the TestMu AI MCP server for test data (`mcp.lambdatest.com`). To dr
 
 ### 2. Sign in
 
-Sign-in is OAuth with your TestMu AI account, in the browser. In Claude Code, run `/mcp`, pick `embody` and choose Authenticate. In Codex CLI, run `codex mcp login embody`. Other clients open the sign-in page on the first tool call. Sign in or [create an account](https://www.testmuai.com/register/). The agent never sees your password or an access key.
+Sign-in is OAuth with your TestMu AI account, in the browser. In Claude Code, run `/mcp`, pick `embody` and choose Authenticate. In Codex CLI, run `codex mcp login embody`. Other clients open the sign-in page on the first tool call. Sign in or [create an account](https://www.testmuai.com/register/?redirectTo=https://embody.lambdatest.com/). The agent never sees your password or an access key.
 
 ### 3. Check that it works
 
