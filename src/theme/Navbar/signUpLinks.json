@@ -396,6 +396,7 @@
   "espresso-supported-capabilities",
   "fastlane-with-testmu",
   "flutter-supported-capabilities",
+  "fold-unfold-appautomation",
   "gesture-navigation-appautomation",
   "getting-started-with-appium-testing",
   "getting-started-with-espresso-testing",
