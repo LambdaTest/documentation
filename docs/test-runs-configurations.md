@@ -74,7 +74,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "https://www.youtube.com/@TestMuAI"
       ]
     },
-    "dateModified": "2026-10-14T12:00:00+05:30"
+    "dateModified": "2026-12-18T23:00:00+05:30"
   }) }}
 />
 
@@ -98,7 +98,7 @@ Navigate to configurations using either method:
 | **Sidebar** | Click **Configurations** under Test Manager in the left menu |
 | **Test Runs** | Click **Manage Configurations** link within any test run |
 
-<img loading="lazy" src={require('../assets/images/kane-ai/app-test/configurations-sidebar.png').default} alt="configurations-sidebar" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/features/test-manager-configurations/configurations-left-navigation.webp').default} alt="Test Manager left navigation expanded with Configurations selected" className="doc_img"/>
 
 ---
 
@@ -115,7 +115,7 @@ The central dashboard displays all your configurations with the following featur
 | **Usage Count** | See how many test runs use each configuration |
 | **Actions Menu** | Access Edit and Delete options via the ⋮ menu |
 
-<img loading="lazy" src={require('../assets/images/kane-ai/app-test/configurations-dashboard.png').default} alt="configurations-dashboard" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/features/test-manager-configurations/configurations-dashboard.webp').default} alt="Configurations page with the search bar, the Create a Configuration button, the OS, Browsers and Resolution filters, and each configuration with its usage count" className="doc_img"/>
 
 ---
 
@@ -125,13 +125,13 @@ You can create configurations from the central Configurations page or directly w
 
 ### Steps to Create
 
-1. Click **Create a Configuration** button
+1. Click **Create a Configuration** button. The **Create configuration** panel opens on the right
 2. Toggle the **KaneAI** switch based on your test run type: set it to **ON** for KaneAI-generated test runs, or **OFF** for Non-KaneAI test runs.
 3. Select your platform (Desktop, Real Device, or Virtual Mobile)
 4. Fill in the required configuration fields
-5. Click **Create Configuration**
+5. Click **Create configuration**
 
-<img loading="lazy" src={require('../assets/images/kane-ai/app-test/create-configuration.png').default} alt="create-configuration" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/features/test-manager-configurations/create-configuration-desktop-panel.webp').default} alt="Configurations page with the Create configuration side panel open, showing the Desktop, Real device and Virtual mobile tabs, the Configuration name field and the KaneAI configuration toggle" className="doc_img"/>
 
 ### KaneAI Toggle
 
@@ -165,7 +165,7 @@ Configure browser-based testing on desktop environments.
 | Browser Version | Specific browser version |
 | Resolution | Screen resolution for testing |
 
-<img loading="lazy" src={require('../assets/images/kane-ai/app-test/DesktopConfig.png').default} alt="desktop-configuration" className="doc_img"/>
+The **Create configuration** panel opens on the **Desktop** tab, shown in [Steps to Create](#steps-to-create).
 
 ---
 
@@ -187,9 +187,9 @@ Native app testing on Real Devices is available only for KaneAI-generated test r
 | Manufacturer | Device manufacturer (Samsung, Apple, etc.) |
 | Device | Specific device model |
 | OS Version | Operating system version |
-| App | Application to test |
+| App | Application to test. Choose it from **Uploaded apps**, **Firebase**, or **Custom ID** |
 
-<img loading="lazy" src={require('../assets/images/kane-ai/app-test/RealDeviceConfig.png').default} alt="real-device-configuration" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/features/firebase/test-manager-configuration-firebase-app.webp').default} alt="Create configuration panel on the Real device tab with Mobile app selected, and the App section showing the Uploaded apps, Firebase and Custom ID options with a Firebase project, app and release selected" className="doc_img"/>
 
 #### KaneAI-Exclusive Features
 
@@ -211,6 +211,7 @@ KaneAI allows selecting multiple values for Manufacturer, Device, and OS Version
 |--------|-------------|
 | **Auto Update** | Automatically updates the configuration when a new app version (matching `appPackage` or `bundleId`) is uploaded |
 | **Custom ID** | Links the configuration to an app uploaded via [API](/support/docs/application-setup-via-api/#upload-your-application) with a specific `custom_id` |
+| **Firebase** | Uses a release from Firebase App Distribution. Select the **Project**, the app, and the **Release**. To fetch the latest release, click the sync icon on the release row. Firebase releases stay on the release you picked: the configuration does not move to a newer release on its own. To connect a project, see [Install an app from Firebase](/support/docs/author-your-first-mobile-app-test/#install-an-app-from-firebase) |
 | **Pre-Installed App** | Available for Private Cloud only. Maps app capability to `Stock` for testing pre-installed applications |
 
 <img loading="lazy" src={require('../assets/images/kane-ai/app-test/UpdateApp.png').default} alt="auto-update-app" className="doc_img"/>
@@ -234,7 +235,7 @@ Mobile browser testing on Real Devices is available for non-KaneAI test runs onl
 | Device | Specific device model |
 | OS Version | Operating system version |
 
-<img loading="lazy" src={require('../assets/images/kane-ai/app-test/RDWebBrowser.png').default} alt="real-device-browser-configuration" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/features/test-manager-configurations/create-configuration-real-device-mobile-browser.webp').default} alt="Create configuration panel on the Real device tab with Mobile browser selected, the KaneAI configuration toggle off, and the Operating system, Manufacturer, Device, OS version and Browser fields" className="doc_img"/>
 
 ---
 
@@ -257,7 +258,7 @@ Configure testing on emulators and simulators for both Native App and Mobile Bro
 | OS Version | Operating system version |
 | App | Application to test |
 
-<img loading="lazy" src={require('../assets/images/kane-ai/app-test/VirtualWeb.png').default} alt="virtual-device-app-configuration" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/features/test-manager-configurations/create-configuration-virtual-mobile-app.webp').default} alt="Create new Configuration panel on the Virtual mobile tab with Mobile app selected, showing Operating system, Manufacturer, Device, OS version and the App picker with an Upload button" className="doc_img"/>
 
 #### Mobile Browser
 
@@ -271,7 +272,7 @@ Configure testing on emulators and simulators for both Native App and Mobile Bro
 | OS Version | Operating system version |
 | URL *(Optional)* | Default URL to open |
 
-<img loading="lazy" src={require('../assets/images/kane-ai/app-test/VirtualApp.png').default} alt="virtual-device-browser-configuration" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/features/test-manager-configurations/create-configuration-virtual-mobile-browser.webp').default} alt="Create configuration panel on the Virtual mobile tab with Mobile browser selected, showing Operating system, Browser, Manufacturer, Device, OS version and an optional URL" className="doc_img"/>
 
 ---
 
@@ -285,9 +286,9 @@ Configure testing on emulators and simulators for both Native App and Mobile Bro
 4. Modify the required fields
 5. Save your changes
 
-<img loading="lazy" src={require('../assets/images/kane-ai/app-test/edit-delete-configuration.png').default} alt="edit-delete-configuration" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/features/test-manager-configurations/configuration-actions-menu.webp').default} alt="Actions menu on a configuration row showing the Edit and Delete options" className="doc_img"/>
 
-<img loading="lazy" src={require('../assets/images/kane-ai/app-test/edit-configuration-modal.png').default} alt="edit-delete-configuration" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/features/test-manager-configurations/edit-configuration-panel.webp').default} alt="Edit configuration side panel with the note that updates affect new and planned test runs, and the Update configuration button" className="doc_img"/>
 
 :::warning Important
 Any updates to the configuration will affect the new and planned test runs. Executed test runs will not be impacted.
