@@ -584,7 +584,7 @@ driver.execute_script('lambda_executor: {"action":"getDevicePosture"}')
 ```
 
 :::note
-- For supported platforms and examples in other languages, see [Appium Foldable Device Testing on Android and iOS](/support/docs/fold-unfold-appautomation/).
+- For supported platforms and examples in other languages, see [Foldable Device Testing on Android and iOS](/support/docs/fold-unfold-appautomation/).
 - To set the initial posture at session start, use the `devicePosture` capability. See [Appium Capabilities](/support/docs/desired-capabilities-in-appium/) for details.
 :::
 

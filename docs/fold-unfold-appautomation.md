@@ -1,6 +1,6 @@
 ---
 id: fold-unfold-appautomation
-title: Appium Foldable Device Testing on Android and iOS
+title: Foldable Device Testing on Android and iOS
 hide_title: true
 sidebar_label: Foldable Devices
 description: Fold and unfold Android and iOS foldable devices during Appium tests on real and virtual devices using the devicePosture capability and Lambda hooks.
@@ -46,7 +46,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         },{
           "@type": "ListItem",
           "position": 3,
-          "name": "Appium Foldable Device Testing on Android and iOS",
+          "name": "Foldable Device Testing on Android and iOS",
           "item": `${BRAND_URL}/support/docs/fold-unfold-appautomation/`
         }]
       })
@@ -64,7 +64,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/fold-unfold-appautomation/"
     },
-    "headline": "Appium Foldable Device Testing on Android and iOS",
+    "headline": "Foldable Device Testing on Android and iOS",
     "description": "Fold and unfold Android and iOS foldable devices during Appium tests on real and virtual devices using the devicePosture capability and Lambda hooks.",
     "url": "https://www.testmuai.com/support/docs/fold-unfold-appautomation/",
     "image": {
@@ -126,7 +126,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
     "dateModified": "2026-12-19T12:00:00+05:30"
   }) }}
 />
-# Appium Foldable Device Testing on Android and iOS
+# Foldable Device Testing on Android and iOS
 
 <div style={{ display: 'flex', gap: '8px', marginBottom: '8px' }}>
   <RealDeviceTag value="Real Device" solid />
