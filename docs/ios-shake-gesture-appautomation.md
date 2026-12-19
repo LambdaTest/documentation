@@ -120,7 +120,6 @@ import VerifiedTag from '@site/src/component/verifiedTag';
   }) }}
 />
 
-# Trigger Shake Gesture on iOS Devices 
 <RealDeviceTag value="Real Device" /> <VirtualDeviceTag value="Virtual Device" />
 
 # Trigger Shake Gesture on Android and iOS Devices
