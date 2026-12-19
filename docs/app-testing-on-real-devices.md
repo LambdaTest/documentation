@@ -74,7 +74,7 @@ import TabItem from '@theme/TabItem';
   }) }}
 />
 
-# Getting Started with Real Device App Testing
+# Getting started with Real Device App Testing
 
 Real device app testing is the process of testing a mobile application to ensure that their functionality and usability is not compromised when installed across multiple Android and iOS devices. With <BrandName />, you can test mobile applications manually to ensure they perform seamlessly across 50,000+ real Android and iOS devices.
 
