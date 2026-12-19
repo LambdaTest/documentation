@@ -75,7 +75,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "https://www.youtube.com/@TestMuAI"
       ]
     },
-    "dateModified": "2026-10-13T00:00:00+05:30"
+    "dateModified": "2026-12-18T23:00:00+05:30"
   }) }}
 />
 
@@ -328,7 +328,7 @@ The **Applies to** column shows which test types each setting reaches.
 | **Tunnel** | All tests | Add the tunnel name if you want to run using <BrandName /> Tunnel for private applications. Either tunnel, dedicated proxy, or geolocation can be used in a single execution. See [Tunnel Support](/support/docs/kane-ai-geolocation-tunnel-proxy/#tunnel-support) for details. |
 | **Dedicated Proxy** | All tests | Add the region of the dedicated proxy such as _us_ or _eu_. Either tunnel, dedicated proxy, or geolocation can be used in a single execution. |
 | **Geolocation** | All tests | Set the geolocation from which you want to run your tests. See the list of supported geolocations [here](/support/docs/selenium-geolocation-capabilities/). Either tunnel, dedicated proxy, or geolocation can be used in a single execution. |
-| **Mobile App Override** | Mobile app | Pick an app to override the default app in the test instance configuration. One picker appears for each OS of the app tests in the run (Android, iOS). |
+| **Mobile App Override** | Mobile app | Pick an app to override the default app in the test instance configuration. One picker appears for each OS of the app tests in the run (Android, iOS). Select an uploaded app, click **Upload** to add one, or click **Firebase** to pick a release from Firebase App Distribution. |
 | **Console Logs** | Desktop browser | Record browser console output, including errors and warnings. Options: `false`, `error`, `warn`, `info`, `true`. |
 | **Network Logs** | All tests | Capture the network requests made during the test. |
 | **Network Full HAR** | Desktop browser | Capture complete request and response bodies in HAR format. |
@@ -344,6 +344,14 @@ The **Applies to** column shows which test types each setting reaches.
 | **Accessibility Testing** | Desktop browser | Run accessibility checks (WCAG 2.1 AA). Turn on Accessibility Testing first to choose the WCAG version, Best Practices and Needs Review. Chrome and Edge only. May slow down execution time. |
 | **Reports** | All tests | Generate an HTML or Extent report for the run. Only one can be active at a time. Reports are accessible from the HyperExecute Job page after execution. See [below](#reports). |
 | **Email Addresses** | All tests | Send the report to up to 10 email addresses after execution. Available once a report is turned on. |
+
+To override the app with a Firebase release, open the **Select App** picker under **Mobile App Override** and click **Firebase**.
+
+<img loading="lazy" src={require('../assets/images/kane-ai/features/firebase/mobile-app-override-select-app-firebase.webp').default} alt="Mobile App Override with the Select App picker open, showing the search box and the Upload and Firebase buttons" className="doc_img"/>
+
+In **Install from Firebase**, select the project, expand the app, and select a release. To fetch the latest release, click the sync icon on the release row.
+
+<img loading="lazy" src={require('../assets/images/kane-ai/features/firebase/mobile-app-override-install-from-firebase.webp').default} alt="Install from Firebase dialog with a project selected, an app expanded and two releases listed by version and upload time" className="doc_img" style={{width: '50%'}}/>
 
 :::note
 Test case failure retries are supported only for code exported from **May 10, 2026 onwards**. For previously exported code, retries are triggered only on test runner command failure. To use this capability, regenerate the code export for your test cases in Test Manager.
