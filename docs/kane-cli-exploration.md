@@ -15,9 +15,19 @@ keywords:
 url: https://www.testmuai.com/support/docs/kane-cli-exploration/
 site_name: TestMu AI
 slug: kane-cli-exploration/
-canonical: https://www.testmuai.com/support/docs/kane-cli-exploration/
+canonical: https://www.testmuai.com/docs/kane-cli-exploration
 ---
+import { useEffect } from 'react';
 import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
+
+export function KaneCliExplorationRedirect() {
+  useEffect(() => {
+    window.location.replace('https://www.testmuai.com/docs/kane-cli-exploration');
+  }, []);
+  return null;
+}
+
+<KaneCliExplorationRedirect />
 
 
 
