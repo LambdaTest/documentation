@@ -3361,6 +3361,7 @@ module.exports = {
               "certificate-injection-appautomation",
               "set-device-dark-mode",
               "gesture-navigation-appautomation",
+              "fold-unfold-appautomation",
               "smart-heal-appium",
               "apple-pay-auto",
               "button-text-click",
