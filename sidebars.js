@@ -5118,6 +5118,11 @@ module.exports = {
           },
           {
             type: "doc",
+            label: "Skyvern (Python)",
+            id: "browser-cloud-skyvern",
+          },
+          {
+            type: "doc",
             label: "Playwright CLI and MCP",
             id: "browser-cloud-playwright-cli-mcp",
           },
