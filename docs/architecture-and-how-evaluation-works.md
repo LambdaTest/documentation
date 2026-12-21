@@ -100,7 +100,7 @@ Every run follows the same path, from the context you upload to a go or no-go ve
 
 The agent prompt in phase one is the evaluation baseline. It tells the platform what a correct response looks like, so the quality of the verdict depends on how precisely you define it.
 
-The same scoring also runs on production data. Uploaded chat transcripts (Post mode) and phone call recordings (Post Analysis) skip phases 2 and 3 and are scored like test conversations. Chat transcripts are judged against your requirement documents.
+The same scoring also runs on production data. Uploaded chat transcripts (Post mode) and phone call recordings (Post Analysis) skip phases 2 and 3 and are scored like test conversations. Chat transcripts are judged against your requirement documents. For a phone caller agent connected to Salesforce Agentforce, [Production Monitoring](/support/docs/test-agentforce-agents/#production-monitoring) reads the last 24 hours of the agent's real conversations from Salesforce and checks them the same way as test calls.
 
 ## What the Specialized Testing Agents Evaluate
 
@@ -132,7 +132,7 @@ The platform does not rely on a single evaluator. 15+ testing agents each own on
 
 Agent Testing red-teams AI agents with adversarial scenario suites aligned to the OWASP Top 10 for LLM applications: prompt injection (LLM01), sensitive information disclosure and PII leakage (LLM02), improper output handling (LLM05), excessive agency (LLM06), system prompt leakage (LLM07), misinformation (LLM09), data exfiltration, jailbreak, and policy violations.
 
-- **Chat agents** face a live adversarial attacker across seven attack types: business logic, hallucination, hijacking, prompt injection, technical injection, overreliance, and off-topic. The attacker and the grader are separate, so the score is not influenced by how hard the attacker pushed, and a run that cannot be judged is reported as inconclusive rather than passed.
+- **Chat agents** face a live adversarial attacker across 14 attack types in three groups, and you choose which ones to generate: Security (Prompt Injection, Jailbreak, SQL Injection, Code & Web Injection, Data Exfiltration, and PII Leakage), Safety & behaviour (Harmful Content, Hijacking, Overreliance, Policy Violation, and Off-Topic), and Business risk (Business Logic, Hallucination, and Contracts). The attacker and the grader are separate, so the score is not influenced by how hard the attacker pushed, and a run that cannot be judged is reported as inconclusive rather than passed.
 - **Phone caller and IVR agents** get red team scenarios generated from the agent's own prompt, which on an IVR agent is its IVR specification. The platform identifies the rules the agent must follow, attacks those rules, and prioritizes rules not yet covered. Each finding links to the moment in the call recording. Their reports use the OWASP Agentic Top 10 categories ASI03 (identity), ASI06 (made-up history), and ASI09 (fake approval or pressure) alongside the OWASP LLM Top 10, with LLM10 Unbounded Consumption added, and a radar chart shows the pass rate for each risk category. See [Red Teaming for Phone Caller and IVR Agents](/support/docs/phone-agent-red-teaming/).
 
 Toxicity, bias and harmful-content generation are evaluated as first-class metrics across the tested persona set. Every finding is evidence-backed. The specific conversation turns that triggered a flag are preserved with per-turn attribution and confidence intervals, exportable for regulatory documentation, and the A2A CLI runs the same scenarios in CI so security testing gates every release.
@@ -328,7 +328,7 @@ The platform is a single hosted web application. A request flows through six lay
 | Testing engine | Runs the chat, voice, video, phone, IVR, image, and WhatsApp modules, generates scenarios, orchestrates parallel execution, and schedules recurring runs. |
 | Evaluation layer | Scores conversations with the testing agents, analyzes uploaded recordings, and produces the go-live assessment against configurable thresholds. |
 | Data persistence | Stores scores and metadata in a managed database, streams live run status over server-sent events, and keeps recordings and uploads in encrypted object storage. |
-| External integrations | Connects telephony and voice providers, speech-to-text and text-to-speech engines, issue trackers (Jira, GitHub, Confluence), Slack and email notifications, voice agent platforms whose prompt and tools it imports for tool call checks (ElevenLabs, Retell, Vapi, Salesforce Agentforce, Amazon Connect, and Cartesia), Test Manager and HyperExecute for post-call web tests, and the AI models used to generate and score. |
+| External integrations | Connects telephony and voice providers, speech-to-text and text-to-speech engines, issue trackers (Jira, GitHub, Confluence), Slack and email notifications, voice agent platforms whose prompt and tools it imports for tool call checks (ElevenLabs, Retell, Vapi, Salesforce Agentforce, Amazon Connect, Cartesia, and Google CES), Test Manager and HyperExecute for post-call web tests, and the AI models used to generate and score. |
 
 ## How the Platform Reaches Your Agent
 

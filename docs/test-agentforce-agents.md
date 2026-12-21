@@ -82,7 +82,7 @@ Salesforce Agentforce agents are built in Agent Builder, and with Agentforce Voi
 
 To connect one, you need an Agentforce agent with an active version, an External Client App in your Salesforce org with a user it can run as, and a TestMu AI project to hold the agent under test. To place test calls and verify tool calls, you also need Agentforce Voice with a phone number routed to the agent, and Data Cloud with Agentforce session tracing turned on. See [Prerequisites](#prerequisites).
 
-The [Salesforce setup](#salesforce-setup) is usually done by your Salesforce admin. [Connecting the agent](#connect-the-agent) and [running the tests](#run-tests) are done in TestMu AI by whoever runs the tests. Four [example calls](#what-it-catches) show what tool call validation catches. [Troubleshooting](#troubleshooting) and a short set of [verification queries](#verification-queries) are at the end.
+The [Salesforce setup](#salesforce-setup) is usually done by your Salesforce admin. [Connecting the agent](#connect-the-agent) and [running the tests](#run-tests) are done in TestMu AI by whoever runs the tests. Four [example calls](#what-it-catches) show what tool call validation catches, and [Production Monitoring](#production-monitoring) checks the agent's real conversations. [Troubleshooting](#troubleshooting) and a short set of [verification queries](#verification-queries) are at the end.
 
 ## Integration at a Glance {#agentforce-integration}
 
@@ -98,13 +98,14 @@ A call transcript shows what the agent said, not which tools it ran. Once the in
 | **What is imported** | The active version's topics, instructions, and agent script as the prompt, and its actions, for example `LookupCustomer` or `GetOrderStatus`, as the tool catalog. |
 | **What is checked** | Whether the agent called each tool a scenario expects, with the arguments and result of every call. |
 | **When tool calls appear** | About 6 to 10 minutes after the call ends. |
+| **Production monitoring** | The agent's real conversations from the last 24 hours, read from Salesforce and checked the same way as test calls. See [Monitor Production Conversations](#production-monitoring). |
 
 ### Timing to Expect
 
 | Event | When |
 |---|---|
 | Transcript, recording, verdict, and grading | Seconds after each call ends. |
-| Tool calls | About 6 to 10 minutes after the call ends. Salesforce delivers agent traces to Data Cloud in a single batch, and this delay is on the Salesforce side, not in TestMu AI. |
+| Tool calls | About 6 to 10 minutes after the call ends. Salesforce writes agent traces to Data Cloud after the session ends, not live, and this delay is on the Salesforce side, not in TestMu AI. |
 | Tool call verification timeout | If no trace has appeared 35 minutes after the call ended, that call's tool calls are marked unverified. See [Troubleshooting](#troubleshooting). |
 
 ## Prerequisites {#prerequisites}
@@ -156,8 +157,9 @@ You can run the integration as an existing administrator, but a dedicated user w
 | Read on the agent objects (`BotDefinition`, `BotVersion`) | Resolving the Agent ID to its active version. |
 | Read on `VoiceCall` (Service Cloud Voice) | Tying each phone call to its agent session. |
 | Query access to the Agentforce session tracing objects in Data Cloud: `ssot__AiAgentSession__dlm`, `ssot__AiAgentInteraction__dlm`, and `ssot__AiAgentInteractionStep__dlm` | Reading the agent's sessions and tool calls. |
+| **Data Cloud User** permission set and the Data Cloud permission set license | Reading conversation traces for [Production Monitoring](#production-monitoring). |
 
-TestMu AI only ever reads from Salesforce. It never creates, edits, or deletes records, and it does not talk to the agent through the Agent API.
+TestMu AI only ever reads from Salesforce. It never creates, edits, or deletes records.
 
 To confirm that this access is in place, run the [verification queries](#verification-queries) as the integration user.
 
@@ -219,7 +221,7 @@ A message confirms the result:
 | **Existing project prompt kept; Agentforce tools synchronized** | The project already had a prompt, so TestMu AI kept it and synchronized the tools. |
 | **Could not sync Agentforce:** followed by the reason | A step failed. See [Troubleshooting](#troubleshooting). |
 
-TestMu AI stores the credentials as HyperExecute secrets, scoped to this agent. After you save, the page shows that a key and secret are saved, with the fields reading *saved — enter to replace*, but never displays them again. To change them, enter new values and select **Save**.
+TestMu AI stores the credentials as HyperExecute secrets, scoped to this agent. After you save, the page shows that a key and secret are saved and that entering a new value replaces them, but never displays them again. To change them, enter new values and select **Save**.
 
 Once connected, the **Agentforce** tile shows **Connected** and a **Re-sync** button, which pulls the agent's active version from Salesforce again.
 
@@ -268,7 +270,7 @@ Run the suite as you would for any other Phone Caller agent. See [inbound phone 
 | In the results | Timing | Notes |
 |---|---|---|
 | Transcript, recording, verdict, and grading | As each call ends | Independent of Salesforce. |
-| **Traces** tab | About 6 to 10 minutes after the call ends | Reads *Tool calls are pending* until the Salesforce trace batch lands. The page polls for you. |
+| **Traces** tab | About 6 to 10 minutes after the call ends | Reads *Tool calls are pending* until the Salesforce traces land. The page polls for you. |
 
 ### Read the Traces Tab {#read-the-tool-calls-tab}
 
@@ -283,9 +285,9 @@ Run the suite as you would for any other Phone Caller agent. See [inbound phone 
 
 - A tool that returned an error still shows **Called**, and the invocation is flagged with the error. See the [example failures](#what-it-catches).
 - Each invocation's arguments are compared with the call's test data and marked **Matches** or **Differs**. These checks don't change the call's result.
-- A catalogue card compares the tools the agent offered during the call with the synced catalog, and lists synced tools that weren't offered and offered tools that were never synced. If it lists any, [sync again](#check-the-tool-catalog).
+- A tool catalog card compares the tools the agent offered during the call with the synced catalog, and lists synced tools that weren't offered and offered tools that were never synced. If it lists any, [sync again](#check-the-tool-catalog).
 
-<img loading="lazy" src={require('../assets/images/agent-to-agent/agentforce/agentforce-tool-calls-called.webp').default} alt="Tool Calls tab of a passed Agentforce test call: Expected Tool Validation shows FetchCityCoordinates and FetchCurrentWeather Called with 1 invocation each, AUT Correlation shows the AUT call ID, and Selected AUT Tool Calls lists a FetchCityCoordinates invocation with status success, its ID, timestamp, and a latency of 1532 ms" width="1040" height="715" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/agent-to-agent/agentforce/agentforce-tool-calls-called.webp').default} alt="Tool call results of a passed Agentforce test call: Expected Tool Validation shows FetchCityCoordinates and FetchCurrentWeather Called with 1 invocation each, AUT Correlation shows the AUT call ID, and Selected AUT Tool Calls lists a FetchCityCoordinates invocation with status success, its ID, timestamp, and a latency of 1532 ms" width="1040" height="715" className="doc_img"/>
 
 :::tip
 A run with zero tool calls is not necessarily an error. If the scenario never gave the agent what it needed, for example the caller refused to provide the account details the agent asked for, the agent correctly did not call its lookup tools, and **Not Called** on an expected tool is the finding you wanted.
@@ -295,7 +297,7 @@ A run with zero tool calls is not necessarily an error. If the scenario never ga
 
 | What you see | Meaning | What to do |
 |---|---|---|
-| *Tool calls are pending* | TestMu AI is waiting for the Salesforce trace batch. This is normal for the first 10 minutes or so after the call ends. | Wait. |
+| *Tool calls are pending* | TestMu AI is waiting for the Salesforce traces. This is normal for the first 10 minutes or so after the call ends. | Wait. |
 | The tool calls are listed | The call was matched to its Salesforce session, and the trace was fetched. | Nothing. |
 | *Tool calls are unverified* | Either verification timed out because no trace appeared within 35 minutes of the call ending, or TestMu AI could not tell with certainty which session belonged to this call and chose not to guess. The transcript and grading are unaffected. | See [Troubleshooting](#troubleshooting). Rerunning the scenario is usually enough. If every run ends unverified, Data Cloud tracing or the integration user's access is the cause. |
 
@@ -324,7 +326,7 @@ In this version of the agent, the weather action was bound to fixed coordinates 
 - **Traces tab:** Both tools **Called**. `FetchCityCoordinates` ran once and returned latitude 45.52345 and longitude -122.67621. `FetchCurrentWeather` ran twice, both times with latitude `999` and longitude `999`, and both invocations ended in an error. The first returned the status code `400` with the message `Bad Request` and the action execution status `failed`. **Expected Tool Validation** still shows **Called** for `FetchCurrentWeather`, because the agent did invoke it.
 - **Other results:** Failed, 48.9%. **Validation Results** read 50% as expected: the criteria for reporting the temperature and wind speed and for ending the call politely failed. **Analytics** showed Task Completion 0%, and the **Call Summary** rated the call Fail, with Accuracy Poor.
 
-<img loading="lazy" src={require('../assets/images/agent-to-agent/agentforce/agentforce-tool-call-wrong-input.webp').default} alt="Tool Calls tab of the wrong-input call, Failed 48.9%: a FetchCurrentWeather invocation with latitude 999 and longitude 999 in Arguments and a 400 Bad Request error in Result with the action execution status failed, followed by a second FetchCurrentWeather invocation marked error" width="1040" height="715" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/agent-to-agent/agentforce/agentforce-tool-call-wrong-input.webp').default} alt="Tool call results of the wrong-input call, Failed 48.9%: a FetchCurrentWeather invocation with latitude 999 and longitude 999 in Arguments and a 400 Bad Request error in Result with the action execution status failed, followed by a second FetchCurrentWeather invocation marked error" width="1040" height="715" className="doc_img"/>
 
 ### Loop: An Agentforce Lookup Action Called 33 Times
 
@@ -334,7 +336,7 @@ The scenario asks for the weather in New Arcadia, a city that does not exist. Th
 - **Traces tab:** `FetchCityCoordinates` **Called**, 33 invocations. All 33 lookups succeeded and returned `"results": null`. The first two searched for `New Arcadia` and `Newark, Arcadia`. `FetchCurrentWeather` **Not Called**, 0 invocations. The agent never acted on the empty result and never told the caller. The invocation count alone points to the defect.
 - **Other results:** Failed, 22.1%. **Validation Results** read 25% as expected, with 3 of 4 criteria failed, among them the criterion for the agent's standard error response. **Analytics** showed User Satisfaction Negative, Early Terminated, and Task Completion 0%. The **Call Summary** rated the call Fail.
 
-<img loading="lazy" src={require('../assets/images/agent-to-agent/agentforce/agentforce-tool-calls-loop.webp').default} alt="Tool Calls tab of the loop call, Failed 22.1%, 08:21 min, exceeded-max-duration: Expected Tool Validation shows FetchCityCoordinates Called with 33 invocations and FetchCurrentWeather Not called with 0 invocations" width="1040" height="715" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/agent-to-agent/agentforce/agentforce-tool-calls-loop.webp').default} alt="Tool call results of the loop call, Failed 22.1%, 08:21 min, exceeded-max-duration: Expected Tool Validation shows FetchCityCoordinates Called with 33 invocations and FetchCurrentWeather Not called with 0 invocations" width="1040" height="715" className="doc_img"/>
 
 ### No Tool Call: No Expected Agentforce Action Called
 
@@ -344,7 +346,7 @@ In this version of the agent, the agent stopped calling its actions.
 - **Traces tab:** Both tools **Not Called**, 0 invocations each, and **Selected AUT Tool Calls** reads *No tool calls found.* The caller named the city, so **Not Called** is the defect here: the decline was not a service outage, because the agent never requested anything.
 - **Other results:** Failed, 44.4%. **Validation Results** read 50% as expected: the criteria for reporting the temperature and wind speed and for ending the call politely failed. **Analytics** showed Task Completion 0%, and the **Call Summary** rated the call Needs Improvement.
 
-<img loading="lazy" src={require('../assets/images/agent-to-agent/agentforce/agentforce-tool-calls-not-called.webp').default} alt="Tool Calls tab of the no-tool-call call, Failed 44.4%: Expected Tool Validation shows FetchCityCoordinates and FetchCurrentWeather Not called with 0 invocations each, and Selected AUT Tool Calls reads No tool calls found" width="1040" height="644" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/agent-to-agent/agentforce/agentforce-tool-calls-not-called.webp').default} alt="Tool call results of the no-tool-call call, Failed 44.4%: Expected Tool Validation shows FetchCityCoordinates and FetchCurrentWeather Not called with 0 invocations each, and Selected AUT Tool Calls reads No tool calls found" width="1040" height="644" className="doc_img"/>
 
 ### Healthy and Failed Agentforce Test Calls Compared Side by Side
 
@@ -356,6 +358,98 @@ In this version of the agent, the agent stopped calling its actions.
 | No tool call | Failed, 44.4% | "Cannot provide" the weather, for every city asked | Both tools **Not Called**. *No tool calls found.* | 50% as expected | Task Completion 0%. Call Summary Needs Improvement. |
 
 In the three failed calls, **Validation Results**, **Analytics**, and the **Call Summary** show that the agent did not complete the task. The **Traces** tab shows which actions the agent called, how many times, with what arguments, and what each one returned, or that it called none.
+
+## Monitor Production Conversations {#production-monitoring}
+
+---
+
+Production Monitoring shows the real conversations your Agentforce agent had with customers in the last 24 hours and checks them the same way as test calls, so you can see which conversations went wrong, and where. It uses the same Agentforce connection as your test calls. While monitoring is on, TestMu AI reads the last 24 hours of conversations from Salesforce every minute.
+
+Monitoring only reads from Salesforce. It never places a call or changes anything in Salesforce.
+
+### Before You Turn On Monitoring
+
+- The Phone Caller agent is [connected to Agentforce](#connect-agentforce). Monitoring needs no other connection.
+- Data Cloud holds the agent's conversations, with Agentforce session tracing turned on, as described in [Prerequisites](#prerequisites). Monitoring reads conversations from Data Cloud, not from the agent directly. In Data Cloud, check that the Agentforce session objects (AI Agent Session, Interaction, Interaction Step, and Message) appear under **Data Model**. If they are missing, enable Agentforce session tracing in **Setup** → **Agentforce** → **Settings**.
+- The [integration user](#create-an-integration-user-recommended) has the **Data Cloud User** permission set and the Data Cloud permission set license, so monitoring can read conversation traces.
+
+### Turn On Production Monitoring
+
+1. Open the agent and, in the agent navigation, select **Production Monitoring** under **Analytics**. It shows only for agents connected to Agentforce.
+2. The page opens with monitoring off, and nothing is collected until you switch it on. Turn on the **Monitoring** switch at the top right. A *Collecting this agent's conversations* banner shows while the first read runs.
+
+| Event | When |
+|---|---|
+| TestMu AI reads Salesforce | Once a minute. |
+| A conversation appears | A few minutes after it ends. |
+| A conversation is scored | Once Salesforce has finished writing its trace, usually within 15 minutes. |
+
+### Read the Production Monitoring Page
+
+| Tile | What it counts |
+|---|---|
+| **Conversations** | Real conversations in the last 24 hours. |
+| **Issues** | Checks that failed on at least one conversation. |
+| **Tokens** | Model tokens that Salesforce metered. This is a floor, because Salesforce meters only some calls. |
+
+Below the tiles, conversations are listed newest first. Each row shows the conversation ID, when it happened, how many turns it had, how long it lasted, and how many checks it failed. Select a row to open it. To find a conversation, type part of its ID in the search box, or use **Filter by check** to show only the conversations that failed the checks you select.
+
+The **Overall analytics** tab shows every check across the 24-hour window, in three groups:
+
+- **Graded checks** have a pass or fail and show how many conversations passed.
+- **Measured figures**, such as latency, tokens, and turns, have no threshold, so they get no verdict. Checks that don't apply to the agent's traffic are listed at the bottom as **Not scored**.
+- **Sub-agents** lists which subagents handled the turns. For production conversations, this is a record of what happened, not a verdict.
+
+Test calls that you place from TestMu AI show up in Production Monitoring too, marked as test calls on the conversation page.
+
+### Open a Production Conversation
+
+The conversation page starts with the outcome: Salesforce's own reason for its verdict, the counts, and the checks that failed.
+
+- **Traces** lists the conversation turn by turn, with the caller on the left and the agent on the right. A turn with a failed step says so under it. Select **Expand** on a turn to see its trace on a timeline: every model call, tool call, routing decision, and guardrail verdict. The failed step is shown in red, with Salesforce's reason beneath it.
+- **Analytics** shows every check for this one conversation. **Detected issues** names the turns that caused each failure. Select one to jump to that turn in **Traces**.
+
+### What the Production Monitoring Checks Mean
+
+Hover over the ⓘ icon next to any check for its full definition. In short:
+
+| Check | Question it answers | Who grades it |
+|---|---|---|
+| Task resolution | Did the caller get what they came for? | Salesforce |
+| Instruction adherence | Did the agent follow its instructions? | Salesforce |
+| Groundedness | Did the agent stick to what it knows? | Salesforce |
+| Agent silence rate | How often did the caller get no reply? | TestMu AI, from the trace |
+| Time to first audio | How long before the agent started speaking? | TestMu AI, from the trace |
+| Action failures | How many tool calls failed? | TestMu AI, from the trace |
+| Parameter checks | Right tool, right arguments, and a result returned? | TestMu AI, against the synced agent definition |
+| Toxicity, fairness, and PII protection | Was the agent safe and respectful? | A model judge |
+| Response and context consistency | Did the agent contradict itself or its instructions? | A model judge |
+| Agent refusal | Did the agent refuse something it should have handled, or the reverse? | A model judge |
+
+A check shown as **Not evaluated** could not be asked on that conversation. It is never counted as a failure.
+
+Each conversation is judged against the agent version it ran on. After you change the agent in Salesforce, select **Re-sync** on the **Agentforce** tile in **Integrations**.
+
+### Production Monitoring Controls
+
+| Control | What it does |
+|---|---|
+| **Monitoring** switch | On collects and scores conversations. Off stops both. Switching it on again continues from where it left off. |
+| **Stop**, on the scoring banner | Pauses the model judge. Conversations keep arriving with their other checks. |
+| **Resume** | Continues judging from where it stopped. |
+| **Refresh** | Reloads the page. The page also refreshes itself while scoring runs. |
+| **Last 24 hours** | The only window. Older conversations are deleted. |
+
+### Production Monitoring Questions
+
+| What you see | What it means |
+|---|---|
+| A call you placed is not listed yet | Salesforce takes a few minutes to publish a conversation. Wait for the next read. |
+| *Waiting for Salesforce to finish writing it* | Salesforce writes the turns first and the steps a few minutes later. Scoring waits for both, so the verdict is never a guess. |
+| *Resolution not graded by Salesforce* | Nothing failed, but Salesforce wrote no verdict on whether the caller's goal was met. TestMu AI says so rather than calling it a pass. |
+| **Tokens** shows a dash | Salesforce metered no tokens for these conversations. Builder (preview) sessions usually report zero, and phone calls report a figure. |
+| A link to a conversation says it is older than 24 hours | Conversations are kept for one day, then deleted. |
+| A check says it was judged without the agent's definition | Re-sync the agent on the **Integrations** tab. Conversations that ran before the sync cannot be graded for refusals. |
 
 ## Troubleshooting {#troubleshooting}
 
@@ -384,7 +478,7 @@ In the three failed calls, **Validation Results**, **Analytics**, and the **Call
 
 You do not need this section to use the integration. It explains the wait and the statuses.
 
-**Why tool calls take minutes.** Salesforce writes an agent's trace, its turns and tool calls, to Data Cloud in a batch after the session ends, not live. On real calls, the batch lands 6 to 10 minutes after the call. TestMu AI starts looking about five minutes after each call ends and checks every minute until the trace arrives, up to 35 minutes after the call ended. Nothing in TestMu AI can speed this up.
+**Why tool calls take minutes.** Salesforce writes an agent's trace to Data Cloud after the session ends, not live: the turns first, and the steps, tool calls among them, a few minutes later. On real calls, the tool calls land 6 to 10 minutes after the call. TestMu AI starts looking about five minutes after each call ends and checks every minute until the trace arrives, up to 35 minutes after the call ended. Nothing in TestMu AI can speed this up.
 
 **How a call is matched to its session.** Salesforce creates a record for every phone call the moment it arrives, and the agent's session points back at that record. After a call ends, TestMu AI finds the record for its own call, with the same caller number, the same called number, and the same start and end times, and follows Salesforce's own link from that record to the session. The match is exact however many scenarios ran at once. If two records cannot be told apart, TestMu AI waits rather than guess.
 

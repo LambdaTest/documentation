@@ -515,14 +515,15 @@ After the interactive journey is verified, use headless commands:
 ```bash
 rook project use <project-id>
 rook agent use <agent-id>
+rook profile approve --all
 rook sync
 rook run --only SC-001,SC-002 --concurrency 1 --json
 rook report --json
 ```
 
-Pin the CLI version, use an isolated Rook home for CI, and provide explicit permission rules only for exact calls the job should make.
+Pin the CLI version, use an isolated Rook home for CI, and provide explicit permission rules only for exact calls the job should make. Since 0.2.0, a fresh runner needs the <code>rook profile approve --all</code> step after checkout: until the active agent's profiles are approved on that machine, <code>rook run</code> stops before anything runs and exits 1. Run it only on a reviewed branch.
 
-A successful process exit does not establish agent quality. Since 0.1.26, <code>rook run</code> exits 2 when the run finished and a scenario failed and 0 when none failed, but Unable to Verify is not a failure, so exit 0 does not mean every criterion was verified. If your job stops on any non-zero exit, accept 2 so that <code>rook report --json</code> still runs, then fail the job on its verdicts. Inspect completion and verdict totals using the [CI gate](/support/docs/agent-assurance-ci-cd/). Keep generation in a separately reviewed workflow.
+A successful process exit does not establish agent quality. Since 0.1.26, <code>rook run</code> exits 2 when the run finished and a scenario failed and 0 when none failed, but Unable to Verify is not a failure, so exit 0 does not mean every criterion was verified. Since 0.1.31, a run that halts before it finishes exits 1, 3, or 4. If your job stops on any non-zero exit, accept 2 so that <code>rook report --json</code> still runs, then fail the job on its verdicts. Inspect completion and verdict totals using the [CI gate](/support/docs/agent-assurance-ci-cd/). Keep generation in a separately reviewed workflow.
 
 ## Local and Hosted UIs {#hosted-web-ui}
 
