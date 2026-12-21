@@ -345,7 +345,7 @@ The same selectors and lifecycle controls are available in a shell:
 rook run --only SC-001 --profile staging --concurrency 1 --name smoke --json
 ```
 
-Select the project and agent before running; there is no <code>--entity</code> flag. Supply reviewed permissions when running unattended. See [CI/CD](/support/docs/agent-assurance-ci-cd/) for authentication, JSON, and completion checks.
+Select the project and agent before running; there is no <code>--entity</code> flag. Supply reviewed permissions when running unattended. Since 0.2.0, a fresh CI runner also needs <code>rook profile approve staging</code>, or <code>rook profile approve --all</code>, after checkout and before <code>rook run</code>. See [CI/CD](/support/docs/agent-assurance-ci-cd/) for authentication, JSON, and completion checks.
 
 ### Review the Run Locally or Online
 

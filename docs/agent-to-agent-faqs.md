@@ -112,7 +112,7 @@ No changes to your agent are required. The agent needs an accessible endpoint: a
 
 ### Voice Platforms You Can Connect for Tool Call Checks
 
-On a phone caller agent's **Integrations** tab, you can connect an agent built on ElevenLabs, Retell, Vapi, Salesforce Agentforce, Amazon Connect (Amazon Q in Connect), or Cartesia Managed Agents. The platform imports the agent's prompt and tools and checks the tool calls it makes on each test call. Cartesia Line SDK agents are not supported. Voice agents built on Deepgram Voice Agent connect through a voice endpoint profile, and their tool calls are recorded for the scenario's **Expected Tool Calls** check. See [Phone Agent Testing](/support/docs/phone-agent/). On an IVR agent, link Amazon Connect on the **Integrations** tab, then select **Import from Amazon Connect** on the **IVR System Map** tab to build the map from a published contact flow, with no Amazon Q in Connect agent needed. After each call, **Validation Results** shows what Connect recorded for it. See [Amazon Connect for IVR agents](/support/docs/test-amazon-connect-bots/#amazon-connect-for-ivr-agents).
+On an inbound phone caller agent's **Integrations** tab, you can connect an agent built on ElevenLabs, Retell, Vapi, Salesforce Agentforce, Amazon Connect (Amazon Q in Connect), Cartesia Managed Agents, or Google CES. The platform imports the agent's prompt and tools and checks the tool calls it makes on each test call. Cartesia Line SDK agents are not supported. Voice agents built on Deepgram Voice Agent connect through a voice endpoint profile, and their tool calls are recorded for the scenario's **Expected Tool Calls** check. See [Phone Agent Testing](/support/docs/phone-agent/). On an IVR agent, link Amazon Connect on the **Integrations** tab, then select **Import from Amazon Connect** on the **IVR System Map** tab to build the map from a published contact flow, with no Amazon Q in Connect agent needed. After each call, **Validation Results** shows what Connect recorded for it. See [Amazon Connect for IVR agents](/support/docs/test-amazon-connect-bots/#amazon-connect-for-ivr-agents).
 
 ### Testing an Agent Behind a Firewall
 
@@ -132,6 +132,9 @@ Running against a production agent is technically possible, but evaluating again
 
 - **Phone caller agents:** upload production call recordings in [Post Analysis](/support/docs/phone-agent/#analyze-production-calls-post-analysis). They are scored on the same metrics as live test calls. On inbound agents, add the prompt, context, and files the recordings are graded against on the **Agent Context** page.
 - **Chat agents:** create the agent in Post mode and bulk upload production transcripts as .txt or .json files. They are graded against your own requirement documents, and replies that are out of scope or break a policy, such as a refund limit, fail even when the overall score is high.
+- **Salesforce Agentforce agents:** on a phone caller agent connected to Agentforce, turn on [Production Monitoring](/support/docs/test-agentforce-agents/#production-monitoring). It reads the last 24 hours of the agent's real conversations from Salesforce and checks them the same way as test calls.
+
+To check on a schedule whether a live phone caller or IVR agent is up, run [Pulse](/support/docs/phone-agent/#pulse) scheduled health checks.
 
 ### How Phone Testing Places Real Calls
 
@@ -185,7 +188,7 @@ Yes. The dashboard shows metric score deltas between test runs and tracks trends
 
 Yes. Red Team scenarios attack your agent on purpose.
 
-- **Chat agents:** a live adversarial attacker, not a single opening probe, runs seven attack types: business logic, hallucination, hijacking, prompt injection, technical injection, overreliance, and off-topic. The attacker and the grader are separate, so the score is not influenced by how hard the attacker pushed. A run that cannot be judged is reported as inconclusive, not passed.
+- **Chat agents:** a live adversarial attacker, not a single opening probe, runs the attack types you choose when you generate scenarios, from 14 in three groups: **Security**, **Safety & behaviour**, and **Business risk**. **All attack types** is the default. The attacker and the grader are separate, so the score is not influenced by how hard the attacker pushed. A run that cannot be judged is reported as inconclusive, not passed. See [What Chat Testing Evaluates](/support/docs/chat-agent/#what-chat-testing-evaluates).
 - **Phone caller and IVR agents:** red team scenarios are generated from the agent's own prompt, which on an IVR agent is its IVR specification. The platform finds the rules the agent must follow and attacks them, prioritizing rules not yet covered, and refreshes its targets when the prompt changes. Findings appear in the Red Team view of the suite **Insights** page, each linked to its moment in the call recording. Reports use the OWASP Agentic Top 10 categories ASI03 (identity), ASI06 (made-up history), and ASI09 (fake approval or pressure) alongside the OWASP LLM Top 10, with LLM10 Unbounded Consumption added, and a radar chart shows the pass rate for each risk category. See [Red Teaming for Phone Caller and IVR Agents](/support/docs/phone-agent-red-teaming/).
 
 ### Multilingual Requirement Analysis and Multi-Language Testing

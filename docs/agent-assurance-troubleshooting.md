@@ -218,6 +218,8 @@ Since 0.1.13, Rook checks your organization's Agent Assurance plan before any mo
 
 The CLI shows that page as the next step and the web app opens it; billing links open the plans page on Agent Assurance. After a trial or plan ends, the organization can still open the projects, agents, scenarios, and runs it made. Rook uses only https links on LambdaTest or TestMu AI hosts. Do not retry the refused command until the plan changes.
 
+Separately from the organization's 7-day free trial, since 0.2.0 an AI agent with no account can try Rook CLI for one hour: <code>rook --free-onboarding</code> prints the steps. Its runs stay on the machine, and <code>rook sync</code> is refused with <code>upgrade_plan</code>, until a person claims the work.
+
 ## Discovery Problems
 
 ### Rook finds no agent

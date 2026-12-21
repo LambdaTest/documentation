@@ -66,7 +66,7 @@ After review, build and publish the reviewed image through your trusted CI, reco
 
 ## Prepare the Reviewed Suite
 
-Use a safe target that is reachable from the runner. In a local rehearsal, select the project and agent, create and test the profile, review its hooks and possible writes, and prove the selected scenarios work. Commit the reviewed `.testmuai/rook/` definitions and required hook scripts without credentials or old run histories. Do not generate new scenarios inside the release gate. Rook 0.1.30 reads only `rook.scenario.v1` scenario files: if yours are older, run `rook migrate` in the rehearsal and commit the converted files before the runner uses this pin.
+Use a safe target that is reachable from the runner. In a local rehearsal, select the project and agent, create and test the profile, review its hooks and possible writes, and prove the selected scenarios work. Commit the reviewed `.testmuai/rook/` definitions and required hook scripts without credentials or old run histories. Do not generate new scenarios inside the release gate. Rook CLI 0.1.30 and later read only `rook.scenario.v1` scenario files: if yours are older, run `rook migrate` in the rehearsal and commit the converted files before the runner uses this pin.
 
 Download [rook-ci.sh](pathname:///support/resources/rook/rook-ci.sh), inspect it, and commit it as `ci/rook-ci.sh` in **your agent repository**. The examples below call that checked-in file, not a script downloaded at execution time. The script requires Bash, jq, tar, and Rook CLI.
 
@@ -87,7 +87,7 @@ Execution calls the real target and can spend Agent Assurance credits. Review th
 
 ## What Makes the Job Pass
 
-The shared script selects the project, agent, and profile; syncs the reviewed agent; and runs only the selected scenarios. It checks the process status, `halted`, `discarded`, and the run ID, then fetches **that run's** JSON report. Exit 2 means the run finished with a failed scenario, so the script still reads that report and the job stays red.
+The shared script selects the project, agent, and profile; approves the profile's hook scripts in the container, which Rook CLI needs since 0.2.0; syncs the reviewed agent; and runs only the selected scenarios. It checks the process status, `halted`, `discarded`, and the run ID, then fetches **that run's** JSON report. Exit 2 means the run finished with a failed scenario, so the script still reads that report and the job stays red.
 
 This example deliberately uses a **strict release policy**: every selected scenario must pass, with no Unable to Verify, unjudged, skipped/not-run, unrunnable, or compromised results. Missing fields, malformed JSON, a mismatched run ID, or an unexpected scenario count fail closed. A command exit of zero by itself is insufficient.
 

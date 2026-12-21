@@ -84,7 +84,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 
 An outbound phone agent places calls. To test one, the TestMu AI Agent Testing Platform provisions a recipient number from an outbound pool, the agent under test calls it, and the platform answers and scores the conversation. Typical use cases are sales dialers, lead qualification, collections, and appointment reminders.
 
-Outbound testing shares the same two modes as inbound, pre-evaluation and post-evaluation, and the same features, with a few outbound-specific differences in pre-evaluation.
+Outbound testing shares the same two modes as inbound, pre-evaluation and post-evaluation, and most of the same features, with a few outbound-specific differences.
 
 ## How to Run Your First Phone Caller Outbound Agent Test
 
@@ -103,7 +103,7 @@ Click **Create New Agent** to confirm.
 
 <img loading="lazy" src={require('../assets/images/agent-to-agent/create-outbound-phone-caller-agent-form.webp').default} alt="Create New Agent panel with Phone Caller Agent selected and the Outbound phone call type chosen" width="1918" height="946"  className="doc_img"/>
 
-**Step 2: Define the agent prompt.** Open the **Prompt** tab, which sits between **Scenarios** and **Integrations**.
+**Step 2: Define the agent prompt.** Open the **Prompt** tab.
 
 - In **Agent-Under-Evaluation Prompt**, define the ideal behavior and role of your agent to guide conversations.
 - Optionally, under **Upload Files**, add PDF, MS Word, MS Excel, TXT, MD, MP3, WAV, M4A, PNG, JPG, or WEBP files. Multiple files are allowed, up to 5 MB each.
@@ -139,6 +139,8 @@ Click **Generate Scenarios** to confirm.
 
 **Step 5: Run the suite.** On the **Suites** tab, click **Run** next to your suite. The platform reserves recipient numbers from the outbound pool, your agent calls them, and the platform answers as the simulated recipient. Because the platform answers, your agent speaks first.
 
+The suite shows **Queued** until your agent's call connects. A call that is never placed shows **Timed Out**, and a warning appears when only some scenarios of a run started.
+
 The suite holds its reserved numbers from the [outbound number pool](#outbound-number-pool). When the run is done, click **Clear Reservations** in the suite dialog to release them.
 
 <img loading="lazy" src={require('../assets/images/agent-to-agent/outbound-phone-agent-suite-clear-reservations.webp').default} alt="Suite dialog for an outbound phone agent with a selected scenario and the Clear Reservations button for releasing reserved pool numbers" width="1918" height="943"  className="doc_img"/>
@@ -157,13 +159,15 @@ For what each metric measures and its default targets, see the [phone agent metr
 
 ---
 
-Outbound pre-evaluation changes five things compared to the inbound flow.
+Outbound testing differs from the inbound flow in these ways.
 
 - **The agent speaks first.** The platform answers the call, so the default first speaker is the agent, matching real outbound behavior.
 - **Up to 7 scenarios per generation.** Outbound scenario generation produces up to 7 scenarios, versus 20 for inbound.
 - **Caller profile selection.** Select an outbound caller profile when generating scenarios.
 - **Outbound number pool.** The platform reserves recipient numbers from an outbound pool for the test calls.
 - **Passive mode.** Listen to a live outbound call and score it without injecting into the conversation, for QA monitoring.
+- **No Integrations tab.** Voice platform integrations apply to inbound agents only.
+- **Pulse shows reachability only.** For outbound agents, [Pulse](/support/docs/phone-agent/#pulse) currently shows only whether your agent could be reached.
 
 ## Outbound Number Pool
 
@@ -175,7 +179,7 @@ Outbound test calls originate against numbers reserved from a dedicated pool. Yo
 
 ---
 
-Aside from the differences above, outbound testing is identical to inbound. Phone number management, voice and background-noise configuration, agent profiles, test suites, call execution, post-evaluation recording analysis, the go-live assessment, and scheduling all work the same way.
+Aside from the differences above, outbound testing works like inbound testing. Phone number management, voice and background-noise configuration, test suites, call execution, post-evaluation recording analysis, the go-live assessment, and scheduling all work the same way. Agent profiles, test data sets, and, in post-evaluation, the **Agent Context** page and the **Insights** tab are for inbound agents only.
 
 For the full detail on each, see [inbound phone agent testing](/support/docs/inbound-phone-agent/).
 
