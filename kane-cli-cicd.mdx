@@ -210,7 +210,7 @@ jobs:
 
       - name: Upload evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: kane-evidence
           path: |
@@ -219,7 +219,7 @@ jobs:
           include-hidden-files: true
 ```
 
-In this workflow, `--name` puts the run's sealed evidence pack in `.testmuai/evidence/`, where the upload step finds it. When the job runs saved tests with `testmd run` or `testrun run`, `**/output-*/Result.md` adds each test's report, which names the step that failed and why. `include-hidden-files: true` is required, because `upload-artifact` skips files inside folders whose names start with a dot, such as `.testmuai/`.
+In this workflow, `--name` puts the run's sealed evidence pack in `.testmuai/evidence/`, where the upload step finds it. When the job runs saved tests with `testmd run` or `testrun run`, `**/output-*/Result.md` adds each test's report, which names the step that failed and why. `include-hidden-files: true` is required, because `upload-artifact` skips files inside folders whose names start with a dot, such as `.testmuai/`. To learn how to [upload Kane CLI evidence with actions/upload-artifact](https://www.testmuai.com/blog/github-actions-artifacts/), including retention and download between jobs, see our guide.
 
   </Tab>
 
