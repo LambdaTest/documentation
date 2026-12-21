@@ -60,33 +60,62 @@ import { BRAND_URL } from '@site/src/component/BrandName';
         "https://www.youtube.com/@TestMuAI"
       ]
     },
-    "dateModified": "2026-09-09T19:10:37+05:30"
+    "dateModified": "2026-12-21T21:30:00+05:30"
   }) }}
 />
 
-# Integrations (JIRA / Slack)
+# Accessibility Testing integrations: Jira, Slack and more
 
-Accessibility reporting often needs to move beyond the dashboard into issue tracking and team collaboration workflows.
+TestMu AI Accessibility Testing creates a Jira issue straight from a finding in your accessibility report. Click **Report bug** on an issue, pick the connected Jira project, check the pre-filled title, add screenshots and submit. An admin connects Jira once, and the whole organization can then log accessibility bugs through that connection.
 
-This guide explains when to use shared platform integrations alongside Accessibility reporting and how they fit into remediation workflows such as ticketing and team notifications. It focuses on how those capabilities support accessibility outcomes rather than duplicating full integration setup documentation elsewhere.
+Accessibility reports also work with Slack for team notifications, and [Bug Report](/support/docs/accessibility-report-bug/) can send to Azure DevOps and GitHub where those are connected.
 
-## Common integration scenarios
+## What a Jira bug from an accessibility report contains
 
-- create engineering tickets from report findings
-- share report outcomes with QA or product teams
-- connect Accessibility triage to an existing bug-management workflow
+| Field | Where it comes from |
+|---|---|
+| Title | Auto-filled from the rule or element. Edit it so engineers see the user impact. |
+| Project | The Jira project you pick from the projects connected in Integrations. |
+| Screenshots or HAR | Attached by you, to speed up reproduction. |
+| Link to the finding | If Jira is not connected, copy the finding's deep link into your tracker. |
 
-## Important note
+## File a Jira bug from an accessibility finding
 
-Many integrations are shared platform capabilities. This page exists to explain how they are used in the Accessibility context rather than to duplicate full integration setup docs.
+1. Open **[All Issues](/support/docs/accessibility-testing-dashboard-all-issues/)** and select the finding you want tracked.
+2. Choose **Report bug** from the row or detail actions.
+3. Confirm the auto-filled **title**, and edit it to state the user impact.
+4. Attach **screenshots or HAR**.
+5. Pick the **Jira project** connected under Integrations.
+6. After the fix ships, **re-run the scan** and link the new build to the same ticket to close it.
 
-## Onboarding: wire Jira or Slack for Accessibility
+Use Report bug for confirmed issues on real user flows, high-severity findings and fixes tied to a release or audit.
 
-1. Complete the **global** integration setup first. See **[Jira Integration](/support/docs/jira-integration/)** or **[Slack Integration](/support/docs/slack-integration/)** for credentials, OAuth, and workspace allowlists.
-2. In the **Accessibility** report or workspace settings (exact menu depends on UI version), choose the integration you want to **receive** new issues or notifications.
-3. Map **severity or tags** to Jira priorities if the UI offers mapping; otherwise agree a default priority in your triage playbook.
-4. Send a **test ticket** from a non-production report to confirm fields populate correctly.
-5. Train reviewers to use **[Bug Report](/support/docs/accessibility-report-bug/)** for one-off escalations versus integration rules for systematic routing.
+## Connect Jira (one time, admin)
+
+1. In TestMu AI, open **Integrations** from the left navigation.
+2. Click **ADD** on the Jira block, then **Connect**.
+3. Select your instance type. Self-hosted Jira has its own [setup guide](/support/docs/jira-self-hosted-integration/).
+4. Click **Install**, then **Accept** in Jira.
+5. Select your site and click **Select Site and Proceed**.
+6. Select the projects to integrate and click **Integrate Projects and Install**.
+7. A green tick on the Integrations page confirms the install.
+
+Full details: [Jira Integration](/support/docs/jira-integration/). Jira integration is available on free and paid plans.
+
+## Share one Jira connection across your organization
+
+An admin can share one connection so members log bugs without installing Jira themselves.
+
+- On the Jira card under **My Integrations**, open the ellipsis menu and select **Share**.
+- Only the admin who installed it can share, unshare, re-sync, reconnect or disconnect it.
+- A connection is shared once, with the whole organization.
+- A member's own Jira connection takes priority for that member.
+
+See [Share your Jira integration across your organization](/support/docs/jira-integration/#share-your-jira-integration-across-your-organization).
+
+## Slack
+
+Set up Slack once as a platform integration (see [Slack Integration](/support/docs/slack-integration/)), then use it to share accessibility report outcomes with QA and product teams.
 
 ## Related docs
 
