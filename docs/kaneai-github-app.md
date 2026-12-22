@@ -239,7 +239,7 @@ Setup takes about 3 minutes per organization once an organization owner approves
 
 1. Open the **Integrations** page in your <BrandName /> account and choose **Connect GitHub**.
 
-<img loading="lazy" src={require('../assets/images/kaneai-github-app/connect-github.png').default} alt="kane-cli on GitHub pull requests card on the Integrations page with the Connect GitHub button" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kaneai-github-app/connect-github.png').default} alt="Integrations page with the three setup steps and the Connect GitHub button" className="doc_img"/>
 
 2. Pick the repositories kane-cli should test. You can start with a few repositories and add more later.
 3. An owner of the GitHub organization approves the install of the TestMu AI Cloud GitHub App.
