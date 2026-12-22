@@ -3933,6 +3933,11 @@ module.exports = {
           },
           {
             type: "doc",
+            label: "Usage and Plan Limits",
+            id: "smartui-usage",
+          },
+          {
+            type: "doc",
             label: "Build Errors",
             id: "smartui-build-errors",
           },
