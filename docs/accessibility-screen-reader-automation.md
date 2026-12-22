@@ -8,7 +8,7 @@ keywords:
   - talkback automation
   - voiceover automation
   - screen reader report
-  - accessibilityOptions screenReader
+  - accessibilityOptions screenReaderAutomation
   - lambda_executor screenReader
   - appium accessibility testing
   - real devices
