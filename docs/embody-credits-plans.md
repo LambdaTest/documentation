@@ -37,21 +37,19 @@ Plans, prices and limits on this page are not final and are subject to change. T
 
 ---
 
-TestMu Embody bills per minute in TestMu AI credits. Each machine type has its own rate, and 100 credits cost $1.
+TestMu Embody bills per minute in TestMu AI credits. Each machine type has its own rate, and 100 credits cost $1. An agent can read them with `guide {topic: "credits"}`.
 
-### What a minute costs
-
-| Machine | Credits a minute | Price a minute | Price an hour |
+| Machine | Credits a minute | Credits an hour | Dollars an hour |
 | --- | --- | --- | --- |
-| Real phone | 8 | $0.08 | $4.80 |
-| Mac | 1 | $0.01 | $0.60 |
-| iOS Simulator | 1 | $0.01 | $0.60 |
-| Android emulator | 1 | $0.01 | $0.60 |
-| Linux desktop, 2 vCPUs and 4 GB | 0.2 | $0.002 | $0.12 |
-| Cloud Chrome on macOS | 0.8 | $0.008 | $0.48 |
-| Cloud Chrome on Linux | 0.08 | $0.0008 | $0.048 |
+| Mac | 1 | 60 | $0.60 |
+| iOS Simulator | 1 | 60 | $0.60 |
+| Android emulator | 1 | 60 | $0.60 |
+| Real device | 8 | 480 | $4.80 |
+| Linux desktop, 2 vCPU and 4 GB | 0.2 | 12 | $0.12 |
+| Cloud browser on macOS | 0.8 | 48 | $0.48 |
+| Cloud browser on Linux | 0.08 | 4.8 | $0.048 |
 
-These are the rates on the [TestMu Embody rate card](https://www.testmuai.com/embody/#rates), which is the source of truth if this table and the rate card differ. Network data is not billed, but each lease has an internet quota set by your plan: see [errors and limits](/support/docs/embody-errors-limits/).
+A real device has one rate. Its tier decides only which plans include it: the newest models are on Builder and Team. For example, a 20-minute session on an Android emulator costs 20 credits, which is $0.20. The same rates are on the [TestMu Embody page](https://www.testmuai.com/embody/).
 
 The meter starts when the machine is ready and stops when the lease ends. The charge is taken every 5 minutes. Setup is free: queue and boot time are not charged, and neither is the time a real phone spends recovering. Idle time is charged, so release the lease when you are done.
 
@@ -70,7 +68,7 @@ A cloud Chrome session is billed at its own rate, for each minute the browser is
 | Real devices | Limited devices | Standard devices | All, latest included | All, latest included | All, plus private |
 | Macs | Older models | All, latest included | All, latest included | All, latest included | All, plus private |
 | Simulator, emulator, Linux | Yes | Yes | Yes | Yes | Yes |
-| Cloud Chrome on Linux or macOS | Yes | Yes | Yes | Yes | Yes |
+| Cloud browser, Linux or macOS | Yes | Yes | Yes | Yes | Yes |
 | Top-ups | No | Yes | Yes | Yes | Yes |
 | Payment | No card | Card | Card | Card | Invoice |
 
