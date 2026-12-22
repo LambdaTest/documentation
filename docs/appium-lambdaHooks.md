@@ -554,16 +554,16 @@ Multiple errors may occur based on the scenario. Understanding these errors will
 
 > **Note:** If the user had enabled any of the following capabilities in the previously installed app, they will remain available and functional in the upgraded app as well : `EnableScreenshotUnblock`,`EnableImageInjection`,`EnableVideoInjection`,`Network`,`AppProfiling`,`EnableWebContentsDebugging`,`EnableBiometricInjection`.This ensures that key testing features continue to work seamlessly after the app is updated, without requiring additional configuration.
 
-## Device Posture Hooks (iOS)
+## Device Posture Hooks
 ---
 
-<VirtualDeviceTag value="Virtual Device" />
+<RealDeviceTag value="Real Device" /> <VirtualDeviceTag value="Virtual Device" />
 
-You can change or read the fold position of iOS foldable devices during your automation session using the `setDevicePosture` and `getDevicePosture` hooks. This is useful for testing how your app responds to posture changes mid-session.
+You can change or read the fold position of Android and iOS foldable devices during your automation session using the `setDevicePosture` and `getDevicePosture` hooks. This is useful for testing how your app responds to posture changes mid-session.
 
 ### Set Device Posture
 
-Use `setDevicePosture` to change the fold position during the test. Accepted values: `closed`, `open`, `book`.
+Use `setDevicePosture` to change the fold position during the test. Accepted values: `open`, `closed`, and `book` (iOS only).
 
 **Python example:**
 
@@ -584,7 +584,7 @@ driver.execute_script('lambda_executor: {"action":"getDevicePosture"}')
 ```
 
 :::note
-- These hooks are supported on **virtual devices only**.
+- For supported platforms and examples in other languages, see [Foldable Device Testing on Android and iOS](/support/docs/fold-unfold-appautomation/).
 - To set the initial posture at session start, use the `devicePosture` capability. See [Appium Capabilities](/support/docs/desired-capabilities-in-appium/) for details.
 :::
 
