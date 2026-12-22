@@ -177,6 +177,8 @@ Under **Changes Found in Screenshots**, similar changes are grouped together. Ea
 
 Expand a group to see its screenshots. Click a screenshot to open it in the comparison view with that change selected.
 
+In the comparison view, each change card has a bug icon. Click it to create an issue in your tracker for that change alone, with its description and a crop of the changed area. See [Report a Bug from SmartUI](/support/docs/smartui-report-bug/).
+
 <img loading="lazy" src={require('../assets/images/smart-visual-testing/ai-build-summary/change-groups.webp').default} alt="Change types list with Layout selected and an expanded change group showing the screenshots that share the change" width="768" height="333" className='doc_img'/>
 
 ---
@@ -304,6 +306,7 @@ For balances, limits and how to buy credits, see [Credits Management](/support/d
 
 - [Visual AI Agent](/support/docs/smartui-visual-ai/)
 - [Smart RCA (Root Cause Analysis)](/support/docs/smartui-root-cause-analysis/)
+- [Report a Bug from SmartUI](/support/docs/smartui-report-bug/)
 - [Smart Ignore](/support/docs/smartui-smartignore/)
 - [Project Settings](/support/docs/smartui-project-settings/)
 - [Approval Workflow Guide](/support/docs/smartui-approval-workflow-guide/)
