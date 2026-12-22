@@ -146,7 +146,7 @@ The KaneAI GitHub App lets anyone on your team test a pull request by writing a 
 
 The answer includes the test results, a link to the sealed evidence pack, a policy verdict, and two checks, `kane-cli / tests` and `kane-cli / policy`, that you can require before merge. The tests run on your own GitHub Actions runners, and with the GitHub App the repository stores no keys.
 
-<!-- screenshot: a pull request with an @KaneAI comment and KaneAI's result comment (scorecard, tests, evidence link, policy) -->
+<img loading="lazy" src={require('../assets/images/kaneai-github-app/pr-kaneai-result-comment.png').default} alt="KaneAI result comment on a pull request with test results, the likely cause and a blocked merge" className="doc_img"/>
 
 :::info Trigger word
 `@KaneAI` is the trigger word. `@kane` also works, and `@kane-cli` keeps working for workflows that were set up before `@KaneAI` was added. The `@KaneAI` trigger ships in version 1.1.0 of the kane-cli-pr GitHub Action.
@@ -225,7 +225,7 @@ The Integrations page lists the connected repositories with their setup status. 
 
 When the pull request checkout has no `.testmuai/assurance.json`, KaneAI writes one from this link before it runs. A committed `.testmuai/assurance.json` always wins over the link.
 
-<!-- screenshot: Integrations page repository table with Setup status, app.start, Link project and Open setup PR -->
+<img loading="lazy" src={require('../assets/images/kaneai-github-app/integrations-repositories.png').default} alt="Integrations page listing repositories with setup status, app.start, Test Manager project and Open setup PR" className="doc_img"/>
 
 ### Step 3: Review and Merge the Setup Pull Request
 
@@ -236,7 +236,7 @@ The KaneAI GitHub App opens a setup pull request in the repository. It adds:
 
 Before you merge, check that `app.start` builds and serves your app and that `app.url` is where it answers. Merge the pull request into the default branch, because KaneAI reads `.github/kane-cli.yml` and the policy files from the default branch only.
 
-<!-- screenshot: the setup pull request opened by the KaneAI GitHub App, showing the workflow and .github/kane-cli.yml -->
+<img loading="lazy" src={require('../assets/images/kaneai-github-app/setup-pull-request.png').default} alt="Setup pull request adding the KaneAI workflow and .github/kane-cli.yml" className="doc_img"/>
 
 #### How the Workflow Signs In Without Secrets
 
@@ -291,7 +291,7 @@ Open a pull request and post a new comment that starts with `@KaneAI`:
 
 KaneAI reacts with 👀, edits one working comment while it checks impact and runs the tests, then posts its answer and mentions you.
 
-<!-- screenshot: KaneAI's working comment with live progress on a pull request -->
+<img loading="lazy" src={require('../assets/images/kaneai-github-app/kaneai-working-comment.png').default} alt="KaneAI working comment showing live progress after an @KaneAI comment" className="doc_img"/>
 
 :::note
 A comment edited to add `@KaneAI` does not start a run, because GitHub sends no event for edits. Post a new comment instead.
@@ -426,7 +426,7 @@ Every run that executes tests produces a sealed evidence pack with the steps, sc
 
 The report step also publishes the Evidence Viewer, with the pack built in, to the pull request's **Artifacts** tab (a GitHub preview feature), so reviewers open it without downloading anything. This step is skipped when the upload would be over 9.5 MB. The result comment is posted first and gains a link to the viewer once it is published.
 
-<!-- screenshot: the Evidence Viewer opened from a KaneAI result comment -->
+<img loading="lazy" src={require('../assets/images/kaneai-github-app/evidence-viewer.png').default} alt="Evidence Viewer listing the tests that ran on a pull request with recordings" className="doc_img"/>
 
 ---
 
