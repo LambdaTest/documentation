@@ -23,7 +23,7 @@ canonical: https://www.testmuai.com/support/docs/embody-leases-controls/
 
 A TestMu Embody lease is one machine held by one account for a limited time, and each lease is one session on the dashboard. On a ready lease, the agent uses look, act and wait to read the screen, act on it and check the result.
 
-This page covers the life of a lease, the options you set when you create one, and the controls the agent uses on every machine. For an introduction to the product, see [TestMu Embody overview](/support/docs/embody-overview/). To run your first session, see [How to Start Your First TestMu Embody Session](/support/docs/embody-quickstart/). For rates and plan limits, see [Credits and plans](/support/docs/embody-credits-plans/).
+This page covers the life of a lease, the options you set when you create one, and the controls the agent uses on every machine. A cloud Chrome session is not a lease: the agent connects Playwright or Puppeteer to it and closes the browser to end it, so nothing on this page applies to it. See [How to run browser tasks in cloud Chrome](/support/docs/embody-cloud-browser/). For an introduction to the product, see [TestMu Embody overview](/support/docs/embody-overview/). To run your first session, see [How to Start Your First TestMu Embody Session](/support/docs/embody-quickstart/). For rates and plan limits, see [Credits and plans](/support/docs/embody-credits-plans/).
 
 ## Leases
 
@@ -96,11 +96,11 @@ The agent reads the screen, acts on it and checks the result. This loop is the s
 
 ### Look
 
-`look` returns a JPEG screenshot with a `screenshot_id`, its width, height and scale. The long edge is at most 1,024 px on phones and the Simulator, and 1,280 px on desktops. Set `max_edge` from 256 to 1,568 to change it. Where the machine has a UI tree (the Android emulator, real Android, Mac desktops, and some real iPhones), it also returns a compact numbered list of the interactive and labelled elements, each with a ref such as `@e1`.
+`look` returns a JPEG screenshot with a `screenshot_id`, its width, height and scale. The long edge is at most 1,024 px on phones and the Simulator, and 1,280 px on desktops. Set `max_edge` from 256 to 1,568 to change it. Where the machine has a UI tree (the Android emulator, real Android, Mac desktops, the iOS Simulator, and some real iPhones), it also returns a compact numbered list of the interactive and labelled elements, each with a ref such as `@e1`.
 
 - `tree: "full"` adds the whole element tree. `tree: "none"` returns only the image.
 - On a Mac, `region` zooms into part of the screen at full resolution to read small text.
-- `target: "simulator"` looks at the iOS Simulator inside a Mac lease.
+- `target: "simulator"` looks at the iOS Simulator inside a Mac lease and returns its screenshot and its own element list.
 - If the element list cannot be read, such as the iPhone home screen, the result carries `tree_error`. Target by x,y. On a real iPhone, taps, long presses and swipes are refused while the tree cannot be read (`BLOCKED_BY_POLICY` rule `unverified_target`). Open the app with `app_control launch`, look and retry.
 - Read `capabilities.tree` in the lease answer to know whether a machine has a tree.
 
@@ -118,7 +118,7 @@ Actions: `tap`, `double_tap`, `long_press`, `swipe`, `scroll`, `type`, `key`, `l
 
 A ref needs the `screenshot_id` of the look it came from. After the first step a ref may be stale, so use selectors for later steps or look again. Where there is an element list, `act` waits a moment for the screen to settle and returns what changed. Still verify with `look`.
 
-Some steps are not available on every machine. The emulator has no double tap or move, and its long press has a fixed length. On Mac desktops, swipe is a drag. Linux has no drag, and desktops have no long press or horizontal scroll. The Simulator has no scroll, so use swipe. An unsupported step fails with `UNSUPPORTED_ON_MACHINE`.
+Some steps are not available on every machine. Real phones and the Simulator take `double_tap`. The Android emulator has no double tap or move, and its long press has a fixed length. On Mac desktops, swipe is a drag. Linux has no drag, and desktops have no long press or horizontal scroll. The Simulator has no scroll, so use swipe. An unsupported step fails with `UNSUPPORTED_ON_MACHINE`.
 
 ### Wait
 
@@ -126,7 +126,7 @@ Some steps are not available on every machine. The emulator has no double tap or
 
 ### Other controls
 
-`device_control` covers `home`, `back` (Android), `volume_up` and `volume_down` (phones), `rotate` to portrait or landscape (phones and the emulator), accepting or dismissing an `alert`, and `open_url` in the Simulator. If an action answers `NOT_AVAILABLE`, do what `Next` says. For an alert on a real phone, look and tap the button.
+`device_control` covers `home`, `back` (Android), `volume_up` and `volume_down` (phones), `rotate` to portrait or landscape (phones and the emulator), and `open_url` in the Simulator. If an action answers `NOT_AVAILABLE` or `UNSUPPORTED_ON_MACHINE`, do what `Next` says. To accept or dismiss an alert, look and tap its button. To open a URL on a real phone, launch Safari or Chrome and type it in the address bar.
 
 `record` starts and stops a screen recording of a desktop, the Simulator (`view: "simulator"`), the Android emulator or a real phone. One recording runs at a time per lease, for up to an hour or until the lease ends. `stop` returns the link to the MP4, and `lease_get` lists recordings under `recordings`.
 

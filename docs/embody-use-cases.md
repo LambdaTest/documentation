@@ -2,7 +2,7 @@
 id: embody-use-cases
 title: What Can You Do With TestMu Embody?
 sidebar_label: Use Cases
-description: See what you can build, test and operate with TestMu Embody, which machine each use case needs, and which plan it needs.
+description: See what you can build, test and operate with TestMu Embody on a machine or in a cloud Chrome, which machine each use case needs, and which plan it needs.
 keywords:
   - testmu embody use cases
   - embody real device testing
@@ -13,6 +13,8 @@ keywords:
   - evaluate ai agent on android emulator
   - app store screenshots every language
   - embody credit examples
+  - browser automation use cases for ai agents
+  - web agent use cases
 url: https://www.testmuai.com/support/docs/embody-use-cases/
 site_name: TestMu AI
 slug: embody-use-cases/
@@ -21,7 +23,7 @@ canonical: https://www.testmuai.com/support/docs/embody-use-cases/
 
 # What Can You Do With TestMu Embody?
 
-TestMu Embody is not only a test runner. It gives your agent its own machine for as long as the work needs it: a macOS VM, a Linux desktop, an Android emulator, a real Android phone or a real iPhone. This page lists each use case with its machine and example cost.
+TestMu Embody is not only a test runner. It gives your agent its own machine for as long as the work needs it: a macOS VM, a Linux desktop, an Android emulator, a real Android phone or a real iPhone. For web tasks it gives the agent a cloud Chrome, with no machine to lease. This page lists each use case with its machine and example length.
 
 For an introduction to the product, see [TestMu Embody overview](/support/docs/embody-overview/). To run your first session, see [How to start your first TestMu Embody session](/support/docs/embody-quickstart/).
 
@@ -45,6 +47,8 @@ Use TestMu Embody whenever the work needs a device or a desktop that your own co
 | Check on real hardware | Uses real iPhones and Android phones for what a simulator or emulator cannot show | [Check a change on a real phone](/support/docs/embody-check-change-real-phone/) |
 | Do a task | Handles anything that needs a real phone or desktop: set up an environment, run a script on Linux, use an app | [Do a task inside an app](/support/docs/embody-app-tasks/) |
 | Test | Runs a flow, verifies the result and keeps evidence | [Test many devices at once](/support/docs/embody-many-devices/) |
+| Work on the web | Runs Playwright or Puppeteer scripts, checks a preview or localhost, sees a site from another country, or extracts data, in a cloud Chrome | [Run browser tasks in cloud Chrome](/support/docs/embody-cloud-browser/) |
+| Cross the web and the device | Does a step in a mobile app on a phone and checks the result on the web, or the other way round | [Chrome and a device together](/support/docs/embody-cloud-browser/#chrome-and-a-device-together) |
 
 ## Example Requests
 
@@ -72,11 +76,27 @@ Run this script on a Linux box and give me the output.
 Does our app's camera screen work on a real iPhone?
 ```
 
+```text
+Run our Playwright smoke tests on cloud Chrome and tell me what failed.
+```
+
+```text
+My app runs on localhost:3000 and my tunnel `dev` is running. Check the login page in cloud Chrome.
+```
+
+```text
+Open our pricing page as a visitor from the UK and compare it with the US page.
+```
+
+```text
+Check our signup page in cloud Chrome, then open it in Safari on a real iPhone and tell me what differs.
+```
+
 ## Watch a Session Live
 
 ---
 
-When a lease answer includes a `viewer_url`, the agent shares it with you. It is a view-only link to watch the session live, and it is valid for 1 hour.
+When a lease answer includes a `viewer_url`, the agent shares it with you. It is a view-only link to watch the session live, and it is valid for 1 hour. A cloud Chrome session has no live view: to watch a browser, the agent opens one on a Linux desktop or a Mac lease.
 
 ## Build
 
@@ -99,6 +119,27 @@ When a lease answer includes a `viewer_url`, the agent shares it with you. It is
 | [Reproduce a customer bug](/support/docs/embody-debug-device-logs/) | Real phone, exact model | 15 minutes | Free and up; the latest models need Builder |
 | [Explore an app and report what breaks](/support/docs/embody-check-change-real-phone/) | Real phone or emulator | 15 minutes on an emulator | Free and up |
 | [Run the tests you already have](/support/docs/embody-build-app/) | Mac, emulator or Linux | 30 minutes on an emulator | Free and up |
+
+## Browse
+
+---
+
+These use cases run in cloud Chrome, with no lease, on the Free plan and up. Each links to the prompt and the setting it needs.
+
+| Use case | Where it runs | Example | Plan |
+| --- | --- | --- | --- |
+| [Run the Playwright or Puppeteer scripts you already have](/support/docs/embody-cloud-browser/#test) | Cloud Chrome | A 5-minute smoke suite | Free and up |
+| [Check a preview deployment before merging](/support/docs/embody-cloud-browser/#test) | Cloud Chrome | 5 minutes | Free and up |
+| [Test a site on localhost or staging](/support/docs/embody-cloud-browser/#test-localhost-and-private-sites) | Cloud Chrome with your tunnel | 10 minutes | Free and up |
+| [Let a coding agent check its own web change](/support/docs/embody-cloud-browser/#test) | Cloud Chrome | 3 minutes a check | Free and up |
+| [Run checks in parallel](/support/docs/embody-cloud-browser/#test) | Cloud Chrome, one connection per task | 30 URLs, 5 at a time | Builder and up for 5 at a time |
+| [See a site from another country](/support/docs/embody-cloud-browser/#see-a-site-from-another-country) | Cloud Chrome with `geoLocation` | 5 minutes a country | Free and up |
+| [Research and extract data from websites](/support/docs/embody-cloud-browser/#web-tasks-for-agents) | Cloud Chrome | 10 minutes | Free and up |
+| [Fill in and submit a form](/support/docs/embody-cloud-browser/#web-tasks-for-agents) | Cloud Chrome | 5 minutes | Free and up |
+| [Evaluate a web agent](/support/docs/embody-cloud-browser/#web-tasks-for-agents) | Cloud Chrome, one fresh browser a run | 50 runs of 3 minutes | Free and up; more parallel sessions on paid plans |
+| [Check a page in Safari on a real iPhone](/support/docs/embody-check-change-real-phone/) | Real iPhone | 9 minutes | Free and up; the latest models need Builder |
+| [Check a web flow and its mobile app together](/support/docs/embody-cloud-browser/#chrome-and-a-device-together) | Cloud Chrome and a real phone | 10 minutes | Free and up, one after the other; Starter and up side by side |
+| [Watch and record a browser session](/support/docs/embody-record-session/) | A browser on a Linux desktop or Mac lease | 10 minutes | Free and up |
 
 ## Operate
 

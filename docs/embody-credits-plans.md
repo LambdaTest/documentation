@@ -15,6 +15,8 @@ keywords:
   - real device cost per minute
   - android emulator cost
   - ai agent machine pricing
+  - cloud chrome cost per minute
+  - cloud browser pricing for ai agents
 url: https://www.testmuai.com/support/docs/embody-credits-plans/
 site_name: TestMu AI
 slug: embody-credits-plans/
@@ -23,7 +25,7 @@ canonical: https://www.testmuai.com/support/docs/embody-credits-plans/
 
 # How Do Credits and Plans Work in TestMu Embody?
 
-TestMu Embody is paid in credits for every minute a machine is held, from ready to release, or a cloud browser session is open. One balance pays for every machine type and for browsers, and your plan sets your monthly credits, parallel sessions and longest session.
+TestMu Embody is paid in credits for every minute a machine is held, from ready to release, or a cloud Chrome session is connected. One balance pays for every machine type and for cloud Chrome, and your plan sets your monthly credits, parallel sessions and longest session.
 
 For an introduction to the product, see [TestMu Embody overview](/support/docs/embody-overview/). To run your first session, see [How to start your first TestMu Embody session](/support/docs/embody-quickstart/).
 
@@ -35,11 +37,25 @@ Plans, prices and limits on this page are not final and are subject to change. T
 
 ---
 
-TestMu Embody bills per minute in TestMu AI credits. Each machine type has its own rate, and 100 credits cost $1. For the current rates, see the [TestMu AI pricing page](https://www.testmuai.com/pricing/). An agent can read them with `guide {topic: "credits"}`.
+TestMu Embody bills per minute in TestMu AI credits. Each machine type has its own rate, and 100 credits cost $1.
+
+### What a minute costs
+
+| Machine | Credits a minute | Price a minute | Price an hour |
+| --- | --- | --- | --- |
+| Real phone | 8 | $0.08 | $4.80 |
+| Mac | 1 | $0.01 | $0.60 |
+| iOS Simulator | 1 | $0.01 | $0.60 |
+| Android emulator | 1 | $0.01 | $0.60 |
+| Linux desktop, 2 vCPUs and 4 GB | 0.2 | $0.002 | $0.12 |
+| Cloud Chrome on macOS | 0.8 | $0.008 | $0.48 |
+| Cloud Chrome on Linux | 0.08 | $0.0008 | $0.048 |
+
+These are the rates on the [TestMu Embody rate card](https://www.testmuai.com/embody/#rates), which is the source of truth if this table and the rate card differ. Network data is free.
 
 The meter starts when the machine is ready and stops when the lease ends. The charge is taken every 5 minutes. Setup is free: queue and boot time are not charged, and neither is the time a real phone spends recovering. Idle time is charged, so release the lease when you are done.
 
-A cloud browser session is billed at its own rate. It is for Playwright or Puppeteer tests that connect straight to a hosted browser without leasing a machine. Each connection is a separate session, and closing the browser ends it. A browser you open on a leased Mac or Linux desktop is charged at that machine's rate.
+A cloud Chrome session is billed at its own rate, for each minute the browser is connected, idle minutes included. Queue time is free. It is for Playwright or Puppeteer scripts that connect straight to a hosted Chrome without leasing a machine. Each connection is a separate session, and closing the browser ends it. A browser you open on a leased Mac or Linux desktop is charged at that machine's rate, not the cloud Chrome rate. See [How to run browser tasks in cloud Chrome](/support/docs/embody-cloud-browser/).
 
 ## Plans
 
@@ -54,6 +70,7 @@ A cloud browser session is billed at its own rate. It is for Playwright or Puppe
 | Real devices | Limited devices | Standard devices | All, latest included | All, latest included | All, plus private |
 | Macs | Older models | Older models | All, latest included | All, latest included | All, plus private |
 | Simulator, emulator, Linux | Yes | Yes | Yes | Yes | Yes |
+| Cloud Chrome on Linux or macOS | Yes | Yes | Yes | Yes | Yes |
 | Top-ups | No | Yes | Yes | Yes | Yes |
 | Payment | No card | Card | Card | Card | Invoice |
 
@@ -61,7 +78,7 @@ A new account starts on the Free plan with credits included, and no card is need
 
 An account holds one TestMu Embody plan at a time. Top-ups cost $1 for 100 credits. Plan credits are used before top-up credits.
 
-A cloud browser session counts toward your parallel sessions, the same as a leased machine.
+A cloud Chrome session counts toward your parallel sessions, the same as a leased machine. Over the limit, a new lease fails with `CONCURRENCY_LIMIT_REACHED` and a new cloud Chrome connection gets HTTP 429. A cloud Chrome session also cannot outlive your plan's longest session.
 
 The longest session depends on the account. A Free account's lease lasts at most 30 minutes from ready, and that includes the default time to live. Builder allows 4 hours and Team allows 6 hours. A `ttl_seconds` above the account's maximum fails with `INVALID_ARGUMENT`, and `lease_extend` stops at the maximum. For the lease limits, see [What errors and limits does TestMu Embody have?](/support/docs/embody-errors-limits/)
 
@@ -70,6 +87,7 @@ The longest session depends on the account. A Free account's lease lasts at most
 ---
 
 - `lease_create` and `lease_extend` fail with `INSUFFICIENT_CREDITS` at 0 credits or fewer.
+- A new cloud Chrome connection is refused (HTTP 402), and a running cloud Chrome session is ended.
 - When credits run out during a lease, the lease ends at once with the release reason `credits_exhausted`. Machine calls on it, such as `look`, `act` and `exec`, then fail with `INSUFFICIENT_CREDITS`.
 - Add credits, then call `lease_create` again with a new `idempotency_key` (or none).
 - `BILLING_UNAVAILABLE` means billing could not be reached. Retry in a few seconds. A lease that ends with `billing_unavailable` ended before it was ready and was not charged. Lease again in a few seconds. If it ends that way again, try another template or tell the person.
