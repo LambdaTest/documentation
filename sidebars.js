@@ -1464,9 +1464,14 @@ module.exports = {
       },
 
       {
-        type: "doc",
-        label: "GitHub App Integration",
-        id: "github-app-integration",
+        type: "category",
+        collapsed: true,
+        label: "TestMu AI Cloud GitHub App",
+        items: [
+          { type: "doc", id: "github-app-integration", label: "Get Started" },
+          "github-app-configuration",
+          "github-app-security",
+        ],
       },
       // {
       //   type: "category",
