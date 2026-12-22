@@ -8,7 +8,7 @@ keywords:
   - talkback automation
   - voiceover automation
   - screen reader report
-  - accessibilityOptions screenReader
+  - accessibilityOptions screenReaderAutomation
   - lambda_executor screenReader
   - appium accessibility testing
   - real devices
@@ -60,7 +60,7 @@ Use Screen Reader Automation when your team already runs Appium tests against <B
 | **Device type** | Real devices only (`isRealMobile: true`). Emulators and simulators are rejected at session creation. |
 | **App type** | Native Android and iOS apps. |
 | **Framework** | Appium, with any language binding. |
-| **Master capability** | `accessibility: true`. Screen reader keys are ignored without it. |
+| **Master capability** | `accessibility: true`. A session that enables a screen reader key without it is rejected. |
 | **Output** | Spoken output is captured as **text**. No audio is recorded. |
 
 :::note Enablement Required

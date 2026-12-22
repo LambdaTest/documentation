@@ -2,9 +2,10 @@
 id: accessibility-screen-reader-automation-auto-report
 title: "Screen Reader Automation: Auto Report"
 sidebar_label: Auto Report
-description: "Auto-generate a Screen Reader Report from your Appium tests on TestMu AI real devices: the screenReader capabilities, Standard and Linear coverage modes, the seven screen reader checks, and where to find the report."
+description: "Auto-generate a Screen Reader Report from your Appium tests on TestMu AI real devices: the screenReaderAutomation capabilities, Standard and Linear coverage modes, the seven screen reader checks, and where to find the report."
 keywords:
   - screen reader report
+  - screenReaderAutomation capability
   - autoReport capability
   - linearNavigation
   - linearNavigationTimeout
@@ -28,7 +29,7 @@ import RealDeviceTag from '../src/component/realDevice';
 
 <RealDeviceTag value="Real Device" />
 
-Auto Report generates a **Screen Reader Report** for an Appium session with no change to your test code. You add a `screenReader` block to your capabilities, <BrandName /> turns on TalkBack or VoiceOver on the allocated real device, and as your test moves through the app every stable screen is traversed with the screen reader. The report records the focus order, the text spoken for each element, and the result of seven screen reader checks.
+Auto Report generates a **Screen Reader Report** for an Appium session with no change to your test code. You add a `screenReaderAutomation` block to your capabilities, <BrandName /> turns on TalkBack or VoiceOver on the allocated real device, and as your test moves through the app every stable screen is traversed with the screen reader. The report records the focus order, the text spoken for each element, and the result of seven screen reader checks.
 
 ## When to use this
 
@@ -47,13 +48,14 @@ All keys sit inside `LT:Options`, alongside the existing accessibility capabilit
 | Capability | Path | Type | Default | Description |
 |---|---|---|---|---|
 | `accessibility` | `LT:Options.accessibility` | boolean | `false` | Master switch. Must be `true` for any screen reader key to take effect. |
-| `screenReader` | `LT:Options.accessibilityOptions.screenReader` | object | – | Screen Reader Automation block. |
-| `autoReport` | `…screenReader.autoReport` | boolean | `false` | Generates the Screen Reader Report for the session. |
-| `linearNavigation` | `…screenReader.linearNavigation` | boolean | `false` | `false` runs **Standard mode** (viewport only). `true` runs **Linear mode** (full traversal, including scrollable content). See [Coverage modes](#coverage-modes). |
-| `linearNavigationTimeout` | `…screenReader.linearNavigationTimeout` | integer (ms) | `300000` | Maximum active traversal time per screen in Linear mode. Accepted range is 300000 to 480000. See [Linear navigation timeout](#linear-navigation-timeout). |
+| `screenReaderAutomation` | `LT:Options.accessibilityOptions.screenReaderAutomation` | object | – | Screen Reader Automation block. |
+| `autoReport` | `…screenReaderAutomation.autoReport` | boolean | `false` | Generates the Screen Reader Report for the session. |
+| `linearNavigation` | `…screenReaderAutomation.linearNavigation` | boolean | `false` | `false` runs **Standard mode** (viewport only). `true` runs **Linear mode** (full traversal, including scrollable content). See [Coverage modes](#coverage-modes). |
+| `linearNavigationTimeout` | `…screenReaderAutomation.linearNavigationTimeout` | integer (ms) | `420000` | Maximum active traversal time per screen in Linear mode. Cannot exceed 420000. See [Linear navigation timeout](#linear-navigation-timeout). |
 
 :::warning
-The `screenReader` block is honoured only when `accessibility` is `true`. If `accessibility` is absent or `false`, the block is ignored and a warning is written to the session logs: *"screenReader ignored — accessibility capability is not enabled."* No report is generated.
+- The block must be named `screenReaderAutomation`. Any other key under `accessibilityOptions`, such as `screenReader`, is ignored without an error and no report is generated.
+- `accessibility` must be `true`. If a screen reader key is enabled while `accessibility` is absent or `false`, the session is rejected with *"accessibility capability is required for accessibilityOptions to work"*.
 :::
 
 ## Example: enabling the report
@@ -74,10 +76,10 @@ Enable accessibility, generate the report, and use Linear mode with the default 
     //highlight-start
     "accessibility": true,
     "accessibilityOptions": {
-      "screenReader": {
+      "screenReaderAutomation": {
         "autoReport": true,
         "linearNavigation": true,
-        "linearNavigationTimeout": 300000
+        "linearNavigationTimeout": 420000
       }
     }
     //highlight-end
@@ -89,13 +91,13 @@ Enable accessibility, generate the report, and use Linear mode with the default 
   <TabItem value="java" label="Java">
 
 ```java
-Map<String, Object> screenReader = new HashMap<>();
-screenReader.put("autoReport", true);
-screenReader.put("linearNavigation", true);
-screenReader.put("linearNavigationTimeout", 300000);
+Map<String, Object> screenReaderAutomation = new HashMap<>();
+screenReaderAutomation.put("autoReport", true);
+screenReaderAutomation.put("linearNavigation", true);
+screenReaderAutomation.put("linearNavigationTimeout", 420000);
 
 Map<String, Object> accessibilityOptions = new HashMap<>();
-accessibilityOptions.put("screenReader", screenReader);
+accessibilityOptions.put("screenReaderAutomation", screenReaderAutomation);
 
 ltOptions.put("isRealMobile", true);
 //highlight-start
@@ -119,10 +121,10 @@ lt_options = {
     #highlight-start
     "accessibility": True,
     "accessibilityOptions": {
-        "screenReader": {
+        "screenReaderAutomation": {
             "autoReport": True,
             "linearNavigation": True,
-            "linearNavigationTimeout": 300000,
+            "linearNavigationTimeout": 420000,
         }
     },
     #highlight-end
@@ -143,10 +145,10 @@ const capabilities = {
     //highlight-start
     accessibility: true,
     accessibilityOptions: {
-      screenReader: {
+      screenReaderAutomation: {
         autoReport: true,
         linearNavigation: true,
-        linearNavigationTimeout: 300000,
+        linearNavigationTimeout: 420000,
       },
     },
     //highlight-end
@@ -160,10 +162,10 @@ const capabilities = {
 ```yaml
 accessibility: true
 accessibilityOptions:
-  screenReader:
+  screenReaderAutomation:
     autoReport: true
     linearNavigation: true
-    linearNavigationTimeout: 300000
+    linearNavigationTimeout: 420000
 ```
 
   </TabItem>
@@ -196,12 +198,12 @@ Linear mode detects repeating traversal loops, for example infinite scroll or a 
 
 | | Value |
 |---|---|
-| **Default** | 300000 ms (5 minutes) |
-| **Minimum** | 300000 ms (5 minutes) |
-| **Maximum** | 480000 ms (8 minutes) |
+| **Default** | 420000 ms (7 minutes) |
+| **Maximum** | 420000 ms (7 minutes) |
 
-- The timeout is distributed linearly across the scroll views on a screen: **Timeout per scroll view = `linearNavigationTimeout` / (number of scroll views × 2)**. For example, with the default 300000 ms and three scroll views, each scroll view gets 50000 ms. A long scroll view can reach its share before its content is exhausted, which is why a screen can be only partly traversed.
-- A value below the minimum is raised to the minimum, and a value above the maximum is lowered to the maximum. A warning is written to the session logs in both cases. The session does **not** fail on an out-of-range value.
+- The timeout is distributed linearly across the scroll views on a screen: **Timeout per scroll view = `linearNavigationTimeout` / (number of scroll views × 2)**. For example, with the default 420000 ms and three scroll views, each scroll view gets 70000 ms. A long scroll view can reach its share before its content is exhausted, which is why a screen can be only partly traversed.
+- Omit the key, or set it to `0`, to use the default. Set a lower value to shorten the traversal of each screen.
+- A negative value, or a value above the maximum, is rejected and the session does **not** start.
 - The timeout covers traversal only. Snapshot capture, element analysis and report assembly can extend the total session time beyond it.
 - If a screen hits the timeout, the report is still generated from what was captured. It is marked **partial**, shows the screen and element index where traversal stopped, and carries a banner explaining how to extend coverage.
 
@@ -254,10 +256,12 @@ Screen Reader Automation and the App Accessibility rule scan (the `lambda-access
 
 | Symptom | What to check |
 |---|---|
-| No Screen Reader Report for the session | `accessibility` must be `true` in the same `LT:Options` block as `accessibilityOptions.screenReader`. Look for the *"screenReader ignored"* warning in the session logs. Confirm the feature is enabled for your organization. |
+| No Screen Reader Report for the session | `accessibility` must be `true` in the same `LT:Options` block as `accessibilityOptions.screenReaderAutomation`, with `autoReport: true` inside it. Check the block is not named `screenReader`, which is ignored. Confirm the feature is enabled for your organization. |
 | Session fails with *"Screen Reader Automation is supported on Android and iOS real devices only."* | The capabilities requested an emulator or simulator. Set `isRealMobile: true` and choose a real device. |
 | Session fails with *"Screen Reader Automation requires Android 11+ / iOS 15+."* | Pick a device on a supported OS version. The message names the OS and version that was selected. |
-| Report is marked partial | A screen hit `linearNavigationTimeout`. Raise the timeout, up to 480000 ms, or split a very long screen across test steps. |
+| Session is rejected with *"accessibility capability is required for accessibilityOptions to work"* | Set `accessibility: true` in the same `LT:Options` block. |
+| Session is rejected with *"accessibilityOptions.screenReaderAutomation.linearNavigationTimeout capability is expected to be in the range of 0 - 420000"* | Lower `linearNavigationTimeout` to 420000 or less, or omit it to use the default. |
+| Report is marked partial | A screen hit `linearNavigationTimeout`. If you set a lower value, raise it, up to 420000 ms, or split a very long screen across test steps. |
 | Fewer screens in the report than the test visits | Screens that look identical to one already captured are skipped. Check the test actually reaches a visually different screen, and that waits let the screen settle before the next command. |
 | Same screen appears twice with different content | The screen changed between captures, for example a spinner resolved late. Add an explicit wait before the command that leaves the screen. |
 
