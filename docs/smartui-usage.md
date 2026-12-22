@@ -90,9 +90,9 @@ Use it to answer questions like: How much of our plan is left this month? When d
 - Or select the **Usage** figure in the SmartUI header, then **See Usage**. The figure also shows the screenshots and PDF pages used, and the date your plan started.
 - When a build is refused because the limit is reached, the error message ends with **View usage** and the address of this page.
 
-<img loading="lazy" src={require('../assets/images/smart-visual-testing/usage/usage-header-popover.png').default} alt="SmartUI header Usage figure opened, showing screenshots and PDF pages used, the plan start date, and the See Usage and See Plans links" width="500" height="330" style={{width: '330px'}} className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/smart-visual-testing/usage/usage-header-popover.webp').default} alt="SmartUI header Usage figure opened, showing screenshots and PDF pages used, the plan start date, and the See Usage and See Plans links" width="500" height="330" style={{width: '330px'}} className="doc_img"/>
 
-<img loading="lazy" src={require('../assets/images/smart-visual-testing/usage/usage-overview.png').default} alt="SmartUI Usage page showing the Billing period card with plan limit, used and available, and the Daily usage chart for the last 7 days" width="1512" height="786" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/smart-visual-testing/usage/usage-overview.webp').default} alt="SmartUI Usage page showing the Billing period card with plan limit, used and available, and the Daily usage chart for the last 7 days" width="1512" height="786" className="doc_img"/>
 
 ## Your billing period
 
@@ -137,9 +137,9 @@ The chart shows how much your organization used over the dates you choose.
 - **Today** is counted live and updates as builds run.
 - **All dates are in UTC.** A day runs from 00:00 to 23:59 UTC, whatever your time zone.
 
-<img loading="lazy" src={require('../assets/images/smart-visual-testing/usage/usage-date-picker.png').default} alt="Usage page date picker open with the Last 7 Days, Last 14 Days, Last 30 Days, Last 90 Days and Last 1 Year presets and a two month calendar" width="1512" height="786" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/smart-visual-testing/usage/usage-date-picker.webp').default} alt="Usage page date picker open with the Last 7 Days, Last 14 Days, Last 30 Days, Last 90 Days and Last 1 Year presets and a two month calendar" width="1512" height="786" className="doc_img"/>
 
-<img loading="lazy" src={require('../assets/images/smart-visual-testing/usage/usage-last-year.png').default} alt="Usage page showing Monthly usage for the last year with one bar per month" width="1512" height="786" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/smart-visual-testing/usage/usage-last-year.webp').default} alt="Usage page showing Monthly usage for the last year with one bar per month" width="1512" height="786" className="doc_img"/>
 
 ## Export usage as CSV
 
@@ -175,7 +175,7 @@ You can close a banner. It comes back when the level changes (from almost reache
 
 On the **Usage** page, the **Billing period** card shows the same warning with the reset date, for example "New screenshot builds are blocked until the plan resets on Jan 7."
 
-<img loading="lazy" src={require('../assets/images/smart-visual-testing/usage/usage-limit-reached.png').default} alt="Usage page at the limit: red Usage figure in the header, Limit reached banner saying new builds and hooks sessions are blocked until the plan resets, Used 105% of plan and Available 0" width="1512" height="786" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/smart-visual-testing/usage/usage-limit-reached.webp').default} alt="Usage page at the limit: red Usage figure in the header, Limit reached banner saying new builds and hooks sessions are blocked until the plan resets, Used 105% of plan and Available 0" width="1512" height="786" className="doc_img"/>
 
 ## When you reach your limit
 
