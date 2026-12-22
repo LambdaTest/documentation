@@ -1017,9 +1017,7 @@
   "why-we-need-kane-ai"
  ],
  "https://kaneai.lambdatest.com/allocate-kane": [
-  "github-app-configuration",
-  "github-app-integration",
-  "github-app-security"
+  "github-app-integration"
  ],
  "https://kaneai.lambdatest.com/kane-cli": [
   "browser-cloud-kane-cli"
