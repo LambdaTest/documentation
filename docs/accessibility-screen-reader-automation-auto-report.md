@@ -2,7 +2,7 @@
 id: accessibility-screen-reader-automation-auto-report
 title: "Screen Reader Automation: Auto Report"
 sidebar_label: Auto Report
-description: "Auto-generate a Screen Reader Report from your Appium tests on TestMu AI real devices: the screenReader capabilities, Standard and Linear coverage modes, the seven screen reader checks, and where to find the report."
+description: "Auto-generate a Screen Reader Report from your Appium tests on TestMu AI real devices: the screenReaderAutomation capabilities, Standard and Linear coverage modes, the seven screen reader checks, and where to find the report."
 keywords:
   - screen reader report
   - autoReport capability
@@ -28,7 +28,7 @@ import RealDeviceTag from '../src/component/realDevice';
 
 <RealDeviceTag value="Real Device" />
 
-Auto Report generates a **Screen Reader Report** for an Appium session with no change to your test code. You add a `screenReader` block to your capabilities, <BrandName /> turns on TalkBack or VoiceOver on the allocated real device, and as your test moves through the app every stable screen is traversed with the screen reader. The report records the focus order, the text spoken for each element, and the result of seven screen reader checks.
+Auto Report generates a **Screen Reader Report** for an Appium session with no change to your test code. You add a `screenReaderAutomation` block to your capabilities, <BrandName /> turns on TalkBack or VoiceOver on the allocated real device, and as your test moves through the app every stable screen is traversed with the screen reader. The report records the focus order, the text spoken for each element, and the result of seven screen reader checks.
 
 ## When to use this
 
@@ -47,13 +47,13 @@ All keys sit inside `LT:Options`, alongside the existing accessibility capabilit
 | Capability | Path | Type | Default | Description |
 |---|---|---|---|---|
 | `accessibility` | `LT:Options.accessibility` | boolean | `false` | Master switch. Must be `true` for any screen reader key to take effect. |
-| `screenReader` | `LT:Options.accessibilityOptions.screenReader` | object | – | Screen Reader Automation block. |
-| `autoReport` | `…screenReader.autoReport` | boolean | `false` | Generates the Screen Reader Report for the session. |
-| `linearNavigation` | `…screenReader.linearNavigation` | boolean | `false` | `false` runs **Standard mode** (viewport only). `true` runs **Linear mode** (full traversal, including scrollable content). See [Coverage modes](#coverage-modes). |
-| `linearNavigationTimeout` | `…screenReader.linearNavigationTimeout` | integer (ms) | `300000` | Maximum active traversal time per screen in Linear mode. Accepted range is 300000 to 480000. See [Linear navigation timeout](#linear-navigation-timeout). |
+| `screenReaderAutomation` | `LT:Options.accessibilityOptions.screenReaderAutomation` | object | – | Screen Reader Automation block. |
+| `autoReport` | `…screenReaderAutomation.autoReport` | boolean | `false` | Generates the Screen Reader Report for the session. |
+| `linearNavigation` | `…screenReaderAutomation.linearNavigation` | boolean | `false` | `false` runs **Standard mode** (viewport only). `true` runs **Linear mode** (full traversal, including scrollable content). See [Coverage modes](#coverage-modes). |
+| `linearNavigationTimeout` | `…screenReaderAutomation.linearNavigationTimeout` | integer (ms) | `300000` | Maximum active traversal time per screen in Linear mode. Accepted range is 300000 to 480000. See [Linear navigation timeout](#linear-navigation-timeout). |
 
 :::warning
-The `screenReader` block is honoured only when `accessibility` is `true`. If `accessibility` is absent or `false`, the block is ignored and a warning is written to the session logs: *"screenReader ignored — accessibility capability is not enabled."* No report is generated.
+The `screenReaderAutomation` block is honoured only when `accessibility` is `true`. If `accessibility` is absent or `false`, the block is ignored and a warning is written to the session logs: *"screenReader ignored — accessibility capability is not enabled."* No report is generated.
 :::
 
 ## Example: enabling the report
@@ -74,7 +74,7 @@ Enable accessibility, generate the report, and use Linear mode with the default 
     //highlight-start
     "accessibility": true,
     "accessibilityOptions": {
-      "screenReader": {
+      "screenReaderAutomation": {
         "autoReport": true,
         "linearNavigation": true,
         "linearNavigationTimeout": 300000
@@ -89,13 +89,13 @@ Enable accessibility, generate the report, and use Linear mode with the default 
   <TabItem value="java" label="Java">
 
 ```java
-Map<String, Object> screenReader = new HashMap<>();
-screenReader.put("autoReport", true);
-screenReader.put("linearNavigation", true);
-screenReader.put("linearNavigationTimeout", 300000);
+Map<String, Object> screenReaderAutomation = new HashMap<>();
+screenReaderAutomation.put("autoReport", true);
+screenReaderAutomation.put("linearNavigation", true);
+screenReaderAutomation.put("linearNavigationTimeout", 300000);
 
 Map<String, Object> accessibilityOptions = new HashMap<>();
-accessibilityOptions.put("screenReader", screenReader);
+accessibilityOptions.put("screenReaderAutomation", screenReaderAutomation);
 
 ltOptions.put("isRealMobile", true);
 //highlight-start
@@ -119,7 +119,7 @@ lt_options = {
     #highlight-start
     "accessibility": True,
     "accessibilityOptions": {
-        "screenReader": {
+        "screenReaderAutomation": {
             "autoReport": True,
             "linearNavigation": True,
             "linearNavigationTimeout": 300000,
@@ -143,7 +143,7 @@ const capabilities = {
     //highlight-start
     accessibility: true,
     accessibilityOptions: {
-      screenReader: {
+      screenReaderAutomation: {
         autoReport: true,
         linearNavigation: true,
         linearNavigationTimeout: 300000,
@@ -160,7 +160,7 @@ const capabilities = {
 ```yaml
 accessibility: true
 accessibilityOptions:
-  screenReader:
+  screenReaderAutomation:
     autoReport: true
     linearNavigation: true
     linearNavigationTimeout: 300000
@@ -254,7 +254,7 @@ Screen Reader Automation and the App Accessibility rule scan (the `lambda-access
 
 | Symptom | What to check |
 |---|---|
-| No Screen Reader Report for the session | `accessibility` must be `true` in the same `LT:Options` block as `accessibilityOptions.screenReader`. Look for the *"screenReader ignored"* warning in the session logs. Confirm the feature is enabled for your organization. |
+| No Screen Reader Report for the session | `accessibility` must be `true` in the same `LT:Options` block as `accessibilityOptions.screenReaderAutomation`. Look for the *"screenReader ignored"* warning in the session logs. Confirm the feature is enabled for your organization. |
 | Session fails with *"Screen Reader Automation is supported on Android and iOS real devices only."* | The capabilities requested an emulator or simulator. Set `isRealMobile: true` and choose a real device. |
 | Session fails with *"Screen Reader Automation requires Android 11+ / iOS 15+."* | Pick a device on a supported OS version. The message names the OS and version that was selected. |
 | Report is marked partial | A screen hit `linearNavigationTimeout`. Raise the timeout, up to 480000 ms, or split a very long screen across test steps. |
