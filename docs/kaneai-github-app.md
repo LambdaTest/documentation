@@ -147,8 +147,8 @@ You need:
 - **A Test Manager project with designed tests** for your app, with the tests committed to the repository in `.testmuai/tests/`. See [Designing tests from use cases](/support/docs/kane-cli-assurance-design/).
 - **The command that builds and starts your app** on Linux, for example `npm ci && npm run build && npm start`.
 
-:::note Availability
-The app isn't available for EU accounts yet. Pull requests from forks aren't supported.
+:::note
+Pull requests from forks aren't supported.
 :::
 
 ---
