@@ -35,7 +35,19 @@ Plans, prices and limits on this page are not final and are subject to change. T
 
 ---
 
-TestMu Embody bills per minute in TestMu AI credits. Each machine type has its own rate, and 100 credits cost $1. For the current rates, see the [TestMu AI pricing page](https://www.testmuai.com/pricing/). An agent can read them with `guide {topic: "credits"}`.
+TestMu Embody bills per minute in TestMu AI credits. Each machine type has its own rate, and 100 credits cost $1. An agent can read them with `guide {topic: "credits"}`.
+
+| Machine | Credits a minute | Credits an hour | Dollars an hour |
+| --- | --- | --- | --- |
+| Mac | 1 | 60 | $0.60 |
+| iOS Simulator | 1 | 60 | $0.60 |
+| Android emulator | 1 | 60 | $0.60 |
+| Real device | 8 | 480 | $4.80 |
+| Linux desktop, 2 vCPU and 4 GB | 0.2 | 12 | $0.12 |
+| Cloud browser on macOS | 0.8 | 48 | $0.48 |
+| Cloud browser on Linux | 0.08 | 4.8 | $0.048 |
+
+A real device has one rate. Its tier decides only which plans include it: the newest models are on Builder and Team. For example, a 20-minute session on an Android emulator costs 20 credits, which is $0.20. The same rates are on the [TestMu Embody page](https://www.testmuai.com/embody/).
 
 The meter starts when the machine is ready and stops when the lease ends. The charge is taken every 5 minutes. Setup is free: queue and boot time are not charged, and neither is the time a real phone spends recovering. Idle time is charged, so release the lease when you are done.
 
@@ -54,6 +66,7 @@ A cloud browser session is billed at its own rate. It is for Playwright or Puppe
 | Real devices | Limited devices | Standard devices | All, latest included | All, latest included | All, plus private |
 | Macs | Older models | Older models | All, latest included | All, latest included | All, plus private |
 | Simulator, emulator, Linux | Yes | Yes | Yes | Yes | Yes |
+| Cloud browser, Linux or macOS | Yes | Yes | Yes | Yes | Yes |
 | Top-ups | No | Yes | Yes | Yes | Yes |
 | Payment | No card | Card | Card | Card | Invoice |
 

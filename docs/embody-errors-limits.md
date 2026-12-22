@@ -40,6 +40,7 @@ A failed call returns `CODE: message`, then `Next: <the call to make>`. Some err
 | --- | --- | --- |
 | `UNAUTHORIZED` or HTTP 401 | Sign-in is missing or expired, or the username and access key are wrong | Sign in again (in Claude Code, run `/mcp`, pick `embody` and choose Authenticate), or check the username and access key |
 | HTTP 403 "carries no LambdaTest access key" | The sign-in has no access key | Sign in again at accounts.lambdatest.com, or use Basic auth |
+| HTTP 403 `GUEST_READ_ONLY` | Your role in the organization is Guest. Guests can view sessions but cannot start machines or cloud Chrome (403 GUEST_READ_ONLY). A free trial owns its own new organization, so it is not affected | Ask an organization admin for a role that can start sessions |
 | HTTP 503 "Sign-in check is temporarily unavailable" | The sign-in check is down for a moment | Retry after 5 seconds. Do not sign in again |
 | `NETWORK`, `UNAVAILABLE`, `AUTH_UNAVAILABLE` | TestMu Embody is unavailable right now | Try again in a few minutes |
 
@@ -58,6 +59,17 @@ A failed call returns `CODE: message`, then `Next: <the call to make>`. Some err
 | `DEVICE_NOT_FOUND`, `NOT_IN_PLAN`, `DEVICE_OFFLINE` | No phone of that device and OS is in your plan or online now | Call `lease_create` with a pair from `Candidates` |
 | `RELEASE_UNCONFIRMED` | The release got no answer and the lease may still run | Call `lease_release {lease_id}` again |
 | `CONFLICT` | The machine refused the call in its current state | Read the message |
+
+### Cloud browser
+
+A cloud browser connection that is refused fails at the WebSocket handshake with an HTTP status.
+
+| Status | What it means | What to do |
+| --- | --- | --- |
+| HTTP 403 | Your plan does not include the cloud browser | Tell the person. The free trial can open a cloud browser |
+| HTTP 404 | The cloud browser is not available for this account or region | Tell the person. Do not retry |
+| HTTP 429 | The account is at its limit of sessions at once. Cloud browser sessions and leases share it | Close a browser or release a lease you no longer need, then connect again |
+| The connection waits, then times out | Every warm browser is in use, so the connection is queued | Connect with a timeout of about 120 seconds. The queue waits up to `queueTimeout` (default 600 seconds), and queue time is not charged |
 
 ### Arguments and machine support
 
@@ -172,7 +184,8 @@ A ready lease with no machine call (`look`, `act`, `exec` and so on) for `idle_t
 | Recording | 1 hour at most, one at a time per lease | Desktops, the Simulator, the Android emulator and real phones |
 | Live view link | `viewer_url` is valid for 1 hour | View-only |
 | Request body | 20 MB at most | On the hosted server |
-| Parallel sessions | 1, 2, 5 or 20 | Free, Starter, Builder, Team. Cloud browser sessions count too |
+| Parallel sessions | 1, 2, 5 or 20 | Free, Starter, Builder, Team. Cloud browser sessions count too. Over the limit, `lease_create` fails with `CONCURRENCY_LIMIT_REACHED` and a cloud browser connection gets HTTP 429 |
+| Cloud browser queue | Up to 10 minutes | When no warm browser is free, the connection waits up to `queueTimeout` (default 600 seconds). Queue time is not charged |
 
 ### Network
 
