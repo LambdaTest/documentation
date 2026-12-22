@@ -353,6 +353,8 @@ Below are the currently supported features and how they consume credits.
 
 <BrandName /> **SmartUI Visual AI** simulates human perception for visual regression. Rather than flagging every pixel change, it highlights **meaningful, human‑relevant** differences between baseline and new screenshots. [Learn more](/support/docs/smartui-visual-ai/).
 
+Credits pay for the AI analysis only. The screenshots themselves count toward your SmartUI plan, which is a separate allowance. See [SmartUI Usage and Plan Limits](/support/docs/smartui-usage/).
+
 #### How credits are consumed?
 
 **Small / Normal Screenshot**

@@ -1697,6 +1697,40 @@ Documented for `@lambdatest/smartui-cli` **v4.1.81**. The [Snapshot Errors](#sma
 | **What happened** | The PDFs could not be uploaded. The reason is printed just above the message. |
 | **What to do** | Fix the problem it names, then run the upload again. See [Upload PDFs via CLI](/support/docs/smartui-pdf-cli-upload/). |
 
+#### SmartUI screenshot limit reached {#screenshot-limit-reached}
+
+| Field | Value |
+|-------|-------|
+| **Message** | `SmartUI screenshot limit of <N> reached for your organization. Your plan will reset on <date> (UTC). Don't let your tests wait: upgrade now or contact support@lambdatest.com. View usage: <link>` |
+| **What happened** | Your organization has used its whole SmartUI plan for the current billing period, so new builds are refused. On a combined plan, PDF pages count toward the same limit. |
+| **What to do** | Open the link to see your usage and reset date. Wait for the reset, upgrade your plan, or contact support. See [Usage and Plan Limits](/support/docs/smartui-usage/). |
+| **Also seen as** | `Unable to create build : SmartUI screenshot limit …` (CLI) · `invalid smartui project: SmartUI screenshot limit …` (Lambda Hooks) |
+
+#### SmartUI PDF screenshot limit reached {#pdf-limit-reached}
+
+| Field | Value |
+|-------|-------|
+| **Message** | `SmartUI PDF screenshot limit of <N> reached for your organization. …` |
+| **What happened** | Your plan has a separate PDF limit and your organization has used all of it for the current billing period. Screenshot builds still work. |
+| **What to do** | Wait for the reset date in the message, upgrade your plan, or contact support. See [Usage and Plan Limits](/support/docs/smartui-usage/). |
+
+#### SmartUI PDF Plan is not enabled {#pdf-plan-not-enabled}
+
+| Field | Value |
+|-------|-------|
+| **Message** | `SmartUI PDF Plan is not enabled for your account, please contact support@lambdatest.com` |
+| **What happened** | Your plan has a screenshot limit but no PDF limit, so PDF uploads are refused. |
+| **What to do** | Contact support to add PDF testing to your plan. |
+
+#### SmartUI Plan is not enabled or missing {#plan-not-enabled}
+
+| Field | Value |
+|-------|-------|
+| **Message** | `SmartUI Plan is not enabled for your account, please contact support@lambdatest.com` |
+| **What happened** | Your organization has no active SmartUI plan, or its plan details could not be found. |
+| **What to do** | Contact support. |
+| **Also seen as** | `SmartUI Plan Keys are missing for your account, …` |
+
 #### Project ID not found to fetch PDF results {#pdf-project-id}
 
 | Field | Value |
