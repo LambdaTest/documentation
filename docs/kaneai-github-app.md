@@ -3,7 +3,7 @@ id: github-app-integration
 title: kane-cli on GitHub Pull Requests
 hide_title: true
 sidebar_label: kane-cli on GitHub Pull Requests
-description: Connect GitHub with the Kane GitHub App, merge one setup pull request, and comment @kane-cli on a pull request to run your team's existing tests on the PR's own build in Chrome, with results, evidence and merge checks in GitHub.
+description: Connect GitHub with the TestMu AI Cloud GitHub App, merge one setup pull request, and comment @kane-cli on a pull request to run your team's existing tests on the PR's own build in Chrome, with results, evidence and merge checks in GitHub.
 keywords:
   - github app
   - kane github app
@@ -37,7 +37,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/github-app-integration/"
     },
     "headline": "kane-cli on GitHub Pull Requests",
-    "description": "Connect GitHub with the Kane GitHub App, merge one setup pull request, and comment @kane-cli on a pull request to run your team's existing tests on the PR's own build in Chrome, with results, evidence and merge checks in GitHub.",
+    "description": "Connect GitHub with the TestMu AI Cloud GitHub App, merge one setup pull request, and comment @kane-cli on a pull request to run your team's existing tests on the PR's own build in Chrome, with results, evidence and merge checks in GitHub.",
     "url": "https://www.testmuai.com/support/docs/github-app-integration/",
     "image": {
       "@type": "ImageObject",
@@ -105,13 +105,13 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@context": "https://schema.org",
       "@type": "HowTo",
       "name": "Set up kane-cli on GitHub pull requests",
-      "description": "Connect GitHub with the Kane GitHub App, link each repository to a Test Manager project, merge the setup pull request, and comment @kane-cli on a pull request.",
+      "description": "Connect GitHub with the TestMu AI Cloud GitHub App, link each repository to a Test Manager project, merge the setup pull request, and comment @kane-cli on a pull request.",
       "step": [
         {
           "@type": "HowToStep",
           "position": 1,
           "name": "Step 1: Connect GitHub from the Integrations page",
-          "text": "Open the Integrations page in your TestMu AI account, choose Connect GitHub, and pick the repositories kane-cli should test. An owner of the GitHub organization approves the install of the Kane GitHub App.",
+          "text": "Open the Integrations page in your TestMu AI account, choose Connect GitHub, and pick the repositories kane-cli should test. An owner of the GitHub organization approves the install of the TestMu AI Cloud GitHub App.",
           "url": "https://www.testmuai.com/support/docs/github-app-integration/#step-1-connect-github-from-the-integrations-page"
         },
         {
@@ -125,7 +125,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 3,
           "name": "Step 3: Review and merge the setup pull request",
-          "text": "The Kane GitHub App opens a setup pull request with a workflow that signs in with auth: oidc and a .github/kane-cli.yml configuration file. The repository needs no secrets. Check app.start and app.url, then merge the pull request into the default branch.",
+          "text": "The TestMu AI Cloud GitHub App opens a setup pull request with a workflow that signs in with auth: oidc and a .github/kane-cli.yml configuration file. The repository needs no secrets. Check app.start and app.url, then merge the pull request into the default branch.",
           "url": "https://www.testmuai.com/support/docs/github-app-integration/#step-3-review-and-merge-the-setup-pull-request"
         },
         {
@@ -144,7 +144,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 
 kane-cli on GitHub pull requests lets anyone on your team test a pull request by writing a comment. A reviewer writes `@kane-cli does this break checkout?`, and kane-cli works out which of your team's existing tests the change affects, runs them in Chrome on a GitHub runner against the pull request's own build, and answers in the pull request.
 
-The answer includes the test results, a link to the sealed evidence pack, a policy verdict, and two checks, `kane-cli / tests` and `kane-cli / policy`. When you make those checks required in branch protection, a pull request that fails them cannot merge. The tests run on your own GitHub Actions runners, and with the Kane GitHub App the repository stores no keys.
+The answer includes the test results, a link to the sealed evidence pack, a policy verdict, and two checks, `kane-cli / tests` and `kane-cli / policy`. When you make those checks required in branch protection, a pull request that fails them cannot merge. The tests run on your own GitHub Actions runners, and with the TestMu AI Cloud GitHub App the repository stores no keys.
 
 <img loading="lazy" src={require('../assets/images/kaneai-github-app/pr-kaneai-result-comment.png').default} alt="kane-cli result comment on a pull request with the scorecard, a Merge blocked verdict, the answer and the failing test" className="doc_img"/>
 
@@ -165,7 +165,7 @@ When someone posts a new comment with a line that starts with `@kane-cli` on a p
 5. **Reports in the pull request.** kane-cli reacts with 👀, edits one working comment with a line per test (waiting, running, passed or failed), then posts its answer and mentions you so you get a notification. It completes the checks `kane-cli / tests` and `kane-cli / policy`.
 6. **Keeps the evidence.** The sealed evidence pack is uploaded as a workflow artifact and linked to the hosted Evidence Viewer at [evidence.lambdatest.com](https://evidence.lambdatest.com).
 
-Replies and checks come from the Kane App. Each test run uses <BrandName /> credits.
+Replies and checks come from the TestMu AI Cloud GitHub App. Each test run uses <BrandName /> credits.
 
 ### The Result Comment
 
@@ -217,7 +217,7 @@ When a pull request opens, kane-cli posts a short note. It says what the pull re
 Before you set up kane-cli on GitHub pull requests, make sure you have the following:
 
 - **A <BrandName /> account with credits.** Each test run uses <BrandName /> credits; the note on new pull requests uses none. <a href="https://www.testmuai.com/register/?redirectTo=https://kaneai.lambdatest.com/allocate-kane" onClick={CookieTrackingSignup}>Sign up now</a> if you don't have an account yet. New signups can start a 7-day free trial.
-- **A GitHub organization owner** who can approve the install of the Kane GitHub App.
+- **A GitHub organization owner** who can approve the install of the TestMu AI Cloud GitHub App.
 - **Pull requests from branches of the repository.** kane-cli refuses pull requests from forks.
 - **A Test Manager project with designed tests for your app.** Impact compares the pull request's diff with the requirements your tests verify, so the repository must be linked to a Test Manager project, and its designed tests must be committed in `.testmuai/tests/*_test.md`. Commit each test's `output-<name>/` directory beside it so the runner replays the recorded steps instead of re-authoring them. See [Kane CLI shared projects and assurance](https://github.com/LambdaTest/kane-cli/blob/main/docs/user-guide/assurance/overview.md) for linking a folder and designing tests.
 - **A command that builds and starts your app** on a Linux runner. It becomes `app.start` in `.github/kane-cli.yml`.
@@ -233,7 +233,7 @@ Before you set up kane-cli on GitHub pull requests, make sure you have the follo
 
 ## Set Up kane-cli on GitHub Pull Requests
 
-Setup takes about 3 minutes per organization once an organization owner approves the install of the Kane GitHub App.
+Setup takes about 3 minutes per organization once an organization owner approves the install of the TestMu AI Cloud GitHub App.
 
 ### Step 1: Connect GitHub from the Integrations Page
 
@@ -242,9 +242,9 @@ Setup takes about 3 minutes per organization once an organization owner approves
 <img loading="lazy" src={require('../assets/images/kaneai-github-app/connect-github.png').default} alt="kane-cli on GitHub pull requests card on the Integrations page with the Connect GitHub button" className="doc_img"/>
 
 2. Pick the repositories kane-cli should test. You can start with a few repositories and add more later.
-3. An owner of the GitHub organization approves the install of the Kane GitHub App.
+3. An owner of the GitHub organization approves the install of the TestMu AI Cloud GitHub App.
 
-<img loading="lazy" src={require('../assets/images/kaneai-github-app/install-select-repositories.png').default} alt="GitHub install page for the Kane GitHub App with Only select repositories chosen" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kaneai-github-app/install-select-repositories.png').default} alt="GitHub install page for the TestMu AI Cloud GitHub App with Only select repositories chosen" className="doc_img"/>
 
 ### Step 2: Link Each Repository to a Test Manager Project
 
@@ -260,7 +260,7 @@ When the pull request checkout has no `.testmuai/assurance.json`, kane-cli write
 
 ### Step 3: Review and Merge the Setup Pull Request
 
-The Kane GitHub App opens a setup pull request in the repository. It adds:
+The TestMu AI Cloud GitHub App opens a setup pull request in the repository. It adds:
 
 - **A workflow** that runs kane-cli on your GitHub Actions runners when someone comments `@kane-cli`. It signs in with `auth: oidc`, so the repository needs no secrets.
 - **`.github/kane-cli.yml`**, the configuration that tells kane-cli who may ask, which policy applies and how to start your app.
@@ -271,7 +271,7 @@ Before you merge, check that `app.start` builds and serves your app and that `ap
 
 #### How the Workflow Signs In Without Secrets
 
-With `auth: oidc`, each kane-cli step trades the job's GitHub OIDC token at the Kane exchange for two short-lived tokens: a Kane App token scoped to this repository, and a <BrandName /> token that lasts one hour. Replies and checks come from the Kane App. A long run exchanges new tokens before the old ones expire.
+With `auth: oidc`, each kane-cli step trades the job's GitHub OIDC token at the Kane exchange for two short-lived tokens: a TestMu AI Cloud GitHub App token scoped to this repository, and a <BrandName /> token that lasts one hour. Replies and checks come from the TestMu AI Cloud GitHub App. A long run exchanges new tokens before the old ones expire.
 
 The workflow needs these permissions:
 
@@ -479,7 +479,7 @@ The report step also publishes the Evidence Viewer, with the pack built in, to t
 
 ## Set Up Without the GitHub App
 
-You can use the kane-cli-pr GitHub Action without the Kane GitHub App by signing in with repository secrets:
+You can use the kane-cli-pr GitHub Action without the TestMu AI Cloud GitHub App by signing in with repository secrets:
 
 1. Add `LT_USERNAME` and `LT_ACCESS_KEY` as repository secrets. You find them in your <BrandName /> dashboard under **Settings** > **Keys**.
 2. Copy [examples/kane-cli.yml](https://github.com/LambdaTest/kane-cli/blob/main/integrations/github-action/kane-cli-pr/examples/kane-cli.yml) to `.github/kane-cli.yml` on the default branch and set `app.start` and `app.url`.
@@ -500,6 +500,9 @@ on:
     types: [created]
   pull_request_review_comment:
     types: [created]
+  # The note on each new pull request. Remove this event to never post it.
+  pull_request:
+    types: [opened, reopened, ready_for_review]
 
 permissions:
   contents: read
@@ -508,6 +511,16 @@ permissions:
   checks: write
 
 jobs:
+  intro:
+    # Needs only the workflow token: no checkout, no sign-in, no secrets.
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: LambdaTest/kane-cli/integrations/github-action/kane-cli-pr@kane-cli-pr-v1
+        with:
+          phase: intro
+
   kane:
     # The action itself only answers a comment with a line that starts with @kane-cli.
     if: github.event.comment.user.type != 'Bot' && contains(github.event.comment.body, '@kane-cli')
@@ -591,18 +604,18 @@ The examples use `ubuntu-latest`. The app under test is built and started on the
 | A one-line refusal | The commenter's association is not in `access.ask` or `access.run` in `.github/kane-cli.yml`, or the pull request comes from a fork |
 | A reply that names a bad key | `.github/kane-cli.yml` on the default branch is invalid. Fix the key it names |
 | An error reply about the impact check or the test run | The runner has a Kane CLI older than 0.10.20. Use the default `kane-cli-version: latest` |
-| A comment on the pull request saying the sign-in was refused | The Kane exchange refused the OIDC sign-in. Check that the Kane GitHub App is installed on the repository and that the workflow has `id-token: write` |
+| A comment on the pull request saying the sign-in was refused | The Kane exchange refused the OIDC sign-in. Check that the TestMu AI Cloud GitHub App is installed on the repository and that the workflow has `id-token: write` |
 | Replies with the note *kane's reader was unavailable; matched by keywords* | kane-cli's conversation couldn't be reached, or the repository links no Test Manager project. Link the repository on the Integrations page; the job log carries a warning when an admin needs to fix the credentials |
 | Tests fail because the app never answered | Check that `app.start` serves the app at `app.url`, and raise `app.timeout_seconds` to allow for the build |
 | No Evidence Viewer in the Artifacts tab | The upload would have been over 9.5 MB. Open the evidence pack from the link in the result comment |
 
 ---
 
-## Uninstalling the Kane GitHub App
+## Uninstalling the TestMu AI Cloud GitHub App
 
-To remove the Kane GitHub App from your organization:
+To remove the TestMu AI Cloud GitHub App from your organization:
 
-1. Open the [GitHub App page](https://github.com/apps/lambdatest-ai-cloud) and click **Configure**.
+1. Open the [GitHub App page](https://github.com/apps/testmu-ai-cloud) and click **Configure**.
 2. Scroll down to the **Danger Zone** section.
 3. Click **Uninstall** and confirm when prompted.
 
