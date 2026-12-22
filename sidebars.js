@@ -3820,6 +3820,11 @@ module.exports = {
           },
           {
             type: "doc",
+            label: "Report a Bug",
+            id: "smartui-report-bug",
+          },
+          {
+            type: "doc",
             label: "Multiselect & Bulk Operations",
             id: "smartui-multiselect-bulkops",
           },
