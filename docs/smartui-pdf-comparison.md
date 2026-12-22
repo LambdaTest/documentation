@@ -172,6 +172,10 @@ SmartUI provides three different methods to upload PDFs for visual regression te
 Only files in `.pdf` format are compatible with this feature.
 :::
 
+## How PDF pages count toward your plan
+
+Each PDF page that SmartUI compares against a baseline counts once toward your SmartUI plan, as PDF. The first upload to a new project only sets the baseline. On a plan with a separate PDF limit, pages count toward that limit. On a combined plan, they count toward the same limit as screenshots. To see how many PDF pages your organization has used, see [Usage and Plan Limits](/support/docs/smartui-usage/).
+
 ## Use Cases of Smart PDF Comparison
 
 - **Software Documentation**: Track changes and ensure consistency across document versions.
