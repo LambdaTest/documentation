@@ -2,7 +2,7 @@
 id: embody-use-cases
 title: What Can You Do With TestMu Embody?
 sidebar_label: Use Cases
-description: See what you can build, test and operate with TestMu Embody, which machine each use case needs, and what it costs in credits at the listed rates.
+description: See what you can build, test and operate with TestMu Embody, which machine each use case needs, and which plan it needs.
 keywords:
   - testmu embody use cases
   - embody real device testing
@@ -26,10 +26,10 @@ TestMu Embody is not only a test runner. It gives your agent its own machine for
 For an introduction to the product, see [TestMu Embody overview](/support/docs/embody-overview/). To run your first session, see [How to start your first TestMu Embody session](/support/docs/embody-quickstart/).
 
 :::note
-The credit figures on this page are worked examples at the listed rates, not measurements. Plans, prices, credits and limits are not final and are subject to change. The pricing page is the source of truth.
+Plans, prices and limits are not final and are subject to change. The pricing page is the source of truth.
 :::
 
-100 credits cost $1. For the rate of each machine and what each plan includes, see [How do credits and plans work in TestMu Embody?](/support/docs/embody-credits-plans/)
+TestMu Embody bills per minute in TestMu AI credits; 100 credits cost $1. For how billing works and what each plan includes, see [How do credits and plans work in TestMu Embody?](/support/docs/embody-credits-plans/)
 
 ## Use Cases by Type of Work
 
@@ -82,34 +82,34 @@ When a lease answer includes a `viewer_url`, the agent shares it with you. It is
 
 ---
 
-| Use case | Machine | Example | Credits | Plan |
-| --- | --- | --- | --- | --- |
-| [Build an app and run its tests](/support/docs/embody-build-app/) | Mac | One 20-minute build and test run | 30 | Free and up |
-| [See the app while building it](/support/docs/embody-build-app/) | iOS Simulator or Android emulator | 10 minutes of preview | 15 | Free and up |
-| [Run the backend beside the app](/support/docs/embody-linux-backend/) | Linux desktop | 1 hour | 18 | Free and up |
+| Use case | Machine | Example | Plan |
+| --- | --- | --- | --- |
+| [Build an app and run its tests](/support/docs/embody-build-app/) | Mac | One 20-minute build and test run | Free and up |
+| [See the app while building it](/support/docs/embody-build-app/) | iOS Simulator or Android emulator | 10 minutes of preview | Free and up |
+| [Run the backend beside the app](/support/docs/embody-linux-backend/) | Linux desktop | 1 hour | Free and up |
 
 ## Test
 
 ---
 
-| Use case | Machine | Example | Credits | Plan |
-| --- | --- | --- | --- | --- |
-| [Check a change before the pull request](/support/docs/embody-check-change-real-phone/) | Real phone | 9 minutes | 72 | Free and up; the latest models need Builder |
-| [Cover many devices at once](/support/docs/embody-many-devices/) | Real phones | A 6-minute flow on 4 phones | 192 | Builder and up |
-| [Reproduce a customer bug](/support/docs/embody-debug-device-logs/) | Real phone, exact model | 15 minutes | 120 | Free and up; the latest models need Builder |
-| [Explore an app and report what breaks](/support/docs/embody-check-change-real-phone/) | Real phone or emulator | 15 minutes on an emulator | 23 | Free and up |
-| [Run the tests you already have](/support/docs/embody-build-app/) | Mac, emulator or Linux | 30 minutes on an emulator | 45 | Free and up |
+| Use case | Machine | Example | Plan |
+| --- | --- | --- | --- |
+| [Check a change before the pull request](/support/docs/embody-check-change-real-phone/) | Real phone | 9 minutes | Free and up; the latest models need Builder |
+| [Cover many devices at once](/support/docs/embody-many-devices/) | Real phones | A 6-minute flow on 4 phones | Builder and up |
+| [Reproduce a customer bug](/support/docs/embody-debug-device-logs/) | Real phone, exact model | 15 minutes | Free and up; the latest models need Builder |
+| [Explore an app and report what breaks](/support/docs/embody-check-change-real-phone/) | Real phone or emulator | 15 minutes on an emulator | Free and up |
+| [Run the tests you already have](/support/docs/embody-build-app/) | Mac, emulator or Linux | 30 minutes on an emulator | Free and up |
 
 ## Operate
 
 ---
 
-| Use case | Machine | Example | Credits | Plan |
-| --- | --- | --- | --- | --- |
-| [Do a task inside an app](/support/docs/embody-app-tasks/) | Real phone or emulator | 10 minutes on a real phone | 80 | Free and up |
-| [Store screenshots in every language](/support/docs/embody-store-screenshots/) | iOS Simulator or Android emulator | 15 minutes | 23 | Free and up |
-| [Evaluate an agent](/support/docs/embody-evaluate-agent/) | Android emulator | 100 runs of 4 minutes | 600 | Starter and up for 100 runs |
-| [Record a demo or a proof video](/support/docs/embody-record-session/) | Mac, Linux, simulator, emulator or real phone | 10 minutes on a Mac, simulator or emulator | 15 | Free and up |
+| Use case | Machine | Example | Plan |
+| --- | --- | --- | --- |
+| [Do a task inside an app](/support/docs/embody-app-tasks/) | Real phone or emulator | 10 minutes on a real phone | Free and up |
+| [Store screenshots in every language](/support/docs/embody-store-screenshots/) | iOS Simulator or Android emulator | 15 minutes | Free and up |
+| [Evaluate an agent](/support/docs/embody-evaluate-agent/) | Android emulator | 100 runs of 4 minutes | Starter and up for 100 runs |
+| [Record a demo or a proof video](/support/docs/embody-record-session/) | Mac, Linux, simulator, emulator or real phone | 10 minutes on a Mac, simulator or emulator | Free and up |
 
 ## Give Each of Your Users a Device
 
@@ -117,31 +117,6 @@ When a lease answer includes a `viewer_url`, the agent shares it with you. It is
 
 Enterprise customers can give each of their users a device. This use case is priced by use, on any machine type, and is set by contract. For plan details, see [How do credits and plans work in TestMu Embody?](/support/docs/embody-credits-plans/)
 
-| Use case | Machine | Example | Credits | Plan |
-| --- | --- | --- | --- | --- |
-| Give each of your users a device | Any | Priced by use | By contract | Enterprise |
-
-## How the Credit Examples Add Up
-
----
-
-Each example is the minutes multiplied by the machine's credits a minute, with the session total rounded up to the next whole credit. 100 credits cost $1.
-
-| Example | Calculation | Credits | Dollars |
+| Use case | Machine | Example | Plan |
 | --- | --- | --- | --- |
-| Build and test run on a Mac | 20 minutes x 1.5 | 30 | $0.30 |
-| Preview on a simulator or emulator | 10 minutes x 1.5 | 15 | $0.15 |
-| Backend on Linux | 60 minutes x 0.3 | 18 | $0.18 |
-| Check a change on a real phone | 9 minutes x 8 | 72 | $0.72 |
-| Cover many devices | 4 phones x 6 minutes x 8 | 192 | $1.92 |
-| Reproduce a customer bug | 15 minutes x 8 | 120 | $1.20 |
-| Explore an app on an emulator | 15 minutes x 1.5 = 22.5, rounded up | 23 | $0.23 |
-| Run the tests you already have | 30 minutes x 1.5 | 45 | $0.45 |
-| Do a task inside an app | 10 minutes x 8 | 80 | $0.80 |
-| Store screenshots in every language | 15 minutes x 1.5 = 22.5, rounded up | 23 | $0.23 |
-| Evaluate an agent | 100 runs x 4 minutes x 1.5 | 600 | $6.00 |
-| Record a demo or a proof video | 10 minutes x 1.5 | 15 | $0.15 |
-
-Real phones come from a shared pool and can queue until one is free, so use an emulator or the iOS Simulator unless the work needs real hardware. Real phones cost 8 credits a minute. Macs, iOS Simulators and Android emulators cost 1.5 credits a minute. A Linux desktop costs 0.3 credits a minute. A cloud browser session costs 0.8 credits a minute on Mac and 0.1 on Linux.
-
-The recording example uses the 1.5 credits a minute rate of a Mac, simulator or emulator. On a Linux desktop, the same 10 minutes costs 3 credits, and on a real phone it costs 80.
+| Give each of your users a device | Any | Priced by use | Enterprise |

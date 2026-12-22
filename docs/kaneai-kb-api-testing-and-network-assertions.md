@@ -81,14 +81,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Example: GET Request",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "curl -X GET \"https://api.example.com/users/123\" \\\n  -H \"Authorization: Bearer {{secrets.api_token}}\" \\\n  -H \"Content-Type: application/json\""
+        "text": "curl -X GET \"https://api.example.com/users/123\" \\\n  -H \"Authorization: Bearer {{secrets.org.api_token}}\" \\\n  -H \"Content-Type: application/json\""
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Example: POST Request",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "curl -X POST \"https://api.example.com/users\" \\\n  -H \"Authorization: Bearer {{secrets.api_token}}\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n    \"name\": \"John Doe\",\n    \"email\": \"john@example.com\",\n    \"role\": \"admin\"\n  }'"
+        "text": "curl -X POST \"https://api.example.com/users\" \\\n  -H \"Authorization: Bearer {{secrets.org.api_token}}\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n    \"name\": \"John Doe\",\n    \"email\": \"john@example.com\",\n    \"role\": \"admin\"\n  }'"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -197,7 +197,7 @@ KaneAI supports all standard HTTP methods:
 
 ```bash
 curl -X GET "https://api.example.com/users/123" \
-  -H "Authorization: Bearer {{secrets.api_token}}" \
+  -H "Authorization: Bearer {{secrets.org.api_token}}" \
   -H "Content-Type: application/json"
 ```
 
@@ -207,7 +207,7 @@ curl -X GET "https://api.example.com/users/123" \
 
 ```bash
 curl -X POST "https://api.example.com/users" \
-  -H "Authorization: Bearer {{secrets.api_token}}" \
+  -H "Authorization: Bearer {{secrets.org.api_token}}" \
   -H "Content-Type: application/json" \
   -d '{
     "name": "John Doe",
@@ -433,7 +433,7 @@ For database testing details, see [Database Connections](/support/docs/kaneai-da
 | Practice | Details |
 |---|---|
 | **Use API calls for test data setup** | Faster and more reliable than creating data through the UI |
-| **Store API tokens as secrets** | Never hardcode tokens; use `{{secrets.api_token}}` |
+| **Store API tokens as secrets** | Never hardcode tokens; use `{{secrets.org.api_token}}` |
 | **Validate both UI and API** | A test that only checks UI can miss backend errors |
 | **Use network assertions for passive validation** | Verify what the app is doing under the hood without making separate calls |
 | **Filter network logs by status code** | Quickly find 4xx/5xx errors your app might be making silently |
