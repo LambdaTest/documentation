@@ -1,8 +1,8 @@
 ---
 id: github-app-integration
-title: kane-cli on GitHub Pull Requests
+title: TestMu AI Cloud GitHub App
 hide_title: true
-sidebar_label: kane-cli on GitHub Pull Requests
+sidebar_label: TestMu AI Cloud GitHub App
 description: Connect GitHub with the TestMu AI Cloud GitHub App, merge one setup pull request, and comment @kane-cli on a pull request to run your team's existing tests on the PR's own build in Chrome, with results, evidence and merge checks in GitHub.
 keywords:
   - github app
@@ -36,7 +36,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/github-app-integration/"
     },
-    "headline": "kane-cli on GitHub Pull Requests",
+    "headline": "TestMu AI Cloud GitHub App",
     "description": "Connect GitHub with the TestMu AI Cloud GitHub App, merge one setup pull request, and comment @kane-cli on a pull request to run your team's existing tests on the PR's own build in Chrome, with results, evidence and merge checks in GitHub.",
     "url": "https://www.testmuai.com/support/docs/github-app-integration/",
     "image": {
@@ -104,7 +104,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
     {
       "@context": "https://schema.org",
       "@type": "HowTo",
-      "name": "Set up kane-cli on GitHub pull requests",
+      "name": "Set up the TestMu AI Cloud GitHub App",
       "description": "Connect GitHub with the TestMu AI Cloud GitHub App, link each repository to a Test Manager project, merge the setup pull request, and comment @kane-cli on a pull request.",
       "step": [
         {
@@ -140,9 +140,9 @@ import VerifiedTag from '@site/src/component/verifiedTag';
   ]) }}
 />
 
-# kane-cli on GitHub Pull Requests
+# TestMu AI Cloud GitHub App
 
-kane-cli on GitHub pull requests lets anyone on your team test a pull request by writing a comment. A reviewer writes `@kane-cli does this break checkout?`, and kane-cli works out which of your team's existing tests the change affects, runs them in Chrome on a GitHub runner against the pull request's own build, and answers in the pull request.
+The TestMu AI Cloud GitHub App lets anyone on your team test a pull request by writing a comment. A reviewer writes `@kane-cli does this break checkout?`, and kane-cli works out which of your team's existing tests the change affects, runs them in Chrome on a GitHub runner against the pull request's own build, and answers in the pull request.
 
 The answer includes the test results, a link to the sealed evidence pack, a policy verdict, and two checks, `kane-cli / tests` and `kane-cli / policy`. When you make those checks required in branch protection, a pull request that fails them cannot merge. The tests run on your own GitHub Actions runners, and with the TestMu AI Cloud GitHub App the repository stores no keys.
 
@@ -214,7 +214,7 @@ When a pull request opens, kane-cli posts a short note. It says what the pull re
 
 ## Prerequisites
 
-Before you set up kane-cli on GitHub pull requests, make sure you have the following:
+Before you set up the TestMu AI Cloud GitHub App, make sure you have the following:
 
 - **A <BrandName /> account with credits.** Each test run uses <BrandName /> credits; the note on new pull requests uses none. <a href="https://www.testmuai.com/register/?redirectTo=https://kaneai.lambdatest.com/allocate-kane" onClick={CookieTrackingSignup}>Sign up now</a> if you don't have an account yet. New signups can start a 7-day free trial.
 - **A GitHub organization owner** who can approve the install of the TestMu AI Cloud GitHub App.
@@ -231,7 +231,7 @@ Before you set up kane-cli on GitHub pull requests, make sure you have the follo
 
 ---
 
-## Set Up kane-cli on GitHub Pull Requests
+## Set Up the TestMu AI Cloud GitHub App
 
 Setup takes about 3 minutes per organization once an organization owner approves the install of the TestMu AI Cloud GitHub App.
 
