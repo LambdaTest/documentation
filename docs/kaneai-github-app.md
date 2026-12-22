@@ -210,10 +210,13 @@ Setup takes about 3 minutes once an organization owner approves the install.
 ### Step 1: Connect GitHub from the Integrations Page
 
 1. Open the **Integrations** page in your <BrandName /> account and choose **Connect GitHub**.
+
+<img loading="lazy" src={require('../assets/images/kaneai-github-app/connect-github.png').default} alt="KaneAI on GitHub card on the Integrations page with the Connect GitHub button" className="doc_img"/>
+
 2. Pick the repositories KaneAI should test. You can start with a few repositories and add more later.
 3. An owner of the GitHub organization approves the install.
 
-<!-- screenshot: Integrations page, KaneAI on GitHub card with the Connect GitHub button -->
+<img loading="lazy" src={require('../assets/images/kaneai-github-app/install-select-repositories.png').default} alt="GitHub install page for LambdaTest AI Cloud with Only select repositories chosen" className="doc_img"/>
 
 ### Step 2: Link Each Repository to a Test Manager Project
 
