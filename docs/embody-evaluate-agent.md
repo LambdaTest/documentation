@@ -66,6 +66,7 @@ lease_release {lease_id}
 - **Read why a run ended.** A failed call carries `release_reason` in its details: `user`, `expired`, `idle`, `device_lost` or `credits_exhausted`. Count those apart from agent failures.
 - **Keep the evidence.** `logs` with `source: "actions"` returns what the agent did on the lease (the last 200 entries by default, set with `lines`), live while it runs and kept after it ends. On a phone or emulator, create with `device_logs: true`, and use `logs` with `source: "crash"` to catch crashes.
 - **Measure the machine.** `lease_metrics` gives per-minute CPU, memory and network for desktops and the emulator.
+- **Evaluating a web agent.** Give each run a fresh cloud Chrome in place of a lease: one connection per run, closed in a `finally` block. Each connection is a new, single-use browser, so runs do not affect each other. See [How to run browser tasks in cloud Chrome](/support/docs/embody-cloud-browser/#web-tasks-for-agents).
 - **Retry safely.** `exec` and `act` are never retried for you and may have run after `TIMEOUT`, `MACHINE_UNREACHABLE` or `INTERNAL`. Check the machine's state before repeating them.
 
 ## Related Pages

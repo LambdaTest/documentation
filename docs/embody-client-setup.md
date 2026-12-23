@@ -29,6 +29,18 @@ Every client uses the same URL as a remote MCP server named `embody` over Stream
 https://embody-mcp.lambdatest.com/mcp
 ```
 
+## One-Command Setup
+
+---
+
+With Node.js 18 or later, one command adds the server to every client it finds (Claude Code, Cursor, VS Code, Codex CLI and Gemini CLI) and installs the `embody` and `embody-browser` skills:
+
+```bash
+npx @testmuai/embody
+```
+
+It changes only the `embody` entry and keeps a backup of each file it edits. `--dry-run` shows the changes first, and `npx @testmuai/embody uninstall` removes what it added. Each client then signs in on first use. To set up one client by hand, use its section below.
+
 ## Claude Code
 
 ---
@@ -151,6 +163,12 @@ env_http_headers = { "Authorization" = "EMBODY_AUTH" }
 
 Then set `EMBODY_AUTH="Basic $EMBODY_BASIC"` in the environment. Reference an environment variable instead of writing an access key or a Basic value into a config file.
 
+## Cloud Chrome Without an MCP Client
+
+---
+
+A script or a CI job does not need the MCP server to use cloud Chrome. It connects Playwright or Puppeteer to `wss://embody-api.lambdatest.com/agent/browser` and sends the same Basic header, built from `LT_USERNAME` and `LT_ACCESS_KEY` in the environment. With the MCP server connected, an agent calls `browser_endpoint` for the endpoint and headers. See [How to run browser tasks in cloud Chrome](/support/docs/embody-cloud-browser/#connect).
+
 ## Check That It Works
 
 ---
@@ -180,6 +198,7 @@ Set me up for TestMu Embody.
 
 - [TestMu Embody overview](/support/docs/embody-overview/)
 - [How to start your first TestMu Embody session](/support/docs/embody-quickstart/)
+- [How to run browser tasks in cloud Chrome](/support/docs/embody-cloud-browser/)
 - [Agent instructions](/support/docs/embody-agent-instructions/)
 - [Tools reference](/support/docs/embody-tools/)
 - [Errors and limits](/support/docs/embody-errors-limits/)
