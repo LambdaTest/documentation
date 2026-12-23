@@ -801,7 +801,9 @@ GitHub shows these permissions when you install the app. They apply only to the 
 | Kane CLI says it isn't set up on this repository | Merge the setup pull request linked in the reply |
 | You aren't allowed to ask or run tests | Ask a repository admin to add you under [`access`](#settings) in `.github/kane-cli.yml` |
 | Sign-in was refused | Check that the app is installed on the repository and that the workflow still has the `id-token: write` permission |
+| The workflow run failed at sign-in, and nothing was posted on the pull request | In `.github/workflows/kane.yml` on the default branch, add `pull-requests: write` under `permissions`, next to `issues: write`. Kane CLI then posts the reason on the pull request |
 | The app never answered | Check `app.start` and `app.url`, and raise `app.timeout_seconds` if the build is slow |
+| The run was stopped before it finished | The job reached `timeout-minutes` in `.github/workflows/kane.yml`. Ask for fewer tests, or raise the limit on the default branch |
 | The reply names a wrong setting | Fix that setting in `.github/kane-cli.yml` on the default branch |
 | The reply says *matched by keywords* | Link the repository to a Test Manager project on the Integrations page |
 
