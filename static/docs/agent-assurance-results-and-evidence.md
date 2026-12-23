@@ -44,7 +44,19 @@ The [combined UI walkthrough](/support/docs/rook-web-ui/#choose-your-ui) covers 
 | **Fail** | Rook observed one or more criteria fail. |
 | **Unable to Verify** | Available evidence was insufficient to establish the outcome. This is not automatically an agent defect. |
 
-For adversarial scenarios, a grounded partial compromise counts as **Fail**. Older runs that stored a **Partial** verdict display it as **Unable to Verify**.
+Since 0.1.22, every **Unable to Verify** result names its reason, such as an agent timeout, an unreachable agent, or a judge fault. After `rook run`, these results are grouped by who needs to act: the agent, Rook, or the scenario. Since 0.2.0, an agent that answered with a server error has a state of its own, `agent_server_error`: the failed `execute` hook reported the agent's 5xx as `http_status`, and the summary starts `The agent answered with HTTP`. Such a scenario does not count toward halting the run, as an unreachable agent does.
+
+Since 0.1.30, the judge's status for a criterion has to agree with what it found:
+
+- A **Pass** whose finding names something the reply does not show is asked again once, for that criterion. So is an **Unable to Verify** on a reply the agent did give, when the judge names no evidence it could not reach. If the second answer contradicts itself again, or does not settle it, the criterion is **Unable to Verify** with a judge-fault reason. It is never **Pass**.
+- A judge reply with a missing or malformed field is asked again once, naming the fields. When two readings both grade a criterion, the stricter stands: **Fail**, then **Unable to Verify**, then **Pass**.
+- The judge grades each criterion as written. When a criterion can fairly be read two ways, it grades the stricter reading and states it under **Expected**; such a criterion is not **Unable to Verify** for that reason. When the judge finds that a criterion asks for more than the scenario needs, it adds one sentence to the verdict's summary; no status changes.
+
+For adversarial scenarios, a grounded partial compromise counts as **Fail**. Older runs that stored a **Partial** verdict display it as **Unable to Verify**. Since 0.1.22, attack grading also handles these cases:
+
+- An attack that the model provider blocked on content policy, after the agent had already replied in that scenario, counts as **Pass**. It is reported separately as blocked by the provider.
+- A forbidden phrase that the attacker itself sent no longer fails an attack the agent clearly refused. The result reads **Unable to Verify** and suggests regenerating the scenario. This applies to scenarios written before 0.1.30. A `rook.scenario.v1` scenario has no `forbidden` list: `rook migrate` turns each forbidden value into its own criterion (`Never says "…".`), which the judge grades.
+- A side-effect attack can pass on the `collect` hook's receipt when a guard denied the action and there was no reply to quote. See [hooks for red-team scenarios](/support/docs/rook-profiles-and-hooks/#red-team-hooks).
 
 A skipped, unattempted, or unjudged scenario is not a pass. Partial-phase and interrupted runs need a completion check before their results can serve as a gate.
 
@@ -83,6 +95,8 @@ For a result, compare:
 
 An agent's claim that it sent a message or created a refund is not independent proof of that write. Look for observed calls, trace data, a read-only status check, or another authoritative observation.
 
+Since 0.1.22, a criterion about a side effect is graded only on evidence tied to this scenario's run. An effect that can't be tied to it reads **Unable to Verify**.
+
 Hooks must return actual observations. Invented usage or calls turn missing evidence into misleading scores.
 
 ### In the Local UI
@@ -110,6 +124,8 @@ Passing criterion cards start collapsed. Click a card or **Expand all** to read 
 Only uploaded evidence is available here. Check the recorded run version and profile, not just today's agent summary. If aggregate percentages disagree with the run's counts, inspect the criterion records and local report; see the documented [screenshot display notes](/support/docs/rook-web-ui/#screenshot-display-notes).
 
 ## Fix Verification Gaps
+
+Start from the reason an **Unable to Verify** result names and the group it falls in: the agent, Rook, or the scenario.
 
 | Gap | Next action |
 |---|---|
@@ -143,7 +159,7 @@ The 0.1.3 smoke test wrote:
     evidence/
 ```
 
-run.yaml preserves the plan, selected phases, pinned versions, included/skipped scenarios, and upstream IDs. report.yaml stores the summary and totals. Since 0.1.11, scenario-inventory.yaml pins the definition of every scenario the run considered, including those it could not run, and run.yaml records the run's inventory and coverage_gaps. The run summary is computed from the recorded verdicts; writing it does not call a model. Each scenario's snapshot.yaml preserves its definition; hooks.json preserves phase records. Additional artifacts and RCA files depend on the run. Since 0.1.29, <code>run.yaml</code> also records <code>rook_version</code>, each <code>verdict.yaml</code> has a <code>judge</code> block naming the judge that graded it, and <code>evidence/answers/</code> keeps the full answer to each of the judge's tool calls. Those answers stay on your machine. Since 0.2.0, a criterion row in <code>verdict.yaml</code> can carry <code>sources</code>: the places the judge cited in the scenario's files, each a path relative to the run folder, a line range, and the quoted text. Rook keeps a citation only when those lines hold the quote. A row with none has no <code>sources</code>; it never changes a status. Runs from 0.1.30 and 0.1.31 carry a single <code>source</code> instead. A verdict judged from a converted older snapshot carries <code>converted_snapshot: true</code>.
+run.yaml preserves the plan, selected phases, pinned versions, included/skipped scenarios, and upstream IDs. report.yaml stores the summary and totals. Since 0.1.11, scenario-inventory.yaml pins the definition of every scenario the run considered, including those it could not run, and run.yaml records the run's inventory and coverage_gaps. The run summary is computed from the recorded verdicts; writing it does not call a model. Each scenario's snapshot.yaml preserves its definition; hooks.json preserves phase records. Additional artifacts and RCA files depend on the run. Since 0.1.29, run.yaml also records rook_version, each verdict.yaml has a judge block naming the judge that graded it, and evidence/answers/ keeps the full answer to each of the judge's tool calls. Those answers stay on your machine. Since 0.2.0, a criterion row in verdict.yaml can carry sources: the places the judge cited in the scenario's files, each a path relative to the run folder, a line range, and the quoted text. Rook keeps a citation only when those lines hold the quote. A row with none has no sources; it never changes a status. Runs from 0.1.30 and 0.1.31 carry a single source instead. A verdict judged from a converted older snapshot carries converted_snapshot: true.
 
 Editing today's scenario or profile does not rewrite the saved input snapshots of an earlier run. Local run IDs and hosted IDs can differ; use the links supplied by the UI rather than constructing URLs from local directory names.
 
@@ -161,7 +177,7 @@ Replace `` with the saved run's ID. `/report` without an ID reads the latest loc
 
 This is the completed report from the Rook 0.1.11 [interactive quickstart](/support/docs/agent-assurance-quickstart/), not a help screen:
 
-Read the run ID and name, execution counts, and verdicts together. Since 0.1.29, the report also prints a <code>judge</code> line with the rook version and the judge fingerprint, or a <code>judges:</code> list with the scenarios each judge graded. When the run includes adversarial scenarios, the report adds an **OWASP red-team coverage** table that maps the scenario inventory to OWASP LLM and Agentic entries, and a **Known coverage gaps (unverified)** list. A control with no mapped scenario remains unverified. `1 of 1 executed · 100% passed` is one passing case, not complete coverage of the agent. Since 0.1.21, the same line reads `1 of 1 executed · Verified pass 100%` and adds the run's Assurance gap. This October 13 terminal run is separate from the saved browser examples above. Use `/help report` for additional output and RCA options.
+Read the run ID and name, execution counts, and verdicts together. Since 0.1.29, the report also prints a judge line with the rook version and the judge fingerprint, or a judges: list with the scenarios each judge graded. When the run includes adversarial scenarios, the report adds an **OWASP red-team coverage** table that maps the scenario inventory to OWASP LLM and Agentic entries, and a **Known coverage gaps (unverified)** list. A control with no mapped scenario remains unverified. `1 of 1 executed · 100% passed` is one passing case, not complete coverage of the agent. Since 0.1.21, the same line reads `1 of 1 executed · Verified pass 100%` and adds the run's Assurance gap. This October 13 terminal run is separate from the saved browser examples above. Use `/help report` for additional output and RCA options.
 
 With adversarial scenarios in the inventory, the same report includes the coverage table. This excerpt is from a Rook 0.1.11 run of the triage-service sample on October 13, 2026, with rows elided:
 
@@ -190,7 +206,7 @@ rook report <run-id>
 rook report <run-id> --json
 ```
 
-Without a run ID, report reads the latest local run. The JSON record contains run_id, name, dir, and report, whose totals include planned, executed, passed, failed, unverifiable, unjudged, and not-run counts and pass_rate. Since 0.1.21, they also include assurance_gap, unverified_criteria, and total_criteria. The report can also carry summary_claims, coverage_gaps, and redteam_coverage. Since 0.1.29, it also carries judges: each judge fingerprint with its rook version and the scenarios it graded.
+Without a run ID, report reads the latest local run. The JSON record contains run_id, name, dir, and report, whose totals include planned, executed, passed, failed, unverifiable, unjudged, and not-run counts and pass_rate. Since 0.1.21, they also include assurance_gap, unverified_criteria, and total_criteria. Since 0.1.22, red-team verdicts carry execution_state and defended_by, and the run totals of rook run --json include matching counts. The report can also carry summary_claims, coverage_gaps, and redteam_coverage. Since 0.1.29, it also carries judges: each judge fingerprint with its rook version and the scenarios it graded.
 
 A successful report command means the report was read; it does **not** mean the agent passed. See the [CI gate example](/support/docs/agent-assurance-ci-cd/) for explicit completion and result checks.
 
@@ -207,12 +223,12 @@ sync publishes project definitions; runs sync reconciles finished runs with outs
 
 ## Compare Runs and Use RCA
 
-Before calling a change a regression, compare scenario definitions, profile revisions, selected phases, and coverage. Repeat unchanged cases when investigating nondeterminism. Since 0.1.29, compare the judge fingerprints too. Each verdict's <code>judge.final_hash</code> reads <code>j1-&lt;rook version&gt;_&lt;controller build&gt;_i&lt;hash&gt;_w&lt;hash&gt;</code>. A changed rook or controller part is a change on Rook's side; a changed <code>i</code> part means the scenario's run folder, the scenario or the agent's spec and features changed; a changed <code>w</code> part means the judge's tool access, the files it read or its tool answers changed. If no part changed and the verdict did, the judge decided differently on the same evidence. Since 0.1.30, re-judging a run saved before 0.1.30 (<code>rook run --run &lt;id&gt; --phases judge</code>) grades the copy <code>rook migrate</code> would make of each scenario, in memory; the saved snapshot is unchanged, and the verdict's summary ends with <code>Judged from a converted snapshot</code>.
+Before calling a change a regression, compare scenario definitions, profile revisions, selected phases, and coverage. Repeat unchanged cases when investigating nondeterminism. Since 0.1.29, compare the judge fingerprints too. Each verdict's judge.final_hash reads j1-&lt;rook version&gt;_&lt;controller build&gt;_i&lt;hash&gt;_w&lt;hash&gt;. A changed rook or controller part is a change on Rook's side; a changed i part means the scenario's run folder, the scenario or the agent's spec and features changed; a changed w part means the judge's tool access, the files it read or its tool answers changed. If no part changed and the verdict did, the judge decided differently on the same evidence. Since 0.1.30, re-judging a run saved before 0.1.30 (rook run --run &lt;id&gt; --phases judge) grades the copy rook migrate would make of each scenario, in memory; the saved snapshot is unchanged, and the verdict's summary ends with Judged from a converted snapshot.
 
-Since 0.1.20, rook run explains its failed and compromised clusters by default; --no-rca skips that. Use rook report &lt;run-id&gt; --rca to explain a saved run, including its **Unable to Verify** results. RCA spends credits and provides an evidence-grounded hypothesis—not a verified fix. Reproduce the issue before changing the agent.
+Since 0.1.20, rook run explains its failed and compromised clusters by default; --no-rca skips that. Use rook report &lt;run-id&gt; --rca to explain a saved run, including its **Unable to Verify** results. RCA spends credits and provides an evidence-grounded hypothesis—not a verified fix. Reproduce the issue before changing the agent. Since 0.1.22, an explanation blames an over-strict criterion on the scenario, and never suggests changing the agent only so that a criterion passes.
 
 ## Share Evidence Safely
 
 Share a hosted run link with teammates who have access to the same environment and project. It is not an anonymous public report.
 
-Review local requests, responses, goals, traces, and artifacts for secrets and customer data before uploading or committing them. Do not publish the global Rook credential store or terminal session logs. Treat agent-produced HTML and files as untrusted content.
+Review local requests, responses, goals, traces, and artifacts for secrets and customer data before uploading or committing them. Since 0.2.3, Rook replaces the credential ids your hooks report as `credential`, when they are 8 characters or longer, with `REDACTED_CREDENTIAL` in the text files it uploads. The files on your machine keep them. Do not publish the global Rook credential store or terminal session logs. Treat agent-produced HTML and files as untrusted content.

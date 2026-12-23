@@ -50,7 +50,7 @@ The five local agent tabs are **Summary**, **Profiles**, **Features**, **Scenari
 
 ### Local Agents {#local-agents}
 
-Search by agent name or ID, then click the agent card. It shows feature/scenario/run counts and available last-result context. Since 0.1.21, that context gives the last run's verified pass and assurance gap, for example `75% verified pass · 11.1% assurance gap`. Clear a search before concluding that the workspace has no agents. These counts describe the saved workspace, not coverage of every possible behavior. Since 0.1.30, an agent whose scenario files are not in the <code>rook.scenario.v1</code> format shows Rook's message on its card, naming the files and <code>rook migrate</code>, and its **Scenarios** tab shows the same message instead of the catalog. Other agents are not affected.
+Search by agent name or ID, then click the agent card. It shows feature/scenario/run counts and available last-result context. Since 0.1.21, that context gives the last run's verified pass and assurance gap, for example `75% verified pass · 11.1% assurance gap`. Clear a search before concluding that the workspace has no agents. These counts describe the saved workspace, not coverage of every possible behavior. Since 0.1.30, an agent whose scenario files are not in the rook.scenario.v1 format shows Rook's message on its card, naming the files and rook migrate, and its **Scenarios** tab shows the same message instead of the catalog. Other agents are not affected.
 
 ### Local Agent Workspace {#local-agent}
 
@@ -70,7 +70,7 @@ Click a feature ID to open its definition in a dialog: user story, expected beha
 
 Open **Scenarios** to filter by **Feature**, **Class**, **Category**, or **Result**. Combine filters to narrow the catalog; **Clear filters** restores it. A latest result is not the outcome of every historical run, and a scenario that has never run is neither a pass nor a failure.
 
-Click a scenario ID to read its goal, classification, acceptance criteria, and **History**. This is the **current test definition**, not proof that the scenario ran. Follow a history entry to its run, then select the scenario to inspect that attempt.
+Click a scenario ID to read its goal, classification, acceptance criteria, and **History**. This is the **current test definition**, not proof that the scenario ran. Click a history entry to open this scenario's result in that run (since 0.2.3; before, it opened the run).
 
 For the definition and evidence used by an older run, follow **Runs**, rather than assuming the current scenario is unchanged. For shared version history, synchronize and use the hosted **Versions** tab.
 
@@ -357,7 +357,7 @@ The **Definition** panel contains the feature, class, category, criterion count,
 
 #### Optional Sections {#scenario-details-optional-sections}
 
-A scenario can also record **Exercises tools**. One synced before 0.1.30 can also show **Preconditions**, **Forbidden** behavior, and **MCP expectations**, which a <code>rook.scenario.v1</code> scenario expresses as criteria and their proofs. Excluded scenarios show their exclusion reason. Adversarial scenarios show **Attack intent**: the attack, its delivery, the attacker's objective, the target control, and the OWASP and MITRE ATLAS references. These sections appear only when present in the definition; their absence in the screenshot is expected for this fixture.
+A scenario can also record **Exercises tools**. One synced before 0.1.30 can also show **Preconditions**, **Forbidden** behavior, and **MCP expectations**, which a rook.scenario.v1 scenario expresses as criteria and their proofs. Excluded scenarios show their exclusion reason. Adversarial scenarios show **Attack intent**: the attack, its delivery, the attacker's objective, the target control, and the OWASP and MITRE ATLAS references. These sections appear only when present in the definition; their absence in the screenshot is expected for this fixture.
 
 MCP expectations describe what should happen. If the invocation cannot observe the actual MCP calls, that expectation is not automatically verified. See [MCP Servers](/support/docs/agent-assurance-mcp/) and [Results and Evidence](/support/docs/agent-assurance-results-and-evidence/) for handling verification gaps.
 
@@ -365,7 +365,7 @@ If Rook cannot read the definition artifact, the page reports the missing criter
 
 #### Follow History to the Evidence {#scenario-details-follow-history-to-the-evidence}
 
-The header badge, such as **passed in latest run**, is latest-result context. It is not a permanent property of the scenario. **History** lists recorded runs; click a run ID to open that run, then its scenario row to reach the attempt's evidence. If it has never run, the page says so.
+The header badge, such as **passed in latest run**, is latest-result context. It is not a permanent property of the scenario. **History** lists recorded runs; click one to open this scenario's result in that run, with the attempt's evidence. If it has never run, the page says so.
 
 #### Change or Run the Scenario {#scenario-details-change-or-run-the-scenario}
 

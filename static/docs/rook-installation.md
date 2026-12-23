@@ -6,9 +6,9 @@ Rook is publicly available from the [LambdaTest/rook repository](https://github.
 
 Installation commands run in your normal terminal. After installation, launch `rook` (or `rook.cmd` in PowerShell) **without a subcommand** to open the interactive terminal UI (TUI). Stay in that session for sign-in, project selection, exploration, generation, and testing; you do not need CI/headless mode for the walkthrough.
 
-The latest public release checked on December 18, 2026 is [v0.2.0](https://github.com/LambdaTest/rook/releases/tag/v0.2.0). The public npm package and Homebrew formula also publish 0.2.0. Historical walkthroughs and CI examples can name an older, tested version; do not change a pipeline pin without checking its commands and result handling.
+The latest public release checked on December 23, 2026 is [v0.2.3](https://github.com/LambdaTest/rook/releases/tag/v0.2.3). The public npm package and Homebrew formula also publish 0.2.3. Historical walkthroughs and CI examples can name an older, tested version; do not change a pipeline pin without checking its commands and result handling.
 
-Since 0.1.30, Rook reads only scenario files in the `rook.scenario.v1` format. After upgrading, open each project and run `/migrate` (or `rook migrate`) once. Until you do, any command that reads an older file, such as `rook run`, `rook sync`, or `rook scenarios list`, stops with a message that names the files and says to run `rook migrate`; the TUI's start screen counts those files and offers `/migrate`. Commit the converted files before a CI job uses 0.1.30. In scripts, `rook generate` now also needs `--total` when nobody can approve its plan. See [/migrate](/support/docs/agent-assurance-command-reference/#migrate).
+Since 0.1.30, Rook reads only scenario files in the `rook.scenario.v1` format. After upgrading, open each project and run `/migrate` (or `rook migrate`) once. Until you do, any command that reads an older file, such as `rook run`, `rook sync`, or `rook scenarios list`, stops with a message that names the files and says to run `rook migrate`; the TUI's start screen counts those files and offers `/migrate`. Commit the converted files before a CI job uses 0.1.30 or later. In scripts, `rook generate` now also needs `--total` when nobody can approve its plan. See [/migrate](/support/docs/agent-assurance-command-reference/#migrate).
 
 Since December 18, 2026, the Rook service accepts only Rook 0.2.0 or later: an older CLI is refused with `Unsupported CLI version.` and exits 1 until you update. Coming from a version before 0.1.30, update, then run `rook migrate` as above. Since 0.2.0, Rook also runs a profile's hook scripts only after someone approves them on that machine. After updating, read the active agent's profiles and scripts, then run `rook profile approve `, or `rook profile approve --all` for every profile of the active agent. Every CI job needs the same step; see [Approve Hook Scripts](/support/docs/rook-profiles-and-hooks/#approve-hook-scripts).
 
@@ -23,7 +23,7 @@ Since December 18, 2026, the Rook service accepts only Rook 0.2.0 or later: an o
 | Requirement | Why |
 |---|---|
 | A supported platform above | The shell installer supports macOS/Linux; the npm package also supplies a Windows x64 executable. No Windows ARM64 package is published. |
-| TestMu AI account with an Agent Assurance plan or free trial | Supplies authentication, the plan, and credits. A new organization can start a 7-day free trial with 10,000 credits from the Start Trial button in the Rook web app; Starter, Pro, and Enterprise plans are on the [pricing page](https://www.testmuai.com/pricing/?product=agent-assurance). Since 0.1.13, Rook checks the plan before any model call or credit spend. On a plan without Rook cloud, such as Starter, Rook runs locally; syncing and recording runs on Rook cloud need a plan that includes it. See [plan refusals](/support/docs/agent-assurance-troubleshooting/#plan-refusals). You can sign in after installation. |
+| TestMu AI account with an Agent Assurance plan or free trial | Supplies authentication, the plan, and credits. A new organization can start a 7-day free trial with 10,000 credits from the Start Trial button in the Rook web app; Starter, Pro, and Enterprise plans are on the [pricing page](https://www.testmuai.com/pricing/?product=agent-assurance). Since 0.1.13, Rook checks the plan before any model call or credit spend. On a plan without Rook cloud, such as Starter, Rook runs locally; syncing and recording runs on Rook cloud need a plan that includes it. See [plan refusals](/support/docs/agent-assurance-troubleshooting/#plan-refusals). You can sign in after installation. No account yet? Since 0.2.0, a coding agent can try Rook CLI for one hour without one, separate from the 7-day free trial: `rook --free-onboarding` prints the steps, and the runs stay on your machine until you claim the work. |
 | Your agent's dependencies | Rook invokes the target agent as you would. A local command, service, or supporting tool must already be available. |
 
 Rook is a standalone executable, so the Homebrew and shell installations need no Node.js. You do not need Docker, a cluster, the Rook source code, or your own model API key. If you choose npm, `npm` must already be available to run the install command.
@@ -74,7 +74,7 @@ Pass installer options after `bash -s --`:
 ```bash
 # Pin a specific public release.
 curl -fsSL https://raw.githubusercontent.com/LambdaTest/rook/main/install.sh \
-  | bash -s -- --version 0.2.0
+  | bash -s -- --version 0.2.3
 
 # Link the executable into another writable directory.
 curl -fsSL https://raw.githubusercontent.com/LambdaTest/rook/main/install.sh \
@@ -111,7 +111,7 @@ The npm package installs the `rook` command and, as an optional dependency, the 
 The 0.1.3 release fixes the npm update path. If an older install cannot update normally, use the public registry explicitly:
 
 ```bash
-npm install -g @testmuai/rook@0.2.0 \
+npm install -g @testmuai/rook@0.2.3 \
   --registry=https://registry.npmjs.org \
   --@testmuai:registry=https://registry.npmjs.org
 ```
@@ -130,12 +130,12 @@ Use Rook 0.2.0 or newer on Windows (since December 18, 2026, 0.2.0 is the oldest
 node --version
 node -p "process.platform + ' ' + process.arch"
 npm.cmd --version
-npm.cmd install -g @testmuai/rook@0.2.0
+npm.cmd install -g @testmuai/rook@0.2.3
 Get-Command rook.cmd
 rook.cmd --version
 ```
 
-The platform check should print `win32 x64`, and the pinned install should report `0.2.0`. Use `rook.cmd` in PowerShell throughout this guide. Calling the `.cmd` shim also avoids the “running scripts is disabled” error that can affect npm's `.ps1` shim; you do not need to weaken PowerShell's execution policy.
+The platform check should print `win32 x64`, and the pinned install should report `0.2.3`. Use `rook.cmd` in PowerShell throughout this guide. Calling the `.cmd` shim also avoids the “running scripts is disabled” error that can affect npm's `.ps1` shim; you do not need to weaken PowerShell's execution policy.
 
 ### Sign in and open your workspace
 
