@@ -1,19 +1,17 @@
-﻿---
+---
 id: github-app-integration
-title: TestMu Cloud GitHub App Integration
+title: TestMu AI Cloud GitHub App
 hide_title: true
-sidebar_label: KaneAI GitHub App Integration
-description: Transform every pull request into a validation surface with AI-powered test generation, execution on HyperExecute, and Root Cause Analysis, all without leaving GitHub.
+sidebar_label: TestMu AI Cloud GitHub App
+toc_max_heading_level: 2
+description: "Install the TestMu AI Cloud GitHub App, then comment @kane-cli on a pull request to run the tests your change affects and see the results on GitHub."
 keywords:
-  - github app
-  - testmu ai integration
-  - AI test generation
-  - PR automation
-  - test management
-  - root cause analysis
-  - HyperExecute
-  - KaneAI
-  - pull request validation
+  - "github app"
+  - "testmu ai cloud"
+  - "@kane-cli"
+  - "pull request testing"
+  - "test manager"
+  - "branch protection"
 url: https://www.testmuai.com/support/docs/github-app-integration/
 site_name: TestMu AI
 slug: github-app-integration/
@@ -23,619 +21,517 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 import { CookieTrackingSignup } from '@site/src/component/CookieTracking';
 import VerifiedTag from '@site/src/component/verifiedTag';
 
-
-
 <script type="application/ld+json"
   dangerouslySetInnerHTML={{ __html: JSON.stringify({
-    "@context": "https://schema.org",
-    "@type": [
-      "Article",
-      "TechArticle"
+  "@context": "https://schema.org",
+  "@type": [
+    "Article",
+    "TechArticle"
+  ],
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.testmuai.com/support/docs/github-app-integration/"
+  },
+  "headline": "TestMu AI Cloud GitHub App",
+  "description": "Install the TestMu AI Cloud GitHub App, then comment @kane-cli on a pull request to run the tests your change affects and see the results on GitHub.",
+  "url": "https://www.testmuai.com/support/docs/github-app-integration/",
+  "image": {
+    "@type": "ImageObject",
+    "url": "https://www.testmuai.com/support/assets/images/og-images/testmuai-documentation-og.webp",
+    "width": 1200,
+    "height": 630
+  },
+  "inLanguage": "en",
+  "articleSection": "Kane CLI",
+  "keywords": [
+    "github app",
+    "testmu ai cloud",
+    "@kane-cli"
+  ],
+  "proficiencyLevel": "Beginner",
+  "author": {
+    "@type": "Organization",
+    "@id": "https://www.testmuai.com/#organization",
+    "name": "TestMu AI",
+    "url": "https://www.testmuai.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://www.testmuai.com/#organization",
+    "name": "TestMu AI",
+    "alternateName": [
+      "TestMuAI",
+      "TestMu",
+      "LambdaTest"
     ],
-    "mainEntityOfPage": {
-      "@type": "WebPage",
-      "@id": "https://www.testmuai.com/support/docs/github-app-integration/"
-    },
-    "headline": "TestMu Cloud GitHub App Integration",
-    "description": "Transform every pull request into a validation surface with AI-powered test generation, execution on HyperExecute, and Root Cause Analysis, all without leaving GitHub.",
-    "url": "https://www.testmuai.com/support/docs/github-app-integration/",
-    "image": {
+    "url": "https://www.testmuai.com/",
+    "logo": {
       "@type": "ImageObject",
-      "url": "https://www.testmuai.com/support/assets/images/og-images/testmuai-documentation-og.webp",
-      "width": 1200,
-      "height": 630
+      "url": "https://www.testmuai.com/logo.png"
     },
-    "inLanguage": "en",
-    "articleSection": "KaneAI",
-    "keywords": [
-      "github app",
-      "testmu ai integration",
-      "AI test generation"
-    ],
-    "proficiencyLevel": "Beginner",
-    "author": {
-      "@type": "Organization",
-      "@id": "https://www.testmuai.com/#organization",
-      "name": "TestMu AI",
-      "url": "https://www.testmuai.com/"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "@id": "https://www.testmuai.com/#organization",
-      "name": "TestMu AI",
-      "alternateName": [
-        "TestMuAI",
-        "TestMu",
-        "LambdaTest"
-      ],
-      "url": "https://www.testmuai.com/",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://www.testmuai.com/logo.png"
-      },
-      "sameAs": [
-        "https://www.linkedin.com/company/testmu-ai/",
-        "https://x.com/testmuai",
-        "https://www.youtube.com/@TestMuAI"
-      ]
-    },
-    "hasPart": [
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Create a .lambdatest/config.yaml file in the root directory of your repository with the following structure",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "YAML",
-        "text": "# LambdaTest AI Cloud Configuration\nproject_id: \"your_project_id\"\nfolder_id: \"your_folder_id\"\nassignee: your_user_id\nconfiguration_name: \"Chrome on Windows\"   # Name of the KaneAI Web configuration\ntest_url: \"https://your-deployed-app-url.com/\"\ntunnel_name: \"your_tunnel_name\"  # Optional: set if using the same tunnel across PRs\nscenario_limit: 3                # Optional: how many scenarios to generate (1-20)\ntest_cases_per_scenario: 5       # Optional: test cases per scenario (1-20, defaults to 10)"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Your final repository structure should look like this",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "text",
-        "text": "your-repo/\n\u251c\u2500\u2500 .lambdatest/\n\u2502   \u2514\u2500\u2500 config.yaml          # LambdaTest configuration\n    \u2514\u2500\u2500 agent.md             # Optional file for custom instructions to enhance responses\n\u251c\u2500\u2500 src/                     # Your application source code\n\u251c\u2500\u2500 README.md                # Detailed project documentation (used by AI)\n\u2514\u2500\u2500 ... other project files"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "You can extend any trigger command with optional parameters to customize test execution for a specific PR",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "text",
-        "text": "@TestMuAI Validate this PR --url https://preview-123.your-app.com --tunnel my-tunnel-name"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Optional Parameters",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "text",
-        "text": "@TestMuAI Validate this PR --config \"Chrome on Windows\" --max-scenarios 3 --max-test-cases 5"
-      }
-    ],
-    "dateModified": "2026-09-09T19:16:50+05:30"
-  }) }}
+    "sameAs": [
+      "https://www.linkedin.com/company/testmu-ai/",
+      "https://x.com/testmuai",
+      "https://www.youtube.com/@TestMuAI"
+    ]
+  },
+  "dateModified": "2026-12-23T04:00:00+05:30"
+}) }}
 />
 
 <script type="application/ld+json"
   dangerouslySetInnerHTML={{ __html: JSON.stringify([
-    {
-      "@context": "https://schema.org",
-      "@type": "HowTo",
-      "name": "Installation",
-      "description": "Follow these steps to install and authorize the TestMu AI Cloud GitHub App for your organization.",
-      "step": [
-        {
-          "@type": "HowToStep",
-          "position": 1,
-          "name": "Step 1: Access GitHub Marketplace",
-          "text": "Navigate to the TestMu AI Cloud GitHub App on GitHub Marketplace and click Install to begin the installation process.",
-          "url": "https://www.testmuai.com/support/docs/github-app-integration/#step-1-access-github-marketplace"
-        },
-        {
-          "@type": "HowToStep",
-          "position": 2,
-          "name": "Step 2: Configure Repository Access",
-          "text": "During installation, you'll need to specify which repositories should have access to the app: Organization-wide Installation: Select All repositories to enable the app across your entire GitHub organization Selective Installation: Choose Only select repositories and specify individual repositories for more granular control After making your selection and clicking the Install and Authorize button, you will be redirected to TestMu AI where you will be asked to login. Once done, you will be redirected to the Integrations page. For pilot programs or initial rollouts, we recommend installing on a select subset of repositories first. Once your team is comfortable with the workflow, you can expand access organization-wide.",
-          "url": "https://www.testmuai.com/support/docs/github-app-integration/#step-2-configure-repository-access"
-        },
-        {
-          "@type": "HowToStep",
-          "position": 3,
-          "name": "Step 3: Verify Successful Installation",
-          "text": "Confirm the installation was successful by: Navigating to your GitHub organization's Settings page In left side menu under Integrations, click Applications. Selecting Installed GitHub Apps from the left sidebar Verifying that TestMu AI Cloud appears in the list of installed applications You can also click on the app to review and modify repository access permissions at any time.",
-          "url": "https://www.testmuai.com/support/docs/github-app-integration/#step-3-verify-successful-installation"
-        }
-      ]
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "HowTo",
-      "name": "Live PR Updates, Step by Step",
-      "description": "From the moment you trigger the workflow, KaneAI posts real-time updates directly in your pull request. Every phase, from analysis through execution to reporting, is visible without leaving GitHub. Here is what happens at each stage.",
-      "step": [
-        {
-          "@type": "HowToStep",
-          "position": 1,
-          "name": "Step 1: Real-Time Progress Tracker",
-          "text": "As soon as the workflow begins, KaneAI posts a comprehensive progress tracker comment to your PR. This dynamic comment serves as your single source of truth for the entire testing operation. The Progress Tracker includes: Current Workflow Status: Real-time updates on which phase is currently executing Test Case Pipeline: Progress through analysis, generation, authoring, and code generation phases Intelligent Test Case Suggestion: AI identifies existing semantically similar test cases from your project and adds them to the test run alongside newly generated tests Test Run Management: Execution status, including configuration, triggering, monitoring, and completion Reporting Status: Final report generation and PR approval recommendation The tracker automatically updates as each stage completes, no manual refreshes required.",
-          "url": "https://www.testmuai.com/support/docs/github-app-integration/#step-1-real-time-progress-tracker"
-        },
-        {
-          "@type": "HowToStep",
-          "position": 2,
-          "name": "Step 2: Automated AI Test Authoring",
-          "text": "Once KaneAI completes test generation, a detailed comment lists every test case that was created. These are not generic tests. They reflect the specific code changes in your PR and your application's business context. Each entry includes: Test Case ID: A clickable link (e.g., TC-14822) that opens the test case directly in TestMu AI Test Manager. Any user in your organization with Test Manager access can open these links. Status: The current authoring state of each test case. When a test case is in Authoring status, the link redirects to the live KaneAI session where the test is being authored in real time. Test Case links (TC-XXXXX) can be accessed by any user in your organization who has TestMu AI Test Manager access. Authoring status links can only be accessed by the user who integrated the GitHub App, as they redirect to that user's live KaneAI session. When a PR produces more than one scenario, the test cases are grouped by scenario instead of being listed in a single flat table, so it is clear which scenario each test case belongs to. Test cases stay numbered sequentially across all scenarios, and only the first group is expanded by default to keep the comment compact. Test cases that KaneAI could not convert into executable automation are marked as Not automated, with a note explaining how many were affected. These test cases still exist in Test Manager, but they are not part of the test run, so the comment reflects what actually gets executed. This comment updates...",
-          "url": "https://www.testmuai.com/support/docs/github-app-integration/#step-2-automated-ai-test-authoring"
-        },
-        {
-          "@type": "HowToStep",
-          "position": 3,
-          "name": "Step 3: Smart Intelligence (Similar Test Detection)",
-          "text": "KaneAI does not rely solely on newly generated tests. It scans your existing test inventory in TestMu AI Test Manager to find semantically similar test cases that are relevant to the PR changes. These existing tests are added on top of the newly generated test cases into the test run for execution on HyperExecute. This is Smart Intelligence at work. Maximizes coverage: Combines AI-generated tests with proven existing test cases, ensuring both new and established scenarios are validated in a single run. Leverages your test library: Your team's existing test cases become active participants in every PR validation, not just historical records. Builds institutional knowledge: Every test run enriches the system's understanding of your project, making future test suggestions progressively more accurate.",
-          "url": "https://www.testmuai.com/support/docs/github-app-integration/#step-3-smart-intelligence-similar-test-detection"
-        },
-        {
-          "@type": "HowToStep",
-          "position": 4,
-          "name": "Step 4: Seamless Execution on HyperExecute",
-          "text": "When test execution begins, a dedicated comment provides live status updates directly in your PR: Test Run Configuration: Execution environment, browser matrix, and parallel execution settings Real-Time Execution Status: Live updates as tests run, including pass/fail counts and completion percentage HyperExecute Dashboard Link: Direct access to detailed logs, screenshots, video recordings, and network traces Tests run in parallel across browsers, devices, and operating systems on TestMu AI's HyperExecute infrastructure, delivering results at scale without queuing delays. Test run link in this comment can be accessed by any user in your organization who has TestMu AI Test Manager access.",
-          "url": "https://www.testmuai.com/support/docs/github-app-integration/#step-4-seamless-execution-on-hyperexecute"
-        },
-        {
-          "@type": "HowToStep",
-          "position": 5,
-          "name": "Step 5: In-Depth Insights and Root Cause Analysis",
-          "text": "Upon completion, KaneAI generates a final report that goes far beyond simple pass/fail metrics: Executive Summary: High-level test coverage and success rate for quick stakeholder review Detailed Test Results: Pass/fail status for each individual test case with failure details PR Approval Recommendation: Based on test results and failure severity, KaneAI suggests whether the PR should be approved, requires changes, or needs further investigation For any failing test, KaneAI performs automated Root Cause Analysis (RCA) by correlating: Screenshots and video replay at the point of failure DOM state and selector changes Network request logs and timing Stack traces and error messages The RCA summary is posted directly in your PR, along with a clear recommendation: approve, request changes, or investigate further. Your team gets a readable diagnosis, not a raw stack dump. Test run link in this comment can be accessed by any user in your organization who has TestMu AI Test Manager access.",
-          "url": "https://www.testmuai.com/support/docs/github-app-integration/#step-5-in-depth-insights-and-root-cause-analysis"
-        }
-      ]
-    }
-  ]) }}
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "Set up the TestMu AI Cloud GitHub App",
+    "step": [
+      {
+        "@type": "HowToStep",
+        "position": 1,
+        "name": "Step 1: Connect GitHub",
+        "text": "Open TestMu AI Cloud on the Integrations page, click Connect GitHub, and choose the repositories to test. An organization owner approves the install.",
+        "url": "https://www.testmuai.com/support/docs/github-app-integration/#step-1-connect-github"
+      },
+      {
+        "@type": "HowToStep",
+        "position": 2,
+        "name": "Step 2: Open the setup pull request",
+        "text": "Link each repository to its Test Manager project and click Open setup PR.",
+        "url": "https://www.testmuai.com/support/docs/github-app-integration/#step-2-open-the-setup-pull-request"
+      },
+      {
+        "@type": "HowToStep",
+        "position": 3,
+        "name": "Step 3: Review and merge",
+        "text": "Check app.start and app.url in .github/kane-cli.yml, then merge the setup pull request into the default branch.",
+        "url": "https://www.testmuai.com/support/docs/github-app-integration/#step-3-review-and-merge"
+      },
+      {
+        "@type": "HowToStep",
+        "position": 4,
+        "name": "Step 4: Ask your first question",
+        "text": "Post a new comment that starts with @kane-cli on a pull request, for example @kane-cli does this break checkout?",
+        "url": "https://www.testmuai.com/support/docs/github-app-integration/#step-4-ask-your-first-question"
+      }
+    ]
+  }
+]) }}
 />
 
-# <BrandName /> GitHub App Integration
+# TestMu AI Cloud GitHub App
 
-**Your pull requests should deliver proof, not just code.**
+Test any pull request by writing a comment. Mention `@kane-cli` on a pull request, and Kane CLI runs the tests your change affects against that pull request's own build, then replies with the result and the evidence.
 
-The <BrandName /> Cloud GitHub App brings KaneAI, our AI testing agent, directly into your GitHub workflow. When a developer opens a pull request, KaneAI analyzes the changes, generates targeted test cases, executes them at scale on HyperExecute, and reports back with AI-powered Root Cause Analysis. The entire cycle runs in minutes, and every update appears right inside your PR.
+Tests run in Chrome on your own GitHub Actions runners, and the app stores no keys in your repository.
 
-No context switching. No manual test authoring. No waiting.
-
-<img loading="lazy" src="/support/img/kaneai-github-app/github-app-flow-diagram.svg" alt="GitHub App Workflow - From PR to validated results" className="doc_img no-zoom"/>
+<img loading="lazy" src={require('../assets/images/kaneai-github-app/pr-kaneai-result-comment.png').default} alt="Result comment on a pull request: merge blocked, one of three tests failed, with the failing test named" className="doc_img"/>
 
 ---
 
-## Key Capabilities
+## How It Works
 
-### Automated AI Test Authoring
-
-Automatically generate test coverage for every pull request. KaneAI reads your code diff, PR description, README, and custom agent instructions to create automated tests that reflect actual business logic, not generic boilerplate.
-
-### Smart Intelligence
-
-KaneAI scans your existing test inventory in <BrandName /> Test Manager to find semantically similar test cases relevant to the PR changes. These existing tests are added alongside the newly generated test cases into the test run and executed on HyperExecute, maximizing test coverage by combining new and proven tests in a single validation cycle.
-
-### Seamless Execution
-
-Tests run automatically and seamlessly on <BrandName />'s HyperExecute infrastructure, in parallel across browsers, devices, and platforms. Time to first signal is measured in minutes, not hours.
-
-### In-Depth Insights
-
-Detailed execution reports enriched with AI-powered Root Cause Analysis, offering actionable recommendations. When tests fail, KaneAI analyzes logs, screenshots, network traces, and stack traces to surface the specific root cause, directly in your PR comment.
+1. **Comment.** Someone on your team writes `@kane-cli does this break checkout?` on a pull request.
+2. **Find the affected tests.** Kane CLI compares the change with your team's existing tests and picks the ones it affects.
+3. **Run them.** It builds your app from the pull request and runs those tests in Chrome.
+4. **Report.** It replies with the result, a link to the evidence, and two checks you can require before merging.
 
 ---
 
-## Prerequisites
+## Before You Begin
 
-Before implementing the <BrandName /> Cloud GitHub App in your development workflow, ensure your organization has the following:
+You need:
 
-### Account Requirements
+- **A <BrandName /> account with credits.** Each test run uses credits. <a href="https://www.testmuai.com/register/?redirectTo=https://kaneai.lambdatest.com/allocate-kane" onClick={CookieTrackingSignup}>Sign up</a> to start a 7-day free trial.
+- **A GitHub organization owner** to approve the install.
+- **A Test Manager project with designed tests** for your app, with the tests committed to the repository in `.testmuai/tests/`. See [Designing tests from use cases](/support/docs/kane-cli-assurance-design/).
+- **The command that builds and starts your app** on Linux, for example `npm ci && npm run build && npm start`.
 
-- **<BrandName /> Account**: An active <BrandName /> account with appropriate licensing. <a href="https://www.testmuai.com/register/?redirectTo=https://kaneai.lambdatest.com/allocate-kane" onClick={CookieTrackingSignup}>Sign up now</a> if you don't have an account yet.
-
-- **KaneAI Access**: This integration requires KaneAI to be enabled on your <BrandName /> account. New signups can start a 7-day free trial to explore KaneAI's key workflows.
-
-<div style={{textAlign: 'center', margin: '20px 0'}}>
-<a href="https://www.testmuai.com/register/?redirectTo=https://kaneai.lambdatest.com/allocate-kane" style={{display: 'inline-block', backgroundColor: '#1F883D', color: '#ffffff', padding: '8px 18px', borderRadius: '6px', fontSize: '14px', fontWeight: '600', textDecoration: 'none'}}>Start KaneAI Free Trial →</a>
-</div>
-
-<img loading="lazy" src={require('../assets/images/kaneai-github-app/allocate-free-kane-trial.png').default} alt="KaneAI free trial signup" className="doc_img"/>
-
-### Repository Requirements
-
-- **GitHub Repository Access**: Administrative access to the GitHub repositories where you want to install the app
-- **Repository README** *(recommended)*: A descriptive `README.md` in your repository improves test quality. KaneAI uses it to understand your application's purpose, architecture, and key user workflows.
-
-
----
-
-## Installation
-
-Follow these steps to install and authorize the <BrandName /> Cloud GitHub App for your organization.
-
-### Step 1: Access GitHub Marketplace
-
-Navigate to the [<BrandName /> Cloud GitHub App](https://github.com/apps/lambdatest-ai-cloud) on GitHub Marketplace and click **Install** to begin the installation process.
-
-<img loading="lazy" src={require('../assets/images/kaneai-github-app/github-actions-one.png').default} alt="Trigger KaneAI workflow" className="doc_img"/>
-
-
-### Step 2: Configure Repository Access
-
-During installation, you'll need to specify which repositories should have access to the app:
-
-- **Organization-wide Installation**: Select **All repositories** to enable the app across your entire GitHub organization
-- **Selective Installation**: Choose **Only select repositories** and specify individual repositories for more granular control
-
-<img loading="lazy" src={require('../assets/images/kaneai-github-app/github-actions-two.png').default} alt="Trigger KaneAI workflow" className="doc_img"/>
-
-After making your selection and clicking the **Install and Authorize** button, you will be redirected to <BrandName /> where you will be asked to login.
-
-Once done, you will be redirected to the Integrations page.  
-
-<img loading="lazy" src={require('../assets/images/kaneai-github-app/github-actions-four.png').default} alt="Trigger KaneAI workflow" className="doc_img"/>
-
-:::tip Best Practice
-For pilot programs or initial rollouts, we recommend installing on a select subset of repositories first. Once your team is comfortable with the workflow, you can expand access organization-wide.
-:::
-
-### Step 3: Verify Successful Installation
-
-Confirm the installation was successful by:
-
-1. Navigating to your GitHub organization's **Settings** page
-2. In left side menu under **Integrations**, click **Applications**.
-3. Selecting **Installed GitHub Apps** from the left sidebar
-4. Verifying that **<BrandName /> Cloud** appears in the list of installed applications
-
-You can also click on the app to review and modify repository access permissions at any time.
-
-<img loading="lazy" src={require('../assets/images/kaneai-github-app/github-app-install-success-page.png').default} alt="Trigger KaneAI workflow" className="doc_img"/>
-
-
----
-
-### Uninstalling the GitHub App
-
-If you need to remove the <BrandName /> Cloud GitHub App from your organization:
-
-1. Navigate to the [<BrandName /> Cloud GitHub App](https://github.com/apps/lambdatest-ai-cloud) on GitHub Marketplace
-2. Click on the **Configure** button to access the app settings
-3. Scroll down to the bottom of the page to find the **Danger Zone** section
-4. Click on the **Uninstall** button to remove the app from your organization
-5. Confirm the uninstallation when prompted
-
-<img loading="lazy" src={require('../assets/images/kaneai-github-app/uninstall-github-app.png').default} alt="Uninstall GitHub App" className="doc_img"/>
-
-
-:::caution
-Uninstalling the GitHub App will stop all AI-powered test generation workflows on your pull requests. This action cannot be undone, and you'll need to reinstall the app to restore functionality.
+:::note
+Pull requests from forks aren't supported.
 :::
 
 ---
 
-## Repository Configuration
+## Set Up the App
 
-After installing the GitHub App, each repository requires a configuration file to connect your GitHub workflow with your <BrandName /> Test Manager environment. This configuration defines where tests should be stored, who should be assigned, and which environment to test against.
+Setup takes about 3 minutes once an organization owner approves the install.
 
-### Configuration File Setup
+### Step 1: Connect GitHub
 
-Create a `.lambdatest/config.yaml` file in the root directory of your repository with the following structure:
+1. Open [TestMu AI Cloud](https://integrations.lambdatest.com/testmu-ai-cloud) on the Integrations page and click **Connect GitHub**.
+2. On GitHub, choose **Only select repositories**, pick the repositories to test, and click **Install**.
+
+<img loading="lazy" src={require('../assets/images/kaneai-github-app/install-select-repositories.png').default} alt="GitHub install page for TestMu AI Cloud with Only select repositories chosen" className="doc_img"/>
+
+**Result:** the Integrations page lists the repositories you chose.
+
+### Step 2: Open the Setup Pull Request
+
+For each repository in the list:
+
+1. Click **Link project** and pick the Test Manager project that holds its tests.
+2. Click **Open setup PR**.
+
+<img loading="lazy" src={require('../assets/images/kaneai-github-app/integrations-repositories.png').default} alt="Integrations page listing repositories with their setup status, Test Manager project and Open setup PR button" className="doc_img"/>
+
+**Result:** the app opens a pull request named **Set up kane-cli on pull requests** in the repository.
+
+:::tip
+Turn on **Fill in app.start for me** to have KaneAI suggest how your app starts. It reads build files such as `package.json` and `Dockerfile`, and never reads `.env` files.
+:::
+
+### Step 3: Review and Merge
+
+The setup pull request adds a workflow and a settings file, `.github/kane-cli.yml`. It adds no secrets.
+
+1. In `.github/kane-cli.yml`, check that `app.start` builds and starts your app, and that `app.url` is the address it runs on.
+2. Merge the pull request into your default branch.
+
+<img loading="lazy" src={require('../assets/images/kaneai-github-app/setup-pull-request.png').default} alt="Setup pull request adding the workflow and the .github/kane-cli.yml settings file" className="doc_img"/>
+
+**Result:** the repository shows **Merged** on the Integrations page.
+
+### Step 4: Ask Your First Question
+
+On any open pull request, post a new comment:
+
+<VerifiedTag value="Verified" />
+
+```text
+@kane-cli does this break checkout?
+```
+
+<img loading="lazy" src={require('../assets/images/kaneai-github-app/kaneai-working-comment.png').default} alt="Working comment listing the affected tests and their progress" className="doc_img"/>
+
+**Result:** Kane CLI reacts with 👀, shows progress for each test, then posts its answer and mentions you.
+
+---
+
+## Ask @kane-cli
+
+Start a line with `@kane-cli`, then ask in your own words. These are the most common requests:
+
+| Ask | What happens |
+|-----|--------------|
+| `@kane-cli does this break checkout?` | Finds the tests the change affects and runs them |
+| `@kane-cli rerun the failed ones` | Runs only the tests that failed last time |
+| `@kane-cli run the "Apply a promo code" tests` | Runs the tests you name from the linked project |
+| `@kane-cli why did "Apply a promo code" fail?` | Explains the failure from the last run, without running anything |
+| `@kane-cli help` | Lists everything you can ask |
+
+<details>
+<summary style={{background: 'transparent', color: 'inherit'}}>More requests</summary>
+
+| Ask | What happens |
+|-----|--------------|
+| `@kane-cli which tests does this PR impact?` | Lists the affected tests with a reason for each, then runs them unless you turned off `auto_continue` |
+| `@kane-cli go ahead` | Runs the affected tests |
+| `@kane-cli run them with the checkout policy` | Runs the tests and judges them against a policy you named in the settings |
+| `@kane-cli what does this PR change?` | Summarizes the pull request |
+| `@kane-cli show the results as a chart` | Shows the last results as a chart |
+| `@kane-cli explain the policy` | Explains the rules that judge each run |
+
+</details>
+
+Kane CLI keeps one conversation per pull request, so a follow-up such as `rerun the failed ones` knows which tests ran before.
+
+### Review the Evidence
+
+Each run that executes tests produces an evidence pack with the steps, screenshots and logs. Click **Open the evidence pack** in the result comment to see it in the Evidence Viewer.
+
+<img loading="lazy" src={require('../assets/images/kaneai-github-app/evidence-viewer.png').default} alt="Evidence Viewer showing the steps of a failed test and the screenshot of the failing step" className="doc_img"/>
+
+---
+
+<a id="configure-kane-cli-with-githubkane-cliyml"></a>
+
+## Configuration
+
+The setup pull request creates `.github/kane-cli.yml`. Kane CLI reads it from the **default branch** only, so a pull request can't change its own rules. A complete file looks like this:
 
 <VerifiedTag value="Verified" />
 
 ```yaml
-# LambdaTest AI Cloud Configuration
-project_id: "your_project_id"
-folder_id: "your_folder_id"
-assignee: your_user_id
-configuration_name: "Chrome on Windows"   # Name of the KaneAI Web configuration
-test_url: "https://your-deployed-app-url.com/"
-tunnel_name: "your_tunnel_name"  # Optional: set if using the same tunnel across PRs
-scenario_limit: 3                # Optional: how many scenarios to generate (1-20)
-test_cases_per_scenario: 5       # Optional: test cases per scenario (1-20, defaults to 10)
+version: 1
+
+# Who may ask kane-cli questions, and who may make it run tests.
+access:
+  ask: [OWNER, MEMBER, COLLABORATOR]
+  run: [OWNER, MEMBER, COLLABORATOR]
+
+# Named policies a request can pick ("@kane-cli run them with the checkout policy").
+policies:
+  checkout: .github/kane/checkout-policy.yaml
+
+# The policy every run is judged against.
+policy: .github/kane/checkout-policy.yaml
+
+auto_continue: true
+heal: true
+parallel: 2
+
+# The PR's own build, started from the PR checkout while its tests run.
+app:
+  start: npm ci --no-audit --no-fund && npm run build && npm start
+  url: http://127.0.0.1:3000
+  ready_path: /
+  timeout_seconds: 300
 ```
 
-### Configuration Parameters
+### Settings
 
-| Parameter | Description |
-|-----------|-------------|
-| `project_id` | The unique identifier for your <BrandName /> Test Manager project |
-| `folder_id` | The folder where generated test cases will be organized |
-| `assignee` | The <BrandName /> user ID who will be assigned to test runs for executions |
-| `configuration_name` | *(Recommended)* The name of the KaneAI Web configuration to run tests against, exactly as it appears in Test Manager (for example, `"Chrome on Windows"`). Matching is case-insensitive. |
-| `configuration_id` | *(Legacy)* The numeric ID of the target testing environment. Still supported for existing repositories, but `configuration_name` takes precedence when both are set. |
-| `test_url` | The base URL of your application under test (your staging or testing environment URL) |
-| `tunnel_name` | *(Optional)* The name of the <BrandName /> tunnel to use for testing. Set this when the same tunnel is reused across all PRs. Can be overridden per PR using the `--tunnel` flag in the trigger comment. |
-| `scenario_limit` | *(Optional)* Caps how many test scenarios KaneAI generates for a PR. Accepts a value between **1 and 20**. Can be overridden per PR using the `--max-scenarios` flag. |
-| `test_cases_per_scenario` | *(Optional)* Caps how many test cases are generated within each scenario. Accepts a value between **1 and 20**, and defaults to **10** when not set. Can be overridden per PR using the `--max-test-cases` flag. |
+If a setting is wrong, Kane CLI replies on the pull request with the name of the setting to fix.
 
-After installing the GitHub App, you are redirected to the [integration settings page](https://integrations.lambdatest.com/githubci/install) where all configuration values (project ID, folder ID, assignee, and environment ID) are displayed with a **copy button**. Use these to populate your `.lambdatest/config.yaml` file directly.
+<details>
+<summary style={{background: 'transparent', color: 'inherit'}}>View all settings and defaults</summary>
 
-<img loading="lazy" src={require('../assets/images/kaneai-github-app/github-actions-three.png').default} alt="Copy configuration values from integration sidebar" className="doc_img"/>
+| Key | Default | Meaning |
+|-----|---------|---------|
+| `version` | `1` | Must be `1` |
+| `access.ask` | `[OWNER, MEMBER, COLLABORATOR]` | Who can ask questions, by their GitHub role in the repository. `MEMBER` also covers anyone with write access |
+| `access.run` | `[OWNER, MEMBER, COLLABORATOR]` | Who can run tests, by the same roles |
+| `policies` | `{}` | Named policies a request can pick, as `name: path` |
+| `policy` | none | The policy file every run is judged against |
+| `auto_continue` | `true` | `true` runs the affected tests right away. `false` lists them and waits for `@kane-cli go ahead` |
+| `heal` | `true` | `true` re-records a test step that no longer matches the page and marks that test in the comment. `false` reports the step as failed |
+| `intro` | `true` | Used only when you [set up without the app](#set-up-without-the-app). `true` posts a short note on each new pull request. `false` turns it off |
+| `parallel` | `1` | How many tests run at once on the runner (1 to 8), with one Chrome each |
+| `app.start` | none | Command that builds and serves the app from the pull request's code. Without `app`, tests run against their own `url:` |
+| `app.url` | `http://127.0.0.1:3000` | Where the app answers. Every test opens this URL first |
+| `app.ready_path` | `/` | Path polled until the app answers |
+| `app.timeout_seconds` | `60` | How long Kane CLI waits for the app (1 to 900). Allow time for the build |
 
-> **Note:** All configuration IDs can also be retrieved programmatically from the [<BrandName /> Test Manager API Documentation](https://www.testmuai.com/support/api-doc/?key=test-management).
+</details>
 
-### How the Test Configuration Is Selected
+### Runners
 
-KaneAI resolves which configuration to run your tests on in the following order:
+The setup pull request uses the GitHub-hosted `ubuntu-latest` runner, where Kane CLI installs Chrome for you. On a self-hosted runner:
 
-1. The `--config` flag in the trigger comment, if provided
-2. `configuration_name` in `.lambdatest/config.yaml`
-3. `configuration_id` (or the deprecated `environment_id`) in `.lambdatest/config.yaml`
-4. **Auto-selection**, when none of the above is set
+- Keep the `install-chrome` input on, or set `KANE_CLI_CHROME_PATH` to your Chrome.
+- Keep the port in `app.url` free.
+- Expect runs on the same machine to wait for each other.
 
-With auto-selection, KaneAI picks a runnable KaneAI Web configuration from your account on its own, so you can start validating pull requests without configuring an environment first. The chosen configuration is reported in the progress tracker comment, along with the exact `configuration_name` value to add to your config file if you want to pin it for future runs.
+---
 
-:::note
-KaneAI Web supports **desktop** configurations only. Only configurations that are complete and runnable are considered, whether you name one explicitly or let KaneAI auto-select.
-:::
+<a id="block-merges-with-policies-and-checks"></a>
 
-### Configuration Error Handling
+## Block Merges on Failures
 
-When a run cannot start because of a configuration problem, KaneAI posts a comment on the pull request explaining exactly what went wrong and how to fix it, instead of failing silently:
+Each run reports two checks on the pull request:
 
-| Situation | What you get in the PR |
-|-----------|------------------------|
-| The `configuration_name` (or `--config` value) does not match any configuration | A table of the available KaneAI Web configurations in your account, plus the options to correct the config file, re-run with `--config`, or remove the key to let KaneAI auto-select |
-| The legacy `configuration_id` is not found | A list of available configurations with their names and IDs, and a prompt to migrate to `configuration_name` |
-| No runnable configuration exists in your account | Steps to create a KaneAI Web configuration in Test Manager, along with any existing configurations that are incomplete and only need to be finished |
-| `.lambdatest/config.yaml` cannot be parsed | The parsing error, followed by a complete, ready-to-copy config template with every supported field |
+| Check | Passes | Fails |
+|-------|--------|-------|
+| `kane-cli / tests` | Every test that ran passed | A test failed, or the run hit an error |
+| `kane-cli / policy` | The run met every blocking rule in your policy | A blocking rule failed. This check appears only when you set a policy |
 
-:::tip Maximize AI Context
-KaneAI uses your `README.md` and `agent.md` to improve test quality. Keep your README comprehensive (app overview, key workflows, tech stack) and use `agent.md` for custom instructions like testing priorities, scenarios to cover or skip, and domain-specific rules.
-:::
+GitHub blocks the merge only when you make a check required. In your repository, go to **Settings** > **Branches**, edit the branch protection rule, and add the checks under **Require status checks to pass before merging**.
 
-### Repository Structure
+<img loading="lazy" src={require('../assets/images/kaneai-github-app/rerun-clear-to-merge.png').default} alt="Reply after a rerun with a Clear to merge verdict and both checks passing" className="doc_img"/>
 
-Your final repository structure should look like this:
+### Add a Policy
+
+A policy is a list of rules, called gates, that each run must meet.
+
+1. Save a policy file, for example `.github/kane/checkout-policy.yaml`.
+2. Name the file under `policy` in `.github/kane-cli.yml`.
+3. Merge both files into the default branch.
+
+A gate with `severity: blocking` fails the check. A gate with `severity: warning` is reported but doesn't fail it.
+
+<details>
+<summary style={{background: 'transparent', color: 'inherit'}}>View an example policy</summary>
 
 <VerifiedTag value="Verified" />
 
-```
-your-repo/
-├── .lambdatest/
-│   └── config.yaml          # LambdaTest configuration
-    └── agent.md             # Optional file for custom instructions to enhance responses
-├── src/                     # Your application source code
-├── README.md                # Detailed project documentation (used by AI)
-└── ... other project files
+```yaml
+policy: checkout-pr
+gates:
+  - id: no-broken-tests
+    metric: totals.broken
+    equals: 0
+    severity: blocking
+    message: Every checkout test must pass.
+  - id: full-pass-rate
+    metric: pass_rate
+    min: 1
+    severity: blocking
+    message: The pass rate must be 100%.
+  - id: every-test-checks
+    metric: metrics.tests_without_checks
+    equals: 0
+    severity: blocking
+    message: Every test must assert something.
+  - id: no-healed-tests
+    metric: metrics.heal.healed_tests
+    max: 0
+    severity: warning
+    message: A healed test means the UI moved under a recorded step; review the heal.
 ```
 
-### Configuration Best Practices
-
-- **Environment Segregation**: Use separate `project_id` and `folder_id` values for different branches (e.g., staging vs. production) to maintain test organization
-- **Team Assignment**: Configure `assignee` to route test runs to the appropriate QA team member or use a shared team account for visibility
-- **Dynamic URLs**: For teams with ephemeral preview environments, consider parameterizing `test_url` or updating it per deployment
-- **Tune Coverage Depth**: Use `scenario_limit` and `test_cases_per_scenario` to balance breadth against turnaround time. Keep them low for fast-moving repositories with frequent small PRs, and raise them for critical repositories where deeper coverage matters more than speed
-- **Version Control**: Commit `.lambdatest/config.yaml` to your repository so all team members use consistent configuration
+</details>
 
 ---
 
-## Try It Out: Sample Repository
+## Security
 
-Explore the GitHub App workflow using our public sample repository:
+- **Sign-in without secrets.** On each run, GitHub gives the workflow a signed identity token (OIDC). <BrandName /> checks it and returns two short-lived tokens: one for this repository on GitHub, and one for your <BrandName /> account that lasts an hour.
+- **Your team only.** By default, owners, members and collaborators can ask questions and run tests. Change this with [`access`](#settings).
+- **No forks.** Kane CLI refuses pull requests from forks. For private repositories, also keep **Run workflows from fork pull requests** off on GitHub.
+- **Your code runs on your runner.** Kane CLI builds and starts the pull request's code on your GitHub Actions runner. Use a runner that is discarded after each job, such as `ubuntu-latest`, not a long-lived machine that holds other credentials.
+- **Secrets stay away from your app.** The app under test starts with none of the job's secrets or tokens in its environment.
+- **What <BrandName /> receives.** Your comment, your GitHub login and role, the repository, the pull request number and commit, and the linked project. The pull request's description, changed files, diff and test results are read only when needed to answer.
+- **Evidence.** The workflow keeps each evidence pack as a GitHub artifact for 30 days. Change `retention-days` in the workflow to keep it for longer or shorter.
 
-**[ai-native-quality-validation-sample](https://github.com/LambdaTest/ai-native-quality-validation-sample)**
+### App Permissions
 
-Browse the open pull requests to see:
-- AI-generated test cases
-- Test execution results
-- Root Cause Analysis comments
+GitHub shows these permissions when you install the app. They apply only to the repositories you choose.
 
-### Quick Start with Your Own Fork
-
-To experience the full workflow hands-on, fork the sample repository and run the GitHub App in your own environment:
-
-1. **Fork the repository**: Click **Fork** on the [sample repository](https://github.com/LambdaTest/ai-native-quality-validation-sample) to create a copy under your GitHub account.
-2. **Install the GitHub App**: Install the [<BrandName /> Cloud GitHub App](https://github.com/apps/lambdatest-ai-cloud) on your forked repository (see [Installation](#installation) above).
-3. **Configure your credentials**: Add the `.lambdatest/config.yaml` file with your <BrandName /> project ID, folder ID, and other configuration values (see [Repository Configuration](#repository-configuration)).
-4. **Set up GitHub Pages & Actions**: Enable GitHub Pages and GitHub Actions in your forked repository to handle deployment and workflows.
-5. **Trigger the workflow**: Open a pull request in your fork and comment `@TestMuAI Validate this PR` to see the full AI testing pipeline in action.
+| Permission | Access | Used to |
+|------------|--------|---------|
+| Contents | Read and write | Read build files and create the setup branch |
+| Workflows | Read and write | Add the workflow file in the setup pull request |
+| Pull requests, Issues | Read and write | Open the setup pull request and reply to comments |
+| Checks, Commit statuses | Read and write | Report results on the pull request |
+| Actions, Metadata | Read | Read workflow runs and basic repository details |
 
 ---
 
+<a id="set-up-without-the-github-app"></a>
 
-## Triggering Test Generation
+## Set Up Without the App
 
-With the GitHub App installed and your repository configured, you're ready to start generating AI-powered tests for your pull requests.
+If you can't install a GitHub App, run the same [GitHub Action](https://github.com/LambdaTest/kane-cli/tree/main/integrations/github-action/kane-cli-pr) with repository secrets:
 
-### Initiating the Workflow
+1. Add `LT_USERNAME` and `LT_ACCESS_KEY` as repository secrets. Find them in your <BrandName /> dashboard under **Settings** > **Keys**.
+2. Copy [kane-cli.yml](https://github.com/LambdaTest/kane-cli/blob/main/integrations/github-action/kane-cli-pr/examples/kane-cli.yml) to `.github/kane-cli.yml`, and set `app.start` and `app.url` for your app.
+3. Copy [checkout-policy.yaml](https://github.com/LambdaTest/kane-cli/blob/main/integrations/github-action/kane-cli-pr/examples/checkout-policy.yaml) to `.github/kane/checkout-policy.yaml`.
+4. Copy [kane.yml](https://github.com/LambdaTest/kane-cli/blob/main/integrations/github-action/kane-cli-pr/examples/kane.yml) to `.github/workflows/kane.yml`.
+5. Merge the files into your default branch.
 
-The test generation workflow is triggered through a simple comment on any pull request:
+With this setup, replies come from `github-actions[bot]`. Kane CLI also posts a short note on each new pull request with questions you can ask. Set `intro: false` in `.github/kane-cli.yml` to turn the note off.
 
-1. **Create a Pull Request**: Push your feature branch and open a PR as you normally would.
-2. **Add a Trigger Comment**: Post a command in the PR comments section.
-
-### Available Commands
-
-| Command | Description |
-|---------|-------------|
-| `@TestMuAI Validate this PR` | Triggers the full AI testing workflow: analysis, generation, execution, and reporting |
-| `@KaneAI Validate this PR` | Alias for the above |
-
-<img loading="lazy" src={require('../assets/images/kaneai-github-app/1-flow_triggered.png').default} alt="Trigger KaneAI workflow" className="doc_img"/>
-
-### Optional Parameters
-
-You can extend any trigger command with optional parameters to customize test execution for a specific PR:
-
-| Parameter | Description |
-|-----------|-------------|
-| `--url <test_url>` | Overrides the `test_url` set in `.lambdatest/config.yaml` for this PR. Useful for ephemeral preview environments where the deployment URL changes per PR. |
-| `--tunnel <tunnel_name>` | Routes test traffic through a named <BrandName /> tunnel. Required when testing against a locally hosted or privately accessible environment that is not publicly reachable. |
-| `--config <name>` | Overrides the configuration for this run. Pass the configuration name as shown in Test Manager, wrapping multi-word names in double quotes (for example, `--config "Chrome on Windows"`). A purely numeric value is treated as a legacy configuration ID. |
-| `--max-scenarios <N>` | Overrides `scenario_limit` for this run. Accepts a value between **1 and 20**. |
-| `--max-test-cases <N>` | Overrides `test_cases_per_scenario` for this run. Accepts a value between **1 and 20**. |
-
-**Example:**
+<details>
+<summary style={{background: 'transparent', color: 'inherit'}}>View the full workflow</summary>
 
 <VerifiedTag value="Verified" />
 
+```yaml
+name: kane-cli
+
+on:
+  issue_comment:
+    types: [created]
+  pull_request_review_comment:
+    types: [created]
+  # The note on each new pull request. Remove this event to never post it.
+  pull_request:
+    types: [opened, reopened, ready_for_review]
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+  checks: write
+
+jobs:
+  intro:
+    # Needs only the workflow token: no checkout, no sign-in, no secrets.
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: LambdaTest/kane-cli/integrations/github-action/kane-cli-pr@kane-cli-pr-v1
+        with:
+          phase: intro
+
+  kane:
+    # The action itself only answers a comment with a line that starts with @kane-cli.
+    if: github.event.comment.user.type != 'Bot' && contains(github.event.comment.body, '@kane-cli')
+    # One kane-cli job per pull request at a time; a second comment waits for the first.
+    concurrency:
+      group: kane-${{ github.event.issue.number || github.event.pull_request.number }}
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      # The default branch, by name: policy files are read from here.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+
+      # The PR head, for impact and runs. fetch-depth 0 brings the base commit.
+      - name: Check out the PR head
+        if: github.event.issue.pull_request || github.event.pull_request
+        uses: actions/checkout@v4
+        with:
+          ref: refs/pull/${{ github.event.issue.number || github.event.pull_request.number }}/head
+          path: pr
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: kane-cli
+        id: kane
+        uses: LambdaTest/kane-cli/integrations/github-action/kane-cli-pr@kane-cli-pr-v1
+        with:
+          phase: run
+          username: ${{ secrets.LT_USERNAME }}
+          access-key: ${{ secrets.LT_ACCESS_KEY }}
+          pr-path: pr
+
+      - name: Upload the evidence pack
+        id: evidence
+        if: always() && steps.kane.outputs.evidence-path != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: kane-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ steps.kane.outputs.evidence-path }}
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Upload kane-cli's run log
+        if: always() && steps.kane.outputs.logs-path != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: kane-logs-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ steps.kane.outputs.logs-path }}
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: kane-cli report
+        if: always()
+        uses: LambdaTest/kane-cli/integrations/github-action/kane-cli-pr@kane-cli-pr-v1
+        with:
+          phase: report
+          username: ${{ secrets.LT_USERNAME }}
+          access-key: ${{ secrets.LT_ACCESS_KEY }}
+          artifact-id: ${{ steps.evidence.outputs.artifact-id }}
 ```
-@TestMuAI Validate this PR --url https://preview-123.your-app.com --tunnel my-tunnel-name
-```
 
-<VerifiedTag value="Verified" />
-
-```
-@TestMuAI Validate this PR --config "Chrome on Windows" --max-scenarios 3 --max-test-cases 5
-```
-
-All parameters are independent. Use any one of them on its own, or combine the ones that apply to a given run. Every flag takes precedence over the corresponding value in `.lambdatest/config.yaml`, and applies only to that run, so you can experiment on a single pull request without editing the config file.
-
-:::note
-If `--max-scenarios` or `--max-test-cases` is given a value outside the supported 1-20 range, the flag is ignored and KaneAI posts a comment telling you so. The run continues using the value from `.lambdatest/config.yaml`, or the default.
-:::
-
-### Setting Up Tunnel Testing
-
-When your application runs on a local machine, private network, or staging environment not accessible from the internet, use the `--tunnel` flag to route test traffic through a secure <BrandName /> tunnel.
-
-**Before triggering the workflow with `--tunnel`:**
-
-1. Start a <BrandName /> tunnel on the machine that can reach your application. The tunnel must be active at the time the workflow is triggered.
-2. Note the tunnel name you assigned when starting the tunnel.
-3. Pass that exact tunnel name as the `--tunnel` value in your PR comment.
-
-For complete setup instructions, refer to the [KaneAI Tunnel Support documentation](https://www.testmuai.com/support/docs/kane-ai-geolocation-tunnel-proxy/#tunnel-support).
-
-
-### What Happens Next
-
-After you post the trigger comment, KaneAI immediately begins working:
-
-1. **Code Analysis**: The AI examines all code changes in the pull request, including file modifications, additions, and deletions.
-2. **Context Gathering**: Your repository's README.md, PR title, description, comments, and AGENT.md are analyzed to understand application context.
-3. **Test Strategy**: Based on the changes and context, the AI determines which areas require testing and what scenarios to cover.
-4. **Test Generation**: Intelligent test cases are created with appropriate assertions, validations, and edge case handling.
-
-:::tip Fast Feedback
-The first signal, test plan and progress tracker, appears in your PR within approximately **1 minute** of triggering the workflow. Full execution and reporting typically completes within minutes, depending on test volume and complexity.
-:::
+</details>
 
 ---
 
-## Live PR Updates, Step by Step
+## Troubleshooting
 
-From the moment you trigger the workflow, KaneAI posts real-time updates directly in your pull request. Every phase, from analysis through execution to reporting, is visible without leaving GitHub. Here is what happens at each stage.
+| Problem | Fix |
+|---------|-----|
+| No reply to your comment | Post a new comment with `@kane-cli` at the start of a line. Edited comments, mentions in the middle of a sentence, quotes and code blocks are ignored |
+| Kane CLI says it isn't set up on this repository | Merge the setup pull request linked in the reply |
+| You aren't allowed to ask or run tests | Ask a repository admin to add you under [`access`](#settings) in `.github/kane-cli.yml` |
+| Sign-in was refused | Check that the app is installed on the repository and that the workflow still has the `id-token: write` permission |
+| The app never answered | Check `app.start` and `app.url`, and raise `app.timeout_seconds` if the build is slow |
+| The reply names a wrong setting | Fix that setting in `.github/kane-cli.yml` on the default branch |
+| The reply says *matched by keywords* | Link the repository to a Test Manager project on the Integrations page |
 
-### Step 1: Real-Time Progress Tracker
-
-As soon as the workflow begins, KaneAI posts a comprehensive progress tracker comment to your PR. This dynamic comment serves as your single source of truth for the entire testing operation.
-
-**The Progress Tracker includes:**
-
-- **Current Workflow Status**: Real-time updates on which phase is currently executing
-- **Test Case Pipeline**: Progress through analysis, generation, authoring, and code generation phases
-- **Intelligent Test Case Suggestion**: AI identifies existing semantically similar test cases from your project and adds them to the test run alongside newly generated tests
-- **Test Run Management**: Execution status, including configuration, triggering, monitoring, and completion
-- **Reporting Status**: Final report generation and PR approval recommendation
-
-The tracker automatically updates as each stage completes, no manual refreshes required.
-
-<img loading="lazy" src={require('../assets/images/kaneai-github-app/2-progress-tracker.png').default} alt="KaneAI Progress Tracker" className="doc_img"/>
-
-
-### Step 2: Automated AI Test Authoring
-
-Once KaneAI completes test generation, a detailed comment lists every test case that was created. These are not generic tests. They reflect the specific code changes in your PR and your application's business context.
-
-Each entry includes:
-
-- **Test Case ID**: A clickable link (e.g., TC-14822) that opens the test case directly in <BrandName /> Test Manager. Any user in your organization with Test Manager access can open these links.
-- **Status**: The current authoring state of each test case. When a test case is in **Authoring** status, the link redirects to the live KaneAI session where the test is being authored in real time.
-
-:::note Access Permissions
-- **Test Case links** (TC-XXXXX) can be accessed by any user in your organization who has <BrandName /> Test Manager access.
-- **Authoring status links** can only be accessed by the user who integrated the GitHub App, as they redirect to that user's live KaneAI session.
-:::
-
-When a PR produces more than one scenario, the test cases are grouped by scenario instead of being listed in a single flat table, so it is clear which scenario each test case belongs to. Test cases stay numbered sequentially across all scenarios, and only the first group is expanded by default to keep the comment compact.
-
-Test cases that KaneAI could not convert into executable automation are marked as **Not automated**, with a note explaining how many were affected. These test cases still exist in Test Manager, but they are not part of the test run, so the comment reflects what actually gets executed.
-
-This comment updates dynamically as test authoring progresses, so you can monitor the transition from conceptual test cases to executable automation.
-
-<img loading="lazy" src={require('../assets/images/kaneai-github-app/3-test-cases-generated.png').default} alt="AI Generated Test Cases" className="doc_img"/>
-
-
-### Step 3: Smart Intelligence (Similar Test Detection)
-
-KaneAI does not rely solely on newly generated tests. It scans your existing test inventory in <BrandName /> Test Manager to find semantically similar test cases that are relevant to the PR changes. These existing tests are added on top of the newly generated test cases into the test run for execution on HyperExecute. This is **Smart Intelligence** at work.
-
-- **Maximizes coverage**: Combines AI-generated tests with proven existing test cases, ensuring both new and established scenarios are validated in a single run.
-- **Leverages your test library**: Your team's existing test cases become active participants in every PR validation, not just historical records.
-- **Builds institutional knowledge**: Every test run enriches the system's understanding of your project, making future test suggestions progressively more accurate.
-
-<img loading="lazy" src={require('../assets/images/kaneai-github-app/4-similar-test-cases.png').default} alt="Semantically Similar Test Cases" className="doc_img"/>
-
-
-### Step 4: Seamless Execution on HyperExecute
-
-When test execution begins, a dedicated comment provides live status updates directly in your PR:
-
-- **Test Run Configuration**: Execution environment, browser matrix, and parallel execution settings
-- **Real-Time Execution Status**: Live updates as tests run, including pass/fail counts and completion percentage
-- **HyperExecute Dashboard Link**: Direct access to detailed logs, screenshots, video recordings, and network traces
-
-Tests run in parallel across browsers, devices, and operating systems on <BrandName />'s HyperExecute infrastructure, delivering results at scale without queuing delays.
-
-:::note
-Test run link in this comment can be accessed by any user in your organization who has <BrandName /> Test Manager access.
-:::
-
-<img loading="lazy" src={require('../assets/images/kaneai-github-app/5-test-run-created.png').default} alt="Test Run Execution" className="doc_img"/>
-
-
-### Step 5: In-Depth Insights and Root Cause Analysis
-
-Upon completion, KaneAI generates a final report that goes far beyond simple pass/fail metrics:
-
-- **Executive Summary**: High-level test coverage and success rate for quick stakeholder review
-- **Detailed Test Results**: Pass/fail status for each individual test case with failure details
-- **PR Approval Recommendation**: Based on test results and failure severity, KaneAI suggests whether the PR should be approved, requires changes, or needs further investigation
-
-<img loading="lazy" src={require('../assets/images/kaneai-github-app/6-report-generated.png').default} alt="Final Report Generated" className="doc_img"/>
-
-
-For any failing test, KaneAI performs automated **Root Cause Analysis (RCA)** by correlating:
-
-- Screenshots and video replay at the point of failure
-- DOM state and selector changes
-- Network request logs and timing
-- Stack traces and error messages
-
-The RCA summary is posted directly in your PR, along with a clear recommendation: approve, request changes, or investigate further. Your team gets a readable diagnosis, not a raw stack dump.
-
-:::note
-Test run link in this comment can be accessed by any user in your organization who has <BrandName /> Test Manager access.
-:::
-
-<img loading="lazy" src={require('../assets/images/kaneai-github-app/7-rca-for-failed-tests.png').default} alt="AI Root Cause Analysis for Failed Tests" className="doc_img"/>
-
+If the problem continues, contact [support](mailto:support@testmuai.com) with a link to the pull request comment.
 
 ---
 
-## Why This Changes Your Workflow
+## Uninstall
 
-The <BrandName /> Cloud GitHub App eliminates the gap between code change and validated confidence. Instead of treating testing as a separate phase that happens after development, every pull request becomes a self-validating artifact.
+1. Open the [TestMu AI Cloud app on GitHub](https://github.com/apps/testmu-ai-cloud) and click **Configure**.
+2. Under **Danger zone**, click **Uninstall** and confirm.
 
-- **Automated AI Test Authoring**: KaneAI handles test design, script generation, and execution. Your team reviews results, not writes boilerplate.
-- **Smart Intelligence**: AI finds existing test cases semantically relevant to your PR changes and adds them alongside newly generated tests, maximizing coverage with every validation run.
-- **Seamless Execution**: Tests run automatically inside your PR workflow. Developers, QA engineers, and stakeholders all see the same information in the same place, no context switching required.
-- **In-Depth Insights**: AI Root Cause Analysis transforms cryptic test failures into actionable diagnoses with recommended fixes.
-
-:::note
-Every test run, result, and AI recommendation is permanently recorded in your PR history, providing a complete audit trail for compliance and retrospective analysis.
-:::
-
----
-
-## Video Walkthrough
-
-Watch the video below for a complete walkthrough of the <BrandName /> Cloud GitHub App in action, from installation to AI-powered test generation and reporting.
-
-<div className="ytframe">
-<div className="youtube" data-embed="GTiqj7FFWfg" data-loading-attribute="eager">
-  <div className="play-button"></div>
-</div>
-</div>
-
+After this, `@kane-cli` stops answering in every repository that uses the app. Install the app again to restore it.

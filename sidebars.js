@@ -1471,7 +1471,7 @@ module.exports = {
 
       {
         type: "doc",
-        label: "GitHub App Integration",
+        label: "TestMu AI Cloud GitHub App",
         id: "github-app-integration",
       },
       // {
