@@ -236,7 +236,7 @@ TestMu AI supports regional data residency and tenant isolation for regulated de
 - **Azure DevOps**: native app with work item linking and AI generation
 
 **Source Control & CI/CD:**
-- **GitHub App**: PR-based test triggering, auto test generation, RCA, status checks
+- **GitHub App**: comment `@kane-cli` on a pull request to run the tests it affects, with root cause, evidence and status checks
 - **Jenkins, GitHub Actions, GitLab CI, CircleCI, Azure Pipelines**: full CI/CD integration
 - **HyperExecute CLI**: integrate test execution into any pipeline
 
