@@ -102,7 +102,7 @@ Open **Scenarios** to filter by **Feature**, **Class**, **Category**, or **Resul
 
 <img loading="lazy" src={require('../assets/images/rook/rook-local-scenarios.png').default} alt="Local Scenarios tab with feature, class, category, and result filters and recorded Pass, Fail, and Unable to Verify outcomes" width="1440" height="900" className="doc_img"/>
 
-Click a scenario ID to read its goal, classification, acceptance criteria, and **History**. This is the **current test definition**, not proof that the scenario ran. Follow a history entry to its run, then select the scenario to inspect that attempt.
+Click a scenario ID to read its goal, classification, acceptance criteria, and **History**. This is the **current test definition**, not proof that the scenario ran. Click a history entry to open this scenario's result in that run (since 0.2.4; before, it opened the run).
 
 <img loading="lazy" src={require('../assets/images/rook/rook-local-scenario.png').default} alt="Local SC-006 definition for refund verification with three acceptance criteria and two runs in history" width="1440" height="900" className="doc_img"/>
 
@@ -437,7 +437,7 @@ If Rook cannot read the definition artifact, the page reports the missing criter
 
 #### Follow History to the Evidence {#scenario-details-follow-history-to-the-evidence}
 
-The header badge, such as **passed in latest run**, is latest-result context. It is not a permanent property of the scenario. **History** lists recorded runs; click a run ID to open that run, then its scenario row to reach the attempt's evidence. If it has never run, the page says so.
+The header badge, such as **passed in latest run**, is latest-result context. It is not a permanent property of the scenario. **History** lists recorded runs; click one to open this scenario's result in that run, with the attempt's evidence. If it has never run, the page says so.
 
 
 #### Change or Run the Scenario {#scenario-details-change-or-run-the-scenario}
