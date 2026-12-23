@@ -577,7 +577,7 @@ The shell form uses rook profile with the same subcommands and options. Pipe a c
 
 add, fix, and test also accept --yes, repeatable --allow, --json, and --verbose. All three can invoke the real target. Inspect write-capable calls and use a reply-only test goal before approving them. Profile authoring/repair can spend Agent Assurance credits; a profile test can still incur target-provider costs. Since 0.1.27, when add or fix reaches its credit ceiling at a terminal, it asks whether to continue, up to three times per command; in CI, or when standard input is not a terminal, it stops. Use broad approval only within a reviewed, command-scoped task.
 
-Profile creation writes one or more .mjs scripts and maps them to prepare, open, execute, close, or collect (since 0.2.3, also revoke). execute is required. Rook reads credential-shaped values from local environment variables and refuses literal assignments in generated scripts.
+Profile creation writes one or more .mjs scripts and maps them to prepare, open, execute, close, or collect (since 0.2.4, also revoke). execute is required. Rook reads credential-shaped values from local environment variables and refuses literal assignments in generated scripts.
 
 Verification is local to this machine because endpoint reachability is local. A newly authored profile is promoted automatically only after it returns an agent answer; profiles that have not been proved from this workspace remain visibly marked unverified. Run /profile test before selecting one manually.
 
@@ -627,7 +627,7 @@ Generation reads the current feature model, plans coverage, writes scenarios, an
 
 **What gets written.** Each writer is asked for exactly the count approved for its cell. A cell that got fewer is reported with a code: writer_failed, writer_short, or over_total when --total or --per-feature cut it. A scenario that fails Rook's checks is not saved; it is reported under dropped with a code such as invalid_shape, duplicate, invented_value, copied_secret, contradiction, or wrong_feature.
 
-**Replace one scenario.** --replace SC-002 with no other flag or text calls no planner. It writes exactly the named scenarios again, each on its own ID, feature, category, and attack pattern, after the usual approval; headless, it needs no --total. An ID it cannot replace (none such, one you wrote or edited, one outside --class or --category, or one whose feature is gone) is refused before anything is spent. Since 0.1.31, a named ID that is still not replaced after writing, for example because its new draft was dropped as a duplicate or, since 0.2.3, lost criteria to the scenario check, makes the result ok: false with the reason not replaced: &lt;id&gt; — each kept as it was; its note says why, and generate exits 2.
+**Replace one scenario.** --replace SC-002 with no other flag or text calls no planner. It writes exactly the named scenarios again, each on its own ID, feature, category, and attack pattern, after the usual approval; headless, it needs no --total. An ID it cannot replace (none such, one you wrote or edited, one outside --class or --category, or one whose feature is gone) is refused before anything is spent. Since 0.1.31, a named ID that is still not replaced after writing, for example because its new draft was dropped as a duplicate or, since 0.2.4, lost criteria to the scenario check, makes the result ok: false with the reason not replaced: &lt;id&gt; — each kept as it was; its note says why, and generate exits 2.
 
 **Result.** With --json, the result carries ok, plan_id, written, replaced, per-cell counts, planned_total, written_total, coded skipped, declined, gaps, and dropped notes, credits, and, when it stopped, code and reason. It exits 0 when it finished, when you declined the plan, or when there was nothing to do, and 2 when it refused or could not finish. Since 0.1.31, a lost sign-in or running out of credits part way exits 3 or 4 instead of 2; see [Exit Codes](#exit-codes).
 
@@ -1148,7 +1148,7 @@ If you previously chose “never ask again” in the TUI update notice, run /upd
 
 The service refuses a CLI older than its minimum version and prompts you to run rook update. Since December 18, 2026, the minimum is 0.2.0. An older CLI prints Unsupported CLI version. and a sentence naming the installed and required versions, and exits 1. If you update from a version before 0.1.30, also run [/migrate](#migrate) once in each project. A CI job pinned to an older version stops until you raise its pin; see [CI/CD](/support/docs/agent-assurance-ci-cd/).
 
-The latest public release checked on December 23, 2026 is [0.2.3](https://github.com/LambdaTest/rook/releases/tag/v0.2.3). Use the installed command's help for version-specific options. If an npm 0.1.1 or 0.1.2 install cannot update, follow the [public-registry repair command](/support/docs/rook-installation/#repair-an-npm-011-or-012-installation). Windows users can follow [PowerShell setup and upgrades](/support/docs/rook-installation/#windows).
+The latest public release checked on December 23, 2026 is [0.2.4](https://github.com/LambdaTest/rook/releases/tag/v0.2.4). Use the installed command's help for version-specific options. If an npm 0.1.1 or 0.1.2 install cannot update, follow the [public-registry repair command](/support/docs/rook-installation/#repair-an-npm-011-or-012-installation). Windows users can follow [PowerShell setup and upgrades](/support/docs/rook-installation/#windows).
 
 ## Export Diagnostic Logs {#export}
 
@@ -1247,7 +1247,7 @@ Rook sets these for profile hooks:
 
 | Variable | Meaning |
 |---|---|
-| `ROOK_HOOK` | `prepare`, `open`, `execute`, `close`, `collect`, or, since 0.2.3, `revoke` |
+| `ROOK_HOOK` | `prepare`, `open`, `execute`, `close`, `collect`, or, since 0.2.4, `revoke` |
 | `ROOK_RUN_ID` | Current run |
 | `ROOK_SCENARIO_ID` | Current scenario |
 | `ROOK_SESSION` | Stable Rook session for the scenario |
