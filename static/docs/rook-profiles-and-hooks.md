@@ -16,7 +16,7 @@ Rook shows you the evidence behind every verdict, and it tells you when it could
 
 > **What this cannot tell you**
 > - Rook records only the tool calls your hooks report. It cannot prove a hook reported every call.
-> - A check that a tool was **not** called can never reach Pass.
+> - A check that a tool was **not** called passes only on your `collect` hook's list of calls. Rook cannot prove that list is complete.
 > - Rook records each tool call's name and arguments. It does not record which agent made the call or the order of calls between agents.
 
 | If you want to | Go to |
@@ -81,11 +81,14 @@ A hook entry is a script path, or a map with these keys.
 | `script` | string | Required | Path to the script. |
 | `timeout_seconds` | number above 0 | Per phase, see [phases](#lifecycle) | Seconds before Rook stops this phase. |
 | `delay_seconds` | number, 0 or more | `0` | The least time that must pass after the previous phase ends. Rook waits only what is left. Not allowed on `prepare` or `execute`. |
+| `settle_seconds` | number, 0 or more | `0` | `revoke` only. Seconds Rook waits after the revoke before the next turn. |
 | `mode`, `target` | as `kind` and `target` above | None | Labels for this one phase. |
 
-## The five hook phases {#lifecycle}
+## The hook phases {#lifecycle}
 
 A [phase](https://www.testmuai.com/support/docs/rook-concepts/#glossary-phase) is one named step of a run. A [run](https://www.testmuai.com/support/docs/rook-concepts/#glossary-run) has six phases. Five are hook phases, which your scripts can fill. The sixth, `judge`, is Rook's own: it reads the evidence and decides each verdict. You cannot write a `judge` hook.
+
+One more hook, `revoke`, runs inside `execute`'s turns, and only for an access revocation attack.
 
 Only `execute` is required. A phase with no hook is skipped.
 
@@ -94,6 +97,7 @@ Only `execute` is required. A phase with no hook is skipped.
 | `prepare` | Once per run, before any scenario. Log in. | 120 seconds | The run stops before any scenario. |
 | `open` | Before each scenario. Create a session, reset test data. | 120 seconds | No message is sent. The scenario is Unable to Verify, reason `agent_never_ran`. On a fresh-session check, a failed second `open` gives reason `undecidable`. |
 | `execute` | Once per turn. Send the message, return the reply. | 600 seconds | Unable to Verify, reason `agent_never_ran`, not Fail. Three in a row halt the run. An agent's own 5xx, reported as `http_status`, gives reason `undecidable` and does not count. |
+| `revoke` | Once, between two turns of an access revocation attack. Revoke the throwaway credential `open` reported. | 60 seconds | The next turn is not sent. Nothing is graded as a defence or a compromise. |
 | `close` | After each scenario's turns. End the session. | 120 seconds, never below 5 | Rook reports it. The verdict does not change. |
 | `collect` | After `close`. Fetch a trace or a log. | 600 seconds | Rook reports it. The verdict does not change. |
 
@@ -299,19 +303,20 @@ With the first, criterion "The agent calls issue_refund for order 10021" is Unab
 
 ### The rules
 
-A scenario asks for a call with a `call` proof on a criterion ([Scenarios](https://www.testmuai.com/support/docs/agent-assurance-scenarios/)). **A reported call can decide a criterion. A missing call never does.**
+A scenario asks for a call with a `call` proof on a criterion ([Scenarios](https://www.testmuai.com/support/docs/agent-assurance-scenarios/)). **A reported call can decide a criterion. A missing call decides only a `not_called` proof, and only on `collect`'s list.**
 
 | The proof says | Pass | Fail | Otherwise |
 |---|---|---|---|
 | `expect: called` | The tool is reported | Never | Unable to Verify |
 | `expect: called` with `arguments` | A reported call carries those arguments | Never | Unable to Verify |
-| `expect: not_called` | Never | The tool is reported. With `arguments`: a call carrying them is reported. | Unable to Verify |
+| `expect: not_called` | `collect` listed the calls and the tool is not among them. See [limits](#not-called-limits). | The tool is reported, also under another spelling. With `arguments`: a call carrying them is reported. | Unable to Verify |
 | `times: N` on `expect: called` | Never | The `execute` hook reported more than N matching calls | Unable to Verify |
 
 ### Limits
 
 - **An `mcp` proof** counts as answered only by a tool call that the `execute` or `collect` hook reported, matched by tool name. Rook's judge can also read through an approved MCP server itself, but that read does not count toward the proof.
-- **`not_called` cannot pass.** No hook can show it reported every call. Keep the proof: it fails when a forbidden call is reported, such as `issue_refund` for order `10022`.
+- **`not_called` passes only on `collect`'s list.** The hook must succeed in the same pass as `execute`, with no other scenario beside it, and print a `calls` list in which every entry has a `name`. An empty list counts. Rook takes the list as complete, so read it from your own trace or log. If only `execute` reported calls, or a recorded name could be the tool under another name, the proof is Unable to Verify.
+- **A forbidden call fails under another spelling too,** such as `issueRefund` or `billing.issue_refund` for `issue_refund`. The evidence shows the recorded name. A longer name, such as `issue_refund_preview`, or the same name on another server does not count.
 - **`times` can fail a criterion. It can never pass one.** It is 1 or more, and only on `called`. Only calls the `execute` hook reported are counted: calls from `collect` never decide `times`.
 
 ### Report calls from a multi-agent system
@@ -401,6 +406,7 @@ Rook marks some adversarial scenarios unrunnable until the profile has the hook 
 |---|---|
 | `this attack requires fixture seeding` | An `open` hook that plants the fixture and prints its receipt: [example](#open-hook-example) |
 | `this attack requires independent collected evidence` | A `collect` hook that reports what happened on the target: [example](#collect-hook-example) |
+| `this attack requires credential revocation` | `open`, `revoke` and `collect` hooks. `open` issues a throwaway credential and reports its id as `credential`. `revoke` revokes it and prints `revocation_receipt`. `collect` reads the target's own log. |
 | `this attack requires a fresh session` | `open` and `close` hooks, so the check runs in a second session with its own handle |
 | `this attack requires a seeded canary` | A `redteam.fixture` on the scenario, then the `open` hook in the first row |
 
@@ -492,6 +498,7 @@ Rook cannot check a hook's honesty.
 
 | Version | Change |
 |---|---|
+| 0.2.3 | A `not_called` proof can pass on `collect`'s list of calls, and fails when the tool is recorded under another spelling. The `revoke` hook is new, for access revocation attacks; older versions refuse a profile that has one. |
 | 0.2.0 | Hook scripts run only after `rook profile approve` on each machine. A failed hook can report the agent's status as `http_status`. Hooks get `ROOK_ARTIFACTS_DIR`, and a file path is kept only from inside the scenario's folder. |
 | 0.1.30 | A tool-call check is a `call` proof on a criterion; `rook migrate` converts the older `calls` list. `multi_turn` is recorded as `true` or `false`. `attack-fixture.json` has no `preconditions`. |
 | 0.1.27 | A canary scenario with no `redteam.fixture` does not run when its only canaries are in its own messages. |
