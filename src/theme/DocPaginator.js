@@ -61,12 +61,27 @@ function isEmbodyDoc(pathname) {
   return pathname.replace(/\/+$/, '').split('/').pop().startsWith('embody-');
 }
 
+// Browser Cloud docs get the Browser Cloud banner the same way. Their pages are
+// named browser-cloud-*, plus these three whose slugs drop the prefix.
+const BROWSER_CLOUD_DOC_SLUGS = new Set([
+  'what-is-browser-cloud',
+  'launch-first-session',
+  'connect-to-session',
+]);
+
+function isBrowserCloudDoc(pathname) {
+  const slug = pathname.replace(/\/+$/, '').split('/').pop();
+  return slug.startsWith('browser-cloud-') || BROWSER_CLOUD_DOC_SLUGS.has(slug);
+}
+
 export default function DocPaginator(props) {
   const [showFeedback, setShowFeedback] = useState(true);
   // Separate from showFeedback on purpose: the CTA is suppressed on the agent
   // docs, but Help and Support and Related Articles must still render there.
   const [showKaneCta, setShowKaneCta] = useState(true);
-  const isEmbody = isEmbodyDoc(useLocation().pathname);
+  const { pathname } = useLocation();
+  const isEmbody = isEmbodyDoc(pathname);
+  const isBrowserCloud = isBrowserCloudDoc(pathname);
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -100,7 +115,23 @@ export default function DocPaginator(props) {
         </div>
       </aside>}
 
-      {showKaneCta && !isEmbody && <aside className="kane_cli_cta" aria-labelledby="kane-cli-cta-title">
+      {/* Copy and image are the blog's existing Browser Cloud banner (SignUpTopCta). */}
+      {isBrowserCloud && <aside className="kane_cli_cta embody_cta browser_cloud_cta" aria-labelledby="browser-cloud-cta-title">
+        <div className="kane_cli_cta_box">
+          <div className='kane_cli_cta_content'>
+            <p id="browser-cloud-cta-title" className="kane_cli_cta_title">Browser Cloud: Cloud Browsers Where AI Agents Stay Logged In</p>
+            <p>Your agent drives real Chrome via Playwright, Puppeteer or Selenium, with logins kept between runs, a localhost tunnel and session replay.</p>
+
+            <DemoPopup preselectedProductType="Browser-Cloud" />
+
+          </div>
+          <div className="embody_cta_stage">
+            <img loading="lazy" src="https://assets.testmu.ai/resources/images/uploads/2026/10/top-cta-browser-cloud.webp" alt="Browser Cloud Python SDK code that creates a cloud browser session" width="2000" height="1479" className="no-zoom"></img>
+          </div>
+        </div>
+      </aside>}
+
+      {showKaneCta && !isEmbody && !isBrowserCloud && <aside className="kane_cli_cta" aria-labelledby="kane-cli-cta-title">
         <div className="kane_cli_cta_box">
           <div className='kane_cli_cta_content'>
             <p id="kane-cli-cta-title" className="kane_cli_cta_title">Terminal First Testing With Kane CLI</p>
