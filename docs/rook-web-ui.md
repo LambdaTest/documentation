@@ -102,7 +102,7 @@ Open **Scenarios** to filter by **Feature**, **Class**, **Category**, or **Resul
 
 <img loading="lazy" src={require('../assets/images/rook/rook-local-scenarios.png').default} alt="Local Scenarios tab with feature, class, category, and result filters and recorded Pass, Fail, and Unable to Verify outcomes" width="1440" height="900" className="doc_img"/>
 
-Click a scenario ID to read its goal, classification, acceptance criteria, and **History**. This is the **current test definition**, not proof that the scenario ran. Click a history entry to open this scenario's result in that run (since 0.2.3; before, it opened the run).
+Click a scenario ID to read its goal, classification, acceptance criteria, and **History**. This is the **current test definition**, not proof that the scenario ran. Click a history entry to open this scenario's result in that run (since 0.2.4; before, it opened the run).
 
 <img loading="lazy" src={require('../assets/images/rook/rook-local-scenario.png').default} alt="Local SC-006 definition for refund verification with three acceptance criteria and two runs in history" width="1440" height="900" className="doc_img"/>
 
