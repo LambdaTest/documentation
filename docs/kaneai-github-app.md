@@ -1,9 +1,9 @@
 ---
 id: github-app-integration
-title: TestMu AI Cloud GitHub App
+title: "TestMu AI Cloud GitHub App: Ask Kane CLI About Any Pull Request"
 hide_title: true
 sidebar_label: TestMu AI Cloud GitHub App
-toc_max_heading_level: 2
+toc_max_heading_level: 3
 description: "Install the TestMu AI Cloud GitHub App, then comment @kane-cli on a pull request to run the tests your change affects and see the results on GitHub."
 keywords:
   - "github app"
@@ -32,7 +32,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
     "@type": "WebPage",
     "@id": "https://www.testmuai.com/support/docs/github-app-integration/"
   },
-  "headline": "TestMu AI Cloud GitHub App",
+  "headline": "TestMu AI Cloud GitHub App: Ask Kane CLI About Any Pull Request",
   "description": "Install the TestMu AI Cloud GitHub App, then comment @kane-cli on a pull request to run the tests your change affects and see the results on GitHub.",
   "url": "https://www.testmuai.com/support/docs/github-app-integration/",
   "image": {
@@ -119,26 +119,29 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 ]) }}
 />
 
-# TestMu AI Cloud GitHub App
+# TestMu AI Cloud GitHub App: Ask Kane CLI About Any Pull Request
 
-Test any pull request by writing a comment. Mention `@kane-cli` on a pull request, and Kane CLI runs the tests your change affects against that pull request's own build, then replies with the result and the evidence.
+The TestMu AI Cloud GitHub App brings Kane CLI into your pull requests. Comment `@kane-cli` on a pull request to run the tests your change affects, or to ask any question about the change, and Kane CLI answers in the same thread with the result and the evidence.
 
-Tests run in Chrome on your own GitHub Actions runners, and the app stores no keys in your repository.
+It works in three ways:
 
-<img loading="lazy" src={require('../assets/images/kaneai-github-app/pr-kaneai-result-comment.png').default} alt="Result comment on a pull request: merge blocked, one of three tests failed, with the failing test named" className="doc_img"/>
+- **On every pull request.** When a pull request opens, the app posts a note with what the pull request changes and the questions you can ask.
+- **Start a run yourself.** Comment `@kane-cli does this break checkout?` and Kane CLI builds the pull request's own code on your GitHub Actions runner and runs the tests the change affects in Chrome.
+- **Ask any question.** Comment `@kane-cli` with a question such as `why did this fail?` or `what does this PR change?`, and Kane CLI answers in the thread. Follow-ups remember the earlier runs.
+
+The result comment gives the verdict, the tests and the policy result, and the evidence pack opens from the pull request, so nobody has to leave GitHub. The app signs in with GitHub OIDC, so no keys are stored in your repository.
+
+<img loading="lazy" src={require('../assets/images/kaneai-github-app/gh-ask.gif').default} alt="A developer asks @kane-cli does this break the cart? on a pull request and Kane CLI starts the impacted tests" className="doc_img"/>
+
+<img loading="lazy" src={require('../assets/images/kaneai-github-app/gh-result.gif').default} alt="The result comment on the pull request: verdict, failing test, policy gates and checks" className="doc_img"/>
 
 ---
 
-## How It Works
+## How to Integrate
 
-1. **Comment.** Someone on your team writes `@kane-cli does this break checkout?` on a pull request.
-2. **Find the affected tests.** Kane CLI compares the change with your team's existing tests and picks the ones it affects.
-3. **Run them.** It builds your app from the pull request and runs those tests in Chrome.
-4. **Report.** It replies with the result, a link to the evidence, and two checks you can require before merging.
+Setup takes about 3 minutes once an organization owner approves the install.
 
----
-
-## Before You Begin
+### Before You Begin
 
 You need:
 
@@ -146,34 +149,41 @@ You need:
 - **A GitHub organization owner** to approve the install.
 - **A Test Manager project with designed tests** for your app, with the tests committed to the repository in `.testmuai/tests/`. See [Designing tests from use cases](/support/docs/kane-cli-assurance-design/).
 - **The command that builds and starts your app** on Linux, for example `npm ci && npm run build && npm start`.
+- **A repository README** *(recommended)*. KaneAI uses `README.md` to understand your app's purpose, architecture and key user workflows, which improves test quality.
 
 :::note
 Pull requests from forks aren't supported.
 :::
 
----
-
-## Set Up the App
-
-Setup takes about 3 minutes once an organization owner approves the install.
+:::tip Maximize AI Context
+KaneAI uses your `README.md` and `agent.md` to improve test quality. Keep your README complete (app overview, key workflows, tech stack), and use `agent.md` for custom instructions such as testing priorities, scenarios to cover or skip, and domain-specific rules.
+:::
 
 ### Step 1: Connect GitHub
 
 1. Open [TestMu AI Cloud](https://integrations.lambdatest.com/testmu-ai-cloud) on the Integrations page and click **Connect GitHub**.
 2. On GitHub, choose **Only select repositories**, pick the repositories to test, and click **Install**.
 
-<img loading="lazy" src={require('../assets/images/kaneai-github-app/install-select-repositories.png').default} alt="GitHub install page for TestMu AI Cloud with Only select repositories chosen" className="doc_img"/>
+
+<img loading="lazy" src={require('../assets/images/kaneai-github-app/gh-install.gif').default} alt="Installing TestMu AI Cloud from the Integrations page and choosing the repositories on GitHub" className="doc_img"/>
+
+<img loading="lazy" src={require('../assets/images/kaneai-github-app/gh-install.png').default} alt="GitHub install page for TestMu AI Cloud with Only select repositories chosen" className="doc_img" style={{maxWidth: '520px', display: 'block', margin: '0 auto'}}/>
 
 **Result:** the Integrations page lists the repositories you chose.
 
-### Step 2: Open the Setup Pull Request
+:::tip Best Practice
+For pilot programs or first rollouts, install the app on a few repositories first. Once your team is comfortable with the workflow, expand access to the whole organization.
+:::
+
+### Step 2: Link a Project and Open the Setup Pull Request
 
 For each repository in the list:
 
 1. Click **Link project** and pick the Test Manager project that holds its tests.
 2. Click **Open setup PR**.
 
-<img loading="lazy" src={require('../assets/images/kaneai-github-app/integrations-repositories.png').default} alt="Integrations page listing repositories with their setup status, Test Manager project and Open setup PR button" className="doc_img"/>
+
+<img loading="lazy" src={require('../assets/images/kaneai-github-app/gh-link.png').default} alt="Integrations page: linking the repository to a Test Manager project" className="doc_img"/>
 
 **Result:** the app opens a pull request named **Set up kane-cli on pull requests** in the repository.
 
@@ -181,20 +191,32 @@ For each repository in the list:
 Turn on **Fill in app.start for me** to have KaneAI suggest how your app starts. It reads build files such as `package.json` and `Dockerfile`, and never reads `.env` files.
 :::
 
-### Step 3: Review and Merge
+### Step 3: Review and Merge the Setup Pull Request
 
 The setup pull request adds a workflow and a settings file, `.github/kane-cli.yml`. It adds no secrets.
 
 1. In `.github/kane-cli.yml`, check that `app.start` builds and starts your app, and that `app.url` is the address it runs on.
 2. Merge the pull request into your default branch.
 
-<img loading="lazy" src={require('../assets/images/kaneai-github-app/setup-pull-request.png').default} alt="Setup pull request adding the workflow and the .github/kane-cli.yml settings file" className="doc_img"/>
+
+<img loading="lazy" src={require('../assets/images/kaneai-github-app/gh-setup.png').default} alt="Merged setup pull request from testmu-ai-cloud that adds .github/kane-cli.yml and .github/workflows/kane.yml" className="doc_img"/>
 
 **Result:** the repository shows **Merged** on the Integrations page.
 
-### Step 4: Ask Your First Question
+### Step 4: Verify the Install
 
-On any open pull request, post a new comment:
+To confirm the app is installed:
+
+1. Open your GitHub organization's **Settings** page.
+2. In the left menu under **Integrations**, click **Applications**.
+3. Select **Installed GitHub Apps**.
+4. Check that **TestMu AI Cloud** appears in the list of installed apps.
+
+Click the app to review or change its repository access at any time.
+
+### Step 5: Your First Pull Request
+
+Open a pull request to see the note from the app. To run the tests or ask a question, post a new comment:
 
 <VerifiedTag value="Verified" />
 
@@ -202,13 +224,97 @@ On any open pull request, post a new comment:
 @kane-cli does this break checkout?
 ```
 
-<img loading="lazy" src={require('../assets/images/kaneai-github-app/kaneai-working-comment.png').default} alt="Working comment listing the affected tests and their progress" className="doc_img"/>
+**Result:** Kane CLI reacts with 👀, shows progress for each test in one working comment, then posts its answer and mentions you.
 
-**Result:** Kane CLI reacts with 👀, shows progress for each test, then posts its answer and mentions you.
+<img loading="lazy" src={require('../assets/images/kaneai-github-app/gh-working.png').default} alt="Working comment from testmu-ai-cloud while the pull request app starts, with the kane-cli / tests check in progress" className="doc_img"/>
 
 ---
 
-## Ask @kane-cli
+## What It Can Do
+
+### Note on Every New Pull Request
+
+When a pull request opens, Kane CLI posts a short note. It says what the pull request changes, how the repository is set up (the linked Test Manager project, the policy and whether `auto_continue` is on), and lists five asks you can copy into a comment. The note needs no sign-in and uses no credits.
+
+### Test Impact Analysis (Smart Test Selection)
+
+Before running anything, Kane CLI reads the pull request's diff and matches it against the requirements your Test Manager tests verify. It lists every existing test the change affects, with a short reason for each, and splits them into two groups:
+
+- **Impacted** tests already exist on the base branch and cover code the pull request changes.
+- **New in this PR** tests were added by the pull request itself.
+
+Ask `@kane-cli which tests does this PR impact?` to see the list without running it, or `@kane-cli does this break checkout?` to check impact and run the tests in one step. With `auto_continue: true` in `.github/kane-cli.yml`, Kane CLI runs the impacted tests straight after listing them. The **Why these tests** section of the result comment shows the same reasons.
+
+<img loading="lazy" src={require('../assets/images/kaneai-github-app/gh-impact.png').default} alt="Reply to which tests does this PR impact? listing the impacted test with the reason and the next asks" className="doc_img"/>
+
+### New Test Authoring
+
+Tests that cover code the pull request adds are listed under **New in this PR**, separately from the impacted tests. Kane CLI runs them with the impacted tests, and the scorecard in the result comment counts them as new.
+
+### Runs on the Pull Request's Own Build
+
+Kane CLI builds and starts the pull request's code on your GitHub Actions runner with `app.start`, then runs the affected tests in Chrome against `app.url`. Each run uses the latest commit on the pull request. One working comment shows a line per test (waiting, running, passed or failed) and updates as each step finishes.
+
+<img loading="lazy" src={require('../assets/images/kaneai-github-app/gh-run.gif').default} alt="Kane CLI running the impacted test in Chrome against the pull request build" className="doc_img"/>
+
+### Healing
+
+When a recorded step no longer matches the page because the UI changed, Kane CLI heals the step and keeps the test running. The scorecard in the result comment counts every test that adapted as **healed**, so reviewers can check the change. Set `heal: false` in `.github/kane-cli.yml` to report the step as failed instead.
+
+### Result Comment
+
+A result comment has these parts:
+
+- **A scorecard** with the number of impacted tests, new tests, failing tests and healed tests, and the policy result.
+- **Your question**, quoted.
+- **A verdict**: a red **Merge blocked** alert or a green **Clear to merge** alert.
+- **The answer** to your question, addressed to you.
+- **To merge**, a checklist of the failing tests and the failed policy gates, each gate with the required value and the actual value.
+- **Folded sections** for Tests (each test links to its Test Manager case), Policy and Why these tests.
+- **An Evidence line** that links to the evidence pack.
+- **Try next**, up to three follow-up asks you can copy.
+
+A result comment looks like this (trimmed):
+
+```markdown
+kane-cli · checkout-pr   [4 impacted] [0 new] [2 failing] [policy failed]
+
+> does this break checkout?
+
+> [!CAUTION]
+> Merge blocked. 2 of 4 tests failed, so the checkout-pr policy failed.
+
+@octocat Yes, this PR breaks checkout. Every test that reads the subtotal fails.
+
+To merge
+- [ ] Fix TC-123 · Apply SPRING2026 without changing free shipping
+- [ ] All tests pass · required 0 failed, this run 2 failed
+
+▸ Tests · 4 ran · 2 failed
+▸ Policy checkout-pr · failed
+▸ Why these tests · the change touches 2 requirements
+
+Evidence · Open the evidence pack
+Try next: @kane-cli rerun the failed ones
+```
+
+<img loading="lazy" src={require('../assets/images/kaneai-github-app/gh-result.png').default} alt="Result comment: this PR breaks the tested cart flow, with the failing test, the fix checklist and the evidence link" className="doc_img"/>
+
+### Charts
+
+Ask `@kane-cli show the results as a chart` and Kane CLI draws the latest results in the pull request, with the numbers in a folded table under the chart.
+
+<img loading="lazy" src={require('../assets/images/kaneai-github-app/gh-chart.png').default} alt="Chart of the pull request test results posted by testmu-ai-cloud" className="doc_img"/>
+
+### Evidence Pack in GitHub Artifacts
+
+Every run that executes tests produces a sealed evidence pack with the steps, screenshots, network logs, console logs and failures of the run. The result comment shows the pack on its **Evidence** line, with the artifact name and how long the pack is kept, so reviewers find the evidence in the pull request itself.
+
+Click **Open the evidence pack** on that line to open it. The workflow uploads the pack as a workflow artifact and also publishes it to the pull request's **Artifacts** tab (a GitHub preview feature), so reviewers open it without downloading anything. Publishing to the Artifacts tab is skipped when the upload would be over 9.5 MB. The workflow keeps each pack for 30 days by default (see [Evidence Retention](#evidence-retention)).
+
+<img loading="lazy" src={require('../assets/images/kaneai-github-app/gh-evidence-comment.png').default} alt="Result comment on the pull request with the Evidence line highlighted: Open the evidence pack, screenshots, network and console for every step, kept 30 days, artifact kane-evidence" className="doc_img"/>
+
+### Ask @kane-cli (Q&A and Follow-ups)
 
 Start a line with `@kane-cli`, then ask in your own words. These are the most common requests:
 
@@ -220,7 +326,7 @@ Start a line with `@kane-cli`, then ask in your own words. These are the most co
 | `@kane-cli why did "Apply a promo code" fail?` | Explains the failure from the last run, without running anything |
 | `@kane-cli help` | Lists everything you can ask |
 
-<details>
+<details style={{background: 'transparent', border: '1px solid var(--ifm-color-emphasis-300)', boxShadow: 'none', '--docusaurus-details-decoration-color': 'var(--ifm-color-emphasis-500)'}}>
 <summary style={{background: 'transparent', color: 'inherit'}}>More requests</summary>
 
 | Ask | What happens |
@@ -236,19 +342,41 @@ Start a line with `@kane-cli`, then ask in your own words. These are the most co
 
 Kane CLI keeps one conversation per pull request, so a follow-up such as `rerun the failed ones` knows which tests ran before.
 
-### Review the Evidence
+A check or a run is work that outlasts the reply. Kane CLI says it has started, and posts the result with its answer when the work is done. One request starts at most one test run per job.
 
-Each run that executes tests produces an evidence pack with the steps, screenshots and logs. Click **Open the evidence pack** in the result comment to see it in the Evidence Viewer.
+When Kane CLI's conversation can't be reached, or the repository links no project, Kane CLI falls back to simple word rules: `help`; `go ahead`, `run` or `rerun` (with `fail` for the failed tests); `check`, `impact`, `break` or `affect`. Any other comment gets a short "couldn't read that" reply. Replies made this way carry the note *kane's reader was unavailable; matched by keywords*.
 
-<img loading="lazy" src={require('../assets/images/kaneai-github-app/evidence-viewer.png').default} alt="Evidence Viewer showing the steps of a failed test and the screenshot of the failing step" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kaneai-github-app/gh-followup.gif').default} alt="Asking @kane-cli why the shopping-bag test failed and getting the root cause in the thread" className="doc_img"/>
+
+<img loading="lazy" src={require('../assets/images/kaneai-github-app/gh-followup.png').default} alt="Reply that explains the failed step, with the current picture and next asks" className="doc_img"/>
+
+### Checks and Blocking Merges
+
+Each run reports two checks on the pull request:
+
+| Check | Passes | Fails |
+|-------|--------|-------|
+| `kane-cli / tests` | Every test that ran passed | A test failed, or the run hit an error |
+| `kane-cli / policy` | The run met every blocking rule in your policy | A blocking rule failed. This check appears only when you set a policy |
+
+GitHub blocks the merge only when you make a check required. In your repository, go to **Settings** > **Branches**, edit the branch protection rule, and add the checks under **Require status checks to pass before merging**.
+
+<img loading="lazy" src={require('../assets/images/kaneai-github-app/gh-checks.png').default} alt="The kane-cli / tests check failing on the pull request, with 1 impacted test failing" className="doc_img"/>
+
+### Policies (Quality Gates)
+
+A policy is a list of rules, called gates, that every run is judged against, such as "0 failed tests" or a 100% pass rate. The result comment shows each gate with the required value and the value this run got, for example *required 0 failed, this run 2 failed*. A failed blocking gate fails the `kane-cli / policy` check. To write your own, see [Add a Policy](#add-a-policy).
 
 ---
 
-<a id="configure-kane-cli-with-githubkane-cliyml"></a>
+## Code Snippets and Custom Configuration
 
-## Configuration
+### The Full kane-cli.yml File
 
-The setup pull request creates `.github/kane-cli.yml`. Kane CLI reads it from the **default branch** only, so a pull request can't change its own rules. A complete file looks like this:
+The setup pull request creates `.github/kane-cli.yml`. Kane CLI reads it from the **default branch** only, so a pull request can't change its own rules.
+
+<details style={{background: 'transparent', border: '1px solid var(--ifm-color-emphasis-300)', boxShadow: 'none', '--docusaurus-details-decoration-color': 'var(--ifm-color-emphasis-500)'}}>
+<summary style={{background: 'transparent', color: 'inherit'}}>View the complete file</summary>
 
 <VerifiedTag value="Verified" />
 
@@ -279,11 +407,127 @@ app:
   timeout_seconds: 300
 ```
 
+</details>
+
+### More Examples
+
+Each example below is a complete `.github/kane-cli.yml` for one common setup.
+
+<details style={{background: 'transparent', border: '1px solid var(--ifm-color-emphasis-300)', boxShadow: 'none', '--docusaurus-details-decoration-color': 'var(--ifm-color-emphasis-500)'}}>
+<summary style={{background: 'transparent', color: 'inherit'}}>Example: let only maintainers run tests</summary>
+
+```yaml
+version: 1
+access:
+  ask: [OWNER, MEMBER, COLLABORATOR]   # anyone on the team can ask questions
+  run: [OWNER, MEMBER]                 # only owners and members start test runs
+app:
+  start: npm ci && npm run build && npm start
+  url: http://127.0.0.1:3000
+```
+
+</details>
+
+<details style={{background: 'transparent', border: '1px solid var(--ifm-color-emphasis-300)', boxShadow: 'none', '--docusaurus-details-decoration-color': 'var(--ifm-color-emphasis-500)'}}>
+<summary style={{background: 'transparent', color: 'inherit'}}>Example: list the affected tests and wait for "go ahead"</summary>
+
+```yaml
+version: 1
+auto_continue: false   # Kane CLI lists the impacted tests, then waits for @kane-cli go ahead
+app:
+  start: npm ci && npm run build && npm start
+  url: http://127.0.0.1:3000
+```
+
+</details>
+
+<details style={{background: 'transparent', border: '1px solid var(--ifm-color-emphasis-300)', boxShadow: 'none', '--docusaurus-details-decoration-color': 'var(--ifm-color-emphasis-500)'}}>
+<summary style={{background: 'transparent', color: 'inherit'}}>Example: report changed steps as failures instead of healing them</summary>
+
+```yaml
+version: 1
+heal: false   # a step that no longer matches the page fails instead of being re-recorded
+app:
+  start: npm ci && npm run build && npm start
+  url: http://127.0.0.1:3000
+```
+
+</details>
+
+<details style={{background: 'transparent', border: '1px solid var(--ifm-color-emphasis-300)', boxShadow: 'none', '--docusaurus-details-decoration-color': 'var(--ifm-color-emphasis-500)'}}>
+<summary style={{background: 'transparent', color: 'inherit'}}>Example: run four tests at once</summary>
+
+```yaml
+version: 1
+parallel: 4   # 1 to 8; each test gets its own Chrome on the runner
+app:
+  start: npm ci && npm run build && npm start
+  url: http://127.0.0.1:3000
+```
+
+</details>
+
+<details style={{background: 'transparent', border: '1px solid var(--ifm-color-emphasis-300)', boxShadow: 'none', '--docusaurus-details-decoration-color': 'var(--ifm-color-emphasis-500)'}}>
+<summary style={{background: 'transparent', color: 'inherit'}}>Example: a pnpm app on another port with a slow build</summary>
+
+```yaml
+version: 1
+app:
+  start: corepack enable && pnpm install --frozen-lockfile && pnpm build && pnpm start -p 3000
+  url: http://127.0.0.1:3000/en/default
+  ready_path: /en/default
+  timeout_seconds: 600   # up to 900; allow time for the build
+```
+
+</details>
+
+<details style={{background: 'transparent', border: '1px solid var(--ifm-color-emphasis-300)', boxShadow: 'none', '--docusaurus-details-decoration-color': 'var(--ifm-color-emphasis-500)'}}>
+<summary style={{background: 'transparent', color: 'inherit'}}>Example: a Docker Compose app</summary>
+
+```yaml
+version: 1
+app:
+  start: docker compose up --build
+  url: http://127.0.0.1:8080
+  ready_path: /health
+  timeout_seconds: 600
+```
+
+</details>
+
+<details style={{background: 'transparent', border: '1px solid var(--ifm-color-emphasis-300)', boxShadow: 'none', '--docusaurus-details-decoration-color': 'var(--ifm-color-emphasis-500)'}}>
+<summary style={{background: 'transparent', color: 'inherit'}}>Example: test a deployed URL instead of building the app</summary>
+
+```yaml
+version: 1
+# No app block: each test opens the url: written in the test itself.
+policy: .github/kane/checkout-policy.yaml
+```
+
+</details>
+
+<details style={{background: 'transparent', border: '1px solid var(--ifm-color-emphasis-300)', boxShadow: 'none', '--docusaurus-details-decoration-color': 'var(--ifm-color-emphasis-500)'}}>
+<summary style={{background: 'transparent', color: 'inherit'}}>Example: a default policy plus named policies</summary>
+
+```yaml
+version: 1
+policy: .github/kane/checkout-policy.yaml   # every run is judged against this
+policies:                                    # pick one in a comment: "@kane-cli run them with the release policy"
+  checkout: .github/kane/checkout-policy.yaml
+  release: .github/kane/release-policy.yaml
+app:
+  start: npm ci && npm run build && npm start
+  url: http://127.0.0.1:3000
+```
+
+</details>
+
+
 ### Settings
 
 If a setting is wrong, Kane CLI replies on the pull request with the name of the setting to fix.
 
-<details>
+<details style={{background: 'transparent', border: '1px solid var(--ifm-color-emphasis-300)', boxShadow: 'none', '--docusaurus-details-decoration-color': 'var(--ifm-color-emphasis-500)'}}>
 <summary style={{background: 'transparent', color: 'inherit'}}>View all settings and defaults</summary>
 
 | Key | Default | Meaning |
@@ -304,31 +548,6 @@ If a setting is wrong, Kane CLI replies on the pull request with the name of the
 
 </details>
 
-### Runners
-
-The setup pull request uses the GitHub-hosted `ubuntu-latest` runner, where Kane CLI installs Chrome for you. On a self-hosted runner:
-
-- Keep the `install-chrome` input on, or set `KANE_CLI_CHROME_PATH` to your Chrome.
-- Keep the port in `app.url` free.
-- Expect runs on the same machine to wait for each other.
-
----
-
-<a id="block-merges-with-policies-and-checks"></a>
-
-## Block Merges on Failures
-
-Each run reports two checks on the pull request:
-
-| Check | Passes | Fails |
-|-------|--------|-------|
-| `kane-cli / tests` | Every test that ran passed | A test failed, or the run hit an error |
-| `kane-cli / policy` | The run met every blocking rule in your policy | A blocking rule failed. This check appears only when you set a policy |
-
-GitHub blocks the merge only when you make a check required. In your repository, go to **Settings** > **Branches**, edit the branch protection rule, and add the checks under **Require status checks to pass before merging**.
-
-<img loading="lazy" src={require('../assets/images/kaneai-github-app/rerun-clear-to-merge.png').default} alt="Reply after a rerun with a Clear to merge verdict and both checks passing" className="doc_img"/>
-
 ### Add a Policy
 
 A policy is a list of rules, called gates, that each run must meet.
@@ -337,9 +556,9 @@ A policy is a list of rules, called gates, that each run must meet.
 2. Name the file under `policy` in `.github/kane-cli.yml`.
 3. Merge both files into the default branch.
 
-A gate with `severity: blocking` fails the check. A gate with `severity: warning` is reported but doesn't fail it.
+A gate with `severity: blocking` fails the check. A gate with `severity: warning` is reported but doesn't fail it. To use a policy for one run only, add it under `policies` with a name and ask for it by name: `@kane-cli run them with the checkout policy`.
 
-<details>
+<details style={{background: 'transparent', border: '1px solid var(--ifm-color-emphasis-300)', boxShadow: 'none', '--docusaurus-details-decoration-color': 'var(--ifm-color-emphasis-500)'}}>
 <summary style={{background: 'transparent', color: 'inherit'}}>View an example policy</summary>
 
 <VerifiedTag value="Verified" />
@@ -371,35 +590,52 @@ gates:
 
 </details>
 
----
+<details style={{background: 'transparent', border: '1px solid var(--ifm-color-emphasis-300)', boxShadow: 'none', '--docusaurus-details-decoration-color': 'var(--ifm-color-emphasis-500)'}}>
+<summary style={{background: 'transparent', color: 'inherit'}}>Example: a strict release policy</summary>
 
-## Security
+```yaml
+policy: release
+gates:
+  - id: no-failed-tests
+    metric: totals.broken
+    equals: 0
+    severity: blocking
+    message: No test may fail before a release.
+  - id: full-pass-rate
+    metric: pass_rate
+    min: 1
+    severity: blocking
+    message: The pass rate must be 100%.
+```
 
-- **Sign-in without secrets.** On each run, GitHub gives the workflow a signed identity token (OIDC). <BrandName /> checks it and returns two short-lived tokens: one for this repository on GitHub, and one for your <BrandName /> account that lasts an hour.
-- **Your team only.** By default, owners, members and collaborators can ask questions and run tests. Change this with [`access`](#settings).
-- **No forks.** Kane CLI refuses pull requests from forks. For private repositories, also keep **Run workflows from fork pull requests** off on GitHub.
-- **Your code runs on your runner.** Kane CLI builds and starts the pull request's code on your GitHub Actions runner. Use a runner that is discarded after each job, such as `ubuntu-latest`, not a long-lived machine that holds other credentials.
-- **Secrets stay away from your app.** The app under test starts with none of the job's secrets or tokens in its environment.
-- **What <BrandName /> receives.** Your comment, your GitHub login and role, the repository, the pull request number and commit, and the linked project. The pull request's description, changed files, diff and test results are read only when needed to answer.
-- **Evidence.** The workflow keeps each evidence pack as a GitHub artifact for 30 days. Change `retention-days` in the workflow to keep it for longer or shorter.
+</details>
 
-### App Permissions
+<details style={{background: 'transparent', border: '1px solid var(--ifm-color-emphasis-300)', boxShadow: 'none', '--docusaurus-details-decoration-color': 'var(--ifm-color-emphasis-500)'}}>
+<summary style={{background: 'transparent', color: 'inherit'}}>Example: a warning that never blocks the merge</summary>
 
-GitHub shows these permissions when you install the app. They apply only to the repositories you choose.
+```yaml
+policy: checkout-warn
+gates:
+  - id: pass-rate-warning
+    metric: pass_rate
+    min: 0.9
+    severity: warning   # reported in the result comment, but the check still passes
+    message: The pass rate dropped below 90%.
+```
 
-| Permission | Access | Used to |
-|------------|--------|---------|
-| Contents | Read and write | Read build files and create the setup branch |
-| Workflows | Read and write | Add the workflow file in the setup pull request |
-| Pull requests, Issues | Read and write | Open the setup pull request and reply to comments |
-| Checks, Commit statuses | Read and write | Report results on the pull request |
-| Actions, Metadata | Read | Read workflow runs and basic repository details |
+</details>
 
----
+### Runners
+
+The setup pull request uses the GitHub-hosted `ubuntu-latest` runner, where Kane CLI installs Chrome for you. On a self-hosted runner:
+
+- Keep the `install-chrome` input on, or set `KANE_CLI_CHROME_PATH` to your Chrome.
+- Keep the port in `app.url` free.
+- Expect runs on the same machine to wait for each other.
 
 <a id="set-up-without-the-github-app"></a>
 
-## Set Up Without the App
+### Set Up Without the App
 
 If you can't install a GitHub App, run the same [GitHub Action](https://github.com/LambdaTest/kane-cli/tree/main/integrations/github-action/kane-cli-pr) with repository secrets:
 
@@ -411,7 +647,7 @@ If you can't install a GitHub App, run the same [GitHub Action](https://github.c
 
 With this setup, replies come from `github-actions[bot]`. Kane CLI also posts a short note on each new pull request with questions you can ask. Set `intro: false` in `.github/kane-cli.yml` to turn the note off.
 
-<details>
+<details style={{background: 'transparent', border: '1px solid var(--ifm-color-emphasis-300)', boxShadow: 'none', '--docusaurus-details-decoration-color': 'var(--ifm-color-emphasis-500)'}}>
 <summary style={{background: 'transparent', color: 'inherit'}}>View the full workflow</summary>
 
 <VerifiedTag value="Verified" />
@@ -510,6 +746,50 @@ jobs:
 ```
 
 </details>
+
+### Evidence Retention
+
+The workflow keeps each evidence pack as a GitHub artifact for 30 days. Change `retention-days` in `.github/workflows/kane.yml` to keep it longer or shorter.
+
+<details style={{background: 'transparent', border: '1px solid var(--ifm-color-emphasis-300)', boxShadow: 'none', '--docusaurus-details-decoration-color': 'var(--ifm-color-emphasis-500)'}}>
+<summary style={{background: 'transparent', color: 'inherit'}}>Example: keep evidence for 90 days</summary>
+
+```yaml
+- name: Upload the evidence pack
+        uses: actions/upload-artifact@v4
+        with:
+          name: kane-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ steps.kane.outputs.evidence-path }}
+          retention-days: 90   # keep each evidence pack for 90 days instead of 30
+```
+
+</details>
+
+---
+
+## Security
+
+- **Sign-in without secrets.** On each run, GitHub gives the workflow a signed identity token (OIDC). <BrandName /> checks it and returns two short-lived tokens: one for this repository on GitHub, and one for your <BrandName /> account that lasts an hour.
+- **Your team only.** By default, owners, members and collaborators can ask questions and run tests. Change this with [`access`](#settings).
+- **No forks.** Kane CLI refuses pull requests from forks. For private repositories, also keep **Run workflows from fork pull requests** off on GitHub.
+- **Your code runs on your runner.** Kane CLI builds and starts the pull request's code on your GitHub Actions runner. Use a runner that is discarded after each job, such as `ubuntu-latest`, not a long-lived machine that holds other credentials.
+- **Secrets stay away from your app.** The app under test starts with none of the job's secrets or tokens in its environment.
+- **What <BrandName /> receives.** Your comment, your GitHub login and role, the repository, the pull request number and commit, and the linked project. The pull request's description, changed files, diff and test results are read only when needed to answer.
+- **Evidence.** The workflow keeps each evidence pack as a GitHub artifact for 30 days. Change `retention-days` in the workflow to keep it for longer or shorter.
+
+### App Permissions
+
+GitHub shows these permissions when you install the app. They apply only to the repositories you choose.
+
+| Permission | Access | Used to |
+|------------|--------|---------|
+| Contents | Read and write | Read build files and create the setup branch |
+| Workflows | Read and write | Add the workflow file in the setup pull request |
+| Pull requests, Issues | Read and write | Open the setup pull request and reply to comments |
+| Checks, Commit statuses | Read and write | Report results on the pull request |
+| Actions, Metadata | Read | Read workflow runs and basic repository details |
+
+---
 
 ---
 
