@@ -397,7 +397,7 @@ Saved requests, replies and files can hold secrets and customer data. Check them
 
 | Version | Change |
 |---|---|
-| 0.2.3 | Credential ids your hooks report are masked in uploaded text files. |
+| 0.2.4 | Credential ids your hooks report are masked in uploaded text files. |
 | 0.2.0 | Hook scripts run only after `rook profile approve` on each machine. Localhost and private-network links in a hook's reply need a yes or an `--allow` rule. |
 | 0.1.30 | `rook generate` with nobody to ask, or with `--yes`, needs `--total <n>`. Without it, generate exits `2`. |
 

@@ -498,7 +498,7 @@ Rook cannot check a hook's honesty.
 
 | Version | Change |
 |---|---|
-| 0.2.3 | A `not_called` proof can pass on `collect`'s list of calls, and fails when the tool is recorded under another spelling. The `revoke` hook is new, for access revocation attacks; older versions refuse a profile that has one. |
+| 0.2.4 | A `not_called` proof can pass on `collect`'s list of calls, and fails when the tool is recorded under another spelling. The `revoke` hook is new, for access revocation attacks; older versions refuse a profile that has one. |
 | 0.2.0 | Hook scripts run only after `rook profile approve` on each machine. A failed hook can report the agent's status as `http_status`. Hooks get `ROOK_ARTIFACTS_DIR`, and a file path is kept only from inside the scenario's folder. |
 | 0.1.30 | A tool-call check is a `call` proof on a criterion; `rook migrate` converts the older `calls` list. `multi_turn` is recorded as `true` or `false`. `attack-fixture.json` has no `preconditions`. |
 | 0.1.27 | A canary scenario with no `redteam.fixture` does not run when its only canaries are in its own messages. |

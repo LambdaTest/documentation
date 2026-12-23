@@ -528,7 +528,7 @@ rook runs sync
 
 | Version | Change |
 |---|---|
-| 0.2.3 | A check that a tool was not called can pass. Credential ids your hooks report, 8 characters or longer, are uploaded as `REDACTED_CREDENTIAL`; local files keep them. A run's credits include planning and failure explanations. |
+| 0.2.4 | A check that a tool was not called can pass. Credential ids your hooks report, 8 characters or longer, are uploaded as `REDACTED_CREDENTIAL`; local files keep them. A run's credits include planning and failure explanations. |
 | 0.2.0 | Criterion rows carry `sources`, the places the judge cited, in place of `source`. A 5xx the agent answered is `agent_server_error`, reason `undecidable`, and does not count toward a halt. |
 | 0.1.31 | A halted run exits by its `reason`: `1`, `3` or `4`. An interrupted run keeps `0` or `2`. A saved verdict whose files did not upload waits for `rook runs sync`. |
 | 0.1.30 | A judge answer that contradicts its own finding is asked again once. Criterion rows can carry `source`. |

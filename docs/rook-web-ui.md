@@ -423,7 +423,7 @@ Update Rook: see [Install Rook](/support/docs/rook-installation/).
 
 | Version | Change |
 |---|---|
-| 0.2.3 | A scenario's **History** row opens that scenario's result in the run. |
+| 0.2.4 | A scenario's **History** row opens that scenario's result in the run. |
 | 0.2.0 | Result cards show **What happened** and the places the judge cited; confidence, the **Judge** row and turns are gone. One **View evidence** entry opens the drawer. An **Agent interaction** tab shows each turn. |
 | 0.1.31 | A file whose name the Rook service cannot store is not uploaded and is named in a warning. |
 | 0.1.30 | The scenario page shows criterion IDs, proofs and the messages per turn. `request.json` lists `sent`. |

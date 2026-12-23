@@ -614,7 +614,7 @@ This needs the interactive terminal or a browser. Launch `rook` and type `/gener
 
 | Version | Change |
 |---|---|
-| 0.2.3 | A `not_called` proof can pass. `rook generate --replace` keeps the scenario when its new draft would lose criteria to the check, and exits `2`. Tools an agent's docs write as one, such as `read/ls`, are read as separate tools. Adversarial scenarios can test access revocation. |
+| 0.2.4 | A `not_called` proof can pass. `rook generate --replace` keeps the scenario when its new draft would lose criteria to the check, and exits `2`. Tools an agent's docs write as one, such as `read/ls`, are read as separate tools. Adversarial scenarios can test access revocation. |
 | 0.2.0 | A scenario file that is not valid YAML stops every command that reads the scenarios. `rook migrate` names held-back scenarios, turns `regex`, `json_path` and `mcp_probe` checks into plain statements, removes the `Rule: the reply …` sentence (`unrule`), and has `--recheck`. Generate drops invented call arguments (`invented_value`). |
 | 0.1.31 | `rook generate --replace` exits `2` with `ok: false` when it did not replace an id it named. A stop for sign-in or credits exits `3` or `4`, not `2`. |
 | 0.1.30 | Scenario files are `rook.scenario.v1`; `rook migrate` converts older ones. `rook generate` needs `--total` with `--yes` or no terminal, and gained `--replace`, `--feature`, `--per-feature` and `--resume`. Every generated adversarial scenario is multi-turn. |
