@@ -49,48 +49,33 @@ const AGENT_DOC_SLUGS = new Set([
   'voice-agent',
 ]);
 
-// TestMu Embody and Browser Cloud are their own product lines too: their docs get
-// their own banner in place of the Kane CLI one. Every page in EmbodySidebar is
-// named embody-*. BrowserCloudSidebar pages are browser-cloud-*, plus the three
-// listed below, whose slugs drop the prefix.
-const EMBODY_DOC_PREFIX = 'embody-';
-const BROWSER_CLOUD_DOC_PREFIX = 'browser-cloud-';
-const BROWSER_CLOUD_DOC_SLUGS = new Set([
-  'what-is-browser-cloud',
-  'launch-first-session',
-  'connect-to-session',
-]);
-
-function docSlug(pathname) {
-  return pathname.replace(/\/+$/, '').split('/').pop();
-}
-
 function isAgentProductDoc(pathname) {
-  const slug = docSlug(pathname);
+  const slug = pathname.replace(/\/+$/, '').split('/').pop();
   return AGENT_DOC_SLUGS.has(slug) || AGENT_DOC_PREFIXES.some((p) => slug.startsWith(p));
 }
 
-// Which banner a doc gets: 'embody', 'browser-cloud', 'kane' or none. Read from the
-// route while rendering, so the static HTML already carries the right banner.
-function ctaFor(pathname) {
-  const slug = docSlug(pathname);
-  if (slug.startsWith(EMBODY_DOC_PREFIX)) return 'embody';
-  if (slug.startsWith(BROWSER_CLOUD_DOC_PREFIX) || BROWSER_CLOUD_DOC_SLUGS.has(slug)) return 'browser-cloud';
-  if (isAgentProductDoc(pathname)) return null;
-  return 'kane';
+// TestMu Embody docs (every page in EmbodySidebar is named embody-*) get the Embody
+// banner in place of the Kane CLI one. Read from the route while rendering, so the
+// page's HTML already carries the Embody banner.
+function isEmbodyDoc(pathname) {
+  return pathname.replace(/\/+$/, '').split('/').pop().startsWith('embody-');
 }
 
 export default function DocPaginator(props) {
   const [showFeedback, setShowFeedback] = useState(true);
   // Separate from showFeedback on purpose: the CTA is suppressed on the agent
   // docs, but Help and Support and Related Articles must still render there.
-  const cta = ctaFor(useLocation().pathname);
+  const [showKaneCta, setShowKaneCta] = useState(true);
+  const isEmbody = isEmbodyDoc(useLocation().pathname);
 
   useEffect(() => {
     if (typeof window !== "undefined") {
       const pathname = window.location.pathname;
       if (pathname === '/support/docs/') {
         setShowFeedback(false);
+      }
+      if (isAgentProductDoc(pathname)) {
+        setShowKaneCta(false);
       }
     }
   }, [])
@@ -99,7 +84,7 @@ export default function DocPaginator(props) {
   return (
     <>
       {showFeedback && <>
-      {cta === 'embody' && <aside className="kane_cli_cta embody_cta" aria-labelledby="embody-cta-title">
+      {isEmbody && <aside className="kane_cli_cta embody_cta" aria-labelledby="embody-cta-title">
         <div className="kane_cli_cta_box">
           <div className='kane_cli_cta_content'>
             <p id="embody-cta-title" className="kane_cli_cta_title">Give Every AI Agent a Real Machine</p>
@@ -109,28 +94,13 @@ export default function DocPaginator(props) {
             <DemoPopup preselectedProductType="Browser-Cloud" />
 
           </div>
-          <div className="product_cta_stage">
+          <div className="embody_cta_stage">
             <img loading="lazy" src="https://assets.testmu.ai/resources/images/embody/embody-cta-poster.webp" alt="TestMu Embody leasing Linux, macOS, real phones and emulators to AI agents over MCP" width="1280" height="720" className="no-zoom"></img>
           </div>
         </div>
       </aside>}
 
-      {cta === 'browser-cloud' && <aside className="kane_cli_cta browser_cloud_cta" aria-labelledby="browser-cloud-cta-title">
-        <div className="kane_cli_cta_box">
-          <div className='kane_cli_cta_content'>
-            <p id="browser-cloud-cta-title" className="kane_cli_cta_title">The Cloud Browser for AI Agents</p>
-            <p>Browser Cloud by TestMu AI gives AI agents real Chrome in the cloud, with a localhost tunnel, session persistence and session replay for every run.</p>
-
-            <DemoPopup preselectedProductType="Browser-Cloud" />
-
-          </div>
-          <div className="product_cta_stage">
-            <img loading="lazy" src="https://assets.testmu.ai/resources/images/browser-cloud-sdk-snippet-bg.webp" alt="Browser Cloud SDK code that creates a cloud session and connects Puppeteer" width="1068" height="801" className="no-zoom"></img>
-          </div>
-        </div>
-      </aside>}
-
-      {cta === 'kane' && <aside className="kane_cli_cta" aria-labelledby="kane-cli-cta-title">
+      {showKaneCta && !isEmbody && <aside className="kane_cli_cta" aria-labelledby="kane-cli-cta-title">
         <div className="kane_cli_cta_box">
           <div className='kane_cli_cta_content'>
             <p id="kane-cli-cta-title" className="kane_cli_cta_title">Terminal First Testing With Kane CLI</p>
@@ -145,7 +115,7 @@ export default function DocPaginator(props) {
       </aside>}
 
       {/* The CTA supplies the gap above this heading, so restore it when hidden. */}
-      <p className='main_heading_support' style={cta ? undefined : {marginTop:"40px"}}>Help and Support</p>
+      <p className='main_heading_support' style={showKaneCta ? undefined : {marginTop:"40px"}}>Help and Support</p>
       
       
           <HelpFulArticle />
