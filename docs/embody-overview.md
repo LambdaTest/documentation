@@ -116,7 +116,8 @@ TestMu Embody gives an agent a browser in two ways. Pick by what the task needs.
 | What it is | A cloud Chrome on Linux or macOS, already running | Safari on a real iPhone or the iOS Simulator, Chrome on a real Android phone, or a desktop browser on a Mac or Linux desktop |
 | How the agent drives it | Playwright, Puppeteer or any CDP client | `look`, `act` and `wait_for`, like a person |
 | Lease | None. `browser_endpoint` returns the endpoint, or a script connects on its own | `lease_create`, then `lease_release` |
-| Best for | Existing scripts, web checks, localhost through a tunnel, another country, parallel runs, data extraction | Real mobile browsers, a browser next to a shell or an app, watching live and recording |
+| Best for | Existing scripts, web checks, localhost through a tunnel, another country, parallel runs, data extraction | Real mobile browsers, a browser next to a shell or an app, recording a video |
+| Watch live | On the dashboard | On the dashboard |
 | Starts | Fresh on every connection | Fresh on every lease |
 
 ### Cloud Chrome

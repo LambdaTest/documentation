@@ -105,7 +105,7 @@ Cloud Chrome is not driven through MCP tools, so a refusal arrives as a failed W
 | 400 | A capability was rejected: a value out of range, a browser other than Chrome, an unknown country, `tunnel` with no tunnel running, or `tunnel` with `geoLocation` | Fix the capabilities, or start the tunnel |
 | 401 | The credential was rejected | Check the username and access key, or sign in to the MCP server again and call `browser_endpoint` again |
 | 402 | No credits are left | Tell the person. Top up or change plan |
-| 403 | The account's plan does not include the browser | Tell the person |
+| 403 | The account has no TestMu Embody plan | Tell the person |
 | 404 | Cloud Chrome is not available for this account or region | Do not retry. Offer a browser on an `ubuntu` lease |
 | 429 | The account is at its limit of parallel sessions | Close a session or release a lease, then connect again |
 | 503 or another 5xx | The service is busy or unavailable | Wait a few seconds and try once more |
@@ -200,7 +200,8 @@ A ready lease with no machine call (`look`, `act`, `exec` and so on) for `idle_t
 | Window size | 1920x1080 by default | Set `resolution`, for example `1280x720` |
 | Longest session | Your plan's longest session | A Free account's sessions last at most 30 minutes |
 | State | None kept | Each connection is a fresh browser, and a dropped session cannot be reconnected |
-| Live view and recording | Not available | Open a browser on a Linux desktop or a Mac lease to watch or record |
+| Live view | On the dashboard | Watch the session live while it is connected |
+| Recording | Not available | Open a browser on a Linux desktop or a Mac lease to record |
 | Tunnel and country | One or the other | `tunnel` and `geoLocation` cannot be combined |
 
 For the capabilities, see [How to run browser tasks in cloud Chrome](/support/docs/embody-cloud-browser/#capabilities).
@@ -217,7 +218,7 @@ When the quota is used, the lease has no internet. On a Mac, HTTPS fails with `C
 - Uploading a local build through the hosted server. The hosted server cannot read files on your computer, so pass an https URL or inline content.
 - Keeping a machine's state between leases, or a cloud Chrome's sign-ins between sessions.
 - A browser other than Chrome in cloud Chrome. For Safari or a phone's browser, lease a real phone or the iOS Simulator.
-- Live view or recording of a cloud Chrome session.
+- Recording of a cloud Chrome session.
 
 ## Related Pages
 

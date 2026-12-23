@@ -50,7 +50,7 @@ Start only the sessions the task needs. A requested device or operating system c
 | Check a web page in remote Chrome, or run Playwright or Puppeteer remotely | Cloud Chrome over CDP: `browser_endpoint` | Close the browser in `finally` |
 | Build an app, run shell commands, or check a real phone | A machine lease: `lease_create` | Call `lease_release` |
 | Safari on a real iPhone, or Chrome on a real Android phone | A `real-ios` or `real-android` lease | Call `lease_release` |
-| Watch a browser live or record it | A browser on an `ubuntu` or Mac lease | Call `lease_release` |
+| Record a browser session | A browser on an `ubuntu` or Mac lease | Call `lease_release` |
 | Check an Android order and its web admin view | Both. Run them in sequence if only one slot is free | Clean up each session on its own, also after a failure |
 
 Both use the account's credits and its limit on parallel sessions.

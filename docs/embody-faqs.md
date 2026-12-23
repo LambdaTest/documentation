@@ -74,9 +74,9 @@ Yes. Start a TestMu AI tunnel inside your network and connect with `tunnel: true
 
 No. Each connection starts a fresh, single-use browser, and closing it deletes the session. Signing in again in a new session needs your approval again.
 
-### Can I watch or record a cloud Chrome session?
+### Can I watch a cloud Chrome session live or record it?
 
-No. Cloud Chrome has no live view and no video. To watch a browser live or record it, the agent opens one on a Linux desktop or a Mac lease, which has the dashboard and `record`.
+You can watch it live on the TestMu Embody dashboard. Cloud Chrome has no video recording: to record a browser, the agent opens one on a Linux desktop or a Mac lease and uses `record`.
 
 ### Is it only for testing?
 
@@ -152,7 +152,7 @@ They work together. An agent can build and check a change on TestMu Embody, on a
       {"@type": "Question", "name": "How is it different from a browser-only cloud for agents?", "acceptedAnswer": {"@type": "Answer", "text": "A browser-only cloud gives an agent a Chromium session. TestMu Embody gives it that and the machines around it, on one account and one balance: real iPhones and Android phones with their own browsers, the iOS Simulator, an Android emulator, a Mac and a Linux desktop. Cloud Chrome speaks plain CDP, so existing Playwright and Puppeteer scripts run without a new SDK."}},
       {"@type": "Question", "name": "Can cloud Chrome open my localhost or staging site?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Start a TestMu AI tunnel inside your network and connect with tunnel: true. The agent then opens http://localhost:3000 as you would type it. The agent never starts or stops the tunnel. A tunnel and a country cannot be combined."}},
       {"@type": "Question", "name": "Does cloud Chrome keep my sign-ins between sessions?", "acceptedAnswer": {"@type": "Answer", "text": "No. Each connection starts a fresh, single-use browser, and closing it deletes the session. Signing in again in a new session needs your approval again."}},
-      {"@type": "Question", "name": "Can I watch or record a cloud Chrome session?", "acceptedAnswer": {"@type": "Answer", "text": "No. Cloud Chrome has no live view and no video. To watch a browser live or record it, the agent opens one on a Linux desktop or a Mac lease, which has the dashboard and record."}},
+      {"@type": "Question", "name": "Can I watch a cloud Chrome session live or record it?", "acceptedAnswer": {"@type": "Answer", "text": "You can watch it live on the TestMu Embody dashboard. Cloud Chrome has no video recording: to record a browser, the agent opens one on a Linux desktop or a Mac lease and uses record."}},
       {"@type": "Question", "name": "Is it only for testing?", "acceptedAnswer": {"@type": "Answer", "text": "No. Agents use it to build and see an app run, debug with device logs, explore a flow, check behavior on real hardware, do web tasks in a cloud Chrome, or do any task that needs a device or desktop."}},
       {"@type": "Question", "name": "Why did my lease end?", "acceptedAnswer": {"@type": "Answer", "text": "It reached its time limit (ttl_seconds, default 30 minutes), no machine call arrived for the idle timeout (default 10 minutes), the credits ran out, or a real phone was lost. lease_get {lease_id} shows the release_reason."}},
       {"@type": "Question", "name": "Can I watch what the agent is doing?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. When a lease answer has a viewer_url, it is a view-only link to watch the session live, valid for 1 hour. logs with source actions shows what agents did on the lease."}},

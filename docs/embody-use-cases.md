@@ -96,7 +96,7 @@ Check our signup page in cloud Chrome, then open it in Safari on a real iPhone a
 
 ---
 
-When a lease answer includes a `viewer_url`, the agent shares it with you. It is a view-only link to watch the session live, and it is valid for 1 hour. A cloud Chrome session has no live view: to watch a browser, the agent opens one on a Linux desktop or a Mac lease.
+When a lease answer includes a `viewer_url`, the agent shares it with you. It is a view-only link to watch the session live, and it is valid for 1 hour. A cloud Chrome session can be watched live on the dashboard too.
 
 ## Build
 

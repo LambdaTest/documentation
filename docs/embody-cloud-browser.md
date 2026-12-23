@@ -42,7 +42,7 @@ Pick the smallest setup that can finish the task. A requested device or operatin
 | An existing Playwright, Puppeteer or CDP script run on a remote browser | Cloud Chrome | Close the browser |
 | Safari on a real iPhone, or Chrome on a real Android phone | A `real-ios` or `real-android` lease | `lease_release` |
 | Mobile Safari without real hardware | An `ios-simulator` lease | `lease_release` |
-| To watch the browser live or record a video of it | A browser on a Linux desktop (`ubuntu`) or Mac lease | `lease_release` |
+| To record a video of the browser | A browser on a Linux desktop (`ubuntu`) or Mac lease | `lease_release` |
 | A shell, files or a desktop app next to the browser | A Linux desktop or Mac lease | `lease_release` |
 | A web page and its mobile app in one task | Cloud Chrome and a lease together | Clean up each one |
 
@@ -125,6 +125,8 @@ For Python and other clients, see the [TestMu Embody browser skill](https://gith
 | `queueTimeout` | Seconds to wait for a browser when all are busy | 300 to 900 accepted, default 600. The wait itself ends at 600 |
 
 The longest session comes from your plan, not from a capability.
+
+No capability selects the operating system. To run Chrome on macOS, call `browser_endpoint` with `os: "macos-tahoe"` or `os: "macos-sequoia"` from the MCP server and connect to the endpoint it returns.
 
 ### Test localhost and private sites
 
@@ -227,7 +229,7 @@ Each browser session and each lease counts toward your parallel sessions. On a p
 | Need | Use instead |
 | --- | --- |
 | Safari, Firefox or a real phone's browser | A `real-ios` or `real-android` lease, or the iOS Simulator |
-| Watching the session live, or a video of it | A browser on a Linux desktop (`ubuntu`) or Mac lease, with the dashboard and `record` |
+| A video of the session | A browser on a Linux desktop (`ubuntu`) or Mac lease, with `record`. You can watch a cloud Chrome session live on the dashboard |
 | A shell, files or native apps | A machine lease |
 | Keeping sign-ins between sessions | Not possible. Each connection starts fresh, and signing in again needs your approval again |
 | A tunnel and a country together | Not possible. Pick the one the task needs |
@@ -244,7 +246,7 @@ A refusal arrives as a failed WebSocket handshake. Read the HTTP status, and do 
 | 400 at connect | A capability was rejected: a value out of range, a browser other than Chrome, an unknown country, `tunnel` with no tunnel running under that name, or `tunnel` with `geoLocation` | Fix the capabilities, or start the tunnel |
 | 401 at connect | The credential was rejected | For Basic auth, check `LT_USERNAME` and `LT_ACCESS_KEY`. For OAuth, sign in to the MCP server again, then call `browser_endpoint` again |
 | 402, or a message about credits | No credits are left | Add credits or change plan. See [credits and plans](/support/docs/embody-credits-plans/) |
-| 403 at connect | The account's plan does not include the browser | Check your plan |
+| 403 at connect | The account has no TestMu Embody plan | Start a plan. The Free plan includes cloud Chrome |
 | 404 at connect | Cloud Chrome is not available for this account or region | Do not retry. A browser on an `ubuntu` lease can do the same work |
 | 429, or a message about concurrency | The account is at its limit of parallel sessions | Close a session or release a lease, then connect again |
 | 503, or another 5xx | The service is busy or unavailable | Wait a few seconds and try once more |

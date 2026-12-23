@@ -201,7 +201,7 @@ The `ios-simulator` template is a macOS VM with the iOS Simulator already booted
 
 Every lease reports its own `capabilities`, which are the truth for that machine. When `capabilities.tree` is not true, or `look` returns `tree_error`, the agent targets by x,y on the screenshot.
 
-Cloud Chrome is not a lease, so this table does not apply to it. The agent drives it with Playwright or Puppeteer, not with `look` and `act`, and it has no shell, live view or recording. To watch or record a browser, open one on a Linux desktop or a Mac lease.
+Cloud Chrome is not a lease, so this table does not apply to it. The agent drives it with Playwright or Puppeteer, not with `look` and `act`, and it has no shell and no recording. You can watch it live on the dashboard. To record a browser, open one on a Linux desktop or a Mac lease.
 
 ### Good to know about real phones
 

@@ -51,7 +51,7 @@ TestMu Embody bills per minute in TestMu AI credits. Each machine type has its o
 | Cloud Chrome on macOS | 0.8 | $0.008 | $0.48 |
 | Cloud Chrome on Linux | 0.08 | $0.0008 | $0.048 |
 
-These are the rates on the [TestMu Embody rate card](https://www.testmuai.com/embody/#rates), which is the source of truth if this table and the rate card differ. Network data is free.
+These are the rates on the [TestMu Embody rate card](https://www.testmuai.com/embody/#rates), which is the source of truth if this table and the rate card differ. Network data is not billed, but each lease has an internet quota set by your plan: see [errors and limits](/support/docs/embody-errors-limits/).
 
 The meter starts when the machine is ready and stops when the lease ends. The charge is taken every 5 minutes. Setup is free: queue and boot time are not charged, and neither is the time a real phone spends recovering. Idle time is charged, so release the lease when you are done.
 

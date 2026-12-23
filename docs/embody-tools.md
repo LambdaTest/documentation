@@ -60,7 +60,7 @@ The agent connects with `chromium.connectOverCDP(endpoint, { headers })` in Play
 | `look` | Screenshot plus a numbered element list where the machine has one |
 | `act` | 1 to 20 steps. Phones: `tap`, `double_tap`, `long_press`, `type`, `key`, `swipe`, `scroll`, `launch`. Desktops: `left_click`, `right_click`, `double_click`, `key` combos, `scroll`. Target a ref, a selector or x,y. Some steps are not on every machine: the Android emulator has no double tap, and the Simulator has no scroll |
 | `wait_for` | Wait for `text` to appear, for it to be `gone`, or for the screen to be `stable_ms` |
-| `device_control` | `home`, `back` (Android), `volume_up`, `volume_down` (phones), `rotate` portrait or landscape (phones and the Android emulator), `open_url` (Simulator) |
+| `device_control` | `home`, `back` (Android), `volume_up`, `volume_down` (phones), `rotate` portrait or landscape (phones and the Android emulator), `open_url` (Simulator), `pose` with `fold` (folded, book or unfolded) and `orientation` (an iPhone Duo, when the lease shows `capabilities.fold: true`) |
 
 A ref such as `@e3` needs the `screenshot_id` of the `look` it came from, and can be stale after the first step. Mark passwords and tokens `sensitive: true` on `type` steps. Verify with `look` or `wait_for`. If `device_control` answers `NOT_AVAILABLE` or `UNSUPPORTED_ON_MACHINE`, do what `Next` says. To accept or dismiss an alert, `look` and tap its button. For the steps each machine supports, see [Act](/support/docs/embody-leases-controls/#act).
 
