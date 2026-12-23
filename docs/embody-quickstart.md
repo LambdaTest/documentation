@@ -2,7 +2,7 @@
 id: embody-quickstart
 title: How to Start Your First TestMu Embody Session
 sidebar_label: Quick Start
-description: Connect your coding agent to the TestMu Embody MCP server, sign in, lease an Android emulator for your first task and pick the right machine.
+description: Connect your coding agent to the TestMu Embody MCP server, sign in, lease an Android emulator for your first task, open a cloud Chrome and pick the right machine.
 keywords:
   - testmu embody quickstart
   - testmu embody
@@ -12,6 +12,7 @@ keywords:
   - android emulator lease
   - real device for ai agents
   - ai agent machines
+  - cloud chrome for ai agents
 url: https://www.testmuai.com/support/docs/embody-quickstart/
 site_name: TestMu AI
 slug: embody-quickstart/
@@ -22,7 +23,7 @@ canonical: https://www.testmuai.com/support/docs/embody-quickstart/
 
 To start a TestMu Embody session, add the remote MCP server `embody` to your coding agent, sign in through your browser, then ask the agent to lease a machine such as an Android emulator and release it when done.
 
-This guide covers four steps: connecting your agent, running a first task, choosing the machine that fits your check, and optionally installing the agent skill. For an introduction to the product, see [TestMu Embody overview](/support/docs/embody-overview/).
+This guide covers five steps: connecting your agent, running a first task on a machine, running a first web task in cloud Chrome, choosing the machine that fits your check, and optionally installing the agent skill. For an introduction to the product, see [TestMu Embody overview](/support/docs/embody-overview/).
 
 :::note
 Credit rates, prices and limits on this page are not final and are subject to change.
@@ -136,6 +137,38 @@ Open a session to see its **Activity** tab. It lists every call the agent made o
 
 <img loading="lazy" src={require('../assets/images/embody-quickstart/embody-session-activity.png').default} alt="Activity tab of a TestMu Embody session on an iPhone 15 showing the status Ended, the duration, the credits used and a list of screen, screenshot, ui/snapshot and input calls with their timings" width="1182" height="777" className="doc_img"/>
 
+## Run Your First Web Task
+
+---
+
+A web task needs no lease. The agent asks for a cloud Chrome and connects Playwright or Puppeteer to it.
+
+### Ask in plain words
+
+```text
+Use TestMu Embody cloud Chrome to open https://example.com,
+tell me the page title, then close the browser.
+```
+
+### What the agent does
+
+```text
+browser_endpoint {}
+  -> endpoint (a CDP WebSocket), headers
+
+chromium.connectOverCDP(endpoint, { headers })   # a fresh Chrome on Linux
+page.goto("https://example.com")
+page.title()                                     # verify on the page
+browser.close()                                  # the session and the meter stop
+```
+
+- **No lease.** The browser is already running, and each connection is a new, single-use Chrome.
+- **Linux or macOS.** `browser_endpoint {os}` takes `ubuntu` (the default), `macos-tahoe` or `macos-sequoia`.
+- **Without MCP.** A script or a CI job connects with your username and access key from the environment.
+- **Always close.** A connected browser is charged by the minute, idle minutes included, and closes after 5 idle minutes by default.
+
+For localhost through a tunnel, a country, parallel runs and the connection script, see [How to run browser tasks in cloud Chrome](/support/docs/embody-cloud-browser/).
+
 ## Pick Your Machine
 
 ---
@@ -147,26 +180,28 @@ Use the emulator or the Simulator unless the work needs real hardware. Move to a
 | Android emulator | `android-emulator` | Android apps with shell and files, fast iteration, repeated runs |
 | iOS Simulator | `ios-simulator` | Running an iOS app quickly (a macOS VM with the Simulator already booted) |
 | macOS VM with Xcode | `macos-...` | Building iOS and macOS apps, the Simulator inside it, Mac tools |
-| Linux desktop | `ubuntu` | Scripts, CLI tools, browsers on Linux |
-| Real Android phone | `real-android` | Hardware, OEM behavior, real performance, exact models |
-| Real iPhone | `real-ios` | Hardware, real performance, what the Simulator cannot show |
-| Browser on Mac | None, no lease needed | Playwright or Puppeteer tests in a cloud browser on macOS |
-| Browser on Linux | None, no lease needed | Playwright or Puppeteer tests in a cloud browser on Linux |
+| Linux desktop | `ubuntu` | Scripts, CLI tools, a desktop browser you can watch and record |
+| Real Android phone | `real-android` | Hardware, OEM behavior, real performance, exact models, Chrome on a real phone |
+| Real iPhone | `real-ios` | Hardware, real performance, what the Simulator cannot show, Safari on a real iPhone |
+| Cloud Chrome on Linux | None, no lease needed | Playwright or Puppeteer scripts and web tasks. `browser_endpoint {}` |
+| Cloud Chrome on macOS | None, no lease needed | The same, in Chrome on macOS. `browser_endpoint {os: "macos-tahoe"}` or `"macos-sequoia"` |
 
 The `ios-simulator` template is a macOS VM with the iOS Simulator already booted; its `os_version` is the iOS version and `device` the model. An .ipa needs `real-ios`. Run `lease_get` with no arguments to see the exact template names and OS versions your account can lease.
 
 ### What each machine can do
 
 | Machine | Screen and input | Element list | Shell and files | App installs | Device logs | Recording |
-|---|---|---|
+|---|---|---|---|---|---|---|
 | macOS VM | Yes | Yes | Yes | Yes, plus the iOS Simulator inside | No | Yes |
-| iOS Simulator | Yes | Screenshots; target by position | Yes | Yes | No | Yes |
-| Linux desktop | Yes | Screenshots; target by position | Yes | Yes | No | Yes |
+| iOS Simulator | Yes | Yes, with `target: "simulator"` | Yes | Yes, a zipped simulator .app | No | Yes |
+| Linux desktop | Yes | No. Screenshots; target by position | Yes | No install tool. Install from the shell with `exec` | No | Yes |
 | Android emulator | Yes | Yes | Yes | Yes | Yes (logcat) | Yes |
 | Real Android phone | Yes | Yes | No | From an https URL | Yes (logcat) | Yes |
 | Real iPhone | Yes | Per phone; check `capabilities` on the lease | No | From an https URL | Yes (syslog) | Yes |
 
 Every lease reports its own `capabilities`, which are the truth for that machine. When `capabilities.tree` is not true, or `look` returns `tree_error`, the agent targets by x,y on the screenshot.
+
+Cloud Chrome is not a lease, so this table does not apply to it. The agent drives it with Playwright or Puppeteer, not with `look` and `act`, and it has no shell and no recording. You can watch it live on the dashboard. To record a browser, open one on a Linux desktop or a Mac lease.
 
 ### Good to know about real phones
 

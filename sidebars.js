@@ -1028,6 +1028,7 @@ module.exports = {
         items: [
           { type: "doc", label: "Overview", id: "embody-overview" },
           { type: "doc", label: "Quick Start", id: "embody-quickstart" },
+          { type: "doc", label: "Cloud Chrome", id: "embody-cloud-browser" },
         ],
       },
       {
