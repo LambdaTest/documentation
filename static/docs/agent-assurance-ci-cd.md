@@ -4,7 +4,7 @@
 
 Use CI only after the same agent, profile, and scenarios work locally. Commit reviewed definitions and hook scripts; keep model-driven discovery and generation separate from the release gate.
 
-This recipe targets **Rook 0.2.0**. It runs an explicit suite, preserves evidence, and checks completion and verdict counts instead of interpreting a successful CLI process as a successful agent test.
+This recipe targets **Rook 0.2.4**. It runs an explicit suite, preserves evidence, and checks completion and verdict counts instead of interpreting a successful CLI process as a successful agent test.
 
 ## Set Up CI/CD Through Prompts {#prompt-led-setup}
 
@@ -87,7 +87,7 @@ The [public skill's general CI recipe](https://github.com/LambdaTest/rook/blob/m
 ## Prepare a Reviewed Suite
 
 1. Select the correct environment, project, and agent.
-2. Explore, author a profile, generate scenarios, and prove one safe run locally. If the scenarios were written before 0.1.30, run <code>rook migrate</code> first and commit the converted files: 0.1.30 reads only <code>rook.scenario.v1</code> files, and <code>rook sync</code> and <code>rook run</code> stop on any other.
+2. Explore, author a profile, generate scenarios, and prove one safe run locally. If the scenarios were written before 0.1.30, run rook migrate first and commit the converted files: 0.1.30 and later read only rook.scenario.v1 files, and rook sync and rook run stop on any other.
 3. Review the profile hooks and every selected scenario, including their live side effects.
 4. Commit the project definition, scenarios, profiles, and scripts without secrets.
 5. Provide isolated fixtures and a reachable staging target on the runner.
@@ -100,18 +100,18 @@ Do not run untrusted pull-request hook scripts with repository secrets. Use a re
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/LambdaTest/rook/main/install.sh \
-  | bash -s -- --version 0.2.0 --dir "$RUNNER_TEMP/rook-bin"
+  | bash -s -- --version 0.2.4 --dir "$RUNNER_TEMP/rook-bin"
 export PATH="$RUNNER_TEMP/rook-bin:$PATH"
 rook --version
 ```
 
 RUNNER_TEMP is a GitHub Actions runner variable. On another CI platform, substitute its job-specific temporary directory. The installer uses public releases and verifies their SHA-256 checksums; no source-repository token is required.
 
-See [release notes](https://github.com/LambdaTest/rook/releases/tag/v0.2.0) before changing the pin. Before a job uses 0.1.30, convert the reviewed scenario files with <code>rook migrate</code> and commit them; an older file stops <code>rook sync</code> with exit 1 and a message that names it.
+See [release notes](https://github.com/LambdaTest/rook/releases/tag/v0.2.4) before changing the pin. Before a job uses 0.1.30 or later, convert the reviewed scenario files with rook migrate and commit them; an older file stops rook sync with exit 1 and a message that names it.
 
 ## Authenticate Without a Browser
 
-Provide LT_USERNAME and LT_ACCESS_KEY from your CI secret manager. Rook 0.2.0 accepts this pair for unattended authentication; a copied personal OAuth credential directory is not required.
+Provide LT_USERNAME and LT_ACCESS_KEY from your CI secret manager. Rook 0.2.4 accepts this pair for unattended authentication; a copied personal OAuth credential directory is not required.
 
 ```bash
 export ROOK_ENV=prod
@@ -166,7 +166,7 @@ Use an explicit shell error policy, such as set -euo pipefail in Bash. Do not us
 
 rook run --json produces one JSON document on stdout, not NDJSON; see [structured output](/support/docs/agent-assurance-command-reference/#structured-output-and-progress) for the other commands that do. The document includes ok, run_id, halted, and, when available, report.totals.
 
-A process exit code of zero is **not** an agent-quality gate: a run whose only problems are Unable to Verify results still exits 0, and so can a run that was interrupted (one Ctrl+C or SIGTERM). Since 0.1.26, a run that finished with a failed scenario exits 2 and still writes its outcome document. Since 0.1.31, a run that halted before it finished exits 1, 3, or 4 instead and also writes its outcome document, with `halted: true` and a `reason`; see [Exit Codes](/support/docs/agent-assurance-command-reference/#exit-codes). Inspect its contents.
+A process exit code of zero is **not** an agent-quality gate: a run whose only problems are Unable to Verify results still exits 0, and so can a run that was interrupted (one Ctrl+C or SIGTERM). Since 0.1.26, a run that finished with a failed scenario exits 2 and still writes its outcome document. Since 0.1.31, a run that halted before it finished exits 1, 3, or 4 instead and also writes its outcome document, with halted: true and a reason; see [Exit Codes](/support/docs/agent-assurance-command-reference/#exit-codes). Inspect its contents.
 
 Save this as check-rook-result.cjs and run it after the command above:
 
@@ -247,4 +247,4 @@ rook explore . --force -- "focus on changed refund approval rules"
 rook generate --total 10 --class functional,adversarial -- "cover the changed rules"
 ```
 
-Review the resulting diff, test the profile, and sync before changing the required gate. Generation is model-backed and can spend credits; it is not a deterministic assertion step. Since 0.1.30, <code>--total</code> is required here: with no terminal, <code>rook generate</code> refuses without it and exits 2 before analysing anything. For <code>generate</code>, exit 2 means it refused the request or could not finish it, not that a scenario failed. Add <code>--json</code> to get one result object with <code>ok</code>, <code>code</code>, and <code>reason</code>.
+Review the resulting diff, test the profile, and sync before changing the required gate. Generation is model-backed and can spend credits; it is not a deterministic assertion step. Since 0.1.30, --total is required here: with no terminal, rook generate refuses without it and exits 2 before analysing anything. For generate, exit 2 means it refused the request or could not finish it, not that a scenario failed. Add --json to get one result object with ok, code, and reason.
