@@ -2158,6 +2158,11 @@ h6[id]::before {
   object-fit: contain;
 }
 
+/* Browser Cloud banner reuses the Embody panel; its image has its own background. */
+.browser_cloud_cta .embody_cta_stage img {
+  object-fit: cover;
+}
+
 @media (max-width: 1809px) {
   .embody_cta .embody_cta_stage {
     width: 44%;
