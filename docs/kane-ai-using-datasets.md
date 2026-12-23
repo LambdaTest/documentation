@@ -76,7 +76,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "https://www.youtube.com/@TestMuAI"
       ]
     },
-    "dateModified": "2026-11-05T00:00:00+05:30"
+    "dateModified": "2026-12-23T12:00:00+05:30"
   }) }}
 />
 Datasets in KaneAI-<BrandName /> allow you to manage and reuse input values for test cases efficiently. This guide explains how to create, edit, and manage these data sets while utilizing parameters to run test cases with a variety of inputs, improving flexibility and reducing manual data entry.
@@ -102,6 +102,13 @@ Row 1 supplies values during authoring and Playground execution. When no Dataset
 - For existing datasets, edit values directly in the Default Dataset or create a copy when you need to change its parameter columns. You can access version history as described below.
 
 <img loading="lazy" src={require('../assets/images/kane-ai/features/datasets/3.png').default} alt="Image" className="doc_img img_center"/>
+
+## Deleting a Default Dataset
+A Default Dataset can't be deleted while its test case exists, so the delete option stays disabled.
+
+Once the test case is deleted, the dataset shows a **Test case deleted** tag and **Delete Dataset** is enabled in its three-dot menu. You can then delete the dataset, as long as it is not used in any scheduled or not-started test run. If it is, remove it from those test runs first.
+
+<img loading="lazy" src={require('../assets/images/kane-ai/features/datasets/kaneai-default-dataset-test-case-deleted.webp').default} alt="Datasets list with a Default Dataset tagged Test case deleted and the Delete Dataset option in its menu" className="doc_img img_center"/>
 
 ## Adding Data to Datasets
 Open the editable Dataset. Click on "**Add a Row After**" or **Add row**, depending on the editor view. Enter your desired values (e.g., 5 or Mike), then save. Row 1 can be edited but cannot be deleted.
