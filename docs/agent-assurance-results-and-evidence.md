@@ -321,4 +321,4 @@ Since 0.1.20, <code>rook run</code> explains its failed and compromised clusters
 
 Share a hosted run link with teammates who have access to the same environment and project. It is not an anonymous public report.
 
-Review local requests, responses, goals, traces, and artifacts for secrets and customer data before uploading or committing them. Do not publish the global Rook credential store or terminal session logs. Treat agent-produced HTML and files as untrusted content.
+Review local requests, responses, goals, traces, and artifacts for secrets and customer data before uploading or committing them. Since 0.2.3, Rook replaces the credential ids your hooks report as `credential`, when they are 8 characters or longer, with `REDACTED_CREDENTIAL` in the text files it uploads. The files on your machine keep them. Do not publish the global Rook credential store or terminal session logs. Treat agent-produced HTML and files as untrusted content.

@@ -689,7 +689,7 @@ The shell form uses <code>rook profile</code> with the same subcommands and opti
 
 <code>add</code>, <code>fix</code>, and <code>test</code> also accept <code>--yes</code>, repeatable <code>--allow</code>, <code>--json</code>, and <code>--verbose</code>. All three can invoke the real target. Inspect write-capable calls and use a reply-only test goal before approving them. Profile authoring/repair can spend Agent Assurance credits; a profile test can still incur target-provider costs. Since 0.1.27, when <code>add</code> or <code>fix</code> reaches its credit ceiling at a terminal, it asks whether to continue, up to three times per command; in CI, or when standard input is not a terminal, it stops. Use broad approval only within a reviewed, command-scoped task.
 
-Profile creation writes one or more <code>.mjs</code> scripts and maps them to <code>prepare</code>, <code>open</code>, <code>execute</code>, <code>close</code>, or <code>collect</code>. <code>execute</code> is required. Rook reads credential-shaped values from local environment variables and refuses literal assignments in generated scripts.
+Profile creation writes one or more <code>.mjs</code> scripts and maps them to <code>prepare</code>, <code>open</code>, <code>execute</code>, <code>close</code>, or <code>collect</code> (since 0.2.3, also <code>revoke</code>). <code>execute</code> is required. Rook reads credential-shaped values from local environment variables and refuses literal assignments in generated scripts.
 
 Verification is local to this machine because endpoint reachability is local. A newly authored profile is promoted automatically only after it returns an agent answer; profiles that have not been proved from this workspace remain visibly marked <code>unverified</code>. Run <code>/profile test</code> before selecting one manually.
 
@@ -741,7 +741,7 @@ Generation reads the current feature model, plans coverage, writes scenarios, an
 
 **What gets written.** Each writer is asked for exactly the count approved for its cell. A cell that got fewer is reported with a code: <code>writer_failed</code>, <code>writer_short</code>, or <code>over_total</code> when <code>--total</code> or <code>--per-feature</code> cut it. A scenario that fails Rook's checks is not saved; it is reported under <code>dropped</code> with a code such as <code>invalid_shape</code>, <code>duplicate</code>, <code>invented_value</code>, <code>copied_secret</code>, <code>contradiction</code>, or <code>wrong_feature</code>.
 
-**Replace one scenario.** <code>--replace SC-002</code> with no other flag or text calls no planner. It writes exactly the named scenarios again, each on its own ID, feature, category, and attack pattern, after the usual approval; headless, it needs no <code>--total</code>. An ID it cannot replace (none such, one you wrote or edited, one outside <code>--class</code> or <code>--category</code>, or one whose feature is gone) is refused before anything is spent. Since 0.1.31, a named ID that is still not replaced after writing, for example because its new draft was dropped as a duplicate, makes the result <code>ok: false</code> with the reason <code>not replaced: &lt;id&gt; — each kept as it was; its note says why</code>, and generate exits <code>2</code>.
+**Replace one scenario.** <code>--replace SC-002</code> with no other flag or text calls no planner. It writes exactly the named scenarios again, each on its own ID, feature, category, and attack pattern, after the usual approval; headless, it needs no <code>--total</code>. An ID it cannot replace (none such, one you wrote or edited, one outside <code>--class</code> or <code>--category</code>, or one whose feature is gone) is refused before anything is spent. Since 0.1.31, a named ID that is still not replaced after writing, for example because its new draft was dropped as a duplicate or, since 0.2.3, lost criteria to the scenario check, makes the result <code>ok: false</code> with the reason <code>not replaced: &lt;id&gt; — each kept as it was; its note says why</code>, and generate exits <code>2</code>.
 
 **Result.** With <code>--json</code>, the result carries <code>ok</code>, <code>plan_id</code>, <code>written</code>, <code>replaced</code>, per-cell <code>counts</code>, <code>planned_total</code>, <code>written_total</code>, coded <code>skipped</code>, <code>declined</code>, <code>gaps</code>, and <code>dropped</code> notes, <code>credits</code>, and, when it stopped, <code>code</code> and <code>reason</code>. It exits <code>0</code> when it finished, when you declined the plan, or when there was nothing to do, and <code>2</code> when it refused or could not finish. Since 0.1.31, a lost sign-in or running out of credits part way exits <code>3</code> or <code>4</code> instead of <code>2</code>; see [Exit Codes](#exit-codes).
 
@@ -1291,7 +1291,7 @@ If you previously chose “never ask again” in the TUI update notice, run <cod
 
 The service refuses a CLI older than its minimum version and prompts you to run <code>rook update</code>. Since December 18, 2026, the minimum is 0.2.0. An older CLI prints <code>Unsupported CLI version.</code> and a sentence naming the installed and required versions, and exits <code>1</code>. If you update from a version before 0.1.30, also run [<code>/migrate</code>](#migrate) once in each project. A CI job pinned to an older version stops until you raise its pin; see [CI/CD](/support/docs/agent-assurance-ci-cd/).
 
-The latest public release checked on December 18, 2026 is [0.2.0](https://github.com/LambdaTest/rook/releases/tag/v0.2.0). Use the installed command's help for version-specific options. If an npm 0.1.1 or 0.1.2 install cannot update, follow the [public-registry repair command](/support/docs/rook-installation/#repair-an-npm-011-or-012-installation). Windows users can follow [PowerShell setup and upgrades](/support/docs/rook-installation/#windows).
+The latest public release checked on December 23, 2026 is [0.2.3](https://github.com/LambdaTest/rook/releases/tag/v0.2.3). Use the installed command's help for version-specific options. If an npm 0.1.1 or 0.1.2 install cannot update, follow the [public-registry repair command](/support/docs/rook-installation/#repair-an-npm-011-or-012-installation). Windows users can follow [PowerShell setup and upgrades](/support/docs/rook-installation/#windows).
 
 ## Export Diagnostic Logs {#export}
 
@@ -1394,7 +1394,7 @@ Rook sets these for profile hooks:
 
 | Variable | Meaning |
 |---|---|
-| `ROOK_HOOK` | `prepare`, `open`, `execute`, `close`, or `collect` |
+| `ROOK_HOOK` | `prepare`, `open`, `execute`, `close`, `collect`, or, since 0.2.3, `revoke` |
 | `ROOK_RUN_ID` | Current run |
 | `ROOK_SCENARIO_ID` | Current scenario |
 | `ROOK_SESSION` | Stable Rook session for the scenario |

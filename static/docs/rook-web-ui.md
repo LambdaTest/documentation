@@ -70,7 +70,7 @@ Click a feature ID to open its definition in a dialog: user story, expected beha
 
 Open **Scenarios** to filter by **Feature**, **Class**, **Category**, or **Result**. Combine filters to narrow the catalog; **Clear filters** restores it. A latest result is not the outcome of every historical run, and a scenario that has never run is neither a pass nor a failure.
 
-Click a scenario ID to read its goal, classification, acceptance criteria, and **History**. This is the **current test definition**, not proof that the scenario ran. Follow a history entry to its run, then select the scenario to inspect that attempt.
+Click a scenario ID to read its goal, classification, acceptance criteria, and **History**. This is the **current test definition**, not proof that the scenario ran. Click a history entry to open this scenario's result in that run (since 0.2.3; before, it opened the run).
 
 For the definition and evidence used by an older run, follow **Runs**, rather than assuming the current scenario is unchanged. For shared version history, synchronize and use the hosted **Versions** tab.
 
@@ -365,7 +365,7 @@ If Rook cannot read the definition artifact, the page reports the missing criter
 
 #### Follow History to the Evidence {#scenario-details-follow-history-to-the-evidence}
 
-The header badge, such as **passed in latest run**, is latest-result context. It is not a permanent property of the scenario. **History** lists recorded runs; click a run ID to open that run, then its scenario row to reach the attempt's evidence. If it has never run, the page says so.
+The header badge, such as **passed in latest run**, is latest-result context. It is not a permanent property of the scenario. **History** lists recorded runs; click one to open this scenario's result in that run, with the attempt's evidence. If it has never run, the page says so.
 
 #### Change or Run the Scenario {#scenario-details-change-or-run-the-scenario}
 
