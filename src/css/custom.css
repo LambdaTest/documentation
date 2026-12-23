@@ -2181,42 +2181,34 @@ h6[id]::before {
   }
 }
 
-/* Product banners on the TestMu Embody and Browser Cloud docs: the Kane CLI
-   banner's layout, with the product image in a panel where the terminal sits.
-   Hidden below 1280px, like the terminal. */
-.kane_cli_cta .product_cta_stage {
+/* TestMu Embody banner (embody-* docs): the Kane CLI banner's layout, with the
+   Embody poster in a dark panel where the terminal sits. The poster is transparent
+   and drawn for a dark background. Hidden below 1280px, like the terminal. */
+.embody_cta .embody_cta_stage {
   position: absolute;
   top: 0;
   right: 0;
   bottom: 0;
   width: 40%;
+  background: #121212;
 }
 
-.kane_cli_cta .product_cta_stage img {
+.embody_cta .embody_cta_stage img {
   display: block;
   width: 100%;
   max-width: none;
   height: 100%;
-  object-fit: cover;
-}
-
-/* The Embody poster is transparent and drawn for a dark background. */
-.embody_cta .product_cta_stage {
-  background: #121212;
-}
-
-.embody_cta .product_cta_stage img {
   object-fit: contain;
 }
 
 @media (max-width: 1809px) {
-  .kane_cli_cta .product_cta_stage {
+  .embody_cta .embody_cta_stage {
     width: 44%;
   }
 }
 
 @media screen and (max-width: 1279px) {
-  .kane_cli_cta .product_cta_stage {
+  .embody_cta .embody_cta_stage {
     display: none;
   }
 }
