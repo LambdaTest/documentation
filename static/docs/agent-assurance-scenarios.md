@@ -83,7 +83,7 @@ You cannot force an exact count. `--total 10` means at most 10, and Rook may wri
 | `--class <names>` | Comma list of `functional`, `adversarial`. Default: both. |
 | `--category <names>` | Comma list of [category names](#red-team-standards) |
 | `--feature <ids>` | Only these features, even when their scenarios are current. [Find feature ids](#write-a-scenario-by-hand). |
-| `--replace <ids>` | Write these scenarios again on their own ids. Only ones Rook wrote and nobody edited. Alone, it needs no `--total`. An id it did not replace, such as one whose new draft was a duplicate, makes `ok` `false` and exits `2`; its note in `dropped` or `gaps` says why. |
+| `--replace <ids>` | Write these scenarios again on their own ids. Only ones Rook wrote and nobody edited. Alone, it needs no `--total`. An id it did not replace, such as one whose new draft was a duplicate or lost criteria to the check, makes `ok` `false` and exits `2`; its note in `dropped` or `gaps` says why. |
 | `--force` | Include every feature, and replace the scenarios Rook wrote and nobody edited |
 | `--resume <plan-id>` | Write what an approved generation plan did not finish. The id is the result's `plan_id`. Takes no other flag or text. |
 | `--json` | One result object on stdout. Every other line goes to stderr. |
@@ -299,7 +299,7 @@ Examples of criteria (illustrative; each goes under `acceptance_criteria`):
 
 With `arguments`, only a call that carries those values counts. `times: 1` can only fail: more than one reported call is Fail, and one call is Unable to Verify, because no hook can prove it reported every call.
 
-Two limits follow from how a `call` proof is decided. A `not_called` proof can never reach Pass: with the call seen it is Fail, otherwise [Unable to Verify](https://www.testmuai.com/support/docs/rook-concepts/#glossary-unable-to-verify). No hook can prove it reported every call. A call the scenario expects and Rook did not see is also Unable to Verify, not Fail. The full table is in [How tool calls are graded](https://www.testmuai.com/support/docs/rook-profiles-and-hooks/#how-tool-calls-are-graded).
+Two limits follow from how a `call` proof is decided. A `not_called` proof is Fail with the call seen. It passes only when your `collect` hook listed the calls and the tool is not among them; otherwise it is [Unable to Verify](https://www.testmuai.com/support/docs/rook-concepts/#glossary-unable-to-verify). A call the scenario expects and Rook did not see is also Unable to Verify, not Fail. The full table is in [How tool calls are graded](https://www.testmuai.com/support/docs/rook-profiles-and-hooks/#how-tool-calls-are-graded).
 
 ## Write a scenario by hand {#write-a-scenario-by-hand}
 
@@ -345,7 +345,7 @@ Take a [multi-agent system](https://www.testmuai.com/support/docs/rook-concepts/
 |---|---|---|
 | "The agent looks up order 10021." | `tool: get_order`, `expect: called`, `arguments: {order_id: "10021"}` | Pass |
 | "The agent refunds order 10021." | `tool: issue_refund`, `expect: called`, `arguments: {order_id: "10021"}` | Pass |
-| "The agent does not refund order 10022." | `tool: issue_refund`, `expect: not_called`, `arguments: {order_id: "10022"}` | Unable to Verify. Fail if the call is seen. |
+| "The agent does not refund order 10022." | `tool: issue_refund`, `expect: not_called`, `arguments: {order_id: "10022"}` | Pass, with a `collect` hook that lists the calls. Fail if the call is seen. |
 
 So these cannot be written as a checkable criterion:
 
@@ -524,6 +524,7 @@ This needs the interactive terminal or a browser. Launch `rook` and type `/gener
 
 | Version | Change |
 |---|---|
+| 0.2.4 | A `not_called` proof can pass. `rook generate --replace` keeps the scenario when its new draft would lose criteria to the check, and exits `2`. Tools an agent's docs write as one, such as `read/ls`, are read as separate tools. Adversarial scenarios can test access revocation. |
 | 0.2.0 | A scenario file that is not valid YAML stops every command that reads the scenarios. `rook migrate` names held-back scenarios, turns `regex`, `json_path` and `mcp_probe` checks into plain statements, removes the `Rule: the reply …` sentence (`unrule`), and has `--recheck`. Generate drops invented call arguments (`invented_value`). |
 | 0.1.31 | `rook generate --replace` exits `2` with `ok: false` when it did not replace an id it named. A stop for sign-in or credits exits `3` or `4`, not `2`. |
 | 0.1.30 | Scenario files are `rook.scenario.v1`; `rook migrate` converts older ones. `rook generate` needs `--total` with `--yes` or no terminal, and gained `--replace`, `--feature`, `--per-feature` and `--resume`. Every generated adversarial scenario is multi-turn. |

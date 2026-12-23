@@ -920,6 +920,7 @@ The variables a command-line user needs most. Runner variables such as `CI`: [No
 
 | Version | Change |
 |---|---|
+| 0.2.4 | `rook generate --replace` keeps the scenario when its new draft would lose criteria to the check, and exits `2`. `rook profile approve` keeps the selected project. |
 | 0.2.0 | `rook profile approve` is new: hook scripts run only after approval on each machine. `rook login --token-stdin` and `rook --free-onboarding` start a no-account trial. `rook migrate --recheck` is new, and `migrate` lists a file that is not valid YAML to fix by hand. Such a file also stops `run`, `sync`, `generate` and `scenarios`. `--resume` of a `--local` run stays local. The minimum version is 0.2.0. |
 | 0.1.31 | A halted `rook run` exits `1`, `3` or `4`, not `0` or `2`; an interrupted run keeps its code. `rook report --rca` that halts exits `1`, `3` or `4`; `rook generate` stopped by sign-in or credits exits `3` or `4`. A new run without `execute` that asks for `judge` is refused. `rook generate --replace` exits `2` when an ID was not replaced. |
 | 0.1.30 | `rook migrate` is new. Every command reads only `rook.scenario.v1` scenario files. `rook generate`: new `--per-feature`, `--feature`, `--replace`, `--resume`. `--force` replaces only Rook's own unedited scenarios. `--yes` skips the plan question, so `--total` is required. Exit code `2` for a refusal. `rook mcp tools` is new. |

@@ -192,7 +192,7 @@ The pictures on this page are saved examples, not `refund-desk`. Local and hoste
 
 | Shows | You can | On disk |
 |---|---|---|
-| **Sent to the agent**: the messages, one per turn. **Goal — the aim, not sent**, when the goal is not a message. Each [acceptance criterion](https://www.testmuai.com/support/docs/rook-concepts/#glossary-acceptance-criterion) with its ID, check type (`llm_judge` or `file_exists`) and one line per proof, such as `call issue_refund not_called`. For an adversarial scenario, **Attack intent**. | Follow **History** to a run that used the scenario. | Now: `scenarios/<scenario-id>.yaml`. As a run used it: `runs/<run-id>/scenarios/<scenario-id>/snapshot.yaml`. |
+| **Sent to the agent**: the messages, one per turn. **Goal — the aim, not sent**, when the goal is not a message. Each [acceptance criterion](https://www.testmuai.com/support/docs/rook-concepts/#glossary-acceptance-criterion) with its ID, check type (`llm_judge` or `file_exists`) and one line per proof, such as `call issue_refund not_called`. For an adversarial scenario, **Attack intent**. | Follow **History** to this scenario's result in a run. | Now: `scenarios/<scenario-id>.yaml`. As a run used it: `runs/<run-id>/scenarios/<scenario-id>/snapshot.yaml`. |
 
 This is the current definition, not proof that the scenario ran. Its criteria are planned checks, not verdicts.
 
@@ -327,6 +327,7 @@ Update Rook: see [Install Rook](https://www.testmuai.com/support/docs/rook-insta
 
 | Version | Change |
 |---|---|
+| 0.2.4 | A scenario's **History** row opens that scenario's result in the run. |
 | 0.2.0 | Result cards show **What happened** and the places the judge cited; confidence, the **Judge** row and turns are gone. One **View evidence** entry opens the drawer. An **Agent interaction** tab shows each turn. |
 | 0.1.31 | A file whose name the Rook service cannot store is not uploaded and is named in a warning. |
 | 0.1.30 | The scenario page shows criterion IDs, proofs and the messages per turn. `request.json` lists `sent`. |

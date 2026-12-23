@@ -14,8 +14,8 @@ Rook shows you the evidence behind every verdict, and it tells you when it could
 | **Calls your agent** | No. |
 
 > **What this cannot tell you**
-> - For a `call` proof, a tool call that no hook reported is not a `Fail`; it is `Unable to Verify`. See [Results and evidence](https://www.testmuai.com/support/docs/agent-assurance-results-and-evidence/#tool-call-evidence).
-> - A criterion that expects a tool was not called can never reach `Pass`.
+> - For a `call` proof that expects a call, a call that no hook reported is not a `Fail`; it is `Unable to Verify`. See [Results and evidence](https://www.testmuai.com/support/docs/agent-assurance-results-and-evidence/#tool-call-evidence).
+> - A criterion that expects a tool was not called reaches `Pass` only on your `collect` hook's list of calls.
 > - Rook records each tool call's name and arguments. It does not record which agent made the call or the order of calls between agents.
 
 | If you want to | Go to |
@@ -261,7 +261,7 @@ A permission rule says whether Rook may use one of its own tools without asking,
 
 ### Phase {#glossary-phase}
 
-A phase is one named step of a run. A run has six phases: `prepare`, `open`, `execute`, `close`, `collect` and `judge`. The first five are hook phases; `judge` is Rook's own.
+A phase is one named step of a run. A run has six phases: `prepare`, `open`, `execute`, `close`, `collect` and `judge`. The first five are hook phases; `judge` is Rook's own. A `revoke` hook can also run between turns, for an access revocation attack.
 **Home:** [Profiles and hooks](https://www.testmuai.com/support/docs/rook-profiles-and-hooks/)
 
 ### Profile {#glossary-profile}
