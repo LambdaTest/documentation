@@ -1,6 +1,7 @@
 import OriginalComp from '@theme-original/DocPaginator';
 import React from 'react';
 import { useState, useEffect } from 'react';
+import { useLocation } from '@docusaurus/router';
 import DemoPopup from '../component/DemoPopup';
 import HelpFulArticle from '../component/HelpFulArticle';
 
@@ -53,11 +54,19 @@ function isAgentProductDoc(pathname) {
   return AGENT_DOC_SLUGS.has(slug) || AGENT_DOC_PREFIXES.some((p) => slug.startsWith(p));
 }
 
+// TestMu Embody docs (every page in EmbodySidebar is named embody-*) get the Embody
+// banner in place of the Kane CLI one. Read from the route while rendering, so the
+// page's HTML already carries the Embody banner.
+function isEmbodyDoc(pathname) {
+  return pathname.replace(/\/+$/, '').split('/').pop().startsWith('embody-');
+}
+
 export default function DocPaginator(props) {
   const [showFeedback, setShowFeedback] = useState(true);
   // Separate from showFeedback on purpose: the CTA is suppressed on the agent
   // docs, but Help and Support and Related Articles must still render there.
   const [showKaneCta, setShowKaneCta] = useState(true);
+  const isEmbody = isEmbodyDoc(useLocation().pathname);
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -75,7 +84,23 @@ export default function DocPaginator(props) {
   return (
     <>
       {showFeedback && <>
-      {showKaneCta && <aside className="kane_cli_cta" aria-labelledby="kane-cli-cta-title">
+      {isEmbody && <aside className="kane_cli_cta embody_cta" aria-labelledby="embody-cta-title">
+        <div className="kane_cli_cta_box">
+          <div className='kane_cli_cta_content'>
+            <p id="embody-cta-title" className="kane_cli_cta_title">Give Every AI Agent a Real Machine</p>
+            <p>TestMu Embody leases real phones, Macs and Linux desktops to your AI agent, and wipes each machine when the lease ends.</p>
+
+            {/* The demo form has no Embody product; the website's Embody pages use Browser-Cloud too. */}
+            <DemoPopup preselectedProductType="Browser-Cloud" />
+
+          </div>
+          <div className="embody_cta_stage">
+            <img loading="lazy" src="https://assets.testmu.ai/resources/images/embody/embody-cta-poster.webp" alt="TestMu Embody leasing Linux, macOS, real phones and emulators to AI agents over MCP" width="1280" height="720" className="no-zoom"></img>
+          </div>
+        </div>
+      </aside>}
+
+      {showKaneCta && !isEmbody && <aside className="kane_cli_cta" aria-labelledby="kane-cli-cta-title">
         <div className="kane_cli_cta_box">
           <div className='kane_cli_cta_content'>
             <p id="kane-cli-cta-title" className="kane_cli_cta_title">Terminal First Testing With Kane CLI</p>
