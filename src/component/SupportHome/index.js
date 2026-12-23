@@ -238,9 +238,10 @@ export default function SupportHome() {
             <Card href="/support/docs/agent-assurance-command-reference/" title="Command Reference" desc="Full Rook command reference" />
           </Section>
 
-          <Section icon={{ light: 'browserCloud-light-icon.svg', dark: 'browserCloud-dark-icon.svg' }} title="TestMu Embody" blurb="Give your AI agent its own machine: emulators, simulators, Mac, Linux and real phones." tag="NEW">
+          <Section icon={{ light: 'browserCloud-light-icon.svg', dark: 'browserCloud-dark-icon.svg' }} title="TestMu Embody" blurb="Give your AI agent its own machine and browser: cloud Chrome, emulators, simulators, Mac, Linux and real phones." tag="NEW">
             <Card href="/support/docs/embody-overview/" title="Overview" desc="What TestMu Embody is and how it works" />
             <Card href="/support/docs/embody-quickstart/" title="Quick Start" desc="Connect your agent and lease a machine" />
+            <Card href="/support/docs/embody-cloud-browser/" title="Cloud Chrome" desc="Run Playwright and web tasks with no lease" />
             <Card href="/support/docs/embody-use-cases/" title="Use Cases" desc="Build, test, debug and operate with agents" />
             <Card href="/support/docs/embody-leases-controls/" title="Leases, Look, Act and Wait" desc="How leases and machine controls work" />
             <Card href="/support/docs/embody-credits-plans/" title="Credits and Plans" desc="Rates, plans and how credits run" />
