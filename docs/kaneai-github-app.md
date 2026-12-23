@@ -131,10 +131,72 @@ Tests run in Chrome on your own GitHub Actions runners, and the app stores no ke
 
 ## How It Works
 
-1. **Comment.** Someone on your team writes `@kane-cli does this break checkout?` on a pull request.
-2. **Find the affected tests.** Kane CLI compares the change with your team's existing tests and picks the ones it affects.
-3. **Run them.** It builds your app from the pull request and runs those tests in Chrome.
-4. **Report.** It replies with the result, a link to the evidence, and two checks you can require before merging.
+When someone posts a new comment with a line that starts with `@kane-cli` on a pull request, the kane-cli workflow in your repository starts on a GitHub Actions runner and does the following:
+
+1. **Answers in one conversation per pull request.** Later comments on the same pull request carry on where earlier ones left off, so a follow-up such as `rerun the failed ones` knows which tests ran before.
+2. **Checks impact.** Kane CLI compares the pull request's diff with the requirements your tests verify, and names the existing tests the change affects, with a reason for each.
+3. **Starts your app on the runner.** The workflow builds and serves the pull request's own code with the `app.start` command from `.github/kane-cli.yml`.
+4. **Runs the tests.** Kane CLI runs the affected tests against your app's URL in Chrome on the runner and judges the run against your policy, if you set one.
+5. **Reports in the pull request.** Kane CLI reacts with 👀, edits one working comment with a line per test (waiting, running, passed or failed), then posts its answer and mentions you so you get a notification. It completes the checks `kane-cli / tests` and `kane-cli / policy`.
+6. **Keeps the evidence.** The sealed evidence pack is uploaded as a workflow artifact and linked to the hosted Evidence Viewer.
+
+Replies and checks come from the TestMu AI Cloud GitHub App. Each test run uses <BrandName /> credits.
+
+### The Result Comment
+
+A result comment has these parts:
+
+- **A scorecard** with the number of impacted tests, new tests, failing tests and healed tests, and the policy result.
+- **Your question**, quoted.
+- **A verdict**: a red **Merge blocked** alert or a green **Clear to merge** alert.
+- **The answer** to your question, addressed to you.
+- **To merge**, a checklist of the failing tests and the failed policy gates, each gate with the required value and the actual value.
+- **Folded sections** for Tests (each test links to its Test Manager case), Policy and Why these tests.
+- **An Evidence line** that links to the evidence pack.
+- **Try next**, up to three follow-up asks you can copy.
+
+A result comment looks like this (trimmed):
+
+```markdown
+kane-cli · checkout-pr   [4 impacted] [0 new] [2 failing] [policy failed]
+
+> does this break checkout?
+
+> [!CAUTION]
+> Merge blocked. 2 of 4 tests failed, so the checkout-pr policy failed.
+
+@octocat Yes, this PR breaks checkout. Every test that reads the subtotal fails.
+
+To merge
+- [ ] Fix TC-123 · Apply SPRING2026 without changing free shipping
+- [ ] All tests pass · required 0 failed, this run 2 failed
+
+▸ Tests · 4 ran · 2 failed
+▸ Policy checkout-pr · failed
+▸ Why these tests · the change touches 2 requirements
+
+Evidence · Open the evidence pack
+Try next: @kane-cli rerun the failed ones
+```
+
+### The Note on Every New Pull Request
+
+When a pull request opens, Kane CLI posts a short note. It says what the pull request changes, how the repository is set up (the linked Test Manager project, the policy and whether `auto_continue` is on), and lists five asks you can copy into a comment. The note needs no sign-in and uses no credits. Set `intro: false` in `.github/kane-cli.yml` to turn it off.
+
+<img loading="lazy" src={require('../assets/images/kaneai-github-app/new-pr-note.png').default} alt="Kane CLI note on a new pull request with what it changes, the setup and five asks to copy" className="doc_img"/>
+
+## Test Impact Analysis
+
+Before running anything, Kane CLI reads the pull request's diff and matches it against the requirements your Test Manager tests verify. It lists every existing test the change affects, with a short reason for each, and splits them into two groups:
+
+- **Impacted** tests already exist on the base branch and cover code the pull request changes.
+- **New in this PR** tests were added by the pull request itself.
+
+Ask `@kane-cli which tests does this PR impact?` to see the list without running it, or `@kane-cli does this break checkout?` to check impact and run the tests in one step. With `auto_continue: true` in `.github/kane-cli.yml`, Kane CLI runs the impacted tests straight after listing them. The **Why these tests** section of the result comment shows the same reasons.
+
+<img loading="lazy" src={require('../assets/images/kaneai-github-app/kaneai-working-comment.png').default} alt="Working comment listing the impacted tests with a reason for each and the progress of each test" className="doc_img"/>
+
+---
 
 ---
 
@@ -236,11 +298,21 @@ Start a line with `@kane-cli`, then ask in your own words. These are the most co
 
 Kane CLI keeps one conversation per pull request, so a follow-up such as `rerun the failed ones` knows which tests ran before.
 
-### Review the Evidence
+A check or a run is work that outlasts the reply. Kane CLI says it has started, and posts the result with its answer when the work is done. One request starts at most one test run per job.
 
-Each run that executes tests produces an evidence pack with the steps, screenshots and logs. Click **Open the evidence pack** in the result comment to see it in the Evidence Viewer.
+When Kane CLI's conversation can't be reached, or the repository links no project, Kane CLI falls back to simple word rules: `help`; `go ahead`, `run` or `rerun` (with `fail` for the failed tests); `check`, `impact`, `break` or `affect`. Any other comment gets a short "couldn't read that" reply. Replies made this way carry the note *kane's reader was unavailable; matched by keywords*.
 
-<img loading="lazy" src={require('../assets/images/kaneai-github-app/evidence-viewer.png').default} alt="Evidence Viewer showing the steps of a failed test and the screenshot of the failing step" className="doc_img"/>
+---
+
+<a id="review-the-evidence"></a>
+
+## Evidence Pack and Evidence Viewer
+
+Every run that executes tests produces a sealed evidence pack with the steps, screenshots, logs and failures of the run. The workflow uploads it as a workflow artifact, and the result comment links to it in the hosted Evidence Viewer. Click **Open the evidence pack** in the result comment to see it.
+
+The report step also publishes the Evidence Viewer, with the pack built in, to the pull request's **Artifacts** tab (a GitHub preview feature), so reviewers open it without downloading anything. This step is skipped when the upload would be over 9.5 MB. The result comment is posted first and gains a link to the viewer once it is published.
+
+<img loading="lazy" src={require('../assets/images/kaneai-github-app/evidence-viewer.png').default} alt="Evidence Viewer for a failed test: the failing step, the reason it failed, and the screenshot of the shopping bag at that step" className="doc_img"/>
 
 ---
 
