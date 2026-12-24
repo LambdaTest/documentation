@@ -105,7 +105,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "text": "name: Run Sanity Tests on LambdaTest\n\non:\n  push:\n    branches:\n      - main\n  pull_request:\n    branches:\n      - main\n\njobs:\n  sanity-test:\n    runs-on: ubuntu-latest\n\n    steps:\n      - name: Trigger Sanity Test on LambdaTest\n        id: trigger-test\n        run: |\n          echo \"Triggering sanity tests on LambdaTest\"\n          response=$(curl --location 'https://test-manager-api.lambdatest.com/api/atm/v1/hyperexecute' \\\n            --header 'accept: application/json' \\\n            --header 'Content-Type: application/json' \\\n            --header 'Authorization: Basic <Base64Auth>' \\\n            --data '{\n                \"test_run_id\" : \"<test_run_id>\",\n                \"concurrency\" : 1,\n            }')\n          echo \"Response: $response\"\n          job_id=$(echo $response | jq -r '.job_id')\n          echo \"Job ID: $job_id\"\n          echo \"::set-output name=job_id::$job_id\"\n      \n      - name: Check Test Status\n        run: |\n          echo \"Checking test status\"\n          job_id=${{ steps.trigger-test.outputs.job_id }}\n          sleep 240  # Wait before checking the status\n          response=$(curl --location \"https://api.hyperexecute.cloud/v2.0/job/$job_id\" \\\n            --header \"accept: application/json\" \\\n            --header \"Authorization: Basic <Base64Auth>\")\n            \n          echo \"Response: $response\"\n          status=$(echo $response | jq -r '.data.status')\n          echo \"Test status: $status\"\n          if [[ \"$status\" != \"completed\" ]]; then\n            echo \"Tests failed. Exiting with error.\"\n            exit 1\n          fi\n          echo \"Sanity tests passed successfully.\""
       }
     ],
-    "dateModified": "2026-09-09T19:16:50+05:30"
+    "dateModified": "2026-12-24T20:20:00+05:30"
   }) }}
 />
 
@@ -203,7 +203,7 @@ Replace `<TestRunID>` with the actual ID from the URL and set additional optiona
 - **report_enabled**: Set to `true` to generate an HTML report for the test run. The report can be accessed from the HyperExecute Job page after execution. See [Reports](/support/docs/kaneai-hyperexecute-test-run-execution/#reports) for details.
 - **extent_report_enabled**: Set to `true` to generate an Extent report for the test run. The report can be accessed from the HyperExecute Job page after execution. Only one report type can be enabled at a time. Use either `report_enabled` or `extent_report_enabled`, not both.
 - **report_email_to**: An array of email addresses to receive the test run report via email after execution. Maximum 10 email addresses. Only works when `report_enabled` is set to `true`.
-- **callback_url**: An HTTPS URL that receives one `POST` with the job status and test counts when each job of the test run finishes. Not supported for sequential test runs. See [Receive the Job Status via a Callback URL](/support/docs/hyperexecute-job-callback/).
+- **callback_url**: An HTTPS URL that receives one `POST` with the job status and test counts when the job of the test run finishes. Not supported for sequential test runs. See [Receive the Job Status via a Callback URL](/support/docs/hyperexecute-job-callback/).
 
 :::note
 Test case failure retries are supported only for code exported from **May 10, 2026 onwards**. For previously exported code, retries are triggered only on test runner command failure. To use this capability, regenerate the code export for your test cases in Test Manager.
@@ -265,7 +265,7 @@ curl --location 'https://test-manager-api.lambdatest.com/api/atm/v1/hyperexecute
     "report_enabled": false, #Optional, set true to generate HTML report
     "extent_report_enabled": false, #Optional, set true to generate Extent report
     "report_email_to": ["email1@example.com"], #Optional, array of email addresses to receive report (max 10)
-    "callback_url": "https://your-server.example.com/hyperexecute/callback" #Optional, HTTPS URL called when each job finishes
+    "callback_url": "https://your-server.example.com/hyperexecute/callback" #Optional, HTTPS URL called when the job finishes
 }'
 ```
 
