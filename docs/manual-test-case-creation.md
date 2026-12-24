@@ -71,7 +71,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "https://www.youtube.com/@TestMuAI"
       ]
     },
-    "dateModified": "2026-12-16T12:00:00+05:30"
+    "dateModified": "2026-12-24T12:00:00+05:30"
   }) }}
 />
 
@@ -213,6 +213,8 @@ Your filters, including the **Not Equals** mode, are saved in the page URL. Relo
 #### Act on Filtered Test Cases
 
 When you select all test cases in a filtered list, bulk actions such as updating fields, moving, exporting, archiving, and deleting apply to exactly the test cases the filters show. Test cases hidden by a **Not Equals** filter are left untouched.
+
+To run the test cases you selected, click **Create Test Run** above the list. See [Create a Test Run From the Test Case List](/support/docs/test-run-creation-and-management/#create-a-test-run-from-the-test-case-list).
 
 ***
 

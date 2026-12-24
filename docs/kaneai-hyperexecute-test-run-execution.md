@@ -75,7 +75,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "https://www.youtube.com/@TestMuAI"
       ]
     },
-    "dateModified": "2026-12-18T23:00:00+05:30"
+    "dateModified": "2026-12-24T12:00:00+05:30"
   }) }}
 />
 
@@ -148,6 +148,10 @@ This documentation outlines the steps to create a test run for KaneAI generated 
     - **Type :** Choose KaneAI Generated Test Cases.
 
 <img loading="lazy" src={require('../assets/images/kane-ai/test-manager/test-plan-execute-hyperexecute/create-test-run.webp').default} alt="Create Test Run panel with name, description, tags, and type fields" className="doc_img"/>
+
+:::tip
+To skip Step 3, select KaneAI test cases in the **Test Cases** tab and click **Create Test Run** there. The test run opens with them already added. See [Create a Test Run From the Test Case List](/support/docs/test-run-creation-and-management/#create-a-test-run-from-the-test-case-list).
+:::
 
 ### Step 3: Select and Add Test Cases
 - Click Next to view available test cases.
