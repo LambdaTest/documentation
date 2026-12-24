@@ -443,37 +443,24 @@ The **duplicate scan** in Test Manager finds test cases that already exist in yo
 
 ### KaneAI Authoring
 
-**KaneAI** lets you author and edit automated tests in natural language. With the new pricing model, **authoring is metered in credits** — a single subscription plus a single credit balance covers each step you generate or edit, along with any remote browser or real‑device time and AI assists (vision validation, auto‑heal). [Learn more](/support/docs/getting-started-with-kane-ai/).
-
+When you [author or edit a test in KaneAI](/support/docs/getting-started-with-kane-ai/), you use credits for each step you create or edit.
 
 #### How credits are consumed
 
 | What draws credits | Rate |
 |--------------------|------|
 | **Step authoring / editing** (steps created or edited using natural language or manual interaction) | **\~1.5–2.5 credits / step** |
-| **KaneAI Web Cloud** (remote browser time) | **0.17 credits / min** |
-| **KaneAI Mobile Cloud** (real‑device time) | **10 / 8 / 6 / 4 credits / min**, depending on the **device category** |
 | **Vision validation during execution** | **\~1.5–2.5 credits / step** |
 | **Auto‑heal during execution** | **\~1.5–2.5 credits / step** |
 
-* **Local authoring with Kane CLI** uses **step credits only** — you author on local browsers and local emulators / simulators with no cloud infrastructure, so no per‑minute cloud time is charged.
-* **KaneAI Web Cloud** and **KaneAI Mobile Cloud** add per‑minute credits for the remote browser or real‑device session while you author or edit test case in the cloud.
+* **Local authoring with Kane CLI** uses **step credits only** on local browsers, emulators, and simulators.
 * **Vision validation and auto‑heal** draw credits even when they run **during execution** — they are **not** bundled into execution.
 
-#### Real‑device rates by device category
+#### Cloud authoring credits
 
-Real devices in the <BrandName /> cloud are grouped into four **device categories** based on how new the device is. Newer devices are in higher demand, so they consume more credits per minute. Choosing an older device for the same test lowers your credit spend.
+For organizations with **concurrency-based authoring** enabled, KaneAI charges **0 credits for remote browser and real-device time**. This also applies to remote browsers in Kane CLI. If the required capacity is unavailable, you can't spend credits to start an extra session.
 
-| Device category | What it includes | Credits / min |
-|-----------------|------------------|---------------|
-| **Newest devices** | Latest‑generation flagships, typically released within the last year | **10** |
-| **Recent devices** | Recent‑generation devices, still widely used | **8** |
-| **Older devices** | Previous‑generation devices | **6** |
-| **Oldest devices** | Long‑standing legacy devices | **4** |
-
-:::tip
-Credits are charged **per minute of real‑device time while you author or edit**, so a 10‑minute session on a newest device costs 100 credits, while the same session on an oldest device costs 40. If a test does not need the newest hardware, pick a lower device category.
-:::
+For example, if you create 4 steps in a 10-minute session, you spend approximately **6–10 credits**. Keeping the session open for another 10 minutes without creating or editing steps uses no additional credits.
 
 ---
 
@@ -521,7 +508,7 @@ Work that has already run is always charged in full, even if it cost more than w
 
 **Q: Is KaneAI test execution charged in credits?**
 
-No. **Authoring** (step generation/editing, cloud browser or real‑device time) and **AI assists** (vision validation, auto‑heal, AI RCA) are metered in credits. Test **execution** is billed separately on HyperExecute.
+No. HyperExecute bills test execution separately. AI features such as vision validation, auto-heal, and AI root cause analysis can still consume credits during a run. The [cloud authoring credit rules](#cloud-authoring-credits) do not change execution pricing.
 
 **Q: Does the platform offer AI FinOps tools to control and manage AI testing costs?**
 
