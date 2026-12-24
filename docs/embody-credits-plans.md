@@ -68,7 +68,7 @@ A cloud Chrome session is billed at its own rate, for each minute the browser is
 | Parallel sessions | 1 | 2 | 5 | 20 | Custom |
 | Longest session | 30 minutes | 2 hours | 4 hours | 6 hours | Custom |
 | Real devices | Limited devices | Standard devices | All, latest included | All, latest included | All, plus private |
-| Macs | Older models | Older models | All, latest included | All, latest included | All, plus private |
+| Macs | Older models | All, latest included | All, latest included | All, latest included | All, plus private |
 | Simulator, emulator, Linux | Yes | Yes | Yes | Yes | Yes |
 | Cloud Chrome on Linux or macOS | Yes | Yes | Yes | Yes | Yes |
 | Top-ups | No | Yes | Yes | Yes | Yes |
