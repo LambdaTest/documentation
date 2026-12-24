@@ -68,7 +68,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "https://www.youtube.com/@TestMuAI"
       ]
     },
-    "dateModified": "2026-12-16T12:00:00+05:30"
+    "dateModified": "2026-12-24T12:00:00+05:30"
   }) }}
 />
 This guide outlines the steps required to create, configure, and manage test runs within <BrandName />'s Test Manager. It provides developers and testers with a clear understanding of the process, enabling efficient test execution and organization.
@@ -76,7 +76,7 @@ This guide outlines the steps required to create, configure, and manage test run
 ## 1. Creating a Test Run
 ### Initiate a New Test Run
 - Navigate to the Test Manager and click on **Create Test Run**.
-- Enter a Test Run Name and an optional Description to define the purpose of the test run.
+- Enter a **Test run name**. To describe the purpose of the test run, click **Add description** and enter it.
 
 :::tip
 Use descriptive names to easily identify test runs later.
@@ -91,6 +91,41 @@ Use descriptive names to easily identify test runs later.
 <img loading="lazy" src={require('../assets/images/test-run/2.png').default} alt="Real "  className="doc_img"/>
 
 Creating the test run takes you through three steps: **Enter Details**, **Add Test Cases**, and **Set Configurations and Assignee**. The steps are shown at the top of the page, so you can see which one you are on.
+
+### Create a Test Run From the Test Case List
+You can also start a test run from the **Test Cases** tab, with the test cases you select already added to it. This works for both KaneAI and non-KaneAI test cases.
+
+1. In the **Test Cases** tab, select one or more test cases. To select every test case in the folder or filtered list, select the checkbox beside the search bar, then click **Select all** if it appears.
+2. Click **Create Test Run** in the bar above the list.
+
+<img loading="lazy" src={require('../assets/images/test-run/from-test-cases/create-test-run-button.png').default} alt="Four test cases selected on the Test Cases tab, with Create Test Run in the bar above the list" className="doc_img"/>
+
+3. In the **Create Test Run** panel, enter a **Test run name**. Tags, milestones, and a description are optional.
+4. Check how many test cases will be added at the bottom of the panel, and click **Create Test Run**.
+
+<img loading="lazy" src={require('../assets/images/test-run/from-test-cases/create-test-run-panel.png').default} alt="Create Test Run panel opened from the test case list, with the run type set to Non KaneAI Generated and 4 test cases to add" className="doc_img"/>
+
+The test run opens on the [Set Configurations and Assignee](#set-configurations-and-assignee) step, so you skip picking test cases again. A large selection is [added in the background](#large-test-runs-are-processed-in-the-background).
+
+#### Run Type and Added Test Cases
+You do not choose a type here. The panel sets the run type to **KaneAI Generated** or **Non KaneAI Generated** from the test cases you selected.
+
+- **Non-KaneAI test cases**: all of them are added.
+- **KaneAI test cases**: only those with generated code are added. The panel shows how many are **Added** and how many are **Excluded**. Hover over the info icon next to **Excluded** to see the reason.
+- **All KaneAI test cases in a folder or filtered list**: the panel shows how many are **Selected**. Those without generated code are left out when the test run is created.
+
+#### When Create Test Run Is Unavailable
+Hover over the button to see why it is unavailable.
+
+| Reason | What to do |
+|---|---|
+| You selected both KaneAI and non-KaneAI test cases. | Select only one kind, and create a separate test run for the other. |
+| None of the selected KaneAI test cases has generated code. | Wait for code generation to finish, or select test cases that have generated code. |
+| You selected KaneAI test cases, and your organization has no KaneAI plan. | Select non-KaneAI test cases. |
+| The selection includes test cases shared from another project. | Deselect them. To add shared test cases, create the test run from the **Test Runs** tab. See [Share Test Cases Across Projects](/support/docs/share-test-cases-across-projects/#add-shared-test-cases-to-test-runs). |
+| You do not have permission to create test runs in the project. | Ask a project admin for access. |
+
+The button is not shown in the **Archived** and **Shared Incoming** views.
 
 ## 2. Adding and Configuring Test Cases
 ### Add Test Cases
