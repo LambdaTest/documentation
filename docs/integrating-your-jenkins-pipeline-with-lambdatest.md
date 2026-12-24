@@ -98,7 +98,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
         "codeRepository": "https://github.com/LambdaTest/nightwatch-selenium-sample",
-        "text": "#!/usr/bin/env groovy\n\nnode {\n    withEnv([\"LT_USERNAME=Your LambdaTest UserName\",\n    \"LT_ACCESS_KEY=Your LambdaTest Access Key\",\n    \"LT_TUNNEL=true\"]){\n\n    echo env.LT_USERNAME\n    echo env.LT_ACCESS_KEY \n\n   stage('setup') { \n\n      // Get some code from a GitHub repository\n    try{\n      git 'https://github.com/LambdaTest/nightwatch-selenium-sample.git'\n\n      //Download Tunnel Binary\n      sh \"wget https://downloads.lambdatest.com/tunnel/v3/linux/64bit/LT_Linux.zip\"\n\n      //Required if unzip is not installed\n      sh 'sudo apt-get install --no-act unzip'\n      sh 'unzip -o LT_Linux.zip'\n\n      //Starting Tunnel Process \n      sh \"./LT -user ${env.LT_USERNAME} -key ${env.LT_ACCESS_KEY} &\"\n      sh  \"rm -rf LT_Linux.zip\"\n    }\n    catch (err){\n      echo err\n   }\n\n   }\n   stage('build') {\n      // Installing Dependencies\n      sh 'npm install'\n    }\n\n   stage('test') {\n          try{\n          sh './node_modules/.bin/nightwatch -e chrome,edge tests'\n          }\n          catch (err){\n          echo err\n          }  \n   }\n   stage('end') {  \n     echo \"Success\" \n     }\n }\n}"
+        "text": "#!/usr/bin/env groovy\n\nnode {\n    withEnv([\"LT_USERNAME=Your LambdaTest UserName\",\n    \"LT_ACCESS_KEY=Your LambdaTest Access Key\",\n    \"LT_TUNNEL=true\"]){\n\n   stage('setup') { \n\n      // Get some code from a GitHub repository\n    try{\n      git 'https://github.com/LambdaTest/nightwatch-selenium-sample.git'\n\n      //Download Tunnel Binary\n      sh \"wget https://downloads.lambdatest.com/tunnel/v3/linux/64bit/LT_Linux.zip\"\n\n      //Required if unzip is not installed\n      sh 'sudo apt-get install --no-act unzip'\n      sh 'unzip -o LT_Linux.zip'\n\n      //Starting Tunnel Process \n      sh \"./LT -user ${env.LT_USERNAME} -key ${env.LT_ACCESS_KEY} &\"\n      sh  \"rm -rf LT_Linux.zip\"\n    }\n    catch (err){\n      echo err\n   }\n\n   }\n   stage('build') {\n      // Installing Dependencies\n      sh 'npm install'\n    }\n\n   stage('test') {\n          try{\n          sh './node_modules/.bin/nightwatch -e chrome,edge tests'\n          }\n          catch (err){\n          echo err\n          }  \n   }\n   stage('end') {  \n     echo \"Success\" \n     }\n }\n}"
       }
     ],
     "dateModified": "2026-06-09T15:09:24+05:30"
@@ -155,9 +155,6 @@ node {
     withEnv(["LT_USERNAME=Your LambdaTest UserName",
     "LT_ACCESS_KEY=Your LambdaTest Access Key",
     "LT_TUNNEL=true"]){
-
-    echo env.LT_USERNAME
-    echo env.LT_ACCESS_KEY 
 
    stage('setup') { 
 
