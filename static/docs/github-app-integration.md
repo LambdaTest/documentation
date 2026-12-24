@@ -10,7 +10,7 @@ It works in three ways:
 - **Start a run yourself.** Comment `@kane-cli does this break checkout?` and Kane CLI builds the pull request's own code on your GitHub Actions runner and runs the tests the change affects in Chrome.
 - **Ask any question.** Comment `@kane-cli` with a question such as `why did this fail?` or `what does this PR change?`, and Kane CLI answers in the thread. Follow-ups remember the earlier runs.
 
-The result comment gives the verdict, the tests and the policy result, and the evidence pack opens from the pull request, so nobody has to leave GitHub. The app signs in with GitHub OIDC, so no keys are stored in your repository.
+The result comment gives the verdict, the tests and the policy result, and the evidence pack opens from the pull request, so nobody has to leave GitHub. The app signs in with GitHub OIDC, so no keys are stored in your repository. For an overview, see the [TestMu AI Cloud GitHub App page](https://www.testmuai.com/kaneai-github-app-integration/).
 
 ## How to Integrate
 
