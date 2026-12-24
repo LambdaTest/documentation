@@ -271,7 +271,7 @@ A run that includes both desktop and mobile app instances produces **one Evidenc
 
 On HyperExecute, the desktop and mobile tests appear as tasks of the same job.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/test-manager/test-plan-execute-hyperexecute/hyperexecute-job-desktop-mobile-tasks.png').default} alt="HyperExecute job for a KaneAI test run with two execution tasks, one web task on macOS and one mobile task" className="doc_img" style={{width: '50%'}}/>
+<img loading="lazy" src={require('../assets/images/kane-ai/test-manager/test-plan-execute-hyperexecute/hyperexecute-job-desktop-mobile-tasks.webp').default} alt="HyperExecute job for a KaneAI test run with two execution tasks, one web task on macOS and one mobile task" className="doc_img"/>
 
 :::note
 If the run contains a Classic test case, or any instance is not on Chrome desktop or a mobile app, the saved run flags which instances are blocking Evidence Reporting and the run produces the Classic report. Adjust the test cases or the configurations, then reopen the panel.
