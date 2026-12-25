@@ -204,7 +204,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 
 <BrandName /> offers an online Appium automation grid to perform App automation. The online Appium Grid is available on local grid, BrowserStack, Sauce Labs and <BrandName />. Therefore, you can effortlessly migrate your current Appium automation scripts (or suites) from local grid, Sauce Labs or BrowserStack to <BrandName />.
 
-In this documentation, we look at how to leverage <BrandName /> cloud for App automation and migrate your End-to-End (E2E) testing scripts (or test suites) from your local grid, Sauce Labs or BrowserStack. You can use <BrandName />'s desired capabilities in your tests, authenticate your test session, and execute tests on the cloud.
+Migrating your current local grid, BroweseStack or Sauce Labs tests to <BrandName /> requires a few tweaks in your code. In this guide, we'll look at how to leverage <BrandName />'s desired capabilities in your tests, authenticate your test session, and execute your End-to-End (E2E) tests on our cloud browsers. For BrowserStack App Automate specifically, see the [full BrowserStack App Automate migration guide](https://www.testmuai.com/blog/migrate-browserstack-app-automate-appium/).
 
 ## Introduction
 
