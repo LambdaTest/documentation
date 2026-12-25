@@ -60,7 +60,7 @@
 
 # Migrate Appium Tests From Local Grid, BrowserStack and Sauce Labs
 
-Migrating your current local grid, BroweseStack or Sauce Labs tests to TestMu AI requires a few tweaks in your code. In this guide, we'll look at how to leverage TestMu AI's desired capabilities in your tests, authenticate your test session, and execute your End-to-End (E2E) tests on our cloud browsers.
+Migrating your current local grid, BroweseStack or Sauce Labs tests to TestMu AI requires a few tweaks in your code. In this guide, we'll look at how to leverage TestMu AI's desired capabilities in your tests, authenticate your test session, and execute your End-to-End (E2E) tests on our cloud browsers. For BrowserStack App Automate specifically, see the [full BrowserStack App Automate migration guide](https://www.testmuai.com/blog/migrate-browserstack-app-automate-appium/).
 
 ## Changes In The Test Script
 
