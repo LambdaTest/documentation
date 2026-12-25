@@ -299,6 +299,8 @@ An agent run that stops to ask a question hangs forever, because nothing is ther
 5. Pass credentials through a variables file rather than inline in the objective, so secrets never end up in the agent's transcript or your shell history.
 6. Have the agent check the exit code first, then read the final line of stdout for the verdict. For a `kane-cli run` that started, `run_end` is always last and carries the complete result. A run refused before it starts exits with code `2` and can have no `run_end` line.
 
+For Claude Code itself in CI, see [running Claude Code headless and gating it with Kane CLI](https://www.testmuai.com/blog/claude-code-headless/).
+
 ### Maintain the Suite as the Product Changes
 
 Test suites rot when the UI moves faster than the tests. A coding agent that can both read the failure and edit the test is well placed to keep the suite honest.
