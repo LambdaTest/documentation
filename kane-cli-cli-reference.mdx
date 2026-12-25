@@ -351,6 +351,9 @@ kane-cli config set-auto-accept-alerts <on|off>      # Auto-accept system alerts
 kane-cli config set-bug-detection <off|stop|continue>  # Set bug detection while authoring
 kane-cli config set-assertion-mode <dom|visual>        # Set assertion mode (default dom, with vision fallback)
 kane-cli config set-final-validation <on|off>          # Set the synthesized cp_final checkpoint (default off)
+kane-cli config set-assertion-failure-mode <stop|continue>  # What a failed assertion does while authoring (default stop)
+kane-cli config set-fast-agent <on|off>                # Faster agent for local web runs (default off)
+kane-cli config set-test-inbox <on|off>                # Real email addresses in tests (default off)
 kane-cli config set-network-ws <on|off>                # Experimental WebSocket capture (default off)
 kane-cli config set-network-sse <on|off>               # Experimental SSE capture, Chromium-only (default off)
 ```
@@ -497,6 +500,8 @@ For `generate` and the assurance commands, see [Generate workflow](https://www.t
 | `device_name` / `os_version` | None | `config set-device-name` / `config set-os-version` |
 | `app` | None | `config set-app` |
 | `bug_detection` | `off` | `config set-bug-detection` or `--bug-detection` flag |
+| `fast_agent` | `false` | `config set-fast-agent` |
+| `test_inbox` | `false` | `config set-test-inbox` |
 | `model` | `v16-alpha` | Internal default |
 | `mode` | `testing` | `config set-mode` |
 | `chrome_profile_path` | Empty (temporary per run) | `config chrome-profile` |
