@@ -147,6 +147,7 @@ Besides your own variables, an objective can use values that Kane CLI fills in a
 | `{{environment.<name>}}` | A variable of the run's Test Manager environment. |
 | `{{smart.<name>}}` | A generated value: a date, random test data, or session info. See [Smart Variables](#smart-variables). |
 | `{{secrets.<…>}}`, `{{totp.<…>}}` | A secret, or a one-time code generated when it is typed. The agent never sees these values. |
+| `{{inbox.<name>}}` | A real email address for this run (kane-cli 0.10.20+), whose email the agent can read. Off until you turn on [Test Inbox](https://www.testmuai.com/docs/kane-cli-test-inbox). |
 
 How they behave:
 
@@ -237,7 +238,7 @@ How to read the warning:
 The check skips these references:
 
 - An explicit `{{global.*}}`. It resolves from Test Manager when the run executes. Only a bare `{{name}}` is looked up in your variables files.
-- `{{smart.*}}`, `{{environment.*}}`, `{{secrets.*}}`, and `{{totp.*}}`, which resolve when the run executes.
+- `{{smart.*}}`, `{{environment.*}}`, `{{secrets.*}}`, `{{totp.*}}`, and `{{inbox.<name>}}`, which resolve when the run executes.
 - A name that an earlier step stores (`store the price as 'price'`).
 - A name that the test's own frontmatter `variables:` declares, even with an empty value.
 - Replayed steps, which resolve from their recording (tape) and from Test Manager. A `testrun run` preflight still lists a replayed step's names, because it checks the file before it knows which steps replay.

@@ -67,6 +67,7 @@
                   "kane-cli-modes",
                   "kane-cli-writing-objectives",
                   "kane-cli-api-calls",
+                  "kane-cli-javascript-steps",
                   "kane-cli-browser-state",
                   "kane-cli-test-inbox",
                   "kane-cli-variables-and-context",

@@ -19,6 +19,38 @@ Full release notes and version history are published on GitHub:
 
 Dates are GitHub release dates in UTC. The [repository CHANGELOG.md](https://github.com/LambdaTest/kane-cli/blob/main/CHANGELOG.md) can list a version a day earlier. Stable releases only; there is no 0.10.10 release.
 
+### 0.10.23 (2026-12-24)
+
+- [JavaScript steps](https://www.testmuai.com/docs/kane-cli-javascript-steps) on the web: run your own code, act on one element as `el`, and store what a script returns.
+- [Fast agent](https://www.testmuai.com/docs/kane-cli-configuration#fast-agent), an opt-in faster agent for web runs on your own machine: `kane-cli config set-fast-agent on`.
+- A `Read email {{inbox.<name>}}` step in a `_test.md` file now replays. Inbox names are checked before a browser opens.
+- "Not present" checks on the web account for collapsed sections, open dialogs and content that is still loading. A check that used to pass too early may now fail.
+
+### 0.10.22 (2026-12-24)
+
+- iOS simulators run on Xcode 27.
+- Capture starts at `DOMContentLoaded` instead of waiting for network activity to settle, so pages that keep a connection open no longer stall a run.
+
+### 0.10.21 (2026-12-21)
+
+- New `gap list`, `gap show` and `gap resolve` commands show what a design could not determine and let you answer it.
+- Explorations no longer have a default limit on actions or model calls.
+
+### 0.10.20 (2026-12-17)
+
+- [Test Inbox](https://www.testmuai.com/docs/kane-cli-test-inbox): tests can use a real email address with `{{inbox.<name>}}` and read the email that arrives, on web and mobile. It is off by default.
+- A failed `@executor` step leaves a `failure.yaml` with a root-cause analysis, and the evidence records every `@if` and `@while` check.
+
+### 0.10.19 (2026-12-15)
+
+- Free one-hour trial without an account: `kane-cli --help --free-onboarding` explains how to get one.
+- A click that opens a new tab is saved with the test, so replays and exported code continue on the right page.
+
+### 0.10.18 (2026-12-15)
+
+- `kane-cli testrun run --remote` runs web tests on cloud browsers, and `--tunnel` and `--tunnel-name` work for them.
+- When Kane CLI heals a failed web test and tries again, it first clears the browser's cookies, storage and open tabs.
+
 ### 0.10.17 (2026-12-12)
 
 - `@executor` is now a first-class testmd step on web and mobile. It runs in the interactive terminal, the runner and `--remote` grid sessions, and a pure replay re-runs it instead of marking it passed.
