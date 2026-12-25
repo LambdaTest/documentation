@@ -69,6 +69,7 @@ Every field in `tui-config.json`:
 | `device_name` | string \| null | `null` | Default mobile device, by the name `kane-cli devices list --target <kind>` prints. Pairs with `os_version`. When empty, a TTY run prompts once and saves the choice. A non-interactive run needs `--device-name` or this key set. Ignored on the `desktop` target. | `kane-cli config set-device-name <name>` |
 | `os_version` | string \| null | `null` | OS version of the default mobile device (`14`, `17.5`). Required alongside `device_name`. | `kane-cli config set-os-version <version>` |
 | `app` | string \| null | `null` | Default app under test for mobile runs: a build path (`.apk` or `.zip` for emulator and simulator, `.apk` or `.aab` for android, `.ipa` for ios) or an uploaded app id. Ignored on the `desktop` target. | `kane-cli config set-app <path\|APPid>` |
+| `browser` | `"chrome"` \| `"safari"` \| null | `null` | Default browser for mobile web runs: `chrome` on Android, `safari` on iOS. It takes the place of `app`, so a config holds one or the other. | `kane-cli config set-browser <chrome\|safari>` |
 | `bug_detection` | `"off"` \| `"stop"` \| `"continue"` | `"off"` | Whether the agent flags suspected product bugs while authoring. See [Bug detection](#bug-detection). | `kane-cli config set-bug-detection <mode>`, or per-run `--bug-detection` |
 | `fast_agent` | boolean | `false` | Use the faster agent for web runs on this machine (kane-cli 0.10.23+). See [Fast agent](#fast-agent). | `kane-cli config set-fast-agent <on\|off>` |
 | `test_inbox` | boolean | `false` | Let runs use real `{{inbox.<name>}}` email addresses and read their email (kane-cli 0.10.20+). See [Test Inbox](https://www.testmuai.com/docs/kane-cli-test-inbox). | `kane-cli config set-test-inbox <on\|off>` |
@@ -175,7 +176,7 @@ Kane CLI can run against a mobile device instead of the desktop browser: a virtu
 kane-cli config set-target emulator                 # desktop | emulator | simulator | android | ios
 kane-cli config set-device-name "Pixel 7 API 35"    # as `kane-cli devices list --target emulator` prints it
 kane-cli config set-os-version 15
-kane-cli config set-app ./builds/app-debug.apk
+kane-cli config set-app ./builds/app-debug.apk      # or, for a website: kane-cli config set-browser chrome
 ```
 
 - **`target`**: `desktop`, the default, runs Chrome. `emulator` runs a virtual Android device and `simulator` a virtual iOS device. `android` and `ios` run on a real device in the TestMu AI cloud. Web runs are not affected by the mobile settings.
@@ -185,9 +186,10 @@ kane-cli config set-app ./builds/app-debug.apk
 
   See [Real Devices](https://www.testmuai.com/docs/kane-cli-mobile-real-device).
 - **`device_name`** and **`os_version`**: the device a mobile run uses, named exactly as `kane-cli devices list --target <kind>` prints it. On an emulator or simulator, a name needs a version, and a version on its own matches any device on that version. On a real device, either one alone is enough. With neither, the device hub (the cloud service that hands out real devices) picks one. When these are unset, an interactive run asks once and saves your choice. Non-interactive runs need them set, either here or with `--device-name` and `--os-version`.
-- **`app`**: the app under test for a mobile run. Use a build path (emulator `.apk`, simulator `.zip`, android `.apk` or `.aab`, ios `.ipa`) or an uploaded app id, which is `APP` followed by six or more digits. Every mobile run requires an app. On the `desktop` target, the device settings and `app` are ignored.
+- **`app`**: the app under test for a mobile run. Use a build path (emulator `.apk`, simulator `.zip`, android `.apk` or `.aab`, ios `.ipa`) or an uploaded app id, which is `APP` followed by six or more digits. Every native app run requires an app. On the `desktop` target, the device settings and `app` are ignored.
+- **`browser`**: the device's browser for [Mobile Web](https://www.testmuai.com/docs/kane-cli-mobile#mobile-web) runs: `chrome` on `emulator` and `android`, `safari` on `simulator` and `ios`. Saving a browser clears the saved `app`, and saving an app clears the browser. Set the target first.
 
-A run uses these settings as its defaults. To override any of them for a single run, pass `--target`, `--device-name`, `--os-version`, or `--app`. Setup steps and the full list of accepted app formats are in [Mobile Testing](https://www.testmuai.com/docs/kane-cli-mobile). These defaults describe *local* devices. A [`testrun run --remote`](https://www.testmuai.com/docs/kane-cli-remote-execution) run picks its device from the grid catalog with the same two flags (`--device-name` and `--os-version`).
+A run uses these settings as its defaults. To override any of them for a single run, pass `--target`, `--device-name`, `--os-version`, and `--app` or `--browser`. Setup steps and the full list of accepted app formats are in [Mobile Testing](https://www.testmuai.com/docs/kane-cli-mobile). These defaults describe *local* devices. A [`testrun run --remote`](https://www.testmuai.com/docs/kane-cli-remote-execution) run picks its device from the grid catalog with the same two flags (`--device-name` and `--os-version`).
 
 ### Bug detection
 

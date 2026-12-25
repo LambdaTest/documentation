@@ -78,7 +78,7 @@ The main flags for `kane-cli testmd run`. For the full list in your installed ve
 | `--assertion-mode <mode>` | `dom` \| `visual` | config value (`dom`) | How assertions are checked: `dom` (DOM-based extraction and assertions, vision fallback) or `visual` (vision model only). Overrides `config set-assertion-mode`. |
 | `--final-validation <on\|off>` | `on` \| `off` | config value (`off`) | Append the synthesized `cp_final` checkpoint that verifies the objective as a whole. Overrides `config set-final-validation`. |
 
-**Mobile flags**. Pass these to run the file against an app on a virtual or real device instead of in a browser:
+**Mobile flags**. Pass these to run the file against an app, or a website in the device's browser, on a virtual or real device:
 
 ```bash
 kane-cli testmd run tests/checkout_test.md --target emulator --app ./builds/app-debug.apk
@@ -87,7 +87,8 @@ kane-cli testmd run tests/checkout_test.md --target emulator --app ./builds/app-
 | Flag | Type | Default | Description |
 |---|---|---|---|
 | `--target <name>` | `desktop` \| `emulator` \| `simulator` \| `android` \| `ios` | frontmatter `target:` / `desktop` | Where the test runs. `emulator` and `simulator` are virtual devices on a Mac with Apple Silicon. `android` and `ios` are real devices in the TestMu AI cloud. |
-| `--app <path\|APPid>` | path or app id | frontmatter `app:` | The app under test: a build (emulator `.apk`, simulator `.zip`, android `.apk` or `.aab`, ios `.ipa`) or an uploaded app id. Every mobile run needs an app. |
+| `--app <path\|APPid>` | path or app id | frontmatter `app:` | The app under test: a build (emulator `.apk`, simulator `.zip`, android `.apk` or `.aab`, ios `.ipa`) or an uploaded app id. Every native app run needs an app. |
+| `--browser <chrome\|safari>` | `chrome` \| `safari` | frontmatter `browser:` | Test a website in the device's browser instead of an app: `chrome` on Android, `safari` on iOS. Not together with `--app`. See [Mobile Web](https://www.testmuai.com/docs/kane-cli-mobile#mobile-web). |
 | `--device-name <name>` | string | frontmatter `device_name:` | The device, named as `kane-cli devices list` prints it. On an emulator or simulator, give the OS version too. On a real device, either one alone is enough. |
 | `--os-version <version>` | string | frontmatter `os_version:` | The device's OS version, for example `14` or `17.5`. |
 | `--no-stream` | flag | off | On a real device, don't open the live view for this run. |

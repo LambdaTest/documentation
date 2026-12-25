@@ -236,13 +236,13 @@ kane-cli run \
 
 ## Objectives on Mobile
 
-Objectives are written the same way for a native mobile app as for the browser. The difference is what the run points at: a mobile run installs an **app you supply** with `--app`, so the objective describes app screens and controls rather than a URL.
+Objectives are written the same way for a native mobile app as for the browser. The difference is what the run points at: a native app run installs an **app you supply** with `--app`, so the objective describes app screens and controls rather than a URL.
 
 ```bash
 kane-cli run "Sign in and open the account tab" --target simulator --app ./builds/MyApp.zip
 ```
 
-A mobile run cannot point at a website. WebViews inside the app under test are supported. See [Mobile Testing](https://www.testmuai.com/docs/kane-cli-mobile).
+To test a website on a device, pass `--browser chrome` (Android) or `--browser safari` (iOS) with `--url` instead of `--app`. Then write the objective as you would for desktop web. WebViews inside the app under test are supported. See [Mobile Testing](https://www.testmuai.com/docs/kane-cli-mobile).
 
 ## Splitting Long Objectives
 
