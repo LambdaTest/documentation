@@ -181,7 +181,7 @@ Each conversation is judged against the scope and policies in your requirements,
 
 ---
 
-The platform generates scenarios from your uploaded sources, in the count you choose at generation, then runs each one as a full conversation. Testing agents send multi-turn HTTP or WebSocket messages to your endpoint, read the reply from each response, and decide the next message based on the scenario goal and prior context.
+The platform generates scenarios from your uploaded sources, in the count you choose at generation, then runs each one as a full conversation. Testing agents send multi-turn HTTP or WebSocket messages to your endpoint, read the reply from each response, and decide the next message based on the scenario goal and prior context. For what a multi-turn conversation is and the turn-level failures to look for, see the [multi-turn conversation testing guide](https://www.testmuai.com/blog/multi-turn-conversation/).
 
 A conversation ends when the goal is met, the maximum turn count is reached, or an unrecoverable error occurs. If your agent errors or refuses connections, each failed turn is recorded with its error, and the run stops after repeated errors. Each completed conversation is then scored. For the request and response mechanics, see how to [connect a chat agent over its API](/support/docs/chat-agent-api-integration/).
 
