@@ -130,6 +130,8 @@ Using variables enables you to:
 
 - **JSON Variables**: Store structured data in the form of key-value pairs. JSON variables are especially useful for passing complex objects such as API responses. JSON variables are auto-generated from API calls and DB queries used in KaneAI and cannot be created manually.
 
+- **Email Inbox Variables**: Store values that a test reads from an email, such as a verification code or a link. See [Email Testing in KaneAI](/support/docs/kane-ai-email-inbox/).
+
 ## Scope of variables
 
 ### Local Variables
