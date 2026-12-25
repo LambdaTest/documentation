@@ -71,6 +71,14 @@ kane-cli run "Sign in and open the account tab" --target simulator --app ./build
 
 The simulator target accepts a `.zip` build or an uploaded app id, `APP` followed by six or more digits.
 
+To test a website in Safari instead, pass `--browser safari`:
+
+```bash
+kane-cli run "Open the menu and go to Pricing" --target simulator --browser safari --url https://example.com
+```
+
+See [Mobile Web](https://www.testmuai.com/docs/kane-cli-mobile#mobile-web).
+
 ## Common Failures
 
 | Symptom | Cause | Fix |

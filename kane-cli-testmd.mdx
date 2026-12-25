@@ -127,7 +127,8 @@ headless: true
 | `variables` | object | root + per-step | Named values usable as `{{name}}` in objectives. See [Variables](#variables). |
 | `session_context` | `{ prior_runs: [...] }` | root + per-step | Context from earlier runs, loaded for the agent before the run starts. |
 | `target` | `"chrome"` \| `"cdp"` \| `"ws"` \| `"emulator"` \| `"simulator"` \| `"android"` \| `"ios"` | root only | Where the test runs: a browser transport (`chrome`, the default, `cdp`, or `ws`), a virtual Android or iOS device (`emulator` or `simulator`, locally on macOS Apple Silicon or on the cloud grid with `testrun run --remote`), or a real Android or iOS device in the TestMu AI cloud (`android` or `ios`, from any machine). See [Mobile Target](#mobile-target). |
-| `app` | string | root only | Mobile only. The app under test: a build path (emulator `.apk`, simulator `.zip`, android `.apk` or `.aab`, ios `.ipa`) or an uploaded `APP…` id. Required with a mobile target, rejected with a browser target. On the grid, a real run uploads simulator `.zip` builds from your machine; an existing `APP…` id also works. A dry run does not upload anything. |
+| `app` | string | root only | Mobile only. The app under test: a build path (emulator `.apk`, simulator `.zip`, android `.apk` or `.aab`, ios `.ipa`) or an uploaded `APP…` id. Required with a mobile target unless `browser` is set, rejected with a browser target. On the grid, a real run uploads simulator `.zip` builds from your machine; an existing `APP…` id also works. A dry run does not upload anything. |
+| `browser` | `"chrome"` \| `"safari"` | root only | On a mobile target, opens a website in the device's browser instead of an app: `chrome` with `emulator` or `android`, `safari` with `simulator` or `ios`. Not together with `app`. See [Mobile Web](https://www.testmuai.com/docs/kane-cli-mobile#mobile-web). |
 | `no_reset` | boolean | root only | Mobile only. Keep the app's existing state between runs instead of resetting it. |
 | `device_name` | string | root only | Mobile only. The default device for this test, as `kane-cli devices list --target <kind>` prints it (add `--remote` for the grid catalog). Overridden by `--device-name`. |
 | `os_version` | string | root only | Mobile only. The device's OS version (`14`, `17.5`). Overridden by `--os-version`. Required alongside `device_name`. |
@@ -156,7 +157,8 @@ no_reset: false              # optional
 ```
 
 - **`target`**: `emulator` runs on an Android emulator, `simulator` runs on an iOS simulator, and `android` or `ios` runs on a real device. You do not set the platform separately; the target determines it.
-- **`app`**: the app under test. It is required with a mobile target and rejected with a browser target. Use a build path (emulator `.apk`, simulator `.zip`, android `.apk` or `.aab`, ios `.ipa`) or an uploaded app id, which is `APP` followed by six or more digits. On-device package ids are not accepted.
+- **`app`**: the app under test. It is required with a mobile target unless the test sets `browser`, and rejected with a browser target. Use a build path (emulator `.apk`, simulator `.zip`, android `.apk` or `.aab`, ios `.ipa`) or an uploaded app id, which is `APP` followed by six or more digits. On-device package ids are not accepted.
+- **`browser`**: for a website test, the device's browser. Use `chrome` with `emulator` or `android`, and `safari` with `simulator` or `ios`. Set it instead of `app`, with `url` for the start page.
 - **`no_reset`**: optional. Keeps the app's existing state between runs instead of resetting it. Refused with `android` or `ios`, because a real-device session always starts with a fresh install.
 - **`device_name`** / **`os_version`**: optional default device for this test. Use the names exactly as `kane-cli devices list --target <kind>` prints them (local), or `kane-cli devices list --target <kind> --remote` (grid catalog, or real devices). The run flags `--device-name` / `--os-version` override them. On an emulator or simulator, if you set a name, also set a version. On a real device, you can set either one alone, and a name can be a pattern (`Pixel.*`). If you set neither, the hub (the TestMu AI service that assigns real devices) picks any free device.
 
@@ -168,7 +170,7 @@ Run mobile tests with `kane-cli testmd run`, or in batches with [`testrun`](http
 
 ### Root-only vs root-or-per-step
 
-- **Root only**: Chrome settings (`target`, `chrome_profile`, `cdp_endpoint`, `ws_endpoint`, `headless`), the mobile keys (`app`, `no_reset`), `url`, `mode`, `tags`, and `on_lock_conflict`. These apply to the whole run; setting them on an individual step is a parse error.
+- **Root only**: Chrome settings (`target`, `chrome_profile`, `cdp_endpoint`, `ws_endpoint`, `headless`), the mobile keys (`app`, `browser`, `no_reset`), `url`, `mode`, `tags`, and `on_lock_conflict`. These apply to the whole run; setting them on an individual step is a parse error.
 - **Root or per-step**: everything else can appear in the per-step `yaml` block to override the frontmatter for that step only.
 
 ### Title and Steps

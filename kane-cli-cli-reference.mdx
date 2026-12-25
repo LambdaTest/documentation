@@ -68,7 +68,8 @@ If a `{{name}}` in the objective has no value, kane-cli prints a warning and the
 | `--target <name>` | Which target to run against: `desktop`, `emulator`, `simulator`, `android`, or `ios` | Saved session target, otherwise `desktop` |
 | `--device-name <name>` | The device, named as `kane-cli devices list` prints it. On an emulator or simulator, also pass `--os-version`. On a real device, either one alone is enough, and a name can be a pattern such as `Pixel.*`. With neither, the hub picks a device | Config value. When unset, a TTY run opens a one-time picker and saves the choice. Non-interactive runs require a device |
 | `--os-version <version>` | The device's OS version, for example `14` or `17.5`. On its own, it matches any device on that version | Config value |
-| `--app <path\|APPid>` | The app under test. A build (emulator `.apk`, simulator `.zip`, android `.apk` or `.aab`, ios `.ipa`) or an uploaded app id | Config value. Required for every mobile run |
+| `--app <path\|APPid>` | The app under test. A build (emulator `.apk`, simulator `.zip`, android `.apk` or `.aab`, ios `.ipa`) or an uploaded app id | Config value. Required for every native app run |
+| `--browser <chrome\|safari>` | On a mobile target, test a website in the device's browser instead of an app: `chrome` on `emulator` and `android`, `safari` on `simulator` and `ios`. Not together with `--app`. See [Mobile Web](https://www.testmuai.com/docs/kane-cli-mobile#mobile-web) | Config value |
 | `--no-stream` | On a real device, don't open the live view (a view-only picture of the device screen) for this run | At a terminal, the live view opens in its own window. It never opens for agents |
 
 On the `desktop` target, the device flags and `--app` are ignored. See [Mobile Testing](https://www.testmuai.com/docs/kane-cli-mobile) for setup.
@@ -343,6 +344,7 @@ kane-cli config set-target <target>        # Set run target: desktop | emulator 
 kane-cli config set-device-name <name>     # Set default mobile device, as kane-cli devices list prints it
 kane-cli config set-os-version <version>   # Set the default mobile device's OS version
 kane-cli config set-app <path|APPid>       # Set default app under test for mobile runs
+kane-cli config set-browser <chrome|safari>  # Set default browser for mobile web runs, in place of the app
 kane-cli config set-url <url>              # Set the default start URL (bare domains are normalized to https://)
 kane-cli config reset-url                  # Clear the saved default start URL
 kane-cli config set-device-stream <on|off>           # Real-device live view (default on)
