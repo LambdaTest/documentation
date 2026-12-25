@@ -225,6 +225,8 @@ Metrics Provided:
 - **ANR Count:** Number of times the app encountered ANR during the session.
 - **Log Dumps:** Detailed logs for each ANR event to aid in troubleshooting.
 
+To find out why an ANR happens, see [Android ANR: causes, thresholds and fixes](https://www.testmuai.com/blog/android-anr/).
+
 ### 9. Application Start-up Time
 Application start-up time significantly impacts the first impression and overall user experience. Slow startup times create a poor first impression. <BrandName /> tracks both cold and hot startup times for Android devices, giving you the data needed to reduce delays and deliver a faster app launch.
 
