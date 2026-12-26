@@ -2,6 +2,7 @@ import React, {type ReactNode} from 'react';
 import Layout from '@theme-original/DocItem/Layout';
 import Head from '@docusaurus/Head';
 import CopyPageButton from '@site/src/component/CopyPageButton/CopyPageButton';
+import CopyAgentPromptButton from '@site/src/component/CopyAgentPromptButton/CopyAgentPromptButton';
 import type LayoutType from '@theme/DocItem/Layout';
 import type {WrapperProps} from '@docusaurus/types';
 import {useLocation} from '@docusaurus/router';
@@ -23,6 +24,7 @@ export default function LayoutWrapper(props: Props): ReactNode {
       )}
       <div className={styles.docLayoutWrapper}>
         <div className={styles.copyBtnRow}>
+          <CopyAgentPromptButton />
           <CopyPageButton />
         </div>
         <Layout {...props} />
