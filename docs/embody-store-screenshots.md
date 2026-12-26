@@ -82,7 +82,7 @@ A store-size PNG is often larger than 256 KB. `file_transfer` `pull` returns a f
 - **Full-size images.** `look` returns a JPEG scaled for the agent to read: the long edge is at most 1024 pixels on phones and the Simulator, and `max_edge` accepts 256 to 1568. For store-size PNGs, capture on the machine with a shell command and pull the file.
 - **Pick the model** with `device` and the iOS version with `os_version`. `lease_get {}` lists the models and versions your account can lease.
 - **Verify each screen.** Use `look` or `wait_for` before each capture. Never assume a tap worked.
-- **Store sizes.** For the sizes Apple asks for on each iPhone and iPad, see [App Store screenshot dimensions](/blog/app-store-screenshot-sizes/).
+- **Store sizes.** For the sizes Apple asks for on each iPhone and iPad, see [App Store screenshot dimensions](https://www.testmuai.com/blog/app-store-screenshot-sizes/).
 - **Release when done.** Idle time is charged, and an idle lease ends after 10 minutes by default.
 
 For how to control and release a lease, see [Leases and controls in TestMu Embody](/support/docs/embody-leases-controls/). For how TestMu Embody handles your build and data, see [Security and data in TestMu Embody](/support/docs/embody-security-data/).
