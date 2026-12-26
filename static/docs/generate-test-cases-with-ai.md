@@ -6,6 +6,8 @@ The **AI Test Case Generator** is an intelligent feature within TestMu AI Test M
 
 This feature is designed to save time, improve test coverage, and streamline the test design process for both manual and automated testing workflows.
 
+To turn existing manual test cases into automated tests, see [how to convert manual test cases to automated tests with AI](https://www.testmuai.com/blog/convert-manual-test-cases-to-automated-tests/).
+
 ## Highlights
 
 ### Output Format: Manual Steps or BDD Scenarios
