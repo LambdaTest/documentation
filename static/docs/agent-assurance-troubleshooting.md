@@ -53,6 +53,10 @@ If the shim exists but is not found, add the printed npm prefix to your **user P
 
 Keep Rook, Node.js, the checkout, and local target processes in the same environment. A Windows installation and a WSL installation are separate; see [WSL setup](/support/docs/rook-installation/#windows-wsl).
 
+### Rook refuses an older CLI version
+
+The service refuses a CLI older than its minimum version and prompts you to run `rook update`. Since December 18, 2026, the minimum is 0.2.0. Run `rook update`, then check `rook --version`. If you update from a version before 0.1.30, also run `rook migrate` once in each project. A CI job pinned to an older version needs its pin raised, and since 0.2.0 a `rook profile approve` step after checkout; see [CI/CD](/support/docs/agent-assurance-ci-cd/). See [/update](/support/docs/agent-assurance-command-reference/#update).
+
 ### npm reports a Node.js engine error
 
 Homebrew and shell installations need no Node.js. The npm installation requires npm to run under Node.js 20 or newer (22 for Rook 0.1.6 and earlier):
@@ -115,6 +119,8 @@ Since 0.1.13, Rook checks your organization's Agent Assurance plan before any mo
 | upgrade_plan | The plan has no Rook cloud, such as Starter. Syncing to Rook cloud, cloud project status, and recording runs on Rook cloud are refused. | Keep working locally: a normal run continues on this machine as --local does, and rook ui --local shows the results. To share results, open the upgrade link in the message. |
 
 The CLI shows that page as the next step and the web app opens it; billing links open the plans page on Agent Assurance. After a trial or plan ends, the organization can still open the projects, agents, scenarios, and runs it made. Rook uses only https links on LambdaTest or TestMu AI hosts. Do not retry the refused command until the plan changes.
+
+Separately from the organization's 7-day free trial, since 0.2.0 an AI agent with no account can try Rook CLI for one hour: rook --free-onboarding prints the steps. Its runs stay on the machine, and rook sync is refused with upgrade_plan, until a person claims the work.
 
 ## Discovery Problems
 
@@ -203,7 +209,7 @@ Check:
 
 ### Multi-turn scenarios are skipped
 
-Have the hook return the real conversation handle and use ROOK_CONVERSATION for subsequent turns. Rook intentionally refuses to simulate multi-turn behavior as independent calls. Since 0.1.30, `rook run` checks a profile whose `multi_turn` was never recorded with one hello first. Once `false` is recorded, run does not ask again: fix the hook, then run `rook profile test <id>`. Every attack generated since 0.1.30 needs turns, so on such a profile attacks are unrunnable too.
+Have the hook return the real conversation handle and use ROOK_CONVERSATION for subsequent turns. Rook intentionally refuses to simulate multi-turn behavior as independent calls. Since 0.1.30, `rook run` checks a profile whose `multi_turn` was never recorded with one hello first. Once `false` is recorded, run does not ask again: fix the hook, then run `rook profile test `. Every attack generated since 0.1.30 needs turns, so on such a profile attacks are unrunnable too.
 
 ### Streaming response is skipped
 
@@ -219,23 +225,23 @@ Since 0.1.30, every command that reads an agent's scenarios stops when one of it
 2 scenario file(s) of agent <agent-id> are not in the rook.scenario.v1 format: SC-001.yaml, SC-002.yaml. Run `rook migrate` to convert them, then run this again.
 ```
 
-Run <code>rook migrate</code>, or <code>/migrate</code> in the TUI, in that project; see [/migrate](/support/docs/agent-assurance-command-reference/#migrate). It converts every agent's files at once. Nothing is lost: it keeps a copy of every file it changes or deletes.
+Run rook migrate, or /migrate in the TUI, in that project; see [/migrate](/support/docs/agent-assurance-command-reference/#migrate). It converts every agent's files at once. Nothing is lost: it keeps a copy of every file it changes or deletes.
 
-A message that a file <code>says rook.scenario.v1 but is not a valid one</code> lists what is wrong with it, for example a removed key such as <code>forbidden</code>, or criterion IDs out of order. <code>rook migrate</code> does not change such a file: edit it as the message says. See [Scenario YAML Anatomy](/support/docs/agent-assurance-scenarios/#scenario-yaml-anatomy).
+A message that a file says rook.scenario.v1 but is not a valid one lists what is wrong with it, for example a removed key such as forbidden, or criterion IDs out of order. rook migrate does not change such a file: edit it as the message says. See [Scenario YAML Anatomy](/support/docs/agent-assurance-scenarios/#scenario-yaml-anatomy).
 
-Since 0.2.0, the same commands also stop on a scenario file that is not valid YAML, is empty, or holds a list or a single value, for example `SC-004.yaml is not valid YAML (line 7: …). Fix it by hand, then run this again.` Earlier versions skipped it. <code>rook migrate</code> does not change such a file and exits <code>1</code> while it is there: fix it by hand, or delete it.
+Since 0.2.0, the same commands also stop on a scenario file that is not valid YAML, is empty, or holds a list or a single value, for example `SC-004.yaml is not valid YAML (line 7: …). Fix it by hand, then run this again.` Earlier versions skipped it. rook migrate does not change such a file and exits 1 while it is there: fix it by hand, or delete it.
 
-The refusal is per agent. In <code>rook ui --local</code>, the agent's card and its **Scenarios** tab show the message; other agents work as before. Saved runs are not affected.
+The refusal is per agent. In rook ui --local, the agent's card and its **Scenarios** tab show the message; other agents work as before. Saved runs are not affected.
 
 ### `rook generate` exits 2 in CI {#generate-needs-total}
 
-Since 0.1.30, with nobody to approve its plan (CI, no terminal, or <code>--yes</code>), <code>rook generate</code> needs <code>--total N</code>, the most scenarios it may write. Without it, it stops before analysing or spending anything:
+Since 0.1.30, with nobody to approve its plan (CI, no terminal, or --yes), rook generate needs --total N, the most scenarios it may write. Without it, it stops before analysing or spending anything:
 
 ```text
 headless generate needs --total N, or --replace with nothing else (it writes only those): nobody can approve the plan here, so --total is the most it may write — nothing analysed or spent
 ```
 
-Add <code>--total</code>. <code>--replace &lt;ids&gt;</code> with nothing else, and <code>--resume &lt;plan-id&gt;</code>, need none. For <code>generate</code>, exit 2 also covers a flag value it refuses, no active agent, and a run it could not finish; it never means a scenario failed. See [Exit Codes](/support/docs/agent-assurance-command-reference/#exit-codes).
+Add --total. --replace &lt;ids&gt; with nothing else, and --resume &lt;plan-id&gt;, need none. For generate, exit 2 also covers a flag value it refuses, no active agent, and a run it could not finish; it never means a scenario failed. See [Exit Codes](/support/docs/agent-assurance-command-reference/#exit-codes).
 
 ### Nothing matched a selector
 
@@ -299,6 +305,8 @@ Inspect the CLI outcome, run.yaml plan and phases, report.yaml totals, and each 
 ### Why is Unable to Verify not Fail?
 
 It means Rook did not have evidence to decide. Marking it Fail would claim the agent violated a criterion that the harness never observed. Improve observation, then rerun.
+
+Since 0.1.22, each Unable to Verify result names its reason, such as an agent timeout, an unreachable agent, or a judge fault, and `rook run` groups these results by who needs to act: the agent, Rook, or the scenario. Fix the part the group names before you rerun.
 
 ### The agent says it created something, but Rook cannot verify it
 

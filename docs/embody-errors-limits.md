@@ -2,7 +2,7 @@
 id: embody-errors-limits
 title: What Errors and Limits Does TestMu Embody Have?
 sidebar_label: Errors and Limits
-description: Learn every error TestMu Embody returns with the next step for each, and the limits on lease time, idle time, steps, output, files, recordings and network.
+description: Learn every error TestMu Embody returns with the next step for each, and the limits on lease time, idle time, steps, output, files, recordings, network and cloud Chrome.
 keywords:
   - testmu embody errors
   - testmu embody limits
@@ -108,6 +108,22 @@ A cloud browser connection that is refused fails at the WebSocket handshake with
 | `PLANS_NOT_ALLOWED`, `PLAN_MOVED_TO_CARD`, `NO_PLAN` | The account cannot buy or change a plan this way | A person manages plans on the TestMu AI billing page |
 | `BILLING_DETAILS_REQUIRED`, `BILLING_DETAILS_SET` | A new account needs billing details, or they are already set | See [How do credits and plans work in TestMu Embody?](/support/docs/embody-credits-plans/) |
 
+### Cloud Chrome connections
+
+Cloud Chrome is not driven through MCP tools, so a refusal arrives as a failed WebSocket handshake with an HTTP status, not as `CODE: message`.
+
+| HTTP status | What it means | What to do |
+| --- | --- | --- |
+| 400 | A capability was rejected: a value out of range, a browser other than Chrome, an unknown country, `tunnel` with no tunnel running, or `tunnel` with `geoLocation` | Fix the capabilities, or start the tunnel |
+| 401 | The credential was rejected | Check the username and access key, or sign in to the MCP server again and call `browser_endpoint` again |
+| 402 | No credits are left | Tell the person. Top up or change plan |
+| 403 | The account has no TestMu Embody plan | Tell the person |
+| 404 | Cloud Chrome is not available for this account or region | Do not retry. Offer a browser on an `ubuntu` lease |
+| 429 | The account is at its limit of parallel sessions | Close a session or release a lease, then connect again |
+| 503 or another 5xx | The service is busy or unavailable | Wait a few seconds and try once more |
+
+Never print the raw connection error, because it can contain the `Authorization` header. For the full table, see [When the connection fails](/support/docs/embody-cloud-browser/#when-the-connection-fails).
+
 ### Transient and server errors
 
 | Error | What it means | What to do |
@@ -184,8 +200,23 @@ A ready lease with no machine call (`look`, `act`, `exec` and so on) for `idle_t
 | Recording | 1 hour at most, one at a time per lease | Desktops, the Simulator, the Android emulator and real phones |
 | Live view link | `viewer_url` is valid for 1 hour | View-only |
 | Request body | 20 MB at most | On the hosted server |
-| Parallel sessions | 1, 2, 5 or 20 | Free, Starter, Builder, Team. Cloud browser sessions count too. Over the limit, `lease_create` fails with `CONCURRENCY_LIMIT_REACHED` and a cloud browser connection gets HTTP 429 |
-| Cloud browser queue | Up to 10 minutes | When no warm browser is free, the connection waits up to `queueTimeout` (default 600 seconds). Queue time is not charged |
+| Parallel sessions | 1, 2, 5 or 20 | Free, Starter, Builder, Team. Cloud Chrome sessions count too |
+
+### Cloud Chrome
+
+| Limit | Value | Notes |
+| --- | --- | --- |
+| Browser | Chrome on Linux or macOS | `browser_endpoint {os}`: `ubuntu` (the default), `macos-tahoe` or `macos-sequoia` |
+| Idle timeout | 5 minutes (`idleTimeout` 300) | 120 to 600 seconds. A session with no traffic for that long is closed |
+| Queue wait | Up to 10 minutes (`queueTimeout` 600) | When no warm browser is free, the connection waits. Queue time is free |
+| Window size | 1920x1080 by default | Set `resolution`, for example `1280x720` |
+| Longest session | Your plan's longest session | A Free account's sessions last at most 30 minutes |
+| State | None kept | Each connection is a fresh browser, and a dropped session cannot be reconnected |
+| Live view | On the dashboard | Watch the session live while it is connected |
+| Recording | Not available | Open a browser on a Linux desktop or a Mac lease to record |
+| Tunnel and country | One or the other | `tunnel` and `geoLocation` cannot be combined |
+
+For the capabilities, see [How to run browser tasks in cloud Chrome](/support/docs/embody-cloud-browser/#capabilities).
 
 ### Network
 
@@ -197,7 +228,9 @@ When the quota is used, the lease has no internet. On a Mac, HTTPS fails with `C
 
 - Shell and file access on real phones (`UNSUPPORTED_ON_MACHINE`).
 - Uploading a local build through the hosted server. The hosted server cannot read files on your computer, so pass an https URL or inline content.
-- Keeping a machine's state between leases.
+- Keeping a machine's state between leases, or a cloud Chrome's sign-ins between sessions.
+- A browser other than Chrome in cloud Chrome. For Safari or a phone's browser, lease a real phone or the iOS Simulator.
+- Recording of a cloud Chrome session.
 
 ## Related Pages
 
@@ -206,5 +239,6 @@ When the quota is used, the lease has no internet. On a Mac, HTTPS fails with `C
 - [TestMu Embody overview](/support/docs/embody-overview/)
 - [How to start your first TestMu Embody session](/support/docs/embody-quickstart/)
 - [TestMu Embody leases and controls](/support/docs/embody-leases-controls/)
+- [How to run browser tasks in cloud Chrome](/support/docs/embody-cloud-browser/)
 - [TestMu Embody tools](/support/docs/embody-tools/)
 - [TestMu Embody FAQs](/support/docs/embody-faqs/)

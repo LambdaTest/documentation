@@ -2180,6 +2180,43 @@ h6[id]::before {
     display: none;
   }
 }
+
+/* TestMu Embody banner (embody-* docs): the Kane CLI banner's layout, with the
+   Embody poster in a dark panel where the terminal sits. The poster is transparent
+   and drawn for a dark background. Hidden below 1280px, like the terminal. */
+.embody_cta .embody_cta_stage {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 40%;
+  background: #121212;
+}
+
+.embody_cta .embody_cta_stage img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Browser Cloud banner reuses the Embody panel; its image has its own background. */
+.browser_cloud_cta .embody_cta_stage img {
+  object-fit: cover;
+}
+
+@media (max-width: 1809px) {
+  .embody_cta .embody_cta_stage {
+    width: 44%;
+  }
+}
+
+@media screen and (max-width: 1279px) {
+  .embody_cta .embody_cta_stage {
+    display: none;
+  }
+}
 .side_footer_link{display: flex; gap: 8px;}
 @media (max-width: 1366px){.doc_footer a, .doc_footer p{font-size: 12px;}}
 

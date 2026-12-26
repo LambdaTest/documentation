@@ -1034,6 +1034,7 @@ module.exports = {
         items: [
           { type: "doc", label: "Overview", id: "embody-overview" },
           { type: "doc", label: "Quick Start", id: "embody-quickstart" },
+          { type: "doc", label: "Cloud Chrome", id: "embody-cloud-browser" },
         ],
       },
       {
@@ -1118,6 +1119,7 @@ module.exports = {
           { type: "doc", label: "Profiles, Hooks & Phases", id: "rook-profiles-and-hooks" },
           { type: "doc", label: "Generate & Manage Scenarios", id: "agent-assurance-scenarios" },
           { type: "doc", label: "Run Tests", id: "agent-assurance-run-tests" },
+          { type: "doc", label: "Access Revocation Testing", id: "agent-assurance-revocation-testing" },
           { type: "doc", label: "Local & Hosted UIs", id: "rook-web-ui" },
           { type: "doc", label: "Verdicts & Reports", id: "agent-assurance-results-and-evidence" },
         ],
@@ -1471,7 +1473,7 @@ module.exports = {
 
       {
         type: "doc",
-        label: "GitHub App Integration",
+        label: "TestMu AI Cloud GitHub App",
         id: "github-app-integration",
       },
       // {
@@ -3817,6 +3819,11 @@ module.exports = {
             type: "doc",
             label: "AI Build Summary",
             id: "smartui-ai-build-summary",
+          },
+          {
+            type: "doc",
+            label: "Report a Bug",
+            id: "smartui-report-bug",
           },
           {
             type: "doc",

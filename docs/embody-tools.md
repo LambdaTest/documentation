@@ -2,7 +2,7 @@
 id: embody-tools
 title: What Tools Does TestMu Embody Provide to Agents?
 sidebar_label: Tools
-description: See every tool TestMu Embody gives an AI agent to lease a machine, see and act on its screen, run apps and commands, debug, record and manage credits.
+description: See every tool TestMu Embody gives an AI agent to lease a machine, open a cloud Chrome, see and act on a screen, run apps and commands, debug, record and manage credits.
 keywords:
   - testmu embody tools
   - embody agent tools
@@ -12,6 +12,7 @@ keywords:
   - embody device_logs
   - embody record screen
   - embody credits_balance
+  - embody browser_endpoint
   - ai agent device control tools
 url: https://www.testmuai.com/support/docs/embody-tools/
 site_name: TestMu AI
@@ -21,9 +22,9 @@ canonical: https://www.testmuai.com/support/docs/embody-tools/
 
 # What Tools Does TestMu Embody Provide to Agents?
 
-An agent needs five tools for most work: `lease_create`, `look`, `act`, `wait_for` and `lease_release`. TestMu Embody groups its other tools by task: apps and files, debugging and recording, a cloud browser, and credits and plans. The server has 27 tools in all.
+An agent needs five tools for most machine work: `lease_create`, `look`, `act`, `wait_for` and `lease_release`. For web-only work, one tool, `browser_endpoint`, returns a cloud Chrome with no lease. TestMu Embody groups its other tools by task: apps and files, debugging and recording, and credits and plans.
 
-Machine tools take `lease_id`. The exceptions are `lease_create`, `lease_get`, `guide` and the credit and plan tools. Pass `lease_id` on every call once you hold a lease: leaving it out acts on your only active lease, which may not be the one you meant, and with more than one lease it fails with `AMBIGUOUS_LEASE`.
+Machine tools take `lease_id`. The exceptions are `lease_create`, `lease_get`, `browser_endpoint`, `guide` and the credit and plan tools. Pass `lease_id` on every call once you hold a lease: leaving it out acts on your only active lease, which may not be the one you meant, and with more than one lease it fails with `AMBIGUOUS_LEASE`.
 
 For an introduction to the product, see [TestMu Embody overview](/support/docs/embody-overview/). To run your first session, see [How to start your first TestMu Embody session](/support/docs/embody-quickstart/). For the parameters and limits of leases and controls, see [TestMu Embody leases and controls](/support/docs/embody-leases-controls/).
 
@@ -40,6 +41,16 @@ For an introduction to the product, see [TestMu Embody overview](/support/docs/e
 
 Options on `lease_create` include `template`, `os_version`, `device`, `name` (shown on the dashboard), `device_logs`, `app`, `ttl_seconds`, `idle_timeout_seconds` (default 600) and `idempotency_key`. When the answer has a `viewer_url`, share it: it is a view-only link to watch the session live.
 
+## Open a Cloud Chrome
+
+---
+
+| Tool | What it does |
+| --- | --- |
+| `browser_endpoint` | Returns a cloud Chrome's CDP WebSocket `endpoint` and the `headers` to connect with, with no lease. `os` is `ubuntu` (the default), `macos-tahoe` or `macos-sequoia`. Playwright or Puppeteer connects to it, and each connection is a new billed browser |
+
+The agent connects with `chromium.connectOverCDP(endpoint, { headers })` in Playwright or `connect({ browserWSEndpoint, headers })` in Puppeteer, drives the page with that client, and closes the browser when done. `look`, `act` and the other machine tools do not apply to cloud Chrome. Signed in with Basic auth, the tool returns `auth: "basic"` with empty `headers`, and the script builds the header itself. After an HTTP 401, sign in to the MCP server again before calling it again. See [How to run browser tasks in cloud Chrome](/support/docs/embody-cloud-browser/).
+
 ## See and Act
 
 ---
@@ -47,11 +58,11 @@ Options on `lease_create` include `template`, `os_version`, `device`, `name` (sh
 | Tool | What it does |
 | --- | --- |
 | `look` | Screenshot plus a numbered element list where the machine has one |
-| `act` | 1 to 20 steps. Phones: `tap`, `long_press`, `type`, `key`, `swipe`, `scroll`, `launch`. Desktops: `left_click`, `right_click`, `double_click`, `key` combos, `scroll`. Target a ref, a selector or x,y |
+| `act` | 1 to 20 steps. Phones: `tap`, `double_tap`, `long_press`, `type`, `key`, `swipe`, `scroll`, `launch`. Desktops: `left_click`, `right_click`, `double_click`, `key` combos, `scroll`. Target a ref, a selector or x,y. Some steps are not on every machine: the Android emulator has no double tap, and the Simulator has no scroll |
 | `wait_for` | Wait for `text` to appear, for it to be `gone`, or for the screen to be `stable_ms` |
-| `device_control` | `home`, `back` (Android), `volume_up`, `volume_down` (phones), `rotate` portrait or landscape (phones and the Android emulator), `open_url` (Simulator), `alert` accept or dismiss |
+| `device_control` | `home`, `back` (Android), `volume_up`, `volume_down` (phones), `rotate` portrait or landscape (phones and the Android emulator), `open_url` (Simulator), `pose` with `fold` (folded, book or unfolded) and `orientation` (an iPhone Duo, when the lease shows `capabilities.fold: true`) |
 
-A ref such as `@e3` needs the `screenshot_id` of the `look` it came from, and can be stale after the first step. Mark passwords and tokens `sensitive: true` on `type` steps. Verify with `look` or `wait_for`. If `device_control` answers `NOT_AVAILABLE`, do what `Next` says (for an alert: `look` and tap the button).
+A ref such as `@e3` needs the `screenshot_id` of the `look` it came from, and can be stale after the first step. Mark passwords and tokens `sensitive: true` on `type` steps. Verify with `look` or `wait_for`. If `device_control` answers `NOT_AVAILABLE` or `UNSUPPORTED_ON_MACHINE`, do what `Next` says. To accept or dismiss an alert, `look` and tap its button. For the steps each machine supports, see [Act](/support/docs/embody-leases-controls/#act).
 
 ## Apps, Shell and Files
 
@@ -77,17 +88,8 @@ A ref such as `@e3` needs the `screenshot_id` of the `look` it came from, and ca
 | `logs` | `source: actions` is what agents did on this lease through this server. `app`, `system` and `crash` come from a phone's or the emulator's device log |
 | `lease_metrics` | Per-minute CPU, memory and network of the machine. Desktops and the emulator |
 | `record` | `start`, then `stop`: record the screen of a desktop, the Simulator, the Android emulator or a real phone, up to an hour. `stop` answers with the video's link |
-| `dashboard` | The lease's page on the TestMu Embody dashboard (`dashboard_url`), where the person watches the screen, activity and recording live. The hosted server cannot open it for them, so show the person the link |
-
-## Cloud Browser
-
----
-
-| Tool | What it does |
-| --- | --- |
-| `browser_endpoint` | The CDP WebSocket `endpoint` and `headers` of a cloud Chrome, with no lease. Connect Playwright (`chromium.connectOverCDP`) or Puppeteer (`connect`) to it. `os` is `ubuntu` (default), `macos-tahoe` or `macos-sequoia`. Each connection is a new billed browser, and closing it ends it |
-
-A cloud browser session uses the same credits as a lease and counts toward your parallel sessions. Without the MCP server, connect to `wss://embody-api.lambdatest.com/agent/browser` with an `Authorization` header: see the [TestMu Embody browser skill](https://github.com/LambdaTest/embody/blob/main/.agents/skills/embody-browser/SKILL.md).
+| `dashboard` | The lease's page on the TestMu Embody dashboard, where a person watches the screen, the activity and the recording |
+| `report_issue` | A pre-filled GitHub issue link for a bug or a feature request, with keys, tokens and emails removed. It files nothing: the person reviews and submits it, and the agent asks first |
 
 ## Credits, Plans and Help
 
@@ -99,7 +101,6 @@ A cloud browser session uses the same credits as a lease and counts toward your 
 | `plan_status` | The account's plan, its status and next charge, and whether a renewal needs approval |
 | `buy_credits` | Buy more credits with real money, only when the person asks. It answers with a price first; a person approves the payment |
 | `subscribe_plan`, `cancel_plan`, `set_billing_details` | Machine plans and billing details, only when the person asks. `cancel_plan` ends a plan at the end of its paid period |
-| `report_issue` | A link to a pre-filled bug report or feature request in the public LambdaTest/embody GitHub repository. It files nothing: the person reads, edits and submits it. Keys, tokens and emails are removed. Ask the person first |
 | `guide` | How-to text from the server by topic: getting-started, choosing-a-machine, look-and-act, apps, desktop, simulator, real-phones, errors, limits, security, credits, plans |
 
 ## Prompts and Resources

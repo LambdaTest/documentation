@@ -107,7 +107,7 @@ You can enable performance tracking in your existing automation tests with the f
 
 > This feature is available for Appium tests on **iOS and Android (version 9+)**. For full functionality, ensure the `resignApp` capability is set to `true`.
 
-App Profiling records metrics during Appium runs on cloud devices; for call-stack profiling on a local device, see our [Xcode Instruments guide](https://www.testmuai.com/blog/xcode-instruments/).
+App Profiling records metrics during Appium runs on cloud devices; for call-stack profiling on a local device, see our [Xcode Instruments guide](https://www.testmuai.com/blog/xcode-instruments/) for iOS or our [Android Profiler guide](https://www.testmuai.com/blog/android-profiler/) for Android.
 
 <img loading="lazy" src={require('../assets/images/appium-app/app-profiling.png').default} alt="cmd" width="768" height="373" className="doc_img"/>
 
@@ -231,6 +231,8 @@ Metrics Provided:
 
 - **ANR Count:** Number of times the app encountered ANR during the session.
 - **Log Dumps:** Detailed logs for each ANR event to aid in troubleshooting.
+
+To find out why an ANR happens, see [Android ANR: causes, thresholds and fixes](https://www.testmuai.com/blog/android-anr/).
 
 ### 9. Application Start-up Time
 Application start-up time significantly impacts the first impression and overall user experience. Slow startup times create a poor first impression. <BrandName /> tracks both cold and hot startup times for Android devices, giving you the data needed to reduce delays and deliver a faster app launch.

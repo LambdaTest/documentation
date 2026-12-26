@@ -2,7 +2,7 @@
 id: embody-faqs
 title: TestMu Embody FAQs and Product Comparison
 sidebar_label: FAQs and Product Comparison
-description: Get answers to common TestMu Embody questions and see when to use TestMu Embody, Kane CLI, Rook CLI, App Automation with HyperExecute or Real Device Cloud.
+description: Get answers to common TestMu Embody questions on machines and cloud Chrome, and see when to use TestMu Embody, Browser Cloud, Kane CLI, Rook CLI or Real Device Cloud.
 keywords:
   - testmu embody faq
   - testmu embody questions
@@ -12,6 +12,8 @@ keywords:
   - embody vs real device cloud
   - embody vs app automation
   - when to use embody
+  - embody cloud chrome faq
+  - embody vs browser cloud
 url: https://www.testmuai.com/support/docs/embody-faqs/
 site_name: TestMu AI
 slug: embody-faqs/
@@ -20,7 +22,7 @@ canonical: https://www.testmuai.com/support/docs/embody-faqs/
 
 # TestMu Embody FAQs and Product Comparison
 
-TestMu Embody is a hosted MCP server that gives your agent a real phone, an emulator, a Mac or a Linux desktop to work on. This page answers common questions and shows when to use TestMu Embody or another TestMu AI product.
+TestMu Embody is a hosted MCP server that gives your agent a real phone, an emulator, a Mac or a Linux desktop to work on, and a cloud Chrome for web tasks. This page answers common questions and shows when to use TestMu Embody or another TestMu AI product.
 
 For an introduction to the product, see [TestMu Embody overview](/support/docs/embody-overview/). To run your first session, see [How to start your first TestMu Embody session](/support/docs/embody-quickstart/).
 
@@ -42,7 +44,7 @@ A free plan is available when you [sign up](https://www.testmuai.com/register/?r
 
 ### How do credits work?
 
-A lease is charged in credits for each minute from ready to its end, and the charge is taken every 5 minutes. Setup is free, but idle time is charged, so release when done. At 0 credits `lease_create` fails with `INSUFFICIENT_CREDITS`, and a running lease ends with `credits_exhausted`. A cloud browser session is charged by the minute too, from the same balance. `credits_balance` shows what is left and `guide {topic: "credits"}` has the rates. See [Credits and plans](/support/docs/embody-credits-plans/).
+A lease is charged in credits for each minute from ready to its end, and the charge is taken every 5 minutes. Setup is free, but idle time is charged, so release when done. At 0 credits `lease_create` fails with `INSUFFICIENT_CREDITS`, and a running lease ends with `credits_exhausted`. A cloud Chrome session is charged by the minute too, from the same balance, while the browser is connected. `credits_balance` shows what is left, and the rates are in [What a minute costs](/support/docs/embody-credits-plans/#what-a-minute-costs). See [Credits and plans](/support/docs/embody-credits-plans/).
 
 ### Which agents work with it?
 
@@ -52,9 +54,33 @@ Any MCP client that supports Streamable HTTP, including Claude Code, Cursor, Cod
 
 Browser sign-in uses OAuth with your TestMu AI account. In CI, send `Authorization: Basic base64(username:access_key)`, built in the CI environment from secrets. Reference an environment variable in the config and never write the key or the Basic value into a file. See [Client setup](/support/docs/embody-client-setup/).
 
+### Can I use it only for browser automation?
+
+Yes. Cloud Chrome needs no lease and no MCP server: Playwright, Puppeteer or any CDP client connects to it over one WebSocket, and each connection is a fresh Chrome on Linux or macOS. It is on every plan and uses the same credits as machines. See [How to run browser tasks in cloud Chrome](/support/docs/embody-cloud-browser/).
+
+### Which browsers can my agent use?
+
+Cloud Chrome is Chrome, on Linux or macOS. For other browsers the agent leases a machine: Safari on a real iPhone or the iOS Simulator, Chrome on a real Android phone, and a desktop browser on a Mac or a Linux desktop. On a leased machine the agent drives the browser with `look`, `act` and `wait_for`, like a person.
+
+### How is it different from a browser-only cloud for agents?
+
+A browser-only cloud gives an agent a Chromium session. TestMu Embody gives it that and the machines around it, on one account and one balance: real iPhones and Android phones with their own browsers, the iOS Simulator, an Android emulator, a Mac and a Linux desktop. So an agent can check a page in Chrome, open it in Safari on a real iPhone, and test the mobile app behind it in the same task. Cloud Chrome speaks plain CDP, so existing Playwright and Puppeteer scripts run without a new SDK.
+
+### Can cloud Chrome open my localhost or staging site?
+
+Yes. Start a TestMu AI tunnel inside your network and connect with `tunnel: true`. The agent then opens `http://localhost:3000` as you would type it. The agent never starts or stops the tunnel. A tunnel and a country (`geoLocation`) cannot be combined. See [Test localhost and private sites](/support/docs/embody-cloud-browser/#test-localhost-and-private-sites).
+
+### Does cloud Chrome keep my sign-ins between sessions?
+
+No. Each connection starts a fresh, single-use browser, and closing it deletes the session. Signing in again in a new session needs your approval again.
+
+### Can I watch a cloud Chrome session live or record it?
+
+You can watch it live on the TestMu Embody dashboard. Cloud Chrome has no video recording: to record a browser, the agent opens one on a Linux desktop or a Mac lease and uses `record`.
+
 ### Is it only for testing?
 
-No. Agents use it to build and see an app run, debug with device logs, explore a flow, check behavior on real hardware, or do any task that needs a device or desktop. See [Use cases](/support/docs/embody-use-cases/).
+No. Agents use it to build and see an app run, debug with device logs, explore a flow, check behavior on real hardware, do web tasks in a cloud Chrome, or do any task that needs a device or desktop. See [Use cases](/support/docs/embody-use-cases/).
 
 ### Why did my lease end?
 
@@ -84,18 +110,19 @@ The hosted server cannot read files on your computer. Give an https URL to the b
 
 ---
 
-TestMu Embody is the machine. Other TestMu AI products do the testing, the checking and the large test runs.
+TestMu Embody is the machine and the browser your agent works on. Other TestMu AI products do the testing, the checking and the large test runs.
 
 | You want to | Use | Why |
 | --- | --- | --- |
 | Give an agent a phone, a Mac or a Linux desktop to work on | **TestMu Embody** | Any task, by the minute, driven step by step by your own agent |
-| Run Playwright or Puppeteer, or check a web page, in Chrome only | **TestMu Embody** cloud browser (`browser_endpoint`) | A cloud Chrome on Linux or macOS over CDP, with no lease, on the same credits and parallel sessions as machines |
+| Run a web task or a Playwright or Puppeteer script in a cloud Chrome, next to those machines | **TestMu Embody** [cloud Chrome](/support/docs/embody-cloud-browser/) | Plain CDP with no lease, on the same credits and parallel sessions as the machines |
+| Give an agent Chrome sessions through an SDK, for browser-only work | [Browser Cloud](https://www.testmuai.com/browser-cloud/) | The browser sandbox for AI agents, driven through the `@testmuai/browser-cloud` SDK |
 | Describe a test in plain words and have it run and saved | [Kane CLI](https://www.testmuai.com/docs/kane-cli-introduction) | An agent that authors and runs tests, with results in Test Manager |
 | Verify what an agent did, not what it says it did | Rook CLI | Agent assurance: independent checks of an agent's work |
 | Run an existing Appium, Espresso or XCUITest suite on many devices | [App Automation with HyperExecute](/support/docs/hyperexecute-appium-testing/) | Built for long suites, parallel runs and reports |
 | Test an app by hand on a real device | [Real Device Cloud](/support/docs/real-device-app-testing/) | A manual session with network, location and sensor controls |
 
-They work together. An agent can build and check a change on TestMu Embody, then you can keep the flow as a Kane test and run the full suite on App Automation.
+They work together. An agent can build and check a change on TestMu Embody, on a phone and in cloud Chrome, then you can keep the flow as a Kane test and run the full suite on App Automation.
 
 ## Related Pages
 
@@ -103,6 +130,7 @@ They work together. An agent can build and check a change on TestMu Embody, then
 
 - [TestMu Embody overview](/support/docs/embody-overview/)
 - [How to start your first TestMu Embody session](/support/docs/embody-quickstart/)
+- [How to run browser tasks in cloud Chrome](/support/docs/embody-cloud-browser/)
 - [Client setup](/support/docs/embody-client-setup/)
 - [Agent instructions](/support/docs/embody-agent-instructions/)
 - [Tools](/support/docs/embody-tools/)
@@ -116,10 +144,16 @@ They work together. An agent can build and check a change on TestMu Embody, then
       {"@type": "Question", "name": "Do I need to install anything?", "acceptedAnswer": {"@type": "Answer", "text": "No. The MCP server is hosted at https://embody-mcp.lambdatest.com/mcp. You add that URL to your agent, name the server embody, and sign in through the browser."}},
       {"@type": "Question", "name": "Is this the TestMu AI MCP server for test data?", "acceptedAnswer": {"@type": "Answer", "text": "No. mcp.lambdatest.com is the TestMu AI MCP server for test data. To drive a machine, use the TestMu Embody server at https://embody-mcp.lambdatest.com/mcp."}},
       {"@type": "Question", "name": "Do I need a card to start?", "acceptedAnswer": {"@type": "Answer", "text": "A free plan is available when you sign up. A free account's leases last at most 30 minutes (1,800 seconds), and a paid plan may set its own maximum."}},
-      {"@type": "Question", "name": "How do credits work?", "acceptedAnswer": {"@type": "Answer", "text": "A lease is charged in credits for each minute from ready to its end, and the charge is taken every 5 minutes. Setup is free, but idle time is charged, so release when done. At 0 credits lease_create fails with INSUFFICIENT_CREDITS, and a running lease ends with credits_exhausted. A cloud browser session is charged by the minute too, from the same balance."}},
+      {"@type": "Question", "name": "How do credits work?", "acceptedAnswer": {"@type": "Answer", "text": "A lease is charged in credits for each minute from ready to its end, and the charge is taken every 5 minutes. Setup is free, but idle time is charged, so release when done. At 0 credits lease_create fails with INSUFFICIENT_CREDITS, and a running lease ends with credits_exhausted. A cloud Chrome session is charged by the minute too, from the same balance, while the browser is connected."}},
       {"@type": "Question", "name": "Which agents work with it?", "acceptedAnswer": {"@type": "Answer", "text": "Any MCP client that supports Streamable HTTP, including Claude Code, Cursor, Codex, VS Code with GitHub Copilot, Claude Desktop and Claude.ai. Clients without remote HTTP support can use the mcp-remote fallback."}},
       {"@type": "Question", "name": "How do I sign in from CI or a headless agent?", "acceptedAnswer": {"@type": "Answer", "text": "In CI, send an Authorization: Basic header with base64(username:access_key), built in the CI environment from secrets. Reference an environment variable in the config and never write the key or the Basic value into a file."}},
-      {"@type": "Question", "name": "Is it only for testing?", "acceptedAnswer": {"@type": "Answer", "text": "No. Agents use it to build and see an app run, debug with device logs, explore a flow, check behavior on real hardware, or do any task that needs a device or desktop."}},
+      {"@type": "Question", "name": "Can I use it only for browser automation?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Cloud Chrome needs no lease and no MCP server: Playwright, Puppeteer or any CDP client connects to it over one WebSocket, and each connection is a fresh Chrome on Linux or macOS. It is on every plan and uses the same credits as machines."}},
+      {"@type": "Question", "name": "Which browsers can my agent use?", "acceptedAnswer": {"@type": "Answer", "text": "Cloud Chrome is Chrome, on Linux or macOS. For other browsers the agent leases a machine: Safari on a real iPhone or the iOS Simulator, Chrome on a real Android phone, and a desktop browser on a Mac or a Linux desktop."}},
+      {"@type": "Question", "name": "How is it different from a browser-only cloud for agents?", "acceptedAnswer": {"@type": "Answer", "text": "A browser-only cloud gives an agent a Chromium session. TestMu Embody gives it that and the machines around it, on one account and one balance: real iPhones and Android phones with their own browsers, the iOS Simulator, an Android emulator, a Mac and a Linux desktop. Cloud Chrome speaks plain CDP, so existing Playwright and Puppeteer scripts run without a new SDK."}},
+      {"@type": "Question", "name": "Can cloud Chrome open my localhost or staging site?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Start a TestMu AI tunnel inside your network and connect with tunnel: true. The agent then opens http://localhost:3000 as you would type it. The agent never starts or stops the tunnel. A tunnel and a country cannot be combined."}},
+      {"@type": "Question", "name": "Does cloud Chrome keep my sign-ins between sessions?", "acceptedAnswer": {"@type": "Answer", "text": "No. Each connection starts a fresh, single-use browser, and closing it deletes the session. Signing in again in a new session needs your approval again."}},
+      {"@type": "Question", "name": "Can I watch a cloud Chrome session live or record it?", "acceptedAnswer": {"@type": "Answer", "text": "You can watch it live on the TestMu Embody dashboard. Cloud Chrome has no video recording: to record a browser, the agent opens one on a Linux desktop or a Mac lease and uses record."}},
+      {"@type": "Question", "name": "Is it only for testing?", "acceptedAnswer": {"@type": "Answer", "text": "No. Agents use it to build and see an app run, debug with device logs, explore a flow, check behavior on real hardware, do web tasks in a cloud Chrome, or do any task that needs a device or desktop."}},
       {"@type": "Question", "name": "Why did my lease end?", "acceptedAnswer": {"@type": "Answer", "text": "It reached its time limit (ttl_seconds, default 30 minutes), no machine call arrived for the idle timeout (default 10 minutes), the credits ran out, or a real phone was lost. lease_get {lease_id} shows the release_reason."}},
       {"@type": "Question", "name": "Can I watch what the agent is doing?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. When a lease answer has a viewer_url, it is a view-only link to watch the session live, valid for 1 hour. logs with source actions shows what agents did on the lease."}},
       {"@type": "Question", "name": "Can my agent spend money without me?", "acceptedAnswer": {"@type": "Answer", "text": "No. A person approves sign-in and every purchase. An agent buys credits or a plan only when you asked it to, within the limit you set."}},
