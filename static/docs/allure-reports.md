@@ -4,6 +4,8 @@
 
 Allure Framework is a versatile, lightweight, multi-language test reporting tool designed to provide a concise representation of tested functionalities in a visually appealing web report format. It facilitates easy extraction of valuable information for all stakeholders involved in the development process.
 
+For Allure Report setup outside HyperExecute, see our [Allure Report guide](https://www.testmuai.com/blog/allure-report/).
+
 ## Integration with HyperExecute
 
 If your testing framework already generates Allure reports, you can seamlessly integrate it with HyperExecute. This integration enables the generation of a consolidated Allure report on HyperExecute for each job, accessible through the report section of the HyperExecute dashboard.
