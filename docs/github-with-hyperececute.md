@@ -3,7 +3,7 @@ id: github-with-hyperexecute
 title: GitHub CI Integration
 hide_title: true
 # sidebar_label: Gitlab CI Integration
-description: TestMu AI now integrates with GitLab CI to boost your go-to market delivery. Perform automated cross browser testing with TestMu AI to ensure your development code renders seamlessly through an online Selenium grid providing 3000+ real browsers running through machines.
+description: Run your HyperExecute tests from a GitHub CI pipeline. Set up the workflow, add your TestMu AI credentials and see the results on the HyperExecute dashboard.
 keywords:
   - testmu ai integrations
   - testmu ai integrations with ci/cd tools
@@ -33,7 +33,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/github-with-hyperexecute/"
     },
     "headline": "GitHub CI Integration",
-    "description": "TestMu AI now integrates with GitLab CI to boost your go-to market delivery. Perform automated cross browser testing with TestMu AI to ensure your development code renders seamlessly through an online Selenium grid providing 3000+ real browsers running through machines.",
+    "description": "Run your HyperExecute tests from a GitHub CI pipeline. Set up the workflow, add your TestMu AI credentials and see the results on the HyperExecute dashboard.",
     "url": "https://www.testmuai.com/support/docs/github-with-hyperexecute/",
     "image": {
       "@type": "ImageObject",

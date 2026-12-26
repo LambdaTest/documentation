@@ -152,3 +152,7 @@ To execute your test, click on the **HyperExecute** button and you will be redir
 <video class="right-side" width="80%" controls id="vid">
 <source src= {require('../assets/images/kane-ai/app-test/execute-test.mp4').default} style={{ height: '300px' }} type="video/mp4" />
 </video>
+
+## Related guides
+
+- [Guidelines for writing app test instructions](/support/docs/kane-ai-app-test-writing-guidelines/)
