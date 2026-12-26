@@ -200,8 +200,23 @@ A ready lease with no machine call (`look`, `act`, `exec` and so on) for `idle_t
 | Recording | 1 hour at most, one at a time per lease | Desktops, the Simulator, the Android emulator and real phones |
 | Live view link | `viewer_url` is valid for 1 hour | View-only |
 | Request body | 20 MB at most | On the hosted server |
-| Parallel sessions | 1, 2, 5 or 20 | Free, Starter, Builder, Team. Cloud browser sessions count too. Over the limit, `lease_create` fails with `CONCURRENCY_LIMIT_REACHED` and a cloud browser connection gets HTTP 429 |
-| Cloud browser queue | Up to 10 minutes | When no warm browser is free, the connection waits up to `queueTimeout` (default 600 seconds). Queue time is not charged |
+| Parallel sessions | 1, 2, 5 or 20 | Free, Starter, Builder, Team. Cloud Chrome sessions count too |
+
+### Cloud Chrome
+
+| Limit | Value | Notes |
+| --- | --- | --- |
+| Browser | Chrome on Linux or macOS | `browser_endpoint {os}`: `ubuntu` (the default), `macos-tahoe` or `macos-sequoia` |
+| Idle timeout | 5 minutes (`idleTimeout` 300) | 120 to 600 seconds. A session with no traffic for that long is closed |
+| Queue wait | Up to 10 minutes (`queueTimeout` 600) | When no warm browser is free, the connection waits. Queue time is free |
+| Window size | 1920x1080 by default | Set `resolution`, for example `1280x720` |
+| Longest session | Your plan's longest session | A Free account's sessions last at most 30 minutes |
+| State | None kept | Each connection is a fresh browser, and a dropped session cannot be reconnected |
+| Live view | On the dashboard | Watch the session live while it is connected |
+| Recording | Not available | Open a browser on a Linux desktop or a Mac lease to record |
+| Tunnel and country | One or the other | `tunnel` and `geoLocation` cannot be combined |
+
+For the capabilities, see [How to run browser tasks in cloud Chrome](/support/docs/embody-cloud-browser/#capabilities).
 
 ### Network
 
