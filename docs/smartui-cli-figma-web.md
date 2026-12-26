@@ -621,6 +621,18 @@ You can now execute tests for `Visual Testing for Figma objects` using the follo
 npx smartui upload-figma-web designs.json
 ```
 
+#### Optional Flags
+
+| Flag | Description |
+| ---- | ----------- |
+| `--buildName <buildName>` | Assign a custom name to the build. |
+| `--markBaseline` | Mark the uploaded Figma screenshots as the baseline. |
+| `--fetch-results [filename]` | Wait for the build to finish and write its results to a JSON file. Give a file name, for example `results.json`, or leave it out to write `<build_id>.json`. The file has the same format as the results file described in [Fetch results](/support/docs/smartui-sdk-fetch-results/#step-4-understanding-the-results). |
+
+```powershell
+npx smartui upload-figma-web designs.json --buildName "figma-baseline" --markBaseline --fetch-results results.json
+```
+
 ### Working example with actual web comparisons
 
 1. Please clone the following sample GitHub repo (`https://github.com/LambdaTest/smartui-figma-web-cli-sample`).
@@ -741,7 +753,7 @@ Add `auto_detect_height: false` to the entry in `figma.configs`:
       {
         "figma_file_token": "<token>",
         "figma_ids": ["id-1"],
-        "screenshot_names": ["homepage.png"],
+        "screenshot_names": ["homepage"],
         "auto_detect_height": false
       }
     ]
@@ -762,7 +774,7 @@ Capture the website at the same width, without a height, so that SmartUI takes a
 }
 ```
 
-Then upload the Figma baseline and run your tests as shown in [Working example with actual web comparisons](#working-example-with-actual-web-comparisons). Use the same screenshot name in your test, for example `homepage.png`.
+Then upload the Figma baseline and run your tests as shown in [Working example with actual web comparisons](#working-example-with-actual-web-comparisons). In your test, name the screenshot `homepage.png`. SmartUI adds `.png` to Figma screenshot names, so `homepage` in `screenshot_names` is stored as `homepage.png`.
 
 ### How the viewport is stored
 
@@ -813,7 +825,7 @@ For a Figma frame of 1512 x 5710 px:
 
 **Critical**: When comparing Figma designs with live implementations captured via SDKs, add `.png` extension to your SDK screenshot names.
 
-Figma-uploaded screenshots automatically have `.png` appended (e.g., `homepage.png`), so your SDK screenshots must match:
+SmartUI adds `.png` to every Figma screenshot name, so `homepage` in `screenshot_names` is stored as `homepage.png`. Your SDK screenshot names must match the stored names:
 
 **In your SDK code:**
 
@@ -875,7 +887,7 @@ cy.smartuiSnapshot("homepage.png");
       {
         "figma_file_token": "abc12345",
         "figma_ids": ["id-1", "id-2"],
-        "screenshot_names": ["homepage.png", "about.png"]  // Include .png extension
+        "screenshot_names": ["homepage", "about"]  // Stored as homepage.png and about.png
       }
     ]
   }
@@ -890,7 +902,7 @@ This ensures that Figma screenshots (e.g., `homepage.png`) match SDK screenshots
 
 **Critical**: When comparing Figma designs with live implementations captured via SDKs, add `.png` extension to your SDK screenshot names.
 
-Figma-uploaded screenshots automatically have `.png` appended (e.g., `homepage.png`), so your SDK screenshots must match:
+SmartUI adds `.png` to every Figma screenshot name, so `homepage` in `screenshot_names` is stored as `homepage.png`. Your SDK screenshot names must match the stored names:
 
 **In your SDK code:**
 
@@ -952,7 +964,7 @@ cy.smartuiSnapshot("homepage.png");
       {
         "figma_file_token": "abc12345",
         "figma_ids": ["id-1", "id-2"],
-        "screenshot_names": ["homepage.png", "about.png"]  // Include .png extension
+        "screenshot_names": ["homepage", "about"]  // Stored as homepage.png and about.png
       }
     ]
   }
