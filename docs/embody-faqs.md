@@ -115,7 +115,8 @@ TestMu Embody is the machine and the browser your agent works on. Other TestMu A
 | You want to | Use | Why |
 | --- | --- | --- |
 | Give an agent a phone, a Mac or a Linux desktop to work on | **TestMu Embody** | Any task, by the minute, driven step by step by your own agent |
-| Run Playwright or Puppeteer, or check a web page, in Chrome only | **TestMu Embody** cloud browser (`browser_endpoint`) | A cloud Chrome on Linux or macOS over CDP, with no lease, on the same credits and parallel sessions as machines |
+| Run a web task or a Playwright or Puppeteer script in a cloud Chrome, next to those machines | **TestMu Embody** [cloud Chrome](/support/docs/embody-cloud-browser/) | Plain CDP with no lease, on the same credits and parallel sessions as the machines |
+| Give an agent Chrome sessions through an SDK, for browser-only work | [Browser Cloud](https://www.testmuai.com/browser-cloud/) | The browser sandbox for AI agents, driven through the `@testmuai/browser-cloud` SDK |
 | Describe a test in plain words and have it run and saved | [Kane CLI](https://www.testmuai.com/docs/kane-cli-introduction) | An agent that authors and runs tests, with results in Test Manager |
 | Verify what an agent did, not what it says it did | Rook CLI | Agent assurance: independent checks of an agent's work |
 | Run an existing Appium, Espresso or XCUITest suite on many devices | [App Automation with HyperExecute](/support/docs/hyperexecute-appium-testing/) | Built for long suites, parallel runs and reports |
