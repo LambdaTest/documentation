@@ -48,7 +48,7 @@ The <BrandName /> Accessibility Toolkit is installed. See [Install Toolkit](/sup
 | Focused element is entirely hidden by other content | 2.4.11 (AA) | Serious |
 | Focused element is partly hidden by other content | 2.4.12 (AAA) | Moderate |
 
-An element hidden from screen readers should not receive keyboard focus. For how hiding with [aria-hidden](/blog/aria-hidden/) works and how to test it, read the guide.
+An element hidden from screen readers should not receive keyboard focus. For how hiding with [aria-hidden](https://www.testmuai.com/blog/aria-hidden/) works and how to test it, read the guide.
 
 The report includes only the rules that fall within the WCAG version and level you set in [DevTools Settings](/support/docs/accessibility-devtools-settings/#wcag-version).
 
