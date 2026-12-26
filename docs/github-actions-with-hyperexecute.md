@@ -84,7 +84,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "text": "name: HyperExecute\non:\n  workflow_dispatch:\n\njobs:\n  HyperExecute:\n    runs-on: ubuntu-latest\n    timeout-minutes: 15\n    strategy:\n      fail-fast: false\n    steps:\n      - name: Checkout sources\n        uses: actions/checkout@v7\n\n      - name: Download CLI and Setting Environment Variables\n        shell: bash\n        run: |\n          curl https://downloads.lambdatest.com/hyperexecute/linux/hyperexecute -o hyperexecute\n          chmod +x hyperexecute\n      \n      - name: Executing the Job\n        shell: bash\n        env:\n          LT_USERNAME: ${{ secrets.LT_USERNAME }}\n          LT_ACCESS_KEY: ${{ secrets.LT_ACCESS_KEY }}\n        run: |\n          ./hyperexecute --download-artifacts --config yaml/autosplit_linux.yaml\n          echo \"Test completion\""
       }
     ],
-    "dateModified": "2026-12-08T12:00:00+05:30"
+    "dateModified": "2026-12-26T12:00:00+05:30"
   }) }}
 />
 
@@ -121,6 +121,10 @@ In the left sidebar, click the **New workflow** button.
 ### 3. Create the GitHub Actions work-flow YAML file:
 
 Before you create the workflow, add your <BrandName /> username and access key as repository secrets named `LT_USERNAME` and `LT_ACCESS_KEY` under **Settings** > **Secrets and variables** > **Actions** > **New repository secret**.
+
+:::note Why secrets and not workflow inputs
+Keep the username and access key in repository secrets, not in `workflow_dispatch` inputs or in the command itself. GitHub redacts a secret's value when a job prints it to the workflow log, and it recommends passing a secret to a program through an environment variable instead of a command-line argument, which other processes on the runner can read. A value typed into a workflow input, or written into the command line, is not treated as a secret.
+:::
 
 To create the GitHub Actions pipeline YAML file, follow the sample command below:
 

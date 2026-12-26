@@ -98,7 +98,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "text": "pipeline {\n    agent any\n\n    stages {\n        # Download and Run Hyperexecute stage (optional)\n        stage('Download & Run Hyperexecute') {\n            steps {\n                # Download Hyperexecute CLI for macOS (adjust for other OS)\n                sh name: 'Download Hyperexecute CLI', script: 'wget https://downloads.lambdatest.com/hyperexecute/darwin/hyperexecute'\n                # Grant execute permission to the downloaded binary\n                sh name: 'Make Hyperexecute executable', script: 'chmod +x hyperexecute'\n                # Run Hyperexecute with user credentials and configuration file\n                sh name: 'Run Hyperexecute Tests', script: './hyperexecute --user <your_username> --key <your_access_key> --config <RELATIVE_PATH_OF_YOUR_YAML_FILE_path>\n            }\n        }\n    }\n}"
       }
     ],
-    "dateModified": "2026-09-09T19:10:37+05:30"
+    "dateModified": "2026-12-26T12:00:00+05:30"
   }) }}
 />
 
@@ -164,6 +164,8 @@ Download or Clone the code sample from the <BrandName /> GitHub repository to ru
       ```
 
     **Note**: Replace the placeholder values in the code with your username and access key for HyperExecute.
+
+    To keep the access key out of the job configuration and the build log, store it as a Jenkins credential, bind it to environment variables with the Credentials Binding plugin, and pass `$LT_USERNAME` and `$LT_ACCESS_KEY` (`%LT_USERNAME%` and `%LT_ACCESS_KEY%` in a Windows batch command) in place of the placeholder values. The [Sample Jenkins File](#sample-jenkins-file) below does the same in a Pipeline job.
 
     <img loading="lazy" src={require('../assets/images/hyperexecute/integration/ci-cd/jenkins/j6.png').default} alt="Jenkins Plugin"  className="doc_img" width="966" height="419"/>
 
