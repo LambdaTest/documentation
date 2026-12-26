@@ -100,3 +100,4 @@ Integrate HyperExecute with your favourite CI/CD tools, products and <BrandName 
 ## Related integrations
 
 - [HyperExecute GitHub App Integration](/support/docs/hyperexecute-github-app-integration/) — trigger and manage HyperExecute jobs directly from the GitHub App.
+- [Provar integration with HyperExecute](/support/docs/hyperexecute-provar-integration/): run Provar tests for Salesforce on HyperExecute.

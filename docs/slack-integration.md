@@ -120,4 +120,8 @@ The <BrandName /> Slack Integration enables users to share or push bugs to their
 <source src= {require('../assets/images/slack-integration/video2.mp4').default} type="video/mp4" />
 </video>
 
->That was all you need to know for <BrandName /> + Slack Integration. Increase your productivity multifold with our integrations. If you still have any questions for us, please feel free to let us know. Our experts are always <span className="doc__lt" onClick={() => window.openLTChatWidget()}>**available on chat**</span> to help you out with any roadblock regarding our product. Happy testing! 
+>That was all you need to know for <BrandName /> + Slack Integration. Increase your productivity multifold with our integrations. If you still have any questions for us, please feel free to let us know. Our experts are always <span className="doc__lt" onClick={() => window.openLTChatWidget()}>**available on chat**</span> to help you out with any roadblock regarding our product. Happy testing!
+
+## Related guides
+
+- [Webex Teams integration](/support/docs/webex-teams-integration/)
