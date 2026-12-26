@@ -185,4 +185,4 @@ Each PDF page that SmartUI compares against a baseline counts once toward your S
 - **Quality Assurance**: Compare specs or blueprints to uphold standards.
 - **Archiving**: Confirm integrity of records over time by highlighting modifications.
 
-For text and visual methods outside SmartUI, read [how to compare two PDFs for differences](/blog/compare-two-pdfs/).
+For text and visual methods outside SmartUI, read [how to compare two PDFs for differences](https://www.testmuai.com/blog/compare-two-pdfs/).
