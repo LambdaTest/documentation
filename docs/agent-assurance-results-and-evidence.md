@@ -623,6 +623,7 @@ rook runs sync
 
 | Version | Change |
 |---|---|
+| 0.3.0 | A run's credits include explanations asked for later with `rook report --rca`, except for a `--local` run. `rook report` lists `rook scan` findings with their status. |
 | 0.2.4 | A check that a tool was not called can pass. Credential ids your hooks report, 8 characters or longer, are uploaded as `REDACTED_CREDENTIAL`; local files keep them. A run's credits include planning and failure explanations. |
 | 0.2.0 | Criterion rows carry `sources`, the places the judge cited, in place of `source`. A 5xx the agent answered is `agent_server_error`, reason `undecidable`, and does not count toward a halt. |
 | 0.1.31 | A halted run exits by its `reason`: `1`, `3` or `4`. An interrupted run keeps `0` or `2`. A saved verdict whose files did not upload waits for `rook runs sync`. |

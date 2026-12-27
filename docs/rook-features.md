@@ -162,6 +162,7 @@ None of these spends credits or calls your agent.
 | `rook migrate` | Converts older scenario files. Run it on your own machine and review the diff. | `--json` previews; writing needs `--yes` | Yes | [Scenarios](/support/docs/agent-assurance-scenarios/) |
 | `rook status` | Compares this machine with the Rook service | Yes | Yes | [Command reference](/support/docs/agent-assurance-command-reference/) |
 | `rook runs sync` | Sends what finished runs have not uploaded yet | Yes | No | [Recover missing hosted results](/support/docs/agent-assurance-results-and-evidence/#recover-missing-hosted-results) |
+| `rook scan` | Checks the project's files for security problems without running them | Yes | Yes | [Security scan](/support/docs/rook-scan/) |
 | `rook env` | Lists the values your profiles use, masked. `set`, `show` and `rm` manage one. | Yes | No | [Environment and secrets](/support/docs/rook-environment-and-secrets/) |
 | `rook mcp` | Lists MCP servers. `get`, `add`, `remove`, `enable`, `disable` and `approve` manage them. | Yes | Yes | [MCP](/support/docs/agent-assurance-mcp/) |
 | `rook mcp tools` | Starts or connects to a server and keeps its tool schemas for `rook generate` | Yes | Yes | [MCP](/support/docs/agent-assurance-mcp/) |
@@ -205,6 +206,7 @@ None of these spends credits or calls your agent.
 
 | Version | Change |
 |---|---|
+| 0.3.0 | `rook scan` is new, and `rook generate --from-scan` writes attacks that test its findings. |
 | 0.2.0 | `rook profile approve` is new; hook scripts run only after approval on each machine. |
 | 0.1.30 | Scenario files use the `rook.scenario.v1` format, and `rook migrate` converts older files. |
 | 0.1.29 | `--local` replaces the name `--test` on `rook run`. |

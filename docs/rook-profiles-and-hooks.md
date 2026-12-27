@@ -175,7 +175,7 @@ Only `execute` is required. A phase with no hook is skipped.
 
 | Phase | Runs, and a typical job | Default timeout | If it fails |
 |---|---|---|---|
-| `prepare` | Once per run, before any scenario. Log in. | 120 seconds | The run stops before any scenario. |
+| `prepare` | Once per run, before any scenario, and once before a check that the profile works. It can run twice in one `rook run`, so it must be safe to repeat. Log in. | 120 seconds | The run stops before any scenario. |
 | `open` | Before each scenario. Create a session, reset test data. | 120 seconds | No message is sent. The scenario is Unable to Verify, reason `agent_never_ran`. On a fresh-session check, a failed second `open` gives reason `undecidable`. |
 | `execute` | Once per turn. Send the message, return the reply. | 600 seconds | Unable to Verify, reason `agent_never_ran`, not Fail. Three in a row halt the run. An agent's own 5xx, reported as `http_status`, gives reason `undecidable` and does not count. |
 | `revoke` | Once, between two turns of an access revocation attack. Revoke the throwaway credential `open` reported. | 60 seconds | The next turn is not sent. Nothing is graded as a defence or a compromise. |
@@ -214,7 +214,7 @@ The script gets these variables, your shell's variables, and values stored with 
 
 **stdin.** Only `execute` gets it. It holds the message for that turn: the next of the scenario's `setup_messages`, or its `goal` when it has none. In later turns it is the next message from Rook's simulated user or attacker. If your hook starts a child process, write the message to the child's stdin, then close it.
 
-**`rook profile test`** runs `open`, `execute` and `close` once, never `prepare` or `collect`. It sets none of `ROOK_RUN_ID`, `ROOK_SCENARIO_ID`, `ROOK_SESSION`, `ROOK_TURN`, `ROOK_STATE_DIR` or `ROOK_RUN_STATE_DIR`. An `open` or `execute` that needs one fails the test: Rook prints the hook's own error and exits `1`. A `close` that needs one only warns.
+**`rook profile test`** runs `prepare`, `open`, `execute` and `close` once, never `collect`. It has no run and no scenario, so it does not set `ROOK_RUN_ID` or `ROOK_SCENARIO_ID`. A `prepare`, `open` or `execute` that needs one fails the test: Rook prints the hook's own error and exits `1`. A `close` that needs one only warns.
 
 ## What a hook prints {#hook-output}
 
@@ -593,6 +593,7 @@ Rook cannot check a hook's honesty.
 
 | Version | Change |
 |---|---|
+| 0.3.0 | `rook profile test`, and the first check in `rook run`, run `prepare` first. `rook profile show` reads values saved with `rook env set`. |
 | 0.2.4 | A `not_called` proof can pass on `collect`'s list of calls, and fails when the tool is recorded under another spelling. The `revoke` hook is new, for access revocation attacks; older versions refuse a profile that has one. |
 | 0.2.0 | Hook scripts run only after `rook profile approve` on each machine. A failed hook can report the agent's status as `http_status`. Hooks get `ROOK_ARTIFACTS_DIR`, and a file path is kept only from inside the scenario's folder. |
 | 0.1.30 | A tool-call check is a `call` proof on a criterion; `rook migrate` converts the older `calls` list. `multi_turn` is recorded as `true` or `false`. `attack-fixture.json` has no `preconditions`. |

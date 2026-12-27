@@ -380,6 +380,16 @@ Rook reads only `rook.scenario.v1` scenario files, a format that Rook 0.1.30 int
 
 At a terminal: run `rook migrate`, answer `yes`, review the diff. With no terminal, `rook migrate --json` previews and writes nothing. A headless reader must then stop for a human to review, or run `rook migrate --yes` on a branch and have the diff reviewed before merge. Exit code `1` from `rook migrate` means a file is left to fix by hand.
 
+## Scan the project's files {#security-scan}
+
+`rook scan` checks agent settings, MCP servers, hooks, skills, instruction files and agent code for security problems. It does not call your agent and spends no credits, so it can run on every pull request.
+
+```bash
+rook scan . --project "$ROOK_PROJECT" --fail-on high --lookups
+```
+
+**Expect:** exit code `0`: no fact of high severity or worse is open. `1`: one is. Treat `2` and `3` as not checked, not as a pass. All codes, and a complete job: [Security scan](/support/docs/rook-scan/#ci).
+
 ## Separate generation from the gate {#separate-generation-from-the-gate}
 
 Generation uses an AI model, so keep it in its own approved job. Both commands spend credits; `rook generate` writes scenario files.
@@ -420,6 +430,7 @@ Unpack `evidence.tar.gz` at the root of the checkout and run `rook ui --local`, 
 
 | Version | Change |
 |---|---|
+| 0.3.0 | `rook scan --fail-on` can fail a build on security findings in the project's files. |
 | 0.2.0 | The minimum version is 0.2.0. A job runs `rook profile approve` after checkout; the gate script does. A 5xx the agent answered is Unable to Verify, not a halt, so such a run can exit `0` where it exited `1`. |
 | 0.1.31 | A halted `rook run` exits `1`, `3` or `4`, not `0` or `2`. An interrupt keeps its code. |
 | 0.1.30 | Reads only `rook.scenario.v1` files. Headless `rook generate` needs `--total`. |

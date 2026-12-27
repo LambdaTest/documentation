@@ -154,7 +154,7 @@ rook explore . --yes
 rook agent | grep '^\*'
 ```
 
-**Expect:** exit code `0`. stdout: a line that starts with `written:`, then a line that starts with `*` and names your agent. Exit code `1` from `grep` means no agent is active: none was registered, or explore found several and nobody was there to pick one (then run `rook agent use "<agent-id>"`). Explore itself exits `0` either way.
+**Expect:** exit code `0`. stdout: a line that starts with `written:`, then a line that starts with `*` and names your agent. Exit code `1` from `grep` means no agent is active: none was registered, or explore found several and nobody was there to pick one (then run `rook agent use "<agent-id>"`). Explore itself exits `0` in both cases, and `4` when credits ran out before it read an agent's features.
 
 **The headless limit.** With nobody to ask, Rook registers only an agent that a file declares. For anything else it prints `below the floor, not accepted`. No flag overrides that.
 
@@ -288,6 +288,7 @@ Every other message: [Troubleshooting](/support/docs/agent-assurance-troubleshoo
 
 | Version | Change |
 |---|---|
+| 0.3.0 | `rook explore` exits `4` when credits run out before an agent's features are read, and reads that agent again next time. |
 | 0.1.30 | When source changed after the last explore, `rook generate` names the changed files. With nobody to ask, it explores again first. |
 
 Full history: [changelog](https://github.com/LambdaTest/rook/blob/main/CHANGELOG.md).
