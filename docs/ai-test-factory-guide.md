@@ -161,7 +161,9 @@ Your choices apply to every project and affect only your view.
 
 1. Open **KaneAI Agent** and select **Generate tests**.
 2. Paste a requirement, link a Jira, Linear, or Azure DevOps work item, or attach a document.
-3. Review the use cases and test cases KaneAI proposes and keep the ones you want.
+3. Review the results for your [project type](#standard-and-agentic-projects).
+   - **Agentic** — KaneAI follows the Assurance flow. It identifies use cases from your requirements and designs test cases for each use case. Review both the use cases and their test cases. For details on this workflow, see [The Assurance Lifecycle in Kane CLI](https://www.testmuai.com/docs/kane-cli-assurance).
+   - **Standard** — KaneAI uses the [AI Test Case Generator](/support/docs/generate-test-cases-with-ai/). Review the generated test cases and keep the ones you want.
 
 <img loading="lazy" src={require('../assets/images/kane-ai/ai-test-factory/generate-tests.webp').default} alt="Generate tests showing file upload, Jira, Linear, and Azure DevOps connections, and the Suggestions for KaneAI field" className="doc_img" />
 
