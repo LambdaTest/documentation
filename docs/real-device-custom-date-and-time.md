@@ -116,6 +116,19 @@ On Android devices, certain models, particularly those from **Motorola, Xiaomi, 
 
 ---
 
+## Set Date and Time During a Browser Testing Session
+
+The same settings are available when you test a website on a real device browser.
+
+1. Go to **Real Time Testing** in your <BrandName /> dashboard and open the **Browser Testing** tab.
+2. Pick a supported real device (iOS 14+ or Android 10+) with the browser and OS version you want, then click **Start**.
+3. Open the **iOS Settings** or **Android Settings** panel in the left sidebar and select **Set Date and Time**.
+4. Adjust the date, time and hour format, then click **Update**.
+
+Use it to check scheduled banners, countdown timers, booking or checkout windows, calendar widgets and edge cases such as midnight rollover on your website.
+
+---
+
 ## Date & Time Configuration Options
 
 <img loading="lazy" src={require('../assets/images/real-device-app-testing/set-date-and-time-pic2.png').default} alt="Set Date and Time modal showing the automatic toggle, Date, Time and Time Format controls" className="doc_img"/>

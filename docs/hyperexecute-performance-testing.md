@@ -103,3 +103,7 @@ HyperExecute offers a comprehensive platform for performance testing, providing 
 - **Customizable Load Distribution:** HyperExecute enables users to configure load distribution, specifying different data center names and percentages of load to be generated from them. This flexibility ensures efficient utilization of resources and accurate simulation of real-world scenarios.
 
 - **Robust Security and Compliance:** HyperExecute prioritizes security, implementing robust measures to protect user data and test plans. Furthermore, it ensures compliance with relevant data protection regulations, such as GDPR, safeguarding user privacy and data integrity.
+
+## Related guides
+
+- [SLA criteria, trends and job comparison](/support/docs/hyperexecute-performance-sla-trends-compare/): set pass or fail rules for a JMeter project and compare runs against a baseline.

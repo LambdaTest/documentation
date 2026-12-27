@@ -192,3 +192,6 @@ To run the new pipeline that you just created, click the **Run workflow** button
 >
 **Run your tests at speeds never seen before. Happy testing! :)**
 
+## Related guides
+
+- [GitHub CI integration with HyperExecute](/support/docs/github-with-hyperexecute/)

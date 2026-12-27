@@ -18,7 +18,7 @@ keywords:
 url: https://www.testmuai.com/support/docs/set-date-time-hour-format-real-devices-browser/
 site_name: TestMu AI
 slug: set-date-time-hour-format-real-devices-browser/
-canonical: https://www.testmuai.com/support/docs/set-date-time-hour-format-real-devices-browser/
+canonical: https://www.testmuai.com/support/docs/set-date-time-hour-format-real-devices/
 ---
 import CodeBlock from '@theme/CodeBlock';
 import {YOUR_LAMBDATEST_USERNAME, YOUR_LAMBDATEST_ACCESS_KEY} from "@site/src/component/keys";
@@ -26,6 +26,10 @@ import {YOUR_LAMBDATEST_USERNAME, YOUR_LAMBDATEST_ACCESS_KEY} from "@site/src/co
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
+
+<head>
+  <link rel="canonical" href="https://www.testmuai.com/support/docs/set-date-time-hour-format-real-devices/" />
+</head>
 
 
 

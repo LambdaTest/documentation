@@ -286,3 +286,6 @@ void main() {
 
 :::
 
+## Related guides
+
+- [Flutter supported capabilities](/support/docs/flutter-supported-capabilities/): the capabilities you can set for a Flutter test.
