@@ -250,3 +250,6 @@ exports.config.multiCapabilities.forEach(function(caps){
 
 Kudos! Now you can Deploy your code in a reliable manner at scale using TeamCity integration with <BrandName />, and ensure it looks robust across every browser to provide a seamless user experience to all your visitors. Happy Testing! 🙂
 
+## Related guides
+
+- [TeamCity plugin](/support/docs/teamcity-plugin/): run tests and reach local, dev or stage environments from the plugin.

@@ -278,4 +278,4 @@ Continue with these related guides to configure and extend your Puppeteer runs o
 - [Configure your environment to execute Puppeteer tests](/support/docs/puppeteer-test-execution-setup/) walks through the setup needed before a cloud run.
 - [Set browser, OS, and build capabilities for Puppeteer](/support/docs/capabilities-for-puppeteer/) covers the full capabilities reference.
 - [Run Puppeteer tests with the Mocha framework](/support/docs/puppeteer-testing-with-mocha/) shows how to structure tests with Mocha.
-
+- [Run Pyppeteer tests with pytest](/support/docs/puppeteer-testing-with-pytest-pyppeteer/)

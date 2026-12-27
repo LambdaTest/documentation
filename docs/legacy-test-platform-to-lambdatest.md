@@ -462,16 +462,7 @@ If you come across any challenges while migrating or need help at any stage, fee
 
 Get in touch with us through our support portal 💬 or community forums 👥.
 
+## Related guides
 
-
-
-
-
-
-
-
-
-
-
-
-
+- [Migrate your Selenium suite](/support/docs/migrate-selenium-test-suite/)
+- [Migrate Appium tests from Sauce Labs](/support/docs/migrate-appium-tests-from-sauce-labs/)

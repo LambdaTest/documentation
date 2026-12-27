@@ -308,3 +308,7 @@ lambdatest-cypress-cli run
 ```
 
 <img loading="lazy" src={require('../assets/images/accessibility-testing/cypress/cypressv10.png').default} alt="automation-dashboard" className="doc_img"/>
+
+## Related guides
+
+- [Accessibility testing on HyperExecute with Cypress v9](/support/docs/cypress-v9-hyprerexecute-accessibility-tests/): the same checks for a project that is still on Cypress 9.

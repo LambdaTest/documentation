@@ -89,3 +89,8 @@ For Playwright Accessibility Automation, Chrome should be used instead of `pw-ch
 
 - [Accessibility Automation (Overview)](/support/docs/accessibility-automation/)
 - [Accessibility FAQ](/support/docs/accessibility-faq/)
+- [1.3.1 Info and Relationships](/support/docs/accessibility-web-rule-1-3-1-info-and-relationships/)
+- [1.4.3 Contrast (Minimum)](/support/docs/accessibility-web-rule-1-4-3-contrast-minimum/)
+- [2.1.4 Character Key Shortcuts](/support/docs/accessibility-web-rule-2-1-4-character-key-shortcuts/)
+- [2.2.2 Pause, Stop, Hide](/support/docs/accessibility-web-rule-2-2-2-pause-stop-hide/)
+- [3.3.2 Labels or Instructions](/support/docs/accessibility-web-rule-3-3-2-labels-or-instructions/)

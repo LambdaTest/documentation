@@ -164,3 +164,8 @@ By incorporating **VoiceOver** keyboard navigation into your accessibility testi
 
  If the keyboard shortcuts do not work initially, click on the device screen in your test session to ensure that it is in focus.
 :::
+
+## Related guides
+
+- [VoiceOver for app testing on iOS devices](/support/docs/screen-reader-voiceover-real-devices-app/)
+- [TalkBack for web testing on Android devices](/support/docs/screen-reader-on-real-devices-browser/)

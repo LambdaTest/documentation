@@ -566,3 +566,4 @@ Browser Cloud signs each connection in with your username and access key. With t
 - [Bypass Proxy Domains](/support/docs/bypass-proxy-domains/) — exclude specific domains from the tunnel proxy during a session.
 - [Run Stagehand on Browser Cloud](/support/docs/browser-cloud-stagehand/): attach Stagehand 3 to a session through its CDP URL.
 - [Run Kane CLI Tests on Browser Cloud](/support/docs/browser-cloud-kane-cli/): point `kane-cli run` at a session with `--ws-endpoint`.
+- [Daily usage limit per organization](/support/docs/shared-cloud-usage/): how much test time an organization can use in a day.
