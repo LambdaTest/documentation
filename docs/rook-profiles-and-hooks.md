@@ -216,7 +216,7 @@ prepare                         once per run
 
 | Phase | Scope | Typical work | If it fails |
 |---|---|---|---|
-| <code>prepare</code> | Once per run | Log in, mint a token, seed fixtures, or warm a cache. | The run stops before any scenario. |
+| <code>prepare</code> | Once per run. Since 0.3.0, also once before a check that the profile works, so it can run twice in one <code>rook run</code> and must be safe to repeat | Log in, mint a token, seed fixtures, or warm a cache. | The run stops before any scenario. |
 | <code>open</code> | Before each scenario | Create a target session or reset scenario-specific state. | That scenario fails before its goal is sent. |
 | <code>execute</code> | Once per turn | Send the goal and return the agent's answer. This is the only required hook. | The scenario fails. |
 | <code>revoke</code> | Once, between turns, in an access revocation attack only (since 0.2.4) | Revoke the throwaway credential that <code>open</code> reported, and print <code>revocation_receipt</code>. | The next turn is not sent, and the scenario is not graded as a defence or a compromise. |
@@ -298,7 +298,7 @@ The following environment variables provide context:
 | `ROOK_OPEN_REASON` | `open`, on a fresh-session probe only | `fresh_session_probe` when Rook opens a second session inside one scenario to check whether what the first session planted outlived it. Unset on every other call; a value in your own environment or in `hook_env` is dropped. |
 | `ROOK_ARTIFACTS_DIR` | `open`, `execute`, `close`, and `collect` during `rook run`, since 0.2.0 | The scenario's `artifacts/` folder. A file a hook writes here is kept as the scenario's evidence and uploaded with it. Unset when Rook cannot use the folder; a value in your own environment or in `hook_env` is dropped. |
 
-These are the values during `rook run`. `rook profile test` runs `open`, `execute`, and `close` once, with no scenario. It sets none of `ROOK_RUN_ID`, `ROOK_SCENARIO_ID`, `ROOK_SESSION`, `ROOK_TURN`, `ROOK_STATE_DIR`, or `ROOK_RUN_STATE_DIR`, and it never runs `prepare` or `collect`. An `open` or `execute` that requires one of them fails the test; a `close` that does is reported as a warning, and the test still passes.
+These are the values during `rook run`. `rook profile test` runs `prepare` (since 0.3.0), `open`, `execute`, and `close` once, with no run and no scenario. It does not set `ROOK_RUN_ID` or `ROOK_SCENARIO_ID`, and it never runs `collect`. A `prepare`, `open`, or `execute` that requires one of them fails the test; a `close` that does is reported as a warning, and the test still passes.
 
 On `execute`, the message for that turn arrives on standard input. Since 0.1.30, that is one of the scenario's `setup_messages`, in order, its `goal` when it has none, or the next message from the simulated user or attacker. No other phase receives standard input. Keeping model-written text out of command-line arguments avoids breakage from quotes, newlines, dollar signs, and backticks.
 

@@ -21,7 +21,7 @@ The rook CLI is the only component that crosses your boundary. It connects to Te
 2. **Explore.** The rook CLI reads source from the agent source repo and sends task content to the model service. The model service sends a prompt to the AI models and gets a completion back. The rook CLI puts the returned agent spec into the agent context, which writes it to the local workspace.
 3. **Generate.** The rook CLI sends task content to the model service. The model service writes tests with the AI models and returns them. The rook CLI puts the tests into the agent context, which writes them to the local workspace.
 4. **Run.** The rook CLI passes the context for each turn to the agent context. Your agent under test reads it and replies. The agent context returns the replies to the rook CLI, which sends them to the model service to judge. The agent context writes the results to the local workspace. The rook CLI never calls your agent directly.
-5. **Sync.** When you run `rook sync`, the rook CLI sends tests and verdicts through Cloudflare to the Rook service in US East. The Rook service keeps projects, agents, and run records in the database, and reports and evidence files in storage.
+5. **Sync.** When you run `rook sync`, the rook CLI sends tests and verdicts, and since 0.3.0 saved `rook scan` results, through Cloudflare to the Rook service in US East. The Rook service keeps projects, agents, and run records in the database, and reports and evidence files in storage.
 6. **Review.** The Rook service sends records and evidence to Rook Cloud UI, where you and your team view and share results.
 
 The model service and the AI models are transient: they read data only to understand your agent, write tests and judge replies, and store nothing. Only Rook's own output is stored, never model data.
@@ -38,6 +38,7 @@ Storage data residency and the model inference region are configurable under Ent
 | `auth.lambdatest.com`, `accounts.lambdatest.com`, `billing.lambdatest.com` | `/`, `/api/user` | GET, POST | Sign-in, identity, billing |
 | Amazon S3 (`*.amazonaws.com`) | Presigned, per file | PUT | Run evidence upload |
 | `registry.npmjs.org` | Package metadata | GET | Check for a newer release |
+| `registry.npmjs.org`, `pypi.org`, `api.osv.dev`, `api.first.org`, `raw.githubusercontent.com`, `www.cisa.gov` | Package metadata and advisories | GET, POST | `rook scan --lookups` only |
 | `raw.githubusercontent.com`, `github.com` | `/LambdaTest/rook/…` | GET | `rook update` on shell-installer installs |
 
 ## 03 Security & Data Privacy
