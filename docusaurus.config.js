@@ -169,6 +169,8 @@ module.exports = {
             '/support/',         // site root — redirects to /support/docs/
             '/support/api-doc/', // API index — redirects to the first endpoint
             '/support/search/',  // search UI, no content of its own
+            // Merged into set-date-time-hour-format-real-devices (its canonical), 301 requested.
+            '/support/docs/set-date-time-hour-format-real-devices-browser/',
           ],
           // Drops pages that redirect: in-repo client-side <Redirect> pages, plus
           // any CDN-level redirect recorded in sitemap-live-exclusions.json by

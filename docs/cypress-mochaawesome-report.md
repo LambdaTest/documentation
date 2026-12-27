@@ -171,4 +171,8 @@ Run your Cypress tests on HyperExecute using the CLI. After your job completes, 
 
 <video class="right-side" width="80%" controls id="vid">
 <source src= {require('../assets/images/hyperexecute/knowledge-base/reports/cypress-mochawesome-report.mp4').default} style={{ height: '300px' }} type="video/mp4" />
-</video> 
+</video>
+
+## Related guides
+
+- [Use multiple Cypress reporters](/support/docs/cyp-multi-reporters/)

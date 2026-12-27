@@ -750,3 +750,7 @@ testRunnerCommand: pytest -s --verbose $test
 
 jobLabel: [selenium-pytest, win, autosplit]
 ```
+
+## Related guides
+
+- [HyperExecute C# use cases](/support/docs/hyperexecute-csharp-use-cases/): NUnit, MSTest and SpecFlow examples.

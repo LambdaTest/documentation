@@ -654,5 +654,6 @@ cp -r agent-skills/appium-skill .cursor/skills/
 - [Advanced Configuration for Capabilities](/support/docs/desired-capabilities-in-appium/)
 - [How to test locally hosted apps](/support/docs/testing-locally-hosted-pages/)
 - [How to integrate <BrandName /> with CI/CD](/support/docs/integrations-with-ci-cd-tools/)
+- [Run Appium tests with JBehave](/support/docs/appium-java-jbehave/)
 
 
