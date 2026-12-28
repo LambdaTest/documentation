@@ -3,7 +3,7 @@ id: codefresh-ci-integration
 title: Codefresh CI Integration With TestMu AI
 hide_title: true
 sidebar_label: Codefresh CI
-description: TestMu AI offers continuous integration with Codefresh to ease your automated cross browser testing process through their Selenium grid consisting more than 3000+ browsers.
+description: "Integrate Codefresh with TestMu AI to run automated cross browser tests on a Selenium grid of 3000+ browsers."
 keywords:
   - testmu ai integrations
   - continuous integration
@@ -32,7 +32,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/codefresh-ci-integration-with-testmu/"
     },
     "headline": "Codefresh CI Integration With TestMu AI",
-    "description": "TestMu AI offers continuous integration with Codefresh to ease your automated cross browser testing process through their Selenium grid consisting more than 3000+ browsers.",
+    "description": "Integrate Codefresh with TestMu AI to run automated cross browser tests on a Selenium grid of 3000+ browsers.",
     "url": "https://www.testmuai.com/support/docs/codefresh-ci-integration-with-testmu/",
     "image": {
       "@type": "ImageObject",

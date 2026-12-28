@@ -3,7 +3,7 @@ id: web-scanner-performance-scan
 title: Starting a Performance Scan in Web Scanner
 hide_title: false
 sidebar_label: Starting a Performance Scan
-description: Learn how to run a Web Scanner performance scan that measures the Lighthouse score and Core Web Vitals of a list of URLs, and how to read the scan report and the per-URL report.
+description: "Run a Web Scanner performance scan that measures Lighthouse scores and Core Web Vitals for a list of URLs, and learn to read the scan and per-URL reports."
 keywords:
   - testmu ai
   - web scanner

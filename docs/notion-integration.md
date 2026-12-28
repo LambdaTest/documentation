@@ -3,7 +3,7 @@ id: notion-integration
 title: Notion Integration
 hide_title: true
 sidebar_label: Notion
-description: Perform one-click bug logging while performing cross browser testing with TestMu AI and Notion integration. Capture screenshots, annotate issues, and share them directly from the TestMu AI platform to your Notion pages.
+description: "Perform one-click bug logging while performing cross browser testing with TestMu AI and Notion integration."
 keywords:
   - TestMu AI integration with Notion
   - TestMu AI and Notion Integration
@@ -29,7 +29,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/notion-integration/"
     },
     "headline": "Notion Integration",
-    "description": "Perform one-click bug logging while performing cross browser testing with TestMu AI and Notion integration. Capture screenshots, annotate issues, and share them directly from the TestMu AI platform to your Notion pages.",
+    "description": "Perform one-click bug logging while performing cross browser testing with TestMu AI and Notion integration.",
     "url": "https://www.testmuai.com/support/docs/notion-integration/",
     "image": {
       "@type": "ImageObject",

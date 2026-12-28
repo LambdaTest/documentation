@@ -3,7 +3,7 @@ id: smartui-mcp-guide
 title: SmartUI MCP Guide
 hide_title: false
 sidebar_label: SmartUI MCP Guide
-description: Install the SmartUI MCP server so your AI coding agent can find SmartUI builds, explain what changed in a screenshot, review a build, set ignore regions and approve or reject screenshots.
+description: "Install the SmartUI MCP server so your AI coding agent can find builds, explain changes, set ignore regions and approve or reject screenshots."
 keywords:
   - smartui
   - smartui mcp
@@ -36,7 +36,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/smartui-mcp-guide/"
     },
     "headline": "SmartUI MCP Guide",
-    "description": "Install the SmartUI MCP server so your AI coding agent can find SmartUI builds, explain what changed in a screenshot, review a build, set ignore regions and approve or reject screenshots.",
+    "description": "Install the SmartUI MCP server so your AI coding agent can find builds, explain changes, set ignore regions and approve or reject screenshots.",
     "url": "https://www.testmuai.com/support/docs/smartui-mcp-guide/",
     "image": {
       "@type": "ImageObject",

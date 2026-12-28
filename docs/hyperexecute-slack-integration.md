@@ -1,6 +1,6 @@
 ---
 id: hyperexecute-slack-integration
-title: Receive Instant Notification on your Jobs Directly in your Slack
+title: "Get HyperExecute Job Notifications in Slack"
 hide_title: false
 sidebar_label: Slack
 description:  Streamline testing & communication! Integrate TestMu AI HyperExecute with Slack for real-time test notifications & updates. 
@@ -36,7 +36,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/hyperexecute-slack-integration/"
     },
-    "headline": "Receive Instant Notification on your Jobs Directly in your Slack",
+    "headline": "Get HyperExecute Job Notifications in Slack",
     "description": "Streamline testing & communication! Integrate TestMu AI HyperExecute with Slack for real-time test notifications & updates.",
     "url": "https://www.testmuai.com/support/docs/hyperexecute-slack-integration/",
     "image": {

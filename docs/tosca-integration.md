@@ -1,8 +1,8 @@
 ﻿---
 id: tricentis-tosca-integration
-title: Tricentis Tosca Integration With TestMu AI’s Cloud Based Selenium Grid
+title: "Tricentis Tosca Integration with TestMu AI Selenium Grid"
 sidebar_label: Tricentis Tosca
-description: Now you can run your Tosca  automation tests  on TestMu AI online grid of 3000+ real desktop browsers and real operating systems.
+description: Now you can run your Tosca automation tests on TestMu AI online grid of 3000+ real desktop browsers and real operating systems.
 keywords:
   - tricentis tosca
   - testmu ai integrations
@@ -31,8 +31,8 @@ import { CookieTrackingSignup } from '@site/src/component/CookieTracking';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/tricentis-tosca-integration-testmu-selenium-grid/"
     },
-    "headline": "Tricentis Tosca Integration With TestMu AI\u2019s Cloud Based Selenium Grid",
-    "description": "Now you can run your Tosca  automation tests  on TestMu AI online grid of 3000+ real desktop browsers and real operating systems.",
+    "headline": "Tricentis Tosca Integration with TestMu AI Selenium Grid",
+    "description": "Now you can run your Tosca automation tests on TestMu AI online grid of 3000+ real desktop browsers and real operating systems.",
     "url": "https://www.testmuai.com/support/docs/tricentis-tosca-integration-testmu-selenium-grid/",
     "image": {
       "@type": "ImageObject",

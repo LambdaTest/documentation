@@ -3,7 +3,7 @@ id: accessibility-guided-test-responsiveness
 title: Responsiveness Guided Test
 hide_title: false
 sidebar_label: Responsiveness
-description: The Responsiveness guided test emulates 200% zoom, a 320 px width, and phone portrait and landscape, and flags content that is cut off, overlapping, or lost in each state.
+description: "The Responsiveness guided test emulates 200% zoom, a 320 px width and phone portrait and landscape, and flags content that is cut off, overlapping or lost."
 keywords:
   - TestMu AI
   - Accessibility

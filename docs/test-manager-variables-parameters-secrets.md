@@ -1,9 +1,9 @@
 ---
 id: test-manager-variables-parameters-secrets
-title: Use Variables, Parameters, and Secrets in Manual Test Cases and Modules
+title: "Variables, Parameters and Secrets in Test Manager"
 hide_title: false
 sidebar_label: Variables, Parameters, and Secrets
-description: Reference KaneAI variables, parameters, and secrets in manual test case steps and modules, link datasets to manual test cases, and run one test instance per data row in TestMu AI Test Manager.
+description: "Use KaneAI variables, parameters and secrets in manual test case steps and modules, link datasets, and run one test instance per data row in Test Manager."
 keywords:
   - test manager variables
   - manual test case parameters
@@ -31,8 +31,8 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/test-manager-variables-parameters-secrets/"
     },
-    "headline": "Use Variables, Parameters, and Secrets in Manual Test Cases and Modules",
-    "description": "Reference KaneAI variables, parameters, and secrets in manual test case steps and modules, link datasets to manual test cases, and run one test instance per data row in TestMu AI Test Manager.",
+    "headline": "Variables, Parameters and Secrets in Test Manager",
+    "description": "Use KaneAI variables, parameters and secrets in manual test case steps and modules, link datasets, and run one test instance per data row in Test Manager.",
     "url": "https://www.testmuai.com/support/docs/test-manager-variables-parameters-secrets/",
     "image": {
       "@type": "ImageObject",

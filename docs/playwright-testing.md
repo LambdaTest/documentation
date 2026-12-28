@@ -1,10 +1,10 @@
 ---
 id: playwright-testing-guide
-title: How to Run Your First Playwright Test on TestMu AI
+title: "Run Your First Playwright Test on TestMu AI"
 hide_title: true
 toc_max_heading_level: 2
 sidebar_label: "Run First Test"
-description: Run your first Playwright test on TestMu AI across real browsers and operating systems, then scale it to parallel runs and the Node.js SDK.
+description: "Run your first Playwright test on TestMu AI across real browsers and operating systems, then scale to parallel runs with the Node.js SDK."
 keywords:
   - playwright testing testmu ai
   - run playwright tests on cloud
@@ -32,8 +32,8 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/playwright-testing/"
     },
-    "headline": "How to Run Your First Playwright Test on TestMu AI",
-    "description": "Run your first Playwright test on TestMu AI across real browsers and operating systems, then scale it to parallel runs and the Node.js SDK.",
+    "headline": "Run Your First Playwright Test on TestMu AI",
+    "description": "Run your first Playwright test on TestMu AI across real browsers and operating systems, then scale to parallel runs with the Node.js SDK.",
     "url": "https://www.testmuai.com/support/docs/playwright-testing/",
     "image": {
       "@type": "ImageObject",

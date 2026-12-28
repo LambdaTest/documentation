@@ -2,7 +2,7 @@
 id: accessibility-devtools-rule-exclusion
 title: Rule and Category Exclusion in DevTools and Scheduled Scans
 sidebar_label: Rule & Category Exclusion (DevTools & Scheduling)
-description: "Switch off individual accessibility rules or whole rule categories with the Evaluation Rules panel in the Accessibility DevTools extension and in the Create Scheduler wizard for scheduled accessibility scans."
+description: "Switch off individual accessibility rules or whole rule categories with the Evaluation Rules panel in Accessibility DevTools and the scheduler wizard."
 keywords:
   - accessibility devtools evaluation rules
   - exclude accessibility rule devtools

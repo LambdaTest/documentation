@@ -3,7 +3,7 @@ id: uipath-integration
 title: UiPath Integration
 hide_title: true
 sidebar_label: UiPath 
-description: Discover how TestMu AI and UiPath seamlessly integrate to enhance mobile automation. Dive into our support doc to leverage the power of real device cloud and UiPath.
+description: "Discover how TestMu AI and UiPath seamlessly integrate to enhance mobile automation."
 keywords:
   - testmu ai integrations
   - Ui path
@@ -32,7 +32,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/uipath-integration/"
     },
     "headline": "UiPath Integration",
-    "description": "Discover how TestMu AI and UiPath seamlessly integrate to enhance mobile automation. Dive into our support doc to leverage the power of real device cloud and UiPath.",
+    "description": "Discover how TestMu AI and UiPath seamlessly integrate to enhance mobile automation.",
     "url": "https://www.testmuai.com/support/docs/uipath-integration/",
     "image": {
       "@type": "ImageObject",

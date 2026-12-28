@@ -1,6 +1,6 @@
 ---
 id: playwright-vanillajs-on-hyperexecute
-title: Run playwright automation tests on HyperExecute using VanillaJs
+title: "Run Playwright VanillaJS Tests on HyperExecute"
 hide_title: true
 sidebar_label: VanillaJs
 description: Learn how to run playwright automation tests on HyperExecute using Vanilla Javascript
@@ -46,7 +46,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/playwright-vanillajs-on-hyperexecute/"
     },
-    "headline": "Run playwright automation tests on HyperExecute using VanillaJs",
+    "headline": "Run Playwright VanillaJS Tests on HyperExecute",
     "description": "Learn how to run playwright automation tests on HyperExecute using Vanilla Javascript",
     "url": "https://www.testmuai.com/support/docs/playwright-vanillajs-on-hyperexecute/",
     "image": {

@@ -3,7 +3,7 @@ id: browserstack-to-lambdatest-migration-guide
 title: How to migrate from BrowserStack to TestMu AI
 hide_title: true
 sidebar_label: BrowserStack To TestMu AI Migration
-description: Using this guide, you can seamlessly migrate from BrowserStack to TestMu AI. It showcases a hands-on implementation using which you can run tests on TestMu AI (within few minutes)
+description: "Using this guide, you can seamlessly migrate from BrowserStack to TestMu AI."
 keywords:
   - browserstack testmu ai migration
   - browserstack testmu ai porting
@@ -41,7 +41,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/browserstack-to-testmu-migration-guide/"
     },
     "headline": "How to migrate from BrowserStack to TestMu AI",
-    "description": "Using this guide, you can seamlessly migrate from BrowserStack to TestMu AI. It showcases a hands-on implementation using which you can run tests on TestMu AI (within few minutes)",
+    "description": "Using this guide, you can seamlessly migrate from BrowserStack to TestMu AI.",
     "url": "https://www.testmuai.com/support/docs/browserstack-to-testmu-migration-guide/",
     "image": {
       "@type": "ImageObject",

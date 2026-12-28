@@ -3,7 +3,7 @@ id: clubhouse-integration
 title: Shortcut Integration
 hide_title: true
 sidebar_label: Shortcut 
-description: TestMu AI helps you manage your bugs in Shortcut by moving them to project in a single click. All the details you provide in TestMu AI like task list, assignee, title and description would automatically be presented in the project on Shortcut.
+description: "TestMu AI helps you manage your bugs in Shortcut by moving them to project in a single click."
 keywords:
   - testmu ai integrations
   - push issues to Shortcut
@@ -38,7 +38,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/shortcut-integration/"
     },
     "headline": "Shortcut Integration",
-    "description": "TestMu AI helps you manage your bugs in Shortcut by moving them to project in a single click. All the details you provide in TestMu AI like task list, assignee, title and description would automatically be presented in the project on Shortcut.",
+    "description": "TestMu AI helps you manage your bugs in Shortcut by moving them to project in a single click.",
     "url": "https://www.testmuai.com/support/docs/shortcut-integration/",
     "image": {
       "@type": "ImageObject",

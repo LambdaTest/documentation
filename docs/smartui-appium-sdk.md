@@ -2,7 +2,7 @@
 id: smartui-appium-sdk
 title: Integrate SmartUI with Appium Tests
 sidebar_label: Appium
-description: Learn how to integrate your Appium automated tests with TestMu AI's SmartUI. Java uses both SDK and hooks integration, while JavaScript, Python, Ruby, and C# use Hooks integration.
+description: "Learn how to integrate your Appium automated tests with TestMu AI's SmartUI."
 keywords:
   - Visual Regression
   - Visual Regression Testing Guide
@@ -40,7 +40,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/smartui-appium-sdk/"
     },
     "headline": "Integrate SmartUI with Appium Tests",
-    "description": "Learn how to integrate your Appium automated tests with TestMu AI's SmartUI. Java uses both SDK and hooks integration, while JavaScript, Python, Ruby, and C# use Hooks integration.",
+    "description": "Learn how to integrate your Appium automated tests with TestMu AI's SmartUI.",
     "url": "https://www.testmuai.com/support/docs/smartui-appium-sdk/",
     "image": {
       "@type": "ImageObject",

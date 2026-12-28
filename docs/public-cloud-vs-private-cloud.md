@@ -3,7 +3,7 @@ id: public-cloud-vs-private-cloud
 title: Public Cloud VS Private Cloud
 hide_title: false
 sidebar_label: Public Cloud VS Private Cloud
-description: Discover how TestMu AI's private real device cloud ensures seamless app and website functionality across devices with tailored, robust testing solutions for accuracy and flexibility.
+description: "Compare TestMu AI's public and private real device clouds and see how the private cloud supports tailored, accurate testing across devices."
 keywords:
   - real device app testing
   - real device browser testing
@@ -32,7 +32,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/public-cloud-vs-private-cloud/"
     },
     "headline": "Public Cloud VS Private Cloud",
-    "description": "Discover how TestMu AI's private real device cloud ensures seamless app and website functionality across devices with tailored, robust testing solutions for accuracy and flexibility.",
+    "description": "Compare TestMu AI's public and private real device clouds and see how the private cloud supports tailored, accurate testing across devices.",
     "url": "https://www.testmuai.com/support/docs/public-cloud-vs-private-cloud/",
     "image": {
       "@type": "ImageObject",

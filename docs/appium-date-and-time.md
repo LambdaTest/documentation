@@ -1,6 +1,6 @@
 ---
 id: appium-date-and-time
-title: Configure Date, Time & Hour Format on Real Devices Using Appium
+title: "Set Date, Time and Hour Format on Real Devices (Appium)"
 hide_title: true
 sidebar_label: Set Date and Time 
 description: This document provides information about configuring date, time, and hour-format on Real Devices using Appium automation on TestMu AI.
@@ -40,7 +40,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/appium-date-and-time/"
     },
-    "headline": "Configure Date, Time & Hour Format on Real Devices Using Appium",
+    "headline": "Set Date, Time and Hour Format on Real Devices (Appium)",
     "description": "This document provides information about configuring date, time, and hour-format on Real Devices using Appium automation on TestMu AI.",
     "url": "https://www.testmuai.com/support/docs/appium-date-and-time/",
     "image": {

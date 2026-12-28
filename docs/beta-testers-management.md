@@ -3,7 +3,7 @@ id: beta-testers-management
 title: "Beta Testers and Teams Management"
 hide_title: false
 sidebar_label: Beta Testers Management
-description: Add individual beta testers, group them into Beta Teams, and use them to control who can download builds and receive notifications in TestMu AI App Distribution.
+description: "Add individual beta testers, group them into Beta Teams and control who can download builds and receive notifications in TestMu AI App Distribution."
 keywords:
     - lambdaTest
     - testmu ai beta testers
@@ -34,7 +34,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/beta-testers-management/"
     },
     "headline": "Beta Testers and Teams Management",
-    "description": "Add individual beta testers, group them into Beta Teams, and use them to control who can download builds and receive notifications in TestMu AI App Distribution.",
+    "description": "Add individual beta testers, group them into Beta Teams and control who can download builds and receive notifications in TestMu AI App Distribution.",
     "url": "https://www.testmuai.com/support/docs/beta-testers-management/",
     "image": {
       "@type": "ImageObject",

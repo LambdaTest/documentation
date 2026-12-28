@@ -3,7 +3,7 @@ id: environment-variables-supported-by-lambda-tunnel
 title: Environment Variables Supported By TestMu AI Tunnel
 hide_title: true
 sidebar_label: Environment Variables Supported By TestMu AI Tunnel
-description: Now you can access the TestMu AI tunnel through a proxy tunnel and leverage the environment variables to define your proxy settings. If these proxy environment variables are set then the tunnel will automatically detect them.
+description: "Now you can access the TestMu AI tunnel through a proxy tunnel and leverage the environment variables to define your proxy settings."
 keywords:
   - TestMu AI automation
   - TestMu AI environment variables
@@ -30,7 +30,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/environment-variables-supported-by-lambda-tunnel/"
     },
     "headline": "Environment Variables Supported By TestMu AI Tunnel",
-    "description": "Now you can access the TestMu AI tunnel through a proxy tunnel and leverage the environment variables to define your proxy settings. If these proxy environment variables are set then the tunnel will automatically detect them.",
+    "description": "Now you can access the TestMu AI tunnel through a proxy tunnel and leverage the environment variables to define your proxy settings.",
     "url": "https://www.testmuai.com/support/docs/environment-variables-supported-by-lambda-tunnel/",
     "image": {
       "@type": "ImageObject",

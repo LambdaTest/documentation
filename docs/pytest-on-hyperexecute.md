@@ -1,6 +1,6 @@
 ---
 id: pytest-on-hyperexecute
-title: Run playwright automation tests on HyperExecute using PyTest framework
+title: "Run Playwright Tests with PyTest on HyperExecute"
 hide_title: true
 sidebar_label: PyTest
 description: Learn how to run playwright automation tests on HyperExecute using PyTest framework
@@ -46,7 +46,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/pytest-on-hyperexecute/"
     },
-    "headline": "Run playwright automation tests on HyperExecute using PyTest framework",
+    "headline": "Run Playwright Tests with PyTest on HyperExecute",
     "description": "Learn how to run playwright automation tests on HyperExecute using PyTest framework",
     "url": "https://www.testmuai.com/support/docs/pytest-on-hyperexecute/",
     "image": {

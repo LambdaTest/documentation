@@ -3,7 +3,7 @@ id: kane-ai-click-interactions
 title: Advanced Click Interactions in KaneAI
 hide_title: false
 sidebar_label: Click Interactions
-description: Author press and hold, multi-click, and right click interactions in KaneAI on Desktop Web, Android apps, iOS apps, and Mobile Web using natural language or manual recording. Covers supported patterns, replay behavior, and limitations.
+description: "Author press-and-hold, multi-click and right-click interactions in KaneAI on Desktop Web, Android, iOS and Mobile Web, with supported patterns and limits."
 keywords:
   - testmu ai automation
   - testmu ai kaneai
@@ -39,7 +39,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/kane-ai-click-interactions/"
     },
     "headline": "Advanced Click Interactions in KaneAI",
-    "description": "Author press and hold, multi-click, and right click interactions in KaneAI on Desktop Web, Android apps, iOS apps, and Mobile Web using natural language or manual recording. Covers supported patterns, replay behavior, and limitations.",
+    "description": "Author press-and-hold, multi-click and right-click interactions in KaneAI on Desktop Web, Android, iOS and Mobile Web, with supported patterns and limits.",
     "url": "https://www.testmuai.com/support/docs/kane-ai-click-interactions/",
     "image": {
       "@type": "ImageObject",

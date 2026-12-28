@@ -3,7 +3,7 @@ id: kane-ai-drag-drop
 title: Drag and Drop in KaneAI
 hide_title: false
 sidebar_label: Drag and Drop
-description: Author drag and drop interactions in KaneAI using natural language or manual recording on supported platforms. Mobile Web supports natural language only. Covers replay behavior, supported scenarios, and limitations.
+description: "Author drag and drop interactions in KaneAI using natural language or manual recording on supported platforms. Mobile Web supports natural language only."
 keywords:
   - testmu ai automation
   - testmu ai kaneai
@@ -40,7 +40,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/kane-ai-drag-drop/"
     },
     "headline": "Drag and Drop in KaneAI",
-    "description": "Author drag and drop interactions in KaneAI using natural language or manual recording on supported platforms. Mobile Web supports natural language only. Covers replay behavior, supported scenarios, and limitations.",
+    "description": "Author drag and drop interactions in KaneAI using natural language or manual recording on supported platforms. Mobile Web supports natural language only.",
     "url": "https://www.testmuai.com/support/docs/kane-ai-drag-drop/",
     "image": {
       "@type": "ImageObject",

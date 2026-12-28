@@ -4,7 +4,7 @@ toc_max_heading_level: 3
 title: Red Teaming for Phone Caller and IVR Agents With TestMu AI
 hide_title: false
 sidebar_label: Red Teaming (Phone Caller and IVR)
-description: Red team phone caller and IVR agents with TestMu AI. Generate fraudster calls from the agent's prompt, test six OWASP LLM risks, and read Held, Partial, and Breached results.
+description: "Red team phone caller and IVR agents with TestMu AI."
 keywords:
  - phone agent red teaming
  - ivr red teaming
@@ -35,7 +35,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/phone-agent-red-teaming/"
     },
     "headline": "Red Teaming for Phone Caller and IVR Agents With TestMu AI",
-    "description": "Red team phone caller and IVR agents with TestMu AI. Generate fraudster calls from the agent's prompt, test six OWASP LLM risks, and read Held, Partial, and Breached results.",
+    "description": "Red team phone caller and IVR agents with TestMu AI.",
     "url": "https://www.testmuai.com/support/docs/phone-agent-red-teaming/",
     "image": {
       "@type": "ImageObject",

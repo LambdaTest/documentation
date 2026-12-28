@@ -2,7 +2,7 @@
 id: appium-inspector-on-real-devices-app
 title: Appium Inspector on Real Devices
 sidebar_label: Appium Inspector
-description: Use the built-in Appium Inspector inside a manual app testing session on TestMu AI real devices to inspect the app hierarchy, find locators, and run element actions without leaving the session.
+description: "Use the built-in Appium Inspector in a manual app session on real devices to inspect the app hierarchy, find locators and run element actions in-session."
 keywords:
   - appium inspector
   - appium inspector real devices

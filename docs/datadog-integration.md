@@ -3,7 +3,7 @@ id: datadog-integration
 title: Datadog Integration
 hide_title: true
 sidebar_label: Datadog
-description: With TestMu AI and Datadog, you can log bugs with a single click while performing cross-browser testing. Capture screenshots, highlight bugs, and send them directly from the TestMu AI platform to Datadog.
+description: "With TestMu AI and Datadog, you can log bugs with a single click while performing cross-browser testing."
 keywords:
   - TestMu AI integration with Datadog
   - TestMu AI and Datadog Integration
@@ -29,7 +29,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/datadog-integration/"
     },
     "headline": "Datadog Integration",
-    "description": "With TestMu AI and Datadog, you can log bugs with a single click while performing cross-browser testing. Capture screenshots, highlight bugs, and send them directly from the TestMu AI platform to Datadog.",
+    "description": "With TestMu AI and Datadog, you can log bugs with a single click while performing cross-browser testing.",
     "url": "https://www.testmuai.com/support/docs/datadog-integration/",
     "image": {
       "@type": "ImageObject",

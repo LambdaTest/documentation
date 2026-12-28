@@ -3,7 +3,7 @@ id: google-chat-integration
 title: Google Chat Integration
 hide_title: true
 sidebar_label: Google Chat
-description: TestMu AI helps you manage your bugs in Google Chat by moving them to project in a single click. All the details you provide in TestMu AI like task list, assignee, title and description would automatically be presented in the project in your Google Chat Space.
+description: "TestMu AI helps you manage your bugs in Google Chat by moving them to project in a single click."
 keywords:
   - testmu ai integrations
   - push issues to Google Chat
@@ -38,7 +38,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/google-chat-integration/"
     },
     "headline": "Google Chat Integration",
-    "description": "TestMu AI helps you manage your bugs in Google Chat by moving them to project in a single click. All the details you provide in TestMu AI like task list, assignee, title and description would automatically be presented in the project in your Google Chat Space.",
+    "description": "TestMu AI helps you manage your bugs in Google Chat by moving them to project in a single click.",
     "url": "https://www.testmuai.com/support/docs/google-chat-integration/",
     "image": {
       "@type": "ImageObject",

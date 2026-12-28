@@ -4,7 +4,7 @@ title: Report Portal IO Integration for Cypress on TestMu AI
 sidebar_label: "ReportPortal Integration"
 hide_title: true
 toc_max_heading_level: 2
-description: "Integrate ReportPortal.io with TestMu AI for Cypress: copy your ReportPortal credentials, create a reporter config file, wire it into lambdatest-config.json, and view results."
+description: "Integrate ReportPortal.io with TestMu AI for Cypress: copy your credentials, create a reporter config, wire it into lambdatest-config.json and view results."
 keywords:
   - testmu ai integrations
   - report portal io
@@ -36,7 +36,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/report-portal-cypress/"
     },
     "headline": "Report Portal IO Integration for Cypress on TestMu AI",
-    "description": "Integrate ReportPortal.io with TestMu AI for Cypress: copy your ReportPortal credentials, create a reporter config file, wire it into lambdatest-config.json, and view results.",
+    "description": "Integrate ReportPortal.io with TestMu AI for Cypress: copy your credentials, create a reporter config, wire it into lambdatest-config.json and view results.",
     "url": "https://www.testmuai.com/support/docs/report-portal-cypress/",
     "image": {
       "@type": "ImageObject",

@@ -682,3 +682,6 @@ result_time = driver.execute_script("lambda-adb", params_time)
 ```
 This approach is particularly useful when testing applications that rely on correct time settings, ensuring they function properly across different time zones.
 
+## Related Docs
+
+- [ADB Shell in manual app testing](/support/docs/real-device-adb-shell/)

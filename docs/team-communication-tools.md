@@ -3,7 +3,7 @@ id: team-communication-tools
 title: Team Communication Tools
 hide_title: true
 sidebar_label: Team Communication Tools
-description: Integrate your TestMu AI account with communication tools. That way you can instantly share any UI bug that you come across while cross browser testing over 3000+ real browsers hosted by TestMu AI cloud servers. Here are the instant messaging tools that you can integrate with TestMu AI.
+description: "Integrate your TestMu AI account with communication tools."
 keywords:
   - selenium testing
   - bug reporting
@@ -30,7 +30,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/team-communication-tools/"
     },
     "headline": "Team Communication Tools",
-    "description": "Integrate your TestMu AI account with communication tools. That way you can instantly share any UI bug that you come across while cross browser testing over 3000+ real browsers hosted by TestMu AI cloud servers. Here are the instant messaging tools that you can integrate with TestMu AI.",
+    "description": "Integrate your TestMu AI account with communication tools.",
     "url": "https://www.testmuai.com/support/docs/team-communication-tools/",
     "image": {
       "@type": "ImageObject",

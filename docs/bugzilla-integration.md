@@ -3,7 +3,7 @@ id: bugzilla-integration
 title: Bugzilla Integration
 hide_title: true
 sidebar_label: Bugzilla 
-description: Perform one-click bug logging with TestMu AI and Bugzilla integration. Capture screenshots, annotate issues, and share them directly from the TestMu AI platform to your Bugzilla products.
+description: "Perform one-click bug logging with TestMu AI and Bugzilla integration."
 keywords:
   - TestMu AI integration with Bugzilla 
   - TestMu AI and Bugzilla Integration
@@ -29,7 +29,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/bugzilla-integration/"
     },
     "headline": "Bugzilla Integration",
-    "description": "Perform one-click bug logging with TestMu AI and Bugzilla integration. Capture screenshots, annotate issues, and share them directly from the TestMu AI platform to your Bugzilla products.",
+    "description": "Perform one-click bug logging with TestMu AI and Bugzilla integration.",
     "url": "https://www.testmuai.com/support/docs/bugzilla-integration/",
     "image": {
       "@type": "ImageObject",

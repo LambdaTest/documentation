@@ -3,7 +3,7 @@ id: track-issues-in-test-runs
 title: Track Bugs and Issues in Test Runs
 hide_title: true
 sidebar_label: Track Issues in Test Runs
-description: Connect failing tests to tracked defects by linking Jira, Azure DevOps, and Linear issues to test instances in a Test Manager Test Run, and view every issue raised across the run.
+description: "Link Jira, Azure DevOps and Linear issues to test instances in a Test Manager Test Run to tie failing tests to defects, and view every issue raised in the run."
 keywords:
   - track bugs in test runs
   - test manager issues
@@ -32,7 +32,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/track-issues-in-test-runs/"
     },
     "headline": "Track Bugs and Issues in Test Runs",
-    "description": "Connect failing tests to tracked defects by linking Jira, Azure DevOps, and Linear issues to test instances in a Test Manager Test Run, and view every issue raised across the run.",
+    "description": "Link Jira, Azure DevOps and Linear issues to test instances in a Test Manager Test Run to tie failing tests to defects, and view every issue raised in the run.",
     "url": "https://www.testmuai.com/support/docs/track-issues-in-test-runs/",
     "image": {
       "@type": "ImageObject",

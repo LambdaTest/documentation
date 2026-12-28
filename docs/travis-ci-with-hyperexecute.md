@@ -3,7 +3,7 @@ id: travis-ci-with-hyperexecute
 title: Travis CI Integration
 hide_title: true
 sidebar_label: Travis CI
-description: HyperExecute integrates with Travis CI Pipeline to boost your go-to market delivery. Perform automated cross browser testing with TestMu AI to ensure your development code renders seamlessly through an online Selenium grid providing 3000+ real browsers running through machines.
+description: "HyperExecute integrates with Travis CI Pipeline to boost your go-to market delivery."
 keywords:
   - testmu ai integrations
   - testmu ai integrations with ci/cd tools
@@ -34,7 +34,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/travis-ci-with-hyperexecute/"
     },
     "headline": "Travis CI Integration",
-    "description": "HyperExecute integrates with Travis CI Pipeline to boost your go-to market delivery. Perform automated cross browser testing with TestMu AI to ensure your development code renders seamlessly through an online Selenium grid providing 3000+ real browsers running through machines.",
+    "description": "HyperExecute integrates with Travis CI Pipeline to boost your go-to market delivery.",
     "url": "https://www.testmuai.com/support/docs/travis-ci-with-hyperexecute/",
     "image": {
       "@type": "ImageObject",

@@ -3,7 +3,7 @@ id: project-management-tools-paymo-integration
 title: Paymo Integration
 hide_title: true
 sidebar_label: Paymo
-description: TestMu AI helps you manage your bugs in Paymo by moving them to project in a single click with details like task list, assignee, title and description in Paymo project.
+description: "Move bugs from TestMu AI to a Paymo project in one click, with task list, assignee, title and description."
 keywords:
   - testmu ai integrations
   - push issues to paymo
@@ -30,7 +30,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/paymo-integration/"
     },
     "headline": "Paymo Integration",
-    "description": "TestMu AI helps you manage your bugs in Paymo by moving them to project in a single click with details like task list, assignee, title and description in Paymo project.",
+    "description": "Move bugs from TestMu AI to a Paymo project in one click, with task list, assignee, title and description.",
     "url": "https://www.testmuai.com/support/docs/paymo-integration/",
     "image": {
       "@type": "ImageObject",

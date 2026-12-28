@@ -4,7 +4,7 @@ toc_max_heading_level: 2
 title: How to Test Bland AI Agents With TestMu AI
 hide_title: false
 sidebar_label: Test Bland Agents
-description: Automated phone, voice, and chat testing for Bland AI agents with TestMu AI. Drive multi-turn conversations across personas and edge cases, then score every run.
+description: "Automated phone, voice, and chat testing for Bland AI agents with TestMu AI."
 keywords:
  - test bland agents
  - bland ai agent testing
@@ -33,7 +33,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/test-bland-agents/"
     },
     "headline": "How to Test Bland AI Agents With TestMu AI",
-    "description": "Automated phone, voice, and chat testing for Bland AI agents with TestMu AI. Drive multi-turn conversations across personas and edge cases, then score every run.",
+    "description": "Automated phone, voice, and chat testing for Bland AI agents with TestMu AI.",
     "url": "https://www.testmuai.com/support/docs/test-bland-agents/",
     "image": {
       "@type": "ImageObject",

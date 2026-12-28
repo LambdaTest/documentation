@@ -1,8 +1,8 @@
 ---
 id: smartui-storybook-only-changed
-title: Capture Only Changed Stories with SmartUI Storybook (SmartSnap)
+title: "Capture Only Changed Stories in SmartUI Storybook"
 sidebar_label: Capture Only Changed Stories
-description: Learn how to capture only the Storybook stories that a change affects with the SmartUI Storybook CLI --only-changed flag, how the other stories are copied from the baseline, and when SmartUI captures every story instead.
+description: "Capture only the Storybook stories a change affects with the SmartUI Storybook CLI --only-changed flag, and learn when SmartUI captures every story instead."
 keywords:
   - SmartUI Storybook
   - SmartUI SmartSnap
@@ -33,8 +33,8 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/smartui-storybook-only-changed/"
     },
-    "headline": "Capture Only Changed Stories with SmartUI Storybook (SmartSnap)",
-    "description": "Learn how to capture only the Storybook stories that a change affects with the SmartUI Storybook CLI --only-changed flag, how the other stories are copied from the baseline, and when SmartUI captures every story instead.",
+    "headline": "Capture Only Changed Stories in SmartUI Storybook",
+    "description": "Capture only the Storybook stories a change affects with the SmartUI Storybook CLI --only-changed flag, and learn when SmartUI captures every story instead.",
     "url": "https://www.testmuai.com/support/docs/smartui-storybook-only-changed/",
     "image": {
       "@type": "ImageObject",

@@ -3,7 +3,7 @@ id: concurrency-widget
 title: Understanding Your TestMu AI Concurrency
 hide_title: true
 sidebar_label: Concurrency Widget
-description: Learn how your TestMu AI concurrency works and how to understand the concurrency widget that shows your parallel test usage across different plans and test types.
+description: "Learn how TestMu AI concurrency works and how to read the concurrency widget that shows parallel test usage across plans and test types."
 keywords:
   - testmu ai concurrency
   - parallel tests
@@ -32,7 +32,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/concurrency-widget/"
     },
     "headline": "Understanding Your TestMu AI Concurrency",
-    "description": "Learn how your TestMu AI concurrency works and how to understand the concurrency widget that shows your parallel test usage across different plans and test types.",
+    "description": "Learn how TestMu AI concurrency works and how to read the concurrency widget that shows parallel test usage across plans and test types.",
     "url": "https://www.testmuai.com/support/docs/concurrency-widget/",
     "image": {
       "@type": "ImageObject",

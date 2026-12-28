@@ -3,7 +3,7 @@ id: e2e-integration-with-testmu
 title: e2e Integration with TestMu AI
 sidebar_label: e2e 
 toc_max_heading_level: 2
-description: Run your e2e web and mobile tests on TestMu AI hosted Chrome and Edge browsers, Android emulators, iOS simulators, and real devices, and analyze every test session on the TestMu AI dashboard.
+description: "Run e2e web and mobile tests on TestMu AI Chrome and Edge browsers, Android emulators, iOS simulators and real devices, and analyze sessions on the dashboard."
 keywords:
   - e2e
   - e2e-dev

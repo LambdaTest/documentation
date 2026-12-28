@@ -2,7 +2,7 @@
 id: smartui-slack-integration
 title: Slack Integration with SmartUI
 sidebar_label: Slack Integration
-description: Integrate Slack with TestMu AI SmartUI for real-time notifications. Follow our guide to set up, configure, and receive SmartUI job updates directly in your Slack workspace.
+description: "Integrate Slack with TestMu AI SmartUI for real-time notifications."
 keywords:
   - Visual Regression
   - Visual Regression Testing Guide
@@ -42,7 +42,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/smartui-slack-integration/"
     },
     "headline": "Slack Integration with SmartUI",
-    "description": "Integrate Slack with TestMu AI SmartUI for real-time notifications. Follow our guide to set up, configure, and receive SmartUI job updates directly in your Slack workspace.",
+    "description": "Integrate Slack with TestMu AI SmartUI for real-time notifications.",
     "url": "https://www.testmuai.com/support/docs/smartui-slack-integration/",
     "image": {
       "@type": "ImageObject",
@@ -93,7 +93,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@context": "https://schema.org",
       "@type": "HowTo",
       "name": "Slack Integration with SmartUI",
-      "description": "Integrate Slack with TestMu AI SmartUI for real-time notifications. Follow our guide to set up, configure, and receive SmartUI job updates directly in your Slack workspace.",
+      "description": "Integrate Slack with TestMu AI SmartUI for real-time notifications.",
       "step": [
         {
           "@type": "HowToStep",

@@ -4,7 +4,7 @@ toc_max_heading_level: 2
 title: How the TestMu AI Agent Testing Platform Evaluates Agents
 hide_title: false
 sidebar_label: Architecture & How Evaluation Works
-description: See how the TestMu AI Agent Testing Platform works. Its layered architecture and the five-phase evaluation loop that turns uploaded context into a go-live verdict.
+description: "See how the TestMu AI Agent Testing Platform works."
 keywords:
  - how ai agent testing works
  - ai agent evaluation architecture
@@ -33,7 +33,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/architecture-and-how-evaluation-works/"
     },
     "headline": "How the TestMu AI Agent Testing Platform Evaluates Agents",
-    "description": "See how the TestMu AI Agent Testing Platform works. Its layered architecture and the five-phase evaluation loop that turns uploaded context into a go-live verdict.",
+    "description": "See how the TestMu AI Agent Testing Platform works.",
     "url": "https://www.testmuai.com/support/docs/architecture-and-how-evaluation-works/",
     "image": {
       "@type": "ImageObject",

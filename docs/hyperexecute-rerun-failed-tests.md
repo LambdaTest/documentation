@@ -1,6 +1,6 @@
 ---
 id: hyperexecute-rerun-failed-tests
-title: Rerun Failed Jobs on HyperExecute
+title: Rerun Failed Tests on HyperExecute
 sidebar_label: Rerun Failed Jobs (moved)
 description: This page has moved. Rerunning a failed HyperExecute job is now documented on the Rerun Failed Jobs page.
 slug: hyperexecute-rerun-failed-tests/
@@ -21,7 +21,7 @@ import { BRAND_URL } from '@site/src/component/BrandName';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/hyperexecute-rerun-failed-tests/"
     },
-    "headline": "Rerun Failed Jobs on HyperExecute",
+    "headline": "Rerun Failed Tests on HyperExecute",
     "description": "This page has moved. Rerunning a failed HyperExecute job is now documented on the Rerun Failed Jobs page.",
     "url": "https://www.testmuai.com/support/docs/hyperexecute-rerun-failed-tests/",
     "image": {

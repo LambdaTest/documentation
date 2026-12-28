@@ -2,7 +2,7 @@
 id: defect-analysis-prediction
 title: Defect Analysis and Prediction
 sidebar_label: Defect Analysis & Prediction
-description: Leverage AI-powered defect analysis and prediction capabilities on TestMu AI to detect flaky tests, classify failures, identify root causes, and proactively improve test suite reliability.
+description: "Use AI-powered defect analysis and prediction on TestMu AI to detect flaky tests, classify failures, find root causes and improve test suite reliability."
 keywords:
   - defect prediction
   - defect analysis
@@ -37,7 +37,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/defect-analysis-prediction/"
     },
     "headline": "Defect Analysis and Prediction",
-    "description": "Leverage AI-powered defect analysis and prediction capabilities on TestMu AI to detect flaky tests, classify failures, identify root causes, and proactively improve test suite reliability.",
+    "description": "Use AI-powered defect analysis and prediction on TestMu AI to detect flaky tests, classify failures, find root causes and improve test suite reliability.",
     "url": "https://www.testmuai.com/support/docs/defect-analysis-prediction/",
     "image": {
       "@type": "ImageObject",

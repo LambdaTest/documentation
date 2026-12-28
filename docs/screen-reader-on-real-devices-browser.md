@@ -2,7 +2,7 @@
 id: screen-reader-on-real-devices-browser
 title: Screen Reader (TalkBack) on Android Devices for Web Testing
 sidebar_label: TalkBack (Android)
-description: Test the accessibility of your website with the Screen Reader from TestMu AI. Using actual Android devices, navigate through elements with spoken descriptions to make sure they adhere to WCAG standards.
+description: "Test the accessibility of your website with the Screen Reader from TestMu AI."
 keywords:
   - image injection
   - app test automation
@@ -41,7 +41,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/screen-reader-on-real-devices-browser/"
     },
     "headline": "Screen Reader (TalkBack) on Android Devices for Web Testing",
-    "description": "Test the accessibility of your website with the Screen Reader from TestMu AI. Using actual Android devices, navigate through elements with spoken descriptions to make sure they adhere to WCAG standards.",
+    "description": "Test the accessibility of your website with the Screen Reader from TestMu AI.",
     "url": "https://www.testmuai.com/support/docs/screen-reader-on-real-devices-browser/",
     "image": {
       "@type": "ImageObject",

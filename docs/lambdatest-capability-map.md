@@ -1,6 +1,6 @@
 ﻿---
 id: capability-map
-title: TestMu AI Capability Map to Migrate from BrowserStack & Sauce Labs
+title: "Capability Map: Migrate from BrowserStack and Sauce Labs"
 hide_title: true
 sidebar_label: TestMu AI Migration Guide
 description: A quick guide on TestMu AI Capability Map to Migrate from BrowserStack & Sauce Labs.
@@ -33,7 +33,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/testmu-capability-map/"
     },
-    "headline": "TestMu AI Capability Map to Migrate from BrowserStack & Sauce Labs",
+    "headline": "Capability Map: Migrate from BrowserStack and Sauce Labs",
     "description": "A quick guide on TestMu AI Capability Map to Migrate from BrowserStack & Sauce Labs.",
     "url": "https://www.testmuai.com/support/docs/testmu-capability-map/",
     "image": {

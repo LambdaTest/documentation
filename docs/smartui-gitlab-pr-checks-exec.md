@@ -2,7 +2,7 @@
 id: smartui-gitlab-pr-checks-exec
 title: GitLab PR Checks with SmartUI Exec (SDK)
 sidebar_label: GitLab PR Checks (Exec)
-description: Integrate SmartUI visual regression testing with GitLab merge requests using SmartUI SDK/Exec method for web and mobile testing with Selenium, Playwright, Appium, and more.
+description: "Integrate SmartUI visual regression testing with GitLab merge requests using SmartUI SDK/Exec for web and mobile tests in Selenium, Playwright and Appium."
 slug: smartui-gitlab-pr-checks-exec/
 canonical: https://www.testmuai.com/support/docs/smartui-gitlab-pr-checks-exec/
 keywords:
@@ -38,7 +38,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/smartui-gitlab-pr-checks-exec/"
     },
     "headline": "GitLab PR Checks with SmartUI Exec (SDK)",
-    "description": "Integrate SmartUI visual regression testing with GitLab merge requests using SmartUI SDK/Exec method for web and mobile testing with Selenium, Playwright, Appium, and more.",
+    "description": "Integrate SmartUI visual regression testing with GitLab merge requests using SmartUI SDK/Exec for web and mobile tests in Selenium, Playwright and Appium.",
     "url": "https://www.testmuai.com/support/docs/smartui-gitlab-pr-checks-exec/",
     "image": {
       "@type": "ImageObject",
@@ -128,7 +128,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@context": "https://schema.org",
       "@type": "HowTo",
       "name": "GitLab PR Checks with SmartUI Exec (SDK)",
-      "description": "Integrate SmartUI visual regression testing with GitLab merge requests using SmartUI SDK/Exec method for web and mobile testing with Selenium, Playwright, Appium, and more.",
+      "description": "Integrate SmartUI visual regression testing with GitLab merge requests using SmartUI SDK/Exec for web and mobile tests in Selenium, Playwright and Appium.",
       "step": [
         {
           "@type": "HowToStep",

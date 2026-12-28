@@ -2,7 +2,7 @@
 id: analytics-heatmap-widgets
 title: Heatmap Widgets
 sidebar_label: Heatmap Widgets
-description: Learn how to create and configure Heatmap widgets to visualize test data patterns and generate meaningful insights across browsers, resolutions, and other dimensions.
+description: "Create and configure Heatmap widgets to visualize test data patterns across browsers, resolutions and other dimensions."
 keywords:
   - analytics
   - dashboards
@@ -34,7 +34,7 @@ import NewTag from '../src/component/newTag';
       "@id": "https://www.testmuai.com/support/docs/analytics-heatmap-widgets/"
     },
     "headline": "Heatmap Widgets",
-    "description": "Learn how to create and configure Heatmap widgets to visualize test data patterns and generate meaningful insights across browsers, resolutions, and other dimensions.",
+    "description": "Create and configure Heatmap widgets to visualize test data patterns across browsers, resolutions and other dimensions.",
     "url": "https://www.testmuai.com/support/docs/analytics-heatmap-widgets/",
     "image": {
       "@type": "ImageObject",

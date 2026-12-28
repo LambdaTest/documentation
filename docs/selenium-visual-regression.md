@@ -1,6 +1,6 @@
 ﻿---
 id: selenium-visual-regression
-title: Getting Started With Visual Regression Testing Using Selenium On SmartUI
+title: "Visual Regression Testing with Selenium on SmartUI"
 sidebar_label: Selenium
 description: Master Selenium Visual Regression testing with TestMu AI. Detect visual deviations early in your web applications to ensure a seamless user experience.
 keywords:
@@ -38,7 +38,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/selenium-visual-regression/"
     },
-    "headline": "Getting Started With Visual Regression Testing Using Selenium On SmartUI",
+    "headline": "Visual Regression Testing with Selenium on SmartUI",
     "description": "Master Selenium Visual Regression testing with TestMu AI. Detect visual deviations early in your web applications to ensure a seamless user experience.",
     "url": "https://www.testmuai.com/support/docs/selenium-visual-regression/",
     "image": {

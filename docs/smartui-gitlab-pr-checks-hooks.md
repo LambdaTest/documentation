@@ -2,7 +2,7 @@
 id: smartui-gitlab-pr-checks-hooks
 title: GitLab PR Checks with SmartUI Hooks
 sidebar_label: GitLab PR Checks (Hooks)
-description: Integrate SmartUI visual regression testing with GitLab merge requests using SmartUI Hooks for web and mobile testing with Selenium, Playwright, WebdriverIO, Appium, and more.
+description: "Integrate SmartUI visual regression testing with GitLab merge requests using SmartUI Hooks for web and mobile tests in Selenium, Playwright and Appium."
 slug: smartui-gitlab-pr-checks-hooks/
 canonical: https://www.testmuai.com/support/docs/smartui-gitlab-pr-checks-hooks/
 keywords:
@@ -38,7 +38,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/smartui-gitlab-pr-checks-hooks/"
     },
     "headline": "GitLab PR Checks with SmartUI Hooks",
-    "description": "Integrate SmartUI visual regression testing with GitLab merge requests using SmartUI Hooks for web and mobile testing with Selenium, Playwright, WebdriverIO, Appium, and more.",
+    "description": "Integrate SmartUI visual regression testing with GitLab merge requests using SmartUI Hooks for web and mobile tests in Selenium, Playwright and Appium.",
     "url": "https://www.testmuai.com/support/docs/smartui-gitlab-pr-checks-hooks/",
     "image": {
       "@type": "ImageObject",
@@ -156,7 +156,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@context": "https://schema.org",
       "@type": "HowTo",
       "name": "GitLab PR Checks with SmartUI Hooks",
-      "description": "Integrate SmartUI visual regression testing with GitLab merge requests using SmartUI Hooks for web and mobile testing with Selenium, Playwright, WebdriverIO, Appium, and more.",
+      "description": "Integrate SmartUI visual regression testing with GitLab merge requests using SmartUI Hooks for web and mobile tests in Selenium, Playwright and Appium.",
       "step": [
         {
           "@type": "HowToStep",

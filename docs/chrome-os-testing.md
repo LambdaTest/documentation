@@ -3,7 +3,7 @@ id: chrome-os-testing
 title: ChromeOS (Chromebook) Testing
 hide_title: false
 sidebar_label: ChromeOS Testing
-description: TestMu AI provides a powerful solution for testing apps designed for Chromebooks by offering live interactive testing capabilities, and device emulation for responsive design testing.
+description: "Test apps designed for Chromebooks with live interactive testing, and use device emulation for responsive design testing on TestMu AI."
 keywords:
     - ChromeOS
     - ChromeOS App
@@ -36,7 +36,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/chrome-os-testing/"
     },
     "headline": "ChromeOS (Chromebook) Testing",
-    "description": "TestMu AI provides a powerful solution for testing apps designed for Chromebooks by offering live interactive testing capabilities, and device emulation for responsive design testing.",
+    "description": "Test apps designed for Chromebooks with live interactive testing, and use device emulation for responsive design testing on TestMu AI.",
     "url": "https://www.testmuai.com/support/docs/chrome-os-testing/",
     "image": {
       "@type": "ImageObject",

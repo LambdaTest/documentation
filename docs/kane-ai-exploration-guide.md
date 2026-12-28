@@ -1,9 +1,9 @@
 ---
 id: kane-ai-exploration-guide
-title: "Kane Exploration in KaneAI: Map Your Web App and Design Tests From It"
+title: "Kane Exploration: Map Your Web App and Design Tests"
 hide_title: false
 sidebar_label: Exploration
-description: Start a Kane Exploration from the URL of your web app in KaneAI. Browser agents map its screens, flows and findings, design use cases and test cases into your Test Manager project, and Traceability traces each one to its proof.
+description: "Start a Kane Exploration from the URL of your web app in KaneAI."
 keywords:
   - kane exploration
   - kaneai exploration

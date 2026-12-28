@@ -1,6 +1,6 @@
 ---
 id: support-access
-title: Support Access
+title: "Grant Support Access to Your Account"
 hide_title: true
 sidebar_label: Support Access
 description: Grant backend access to TestMu AI for efficient debugging & delegated tasks, with the ability to revoke anytime.
@@ -31,7 +31,7 @@ import { CookieTrackingSignup } from '@site/src/component/CookieTracking';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/support-access/"
     },
-    "headline": "Support Access",
+    "headline": "Grant Support Access to Your Account",
     "description": "Grant backend access to TestMu AI for efficient debugging & delegated tasks, with the ability to revoke anytime.",
     "url": "https://www.testmuai.com/support/docs/support-access/",
     "image": {
@@ -114,5 +114,8 @@ You have now successfully granted support access to <BrandName />.
 
 <img loading="lazy" src={require('../assets/images/support-access/revoke-access.webp').default} alt="add" width="1346" height="647" className="doc_img"/>
 
+## Related Docs
 
-
+- [Account Management](/support/docs/account-management/)
+- [Audit Logs](/support/docs/audit-logs/)
+- [Roles and Permissions (RBAC)](/support/docs/rbac-roles-and-permissions/)
