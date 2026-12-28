@@ -72,7 +72,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "https://www.youtube.com/@TestMuAI"
       ]
     },
-    "dateModified": "2026-08-27T13:06:21+05:30"
+    "dateModified": "2026-12-28T22:53:36+05:30"
   }) }}
 />
 
@@ -431,6 +431,14 @@ When you [author or edit a test in KaneAI](/support/docs/getting-started-with-ka
 For organizations with **concurrency-based authoring** enabled, KaneAI charges **0 credits for remote browser and real-device time**. This also applies to remote browsers in Kane CLI. If the required capacity is unavailable, you can't spend credits to start an extra session.
 
 For example, if you create 4 steps in a 10-minute session, you spend approximately **6–10 credits**. Keeping the session open for another 10 minutes without creating or editing steps uses no additional credits.
+
+### Kane Exploration
+
+[Kane Exploration](/support/docs/kane-ai-exploration-guide/) maps your web application and designs tests from what it finds.
+
+#### How credits are consumed
+
+There is no fixed rate per minute, per run or per use case. Credits are calculated from the LLM tokens each run consumes, so usage varies with the size of your application, the flows explored and your instructions. Design jobs also spend credits. For typical usage, see [How credits are consumed](/support/docs/kane-ai-exploration-guide/#how-credits-are-consumed) in the Kane Exploration guide.
 
 ---
 
