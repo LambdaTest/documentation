@@ -115,7 +115,7 @@ A service error prints up to four lines. The last holds the code.
 |---|---|
 | The text | Search this page for the first line, without the `✗`. |
 | `--json` output | Search this page for the value of `code`. |
-| Only an exit code | `3` is sign-in, `4` is credits. See the [command reference](/support/docs/agent-assurance-command-reference/#exit-codes). |
+| Only an exit code | `3` is sign-in, `4` is credits. `rook scan` has its own codes. See the [command reference](/support/docs/agent-assurance-command-reference/#exit-codes). |
 
 With no browser, ignore `Next: rook login` and set the two sign-in variables instead. Other refusals print one sentence and have no `code`. With `--json`, the text is in `error` or `reason`. Example, from `rook scenarios list --json`:
 
@@ -213,7 +213,7 @@ For `rook.ps1 cannot be loaded`, use `rook.cmd`. See [Windows setup](/support/do
 | **Code** | `insufficient_credits` |
 | **Exit code** | `4` |
 | **Cause** | The account cannot pay for the step. Finished work is saved. |
-| **Fix** | Open the link on the `Next:` line to add [credits](/support/docs/rook-concepts/#glossary-credits), or ask your admin. |
+| **Fix** | Open the link on the `Next:` line to add [credits](/support/docs/rook-concepts/#glossary-credits), or ask your admin. On a [no-account trial](/support/docs/rook-coding-agents/#set-up-rook-from-one-prompt), claim the trial or sign in with your account instead. |
 | **Confirm** | The same command starts. |
 
 ### `Not available on your Agent Assurance plan.` {#plan-refusals}
@@ -336,7 +336,7 @@ The same holds for a file that is not valid YAML, is empty, or holds a list or a
 | **Code** | `total_required` |
 | **Exit code** | `2` |
 | **Cause** | With nobody to approve the plan, `rook generate` needs a ceiling. Nothing was spent. |
-| **Fix** | Add `--total <n>`. `--replace <ids>` alone and `--resume <plan-id>` need none. |
+| **Fix** | Add `--total <n>`. `--replace <ids>` alone, `--resume <plan-id>` and `--from-scan` need none. |
 | **Confirm** | `rook generate --json` returns `ok: true`. For `generate`, exit `2` never means a scenario failed. |
 
 ### More generate messages
@@ -455,6 +455,7 @@ update Rook, invoke the agent, rerun tests, or run paid RCA without my approval.
 
 | Version | Change |
 |---|---|
+| 0.3.0 | `rook scan` has its own exit codes. `rook generate --from-scan` needs no `--total`. On a no-account trial with no credits left, Rook says to claim the trial or sign in, not to add credits. |
 | 0.2.0 | A profile not approved on this machine stops `run`, `profile test` and `profile fix`. A scenario file that is not valid YAML stops every command that reads the scenarios. The minimum version is 0.2.0. |
 | 0.1.31 | A halted run exits `1`, `3` or `4` and prints `run halted` on stderr. A new run with `--phases judge` and no `--run` is refused. |
 | 0.1.30 | Old-format scenario files stop every command that reads them, until `rook migrate`. Headless `rook generate` needs `--total`. |

@@ -289,6 +289,7 @@ Every other message: [Troubleshooting](/support/docs/agent-assurance-troubleshoo
 | Version | Change |
 |---|---|
 | 0.3.0 | `rook explore` exits `4` when credits run out before an agent's features are read, and reads that agent again next time. |
+| 0.2.4 | Tools an agent's docs write as one, such as `read/ls`, are recorded as separate tools. If a saved spec has a joined name, `rook generate` warns once and says to run `rook explore --force`. |
 | 0.1.30 | When source changed after the last explore, `rook generate` names the changed files. With nobody to ask, it explores again first. |
 
 Full history: [changelog](https://github.com/LambdaTest/rook/blob/main/CHANGELOG.md).

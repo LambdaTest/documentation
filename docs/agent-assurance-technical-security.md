@@ -150,7 +150,7 @@ rook doctor --json | jq -r '.controller.status, .api.status'
 
 | Data class | Where it lives | Leaves your machine? | When |
 | --- | --- | --- | --- |
-| Agent workspace and context | Your repository | Excerpts only | Excerpts that a model step needs |
+| Agent workspace and context | Your repository | Excerpts only | Excerpts that a model step needs. `rook sync` also sends the lines quoted in saved [`rook scan`](/support/docs/rook-scan/#security-page) findings, with keys masked. |
 | Rook project files | `.testmuai/rook/` | On sync only | When you run `rook sync` |
 | Run evidence and artifacts | `.testmuai/rook/` | On a recorded run | Normal runs record to the hosted timeline. `--local` runs send only a summary, such as the run's name and totals. Each uploaded verdict carries its judge fingerprint (the rook version, the controller build and two short hashes). The judge's full tool answers in `evidence/answers/` are not uploaded. |
 | Secrets, credentials, keys | `~/.testmuai/rook/` | Not synced | Never part of a sync |
@@ -210,6 +210,8 @@ Company-level certifications: ISO/IEC 42001 (Stage 1 audit cleared), SOC 2 Type 
 
 | Version | Change |
 |---|---|
+| 0.3.0 | `rook sync` also sends saved `rook scan` results, with the lines their findings quote and with keys masked. `rook scan --lookups` contacts public package and advisory services. |
+| 0.2.4 | Credential ids your hooks report, 8 characters or longer, are uploaded as `REDACTED_CREDENTIAL`; local files keep them. |
 | 0.1.29 | `--local` replaced `--test` as the name of a run that sends only a summary. Each uploaded verdict started to carry its judge fingerprint. |
 | 0.1.27 | Telemetry started to include the error messages of failed commands, with recognised credentials removed, including from CI. |
 

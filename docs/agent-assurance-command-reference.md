@@ -903,7 +903,7 @@ This is an excerpt: it leaves out `report.clusters`, which lists `SC-001`, and o
 
 ## `rook report --json` keys {#report-json}
 
-Top-level keys: `run_id`; `name`, the run's label, when it has one; `dir`, the run folder on this machine; `report`. There is no `halted` and no `reason`: those are only in `rook run --json`.
+Top-level keys: `run_id`; `name`, the run's label, when it has one; `dir`, the run folder on this machine; `report`; `findings`, the [`rook scan`](#scan) findings with their status, when the project has a scan. There is no `halted` and no `reason`: those are only in `rook run --json`.
 
 **Keys of `report`**, the same in both documents:
 

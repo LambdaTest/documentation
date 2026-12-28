@@ -270,6 +270,7 @@ Credits, in full Agent Assurance credits, are what Rook spends when it uses an A
 | `run` | Yes | Yes | A run folder; uploads results |
 | `report --rca` | Yes | No | The run's report |
 | `ask` | Yes | No | No |
+| `scan` | No | No | A scan folder |
 | `report`, `status`, `sync`, `runs sync` | No | No | No; the sync commands upload |
 
 ### Evidence {#glossary-evidence}
@@ -294,7 +295,7 @@ A feature is one thing the agent can do, such as "issue a refund". Each has one 
 
 ### Findings {#glossary-findings}
 
-Findings are problems Rook notes from what the agent declares, before anything runs. They are saved as `findings.yaml` in the agent's folder.
+Findings are problems Rook notes from what the agent declares, before anything runs. They are saved as `findings.yaml` in the agent's folder. `rook scan` saves its own findings with each scan: see [Security scan](/support/docs/rook-scan/).
 **Home:** [Connect and explore agents](/support/docs/agent-assurance-connect-and-explore-agents/)
 
 ### Fresh-session probe {#glossary-fresh-session-probe}
@@ -466,6 +467,8 @@ The workspace is the folder you run Rook in, usually your repository root. Rook 
 
 | Version | Change |
 |---|---|
+| 0.3.0 | `rook scan` is new. It saves its own findings and spends no credits. |
+| 0.2.4 | A criterion that expects a tool was not called can reach `Pass`. The `revoke` hook is new, for access revocation attacks. |
 | 0.1.31 | A halted run exits `1`, `3` or `4`, unless it was interrupted. |
 | 0.1.30 | Scenario files use the `rook.scenario.v1` format; `rook migrate` converts older files. |
 

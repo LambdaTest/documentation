@@ -185,7 +185,7 @@ Rook has nobody to ask when standard input is not a terminal, such as a pipe or 
 | A tool call no rule covers | Refused. The AI step is told to try another way. |
 | An answer to a question | The command stops with `needs a decision rook cannot make without you:` and the question. |
 | Approval of a `rook run` plan | Not asked. Rook writes the [run](/support/docs/rook-concepts/#glossary-run) plan to `run.yaml` and proceeds. |
-| Approval of a `rook generate` plan | Not asked, so generate needs `--total <n>`, the most scenarios it may write. Without it, generate refuses before spending anything and exits `2`. |
+| Approval of a `rook generate` plan | Not asked, so generate needs `--total <n>`, the most scenarios it may write. Without it, generate refuses before spending anything and exits `2`. `--replace` alone, `--resume` and `--from-scan` need none. |
 | A link in a hook's reply that leads to localhost or a private network | Skipped as evidence unless a rule names its host, such as `--allow 'fetch_url(http://localhost:8080/*)'` or a `download(…)` rule. The run ends by listing each skipped link with its rule. At a terminal, Rook asks during the run. Links to the cloud metadata address, redirects into localhost or from `https` to `http`, and more than five redirects are always skipped. |
 | A profile whose hook scripts are not approved here | The command exits `1` before any hook runs. Approve them first with `rook profile approve <profile-id>`. `--yes` and `--allow` do not approve them. |
 
@@ -383,7 +383,7 @@ To approve a call across runs, add the rule to `autonomous`. To approve it for o
 
 | Data | Leaves your machine |
 |---|---|
-| Your repository | Excerpts only, when a model step needs them |
+| Your repository | Excerpts only, when a model step needs them. `rook sync` also sends the lines quoted in saved `rook scan` findings, with keys masked. |
 | Rook project files in `.testmuai/rook/` | When you run `rook sync` |
 | Run evidence | On a recorded run. A `--local` run sends only a summary. |
 | Secrets and settings in `~/.testmuai/rook/` | No. Never part of a sync. |
@@ -397,7 +397,7 @@ Saved requests, replies and files can hold secrets and customer data. Check them
 
 | Version | Change |
 |---|---|
-| 0.3.0 | `rook profile test` runs `prepare` first. |
+| 0.3.0 | `rook profile test` runs `prepare` first. `rook generate --from-scan` needs no `--total`. `rook sync` also sends the lines quoted in saved `rook scan` findings, with keys masked. |
 | 0.2.4 | Credential ids your hooks report are masked in uploaded text files. |
 | 0.2.0 | Hook scripts run only after `rook profile approve` on each machine. Localhost and private-network links in a hook's reply need a yes or an `--allow` rule. |
 | 0.1.30 | `rook generate` with nobody to ask, or with `--yes`, needs `--total <n>`. Without it, generate exits `2`. |

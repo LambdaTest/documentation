@@ -374,6 +374,7 @@ Rook never rewrites this file. It only appends missing entries.
 | `profiles/` | The file names variables, such as `API_KEY`, and holds no value. Check `hook_env` too. |
 | `scripts/` | No token, password or key is typed into a script. |
 | `runs/` | The evidence holds no data that must stay in the test environment. A run's `artifacts/` folders can hold copies of files a hook reply pointed at. Check them for credentials and private data. |
+| `scan/runs/` | Each [dismissal](/support/docs/rook-scan/#dismiss) in a `findings.yaml` is one you reviewed. |
 
 ### What never to commit {#never-commit}
 
