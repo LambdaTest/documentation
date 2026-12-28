@@ -158,7 +158,7 @@ App Distribution auto-detects each build's app from the **package name** (Androi
 | --- | --- |
 | New package name / bundle ID | A new app entry is created. |
 | Same package + new version | A new build is added under the existing app. |
-| Same package + same version | Another build is added under the app; existing builds are never overwritten. |
+| Same package + same version | The previous build is **overwritten**. |
 
 ### Build Tags
 
@@ -193,7 +193,7 @@ Every app has a **Distribution Page** (a hosted landing page testers visit to do
 
 Open any app and go to the **Distribution Page** tab. Here you can
 
-- **Enable or disable** the landing page. When disabled, visitors see a "Landing Page Closed" message instead of a download.
+- **Enable or disable** the landing page. When disabled, visitors see a "Landing page closed" message instead of a download.
 - **Customize the URL slug**, your landing page lives at a friendly URL such as `https://app-management.lambdatest.com/app-dist/app/android-qa`.
 - **Choose the default build** to serve:
   - **Latest build** - always serve the most recent upload.
@@ -265,7 +265,7 @@ Any build in App Distribution can be launched on a <BrandName /> real device in 
 
 **Step 1:** From an app's **Builds** tab, locate the build you want to test.
 
-**Step 2:** Click the **Run** icon on the build row. You're taken to the Real Device dashboard with the build pre-loaded.
+**Step 2:** Click the **Run** icon on the build row. The device selection modal opens with the build pre-loaded.
 
 **Step 3:** Select an Android or iOS real device and start your session. The build is installed automatically and ready to test.
 
