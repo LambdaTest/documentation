@@ -262,4 +262,8 @@ desiredCapabilities.setCapability("uploadMedia", ["lt://MEDIAfcdb39b9602d474f825
 - On Android, all uploaded files land in **Downloads**, reachable from the browser file picker. Inputs using `accept="image/*"` may open the photo picker instead; the default file input works across the board.
 :::
 
+## Related Docs
 
+- [Uploading and Retrieving Files on Real Devices](/support/docs/appium-uploading-retrieving-files/)
+- [Camera Image Injection](/support/docs/camera-image-injection/)
+- [Upload Apps on the Real Device Cloud](/support/docs/upload-apps-on-real-device-cloud/)

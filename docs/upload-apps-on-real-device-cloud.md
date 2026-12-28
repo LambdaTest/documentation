@@ -81,8 +81,6 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 
 <BrandName /> allows you to upload applications either from your local system or directly from a public URL for testing on real Android and iOS devices. This ensures that your apps perform optimally across diverse user environments.
 
-Let's dive in to learn how to upload apps to the Real Device Cloud.
-
 ***
 
 ## Supported Files and Sizes
