@@ -97,7 +97,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "text": "Session Creation\n    \u2502\n    \u251c\u2500 stealthConfig present?\n    \u2502   \u251c\u2500 Yes \u2192 pick random UA, store on session.userAgent\n    \u2502   \u2514\u2500 No  \u2192 skip\n    \u2502\n    \u25bc\nAdapter.connect()\n    \u2502\n    \u251c\u2500 Puppeteer:\n    \u2502   \u251c\u2500 skipFingerprintInjection? \u2192 raw puppeteer.connect()\n    \u2502   \u2514\u2500 else \u2192 puppeteerExtra.connect() with stealth plugin\n    \u2502       \u251c\u2500 Set random UA via page.setUserAgent()\n    \u2502       \u251c\u2500 Set random viewport via page.setViewport()\n    \u2502       \u2514\u2500 Humanize: monkey-patch click/type\n    \u2502\n    \u2514\u2500 Playwright:\n        \u251c\u2500 Inject stealth scripts via page.addInitScript()\n        \u251c\u2500 Auto-apply to new pages via context.on('page')\n        \u251c\u2500 Set random UA via page.evaluate()\n        \u251c\u2500 Set random viewport via page.setViewportSize()\n        \u2514\u2500 Humanize: monkey-patch click/type/fill"
       }
     ],
-    "dateModified": "2026-03-26T15:05:31+05:30"
+    "dateModified": "2026-12-26T12:00:00+05:30"
   }) }}
 />
 
@@ -143,13 +143,50 @@ const session = await client.sessions.create({
 });
 ```
 
+### Stealth with the Playwright Adapter
+
+The same `stealthConfig` works with the Playwright adapter. Set `adapter: 'playwright'` and connect with `client.playwright.connect()`:
+
+```typescript
+import { Browser } from '@testmuai/browser-cloud';
+
+const client = new Browser();
+
+const session = await client.sessions.create({
+    adapter: 'playwright',
+    stealthConfig: {
+        humanizeInteractions: true,
+        randomizeUserAgent: true,
+        randomizeViewport: true,
+    },
+    lambdatestOptions: {
+        build: 'My Agent',
+        name: 'Playwright Stealth Session',
+        'LT:Options': {
+            username: process.env.LT_USERNAME,
+            accessKey: process.env.LT_ACCESS_KEY,
+        }
+    }
+});
+
+// The adapter applies the stealth settings while it connects
+const { browser, context, page } = await client.playwright.connect(session);
+
+await page.goto('https://example.com');
+
+await browser.close();
+await client.sessions.release(session.id);
+```
+
+While it connects, the Playwright adapter adds its patch scripts to the first page with `page.addInitScript()` and to every page the context opens later, then sets the user agent and the viewport on the first page and adds the delays to `page.click()`, `page.type()` and `page.fill()`. [What Gets Patched](#what-gets-patched) lists the patches for each adapter.
+
 
 ## Configuration Reference
 
 | Option | Type | Default | What It Does |
 |--------|------|---------|----------------|
 | `humanizeInteractions` | `boolean` | `false` | Adds random delays to clicks (50–150ms) and typing (30–130ms per character) |
-| `randomizeUserAgent` | `boolean` | `true` | Picks a random user-agent from a pool of 7 realistic Chrome/Firefox strings |
+| `randomizeUserAgent` | `boolean` | `true` | Picks one user-agent per session from the SDK's built-in pool of desktop Chrome and Firefox strings |
 | `randomizeViewport` | `boolean` | `true` | Adds ±20px random jitter to viewport dimensions |
 | `skipFingerprintInjection` | `boolean` | `false` | Disables all stealth entirely (Puppeteer only, useful for comparison testing) |
 
@@ -189,15 +226,44 @@ patched values from the start:
 ## User-Agent Randomization
 
 When `randomizeUserAgent` is enabled (it is by default when any `stealthConfig`
-is set), the SDK picks from a pool of 7 realistic user-agent strings covering
-Chrome 119–120 and Firefox 121 on Windows, macOS, and Linux.
+is set), the SDK picks one user-agent for the session from a built-in pool of
+desktop Chrome and Firefox user-agent strings for Windows, macOS, and Linux.
+
+The pool is a fixed list that ships with each SDK release, so the browser
+versions in it can be older than the current Chrome and Firefox releases. When
+the version matters for the site you are testing, set your own user-agent as
+shown below.
 
 The user-agent is selected **once** at session creation and stays consistent for
 the entire session. This is important - changing user-agent mid-session is a
 detection signal.
 
+The adapters apply it in different ways. The Puppeteer adapter calls
+`page.setUserAgent()`. In SDK 1.0.1, the Playwright adapter overrides
+`navigator.userAgent` on the first page with `page.evaluate()`, which changes
+what scripts on that document read, not the `User-Agent` header the browser
+sends.
+
+### Set Your Own User-Agent
+
 If you provide an explicit `userAgent` in the session config, it takes priority
-over randomization.
+over randomization:
+
+```typescript
+const session = await client.sessions.create({
+    adapter: 'puppeteer',
+    userAgent: '<your user-agent string>',
+    stealthConfig: {
+        randomizeUserAgent: true,   // leave on: the adapter then applies your userAgent
+    },
+    lambdatestOptions: { ... }
+});
+```
+
+Keep `stealthConfig` in the call and leave `randomizeUserAgent` on. The Puppeteer
+and Playwright adapters apply a user-agent only as part of stealth, so with
+`randomizeUserAgent: false`, or with no `stealthConfig`, they leave the browser's
+own user-agent in place.
 
 
 ## Viewport Randomization

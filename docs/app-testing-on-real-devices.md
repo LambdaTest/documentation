@@ -82,7 +82,7 @@ For the basics, see our guide on [how to test on real devices](https://www.testm
 
 :::info Plan requirement
 
-Real devices are not part of the free plan or the Virtual Live plan. Manual app testing on real devices needs the Real Device Plus Live plan or an Enterprise plan. See [pricing](https://www.testmuai.com/pricing/) for the current plans.
+The free plan includes 5 live sessions on real devices every month, each up to 2 minutes, with no credit card required. For longer sessions, use the Real Device Plus Live plan or an Enterprise plan. Real devices are not part of the Virtual Live plan. See [pricing](https://www.testmuai.com/pricing/) for the current plans.
 
 :::
 
@@ -180,3 +180,7 @@ desired_caps = {
 - Generate a capabilities set for any device and OS with the [Capabilities Generator](https://www.testmuai.com/capabilities-generator/). For every supported key, see [Appium automation capabilities](/support/docs/desired-capabilities-in-appium/), and for the full test that uses these capabilities, see how to [run your first Appium test](/support/docs/getting-started-with-appium-testing/).
 :::
 
+## Related guides
+
+- [App Manager on real devices](/support/docs/app-manager/): keep several versions of your app and pick one for a session.
+- [Contacts on real devices](/support/docs/contacts-on-real-devices/): test how your app reads and saves contacts with sample contact data.

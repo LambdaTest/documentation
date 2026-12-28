@@ -256,7 +256,7 @@ Upload a publicly hosted app with the `url` field for either a real or virtual d
 
 </Tabs>
 
-- Response of above cURL will be a **JSON** object containing the `App URL` of the format - ``lt://APP123456789123456789``
+- The response is a **JSON** object. The app URL is in the `app_url` field, in the format `lt://APP123456789123456789`.
 
 :::warning note
 The upload time of your application can range from a few seconds to a minute, depending on the size of your application. Therefore, do not interrupt the cURL command request until you receive the response.
@@ -274,7 +274,7 @@ If you set a `custom_id` when you upload an app, you can use it in your test in 
 </CodeBlock>
 </div>
 
-**Step 2: Read the app URL from the response.** The upload response is a **JSON** object. The app URL is returned in the `app_url` field, in the format `lt://APP123456789123456789`. {/* TODO(PM): confirm the exact name of the response field. */}
+**Step 2: Read the app URL from the response.** The upload response is a **JSON** object. The app URL is returned in the `app_url` field, in the format `lt://APP123456789123456789`.
 
 **Step 3: Use the `custom_id` in your test.** Set the `app` capability to your `custom_id` instead of the app URL.
 

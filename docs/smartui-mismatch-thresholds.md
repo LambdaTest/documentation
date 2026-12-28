@@ -134,6 +134,10 @@ When running visual regression tests, not every pixel-level difference is a real
 
 Screenshots with a mismatch percentage **between** the approval and rejection thresholds will require **manual review** by an approver.
 
+### How the mismatch percentage is calculated
+
+The mismatch percentage is the number of changed pixels divided by the total number of pixels in the image, multiplied by 100. It is calculated after the project's ignore settings are applied: pixels skipped by Ignore Antialiasing, Smart Ignore or an ignore region do not count as changed, but they normally still count in the total.
+
 :::info Example
 If you set `approvalThreshold: 2` and `rejectionThreshold: 5`:
 - A screenshot with **1.5%** mismatch is **auto-approved**.

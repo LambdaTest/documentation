@@ -146,6 +146,8 @@ You can directly create .ipa files using various export methods (**Ad Hoc, Enter
 
 You can use the generated .ipa file for testing on the **<BrandName />** Platform.
 
+If Xcode Cloud archives your app, use the Development export (`CI_DEVELOPMENT_SIGNED_APP_PATH`) or the Ad Hoc export (`CI_AD_HOC_SIGNED_APP_PATH`), not the App Store one. See [how to send an Xcode Cloud archive to real iPhones](https://www.testmuai.com/blog/xcode-cloud/).
+
 ### Method 2: Using .app Bundles
 
 **Step 1:** Open your app project in Xcode.
@@ -188,6 +190,8 @@ Follow the below mentioned steps to create your Test package:
 This allow you to transform the generated **.app** bundle into an **.ipa** file, suitable for iOS app distribution.
 
 You can also run Step 3 from the command line with `xcodebuild build-for-testing`, or let an AI coding agent run it through [XcodeBuildMCP](https://www.testmuai.com/blog/xcodebuildmcp/).
+
+[Build both .ipa files with xcodebuild](https://www.testmuai.com/blog/xcodebuild/) if you want to package the app and the test runner from the terminal or a CI job.
 
 ## Step 3: Aligning iOS Deployment Target for XCUITest Testing.
 

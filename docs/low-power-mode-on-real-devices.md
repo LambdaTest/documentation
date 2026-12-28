@@ -100,6 +100,8 @@ To unlock this feature, purchase or upgrade to the required [plan](https://www.t
 - Test network-dependent flows under battery-saver network restrictions.
 - Reproduce real user battery-saving conditions without having to drain a physical device first.
 
+For the test cases to run in each of these flows, see the [Low Power Mode test checklist](https://www.testmuai.com/blog/low-power-mode-testing/).
+
 ## Supported Devices
 
 | Platform                        | Supported Devices                          |

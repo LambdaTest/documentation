@@ -454,6 +454,8 @@ Once you have run your tests, you can view the test execution along with logs. Y
 
 <img loading="lazy" src={require('../assets/images/xcui/xcui-test.jpeg').default} alt="Image" width="521" height="268" className="doc_img"/>
 
+To check results from a script or CI job, call the API that [returns the status of each test in a build](/support/docs/app-testing-apis/#fetching-per-test-session-details-of-a-build).
+
 ## Build Request Capabilities
 
 The build request body takes the capabilities below. The values in the commands above are examples: replace them with your own.

@@ -41,7 +41,7 @@ The <BrandName /> Accessibility Toolkit is installed. See [Install Toolkit](/sup
 
 ## What the test checks
 
-All rules map to WCAG 4.1.2 (A).
+All rules map to WCAG 4.1.2 (A). They check the role, name and state that each control exposes to assistive technology. To see what a screen reader gets for a control yourself, [inspect the accessibility tree](https://www.testmuai.com/blog/accessibility-tree/).
 
 | Rule | Severity |
 |---|---|

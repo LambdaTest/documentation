@@ -176,6 +176,8 @@ await browser.execute("lambda-install-app", {
 
 You can uninstall apps during the execution of an automation test using the command `lambda-uninstall-app` followed by the app's package name (for Android apps) or bundle ID (for iOS apps).
 
+To remove an Android app from the command line instead, and to choose whether its data is kept, see [how adb uninstall works](https://www.testmuai.com/blog/adb-uninstall/).
+
 **Python example:**
 
 <VerifiedTag value="Verified" />

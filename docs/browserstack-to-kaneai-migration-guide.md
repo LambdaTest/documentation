@@ -202,7 +202,7 @@ To export every test, use the shell script on BrowserStack's **Bulk export tests
 These guides cover the changes for each framework:
 
 - **Selenium:** [How to migrate from BrowserStack to <BrandName />](/support/docs/browserstack-to-testmu-migration-guide/) covers credentials, the hub URL and capabilities.
-- **Appium:** [Migrate Appium Tests](/support/docs/migrate-appium-tests-from-browserstack-and-saucelabs/) covers authentication, the hub URL and desired capabilities.
+- **Appium:** [Migrate Appium Tests](/support/docs/migrate-appium-tests-from-browserstack-and-saucelabs/) covers authentication, the hub URL and desired capabilities. For App Automate suites, [How to Migrate Appium Tests From BrowserStack App Automate to <BrandName />](https://www.testmuai.com/blog/migrate-browserstack-app-automate-appium/) walks through the move step by step.
 - **Playwright:** [How to Migrate Existing Playwright Tests to <BrandName />](/support/docs/migrate-existing-playwright-tests/) shows how to connect Playwright to the <BrandName /> CDP endpoint.
 - **Capability names:** the [<BrandName /> Capability Map](/support/docs/testmu-capability-map/) shows BrowserStack and <BrandName /> capabilities side by side.
 
