@@ -489,6 +489,8 @@ Visit <BrandName /> Web Automation dashboard to view your test execution result.
 
 <img loading="lazy" className="doc_img" src={require('../assets/images/browserstack-lambdatest-migration/lambdatest-safar-execution.png').default} alt="TestMu AI text validation result" width="1024" height="667" />
 
+Teams that want the BrowserStack move done for them can hand it to [outsourced QA engineers who migrate your suite](https://www.testmuai.com/qa-outsourcing-services/#existing-tests).
+
 
 
 

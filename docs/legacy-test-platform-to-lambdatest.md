@@ -139,6 +139,8 @@ Legacy test execution platforms present various challenges including limited bro
 
 In this guide,  we will look at how to migrate from legacy test execution platform to <BrandName />.
 
+If you'd rather have <BrandName /> engineers move a large suite off your in-house grid and keep testing with your team afterwards, see [QA outsourcing with your existing tests](https://www.testmuai.com/qa-outsourcing-services/#existing-tests).
+
 
 <!-- ## Why <BrandName />?
 ---
