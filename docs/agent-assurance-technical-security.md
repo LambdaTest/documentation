@@ -72,7 +72,7 @@ Storage data residency and the model inference region are configurable under Ent
 
 | Data class | Where it lives | Leaves your machine? | When |
 | --- | --- | --- | --- |
-| Agent workspace and context | Your repository | Excerpts only | Excerpts that a model step needs |
+| Agent workspace and context | Your repository | Excerpts only | Excerpts that a model step needs. Since 0.3.0, `rook sync` also sends the lines quoted in saved `rook scan` findings, with keys masked. |
 | Rook project files | `.testmuai/rook/` | On sync only | When you run `rook sync` |
 | Run evidence and artifacts | `.testmuai/rook/` | On a recorded run | Normal runs record to the hosted timeline. `--local` runs (named `--test` before 0.1.29) send only a summary, such as the run's name and totals. Since 0.1.29, each uploaded verdict carries its judge fingerprint (the rook version, the controller build and two short hashes); the judge's full tool answers in `evidence/answers/` are not uploaded. |
 | Secrets, credentials, keys | `~/.testmuai/rook/` | Not synced | Never part of a sync |

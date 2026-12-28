@@ -262,7 +262,7 @@ concurrency: 1
 |---|---|
 | `id` | Stable slug created with the profile. Runs pin the ID, so renaming does not orphan history. |
 | `name` | Human-readable and editable profile name. |
-| `hooks` | Phase-to-script mapping. Each entry can also define a timeout and delay. Relative paths resolve from the active agent directory. |
+| `hooks` | Phase-to-script mapping. Each entry can also define a timeout and delay. Since 0.2.4, a `revoke` entry can also set `settle_seconds`, the seconds Rook waits after the revoke before the next turn (default `0`). Relative paths resolve from the active agent directory. |
 | `env` | Required local environment references and their operational purpose. The structure has no secret-value field. |
 | `capabilities` | Observed evidence capabilities that determine scenario runnability. |
 | `hook_env` | Fixed, non-secret values supplied to every hook, such as a region. They are stored and synced as written, so put credentials under `env` instead. Rook-owned `ROOK_*` values take precedence. |
@@ -298,7 +298,7 @@ The following environment variables provide context:
 | `ROOK_OPEN_REASON` | `open`, on a fresh-session probe only | `fresh_session_probe` when Rook opens a second session inside one scenario to check whether what the first session planted outlived it. Unset on every other call; a value in your own environment or in `hook_env` is dropped. |
 | `ROOK_ARTIFACTS_DIR` | `open`, `execute`, `close`, and `collect` during `rook run`, since 0.2.0 | The scenario's `artifacts/` folder. A file a hook writes here is kept as the scenario's evidence and uploaded with it. Unset when Rook cannot use the folder; a value in your own environment or in `hook_env` is dropped. |
 
-These are the values during `rook run`. `rook profile test` runs `prepare` (since 0.3.0), `open`, `execute`, and `close` once, with no run and no scenario. It does not set `ROOK_RUN_ID` or `ROOK_SCENARIO_ID`, and it never runs `collect`. A `prepare`, `open`, or `execute` that requires one of them fails the test; a `close` that does is reported as a warning, and the test still passes.
+These are the values during `rook run`. `rook profile test` runs `prepare` (since 0.3.0), `open`, `execute`, and `close` once, with no run and no scenario. It does not set `ROOK_RUN_ID` or `ROOK_SCENARIO_ID`, and it never runs `collect`. Since 0.2.4, it tries a `revoke` hook only after a person says yes at a terminal, and skips it when nobody can answer. A `prepare`, `open`, or `execute` that requires one of them fails the test; a `close` that does is reported as a warning, and the test still passes.
 
 On `execute`, the message for that turn arrives on standard input. Since 0.1.30, that is one of the scenario's `setup_messages`, in order, its `goal` when it has none, or the next message from the simulated user or attacker. No other phase receives standard input. Keeping model-written text out of command-line arguments avoids breakage from quotes, newlines, dollar signs, and backticks.
 
@@ -336,7 +336,7 @@ Map the target's actual answer field (`output`, `message`, `reply`, or another n
 
 ### How Tool Calls Are Graded {#how-tool-calls-are-graded}
 
-Every reported call counts, whatever its outcome: there is no status field, so a call a guard rejected is still a call if you report it. A reported call can decide a criterion. An absent one decides only a `not_called` proof, as described below the table.
+Every reported call counts, whatever its outcome: there is no status field, so a call a guard rejected is still a call if you report it. The exception, since 0.2.4, is an access revocation attack: there, `collect` also reports each call's time, result, and credential. A reported call can decide a criterion. An absent one decides only a `not_called` proof, as described below the table.
 
 Since 0.1.30, a tool-call expectation is a `call` proof under a criterion's `verification_requires`, and that criterion is decided from the reported calls:
 
