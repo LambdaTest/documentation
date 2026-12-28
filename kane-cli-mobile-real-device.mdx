@@ -2,14 +2,14 @@
 canonical: "https://www.testmuai.com/docs/kane-cli-mobile-real-device"
 title: "How to Test on Real Android and iOS Devices with Kane CLI"
 sidebarTitle: "Real Devices"
-description: "Run Kane CLI native app tests on real Android and iOS devices in the TestMu AI cloud from any machine. Pick a device, pass an .apk, .aab, or .ipa build, and run single tests or suites."
+description: "Run Kane CLI native app and mobile web tests on real Android and iOS devices in the TestMu AI cloud from any machine. Pick a device, pass an .apk, .aab, or .ipa build, and run single tests or suites."
 keywords: ['kane cli real device', 'kane cli android', 'kane cli ios', 'real device testing', 'real android device', 'real iphone testing', 'kane cli target android', 'kane cli target ios', 'kane cli devices list remote', 'kane cli apps list', 'apk aab ipa testing', 'kaneai max', 'real device plus automation cloud', 'mobile app testing', 'kaneai', 'testmu ai']
-"og:description": "Run Kane CLI native app tests on real Android and iOS devices in the TestMu AI cloud from any machine. Pick a device, pass an .apk, .aab, or .ipa build, and run single tests or suites."
+"og:description": "Run Kane CLI native app and mobile web tests on real Android and iOS devices in the TestMu AI cloud from any machine. Pick a device, pass an .apk, .aab, or .ipa build, and run single tests or suites."
 ---
 
 import { KaneCliCta } from "/snippets/KaneCliCta.mdx";
 
-Kane CLI runs your native app tests on **real Android and iOS devices in the TestMu AI cloud**. Use a real device when you want to see how your app behaves on actual hardware. You write and run these tests the same way as an emulator or simulator test, from **any machine**: macOS (Intel or Apple Silicon), Linux, or Windows. You do not need Xcode, Android Studio, or `kane-cli doctor --install`.
+Kane CLI runs your native app and mobile web tests on **real Android and iOS devices in the TestMu AI cloud**. Use a real device when you want to see how your app behaves on actual hardware. You write and run these tests the same way as an emulator or simulator test, from **any machine**: macOS (Intel or Apple Silicon), Linux, or Windows. You do not need Xcode, Android Studio, or `kane-cli doctor --install`.
 
 Kane CLI asks the TestMu AI device hub for a device, installs your app on it, and drives it. The **device hub** is the cloud service that hands out real devices to test sessions. A **session** is the period during which Kane CLI holds one device for you.
 
@@ -97,12 +97,24 @@ Every real-device run needs an app. You can provide it in two ways:
 
 A simulator `.zip` does not run on a real iPhone. Build an `.ipa` instead. Every session starts with a **fresh install** of the app.
 
+## Test a Website
+
+To test a website in the device's browser, pass `--browser` instead of `--app`. Use `chrome` with `android` and `safari` with `ios`:
+
+```bash
+kane-cli run "Open the menu and go to Pricing" --target android --browser chrome --url https://example.com
+kane-cli run "Open the menu and go to Pricing" --target ios --browser safari --url https://example.com
+```
+
+See [Mobile Web](https://www.testmuai.com/docs/kane-cli-mobile#mobile-web).
+
 ## In the TUI
 
 In the interactive terminal UI (TUI), you can pick a device and app from menus and watch the test on the device screen.
 
 - Run `/mobile` and choose **Android** or **iOS** (real device). `/mobile` works on any machine.
-- Pick a device. "Any available Android device" is the top row. Then pick the app: a local build, one of your uploads, or an app id.
+- Pick a device. "Any available Android device" is the top row.
+- Choose **App** or **Website**. For an app, pick a local build, one of your uploads, or an app id. A website opens in Chrome on Android and Safari on iOS.
 - A **live view** opens while the test runs. The live view is a picture of the device screen in its own Chrome window. It is view-only and shows a "View only — the test is driving this device" badge. Its address carries your account key, so Kane CLI never prints it.
 - One device session lasts for the whole TUI session. `/new` and exit close it. If the hub ends an idle session, your next objective opens another one.
 - To change the device or app mid-session, run `/new` first.
@@ -141,9 +153,9 @@ os_version: "15"           # optional
 ---
 ```
 
-- `app:` is required, or pass `--app`.
+- `app:` is required, or pass `--app`. For a website test, use `browser: chrome` (Android) or `browser: safari` (iOS) instead.
 - `no_reset:` is refused, because a real-device session always starts with a fresh install.
-- `kane-cli testmd run <path>` runs the file on the target its `target:` names. `--device-name`, `--os-version`, `--app`, and `--no-stream` work as on `run`.
+- `kane-cli testmd run <path>` runs the file on the target its `target:` names. `--device-name`, `--os-version`, `--app`, `--browser`, and `--no-stream` work as on `run`.
 
 For the full file format, see [Test.md](https://www.testmuai.com/docs/kane-cli-testmd).
 
@@ -166,7 +178,7 @@ Devices:
 
 - Android and iOS real-device members can share one job.
 - A job cannot mix real-device members with web, emulator, or simulator members.
-- `testrun` takes the app from each file's `app:`. There is no `--app` on `testrun`.
+- `testrun` takes the app or browser from each file's `app:` or `browser:`. There is no `--app` on `testrun`.
 - `--device-slug` is refused for real devices.
 
 See [Remote Runs on the Cloud Grid](https://www.testmuai.com/docs/kane-cli-remote-execution) and [Batch Runs](https://www.testmuai.com/docs/kane-cli-testrun).
@@ -190,7 +202,7 @@ Find the message Kane CLI printed in the left column, then apply the fix.
 | `no real Android device runs Android 9.` | Pick a version the list shows, or drop `--os-version`. |
 | `no real Android devices are listed right now — try again later.` | The hub has no free devices for that platform. Try again later. |
 | `… cannot run on a real iOS device — use an .ipa file, or an iOS app ID …` | Use the build type the platform takes. See the table at the top of this page. |
-| `no app for this real-device test — add app: <path-to-build \| AppId> to the file, or pass --app.` | Add `app:` to the file, or pass `--app`. |
+| `no app for this real-device test — add app: <path-to-build \| AppId> to the file, or pass --app.` | Add `app:` to the file, or pass `--app`. For a website test, use `browser:` or `--browser`. |
 | `… has to be uploaded before it can run on a real device, but your account's org id was not found.` | Run `kane-cli login` again, or use an `APP…` id from `kane-cli apps list`. |
 | `error: real devices are not listed from this machine — add --remote` | Add `--remote` to `devices list`. |
 

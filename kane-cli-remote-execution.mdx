@@ -159,7 +159,7 @@ If Kane CLI cannot read the device list, it dispatches the job anyway with a `re
 
 Before you dispatch a real-device suite, check these rules:
 
-- **Every member needs an `app:`** in its file: `.apk` or `.aab` for Android, `.ipa` for iOS, or an `APP…` id. Without one, the run stops with `mobile_app_required`. `testrun` has no `--app` flag.
+- **Every member needs an `app:`** in its file: `.apk` or `.aab` for Android, `.ipa` for iOS, or an `APP…` id. A [Mobile Web](https://www.testmuai.com/docs/kane-cli-mobile#mobile-web) test sets `browser:` instead. Without either, the run stops with `mobile_app_required`. `testrun` has no `--app` flag.
 - **`--device-slug` is refused** for real devices.
 - **Adaptive heal is off** on real devices, so a failed replay step fails the test.
 
@@ -189,7 +189,7 @@ Each remote run is one HyperExecute job, and a job provides **one kind of runtim
 | `mobile_os_version_split` | Emulator tests asking for different Android versions | One run per version, or `--os-version` to force one |
 | `mobile_pool_split` | Simulator tests whose iOS versions need different HyperExecute pools | One run per pool, or `--os-version` to force one |
 | `mobile_remote_unsupported` | A device target the grid cannot provide | Run it on your own machine, or deselect it |
-| `mobile_app_required` | A real-device test has no `app:` | Add `app: <path-to-build \| AppId>` to the file |
+| `mobile_app_required` | A real-device test has no `app:` or `browser:` | Add `app: <path-to-build \| AppId>` to the file, or `browser:` for a website test |
 | `mobile_app_missing` | A device test names a local build that is not on this machine | Fix the path, or use an `APP…` id |
 | `mobile_app_not_uploadable` | The build is not one the cloud takes for that target | `.apk` for emulator, a `.zip` of the `.app` for simulator, `.apk` or `.aab` for android, `.ipa` for ios, or an `APP…` id |
 | `mobile_app_upload_failed` | Uploading the build from your machine failed | Fix the upload (network, auth), or use an `APP…` id |

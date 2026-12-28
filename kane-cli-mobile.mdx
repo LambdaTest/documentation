@@ -2,14 +2,14 @@
 canonical: "https://www.testmuai.com/docs/kane-cli-mobile"
 title: "How to Test Mobile Apps with Kane CLI"
 sidebarTitle: "Overview"
-description: "Run Kane CLI tests on mobile virtual devices, locally on macOS Apple Silicon or on the cloud grid from any machine. Set up the iOS Simulator or the Android Emulator and drive a native app."
-keywords: ['kane cli mobile', 'kane cli emulator', 'kane cli simulator', 'kane cli ios simulator', 'kane cli android emulator', 'mobile app testing', 'android emulator testing', 'ios simulator testing', 'ios simulator setup', 'android emulator setup', 'xcode simctl', 'arm64-v8a system image', 'avdmanager', 'kane cli doctor', 'kane cli devices list', 'kane cli testrun remote', 'hyperexecute mobile', 'kaneai', 'testmu ai']
-"og:description": "Run Kane CLI tests on mobile virtual devices, locally on macOS Apple Silicon or on the cloud grid from any machine. Set up the iOS Simulator or the Android Emulator and drive a native app."
+description: "Run Kane CLI tests on mobile virtual devices, locally on macOS Apple Silicon or on the cloud grid from any machine. Set up the iOS Simulator or the Android Emulator and test a native app or a website in the device's browser."
+keywords: ['kane cli mobile', 'mobile web testing', 'safari ios testing', 'chrome android testing', 'kane cli emulator', 'kane cli simulator', 'kane cli ios simulator', 'kane cli android emulator', 'mobile app testing', 'android emulator testing', 'ios simulator testing', 'ios simulator setup', 'android emulator setup', 'xcode simctl', 'arm64-v8a system image', 'avdmanager', 'kane cli doctor', 'kane cli devices list', 'kane cli testrun remote', 'hyperexecute mobile', 'kaneai', 'testmu ai']
+"og:description": "Run Kane CLI tests on mobile virtual devices, locally on macOS Apple Silicon or on the cloud grid from any machine. Set up the iOS Simulator or the Android Emulator and test a native app or a website in the device's browser."
 ---
 
 import { KaneCliCta } from "/snippets/KaneCliCta.mdx";
 
-Kane CLI runs tests on **real Android and iOS devices** in the TestMu AI cloud, and on mobile virtual devices: Apple's **iOS Simulator** and Google's **Android Emulator**. You write and run mobile tests the same way as browser tests. The difference is that a mobile test runs against an **app you provide** on a device instead of a browser.
+Kane CLI runs tests on **real Android and iOS devices** in the TestMu AI cloud, and on mobile virtual devices: Apple's **iOS Simulator** and Google's **Android Emulator**. You write and run mobile tests the same way as desktop browser tests. A mobile test runs on a device, against an **app you provide** or a **website in the device's own browser**.
 
 The device can run in one of three places:
 
@@ -27,11 +27,9 @@ The device can run in one of three places:
 
 **Native app testing.** A mobile test drives an installed app. Pass a build, or the app id of an earlier upload, with `--app`. Kane CLI installs the app on the device and runs your objective against it. WebViews inside the app are supported.
 
-<Warning>
-Mobile runs target a native app. Pointing a mobile run at a website or mobile web page is not supported.
-</Warning>
+**Mobile web testing.** A mobile test can also open a website in the device's browser: Chrome on Android, Safari on iOS. Name the browser with `--browser` instead of passing an app. See [Mobile Web](#mobile-web).
 
-**Four mobile targets.** `emulator` is a virtual Android device and `simulator` is a virtual iOS device, both on your Mac. `android` and `ios` are real devices in the TestMu AI cloud. The default target is **desktop**, the browser, so web runs need no `--target` flag.
+**Four mobile targets.** `emulator` is a virtual Android device and `simulator` is a virtual iOS device, both on your Mac. `android` and `ios` are real devices in the TestMu AI cloud. The default target is **desktop**, the browser, so desktop web runs need no `--target` flag.
 
 | | `emulator` / `simulator` | `android` / `ios` |
 |---|---|---|
@@ -39,6 +37,7 @@ Mobile runs target a native app. Pointing a mobile run at a website or mobile we
 | Host | macOS on Apple Silicon (any machine with `--remote`) | Any machine |
 | Setup | Xcode / Android Studio + `kane-cli doctor --install` | `kane-cli login` |
 | Builds | `.apk` (Android), `.zip` of the `.app` (iOS) | `.apk` / `.aab` (Android), `.ipa` (iOS) |
+| Browser (mobile web) | `chrome` (Android), `safari` (iOS) | `chrome` (Android), `safari` (iOS) |
 | Device choice | `--device-name` **and** `--os-version` | Either one alone, or neither (the TestMu AI device hub picks) |
 | Adaptive heal on replay | Yes | No |
 | Live view | The simulator or emulator window | A view-only Chrome window |
@@ -259,6 +258,56 @@ In the interactive TUI, the first run offers a choice of Desktop, Emulator, or S
 
 For the full flag list, see the [CLI Reference](https://www.testmuai.com/docs/kane-cli-cli-reference#kane-cli-run) and [Mobile Runs](https://www.testmuai.com/docs/kane-cli-modes#mobile-runs). To save a default target, device, and app instead of passing flags every time, see [Configuration](https://www.testmuai.com/docs/kane-cli-configuration#mobile-target). To set the target, app, and device inside a test file, see [Test.md](https://www.testmuai.com/docs/kane-cli-testmd#mobile-target). To run a folder of mobile tests, see [Batch Runs](https://www.testmuai.com/docs/kane-cli-testrun#mobile-members).
 
+## Mobile Web
+
+To test a website the way a phone shows it, name the browser instead of an app:
+
+<Tabs>
+  <Tab title="Chrome on Android">
+
+```bash
+# Android Emulator
+kane-cli run "Open the menu and go to Pricing" --target emulator --browser chrome --url https://example.com
+
+# Real Android device
+kane-cli run "Open the menu and go to Pricing" --target android --browser chrome --url https://example.com
+```
+
+  </Tab>
+  <Tab title="Safari on iOS">
+
+```bash
+# iOS Simulator
+kane-cli run "Open the menu and go to Pricing" --target simulator --browser safari --url https://example.com
+
+# Real iOS device
+kane-cli run "Open the menu and go to Pricing" --target ios --browser safari --url https://example.com
+```
+
+  </Tab>
+</Tabs>
+
+- **The browser follows the platform.** Use `chrome` with `emulator` and `android`, and `safari` with `simulator` and `ios`. Kane CLI refuses any other pair before the run starts.
+- **A run opens an app or a browser, not both.** Kane CLI refuses `--app` together with `--browser`.
+- **The start page** comes from `--url`, then your default URL, as on desktop. You can also name the site in the objective.
+- **Nothing is installed.** The run uses the browser already on the device, so you don't pass a build. An emulator needs an image with Chrome. An image with Google Play has it.
+- **In the TUI**, run `/mobile` and choose **Website**.
+- **JavaScript steps** run on desktop web only, not on a mobile target.
+
+To save the browser as your default, run `kane-cli config set-browser chrome` (or `safari`) after `kane-cli config set-target`. It replaces a saved app.
+
+In a [`_test.md`](https://www.testmuai.com/docs/kane-cli-testmd#mobile-target), use `browser:` instead of `app:`:
+
+```yaml
+---
+target: android
+browser: chrome
+url: https://example.com
+---
+```
+
+Run these tests with `testmd run` or `testrun run`, on your machine or with `--remote`, like any other mobile test.
+
 ## Running a Mobile Suite on the Cloud Grid
 
 You can skip the local setup entirely. `kane-cli testrun run --remote` sends your mobile `_test.md` files to TestMu AI HyperExecute. HyperExecute boots a virtual device on a macOS host, installs the app, runs the suite, and returns the recordings and evidence pack to your project. Anyone on the team can write and run mobile tests this way, from any operating system.
@@ -292,6 +341,7 @@ The result summary records the **device** in the run environment, such as the de
 | iOS | “No iOS simulator found” when picking a device | No simulator device exists yet | Add one in **Xcode → Window → Devices and Simulators**, then reopen the list |
 | Android | Emulator boots extremely slowly or hangs | An x86 or x86_64 image on Apple Silicon | Recreate the AVD from an `arm64-v8a` system image |
 | Android | `doctor` cannot find the emulator, or "No Android emulator found" when picking a device | SDK in a non-default location, or no AVD created yet | Set `ANDROID_HOME`, and create an AVD in **Android Studio → Device Manager** |
+| Android | `Chrome is not installed (or is disabled) on …` | The AVD's image has no Chrome, or Chrome is disabled | Create the AVD from an image with Google Play, or install Chrome on the emulator |
 | Android | Prompts to install Intel HAXM | Following an Intel Mac guide | Not needed on Apple Silicon. It uses the built-in Hypervisor.framework, so skip HAXM |
 
 ## Next Steps
