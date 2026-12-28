@@ -73,9 +73,12 @@ Every field in `tui-config.json`:
 | `fast_agent` | boolean | `false` | Use the faster agent for web runs on this machine (kane-cli 0.10.23+). See [Fast agent](#fast-agent). | `kane-cli config set-fast-agent <on\|off>` |
 | `test_inbox` | boolean | `false` | Let runs use real `{{inbox.<name>}}` email addresses and read their email (kane-cli 0.10.20+). See [Test Inbox](https://www.testmuai.com/docs/kane-cli-test-inbox). | `kane-cli config set-test-inbox <on\|off>` |
 | `assertion_failure_mode` | `"stop"` \| `"continue"` | `"stop"` | What a failed assertion does while authoring. `stop` ends the run there. `continue` keeps the check failed and runs the remaining steps. Replay always stops at the first failure. | `kane-cli config set-assertion-failure-mode <stop\|continue>`, or per-run `--assertion-failure-mode` |
-| `code_export.enabled` | boolean | `true` | Whether to generate a code export after the upload pipeline completes (requires a Test Manager upload). | TUI menu, or per-run `--code-export` flag |
-| `code_export.language` | `"python"` \| `"javascript"` | `"python"` | Output language for generated code. Accepts `python` or `javascript`. | Per-run `--code-language <lang>` |
-| `code_export.skip_validation` | boolean | `true` | Skip the worker-side validation step that runs after code is generated. | TUI menu, or per-run `--skip-code-validation` / `--no-skip-code-validation` |
+| `var_env` | string \| null | `null` | The Test Manager environment that `testmd run` and `testrun run` use by default *(0.11.0)*. `kane-cli run` ignores it. See [Environments](https://www.testmuai.com/docs/kane-cli-test-data#environments). | `kane-cli config set-var-env <name\|none>`, or per-run `--var-env` |
+| `max_local_browsers` | number | `3` | How many Chrome windows [Fullscreen](https://www.testmuai.com/docs/kane-cli-fullscreen#how-many-browsers-at-once) opens at once on this machine, 1 to 9 *(0.11.0)*. | `kane-cli config set-max-local-browsers <n>` |
+| `hints_enabled` | boolean | `true` | Show Kane CLI's tips *(0.11.0)*. | `kane-cli config set-hints <on\|off>` |
+| `code_export.enabled` | boolean | `true` | Whether to generate a code export after the upload pipeline completes (requires a Test Manager upload). | TUI menu, `kane-cli config set-code-export <on\|off>` *(0.11.0)*, or per-run `--code-export` flag |
+| `code_export.language` | `"python"` \| `"javascript"` | `"python"` | Output language for generated code. Accepts `python` or `javascript`. | `kane-cli config set-code-export-language <python\|javascript>` *(0.11.0)*, or per-run `--code-language <lang>` |
+| `code_export.skip_validation` | boolean | `true` | Skip the worker-side validation step that runs after code is generated. | TUI menu, `kane-cli config set-code-export-validate <on\|off>` *(0.11.0)*, or per-run `--skip-code-validation` / `--no-skip-code-validation` |
 
 ---
 
@@ -124,6 +127,8 @@ You can also set a project ID directly without the picker:
 ```bash
 kane-cli config project <project-id>
 ```
+
+From 0.11.0, the project's exact name works too: `kane-cli config project "Checkout revamp"`.
 
 In a non-interactive shell (CI, pipes), pass an explicit `<project-id>`. To discover the right ID first, use `kane-cli projects list` (see [Test Manager Integration](https://www.testmuai.com/docs/kane-cli-tms-integration)).
 
@@ -187,6 +192,9 @@ kane-cli config set-app ./builds/app-debug.apk
 - **`device_name`** and **`os_version`**: the device a mobile run uses, named exactly as `kane-cli devices list --target <kind>` prints it. On an emulator or simulator, a name needs a version, and a version on its own matches any device on that version. On a real device, either one alone is enough. With neither, the device hub (the cloud service that hands out real devices) picks one. When these are unset, an interactive run asks once and saves your choice. Non-interactive runs need them set, either here or with `--device-name` and `--os-version`.
 - **`app`**: the app under test for a mobile run. Use a build path (emulator `.apk`, simulator `.zip`, android `.apk` or `.aab`, ios `.ipa`) or an uploaded app id, which is `APP` followed by six or more digits. Every mobile run requires an app. On the `desktop` target, the device settings and `app` are ignored.
 
+- **`set-device`** *(0.11.0)*: `kane-cli config set-device "Pixel 7" 14` saves the name and the version in one command. Set the target first. On a real device the version is optional.
+- **`set-no-reset`** *(0.11.0)*: `kane-cli config set-no-reset on|off` keeps an app's data between runs on an emulator or simulator.
+- **`set-appium-url`** *(0.11.0)*: `kane-cli config set-appium-url <url>|off` uses an Appium server that you run yourself instead of the one Kane CLI installs.
 - **Private devices** (real devices): `kane-cli config set-private-device on|off` and `set-device-udid <udid>` use your organization's [private devices](https://www.testmuai.com/docs/kane-cli-mobile-real-device#private-devices). `testrun run --remote` never reads these two, so pass the flags there.
 
 A run uses these settings as its defaults. To override any of them for a single run, pass `--target`, `--device-name`, `--os-version`, or `--app`. Setup steps and the full list of accepted app formats are in [Mobile Testing](https://www.testmuai.com/docs/kane-cli-mobile). These defaults describe *local* devices. A [`testrun run --remote`](https://www.testmuai.com/docs/kane-cli-remote-execution) run picks its device from the grid catalog with the same two flags (`--device-name` and `--os-version`).
@@ -235,8 +243,9 @@ In the TUI, use **Config → Fast Agent**. It is off by default while we keep im
 
 Code export turns a run into runnable code after a successful Test Manager upload. It supports Python and JavaScript, and it is on by default. A value saved in the `code_export` block of `tui-config.json` overrides the default.
 
-There is no `kane-cli config` subcommand for code export. Change it in one of these ways:
+Change it in one of these ways:
 
+- **The command line** *(0.11.0)*: `kane-cli config set-code-export on|off`, `set-code-export-language python|javascript`, and `set-code-export-validate on|off`.
 - **The TUI**: open the config menu, choose Code Export, and switch `enabled` and `skip_validation` on or off. The TUI saves the change to `tui-config.json`.
 - **Per-run flags** on `kane-cli run`:
   - `--code-export` to turn it on for this run only

@@ -11,9 +11,19 @@ import { KaneCliCta } from "/snippets/KaneCliCta.mdx";
 
 ## Commands
 
+### `kane-cli`
+
+*(0.11.0)* Open [Fullscreen](https://www.testmuai.com/docs/kane-cli-fullscreen), one conversation that writes, runs and explains your tests. It needs a terminal and takes no run flags.
+
+```bash
+kane-cli
+```
+
+---
+
 ### `kane-cli --tui`
 
-Launch the interactive TUI.
+Launch the classic interactive TUI.
 
 ```bash
 kane-cli --tui
@@ -78,6 +88,19 @@ On the `desktop` target, the device flags and `--app` are ignored. See [Mobile T
 
 ---
 
+### `kane-cli ask`
+
+*(0.11.0)* Send one message to Kane CLI's conversation and get one JSON object back, with the answer and the commands to run. It never starts a test by itself.
+
+```bash
+kane-cli ask "<message>" [--conversation <id>] [--project <id>] [--timeout <seconds>]
+kane-cli conversations list | show <id> | rename <id> <name> | delete <id>
+```
+
+See [kane-cli ask](https://www.testmuai.com/docs/kane-cli-ask) for the fields and exit codes. A person can have the same conversation in [Fullscreen](https://www.testmuai.com/docs/kane-cli-fullscreen).
+
+---
+
 ### `kane-cli doctor`
 
 Check the mobile tooling this machine needs for one target, `emulator` or `simulator`, and install the tooling Kane CLI manages for it. `--target` is required.
@@ -133,6 +156,8 @@ kane-cli testmd run <path> [options]
 | `--on-lock-conflict <mode>` | Policy when another user holds the lock: `readonly`, `fail`, or `wait` | None |
 | `--push` | Always commit at the end of the run | Off |
 | `--no-adaptive-heal` | Turn off adaptive healing after a replay failure | Healing enabled |
+| `--var-env <name>` | *(0.11.0)* The environment that fills `{{environment.name}}` and `{{secrets.env.name}}`. See [Environments](https://www.testmuai.com/docs/kane-cli-test-data#environments) | The file's `var_env:`, then the saved default |
+| `--geolocation <code>` | *(0.11.0)* Real devices: send traffic through a country or city, such as `DE` or `US/AL`. See [Running from another country](https://www.testmuai.com/docs/kane-cli-remote-execution#running-from-another-country) | None |
 | `--override-start-url <url>` | Open this address instead of the start URL the test recorded, for example a preview build. Later navigations and URL checks are not rewritten | None |
 | `--policy <file>` / `--policy-id <id>` | Judge the test's evidence pack against a [policy](https://www.testmuai.com/docs/kane-cli-policies). Repeatable | None |
 | `--author` | Re-author all authorable steps in place, keeping the test's existing identity, and commit a new version. Steps marked replay-only still replay | Off |
@@ -142,6 +167,32 @@ Adaptive healing is on by default. After a replay failure, the runner tries up t
 Before any step runs, kane-cli checks every `{{name}}` used by the authored steps. A name with no value prints a warning and the run continues. Replayed steps are not checked. Under `--agent`, wait for both the `test_md_done` event and the process exit.
 
 `kane-cli testmd export <path>` regenerates the code export from existing recordings and takes `--language` (`python` or `javascript`), not `--code-language`. See [Running test.md files](https://www.testmuai.com/docs/kane-cli-testmd-running) for the full flag reference and the other `testmd` subcommands (`list`, `status`, `delete`, `export`, `sync`).
+
+---
+
+### `kane-cli variables`, `var-env`, `params` and `datasets`
+
+*(0.11.0)* Manage and check the values your tests use, without editing files or opening a browser.
+
+```bash
+kane-cli variables list
+kane-cli variables set <name>=<value> [--local]
+kane-cli variables set <name> --secret           # asks for the value, or reads it from stdin
+kane-cli variables unset <name>
+kane-cli variables push
+kane-cli variables check [tests...]              # is every value the tests write there?
+
+kane-cli var-env list [environment]
+kane-cli var-env create <environment>
+kane-cli var-env set|unset|push|check <environment> ...
+
+kane-cli params list|set|unset|push|check        # ${name} parameters; never secret
+
+kane-cli datasets list [--search <text>] [--project <id>]
+kane-cli datasets show <dataset-id> [--version <id>] [--rows <n>]
+```
+
+See [Test Data](https://www.testmuai.com/docs/kane-cli-test-data) for what each one does and the exit codes.
 
 ---
 
@@ -173,6 +224,8 @@ Each path you pass must be a `_test.md` file. To select a directory of tests, us
 | `--device-name <name>` | Device for the suite's mobile members: as `kane-cli devices list` prints it locally, or a grid catalog device with `--remote` | Member's `device_name:` |
 | `--os-version <version>` | OS version for the mobile members (`14`, `17.5`). On its own, it matches any device on that version | Member's `os_version:` |
 | `--dataset-id <id>` / `--dataset-row <_id>` | The dataset row that fills every member's `${column}` parameters. Overrides each file's `dataset:` | Each file's `dataset:` |
+| `--var-env <name>` | *(0.11.0)* The environment for every member. See [Environments](https://www.testmuai.com/docs/kane-cli-test-data#environments) | Each file's `var_env:`, then the saved default |
+| `--geolocation <code>` | *(0.11.0)* Send traffic through a country or city: real devices anywhere, web members with `--remote`. See [Running from another country](https://www.testmuai.com/docs/kane-cli-remote-execution#running-from-another-country) | Off |
 | `--override-start-url <url>` | Every member opens this address instead of the start URL it recorded | None |
 | `--private-device` / `--udid <udid>` | Real-device members run on your organization's [private devices](https://www.testmuai.com/docs/kane-cli-mobile-real-device#private-devices) | Public devices |
 | `--author` | Write every member's steps again, on its existing test case | Off |
@@ -398,6 +451,18 @@ kane-cli config set-private-device <on|off>            # Real devices: use your 
 kane-cli config set-device-udid <udid>                 # The private device to use; "" means any
 kane-cli config set-network-ws <on|off>                # Experimental WebSocket capture (default off)
 kane-cli config set-network-sse <on|off>               # Experimental SSE capture, Chromium-only (default off)
+
+# From 0.11.0
+kane-cli config set-var-env <name|none>                # Default environment for testmd run and testrun run
+kane-cli config set-device "<name>" <os>               # Default mobile device and OS version in one command
+kane-cli config set-no-reset <on|off>                  # Keep an app's data between runs (emulator, simulator)
+kane-cli config set-appium-url <url|off>               # Use your own Appium server
+kane-cli config set-max-local-browsers <1-9>           # Browsers fullscreen opens at once (default 3)
+kane-cli config set-hints <on|off>                     # Kane CLI's tips (default on)
+kane-cli config set-frame-stream <on|off>              # Real devices: faster screenshots from the live video
+kane-cli config set-code-export <on|off>               # Code export after an upload (default on)
+kane-cli config set-code-export-language <python|javascript>
+kane-cli config set-code-export-validate <on|off>      # Validate the generated code
 ```
 
 <Note>
@@ -462,7 +527,7 @@ Under `--analyzer-only`, exit `0` means all conditions were judged, **not** that
 |------|---------|
 | `0` | Run passed (or the file had no steps) |
 | `1` | At least one non-optional step failed |
-| `2` | Error before or during the run: parse error, auth error, organisation mismatch, Chrome launch failure, invalid flag, lock conflict with `--on-lock-conflict fail` |
+| `2` | Error before or during the run: parse error, auth error, organisation mismatch, Chrome launch failure, invalid flag, a missing explicit value or environment *(0.11.0)*, lock conflict with `--on-lock-conflict fail` |
 | `3` | Cancelled (Ctrl+C confirmed) or timed out (including `--on-lock-conflict wait` timing out) |
 
 ### `kane-cli testrun run`
@@ -471,7 +536,7 @@ Under `--analyzer-only`, exit `0` means all conditions were judged, **not** that
 |------|---------|
 | `0` | All members passed |
 | `1` | At least one member failed or broke |
-| `2` | Usage error, invalid plan (preflight failures), or auth error. Nothing ran |
+| `2` | Usage error, invalid plan (preflight failures), a missing explicit value or environment *(0.11.0)*, or auth error. Nothing ran |
 | `3` | Cancelled (Ctrl-C) |
 
 With `--dry-run`, exit `0` means the plan is valid and exit `2` means the plan was refused.
@@ -549,9 +614,10 @@ For `generate` and the assurance commands, see [Generate workflow](https://www.t
 | `chrome_profile_path` | Empty (temporary per run) | `config chrome-profile` |
 | `project_id` / `project_name` | None | `config project` |
 | `folder_id` / `folder_name` | None | `config folder` |
-| `code_export.enabled` | `true` | TUI menu or `--code-export` flag |
-| `code_export.language` | `python` (or `javascript`) | `--code-language` flag |
-| `code_export.skip_validation` | `true` | TUI menu or `--skip-code-validation` flag |
+| `var_env` | None | `config set-var-env` *(0.11.0)* |
+| `code_export.enabled` | `true` | TUI menu, `config set-code-export` *(0.11.0)*, or `--code-export` flag |
+| `code_export.language` | `python` (or `javascript`) | `config set-code-export-language` *(0.11.0)* or `--code-language` flag |
+| `code_export.skip_validation` | `true` | TUI menu, `config set-code-export-validate` *(0.11.0)*, or `--skip-code-validation` flag |
 
 Settings are stored at `~/.testmuai/kaneai/tui-config.json`. See [Configuration](https://www.testmuai.com/docs/kane-cli-configuration) for details.
 

@@ -9,13 +9,15 @@ keywords: ['kane cli modes', 'interactive tui', 'headless cli', 'agent mode', 'k
 
 import { KaneCliCta } from "/snippets/KaneCliCta.mdx";
 
-Kane CLI has three modes. Choose based on who (or what) is running the test.
+Choose a mode based on who (or what) is running the test.
 
 | Mode | Command | Output | Best For |
 |------|---------|--------|----------|
 | **Interactive TUI** | `kane-cli --tui` | Terminal UI | Development, exploration, chained sessions |
 | **Non-Interactive CLI Mode** | `kane-cli run "..." --headless` | Formatted text + JSON | CI/CD, shell scripts |
 | **Agent Mode** | `kane-cli run "..." --agent` | NDJSON on stdout | AI coding agents (Claude, Codex, Gemini) |
+| **Fullscreen** *(0.11.0)* | `kane-cli` | One conversation, full window | Asking for tests in plain words, several runs at once |
+| **Ask** *(0.11.0)* | `kane-cli ask "..."` | One JSON object | Scripts and agents that want the same conversation |
 
 ---
 
@@ -28,6 +30,8 @@ kane-cli --tui
 ```
 
 The TUI is the right surface when you are exploring objectives, debugging failures, or working through a multi-run flow that should share browser state.
+
+From 0.11.0, plain `kane-cli` opens [Fullscreen](https://www.testmuai.com/docs/kane-cli-fullscreen), a conversation that can run several tests at once. `kane-cli --tui` still opens the TUI on this page.
 
 ### Boot and Menu
 
@@ -201,7 +205,7 @@ Kane CLI checks every `{{name}}` in the objective before the run starts. If a na
 - `not_declared`: the key is not in any file. `suggested_file` is where to add it.
 - `not_a_dataset_column`: a `${x}` that does not match any column of the dataset row the run was given.
 
-The warning does not change the exit code. Some names are never checked: explicit `{{global.*}}` references (resolved from Test Manager at run time), names that an earlier step stores, and the `{{smart.*}}`, `{{environment.*}}`, `{{secrets.*}}`, and `{{totp.*}}` namespaces.
+The warning does not change the exit code of `kane-cli run`. From 0.11.0, `testmd run` and `testrun run` stop with exit `2` when an explicit reference such as `{{environment.base_url}}` or a parameter such as `${email}` doesn't exist: see [The check before a run](https://www.testmuai.com/docs/kane-cli-test-data#the-check-before-a-run). Some names never get this warning: explicit `{{global.*}}` references (resolved from Test Manager at run time), names that an earlier step stores, and the `{{smart.*}}`, `{{environment.*}}`, `{{secrets.*}}`, and `{{totp.*}}` namespaces.
 
 For variables and context file behavior, see [Variables and context](https://www.testmuai.com/docs/kane-cli-variables-and-context). For code export and the run mode toggle, see [Configuration](https://www.testmuai.com/docs/kane-cli-configuration).
 
@@ -266,6 +270,8 @@ When stdin is not a TTY, Kane CLI automatically switches to plain NDJSON mode (t
 | `3` | Run was cancelled or hit the `--timeout` |
 
 Use these codes to gate downstream CI steps.
+
+A run that isn't signed in, or that never opened a session, exits `2` and prints no `run_end`. *(Up to 0.10.23, a signed-out `kane-cli run --agent` exits `1`.)* At a terminal, a signed-out run opens the sign-in setup instead.
 
 ### What You See at the End of a Run
 

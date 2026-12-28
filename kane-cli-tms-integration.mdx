@@ -28,6 +28,8 @@ The run's sealed [evidence pack](https://www.testmuai.com/docs/kane-cli-evidence
 
 **Replayed `testmd` runs publish evidence too.** A pure replay skips the authoring upload pipeline, but Kane CLI still publishes its sealed pack to the test's own project. The dashboard therefore shows execution history for replayed runs as well. The same applies to `testrun` executions.
 
+From 0.11.0, a test that writes `${name}` parameters also gets a default dataset in Test Manager, made from its `parameters:`. Which variables a run sends is in [Test Data](https://www.testmuai.com/docs/kane-cli-test-data#what-a-run-sends-to-test-manager).
+
 If the upload fails, Kane CLI prints the error and exits. The local session directory is kept either way. See [Session History on Disk](#session-history-on-disk).
 
 ---

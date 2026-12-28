@@ -53,6 +53,7 @@ Ingest decides identity the same way every time:
 | same id, new bytes | `versioned`: the source's head (its current version) moves, and everything extracted from the old snapshot goes **stale** |
 | a new id | `created` |
 | identical bytes already ingested under a different id | on a terminal, you are offered to relocate it (default yes); without a terminal, Kane CLI creates the new id and prints a hint |
+| an earlier version of a source you already have *(0.11.0)* | not added, exit `2` (`EARLIER_VERSION`): this folder already has a newer one. `--force` adds it anyway |
 
 Two helpers keep a document's versions together:
 

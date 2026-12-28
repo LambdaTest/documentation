@@ -99,6 +99,10 @@ Close with an assertion about the resulting page state (`verify the cart shows 1
 
 Make the closing check something the agent can see on the screen the last action leaves it on, with no further click or navigation. If the proof lives on another page, get there with an explicit action first: `place the order, open Order History, then verify the newest order shows "Processing"`, not `verify the order succeeded by checking Order History`. A check that has to find its own way to the evidence is really an action hidden inside an assertion, and the route the agent picks can differ from run to run.
 
+### Say Every Action and Value Exactly
+
+*(0.11.0)* The first time Kane CLI writes a step, it also checks that the run did what the step says. A step fails if the run needed an action you didn't mention, typed a different number, or if a check quotes text that isn't on the page in exactly those words. So name every action that matters, quote text as the page shows it, and give values in full. See [What a first run checks about itself](https://www.testmuai.com/docs/kane-cli-testmd-running#what-a-first-run-checks-about-itself).
+
 ### Say the Goal, Not the Clicks
 
 Phrase actions as goals (`Log in as {{tester}}`, `Complete checkout with the saved card`) so a run absorbs a reordered form or an unexpected popup instead of breaking on it. Keep exact values such as credentials, prices, and URLs literal or in `{{variables}}`. When a test needs fresh data on every run, such as a fresh sign-up email, a unique name, or the current date, use a [smart variable](https://www.testmuai.com/docs/kane-cli-variables-and-context#smart-variables) such as `{{smart.random_email}}` or `{{smart.current_date}}`. A fixed value would collide with itself on the second run. For a step that only sometimes appears, such as a cookie banner, write it as a condition (`if a cookie banner appears, dismiss it`) rather than assuming it away.

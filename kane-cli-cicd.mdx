@@ -437,6 +437,18 @@ kane-cli run "Log in as {{email}} with {{password}} and verify dashboard" \
   --headless --agent
 ```
 
+### One set of values per environment
+
+*(0.11.0)* For values that differ per environment, run saved tests with `--var-env` and pass each secret from your CI's secret store as `KANE_ENV_<ENVIRONMENT>__<name>`:
+
+```bash
+export KANE_ENV_STAGING__api_key="$STAGING_API_KEY"
+kane-cli var-env check staging                          # checks every value, no browser
+kane-cli testrun run --tags smoke --var-env staging --headless --agent
+```
+
+A test that writes `{{environment.name}}` or `{{secrets.env.name}}` stops with exit `2` when a value is missing, instead of typing the name. See [Test Data](https://www.testmuai.com/docs/kane-cli-test-data).
+
 ## A shared context store in CI {#a-shared-context-store-in-ci}
 
 When your team [shares the context graph](https://www.testmuai.com/docs/kane-cli-assurance-sharing) through a shared location, your pipeline can use the same store. Clone it once, pull before each run, and push the facts the run produced afterwards. The sync commands never call the agent and never spend credits. The run between them, `kane-cli context extract` below, is an ordinary extraction and consumes credits like any other.

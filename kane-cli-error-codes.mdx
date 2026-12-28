@@ -344,7 +344,7 @@ The agent completed its actions but one or more assertions or checkpoints did no
 | `2` | Error (sign-in, TMS credential exchange, configuration, no start URL, Chrome, network, an unknown subcommand, or an unhandled error). There may be no `run_end` line |
 | `3` | Run was cancelled or hit the `--timeout` |
 
-- An unresolved-variable warning (`code: "unresolved_variables"`) does not change the exit code. A step that fails on the literal `{{name}}` text still fails the run.
+- An unresolved-variable warning (`code: "unresolved_variables"`) does not change the exit code of `kane-cli run`. From 0.11.0, `testmd run` and `testrun run` exit `2` when an explicit reference or a `${name}` parameter doesn't exist. A step that fails on the literal `{{name}}` text still fails the run.
 - Under `run --analyzer-only`, exit `0` means all conditions were judged, **not** that all are true. Exit `1` means a result was missing, and `3` means cancelled.
 - `testmd run`, `testrun run`, `generate` and the assurance commands have their own exit code tables. See [CLI Reference: Exit Codes](https://www.testmuai.com/docs/kane-cli-cli-reference#exit-codes).
 

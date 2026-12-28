@@ -23,6 +23,7 @@ Kane CLI docs are served at https://www.testmuai.com/docs/ and each page is also
 - [AGENTS.md reference](https://www.testmuai.com/docs/kane-cli-agents-md): the instruction file for agents that read AGENTS.md, CLAUDE.md or GEMINI.md
 - [Claude Code plugin](https://www.testmuai.com/docs/kane-cli-claude-code-plugin): the kane-qe plugin band, result cards and settings
 - [Agent mode and NDJSON output](https://www.testmuai.com/docs/kane-cli-agent-mode): the `--agent` flag, every event type and the `run_end` fields
+- [kane-cli ask](https://www.testmuai.com/docs/kane-cli-ask): Send Kane CLI a message in plain words from a script or an AI agent, and get back JSON with the answer and the commands to run
 - [Exit codes for `kane-cli run`](https://www.testmuai.com/docs/kane-cli-agent-mode#exit-codes-for-kane-cli-run): 0 passed; 1 ran and did not pass, or the upload failed; 2 did not start (no credits used, and there may be no `run_end` line); 3 cancelled or hit `--timeout`
 
 ## Kane CLI: tests, suites and CI
@@ -37,6 +38,7 @@ Kane CLI docs are served at https://www.testmuai.com/docs/ and each page is also
 - [Parallel execution](https://www.testmuai.com/docs/kane-cli-parallel-execution): independent runs side by side and one merged result
 - [Remote runs](https://www.testmuai.com/docs/kane-cli-remote-execution): `testrun run --remote` on the TestMu AI cloud grid
 - [Variables and context](https://www.testmuai.com/docs/kane-cli-variables-and-context): `{{name}}` variables, secrets and project context files
+- [Test Data and Environments in Kane CLI](https://www.testmuai.com/docs/kane-cli-test-data): Add, check and share the values your tests use from the command line, keep one set per environment, and see what a run sends to Test Manager
 - [Make API Calls with Kane CLI](https://www.testmuai.com/docs/kane-cli-api-calls): Have the Kane CLI agent make HTTP API calls directly inside an objective to seed data, hit a backend, then assert on or reuse the response
 - [Set Browser State in Kane CLI](https://www.testmuai.com/docs/kane-cli-browser-state): Set cookies, localStorage, and the clipboard directly from a Kane CLI objective to seed state before a flow or test copy and paste behavior
 - [Test Emails with Kane CLI Test Inbox](https://www.testmuai.com/docs/kane-cli-test-inbox): Give a Kane CLI run a real email address with Test Inbox, then read a verification code, a sign-in link or any value from the email that arrives. Turn it on, name an inbox or let the agent pick one, replay, and limits
@@ -94,6 +96,7 @@ Kane CLI docs are served at https://www.testmuai.com/docs/ and each page is also
 
 - [Command and flag reference](https://www.testmuai.com/docs/kane-cli-cli-reference): every command, flag, exit code and setting
 - [Modes of operation](https://www.testmuai.com/docs/kane-cli-modes): TUI, command line and agent mode compared
+- [Kane CLI Fullscreen](https://www.testmuai.com/docs/kane-cli-fullscreen): Talk to Kane CLI in one full-window conversation that writes, runs and explains your tests, several at once
 - [Configuration](https://www.testmuai.com/docs/kane-cli-configuration): persistent settings and environment variables
 - [Error codes](https://www.testmuai.com/docs/kane-cli-error-codes): each `result_code` and the suggested next step
 - [Troubleshooting](https://www.testmuai.com/docs/kane-cli-troubleshooting): common failures, including exit code 2 with no output

@@ -73,6 +73,8 @@ warning: 2 variables have no value
   A step that sets a name first binds it; anything else is typed as written. Fill the values to bind them.
 ```
 
+From 0.11.0, explicit references are different: when any member writes an `{{environment.name}}`, `{{global.name}}`, `{{secrets.user.name}}`, `{{secrets.env.name}}` or `${name}` that exists nowhere, the whole suite stops with exit `2` before anything runs. The message lists every missing value, the tests that use it, and where to add it. See [The check before a run](https://www.testmuai.com/docs/kane-cli-test-data#the-check-before-a-run).
+
 `testrun run` has no `--variables` flag. To supply values, fill the shared variables file or the member's own `variables:` frontmatter. In agent mode (stdin is not a TTY, or you pass `--agent`), the same information arrives as one `warning` event with `code: "unresolved_variables"`, right after the `testrun_plan` event. Each member listed in `testrun_plan` also carries its own rows. See [Unresolved variables](https://www.testmuai.com/docs/kane-cli-modes#unresolved-variables) for the event shape.
 
 ## Mobile members
@@ -106,6 +108,8 @@ kane-cli testrun run --match '^tests/devices/' --parallel 2                     
 | `--remote [backend]` | Dispatch the suite to the cloud grid instead of local Chrome or local devices (default backend: `hyper`). Needs `kane-cli plugin install remote-execution`. See [Remote Runs on the Cloud Grid](https://www.testmuai.com/docs/kane-cli-remote-execution) | off |
 | `--device-name <name>` | Device for the suite's mobile members: as `kane-cli devices list` prints it locally, or a grid catalog device with `--remote` | member's `device_name:` |
 | `--os-version <version>` | OS version for the mobile members (`14`, `17.5`). Alone, it matches any device on that version | member's `os_version:` |
+| `--var-env <name>` | *(0.11.0)* The environment for every member, such as `staging`. Overrides each file's `var_env:`. See [Environments](https://www.testmuai.com/docs/kane-cli-test-data#environments) | each file's `var_env:`, then the saved default |
+| `--geolocation <code>` | *(0.11.0)* Send every member's traffic through a country or city (`US`, `US/AL`): real devices anywhere, web members with `--remote`. See [Running from another country](https://www.testmuai.com/docs/kane-cli-remote-execution#running-from-another-country) | off |
 | `--dataset-id <id>` / `--dataset-row <_id>` | The dataset row that fills every member's `${column}` parameters. Overrides each file's `dataset:`. See [Dataset rows](https://www.testmuai.com/docs/kane-cli-variables-and-context#dataset-rows) | each file's `dataset:` |
 | `--override-start-url <url>` | Every member opens this address instead of the start URL it recorded. | none |
 | `--private-device` / `--udid <udid>` | Real-device members run on your organization's [private devices](https://www.testmuai.com/docs/kane-cli-mobile-real-device#private-devices) | public devices |
