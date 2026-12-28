@@ -16,7 +16,7 @@ Rook shows you the evidence behind every verdict, and it tells you when it could
 
 > **What this cannot tell you**
 > - A generated scenario is a proposal from a model. Read its criteria before you trust a result.
-> - A criterion that expects a tool was **not** called can never reach Pass.
+> - A criterion that expects a tool was **not** called reaches Pass only when your `collect` hook lists the calls and the tool is not on that list. See [the limits](https://www.testmuai.com/support/docs/rook-profiles-and-hooks/#not-called-limits).
 > - Rook records each tool call's name and arguments. It does not record which agent made the call or the order of calls between agents.
 > - "Runnable" means a scenario can be tried with the active profile. It does not mean it passed.
 
