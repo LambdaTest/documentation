@@ -3,7 +3,7 @@ id: ai-agent-testing-platform-overview
 title: Quality Dimensions and Go-Live Readiness for AI Agents
 hide_title: false
 sidebar_label: Quality Dimensions
-description: How TestMu AI Agent Testing scores AI agent conversations across quality dimensions, applies pass/fail thresholds, and produces a Green, Yellow, or Red go-live verdict.
+description: "How TestMu AI Agent Testing scores AI agent conversations across quality dimensions, applies pass/fail thresholds and gives a Green, Yellow or Red verdict."
 keywords:
  - quality dimensions
  - ai agent evaluation metrics
@@ -33,7 +33,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/ai-agent-testing-platform-overview/"
     },
     "headline": "Quality Dimensions and Go-Live Readiness for AI Agents",
-    "description": "How TestMu AI Agent Testing scores AI agent conversations across quality dimensions, applies pass/fail thresholds, and produces a Green, Yellow, or Red go-live verdict.",
+    "description": "How TestMu AI Agent Testing scores AI agent conversations across quality dimensions, applies pass/fail thresholds and gives a Green, Yellow or Red verdict.",
     "url": "https://www.testmuai.com/support/docs/ai-agent-testing-platform-overview/",
     "image": {
       "@type": "ImageObject",

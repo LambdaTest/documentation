@@ -3,7 +3,7 @@ id: lambdatest-sso-self-serve
 title: Create SSO Connection With TestMu AI
 hide_title: false
 sidebar_label: Create SSO Connection
-description: TestMu AI allows you to integrate an external user directory with your TestMu AI Organization through an IDP so your team could leverage the Single Sign-on setup. This document will help you set up  your TestMu AI SSO connection.
+description: "Set up your TestMu AI SSO connection by integrating an external user directory with your organization through an IDP for Single Sign-on."
 keywords:
   - sso
   - TestMu AI SSO
@@ -30,7 +30,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/testmu-sso-self-serve/"
     },
     "headline": "Create SSO Connection With TestMu AI",
-    "description": "TestMu AI allows you to integrate an external user directory with your TestMu AI Organization through an IDP so your team could leverage the Single Sign-on setup. This document will help you set up  your TestMu AI SSO connection.",
+    "description": "Set up your TestMu AI SSO connection by integrating an external user directory with your organization through an IDP for Single Sign-on.",
     "url": "https://www.testmuai.com/support/docs/testmu-sso-self-serve/",
     "image": {
       "@type": "ImageObject",

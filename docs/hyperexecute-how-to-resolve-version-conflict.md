@@ -3,7 +3,7 @@ id: hyperexecute-how-to-resolve-version-conflict
 title: How to Resolve Version Conflict Issues
 hide_title: false
 sidebar_label: How to Resolve Version Conflict Issues
-description: Resolve version conflicts by ensuring consistency across YAML, package files, and environment variables for frameworks like Selenium, Playwright, and Cypress to avoid errors.
+description: "Resolve version conflicts across YAML, package files and environment variables for Selenium, Playwright and Cypress to avoid errors."
 keywords:
     - hyperexecute yaml
     - resolve version conflicts
@@ -30,7 +30,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/hyperexecute-how-to-perform-group-based-test-discovery-in-testng/"
     },
     "headline": "How to Resolve Version Conflict Issues",
-    "description": "Resolve version conflicts by ensuring consistency across YAML, package files, and environment variables for frameworks like Selenium, Playwright, and Cypress to avoid errors.",
+    "description": "Resolve version conflicts across YAML, package files and environment variables for Selenium, Playwright and Cypress to avoid errors.",
     "url": "https://www.testmuai.com/support/docs/hyperexecute-how-to-perform-group-based-test-discovery-in-testng/",
     "image": {
       "@type": "ImageObject",

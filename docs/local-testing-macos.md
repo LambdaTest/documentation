@@ -3,7 +3,7 @@ id: local-testing-macos
 title: Local Testing For MacOS
 hide_title: true
 sidebar_label: Local Testing For MacOS
-description: This documentation will help you perform Localhost testing on macOS via TestMu AI tunnel .Test private server URLs, locally hosted web-apps and websites on 3000+ real browsers on secure TestMu AI cloud infrastructure.
+description: "Test localhost, private server URLs and locally hosted apps on macOS via the TestMu AI tunnel, on 3000+ real browsers in the secure TestMu AI cloud."
 keywords:
   - local app testing
   - testmu ai local testing
@@ -32,7 +32,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/local-testing-macos/"
     },
     "headline": "Local Testing For MacOS",
-    "description": "This documentation will help you perform Localhost testing on macOS via TestMu AI tunnel .Test private server URLs, locally hosted web-apps and websites on 3000+ real browsers on secure TestMu AI cloud infrastructure.",
+    "description": "Test localhost, private server URLs and locally hosted apps on macOS via the TestMu AI tunnel, on 3000+ real browsers in the secure TestMu AI cloud.",
     "url": "https://www.testmuai.com/support/docs/local-testing-macos/",
     "image": {
       "@type": "ImageObject",

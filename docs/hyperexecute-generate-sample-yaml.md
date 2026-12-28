@@ -3,7 +3,7 @@ id: hyperexecute-generate-sample-yaml
 title: "HyperExecute YAML generator: create your config file"
 hide_title: false
 sidebar_label: Generate your HyperExecute YAML
-description: This document helps you to understand how to generate the HyperExecute YAML files using the HyperExecute dashboard and then a sample yaml file for understanding the YAML
+description: "Generate HyperExecute YAML files from the HyperExecute dashboard and use a sample YAML file to understand the structure."
 keywords:
   - TestMu AI Hyperexecute
   - TestMu AI Hyperexecute help
@@ -31,7 +31,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/hyperexecute-generate-sample-yaml/"
     },
     "headline": "HyperExecute YAML generator: create your config file",
-    "description": "This document helps you to understand how to generate the HyperExecute YAML files using the HyperExecute dashboard and then a sample yaml file for understanding the YAML",
+    "description": "Generate HyperExecute YAML files from the HyperExecute dashboard and use a sample YAML file to understand the structure.",
     "url": "https://www.testmuai.com/support/docs/hyperexecute-generate-sample-yaml/",
     "image": {
       "@type": "ImageObject",

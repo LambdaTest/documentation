@@ -1,6 +1,6 @@
 ---
 id: migrate-appium-tests-from-browserstack-and-saucelabs
-title: How to Migrate Appium Tests from BrowserStack and Sauce Labs to TestMu AI
+title: "Migrate Appium Tests from BrowserStack and Sauce Labs"
 sidebar_label: Migrate From BrowserStack And Sauce Labs
 description: This documentation will guide you through the process of migrating your Appium test suites from BrowserStack and Sauce Labs to TestMu AI.
 keywords:
@@ -31,7 +31,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/migrate-appium-tests-from-browserstack-and-saucelabs/"
     },
-    "headline": "How to Migrate Appium Tests from BrowserStack and Sauce Labs to TestMu AI",
+    "headline": "Migrate Appium Tests from BrowserStack and Sauce Labs",
     "description": "This documentation will guide you through the process of migrating your Appium test suites from BrowserStack and SauceLabs to TestMu AI.",
     "url": "https://www.testmuai.com/support/docs/migrate-appium-tests-from-browserstack-and-saucelabs/",
     "image": {

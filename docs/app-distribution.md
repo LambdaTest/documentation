@@ -3,7 +3,7 @@ id: app-distribution
 title: "App Distribution on Real Devices"
 hide_title: false
 sidebar_label: App Distribution
-description: Upload, organize, and distribute Android and iOS app builds to internal QA and external beta testers using TestMu AI App Distribution. Share via authenticated download links, auto-notify testers on every new build, and launch builds on real devices in one click.
+description: "Upload, organize, and distribute Android and iOS app builds to internal QA and external beta testers using TestMu AI App Distribution."
 keywords:
     - lambdaTest
     - testmu ai app distribution
@@ -38,7 +38,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/app-distribution/"
     },
     "headline": "App Distribution on Real Devices",
-    "description": "Upload, organize, and distribute Android and iOS app builds to internal QA and external beta testers using TestMu AI App Distribution. Share via authenticated download links, auto-notify testers on every new build, and launch builds on real devices in one click.",
+    "description": "Upload, organize, and distribute Android and iOS app builds to internal QA and external beta testers using TestMu AI App Distribution.",
     "url": "https://www.testmuai.com/support/docs/app-distribution/",
     "image": {
       "@type": "ImageObject",

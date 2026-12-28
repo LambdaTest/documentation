@@ -3,7 +3,7 @@ id: accessibility-guided-test-hover-tooltips
 title: Hover and Tooltips Guided Test
 hide_title: false
 sidebar_label: Hover and Tooltips
-description: The Hover and Tooltips guided test finds tooltips, popovers, and hover cards on the page and checks that each one stays visible, closes with Escape, and stays open when the pointer moves onto it, for WCAG 1.4.13.
+description: "The Hover and Tooltips guided test checks that tooltips, popovers and hover cards stay visible, close with Escape and stay open on hover (WCAG 1.4.13)."
 keywords:
   - TestMu AI
   - Accessibility

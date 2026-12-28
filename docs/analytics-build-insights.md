@@ -1,6 +1,6 @@
 ---
 id: analytics-build-insights
-title: Build Insights - Analyze your test builds and get build level insights
+title: "Build Insights: Analyze Test Builds at Build Level"
 sidebar_label: Builds Insights
 description: Analytics - Builds Insights for analyzing test results and build health over time
 keywords:
@@ -37,7 +37,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/analytics-build-insights/"
     },
-    "headline": "Build Insights - Analyze your test builds and get build level insights",
+    "headline": "Build Insights: Analyze Test Builds at Build Level",
     "description": "Analytics - Builds Insights for analyzing test results and build health over time",
     "url": "https://www.testmuai.com/support/docs/analytics-build-insights/",
     "image": {

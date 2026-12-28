@@ -3,7 +3,7 @@ id: bitbucket-pipeline-with-hyperexecute
 title: Bitbucket Pipeline Integration
 hide_title: true
 sidebar_label: Bitbucket
-description: HyperExecute now integrates with Bitbucket CI to boost your go-to market delivery. Perform automated cross browser testing with TestMu AI to ensure your development code renders seamlessly through an online Selenium grid providing 3000+ real browsers running through machines.
+description: "HyperExecute now integrates with Bitbucket CI to boost your go-to market delivery."
 keywords:
   - testmu ai integrations
   - testmu ai integrations with ci/cd tools
@@ -33,7 +33,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/bitbucket-pipeline-with-hyperexecute/"
     },
     "headline": "Bitbucket Pipeline Integration",
-    "description": "HyperExecute now integrates with Bitbucket CI to boost your go-to market delivery. Perform automated cross browser testing with TestMu AI to ensure your development code renders seamlessly through an online Selenium grid providing 3000+ real browsers running through machines.",
+    "description": "HyperExecute now integrates with Bitbucket CI to boost your go-to market delivery.",
     "url": "https://www.testmuai.com/support/docs/bitbucket-pipeline-with-hyperexecute/",
     "image": {
       "@type": "ImageObject",

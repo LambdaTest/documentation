@@ -3,7 +3,7 @@ id: backlog-integration
 title: TestMu AI Integration With Backlog
 hide_title: true
 sidebar_label: Backlog
-description: TestMu AI integration with Backlog will help you file any UI bug on your Backlog project instance, directly from TestMu AI. If you ever come across a browser compatibility bug while cross browser testing on TestMu AI, all you need to do is hit a single click and the bug will be logged into your Backlog project.
+description: "TestMu AI integration with Backlog will help you file any UI bug on your Backlog project instance, directly from TestMu AI."
 keywords:
   - testmu ai integrations
   - push issues to backlog
@@ -37,7 +37,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/backlog-integration-with-testmu/"
     },
     "headline": "TestMu AI Integration With Backlog",
-    "description": "TestMu AI integration with Backlog will help you file any UI bug on your Backlog project instance, directly from TestMu AI. If you ever come across a browser compatibility bug while cross browser testing on TestMu AI, all you need to do is hit a single click and the bug will be logged into your Backlog project.",
+    "description": "TestMu AI integration with Backlog will help you file any UI bug on your Backlog project instance, directly from TestMu AI.",
     "url": "https://www.testmuai.com/support/docs/backlog-integration-with-testmu/",
     "image": {
       "@type": "ImageObject",

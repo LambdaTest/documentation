@@ -3,7 +3,7 @@ id: http-basic-authentication
 title: "HTTP Basic Auth in URL: Test Protected Pages"
 hide_title: true
 sidebar_label: HTTP Basic Authentication
-description: HTTP basic authentication represents a mechanism of challenge and response to help the server make a request authentication from a client, passing the User ID and password in the URL as the standard HTTP &quot;Authorization&quot; header.
+description: "HTTP basic authentication is a challenge-and-response mechanism; the client passes a User ID and password in the URL as the standard Authorization header."
 keywords:
   - http basic authentication
   - http authentication
@@ -32,7 +32,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/http-basic-authentication/"
     },
     "headline": "HTTP Basic Authentication",
-    "description": "HTTP basic authentication represents a mechanism of challenge and response to help the server make a request authentication from a client, passing the User ID and password in the URL as the standard HTTP &quot;Authorization&quot; header.",
+    "description": "HTTP basic authentication is a challenge-and-response mechanism; the client passes a User ID and password in the URL as the standard Authorization header.",
     "url": "https://www.testmuai.com/support/docs/http-basic-authentication/",
     "image": {
       "@type": "ImageObject",

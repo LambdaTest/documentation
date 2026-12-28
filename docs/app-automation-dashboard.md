@@ -3,7 +3,7 @@ id: app-automation-dashboard
 title: Accessing Test Results From App Automation Dashboard
 hide_title: true
 sidebar_label: App Automation Dashboard
-description: TestMu AI App Automation dashboard allows you to access test results, debug and fix failed test cases. This documentation guides you how to configure the desired capability for debugging test cases.
+description: "TestMu AI App Automation dashboard allows you to access test results, debug and fix failed test cases."
 keywords:
 - desired capability for app automation
 - app automation dashboard testmu ai
@@ -29,7 +29,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/app-automation-dashboard/"
     },
     "headline": "Accessing Test Results From App Automation Dashboard",
-    "description": "TestMu AI App Automation dashboard allows you to access test results, debug and fix failed test cases. This documentation guides you how to configure the desired capability for debugging test cases.",
+    "description": "TestMu AI App Automation dashboard allows you to access test results, debug and fix failed test cases.",
     "url": "https://www.testmuai.com/support/docs/app-automation-dashboard/",
     "image": {
       "@type": "ImageObject",

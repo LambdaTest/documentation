@@ -128,4 +128,9 @@ Imagine you want to run a test on an iPhone. You don't need a specific model, ju
 You can pass both `deviceName` and `platformVersion` regex patterns together or use any one of them as per your requirements. This flexibility allows you to match specific devices, versions, or combinations based on your needs.
 :::
 
+## Related Docs
 
+- [Regular Expressions for Espresso devices](/support/docs/regular-expression-espresso/)
+- [Regular Expressions for XCUITest devices](/support/docs/regular-expression-xcui/)
+- [Desired Capabilities in Appium](/support/docs/desired-capabilities-in-appium/)
+- [Supported Appium Versions](/support/docs/supported-appium-versions/)

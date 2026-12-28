@@ -2,7 +2,7 @@
 id: analytics-kpi-definitions
 title: KPI and Metric Definitions
 sidebar_label: KPI Definitions
-description: What every KPI and metric on the Insights pages, reports, emails and alerts counts, from Test Insights and Build Insights to App Profiling, usage reports and KPI threshold alerts.
+description: "What each KPI and metric on Insights pages, reports, emails and alerts counts, from Test and Build Insights to App Profiling and threshold alerts."
 keywords:
   - analytics
   - insights
@@ -33,7 +33,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/analytics-kpi-definitions/"
     },
     "headline": "KPI and Metric Definitions",
-    "description": "What every KPI and metric on the Insights pages, reports, emails and alerts counts, from Test Insights and Build Insights to App Profiling, usage reports and KPI threshold alerts.",
+    "description": "What each KPI and metric on Insights pages, reports, emails and alerts counts, from Test and Build Insights to App Profiling and threshold alerts.",
     "url": "https://www.testmuai.com/support/docs/analytics-kpi-definitions/",
     "image": {
       "@type": "ImageObject",

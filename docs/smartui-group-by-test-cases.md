@@ -2,7 +2,7 @@
 id: smartui-group-by-test-cases
 title: Grouping SmartUI Screenshots by Test Cases
 sidebar_label: Group by Test Cases
-description: SmartUI grouping by test case using the Java Hooks flow (smartUI.project, smartui.takeScreenshot), one build with multiple captures, Automation SmartUI tab, and bulk actions; plus Web-only Node SDK alternatives.
+description: "Group SmartUI results by test case with the Java Hooks flow: one build with multiple captures, the Automation SmartUI tab and bulk actions."
 keywords:
   - smartui
   - smartui hooks
@@ -37,7 +37,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/smartui-group-by-test-cases/"
     },
     "headline": "Grouping SmartUI Screenshots by Test Cases",
-    "description": "SmartUI grouping by test case using the Java Hooks flow (smartUI.project, smartui.takeScreenshot), one build with multiple captures, Automation SmartUI tab, and bulk actions; plus Web-only Node SDK alternatives.",
+    "description": "Group SmartUI results by test case with the Java Hooks flow: one build with multiple captures, the Automation SmartUI tab and bulk actions.",
     "url": "https://www.testmuai.com/support/docs/smartui-group-by-test-cases/",
     "image": {
       "@type": "ImageObject",

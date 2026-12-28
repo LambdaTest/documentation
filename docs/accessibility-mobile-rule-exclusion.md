@@ -2,7 +2,7 @@
 id: accessibility-mobile-rule-exclusion
 title: Rule and Category Exclusion for Mobile App Accessibility
 sidebar_label: Rule & Category Exclusion
-description: "Exclude individual accessibility rules or whole rule categories from mobile app accessibility scans on Android and iOS, through Appium capabilities in automation or the category toggle in the manual App Scanner."
+description: "Exclude individual accessibility rules or rule categories from Android and iOS app scans through Appium capabilities or the manual App Scanner toggle."
 keywords:
   - accessibility excludeRules
   - accessibility excludeRuleCategories

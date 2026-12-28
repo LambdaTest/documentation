@@ -2,7 +2,7 @@
 id: smartui-approval-workflow-guide
 title: SmartUI Approval, Reject, Move, and Merge Functions Guide
 sidebar_label: Approval & Baseline Management
-description: Comprehensive guide to understanding and using SmartUI approval, reject, move, and merge functions. Learn how baseline changes require explicit user updates across different workflows.
+description: "Comprehensive guide to understanding and using SmartUI approval, reject, move, and merge functions."
 keywords:
   - SmartUI Approval
   - Baseline Management
@@ -36,7 +36,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/smartui-approval-workflow-guide/"
     },
     "headline": "SmartUI Approval, Reject, Move, and Merge Functions Guide",
-    "description": "Comprehensive guide to understanding and using SmartUI approval, reject, move, and merge functions. Learn how baseline changes require explicit user updates across different workflows.",
+    "description": "Comprehensive guide to understanding and using SmartUI approval, reject, move, and merge functions.",
     "url": "https://www.testmuai.com/support/docs/smartui-approval-workflow-guide/",
     "image": {
       "@type": "ImageObject",

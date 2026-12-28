@@ -4,7 +4,7 @@ title: Adaptive Heal and Dynamic Test in KaneAI
 hide_title: true
 toc_max_heading_level: 2
 sidebar_label: Adaptive Heal and Dynamic Test
-description: Choose how a KaneAI test run maintains itself when a step fails. Adaptive Heal re-authors the failing objective onward, Dynamic Test re-authors on every run, and Retry on Failure runs the test again.
+description: "Choose how a KaneAI test run maintains itself when a step fails."
 keywords:
   - kaneai adaptive heal
   - kaneai dynamic test

@@ -154,7 +154,6 @@ All the public commands along with the following:
 :::
 > If the command you require is not listed, please reach out at our <span className="doc__lt" onClick={() => window.openLTChatWidget()}>24x7 Chat Support</span> or you could also mail us at support@testmuai.com.
 
+## Related Docs
 
-
-
-
+- [ADB Commands Support in app automation](/support/docs/adb-commands-support/)

@@ -3,7 +3,7 @@ id: csv-import
 title: Import Test Cases from CSV
 hide_title: false
 sidebar_label: Import from CSV
-description: Simplify your csv import with TestMu AI's Test Manager. Create new test cases or update existing ones from a CSV file, with a new version recorded for every change.
+description: "Simplify your csv import with TestMu AI's Test Manager."
 keywords:
   - test case import
   - csv import
@@ -32,7 +32,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/csv-import/"
     },
     "headline": "Import Test Cases from CSV",
-    "description": "Simplify your csv import with TestMu AI's Test Manager. Create new test cases or update existing ones from a CSV file, with a new version recorded for every change.",
+    "description": "Simplify your csv import with TestMu AI's Test Manager.",
     "url": "https://www.testmuai.com/support/docs/csv-import/",
     "image": {
       "@type": "ImageObject",

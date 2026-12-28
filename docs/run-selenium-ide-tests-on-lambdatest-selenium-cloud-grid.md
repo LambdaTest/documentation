@@ -3,7 +3,7 @@ id: run-selenium-ide-tests-on-lambdatest-selenium-cloud-grid
 title: Guide to Run Selenium IDE Tests Using TestMu AI
 hide_title: true
 sidebar_label:  Selenium IDE
-description: Guide on how to run Selenium IDE tests with TestMu AI online Selenium automation grid, for testing on 3000+ real browsers & browser versions hosted on TestMu AI cloud servers.
+description: "Run Selenium IDE tests on the TestMu AI online Selenium automation grid, with 3000+ real browsers and versions hosted on TestMu AI cloud servers."
 keywords:
  - lamdatest
  - selenium ide
@@ -37,7 +37,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/run-selenium-ide-tests-on-testmu-selenium-cloud-grid/"
     },
     "headline": "Guide to Run Selenium IDE Tests Using TestMu AI",
-    "description": "Guide on how to run Selenium IDE tests with TestMu AI online Selenium automation grid, for testing on 3000+ real browsers & browser versions hosted on TestMu AI cloud servers.",
+    "description": "Run Selenium IDE tests on the TestMu AI online Selenium automation grid, with 3000+ real browsers and versions hosted on TestMu AI cloud servers.",
     "url": "https://www.testmuai.com/support/docs/run-selenium-ide-tests-on-testmu-selenium-cloud-grid/",
     "image": {
       "@type": "ImageObject",

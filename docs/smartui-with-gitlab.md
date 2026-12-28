@@ -2,7 +2,7 @@
 id: smartui-with-gitlab
 title: GitLab Pipeline Integration with SmartUI
 sidebar_label: GitLab
-description: SmartUI now integrates with GitLab Pipeline to boost your go-to market delivery. Perform automated cross browser testing with SmartUI to ensure your development code renders seamlessly providing 3000+ real browsers running through machines.
+description: "SmartUI now integrates with GitLab Pipeline to boost your go-to market delivery."
 keywords:
   - testmu ai integrations
   - smart ui integration
@@ -39,7 +39,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/smartui-with-gitlab/"
     },
     "headline": "GitLab Pipeline Integration with SmartUI",
-    "description": "SmartUI now integrates with GitLab Pipeline to boost your go-to market delivery. Perform automated cross browser testing with SmartUI to ensure your development code renders seamlessly providing 3000+ real browsers running through machines.",
+    "description": "SmartUI now integrates with GitLab Pipeline to boost your go-to market delivery.",
     "url": "https://www.testmuai.com/support/docs/smartui-with-gitlab/",
     "image": {
       "@type": "ImageObject",

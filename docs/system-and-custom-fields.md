@@ -3,7 +3,7 @@ id: system-and-custom-fields
 title: System and Custom Fields
 hide_title: true
 sidebar_label: Settings (System & Custom Fields)
-description: Learn about TestMu AI's system and custom Fields feature for test project organization. Explore System Fields and create Custom Fields to enhance your testing workflows.
+description: "Learn about TestMu AI's system and custom Fields feature for test project organization."
 keywords:
   - test manager
   - fields and values
@@ -32,7 +32,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/system-and-custom-fields/"
     },
     "headline": "System and Custom Fields",
-    "description": "Learn about TestMu AI's system and custom Fields feature for test project organization. Explore System Fields and create Custom Fields to enhance your testing workflows.",
+    "description": "Learn about TestMu AI's system and custom Fields feature for test project organization.",
     "url": "https://www.testmuai.com/support/docs/system-and-custom-fields/",
     "image": {
       "@type": "ImageObject",

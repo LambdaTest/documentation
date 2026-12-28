@@ -3,7 +3,7 @@ id: smartui-agent-skills
 title: Run Your SmartUI Visual Tests Using Agent Skills
 hide_title: false
 sidebar_label: SmartUI Agent Skills
-description: Use TestMu AI Agent Skills to let AI coding agents generate and run SmartUI visual regression tests (screenshot comparison across browsers and viewports) directly from natural language prompts.
+description: "Use TestMu AI Agent Skills to let AI coding agents generate and run SmartUI visual regression tests from natural language prompts."
 keywords:
     - TestMu AI
     - SmartUI
@@ -38,7 +38,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/smartui-agent-skills/"
     },
     "headline": "Run Your SmartUI Visual Tests Using Agent Skills",
-    "description": "Use TestMu AI Agent Skills to let AI coding agents generate and run SmartUI visual regression tests (screenshot comparison across browsers and viewports) directly from natural language prompts.",
+    "description": "Use TestMu AI Agent Skills to let AI coding agents generate and run SmartUI visual regression tests from natural language prompts.",
     "url": "https://www.testmuai.com/support/docs/smartui-agent-skills/",
     "image": {
       "@type": "ImageObject",

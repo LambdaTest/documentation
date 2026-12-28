@@ -2,7 +2,7 @@
 id: authentication
 title: Authentication
 sidebar_label: Authenticate Test
-description: Explore comprehensive documentation on Cypress Automation and Testing for building robust, secure authentication systems. Understand authentication processes and bolster your testing efficiency.
+description: "Explore comprehensive documentation on Cypress Automation and Testing for building robust, secure authentication systems."
 keywords:
   - Cypress Automation
   - Cypress Testing Guide
@@ -41,7 +41,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/authentication/"
     },
     "headline": "Authentication",
-    "description": "Explore comprehensive documentation on Cypress Automation and Testing for building robust, secure authentication systems. Understand authentication processes and bolster your testing efficiency.",
+    "description": "Explore comprehensive documentation on Cypress Automation and Testing for building robust, secure authentication systems.",
     "url": "https://www.testmuai.com/support/docs/authentication/",
     "image": {
       "@type": "ImageObject",

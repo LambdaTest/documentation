@@ -3,7 +3,7 @@ id: lambdatest-sso-pingidentity-integration
 title: TestMu AI SSO & PingIdentity Integration
 hide_title: false
 sidebar_label: PingIdentity
-description: Integrate TestMu AI with Ping Identity for secure SSO using SAML. Follow step-by-step instructions to configure SP-initiated, IdP-initiated SSO, and group management.
+description: "Integrate TestMu AI with Ping Identity for secure SSO using SAML."
 keywords:
   - sso
   - testmu ai sso
@@ -34,7 +34,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/testmu-sso-pingidentity-integration/"
     },
     "headline": "TestMu AI SSO & PingIdentity Integration",
-    "description": "Integrate TestMu AI with Ping Identity for secure SSO using SAML. Follow step-by-step instructions to configure SP-initiated, IdP-initiated SSO, and group management.",
+    "description": "Integrate TestMu AI with Ping Identity for secure SSO using SAML.",
     "url": "https://www.testmuai.com/support/docs/testmu-sso-pingidentity-integration/",
     "image": {
       "@type": "ImageObject",

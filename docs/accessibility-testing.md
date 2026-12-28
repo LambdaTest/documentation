@@ -2,7 +2,7 @@
 id: accessibility-testing
 title: Getting Started with TestMu AI Accessibility
 sidebar_label: Getting Started
-description: Overview of TestMu AI Accessibility Testing across web, mobile apps, reports, checklists, and integrated product surfaces. Includes quick setup to get your first report.
+description: "Overview of TestMu AI Accessibility Testing across web, mobile apps, reports, checklists, and integrated product surfaces."
 slug: accessibility-testing/
 ---
 import { BRAND_URL } from '@site/src/component/BrandName';
@@ -20,7 +20,7 @@ import { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/accessibility-testing/"
     },
     "headline": "Getting Started with TestMu AI Accessibility",
-    "description": "Overview of TestMu AI Accessibility Testing across web, mobile apps, reports, checklists, and integrated product surfaces. Includes quick setup to get your first report.",
+    "description": "Overview of TestMu AI Accessibility Testing across web, mobile apps, reports, checklists, and integrated product surfaces.",
     "url": "https://www.testmuai.com/support/docs/accessibility-testing/",
     "image": {
       "@type": "ImageObject",

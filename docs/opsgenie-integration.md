@@ -3,7 +3,7 @@ id: opsgenie-integration
 title: OpsGenie Integration
 hide_title: true
 sidebar_label: OpsGenie
-description: You can log incidents with a single click when performing cross-browser testing using TestMu AI and OpsGenie integration. Capture screenshots, pinpoint errors, and send them straight to OpsGenie from the TestMu AI platform.
+description: "You can log incidents with a single click when performing cross-browser testing using TestMu AI and OpsGenie integration."
 keywords:
   - TestMu AI integration with OpsGenie
   - TestMu AI and OpsGenie Integration
@@ -29,7 +29,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/opsgenie-integration/"
     },
     "headline": "OpsGenie Integration",
-    "description": "You can log incidents with a single click when performing cross-browser testing using TestMu AI and OpsGenie integration. Capture screenshots, pinpoint errors, and send them straight to OpsGenie from the TestMu AI platform.",
+    "description": "You can log incidents with a single click when performing cross-browser testing using TestMu AI and OpsGenie integration.",
     "url": "https://www.testmuai.com/support/docs/opsgenie-integration/",
     "image": {
       "@type": "ImageObject",

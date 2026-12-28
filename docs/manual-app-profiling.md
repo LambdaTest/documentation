@@ -2,7 +2,7 @@
 id: manual-app-profiling
 title: Manual App Profiling
 sidebar_label: Manual App Profiling
-description: Profile your app's performance during live manual testing sessions on real devices. Monitor CPU, Memory, Disk, FPS, Network, Battery, ANR, and Startup Time in real-time.
+description: "Profile your app's performance during live manual testing sessions on real devices."
 keywords:
   - app profiling
   - manual testing
@@ -38,7 +38,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/manual-app-profiling/"
     },
     "headline": "Manual App Profiling",
-    "description": "Profile your app's performance during live manual testing sessions on real devices. Monitor CPU, Memory, Disk, FPS, Network, Battery, ANR, and Startup Time in real-time.",
+    "description": "Profile your app's performance during live manual testing sessions on real devices.",
     "url": "https://www.testmuai.com/support/docs/manual-app-profiling/",
     "image": {
       "@type": "ImageObject",

@@ -3,7 +3,7 @@ id: real-time-recents-and-favourites
 title: Recents and Favourites
 hide_title: false
 sidebar_label: Recents and Favourites
-description: Discover how to use the Recents and Favourites feature under Quick Links in TestMu AI. Quickly access recently used items and mark important resources for faster navigation.
+description: "Discover how to use the Recents and Favourites feature under Quick Links in TestMu AI."
 keywords:
   - real time testing in testmu ai
   - testmu ai real time testing feature
@@ -38,7 +38,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/real-time-recents-and-favourites/"
     },
     "headline": "Recents and Favourites",
-    "description": "Discover how to use the Recents and Favourites feature under Quick Links in TestMu AI. Quickly access recently used items and mark important resources for faster navigation.",
+    "description": "Discover how to use the Recents and Favourites feature under Quick Links in TestMu AI.",
     "url": "https://www.testmuai.com/support/docs/real-time-recents-and-favourites/",
     "image": {
       "@type": "ImageObject",

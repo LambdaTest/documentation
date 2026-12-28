@@ -3,7 +3,7 @@ id: automated-ss-api
 title: Automated Screenshot API For Cross Browser Testing
 hide_title: true
 sidebar_label: Automated Screenshot API
-description: Automated Screenshot API will help you capture full-page screenshots of any URL by invoking an API call to TestMu AI cloud servers. You can ensure cross browser compatibility of your website stays in check by performing bulk screenshot testing on a regular basis.
+description: "Automated Screenshot API will help you capture full-page screenshots of any URL by invoking an API call to TestMu AI cloud servers."
 keywords:
   - automated screenshot api
   - automated screenshot generation
@@ -36,7 +36,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/automated-screenshot-api-for-cross-browser-testing/"
     },
     "headline": "Automated Screenshot API For Cross Browser Testing",
-    "description": "Automated Screenshot API will help you capture full-page screenshots of any URL by invoking an API call to TestMu AI cloud servers. You can ensure cross browser compatibility of your website stays in check by performing bulk screenshot testing on a regular basis.",
+    "description": "Automated Screenshot API will help you capture full-page screenshots of any URL by invoking an API call to TestMu AI cloud servers.",
     "url": "https://www.testmuai.com/support/docs/automated-screenshot-api-for-cross-browser-testing/",
     "image": {
       "@type": "ImageObject",

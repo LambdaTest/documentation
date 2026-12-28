@@ -2,7 +2,7 @@
 id: certificate-injection-on-realdevice
 title: Certificate Injection on Real Devices
 sidebar_label: Certificate Injection
-description: Upload and install custom CA certificates and client identities on TestMu AI real devices during manual app testing sessions to test apps that use SSL pinning, self-signed certificates, or mutual TLS.
+description: "Install custom CA certificates and client identities on real devices in manual app sessions to test SSL pinning, self-signed certificates or mutual TLS."
 keywords:
   - certificate injection
   - custom certificates
@@ -44,7 +44,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/certificate-injection-on-realdevice/"
     },
     "headline": "Certificate Injection on Real Devices",
-    "description": "Upload and install custom CA certificates and client identities on TestMu AI real devices during manual app testing sessions to test apps that use SSL pinning, self-signed certificates, or mutual TLS.",
+    "description": "Install custom CA certificates and client identities on real devices in manual app sessions to test SSL pinning, self-signed certificates or mutual TLS.",
     "url": "https://www.testmuai.com/support/docs/certificate-injection-on-realdevice/",
     "image": {
       "@type": "ImageObject",

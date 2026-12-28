@@ -3,7 +3,7 @@ id: kaneai-while-loops
 title: While Loops in KaneAI
 hide_title: false
 sidebar_label: While Loops
-description: Learn how to use While Loops in KaneAI to repeat test steps based on dynamic conditions, iterate over collections with JavaScript, and use the built-in {{loop_counter}} variable in natural-language steps and element selectors.
+description: "Use While Loops in KaneAI to repeat steps on dynamic conditions, iterate over collections with JavaScript, and use the {{loop_counter}} variable."
 keywords:
   - kaneai while loop
   - kaneai loops
@@ -33,7 +33,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/kaneai-while-loops/"
     },
     "headline": "While Loops in KaneAI",
-    "description": "Learn how to use While Loops in KaneAI to repeat test steps based on dynamic conditions, iterate over collections with JavaScript, and use the built-in {{loop_counter}} variable in natural-language steps and element selectors.",
+    "description": "Use While Loops in KaneAI to repeat steps on dynamic conditions, iterate over collections with JavaScript, and use the {{loop_counter}} variable.",
     "url": "https://www.testmuai.com/support/docs/kaneai-while-loops/",
     "image": {
       "@type": "ImageObject",
@@ -84,7 +84,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@context": "https://schema.org",
       "@type": "HowTo",
       "name": "Step\u2011by\u2011step Guide",
-      "description": "Learn how to use While Loops in KaneAI to repeat test steps based on dynamic conditions, iterate over collections with JavaScript, and use the built-in {{loop_counter}} variable in natural-language steps and element selectors.",
+      "description": "Use While Loops in KaneAI to repeat steps on dynamic conditions, iterate over collections with JavaScript, and use the {{loop_counter}} variable.",
       "step": [
         {
           "@type": "HowToStep",

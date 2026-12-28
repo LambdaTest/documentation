@@ -3,7 +3,7 @@ id: integrating-mattermost-with-lambdatest
 title: Integrating Mattermost With TestMu AI
 hide_title: true
 sidebar_label: Mattermost
-description: The TestMu AI Mattermost Integration allows you to share or push a bug to your specified Mattermost channel from the TestMu AI platform in a single click. You can share any UI observations and input with your team on Mattermost anytime, by just capturing a screenshot in the middle of your test session through TestMu AI. You can also annotate the screenshot or highlight your issue or input. The fields populated by you while marking as a bug through TestMu AI gets displayed as information on Mattermost for that testing instance.
+description: "The TestMu AI Mattermost Integration allows you to share or push a bug to your specified Mattermost channel from the TestMu AI platform in a single click."
 keywords:
   - mattermost integration
   - testmu ai integration
@@ -32,7 +32,7 @@ import CookieTrackingLogin from '@site/src/component/CookieTracking';
       "@id": "https://www.testmuai.com/support/docs/integrating-mattermost-with-testmu/"
     },
     "headline": "Integrating Mattermost With TestMu AI",
-    "description": "The TestMu AI Mattermost Integration allows you to share or push a bug to your specified Mattermost channel from the TestMu AI platform in a single click. You can share any UI observations and input with your team on Mattermost anytime, by just capturing a screenshot in the middle of your test session through TestMu AI. You can also annotate the screenshot or highlight your issue or input. The fields populated by you while marking as a bug through TestMu AI gets displayed as information on Mattermost for that testing instance.",
+    "description": "The TestMu AI Mattermost Integration allows you to share or push a bug to your specified Mattermost channel from the TestMu AI platform in a single click.",
     "url": "https://www.testmuai.com/support/docs/integrating-mattermost-with-testmu/",
     "image": {
       "@type": "ImageObject",

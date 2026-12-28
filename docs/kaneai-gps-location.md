@@ -1,6 +1,6 @@
 ﻿---
 id: kaneai-gps-location
-title: GPS Location Mocking for Mobile App and Mobile Browser Authoring
+title: "GPS Location Mocking for Mobile App and Browser Authoring"
 hide_title: false
 sidebar_label: GPS Location
 description: Learn how to use GPS Location Override feature in KaneAI for testing location-based functionalities in Mobile App and Mobile Browser sessions
@@ -29,7 +29,7 @@ canonical: https://www.testmuai.com/support/docs/kaneai-gps-location/
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/kaneai-gps-location/"
     },
-    "headline": "GPS Location Mocking for Mobile App and Mobile Browser Authoring",
+    "headline": "GPS Location Mocking for Mobile App and Browser Authoring",
     "description": "Learn how to use GPS Location Override feature in KaneAI for testing location-based functionalities in Mobile App and Mobile Browser sessions",
     "url": "https://www.testmuai.com/support/docs/kaneai-gps-location/",
     "image": {

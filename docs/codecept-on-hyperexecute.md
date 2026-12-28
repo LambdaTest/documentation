@@ -1,6 +1,6 @@
 ﻿---
 id: codecept-on-hyperexecute
-title: Run automation tests on HyperExecute using Puppeteer Codecept
+title: "Run Puppeteer CodeceptJS Tests on HyperExecute"
 hide_title: true
 sidebar_label: CodeceptJs
 description: Learn how to run Selenium automation tests on HyperExecute using the Puppeteer Codecept framework
@@ -41,7 +41,7 @@ slug: codecept-on-hyperexecute/
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/codecept-on-hyperexecute/"
     },
-    "headline": "Run automation tests on HyperExecute using Puppeteer Codecept",
+    "headline": "Run Puppeteer CodeceptJS Tests on HyperExecute",
     "description": "Learn how to run Selenium automation tests on HyperExecute using the Puppeteer Codecept framework",
     "url": "https://www.testmuai.com/support/docs/codecept-on-hyperexecute/",
     "image": {

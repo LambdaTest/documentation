@@ -1,9 +1,9 @@
 ---
 id: kaneai-authoring-session
-title: Authoring Session States, Cursor, and Running Steps in KaneAI
+title: "KaneAI Authoring Session States, Cursor and Steps"
 hide_title: false
 sidebar_label: Authoring Session
-description: Understand the KaneAI authoring session model - the Setting up, Authoring Steps, Paused, and Running states, the Error flag, the cursor, the four run actions, step statuses, and save states.
+description: "Understand the KaneAI authoring session model: states, the Error flag, the cursor, the four run actions, step statuses and save states."
 keywords:
   - kaneai authoring session
   - kaneai session states
@@ -37,8 +37,8 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/kaneai-authoring-session/"
     },
-    "headline": "Authoring Session States, Cursor, and Running Steps in KaneAI",
-    "description": "Understand the KaneAI authoring session model - the Setting up, Authoring Steps, Paused, and Running states, the Error flag, the cursor, the four run actions, step statuses, and save states.",
+    "headline": "KaneAI Authoring Session States, Cursor and Steps",
+    "description": "Understand the KaneAI authoring session model: states, the Error flag, the cursor, the four run actions, step statuses and save states.",
     "url": "https://www.testmuai.com/support/docs/kaneai-authoring-session/",
     "image": {
       "@type": "ImageObject",

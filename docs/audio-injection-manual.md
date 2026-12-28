@@ -2,7 +2,7 @@
 id: audio-injection-manual
 title: Audio Injection Manual Testing on Real Devices
 sidebar_label: Audio Injection
-description: Manually test microphone-driven flows on real Android and iOS devices in App Live by injecting pre-recorded audio files or streaming live input from your system mic.
+description: "Manually test microphone-driven flows on real Android and iOS devices in App Live by injecting pre-recorded audio or streaming live input from your mic."
 keywords:
   - audio injection
   - manual testing
@@ -37,7 +37,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/audio-injection-manual/"
     },
     "headline": "Audio Injection Manual Testing on Real Devices",
-    "description": "Manually test microphone-driven flows on real Android and iOS devices in App Live by injecting pre-recorded audio files or streaming live input from your system mic.",
+    "description": "Manually test microphone-driven flows on real Android and iOS devices in App Live by injecting pre-recorded audio or streaming live input from your mic.",
     "url": "https://www.testmuai.com/support/docs/audio-injection-manual/",
     "image": {
       "@type": "ImageObject",
@@ -88,7 +88,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@context": "https://schema.org",
       "@type": "HowTo",
       "name": "Manual Audio Injection Workflow in App Live",
-      "description": "Manually test microphone-driven flows on real Android and iOS devices in App Live by injecting pre-recorded audio files or streaming live input from your system mic.",
+      "description": "Manually test microphone-driven flows on real Android and iOS devices in App Live by injecting pre-recorded audio or streaming live input from your mic.",
       "step": [
         {
           "@type": "HowToStep",

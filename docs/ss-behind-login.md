@@ -3,7 +3,7 @@ id: ss-behind-login
 title: Taking Screenshots of Pages Behind Login
 hide_title: true
 sidebar_label: Taking Screenshots Behind Login
-description: With TestMu AI, now you can capture bulk screenshots of your web app or webpages, whether they behind a sign-in form or on a private staging server, for different browsers to measure the cross-browser compatibility.
+description: "Capture bulk screenshots of web apps or pages across browsers to check cross-browser compatibility, even behind a sign-in form or on private staging."
 keywords:
   - screenshot behind login
   - screenshot after login
@@ -34,7 +34,7 @@ import CookieTrackingLogin from '@site/src/component/CookieTracking';
       "@id": "https://www.testmuai.com/support/docs/taking-screenshots-of-pages-behind-login/"
     },
     "headline": "Taking Screenshots of Pages Behind Login",
-    "description": "With TestMu AI, now you can capture bulk screenshots of your web app or webpages, whether they behind a sign-in form or on a private staging server, for different browsers to measure the cross-browser compatibility.",
+    "description": "Capture bulk screenshots of web apps or pages across browsers to check cross-browser compatibility, even behind a sign-in form or on private staging.",
     "url": "https://www.testmuai.com/support/docs/taking-screenshots-of-pages-behind-login/",
     "image": {
       "@type": "ImageObject",

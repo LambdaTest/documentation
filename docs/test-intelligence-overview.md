@@ -2,7 +2,7 @@
 id: test-intelligence-overview
 title: AI Native Test Intelligence For Advance Test Analysis
 sidebar_label: Test Intelligence
-description: Test Intelligence is an AI Native analytics module that helps you to identify the flaky tests in your test suite. It provides you with the list of tests that are flaky and the reason behind the flakiness of the test.
+description: "Test Intelligence is an AI Native analytics module that helps you to identify the flaky tests in your test suite."
 keywords:
   - analytics
 url: https://www.testmuai.com/support/docs/test-intelligence-overview/
@@ -27,7 +27,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/test-intelligence-overview/"
     },
     "headline": "AI Native Test Intelligence For Advance Test Analysis",
-    "description": "Test Intelligence is an AI Native analytics module that helps you to identify the flaky tests in your test suite. It provides you with the list of tests that are flaky and the reason behind the flakiness of the test.",
+    "description": "Test Intelligence is an AI Native analytics module that helps you to identify the flaky tests in your test suite.",
     "url": "https://www.testmuai.com/support/docs/test-intelligence-overview/",
     "image": {
       "@type": "ImageObject",

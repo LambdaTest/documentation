@@ -1,9 +1,9 @@
 ---
 id: getting-started-with-kane-ai
-title: Introduction to KaneAI
+title: "What Is KaneAI? GenAI-Native Testing Agent"
 hide_title: false
 sidebar_label: Introduction to KaneAI
-description: World's first GenAI-Native testing assistant that simplifies end-to-end automation testing for web, mobile, and cloud apps, using natural language.
+description: "KaneAI is TestMu AI's GenAI-native testing agent. Author, run and maintain end-to-end tests for web and mobile apps using natural language."
 keywords:
   - ai testing tool
   - ai qa agent
@@ -33,8 +33,8 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/getting-started-with-kane-ai/"
     },
-    "headline": "Introduction to KaneAI",
-    "description": "World's first GenAI-Native testing assistant that simplifies end-to-end automation testing for web, mobile, and cloud apps, using natural language.",
+    "headline": "What Is KaneAI? GenAI-Native Testing Agent",
+    "description": "KaneAI is TestMu AI's GenAI-native testing agent. Author, run and maintain end-to-end tests for web and mobile apps using natural language.",
     "url": "https://www.testmuai.com/support/docs/getting-started-with-kane-ai/",
     "image": {
       "@type": "ImageObject",

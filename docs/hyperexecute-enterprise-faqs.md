@@ -3,7 +3,7 @@ id: he-enterprise-faqs
 title: Enterprise FAQs
 hide_title: true
 sidebar_label: Enterprise FAQs
-description: Get answers to all your queries about HyperExecute’s enterprise-level features, including SSO, dedicated support, custom setups, and more, enhancing your testing experience.
+description: "Answers about HyperExecute enterprise features, including SSO, dedicated support, custom setups and more."
 keywords:
   - TestMu AI Hyperexecute
   - TestMu AI Hyperexecute help
@@ -31,7 +31,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/hyperexecute-enterprise-faqs/"
     },
     "headline": "Enterprise FAQs",
-    "description": "Get answers to all your queries about HyperExecute\u2019s enterprise-level features, including SSO, dedicated support, custom setups, and more, enhancing your testing experience.",
+    "description": "Answers about HyperExecute enterprise features, including SSO, dedicated support, custom setups and more.",
     "url": "https://www.testmuai.com/support/docs/hyperexecute-enterprise-faqs/",
     "image": {
       "@type": "ImageObject",

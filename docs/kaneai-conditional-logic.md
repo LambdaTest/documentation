@@ -3,7 +3,7 @@ id: kaneai-conditional-logic
 title: Conditional Logic (If / Else‑If / Else) in KaneAI
 hide_title: false
 sidebar_label: Conditional Logic
-description: Learn how to use If, Else‑If, and Else conditions in KaneAI to build branching test flows with support for modules, JavaScript, API, and DB steps inside each branch.
+description: "Use If, Else-If and Else conditions in KaneAI to build branching test flows, with modules, JavaScript, API and DB steps inside each branch."
 keywords:
   - kaneai conditional logic
   - kaneai if else
@@ -32,7 +32,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/kaneai-conditional-logic/"
     },
     "headline": "Conditional Logic (If / Else\u2011If / Else) in KaneAI",
-    "description": "Learn how to use If, Else\u2011If, and Else conditions in KaneAI to build branching test flows with support for modules, JavaScript, API, and DB steps inside each branch.",
+    "description": "Use If, Else-If and Else conditions in KaneAI to build branching test flows, with modules, JavaScript, API and DB steps inside each branch.",
     "url": "https://www.testmuai.com/support/docs/kaneai-conditional-logic/",
     "image": {
       "@type": "ImageObject",
@@ -83,7 +83,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@context": "https://schema.org",
       "@type": "HowTo",
       "name": "Step\u2011by\u2011step Guide",
-      "description": "Learn how to use If, Else\u2011If, and Else conditions in KaneAI to build branching test flows with support for modules, JavaScript, API, and DB steps inside each branch.",
+      "description": "Use If, Else-If and Else conditions in KaneAI to build branching test flows, with modules, JavaScript, API and DB steps inside each branch.",
       "step": [
         {
           "@type": "HowToStep",

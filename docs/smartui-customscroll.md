@@ -2,7 +2,7 @@
 id: smartui-customscroll
 title: Custom Viewport Capture in SmartUI Screenshots
 sidebar_label: Custom Viewport
-description: Learn how to use SmartUI CustomScroll screenshots to preserve page and element scroll positions for pages with nested scroll containers, PDF viewers, data grids, modals, and virtualized lists.
+description: "Use SmartUI CustomScroll to preserve scroll positions in screenshots of nested scroll containers, PDF viewers, data grids, modals and virtualized lists."
 keywords:
   - smartui
   - customscroll
@@ -37,7 +37,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/smartui-customscroll/"
     },
     "headline": "Custom Viewport Capture in SmartUI Screenshots",
-    "description": "Learn how to use SmartUI CustomScroll screenshots to preserve page and element scroll positions for pages with nested scroll containers, PDF viewers, data grids, modals, and virtualized lists.",
+    "description": "Use SmartUI CustomScroll to preserve scroll positions in screenshots of nested scroll containers, PDF viewers, data grids, modals and virtualized lists.",
     "url": "https://www.testmuai.com/support/docs/smartui-customscroll/",
     "image": {
       "@type": "ImageObject",

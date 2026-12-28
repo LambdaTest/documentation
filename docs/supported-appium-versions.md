@@ -1,6 +1,6 @@
 ---
 id: supported-appium-versions
-title: Supported Appium Versions and Plugins on TestMu AI
+title: "Supported Appium Versions and Plugins"
 hide_title: true
 toc_max_heading_level: 2
 sidebar_label: "Supported Versions & Plugins"
@@ -46,7 +46,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/supported-appium-versions/"
     },
-    "headline": "Supported Appium Versions and Plugins on TestMu AI",
+    "headline": "Supported Appium Versions and Plugins",
     "description": "This document provides information about configuring Appium versions for tests on the TestMu AI platform and also provides list of supported versions.",
     "url": "https://www.testmuai.com/support/docs/supported-appium-versions/",
     "image": {

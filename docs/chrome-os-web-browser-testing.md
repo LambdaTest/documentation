@@ -1,9 +1,9 @@
 ---
 id: chrome-os-web-browser-testing
-title: ChromeOS (Chromebook) Web Browser Testing
+title: "Test Websites on ChromeOS (Chromebook) Browsers"
 hide_title: false
 sidebar_label: ChromeOS Web Browser Testing
-description: Chromebook (ChromeOS) web browser testing with features like bug marking, IP geolocation, device controls, session recording, network throttling, and more for seamless testing.
+description: "Test websites on ChromeOS (Chromebook) browsers with bug marking, IP geolocation, device controls, session recording and network throttling."
 keywords:
     - ChromeOS
     - ChromeOS webapp
@@ -33,8 +33,8 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/chrome-os-web-browser-testing/"
     },
-    "headline": "ChromeOS (Chromebook) Web Browser Testing",
-    "description": "Chromebook (ChromeOS) web browser testing with features like bug marking, IP geolocation, device controls, session recording, network throttling, and more for seamless testing.",
+    "headline": "Test Websites on ChromeOS (Chromebook) Browsers",
+    "description": "Test websites on ChromeOS (Chromebook) browsers with bug marking, IP geolocation, device controls, session recording and network throttling.",
     "url": "https://www.testmuai.com/support/docs/chrome-os-web-browser-testing/",
     "image": {
       "@type": "ImageObject",
@@ -78,7 +78,9 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
     "dateModified": "2026-07-14T19:15:31+05:30"
   }) }}
 />
-This document outlines how to leverage features like mark as bug, changing IP geolocation, in-depth device logs and network logs, etc. for your Real Time web browser testing on Chromebook (ChromeOS).
+Test your website on a Chromebook (ChromeOS) browser in a Real Time session on <BrandName />. This document outlines how to leverage features like mark as bug, changing IP geolocation, in-depth device logs and network logs, etc. for your ChromeOS web browser testing.
+
+To test an app instead, see [ChromeOS App Testing](/support/docs/chrome-os-app-testing/). For an overview of all ChromeOS options, see [ChromeOS (Chromebook) Testing](/support/docs/chrome-os-testing/).
 
 
 ## Steps to start your ChromeOS Web Browser Testing
@@ -93,7 +95,7 @@ This document outlines how to leverage features like mark as bug, changing IP ge
 </video>
 
 ## Device Controls
-The Device Control feature allows you tp perform certain actions with your device  within your current test session:
+The Device Control feature allows you to perform certain actions with your device within your current test session:
 
 - **Home:** Use this option to navigate to the device's home screen during a manual session.
 - **Volume:** Adjust the device volume directly within your testing session, ensuring optimal audio levels for your tests.

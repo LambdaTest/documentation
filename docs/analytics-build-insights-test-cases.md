@@ -2,7 +2,7 @@
 id: analytics-build-insights-test-cases
 title: Test Cases in Build Insights
 sidebar_label: Test Cases
-description: Analyze individual test cases inside your builds — test case lists and history, drilldowns, smart tags, flakiness, failure categories and anomaly notifications for Web and App Automation.
+description: "Analyze test cases inside builds: history, drilldowns, smart tags, flakiness, failure categories and anomaly notifications for Web and App Automation."
 keywords:
   - analytics
   - build insights
@@ -35,7 +35,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/analytics-build-insights-test-cases/"
     },
     "headline": "Test Cases in Build Insights",
-    "description": "Analyze individual test cases inside your builds — test case lists and history, drilldowns, smart tags, flakiness, failure categories and anomaly notifications for Web and App Automation.",
+    "description": "Analyze test cases inside builds: history, drilldowns, smart tags, flakiness, failure categories and anomaly notifications for Web and App Automation.",
     "url": "https://www.testmuai.com/support/docs/analytics-build-insights-test-cases/",
     "image": {
       "@type": "ImageObject",

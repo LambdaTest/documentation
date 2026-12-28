@@ -3,7 +3,7 @@ id: hyperexecute-jobs-label-filter
 title: "Filter HyperExecute Jobs by Label (AND / OR)"
 hide_title: false
 sidebar_label: Label Filter
-description: "Filter HyperExecute Jobs by label with AND (plain click) or OR (Shift + click) mode. Covers the Labels dialog, View Query, URL formats and how Label combines with other filters."
+description: "Filter HyperExecute Jobs by label with AND (plain click) or OR (Shift + click) mode."
 keywords:
   - TestMu AI HyperExecute
   - TestMu AI HyperExecute help
@@ -38,7 +38,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/hyperexecute-jobs-label-filter/"
     },
     "headline": "Filter HyperExecute Jobs by Label (AND / OR)",
-    "description": "Filter HyperExecute Jobs by label with AND (plain click) or OR (Shift + click) mode. Covers the Labels dialog, View Query, URL formats and how Label combines with other filters.",
+    "description": "Filter HyperExecute Jobs by label with AND (plain click) or OR (Shift + click) mode.",
     "url": "https://www.testmuai.com/support/docs/hyperexecute-jobs-label-filter/",
     "image": {
       "@type": "ImageObject",

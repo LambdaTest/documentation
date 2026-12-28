@@ -3,7 +3,7 @@ id: smart-ui-testing
 title: SmartUI Testing Using HyperExecute
 hide_title: false
 sidebar_label: HyperExecute SmartUI Testing
-description: Improve bug discovery using TestMu AI's Advanced Visual UI Regression Testing. Effortlessly pinpoint visual discrepancies and regression issues in recent builds to ensure impeccable app deployment.
+description: "Improve bug discovery using TestMu AI's Advanced Visual UI Regression Testing."
 keywords:
   - smart ui testing in testmu ai
   - smart ui testing in hyperexecute
@@ -44,7 +44,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/smart-ui-testing/"
     },
     "headline": "SmartUI Testing Using HyperExecute",
-    "description": "Improve bug discovery using TestMu AI's Advanced Visual UI Regression Testing. Effortlessly pinpoint visual discrepancies and regression issues in recent builds to ensure impeccable app deployment.",
+    "description": "Improve bug discovery using TestMu AI's Advanced Visual UI Regression Testing.",
     "url": "https://www.testmuai.com/support/docs/smart-ui-testing/",
     "image": {
       "@type": "ImageObject",

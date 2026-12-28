@@ -3,7 +3,7 @@ id: lt-browser-two
 title: LT Browser 2.0 - Test Website For Responsiveness Easily
 hide_title: true
 sidebar_label: Getting Started With LT Browser 2.0
-description: Built-on Chromium, LT Browser 2.0 enables you test website's responsiveness on over 50+ device viewports. Open your website in the LT Browser and perform live testing now!
+description: "Built-on Chromium, LT Browser 2.0 enables you test website's responsiveness on over 50+ device viewports."
 keywords:
     - responsive test
     - mobile friendly tester
@@ -63,7 +63,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/lt-browser-2/"
     },
     "headline": "LT Browser 2.0 - Test Website For Responsiveness Easily",
-    "description": "Built-on Chromium, LT Browser 2.0 enables you test website's responsiveness on over 50+ device viewports. Open your website in the LT Browser and perform live testing now!",
+    "description": "Built-on Chromium, LT Browser 2.0 enables you test website's responsiveness on over 50+ device viewports.",
     "url": "https://www.testmuai.com/support/docs/lt-browser-2/",
     "image": {
       "@type": "ImageObject",

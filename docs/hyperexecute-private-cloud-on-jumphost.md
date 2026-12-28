@@ -3,7 +3,7 @@ id: hyperexecute-private-cloud-on-jumphost
 title: HyperExecute Private Cloud on JumpHost
 hide_title: false
 sidebar_label: HyperExecute Private Cloud on JumpHost
-description: Deploy & run HyperExecute Private Cloud on Azure with JumpHost! Follow our guide for setup, test triggering, and dashboard viewing for a smooth, customizable testing experience.
+description: "Deploy & run HyperExecute Private Cloud on Azure with JumpHost!"
 keywords:
   - TestMu AI Hyperexecute
   - TestMu AI Hyperexecute help
@@ -30,7 +30,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/hyperexecute-private-cloud-on-jumphost/"
     },
     "headline": "HyperExecute Private Cloud on JumpHost",
-    "description": "Deploy & run HyperExecute Private Cloud on Azure with JumpHost! Follow our guide for setup, test triggering, and dashboard viewing for a smooth, customizable testing experience.",
+    "description": "Deploy & run HyperExecute Private Cloud on Azure with JumpHost!",
     "url": "https://www.testmuai.com/support/docs/hyperexecute-private-cloud-on-jumphost/",
     "image": {
       "@type": "ImageObject",

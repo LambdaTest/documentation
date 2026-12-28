@@ -2,7 +2,7 @@
 id: low-power-mode-on-real-devices
 title: Low Power/Battery Saver Mode on Real Devices
 sidebar_label: Low Power Mode
-description: Toggle Low Power Mode (iOS) and Battery Saver Mode (Android) during manual app testing sessions on real devices to validate app behavior under battery-saving conditions.
+description: "Toggle Low Power Mode (iOS) and Battery Saver Mode (Android) in manual app sessions on real devices to validate behavior under battery-saving conditions."
 keywords:
   - low power mode
   - battery saver mode
@@ -38,7 +38,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/low-power-mode-on-real-devices/"
     },
     "headline": "Low Power/Battery Saver Mode on Real Devices",
-    "description": "Toggle Low Power Mode (iOS) and Battery Saver Mode (Android) during manual app testing sessions on real devices to validate app behavior under battery-saving conditions.",
+    "description": "Toggle Low Power Mode (iOS) and Battery Saver Mode (Android) in manual app sessions on real devices to validate behavior under battery-saving conditions.",
     "url": "https://www.testmuai.com/support/docs/low-power-mode-on-real-devices/",
     "image": {
       "@type": "ImageObject",

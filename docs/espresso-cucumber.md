@@ -3,7 +3,7 @@ id: espresso-cucumber
 title: How to Run Cucumber Tests with Espresso on TestMu AI
 hide_title: true
 sidebar_label: Cucumber Tests
-description: Run cucumber-android Espresso test suites on TestMu AI real devices and emulators. Filter scenarios by tag, feature file or name, and download Cucumber reports in JUnit XML, JSON and HTML.
+description: "Run cucumber-android Espresso test suites on TestMu AI real devices and emulators."
 keywords:
   - espresso
   - cucumber
@@ -41,7 +41,7 @@ import VirtualDeviceTag from '@site/src/component/virtualDevice';
       "@id": "https://www.testmuai.com/support/docs/espresso-cucumber/"
     },
     "headline": "How to Run Cucumber Tests with Espresso on TestMu AI",
-    "description": "Run cucumber-android Espresso test suites on TestMu AI real devices and emulators. Filter scenarios by tag, feature file or name, and download Cucumber reports in JUnit XML, JSON and HTML.",
+    "description": "Run cucumber-android Espresso test suites on TestMu AI real devices and emulators.",
     "url": "https://www.testmuai.com/support/docs/espresso-cucumber/",
     "image": {
       "@type": "ImageObject",

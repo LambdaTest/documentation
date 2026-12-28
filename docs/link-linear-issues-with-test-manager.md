@@ -3,7 +3,7 @@ id: link-linear-issues-with-test-manager
 title: Link Linear Issues with Test Manager
 hide_title: true
 sidebar_label: Linear Integration
-description: Link Linear issues to test cases, test runs, test run instances, and steps in Test Manager, view live issue details, and unlink them when the defect no longer applies.
+description: "Link Linear issues to test cases, test runs, run instances and steps in Test Manager, view live issue details, and unlink them when no longer relevant."
 keywords:
   - link linear issues
   - link linear issues with test manager
@@ -30,7 +30,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/link-linear-issues-with-test-manager/"
     },
     "headline": "Link Linear Issues with Test Manager",
-    "description": "Link Linear issues to test cases, test runs, test run instances, and steps in Test Manager, view live issue details, and unlink them when the defect no longer applies.",
+    "description": "Link Linear issues to test cases, test runs, run instances and steps in Test Manager, view live issue details, and unlink them when no longer relevant.",
     "url": "https://www.testmuai.com/support/docs/link-linear-issues-with-test-manager/",
     "image": {
       "@type": "ImageObject",
