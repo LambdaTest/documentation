@@ -133,7 +133,7 @@ Inboxes that KaneAI creates also appear on the **Email Inbox** page, with the va
 
 In Classic, create an inbox before you use it in a test. In New Experience, this is optional.
 
-1. Open the [Variables page](https://www.testmuai.com/login/?redirectTo=https://kaneai.lambdatest.com/variables) and select **Email Inbox**.
+1. Open the [Variables page](https://www.testmuai.com/login/?redirectTo=https://kaneai.lambdatest.com/variables) and select **Email Inbox**. In [AI Test Factory](/support/docs/ai-test-factory-guide/), open **Library** and select **Email inbox**.
 2. Click **Create New**.
 3. Enter an **Inbox name**. Use 3 to 30 lowercase letters, digits, or underscores, starting with a letter. Tests refer to the inbox by this name, for example `{{inbox.verify}}`.
 4. Choose an **Address type**, and click **Create Inbox**.
@@ -214,6 +214,22 @@ If the inbox has no variables yet, KaneAI asks which values your tests should re
 :::caution
 Values read from an email, including verification codes, are shown as plain text on the test summary. Use test accounts, not real ones.
 :::
+
+## See the Email Step in Test Cases and Test Runs
+
+After you save the test, open the test case. On the **Test Summary** tab, a **Read email** step shows:
+
+- The inbox address and its type.
+- The subject and sender of the email that the step read while you authored the test.
+- **Inbox Variables**, with the values from that email. Use the full name, such as `{{inbox.verify.code}}`, in other steps.
+
+The email itself does not open from this page. A plain language email step shows only its instruction.
+
+<img loading="lazy" src={require('../assets/images/kane-ai/features/email-inbox/test-case-email-step.png').default} alt="Test Summary tab of a test case with a Read email step, the email it read, and its inbox variables" className="doc_img"/>
+
+To check an email step after a run, open the test run, go to **Test Instances**, and open the test. In New Experience runs, each email step shows whether it passed and how long it took, including the time spent waiting for the email. Select the step to see your app at that point in the run. This page does not show the email or the values that the step read.
+
+<img loading="lazy" src={require('../assets/images/kane-ai/features/email-inbox/test-run-email-step.png').default} alt="Test instance in a test run with the Read email step selected and the app shown beside it" className="doc_img"/>
 
 ## Update an Inbox When an Email Changes
 
