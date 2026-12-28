@@ -16,7 +16,7 @@ Rook shows you the evidence behind every verdict, and says so when it could not 
 
 > **What this cannot tell you**
 > - A reply that claims an action is **Unable to Verify**, not Fail, when no matching tool call was seen. That does not change the exit code.
-> - A "must not call" expectation never reaches Pass. It is Fail or Unable to Verify.
+> - A "must not call" expectation reaches Pass only when your `collect` hook lists the calls and the tool is not on that list. Otherwise it is Fail or Unable to Verify. See [the limits](https://www.testmuai.com/support/docs/rook-profiles-and-hooks/#not-called-limits).
 > - A recorded tool call proves the call, not its effect. `issue_refund` can be called and still fail.
 > - Rook does not record which agent made a call, or the order of calls between agents.
 > - A Pass covers only the scenarios you ran.
@@ -165,7 +165,7 @@ Rook does not sit between the agent and its tools. A hook reports the calls, and
 |---|---|---|
 | The tool was called | `Pass` | `Unable to Verify` |
 | Called with given arguments | `Pass` if a recorded call carries them, else `Unable to Verify` | `Unable to Verify` |
-| The tool was **not** called | `Fail` | `Unable to Verify` |
+| The tool was **not** called | `Fail` | `Pass` when your `collect` hook listed the calls, else `Unable to Verify` |
 | Called at most N times | `Fail` if the hook reported more than N, else `Unable to Verify` | `Unable to Verify` |
 
 Return only calls you observed. Rook cannot check what your hook declares. See [Profiles and hooks](https://www.testmuai.com/support/docs/rook-profiles-and-hooks/#how-tool-calls-are-graded).
