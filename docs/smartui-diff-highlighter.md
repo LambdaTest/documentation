@@ -2,7 +2,7 @@
 id: smartui-diff-highlighter
 title: Diff Highlighter & Navigation
 sidebar_label: Diff Highlighter
-description: Quickly discover and review visual differences with SmartUI's diff navigation and highlight. Use Previous, Next, and Highlight to find every change without manual scanning.
+description: "Quickly discover and review visual differences with SmartUI's diff navigation and highlight."
 keywords:
   - diff highlighter
   - visual diff navigation
@@ -32,7 +32,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/smartui-diff-highlighter/"
     },
     "headline": "Diff Highlighter & Navigation",
-    "description": "Quickly discover and review visual differences with SmartUI's diff navigation and highlight. Use Previous, Next, and Highlight to find every change without manual scanning.",
+    "description": "Quickly discover and review visual differences with SmartUI's diff navigation and highlight.",
     "url": "https://www.testmuai.com/support/docs/smartui-diff-highlighter/",
     "image": {
       "@type": "ImageObject",
@@ -83,7 +83,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@context": "https://schema.org",
       "@type": "HowTo",
       "name": "How to Use Diff Navigation",
-      "description": "Quickly discover and review visual differences with SmartUI's diff navigation and highlight. Use Previous, Next, and Highlight to find every change without manual scanning.",
+      "description": "Quickly discover and review visual differences with SmartUI's diff navigation and highlight.",
       "step": [
         {
           "@type": "HowToStep",

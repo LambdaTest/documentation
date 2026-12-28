@@ -2,7 +2,7 @@
 id: smartui-storybook-ci-gating
 title: Fail CI on Visual Changes with SmartUI Storybook
 sidebar_label: CI Gating and Exit Codes
-description: Learn how to fail a CI job on visual changes with the SmartUI Storybook CLI using --fail-on, save build results with --fetch-results, and handle each exit code in GitHub Actions, GitLab CI and Jenkins.
+description: "Fail CI jobs on visual changes with SmartUI Storybook CLI --fail-on, save results with --fetch-results and handle exit codes in common CI tools."
 keywords:
   - SmartUI Storybook
   - Storybook visual testing in CI
@@ -34,7 +34,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/smartui-storybook-ci-gating/"
     },
     "headline": "Fail CI on Visual Changes with SmartUI Storybook",
-    "description": "Learn how to fail a CI job on visual changes with the SmartUI Storybook CLI using --fail-on, save build results with --fetch-results, and handle each exit code in GitHub Actions, GitLab CI and Jenkins.",
+    "description": "Fail CI jobs on visual changes with SmartUI Storybook CLI --fail-on, save results with --fetch-results and handle exit codes in common CI tools.",
     "url": "https://www.testmuai.com/support/docs/smartui-storybook-ci-gating/",
     "image": {
       "@type": "ImageObject",

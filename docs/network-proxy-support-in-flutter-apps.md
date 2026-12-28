@@ -2,7 +2,7 @@
 id: network-proxy-support-in-flutter-apps
 title: Network Proxy Support in Flutter Apps
 sidebar_label: Network Proxy Support
-description: Learn why Flutter apps ignore the device network proxy by default, how to update your app to honor it, and how to capture network logs with the network capability on TestMu AI.
+description: "Learn why Flutter apps ignore the device network proxy by default, how to make your app honor it, and how to capture network logs on TestMu AI."
 keywords:
   - flutter
   - testmu ai
@@ -63,7 +63,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/network-proxy-support-in-flutter-apps/"
     },
     "headline": "Network Proxy Support in Flutter Apps",
-    "description": "Learn why Flutter apps ignore the device network proxy by default, how to update your app to honor it, and how to capture network logs with the network capability on TestMu AI.",
+    "description": "Learn why Flutter apps ignore the device network proxy by default, how to make your app honor it, and how to capture network logs on TestMu AI.",
     "url": "https://www.testmuai.com/support/docs/network-proxy-support-in-flutter-apps/",
     "image": {
       "@type": "ImageObject",
@@ -161,7 +161,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@context": "https://schema.org",
       "@type": "HowTo",
       "name": "Enable Network Proxy Support in a Flutter App",
-      "description": "Learn why Flutter apps ignore the device network proxy by default, how to update your app to honor it, and how to capture network logs with the network capability on TestMu AI.",
+      "description": "Learn why Flutter apps ignore the device network proxy by default, how to make your app honor it, and how to capture network logs on TestMu AI.",
       "step": [
         {
           "@type": "HowToStep",

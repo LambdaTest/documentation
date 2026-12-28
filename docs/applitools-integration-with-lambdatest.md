@@ -2,7 +2,7 @@
 id: applitools-integration-with-lambdatest
 title: Applitools Integration With TestMu AI
 sidebar_label: Applitools
-description: TestMu AI integration with Applitools will allow you perform automated cross browser testing on more than 2000 real browsers running on real operating systems, hosted on a cloud-based Selenium Grid. You can execute your automation test script on TestMu AI Selenium Grid directly from your Applitools instance.
+description: "Run automated cross browser tests on 2000+ real browsers on TestMu AI Selenium Grid directly from your Applitools instance with the Applitools integration."
 keywords:
   - testmu ai integrations
   - testmu ai integration with applitools
@@ -35,7 +35,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/applitools-integration-with-testmu/"
     },
     "headline": "Applitools Integration With TestMu AI",
-    "description": "TestMu AI integration with Applitools will allow you perform automated cross browser testing on more than 2000 real browsers running on real operating systems, hosted on a cloud-based Selenium Grid. You can execute your automation test script on TestMu AI Selenium Grid directly from your Applitools instance.",
+    "description": "Run automated cross browser tests on 2000+ real browsers on TestMu AI Selenium Grid directly from your Applitools instance with the Applitools integration.",
     "url": "https://www.testmuai.com/support/docs/applitools-integration-with-testmu/",
     "image": {
       "@type": "ImageObject",

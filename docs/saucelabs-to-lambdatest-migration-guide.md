@@ -3,7 +3,7 @@ id: saucelabs-to-lambdatest-migration-guide
 title: How to migrate from Sauce Labs to TestMu AI
 hide_title: true
 sidebar_label: Sauce Labs To TestMu AI Migration
-description: Using this guide, you can seamlessly migrate from Sauce Labs to TestMu AI. It showcases a hands-on implementation using which you can run tests on TestMu AI (within few minutes)
+description: "Using this guide, you can seamlessly migrate from Sauce Labs to TestMu AI."
 keywords:
   - saucelabs testmu ai migration
   - saucelabs testmu ai porting
@@ -45,7 +45,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/saucelabs-to-testmu-migration-guide/"
     },
     "headline": "How to migrate from Sauce Labs to TestMu AI",
-    "description": "Using this guide, you can seamlessly migrate from Sauce Labs to TestMu AI. It showcases a hands-on implementation using which you can run tests on TestMu AI (within few minutes)",
+    "description": "Using this guide, you can seamlessly migrate from Sauce Labs to TestMu AI.",
     "url": "https://www.testmuai.com/support/docs/saucelabs-to-testmu-migration-guide/",
     "image": {
       "@type": "ImageObject",

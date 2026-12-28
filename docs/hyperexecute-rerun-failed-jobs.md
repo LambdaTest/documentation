@@ -3,7 +3,7 @@ id: hyperexecute-rerun-failed-jobs
 title: Rerun Failed Jobs on HyperExecute
 hide_title: false
 sidebar_label: Rerun Failed Jobs
-description: Rerun a HyperExecute job from the job page, with all scenarios or only the failed ones. Covers the Git token it needs, commit choice, concurrency, how failed scenarios are picked and when Rerun is unavailable.
+description: "Rerun a HyperExecute job from the job page, with all scenarios or only the failed ones."
 keywords:
   - TestMu AI Hyperexecute
   - TestMu AI Hyperexecute help
@@ -35,7 +35,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/hyperexecute-rerun-failed-jobs/"
     },
     "headline": "Rerun Failed Jobs on HyperExecute",
-    "description": "Rerun a HyperExecute job from the job page, with all scenarios or only the failed ones. Covers the Git token it needs, commit choice, concurrency, how failed scenarios are picked and when Rerun is unavailable.",
+    "description": "Rerun a HyperExecute job from the job page, with all scenarios or only the failed ones.",
     "url": "https://www.testmuai.com/support/docs/hyperexecute-rerun-failed-jobs/",
     "image": {
       "@type": "ImageObject",

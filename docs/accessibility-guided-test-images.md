@@ -3,7 +3,7 @@ id: accessibility-guided-test-images
 title: Images Guided Test
 hide_title: false
 sidebar_label: Images
-description: The Images guided test finds every image on the page and checks its text alternative, including decorative images, images of text, and complex images such as charts.
+description: "The Images guided test finds every image on the page and checks its text alternative, including decorative images, images of text and complex charts."
 keywords:
   - TestMu AI
   - Accessibility

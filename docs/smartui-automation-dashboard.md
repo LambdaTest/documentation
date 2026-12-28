@@ -2,7 +2,7 @@
 id: smartui-automation-dashboard
 title: SmartUI in the Automation Dashboard
 sidebar_label: SmartUI in Automation Dashboard
-description: View, group, and review SmartUI visual regression results directly inside the Automation Dashboard, without switching products. Every test run that captures SmartUI screenshots now has a dedicated SmartUI tab for in-context triage.
+description: "View, group, and review SmartUI visual regression results directly inside the Automation Dashboard, without switching products."
 keywords:
   - SmartUI
   - Automation Dashboard
@@ -82,7 +82,7 @@ Open any test in the Automation Dashboard and select the **SmartUI tab**. Users 
       "@id": "https://www.testmuai.com/support/docs/smartui-automation-dashboard/"
     },
     "headline": "SmartUI in the Automation Dashboard",
-    "description": "View, group, and review SmartUI visual regression results directly inside the Automation Dashboard, without switching products. Every test run that captures SmartUI screenshots now has a dedicated SmartUI tab for in-context triage.",
+    "description": "View, group, and review SmartUI visual regression results directly inside the Automation Dashboard, without switching products.",
     "url": "https://www.testmuai.com/support/docs/smartui-automation-dashboard/",
     "image": {
       "@type": "ImageObject",

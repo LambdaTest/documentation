@@ -3,7 +3,7 @@ id: accessibility-guided-test-keyboard
 title: Keyboard Guided Test
 hide_title: false
 sidebar_label: Keyboard
-description: The Keyboard guided test tabs through the page with real key presses, records the focus order, and checks for keyboard traps, unreachable controls, missing focus indicators, and focus hidden by other content.
+description: "The Keyboard guided test tabs through the page with real key presses and checks for keyboard traps, unreachable controls and missing or hidden focus indicators."
 keywords:
   - TestMu AI
   - Accessibility

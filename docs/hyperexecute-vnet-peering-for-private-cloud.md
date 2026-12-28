@@ -3,7 +3,7 @@ id: hyperexecute-vnet-peering-for-private-cloud
 title: VNet Peering and VNet Links
 hide_title: true
 sidebar_label: VNet Peering and VNet Links
-description: Secure your HyperExecute Private setup with VNet Peering & Links! Our guide helps provision resources, deploy ARM templates, and connect VNets for optimal testing.
+description: "Secure your HyperExecute Private setup with VNet Peering & Links!"
 keywords:
   - TestMu AI Hyperexecute
   - TestMu AI Hyperexecute help
@@ -31,7 +31,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/hyperexecute-vnet-peering-for-private-cloud/"
     },
     "headline": "VNet Peering and VNet Links",
-    "description": "Secure your HyperExecute Private setup with VNet Peering & Links! Our guide helps provision resources, deploy ARM templates, and connect VNets for optimal testing.",
+    "description": "Secure your HyperExecute Private setup with VNet Peering & Links!",
     "url": "https://www.testmuai.com/support/docs/hyperexecute-vnet-peering-for-private-cloud/",
     "image": {
       "@type": "ImageObject",

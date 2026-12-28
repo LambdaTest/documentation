@@ -3,7 +3,7 @@ id: performance-report
 title: Performance Report
 hide_title: true
 sidebar_label: Performance Report
-description: LT Browser integrates with Google Lighthouse that allows you to view the performance report of your web-page instantly. Along with testing the website's responsiveness, you can now test your website performance statistics across 50+ pre-installed device viewports.
+description: "LT Browser integrates with Google Lighthouse that allows you to view the performance report of your web-page instantly."
 keywords:
     - performance report
     - LT browesr integration
@@ -31,7 +31,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/performance-report/"
     },
     "headline": "Performance Report",
-    "description": "LT Browser integrates with Google Lighthouse that allows you to view the performance report of your web-page instantly. Along with testing the website's responsiveness, you can now test your website performance statistics across 50+ pre-installed device viewports.",
+    "description": "LT Browser integrates with Google Lighthouse that allows you to view the performance report of your web-page instantly.",
     "url": "https://www.testmuai.com/support/docs/performance-report/",
     "image": {
       "@type": "ImageObject",

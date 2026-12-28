@@ -3,7 +3,7 @@ id: hyperexecute-integrate-azure-test-plan
 title: Integrate Test Cases 
 hide_title: true
 sidebar_label: Integrate the Test Cases
-description: To ensure effective test execution, integrate your test plan with HyperExecute by downloading the required executable files, configuring YAML files, and starting your test plan.
+description: "Integrate your Azure test plan with HyperExecute: download the required executables, configure YAML files and start your test plan."
 keywords:
     - hyperexecute integrations
     - hyperexecute integrations with products
@@ -37,7 +37,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/hyperexecute-integrate-azure-test-plan/"
     },
     "headline": "Integrate Test Cases",
-    "description": "To ensure effective test execution, integrate your test plan with HyperExecute by downloading the required executable files, configuring YAML files, and starting your test plan.",
+    "description": "Integrate your Azure test plan with HyperExecute: download the required executables, configure YAML files and start your test plan.",
     "url": "https://www.testmuai.com/support/docs/hyperexecute-integrate-azure-test-plan/",
     "image": {
       "@type": "ImageObject",

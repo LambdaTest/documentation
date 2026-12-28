@@ -2,7 +2,7 @@
 id: audio-injection-manual-browser
 title: Audio Injection Manual Testing on Real Device Browsers
 sidebar_label: Audio Injection
-description: Manually test microphone-driven web flows on real Android and iOS device browsers in Real Time by injecting pre-recorded audio files or streaming live input from your system mic.
+description: "Manually test microphone-driven web flows on real Android and iOS browsers in Real Time by injecting pre-recorded audio or streaming live input from your mic."
 keywords:
   - audio injection
   - manual testing
@@ -38,7 +38,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/audio-injection-manual-browser/"
     },
     "headline": "Audio Injection Manual Testing on Real Device Browsers",
-    "description": "Manually test microphone-driven web flows on real Android and iOS device browsers in Real Time by injecting pre-recorded audio files or streaming live input from your system mic.",
+    "description": "Manually test microphone-driven web flows on real Android and iOS browsers in Real Time by injecting pre-recorded audio or streaming live input from your mic.",
     "url": "https://www.testmuai.com/support/docs/audio-injection-manual-browser/",
     "image": {
       "@type": "ImageObject",
@@ -89,7 +89,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@context": "https://schema.org",
       "@type": "HowTo",
       "name": "Manual Audio Injection Workflow in Browser Testing",
-      "description": "Manually test microphone-driven web flows on real Android and iOS device browsers in Real Time by injecting pre-recorded audio files or streaming live input from your system mic.",
+      "description": "Manually test microphone-driven web flows on real Android and iOS browsers in Real Time by injecting pre-recorded audio or streaming live input from your mic.",
       "step": [
         {
           "@type": "HowToStep",

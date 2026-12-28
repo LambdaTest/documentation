@@ -2,7 +2,7 @@
 id: smartui-baseline-history
 title: Baseline History
 sidebar_label: Baseline History
-description: Learn how Baseline History in TestMu AI's SmartUI shows which build a project's baseline points at today, which builds held the role before it, and every event that changed a reference image.
+description: "SmartUI Baseline History shows which build your project's baseline points at, which builds held it before, and every event that changed a reference image."
 keywords:
   - Visual Regression
   - Visual Regression Testing Guide
@@ -35,7 +35,7 @@ import { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/smartui-baseline-history/"
     },
     "headline": "Baseline History",
-    "description": "Learn how Baseline History in TestMu AI's SmartUI shows which build a project's baseline points at today, which builds held the role before it, and every event that changed a reference image.",
+    "description": "SmartUI Baseline History shows which build your project's baseline points at, which builds held it before, and every event that changed a reference image.",
     "url": "https://www.testmuai.com/support/docs/smartui-baseline-history/",
     "image": {
       "@type": "ImageObject",

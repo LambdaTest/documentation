@@ -2,7 +2,7 @@
 id: network-configurations-in-real-devices
 title: Network Configurations in App Live
 sidebar_label: Network Configurations
-description: Learn how to configure and capture HTTP/S traffic on real devices during manual testing in App Live & Browser Live, with options for content capture and domain filtering.
+description: "Configure and capture HTTP/S traffic on real devices during manual testing in App Live and Browser Live, with content capture and domain filtering options."
 keywords:
   - testmu ai manual testing
   - network logs
@@ -31,7 +31,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/network-configurations-in-real-devices/"
     },
     "headline": "Network Configurations in App Live",
-    "description": "Learn how to configure and capture HTTP/S traffic on real devices during manual testing in App Live & Browser Live, with options for content capture and domain filtering.",
+    "description": "Configure and capture HTTP/S traffic on real devices during manual testing in App Live and Browser Live, with content capture and domain filtering options.",
     "url": "https://www.testmuai.com/support/docs/network-configurations-in-real-devices/",
     "image": {
       "@type": "ImageObject",
@@ -82,7 +82,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@context": "https://schema.org",
       "@type": "HowTo",
       "name": "Enabling Network Configuration",
-      "description": "Learn how to configure and capture HTTP/S traffic on real devices during manual testing in App Live & Browser Live, with options for content capture and domain filtering.",
+      "description": "Configure and capture HTTP/S traffic on real devices during manual testing in App Live and Browser Live, with content capture and domain filtering options.",
       "step": [
         {
           "@type": "HowToStep",

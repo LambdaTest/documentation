@@ -2,7 +2,7 @@
 id: accessibility-screen-reader-automation-hooks
 title: "Screen Reader Automation: Executor Hooks"
 sidebar_label: Executor Hooks
-description: "Control TalkBack and VoiceOver from your Appium script on TestMu AI real devices with lambda_executor hooks: enable the screen reader, perform navigation gestures, read the spoken output, and assert on it in your tests."
+description: "Control TalkBack and VoiceOver from your Appium script with lambda_executor hooks: enable the screen reader, navigate, read spoken output and assert on it."
 keywords:
   - screen reader executor
   - lambda_executor screenReader

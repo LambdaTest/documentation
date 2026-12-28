@@ -3,7 +3,7 @@ id: microsoft-team
 title: Microsoft Teams App Integration
 hide_title: true
 sidebar_label: Microsoft Teams App
-description: This documentation will help you integrate Microsoft Teams App with TestMu AI to run the real-time and screenshot tests directly from any personal chat or team channel.
+description: "Integrate the Microsoft Teams App with TestMu AI to run real-time and screenshot tests from any personal chat or team channel."
 keywords:
 - integrate testmu ai with ms teams
 - integrate testmu ai with microsoft teams app
@@ -30,7 +30,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/microsoft-teams-app/"
     },
     "headline": "Microsoft Teams App Integration",
-    "description": "This documentation will help you integrate Microsoft Teams App with TestMu AI to run the real-time and screenshot tests directly from any personal chat or team channel.",
+    "description": "Integrate the Microsoft Teams App with TestMu AI to run real-time and screenshot tests from any personal chat or team channel.",
     "url": "https://www.testmuai.com/support/docs/microsoft-teams-app/",
     "image": {
       "@type": "ImageObject",

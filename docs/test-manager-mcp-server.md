@@ -3,7 +3,7 @@ id: test-manager-mcp-server
 title: Introducing Test Manager MCP Tool
 hide_title: false
 sidebar_label: Test Manager
-description: Manage the complete test management lifecycle with Test Manager MCP Tool. Generate test cases with AI, build configured test runs, record results in bulk, and track milestones and coverage from your AI client.
+description: "Manage the complete test management lifecycle with Test Manager MCP Tool."
 keywords:
   - test manager
   - test case management
@@ -39,7 +39,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/test-manager-mcp-server/"
     },
     "headline": "Introducing Test Manager MCP Tool",
-    "description": "Manage the complete test management lifecycle with Test Manager MCP Tool. Generate test cases with AI, build configured test runs, record results in bulk, and track milestones and coverage from your AI client.",
+    "description": "Manage the complete test management lifecycle with Test Manager MCP Tool.",
     "url": "https://www.testmuai.com/support/docs/test-manager-mcp-server/",
     "image": {
       "@type": "ImageObject",

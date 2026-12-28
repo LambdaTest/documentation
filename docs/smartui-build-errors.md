@@ -1,6 +1,6 @@
 ---
 id: smartui-build-errors
-title: Build Errors in SmartUI - Find Out Why a Screenshot Is Missing
+title: "SmartUI Build Errors: Why a Screenshot Is Missing"
 sidebar_label: Build Errors
 description: Build errors show which screenshots of a SmartUI build were not captured, why each one failed, and how to fix it. See them in the Issues tab of the build.
 keywords:
@@ -31,7 +31,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/smartui-build-errors/"
     },
-    "headline": "Build Errors in SmartUI - Find Out Why a Screenshot Is Missing",
+    "headline": "SmartUI Build Errors: Why a Screenshot Is Missing",
     "description": "Build errors show which screenshots of a SmartUI build were not captured, why each one failed, and how to fix it. See them in the Issues tab of the build.",
     "url": "https://www.testmuai.com/support/docs/smartui-build-errors/",
     "image": {

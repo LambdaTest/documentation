@@ -1,9 +1,9 @@
 ﻿---
 id: underpass-tunnel-application
-title: Using TestMu AI Underpass | A Desktop Application For Localhost Testing
+title: "TestMu Underpass: Desktop App for Localhost Testing"
 hide_title: true
 sidebar_label: Underpass Application For Secure Tunnel
-description: With TestMu AI Underpass, you can perform cross browser testing of locally hosted web applications on 3000+ browsers for both mobile &amp; desktop, without executing any command from your terminal.
+description: "Download TestMu AI Underpass, formerly LambdaTest Underpass, a desktop app to test locally hosted web apps on 3000+ browsers without terminal commands."
 keywords:
   - local app testing
   - testmu ai local testing
@@ -33,8 +33,8 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/underpass-tunnel-application/"
     },
-    "headline": "Using TestMu AI Underpass | A Desktop Application For Localhost Testing",
-    "description": "With TestMu AI Underpass, you can perform cross browser testing of locally hosted web applications on 3000+ browsers for both mobile &amp; desktop, without executing any command from your terminal.",
+    "headline": "TestMu Underpass: Desktop App for Localhost Testing",
+    "description": "Download TestMu AI Underpass, formerly LambdaTest Underpass, a desktop app to test locally hosted web apps on 3000+ browsers without terminal commands.",
     "url": "https://www.testmuai.com/support/docs/underpass-tunnel-application/",
     "image": {
       "@type": "ImageObject",

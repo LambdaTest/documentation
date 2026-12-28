@@ -2,7 +2,7 @@
 id: rerun-automation-tests
 title: Re-Run Automation Tests
 sidebar_label: Re-Run Tests
-description: Re-run a Selenium test from the TestMu AI Automation Dashboard using Replay to run it again live, or Reproduce to replay it against captured network and DOM data.
+description: "Re-run a Selenium test from the Automation Dashboard using Replay to run it again live, or Reproduce to replay it against captured network and DOM data."
 keywords:
   - re-run automation test
   - replay selenium test
@@ -33,7 +33,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/rerun-automation-tests/"
     },
     "headline": "Re-Run Automation Tests",
-    "description": "Re-run a Selenium test from the TestMu AI Automation Dashboard using Replay to run it again live, or Reproduce to replay it against captured network and DOM data.",
+    "description": "Re-run a Selenium test from the Automation Dashboard using Replay to run it again live, or Reproduce to replay it against captured network and DOM data.",
     "url": "https://www.testmuai.com/support/docs/rerun-automation-tests/",
     "image": {
       "@type": "ImageObject",

@@ -2,7 +2,7 @@
 id: smartui-omni-projects
 title: Omni Projects
 sidebar_label: Omni Projects
-description: Learn how Omni projects in TestMu AI's SmartUI let website, app, PDF, Figma, Storybook and image capture sources co-exist in a single project, and how they differ from standard single-source project types.
+description: "SmartUI Omni projects let website, app, PDF, Figma, Storybook and image sources co-exist in one project; see how they differ from single-source projects."
 keywords:
   - Visual Regression
   - Visual Regression Testing Guide
@@ -39,7 +39,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/smartui-omni-projects/"
     },
     "headline": "Omni Projects",
-    "description": "Learn how Omni projects in TestMu AI's SmartUI let website, app, PDF, Figma, Storybook and image capture sources co-exist in a single project, and how they differ from standard single-source project types.",
+    "description": "SmartUI Omni projects let website, app, PDF, Figma, Storybook and image sources co-exist in one project; see how they differ from single-source projects.",
     "url": "https://www.testmuai.com/support/docs/smartui-omni-projects/",
     "image": {
       "@type": "ImageObject",

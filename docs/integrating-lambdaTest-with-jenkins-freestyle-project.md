@@ -2,7 +2,7 @@
 id: integrating-lambdaTest-with-jenkins-freestyle-project
 title: Integrate TestMu AI With Jenkins Freestyle Project
 sidebar_label: Integrate TestMu AI With Jenkins Freestyle Project
-description: This document will help you integrate your Jenkins freestyle project with TestMu AI to ensure your Selenium testing scripts are executed on a cloud-based Grid of 3000+ real browsers.
+description: "Integrate your Jenkins freestyle project with TestMu AI to run Selenium scripts on a cloud Grid of 3000+ real browsers."
 keywords:
   - jenkins 
   - freestyle project 
@@ -31,7 +31,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/integrating-testmu-with-jenkins-freestyle-project/"
     },
     "headline": "Integrate TestMu AI With Jenkins Freestyle Project",
-    "description": "This document will help you integrate your Jenkins freestyle project with TestMu AI to ensure your Selenium testing scripts are executed on a cloud-based Grid of 3000+ real browsers.",
+    "description": "Integrate your Jenkins freestyle project with TestMu AI to run Selenium scripts on a cloud Grid of 3000+ real browsers.",
     "url": "https://www.testmuai.com/support/docs/integrating-testmu-with-jenkins-freestyle-project/",
     "image": {
       "@type": "ImageObject",

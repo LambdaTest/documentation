@@ -3,7 +3,7 @@ id: real-time-mobile-app-testing-tools
 title: How to use Testing Tools for Mobile Applications?
 hide_title: false
 sidebar_label: Testing Tools
-description: Enhance mobile app testing with TestMu AI's comprehensive tools. Simulate actions, capture screenshots, record sessions, and more. Test across devices, locations, and network conditions for optimal results.
+description: "Enhance mobile app testing with TestMu AI's comprehensive tools. Simulate actions, capture screenshots, record sessions, and more."
 keywords:
   - real time testing in testmu ai
   - testmu ai real time testing feature
@@ -37,7 +37,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/real-time-mobile-app-testing-tools/"
     },
     "headline": "How to use Testing Tools for Mobile Applications?",
-    "description": "Enhance mobile app testing with TestMu AI's comprehensive tools. Simulate actions, capture screenshots, record sessions, and more. Test across devices, locations, and network conditions for optimal results.",
+    "description": "Enhance mobile app testing with TestMu AI's comprehensive tools. Simulate actions, capture screenshots, record sessions, and more.",
     "url": "https://www.testmuai.com/support/docs/real-time-mobile-app-testing-tools/",
     "image": {
       "@type": "ImageObject",

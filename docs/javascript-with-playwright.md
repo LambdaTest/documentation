@@ -1,6 +1,6 @@
 ---
 id: javascript-with-playwright
-title: JavaScript, Jest, and Cucumber.js With Playwright on TestMu AI
+title: "JavaScript, Jest and Cucumber.js with Playwright"
 hide_title: true
 sidebar_label: JavaScript
 description: Run Playwright tests in JavaScript, Jest, or Cucumber.js on TestMu AI across 50+ real desktop browsers and operating systems.

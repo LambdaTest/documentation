@@ -3,7 +3,7 @@ id: hyperexecute-smart-ui-capture-onboarding
 title: SmartUI Capture Onboarding with HyperExecute
 hide_title: false
 sidebar_label: SmartUI Capture Onboarding
-description: Complete step-by-step guide to get started with SmartUI Capture on HyperExecute for visual regression testing. Learn setup, configuration, best practices, and troubleshooting.
+description: "Complete step-by-step guide to get started with SmartUI Capture on HyperExecute for visual regression testing."
 keywords:
   - smart ui capture hyperexecute
   - smartui capture onboarding
@@ -39,7 +39,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/hyperexecute-smart-ui-capture-onboarding/"
     },
     "headline": "SmartUI Capture Onboarding with HyperExecute",
-    "description": "Complete step-by-step guide to get started with SmartUI Capture on HyperExecute for visual regression testing. Learn setup, configuration, best practices, and troubleshooting.",
+    "description": "Complete step-by-step guide to get started with SmartUI Capture on HyperExecute for visual regression testing.",
     "url": "https://www.testmuai.com/support/docs/hyperexecute-smart-ui-capture-onboarding/",
     "image": {
       "@type": "ImageObject",
@@ -424,7 +424,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@context": "https://schema.org",
       "@type": "HowTo",
       "name": "SmartUI Capture Onboarding with HyperExecute",
-      "description": "Complete step-by-step guide to get started with SmartUI Capture on HyperExecute for visual regression testing. Learn setup, configuration, best practices, and troubleshooting.",
+      "description": "Complete step-by-step guide to get started with SmartUI Capture on HyperExecute for visual regression testing.",
       "step": [
         {
           "@type": "HowToStep",

@@ -3,7 +3,7 @@ id: katalon-integration-with-hyperexecute
 title: Katalon
 hide_title: true
 sidebar_label: Katalon
-description: Integrate Katalon Studio with HyperExecute for cross-platform testing! Follow our guide to perform web & mobile automation testing on multiple OS with codeless UI validation.
+description: "Integrate Katalon Studio with HyperExecute for cross-platform testing!"
 keywords:
     - hyperexecute integrations
     - hyperexecute integrations with products
@@ -33,7 +33,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/katalon-integration-with-hyperexecute/"
     },
     "headline": "Katalon",
-    "description": "Integrate Katalon Studio with HyperExecute for cross-platform testing! Follow our guide to perform web & mobile automation testing on multiple OS with codeless UI validation.",
+    "description": "Integrate Katalon Studio with HyperExecute for cross-platform testing!",
     "url": "https://www.testmuai.com/support/docs/katalon-integration-with-hyperexecute/",
     "image": {
       "@type": "ImageObject",

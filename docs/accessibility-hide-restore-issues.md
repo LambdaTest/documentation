@@ -2,7 +2,7 @@
 id: accessibility-hide-restore-issues
 title: Hide and Restore Issues
 sidebar_label: Hide and Restore Issues
-description: Hide or restore accessibility issues at the URL, rule, element group, or element level, add reasons, and control whether the preference should also apply to future scheduled web scans.
+description: "Hide or restore accessibility issues at the URL, rule, element group or element level, add reasons, and apply the choice to future scheduled web scans."
 url: https://www.testmuai.com/support/docs/accessibility-hide-restore-issues/
 site_name: TestMu AI
 slug: accessibility-hide-restore-issues/
@@ -24,7 +24,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/accessibility-hide-restore-issues/"
     },
     "headline": "Hide and Restore Issues",
-    "description": "Hide or restore accessibility issues at the URL, rule, element group, or element level, add reasons, and control whether the preference should also apply to future scheduled web scans.",
+    "description": "Hide or restore accessibility issues at the URL, rule, element group or element level, add reasons, and apply the choice to future scheduled web scans.",
     "url": "https://www.testmuai.com/support/docs/accessibility-hide-restore-issues/",
     "image": {
       "@type": "ImageObject",
@@ -71,7 +71,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@context": "https://schema.org",
       "@type": "HowTo",
       "name": "How hiding works",
-      "description": "Hide or restore accessibility issues at the URL, rule, element group, or element level, add reasons, and control whether the preference should also apply to future scheduled web scans.",
+      "description": "Hide or restore accessibility issues at the URL, rule, element group or element level, add reasons, and apply the choice to future scheduled web scans.",
       "step": [
         {
           "@type": "HowToStep",
@@ -121,7 +121,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@context": "https://schema.org",
       "@type": "HowTo",
       "name": "How restore works",
-      "description": "Hide or restore accessibility issues at the URL, rule, element group, or element level, add reasons, and control whether the preference should also apply to future scheduled web scans.",
+      "description": "Hide or restore accessibility issues at the URL, rule, element group or element level, add reasons, and apply the choice to future scheduled web scans.",
       "step": [
         {
           "@type": "HowToStep",

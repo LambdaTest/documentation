@@ -2,7 +2,7 @@
 id: analytics-project-report
 title: Projects 
 sidebar_label: Project Report
-description: In-depth guide to the Project Analytics Dashboard, including detailed feature descriptions, widgets, workflows, C-Suite reporting, and best practices for maximizing test insights.
+description: "Guide to the Project Analytics Dashboard: features, widgets, workflows, C-Suite reporting and best practices for getting more from test insights."
 keywords:
   - analytics
   - project report
@@ -33,7 +33,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/analytics-project-report/"
     },
     "headline": "Projects",
-    "description": "In-depth guide to the Project Analytics Dashboard, including detailed feature descriptions, widgets, workflows, C-Suite reporting, and best practices for maximizing test insights.",
+    "description": "Guide to the Project Analytics Dashboard: features, widgets, workflows, C-Suite reporting and best practices for getting more from test insights.",
     "url": "https://www.testmuai.com/support/docs/analytics-project-report/",
     "image": {
       "@type": "ImageObject",

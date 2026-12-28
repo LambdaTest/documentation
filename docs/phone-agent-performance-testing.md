@@ -4,7 +4,7 @@ toc_max_heading_level: 3
 title: Inbound Phone Agent Performance Testing With TestMu AI
 hide_title: false
 sidebar_label: Performance Testing (Inbound)
-description: Load test an inbound phone agent on TestMu AI with concurrent real calls. Measure load delivery, call reliability, and response latency, and find where it degrades.
+description: "Load test an inbound phone agent on TestMu AI with concurrent real calls."
 keywords:
  - phone agent performance testing
  - phone agent load testing
@@ -56,7 +56,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/phone-agent-performance-testing/"
     },
     "headline": "Inbound Phone Agent Performance Testing With TestMu AI",
-    "description": "Load test an inbound phone agent on TestMu AI with concurrent real calls. Measure load delivery, call reliability, and response latency, and find where it degrades.",
+    "description": "Load test an inbound phone agent on TestMu AI with concurrent real calls.",
     "url": "https://www.testmuai.com/support/docs/phone-agent-performance-testing/",
     "image": {
       "@type": "ImageObject",

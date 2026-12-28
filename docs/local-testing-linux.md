@@ -3,7 +3,7 @@ id: local-testing-linux
 title: Local Testing For Linux
 hide_title: true
 sidebar_label: Local Testing For Linux
-description: This documentation will help you perform Localhost testing on Linux machine via TestMu AI tunnel .Test private server URLs, locally hosted web-apps and websites on 3000+ real browsers on secure TestMu AI cloud platform.
+description: "Test localhost, private server URLs and locally hosted apps on Linux via the TestMu AI tunnel, on 3000+ real browsers in the secure TestMu AI cloud."
 keywords:
   - local app testing
   - testmu ai local testing
@@ -32,7 +32,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/local-testing-linux/"
     },
     "headline": "Local Testing For Linux",
-    "description": "This documentation will help you perform Localhost testing on Linux machine via TestMu AI tunnel .Test private server URLs, locally hosted web-apps and websites on 3000+ real browsers on secure TestMu AI cloud platform.",
+    "description": "Test localhost, private server URLs and locally hosted apps on Linux via the TestMu AI tunnel, on 3000+ real browsers in the secure TestMu AI cloud.",
     "url": "https://www.testmuai.com/support/docs/local-testing-linux/",
     "image": {
       "@type": "ImageObject",

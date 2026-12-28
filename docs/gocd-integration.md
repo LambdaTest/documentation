@@ -3,7 +3,7 @@ id: gocd-integration
 title: How to integrate GoCD With TestMu AI
 sidebar_label: GoCD
 hide_title: true
-description: TestMu AI integration with GoCD will help your perform Selenium test automation for your code changes on more than 3000+ real browsers for both mobile and desktop. You can trigger your Selenium testing scripts directly from GoCD instance and they would be executed over your TestMu AI automation dashboard.
+description: "Trigger Selenium tests from your GoCD instance and run them on 3000+ real mobile and desktop browsers, with results on your TestMu AI Automation dashboard."
 keywords:
   - gocd
   - testmu ai
@@ -33,7 +33,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/gocd-integration-with-testmu/"
     },
     "headline": "How to integrate GoCD With TestMu AI",
-    "description": "TestMu AI integration with GoCD will help your perform Selenium test automation for your code changes on more than 3000+ real browsers for both mobile and desktop. You can trigger your Selenium testing scripts directly from GoCD instance and they would be executed over your TestMu AI automation dashboard.",
+    "description": "Trigger Selenium tests from your GoCD instance and run them on 3000+ real mobile and desktop browsers, with results on your TestMu AI Automation dashboard.",
     "url": "https://www.testmuai.com/support/docs/gocd-integration-with-testmu/",
     "image": {
       "@type": "ImageObject",

@@ -1,7 +1,7 @@
 ---
 id: testing-your-first-ai-agent
 toc_max_heading_level: 2
-title: How to Test Your First AI Agent With TestMu AI Agent Testing Platform
+title: "Test Your First AI Agent on TestMu AI"
 hide_title: false
 sidebar_label: Quickstart (UI)
 description: "Step-by-step guide to setting up and running your first AI agent test on TestMu AI: configure inputs, run validations, and review results."
@@ -33,7 +33,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/testing-your-first-ai-agent/"
     },
-    "headline": "How to Test Your First AI Agent With TestMu AI Agent Testing Platform",
+    "headline": "Test Your First AI Agent on TestMu AI",
     "description": "Step-by-step guide to setting up and running your first AI agent test on TestMu AI: configure inputs, run validations, and review results.",
     "url": "https://www.testmuai.com/support/docs/testing-your-first-ai-agent/",
     "image": {

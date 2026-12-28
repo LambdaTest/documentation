@@ -3,7 +3,7 @@ id: test-case-archive
 title: Archive and Restore Test Cases in Test Manager
 hide_title: true
 sidebar_label: Archive Test Cases
-description: Archive test cases in Test Manager to retire them from your active repository without deleting them, review them in the read-only Archived view, and restore them unchanged.
+description: "Archive test cases in Test Manager to retire them without deleting them, review them in the read-only Archived view and restore them unchanged."
 keywords:
   - archive test cases
   - unarchive test cases
@@ -32,7 +32,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/test-case-archive/"
     },
     "headline": "Archive and Restore Test Cases in Test Manager",
-    "description": "Archive test cases in Test Manager to retire them from your active repository without deleting them, review them in the read-only Archived view, and restore them unchanged.",
+    "description": "Archive test cases in Test Manager to retire them without deleting them, review them in the read-only Archived view and restore them unchanged.",
     "url": "https://www.testmuai.com/support/docs/test-case-archive/",
     "image": {
       "@type": "ImageObject",

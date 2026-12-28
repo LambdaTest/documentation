@@ -1,6 +1,6 @@
 ---
 id: local-testing-playwright
-title: How to Test Locally Hosted Pages With Playwright on TestMu AI
+title: "Test Locally Hosted Pages with Playwright"
 hide_title: true
 toc_max_heading_level: 2
 sidebar_label: "Local Testing"
@@ -32,7 +32,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/local-testing-using-playwright/"
     },
-    "headline": "How to Test Locally Hosted Pages With Playwright on TestMu AI",
+    "headline": "Test Locally Hosted Pages with Playwright",
     "description": "Test locally hosted and privately hosted web pages with Playwright on TestMu AI using the TestMu AI Tunnel across real browsers and operating systems.",
     "url": "https://www.testmuai.com/support/docs/local-testing-using-playwright/",
     "image": {

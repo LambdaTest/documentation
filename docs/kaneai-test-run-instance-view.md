@@ -3,7 +3,7 @@ id: kaneai-test-run-instance-view
 title: Test Run Instance View
 hide_title: false
 sidebar_label: Test Run Instance View
-description: Learn how to use the Test Run Instance view in KaneAI with Classic Reporting and Evidence Reporting to replay execution steps, inspect logs, and debug failures with AI root cause analysis.
+description: "Use the KaneAI Test Run Instance view with Classic and Evidence Reporting to replay steps, inspect logs and debug failures with AI root cause analysis."
 keywords:
   - test run instance
   - kaneai execution view
@@ -39,7 +39,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/kaneai-test-run-instance-view/"
     },
     "headline": "Test Run Instance View",
-    "description": "Learn how to use the Test Run Instance view in KaneAI with Classic Reporting and Evidence Reporting to replay execution steps, inspect logs, and debug failures with AI root cause analysis.",
+    "description": "Use the KaneAI Test Run Instance view with Classic and Evidence Reporting to replay steps, inspect logs and debug failures with AI root cause analysis.",
     "url": "https://www.testmuai.com/support/docs/kaneai-test-run-instance-view/",
     "image": {
       "@type": "ImageObject",

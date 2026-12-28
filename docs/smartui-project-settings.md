@@ -2,7 +2,7 @@
 id: smartui-project-settings
 title: Project Settings
 sidebar_label: Project Settings
-description: In this documentation, learn about the project settings available for SmartUI Projects in order to customize your project, manage approvals, configure comparison parameters, and more.
+description: "Learn about SmartUI project settings to customize your project, manage approvals, configure comparison parameters and more."
 
 keywords:
   - Visual Regression
@@ -43,7 +43,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/smartui-project-settings/"
     },
     "headline": "Project Settings",
-    "description": "In this documentation, learn about the project settings available for SmartUI Projects in order to customize your project, manage approvals, configure comparison parameters, and more.",
+    "description": "Learn about SmartUI project settings to customize your project, manage approvals, configure comparison parameters and more.",
     "url": "https://www.testmuai.com/support/docs/smartui-project-settings/",
     "image": {
       "@type": "ImageObject",

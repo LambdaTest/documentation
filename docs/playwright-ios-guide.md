@@ -1,6 +1,6 @@
 ---
 id: playwright-ios-guide
-title: How to Run Playwright iOS Tests on TestMu AI
+title: "Playwright iOS Testing on Real Devices"
 hide_title: true
 toc_max_heading_level: 2
 sidebar_label: "iOS Testing"
@@ -34,7 +34,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/playwright-ios-device/"
     },
-    "headline": "How to Run Playwright iOS Tests on TestMu AI",
+    "headline": "Playwright iOS Testing on Real Devices",
     "description": "Run Playwright tests on real iOS devices with TestMu AI across Node.js, Java, C#, and Python, including Apple Pay automation on Safari.",
     "url": "https://www.testmuai.com/support/docs/playwright-ios-device/",
     "image": {

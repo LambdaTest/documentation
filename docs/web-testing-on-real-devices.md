@@ -3,7 +3,7 @@ id: web-testing-on-real-devices
 title: Web Testing On Real Devices
 hide_title: true
 sidebar_label: Web Testing On Real Devices (Beta)
-description: TestMu AI mobile testing cloud offers a wide range of real Android and iOS devices to test on.This documentation will help you perform mobile web testing of your websites and web apps on TestMu AI real device cloud. 
+description: "Test websites and web apps on real Android and iOS devices in the TestMu AI real device cloud with mobile web testing."
 keywords:
 - live mobile web testing
 - live mobile testing
@@ -36,7 +36,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/web-testing-on-real-devices/"
     },
     "headline": "Web Testing On Real Devices",
-    "description": "TestMu AI mobile testing cloud offers a wide range of real Android and iOS devices to test on.This documentation will help you perform mobile web testing of your websites and web apps on TestMu AI real device cloud.",
+    "description": "Test websites and web apps on real Android and iOS devices in the TestMu AI real device cloud with mobile web testing.",
     "url": "https://www.testmuai.com/support/docs/web-testing-on-real-devices/",
     "image": {
       "@type": "ImageObject",

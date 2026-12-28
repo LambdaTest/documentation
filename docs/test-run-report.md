@@ -3,7 +3,7 @@ id: test-run-report
 title: Download and Email a Manual Test Run Report
 hide_title: true
 sidebar_label: Test Run Report (HTML/PDF)
-description: Generate an HTML or PDF report of a manual Test Run in Test Manager, with every test instance, step result, tester remark, and screenshot, then download it or email a download link to your stakeholders.
+description: "Generate an HTML or PDF report of a manual Test Run, with every test instance, step result, tester remark and screenshot, then download it or email a link."
 keywords:
   - test run report
   - manual test run report
@@ -37,7 +37,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/test-run-report/"
     },
     "headline": "Download and Email a Manual Test Run Report",
-    "description": "Generate an HTML or PDF report of a manual Test Run in Test Manager, with every test instance, step result, tester remark, and screenshot, then download it or email a download link to your stakeholders.",
+    "description": "Generate an HTML or PDF report of a manual Test Run, with every test instance, step result, tester remark and screenshot, then download it or email a link.",
     "url": "https://www.testmuai.com/support/docs/test-run-report/",
     "image": {
       "@type": "ImageObject",

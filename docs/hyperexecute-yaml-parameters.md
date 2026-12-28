@@ -1,9 +1,9 @@
 ---
 id: hyperexecute-yaml-parameters
-title: HyperExecute YAML
+title: "HyperExecute YAML Parameters Reference"
 hide_title: false
 sidebar_label: HyperExecute YAML
-description: This document list enumerates the diverse configuration options supported by HyperExecute YAML, providing you with the flexibility to tailor test execution according to the specific requirements of your project.
+description: "Reference for every configuration option supported by HyperExecute YAML, to tailor test execution to your project's requirements."
 keywords:
   - TestMu AI Hyperexecute
   - TestMu AI Hyperexecute help
@@ -29,8 +29,8 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/hyperexecute-yaml-parameters/"
     },
-    "headline": "HyperExecute YAML",
-    "description": "This document list enumerates the diverse configuration options supported by HyperExecute YAML, providing you with the flexibility to tailor test execution according to the specific requirements of your project.",
+    "headline": "HyperExecute YAML Parameters Reference",
+    "description": "Reference for every configuration option supported by HyperExecute YAML, to tailor test execution to your project's requirements.",
     "url": "https://www.testmuai.com/support/docs/hyperexecute-yaml-parameters/",
     "image": {
       "@type": "ImageObject",

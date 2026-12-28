@@ -3,7 +3,7 @@ id: katalon-integration-with-lambdatest
 title: Step By Step Guide to Integrate TestMu AI With Katalon
 hide_title: true
 sidebar_label: Katalon
-description: TestMu AI offers integration with Katalon Studio to ease your automated cross browser testing process through their Selenium grid consisting more than 3000+ browsers.
+description: "Integrate Katalon Studio with TestMu AI to run automated cross browser tests on a Selenium grid of 3000+ browsers."
 keywords:
   - testmu ai integrations
   - katalon
@@ -34,7 +34,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/katalon-integration-with-testmu/"
     },
     "headline": "Step By Step Guide to Integrate TestMu AI With Katalon",
-    "description": "TestMu AI offers integration with Katalon Studio to ease your automated cross browser testing process through their Selenium grid consisting more than 3000+ browsers.",
+    "description": "Integrate Katalon Studio with TestMu AI to run automated cross browser tests on a Selenium grid of 3000+ browsers.",
     "url": "https://www.testmuai.com/support/docs/katalon-integration-with-testmu/",
     "image": {
       "@type": "ImageObject",

@@ -3,7 +3,7 @@ id: mantis-integration
 title: Mantis Integration
 hide_title: true
 sidebar_label: Mantis
-description: TestMu AI helps you manage your bugs in Mantis by moving them to project in a single click. All the details you provide in TestMu AI like projects, severity, priority, summary and description would automatically be presented in the project on Mantis.
+description: "TestMu AI helps you manage your bugs in Mantis by moving them to project in a single click."
 keywords:
   - testmu ai integrations
   - push issues to clubhouse
@@ -38,7 +38,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/mantis-integration/"
     },
     "headline": "Mantis Integration",
-    "description": "TestMu AI helps you manage your bugs in Mantis by moving them to project in a single click. All the details you provide in TestMu AI like projects, severity, priority, summary and description would automatically be presented in the project on Mantis.",
+    "description": "TestMu AI helps you manage your bugs in Mantis by moving them to project in a single click.",
     "url": "https://www.testmuai.com/support/docs/mantis-integration/",
     "image": {
       "@type": "ImageObject",

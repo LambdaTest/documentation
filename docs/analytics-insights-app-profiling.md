@@ -2,7 +2,7 @@
 id: insights-app-profiling
 title: App Profiling Insights
 sidebar_label: Trends
-description: App Profiling Insights surfaces CPU, memory, FPS, battery, thermal state, network and startup metrics per device and build, with p90 views, session Comparison and SLA alerts.
+description: "App Profiling Insights shows CPU, memory, FPS, battery, thermal, network and startup metrics per device and build, with p90 views, comparison and SLA alerts."
 keywords:
   - analytics
   - test insights
@@ -42,7 +42,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/insights-app-profiling/"
     },
     "headline": "App Profiling Insights",
-    "description": "App Profiling Insights surfaces CPU, memory, FPS, battery, thermal state, network and startup metrics per device and build, with p90 views, session Comparison and SLA alerts.",
+    "description": "App Profiling Insights shows CPU, memory, FPS, battery, thermal, network and startup metrics per device and build, with p90 views, comparison and SLA alerts.",
     "url": "https://www.testmuai.com/support/docs/insights-app-profiling/",
     "image": {
       "@type": "ImageObject",

@@ -4,7 +4,7 @@ toc_max_heading_level: 2
 title: How to Test Pipecat Agents With TestMu AI
 hide_title: false
 sidebar_label: Test Pipecat Agents
-description: Automated phone and voice testing for agents built on Pipecat. Drive full multi-turn conversations across personas and edge cases, and score every run with TestMu AI.
+description: "Automated phone and voice testing for agents built on Pipecat."
 keywords:
  - test pipecat agents
  - pipecat agent testing
@@ -33,7 +33,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/test-pipecat-agents/"
     },
     "headline": "How to Test Pipecat Agents With TestMu AI",
-    "description": "Automated phone and voice testing for agents built on Pipecat. Drive full multi-turn conversations across personas and edge cases, and score every run with TestMu AI.",
+    "description": "Automated phone and voice testing for agents built on Pipecat.",
     "url": "https://www.testmuai.com/support/docs/test-pipecat-agents/",
     "image": {
       "@type": "ImageObject",

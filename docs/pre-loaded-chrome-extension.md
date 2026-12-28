@@ -3,7 +3,7 @@ id: pre-loaded-extension
 title: Pre-Loaded Extension for Chrome
 hide_title: false
 sidebar_label: Pre-Loaded Extension
-description: Learn how to install and manage Chrome extensions during real-time testing on TestMu AI. Enhance your manual testing sessions with ad blockers, debugging tools, and more.
+description: "Learn how to install and manage Chrome extensions during real-time testing on TestMu AI."
 keywords:
   - testmu ai pre loaded chrome extension
   - testmu ai pre loaded extension for chrome 
@@ -29,7 +29,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/pre-loaded-chrome-extension/"
     },
     "headline": "Pre-Loaded Extension for Chrome",
-    "description": "Learn how to install and manage Chrome extensions during real-time testing on TestMu AI. Enhance your manual testing sessions with ad blockers, debugging tools, and more.",
+    "description": "Learn how to install and manage Chrome extensions during real-time testing on TestMu AI.",
     "url": "https://www.testmuai.com/support/docs/pre-loaded-chrome-extension/",
     "image": {
       "@type": "ImageObject",

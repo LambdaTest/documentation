@@ -3,7 +3,7 @@ id: microsoft-teams-integration
 title: Microsoft Teams Integration
 hide_title: false
 sidebar_label: Microsoft Teams
-description: TestMu AI integration with Microsoft Teams allows you to push a bug directly to your specified Teams channel from TestMu AI platform. Share your UI observations and input with your teammates on any time, by capturing a screenshot in the middle of your test session through TestMu AI. You can annotate the screenshot & highlight your issue or input. The fields populated by you when marking as a bug through TestMu AI are displayed as information on the respective Teams channel for that testing instance.
+description: "TestMu AI integration with Microsoft Teams allows you to push a bug directly to your specified Teams channel from TestMu AI platform."
 keywords:
   - microsoft teams integration
   - testmu ai integration
@@ -30,7 +30,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/microsoft-teams-integration/"
     },
     "headline": "Microsoft Teams Integration",
-    "description": "TestMu AI integration with Microsoft Teams allows you to push a bug directly to your specified Teams channel from TestMu AI platform. Share your UI observations and input with your teammates on any time, by capturing a screenshot in the middle of your test session through TestMu AI. You can annotate the screenshot & highlight your issue or input. The fields populated by you when marking as a bug through TestMu AI are displayed as information on the respective Teams channel for that testing instance.",
+    "description": "TestMu AI integration with Microsoft Teams allows you to push a bug directly to your specified Teams channel from TestMu AI platform.",
     "url": "https://www.testmuai.com/support/docs/microsoft-teams-integration/",
     "image": {
       "@type": "ImageObject",
