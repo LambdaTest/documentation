@@ -123,7 +123,7 @@ Rook owns a fixed lifecycle while each profile supplies the scripts that reach t
 
 | Phase | When it runs | Typical use |
 |---|---|---|
-| <code>prepare</code> | Once per run | Authenticate, seed fixtures, or warm a cache. |
+| <code>prepare</code> | Once per run; since 0.3.0, also before a check that the profile works | Authenticate, seed fixtures, or warm a cache. |
 | <code>open</code> | Before each scenario | Create a session or reset scenario state. |
 | <code>execute</code> | Once per turn | Send the goal and return <code>agent_reply</code>. Required. |
 | <code>close</code> | After each scenario | End a session or release a resource. |

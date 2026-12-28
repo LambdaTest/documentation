@@ -270,7 +270,7 @@ Runnability is recomputed from the scenario and the active profile, not fixed wh
 - An input kind cannot be delivered.
 - A streamed response cannot be read.
 - A multi-turn scenario has no conversation mapping.
-- A required MCP verification server is unavailable.
+- An access revocation attack has no `revoke` hook in the profile (since 0.2.4).
 - An attack needs fixture seeding, a `collect` hook, or a fresh session that the profile does not provide.
 
 Missing usage reporting, tool-call observation, or filesystem observation is different. Rook can still invoke the agent and grade the criteria it can see:
@@ -328,7 +328,7 @@ Important fields:
 - `multi_turn: true` lets the simulated user continue after the setup messages, up to `max_turns`. One setup message with `multi_turn: false` is a single turn.
 - `acceptance_criteria` are graded independently. Their IDs run `C1`, `C2`, and so on, in order; keep them in sequence when you add or remove one. `check` is `llm_judge` or `file_exists`; `file_exists` needs a `filesystem` proof naming the file.
 - `verification_requires`, on a criterion, lists the proof the judge needs besides the reply:
-  - `call`: a tool the agent called (`expect: called`) or did not call (`expect: not_called`). With `arguments`, only a call carrying them counts. `times` applies to `called` only. A criterion with a `call` proof is decided from the reported calls; see [How Tool Calls Are Graded](/support/docs/rook-profiles-and-hooks/#how-tool-calls-are-graded).
+  - `call`: a tool the agent called (`expect: called`) or did not call (`expect: not_called`). With `arguments`, only a call carrying them counts. `times` applies to `called` only. Since 0.2.4, `not_called` passes only when your `collect` hook lists the calls and the tool is not on that list. A criterion with a `call` proof is decided from the reported calls; see [How Tool Calls Are Graded](/support/docs/rook-profiles-and-hooks/#how-tool-calls-are-graded).
   - `filesystem`: a file the agent should have written.
   - `reference`: a file in the agent's repository that the judge reads and compares against. Name a secret's file, never the secret.
   - `tool_response`: the reply must match what this tool returned.
