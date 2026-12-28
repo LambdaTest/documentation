@@ -90,7 +90,7 @@ Rook is publicly available from the [LambdaTest/rook repository](https://github.
 
 Installation commands run in your normal terminal. After installation, launch `rook` (or `rook.cmd` in PowerShell) **without a subcommand** to open the interactive terminal UI (TUI). Stay in that session for sign-in, project selection, exploration, generation, and testing; you do not need CI/headless mode for the walkthrough.
 
-The latest public release checked on December 29, 2026 is [v0.3.0](https://github.com/LambdaTest/rook/releases/tag/v0.3.0). The public npm package and Homebrew formula also publish 0.3.0. Historical walkthroughs and CI examples can name an older, tested version; do not change a pipeline pin without checking its commands and result handling.
+The latest public release checked on December 28, 2026 is [v0.3.0](https://github.com/LambdaTest/rook/releases/tag/v0.3.0). The public npm package and Homebrew formula also publish 0.3.0. Historical walkthroughs and CI examples can name an older, tested version; do not change a pipeline pin without checking its commands and result handling.
 
 Since 0.1.30, Rook reads only scenario files in the `rook.scenario.v1` format. After upgrading, open each project and run `/migrate` (or `rook migrate`) once. Until you do, any command that reads an older file, such as `rook run`, `rook sync`, or `rook scenarios list`, stops with a message that names the files and says to run `rook migrate`; the TUI's start screen counts those files and offers `/migrate`. Commit the converted files before a CI job uses 0.1.30 or later. In scripts, `rook generate` now also needs `--total` when nobody can approve its plan. See [/migrate](/support/docs/agent-assurance-command-reference/#migrate).
 
