@@ -57,7 +57,7 @@ Use Kane Exploration when you have an app but no written requirements, or to fin
 - A <BrandName /> account on a plan that includes Kane Exploration.
 - A Test Manager project for the exploration. One project holds one exploration of one URL.
 - Permission to create test cases in that project. Without it, the map still builds, but no tests are designed.
-- Credits. An exploration and each design job spend credits.
+- Credits. An exploration and each design job spend credits. See [How credits are consumed](#how-credits-are-consumed).
 
 ## Start an exploration
 
@@ -199,6 +199,31 @@ Select **Re-explore** on the **Exploration** tab. Everything is prefilled from t
 - The application URL cannot change, because the map belongs to that URL. To explore another URL, start a new project.
 - Each new run adds to the same map: it tags new and changed screens, re-checks the flows that changed and reruns earlier findings.
 - Only one run of an exploration can go at a time.
+
+## How credits are consumed
+
+Kane Exploration has no fixed credit rate per minute, per run or per use case. Credits are calculated from the LLM tokens each run consumes.
+
+Usage depends on:
+
+- The size of your application.
+- The number of screens and flows explored.
+- How broad your objective and instructions are.
+
+As a guide:
+
+| Run length | Typical usage |
+|------------|---------------|
+| 15 to 50 minutes | About 150 to 350 credits |
+| Reaches the 90-minute limit | About 400 to 700 credits |
+
+Large applications can use more. Exploration is AI-driven and may take a different path each time, so usage can vary between runs even when the application and instructions are the same.
+
+Design jobs, which write use cases and test cases from the map, also spend credits. Running an exploration again adds to the existing map and spends credits for the new run, which may be more or less than the previous run.
+
+If your credits run out during an exploration, the run stops with a credit error. [Add credits](https://billing.lambdatest.com/billing/credits), then run the exploration again.
+
+To keep usage low, start with one area of your application and give a focused objective. Admins can see credit usage under [Billing > Credits](https://billing.lambdatest.com/billing/credits). In Kane CLI, `kane-cli explore sessions <id>` lists the credits each run used.
 
 ## Related
 
