@@ -129,6 +129,10 @@ export PATH="$(npm config get prefix)/bin:$PATH"
 
 ```
 
+**npm prints `EBADENGINE` warnings**
+
+The npm package brings its own Node runtime for Kane CLI, so the Node on your machine only has to run npm. From 0.11.0, npm on Node 18 or 20 may print `EBADENGINE` warnings, which you can ignore. If Kane CLI says `kane-cli requires Node >= 22`, its own runtime is missing or can't start on this machine: reinstall the package, or install Node 22 or later.
+
 **Installation fails on Node 16**
 
 Kane CLI requires Node.js 18+. Check your version and upgrade if needed:

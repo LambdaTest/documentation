@@ -77,7 +77,7 @@ If you have a PRD and care about accounting for coverage, start with assurance. 
 The assurance commands work over a local store in your project directory. The first `ingest` creates it.
 
 - **It is append-only in everyday use.** No command that writes to the store deletes or rewrites a record. An edit creates a new version, and a mistake is undone by adding a compensation record. `kane-cli context explain` replays the full history of any node. The one exception is a sync rebase: it replaces your records after the last shared record with the location's records, then reapplies your own on top, and keeps every replaced record in a backup.
-- **It is yours and local.** Sources, use-cases, designs, and review verdicts live in your project. The extract and design agents run against the KaneAI service using your login and send it what they need to read, but they commit to the store on your disk. The store leaves your machine only when you publish it to a location your team shares.
+- **It is yours and local,** unless you link the folder to a [shared project](https://www.testmuai.com/docs/kane-cli-assurance-shared-projects) in Test Manager. Sources, use-cases, designs, and review verdicts live in your project. The extract and design agents run against the KaneAI service using your login and send it what they need to read, but they commit to the store on your disk. The store leaves your machine only when you publish it to a location your team shares.
 - **Never merge `.context/` with git.** The store has a single writer, and two branches appending records will corrupt it on the next read. When Kane CLI creates the store inside a git repository, it adds `.context/` to your `.gitignore`. Set `KANE_CONTEXT_GITIGNORE=0` to stop it.
 - **Share it through a location.** Bind the store to a GitHub repository, an S3-compatible bucket, or a folder on a shared drive. Then `kane-cli context push` publishes your records, `kane-cli context pull` takes your teammates' records, and `kane-cli context clone` gives a new teammate a store of their own. Nothing on a location is ever overwritten or deleted. When two people change the same thing, you answer the disagreement as a decision, so nothing is overwritten silently. See [Sharing the context graph with your team](https://www.testmuai.com/docs/kane-cli-assurance-sharing).
 - `kane-cli context fsck` verifies the whole store, and `kane-cli context rebuild` regenerates the read caches from the verified records.
@@ -93,6 +93,8 @@ The assurance commands work over a local store in your project directory. The fi
 - [Coverage](https://www.testmuai.com/docs/kane-cli-assurance-coverage): proven vs owed, and how designed tests join execution.
 - [Maintaining the suite](https://www.testmuai.com/docs/kane-cli-assurance-maintain): reconcile a changed source.
 - [Sharing the context graph with your team](https://www.testmuai.com/docs/kane-cli-assurance-sharing): one shared location for publishing, taking your teammates' records, and cloning.
+- [Shared projects](https://www.testmuai.com/docs/kane-cli-assurance-shared-projects): work in your team's Test Manager project instead of a local store.
+- [Gaps](https://www.testmuai.com/docs/kane-cli-assurance-gaps): answer what a design could not decide on its own.
 - [Automation](https://www.testmuai.com/docs/kane-cli-assurance-automation): run all of this headless in CI or from an agent.
 
 <KaneCliCta />

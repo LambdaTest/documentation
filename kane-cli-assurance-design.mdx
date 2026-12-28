@@ -57,6 +57,14 @@ Typing anywhere opens the `✎` editor, and your words steer the engine (rename,
 
 In headless runs, each phase reports its progress. Any question pauses an `agent`-mode run, which you can resume. A high-risk question stops a `ci`-mode run with a failure. Each phase still commits and reports on the event stream as it completes. See [Automation](https://www.testmuai.com/docs/kane-cli-assurance-automation).
 
+### When the document says what to test
+
+*(0.11.0)* A requirement document can limit its own tests, for example "Exactly 2 tests", "At most 5 tests" or "No separate test for the footer". Design follows that, and its summary names the document and what was left out because of it.
+
+- What you say in the session, or `--max`, wins over the document.
+- A document can't weaken a check or skip your approval.
+- When two instructions disagree, design asks you. In a run with nobody to ask, it ignores the disputed one and says so.
+
 ## What you get
 
 A design run commits to the graph **and writes files**. Each kept test is written as a normal, runnable `*_test.md` file under `<cwd>/.testmuai/tests/`:
@@ -110,7 +118,7 @@ Fill in the values before you author the tests. If a name has no value, the run 
 Alongside the tests, the run records:
 
 - the ACs and scenarios themselves, and the wiring between them;
-- **gap nodes**, with full context, for everything it could not resolve;
+- **gaps**, with full context, for everything it could not resolve. List and settle them with [`kane-cli gap`](https://www.testmuai.com/docs/kane-cli-assurance-gaps);
 - a rationale file per test (under `.context/design/rationale/`) that `design explain` replays.
 
 You also see **warnings** at commit time, for example when a test's `@verifies` list claims more criteria than its written check actually asserts.
@@ -187,6 +195,7 @@ The design engine includes a built-in catalog of test-design techniques and surf
 
 ## Next steps
 
+- [Gaps](https://www.testmuai.com/docs/kane-cli-assurance-gaps): answer what the design left open.
 - [Coverage](https://www.testmuai.com/docs/kane-cli-assurance-coverage): measure what the designed tests prove.
 - [Maintaining the suite](https://www.testmuai.com/docs/kane-cli-assurance-maintain): reconcile the suite when requirements change.
 - [Automation](https://www.testmuai.com/docs/kane-cli-assurance-automation): run design headless in CI or from an agent.
