@@ -258,6 +258,41 @@ At the bottom of the RCA panel, you'll find numbered, actionable steps to resolv
 - Configuration changes to consider
 - Debugging steps to verify the fix
 
+### Copy the RCA
+
+Click **Copy RCA** at the bottom of the RCA panel to copy the analysis as plain text, ready to paste into a bug ticket, a chat or an AI coding assistant. The copied text includes:
+
+- **RCA** and **Type**: the test name and the failure category
+- **Failing step**: the step marked as the root cause
+- **Root cause** and **Analysis**: the AI summary and its findings
+- **Timeline**: every event, tagged **Root cause** or **Effect**, with its logs under it
+- **How to fix**: each issue with its suggested fix
+
+Example of copied text:
+
+```text
+RCA: Checkout flow
+Type: App Bug / JavaScriptError
+Failing step: Click Place order
+Root cause: The payment API returned a 500 error, so the order was not placed.
+Analysis:
+- The Place order click sent a request to the payment API, which failed.
+Timeline:
+1. Test Execution Started
+2. Click Place order [Root cause]: Payment request failed
+   CommandLogs:
+   [error] POST /api/pay 500
+3. Verify order confirmation [Effect]: Confirmation message not found
+How to fix:
+- Payment API returns 500: check the payment service logs for this request
+```
+
+:::note
+Long logs are cut to 50 lines for each step, keeping the error lines and the lines closest to the failure.
+:::
+
+Copy RCA is available in the RCA panel on Insights, HyperExecute, Web Automation, App Automation, and Test Manager.
+
 ### Provide Feedback
 
 Help improve RCA accuracy using the feedback options at the bottom:
