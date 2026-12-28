@@ -87,9 +87,9 @@ The SmartUI MCP server, [`@lambdatest/smartui-mcp`](https://www.npmjs.com/packag
 The server runs on your machine. Screenshots and page data are downloaded and processed locally, and only the results are sent to the agent.
 
 :::tip Recommended for SmartUI
-The SmartUI MCP server has all 23 SmartUI tools, including the newest ones, and works for every SmartUI customer. It runs on your machine, so it can do the compute-heavy analysis, such as page changes, image crops and ignore regions, that a hosted server does not.
+The SmartUI MCP server has 23 SmartUI tools and works for every SmartUI customer. It runs on your machine, so it can do the compute-heavy analysis, such as page changes, image crops and ignore regions, that a hosted server does not.
 
-The hosted <BrandName /> MCP Server has 13 SmartUI tools; see [SmartUI MCP Tool](/support/docs/smartui-mcp-server/). Use it instead when:
+The hosted <BrandName /> MCP Server has 24 SmartUI tools; see [SmartUI MCP Tool](/support/docs/smartui-mcp-server/). Use it instead when:
 
 - your team cannot install npm packages, as in some enterprise environments, or
 - you use Claude apps such as claude.ai, or ChatGPT, for everyday tasks such as checking a build or approving screenshots.
@@ -178,7 +178,7 @@ To update the server later, run `npm install -g @lambdatest/smartui-mcp@latest` 
 
 ## Available Tools
 
-The SmartUI MCP server provides 23 tools. The 13 SmartUI tools of the hosted <BrandName /> MCP Server are listed in [SmartUI MCP Tool](/support/docs/smartui-mcp-server/#available-tools).
+The SmartUI MCP server provides 23 tools. The 24 SmartUI tools of the hosted <BrandName /> MCP Server are listed in [SmartUI MCP Tool](/support/docs/smartui-mcp-server/#available-tools).
 
 | Tool | What it does | Access |
 |---|---|---|
