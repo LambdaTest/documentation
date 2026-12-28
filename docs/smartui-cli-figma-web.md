@@ -627,11 +627,83 @@ npx smartui upload-figma-web designs.json
 | ---- | ----------- |
 | `--buildName <buildName>` | Assign a custom name to the build. |
 | `--markBaseline` | Mark the uploaded Figma screenshots as the baseline. |
-| `--fetch-results [filename]` | Wait for the build to finish and write its results to a JSON file. Give a file name, for example `results.json`, or leave it out to write `<build_id>.json`. The file has the same format as the results file described in [Fetch results](/support/docs/smartui-sdk-fetch-results/#step-4-understanding-the-results). |
+| `--fetch-results [filename]` | Wait for the build to finish and write its results to a JSON file. Give a file name, for example `results.json`, or leave it out to write `<build_id>.json`. The file has three parts: `screenshots` (grouped by screenshot name), `build` and `project`, in the same format as the results file described in [Fetch results](/support/docs/smartui-sdk-fetch-results/#step-4-understanding-the-results). Empty fields are left out. The file includes your project token, so do not commit it or share it publicly. |
 
 ```powershell
 npx smartui upload-figma-web designs.json --buildName "figma-baseline" --markBaseline --fetch-results results.json
 ```
+
+#### Results file example
+
+This example shows one changed, one approved and one new screenshot. All names, IDs and URLs are made up.
+
+```json title="results.json"
+{
+  "screenshots": {
+    "homepage.png": [
+      {
+        "screenshot_name": "homepage.png",
+        "captured_image": "https://example.com/build-2/homepage-chrome-1920.png",
+        "baseline_image": "https://example.com/build-1/homepage-chrome-1920.png",
+        "compared_image": "https://example.com/build-2/compared/homepage-chrome-1920.png",
+        "browser_name": "chrome",
+        "viewport": "1920",
+        "mismatch_percentage": 4.76,
+        "status": "Changes found"
+      }
+    ],
+    "about.png": [
+      {
+        "screenshot_name": "about.png",
+        "captured_image": "https://example.com/build-2/about-chrome-1920.png",
+        "baseline_image": "https://example.com/build-1/about-chrome-1920.png",
+        "compared_image": "https://example.com/build-2/compared/about-chrome-1920.png",
+        "browser_name": "chrome",
+        "viewport": "1920",
+        "mismatch_percentage": 0,
+        "status": "Approved",
+        "approved_by": "system"
+      }
+    ],
+    "pricing.png": [
+      {
+        "screenshot_name": "pricing.png",
+        "captured_image": "https://example.com/build-2/pricing-chrome-1920.png",
+        "browser_name": "chrome",
+        "viewport": "1920",
+        "mismatch_percentage": 0,
+        "status": "new-screenshot"
+      }
+    ]
+  },
+  "build": {
+    "build_id": "00000000-0000-0000-0000-000000000002",
+    "build_name": "figma-build-2",
+    "baseline": false,
+    "build_type": "smartui-cli",
+    "build_status_ind": "completed",
+    "build_status": "pending-approval",
+    "commitId": "abc1234",
+    "branch": "main",
+    "commitAuthor": "Jane Doe",
+    "commitMessage": "Update homepage banner",
+    "comparisonStrategy": "strict"
+  },
+  "project": {
+    "project_id": "00000000-0000-0000-0000-000000000001",
+    "name": "my-figma-project",
+    "username": "janedoe",
+    "project_type": "smartui-cli",
+    "projectCategory": "web",
+    "platform": "cli",
+    "project_token": "<your-project-token>"
+  }
+}
+```
+
+- `build_status_ind` says whether the build has finished. `build_status` is the review result.
+- A new screenshot has no `baseline_image` or `compared_image`, and its mismatch shows as 0.
+- Empty fields are left out.
 
 ### Working example with actual web comparisons
 
