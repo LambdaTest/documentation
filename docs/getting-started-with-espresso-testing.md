@@ -575,3 +575,9 @@ cp -r agent-skills/espresso-skill .cursor/skills/
 
 **Note**: If you prefer installing all available framework skills instead of only espresso-skill, clone the repository directly into your tool's skills directory (for example, .claude/skills/, .cursor/skills/, .gemini/skills/, or .agent/skills/).
 
+## Related Docs
+
+- [Supported Espresso Capabilities](/support/docs/espresso-supported-capabilities/)
+- [Debug and Troubleshoot Espresso Tests](/support/docs/debugging-espresso-tests/)
+- [Get Espresso JUnit XML Reports](/support/docs/espresso-junit-report/)
+- [Regular Expressions for Espresso devices](/support/docs/regular-expression-espresso/)

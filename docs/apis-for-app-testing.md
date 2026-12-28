@@ -503,3 +503,8 @@ To fetch the next page, increase `offset` by the `count` value from the previous
 
 >That’s all! In case you have any questions or need any additional information, you could reach out at our <span className="doc__lt" onClick={() => window.openLTChatWidget()}>**24X7 Chat Support**</span> or mail us directly at support@testmuai.com.
 
+## Related Docs
+
+- [Upload Apps on the Real Device Cloud](/support/docs/upload-apps-on-real-device-cloud/)
+- [Upload Files and Media to Real Devices (Appium)](/support/docs/upload-media/)
+- [Desired Capabilities in Appium](/support/docs/desired-capabilities-in-appium/)

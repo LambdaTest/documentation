@@ -92,7 +92,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 ## Getting Started
 | Title | Description|
 |-------|------------|
-| [Testing Locally Hosted Pages](/support/docs/deep-dive-into-hyperexecute-yaml/#version) | Learn how to securely test websites hosted on your local machine using <BrandName /> Tunnel. |
+| [Testing Locally Hosted Pages](/support/docs/testing-locally-hosted-pages/) | Learn how to securely test websites hosted on your local machine using <BrandName /> Tunnel. |
 | [Local Testing for Linux](/support/docs/local-testing-linux/) | Setup instructions for running the tunnel on Linux-based systems. |
 | [Local Testing for Windows](/support/docs/local-testing-windows/) | Step-by-step guide for setting up <BrandName /> Tunnel on Windows OS.|
 | [Local Testing for macOS](/support/docs/local-testing-macos/) | Step-by-step instructions for running the tunnel on macOS. |

@@ -114,5 +114,8 @@ You have now successfully granted support access to <BrandName />.
 
 <img loading="lazy" src={require('../assets/images/support-access/revoke-access.webp').default} alt="add" width="1346" height="647" className="doc_img"/>
 
+## Related Docs
 
-
+- [Account Management](/support/docs/account-management/)
+- [Audit Logs](/support/docs/audit-logs/)
+- [Roles and Permissions (RBAC)](/support/docs/rbac-roles-and-permissions/)
