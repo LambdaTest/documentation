@@ -9,12 +9,35 @@
   top: 16px;
   right: calc(25% + 16px);
   z-index: 5;
+  display: flex;
+  gap: 8px;
 }
 
 /* Give the first h1 right padding so its text doesn't run behind the button */
 .docLayoutWrapper :global(article h1:first-of-type),
 .docLayoutWrapper :global(.theme-doc-markdown h1:first-of-type) {
   padding-right: 180px;
+}
+
+/* Kane docs show a second button (Copy agent prompt), so the title needs more room */
+.docLayoutWrapper:has([data-agent-prompt]) :global(article h1:first-of-type),
+.docLayoutWrapper:has([data-agent-prompt]) :global(.theme-doc-markdown h1:first-of-type) {
+  padding-right: 350px;
+}
+
+/* Two buttons beside the title leave it too narrow here, so put them on their own row */
+@media (min-width: 997px) and (max-width: 1400px) {
+  .copyBtnRow:has([data-agent-prompt]) {
+    position: static;
+    padding: 8px 0;
+    margin-right: calc(25% + 16px);
+    justify-content: flex-end;
+  }
+
+  .docLayoutWrapper:has([data-agent-prompt]) :global(article h1:first-of-type),
+  .docLayoutWrapper:has([data-agent-prompt]) :global(.theme-doc-markdown h1:first-of-type) {
+    padding-right: 0;
+  }
 }
 
 /* On narrow viewports where TOC is hidden, stack vertically */
@@ -27,7 +50,9 @@
   }
 
   .docLayoutWrapper :global(article h1:first-of-type),
-  .docLayoutWrapper :global(.theme-doc-markdown h1:first-of-type) {
+  .docLayoutWrapper :global(.theme-doc-markdown h1:first-of-type),
+  .docLayoutWrapper:has([data-agent-prompt]) :global(article h1:first-of-type),
+  .docLayoutWrapper:has([data-agent-prompt]) :global(.theme-doc-markdown h1:first-of-type) {
     padding-right: 0;
   }
 }
