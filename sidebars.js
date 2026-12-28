@@ -1078,6 +1078,15 @@ module.exports = {
       },
       {
         type: "category",
+        label: "CI Runners",
+        className: "menu-bold",
+        collapsed: true,
+        items: [
+          { type: "doc", label: "GitHub Actions Runners", id: "embody-runners" },
+        ],
+      },
+      {
+        type: "category",
         label: "Reference",
         className: "menu-bold",
         collapsed: true,
