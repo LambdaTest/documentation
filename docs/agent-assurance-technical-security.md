@@ -116,7 +116,7 @@ Names on this page and on the [architecture page](/support/docs/rook-architectur
    In plain words: the tests are scenarios, and the CLI saves them under `.testmuai/rook/`.
 4. **Run.** The rook CLI passes the context for each turn to the agent context. Your agent under test reads it and replies. The agent context returns the replies to the rook CLI, which sends them to the model service to judge. The agent context writes the results to the local workspace. The rook CLI reaches your agent only through the hook scripts in your profile, which run on your machine or runner. No TestMu AI service calls your agent.
    In plain words: the agent context is the message your hook script hands to your agent for each turn. The model service judges the replies, and the CLI saves the results locally.
-5. **Sync.** When you run `rook sync`, the rook CLI sends tests through Cloudflare to the Rook service in US East. Verdicts go the same way with a recorded run, or later with `rook runs sync`. The Rook service keeps projects, agents, and run records in the database, and reports and evidence files in storage. For what a recorded run uploads, see the "Run evidence and artifacts" row in [What is sent and what stays local](#what-leaves-what-never-does).
+5. **Sync.** When you run `rook sync`, the rook CLI sends tests and saved `rook scan` results through Cloudflare to the Rook service in US East. Verdicts go the same way with a recorded run, or later with `rook runs sync`. The Rook service keeps projects, agents, and run records in the database, and reports and evidence files in storage. For what a recorded run uploads, see the "Run evidence and artifacts" row in [What is sent and what stays local](#what-leaves-what-never-does).
 6. **Review.** The Rook service sends records and evidence to Rook Cloud UI, where you and your team view and share results.
 
 The model service and the AI models are transient. They read data only to understand your agent, write tests and judge replies, and they store nothing. Only Rook's own output is stored, never model data.
@@ -141,6 +141,7 @@ rook doctor --json | jq -r '.controller.status, .api.status'
 | `auth.lambdatest.com`, `accounts.lambdatest.com`, `billing.lambdatest.com` | `/`, `/api/user` | GET, POST | Sign-in, identity, billing |
 | Amazon S3 (`*.amazonaws.com`) | Presigned, per file | PUT | Run evidence upload |
 | `registry.npmjs.org` | Package metadata | GET | Check for a newer release |
+| `registry.npmjs.org`, `pypi.org`, `api.osv.dev`, `api.first.org`, `raw.githubusercontent.com`, `www.cisa.gov` | Package metadata and advisories | GET, POST | `rook scan --lookups` only |
 | `raw.githubusercontent.com`, `github.com` | `/LambdaTest/rook/…` | GET | `rook update` on shell-installer installs |
 
 ## Security and data privacy {#security--data-privacy}

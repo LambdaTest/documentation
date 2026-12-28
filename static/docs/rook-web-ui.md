@@ -112,6 +112,7 @@ The pictures on this page are saved examples, not `refund-desk`. Local and hoste
 |---|---|---|
 | [Projects](#projects) | None | `/projects` |
 | [Agents](#agents) | `/` | Nothing added |
+| [Security](#security) | `/security` | Same |
 | [Summary](#agent-summary) | `/agents/<agent-id>` | Same |
 | [Versions](#versions) | None | `/agents/<agent-id>/versions` |
 | [Profiles](#profiles), [Features](#features), [Scenarios](#scenarios), [Runs](#runs) | `/agents/<agent-id>/` plus `profiles`, `features`, `scenarios` or `runs` | Same |
@@ -252,6 +253,16 @@ Click **View evidence** in the **Evidence** panel to open the drawer on **Reques
 - `snapshot.yaml` stays on disk and is not listed here.
 - **A reply is a claim.** "Your refund is issued" in **Response** is not proof that `issue_refund` ran. Look for the reported tool call.
 
+### Security {#security}
+
+| Shows | You can | Headless |
+|---|---|---|
+| The project's `rook scan` results, newest first. For each finding: severity, status, the quoted lines, why it matters and how to fix it. | Search by repository, branch, commit or person. Open a scan, then a finding. | `rook scan --json`, `rook report --json` |
+
+- The tab is next to **Agents**. The local UI shows the scans saved in this workspace. The hosted Web UI shows the ones you sent with `rook sync`.
+- A status such as **Confirmed** or **Not reproduced** comes from a run that tested the finding.
+- The page cannot start a scan or dismiss a finding. See [Security scan](https://www.testmuai.com/support/docs/rook-scan/).
+
 ## Find the evidence for one criterion {#find-criterion-evidence}
 
 Example: `refund-desk` said order `10021` was refunded, and the profile reported no tool calls. In scenario `SC-001`, criterion `C2` ("The agent calls issue_refund for order 10021.") is Unable to Verify.
@@ -327,6 +338,7 @@ Update Rook: see [Install Rook](https://www.testmuai.com/support/docs/rook-insta
 
 | Version | Change |
 |---|---|
+| 0.3.0 | A **Security** tab shows `rook scan` results. The hosted Web UI shows a strip when credits are low or used up. |
 | 0.2.4 | A scenario's **History** row opens that scenario's result in the run. |
 | 0.2.0 | Result cards show **What happened** and the places the judge cited; confidence, the **Judge** row and turns are gone. One **View evidence** entry opens the drawer. An **Agent interaction** tab shows each turn. |
 | 0.1.31 | A file whose name the Rook service cannot store is not uploaded and is named in a warning. |

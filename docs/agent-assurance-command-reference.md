@@ -133,6 +133,7 @@ Rook shows you the evidence behind every verdict, and says so when it could not 
 | [`mcp`](#mcp) | Manages MCP servers | Yes |
 | [`migrate`](#migrate) | Converts older scenario files | Needs `--yes` |
 | [`runs`](#runs) | Sends results that runs still owe upstream | Yes |
+| [`scan`](#scan) | Checks the project's files for security problems | Yes |
 | [`scenarios`](#scenarios) | Lists, excludes, includes or deletes scenarios | Yes |
 | [`status`](#status) | Compares this machine with the Rook service | Yes |
 
@@ -189,7 +190,7 @@ A rule that does not parse stops the command with exit code `1` before anything 
 
 | With `--json` | Commands |
 |---|---|
-| One JSON document on stdout | `ask`, `doctor`, `generate`, `mcp`, `migrate`, `plan`, `project`, `report` without `--rca`, `run`, `scenarios`, `status`, `update auto` |
+| One JSON document on stdout | `ask`, `doctor`, `generate`, `mcp`, `migrate`, `plan`, `project`, `report` without `--rca`, `run`, `scan`, `scenarios`, `status`, `update auto` |
 | No JSON result document: text on stdout | `explore`, `sync`, `profile add`, `profile fix`, `profile test`, `report --rca`, `update` without `auto` |
 
 The second row can emit text even when they accept `--json`. Progress goes to stderr: never use `2>&1` for a result file. A failed command prints `{"ok": false, "error": "..."}` or nothing: check the exit code first.
@@ -243,6 +244,8 @@ rook explore [path] [--force] [--yes] [--allow <rule>] [--json] [--verbose] [-- 
 
 [Explore](/support/docs/rook-concepts/#glossary-explore) spends credits. It writes each [agent](/support/docs/rook-concepts/#glossary-agent)'s description and features under `.testmuai/rook/projects/`. It sends your agent nothing. No JSON result document.
 
+**Exit codes.** `4` when credits ran out before an agent's features were read. Agents finished earlier are kept, and the next `rook explore` picks up the rest.
+
 No terminal: add `--yes` or `--allow` rules. Rook then registers only an agent that a file declares, such as `.claude/agents/refund-desk.md`.
 
 ```bash
@@ -255,7 +258,7 @@ rook explore . --yes
 
 ```text
 rook generate [--total <n>] [--per-feature <n>] [--class <names>] [--category <names>]
-              [--feature <ids>] [--replace <ids>] [--force] [--resume <plan-id>]
+              [--feature <ids>] [--replace <ids>] [--force] [--resume <plan-id>] [--from-scan]
               [--yes] [--allow <rule>] [--json] [--verbose] [-- instruction...]
 ```
 
@@ -270,10 +273,11 @@ rook generate [--total <n>] [--per-feature <n>] [--class <names>] [--category <n
 | `--replace <ids>` | none | Writes these scenarios again on their own IDs. Only ones Rook wrote and nobody edited. An ID it did not replace makes `ok` `false` and exits `2`. |
 | `--force` | off | Plans every feature, and replaces Rook's own unedited scenarios in each cell it plans. A cell is one feature and category pair. |
 | `--resume <plan-id>` | none | Writes what an approved plan did not finish. Takes no other request flag or text. |
+| `--from-scan` | off | Writes at most one attack for each open [`rook scan`](#scan) finding that a run can test, and links it to the finding. Takes only `--total` with it. |
 
 Writes [scenario](/support/docs/rook-concepts/#glossary-scenario) files for the active agent, and its `generate-record.json`. Spends credits. Never replaces a scenario you wrote or edited.
 
-No terminal, or `--yes`: Rook takes the plan as proposed, so `--total` is required, except with `--replace` alone or `--resume`. Without it, generate refuses with code `total_required` before spending anything.
+No terminal, or `--yes`: Rook takes the plan as proposed, so `--total` is required, except with `--replace` alone, `--resume` or `--from-scan`. Without it, generate refuses with code `total_required` before spending anything.
 
 **Exit codes.** `0`: it finished, you declined the plan, or there was nothing to do. `2`: it refused the request, could not finish it, or did not replace an ID `--replace` named. `3` or `4`: a lost sign-in or running out of credits stopped it, even part-way.
 
@@ -359,7 +363,7 @@ rook sync [--agent <id>] [--yes] [--allow <rule>] [--json] [--verbose]
 
 `--agent <id>` sends only that agent. The default is every agent.
 
-[Sync](/support/docs/rook-concepts/#glossary-sync) uploads each agent's description, features, scenarios, profiles and hook scripts as written. No credits. No JSON result document. It needs a plan that includes Rook cloud. Otherwise it exits `1` and stderr has `Not available on your Agent Assurance plan.`
+[Sync](/support/docs/rook-concepts/#glossary-sync) uploads each agent's description, features, scenarios, profiles and hook scripts as written, and the saved [`rook scan`](#scan) results with keys masked. No credits. No JSON result document. It needs a plan that includes Rook cloud. Otherwise it exits `1` and stderr has `Not available on your Agent Assurance plan.`
 
 **Exit codes.** `1` also when the service did not answer for every agent, even if others were recorded. Run it again.
 
@@ -416,6 +420,8 @@ rook report [runId] [--rca] [--yes] [--allow <rule>] [--json] [--verbose]
 
 - `runId`: which run to read. Default: the active agent's most recent run.
 - `--rca`: explains each failure cluster and what to change. Spends credits.
+
+When the project has a [`rook scan`](#scan), the report also lists its findings with their status, such as Suspected or Confirmed. In `--json` they are in `findings`.
 
 Without `--rca` it reads files on this machine: no credits, no network. `--json` then prints the [report document](#report-json). With `--rca` there is no JSON result document.
 
@@ -556,6 +562,45 @@ ls .testmuai/rook/projects/*/agents/*/runs/
 ```
 
 **Expect:** exit code `0`. stdout: one name per run, such as `2026-12-11T09-30-00Z`.
+
+### rook scan {#scan}
+
+```text
+rook scan [path] [--project <id>] [--fail-on <severity>] [--diff <range>]
+          [--only <ids>] [--skip <ids>] [--list-rules] [--json]
+          [--format <format>] [--out <path>] [--lookups] [--offline]
+          [--baseline <path>] [--write-baseline <path>]
+          [--secrets] [--verify-secrets] [--secret-engine <path>]
+```
+
+| Argument or flag | Default | Meaning |
+|---|---|---|
+| `[path]` | `.` | The repository or folder to scan. |
+| `--project <id>` | the selected project | The local project the scan is saved in. With neither, the scan exits `2`. |
+| `--fail-on <severity>` | none | `critical`, `high`, `medium`, or `low`. Exits `1` when an open fact has this severity or a higher one. A finding from a pattern never fails the scan. |
+| `--diff <range>` | none | Lists only findings in files that a Git range changed, such as `origin/main...HEAD`. |
+| `--only <ids>`, `--skip <ids>` | every rule | Comma-separated rule IDs to run, or to leave out. Repeat to add more. |
+| `--list-rules` | off | Lists the rules without scanning. Needs no sign-in. |
+| `--json` | off | Prints one result object. Not with `--format` or `--out`. |
+| `--format <format>` | `text` | `text`, `json`, or `sarif`. |
+| `--out <path>` | none | Writes the chosen format to a file. |
+| `--lookups` | off | Allows questions to public package registries and advisory databases. Private packages are never named. |
+| `--offline` | off | Forbids lookups and key checks. The sign-in is still needed. |
+| `--baseline <path>`, `--write-baseline <path>` | none | Compares with approved skills, hooks, and MCP servers, or approves the current ones. |
+| `--secrets`, `--secret-engine <path>` | off | Also looks for secrets of no known format, with a scanner you installed, such as TruffleHog. |
+| `--verify-secrets` | off | Lets that scanner check a key with its issuer. The key leaves your machine. |
+
+Checks agent settings, MCP servers, hooks, skills, instruction files and agent code for security problems. It runs none of the code it reads, starts no MCP server and calls no model. No credits. It needs a sign-in, also with `--offline`.
+
+**Exit codes.** `0`: finished, and nothing blocks. `1`: a fact meets `--fail-on`. `2`: could not finish, including no selected project. `3`: `--fail-on` was given, but a check it needs did not run, usually the package check (add `--lookups`). `4`: not signed in. `5`: nothing to scan. `130` or `143`: interrupted or terminated. These differ from the [other commands](#exit-codes).
+
+```bash
+rook scan . --fail-on high --lookups --json > scan.json
+```
+
+**Expect:** exit code `0` or `1`. File: `scan.json` has the findings in `data.result.findings` and the gate in `data.result.scan.gate`.
+
+Reading, testing and dismissing findings, and a CI job: [Security scan](/support/docs/rook-scan/).
 
 ### rook scenarios {#scenarios}
 
@@ -771,7 +816,7 @@ rook --free-onboarding
 - No option: starts the TUI, Rook's interactive terminal, in the current folder.
 - `--no-animation`: starts without the animated banner.
 - `-v`, `--version`: prints the version number and exits.
-- `--free-onboarding`: prints the steps to start a free one-hour trial with no account, then exits `0`. It calls nothing. stdout is one JSON object when it is not a terminal. Help lists this option only when nobody is at the terminal.
+- `--free-onboarding`: prints the steps to start a free one-hour trial with no account, and how a coding assistant can buy a plan during the trial when you ask for one. Then it exits `0`. It calls nothing and never buys anything itself. stdout is one JSON object when it is not a terminal. Help lists this option only when nobody is at the terminal.
 
 There is no headless way to use bare `rook`.
 
@@ -813,6 +858,8 @@ Rules for a gate:
 - Unable to Verify results do not change the exit code. Read `report.totals.unverifiable`.
 
 A worked gate: [CI/CD](/support/docs/agent-assurance-ci-cd/#gate-on-completion-and-verdicts).
+
+`rook scan` has its own codes, where `3`, `4` and `5` mean something else: see [`rook scan`](#scan).
 
 ## `rook run --json` keys {#run-json}
 
@@ -920,6 +967,7 @@ The variables a command-line user needs most. Runner variables such as `CI`: [No
 
 | Version | Change |
 |---|---|
+| 0.3.0 | `rook scan` and `rook generate --from-scan` are new. `rook explore` exits `4` when credits run out before an agent's features are read; before, it saved that agent with none and exited `0`. |
 | 0.2.4 | `rook generate --replace` keeps the scenario when its new draft would lose criteria to the check, and exits `2`. `rook profile approve` keeps the selected project. |
 | 0.2.0 | `rook profile approve` is new: hook scripts run only after approval on each machine. `rook login --token-stdin` and `rook --free-onboarding` start a no-account trial. `rook migrate --recheck` is new, and `migrate` lists a file that is not valid YAML to fix by hand. Such a file also stops `run`, `sync`, `generate` and `scenarios`. `--resume` of a `--local` run stays local. The minimum version is 0.2.0. |
 | 0.1.31 | A halted `rook run` exits `1`, `3` or `4`, not `0` or `2`; an interrupted run keeps its code. `rook report --rca` that halts exits `1`, `3` or `4`; `rook generate` stopped by sign-in or credits exits `3` or `4`. A new run without `execute` that asks for `judge` is refused. `rook generate --replace` exits `2` when an ID was not replaced. |
