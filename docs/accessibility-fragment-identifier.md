@@ -2,7 +2,7 @@
 id: accessibility-fragment-identifier
 title: Fragment Identifier for Accessibility Testing
 sidebar_label: Fragment Identifier
-description: Treat URLs with different hash fragments as separate entities for accessibility issue tracking, triage, and reporting when you need section-level or SPA state granularity.
+description: "Treat URLs with different hash fragments as separate entities for accessibility issue tracking, triage and reporting at section or SPA-state level."
 keywords:
   - TestMu AI
   - Accessibility
@@ -30,7 +30,7 @@ import { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/accessibility-fragment-identifier/"
     },
     "headline": "Fragment Identifier for Accessibility Testing",
-    "description": "Treat URLs with different hash fragments as separate entities for accessibility issue tracking, triage, and reporting when you need section-level or SPA state granularity.",
+    "description": "Treat URLs with different hash fragments as separate entities for accessibility issue tracking, triage and reporting at section or SPA-state level.",
     "url": "https://www.testmuai.com/support/docs/accessibility-fragment-identifier/",
     "image": {
       "@type": "ImageObject",

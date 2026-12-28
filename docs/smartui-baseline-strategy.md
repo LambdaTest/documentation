@@ -2,7 +2,7 @@
 id: smartui-baseline-strategy
 title: Baseline Strategy for Omni Projects
 sidebar_label: Baseline Strategy
-description: Choose between Single Baseline and Git Strategy when you create an Omni project in TestMu AI's SmartUI, and understand what each one changes in baseline resolution, the dashboard and the CLI.
+description: "Choose between Single Baseline and Git Strategy for a SmartUI Omni project and see what each changes in baseline resolution, the dashboard and the CLI."
 keywords:
   - Visual Regression
   - Visual Regression Testing Guide
@@ -37,7 +37,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/smartui-baseline-strategy/"
     },
     "headline": "Baseline Strategy for Omni Projects",
-    "description": "Choose between Single Baseline and Git Strategy when you create an Omni project in TestMu AI's SmartUI, and understand what each one changes in baseline resolution, the dashboard and the CLI.",
+    "description": "Choose between Single Baseline and Git Strategy for a SmartUI Omni project and see what each changes in baseline resolution, the dashboard and the CLI.",
     "url": "https://www.testmuai.com/support/docs/smartui-baseline-strategy/",
     "image": {
       "@type": "ImageObject",

@@ -1,8 +1,8 @@
 ---
 id: camera-image-injection-on-real-devices
-title: Media Injection on Real Devices
+title: "Camera and Media Injection on Real Devices"
 sidebar_label: Media Injection
-description: Test camera features on real devices with TestMu AI's Image Injection. Easily inject custom images for QR codes, photos, and more.
+description: "Test camera features on real devices with TestMu AI Image Injection. Inject custom images for QR codes, photos and more."
 keywords:
   - image injection
   - app test automation
@@ -42,8 +42,8 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/camera-image-injection-on-real-devices/"
     },
-    "headline": "Media Injection on Real Devices",
-    "description": "Test camera features on real devices with TestMu AI's Image Injection. Easily inject custom images for QR codes, photos, and more.",
+    "headline": "Camera and Media Injection on Real Devices",
+    "description": "Test camera features on real devices with TestMu AI Image Injection. Inject custom images for QR codes, photos and more.",
     "url": "https://www.testmuai.com/support/docs/camera-image-injection-on-real-devices/",
     "image": {
       "@type": "ImageObject",

@@ -3,7 +3,7 @@ id: copy-and-move-folders
 title: Copy and Move Folders Across Projects
 hide_title: true
 sidebar_label: Copy and Move Folders
-description: Copy or move Test Manager folders, with every subfolder and test case inside them, to another folder or another project in one action. Copy the folder structure alone to set up a new project.
+description: "Copy or move Test Manager folders, with every subfolder and test case inside them, to another folder or another project in one action."
 keywords:
   - copy folders
   - move folders
@@ -33,7 +33,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/copy-and-move-folders/"
     },
     "headline": "Copy and Move Folders Across Projects",
-    "description": "Copy or move Test Manager folders, with every subfolder and test case inside them, to another folder or another project in one action. Copy the folder structure alone to set up a new project.",
+    "description": "Copy or move Test Manager folders, with every subfolder and test case inside them, to another folder or another project in one action.",
     "url": "https://www.testmuai.com/support/docs/copy-and-move-folders/",
     "image": {
       "@type": "ImageObject",

@@ -3,7 +3,7 @@ id: appium-firebase-app-upload
 title: Uploading app via Firebase
 hide_title: false
 sidebar_label: Uploading app via Firebase
-description: Discover how to test an app uploaded on Firebase seamlessly through Appium at TestMu AI! Our guide simplifies your Appium Firebase app upload process for efficient testing!
+description: "Discover how to test an app uploaded on Firebase seamlessly through Appium at TestMu AI!"
 keywords:
   - testmu ai automation
   - testmu ai appium
@@ -34,7 +34,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/appium-firebase-app-upload/"
     },
     "headline": "Uploading app via Firebase",
-    "description": "Discover how to test an app uploaded on Firebase seamlessly through Appium at TestMu AI! Our guide simplifies your Appium Firebase app upload process for efficient testing!",
+    "description": "Discover how to test an app uploaded on Firebase seamlessly through Appium at TestMu AI!",
     "url": "https://www.testmuai.com/support/docs/appium-firebase-app-upload/",
     "image": {
       "@type": "ImageObject",

@@ -1,9 +1,9 @@
 ---
 id: testing-locally-hosted-pages
-title: Test Locally Hosted Web Pages
+title: "Test Locally Hosted Web Pages with TestMu Tunnel"
 hide_title: false
 sidebar_label: Testing Locally Hosted Pages
-description: TestMu AI Tunnel securely connects your local machine to cloud-based real devices for testing locally hosted web apps, with multiple connectivity options like TCP or Websocket.
+description: "Securely connect your local machine to TestMu AI (formerly LambdaTest) cloud browsers and real devices to test locally hosted web apps over TCP or WebSocket."
 keywords:
   - test locally hosted web apps online
   - free cross browser testing tool
@@ -36,8 +36,8 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/testing-locally-hosted-pages/"
     },
-    "headline": "Test Locally Hosted Web Pages",
-    "description": "TestMu AI Tunnel securely connects your local machine to cloud-based real devices for testing locally hosted web apps, with multiple connectivity options like TCP or Websocket.",
+    "headline": "Test Locally Hosted Web Pages with TestMu Tunnel",
+    "description": "Securely connect your local machine to TestMu AI (formerly LambdaTest) cloud browsers and real devices to test locally hosted web apps over TCP or WebSocket.",
     "url": "https://www.testmuai.com/support/docs/testing-locally-hosted-pages/",
     "image": {
       "@type": "ImageObject",

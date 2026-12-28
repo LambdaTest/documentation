@@ -2,7 +2,7 @@
 id: smartui-mismatch-thresholds
 title: Mismatch Thresholds for SmartUI Visual Regression Testing
 sidebar_label: Mismatch Thresholds
-description: Learn how to configure project-level, build-level, and screenshot-level mismatch thresholds for SmartUI Visual Regression testing to control comparison sensitivity.
+description: "Configure project-level, build-level and screenshot-level mismatch thresholds in SmartUI Visual Regression testing to control comparison sensitivity."
 keywords:
   - mismatch threshold
   - visual mismatch
@@ -36,7 +36,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/smartui-mismatch-thresholds/"
     },
     "headline": "Mismatch Thresholds for SmartUI Visual Regression Testing",
-    "description": "Learn how to configure project-level, build-level, and screenshot-level mismatch thresholds for SmartUI Visual Regression testing to control comparison sensitivity.",
+    "description": "Configure project-level, build-level and screenshot-level mismatch thresholds in SmartUI Visual Regression testing to control comparison sensitivity.",
     "url": "https://www.testmuai.com/support/docs/smartui-mismatch-thresholds/",
     "image": {
       "@type": "ImageObject",

@@ -3,7 +3,7 @@ id: favro-integration
 title: TestMu AI Integration with Favro
 hide_title: true
 sidebar_label: Favro
-description: The TestMu AI Favro Integration allows you to create a task directly to your specified Favro dashboard from TestMu AI platform. Share your UI observations and input with your teammates anytime, by capturing a screenshot, even in the middle of your test session.
+description: "The TestMu AI Favro Integration allows you to create a task directly to your specified Favro dashboard from TestMu AI platform."
 keywords:
   - TestMu AI automation
   - favro integration
@@ -31,7 +31,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/favro-integration/"
     },
     "headline": "TestMu AI Integration with Favro",
-    "description": "The TestMu AI Favro Integration allows you to create a task directly to your specified Favro dashboard from TestMu AI platform. Share your UI observations and input with your teammates anytime, by capturing a screenshot, even in the middle of your test session.",
+    "description": "The TestMu AI Favro Integration allows you to create a task directly to your specified Favro dashboard from TestMu AI platform.",
     "url": "https://www.testmuai.com/support/docs/favro-integration/",
     "image": {
       "@type": "ImageObject",

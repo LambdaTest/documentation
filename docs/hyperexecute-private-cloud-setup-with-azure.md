@@ -3,7 +3,7 @@ id: hyperexecute-private-cloud-setup-with-azure
 title: HyperExecute Private Cloud Setup with Azure
 hide_title: false
 sidebar_label: HyperExecute Private Cloud Setup with Azure
-description: Discover HyperExecute Private Cloud Setup with Azure and understand how to inherit configurations for optimal performance. Explore the integration of hyperexecute inherit config.
+description: "Discover HyperExecute Private Cloud Setup with Azure and understand how to inherit configurations for optimal performance."
 keywords:
   - TestMu AI Hyperexecute
   - TestMu AI Hyperexecute help
@@ -30,7 +30,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/hyperexecute-private-cloud-setup-with-azure/"
     },
     "headline": "HyperExecute Private Cloud Setup with Azure",
-    "description": "Discover HyperExecute Private Cloud Setup with Azure and understand how to inherit configurations for optimal performance. Explore the integration of hyperexecute inherit config.",
+    "description": "Discover HyperExecute Private Cloud Setup with Azure and understand how to inherit configurations for optimal performance.",
     "url": "https://www.testmuai.com/support/docs/hyperexecute-private-cloud-setup-with-azure/",
     "image": {
       "@type": "ImageObject",

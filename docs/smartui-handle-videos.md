@@ -2,7 +2,7 @@
 id: smartui-handle-videos
 title: Handle Pages with Videos
 sidebar_label: Handle Videos
-description: Learn how SmartUI automatically handles video content in visual regression tests by capturing the first frame, preventing false positives from dynamic video playback.
+description: "Learn how SmartUI handles video content in visual regression tests by capturing the first frame, preventing false positives from dynamic video playback."
 keywords:
   - testmu ai
   - smart ui
@@ -38,7 +38,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/smartui-handle-videos/"
     },
     "headline": "Handle Pages with Videos",
-    "description": "Learn how SmartUI automatically handles video content in visual regression tests by capturing the first frame, preventing false positives from dynamic video playback.",
+    "description": "Learn how SmartUI handles video content in visual regression tests by capturing the first frame, preventing false positives from dynamic video playback.",
     "url": "https://www.testmuai.com/support/docs/smartui-handle-videos/",
     "image": {
       "@type": "ImageObject",

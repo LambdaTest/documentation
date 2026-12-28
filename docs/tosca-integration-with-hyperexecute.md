@@ -3,7 +3,7 @@ id: tosca-integration-hyperexecute
 title: Tosca
 hide_title: true
 sidebar_label: Tosca
-description: Integrate Tricentis Tosca with TestMu AI HyperExecute for efficient, no-code testing. Seamlessly connect Tosca Commander, DEX, and SAP for an optimized testing workflow.
+description: "Integrate Tricentis Tosca with TestMu AI HyperExecute for efficient, no-code testing."
 keywords:
     - hyperexecute integrations
     - hyperexecute integrations with products
@@ -32,7 +32,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/tosca-integration-with-hyperexecute/"
     },
     "headline": "Tosca",
-    "description": "Integrate Tricentis Tosca with TestMu AI HyperExecute for efficient, no-code testing. Seamlessly connect Tosca Commander, DEX, and SAP for an optimized testing workflow.",
+    "description": "Integrate Tricentis Tosca with TestMu AI HyperExecute for efficient, no-code testing.",
     "url": "https://www.testmuai.com/support/docs/tosca-integration-with-hyperexecute/",
     "image": {
       "@type": "ImageObject",

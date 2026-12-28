@@ -3,7 +3,7 @@ id: hyperexecute-shared-cloud-usage-limit
 title: Daily Usage Limit Per Organization | HyperExecute
 hide_title: false
 sidebar_label: Daily Usage Limit Per Organization
-description: TestMu AI enforces a daily test execution time limit at the organization level, based on the number of concurrent sessions, to ensure fair usage and system stability.
+description: "TestMu AI enforces a daily test execution time limit per organization, based on concurrent sessions, to ensure fair usage and system stability."
 keywords:
   - over-exploitation
   - testmu ai best practices
@@ -32,7 +32,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/hyperexecute-shared-cloud-usage-limit/"
     },
     "headline": "Daily Usage Limit Per Organization | HyperExecute",
-    "description": "TestMu AI enforces a daily test execution time limit at the organization level, based on the number of concurrent sessions, to ensure fair usage and system stability.",
+    "description": "TestMu AI enforces a daily test execution time limit per organization, based on concurrent sessions, to ensure fair usage and system stability.",
     "url": "https://www.testmuai.com/support/docs/hyperexecute-shared-cloud-usage-limit/",
     "image": {
       "@type": "ImageObject",

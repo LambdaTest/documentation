@@ -1,6 +1,6 @@
 ---
 id: camera-image-injection
-title: Camera Image Injection
+title: "Camera Image Injection for QR, Selfie and Document Tests"
 hide_title: true
 sidebar_label: Camera Image Injection
 description: Simulate camera input in apps and mobile browsers to test QR scanning, KYC selfie and document capture without needing physical devices.
@@ -47,7 +47,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/camera-image-injection/"
     },
-    "headline": "Camera Image Injection",
+    "headline": "Camera Image Injection for QR, Selfie and Document Tests",
     "description": "Simulate camera input to test camera-based features like QR scanning and document capture without needing physical devices.",
     "url": "https://www.testmuai.com/support/docs/camera-image-injection/",
     "image": {

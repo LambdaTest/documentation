@@ -4,7 +4,7 @@ title: How to Use Lambda Hooks for Appium on TestMu AI
 hide_title: true
 toc_max_heading_level: 2
 sidebar_label: "Appium Hooks"
-description: Use Lambda Hooks in Appium scripts on TestMu AI to set custom status and remarks, rename tests, differentiate cases, annotate commands, capture screenshots, and install apps.
+description: "Use Lambda Hooks in Appium scripts to set custom status and remarks, rename tests, annotate commands, capture screenshots and install apps on TestMu AI."
 keywords:
   - appium
   - testmu ai hooks

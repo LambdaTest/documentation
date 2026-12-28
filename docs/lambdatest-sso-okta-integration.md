@@ -3,7 +3,7 @@ id: lambdatest-sso-okta-integration
 title: TestMu AI SSO & Okta Integration
 hide_title: false
 sidebar_label: Okta
-description: TestMu AI allows you to integrate an external user directory with your TestMu AI Organization through an IDP so your team could leverage the Single Sign-on setup. This document will help you integrate your TestMu AI organization with your Okta directory.
+description: "Integrate your Okta directory with your TestMu AI organization through an IDP to set up Single Sign-on for your team."
 keywords:
   - sso
   - testmu ai sso
@@ -31,7 +31,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/testmu-sso-okta-integration/"
     },
     "headline": "TestMu AI SSO & Okta Integration",
-    "description": "TestMu AI allows you to integrate an external user directory with your TestMu AI Organization through an IDP so your team could leverage the Single Sign-on setup. This document will help you integrate your TestMu AI organization with your Okta directory.",
+    "description": "Integrate your Okta directory with your TestMu AI organization through an IDP to set up Single Sign-on for your team.",
     "url": "https://www.testmuai.com/support/docs/testmu-sso-okta-integration/",
     "image": {
       "@type": "ImageObject",

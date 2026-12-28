@@ -1,6 +1,6 @@
 ---
 id: hyperexecute-how-to-configure-os-and-browser
-title: How to configure Operating System and Browser in your Test Suite
+title: "Configure Operating System and Browser in HyperExecute"
 hide_title: false
 sidebar_label: How to Configure OS and Browser
 description: Discover the correct way to configure the operating system and the browser capabilities in your codebase to execute in the HyperExecute platform.
@@ -35,7 +35,7 @@ import ScrollToQueryParam from '@site/src/component/ScrollToQueryParam';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/hyperexecute-how-to-configure-os-and-browser/"
     },
-    "headline": "How to configure Operating System and Browser in your Test Suite",
+    "headline": "Configure Operating System and Browser in HyperExecute",
     "description": "Discover the correct way to configure the operating system and the browser capabilities in your codebase to execute in the HyperExecute platform.",
     "url": "https://www.testmuai.com/support/docs/hyperexecute-how-to-configure-os-and-browser/",
     "image": {

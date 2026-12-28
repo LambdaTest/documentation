@@ -541,3 +541,9 @@ curl --location --request POST "https://mobile-api.lambdatest.com/framework/v1/e
 </TabItem>
 </Tabs>
 
+## Related Docs
+
+- [Supported Espresso Capabilities](/support/docs/espresso-supported-capabilities/)
+- [Debug and Troubleshoot Espresso Tests](/support/docs/debugging-espresso-tests/)
+- [Get Espresso JUnit XML Reports](/support/docs/espresso-junit-report/)
+- [Regular Expressions for Espresso devices](/support/docs/regular-expression-espresso/)

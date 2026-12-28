@@ -3,7 +3,7 @@ id: kaneai-test-manual-interaction-video
 title: Manual Interaction Using KaneAI
 hide_title: false
 sidebar_label: Manual Interaction
-description: Discover how KaneAI streamlines test automation by enabling manual interactions to create natural language prompts, analyze test steps, and generate code in multiple programming languages. 
+description: "See how KaneAI turns manual interactions into natural language prompts, analyzes test steps and generates code in multiple programming languages."
 keywords:
   - testmu ai automation
   - testmu ai kaneai
@@ -31,7 +31,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/kaneai-manual-interaction-video/"
     },
     "headline": "Manual Interaction Using KaneAI",
-    "description": "Discover how KaneAI streamlines test automation by enabling manual interactions to create natural language prompts, analyze test steps, and generate code in multiple programming languages.",
+    "description": "See how KaneAI turns manual interactions into natural language prompts, analyzes test steps and generates code in multiple programming languages.",
     "url": "https://www.testmuai.com/support/docs/kaneai-manual-interaction-video/",
     "image": {
       "@type": "ImageObject",

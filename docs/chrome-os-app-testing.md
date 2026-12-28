@@ -3,7 +3,7 @@ id: chrome-os-app-testing
 title: ChromeOS App Testing
 hide_title: false
 sidebar_label: ChromeOS App Testing
-description: Upload your app and test it live on a virtual ChromeOS device in TestMu AI, with device controls, screenshots, session recording, IP geolocation and network throttling.
+description: "Upload your app and test it live on a virtual ChromeOS device with device controls, screenshots, session recording, IP geolocation and network throttling."
 keywords:
     - ChromeOS
     - ChromeOS App
@@ -34,7 +34,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/chrome-os-app-testing/"
     },
     "headline": "ChromeOS App Testing",
-    "description": "Upload your app and test it live on a virtual ChromeOS device in TestMu AI, with device controls, screenshots, session recording, IP geolocation and network throttling.",
+    "description": "Upload your app and test it live on a virtual ChromeOS device with device controls, screenshots, session recording, IP geolocation and network throttling.",
     "url": "https://www.testmuai.com/support/docs/chrome-os-app-testing/",
     "image": {
       "@type": "ImageObject",
@@ -80,6 +80,8 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 />
 This document outlines how you can leverage the features like mark as bug, changing IP geolocation, in-depth device logs and network logs etc to ease your Real Time App testing process.
 
+To test a website instead, see [ChromeOS Web Browser Testing](/support/docs/chrome-os-web-browser-testing/). For an overview of all ChromeOS options, see [ChromeOS (Chromebook) Testing](/support/docs/chrome-os-testing/).
+
 ## Steps to start your ChromeOS App Testing
 
 **Step 1:** Click on the Real Time option from your <BrandName /> dashboard.<br />
@@ -92,7 +94,7 @@ This document outlines how you can leverage the features like mark as bug, chang
 </video>
 
 ## Device Controls
-The Device Control feature allows you tp perform certain actions with your device  within your current test session:
+The Device Control feature allows you to perform certain actions with your device within your current test session:
 
 - **Home:** Use this option to navigate to the device's home screen during a manual session.
 - **Volume:** Adjust the device volume directly within your testing session, ensuring optimal audio levels for your tests.

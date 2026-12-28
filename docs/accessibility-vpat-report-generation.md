@@ -2,7 +2,7 @@
 id: accessibility-vpat-report-generation
 title: VPAT and ACR evidence (customer-owned templates)
 sidebar_label: VPAT & ACR evidence
-description: TestMu AI does not provide VPAT or ACR reports. Use Accessibility Testing to gather evidence while your organization completes official ITI VPAT or ACR templates separately.
+description: "TestMu AI does not provide VPAT or ACR reports."
 slug: accessibility-vpat-report-generation/
 url: https://www.testmuai.com/support/docs/accessibility-vpat-report-generation/
 site_name: TestMu AI
@@ -31,7 +31,7 @@ import { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/accessibility-vpat-report-generation/"
     },
     "headline": "VPAT and ACR evidence (customer-owned templates)",
-    "description": "TestMu AI does not provide VPAT or ACR reports. Use Accessibility Testing to gather evidence while your organization completes official ITI VPAT or ACR templates separately.",
+    "description": "TestMu AI does not provide VPAT or ACR reports.",
     "url": "https://www.testmuai.com/support/docs/accessibility-vpat-report-generation/",
     "image": {
       "@type": "ImageObject",

@@ -3,7 +3,7 @@ id: integrate-test-reporting-test-management-tools
 title:  How to integrate test reporting & test management tools
 hide_title: true
 sidebar_label: Test Reporting & Test Management Tools
-description: Using the integration with your favourite test reporting and test management tools, you can view and analyze the results of your automated browser testing on 3000+ real browsers and operating systems, executed over TestMu AI.
+description: "Use integrations with test reporting and test management tools to view and analyze results of automated tests run on 3000+ real browsers on TestMu AI."
 keywords:
   - TestMu AI integration
   - testmu ai integration with test management tools
@@ -29,7 +29,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/integrate-test-reporting-test-management-tools/"
     },
     "headline": "How to integrate test reporting & test management tools",
-    "description": "Using the integration with your favourite test reporting and test management tools, you can view and analyze the results of your automated browser testing on 3000+ real browsers and operating systems, executed over TestMu AI.",
+    "description": "Use integrations with test reporting and test management tools to view and analyze results of automated tests run on 3000+ real browsers on TestMu AI.",
     "url": "https://www.testmuai.com/support/docs/integrate-test-reporting-test-management-tools/",
     "image": {
       "@type": "ImageObject",

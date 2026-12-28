@@ -3,7 +3,7 @@ id: bugherd-integration
 title: BugHerd Integration with TestMu AI
 hide_title: false 
 sidebar_label: BugHerd 
-description: TestMu AI helps you manage your bugs in BugHerd by moving them to project in a single click. All the details you provide in TestMu AI like task list, assignee, title and description would automatically be presented in the project on BugHerd.
+description: "TestMu AI helps you manage your bugs in BugHerd by moving them to project in a single click."
 keywords:
   - testmu ai integrations
   - push issues to clubhouse
@@ -37,7 +37,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/bugherd-integration/"
     },
     "headline": "BugHerd Integration with TestMu AI",
-    "description": "TestMu AI helps you manage your bugs in BugHerd by moving them to project in a single click. All the details you provide in TestMu AI like task list, assignee, title and description would automatically be presented in the project on BugHerd.",
+    "description": "TestMu AI helps you manage your bugs in BugHerd by moving them to project in a single click.",
     "url": "https://www.testmuai.com/support/docs/bugherd-integration/",
     "image": {
       "@type": "ImageObject",

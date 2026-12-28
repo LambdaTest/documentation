@@ -1,9 +1,9 @@
 ﻿---
 id: desired-capabilities-in-appium
-title: Supported Appium Desired Capabilities on TestMu AI
+title: "Appium Desired Capabilities and Capabilities Generator"
 hide_title: true
 sidebar_label: "Automation Capabilities"
-description: Learn how to declare Appium desired capabilities on TestMu AI using the capabilities generator to run your App Automation with Appium Desktop.
+description: "Declare Appium desired capabilities for App Automation on TestMu AI (formerly LambdaTest) and build them with the capabilities generator."
 keywords:
   - cross browser testing
   - appium capabilities generator
@@ -45,7 +45,7 @@ import VirtualDeviceTag from '@site/src/component/virtualDevice';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/desired-capabilities-in-appium/"
     },
-    "headline": "Supported Appium Desired Capabilities on TestMu AI",
+    "headline": "Appium Desired Capabilities and Capabilities Generator",
     "description": "This document will teach you how to leverage TestMu AI Capability Generator to easily for declaring desired capabilities in Appium to run your App Automation leveraging Appium Desktop.",
     "url": "https://www.testmuai.com/support/docs/desired-capabilities-in-appium/",
     "image": {

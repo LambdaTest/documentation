@@ -3,7 +3,7 @@ id: hyperexecute-mcp-server
 title: Introducing HyperExecute MCP Tool
 hide_title: false
 sidebar_label: HyperExecute
-description: HyperExecute MCP Tool lets you set up test jobs, generate YAML configurations, and monitor HyperExecute runs directly from your IDE using natural language prompts.
+description: "HyperExecute MCP Tool lets you set up test jobs, generate YAML configurations and monitor runs from your IDE using natural language prompts."
 keywords:
   - hyperexecute performance testing
   - hyperexecute
@@ -33,7 +33,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/hyperexecute-mcp-server/"
     },
     "headline": "Introducing HyperExecute MCP Tool",
-    "description": "HyperExecute MCP Tool lets you set up test jobs, generate YAML configurations, and monitor HyperExecute runs directly from your IDE using natural language prompts.",
+    "description": "HyperExecute MCP Tool lets you set up test jobs, generate YAML configurations and monitor runs from your IDE using natural language prompts.",
     "url": "https://www.testmuai.com/support/docs/hyperexecute-mcp-server/",
     "image": {
       "@type": "ImageObject",

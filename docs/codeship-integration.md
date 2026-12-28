@@ -3,7 +3,7 @@ id: codeship-integration
 title: Codeship Integration With TestMu AI
 hide_title: true
 sidebar_label: Codeship
-description: TestMu AI offers continuous integration with Codeship to ease your automated cross browser testing process through their Selenium grid consisting more than 3000+ browsers.
+description: "Integrate Codeship with TestMu AI to run automated cross browser tests on a Selenium grid of 3000+ browsers."
 keywords:
   - testmu ai integrations
   - continuous integration
@@ -32,7 +32,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/codeship-integration-with-testmu/"
     },
     "headline": "Codeship Integration With TestMu AI",
-    "description": "TestMu AI offers continuous integration with Codeship to ease your automated cross browser testing process through their Selenium grid consisting more than 3000+ browsers.",
+    "description": "Integrate Codeship with TestMu AI to run automated cross browser tests on a Selenium grid of 3000+ browsers.",
     "url": "https://www.testmuai.com/support/docs/codeship-integration-with-testmu/",
     "image": {
       "@type": "ImageObject",

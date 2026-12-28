@@ -2,7 +2,7 @@
 id: accessibility-screen-reader-automation-auto-report
 title: "Screen Reader Automation: Auto Report"
 sidebar_label: Auto Report
-description: "Auto-generate a Screen Reader Report from your Appium tests on TestMu AI real devices: the screenReaderAutomation capabilities, Standard and Linear coverage modes, the seven screen reader checks, and where to find the report."
+description: "Auto-generate a Screen Reader Report from Appium tests: screenReaderAutomation capabilities, Standard and Linear modes, seven checks and report location."
 keywords:
   - screen reader report
   - autoReport capability

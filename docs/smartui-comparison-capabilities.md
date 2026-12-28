@@ -2,7 +2,7 @@
 id: smartui-comparison-capabilities
 title: Set SmartUI Comparison Modes at the Session Level
 sidebar_label: Comparison via Capabilities
-description: Enable SmartUI comparison modes such as layout and Smart Ignore once in LT:Options and apply them to every screenshot in the session, with per-screenshot overrides.
+description: "Enable SmartUI comparison modes such as layout and Smart Ignore once in LT:Options and apply them to every screenshot in the session, with overrides."
 keywords:
   - smartui comparison capabilities
   - smartUI.ignoreType layout
@@ -34,7 +34,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/smartui-comparison-capabilities/"
     },
     "headline": "Set SmartUI Comparison Modes at the Session Level",
-    "description": "Enable SmartUI comparison modes such as layout and Smart Ignore once in LT:Options and apply them to every screenshot in the session, with per-screenshot overrides.",
+    "description": "Enable SmartUI comparison modes such as layout and Smart Ignore once in LT:Options and apply them to every screenshot in the session, with overrides.",
     "url": "https://www.testmuai.com/support/docs/smartui-comparison-capabilities/",
     "image": {
       "@type": "ImageObject",

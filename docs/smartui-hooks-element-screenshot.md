@@ -1,6 +1,6 @@
 ---
 id: smartui-hooks-element-screenshot
-title: Take a Screenshot of a Specific Element on a Webpage (SmartUI Hooks)
+title: "Capture an Element Screenshot with SmartUI Hooks"
 sidebar_label: Element Screenshot
 description: Capture a visual baseline for a specific element on a webpage using SmartUI Hooks on TestMu AI.
 keywords:
@@ -30,7 +30,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/smartui-hooks-element-screenshot/"
     },
-    "headline": "Take a Screenshot of a Specific Element on a Webpage (SmartUI Hooks)",
+    "headline": "Capture an Element Screenshot with SmartUI Hooks",
     "description": "Capture a visual baseline for a specific element on a webpage using SmartUI Hooks on LambdaTest.",
     "url": "https://www.testmuai.com/support/docs/smartui-hooks-element-screenshot/",
     "image": {

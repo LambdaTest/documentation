@@ -2,7 +2,7 @@
 id: analytics-test-time-trends
 title: Time Insights
 sidebar_label: Setup Time Insights
-description: Monitor and optimize test environment setup times with TestMu AI's Setup Time Insights module. Analyze trends, compare across platforms, and receive AI-driven optimization recommendations
+description: "Monitor and optimize test environment setup times with TestMu AI's Setup Time Insights module."
 keywords:
   - analytics
 url: https://www.testmuai.com/support/docs/analytics-test-time-trends/
@@ -27,7 +27,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/analytics-test-time-trends/"
     },
     "headline": "Time Insights",
-    "description": "Monitor and optimize test environment setup times with TestMu AI's Setup Time Insights module. Analyze trends, compare across platforms, and receive AI-driven optimization recommendations",
+    "description": "Monitor and optimize test environment setup times with TestMu AI's Setup Time Insights module.",
     "url": "https://www.testmuai.com/support/docs/analytics-test-time-trends/",
     "image": {
       "@type": "ImageObject",

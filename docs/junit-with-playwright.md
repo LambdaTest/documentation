@@ -1,6 +1,6 @@
 ---
 id: junit-with-playwright
-title: Run your JUnit automation scripts with Playwright on TestMu AI
+title: "Run JUnit Scripts with Playwright on TestMu AI"
 hide_title: true
 sidebar_label: JUnit
 description: Run your JUnit automation scripts with Playwright on TestMu AI scalable cloud grid of 50+ real desktop browsers and operating systems.
@@ -36,7 +36,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/junit-with-playwright/"
     },
-    "headline": "Run your JUnit automation scripts with Playwright on TestMu AI",
+    "headline": "Run JUnit Scripts with Playwright on TestMu AI",
     "description": "Run your JUnit automation scripts with Playwright on TestMu AI scalable cloud grid of 50+ real desktop browsers and operating systems.",
     "url": "https://www.testmuai.com/support/docs/junit-with-playwright/",
     "image": {

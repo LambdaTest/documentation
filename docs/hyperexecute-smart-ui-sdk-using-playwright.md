@@ -1,6 +1,6 @@
 ---
 id: hyperexecute-smart-ui-sdk-using-playwright
-title: UI Testing with Playwright using HyperExecute and SmartUI SDK
+title: "Playwright UI Testing with HyperExecute and SmartUI SDK"
 hide_title: false
 sidebar_label: Playwright
 description: Supercharge Hyperexecute UI automation with SmartUI SDK & Playwright. Simplify test creation for all browsers.
@@ -38,7 +38,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/hyperexecute-smart-ui-sdk-using-playwright/"
     },
-    "headline": "UI Testing with Playwright using HyperExecute and SmartUI SDK",
+    "headline": "Playwright UI Testing with HyperExecute and SmartUI SDK",
     "description": "Supercharge Hyperexecute UI automation with SmartUI SDK & Playwright. Simplify test creation for all browsers.",
     "url": "https://www.testmuai.com/support/docs/hyperexecute-smart-ui-sdk-using-playwright/",
     "image": {

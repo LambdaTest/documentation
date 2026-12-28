@@ -2,7 +2,7 @@
 id: smartui-troubleshooting-guide
 title: Comprehensive Troubleshooting Guide for SmartUI
 sidebar_label: Troubleshooting Guide
-description: Comprehensive troubleshooting guide for common SmartUI issues, including solutions, best practices, diagnostic steps, and a reference of SmartUI CLI error messages with fixes.
+description: "Troubleshooting guide for common SmartUI issues with solutions, best practices, diagnostic steps and a reference of SmartUI CLI error messages and fixes."
 keywords:
   - troubleshooting
   - smartui issues

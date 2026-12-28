@@ -3,7 +3,7 @@ id: accessibility-guided-test-forms
 title: Forms Guided Test
 hide_title: false
 sidebar_label: Forms
-description: The Forms guided test finds the fields, field groups, and error behaviour on a page and checks labels, required state, autocomplete, grouping, and error messages.
+description: "The Forms guided test finds fields, field groups and error behavior on a page and checks labels, required state, autocomplete, grouping and error messages."
 keywords:
   - TestMu AI
   - Accessibility

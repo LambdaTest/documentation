@@ -1,8 +1,8 @@
 ---
 id: smartui-hooks-fetch-status-timeout
-title: Auto-Wait and Retry for Screenshot Status (fetchScreenshotStatus timeout)
+title: "SmartUI fetchScreenshotStatus: Auto-Wait and Retry"
 sidebar_label: Fetch Status Auto-Wait
-description: Use the timeout option on the smartui.fetchScreenshotStatus hook to make SmartUI poll for the comparison result automatically instead of writing your own retry loop.
+description: "Use the timeout option on the smartui.fetchScreenshotStatus hook so SmartUI polls for the comparison result instead of you writing a retry loop."
 keywords:
   - smartui fetchScreenshotStatus
   - fetchScreenshotStatus timeout
@@ -33,8 +33,8 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/smartui-hooks-fetch-status-timeout/"
     },
-    "headline": "Auto-Wait and Retry for Screenshot Status (fetchScreenshotStatus timeout)",
-    "description": "Use the timeout option on the smartui.fetchScreenshotStatus hook to make SmartUI poll for the comparison result automatically instead of writing your own retry loop.",
+    "headline": "SmartUI fetchScreenshotStatus: Auto-Wait and Retry",
+    "description": "Use the timeout option on the smartui.fetchScreenshotStatus hook so SmartUI polls for the comparison result instead of you writing a retry loop.",
     "url": "https://www.testmuai.com/support/docs/smartui-hooks-fetch-status-timeout/",
     "image": {
       "@type": "ImageObject",

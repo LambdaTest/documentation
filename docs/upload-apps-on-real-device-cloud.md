@@ -1,6 +1,6 @@
 ---
 id: upload-apps-on-real-device-cloud
-title: Upload Apps on TestMu AI’s Real Device Cloud
+title: "Upload Apps to Real Device Cloud (Android and iOS)"
 hide_title: true
 sidebar_label: Upload Apps
 description: Learn how to upload apps to TestMu AI's Real Device Cloud from your system or a URL for testing on Android and iOS devices.
@@ -31,7 +31,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/upload-apps-on-real-device-cloud/"
     },
-    "headline": "Upload Apps on TestMu AI\u2019s Real Device Cloud",
+    "headline": "Upload Apps to Real Device Cloud (Android and iOS)",
     "description": "Learn how to upload apps to TestMu AI's Real Device Cloud from your system or a URL for testing on Android and iOS devices.",
     "url": "https://www.testmuai.com/support/docs/upload-apps-on-real-device-cloud/",
     "image": {
@@ -80,8 +80,6 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 # Upload Apps on <BrandName />’s Real Device Cloud
 
 <BrandName /> allows you to upload applications either from your local system or directly from a public URL for testing on real Android and iOS devices. This ensures that your apps perform optimally across diverse user environments.
-
-Let's dive in to learn how to upload apps to the Real Device Cloud.
 
 ***
 

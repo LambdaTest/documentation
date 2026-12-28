@@ -1,6 +1,6 @@
 ---
 id: set-date-time-hour-format-real-devices-browser
-title: Set Custom Date, Time & Hour Format on Real Devices (Browser)
+title: "Set Custom Date, Time and Hour Format (Browser)"
 sidebar_label: Date & Time Settings
 description: Change the date, time, and hour format on real iOS and Android devices while running real-time browser tests on TestMu AI, across manual and automated runs.
 
@@ -44,7 +44,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/set-date-time-hour-format-real-devices-browser/"
     },
-    "headline": "Set Custom Date, Time & Hour Format on Real Devices (Browser)",
+    "headline": "Set Custom Date, Time and Hour Format (Browser)",
     "description": "Change the date, time, and hour format on real iOS and Android devices while running real-time browser tests on TestMu AI, across manual and automated runs.",
     "url": "https://www.testmuai.com/support/docs/set-date-time-hour-format-real-devices-browser/",
     "image": {

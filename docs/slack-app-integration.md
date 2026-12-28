@@ -3,7 +3,7 @@ id: slack-app
 title: Slack App Integration
 hide_title: true
 sidebar_label: TestMu AI Slack App
-description: Integrate Slack App with TestMu AI and quickly launch the real-time and screenshot tests directly from Slack. Collaborate faster with your teammates on issues and fasten the feedback cycle.
+description: "Integrate Slack App with TestMu AI and quickly launch the real-time and screenshot tests directly from Slack."
 keywords:
 - integrate testmu ai with slack
 - integrate testmu ai with slack app
@@ -31,7 +31,7 @@ import { CookieTrackingSignup } from '@site/src/component/CookieTracking';
       "@id": "https://www.testmuai.com/support/docs/slack-app/"
     },
     "headline": "Slack App Integration",
-    "description": "Integrate Slack App with TestMu AI and quickly launch the real-time and screenshot tests directly from Slack. Collaborate faster with your teammates on issues and fasten the feedback cycle.",
+    "description": "Integrate Slack App with TestMu AI and quickly launch the real-time and screenshot tests directly from Slack.",
     "url": "https://www.testmuai.com/support/docs/slack-app/",
     "image": {
       "@type": "ImageObject",

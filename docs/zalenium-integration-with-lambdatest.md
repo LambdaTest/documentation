@@ -2,7 +2,7 @@
 id: zalenium-integration-with-lambdatest
 title: Zalenium Integration With TestMu AI
 sidebar_label: Zalenium 
-description: TestMu AI integration with Zalenium will allow you perform automated cross browser testing for your locally hosted web pages for over 3000+ real browser and browser versions, installed and hosted on-cloud.
+description: "Integrate Zalenium with TestMu AI to run automated cross browser tests of locally hosted pages on 3000+ real browsers and versions hosted on the cloud."
 keywords:
   - Zelenium
   - testmu ai intigration with zelenium
@@ -30,7 +30,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/zalenium-integration-with-testmu/"
     },
     "headline": "Zalenium Integration With TestMu AI",
-    "description": "TestMu AI integration with Zalenium will allow you perform automated cross browser testing for your locally hosted web pages for over 3000+ real browser and browser versions, installed and hosted on-cloud.",
+    "description": "Integrate Zalenium with TestMu AI to run automated cross browser tests of locally hosted pages on 3000+ real browsers and versions hosted on the cloud.",
     "url": "https://www.testmuai.com/support/docs/zalenium-integration-with-testmu/",
     "image": {
       "@type": "ImageObject",

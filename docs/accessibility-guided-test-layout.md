@@ -3,7 +3,7 @@ id: accessibility-guided-test-layout
 title: Layout Guided Test
 hide_title: false
 sidebar_label: Layout
-description: The Layout guided test checks the structure and metadata of a page, including headings, lists, landmarks, language, page title, application regions, and media players.
+description: "The Layout guided test checks page structure and metadata: headings, lists, landmarks, language, page title, application regions and media players."
 keywords:
   - TestMu AI
   - Accessibility

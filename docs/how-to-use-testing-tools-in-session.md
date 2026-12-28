@@ -3,7 +3,7 @@ id: how-to-use-testing-tools-in-session
 title: How to use testing tools in-session?
 hide_title: true
 sidebar_label: Testing Tools
-description: Mobile app testing is the process of testing a mobile application to ensure that their functionality and usability is not compromised when installed across multiple Android and iOS devices. With TestMu AI, you can test mobile applications manually to ensure they perform seamlessly across all Android and iOS real devices.
+description: "Test mobile apps manually on real Android and iOS devices with TestMu AI, and use the in-session testing tools to check functionality and usability."
 keywords:
   - real device app testing
   - real device browser testing
@@ -30,7 +30,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/how-to-use-testing-tools-in-session/"
     },
     "headline": "How to use testing tools in-session?",
-    "description": "Mobile app testing is the process of testing a mobile application to ensure that their functionality and usability is not compromised when installed across multiple Android and iOS devices. With TestMu AI, you can test mobile applications manually to ensure they perform seamlessly across all Android and iOS real devices.",
+    "description": "Test mobile apps manually on real Android and iOS devices with TestMu AI, and use the in-session testing tools to check functionality and usability.",
     "url": "https://www.testmuai.com/support/docs/how-to-use-testing-tools-in-session/",
     "image": {
       "@type": "ImageObject",

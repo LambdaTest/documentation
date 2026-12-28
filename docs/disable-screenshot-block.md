@@ -1,6 +1,6 @@
 ---
 id: disable-screenshot-block
-title: Disable Screenshot Block for Android
+title: "Disable Screenshot Block on Android Real Devices"
 hide_title: true
 sidebar_label: Disable Screenshot Block
 description: Disable screenshot blocking on TestMu AI Real Device Cloud and test biometric and secure-screen features without limits on real Android and iOS devices.
@@ -45,7 +45,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/disable-screenshot-block/"
     },
-    "headline": "Disable Screenshot Block for Android",
+    "headline": "Disable Screenshot Block on Android Real Devices",
     "description": "Discover how to disable screenshot blocking on TestMu AI Real Device Cloud Platform. Test biometric authentication functionalities without limitations on 50,000+ real mobile devices.",
     "url": "https://www.testmuai.com/support/docs/disable-screenshot-block/",
     "image": {

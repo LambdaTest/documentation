@@ -1,8 +1,8 @@
 ﻿---
 id: xcui-visual-regression
-title: Getting Started With Visual Regression Testing Using XCUI On SmartUI Real Devices
+title: "Visual Regression Testing with XCUI on SmartUI"
 sidebar_label: XCUI
-description: Dive into our detailed XCUI Visual Regression support documentation for step-by-step guidance! Efficiently perform visual testing, manage applications, and ensure your mobile apps are visually perfect before launch.
+description: "Dive into our detailed XCUI Visual Regression support documentation for step-by-step guidance!"
 keywords:
   - Visual Regression
   - Visual Regression Testing Guide
@@ -42,8 +42,8 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/xcui-visual-regression/"
     },
-    "headline": "Getting Started With Visual Regression Testing Using XCUI On SmartUI Real Devices",
-    "description": "Dive into our detailed XCUI Visual Regression support documentation for step-by-step guidance! Efficiently perform visual testing, manage applications, and ensure your mobile apps are visually perfect before launch.",
+    "headline": "Visual Regression Testing with XCUI on SmartUI",
+    "description": "Dive into our detailed XCUI Visual Regression support documentation for step-by-step guidance!",
     "url": "https://www.testmuai.com/support/docs/xcui-visual-regression/",
     "image": {
       "@type": "ImageObject",
@@ -147,7 +147,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@context": "https://schema.org",
       "@type": "HowTo",
       "name": "Getting Started With Visual Regression Testing Using XCUI On SmartUI Real Devices",
-      "description": "Dive into our detailed XCUI Visual Regression support documentation for step-by-step guidance! Efficiently perform visual testing, manage applications, and ensure your mobile apps are visually perfect before launch.",
+      "description": "Dive into our detailed XCUI Visual Regression support documentation for step-by-step guidance!",
       "step": [
         {
           "@type": "HowToStep",

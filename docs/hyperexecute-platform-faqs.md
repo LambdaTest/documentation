@@ -3,7 +3,7 @@ id: he-platform-faqs
 title: Platform FAQs
 hide_title: true
 sidebar_label: Platform FAQs
-description: Find answers to frequently asked questions about the HyperExecute platform, covering OS support, available browsers, customization options, and more for efficient testing.
+description: "Answers to common questions about the HyperExecute platform, including OS support, available browsers and customization options."
 keywords:
   - TestMu AI Hyperexecute
   - TestMu AI Hyperexecute help
@@ -31,7 +31,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/hyperexecute-platform-faqs/"
     },
     "headline": "Platform FAQs",
-    "description": "Find answers to frequently asked questions about the HyperExecute platform, covering OS support, available browsers, customization options, and more for efficient testing.",
+    "description": "Answers to common questions about the HyperExecute platform, including OS support, available browsers and customization options.",
     "url": "https://www.testmuai.com/support/docs/hyperexecute-platform-faqs/",
     "image": {
       "@type": "ImageObject",

@@ -3,7 +3,7 @@ id: guide-to-php
 title: Running PHP Tests on Online Selenium Grid | TestMu AI
 hide_title: true
 sidebar_label: Quick Guide To Run PHP
-description: Guide to running PHP and Selenium test scripts on TestMu AI Selenium automation grid online. Automated cross browser testing online using Selenium and PHP on 3000+ browsers on cloud
+description: "Guide to running PHP and Selenium test scripts on TestMu AI Selenium automation grid online."
 keywords:
   - TestMu AI automation using php
   - php and Selenium automation
@@ -33,7 +33,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/quick-guide-to-run-php-tests-on-testmu-selenium-grid/"
     },
     "headline": "Running PHP Tests on Online Selenium Grid",
-    "description": "Guide to running PHP and Selenium test scripts on TestMu AI Selenium automation grid online. Automated cross browser testing online using Selenium and PHP on 3000+ browsers on cloud",
+    "description": "Guide to running PHP and Selenium test scripts on TestMu AI Selenium automation grid online.",
     "url": "https://www.testmuai.com/support/docs/quick-guide-to-run-php-tests-on-testmu-selenium-grid/",
     "image": {
       "@type": "ImageObject",

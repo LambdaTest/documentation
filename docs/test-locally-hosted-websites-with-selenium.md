@@ -1,6 +1,6 @@
 ---
 id: test-locally-hosted-websites-with-selenium
-title: How to Test Locally Hosted Websites With Selenium on TestMu AI
+title: "Test Locally Hosted Websites with Selenium"
 toc_max_heading_level: 2
 hide_title: true
 sidebar_label: "Local Testing"
@@ -39,7 +39,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/test-locally-hosted-websites-with-selenium/"
     },
-    "headline": "How to Test Locally Hosted Websites With Selenium on TestMu AI",
+    "headline": "Test Locally Hosted Websites with Selenium",
     "description": "Test locally hosted and privately staged websites with Selenium on TestMu AI using the secure TestMu AI Tunnel.",
     "url": "https://www.testmuai.com/support/docs/test-locally-hosted-websites-with-selenium/",
     "image": {

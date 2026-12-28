@@ -3,7 +3,7 @@ id: visual-ui-testing
 title: Visual UI Testing
 hide_title: true
 sidebar_label: Visual UI Testing
-description: Discover seamless Visual UI Testing with TestMu AI's Screenshot Feature - automate and compare screenshots across 3000+ browsers for pixel-perfect web experiences. Elevate your testing strategy today!.
+description: "Automate and compare screenshots across 3000+ browsers with the TestMu AI Screenshot feature for visual UI testing of your web pages."
 keywords:
 - automated screenshot testing in testmu ai
 - testmu ai automated screenshot testing
@@ -33,7 +33,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/visual-ui-testing/"
     },
     "headline": "Visual UI Testing",
-    "description": "Discover seamless Visual UI Testing with TestMu AI's Screenshot Feature - automate and compare screenshots across 3000+ browsers for pixel-perfect web experiences. Elevate your testing strategy today!.",
+    "description": "Automate and compare screenshots across 3000+ browsers with the TestMu AI Screenshot feature for visual UI testing of your web pages.",
     "url": "https://www.testmuai.com/support/docs/visual-ui-testing/",
     "image": {
       "@type": "ImageObject",

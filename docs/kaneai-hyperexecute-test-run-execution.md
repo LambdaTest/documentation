@@ -1,6 +1,6 @@
 ---
 id: kaneai-hyperexecute-test-run-execution
-title: Create and Execute your Test Run for KaneAI Generated Tests on HyperExecute
+title: "Run KaneAI-Generated Tests on HyperExecute Test Runs"
 hide_title: false
 sidebar_label: Execute Test Runs on HyperExecute
 description: Learn how to execute KaneAI-generated test runs directly on HyperExecute with this step-by-step guide for efficient and rapid test execution.
@@ -33,7 +33,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/kaneai-hyperexecute-test-run-execution/"
     },
-    "headline": "Create and Execute your Test Run for KaneAI Generated Tests on HyperExecute",
+    "headline": "Run KaneAI-Generated Tests on HyperExecute Test Runs",
     "description": "Learn how to execute KaneAI-generated test runs directly on HyperExecute with this step-by-step guide for efficient and rapid test execution.",
     "url": "https://www.testmuai.com/support/docs/kaneai-hyperexecute-test-run-execution/",
     "image": {

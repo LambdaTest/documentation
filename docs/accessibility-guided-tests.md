@@ -3,7 +3,7 @@ id: accessibility-guided-tests
 title: Guided Tests
 hide_title: false
 sidebar_label: Guided Tests
-description: Guided tests in Accessibility DevTools run the automatic checks first and then ask you a few questions about the results. AI can answer many of them for you. Keyboard, Interactive Elements, Images, Hover and Tooltips, Layout, Forms, Tables, Modals, and Responsiveness tests are available.
+description: "Guided tests in Accessibility DevTools run the automatic checks first and then ask you a few questions about the results. AI can answer many of them for you."
 keywords:
   - TestMu AI
   - Accessibility

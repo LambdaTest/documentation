@@ -1,9 +1,9 @@
 ---
 id: deep-dive-into-hyperexecute-yaml
-title: Deep Dive into HyperExecute YAML
+title: "HyperExecute YAML Flags Explained in Depth"
 hide_title: false
 sidebar_label: Deep Dive into HyperExecute YAML
-description: This document delivers detailed elucidations for each and every YAML flags, offering an in-depth understanding of each configuration parameter
+description: "Detailed explanations of each HyperExecute YAML flag, with an in-depth look at what every configuration parameter does."
 keywords:
   - TestMu AI Hyperexecute
   - TestMu AI Hyperexecute help
@@ -31,8 +31,8 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/"
     },
-    "headline": "Deep Dive into HyperExecute YAML",
-    "description": "This document delivers detailed elucidations for each and every YAML flags, offering an in-depth understanding of each configuration parameter",
+    "headline": "HyperExecute YAML Flags Explained in Depth",
+    "description": "Detailed explanations of each HyperExecute YAML flag, with an in-depth look at what every configuration parameter does.",
     "url": "https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/",
     "image": {
       "@type": "ImageObject",

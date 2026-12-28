@@ -3,7 +3,7 @@ id: accessibility-guided-test-interactive-elements
 title: Interactive Elements Guided Test
 hide_title: false
 sidebar_label: Interactive Elements
-description: The Interactive Elements guided test finds every control on the page and checks its name, role, and state for WCAG 4.1.2, with questions you or AI answer for the items a scan cannot decide.
+description: "The Interactive Elements guided test finds every control on the page and checks its name, role and state for WCAG 4.1.2, with questions you or AI answer."
 keywords:
   - TestMu AI
   - Accessibility

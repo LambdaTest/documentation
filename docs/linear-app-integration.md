@@ -3,7 +3,7 @@ id: linear-app-integration
 title: Linear App Integration
 hide_title: true
 sidebar_label: Linear App 
-description: With TestMu AI and Linear App integration, you can perform one-click bug logging to your Linear App projects and capture screenshots, annotate issues, and share them across your teammates and colleagues.
+description: "Log bugs to your Linear projects in one click from TestMu AI, capture and annotate screenshots, and share them with your team."
 keywords:
   - TestMu AI integration with Linear App 
   - TestMu AI and Linear App integration 
@@ -29,7 +29,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/linear-app-integration/"
     },
     "headline": "Linear App Integration",
-    "description": "With TestMu AI and Linear App integration, you can perform one-click bug logging to your Linear App projects and capture screenshots, annotate issues, and share them across your teammates and colleagues.",
+    "description": "Log bugs to your Linear projects in one click from TestMu AI, capture and annotate screenshots, and share them with your team.",
     "url": "https://www.testmuai.com/support/docs/linear-app-integration/",
     "image": {
       "@type": "ImageObject",

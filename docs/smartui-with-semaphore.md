@@ -2,7 +2,7 @@
 id: smartui-with-semaphore
 title: Semaphore Pipeline Integration with SmartUI
 sidebar_label: Semaphore
-description: SmartUI now integrates with Semaphore Pipeline to boost pipeline delivery. Perform automated cross browser testing with SmartUI to seamlessly providing 3000+ real browsers running through machines.
+description: "SmartUI now integrates with Semaphore Pipeline to boost pipeline delivery."
 keywords:
   - testmu ai integrations
   - smart ui integration
@@ -38,7 +38,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/smartui-with-semaphore/"
     },
     "headline": "Semaphore Pipeline Integration with SmartUI",
-    "description": "SmartUI now integrates with Semaphore Pipeline to boost pipeline delivery. Perform automated cross browser testing with SmartUI to seamlessly providing 3000+ real browsers running through machines.",
+    "description": "SmartUI now integrates with Semaphore Pipeline to boost pipeline delivery.",
     "url": "https://www.testmuai.com/support/docs/smartui-with-semaphore/",
     "image": {
       "@type": "ImageObject",

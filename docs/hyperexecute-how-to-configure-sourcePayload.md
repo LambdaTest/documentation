@@ -3,7 +3,7 @@ id: hyperexecute-how-to-configure-sourcePayload
 title: How to configure sourcePayload
 hide_title: true
 sidebar_label: How to configure sourcePayload
-description: Learn to configure sourcePayload in HyperExecute with ease, allowing secure and direct sourcing of test scripts from your Git provider for seamless testing integration.
+description: "Configure sourcePayload in HyperExecute to pull test scripts securely and directly from your Git provider."
 keywords:
   - TestMu AI Hyperexecute
   - TestMu AI Hyperexecute help
@@ -31,7 +31,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/hyperexecute-how-to-configure-sourcePayload/"
     },
     "headline": "How to configure sourcePayload",
-    "description": "Learn to configure sourcePayload in HyperExecute with ease, allowing secure and direct sourcing of test scripts from your Git provider for seamless testing integration.",
+    "description": "Configure sourcePayload in HyperExecute to pull test scripts securely and directly from your Git provider.",
     "url": "https://www.testmuai.com/support/docs/hyperexecute-how-to-configure-sourcePayload/",
     "image": {
       "@type": "ImageObject",
