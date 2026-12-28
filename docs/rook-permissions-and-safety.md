@@ -270,7 +270,7 @@ An AI step chooses its tool calls while it works, so no fixed list of rules exis
 | `rook explore` | `bash`, `fetch_url`, `mcp_tools`, `mcp_call` |
 | `rook generate` | `bash`, `fetch_url` |
 | `rook profile add`, `rook profile fix` | `write_file`, `save_profile`, `run_hook`, `fetch_url`, `bash` |
-| `rook profile test` | None. Rook runs `open`, `execute` and `close` itself, so it needs neither `--yes` nor `--allow`. |
+| `rook profile test` | None. Rook runs `prepare`, `open`, `execute` and `close` itself, so it needs neither `--yes` nor `--allow`. |
 | `rook run` | `fetch_url`, `download`, `mcp_tools`, `mcp_call`, `bash` |
 | `rook report --rca` | `bash` |
 
@@ -397,6 +397,7 @@ Saved requests, replies and files can hold secrets and customer data. Check them
 
 | Version | Change |
 |---|---|
+| 0.3.0 | `rook profile test` runs `prepare` first. |
 | 0.2.4 | Credential ids your hooks report are masked in uploaded text files. |
 | 0.2.0 | Hook scripts run only after `rook profile approve` on each machine. Localhost and private-network links in a hook's reply need a yes or an `--allow` rule. |
 | 0.1.30 | `rook generate` with nobody to ask, or with `--yes`, needs `--total <n>`. Without it, generate exits `2`. |

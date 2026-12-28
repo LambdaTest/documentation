@@ -439,7 +439,7 @@ Each works on the active agent. Flag details: [command reference](/support/docs/
 | `rook profile use <profile-id>` | None | Makes it the active profile. Prints `using <profile-id>`. |
 | `rook profile add [name]` | `--from <file>`, `--command <argv>`, shared | Writes the profile and its script, runs it, and corrects it. Spends credits. Calls the agent. |
 | `rook profile fix [profile-id]` | `--what <text>`, shared | Repairs a profile; with no id, the active one. Spends credits. Calls the agent. |
-| `rook profile test [profile-id]` | `--goal <text>`, shared | Calls the agent once: `open`, `execute`, `close`. No model call. The default goal is `Say hello and nothing else.` |
+| `rook profile test [profile-id]` | `--goal <text>`, shared | Calls the agent once: `prepare`, `open`, `execute`, `close`. No model call. The default goal is `Say hello and nothing else.` |
 | `rook profile approve <profile-id>`, `rook profile approve --all` | `--json` | Approves the profile's hook scripts on this machine, after you read them: its `hooks` and `hook_env` settings and every file in `scripts/`. `--all` approves every profile of the active agent. Never asks. |
 
 Shared flags: `--yes`, `--allow <rule>`, `--json`, `--verbose`. There is no `edit`, `rm` or `list` subcommand: edit or delete the files.

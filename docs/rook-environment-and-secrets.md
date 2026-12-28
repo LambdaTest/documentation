@@ -206,7 +206,7 @@ Before a run or a profile test, Rook checks that every variable the profile name
 | Place | Holds | Leaves this machine? |
 |---|---|---|
 | The Rook home, `~/.testmuai/rook/` unless `ROOK_HOME` is set | Sign-in, stored values, terminal history, logs, settings | No. Sign-in and value files are readable by your user only. On Windows the folder is `.testmuai\rook` under your user home, with Windows file permissions. |
-| The Rook folder, `.testmuai/rook/` inside your workspace (the folder you run Rook in, usually your repository root) | Projects, agents, features, scenarios, profiles, hook scripts, runs and evidence | Yes, when you run `rook sync` or commit it. [Workspace files](/support/docs/rook-workspace-files/) lists every file. |
+| The Rook folder, `.testmuai/rook/` inside your workspace (the folder you run Rook in, usually your repository root) | Projects, agents, features, scenarios, profiles, hook scripts, runs, evidence and saved `rook scan` results | Yes, when you run `rook sync` or commit it. [Workspace files](/support/docs/rook-workspace-files/) lists every file. |
 
 Two paths can still carry a secret off the machine:
 
@@ -321,6 +321,7 @@ ROOK_TELEMETRY=off rook doctor --json | jq -e '.uploads.reason == "env"'
 
 | Version | Change |
 |---|---|
+| 0.3.0 | The Rook folder also holds `rook scan` results, and `rook sync` sends them with keys masked. |
 | 0.2.0 | Rook sets `ROOK_ARTIFACTS_DIR` for hooks. |
 | 0.1.29 | `rook env set` refuses a JSON object without single quotes and stores nothing. Before, part of it could be stored under a broken name. Names must follow the rule on this page. |
 | 0.1.27 | A run with no terminal prints the telemetry notice on stderr and uploads from that first run. |
