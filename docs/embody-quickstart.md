@@ -213,7 +213,7 @@ Cloud Chrome is not a lease, so this table does not apply to it. The agent drive
 
 ---
 
-TestMu Embody Runners are hosted Linux and macOS machines for GitHub Actions. Change `runs-on` for one job and it runs on a TestMu Embody machine. Runners need a paid plan. See [How to run GitHub Actions jobs on TestMu Embody Runners](/support/docs/embody-runners/) for the supported runners, setup and Mac sticky disks.
+TestMu Embody Runners are hosted Linux and macOS machines for GitHub Actions. Change `runs-on` for one job and it runs on a TestMu Embody machine. Runners are on every plan and use the same credits as sandboxes. See [How to run GitHub Actions jobs on TestMu Embody Runners](/support/docs/embody-runners/) for the supported runners, credit rates, setup, plan limits and caching.
 
 ## Install the TestMu Embody Skill
 

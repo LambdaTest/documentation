@@ -12,6 +12,8 @@ keywords:
   - linux arm64 runner
   - sticky disks
   - xcode deriveddata cache
+  - embody runner pricing
+  - github actions cache
 url: https://www.testmuai.com/support/docs/embody-runners/
 site_name: TestMu AI
 slug: embody-runners/
@@ -22,7 +24,7 @@ canonical: https://www.testmuai.com/support/docs/embody-runners/
 
 To run a GitHub Actions job on TestMu Embody Runners, change the job's `runs-on` label to a TestMu Embody runner label. The job then runs on a hosted Linux or macOS machine, and GitHub still handles triggers, pull requests and checks.
 
-This guide covers the supported runners, how to move one job, Mac sticky disks and the Runners dashboard. For the agent side of TestMu Embody, see the [Quick Start](/support/docs/embody-quickstart/).
+This guide covers the supported runners and their credit rates, how to move one job, plan limits, sticky disks and caching, and the Runners dashboard. For the agent side of TestMu Embody, see the [Quick Start](/support/docs/embody-quickstart/).
 
 :::note
 Credit rates, prices and limits are not final and are subject to change.
@@ -32,22 +34,38 @@ Credit rates, prices and limits are not final and are subject to change.
 
 ---
 
-A runner is the machine that picks up a job and runs its steps. In GitHub Actions, the `runs-on` label in the workflow file decides which runner gets the job. TestMu Embody Runners are hosted runners on Linux and macOS. You change `runs-on` for one job and leave every other job on its current runner.
+A runner is the machine that picks up a job and runs its steps. In GitHub Actions, the `runs-on` label in the workflow file decides which runner gets the job. TestMu Embody Runners are hosted runners on Ubuntu x64, Ubuntu ARM and macOS. You change `runs-on` for one job and leave every other job on its current runner.
 
-Runners need a paid TestMu Embody plan. The Free plan does not include them. See [TestMu Embody credits and plans](/support/docs/embody-credits-plans/).
+Runners are available on every plan, including Free. They use the same credit balance as TestMu Embody sandboxes and browsers, so there is no separate bill for runners. A runner uses credits only while the job runs. See [TestMu Embody credits and plans](/support/docs/embody-credits-plans/).
 
-## Supported Runners
+## Supported Runners and Credit Rates
 
 ---
 
-| Runner | Notes |
-|---|---|
-| Linux x86-64 | Native x86-64 builds |
-| Linux Arm64 | Native Arm64 builds |
-| macOS on Tahoe 26 | M4 (6 vCPU) and M6 (10 vCPU) Macs |
-| macOS on Golden Gate 27 | M4 (6 vCPU) and M6 (10 vCPU) Macs |
+Every runner uses credits by the minute at its own rate. $1 buys 100 credits on pay-as-you-go top-ups, and paid plans give more credits for each dollar.
 
-Windows jobs are not supported. For iOS, test the same commit on both macOS versions before you move the release branch to a new Xcode toolchain.
+| Runner | Credits a minute | Price a minute |
+|---|---|---|
+| Ubuntu x64, 2 vCPU | 0.2 | $0.002 |
+| Ubuntu x64, 4 vCPU | 0.4 | $0.004 |
+| Ubuntu x64, 8 vCPU | 0.8 | $0.008 |
+| Ubuntu x64, 16 vCPU | 1.6 | $0.016 |
+| Ubuntu x64, 32 vCPU | 3.2 | $0.032 |
+| Ubuntu ARM, 2 vCPU | 0.125 | $0.00125 |
+| Ubuntu ARM, 4 vCPU | 0.25 | $0.0025 |
+| Ubuntu ARM, 8 vCPU | 0.5 | $0.005 |
+| Ubuntu ARM, 16 vCPU | 1 | $0.010 |
+| Ubuntu ARM, 32 vCPU | 2 | $0.020 |
+| macOS M4, 6 vCPU | 4 | $0.040 |
+| macOS M6, 8 vCPU | 6 | $0.060 |
+
+The macOS runners run on macOS Tahoe 26 and macOS Golden Gate 27. For iOS, test the same commit on both versions before you move the release branch to a new Xcode toolchain.
+
+:::note
+A Mac has two rates. A Mac sandbox for an agent is 1 credit a minute. A macOS runner for a GitHub Actions job is 4 credits a minute on M4 and 6 on M6.
+:::
+
+Windows runners and static IPs are not offered.
 
 ## Move a Job to TestMu Embody
 
@@ -55,7 +73,7 @@ Windows jobs are not supported. For iOS, test the same commit on both macOS vers
 
 ### Use the TestMu GitHub App
 
-1. On a paid plan, open **Runners** in the TestMu Embody dashboard and select a repository through the TestMu GitHub App.
+1. Open **Runners** in the TestMu Embody dashboard and select a repository through the TestMu GitHub App.
 2. Choose the workflow job to move. TestMu Embody opens a pull request that changes `runs-on` for that job. Your triggers and build steps stay as they are.
 3. Review and merge the pull request.
 
@@ -74,13 +92,49 @@ jobs:
 
 For the `runs-on` syntax, see [GitHub's workflow syntax reference](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idruns-on).
 
-## Keep Xcode Caches Between Mac Jobs
+## Plan Limits for Runners
 
 ---
 
-Mac runners support sticky disks. An archive cache restores a saved copy. A sticky disk mounts the working directory itself, so Swift packages and Xcode DerivedData are already there for the next Mac job. This helps when a pull request changes one Swift file and Xcode would otherwise spend longer fetching dependencies than compiling the fix.
+Parallel runner jobs and parallel sandbox sessions are two separate limits. On Embody Builder, 5 sandbox sessions and 30 runner jobs can run at the same time.
 
-Keep signing keys and other secrets out of a sticky disk.
+| | Free | Embody Starter | Embody Builder | Embody Team | Enterprise |
+|---|---|---|---|---|---|
+| Parallel runner jobs | 1 | 5 | 30 | 100 | More than 100 |
+| GitHub Actions cache, free per repo a week | 5 GB | 10 GB | 25 GB | 25 GB | 25 GB, or by contract |
+| Sticky disks and Docker layer caching | Not included | 25 credits per GB a month | 25 credits per GB a month | 25 credits per GB a month | By contract |
+
+Runner jobs above the parallel limit wait in the queue. When your credits run out, new runner jobs do not start until you add credits. Paid plans can top up at any time, and leftover credits carry over.
+
+For example, 1,000 credits (Embody Starter) cover 5,000 minutes on an Ubuntu x64 2 vCPU runner, since 1 credit is 5 minutes on that runner.
+
+## Cache Dependencies and Build Output
+
+---
+
+| Item | Credits | Price |
+|---|---|---|
+| Sticky disks, per GB a month | 25 | $0.25 |
+| Docker layer caching, per GB a month | 25 | $0.25 |
+| GitHub Actions cache above the free quota, per GB a month | 3.5 | $0.035 |
+
+### Sticky disks
+
+A sticky disk stays between jobs, for dependencies and build output. An archive cache restores a saved copy, while a sticky disk mounts the working directory itself. On a Mac runner, Swift packages and Xcode DerivedData are already there for the next job. This helps when a pull request changes one Swift file and Xcode would otherwise spend longer fetching dependencies than compiling the fix.
+
+- You can use up to 5 disks on one job.
+- A disk is removed after 7 days unused.
+- Keep signing keys and other secrets out of a sticky disk.
+
+### Docker layer caching
+
+Docker layer caching keeps image layers between builds, so unchanged layers are not rebuilt. It is removed after 7 days unused.
+
+Sticky disks and Docker layer caching work on Ubuntu and macOS runners, on paid plans, at the same price. Storage is read every hour and charged for that hour, about 0.034 credits per GB for disks and Docker cache.
+
+### GitHub Actions cache
+
+The Actions cache works with `actions/cache` as it is. Each repository gets a free quota every week: 5 GB on Free, 10 GB on Embody Starter and 25 GB on Embody Builder and Team. Cache above the free quota is charged on paid plans only.
 
 ## Watch Your Jobs
 
