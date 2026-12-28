@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.testmuai.com/docs/kane-cli-introduction</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://www.testmuai.com/docs/kane-cli-installation</loc>
@@ -10,7 +10,7 @@
   </url>
   <url>
     <loc>https://www.testmuai.com/docs/kane-cli-quickstart</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://www.testmuai.com/docs/kane-cli-nextjs-quickstart</loc>
@@ -26,7 +26,7 @@
   </url>
   <url>
     <loc>https://www.testmuai.com/docs/kane-cli-modes</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://www.testmuai.com/docs/kane-cli-writing-objectives</loc>
@@ -46,11 +46,11 @@
   </url>
   <url>
     <loc>https://www.testmuai.com/docs/kane-cli-variables-and-context</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://www.testmuai.com/docs/kane-cli-configuration</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://www.testmuai.com/docs/kane-cli-tms-integration</loc>
@@ -58,7 +58,7 @@
   </url>
   <url>
     <loc>https://www.testmuai.com/docs/kane-cli-testmd</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://www.testmuai.com/docs/kane-cli-testmd-composition</loc>
@@ -70,15 +70,15 @@
   </url>
   <url>
     <loc>https://www.testmuai.com/docs/kane-cli-testmd-running</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://www.testmuai.com/docs/kane-cli-testrun</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://www.testmuai.com/docs/kane-cli-remote-execution</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://www.testmuai.com/docs/kane-cli-mobile</loc>
@@ -86,7 +86,7 @@
   </url>
   <url>
     <loc>https://www.testmuai.com/docs/kane-cli-mobile-real-device</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://www.testmuai.com/docs/kane-cli-use-cases</loc>
@@ -150,7 +150,7 @@
   </url>
   <url>
     <loc>https://www.testmuai.com/docs/kane-cli-assurance</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://www.testmuai.com/docs/kane-cli-assurance-context</loc>
@@ -162,15 +162,23 @@
   </url>
   <url>
     <loc>https://www.testmuai.com/docs/kane-cli-assurance-design</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://www.testmuai.com/docs/kane-cli-assurance-gaps</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://www.testmuai.com/docs/kane-cli-assurance-coverage</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://www.testmuai.com/docs/kane-cli-assurance-maintain</loc>
     <lastmod>2026-11-26</lastmod>
+  </url>
+  <url>
+    <loc>https://www.testmuai.com/docs/kane-cli-assurance-shared-projects</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://www.testmuai.com/docs/kane-cli-assurance-sharing</loc>
@@ -182,11 +190,11 @@
   </url>
   <url>
     <loc>https://www.testmuai.com/docs/kane-cli-exploration</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://www.testmuai.com/docs/kane-cli-evidence</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://www.testmuai.com/docs/kane-cli-evidence-pack-structure</loc>
@@ -203,6 +211,10 @@
   <url>
     <loc>https://www.testmuai.com/docs/kane-cli-evidence-merge</loc>
     <lastmod>2026-11-26</lastmod>
+  </url>
+  <url>
+    <loc>https://www.testmuai.com/docs/kane-cli-policies</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://www.testmuai.com/docs/kane-cli-evidence-debugging</loc>
@@ -290,7 +302,7 @@
   </url>
   <url>
     <loc>https://www.testmuai.com/docs/kane-cli-cli-reference</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://www.testmuai.com/docs/kane-cli-error-codes</loc>

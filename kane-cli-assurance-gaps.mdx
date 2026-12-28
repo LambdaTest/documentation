@@ -1,0 +1,132 @@
+---
+canonical: "https://www.testmuai.com/docs/kane-cli-assurance-gaps"
+title: "Kane CLI Gaps: Settle What a Test Design Left Open"
+sidebarTitle: "Gaps"
+description: "List, read and settle the gaps a Kane CLI test design left open: decisions, missing values, missing sources and scenario limits, with kane-cli gap."
+keywords: ['kane cli gap', 'test design gaps', 'requirements gaps', 'kaneai', 'testmu ai']
+"og:description": "List, read and settle the gaps a Kane CLI test design left open: decisions, missing values, missing sources and scenario limits, with kane-cli gap."
+---
+
+import { KaneCliCta } from "/snippets/KaneCliCta.mdx";
+
+A design works from what your requirements say. When they leave something open, Kane CLI doesn't guess silently: it records a **gap**, says what it assumed so the tests can still be written, and lets you settle it later.
+
+```bash
+kane-cli gap list                        # the open gaps
+kane-cli gap show gap-1                  # what it asks, what was assumed, the ways to settle it
+kane-cli gap resolve gap-1 --choose 2    # settle it
+```
+
+<Note>
+Requires Kane CLI 0.10.21 or later. Check with `kane-cli --version`.
+</Note>
+
+The same commands work in a local folder and in a folder linked to a [shared project](https://www.testmuai.com/docs/kane-cli-assurance-shared-projects), where they show the project's gaps.
+
+## The four types
+
+| Type | What it is | Example |
+|---|---|---|
+| `decision` | The requirement can be read more than one way | Is a return on day 30 accepted? |
+| `value` | A number, amount or duration is missing | How long does a refund take? |
+| `source` | Something the tests need isn't in the sources you gave | Where can the return label email be seen? |
+| `limit` | A test wasn't written because its use case reached its limit of scenarios | |
+
+## See what is open
+
+`kane-cli gap list` shows the open gaps:
+
+```text
+this folder holds 3 open gaps
+
+gaps · 3
+┌───────┬──────────┬────────┬────────┬──────────────────────────────────────┐
+│ id    │ type     │ risk   │ status │ title                                │
+├───────┼──────────┼────────┼────────┼──────────────────────────────────────┤
+│ GAP-1 │ decision │ high   │ open   │ Is a return on day 30 accepted       │
+│ GAP-2 │ value    │ medium │ open   │ How long a refund takes              │
+│ GAP-3 │ source   │ high   │ open   │ Where the return label email is seen │
+└───────┴──────────┴────────┴────────┴──────────────────────────────────────┘
+
+next: kane-cli gap resolve gap-1
+```
+
+| Flag | Shows |
+|---|---|
+| `--use-case <id>` | Only the gaps raised in this use case |
+| `--type <type>` | Only `decision`, `value`, `source` or `limit` |
+| `--risk <risk>` | Only `high`, `medium` or `low` |
+| `--status <status>` | `open` (default), `accepted`, `resolved`, `dismissed` or `all` |
+| `--pending` | Only answered gaps whose tests still need an update |
+| `--sort <order>` | `raised` (default) or `risk`, highest first |
+| `--limit <n>` | At most `n` gaps |
+| `--legacy` | Also the gaps an older Kane CLI raised, before gaps had a type. The list says how many are hidden |
+
+`kane-cli context list`, `kane-cli cover` and a saved design also end by saying how many gaps are open or waiting for an update.
+
+## Read one
+
+```text
+$ kane-cli gap show gap-1
+gap-1 · decision · high risk · open
+Is a return on day 30 accepted
+
+question: Is a return on day 30 accepted?
+evidence: src-returns-policy, lines 41–43: "within 30 days of delivery"
+assumed: A return made on day 30 is accepted.
+why it matters: Is a return on day 30 accepted decides what is tested
+about: ac-1 a return inside the window is accepted
+relies on it: t-1 return window test
+
+ways to settle it
+  1  Include day 30 (assumed)
+  2  Exclude day 30 · tests need an update
+  your own answer · tests need an update
+  not relevant
+```
+
+## Settle it
+
+| You want to | Pass |
+|---|---|
+| Keep what the tests assume | `--accept` |
+| Pick one of the listed options | `--choose <n>` |
+| Give your own answer | `--text "<answer>"` |
+| Give the missing value | `--value <value>` |
+| Point at a source the project already has | `--source <id>` |
+| Say a missing source is checked by hand | `--manual` |
+| Say it doesn't matter for these tests | `--not-relevant` |
+| Open a settled gap again | `--reopen` |
+
+Add `--because "<note>"` to keep your reason with the answer.
+
+**When the answer differs from what was assumed**, the tests no longer match it. At a terminal, Kane CLI offers to update them. `--update` does it without asking, and `--no-update` saves the answer only:
+
+```text
+$ kane-cli gap resolve gap-1 --choose 2 --no-update
+answered gap-1: Is a return on day 30 accepted
+  uc-1's tests don't match it yet
+next: kane-cli maintain evolve uc-1
+```
+
+`kane-cli gap list --pending` lists the answers that still wait for an update. A gap you settled stays settled: a later design doesn't raise it again, and only `--reopen` opens it.
+
+## Scripts and agents
+
+- `--json` on `list` prints one JSON line per gap. In JSON, a value gap has `"type": "product_number"`.
+- `--mode agent` on `list` prints the same lines, each with a `next` command when there is something to do. It has no `done` event. When older gaps are hidden, the last line has `hidden_old`.
+- `--mode agent` on `show` prints a `gap` event, then `done`. On `resolve` it prints `gap_resolved`, then `done` with a `next` for each update the answer needs. It never starts an update itself, so `--update` is refused with `--mode agent` and with `--json`.
+
+| Exit code | Meaning |
+|---|---|
+| `0` | Listed (an empty list too), shown or settled |
+| `1` | The gaps couldn't be read |
+| `2` | Refused: a flag or value that doesn't fit, an unknown gap, one already settled, or an open context rebase |
+
+## Next steps
+
+- [Designing tests](https://www.testmuai.com/docs/kane-cli-assurance-design): where gaps come from.
+- [Coverage](https://www.testmuai.com/docs/kane-cli-assurance-coverage): what the design still owes.
+- [Maintaining the suite](https://www.testmuai.com/docs/kane-cli-assurance-maintain): updating tests when an answer or a requirement changes.
+
+<KaneCliCta />

@@ -110,7 +110,7 @@ Fill in the values before you author the tests. If a name has no value, the run 
 Alongside the tests, the run records:
 
 - the ACs and scenarios themselves, and the wiring between them;
-- **gap nodes**, with full context, for everything it could not resolve;
+- **gaps**, with full context, for everything it could not resolve. List and settle them with [`kane-cli gap`](https://www.testmuai.com/docs/kane-cli-assurance-gaps);
 - a rationale file per test (under `.context/design/rationale/`) that `design explain` replays.
 
 You also see **warnings** at commit time, for example when a test's `@verifies` list claims more criteria than its written check actually asserts.
@@ -187,6 +187,7 @@ The design engine includes a built-in catalog of test-design techniques and surf
 
 ## Next steps
 
+- [Gaps](https://www.testmuai.com/docs/kane-cli-assurance-gaps): answer what the design left open.
 - [Coverage](https://www.testmuai.com/docs/kane-cli-assurance-coverage): measure what the designed tests prove.
 - [Maintaining the suite](https://www.testmuai.com/docs/kane-cli-assurance-maintain): reconcile the suite when requirements change.
 - [Automation](https://www.testmuai.com/docs/kane-cli-assurance-automation): run design headless in CI or from an agent.

@@ -125,10 +125,11 @@ headless: true
 | `global_context` | string (Markdown text) or file path | root + per-step | Standing instructions inlined into the agent's context. See [Variables & Context](https://www.testmuai.com/docs/kane-cli-variables-and-context). |
 | `local_context` | string or file path | root + per-step | Project-scoped guidance. Same shape as `global_context`. |
 | `variables` | object | root + per-step | Named values usable as `{{name}}` in objectives. See [Variables](#variables). |
+| `dataset` | an id, or `{ id, row }` | root only | The Test Manager dataset, and the row, that fill the test's `${column}` parameters. Holds ids, never values. See [Dataset rows](https://www.testmuai.com/docs/kane-cli-variables-and-context#dataset-rows). |
 | `session_context` | `{ prior_runs: [...] }` | root + per-step | Context from earlier runs, loaded for the agent before the run starts. |
 | `target` | `"chrome"` \| `"cdp"` \| `"ws"` \| `"emulator"` \| `"simulator"` \| `"android"` \| `"ios"` | root only | Where the test runs: a browser transport (`chrome`, the default, `cdp`, or `ws`), a virtual Android or iOS device (`emulator` or `simulator`, locally on macOS Apple Silicon or on the cloud grid with `testrun run --remote`), or a real Android or iOS device in the TestMu AI cloud (`android` or `ios`, from any machine). See [Mobile Target](#mobile-target). |
 | `app` | string | root only | Mobile only. The app under test: a build path (emulator `.apk`, simulator `.zip`, android `.apk` or `.aab`, ios `.ipa`) or an uploaded `APP…` id. Required with a mobile target, rejected with a browser target. On the grid, a real run uploads simulator `.zip` builds from your machine; an existing `APP…` id also works. A dry run does not upload anything. |
-| `no_reset` | boolean | root only | Mobile only. Keep the app's existing state between runs instead of resetting it. |
+| `no_reset` | boolean | root only | Mobile only. Keep the app's existing state between runs instead of resetting it. Refused with `android` and `ios`. |
 | `device_name` | string | root only | Mobile only. The default device for this test, as `kane-cli devices list --target <kind>` prints it (add `--remote` for the grid catalog). Overridden by `--device-name`. |
 | `os_version` | string | root only | Mobile only. The device's OS version (`14`, `17.5`). Overridden by `--os-version`. Required alongside `device_name`. |
 | `chrome_profile` | string | root only | Named Chrome profile under `~/.testmuai/kaneai/chrome-profiles/`. |

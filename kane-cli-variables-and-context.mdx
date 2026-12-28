@@ -195,6 +195,27 @@ kane-cli run "Search for hotels in Paris with check-in {{smart.next_day}} and ve
 kane-cli run "Create a project named Demo {{smart.random_int}} and verify it appears in the project list"
 ```
 
+### Dataset rows: `${column}` {#dataset-rows}
+
+A Test Manager **dataset** is a table whose columns fill the `${column}` parameters in a test. A run uses one row:
+
+```bash
+kane-cli run "Open https://example.com/login, type \${username} into Username and sign in" \
+  --dataset-id <dataset id> --dataset-row <row _id>
+```
+
+| Flag | Meaning |
+|------|---------|
+| `--dataset-id <id>` | The dataset that supplies the values |
+| `--dataset-row <_id>` | The row, by its `_id` as Test Manager shows it. Positions such as `2` are not accepted |
+| `--dataset-version <id>` | The dataset version the row belongs to. Without it, the latest version |
+
+- `kane-cli run`, `kane-cli testmd run`, and `kane-cli testrun run` take all three. If the row is missing or unknown, the run stops before a browser opens and lists the rows there are.
+- Editing a dataset gives its rows new ids, so read the id again after an edit.
+- In a `_test.md` file, `dataset:` names the dataset and row, never the values. The flags override it, and `--dataset-row` alone picks another row of the file's own dataset.
+- Dataset values are plain text, so never put a password in a dataset.
+- In a shell, write `\${column}` or use single quotes. Otherwise the shell replaces it first.
+
 ### Variables declared by `kane-cli design tests`
 
 When a design session needs a value nobody has provided yet, such as a start URL or a test account, it references the value as `{{name}}` and declares it as a variable. Before it picks a name, design reads every `*.json` file in both variable directories and reuses a name you already have instead of inventing a new one. The agent sees only which names exist and whether each one has a value. It never sees the values themselves.

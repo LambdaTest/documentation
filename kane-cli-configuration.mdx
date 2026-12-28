@@ -105,7 +105,7 @@ Every run needs a start URL for its first navigation. Kane CLI checks these sour
 kane-cli config set-url https://app.example.com
 ```
 
-You can pass a bare domain, and Kane CLI adds the scheme: `config set-url example.com` stores `https://example.com`. If the value is not a valid URL, Kane CLI rejects it and leaves the saved config unchanged. The built-in playground value (`https://kaneai-playground.lambdatest.io`) counts as "unset", so a fresh install behaves as if no default is configured.
+You can pass a bare domain, and Kane CLI adds the scheme: `config set-url example.com` stores `https://example.com`. If the value is not a valid URL, Kane CLI rejects it and leaves the saved config unchanged. The built-in playground value (`https://kaneai-playground.lambdatest.io`) counts as "unset", so a fresh install behaves as if no default is configured. `kane-cli config reset-url` goes back to it.
 
 In TUI mode, set the same value with `/config set-url <url>`, or pick **Default URL** from the interactive `/config` menu.
 
@@ -186,6 +186,8 @@ kane-cli config set-app ./builds/app-debug.apk
   See [Real Devices](https://www.testmuai.com/docs/kane-cli-mobile-real-device).
 - **`device_name`** and **`os_version`**: the device a mobile run uses, named exactly as `kane-cli devices list --target <kind>` prints it. On an emulator or simulator, a name needs a version, and a version on its own matches any device on that version. On a real device, either one alone is enough. With neither, the device hub (the cloud service that hands out real devices) picks one. When these are unset, an interactive run asks once and saves your choice. Non-interactive runs need them set, either here or with `--device-name` and `--os-version`.
 - **`app`**: the app under test for a mobile run. Use a build path (emulator `.apk`, simulator `.zip`, android `.apk` or `.aab`, ios `.ipa`) or an uploaded app id, which is `APP` followed by six or more digits. Every mobile run requires an app. On the `desktop` target, the device settings and `app` are ignored.
+
+- **Private devices** (real devices): `kane-cli config set-private-device on|off` and `set-device-udid <udid>` use your organization's [private devices](https://www.testmuai.com/docs/kane-cli-mobile-real-device#private-devices). `testrun run --remote` never reads these two, so pass the flags there.
 
 A run uses these settings as its defaults. To override any of them for a single run, pass `--target`, `--device-name`, `--os-version`, or `--app`. Setup steps and the full list of accepted app formats are in [Mobile Testing](https://www.testmuai.com/docs/kane-cli-mobile). These defaults describe *local* devices. A [`testrun run --remote`](https://www.testmuai.com/docs/kane-cli-remote-execution) run picks its device from the grid catalog with the same two flags (`--device-name` and `--os-version`).
 

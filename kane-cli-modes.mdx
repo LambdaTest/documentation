@@ -81,17 +81,9 @@ The prompt also offers ghost-text completion: if your current input is a prefix 
 
 ### Status Bar
 
-A two-row status bar sits at the bottom of the TUI:
+One line at the bottom of the TUI shows the run mode, where the run happens, who is signed in, and the keys that work: `ctrl+o session details · ctrl+c exit`.
 
-| Indicator | Meaning |
-|-----------|---------|
-| Model | The model in use (default `v16-alpha`) |
-| Session | Last six characters of the current session ID |
-| Auth dot | Green when authenticated, red when not logged in |
-| Profile | Active profile name (or `no profile`) |
-| Environment | `prod` (green) or a yellow `stage` warning |
-| Runs | Number of runs completed in this session |
-| Hint line | Context-aware shortcuts (chat: `ctrl+c cancel/exit`; menu: `↑↓ navigate ↵ select esc back`) |
+Press **Ctrl+O** for the **Session details** page: the session id, run counts, tests folder, project, tunnel, private device and run settings. Press `c` there to copy the session id.
 
 ### Multi-Run Sessions
 
@@ -120,6 +112,7 @@ If the agent needs information mid-run (for example, a one-time code or a clarif
 | Ctrl+C | Cancel current run |
 | Ctrl+C (twice) | Exit TUI |
 | Ctrl+R | Reverse history search |
+| Ctrl+O | Session details |
 | Esc | Go back / close picker |
 | Up / Down | Navigate menu or history |
 | Tab | Accept autocomplete in chat mode |

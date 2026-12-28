@@ -130,8 +130,10 @@
                   "kane-cli-assurance-context",
                   "kane-cli-assurance-sources",
                   "kane-cli-assurance-design",
+                  "kane-cli-assurance-gaps",
                   "kane-cli-assurance-coverage",
                   "kane-cli-assurance-maintain",
+                  "kane-cli-assurance-shared-projects",
                   "kane-cli-assurance-sharing",
                   "kane-cli-assurance-automation"
                 ]
@@ -150,6 +152,7 @@
                   "kane-cli-evidence-viewing",
                   "kane-cli-evidence-validate",
                   "kane-cli-evidence-merge",
+                  "kane-cli-policies",
                   "kane-cli-evidence-debugging",
                   "kane-cli-bugs",
                   "kane-cli-evidence-format"

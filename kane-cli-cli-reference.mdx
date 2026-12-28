@@ -40,11 +40,13 @@ kane-cli run "<objective>" [options]
 | `--ws-endpoint <url>` | Connect to a Playwright WebSocket endpoint (e.g. TestMu AI `wss://`). The run still executes on this machine and drives that browser; to run a whole suite on the grid, use [`testrun run --remote`](https://www.testmuai.com/docs/kane-cli-remote-execution) | Local Chrome |
 | `--variables <json>` | Inline variable JSON | None |
 | `--variables-file <path>` | Load variables from a JSON file | None |
+| `--dataset-id <id>` / `--dataset-row <_id>` | The Test Manager dataset row that fills the objective's `${column}` parameters. `--dataset-version <id>` picks a version. See [Dataset rows](https://www.testmuai.com/docs/kane-cli-variables-and-context#dataset-rows) | None |
 | `--global-context <file>` | Override global context markdown | `~/.testmuai/kaneai/global-memory.md` |
 | `--local-context <file>` | Override local context markdown | `.testmuai/context.md` |
 | `--session-context <json>` | JSON context from earlier runs, loaded for the agent | None |
 | `--agent` | Output structured NDJSON (for AI coding agents) | Off |
 | `--mode <name>` | Run mode: `action` (strict) or `testing` (lenient) | Config value, otherwise `testing` |
+| `--assertion-failure-mode <mode>` | What a failed assertion does while authoring: `stop` ends the run, `continue` runs the remaining steps. Overrides `config set-assertion-failure-mode` | Config value, otherwise `stop` |
 | `--bug-detection <mode>` | Detect product bugs while authoring: `off`, `stop` (halt the run on a confirmed bug), or `continue` (record it and keep going). Overrides `config set-bug-detection` | Config value, otherwise `off` |
 | `--assertion-mode <mode>` | `dom` (DOM-based extraction and assertions, vision fallback) or `visual` (vision model only). Overrides `config set-assertion-mode` | `dom` |
 | `--final-validation <on\|off>` | Append the synthesized `cp_final` checkpoint that verifies the objective as a whole. Overrides `config set-final-validation` | Off |
@@ -70,6 +72,7 @@ If a `{{name}}` in the objective has no value, kane-cli prints a warning and the
 | `--os-version <version>` | The device's OS version, for example `14` or `17.5`. On its own, it matches any device on that version | Config value |
 | `--app <path\|APPid>` | The app under test. A build (emulator `.apk`, simulator `.zip`, android `.apk` or `.aab`, ios `.ipa`) or an uploaded app id | Config value. Required for every mobile run |
 | `--no-stream` | On a real device, don't open the live view (a view-only picture of the device screen) for this run | At a terminal, the live view opens in its own window. It never opens for agents |
+| `--private-device` / `--udid <udid>` | On a real device, use your organization's [private devices](https://www.testmuai.com/docs/kane-cli-mobile-real-device#private-devices), or the one with this UDID. `--no-private-device` uses the public devices for this run | Config value |
 
 On the `desktop` target, the device flags and `--app` are ignored. See [Mobile Testing](https://www.testmuai.com/docs/kane-cli-mobile) for setup.
 
@@ -122,7 +125,7 @@ Run a test from one `_test.md` file. For each step, Kane CLI either replays a ca
 kane-cli testmd run <path> [options]
 ```
 
-`testmd run` accepts the shared run flags (`--url`, `--allow-missing-url`, `--headless`, `--max-steps`, `--timeout`, `--cdp-endpoint`, `--ws-endpoint`, the context and variable flags, `--username` / `--access-key`, `--mode`, `--bug-detection`, `--assertion-mode`, `--final-validation`, `--agent`, the code export flags, and the mobile flags). `--network-ws`, `--network-sse`, and `--analyzer-only` work only with `run`. These flags are available only on `testmd run`:
+`testmd run` accepts the shared run flags (`--url`, `--allow-missing-url`, `--headless`, `--max-steps`, `--timeout`, `--cdp-endpoint`, `--ws-endpoint`, the context and variable flags, `--username` / `--access-key`, `--mode`, `--bug-detection`, `--assertion-mode`, `--final-validation`, `--agent`, the code export flags, and the mobile flags). `--network-ws`, `--network-sse`, and `--analyzer-only` work only with `run`. The dataset flags work here too. These flags are available on `testmd run` but not on `run`:
 
 | Flag | Description | Default |
 |------|-------------|---------|
@@ -130,6 +133,8 @@ kane-cli testmd run <path> [options]
 | `--on-lock-conflict <mode>` | Policy when another user holds the lock: `readonly`, `fail`, or `wait` | None |
 | `--push` | Always commit at the end of the run | Off |
 | `--no-adaptive-heal` | Turn off adaptive healing after a replay failure | Healing enabled |
+| `--override-start-url <url>` | Open this address instead of the start URL the test recorded, for example a preview build. Later navigations and URL checks are not rewritten | None |
+| `--policy <file>` / `--policy-id <id>` | Judge the test's evidence pack against a [policy](https://www.testmuai.com/docs/kane-cli-policies). Repeatable | None |
 | `--author` | Re-author all authorable steps in place, keeping the test's existing identity, and commit a new version. Steps marked replay-only still replay | Off |
 
 Adaptive healing is on by default. After a replay failure, the runner tries up to three smaller and smaller replay windows, then fully re-authors the authorable steps. The `--retry` and `--retry-count` flags are accepted but have no effect: they only print a notice. Adaptive healing handles failed replays.
@@ -167,6 +172,11 @@ Each path you pass must be a `_test.md` file. To select a directory of tests, us
 | `--remote [backend]` | Dispatch the suite to the cloud grid instead of local Chrome or local devices (default backend: `hyper`). Needs `kane-cli plugin install remote-execution`. See [Remote Runs](https://www.testmuai.com/docs/kane-cli-remote-execution) | Off |
 | `--device-name <name>` | Device for the suite's mobile members: as `kane-cli devices list` prints it locally, or a grid catalog device with `--remote` | Member's `device_name:` |
 | `--os-version <version>` | OS version for the mobile members (`14`, `17.5`). On its own, it matches any device on that version | Member's `os_version:` |
+| `--dataset-id <id>` / `--dataset-row <_id>` | The dataset row that fills every member's `${column}` parameters. Overrides each file's `dataset:` | Each file's `dataset:` |
+| `--override-start-url <url>` | Every member opens this address instead of the start URL it recorded | None |
+| `--private-device` / `--udid <udid>` | Real-device members run on your organization's [private devices](https://www.testmuai.com/docs/kane-cli-mobile-real-device#private-devices) | Public devices |
+| `--author` | Write every member's steps again, on its existing test case | Off |
+| `--policy <file>` / `--policy-id <id>` | Judge the suite's evidence pack against a [policy](https://www.testmuai.com/docs/kane-cli-policies). Repeatable | None |
 | `--username <user>` / `--access-key <key>` | Basic auth instead of OAuth | None |
 
 Adaptive healing is on by default; `--no-adaptive-heal` turns it off. The `--retry` and `--retry-count` flags are accepted but have no effect: they only print a notice. A local suite that contains an emulator or simulator member must use `--parallel 1`. Real-device members can run in parallel, up to the real devices your plan allows.
@@ -195,7 +205,7 @@ kane-cli explore run --project <project-id> --url <url> [options]
 | `--allow-post <host/path>` | A POST endpoint that only reads data (for example GraphQL), allowed under `read_only`. Repeatable | None |
 | `--deps "<setup steps>"` | Setup steps run before exploring, such as a sign-in. Needs `--allow-domain` for every host it signs in or writes on | None |
 | `--variables-file <path>` | JSON file with the values `--prompt` and `--deps` reference. Values marked `"secret": true` go to HyperExecute Secrets | None |
-| `--max-leases <n>` | Stop after n pieces of work (leases). Every run also stops at built-in limits: one hour, 400 actions or 800 model calls | Built-in limits |
+| `--max-leases <n>` | Stop after n pieces of work (leases). Every run also stops after 90 minutes | None |
 | `--max-parallel <n>` | Cloud browsers at once, up to 20 | `1` |
 | `--focus "<screen>"` | Start a later run from one screen already on the map | Whole app |
 | `--tunnel` / `--tunnel-name <name>` | Reach localhost or a private network through a running LambdaTest tunnel | Off |
@@ -220,6 +230,36 @@ Every run takes its options again. A run keeps the exploration's URL and map, wh
 | `kane-cli explore context on <id>` | Turn test design back on. It catches up from the newest ended run |
 
 To start and review explorations in the browser instead, see [Kane Exploration in KaneAI](https://www.testmuai.com/support/docs/kane-ai-exploration-guide/).
+
+---
+
+### `kane-cli gap`
+
+List, read and settle what a test design could not decide on its own (Kane CLI 0.10.21 or later).
+
+```bash
+kane-cli gap list [--status <status>] [--type <type>] [--risk <risk>] [--use-case <id>] [--pending] [--sort raised|risk]
+kane-cli gap show <gap>
+kane-cli gap resolve <gap> --accept | --choose <n> | --text "<answer>" | --value <value> | --source <id> | --manual | --not-relevant | --reopen
+```
+
+See [Gaps](https://www.testmuai.com/docs/kane-cli-assurance-gaps) for every flag and the exit codes.
+
+---
+
+### `kane-cli policy`
+
+List the metrics a policy can gate on, and store or list policies in Test Manager.
+
+```bash
+kane-cli policy metrics-list [--pack <execution-id|path|latest>]
+kane-cli policy list [--project <id>] [--all-projects] [--search <term>]
+kane-cli policy create <file>
+kane-cli evidence lint-policy <files...>                     # check policy files
+kane-cli evidence verdict <pack|latest> --policy <file>      # judge a sealed pack
+```
+
+See [Policies & Verdicts](https://www.testmuai.com/docs/kane-cli-policies).
 
 ---
 
@@ -354,6 +394,8 @@ kane-cli config set-final-validation <on|off>          # Set the synthesized cp_
 kane-cli config set-assertion-failure-mode <stop|continue>  # What a failed assertion does while authoring (default stop)
 kane-cli config set-fast-agent <on|off>                # Faster agent for local web runs (default off)
 kane-cli config set-test-inbox <on|off>                # Real email addresses in tests (default off)
+kane-cli config set-private-device <on|off>            # Real devices: use your organization's private devices (default off)
+kane-cli config set-device-udid <udid>                 # The private device to use; "" means any
 kane-cli config set-network-ws <on|off>                # Experimental WebSocket capture (default off)
 kane-cli config set-network-sse <on|off>               # Experimental SSE capture, Chromium-only (default off)
 ```
