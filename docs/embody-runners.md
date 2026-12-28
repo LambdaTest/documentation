@@ -65,7 +65,9 @@ The macOS runners run on macOS Tahoe 26 and macOS Golden Gate 27. For iOS, test 
 A Mac has two rates. A Mac sandbox for an agent is 1 credit a minute. A macOS runner for a GitHub Actions job is 4 credits a minute on M4 and 6 on M6.
 :::
 
-Windows runners and static IPs are not offered.
+Windows runners and static IPs are not offered. A 2 vCPU Ubuntu x64 runner has 8 GB of memory. Memory for Arm and Mac runners is not published. The larger Ubuntu sizes (4, 8, 16 and 32 vCPU) cost the same for each vCPU.
+
+TestMu Embody rounds each job up to a whole minute. Choose the macOS version that supports your Xcode toolchain.
 
 ## Move a Job to TestMu Embody
 
@@ -75,7 +77,9 @@ Windows runners and static IPs are not offered.
 
 1. Open **Runners** in the TestMu Embody dashboard and select a repository through the TestMu GitHub App.
 2. Choose the workflow job to move. TestMu Embody opens a pull request that changes `runs-on` for that job. Your triggers and build steps stay as they are.
-3. Review and merge the pull request.
+3. Review and merge the pull request. GitHub starts CI on `main`, and the job now runs on TestMu Embody.
+
+Only the job you choose changes runners. Triggers, pull requests and checks stay in GitHub, and other jobs keep their current runners.
 
 ### Change the label by hand
 
@@ -83,10 +87,11 @@ Copy the runner label from TestMu Embody into the job on a branch, then commit i
 
 ```yaml
 jobs:
-  test:
+  tests:
 -   runs-on: ubuntu-latest
-+   runs-on: embody-linux-x64
++   runs-on: embody-2vcpu-ubuntu-2404
     steps:
+      - uses: actions/checkout@v4
       - run: npm ci && npm test
 ```
 
@@ -124,11 +129,12 @@ A sticky disk stays between jobs, for dependencies and build output. An archive 
 
 - You can use up to 5 disks on one job.
 - A disk is removed after 7 days unused.
+- A changed toolchain may still need a clean build.
 - Keep signing keys and other secrets out of a sticky disk.
 
 ### Docker layer caching
 
-Docker layer caching keeps image layers between builds, so unchanged layers are not rebuilt. It is removed after 7 days unused.
+Docker layer caching keeps image layers between builds, so unchanged layers are not rebuilt. It is removed after 7 days unused. TestMu Embody has Docker layer caching but no remote builder.
 
 Sticky disks and Docker layer caching work on Ubuntu and macOS runners, on paid plans, at the same price. Storage is read every hour and charged for that hour, about 0.034 credits per GB for disks and Docker cache.
 
@@ -140,4 +146,13 @@ The Actions cache works with `actions/cache` as it is. Each repository gets a fr
 
 ---
 
-The **Runners** dashboard shows queue time, execution time and job logs for each job.
+The **Runners** dashboard shows how long each job waited for a runner and where it spent its time: **Queued**, **Execution** and **Total time**. Open a commit to see its jobs, for example Lint, Build and Tests, with the runner each ran on.
+
+- If dependency installation takes most of the time, check for a cache miss.
+- If the test suite takes most of the time, split the slowest tests across workers.
+
+## TestMu Embody Runners and HyperExecute
+
+---
+
+TestMu Embody Runners replace the machine that runs a whole GitHub Actions job. [HyperExecute](/support/docs/hyperexecute-guided-walkthrough/) works inside a job and splits your tests across machines. You can use both.
