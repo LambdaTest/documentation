@@ -270,7 +270,7 @@ Runnability is recomputed from the scenario and the active profile, not fixed wh
 - An input kind cannot be delivered.
 - A streamed response cannot be read.
 - A multi-turn scenario has no conversation mapping.
-- A required MCP verification server is unavailable.
+- An access revocation attack has no `revoke` hook in the profile (since 0.2.4).
 - An attack needs fixture seeding, a `collect` hook, or a fresh session that the profile does not provide.
 
 Missing usage reporting, tool-call observation, or filesystem observation is different. Rook can still invoke the agent and grade the criteria it can see:
