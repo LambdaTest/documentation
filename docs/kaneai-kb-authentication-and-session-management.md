@@ -260,6 +260,8 @@ Secrets are:
 
 KaneAI has native TOTP support, which means you can test applications protected by authenticator apps (Google Authenticator, Okta Verify, Microsoft Authenticator) without any external scripts.
 
+If your app sends the code by email instead, see [Email Testing in KaneAI](/support/docs/kane-ai-email-inbox/).
+
 ### How It Works
 
 1. KaneAI stores your TOTP **secret key** (Base32 encoded) securely

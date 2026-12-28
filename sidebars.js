@@ -1365,6 +1365,7 @@ module.exports = {
               "kane-ai-using-variables",
               "kane-ai-secrets",
               "kane-ai-smart-variables",
+              "kane-ai-email-inbox",
               "kane-ai-using-parameters",
               "kane-ai-using-datasets",
             ],
