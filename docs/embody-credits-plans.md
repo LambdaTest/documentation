@@ -61,7 +61,7 @@ A cloud Chrome session is billed at its own rate, for each minute the browser is
 
 A runner is a machine for a GitHub Actions job. It uses credits only while the job runs, and queue time is free. The same credit balance pays for runners, sandboxes and cloud Chrome. To move a workflow to these runners, see [How to run GitHub Actions jobs on TestMu Embody runners](/support/docs/embody-runners/).
 
-Every plan includes runners. The Free plan runs only `embody-2vcpu-ubuntu-2404`, for up to 30 minutes a job and 10 hours of runner time in total. Paid plans can use the other sizes, and a job can run for up to 6 hours.
+Every plan includes runners. The Free plan runs only `embody-2vcpu-ubuntu-2404` or `embody-2vcpu-ubuntu-2604`, for up to 30 minutes a job and 10 hours of runner time in total. Paid plans can use the other sizes, and a job can run for up to 6 hours.
 
 | Runner | Credits a minute | Price a minute |
 | --- | --- | --- |
@@ -76,8 +76,9 @@ Every plan includes runners. The Free plan runs only `embody-2vcpu-ubuntu-2404`,
 | Ubuntu ARM, 16 vCPUs | 1 | $0.010 |
 | Ubuntu ARM, 32 vCPUs | 2 | $0.020 |
 | macOS M4, 6 vCPUs | 4 | $0.040 |
+| macOS M6, 10 vCPUs | 6.7 | $0.067 |
 
-A Mac has two rates. A Mac sandbox is 1 credit a minute, and a macOS runner on M4 is 4 credits a minute. Windows runners and static IPs are not offered.
+A Mac has two rates. A Mac sandbox is 1 credit a minute, and a macOS runner is 4 credits a minute on M4. An M6 runner, with 10 vCPUs, is 6.7. Windows runners and static IPs are not offered.
 
 ### Storage and caching for runners
 
@@ -85,7 +86,7 @@ A Mac has two rates. A Mac sandbox is 1 credit a minute, and a macOS runner on M
 | --- | --- | --- |
 | Sticky disks, per GB a month | 25 | $0.25 |
 | Docker layer caching, per GB a month | 25 | $0.25 |
-| GitHub Actions cache, free per repo a week | 0 | 5 GB on Free, 10 GB on Starter, 25 GB on Builder and Team |
+| GitHub Actions cache, free a week | 0 | 1 GB in total per organization on Free. Per repo: 10 GB on Starter, 25 GB on Builder and Team |
 | GitHub Actions cache above the free quota, per GB a month | 3.5 | $0.035 |
 
 Sticky disks and Docker layer caching work on Ubuntu and macOS runners, on paid plans. Each is removed after 7 days unused. Storage is read every hour and charged for that hour, about 0.034 credits per GB. Cache above the free quota is charged on paid plans only.

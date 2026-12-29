@@ -117,7 +117,7 @@ If a GitHub rule blocks our setup branch, the row shows the reason. Hover over i
 - Does it pull from Docker Hub without signing in? Sign in, or pulls can be rate limited.
 - Does a service allow only fixed IP addresses? Our runners do not have fixed addresses.
 - Is it a Windows job? Leave it on GitHub.
-- Are you on the Free plan? Only `embody-2vcpu-ubuntu-2404` is available, each job can run for 30 minutes, and you have 10 hours of runner time in total.
+- Are you on the Free plan? Only `embody-2vcpu-ubuntu-2404` or `embody-2vcpu-ubuntu-2604` is available, each job can run for 30 minutes, and you have 10 hours of runner time in total.
 
 ## Related Pages
 
