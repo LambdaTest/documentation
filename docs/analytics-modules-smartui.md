@@ -82,14 +82,20 @@ The SmartUI Analytics module provides a suite of widgets to help you analyze and
 The SmartUI Analytics module is currently in  <NewTag value="BETA" bgColor="#ffec02" color="#000" />. If you have any feedback or suggestions, please feel free to reach out to us at [support@testmuai.com](mailto:support@testmuai.com).
 :::
 
-## Filter by User or Team
-
-You can filter any SmartUI widget by the users who ran the builds, or by their team.
+## Filter SmartUI Widgets
 
 1. Open the **three-dot menu** on the widget and select **Configure Widget**.
-2. Under **Filter By**, select **Users**, then choose **Users** or **Teams**.
-3. Tick one or more names.
-4. Click **Apply Filters** to filter only this widget, or **Apply to all** to use the same filters on every widget in the dashboard that supports them.
+2. Under **Filter By**, pick a category, then a filter, and tick one or more values.
+3. Click **Apply Filters** to filter only this widget, or **Apply to all** to use the same filters on every widget in the dashboard that supports them.
+
+| Category | Filters |
+|----------|---------|
+| **General** | Project Names, Screenshot Name, Approvers, Created By, Platform |
+| **Status** | Screenshot Status, Build Status |
+| **Users** | Users, Teams |
+| **Tags** | Project Tags |
+
+All SmartUI widgets support the same filters. Use **Users** to see builds run by selected people, and **Teams** to see builds run by members of a team.
 
 :::warning
 **Apply to all** replaces the filters already saved on the other widgets in the dashboard.
