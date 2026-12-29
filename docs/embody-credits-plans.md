@@ -59,7 +59,7 @@ A cloud Chrome session is billed at its own rate, for each minute the browser is
 
 ### What a runner minute costs
 
-A runner is a machine for a GitHub Actions job. It uses credits only while the job runs, and queue time is free. The same credit balance pays for runners, sandboxes and cloud Chrome. Runners are for paid plans: the Free plan does not include them.
+A runner is a machine for a GitHub Actions job. It uses credits only while the job runs, and queue time is free. The same credit balance pays for runners, sandboxes and cloud Chrome.
 
 | Runner | Credits a minute | Price a minute |
 | --- | --- | --- |
@@ -83,7 +83,7 @@ A Mac has two rates. A Mac sandbox is 1 credit a minute, and a macOS runner on M
 | --- | --- | --- |
 | Sticky disks, per GB a month | 25 | $0.25 |
 | Docker layer caching, per GB a month | 25 | $0.25 |
-| GitHub Actions cache, free per repo a week | 0 | 10 GB on Starter, 25 GB on Builder and Team |
+| GitHub Actions cache, free per repo a week | 0 | 5 GB on Free, 10 GB on Starter, 25 GB on Builder and Team |
 | GitHub Actions cache above the free quota, per GB a month | 3.5 | $0.035 |
 
 Sticky disks and Docker layer caching work on Ubuntu and macOS runners, on paid plans. Each is removed after 7 days unused. Storage is read every hour and charged for that hour, about 0.034 credits per GB. Cache above the free quota is charged on paid plans only.
@@ -97,7 +97,7 @@ Sticky disks and Docker layer caching work on Ubuntu and macOS runners, on paid 
 | Price a month | $0 | $9 | $49 | $149 | Custom |
 | Credits | 500 once | 1,000 a month | 5,500 a month | 20,000 a month | By contract |
 | Parallel sessions | 1 | 2 | 5 | 20 | Custom |
-| Parallel runner jobs | Not included | 5 | 30 | 100 | More than 100 |
+| Parallel runner jobs | 1 | 5 | 30 | 100 | More than 100 |
 | Longest session | 30 minutes | 2 hours | 4 hours | 6 hours | Custom |
 | Real devices | Limited devices | Standard devices | All, latest included | All, latest included | All, plus private |
 | Macs | Older models | All, latest included | All, latest included | All, latest included | All, plus private |
