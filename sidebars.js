@@ -1144,7 +1144,6 @@ module.exports = {
           { type: "doc", label: "Tools", id: "embody-tools" },
           { type: "doc", label: "Errors and Limits", id: "embody-errors-limits" },
           { type: "doc", label: "FAQs and Product Comparison", id: "embody-faqs" },
-          { type: "doc", label: "Changelog", id: "embody-changelog" },
         ],
       },
     ],
