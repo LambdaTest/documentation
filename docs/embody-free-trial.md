@@ -18,7 +18,7 @@ canonical: https://www.testmuai.com/support/docs/embody-free-trial/
 
 An agent can start a TestMu Embody trial for a person who has no TestMu AI account: no sign-up, no browser, no credentials. Three HTTP calls give a bearer token for 60 minutes and 100 credits, and a link the person can open later to keep the work in a real account.
 
-A trial leases the free-tier real phones (`real-ios`, `real-android`), the Android emulator, a Linux desktop (`ubuntu`) and macOS with the iOS Simulator (`ios-simulator`, `macos-…`). Other phone models answer `NOT_IN_PLAN` and need a plan. `lease_get` with no arguments lists exactly what the trial may lease.
+A trial leases the Android emulator, a Linux desktop (`ubuntu`) and macOS with the iOS Simulator (`ios-simulator`, `macos-…`). Real phones (`real-ios`, `real-android`) need a paid plan. `lease_get` with no arguments lists exactly what the trial may lease.
 
 **Before you start one, ask the person**, for example: "You don't have a TestMu AI account. Shall I start a free 60-minute TestMu Embody trial (no sign-up)? You can keep the work afterwards with a link." Start it only on a yes.
 

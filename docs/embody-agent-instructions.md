@@ -64,7 +64,7 @@ Both use the account's credits and its limit on parallel sessions.
 
 ### Pick a Machine
 
-Use the emulator or the Simulator unless the work needs real hardware. Real phones come from a shared pool and can queue until one is free.
+Use the emulator or the Simulator unless the work needs real hardware. Real phones need a paid plan, come from a shared pool and can queue until one is free.
 
 | Template | Use it for |
 | --- | --- |

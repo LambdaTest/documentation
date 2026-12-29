@@ -210,7 +210,9 @@ Check our signup page in cloud Chrome, then open it in Safari on a real iPhone
 and tell me what differs.
 ```
 
-Each browser session and each lease counts toward your parallel sessions. On a plan with one slot, the agent runs the steps in sequence: it releases the phone before it connects to Chrome. It cleans up each session on its own, also after a failure.
+Both examples use a real phone, so they need Starter or higher. On the Free plan, ask for the iOS Simulator or the Android emulator instead.
+
+Each browser session and each lease counts toward your parallel sessions. On a plan with one slot, such as Free, the agent runs the steps in sequence: it releases the device before it connects to Chrome. It cleans up each session on its own, also after a failure.
 
 ## What It Costs and How Long It Lasts
 

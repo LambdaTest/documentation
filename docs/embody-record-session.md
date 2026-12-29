@@ -31,7 +31,7 @@ Use a recording when you want a video of what the agent did. It works on desktop
 | Item | Detail |
 | --- | --- |
 | Machine | Mac and Linux desktops, iOS Simulator, Android emulator, real Android phones and real iPhones |
-| Plan | Free and up |
+| Plan | Free and up; a real phone needs Starter or higher |
 
 ## Start and Stop a Recording
 

@@ -12,7 +12,7 @@ Yes. Small teams can start with the 7-day free trial, described below, and move 
 
 ### The Free Trial
 
-The Free Trial lasts 7 days and includes 10,000 one-time credits, about 180 test conversations, for chat and voice agents, with up to 1 concurrent conversation. Organizations without an Agent Testing plan see a page in the app where they can start it or book a demo. For more volume, the Starter plan is $399 a unit a month, or $359 a month billed annually, with 32,000 credits a unit a month and 1 to 5 units through checkout. See [Agent Testing pricing](https://www.testmuai.com/pricing/?product=agent-to-agent-testing).
+The Free Trial lasts 7 days and includes 1,000 credits, about 18 test conversations, for chat and voice agents, with up to 1 concurrent conversation. The same credits also work on KaneAI, Kane CLI and Agent Assurance. Organizations without an Agent Testing plan see a page in the app where they can start it or book a demo. For more volume, the Starter plan is $399 a unit a month, or $359 a month billed annually, with 32,000 credits a unit a month and 1 to 5 units through checkout. See [Agent Testing pricing](https://www.testmuai.com/pricing/?product=agent-to-agent-testing).
 
 ### How Agent Testing Differs From TestMu AI Browser Testing
 
