@@ -24,7 +24,7 @@ TestMu Embody runners keep data between jobs in three ways: the Actions cache yo
 | Workflow change | None | One step | One step |
 | Price | Free up to your plan's amount, then 3.5 credits a GB a month on paid plans | 25 credits a GB a month | 25 credits a GB a month |
 | Runners | Ubuntu and macOS | Ubuntu and macOS, paid plans | Ubuntu and macOS, paid plans |
-| Status | Available | Available | image reuse on Ubuntu. *Coming soon.* the build cache step |
+| Status | Available | Available | Image reuse on Ubuntu. The build cache step is coming soon |
 
 ## Actions Cache
 
@@ -69,7 +69,7 @@ The workflow step will be shown here when the action is released.
 Image layers stay between builds, so unchanged layers are not rebuilt.
 
 - On Ubuntu runners, image reuse is already on with no workflow change. Each job starts with the Docker images from the repository's last run.
-- *Coming soon.* A build cache for `docker/build-push-action`. It needs our own builder setup step, which is not released.
+- A build cache for `docker/build-push-action`. It needs our own builder setup step, which is not released. *Coming soon.*
 
 ## How Storage Is Billed
 

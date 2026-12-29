@@ -105,7 +105,7 @@ jobs:
 
 From the TestMu AI Cloud GitHub App page, choose the repositories and jobs to move. We open a pull request that changes only the `runs-on` lines. Nothing changes until you merge it. The page then shows each repository's last job, its result and the credits it used.
 
-*Coming soon.* We show the workflow diff first, before the pull request opens. An agent can do the same through the MCP server: it shows the diff and changes nothing without a yes.
+We show the workflow diff first, before the pull request opens. An agent can do the same through the MCP server: it shows the diff and changes nothing without a yes. *Coming soon.*
 
 If a GitHub rule blocks our setup branch, the row shows the reason. Hover over it to read the full text.
 
