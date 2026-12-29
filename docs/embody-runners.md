@@ -1,89 +1,81 @@
 ---
 id: embody-runners
-title: How to Run GitHub Actions Jobs on TestMu Embody Runners
-sidebar_label: GitHub Actions Runners
-description: Run GitHub Actions jobs on TestMu Embody Runners, hosted Linux and macOS machines. Change runs-on for one job, review the pull request and watch queue time and logs in the dashboard.
+title: "How Do TestMu Embody Runners Work?"
+sidebar_label: "How Runners Work"
+description: "TestMu Embody runners are machines for GitHub Actions jobs. Each job gets a fresh machine that is deleted when the job ends. You pay for the minutes the job runs, from the same credits as sandboxes."
 keywords:
-  - testmu embody runners
+  - testmu embody
+  - testmu embody how runners work
   - github actions runners
   - runs-on label
-  - hosted github actions runner
-  - macos runner
-  - linux arm64 runner
-  - sticky disks
-  - xcode deriveddata cache
 url: https://www.testmuai.com/support/docs/embody-runners/
 site_name: TestMu AI
 slug: embody-runners/
 canonical: https://www.testmuai.com/support/docs/embody-runners/
 ---
 
-# How to Run GitHub Actions Jobs on TestMu Embody Runners
+# How Do TestMu Embody Runners Work?
 
-To run a GitHub Actions job on TestMu Embody Runners, change the job's `runs-on` label to a TestMu Embody runner label. The job then runs on a hosted Linux or macOS machine, and GitHub still handles triggers, pull requests and checks.
-
-This guide covers the supported runners, how to move one job, Mac sticky disks and the Runners dashboard. For the agent side of TestMu Embody, see the [Quick Start](/support/docs/embody-quickstart/).
+TestMu Embody runners are machines for GitHub Actions jobs. Each job gets a fresh machine that is deleted when the job ends. You pay for the minutes the job runs, from the same credits as sandboxes.
 
 :::note
-Credit rates, prices and limits are not final and are subject to change.
+Runners are rolling out. Labels, images, credit rates and limits can change before launch.
 :::
 
-## What Are TestMu Embody Runners?
+## What Happens When a Job Starts
 
 ---
 
-A runner is the machine that picks up a job and runs its steps. In GitHub Actions, the `runs-on` label in the workflow file decides which runner gets the job. TestMu Embody Runners are hosted runners on Linux and macOS. You change `runs-on` for one job and leave every other job on its current runner.
+1. **You push.** GitHub queues a job with an `embody-…` label
+2. **GitHub tells us.** The GitHub App receives the queued job
+3. **A machine starts.** A fresh VM of that size registers as a runner for this one job
+4. **The job runs.** Steps, logs and checks appear on GitHub as usual
+5. **It is gone.** The VM is deleted. Caches and sticky disks are saved
 
-Runners need a paid TestMu Embody plan. The Free plan does not include them. See [TestMu Embody credits and plans](/support/docs/embody-credits-plans/).
+- **Nothing to host.** There is no runner to install or keep online.
+- **One job, one machine.** Nothing is left over from another job or another customer.
+- **GitHub stays in charge.** Workflows, secrets, checks and logs stay on GitHub. We only supply the machine.
 
-## Supported Runners
-
----
-
-| Runner | Notes |
-|---|---|
-| Linux x86-64 | Native x86-64 builds |
-| Linux Arm64 | Native Arm64 builds |
-| macOS on Tahoe 26 | M4 (6 vCPU) and M6 (10 vCPU) Macs |
-| macOS on Golden Gate 27 | M4 (6 vCPU) and M6 (10 vCPU) Macs |
-
-Windows jobs are not supported. For iOS, test the same commit on both macOS versions before you move the release branch to a new Xcode toolchain.
-
-## Move a Job to TestMu Embody
+## What You Can Run On
 
 ---
 
-### Use the TestMu GitHub App
+| Runner | Sizes | Images | Status |
+| --- | --- | --- | --- |
+| Ubuntu x64 | 2, 4, 8, 16, 32 vCPU | 24.04, 26.04 | Available |
+| Ubuntu ARM | 2, 4, 8, 16, 32 vCPU | 24.04, 26.04 | Available |
+| macOS, Apple silicon | M4 with 6 vCPU, M6 with 10 vCPU | macOS 15, 26, 27 | Available |
+| Windows | Not offered |   | Keep these jobs on GitHub |
 
-1. On a paid plan, open **Runners** in the TestMu Embody dashboard and select a repository through the TestMu GitHub App.
-2. Choose the workflow job to move. TestMu Embody opens a pull request that changes `runs-on` for that job. Your triggers and build steps stay as they are.
-3. Review and merge the pull request.
+**Free plan:** `embody-2vcpu-ubuntu-2404` only, up to 10 hours of runner time, 30 minutes a job, one job at a time. Paid plans can use every runner above.
 
-### Change the label by hand
-
-Copy the runner label from TestMu Embody into the job on a branch, then commit it:
-
-```yaml
-jobs:
-  test:
--   runs-on: ubuntu-latest
-+   runs-on: embody-linux-x64
-    steps:
-      - run: npm ci && npm test
-```
-
-For the `runs-on` syntax, see [GitHub's workflow syntax reference](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idruns-on).
-
-## Keep Xcode Caches Between Mac Jobs
+## Compared With GitHub-Hosted Runners
 
 ---
 
-Mac runners support sticky disks. An archive cache restores a saved copy. A sticky disk mounts the working directory itself, so Swift packages and Xcode DerivedData are already there for the next Mac job. This helps when a pull request changes one Swift file and Xcode would otherwise spend longer fetching dependencies than compiling the fix.
+|   | GitHub-hosted | TestMu Embody |
+| --- | --- | --- |
+| Price, Ubuntu x64 2 vCPU a minute | $0.006 | $0.002 |
+| How you pay | Minutes on your GitHub bill | Credits, shared with sandboxes |
+| Workflow changes | None | The `runs-on` label |
+| Job view | GitHub | GitHub, plus Jobs in the dashboard with CPU, memory and credits per job |
+| From an agent | GitHub's own tools | Runner job tools in the same MCP server that leases sandboxes |
+| Real phones in the same account | No | Yes, through the SDK or MCP |
 
-Keep signing keys and other secrets out of a sticky disk.
+GitHub list price checked on 25 December 2026. Full rates are on [Runner billing and limits](/support/docs/embody-runner-billing/).
 
-## Watch Your Jobs
+## Next Steps
 
 ---
 
-The **Runners** dashboard shows queue time, execution time and job logs for each job.
+- [**Runner quickstart**](/support/docs/embody-runners-quickstart/): Connect GitHub, switch a job, run it.
+- [**Labels and sizes**](/support/docs/embody-runner-labels/): Every label, with a builder.
+- [**Migrate**](/support/docs/embody-runner-migrate/): From GitHub, your own runners or Blacksmith.
+
+## Related Pages
+
+---
+
+- [Runners Quick Start](/support/docs/embody-runners-quickstart/)
+- [Labels and Sizes](/support/docs/embody-runner-labels/)
+- [Migrate and Roll Back](/support/docs/embody-runner-migrate/)

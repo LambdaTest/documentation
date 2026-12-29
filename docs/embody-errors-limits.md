@@ -232,6 +232,34 @@ When the quota is used, the lease has no internet. On a Mac, HTTPS fails with `C
 - A browser other than Chrome in cloud Chrome. For Safari or a phone's browser, lease a real phone or the iOS Simulator.
 - Recording of a cloud Chrome session.
 
+## Runner Errors and Limits
+
+---
+
+### Runner job answers
+
+| Answer | Meaning |
+| --- | --- |
+| 404 "no such GitHub job" | We never saw this job. Its label is not one of ours, or the repository is not connected |
+| 409 "the GitHub job has no output yet" | The job has not written a line. Retry in a few seconds |
+| 410 on a job's log | No log was kept for this job |
+
+Cloud Chrome refusals are HTTP statuses at connect. See [Cloud Chrome](/support/docs/embody-cloud-browser/). For a job that never starts, see [Runner troubleshooting](/support/docs/embody-runner-troubleshooting/).
+
+### Runner limits
+
+| Limit | Value |
+| --- | --- |
+| Jobs at once | 1, 5, 30 or 100 by plan. Extra jobs wait |
+| Sizes | Ubuntu 2 to 32 vCPU. macOS M4 6 vCPU, M6 10 vCPU. The Free plan: Ubuntu x64 2 vCPU only |
+| Labels in `runs-on` | One: ours, alone |
+| Sticky disks in one job | 5 |
+| Unused sticky disk | Deleted after 7 days |
+| Free Actions cache | 5, 10 or 25 GB for each repository a week, by plan |
+| Longest job | 30 minutes on the Free plan. 6 hours on paid plans. |
+| Runner time on the Free plan | 10 hours in total, on `embody-2vcpu-ubuntu-2404` only |
+| A finished job's log | Kept 10 minutes after the runner ends. After that it is on GitHub only |
+
 ## Related Pages
 
 ---
