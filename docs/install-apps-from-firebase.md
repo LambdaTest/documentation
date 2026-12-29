@@ -70,9 +70,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
   }) }}
 />
 # Test Apps Installed via Firebase App Distribution
-<BrandName /> offers real device testing capabilities, enabling developers and QA teams to test on actual Android and iOS devices in the cloud. With Firebase App Distribution, you can easily configure your Firebase account within <BrandName /> to seamlessly distribute apps from Firebase to <BrandName /> App Live. This integration allows you to collaborate by sharing projects within your team on <BrandName /> and test on real devices.
-
-Let’s dive in to learn how to integrate Firebase App Distribution with <BrandName /> and test apps installed from Firebase.
+You can install builds from Firebase App Distribution on a <BrandName /> real device without downloading and uploading them yourself. Connect your Firebase account once, then pick a build from App Live.
 
 :::tip
 Access to the project is granted only if- 

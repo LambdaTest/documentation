@@ -174,7 +174,7 @@ To enable biometric authentication feature in your automation script, set the ca
 
 ```java
 DesiredCapabilities capabilities = new DesiredCapabilities();
-capabilities.setcapability("enableBiometricsAuthentication",true)
+capabilities.setCapability("enableBiometricsAuthentication", true);
 ```
 
 ### Using Lambda-Hook

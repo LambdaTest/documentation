@@ -80,15 +80,9 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 
 # Troubleshooting <BrandName /> Tunnel
 ***
-<BrandName /> Tunnel helps in establishing an SSH connection between your local machine and our cloud servers to help you perform tests on locally hosted websites and web-apps. With <BrandName /> Tunnel, you can ensure how robust your website rendering is across 3000+ real browsers, even before you make it live on the internet.
+Find the problem in the list below, or search this page for the exact message the tunnel printed. Most failures come from a wrong username or key, a blocked port, or a local server that rejects the tunnel's host name.
 
-If due to some unfortunate reason, you are unable to perform <a href={BRAND_URL}>cross browser testing</a> using <BrandName /> Tunnel then this document will help you troubleshoot the most common challenges.
-
-* * *
-
-Oops !! Facing issue while testing your locally hosted application through <BrandName /> Tunnel? Here are a few guidelines for you.
-
-Before proceeding, here are some of the common issues:
+Common problems:
 
 - [Localhost refused to connect](/docs/troubleshooting-lambda-tunnel/#1-localhost-refused-to-connect)
 - [Invalid Host Header](/docs/troubleshooting-lambda-tunnel/#2-invalid-host-header)
@@ -182,7 +176,7 @@ This is particularly useful when you wish to see how a website will look like wh
 The location of the hosts file, depending on the operating system that you are using, is:
 
 - **Windows** – SystemRoot > system32 > drivers > etc > **hosts**
-By default the system root is C:\Windows, so if you are using Windows, your **hosts** file is most probably:<br />C:\Windows\System32\drivers\etc\ **hosts**)
+By default the system root is C:\Windows, so if you are using Windows, your **hosts** file is most probably:<br />C:\Windows\System32\drivers\etc\hosts
 - **Linux** – /etc/**hosts**
 - **Mac OS X** – /private/etc/**hosts**
 
@@ -192,7 +186,7 @@ Let’s say that you wish to resolve **mydomain.com** to the IP address **10.20.
 ## 6. Enable Verbose Logging
 * * *
 
-The `- v`  flag enables Verbose logging on the console. You can use this to log the HTTP headers & requests or to debug the <BrandName /> Tunnel connection.
+The `-v` flag enables Verbose logging on the console. You can use this to log the HTTP headers & requests or to debug the <BrandName /> Tunnel connection.
 
 The requests are also logged into a log file `lt.log` which is created in the same working directory as the <BrandName /> Tunnel binary. You can also specify the tunnel log file name using the `--logFile` flag.
 
@@ -203,12 +197,10 @@ The requests are also logged into a log file `lt.log` which is created in the sa
 
 * * *
 
-Catalina OS users may get the below error from the command line while trying to configure the <BrandName /> Tunnel to test their locally hosted web pages:
-"LT can't be opened because Apple cannot check it for malicious software"
+On macOS Catalina and later you may see this message the first time you run the tunnel:
+`"LT can't be opened because Apple cannot check it for malicious software"`
 
-This error occurs due to the increased restrictions on third-party software, downloaded from the internet. Since Catalina OS is recently launched by Apple, we are working to make our <BrandName /> Tunnel compatible with the new OS.
-
-While we are at it, here is a one-time setup workaround. All you need to do is run the below command before you start configuring your <BrandName /> Tunnel:
+macOS blocks downloaded programs it cannot check. Run this command once in the folder that holds `LT`, then start the tunnel again:
 
 `xattr -d com.apple.quarantine ./LT`
 

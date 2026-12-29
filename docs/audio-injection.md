@@ -405,7 +405,7 @@ await driver.executeScript("lambda-audio-stop");
 ## Best Practices
 
 - Keep audio files short (under 5 minutes) for predictable timing.
-- Use 16 kHz mono PCM-encoded MP3 or WAV for best compatibility across devices.
+- Use 16 kHz mono MP3 or PCM WAV for best compatibility across devices.
 - Inject the audio file once at session start, then call `lambda-audio-start` / `lambda-audio-stop` around your test steps for precise control.
 - For voice-recognition tests, allow the device 1-2 seconds of silence before injecting speech to let the recognizer initialize.
 

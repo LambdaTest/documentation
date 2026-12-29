@@ -150,6 +150,7 @@ A sample code showing the addition of Google Account is shown below:
 
 ```java
 import io.appium.java_client.AppiumDriver;
+import org.openqa.selenium.By;
 import org.openqa.selenium.remote.DesiredCapabilities;
 
 import java.net.MalformedURLException;
@@ -194,7 +195,7 @@ public class gmailLoginCap {
 
         try {
             Thread.sleep(5000);
-            appiumDriver.findElementById("google").click();
+            appiumDriver.findElement(By.id("google")).click();
             Thread.sleep(15000);
             appiumDriver.quit();
 
@@ -204,6 +205,8 @@ public class gmailLoginCap {
     }
 }
 ```
+
+This sample is written for Selenium 3. With Selenium 4.9 or later, put TestMu AI capabilities inside `LT:Options`. See [Selenium 4 capabilities](/support/docs/selenium-automation-capabilities/#selenium-4-capabilities-and-above).
 
 
 **Important**:

@@ -292,9 +292,7 @@ import VirtualDeviceTag from '@site/src/component/virtualDevice';
 />
 Running ADB commands on TestMu AI lets you drive real and virtual Android devices from your app automation scripts using JavaScript executors, triggering swipes, taps, key events, and shell actions like dumpsys to control device state during mobile test runs.
 
-Android Debug Bridge (adb) is a versatile command-line tool that lets users communicate with a device. The adb command facilitates a variety of device actions, such as installing and debugging apps. 
-
-<BrandName /> provides support for limited commands which can be executed in your app automation test scripts via javascript executors. The following command with the below mentioned parameters need to be used to execute adb command with <BrandName /> real device cloud.
+You can run a set of Android Debug Bridge (ADB) commands inside an Appium test on <BrandName /> with the `lambda-adb` executor. Pass the command name and its parameters like this:
 
 <VerifiedTag value="Verified" />
 
@@ -302,9 +300,22 @@ Android Debug Bridge (adb) is a versatile command-line tool that lets users comm
 driver.execute_script("lambda-adb", params)
 ```
 
+## Which commands work where
+
+| Command | Public real devices | Private real devices | Virtual devices |
+|---|---|---|---|
+| Swipe, clipboard, home button, auto rotate | Yes | Yes | Yes |
+| App notifications, battery optimization, fixed rotation, disabling animations | Yes | Yes | Yes |
+| `dumpsys`, `cat /proc/version` | Yes | Yes | No |
+| `getprop` | Yes | Yes | Yes |
+| `pm`, `rm`, `mkdir`, `screencap`, `content`, `am`, `setprop`, `ls`, `cat` | No | Yes | No |
+| `ping -c 4`, automatic time and time zone | No | No | Yes |
+
+To type ADB commands by hand in a live session, see [ADB shell in manual testing](/support/docs/real-device-adb-shell/).
+
 ## Supported Commands
 
-> **NOTE :** All these commands are supported on both Real and Virtual Devices except for the [**adb shell dumpsys**](/support/docs/adb-commands-support/#adb-shell-command) command, which is not supported for Virtual Device.
+> **NOTE :** Support differs by command. The **Real Device** and **Virtual Device** tags next to each command show where it works.
 
 ###  Swipe
 **adb shell input swipe** <RealDeviceTag value="Real Device" solid /> <VirtualDeviceTag value="Virtual Device" solid />
@@ -320,7 +331,7 @@ driver.execute_script("lambda-adb", params)
 
 ###  Clipboard
 
-**adb shell input sendKeys** <RealDeviceTag value="Real Device" solid /> <VirtualDeviceTag value="Virtual Device" solid />
+**adb shell input text** <RealDeviceTag value="Real Device" solid /> <VirtualDeviceTag value="Virtual Device" solid />
 
   The command is used to sends text as if typed at the keyboard in the real devices. The following is a Python sample of using the adb sendKeys command with <BrandName /> executor.
 
@@ -370,14 +381,14 @@ result = driver.execute_script("lambda-adb",params)
   <VerifiedTag value="Verified" />
 
   ```python
-  params = {"command": "shell", "text": "dumpsys package <package_info>"}
+  params = {"command": "shell", "text": "dumpsys package <package_name>"}
   result = driver.execute_script("lambda-adb",params)
   ```
   Example -
    <VerifiedTag value="Verified" />
 
    ```python
-  params = {"command": "shell", "text": "dumpsys package dumpsys input_method"}
+  params = {"command": "shell", "text": "dumpsys package com.lambdatest.proverbial"}
   result = driver.execute_script("lambda-adb",params)
   ```
 
@@ -471,7 +482,7 @@ result = driver.execute_script("lambda-adb",params)
 
 - **adb shell am** <RealDeviceTag value="Real Device" solid />
 
-  The `adb shell am command` uses the Activity Manager to control app components on a real device. It’s useful for launching activities, restarting apps, or sending broadcast intents, commonly done during tests to simulate user actions or reset app state. The following is a Python sample using the adb command:
+  The `adb shell am` command uses the Activity Manager to control app components on a real device. It’s useful for launching activities, restarting apps, or sending broadcast intents, commonly done during tests to simulate user actions or reset app state. The following is a Python sample using the adb command:
 
   <VerifiedTag value="Verified" />
 
@@ -486,14 +497,14 @@ result = driver.execute_script("lambda-adb",params)
   <VerifiedTag value="Verified" />
 
   ```python
-  params = {"command": "shell", "text": "dumpsys package <package_info>"}
+  params = {"command": "shell", "text": "dumpsys package <package_name>"}
   result = driver.execute_script("lambda-adb",params)
   ```
   Example -
    <VerifiedTag value="Verified" />
 
    ```python
-  params = {"command": "shell", "text": "dumpsys package dumpsys input_method"}
+  params = {"command": "shell", "text": "dumpsys package com.lambdatest.proverbial"}
   result = driver.execute_script("lambda-adb",params)
   ```
 
@@ -609,7 +620,7 @@ result = driver.execute_script("lambda-adb",params)
   <VerifiedTag value="Verified" />
 
   ```python
-  params = {"command": "enable-notification", "enableNotification":True/False}
+  params = {"command": "enable-notification", "enableNotification": True}  # False turns notifications off
   result = driver.execute_script("lambda-adb",params)
   ```
 
@@ -627,7 +638,7 @@ result = driver.execute_script("lambda-adb",params)
   <VerifiedTag value="Verified" />
 
   ```python
-  params = {"command":"disable-battery-optimization", "disableBatteryOptimization":True/False}
+  params = {"command":"disable-battery-optimization", "disableBatteryOptimization": True}  # False turns battery optimization back on
   result = driver.execute_script("lambda-adb",params)
   ```
 
@@ -656,7 +667,7 @@ Disabling animations can enhance test execution speed by preventing unnecessary 
   <VerifiedTag value="Verified" />
 
   ```java
-  Map<String, String> params = Map.of("command", "shell", "text", "settings get global animator_duration_scale");
+  Map<String, String> params = Map.of("command", "shell", "text", "settings put global animator_duration_scale 0");
   androidDriver.executeScript("lambda-adb", params);
   ```
 
