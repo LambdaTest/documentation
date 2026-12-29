@@ -388,7 +388,7 @@ At a terminal: run `rook migrate`, answer `yes`, review the diff. With no termin
 rook scan . --project "$ROOK_PROJECT" --fail-on high --lookups
 ```
 
-**Expect:** exit code `0`: no fact of high severity or worse is open. `1`: one is. Treat `2` and `3` as not checked, not as a pass. All codes, and a complete job: [Security scan](/support/docs/rook-scan/#ci).
+**Expect:** exit code `0`: no fact of high severity or worse is open. `1`: one is. Treat `2` and `3` as not checked, not as a pass. All codes, and a complete job: [Rook Scan](/support/docs/rook-scan/#ci).
 
 ## Separate generation from the gate {#separate-generation-from-the-gate}
 

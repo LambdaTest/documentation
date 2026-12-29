@@ -149,7 +149,7 @@ Each row has one page. Commands are in the form that works with no terminal. `--
 | Read and triage results | [Results and evidence](/support/docs/agent-assurance-results-and-evidence/#triage) | `rook report` |
 | Red-team my agent against OWASP risks | [Adversarial runs](/support/docs/agent-assurance-run-tests/#red-team-runs) | `rook run --class adversarial --concurrency 1 --yes --json` |
 | Test a multi-agent system | [Multi-agent scenarios](/support/docs/agent-assurance-scenarios/#scenarios-for-a-multi-agent-system), then [what the evidence shows](/support/docs/agent-assurance-results-and-evidence/#multi-agent-systems) | See the pages |
-| Check my agent's files for security problems | [Security scan](/support/docs/rook-scan/) | `rook scan .` |
+| Check my agent's files for security problems | [Rook Scan](/support/docs/rook-scan/) | `rook scan .` |
 | Run in CI | [CI/CD](/support/docs/agent-assurance-ci-cd/) | See the page |
 | Use Rook from a coding agent | [Coding agents](/support/docs/rook-coding-agents/) | `npx @testmuai/rook-skill@latest` |
 | Fix an error | [Troubleshooting](/support/docs/agent-assurance-troubleshooting/) | `rook doctor` |
