@@ -80,7 +80,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 
 # Troubleshooting <BrandName /> Tunnel
 ***
-Find the problem in the list below, or search this page for the exact message the tunnel printed. Most failures come from a wrong username or key, a blocked port, or a local server that rejects the tunnel's host name.
+Find the problem in the list below, or search this page for the exact message the tunnel printed.
 
 Common problems:
 

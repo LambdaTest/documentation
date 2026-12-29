@@ -130,7 +130,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Running Your Tests",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "npx playwright-node-sdk playwright test\n\n# with a settings file at another path\nnpx playwright-node-sdk playwright test --config path/to/lambdatest.yml"
+        "text": "npx playwright-node-sdk playwright test\n\n# with a settings file at another path (macOS and Linux)\nLAMBDATEST_YML_FILE=path/to/lambdatest.yml npx playwright-node-sdk playwright test"
       }
     ],
     "dateModified": "2026-09-10T15:46:57+05:30"
@@ -295,14 +295,14 @@ The `playwrightConfigOptions` section provides a powerful mechanism to override 
       testDir: './tests'
     ```
 
-*   **testMatch** and **testIgnore**: Defines patterns (glob patterns or regular expressions) to include or exclude specific test files from the run.
+*   **testMatch** and **testIgnore**: Defines glob patterns to include or exclude specific test files from the run.
 
     <VerifiedTag value="Verified" />
 
     ```yaml
     playwrightConfigOptions:
-      testMatch: /.*\.e2e\.js/
-      testIgnore: /.*\.spec\.js/
+      testMatch: '**/*.e2e.js'
+      testIgnore: '**/*.spec.js'
     ```
 
 *   **setup** and **teardown**: Specifies scripts to be executed before and after your test suite.
@@ -317,7 +317,7 @@ The `playwrightConfigOptions` section provides a powerful mechanism to override 
           teardown: 'teardown1'
       teardown:
         - name: 'teardown1'
-          testMatch: '/teardown\.ts/'
+          testMatch: '**/teardown.ts'
     ```
 
 *   **use**: Sets global options that are applied to all tests within the run.
@@ -346,8 +346,8 @@ To execute your tests on the <BrandName /> platform, you will use the `playwrigh
 ```bash
 npx playwright-node-sdk playwright test
 
-# with a settings file at another path
-npx playwright-node-sdk playwright test --config path/to/lambdatest.yml
+# with a settings file at another path (macOS and Linux)
+LAMBDATEST_YML_FILE=path/to/lambdatest.yml npx playwright-node-sdk playwright test
 ```
 
 ### Execution Workflow

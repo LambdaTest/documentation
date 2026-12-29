@@ -145,7 +145,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 
 <RealDeviceTag value="Real Device" /> <VirtualDeviceTag value="Virtual Device" />
 
-To slow the network in an Appium test on a real device, set the `networkProfile` capability at the start, or run the `updateNetworkProfile` hook during the test. You can use the ready 2G, 3G and 4G profiles, set your own speeds, or go offline.
+To slow the network in an Appium test, set the `networkProfile` capability at the start, or run the `updateNetworkProfile` hook during the test. You can use the ready 2G, 3G and 4G profiles, set your own speeds, or go offline.
 
 ## Workflow
 ### Initialization
