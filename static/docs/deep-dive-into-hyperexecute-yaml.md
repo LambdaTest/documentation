@@ -196,16 +196,22 @@ For instance, if you have a concurrency of 10 and you want to run 50 tests in to
 
 > **Note:** In [`local mode`](/support/docs/deep-dive-into-hyperexecute-yaml/#mode), these commands will be smartly distributed among the VMs using history data, such that each VM (`task`) gets to run for almost the same amount of time to reduce your total [`job`](/support/docs/hyperexecute-guided-walkthrough/#jobs-page) time.
 
+
+
 ```yaml
 autosplit: true
 ```
 
 > 📕 Take a closer look at the [AutoSplit mode](/support/docs/hyperexecute-auto-split-strategy/).
 
+
+
 ### `concurrency`
 This indicates the total number of concurrent sessions that can run in parallel for processing your test-cases. Your job will have as many virtual machines [(`tasks`)](/support/docs/hyperexecute-status/#2-task-level-status) as you have defined for this flag.
 
 > if you are using the [AutoSplit strategy](/support/docs/deep-dive-into-hyperexecute-yaml/#autosplit) then it is mandatory for you to define the concurrency.
+
+
 
 ```yaml
 concurrency: 10
@@ -214,8 +220,13 @@ concurrency: 10
 - After analyzing your test cases and usage patterns, the platform will automatically recommend the optimal concurrency settings tailored to your needs. These recommendations are displayed in the banner on the left-hand side. [Learn more here.](/support/docs/hyperexecute-how-to-find-correct-concurrency/)
 - You can see the overall concurrency trends using our [analytics widgets.](/support/docs/analytics-modules-resource-utilization/#concurrency-trends-org-level)
 
+
+
+
 ### `testDiscovery`
 This is used to locate or discover relevant tests via class names, filters, file names, etc.
+
+
 
 ```yaml
 testDiscovery:
@@ -226,6 +237,8 @@ command: grep 'public class' src/test/java/hyperexecute/*.java | awk '{print$3}'
 
 It contains the following attributes:
 #### `type`
+
+
 
 ```yaml
 #(Recommended). When we are passing a command to discover tests.
@@ -256,6 +269,8 @@ This attribute defines where the test discovery occurs and how it is executed. H
 
 > **NOTE:** The earlier `dynamic` discovery mode has been deprecated. Use `remote` instead for all new and existing YAML configurations.
 
+
+
 ```yaml
 #test discovery happens on machine where CLI is running
 mode: local  #or
@@ -266,6 +281,7 @@ mode: remote
 
 **On-premise deployments**
 On-premise supports `mode: remote` only, from the CLI and from Workflows. Discovery runs on Linux or Windows, so do not use macOS-only commands or paths. For a discovery `command` that fits your framework, start from [Frameworks you can run](/support/docs/hyperexecute-on-premise-user-guide/#frameworks-you-can-run).
+
 
 **`mode: local`**
 
@@ -295,15 +311,21 @@ This setup helps to ease the discovery process and makes it more efficient, espe
 #### `command`
 The command that fetches the list of test scenario that would be further executed using the value passed in `testRunnerCommand`
 
+
+
 ```yaml
 command: grep 'public class' src/test/java/hyperexecute/*.java | awk '{print$3}'
 ```
 
+
 - Test orchestration will happen with [`mode: local`](/support/docs/deep-dive-into-hyperexecute-yaml/#mode) only.
 - 📕 Learn how to perform [dependent test discovery](/support/docs/hyperexecute-how-to-perform-dependent-test-based-discovery/).
 
+
 ### `testRunnerCommand`
 The `testRunnerCommand` used to run a single test entity in isolation. This entity could be a file, module, feature, or scenario. It is defined in the YAML file and tells the system how to run the test entity.
+
+
 
 ```yaml
 testRunnerCommand: mvn test -Dcucumber.options="$test" -Dscenario="$test" -DOs="win 10"
@@ -311,10 +333,14 @@ testRunnerCommand: mvn test -Dcucumber.options="$test" -Dscenario="$test" -DOs="
 # This command runs the test using Maven and passes in the options for Cucumber, the scenario to run, and the operating system to use.
 ```
 
+
+
 ## Matrix Mode Parameters
 
 ### `matrix`
 The [matrix mode](/support/docs/hyperexecute-matrix-multiplexing-strategy/) allows you to run the same set of tests across multiple combinations of environments, configurations, or parameters. This is particularly useful for ensuring that your software works correctly under different conditions, such as various operating systems, browser versions, or dependency files.
+
+
 
 ```yaml
 runson: ${matrix.os}
@@ -326,8 +352,12 @@ browser: ["Chrome", "Firefox"]
 files: ["@File1","@File2"]
 ```
 
+
+
 ### `exclusionMatrix`
 The [exclusion matrix](/support/docs/hyperexecute-matrix-multiplexing-strategy/#exclusion-in-matrix-strategy) allows you to omit specific combinations of parameters from being tested. For instance, if Safari on Windows is not a valid combination, you can exclude it using the exclusionMatrix parameter, ensuring that invalid or irrelevant test combinations are skipped.
+
+
 
 ```yaml
 #runson defines the OS of your test execution node.
@@ -349,6 +379,8 @@ browser: ["Safari"]
 files: ["@File2","@File3"]
 ```
 
+
+
 ### `combineTasksInMatrixMode`
 
 In matrix mode, the [concurrency](/support/docs/deep-dive-into-hyperexecute-yaml/#concurrency) flag is not recognized. Therefore, in order to use the limited concurrencies that come with your license for a matrix-mode job, you need to set `combineTasksInMatrixMode` to `true`. This will run the (matrix-multiplied) combinations as scenarios in the number of HyperExecute machines that was specified in concurrency, as opposed to using one machine per matrix combination.
@@ -356,6 +388,8 @@ In matrix mode, the [concurrency](/support/docs/deep-dive-into-hyperexecute-yaml
 For example, the below-mentioned YAML snippet will generate a total of 8 scenarios, and since the concurrency is set to 2, these 8 scenarios will run in parallel on 2 HyperExecute machines. In each machine (let's say each has 4 scenarios to execute), they will be running sequentially only.
 
 > **Total Scenarios =** *[Entries in os List] x [Entries in browser List] x [Entries in Files List]*
+
+
 
 ```yaml
 concurrency: 2
@@ -370,14 +404,22 @@ files: ["Test1", "Test2"]
 ### `testSuites`
 A command to run the tests that were mentioned in the scenario key for [matrix](/support/docs/deep-dive-into-hyperexecute-yaml/#matrix) based test execution.
 
+
+
 ```yaml
 testSuites: - mvn test -Dtest=$files
 ```
 
+
+
 ## Hybrid Mode Parameters
+
+
 
 ### `parallelism`
 `parallelism` defines the number of virtual machines [('tasks')](/support/docs/hyperexecute-status/#2-task-level-status) to be spawned in the case of hybrid mode. If you are not defining the parallelism, then you must define operating system-specific parallelism (win, mac, and  Linux). If both are defined, then preference will be given to OS-based parallelism.
+
+
 
 ```yaml
 runson: ${matrix.os}
@@ -405,6 +447,8 @@ So each combination will run on a parallelism provided in the yaml. Here all com
 
 If you want to provide different parallelism for macOS, linux and windows. If any of the specific operating system parallelism is not present it will consider the `parallelism` as the default value.
 
+
+
 ```yaml
 parallelism: 2
 linuxParallelism: 2
@@ -421,8 +465,11 @@ In the above example linux combinations will run on a parallelism on 2, `windows
 **On-premise deployments**
 On-premise deployments run Linux and Windows only, so `macParallelism` and `macTestRunnerCommand` do not apply. See the [On-Premise User Guide](/support/docs/hyperexecute-on-premise-user-guide/#step-4-prepare-your-yaml).
 
+
 ### `testRunnerCommand`
 The `testRunnerCommand` used to run a single test entity in isolation. This entity could be a file, module, feature, or scenario. It is defined in the YAML file and tells the system how to run the test entity.
+
+
 
 ```yaml
 testRunnerCommand: mvn test -Dcucumber.options="$test" -Dscenario="$test" -DOs="win 10"
@@ -436,12 +483,16 @@ In [hybrid mode](/support/docs/hyperexecute-hybrid-strategy/), you can run your 
 
 If any of the specific operating system `testRunnerCommand` is not present it will consider the `testRunnerCommand` as the default value.
 
+
+
 ```yaml
 testRunnerCommand: mvn test -Dcucumber.options="$test" -Dscenario="$test" -DOs="win 10"
 linuxTestRunnerCommand: mvn test `-Dcucumber.options="$test"`  `-Dscenario="$test"`   `-DOs="linux"`
 winTestRunnerCommand: mvn test `-Dcucumber.options="$test"` `-Dscenario="$test"`  `-DOs="win 10"`
 macTestRunnerCommand: mvn test -Dcucumber.options="$test" -Dscenario="$test" -DOs="mac"
 ```
+
+
 
 ## Basic Parameters
 
@@ -450,27 +501,39 @@ It is a unique identifier that enables HyperExecute to store and retrieve cached
 
 If an entry exists and the dependencies haven't changed, HyperExecute reuses the cached directives. If no entry exists, a new one is created. Upon successful job completion, the directives are cached for future use. This process avoids redundant downloads of dependencies, ensuring faster test execution.
 
+
+
 ```yaml
 cacheKey: '{{ checksum "pom.xml" }}'
 ```
 
+
 If you also use Windows, you can use **forward slashes** to specify the cache file's path if your file is inside one of the directories, as demonstrated below:
+
+
 
 ```yaml
 cacheKey: {{ checksum "dir1/dir2/package-lock.json" }}
 ```
 
+
 ### `cacheDirectories`
 It is used to cache files that do not change frequently, such as dependency files for your tests (e.g., node_modules, .m2). By caching these files, HyperExecute can significantly speed up your test execution time in subsequent runs.
+
+
 
 ```yaml
 cacheDirectories:
 - .m2
 ```
 
+
 In [version 0.2 YAML](/support/docs/hyperexecute-yaml-version0.2/), the support for caching is by default, you don't have to specify any directories to cache for faster performance. For example, in Maven, we cache the entire .m2 directory in the home folder so that subsequent tasks run faster.
 
 If you add the `cacheDirectories` and `cacheKey` keys in your YAML file, then the default caching gets disabled and preference is given your specified cache.
+
+
+
 
 ```yaml
 cacheKey: '{{ checksum "pom.xml" }}'
@@ -478,8 +541,12 @@ cacheDirectories:
 - .m2
 ```
 
+
+
 ### `env`
 This is helpful to set environment variables on the machine and use it in your code or install dependencies to run your test cases.
+
+
 
 ```yaml
 env:
@@ -490,9 +557,12 @@ PLATFORM: windows
 **On-premise deployments**
 Your admin can limit which environment variables jobs may use. If you set one that is not allowed, the CLI shows a warning. Remove the variable or ask your admin to allow it. See the [On-Premise User Guide](/support/docs/hyperexecute-on-premise-user-guide/#step-4-prepare-your-yaml).
 
+
 #### Special Character Encoding
 
 HyperExecute VMs support special character encoding, ensuring tests with multilingual content and special characters (e.g., ñ, á, é, í, ó, ú, ü, ¿, ¡) execute correctly. You can configure this using the `env` and `pre` flags in your YAML file.
+
+
 
 ```yaml
 env:
@@ -504,12 +574,18 @@ pre:
 - sudo update-locale LANG=es_ES.UTF-8
 ```
 
+
 If you are using Java-based frameworks, you can also set the encoding via `JAVA_TOOL_OPTIONS`:
+
+
 
 ```yaml
 env:
 JAVA_TOOL_OPTIONS: "-Dfile.encoding=UTF-8"
 ```
+
+
+
 
 ### `runtime`
 
@@ -517,9 +593,14 @@ The `runtime` flag is used to:
 - Download and install the dependent language and framework that is needed to execute your tests.
 - You can provide the language and the version you want to be installed.
 
+
 Current Languages Supported: **maven, java, dotnet, node**, **ruby**, **android-sdk**, **katalon** and **python**
 
+
 > 📕 Check the [supported versions](/support/docs/hyperexecute-supported-languages-and-packages/) of all the languages along with the respective operating system.
+
+
+
 
 ```yaml
 runtime:
@@ -528,6 +609,8 @@ version: "11"
 ```
 
 - You can also install **gauge** and **gradle** only as an additional frameworks or tools independent of the language defined.
+
+
 
 ```yaml
 runtime:
@@ -541,6 +624,8 @@ version : "7.0"
 ```
 
 - You can also provide **multiple languages** and their **specified versions** that you want installed on your machine.
+
+
 
 ```yaml
 runtime:
@@ -557,8 +642,12 @@ version: '3.10'
 version: '16'
 ```
 
+
+
 ### `retryOnFailure`
 The `retryOnFailure` enables automatic retries for failed test scenarios only when the [testRunnerCommand](/support/docs/deep-dive-into-hyperexecute-yaml/#testrunnercommand) itself fails. When set to `true`, the system will retry failed commands based on the [`maxRetries`](/support/docs/deep-dive-into-hyperexecute-yaml/#maxretries) value defined. The default setting is `false`.
+
+
 
 ```yaml
 retryOnFailure: true
@@ -571,11 +660,17 @@ retryOnFailure: true
 #### ✅ Use Case:
 This feature helps avoid re-running the entire job to determine if a test failure is due to a genuine issue or a transient problem (e.g., flaky tests, network hiccups). By enabling `retryOnFailure`, only the failing command is retried, allowing for quicker feedback and more efficient test execution.
 
+
 If you are using Maven, ensure that the `testFailureIgnore` flag in your `pom.xml` is set to `false`. When `testFailureIgnore` is set to `true`, Maven treats test failures as ignored, causing HyperExecute’s retry mechanism to not trigger, even if `retryOnFailure` is enabled.
+
+
 
 ```java
 <testFailureIgnore>false</testFailureIgnore>
 ```
+
+
+
 
 ### `maxRetries`
 The `maxRetries` key defines the number of retries allowed for a failed test scenario. It is used in conjunction with the `retryOnFailure` key. When `retryOnFailure` is set to true, `maxRetries` specifies how many times each test will be retried upon failure.
@@ -584,13 +679,19 @@ With `maxRetries` and `retryOnFailure`, you don't need to rerun the entire job t
 
 > You can set a value between 1 and 5 for `maxRetries`, indicating the maximum number of retries for your tests.
 
+
+
 ```yaml
 retryOnFailure: true
 maxRetries: 2
 ```
 
+
+
 ### `post`
 This parameter is used for executing actions after every test execution, such as printing an output file or uploading a report via a curl API request. It's ideal for performing post-run tasks.
+
+
 
 ```yaml
 post:
@@ -600,8 +701,12 @@ post:
 
 >📘 Refer to [globalPost](/support/docs/deep-dive-into-hyperexecute-yaml/#globalpost) command to perform a common global setup for all your tasks, such as clean up tasks and or killing the environments.
 
+
+
 ### `report`
 This allows you to generate a consolidated report across the VMs. To use this feature, provide `report: true`, and the relative path of the data where it is expected to store and generate the reports after your test execution. You can also define the type and frameworkName of the report inside `partialReports` as shown in below example.
+
+
 
 ```yaml
 report: true
@@ -613,7 +718,10 @@ frameworkName: extent
 
 It helps you to view the report on the dashboard itself. You can download the report either from the [jobs detail page](/support/docs/hyperexecute-guided-walkthrough/#job-details-page) or you can pass[`-–download-report`](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/#--download-report) flag in the job triggering command from [HyperExecute CLI](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/).
 
+
 If you want to generate multiple reports of different types [supported by HyperExecute](/support/docs/hyperexecute-job-reports/):
+
+
 
 ```yaml
 partialReports:
@@ -626,7 +734,11 @@ type: html
 frameworkName: testng
 ```
 
+
+
 Set `defaultReport` as false in the [`framework`](/support/docs/hyperexecute-yaml-version0.2/#framework) if you are using [`YAML version 0.2`](/support/docs/hyperexecute-yaml-version0.2/) and you want to generate a report using `partialReports` as shown below.
+
+
 
 ```yaml
 framework:
@@ -634,10 +746,13 @@ name: maven/testng
 defaultReports: false
 ```
 
+
 #### Regex Support for Dynamic Report Paths
 You can now use **glob-style wildcards `(**)`** in the location field of `partialReports` to dynamically match nested folders and custom report paths. This is especially useful when your test reports are generated inside directories that include date stamps, environment names, or other runtime variables.
 
 Example:
+
+
 
 ```yaml title="hyperexecute.yaml"
 partialReports:
@@ -649,6 +764,8 @@ type: json
 
 Ensure that your Testrunner.java file should have the complete path from where partial reports will be added. Example:
 
+
+
 ```java title="Testrunner.java"
 plugin = {
 "json:target/abc/mno/pqr/xyz/cucumber-reports/CucumberTestReport.json",
@@ -656,9 +773,13 @@ plugin = {
 }
 ```
 
+
 - 📕 Take a closer look at the [HyperExecute Reports](/support/docs/hyperexecute-reports/)
 - Understand how you can [email the generated report](/support/docs/hyperexecute-email-reports/)
 - How you can generate [different types of report](/support/docs/hyperexecute-job-reports/) based on your requirements
+
+
+
 
 ### `errorCategorizedOnFailureOnly`
 
@@ -666,13 +787,19 @@ The `errorCategorizedOnFailureOnly` flag allows you to control the behavior of e
 
 When you enable this flag as mentioned below, the error categorization will only be generated for stages that are not passed.
 
+
+
 ```yaml
 errorCategorizedOnFailureOnly: true
 ```
 
+
+
 ### `errorCategorizedReport`
 
 The `errorCategorizedReport` flag is used to export a RCA report that has been generated by the failed tests.
+
+
 
 ```yaml
 errorCategorizedReport:
@@ -680,6 +807,8 @@ enabled: true
 ```
 
 > Refer to the [Error Categorized Report documentation](/support/docs/error-categorization-report/) for detailed instructions on generating this RCA report.
+
+
 
 ### `jobLabel`
 The `jobLabel` YAML key is used to add tags or labels to jobs. This allows you to search your jobs using the labels or tags assigned to them.
@@ -690,21 +819,31 @@ To prioritize your jobs, you need to add the required priority to the jobLabel k
 
 You can also use it along with your existing job labels like this:
 
+
+
 ```yaml
 jobLabel: ['chrome', 'linux', 'low']
 ```
+
+
 
 ## Advanced Parameters
 
 ### `mergeArtifacts`
 It is used to combine the artifacts created under each task to one.
 
+
+
 ```yaml
 mergeArtifacts: true
 ```
 
+
+
 ### `uploadArtefacts`
 It uploads the artifacts generated from running the tests, these artifacts are uploaded, preserved and can be downloaded once the job ends.
+
+
 
 ```yaml
 uploadArtefacts:
@@ -725,6 +864,9 @@ path:
 **note**
 The uploadArtefact flag is not currently supported for tests running with the **Espresso** or **XCUI** frameworks. Please be aware of this limitation when configuring your tests.
 
+
+
+
 ### `globalPre`
 The `globalPre` flag allows you to define a pre-execution step that runs once before any of your tasks starts. This flag ensures that all necessary setup tasks, such as installing dependencies, configuring environments, or initializing resources, are completed before test execution begins.
 
@@ -737,6 +879,8 @@ The `globalPre` flag allows you to define a pre-execution step that runs once be
 - This feature is supported in YAML version 0.1 and 0.2 only.
 - `remote` mode is not supported for **XCUI** and **Espresso** framework jobs. Default mode for these frameworks is `local`.
 
+
+
 ```yaml title="hyperexecute.yaml"
 globalPre:
 mode: remote #local or remote
@@ -747,6 +891,7 @@ commands:
 runson: win
 cache: true
 ```
+
 
 #### Parameters
 | Parameter | Type | Description |
@@ -764,6 +909,8 @@ cache: true
 |Execution Location | Separate VM or local machine | Inside the task environment |
 |Example Usage | `apt-get update`, `docker pull` |	`export ENV=staging` |
 
+
+
 ### `globalPost`
 The `globalPost` flag defines a post-execution step that runs once after all tasks have completed. This step ensures that cleanup tasks, such as removing temporary files, logging results, or notifying external systems, are performed after test execution.
 
@@ -776,6 +923,8 @@ The `globalPost` flag defines a post-execution step that runs once after all tas
 - This feature is supported in YAML version 0.1 and 0.2 only.
 - `remote` mode is not supported for **XCUI** and **Espresso** framework jobs. Default mode for these frameworks is `local`.
 
+
+
 ```yaml title="hyperexecute.yaml"
 globalPost:
 mode: remote #local or remote
@@ -787,6 +936,8 @@ runson: linux
 ```
 
 >📘 `globalPost` can also download every task's artifacts onto a VM, run custom commands against them, upload the processed output to the dashboard, and email the result. See [Download and Process Job Artifacts in Global Post](/support/docs/hyperexecute-global-post-artifacts/).
+
+
 
 #### Parameters
 | Parameter | Type | Description |
@@ -803,9 +954,13 @@ runson: linux
 |Execution Location | Separate VM or local machine | Inside the task environment |
 |Example Usage | `rm -rf /logs`, `curl -X POST …` |	`rm -rf temp/*` |
 
+
+
 ### `captureScreenRecordingForScenarios`
 If this key is set to true, it will record whole scenario execution, and then video is accessible from your HyperExecute dashboard.
 This can be majorly used for non selenium based tests to have the recorded video of the whole scenario.
+
+
 
 ```yaml
 captureScreenRecordingForScenarios: true
@@ -814,12 +969,19 @@ captureScreenRecordingForScenarios: true
 **info**
 To avoid test failures, ensure the `video` capability is `false` before enabling the `captureScreenRecordingForScenarios` flag in your YAML file. If both `video` capability and `captureScreenRecordingForScenarios` flag is set to `true` simultaneously, the tests will fail. To prevent this conflict, always pass the capability `video: false` in your tests.
 
+
+
+
 ### `skipArtifactStageIfNoTest`
 It is used to gracefully handle the scenario stage inside the tasks in which there are no selenium/cdp tests executed. Instead of marking the artifact stage as failed (if artifacts are not found at the defined location, HyperExecute marks it as failed) and hence the task and job as failed, the stage would be marked as skipped and hence task and job as skipped.
+
+
 
 ```yaml
 skipArtifactStageIfNoTest: true
 ```
+
+
 
 ### `globalTimeout`
 
@@ -827,12 +989,18 @@ The `globalTimeout` value determines the maximum duration (in minutes) of a Task
 
 For example, if you set the `globalTimeout` to 120 minutes, a Task(VM) that exceed this duration will be automatically terminated. If you’re expecting that running all your test-cases despite parallelism is going to take more than 90 mins, set it to an appropriate value, for example, 120. If you have tests that run for longer than the maximum limit of 150 minutes, you need to get in touch with our support team.
 
+
+
 ```yaml
 globalTimeout: 90
 ```
 
+
+
 ### `failFast`
 FailFast feature allows you to stop running your tests in case there is a series of tests failure. failFast flag can be used to abort your job if the number of consecutive test failures for that job(jobID) across multiple tasks equals or exceeds the **maxNumberOfTests** value.
+
+
 
 ```yaml
 failFast:
@@ -840,7 +1008,10 @@ maxNumberOfTests: 2
 ```
 In case retryOnFailure flag is enabled in yaml, then there will be multiple retries for a failed test. In that case, only the failure of last retry will be considered to increment the test failure count.
 
+
 To apply `failFast` at the **scenario** level instead of the default test level, set the `level: scenario` in the YAML configuration.
+
+
 
 ```yaml
 failFast:
@@ -848,10 +1019,15 @@ maxNumberOfTests: 2
 level: scenario
 ```
 
+
 > **NOTE :** You can specify `failFast` at either the test level or scenario level, depending on your requirements. Both configurations will work, but can lead to unexpected results, only one should be used at a time.
+
+
 
 ### `base`
 This feature allows you to use one YAML as a base for another YAML file. By inheriting the configurations of the base (or parent) YAML file, you don't need to specify those fields in the inheriting (child) file again. [Learn more](/support/docs/hyperexecute-inherit-config/).
+
+
 
 ```yaml
 base:
@@ -860,8 +1036,12 @@ yamls:
 - ./<baseConfiguration2.yaml>
 ```
 
+
+
 ### `sourcePayload`
 You can use this flag to use to define the source of your test scripts so that the scripts can directly be fetched from your git directly for execution on HyperExecute. Your test code is directly sourced from your Git provider with the help of secure access tokens and only your HyperExecute YAML file is encrypted and uploaded through the HyperExecute CLI. To learn more about how this feature works, go through [this page](/support/docs/hyperexecute-how-to-configure-sourcePayload/).
+
+
 
 ```yaml
 sourcePayload:
@@ -872,11 +1052,16 @@ accessToken: <your_personal_access_token>
 commit: <optional>
 ```
 
+
+
 **On-premise deployments**
 On-prem, the Git providers you can use depend on your deployment. Ask your admin before you set `sourcePayload`. See the [On-Premise User Guide](/support/docs/hyperexecute-on-premise-user-guide/).
 
+
 ### `hostsOverride`
 This field allows you to add domain mappings which are required to be added in the local DNS entry represented by the /etc/hosts file. This is required if you want to map a custom domain name to an ip (local or otherwise) so that any requests on this domain name resolves to the provided ip on HyperExecute machines where your tests are running. For instance, suppose for a domain "example.com", global DNS is having the entry which resolves the network call to the public IP address. With hostsOverride flag you can explicitly route the network call to a local IP address, instead of allowing the call to go through a public IP address.
+
+
 
 ```yaml
 hostsOverride:
@@ -886,24 +1071,36 @@ ip: 127.0.0.1
 ip: 127.0.0.1
 ```
 
+
+
 ### `frameworkStatusOnly`
 Set status of scenario based on framework tests status. For instance, if you run a job where the framework uses lambda hooks to mark the status of tests and you want the status of the scenario to be based on the status of the tests, you need to set `frameworkStatusOnly : true` in the yaml. This flag will consider the status of the tests and will use this status to mark the status of scenarios giving you the ability to control the status of stages based on test status.
 
+
+
 ### `testSuiteTimeout`
 It is used to set the timeout on all scenario  stages in a task. If defined, your complete test suite should get executed within this time. Its max value is 150 minutes.  If you want to increase this time beyond the default maximum limit of 150 minutes, you need to contact the support team.
+
+
 
 ```yaml
 testSuiteTimeout: 30
 ```
 In the above example, your scenario  stage should finish within 30 mins otherwise the `task` and Job  would get marked as **timed out** after 30 minutes of execution.
 
+
+
 ### `testSuiteStep`
 It is used to timeout individual scenario stages in a task. Each scenario in separate tasks should get completed before this time.  If you want to increase this time beyond the default maximum limit of 150 minutes, you need to contact the support team.
+
+
 
 ```yaml
 testSuiteStep: 15
 ```
 In the above example, if any of your scenario stages take more than 15 minutes to execute, then it will get **timed out** .
+
+
 
 ### `retryOptions`
 
@@ -919,12 +1116,16 @@ Regular Expressions provides more granular control over when test retries are tr
 - Indicate the maximum number of retry attempts with `maxRetries: `.
 - Within the `retryOptions` section, create an `errorRegexps` array to list the regular expressions that represent the errors you want to trigger retries.
 
+
+
 ```yaml
 retryOnFailure: true
 maxRetries: 3
 retryOptions:
 errorRegexps: ["org.openqa.selenium.NoSuchElementException"]
 ```
+
+
 
 ### `preDirectives`
 This is an advanced version of `pre` where you can control **how** your pre commands should be executed in a parallel HyperExecute `Task`. If both pre and preDirectives flags are provided at the same time, then the precedence is given to the preDirectives flag.
@@ -934,6 +1135,8 @@ preDirectives currently has the ability to take the following additional inputs:
 - `shell`: shell to execute the commands under. This is typically helpful if you want to run your pre commands in a specific shell. For example, `powershell` for Windows or `bash` for Linux and MacOS.
 - `workingDirectory`: This specifies the location of the directory in which all test discovery and execution commands will run, as well as the location of any files or directories that are created as a result of the command execution.
 
+
+
 ```yaml
 preDirectives:
 commands: ['mvn -Dmaven.repo.local=./.m2 dependency:resolve', sleep 60]
@@ -941,6 +1144,8 @@ maxRetries: 0
 shell: ""
 workingDirectory: ""
 ```
+
+
 
 ### `postDirectives`
 This is an advanced version of `post` where you can control "how" your post commands should be executed in a parallel HyperExecute Executor. If both post and postDirectives flags are provided at the same time, then the precedence is given to the postDirectives flag.
@@ -951,6 +1156,8 @@ postDirectives currently has the ability to take the following additional inputs
 - `shell`: shell to execute the commands under. This is typically helpful if you want to run your post commands in a specific shell. For example, `powershell` for Windows or `bash` for Linux and MacOS. (Coming Soon)
 - `workingDirectory`: This specifies the location of the directory in which all test discovery and execution commands will run, as well as the location of any files or directories that are created as a result of the command execution.
 
+
+
 ```yaml
 postDirectives:
 commands: [cat yaml/linux/v1/testng_hyperexecute_autosplit_sample.yaml]
@@ -958,15 +1165,21 @@ shell: ""
 workingDirectory: ""
 ```
 
+
+
 ### `alwaysRunPostSteps`
 
 **Problem :** Test scenarios failing led to the cancellation of post-steps, being unable to upload reports, and other actions that you need to perform after all test executions.
 
 **Solution :** The `alwaysRunPostSteps` flag ensures that post-steps execute even if the scenario stage fails.
 
+
+
 ```yaml
 alwaysRunPostSteps: true
 ```
+
+
 
 ### `project`
 
@@ -976,12 +1189,20 @@ This flag is used to set the Name of your Projects which would later allow you t
 - Once you have created a project, you can pass in your project ID and project name to trigger your job on the same project.
 - If you are using   [**Project Level Secrets**](/support/docs/hyperexecute-how-to-manage-project-level-secrets/), you must include the id field in your project configuration.
 
+
+
+
 ```yaml
 # 'id' is mandatory; 'name' is optional. You can pass both or just the 'id'.
 project:
 name: 'demo-project' # Optional
 id: '1abc2345-56de-7890-f1cg-h2ij34k56789' # Mandatory
 ```
+
+
+
+
+
 
 ### `differentialUpload`
 
@@ -999,6 +1220,8 @@ When you pass the `differentialUpload` flag, it ensures that whenever you upload
 
 > **NOTE:** The default value for **ttlHours** is 60 hours
 
+
+
 ```yaml
 project:
 name: XYZ Name
@@ -1007,7 +1230,9 @@ enabled: #true/false
 ttlHours: #int value, with possible range of values [1 hour to 360 hours]
 ```
 
+
 If the project flag is not passed then the name for the project will be set to **"Default Project"**.
+
 
 By activating this feature, you can experience a significant reduction in upload times, enhancing the efficiency of running and debugging multiple jobs on HyperExecute.
 
@@ -1016,6 +1241,8 @@ By activating this feature, you can experience a significant reduction in upload
 The **`linkValidity`** flag is used to customize the duration of validity for report and artifact URLs generated after job completion. Currently URLs are inherently valid for 48 hours post-generation but you can tailor the validity period to align with the specific requirements, ensuring you can access the associated resources within the defined timeframe.
 
 > **Note:** If `linkValidity` is not defined or 0, then the default link validity to access the artifacts and reports is 2 days. The maximum validity is 60 days.
+
+
 
 ```yaml
 report: true
@@ -1030,6 +1257,8 @@ to:
 linkValidity: 5
 ```
 
+
+
 ```yaml
 uploadArtefacts:
 - name: ExecutionSnapshots
@@ -1041,19 +1270,29 @@ to:
 linkValidity: 5
 ```
 
+
+
 ### `stripParentDirectory`
 When mergeArtifacts is true, providing this flag will strip the parent directory from all the downloaded artifacts and place the artifacts in the base path.
+
+
 
 ```yaml
 stripParentDirectory: true
 ```
 
+
+
 ### `generateArtifactAfterEveryStage`
 With this flag artifacts will be generated after every stage,without this flag artifacts are generated after every task and avoid any overrides for artifacts of the same name.
+
+
 
 ``` bash
 generateArtifactAfterEveryStage: true
 ```
+
+
 
 ### `taskIdentifierInNonConflictingArtifacts`
 This flag when set to **true** specifies that the task ID should be included in the non-conflicting artifacts. The non-conflicting artifacts are those artifacts that can be safely shared between tasks. By default, the task ID is not included in the non-conflicting artifacts.
@@ -1061,6 +1300,8 @@ This flag when set to **true** specifies that the task ID should be included in 
 - When the `taskIdentifierInNonConflictingArtifacts` flag is set to **true** and the `mergeArtifacts` flag is also set to **true**, the task ID will be appended to all the filenames of artifacts. This is done to ensure that the artifacts can be uniquely identified.
 
 - For example, if you have a task that creates a file called index.html, and the `taskIdentifierInNonConflictingArtifacts` flag is set to **true**, the file will be renamed to **index.html.task-id**. This ensures that the file can be uniquely identified, even if it is merged with other files called index.html from other tasks.
+
+
 
 ```yaml
 mergeArtifacts: true
@@ -1071,13 +1312,19 @@ taskIdentifierInNonConflictingArtifacts: true
 
 - For example, if you have a task that creates a file called index.html, and the `taskIdentifierInNonConflictingArtifacts` flag is set to **false**, the file will not be renamed. However, if you have another task that also creates a file called index.html, the second task will rename its file to **index.html.task-id**
 
+
+
 ```yaml
 mergeArtifacts: true
 taskIdentifierInNonConflictingArtifacts: false
 ```
 
+
+
 ### `smartGrid`
 If enabled, it will try to reduce the browser setup time [currently only for windows]. Default value is false.
+
+
 
 ```yaml
 smartGrid: true
@@ -1094,6 +1341,8 @@ As this is dependent on the previous run of a job, any change in the browser cap
 
 > **Note** : Currently this is available for Windows - edge, firefox, chrome - recent 5 versions. Linux and MAC are not supported currently.
 
+
+
 ### `scenarioCommandStatusOnly`
 When enabled, it will mark the scenario as passed even if no test is associated with it or will mark the status of scenario based on the status of the scenario executed.
 This can be utilised for advanced use cases where teams want to define status in HyperExecute platform based on there needs of custom frameworks.
@@ -1104,6 +1353,8 @@ There are two scenarios associated with it:
 -  For certain scenarios that do not open up a session hence no tests are associated with that scenario, because of this the scenario gets marked as skipped and the task as partially completed. Need a way to mark those scenarios as completed/passed instead of skipped and see a green tick instead of a grey tick.
 
 **Solution :** When `scenarioCommandStatusOnly` is set `true` in YAML, it will mark the task as passed even though no test is associated to it. In the given screenshot **task 8** is passed even though no test is associated to it.
+
+
 
 #### Scenario 2: When test cases are run n no of times:
 - Some times a user might runs some test cases n no of times inherently due to framework retries etc.  Those test cases are considered as separate entries for us, and if one fails, scenario is marked as failed and hence the task and job is marked as fail. Need a way to update status of the task as if a test case first fails and then passes, it should be shown as passing and with green tick. Currently it shows as failed.
@@ -1120,12 +1371,18 @@ There are two scenarios associated with it:
 
 As seen in the screenshot, when one of the tests is marked as failed while the other tests are marked as passed, the overall scenario is marked as passed.
 
+
+
 ### `cypress`
 This option signifies that the test suite is a cypress test suite and should be pass as true in case of cypress suite.
+
+
 
 ```yaml
 cypress: true
 ```
+
+
 
 ### `cypressOps`
 This parameter is used to pass cypress specific options from the CLI. [Learn more](/support/docs/cypressv10-on-hyperexecute/)
@@ -1137,6 +1394,8 @@ Additional options include:
 - **FullHar**: This flag generates the HAR logs that offer a comprehensive view of your application's network activity during testing.
 - **reporterConfigFile**: If your Cypress project does not have a custom reporter configured, `reporterConfigFile` will automatically enable command logs using the mochawesome reporter by default.
 - **ProjectName**: You can define your project name to autocreate your project in the HyperExecute dashboard.
+
+
 
 ```yaml
 cypressOps:
@@ -1150,15 +1409,23 @@ reporterConfigFile: "reporter_config.json",
 ProjectName: "Cypress_Project"
 ```
 
+
+
 ### `shell`
 Shell defines the shell/terminal type on which all of the commands defined under pre, post, testRunnerCommand mentioned in yaml should run. If shell is also defined under PreDirectives then for PreDirectives command that shell would be used.
+
+
 
 ```yaml
 shell: bash
 ```
 
+
+
 ### `dataJsonPath`
 DataJsonPaths helps to distribute data/configs over the VMs. In this you can create a json files and put configurations/data required for your suite as json array inside the file. For example:
+
+
 
 ```yaml
 [
@@ -1179,6 +1446,8 @@ To access the data from the JSON files, there are primarily 2 methods:
 
 In the JSON file, we have a data object and not an array of objects, hence you can directly read the data from the file.
 
+
+
 ```yaml
 {
 "Username": "user1",
@@ -1190,6 +1459,8 @@ In the JSON file, we have a data object and not an array of objects, hence you c
 
 You can use the env variables to access the defined parameters as:
 
+
+
 ```yaml
 STATIC_DATA_1_<ParameterName>
 ```
@@ -1197,18 +1468,26 @@ STATIC_DATA_1_<ParameterName>
 
 For instance, to access data from **file1.json**, the syntax would be:
 
+
+
 ```
 STATIC_DATA_1_Username
 ```
 
 Similarly, to access the data from the second file i.e **file2.json**:
 
+
+
 ```
 STATIC_DATA_2_Username
 ```
 
+
+
 ### `dataJsonBuilder`
 The `dataJsonBuilder` flag in the HyperExecute YAML file is used to facilitate efficient and distributed test execution by processing JSON data. It reads JSON data from a specified file, applies optional filters, and indexes the JSON objects based on a defined key. This ensures that the data is prepared and distributed according to the testing requirements, optimizing test execution across multiple environments.
+
+
 
 ```yaml title="hyperexecute.yaml"
 dataJsonBuilder:
@@ -1224,10 +1503,14 @@ values: [<value1>, <value2>, ...]
 #### Configuration
 - **path (required) :** Specifies the path to the JSON file containing the data. Example:
 
+
+
 ```yaml
 path: data/file/abc.json
 ```
 - **index (optional) :** Specifies the JSON key on which the indexing is required. Example:
+
+
 
 ```yaml
 index: username
@@ -1235,10 +1518,14 @@ index: username
 - **filters (optional) :** Applies filtering on the JSON objects before indexing. Either `query` or `attributes` can be used, if both are mentioned then the `attributes` will have higher precedence.
   - **query:** These are used for more complex filtering operations. If both attributes and queries are provided, attributes take precedence. This means that if there’s a conflict, the filter based on attributes will be used. Example:
 
+
+
 ```yaml
 query: (username == "abc" or username == "bcd")
 ```
   - **attributes:** These are key-value pairs used for filtering. You can provide a list of attributes with their corresponding values, and the filtering will include only those JSON objects where each specified attribute matches one of the provided values. Attributes are applied with an "AND" logic between different keys and an "OR" logic within the same key. Example:
+
+
 
 ```yaml
 attributes:
@@ -1252,25 +1539,27 @@ values: ["@x", "@y"]
 
 - The **input JSON data** should follow this format:
 
+
+
 ```javascript title="sample.json"
 [
 {
-"accesskey": "jhscuystc7ewgucu79as8yc9",
+"accesskey": "YOUR_ACCESS_KEY",
 "username": "abc",
 "tags": "@x"
 },
 {
-"accesskey": "cjdy87328yeiqhd93urd28hh",
+"accesskey": "YOUR_SECOND_ACCESS_KEY",
 "username": "bcd",
 "tags": "@y"
 },
 {
-"accesskey": "jhscuystc7ewgucu79as8yc9",
+"accesskey": "YOUR_ACCESS_KEY",
 "username": "abc",
 "tags": "@y"
 },
 {
-"accesskey": "cjdy87328yeiqhd93urd28hh",
+"accesskey": "YOUR_SECOND_ACCESS_KEY",
 "username": "bcd",
 "tags": "@a"
 }
@@ -1278,6 +1567,8 @@ values: ["@x", "@y"]
 ```
 
 - **`dataJsonBuilder`** flag passed in the HyperExecute YAML file:
+
+
 
 ```yaml title="hyperexecute.yaml"
 dataJsonBuilder:
@@ -1292,20 +1583,22 @@ values: ["@x", "@y"]
 
 - The **filtered JSON data** will be:
 
+
+
 ```javascript title="sample.json"
 [
 {
-"accesskey": "jhscuystc7ewgucu79as8yc9",
+"accesskey": "YOUR_ACCESS_KEY",
 "username": "abc",
 "tags": "@x"
 },
 {
-"accesskey": "cjdy87328yeiqhd93urd28hh",
+"accesskey": "YOUR_SECOND_ACCESS_KEY",
 "username": "bcd",
 "tags": "@y"
 },
 {
-"accesskey": "jhscuystc7ewgucu79as8yc9",
+"accesskey": "YOUR_ACCESS_KEY",
 "username": "abc",
 "tags": "@y"
 }
@@ -1322,9 +1615,11 @@ So as per the above filtered JSON data:
 
 - **VM1** will receive all test cases related to `username: "abc"`
 
+
+
 ```javascript
 {
-"accesskey": "jhscuystc7ewgucu79as8yc9",
+"accesskey": "YOUR_ACCESS_KEY",
 "username": "abc",
 "tags": "@x"
 }
@@ -1332,9 +1627,11 @@ So as per the above filtered JSON data:
 
 - **VM2** will receive all test cases related to `username: "bcd"`.
 
+
+
 ```javascript
 {
-"accesskey": "cjdy87328yeiqhd93urd28hh",
+"accesskey": "YOUR_SECOND_ACCESS_KEY",
 "username": "bcd",
 "tags": "@y"
 }
@@ -1342,9 +1639,11 @@ So as per the above filtered JSON data:
 
 - **VM3** will handle the JSON object:
 
+
+
 ```javascript
 {
-"accesskey": "jhscuystc7ewgucu79as8yc9",
+"accesskey": "YOUR_ACCESS_KEY",
 "username": "abc",
 "tags": "@y"
 }
@@ -1354,6 +1653,8 @@ Test cases related to `username: "abc"` will be split between **VM1** and **VM3*
 
 #### Use Cases
 - **Filtering and Indexing :** When both filtering and indexing are required, filters are applied first, followed by indexing of the filtered results.
+
+
 
 ```yaml
 dataJsonBuilder:
@@ -1369,6 +1670,8 @@ values: ["abc", "bcd"]
 
 - **Only Filtering :** If only filtering is required without indexing, omit the index key. In this case, no indexing will occur, and each JSON object will be distributed in a round-robin manner among parallel executions.
 
+
+
 ```yaml
 dataJsonBuilder:
 path: data/file/abc.json
@@ -1378,19 +1681,29 @@ query: (username == "abc" or username == "bcd")
 
 - **Only Indexing :** If only indexing is required without filtering, omit the filters section.
 
+
+
 ```yaml
 dataJsonBuilder:
 path: data/file/abc.json
 index: username
 ```
 
+
 You can access the data on the machines using environment variables: `${STATIC_DATA_1_username}` - for the **username** key
+
+
+
 
 ### `strict`
 If strict is set to true in yaml then the variables used in yaml must be present in either vars or environment variables on the user machine. If not present then only a warning is displayed. But in case of strict: true, the execution will throw an error.
 
+
+
 ### `cacheTestURL`
 It enables you to cache static test files in the browser.
+
+
 
 ```yaml
 cacheTestURL: true
@@ -1403,10 +1716,14 @@ if your test loads jquery static library multiple times and for some reason it i
 
 > **Note**: These cached resources are not yet shared across VMs. So, each VM has its own copy of cache.
 
+
+
 ### `afterAll`
 > This flag is deprecated, instead use [`globalPost`](/support/docs/deep-dive-into-hyperexecute-yaml/#globalpost)
 
 It is used to run commands after the job has finished. Currently only local directive is allowed, means that all the commands would be run on the same host on which HyperExecute CLI was run. Running commands in `afterAll` on HyperExecute VMs(remote commands) is not yet supported. Users will have access to all the artifacts when these commands would be run.
+
+
 
 ```yaml
 afterAll:
@@ -1419,10 +1736,14 @@ For instance you want to further process the artifacts and create a custom PDF. 
 - Want to run some commands after the job is finished.
 - Want to run these commands from the same host from which hyperexecute-cli is run.
 
+
+
 ## `beforeAll`
 > This flag is deprecated, instead use [`globalPre`](/support/docs/deep-dive-into-hyperexecute-yaml/#globalpre)
 
 BeforeAll is used for running pre operations like discovery and payload_update. It can be executed either on local system or on hyperexecute beforeAll VM.
+
+
 
 ```yaml
 beforeAll:
@@ -1434,14 +1755,20 @@ pip install -r requirements.txt
 ```
 We can choose to run on local/remote(on HYP Vms) from the location command. Type can be either discovery/update_payload (type of operation to be performed) and commands will have all the commands that needs to be run for that operation.
 
+
+
 ### `afterEachScenario`
 The `afterEachScenario` flag is used to define tasks that should be executed after each test scenario. This can be particularly useful for cleanup activities, such as clearing cookies, resetting databases, or capturing logs, ensuring that each test scenario starts with a clean state. This flag allows you to specify a list of commands or scripts that will run sequentially after the completion of each scenario. This ensures that any necessary teardown steps are consistently applied, maintaining the integrity and isolation of your test scenarios.
+
+
 
 ```yaml
 afterEachScenario:
 - echo "Running a script"
 - pwsh run.test
 ```
+
+
 
 ### `buildConfig`
 
@@ -1451,13 +1778,18 @@ This is used to manage hyperlink behavior based on test status. Here's a breakdo
 
   - **`buildName`**: This parameter allows you to define a specific name for the build. Similar to buildPrefix, $&lbrace;name&rbrace; acts as a placeholder for a custom value.
 
+
+
 ```yaml
 buildConfig:
 buildPrefix: myCustomBuildPrefix-${name}
 buildName : "name=${name}"
 ```
 
+
   > The value for `${name}` in the above command can be passed through the vars command either by the [CLI](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/#--vars) as mentioned below or through [YAML](/support/docs/deep-dive-into-hyperexecute-yaml/#vars).
+
+
 
 **Dynamic Build Naming via CLI**
 
@@ -1465,17 +1797,22 @@ If you prefer to set `buildPrefix` and `buildName` values through the command-li
 
 To set `buildPrefix`:
 
+
+
 ```yaml
 --labels buildPrefix --vars "name=xyz"
 ```
 
 To set `buildName`:
 
+
+
 ```yaml
 --labels buildName --vars "name=xyz"
 ```
 
 These commands utilize `--labels` to specify the parameter being configured and `--vars "name=xyz"` to define the value to be replaced for `${name}`.
+
 
 #### Key Pointers
 
@@ -1503,8 +1840,12 @@ These commands utilize `--labels` to specify the parameter being configured and 
 
   Both `buildPrefix` and `buildName` are compatible with vars and can be used together or independently based on your requirements.
 
+
+
 ### `captureCSVResult`
 By enabling the boolean yaml directive `​​captureCSVResult`,  you can get the statistics of the time taken by Selenium Commands run across the job. It will gather the time taken by the Selenium commands, calculate the aggregated info for the statistics like Average, 95, 99 percentiles etc and publish it in the form of a separate artifact.
+
+
 
 ```yaml
 captureCSVResult: true
@@ -1527,6 +1868,8 @@ Here is a brief information about these headers:
 
 Here is the sample code showing how we can use the above mentioned Lambda hooks:
 
+
+
 ```yaml
 ((JavascriptExecutor) driver).executeScript("lambda-start-timer=t1");
 
@@ -1545,22 +1888,35 @@ System.out.println(t1);
 
 > **Note**: t1 will denote the time taken by each selenium command between start and end.
 
+
+
 ### `matrixEnvPrefix`
 When we run a job in matrix mode, we set the keys with their resolved value as env variables in the scenario being run. The keys are not prefixed and hence, in some cases, we had found out that some variables like "os" can affect your test runs (for example in dotnet build commands). So, if one has an `os` key in `matrix`, it may affect `dotnet build` command if one doesn’t set the matrixEnvPrefix: true in yaml to have the "os" key of matrix available to us as `HE_ENV_os
 
+
+
 ### `dynamicAllocation`
 When we set dynamicAllocation true, the test cases are distributed among parallels at the runtime. This is valid in case of local test discovery. In this case, the parallels are utilised in the most optimised manner.
+
+
+
 
 ```yaml
 dynamicAllocation: true
 ```
 
+
+
 ### `collectLocalGitData`
 It is a default flag which captures the git information of your repository that you have used to trigger the job in HyperExecute which are later utilized in AI-based Root Cause Analysis (RCA) generation. In order to turn off the collection of any git information after executing your HyperExecute jobs, you can define the value `false`.
+
+
 
 ```yaml
 collectLocalGitData: false,
 ```
+
+
 
 ### `background`
 This feature allows you to run long-running **Application Server** tasks like *"running a webapp"* or a *"my-sql database server"* in the background.
@@ -1568,6 +1924,8 @@ This feature allows you to run long-running **Application Server** tasks like *"
 To enable this feature from the YAML file you can use either of the below mentioned methods:
 
 #### 1. Using `backgroundDirectives`
+
+
 
 ```yaml
 backgroundDirectives:
@@ -1589,6 +1947,8 @@ It contains the following attributes:
 
 #### 2. Using `background`
 
+
+
 ```yaml
 background:
 - npx static-server
@@ -1597,9 +1957,13 @@ background:
 
 > To learn more about it, refer to the [Background Service](/support/docs/hyperexecute-background-services/) page.
 
+
+
 ###  `vars`
 This method allows you to name your variables. This will make the process of modifying the YAML file easier. You can use these variables in the YAML file as &#36;&lbrace;your_variable_name&rbrace;.
 Below example shows how to use vars keyword and how to use the variables define under it at other places in yaml.
+
+
 
 ```yaml
 vars:
@@ -1614,12 +1978,18 @@ Commands:
 
 > You can also use the vars method using the [CLI](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/#--vars).
 
+
+
 ### `tunnel`
 Indicates whether to enable a tunnel for accessing your applications which are  locally hosted or behind a firewall. The cli will launch a tunnel as sub process if tunnel is set to true
+
+
 
 ```yaml
 tunnel: true
 ```
+
+
 
 ### `tunnelOpts`
 The options to use when running the [tunnel](/support/docs/deep-dive-into-hyperexecute-yaml/#tunnel).
@@ -1634,12 +2004,16 @@ The options to use when running the [tunnel](/support/docs/deep-dive-into-hypere
 |`checkTunnelOnFailure`| Boolean | Check tunnel on failure adds a check on our system to check the tunnel connection if a test fails and the tunnel is set to true. This option will retry the test 2 times if tunnel connection is flaky. |
 |`--expose`| | This flag takes arguments in the form of `service_name:host_name_host_port`.  When you trigger a test, there are environment variables exposed in the machine with the variable name :-  1. `service_name_PROXY_HOST`  2. `service_name_PROXY_PORT` |
 
+
+
 ```yaml
 tunnel: true
 tunnelOpts:
 args:
 - "--verbose"
 ```
+
+
 
 ```yaml
 tunnel: true
@@ -1652,6 +2026,8 @@ global: true
 #------OR------
 systemProxy: true
 ```
+
+
 
 ```yaml
 pre:
@@ -1666,25 +2042,40 @@ args:
 - "--expose mysql:localhost:3306"
 ```
 
+
+
 ### `tunnelNames`
 Specify the list of  already running tunnel names which you want to use for  accessing your applications which are locally hosted or behind a firewall.
+
+
 
 ```yaml
 tunnelNames: ["lambdatest_tunnel"]
 ```
 
+
+
 ### `testRunnerExecutor`
 When utilizing the `testRunnerCommand` to execute a job on a Windows Virtual Machine, the default behavior is to run the command in PowerShell. However, in situations where test names include special characters, you may encounter an error like below.
 
+
+
 To address this, it is necessary to include this specific flag to switch the test execution from powershell to the command line as intended.
+
+
 
 ```yaml
 testRunnerExecutor: bat
 ```
 
+
+
 ### `workingDirectory`
 
+
 The `working directory` specifies the location of the directory in which all test discovery and execution commands will run, as well as the location of any files or directories that are created as a result of the command execution.  If the `workingDirectory` option is not specified, then the working directory will be the directory where the YAML file is located.
+
+
 
 ```yaml
 framework:
@@ -1700,6 +2091,8 @@ By default, parallel tasks in autosplit or matrix mode begin execution as soon a
 
 To support this, HyperExecute provides the `syncStart` directive in the job YAML.
 
+
+
 ```yaml
 execution:
 syncStart: true
@@ -1714,6 +2107,8 @@ syncStart: true
 
 ### `callbackURL`
 An HTTPS URL that HyperExecute calls once, with a `POST`, when the job finishes. The request contains the job status, test counts and a link to the job.
+
+
 
 ```yaml
 callbackURL: https://your-server.example.com/hyperexecute/callback

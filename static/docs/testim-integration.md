@@ -25,6 +25,10 @@ Shown below are the steps to set up your Grid on Testim.
     - Update your Host and Port number.
     - Enter your TestMu AI Username and Access Key and click on **Add** button.
 
+
+
+
+
 ## Recording the Tests
 Shown below are the steps to record your tests on Testim.
 
@@ -34,8 +38,14 @@ Shown below are the steps to record your tests on Testim.
 
 3. It will start recording the tests. Once your testing is completed, stop the recording and save your tests.
 
+
+
+
+
 ## Configuring the Capabilities
 Include the capabilities you wish to use in a `.json` file and ensure this file is located in the same directory as your Testim runner.
+
+
 
 ```json
 {
@@ -52,18 +62,25 @@ To execute the tests, check:
 
 **For example:**
 
+
+
 ```json
-npm i -g @testim/testim-cli && testim --token "2jWxWxXcmJRON0PA73YZWt92fFGU76cd" --project "GTJL28fMHad" --grid "LAMBDA-TEST" --test-id "2u8QnIm454" --selenium-caps-file "local.json"
+npm i -g @testim/testim-cli && testim --token "YOUR_TESTIM_TOKEN" --project "GTJL28fMHad" --grid "LAMBDA-TEST" --test-id "2u8QnIm454" --selenium-caps-file "local.json"
 ```
 
 * If the Testim CLI is already installed, you can run a simpler command that includes your Testim token, project ID, grid, test ID, and the name of your Selenium capabilities file.
 
 **For example:**
 
+
+
 ```json
-testim --token "2jWxWxXcmJRON0PA73YZWt92fFGU76cd" --project "GTJL28fMHad" --grid "LAMBDA-TEST" --test-id "2u8QnIm454" --selenium-caps-file "local.json"
+testim --token "YOUR_TESTIM_TOKEN" --project "GTJL28fMHad" --grid "LAMBDA-TEST" --test-id "2u8QnIm454" --selenium-caps-file "local.json"
 ```
 
 To view your test results, navigate to the TestMu AI Web Automation Dashboard.
+
+
+
 
 > **Note**: To explore additional configuration options, you can execute `testim --help` in PowerShell or bash, which will display further customizations available for writing and executing your test cases.

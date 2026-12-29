@@ -82,14 +82,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "A sample JavaScript code",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "function simulateTyping(element, text) {\n    element.value = '';  // Clear any existing value\n\n    for (let i = 0; i < text.length; i++) {\n        let char = text[i];\n        let keyDownEvent = new KeyboardEvent('keydown', {key: char});\n        element.dispatchEvent(keyDownEvent);\n        element.value += char;\n\n        let inputEvent = new Event('input', {bubbles: true});\n        element.dispatchEvent(inputEvent);\n        let keyUpEvent = new KeyboardEvent('keyup', {key: char});\n        element.dispatchEvent(keyUpEvent);\n    }\n\n    let changeEvent = new Event('change', {bubbles: true});\n    element.dispatchEvent(changeEvent);\n}\n\n// Example usage\nlet inputElement1 = document.querySelector('[aria-label=\"First Name\"]');\nlet inputElement2 = document.querySelector('[aria-label=\"Last Name\"]');\nlet inputElement3= document.querySelector('[aria-label=\"Email\"]');\nsimulateTyping(inputElement1, 'Aman');\nsimulateTyping(inputElement2, 'Chopra');\nsimulateTyping(inputElement3, 'amanc@lambdatest.com');\n\nreturn {\"First name\": \"Aman\", \"Last name\": \"Chopra\", \"email\": \"amanc@lambdatest.com\"};"
+        "text": "function simulateTyping(element, text) {\n    element.value = '';  // Clear any existing value\n\n    for (let i = 0; i < text.length; i++) {\n        let char = text[i];\n        let keyDownEvent = new KeyboardEvent('keydown', {key: char});\n        element.dispatchEvent(keyDownEvent);\n        element.value += char;\n\n        let inputEvent = new Event('input', {bubbles: true});\n        element.dispatchEvent(inputEvent);\n        let keyUpEvent = new KeyboardEvent('keyup', {key: char});\n        element.dispatchEvent(keyUpEvent);\n    }\n\n    let changeEvent = new Event('change', {bubbles: true});\n    element.dispatchEvent(changeEvent);\n}\n\n// Example usage\nlet inputElement1 = document.querySelector('[aria-label=\"First Name\"]');\nlet inputElement2 = document.querySelector('[aria-label=\"Last Name\"]');\nlet inputElement3= document.querySelector('[aria-label=\"Email\"]');\nsimulateTyping(inputElement1, 'Jane');\nsimulateTyping(inputElement2, 'Doe');\nsimulateTyping(inputElement3, 'user@example.com');\n\nreturn {\"First name\": \"Jane\", \"Last name\": \"Doe\", \"email\": \"user@example.com\"};"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "For example, in the code snippet provided",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "return {\"First name\": \"Aman\", \"Last name\": \"Chopra\", \"email\": \"amanc@lambdatest.com\"};"
+        "text": "return {\"First name\": \"Jane\", \"Last name\": \"Doe\", \"email\": \"user@example.com\"};"
       }
     ],
     "dateModified": "2026-09-09T19:16:50+05:30"
@@ -181,11 +181,11 @@ function simulateTyping(element, text) {
 let inputElement1 = document.querySelector('[aria-label="First Name"]');
 let inputElement2 = document.querySelector('[aria-label="Last Name"]');
 let inputElement3= document.querySelector('[aria-label="Email"]');
-simulateTyping(inputElement1, 'Aman');
-simulateTyping(inputElement2, 'Chopra');
-simulateTyping(inputElement3, 'amanc@lambdatest.com');
+simulateTyping(inputElement1, 'Jane');
+simulateTyping(inputElement2, 'Doe');
+simulateTyping(inputElement3, 'user@example.com');
 
-return {"First name": "Aman", "Last name": "Chopra", "email": "amanc@lambdatest.com"};
+return {"First name": "Jane", "Last name": "Doe", "email": "user@example.com"};
 ```
 
 The provided code snippet simulates typing into text fields programmatically by dispatching key-related events such as keydown, input, keyup, and change. It mimics real user interaction by typing each character into the field and updating its value accordingly. The example provided fills in the first name, last name, and email fields with specific values and returns them in an object format.
@@ -201,7 +201,7 @@ For example, in the code snippet provided:
 <VerifiedTag value="Verified" />
 
 ```javascript
-return {"First name": "Aman", "Last name": "Chopra", "email": "amanc@lambdatest.com"};
+return {"First name": "Jane", "Last name": "Doe", "email": "user@example.com"};
 ```
 
 The returned object with the keys `First name`, `Last name`, and `email` will be stored in a variable. You can reference this variable later in your test to validate or reuse the values.
