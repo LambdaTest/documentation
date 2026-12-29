@@ -112,11 +112,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 1,
           "name": "Step 1 : Uploading the files on TestMu AI Cloud",
-<<<<<<< HEAD
           "text": "You can use the following curl command to upload any file media and non-media from your system to the TestMu AI cloud. {curl --user \"${YOURLAMBDATESTUSERNAME()}:${YOURLAMBDATESTACCESSKEY()}\" -X POST \"https://api.lambdatest.com/mfs/v1.0/media/upload\" -F \"media_file=@/Users/macuser/Downloads/image.jpeg\" -F \"type=image\" -F \"custom_id=SampleImage\" } Request Parameters media_file: This parameter denotes the media file to be uploaded from your local. type: This parameter denotes file type out of image,video and doc. custom_id: This parameter specifies a custom identifier for the media file. Below is a sample response demonstrating the return of the media_url parameter value: You can also utilize TestMu AI's user-friendly UI to upload the files on TestMu AI cloud and get the media_url using the upload button located at the top of the automation dashboard.",
-=======
-          "text": "You can use the following curl command to upload any file media and non-media from your system to the TestMu AI cloud. {curl --user \"${YOURLAMBDATESTUSERNAME()}:${YOURLAMBDATESTACCESSKEY()}\" -X POST \"https://api.lambdatest.com/mfs/v1.0/media/upload\" -F \"media_file=@\"/Users/macuser/Downloads/image.jpeg\"\" -F \"type=image\" -F \"custom_id=SampleImage\" } Request Parameters media_file: This parameter denotes the media file to be uploaded from your local. type: This parameter denotes file type out of image,video and doc. custom_id: This parameter specifies a custom identifier for the media file. Below is a sample response demonstrating the return of the media_url parameter value: You can also utilize TestMu AI's user-friendly UI to upload the files on TestMu AI cloud and get the media_url using the upload button located at the top of the automation dashboard.",
->>>>>>> origin/testmuCom
           "url": "https://www.testmuai.com/support/docs/uploadMedia/#step-1--uploading-the-files-on-testmu-ai-cloud"
         },
         {

@@ -109,11 +109,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 1,
           "name": "Step 1: Upload video to TestMu AI",
-<<<<<<< HEAD
           "text": "You can use the following curl command to upload any video of your choice to the TestMu AI cloud. Please note that we support only MP4 format is only supported and the video can be 50 MB or less. {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" -X POST \"https://api.lambdatest.com/mfs/v1.0/media/upload\" -F \"media_file=@/Users/macuser/Downloads/video.mp4\" -F \"type=video\" -F \"custom_id=SampleVideo\"} Response of above cURL will be a JSON object containing the media_url of the format - lt://MEDIA123456789123456789 as shown below.",
-=======
-          "text": "You can use the following curl command to upload any video of your choice to the TestMu AI cloud. Please note that we support only MP4 format is only supported and the video can be 50 MB or less. {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" -X POST \"https://api.lambdatest.com/mfs/v1.0/media/upload\" -F \"media_file=@\"/Users/macuser/Downloads/video.mp4\"\" -F \"type=\"video\"\" -F \"custom_id=\"SampleVideo\"\"} Response of above cURL will be a JSON object containing the media_url of the format - lt://MEDIA123456789123456789 as shown below.",
->>>>>>> origin/testmuCom
           "url": "https://www.testmuai.com/support/docs/video-injection/#step-1-upload-video-to-testmu-ai"
         },
         {
