@@ -21,35 +21,37 @@ To switch to JavaScript execution mode, type the forward slash `/` or click on t
 ### Step 3: Write or Paste Your JavaScript Code
 Now, you can write or paste your custom JavaScript code snippet directly into the text field. A sample JavaScript code:
 
+
+
 ```javascript
 function simulateTyping(element, text) {
-element.value = '';  // Clear any existing value
+    element.value = '';  // Clear any existing value
 
-for (let i = 0; i < text.length; i++) {
-let char = text[i];
-let keyDownEvent = new KeyboardEvent('keydown', {key: char});
-element.dispatchEvent(keyDownEvent);
-element.value += char;
+    for (let i = 0; i < text.length; i++) {
+        let char = text[i];
+        let keyDownEvent = new KeyboardEvent('keydown', {key: char});
+        element.dispatchEvent(keyDownEvent);
+        element.value += char;
 
-let inputEvent = new Event('input', {bubbles: true});
-element.dispatchEvent(inputEvent);
-let keyUpEvent = new KeyboardEvent('keyup', {key: char});
-element.dispatchEvent(keyUpEvent);
-}
+        let inputEvent = new Event('input', {bubbles: true});
+        element.dispatchEvent(inputEvent);
+        let keyUpEvent = new KeyboardEvent('keyup', {key: char});
+        element.dispatchEvent(keyUpEvent);
+    }
 
-let changeEvent = new Event('change', {bubbles: true});
-element.dispatchEvent(changeEvent);
+    let changeEvent = new Event('change', {bubbles: true});
+    element.dispatchEvent(changeEvent);
 }
 
 // Example usage
 let inputElement1 = document.querySelector('[aria-label="First Name"]');
 let inputElement2 = document.querySelector('[aria-label="Last Name"]');
 let inputElement3= document.querySelector('[aria-label="Email"]');
-simulateTyping(inputElement1, 'Aman');
-simulateTyping(inputElement2, 'Chopra');
-simulateTyping(inputElement3, 'amanc@lambdatest.com');
+simulateTyping(inputElement1, 'Jane');
+simulateTyping(inputElement2, 'Doe');
+simulateTyping(inputElement3, 'user@example.com');
 
-return {"First name": "Aman", "Last name": "Chopra", "email": "amanc@lambdatest.com"};
+return {"First name": "Jane", "Last name": "Doe", "email": "user@example.com"};
 ```
 
 The provided code snippet simulates typing into text fields programmatically by dispatching key-related events such as keydown, input, keyup, and change. It mimics real user interaction by typing each character into the field and updating its value accordingly. The example provided fills in the first name, last name, and email fields with specific values and returns them in an object format.
@@ -62,8 +64,10 @@ If your JavaScript snippet contains return values, KaneAI will automatically sav
 
 For example, in the code snippet provided:
 
+
+
 ```javascript
-return {"First name": "Aman", "Last name": "Chopra", "email": "amanc@lambdatest.com"};
+return {"First name": "Jane", "Last name": "Doe", "email": "user@example.com"};
 ```
 
 The returned object with the keys `First name`, `Last name`, and `email` will be stored in a variable. You can reference this variable later in your test to validate or reuse the values.
