@@ -146,7 +146,7 @@ AI Root Cause Analysis (AI RCA) in <BrandName /> Analytics uses advanced AI-powe
 - **Error timelines** - chronological sequence of events leading to failures
 - **Trend analysis** - identifies recurring patterns across test executions
 
-<img loading="lazy" src={require('../assets/images/analytics/test-intelligence-ai-test-rca-output.webp').default} alt="RCA Output" width="800" height="400" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/analytics/test-intelligence-ai-test-rca-output.webp').default} alt="RCA panel showing the failure category, error trends, event timeline, how to fix it, and the Copy RCA button" width="960" height="1168" className="doc_img"/>
 
 ## Prerequisites for AI RCA
 
@@ -218,17 +218,17 @@ The Insights dashboard provides aggregated RCA analytics and trend analysis acro
 
 When you generate or view an RCA, a detailed analysis panel opens with the following components:
 
-<img loading="lazy" src={require('../assets/images/analytics/test-intelligence-ai-test-rca-output.webp').default} alt="RCA Output" width="800" height="400" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/analytics/test-intelligence-ai-test-rca-output.webp').default} alt="RCA panel showing the failure category, error trends, event timeline, how to fix it, and the Copy RCA button" width="960" height="1168" className="doc_img"/>
 
 ### Error Classification
 
-At the top of the RCA panel, you'll see:
+At the top of the RCA panel, you'll see the test name. When you open the RCA from a list of failed tests, use the arrows next to it to move to the previous or next test. Below it, you'll see:
 
 - **Failure Category**: The type of failure (e.g., `App Bug`, `Product Bug`)
 - **Root Cause Type**: The specific error category (e.g., `JavaScriptError`, `Backend Contract Violation`)
 - **Error Summary**: A one-line description of the error with file location
-- **Error Trends (Test)**: Shows how often this specific test has failed recently
-- **Error Trends (Global)**: Shows the error pattern across all tests over time
+- **Error Trends (Test)**: Shows the status of this test in its last 10 runs, and highlights the runs that failed for the same reason
+- **Error Trends (Global)**: Shows how many times this failure type occurred across all tests in the last 10 days. It appears when you expand **Detailed Analysis**.
 
 ### Detailed Analysis
 
@@ -268,9 +268,9 @@ Click **Copy RCA** at the bottom of the RCA panel to copy the analysis as plain 
 - **Timeline**: every event, tagged **Root cause** or **Effect**, with its logs under it
 - **How to fix**: each issue with its suggested fix
 
-<img loading="lazy" src={require('../assets/images/analytics/test-intelligence-ai-rca-copy-rca.webp').default} alt="RCA panel with the Copy RCA button next to Suggest Improvements and Retry analysis in the footer" width="960" height="1100" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/analytics/test-intelligence-ai-rca-copy-rca.webp').default} alt="Bottom of the RCA panel with the Suggest Improvements, Retry analysis, and Copy RCA buttons" width="960" height="444" className="doc_img"/>
 
-Example of copied text for the RCA shown above:
+Example of copied text for the RCA shown in [Understanding RCA Output](#understanding-rca-output):
 
 ```text
 RCA: Checkout flow
@@ -306,12 +306,14 @@ Copy RCA is available in the RCA panel on Insights, HyperExecute, Web Automation
 
 ### Provide Feedback
 
-Help improve RCA accuracy using the feedback options at the bottom:
+Help improve RCA accuracy using the options at the bottom of the panel:
 - **Thumbs up/down**: Rate if the analysis was helpful
 - **Suggest Improvements**: Click to open a feedback form where you can:
   - Adjust the failure category and root cause classification
   - Provide a custom root cause if the AI classification was incorrect
   - Add additional context or feedback
+- **Retry analysis**: Run the analysis again for this test
+- **Copy RCA**: Copy the analysis as text. See [Copy the RCA](#copy-the-rca).
 
 
 ## Configure Automatic RCA
