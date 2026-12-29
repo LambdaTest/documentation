@@ -333,7 +333,7 @@ KaneAI generates code for a test saved as **Ready**, where every step has run an
 
 ## Step 4: Run Your KaneAI Tests
 
-Momentic runs web tests on Chromium, Google Chrome or Chrome for Testing, and mobile tests on emulators and simulators. <!-- Source: https://momentic.ai/docs/quickstart/web, checked 2026-10-16 --> <!-- Source: https://momentic.ai/docs/quickstart/android, checked 2026-10-16 --> <!-- Source: https://momentic.ai/docs/quickstart/ios, checked 2026-10-16 --> On <BrandName />, KaneAI test runs execute on HyperExecute against the configurations you choose.
+Momentic runs web tests on Chromium, Google Chrome or Chrome for Testing, and mobile tests on emulators and simulators; real iOS and Android devices need its Enterprise plan. <!-- Source: https://momentic.ai/docs/quickstart/web, checked 2026-10-16 --> <!-- Source: https://momentic.ai/docs/quickstart/android, checked 2026-10-16 --> <!-- Source: https://momentic.ai/docs/quickstart/ios, checked 2026-10-16 --> <!-- Source: https://momentic.ai/docs/platforms/ios/real-devices and https://momentic.ai/docs/platforms/android/real-devices, checked 2026-12-29 --> On <BrandName />, KaneAI test runs execute on HyperExecute against the configurations you choose.
 
 ### Create a Test Run on HyperExecute
 
