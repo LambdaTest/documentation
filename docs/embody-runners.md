@@ -30,7 +30,7 @@ To run a GitHub Actions job on TestMu Embody Runners, connect the TestMu AI Clou
 
 - A private repository that belongs to a GitHub organization. Public and personal-account repositories are not served.
 - An owner of that organization, to approve the app.
-- A TestMu AI account with credits. Every plan includes runners, the Free plan too.
+- A TestMu AI account with credits. Every plan includes runners. The Free plan runs only `embody-2vcpu-ubuntu-2404`, for up to 30 minutes a job and 10 hours of runner time in total.
 
 ## Step 1: Connect GitHub
 
@@ -107,13 +107,13 @@ To confirm the job ran on TestMu Embody, open its log and expand **Set up job**.
 
 Open **Runners** in the TestMu Embody dashboard. The page, headed **Jobs**, lists each job with its status, repository, branch, run time and credits used.
 
-<img loading="lazy" src={require('../assets/images/embody-runners/embody-runners-jobs-list.webp').default} alt="Jobs page with two passed build jobs, monthly minutes and credits, and a 12 hour summary" width="1167" height="388" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/embody-runners/embody-runners-jobs-list.webp').default} alt="Jobs page with passed and waiting jobs, the month's minutes and credits, and a 12 hour summary" width="1687" height="1034" className="doc_img"/>
 
-Select a job to see how long it ran, how long it waited for a machine and the credits it used.
+Select a job to see how long it ran, how long it waited for a machine, the credits it used and the runner it ran on. The **Metrics** tab charts CPU, memory, disk and network.
 
-<img loading="lazy" src={require('../assets/images/embody-runners/embody-runners-job-summary.webp').default} alt="Passed build job with a 2 second run time, a 4 second wait and 0.2 credits" width="801" height="204" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/embody-runners/embody-runners-job-summary.webp').default} alt="Passed job with run time, wait time, credits, branch, runner label and CPU, memory, disk and network charts" width="1687" height="1084" className="doc_img"/>
 
-The **Logs** tab lets you search and download the log. **Metrics** and **Steps** show the rest.
+The **Logs** tab lets you search and download the log, and the **Steps** tab lists each step.
 
 <img loading="lazy" src={require('../assets/images/embody-runners/embody-runners-job-logs.webp').default} alt="Logs tab of a job with a search box, a Download button and the runner log" width="801" height="359" className="doc_img"/>
 
@@ -137,7 +137,7 @@ Instead of steps 4 and 5, you can edit the workflow yourself. Do steps 1 to 3 fi
        - run: npm ci && npm test
 ```
 
-The label above is for a 2 vCPU Ubuntu x64 runner. For any other machine, use the **Or change one job by hand** panel on the **Embody runners** tab: pick the machine and select **Copy**.
+The label above is for a 2 vCPU Ubuntu x64 runner, the only one on the Free plan. On a paid plan, for any other machine, use the **Or change one job by hand** panel on the **Embody runners** tab: pick the machine and select **Copy**.
 
 ## Runner Rates
 
@@ -172,6 +172,9 @@ Windows runners and static IPs are not offered.
 | Price a month, billed annually | $0 | $7 | $39 | $119 | Custom |
 | Credits | 500, given once | 1,000 a month | 5,500 a month | 20,000 a month | By contract |
 | Parallel runner jobs | 1 | 5 | 30 | 100 | More than 100 |
+| Runner labels | `embody-2vcpu-ubuntu-2404` only | All | All | All | All |
+| Longest job | 30 minutes | 6 hours | 6 hours | 6 hours | 6 hours |
+| Runner time | 10 hours in total | As credits allow | As credits allow | As credits allow | As credits allow |
 | Free Actions cache per repo a week | 5 GB | 10 GB | 25 GB | 25 GB | 25 GB, or by contract |
 | Sticky disks and Docker layer caching | No | Yes | Yes | Yes | By contract |
 | Network speed | 100 Mbps | 100 Mbps | 1 Gbps | No restriction | No restriction |
