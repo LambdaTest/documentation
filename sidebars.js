@@ -1035,7 +1035,6 @@ module.exports = {
           { type: "doc", label: "Overview", id: "embody-overview" },
           { type: "doc", label: "Quick Start", id: "embody-quickstart" },
           { type: "doc", label: "Cloud Chrome", id: "embody-cloud-browser" },
-          { type: "doc", label: "Runners Quick Start", id: "embody-runners-quickstart" },
         ],
       },
       {
@@ -1089,7 +1088,8 @@ module.exports = {
         className: "menu-bold",
         collapsed: true,
         items: [
-          { type: "doc", label: "How Runners Work", id: "embody-runners" },
+          { type: "doc", label: "GitHub Actions Runners", id: "embody-runners" },
+          { type: "doc", label: "How Runners Work", id: "embody-runners-overview" },
           { type: "doc", label: "Labels and Sizes", id: "embody-runner-labels" },
           { type: "doc", label: "Migrate and Roll Back", id: "embody-runner-migrate" },
           { type: "doc", label: "Images and Software", id: "embody-runner-images" },

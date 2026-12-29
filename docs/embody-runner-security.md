@@ -32,13 +32,7 @@ Every runner job runs in its own virtual machine, which is deleted after the job
 
 ---
 
-:::warning
-**Connect private repositories first.** On a public repository, anyone can fork it and open a pull request. If the workflow in that pull request uses your runner label, it runs on your runner and spends your credits. GitHub gives the same warning for every self-hosted runner.
-:::
-
-- Choose only private repositories when you install the GitHub App.
-- If a public repository must use runners, set GitHub's Actions setting to require approval before workflows from outside contributors run.
-- Never give a job on a public repository secrets it does not need.
+Runners serve private repositories that belong to a GitHub organization. Public and personal-account repositories are not served.
 
 ## The GitHub App
 

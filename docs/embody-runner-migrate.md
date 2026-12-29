@@ -18,7 +18,7 @@ canonical: https://www.testmuai.com/support/docs/embody-runner-migrate/
 
 To migrate to TestMu Embody runners, move one job first, compare it, then move the rest. Keep a one-line way back.
 
-This guide covers moves from GitHub-hosted runners, your own runners and Blacksmith. Do the [Runners Quick Start](/support/docs/embody-runners-quickstart/) once first.
+This guide covers moves from GitHub-hosted runners, your own runners and Blacksmith. Do the [GitHub Actions Runners](/support/docs/embody-runners/) once first.
 
 ## Plan the Move
 

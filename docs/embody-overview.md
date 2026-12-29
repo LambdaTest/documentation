@@ -33,7 +33,7 @@ TestMu Embody has three parts on one account and one credit balance.
 
 - [**A machine for your agent**](/support/docs/embody-quickstart/): Real iPhones and Android phones, an Android emulator, the iOS Simulator, Macs and Linux desktops. Your agent leases one, drives it, and releases it.
 - [**A Chrome for your script**](/support/docs/embody-cloud-browser/): Cloud Chrome on Linux or macOS over one WebSocket, with no lease. Playwright and Puppeteer connect to it as they are.
-- [**A machine for your CI job**](/support/docs/embody-runners-quickstart/): GitHub Actions runners on Ubuntu x64, Ubuntu ARM and macOS. Change one `runs-on` line and the job runs on TestMu Embody.
+- [**A machine for your CI job**](/support/docs/embody-runners/): GitHub Actions runners on Ubuntu x64, Ubuntu ARM and macOS. Change one `runs-on` line and the job runs on TestMu Embody.
 
 ## Which One Do I Need?
 
@@ -44,7 +44,7 @@ TestMu Embody has three parts on one account and one credit balance.
 | Let a coding agent open your app on a phone and check its own change | Sandbox: real phone, emulator or simulator | [Sandbox quickstart](/support/docs/embody-quickstart/) |
 | Give an agent a Mac or Linux desktop with a shell | Sandbox: `macos-…` or `ubuntu` | [Pick a machine](/support/docs/embody-choosing-a-machine/) |
 | Run a Playwright or Puppeteer script in a remote browser | Browser: cloud Chrome | [Cloud Chrome](/support/docs/embody-cloud-browser/) |
-| Make GitHub Actions jobs cheaper without changing the workflow | Runners | [Runner quickstart](/support/docs/embody-runners-quickstart/) |
+| Make GitHub Actions jobs cheaper without changing the workflow | Runners | [Runners setup guide](/support/docs/embody-runners/) |
 | Build and test an iOS app in CI on a Mac | Runners: macOS | [Runner labels](/support/docs/embody-runner-labels/) |
 | Lease a real phone from inside a CI job | Both: a runner for the job, the SDK for the phone | [SDK](/support/docs/embody-sdk/) |
 | Have an agent find out why a CI job failed | Both: runner tools in the MCP server | [MCP tools](/support/docs/embody-tools/) |

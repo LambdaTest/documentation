@@ -229,4 +229,4 @@ The job uses runner credits and the phone uses sandbox credits, from the same ba
 
 - [Setup CLI](/support/docs/embody-setup-cli/)
 - [REST API](/support/docs/embody-rest-api/)
-- [Runners Quick Start](/support/docs/embody-runners-quickstart/)
+- [GitHub Actions Runners](/support/docs/embody-runners/)

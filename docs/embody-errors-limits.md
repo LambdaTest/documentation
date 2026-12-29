@@ -251,7 +251,7 @@ Cloud Chrome refusals are HTTP statuses at connect. See [Cloud Chrome](/support/
 | Limit | Value |
 | --- | --- |
 | Jobs at once | 1, 5, 30 or 100 by plan. Extra jobs wait |
-| Sizes | Ubuntu 2 to 32 vCPU. macOS M4 6 vCPU, M6 10 vCPU. The Free plan: Ubuntu x64 2 vCPU only |
+| Sizes | Ubuntu 2 to 32 vCPU. macOS M4 6 vCPU, M6 8 vCPU. The Free plan: Ubuntu x64 2 vCPU only |
 | Labels in `runs-on` | One: ours, alone |
 | Sticky disks in one job | 5 |
 | Unused sticky disk | Deleted after 7 days |

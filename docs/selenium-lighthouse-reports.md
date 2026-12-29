@@ -213,7 +213,7 @@ Follow the below steps to view the **Lighthouse performance metrics** on TestMu 
 
 <img loading="lazy" src={require('../assets/images/uploads/lighthouse_3.webp').default} alt="Image"  width="1921" height="776" className="doc_img"/>
 
-**4.**  You can see the Lighthouse performance metrics on your screen for the website under test. For example, in the below image, the website under test is [https://lambdatest.github.io/sample-todo-app/](https://lambdatest.github.io/sample-todo-app/), which we used for our demo. 
+**4.**  You can see the Lighthouse performance metrics on your screen for the website under test. For example, in the below image, the website under test is `https://lambdatest.github.io/sample-todo-app/`, which we used for our demo. 
 
 <img loading="lazy" src={require('../assets/images/uploads/lighthouse_4.webp').default} alt="Image"  width="1921" height="864" className="doc_img"/>
 
