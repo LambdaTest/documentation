@@ -49,10 +49,10 @@ structuredData:
           "@type": "Answer"
           text: "Kane CLI is free to install and its runs use KaneAI credits. New accounts can claim 10,000 Kane CLI credits, valid for 7 days. See the pricing page for current plans."
       - "@type": "Question"
-        name: "Does every run call an LLM?"
+        name: "Does every run need the agent to work out the steps?"
         acceptedAnswer:
           "@type": "Answer"
-          text: "No. The first run of a saved test works out each step. Later runs replay unchanged steps from the recording with no LLM call. A step is authored again when its text or an earlier step changed, or when the page no longer matches. See Replay and Cascade Rule."
+          text: "No. The first run of a saved test works out each step. Later runs replay unchanged steps from the recording, for few credits or none. A step is authored again when its text or an earlier step changed, or when the page no longer matches. See Replay and Cascade Rule."
       - "@type": "Question"
         name: "Can Claude Code sign in to Kane CLI by itself?"
         acceptedAnswer:
@@ -79,7 +79,7 @@ Kane CLI is a command-line testing agent from TestMu AI. It takes a plain-Englis
 |---|---|
 | A separate tool Claude Code calls from the terminal | A Claude Code feature or an MCP server |
 | A verifier: it checks a result you state against the running app | A browser-control tool for general browsing or scraping |
-| Repeatable: a saved test replays unchanged steps from a recording with no LLM call | A replacement for unit tests or for a Playwright suite you already have |
+| Repeatable: a saved test replays unchanged steps from a recording, for few credits or none | A replacement for unit tests or for a Playwright suite you already have |
 | A TestMu AI product that uses KaneAI credits | Unmetered. Every run, local runs included, uses credits |
 
 ## Prerequisites
@@ -237,7 +237,7 @@ The recorded walkthrough, on a Next.js app with Supabase email-OTP login, covers
 4. **Reconcile the two passes.** The front-end wiring was correct, and the failure sits at the config layer. Neither pass alone gets you there.
 5. **Author test cases from the real page.** With the skill loaded, `kane-cli generate` against the checkout flow returns 3 scenarios and 9 test cases, each tagged Positive, Negative or Edge with a priority.
 6. **Save and commit the ones worth keeping.** `kane-cli generate --save --req <id>` writes them as runnable `_test.md` files, and `--refine --req <id>` adjusts coverage before saving.
-7. **Replay the suite and let the agent maintain it.** `kane-cli testmd run .testmuai/tests/kanecli-demo_test.md --agent` replays cached steps with no LLM cost. When a button is renamed, the cached locator fails, Claude calls it an app change rather than a bug, and edits that one step so it re-authors on the next run. See [Test.md](https://www.testmuai.com/docs/kane-cli-testmd).
+7. **Replay the suite and let the agent maintain it.** `kane-cli testmd run .testmuai/tests/kanecli-demo_test.md --agent` replays the recorded steps for few credits or none. When a button is renamed, the cached locator fails, Claude calls it an app change rather than a bug, and edits that one step so it re-authors on the next run. See [Test.md](https://www.testmuai.com/docs/kane-cli-testmd).
 8. **Finish on a verdict you can act on.** The final session reports Passed in 18 steps and 127.2s, with an assertions table and a link into the KaneAI dashboard.
 
 ## Run the same check in CI
@@ -290,9 +290,9 @@ No. Kane CLI is a command-line tool. Claude Code runs it as a shell command, so 
 
 Kane CLI is free to install and its runs use KaneAI credits. New accounts can claim 10,000 Kane CLI credits, valid for 7 days. See the [pricing page](https://www.testmuai.com/pricing/) for current plans.
 
-**Does every run call an LLM?**
+**Does every run need the agent to work out the steps?**
 
-No. The first run of a saved test works out each step. Later runs replay unchanged steps from the recording with no LLM call. A step is authored again when its text or an earlier step changed, or when the page no longer matches. See [Replay and Cascade Rule](https://www.testmuai.com/docs/kane-cli-testmd#replay-and-cascade-rule).
+No. The first run of a saved test works out each step. Later runs replay unchanged steps from the recording, for few credits or none. A step is authored again when its text or an earlier step changed, or when the page no longer matches. See [Replay and Cascade Rule](https://www.testmuai.com/docs/kane-cli-testmd#replay-and-cascade-rule).
 
 **Can Claude Code sign in to Kane CLI by itself?**
 

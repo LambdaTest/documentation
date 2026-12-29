@@ -263,7 +263,7 @@ An ad-hoc verification disappears when the conversation ends. This use case prom
 1. Ask your agent to keep the run, for example *"That checkout verification was good, save it as a test."*
 2. The agent re-runs the objective with the `--name` flag, for example `--name checkout-flow`, which writes a `_test.md` file to `.testmuai/tests/`.
 3. It moves the file into your repo, typically under `tests/`, and commits it alongside its `output-<stem>/` recording directory, which is commit-safe by design.
-4. From then on the test replays from its recording: no AI agent, no LLM cost, and much faster execution, as long as the step text and config stay the same.
+4. From then on the test replays from its recording, much faster and for few credits or none, as long as the step text and config stay the same.
 5. Ask the agent to run the suite whenever you need it, for example `kane-cli testmd run ./tests/checkout_test.md --agent --headless`.
 6. When a flow changes, ask the agent to edit only the affected step. Editing step N re-authors step N and every step after it, so a targeted edit keeps re-authoring cheap.
 

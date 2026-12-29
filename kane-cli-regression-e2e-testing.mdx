@@ -64,10 +64,10 @@ An end-to-end flow written in natural language is only a regression test once it
 
 2. Run it once with `kane-cli testmd run tests/checkout_test.md --agent`. Kane CLI authors each step and writes the recording to `output-checkout/`.
 3. Commit the `_test.md` file and its `output-checkout/` folder, which is safe to commit.
-4. Run it again on every build. Steps replay from the recording, which is faster and does not call the model, as long as the step text and config stay the same.
+4. Run it again on every build. Steps replay from the recording, much faster and for few credits or none, as long as the step text and config stay the same.
 5. List what is committed and what has a recording with `kane-cli testmd list`.
 
-See [Test.md](https://www.testmuai.com/docs/kane-cli-testmd) for the file format and [Running test.md files](https://www.testmuai.com/docs/kane-cli-testmd-running) for replay versus author.
+See [Test.md](https://www.testmuai.com/docs/kane-cli-testmd) for the file format and [Running test.md files](https://www.testmuai.com/docs/kane-cli-testmd-running) for replay versus author. [How Authoring, Replay and Heal Work](https://www.testmuai.com/docs/kane-cli-how-it-works) says what to expect from each.
 
 ## Recover when the UI changes
 
@@ -79,7 +79,7 @@ Renaming a button breaks every recorded locator that points at it. In this recor
 
 1. Make the UI change, for example rename **Continue** to **Next step** in your page component.
 2. Run the committed test as usual with `kane-cli testmd run tests/open-account_test.md --agent`.
-3. The replay of the changed step fails. Adaptive healing is on by default, so Kane CLI retries smaller replay windows and then re-authors the affected steps against the current page.
+3. The replay of the changed step fails. Adaptive healing is on by default, so the agent confirms that it is the same button under a new name, and writes the step, and the ones after it, again on the current page.
 4. The run passes on the new UI, and the refreshed recording replaces the old one. Commit the updated `output-<stem>/` folder so CI replays the new recording.
 5. If you would rather a replay failure stop the run, pass `--no-adaptive-heal`.
 

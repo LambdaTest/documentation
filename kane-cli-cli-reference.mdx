@@ -156,13 +156,13 @@ kane-cli testmd run <path> [options]
 | `--on-lock-conflict <mode>` | Policy when another user holds the lock: `readonly`, `fail`, or `wait` | None |
 | `--push` | Always commit at the end of the run | Off |
 | `--no-adaptive-heal` | Turn off adaptive healing after a replay failure | Healing enabled |
-| `--var-env <name>` | *(0.11.0)* The environment that fills `{{environment.name}}` and `{{secrets.env.name}}`. See [Environments](https://www.testmuai.com/docs/kane-cli-test-data#environments) | The file's `var_env:`, then the saved default |
+| `--var-env <name>` | *(0.11.0)* The environment that fills `{{environment.name}}` and `{{secrets.env.name}}`. See [Environments](https://www.testmuai.com/docs/kane-cli-test-data#environments) | The file's `var_env:`, then `ENVIRONMENT_ID` *(0.11.1)*, then the saved default |
 | `--geolocation <code>` | *(0.11.0)* Real devices: send traffic through a country or city, such as `DE` or `US/AL`. See [Running from another country](https://www.testmuai.com/docs/kane-cli-remote-execution#running-from-another-country) | None |
 | `--override-start-url <url>` | Open this address instead of the start URL the test recorded, for example a preview build. Later navigations and URL checks are not rewritten | None |
 | `--policy <file>` / `--policy-id <id>` | Judge the test's evidence pack against a [policy](https://www.testmuai.com/docs/kane-cli-policies). Repeatable | None |
 | `--author` | Re-author all authorable steps in place, keeping the test's existing identity, and commit a new version. Steps marked replay-only still replay | Off |
 
-Adaptive healing is on by default. After a replay failure, the runner tries up to three smaller and smaller replay windows, then fully re-authors the authorable steps. The `--retry` and `--retry-count` flags are accepted but have no effect: they only print a notice. Adaptive healing handles failed replays.
+Adaptive healing is on by default: see [How Authoring, Replay and Heal Work](https://www.testmuai.com/docs/kane-cli-how-it-works). The `--retry` and `--retry-count` flags are accepted but have no effect: they only print a notice. Adaptive healing handles failed replays.
 
 Before any step runs, kane-cli checks every `{{name}}` used by the authored steps. A name with no value prints a warning and the run continues. Replayed steps are not checked. Under `--agent`, wait for both the `test_md_done` event and the process exit.
 
@@ -223,8 +223,8 @@ Each path you pass must be a `_test.md` file. To select a directory of tests, us
 | `--remote [backend]` | Dispatch the suite to the cloud grid instead of local Chrome or local devices (default backend: `hyper`). Needs `kane-cli plugin install remote-execution`. See [Remote Runs](https://www.testmuai.com/docs/kane-cli-remote-execution) | Off |
 | `--device-name <name>` | Device for the suite's mobile members: as `kane-cli devices list` prints it locally, or a grid catalog device with `--remote` | Member's `device_name:` |
 | `--os-version <version>` | OS version for the mobile members (`14`, `17.5`). On its own, it matches any device on that version | Member's `os_version:` |
-| `--dataset-id <id>` / `--dataset-row <_id>` | The dataset row that fills every member's `${column}` parameters. Overrides each file's `dataset:` | Each file's `dataset:` |
-| `--var-env <name>` | *(0.11.0)* The environment for every member. See [Environments](https://www.testmuai.com/docs/kane-cli-test-data#environments) | Each file's `var_env:`, then the saved default |
+| `--dataset-id <id>` / `--dataset-row <_id>` | The dataset row that fills every member's `${column}` parameters. Overrides each file's `dataset:` | Each file's `dataset:`, then each test's default dataset *(0.11.1)* |
+| `--var-env <name>` | *(0.11.0)* The environment for every member. See [Environments](https://www.testmuai.com/docs/kane-cli-test-data#environments) | Each file's `var_env:`, then `ENVIRONMENT_ID` *(0.11.1)*, then the saved default |
 | `--geolocation <code>` | *(0.11.0)* Send traffic through a country or city: real devices anywhere, web members with `--remote`. See [Running from another country](https://www.testmuai.com/docs/kane-cli-remote-execution#running-from-another-country) | Off |
 | `--override-start-url <url>` | Every member opens this address instead of the start URL it recorded | None |
 | `--private-device` / `--udid <udid>` | Real-device members run on your organization's [private devices](https://www.testmuai.com/docs/kane-cli-mobile-real-device#private-devices) | Public devices |

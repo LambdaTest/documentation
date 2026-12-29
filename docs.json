@@ -66,6 +66,7 @@
                 "pages": [
                   "kane-cli-modes",
                   "kane-cli-fullscreen",
+                  "kane-cli-how-it-works",
                   "kane-cli-writing-objectives",
                   "kane-cli-api-calls",
                   "kane-cli-javascript-steps",

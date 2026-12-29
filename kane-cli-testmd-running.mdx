@@ -76,8 +76,8 @@ The main flags for `kane-cli testmd run`. For the full list in your installed ve
 | `--author` | flag | off | Re-author all authorable steps; steps marked replay-only still replay. |
 | `--bug-detection <mode>` | `off` \| `stop` \| `continue` | config value (`off`) | Detect product bugs while authoring: `stop` halts the run on a confirmed bug; `continue` records it and keeps going. Overrides `config set-bug-detection`. Applies to authoring steps only; replay failures are always investigated. See [Configuration](https://www.testmuai.com/docs/kane-cli-configuration#bug-detection). |
 | `--assertion-mode <mode>` | `dom` \| `visual` | config value (`dom`) | How assertions are checked: `dom` (DOM-based extraction and assertions, vision fallback) or `visual` (vision model only). Overrides `config set-assertion-mode`. |
-| `--var-env <name>` | string | the file's `var_env:`, then the saved default | *(0.11.0)* The environment that fills `{{environment.name}}` and `{{secrets.env.name}}`, such as `staging`. See [Environments](https://www.testmuai.com/docs/kane-cli-test-data#environments). |
-| `--dataset-id <id>` / `--dataset-row <_id>` | string | frontmatter `dataset:` | The Test Manager dataset row that fills the test's `${column}` parameters. See [Dataset rows](https://www.testmuai.com/docs/kane-cli-variables-and-context#dataset-rows). |
+| `--var-env <name>` | string | the file's `var_env:`, then `ENVIRONMENT_ID` *(0.11.1)*, then the saved default | *(0.11.0)* The environment that fills `{{environment.name}}` and `{{secrets.env.name}}`, such as `staging`. See [Environments](https://www.testmuai.com/docs/kane-cli-test-data#environments). |
+| `--dataset-id <id>` / `--dataset-row <_id>` | string | frontmatter `dataset:`, then the test's default dataset *(0.11.1)* | The Test Manager dataset row that fills the test's `${column}` parameters. See [Dataset rows](https://www.testmuai.com/docs/kane-cli-variables-and-context#dataset-rows). |
 | `--override-start-url <url>` | string | none | Open this address instead of the start URL the test recorded, for example a preview build. Later navigations and URL checks are not rewritten. |
 | `--assertion-failure-mode <mode>` | `stop` \| `continue` | config value (`stop`) | What a failed assertion does while authoring. `continue` marks it failed and runs the later steps; the test still ends failed. Replay always stops. |
 | `--policy <file>` / `--policy-id <id>` | path / id, repeatable | none | Judge the test's sealed evidence pack against a [policy](https://www.testmuai.com/docs/kane-cli-policies). A bad policy stops the run with exit `2`; a failing verdict turns a passing run into exit `1`. |
@@ -120,7 +120,7 @@ Each step runs in its own runner process, but all steps share one browser, so co
 
 ## Replay vs author
 
-The first time you run a `_test.md`, every step is **authored**: the agent works out how to satisfy the objective and a recording is saved next to the test. From 0.11.0, an authored step also fails when the run didn't do what the step says: see [What a first run checks about itself](#what-a-first-run-checks-about-itself). On every later run, kane-cli tries to **replay** the saved recording for each step, with no agent involved and no LLM cost, so the run is much faster.
+The first time you run a `_test.md`, every step is **authored**: the agent works out how to satisfy the objective and a recording is saved next to the test. From 0.11.0, an authored step also fails when the run didn't do what the step says: see [What a first run checks about itself](#what-a-first-run-checks-about-itself). On every later run, kane-cli tries to **replay** the saved recording for each step: the recorded actions run again, much faster and for few credits or none. [How Authoring, Replay and Heal Work](https://www.testmuai.com/docs/kane-cli-how-it-works) explains what to expect from each. This section has the exact rules.
 
 An authorable step replays only when all of the following are true. (Steps marked replay-only always replay, so these conditions do not apply to them.)
 
@@ -145,7 +145,7 @@ If any of those fail, the step authors again.
 
 The failure says which one it was. Usually the fix is in the wording: name the action the run had to add, quote text exactly as the page shows it, and give values in full. A passing run marks each action it added with `(added by the agent: …)`, so you can add it to the test.
 
-These checks apply to `kane-cli run` too. They don't apply to replays, to steps that heal, or to explorations. A test that has no recording yet can fail here although an earlier release passed it.
+These checks apply to `kane-cli run` too. They don't apply to replays or to explorations. From 0.11.1 they do apply to steps that heal. A test that has no recording yet can fail here although an earlier release passed it.
 
 ### Edits cascade to the rest of the file
 
@@ -164,7 +164,9 @@ To author everything again:
 
 A replay can fail if the site has changed: a button moved, the page is slower than expected, or an extra modal appears. The healing policy controls recovery:
 
-- **Adaptive healing** is on by default. The runner retries smaller and smaller replay windows (up to three), then re-authors the authorable steps. Pass `--no-adaptive-heal` to turn it off. See [Replay policy and completion](#replay-policy-and-completion).
+- **Adaptive healing** is on by default. Kane CLI starts again in a fresh browser, and the agent writes the broken step, and the ones after it, again. Steps before it run again too, so an order or a form can be sent more than once.
+- **Not every failure is healed** *(0.11.1)*. A moved or renamed button is. A check on a value you wrote that is false fails the test, and so does a repair that would no longer test the same thing. When the app is down or asks for a sign-in, the test stops with `Stopped: …`. See [When a replayed step fails](https://www.testmuai.com/docs/kane-cli-how-it-works#when-a-replayed-step-fails).
+- **`--no-adaptive-heal`** turns it off: a replay step that fails, fails the test.
 
 Every failed replay is also **investigated automatically**. A failure record (the error, the page state at the moment of failure, and links into the step's console and network logs) is written into the run's [evidence pack](https://www.testmuai.com/docs/kane-cli-evidence-debugging), so you can see *why* the replay broke, not just that it did. The application bugs those diagnoses find are remembered across runs: see [Bugs and RCA categories](https://www.testmuai.com/docs/kane-cli-bugs).
 
@@ -234,8 +236,8 @@ Step status icons:
 
 | Icon | Meaning |
 |---|---|
-| `✓ passed` | The step completed successfully. |
-| `✗ failed` | The step failed and the run did not continue. |
+| `✓ passed` | The step completed successfully. A step that healed has a `Note: Passed after repair: …` line *(0.11.1)*. |
+| `✗ failed` | The step failed and the run did not continue. The `Reason:` line says why: see [What the messages mean](https://www.testmuai.com/docs/kane-cli-how-it-works#what-the-messages-mean). |
 | `⏭ skipped` | The step did not run because an earlier non-optional step failed. |
 | `(optional)` | Suffix added when a step marked `optional: true` failed but the run continued. |
 
@@ -258,7 +260,7 @@ Each test in Test Manager has a single-writer lock so two engineers cannot autho
 
 | Policy | Behaviour | Exit |
 |---|---|---|
-| `readonly` | Proceed in replay-only mode. No commit, no upload. Useful when you just want to verify a test still passes. | `0` on success |
+| `readonly` | Run without saving a new version in Test Manager. Healing still works, and the recording on your machine is still updated. Useful when you just want to verify a test still passes. | `0` on success |
 | `fail` | Abort immediately. Use this in CI to flag contention rather than waiting. | `2` |
 | `wait` | Block until the lock releases or times out. Use this for serialised CI lanes. | `0` on success, `3` on timeout |
 
@@ -301,7 +303,7 @@ kane-cli testmd run ./tests/checkout_test.md \
 
 In a non-interactive run (stdin is not a TTY), there is no one to answer an interactive `ask_user` prompt, so kane-cli disables it: a step that would otherwise wait for input fails cleanly instead of blocking forever. Write test steps that do not depend on mid-run prompts when running in CI.
 
-If the runner cannot have Chrome at all, run the tests as a suite on the cloud grid instead. `kane-cli testrun run --match '^tests/' --remote` executes every `testmd run` on a HyperExecute macOS runner and returns the recordings and the evidence pack. See [Remote Runs](https://www.testmuai.com/docs/kane-cli-remote-execution).
+If the runner cannot have Chrome at all, run the tests as a suite on the cloud grid instead. `kane-cli testrun run --match '^tests/' --remote` executes every `testmd run` on HyperExecute and returns the recordings and the evidence pack. See [Remote Runs](https://www.testmuai.com/docs/kane-cli-remote-execution).
 
 Capture exit code in a shell script:
 
@@ -380,7 +382,7 @@ You rarely need to run this yourself: after every successful authored commit, ka
 
 ## Replay policy and completion
 
-Adaptive healing is on by default. After a replay failure, the runner tries up to three smaller and smaller replay windows, then fully re-authors the authorable steps. `--no-adaptive-heal` turns this recovery off. The `--retry` and `--retry-count` flags are accepted but have no effect: they only print a notice, and they do not turn on healing or change its fixed number of attempts.
+Adaptive healing is on by default, and `--no-adaptive-heal` turns it off: see [Handling replay failures](#handling-replay-failures). The `--retry` and `--retry-count` flags are accepted but have no effect: they only print a notice, and they do not turn on healing or change its fixed number of attempts.
 
 Steps whose heading is marked `@db`, `@api`, `@js`, `@smartui`, `@network_query`, or `@network_assertion` are **replay-only**. They still replay under `--author`, when an earlier step changes, and during adaptive healing. If a replay-only step's recording is missing, kane-cli cannot re-author it from the marker: restore the recording, or recreate it with the workflow that originally produced it. Do not delete these recordings to force authoring. Adding a marker to a heading does not create the operation.
 
