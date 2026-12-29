@@ -164,7 +164,8 @@ With KaneAI free trial, you get access to:
 
 - **2 AI Agent Sessions:** Any two users can automate in parallel
 - **2 Test Manager Seats:** Collaborate, review, and oversee test projects
-- **30-Day Free Trial Access:** Upgrade anytime to unlock more power
+- **1,000 Credits:** For AI test authoring and test case generation, valid for 7 days and shared with Kane CLI, Agent Testing and Agent Assurance
+- **7-Day Free Trial Access:** Upgrade anytime to unlock more power
 
 | Feature | Free Trial Access | 
 |----------|----------|
@@ -173,10 +174,9 @@ With KaneAI free trial, you get access to:
 | Max Instructions per Session | 40 instructions max |
 | Session Time | 10 minutes per session |
 | Parallel Executions | Up to 2 |
-| HyperExecute| 300 minutes per Essential license |
 | Browser Tabs/Windows | Single-session only (no multi-tab or multi-device use) |
 |Frameworks | Selenium-Python (Web), Appium-Python (App) |
-| Mobile | Device access restricted (only RD freemium devices available) |
+| Mobile | Real phones are not included in the free trial |
 | Idle Time | 2 min timeout per session |
 | **KaneAI Browser** |  |
 | Tunneling | Available |

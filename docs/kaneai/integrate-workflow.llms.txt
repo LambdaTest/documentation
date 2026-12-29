@@ -416,7 +416,7 @@ Before implementing the TestMu AICloud GitHub App in your development workflow, 
 
 - **TestMu AI Enterprise Account**: An active TestMu AI account with appropriate licensing. [Sign up now](https://accounts.lambdatest.com/register) if you don't have an account yet.
 
-- **KaneAI Access**: This integration requires KaneAI to be enabled on your TestMu AI account. New signups receive a 14-day free trial of KaneAI with full feature access. 
+- **KaneAI Access**: This integration requires KaneAI to be enabled on your TestMu AI account. New signups can start a 7-day free trial of KaneAI with 1,000 credits, shared with Kane CLI, Agent Testing and Agent Assurance. 
 
 ### Repository Requirements
 
