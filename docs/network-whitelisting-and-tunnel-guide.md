@@ -91,11 +91,18 @@ import VerifiedTag from '@site/src/component/verifiedTag';
     "dateModified": "2026-02-12T19:51:34+05:30"
   }) }}
 />
-When testing private or restricted environments on <BrandName />, your team may need to configure network access controls. Depending on how your applications are hosted and secured, <BrandName /> supports multiple approaches **Inbound Whitelisting, Dedicated Proxy, Outbound Whitelisting, STUN/TURN Whitelisting, and Tunnel configurations (including Site-to-Site tunnels)**.
+If your site is on the public internet but blocks unknown IP addresses, whitelist <BrandName /> IPs. If it runs on localhost or a private network, whitelisting cannot help and you need a tunnel. Use this table to find your case, then read the matching section.
 
-> These are Inbound and Outbound with respect to user's network.
+| Your situation | What to set up |
+|---|---|
+| Public site with IP restrictions | [Inbound whitelisting (shared IPs)](#1-when-inbound-whitelisting-has-to-be-done-shared-ip) |
+| Public site, and your policy needs an IP only you use | [Dedicated Proxy](#2-when-dedicated-proxy-whitelisting-has-to-be-done) |
+| Your corporate firewall blocks <BrandName /> | [Outbound whitelisting](#3-when-outbound-whitelisting-is-required) of `*.lambdatest.com` |
+| Live sessions are slow or the video does not load | [STUN/TURN whitelisting](#4-when-stunturn-server-whitelisting-is-required) |
+| App on localhost or a private subnet | [Tunnel](#5-when-whitelisting-will-not-help-tunnel-required), as a binary or the Underpass app |
+| Whole team needs an always-on private connection | [Site-to-Site tunnel](#6-when-site-to-site-s2s-tunnel-should-be-used) |
 
-This guide helps you decide which option to use for your infrastructure setup. 
+Inbound and outbound are from the point of view of your network.
 
 ## 1. When Inbound Whitelisting Has to Be Done (Shared IP)
 Inbound IP whitelisting allows <BrandName /> cloud browsers and devices to directly access your IP-restricted web applications without using a tunnel.

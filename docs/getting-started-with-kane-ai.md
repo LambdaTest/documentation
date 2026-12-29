@@ -78,22 +78,19 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
     "dateModified": "2026-09-09T19:16:50+05:30"
   }) }}
 />
-Testing shouldn’t slow innovation. [KaneAI](https://www.testmuai.com/kane-ai/) is a GenAI-native testing agent that turns plain natural language into End-to-End (E2E) testing across web and mobile apps, with no steep learning curves and no endless script maintenance.
+[KaneAI](https://www.testmuai.com/kane-ai/) is the <BrandName /> testing agent. You describe a test in plain language, and it runs the steps in a real browser or on a device, saves the test case, and can write the automation code for you. It covers websites, mobile sites, and Android and iOS apps.
 
 With KaneAI you can:
 
-- **Go from ideas to scripts in seconds** – Turn Jira tickets, PRDs, or plain text into ready-to-run test cases.
+- **Create test cases from what you already have.** Start from a Jira ticket, a PRD or plain text.
+- **Write tests without code.** Type each step, or [use the app by hand](/support/docs/kaneai-manual-interaction/) and let KaneAI record it.
+- **Run them on the <BrandName /> cloud**, across browsers, devices and environments.
+- **Keep them working when the UI changes.** [Auto-heal](/support/docs/kaneai-auto-heal/) finds the element again when a locator breaks.
 
-- **Remove coding barrier** – Author tests with natural language, or let KaneAI write automation scripts for you.
-
-- **Scale without friction** – Run tests across browsers, devices, and environments with <BrandName />’s cloud.
-
-- **Make testing Adaptive & intelligent** – KaneAI auto-heals tests when your UI changes, so your team keeps moving.
-
-**KaneAI isn’t just a tool it’s how modern teams test smarter and ship faster.**
+You can try it on the [free trial](/support/docs/kane-ai-free-trial-is-here/), which lists the credits and session limits.
 
 ## Getting Started
-If you are new to KaneAI, you can learn more about how to use KaneAI by following guides:
+Pick the guide for what you want to test first:
 
 <nav class="pagination-nav" aria-label="Docs pages">
   <a class="pagination-nav__link" href="/support/docs/author-your-first-desktop-browser-test/">

@@ -82,7 +82,9 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 # <BrandName /> Underpass Application For Secure Tunnel
 
 ***
-With <BrandName /> Underpass, you can perform [cross browser testing](https://www.testmuai.com) of locally hosted web applications on 3000+ browsers for both mobile & desktop, without executing any command from your terminal. <BrandName /> Underpass is a desktop application to help you establish an SSH(Secure Shell) tunnel between your operating system & our cloud servers, all through GUI.
+Underpass is the desktop app for <BrandName /> Tunnel. It connects your computer to the <BrandName /> cloud, so you can test locally hosted sites on 3000+ desktop and mobile browsers without typing a command. Download it for Windows, macOS or Linux below, log in, and click **Launch**.
+
+If you would rather use a terminal or run the tunnel in CI, use the [tunnel binary](/support/docs/testing-locally-hosted-pages/) instead.
 
 <div className="ytframe"> 
 <div className="youtube" data-embed="UmjWxnw1T6Q">
@@ -149,7 +151,7 @@ Next, you just have to wait for a couple seconds while the tunnel loads. You can
 
 <img loading="lazy" src={require('../assets/images/underpass-tunnel-application/underpass_launching.jpg').default} alt="<BrandName /> Underpass" width="527" height="381" className="doc_img"/>
 
-You have successfully established an Secure Shell connection by running the Underpass application. You will find the status as Running.
+The tunnel is now connected, and its status shows as **Running**.
 
 <img loading="lazy" src={require('../assets/images/underpass-tunnel-application/underpass_tunnel_running.jpg').default} alt="<BrandName /> Underpass" width="779" height="532" className="doc_img"/>
 
