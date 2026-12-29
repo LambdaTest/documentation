@@ -2,7 +2,7 @@
 id: screen-reader-voiceover-real-devices-browser
 title: Screen Reader (VoiceOver) on iOS Devices for Web Testing
 sidebar_label: VoiceOver (iOS)
-description: Test your website's accessibility with TestMu AI's Screen Reader (VoiceOver) on iOS devices. Navigate through web elements with spoken descriptions, ensuring compliance with WCAG standards.
+description: "Test your website's accessibility with TestMu AI's Screen Reader (VoiceOver) on iOS devices."
 keywords:
   - screen reader
   - voiceover
@@ -36,7 +36,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/screen-reader-voiceover-real-devices-browser/"
     },
     "headline": "Screen Reader (VoiceOver) on iOS Devices for Web Testing",
-    "description": "Test your website's accessibility with TestMu AI's Screen Reader (VoiceOver) on iOS devices. Navigate through web elements with spoken descriptions, ensuring compliance with WCAG standards.",
+    "description": "Test your website's accessibility with TestMu AI's Screen Reader (VoiceOver) on iOS devices.",
     "url": "https://www.testmuai.com/support/docs/screen-reader-voiceover-real-devices-browser/",
     "image": {
       "@type": "ImageObject",

@@ -2,7 +2,7 @@
 id: accessibility-mobile-autoscan
 title: AutoScan for Mobile App Accessibility
 sidebar_label: AutoScan
-description: "Scan every screen of an Appium app flow automatically on TestMu AI real devices with accessibility.autoScan, tune duplicate-screen skipping with intelligentScan, and pause or resume scanning from your test."
+description: "Scan every screen of an Appium app flow on real devices with accessibility.autoScan, tune duplicate-screen skipping, and pause or resume scans from your test."
 keywords:
   - accessibility autoScan
   - mobile accessibility autoscan

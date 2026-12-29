@@ -2,7 +2,7 @@
 id: analytics-test-failure-classification
 title: Failure Categorization AI - Test Intelligence
 sidebar_label: Failure Categorization
-description: TestMu AI Analytics uses Failure Categorization AI to classify test failures into different categories. This helps in identifying the root cause of failures and improving test automation efficiency.
+description: "TestMu AI Analytics uses Failure Categorization AI to classify test failures into different categories."
 keywords:
   - analytics
   - test failure classification
@@ -32,7 +32,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/analytics-test-failure-classification/"
     },
     "headline": "Failure Categorization AI - Test Intelligence",
-    "description": "TestMu AI Analytics uses Failure Categorization AI to classify test failures into different categories. This helps in identifying the root cause of failures and improving test automation efficiency.",
+    "description": "TestMu AI Analytics uses Failure Categorization AI to classify test failures into different categories.",
     "url": "https://www.testmuai.com/support/docs/analytics-test-failure-classification/",
     "image": {
       "@type": "ImageObject",

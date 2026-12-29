@@ -1,6 +1,6 @@
 ﻿---
 id: migrate-legacy-lambdatest
-title: How to Migrate From Legacy Test Execution Platform to TestMu AI
+title: "Migrate from a Legacy Test Platform to TestMu AI"
 hide_title: true
 sidebar_label: Legacy Platform To TestMu AI Migration
 description: Learn how to migrate from legacy test execution platform to TestMu AI cloud platform.
@@ -41,7 +41,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/migrate-from-legacy-platform-to-testmu/"
     },
-    "headline": "How to Migrate From Legacy Test Execution Platform to TestMu AI",
+    "headline": "Migrate from a Legacy Test Platform to TestMu AI",
     "description": "Learn how to migrate from legacy test execution platform to TestMu AI cloud platform.",
     "url": "https://www.testmuai.com/support/docs/migrate-from-legacy-platform-to-testmu/",
     "image": {

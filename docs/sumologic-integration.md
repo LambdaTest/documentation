@@ -3,7 +3,7 @@ id: sumo-logic-integration
 title: Sumo Logic Integration With TestMu AI
 hide_title: true
 sidebar_label: Sumo Logic
-description: View your TestMu AI test results in a custom Sumo Logic dashboard. Gain deep insights into your automation scripts and identify gaps to ship quality products at light speed.
+description: "View your TestMu AI test results in a custom Sumo Logic dashboard."
 keywords:
   - testmu ai integrations
   - testmu ai integration with sumo logic
@@ -30,7 +30,7 @@ import { CookieTrackingSignup } from '@site/src/component/CookieTracking';
       "@id": "https://www.testmuai.com/support/docs/sumo-logic-integration/"
     },
     "headline": "Sumo Logic Integration With TestMu AI",
-    "description": "View your TestMu AI test results in a custom Sumo Logic dashboard. Gain deep insights into your automation scripts and identify gaps to ship quality products at light speed.",
+    "description": "View your TestMu AI test results in a custom Sumo Logic dashboard.",
     "url": "https://www.testmuai.com/support/docs/sumo-logic-integration/",
     "image": {
       "@type": "ImageObject",

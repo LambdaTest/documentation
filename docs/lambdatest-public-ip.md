@@ -1,9 +1,9 @@
 ---
 id: lambdatest-public-ip
-title: TestMu AI Public IP Ranges
+title: "TestMu AI Public IP Ranges to Whitelist"
 hide_title: false
 sidebar_label: TestMu AI Public IP
-description: Learn which IP addresses needs to be whitelisted before running your tests on TestMu AI grid and its other products
+description: "IP addresses to whitelist in your firewall before running tests on the TestMu AI (formerly LambdaTest) grid and its other products."
 keywords:
   - TestMu AI Public IP address
   - TestMu AI IP whitelist
@@ -45,8 +45,8 @@ console warning (see VALID_VALUE in copy-ips.js) — extend it before adding IPv
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/testmu-public-ip/"
     },
-    "headline": "TestMu AI Public IP Ranges",
-    "description": "Learn which IP addresses needs to be whitelisted before running your tests on TestMu AI grid and its other products",
+    "headline": "TestMu AI Public IP Ranges to Whitelist",
+    "description": "IP addresses to whitelist in your firewall before running tests on the TestMu AI (formerly LambdaTest) grid and its other products.",
     "url": "https://www.testmuai.com/support/docs/testmu-public-ip/",
     "image": {
       "@type": "ImageObject",

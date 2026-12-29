@@ -1,7 +1,7 @@
 ---
 id: test-agentforce-agents
 toc_max_heading_level: 2
-title: Salesforce Agentforce Integration for TestMu AI Agent Testing
+title: "Salesforce Agentforce Integration for Agent Testing"
 hide_title: false
 sidebar_label: Salesforce Agentforce
 description: Connect a Salesforce Agentforce voice agent to TestMu AI, call it from a Phone Caller agent, import its prompt and actions, and verify which tools it called.
@@ -32,7 +32,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/test-agentforce-agents/"
     },
-    "headline": "Salesforce Agentforce Integration for TestMu AI Agent Testing",
+    "headline": "Salesforce Agentforce Integration for Agent Testing",
     "description": "Connect a Salesforce Agentforce voice agent to TestMu AI, call it from a Phone Caller agent, import its prompt and actions, and verify which tools it called.",
     "url": "https://www.testmuai.com/support/docs/test-agentforce-agents/",
     "image": {

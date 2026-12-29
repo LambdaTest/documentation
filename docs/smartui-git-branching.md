@@ -2,7 +2,7 @@
 id: smartui-git-branching-strategy
 title: Git Branching Strategy in SmartUI Storybook Integration
 sidebar_label: Storybook Git Baseline Branching
-description: In this documentation, learn how the Git Branching Strategy is implemented in Visual Regression testing on the TestMu AI Automation Cloud across 40+ browser versions.
+description: "Learn how the Git Branching Strategy works in Visual Regression testing on the TestMu AI Automation Cloud across 40+ browser versions."
 keywords:
   - Visual Regression
   - Visual Regression Testing Guide
@@ -44,7 +44,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/smartui-git-branching-strategy/"
     },
     "headline": "Git Branching Strategy in SmartUI Storybook Integration",
-    "description": "In this documentation, learn how the Git Branching Strategy is implemented in Visual Regression testing on the TestMu AI Automation Cloud across 40+ browser versions.",
+    "description": "Learn how the Git Branching Strategy works in Visual Regression testing on the TestMu AI Automation Cloud across 40+ browser versions.",
     "url": "https://www.testmuai.com/support/docs/smartui-git-branching-strategy/",
     "image": {
       "@type": "ImageObject",
@@ -162,7 +162,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@context": "https://schema.org",
       "@type": "HowTo",
       "name": "Git Branching Strategy in SmartUI Storybook Integration",
-      "description": "In this documentation, learn how the Git Branching Strategy is implemented in Visual Regression testing on the TestMu AI Automation Cloud across 40+ browser versions.",
+      "description": "Learn how the Git Branching Strategy works in Visual Regression testing on the TestMu AI Automation Cloud across 40+ browser versions.",
       "step": [
         {
           "@type": "HowToStep",

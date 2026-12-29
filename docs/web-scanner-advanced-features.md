@@ -3,7 +3,7 @@ id: web-scanner-advanced-features
 title: Advanced Features in Web Scanner
 hide_title: false
 sidebar_label: Advanced Features
-description: Learn how to configure advanced features in Web Scanner including authentication (Basic Auth and Form Selectors), dedicated proxy, geolocation, tunnel for testing locally hosted pages, and cookies for Visual UI scans.
+description: "Configure advanced Web Scanner features: authentication (Basic Auth, Form Selectors), dedicated proxy, geolocation, tunnel for local pages and cookies."
 keywords:
   - testmu ai
   - web scanner

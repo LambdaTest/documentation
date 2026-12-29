@@ -3,7 +3,7 @@ id: import-feature-file
 title: Import Test Cases from a Feature File
 hide_title: true
 sidebar_label: Import from Feature File
-description: Import a Gherkin .feature file into Test Manager and get one BDD test case per scenario, with its tags, Background and Examples kept word for word. Preview every scenario before anything is saved.
+description: "Import a Gherkin .feature file into Test Manager and get one BDD test case per scenario, with its tags, Background and Examples kept word for word."
 keywords:
   - feature file import
   - gherkin import
@@ -32,7 +32,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/import-feature-file/"
     },
     "headline": "Import Test Cases from a Feature File",
-    "description": "Import a Gherkin .feature file into Test Manager and get one BDD test case per scenario, with its tags, Background and Examples kept word for word. Preview every scenario before anything is saved.",
+    "description": "Import a Gherkin .feature file into Test Manager and get one BDD test case per scenario, with its tags, Background and Examples kept word for word.",
     "url": "https://www.testmuai.com/support/docs/import-feature-file/",
     "image": {
       "@type": "ImageObject",

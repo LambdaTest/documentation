@@ -3,7 +3,7 @@ id: appium-troubleshooting
 title: How To Troubleshoot Appium App Automation on TestMu AI
 hide_title: true
 sidebar_label: Troubleshooting Appium Tests
-description: Fix the most common Appium failures on the TestMu AI real device cloud, including session-not-created errors, authentication failures, app upload issues, the wrong hub endpoint, and unavailable device or OS versions.
+description: "Fix common Appium failures on the real device cloud: session-not-created errors, authentication, app uploads, wrong hub endpoint and unavailable devices."
 keywords:
   - appium troubleshooting testmu ai
   - appium session not created
@@ -34,7 +34,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/appium-troubleshooting/"
     },
     "headline": "How To Troubleshoot Appium App Automation on TestMu AI",
-    "description": "Fix the most common Appium failures on the TestMu AI real device cloud, including session-not-created errors, authentication failures, app upload issues, the wrong hub endpoint, and unavailable device or OS versions.",
+    "description": "Fix common Appium failures on the real device cloud: session-not-created errors, authentication, app uploads, wrong hub endpoint and unavailable devices.",
     "url": "https://www.testmuai.com/support/docs/appium-troubleshooting/",
     "image": {
       "@type": "ImageObject",

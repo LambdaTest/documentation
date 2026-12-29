@@ -33,6 +33,13 @@ const LLMS_TXT_URL = 'https://www.testmuai.com/support/docs/llms.txt';
 // so LLMs/crawlers can discover the machine-readable index.
 const MD_DIRECTIVE = `> For the full site index for AI agents, see [llms.txt](${LLMS_TXT_URL}).`;
 
+// The Kane CLI docs moved to https://www.testmuai.com/docs/<slug> (Mintlify, the
+// stage-mintlify branch), which generates its own Markdown copies. Their sources
+// still sit in docs/, but this site must not publish .md copies of them: the old
+// /support/docs/kane-cli-*.md URLs are 301-redirected to the new site instead.
+// browser-cloud-kane-cli did not move, so it is still generated.
+const MOVED_KANE_CLI_DOC = /^(kane-cli-.+|api-testing-with-kane-cli)\.mdx?$/;
+
 /** Parse the leading `--- ... ---` YAML frontmatter block (shallow key: value). */
 function parseFrontmatter(raw) {
   const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
@@ -212,6 +219,8 @@ function insertLlmsDirective(markdown) {
 }
 
 function generateForFile(absPath) {
+  if (MOVED_KANE_CLI_DOC.test(path.basename(absPath))) return null; // lives on Mintlify
+
   // Normalise CRLF/CR to LF so output is identical on Windows and macOS/Linux.
   const raw = fs
     .readFileSync(absPath, 'utf8')

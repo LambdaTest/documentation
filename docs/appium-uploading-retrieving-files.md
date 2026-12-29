@@ -2,7 +2,7 @@
 id: appium-uploading-retrieving-files
 title: Uploading/Retrieving files on Real Devices 
 sidebar_label: Upload/Retrieve Files
-description: You can use sample data provided by TestMu AI in case you need to check uploading files, contacts etc. to your application. This document also shows how to retrieve files from TestMu AI rela devices to local and vice-versa.
+description: "Use TestMu AI sample data to test uploading files and contacts in your app, and learn how to retrieve files between real devices and your local machine."
 keywords:
   - upload a file
   - app test automation
@@ -42,7 +42,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/appium-uploading-retrieving-files/"
     },
     "headline": "Uploading/Retrieving files on Real Devices",
-    "description": "You can use sample data provided by TestMu AI in case you need to check uploading files, contacts etc. to your application. This document also shows how to retrieve files from TestMu AI rela devices to local and vice-versa.",
+    "description": "Use TestMu AI sample data to test uploading files and contacts in your app, and learn how to retrieve files between real devices and your local machine.",
     "url": "https://www.testmuai.com/support/docs/appium-uploading-retrieving-files/",
     "image": {
       "@type": "ImageObject",

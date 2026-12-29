@@ -1,6 +1,6 @@
 ---
 id: playwright-codeceptjs-on-hyperexecute
-title: Run playwright automation tests on HyperExecute using CodeceptJs
+title: "Run Playwright CodeceptJS Tests on HyperExecute"
 hide_title: true
 sidebar_label: CodeceptJs
 description: Learn how to run playwright automation tests on HyperExecute using CodeceptJs framework
@@ -45,7 +45,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/playwright-codeceptjs-on-hyperexecute/"
     },
-    "headline": "Run playwright automation tests on HyperExecute using CodeceptJs",
+    "headline": "Run Playwright CodeceptJS Tests on HyperExecute",
     "description": "Learn how to run playwright automation tests on HyperExecute using CodeceptJs framework",
     "url": "https://www.testmuai.com/support/docs/playwright-codeceptjs-on-hyperexecute/",
     "image": {

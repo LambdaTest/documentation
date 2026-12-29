@@ -3,7 +3,7 @@ id: real-time-upload-and-download-files
 title: Upload and Download Files
 hide_title: false
 sidebar_label: Upload and Download Files
-description: Easily upload and download files during remote testing with TestMu AI. Manage cross-platform file transfers for seamless workflows across desktop and mobile devices.
+description: "Easily upload and download files during remote testing with TestMu AI."
 keywords:
   - real time testing in testmu ai
   - testmu ai real time testing feature
@@ -39,7 +39,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/real-time-upload-and-download-files/"
     },
     "headline": "Upload and Download Files",
-    "description": "Easily upload and download files during remote testing with TestMu AI. Manage cross-platform file transfers for seamless workflows across desktop and mobile devices.",
+    "description": "Easily upload and download files during remote testing with TestMu AI.",
     "url": "https://www.testmuai.com/support/docs/real-time-upload-and-download-files/",
     "image": {
       "@type": "ImageObject",

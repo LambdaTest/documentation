@@ -3,7 +3,7 @@ id: new-relic-integration
 title: New Relic Integration With TestMu AI
 hide_title: true
 sidebar_label: New Relic
-description: View your TestMu AI test results in a custom New Relic dashboard. Gain deep insights into your automation scripts and identify gaps to ship quality products at light speed.
+description: "View your TestMu AI test results in a custom New Relic dashboard."
 keywords:
   - testmu ai integrations
   - testmu ai integration with new relic
@@ -30,7 +30,7 @@ import { CookieTrackingSignup } from '@site/src/component/CookieTracking';
       "@id": "https://www.testmuai.com/support/docs/new-relic-integration/"
     },
     "headline": "New Relic Integration With TestMu AI",
-    "description": "View your TestMu AI test results in a custom New Relic dashboard. Gain deep insights into your automation scripts and identify gaps to ship quality products at light speed.",
+    "description": "View your TestMu AI test results in a custom New Relic dashboard.",
     "url": "https://www.testmuai.com/support/docs/new-relic-integration/",
     "image": {
       "@type": "ImageObject",

@@ -1,9 +1,9 @@
 ---
 id: hyperexecute-performance-sla-trends-compare
-title: SLA Criteria, Trends and Job Comparison for JMeter Performance Tests
+title: "SLA, Trends and Job Comparison for JMeter Performance Tests"
 hide_title: false
 sidebar_label: SLA, Trends and Compare
-description: Set pass/fail SLA rules on a HyperExecute JMeter project, see each job's SLA result, track response time, errors and throughput across runs in Trends, and compare up to five jobs against a baseline.
+description: "Set pass/fail SLA rules on a HyperExecute JMeter project, track response time, errors and throughput across runs in Trends, and compare up to five jobs."
 keywords:
   - hyperexecute performance testing
   - jmeter sla
@@ -34,8 +34,8 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/hyperexecute-performance-sla-trends-compare/"
     },
-    "headline": "SLA Criteria, Trends and Job Comparison for JMeter Performance Tests",
-    "description": "Set pass/fail SLA rules on a HyperExecute JMeter project, see each job's SLA result, track response time, errors and throughput across runs in Trends, and compare up to five jobs against a baseline.",
+    "headline": "SLA, Trends and Job Comparison for JMeter Performance Tests",
+    "description": "Set pass/fail SLA rules on a HyperExecute JMeter project, track response time, errors and throughput across runs in Trends, and compare up to five jobs.",
     "url": "https://www.testmuai.com/support/docs/hyperexecute-performance-sla-trends-compare/",
     "image": {
       "@type": "ImageObject",

@@ -3,7 +3,7 @@ id: hyperexecute-auto-split-strategy
 title: AutoSplit Strategy
 hide_title: false
 sidebar_label: Auto Split Strategy
-description: Explore HyperExecute Auto Split Strategy | Optimize Testing Efficiency - Discover how HyperExecute revolutionizes testing with auto split strategy for enhanced efficiency.
+description: "Learn how the HyperExecute auto split strategy splits your test suite to optimize testing efficiency."
 keywords:
   - TestMu AI Hyperexecute
   - TestMu AI Hyperexecute help
@@ -31,7 +31,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/hyperexecute-auto-split-strategy/"
     },
     "headline": "AutoSplit Strategy",
-    "description": "Explore HyperExecute Auto Split Strategy | Optimize Testing Efficiency - Discover how HyperExecute revolutionizes testing with auto split strategy for enhanced efficiency.",
+    "description": "Learn how the HyperExecute auto split strategy splits your test suite to optimize testing efficiency.",
     "url": "https://www.testmuai.com/support/docs/hyperexecute-auto-split-strategy/",
     "image": {
       "@type": "ImageObject",

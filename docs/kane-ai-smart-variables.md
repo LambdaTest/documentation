@@ -1,6 +1,6 @@
 ---
 id: kane-ai-smart-variables
-title: 'Utilizing KaneAI Smart Variables Feature: A Step-by-Step Guide'
+title: "KaneAI Smart Variables: Step-by-Step Guide"
 hide_title: false
 sidebar_label: Smart Variables
 description: Learn how to utilize Smart Variables to dynamically adapt to various environments and conditions
@@ -30,7 +30,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/kane-ai-smart-variables/"
     },
-    "headline": "Utilizing KaneAI Smart Variables Feature: A Step-by-Step Guide",
+    "headline": "KaneAI Smart Variables: Step-by-Step Guide",
     "description": "Learn how to utilize Smart Variables to dynamically adapt to various environments and conditions",
     "url": "https://www.testmuai.com/support/docs/kane-ai-smart-variables/",
     "image": {

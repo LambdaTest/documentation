@@ -3,7 +3,7 @@ id: zenkit-integration
 title: Zenkit Integration
 hide_title: true
 sidebar_label: Zenkit 
-description: Discover how TestMu AI and Zenkit seamlessly integrate to enhance your testing workflows. Dive into our support doc to leverage the power of both platforms for efficient bug tracking and collaboration.
+description: "Discover how TestMu AI and Zenkit seamlessly integrate to enhance your testing workflows."
 keywords:
   - testmu ai integrations
   - push issues to zenkit
@@ -39,7 +39,7 @@ import { CookieTrackingSignup } from '@site/src/component/CookieTracking';
       "@id": "https://www.testmuai.com/support/docs/zenkit-integration/"
     },
     "headline": "Zenkit Integration",
-    "description": "Discover how TestMu AI and Zenkit seamlessly integrate to enhance your testing workflows. Dive into our support doc to leverage the power of both platforms for efficient bug tracking and collaboration.",
+    "description": "Discover how TestMu AI and Zenkit seamlessly integrate to enhance your testing workflows.",
     "url": "https://www.testmuai.com/support/docs/zenkit-integration/",
     "image": {
       "@type": "ImageObject",

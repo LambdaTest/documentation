@@ -3,7 +3,7 @@ id: zoho-bugtracker-integration
 title: Zoho BugTracker Integration
 hide_title: true
 sidebar_label: Zoho BugTracker 
-description: Integrate TestMu AI with Zoho BugTracker and perform effortless one-click bug logging from TestMu AI platform to Zoho BugTracker projects. Capture screenshots, annotate bugs, and more.
+description: "Integrate TestMu AI with Zoho BugTracker and perform effortless one-click bug logging from TestMu AI platform to Zoho BugTracker projects."
 keywords:
   - testmu ai integration with zoho bugtracker
   - testmu ai and zoho bugtracker integration 
@@ -29,7 +29,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/zoho-bugtracker-integration/"
     },
     "headline": "Zoho BugTracker Integration",
-    "description": "Integrate TestMu AI with Zoho BugTracker and perform effortless one-click bug logging from TestMu AI platform to Zoho BugTracker projects. Capture screenshots, annotate bugs, and more.",
+    "description": "Integrate TestMu AI with Zoho BugTracker and perform effortless one-click bug logging from TestMu AI platform to Zoho BugTracker projects.",
     "url": "https://www.testmuai.com/support/docs/zoho-bugtracker-integration/",
     "image": {
       "@type": "ImageObject",

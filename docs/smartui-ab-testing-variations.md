@@ -2,7 +2,7 @@
 id: smartui-ab-testing-variations
 title: A/B Testing and Baseline Variations in SmartUI
 sidebar_label: A/B Testing & Variations
-description: Use SmartUI A/B testing on web screenshots and PDF pages to compare captures against multiple baseline variations (up to 20), see Matched with status, manage variations, and end an experiment by picking a winner.
+description: "Use SmartUI A/B testing on web screenshots and PDF pages to compare captures against up to 20 baseline variations, manage them and pick a winner."
 keywords:
   - smartui
   - smartui ab testing
@@ -36,7 +36,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/smartui-ab-testing-variations/"
     },
     "headline": "A/B Testing and Baseline Variations in SmartUI",
-    "description": "Use SmartUI A/B testing on web screenshots and PDF pages to compare captures against multiple baseline variations (up to 20), see Matched with status, manage variations, and end an experiment by picking a winner.",
+    "description": "Use SmartUI A/B testing on web screenshots and PDF pages to compare captures against up to 20 baseline variations, manage them and pick a winner.",
     "url": "https://www.testmuai.com/support/docs/smartui-ab-testing-variations/",
     "image": {
       "@type": "ImageObject",

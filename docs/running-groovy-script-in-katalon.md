@@ -1,9 +1,9 @@
 ---
 id: running-groovy-script-in-katalon
-title: How to Run Groovy Script In Katalon With TestMu AI Selenium Grid?
+title: "Run Groovy Scripts in Katalon on Selenium Grid"
 hide_title: true
 sidebar_label: Running Groovy Script In Katalon With TestMu AI Selenium Grid
-description: Run your Groovy script in Katalon with TestMu AI Selenium Grid. Perform automated cross browser testing with TestMu AI to ensure your development code renders seamlessly through an online Selenium grid providing 3000+ real browsers running through machines.
+description: "Run your Groovy script in Katalon with TestMu AI Selenium Grid."
 keywords:
 - Katalon Groovy Script
 - Running Groovy Script
@@ -39,8 +39,8 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/running-groovy-script-in-katalon-with-testmu-selenium-grid/"
     },
-    "headline": "How to Run Groovy Script In Katalon With TestMu AI Selenium Grid?",
-    "description": "Run your Groovy script in Katalon with TestMu AI Selenium Grid. Perform automated cross browser testing with TestMu AI to ensure your development code renders seamlessly through an online Selenium grid providing 3000+ real browsers running through machines.",
+    "headline": "Run Groovy Scripts in Katalon on Selenium Grid",
+    "description": "Run your Groovy script in Katalon with TestMu AI Selenium Grid.",
     "url": "https://www.testmuai.com/support/docs/running-groovy-script-in-katalon-with-testmu-selenium-grid/",
     "image": {
       "@type": "ImageObject",

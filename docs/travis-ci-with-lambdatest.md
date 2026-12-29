@@ -3,7 +3,7 @@ id: travis-ci-with-lambdatest
 title: How to integrate Travis CI with TestMu AI
 hide_title: true
 sidebar_label: Travis CI
-description: TestMu AI now integrates with Travis CI to boost go-to market delivery. Perform automated cross browser testing with TestMu AI to ensure your development code renders seamlessly through an online Selenium grid providing 3000+ real browsers running through machines, on cloud. Perform automation testing in parallel with TestMu AI’s Selenium grid to drastically trim down test cycles.
+description: "TestMu AI now integrates with Travis CI to boost go-to market delivery."
 keywords:
     - testmu ai integrations
     - testmu ai integrations with ci/cd tools
@@ -34,7 +34,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/travis-ci-with-testmu/"
     },
     "headline": "How to integrate Travis CI with TestMu AI",
-    "description": "TestMu AI now integrates with Travis CI to boost go-to market delivery. Perform automated cross browser testing with TestMu AI to ensure your development code renders seamlessly through an online Selenium grid providing 3000+ real browsers running through machines, on cloud. Perform automation testing in parallel with TestMu AI\u2019s Selenium grid to drastically trim down test cycles.",
+    "description": "TestMu AI now integrates with Travis CI to boost go-to market delivery.",
     "url": "https://www.testmuai.com/support/docs/travis-ci-with-testmu/",
     "image": {
       "@type": "ImageObject",

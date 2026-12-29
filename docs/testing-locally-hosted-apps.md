@@ -2,7 +2,7 @@
 id: testing-apps-locally
 title: Testing Locally Hosted Apps For App Automation
 sidebar_label: Testing Locally Hosted Apps
-description: TestMu AI tunnel allows you to test locally and privately hosted apps across various real Android and iOS devices. In this documentation, learn how to configure TestMu AI tunnel to test locally or privately hosted apps while running app automation.
+description: "TestMu AI tunnel allows you to test locally and privately hosted apps across various real Android and iOS devices."
 keywords:
   - local testing
   - testmu ai tunnel features
@@ -31,7 +31,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/testing-locally-hosted-apps/"
     },
     "headline": "Testing Locally Hosted Apps For App Automation",
-    "description": "TestMu AI tunnel allows you to test locally and privately hosted apps across various real Android and iOS devices. In this documentation, learn how to configure TestMu AI tunnel to test locally or privately hosted apps while running app automation.",
+    "description": "TestMu AI tunnel allows you to test locally and privately hosted apps across various real Android and iOS devices.",
     "url": "https://www.testmuai.com/support/docs/testing-locally-hosted-apps/",
     "image": {
       "@type": "ImageObject",

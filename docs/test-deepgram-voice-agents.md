@@ -4,7 +4,7 @@ toc_max_heading_level: 2
 title: Deepgram Voice Agent Integration for TestMu AI Agent Testing
 hide_title: false
 sidebar_label: Deepgram Voice Agent
-description: Test agents built on Deepgram Voice Agent with TestMu AI. Create a Deepgram endpoint profile, answer client-side tools with mock or HTTP replies, and check every tool call.
+description: "Test agents built on Deepgram Voice Agent with TestMu AI."
 keywords:
  - deepgram voice agent integration
  - test deepgram voice agents
@@ -33,7 +33,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/test-deepgram-voice-agents/"
     },
     "headline": "Deepgram Voice Agent Integration for TestMu AI Agent Testing",
-    "description": "Test agents built on Deepgram Voice Agent with TestMu AI. Create a Deepgram endpoint profile, answer client-side tools with mock or HTTP replies, and check every tool call.",
+    "description": "Test agents built on Deepgram Voice Agent with TestMu AI.",
     "url": "https://www.testmuai.com/support/docs/test-deepgram-voice-agents/",
     "image": {
       "@type": "ImageObject",

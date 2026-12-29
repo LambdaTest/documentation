@@ -3,7 +3,7 @@ id: getting-started-with-desktop-browser-real-time-testing
 title: Getting started with Desktop Web Browser Real Time Testing
 hide_title: false
 sidebar_label: Getting Started
-description: Test your websites on real desktop browsers with TestMu AI's Real-Time Desktop Web Browser Testing. Easily launch virtual machines and test across different OS, browsers, and versions.
+description: "Test your websites on real desktop browsers with TestMu AI's Real-Time Desktop Web Browser Testing."
 keywords:
   - real time testing in testmu ai
   - testmu ai real time testing feature
@@ -37,7 +37,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/getting-started-with-desktop-browser-real-time-testing/"
     },
     "headline": "Getting started with Desktop Web Browser Real Time Testing",
-    "description": "Test your websites on real desktop browsers with TestMu AI's Real-Time Desktop Web Browser Testing. Easily launch virtual machines and test across different OS, browsers, and versions.",
+    "description": "Test your websites on real desktop browsers with TestMu AI's Real-Time Desktop Web Browser Testing.",
     "url": "https://www.testmuai.com/support/docs/getting-started-with-desktop-browser-real-time-testing/",
     "image": {
       "@type": "ImageObject",

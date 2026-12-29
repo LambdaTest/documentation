@@ -2,7 +2,7 @@
 id: accessibility-app-scanner-scan-configurations
 title: Scan Configurations for Mobile App Accessibility (Manual)
 sidebar_label: Scan Configurations
-description: "Configure which accessibility rules run on a manual mobile app scan: pick a WCAG level, toggle rule groups, enable individual rules, and reuse last-used settings."
+description: "Configure which accessibility rules run on a manual mobile app scan: pick a WCAG level, toggle rule groups, enable rules, and reuse last-used settings."
 keywords:
   - mobile accessibility scan configuration
   - wcag conformance level
@@ -30,7 +30,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/accessibility-app-scanner-scan-configurations/"
     },
     "headline": "Scan Configurations for Mobile App Accessibility (Manual)",
-    "description": "Configure which accessibility rules run on a manual mobile app scan: pick a WCAG level, toggle rule groups, enable individual rules, and reuse last-used settings.",
+    "description": "Configure which accessibility rules run on a manual mobile app scan: pick a WCAG level, toggle rule groups, enable rules, and reuse last-used settings.",
     "url": "https://www.testmuai.com/support/docs/accessibility-app-scanner-scan-configurations/",
     "image": {
       "@type": "ImageObject",

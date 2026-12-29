@@ -2,7 +2,7 @@
 id: analytics-kpi-threshold-alerts
 title: KPI Threshold Alerts
 sidebar_label: KPI Threshold Alerts
-description: Get an email, Slack or webhook alert when a test-health KPI such as New Failures, Consistent Failures, Unstable, Flaky or Retried goes above a count you set within a rolling window.
+description: "Get an email, Slack or webhook alert when a test-health KPI such as New Failures, Flaky or Retried exceeds a count you set in a rolling window."
 keywords:
   - analytics
   - insights
@@ -31,7 +31,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/analytics-kpi-threshold-alerts/"
     },
     "headline": "KPI Threshold Alerts",
-    "description": "Get an email, Slack or webhook alert when a test-health KPI such as New Failures, Consistent Failures, Unstable, Flaky or Retried goes above a count you set within a rolling window.",
+    "description": "Get an email, Slack or webhook alert when a test-health KPI such as New Failures, Flaky or Retried exceeds a count you set in a rolling window.",
     "url": "https://www.testmuai.com/support/docs/analytics-kpi-threshold-alerts/",
     "image": {
       "@type": "ImageObject",

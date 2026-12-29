@@ -2,7 +2,7 @@
 id: analytics-ai-root-cause-analysis
 title: AI Root Cause Analysis (AI RCA) - Test Intelligence
 sidebar_label: AI Root Cause Analysis
-description: Automatically analyze test failures with AI-powered Root Cause Analysis. Get instant insights into test failure patterns and accelerate debugging with actionable RCA results.
+description: "Automatically analyze test failures with AI-powered Root Cause Analysis."
 keywords:
   - analytics
   - AI RCA
@@ -32,7 +32,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/analytics-ai-root-cause-analysis/"
     },
     "headline": "AI Root Cause Analysis (AI RCA) - Test Intelligence",
-    "description": "Automatically analyze test failures with AI-powered Root Cause Analysis. Get instant insights into test failure patterns and accelerate debugging with actionable RCA results.",
+    "description": "Automatically analyze test failures with AI-powered Root Cause Analysis.",
     "url": "https://www.testmuai.com/support/docs/analytics-ai-root-cause-analysis/",
     "image": {
       "@type": "ImageObject",

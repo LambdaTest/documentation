@@ -1,9 +1,9 @@
 ---
 id: lambdatest-tunnel
-title: Getting started with TestMu AI-Tunnel
+title: "TestMu Tunnel (LambdaTest Tunnel): Getting Started"
 hide_title: false
 sidebar_label: Getting started with TestMu AI-Tunnel
-description: TestMu AI Tunnel enables secure testing of locally hosted web apps on cloud-based real machines, providing access to various browsers and devices for seamless testing.
+description: "Set up TestMu AI Tunnel, formerly LambdaTest Tunnel, to test locally hosted web apps on cloud browsers and real devices over TCP or WebSocket."
 keywords:
   - test locally hosted web apps online
   - free cross browser testing tool
@@ -36,8 +36,8 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/testmu-tunnel/"
     },
-    "headline": "Getting started with TestMu AI-Tunnel",
-    "description": "TestMu AI Tunnel enables secure testing of locally hosted web apps on cloud-based real machines, providing access to various browsers and devices for seamless testing.",
+    "headline": "TestMu Tunnel (LambdaTest Tunnel): Getting Started",
+    "description": "Set up TestMu AI Tunnel, formerly LambdaTest Tunnel, to test locally hosted web apps on cloud browsers and real devices over TCP or WebSocket.",
     "url": "https://www.testmuai.com/support/docs/testmu-tunnel/",
     "image": {
       "@type": "ImageObject",
@@ -92,7 +92,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 ## Getting Started
 | Title | Description|
 |-------|------------|
-| [Testing Locally Hosted Pages](/support/docs/deep-dive-into-hyperexecute-yaml/#version) | Learn how to securely test websites hosted on your local machine using <BrandName /> Tunnel. |
+| [Testing Locally Hosted Pages](/support/docs/testing-locally-hosted-pages/) | Learn how to securely test websites hosted on your local machine using <BrandName /> Tunnel. |
 | [Local Testing for Linux](/support/docs/local-testing-linux/) | Setup instructions for running the tunnel on Linux-based systems. |
 | [Local Testing for Windows](/support/docs/local-testing-windows/) | Step-by-step guide for setting up <BrandName /> Tunnel on Windows OS.|
 | [Local Testing for macOS](/support/docs/local-testing-macos/) | Step-by-step instructions for running the tunnel on macOS. |

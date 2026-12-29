@@ -3,7 +3,7 @@ id: local-testing-windows
 title: Local Testing For Windows
 hide_title: true
 sidebar_label: Local Testing For Windows
-description: This documentation will help you perform Localhost testing on Windows OS via TestMu AI tunnel .Test private server URLs, locally hosted web-apps and websites on 3000+ real browsers on secure TestMu AI cloud infrastructure.
+description: "Test localhost, private server URLs and locally hosted apps on Windows via the TestMu AI tunnel, on 3000+ real browsers in the secure TestMu AI cloud."
 keywords:
   - local testing
   - TestMu AI tunnel Features
@@ -32,7 +32,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/local-testing-windows/"
     },
     "headline": "Local Testing For Windows",
-    "description": "This documentation will help you perform Localhost testing on Windows OS via TestMu AI tunnel .Test private server URLs, locally hosted web-apps and websites on 3000+ real browsers on secure TestMu AI cloud infrastructure.",
+    "description": "Test localhost, private server URLs and locally hosted apps on Windows via the TestMu AI tunnel, on 3000+ real browsers in the secure TestMu AI cloud.",
     "url": "https://www.testmuai.com/support/docs/local-testing-windows/",
     "image": {
       "@type": "ImageObject",

@@ -3,7 +3,7 @@ id: ui-inspector
 title: UI Inspector
 hide_title: false
 sidebar_label: UI Inspector
-description: Inspect and interact with mobile app elements using TestMu AI UI Inspector. Visualize the DOM, identify elements, and generate automation Xpaths for efficient testing.
+description: "Inspect and interact with mobile app elements using TestMu AI UI Inspector."
 keywords:
 - ui inspector 
 url: https://www.testmuai.com/support/docs/ui-inspector/
@@ -27,7 +27,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/ui-inspector/"
     },
     "headline": "UI Inspector",
-    "description": "Inspect and interact with mobile app elements using TestMu AI UI Inspector. Visualize the DOM, identify elements, and generate automation Xpaths for efficient testing.",
+    "description": "Inspect and interact with mobile app elements using TestMu AI UI Inspector.",
     "url": "https://www.testmuai.com/support/docs/ui-inspector/",
     "image": {
       "@type": "ImageObject",

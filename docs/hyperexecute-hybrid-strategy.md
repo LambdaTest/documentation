@@ -3,7 +3,7 @@ id: hyperexecute-hybrid-strategy
 title: Hybrid Strategy in HyperExecute
 hide_title: false
 sidebar_label: Hybrid Strategy
-description: Unlock efficient testing with HyperExecute’s Hybrid Strategy! Our guide walks you through combining AutoSplit and Matrix Strategy for parallel test execution, saving time without sacrificing test coverage.
+description: "Unlock efficient testing with HyperExecute’s Hybrid Strategy!"
 keywords:
   - TestMu AI Hyperexecute
   - TestMu AI Hyperexecute help
@@ -31,7 +31,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/hyperexecute-hybrid-strategy/"
     },
     "headline": "Hybrid Strategy in HyperExecute",
-    "description": "Unlock efficient testing with HyperExecute\u2019s Hybrid Strategy! Our guide walks you through combining AutoSplit and Matrix Strategy for parallel test execution, saving time without sacrificing test coverage.",
+    "description": "Unlock efficient testing with HyperExecute’s Hybrid Strategy!",
     "url": "https://www.testmuai.com/support/docs/hyperexecute-hybrid-strategy/",
     "image": {
       "@type": "ImageObject",

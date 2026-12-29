@@ -3,7 +3,7 @@ id: monday-integration
 title: monday.com Integration
 hide_title: true
 sidebar_label: monday.com
-description: LTestMu AI helps you manage your bugs in monday.com by moving them to project in a single click. You&#039;ll get all the details like task list, assignee, and title in you monday project.
+description: "TestMu AI helps you manage your bugs in monday.com by moving them to project in a single click."
 keywords:
   - testmu ai integrations
   - push issues to clubhouse
@@ -38,7 +38,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/monday-com-integration/"
     },
     "headline": "monday.com Integration",
-    "description": "LTestMu AI helps you manage your bugs in monday.com by moving them to project in a single click. You&#039;ll get all the details like task list, assignee, and title in you monday project.",
+    "description": "TestMu AI helps you manage your bugs in monday.com by moving them to project in a single click.",
     "url": "https://www.testmuai.com/support/docs/monday-com-integration/",
     "image": {
       "@type": "ImageObject",

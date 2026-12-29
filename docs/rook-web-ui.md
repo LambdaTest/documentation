@@ -304,7 +304,7 @@ Click **profile.yaml** to open the synchronized specification. A **README.md** l
 
 <img loading="lazy" src={require('../assets/images/rook/rook-web-profile-spec.png').default} alt="Profile YAML dialog showing local-triage, its execute hook at scripts/local-triage.mjs, and the calls capability" width="1440" height="900" className="doc_img"/>
 
-In this example, <code>local-triage</code> defines only <code>execute</code>. That is sufficient for this single-turn fixture; it does not imply that the other lifecycle phases are broken. Profiles can supply <code>prepare</code>, <code>open</code>, <code>execute</code>, <code>close</code>, and <code>collect</code> hooks. Rook performs <code>judge</code> itself. See [Lifecycle Phases](/support/docs/rook-profiles-and-hooks/#lifecycle) for ordering and phase-specific inputs and outputs.
+In this example, <code>local-triage</code> defines only <code>execute</code>. That is sufficient for this single-turn fixture; it does not imply that the other lifecycle phases are broken. Profiles can supply <code>prepare</code>, <code>open</code>, <code>execute</code>, <code>close</code>, <code>collect</code>, and, since 0.2.4, <code>revoke</code> hooks. Rook performs <code>judge</code> itself. See [Lifecycle Phases](/support/docs/rook-profiles-and-hooks/#lifecycle) for ordering and phase-specific inputs and outputs.
 
 The Web UI does not generate or edit profiles. To connect a new target, use [Prompt-Based Profile Authoring](/support/docs/rook-profiles-and-hooks/#add-a-profile-interactively) in the CLI, review the resulting scripts and permissions, test the profile, then run <code>rook sync</code>. A visible profile is not proof of successful verification on your current machine.
 
@@ -577,6 +577,15 @@ Click **View** beside a file to open it. The sample has an evidence file, <code>
 The selected result tab is reflected in the URL, so copying the browser URL preserves that tab on reload. Recipients still need access to the same environment and project. Do not substitute a local run-directory ID into a hosted URL or share a loopback viewer link as though it were public.
 
 For a useful bug report, include the run URL, scenario ID, criterion that disagrees with the observed behavior, and a sanitized evidence excerpt. Then return to [Run Details](#run-details) or [review coverage gaps](#insights).
+
+## Review Security Findings {#security}
+
+Since 0.3.0, both viewers have a **Security** tab next to **Agents**. It lists the project's <code>rook scan</code> results, newest first. Open a scan to see what was scanned, its findings by severity and status, and for each finding the quoted lines, why it matters, and how to fix it.
+
+- **Local UI:** the scans saved in this workspace. Run <code>rook ui --local</code> and open **Security**.
+- **Hosted Web UI:** the scans you sent with <code>rook sync</code>. Open your project and select **Security**.
+
+A status such as **Confirmed** or **Not reproduced** comes from a run that tested the finding. The page cannot start a scan or dismiss a finding. See [Scan an AI Agent Project](/support/docs/rook-scan/).
 
 ## Find Coverage Gaps {#insights}
 

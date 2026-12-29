@@ -3,7 +3,7 @@ id: katalon-integration-with-hyperexecute
 title: Katalon
 hide_title: true
 sidebar_label: Katalon
-description: Integrate Katalon Studio with HyperExecute for cross-platform testing! Follow our guide to perform web & mobile automation testing on multiple OS with codeless UI validation.
+description: "Integrate Katalon Studio with HyperExecute for cross-platform testing!"
 keywords:
     - hyperexecute integrations
     - hyperexecute integrations with products
@@ -33,7 +33,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/katalon-integration-with-hyperexecute/"
     },
     "headline": "Katalon",
-    "description": "Integrate Katalon Studio with HyperExecute for cross-platform testing! Follow our guide to perform web & mobile automation testing on multiple OS with codeless UI validation.",
+    "description": "Integrate Katalon Studio with HyperExecute for cross-platform testing!",
     "url": "https://www.testmuai.com/support/docs/katalon-integration-with-hyperexecute/",
     "image": {
       "@type": "ImageObject",
@@ -82,7 +82,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Create the hyperexecute.yaml file in the root directory of your Katalon project with the given parameters",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "  version: 0.1\n  globalTimeout: 90\n  testSuiteTimeout: 90\n  testSuiteStep: 90\n  \n  autosplit: true\n  \n  runson: win\n  \n  tunnel: true\n  tunnelOpts:\n    global: true\n\n  concurrency: 2\n  \n  pre: \n    - pip install requests # To install pip request\n    - python installer.py # To install the certs in the Machine \n\n  runtime: katalon\n  \n  testDiscovery:\n    type: raw\n    mode: remote\n    command: grep -lr 'testSuiteGuid' */*.ts | sed 's/:.*//' | sed 's/.ts//g'\n  \n  testRunnerCommand:  katalonc `-noSplash `-runMode=console `-projectPath=\"G:\\foreman\\Hyperexecute_Sample\\Hyperexecute_Sample.prj\" `-retry=0 `-testSuitePath=\"$test\" `-browserType=\"firefox\" `-executionProfile=\"default\" `-apiKey=\"aaa9402b-6a2e-4621-a4c3-05fe356f5aad\" `-`-config `-webui.autoUpdateDrivers=true\n  \n  retryOnFailure: false\n  maxRetries: 1"
+        "text": "  version: 0.1\n  globalTimeout: 90\n  testSuiteTimeout: 90\n  testSuiteStep: 90\n  \n  autosplit: true\n  \n  runson: win\n  \n  tunnel: true\n  tunnelOpts:\n    global: true\n\n  concurrency: 2\n  \n  pre: \n    - pip install requests # To install pip request\n    - python installer.py # To install the certs in the Machine \n\n  runtime: katalon\n  \n  testDiscovery:\n    type: raw\n    mode: remote\n    command: grep -lr 'testSuiteGuid' */*.ts | sed 's/:.*//' | sed 's/.ts//g'\n  \n  testRunnerCommand:  katalonc `-noSplash `-runMode=console `-projectPath=\"G:\\foreman\\Hyperexecute_Sample\\Hyperexecute_Sample.prj\" `-retry=0 `-testSuitePath=\"$test\" `-browserType=\"firefox\" `-executionProfile=\"default\" `-apiKey=\"<YOUR_KATALON_API_KEY>\" `-`-config `-webui.autoUpdateDrivers=true\n  \n  retryOnFailure: false\n  maxRetries: 1"
       }
     ],
     "dateModified": "2026-09-09T19:10:37+05:30"
@@ -158,7 +158,7 @@ It also comes with a built-in interface for codeless automation testing and vali
     mode: remote
     command: grep -lr 'testSuiteGuid' */*.ts | sed 's/:.*//' | sed 's/.ts//g'
   
-  testRunnerCommand:  katalonc `-noSplash `-runMode=console `-projectPath="G:\foreman\Hyperexecute_Sample\Hyperexecute_Sample.prj" `-retry=0 `-testSuitePath="$test" `-browserType="firefox" `-executionProfile="default" `-apiKey="aaa9402b-6a2e-4621-a4c3-05fe356f5aad" `-`-config `-webui.autoUpdateDrivers=true
+  testRunnerCommand:  katalonc `-noSplash `-runMode=console `-projectPath="G:\foreman\Hyperexecute_Sample\Hyperexecute_Sample.prj" `-retry=0 `-testSuitePath="$test" `-browserType="firefox" `-executionProfile="default" `-apiKey="<YOUR_KATALON_API_KEY>" `-`-config `-webui.autoUpdateDrivers=true
   
   retryOnFailure: false
   maxRetries: 1

@@ -1,6 +1,6 @@
 ﻿---
 id: smartui-upload-api-v2
-title: Getting Started With Uploading Screenshots through API for Visual Regression Testing
+title: "Upload Screenshots via API for Visual Regression"
 sidebar_label: Upload through API
 description: Discover how to leverage TestMu AI's SmartUI upload API v2 for seamless Visual Regression Testing. Learn the prerequisites, create projects.
 keywords:
@@ -42,7 +42,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/smartui-upload-api-v2/"
     },
-    "headline": "Getting Started With Uploading Screenshots through API for Visual Regression Testing",
+    "headline": "Upload Screenshots via API for Visual Regression",
     "description": "Discover how to leverage TestMu AI's SmartUI upload API v2 for seamless Visual Regression Testing. Learn the prerequisites, create projects.",
     "url": "https://www.testmuai.com/support/docs/smartui-upload-api-v2/",
     "image": {

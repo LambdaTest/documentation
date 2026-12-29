@@ -2,7 +2,7 @@
 id: smartui-project-tags
 title: Set SmartUI Project Tags from Code
 sidebar_label: Project Tags from Code
-description: Attach tags to a SmartUI project from your test code using the smartUI.tags capability, the smartUITags Playwright capability, or the tags key in the SmartUI CLI config file.
+description: "Attach tags to a SmartUI project from test code with the smartUI.tags capability, the smartUITags Playwright capability or the SmartUI CLI config file."
 keywords:
   - smartui project tags
   - smartUI.tags

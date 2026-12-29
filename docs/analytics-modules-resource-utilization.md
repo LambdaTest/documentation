@@ -2,7 +2,7 @@
 id: analytics-modules-resource-utilization
 title: Concurrency Usage Insights
 sidebar_label: Concurrency Usage Insights
-description: Optimize resource use with TestMu AI's Concurrency Usage Insights. Monitor concurrency trends at Org, Group, SubOrg levels and track custom concurrency with custom KPIs.
+description: "Optimize resource use with TestMu AI's Concurrency Usage Insights."
 keywords:
   - analytics
   - concurrency trends
@@ -32,7 +32,7 @@ import CookieTrackingLogin from '@site/src/component/CookieTracking';
       "@id": "https://www.testmuai.com/support/docs/analytics-modules-resource-utilization/"
     },
     "headline": "Concurrency Usage Insights",
-    "description": "Optimize resource use with TestMu AI's Concurrency Usage Insights. Monitor concurrency trends at Org, Group, SubOrg levels and track custom concurrency with custom KPIs.",
+    "description": "Optimize resource use with TestMu AI's Concurrency Usage Insights.",
     "url": "https://www.testmuai.com/support/docs/analytics-modules-resource-utilization/",
     "image": {
       "@type": "ImageObject",

@@ -2,7 +2,7 @@
 id: kaneai-smartui-visual-testing
 title: Visual Test Creation with KaneAI
 hide_title: false
-description: A step-by-step guide on using KaneAI to automate visual regression tests for web and mobile app tests. Learn to capture screenshots, establish baselines, compare visual changes with SmartUI, and schedule automated runs.
+description: "A step-by-step guide on using KaneAI to automate visual regression tests for web and mobile app tests."
 keywords:
   - testmu ai kaneai
   - kaneai
@@ -38,7 +38,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/kaneai-smartui-visual-testing/"
     },
     "headline": "Visual Test Creation with KaneAI",
-    "description": "A step-by-step guide on using KaneAI to automate visual regression tests for web and mobile app tests. Learn to capture screenshots, establish baselines, compare visual changes with SmartUI, and schedule automated runs.",
+    "description": "A step-by-step guide on using KaneAI to automate visual regression tests for web and mobile app tests.",
     "url": "https://www.testmuai.com/support/docs/kaneai-smartui-visual-testing/",
     "image": {
       "@type": "ImageObject",

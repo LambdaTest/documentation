@@ -2,7 +2,7 @@
 id: accessibility-test-crawler
 title: Accessibility Crawler
 sidebar_label: URL Crawler
-description: Learn how to use TestMu AI’s Crawler to automate URL extraction for accessibility testing. Configure crawl settings, include/exclude URL patterns, and analyze scan results.
+description: "Learn how to use TestMu AI’s Crawler to automate URL extraction for accessibility testing."
 keywords:
     - TestMu AI
     - Accessibility
@@ -34,7 +34,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/accessibility-test-crawler/"
     },
     "headline": "Accessibility Crawler",
-    "description": "Learn how to use TestMu AI\u2019s Crawler to automate URL extraction for accessibility testing. Configure crawl settings, include/exclude URL patterns, and analyze scan results.",
+    "description": "Learn how to use TestMu AI’s Crawler to automate URL extraction for accessibility testing.",
     "url": "https://www.testmuai.com/support/docs/accessibility-test-crawler/",
     "image": {
       "@type": "ImageObject",
@@ -85,7 +85,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@context": "https://schema.org",
       "@type": "HowTo",
       "name": "Accessibility Crawler",
-      "description": "Learn how to use TestMu AI\u2019s Crawler to automate URL extraction for accessibility testing. Configure crawl settings, include/exclude URL patterns, and analyze scan results.",
+      "description": "Learn how to use TestMu AI’s Crawler to automate URL extraction for accessibility testing.",
       "step": [
         {
           "@type": "HowToStep",

@@ -2,7 +2,7 @@
 id: smartui-storybook-globals
 title: Capture Storybook Themes and Globals with SmartUI
 sidebar_label: Capture Themes and Globals
-description: Learn how to capture Storybook stories in your own themes with the SmartUI Storybook CLI globals key, capture several themes and background colors in one build, and name the screenshots so each theme keeps its own baseline.
+description: "Capture Storybook stories in your own themes with the SmartUI Storybook CLI globals key, several themes and backgrounds per build, each with its own baseline."
 keywords:
   - SmartUI Storybook
   - SmartUI Storybook globals
@@ -32,7 +32,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/smartui-storybook-globals/"
     },
     "headline": "Capture Storybook Themes and Globals with SmartUI",
-    "description": "Learn how to capture Storybook stories in your own themes with the SmartUI Storybook CLI globals key, capture several themes and background colors in one build, and name the screenshots so each theme keeps its own baseline.",
+    "description": "Capture Storybook stories in your own themes with the SmartUI Storybook CLI globals key, several themes and backgrounds per build, each with its own baseline.",
     "url": "https://www.testmuai.com/support/docs/smartui-storybook-globals/",
     "image": {
       "@type": "ImageObject",

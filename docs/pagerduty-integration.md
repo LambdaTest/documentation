@@ -3,7 +3,7 @@ id: pagerduty-integration
 title: PagerDuty Integration
 hide_title: true
 sidebar_label: PagerDuty 
-description: You can log defects with a single click when performing cross-browser testing using TestMu AI and PagerDuty integration. Capture screenshots, pinpoint errors, and send them straight to PagerDuty from the TestMu AI platform.
+description: "You can log defects with a single click when performing cross-browser testing using TestMu AI and PagerDuty integration."
 keywords:
   - TestMu AI integration with PagerDuty
   - TestMu AI and PagerDuty Integration
@@ -29,7 +29,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/pagerduty-integration/"
     },
     "headline": "PagerDuty Integration",
-    "description": "You can log defects with a single click when performing cross-browser testing using TestMu AI and PagerDuty integration. Capture screenshots, pinpoint errors, and send them straight to PagerDuty from the TestMu AI platform.",
+    "description": "You can log defects with a single click when performing cross-browser testing using TestMu AI and PagerDuty integration.",
     "url": "https://www.testmuai.com/support/docs/pagerduty-integration/",
     "image": {
       "@type": "ImageObject",

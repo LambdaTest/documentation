@@ -3,7 +3,7 @@ id: mark-as-bug-in-real-time-testing
 title: Mark As Bug In Real Time Testing
 hide_title: true
 sidebar_label: Mark As Bug
-description: Mark your bugs while performing Real Time testing on TestMu AI. Just a single click and you can share bugs to your favourite project management tools like Jira, Asana, Trello etc.
+description: "Mark your bugs while performing Real Time testing on TestMu AI."
 keywords:
   - bug reporting
   - mark as bug
@@ -35,7 +35,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/mark-as-bug/"
     },
     "headline": "Mark As Bug In Real Time Testing",
-    "description": "Mark your bugs while performing Real Time testing on TestMu AI. Just a single click and you can share bugs to your favourite project management tools like Jira, Asana, Trello etc.",
+    "description": "Mark your bugs while performing Real Time testing on TestMu AI.",
     "url": "https://www.testmuai.com/support/docs/mark-as-bug/",
     "image": {
       "@type": "ImageObject",

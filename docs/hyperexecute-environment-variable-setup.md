@@ -3,7 +3,7 @@ id: hyperexecute-environment-variable-setup
 title: HyperExecute Environment Variable Setup
 hide_title: true
 sidebar_label: HyperExecute Environment Variable Setup
-description: Find out how to get access to HyperExecute authentication credentials, fetching them from the Automation tab in your TestMu AI profile, and configuring them on Mac OSX/Linux, Windows systems.
+description: "Get your HyperExecute authentication credentials from the Automation tab in your TestMu AI profile and configure them on Mac OSX, Linux and Windows."
 keywords:
 - TestMu AI automation
 - TestMu AI environment variables
@@ -37,7 +37,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/hyperexecute-environment-variable-setup/"
     },
     "headline": "HyperExecute Environment Variable Setup",
-    "description": "Find out how to get access to HyperExecute authentication credentials, fetching them from the Automation tab in your TestMu AI profile, and configuring them on Mac OSX/Linux, Windows systems.",
+    "description": "Get your HyperExecute authentication credentials from the Automation tab in your TestMu AI profile and configure them on Mac OSX, Linux and Windows.",
     "url": "https://www.testmuai.com/support/docs/hyperexecute-environment-variable-setup/",
     "image": {
       "@type": "ImageObject",

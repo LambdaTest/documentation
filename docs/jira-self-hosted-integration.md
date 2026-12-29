@@ -3,7 +3,7 @@ id: jira-self-hosted-integration
 title: Self-Hosted Jira Integration | TestMu AI
 hide_title: true
 sidebar_label: Self-Hosted Jira
-description: TestMu AI and Self-hosted Jira integration allow you to integrate your self-hosted Jira instance and create the issues directly from the TestMu AI platform to your Jira dashboard. 
+description: "Integrate your self-hosted Jira instance with TestMu AI and create issues directly from the TestMu AI platform in your Jira dashboard."
 keywords:
     - Jira Data Center OAuth 2.0
     - Jira Data Center integration
@@ -42,7 +42,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/jira-self-hosted-integration/"
     },
     "headline": "Self-Hosted Jira Integration",
-    "description": "TestMu AI and Self-hosted Jira integration allow you to integrate your self-hosted Jira instance and create the issues directly from the TestMu AI platform to your Jira dashboard.",
+    "description": "Integrate your self-hosted Jira instance with TestMu AI and create issues directly from the TestMu AI platform in your Jira dashboard.",
     "url": "https://www.testmuai.com/support/docs/jira-self-hosted-integration/",
     "image": {
       "@type": "ImageObject",

@@ -3,7 +3,7 @@ id: kaneai-release-notes
 title: KaneAI Release Notes
 hide_title: false
 sidebar_label: Release Notes
-description: Keep yourself informed about new releases from KaneAI. View our AI-powered testing assistant's detailed release notes, which include new features and enhancements.
+description: "Keep yourself informed about new releases from KaneAI."
 keywords:
   - TestMu AI Hyperexecute
   - TestMu AI Hyperexecute help
@@ -31,7 +31,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/kaneai-release-notes/"
     },
     "headline": "KaneAI Release Notes",
-    "description": "Keep yourself informed about new releases from KaneAI. View our AI-powered testing assistant's detailed release notes, which include new features and enhancements.",
+    "description": "Keep yourself informed about new releases from KaneAI.",
     "url": "https://www.testmuai.com/support/docs/kaneai-release-notes/",
     "image": {
       "@type": "ImageObject",
