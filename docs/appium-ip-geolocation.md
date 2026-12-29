@@ -114,7 +114,7 @@ IP geolocation is provided by third-party geo vendors, and the availability of g
 
 ## Support for Automation on Real Devices
 
-To harness the **IP Geolocation** feature in your automated tests, employ the `geoLocation` capability along with a two-letter country code from the list of supported countries provided below. This capability enables you to modify the device's geolocation to the specified location. If this capability is not added, the device will automatically update its geolocation based on its physical location.
+Add the `geoLocation` capability with a code from the list of supported locations below. Countries use two letters (`FR`); many cities and regions use a longer code (`US/NYC`). This capability enables you to modify the device's geolocation to the specified location. If this capability is not added, the device will automatically update its geolocation based on its physical location.
 
 **Java Example:** 
 <VerifiedTag value="Verified" />
@@ -125,6 +125,8 @@ DesiredCapabilities capabilities = new DesiredCapabilities();
 capabilities.setCapability("geoLocation", "FR");
 // Add other capabilities as needed
 ```
+
+With Selenium 4.9 or later, put it in an `LT:Options` map. See [Selenium 4 capabilities](/support/docs/selenium-automation-capabilities/#selenium-4-capabilities-and-above).
 
 ## Supported IP Geolocations
 
@@ -155,7 +157,7 @@ Below is the list of supported countries along with their respective country cod
 | Bosnia and Herzegovina            | BA       |
 | Boston, Massachusetts (US)        | US/BO    |
 | Brazil                            | BR       |
-| British Colombia (Canada)         | CA/BC    |
+| British Columbia (Canada)         | CA/BC    |
 | Brunswick, Maine (US)             | US/BWK   |
 | Buffalo, New York (US)            | US/BU    |
 | Bulgaria                          | BG       |
@@ -240,7 +242,7 @@ Below is the list of supported countries along with their respective country cod
 | Monticello, Illinois (US)         | US/MO    |
 | Morocco                           | MA       |
 | Nebraska (US)                     | US/NB    |
-| New Hamisphere (US)               | US/NH   |
+| New Hampshire (US)               | US/NH   |
 | New Jersey, New Jersey            | X4       |
 | New Orleans, Louisiana (US)       | US/NO    |
 | New York City, New York (US)      | US/NYC   |

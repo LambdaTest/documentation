@@ -153,7 +153,7 @@ This zip file contains the tunnel binary which will help in establishing a secur
 LT --user {user's login email} --key {user's access key} --tunnelName {user's tunnel name}
 ```
 
-So for example, if your user login email is example@lambdatest.com, user key is 123456789abcdefghijklmnopqrstuv and tunnel name is <BrandName />, the command would be:
+So for example, if your user login email is example@lambdatest.com, user key is 123456789abcdefghijklmnopqrstuv and tunnel name is LambdaTest, the command would be:
 
 <VerifiedTag value="Verified" />
 
@@ -209,7 +209,6 @@ Once you press the **‘Start’**  button, your test will start and you will 
 
 >**NOTE:** If `http://localhost:{port}`  does not work then try with either `http://localhost.lambdatest.com:{port}`  or your machine’s private IP `http://{IP}:{port}`.
 
->Notice how the font changed from Android to iOS or rather from Google Chrome to Mozilla Firefox, in the above images of local testing on Android & iOS. That right there is a cross browser compatibility issue!
 
 ## Testing Local Folder Files Using <BrandName /> tunnel
 ***
@@ -254,7 +253,7 @@ Test the performance of your web-app through different geographic locations usi
 
 >**How can Geolocation Testing help you?**    
 **1. SERPs – Search Engine Result Pages:**  For a website that is targeting an audience from different parts of the globe. It is always recommended to have a constant check on SERPs to address your website according to the respective trends of different geographies. This is extremely necessary for clothing brands. Traditional wearing differs from one country to another.   
-**2. GDPR compliance – General Data Protection Rule Compliance:**  Payment Gateways may differ from one geography to another due to different GDPR compliance for different geographies.   
+**2. GDPR compliance – General Data Protection Regulation:**  Privacy rules such as the GDPR apply in some regions and not in others. A cookie notice or consent form may have to look different depending on where the visitor is.   
 **3. Billing:**  Your billing page should support currency conversion with respect to the IP. So if a user from the US would show up at your website then he/she should be billed in USD, similarly if one is visiting from France then the bill should be presented in Euros.   
 **4. Google Ads:**  They also differ from one geographic region to another. You need to check through IPs of different geolocations regarding which ads are visible and in what manner?    
 **5. Bandwidth:**  4G may or may not be available to every one of your targeted geography and even if it is available. The available bandwidth will usually be different. Meaning some countries would provide a faster download speed in 4G as compared to others. So you need to be mindful of the content optimization according to your targeted geolocations. Testing from IPs belonging to different geolocations will help you get a realistic view of page loading speed. A faster page loading will not only help in pleasing your customers, but it would also help in ranking higher in SERPs.   
