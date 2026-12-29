@@ -50,6 +50,8 @@ Use TestMu Embody whenever the work needs a device or a desktop that your own co
 | Work on the web | Runs Playwright or Puppeteer scripts, checks a preview or localhost, sees a site from another country, or extracts data, in a cloud Chrome | [Run browser tasks in cloud Chrome](/support/docs/embody-cloud-browser/) |
 | Cross the web and the device | Does a step in a mobile app on a phone and checks the result on the web, or the other way round | [Chrome and a device together](/support/docs/embody-cloud-browser/#chrome-and-a-device-together) |
 
+TestMu Embody also runs your GitHub Actions jobs. To set this up, see [How to run GitHub Actions jobs on TestMu Embody runners](/support/docs/embody-runners/).
+
 ## Example Requests
 
 ---

@@ -107,13 +107,13 @@ To confirm the job ran on TestMu Embody, open its log and expand **Set up job**.
 
 Open **Runners** in the TestMu Embody dashboard. The page, headed **Jobs**, lists each job with its status, repository, branch, run time and credits used.
 
-<img loading="lazy" src={require('../assets/images/embody-runners/embody-runners-jobs-list.webp').default} alt="Jobs page with two passed build jobs, monthly minutes and credits, and a 12 hour summary" width="1167" height="388" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/embody-runners/embody-runners-jobs-list.webp').default} alt="Jobs page with passed and waiting jobs, the month's minutes and credits, and a 12 hour summary" width="1687" height="1034" className="doc_img"/>
 
-Select a job to see how long it ran, how long it waited for a machine and the credits it used.
+Select a job to see how long it ran, how long it waited for a machine, the credits it used and the runner it ran on. The **Metrics** tab charts CPU, memory, disk and network.
 
-<img loading="lazy" src={require('../assets/images/embody-runners/embody-runners-job-summary.webp').default} alt="Passed build job with a 2 second run time, a 4 second wait and 0.2 credits" width="801" height="204" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/embody-runners/embody-runners-job-summary.webp').default} alt="Passed job with run time, wait time, credits, branch, runner label and CPU, memory, disk and network charts" width="1687" height="1084" className="doc_img"/>
 
-The **Logs** tab lets you search and download the log. **Metrics** and **Steps** show the rest.
+The **Logs** tab lets you search and download the log, and the **Steps** tab lists each step.
 
 <img loading="lazy" src={require('../assets/images/embody-runners/embody-runners-job-logs.webp').default} alt="Logs tab of a job with a search box, a Download button and the runner log" width="801" height="359" className="doc_img"/>
 
