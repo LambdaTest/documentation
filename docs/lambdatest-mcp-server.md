@@ -181,7 +181,7 @@ TestMu AI MCP Server provides 110 tools in nine product families. Each tool does
 |---|---|---|
 | [Automation](/support/docs/automation-mcp-server/) | 23 | Web and app automation builds, tests, command, network, console and Selenium logs, sessions, tunnels and concurrency. |
 | [HyperExecute](/support/docs/hyperexecute-mcp-server/) | 13 | Generate HyperExecute YAML, search the docs, and inspect jobs, stages, logs and artifacts. |
-| [SmartUI](/support/docs/smartui-mcp-server/) | 13 | Find changed screenshots, summarize comparisons, approve or reject them, and merge baselines. |
+| [SmartUI](/support/docs/smartui-mcp-server/) | 24 | Find changed screenshots, read Visual AI summaries and diffs, approve or reject screenshots, merge baselines and manage AI ignore rules. For the compute-heavy analysis, use the [SmartUI MCP server](/support/docs/smartui-mcp-guide/), which runs on your machine. |
 | [Test Manager](/support/docs/test-manager-mcp-server/) | 28 | Generate test cases with AI, build test runs, record results, and track milestones and coverage. |
 | [Mobile apps and devices](/support/docs/native-app-automation-mcp/) | 10 | Upload and list apps, find real devices, and list app builds and sessions. |
 | [Accessibility](/support/docs/accessibility-mcp-server/) | 4 | Scan public URLs or a local app through a tunnel, and read scan reports. |
@@ -289,7 +289,6 @@ Version 1.1.0 renamed every tool and split the tools that took an `action` or `r
 | `getHyperExecuteStageTasks` | `hyperexecute_list_stage_tests` |
 | `getHyperExecuteStage` | `hyperexecute_list_task_stages` |
 | `answerHyperExecuteQuery` | `hyperexecute_search_docs` |
-| `smartui_comparison_analyze` | `smartui_analyze_comparison` |
 | `smartui_screenshot_upload` | `smartui_upload_screenshots` |
 
 </details>
@@ -305,6 +304,7 @@ Version 1.1.0 renamed every tool and split the tools that took an `action` or `r
 | `smartui_comparison_query` | `smartui_list_comparisons`, `smartui_get_comparison` |
 | `smartui_screenshot_review` | `smartui_approve_screenshot`, `smartui_reject_screenshot` |
 | `smartui_baseline_manage` | `smartui_merge_branch_baseline`, `smartui_merge_build_baseline` |
+| `smartui_comparison_analyze`, `smartui_analyze_comparison` | Removed: `smartui_get_comparison` returns the mismatch and image URLs, and `smartui_load_ai_summary` describes what changed |
 | `getAccessibilityReport` | `a11y_run_scan` (new scan), `a11y_get_report` (read a scan by `testId`) |
 | `tm_get_test_cases` | `tm_list_test_cases`, `tm_get_test_case` |
 | `tm_get_test_runs` | `tm_list_test_runs`, `tm_get_test_run` |
