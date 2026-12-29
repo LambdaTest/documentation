@@ -79,7 +79,9 @@ import { CookieTrackingSignup } from '@site/src/component/CookieTracking';
 
 # <BrandName /> Support Access
 ***
-The Support Access feature allows authorised TestMu AI support personnel to temporarily access your TestMu AI account for triaging and technical assistance purposes. This access is granted only with your consent and can be revoked at any time.
+Support Access lets authorised <BrandName /> support staff open your account for a while to look into a problem you reported. An admin has to grant it, and can revoke it at any time.
+
+You don't need to grant access to ask a question. For general help, write to [support@testmuai.com](mailto:support@testmuai.com) or use the chat in your dashboard.
 
 :::note
 **Only users with admin access in the organization can provide support access.**

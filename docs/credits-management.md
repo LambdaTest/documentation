@@ -280,7 +280,7 @@ Open the **Groups** tab and add a budget there.
 Both balance thresholds are entered as an absolute number of credits.
 
 :::tip
-**Recommendation:** Start with a soft limit (e.g., 70–80% of your monthly plan) and a hard limit (e.g., 90%).
+**Recommendation:** Set the warning at about 20–30% of your monthly credits, and the block at about 10%. Both numbers are the credits you have left, not the credits you have used.
 :::
 
 ---
@@ -462,7 +462,7 @@ When fewer scenarios than the selected Max Scenarios are generated, the differen
 
 **Q: Can I cap my organization’s usage?**
 
-Yes, set **Soft** and **Hard** limits (Admins only).
+Yes. Admins can set **Warn when balance falls below** and **Block usage when balance falls below** on the [Alerts page](#set-credit-alerts-and-usage-limits-admins-only), and cap a single group or sub-organization with a [budget](#set-credit-usage-limits-admins-only).
 
 **Q: Is KaneAI test execution charged in credits?**
 

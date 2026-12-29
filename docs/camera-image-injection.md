@@ -113,7 +113,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 1,
           "name": "Step 1: Upload image to TestMu AI",
-          "text": "You can use the following curl command to upload any image of your choice to the TestMu AI cloud. Please note that we support only JPG, JPEG, and PNG formats which can be 10 MB or less. {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" -X POST \"https://mobile-mgm.lambdatest.com/mfs/v1.0/media/upload\" -F \"mediafile=@\"/Users/macuser/Downloads/image.jpeg\"\" -F \"type=\"image\"\" -F \"custom_id=\"SampleImage\"\"} Response of above cURL will be a JSON object containing the media_url of the format - lt://MEDIA123456789123456789 as shown below.",
+          "text": "You can use the following curl command to upload any image of your choice to the TestMu AI cloud. Please note that we support only JPG, JPEG, and PNG formats which can be 10 MB or less. {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" -X POST \"https://mobile-mgm.lambdatest.com/mfs/v1.0/media/upload\" -F \"media_file=@/Users/macuser/Downloads/image.jpeg\" -F \"type=image\" -F \"custom_id=SampleImage\"} Response of above cURL will be a JSON object containing the media_url of the format - lt://MEDIA123456789123456789 as shown below.",
           "url": "https://www.testmuai.com/support/docs/camera-image-injection/#step-1-upload-image-to-testmu-ai"
         },
         {
@@ -212,7 +212,7 @@ You can use the following curl command to upload any image of your choice to the
 
 <div className="lambdatest__codeblock">
 <CodeBlock className="language-bash">
-{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://mobile-mgm.lambdatest.com/mfs/v1.0/media/upload" -F "media_file=@"/Users/macuser/Downloads/image.jpeg"" -F "type="image"" -F "custom_id="SampleImage""`}
+{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://mobile-mgm.lambdatest.com/mfs/v1.0/media/upload" -F "media_file=@/Users/macuser/Downloads/image.jpeg" -F "type=image" -F "custom_id=SampleImage"`}
 </CodeBlock>
 </div>
 
@@ -250,12 +250,12 @@ You can use the appium capability to turn the image injection on in your applica
 </TabItem>
 
 
-<TabItem value="JavaScript" label="JavaScript" default>
+<TabItem value="java" label="Java">
 
   <VerifiedTag value="Verified" />
 
   <div className="lambdatest__codeblock">
-  <CodeBlock className="language-javascript">
+  <CodeBlock className="language-java">
   {`DesiredCapabilities desiredCapabilities = new DesiredCapabilities();
 desiredCapabilities.setCapability("enableImageInjection", "true");`}
   </CodeBlock>
@@ -265,7 +265,7 @@ desiredCapabilities.setCapability("enableImageInjection", "true");`}
 
 ### Step 3: Inject the image
 
-Refer to the code snippets given below to upload the image with the action `ImageInjection`. Please make sure that the image needs to be injected before the camera is triggered in your application. This is due to the fact that the camera only captures the image injected at the last. 
+Run this command in your test before the app opens the camera. The camera always shows the last image you injected.
 
 <Tabs className="docs__val">
 
@@ -281,13 +281,13 @@ Refer to the code snippets given below to upload the image with the action `Imag
 </TabItem>
 
 
-<TabItem value="JavaScript" label="JavaScript" default>
+<TabItem value="java" label="Java">
 
   <VerifiedTag value="Verified" />
 
   <div className="lambdatest__codeblock">
-  <CodeBlock className="language-javascript">
-  {`driver.execute_script("lambda-image-injection=media_url") //Add media_url here`}
+  <CodeBlock className="language-java">
+  {`((JavascriptExecutor) driver).executeScript("lambda-image-injection=media_url"); // Add media_url here`}
   </CodeBlock>
   </div>
 </TabItem>

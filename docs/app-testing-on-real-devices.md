@@ -76,9 +76,9 @@ import TabItem from '@theme/TabItem';
 
 # Getting started with Real Device App Testing
 
-Real device app testing is the process of testing a mobile application to ensure that their functionality and usability is not compromised when installed across multiple Android and iOS devices. With <BrandName />, you can test mobile applications manually to ensure they perform seamlessly across 50,000+ real Android and iOS devices.
+To test your app on a real phone from your browser, open **App Testing** under **Real Device**, upload the app, pick a device and click **Start**. You get a live session on a physical Android or iOS device, one of 50,000+, with tools for screenshots, recording, logs and network conditions.
 
-For the basics, see our guide on [how to test on real devices](https://www.testmuai.com/blog/real-device-testing/).
+To test a website instead of an app, see [real device browser testing](/support/docs/browser-testing-on-real-devices/). For the ideas behind it, read [how to test on real devices](https://www.testmuai.com/blog/real-device-testing/).
 
 :::info Plan requirement
 
@@ -104,11 +104,11 @@ The free plan includes 5 live sessions on real devices every month, each up to 2
 
 **Step 3**: You can upload an application directly from your system or by entering a valid public URL. Once the app gets uploaded you can select the app from the **applist** or use the search bar to find a specific application. The uploading time may vary depending on the size of the application.
 
-In the case of **Android**, you can install from Play Store or App Center. 
+On **Android**, you can also [install from the Play Store](/support/docs/install-apps-from-play-store/).
 
 <img loading="lazy" src={require('../assets/images/mobile-app-testing/rdapptesting/androidlaunch3.png').default} alt="Native Mobile App Testing"  className="doc_img" width="1366" height="629"/>
 
-In the case of **iOS**, you can install from the App Store, Test Flight or from App Center. 
+On **iOS**, you can also [install from the App Store](/support/docs/install-apps-from-app-store/) or [TestFlight](/support/docs/install-apps-from-test-flight/). Microsoft [retired App Center](https://learn.microsoft.com/en-us/appcenter/retirement) on March 31, 2025, so use one of these options instead.
 
 <img loading="lazy" src={require('../assets/images/mobile-app-testing/rdapptesting/ioslaunch3.png').default} alt="Real "  className="doc_img" width="1366" height="629"/>
 
@@ -116,7 +116,7 @@ In the case of **iOS**, you can install from the App Store, Test Flight or from 
 
 <img loading="lazy" src={require('../assets/images/mobile-app-testing/rdapptesting/choosedeviceregion.png').default} alt="Real Device Region Feature"  className="doc_img" width="1366" height="629"/>
 
-**Step 5**: Select the **Tunnel** option in the top right corner (optional) to test your locally hosted and privately hosted websites.
+**Step 5**: Select the **Tunnel** option in the top right corner (optional) to test an app that uses a local or private server.
 
 Check out our detailed [support documentation](/support/docs/testing-locally-hosted-pages/) to learn how to activate the LT Tunnel.
 
@@ -169,6 +169,8 @@ desired_caps = {
     "video": True
 }
 ```
+
+With Appium Python Client 2.3.0 or later, put these settings in an `lt:options` dictionary, as shown in [Appium with Python](/support/docs/appium-python/).
 
 </TabItem>
 

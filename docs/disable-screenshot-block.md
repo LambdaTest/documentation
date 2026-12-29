@@ -99,18 +99,16 @@ import VerifiedTag from '@site/src/component/verifiedTag';
   }) }}
 />
 
-<RealDeviceTag value="Real Device" /> <VirtualDeviceTag value="Virtual Device" />
+<RealDeviceTag value="Real Device" />
 
-## Introduction
----
+If your own Android app doesn't allow screenshots, its screens come out black in <BrandName /> screenshots and session videos. Disable Screenshot Block fixes that for apps you upload:
 
-If your app doesn't allow screenshot to be taken of the app and you want to test your app's performance without any hindrance, you can use this tool. You can test your apps with this tool in our app-live tests and app automation tests.
-This document details all you need to know about the tool.
+- **In App Automation**, add `"enableScreenshotUnblock": true` to your capabilities.
+- **In App Live**, turn on the **disable screenshot block** toggle that appears after you upload the app.
 
-<BrandName /> now supports disable screenshot block for Android real devices. This new feature allows you to test your application on our platform without any issue of video coming black in between or screenshots of the app not getting captured(due to app's properties)
+It works on Android real devices, on all OS versions, for apps uploaded after June 28, 2023.
 
 :::info
-**OS Version:** Android Disable Screenshot Unblock is supported for all os versions.
 
 This feature is in the **beta phase**. To enable it, please reach out to our 24x7 Chat Support by clicking on  <span className="doc__lt" onClick={() => window.openLTChatWidget()}>**24x7 Chat Support**</span> or you could also mail us at [support@testmuai.com](mailto:support@testmuai.com).
 
@@ -138,6 +136,8 @@ capabilities.setCapability("app", "YOUR_APP_URL");
 // Capture screens that set FLAG_SECURE
 capabilities.setCapability("enableScreenshotUnblock", true);
 ```
+
+This sample is written for Selenium 3. With Selenium 4.9 or later, put <BrandName /> capabilities inside `LT:Options`. See [Selenium 4 capabilities](/support/docs/selenium-automation-capabilities/#selenium-4-capabilities-and-above).
 
 </TabItem>
 
