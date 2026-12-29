@@ -70,7 +70,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
   }) }}
 />
 # Test Apps Installed via Firebase App Distribution
-You can install builds from Firebase App Distribution on a <BrandName /> real device without downloading and uploading them yourself. Connect your Firebase account once, then pick a build from App Live.
+You can install builds from Firebase App Distribution on a <BrandName /> real device without downloading and uploading them yourself. Connect your Firebase account, then pick a build from App Live.
 
 :::tip
 Access to the project is granted only if- 

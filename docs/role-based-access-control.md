@@ -74,7 +74,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 
 ***
 
-Give each team member a role, and put members in groups, to control what they can open and change in your <BrandName /> organization. This page covers adding members and managing groups. For the access model itself, see the guide to [role-based access control](https://www.testmuai.com/learning-hub/role-based-access-control/).
+For every enterprise that uses cloud services, access management for those cloud resources is vital. <BrandName /> RBAC is an authorization system that allows seamless access management of <BrandName /> resources. With <BrandName /> role-based access control, you can control who has access to <BrandName /> resources, how they can leverage those resources, and what domains they can have access to. For the access model itself, see the guide to [role-based access control](https://www.testmuai.com/learning-hub/role-based-access-control/).
 
 The <BrandName /> RBAC will help you in creating the different teams and allot concurrency to those teams. In this way, you can perform the test automation by dividing the concurrency among the teams.
 

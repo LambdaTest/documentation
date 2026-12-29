@@ -297,22 +297,11 @@ You can run a set of Android Debug Bridge (ADB) commands inside an Appium test o
 driver.execute_script("lambda-adb", params)
 ```
 
-## Which commands work where
-
-| Command | Public real devices | Private real devices | Virtual devices |
-|---|---|---|---|
-| Swipe, clipboard, home button, auto rotate | Yes | Yes | Yes |
-| App notifications, battery optimization, fixed rotation, disabling animations | Yes | Yes | Yes |
-| `dumpsys`, `cat /proc/version` | Yes | Yes | No |
-| `getprop` | Yes | Yes | Yes |
-| `pm`, `rm`, `mkdir`, `screencap`, `content`, `am`, `setprop`, `ls`, `cat` | No | Yes | No |
-| `ping -c 4`, automatic time and time zone | No | No | Yes |
-
 To type ADB commands by hand in a live session, see [ADB shell in manual testing](/support/docs/real-device-adb-shell/).
 
 ## Supported Commands
 
-> **NOTE :** Support differs by command. The **Real Device** and **Virtual Device** tags next to each command show where it works.
+> **NOTE :** All these commands are supported on both Real and Virtual Devices except for the [**adb shell dumpsys**](/support/docs/adb-commands-support/#adb-shell-command) command, which is not supported for Virtual Device.
 
 ###  Swipe
 **adb shell input swipe** <RealDeviceTag value="Real Device" /> <VirtualDeviceTag value="Virtual Device" />

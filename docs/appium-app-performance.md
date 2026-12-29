@@ -88,7 +88,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
   }) }}
 />
 <RealDeviceTag value="Real Device" /> 
-To record CPU, memory, disk, frame rate, network, battery and startup time during an Appium test, set `appProfiling: true` and `resignApp: true`. The numbers appear in the test's App Profiling tab, and you can fetch them through an API.
+To record CPU, memory, disk, frame rate and network use during an Appium test, plus battery and startup time on Android, set `appProfiling: true` and `resignApp: true`. The numbers appear in the test's App Profiling tab, and you can fetch them through an API.
 
 You can enable performance tracking in your existing automation tests with the following capability:
 
