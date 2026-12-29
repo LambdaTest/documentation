@@ -95,10 +95,10 @@ The SmartUI Analytics module is currently in  <NewTag value="BETA" bgColor="#ffe
 | **Users** | Users, Teams |
 | **Tags** | Project Tags |
 
-All SmartUI widgets support the same filters. Use **Users** to see builds run by selected people, and **Teams** to see builds run by members of a team.
+All SmartUI widgets support the same filters. Use **Users** to see builds run by selected people, and **Teams** to see builds run by the current members of a team. **Created By** also filters by the person who ran the build, so you only need one of **Users** or **Created By**.
 
 :::warning
-**Apply to all** replaces the filters already saved on the other widgets in the dashboard.
+**Apply to all** replaces the saved filters on every other widget in the dashboard, including widgets that do not support the filters you picked. It can also reset their **Display Options**, such as graph type. This cannot be undone.
 :::
 
 ## SmartUI Snapshot
