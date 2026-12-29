@@ -3,7 +3,7 @@ id: rook-scan
 toc_max_heading_level: 2
 title: Scan an AI Agent Project for Security Problems With Rook CLI
 hide_title: false
-sidebar_label: Security Scan
+sidebar_label: Rook Scan
 description: Check an agent project's settings, MCP servers, hooks, skills, instructions, and code for security problems with rook scan, gate a build on it, and test the findings.
 keywords:
   - rook scan
@@ -275,11 +275,14 @@ Rook can attack your running agent to see whether a finding is real. This part s
 
 ```bash
 rook generate --from-scan
+rook sync
 rook run
 rook report
 ```
 
 `rook generate --from-scan` writes at most one adversarial scenario for each open finding that a run can test. It needs no `--total`; add one to write fewer. It cannot be combined with `--class`, `--category`, `--feature`, `--per-feature`, `--replace`, `--force`, `--resume`, or free text. The latest scan must have finished.
+
+`rook sync` copies your agents to the Rook service, with the new scenarios, the profiles, and the hook scripts as written. It also sends your saved scans, with keys masked ([details](#security-page)). Sync needs a plan that includes Rook cloud. On such a plan, `rook run` stops with `Sync required:` and exits `1` until you sync. On a plan without Rook cloud, [sync is refused](/support/docs/agent-assurance-troubleshooting/#plan-refusals): skip it and use `rook run --local`. A `--local` run does not change the status of a finding.
 
 `rook report` then shows each finding with its status. Rook works the status out from your latest runs:
 
