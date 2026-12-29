@@ -1060,6 +1060,15 @@ module.exports = {
       },
       {
         type: "category",
+        label: "CI Runners",
+        className: "menu-bold",
+        collapsed: true,
+        items: [
+          { type: "doc", label: "GitHub Actions Runners", id: "embody-runners" },
+        ],
+      },
+      {
+        type: "category",
         label: "Reference",
         className: "menu-bold",
         collapsed: true,
@@ -1092,6 +1101,7 @@ module.exports = {
           { type: "doc", label: "Quickstart", id: "agent-assurance-quickstart" },
         ],
       },
+      { type: "doc", label: "Rook Scan", id: "rook-scan", className: "menu-new" },
       {
         type: "category",
         label: "Guides",
@@ -1101,7 +1111,6 @@ module.exports = {
           { type: "doc", label: "Profiles, Hooks & Phases", id: "rook-profiles-and-hooks" },
           { type: "doc", label: "Generate & Manage Scenarios", id: "agent-assurance-scenarios" },
           { type: "doc", label: "Run Tests", id: "agent-assurance-run-tests" },
-          { type: "doc", label: "Security Scan", id: "rook-scan" },
           { type: "doc", label: "Local & Hosted UIs", id: "rook-web-ui" },
           { type: "doc", label: "Verdicts & Reports", id: "agent-assurance-results-and-evidence" },
         ],

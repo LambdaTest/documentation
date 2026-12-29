@@ -25,7 +25,7 @@ canonical: https://www.testmuai.com/support/docs/embody-credits-plans/
 
 # How Do Credits and Plans Work in TestMu Embody?
 
-TestMu Embody is paid in credits for every minute a machine is held, from ready to release, or a cloud Chrome session is connected. One balance pays for every machine type and for cloud Chrome, and your plan sets your monthly credits, parallel sessions and longest session.
+TestMu Embody is paid in credits for every minute a machine is held, from ready to release, a cloud Chrome session is connected, or a GitHub Actions runner job runs. One balance pays for every machine type, for cloud Chrome and for runners, and your plan sets your monthly credits, parallel sessions and longest session.
 
 For an introduction to the product, see [TestMu Embody overview](/support/docs/embody-overview/). To run your first session, see [How to start your first TestMu Embody session](/support/docs/embody-quickstart/).
 
@@ -57,6 +57,37 @@ The meter starts when the machine is ready and stops when the lease ends. The ch
 
 A cloud Chrome session is billed at its own rate, for each minute the browser is connected, idle minutes included. Queue time is free. It is for Playwright or Puppeteer scripts that connect straight to a hosted Chrome without leasing a machine. Each connection is a separate session, and closing the browser ends it. A browser you open on a leased Mac or Linux desktop is charged at that machine's rate, not the cloud Chrome rate. See [How to run browser tasks in cloud Chrome](/support/docs/embody-cloud-browser/).
 
+### What a runner minute costs
+
+A runner is a machine for a GitHub Actions job. It uses credits only while the job runs, and queue time is free. The same credit balance pays for runners, sandboxes and cloud Chrome. Runners are for paid plans: the Free plan does not include them.
+
+| Runner | Credits a minute | Price a minute |
+| --- | --- | --- |
+| Ubuntu x64, 2 vCPUs | 0.2 | $0.002 |
+| Ubuntu x64, 4 vCPUs | 0.4 | $0.004 |
+| Ubuntu x64, 8 vCPUs | 0.8 | $0.008 |
+| Ubuntu x64, 16 vCPUs | 1.6 | $0.016 |
+| Ubuntu x64, 32 vCPUs | 3.2 | $0.032 |
+| Ubuntu ARM, 2 vCPUs | 0.125 | $0.00125 |
+| Ubuntu ARM, 4 vCPUs | 0.25 | $0.0025 |
+| Ubuntu ARM, 8 vCPUs | 0.5 | $0.005 |
+| Ubuntu ARM, 16 vCPUs | 1 | $0.010 |
+| Ubuntu ARM, 32 vCPUs | 2 | $0.020 |
+| macOS M4, 6 vCPUs | 4 | $0.040 |
+
+A Mac has two rates. A Mac sandbox is 1 credit a minute, and a macOS runner on M4 is 4 credits a minute. Windows runners and static IPs are not offered.
+
+### Storage and caching for runners
+
+| Item | Credits | Price |
+| --- | --- | --- |
+| Sticky disks, per GB a month | 25 | $0.25 |
+| Docker layer caching, per GB a month | 25 | $0.25 |
+| GitHub Actions cache, free per repo a week | 0 | 10 GB on Starter, 25 GB on Builder and Team |
+| GitHub Actions cache above the free quota, per GB a month | 3.5 | $0.035 |
+
+Sticky disks and Docker layer caching work on Ubuntu and macOS runners, on paid plans. Each is removed after 7 days unused. Storage is read every hour and charged for that hour, about 0.034 credits per GB. Cache above the free quota is charged on paid plans only.
+
 ## Plans
 
 ---
@@ -66,6 +97,7 @@ A cloud Chrome session is billed at its own rate, for each minute the browser is
 | Price a month | $0 | $9 | $49 | $149 | Custom |
 | Credits | 500 once | 1,000 a month | 5,500 a month | 20,000 a month | By contract |
 | Parallel sessions | 1 | 2 | 5 | 20 | Custom |
+| Parallel runner jobs | Not included | 5 | 30 | 100 | More than 100 |
 | Longest session | 30 minutes | 2 hours | 4 hours | 6 hours | Custom |
 | Real devices | Limited devices | Standard devices | All, latest included | All, latest included | All, plus private |
 | Macs | Older models | All, latest included | All, latest included | All, latest included | All, plus private |
