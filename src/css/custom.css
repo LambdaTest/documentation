@@ -227,6 +227,21 @@ body {
   font-weight: 600;
 }
 
+/* "New" tag on one sidebar entry, set with the `menu-new` class on that entry
+   in sidebars.js. Same look as .newTagColor (the Beta tag). Remove the class
+   when the page is no longer new. */
+.menu-new > .menu__link::after {
+  content: "New";
+  flex-shrink: 0;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border: 1px solid #BF3989;
+  border-radius: 20px;
+  color: var(--new-tag-color);
+  font-size: 10px;
+  font-weight: bold;
+}
+
 .ltf_demo {
   background-color: #a0d468;
   padding: 10px 10px 5px;
