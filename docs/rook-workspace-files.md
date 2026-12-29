@@ -195,7 +195,7 @@ The project folder is named by the project ID, or as `<project-name>--<project-i
 | `projects/<project-id>/project.yaml` | The project's ID and name, cached for display. | Rook | No | Yes |
 | `projects/<project-id>/active` | Which agent is selected. | Rook (`rook agent use`) | No | Yes |
 | `projects/<project-id>/jobs/` | Jobs that still owe a report to the Rook service. | Rook | No | No (ignored) |
-| `projects/<project-id>/scan/runs/<scan-id>/` | One [security scan](/support/docs/rook-scan/), with its findings in `findings.yaml`. The last 50 are kept. | Rook (`rook scan`) | Only to [dismiss a finding](/support/docs/rook-scan/#dismiss) | Your choice, after review |
+| `projects/<project-id>/scan/runs/<scan-id>/` | One scan by [Rook Scan](/support/docs/rook-scan/), with its findings in `findings.yaml`. The last 50 are kept. | Rook (`rook scan`) | Only to [dismiss a finding](/support/docs/rook-scan/#dismiss) | Your choice, after review |
 | `agents/<agent-id>/agent.yaml` | The agent definition from `rook explore`. | Rook | Avoid | Yes |
 | `agents/<agent-id>/findings.yaml` | Findings from explore. | Rook | No | Yes |
 | `agents/<agent-id>/coverage-gaps.yaml` | Attack patterns that have no scenario. | Rook | No | Yes |

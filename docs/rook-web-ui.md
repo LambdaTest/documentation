@@ -345,7 +345,7 @@ Click **View evidence** in the **Evidence** panel to open the drawer on **Reques
 
 - The tab is next to **Agents**. The local UI shows the scans saved in this workspace. The hosted Web UI shows the ones you sent with `rook sync`.
 - A status such as **Confirmed** or **Not reproduced** comes from a run that tested the finding.
-- The page cannot start a scan or dismiss a finding. See [Security scan](/support/docs/rook-scan/).
+- The page cannot start a scan or dismiss a finding. See [Rook Scan](/support/docs/rook-scan/).
 
 ## Find the evidence for one criterion {#find-criterion-evidence}
 

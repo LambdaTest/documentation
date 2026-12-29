@@ -126,7 +126,7 @@ Set these in the shell before you run `rook`. All are optional.
 | `NODE_EXTRA_CA_CERTS` | Path to a CA certificate file | Unset | Rook does not read it; its runtime does. Set it when Rook prints `Connection failed: SSL certificate not trusted.` |
 | `ROOK_API_URL`, `ROOK_CONTROLLER_URL` | A URL | From `ROOK_ENV` | Replace the address of one Rook service. Most users never set these. |
 | `ROOK_AUTH_BASE_URL`, `ROOK_USER_AUTH_URL` | A URL | From `ROOK_ENV` | Replace a sign-in address. `AUTH_URL` and `USER_AUTH_URL` are read when these are unset. |
-| `ROOK_SCAN_PRIVATE`, `ROOK_SCAN_TRUSTED_REGISTRIES`, `ROOK_SCAN_REGISTRY_MIRRORS`, `ROOK_SCAN_TRUSTED_HOSTS` | A comma-separated list | Unset | Tell `rook scan` which packages, registries, mirrors and hosts are your own. What goes in each: [Security scan](/support/docs/rook-scan/#lookups). |
+| `ROOK_SCAN_PRIVATE`, `ROOK_SCAN_TRUSTED_REGISTRIES`, `ROOK_SCAN_REGISTRY_MIRRORS`, `ROOK_SCAN_TRUSTED_HOSTS` | A comma-separated list | Unset | Tell `rook scan` which packages, registries, mirrors and hosts are your own. What goes in each: [Rook Scan](/support/docs/rook-scan/#lookups). |
 
 Rook is also unattended when standard input is not a terminal. No variable is needed for that.
 
