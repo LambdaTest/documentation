@@ -23,6 +23,59 @@ canonical: https://www.testmuai.com/support/docs/embody-overview/
 
 [TestMu Embody](https://www.testmuai.com/embody/) gives an AI agent its own machine to see, tap, type, run and install on: a real iPhone, a real Android phone, an Android emulator, an iOS Simulator, a Mac or a Linux desktop. For web tasks, it also gives the agent a cloud Chrome on Linux or macOS that Playwright or Puppeteer connects to over CDP, with no machine to lease. The agent connects over one hosted MCP server, then releases the machine and it is wiped for the next user.
 
+## Sandboxes, Browser and Runners
+
+---
+
+TestMu Embody has three parts on one account and one credit balance.
+
+**A sandbox is any machine your agent leases:** a real phone, an emulator, a simulator, a Mac or a Linux desktop. In tool calls and errors the same thing is called a lease. On a real phone, actions are real: a message sent is sent.
+
+- [**A machine for your agent**](/support/docs/embody-quickstart/): Real iPhones and Android phones, an Android emulator, the iOS Simulator, Macs and Linux desktops. Your agent leases one, drives it, and releases it.
+- [**A Chrome for your script**](/support/docs/embody-cloud-browser/): Cloud Chrome on Linux or macOS over one WebSocket, with no lease. Playwright and Puppeteer connect to it as they are.
+- [**A machine for your CI job**](/support/docs/embody-runners/): GitHub Actions runners on Ubuntu x64, Ubuntu ARM and macOS. Change one `runs-on` line and the job runs on TestMu Embody.
+
+## Which One Do I Need?
+
+---
+
+| You want to | Use | Start here |
+| --- | --- | --- |
+| Let a coding agent open your app on a phone and check its own change | Sandbox: real phone, emulator or simulator | [Sandbox quickstart](/support/docs/embody-quickstart/) |
+| Give an agent a Mac or Linux desktop with a shell | Sandbox: `macos-…` or `ubuntu` | [Pick a machine](/support/docs/embody-choosing-a-machine/) |
+| Run a Playwright or Puppeteer script in a remote browser | Browser: cloud Chrome | [Cloud Chrome](/support/docs/embody-cloud-browser/) |
+| Make GitHub Actions jobs cheaper without changing the workflow | Runners | [Runners setup guide](/support/docs/embody-runners/) |
+| Build and test an iOS app in CI on a Mac | Runners: macOS | [Runner labels](/support/docs/embody-runner-labels/) |
+| Lease a real phone from inside a CI job | Both: a runner for the job, the SDK for the phone | [SDK](/support/docs/embody-sdk/) |
+| Have an agent find out why a CI job failed | Both: runner tools in the MCP server | [MCP tools](/support/docs/embody-tools/) |
+
+## How It Fits Together
+
+---
+
+1. **You.** An agent, a script or a GitHub workflow
+2. **A way in.** MCP server, CLI, SDK, REST API or a `runs-on` label
+3. **Lease service.** Queue, time limits, credits per minute
+4. **A machine.** Yours alone until it is released, then wiped
+
+- **One account.** You sign in with your TestMu AI account.
+- **One balance.** 100 credits cost $1. Each machine type has its own rate per minute. See [Credits and plans](/support/docs/embody-credits-plans/).
+- **Two limits.** A plan sets how many sandbox sessions and how many runner jobs can run at the same time. The two limits are separate.
+- **One dashboard.** Sessions for sandboxes, Jobs for runners.
+
+## Ways In
+
+---
+
+| Way in | For | Covers | Page |
+| --- | --- | --- | --- |
+| Hosted MCP server | Coding agents | Sandboxes, cloud Chrome, credits and runner jobs | [Connect](/support/docs/embody-client-setup/) |
+| `npx @testmuai/embody` | One-command setup | Adds the MCP server and skills to your clients | [CLI](/support/docs/embody-cli/) |
+| `npx @testmuai/embody runners` | Terminal and scripts | Sign-in, setup check, usage, runner sessions, jobs, logs and metrics | [CLI](/support/docs/embody-cli/) |
+| `@testmuai/embody-sdk` | Code and CI | Lease and drive any sandbox | [SDK](/support/docs/embody-sdk/) |
+| REST API | Your own tooling | Leases, machines, usage, runner jobs | [API](/support/docs/embody-rest-api/) |
+| `runs-on` label | GitHub Actions | Runners | [Labels](/support/docs/embody-runner-labels/) |
+
 One account covers the browser and the device. The same agent can check a page in cloud Chrome, open it in Safari on a real iPhone, and test the mobile app behind it, on one balance of credits.
 
 :::note
