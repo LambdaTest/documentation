@@ -76,8 +76,10 @@ Every plan includes runners. The Free plan runs only `embody-2vcpu-ubuntu-2404`,
 | Ubuntu ARM, 16 vCPUs | 1 | $0.010 |
 | Ubuntu ARM, 32 vCPUs | 2 | $0.020 |
 | macOS M4, 6 vCPUs | 4 | $0.040 |
+| macOS M6, 8 vCPUs | 6 | $0.060 |
+| macOS M6, 10 vCPUs | 6.7 | $0.067 |
 
-A Mac has two rates. A Mac sandbox is 1 credit a minute, and a macOS runner on M4 is 4 credits a minute. Windows runners and static IPs are not offered.
+A Mac has two rates. A Mac sandbox is 1 credit a minute, and a macOS runner is 4 credits a minute on M4. An M6 runner is 6 with 8 vCPUs and 6.7 with 10 vCPUs. Windows runners and static IPs are not offered.
 
 ### Storage and caching for runners
 
