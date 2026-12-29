@@ -107,6 +107,10 @@ You can enable performance tracking in your existing automation tests with the f
 
 > This feature is available for Appium tests on **iOS and Android (version 9+)**. For full functionality, ensure the `resignApp` capability is set to `true`.
 
+:::tip Need deeper metrics?
+[Advanced App Profiling](/support/docs/advanced-app-profiling/) adds janky and frozen frames, Time to Initial Display, video-measured page load times, disk read and write, battery power and thermal state. Use `advancedProfiling: true` in place of `appProfiling: true`. It needs a separate plan: reach out to our support team to get it enabled.
+:::
+
 App Profiling records metrics during Appium runs on cloud devices; for call-stack profiling on a local device, see our [Xcode Instruments guide](https://www.testmuai.com/blog/xcode-instruments/) for iOS or our [Android Profiler guide](https://www.testmuai.com/blog/android-profiler/) for Android.
 
 <img loading="lazy" src={require('../assets/images/appium-app/app-profiling.png').default} alt="cmd" width="768" height="373" className="doc_img"/>

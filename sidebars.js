@@ -3305,6 +3305,7 @@ module.exports = {
               "sim-support",
               "appium-ip-geolocation",
               "appium-app-performance",
+              "advanced-app-profiling",
               "app-automation-slack-notifications",
               "appium-ios-app-settings",
               "ios-keychain-cleanup",
