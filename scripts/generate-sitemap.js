@@ -42,6 +42,9 @@ function collectPages(node, acc) {
   } else if (Array.isArray(node)) {
     for (const child of node) collectPages(child, acc);
   } else if (node && typeof node === 'object') {
+    // A group with "root" opens that page when the group is clicked; it is a
+    // page of its own (the Quick Start group's root is kane-cli-quickstart).
+    if (typeof node.root === 'string') acc.push(node.root);
     for (const key of ['navigation', 'tabs', 'groups', 'pages', 'anchors']) {
       if (node[key]) collectPages(node[key], acc);
     }

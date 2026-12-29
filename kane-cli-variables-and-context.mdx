@@ -7,12 +7,13 @@ keywords: ['kane cli variables', 'kane cli context', 'kaneai', 'testmu ai', 'sec
 "og:description": "Use variables to parameterize objectives with secrets and reusable values. Use context files to give the agent project-specific knowledge."
 ---
 
-import { BrandName } from "/snippets/BrandName.mdx";
 import { KaneCliCta } from "/snippets/KaneCliCta.mdx";
 
 **Variables** keep credentials and test data out of your objectives. You reference a reusable value or secret by name, so you can run the same test with different inputs without editing the objective text. **Context files** give the agent standing background information: guidance, conventions, and notes that apply to every run.
 
 This page covers how `kane-cli` finds and merges variables, how to mark a value as secret, and where to put context files for the agent to read.
+
+To manage values from the command line, or keep one set per environment, see [Test Data](https://www.testmuai.com/docs/kane-cli-test-data) *(0.11.0)*.
 
 ---
 
@@ -32,7 +33,7 @@ Variables are defined in JSON, as an object keyed by variable name. Each entry d
 | Field | Required | Type | Default | Description |
 |-------|----------|------|---------|-------------|
 | `value` | Yes | string | None | The variable's value. A number is accepted and loaded as a string (`8080` becomes `"8080"`). A boolean, object, or array is not accepted as a value. Entries without `value` are ignored. |
-| `secret` | No | boolean | `false` | When `true`, the value is masked in logs and sent to the <BrandName /> secrets store instead of being synced as a plain Test Manager variable. |
+| `secret` | No | boolean | `false` | When `true`, the value is masked in logs and sent to the TestMu AI secrets store instead of being synced as a plain Test Manager variable. |
 | `syntax` | No | string | `{{<name>}}` | Custom placeholder syntax. Defaults to the double-brace form with the variable name. |
 
 ### Usage in Objectives
@@ -132,7 +133,7 @@ Mark a variable as secret by setting `"secret": true`:
 }
 ```
 
-Secret values are masked in displayed output and logs, and are routed to the <BrandName /> secrets store instead of being synced to Test Manager as plain variables. Use this for credentials, tokens, and anything else that should not appear in shareable artifacts.
+Secret values are masked in displayed output and logs, and are routed to the TestMu AI secrets store instead of being synced to Test Manager as plain variables. Use this for credentials, tokens, and anything else that should not appear in shareable artifacts.
 
 ### Runtime Namespaces: global, environment, smart
 
@@ -148,11 +149,13 @@ Besides your own variables, an objective can use values that Kane CLI fills in a
 | `{{environment.<name>}}` | A variable of the run's Test Manager environment. |
 | `{{smart.<name>}}` | A generated value: a date, random test data, or session info. See [Smart Variables](#smart-variables). |
 | `{{secrets.<…>}}`, `{{totp.<…>}}` | A secret, or a one-time code generated when it is typed. The agent never sees these values. |
+| `{{inbox.<name>}}` | A real email address for this run (kane-cli 0.10.20+), whose email the agent can read. Off until you turn on [Test Inbox](https://www.testmuai.com/docs/kane-cli-test-inbox). |
 
 How they behave:
 
 - **Resolved when each objective starts.** The agent sees the real value, so it can type it, reason about it, and assert on it. The saved test keeps the reference, not the value, so every replay resolves it fresh. A `{{smart.random_email}}` is a different address on every run, and in an interactive session on every objective.
-- **`{{…}}` only.** `${global.x}` is not a namespace reference. `${…}` is reserved for dataset columns.
+- **`{{…}}` only.** `${global.x}` is not a namespace reference. `${…}` is reserved for parameters and dataset columns.
+- **Explicit references are checked first** *(0.11.0)*. `kane-cli testmd run` and `kane-cli testrun run` look for every `{{global.…}}`, `{{environment.…}}`, `{{secrets.user.…}}`, `{{secrets.env.…}}` and `${…}` before a browser opens, and stop with exit `2` when one doesn't exist. See [The check before a run](https://www.testmuai.com/docs/kane-cli-test-data#the-check-before-a-run).
 - **Two references can sit side by side.** `{{smart.random_int}}.{{smart.random_int}}` is two values joined by a dot.
 - **A value the test stored wins.** If an earlier step stored a value under the same name, Kane CLI uses that value.
 - **An unresolved `global` or `environment` reference stops the run before step 1**, and Kane CLI shows the reason. A `smart` reference never stops a run. An unknown name resolves to an empty string, so check the spelling.
@@ -182,7 +185,7 @@ How they behave:
 | `{{smart.random_string_56}}` | `Xk2…` | 56 letters and digits |
 | `{{smart.random_email}}` | `k3j9x0a1bq@example.com` | 10 random characters, then `@example.com` |
 | `{{smart.random_phone}}` | `7294810356` | 10 digits |
-| `{{smart.user_name}}` | `jane` | Your <BrandName /> username |
+| `{{smart.user_name}}` | `jane` | Your TestMu AI username |
 
 - Smart variables take no arguments. For a date format or offset the table does not have, describe it in the objective instead ("pick the date one week from today").
 - Dates and times in a browser run are in **UTC**, not your machine's time zone. Keep that in mind around midnight.
@@ -194,6 +197,28 @@ kane-cli run "Sign up with email {{smart.random_email}} and password {{smart.ran
 kane-cli run "Search for hotels in Paris with check-in {{smart.next_day}} and verify results are listed"
 kane-cli run "Create a project named Demo {{smart.random_int}} and verify it appears in the project list"
 ```
+
+### Dataset rows: `${column}` {#dataset-rows}
+
+A Test Manager **dataset** is a table whose columns fill the `${column}` parameters in a test. A run uses one row:
+
+```bash
+kane-cli run "Open https://example.com/login, type \${username} into Username and sign in" \
+  --dataset-id <dataset id> --dataset-row <row _id>
+```
+
+| Flag | Meaning |
+|------|---------|
+| `--dataset-id <id>` | The dataset that supplies the values |
+| `--dataset-row <_id>` | The row, by its `_id` as Test Manager shows it. Positions such as `2` are not accepted |
+| `--dataset-version <id>` | The dataset version the row belongs to. Without it, the latest version |
+
+- `kane-cli run`, `kane-cli testmd run`, and `kane-cli testrun run` take all three. If the row is missing or unknown, the run stops before a browser opens and lists the rows there are.
+- Editing a dataset gives its rows new ids, so read the id again after an edit.
+- In a `_test.md` file, `dataset:` names the dataset and row, never the values. The flags override it, and `--dataset-row` alone picks another row of the file's own dataset.
+- Dataset values are plain text, so never put a password in a dataset.
+- In a shell, write `\${column}` or use single quotes. Otherwise the shell replaces it first.
+- From 0.11.0, `${name}` can also take its value from the test's own `parameters:`, with no dataset. See [Parameters and datasets](https://www.testmuai.com/docs/kane-cli-test-data#parameters-and-datasets).
 
 ### Variables declared by `kane-cli design tests`
 
@@ -238,17 +263,19 @@ How to read the warning:
 The check skips these references:
 
 - An explicit `{{global.*}}`. It resolves from Test Manager when the run executes. Only a bare `{{name}}` is looked up in your variables files.
-- `{{smart.*}}`, `{{environment.*}}`, `{{secrets.*}}`, and `{{totp.*}}`, which resolve when the run executes.
+- `{{smart.*}}`, `{{environment.*}}`, `{{secrets.*}}`, `{{totp.*}}`, and `{{inbox.<name>}}`, which resolve when the run executes.
 - A name that an earlier step stores (`store the price as 'price'`).
 - A name that the test's own frontmatter `variables:` declares, even with an empty value.
 - Replayed steps, which resolve from their recording (tape) and from Test Manager. A `testrun run` preflight still lists a replayed step's names, because it checks the file before it knows which steps replay.
 
 `${x}` is a dataset column reference, not a variables-file reference. If `${x}` is not a column of the dataset row the run received, it gets its own warning.
 
+From 0.11.0, `testmd run` and `testrun run` also check the explicit forms (`{{global.*}}`, `{{environment.*}}`, `{{secrets.*}}`, `${…}`), and a missing one stops the run instead of warning. See [The check before a run](https://www.testmuai.com/docs/kane-cli-test-data#the-check-before-a-run).
+
 In agent mode, the same content arrives as one `warning` event with `code: "unresolved_variables"`. See [Modes of Operation](https://www.testmuai.com/docs/kane-cli-modes#unresolved-variables).
 
 <Warning>
-Do not commit credential files to version control. Add `.testmuai/variables/` to your `.gitignore`, or use environment variable substitution in CI/CD.
+Do not commit credential files to version control. Add `.testmuai/variables/` (and `.testmuai/environments/` *(0.11.0)*) to your `.gitignore`, or use environment variable substitution in CI/CD.
 </Warning>
 
 ---

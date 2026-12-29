@@ -14,6 +14,7 @@ import { KaneCliCta } from "/snippets/KaneCliCta.mdx";
 - **Run tests from any terminal or IDE**: no test scripts, no selectors, no framework boilerplate
 - **Test the web and native mobile apps**: the default target is the desktop browser, and on macOS Apple Silicon you can point the same objective at an Android Emulator or iOS Simulator. See [Mobile Testing](https://www.testmuai.com/docs/kane-cli-mobile)
 - **Integrate into CI/CD pipelines**: headless mode with structured JSON output and standard exit codes
+- **Run on real Android and iOS devices** in the TestMu AI cloud, from any machine. See [Real Devices](https://www.testmuai.com/docs/kane-cli-mobile-real-device)
 - **Use as a skill in AI coding agents**: Claude Code, Codex CLI, and Gemini CLI can invoke Kane CLI directly to test and verify UIs on your behalf
 
 ```bash
@@ -39,13 +40,14 @@ Kane CLI runs from the integrated terminal of your editor, so you can drive brow
 - Eclipse-based IDEs
 - Web-based IDEs
 
-## Three Modes
+## Modes
 
 | Mode | Command | Best For |
 |------|---------|----------|
 | **Interactive TUI** | `kane-cli --tui` | Development, exploring objectives, chained multi-run sessions |
 | **Non-Interactive CLI Mode** | `kane-cli run "..." --headless --agent` | CI/CD pipelines, shell scripts |
 | **Agent Mode** | `kane-cli run "..." --agent` | AI coding agents (Claude, Codex, Gemini) |
+| **Fullscreen** *(0.11.0)* | `kane-cli` | Asking for tests in plain words, several runs at once |
 
 ## Next Steps
 
@@ -57,7 +59,9 @@ Kane CLI runs from the integrated terminal of your editor, so you can drive brow
 - [Mobile Testing](https://www.testmuai.com/docs/kane-cli-mobile): Run tests against a native app on the Android Emulator or iOS Simulator
 - [Exploration](https://www.testmuai.com/docs/kane-cli-exploration): Map your web app and design tests from what Kane CLI finds
 - [Test Manager Integration](https://www.testmuai.com/docs/kane-cli-tms-integration): Uploads, share links, code export, and session history
+- [Fullscreen](https://www.testmuai.com/docs/kane-cli-fullscreen) *(0.11.0)*: Type `kane-cli` to write, run and explain tests in one conversation
 - [Agent Mode](https://www.testmuai.com/docs/kane-cli-agent-mode): Use Kane CLI with AI coding agents
+- [kane-cli ask](https://www.testmuai.com/docs/kane-cli-ask) *(0.11.0)*: Send a request in plain words from a script or agent and get JSON back
 - [CI/CD Integration](https://www.testmuai.com/docs/kane-cli-cicd): Add Kane CLI to your pipeline
 - [Skills](https://www.testmuai.com/docs/kane-cli-skills): Install the Kane CLI skill for Claude, Codex, or Gemini
 

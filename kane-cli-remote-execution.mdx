@@ -8,15 +8,14 @@ keywords: ['kane cli remote', 'kane cli testrun remote', 'hyperexecute', 'cloud 
 ---
 
 import { KaneCliCta } from "/snippets/KaneCliCta.mdx";
-import { BrandName } from "/snippets/BrandName.mdx";
 
-`kane-cli testrun run --remote` sends a suite of `_test.md` files to <BrandName /> **HyperExecute** instead of running it on your machine. The grid sets up the runtime, runs every test in the suite (each one is a *member*), and streams the job back to your terminal. You get one job, one exit code, one sealed [evidence pack](https://www.testmuai.com/docs/kane-cli-evidence), and the same recordings and evidence as a run on your own machine.
+`kane-cli testrun run --remote` sends a suite of `_test.md` files to TestMu AI **HyperExecute** instead of running it on your machine. The grid sets up the runtime, runs every test in the suite (each one is a *member*), and streams the job back to your terminal. You get one job, one exit code, one sealed [evidence pack](https://www.testmuai.com/docs/kane-cli-evidence), and the same recordings and evidence as a run on your own machine.
 
 Remote runs cover every kind of test:
 
-- **Web suites** run on **<BrandName /> grid browsers, from a HyperExecute Linux runner** (releases up to 0.10.17: Chrome on a macOS runner). Your machine or CI runner needs no Chrome, and `--parallel N` spreads the members across N grid runners. With an LT tunnel they reach `localhost` and your private network. See [Web tests through a tunnel](#web-tests-through-a-tunnel).
+- **Web suites** run on **TestMu AI grid browsers, from a HyperExecute Linux runner** (releases up to 0.10.17: Chrome on a macOS runner). Your machine or CI runner needs no Chrome, and `--parallel N` spreads the members across N grid runners. With an LT tunnel they reach `localhost` and your private network. See [Web tests through a tunnel](#web-tests-through-a-tunnel).
 - **Mobile suites** (`target: emulator` or `target: simulator`) run on a **virtual Android emulator or iOS simulator on a HyperExecute macOS host**, so you can author and run mobile tests **from any machine**: Linux, Windows, Intel Macs, or a Mac without Xcode or Android Studio. The [macOS Apple Silicon requirement](https://www.testmuai.com/docs/kane-cli-mobile) applies only to emulator and simulator runs on your own machine.
-- **Real-device suites** (`target: android` or `target: ios`) run on **real devices in the <BrandName /> cloud**, driven from a **HyperExecute Linux runner**. See [Real-Device Suites on the Grid](#real-device-suites-on-the-grid).
+- **Real-device suites** (`target: android` or `target: ios`) run on **real devices in the TestMu AI cloud**, driven from a **HyperExecute Linux runner**. See [Real-Device Suites on the Grid](#real-device-suites-on-the-grid).
 
 ```bash
 kane-cli plugin install remote-execution                                          # once
@@ -34,12 +33,14 @@ kane-cli testrun run --match '^tests/devices/' --remote --parallel 2            
 
 | You need | Why | How to check |
 |---|---|---|
-| A <BrandName /> plan that includes **HyperExecute**, with **Linux runner concurrency** for web and real-device suites, or **macOS runner concurrency** for emulator and simulator suites (web suites used macOS up to 0.10.17) | Every remote run is a HyperExecute job | Ask your account owner, or open the HyperExecute dashboard for your organisation |
+| A TestMu AI plan that includes **HyperExecute**, with **Linux runner concurrency** for web and real-device suites, or **macOS runner concurrency** for emulator and simulator suites (web suites used macOS up to 0.10.17) | Every remote run is a HyperExecute job | Ask your account owner, or open the HyperExecute dashboard for your organisation |
 | For real-device suites: **KaneAI Max** (one real device) or **KaneAI credits + Real Device Plus Automation Cloud** | The devices come from your real-device plan | See [Real Devices: Plan Requirements](https://www.testmuai.com/docs/kane-cli-mobile-real-device#plan-requirements) |
 | The `remote-execution` plugin | It owns the HyperExecute binary kane-cli dispatches with | `kane-cli plugin install remote-execution`, then `kane-cli plugin doctor remote-execution` |
-| A <BrandName /> **username and access key** | HyperExecute authenticates with basic auth. An OAuth profile is exchanged for them automatically; otherwise pass `--username` and `--access-key` | `kane-cli whoami` |
+| A TestMu AI **username and access key** | HyperExecute authenticates with basic auth. An OAuth profile is exchanged for them automatically; otherwise pass `--username` and `--access-key` | `kane-cli whoami` |
 | A project directory that **contains the tests** | The current directory is zipped and shipped as the job payload | Run from the repository root, or any parent of the tests |
 | Recordings **not gitignored** | The payload respects `.gitignore`, and an ignored `output-<stem>/` never reaches the grid. Builds are not payload, see [The app under test on the grid](#the-app-under-test-on-the-grid) | `--dry-run` reports `gitignored_inputs`; un-ignore with, for example, `!output-*/` |
+
+From 0.11.0, Kane CLI also refuses to upload secrets. Add `.testmuai/variables/` and `.testmuai/environments/` to `.gitignore`: the grid gets the secrets a test needs separately.
 
 The run uploads to the project and folder configured on your profile (`kane-cli config project` and `kane-cli config folder`). Kane CLI passes them to the login on the grid.
 
@@ -78,7 +79,7 @@ job 24fc58b2-… dispatched → https://hyperexecute.lambdatest.com/hyperexecute
 
 ## Web suites on the grid
 
-A web suite needs nothing beyond the prerequisites. Each member opens a <BrandName /> grid browser from the Linux runner. Use the grid when your runner cannot have Chrome, when you want the suite off your laptop, or when you need more parallel capacity than one machine offers.
+A web suite needs nothing beyond the prerequisites. Each member opens a TestMu AI grid browser from the Linux runner. Use the grid when your runner cannot have Chrome, when you want the suite off your laptop, or when you need more parallel capacity than one machine offers.
 
 ```bash
 kane-cli plugin install remote-execution
@@ -142,9 +143,30 @@ The two platforms assign devices differently:
 - **Emulator**: the job uses **one device for all its members**, so they must all ask for the same Android version. If they differ, the preflight refuses with `mobile_os_version_split`. To force one version, pass `--os-version`. If a member names an AVD from your own machine, Kane CLI ignores it and shows a `device_name_ignored` note, because a remote job's device name comes from the catalog.
 - **Simulator**: each task boots a simulator inside its own VM, so **each member uses its own `device_name:` and `os_version:`**, checked against the catalog. If you pass `--device-name` and `--os-version`, they apply to every member. Members can ask for different iOS versions as long as their major versions belong to the same HyperExecute pool. The catalog decides the pools: iOS 17 and 18 share one, and iOS 26 is in another. If members need different pools, the preflight refuses with `mobile_pool_split`.
 
+## Running from another country
+
+*(0.11.0)* `--geolocation <code>` sends the tests' traffic through a country or a city, so the site or app sees a visitor from there. Use it to check prices, languages or consent banners.
+
+```bash
+kane-cli testrun run --match '^tests/web/' --remote --geolocation US
+kane-cli testrun run --match '^tests/web/' --remote --geolocation US/AL      # a place inside a country
+```
+
+| Tests | `--geolocation` |
+|---|---|
+| Web, with `--remote` | Yes |
+| Real devices, from your machine or with `--remote` | Yes, also on `kane-cli testmd run` |
+| Web on your own Chrome, emulators, simulators | No: the run is refused |
+
+- Codes can be in any case. See the [full list of locations](https://api.lambdatest.com/api/v1/geolocation).
+- A code that doesn't exist, or a test that can't be given the location, stops the run before anything starts (exit `2`). It never runs from the wrong place without telling you.
+- It can't be combined with a tunnel. If your tunnel is saved, add `--no-tunnel`.
+- `kane-cli run` doesn't take it. Save the objective as a test first.
+- It doesn't change a phone's GPS position. Each site decides the country from its own IP database, so some may still place the visitor elsewhere.
+
 ## Real-device suites on the grid
 
-`target: android` and `target: ios` tests run on real devices in the <BrandName /> cloud. The job runs on a **HyperExecute Linux runner**, and each member opens its own device session, so:
+`target: android` and `target: ios` tests run on real devices in the TestMu AI cloud. The job runs on a **HyperExecute Linux runner**, and each member opens its own device session, so:
 
 - `--parallel N` runs N members at once, up to the real devices your plan allows. A session beyond that queues for up to 15 minutes (see [Plan Requirements](https://www.testmuai.com/docs/kane-cli-mobile-real-device#plan-requirements)).
 - Android and iOS real-device members can share one job.
@@ -154,7 +176,7 @@ Kane CLI resolves each member's device on your machine. It picks the device name
 
 1. `--device-name` / `--os-version`
 2. The test file's `device_name:` / `os_version:`
-3. **The hub picks** any free device. The hub is the <BrandName /> service that assigns real devices to sessions.
+3. **The hub picks** any free device. The hub is the TestMu AI service that assigns real devices to sessions.
 
 You can set the name alone or the version alone, and a name can be a pattern. To list the real devices the cloud has:
 
@@ -215,6 +237,12 @@ Each remote run is one HyperExecute job, and a job provides **one kind of runtim
 | `executor_include_absolute` | An [`@executor`](https://www.testmuai.com/docs/kane-cli-testmd-executor#remote-runs) step's `include:` path is absolute | Use a path inside the project |
 | `executor_include_escapes_root` | An `include:` path points outside the project | Move the file into the project |
 | `executor_include_missing` | An `include:` path does not exist | Fix the path, or add the file |
+| `geolocation_unknown` | *(0.11.0)* There is no such location | Pick a code from the list the message gives |
+| `geolocation_unsupported` | *(0.11.0)* An emulator or simulator test can't be given a location | Leave those tests out, or drop `--geolocation` |
+| `private_device_required` | *(0.11.0)* A test's `app:` is a bundle id and no private device fits it | Check the device, or use a build or an `APP…` id |
+| `test_data_missing` | *(0.11.0)* A test needs a value or an environment that doesn't exist | Add it where the message says: [Test Data](https://www.testmuai.com/docs/kane-cli-test-data#the-check-before-a-run) |
+| `secret_files_in_upload` | *(0.11.0)* A file that holds secret values would be uploaded with the project | Add `.testmuai/variables/` and `.testmuai/environments/` to `.gitignore` |
+| `secret_in_repository_diff` | *(0.11.0)* Your repository's uncommitted or unpushed changes contain a secret's value | Follow the message: take the value out, or commit and push the recording it names |
 
 Each reason comes with the paths that caused it, both in the terminal and in a `remote_error` event for agents.
 

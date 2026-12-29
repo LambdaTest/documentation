@@ -50,7 +50,14 @@
                 "pages": [
                   "kane-cli-introduction",
                   "kane-cli-installation",
-                  "kane-cli-quickstart",
+                  {
+                    "group": "Quick Start",
+                    "root": "kane-cli-quickstart",
+                    "pages": [
+                      "kane-cli-nextjs-quickstart",
+                      "kane-cli-vite-react-quickstart"
+                    ]
+                  },
                   "kane-cli-authentication"
                 ]
               },
@@ -58,10 +65,14 @@
                 "group": "Core Concepts",
                 "pages": [
                   "kane-cli-modes",
+                  "kane-cli-fullscreen",
                   "kane-cli-writing-objectives",
                   "kane-cli-api-calls",
+                  "kane-cli-javascript-steps",
                   "kane-cli-browser-state",
+                  "kane-cli-test-inbox",
                   "kane-cli-variables-and-context",
+                  "kane-cli-test-data",
                   "kane-cli-configuration",
                   "kane-cli-tms-integration",
                   {
@@ -96,6 +107,8 @@
                   "kane-cli-use-cases",
                   "api-testing-with-kane-cli",
                   "kane-cli-with-ai-coding-agents",
+                  "kane-cli-claude-code",
+                  "kane-cli-codex",
                   "kane-cli-ecommerce-testing",
                   "kane-cli-payments-testing",
                   "kane-cli-devtools-performance-testing",
@@ -120,8 +133,10 @@
                   "kane-cli-assurance-context",
                   "kane-cli-assurance-sources",
                   "kane-cli-assurance-design",
+                  "kane-cli-assurance-gaps",
                   "kane-cli-assurance-coverage",
                   "kane-cli-assurance-maintain",
+                  "kane-cli-assurance-shared-projects",
                   "kane-cli-assurance-sharing",
                   "kane-cli-assurance-automation"
                 ]
@@ -140,6 +155,7 @@
                   "kane-cli-evidence-viewing",
                   "kane-cli-evidence-validate",
                   "kane-cli-evidence-merge",
+                  "kane-cli-policies",
                   "kane-cli-evidence-debugging",
                   "kane-cli-bugs",
                   "kane-cli-evidence-format"
@@ -171,6 +187,7 @@
                 "group": "Agent Mode",
                 "pages": [
                   "kane-cli-agent-mode",
+                  "kane-cli-ask",
                   "kane-cli-parallel-execution"
                 ]
               },
@@ -243,7 +260,7 @@
     "primary": {
       "type": "button",
       "label": "Get Started Free",
-      "href": "https://www.testmuai.com/register/"
+      "href": "https://www.testmuai.com/register/?redirectTo=https://kaneai.lambdatest.com/kane-cli"
     }
   },
   "contextual": {
@@ -310,6 +327,16 @@
     {
       "source": "/docs/kane-cli-mobile-emulator",
       "destination": "/docs/kane-cli-mobile",
+      "permanent": true
+    },
+    {
+      "source": "/docs/kane-cli-getting-started",
+      "destination": "/docs/kane-cli-quickstart",
+      "permanent": true
+    },
+    {
+      "source": "/docs/kane-cli-agent-output",
+      "destination": "/docs/kane-cli-agent-mode",
       "permanent": true
     }
   ]

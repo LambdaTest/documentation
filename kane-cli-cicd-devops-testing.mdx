@@ -50,7 +50,7 @@ A deploy that passes unit tests can still ship a checkout that never loads. In t
                --username "$LT_USERNAME" --access-key "$LT_ACCESS_KEY"
          - name: Upload Kane evidence
            if: always()
-           uses: actions/upload-artifact@v4
+           uses: actions/upload-artifact@v7
            with:
              name: kane-evidence
              path: .testmuai/evidence/
@@ -163,7 +163,7 @@ Uptime checks confirm a server answers, while synthetic monitoring confirms a cu
 
          - name: Upload Kane evidence
            if: always()
-           uses: actions/upload-artifact@v4
+           uses: actions/upload-artifact@v7
            with:
              name: synthetic-monitor-logs
              path: /home/runner/.testmuai/kaneai/sessions/

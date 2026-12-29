@@ -29,8 +29,8 @@ The setup is the same in every builder, and it has three parts.
 
 | Agent | How Kane CLI plugs in |
 |-------|----------------------|
-| Claude Code | `SKILL.md` in `~/.claude/skills/kane-cli/` or `.claude/skills/kane-cli/` |
-| Codex CLI | `SKILL.md` in `~/.agents/skills/kane-cli/` or `.agents/skills/kane-cli/` |
+| Claude Code | The skill, the kane-qe plugin or a `CLAUDE.md` block. See [Claude Code quickstart](https://www.testmuai.com/docs/kane-cli-claude-code) |
+| Codex CLI | `SKILL.md` in `~/.agents/skills/kane-cli/` or `.agents/skills/kane-cli/`. Codex's default sandbox keeps network access off, so allow it first: see the [Codex quickstart](https://www.testmuai.com/docs/kane-cli-codex) |
 | Gemini CLI | `SKILL.md` in `~/.gemini/skills/kane-cli/` or `.gemini/skills/kane-cli/` |
 | Kiro | The Kane CLI Power, installed from Kiro's Powers panel |
 | Cursor, GitHub Copilot | The Kane CLI `AGENTS.md`, appended once to the `AGENTS.md` at your repo root |
@@ -44,9 +44,7 @@ Install globally for Claude Code, Codex CLI, and Gemini CLI in one command:
 npx @testmuai/kane-cli-skill
 ```
 
-The installer writes skill folders for those three agents only. A global install applies to every project. A project-level copy lives in the repo, so teammates and CI get it automatically.
-
-The installer also creates the folder that holds your agent preferences. On your first run, the agent shows a ready check, starts the run right away, and asks three quick choices after you see the result. See [Skills](https://www.testmuai.com/docs/kane-cli-skills#what-happens-on-your-first-run) for the first run, your preferences, where results are saved, and the live status strip in Claude Code.
+The installer writes skill folders for those three agents only. For Claude Code, the install steps, the kane-qe plugin and the `CLAUDE.md` option, with a table to pick between them, are on the [Claude Code quickstart](https://www.testmuai.com/docs/kane-cli-claude-code). See [Skills](https://www.testmuai.com/docs/kane-cli-skills) for the skill folders of the other agents, your preferences and where results are saved.
 
 ### Set Up Cursor and GitHub Copilot With AGENTS.md
 
@@ -66,34 +64,19 @@ With the skill installed, the agent's ready check shows whether you are signed i
 kane-cli login --username "<your-username>" --access-key "<your-access-key>"
 ```
 
-Confirm with `kane-cli whoami`. The skill runs this check itself before its first browser task. Sandboxed builders such as Lovable ask you to complete the OAuth step in your own terminal and then give them your username and access key.
+Confirm with `kane-cli whoami`. The skill runs this check itself before its first browser task. Sandboxed builders such as Lovable ask you to complete the OAuth step in your own terminal. Never paste your username or access key into a builder's chat: use them only in your own terminal or as secrets in your CI system.
+
+### Try It Without an Account
+
+If you don't have an account, the agent can run `kane-cli --help --free-onboarding --agent` (Kane CLI 0.10.19 or later) and follow the steps it prints to start a free one-hour trial. The skill tells the agent to ask you before it starts, and to sign you in instead if you already have an account. See [No Account Yet](https://www.testmuai.com/docs/kane-cli-authentication#no-account-yet).
 
 ---
 
 ## Claude Code
 
-<div style={{ position: 'relative', overflow: 'hidden', width: '100%', paddingTop: '56.25%' }}>
-  <iframe
-    src="https://www.youtube.com/embed/cdiPVU2JBEs"
-    title="Claude Code x Kane CLI"
-    style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', border: 0 }}
-    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-    allowFullScreen
-    loading="lazy"
-    referrerPolicy="strict-origin-when-cross-origin"
-  />
-</div>
+Claude Code can use Kane CLI through the kane-qe plugin, the skill or a `CLAUDE.md` block, then check its own changes in a real browser and act on the exit code.
 
-The longest of these walkthroughs, and the one that covers the whole loop: static review, live verification, failure diagnosis, test authoring, and suite maintenance, all inside one session on a Next.js app with Supabase email-OTP login.
-
-1. **Start with Kane CLI switched off.** Asked to check the login flow with `kane-cli` disabled, Claude does a static review: it reads `supabaseClient.js` and `page.js`, confirms `signInWithOtp` is called with the right options, that the verify step passes the right token type, and that session handling is reactive. The verdict is that the OTP flow is wired correctly, followed by an explicit list of what static analysis *cannot* establish: that the project accepts the key, that an email is delivered, that a real code verifies, or that the signed-in view renders for a live user.
-2. **Switch Kane CLI on and run the same check for real.** Claude builds `kane-cli run "Go to http://localhost:3000/login. Verify the page shows the Acme login with a 'Sign in' heading and an email field…"` and streams the NDJSON back.
-3. **Read the failure instead of reporting it.** The run fails at step 9 of 9 after 101.5s. Claude reads the evidence, sees the app threw `Failed to fetch` on **Send code**, greps `.env.local` for the Supabase URL, and resolves the hostname: `NXDOMAIN`. Conclusive diagnosis, in its own words: the configured project URL is dead, so the page can never reach the backend.
-4. **Reconcile the two passes.** Claude ties the live failure back to its own static review: the front-end wiring really was correct, and the failure sits entirely at the config layer. That is the pairing that makes the loop worth running, because neither pass alone gets you there.
-5. **Author test cases from the real page.** With the `kane-cli` skill loaded, Claude runs `kane-cli generate` against the Buy Pro checkout flow and gets back 3 scenarios and 9 test cases, each tagged Positive, Negative, or Edge with a priority. It also flags a genuine discrepancy it noticed while grounding the cases: the landing page advertises `$19` while checkout charges `$29`.
-6. **Save and commit the ones worth keeping.** `kane-cli generate --save --req <id>` writes them as runnable `_test.md` files, and `--refine --req <id>` adjusts coverage before saving. A committed `checkout_test.md` carries its own frontmatter, `mode: testing`, `max_steps: 25`, `timeout: 180`, and an `app_url` variable, with steps that assert the Pro total shows `$19.00`.
-7. **Replay the suite and let the agent maintain it.** `kane-cli testmd run .testmuai/tests/kanecli-demo_test.md --agent` replays 12 cached steps with no LLM cost. On a later run it fails at step 7: the New-project modal's submit button had been renamed from **Create** to **Add project**, so the cached locator no longer matched. Claude reads the failure screenshot, correctly calls it an app change rather than a bug, and edits that one step so it re-authors against the current UI on the next run.
-8. **Finish on a verdict you can act on.** The final session reports Passed in 18 steps and 127.2s, with an assertions table listing each expectation against what was actually found, and a link straight into the KaneAI dashboard.
+For the setup, the exit-code table and the full video walkthrough, see [Kane CLI with Claude Code: Quickstart](https://www.testmuai.com/docs/kane-cli-claude-code).
 
 ---
 
@@ -115,7 +98,7 @@ Lovable builds the app and Kane CLI proves it works, without you opening the pag
 
 1. **Build something.** The prompt is one line: *"Build a waitlist landing page for an AI fitness app. Email signup. Success message."* Lovable ships a dark-themed page with a hero, an email field validated with zod, and an animated success state.
 2. **Ask it to test the page with Kane CLI.** Lovable is straight about the constraint: the OAuth flow needs an interactive browser on your machine and cannot run inside its sandbox.
-3. **Complete the login on your side.** Run `npm install -g @testmuai/kane-cli` and `kane-cli login --oauth` in your own terminal, then give Lovable the username and access key from your dashboard credentials. It uses them only for `kane-cli login` in that sandbox.
+3. **Complete the login on your side.** Run `npm install -g @testmuai/kane-cli` and `kane-cli login --oauth` in your own terminal. Do not paste your username or access key into Lovable's chat.
 4. **Let it find a browser.** Lovable checks for an available Chrome installation, finds Chromium, and points Kane CLI at it with `KANE_CLI_CHROME_PATH` before running anything.
 5. **Run the flow as one sentence.** Navigate to the site, store the main heading as `heading`, verify an email input and a **Join Waitlist** button are present, type a test address, click the button, assert a success message containing "on the list" is visible, and store it as `success_message`, all with `--agent --headless --timeout 240`.
 6. **Watch it adapt.** The Lovable preview URL requires a Lovable login, so the run switches to the public published URL instead and says so in the report.
@@ -271,6 +254,7 @@ Verifying one flow at a time is slow when a change touches several areas. Coding
 4. Each sub-task parses its own `run_end` event and returns the status, step count, duration, summary, and, on failure, the failing step and its screenshot from the evidence pack.
 5. The agent merges the results into one pass-rate table so you read a single summary instead of four terminal streams.
 6. Start with about four parallel runs. Each one launches its own Chrome instance at roughly 150 to 300 MB of RAM, so scale up only as your machine allows.
+7. Running agents in separate Git worktrees? [Verify each worktree with Kane CLI](https://www.testmuai.com/blog/claude-code-worktrees/) before you merge its branch.
 
 ### Turn a Verified Run Into a Committed Test
 
@@ -314,6 +298,8 @@ An agent run that stops to ask a question hangs forever, because nothing is ther
 4. Keep objectives under roughly fifteen steps. Longer objectives drift; ask the agent to split them into separate runs instead.
 5. Pass credentials through a variables file rather than inline in the objective, so secrets never end up in the agent's transcript or your shell history.
 6. Have the agent check the exit code first, then read the final line of stdout for the verdict. For a `kane-cli run` that started, `run_end` is always last and carries the complete result. A run refused before it starts exits with code `2` and can have no `run_end` line.
+
+For Claude Code itself in CI, see [running Claude Code headless and gating it with Kane CLI](https://www.testmuai.com/blog/claude-code-headless/).
 
 ### Maintain the Suite as the Product Changes
 

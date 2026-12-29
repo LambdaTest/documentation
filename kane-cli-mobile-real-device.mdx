@@ -8,11 +8,10 @@ keywords: ['kane cli real device', 'kane cli android', 'kane cli ios', 'real dev
 ---
 
 import { KaneCliCta } from "/snippets/KaneCliCta.mdx";
-import { BrandName } from "/snippets/BrandName.mdx";
 
-Kane CLI runs your native app tests on **real Android and iOS devices in the <BrandName /> cloud**. Use a real device when you want to see how your app behaves on actual hardware. You write and run these tests the same way as an emulator or simulator test, from **any machine**: macOS (Intel or Apple Silicon), Linux, or Windows. You do not need Xcode, Android Studio, or `kane-cli doctor --install`.
+Kane CLI runs your native app tests on **real Android and iOS devices in the TestMu AI cloud**. Use a real device when you want to see how your app behaves on actual hardware. You write and run these tests the same way as an emulator or simulator test, from **any machine**: macOS (Intel or Apple Silicon), Linux, or Windows. You do not need Xcode, Android Studio, or `kane-cli doctor --install`.
 
-Kane CLI asks the <BrandName /> device hub for a device, installs your app on it, and drives it. The **device hub** is the cloud service that hands out real devices to test sessions. A **session** is the period during which Kane CLI holds one device for you.
+Kane CLI asks the TestMu AI device hub for a device, installs your app on it, and drives it. The **device hub** is the cloud service that hands out real devices to test sessions. A **session** is the period during which Kane CLI holds one device for you.
 
 <Note>
 Requires Kane CLI 0.9.0 or later. Check your version with `kane-cli --version`.
@@ -20,14 +19,14 @@ Requires Kane CLI 0.9.0 or later. Check your version with `kane-cli --version`.
 
 | Target | Drives | Builds it takes |
 |---|---|---|
-| `android` | A real Android device in the <BrandName /> cloud | `.apk`, `.aab`, or an `APP…` id |
-| `ios` | A real iOS device in the <BrandName /> cloud | `.ipa`, or an `APP…` id |
+| `android` | A real Android device in the TestMu AI cloud | `.apk`, `.aab`, or an `APP…` id |
+| `ios` | A real iOS device in the TestMu AI cloud | `.ipa`, or an `APP…` id |
 
 `emulator` and `simulator` mean virtual devices on your Mac. See [Mobile Testing](https://www.testmuai.com/docs/kane-cli-mobile). `android` and `ios` always mean real devices.
 
 ## Plan Requirements
 
-To run on real devices, your <BrandName /> account needs one of these plans. See [pricing](https://www.testmuai.com/pricing/).
+To run on real devices, your TestMu AI account needs one of these plans. See [pricing](https://www.testmuai.com/pricing/).
 
 | Plan | What you get |
 |---|---|
@@ -83,6 +82,51 @@ kane-cli config set-os-version 15
 - **Order of precedence:** the flag first, then the saved config (or the test file's `device_name:` / `os_version:`), then the hub picks.
 
 Kane CLI checks your choice against the device list before it asks for a session, so you find a typo before you wait for a device. If the list cannot be read, Kane CLI warns and runs anyway. The hub has the final say.
+
+## Private Devices
+
+If your organization has its own devices in the TestMu AI cloud, a run can use those instead of the public ones:
+
+```bash
+kane-cli run "<objective>" --target android --app ./app.apk --private-device          # any of your private devices
+kane-cli testmd run tests/devices/login_test.md --udid <udid>                          # one device, by its UDID
+```
+
+| Flag | What it does |
+|---|---|
+| `--private-device` | Use your organization's private devices |
+| `--udid <udid>` | Use this private device. It turns `--private-device` on |
+| `--no-private-device` | Use the public devices for this run, even when private is saved |
+
+`run`, `testmd run`, and `testrun run` take all three. To save the choice for your saved real-device target:
+
+```bash
+kane-cli config set-target android
+kane-cli config set-private-device on
+kane-cli config set-device-udid <udid>     # "" means any of your private devices
+```
+
+In the TUI, the setting is under **Config → Mobile → Android** or **iOS**. Kane CLI does not check a private run against the public device list. `testrun run --remote` never reads the saved values, so pass the flag there.
+
+From 0.11.0, `testrun run --remote --private-device` also takes a private device's name in `--device-name`.
+
+## An App Already on a Private Device
+
+*(0.11.0)* When your app is already installed on one of your private devices, name it by its bundle id (iOS) or package name (Android). Nothing is uploaded:
+
+```bash
+kane-cli run "Sign in and open the account tab" --target ios --app com.example.shop
+kane-cli testmd run tests/devices/login_test.md --app com.example.shop --udid <udid>
+```
+
+It works as `--app` on `run` and `testmd run`, and as `app:` in a test file, `testrun run --remote` included.
+
+- The run uses your private devices by itself, without `--private-device`. `--udid` picks one, and `--no-private-device` is refused.
+- Set the device to **dedicated cleanup** in the TestMu AI device settings. A full cleanup uninstalls apps after each session.
+- Kane CLI opens the app that is already there and doesn't reinstall it. Don't rely on a clean state: start the test with a step that takes the app to a known screen.
+- These runs aren't saved to Test Manager, which needs an uploaded app.
+- Apps that the device restricts, such as Settings, don't open.
+- `kane-cli config set-app` and the TUI's app picker still take a build or an `APP…` id.
 
 ## The App Under Test
 
@@ -171,6 +215,21 @@ Devices:
 - `--device-slug` is refused for real devices.
 
 See [Remote Runs on the Cloud Grid](https://www.testmuai.com/docs/kane-cli-remote-execution) and [Batch Runs](https://www.testmuai.com/docs/kane-cli-testrun).
+
+## Traffic from Another Country
+
+*(0.11.0)* `--geolocation <code>` sends a saved test's traffic through a country or a city, so the app's backend sees a visitor from there:
+
+```bash
+kane-cli testmd run tests/devices/prices_test.md --geolocation DE
+kane-cli testrun run --match '^tests/devices/' --geolocation US/AL < /dev/null
+```
+
+It doesn't change the device's GPS position. Codes, limits and web tests are in [Running from another country](https://www.testmuai.com/docs/kane-cli-remote-execution#running-from-another-country).
+
+## Faster Screenshots
+
+`KANE_MOBILE_FRAME_STREAM=true` takes a real device's screenshots from its live video stream instead of asking the device for each one, for one run. `kane-cli config set-frame-stream on` saves the choice *(0.11.0)*. While it is on, the live view is off for Android, and SmartUI snapshots have a lower resolution.
 
 ## Limitations
 

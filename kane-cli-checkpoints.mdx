@@ -72,6 +72,15 @@ Assertions support these comparison operators:
 | `lt` / `lte` | Less than / or equal | LCP less than 2500 |
 | `not_equals` | Not equal | status not equals "failed" |
 
+## Checking That Something Is Not There
+
+```
+Assert: no error message is shown
+Assert: the "Delete" button is not present
+```
+
+From kane-cli 0.10.23, before a "not present" check on a web page can pass, Kane CLI accounts for collapsed sections, open dialogs and content that is still loading. A check that used to pass too early may now fail. If it does, look at the evidence: the item may be in a collapsed section or behind a dialog. When you only mean what is on screen, say so: `the "Delete" button is not visible`.
+
 ## Learn More
 
 - [Visual Assertions](https://www.testmuai.com/docs/kane-cli-checkpoint-visual): screenshot-based text and visibility checks

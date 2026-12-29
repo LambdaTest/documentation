@@ -7,7 +7,6 @@ keywords: ['kane cli agent mode', 'ndjson', 'kaneai', 'testmu ai', 'ai agent int
 "og:description": "Use the --agent flag to get structured NDJSON output from Kane CLI: designed for AI coding agents like Claude Code, Codex CLI, and Gemini CLI."
 ---
 
-import { BrandName } from "/snippets/BrandName.mdx";
 import { KaneCliCta } from "/snippets/KaneCliCta.mdx";
 
 Agent Mode outputs structured NDJSON instead of the interactive terminal UI. It's how AI coding agents (Claude Code, Codex CLI, Gemini CLI) consume Kane CLI results: parse events programmatically, extract the final result, and present it to the user.
@@ -96,7 +95,7 @@ Kane CLI checks every `{{name}}` in the objective before the run starts. If a na
 {"type":"warning","code":"unresolved_variables","message":"2 variable(s) have no value — typed as written unless a step sets them first","suggested_file":".testmuai/variables/variables.json","variables":[{"name":"checkout_url","reason":"not_declared","used_by":[{"file":"objective","step":1}]},{"name":"login_password","reason":"value_missing","file":".testmuai/variables/variables.json","used_by":[{"file":"objective","step":1}]}]}
 ```
 
-`reason` is `value_missing`, `not_declared`, or `not_a_dataset_column`. The warning does not change the exit code. See [Unresolved variables](https://www.testmuai.com/docs/kane-cli-modes#unresolved-variables) for what each reason means and which names are never checked.
+`reason` is `value_missing`, `not_declared`, or `not_a_dataset_column`. The warning does not change the exit code of `kane-cli run`. From 0.11.0, `testmd run` and `testrun run` stop with exit `2` and one `error` event, `code: "TEST_DATA_MISSING"`, when an explicit reference or a `${name}` parameter doesn't exist: see [The check before a run](https://www.testmuai.com/docs/kane-cli-test-data#the-check-before-a-run). See [Unresolved variables](https://www.testmuai.com/docs/kane-cli-modes#unresolved-variables) for what each reason means and which names are never checked.
 
 ---
 
@@ -137,8 +136,12 @@ Kane CLI checks every `{{name}}` in the objective before the run starts. If a na
 | `duration` | Run time in seconds |
 | `credits_consumed` | Credits the run used, as a decimal number, when reported. Round it for display. Older releases called this field `credits` |
 | `final_state` | Values saved with "store ... as" in the objective |
-| `test_url` | Link to the test case in <BrandName /> Test Manager. Present when the upload succeeded |
+| `test_url` | Link to the test case in TestMu AI Test Manager. Present when the upload succeeded |
 | `session_dir` | The session folder. The sealed evidence pack is in its `evidence/` subfolder |
+| `evidence_path`, `evidence_id` | *(0.11.0)* The sealed evidence pack, and its id |
+| `test_id`, `testcase_id`, `project_id`, `session_id` | *(0.11.0)* The run's ids. `session_id` is always there, the others when they exist |
+| `test_file`, `code_export_dir` | *(0.11.0)* The saved test that a `--name` run wrote, and the folder of its generated code |
+| `upload` | *(0.11.0)* `"failed"` when the result didn't reach Test Manager. The verdict still stands |
 | `run_dir` | Legacy. The folder it names is no longer created: run logs and screenshots are in the evidence pack |
 | `result_code` | Optional machine classification of the result. See [Error Codes](https://www.testmuai.com/docs/kane-cli-error-codes). With `--bug-detection`, a confirmed product bug arrives as `result_code` `740` with a `verdict` object |
 | `condition_results` | `--analyzer-only` runs only: `boolean[]`, one verdict per `--condition`, in order. See [Assertion controls and current-page analysis](https://www.testmuai.com/docs/kane-cli-modes#assertion-controls-and-current-page-analysis) |
@@ -150,8 +153,8 @@ Kane CLI checks every `{{name}}` in the objective before the run starts. If a na
 | Code | Meaning |
 |------|---------|
 | `0` | The run passed |
-| `1` | The run went ahead and did not pass, or the upload failed. Read the failing step's `remark` and the evidence pack to tell a product bug from a test problem |
-| `2` | The run did not start, and no credits were used: sign-in, configuration, no start URL, Chrome, network, or an unknown subcommand. There may be no `run_end` line |
+| `1` | The run went ahead and did not pass, ended with no result, or the upload failed. Read the failing step's `remark` and the evidence pack to tell a product bug from a test problem |
+| `2` | Error, usually before the run starts (a run refused before it starts uses no credits): sign-in, TMS credential exchange, configuration, no start URL, Chrome, network, an unknown subcommand, or an unhandled error. There may be no `run_end` line. Up to 0.10.23, a signed-out `run --agent` exits `1` instead |
 | `3` | The run was canceled or hit `--timeout` |
 
 `testmd run`, `testrun run`, `generate`, and the assurance commands have their own exit codes. See [CLI Reference: Exit Codes](https://www.testmuai.com/docs/kane-cli-cli-reference#exit-codes).
@@ -168,7 +171,7 @@ Every run seals an evidence pack: one `.evidence` file, a standard zip, that hol
 | `kane-cli testmd run` | Copied to `.testmuai/evidence/` on every run |
 | `kane-cli testrun run` | Created directly in `.testmuai/evidence/` |
 
-`run_end` has no field for the pack's path. After the run, Kane CLI prints a hint line on stderr, not on stdout:
+From 0.11.0, `run_end` names the pack in `evidence_path`. Up to 0.10.23 it has no field for the pack's path. After the run, Kane CLI prints a hint line on stderr, not on stdout:
 
 ```
 evidence: view locally with `kane-cli evidence serve <path-to-pack>`
@@ -255,6 +258,10 @@ To cancel:
 | Use case | AI agents, programmatic tools | Human development |
 
 ---
+
+## Ask Instead of Choosing the Command
+
+*(0.11.0)* An agent that doesn't know which command to use can send the request in plain words with `kane-cli ask "<message>"`. The answer is JSON with the commands to run. See [kane-cli ask](https://www.testmuai.com/docs/kane-cli-ask).
 
 ## Next Steps
 

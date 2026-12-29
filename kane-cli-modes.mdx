@@ -7,16 +7,17 @@ keywords: ['kane cli modes', 'interactive tui', 'headless cli', 'agent mode', 'k
 "og:description": "Kane CLI has three modes: Interactive TUI for development, Headless CLI for scripts and CI/CD, and Agent Mode for AI coding agent integrations."
 ---
 
-import { BrandName } from "/snippets/BrandName.mdx";
 import { KaneCliCta } from "/snippets/KaneCliCta.mdx";
 
-Kane CLI has three modes. Choose based on who (or what) is running the test.
+Choose a mode based on who (or what) is running the test.
 
 | Mode | Command | Output | Best For |
 |------|---------|--------|----------|
 | **Interactive TUI** | `kane-cli --tui` | Terminal UI | Development, exploration, chained sessions |
 | **Non-Interactive CLI Mode** | `kane-cli run "..." --headless` | Formatted text + JSON | CI/CD, shell scripts |
 | **Agent Mode** | `kane-cli run "..." --agent` | NDJSON on stdout | AI coding agents (Claude, Codex, Gemini) |
+| **Fullscreen** *(0.11.0)* | `kane-cli` | One conversation, full window | Asking for tests in plain words, several runs at once |
+| **Ask** *(0.11.0)* | `kane-cli ask "..."` | One JSON object | Scripts and agents that want the same conversation |
 
 ---
 
@@ -29,6 +30,8 @@ kane-cli --tui
 ```
 
 The TUI is the right surface when you are exploring objectives, debugging failures, or working through a multi-run flow that should share browser state.
+
+From 0.11.0, plain `kane-cli` opens [Fullscreen](https://www.testmuai.com/docs/kane-cli-fullscreen), a conversation that can run several tests at once. `kane-cli --tui` still opens the TUI on this page.
 
 ### Boot and Menu
 
@@ -82,17 +85,9 @@ The prompt also offers ghost-text completion: if your current input is a prefix 
 
 ### Status Bar
 
-A two-row status bar sits at the bottom of the TUI:
+One line at the bottom of the TUI shows the run mode, where the run happens, who is signed in, and the keys that work: `ctrl+o session details · ctrl+c exit`.
 
-| Indicator | Meaning |
-|-----------|---------|
-| Model | The model in use (default `v16-alpha`) |
-| Session | Last six characters of the current session ID |
-| Auth dot | Green when authenticated, red when not logged in |
-| Profile | Active profile name (or `no profile`) |
-| Environment | `prod` (green) or a yellow `stage` warning |
-| Runs | Number of runs completed in this session |
-| Hint line | Context-aware shortcuts (chat: `ctrl+c cancel/exit`; menu: `↑↓ navigate ↵ select esc back`) |
+Press **Ctrl+O** for the **Session details** page: the session id, run counts, tests folder, project, tunnel, private device and run settings. Press `c` there to copy the session id.
 
 ### Multi-Run Sessions
 
@@ -121,6 +116,7 @@ If the agent needs information mid-run (for example, a one-time code or a clarif
 | Ctrl+C | Cancel current run |
 | Ctrl+C (twice) | Exit TUI |
 | Ctrl+R | Reverse history search |
+| Ctrl+O | Session details |
 | Esc | Go back / close picker |
 | Up / Down | Navigate menu or history |
 | Tab | Accept autocomplete in chat mode |
@@ -177,7 +173,7 @@ The customer-facing flags accepted by `kane-cli run`:
 | `--url <url>` | Start URL for the run. Overrides the configured `default_url`; bare domains are normalized to `https://`. See [Default start URL](https://www.testmuai.com/docs/kane-cli-configuration#default-start-url). | Config `default_url` |
 | `--allow-missing-url` | Non-TTY only. If no start URL resolves, start from the browser's current page instead of failing. A provided `--url` is still used. | Off |
 | `--cdp-endpoint <url>` | Connect to an existing Chrome via CDP. | None |
-| `--ws-endpoint <url>` | Connect to a Playwright WebSocket endpoint (e.g. <BrandName /> `wss://`). The run still executes on this machine and drives that browser; to run a whole suite on the grid instead, see [`testrun run --remote`](https://www.testmuai.com/docs/kane-cli-remote-execution). | None |
+| `--ws-endpoint <url>` | Connect to a Playwright WebSocket endpoint (e.g. TestMu AI `wss://`). The run still executes on this machine and drives that browser; to run a whole suite on the grid instead, see [`testrun run --remote`](https://www.testmuai.com/docs/kane-cli-remote-execution). | None |
 | `--global-context <file>` | Override the global context Markdown file. | `~/.testmuai/kaneai/global-memory.md` |
 | `--local-context <file>` | Override the local context Markdown file. | `<cwd>/.testmuai/context.md` |
 | `--variables <json>` | Inline variables JSON. | None |
@@ -209,13 +205,13 @@ Kane CLI checks every `{{name}}` in the objective before the run starts. If a na
 - `not_declared`: the key is not in any file. `suggested_file` is where to add it.
 - `not_a_dataset_column`: a `${x}` that does not match any column of the dataset row the run was given.
 
-The warning does not change the exit code. Some names are never checked: explicit `{{global.*}}` references (resolved from Test Manager at run time), names that an earlier step stores, and the `{{smart.*}}`, `{{environment.*}}`, `{{secrets.*}}`, and `{{totp.*}}` namespaces.
+The warning does not change the exit code of `kane-cli run`. From 0.11.0, `testmd run` and `testrun run` stop with exit `2` when an explicit reference such as `{{environment.base_url}}` or a parameter such as `${email}` doesn't exist: see [The check before a run](https://www.testmuai.com/docs/kane-cli-test-data#the-check-before-a-run). Some names never get this warning: explicit `{{global.*}}` references (resolved from Test Manager at run time), names that an earlier step stores, and the `{{smart.*}}`, `{{environment.*}}`, `{{secrets.*}}`, and `{{totp.*}}` namespaces.
 
 For variables and context file behavior, see [Variables and context](https://www.testmuai.com/docs/kane-cli-variables-and-context). For code export and the run mode toggle, see [Configuration](https://www.testmuai.com/docs/kane-cli-configuration).
 
 ### Mobile runs
 
-By default, a run targets the **desktop** browser (Chrome), which is what every example above uses. From any machine, you can instead point a run at a [real device](https://www.testmuai.com/docs/kane-cli-mobile-real-device) in the <BrandName /> cloud: `android` or `ios`. On macOS Apple Silicon, you can also use a virtual mobile device on your machine: an `emulator` (a virtual Android device) or a `simulator` (a virtual iOS device). Every mobile run needs an app under test. From any other machine, you can run a saved emulator or simulator suite on the cloud grid with [`testrun run --remote`](https://www.testmuai.com/docs/kane-cli-mobile#running-a-mobile-suite-on-the-cloud-grid).
+By default, a run targets the **desktop** browser (Chrome), which is what every example above uses. From any machine, you can instead point a run at a [real device](https://www.testmuai.com/docs/kane-cli-mobile-real-device) in the TestMu AI cloud: `android` or `ios`. On macOS Apple Silicon, you can also use a virtual mobile device on your machine: an `emulator` (a virtual Android device) or a `simulator` (a virtual iOS device). Every mobile run needs an app under test. From any other machine, you can run a saved emulator or simulator suite on the cloud grid with [`testrun run --remote`](https://www.testmuai.com/docs/kane-cli-mobile#running-a-mobile-suite-on-the-cloud-grid).
 
 ```bash
 # desktop (default): nothing changes for web runs
@@ -269,11 +265,13 @@ When stdin is not a TTY, Kane CLI automatically switches to plain NDJSON mode (t
 | Exit Code | Meaning |
 |-----------|---------|
 | `0` | Run passed |
-| `1` | Run failed (agent reached an unrecoverable failure, or the upload failed) |
-| `2` | Error (auth, TMS credential exchange, configuration, Chrome, unknown subcommand, or unhandled exception) |
+| `1` | Run did not pass, ended with no result, or the upload failed |
+| `2` | Error (sign-in, TMS credential exchange, configuration, no start URL, Chrome, network, an unknown subcommand, or an unhandled error). There may be no `run_end` line |
 | `3` | Run was cancelled or hit the `--timeout` |
 
 Use these codes to gate downstream CI steps.
+
+A run that isn't signed in, or that never opened a session, exits `2` and prints no `run_end`. *(Up to 0.10.23, a signed-out `kane-cli run --agent` exits `1`.)* At a terminal, a signed-out run opens the sign-in setup instead.
 
 ### What You See at the End of a Run
 
@@ -292,8 +290,8 @@ Below the summary, Kane CLI prints any of the following links:
 
 | Label | Points to |
 |-------|-----------|
-| `ShareLink` | A shareable session URL on <BrandName /> Test Manager |
-| `TestCase` | The test case detail page in <BrandName /> Test Manager |
+| `ShareLink` | A shareable session URL on TestMu AI Test Manager |
+| `TestCase` | The test case detail page in TestMu AI Test Manager |
 | `CodeExport` | The local directory containing generated code (when code export is enabled) |
 
 Modern terminals render these as clickable hyperlinks. For details on what each link leads to, see [Test Manager integration](https://www.testmuai.com/docs/kane-cli-tms-integration).
@@ -315,7 +313,7 @@ Code export is on by default, unless your saved configuration turns it off. It s
 
 ### Feedback Prompt
 
-After the result and links print, Kane CLI prompts you to rate the session with thumbs up or thumbs down. Use the left and right arrow keys to choose, Enter to submit, or Esc to skip. The rating is sent to <BrandName /> Test Manager for the active test case; see [Test Manager Integration](https://www.testmuai.com/docs/kane-cli-tms-integration) for what is recorded.
+After the result and links print, Kane CLI prompts you to rate the session with thumbs up or thumbs down. Use the left and right arrow keys to choose, Enter to submit, or Esc to skip. The rating is sent to TestMu AI Test Manager for the active test case; see [Test Manager Integration](https://www.testmuai.com/docs/kane-cli-tms-integration) for what is recorded.
 
 ---
 

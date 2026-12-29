@@ -8,15 +8,14 @@ keywords: ['kane cli mobile', 'kane cli emulator', 'kane cli simulator', 'kane c
 ---
 
 import { KaneCliCta } from "/snippets/KaneCliCta.mdx";
-import { BrandName } from "/snippets/BrandName.mdx";
 
-Kane CLI runs tests on **real Android and iOS devices** in the <BrandName /> cloud, and on mobile virtual devices: Apple's **iOS Simulator** and Google's **Android Emulator**. You write and run mobile tests the same way as browser tests. The difference is that a mobile test runs against an **app you provide** on a device instead of a browser.
+Kane CLI runs tests on **real Android and iOS devices** in the TestMu AI cloud, and on mobile virtual devices: Apple's **iOS Simulator** and Google's **Android Emulator**. You write and run mobile tests the same way as browser tests. The difference is that a mobile test runs against an **app you provide** on a device instead of a browser.
 
 The device can run in one of three places:
 
 | | Where the device runs | Host requirement | How |
 |---|---|---|---|
-| **Real device** | A real Android or iOS device in the **<BrandName /> cloud** | **Any machine**, no mobile tooling. Your account needs **KaneAI Max** (one real device) or **KaneAI credits + Real Device Plus Automation Cloud** | `kane-cli run … --target android\|ios`, `testmd run`, `testrun run` (local or `--remote`). See [Real Devices](https://www.testmuai.com/docs/kane-cli-mobile-real-device) |
+| **Real device** | A real Android or iOS device in the **TestMu AI cloud** | **Any machine**, no mobile tooling. Your account needs **KaneAI Max** (one real device) or **KaneAI credits + Real Device Plus Automation Cloud** | `kane-cli run … --target android\|ios`, `testmd run`, `testrun run` (local or `--remote`). See [Real Devices](https://www.testmuai.com/docs/kane-cli-mobile-real-device) |
 | **Local virtual device** | A simulator or emulator on your machine | **macOS on Apple Silicon (arm64)** with Xcode and/or Android Studio | `kane-cli run … --target emulator\|simulator`, `kane-cli testmd run`, `kane-cli testrun run` |
 | **Cloud grid virtual device** | A virtual device on a **HyperExecute macOS host** | **Any machine**: Linux, Windows, Intel or Apple Silicon Mac, no mobile tooling needed. Your TestMu AI plan must include HyperExecute with macOS runners | `kane-cli testrun run … --remote`. See [Remote Runs](https://www.testmuai.com/docs/kane-cli-remote-execution) |
 
@@ -32,15 +31,15 @@ The device can run in one of three places:
 Mobile runs target a native app. Pointing a mobile run at a website or mobile web page is not supported.
 </Warning>
 
-**Four mobile targets.** `emulator` is a virtual Android device and `simulator` is a virtual iOS device, both on your Mac. `android` and `ios` are real devices in the <BrandName /> cloud. The default target is **desktop**, the browser, so web runs need no `--target` flag.
+**Four mobile targets.** `emulator` is a virtual Android device and `simulator` is a virtual iOS device, both on your Mac. `android` and `ios` are real devices in the TestMu AI cloud. The default target is **desktop**, the browser, so web runs need no `--target` flag.
 
 | | `emulator` / `simulator` | `android` / `ios` |
 |---|---|---|
-| Device | Virtual, on your Mac (or the grid with `--remote`) | Real, in the <BrandName /> cloud |
+| Device | Virtual, on your Mac (or the grid with `--remote`) | Real, in the TestMu AI cloud |
 | Host | macOS on Apple Silicon (any machine with `--remote`) | Any machine |
 | Setup | Xcode / Android Studio + `kane-cli doctor --install` | `kane-cli login` |
 | Builds | `.apk` (Android), `.zip` of the `.app` (iOS) | `.apk` / `.aab` (Android), `.ipa` (iOS) |
-| Device choice | `--device-name` **and** `--os-version` | Either one alone, or neither (the <BrandName /> device hub picks) |
+| Device choice | `--device-name` **and** `--os-version` | Either one alone, or neither (the TestMu AI device hub picks) |
 | Adaptive heal on replay | Yes | No |
 | Live view | The simulator or emulator window | A view-only Chrome window |
 | Plan | None (HyperExecute macOS for `--remote`) | KaneAI Max, or KaneAI credits + Real Device Plus Automation Cloud |
@@ -145,7 +144,7 @@ When the iOS checks pass, setup is complete. To use a simulator in a run, pass `
   <Tab title="Android Emulator">
 
 <Note>
-The values on this page, API 35 and the Pixel device profile, are working examples, not the full list of supported Android API levels and device profiles. Confirm that a specific one is officially supported before you depend on it.
+The values on this page, API 35 and the `medium_phone` and Pixel device profiles, are working examples, not the full list of supported Android API levels and device profiles. Confirm that a specific one is officially supported before you depend on it.
 </Note>
 
 <Warning>
@@ -156,19 +155,35 @@ On Apple Silicon, always use an **`arm64-v8a`** system image. The x86 and x86_64
 
 Kane CLI does not ship an Android SDK, emulator, or system image. Install **Android Studio**, which bundles the Android SDK, the emulator, the system image manager, and the Device Manager. Download it from the Android developer site and run the first-launch setup wizard, which installs the SDK and `platform-tools`.
 
-If you prefer a headless setup, install the command line SDK tools and use `sdkmanager` and `avdmanager` directly.
+If you prefer a headless setup, install Google's [Android CLI](https://developer.android.com/tools/agents/android-cli), then use `android sdk install` and `android emulator create` directly.
 
 #### Step 2: Install an arm64 System Image
 
-Install a system image with the **`arm64-v8a`** ABI. In the Android Studio SDK Manager, tick an API level image whose ABI is `arm64-v8a`. From the command line:
+Install a system image with the **`arm64-v8a`** ABI. In the Android Studio SDK Manager, tick an API level image whose ABI is `arm64-v8a`. From the command line, use [`android sdk install`](https://developer.android.com/tools/agents/android-cli/commands/sdk_install) from Android CLI:
 
 ```bash
-sdkmanager "system-images;android-35;google_apis;arm64-v8a"
+android sdk install "system-images/android-35/google_apis/arm64-v8a"
 ```
+
+The older `sdkmanager` command takes the same package name with semicolons in place of slashes, but Google has [deprecated it](https://developer.android.com/tools/sdkmanager).
 
 #### Step 3: Create a Virtual Device (AVD)
 
-Kane CLI runs against an Android Virtual Device (AVD) that already exists. It does not create one for you, so create an AVD from the image you installed. In Android Studio, use **Device Manager → Create Device** and pick the arm64 image. From the command line:
+Kane CLI runs against an Android Virtual Device (AVD) that already exists. It does not create one for you. In Android Studio, use **Device Manager → Create Device** and pick the arm64 image you installed. From the command line, use [`android emulator create`](https://developer.android.com/tools/agents/android-cli/commands/emulator_create) from Google's Android CLI:
+
+```bash
+android emulator create --list-profiles   # the device profiles you can use
+android emulator create medium_phone      # creates an AVD from the medium_phone profile
+android emulator list                     # shows the name of each AVD
+```
+
+The command takes a device profile and has no option for the system image, so check which image the AVD uses. On Apple Silicon the path must contain `arm64-v8a`:
+
+```bash
+grep image.sysdir ~/.android/avd/medium_phone.avd/config.ini
+```
+
+If the path names another architecture, create the AVD in Device Manager, where you pick the image. Without Android Studio, the older `avdmanager` command also takes an exact image, but Google has [deprecated it](https://developer.android.com/tools/avdmanager). It comes with the SDK command-line tools, which `android sdk install cmdline-tools/latest` adds:
 
 ```bash
 avdmanager create avd -n kane_pixel \
@@ -246,7 +261,7 @@ For the full flag list, see the [CLI Reference](https://www.testmuai.com/docs/ka
 
 ## Running a Mobile Suite on the Cloud Grid
 
-You can skip the local setup entirely. `kane-cli testrun run --remote` sends your mobile `_test.md` files to <BrandName /> HyperExecute. HyperExecute boots a virtual device on a macOS host, installs the app, runs the suite, and returns the recordings and evidence pack to your project. Anyone on the team can write and run mobile tests this way, from any operating system.
+You can skip the local setup entirely. `kane-cli testrun run --remote` sends your mobile `_test.md` files to TestMu AI HyperExecute. HyperExecute boots a virtual device on a macOS host, installs the app, runs the suite, and returns the recordings and evidence pack to your project. Anyone on the team can write and run mobile tests this way, from any operating system.
 
 ```bash
 kane-cli plugin install remote-execution                              # once

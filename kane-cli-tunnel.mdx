@@ -8,9 +8,8 @@ keywords: ['kane cli tunnel', 'lambdatest tunnel', 'LT tunnel', 'localhost testi
 ---
 
 import { KaneCliCta } from "/snippets/KaneCliCta.mdx";
-import { BrandName } from "/snippets/BrandName.mdx";
 
-A browser or device in the <BrandName /> cloud can't reach `localhost` or an app on your private network by itself. Kane CLI sends its traffic through a **<BrandName /> tunnel (LT)** that you run on a machine that can reach the app:
+A browser or device in the TestMu AI cloud can't reach `localhost` or an app on your private network by itself. Kane CLI sends its traffic through a **TestMu AI tunnel (LT)** that you run on a machine that can reach the app:
 
 ```
 cloud browser or device ── LT tunnel ── your machine ── your app
@@ -56,7 +55,7 @@ You can save a tunnel only for real devices run from your machine (`kane-cli con
 
 2. **Start it, and leave it running.**
 
-   Start it as the same <BrandName /> user Kane CLI is signed in as, with the `--env` from the table above:
+   Start it as the same TestMu AI user Kane CLI is signed in as, with the `--env` from the table above:
 
    ```bash
    # a run from your machine (a real device)

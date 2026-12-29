@@ -709,3 +709,29 @@ header [class*="nav-tabs"] {
     margin-top: 8px;
   }
 }
+
+/* "Copy agent prompt" button on Kane docs, added by kane-agent-prompt.js. Matches Mintlify's Copy page button. */
+.kane-agent-prompt {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: 8px;
+  padding: 6px 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  color: #374151;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.kane-agent-prompt:hover {
+  background-color: rgba(75, 85, 99, 0.05);
+}
+
+.dark .kane-agent-prompt {
+  border-color: rgba(255, 255, 255, 0.07);
+  color: #d1d5db;
+}

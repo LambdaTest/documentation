@@ -6,8 +6,6 @@ keywords: ['testmu ai automation', 'testmu ai kaneai', 'kaneai smart variables',
 "og:description": "Learn how to utilize Smart Variables to dynamically adapt to various environments and conditions"
 ---
 
-import { BrandName } from "/snippets/BrandName.mdx";
-
 ---
 
 KaneAI's Smart Variables feature enhances test automation by providing predefined, dynamic variables that can be used across test steps, modules, and test cases. These variables enable dynamic adaptation to various environments and conditions, improving test reliability, reusability, and efficiency. 
@@ -78,7 +76,7 @@ Below is a comprehensive list of supported smart variables, organized by categor
 |                       | `os_version`          | `{{smart.os_version}}`        | Operating system version on which test is running (e.g., 10.0, 14.2)        |
 |                       | `browser_name`        | `{{smart.browser_name}}`      | Browser name on which test is running (e.g., Chrome, Firefox, Safari)       |
 |                       | `browser_version`     | `{{smart.browser_version}}`   | Browser version on which test is running (e.g., 112.0, 101.0.1)             |
-|                       | `user_name`           | `{{smart.user_name}}`         | Current user name on <BrandName /> who trigger the test                        |
+|                       | `user_name`           | `{{smart.user_name}}`         | Current user name on TestMu AI who trigger the test                        |
 | **Randomized**        | `random_int`          | `{{smart.random_int}}`        | Random 3 digit integer                                                      |
 |                       | `random_float`        | `{{smart.random_float}}`      | Random 2 digit float                                                        |
 |                       | `random_string_8`     | `{{smart.random_string_8}}`   | Random alphanumeric string of specified length                              |

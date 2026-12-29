@@ -7,7 +7,6 @@ keywords: ['kane cli error codes', 'kane cli result codes', 'kaneai errors', 'te
 "og:description": "Complete reference of Kane CLI result codes: what each code means, why it occurred, and what action to take. Designed for both human and AI agent consumption."
 ---
 
-import { BrandName } from "/snippets/BrandName.mdx";
 import { KaneCliCta } from "/snippets/KaneCliCta.mdx";
 
 Every Kane CLI run ends with a `result_code` in the `run_end` event. This page lists every code, explains what triggered it, and tells you what to do next.
@@ -191,7 +190,7 @@ Platform or infrastructure failures. These are independent of the objective itse
 |-------|-------|
 | **Reason code** | `infra_error.controller_auth` |
 | **Status** | `ERROR` |
-| **What happened** | The <BrandName /> controller returned a `401 Unauthorized` response. Your authentication token has expired or is invalid. |
+| **What happened** | The TestMu AI controller returned a `401 Unauthorized` response. Your authentication token has expired or is invalid. |
 | **Action** | Refresh your authentication token: |
 
 ```bash
@@ -208,8 +207,8 @@ Verify with `kane-cli whoami`, then retry the run.
 |-------|-------|
 | **Reason code** | `infra_error.credits_exhausted` |
 | **Status** | `ERROR` |
-| **What happened** | The <BrandName /> controller returned a `402 Payment Required` response. Your account has no remaining credits for AI agent runs. |
-| **Action** | Purchase additional credits or upgrade your plan on the [<BrandName /> billing page](https://billing.lambdatest.com/billing/plans/). Contact your account administrator if you are on a team plan. |
+| **What happened** | The TestMu AI controller returned a `402 Payment Required` response. Your account has no remaining credits for AI agent runs. |
+| **Action** | Purchase additional credits or upgrade your plan on the [TestMu AI billing page](https://billing.lambdatest.com/billing/plans/). Contact your account administrator if you are on a team plan. |
 
 ---
 
@@ -341,11 +340,11 @@ The agent completed its actions but one or more assertions or checkpoints did no
 | Code | Meaning |
 |------|---------|
 | `0` | Run passed |
-| `1` | Run failed (agent reached an unrecoverable failure, or the upload failed) |
-| `2` | Error (auth, TMS credential exchange, configuration, Chrome, unknown subcommand, or unhandled exception) |
+| `1` | Run did not pass, ended with no result, or the upload failed |
+| `2` | Error (sign-in, TMS credential exchange, configuration, no start URL, Chrome, network, an unknown subcommand, or an unhandled error). There may be no `run_end` line |
 | `3` | Run was cancelled or hit the `--timeout` |
 
-- An unresolved-variable warning (`code: "unresolved_variables"`) does not change the exit code. A step that fails on the literal `{{name}}` text still fails the run.
+- An unresolved-variable warning (`code: "unresolved_variables"`) does not change the exit code of `kane-cli run`. From 0.11.0, `testmd run` and `testrun run` exit `2` when an explicit reference or a `${name}` parameter doesn't exist. A step that fails on the literal `{{name}}` text still fails the run.
 - Under `run --analyzer-only`, exit `0` means all conditions were judged, **not** that all are true. Exit `1` means a result was missing, and `3` means cancelled.
 - `testmd run`, `testrun run`, `generate` and the assurance commands have their own exit code tables. See [CLI Reference: Exit Codes](https://www.testmuai.com/docs/kane-cli-cli-reference#exit-codes).
 

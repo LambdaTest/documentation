@@ -7,7 +7,6 @@ keywords: ['kane cli explore', 'kane cli exploration', 'app exploration', 'explo
 "og:description": "Point kane-cli explore at your app: it maps screens, flows and findings, and designs tests from what it maps into your Test Manager project. Policies, sign-in, private apps through a tunnel, the map, and getting the tests into a folder."
 ---
 
-import { BrandName } from "/snippets/BrandName.mdx";
 import { KaneCliCta } from "/snippets/KaneCliCta.mdx";
 
 `kane-cli explore` sends an explorer through your app. It clicks, types and follows links the way a curious tester
@@ -26,7 +25,7 @@ Each project has **one exploration of one URL**. Every run adds to that explorat
 
 Kane Exploration is part of both KaneAI and Kane CLI. Explorations started from either one save into the same Test
 Manager project, so you can start a run in KaneAI and pull its tests into a folder with `kane-cli context pull`. To
-start and review explorations in the browser, see [Kane Exploration in KaneAI](https://www.testmuai.com/support/docs/kane-ai-exploration-guide/).
+start and review explorations in the browser, see [Kane Exploration in KaneAI](https://www.testmuai.com/support/docs/kane-ai-exploration-guide/). For an overview of what Kane Exploration does, see the [Kane Exploration page](https://www.testmuai.com/kane-exploration/).
 
 ## Before you start
 
@@ -142,8 +141,8 @@ kane-cli explore run --project <project-id> --url https://app.example.com \
   `login-email`); `LT_USERNAME` and `LT_ACCESS_KEY` are taken.
 - **Secrets** (`"secret": true`) go to your **HyperExecute Secrets**. Other values go to your organisation's Test
   Manager variables, and **replace any variable of the same name there**, so pick names your team can share. A value
-  never travels in the request itself. kane-cli also keeps your <BrandName /> username and access key in HyperExecute
-  Secrets, for the run to sign in to <BrandName /> with.
+  never travels in the request itself. kane-cli also keeps your TestMu AI username and access key in HyperExecute
+  Secrets, for the run to sign in to TestMu AI with.
 - A `{{name}}` no variables file defines stops the run before it starts. An empty secret stops it as
   `failed:secrets_missing`, so fill in your values first.
 - Keep `--max-parallel` at 1 (the default) if the app allows one session per account: each extra browser signs in on
@@ -153,7 +152,7 @@ kane-cli explore run --project <project-id> --url https://app.example.com \
 
 ## An app on localhost or a private network
 
-The cloud's browsers can't reach `localhost` or your private network on their own. They reach it through a <BrandName />
+The cloud's browsers can't reach `localhost` or your private network on their own. They reach it through a TestMu AI
 tunnel (LT) that runs on **your machine** (to see which tunnel every kind of run needs, see [Reaching Localhost or a Private App](https://www.testmuai.com/docs/kane-cli-tunnel)):
 
 ```
@@ -179,13 +178,13 @@ HyperExecute browsers ── LT tunnel ── your machine ── your app
    ```
 
    If macOS blocks it from opening: `xattr -d com.apple.quarantine /usr/local/bin/LT`.
-2. Start the tunnel as the same <BrandName /> user kane-cli is signed in as, and leave it running:
+2. Start the tunnel as the same TestMu AI user kane-cli is signed in as, and leave it running:
 
    ```bash
    LT --user "$LT_USERNAME" --key "$LT_ACCESS_KEY" --env ht-prod --tunnelName dev
    ```
 
-   (`$LT_USERNAME` and `$LT_ACCESS_KEY` are your <BrandName /> username and access key: set them in your shell first.
+   (`$LT_USERNAME` and `$LT_ACCESS_KEY` are your TestMu AI username and access key: set them in your shell first.
    [Where to find your access key](https://www.testmuai.com/docs/kane-cli-authentication#where-to-find-your-access-key).) `--env ht-prod` is required.
    Wait until LT says the tunnel is connected.
 3. In another terminal, explore through it:
@@ -211,12 +210,12 @@ HyperExecute browsers ── LT tunnel ── your machine ── your app
 |---|---|
 | More sites than the `--url`'s host | `--allow-domain <host>` (repeatable). The `--url`'s host, and its subdomains, are always in |
 | A control it must never press | `--deny "<control name>"` (repeatable), under either policy, for example `--deny "Archive"` |
-| A limit on how much it explores | `--max-leases <n>`: it stops after n leases. Every run also stops at built-in limits (an hour, 400 actions or 800 model calls). Either way it ends `budget`. Neither limits the design jobs ([below](#the-tests-it-designs)) |
+| A limit on how much it explores | `--max-leases <n>`: it stops after n leases. Every run also stops after 90 minutes. Either way it ends `budget`. Neither limits the design jobs ([below](#the-tests-it-designs)) |
 | More browsers at once | `--max-parallel <n>` (default 1): up to 20 cloud browsers |
 | To start from one screen of the map it already has | `--focus "<screen>"` (a later run): the screen's name, or words from its name or URL |
 | To explore from your machine | `--local-orchestration`: your Chrome (up to 4 at once; `--headless` for no window), or `--browser remote` for cloud browsers (up to 20). The command waits until the run ends, Ctrl+C stops it, and `--focus` also needs `--exploration-id <id>` |
 
-How many controls it tries per screen (`--depth-caps`), what counts as slow (`--slow-budget`) and whether new findings
+How many controls it tries per screen (`--depth-caps`; no cap unless you set one), what counts as slow (`--slow-budget`) and whether new findings
 are checked again (`--no-recheck`) are in `kane-cli explore run --help`, with their values and defaults.
 
 ## Watching, stopping, running again
