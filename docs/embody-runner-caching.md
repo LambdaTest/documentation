@@ -39,11 +39,11 @@ TestMu Embody runners keep data between jobs in three ways: the Actions cache yo
     key: npm-${{ hashFiles('package-lock.json') }}
 ```
 
-| Plan | Free cache for each repository, a week |
+| Plan | Free cache a week |
 | --- | --- |
-| Free | 5 GB |
-| Starter | 10 GB |
-| Builder, Team | 25 GB |
+| Free | 1 GB in total, shared across the organization |
+| Starter | 10 GB for each repository |
+| Builder, Team | 25 GB for each repository |
 
 Above that amount, paid plans use 3.5 credits a GB a month, half of GitHub's price of $0.07. x64 and ARM jobs never share a cache.
 

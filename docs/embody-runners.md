@@ -28,9 +28,9 @@ To run a GitHub Actions job on TestMu Embody Runners, connect the TestMu AI Clou
 
 ---
 
-- A private repository that belongs to a GitHub organization. Public and personal-account repositories are not served.
+- A public or private repository that belongs to a GitHub organization. Personal-account repositories are not served.
 - An owner of that organization, to approve the app.
-- A TestMu AI account with credits. Every plan includes runners. The Free plan runs only `embody-2vcpu-ubuntu-2404`, for up to 30 minutes a job and 10 hours of runner time in total.
+- A TestMu AI account with credits. Every plan includes runners. The Free plan runs only `embody-2vcpu-ubuntu-2404` or `embody-2vcpu-ubuntu-2604`, for up to 30 minutes a job and 10 hours of runner time in total.
 
 ## Step 1: Connect GitHub
 
@@ -119,7 +119,7 @@ The **Logs** tab lets you search and download the log, and the **Steps** tab lis
 
 If a job does not run on TestMu Embody, check these:
 
-- The repository shows **Not served**: it is public or belongs to a personal account.
+- The repository shows **Not served**: it belongs to a personal account.
 - The job stays queued: you have reached your parallel job limit, or you are out of credits.
 
 ## Change the Label by Hand
@@ -137,7 +137,7 @@ Instead of steps 4 and 5, you can edit the workflow yourself. Do steps 1 to 3 fi
        - run: npm ci && npm test
 ```
 
-The label above is for a 2 vCPU Ubuntu x64 runner, the only one on the Free plan. On a paid plan, for any other machine, use the **Or change one job by hand** panel on the **Embody runners** tab: pick the machine and select **Copy**.
+The label above is for a 2 vCPU Ubuntu x64 runner, one of the two on the Free plan. The other is `embody-2vcpu-ubuntu-2604`. On a paid plan, for any other machine, use the **Or change one job by hand** panel on the **Embody runners** tab: pick the machine and select **Copy**.
 
 ## Runner Rates
 
@@ -158,7 +158,6 @@ A job uses credits from start to finish, billed in whole minutes: a 2-second job
 | Ubuntu ARM, 16 vCPU | 1 | $0.01 |
 | Ubuntu ARM, 32 vCPU | 2 | $0.02 |
 | macOS M4, 6 vCPU | 4 | $0.04 |
-| macOS M6, 8 vCPU | 6 | $0.06 |
 | macOS M6, 10 vCPU | 6.7 | $0.067 |
 
 Windows runners and static IPs are not offered.
@@ -173,10 +172,10 @@ Windows runners and static IPs are not offered.
 | Price a month, billed annually | $0 | $7 | $39 | $119 | Custom |
 | Credits | 500, given once | 1,000 a month | 5,500 a month | 20,000 a month | By contract |
 | Parallel runner jobs | 1 | 5 | 30 | 100 | More than 100 |
-| Runner labels | `embody-2vcpu-ubuntu-2404` only | All | All | All | All |
+| Runner labels | `embody-2vcpu-ubuntu-2404` or `embody-2vcpu-ubuntu-2604` only | All | All | All | All |
 | Longest job | 30 minutes | 6 hours | 6 hours | 6 hours | 6 hours |
 | Runner time | 10 hours in total | As credits allow | As credits allow | As credits allow | As credits allow |
-| Free Actions cache per repo a week | 5 GB | 10 GB | 25 GB | 25 GB | 25 GB, or by contract |
+| Free Actions cache a week | 1 GB per organization | 10 GB per repo | 25 GB per repo | 25 GB per repo | 25 GB per repo, or by contract |
 | Sticky disks and Docker layer caching | No | Yes | Yes | Yes | By contract |
 | Network speed | 100 Mbps | 100 Mbps | 1 Gbps | No restriction | No restriction |
 
