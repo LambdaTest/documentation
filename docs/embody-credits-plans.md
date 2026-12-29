@@ -59,7 +59,7 @@ A cloud Chrome session is billed at its own rate, for each minute the browser is
 
 ### What a runner minute costs
 
-A runner is a machine for a GitHub Actions job. It uses credits only while the job runs, and queue time is free. The same credit balance pays for runners, sandboxes and cloud Chrome. Runners are for paid plans: the Free plan does not include them.
+A runner is a machine for a GitHub Actions job. It uses credits only while the job runs, and queue time is free. The same credit balance pays for runners, sandboxes and cloud Chrome. To move a workflow to these runners, see [How to run GitHub Actions jobs on TestMu Embody runners](/support/docs/embody-runners/). Runners are for paid plans: the Free plan does not include them.
 
 | Runner | Credits a minute | Price a minute |
 | --- | --- | --- |
