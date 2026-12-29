@@ -148,11 +148,11 @@ tags: [payments, checkout]
 
 # Guest card payment
 
-## Open the PayPaal window
-Click "Pay with PayPaal" and verify the dialog titled "PayPaal" opens.
+## Open the PayCo window
+Click "Pay with PayCo" and verify the dialog titled "PayCo" opens.
 
 ## Switch to paying by card
-Click the "Pay by card" tab and verify a badge reads "Paying as a guest — no PayPaal account needed".
+Click the "Pay by card" tab and verify a badge reads "Paying as a guest — no PayCo account needed".
 
 ## Fill in the card
 Type "4242 4242 4242 4242" into "Card number", "12 / 34" into "Expiry", "123" into "CVC", and click "Pay $41.06 as guest".
@@ -188,14 +188,14 @@ tags: [payments, checkout]
 ## Verify the basket
 Verify the basket shows "Heavyweight Cotton Tee" and an "Order total" of "$41.06".
 
-## Open the PayPaal approval window
-Click "Pay with PayPaal" and verify a dialog titled "PayPaal" opens showing "Alder & Oak" at "$41.06" with "Log in" and "Pay by card" tabs.
+## Open the PayCo approval window
+Click "Pay with PayCo" and verify a dialog titled "PayCo" opens showing "Alder & Oak" at "$41.06" with "Log in" and "Pay by card" tabs.
 
 ## Log in and approve
 Type "priya.nair@example.com" into "Email", type "demo1234" into "Password", and click "Agree and pay $41.06".
 
 ## Verify the order completed
-Verify a green banner titled "Payment complete" says "$41.06" was paid to Alder & Oak with "PayPaal balance" and shows transaction "TX-9921".
+Verify a green banner titled "Payment complete" says "$41.06" was paid to Alder & Oak with "PayCo balance" and shows transaction "TX-9921".
 ```
 
 The run passes only when the result names the amount, the merchant, the wallet balance as the method, and a transaction ID.
@@ -291,7 +291,7 @@ Choose "Mira Shah" and verify the option detail reads "mira.shah@example.in · I
 Type "100" into "You send (USD)" and verify a currency conversion panel appears with a badge reading "Currency conversion applies".
 
 ## Verify the rate and the converted amount before confirming
-Verify the panel shows "Mid-market rate" of "1 USD = 83.42 INR", "PayPaal rate" of "1 USD = 80.5003 INR", "Currency spread" of "3.5%", "Fee" of "$0.80" and "Mira Shah receives" of "₹8050.03".
+Verify the panel shows "Mid-market rate" of "1 USD = 83.42 INR", "PayCo rate" of "1 USD = 80.5003 INR", "Currency spread" of "3.5%", "Fee" of "$0.80" and "Mira Shah receives" of "₹8050.03".
 
 ## Confirm and verify the receipt carries the same numbers
 Click "Review and send", verify "They receive" reads "₹8050.03", then click "Send now" and verify the receipt shows "Exchange rate" of "1 USD = 80.5003 INR" and "They receive" of "₹8050.03".
