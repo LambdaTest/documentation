@@ -80,10 +80,11 @@ import { BRAND_URL } from '@site/src/component/BrandName';
 
 # Rook Environment and Secrets
 
-A profile names the environment variables its hooks read, and why; it does not hold their values. Values you set with `env set` are stored under the global Rook home, outside the repository. Two paths can still carry a secret off the machine:
+A profile names the environment variables its hooks read, and why; it does not hold their values. Values you set with `env set` are stored under the global Rook home, outside the repository. Three paths can still carry a secret off the machine:
 
 - `rook sync` uploads profiles and hook scripts as written. A token typed into a profile, `hook_env`, or a hook script is uploaded with it.
 - `profile add` and `profile fix` show the model what you paste and what the hook prints. A pasted curl with a live token, or a hook that echoes its credentials, sends that value with the rest.
+- Since 0.3.0, `rook scan --verify-secrets` lets the secret scanner you name check a key with its issuer. The key then leaves the machine.
 
 <GithubSamplesCard />
 
@@ -144,7 +145,7 @@ Before spending a run, Rook checks that every value declared by the profile is a
 | Path | Contains |
 |---|---|
 | `~/.testmuai/rook/` | Credentials, environment values, terminal history, logs, installed versions, and machine-specific session state. On POSIX systems, the directory uses mode `0700`; native Windows uses the user home's `.testmuai\rook` directory and Windows file permissions. |
-| `<repo>/.testmuai/rook/` | Projects, agents, features, scenarios, profiles, hook scripts, runs, and evidence intended to be reviewable and committable. |
+| `<repo>/.testmuai/rook/` | Projects, agents, features, scenarios, profiles, hook scripts, runs, evidence, and saved `rook scan` results (since 0.3.0), intended to be reviewable and committable. |
 
 ## Shared Authentication
 

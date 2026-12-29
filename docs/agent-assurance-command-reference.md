@@ -752,7 +752,7 @@ The shell form is <code>rook generate</code> with the same options. The text aft
 
 | Option | Purpose |
 |---|---|
-| <code>--total &lt;n&gt;</code> | The most new scenarios this call may write (since 0.1.22): a ceiling, not a target size for the suite. Since 0.1.30 it is required with nobody to approve the plan (CI, no terminal, or <code>--yes</code>), except with <code>--replace</code> alone or <code>--resume</code>. |
+| <code>--total &lt;n&gt;</code> | The most new scenarios this call may write (since 0.1.22): a ceiling, not a target size for the suite. Since 0.1.30 it is required with nobody to approve the plan (CI, no terminal, or <code>--yes</code>), except with <code>--replace</code> alone, <code>--resume</code>, or, since 0.3.0, <code>--from-scan</code>. |
 | <code>--from-scan</code> | Since 0.3.0: write at most one attack for each open <code>rook scan</code> finding that a run can test. Takes only <code>--total</code> with it, and does not need it. |
 | <code>--per-feature &lt;n&gt;</code> | Since 0.1.30: this many scenarios for each feature, counting the ones it already has of the classes and categories asked for. |
 | <code>--class &lt;names&gt;</code> | Comma-separated classes. Default: <code>functional,adversarial</code>. |
@@ -968,7 +968,7 @@ The shell form is <code>rook run</code> with the same options.
 /run --resume 01JABC... --rca
 ```
 
-Before target execution, Rook writes and shows a run plan. Since 0.1.30, when a selected scenario needs several turns and the profile has never recorded whether it threads them, <code>rook run</code> first sends the agent one hello (<code>open</code>, <code>execute</code>, <code>close</code>) and records the answer in the profile's <code>multi_turn</code>. This is the only call to the target before you confirm the plan. In the TUI you can proceed, discard it, or describe a change. Headless runs proceed with the written plan, so use explicit filters in version-controlled CI configuration.
+Before target execution, Rook writes and shows a run plan. Since 0.1.30, when a selected scenario needs several turns and the profile has never recorded whether it threads them, <code>rook run</code> first sends the agent one hello (<code>open</code>, <code>execute</code>, <code>close</code>; since 0.3.0, <code>prepare</code> runs first) and records the answer in the profile's <code>multi_turn</code>. This is the only call to the target before you confirm the plan. In the TUI you can proceed, discard it, or describe a change. Headless runs proceed with the written plan, so use explicit filters in version-controlled CI configuration.
 
 A normal timeline run requires an agent that has been synchronized at least once. If the current tree changed, use <code>/sync</code> or intentionally choose <code>--local</code>.
 
@@ -982,7 +982,7 @@ The fixed order is:
 prepare → open → execute → close → collect → judge
 ```
 
-The first five points are profile hooks; <code>judge</code> is Rook's evaluation phase. <code>prepare</code> runs once per run, <code>execute</code> runs once per turn, and <code>open</code>, <code>close</code>, and <code>collect</code> run per scenario when the profile defines them.
+The first five points are profile hooks; <code>judge</code> is Rook's evaluation phase. <code>prepare</code> runs once per run (since 0.3.0, also before a check that the profile works), <code>execute</code> runs once per turn, and <code>open</code>, <code>close</code>, and <code>collect</code> run per scenario when the profile defines them.
 
 Partial execution is useful when logs or traces arrive later. Run the target through <code>close</code>, keep the run ID, then use <code>--run</code> to add <code>collect</code> and <code>judge</code> to the same run. This differs from <code>--resume</code>, which starts a new run and carries compatible completed work into it.
 
@@ -1338,7 +1338,7 @@ If you previously chose “never ask again” in the TUI update notice, run <cod
 
 The service refuses a CLI older than its minimum version and prompts you to run <code>rook update</code>. Since December 18, 2026, the minimum is 0.2.0. An older CLI prints <code>Unsupported CLI version.</code> and a sentence naming the installed and required versions, and exits <code>1</code>. If you update from a version before 0.1.30, also run [<code>/migrate</code>](#migrate) once in each project. A CI job pinned to an older version stops until you raise its pin; see [CI/CD](/support/docs/agent-assurance-ci-cd/).
 
-The latest public release checked on December 27, 2026 is [0.3.0](https://github.com/LambdaTest/rook/releases/tag/v0.3.0). Use the installed command's help for version-specific options. If an npm 0.1.1 or 0.1.2 install cannot update, follow the [public-registry repair command](/support/docs/rook-installation/#repair-an-npm-011-or-012-installation). Windows users can follow [PowerShell setup and upgrades](/support/docs/rook-installation/#windows).
+The latest public release checked on December 28, 2026 is [0.3.0](https://github.com/LambdaTest/rook/releases/tag/v0.3.0). Use the installed command's help for version-specific options. If an npm 0.1.1 or 0.1.2 install cannot update, follow the [public-registry repair command](/support/docs/rook-installation/#repair-an-npm-011-or-012-installation). Windows users can follow [PowerShell setup and upgrades](/support/docs/rook-installation/#windows).
 
 ## Export Diagnostic Logs {#export}
 
@@ -1398,7 +1398,7 @@ Active project and agent selections, profiles, scenarios, runs, credentials, and
 
 Only use a flag where `rook help <command>` lists it.
 
-With <code>--json</code>, <code>plan</code>, <code>status</code>, <code>run</code>, a normal <code>report</code>, <code>scenarios list</code>, <code>project --workspace</code>, <code>mcp</code>, <code>ask</code>, (since 0.1.12) <code>doctor</code>, and (since 0.1.30) <code>generate</code> and <code>migrate</code> write one JSON document to stdout; <code>generate</code> writes its progress to stderr. Commands such as <code>explore</code>, <code>sync</code>, profile operations, paid <code>report --rca</code>, and <code>update</code> can emit text even when they accept <code>--json</code>. Check the actual stdout before parsing it, then inspect the relevant saved files or make a separate structured read.
+With <code>--json</code>, <code>plan</code>, <code>status</code>, <code>run</code>, a normal <code>report</code>, <code>scenarios list</code>, <code>project --workspace</code>, <code>mcp</code>, <code>ask</code>, (since 0.1.12) <code>doctor</code>, (since 0.1.30) <code>generate</code> and <code>migrate</code>, and (since 0.3.0) <code>scan</code> write one JSON document to stdout; <code>generate</code> writes its progress to stderr. Commands such as <code>explore</code>, <code>sync</code>, profile operations, paid <code>report --rca</code>, and <code>update</code> can emit text even when they accept <code>--json</code>. Check the actual stdout before parsing it, then inspect the relevant saved files or make a separate structured read.
 
 Keep stdout and stderr separate when saving JSON: do not use <code>2>&amp;1</code> for a machine-readable result file. Refusals and parser errors can leave stdout empty. A failure document may contain <code>error</code> or <code>reason</code>; <code>ok: true</code> can accompany a discarded run, so it is not sufficient to establish success. See the [public headless contract](https://github.com/LambdaTest/rook/blob/main/skill-installer/skills/references/headless-contract.md).
 
@@ -1434,6 +1434,7 @@ See the [tested CI gate](/support/docs/agent-assurance-ci-cd/#gate-on-completion
 | `ROOK_AUTH_BASE_URL` / `AUTH_URL` | Overrides the authentication base URL. |
 | `ROOK_USER_AUTH_URL` / `USER_AUTH_URL` | Supplies a full user-auth endpoint rather than a base. |
 | `ROOK_SPRITE` | Controls boot animation; `--no-animation` disables it for one launch. |
+| `ROOK_SCAN_PRIVATE`, `ROOK_SCAN_TRUSTED_REGISTRIES`, `ROOK_SCAN_REGISTRY_MIRRORS`, `ROOK_SCAN_TRUSTED_HOSTS` | Since 0.3.0, comma-separated lists that tell `rook scan` which packages, registries, mirrors, and hosts are your own. See [Package Lookups](/support/docs/rook-scan/#lookups). |
 
 The public shell installer accepts `--version` and `--dir` command-line options. It does not require a GitHub token or use installer-specific `ROOK_*` variables. See [Install Rook](/support/docs/rook-installation/).
 
@@ -1487,6 +1488,7 @@ Rook-owned values override conflicting hook configuration. See [Profiles and Hoo
 | `prepare` timeout | 60 seconds |
 | `open` timeout | 30 seconds |
 | `execute` timeout | 300 seconds |
+| `revoke` timeout (since 0.2.4) | 60 seconds |
 | `close` timeout | 30 seconds, with a 5-second floor |
 | `collect` timeout | 120 seconds |
 | Consecutive transport failures before halt | 3. Since 0.2.0, a 5xx the agent answered, reported by the hook as `http_status`, does not count. |

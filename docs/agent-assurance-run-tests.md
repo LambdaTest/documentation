@@ -259,7 +259,7 @@ Since 0.1.20, RCA is on by default: a run explains its failed and compromised cl
 
 ## Interrupt and Resume Safely
 
-**To interrupt a run:** Press `Esc` during a TUI operation or `Ctrl+C` in a headless process. Rook aborts the in-flight HTTP request or command process and preserves completed requests, responses, and verdicts on disk.
+**To interrupt a run:** Press `Esc` during a TUI operation or `Ctrl+C` in a headless process. Rook aborts the in-flight HTTP request or command process and preserves completed requests, responses, and verdicts on disk. Cancelling while the model is answering is charged for the work already done; if nothing had come back yet, it costs nothing.
 
 The target may already have produced an external effect even when no response was recorded.
 
