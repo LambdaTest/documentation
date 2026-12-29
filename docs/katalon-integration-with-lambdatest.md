@@ -82,7 +82,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "How To Integrate TestMu AI With Katalon?",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JSON",
-        "text": "Remote URL = \"http://username:accessKey@hub.lambdatest.com/wd/hub\" \n \n/* Below is an example remote URL based on the image shared above in Step 2.*/\n \nExample remote URL = \"http://harshitp:ABCD1234PQRS@hub.lambdatest.com/wd/hub\""
+        "text": "Remote URL = \"http://username:accessKey@hub.lambdatest.com/wd/hub\" \n \n/* Below is an example remote URL based on the image shared above in Step 2.*/\n \nExample remote URL = \"http://your_username:your_access_key@hub.lambdatest.com/wd/hub\""
       }
     ],
     "dateModified": "2026-07-31T21:18:17+05:30"
@@ -125,7 +125,7 @@ Remote URL = "http://username:accessKey@hub.lambdatest.com/wd/hub"
  
 /* Below is an example remote URL based on the image shared above in Step 2.*/
  
-Example remote URL = "http://harshitp:ABCD1234PQRS@hub.lambdatest.com/wd/hub"
+Example remote URL = "http://your_username:your_access_key@hub.lambdatest.com/wd/hub"
 ```
 
 **Step 4:** Visit <BrandName /> Capabilities Generator for declaring desired capabilities. For instance, if you wish to test on macOS High Sierra using Firefox browser then desired capabilities for Java frameworks would look like below.

@@ -25,7 +25,7 @@ Remote URL = "http://username:accessKey@hub.lambdatest.com/wd/hub"
 
 /* Below is an example remote URL based on the image shared above in Step 2.*/
 
-Example remote URL = "http://harshitp:ABCD1234PQRS@hub.lambdatest.com/wd/hub"
+Example remote URL = "http://your_username:your_access_key@hub.lambdatest.com/wd/hub"
 ```
 
 **Step 4:** Visit TestMu AI Capabilities Generator for declaring desired capabilities. For instance, if you wish to test on macOS High Sierra using Firefox browser then desired capabilities for Java frameworks would look like below.

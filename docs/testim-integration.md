@@ -89,14 +89,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "To execute the tests, check",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JSON",
-        "text": "npm i -g @testim/testim-cli && testim --token \"2jWxWxXcmJRON0PA73YZWt92fFGU76cd\" --project \"GTJL28fMHad\" --grid \"LAMBDA-TEST\" --test-id \"2u8QnIm454\" --selenium-caps-file \"local.json\""
+        "text": "npm i -g @testim/testim-cli && testim --token \"YOUR_TESTIM_TOKEN\" --project \"GTJL28fMHad\" --grid \"LAMBDA-TEST\" --test-id \"2u8QnIm454\" --selenium-caps-file \"local.json\""
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Running the Testim Tests on TestMu AI",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JSON",
-        "text": "testim --token \"2jWxWxXcmJRON0PA73YZWt92fFGU76cd\" --project \"GTJL28fMHad\" --grid \"LAMBDA-TEST\" --test-id \"2u8QnIm454\" --selenium-caps-file \"local.json\""
+        "text": "testim --token \"YOUR_TESTIM_TOKEN\" --project \"GTJL28fMHad\" --grid \"LAMBDA-TEST\" --test-id \"2u8QnIm454\" --selenium-caps-file \"local.json\""
       }
     ],
     "dateModified": "2026-06-02T12:20:54+05:30"
@@ -165,7 +165,7 @@ To execute the tests, check:
 <VerifiedTag value="Verified" />
 
 ```json
-npm i -g @testim/testim-cli && testim --token "2jWxWxXcmJRON0PA73YZWt92fFGU76cd" --project "GTJL28fMHad" --grid "LAMBDA-TEST" --test-id "2u8QnIm454" --selenium-caps-file "local.json"
+npm i -g @testim/testim-cli && testim --token "YOUR_TESTIM_TOKEN" --project "GTJL28fMHad" --grid "LAMBDA-TEST" --test-id "2u8QnIm454" --selenium-caps-file "local.json"
 ```
 
 * If the Testim CLI is already installed, you can run a simpler command that includes your Testim token, project ID, grid, test ID, and the name of your Selenium capabilities file.
@@ -175,7 +175,7 @@ npm i -g @testim/testim-cli && testim --token "2jWxWxXcmJRON0PA73YZWt92fFGU76cd"
 <VerifiedTag value="Verified" />
 
 ```json
-testim --token "2jWxWxXcmJRON0PA73YZWt92fFGU76cd" --project "GTJL28fMHad" --grid "LAMBDA-TEST" --test-id "2u8QnIm454" --selenium-caps-file "local.json"
+testim --token "YOUR_TESTIM_TOKEN" --project "GTJL28fMHad" --grid "LAMBDA-TEST" --test-id "2u8QnIm454" --selenium-caps-file "local.json"
 ```
 
 To view your test results, navigate to the <BrandName /> Web Automation Dashboard.

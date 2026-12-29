@@ -194,7 +194,7 @@ Upon executing the script, you will get the details for the particular test sess
     build_id: 9415381,
     name: 'Playwright Sample Test',
     user_id: 1001150,
-    username: 'kaustubhd',
+    username: 'your_username',
     test_type: 'playwright',
     platform: 'win10',
     browser: 'Chrome',
