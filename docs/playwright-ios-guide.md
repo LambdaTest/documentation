@@ -151,7 +151,7 @@ Playwright testing on real iOS devices is currently in **Beta**. To enable this 
 :::
 
 :::tip Supported Versions
-- Playwright versions **v1.53.0** to **v1.60.0** are supported for iOS Real Device testing (excluding **v1.54.0**).
+- Playwright versions **v1.53.0** to **v1.65.0** are supported for iOS Real Device testing (excluding **v1.54.0**).
 - All languages use the **stock Playwright packages**, with no custom forks or client-side changes required.
 - Playwright v1.53.0 is currently supported for Playwright C# (for Android & iOS).
 :::
@@ -188,7 +188,7 @@ export LT_ACCESS_KEY="YOUR_LAMBDATEST_ACCESS_KEY"
 Install the Playwright package:
 
 ```bash
-npm install playwright@1.60.0
+npm install playwright
 ```
 
 </TabItem>
@@ -198,7 +198,7 @@ npm install playwright@1.60.0
 Install the Playwright package:
 
 ```bash
-pip install playwright==1.60.0
+pip install playwright
 ```
 
 </TabItem>
@@ -222,7 +222,7 @@ Add the Playwright dependency to your `pom.xml`:
 Add the Playwright NuGet package:
 
 ```bash
-dotnet add package Microsoft.Playwright --version 1.53.0
+dotnet add package Microsoft.Playwright
 ```
 
 </TabItem>
@@ -474,7 +474,7 @@ var capabilities = new Dictionary<string, object>
         ["network"] = true,
         ["video"] = true,
         ["console"] = true,
-        ["playwrightClientVersion"] = "1.53.0",
+        ["playwrightClientVersion"] = "1.60.0",
     }
 };
 
