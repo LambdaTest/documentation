@@ -2,7 +2,7 @@
 id: defect-analysis-prediction
 title: Defect Analysis and Prediction
 sidebar_label: Defect Analysis & Prediction
-description: Leverage AI-powered defect analysis and prediction capabilities on TestMu AI to detect flaky tests, classify failures, identify root causes, and proactively improve test suite reliability.
+description: "Use AI-powered defect analysis and prediction on TestMu AI to detect flaky tests, classify failures, find root causes and improve test suite reliability."
 keywords:
   - defect prediction
   - defect analysis
@@ -37,7 +37,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/defect-analysis-prediction/"
     },
     "headline": "Defect Analysis and Prediction",
-    "description": "Leverage AI-powered defect analysis and prediction capabilities on TestMu AI to detect flaky tests, classify failures, identify root causes, and proactively improve test suite reliability.",
+    "description": "Use AI-powered defect analysis and prediction on TestMu AI to detect flaky tests, classify failures, find root causes and improve test suite reliability.",
     "url": "https://www.testmuai.com/support/docs/defect-analysis-prediction/",
     "image": {
       "@type": "ImageObject",
@@ -164,7 +164,7 @@ When tests fail, the first question is always: *"Is this a real bug, a test scri
 
 Once a failure is detected and categorized, the next step is understanding *why* it happened. <BrandName />'s AI RCA uses LLM-powered analysis to automatically diagnose failed tests and provide actionable fix recommendations.
 
-<img loading="lazy" src={require('../assets/images/analytics/test-intelligence-ai-test-rca-output.webp').default} alt="AI Root Cause Analysis Output" width="800" height="400" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/analytics/test-intelligence-ai-test-rca-output.webp').default} alt="AI Root Cause Analysis Output" width="960" height="1168" className="doc_img"/>
 
 ### What It Does
 
@@ -172,6 +172,7 @@ Once a failure is detected and categorized, the next step is understanding *why*
 - Distinguishes **primary root causes** from cascading symptoms
 - Provides **actionable fix recommendations**, not just error descriptions, but specific steps to resolve
 - Generates **error timelines** showing the chronological sequence of events leading to the failure
+- Lets you copy the whole analysis with **Copy RCA**, to paste into a bug ticket, a chat, or an AI coding assistant
 - Available across multiple surfaces for different use cases
 
 ### Where It's Available
