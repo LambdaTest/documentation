@@ -585,7 +585,7 @@ Since 0.3.0, both viewers have a **Security** tab next to **Agents**. It lists t
 - **Local UI:** the scans saved in this workspace. Run <code>rook ui --local</code> and open **Security**.
 - **Hosted Web UI:** the scans you sent with <code>rook sync</code>. Open your project and select **Security**.
 
-A status such as **Confirmed** or **Not reproduced** comes from a run that tested the finding. The page cannot start a scan or dismiss a finding. See [Scan an AI Agent Project](/support/docs/rook-scan/).
+A status such as **Confirmed** or **Not reproduced** comes from a run that tested the finding. The page cannot start a scan or dismiss a finding. See [Rook Scan](/support/docs/rook-scan/).
 
 ## Find Coverage Gaps {#insights}
 
