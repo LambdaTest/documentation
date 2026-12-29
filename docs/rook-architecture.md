@@ -166,11 +166,11 @@ Explore, scenario generation, profile authoring, judging and [RCA](/support/docs
 
 ## What happens in a run {#local-invocation-path}
 
-A [run](/support/docs/rook-concepts/#glossary-run) is one execution of chosen scenarios through one profile. A [scenario](/support/docs/rook-concepts/#glossary-scenario) is one test: the messages Rook sends, the goal, and the acceptance criteria that decide the result. A run has six [phases](/support/docs/rook-concepts/#glossary-phase). The first five are hook phases; `judge` is Rook's own.
+A [run](/support/docs/rook-concepts/#glossary-run) is one execution of chosen scenarios through one profile. A [scenario](/support/docs/rook-concepts/#glossary-scenario) is one test: the messages Rook sends, the goal, and the acceptance criteria that decide the result. A run has six [phases](/support/docs/rook-concepts/#glossary-phase). The first five are hook phases; `judge` is Rook's own. A `revoke` hook can also run between turns, for an access revocation attack.
 
 Before the first phase, the CLI builds the run plan, a model step only when you give `rook run` an instruction. A recorded run is also registered with the Rook service.
 
-1. **`prepare`**, once per run. Your hook logs in or seeds test data. Rook sends nothing to TestMu AI.
+1. **`prepare`**, once per run, and once before a check that the profile works, so it must be safe to repeat. Your hook logs in or seeds test data. Rook sends nothing to TestMu AI.
 2. **`open`**, once per scenario. Your hook starts a session or resets state. Rook sends nothing.
 3. **`execute`**, once per turn. The CLI gives your hook the message on standard input. The hook calls your agent and prints the reply as JSON. For a single-turn scenario, Rook sends nothing. In a multi-turn scenario the simulated user is a model step, so the conversation goes to the controller to get the next message.
 4. **`close`**, once per scenario. Your hook ends the session. Rook sends nothing.
@@ -233,6 +233,8 @@ Homes for the rest: [what is sent and what stays local](/support/docs/agent-assu
 
 | Version | Change |
 |---|---|
+| 0.3.0 | `prepare` also runs before a check that the profile works. |
+| 0.2.4 | The `revoke` hook is new, for access revocation attacks. |
 | 0.1.29 | `--local` replaced `--test` as the name for a run kept out of the hosted timeline. |
 
 Full history: [CHANGELOG](https://github.com/LambdaTest/rook/blob/main/CHANGELOG.md).

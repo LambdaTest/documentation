@@ -126,10 +126,11 @@ Set these in the shell before you run `rook`. All are optional.
 | `NODE_EXTRA_CA_CERTS` | Path to a CA certificate file | Unset | Rook does not read it; its runtime does. Set it when Rook prints `Connection failed: SSL certificate not trusted.` |
 | `ROOK_API_URL`, `ROOK_CONTROLLER_URL` | A URL | From `ROOK_ENV` | Replace the address of one Rook service. Most users never set these. |
 | `ROOK_AUTH_BASE_URL`, `ROOK_USER_AUTH_URL` | A URL | From `ROOK_ENV` | Replace a sign-in address. `AUTH_URL` and `USER_AUTH_URL` are read when these are unset. |
+| `ROOK_SCAN_PRIVATE`, `ROOK_SCAN_TRUSTED_REGISTRIES`, `ROOK_SCAN_REGISTRY_MIRRORS`, `ROOK_SCAN_TRUSTED_HOSTS` | A comma-separated list | Unset | Tell `rook scan` which packages, registries, mirrors and hosts are your own. What goes in each: [Security scan](/support/docs/rook-scan/#lookups). |
 
 Rook is also unattended when standard input is not a terminal. No variable is needed for that.
 
-In CI, a missing or wrong sign-in pair ends a command with exit code `3` and `Authentication required: session expired or invalid.` on stderr. A missing profile variable stops a run before the agent is called ([Profile values](#profile-values)).
+In CI, a missing or wrong sign-in pair ends a command with exit code `3` and `Authentication required: session expired or invalid.` on stderr. Without a sign-in, `rook scan` exits `4`. A missing profile variable stops a run before the agent is called ([Profile values](#profile-values)).
 
 ## Variables Rook sets for hooks {#hook-variables}
 
@@ -206,12 +207,13 @@ Before a run or a profile test, Rook checks that every variable the profile name
 | Place | Holds | Leaves this machine? |
 |---|---|---|
 | The Rook home, `~/.testmuai/rook/` unless `ROOK_HOME` is set | Sign-in, stored values, terminal history, logs, settings | No. Sign-in and value files are readable by your user only. On Windows the folder is `.testmuai\rook` under your user home, with Windows file permissions. |
-| The Rook folder, `.testmuai/rook/` inside your workspace (the folder you run Rook in, usually your repository root) | Projects, agents, features, scenarios, profiles, hook scripts, runs and evidence | Yes, when you run `rook sync` or commit it. [Workspace files](/support/docs/rook-workspace-files/) lists every file. |
+| The Rook folder, `.testmuai/rook/` inside your workspace (the folder you run Rook in, usually your repository root) | Projects, agents, features, scenarios, profiles, hook scripts, runs, evidence and saved `rook scan` results | Yes, when you run `rook sync` or commit it. [Workspace files](/support/docs/rook-workspace-files/) lists every file. |
 
-Two paths can still carry a secret off the machine:
+Three paths can still carry a secret off the machine:
 
 - `rook sync` uploads profiles and hook scripts as written. A token typed into a profile, into `hook_env` or into a hook script is uploaded with it.
 - `rook profile add` and `rook profile fix` show the model what you paste and what the hook prints. A pasted curl with a live token, or a hook that prints its credentials, sends that value too.
+- `rook scan --verify-secrets` lets the secret scanner you named check a key with its issuer. The key then leaves the machine.
 
 Requests, replies and saved files in the evidence can also hold sensitive data from your agent. Review evidence before you share it. Never expose the local viewer as a public report ([Web UI](/support/docs/rook-web-ui/)).
 
@@ -321,6 +323,7 @@ ROOK_TELEMETRY=off rook doctor --json | jq -e '.uploads.reason == "env"'
 
 | Version | Change |
 |---|---|
+| 0.3.0 | The Rook folder also holds `rook scan` results, and `rook sync` sends them with keys masked. The `ROOK_SCAN_*` variables are new. |
 | 0.2.0 | Rook sets `ROOK_ARTIFACTS_DIR` for hooks. |
 | 0.1.29 | `rook env set` refuses a JSON object without single quotes and stores nothing. Before, part of it could be stored under a broken name. Names must follow the rule on this page. |
 | 0.1.27 | A run with no terminal prints the telemetry notice on stderr and uploads from that first run. |

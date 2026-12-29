@@ -80,7 +80,7 @@ import { BRAND_URL } from '@site/src/component/BrandName';
         "name": "Project folder",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": ".testmuai/rook/\n\u251c\u2500\u2500 settings.json\n\u251c\u2500\u2500 mcp.json\n\u251c\u2500\u2500 .gitignore\n\u251c\u2500\u2500 cache/\n\u2514\u2500\u2500 projects/\n    \u2514\u2500\u2500 <project-id>/\n        \u251c\u2500\u2500 project.yaml\n        \u251c\u2500\u2500 active\n        \u251c\u2500\u2500 jobs/\n        \u2514\u2500\u2500 agents/\n            \u2514\u2500\u2500 <agent-id>/\n                \u251c\u2500\u2500 agent.yaml\n                \u251c\u2500\u2500 findings.yaml\n                \u251c\u2500\u2500 coverage-gaps.yaml\n                \u251c\u2500\u2500 generate-record.json\n                \u251c\u2500\u2500 mcp-tools.json\n                \u251c\u2500\u2500 state.json\n                \u251c\u2500\u2500 features/\n                \u2502   \u2514\u2500\u2500 <feature-id>.yaml\n                \u251c\u2500\u2500 scenarios/\n                \u2502   \u251c\u2500\u2500 <scenario-id>.yaml\n                \u2502   \u2514\u2500\u2500 .migrate-backup/\n                \u2502       \u2514\u2500\u2500 <UTC time>/\n                \u251c\u2500\u2500 profiles/\n                \u2502   \u251c\u2500\u2500 active\n                \u2502   \u251c\u2500\u2500 <profile-id>.yaml\n                \u2502   \u2514\u2500\u2500 <profile-id>.README.md\n                \u251c\u2500\u2500 scripts/\n                \u2514\u2500\u2500 runs/\n                    \u2514\u2500\u2500 <run-id>/\n                        \u251c\u2500\u2500 run.yaml\n                        \u251c\u2500\u2500 agent.yaml\n                        \u251c\u2500\u2500 features.yaml\n                        \u251c\u2500\u2500 profile.yaml\n                        \u251c\u2500\u2500 scenario-inventory.yaml\n                        \u251c\u2500\u2500 report.yaml\n                        \u251c\u2500\u2500 remedies/\n                        \u2502   \u2514\u2500\u2500 <cluster-id>.md\n                        \u2514\u2500\u2500 scenarios/\n                            \u2514\u2500\u2500 <scenario-id>/\n                                \u251c\u2500\u2500 snapshot.yaml\n                                \u251c\u2500\u2500 request.json\n                                \u251c\u2500\u2500 response.json\n                                \u251c\u2500\u2500 hooks.json\n                                \u251c\u2500\u2500 verdict.yaml\n                                \u251c\u2500\u2500 artifacts/\n                                \u2514\u2500\u2500 evidence/"
+        "text": ".testmuai/rook/\n\u251c\u2500\u2500 settings.json\n\u251c\u2500\u2500 mcp.json\n\u251c\u2500\u2500 .gitignore\n\u251c\u2500\u2500 cache/\n\u2514\u2500\u2500 projects/\n    \u2514\u2500\u2500 <project-id>/\n        \u251c\u2500\u2500 project.yaml\n        \u251c\u2500\u2500 active\n        \u251c\u2500\u2500 jobs/\n        \u251c\u2500\u2500 scan/\n        \u2502   \u2514\u2500\u2500 runs/\n        \u2502       \u2514\u2500\u2500 <scan-id>/\n        \u2514\u2500\u2500 agents/\n            \u2514\u2500\u2500 <agent-id>/\n                \u251c\u2500\u2500 agent.yaml\n                \u251c\u2500\u2500 findings.yaml\n                \u251c\u2500\u2500 coverage-gaps.yaml\n                \u251c\u2500\u2500 generate-record.json\n                \u251c\u2500\u2500 mcp-tools.json\n                \u251c\u2500\u2500 state.json\n                \u251c\u2500\u2500 features/\n                \u2502   \u2514\u2500\u2500 <feature-id>.yaml\n                \u251c\u2500\u2500 scenarios/\n                \u2502   \u251c\u2500\u2500 <scenario-id>.yaml\n                \u2502   \u2514\u2500\u2500 .migrate-backup/\n                \u2502       \u2514\u2500\u2500 <UTC time>/\n                \u251c\u2500\u2500 profiles/\n                \u2502   \u251c\u2500\u2500 active\n                \u2502   \u251c\u2500\u2500 <profile-id>.yaml\n                \u2502   \u2514\u2500\u2500 <profile-id>.README.md\n                \u251c\u2500\u2500 scripts/\n                \u2514\u2500\u2500 runs/\n                    \u2514\u2500\u2500 <run-id>/\n                        \u251c\u2500\u2500 run.yaml\n                        \u251c\u2500\u2500 agent.yaml\n                        \u251c\u2500\u2500 features.yaml\n                        \u251c\u2500\u2500 profile.yaml\n                        \u251c\u2500\u2500 scenario-inventory.yaml\n                        \u251c\u2500\u2500 report.yaml\n                        \u251c\u2500\u2500 remedies/\n                        \u2502   \u2514\u2500\u2500 <cluster-id>.md\n                        \u2514\u2500\u2500 scenarios/\n                            \u2514\u2500\u2500 <scenario-id>/\n                                \u251c\u2500\u2500 snapshot.yaml\n                                \u251c\u2500\u2500 request.json\n                                \u251c\u2500\u2500 response.json\n                                \u251c\u2500\u2500 hooks.json\n                                \u251c\u2500\u2500 verdict.yaml\n                                \u251c\u2500\u2500 artifacts/\n                                \u2514\u2500\u2500 evidence/"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -141,6 +141,9 @@ Rook shows you the evidence behind every verdict, and that evidence is plain fil
         ├── project.yaml
         ├── active
         ├── jobs/
+        ├── scan/
+        │   └── runs/
+        │       └── <scan-id>/
         └── agents/
             └── <agent-id>/
                 ├── agent.yaml
@@ -192,6 +195,7 @@ The project folder is named by the project ID, or as `<project-name>--<project-i
 | `projects/<project-id>/project.yaml` | The project's ID and name, cached for display. | Rook | No | Yes |
 | `projects/<project-id>/active` | Which agent is selected. | Rook (`rook agent use`) | No | Yes |
 | `projects/<project-id>/jobs/` | Jobs that still owe a report to the Rook service. | Rook | No | No (ignored) |
+| `projects/<project-id>/scan/runs/<scan-id>/` | One [security scan](/support/docs/rook-scan/), with its findings in `findings.yaml`. The last 50 are kept. | Rook (`rook scan`) | Only to [dismiss a finding](/support/docs/rook-scan/#dismiss) | Your choice, after review |
 | `agents/<agent-id>/agent.yaml` | The agent definition from `rook explore`. | Rook | Avoid | Yes |
 | `agents/<agent-id>/findings.yaml` | Findings from explore. | Rook | No | Yes |
 | `agents/<agent-id>/coverage-gaps.yaml` | Attack patterns that have no scenario. | Rook | No | Yes |
@@ -370,6 +374,7 @@ Rook never rewrites this file. It only appends missing entries.
 | `profiles/` | The file names variables, such as `API_KEY`, and holds no value. Check `hook_env` too. |
 | `scripts/` | No token, password or key is typed into a script. |
 | `runs/` | The evidence holds no data that must stay in the test environment. A run's `artifacts/` folders can hold copies of files a hook reply pointed at. Check them for credentials and private data. |
+| `scan/runs/` | Each [dismissal](/support/docs/rook-scan/#dismiss) in a `findings.yaml` is one you reviewed. |
 
 ### What never to commit {#never-commit}
 
@@ -397,6 +402,7 @@ To browse these files in a browser, see [Local and hosted UIs](/support/docs/roo
 
 | Version | Change |
 |---|---|
+| 0.3.0 | `scan/runs/` holds the results of `rook scan`. |
 | 0.2.0 | The Rook home `settings.json` also holds hook approvals from `rook profile approve`. |
 | 0.1.30 | Scenario files are `rook.scenario.v1` files. `rook migrate` keeps originals in `.migrate-backup/`. |
 

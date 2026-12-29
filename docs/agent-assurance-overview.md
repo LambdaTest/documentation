@@ -149,6 +149,7 @@ Each row has one page. Commands are in the form that works with no terminal. `--
 | Read and triage results | [Results and evidence](/support/docs/agent-assurance-results-and-evidence/#triage) | `rook report` |
 | Red-team my agent against OWASP risks | [Adversarial runs](/support/docs/agent-assurance-run-tests/#red-team-runs) | `rook run --class adversarial --concurrency 1 --yes --json` |
 | Test a multi-agent system | [Multi-agent scenarios](/support/docs/agent-assurance-scenarios/#scenarios-for-a-multi-agent-system), then [what the evidence shows](/support/docs/agent-assurance-results-and-evidence/#multi-agent-systems) | See the pages |
+| Check my agent's files for security problems | [Security scan](/support/docs/rook-scan/) | `rook scan .` |
 | Run in CI | [CI/CD](/support/docs/agent-assurance-ci-cd/) | See the page |
 | Use Rook from a coding agent | [Coding agents](/support/docs/rook-coding-agents/) | `npx @testmuai/rook-skill@latest` |
 | Fix an error | [Troubleshooting](/support/docs/agent-assurance-troubleshooting/) | `rook doctor` |
@@ -222,6 +223,7 @@ Open the [quickstart](/support/docs/agent-assurance-quickstart/) for a first ver
 
 | Version | Change |
 |---|---|
+| 0.3.0 | `rook scan` checks an agent project's files for security problems. |
 | 0.1.31 | A halted `rook run` exits `1`, `3` or `4`, even with a `Fail`. An interrupted run keeps `0` or `2`. |
 | 0.1.26 | `rook run` exits `2` when at least one scenario got `Fail`, halted or not. `Unable to Verify` does not change the exit code. |
 

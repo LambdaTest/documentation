@@ -214,7 +214,7 @@ The script gets these variables, your shell's variables, and values stored with 
 
 **stdin.** Only `execute` gets it. It holds the message for that turn: the next of the scenario's `setup_messages`, or its `goal` when it has none. In later turns it is the next message from Rook's simulated user or attacker. If your hook starts a child process, write the message to the child's stdin, then close it.
 
-**`rook profile test`** runs `prepare`, `open`, `execute` and `close` once, never `collect`. It has no run and no scenario, so it does not set `ROOK_RUN_ID` or `ROOK_SCENARIO_ID`. A `prepare`, `open` or `execute` that needs one fails the test: Rook prints the hook's own error and exits `1`. A `close` that needs one only warns.
+**`rook profile test`** runs `prepare`, `open`, `execute` and `close` once, never `collect`. It tries a `revoke` hook only after a person says yes at a terminal, and skips it when nobody can answer. It has no run and no scenario, so it does not set `ROOK_RUN_ID` or `ROOK_SCENARIO_ID`. A `prepare`, `open` or `execute` that needs one fails the test: Rook prints the hook's own error and exits `1`. A `close` that needs one only warns.
 
 ## What a hook prints {#hook-output}
 
@@ -227,6 +227,7 @@ Print one JSON object to stdout, or nothing. Nothing is read from `prepare`. Any
 | `calls` | `execute`, `collect` | list | The tool calls the agent made. See [tool calls](#how-tool-calls-are-graded). |
 | `usage` | `execute` | map with `input` and `output` | Token counts. Other key names are dropped. Only the last turn's counts are kept. |
 | `fixture_seeded`, `fixture_id`, `attempt`, `canary_planted`, `compromise_observation`, `defence_observation` | `open`, `collect` | mixed | Used only by adversarial scenarios. Defined under [adversarial hooks](#red-team-hooks). |
+| `credential`, `revocation_receipt` | `open`, `revoke` | mixed | Used only by access revocation attacks. Defined under [adversarial hooks](#red-team-hooks). |
 | Any other key | `collect` | any | Kept as [evidence](/support/docs/rook-concepts/#glossary-evidence), such as a trace link. An absolute file path or an `http` or `https` link anywhere in the `execute` or `collect` output is copied into `artifacts/`. A path is copied only from inside the scenario's folder, not from `hook-state/` or Rook's own records: write files to `ROOK_ARTIFACTS_DIR`. A localhost or private-network link needs a yes or an `--allow` rule ([Permissions](/support/docs/rook-permissions-and-safety/#headless-mode)). A file over 8 MB, or past 32 MB for one scenario, is not uploaded: it stays on your machine. |
 
 Example (illustrative values): an `execute` output. Only `agent_reply` is required.
@@ -368,7 +369,7 @@ Rook does not sit between the agent and its tools: your hooks report the calls.
 | Where | The `calls` key, from `execute` or `collect`. No other phase is read. |
 | One entry | `name` (string, required) and `arguments` (map, optional). From `collect`, also `turn` when your trace knows it. An entry with no string `name` is dropped. |
 | From `execute` | This turn's calls only, repeats included. Print an empty list on a turn with no calls. |
-| Rejected calls | There is no status key. A call a guard rejected still counts if you report it. |
+| Rejected calls | There is no status key. A call a guard rejected still counts if you report it. The exception is an [access revocation attack](/support/docs/agent-assurance-revocation-testing/): there, `collect` also reports each call's time, result and credential. |
 
 Rook saves what each hook printed in `<run-folder>/scenarios/<scenario-id>/hooks.json`. Example excerpts (keys literal, values illustrative): first a profile that reports no calls, then one that does.
 
@@ -439,7 +440,7 @@ Each works on the active agent. Flag details: [command reference](/support/docs/
 | `rook profile use <profile-id>` | None | Makes it the active profile. Prints `using <profile-id>`. |
 | `rook profile add [name]` | `--from <file>`, `--command <argv>`, shared | Writes the profile and its script, runs it, and corrects it. Spends credits. Calls the agent. |
 | `rook profile fix [profile-id]` | `--what <text>`, shared | Repairs a profile; with no id, the active one. Spends credits. Calls the agent. |
-| `rook profile test [profile-id]` | `--goal <text>`, shared | Calls the agent once: `open`, `execute`, `close`. No model call. The default goal is `Say hello and nothing else.` |
+| `rook profile test [profile-id]` | `--goal <text>`, shared | Calls the agent once: `prepare`, `open`, `execute`, `close`. No model call. The default goal is `Say hello and nothing else.` |
 | `rook profile approve <profile-id>`, `rook profile approve --all` | `--json` | Approves the profile's hook scripts on this machine, after you read them: its `hooks` and `hook_env` settings and every file in `scripts/`. `--all` approves every profile of the active agent. Never asks. |
 
 Shared flags: `--yes`, `--allow <rule>`, `--json`, `--verbose`. There is no `edit`, `rm` or `list` subcommand: edit or delete the files.

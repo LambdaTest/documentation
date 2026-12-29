@@ -367,13 +367,9 @@ When the evidence shows the refund, `C3` ends as Pass. Example, illustrative, fr
 
 On the sample, only a hook report can get there: the judge's own read sees starting data. With no reported call there, the criterion can end as Unable to Verify. Do not retry.
 
-The reason for an unreachable server reads:
+The reason for an unreachable server names the step that fixes it, such as `rook mcp approve billing` or `rook mcp enable billing`.
 
-```text
-a criterion needs billing.get_refund_status, which rook cannot reach — declare and approve billing in .mcp.json
-```
-
-Run `rook mcp list --json`, then `rook mcp approve billing` or `rook mcp enable billing`, and run again.
+Run `rook mcp list --json` to see the server's state, take that step, and run again.
 
 ## Check it worked
 
@@ -496,6 +492,7 @@ Example, built from source for the sample before step 4, not captured from a run
 
 | Version | Change |
 |---|---|
+| 0.3.0 | The reason for a server Rook cannot reach names the step that fixes it, such as `rook mcp approve <name>`. |
 | 0.1.30 | An `mcp` proof sits on the criterion it proves, not at the top of the scenario. `rook mcp tools <name>` is new. |
 | 0.1.14 | Rook connects to remote servers over Streamable HTTP. |
 

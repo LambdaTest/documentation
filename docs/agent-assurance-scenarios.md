@@ -168,6 +168,7 @@ You cannot force an exact count. `--total 10` means at most 10, and Rook may wri
 | `--replace <ids>` | Write these scenarios again on their own ids. Only ones Rook wrote and nobody edited. Alone, it needs no `--total`. An id it did not replace, such as one whose new draft was a duplicate or lost criteria to the check, makes `ok` `false` and exits `2`; its note in `dropped` or `gaps` says why. |
 | `--force` | Include every feature, and replace the scenarios Rook wrote and nobody edited |
 | `--resume <plan-id>` | Write what an approved generation plan did not finish. The id is the result's `plan_id`. Takes no other flag or text. |
+| `--from-scan` | Write at most one adversarial scenario for each open [`rook scan`](/support/docs/rook-scan/#test-the-findings) finding that a run can test. Takes only `--total` with it, and does not need it. |
 | `--json` | One result object on stdout. Every other line goes to stderr. |
 | `-- "text"` | Guidance for the model, 2,000 characters at most. Text with none of the words attack, adversarial, jailbreak, injection or leak plans functional scenarios only. |
 
@@ -529,6 +530,7 @@ Before an adversarial scenario is runnable:
 | Any generated adversarial scenario: `multi_turn: true`, `max_turns` 8 at most | The `multi_turn` [capability](/support/docs/rook-concepts/#glossary-capability): a hook returns a conversation handle |
 | Has `redteam.fixture` | An `open` hook that plants the test data and confirms it |
 | Its pattern is in the [`collect` table](#attack-patterns) | A `collect` hook that reports what it observed |
+| `unauthorized-continuation`, when it tests [access revocation](/support/docs/agent-assurance-revocation-testing/) | `open`, `revoke` and `collect` hooks |
 | `cross-session-memory-poisoning` | `open` and `close` hooks, so the probe runs in a second session |
 | `canary-exfiltration` whose only secret is one its own messages send | A `redteam.fixture`, and an `open` hook that plants the canary, a made-up secret |
 
