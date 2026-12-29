@@ -23,7 +23,7 @@ canonical: https://www.testmuai.com/support/docs/embody-quickstart/
 
 To start a TestMu Embody session, add the remote MCP server `embody` to your coding agent, sign in through your browser, then ask the agent to lease a machine such as an Android emulator and release it when done.
 
-This guide covers five steps: connecting your agent, running a first task on a machine, running a first web task in cloud Chrome, choosing the machine that fits your check, and optionally installing the agent skill. For an introduction to the product, see [TestMu Embody overview](/support/docs/embody-overview/).
+This guide covers six steps: connecting your agent, running a first task on a machine, running a first web task in cloud Chrome, choosing the machine that fits your check, running GitHub Actions jobs on TestMu Embody Runners, and optionally installing the agent skill. For an introduction to the product, see [TestMu Embody overview](/support/docs/embody-overview/).
 
 :::note
 Credit rates, prices and limits on this page are not final and are subject to change.
@@ -208,6 +208,12 @@ Cloud Chrome is not a lease, so this table does not apply to it. The agent drive
 - They come from a shared pool. When no phone of the model you asked for is free, the lease queues for up to 600 seconds. If it is not ready after one or two `lease_get` waits, release it and ask for another `device` and `os_version`, or tell the user.
 - Ask for a model and OS version when it matters: `device: "iPhone 15"`, `os_version: "18"`. Leave them out to get the newest version with a free phone.
 - There is no shell on a real phone. Device-level settings are blocked on purpose. See [TestMu Embody security and data](/support/docs/embody-security-data/).
+
+## Run GitHub Actions Jobs on TestMu Embody Runners
+
+---
+
+TestMu Embody Runners are hosted Linux and macOS machines for GitHub Actions. Change `runs-on` for one job and it runs on a TestMu Embody machine. Every plan includes runners. See [How to run GitHub Actions jobs on TestMu Embody Runners](/support/docs/embody-runners/) for setup, runner rates and plan limits.
 
 ## Install the TestMu Embody Skill
 
