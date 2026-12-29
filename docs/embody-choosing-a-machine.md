@@ -27,7 +27,7 @@ canonical: https://www.testmuai.com/support/docs/embody-choosing-a-machine/
 | real-android | real Android phone | yes | no | https URL or lt://, at create or mid-lease |
 | real-ios | real iPhone | per phone (capabilities.tree) | no | https URL or lt://, at create or mid-lease (re-signed) |
 
-Default to a simulator (ios-simulator, or macos-… and boot it) or the emulator: they start faster and take exec and files. Lease a real phone only when the check needs real hardware: a specific device model, camera or sensors, cellular, real performance, or an.ipa / lt:// build that must run on a device (see real-phones).
+Default to a simulator (ios-simulator, or macos-… and boot it) or the emulator: they start faster and take exec and files. Real phones need a paid plan. Lease one only when the check needs real hardware: a specific device model, camera or sensors, cellular, real performance, or an.ipa / lt:// build that must run on a device (see real-phones).
 
 - iOS app (.app /.zip simulator build): ios-simulator (booted for you), or a macos-… template and the simulator tool. An.ipa needs real-ios.
 - Android app (.apk): android-emulator; real-android when hardware matters.
