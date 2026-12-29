@@ -200,7 +200,7 @@ The TestNG and JUnit sample projects read these two variables with `System.geten
 ## How the Sample Test Works
 ---
 
-All the framework repos below run the **same** sample test, so you only need to understand it once. The test opens the [to-do app](https://lambdatest.github.io/sample-todo-app/), marks the first two items done, adds a new item, and verifies it appears:
+All the framework repos below run the **same** sample test, so you only need to understand it once. The test opens the [to-do app](https://github.com/LambdaTest/sample-todo-app), marks the first two items done, adds a new item, and verifies it appears:
 
 <VerifiedTag value="Verified" />
 

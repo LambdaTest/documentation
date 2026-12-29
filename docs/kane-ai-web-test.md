@@ -95,7 +95,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
           "@type": "HowToStep",
           "position": 2,
           "name": "Step 2: Write Your Test Cases in Plain English",
-          "text": "Let KaneAI do the coding! In this step, you'll describe your desired test outcomes using plain English. Don't worry about writing specific code or scripts \u2013 KaneAI will handle that for you. For example: Visit the website \"www.lambdatest.com\" Click on the Login button. Keep adding tests in plain English as you go; KaneAI will automatically queue them up for execution, so you don't have to wait for one test to finish before writing the next. Click on the Fininsh Test button. Remember: The more specific you are, the more accurate KaneAI's generated test cases will be.",
+          "text": "Let KaneAI do the coding! In this step, you'll describe your desired test outcomes using plain English. Don't worry about writing specific code or scripts \u2013 KaneAI will handle that for you. For example: Visit the website \"https://www.testmuai.com/\" Click on the Login button. Keep adding tests in plain English as you go; KaneAI will automatically queue them up for execution, so you don't have to wait for one test to finish before writing the next. Click on the Fininsh Test button. Remember: The more specific you are, the more accurate KaneAI's generated test cases will be.",
           "url": "https://www.testmuai.com/support/docs/kane-ai-web-test/#step-2-write-your-test-cases-in-plain-english"
         },
         {
@@ -129,7 +129,7 @@ Navigate to the [KaneAI homepage](https://www.testmuai.com/login/?redirectTo=htt
 **Let KaneAI do the coding!** In this step, you'll describe your desired test outcomes using plain English. Don't worry about writing specific code or scripts – KaneAI will handle that for you.
 
 For example:
-- Visit the website "www.lambdatest.com"
+- Visit the website "https://www.testmuai.com/"
 - Click on the Login button.
 
 Keep adding tests in plain English as you go; KaneAI will automatically queue them up for execution, so you don't have to wait for one test to finish before writing the next. Click on the **Fininsh Test** button.
