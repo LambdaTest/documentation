@@ -124,6 +124,34 @@ TestMu Embody is the machine and the browser your agent works on. Other TestMu A
 
 They work together. An agent can build and check a change on TestMu Embody, on a phone and in cloud Chrome, then you can keep the flow as a Kane test and run the full suite on App Automation.
 
+## Runners
+
+---
+
+### Do I have to rewrite my workflows?
+
+No. Change the `runs-on` label. Actions, secrets and checks stay as they are.
+
+### Can I run some jobs on GitHub and some on TestMu Embody?
+
+Yes. The label is set for each job.
+
+### Why is my job stuck on Queued?
+
+Most often the label has a mistake or sits next to other labels such as `self-hosted`. See [Runner troubleshooting](/support/docs/embody-runner-troubleshooting/).
+
+### What can the Free plan run on runners?
+
+One job at a time on `embody-2vcpu-ubuntu-2404`, for up to 30 minutes a job and 10 hours of runner time in total. The Free plan comes with 500 credits, given once. Other sizes, ARM and macOS need a paid plan. See [Billing and Limits](/support/docs/embody-runner-billing/).
+
+### Are Windows runners offered?
+
+No. Keep Windows jobs on GitHub.
+
+### Can a CI job use a real phone?
+
+Yes. Lease it with the [SDK](/support/docs/embody-sdk/) from inside the job.
+
 ## Related Pages
 
 ---
