@@ -2,7 +2,7 @@
 id: embody-runners
 title: How to Run GitHub Actions Jobs on TestMu Embody Runners
 sidebar_label: GitHub Actions Runners
-description: Run GitHub Actions jobs on TestMu Embody Runners, hosted Linux and macOS machines. Change runs-on for one job, review the pull request and watch queue time and logs in the dashboard.
+description: Run GitHub Actions jobs on TestMu Embody Runners, hosted Ubuntu and macOS machines. Connect GitHub, switch a job with one pull request, and see runner rates and limits.
 keywords:
   - testmu embody runners
   - github actions runners
@@ -11,6 +11,8 @@ keywords:
   - macos runner
   - linux arm64 runner
   - sticky disks
+  - docker layer caching
+  - github actions runner pricing
   - xcode deriveddata cache
 url: https://www.testmuai.com/support/docs/embody-runners/
 site_name: TestMu AI
@@ -20,70 +22,204 @@ canonical: https://www.testmuai.com/support/docs/embody-runners/
 
 # How to Run GitHub Actions Jobs on TestMu Embody Runners
 
-To run a GitHub Actions job on TestMu Embody Runners, change the job's `runs-on` label to a TestMu Embody runner label. The job then runs on a hosted Linux or macOS machine, and GitHub still handles triggers, pull requests and checks.
+To run a GitHub Actions job on TestMu Embody Runners, connect the TestMu AI Cloud GitHub App and change the job's `runs-on` label to a TestMu Embody label. The job then runs on a fresh Ubuntu or macOS machine. GitHub still handles triggers, pull requests and checks.
 
-This guide covers the supported runners, how to move one job, Mac sticky disks and the Runners dashboard. For the agent side of TestMu Embody, see the [Quick Start](/support/docs/embody-quickstart/).
-
-:::note
-Credit rates, prices and limits are not final and are subject to change.
-:::
-
-## What Are TestMu Embody Runners?
+## Before You Start
 
 ---
 
-A runner is the machine that picks up a job and runs its steps. In GitHub Actions, the `runs-on` label in the workflow file decides which runner gets the job. TestMu Embody Runners are hosted runners on Linux and macOS. You change `runs-on` for one job and leave every other job on its current runner.
+- A private repository that belongs to a GitHub organization. Public and personal-account repositories are not served.
+- An owner of that organization, to approve the app.
+- A TestMu AI account with credits. Every plan includes runners, the Free plan too.
 
-Runners need a paid TestMu Embody plan. The Free plan does not include them. See [TestMu Embody credits and plans](/support/docs/embody-credits-plans/).
-
-## Supported Runners
-
----
-
-| Runner | Notes |
-|---|---|
-| Linux x86-64 | Native x86-64 builds |
-| Linux Arm64 | Native Arm64 builds |
-| macOS on Tahoe 26 | M4 (6 vCPU) and M6 (10 vCPU) Macs |
-| macOS on Golden Gate 27 | M4 (6 vCPU) and M6 (10 vCPU) Macs |
-
-Windows jobs are not supported. For iOS, test the same commit on both macOS versions before you move the release branch to a new Xcode toolchain.
-
-## Move a Job to TestMu Embody
+## Step 1: Connect GitHub
 
 ---
 
-### Use the TestMu GitHub App
+Sign in to the [TestMu Embody dashboard](https://embody.lambdatest.com/), open **Runners** and select **Connect GitHub**. This opens the **TestMu AI Cloud** page. It does not install anything yet.
 
-1. On a paid plan, open **Runners** in the TestMu Embody dashboard and select a repository through the TestMu GitHub App.
-2. Choose the workflow job to move. TestMu Embody opens a pull request that changes `runs-on` for that job. Your triggers and build steps stay as they are.
-3. Review and merge the pull request.
+<img loading="lazy" src={require('../assets/images/embody-runners/embody-runners-connect-github.webp').default} alt="Runners page with the Connect the App step and the Connect GitHub button" width="1100" height="374" className="doc_img"/>
 
-### Change the label by hand
+## Step 2: Select Connect GitHub Again
 
-Copy the runner label from TestMu Embody into the job on a branch, then commit it:
+---
 
-```yaml
-jobs:
-  test:
--   runs-on: ubuntu-latest
-+   runs-on: embody-linux-x64
-    steps:
-      - run: npm ci && npm test
+The **TestMu AI Cloud** page has its own **Connect GitHub** button. This one takes you to GitHub to install the app.
+
+1. Keep **Embody runners** selected.
+2. Clear **KaneAI pull request tests** if you only want runners. To use it, see [Set up KaneAI pull request tests](#set-up-kaneai-pull-request-tests).
+3. Select the **Connect GitHub** button below the list of app permissions.
+
+If the app is already installed on your GitHub organization, select **Sign in to GitHub** instead, then continue from step 4.
+
+<img loading="lazy" src={require('../assets/images/embody-runners/embody-runners-app-options.webp').default} alt="TestMu AI Cloud screen with the Embody runners and KaneAI pull request tests options and the Connect GitHub button" width="779" height="605" className="doc_img"/>
+
+## Step 3: Install the App on GitHub
+
+---
+
+1. Select your organization.
+2. Select **Only select repositories** and choose the repositories whose jobs you want to move.
+3. Select **Install & Authorize**. GitHub returns you to the **TestMu AI Cloud** page.
+
+The app gets read access to actions and metadata. It gets read and write access to checks, code, commit statuses, issues, organization self-hosted runners, pull requests and workflows. No secrets are stored.
+
+<img loading="lazy" src={require('../assets/images/embody-runners/embody-runners-install-permissions.webp').default} alt="GitHub screen with the repository choice, the app permissions and the Install and Authorize button" width="404" height="335" className="doc_img"/>
+
+## Step 4: Switch Jobs to Embody
+
+---
+
+1. On the **TestMu AI Cloud** page, open the **Embody runners** tab and select **Switch jobs to Embody**.
+
+   <img loading="lazy" src={require('../assets/images/embody-runners/embody-runners-switch-jobs.webp').default} alt="Embody runners tab listing one private repository with one job and the Switch jobs to Embody button" width="814" height="134" className="doc_img"/>
+
+2. Choose the jobs to move and select **Review changes**.
+3. Select **Open 1 pull request**. TestMu opens one pull request for each repository you chose.
+
+   <img loading="lazy" src={require('../assets/images/embody-runners/embody-runners-pull-request-open.webp').default} alt="Embody runners tab showing an open pull request named Run 1 job on Embody runners" width="814" height="279" className="doc_img"/>
+
+Only the `runs-on` line of each job changes. Your triggers and build steps stay as they are.
+
+## Step 5: Merge the Pull Request
+
+---
+
+On the same tab, select **View on GitHub**, review the change and merge the pull request. To go back later, revert it.
+
+<img loading="lazy" src={require('../assets/images/embody-runners/embody-runners-pull-request-merged.webp').default} alt="Merged GitHub pull request named Run 1 job on Embody runners" width="700" height="110" className="doc_img"/>
+
+If the workflow runs on every push, the switched job also runs on the pull request branch before you merge, and uses credits.
+
+## Step 6: Run the Job
+
+---
+
+If the workflow runs on push, merging the pull request already started the job. If not, run the workflow the way you normally do. The run appears under **Actions** in GitHub as usual.
+
+To confirm the job ran on TestMu Embody, open its log and expand **Set up job**. The runner name starts with `embody-`.
+
+<img loading="lazy" src={require('../assets/images/embody-runners/embody-runners-github-actions-run.webp').default} alt="GitHub Actions list with passed runs on the main branch and the pull request branch" width="986" height="159" className="doc_img"/>
+
+## Step 7: Check the Job in TestMu Embody
+
+---
+
+Open **Runners** in the TestMu Embody dashboard. The page, headed **Jobs**, lists each job with its status, repository, branch, run time and credits used.
+
+<img loading="lazy" src={require('../assets/images/embody-runners/embody-runners-jobs-list.webp').default} alt="Jobs page with two passed build jobs, monthly minutes and credits, and a 12 hour summary" width="1167" height="388" className="doc_img"/>
+
+Select a job to see how long it ran, how long it waited for a machine and the credits it used.
+
+<img loading="lazy" src={require('../assets/images/embody-runners/embody-runners-job-summary.webp').default} alt="Passed build job with a 2 second run time, a 4 second wait and 0.2 credits" width="801" height="204" className="doc_img"/>
+
+The **Logs** tab lets you search and download the log. **Metrics** and **Steps** show the rest.
+
+<img loading="lazy" src={require('../assets/images/embody-runners/embody-runners-job-logs.webp').default} alt="Logs tab of a job with a search box, a Download button and the runner log" width="801" height="359" className="doc_img"/>
+
+If a job does not run on TestMu Embody, check these:
+
+- The repository shows **Not served**: it is public or belongs to a personal account.
+- The job stays queued: you have reached your parallel job limit, or you are out of credits.
+
+## Change the Label by Hand
+
+---
+
+Instead of steps 4 and 5, you can edit the workflow yourself. Do steps 1 to 3 first, make this change and commit it, then check the job as in step 7.
+
+```diff
+ jobs:
+   test:
+-    runs-on: ubuntu-latest
++    runs-on: embody-2vcpu-ubuntu-2404
+     steps:
+       - run: npm ci && npm test
 ```
 
-For the `runs-on` syntax, see [GitHub's workflow syntax reference](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idruns-on).
+The label above is for a 2 vCPU Ubuntu x64 runner. For any other machine, use the **Or change one job by hand** panel on the **Embody runners** tab: pick the machine and select **Copy**.
 
-## Keep Xcode Caches Between Mac Jobs
-
----
-
-Mac runners support sticky disks. An archive cache restores a saved copy. A sticky disk mounts the working directory itself, so Swift packages and Xcode DerivedData are already there for the next Mac job. This helps when a pull request changes one Swift file and Xcode would otherwise spend longer fetching dependencies than compiling the fix.
-
-Keep signing keys and other secrets out of a sticky disk.
-
-## Watch Your Jobs
+## Runner Rates
 
 ---
 
-The **Runners** dashboard shows queue time, execution time and job logs for each job.
+A job uses credits from start to finish, billed in whole minutes: a 2-second job is billed as 1 minute. Waiting in the queue is free. $1 buys 100 credits, and paid plans give more credits for each dollar.
+
+| Runner | Credits a minute | Price a minute |
+|---|---|---|
+| Ubuntu x64, 2 vCPU | 0.2 | $0.002 |
+| Ubuntu x64, 4 vCPU | 0.4 | $0.004 |
+| Ubuntu x64, 8 vCPU | 0.8 | $0.008 |
+| Ubuntu x64, 16 vCPU | 1.6 | $0.016 |
+| Ubuntu x64, 32 vCPU | 3.2 | $0.032 |
+| Ubuntu ARM, 2 vCPU | 0.125 | $0.00125 |
+| Ubuntu ARM, 4 vCPU | 0.25 | $0.0025 |
+| Ubuntu ARM, 8 vCPU | 0.5 | $0.005 |
+| Ubuntu ARM, 16 vCPU | 1 | $0.01 |
+| Ubuntu ARM, 32 vCPU | 2 | $0.02 |
+| macOS M4, 6 vCPU | 4 | $0.04 |
+| macOS M6, 8 vCPU | 6 | $0.06 |
+
+Windows runners and static IPs are not offered.
+
+## Plans and Limits
+
+---
+
+| | Free | Starter | Builder | Team | Enterprise |
+|---|---|---|---|---|---|
+| Price a month, billed monthly | $0 | $9 | $49 | $149 | Custom |
+| Price a month, billed annually | $0 | $7 | $39 | $119 | Custom |
+| Credits | 500, given once | 1,000 a month | 5,500 a month | 20,000 a month | By contract |
+| Parallel runner jobs | 1 | 5 | 30 | 100 | More than 100 |
+| Free Actions cache per repo a week | 5 GB | 10 GB | 25 GB | 25 GB | 25 GB, or by contract |
+| Sticky disks and Docker layer caching | No | Yes | Yes | Yes | By contract |
+| Network speed | 100 Mbps | 100 Mbps | 1 Gbps | No restriction | No restriction |
+
+Jobs above your parallel limit wait in the queue. When credits run out, new jobs do not start until you add credits. Paid plans can top up at $1 for 100 credits, and leftover credits carry over. For billing details, see [TestMu Embody credits and plans](/support/docs/embody-credits-plans/).
+
+## Caching
+
+---
+
+| Storage | Keeps | Cost |
+|---|---|---|
+| Sticky disks (paid plans) | Dependencies and build output, up to 5 disks on a job | 25 credits ($0.25) per GB a month |
+| Docker layer caching (paid plans) | Image layers, so unchanged layers are not rebuilt | 25 credits ($0.25) per GB a month |
+| GitHub Actions cache | Works with `actions/cache` as it is | Free up to your plan's quota. Paid plans pay 3.5 credits ($0.035) per GB a month above it |
+
+Sticky disks and Docker layer caches are removed after 7 days unused. Keep signing keys and other secrets out of a sticky disk.
+
+## Set Up KaneAI Pull Request Tests
+
+---
+
+This part is optional. KaneAI runs the tests your team designed when you comment on a pull request. These runs use your GitHub runners until you switch the job to Embody.
+
+1. In your TestMu AI account, open **Integrations**, then **TestMu AI Cloud GitHub App**. This is the page from step 2. After the app is installed, it has three tabs: **Embody runners**, **KaneAI pull request tests** and **Settings**. Open **KaneAI pull request tests** and select **Open setup PR** for a repository. KaneAI may open it for you when you pick 10 or fewer repositories.
+
+   <img loading="lazy" src={require('../assets/images/embody-runners/embody-runners-kane-open-setup-pr.webp').default} alt="TestMu AI Cloud page with the KaneAI pull request tests tab selected, and two repositories with an Open setup PR button" width="1079" height="436" className="doc_img"/>
+
+2. The repository shows **PR open**.
+
+   <img loading="lazy" src={require('../assets/images/embody-runners/embody-runners-kane-setup-pr-open.webp').default} alt="Repository list with one setup pull request open and one repository not set up" width="813" height="143" className="doc_img"/>
+
+3. Under **Test Manager**, select **Link project**, then **Create new project**.
+
+   <img loading="lazy" src={require('../assets/images/embody-runners/embody-runners-kane-create-project.webp').default} alt="Link project menu with the Create new project option" width="814" height="290" className="doc_img"/>
+
+4. Enter a project name and select **Create and link**.
+
+   <img loading="lazy" src={require('../assets/images/embody-runners/embody-runners-kane-link-project.webp').default} alt="New Test Manager project form with a project name and the Create and link button" width="812" height="287" className="doc_img"/>
+
+5. In the setup pull request, fill in `app.start` in `.github/kane-cli.yml` with how your app builds and starts. Then merge the pull request.
+6. Commit your tests to the repository with Kane CLI, in `.testmuai/assurance.json` and `.testmuai/tests/`. Without them there are no tests to run. To create them, see [how to design tests with Kane CLI](https://www.testmuai.com/docs/kane-cli-assurance-design).
+7. Comment `@kane-cli check impact` on a pull request.
+
+   <img loading="lazy" src={require('../assets/images/embody-runners/embody-runners-kane-pr-comment.webp').default} alt="GitHub comment box containing the kane-cli check impact command and the Comment button" width="655" height="226" className="doc_img"/>
+
+## Next Steps
+
+---
+
+- [Start your first TestMu Embody session](/support/docs/embody-quickstart/)
