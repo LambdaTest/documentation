@@ -77,7 +77,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 # GitHub Integration
 ***
 
-Connect GitHub to <BrandName /> to open a GitHub issue from a test session. You choose the repository, label and title, and <BrandName /> attaches the screenshot and the browser, OS and URL you were testing. To run tests on pull requests instead, see the [GitHub App](/support/docs/github-app-integration/).
+Connect GitHub to <BrandName /> to open a GitHub issue from a test session. You choose the repository, label and title, and <BrandName /> attaches the screenshot and test environment details. To run tests on pull requests instead, see the [GitHub App](/support/docs/github-app-integration/).
 
 **GitHub Integration with <BrandName />, like all of our other integrations to 3rd party applications, is available as freemium as well as premium plan.**
 

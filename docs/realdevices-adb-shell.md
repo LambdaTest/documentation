@@ -77,7 +77,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 
 # Execute ADB shell commands
 
-In a manual app session on a real Android device, open the ADB Shell panel to type supported `adb shell` commands and see the output at once. To run them from an Appium test, see [ADB commands support](/support/docs/adb-commands-support/).
+In a manual app session on a real Android device, open the ADB Shell panel to type supported `adb shell` commands and see the output at once. For the ADB commands you can run in Appium tests, see [ADB commands support](/support/docs/adb-commands-support/).
 
 ---
 

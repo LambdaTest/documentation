@@ -71,7 +71,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
     "dateModified": "2026-09-09T19:16:50+05:30"
   }) }}
 />
-Only users with a license can work in KaneAI and Test Manager. Admins assign, move or remove those licenses from the license management panel.
+This document provides guidelines on managing access to KaneAI and Test Manager within <BrandName />. The access management functionality is exclusive to **organization administrators**, allowing them to allocate licenses to users as per the organization's requirements.
 
 ## License Allocation Rules
 - **License Limitation :** Administrators can only allocate as many licenses as they have purchased or gained licenses through trials.

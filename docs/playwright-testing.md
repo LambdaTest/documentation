@@ -473,14 +473,14 @@ playwrightConfigOptions:
   testDir: './tests'
 ```
 
-- **testMatch** and **testIgnore** are patterns (glob patterns or regular expressions) that include or exclude specific test files:
+- **testMatch** and **testIgnore** are glob patterns that include or exclude specific test files:
 
 <VerifiedTag value="Verified" />
 
 ```yaml
 playwrightConfigOptions:
-  testMatch: /.*\.e2e\.js/
-  testIgnore: /.*\.spec\.js/
+  testMatch: '**/*.e2e.js'
+  testIgnore: '**/*.spec.js'
 ```
 
 - **setup** and **teardown** are scripts that run before and after your suite:
@@ -495,7 +495,7 @@ playwrightConfigOptions:
       teardown: 'teardown1'
   teardown:
     - name: 'teardown1'
-      testMatch: '/teardown\.ts/'
+      testMatch: '**/teardown.ts'
 ```
 
 - **use** sets global options applied to every test in the run, such as a shared `baseURL`:
@@ -559,7 +559,7 @@ Define your target browsers and operating systems in `lambdatest.yml`. For the f
 To run your Playwright BDD tests against locally hosted or firewalled pages, enable the tunnel under a `tunnelSettings` block in your `lambdatest.yml`:
 
 ```yaml title="lambdatest.yml"
-tunnel_settings:
+tunnelSettings:
   tunnel: true
   # autostart: true
   tunnelName: "tunnel-name"

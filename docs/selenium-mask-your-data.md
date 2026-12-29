@@ -187,8 +187,6 @@ capabilities.setCapability("network.mask", "true");
 // Add other capabilities as needed
 ```
 
-With Selenium 4.9 or later, put `network.mask` in an `LT:Options` map. The Java client rejects such names at the top level. See [Selenium 4 capabilities](/support/docs/selenium-automation-capabilities/#selenium-4-capabilities-and-above).
-
 #### Alternative Language Examples
 ---
 

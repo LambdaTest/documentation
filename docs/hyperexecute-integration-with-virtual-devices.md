@@ -159,7 +159,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 3,
           "name": "Step 3: Upload your Application",
-          "text": "Upload your iOS application (.app file) or Android application (.apk file) to the TestMu AI servers using our REST API. You need to provide your Username and AccessKey in the format Username:AccessKey in the cURL command for authentication. Make sure to add the path of the appFile in the cURL request. Here is an example cURL request to upload your app using our REST API: {`curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" --location --request POST 'https://manual-api.lambdatest.com/app/upload/virtualDevice' --form 'name=\"AndroidApp\"' --form 'appFile=@\"/Users/macuser/Downloads/proverbial_android.apk\"' `} {`curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" --location --request POST 'https://manual-api.lambdatest.com/app/upload/virtualDevice' --form 'name=\"AndroidApp\"' --form 'appFile=@\"/Users/macuser/Downloads/proverbial_android.apk\"' `} {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" --location --request POST 'https://manual-api.lambdatest.com/app/upload/virtualDevice' --form 'name=\"AndroidApp\"' --form 'url=\"https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_android.apk\"'} {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" --location --request POST \"https://manual-api.lambdatest.com/app/upload/virtualDevice\" --header \"Content-Type: application/x-www-form-urlencoded\" --data-urlencode \"url=https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbialandroid.apk\"...",
+          "text": "Upload your iOS application (.app file) or Android application (.apk file) to the TestMu AI servers using our REST API. You need to provide your Username and AccessKey in the format Username:AccessKey in the cURL command for authentication. Make sure to add the path of the appFile in the cURL request. Here is an example cURL request to upload your app using our REST API: {`curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" --location --request POST 'https://manual-api.lambdatest.com/app/upload/virtualDevice' --form 'name=\"AndroidApp\"' --form 'appFile=@\"/Users/macuser/Downloads/proverbial_android.apk\"' `} {`curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" --location --request POST 'https://manual-api.lambdatest.com/app/upload/virtualDevice' --form 'name=\"AndroidApp\"' --form 'appFile=@\"/Users/macuser/Downloads/proverbial_android.apk\"' `} {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" --location --request POST 'https://manual-api.lambdatest.com/app/upload/virtualDevice' --form 'name=\"AndroidApp\"' --form 'url=\"https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_android.apk\"'} {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" --location --request POST \"https://manual-api.lambdatest.com/app/upload/virtualDevice\" --header \"Content-Type: application/x-www-form-urlencoded\" --data-urlencode \"url=https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_android.apk\"...",
           "url": "https://www.testmuai.com/support/docs/hyperexecute-integration-with-virtual-devices/#step-3-upload-your-application"
         },
         {
@@ -201,7 +201,7 @@ Currently, App Automation is available for Emulators and Simulators in the Beta 
 
 To run the Tests on HyperExecute from your Local System, you are required:
 
-- The sample uses [Appium Java client](https://github.com/appium/java-client) 7.6.0 and Selenium 3.141.59, listed in its `pom.xml`. With Selenium 4.9 or later, put TestMu AI capabilities inside `LT:Options`. See [Selenium 4 capabilities](/support/docs/selenium-automation-capabilities/#selenium-4-capabilities-and-above).
+- The sample uses [Appium Java client](https://github.com/appium/java-client) 7.6.0 and Selenium 3.141.59, listed in its `pom.xml`. With Selenium 4.9 or later, put TestMu AI capabilities inside `LT:Options`.
 - Your <BrandName /> [Username and Access key](/support/docs/hyperexecute-how-to-get-my-username-and-access-key/)
 - [HyperExecute CLI](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/) in order to initiate a test execution Job .
 - Setup the [Environmental Variable](/support/docs/hyperexecute-environment-variable-setup/)
@@ -509,7 +509,7 @@ framework:
 jobLabel: ['HYP', 'Virtual Device', 'Android', 'Single Device']
 ```
 
-For an iOS simulator, set `runson: ios` and use the `-Pios-single-simulator` profile. Both profiles are in the `pom.xml` of the sample project.
+For an iOS simulator, set `runson: ios` and use the `-Pios-single-simulator` profile.
 
 ## Step 6: Execute your Test Suite
 

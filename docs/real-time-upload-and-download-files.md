@@ -182,7 +182,7 @@ During a real-time browser session you can upload a file from your computer to t
 <TabItem value="ios" label="iOS" default>
 
 - **Supported Versions :** iOS 13 and above.
-
+- **Upcoming Support :** iOS 18 support is planned for a future release.
 - **Upload Location :** Files can be accessed from the "Downloads" section in the Files app.
 
 ### Browser-Specific Download Locations:

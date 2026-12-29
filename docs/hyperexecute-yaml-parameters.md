@@ -75,7 +75,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
   }) }}
 />
 
-The **HyperExecute YAML** file tells HyperExecute what to run and how: the machines, the setup commands, how tests are split, and the reports to keep. The tables below list each key with its type and what it does. Every key links to its section in the [HyperExecute YAML deep dive](/support/docs/deep-dive-into-hyperexecute-yaml/), which has the examples.
+The **HyperExecute YAML** file tells HyperExecute what to run and how: the machines, the setup commands, how tests are split, and the reports to keep. The tables below list each key with its type and what it does. Most keys link to their section in the [HyperExecute YAML deep dive](/support/docs/deep-dive-into-hyperexecute-yaml/), which has the examples.
 
 :::info On-premise deployments
 On-prem runs Linux and Windows only, so `mac` values do not apply, and `testDiscovery` must use `mode: remote`. See the [On-Premise User Guide](/support/docs/hyperexecute-on-premise-user-guide/#step-4-prepare-your-yaml).
