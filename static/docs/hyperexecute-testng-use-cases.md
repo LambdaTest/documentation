@@ -205,7 +205,7 @@
         "name": "16. Automating Screenshot Download and PDF Generation from TestMu AI",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "AUTH_HEADER=\"Basic cmF0aG9yZXYXYXYXYXXgybFlXTm5LclZPeVRRQ01RRGdyNTZjVg==\" \\\nlambdatest-screenshot-pdf 1a80510a-289a-46b7-9f60-da01d108de10 --output ~/Desktop/screenshots"
+        "text": "AUTH_HEADER=\"Basic \" \\\nlambdatest-screenshot-pdf 1a80510a-289a-46b7-9f60-da01d108de10 --output ~/Desktop/screenshots"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -301,6 +301,8 @@ By default, HyperExecute VMs are provisioned with **Java 8**. If your project re
 
 **YAML Example for Java 11**
 
+
+
 ```yaml title="hyperexecute.yaml"
 runtime:
 language: java
@@ -325,6 +327,8 @@ version: "11"
 
 Automatic Discovery (Tag-based)
 
+
+
 ```yaml title="hyperexecute.yaml"
 testDiscovery:
 type: automatic
@@ -336,6 +340,8 @@ specificTags: ["@AccountCombineSet"]
 ```
 
 Raw Command Discovery
+
+
 
 ```yaml title="hyperexecute.yaml"
 testDiscovery:
@@ -353,6 +359,8 @@ You can pass logical tag expressions in testDiscovery or use the ignoredTags par
 
 Example: Logical Tag Filtering
 
+
+
 ```yaml title="hyperexecute.yaml"
 testDiscovery:
 command: .hyperexecute/snooper --targetOs=win \
@@ -365,6 +373,8 @@ type: raw
 ```
 
 Example: Ignored Tags
+
+
 
 ```yaml
 ignoredTags: ["@tag3", "@tag2"]
@@ -381,6 +391,8 @@ ignoredTags: ["@tag3", "@tag2"]
 In projects with modules (web, api, mobile), discovered test paths may include the module prefix (e.g., web/), causing mismatches.
 
 **Solution :** Use awk to strip module prefixes from discovered test paths.
+
+
 
 ```yaml title="hyperexecute.yaml"
 testDiscovery:
@@ -403,6 +415,8 @@ To avoid duplicate executions:
 
 **Example: testng.xml**
 
+
+
 ```xml title="testng.xml"
 <suite name="Sanity Suite">
 <test name="Test">
@@ -414,6 +428,8 @@ To avoid duplicate executions:
 ```
 
 **Example: @CucumberOptions**
+
+
 
 ```javascript
 @CucumberOptions(
@@ -433,6 +449,8 @@ monochrome = true
 
 Discovery YAML Example
 
+
+
 ```yaml title="hyperexecute.yaml"
 testDiscovery:
 type: automatic
@@ -448,6 +466,8 @@ Large reports may fail to render in HyperExecute dashboard. It is recommended to
 
 YAML Example
 
+
+
 ```yaml title="hyperexecute.yaml"
 report: true
 partialReports:
@@ -459,11 +479,15 @@ frameworkName: allure-zip
 To view Locally
 - Install Allure
 
+
+
 ```bash
 brew install allure
 ```
 
 - Open report
+
+
 
 ```bash
 allure open ./pathDirectory   # Replace pathDirectory with the actual report folder.
