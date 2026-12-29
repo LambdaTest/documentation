@@ -159,6 +159,7 @@ A job uses credits from start to finish, billed in whole minutes: a 2-second job
 | Ubuntu ARM, 32 vCPU | 2 | $0.02 |
 | macOS M4, 6 vCPU | 4 | $0.04 |
 | macOS M6, 8 vCPU | 6 | $0.06 |
+| macOS M6, 10 vCPU | 6.7 | $0.067 |
 
 Windows runners and static IPs are not offered.
 
