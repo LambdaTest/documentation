@@ -95,7 +95,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Here is a sample response for a test run which contains both app and web test cases",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "{\n    \"job_id\": \"abcd1234-abcd-1234-abcd-1234abcd1234\",\n    \"app_job_id\": \"abcd1234-abcd-1234-abcd-1234abcd1234\",\n    \"test_run_id\": \"01LAMBDATEST2024KANEAIJ8NPGDP\",\n    \"job_link\": \"https://hyperexecute.lambdatest.com/hyperexecute/task?jobId=<job_id>\",\n    \"mobile_job_link\": \"https://hyperexecute.lambdatest.com/hyperexecute/task?jobId=<app_job_id>\"\n}"
+        "text": "{\n    \"job_id\": \"abcd1234-abcd-1234-abcd-1234abcd1234\",\n    \"app_job_id\": \"\",\n    \"test_run_id\": \"01LAMBDATEST2024KANEAIJ8NPGDP\",\n    \"job_link\": \"https://hyperexecute.lambdatest.com/hyperexecute/task?jobId=<job_id>\",\n    \"mobile_job_link\": null\n}"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -105,7 +105,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "text": "name: Run Sanity Tests on LambdaTest\n\non:\n  push:\n    branches:\n      - main\n  pull_request:\n    branches:\n      - main\n\njobs:\n  sanity-test:\n    runs-on: ubuntu-latest\n\n    steps:\n      - name: Trigger Sanity Test on LambdaTest\n        id: trigger-test\n        run: |\n          echo \"Triggering sanity tests on LambdaTest\"\n          response=$(curl --location 'https://test-manager-api.lambdatest.com/api/atm/v1/hyperexecute' \\\n            --header 'accept: application/json' \\\n            --header 'Content-Type: application/json' \\\n            --header 'Authorization: Basic <Base64Auth>' \\\n            --data '{\n                \"test_run_id\" : \"<test_run_id>\",\n                \"concurrency\" : 1,\n            }')\n          echo \"Response: $response\"\n          job_id=$(echo $response | jq -r '.job_id')\n          echo \"Job ID: $job_id\"\n          echo \"::set-output name=job_id::$job_id\"\n      \n      - name: Check Test Status\n        run: |\n          echo \"Checking test status\"\n          job_id=${{ steps.trigger-test.outputs.job_id }}\n          sleep 240  # Wait before checking the status\n          response=$(curl --location \"https://api.hyperexecute.cloud/v2.0/job/$job_id\" \\\n            --header \"accept: application/json\" \\\n            --header \"Authorization: Basic <Base64Auth>\")\n            \n          echo \"Response: $response\"\n          status=$(echo $response | jq -r '.data.status')\n          echo \"Test status: $status\"\n          if [[ \"$status\" != \"completed\" ]]; then\n            echo \"Tests failed. Exiting with error.\"\n            exit 1\n          fi\n          echo \"Sanity tests passed successfully.\""
       }
     ],
-    "dateModified": "2026-12-24T20:20:00+05:30"
+    "dateModified": "2026-12-29T17:04:00+05:30"
   }) }}
 />
 
@@ -271,17 +271,25 @@ curl --location 'https://test-manager-api.lambdatest.com/api/atm/v1/hyperexecute
 
 #### Sample API Response:
 
-The API response contains the job ID for both jobs created for desktop web tests as well as mobile tests on real devices. Here is a sample response for a test run which contains both app and web test cases:
+The API response contains the ID and the link of the HyperExecute job created for the test run. The fields that carry them depend on the test cases in the test run:
+
+| Test run contains | Job ID is in | Job link is in |
+|---|---|---|
+| Web test cases only | `job_id` | `job_link` |
+| Web and app test cases | `job_id` | `job_link` |
+| App test cases only | `app_job_id` | `mobile_job_link` |
+
+Here is a sample response for a test run which contains both app and web test cases:
 
 <VerifiedTag value="Verified" />
 
 ```yaml
 {
     "job_id": "abcd1234-abcd-1234-abcd-1234abcd1234",
-    "app_job_id": "abcd1234-abcd-1234-abcd-1234abcd1234",
+    "app_job_id": "",
     "test_run_id": "01LAMBDATEST2024KANEAIJ8NPGDP",
     "job_link": "https://hyperexecute.lambdatest.com/hyperexecute/task?jobId=<job_id>",
-    "mobile_job_link": "https://hyperexecute.lambdatest.com/hyperexecute/task?jobId=<app_job_id>"
+    "mobile_job_link": null
 }
 ```
 
