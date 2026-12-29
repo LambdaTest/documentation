@@ -506,7 +506,7 @@ components:
               example: "121431"
             user:
               type: string
-              example: "amanchopra"
+              example: "jane_doe"
             status:
               type: string
               example: "completed"
@@ -555,7 +555,7 @@ components:
                 properties:
                   id:
                     type: string
-                    example: "amanc"
+                    example: "jane_doe"
                   os:
                     type: string
                     example: "win"
@@ -957,7 +957,7 @@ components:
                 example: ""
               user:
                 type: string
-                example: "amanc"
+                example: "jane_doe"
               Tasks:
                 type: integer
                 example: 0

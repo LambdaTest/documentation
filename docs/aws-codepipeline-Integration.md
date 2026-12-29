@@ -103,7 +103,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Code sample 4",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "[Container] 2019/07/09 05:43:39 Running command echo Build started on `date` \nBuild started on Tue Jul 9 05:43:39 UTC 2019 \n[Container] 2019/07/09 05:43:39 Running command cd conf \n[Container] 2019/07/09 05:43:39 Running command protractor single.conf.js \n[05:43:39] I/launcher - Running 1 instances of WebDriver \n[05:43:39] I/hosted - Using the selenium server at https://user:bX3VZpiN4Tp7cLD7MTfoXqqOZK3q7Xov7UcSCwGQkzf1MEB6bI@hub.lambdatest.com/wd/hub \nStarted \n\u2022[32m.\u2022[0m \n1 spec, 0 failures \nFinished in 15.406 seconds \n[05:44:04] I/launcher - 0 instance(s) of WebDriver still running \n[05:44:04] I/launcher - chrome67.0 #01 passed "
+        "text": "[Container] 2019/07/09 05:43:39 Running command echo Build started on `date` \nBuild started on Tue Jul 9 05:43:39 UTC 2019 \n[Container] 2019/07/09 05:43:39 Running command cd conf \n[Container] 2019/07/09 05:43:39 Running command protractor single.conf.js \n[05:43:39] I/launcher - Running 1 instances of WebDriver \n[05:43:39] I/hosted - Using the selenium server at https://LT_USERNAME:LT_ACCESS_KEY@hub.lambdatest.com/wd/hub \nStarted \n\u2022[32m.\u2022[0m \n1 spec, 0 failures \nFinished in 15.406 seconds \n[05:44:04] I/launcher - 0 instance(s) of WebDriver still running \n[05:44:04] I/launcher - chrome67.0 #01 passed "
       }
     ],
     "dateModified": "2026-06-09T15:09:24+05:30"
@@ -210,7 +210,7 @@ Build started on Tue Jul 9 05:43:39 UTC 2019
 [Container] 2019/07/09 05:43:39 Running command cd conf 
 [Container] 2019/07/09 05:43:39 Running command protractor single.conf.js 
 [05:43:39] I/launcher - Running 1 instances of WebDriver 
-[05:43:39] I/hosted - Using the selenium server at https://user:bX3VZpiN4Tp7cLD7MTfoXqqOZK3q7Xov7UcSCwGQkzf1MEB6bI@hub.lambdatest.com/wd/hub 
+[05:43:39] I/hosted - Using the selenium server at https://LT_USERNAME:LT_ACCESS_KEY@hub.lambdatest.com/wd/hub 
 Started 
 •[32m.•[0m 
 1 spec, 0 failures 

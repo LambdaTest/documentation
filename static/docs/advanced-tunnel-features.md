@@ -51,7 +51,7 @@ With this new TestMu AI Tunnel binary, you can declare your TestMu AI authentica
 Here is an example of the `.lt.yaml` file.
 
 ```yaml
-User: salmank
+User: YOUR_USERNAME
 Key: 123456789abcdefghijklmnopqrstuv
 TunnelName: LambdaTest
 ```
@@ -61,7 +61,7 @@ TunnelName: LambdaTest
 Similarly, you can go ahead and pass any other variables by just specifying them in the YAML file. For example, if you wish to have verbose variable passed on for detailed logs while the binary is being configured. You will add the verbose flag in your YAML file:
 
 ```yaml
-User: salmank
+User: YOUR_USERNAME
 Key: 123456789abcdefghijklmnopqrstuv
 TunnelName: LambdaTest
 Verbose: True
@@ -74,7 +74,7 @@ The **MITM(Man-in-the-middle)** mode enables you to test websites using self-sig
 
 You can test such websites by leveraging the **MITM** mode. The command will look like this:
 
-`LT --user salmank@lambdatest.com --key 123456789abcdefghijklmnopqrstuv --tunnelName LambdaTest --mitm`
+`LT --user user@example.com --key 123456789abcdefghijklmnopqrstuv --tunnelName LambdaTest --mitm`
 
 Here is a screenshot of the same website that was throwing an error earlier but can now be tested by running the **MITM** mode.
 
@@ -82,7 +82,7 @@ Here is a screenshot of the same website that was throwing an error earlier but 
 By using the tunnel **Info APIs**, you can fetch the current status of the tunnel and can use it to stop the tunnel. You can fetch the current tunnel status using the Info API on the tunnel. Suppose the **InfoAPI** is available on the host over port **8000**, then use the below command to infuse the **InfoAPI** in the tunnel.
 
 ```bash
-LT --user salmank@lambdatest.com --key 123456789abcdefghijklmnopqrstuv --tunnelName LambdaTest --infoAPIPort 8000
+LT --user user@example.com --key 123456789abcdefghijklmnopqrstuv --tunnelName LambdaTest --infoAPIPort 8000
 ```
 
 In order to fetch the current tunnel status, execute the below command:
