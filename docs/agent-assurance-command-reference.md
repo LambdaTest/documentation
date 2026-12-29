@@ -369,7 +369,7 @@ rook sync [--agent <id>] [--yes] [--allow <rule>] [--json] [--verbose]
 
 **Expect:** `rook sync` exits `0`. Then `rook status --json` shows `"tree": "clean"` for the agent.
 
-A normal `rook run` needs the agent synced once. `rook run --local` does not.
+A normal `rook run` needs the agent synced, and synced again after its scenarios or profile change. `rook run --local` does not.
 
 ### rook run {#run}
 
