@@ -82,7 +82,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
   }) }}
 />
 
-**<BrandName /> Tunnel** is a secure and encrypted tunneling feature that allows devs and QAs to test their locally hosted web applications or websites on the cloud-based real machines. It establishes a secure connection between the user's local machine and the real machine in the cloud. There are multiple connectivity options like **TCP with TLS 1.2 over port 443**, **Websocket (port 443)**,. Tunnel Binary performs network scanning and selects the best mode if not explicitly specified.
+To test a locally hosted site on <BrandName />, download the tunnel binary for your operating system, run it with your username and access key, then open your localhost URL in a test session. **<BrandName /> Tunnel** gives cloud browsers and devices an encrypted path to your machine, so the site does not have to be public.
 
 <img loading="lazy" src={require('../assets/images/tunnel/tunnel.png').default} alt="TestNG HyperExecute Terminal Logs"  width="1920" height="868" className="doc_img"/>
 
@@ -113,8 +113,20 @@ You can download the Tunnel Binary as per your respective machine architecture f
 | Darwin/386 | https://downloads.lambdatest.com/tunnel/v3/mac/386/LT |
 | FreeBSD/AMD64 | https://downloads.lambdatest.com/tunnel/v3/freebsd/amd64/LT |
 | FreeBSD/ARM64 | https://downloads.lambdatest.com/tunnel/v3/freebsd/arm64/LT| 
-| FreeBSD/A386 | https://downloads.lambdatest.com/tunnel/v3/freebsd/386/LT |
+| FreeBSD/386 | https://downloads.lambdatest.com/tunnel/v3/freebsd/386/LT |
 | Solaris/AMD64 | https://downloads.lambdatest.com/tunnel/v3/solaris/amd64/LT |
+
+## Start the Tunnel
+
+Open a terminal in the folder with the binary and run:
+
+```bash
+LT --user {user's login email} --key {user's access key} --tunnelName {user's tunnel name}
+```
+
+When the terminal shows **You can start testing now**, open **Real Time Testing**, enter your localhost URL, select your tunnel and start the session. If `http://localhost:{port}` does not load, use `http://localhost.lambdatest.com:{port}` or your machine's private IP address.
+
+For screenshots of each step, see the guide for your system: [Windows](/support/docs/local-testing-windows/), [macOS](/support/docs/local-testing-macos/) or [Linux](/support/docs/local-testing-linux/). To use an app instead of the terminal, see [Underpass](/support/docs/underpass-tunnel-application/).
 
 ## Minimum System Requirements for <BrandName /> Tunnel
 

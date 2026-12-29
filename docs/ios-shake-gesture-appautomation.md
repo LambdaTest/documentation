@@ -126,13 +126,10 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 
 <BrandName /> can simulate a physical shake on Android and iOS devices. Use it to test features that respond to a shake, such as bug-report and feedback screens, debug menus, environment switchers, shake-to-undo, shake-to-logout, and web pages that react to device motion.
 
-Android and iOS use the same `lambda_executor` command, so one test script can shake both platforms.
+- **In an Appium test**, call the `lambda_executor` hook with the `gestures` action. The [same command](#step-2-trigger-the-shake) works on Android and iOS, including iOS simulators in App Automation. Uploaded apps on Android real devices also need the [`enableShake` capability](#step-1-enable-shake-for-your-app-android-real-devices-only).
+- **In a manual session**, use the **Shake Device** button on [Android](#shake-an-android-app-in-app-live), or AssistiveTouch on [iOS real devices](#shake-an-ios-device-in-app-live-and-browser-live).
 
-By the end of this document, you will be able to:
-- Trigger a shake in Appium app automation and web automation on Android and iOS
-- Enable shake for your uploaded Android app with the `enableShake` capability
-- Trigger a shake manually in App Live and Browser Live
-- Read the shake response and fix common failures
+If the shake does nothing, look up the message in the [response reference](#response-reference).
 
 ---
 
