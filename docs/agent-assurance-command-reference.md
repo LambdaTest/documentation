@@ -686,7 +686,7 @@ rook scan . --fail-on high --lookups
 rook scan . --diff origin/main...HEAD --format sarif --out scan.sarif
 ~~~
 
-Each scan is saved in the project's <code>scan/runs/</code> folder. Read [Scan an AI Agent Project](/support/docs/rook-scan/) for the findings, dismissals, baselines, and a CI job.
+Each scan is saved in the project's <code>scan/runs/</code> folder. Read [Rook Scan](/support/docs/rook-scan/) for the findings, dismissals, baselines, and a CI job.
 
 ## Profiles and Scenarios {#profiles-and-scenarios}
 
