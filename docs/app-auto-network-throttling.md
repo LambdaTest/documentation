@@ -145,9 +145,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 
 <RealDeviceTag value="Real Device" /> <VirtualDeviceTag value="Virtual Device" />
 
-In Appium testing, assessing your app's performance under diverse network conditions (2G/3G/LTE) and offline scenarios, is crucial. Fluctuating upload and download speeds can significantly impact your app's behavior across different devices.
-
-<BrandName /> simplifies testing by enabling simulation of diverse network conditions. Whether starting with defaults or custom profiles, these features replicate real-world scenarios, proving invaluable for Appium tests. The device maintains uninterrupted internet connectivity throughout, ensuring a reliable testing experience for your mobile applications.
+To slow the network in an Appium test on a real device, set the `networkProfile` capability at the start, or run the `updateNetworkProfile` hook during the test. You can use the ready 2G, 3G and 4G profiles, set your own speeds, or go offline.
 
 ## Workflow
 ### Initialization
@@ -157,11 +155,13 @@ In Appium testing, assessing your app's performance under diverse network condit
      <VerifiedTag value="Verified" />
 
      ```python
-     caps = {
+    caps = {
         "network": True,
         "networkProfile": "2g-gprs-good"  # Set the desired network profile
     }
     ```
+
+    With Appium Python Client 2.3.0 or later, put these settings in an `lt:options` dictionary, as shown in [Appium with Python](/support/docs/appium-python/).
 
 ### During Test Execution
 
@@ -243,7 +243,7 @@ In Appium testing, assessing your app's performance under diverse network condit
 
     ```bash
     curl --location 'https://mobile-api.lambdatest.com/mobile-automation/api/v1/sessions/<session-id>/update_network' \
-    --header 'Authorization: Basic <username:access_key>' \
+    --header 'Authorization: Basic <base64 of username:access_key>' \
     --header 'Content-Type: application/json' \
     --data '{"mode": "offline"}'
     ```

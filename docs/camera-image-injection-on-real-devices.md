@@ -87,7 +87,9 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
     "dateModified": "2026-08-14T19:24:28+05:30"
   }) }}
 />
-<BrandName />'s Media Injection empowers you to test various camera-related functionalities (Image Injection and Video Injection) of your app across a vast array of real mobile devices. This innovative feature supports image capture testing, QR code scanning verification and Barcode scanning assessment.
+Media Injection replaces the camera picture on a real device with an image or video you upload, so you can test QR and barcode scanning, photo capture and video capture in a manual session. For apps, turn on **Image Injection** or **Video Injection** in the app's settings, start the session, and inject the file from **Device Controls**. For websites, see [browser testing](#image-injection-in-real-device-browser-testing).
+
+To do this in an automated test, see [camera image injection in Appium](/support/docs/camera-image-injection/) and [video injection](/support/docs/video-injection/).
 
 ## Use Cases
 
@@ -112,7 +114,7 @@ The Image and Video Injection processes leverages **Sensor Instrumentation** tec
 
 ## Supported Camera APIs
 
-Below given is the list of Camera APIs which are supported by <BrandName /> Image Injection tool. Please ensure that your app uses these APIs only to enable Video Injection.
+Below given is the list of Camera APIs which are supported by <BrandName /> Image Injection tool. Image Injection works only if your app uses these APIs.
 
 <Tabs className="docs__val">
 
@@ -143,7 +145,7 @@ Below given is the list of Camera APIs which are supported by <BrandName /> Imag
 
 ## Supported Camera Video APIs
 
-Below given is the list of Camera APIs which are supported by <BrandName /> Video Injection tool. Please ensure that your app uses these APIs only to enable Image Injection.
+Below given is the list of Camera APIs which are supported by <BrandName /> Video Injection tool. Video Injection works only if your app uses these APIs.
 
 <Tabs className="docs__val">
 

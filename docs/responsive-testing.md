@@ -74,7 +74,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
   }) }}
 />
 # Responsive Testing
-> This feature is **deprecated** and as a result, no further support will be provided for this feature by the <BrandName /> Organization. 
+> This feature is **deprecated** and no longer supported. To capture a URL across browsers and viewports, use a [Web Scanner](/support/docs/web-scanner-getting-started/) Visual UI scan instead.
 
 * * *
 As the word responsive suggests, this type of testing is used to check the appearance of a website with RWD(Responsive Web Design). This design helps a website render the content in a flexible yet appropriate manner based on the devices & OS on which it gets summoned. At <BrandName />, you can [check RWD](https://www.testmuai.com/responsive-test-online) through 50+ different devices in a single go!

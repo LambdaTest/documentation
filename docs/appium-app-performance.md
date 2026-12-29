@@ -88,14 +88,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
   }) }}
 />
 <RealDeviceTag value="Real Device" /> 
-App performance is critical factor for user satisfaction and adoption. Identifying and resolving bottlenecks early is essential for delivering a high-quality experience but it requires constant monitoring and optimization across various device metrics. <BrandName />’s App Profiling feature helps you to detect and optimize performance issues before release by providing real-time insights into key metrics like CPU usage, memory consumption, and network activity on real devices.
+To record CPU, memory, disk, frame rate, network, battery and startup time during an Appium test, set `appProfiling: true` and `resignApp: true`. The numbers appear in the test's App Profiling tab, and you can fetch them through an API.
 
 You can enable performance tracking in your existing automation tests with the following capability:
 
 <VerifiedTag value="Verified" />
 
 ```javascript
-"appProfiling" : true;
+"appProfiling": true
 ```
 
 > This feature is available for Appium tests on **iOS and Android (version 9+)**. For full functionality, ensure the `resignApp` capability is set to `true`.

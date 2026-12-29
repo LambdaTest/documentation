@@ -80,7 +80,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Using Secrets in YAML",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "version: 0.1\nenv:\n  MyKey1: ${{.secrets.token}}\n \nrunson: win\ntestDiscovery:\n  type: raw\n  mode: remote\n  args:\n    featureFilePath: ${Path}\n     \ntestRunnerCommand: npm run --username abc --password ${{.secrets.SecretKey2}}"
+        "text": "version: 0.1\nrunson: linux\nautosplit: true\nconcurrency: 1\n\nenv:\n  MyKey1: ${{.secrets.secretKey1}}\n\ntestDiscovery:\n  type: raw\n  mode: remote\n  command: echo login-tests\n\ntestRunnerCommand: npm run $test -- --username abc --password ${{.secrets.secretKey2}}"
       }
     ],
     "dateModified": "2026-11-11T14:00:00+05:30"
@@ -121,9 +121,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
   ]) }}
 />
 
-Testing your webapp or applications often involves using sensitive data like passwords, API keys, and other credentials. Storing these secrets directly in your code can be risky and exposing them can lead to potential security breaches.
-
-HyperExecute provides a secure **Secret Management Vault** to keep your sensitive information safe. This doc covers **user-level secrets** that are tied to your individual account.
+Save passwords, API keys and tokens as secrets in HyperExecute, then use them in your YAML as `${{.secrets.KEY_NAME}}`, so they never sit in your code. This page covers secrets at three levels: your own account, one project, and the whole organization (Enterprise only).
 
 :::info On-premise deployments
 On-prem, manage secrets from your organization's own HyperExecute dashboard. The `${{.secrets.<KEY_NAME>}}` syntax is the same. See [Add Project secrets](/support/docs/hyperexecute-on-premise-user-guide/#add-project-secrets).
@@ -216,26 +214,26 @@ Consider these secret key names: `secretKey1` and `secretKey2`.
 
 ```yaml
 version: 0.1
+runson: linux
+autosplit: true
+concurrency: 1
 env:
-  MyKey1: ${{.secrets.token}}
- 
-runson: win
+  MyKey1: ${{.secrets.secretKey1}}
+
 testDiscovery:
   type: raw
   mode: remote
-  args:
-    featureFilePath: ${Path}
-     
-testRunnerCommand: npm run --username abc --password ${{.secrets.SecretKey2}}
+  command: echo login-tests
+
+testRunnerCommand: npm run $test -- --username abc --password ${{.secrets.secretKey2}}
 ```
 
 - The `env` and `vars` sections within your YAML file are used to define variables.
-- The syntax `{{.secrets.secretKey1}}` allows you to access the corresponding secret value stored securely in HyperExecute.
+- The syntax `${{.secrets.secretKey1}}` allows you to access the corresponding secret value stored securely in HyperExecute.
 
-In the above sample YAML file:
+In the above sample YAML file, `login-tests` stands for a script in your `package.json`:
 
 - **MyKey1** in the env section uses `secretKey1`.
-- **MyKey2** in the vars section uses `secretKey2`.
 - **testRunnerCommand** utilizes `secretKey2` for the password.
 
 <!-- Since we do not have SecretKey3 saved. CLI will error out with "**SecretKey3 not found in vault.**" -->
@@ -299,7 +297,7 @@ project:
 
 # highlight-start
 env:
-  LT_SECRET_KEY: ${{.secrets.token}}
+  LT_SECRET_KEY: ${{.secrets.LT_SECRET_KEY}}
 # highlight-end
 ```
 
@@ -336,7 +334,7 @@ By defining and managing secrets at the project level in <BrandName /> HyperExec
     </li>
     <li className="breadcrumbs__item breadcrumbs__item--active">
       <span className="breadcrumbs__link">
-       HyperExecute General FAQs
+       Save and Manage Secrets
       </span>
     </li>
   </ul>

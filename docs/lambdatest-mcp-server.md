@@ -231,7 +231,7 @@ Every tool is marked read-only or not, and destructive or not, so your AI client
 
 Version 1.1.0 renamed every tool and split the tools that took an `action` or `resource` argument into one tool per operation. If you call tools by name (for example in a script or a saved prompt), update the names:
 
-- The old names in the first table below keep working until **15 December 2026**. They are no longer listed, and each result carries a note with the new name.
+- The old names in the first table below were set to stop working on **15 December 2026**. Use the new names. The old ones are no longer listed.
 - The tools in the second table were split or removed. Their old names, including `automationQuery`, no longer work: use the tools listed beside them.
 
 <details>
@@ -600,14 +600,14 @@ Once connected, open your project in your AI-enabled IDE and use natural languag
 
 1. Open your project in your AI-enabled IDE.
 2. Open the chat panel of your MCP client.
-3. Type: `Analyze the project and create a TestMu AI YAML file using the TestMu AI MCP Server.`
+3. Type: `Analyze the project and create a HyperExecute YAML file using the TestMu AI MCP Server.`
 
 Your client will:
 
 - Analyze your project structure
 - Identify your testing framework and test files
 - Generate appropriate test runner commands
-- Create a complete TestMu AI YAML configuration tailored to your project
+- Create a complete HyperExecute YAML configuration tailored to your project
 - Save the YAML file to your project directory
 
 You can also ask questions like:

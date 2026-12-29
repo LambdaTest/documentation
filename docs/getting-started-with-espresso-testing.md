@@ -144,7 +144,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "The espresso-skill package includes",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "espresso-skill/\n\u251c\u2500\u2500 SKILL.md\n\u2514\u2500\u2500 reference/\n    \u251c\u2500\u2500 playbook.md\n    \u2514\u2500\u2500 advanced-patterns.md"
+        "text": "espresso-skill/\n├── SKILL.md\n└── reference/\n    ├── playbook.md\n    ├── advanced-patterns.md\n    └── cloud-integration.md\n"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -171,7 +171,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 1,
           "name": "Step 1: Upload Your Application",
-          "text": "To begin testing, upload your Android application (.apk file) to TestMu AI's servers. You'll use our REST API for this process. Authentication : You'll need your TestMu AI Username and AccessKey. Combine them in the format Username:AccessKey. Uploading the App : Use cURL command to send a request to our API. The request should include the path to your application file (appFile). import Tabs from '@theme/Tabs'; import TabItem from '@theme/TabItem'; {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESS_KEY()}\" --location --request POST 'https://manual-api.lambdatest.com/app/uploadFramework' --form 'appFile=@\"\"' --form 'type=\"espresso-android\"'} {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESS_KEY()}\" --location --request POST \"https://manual-api.lambdatest.com/app/uploadFramework\" --form \"appFile=@\"\"\" --form \"type=\\\"espresso-android\\\"\"} Provide the path of your android application in the above URL in place of `` Response of above cURL will be a JSON object containing the App URL of the format - lt://APP123456789123456789 and will be used in the last step.",
+          "text": "To begin testing, upload your Android application (.apk file) to TestMu AI's servers. You'll use our REST API for this process. Authentication : You'll need your TestMu AI Username and AccessKey. Combine them in the format Username:AccessKey. Uploading the App : Use cURL command to send a request to our API. The request should include the path to your application file (appFile). import Tabs from '@theme/Tabs'; import TabItem from '@theme/TabItem'; {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESS_KEY()}\" --location --request POST 'https://manual-api.lambdatest.com/app/uploadFramework' --form 'appFile=@\"\"' --form 'type=\"espresso-android\"'} {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESS_KEY()}\" --location --request POST \"https://manual-api.lambdatest.com/app/uploadFramework\" --form \"appFile=@\" --form \"type=\\\"espresso-android\\\"\"} Provide the path of your android application in the above URL in place of `` Response of above cURL will be a JSON object containing the App URL of the format - lt://APP123456789123456789 and will be used in the last step.",
           "url": "https://www.testmuai.com/support/docs/getting-started-with-espresso-testing/#step-1-upload-your-application"
         },
         {
@@ -200,9 +200,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
   ]) }}
 />
 <RealDeviceTag value="Real Device" /> <VirtualDeviceTag value="Virtual Device" />
-Espresso is a widely-used Android UI testing framework, commonly used for End-to-End (E2E) testing of app user flows. It simplifies the process of writing reliable and efficient UI tests. It allows developers to create automated tests that simulate user interactions within an app, ensuring that the app's UI behaves as expected. With its straightforward API and synchronization capabilities, Espresso provides a robust solution for validating the functionality and performance of Android applications.
-
-In this documentation, you will learn how to trigger a automation script of Java for application testing with Appium on <BrandName />, set the desired capabilities for appium testing, and other advanced features of <BrandName />.
+This guide runs an Espresso test on <BrandName />: upload your app, upload your Espresso test suite, start the build and view the results. It also covers running tests in parallel.
 
 ## Prerequisites
 
@@ -245,7 +243,7 @@ import TabItem from '@theme/TabItem';
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-powershell">
-{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" --location --request POST "https://manual-api.lambdatest.com/app/uploadFramework" --form "appFile=@"<PATH_OF_YOUR_ANDROID_APP>"" --form "type=\"espresso-android\""`}
+{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" --location --request POST "https://manual-api.lambdatest.com/app/uploadFramework" --form "appFile=@<PATH_OF_YOUR_ANDROID_APP>" --form "type=\"espresso-android\""`}
   </CodeBlock>
 </div>
 
@@ -283,7 +281,7 @@ The following sample cURL command shows how to upload a test suite:
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-powershell">
-{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" --location --request POST "https://manual-api.lambdatest.com/app/uploadFramework" --form "appFile=@"<PATH_OF_YOUR_TEST_SUITE_APP>"" --form "type=\"espresso-android\""`}
+{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" --location --request POST "https://manual-api.lambdatest.com/app/uploadFramework" --form "appFile=@<PATH_OF_YOUR_TEST_SUITE_APP>" --form "type=\"espresso-android\""`}
   </CodeBlock>
 </div>
 
@@ -291,7 +289,7 @@ The following sample cURL command shows how to upload a test suite:
 </Tabs>
 
 :::info
-- Provide the path of your android application in the above URL in place of `<PATH_OF_YOUR_TEST_SUITE_APP>`
+- Provide the path of your Espresso test suite in the above command in place of `<PATH_OF_YOUR_TEST_SUITE_APP>`
 - Response of above cURL will be a **JSON** object containing the `App URL` of the format - `lt://APP123456789123456789` and will be used in the last step.
 :::
 
@@ -351,7 +349,7 @@ curl --location --request POST 'https://mobile-api.lambdatest.com/framework/v1/e
 
 <TabItem value="powershell" label="Windows" default>
 <div className="lambdatest__codeblock">
-<CodeBlock className="lamguage-powershell">
+<CodeBlock className="language-powershell">
 
 ```bash
 curl --location --request POST "https://mobile-api.lambdatest.com/framework/v1/espresso/build" ^
@@ -398,7 +396,7 @@ curl --location --request POST 'https://mobile-api.lambdatest.com/framework/v1/e
 
 <TabItem value="powershell" label="Windows" default>
 <div className="lambdatest__codeblock">
-<CodeBlock className="lamguage-powershell">
+<CodeBlock className="language-powershell">
 
 ```bash
 curl --location --request POST "https://mobile-api.lambdatest.com/framework/v1/espresso/build" ^
@@ -465,7 +463,7 @@ curl --location --request POST 'https://mobile-api.lambdatest.com/framework/v1/e
 
 <TabItem value="powershell" label="Windows" default>
 <div className="lambdatest__codeblock">
-<CodeBlock className="lamguage-powershell">
+<CodeBlock className="language-powershell">
 
 ```bash
 curl --location --request POST "https://mobile-api.lambdatest.com/framework/v1/espresso/build" ^
@@ -512,7 +510,7 @@ curl --location --request POST 'https://mobile-api.lambdatest.com/framework/v1/e
 
 <TabItem value="powershell" label="Windows" default>
 <div className="lambdatest__codeblock">
-<CodeBlock className="lamguage-powershell">
+<CodeBlock className="language-powershell">
 
 ```bash
 curl --location --request POST "https://mobile-api.lambdatest.com/framework/v1/espresso/build" ^
@@ -544,7 +542,8 @@ espresso-skill/
 ├── SKILL.md
 └── reference/
     ├── playbook.md
-    └── advanced-patterns.md
+    ├── advanced-patterns.md
+    └── cloud-integration.md
 ```
 
 It provides structured guidance for:
