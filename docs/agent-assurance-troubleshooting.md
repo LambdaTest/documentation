@@ -347,7 +347,7 @@ Since 0.1.30, with nobody to approve its plan (CI, no terminal, or <code>--yes</
 headless generate needs --total N, or --replace with nothing else (it writes only those): nobody can approve the plan here, so --total is the most it may write — nothing analysed or spent
 ```
 
-Add <code>--total</code>. <code>--replace &lt;ids&gt;</code> with nothing else, and <code>--resume &lt;plan-id&gt;</code>, need none. For <code>generate</code>, exit 2 also covers a flag value it refuses, no active agent, and a run it could not finish; it never means a scenario failed. See [Exit Codes](/support/docs/agent-assurance-command-reference/#exit-codes).
+Add <code>--total</code>. <code>--replace &lt;ids&gt;</code> with nothing else, <code>--resume &lt;plan-id&gt;</code>, and, since 0.3.0, [<code>--from-scan</code>](/support/docs/rook-scan/#test-the-findings) need none. For <code>generate</code>, exit 2 also covers a flag value it refuses, no active agent, and a run it could not finish; it never means a scenario failed. See [Exit Codes](/support/docs/agent-assurance-command-reference/#exit-codes).
 
 ### Nothing matched a selector
 
@@ -361,8 +361,7 @@ Read the grouped skip reasons, then fix the first execution blocker:
 - A recognized input kind and a hook that can deliver it
 - Readable response type
 - Conversation mapping
-- Required MCP verifier
-- For attack patterns: fixture seeding, a `collect` hook, or `open` and `close` hooks for a fresh session (see [hooks for red-team scenarios](/support/docs/rook-profiles-and-hooks/#red-team-hooks))
+- For attack patterns: fixture seeding, a `collect` hook, `open` and `close` hooks for a fresh session, or, since 0.2.4, `open`, `revoke`, and `collect` hooks for credential revocation (see [hooks for red-team scenarios](/support/docs/rook-profiles-and-hooks/#red-team-hooks))
 
 Rook recognizes <code>text</code>, <code>text+file</code>, <code>url</code>, <code>pr_ref</code>, <code>image</code>, and <code>structured</code> input kinds. Recognition alone does not prove your hook uploads an attachment or sends an image correctly: inspect the saved request and profile capabilities. Unknown input kinds and unsupported conversation setup can still block execution.
 

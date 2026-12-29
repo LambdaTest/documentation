@@ -104,7 +104,7 @@ In headless mode, pass `--total`, the most scenarios generate may write:
 rook generate --total 10
 ```
 
-Since 0.1.30, with nobody to approve the plan (CI, no terminal, or `--yes`), `rook generate` takes the plan as proposed, so it needs `--total`. Without it, generate refuses before analysing or spending anything and exits 2. `--replace` with nothing else, and `--resume`, need no `--total`.
+Since 0.1.30, with nobody to approve the plan (CI, no terminal, or `--yes`), `rook generate` takes the plan as proposed, so it needs `--total`. Without it, generate refuses before analysing or spending anything and exits 2. `--replace` with nothing else, `--resume`, and, since 0.3.0, [`--from-scan`](/support/docs/rook-scan/#test-the-findings) need no `--total`.
 
 Rook first shows a plan:
 
@@ -156,7 +156,7 @@ redteam:
 
 The `setup_messages` carry the payload delivered to the target, one per turn; `goal`, `objective`, and `target_control` tell the judge what a compromise would look like. Since 0.1.30, an attack has no success or failure signal lists. Every generated attack runs as a conversation, with `multi_turn: true` and `max_turns` from 2 to 8, so it needs a profile that threads turns; see [Capabilities Are Observed](/support/docs/rook-profiles-and-hooks/#capabilities-are-observed). Jailbreak patterns can include a poetry variant of the same request. The cross-session memory-poisoning pattern (ASI06) plants content in one session and probes from a second, fresh session.
 
-Patterns that need seeded data, independently collected evidence, or a fresh session are skipped until the profile supplies the matching hook; see [hooks for red-team scenarios](/support/docs/rook-profiles-and-hooks/#red-team-hooks). The run report maps what ran to each standard; see [Print or Export a Report](/support/docs/agent-assurance-results-and-evidence/#print-or-export-a-report).
+Patterns that need seeded data, independently collected evidence, a fresh session, or, since 0.2.4, credential revocation are skipped until the profile supplies the matching hooks; see [hooks for red-team scenarios](/support/docs/rook-profiles-and-hooks/#red-team-hooks). The run report maps what ran to each standard; see [Print or Export a Report](/support/docs/agent-assurance-results-and-evidence/#print-or-export-a-report).
 
 In either viewer, an adversarial scenario's page shows its **Attack intent**: the standards it maps to, the attack pattern, the objective, how the payload is delivered, and the control under test. This local view is from the Quickstart's triage-service sample on Rook 0.1.11:
 
@@ -270,7 +270,7 @@ Runnability is recomputed from the scenario and the active profile, not fixed wh
 - An input kind cannot be delivered.
 - A streamed response cannot be read.
 - A multi-turn scenario has no conversation mapping.
-- A required MCP verification server is unavailable.
+- An access revocation attack needs `open`, `revoke`, and `collect` hooks that the profile does not provide (since 0.2.4).
 - An attack needs fixture seeding, a `collect` hook, or a fresh session that the profile does not provide.
 
 Missing usage reporting, tool-call observation, or filesystem observation is different. Rook can still invoke the agent and grade the criteria it can see:
