@@ -287,7 +287,7 @@ The API response contains the job ID for both jobs created for desktop web tests
 
 
 ### Step 4: Authenticate and Trigger the Job
-- Provide your <BrandName /> username and access key for Basic Authentication.
+- Provide your <BrandName /> username and access key for Basic Authentication. Store them as CI secrets named `LT_USERNAME` and `LT_ACCESS_KEY`, and build `<Base64Auth>` from them with `echo -n "$LT_USERNAME:$LT_ACCESS_KEY" | base64`.
 - Submit the API call to trigger the job. The process will start within seconds.
 
 > **Important :** Keep your credentials secure to maintain platform integrity.

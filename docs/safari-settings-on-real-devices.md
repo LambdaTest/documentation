@@ -98,6 +98,8 @@ Similarly, Safari's **Block All Popups** setting prevents websites from opening 
 
 With <BrandName />'s Safari Settings feature, you can disable these restrictions during your manual testing sessions to accurately test scenarios that depend on cross-site cookies or pop-up windows.
 
+For why Android browsers can't stand in for Safari, see [testing Safari without an iPhone or Mac](https://www.testmuai.com/blog/safari-for-android/).
+
 ## Use Cases
 
 - Test OAuth and SSO login flows that rely on third-party cookies across domains.
