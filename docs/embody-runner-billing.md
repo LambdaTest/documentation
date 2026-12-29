@@ -36,12 +36,13 @@ Runners use the same credits as sandboxes. There is no separate runner plan and 
 | Ubuntu ARM, 32 vCPU | 2 | $0.020 | $0.050 |
 | macOS M4, 6 vCPU | 4 | $0.040 | No M4 runner listed |
 | macOS M6, 8 vCPU | 6 | $0.060 | No M6 runner listed |
+| macOS M6, 10 vCPU | 6.7 | $0.067 | No M6 runner listed |
 
 100 credits cost $1. GitHub list prices checked on 25 December 2026. Rates are not final until launch.
 
 - A job is charged while it runs. Time waiting in the queue is free.
 - A Linux runner's rate grows with its size: 4 vCPU costs twice the 2 vCPU rate, and so on.
-- A Mac has two rates. A Mac sandbox is 1 credit a minute. A macOS runner is 4 credits a minute on M4 and 6 on M6.
+- A Mac has two rates. A Mac sandbox is 1 credit a minute. A macOS runner is 4 credits a minute on M4. An M6 runner is 6 with 8 vCPU and 6.7 with 10 vCPU.
 - Paid plans can use every runner in this table.
 - The Free plan can use `embody-2vcpu-ubuntu-2404` only, for up to 10 hours of runner time. Each job on the Free plan runs for at most 30 minutes. The Free plan's 500 credits are given once.
 
