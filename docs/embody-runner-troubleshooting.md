@@ -32,7 +32,7 @@ GitHub shows "Queued" with no reason, for our labels and its own. Check these in
 | The repository is not connected | The repository is missing from the GitHub App's list | Add it in the App's settings on GitHub |
 | The runner job limit is reached | Running now equals your limit | Wait, or move to a plan with more runner jobs |
 | No credits | The balance is zero | Top up |
-| A label the Free plan does not include | You are on the Free plan and the label is not `embody-2vcpu-ubuntu-2404` | Use `embody-2vcpu-ubuntu-2404`, or move to a paid plan |
+| A label the Free plan does not include | You are on the Free plan and the label is not `embody-2vcpu-ubuntu-2404` or `embody-2vcpu-ubuntu-2604` | Use `embody-2vcpu-ubuntu-2404` or `embody-2vcpu-ubuntu-2604`, or move to a paid plan |
 | The Free plan's runner time is used | You are on the Free plan and have used 10 hours of runner time | Move to a paid plan |
 | No machine of that size is free | The job is on the Runners page as Queued | Try the next size down, or wait |
 

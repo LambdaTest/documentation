@@ -32,7 +32,7 @@ Every runner job runs in its own virtual machine, which is deleted after the job
 
 ---
 
-Runners serve private repositories that belong to a GitHub organization. Public and personal-account repositories are not served.
+Runners serve public and private repositories that belong to a GitHub organization. Personal-account repositories are not served.
 
 ## The GitHub App
 

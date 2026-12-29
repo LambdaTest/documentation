@@ -251,13 +251,13 @@ Cloud Chrome refusals are HTTP statuses at connect. See [Cloud Chrome](/support/
 | Limit | Value |
 | --- | --- |
 | Jobs at once | 1, 5, 30 or 100 by plan. Extra jobs wait |
-| Sizes | Ubuntu 2 to 32 vCPU. macOS M4 6 vCPU, M6 8 or 10 vCPU. The Free plan: Ubuntu x64 2 vCPU only |
+| Sizes | Ubuntu 2 to 32 vCPU. macOS M4 6 vCPU, M6 10 vCPU. The Free plan: Ubuntu x64 2 vCPU only |
 | Labels in `runs-on` | One: ours, alone |
 | Sticky disks in one job | 5 |
 | Unused sticky disk | Deleted after 7 days |
-| Free Actions cache | 5, 10 or 25 GB for each repository a week, by plan |
+| Free Actions cache | A week: 1 GB in total per organization on Free. 10 or 25 GB for each repository on paid plans |
 | Longest job | 30 minutes on the Free plan. 6 hours on paid plans. |
-| Runner time on the Free plan | 10 hours in total, on `embody-2vcpu-ubuntu-2404` only |
+| Runner time on the Free plan | 10 hours in total, on `embody-2vcpu-ubuntu-2404` or `embody-2vcpu-ubuntu-2604` only |
 | A finished job's log | Kept 10 minutes after the runner ends. After that it is on GitHub only |
 
 ## Related Pages
