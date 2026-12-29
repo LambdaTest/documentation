@@ -600,7 +600,7 @@ rook scan . --fail-on high --lookups --json > scan.json
 
 **Expect:** exit code `0` or `1`. File: `scan.json` has the findings in `data.result.findings` and the gate in `data.result.scan.gate`.
 
-Reading, testing and dismissing findings, and a CI job: [Security scan](/support/docs/rook-scan/).
+Reading, testing and dismissing findings, and a CI job: [Rook Scan](/support/docs/rook-scan/).
 
 ### rook scenarios {#scenarios}
 

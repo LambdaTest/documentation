@@ -295,7 +295,7 @@ A feature is one thing the agent can do, such as "issue a refund". Each has one 
 
 ### Findings {#glossary-findings}
 
-Findings are problems Rook notes from what the agent declares, before anything runs. They are saved as `findings.yaml` in the agent's folder. `rook scan` saves its own findings with each scan: see [Security scan](/support/docs/rook-scan/).
+Findings are problems Rook notes from what the agent declares, before anything runs. They are saved as `findings.yaml` in the agent's folder. `rook scan` saves its own findings with each scan: see [Rook Scan](/support/docs/rook-scan/).
 **Home:** [Connect and explore agents](/support/docs/agent-assurance-connect-and-explore-agents/)
 
 ### Fresh-session probe {#glossary-fresh-session-probe}
