@@ -268,23 +268,34 @@ Click **Copy RCA** at the bottom of the RCA panel to copy the analysis as plain 
 - **Timeline**: every event, tagged **Root cause** or **Effect**, with its logs under it
 - **How to fix**: each issue with its suggested fix
 
-Example of copied text:
+<img loading="lazy" src={require('../assets/images/analytics/test-intelligence-ai-rca-copy-rca.webp').default} alt="RCA panel with the Copy RCA button next to Suggest Improvements and Retry analysis in the footer" width="960" height="1100" className="doc_img"/>
+
+Example of copied text for the RCA shown above:
 
 ```text
 RCA: Checkout flow
-Type: App Bug / JavaScriptError
+Type: Product Bug / Backend Contract Violation
 Failing step: Click Place order
-Root cause: The payment API returned a 500 error, so the order was not placed.
+Root cause: The payment API returned a 500 error when the order was placed, so the order confirmation page never loaded.
 Analysis:
-- The Place order click sent a request to the payment API, which failed.
+- The cart and shipping steps passed, so the test reached the payment step with a valid cart.
+- Clicking Place order sent a request to the payment API, which answered with a 500 error.
+- The page stayed on checkout, so the confirmation check that followed could not find the order number.
 Timeline:
-1. Test Execution Started
-2. Click Place order [Root cause]: Payment request failed
+1. Open the checkout page: Checkout page loaded with 2 items in the cart.
+2. Fill in the shipping address: Shipping form accepted the address.
+3. Click Place order [Root cause]: The payment request failed with a 500 error.
    CommandLogs:
-   [error] POST /api/pay 500
-3. Verify order confirmation [Effect]: Confirmation message not found
+   click: button#place-order
+   [info] POST /api/v1/payments
+   [error] POST /api/v1/payments 500 (Internal Server Error)
+   [error] PaymentService: transaction could not be created
+4. Verify order confirmation [Effect]: Order confirmation message not found.
+   CommandLogs:
+   Error: element 'Order number' not found after 10000ms
 How to fix:
-- Payment API returns 500: check the payment service logs for this request
+- Payment API returns 500: Check the payment service logs for this request and fix the server error. (POST /api/v1/payments)
+- Confirmation check runs after a failed order: Assert the Place order response before checking for the order number.
 ```
 
 :::note
