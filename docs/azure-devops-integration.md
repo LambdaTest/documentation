@@ -136,7 +136,7 @@ Your **Azure DevOps URL** is the domain name. Log into your Azure DevOps account
 
 <img loading="lazy" src={require('../assets/images/azure-devops-integration/Screenshot-286.webp').default} alt="azure-devops-integration" width="1919" height="800" className="doc_img"/>
 
-If you are already inside a project in your Azure DevOps account, you'll find it in the URL. For example: `https://dev.azure.com/`**salmank0856**
+If you are already inside a project in your Azure DevOps account, you'll find it in the URL. For example: `https://dev.azure.com/`**your-org-name**
 
 <img loading="lazy" src={require('../assets/images/azure-devops-integration/Screenshot-284.webp').default} alt="azure-devops-integration" width="1919" height="987" className="doc_img"/>
 

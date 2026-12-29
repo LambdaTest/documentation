@@ -71,7 +71,7 @@ paths:
                           example: null
                         email:
                           type: string
-                          example: pawanr@lambdatest.com
+                          example: user@example.com
                         event:
                           type: string
                           example: org.user.password.changed
@@ -89,7 +89,7 @@ paths:
                           example: null
                         name:
                           type: string
-                          example: pawan1235
+                          example: example_user
                         organization_name:
                           type: string
                           example: 'lambdatest'
@@ -102,7 +102,7 @@ paths:
                           properties:
                             email:
                               type: string
-                              example: pawanr@lambdatest.com
+                              example: user@example.com
                             role:
                               type: string
                               example: Admin
@@ -116,17 +116,17 @@ paths:
                       - activity_description: Admin changed user's password
                         activity_name: Organization - User Password Changed
                         changes: null
-                        email: pawanr@lambdatest.com
+                        email: user@example.com
                         event: org.user.password.changed
                         event_id: 9fa69cb3-e102-4a25-80ce-d1aa1705288a
                         event_time: '2023-11-07T12:16:47Z'
                         ip: 143.110.182.88
                         metadata: null
-                        name: pawan1235
+                        name: example_user
                         organization_name: ''
                         original: null
                         target_identifier:
-                          email: pawanr@lambdatest.com
+                          email: user@example.com
                         user_agent: >-
                           Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)
                           AppleWebKit/537.36 (KHTML, like Gecko)
@@ -134,17 +134,17 @@ paths:
                       - activity_description: User - Logged In
                         activity_name: User - Logged In
                         changes: null
-                        email: pawanr124@ltqa.lambdatestautomation.com
+                        email: user@example.com
                         event: user.login
                         event_id: adb47d4c-1338-457a-b962-97595fa4c3e2
                         event_time: '2023-11-07T08:28:26Z'
                         ip: 143.110.182.88
                         metadata: null
-                        name: Pawan Rai
+                        name: Jane Doe
                         organization_name: ''
                         original: null
                         target_identifier:
-                          email: pawanr124@ltqa.lambdatestautomation.com
+                          email: user@example.com
                         user_agent: >-
                           Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)
                           AppleWebKit/537.36 (KHTML, like Gecko)
@@ -152,17 +152,17 @@ paths:
                       - activity_description: User - Logged In
                         activity_name: User - Logged In
                         changes: null
-                        email: pawanr124@ltqa.lambdatestautomation.com
+                        email: user@example.com
                         event: user.login
                         event_id: 0c2ef83a-e70d-4fc8-8a99-4e6164708097
                         event_time: '2023-11-03T12:54:14Z'
                         ip: 14.97.133.26
                         metadata: null
-                        name: Pawan Rai
+                        name: Jane Doe
                         organization_name: ''
                         original: null
                         target_identifier:
-                          email: pawanr124@ltqa.lambdatestautomation.com
+                          email: user@example.com
                         user_agent: >-
                           Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)
                           AppleWebKit/537.36 (KHTML, like Gecko)
@@ -170,17 +170,17 @@ paths:
                       - activity_description: User - Logged In
                         activity_name: User - Logged In
                         changes: null
-                        email: pawanr124@ltqa.lambdatestautomation.com
+                        email: user@example.com
                         event: user.login
                         event_id: 3ee12e5d-458a-481f-a473-44e298a06b0b
                         event_time: '2023-11-03T11:49:30Z'
                         ip: 103.90.204.46
                         metadata: null
-                        name: Pawan Rai
+                        name: Jane Doe
                         organization_name: ''
                         original: null
                         target_identifier:
-                          email: pawanr124@ltqa.lambdatestautomation.com
+                          email: user@example.com
                         user_agent: >-
                           Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)
                           AppleWebKit/537.36 (KHTML, like Gecko)
@@ -189,18 +189,18 @@ paths:
                         activity_name: Organization - User Role Updated
                         changes:
                           organization_role: User
-                        email: pawanr@lambdatest.com
+                        email: user@example.com
                         event: org.user.role.updated
                         event_id: 33b3a96a-9f1d-4f39-be31-ded45a4872d6
                         event_time: '2023-11-03T11:49:08Z'
                         ip: 103.90.204.46
                         metadata: null
-                        name: pawan1235
+                        name: example_user
                         organization_name: ''
                         original:
                           organization_role: Admin
                         target_identifier:
-                          email: pawanr124@ltqa.lambdatestautomation.com
+                          email: user@example.com
                         user_agent: >-
                           Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)
                           AppleWebKit/537.36 (KHTML, like Gecko)
@@ -208,17 +208,17 @@ paths:
                       - activity_description: User - Logged In
                         activity_name: User - Logged In
                         changes: null
-                        email: pawanr124@ltqa.lambdatestautomation.com
+                        email: user@example.com
                         event: user.login
                         event_id: c97da1fd-6fdb-477c-870d-6847a7566675
                         event_time: '2023-11-03T11:48:31Z'
                         ip: 103.90.204.46
                         metadata: null
-                        name: Pawan Rai
+                        name: Jane Doe
                         organization_name: ''
                         original: null
                         target_identifier:
-                          email: pawanr124@ltqa.lambdatestautomation.com
+                          email: user@example.com
                         user_agent: >-
                           Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)
                           AppleWebKit/537.36 (KHTML, like Gecko)
@@ -226,17 +226,17 @@ paths:
                       - activity_description: Invitation was accepted
                         activity_name: Organization - Invitation Accepted
                         changes: null
-                        email: pawanr124@ltqa.lambdatestautomation.com
+                        email: user@example.com
                         event: org.invitation.accepted
                         event_id: 00f1d32b-bd9e-4c1c-9824-47a31fe3ddeb
                         event_time: '2023-11-03T11:48:03Z'
                         ip: 103.90.204.46
                         metadata: null
-                        name: Pawan Rai
+                        name: Jane Doe
                         organization_name: ''
                         original: null
                         target_identifier:
-                          email: pawanr124@ltqa.lambdatestautomation.com
+                          email: user@example.com
                         user_agent: >-
                           Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)
                           AppleWebKit/537.36 (KHTML, like Gecko)
@@ -244,17 +244,17 @@ paths:
                       - activity_description: User - Logged In
                         activity_name: User - Logged In
                         changes: null
-                        email: pawanr124@ltqa.lambdatestautomation.com
+                        email: user@example.com
                         event: user.login
                         event_id: e7a71f57-9377-4716-b488-1fc3018ba2fc
                         event_time: '2023-11-03T11:48:03Z'
                         ip: 103.90.204.46
                         metadata: null
-                        name: Pawan Rai
+                        name: Jane Doe
                         organization_name: ''
                         original: null
                         target_identifier:
-                          email: pawanr124@ltqa.lambdatestautomation.com
+                          email: user@example.com
                         user_agent: >-
                           Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)
                           AppleWebKit/537.36 (KHTML, like Gecko)
@@ -262,17 +262,17 @@ paths:
                       - activity_description: Admin invited users to their organization
                         activity_name: Organization - Invitation Sent
                         changes: null
-                        email: pawanr@lambdatest.com
+                        email: user@example.com
                         event: org.invitation.sent
                         event_id: 4f764665-8aaa-472d-a840-2b5b6dbc6d57
                         event_time: '2023-11-03T11:47:18Z'
                         ip: 103.90.204.46
                         metadata: null
-                        name: pawan1235
+                        name: example_user
                         organization_name: ''
                         original: null
                         target_identifier:
-                          email: pawanr124@ltqa.lambdatestautomation.com
+                          email: user@example.com
                           role: Admin
                         user_agent: >-
                           Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)
@@ -292,13 +292,13 @@ paths:
                           product_onboarding: true
                           report: true
                           weekly: true
-                        email: pawanr@lambdatest.com
+                        email: user@example.com
                         event: user.email-preference.updated
                         event_id: 085b3823-5df2-482f-9026-0ecd7f9eb967
                         event_time: '2023-10-26T08:38:27Z'
                         ip: 143.110.182.88
                         metadata: null
-                        name: pawan1235
+                        name: example_user
                         organization_name: ''
                         original:
                           automation: true
@@ -313,7 +313,7 @@ paths:
                           report: true
                           weekly: true
                         target_identifier:
-                          email: pawanr@lambdatest.com
+                          email: user@example.com
                         user_agent: >-
                           Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)
                           AppleWebKit/537.36 (KHTML, like Gecko)
@@ -332,13 +332,13 @@ paths:
                           product_onboarding: true
                           report: true
                           weekly: true
-                        email: pawanr@lambdatest.com
+                        email: user@example.com
                         event: user.email-preference.updated
                         event_id: 7bcb8eb0-b5f6-4c38-aee1-04ab643dd8a7
                         event_time: '2023-10-26T08:38:19Z'
                         ip: 143.110.182.88
                         metadata: null
-                        name: pawan1235
+                        name: example_user
                         organization_name: ''
                         original:
                           automation: false
@@ -353,7 +353,7 @@ paths:
                           report: true
                           weekly: true
                         target_identifier:
-                          email: pawanr@lambdatest.com
+                          email: user@example.com
                         user_agent: >-
                           Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)
                           AppleWebKit/537.36 (KHTML, like Gecko)
@@ -362,18 +362,18 @@ paths:
                         activity_name: User - Email Preference Updated
                         changes:
                           marketing: false
-                        email: pawanr@lambdatest.com
+                        email: user@example.com
                         event: user.email-preference.updated
                         event_id: 3108990a-9c21-4b7c-b4f2-ca32321b8015
                         event_time: '2023-10-26T08:38:18Z'
                         ip: 143.110.182.88
                         metadata: null
-                        name: pawan1235
+                        name: example_user
                         organization_name: ''
                         original:
                           marketing: true
                         target_identifier:
-                          email: pawanr@lambdatest.com
+                          email: user@example.com
                         user_agent: >-
                           Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)
                           AppleWebKit/537.36 (KHTML, like Gecko)
@@ -386,17 +386,17 @@ paths:
                       - activity_description: Admin changed user's password
                         activity_name: Organization - User Password Changed
                         changes: null
-                        email: pawanr@lambdatest.com
+                        email: user@example.com
                         event: org.user.password.changed
                         event_id: 9fa69cb3-e102-4a25-80ce-d1aa1705288a
                         event_time: '2023-11-07T12:16:47Z'
                         ip: 143.110.182.88
                         metadata: null
-                        name: pawan1235
+                        name: example_user
                         organization_name: ''
                         original: null
                         target_identifier:
-                          email: pawanr@lambdatest.com
+                          email: user@example.com
                         user_agent: >-
                           Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)
                           AppleWebKit/537.36 (KHTML, like Gecko)
@@ -404,17 +404,17 @@ paths:
                       - activity_description: User - Logged In
                         activity_name: User - Logged In
                         changes: null
-                        email: pawanr124@ltqa.lambdatestautomation.com
+                        email: user@example.com
                         event: user.login
                         event_id: adb47d4c-1338-457a-b962-97595fa4c3e2
                         event_time: '2023-11-07T08:28:26Z'
                         ip: 143.110.182.88
                         metadata: null
-                        name: Pawan Rai
+                        name: Jane Doe
                         organization_name: ''
                         original: null
                         target_identifier:
-                          email: pawanr124@ltqa.lambdatestautomation.com
+                          email: user@example.com
                         user_agent: >-
                           Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)
                           AppleWebKit/537.36 (KHTML, like Gecko)
@@ -422,17 +422,17 @@ paths:
                       - activity_description: User - Logged In
                         activity_name: User - Logged In
                         changes: null
-                        email: pawanr124@ltqa.lambdatestautomation.com
+                        email: user@example.com
                         event: user.login
                         event_id: 0c2ef83a-e70d-4fc8-8a99-4e6164708097
                         event_time: '2023-11-03T12:54:14Z'
                         ip: 14.97.133.26
                         metadata: null
-                        name: Pawan Rai
+                        name: Jane Doe
                         organization_name: ''
                         original: null
                         target_identifier:
-                          email: pawanr124@ltqa.lambdatestautomation.com
+                          email: user@example.com
                         user_agent: >-
                           Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)
                           AppleWebKit/537.36 (KHTML, like Gecko)
@@ -440,17 +440,17 @@ paths:
                       - activity_description: User - Logged In
                         activity_name: User - Logged In
                         changes: null
-                        email: pawanr124@ltqa.lambdatestautomation.com
+                        email: user@example.com
                         event: user.login
                         event_id: 3ee12e5d-458a-481f-a473-44e298a06b0b
                         event_time: '2023-11-03T11:49:30Z'
                         ip: 103.90.204.46
                         metadata: null
-                        name: Pawan Rai
+                        name: Jane Doe
                         organization_name: ''
                         original: null
                         target_identifier:
-                          email: pawanr124@ltqa.lambdatestautomation.com
+                          email: user@example.com
                         user_agent: >-
                           Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)
                           AppleWebKit/537.36 (KHTML, like Gecko)
@@ -459,18 +459,18 @@ paths:
                         activity_name: Organization - User Role Updated
                         changes:
                           organization_role: User
-                        email: pawanr@lambdatest.com
+                        email: user@example.com
                         event: org.user.role.updated
                         event_id: 33b3a96a-9f1d-4f39-be31-ded45a4872d6
                         event_time: '2023-11-03T11:49:08Z'
                         ip: 103.90.204.46
                         metadata: null
-                        name: pawan1235
+                        name: example_user
                         organization_name: ''
                         original:
                           organization_role: Admin
                         target_identifier:
-                          email: pawanr124@ltqa.lambdatestautomation.com
+                          email: user@example.com
                         user_agent: >-
                           Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)
                           AppleWebKit/537.36 (KHTML, like Gecko)
@@ -478,17 +478,17 @@ paths:
                       - activity_description: User - Logged In
                         activity_name: User - Logged In
                         changes: null
-                        email: pawanr124@ltqa.lambdatestautomation.com
+                        email: user@example.com
                         event: user.login
                         event_id: c97da1fd-6fdb-477c-870d-6847a7566675
                         event_time: '2023-11-03T11:48:31Z'
                         ip: 103.90.204.46
                         metadata: null
-                        name: Pawan Rai
+                        name: Jane Doe
                         organization_name: ''
                         original: null
                         target_identifier:
-                          email: pawanr124@ltqa.lambdatestautomation.com
+                          email: user@example.com
                         user_agent: >-
                           Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)
                           AppleWebKit/537.36 (KHTML, like Gecko)
@@ -496,17 +496,17 @@ paths:
                       - activity_description: Invitation was accepted
                         activity_name: Organization - Invitation Accepted
                         changes: null
-                        email: pawanr124@ltqa.lambdatestautomation.com
+                        email: user@example.com
                         event: org.invitation.accepted
                         event_id: 00f1d32b-bd9e-4c1c-9824-47a31fe3ddeb
                         event_time: '2023-11-03T11:48:03Z'
                         ip: 103.90.204.46
                         metadata: null
-                        name: Pawan Rai
+                        name: Jane Doe
                         organization_name: ''
                         original: null
                         target_identifier:
-                          email: pawanr124@ltqa.lambdatestautomation.com
+                          email: user@example.com
                         user_agent: >-
                           Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)
                           AppleWebKit/537.36 (KHTML, like Gecko)
@@ -514,17 +514,17 @@ paths:
                       - activity_description: User - Logged In
                         activity_name: User - Logged In
                         changes: null
-                        email: pawanr124@ltqa.lambdatestautomation.com
+                        email: user@example.com
                         event: user.login
                         event_id: e7a71f57-9377-4716-b488-1fc3018ba2fc
                         event_time: '2023-11-03T11:48:03Z'
                         ip: 103.90.204.46
                         metadata: null
-                        name: Pawan Rai
+                        name: Jane Doe
                         organization_name: ''
                         original: null
                         target_identifier:
-                          email: pawanr124@ltqa.lambdatestautomation.com
+                          email: user@example.com
                         user_agent: >-
                           Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)
                           AppleWebKit/537.36 (KHTML, like Gecko)
@@ -532,17 +532,17 @@ paths:
                       - activity_description: Admin invited users to their organization
                         activity_name: Organization - Invitation Sent
                         changes: null
-                        email: pawanr@lambdatest.com
+                        email: user@example.com
                         event: org.invitation.sent
                         event_id: 4f764665-8aaa-472d-a840-2b5b6dbc6d57
                         event_time: '2023-11-03T11:47:18Z'
                         ip: 103.90.204.46
                         metadata: null
-                        name: pawan1235
+                        name: example_user
                         organization_name: ''
                         original: null
                         target_identifier:
-                          email: pawanr124@ltqa.lambdatestautomation.com
+                          email: user@example.com
                           role: Admin
                         user_agent: >-
                           Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)
@@ -562,13 +562,13 @@ paths:
                           product_onboarding: true
                           report: true
                           weekly: true
-                        email: pawanr@lambdatest.com
+                        email: user@example.com
                         event: user.email-preference.updated
                         event_id: 085b3823-5df2-482f-9026-0ecd7f9eb967
                         event_time: '2023-10-26T08:38:27Z'
                         ip: 143.110.182.88
                         metadata: null
-                        name: pawan1235
+                        name: example_user
                         organization_name: ''
                         original:
                           automation: true
@@ -583,7 +583,7 @@ paths:
                           report: true
                           weekly: true
                         target_identifier:
-                          email: pawanr@lambdatest.com
+                          email: user@example.com
                         user_agent: >-
                           Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)
                           AppleWebKit/537.36 (KHTML, like Gecko)
@@ -602,13 +602,13 @@ paths:
                           product_onboarding: true
                           report: true
                           weekly: true
-                        email: pawanr@lambdatest.com
+                        email: user@example.com
                         event: user.email-preference.updated
                         event_id: 7bcb8eb0-b5f6-4c38-aee1-04ab643dd8a7
                         event_time: '2023-10-26T08:38:19Z'
                         ip: 143.110.182.88
                         metadata: null
-                        name: pawan1235
+                        name: example_user
                         organization_name: ''
                         original:
                           automation: false
@@ -623,7 +623,7 @@ paths:
                           report: true
                           weekly: true
                         target_identifier:
-                          email: pawanr@lambdatest.com
+                          email: user@example.com
                         user_agent: >-
                           Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)
                           AppleWebKit/537.36 (KHTML, like Gecko)
@@ -632,18 +632,18 @@ paths:
                         activity_name: User - Email Preference Updated
                         changes:
                           marketing: false
-                        email: pawanr@lambdatest.com
+                        email: user@example.com
                         event: user.email-preference.updated
                         event_id: 3108990a-9c21-4b7c-b4f2-ca32321b8015
                         event_time: '2023-10-26T08:38:18Z'
                         ip: 143.110.182.88
                         metadata: null
-                        name: pawan1235
+                        name: example_user
                         organization_name: ''
                         original:
                           marketing: true
                         target_identifier:
-                          email: pawanr@lambdatest.com
+                          email: user@example.com
                         user_agent: >-
                           Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)
                           AppleWebKit/537.36 (KHTML, like Gecko)
@@ -717,7 +717,7 @@ paths:
                         example: false
                   email:
                     type: string
-                    example: pawanr@lambdatest.com
+                    example: user@example.com
                   event:
                     type: string
                     example: user.email-preference.updated
@@ -735,7 +735,7 @@ paths:
                     example: null
                   name:
                     type: string
-                    example: pawan1235
+                    example: example_user
                   organization_name:
                     type: string
                     example: ''
@@ -750,7 +750,7 @@ paths:
                     properties:
                       email:
                         type: string
-                        example: pawanr@lambdatest.com
+                        example: user@example.com
                   user_agent:
                     type: string
                     example: >-
@@ -762,18 +762,18 @@ paths:
                     activity_name: User - Email Preference Updated
                     changes:
                       marketing: false
-                    email: pawanr@lambdatest.com
+                    email: user@example.com
                     event: user.email-preference.updated
                     event_id: 3108990a-9c21-4b7c-b4f2-ca32321b8015
                     event_time: '2023-10-26T08:38:18Z'
                     ip: 143.110.182.88
                     metadata: null
-                    name: pawan1235
+                    name: example_user
                     organization_name: ''
                     original:
                       marketing: true
                     target_identifier:
-                      email: pawanr@lambdatest.com
+                      email: user@example.com
                     user_agent: >-
                       Mozilla/5.0(Macintosh;IntelMacOSX10_15_7)AppleWebKit/537.36(KHTML,likeGecko)Chrome/106.0.0.0Safari/537.36
         '422':

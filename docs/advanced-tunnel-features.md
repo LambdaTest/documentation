@@ -89,21 +89,21 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Leverage .lt.yaml file",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "User: salmank\nKey: 123456789abcdefghijklmnopqrstuv\nTunnelName: LambdaTest"
+        "text": "User: YOUR_USERNAME\nKey: 123456789abcdefghijklmnopqrstuv\nTunnelName: LambdaTest"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "You will add the verbose flag in your YAML file",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "User: salmank\nKey: 123456789abcdefghijklmnopqrstuv\nTunnelName: LambdaTest\nVerbose: True"
+        "text": "User: YOUR_USERNAME\nKey: 123456789abcdefghijklmnopqrstuv\nTunnelName: LambdaTest\nVerbose: True"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Using The Tunnel InfoAPIs",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "LT --user salmank@lambdatest.com --key 123456789abcdefghijklmnopqrstuv --tunnelName LambdaTest --infoAPIPort 8000"
+        "text": "LT --user user@example.com --key 123456789abcdefghijklmnopqrstuv --tunnelName LambdaTest --infoAPIPort 8000"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -206,7 +206,7 @@ Here is an example of the `.lt.yaml` file.
 <VerifiedTag value="Verified" />
 
 ```yaml
-User: salmank
+User: YOUR_USERNAME
 Key: 123456789abcdefghijklmnopqrstuv
 TunnelName: LambdaTest
 ```
@@ -218,7 +218,7 @@ Similarly, you can go ahead and pass any other variables by just specifying them
 <VerifiedTag value="Verified" />
 
 ```yaml
-User: salmank
+User: YOUR_USERNAME
 Key: 123456789abcdefghijklmnopqrstuv
 TunnelName: LambdaTest
 Verbose: True
@@ -235,7 +235,7 @@ The **MITM(Man-in-the-middle)** mode enables you to test websites using self-sig
 
 You can test such websites by leveraging the **MITM** mode. The command will look like this:
 
-`LT --user salmank@lambdatest.com --key 123456789abcdefghijklmnopqrstuv --tunnelName LambdaTest --mitm`
+`LT --user user@example.com --key 123456789abcdefghijklmnopqrstuv --tunnelName LambdaTest --mitm`
 
 Here is a screenshot of the same website that was throwing an error earlier but can now be tested by running the **MITM** mode.
 
@@ -247,7 +247,7 @@ By using the tunnel **Info APIs**, you can fetch the current status of the tunne
 <VerifiedTag value="Verified" />
 
 ```bash
-LT --user salmank@lambdatest.com --key 123456789abcdefghijklmnopqrstuv --tunnelName LambdaTest --infoAPIPort 8000
+LT --user user@example.com --key 123456789abcdefghijklmnopqrstuv --tunnelName LambdaTest --infoAPIPort 8000
 ```
 
 <img loading="lazy" src={require('../assets/images/lambda-tunnel-for-corporate-firewalls/Using-Tunnel-InfoAPIs.webp').default} alt="Advanced <BrandName /> Tunnel" width="1356" height="683" className="doc_img"/>

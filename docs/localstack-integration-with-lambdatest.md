@@ -145,7 +145,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Add the following YAML configuration to the workflow",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "name: HyperExecute\non:\n  push:\n    branches:\n      - main\njobs:\n  HE:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v2\n      - run: |\n\nwget https://downloads.lambdatest.com/hyperexecute/linux/hyperexecute\n          chmod +x hyperexecute\n          ./hyperexecute --user nevil.macwan --key ${{ secrets.HE }} \n--config he.yaml        "
+        "text": "name: HyperExecute\non:\n  push:\n    branches:\n      - main\njobs:\n  HE:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v2\n      - run: |\n\nwget https://downloads.lambdatest.com/hyperexecute/linux/hyperexecute\n          chmod +x hyperexecute\n          ./hyperexecute --user ${{ secrets.LT_USERNAME }} --key ${{ secrets.HE }} \n--config he.yaml        "
       }
     ],
     "dateModified": "2026-05-29T18:18:43+05:30"
@@ -352,7 +352,7 @@ jobs:
 
 wget https://downloads.lambdatest.com/hyperexecute/linux/hyperexecute
           chmod +x hyperexecute
-          ./hyperexecute --user nevil.macwan --key ${{ secrets.HE }} 
+          ./hyperexecute --user ${{ secrets.LT_USERNAME }} --key ${{ secrets.HE }} 
 --config he.yaml        
 ```
 
