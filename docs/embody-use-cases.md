@@ -116,17 +116,17 @@ When a lease answer includes a `viewer_url`, the agent shares it with you. It is
 
 | Use case | Machine | Example | Plan |
 | --- | --- | --- | --- |
-| [Check a change before the pull request](/support/docs/embody-check-change-real-phone/) | Real phone | 9 minutes | Free and up; the latest models need Builder |
+| [Check a change before the pull request](/support/docs/embody-check-change-real-phone/) | Real phone | 9 minutes | Starter and up; the latest models need Builder |
 | [Cover many devices at once](/support/docs/embody-many-devices/) | Real phones | A 6-minute flow on 4 phones | Builder and up |
-| [Reproduce a customer bug](/support/docs/embody-debug-device-logs/) | Real phone, exact model | 15 minutes | Free and up; the latest models need Builder |
-| [Explore an app and report what breaks](/support/docs/embody-check-change-real-phone/) | Real phone or emulator | 15 minutes on an emulator | Free and up |
+| [Reproduce a customer bug](/support/docs/embody-debug-device-logs/) | Real phone, exact model | 15 minutes | Starter and up; the latest models need Builder |
+| [Explore an app and report what breaks](/support/docs/embody-check-change-real-phone/) | Real phone or emulator | 15 minutes on an emulator | Free and up on an emulator; Starter and up on a real phone |
 | [Run the tests you already have](/support/docs/embody-build-app/) | Mac, emulator or Linux | 30 minutes on an emulator | Free and up |
 
 ## Browse
 
 ---
 
-These use cases run in cloud Chrome, with no lease, on the Free plan and up. Each links to the prompt and the setting it needs.
+Most of these use cases run in cloud Chrome, with no lease, on the Free plan and up. The two that use a real phone need Starter or higher. Each links to the prompt and the setting it needs.
 
 | Use case | Where it runs | Example | Plan |
 | --- | --- | --- | --- |
@@ -139,8 +139,8 @@ These use cases run in cloud Chrome, with no lease, on the Free plan and up. Eac
 | [Research and extract data from websites](/support/docs/embody-cloud-browser/#web-tasks-for-agents) | Cloud Chrome | 10 minutes | Free and up |
 | [Fill in and submit a form](/support/docs/embody-cloud-browser/#web-tasks-for-agents) | Cloud Chrome | 5 minutes | Free and up |
 | [Evaluate a web agent](/support/docs/embody-cloud-browser/#web-tasks-for-agents) | Cloud Chrome, one fresh browser a run | 50 runs of 3 minutes | Free and up; more parallel sessions on paid plans |
-| [Check a page in Safari on a real iPhone](/support/docs/embody-check-change-real-phone/) | Real iPhone | 9 minutes | Free and up; the latest models need Builder |
-| [Check a web flow and its mobile app together](/support/docs/embody-cloud-browser/#chrome-and-a-device-together) | Cloud Chrome and a real phone | 10 minutes | Free and up, one after the other; Starter and up side by side |
+| [Check a page in Safari on a real iPhone](/support/docs/embody-check-change-real-phone/) | Real iPhone | 9 minutes | Starter and up; the latest models need Builder |
+| [Check a web flow and its mobile app together](/support/docs/embody-cloud-browser/#chrome-and-a-device-together) | Cloud Chrome and a real phone | 10 minutes | Starter and up |
 | [Watch and record a browser session](/support/docs/embody-record-session/) | A browser on a Linux desktop or Mac lease | 10 minutes | Free and up |
 
 ## Operate
@@ -149,10 +149,10 @@ These use cases run in cloud Chrome, with no lease, on the Free plan and up. Eac
 
 | Use case | Machine | Example | Plan |
 | --- | --- | --- | --- |
-| [Do a task inside an app](/support/docs/embody-app-tasks/) | Real phone or emulator | 10 minutes on a real phone | Free and up |
+| [Do a task inside an app](/support/docs/embody-app-tasks/) | Real phone or emulator | 10 minutes on a real phone | Free and up on an emulator; Starter and up on a real phone |
 | [Store screenshots in every language](/support/docs/embody-store-screenshots/) | iOS Simulator or Android emulator | 15 minutes | Free and up |
 | [Evaluate an agent](/support/docs/embody-evaluate-agent/) | Android emulator | 100 runs of 4 minutes | Starter and up for 100 runs |
-| [Record a demo or a proof video](/support/docs/embody-record-session/) | Mac, Linux, simulator, emulator or real phone | 10 minutes on a Mac, simulator or emulator | Free and up |
+| [Record a demo or a proof video](/support/docs/embody-record-session/) | Mac, Linux, simulator, emulator or real phone | 10 minutes on a Mac, simulator or emulator | Free and up; a real phone needs Starter or higher |
 
 ## Give Each of Your Users a Device
 

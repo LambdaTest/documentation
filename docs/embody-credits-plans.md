@@ -102,14 +102,16 @@ Sticky disks and Docker layer caching work on Ubuntu and macOS runners, on paid 
 | Parallel sessions | 1 | 2 | 5 | 20 | Custom |
 | Parallel runner jobs | 1 | 5 | 30 | 100 | More than 100 |
 | Longest session | 30 minutes | 2 hours | 4 hours | 6 hours | Custom |
-| Real devices | Limited devices | Standard devices | All, latest included | All, latest included | All, plus private |
+| Real devices | Not included | Standard devices | All, latest included | All, latest included | All, plus private |
 | Macs | Older models | All, latest included | All, latest included | All, latest included | All, plus private |
 | Simulator, emulator, Linux | Yes | Yes | Yes | Yes | Yes |
 | Cloud Chrome on Linux or macOS | Yes | Yes | Yes | Yes | Yes |
 | Top-ups | No | Yes | Yes | Yes | Yes |
 | Payment | No card | Card | Card | Card | Invoice |
 
-A new account starts on the Free plan with credits included, and no card is needed to start.
+A new account starts on the Free plan with credits included, and no card is needed to start. The Free plan covers older Mac models, simulators, emulators and Linux. Real phones need a paid plan.
+
+The Free plan's 500 credits come out of the 1,000 free credits an organization gets once. If your organization starts with TestMu Embody, its next trial gets the other 500. If it has already started a KaneAI, Kane CLI, Agent Testing or Agent Assurance (Rook CLI) trial, that trial took all 1,000 and none are left for TestMu Embody.
 
 An account holds one TestMu Embody plan at a time. Top-ups cost $1 for 100 credits. Plan credits are used before top-up credits.
 
