@@ -1305,14 +1305,14 @@ test:
 <TabItem value='results-reporting' label='Results Reporting'>
 **Results Reporting**
 
-Use the [SmartUI Reporter](https://smartui-reporter.netlify.app/) to visualize and analyze test results:
+Use the SmartUI Reporter to visualize and analyze test results:
 
 1. **Export Results**: Use `--fetch-results` flag to generate JSON
    ```bash
    npx smartui capture urls.json --config config.json --fetch-results results.json
    ```
 
-2. **Upload to Reporter**: Visit [SmartUI Reporter](https://smartui-reporter.netlify.app/) and upload `results.json`
+2. **Upload to Reporter**: Visit SmartUI Reporter and upload `results.json`
 
 3. **View & Export**: Access tabular view with statistics, screenshot links, and export to PDF/CSV
 
