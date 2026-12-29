@@ -35,16 +35,15 @@ Runners use the same credits as sandboxes. There is no separate runner plan and 
 | Ubuntu ARM, 16 vCPU | 1 | $0.010 | $0.026 |
 | Ubuntu ARM, 32 vCPU | 2 | $0.020 | $0.050 |
 | macOS M4, 6 vCPU | 4 | $0.040 | No M4 runner listed |
-| macOS M6, 8 vCPU | 6 | $0.060 | No M6 runner listed |
 | macOS M6, 10 vCPU | 6.7 | $0.067 | No M6 runner listed |
 
 100 credits cost $1. GitHub list prices checked on 25 December 2026. Rates are not final until launch.
 
 - A job is charged while it runs. Time waiting in the queue is free.
 - A Linux runner's rate grows with its size: 4 vCPU costs twice the 2 vCPU rate, and so on.
-- A Mac has two rates. A Mac sandbox is 1 credit a minute. A macOS runner is 4 credits a minute on M4. An M6 runner is 6 with 8 vCPU and 6.7 with 10 vCPU.
+- A Mac has two rates. A Mac sandbox is 1 credit a minute. A macOS runner is 4 credits a minute on M4. An M6 runner, with 10 vCPU, is 6.7.
 - Paid plans can use every runner in this table.
-- The Free plan can use `embody-2vcpu-ubuntu-2404` only, for up to 10 hours of runner time. Each job on the Free plan runs for at most 30 minutes. The Free plan's 500 credits are given once.
+- The Free plan can use `embody-2vcpu-ubuntu-2404` or `embody-2vcpu-ubuntu-2604` only, for up to 10 hours of runner time. Each job on the Free plan runs for at most 30 minutes. The Free plan's 500 credits are given once.
 
 ## Jobs at the Same Time
 
@@ -63,7 +62,7 @@ Runners use the same credits as sandboxes. There is no separate runner plan and 
 | Limit | Free plan |
 | --- | --- |
 | Credits | 500, given once |
-| Runner | `embody-2vcpu-ubuntu-2404` only. Other sizes, ARM and macOS need a paid plan |
+| Runner | `embody-2vcpu-ubuntu-2404` or `embody-2vcpu-ubuntu-2604` only. Other sizes, ARM and macOS need a paid plan |
 | Runner time | 10 hours in total. That is 600 minutes, or 120 of the 500 credits at 0.2 credits a minute |
 | Longest job | 30 minutes |
 | Jobs at once | 1 |
@@ -85,7 +84,7 @@ The two limits are separate. A runner job over the limit waits in the queue and 
 | Limit | Value |
 | --- | --- |
 | Longest job | 30 minutes on the Free plan. 6 hours on paid plans. GitHub's own limit for a job on a self-hosted runner is 5 days |
-| Runner time on the Free plan | 10 hours in total, on `embody-2vcpu-ubuntu-2404` only |
+| Runner time on the Free plan | 10 hours in total, on `embody-2vcpu-ubuntu-2404` or `embody-2vcpu-ubuntu-2604` only |
 | How long a job may wait for a runner | GitHub drops a queued job after 24 hours |
 | Sticky disks in one job | 5 |
 | Unused sticky disk | Deleted after 7 days |
