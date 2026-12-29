@@ -142,7 +142,7 @@ Most often the label has a mistake or sits next to other labels such as `self-ho
 
 ### What can the Free plan run on runners?
 
-One job at a time on `embody-2vcpu-ubuntu-2404`, for up to 30 minutes a job and 10 hours of runner time in total. The Free plan comes with 500 credits, given once. Other sizes, ARM and macOS need a paid plan. See [Billing and Limits](/support/docs/embody-runner-billing/).
+One job at a time on `embody-2vcpu-ubuntu-2404` or `embody-2vcpu-ubuntu-2604`, for up to 30 minutes a job and 10 hours of runner time in total. The Free plan comes with 500 credits, given once. Other sizes, ARM and macOS need a paid plan. See [Billing and Limits](/support/docs/embody-runner-billing/).
 
 ### Are Windows runners offered?
 
