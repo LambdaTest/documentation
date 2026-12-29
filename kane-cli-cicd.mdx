@@ -33,7 +33,7 @@ These patterns apply to every CI system. The platform recipes below differ only 
 
   The suite runs as one execution, with one exit code (`0` all passed, `1` any failure, `2` invalid plan, `3` cancelled) and one sealed [evidence pack](https://www.testmuai.com/docs/kane-cli-evidence). Archive `.testmuai/evidence/*.evidence` as a CI artifact so anyone can open it in the viewer. See [Batch Runs (testrun)](https://www.testmuai.com/docs/kane-cli-testrun).
 
-- **Run the suite on the cloud grid when your runner cannot.** `kane-cli testrun run … --remote` turns the suite into one HyperExecute job. The grid supplies Chrome on a macOS runner, or a virtual Android emulator or iOS simulator for mobile `_test.md` tests, so your runner needs no Chrome, Xcode, or Android Studio. `--parallel N` spreads the tests across N grid runners. The recordings and the evidence pack come back to your checkout, just as if the suite had run on your machine.
+- **Run the suite on the cloud grid when your runner cannot.** `kane-cli testrun run … --remote` turns the suite into one HyperExecute job. The grid supplies the browser, or a virtual Android emulator or iOS simulator for mobile `_test.md` tests, so your runner needs no Chrome, Xcode, or Android Studio. `--parallel N` spreads the tests across N grid runners. The recordings and the evidence pack come back to your checkout, just as if the suite had run on your machine.
 
   ```bash
   kane-cli plugin install remote-execution
@@ -48,7 +48,7 @@ These patterns apply to every CI system. The platform recipes below differ only 
     --username "$LT_USERNAME" --access-key "$LT_ACCESS_KEY"
   ```
 
-  This requires a TestMu AI plan with HyperExecute macOS runners. Web and mobile tests must go in separate runs. Choose devices with `kane-cli devices list --target emulator|simulator --remote`, and allow a timeout of about 10 minutes. See [Remote Runs](https://www.testmuai.com/docs/kane-cli-remote-execution).
+  This requires a TestMu AI plan with HyperExecute: Linux runners for web suites, macOS runners for emulators and simulators. Web and mobile tests must go in separate runs. Choose devices with `kane-cli devices list --target emulator|simulator --remote`, and allow a timeout of about 10 minutes. See [Remote Runs](https://www.testmuai.com/docs/kane-cli-remote-execution).
 
 <Warning>
 **Chrome Requirement**

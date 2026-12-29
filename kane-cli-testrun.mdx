@@ -108,7 +108,7 @@ kane-cli testrun run --match '^tests/devices/' --parallel 2                     
 | `--remote [backend]` | Dispatch the suite to the cloud grid instead of local Chrome or local devices (default backend: `hyper`). Needs `kane-cli plugin install remote-execution`. See [Remote Runs on the Cloud Grid](https://www.testmuai.com/docs/kane-cli-remote-execution) | off |
 | `--device-name <name>` | Device for the suite's mobile members: as `kane-cli devices list` prints it locally, or a grid catalog device with `--remote` | member's `device_name:` |
 | `--os-version <version>` | OS version for the mobile members (`14`, `17.5`). Alone, it matches any device on that version | member's `os_version:` |
-| `--var-env <name>` | *(0.11.0)* The environment for every member, such as `staging`. Overrides each file's `var_env:`. See [Environments](https://www.testmuai.com/docs/kane-cli-test-data#environments) | each file's `var_env:`, then the saved default |
+| `--var-env <name>` | *(0.11.0)* The environment for every member, such as `staging`. Overrides each file's `var_env:`. See [Environments](https://www.testmuai.com/docs/kane-cli-test-data#environments) | each file's `var_env:`, then `ENVIRONMENT_ID` *(0.11.1)*, then the saved default |
 | `--geolocation <code>` | *(0.11.0)* Send every member's traffic through a country or city (`US`, `US/AL`): real devices anywhere, web members with `--remote`. See [Running from another country](https://www.testmuai.com/docs/kane-cli-remote-execution#running-from-another-country) | off |
 | `--dataset-id <id>` / `--dataset-row <_id>` | The dataset row that fills every member's `${column}` parameters. Overrides each file's `dataset:`. See [Dataset rows](https://www.testmuai.com/docs/kane-cli-variables-and-context#dataset-rows) | each file's `dataset:` |
 | `--override-start-url <url>` | Every member opens this address instead of the start URL it recorded. | none |
@@ -155,7 +155,7 @@ In a terminal, kane-cli offers to open the pack in the [evidence viewer](https:/
 
 ## Remote runs
 
-With `--remote`, the same selection runs as one **HyperExecute** job. Web suites run in Chrome on a grid macOS runner, mobile suites run on a grid emulator or simulator, and real-device suites run from a grid Linux runner on real devices in the TestMu AI cloud. Each member runs as its own headless `testmd run` on the grid, and `--parallel N` spreads the members across N grid runners. The job link, the recordings, and the evidence pack come back to your project. You need a TestMu AI plan with HyperExecute (macOS runners, or Linux runners for real-device suites) and the `remote-execution` plugin. Nothing else is needed on your machine, not even Chrome.
+With `--remote`, the same selection runs as one **HyperExecute** job. Web suites run in a grid browser, mobile suites run on a grid emulator or simulator, and real-device suites run from a grid Linux runner on real devices in the TestMu AI cloud. Each member runs as its own headless `testmd run` on the grid, and `--parallel N` spreads the members across N grid runners. The job link, the recordings, and the evidence pack come back to your project. You need a TestMu AI plan with HyperExecute (Linux runners for web and real-device suites, macOS runners for emulators and simulators) and the `remote-execution` plugin. Nothing else is needed on your machine, not even Chrome.
 
 ```bash
 kane-cli plugin install remote-execution
@@ -178,13 +178,15 @@ The exit code passes or fails the pipeline. Save `.testmuai/evidence/*.evidence`
 
 In agent mode (or whenever stdin is not a TTY), `testrun run` writes its own typed NDJSON events to stdout: `testrun_plan`, `testrun_start`, `testrun_member_start`, `testrun_member_end`, `testrun_investigations_wait`, `testrun_evidence_ingest`, `testrun_summary`, and finally `testrun_done`, which ends the stream. Stop parsing at `testrun_done`. A `--remote` run wraps that stream in `remote_*` events (`remote_start`, `remote_device`, `remote_dispatched`, `remote_error`, `remote_done`). See [Remote Runs](https://www.testmuai.com/docs/kane-cli-remote-execution#for-agents-ndjson-events). The full event schema ships with the [kane-cli agent skill](https://testmuai.com/kane-cli/agents.md).
 
+Secret values show as `***` in these events, in what `--stream-members` passes on, and in each test's log *(0.11.1)*. Files that an earlier release wrote stay as they are.
+
 ## Execution constraints
 
 A local suite that contains an emulator or simulator member must use `--parallel 1`; larger values are refused. Real-device members can run in parallel on your machine too, up to the real devices your plan allows. Isolated Chrome workers apply to desktop members only. Remote suites can run members in parallel on the grid with `--parallel N`.
 
-Adaptive healing is on by default. When a replay fails, the runner retries smaller and smaller replay windows (up to three), then re-authors the authorable steps. `--no-adaptive-heal` turns this off. The `--retry` and `--retry-count` flags are accepted but have no effect: they only print a notice. Adaptive healing handles failed replays. Steps marked replay-only keep their recordings even during healing.
+Adaptive healing is on by default for every member, and `--no-adaptive-heal` turns it off. What heals and what fails is in [When a replayed step fails](https://www.testmuai.com/docs/kane-cli-how-it-works#when-a-replayed-step-fails). The `--retry` and `--retry-count` flags are accepted but have no effect: they only print a notice. Adaptive healing handles failed replays. Steps marked replay-only keep their recordings even during healing.
 
-kane-cli decides whether to print NDJSON by looking at stdin, not stdout. For automation started from a terminal, run `kane-cli testrun run <paths> < /dev/null`. A dry run validates the plan only, not authentication or browser and device readiness. Always check the process exit code, because some failures end without a normal completion event.
+For automation, add `--agent`: `testrun run` then prints NDJSON and never waits for a key, also when it is started from a terminal. Without a terminal on stdin it does this by itself. A dry run validates the plan only, not authentication or browser and device readiness. Always check the process exit code, because some failures end without a normal completion event.
 
 ## Next steps
 

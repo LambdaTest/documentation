@@ -2,14 +2,14 @@
 canonical: "https://www.testmuai.com/docs/kane-cli-testmd"
 title: "How to Write Kane CLI Tests in Markdown"
 sidebarTitle: "Test.md"
-description: "Write browser tests as Markdown that replay from cache after the first run: no LLM cost, faster runs. Commit to git, share recordings, and run in CI."
+description: "Write browser tests as Markdown that replay from a recording after the first run, much faster and for few credits. Commit to git, share recordings, and run in CI."
 keywords: ['kane cli testmd', 'kane cli replayable tests', 'kane cli test files', 'kaneai', 'testmu ai', 'markdown tests', 'browser test automation']
-"og:description": "Write browser tests as Markdown that replay from cache after the first run: no LLM cost, faster runs. Commit to git, share recordings, and run in CI."
+"og:description": "Write browser tests as Markdown that replay from a recording after the first run, much faster and for few credits. Commit to git, share recordings, and run in CI."
 ---
 
 import { KaneCliCta } from "/snippets/KaneCliCta.mdx";
 
-`testmd` lets you write browser tests as Markdown files (`_test.md`) and commit them to your repo. On the first run, the AI agent authors each step and saves a recording. On every subsequent run, each step **replays from cache** with no LLM cost and much faster execution. Commit the test file and its recordings to git so teammates and CI can re-run the same tests without re-authoring.
+`testmd` lets you write browser tests as Markdown files (`_test.md`) and commit them to your repo. On the first run, the AI agent authors each step and saves a recording. On every subsequent run, each step **replays from its recording**, much faster and for few credits or none. See [How Authoring, Replay and Heal Work](https://www.testmuai.com/docs/kane-cli-how-it-works). Commit the test file and its recordings to git so teammates and CI can re-run the same tests without re-authoring.
 
 A `_test.md` file is a kane-cli test you can commit to git. It captures the same kind of natural-language objective you would type into `kane-cli run`, but in a structured Markdown file that:
 
@@ -61,7 +61,7 @@ Always combine `--agent` with `--headless` in CI/CD environments to avoid displa
 
 `kane-cli run` is one-shot. It runs an objective, uploads results, and exits. It is ideal for quick, one-off verifications like checking if a page loads correctly or extracting a value from a live site.
 
-`kane-cli testmd run` is for tests you want to persist. Use it when you are building a login flow smoke test, a regression suite, or any test you plan to re-run across builds. The test file lives in your repo, recordings are cached and committed alongside it, and every subsequent run replays from cache without consuming LLM credits. Teammates and CI pick up the same recordings and replay them identically.
+`kane-cli testmd run` is for tests you want to persist. Use it when you are building a login flow smoke test, a regression suite, or any test you plan to re-run across builds. The test file lives in your repo, recordings are cached and committed alongside it, and every subsequent run replays them for few credits or none. Teammates and CI pick up the same recordings and replay them identically.
 
 If you run an ad-hoc objective with `kane-cli run` and later decide you want to keep it, use the `--name` flag to save it as a `_test.md` file (see [Recording a Test from a Live Session](#recording-a-test-from-a-live-session) below).
 
@@ -240,7 +240,7 @@ This is the most important concept in `testmd`.
 
 ### Replay
 
-After the first run, each step replays from its cached recording, with no AI agent, no LLM cost, and much faster execution. An authorable step replays only when **all** of the following are true. (Steps marked replay-only always replay, so these conditions do not apply to them.)
+After the first run, each step replays from its recording, much faster and for few credits or none. [How Authoring, Replay and Heal Work](https://www.testmuai.com/docs/kane-cli-how-it-works) explains what that means for your results. An authorable step replays only when **all** of the following are true. (Steps marked replay-only always replay, so these conditions do not apply to them.)
 
 - A recording for that step exists
 - The step's prose is unchanged since the recording

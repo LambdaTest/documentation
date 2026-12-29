@@ -210,6 +210,15 @@ Verify with `kane-cli whoami`, then retry the run.
 | **What happened** | The TestMu AI controller returned a `402 Payment Required` response. Your account has no remaining credits for AI agent runs. |
 | **Action** | Purchase additional credits or upgrade your plan on the [TestMu AI billing page](https://billing.lambdatest.com/billing/plans/). Contact your account administrator if you are on a team plan. |
 
+### 570 NAVIGATION_FAILED
+
+| Field | Value |
+|-------|-------|
+| **Reason code** | `infra_error.navigation_failed` |
+| **Status** | `ERROR` |
+| **What happened** | *(0.11.1)* A page didn't load, or on an emulator or simulator the app didn't open. |
+| **Action** | Check the address, or the app build, and that this machine can reach it. Then run again. |
+
 ---
 
 ## 6xx: Blocker
@@ -322,6 +331,7 @@ The agent completed its actions but one or more assertions or checkpoints did no
 | 540 | EVENT_DISPATCH | `infra_error.event_dispatch` | Check event handler |
 | 550 | CONTROLLER_AUTH | `infra_error.controller_auth` | Run `kane-cli login` |
 | 560 | CREDITS_EXHAUSTED | `infra_error.credits_exhausted` | Purchase credits |
+| 570 | NAVIGATION_FAILED | `infra_error.navigation_failed` | Check the address or the app |
 | 610 | CAPTCHA | `blocker.captcha` | Solve manually or disable |
 | 620 | PAYWALL | `blocker.paywall` | Provide subscription |
 | 640 | BLOCKED | `blocker.blocked` | Change IP or account |

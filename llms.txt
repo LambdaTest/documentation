@@ -7,6 +7,7 @@ Kane CLI docs are served at https://www.testmuai.com/docs/ and each page is also
 ## Kane CLI: start here
 
 - [Kane CLI overview](https://www.testmuai.com/docs/kane-cli-introduction): what Kane CLI is, the three modes (interactive TUI, command line, agent mode) and what a run returns
+- [How Kane CLI Authoring, Replay and Heal Work](https://www.testmuai.com/docs/kane-cli-how-it-works): what to expect when Kane CLI writes a test for the first time, replays it, and heals it after a page change
 - [Install Kane CLI](https://www.testmuai.com/docs/kane-cli-installation): `npm install -g @testmuai/kane-cli` (Node.js 18 or higher) or `brew install LambdaTest/kane/kane-cli`; Google Chrome is required for local browser runs
 - [Quick start](https://www.testmuai.com/docs/kane-cli-quickstart): install, sign in and a first run
 - [Next.js quick start](https://www.testmuai.com/docs/kane-cli-nextjs-quickstart): a new Next.js app to a passing `testmd run`, with the test file, the timings of a first run and a replay, and the order of steps for a coding agent

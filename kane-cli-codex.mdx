@@ -162,9 +162,9 @@ Use the `AGENTS.md` block when you want the instructions committed to the reposi
 
 No. Kane CLI is a command-line tool that Codex runs as a shell command. Nothing is added to Codex's MCP configuration.
 
-**Does every run call an LLM?**
+**Does every run need the agent to work out the steps?**
 
-No. A saved test replays unchanged steps from its recording with no LLM call. A step is authored again when its text or an earlier step changed, or when the page no longer matches.
+No. A saved test replays unchanged steps from its recording, for few credits or none. A step is authored again when its text or an earlier step changed, or when the page no longer matches. See [How Authoring, Replay and Heal Work](https://www.testmuai.com/docs/kane-cli-how-it-works).
 
 **What does a run cost?**
 
