@@ -83,7 +83,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 
 TargetProcess is an integrated project management tool that offers teams with a modern, customizable, and powerful Agile approach. TargetProcess provides an intuitive visual interface for teams to manage projects with ease. Whether you are new to Agile or want to scale it across, this tool has options to manage projects based on Scrum, Kanban, SAFe, NEXUS, or any other approach. You can create custom reports, dynamic visualizations, and more in seconds. The powerful boards make it unique enabling you to plan and track progress, and can be shared to broadcast information to others. Overall TargetProcess provides users a holistic solution to help them plan, track, and steer complex work at all levels.
 
-Using <BrandName /> integration with TargetProcess, you’ll be able to log bugs over your project in TargetProcess from <BrandName /> in just a single click. You can [capture a screenshot](https://www.testmuai.com/full-page-screen-capture) of the bug, highlight the anomaly, annotate extra information, choose an assignee, provide a suitable title, and description to help relay further actions. You can do all that directly from <BrandName />.
+Using <BrandName /> integration with TargetProcess, you’ll be able to log bugs over your project in TargetProcess from <BrandName /> in just a single click. You can [capture a screenshot](https://www.testmuai.com/full-page-screen-capture) of the bug, highlight the anomaly, annotate extra information, pick the user story and team, provide a suitable title, and description to help relay further actions. You can do all that directly from <BrandName />.
 
 ## How To Integrate TargetProcess With Your <BrandName /> Account?
 ***
@@ -136,7 +136,7 @@ Kudos! You’ve successfully integrated <BrandName /> with TargetProcess. You wi
 
 ## How To Log Bug Using <BrandName /> Integration To TargetProcess?
 
-**Step 1**: Go for any of the test from the left navigation menu. For demo, we will be taking Real Time Test option.
+**Step 1**: You can log a TargetProcess bug from a Real Time test session, or from the test details page of a web or app automation test. For demo, we will be taking Real Time Test option.
 
 **Step 2**: Present a URL of the web-app you need to test in the dialog box. After that, select any configuration for browser and operating system of your choice & hit ‘Start’.
 
@@ -154,21 +154,22 @@ Kudos! You’ve successfully integrated <BrandName /> with TargetProcess. You wi
 
 >
 > **You can specify**:
-* The project you want to assign an issue.
-* The issue type whether it is a bug or a task.
-* The user story around an issue.
-* Summary and description to help relay the observation.
-* Different tags as well(comma separated).
+* The project you want to assign an issue (required).
+* The issue type whether it is a bug or a task (required).
+* The user story around an issue (required).
+* The team the issue belongs to (optional).
+* A summary (required) and a description to help relay the observation.
+* Different tags as well (comma separated).
 
 <img loading="lazy" src={require('../assets/images/testprocess-integration/target-process-13.webp').default} alt="Image" width="1920" height="930"  className="doc_img"/>
 
-> **Note**: After you click on Create Issue, you will be able to observe it being successfully marked through a single click effort. You will get prompt messages on top of your Virtual Machine indicating the progress of bug logging. After few seconds you will be notified with a prompt message Bug successfully marked indicating that the screenshot has been pushed to your TargetProcess project.
+> **Note**: After you click on Create Issue, you will be able to observe it being successfully marked through a single click effort. You will get prompt messages on top of your Virtual Machine indicating the progress of bug logging. After few seconds you will be notified with a prompt message Bug successfully marked indicating that the bug has been created in your TargetProcess project.
 
 **Step 6**: Visit your Task Board in TargetProcess and you’ll find the bug that you logged from <BrandName /> in it on the appropriate User Story that you specified while logging the bug.
 
 <img loading="lazy" src={require('../assets/images/testprocess-integration/target-process-14.webp').default} alt="Image" width="1920" height="891"  className="doc_img"/>
 
-**Step 7**: If you click on the bug, you will find all the details specified by you while logging it from <BrandName />. Along with the screenshot of the bug, test ID, environment details and a link to reproduce the issue which would open the same test environment over <BrandName />.
+**Step 7**: If you click on the bug, you will find all the details specified by you while logging it from <BrandName />. Along with a link to the screenshot of the bug, the test ID, environment details and a link to reproduce the issue which would open the same test environment over <BrandName />.
 
 <img loading="lazy" src={require('../assets/images/testprocess-integration/target-process-15.webp').default} alt="Image" width="1920" height="941"  className="doc_img"/>
 
