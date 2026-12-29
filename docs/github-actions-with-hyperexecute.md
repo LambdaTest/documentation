@@ -81,7 +81,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "To create the GitHub Actions pipeline YAML file, follow the sample command below",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "name: HyperExecute\non:\n  workflow_dispatch:\n\njobs:\n  HyperExecute:\n    runs-on: ubuntu-latest\n    timeout-minutes: 15\n    strategy:\n      fail-fast: false\n    steps:\n      - name: Checkout sources\n        uses: actions/checkout@v7\n\n      - name: Download CLI and Setting Environment Variables\n        shell: bash\n        run: |\n          curl https://downloads.lambdatest.com/hyperexecute/linux/hyperexecute -o hyperexecute\n          chmod +x hyperexecute\n      \n      - name: Executing the Job\n        shell: bash\n        env:\n          LT_USERNAME: ${{ secrets.LT_USERNAME }}\n          LT_ACCESS_KEY: ${{ secrets.LT_ACCESS_KEY }}\n        run: |\n          ./hyperexecute --download-artifacts --config yaml/autosplit_linux.yaml\n          echo \"Test completion\""
+        "text": "name: HyperExecute\non:\n  workflow_dispatch:\n\njobs:\n  HyperExecute:\n    runs-on: ubuntu-latest\n    timeout-minutes: 100\n    strategy:\n      fail-fast: false\n    steps:\n      - name: Checkout sources\n        uses: actions/checkout@v7\n\n      - name: Download CLI and Setting Environment Variables\n        shell: bash\n        run: |\n          curl https://downloads.lambdatest.com/hyperexecute/linux/hyperexecute -o hyperexecute\n          chmod +x hyperexecute\n      \n      - name: Executing the Job\n        shell: bash\n        env:\n          LT_USERNAME: ${{ secrets.LT_USERNAME }}\n          LT_ACCESS_KEY: ${{ secrets.LT_ACCESS_KEY }}\n        run: |\n          ./hyperexecute --download-artifacts --config yaml/autosplit_linux.yaml\n          echo \"Test completion\""
       }
     ],
     "dateModified": "2026-12-26T12:00:00+05:30"
@@ -138,7 +138,7 @@ on:
 jobs:
   HyperExecute:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 100  # keep above HyperExecute's globalTimeout (90 minutes by default)
     strategy:
       fail-fast: false
     steps:

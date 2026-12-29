@@ -89,7 +89,7 @@ The Assistive Keyboard Accessibility Test combines automated tab simulation with
 
 1. Navigate to the web page you want to test
 2. Open the Accessibility Devtools from your chrome devtools option
-3. Under Assistive Tests, select Keyboard Scan
+3. Under **Assisted Tests**, select Keyboard Scan
 
 <img loading="lazy" src={require('/assets/images/accessibility-testing/keyboard-scanner/keyboard-scan.png').default} alt="Keyboard Scan initiation in DevTools" className="doc_img" width="1360" height="768" />
 
@@ -116,6 +116,8 @@ The tool will automatically:
 4. Show the total count of tabbable items
 
 The results will be displayed both as : A numbered list in the tool interface and Visual highlights on the actual page elements.
+
+Entry 1 should be the page's skip link; see [how to test a skip link](https://www.testmuai.com/blog/skip-link/).
 
 **Step 4: Identify Missing Interactive Elements**
 
