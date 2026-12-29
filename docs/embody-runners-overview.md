@@ -44,10 +44,10 @@ Runners are rolling out. Labels, images, credit rates and limits can change befo
 | --- | --- | --- | --- |
 | Ubuntu x64 | 2, 4, 8, 16, 32 vCPU | 24.04, 26.04 | Available |
 | Ubuntu ARM | 2, 4, 8, 16, 32 vCPU | 24.04, 26.04 | Available |
-| macOS, Apple silicon | M4 with 6 vCPU, M6 with 8 vCPU | macOS 15, 26, 27 | Available |
+| macOS, Apple silicon | M4 with 6 vCPU, M6 with 10 vCPU | macOS 15, 26, 27 | Available |
 | Windows | Not offered |   | Keep these jobs on GitHub |
 
-**Free plan:** `embody-2vcpu-ubuntu-2404` only, up to 10 hours of runner time, 30 minutes a job, one job at a time. Paid plans can use every runner above.
+**Free plan:** `embody-2vcpu-ubuntu-2404` or `embody-2vcpu-ubuntu-2604` only, up to 10 hours of runner time, 30 minutes a job, one job at a time. Paid plans can use every runner above.
 
 ## Compared With GitHub-Hosted Runners
 

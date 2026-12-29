@@ -46,7 +46,7 @@ embody-macos-<latest|sequoia|goldengate>
 
 For Ubuntu 26.04, replace `2404` with `2604`. The price is the same.
 
-**Free plan:** only `embody-2vcpu-ubuntu-2404` is available. Every other label on this page needs a paid plan.
+**Free plan:** only `embody-2vcpu-ubuntu-2404` or `embody-2vcpu-ubuntu-2604` is available. Every other label on this page needs a paid plan.
 
 ## macOS
 
@@ -58,7 +58,7 @@ For Ubuntu 26.04, replace `2404` with `2604`. The price is the same.
 | `embody-macos-sequoia` | 15.5 | 16.3 | `macos-15` |
 | `embody-macos-goldengate` | 27 | 26.5 | `macos-27` |
 
-A macOS runner uses 4 credits a minute on M4 with 6 vCPU. An M6 runner has 8 vCPU and uses 6 credits a minute.
+A macOS runner uses 4 credits a minute on M4 with 6 vCPU. An M6 runner has 10 vCPU and uses 6.7 credits a minute.
 
 ## Examples
 
