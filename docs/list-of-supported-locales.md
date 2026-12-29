@@ -80,7 +80,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Enabling Locales and Language via Hook",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Python",
-        "text": "driver.execute_script('lambda_executor: { \n      \"action\": \"updateLanguageLocale\", \n      \"arguments\": { \n        \"language\" : \"<language-code>\" ,\n        \"locale\" : \"<locale-code>\"\n        } \n}')"
+        "text": "driver.execute_script('''lambda_executor: { \n      \"action\": \"updateLanguageLocale\", \n      \"arguments\": { \n        \"language\" : \"<language-code>\" ,\n        \"locale\" : \"<locale-code>\"\n        } \n}''')"
       }
     ],
     "dateModified": "2026-09-09T19:10:37+05:30"
@@ -173,7 +173,7 @@ Locale to be passed in the capability - locale:'FR' where FR is the locale code 
 | Latvia                 |  LV                        | 
 | Liechtenstein          |  LI                        | 
 | Lithuania              |  LT                        | 
-| Mexico                 |  ES                        | 
+| Mexico                 |  MX                        | 
 | Netherlands            |  NL                        | 
 | New Zealand            |  NZ                        | 
 | Norway                 |  NO                        | 
@@ -197,7 +197,7 @@ Locale to be passed in the capability - locale:'FR' where FR is the locale code 
 | US                     |  US                        | 
 | USA                    |  US                        | 
 | Vietnam                |  VN                        | 
-| Zimbabwe               |  ZA                        | 
+| South Africa           |  ZA                        | 
 
 ##  iOS Locales and Language Codes
 ***
@@ -303,13 +303,13 @@ To **dynamically change** the language and locale of a device during test execut
 <VerifiedTag value="Verified" />
 
 ```python
-driver.execute_script('lambda_executor: { 
+driver.execute_script('''lambda_executor: { 
       "action": "updateLanguageLocale", 
       "arguments": { 
         "language" : "<language-code>" ,
         "locale" : "<locale-code>"
         } 
-}')
+}''')
 ```
 :::info
 - **iOS**: Supported on devices running iOS 14 and above.

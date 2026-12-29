@@ -145,6 +145,8 @@ Clone the TestMu AI Playwright sample repository used in this document to follow
 npm install
 ```
 
+This installs a current Playwright version, which needs Node.js 20 or newer.
+
 3. Add the `wsEndpoint` (browser endpoint URL) to your test script.
 
 <VerifiedTag value="Verified" />
@@ -160,8 +162,8 @@ wsEndpoint: `wss://cdp.lambdatest.com/playwright?capabilities=${encodeURICompone
 <VerifiedTag value="Verified" />
 
 ```js
-set LT_USERNAME="YOUR_LAMBDATEST_USERNAME"
-set LT_ACCESS_KEY="YOUR_LAMBDATEST_ACCESS_KEY"
+set LT_USERNAME=YOUR_LAMBDATEST_USERNAME
+set LT_ACCESS_KEY=YOUR_LAMBDATEST_ACCESS_KEY
 ```
 
 **macOS/Linux**
@@ -176,7 +178,7 @@ export LT_ACCESS_KEY="YOUR_LAMBDATEST_ACCESS_KEY"
 ## Run Your First Test
 ***
 
-This section builds a single Playwright script that connects to the TestMu AI grid and runs one test. Start with the connection snippet, then use the full script that searches Bing and reports its status.
+This section builds a single Playwright script that connects to the TestMu AI grid and runs one test. Start with the connection snippet, then use the full script that searches DuckDuckGo and reports its status.
 
 :::note
 Prefer not to edit your test scripts? Run your existing Playwright suite on the grid with **no code changes** using the SDK. See [Run Tests With the SDK](#run-tests-with-the-sdk).
@@ -208,7 +210,7 @@ Prefer not to edit your test scripts? Run your existing Playwright suite on the 
   })
 ```
 
-After the connection is in place, you can run your first Playwright test on TestMu AI. The full test script below searches the term `TestMu AI` on DuckDuckGo and marks the session as passed or failed based on the page title.
+After the connection is in place, you can run your first Playwright test on TestMu AI. The full test script below searches the term `TestMu AI` on DuckDuckGo and marks the session as passed or failed based on the page title. Save it as `playwright-single.js` in the `playwright-test-js` folder.
 
 <VerifiedTag value="Verified" />
 
@@ -259,12 +261,12 @@ const { expect } = require('@playwright/test');
 
 ```
 
-2. Run the test with the command below.
+2. Run the test with the command below. To run the test files that come with the sample instead, use `npm run test`.
 
 <VerifiedTag value="Verified" />
 
 ```bash
-npm run test
+node playwright-single.js
 ```
 
 ## Run Tests in Parallel
@@ -376,7 +378,7 @@ If you would rather not edit your scripts to connect to the grid, run your exist
 <VerifiedTag value="Verified" />
 
 ```bash
-npm install @lambdatest/playwright-node-sdk
+npm install --save-dev @lambdatest/playwright-node-sdk
 ```
 
 **2. Generate the config file,** then set your credentials, platforms, and run settings in it:
@@ -456,7 +458,7 @@ platforms:
 npx playwright-node-sdk playwright test
 ```
 
-When you run this, the SDK reads `lambdatest.yml`, starts the TestMu AI Tunnel if enabled, generates a temporary Playwright config that connects to the grid, runs your tests, and reports results (video, screenshots, network, and console logs) to your Dashboard.
+When you run this, the SDK reads `lambdatest.yml`, starts the TestMu AI Tunnel if enabled, generates a temporary Playwright config that connects to the grid, runs your tests, and reports results to your Dashboard: a video and a screenshot of each command by default in the sample file, plus network and console logs when you set `network` and `console` to `true`.
 
 ### Override Your Playwright Config
 
@@ -471,7 +473,7 @@ playwrightConfigOptions:
   testDir: './tests'
 ```
 
-- **testMatch** and **testIgnore** are glob patterns that include or exclude specific test files:
+- **testMatch** and **testIgnore** are patterns (glob patterns or regular expressions) that include or exclude specific test files:
 
 <VerifiedTag value="Verified" />
 
@@ -557,7 +559,7 @@ Define your target browsers and operating systems in `lambdatest.yml`. For the f
 To run your Playwright BDD tests against locally hosted or firewalled pages, enable the tunnel under a `tunnelSettings` block in your `lambdatest.yml`:
 
 ```yaml title="lambdatest.yml"
-tunnelSettings:
+tunnel_settings:
   tunnel: true
   # autostart: true
   tunnelName: "tunnel-name"

@@ -77,7 +77,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 
 ***
 
-This documentation will guide you through the steps to delete your <BrandName /> account.
+You can ask to delete your <BrandName /> account from **Account Settings**. On a free plan you confirm by email. On a paid plan you cancel the subscription first. Deletion cannot be undone.
 
 
 ## Deleting Freemium Account
@@ -131,7 +131,7 @@ As an admin, you can remove the members from an organization.
 
 <img loading="lazy" src={require('../assets/images/delete-lambdatest-account/dashboard.webp').default} alt="Profile" width="1360" height="603" className="doc_img"/>
 
-**Step 2**: From the dropdown, click on **Account Settings**.
+**Step 2**: From the dropdown, click on **Organization Settings**.
 
 <img loading="lazy" src={require('../assets/images/delete-lambdatest-account/org-settings.webp').default} alt="manage team" width="1366" height="597" className="doc_img"/>
 

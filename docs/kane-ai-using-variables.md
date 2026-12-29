@@ -118,12 +118,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
   }) }}
 />
 
-Variables are placeholders that store values, which can be reused across different parts of a test case. In automation, using variables helps make the tests more flexible, reusable, and maintainable. Instead of hardcoding values in test steps, you can define variables, assign them values, and reference them throughout your tests. This reduces redundancy and makes the tests easier to modify, especially when dealing with frequently changing parameters like URLs, credentials, or device configurations. Variables can be accessed directly from https://kaneai.lambdatest.com/variables.
-
-Using variables enables you to:
-- Avoid repetitive entries in test cases.
-- Get values from within the application under test & store it in variable to validate the accuracy of data.
-- Increase the reusability and adaptability of test scripts, especially useful for parameters that might change frequently, such as URLs, credentials, or environmental settings.
+Store a value once as a variable, such as a URL or a username, and use it in any KaneAI step as `{{name}}`. When the value changes, you change it in one place. A variable can be local to one test, global across your organization, or tied to an environment such as staging. See all of them on the [Variables page](https://www.testmuai.com/login/?redirectTo=https://kaneai.lambdatest.com/variables).
 
 ## Types of variables
 - **String Variables**: Store simple text values. They can be used for things like usernames, or any textual data. String variables can be created via KaneAI or manually within the session.
@@ -146,7 +141,7 @@ Environment variables are variables that are typically set for a specific enviro
 For passwords, tokens, and other sensitive values that differ by environment, use [environment secrets](/support/docs/kane-ai-secrets/#environment-secrets) instead. They switch with the environment in the same way, but their values are encrypted and masked.
 
 ## How to create & edit variables
-Variables can be created using the following three methods:
+Variables can be created in the following ways:
 
 ### Using Slash "/" Command in authoring session
 You can define variables directly by using the `/` command in the step input and select "Add a variable" option. You are allowed to create _global_ and _environment_ variables using this approach and define their values. 
@@ -217,9 +212,6 @@ Variable usage can be done using the `{{` prefix to list all existing variables 
 
 ```bash
 Enter {{username}} in user input field
-
-<VerifiedTag value="Verified" />
-
 ```
 This will input the value of the username variable in the user input field.
 
@@ -237,9 +229,6 @@ JSON variables are generated from the response of an API used via the slash comm
 
 ```bash
 assert {{api_variable.response.email}} is 'john.doe@example.com'
-
-<VerifiedTag value="Verified" />
-
 ```
 Here is a video to further explain the JSON variables usage:
 <video class="right-side" width="100%" controls id="vid">
@@ -349,7 +338,8 @@ curl --location 'https://test-manager-api.lambdatest.com/api/atm/v1/hyperexecute
 --data '{
     "test_run_id": "<YOUR_TEST_RUN_ID>",
     "concurrency": 1,
-    "environment_id": <Environment_ID> #Optional
+    "environment_id": <Environment_ID>
+}'
 ```
 
 This will run the test case in the environment associated with the specified environment Id.

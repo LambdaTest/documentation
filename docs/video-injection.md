@@ -109,7 +109,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 1,
           "name": "Step 1: Upload video to TestMu AI",
-          "text": "You can use the following curl command to upload any video of your choice to the TestMu AI cloud. Please note that we support only MP4 format is only supported and the video can be 50 MB or less. {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" -X POST \"https://api.lambdatest.com/mfs/v1.0/media/upload\" -F \"media_file=@\"/Users/macuser/Downloads/video.mp4\"\" -F \"type=\"video\"\" -F \"custom_id=\"SampleVideo\"\"} Response of above cURL will be a JSON object containing the media_url of the format - lt://MEDIA123456789123456789 as shown below.",
+          "text": "You can use the following curl command to upload any video of your choice to the TestMu AI cloud. Please note that we support only MP4 format is only supported and the video can be 50 MB or less. {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" -X POST \"https://api.lambdatest.com/mfs/v1.0/media/upload\" -F \"media_file=@/Users/macuser/Downloads/video.mp4\" -F \"type=video\" -F \"custom_id=SampleVideo\"} Response of above cURL will be a JSON object containing the media_url of the format - lt://MEDIA123456789123456789 as shown below.",
           "url": "https://www.testmuai.com/support/docs/video-injection/#step-1-upload-video-to-testmu-ai"
         },
         {
@@ -148,7 +148,7 @@ This tool is ideal for testing features such as:
 - In-app video recording features
 
 ## How It Works
-<BrandName /> utilizes **Sensor Instrumentation** to integrate with various mobile sensors, including the camera. When you enable Video Injection for a session, <BrandName /> injects its camera code module into your app through Sensor Instrumentation. This module then mocks or overrides the iOS SDK used in your app.
+<BrandName /> utilizes **Sensor Instrumentation** to integrate with various mobile sensors, including the camera. When you enable Video Injection for a session, <BrandName /> injects its camera code module into your app through Sensor Instrumentation. This module then mocks or overrides the camera functions your app uses.
 
 ## Video Injection in App Automation
 
@@ -162,7 +162,7 @@ You can use the following curl command to upload any video of your choice to the
 
 <div className="lambdatest__codeblock">
 <CodeBlock className="language-bash">
-{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://api.lambdatest.com/mfs/v1.0/media/upload" -F "media_file=@"/Users/macuser/Downloads/video.mp4"" -F "type="video"" -F "custom_id="SampleVideo""`}
+{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://api.lambdatest.com/mfs/v1.0/media/upload" -F "media_file=@/Users/macuser/Downloads/video.mp4" -F "type=video" -F "custom_id=SampleVideo"`}
 </CodeBlock>
 </div>
 
@@ -200,12 +200,12 @@ You can use the appium capability to turn the video injection on in your applica
 </TabItem>
 
 
-<TabItem value="JavaScript" label="JavaScript" default>
+<TabItem value="java" label="Java" default>
 
   <VerifiedTag value="Verified" />
 
   <div className="lambdatest__codeblock">
-  <CodeBlock className="language-javascript">
+  <CodeBlock className="language-java">
   {`DesiredCapabilities desiredCapabilities = new DesiredCapabilities();
 desiredCapabilities.setCapability("enableVideoInjection", "true");`}
   </CodeBlock>
@@ -237,7 +237,7 @@ Refer to the code snippets given below to upload the video with the action `Vide
 
   <div className="lambdatest__codeblock">
   <CodeBlock className="language-javascript">
-  {`driver.execute_script("lambda-video-injection=media_url") //Add media_url here`}
+  {`await driver.executeScript("lambda-video-injection=media_url"); // Add media_url here`}
   </CodeBlock>
   </div>
 </TabItem>

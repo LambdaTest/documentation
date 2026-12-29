@@ -11,7 +11,7 @@ keywords:
   - automation
   - testing
 slug: /playwright-sdk/
-canonical: https://www.testmuai.com/support/docs//playwright-sdk/
+canonical: https://www.testmuai.com/support/docs/playwright-sdk/
 ---
 
 import Tabs from '@theme/Tabs';
@@ -130,14 +130,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Running Your Tests",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "npx playwright-node-sdk playwright test --config Optional path-of-config.yml"
+        "text": "npx playwright-node-sdk playwright test\n\n# with a settings file at another path\nnpx playwright-node-sdk playwright test --config path/to/lambdatest.yml"
       }
     ],
     "dateModified": "2026-09-10T15:46:57+05:30"
   }) }}
 />
 
-This document guides you through setting up and using the <BrandName /> Playwright-Node.js SDK to run your Playwright tests on the <BrandName /> platform.
+To run an existing Playwright project on <BrandName /> without changing the tests, install `@lambdatest/playwright-node-sdk`, describe your browsers in `lambdatest.yml`, and run `npx playwright-node-sdk playwright test`.
 
 ## Overview
 The <BrandName /> Playwright Node SDK is a command-line interface (CLI) tool designed to streamline the process of running your existing Playwright tests on the <BrandName /> cloud grid. It eliminates the need for code modifications and provides a simple, configuration-driven approach to test execution.
@@ -149,7 +149,7 @@ Key benefits include:
 *   **Centralized Capabilities**: Define and manage all your test environments, including browser, platform, and resolution combinations, in a single, easy-to-read YAML file.
 *   **Local & Private Testing**: Seamlessly test internal, pre-production, or locally hosted websites using the <BrandName /> Tunnel, which can be managed automatically by the SDK.
 *   **CI/CD Integration**: The command-line nature of the SDK makes it trivial to integrate into any CI/CD pipeline (like Jenkins, GitHub Actions, CircleCI, etc.) for continuous testing.
-*   **Rich Test Artifacts**: All test runs are automatically reported to your <BrandName /> Dashboard, complete with video recordings, step-by-step screenshots, browser logs, and network logs for easy debugging.
+*   **Rich Test Artifacts**: All test runs are automatically reported to your <BrandName /> Dashboard, with the video, the command log and a screenshot for each command when you use the sample settings below. Set `console` and `network` to `true` to add browser and network logs.
 
 ## Prerequisites
 
@@ -167,7 +167,7 @@ To get started, install the SDK as a development dependency within your project'
 <VerifiedTag value="Verified" />
 
 ```bash
-npm install @lambdatest/playwright-node-sdk
+npm install --save-dev @lambdatest/playwright-node-sdk
 ```
 
 ## Sample Project
@@ -295,7 +295,7 @@ The `playwrightConfigOptions` section provides a powerful mechanism to override 
       testDir: './tests'
     ```
 
-*   **testMatch** and **testIgnore**: Defines glob patterns to include or exclude specific test files from the run.
+*   **testMatch** and **testIgnore**: Defines patterns (glob patterns or regular expressions) to include or exclude specific test files from the run.
 
     <VerifiedTag value="Verified" />
 
@@ -344,7 +344,10 @@ To execute your tests on the <BrandName /> platform, you will use the `playwrigh
 <VerifiedTag value="Verified" />
 
 ```bash
-npx playwright-node-sdk playwright test --config Optional path-of-config.yml
+npx playwright-node-sdk playwright test
+
+# with a settings file at another path
+npx playwright-node-sdk playwright test --config path/to/lambdatest.yml
 ```
 
 ### Execution Workflow

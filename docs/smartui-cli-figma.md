@@ -121,7 +121,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "name": "Step 3: Configure your Project Token and Figma Token",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "set PROJECT_TOKEN=\"123456#1234abcd-****-****-****-************\""
+        "text": "set PROJECT_TOKEN=123456#1234abcd-****-****-****-************"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -163,7 +163,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "name": "Step 4: Configure your TestMu AI Credentials",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "set LT_USERNAME=\"YOUR_USERNAME\""
+        "text": "set LT_USERNAME=YOUR_USERNAME"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -344,7 +344,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
   ]) }}
 />
 
-Welcome to the <BrandName /> SmartUI Figma CLI documentation!
+SmartUI Figma CLI compares each new version of a Figma design with the approved one and shows what changed.
 
 With SmartUI Figma CLI, you can seamlessly perform visual regression testing of your Figma designs on SmartUI using your command line, identifying Visual UI Regression bugs effortlessly. This guide will walk you through the process of running successful Figma Visual tests using SmartUI CLI.
 
@@ -428,6 +428,8 @@ Once, the `designs` file will be created, you will be seeing the sample pre-fill
 
 <VerifiedTag value="Verified" />
 
+The notes after `//` explain each value. Delete them before you use the file, because the CLI reads plain JSON.
+
 ```json title="/smartui-cli-figma-project/designs.json"
 {
     "depth":2, //Optional. 2 renders top-level frames; leaving it out renders every layer and uses more Figma API quota
@@ -465,7 +467,7 @@ export PROJECT_TOKEN="123456#1234abcd-****-****-****-************"
 <TabItem value='Windows' label='Windows - CMD'>
 
 ```bash
-set PROJECT_TOKEN="123456#1234abcd-****-****-****-************"
+set PROJECT_TOKEN=123456#1234abcd-****-****-****-************
 ```
 
 </TabItem>
@@ -521,7 +523,7 @@ export LT_USERNAME="YOUR_USERNAME"
 <TabItem value="Windows-2" label='Windows - CMD'>
 
 ```bash
-set LT_USERNAME="YOUR_USERNAME"
+set LT_USERNAME=YOUR_USERNAME
 ```
 
 </TabItem>
@@ -548,7 +550,7 @@ Please read the following table for more information about the configuration fil
 
 ### **Step 5:** Uploading the Figma files on SmartUI Cloud using CLI
 
-You can now execute tests for `Visual Testing for Figma objects` using the following options:.
+You can now execute tests for `Visual Testing for Figma objects` using the following options:
 
 <VerifiedTag value="Verified" />
 

@@ -83,7 +83,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
     "dateModified": "2026-06-09T15:09:24+05:30"
   }) }}
 />
-The Upload and Download Files feature allows you to manage files directly within remote testing environments. This functionality enhances the testing process by allowing seamless file transfers between local and remote environments across desktop and mobile platforms.
+During a real-time browser session you can upload a file from your computer to the test machine or device, and download files that your site creates. For mobile app sessions on real devices, see [upload files and media](/support/docs/upload-files-media/).
 
 ## Key Benefits
 
@@ -182,7 +182,7 @@ The Upload and Download Files feature allows you to manage files directly within
 <TabItem value="ios" label="iOS" default>
 
 - **Supported Versions :** iOS 13 and above.
-- **Upcoming Support :** iOS 18 support is planned for a future release.
+
 - **Upload Location :** Files can be accessed from the "Downloads" section in the Files app.
 
 ### Browser-Specific Download Locations:
