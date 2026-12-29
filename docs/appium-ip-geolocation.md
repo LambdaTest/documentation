@@ -99,9 +99,9 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 # IP Geolocation 
 <RealDeviceTag value="Real Device" /> <VirtualDeviceTag value="Virtual Device" />
 
-<BrandName />'s IP Geolocation feature empowers users to test their websites and mobile applications from various geographical locations worldwide. This feature enables users to simulate traffic originating from different countries and regions, allowing for comprehensive testing of platform functionalities across diverse global markets.
+To run an Appium test from another country, set the `geoLocation` capability to a code from the [list below](#supported-ip-geolocations), for example `"geoLocation": "FR"`. The device's internet traffic then comes from that place, so you can check local prices, languages and blocked content.
 
-By the end of this document, you'll learn how to use this feature in both manual and automation tests. Additionally, this document will provide a list of all supported IP geolocations on <BrandName />.
+This changes the IP address only. To change GPS coordinates, use the `location` capability in the [Appium capabilities list](/support/docs/desired-capabilities-in-appium/#real-user-conditions). For manual sessions, see IP geolocation for [apps](/support/docs/ip-geolocation-on-real-devices-app/) and [browsers](/support/docs/ip-geolocation-on-real-devices-browser/).
 
 :::note
 IP geolocation is provided by third-party geo vendors, and the availability of geolocation country code/IP may vary based on IP database updates, coverage, and other vendor-specific factors. For geolocation IP verification, you can use a trusted third-party service such as [MaxMind](https://www.maxmind.com/en/locate-my-ip-address).
@@ -109,7 +109,7 @@ IP geolocation is provided by third-party geo vendors, and the availability of g
 
 ## Support for Automation on Real Devices
 
-To harness the **IP Geolocation** feature in your automated tests, employ the `geoLocation` capability along with a two-letter country code from the list of supported countries provided below. This capability enables you to modify the device's geolocation to the specified location. If this capability is not added, the device will automatically update its geolocation based on its physical location.
+Add the `geoLocation` capability with a code from the list of supported locations below. Countries use two letters (`FR`); many cities and regions use a longer code (`US/NYC`). This capability enables you to modify the device's geolocation to the specified location. If this capability is not added, the device will automatically update its geolocation based on its physical location.
 
 **Java Example:** 
 
@@ -121,6 +121,8 @@ DesiredCapabilities capabilities = new DesiredCapabilities();
 capabilities.setCapability("geoLocation", "FR");
 // Add other capabilities as needed
 ```
+
+With Selenium 4.9 or later, put it in an `LT:Options` map. See [Selenium 4 capabilities](/support/docs/selenium-automation-capabilities/#selenium-4-capabilities-and-above).
 
 ## Supported IP Geolocations
 
@@ -151,7 +153,7 @@ Below is the list of supported countries along with their respective country cod
 | Bosnia and Herzegovina            | BA       |
 | Boston, Massachusetts (US)        | US/BO    |
 | Brazil                            | BR       |
-| British Colombia (Canada)         | CA/BC    |
+| British Columbia (Canada)         | CA/BC    |
 | Brunswick, Maine (US)             | US/BWK   |
 | Buffalo, New York (US)            | US/BU    |
 | Bulgaria                          | BG       |
@@ -236,7 +238,7 @@ Below is the list of supported countries along with their respective country cod
 | Monticello, Illinois (US)         | US/MO    |
 | Morocco                           | MA       |
 | Nebraska (US)                     | US/NB    |
-| New Hamisphere (US)               | US/NH   |
+| New Hampshire (US)               | US/NH   |
 | New Jersey, New Jersey            | X4       |
 | New Orleans, Louisiana (US)       | US/NO    |
 | New York City, New York (US)      | US/NYC   |
