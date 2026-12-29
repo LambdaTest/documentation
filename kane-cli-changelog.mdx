@@ -24,7 +24,7 @@ Dates are GitHub release dates in UTC. The [repository CHANGELOG.md](https://git
 - [Heal is stricter](https://www.testmuai.com/docs/kane-cli-how-it-works#when-a-replayed-step-fails). A check on a value you wrote that is false now fails the test instead of being repaired, and a repair that would test something else is refused. A test that used to pass can now fail.
 - When the app is down, answers with a server error or shows an unexpected sign-in page, a saved test stops and says so.
 - `Result.md` says what a repair changed.
-- A saved test takes its environment from `ENVIRONMENT_ID` when a cloud job sets it.
+- A saved test takes its `${name}` values from the first row of its [default dataset](https://www.testmuai.com/docs/kane-cli-test-data#datasets), and its environment from `ENVIRONMENT_ID` when a cloud job sets it.
 - An [exploration](https://www.testmuai.com/docs/kane-cli-exploration#a-run-that-tried-nothing) that couldn't try anything now fails with exit `1`. Cloud browsers accept untrusted certificates by default: pass `--no-ignore-cert-errors` to check them.
 - Secret values are masked in `testrun run` events and logs, and a page that fails to load is no longer reported as opened.
 - Steps that only drag, hover, upload a file or long-press, and text to type that reads like a check, no longer fail a first run by mistake.

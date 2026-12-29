@@ -223,7 +223,7 @@ Each path you pass must be a `_test.md` file. To select a directory of tests, us
 | `--remote [backend]` | Dispatch the suite to the cloud grid instead of local Chrome or local devices (default backend: `hyper`). Needs `kane-cli plugin install remote-execution`. See [Remote Runs](https://www.testmuai.com/docs/kane-cli-remote-execution) | Off |
 | `--device-name <name>` | Device for the suite's mobile members: as `kane-cli devices list` prints it locally, or a grid catalog device with `--remote` | Member's `device_name:` |
 | `--os-version <version>` | OS version for the mobile members (`14`, `17.5`). On its own, it matches any device on that version | Member's `os_version:` |
-| `--dataset-id <id>` / `--dataset-row <_id>` | The dataset row that fills every member's `${column}` parameters. Overrides each file's `dataset:` | Each file's `dataset:` |
+| `--dataset-id <id>` / `--dataset-row <_id>` | The dataset row that fills every member's `${column}` parameters. Overrides each file's `dataset:` | Each file's `dataset:`, then each test's default dataset *(0.11.1)* |
 | `--var-env <name>` | *(0.11.0)* The environment for every member. See [Environments](https://www.testmuai.com/docs/kane-cli-test-data#environments) | Each file's `var_env:`, then `ENVIRONMENT_ID` *(0.11.1)*, then the saved default |
 | `--geolocation <code>` | *(0.11.0)* Send traffic through a country or city: real devices anywhere, web members with `--remote`. See [Running from another country](https://www.testmuai.com/docs/kane-cli-remote-execution#running-from-another-country) | Off |
 | `--override-start-url <url>` | Every member opens this address instead of the start URL it recorded | None |

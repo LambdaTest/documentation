@@ -218,7 +218,7 @@ kane-cli run "Open https://example.com/login, type \${username} into Username an
 - In a `_test.md` file, `dataset:` names the dataset and row, never the values. The flags override it, and `--dataset-row` alone picks another row of the file's own dataset.
 - Dataset values are plain text, so never put a password in a dataset.
 - In a shell, write `\${column}` or use single quotes. Otherwise the shell replaces it first.
-- From 0.11.0, `${name}` can also take its value from the test's own `parameters:`, with no dataset. See [Parameters and datasets](https://www.testmuai.com/docs/kane-cli-test-data#parameters-and-datasets).
+- From 0.11.0, `${name}` can also take its value from the test's own `parameters:`, with no dataset. From 0.11.1, a test that is saved in Test Manager uses the first row of its default dataset when you name no other. See [Parameters and datasets](https://www.testmuai.com/docs/kane-cli-test-data#parameters-and-datasets).
 
 ### Variables declared by `kane-cli design tests`
 
