@@ -105,7 +105,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 2,
           "name": "Step 2: Reference a Smart Variable",
-          "text": "In the \"Write a Step\" field type {{ to trigger the variable overlay. This will display a list of all available variables, including smart variables labeled with \"Smart\". For example, to use the current date in a test step: Use {{ syntax to get the list of smart variables listed and type to search and filter them out then select the desired one.",
+          "text": "In the step input, type {{ and start typing the variable name. For example, select current_date to insert {{smart.current_date}}.",
           "url": "https://www.testmuai.com/support/docs/kane-ai-smart-variables/#step-2-reference-a-smart-variable"
         },
         {
@@ -133,12 +133,12 @@ They cover categories such as date & time, system information, location, connect
 
 :::note
  Smart variables are predefined and cannot be created or deleted by users. They are accessible in test steps, modules, and test cases.
- When typing `{{` in the Web/App Agent, an overlay displays all available variables, including regular, secret, and smart variables, with smart variables labeled as "Smart" and accompanied by descriptions.
+ Type `{{` in the step input to see variable suggestions.
 :::
 
-Smart Variables are listed under the variables section within an authoring session.
+In an authoring session, select **Variables** in the toolbar. In **Variables & secrets**, open **Smart Variables** to see each key and its description.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/features/smart-variables/smart-variables-list.png').default} alt="Smart Variables listed in the variables section of a KaneAI authoring session" className="doc_img"/> 
+<img loading="lazy" src={require('../assets/images/kane-ai/test-factory/smart.jpg').default} alt="Smart Variables tab in Variables & secrets with the current_date key and its format" className="doc_img"/>
 
 ## How to Use Smart Variables in Your Tests?
 
@@ -150,11 +150,11 @@ Enter the Authoring or Editing mode for a KaneAI test case
 
 ### Step 2: Reference a Smart Variable
 
-In the "Write a Step" field type `{{` to trigger the variable overlay. This will display a list of all available variables, including smart variables labeled with "Smart".
+In the step input, type `{{` and start typing the variable name to filter the suggestions.
 
 For example, to use the current date in a test step:
 
-Use `{{` syntax to get the list of smart variables listed and type to search and filter them out then select the desired one.
+Type `{{current_date` and select **current_date**. KaneAI inserts `{{smart.current_date}}`.
 
 <VerifiedTag value="Verified" />
 
@@ -162,7 +162,7 @@ Use `{{` syntax to get the list of smart variables listed and type to search and
 Enter the value of {{smart.current_date}} in the date field
 ```
 
-<img loading="lazy" src={require('../assets/images/kane-ai/features/smart-variables/smart-variables-fetching.png').default} alt="Smart variables list shown while typing a KaneAI test step" className="doc_img"/> 
+<img loading="lazy" src={require('../assets/images/kane-ai/test-factory/smartinput.jpg').default} alt="Typing two opening braces and current_date filters the step suggestions" className="doc_img"/>
 
 ### Step 3: Select a Smart Variable
 

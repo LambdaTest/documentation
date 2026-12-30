@@ -91,14 +91,14 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
           "@type": "HowToStep",
           "position": 1,
           "name": "Step 1: Navigate to the Projects Page",
-          "text": "Log in to Test Manager. Navigate to the Projects page and select the desired project. Proceed to the Test Cases section.",
+          "text": "In the AI Test Factory sidebar, select Projects and open the project that contains your KaneAI test cases.",
           "url": "https://www.testmuai.com/support/docs/kaneai-hyperexecute-test-run-execution/#step-1-navigate-to-the-projects-page"
         },
         {
           "@type": "HowToStep",
           "position": 2,
           "name": "Step 2: Create a Test Run",
-          "text": "Go to the Test Run section within the project. Click on Create Test Run. Provide the following details: Name : e.g., Demo Test Run 123. Description : A brief overview of the run. Tags : Any label to differentiate your test run. Type : Choose KaneAI Generated Test Cases.",
+          "text": "Under Test Manager, open Test runs and select Create Test Run. Enter a Test run name and select KaneAI Generated under Type. Tags and a description are optional.",
           "url": "https://www.testmuai.com/support/docs/kaneai-hyperexecute-test-run-execution/#step-2-create-a-test-run"
         },
         {
@@ -135,22 +135,20 @@ This documentation outlines the steps to create a test run for KaneAI generated 
 
 ## Step-by-Step Guide
 ### Step 1: Navigate to the Projects Page
-- Log in to Test Manager. Navigate to the Projects page and select the desired project.
-- Proceed to the Test Cases section.
+- In the AI Test Factory sidebar, select **Projects**.
+- Open the project that contains your KaneAI test cases.
 
 ### Step 2: Create a Test Run
-- Go to the Test Run section within the project.
-- Click on Create Test Run.
-- Provide the following details:
-    - **Name :** e.g., Demo Test Run 123.
-    - **Description :** A brief overview of the run.
-    - **Tags :** Any label to differentiate your test run.
-    - **Type :** Choose KaneAI Generated Test Cases.
+- Under **Test Manager**, select **Test runs**.
+- Select **Create Test Run**.
+- Enter a **Test run name**, such as **Checkout regression**.
+- Under **Type**, select **KaneAI Generated**.
+- Optionally, add tags under **Tag(s)** or select **Add description** to describe the run.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/test-manager/test-plan-execute-hyperexecute/create-test-run.webp').default} alt="Create Test Run panel with name, description, tags, and type fields" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/test-manager/ai-test-factory/kane-run.jpg').default} alt="Create Test Run drawer with KaneAI Generated selected under Type" className="doc_img"/>
 
 :::tip
-To skip Step 3, select KaneAI test cases in the **Test Cases** tab and click **Create Test Run** there. The test run opens with them already added. See [Create a Test Run From the Test Case List](/support/docs/test-run-creation-and-management/#create-a-test-run-from-the-test-case-list).
+To skip Step 3, select KaneAI test cases in **Test cases** and click **Create Test Run** there. The test run opens with them already added. See [Create a Test Run From the Test Case List](/support/docs/test-run-creation-and-management/#create-a-test-run-from-the-test-case-list).
 :::
 
 ### Step 3: Select and Add Test Cases

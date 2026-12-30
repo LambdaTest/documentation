@@ -88,7 +88,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
           "@type": "HowToStep",
           "position": 1,
           "name": "Step 1: Open the Migration Tool",
-          "text": "Log in to your TestMu AI account. Navigate to Test Manager Projects from the left sidebar. Click the Import data option on the Project Listing page. Select qTest as the migration source from the Import from dropdown.",
+          "text": "Log in to your TestMu AI account. In AI Test Factory, select Projects. Open the arrow next to Create project and select Import data. Select qTest as the migration source from the Import from dropdown.",
           "url": "https://www.testmuai.com/support/docs/one-click-migration-from-qtest/#step-1-open-the-migration-tool"
         },
         {
@@ -116,7 +116,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
           "@type": "HowToStep",
           "position": 5,
           "name": "Step 5: Review the Results",
-          "text": "Migrated projects appear on the Projects listing page in Test Manager, tagged \"qTest Migrated\". Navigate to Test Cases in any migrated project. Verify that test cases, folder structure, steps, custom fields, attachments, and linked issues are imported correctly.",
+          "text": "Migrated projects appear on the Projects listing page in Test Manager, tagged \"qTest Migrated\". In a migrated project, select Test cases under Test Manager. Verify that test cases, folder structure, steps, custom fields, attachments, and linked issues are imported correctly.",
           "url": "https://www.testmuai.com/support/docs/one-click-migration-from-qtest/#step-5-review-the-results"
         }
       ]
@@ -171,11 +171,11 @@ To migrate linked Jira requirements, the corresponding Jira instance must be int
 
 ### Step 1: Open the Migration Tool
 1. Log in to your <BrandName /> account.
-2. Navigate to Test Manager Projects from the left sidebar.
-3. Click the **Import data** option on the Project Listing page.
-4. Select **qTest** as the migration source from the Import from dropdown.
+2. In the AI Test Factory sidebar, select **Projects**.
+3. Open the arrow next to **Create project** and select **Import data**.
+4. Under **Import from**, select **qTest**.
 
-<img loading="lazy" src={require('../assets/images/xray-migration/import-data-project-listing.png').default} alt="import-data-project-listing" width="1366" height="629" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/test-manager/ai-test-factory/import.jpg').default} alt="Import data under the arrow next to Create project" className="doc_img"/>
 
 ### Step 2: Enter Your Credentials
 Enter your **qTest Instance URL** and **qTest API Token**, then click **Continue**. The system validates your credentials. If either is invalid, an error message specifies what needs to be corrected.
@@ -195,7 +195,7 @@ A progress bar shows real-time migration status. You can navigate away at any ti
 
 ### Step 5: Review the Results
 1. Migrated projects appear on the Projects listing page in Test Manager, tagged **"qTest Migrated"**.
-2. Navigate to Test Cases in any migrated project.
+2. In a migrated project, select **Test cases** under **Test Manager**.
 3. Verify that test cases, folder structure, steps, custom fields, attachments, and linked issues are imported correctly.
 
 <img loading="lazy" src={require('../assets/images/qtest-migration/qtest-test-cases.png').default} alt="qtest-migration-results" width="1366" height="629" className="doc_img"/>
