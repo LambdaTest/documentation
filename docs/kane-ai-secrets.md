@@ -3,7 +3,7 @@ id: kane-ai-secrets
 title: 'Utilizing KaneAI Secrets Feature: A Step-by-Step Guide'
 hide_title: false
 sidebar_label: Secrets
-description: Learn how to create, update and use custom secrets from the test manager and while executing your tests using the Kane AI
+description: Learn how to create, use and delete secrets in KaneAI and update secret values for individual environments.
 keywords:
   - testmu ai automation
   - testmu ai kaneai
@@ -33,7 +33,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/kane-ai-secrets/"
     },
     "headline": "Utilizing KaneAI Secrets Feature: A Step-by-Step Guide",
-    "description": "Learn how to create, update and use custom secrets from the test manager and while executing your tests using the Kane AI",
+    "description": "Learn how to create, use and delete secrets in KaneAI and update secret values for individual environments.",
     "url": "https://www.testmuai.com/support/docs/kane-ai-secrets/",
     "image": {
       "@type": "ImageObject",
@@ -151,20 +151,15 @@ use the value of {{secrets.user.email}} in the email text field
 </video>
 
 ## How to Update your Secrets?
-**Step 1:** In the AI Test Factory sidebar, select **Library**.<br />
-**Step 2:** Under **Variables**, select **Secrets**.<br />
-**Step 3:** Click on the **pencil** icon to update that respective secret value.<br />
-**Step 4:** Provide the secret value and click on the **Update secret** button.
-
-<img loading="lazy" src= {require('../assets/images/kane-ai/features/secrets/update-secret.png').default} alt="Image"  className="doc_img"/>
+You can’t edit user or organization secrets in **Library** > **Variables** > **Secrets**. For environment secrets, see [Edit or Delete an Environment Secret](#edit-or-delete-an-environment-secret).
 
 ## How to Delete your Secrets?
 **Step 1:** In the AI Test Factory sidebar, select **Library**.<br />
 **Step 2:** Under **Variables**, select **Secrets**.<br />
-**Step 3:** Click on the **delete** icon to update that respective secret value.<br />
-**Step 4:** Provide the secret value and click on the confirmation button.
+**Step 3:** Open **More actions** (⋯) in the secret’s row and select **Delete**.<br />
+**Step 4:** Check the secret’s key and select **Yes, delete this secret**.
 
-<img loading="lazy" src= {require('../assets/images/kane-ai/features/secrets/delete-secret.png').default} alt="Image"  className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/test-factory/secret-actions.webp').default} alt="Delete in the More actions menu for a secret" className="doc_img"/>
 
 ## Environment Secrets
 

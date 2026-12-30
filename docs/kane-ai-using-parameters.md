@@ -284,7 +284,7 @@ In your project, select **Test runs** under **Test Manager**.
 - Optionally, add a description or relevant tags.
 - Click **Create Test Run**.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/test-factory/bank-newrun.jpg').default} alt="Create Test Run with KaneAI Generated selected under Type" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/test-factory/kaneai-run-panel.webp').default} alt="Create Test Run with KaneAI Generated selected under Type" className="doc_img"/>
 
 ### Step 3: Add Test Cases and Data Sets
 - Select and add the desired test cases to the run.

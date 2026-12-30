@@ -125,13 +125,13 @@ You can create configurations from the central Configurations page or directly w
 
 ### Steps to Create
 
-1. Select **Create a Configuration** to open the **Create configuration** dialog.
-2. Turn **KaneAI configuration** on for KaneAI-generated runs or off for non-KaneAI runs.
-3. Select your platform (Desktop, Real Device, or Virtual Mobile)
-4. Fill in the required configuration fields
-5. Select **Create Configuration**.
+1. Select **Create a Configuration**. The **Create configuration** panel opens on the right.
+2. Select **Desktop**, **Real device**, or **Virtual mobile**.
+3. Enter a **Configuration name**.
+4. Turn on **KaneAI configuration** for KaneAI-generated test runs. Turn it off for other runs. This option is unavailable for **Virtual mobile**.
+5. Complete the required fields for your platform and select **Create configuration**.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/test-factory/configdesk.jpg').default} alt="Create configuration dialog with KaneAI configuration on and Desktop selected" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/test-factory/create-configuration-desktop.webp').default} alt="Create configuration panel with Desktop selected, the configuration name, KaneAI toggle and browser settings" className="doc_img"/>
 
 ### KaneAI Toggle
 
@@ -165,7 +165,7 @@ Configure browser-based testing on desktop environments.
 | Browser Version | Specific browser version |
 | Resolution | Screen resolution for testing |
 
-The **Create configuration** dialog opens on the **Desktop** tab, shown in [Steps to Create](#steps-to-create).
+The **Create configuration** panel opens on the **Desktop** tab, shown in [Steps to Create](#steps-to-create).
 
 ---
 
@@ -272,7 +272,7 @@ Configure testing on emulators and simulators for both Native App and Mobile Bro
 | OS Version | Operating system version |
 | URL *(Optional)* | Default URL to open |
 
-<img loading="lazy" src={require('../assets/images/kane-ai/test-factory/configvirtual.webp').default} alt="Virtual Mobile tab with Web Browser selected and the Select OS menu" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/test-factory/create-configuration-virtual-browser.webp').default} alt="Virtual mobile configuration with Mobile browser selected and the KaneAI toggle disabled" className="doc_img"/>
 
 ---
 

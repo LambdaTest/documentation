@@ -93,7 +93,7 @@ Every edit to a test case whether it’s updating steps, descriptions, or fields
 
 ## Managing Versions
 
-<img loading="lazy" src={require('../assets/images/test-manager/test-factory/tm-versions.jpg').default} alt="Version History tab on a test case alongside Runs and Issues" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/test-manager/test-factory/version-history-toolbar.webp').default} alt="Version History tab on a test case alongside Runs and Issues" className="doc_img"/>
 
 ### Version Comparison
 To see the change log and compare different versions of a test case, click the `Compare` button in the **Version History** tab.

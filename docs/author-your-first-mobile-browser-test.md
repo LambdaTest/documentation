@@ -87,19 +87,19 @@ Use **Classic** in the authoring drawer to test a website on a mobile browser. *
 
 Check the project at the top of the page. Select **Quick author** below the prompt.
 
-<img loading="lazy" src={require('../assets/images/test-manager/ai-test-factory/quick.jpg').default} alt="Quick author below the KaneAI Agent prompt, next to Generate tests" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/test-manager/test-factory/quick-author.webp').default} alt="Quick author below the KaneAI Agent prompt, next to Generate tests" className="doc_img"/>
 
-**Step 2:** Select **Classic**. Under **Browser test**, select **Mobile**.
+**Step 2:** Mobile browser tests use **Classic**. If you see the experience selector, choose **Classic**. Under **Browser test**, select **Mobile**.
 
 <img loading="lazy" src={require('../assets/images/test-manager/ai-test-factory/mobile.jpg').default} alt="Classic authoring with Mobile selected under Browser test and Android and iOS tabs below" className="doc_img"/>
 
 
-**Step 3:** Now, choose your preferred OS (Android or iOS), browser, device and the OS version.
+**Step 3:** Select **Android** or **iOS**, then choose the browser, device and OS version.
 
 
 <img loading="lazy" src={require('../assets/images/kane-ai/kaneai-author-browser-tests/mobile-browser-three.png').default} alt="Image" width="1347" height="616"  className="doc_img"/>
 
-**Step 4:** You can also toggle on advanced settings such as network throttling or auto-login through Google from the Advanced Settings option. 
+**Step 4:** To customize the session, open **Advanced Settings** (optional).
 
 <img loading="lazy" src={require('../assets/images/kane-ai/kaneai-author-browser-tests/mobile-browser-four.png').default} alt="Image" width="1347" height="616"  className="doc_img"/>
 

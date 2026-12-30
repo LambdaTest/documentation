@@ -121,14 +121,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 1,
           "name": "Step 1: Navigate to the Test Manager",
-          "text": "Log in to the KaneAI platform and go to the Test Manager page. Access the project where the test run is located.",
+          "text": "In AI Test Factory, select Projects and open the project that contains the saved test run.",
           "url": "https://www.testmuai.com/support/docs/kaneai-ci-cd-automation/#step-1-navigate-to-the-test-manager"
         },
         {
           "@type": "HowToStep",
           "position": 2,
           "name": "Step 2: Locate the 'Test Runs' Section & Copy Test run ID",
-          "text": "Inside your selected project, navigate to the Test Runs section. Select the desired test run for integration or direct triggering from your CI/CD pipeline. Open the test run to view its URL. Copy the Test Run ID from the URL. This ID will be used in the API call for integration. A list of test instances with various configurations will be displayed for each test run.",
+          "text": "Under Test Manager, select Test runs and open the saved test run. Open the test run to view its URL. Copy the Test Run ID from the URL. This ID will be used in the API call for integration. A list of test instances with various configurations will be displayed for each test run.",
           "url": "https://www.testmuai.com/support/docs/kaneai-ci-cd-automation/#step-2-locate-the-test-runs-section--copy-test-run-id"
         },
         {
@@ -165,15 +165,12 @@ This guide provides a detailed walkthrough for automating the execution of test 
 
 ## Step-by-Step Guide
 ### Step 1: Navigate to the Test Manager
-- Log in to the KaneAI platform and go to the Test Manager page.
-- Access the project where the test run is located.
-
-<img loading="lazy" src={require('../assets/images/kane-ai/test-manager/test-plan-ci-cd/step1.png').default} alt="Image" className="doc_img"/>
+In AI Test Factory, select **Projects** and open the project that contains the saved test run.
 
 ### Step 2: Locate the 'Test Runs' Section & Copy Test run ID
-Inside your selected project, navigate to the Test Runs section. Select the desired test run for integration or direct triggering from your CI/CD pipeline.
+Under **Test Manager**, select **Test runs**. Open the saved test run and copy its ID from the URL for the API request.
 
-Open the test run to view its URL. Copy the Test Run ID from the URL. This ID will be used in the API call for integration.
+<img loading="lazy" src={require('../assets/images/kane-ai/test-factory/test-runs-navigation.webp').default} alt="Test runs in the Test Manager section of the project sidebar" className="doc_img"/>
 
 :::tip
 A list of test instances with various configurations will be displayed for each test run.
@@ -194,7 +191,11 @@ Omit `mode` to use the reporting mode saved with the test run. Existing CI reque
 
 Evidence Reporting excludes Firefox, Safari, Edge, mobile browsers and virtual devices. If any test case or configuration is ineligible, update the test run in KaneAI or use Classic.
 
-To apply extra project policies, set `"mode": "evidence"` explicitly and pass the policy IDs as an array of strings in `policy_uids`. A nonempty list requires an explicit mode even if the saved run uses Evidence. An empty list is always accepted and adds no policies.
+Use `policy_uids` to control which project policies apply to the triggered copy. The saved test run stays unchanged.
+
+- Omit `policy_uids` to keep the saved policies.
+- Send `"policy_uids": []` to clear all policies for this trigger.
+- Send an array of policy IDs to replace the saved selection. For a nonempty array, include `"mode": "evidence"` even if the saved run already uses Evidence.
 
 #### Configure Evidence self-maintenance
 
@@ -209,7 +210,7 @@ Your organization needs the Evidence healing feature to send `evidence_config`, 
 | Retry on Failure | `false` | `false` | `false` | `true` |
 | Replay only | `false` | `false` | `false` | `false` or omitted |
 
-Choose at most one of **Adaptive Heal**, **Dynamic Test** and **Retry on Failure**. You can enable **Auto-approve** only with Adaptive Heal or Dynamic Test. For Evidence retries, you must send the all-false object shown in the table. Omitting it would use the saved healing settings.
+Choose at most one of **Adaptive Heal**, **Dynamic Test** and **Retry on Failure**. You can enable **Auto-approve** only with Adaptive Heal or Dynamic Test. For Evidence retries, you must send the all-false object shown in the table. Also set `max_retries` to an integer from `1` to `5`.
 
 #### Optional request fields
 
@@ -219,10 +220,10 @@ Choose at most one of **Adaptive Heal**, **Dynamic Test** and **Retry on Failure
 - **mobile_region**: Choose a region for mobile app tests such as _us_,_ap_ or _eu_ to select the region from where the device is allocated.
 - **tunnel**: Add the parameter and tunnel name if you want to run using <BrandName /> Tunnel for private applications. See more details for tunnel [here](/support/docs/kane-ai-geolocation-tunnel-proxy/#tunnel-support).
 - **dedicated_proxy**: Add the region of the dedicated proxy such as _us_ or _eu_, #Optional, either tunnel or dedicated proxy or geolocation can be used in a single API call.
-- **geolocation**: Add the resgion of the geolocation that you want to run your tests from. You can find the list of support geolocations [here](/support/docs/selenium-geolocation-capabilities/).
+- **geolocation**: Choose the region where you want to run your tests from the [supported geolocations](/support/docs/selenium-geolocation-capabilities/).
 - **environment_id**: Define the environment on which you want to run the test run if required.
-- **retry_on_failure**: Defaults to `false` for Evidence and `true` for Classic. In Classic, [retries](/support/docs/deep-dive-into-hyperexecute-yaml/#retryonfailure) apply when the [testRunnerCommand](/support/docs/deep-dive-into-hyperexecute-yaml/#testrunnercommand) fails or an individual test case fails.
-- **max_retries**: Set the [number of retries](/support/docs/deep-dive-into-hyperexecute-yaml/#maxretries) as an integer. The default is `1` and the maximum is `5`.
+- **retry_on_failure**: When you omit both retry fields, Classic retries once by default. Setting `"mode": "evidence"` disables retries by default. In Classic, [retries](/support/docs/deep-dive-into-hyperexecute-yaml/#retryonfailure) apply when the [testRunnerCommand](/support/docs/deep-dive-into-hyperexecute-yaml/#testrunnercommand) fails or an individual test case fails.
+- **max_retries**: When `retry_on_failure` is `true`, you must set the [number of retries](/support/docs/deep-dive-into-hyperexecute-yaml/#maxretries) to an integer from `1` to `5`. Omit `max_retries` when `retry_on_failure` is `false` or omitted.
 - **timezone**: Define the timezone you want to choose for test run in UTC+01:00 format.
 - **app_profiling**: Add true if you want to track app profiling metrics in your test. You can find more details [here](/support/docs/appium-app-performance-analytics/).
 - **performance**: Add true if you want generate Lighthouse report for your web tests. Supported on limited OS browser combinations. Additionally, Setting this as true could potentially slow down the execution time. You can find more details [here](/support/docs/generate-multiple-lighthouse-reports/#view-lighthouse-performance-metrics).
@@ -326,11 +327,11 @@ For Evidence Reporting, keep the same endpoint and headers. Replace the entire J
 <details>
 <summary>Additional optional fields for Classic requests</summary>
 
-Add the fields you need to the Classic request body. For web tests, `console_log` accepts `false`, `"error"`, `"warn"`, `"info"` or `true`. Use `network_logs` to capture network calls and `network_full_har` to capture full web requests and responses.
+Add the fields you need to the Classic request body. For web tests, `console_logs` accepts the strings `"false"`, `"error"`, `"warn"`, `"info"` or `"true"`. Use `network_logs` to capture network calls and `network_full_har` to capture full web requests and responses.
 
 ```json
 {
-  "console_log": false,
+  "console_logs": "false",
   "network_logs": true,
   "network_full_har": false,
   "timezone": { "region": "Indianapolis" },
@@ -385,7 +386,7 @@ Here is a sample response for a test run which contains both app and web test ca
 
 #### Troubleshoot reporting mode errors
 
-The API returns the first failed check in the order below. A rejected request does not copy the test run or start a job. For example, `"mode": "Evidence"` returns HTTP 400.
+The API returns the first validation error. A rejected request does not copy the test run or start a job. For example, `"mode": "Evidence"` returns HTTP 400.
 
 ```json
 {
@@ -400,6 +401,7 @@ The response title is `Bad Request Error` for HTTP 400, `Unauthorized Error` for
 | HTTP | `message` | How to resolve it |
 |---|---|---|
 | 400 | `mode must be classic or evidence` | Use lowercase `"classic"` or `"evidence"`, or omit `mode`. |
+| 400 | `Max retries should be set when retry on failure is true` | Include `max_retries` as an integer from `1` to `5`. |
 | 422 | `retry_on_failure with mode evidence needs evidence_config with adaptive_heal and dynamic_test set to false` | Send all three healing flags as `false` or disable retries. |
 | 422 | `not supported with mode <mode>: <keys>` | Remove the listed fields. Evidence rejects `run_output`, `extent_report_enabled: true` and `smart_retry: true`. Classic rejects `evidence_config`. |
 | 422 | `policy_uids are only allowed on runs that execute via kane-cli` | Set `"mode": "evidence"` explicitly or remove the policy IDs. |
