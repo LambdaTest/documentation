@@ -172,7 +172,7 @@ On TestMu AI, WebdriverIO connects to a cloud browser with BiDi enabled and runs
 Before you start, make sure you have the following in place.
 
 1. A TestMu AI account. [Sign up on TestMu AI](https://www.testmuai.com/register/?redirectTo=https://automation.lambdatest.com/build) if you do not have one.
-2. Node.js 18 or later installed.
+2. Node.js 22.23.4 or later on the 22.x line, 24.22.1 or later on the 24.x line, or 26.12.1 or later.
 
 ## Running Web Automation Tests With WebDriver BiDi
 ***
@@ -183,7 +183,7 @@ The example opens a product listing on the [E-Commerce Playground](https://ecomm
 
 **Requirements**
 
-- **Node.js 18 or later** (check with `node -v`).
+- **Node.js** 22.23.4 or later on the 22.x line, 24.22.1 or later on the 24.x line, or 26.12.1 or later (check with `node -v`).
 - The **`webdriverio`** package (installed in step 1).
 - Your TestMu AI **Username** and **Access Key** (set as environment variables in step 2).
 

@@ -113,7 +113,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "To debug the discovery of the snooper, configure the following command as per the desired parameters",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": ".hyperexecute/snooper --targetOs=win --ignoredTags=@ignore @skipDaily --featureFilePaths=src/test/java/Features --frameWork=java | sed 's/:.*//' | uniq"
+        "text": ".hyperexecute/snooper --targetOs=win --ignoredTags=@ignore,@skipDaily --featureFilePaths=src/test/java/Features --frameWork=java | sed 's/:.*//' | uniq"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -212,6 +212,8 @@ There are two methods to execute the runner command for cucumber:
 
 #### Method 1: Using `options` flag
 
+This method works up to Cucumber 5.
+
 <VerifiedTag value="Verified" />
 
 ```yaml
@@ -222,7 +224,7 @@ testRunnerCommand: mvn test -Dcucumber.options="$test"
 
 #### Method 2: Using `features` flag
 
-> **Note:** This flag is applicable for cucumber version 7 and above only.
+> **Note:** This flag works from Cucumber 5. From Cucumber 6 it is the only option of the two, because `cucumber.options` was removed.
 
 <VerifiedTag value="Verified" />
 
@@ -241,7 +243,7 @@ To debug the discovery of the snooper, configure the following command as per th
 <VerifiedTag value="Verified" />
 
 ```yaml
-.hyperexecute/snooper --targetOs=win --ignoredTags=@ignore @skipDaily --featureFilePaths=src/test/java/Features --frameWork=java | sed 's/:.*//' | uniq
+.hyperexecute/snooper --targetOs=win --ignoredTags=@ignore,@skipDaily --featureFilePaths=src/test/java/Features --frameWork=java | sed 's/:.*//' | uniq
 ```
 
 > **Note:** .hyperexecute and snooper binary are created only after first execution of the yaml file.
@@ -273,7 +275,7 @@ ignoredTags : ["@tag3","@tag2"]
 ```
 
 ## Sample YAML File
-Here is a sample HyperExecute file with cucumber 7 and above to discover all the feature files without any tags.
+Here is a sample HyperExecute file for Cucumber 7 and above. It discovers the scenarios tagged `@test`. To discover all the feature files, leave out `specificTags`.
 
 <VerifiedTag value="Verified" />
 

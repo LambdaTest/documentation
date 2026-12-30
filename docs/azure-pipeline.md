@@ -114,21 +114,17 @@ Azure Pipelines is a service presented by Azure DevOps to help projects ship fas
 
     * **For Linux/Mac:**
 
-    ---
-    $ export LT_USERNAME= `{YOUR_LAMBDATEST_USERNAME}`
-    
-    $ export LT_ACCESS_KEY= `{YOUR_LAMBDATEST_ACCESS_KEY}`
-
-    ---
+    ```bash
+    export LT_USERNAME="YOUR_LAMBDATEST_USERNAME"
+    export LT_ACCESS_KEY="YOUR_LAMBDATEST_ACCESS_KEY"
+    ```
 
     * **For Windows:**
 
-    ---
-    $ set LT_USERNAME= `{YOUR_LAMBDATEST_USERNAME}`
-    
-    $ set LT_ACCESS_KEY= `{YOUR_LAMBDATEST_ACCESS_KEY}`
-
-    ---
+    ```batch
+    set LT_USERNAME=YOUR_LAMBDATEST_USERNAME
+    set LT_ACCESS_KEY=YOUR_LAMBDATEST_ACCESS_KEY
+    ```
 
 ## Integrating <BrandName /> with Azure Pipelines
 * * *

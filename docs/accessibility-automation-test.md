@@ -84,7 +84,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "For example",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Java",
-        "text": "DesiredCapabilities capabilities = new DesiredCapabilities();\ncapabilities.setCapability(\"browserName\", \"chrome\");\ncapabilities.setCapability(\"version\", \"70.0\");\ncapabilities.setCapability(\"platform\", \"win10\"); # If this cap isn't specified, it will just get the any available one\ncapabilities.setCapability(\"build\", \"LambdaTestSampleApp\");\ncapabilities.setCapability(\"name\", \"LambdaTestJavaSample\");"
+        "text": "DesiredCapabilities capabilities = new DesiredCapabilities();\ncapabilities.setCapability(\"browserName\", \"chrome\");\ncapabilities.setCapability(\"version\", \"latest\");\ncapabilities.setCapability(\"platform\", \"win10\"); // If this cap isn't specified, it will just get the any available one\ncapabilities.setCapability(\"build\", \"LambdaTestSampleApp\");\ncapabilities.setCapability(\"name\", \"LambdaTestJavaSample\");"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -167,7 +167,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
   ]) }}
 />
 
-This document walks you through the process of evaluating the accessibility of your website through the execution of automated tests using <BrandName />'s Accessibility Tool.
+To check accessibility in Selenium tests, set `accessibility: true` in your capabilities. You can scan a page when you choose with a hook, or scan automatically as the test moves, then open the report.
 
 Each scan runs the axe-core accessibility rules, and every finding in the report carries its axe-core rule ID, the same ID you pass to [exclude a rule](/support/docs/accessibility-web-automation-rule-exclusion/) from later scans. For how the engine sorts those rules, see [axe-core rules and tags](https://www.testmuai.com/blog/axe-core/).
 
@@ -176,7 +176,7 @@ Each scan runs the axe-core accessibility rules, and every finding in the report
 ## Prerequisites
 
 - Your [<BrandName /> Username and Access key](/support/docs/using-environment-variables-for-authentication-credentials/)
-- Setup your local machine as per your testing framework.
+- Setup your local machine as per your testing framework. The sample needs Maven and JDK 11 or later.
 
 ## Step-by-Step Guide to Trigger Your Test
 
@@ -199,11 +199,13 @@ Configure the desired capabilities based on your test requirements. For example:
 ```java
 DesiredCapabilities capabilities = new DesiredCapabilities();
 capabilities.setCapability("browserName", "chrome");
-capabilities.setCapability("version", "70.0");
-capabilities.setCapability("platform", "win10"); # If this cap isn't specified, it will just get the any available one
+capabilities.setCapability("version", "latest");
+capabilities.setCapability("platform", "win10"); // If this cap isn't specified, it will just get the any available one
 capabilities.setCapability("build", "LambdaTestSampleApp");
 capabilities.setCapability("name", "LambdaTestJavaSample");
 ```
+
+With Selenium 4.9 or later, keep `browserName`, `browserVersion` (not `version`) and `platformName` (not `platform`) at the top level, and put TestMu AI options such as `build` and `accessibility` in an `LT:Options` map. The Java client rejects other names at the top level. See [Selenium 4 capabilities](/support/docs/selenium-automation-capabilities/#selenium-4-capabilities-and-above).
 
 > You can generate capabilities for your test requirements with the help of our inbuilt 🔗 <a href={`${BRAND_URL}/capabilities-generator/`}>Capabilities Generator</a>.
 
@@ -234,8 +236,8 @@ export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-powershell">
-  {`set LT_USERNAME="${ YOUR_LAMBDATEST_USERNAME()}"
-set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
+  {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
+set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
   </CodeBlock>
 </div>
 

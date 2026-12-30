@@ -136,7 +136,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Use specific Node version",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "   - uses: actions/setup-node@v3\n     with:\n       node-version: '18'"
+        "text": "   - uses: actions/setup-node@v4\n     with:\n       node-version: '20'"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -150,7 +150,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Ensure Node.js setup step is included",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "   - uses: actions/setup-node@v3\n     with:\n       node-version: '18'"
+        "text": "   - uses: actions/setup-node@v4\n     with:\n       node-version: '20'"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -299,6 +299,8 @@ on:
     BUILD_NAME="PR-${{ github.event.pull_request.number }}-${{ github.sha }}"
     echo "BUILD_NAME=$BUILD_NAME" >> $GITHUB_ENV
 ```
+
+SmartUI does not read this variable by itself. Pass it with `--buildName` after `exec`: `npx smartui --config smartui-web.json exec --buildName "$BUILD_NAME" -- <your test command>`.
 
 </TabItem>
 <TabItem value='error-handling' label='Error Handling'>
@@ -466,9 +468,9 @@ on:
 **Solutions**:
 1. Use specific Node version:
    ```yaml
-   - uses: actions/setup-node@v3
+   - uses: actions/setup-node@v4
      with:
-       node-version: '18'
+       node-version: '20'
    ```
 
 2. Clear npm cache:
@@ -485,7 +487,7 @@ on:
 
 **Issue: SmartUI CLI Not Found**
 
-**Symptoms**: `npx smartui` command fails with command not found"
+**Symptoms**: `npx smartui` command fails with "command not found"
 
 **Possible Causes**:
 - Node.js not installed
@@ -495,9 +497,9 @@ on:
 **Solutions**:
 1. Ensure Node.js setup step is included:
    ```yaml
-   - uses: actions/setup-node@v3
+   - uses: actions/setup-node@v4
      with:
-       node-version: '18'
+       node-version: '20'
    ```
 
 2. Verify npm is available:

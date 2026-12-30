@@ -130,7 +130,7 @@ To create the GitHub Actions pipeline YAML file, follow the sample command below
 
 <VerifiedTag value="Verified" />
 
-```bash
+```yaml
 name: HyperExecute
 on:
   workflow_dispatch:
@@ -167,7 +167,7 @@ jobs:
   - **runs-on**: Runs-on contains the value of the OS flavor you would like to execute the GitHub Actions Pipeline on.
 - **Steps**:
 In the steps section, you should declare the execution commands.  
-  - The first step in the above sample YAML changes the path of the root directory.
+  - The first step in the above sample YAML checks out your repository.
   - In the second step it downloads the HyperExecute CLI binary. 
   - The third step runs the HyperExecute CLI binary with the path of the YAML created for HyperExecute. Its `env` block passes your <BrandName /> username and access key from the repository secrets as `LT_USERNAME` and `LT_ACCESS_KEY`, which the CLI reads, so they stay off the command line. To send other values to the run, see how to [pass GitHub Actions variables into HyperExecute](https://www.testmuai.com/blog/github-actions-environment-variables/). You can find more information on this [here.](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/)
 

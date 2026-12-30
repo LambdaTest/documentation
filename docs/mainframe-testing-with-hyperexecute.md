@@ -279,7 +279,7 @@ On macOS, if you get a permission-denied warning, run `chmod u+x ./hyperexecute`
 ## Step 4: Understand the HyperExecute YAML
 ***
 
-The `hyperexecute.yaml` in the repo root is where the mainframe setup lives. This is the full file. The `runson`, `background`, `pre`, `testDiscovery`, and `testRunnerCommand` keys are required for this suite; the timeouts, retries, and caching are optional tuning.
+The `hyperexecute.yaml` in the repo root is where the mainframe setup lives. This is the full file, with one change: the file in the repository still says `mode: dynamic`, which is deprecated, so this copy uses `mode: remote`. The `runson`, `background`, `pre`, `testDiscovery`, and `testRunnerCommand` keys are required for this suite; the timeouts, retries, and caching are optional tuning.
 
 <VerifiedTag value="Verified" />
 

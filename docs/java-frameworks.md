@@ -136,7 +136,7 @@ Before running any framework below, set up a TestMu AI account, your credentials
 
 1. [Create a TestMu AI account](https://www.testmuai.com/register/?redirectTo=https://automation.lambdatest.com/build) if you don't have one.
 2. Get your **Username** and **Access Key** from the [TestMu AI Dashboard](https://www.testmuai.com/login/?redirectTo=https://accounts.lambdatest.com/dashboard).
-3. Install the [Java Development Kit (JDK)](https://www.oracle.com/java/technologies/downloads/) 11 or later.
+3. Install the [Java Development Kit (JDK)](https://www.oracle.com/java/technologies/downloads/) 11 or later. The Selenide sample needs JDK 17 or later, and the Serenity sample needs JDK 21 or later.
 4. Install [Apache Maven](https://maven.apache.org/). The framework sample projects below all build with Maven.
 
 ### Set Up Manually Without Maven (Optional)
@@ -442,7 +442,7 @@ mvn compile
   "environments": {
     "chrome":  { "platformName": "Windows 10",  "browserName": "chrome",  "browserVersion": "latest" },
     "firefox": { "platformName": "Windows 10",  "browserName": "firefox", "browserVersion": "latest" },
-    "safari":  { "platformName": "macOS Mojave", "browserName": "safari",  "browserVersion": "latest" }
+    "safari":  { "platformName": "macOS Sonoma", "browserName": "safari",  "browserVersion": "latest" }
   }
 }
 ```
@@ -485,8 +485,9 @@ mvn compile
 ```java title="StepImplementation_ToDo.java (excerpt)"
 @Step("Open the todo app")
 public void gotoApp() {
-    driver.get("https://lambdatest.github.io/sample-todo-app/");
-    assertEquals(driver.getTitle(), "Sample page - lambdatest.com");
+    driver.get("https://www.testmuai.com/selenium-playground/todo-app/");
+    String title = driver.getTitle();
+    assertEquals("Selenium Grid Online | Run Selenium Test On Cloud", title, "Page title mismatch!");
 }
 
 @Step("Add new item <itemName>")
@@ -530,7 +531,7 @@ Parallel runs are configured by adding multiple browser specs under the `env` fo
 
 <TabItem value="geb" label="Geb">
 
-Geb is a Groovy wrapper around WebDriver. Its distinguishing trait is that capabilities live in a **separate JSON file** passed via a Maven property.
+Geb is a Groovy wrapper around WebDriver. The sample keeps its capabilities in a file named `capabilities`, with one JSON object on each line, and passes each line to Maven as a property.
 
 1. Clone and compile the [sample GitHub project](https://github.com/LambdaTest/geb-parallel-sample-code):
 
@@ -542,25 +543,30 @@ cd geb-parallel-sample-code
 mvn compile
 ```
 
-2. Set your browser and OS in the capabilities file:
+2. Set your browsers and OS in the `capabilities` file:
 
 <VerifiedTag value="Verified" />
 
-```json title="capabilities.json"
-{
-  "build": "GebFirstTest",
-  "platformName": "Windows 10",
-  "browserName": "firefox",
-  "browserVersion": "latest"
-}
+```text title="capabilities"
+{"build": "GebParallelTest", "platform": "Windows 10", "browserName": "Microsoft Edge", "version": "latest"}
+{"build": "GebParallelTest", "platform": "Windows 10", "browserName": "Chrome", "version": "latest"}
 ```
 
-3. Run the test, passing that file via the `lambdageb.capabilities` property:
+3. Run the script in the sample. It starts one Maven run for each line of the `capabilities` file:
 
 <VerifiedTag value="Verified" />
 
 ```bash
-mvn -Dlambdageb.capabilities=capabilities clean test
+./run.sh
+```
+
+To run one browser only, pass its JSON text in the property:
+
+<VerifiedTag value="Verified" />
+
+```bash
+# macOS, Linux or Git Bash
+mvn -Dlambdageb.capabilities='{"build": "GebFirstTest", "platform": "Windows 10", "browserName": "Chrome", "version": "latest"}' clean test
 ```
 
 The test then appears on the [Automation Dashboard](https://www.testmuai.com/login/?redirectTo=https://automation.lambdatest.com/build). A green status confirms it passed.
@@ -625,9 +631,9 @@ cd LamdaTest_Tesbo_Demo
       "chrome": {
         "build": "Tesbo_With_TestMuAI",
         "name": "Tesbo",
-        "platformName": "Windows 10",
+        "platform": "Windows 10",
         "browserName": "Chrome",
-        "browserVersion": "latest"
+        "version": "83.0"
       }
     },
     "IsGrid": true
@@ -743,7 +749,7 @@ If the site under test runs on `localhost`, a staging server, or a private netwo
 
 <div className="lambdatest__codeblock">
     <CodeBlock className="language-bash">
-  {`LT --user ${ YOUR_LAMBDATEST_USERNAME()} --key ${ YOUR_LAMBDATEST_ACCESS_KEY()} --tunnelName my-java-tunnel`}
+  {`./LT --user ${ YOUR_LAMBDATEST_USERNAME()} --key ${ YOUR_LAMBDATEST_ACCESS_KEY()} --tunnelName my-java-tunnel`}
   </CodeBlock>
 </div>
 

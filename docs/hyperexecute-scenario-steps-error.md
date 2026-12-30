@@ -101,7 +101,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Here's an example of how you can set connection and socket timeouts",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Java",
-        "text": "public static void main(String[] args) {\n\n        // Set connection and socket timeouts\n        int connectionTimeout = 5000; // in milliseconds\n        int socketTimeout = 5000; // in milliseconds\n\n        RestAssured.config = RestAssuredConfig.config().socketConfig(\n                SocketConfig.socketConfig().setConnectTimeout(connectionTimeout)\n                        .setReadTimeout(socketTimeout));\n\n        // Your Rest Assured request code here\n        // For example:\n        RestAssured.given()\n                .baseUri(\"https://api.example.com\")\n                .basePath(\"/some/path\")\n                .get()\n                .then()\n                .statusCode(200);\n\n    }"
+        "text": "public static void main(String[] args) {\n\n        // Set connection and socket timeouts\n        int connectionTimeout = 5000; // in milliseconds\n        int socketTimeout = 5000; // in milliseconds\n\n        RestAssured.config = RestAssuredConfig.config().httpClient(\n                HttpClientConfig.httpClientConfig()\n                        .setParam(\"http.connection.timeout\", connectionTimeout)\n                        .setParam(\"http.socket.timeout\", socketTimeout));\n\n        // Your Rest Assured request code here\n        // For example:\n        RestAssured.given()\n                .baseUri(\"https://api.example.com\")\n                .basePath(\"/some/path\")\n                .get()\n                .then()\n                .statusCode(200);\n\n    }"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -117,7 +117,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 
 # How to Debug your Scenario Steps Errors
 
-This document will help you debug your failed job if you are facing any errors in the Scenario stage.
+If your job installs its dependencies but the tests fail to start, get stuck or time out, the problem is in the scenario stage. Match your error to one of the sections below.
 
 :::info On-premise deployments
 On-prem, use the username and access key from **Credentials** on your organization's own dashboard. See [Copy your username and access key](/support/docs/hyperexecute-on-premise-user-guide/#copy-your-username-and-access-key).
@@ -304,9 +304,10 @@ public static void main(String[] args) {
         int connectionTimeout = 5000; // in milliseconds
         int socketTimeout = 5000; // in milliseconds
 
-        RestAssured.config = RestAssuredConfig.config().socketConfig(
-                SocketConfig.socketConfig().setConnectTimeout(connectionTimeout)
-                        .setReadTimeout(socketTimeout));
+        RestAssured.config = RestAssuredConfig.config().httpClient(
+                HttpClientConfig.httpClientConfig()
+                        .setParam("http.connection.timeout", connectionTimeout)
+                        .setParam("http.socket.timeout", socketTimeout));
 
         // Your Rest Assured request code here
         // For example:
@@ -324,7 +325,7 @@ Make sure to include the necessary dependencies in your project. If you are usin
 
 <VerifiedTag value="Verified" />
 
-```bash
+```xml
 <dependencies>
     <dependency>
         <groupId>io.rest-assured</groupId>

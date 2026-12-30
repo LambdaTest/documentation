@@ -78,11 +78,9 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 
 # Test Muting
 
-Imagine you are a software tester, and you have a test suite with hundreds of tests. Some of these tests are known to fail consistently, but there is no way to disable them. This means that every time you run the test suite, these failing tests cause the suite to fail. This can be frustrating and time-consuming, especially if you are trying to identify and resolve real problems with the application under test.
+Test Muting stops HyperExecute from running tests that you know will fail, so they do not fail the whole job. HyperExecute can mute a test by itself after it fails a set number of times in a row (5 by default), or you can mute one by hand. A muted test stays off until you unmute it.
 
-**Test Muting** is a feature that allows you to temporarily disable a test case from being executed. This can be useful for skipping failing or irrelevant tests, which can improve the efficiency and effectiveness of your test runs and help you focus on the most important results.
-
-<img loading="lazy" src={require('../assets/images/hyperexecute/features/test-muting/4.png').default} alt="Image" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/hyperexecute/features/test-muting/4.png').default} alt="" className="doc_img" width="1110" height="667" />
 
 ## How do you Enable Test Muting for your Organization?
 

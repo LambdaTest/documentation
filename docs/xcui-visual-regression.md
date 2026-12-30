@@ -96,10 +96,10 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       },
       {
         "@type": "SoftwareSourceCode",
-        "name": "Step 5: Executing The Test",
+        "name": "Step 6: Executing The Test",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "curl --location 'https://mobile-api.lambdatest.com/framework/v1/xcui/build' \\\n--header 'Authorization: Basic BASIC_AUTH_TOKEN' \\\n--header 'Content-Type: application/json' \\\n--data '{\n    \"app\" : \"APP_ID\", //enter your app-id\n    \"testSuite\": \"TEST_SUITE_ID\", //enter your test-suite id\n    \"device\" :  [\"iPhone 13-16\"], //enter your device names\n    \"smartUI.project\": \"XCUI-SmartUI-Project\",\n    \"build\" : \"Proverbial-XCUITest\",\n    \"video\" : true,\n    \"queueTimeout\": 10800,\n    \"idleTimeout\": 150,\n    \"devicelog\": true,\n    \"network\": false,\n    \"only-testing\" : [\"LambdaUiKitIOSUITestsLaunchTests\"],\n    \"smartUI.cropStatusBar\" : true,\n    \"smartUI.cropNavigationBar\" : true\n}'"
+        "text": "curl --location 'https://mobile-api.lambdatest.com/framework/v1/xcui/build' \\\n--header 'Authorization: Basic BASIC_AUTH_TOKEN' \\\n--header 'Content-Type: application/json' \\\n--data '{\n    \"app\" : \"APP_ID\",\n    \"testSuite\": \"TEST_SUITE_ID\",\n    \"device\" :  [\"iPhone 13-16\"],\n    \"smartUI.project\": \"XCUI-SmartUI-Project\",\n    \"build\" : \"Proverbial-XCUITest\",\n    \"video\" : true,\n    \"queueTimeout\": 10800,\n    \"idleTimeout\": 150,\n    \"devicelog\": true,\n    \"network\": false,\n    \"only-testing\" : [\"LambdaUiKitIOSUITestsLaunchTests\"],\n    \"smartUI.cropStatusBar\" : true,\n    \"smartUI.cropNavigationBar\" : true\n}'"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -113,7 +113,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "To implement the XCTestPlan in Sharding, add the xctestplan flag along with app and testSuite in the framework flag as shown below",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "framework:\n  name: \"ios/xcui\"\n  args:\n    \"app\" : \"lt://APP_ID\",\n    \"testSuite\": \"lt://TEST_SUITE_ID\",\n    \"xctestplan\" : \"lt://YOUR_XC_TEST_PLAN_ID\" #only when you want to use XCTestPlan"
+        "text": "framework:\n  name: \"ios/xcui\"\n  args:\n    app: \"lt://APP_ID\"\n    testSuite: \"lt://TEST_SUITE_ID\"\n    xctestplan: \"lt://YOUR_XC_TEST_PLAN_ID\" #only when you want to use XCTestPlan"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -160,7 +160,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 2,
           "name": "Step 2: Set up your Authentication",
-          "text": "Now, you need to export your environment variables LTUSERNAME and LTACCESS_KEY that are available in the TestMu AI Profile page. Run the below mentioned commands in your terminal to setup the CLI and the environment variables. {`export LTUSERNAME=${ YOURLAMBDATEST_USERNAME()} export LTACCESSKEY=${ YOURLAMBDATESTACCESS_KEY()}`} {`set LTUSERNAME=\"${ YOURLAMBDATEST_USERNAME()}\" set LTACCESSKEY=\"${ YOURLAMBDATESTACCESS_KEY()}\"`}",
+          "text": "Now, you need to export your environment variables LTUSERNAME and LTACCESS_KEY that are available in the TestMu AI Profile page. Run the below mentioned commands in your terminal to setup the CLI and the environment variables. {`export LTUSERNAME=${ YOURLAMBDATEST_USERNAME()} export LTACCESSKEY=${ YOURLAMBDATESTACCESS_KEY()}`} {`set LT_USERNAME=${ YOURLAMBDATEST_USERNAME()} set LT_ACCESS_KEY=${ YOURLAMBDATESTACCESS_KEY()}`}",
           "url": "https://www.testmuai.com/support/docs/xcui-visual-regression/#step-2-set-up-your-authentication"
         },
         {
@@ -174,22 +174,22 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 4,
           "name": "Step 4: Upload your Application",
-          "text": "To begin testing, upload your iOS application (.ipa file) to TestMu AI's servers. You'll use our REST API for this process. Authentication : You'll need your TestMu AI Username and AccessKey. Combine them in the format Username:AccessKey. Uploading the App : Use cURL command to send a request to our API. The request should include the path to your application file (appFile). {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESS_KEY()}\" --location --request POST 'https://manual-api.lambdatest.com/app/uploadFramework' --form 'appFile=@\"\"' --form 'type=\"xcuit-ios\"'} {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESS_KEY()}\" --location --request POST \"https://manual-api.lambdatest.com/app/uploadFramework\" --form \"appFile=@\"\"\" --form \"type=\\\"xcuit-ios\\\"\"} Provide the path of your ios application in the above URL in place of `` Response of above cURL will be a JSON object containing the App URL of the format - lt://APP123456789123456789 and will be used in the last step.",
+          "text": "To begin testing, upload your iOS application (.ipa file) to TestMu AI's servers. You'll use our REST API for this process. Authentication : You'll need your TestMu AI Username and AccessKey. Combine them in the format Username:AccessKey. Uploading the App : Use cURL command to send a request to our API. The request should include the path to your application file (appFile). {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESS_KEY()}\" --location --request POST 'https://manual-api.lambdatest.com/app/uploadFramework' --form 'appFile=@<PATH_OF_YOUR_TEST_SUITE_APP>' --form 'type=\"xcuit-ios\"'} {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESS_KEY()}\" --location --request POST \"https://manual-api.lambdatest.com/app/uploadFramework\" --form \"appFile=@\" --form \"type=\\\"xcuit-ios\\\"\"} Provide the path of your XCUI test suite in the above command in place of <PATH_OF_YOUR_TEST_SUITE_APP>. Response of above cURL will be a JSON object containing the App URL of the format - lt://APP123456789123456789 and will be used in the last step.",
           "url": "https://www.testmuai.com/support/docs/xcui-visual-regression/#step-4-upload-your-application"
         },
         {
           "@type": "HowToStep",
           "position": 5,
           "name": "Step 5: Upload Your Test Suite",
-          "text": "Upload your XCUI test suite (.ipa) file to TestMu AI servers using our REST API. The following sample cURL command shows how to upload a test suite: {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESS_KEY()}\" --location --request POST 'https://manual-api.lambdatest.com/app/uploadFramework' --form 'appFile=@\"\"' --form 'type=\"xcuit-ios\"'} {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESS_KEY()}\" --location --request POST \"https://manual-api.lambdatest.com/app/uploadFramework\" --form \"appFile=@\"\"\" --form \"type=\\\"xcuit-ios\\\"\"} Provide the path of your ios application in the above URL in place of `` Response of above cURL will be a JSON object containing the App URL of the format - lt://APP123456789123456789 and will be used in the last step.",
+          "text": "Upload your XCUI test suite (.ipa) file to TestMu AI servers using our REST API. The following sample cURL command shows how to upload a test suite: {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESS_KEY()}\" --location --request POST 'https://manual-api.lambdatest.com/app/uploadFramework' --form 'appFile=@<PATH_OF_YOUR_TEST_SUITE_APP>' --form 'type=\"xcuit-ios\"'} {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESS_KEY()}\" --location --request POST \"https://manual-api.lambdatest.com/app/uploadFramework\" --form \"appFile=@<PATH_OF_YOUR_TEST_SUITE_APP>\" --form \"type=\\\"xcuit-ios\\\"\"} Provide the path of your XCUI test suite in the above command in place of <PATH_OF_YOUR_TEST_SUITE_APP>. Response of above cURL will be a JSON object containing the App URL of the format - lt://APP123456789123456789 and will be used in the last step.",
           "url": "https://www.testmuai.com/support/docs/xcui-visual-regression/#step-5-upload-your-test-suite"
         },
         {
           "@type": "HowToStep",
           "position": 6,
-          "name": "Step 5: Executing The Test",
-          "text": "You will need base64 encoded authentication in order to execute your Espresso automation test suite. Enter your username:accesskey in Basic Authentication Header Generator to generate your auth token. Take note of the base64 encoded authentication which needs to be added in the next step. {${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESS_KEY()}} Once you have uploaded your app and test suite, you can execute your test by running the following command: Enter your BASICAUTHTOKEN, APPID (generated in the fourth step) and TESTSUITEID** (generated in the fifth step) in the below command. You can check the executed builds over at TestMu AI SmartUI.",
-          "url": "https://www.testmuai.com/support/docs/xcui-visual-regression/#step-5-executing-the-test"
+          "name": "Step 6: Executing The Test",
+          "text": "You will need base64 encoded authentication in order to execute your XCUI automation test suite. Enter your username:accesskey in Basic Authentication Header Generator to generate your auth token. Take note of the base64 encoded authentication which needs to be added in the next step. {${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESS_KEY()}} Once you have uploaded your app and test suite, you can execute your test by running the following command: Enter your BASICAUTHTOKEN, APPID (generated in the fourth step) and TESTSUITEID** (generated in the fifth step) in the below command. You can check the executed builds over at TestMu AI SmartUI.",
+          "url": "https://www.testmuai.com/support/docs/xcui-visual-regression/#step-6-executing-the-test"
         }
       ]
     }
@@ -249,8 +249,8 @@ export LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-powershell">
-  {`set LT_USERNAME="${ YOUR_LAMBDATEST_USERNAME()}"
-set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
+  {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
+set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
   </CodeBlock>
 </div>
 
@@ -308,7 +308,7 @@ To begin testing, upload your iOS application (.ipa file) to <BrandName />'s ser
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-powershell">
-{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" --location --request POST "https://manual-api.lambdatest.com/app/uploadFramework" --form "appFile=@"<PATH_OF_YOUR_IOS_APP>"" --form "type=\"xcuit-ios\""`}
+{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" --location --request POST "https://manual-api.lambdatest.com/app/uploadFramework" --form "appFile=@<PATH_OF_YOUR_IOS_APP>" --form "type=\"xcuit-ios\""`}
   </CodeBlock>
 </div>
 
@@ -346,7 +346,7 @@ The following sample cURL command shows how to upload a test suite:
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-powershell">
-{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" --location --request POST "https://manual-api.lambdatest.com/app/uploadFramework" --form "appFile=@"<PATH_OF_YOUR_TEST_SUITE_APP>"" --form "type=\"xcuit-ios\""`}
+{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" --location --request POST "https://manual-api.lambdatest.com/app/uploadFramework" --form "appFile=@<PATH_OF_YOUR_TEST_SUITE_APP>" --form "type=\"xcuit-ios\""`}
   </CodeBlock>
 </div>
 
@@ -354,13 +354,13 @@ The following sample cURL command shows how to upload a test suite:
 </Tabs>
 
 :::info
-- Provide the path of your ios application in the above URL in place of `<PATH_OF_YOUR_TEST_SUITE_APP>`
+- Provide the path of your XCUI test suite in the above command in place of `<PATH_OF_YOUR_TEST_SUITE_APP>`
 - Response of above cURL will be a **JSON** object containing the `App URL` of the format - `lt://APP123456789123456789` and will be used in the last step.
 :::
 
-## Step 5: Executing The Test
+## Step 6: Executing The Test
 
-- You will need **base64 encoded authentication** in order to execute your Espresso automation test suite. Enter your `username:accesskey` in **[Basic Authentication Header Generator](https://mixedanalytics.com/knowledge-base/api-connector-encode-credentials-to-base-64/)** to generate your auth token.
+- You will need **base64 encoded authentication** in order to execute your XCUI automation test suite. Enter your `username:accesskey` in **[Basic Authentication Header Generator](https://mixedanalytics.com/knowledge-base/api-connector-encode-credentials-to-base-64/)** to generate your auth token.
 
 Take note of the base64 encoded authentication which needs to be added in the next step.
 
@@ -383,9 +383,9 @@ curl --location 'https://mobile-api.lambdatest.com/framework/v1/xcui/build' \
 --header 'Authorization: Basic BASIC_AUTH_TOKEN' \
 --header 'Content-Type: application/json' \
 --data '{
-    "app" : "APP_ID", //enter your app-id
-    "testSuite": "TEST_SUITE_ID", //enter your test-suite id
-    "device" :  ["iPhone 13-16"], //enter your device names
+    "app" : "APP_ID",
+    "testSuite": "TEST_SUITE_ID",
+    "device" :  ["iPhone 13-16"],
     "smartUI.project": "XCUI-SmartUI-Project",
     "build" : "Proverbial-XCUITest",
     "video" : true,
@@ -418,7 +418,7 @@ Refer to the sample `.yaml` file here
 
 <VerifiedTag value="Verified" />
 
-```bash title="SampleYamlFile.yaml"
+```yaml title="SampleYamlFile.yaml"
 version: "0.2"
 concurrency: 2
 runson: ios
@@ -451,16 +451,16 @@ framework:
     devices: ["iPhone 12 Pro-14", "iPad Air (2019)-16"]
 
     smartUI:
-      project: "Espresso-SmartUI-Project"
+      project: "XCUI-SmartUI-Project"
 
     shards:
       mappings:
       - name: shard1
         strategy: "only-testing/skip-testing"
         values: ["<className>/<className/testName>"]
-     - name: shard2
-       strategy: "only-testing/skip-testing"
-       values: ["<className>/<className/testName>", "<className>/<className/testName>"]
+      - name: shard2
+        strategy: "only-testing/skip-testing"
+        values: ["<className>/<className/testName>", "<className>/<className/testName>"]
 ```
 
 :::tip When shards are added
@@ -479,7 +479,7 @@ If you are using the `deviceSelectionStrategy: all`, then in that case all the t
 **For example:** There are 6 tests and 10 devices mentioned, then the 6 tests will be auto distributed on the devices based on the max concurrency.
 
 
-If you are using the `deviceSelectionStrategy: any`, then in that case all the mentioned tests will be executed on any one device from the list provided. <br/>
+If you are using the `deviceSelectionStrategy: any`, then in that case all the mentioned shards will be executed on any one device from the list provided.<br/>
 **For example:** There are 6 tests and 10 devices mentioned, then the 6 tests will be executed on any one device.
 
 :::
@@ -498,7 +498,7 @@ filters:
       - type: testName
         values: ["LambdaUiKitIOSUITests/testverifyAppLaunch"]
 ```
-This example will run only the 2 classes & one test as mentioned from the TestSuite.
+This example runs only the two test classes and the one test named in the filters.
 
 ## XCTestPlan in Sharding
 To implement the XCTestPlan in Sharding, add the `xctestplan` flag along with `app` and `testSuite` in the [framework](/support/docs/hyperexecute-yaml-version0.2/#framework) flag as shown below:
@@ -509,9 +509,9 @@ To implement the XCTestPlan in Sharding, add the `xctestplan` flag along with `a
 framework:
   name: "ios/xcui"
   args:
-    "app" : "lt://APP_ID",
-    "testSuite": "lt://TEST_SUITE_ID",
-    "xctestplan" : "lt://YOUR_XC_TEST_PLAN_ID" #only when you want to use XCTestPlan
+    app: "lt://APP_ID"
+    testSuite: "lt://TEST_SUITE_ID"
+    xctestplan: "lt://YOUR_XC_TEST_PLAN_ID" #only when you want to use XCTestPlan
 ```
 
 > Refer the documentation to learn how to use [XCTestPlan feature](/support/docs/xctestplan/).

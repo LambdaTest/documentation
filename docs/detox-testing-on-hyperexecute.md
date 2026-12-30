@@ -97,7 +97,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "The detox-skill package includes",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "detox-skill/\n\u251c\u2500\u2500 SKILL.md\n\u2514\u2500\u2500 reference/\n    \u251c\u2500\u2500 playbook.md\n    \u2514\u2500\u2500 advanced-patterns.md"
+        "text": "detox-skill/\n├── SKILL.md\n└── reference/\n    ├── playbook.md\n    └── advanced-patterns.md"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -242,13 +242,17 @@ Use the sample YAML below to configure your execution:
 
 <VerifiedTag value="Verified" />
 
-```yaml reference title="hyperexecute.yaml"
-https://github.com/LambdaTest/LT-detox/blob/main/yaml/hyperexecute.yaml
+```yaml reference title="yaml/hypexRDAndroid.yaml"
+https://github.com/LambdaTest/LT-detox/blob/main/yaml/hypexRDAndroid.yaml
 ```
 
 > 📘 To explore more configuration options and tailor settings to your project needs, check out the [YAML documentation](/support/docs/hyperexecute-yaml-parameters/).
 
-### Step 3: Monitor the Test Execution
+### Step 3: Execute your Test Suite
+
+Run the CLI from the root folder of your project with your YAML file, using the same command as in [Run a Sample Project](#step-3-execute-your-test-suite).
+
+### Step 4: Monitor the Test Execution
 
 Visit the [HyperExecute Dashboard](https://www.testmuai.com/login/?redirectTo=https://hyperexecute.lambdatest.com/hyperexecute) and check your Job status. 
 

@@ -120,7 +120,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "What's Included in the Playwright Skill",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "playwright-skill/\n├── SKILL.md\n└── reference/\n    ├── playbook.md\n    └── advanced-patterns.md"
+        "text": "playwright-skill/\n├── SKILL.md\n├── reference/\n│   ├── api-mocking-visual.md\n│   ├── cloud-integration.md\n│   ├── csharp-patterns.md\n│   ├── debugging-flaky.md\n│   ├── java-patterns.md\n│   ├── mobile-testing.md\n│   ├── page-object-model.md\n│   ├── playbook.md\n│   └── python-patterns.md\n├── scripts/\n│   ├── scaffold-project.sh\n│   └── validate-config.py\n└── templates/\n    ├── lambdatest-setup.ts\n    └── playwright.config.ts"
       }
     ],
     "dateModified": "2026-09-27T00:00:00+05:30"
@@ -230,9 +230,22 @@ The skill ships as a small set of Markdown files that the assistant reads to bui
 ```text
 playwright-skill/
 ├── SKILL.md
-└── reference/
-    ├── playbook.md
-    └── advanced-patterns.md
+├── reference/
+│   ├── api-mocking-visual.md
+│   ├── cloud-integration.md
+│   ├── csharp-patterns.md
+│   ├── debugging-flaky.md
+│   ├── java-patterns.md
+│   ├── mobile-testing.md
+│   ├── page-object-model.md
+│   ├── playbook.md
+│   └── python-patterns.md
+├── scripts/
+│   ├── scaffold-project.sh
+│   └── validate-config.py
+└── templates/
+    ├── lambdatest-setup.ts
+    └── playwright.config.ts
 ```
 
 | Section | Details |

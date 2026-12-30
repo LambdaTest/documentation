@@ -132,7 +132,7 @@ The **Mark as Bug** feature allows you to push your UI related issues/edited scr
 
 ### Gallery
 
-All screenshots and video recordings from test sessions are stored in the Gallery. To access, select **Gallery** from the left toolbar and you'll find the saved screenshots and videos.To download the screenshots or videos to your local machine, click on the Download icon.
+All screenshots and video recordings from test sessions are stored in the Gallery. To access, select **Gallery** from the left toolbar and you'll find the saved screenshots and videos. To download the screenshots or videos to your local machine, click on the Download icon.
 
 <img loading="lazy" src={require('../assets/images/real-device-app-testing/real-device-gallery.webp').default} alt="add" width="1346" height="647" className="doc_img"/>
 
@@ -270,7 +270,7 @@ In the **Device Logs** panel, you can search the logs, filter them with **Filter
 
 ### UI Inspector
 
-The Intelligent **UI Inspector** for real device testing streamlines mobile app testing by enabling direct interaction with devices, allowing testers to efficiently inspect app elements without the need of repeatedly opening and closing the inspector. The Intelligent UI Inspector offers the capability to crеatе custom XPaths еffortlеssly for automation test scripts.
+The Intelligent **UI Inspector** for real device testing streamlines mobile app testing by enabling direct interaction with devices, allowing testers to efficiently inspect app elements without the need of repeatedly opening and closing the inspector. The Intelligent UI Inspector offers the capability to create custom XPaths effortlessly for automation test scripts.
 
 :::note
 To learn more, see the [UI Inspector](/support/docs/ui-inspector/) and [Appium Inspector](/support/docs/appium-inspector-on-real-devices-app/) documentation.

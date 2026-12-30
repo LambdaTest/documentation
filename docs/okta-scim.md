@@ -90,7 +90,7 @@ Integrate SCIM With <BrandName />:
 
 <img loading="lazy" src={require('../assets/images/lambdatest-scim/scim-base-url.png').default} alt="Image" width="404" height="206"  className="doc_img img_center"/><br/>
 
-**Step 4:** Sign in to the [Okta](https://developer.okta.com). Select Enterprise Applications, then select Applications tab.
+**Step 4:** Sign in to the Okta Admin Console. In the left menu, select **Applications**, then **Applications**.
 <img loading="lazy" src={require('../assets/images/lambdatest-scim/okta/applications-tab.png').default} alt="Image" width="404" height="206"  className="doc_img img_center"/><br/>
 
 **Step 5:** In the applications list, select application used for <BrandName /> SSO setup
@@ -123,7 +123,7 @@ For creating custom attribute in Okta, go to Directory > Profile Editor > Add At
 Enter Display Name as per your choice 
 Enter Variable name as **OrganizationRole**
 Enter External name as **OrganizationRole**
-Enter External namespace as **urn:ietf:params:scim:schemas:extension:<BrandName />:2.0:User**
+Enter External namespace as **urn:ietf:params:scim:schemas:extension:LambdaTest:2.0:User**
 <img loading="lazy" src={require('../assets/images/sso/img_18.png').default} alt="okta integration" width="944" height="487" className="doc_img"/>
 
 Set the data type as **String**
