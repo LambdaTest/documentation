@@ -2,7 +2,7 @@
 id: smartui-screenshot-retention
 title: Screenshot Retention and Expiry in SmartUI
 sidebar_label: Screenshot Retention
-description: Learn when SmartUI screenshots expire, how to see which baseline is about to expire, how to retain or auto extend a baseline, how long an expired baseline can be recovered, and how to set up expiry alerts.
+description: "Learn when SmartUI screenshots expire, how to retain or auto-extend a baseline, how long an expired baseline can be recovered and how to set expiry alerts."
 keywords:
   - SmartUI screenshot retention
   - SmartUI screenshot expiry
@@ -33,7 +33,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/smartui-screenshot-retention/"
     },
     "headline": "Screenshot Retention and Expiry in SmartUI",
-    "description": "Learn when SmartUI screenshots expire, how to see which baseline is about to expire, how to retain or auto extend a baseline, how long an expired baseline can be recovered, and how to set up expiry alerts.",
+    "description": "Learn when SmartUI screenshots expire, how to retain or auto-extend a baseline, how long an expired baseline can be recovered and how to set expiry alerts.",
     "url": "https://www.testmuai.com/support/docs/smartui-screenshot-retention/",
     "image": {
       "@type": "ImageObject",

@@ -3,7 +3,7 @@ id: real-time-desktop-browser-testing-tools
 title: How to use Testing Tools for Desktop Browsers?
 hide_title: false
 sidebar_label: Testing Tools
-description: Enhance your web testing with TestMu AI's comprehensive tool suite. Capture screenshots, record sessions, manage files, and more. Test across devices, browsers, and locations for optimal results.
+description: "Enhance your web testing with TestMu AI's comprehensive tool suite. Capture screenshots, record sessions, manage files, and more."
 keywords:
   - real time testing in testmu ai
   - testmu ai real time testing feature
@@ -37,7 +37,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/real-time-desktop-browser-testing-tools/"
     },
     "headline": "How to use Testing Tools for Desktop Browsers?",
-    "description": "Enhance your web testing with TestMu AI's comprehensive tool suite. Capture screenshots, record sessions, manage files, and more. Test across devices, browsers, and locations for optimal results.",
+    "description": "Enhance your web testing with TestMu AI's comprehensive tool suite. Capture screenshots, record sessions, manage files, and more.",
     "url": "https://www.testmuai.com/support/docs/real-time-desktop-browser-testing-tools/",
     "image": {
       "@type": "ImageObject",

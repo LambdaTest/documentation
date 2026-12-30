@@ -3,7 +3,7 @@ id: integrate-lambdatest-extension-with-azure-pipelines
 hide_title: true
 title: Integrate TestMu AI Extension With Azure Pipelines
 sidebar_label: TestMu AI Extension With Azure Pipelines
-description: Now integrate your Azure Pipelines with TestMu AI extension plugin to automate your test scripts. Perform live interactive and automated cross-browser testing on 3000+ real browsers and operating systems online using TestMu AI.
+description: "Now integrate your Azure Pipelines with TestMu AI extension plugin to automate your test scripts."
 keywords:
     - azure pipelines extensions
     - azure pipelines add extension
@@ -38,7 +38,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/integrate-testmu-extension-with-azure-pipelines/"
     },
     "headline": "Integrate TestMu AI Extension With Azure Pipelines",
-    "description": "Now integrate your Azure Pipelines with TestMu AI extension plugin to automate your test scripts. Perform live interactive and automated cross-browser testing on 3000+ real browsers and operating systems online using TestMu AI.",
+    "description": "Now integrate your Azure Pipelines with TestMu AI extension plugin to automate your test scripts.",
     "url": "https://www.testmuai.com/support/docs/integrate-testmu-extension-with-azure-pipelines/",
     "image": {
       "@type": "ImageObject",

@@ -1,6 +1,6 @@
 ---
 id: ios-entitlements
-title: iOS Entitlements
+title: "iOS Entitlements and App Re-signing on Real Devices"
 hide_title: true
 sidebar_label: iOS Entitlements
 description: Learn how app re-signing affects iOS entitlements on TestMu AI Real Devices, which entitlements are supported, and how to test with your original signature.
@@ -29,7 +29,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/ios-entitlements/"
     },
-    "headline": "iOS Entitlements",
+    "headline": "iOS Entitlements and App Re-signing on Real Devices",
     "description": "Learn how app re-signing affects iOS entitlements on TestMu AI Real Devices, which entitlements are supported, and how to test with your original signature.",
     "url": "https://www.testmuai.com/support/docs/ios-entitlements/",
     "image": {

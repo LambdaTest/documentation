@@ -805,7 +805,7 @@ cypressOps:
 ```
 
 :::tip
-You can download network logs via the Automate Dashboard. You can visualize HAR files using the [HAR Viewer](http://www.softwareishard.com/har/viewer/).
+You can download network logs via the Automate Dashboard. You can visualize HAR files using the [Google HAR Analyzer](https://toolbox.googleapps.com/apps/har_analyzer/).
 :::
 
 ### Detailed Cypress Command Logs

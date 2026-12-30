@@ -89,21 +89,21 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Leverage .lt.yaml file",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "User: salmank\nKey: 123456789abcdefghijklmnopqrstuv\nTunnelName: LambdaTest"
+        "text": "User: YOUR_USERNAME\nKey: 123456789abcdefghijklmnopqrstuv\nTunnelName: LambdaTest"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "You will add the verbose flag in your YAML file",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "User: salmank\nKey: 123456789abcdefghijklmnopqrstuv\nTunnelName: LambdaTest\nVerbose: True"
+        "text": "User: YOUR_USERNAME\nKey: 123456789abcdefghijklmnopqrstuv\nTunnelName: LambdaTest\nVerbose: True"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Using The Tunnel InfoAPIs",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "LT --user salmank@lambdatest.com --key 123456789abcdefghijklmnopqrstuv --tunnelName LambdaTest --infoAPIPort 8000"
+        "text": "LT --user user@example.com --key 123456789abcdefghijklmnopqrstuv --tunnelName LambdaTest --infoAPIPort 8000"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -131,7 +131,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "AllowHost In Tunnel",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "\u2013allowHosts <comma_separated_domains>"
+        "text": "--allowHosts <comma_separated_domains>"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -145,9 +145,9 @@ import VerifiedTag from '@site/src/component/verifiedTag';
   }) }}
 />
 
-**<BrandName /> Tunnel** feature allows you to test your **private server URLs** or **locally hosted web-apps** or **websites** on **3000+** real browsers through <BrandName />. However, sometimes corporate firewalls and proxy settings may have restricted you to leverage the <BrandName /> Tunnel binary. Not anymore though, as we’ve come up with a new binary for <BrandName /> Tunnel. <BrandName /> Tunnel follows various protocols such as **Web Socket, TCP** etc. to help you establish a secure and unique tunnel connection between your system and <BrandName /> cloud servers.
+<BrandName /> Tunnel lets cloud browsers open sites on your machine or private network. This page covers the less common options: a settings file, sites with self-signed certificates, the info API, log levels, and choosing which domains go through the tunnel. New to the tunnel? Start with [testing locally hosted pages](/support/docs/testing-locally-hosted-pages/).
 
-You can download the **<BrandName /> Tunnel binary** that will help you establish a secure connection through corporate firewalls between your computer and [TestMu AI](https://www.testmuai.com/) cloud servers for a testing locally hosted website or web-applications. You can test plain **HTML, CSS, PHP, Python** or other similar web files saved on your local system, over combinations of operating systems, browsers, and screen resolutions that are available on <BrandName />.
+Download the binary for your system:
 
 | Download Links                                                                     |
 | ---------------------------------------------------------------------------------- |
@@ -206,7 +206,7 @@ Here is an example of the `.lt.yaml` file.
 <VerifiedTag value="Verified" />
 
 ```yaml
-User: salmank
+User: YOUR_USERNAME
 Key: 123456789abcdefghijklmnopqrstuv
 TunnelName: LambdaTest
 ```
@@ -218,7 +218,7 @@ Similarly, you can go ahead and pass any other variables by just specifying them
 <VerifiedTag value="Verified" />
 
 ```yaml
-User: salmank
+User: YOUR_USERNAME
 Key: 123456789abcdefghijklmnopqrstuv
 TunnelName: LambdaTest
 Verbose: True
@@ -235,7 +235,7 @@ The **MITM(Man-in-the-middle)** mode enables you to test websites using self-sig
 
 You can test such websites by leveraging the **MITM** mode. The command will look like this:
 
-`LT --user salmank@lambdatest.com --key 123456789abcdefghijklmnopqrstuv --tunnelName LambdaTest --mitm`
+`LT --user user@example.com --key 123456789abcdefghijklmnopqrstuv --tunnelName LambdaTest --mitm`
 
 Here is a screenshot of the same website that was throwing an error earlier but can now be tested by running the **MITM** mode.
 
@@ -247,7 +247,7 @@ By using the tunnel **Info APIs**, you can fetch the current status of the tunne
 <VerifiedTag value="Verified" />
 
 ```bash
-LT --user salmank@lambdatest.com --key 123456789abcdefghijklmnopqrstuv --tunnelName LambdaTest --infoAPIPort 8000
+LT --user user@example.com --key 123456789abcdefghijklmnopqrstuv --tunnelName LambdaTest --infoAPIPort 8000
 ```
 
 <img loading="lazy" src={require('../assets/images/lambda-tunnel-for-corporate-firewalls/Using-Tunnel-InfoAPIs.webp').default} alt="Advanced <BrandName /> Tunnel" width="1356" height="683" className="doc_img"/>
@@ -273,7 +273,7 @@ curl -X DELETE http://127.0.0.1:8000/api/v1.0/stop
 <img loading="lazy" src={require('../assets/images/lambda-tunnel-for-corporate-firewalls/stop-current-tunnel.webp').default} alt="Advanced <BrandName /> Tunnel" width="1365" height="223" className="doc_img"/>
 
 ### Tunnel Logs
-The --log-level flag in the <BrandName /> CLI is used to specify the desired log level for tunnel logs. This feature enables users to control the verbosity of logs generated during tunnel operations, making it easier to debug or monitor activities as needed.
+The --log-level flag of the tunnel is used to specify the desired log level for tunnel logs. This feature enables users to control the verbosity of logs generated during tunnel operations, making it easier to debug or monitor activities as needed.
 
 <VerifiedTag value="Verified" />
 
@@ -297,13 +297,13 @@ With the latest tunnel binary release we have introduced the capability to provi
 <VerifiedTag value="Verified" />
 
 ```bash
-–allowHosts <comma_separated_domains>
+--allowHosts <comma_separated_domains>
 ```
 
 <VerifiedTag value="Verified" />
 
 ```bash title="Example"
-LT  --user <username> --key <accessKey> –allowHosts google.com,apple.com,amazon.com
+LT  --user <username> --key <accessKey> --allowHosts google.com,apple.com,amazon.com
 ```
 
 **Explanation:**

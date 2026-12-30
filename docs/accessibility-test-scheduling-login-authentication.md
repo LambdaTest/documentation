@@ -2,7 +2,7 @@
 id: accessibility-test-scheduling-login-authentication
 title: Login & Authentication for Scheduled Scans
 sidebar_label: Login & Authentication
-description: Create reusable login configurations from the scheduler or dashboard. Choose Basic, Form, or Multi-page authentication and attach them to scheduled accessibility scans.
+description: "Create reusable login configurations from the scheduler or dashboard."
 keywords:
   - Accessibility scheduling
   - Login configuration
@@ -32,7 +32,7 @@ import { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/accessibility-test-scheduling-login-authentication/"
     },
     "headline": "Login & Authentication for Scheduled Scans",
-    "description": "Create reusable login configurations from the scheduler or dashboard. Choose Basic, Form, or Multi-page authentication and attach them to scheduled accessibility scans.",
+    "description": "Create reusable login configurations from the scheduler or dashboard.",
     "url": "https://www.testmuai.com/support/docs/accessibility-test-scheduling-login-authentication/",
     "image": {
       "@type": "ImageObject",

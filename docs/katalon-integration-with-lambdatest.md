@@ -3,7 +3,7 @@ id: katalon-integration-with-lambdatest
 title: Step By Step Guide to Integrate TestMu AI With Katalon
 hide_title: true
 sidebar_label: Katalon
-description: TestMu AI offers integration with Katalon Studio to ease your automated cross browser testing process through their Selenium grid consisting more than 3000+ browsers.
+description: "Integrate Katalon Studio with TestMu AI to run automated cross browser tests on a Selenium grid of 3000+ browsers."
 keywords:
   - testmu ai integrations
   - katalon
@@ -34,7 +34,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/katalon-integration-with-testmu/"
     },
     "headline": "Step By Step Guide to Integrate TestMu AI With Katalon",
-    "description": "TestMu AI offers integration with Katalon Studio to ease your automated cross browser testing process through their Selenium grid consisting more than 3000+ browsers.",
+    "description": "Integrate Katalon Studio with TestMu AI to run automated cross browser tests on a Selenium grid of 3000+ browsers.",
     "url": "https://www.testmuai.com/support/docs/katalon-integration-with-testmu/",
     "image": {
       "@type": "ImageObject",
@@ -82,7 +82,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "How To Integrate TestMu AI With Katalon?",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JSON",
-        "text": "Remote URL = \"http://username:accessKey@hub.lambdatest.com/wd/hub\" \n \n/* Below is an example remote URL based on the image shared above in Step 2.*/\n \nExample remote URL = \"http://harshitp:ABCD1234PQRS@hub.lambdatest.com/wd/hub\""
+        "text": "Remote URL = \"http://username:accessKey@hub.lambdatest.com/wd/hub\" \n \n/* Below is an example remote URL based on the image shared above in Step 2.*/\n \nExample remote URL = \"http://your_username:your_access_key@hub.lambdatest.com/wd/hub\""
       }
     ],
     "dateModified": "2026-07-31T21:18:17+05:30"
@@ -125,7 +125,7 @@ Remote URL = "http://username:accessKey@hub.lambdatest.com/wd/hub"
  
 /* Below is an example remote URL based on the image shared above in Step 2.*/
  
-Example remote URL = "http://harshitp:ABCD1234PQRS@hub.lambdatest.com/wd/hub"
+Example remote URL = "http://your_username:your_access_key@hub.lambdatest.com/wd/hub"
 ```
 
 **Step 4:** Visit <BrandName /> Capabilities Generator for declaring desired capabilities. For instance, if you wish to test on macOS High Sierra using Firefox browser then desired capabilities for Java frameworks would look like below.

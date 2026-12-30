@@ -122,7 +122,7 @@ When you run Cypress tests on TestMu AI, the `lambdatest-cypress` CLI is how you
 ## General Syntax
 ***
 
-Every TestMu AI Cypress CLI command follows the same pattern: the CLI name, a command, then optional flags. Use this basic syntax as the template for the commands documented below.
+Every TestMu AI Cypress CLI command follows the same pattern: the CLI name, a command, then optional flags. Use this basic syntax as the template for the commands documented below. If the CLI is not installed yet, run `npm install -g lambdatest-cypress-cli`.
 
 <VerifiedTag value="Verified" />
 
@@ -206,7 +206,9 @@ The table below lists the additional flags available with the `run` command, alo
 | `--sync, --sync-mode` | Enable sync mode to wait for test completion | String |
 | `--autostart, --tat` | Enable tunnel auto start | String |
 | `--headless, --headless-mode` | Run tests in headless mode | Boolean |
+| `--es, --exclude_specs` | Spec files or patterns to leave out, separated by commas | String |
 | `--net, --network` | Capture network logs | String |
+| `--exclude_localhost_traffic, --elt` | Keep localhost traffic out of the tunnel | String |
 | `--eof, --exit-on-failure` | Exit with code 1 on failure | String |
 | `--cy, --cypress_settings` | Pass Cypress settings | String |
 | `--geo, --geo_location` | Pass geo country code | String |
@@ -260,7 +262,7 @@ The table below lists the additional arguments available with the `build-info` c
 ## `build-stop` Command
 ***
 
-Use the `build-stop` command to stop all the tests in a build, either by session id or by targeting the last test session.
+Use the `build-stop` command to stop all the tests in a build, either by build ID or by targeting the last build.
 
 <VerifiedTag value="Verified" />
 
@@ -272,16 +274,18 @@ The table below lists the additional arguments available with the `build-stop` c
 
 | Flag             | Purpose   | 
 | -------------------- | --------- | 
-| `--id, --session_id` | Identifies the session | 
-| `--sls, --stop_last_session` | Stop the last test session | 
+| `--id, --build_id` | The build to stop | 
+| `--slb, --stop_last_build` | Stop the last build | 
+| `--user, --username` | Your TestMu AI username | 
+| `--ak, --access_key` | Your TestMu AI access key | 
 
-Passing `--stop_last_session` stops the most recent test session.
+Passing `--stop_last_build` stops the most recent build.
 
-<img loading="lazy" src={require('../assets/images/cypressten/build_stop.png').default} alt="Terminal output of build-stop using the stop_last_session flag" width="710" height="224"  className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/cypressten/build_stop.png').default} alt="Terminal output of build-stop stopping the last session" width="710" height="224"  className="doc_img"/>
 
-Passing `--session_id` stops the specific session you identify.
+Passing `--build_id` stops the build you name.
 
-<img loading="lazy" src={require('../assets/images/cypressten/id_build_stop.png').default} alt="Terminal output of build-stop using the session_id flag" width="710" height="224"  className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/cypressten/id_build_stop.png').default} alt="Terminal output of build-stop for one build" width="710" height="224"  className="doc_img"/>
 
 ## Related Cypress Guides
 ***

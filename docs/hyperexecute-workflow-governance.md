@@ -3,7 +3,7 @@ id: hyperexecute-workflow-governance
 title: "Workflow Governance in HyperExecute"
 hide_title: false
 sidebar_label: Workflow Governance
-description: "Set org-level defaults and guardrails for HyperExecute workflows: cap active workflows per project, bound how far in the future a workflow can be scheduled, and auto-disable workflows that fail repeatedly."
+description: "Set org-level guardrails for HyperExecute workflows: cap active workflows per project, bound scheduling lead time and auto-disable repeatedly failing ones."
 keywords:
   - TestMu AI HyperExecute
   - TestMu AI HyperExecute help
@@ -34,7 +34,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/hyperexecute-workflow-governance/"
     },
     "headline": "Workflow Governance in HyperExecute",
-    "description": "Set org-level defaults and guardrails for HyperExecute workflows: cap active workflows per project, bound how far in the future a workflow can be scheduled, and auto-disable workflows that fail repeatedly.",
+    "description": "Set org-level guardrails for HyperExecute workflows: cap active workflows per project, bound scheduling lead time and auto-disable repeatedly failing ones.",
     "url": "https://www.testmuai.com/support/docs/hyperexecute-workflow-governance/",
     "image": {
       "@type": "ImageObject",

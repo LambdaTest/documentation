@@ -79,7 +79,7 @@ Build started on Tue Jul 9 05:43:39 UTC 2019
 [Container] 2019/07/09 05:43:39 Running command cd conf
 [Container] 2019/07/09 05:43:39 Running command protractor single.conf.js
 [05:43:39] I/launcher - Running 1 instances of WebDriver
-[05:43:39] I/hosted - Using the selenium server at https://user:bX3VZpiN4Tp7cLD7MTfoXqqOZK3q7Xov7UcSCwGQkzf1MEB6bI@hub.lambdatest.com/wd/hub
+[05:43:39] I/hosted - Using the selenium server at https://LT_USERNAME:LT_ACCESS_KEY@hub.lambdatest.com/wd/hub
 Started
 •[32m.•[0m
 1 spec, 0 failures

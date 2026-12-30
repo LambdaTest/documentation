@@ -1,6 +1,6 @@
 ---
 id: playwright-ios-guide
-title: How to Run Playwright iOS Tests on TestMu AI
+title: "Playwright iOS Testing on Real Devices"
 hide_title: true
 toc_max_heading_level: 2
 sidebar_label: "iOS Testing"
@@ -34,7 +34,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/playwright-ios-device/"
     },
-    "headline": "How to Run Playwright iOS Tests on TestMu AI",
+    "headline": "Playwright iOS Testing on Real Devices",
     "description": "Run Playwright tests on real iOS devices with TestMu AI across Node.js, Java, C#, and Python, including Apple Pay automation on Safari.",
     "url": "https://www.testmuai.com/support/docs/playwright-ios-device/",
     "image": {
@@ -83,7 +83,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Set credentials on Windows",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "set LT_USERNAME=\"YOUR_LAMBDATEST_USERNAME\"\nset LT_ACCESS_KEY=\"YOUR_LAMBDATEST_ACCESS_KEY\""
+        "text": "set LT_USERNAME=YOUR_LAMBDATEST_USERNAME\nset LT_ACCESS_KEY=YOUR_LAMBDATEST_ACCESS_KEY"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -151,7 +151,7 @@ Playwright testing on real iOS devices is currently in **Beta**. To enable this 
 :::
 
 :::tip Supported Versions
-- Playwright versions **v1.53.0** to **v1.60.0** are supported for iOS Real Device testing (excluding **v1.54.0**).
+- Playwright versions **v1.53.0** to **v1.65.0** are supported for iOS Real Device testing (excluding **v1.54.0**).
 - All languages use the **stock Playwright packages**, with no custom forks or client-side changes required.
 - Playwright v1.53.0 is currently supported for Playwright C# (for Android & iOS).
 :::
@@ -166,8 +166,8 @@ Before you run a test, set your TestMu AI username and access key in your enviro
 <VerifiedTag value="Verified" />
 
 ```bash
-set LT_USERNAME="YOUR_LAMBDATEST_USERNAME"
-set LT_ACCESS_KEY="YOUR_LAMBDATEST_ACCESS_KEY"
+set LT_USERNAME=YOUR_LAMBDATEST_USERNAME
+set LT_ACCESS_KEY=YOUR_LAMBDATEST_ACCESS_KEY
 ```
 
 **macOS/Linux**
@@ -385,6 +385,7 @@ python playwright_ios_test.py
 ```java title="PlaywrightIosTest.java"
 package com.lambdatest;
 
+import java.util.HashMap;
 import com.microsoft.playwright.*;
 import com.google.gson.Gson;
 import java.net.URLEncoder;
@@ -393,19 +394,18 @@ import java.util.Map;
 
 public class PlaywrightIosTest {
     public static void main(String[] args) {
-        Map<String, Object> ltOptions = Map.of(
-            "platformName", "ios",
-            "deviceName", "iPhone 16",
-            "platformVersion", "18",
-            "isRealMobile", true,
-            "build", "Playwright iOS Build",
-            "name", "Playwright iOS Test",
-            "user", System.getenv("LT_USERNAME"),
-            "accessKey", System.getenv("LT_ACCESS_KEY"),
-            "network", true,
-            "video", true,
-            "console", true
-        );
+        Map<String, Object> ltOptions = new HashMap<>();
+        ltOptions.put("platformName", "ios");
+        ltOptions.put("deviceName", "iPhone 16");
+        ltOptions.put("platformVersion", "18");
+        ltOptions.put("isRealMobile", true);
+        ltOptions.put("build", "Playwright iOS Build");
+        ltOptions.put("name", "Playwright iOS Test");
+        ltOptions.put("user", System.getenv("LT_USERNAME"));
+        ltOptions.put("accessKey", System.getenv("LT_ACCESS_KEY"));
+        ltOptions.put("network", true);
+        ltOptions.put("video", true);
+        ltOptions.put("console", true);
 
         Map<String, Object> capabilities = Map.of("LT:Options", ltOptions);
         String capsJson = new Gson().toJson(capabilities);
@@ -743,7 +743,7 @@ Some websites show a pop-up, such as a notification prompt, after the page loads
 
 <TabItem value="nodejs" label="Node.js" default>
 
-```bash
+```javascript
 const { errors } = require("playwright");
 
 async function dismissNotificationPrompt(page) {
@@ -765,7 +765,7 @@ await dismissNotificationPrompt(page);
 
 <TabItem value="python" label="Python" default>
 
-```bash
+```python
 from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
 
 def dismiss_notification_prompt(page):
@@ -784,8 +784,8 @@ dismiss_notification_prompt(page)
 
 <TabItem value="java" label="Java" default>
 
-```bash
-static void dismissChromeNotificationPrompt(Page page) {
+```java
+static void dismissNotificationPrompt(Page page) {
     Locator noThanks = page.getByText("No thanks");
     try {
         noThanks.waitFor(new Locator.WaitForOptions()
@@ -799,7 +799,7 @@ static void dismissChromeNotificationPrompt(Page page) {
 
 // Call after page load
 page.navigate("https://your-website.com");
-dismissChromeNotificationPrompt(page);
+dismissNotificationPrompt(page);
 ```
 
 </TabItem> 

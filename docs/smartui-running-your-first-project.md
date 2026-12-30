@@ -106,7 +106,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Setting Project Token",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "set PROJECT_TOKEN=\"123456#1234abcd-****-****-****-************\""
+        "text": "set PROJECT_TOKEN=123456#1234abcd-****-****-****-************"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -120,21 +120,21 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Setting TestMu AI Credentials (for Hooks)",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "export LT_USERNAME=\"${YOUR_LAMBDATEST_USERNAME}\"\nexport LT_ACCESS_KEY=\"${YOUR_LAMBDATEST_ACCESS_KEY}\""
+        "text": "export LT_USERNAME=\"YOUR_LAMBDATEST_USERNAME\"\nexport LT_ACCESS_KEY=\"YOUR_LAMBDATEST_ACCESS_KEY\""
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Setting TestMu AI Credentials (for Hooks)",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "set LT_USERNAME=\"${YOUR_LAMBDATEST_USERNAME}\"\nset LT_ACCESS_KEY=\"${YOUR_LAMBDATEST_ACCESS_KEY}\""
+        "text": "set LT_USERNAME=YOUR_LAMBDATEST_USERNAME\nset LT_ACCESS_KEY=YOUR_LAMBDATEST_ACCESS_KEY"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Setting TestMu AI Credentials (for Hooks)",
         "codeSampleType": "code snippet",
         "programmingLanguage": "PowerShell",
-        "text": "$env:LT_USERNAME=\"${YOUR_LAMBDATEST_USERNAME}\"\n$env:LT_ACCESS_KEY=\"${YOUR_LAMBDATEST_ACCESS_KEY}\""
+        "text": "$env:LT_USERNAME=\"YOUR_LAMBDATEST_USERNAME\"\n$env:LT_ACCESS_KEY=\"YOUR_LAMBDATEST_ACCESS_KEY\""
       },
       {
         "@type": "SoftwareSourceCode",
@@ -162,7 +162,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "The smartui-skill package includes",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "smartui-skill/\n\u251c\u2500\u2500 SKILL.md\n\u2514\u2500\u2500 reference/\n    \u251c\u2500\u2500 playbook.md\n    \u2514\u2500\u2500 advanced-patterns.md"
+        "text": "smartui-skill/\n├── SKILL.md\n└── reference/\n    └── playbook.md\n"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -232,7 +232,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
   ]) }}
 />
 
-This guide will walk you through the process of running your first visual regression test using SmartUI, a powerful feature of <BrandName /> that ensures your web applications look flawless across all browsers and devices.
+To run a first visual test, create a SmartUI project, install the CLI, set your project token, add a screenshot call to a test, and run it. The result opens in the SmartUI dashboard.
 ## Prerequisites
 
 - Basic understanding of Command Line Interface and Selenium is required.
@@ -273,7 +273,7 @@ Download or Clone the code sample code repository from the <BrandName /> GitHub 
 ```
 
 :::note
-You can check the latest version of [lambdatest-java-sdk]( https://mvnrepository.com/artifact/io.github.lambdatest/lambdatest-java-sdk) and update the latest version accordingly.
+You can check the latest version of [lambdatest-java-sdk](https://mvnrepository.com/artifact/io.github.lambdatest/lambdatest-java-sdk) and update the latest version accordingly.
 :::
 
 - Install your CLI and required modules for running SmartUI SDK and compile your defined dependencies in the `pom.xml` file:
@@ -308,7 +308,7 @@ export PROJECT_TOKEN="123456#1234abcd-****-****-****-************"
 <TabItem value='Windows' label='Windows - CMD'>
 
 ```bash
-set PROJECT_TOKEN="123456#1234abcd-****-****-****-************"
+set PROJECT_TOKEN=123456#1234abcd-****-****-****-************
 ```
 
 </TabItem>
@@ -329,31 +329,31 @@ $env:PROJECT_TOKEN="123456#1234abcd-****-****-****-************"
 <TabItem value='MacOS/Linux-1' label='MacOS/Linux' default>
 
 ```bash
-export LT_USERNAME="${YOUR_LAMBDATEST_USERNAME}"
-export LT_ACCESS_KEY="${YOUR_LAMBDATEST_ACCESS_KEY}"
+export LT_USERNAME="YOUR_LAMBDATEST_USERNAME"
+export LT_ACCESS_KEY="YOUR_LAMBDATEST_ACCESS_KEY"
 ```
 
 </TabItem>
 <TabItem value="Windows-1" label='Windows - CMD'>
 
 ```bash
-set LT_USERNAME="${YOUR_LAMBDATEST_USERNAME}"
-set LT_ACCESS_KEY="${YOUR_LAMBDATEST_ACCESS_KEY}"
+set LT_USERNAME=YOUR_LAMBDATEST_USERNAME
+set LT_ACCESS_KEY=YOUR_LAMBDATEST_ACCESS_KEY
 ```
 
 </TabItem>
 <TabItem value="PowerShell-1" label='PowerShell'>
 
 ```powershell
-$env:LT_USERNAME="${YOUR_LAMBDATEST_USERNAME}"
-$env:LT_ACCESS_KEY="${YOUR_LAMBDATEST_ACCESS_KEY}"
+$env:LT_USERNAME="YOUR_LAMBDATEST_USERNAME"
+$env:LT_ACCESS_KEY="YOUR_LAMBDATEST_ACCESS_KEY"
 ```
 
 </TabItem>
 </Tabs>
 
 :::info
-- For CLI projects, use `PROJECT_TOKEN` (no username/access key needed)
+- For CLI projects, set `PROJECT_TOKEN`. If your tests run on the <BrandName /> grid, as the sample does with `sdk-cloud.xml`, set `LT_USERNAME` and `LT_ACCESS_KEY` too
 - For Hooks (Selenium, Playwright, etc.), use `LT_USERNAME` and `LT_ACCESS_KEY`
 :::
 
@@ -471,8 +471,7 @@ The smartui-skill package includes:
 smartui-skill/
 ├── SKILL.md
 └── reference/
-    ├── playbook.md
-    └── advanced-patterns.md
+    └── playbook.md
 ```
 
 It provides structured guidance for:

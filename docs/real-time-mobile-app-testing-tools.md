@@ -3,7 +3,7 @@ id: real-time-mobile-app-testing-tools
 title: How to use Testing Tools for Mobile Applications?
 hide_title: false
 sidebar_label: Testing Tools
-description: Enhance mobile app testing with TestMu AI's comprehensive tools. Simulate actions, capture screenshots, record sessions, and more. Test across devices, locations, and network conditions for optimal results.
+description: "Enhance mobile app testing with TestMu AI's comprehensive tools. Simulate actions, capture screenshots, record sessions, and more."
 keywords:
   - real time testing in testmu ai
   - testmu ai real time testing feature
@@ -37,7 +37,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/real-time-mobile-app-testing-tools/"
     },
     "headline": "How to use Testing Tools for Mobile Applications?",
-    "description": "Enhance mobile app testing with TestMu AI's comprehensive tools. Simulate actions, capture screenshots, record sessions, and more. Test across devices, locations, and network conditions for optimal results.",
+    "description": "Enhance mobile app testing with TestMu AI's comprehensive tools. Simulate actions, capture screenshots, record sessions, and more.",
     "url": "https://www.testmuai.com/support/docs/real-time-mobile-app-testing-tools/",
     "image": {
       "@type": "ImageObject",
@@ -81,7 +81,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
     "dateModified": "2026-02-12T19:51:34+05:30"
   }) }}
 />
-<BrandName /> offers a comprehensive suite of real-time mobile app testing tools designed to enhance the efficiency of your testing process. This guide provides detailed instructions on how to utilize each and every tool.
+During a live mobile app session, a toolbar gives you device controls, app controls, screenshots, video, bug logging, location, files and network speed. This page explains each button.
 
 ## Device Controls
 The Device Controls feature allows you to simulate various actions on your test device during a testing session, enabling comprehensive testing of your web applications' behavior in real-world scenarios.
@@ -102,9 +102,9 @@ Clear cached data from the device to test the application or website in a fresh 
 <img loading="lazy" src={require('../assets/images/real-time-testing/mobile-app/clear-cache-ios-app.png').default} alt="Image" className="doc_img"/>
 
 ## App Controls
-The App Controls feature provides programmatic control over the applications installed on the emulator or real device:
+App Controls manage the apps on the device:
 
-- **Install New App:** Programmatically install new applications on the test device without manual intervention.
+- **Install New App:** Install another app without ending the session.
 - **Kill Existing App:** Terminate running apps to test scenarios like crash recovery, app restart, or handling unexpected closures.
 - **Uninstall App:** Uninstall the app to validate installation flows, or clean up the environment between tests.
 

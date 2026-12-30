@@ -3,7 +3,7 @@ id: webhooks-integration
 title: Webhooks Integration With TestMu AI
 hide_title: false
 sidebar_label: Webhooks
-description: Integrate Webhooks with TestMu AI to receive real-time build data notifications on your specified endpoints. Configure webhook URLs to automate your testing workflows.
+description: "Integrate Webhooks with TestMu AI to receive real-time build data notifications on your specified endpoints."
 keywords:
   - webhooks integration
   - testmu ai integration
@@ -31,7 +31,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/webhooks-integration/"
     },
     "headline": "Webhooks Integration With TestMu AI",
-    "description": "Integrate Webhooks with TestMu AI to receive real-time build data notifications on your specified endpoints. Configure webhook URLs to automate your testing workflows.",
+    "description": "Integrate Webhooks with TestMu AI to receive real-time build data notifications on your specified endpoints.",
     "url": "https://www.testmuai.com/support/docs/webhooks-integration/",
     "image": {
       "@type": "ImageObject",

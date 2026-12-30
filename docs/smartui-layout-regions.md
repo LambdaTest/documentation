@@ -3,7 +3,7 @@ id: smartui-layout-regions
 title: Layout Regions in SmartUI
 hide_title: true
 sidebar_label: Layout Regions
-description: Learn how to draw a Layout Region in the SmartUI annotation tool so a single area of a web page or PDF is compared for structure only, while the rest of the capture keeps its normal comparison mode.
+description: "Draw a Layout Region in the SmartUI annotation tool so one area of a web page or PDF is compared for structure only, while the rest keeps its comparison mode."
 keywords:
   - Layout Region
   - Layout Regions
@@ -45,7 +45,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/smartui-layout-regions/"
     },
     "headline": "Layout Regions in SmartUI",
-    "description": "Learn how to draw a Layout Region in the SmartUI annotation tool so a single area of a web page or PDF is compared for structure only, while the rest of the capture keeps its normal comparison mode.",
+    "description": "Draw a Layout Region in the SmartUI annotation tool so one area of a web page or PDF is compared for structure only, while the rest keeps its comparison mode.",
     "url": "https://www.testmuai.com/support/docs/smartui-layout-regions/",
     "image": {
       "@type": "ImageObject",

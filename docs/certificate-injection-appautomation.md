@@ -3,7 +3,7 @@ id: certificate-injection-appautomation
 title: Certificate Injection in App Automation on Real Devices
 hide_title: true
 sidebar_label: Certificate Injection
-description: Install custom CA certificates and client identities on TestMu AI real devices during Appium app automation sessions to test certificate-based authentication, SSL pinning, and mutual TLS.
+description: "Install custom CA certificates and client identities on real devices in Appium app automation to test certificate-based auth, SSL pinning and mutual TLS."
 keywords:
   - certificate injection
   - certificate based authentication
@@ -49,7 +49,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/certificate-injection-appautomation/"
     },
     "headline": "Certificate Injection in App Automation on Real Devices",
-    "description": "Install custom CA certificates and client identities on TestMu AI real devices during Appium app automation sessions to test certificate-based authentication, SSL pinning, and mutual TLS.",
+    "description": "Install custom CA certificates and client identities on real devices in Appium app automation to test certificate-based auth, SSL pinning and mutual TLS.",
     "url": "https://www.testmuai.com/support/docs/certificate-injection-appautomation/",
     "image": {
       "@type": "ImageObject",
@@ -152,7 +152,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@context": "https://schema.org",
       "@type": "HowTo",
       "name": "Certificate Injection in App Automation on Real Devices",
-      "description": "Install custom CA certificates and client identities on TestMu AI real devices during Appium app automation sessions to test certificate-based authentication, SSL pinning, and mutual TLS.",
+      "description": "Install custom CA certificates and client identities on real devices in Appium app automation to test certificate-based auth, SSL pinning and mutual TLS.",
       "step": [
         {
           "@type": "HowToStep",

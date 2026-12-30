@@ -205,6 +205,7 @@ Cloud Chrome is not a lease, so this table does not apply to it. The agent drive
 
 ### Good to know about real phones
 
+- They need a paid plan. The Free plan covers older Mac models, simulators, emulators and Linux.
 - They come from a shared pool. When no phone of the model you asked for is free, the lease queues for up to 600 seconds. If it is not ready after one or two `lease_get` waits, release it and ask for another `device` and `os_version`, or tell the user.
 - Ask for a model and OS version when it matters: `device: "iPhone 15"`, `os_version: "18"`. Leave them out to get the newest version with a free phone.
 - There is no shell on a real phone. Device-level settings are blocked on purpose. See [TestMu Embody security and data](/support/docs/embody-security-data/).
@@ -213,7 +214,7 @@ Cloud Chrome is not a lease, so this table does not apply to it. The agent drive
 
 ---
 
-TestMu Embody Runners are hosted Linux and macOS machines for GitHub Actions. Change `runs-on` for one job and it runs on a TestMu Embody machine. Runners need a paid plan. See [How to run GitHub Actions jobs on TestMu Embody Runners](/support/docs/embody-runners/) for the supported runners, setup and Mac sticky disks.
+TestMu Embody Runners are hosted Linux and macOS machines for GitHub Actions. Change `runs-on` for one job and it runs on a TestMu Embody machine. Every plan includes runners. The Free plan runs only `embody-2vcpu-ubuntu-2404` or `embody-2vcpu-ubuntu-2604`, for up to 30 minutes a job and 10 hours of runner time in total. See [How to run GitHub Actions jobs on TestMu Embody Runners](/support/docs/embody-runners/) for setup, runner rates and plan limits.
 
 ## Install the TestMu Embody Skill
 

@@ -3,7 +3,7 @@ id: hyperexecute-integration-with-products
 title: Integration With Products
 hide_title: true
 sidebar_label: Integration With Products
-description:  Boost your testing workflow with TestMu AI's seamless integrations. Achieve efficient cross-browser testing with popular tools for faster, more reliable results.
+description: "Boost your testing workflow with TestMu AI's seamless integrations."
 keywords:
   - TestMu AI Hyperexecute
   - TestMu AI Hyperexecute help
@@ -31,7 +31,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/hyperexecute-integration-with-products/"
     },
     "headline": "Integration With Products",
-    "description": "Boost your testing workflow with TestMu AI's seamless integrations. Achieve efficient cross-browser testing with popular tools for faster, more reliable results.",
+    "description": "Boost your testing workflow with TestMu AI's seamless integrations.",
     "url": "https://www.testmuai.com/support/docs/hyperexecute-integration-with-products/",
     "image": {
       "@type": "ImageObject",

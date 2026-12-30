@@ -170,6 +170,7 @@ export default function Home() {
 
   return (
     <Layout
+      title="Documentation"
       description="Explore TestMu AI docs: guides, API references, SDKs, agent skills, and MCP server setup for AI-native web, mobile, and agent testing."
     >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORG_SCHEMA) }} />

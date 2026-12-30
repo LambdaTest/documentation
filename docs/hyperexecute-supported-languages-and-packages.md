@@ -1,9 +1,9 @@
 ---
 id: hyperexecute-supported-languages-and-packages
-title: List of Supported Languages and Addons w.r.t. Operating System
+title: "Supported Languages and Add-ons by OS on HyperExecute"
 hide_title: false
 sidebar_label: Supported Languages and Addons
-description: This guide lists all the supported languages, tools, packages and frameworks along with their versions that are compatible with different supported operating system - windows, linux and macOS
+description: "Supported languages, tools, packages and frameworks, with versions, for each supported operating system: Windows, Linux and macOS."
 keywords:
  - frameworks
  - operating system
@@ -34,8 +34,8 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/hyperexecute-supported-languages-and-packages/"
     },
-    "headline": "List of Supported Languages and Addons w.r.t. Operating System",
-    "description": "This guide lists all the supported languages, tools, packages and frameworks along with their versions that are compatible with different supported operating system - windows, linux and macOS",
+    "headline": "Supported Languages and Add-ons by OS on HyperExecute",
+    "description": "Supported languages, tools, packages and frameworks, with versions, for each supported operating system: Windows, Linux and macOS.",
     "url": "https://www.testmuai.com/support/docs/hyperexecute-supported-languages-and-packages/",
     "image": {
       "@type": "ImageObject",

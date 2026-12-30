@@ -3,7 +3,7 @@ id: bitbucket-pipelines-integration
 title: Bitbucket Pipelines Integration With TestMu AI
 hide_title: true
 sidebar_label: Bitbucket Pipelines 
-description: TestMu AI integration with Bitbucket Pipelines will help you perform cross-browser testing on 3000+ real browsers &amp; browser versions, through a Selenium Grid hosted on TestMu AI cloud servers.
+description: "Run cross-browser tests on 3000+ real browsers and versions through the TestMu AI Selenium Grid with the Bitbucket Pipelines integration."
 keywords:
   - bitbucket pipelines
   - bitbucket integration with testmu ai
@@ -31,7 +31,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/bitbucket-pipelines-integration-with-testmu/"
     },
     "headline": "Bitbucket Pipelines Integration With TestMu AI",
-    "description": "TestMu AI integration with Bitbucket Pipelines will help you perform cross-browser testing on 3000+ real browsers &amp; browser versions, through a Selenium Grid hosted on TestMu AI cloud servers.",
+    "description": "Run cross-browser tests on 3000+ real browsers and versions through the TestMu AI Selenium Grid with the Bitbucket Pipelines integration.",
     "url": "https://www.testmuai.com/support/docs/bitbucket-pipelines-integration-with-testmu/",
     "image": {
       "@type": "ImageObject",

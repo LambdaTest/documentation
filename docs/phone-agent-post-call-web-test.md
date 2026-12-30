@@ -4,7 +4,7 @@ toc_max_heading_level: 3
 title: Post-Call Web Test for Phone Caller Agents With TestMu AI
 hide_title: false
 sidebar_label: Post-Call Web Test (Phone Caller)
-description: After each test call, check on your real website that what your phone agent said is correct. Build the web test with Kane CLI parameters and compare call and website values.
+description: "After each test call, check on your real website that what your phone agent said is correct."
 keywords:
  - post-call web test
  - phone agent fact checking
@@ -33,7 +33,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/phone-agent-post-call-web-test/"
     },
     "headline": "Post-Call Web Test for Phone Caller Agents With TestMu AI",
-    "description": "After each test call, check on your real website that what your phone agent said is correct. Build the web test with Kane CLI parameters and compare call and website values.",
+    "description": "After each test call, check on your real website that what your phone agent said is correct.",
     "url": "https://www.testmuai.com/support/docs/phone-agent-post-call-web-test/",
     "image": {
       "@type": "ImageObject",

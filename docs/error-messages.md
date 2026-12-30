@@ -295,7 +295,7 @@ For 1. -> Use implicit or explicit wait:
 
     <div className="lambdatest__codeblock">
     <CodeBlock className="language-bash">
-    {`driver.manage().timeouts().implicitlyWait(50, TimeUnit.SECONDS);`}
+    {`driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(50));`}
     </CodeBlock>
     </div>
       
@@ -306,7 +306,7 @@ For 1. -> Use implicit or explicit wait:
 
     <div className="lambdatest__codeblock">
     <CodeBlock className="language-bash">
-    {`WebDriverWait wait=new WebDriverWait(driver, 20); element1 = wait.until(ExpectedConditions.elementToBeClickable(By.className("fa-stack-1x")));`}
+    {`WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(20)); WebElement element1 = wait.until(ExpectedConditions.elementToBeClickable(By.className("fa-stack-1x")));`}
     </CodeBlock>
     </div>
 
@@ -349,11 +349,14 @@ You cannot set a window size to a negative value:
 
 <div className="lambdatest__codeblock">
 <CodeBlock className="language-bash">
-{`from selenium import webdriver from selenium.common import exceptions session = webdriver.Firefox()
-  try: 
+{`from selenium import webdriver
+from selenium.common import exceptions
+session = webdriver.Firefox()
+try:
     session.set_window_size(-10, 0)
-  except 
-    exceptions.InvalidArgumentException as e: print(e.message) `}
+except exceptions.InvalidArgumentException as e:
+    print(e.msg)
+`}
 </CodeBlock>
 </div>
 
@@ -398,15 +401,17 @@ If the current domain is 'example.com', you cannot add a cookie for 'example.org
 <div className="lambdatest__codeblock">
 <CodeBlock className="language-bash">
 {`from selenium import webdriver
-  from selenium.common import exceptions
-  session = webdriver.Firefox()
-  session.get("https://example.com/")
-  try:
+from selenium.common import exceptions
+
+session = webdriver.Firefox()
+session.get("https://example.com/")
+try:
     cookie = {"name": "foo",
               "value": "bar",
               "domain": "example.org"}
     session.add_cookie(cookie)
-  except exceptions.InvalidCookieDomainException as e: print(e.message)
+except exceptions.InvalidCookieDomainException as e:
+    print(e.msg)
 `}
 </CodeBlock>
 </div>
@@ -496,9 +501,14 @@ Occurs if the given session ID is not in the list of active sessions, meaning th
 ### Possible Cause
 ---
 
-* As of 04/2021, sync mode is no longer supported starting from Node.js v16 due to changes in Chromium.
-* Use async to solve this error.
-* The WebdriverIO site has an official guideline for this: <a href= "https://webdriver.io/docs/sync-vs-async#async-mode">WebdriverIO</a> 
+* The script sent a command after `driver.quit()`.
+* The session ended on its own, for example at the [idle timeout](/support/docs/timeouts-issues-and-resolutions/#1-idle-timeout) or the [maximum duration](#max-duration-exceeded-error).
+* In WebdriverIO, an `await` is missing, so commands run after the session has closed. WebdriverIO no longer has a [sync mode](https://webdriver.io/blog/2021/07/28/sync-api-deprecation).
+
+### Possible Solutions
+---
+
+* Start a new session, and call `quit()` only after the last command.
 
 ### Session Not Created - 500
 ---
@@ -537,12 +547,13 @@ Example:
 <div className="lambdatest__codeblock">
 <CodeBlock className="language-bash">
 {`from selenium import webdriver
-  from selenium.common import exceptions
-  session = webdriver.Firefox()
-  try:
+from selenium.common import exceptions
+
+session = webdriver.Firefox()
+try:
     session.execute_script("return foo")
-  except exceptions.JavascriptException as e:
-    print(e.message)
+except exceptions.JavascriptException as e:
+    print(e.msg)
 `}
 </CodeBlock>
 </div>
@@ -598,88 +609,54 @@ Example:
 
 ## No Such Alert - 404
 ---
-You attempted to operate on a modal dialog when none was open.
+Your script tried to read, accept or dismiss an alert when none was open.
 
-An attempt was made to operate on a modal dialog when one was not open.
-
-<VerifiedTag value="Verified" />
-
-<div className="lambdatest__codeblock">
-<CodeBlock className="language-bash">
-{`Exception in thread "main" org.openqa.selenium.UnhandledAlertException: Unexpected modal dialog (text: You need to use IE 6.0 for viewing this application. Else some features may not work): You need to use IE 6.0 for viewing this application. Else some features may not work
-`}
-</CodeBlock>
-</div>
-
-### Possible Cause/Explanation
+### Possible Cause
 ---
 
-Refer to these links for possible explanations:
-* <a href= "https://stackoverflow.com/questions/7722940/no-alert-is-present-no-modal-dialog-found-webdriver-unable-to-catch-js-error">no-alert-is-present-no-modal-dialog-found-webdriver-unable-to-catch-js-error</a>
-* <a href= "https://stackoverflow.com/questions/30771067/selenium-webdriver-unexpected-modal-dialog-alert">selenium-webdriver-unexpected-modal-dialog-alert</a>
+* The alert had not opened yet.
+* The alert was already closed, by an earlier step or by the browser.
 
+### Possible Solutions
+---
+
+* Wait for the alert before you use it, for example `wait.until(ExpectedConditions.alertIsPresent())` in Java or `WebDriverWait(driver, 10).until(EC.alert_is_present())` in Python.
 
 ## No Such Cookie - 404
 ---
-No cookie matching the given path name was found in the current browsing context.
-
-No cookie matching the given path name was found among the associated cookies of the current browsing context's active document.
-
-Example:
-
-<VerifiedTag value="Verified" />
-
-<div className="lambdatest__codeblock">
-<CodeBlock className="language-bash">
-{`org.openqa.selenium.UnableToSetCookieException: Unable to set cookie (WARNING: The server did not provide any stacktrace information)
-`}
-</CodeBlock>
-</div>
+No cookie with the name you asked for exists on the current page.
 
 ### Possible Cause
 ---
 
-* Creating a cookie before navigating to the site.
+* The cookie was set for another domain or path, or has expired.
+* The name is spelled differently. Cookie names are case-sensitive.
+* The script asked for the cookie before the page had set it.
 
 ### Possible Solutions
 ---
 
-* For a detailed explanation, <a href = "https://stackoverflow.com/questions/45842709/unable-to-set-cookies-in-selenium-webdriver">refer here.</a>
-
-
+* Open the page that sets the cookie first, then list what is there with `driver.manage().getCookies()` in Java or `driver.get_cookies()` in Python.
 
 ## No Such Element - 404
 ---
-The element could not be located on the page using the given search parameters.
-
-An element could not be located on the page using the given search parameters.
-
-Example:
-
-<VerifiedTag value="Verified" />
-
-<div className="lambdatest__codeblock">
-<CodeBlock className="language-bash">
-{`exception selenium.common.exceptions.NoSuchElementException(msg=None, screen=None, stacktrace=None)
-`}
-</CodeBlock>
-</div>
+Selenium found nothing on the page that matches your locator.
 
 ### Possible Cause
 ---
 
-This occurs mainly in two cases:
-
-* When using `webdriver.find_element_by_*("expression") //example : my_element = driver.find_element_by_xpath("xpath_expression")`
-
-* When using `element.find_element_by_*("expression")//example : my_element = element.find_element_by_*("expression")`
-
-There are different possibilities for this error. Check the link below for more information.
+* The page or the element had not loaded yet.
+* The locator is wrong, or the page changed.
+* The element is inside an iframe, a shadow root or another window.
 
 ### Possible Solutions
 ---
 
-* For a detailed explanation, <a href = "https://stackoverflow.com/questions/47993443/selenium-selenium-common-exceptions-nosuchelementexception-when-using-chrome">refer here.</a>
+* Wait for the element, for example `WebDriverWait(driver, 10).until(EC.presence_of_element_located((By.ID, "username")))`.
+* Test the locator in the browser's DevTools on the same page.
+* Switch first, with `driver.switch_to.frame(...)`, `element.shadow_root` or `driver.switch_to.window(...)`.
+
+In Selenium 4 for Python, use `driver.find_element(By.XPATH, "...")`. The old `find_element_by_*` methods were removed.
 
 ## No Such Frame - 404
 ---
@@ -727,15 +704,16 @@ Example:
 </CodeBlock>
 </div>
 
+### Possible Cause
+---
+
+* The window or tab was closed, by the script or by the site, and the script still points at it.
+* The window handle was saved in an earlier session.
+
 ### Possible Solution
 ---
 
-There are multiple approaches to this problem:
-* In export configuration, to delete everything at the end, set `killinstances` to `true`.
-* Check all required configurations for the corresponding web browser driver (especially for InternetExplorerDriver).
-* Enabling protected mode for all zones often resolves this.
-
-For more, refer to <a href="https://stackoverflow.com/questions/47388733/selenium-org-openqa-selenium-nosuchwindowexception-currently-focused-window-ha">Stack Overflow</a>.
+* Switch to a window that is still open before the next command: read `driver.window_handles` (Python) or `driver.getWindowHandles()` (Java) and pass one of those handles to the switch call.
 
 
 ## No Such Shadow Root - 404
@@ -797,7 +775,7 @@ Common solutions include:
      break;
   }
   catch(Exception e){
-     Sysout(e.getMessage());
+     System.out.println(e.getMessage());
   }
 }`}
 </CodeBlock>
@@ -807,7 +785,7 @@ Common solutions include:
 
 Wait for the element until it is available. Use ExpectedConditions.refreshed to avoid StaleElementReferenceException and retrieve the element again. This method updates the element by redrawing it so you can access the referenced element.
 
-`wait.until(ExpectedConditions.refreshed(ExpectedConditions.stalenessOf("table")));`
+`wait.until(ExpectedConditions.refreshed(ExpectedConditions.elementToBeClickable(By.id("table"))));`
 
 * Using POM (lazy initialization):
 In POM, use initElements() which loads the element but does not initialize elements. initElements() takes the latest address.
@@ -819,48 +797,21 @@ For a detailed explanation:
 
 ## Unsupported Operation - 500
 ---
-The requested operation is not supported for the given class or data structure.
-
-A command that should execute properly cannot be supported for some reason.
-
-Example:
-
-<VerifiedTag value="Verified" />
-
-<div className="lambdatest__codeblock">
-<CodeBlock className="language-bash">
-{`import java.util.Arrays;
-import java.util.List;
-public class UnsupportedOperationExceptionExample {
-    public static void main(String[] args) {
-        String array[] = {"a", "b", "c"};
-        List<String> list = Arrays.asList(array);
-        list.add("d");
-    }
-}
-`}
-</CodeBlock>
-</div>
-
-(for Java)
+The driver knows the command but cannot carry it out in this browser or session.
 
 ### Possible Cause
 ---
 
-An UnsupportedOperationException is thrown when a requested operation cannot be performed because it is not supported for that class. One common cause is using the `asList()` method of `java.util.Arrays`. Since this method returns a fixed-size unmodifiable `List`, the `add()` or `remove()` methods are unsupported. Trying to add or remove elements from such a `List` throws the `UnsupportedOperationException`.
-
-Other cases where this exception can occur include:
-
-Using wrappers between collections and primitive types.
-Trying to remove elements using an `Iterator`.
-Trying to add, remove, or set elements using `ListIterator`.
+* The browser or driver version does not support the command.
+* A mobile-only or browser-specific command was sent to a session that has no support for it.
 
 ### Possible Solutions
 ---
 
-* Resolve the `UnsupportedOperationException` by using a mutable collection, such as `ArrayList`, which can be modified. Do not attempt to modify an unmodifiable collection or data structure.
+* Check that the browser version in your capabilities supports the command, or move to a newer version.
+* Use another command that gives the same result.
 
-Refer to this explanation from Rollbar for more info: <a href="https://rollbar.com/blog/fixing-unsupportedoperationexception-errors-in-java/">Link</a>
+This is not the same as `java.lang.UnsupportedOperationException`, which Java raises when, for example, you call `add()` on a list made with `Arrays.asList()`.
 
 
 ## Unknown Method - 405
@@ -875,7 +826,7 @@ Example:
 
 <div className="lambdatest__codeblock">
 <CodeBlock className="language-bash">
-{`exception selenium.common.exceptions.NoSuchElementException(msg=None, screen=None, stacktrace=None)
+{`{"value":{"error":"unknown method","message":"...","stacktrace":""}}
 `}
 </CodeBlock>
 </div>
@@ -893,7 +844,6 @@ Refer to this example: <a href = "https://developer.mozilla.org/en-US/docs/Web/W
 ---
 An unspecified error occurred in the driver while processing a command.
 
-The unknown element error occurs when an unspecified error occurs in the driver while processing a command.
 
 An unknown error is usually specific to a particular driver, so read the error message for an indication of what happened.
 
@@ -944,12 +894,12 @@ Example:
 from selenium.common import exceptions
 session = webdriver.Firefox()
 try:
-    session.execute_script("""
+    session.execute_async_script("""
         let [resolve] = arguments;
         window.setTimeout(resolve, 35000);
         """)
-except exceptions.ScriptTimeoutException as e:
-    print(e.message)
+except exceptions.TimeoutException as e:
+    print(e.msg)
 `}
 </CodeBlock>
 </div>
@@ -961,7 +911,7 @@ Output:
 <div className="lambdatest__codeblock">
 <CodeBlock className="language-bash">
 
-{`ScriptTimeoutException: Timed out after 35000 ms`}
+{`TimeoutException: Timed out after 30000 ms`}
 </CodeBlock>
 </div>
 
@@ -980,12 +930,12 @@ Example:
 
 <div className="lambdatest__codeblock">
 <CodeBlock className="language-bash">
-{`System.setProperty("webdriver.edge.driver","C:\\Program Files\\Latest Webdriver\\MicrosoftWebDrive.exe" );
-EdgeDriver = new EdgeDriver();
+{`System.setProperty("webdriver.edge.driver","C:\\Program Files\\Latest Webdriver\\msedgedriver.exe" );
+WebDriver driver = new EdgeDriver();
 Thread.sleep(2000);
 Cookie cookie = new Cookie("Testing", "11111");
-EdgeDriver.manage().addCookie(cookie);
-EdgeDriver.get("https://www.google.ca/?gws_rd=ssl"); // The link is an example
+driver.manage().addCookie(cookie);
+driver.get("https://www.google.ca/?gws_rd=ssl"); // The link is an example
 `}
 </CodeBlock>
 </div>
@@ -1000,9 +950,19 @@ Navigate to a page you know will not exist on the domain, e.g. `www.example.com/
 
 ## Unable to Capture Screen - 500
 ---
-A screen capture could not be completed.
+The browser or device could not take the screenshot.
 
-Possible explanations: <a href="https://stackoverflow.com/questions/71526066/appium-unable-to-take-screenshot-on-xcode-13-3-and-ios-15-4">(For Appium)</a>
+### Possible Cause
+---
+
+* The page was still loading, or the window had closed.
+* On a real device, the app blocks screenshots.
+
+### Possible Solutions
+---
+
+* Wait for the page to finish loading, then take the screenshot again.
+* For apps that block screenshots, see [application setup](/support/docs/application-setup-via-api/#processing-check-for-your-application) for the screenshot unblock check.
 
 
 ## Unexpected Alert Open - 500
@@ -1030,11 +990,9 @@ Example:
 
 ### Explanation
 ---
-This happens because of the default behavior of the driver when it encounters an alert. The default behavior was set to "ACCEPT", so the alert was closed automatically, and the switchTo().alert() could not find it explicitly.
+An alert opened while your script was sending another command. By default the driver dismisses the alert and reports this error.
 
-The solution is to modify the default behavior of the driver to ("IGNORE"), so that it does not close the alert but just ignores it.
-
-Then use try-catch to catch any errors.
+Handle the alert in your script when you expect it. If you want the driver to leave alerts open or accept them, set the `unhandledPromptBehavior` capability, for example to `ignore` or `accept`.
 
 
 * * *

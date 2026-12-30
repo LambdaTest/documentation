@@ -4,7 +4,7 @@ toc_max_heading_level: 2
 title: Run Agent Assurance in CI/CD
 hide_title: false
 sidebar_label: CI/CD and Automation
-description: Run Rook 0.2.4 in CI with environment credentials, pinned public installation, explicit permissions, completion checks, and preserved evidence.
+description: Run Rook 0.3.0 in CI with environment credentials, pinned public installation, explicit permissions, completion checks, and preserved evidence.
 keywords:
   - rook ci cd
   - ai agent testing github actions
@@ -34,7 +34,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/agent-assurance-ci-cd/"
     },
     "headline": "Run Agent Assurance in CI/CD",
-    "description": "Run Rook 0.2.4 in CI with environment credentials, pinned public installation, explicit permissions, completion checks, and preserved evidence.",
+    "description": "Run Rook 0.3.0 in CI with environment credentials, pinned public installation, explicit permissions, completion checks, and preserved evidence.",
     "url": "https://www.testmuai.com/support/docs/agent-assurance-ci-cd/",
     "image": {
       "@type": "ImageObject",
@@ -84,7 +84,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 
 Use CI only after the same agent, profile, and scenarios work locally. Commit reviewed definitions and hook scripts; keep model-driven discovery and generation separate from the release gate.
 
-This recipe targets **Rook 0.2.4**. It runs an explicit suite, preserves evidence, and checks completion and verdict counts instead of interpreting a successful CLI process as a successful agent test.
+This recipe targets **Rook 0.3.0**. It runs an explicit suite, preserves evidence, and checks completion and verdict counts instead of interpreting a successful CLI process as a successful agent test.
 
 <GithubSamplesCard />
 
@@ -182,18 +182,18 @@ Do not run untrusted pull-request hook scripts with repository secrets. Use a re
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/LambdaTest/rook/main/install.sh \
-  | bash -s -- --version 0.2.4 --dir "$RUNNER_TEMP/rook-bin"
+  | bash -s -- --version 0.3.0 --dir "$RUNNER_TEMP/rook-bin"
 export PATH="$RUNNER_TEMP/rook-bin:$PATH"
 rook --version
 ```
 
 <code>RUNNER_TEMP</code> is a GitHub Actions runner variable. On another CI platform, substitute its job-specific temporary directory. The installer uses public releases and verifies their SHA-256 checksums; no source-repository token is required.
 
-See [release notes](https://github.com/LambdaTest/rook/releases/tag/v0.2.4) before changing the pin. Before a job uses 0.1.30 or later, convert the reviewed scenario files with <code>rook migrate</code> and commit them; an older file stops <code>rook sync</code> with exit 1 and a message that names it.
+See [release notes](https://github.com/LambdaTest/rook/releases/tag/v0.3.0) before changing the pin. Before a job uses 0.1.30 or later, convert the reviewed scenario files with <code>rook migrate</code> and commit them; an older file stops <code>rook sync</code> with exit 1 and a message that names it.
 
 ## Authenticate Without a Browser
 
-Provide <code>LT_USERNAME</code> and <code>LT_ACCESS_KEY</code> from your CI secret manager. Rook 0.2.4 accepts this pair for unattended authentication; a copied personal OAuth credential directory is not required.
+Provide <code>LT_USERNAME</code> and <code>LT_ACCESS_KEY</code> from your CI secret manager. Rook 0.3.0 accepts this pair for unattended authentication; a copied personal OAuth credential directory is not required.
 
 ```bash
 export ROOK_ENV=prod
@@ -323,6 +323,16 @@ Open a restored run's scenario and choose **Request**, **Response**, **Verdict**
 Open an uploaded run to verify its completion state, profile, and scenario outcomes before sharing the link. This separate hosted example shows the triage smoke run. For CI-produced runs, use their own recorded IDs and pinned definitions; do not infer success from a job's exit code alone.
 
 <img loading="lazy" src={require('../assets/images/rook/rook-web-run.png').default} alt="Hosted smoke-run review showing completion, invocation profile, and its recorded scenario outcome" width="1440" height="900" className="doc_img"/>
+
+## Scan the Project's Files in CI {#security-scan}
+
+Since 0.3.0, <code>rook scan</code> checks agent settings, MCP servers, hooks, skills, instructions, and code for security problems. It does not call your agent and spends no credits, so it can run on every pull request:
+
+```bash
+rook scan . --project "$ROOK_PROJECT" --fail-on high --lookups
+```
+
+It exits <code>1</code> when a fact of that severity is open. Its other exit codes differ from <code>rook run</code>: treat <code>2</code> and <code>3</code> as "not checked", not as a pass. See the [complete CI job](/support/docs/rook-scan/#ci).
 
 ## Separate Generation From the Gate
 

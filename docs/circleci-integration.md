@@ -3,7 +3,7 @@ id: circleci-integration
 title: How to integrate CircleCI with TestMu AI
 hide_title: true
 sidebar_label: CircleCI
-description: TestMu AI now integrates with CircleCI to boost your go-to market delivery. Perform automated cross browser testing with TestMu AI to ensure your development code renders seamlessly through an online Selenium grid providing 3000+ real browsers running through machines. 
+description: "TestMu AI now integrates with CircleCI to boost your go-to market delivery."
 keywords:
   - testmu ai integrations
   - testmu ai integrations with ci/cd tools 
@@ -31,7 +31,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/circleci-integration-with-testmu/"
     },
     "headline": "How to integrate CircleCI with TestMu AI",
-    "description": "TestMu AI now integrates with CircleCI to boost your go-to market delivery. Perform automated cross browser testing with TestMu AI to ensure your development code renders seamlessly through an online Selenium grid providing 3000+ real browsers running through machines.",
+    "description": "TestMu AI now integrates with CircleCI to boost your go-to market delivery.",
     "url": "https://www.testmuai.com/support/docs/circleci-integration-with-testmu/",
     "image": {
       "@type": "ImageObject",

@@ -1,6 +1,6 @@
 ---
 id: appium-install-uninstall-lambdatest-hooks
-title: Ability to Install and Uninstall Apps in App Automation Scripts
+title: "Install and Uninstall Apps in App Automation Scripts"
 sidebar_label: Install/Uninstall app
 description: Now you can install or uninstall applications using hooks in your App Automation scripts that you run on TestMu AI.
 keywords:
@@ -31,7 +31,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/appium-install-uninstall-testmu-hooks/"
     },
-    "headline": "Ability to Install and Uninstall Apps in App Automation Scripts",
+    "headline": "Install and Uninstall Apps in App Automation Scripts",
     "description": "Now you can install or uninstall applications using hooks in your App Automation scripts that you run on TestMu AI.",
     "url": "https://www.testmuai.com/support/docs/appium-install-uninstall-testmu-hooks/",
     "image": {
@@ -279,7 +279,7 @@ You might encounter some errors while using these features. The following are so
 
 
 
-Multiple errors may occur based on the scenario. Understanding these errors will help you identify and resolve issues more efficiently, ensuring smooth test execution. Once the code snippets are added, the tests can be executed and will appear on the[<BrandName /> App Automation Dashboard](https://www.testmuai.com/login/?redirectTo=https://appautomation.lambdatest.com/build).
+Multiple errors may occur based on the scenario. Understanding these errors will help you identify and resolve issues more efficiently, ensuring smooth test execution. Once the code snippets are added, the tests can be executed and will appear on the [<BrandName /> App Automation Dashboard](https://www.testmuai.com/login/?redirectTo=https://appautomation.lambdatest.com/build).
 
 
 > **Note:** If the user had enabled any of the following capabilities in the previously installed app, they will remain available and functional in the upgraded app as well : `EnableScreenshotUnblock`,`EnableImageInjection`,`EnableVideoInjection`,`Network`,`AppProfiling`,`EnableWebContentsDebugging`,`EnableBiometricInjection`.This ensures that key testing features continue to work seamlessly after the app is updated, without requiring additional configuration.

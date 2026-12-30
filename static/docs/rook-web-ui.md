@@ -486,6 +486,15 @@ The selected result tab is reflected in the URL, so copying the browser URL pres
 
 For a useful bug report, include the run URL, scenario ID, criterion that disagrees with the observed behavior, and a sanitized evidence excerpt. Then return to [Run Details](#run-details) or [review coverage gaps](#insights).
 
+## Review Security Findings {#security}
+
+Since 0.3.0, both viewers have a **Security** tab next to **Agents**. It lists the project's rook scan results, newest first. Open a scan to see what was scanned, its findings by severity and status, and for each finding the quoted lines, why it matters, and how to fix it.
+
+- **Local UI:** the scans saved in this workspace. Run rook ui --local and open **Security**.
+- **Hosted Web UI:** the scans you sent with rook sync. Open your project and select **Security**.
+
+A status such as **Confirmed** or **Not reproduced** comes from a run that tested the finding. The page cannot start a scan or dismiss a finding. See [Scan an AI Agent Project](/support/docs/rook-scan/).
+
 ## Find Coverage Gaps {#insights}
 
 The former Insights tab is not currently available. Use these existing views instead:

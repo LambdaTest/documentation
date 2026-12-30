@@ -1,8 +1,8 @@
 ﻿---
 id: smartui-appium-hooks
-title: Getting Started With Visual Regression Testing Using Appium On SmartUI Real Devices (NodeJS)
+title: "Visual Regression Testing with Appium on SmartUI (NodeJS)"
 sidebar_label: Appium Hooks
-description: Explore our Appium Visual Regression support documentation for step-by-step guidance! Conduct visual testing, manage apps, and ensure your mobile apps are flawless before launch.
+description: "Explore our Appium Visual Regression support documentation for step-by-step guidance!"
 keywords:
   - Visual Regression
   - Visual Regression Testing Guide
@@ -42,8 +42,8 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/smartui-appium-hooks/"
     },
-    "headline": "Getting Started With Visual Regression Testing Using Appium On SmartUI Real Devices (NodeJS)",
-    "description": "Explore our Appium Visual Regression support documentation for step-by-step guidance! Conduct visual testing, manage apps, and ensure your mobile apps are flawless before launch.",
+    "headline": "Visual Regression Testing with Appium on SmartUI (NodeJS)",
+    "description": "Explore our Appium Visual Regression support documentation for step-by-step guidance!",
     "url": "https://www.testmuai.com/support/docs/smartui-appium-hooks/",
     "image": {
       "@type": "ImageObject",
@@ -309,7 +309,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@context": "https://schema.org",
       "@type": "HowTo",
       "name": "Getting Started With Visual Regression Testing Using Appium On SmartUI Real Devices (NodeJS)",
-      "description": "Explore our Appium Visual Regression support documentation for step-by-step guidance! Conduct visual testing, manage apps, and ensure your mobile apps are flawless before launch.",
+      "description": "Explore our Appium Visual Regression support documentation for step-by-step guidance!",
       "step": [
         {
           "@type": "HowToStep",

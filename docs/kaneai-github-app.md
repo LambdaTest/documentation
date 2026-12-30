@@ -147,7 +147,7 @@ You need:
 
 - **A <BrandName /> account with credits.** Each test run uses credits. <a href="https://www.testmuai.com/register/?redirectTo=https://kaneai.lambdatest.com/allocate-kane" onClick={CookieTrackingSignup}>Sign up</a> to start a 7-day free trial.
 - **A GitHub organization owner** to approve the install.
-- **A Test Manager project with designed tests** for your app, with the tests committed to the repository in `.testmuai/tests/`. See [Designing tests from use cases](/support/docs/kane-cli-assurance-design/).
+- **A Test Manager project with designed tests** for your app, with the tests committed to the repository in `.testmuai/tests/`. See [Designing tests from use cases](https://www.testmuai.com/docs/kane-cli-assurance-design).
 - **The command that builds and starts your app** on Linux, for example `npm ci && npm run build && npm start`.
 - **A repository README** *(recommended)*. KaneAI uses `README.md` to understand your app's purpose, architecture and key user workflows, which improves test quality.
 
@@ -755,7 +755,7 @@ The workflow keeps each evidence pack as a GitHub artifact for 30 days. Change `
 <summary style={{background: 'transparent', color: 'inherit'}}>Example: keep evidence for 90 days</summary>
 
 ```yaml
-- name: Upload the evidence pack
+      - name: Upload the evidence pack
         uses: actions/upload-artifact@v4
         with:
           name: kane-evidence-${{ github.run_id }}-${{ github.run_attempt }}

@@ -79,47 +79,56 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 />
 # Author Your First Mobile App Test
 
-In this guide, we'll walk you through how you can author your mobile app tests using KaneAI
+Use **New experience** to record a tap and save a mobile app test. Follow the example with **Sample App.apk** on Android, or use your own Android or iOS build. **Classic** supports **Real Device**. **New experience** also offers **Virtual Mobile**.
 
 ## Steps to Author Your Mobile App Test
 
-**Step 1:** From the KaneAI dashboard, click on **Author App Test**.
+**Step 1:** In the AI Test Factory sidebar, select **KaneAI Agent**.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/kaneai-author-app-test/author-app-one.png').default} alt="Image" width="1347" height="616"  className="doc_img"/>
+Check the project at the top of the page. Select **Quick author** below the prompt.
 
-**Step 2:** A modal would appear from the side. Upload the app you want to test, or select one under **Uploaded Apps**. To use a build from Firebase App Distribution instead, see [Install an app from Firebase](#install-an-app-from-firebase).
+<img loading="lazy" src={require('../assets/images/test-manager/ai-test-factory/quick.jpg').default} alt="Quick author below the KaneAI Agent prompt, next to Generate tests" className="doc_img"/>
 
-<img loading="lazy" src={require('../assets/images/kane-ai/features/firebase/kaneai-author-app-install-from-firebase.webp').default} alt="Author app test panel showing the Uploaded Apps list with URL and Upload buttons, the Install from Firebase section with an Add project button, and the device list" className="doc_img"/>
+**Step 2:** Select **New experience** and check the project and folder under **Save test to**. Under **App test**, select **Real Device**. Choose **Android** or **iOS**.
+
+<img loading="lazy" src={require('../assets/images/test-manager/ai-test-factory/app.jpg').default} alt="App test options with Real Device selected above Virtual Mobile" className="doc_img"/>
+
+For this example, select **Android** and choose **Sample App.apk**. For your own app, select **Upload** or choose an existing build under **Uploaded Apps**. To use a build from Firebase App Distribution, see [Install an app from Firebase](#install-an-app-from-firebase).
 
 **Step 3:** Choose your preferred device and the OS version.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/features/author-app-test/kaneai-author-app-test-select-device.webp').default} alt="Author app test panel with an app selected, the device list on the right, and the Start Testing button" className="doc_img"/>
 
 **Step 4:** You can also select advanced configurations from the Advanced Settings option. 
 
 <img loading="lazy" src={require('../assets/images/kane-ai/features/author-app-test/kaneai-author-app-test-advanced-settings.webp').default} alt="Advanced Settings for Android showing Network Configuration, Environment, Auto-login through Google, GPS Location and Session Settings" className="doc_img"/>
 
-**Step 5:** Once done, click on **Start Testing** to get started. 
+**Step 5:** Select **Author Test**.
 
-**Step 6:** Now tell KaneAI what you want to author using natural language without the need for coding or scripting knowledge required. KaneAI translates your instructions into executable test steps automatically. 
+**Step 6:** Wait for **Authoring Steps**. In the Android sample app, enter the following instruction below the step list and press **Enter**.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/kaneai-author-app-test/kaneai-app-test-authoring.png').default} alt="Image" width="1347" height="616"  className="doc_img"/> 
+```text
+Tap the TEXT button
+```
 
-**Step 7:** You can also perform a step directly on the device instead of describing it. While your session is in the **Authoring Steps** state, KaneAI captures the action and creates an automation step for it — there is nothing to switch on. See [Manual Interaction](/support/docs/kaneai-manual-interaction/).
+<img loading="lazy" src={require('../assets/images/kane-ai/new-experience/app-input.jpg').default} alt="Mobile authoring input with Tap the TEXT button and the submit arrow" className="doc_img"/>
 
-<img loading="lazy" src={require('../assets/images/kane-ai/kaneai-author-app-test/mobile-app-manual-interaction.png').default} alt="Image" width="1347" height="616"  className="doc_img"/>
+The welcome message changes to **Proverbial**. Wait for the first step to pass.
 
-As you add each instruction, KaneAI queues them in real-time without waiting for completion. This allows you to build comprehensive test flows quickly and efficiently. Once you've outlined all your test steps, click **Save** in the top-right header to finalize your automated test case.
+**Step 7:** When you see **Recording steps**, tap **TEXT** directly on the device. The welcome message returns. KaneAI adds a second step marked **Manual Interaction**.
 
-Your test is saved as **Ready** when every step has run and passed, which is also when automation code is generated. If some steps were never run, or a step errored, it saves as Unverified or Faulty instead and you can finish it later. See [Save states](/support/docs/kaneai-authoring-session/#save-states).
+<img loading="lazy" src={require('../assets/images/kane-ai/new-experience/android.webp').default} alt="Android sample app with TEXT highlighted and the typed and manually recorded steps on the left" className="doc_img"/>
 
-**Step 8:** Now, select your **Project** and the folder where you want to save your test cases. The **Test Name** and **Description** will be generated automatically, but you can also edit them. Select your test's **Type** and **Status**, as well as the necessary tags that will allow you to search for it later.
+You can [pause recording](/support/docs/kaneai-manual-interaction/#pause-recording) to interact without adding a step.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/kaneai-author-browser-tests/mobile-browser-save.png').default} alt="Image" width="1347" height="616"  className="doc_img"/>
+**Step 8:** Select **Save** in the upper right. KaneAI saves the test in the project and folder you chose before launching the device.
 
-**Step 9:** To execute your test, click on the **Execute test case** button and you will be redirected to the HyperExecute dashboard where your tests will be executed.
+<img loading="lazy" src={require('../assets/images/kane-ai/new-experience/app-save.png').default} alt="Save button beside Exit in the mobile app authoring toolbar" className="doc_img"/>
 
-<img loading="lazy" src={require('../assets/images/kane-ai/kaneai-author-app-test/app-test-summary.png').default}  alt="Image" width="1347" height="616"  className="doc_img"/>
+**Step 9:** Open **Test Summary** to check the generated name, folder and [save state](/support/docs/kaneai-authoring-session/#save-states). The example below includes an optional [accessibility scan](/support/docs/kaneai-mobile-app-accessibility/) after the two taps.
+
+<img loading="lazy" src={require('../assets/images/kane-ai/new-experience/app-summary.jpg').default} alt="Test Summary showing the saved Android test with an accessibility scan and Ready status" className="doc_img"/>
+
+To run the saved test, see [Quick Run](/support/docs/kaneai-quick-run/).
 
 ## Install an app from Firebase
 

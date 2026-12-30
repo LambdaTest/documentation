@@ -97,7 +97,9 @@ You can create session-specific throttling by selecting the `Custom` option.
 For your mobile app test session, network throttling can be set up in advance by applying those settings from the start of the Authoring session, or you can modify them at any point during the session.
 
 ### Selecting Network Setting
-- Go to `Advanced Settings` in the `Create App Test` section to add Network Throttling setting in advance.
+- In **KaneAI Agent**, select **Quick author**.
+- Under **App test**, select **Real Device**.
+- Open **Advanced Settings** and choose a profile under **Network Throttling**.
 
 You can select desired Network setting & your session will start with that setting.
 
@@ -110,15 +112,13 @@ Low-bandwidth profiles also affect your authoring session, so application action
 :::
 
 ## Changing Network Throttling setting mid session :
-To change Network Throttling setting in between the Authoring session:
+In a **New Experience** Android app session, type `/` in the step input and select **Network throttling**.
 
-- Click on the `Change network throttling` present in Actions Tab, or type `/` to access it.
+<img loading="lazy" src={require('../assets/images/kane-ai/new-experience/app-network.png').default} alt="Network throttling in the Android slash menu" className="doc_img"/>
 
-<img loading="lazy" src={require('../assets/images/kane-ai/actions_tab.jpeg').default} alt="actions-tab" className="doc_img"/>
+In **Change network profile**, choose a profile. Select **No Throttling** to remove the restriction.
 
-- Then select desired Network setting.
-
-<img loading="lazy" src={require('../assets/images/kane-ai/throttling_mid_authoring.jpeg').default} alt="network-throttling-options" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/new-experience/throttle.jpg').default} alt="Change network profile showing No Throttling, Offline, mobile network speeds and Custom" className="doc_img"/>
 
 A change in the network throttling profile is recorded as a step in the test case. The selected profile applies during authoring and when that step executes in a test run.
 

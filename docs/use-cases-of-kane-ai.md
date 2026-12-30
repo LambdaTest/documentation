@@ -3,7 +3,7 @@ id: use-cases-of-kane-ai
 title: Use Cases of KaneAI
 hide_title: false
 sidebar_label: KaneAI Use Cases
-description: Discover the key use cases of KaneAI, an AI-powered testing tool that automates test creation and validation across various business domains for enhanced reliability.
+description: "Discover key use cases of KaneAI, the AI-powered testing tool that automates test creation and validation across business domains."
 keywords:
   - kaneai
   - use cases of kaneai
@@ -30,7 +30,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/use-cases-of-kane-ai/"
     },
     "headline": "Use Cases of KaneAI",
-    "description": "Discover the key use cases of KaneAI, an AI-powered testing tool that automates test creation and validation across various business domains for enhanced reliability.",
+    "description": "Discover key use cases of KaneAI, the AI-powered testing tool that automates test creation and validation across business domains.",
     "url": "https://www.testmuai.com/support/docs/use-cases-of-kane-ai/",
     "image": {
       "@type": "ImageObject",

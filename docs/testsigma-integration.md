@@ -1,6 +1,6 @@
 ﻿---
 id: testsigma-integration
-title: Running Automation Tests Using Testsigma TestMu AI Integration
+title: "Run Automation Tests with Testsigma and TestMu AI"
 hide_title: true
 sidebar_label: Testsigma
 description: TestMu AI now offers integration with Testsigma to help you perform automated cross-browser testing on 3000+ real browsers of its cloud-based Selenium Grid.
@@ -31,7 +31,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/testsigma-integration/"
     },
-    "headline": "Running Automation Tests Using Testsigma TestMu AI Integration",
+    "headline": "Run Automation Tests with Testsigma and TestMu AI",
     "description": "TestMu AI now offers integration with Testsigma to help you perform automated cross-browser testing on 3000+ real browsers of its cloud-based Selenium Grid.",
     "url": "https://www.testmuai.com/support/docs/testsigma-integration/",
     "image": {

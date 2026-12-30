@@ -119,7 +119,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "partialReports",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n### \ud83d\udcd8 Use Cases\n#### Use Case 1: One Test per Task\nIf you're executing one test per task, a single `report.xml` will be generated per job. These individual reports can then be merged later for a consolidated result.\n\n#### Use Case 2: Multiple Tests on the same Task\nIn this case, the `report.xml` file gets overwritten after each test execution. This results in only the last test's results being preserved. To prevent overwriting, update your `testRunnerCommand` in the `hyperexecute.yaml` file to rename the report after each test:\n\n```yaml title=\"hyperexecute.yaml\"\ntestRunnerCommand: ./maestro-test/runTest.sh $test && mv report.xml $test.xml "
+        "text": "\n### \ud83d\udcd8 Use Cases\n#### Use Case 1: One Test per Task\nIf you're executing one test per task, each task generates its own `report.xml`. These individual reports can then be merged later for a consolidated result.\n\n#### Use Case 2: Multiple Tests on the same Task\nIn this case, the `report.xml` file gets overwritten after each test execution. This results in only the last test's results being preserved. To prevent overwriting, update your `testRunnerCommand` in the `hyperexecute.yaml` file to rename the report after each test:\n\n```yaml title=\"hyperexecute.yaml\"\ntestRunnerCommand: ./maestro-test/runTest.sh $test && mv report.xml $test.xml "
       },
       {
         "@type": "SoftwareSourceCode",
@@ -160,7 +160,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 3,
           "name": "Step 3: Upload your Application",
-          "text": "Upload your android application (.apk file) or iOS application (.ipa file) to the TestMu AI servers using our REST API. You need to provide your Username and AccessKey in the format Username:AccessKey in the cURL command for authentication. Enter your local path of the code repository instead of `` in the below cURL command. {`curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESS_KEY()}\" -X POST \"https://manual-api.lambdatest.com/app/upload/realDevice\" -F \"appFile=@\"\"\" -F \"name=\"sampleApp\"\" `} Response of above cURL will be a JSON object containing the App ID of the format - `` and will be used in the next step.",
+          "text": "Upload your android application (.apk file) or iOS application (.ipa file) to the TestMu AI servers using our REST API. You need to provide your Username and AccessKey in the format Username:AccessKey in the cURL command for authentication. Enter the local path of your app instead of /path/to/app.apk in the below cURL command. {`curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESS_KEY()}\" -X POST \"https://manual-api.lambdatest.com/app/upload/realDevice\" -F \"appFile=@/path/to/app.apk\" -F \"name=sampleApp\" `} Response of above cURL will be a JSON object containing the App ID of the format - `` and will be used in the next step.",
           "url": "https://www.testmuai.com/support/docs/hyperexecute-maestro-testing/#step-3-upload-your-application"
         },
         {
@@ -174,7 +174,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 5,
           "name": "Step 5: Generate JUnit XML Report",
-          "text": "Update the runTest.sh file to include the --format junit flag in the maestro test command: The above command will generate a report.xml file in the root directory after each test execution. Here is the complete reference of the runTest.sh file: When running on iOS real devices, you need to use a dedicated script since the execution flow differs slightly from iOS simulators and Android. Update your HyperExecute YAML file to enable the native reporting in HyperExecute using the generated JUnit XML files. If you're executing one test per task, a single report.xml will be generated per job. These individual reports can then be merged later for a consolidated result. In this case, the report.xml file gets overwritten after each test execution. This results in only the last test's results being preserved. To prevent overwriting, update your testRunnerCommand in the hyperexecute.yaml file to rename the report after each test: This ensures that each test result is saved with a unique name like test1.xml, test2.xml, etc.",
+          "text": "Update the runTest.sh file to include the --format junit flag in the maestro test command: The above command will generate a report.xml file in the root directory after each test execution. Here is the complete reference of the runTest.sh file: When running on iOS real devices, you need to use a dedicated script since the execution flow differs slightly from iOS simulators and Android. Update your HyperExecute YAML file to enable the native reporting in HyperExecute using the generated JUnit XML files. If you're executing one test per task, each task generates its own report.xml. These individual reports can then be merged later for a consolidated result. In this case, the report.xml file gets overwritten after each test execution. This results in only the last test's results being preserved. To prevent overwriting, update your testRunnerCommand in the hyperexecute.yaml file to rename the report after each test: This ensures that each test result is saved with a unique name like test1.xml, test2.xml, etc.",
           "url": "https://www.testmuai.com/support/docs/hyperexecute-maestro-testing/#step-5-generate-junit-xml-report"
         },
         {
@@ -251,14 +251,14 @@ You can download the CLI for your desired platform from the links below:
 Upload your <b>_android_</b> application (.apk file) or <b>iOS</b> application (.ipa file) to the <BrandName /> servers using our <b>REST API</b>. You need to provide your <b>Username</b> and <b>AccessKey</b> in the format `Username:AccessKey` in the <b>cURL</b> command for authentication.
 
 :::info
-Enter your local path of the code repository instead of `<YOUR_LOCAL_APP_PATH>` in the below cURL command.
+Enter the local path of your app instead of `<YOUR_LOCAL_APP_PATH>` in the below cURL command.
 :::
 
 <VerifiedTag value="Verified" />
 
 <div className="lambdatest__codeblock">
 <CodeBlock className="language-bash">
-{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "appFile=@"<YOUR_LOCAL_APP_PATH>"" -F "name="sampleApp""
+{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "appFile=@<YOUR_LOCAL_APP_PATH>" -F "name=sampleApp"
 `}
 </CodeBlock>
 </div>
@@ -559,7 +559,7 @@ partialReports:
 
 ### 📘 Use Cases
 #### Use Case 1: One Test per Task
-If you're executing one test per task, a single `report.xml` will be generated per job. These individual reports can then be merged later for a consolidated result.
+If you're executing one test per task, each task generates its own `report.xml`. These individual reports can then be merged later for a consolidated result.
 
 #### Use Case 2: Multiple Tests on the same Task
 In this case, the `report.xml` file gets overwritten after each test execution. This results in only the last test's results being preserved. To prevent overwriting, update your `testRunnerCommand` in the `hyperexecute.yaml` file to rename the report after each test:
@@ -590,7 +590,7 @@ You can configure your YAML files to launch the pre-installed app instead of upl
 <VerifiedTag value="Verified" />
 
 ```yaml title="hyperexecute.yaml"
-...//
+# ... rest of your configuration
 framework:
   name: raw
   args:
@@ -625,13 +625,13 @@ The Wikipedia app will open directly on the device, and your Maestro test steps 
 
 ```yaml title="android-launch.yaml"
 appId: org.wikipedia
-----
-launchApp
+---
+- launchApp
 
-tapOn: "Search Wikipedia"
-inputText: "Maestro framework"
-pressKey: Enter
-assertVisible: "Mobile UI testing"
+- tapOn: "Search Wikipedia"
+- inputText: "Maestro framework"
+- pressKey: Enter
+- assertVisible: "Mobile UI testing"
 ```
 
 <img loading="lazy" src={require('../assets/images/hyperexecute/frameworks/maestro/3.png').default} alt="Image"  className="doc_img"/>
@@ -660,7 +660,7 @@ Each app you list in `otherApps` must already exist on the TestMu AI servers. Up
 Each upload returns an `App ID` in the `lt://APP...` format, which you pass to `otherApps` in the next step.
 
 ### Adding otherApps to Your HyperExecute YAML
-Add the `otherApps` key to the `framework.args` block of the YAML you configured in Step 4. It sits alongside your main `appPath` or `appId` and takes a list of secondary app IDs.
+Add the `otherApps` key to the `framework.args` block of the YAML from [Configuring the HyperExecute YAML](#configuring-the-hyperexecute-yaml). It sits alongside your main `appPath` or `appId` and takes a list of secondary app IDs.
 
 ```yaml title="hyperexecute.yaml"
 framework:
@@ -675,7 +675,7 @@ framework:
     #highlight-end
 ```
 
-You can list more than one app under `otherApps`. HyperExecute installs each one before the run begins. This matches the configuration used in the Android real-device sample (`android-realdevice.yaml`) in the <BrandName /> [Maestro sample repository](https://github.com/LambdaTest/hyperexecute-maestro-sample-test).
+You can list more than one app under `otherApps`. HyperExecute installs each one before the run begins.
 
 ### Switching Between Apps in the Maestro Flow
 Once the apps are installed, your Maestro flow controls which one is in the foreground. The `appId` at the top of the flow file sets the default app, and each `launchApp` step can name a different app to switch to it.

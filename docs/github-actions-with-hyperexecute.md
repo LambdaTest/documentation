@@ -3,7 +3,7 @@ id: github-actions-with-hyperexecute
 title: GitHub Actions Integration
 hide_title: true
 sidebar_label: GitHub Actions
-description: TestMu AI now integrates with GitHub Actions Pipeline to boost your go-to market delivery. Perform automated cross browser testing with TestMu AI to ensure your development code renders seamlessly through an online Selenium grid providing 3000+ real browsers running through machines.
+description: "TestMu AI now integrates with GitHub Actions Pipeline to boost your go-to market delivery."
 keywords:
   - testmu ai integrations
   - testmu ai integrations with ci/cd tools
@@ -33,7 +33,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/github-actions-with-hyperexecute/"
     },
     "headline": "GitHub Actions Integration",
-    "description": "TestMu AI now integrates with GitHub Actions Pipeline to boost your go-to market delivery. Perform automated cross browser testing with TestMu AI to ensure your development code renders seamlessly through an online Selenium grid providing 3000+ real browsers running through machines.",
+    "description": "TestMu AI now integrates with GitHub Actions Pipeline to boost your go-to market delivery.",
     "url": "https://www.testmuai.com/support/docs/github-actions-with-hyperexecute/",
     "image": {
       "@type": "ImageObject",

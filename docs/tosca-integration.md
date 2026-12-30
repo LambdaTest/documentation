@@ -1,8 +1,8 @@
 ﻿---
 id: tricentis-tosca-integration
-title: Tricentis Tosca Integration With TestMu AI’s Cloud Based Selenium Grid
+title: "Tricentis Tosca Integration with TestMu AI Selenium Grid"
 sidebar_label: Tricentis Tosca
-description: Now you can run your Tosca  automation tests  on TestMu AI online grid of 3000+ real desktop browsers and real operating systems.
+description: Now you can run your Tosca automation tests on TestMu AI online grid of 3000+ real desktop browsers and real operating systems.
 keywords:
   - tricentis tosca
   - testmu ai integrations
@@ -31,8 +31,8 @@ import { CookieTrackingSignup } from '@site/src/component/CookieTracking';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/tricentis-tosca-integration-testmu-selenium-grid/"
     },
-    "headline": "Tricentis Tosca Integration With TestMu AI\u2019s Cloud Based Selenium Grid",
-    "description": "Now you can run your Tosca  automation tests  on TestMu AI online grid of 3000+ real desktop browsers and real operating systems.",
+    "headline": "Tricentis Tosca Integration with TestMu AI Selenium Grid",
+    "description": "Now you can run your Tosca automation tests on TestMu AI online grid of 3000+ real desktop browsers and real operating systems.",
     "url": "https://www.testmuai.com/support/docs/tricentis-tosca-integration-testmu-selenium-grid/",
     "image": {
       "@type": "ImageObject",
@@ -77,7 +77,7 @@ import { CookieTrackingSignup } from '@site/src/component/CookieTracking';
   }) }}
 />
 
-<BrandName /> provides support with Selenium WebDriver for pacing the execution of your automation test scripts. <BrandName /> is a cloud-based, cross browser testing tool, providing a [Selenium Grid](https://www.testmuai.com/selenium-automation/) of 3000+ browsers and browser versions running through real operating systems to speed up automation testing of your web-app or website. This topic will help you to automate your website testing using Tricentis Tosca on <BrandName />.
+To run a Tricentis Tosca test on the <BrandName /> Selenium grid, scan your page in Tosca, build the test case, add the grid address and your capabilities as test configuration parameters, and run it from ScratchBook.
 
 This topic will be focusing on:
 

@@ -1,9 +1,9 @@
 ---
 id: kane-ai-exploration-guide
-title: "Kane Exploration in KaneAI: Map Your Web App and Design Tests From It"
+title: "Kane Exploration: Map Your Web App and Design Tests"
 hide_title: false
 sidebar_label: Exploration
-description: Start a Kane Exploration from the URL of your web app in KaneAI. Browser agents map its screens, flows and findings, design use cases and test cases into your Test Manager project, and Traceability traces each one to its proof.
+description: "Start a Kane Exploration from the URL of your web app in KaneAI."
 keywords:
   - kane exploration
   - kaneai exploration
@@ -55,11 +55,18 @@ Use Kane Exploration when you have an app but no written requirements, or to fin
 ## Before you start
 
 - A <BrandName /> account on a plan that includes Kane Exploration.
-- A Test Manager project for the exploration. One project holds one exploration of one URL.
+- A Test Manager project for the exploration. You can create one during setup. One project holds one exploration of one URL.
 - Permission to create test cases in that project. Without it, the map still builds, but no tests are designed.
 - Credits. An exploration and each design job spend credits. See [How credits are consumed](#how-credits-are-consumed).
 
 ## Start an exploration
+
+:::note
+To explore an app in a new project, select **Exploration** in the AI Test Factory sidebar and then **New Exploration**. Enter a **Project name** and an **Application URL**. This flow creates a new project for the exploration and its findings.
+
+To use an existing project, follow the steps below.
+:::
+<img loading="lazy" src={require('../assets/images/test-manager/ai-test-factory/explore.jpg').default} alt="New Exploration setup showing the Project name and Application URL fields and the new project notice" className="doc_img"/>
 
 1. Open your Test Manager project and select the **Exploration** tab. A project that has never been explored shows **Map this application before you test it**, with a **Set Up Exploration** button and the matching `kane-cli explore run` command for anyone who prefers the terminal.
 

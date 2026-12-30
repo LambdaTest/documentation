@@ -4,7 +4,7 @@ toc_max_heading_level: 2
 title: What is TestMu AI Agent Assurance
 hide_title: false
 sidebar_label: Overview
-description: Learn how TestMu AI Agent Assurance autonomously discovers, tests, and evaluates AI agents with evidence-backed verdicts from your terminal, plus real-world setups for PRDs, knowledge bases, source code, remote APIs, and local commands.
+description: "Learn how TestMu AI Agent Assurance autonomously discovers, tests and evaluates AI agents from your terminal, with evidence-backed verdicts."
 keywords:
   - rook cli
   - autonomous agent testing
@@ -40,7 +40,7 @@ import ThemedImage from '@theme/ThemedImage';
       "@id": "https://www.testmuai.com/support/docs/agent-assurance-overview/"
     },
     "headline": "What is TestMu AI Agent Assurance",
-    "description": "Learn how TestMu AI Agent Assurance autonomously discovers, tests, and evaluates AI agents with evidence-backed verdicts from your terminal, plus real-world setups for PRDs, knowledge bases, source code, remote APIs, and local commands.",
+    "description": "Learn how TestMu AI Agent Assurance autonomously discovers, tests and evaluates AI agents from your terminal, with evidence-backed verdicts.",
     "url": "https://www.testmuai.com/support/docs/agent-assurance-overview/",
     "image": {
       "@type": "ImageObject",

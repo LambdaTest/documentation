@@ -3,7 +3,7 @@ id: rocketchat-integration-with-lambdatest
 title: Rocket.Chat Integration With TestMu AI
 hide_title: false
 sidebar_label: Rocket.Chat
-description: The TestMu AI Rocket.Chat Integration allows you to share or push a bug to your specified Rocket.Chat channel from the TestMu AI platform in a single click. You can share any UI observations and input with your team on Rocket.Chat anytime, by just capturing a screenshot in the middle of your test session through TestMu AI. You can also annotate the screenshot or highlight your issue or input. The fields populated by you while marking as bug through TestMu AI gets displayed as information on Rocket.Chat for that testing instance.
+description: "The TestMu AI Rocket.Chat Integration allows you to share or push a bug to your specified Rocket.Chat channel from the TestMu AI platform in a single click."
 keywords:
   - rocket.chat integration
   - testmu ai integration
@@ -31,7 +31,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/rocketchat-integration-with-testmu/"
     },
     "headline": "Rocket.Chat Integration With TestMu AI",
-    "description": "The TestMu AI Rocket.Chat Integration allows you to share or push a bug to your specified Rocket.Chat channel from the TestMu AI platform in a single click. You can share any UI observations and input with your team on Rocket.Chat anytime, by just capturing a screenshot in the middle of your test session through TestMu AI. You can also annotate the screenshot or highlight your issue or input. The fields populated by you while marking as bug through TestMu AI gets displayed as information on Rocket.Chat for that testing instance.",
+    "description": "The TestMu AI Rocket.Chat Integration allows you to share or push a bug to your specified Rocket.Chat channel from the TestMu AI platform in a single click.",
     "url": "https://www.testmuai.com/support/docs/rocketchat-integration-with-testmu/",
     "image": {
       "@type": "ImageObject",

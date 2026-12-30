@@ -3,7 +3,7 @@ id: userback-integration
 title: Userback Integration
 hide_title: true
 sidebar_label: Userback
-description: TestMu AI helps you manage your bugs in your Userback instance in a single click. All the details you provide in TestMu AI like task list, assignee, title and description would automatically be presented in the project in your Userback instance.
+description: "TestMu AI helps you manage your bugs in your Userback instance in a single click."
 keywords:
   - testmu ai integrations
   - push issues to userback
@@ -39,7 +39,7 @@ import { CookieTrackingSignup } from '@site/src/component/CookieTracking';
       "@id": "https://www.testmuai.com/support/docs/userback-integration/"
     },
     "headline": "Userback Integration",
-    "description": "TestMu AI helps you manage your bugs in your Userback instance in a single click. All the details you provide in TestMu AI like task list, assignee, title and description would automatically be presented in the project in your Userback instance.",
+    "description": "TestMu AI helps you manage your bugs in your Userback instance in a single click.",
     "url": "https://www.testmuai.com/support/docs/userback-integration/",
     "image": {
       "@type": "ImageObject",

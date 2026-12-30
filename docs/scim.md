@@ -3,7 +3,7 @@ id: scim
 title: "SCIM Provisioning: Users & Groups"
 hide_title: false
 sidebar_label: SCIM
-description: Automate user and group lifecycle management with SCIM 2.0. Provision users, sync groups, map to teams, concurrency groups, and sub-organizations, all from your Identity Provider.
+description: "Automate user and group lifecycle management with SCIM 2.0."
 keywords:
     - TestMu AI SCIM
     - SCIM Provisioning
@@ -43,7 +43,7 @@ import ScrollToQueryParam from '@site/src/component/ScrollToQueryParam';
       "@id": "https://www.testmuai.com/support/docs/scim/"
     },
     "headline": "SCIM Provisioning: Users & Groups",
-    "description": "Automate user and group lifecycle management with SCIM 2.0. Provision users, sync groups, map to teams, concurrency groups, and sub-organizations, all from your Identity Provider.",
+    "description": "Automate user and group lifecycle management with SCIM 2.0.",
     "url": "https://www.testmuai.com/support/docs/scim/",
     "image": {
       "@type": "ImageObject",

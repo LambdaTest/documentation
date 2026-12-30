@@ -1,7 +1,7 @@
 ---
 id: smartui-smart-comments
 title: SmartUI Smart Comments
-description: Learn how to collaborate on visual test results using Smart Comments. Add comments directly on screenshots and builds, mention teammates, and manage threaded discussions for better team collaboration.
+description: "Learn how to collaborate on visual test results using Smart Comments."
 slug: smartui-smart-comments/
 canonical: https://www.testmuai.com/support/docs/smartui-smart-comments/
 keywords:
@@ -32,7 +32,7 @@ import { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/smartui-smart-comments/"
     },
     "headline": "SmartUI Smart Comments",
-    "description": "Learn how to collaborate on visual test results using Smart Comments. Add comments directly on screenshots and builds, mention teammates, and manage threaded discussions for better team collaboration.",
+    "description": "Learn how to collaborate on visual test results using Smart Comments.",
     "url": "https://www.testmuai.com/support/docs/smartui-smart-comments/",
     "image": {
       "@type": "ImageObject",

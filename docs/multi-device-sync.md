@@ -2,7 +2,7 @@
 id: multi-device-sync
 title: Multi Device Sync on Real Devices
 sidebar_label: Multi Device Sync
-description: Mirror taps, typing, scrolls and swipes from one real device to every other device in a multi-device App Live session, and re-sync devices that fall out of step.
+description: "Mirror taps, typing, scrolls and swipes from one real device to the others in a multi-device App Live session, and re-sync devices that fall out of step."
 keywords:
   - multi device sync
   - interaction sync
@@ -33,7 +33,7 @@ import FAQ, { FAQItem } from '@site/src/component/FAQ';
       "@id": "https://www.testmuai.com/support/docs/multi-device-sync/"
     },
     "headline": "Multi Device Sync on Real Devices",
-    "description": "Mirror taps, typing, scrolls and swipes from one real device to every other device in a multi-device App Live session, and re-sync devices that fall out of step.",
+    "description": "Mirror taps, typing, scrolls and swipes from one real device to the others in a multi-device App Live session, and re-sync devices that fall out of step.",
     "url": "https://www.testmuai.com/support/docs/multi-device-sync/",
     "image": {
       "@type": "ImageObject",

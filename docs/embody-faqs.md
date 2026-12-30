@@ -40,7 +40,7 @@ No. TestMu Embody is a different server. `mcp.lambdatest.com` is the TestMu AI M
 
 ### Do I need a card to start?
 
-A free plan is available when you [sign up](https://www.testmuai.com/register/?redirectTo=https://embody.lambdatest.com/). A free account's leases last at most 30 minutes (1,800 seconds), and a paid plan may set its own maximum. Credits and plans are covered in [Credits and plans](/support/docs/embody-credits-plans/).
+A free plan is available when you [sign up](https://www.testmuai.com/register/?redirectTo=https://embody.lambdatest.com/). The Free plan does not include real phones. A free account's leases last at most 30 minutes (1,800 seconds), and a paid plan may set its own maximum. Credits and plans are covered in [Credits and plans](/support/docs/embody-credits-plans/).
 
 ### How do credits work?
 
@@ -124,6 +124,34 @@ TestMu Embody is the machine and the browser your agent works on. Other TestMu A
 
 They work together. An agent can build and check a change on TestMu Embody, on a phone and in cloud Chrome, then you can keep the flow as a Kane test and run the full suite on App Automation.
 
+## Runners
+
+---
+
+### Do I have to rewrite my workflows?
+
+No. Change the `runs-on` label. Actions, secrets and checks stay as they are.
+
+### Can I run some jobs on GitHub and some on TestMu Embody?
+
+Yes. The label is set for each job.
+
+### Why is my job stuck on Queued?
+
+Most often the label has a mistake or sits next to other labels such as `self-hosted`. See [Runner troubleshooting](/support/docs/embody-runner-troubleshooting/).
+
+### What can the Free plan run on runners?
+
+One job at a time on `embody-2vcpu-ubuntu-2404` or `embody-2vcpu-ubuntu-2604`, for up to 30 minutes a job and 10 hours of runner time in total. The Free plan comes with 500 credits, given once. Other sizes, ARM and macOS need a paid plan. See [Billing and Limits](/support/docs/embody-runner-billing/).
+
+### Are Windows runners offered?
+
+No. Keep Windows jobs on GitHub.
+
+### Can a CI job use a real phone?
+
+Yes, on a paid plan. Lease it with the [SDK](/support/docs/embody-sdk/) from inside the job.
+
 ## Related Pages
 
 ---
@@ -143,7 +171,7 @@ They work together. An agent can build and check a change on TestMu Embody, on a
     "mainEntity": [
       {"@type": "Question", "name": "Do I need to install anything?", "acceptedAnswer": {"@type": "Answer", "text": "No. The MCP server is hosted at https://embody-mcp.lambdatest.com/mcp. You add that URL to your agent, name the server embody, and sign in through the browser."}},
       {"@type": "Question", "name": "Is this the TestMu AI MCP server for test data?", "acceptedAnswer": {"@type": "Answer", "text": "No. mcp.lambdatest.com is the TestMu AI MCP server for test data. To drive a machine, use the TestMu Embody server at https://embody-mcp.lambdatest.com/mcp."}},
-      {"@type": "Question", "name": "Do I need a card to start?", "acceptedAnswer": {"@type": "Answer", "text": "A free plan is available when you sign up. A free account's leases last at most 30 minutes (1,800 seconds), and a paid plan may set its own maximum."}},
+      {"@type": "Question", "name": "Do I need a card to start?", "acceptedAnswer": {"@type": "Answer", "text": "A free plan is available when you sign up. The Free plan does not include real phones. A free account's leases last at most 30 minutes (1,800 seconds), and a paid plan may set its own maximum."}},
       {"@type": "Question", "name": "How do credits work?", "acceptedAnswer": {"@type": "Answer", "text": "A lease is charged in credits for each minute from ready to its end, and the charge is taken every 5 minutes. Setup is free, but idle time is charged, so release when done. At 0 credits lease_create fails with INSUFFICIENT_CREDITS, and a running lease ends with credits_exhausted. A cloud Chrome session is charged by the minute too, from the same balance, while the browser is connected."}},
       {"@type": "Question", "name": "Which agents work with it?", "acceptedAnswer": {"@type": "Answer", "text": "Any MCP client that supports Streamable HTTP, including Claude Code, Cursor, Codex, VS Code with GitHub Copilot, Claude Desktop and Claude.ai. Clients without remote HTTP support can use the mcp-remote fallback."}},
       {"@type": "Question", "name": "How do I sign in from CI or a headless agent?", "acceptedAnswer": {"@type": "Answer", "text": "In CI, send an Authorization: Basic header with base64(username:access_key), built in the CI environment from secrets. Reference an environment variable in the config and never write the key or the Basic value into a file."}},

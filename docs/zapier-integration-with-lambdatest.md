@@ -2,7 +2,7 @@
 id: zapier-integration-with-lambdatest
 title: Zapier Integration With TestMu AI
 sidebar_label: Zapier 
-description: TestMu AI integration with Zapier enable you to create a smarter and more customized workflow, helping you save time to focus on the important things to ship quality products at light speed. 
+description: "Integrate Zapier with TestMu AI to build smarter, customized workflows that save time so you can focus on shipping quality products."
 keywords:
   - Zapier
   - testmu ai intigration with zapier
@@ -29,7 +29,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/zapier-integration-with-testmu/"
     },
     "headline": "Zapier Integration With TestMu AI",
-    "description": "TestMu AI integration with Zapier enable you to create a smarter and more customized workflow, helping you save time to focus on the important things to ship quality products at light speed.",
+    "description": "Integrate Zapier with TestMu AI to build smarter, customized workflows that save time so you can focus on shipping quality products.",
     "url": "https://www.testmuai.com/support/docs/zapier-integration-with-testmu/",
     "image": {
       "@type": "ImageObject",

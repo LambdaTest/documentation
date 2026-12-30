@@ -3,7 +3,7 @@ id: kaneai-test-run-instance-view
 title: Test Run Instance View
 hide_title: false
 sidebar_label: Test Run Instance View
-description: Learn how to use the Test Run Instance view in KaneAI with Classic Reporting and Evidence Reporting to replay execution steps, inspect logs, and debug failures with AI root cause analysis.
+description: "Use the KaneAI Test Run Instance view with Classic and Evidence Reporting to replay steps, inspect logs and debug failures with AI root cause analysis."
 keywords:
   - test run instance
   - kaneai execution view
@@ -39,7 +39,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/kaneai-test-run-instance-view/"
     },
     "headline": "Test Run Instance View",
-    "description": "Learn how to use the Test Run Instance view in KaneAI with Classic Reporting and Evidence Reporting to replay execution steps, inspect logs, and debug failures with AI root cause analysis.",
+    "description": "Use the KaneAI Test Run Instance view with Classic and Evidence Reporting to replay steps, inspect logs and debug failures with AI root cause analysis.",
     "url": "https://www.testmuai.com/support/docs/kaneai-test-run-instance-view/",
     "image": {
       "@type": "ImageObject",
@@ -365,7 +365,8 @@ The **RCA** panel explains the failure.
 - **Category** and **Confidence** - The type of failure, for example **Automation bug**, and how confident the analysis is.
 - **Steps to Reproduce** - The steps that led to the failure. The failing step is marked **Root Cause** with an explanation, and the steps affected by it are marked **Effect**. Open the **Console**, **Network**, **Trajectory**, or **Media** tabs on a step, where available, to see what was captured at that point. Click **View all steps** to open the full instance.
 - **How to fix it** - A suggested fix. Click **Copy fix prompt** to copy it.
-- Click **Copy RCA** to copy the whole analysis, and use **Was this helpful?** to rate it.
+- Click **Copy RCA** to copy the whole analysis as plain text. It includes the category, the failing step and its position in the run, the root cause, the console and network logs captured at the failure, how to fix it, and the page URL. Long logs are cut to 50 lines, keeping the error lines and the lines closest to the failure.
+- Use **Was this helpful?** to rate the analysis.
 
 #### Go to the Failed Step
 

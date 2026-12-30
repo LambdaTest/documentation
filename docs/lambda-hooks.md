@@ -175,8 +175,8 @@ These hooks work only through the Selenium JavascriptExecutor and are not availa
 | **lambda-file-exists** | Check whether the downloaded file exists in the test machine. | `((JavascriptExecutor) driver).executeScript("lambda-file-exists=file-name.file_format");` |
 | **lambda-file-stats** | Retrieve file metadata such as md5 code, modified time, name and size. | `((JavascriptExecutor) driver).executeScript("lambda-file-stats=file-name.file_format");` |
 | **lambda-file-content** | Download file content using base64 encoding. | `((JavascriptExecutor) driver).executeScript("lambda-file-content=file-name.file_format");` |
-| **lambda-file-list** | List down the file in download directory. | `print driver.execute_script("lambda-file-list={match string with filename}");`<br /><br />`ie:print driver.execute_script("lambda-file-list=sample");`<br /><br />**Response:** List of files in downloads dir starting with sample |
-| **lambda-files-delete** | Deletes the file in the download directory in the virtual machines (VMs). | `driver.executeScript("lambda-files-delete=file1.csv,file2.csv);` |
+| **lambda-file-list** | List down the file in download directory. | `print(driver.execute_script("lambda-file-list={match string with filename}"));`<br /><br />`ie:print(driver.execute_script("lambda-file-list=sample"));`<br /><br />**Response:** List of files in downloads dir starting with sample |
+| **lambda-files-delete** | Deletes the file in the download directory in the virtual machines (VMs). | `driver.executeScript("lambda-files-delete=file1.csv,file2.csv");` |
 | **lambda-name** | For changing the test name. | `((JavascriptExecutor) driver).executeScript("lambda-name=TestName");`<br /><br />`((JavascriptExecutor) driver).executeScript("lambda-name=" + "name from hooks");` |
 | **lambda-build** | For updating the build name. | `executeScript("lambda-build=BUILD_NAME");` |
 | **lambda-action** | Used to mark a test as passed/failed. Moreover, it allows the option to include a failure reason, which will be visible on the TestMu AI Automation Dashboard inside the session view. | `Map<String, String> action = new HashMap();action.put("status", "failed"); action.put("reason", "tmp reason"); driver.executeScript("lambda-action", action);`<br /><br />`((JavascriptExecutor) driver).executeScript("lambda-action=" + "Lambda Error");` |
@@ -187,7 +187,7 @@ These hooks work only through the Selenium JavascriptExecutor and are not availa
 | **lambda-ping** | Fetches the IPs of the domain. | `driver.executeScript("lambda-ping=lambdatest.com");` |
 | **lambda-exceptions** | Uploads the exceptions for tests that are captured on the console. | `driver.executeScript('lambda-exceptions', [[message]])` |
 | **lambda-get-clipboard** | Prints the clipboard data on the console. | `driver.executeScript("lambda-get-clipboard");` |
-| **lambda-set-clipboard** | Sets the clipboard data. | `driver.executeScript("lambda-set-clipboard= Amit");` |
+| **lambda-set-clipboard** | Sets the clipboard data. | `driver.executeScript("lambda-set-clipboard=text to paste");` |
 | **lambda-clear-clipboard** | Clears the data of the clipboard. | `driver.executeScript("lambda-clear-clipboard");` |
 | **lambda:network** | Fetches the network log entries in array format during session. | `driver.execute_script("lambda:network");`- Fetch the network log from last fetch request time to current time.<br /><br />`driver.execute_script("lambda:network=all");`- Fetch from start of test session to current time. |
 | **lambda:network=full.har** | Fetches the complete network HAR log at runtime during the test session. | **Syntax :** `driver.execute_script("lambda:network=full.har");`<br /><br />**Note :**<br />**Required Capabilities:** Both `network` and `network.full.har` must be set to `true` in your test capabilities |

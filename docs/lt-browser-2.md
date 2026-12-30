@@ -3,7 +3,7 @@ id: lt-browser-two
 title: LT Browser 2.0 - Test Website For Responsiveness Easily
 hide_title: true
 sidebar_label: Getting Started With LT Browser 2.0
-description: Built-on Chromium, LT Browser 2.0 enables you test website's responsiveness on over 50+ device viewports. Open your website in the LT Browser and perform live testing now!
+description: "Built-on Chromium, LT Browser 2.0 enables you test website's responsiveness on over 50+ device viewports."
 keywords:
     - responsive test
     - mobile friendly tester
@@ -63,7 +63,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/lt-browser-2/"
     },
     "headline": "LT Browser 2.0 - Test Website For Responsiveness Easily",
-    "description": "Built-on Chromium, LT Browser 2.0 enables you test website's responsiveness on over 50+ device viewports. Open your website in the LT Browser and perform live testing now!",
+    "description": "Built-on Chromium, LT Browser 2.0 enables you test website's responsiveness on over 50+ device viewports.",
     "url": "https://www.testmuai.com/support/docs/lt-browser-2/",
     "image": {
       "@type": "ImageObject",
@@ -112,7 +112,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 # Getting Started With LT Browser 2.0
 * * *
 
-> **Note:** This product is deprecated and as a result, no further support will be provided for this feature by the <BrandName /> Organization.
+> **Note:** LT Browser 2.0 is deprecated and no longer supported. You can still use this page if you have it installed. For new work, start a [mobile browser session](/support/docs/getting-started-with-mobile-browser-real-time-testing/) or run a [Web Scanner](/support/docs/web-scanner-getting-started/) Visual UI scan across viewports.
 
 [LT Browser 2.0](https://www.testmuai.com/lt-browser/) is a Chromium-based mobile-friendly browser that enables web developers to build, test and debug their mobile websites for responsiveness across a wide range of 50+ pre-installed device viewports, including mobile, tablet, desktop and laptop.
 
@@ -332,7 +332,7 @@ Upon clicking on the Screenshot icon, you will receive a prompt message stating 
 
 <img loading="lazy" src={require('../assets/images/lt-browser-chromium/save_fps.png').default} alt="view screen"  className="doc_img" width="1366" height="722"/><br/><br/>
 
-*To save screenshots on local system, enable **Save Media on Cloud** option from the Settings icon on the top-right.*
+*To keep screenshots in the cloud, turn on **Save Media on Cloud** from the Settings icon on the top-right.*
 
 ## Viewing Error Reports
 ---
@@ -492,7 +492,7 @@ Following screenshot shows <BrandName /> web-application that is captured after 
 ## Debugging Your Websites
 ---
 
-With LT Browser 2.0, you can see how your responsive design looks over 50+ device viewports and debug web applications with dedicated DevTools for different device viewports to determine the root cause of a browser or UI bug.
+With LT Browser 2.0, you can see how your responsive design looks across 50+ device viewports and debug web applications with dedicated DevTools for different device viewports to determine the root cause of a browser or UI bug.
 
 To debug your website, click on the debug icon of the respective viewport.
 

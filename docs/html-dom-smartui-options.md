@@ -1,6 +1,6 @@
 ---
 id: html-dom-smartui-options
-title: Handling Dynamic Data with DOM Configuration and Options for SmartUI
+title: "Handle Dynamic Data with DOM Options in SmartUI"
 sidebar_label: Handling Dynamic Data
 description: In this documentation, learn how to handle dynamic content of your web pages for visual regression. 
 keywords:
@@ -41,7 +41,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/html-dom-smartui-options/"
     },
-    "headline": "Handling Dynamic Data with DOM Configuration and Options for SmartUI",
+    "headline": "Handle Dynamic Data with DOM Options in SmartUI",
     "description": "In this documentation, learn how to handle dynamic content of your web pages for visual regression.",
     "url": "https://www.testmuai.com/support/docs/html-dom-smartui-options/",
     "image": {

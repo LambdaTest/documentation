@@ -116,8 +116,8 @@ paths:
                   created_at: '2024-08-30T06:42:33Z'
                   active: true
                   updated_at: '2024-08-30T06:42:33Z'
-                  username: amanraj
-                  email: amanraj@lambdatest.com
+                  username: jane_doe
+                  email: user@example.com
                   test_type: manual
                 scan_json:
                   - test_id: LAT-0LO26CZII1HQOO42TCFYY

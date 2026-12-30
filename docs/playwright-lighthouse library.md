@@ -1,10 +1,10 @@
 ---
 id: playwright-lighthouse-library
-title: How to Generate Lighthouse Reports With Playwright on TestMu AI
+title: "Generate Lighthouse Reports with Playwright"
 hide_title: true
 toc_max_heading_level: 2
 sidebar_label: "Playwright Lighthouse Library"
-description: Generate Lighthouse performance, accessibility, SEO, and best practices reports with the Playwright Lighthouse Library on TestMu AI, including authenticated pages.
+description: "Generate Lighthouse performance, accessibility, SEO and best practices reports with Playwright on TestMu AI, including authenticated pages."
 keywords:
 - generate lighthouse reports with playwright on testmu ai
 - playwright lighthouse library
@@ -35,8 +35,8 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/playwright-lighthouse-library/"
     },
-    "headline": "How to Generate Lighthouse Reports With Playwright on TestMu AI",
-    "description": "Generate Lighthouse performance, accessibility, SEO, and best practices reports with the Playwright Lighthouse Library on TestMu AI, including authenticated pages.",
+    "headline": "Generate Lighthouse Reports with Playwright",
+    "description": "Generate Lighthouse performance, accessibility, SEO and best practices reports with Playwright on TestMu AI, including authenticated pages.",
     "url": "https://www.testmuai.com/support/docs/playwright-lighthouse-library/",
     "image": {
       "@type": "ImageObject",
@@ -114,7 +114,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Generate Reports for Authenticated Pages (macOS)",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "await page.evaluate(() => {}, `lambdatest_action: ${JSON.stringify({ \n  action: 'lighthouseReport', \n  arguments: { url: 'https://www.example.com', \n  args: '--extra-headers \n  \"{\\\\\"authtoken\\\\\": \\\\\"YOUR_AUTH_TOKEN\\\\\"}\"' \n} })}`);"
+        "text": "await page.evaluate(() => {}, `lambdatest_action: ${JSON.stringify({ \n  action: 'lighthouseReport', \n  arguments: { url: 'https://www.example.com', \n  args: '--extra-headers \"{\\\\\"authtoken\\\\\": \\\\\"YOUR_AUTH_TOKEN\\\\\"}\"' \n} })}`);"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -208,8 +208,7 @@ await page.evaluate(() => {}, `lambdatest_action: ${JSON.stringify({
 await page.evaluate(() => {}, `lambdatest_action: ${JSON.stringify({ 
   action: 'lighthouseReport', 
   arguments: { url: 'https://www.example.com', 
-  args: '--extra-headers 
-  "{\\"authtoken\\": \\"YOUR_AUTH_TOKEN\\"}"' 
+  args: '--extra-headers "{\\"authtoken\\": \\"YOUR_AUTH_TOKEN\\"}"' 
 } })}`);
 ```
 </TabItem>

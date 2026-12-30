@@ -3,7 +3,7 @@ id: real-time-upload-and-download-files
 title: Upload and Download Files
 hide_title: false
 sidebar_label: Upload and Download Files
-description: Easily upload and download files during remote testing with TestMu AI. Manage cross-platform file transfers for seamless workflows across desktop and mobile devices.
+description: "Easily upload and download files during remote testing with TestMu AI."
 keywords:
   - real time testing in testmu ai
   - testmu ai real time testing feature
@@ -39,7 +39,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/real-time-upload-and-download-files/"
     },
     "headline": "Upload and Download Files",
-    "description": "Easily upload and download files during remote testing with TestMu AI. Manage cross-platform file transfers for seamless workflows across desktop and mobile devices.",
+    "description": "Easily upload and download files during remote testing with TestMu AI.",
     "url": "https://www.testmuai.com/support/docs/real-time-upload-and-download-files/",
     "image": {
       "@type": "ImageObject",
@@ -83,7 +83,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
     "dateModified": "2026-06-09T15:09:24+05:30"
   }) }}
 />
-The Upload and Download Files feature allows you to manage files directly within remote testing environments. This functionality enhances the testing process by allowing seamless file transfers between local and remote environments across desktop and mobile platforms.
+During a real-time browser session you can upload a file from your computer to the test machine or device, and download files that your site creates. For mobile app sessions on real devices, see [upload files and media](/support/docs/upload-files-media/).
 
 ## Key Benefits
 

@@ -195,7 +195,7 @@ tunnelOpts:
 
 ## Troubleshooting
 
-If you are unable to access a particular website via the Actions environment even after setting the `tunnel: true` in the YAML file then please execute the following curl command:
+If you are unable to access a particular website from the HyperExecute machine even after setting the `tunnel: true` in the YAML file then please execute the following curl command:
 
 <VerifiedTag value="Verified" />
 

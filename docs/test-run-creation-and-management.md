@@ -71,39 +71,40 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
     "dateModified": "2026-12-24T12:00:00+05:30"
   }) }}
 />
-This guide outlines the steps required to create, configure, and manage test runs within <BrandName />'s Test Manager. It provides developers and testers with a clear understanding of the process, enabling efficient test execution and organization.
+A test run is a set of test cases that you assign and execute together. This page shows how to create one in Test Manager, add or change its test cases, set configurations, record results and track progress.
 
 ## 1. Creating a Test Run
 ### Initiate a New Test Run
-- Navigate to the Test Manager and click on **Create Test Run**.
+- Open your project in AI Test Factory.
+- Under **Test Manager**, select **Test runs**.
+- Select **Create Test Run**.
+- Under **Type**, choose **Non KaneAI Generated** for manual tests or **KaneAI Generated** for KaneAI tests.
 - Enter a **Test run name**. To describe the purpose of the test run, click **Add description** and enter it.
 
 :::tip
 Use descriptive names to easily identify test runs later.
 :::
 
-<img loading="lazy" src={require('../assets/images/mobile-app-testing/test-runs-one.webp').default} alt="Real "  className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/test-manager/ai-test-factory/manual-run.jpg').default} alt="Create Test Run drawer with Non KaneAI Generated selected for manual tests" className="doc_img"/>
 
 ### Add Tags
 - Assign relevant Tags to categorize the test run.
 - Click **Create Test Run** to proceed.
 
-<img loading="lazy" src={require('../assets/images/test-run/2.png').default} alt="Real "  className="doc_img"/>
-
 Creating the test run takes you through three steps: **Enter Details**, **Add Test Cases**, and **Set Configurations and Assignee**. The steps are shown at the top of the page, so you can see which one you are on.
 
 ### Create a Test Run From the Test Case List
-You can also start a test run from the **Test Cases** tab, with the test cases you select already added to it. This works for both KaneAI and non-KaneAI test cases.
+You can also start a test run from **Test cases**, with the test cases you select already added to it. This works for both KaneAI and non-KaneAI test cases.
 
-1. In the **Test Cases** tab, select one or more test cases. To select every test case in the folder or filtered list, select the checkbox beside the search bar, then click **Select all** if it appears.
+1. In **Test cases**, select one or more test cases. To select every test case in the folder or filtered list, select the checkbox beside the search bar, then click **Select all** if it appears.
 2. Click **Create Test Run** in the bar above the list.
 
-<img loading="lazy" src={require('../assets/images/test-run/from-test-cases/create-test-run-button.png').default} alt="Four test cases selected on the Test Cases tab, with Create Test Run in the bar above the list" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/test-manager/test-factory/tm-case-run.webp').default} alt="Create Test Run above the selected test cases" className="doc_img"/>
 
 3. In the **Create Test Run** panel, enter a **Test run name**. Tags, milestones, and a description are optional.
 4. Check how many test cases will be added at the bottom of the panel, and click **Create Test Run**.
 
-<img loading="lazy" src={require('../assets/images/test-run/from-test-cases/create-test-run-panel.png').default} alt="Create Test Run panel opened from the test case list, with the run type set to Non KaneAI Generated and 4 test cases to add" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/test-manager/test-factory/tm-case-panel.jpg').default} alt="Create Test Run with the run type set automatically and the Test run name field" className="doc_img"/>
 
 The test run opens on the [Set Configurations and Assignee](#set-configurations-and-assignee) step, so you skip picking test cases again. A large selection is [added in the background](#large-test-runs-are-processed-in-the-background).
 
@@ -122,7 +123,7 @@ Hover over the button to see why it is unavailable.
 | You selected both KaneAI and non-KaneAI test cases. | Select only one kind, and create a separate test run for the other. |
 | None of the selected KaneAI test cases has generated code. | Wait for code generation to finish, or select test cases that have generated code. |
 | You selected KaneAI test cases, and your organization has no KaneAI plan. | Select non-KaneAI test cases. |
-| The selection includes test cases shared from another project. | Deselect them. To add shared test cases, create the test run from the **Test Runs** tab. See [Share Test Cases Across Projects](/support/docs/share-test-cases-across-projects/#add-shared-test-cases-to-test-runs). |
+| The selection includes test cases shared from another project. | Deselect them. To add shared test cases, create the test run from **Test runs**. See [Share Test Cases Across Projects](/support/docs/share-test-cases-across-projects/#add-shared-test-cases-to-test-runs). |
 | You do not have permission to create test runs in the project. | Ask a project admin for access. |
 
 The button is not shown in the **Archived** and **Shared Incoming** views.
@@ -211,7 +212,7 @@ Each folder shows two counts, such as `0/5`: the test instances directly in that
 ### Bulk Update Options
 - To update multiple test instances:
 - Select multiple test instances.
-- Use the Select Assignee and Select Status options to apply changes in bulk.
+- Use **Set Assignee** or **Set Status** to apply changes in bulk.
 
 <img loading="lazy" src={require('../assets/images/test-run/7.png').default} alt="Real "  className="doc_img"/>
 
@@ -371,11 +372,11 @@ A filter bar above the test instance list lets you narrow down a test run by:
 
 - **Test instance attributes**: Status, Assignee, Platform, OS, Browser, Resolution, Device.
 - **Test case attributes**: Tags, Priority, Test Case Status.
-- **Test Case Custom Fields**: available under **More Filters**.
+- **Test Case Custom Fields**: available under **More**.
 
 Filters work on both Manual and Automation test runs, apply at the **All Test Instances** view as well as at any folder, and persist as you switch between folders. The active filter state is also reflected in the page URL, so you can bookmark or share a filtered view.
 
-<img loading="lazy" src={require('../assets/images/test-run/filter-bar.png').default} alt="Filter bar in the Test Run Detail view" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/test-manager/test-factory/tm-filters.png').default} alt="Search instance, Tags, Status, Assignee and More in the All Test Instances toolbar" className="doc_img"/>
 
 :::note Supported Custom Field types
 Custom Fields can be filtered only for types: **Single Select Dropdown**, **Multi Select Dropdown**, **User**, **Boolean**, and **Date**. Of these, **Single Select Dropdown**, **Multi Select Dropdown**, and **User** can also be excluded with **Not Equals**.
@@ -455,7 +456,7 @@ Archiving a test run is not the same as archiving a test case. An archived test 
 
 To rename a test run, or change its description, tags, or milestone:
 
-1. On the **Test Runs** list, open the **three-dot menu** on the test run and select **Update Details**.
+1. On the **Test runs** list, open the **three-dot menu** on the test run and select **Update Details**.
 2. In the **Update Test Run** panel, edit the **Test run name**, **Description**, **Tag(s)**, or milestone. The panel opens with the run's current values, ready for you to type a new name.
 3. Click **Update**.
 
@@ -481,7 +482,7 @@ Click **Report** in the header of a manual Test Run to generate an HTML or PDF r
 
 ## 8. Work With the Folders Panel on the Test Runs List
 
-The **Folders** panel on the **Test Runs** tab lists the folders you organize test runs into.
+The **Folders** panel on **Test runs** lists the folders you organize test runs into.
 
 ### Read the Folder Counts
 
@@ -497,4 +498,4 @@ Each folder shows two counts, such as `10/12`: the test runs directly in that fo
 
 The panel's width and whether it is collapsed are remembered in your browser, so it opens the way you left it.
 
-The folders panel on the **Test Cases** tab can be resized and collapsed in the same way. See [Work With the Folders Panel](/support/docs/manual-test-case-creation/#work-with-the-folders-panel).
+The folders panel on **Test cases** can be resized and collapsed in the same way. See [Work With the Folders Panel](/support/docs/manual-test-case-creation/#work-with-the-folders-panel).

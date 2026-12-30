@@ -1,6 +1,6 @@
 ---
 id: smartui-hooks-region-ignore
-title: Ignore and Select Regions on SmartUI Web Hooks (Coordinates and Selectors)
+title: "Ignore and Select Regions with SmartUI Web Hooks"
 sidebar_label: Region Ignore + Select
 description: Define ignore and select regions on the SmartUI Web Hooks path using pixel coordinates in addition to DOM selectors, with ignoreDOM and selectDOM.
 keywords:
@@ -33,7 +33,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/smartui-hooks-region-ignore/"
     },
-    "headline": "Ignore and Select Regions on SmartUI Web Hooks (Coordinates and Selectors)",
+    "headline": "Ignore and Select Regions with SmartUI Web Hooks",
     "description": "Define ignore and select regions on the SmartUI Web Hooks path using pixel coordinates in addition to DOM selectors, with ignoreDOM and selectDOM.",
     "url": "https://www.testmuai.com/support/docs/smartui-hooks-region-ignore/",
     "image": {

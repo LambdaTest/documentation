@@ -2,7 +2,7 @@
 id: smartui-ignore-colors
 title: Ignore Color-Only Changes in a Region (ignoreColors)
 sidebar_label: Ignore Colors
-description: Mark regions where SmartUI ignores color-only changes during comparison while structural changes still flag, via the SDK and Lambda Hooks with the Smart Ignore strategy.
+description: "Mark regions where SmartUI ignores color-only changes while structural changes still flag, using the SDK and Lambda Hooks with the Smart Ignore strategy."
 keywords:
   - smartui ignoreColors
   - ignore color changes visual testing
@@ -34,7 +34,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/smartui-ignore-colors/"
     },
     "headline": "Ignore Color-Only Changes in a Region (ignoreColors)",
-    "description": "Mark regions where SmartUI ignores color-only changes during comparison while structural changes still flag, via the SDK and Lambda Hooks with the Smart Ignore strategy.",
+    "description": "Mark regions where SmartUI ignores color-only changes while structural changes still flag, using the SDK and Lambda Hooks with the Smart Ignore strategy.",
     "url": "https://www.testmuai.com/support/docs/smartui-ignore-colors/",
     "image": {
       "@type": "ImageObject",

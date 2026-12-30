@@ -1,6 +1,6 @@
 ---
 id: hyperexecute-utilizing-custom-libraries
-title: Leveraging Custom Libraries in SikuliX for Advanced Visual Verification
+title: "Use Custom Libraries in SikuliX on HyperExecute"
 hide_title: false
 sidebar_label: Leveraging Custom Libraries in SikuliX for Advanced Visual Verification
 description: Leveraging Custom Libraries in SikuliX for Advanced Visual Verification
@@ -30,7 +30,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/hyperexecute-utilizing-custom-libraries/"
     },
-    "headline": "Leveraging Custom Libraries in SikuliX for Advanced Visual Verification",
+    "headline": "Use Custom Libraries in SikuliX on HyperExecute",
     "description": "Leveraging Custom Libraries in SikuliX for Advanced Visual Verification",
     "url": "https://www.testmuai.com/support/docs/hyperexecute-utilizing-custom-libraries/",
     "image": {

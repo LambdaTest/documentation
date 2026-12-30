@@ -3,7 +3,7 @@ id: smart-visual-regression-testing
 title: Explore Visual Regression tests with SmartUI
 hide_title: false
 sidebar_label: Visual Regression
-description: Experience Visual Regression Testing at its finest with SmartUI by TestMu AI. Automate UI changes tracking for precision, collaboration, and scalability on the cloud. Optimize your testing journey now!
+description: "Experience Visual Regression Testing at its finest with SmartUI by TestMu AI."
 keywords:
   - smart visual testing in testmu ai
   - visual  ui testing,image to image comparison
@@ -40,7 +40,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/smart-visual-regression-testing/"
     },
     "headline": "Explore Visual Regression tests with SmartUI",
-    "description": "Experience Visual Regression Testing at its finest with SmartUI by TestMu AI. Automate UI changes tracking for precision, collaboration, and scalability on the cloud. Optimize your testing journey now!",
+    "description": "Experience Visual Regression Testing at its finest with SmartUI by TestMu AI.",
     "url": "https://www.testmuai.com/support/docs/smart-visual-regression-testing/",
     "image": {
       "@type": "ImageObject",

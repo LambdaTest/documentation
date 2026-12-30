@@ -2,7 +2,7 @@
 id: analytics-widget-drill-down-export
 title: Analytics Drill-Down Widgets - Export Data Options
 sidebar_label: Export Data Options
-description: Export detailed testing analytics from TestMu AI's Drill-Down widgets to CSV, Excel, or PDF. Share insights, collaborate, and optimize testing processes effectively.
+description: "Export detailed testing analytics from TestMu AI's Drill-Down widgets to CSV, Excel, or PDF."
 keywords:
   - analytics
 url: https://www.testmuai.com/support/docs/analytics-widget-drill-down-export/
@@ -26,7 +26,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/analytics-widget-drill-down-export/"
     },
     "headline": "Analytics Drill-Down Widgets - Export Data Options",
-    "description": "Export detailed testing analytics from TestMu AI's Drill-Down widgets to CSV, Excel, or PDF. Share insights, collaborate, and optimize testing processes effectively.",
+    "description": "Export detailed testing analytics from TestMu AI's Drill-Down widgets to CSV, Excel, or PDF.",
     "url": "https://www.testmuai.com/support/docs/analytics-widget-drill-down-export/",
     "image": {
       "@type": "ImageObject",

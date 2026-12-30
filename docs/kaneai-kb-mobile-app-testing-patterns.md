@@ -3,7 +3,7 @@ id: kaneai-kb-mobile-app-testing-patterns
 title: Mobile App Testing Patterns
 hide_title: false
 sidebar_label: Mobile App Testing Patterns
-description: Best practices for authoring reliable native mobile app tests in KaneAI covering Android and iOS patterns, OTP fields, keyboards, pickers, and mobile-specific interactions
+description: "Best practices for authoring reliable native mobile app tests in KaneAI: Android and iOS patterns, OTP fields, keyboards, pickers and mobile interactions."
 keywords:
   - testmu ai automation
   - testmu ai kaneai
@@ -35,7 +35,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/kaneai-kb-mobile-app-testing-patterns/"
     },
     "headline": "Mobile App Testing Patterns",
-    "description": "Best practices for authoring reliable native mobile app tests in KaneAI covering Android and iOS patterns, OTP fields, keyboards, pickers, and mobile-specific interactions",
+    "description": "Best practices for authoring reliable native mobile app tests in KaneAI: Android and iOS patterns, OTP fields, keyboards, pickers and mobile interactions.",
     "url": "https://www.testmuai.com/support/docs/kaneai-kb-mobile-app-testing-patterns/",
     "image": {
       "@type": "ImageObject",

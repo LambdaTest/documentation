@@ -85,7 +85,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Here's an example of how to set the timezone in your Appium test script",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Java",
-        "text": "// Java code example for configuring timezone in Appium tests on LambdaTest\n\nDesiredCapabilities capabilities = new DesiredCapabilities();\ncapabilities.setCapability(\"timezone\", \"Tonga\");\ncapabilities.setCapability(\"platformName\", \"android\");\n// Add other capabilities as needed                       |"
+        "text": "// Java code example for configuring timezone in Appium tests on LambdaTest\n\nDesiredCapabilities capabilities = new DesiredCapabilities();\ncapabilities.setCapability(\"timezone\", \"Tonga\");\ncapabilities.setCapability(\"platformName\", \"android\");\n// Add other capabilities as needed"
       }
     ],
     "dateModified": "2026-09-09T19:10:37+05:30"
@@ -123,17 +123,19 @@ capabilities.setCapability("platformName", "android");
 ```
 
 
+With Selenium 4.9 or later, put it in an `LT:Options` map. See [Selenium 4 capabilities](/support/docs/selenium-automation-capabilities/#selenium-4-capabilities-and-above).
+
 ## Supported Timezones
 ----
-Below is the list of supported **timezones** supported along with their corresponding cities and UTC times:
+Below are the supported **timezones** with their cities and UTC offsets. Places that use daylight saving time shift by an hour for part of the year.
  
 | Timezone    | City          | UTC Time |
 |-------------|---------------|----------|
 | Tonga       | Tonga         | UTC+13:00 |
 | Auckland    | Auckland      | UTC+12:00 |
 | Pohnpei     | Pohnpei       | UTC+11:00 |
-| Melbourne   | Melbourne     | UTC+11:00 |
-| Adelaide    | Adelaide      | UTC+10:30 |
+| Melbourne   | Melbourne     | UTC+10:00 |
+| Adelaide    | Adelaide      | UTC+9:30 |
 | Tokyo       | Tokyo         | UTC+9:00  |
 | Kuching     | Kuching       | UTC+8:00  |
 | Pontianak   | Pontianak     | UTC+7:00  |
@@ -149,7 +151,7 @@ Below is the list of supported **timezones** supported along with their correspo
 | London      | London        | UTC+0:00  |
 | UTC         | UTC           | UTC+0:00  |
 | Cape Verde  | Cape Verde    | UTC-1:00  |
-| Nuuk        | Nuuk          | UTC-3:00  |
+| Nuuk        | Nuuk          | UTC-2:00  |
 | Buenos Aires| Buenos Aires  | UTC-3:00  |
 | La Paz      | La Paz        | UTC-4:00  |
 | Lima        | Lima          | UTC-5:00  |

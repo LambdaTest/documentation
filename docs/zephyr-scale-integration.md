@@ -3,7 +3,7 @@ id: zephyr-scale
 title: Zephyr Scale Integration
 hide_title: true
 sidebar_label: Zephyr Scale
-description: Integrate Zephyr Scale with TestMu AI to perform automated browser testing, and view test results directly from the TestMu AI platform to your Zephyr Scale instance.
+description: "Integrate Zephyr Scale with TestMu AI to run automated browser tests and view test results from the TestMu AI platform in your Zephyr Scale instance."
 
 keywords:
   - testmu ai zephyr scale integration
@@ -33,7 +33,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/zephyr-scale-integration/"
     },
     "headline": "Zephyr Scale Integration",
-    "description": "Integrate Zephyr Scale with TestMu AI to perform automated browser testing, and view test results directly from the TestMu AI platform to your Zephyr Scale instance.",
+    "description": "Integrate Zephyr Scale with TestMu AI to run automated browser tests and view test results from the TestMu AI platform in your Zephyr Scale instance.",
     "url": "https://www.testmuai.com/support/docs/zephyr-scale-integration/",
     "image": {
       "@type": "ImageObject",

@@ -88,7 +88,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
           "@type": "HowToStep",
           "position": 1,
           "name": "Step 1: Add Accessibility Scan Instruction",
-          "text": "During test authoring, add the accessibility scan instruction: Navigate to the screen you want to scan Type \"/\" in the input box and click on Accessibility scan The instruction is recorded as part of the test flow The current screen is marked for accessibility scanning",
+          "text": "Navigate to the screen you want to scan. Type / in the step input and select Accessibility scan. KaneAI immediately adds Run accessibility scan to the step list. The scan runs during test execution.",
           "url": "https://www.testmuai.com/support/docs/kaneai-mobile-app-accessibility/#step-1-add-accessibility-scan-instruction"
         },
         {
@@ -146,14 +146,11 @@ The **Native App Accessibility** add-on must be enabled for your account to use 
 
 ### Step 1: Add Accessibility Scan Instruction
 
-During test authoring, add the accessibility scan instruction:
+1. Navigate to the screen you want to scan.
+2. Type `/` in the step input.
+3. Select **Accessibility scan**. This immediately adds **Run accessibility scan** to the step list.
 
-1. Navigate to the screen you want to scan
-2. Type "/" in the input box and click on **Accessibility scan**
-3. The instruction is recorded as part of the test flow
-4. The current screen is marked for accessibility scanning
-
-<img loading="lazy" src={require('../assets/images/kane-ai/features/mobile-accessibility/add-accessibility-instruction.webp').default} alt="add-accessibility-instruction" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/new-experience/scan-menu.png').default} alt="Accessibility scan in the Android authoring menu" className="doc_img"/>
 
 ### Step 2: Instruction Recording
 
@@ -163,7 +160,7 @@ When the accessibility scan instruction is added:
 - The current screen is marked to be scanned using the app scanner hook for accessibility
 - The scan hook is triggered during test execution at the corresponding screen
 
-<img loading="lazy" src={require('../assets/images/kane-ai/features/mobile-accessibility/accessibility-instruction-authored.png').default} alt="accessibility-instruction-authored" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/new-experience/scan.jpg').default} alt="Run accessibility scan recorded after two taps in the Android sample app" className="doc_img"/>
 
 ### Step 3: Test Case Creation
 
@@ -173,7 +170,7 @@ Once the test is saved:
 - The accessibility scan instruction is visible in the test case summary
 - Use this tag to filter and identify tests that include accessibility scanning
 
-<img loading="lazy" src={require('../assets/images/kane-ai/features/mobile-accessibility/test-case-summary.png').default} alt="test-case-summary" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/new-experience/scan-summary.jpg').default} alt="Saved Android test with Run accessibility scan as the third step" className="doc_img"/>
 
 To view the screenshot of the screen where the accessibility scan was performed, click the (•••) icon.
 

@@ -2,7 +2,7 @@
 id: project-management-tools
 title: Project Management Tools
 sidebar_label: Project Management Tools
-description: TestMu AI offers integration with third-party tools for project management and bug tracking to help you collaborate with your colleagues as you encounter a bug while cross browser testing.
+description: "Integrate third-party project management and bug tracking tools with TestMu AI to collaborate with your team on bugs found during cross browser testing."
 keywords:
   - testmu ai integrations
   - project management
@@ -27,7 +27,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/integrations-with-project-management-tools/"
     },
     "headline": "Project Management Tools",
-    "description": "TestMu AI offers integration with third-party tools for project management and bug tracking to help you collaborate with your colleagues as you encounter a bug while cross browser testing.",
+    "description": "Integrate third-party project management and bug tracking tools with TestMu AI to collaborate with your team on bugs found during cross browser testing.",
     "url": "https://www.testmuai.com/support/docs/integrations-with-project-management-tools/",
     "image": {
       "@type": "ImageObject",

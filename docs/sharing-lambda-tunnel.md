@@ -123,7 +123,7 @@ That is it, if your teammates will now open their <BrandName /> account then the
 * * *
 It could be problematic if 2 or more teammates start sharing their tunnels across the organization, as a best practice we recommend you to name the Shared tunnel appropriately so your teammates could easily identify which TCP with TLS 1.2 secure connection tunnel is their own and which is the one shared by you.
 
-To name a shared tunnel you will have to append another argument in the command for configuring tunnel. The new argument would be: `-tunnelName {string}`
+To name a shared tunnel you will have to append another argument in the command for configuring tunnel. The new argument would be: `--tunnelName {string}`
 
 Syntax:
 

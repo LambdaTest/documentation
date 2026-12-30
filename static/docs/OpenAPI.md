@@ -7765,7 +7765,7 @@ paths:
                       properties:
                         email:
                           type: string
-                          example: pawan17@lambdatest.com
+                          example: user@example.com
                         group:
                           type: object
                           properties:
@@ -7780,42 +7780,42 @@ paths:
                           example: 407868
                         name:
                           type: string
-                          example: pawan rai
+                          example: Jane Doe
                         role:
                           type: string
                           example: Admin
                     example:
-                      - email: pawan17@lambdatest.com
+                      - email: user@example.com
                         group:
                           id: 814
                           name: g2
                         id: 407868
-                        name: pawan rai
+                        name: Jane Doe
                         role: Admin
                       - email: kliosbuhek@qiott.com
                         group:
                           id: 817
                           name: g7
                         id: 407869
-                        name: Pawan
+                        name: Jane
                         role: Admin
               examples:
                 Get All users:
                   value:
                     data:
-                      - email: pawan17@lambdatest.com
+                      - email: user@example.com
                         group:
                           id: 814
                           name: g2
                         id: 407868
-                        name: pawan rai
+                        name: Jane Doe
                         role: Admin
                       - email: kliosbuhek@qiott.com
                         group:
                           id: 817
                           name: g7
                         id: 407869
-                        name: Pawan
+                        name: Jane
                         role: Admin
         '401':
           description: Get All users Error
@@ -7861,13 +7861,13 @@ paths:
                   example: 421
                 name:
                   type: string
-                  example: Pawan
+                  example: Jane
                 user_id:
                   type: number
                   example: 407869
             example:
               group_id: 421
-              name: Pawan
+              name: Jane
               user_id: 407869
       responses:
         '200':
@@ -8089,14 +8089,14 @@ paths:
                 properties:
                   message:
                     type: string
-                    example: Password changed successfully, for user - Pawan
+                    example: Password changed successfully, for user - Jane
                   type:
                     type: string
                     example: success
               examples:
                 User Password by admin Success:
                   value:
-                    message: Password changed successfully, for user - Pawan
+                    message: Password changed successfully, for user - Jane
                     type: success
         '422':
           description: User Password by admin
@@ -8160,7 +8160,7 @@ paths:
                         InvitedBy:
                           type: string
                           nullable: true
-                          example: pawan rai
+                          example: Jane Doe
                         LastLoginAt:
                           type: string
                           nullable: true
@@ -8168,7 +8168,7 @@ paths:
                         Name:
                           type: string
                           nullable: true
-                          example: Pawan
+                          example: Jane
                         Role:
                           type: string
                           example: Admin
@@ -8179,23 +8179,23 @@ paths:
                       - Email: kliosbuhek@qiott.com
                         Group: g7
                         InvitedAt: '2022-12-30T17:00:51Z'
-                        InvitedBy: pawan rai
+                        InvitedBy: Jane Doe
                         LastLoginAt: '2022-12-30T17:01:20Z'
-                        Name: Pawan
+                        Name: Jane
                         Role: Admin
                         Status: Active
-                      - Email: pawan17@lambdatest.com
+                      - Email: user@example.com
                         Group: g2
                         InvitedAt: null
                         InvitedBy: null
                         LastLoginAt: '2022-12-30T16:57:59Z'
-                        Name: pawan rai
+                        Name: Jane Doe
                         Role: Admin
                         Status: Internal
-                      - Email: pawan12@qiott.com
+                      - Email: example_user@qiott.com
                         Group: null
                         InvitedAt: '2022-12-30T17:02:46Z'
-                        InvitedBy: pawan rai
+                        InvitedBy: Jane Doe
                         LastLoginAt: null
                         Name: null
                         Role: User
@@ -8203,7 +8203,7 @@ paths:
                       - Email: 1secaml@qiott.com
                         Group: null
                         InvitedAt: '2022-12-30T17:02:46Z'
-                        InvitedBy: pawan rai
+                        InvitedBy: Jane Doe
                         LastLoginAt: null
                         Name: null
                         Role: Admin
@@ -8215,23 +8215,23 @@ paths:
                       - Email: kliosbuhek@qiott.com
                         Group: g7
                         InvitedAt: '2022-12-30T17:00:51Z'
-                        InvitedBy: pawan rai
+                        InvitedBy: Jane Doe
                         LastLoginAt: '2022-12-30T17:01:20Z'
-                        Name: Pawan
+                        Name: Jane
                         Role: Admin
                         Status: Active
-                      - Email: pawan17@lambdatest.com
+                      - Email: user@example.com
                         Group: g2
                         InvitedAt: null
                         InvitedBy: null
                         LastLoginAt: '2022-12-30T16:57:59Z'
-                        Name: pawan rai
+                        Name: Jane Doe
                         Role: Admin
                         Status: Internal
-                      - Email: pawan12@qiott.com
+                      - Email: example_user@qiott.com
                         Group: null
                         InvitedAt: '2022-12-30T17:02:46Z'
-                        InvitedBy: pawan rai
+                        InvitedBy: Jane Doe
                         LastLoginAt: null
                         Name: null
                         Role: User
@@ -8239,7 +8239,7 @@ paths:
                       - Email: 1secaml@qiott.com
                         Group: null
                         InvitedAt: '2022-12-30T17:02:46Z'
-                        InvitedBy: pawan rai
+                        InvitedBy: Jane Doe
                         LastLoginAt: null
                         Name: null
                         Role: Admin
@@ -8303,7 +8303,7 @@ paths:
                           example: 407938
                         name:
                           type: string
-                          example: pawan Groupupdated
+                          example: example_user Groupupdated
                         created_at:
                           type: string
                           example: 2023-02-15T13:06:55Z
@@ -8312,47 +8312,47 @@ paths:
                           id: 814
                           name: g2
                         id: 407938
-                        name: pawan Groupupdated
+                        name: example_user Groupupdated
                         created_at: 2023-02-15T13:06:55Z
                       - group:
                           id: 814
                           name: g2
                         id: 407939
-                        name: pawan rai
+                        name: Jane Doe
                         created_at: 2023-02-15T13:06:55Z
                       - group:
                           id: 814
                           name: g2
                         id: 407943
-                        name: pawan rai
+                        name: Jane Doe
                         created_at: 2023-02-15T13:06:55Z
                       - group:
                           id: 814
                           name: g2
                         id: 412429
-                        name: pawan rai
+                        name: Jane Doe
                         created_at: 2023-02-15T13:06:55Z
                       - group:
                           id: 809
                           name: g6
                         id: 412430
-                        name: pawan rai
+                        name: Jane Doe
                         created_at: 2023-02-15T13:06:55Z
                       - group:
                           id: 815
                           name: g5
                         id: 412431
-                        name: pawan rai
+                        name: Jane Doe
                         created_at: 2023-02-15T13:06:55Z
                       - group: null
                         id: 412432
-                        name: pawan rai
+                        name: Jane Doe
                         created_at: 2023-02-15T13:06:55Z
                       - group:
                           id: 814
                           name: g2
                         id: 412433
-                        name: pawan rai
+                        name: Jane Doe
                         created_at: 2023-02-15T13:06:55Z
               examples:
                 Get All Service Accounts Success:
@@ -8362,47 +8362,47 @@ paths:
                           id: 814
                           name: g2
                         id: 407938
-                        name: pawan Groupupdated
+                        name: example_user Groupupdated
                         created_at: 2023-02-15T13:06:55Z
                       - group:
                           id: 814
                           name: g2
                         id: 407939
-                        name: pawan rai
+                        name: Jane Doe
                         created_at: 2023-02-15T13:06:55Z
                       - group:
                           id: 814
                           name: g2
                         id: 407943
-                        name: pawan rai
+                        name: Jane Doe
                         created_at: 2023-02-15T13:06:55Z
                       - group:
                           id: 814
                           name: g2
                         id: 412429
-                        name: pawan rai
+                        name: Jane Doe
                         created_at: 2023-02-15T13:06:55Z
                       - group:
                           id: 809
                           name: g6
                         id: 412430
-                        name: pawan rai
+                        name: Jane Doe
                         created_at: 2023-02-15T13:06:55Z
                       - group:
                           id: 815
                           name: g5
                         id: 412431
-                        name: pawan rai
+                        name: Jane Doe
                         created_at: 2023-02-15T13:06:55Z
                       - group: null
                         id: 412432
-                        name: pawan rai
+                        name: Jane Doe
                         created_at: 2023-02-15T13:06:55Z
                       - group:
                           id: 814
                           name: g2
                         id: 412433
-                        name: pawan rai
+                        name: Jane Doe
                         created_at: 2023-02-15T13:06:55Z
         '401':
           description: Get All Service Accounts Failure
@@ -8445,10 +8445,10 @@ paths:
                   example: 814
                 name:
                   type: string
-                  example: pawan rai
+                  example: Jane Doe
             example:
               group_id: 814
-              name: pawan rai
+              name: Jane Doe
       responses:
         '200':
           description: Create Service Accounts Success
@@ -8471,7 +8471,7 @@ paths:
                     example: Service Account Created SuccessFully
                   name:
                     type: string
-                    example: pawan rai
+                    example: Jane Doe
                   type:
                     type: string
                     example: success
@@ -8485,7 +8485,7 @@ paths:
                       id: 814
                       name: g2
                     message: Service Account Created SuccessFully
-                    name: pawan rai
+                    name: Jane Doe
                     type: success
                     id: 515639
         '422':
@@ -8536,9 +8536,9 @@ paths:
               properties:
                 name:
                   type: string
-                  example: pawan rai
+                  example: Jane Doe
             example:
-              name: pawan rai
+              name: Jane Doe
       responses:
         '200':
           description: Update Service Accounts Success
@@ -8743,13 +8743,13 @@ paths:
                           properties:
                             email:
                               type: string
-                              example: pawan17@lambdatest.com
+                              example: user@example.com
                             id:
                               type: number
                               example: 407868
                             name:
                               type: string
-                              example: pawan rai
+                              example: Jane Doe
                         sent_at:
                           type: string
                           example: '2022-12-30T17:00:51Z'
@@ -8763,19 +8763,19 @@ paths:
                         recipient_email: kliosbuhek@qiott.com
                         role: User
                         sender:
-                          email: pawan17@lambdatest.com
+                          email: user@example.com
                           id: 407868
-                          name: pawan rai
+                          name: Jane Doe
                         sent_at: '2022-12-30T17:00:51Z'
                         status: Accepted
                       - group: null
                         id: 9132
-                        recipient_email: pawan12@qiott.com
+                        recipient_email: example_user@qiott.com
                         role: User
                         sender:
-                          email: pawan17@lambdatest.com
+                          email: user@example.com
                           id: 407868
-                          name: pawan rai
+                          name: Jane Doe
                         sent_at: '2022-12-30T17:02:46Z'
                         status: Withdrawn
                       - group: null
@@ -8783,9 +8783,9 @@ paths:
                         recipient_email: 1secaml@qiott.com
                         role: Admin
                         sender:
-                          email: pawan17@lambdatest.com
+                          email: user@example.com
                           id: 407868
-                          name: pawan rai
+                          name: Jane Doe
                         sent_at: '2022-12-30T17:02:46Z'
                         status: Pending
                       - group: null
@@ -8793,19 +8793,19 @@ paths:
                         recipient_email: xyz2@lambdatest.com
                         role: User
                         sender:
-                          email: pawan17@lambdatest.com
+                          email: user@example.com
                           id: 407868
-                          name: pawan rai
+                          name: Jane Doe
                         sent_at: '2022-12-30T17:47:55Z'
                         status: Withdrawn
                       - group: null
                         id: 9144
-                        recipient_email: pawan12@qiott.com
+                        recipient_email: example_user@qiott.com
                         role: User
                         sender:
-                          email: pawan17@lambdatest.com
+                          email: user@example.com
                           id: 407868
-                          name: pawan rai
+                          name: Jane Doe
                         sent_at: '2023-01-02T08:04:03Z'
                         status: Pending
                       - group: null
@@ -8813,9 +8813,9 @@ paths:
                         recipient_email: 1secaml@qiott.com
                         role: Admin
                         sender:
-                          email: pawan17@lambdatest.com
+                          email: user@example.com
                           id: 407868
-                          name: pawan rai
+                          name: Jane Doe
                         sent_at: '2023-01-02T08:04:03Z'
                         status: Withdrawn
                       - group: null
@@ -8823,9 +8823,9 @@ paths:
                         recipient_email: xyz2@lambdatest.com
                         role: User
                         sender:
-                          email: pawan17@lambdatest.com
+                          email: user@example.com
                           id: 407868
-                          name: pawan rai
+                          name: Jane Doe
                         sent_at: '2023-01-02T08:07:24Z'
                         status: Withdrawn
                       - group:
@@ -8835,9 +8835,9 @@ paths:
                         recipient_email: xyz2@lambdatest.com
                         role: User
                         sender:
-                          email: pawan17@lambdatest.com
+                          email: user@example.com
                           id: 407868
-                          name: pawan rai
+                          name: Jane Doe
                         sent_at: '2023-01-02T08:08:45Z'
                         status: Pending
               examples:
@@ -8850,19 +8850,19 @@ paths:
                         recipient_email: kliosbuhek@qiott.com
                         role: User
                         sender:
-                          email: pawan17@lambdatest.com
+                          email: user@example.com
                           id: 407868
-                          name: pawan rai
+                          name: Jane Doe
                         sent_at: '2022-12-30T17:00:51Z'
                         status: Accepted
                       - group: null
                         id: 9132
-                        recipient_email: pawan12@qiott.com
+                        recipient_email: example_user@qiott.com
                         role: User
                         sender:
-                          email: pawan17@lambdatest.com
+                          email: user@example.com
                           id: 407868
-                          name: pawan rai
+                          name: Jane Doe
                         sent_at: '2022-12-30T17:02:46Z'
                         status: Withdrawn
                       - group: null
@@ -8870,9 +8870,9 @@ paths:
                         recipient_email: 1secaml@qiott.com
                         role: Admin
                         sender:
-                          email: pawan17@lambdatest.com
+                          email: user@example.com
                           id: 407868
-                          name: pawan rai
+                          name: Jane Doe
                         sent_at: '2022-12-30T17:02:46Z'
                         status: Pending
                       - group: null
@@ -8880,19 +8880,19 @@ paths:
                         recipient_email: xyz2@lambdatest.com
                         role: User
                         sender:
-                          email: pawan17@lambdatest.com
+                          email: user@example.com
                           id: 407868
-                          name: pawan rai
+                          name: Jane Doe
                         sent_at: '2022-12-30T17:47:55Z'
                         status: Withdrawn
                       - group: null
                         id: 9144
-                        recipient_email: pawan12@qiott.com
+                        recipient_email: example_user@qiott.com
                         role: User
                         sender:
-                          email: pawan17@lambdatest.com
+                          email: user@example.com
                           id: 407868
-                          name: pawan rai
+                          name: Jane Doe
                         sent_at: '2023-01-02T08:04:03Z'
                         status: Pending
                       - group: null
@@ -8900,9 +8900,9 @@ paths:
                         recipient_email: 1secaml@qiott.com
                         role: Admin
                         sender:
-                          email: pawan17@lambdatest.com
+                          email: user@example.com
                           id: 407868
-                          name: pawan rai
+                          name: Jane Doe
                         sent_at: '2023-01-02T08:04:03Z'
                         status: Withdrawn
                       - group: null
@@ -8910,9 +8910,9 @@ paths:
                         recipient_email: xyz2@lambdatest.com
                         role: User
                         sender:
-                          email: pawan17@lambdatest.com
+                          email: user@example.com
                           id: 407868
-                          name: pawan rai
+                          name: Jane Doe
                         sent_at: '2023-01-02T08:07:24Z'
                         status: Withdrawn
                       - group:
@@ -8922,9 +8922,9 @@ paths:
                         recipient_email: xyz2@lambdatest.com
                         role: User
                         sender:
-                          email: pawan17@lambdatest.com
+                          email: user@example.com
                           id: 407868
-                          name: pawan rai
+                          name: Jane Doe
                         sent_at: '2023-01-02T08:08:45Z'
                         status: Pending
         '401':
@@ -9157,7 +9157,7 @@ paths:
                         example: 421827
                       token:
                         type: string
-                        example: bmrt4HX52bTcOHniFl3HAA9G4ehQHnLqUkGmLPRVxfef4iIBVZ
+                        example: YOUR_ACCESS_TOKEN
                       user_id:
                         type: number
                         example: 407938
@@ -9173,7 +9173,7 @@ paths:
                     message: Access Token generated successfully
                     token:
                       id: 421827
-                      token: bmrt4HX52bTcOHniFl3HAA9G4ehQHnLqUkGmLPRVxfef4iIBVZ
+                      token: YOUR_ACCESS_TOKEN
                       user_id: 407938
                       username: 4152033k0HaL6tuC
                     type: success
@@ -9249,13 +9249,13 @@ paths:
                         example: 426314
                       token:
                         type: string
-                        example: EwnnWltfbiauIWQcGp5R6WlgIZgiP0FIuNszYIM8qP4NSuwveC
+                        example: YOUR_ACCESS_TOKEN
                       user_id:
                         type: number
                         example: 407939
                       username:
                         type: string
-                        example: 415203LOjvQIAizR
+                        example: jane.doe
                   type:
                     type: string
                     example: success
@@ -9265,9 +9265,9 @@ paths:
                     message: Access Token retrieved successfully
                     token:
                       id: 426314
-                      token: EwnnWltfbiauIWQcGp5R6WlgIZgiP0FIuNszYIM8qP4NSuwveC
+                      token: YOUR_ACCESS_TOKEN
                       user_id: 407939
-                      username: 415203LOjvQIAizR
+                      username: jane.doe
                     type: success
         '403':
           description: Fetch Service Account Token other org user_id
@@ -9381,13 +9381,13 @@ paths:
                         example: 426313
                       token:
                         type: string
-                        example: iodiOqGDsjE27MfFROUa0OZzCpJnGDmHmKiHwrogtbuEDOLqIt
+                        example: YOUR_ACCESS_TOKEN
                       user_id:
                         type: number
                         example: 407939
                       username:
                         type: string
-                        example: 415203LOjvQIAizR
+                        example: jane.doe
                   type:
                     type: string
                     example: success
@@ -9397,9 +9397,9 @@ paths:
                     message: Access Token generated successfully
                     token:
                       id: 426313
-                      token: iodiOqGDsjE27MfFROUa0OZzCpJnGDmHmKiHwrogtbuEDOLqIt
+                      token: YOUR_ACCESS_TOKEN
                       user_id: 407939
-                      username: 415203LOjvQIAizR
+                      username: jane.doe
                     type: success
         '403':
           description: Regen token by admin other org user id
@@ -9481,13 +9481,13 @@ paths:
                         example: 426312
                       token:
                         type: string
-                        example: 6KVBcEhO9iMdGXnZbxh8Ki19tNEX8GPpYjGPP5ivKHfKMUkF9s
+                        example: YOUR_ACCESS_TOKEN
                       user_id:
                         type: number
                         example: 407868
                       username:
                         type: string
-                        example: pawan17
+                        example: example_user
                   type:
                     type: string
                     example: success
@@ -9497,9 +9497,9 @@ paths:
                     message: Access Token retrieved successfully
                     token:
                       id: 426312
-                      token: 6KVBcEhO9iMdGXnZbxh8Ki19tNEX8GPpYjGPP5ivKHfKMUkF9s
+                      token: YOUR_ACCESS_TOKEN
                       user_id: 407868
-                      username: pawan17
+                      username: example_user
                     type: success
         '422':
           description: Invalid Users
@@ -9644,13 +9644,13 @@ paths:
                         example: 426312
                       token:
                         type: string
-                        example: 6KVBcEhO9iMdGXnZbxh8Ki19tNEX8GPpYjGPP5ivKHfKMUkF9s
+                        example: YOUR_ACCESS_TOKEN
                       user_id:
                         type: number
                         example: 407868
                       username:
                         type: string
-                        example: pawan17
+                        example: example_user
                   type:
                     type: string
                     example: success
@@ -9660,9 +9660,9 @@ paths:
                     message: Access Token retrieved successfully
                     token:
                       id: 426312
-                      token: 6KVBcEhO9iMdGXnZbxh8Ki19tNEX8GPpYjGPP5ivKHfKMUkF9s
+                      token: YOUR_ACCESS_TOKEN
                       user_id: 407868
-                      username: pawan17
+                      username: example_user
                     type: success
         '401':
           description: Fetch token by users Failure
@@ -9732,13 +9732,13 @@ paths:
                         example: 421758
                       token:
                         type: string
-                        example: moZ9TJNna0e5CJ744Ab0e7SBIhXRywG5DiaZzmd9atYQk6WNBv
+                        example: YOUR_ACCESS_TOKEN
                       user_id:
                         type: number
                         example: 407868
                       username:
                         type: string
-                        example: pawan17
+                        example: example_user
                   type:
                     type: string
                     example: success
@@ -9748,9 +9748,9 @@ paths:
                     message: Access Token generated successfully
                     token:
                       id: 421758
-                      token: moZ9TJNna0e5CJ744Ab0e7SBIhXRywG5DiaZzmd9atYQk6WNBv
+                      token: YOUR_ACCESS_TOKEN
                       user_id: 407868
-                      username: pawan17
+                      username: example_user
                     type: success
         '401':
           description: Failure
@@ -9796,9 +9796,9 @@ paths:
               properties:
                 name:
                   type: string
-                  example: pawan rai
+                  example: Jane Doe
             example:
-              name: pawan rai
+              name: Jane Doe
       responses:
         '200':
           description: Edit name User success
@@ -10128,7 +10128,7 @@ paths:
                           example: '2023-01-19T19:43:20Z'
                         access_revoked_by:
                           type: string
-                          example: pawan rai
+                          example: Jane Doe
                         status:
                           type: string
                           example: Revoked
@@ -10139,13 +10139,13 @@ paths:
                       - access_granted_at: '2023-01-19T19:42:54Z'
                         access_granted_by: ''
                         access_revoked_at: '2023-01-19T19:43:20Z'
-                        access_revoked_by: pawan rai
+                        access_revoked_by: Jane Doe
                         status: Revoked
                         updated_at: '2023-01-19T19:42:54Z'
                       - access_granted_at: '2023-01-19T19:43:28Z'
                         access_granted_by: ''
                         access_revoked_at: '0001-01-01T00:00:00Z'
-                        access_revoked_by: pawan rai
+                        access_revoked_by: Jane Doe
                         status: Active
                         updated_at: '2023-01-19T19:43:28Z'
               examples:
@@ -10156,13 +10156,13 @@ paths:
                       - access_granted_at: '2023-01-19T19:42:54Z'
                         access_granted_by: ''
                         access_revoked_at: '2023-01-19T19:43:20Z'
-                        access_revoked_by: pawan rai
+                        access_revoked_by: Jane Doe
                         status: Revoked
                         updated_at: '2023-01-19T19:42:54Z'
                       - access_granted_at: '2023-01-19T19:43:28Z'
                         access_granted_by: ''
                         access_revoked_at: '0001-01-01T00:00:00Z'
-                        access_revoked_by: pawan rai
+                        access_revoked_by: Jane Doe
                         status: Active
                         updated_at: '2023-01-19T19:43:28Z'
         '401':
@@ -10812,16 +10812,16 @@ paths:
                           example: 418070
                         username:
                           type: string
-                          example: pawan rai
+                          example: Jane Doe
                     example:
                       - id: 418070
-                        username: pawan rai
+                        username: Jane Doe
                       - id: 418073
-                        username: pawan Admin
+                        username: example_user Admin
                       - id: 439456
-                        username: pawan rai
+                        username: Jane Doe
                       - id: 462258
-                        username: pawan rai
+                        username: Jane Doe
               examples:
                 Success:
                   value:
@@ -10836,13 +10836,13 @@ paths:
                     total_users: 4
                     users:
                       - id: 418070
-                        username: pawan rai
+                        username: Jane Doe
                       - id: 418073
-                        username: pawan Admin
+                        username: example_user Admin
                       - id: 439456
-                        username: pawan rai
+                        username: Jane Doe
                       - id: 462258
-                        username: pawan rai
+                        username: Jane Doe
         '422':
           description: Invalid Group ID error
           headers:
@@ -12233,15 +12233,15 @@ paths:
                 properties:
                   email:
                     type: string
-                    example: pawan12@qiott.com
+                    example: example_user@qiott.com
                   role:
                     type: string
                     example: Admin
               example:
-                - email: pawan12@qiott.com
+                - email: example_user@qiott.com
                   role: Admin
             example:
-              - email: pawan12@qiott.com
+              - email: example_user@qiott.com
                 role: Admin
       responses:
         '200':
@@ -12294,12 +12294,12 @@ paths:
                       properties:
                         email:
                           type: string
-                          example: pawan12@qiott.com
+                          example: example_user@qiott.com
                         error:
                           type: string
                           example: Invalid role
                     example:
-                      - email: pawan12@qiott.com
+                      - email: example_user@qiott.com
                         error: Invalid role
                   title:
                     type: string
@@ -12311,7 +12311,7 @@ paths:
                 Invalid Role:
                   value:
                     message:
-                      - email: pawan12@qiott.com
+                      - email: example_user@qiott.com
                         error: Invalid role
                     title: Bad Request Error
                     type: error
@@ -12364,7 +12364,7 @@ paths:
                           example: 4634
                         recipient_email:
                           type: string
-                          example: rishabhagrawal@lambdatest.com
+                          example: user@example.com
                         role:
                           type: string
                           example: User
@@ -12373,7 +12373,7 @@ paths:
                           properties:
                             email:
                               type: string
-                              example: abhishekj@lambdatest.com
+                              example: user@example.com
                             id:
                               type: number
                               example: 99604
@@ -12389,10 +12389,10 @@ paths:
                     example:
                       - group: null
                         id: 4634
-                        recipient_email: rishabhagrawal@lambdatest.com
+                        recipient_email: user@example.com
                         role: User
                         sender:
-                          email: abhishekj@lambdatest.com
+                          email: user@example.com
                           id: 99604
                           name: backend testing
                         sent_at: '2023-01-20T12:44:34Z'
@@ -12403,10 +12403,10 @@ paths:
                     data:
                       - group: null
                         id: 4634
-                        recipient_email: rishabhagrawal@lambdatest.com
+                        recipient_email: user@example.com
                         role: User
                         sender:
-                          email: abhishekj@lambdatest.com
+                          email: user@example.com
                           id: 99604
                           name: backend testing
                         sent_at: '2023-01-20T12:44:34Z'
@@ -12610,7 +12610,7 @@ paths:
                         example: 34317
                       token:
                         type: string
-                        example: gfTFHh60awsoDrWeTY21HmEUQUsi1vef1k8acKWT36mjT1qVkn
+                        example: YOUR_ACCESS_TOKEN
                       user_id:
                         type: number
                         example: 11954
@@ -12626,7 +12626,7 @@ paths:
                     message: Access Token retrieved successfully
                     token:
                       id: 34317
-                      token: gfTFHh60awsoDrWeTY21HmEUQUsi1vef1k8acKWT36mjT1qVkn
+                      token: YOUR_ACCESS_TOKEN
                       user_id: 11954
                       username: rishabha
                     type: success
@@ -12688,13 +12688,13 @@ paths:
                         example: 34329
                       token:
                         type: string
-                        example: Gk6AP0DuLwPOL6f6comvg4Oxxau7MZW3mQ5wpW9EKjOcOXeCrx
+                        example: YOUR_ACCESS_TOKEN
                       user_id:
                         type: number
                         example: 78101
                       username:
                         type: string
-                        example: rishabhagrawal
+                        example: jane_doe
                   type:
                     type: string
                     example: success
@@ -12704,9 +12704,9 @@ paths:
                     message: Access Token generated successfully
                     token:
                       id: 34329
-                      token: Gk6AP0DuLwPOL6f6comvg4Oxxau7MZW3mQ5wpW9EKjOcOXeCrx
+                      token: YOUR_ACCESS_TOKEN
                       user_id: 78101
-                      username: rishabhagrawal
+                      username: jane_doe
                     type: success
   /api/organization/sub-org/{sub_org_id}/users/{user_id}:
     post:
@@ -12993,13 +12993,13 @@ paths:
                         example: 34329
                       token:
                         type: string
-                        example: Gk6AP0DuLwPOL6f6comvg4Oxxau7MZW3mQ5wpW9EKjOcOXeCrx
+                        example: YOUR_ACCESS_TOKEN
                       user_id:
                         type: number
                         example: 78101
                       username:
                         type: string
-                        example: rishabhagrawal
+                        example: jane_doe
                   type:
                     type: string
                     example: success
@@ -13009,9 +13009,9 @@ paths:
                     message: Access Token retrieved successfully
                     token:
                       id: 34329
-                      token: Gk6AP0DuLwPOL6f6comvg4Oxxau7MZW3mQ5wpW9EKjOcOXeCrx
+                      token: YOUR_ACCESS_TOKEN
                       user_id: 78101
-                      username: rishabhagrawal
+                      username: jane_doe
                     type: success
     post:
       security:
@@ -13071,13 +13071,13 @@ paths:
                         example: 34330
                       token:
                         type: string
-                        example: Hu8NsHTDT9gT4e1GQFchGrjZqrnHVqf3XahHnjn2wzNTgMQ0XZ
+                        example: YOUR_ACCESS_TOKEN
                       user_id:
                         type: number
                         example: 78101
                       username:
                         type: string
-                        example: rishabhagrawal
+                        example: jane_doe
                   type:
                     type: string
                     example: success
@@ -13087,9 +13087,9 @@ paths:
                     message: Access Token generated successfully
                     token:
                       id: 34330
-                      token: Hu8NsHTDT9gT4e1GQFchGrjZqrnHVqf3XahHnjn2wzNTgMQ0XZ
+                      token: YOUR_ACCESS_TOKEN
                       user_id: 78101
-                      username: rishabhagrawal
+                      username: jane_doe
                     type: success
   /api/organization/sub-org/{sub_org_id}/service-accounts:
     post:
@@ -18486,7 +18486,7 @@ components:
               example: "121431"
             user:
               type: string
-              example: "amanchopra"
+              example: "jane_doe"
             status:
               type: string
               example: "completed"
@@ -18535,7 +18535,7 @@ components:
                 properties:
                   id:
                     type: string
-                    example: "amanc"
+                    example: "jane_doe"
                   os:
                     type: string
                     example: "win"
@@ -18937,7 +18937,7 @@ components:
                 example: ""
               user:
                 type: string
-                example: "amanc"
+                example: "jane_doe"
               Tasks:
                 type: integer
                 example: 0
@@ -19634,8 +19634,8 @@ paths:
                   created_at: '2024-08-30T06:42:33Z'
                   active: true
                   updated_at: '2024-08-30T06:42:33Z'
-                  username: amanraj
-                  email: amanraj@lambdatest.com
+                  username: jane_doe
+                  email: user@example.com
                   test_type: manual
                 scan_json:
                   - test_id: LAT-0LO26CZII1HQOO42TCFYY
@@ -22958,7 +22958,7 @@ paths:
                           example: null
                         email:
                           type: string
-                          example: pawanr@lambdatest.com
+                          example: user@example.com
                         event:
                           type: string
                           example: org.user.password.changed
@@ -22976,7 +22976,7 @@ paths:
                           example: null
                         name:
                           type: string
-                          example: pawan1235
+                          example: example_user
                         organization_name:
                           type: string
                           example: 'lambdatest'
@@ -22989,7 +22989,7 @@ paths:
                           properties:
                             email:
                               type: string
-                              example: pawanr@lambdatest.com
+                              example: user@example.com
                             role:
                               type: string
                               example: Admin
@@ -23003,17 +23003,17 @@ paths:
                       - activity_description: Admin changed user's password
                         activity_name: Organization - User Password Changed
                         changes: null
-                        email: pawanr@lambdatest.com
+                        email: user@example.com
                         event: org.user.password.changed
                         event_id: 9fa69cb3-e102-4a25-80ce-d1aa1705288a
                         event_time: '2023-11-07T12:16:47Z'
                         ip: 143.110.182.88
                         metadata: null
-                        name: pawan1235
+                        name: example_user
                         organization_name: ''
                         original: null
                         target_identifier:
-                          email: pawanr@lambdatest.com
+                          email: user@example.com
                         user_agent: >-
                           Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)
                           AppleWebKit/537.36 (KHTML, like Gecko)
@@ -23021,17 +23021,17 @@ paths:
                       - activity_description: User - Logged In
                         activity_name: User - Logged In
                         changes: null
-                        email: pawanr124@ltqa.lambdatestautomation.com
+                        email: user@example.com
                         event: user.login
                         event_id: adb47d4c-1338-457a-b962-97595fa4c3e2
                         event_time: '2023-11-07T08:28:26Z'
                         ip: 143.110.182.88
                         metadata: null
-                        name: Pawan Rai
+                        name: Jane Doe
                         organization_name: ''
                         original: null
                         target_identifier:
-                          email: pawanr124@ltqa.lambdatestautomation.com
+                          email: user@example.com
                         user_agent: >-
                           Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)
                           AppleWebKit/537.36 (KHTML, like Gecko)
@@ -23039,17 +23039,17 @@ paths:
                       - activity_description: User - Logged In
                         activity_name: User - Logged In
                         changes: null
-                        email: pawanr124@ltqa.lambdatestautomation.com
+                        email: user@example.com
                         event: user.login
                         event_id: 0c2ef83a-e70d-4fc8-8a99-4e6164708097
                         event_time: '2023-11-03T12:54:14Z'
                         ip: 14.97.133.26
                         metadata: null
-                        name: Pawan Rai
+                        name: Jane Doe
                         organization_name: ''
                         original: null
                         target_identifier:
-                          email: pawanr124@ltqa.lambdatestautomation.com
+                          email: user@example.com
                         user_agent: >-
                           Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)
                           AppleWebKit/537.36 (KHTML, like Gecko)
@@ -23057,17 +23057,17 @@ paths:
                       - activity_description: User - Logged In
                         activity_name: User - Logged In
                         changes: null
-                        email: pawanr124@ltqa.lambdatestautomation.com
+                        email: user@example.com
                         event: user.login
                         event_id: 3ee12e5d-458a-481f-a473-44e298a06b0b
                         event_time: '2023-11-03T11:49:30Z'
                         ip: 103.90.204.46
                         metadata: null
-                        name: Pawan Rai
+                        name: Jane Doe
                         organization_name: ''
                         original: null
                         target_identifier:
-                          email: pawanr124@ltqa.lambdatestautomation.com
+                          email: user@example.com
                         user_agent: >-
                           Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)
                           AppleWebKit/537.36 (KHTML, like Gecko)
@@ -23076,18 +23076,18 @@ paths:
                         activity_name: Organization - User Role Updated
                         changes:
                           organization_role: User
-                        email: pawanr@lambdatest.com
+                        email: user@example.com
                         event: org.user.role.updated
                         event_id: 33b3a96a-9f1d-4f39-be31-ded45a4872d6
                         event_time: '2023-11-03T11:49:08Z'
                         ip: 103.90.204.46
                         metadata: null
-                        name: pawan1235
+                        name: example_user
                         organization_name: ''
                         original:
                           organization_role: Admin
                         target_identifier:
-                          email: pawanr124@ltqa.lambdatestautomation.com
+                          email: user@example.com
                         user_agent: >-
                           Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)
                           AppleWebKit/537.36 (KHTML, like Gecko)
@@ -23095,17 +23095,17 @@ paths:
                       - activity_description: User - Logged In
                         activity_name: User - Logged In
                         changes: null
-                        email: pawanr124@ltqa.lambdatestautomation.com
+                        email: user@example.com
                         event: user.login
                         event_id: c97da1fd-6fdb-477c-870d-6847a7566675
                         event_time: '2023-11-03T11:48:31Z'
                         ip: 103.90.204.46
                         metadata: null
-                        name: Pawan Rai
+                        name: Jane Doe
                         organization_name: ''
                         original: null
                         target_identifier:
-                          email: pawanr124@ltqa.lambdatestautomation.com
+                          email: user@example.com
                         user_agent: >-
                           Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)
                           AppleWebKit/537.36 (KHTML, like Gecko)
@@ -23113,17 +23113,17 @@ paths:
                       - activity_description: Invitation was accepted
                         activity_name: Organization - Invitation Accepted
                         changes: null
-                        email: pawanr124@ltqa.lambdatestautomation.com
+                        email: user@example.com
                         event: org.invitation.accepted
                         event_id: 00f1d32b-bd9e-4c1c-9824-47a31fe3ddeb
                         event_time: '2023-11-03T11:48:03Z'
                         ip: 103.90.204.46
                         metadata: null
-                        name: Pawan Rai
+                        name: Jane Doe
                         organization_name: ''
                         original: null
                         target_identifier:
-                          email: pawanr124@ltqa.lambdatestautomation.com
+                          email: user@example.com
                         user_agent: >-
                           Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)
                           AppleWebKit/537.36 (KHTML, like Gecko)
@@ -23131,17 +23131,17 @@ paths:
                       - activity_description: User - Logged In
                         activity_name: User - Logged In
                         changes: null
-                        email: pawanr124@ltqa.lambdatestautomation.com
+                        email: user@example.com
                         event: user.login
                         event_id: e7a71f57-9377-4716-b488-1fc3018ba2fc
                         event_time: '2023-11-03T11:48:03Z'
                         ip: 103.90.204.46
                         metadata: null
-                        name: Pawan Rai
+                        name: Jane Doe
                         organization_name: ''
                         original: null
                         target_identifier:
-                          email: pawanr124@ltqa.lambdatestautomation.com
+                          email: user@example.com
                         user_agent: >-
                           Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)
                           AppleWebKit/537.36 (KHTML, like Gecko)
@@ -23149,17 +23149,17 @@ paths:
                       - activity_description: Admin invited users to their organization
                         activity_name: Organization - Invitation Sent
                         changes: null
-                        email: pawanr@lambdatest.com
+                        email: user@example.com
                         event: org.invitation.sent
                         event_id: 4f764665-8aaa-472d-a840-2b5b6dbc6d57
                         event_time: '2023-11-03T11:47:18Z'
                         ip: 103.90.204.46
                         metadata: null
-                        name: pawan1235
+                        name: example_user
                         organization_name: ''
                         original: null
                         target_identifier:
-                          email: pawanr124@ltqa.lambdatestautomation.com
+                          email: user@example.com
                           role: Admin
                         user_agent: >-
                           Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)
@@ -23179,13 +23179,13 @@ paths:
                           product_onboarding: true
                           report: true
                           weekly: true
-                        email: pawanr@lambdatest.com
+                        email: user@example.com
                         event: user.email-preference.updated
                         event_id: 085b3823-5df2-482f-9026-0ecd7f9eb967
                         event_time: '2023-10-26T08:38:27Z'
                         ip: 143.110.182.88
                         metadata: null
-                        name: pawan1235
+                        name: example_user
                         organization_name: ''
                         original:
                           automation: true
@@ -23200,7 +23200,7 @@ paths:
                           report: true
                           weekly: true
                         target_identifier:
-                          email: pawanr@lambdatest.com
+                          email: user@example.com
                         user_agent: >-
                           Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)
                           AppleWebKit/537.36 (KHTML, like Gecko)
@@ -23219,13 +23219,13 @@ paths:
                           product_onboarding: true
                           report: true
                           weekly: true
-                        email: pawanr@lambdatest.com
+                        email: user@example.com
                         event: user.email-preference.updated
                         event_id: 7bcb8eb0-b5f6-4c38-aee1-04ab643dd8a7
                         event_time: '2023-10-26T08:38:19Z'
                         ip: 143.110.182.88
                         metadata: null
-                        name: pawan1235
+                        name: example_user
                         organization_name: ''
                         original:
                           automation: false
@@ -23240,7 +23240,7 @@ paths:
                           report: true
                           weekly: true
                         target_identifier:
-                          email: pawanr@lambdatest.com
+                          email: user@example.com
                         user_agent: >-
                           Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)
                           AppleWebKit/537.36 (KHTML, like Gecko)
@@ -23249,18 +23249,18 @@ paths:
                         activity_name: User - Email Preference Updated
                         changes:
                           marketing: false
-                        email: pawanr@lambdatest.com
+                        email: user@example.com
                         event: user.email-preference.updated
                         event_id: 3108990a-9c21-4b7c-b4f2-ca32321b8015
                         event_time: '2023-10-26T08:38:18Z'
                         ip: 143.110.182.88
                         metadata: null
-                        name: pawan1235
+                        name: example_user
                         organization_name: ''
                         original:
                           marketing: true
                         target_identifier:
-                          email: pawanr@lambdatest.com
+                          email: user@example.com
                         user_agent: >-
                           Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)
                           AppleWebKit/537.36 (KHTML, like Gecko)
@@ -23273,17 +23273,17 @@ paths:
                       - activity_description: Admin changed user's password
                         activity_name: Organization - User Password Changed
                         changes: null
-                        email: pawanr@lambdatest.com
+                        email: user@example.com
                         event: org.user.password.changed
                         event_id: 9fa69cb3-e102-4a25-80ce-d1aa1705288a
                         event_time: '2023-11-07T12:16:47Z'
                         ip: 143.110.182.88
                         metadata: null
-                        name: pawan1235
+                        name: example_user
                         organization_name: ''
                         original: null
                         target_identifier:
-                          email: pawanr@lambdatest.com
+                          email: user@example.com
                         user_agent: >-
                           Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)
                           AppleWebKit/537.36 (KHTML, like Gecko)
@@ -23291,17 +23291,17 @@ paths:
                       - activity_description: User - Logged In
                         activity_name: User - Logged In
                         changes: null
-                        email: pawanr124@ltqa.lambdatestautomation.com
+                        email: user@example.com
                         event: user.login
                         event_id: adb47d4c-1338-457a-b962-97595fa4c3e2
                         event_time: '2023-11-07T08:28:26Z'
                         ip: 143.110.182.88
                         metadata: null
-                        name: Pawan Rai
+                        name: Jane Doe
                         organization_name: ''
                         original: null
                         target_identifier:
-                          email: pawanr124@ltqa.lambdatestautomation.com
+                          email: user@example.com
                         user_agent: >-
                           Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)
                           AppleWebKit/537.36 (KHTML, like Gecko)
@@ -23309,17 +23309,17 @@ paths:
                       - activity_description: User - Logged In
                         activity_name: User - Logged In
                         changes: null
-                        email: pawanr124@ltqa.lambdatestautomation.com
+                        email: user@example.com
                         event: user.login
                         event_id: 0c2ef83a-e70d-4fc8-8a99-4e6164708097
                         event_time: '2023-11-03T12:54:14Z'
                         ip: 14.97.133.26
                         metadata: null
-                        name: Pawan Rai
+                        name: Jane Doe
                         organization_name: ''
                         original: null
                         target_identifier:
-                          email: pawanr124@ltqa.lambdatestautomation.com
+                          email: user@example.com
                         user_agent: >-
                           Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)
                           AppleWebKit/537.36 (KHTML, like Gecko)
@@ -23327,17 +23327,17 @@ paths:
                       - activity_description: User - Logged In
                         activity_name: User - Logged In
                         changes: null
-                        email: pawanr124@ltqa.lambdatestautomation.com
+                        email: user@example.com
                         event: user.login
                         event_id: 3ee12e5d-458a-481f-a473-44e298a06b0b
                         event_time: '2023-11-03T11:49:30Z'
                         ip: 103.90.204.46
                         metadata: null
-                        name: Pawan Rai
+                        name: Jane Doe
                         organization_name: ''
                         original: null
                         target_identifier:
-                          email: pawanr124@ltqa.lambdatestautomation.com
+                          email: user@example.com
                         user_agent: >-
                           Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)
                           AppleWebKit/537.36 (KHTML, like Gecko)
@@ -23346,18 +23346,18 @@ paths:
                         activity_name: Organization - User Role Updated
                         changes:
                           organization_role: User
-                        email: pawanr@lambdatest.com
+                        email: user@example.com
                         event: org.user.role.updated
                         event_id: 33b3a96a-9f1d-4f39-be31-ded45a4872d6
                         event_time: '2023-11-03T11:49:08Z'
                         ip: 103.90.204.46
                         metadata: null
-                        name: pawan1235
+                        name: example_user
                         organization_name: ''
                         original:
                           organization_role: Admin
                         target_identifier:
-                          email: pawanr124@ltqa.lambdatestautomation.com
+                          email: user@example.com
                         user_agent: >-
                           Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)
                           AppleWebKit/537.36 (KHTML, like Gecko)
@@ -23365,17 +23365,17 @@ paths:
                       - activity_description: User - Logged In
                         activity_name: User - Logged In
                         changes: null
-                        email: pawanr124@ltqa.lambdatestautomation.com
+                        email: user@example.com
                         event: user.login
                         event_id: c97da1fd-6fdb-477c-870d-6847a7566675
                         event_time: '2023-11-03T11:48:31Z'
                         ip: 103.90.204.46
                         metadata: null
-                        name: Pawan Rai
+                        name: Jane Doe
                         organization_name: ''
                         original: null
                         target_identifier:
-                          email: pawanr124@ltqa.lambdatestautomation.com
+                          email: user@example.com
                         user_agent: >-
                           Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)
                           AppleWebKit/537.36 (KHTML, like Gecko)
@@ -23383,17 +23383,17 @@ paths:
                       - activity_description: Invitation was accepted
                         activity_name: Organization - Invitation Accepted
                         changes: null
-                        email: pawanr124@ltqa.lambdatestautomation.com
+                        email: user@example.com
                         event: org.invitation.accepted
                         event_id: 00f1d32b-bd9e-4c1c-9824-47a31fe3ddeb
                         event_time: '2023-11-03T11:48:03Z'
                         ip: 103.90.204.46
                         metadata: null
-                        name: Pawan Rai
+                        name: Jane Doe
                         organization_name: ''
                         original: null
                         target_identifier:
-                          email: pawanr124@ltqa.lambdatestautomation.com
+                          email: user@example.com
                         user_agent: >-
                           Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)
                           AppleWebKit/537.36 (KHTML, like Gecko)
@@ -23401,17 +23401,17 @@ paths:
                       - activity_description: User - Logged In
                         activity_name: User - Logged In
                         changes: null
-                        email: pawanr124@ltqa.lambdatestautomation.com
+                        email: user@example.com
                         event: user.login
                         event_id: e7a71f57-9377-4716-b488-1fc3018ba2fc
                         event_time: '2023-11-03T11:48:03Z'
                         ip: 103.90.204.46
                         metadata: null
-                        name: Pawan Rai
+                        name: Jane Doe
                         organization_name: ''
                         original: null
                         target_identifier:
-                          email: pawanr124@ltqa.lambdatestautomation.com
+                          email: user@example.com
                         user_agent: >-
                           Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)
                           AppleWebKit/537.36 (KHTML, like Gecko)
@@ -23419,17 +23419,17 @@ paths:
                       - activity_description: Admin invited users to their organization
                         activity_name: Organization - Invitation Sent
                         changes: null
-                        email: pawanr@lambdatest.com
+                        email: user@example.com
                         event: org.invitation.sent
                         event_id: 4f764665-8aaa-472d-a840-2b5b6dbc6d57
                         event_time: '2023-11-03T11:47:18Z'
                         ip: 103.90.204.46
                         metadata: null
-                        name: pawan1235
+                        name: example_user
                         organization_name: ''
                         original: null
                         target_identifier:
-                          email: pawanr124@ltqa.lambdatestautomation.com
+                          email: user@example.com
                           role: Admin
                         user_agent: >-
                           Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)
@@ -23449,13 +23449,13 @@ paths:
                           product_onboarding: true
                           report: true
                           weekly: true
-                        email: pawanr@lambdatest.com
+                        email: user@example.com
                         event: user.email-preference.updated
                         event_id: 085b3823-5df2-482f-9026-0ecd7f9eb967
                         event_time: '2023-10-26T08:38:27Z'
                         ip: 143.110.182.88
                         metadata: null
-                        name: pawan1235
+                        name: example_user
                         organization_name: ''
                         original:
                           automation: true
@@ -23470,7 +23470,7 @@ paths:
                           report: true
                           weekly: true
                         target_identifier:
-                          email: pawanr@lambdatest.com
+                          email: user@example.com
                         user_agent: >-
                           Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)
                           AppleWebKit/537.36 (KHTML, like Gecko)
@@ -23489,13 +23489,13 @@ paths:
                           product_onboarding: true
                           report: true
                           weekly: true
-                        email: pawanr@lambdatest.com
+                        email: user@example.com
                         event: user.email-preference.updated
                         event_id: 7bcb8eb0-b5f6-4c38-aee1-04ab643dd8a7
                         event_time: '2023-10-26T08:38:19Z'
                         ip: 143.110.182.88
                         metadata: null
-                        name: pawan1235
+                        name: example_user
                         organization_name: ''
                         original:
                           automation: false
@@ -23510,7 +23510,7 @@ paths:
                           report: true
                           weekly: true
                         target_identifier:
-                          email: pawanr@lambdatest.com
+                          email: user@example.com
                         user_agent: >-
                           Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)
                           AppleWebKit/537.36 (KHTML, like Gecko)
@@ -23519,18 +23519,18 @@ paths:
                         activity_name: User - Email Preference Updated
                         changes:
                           marketing: false
-                        email: pawanr@lambdatest.com
+                        email: user@example.com
                         event: user.email-preference.updated
                         event_id: 3108990a-9c21-4b7c-b4f2-ca32321b8015
                         event_time: '2023-10-26T08:38:18Z'
                         ip: 143.110.182.88
                         metadata: null
-                        name: pawan1235
+                        name: example_user
                         organization_name: ''
                         original:
                           marketing: true
                         target_identifier:
-                          email: pawanr@lambdatest.com
+                          email: user@example.com
                         user_agent: >-
                           Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)
                           AppleWebKit/537.36 (KHTML, like Gecko)
@@ -23604,7 +23604,7 @@ paths:
                         example: false
                   email:
                     type: string
-                    example: pawanr@lambdatest.com
+                    example: user@example.com
                   event:
                     type: string
                     example: user.email-preference.updated
@@ -23622,7 +23622,7 @@ paths:
                     example: null
                   name:
                     type: string
-                    example: pawan1235
+                    example: example_user
                   organization_name:
                     type: string
                     example: ''
@@ -23637,7 +23637,7 @@ paths:
                     properties:
                       email:
                         type: string
-                        example: pawanr@lambdatest.com
+                        example: user@example.com
                   user_agent:
                     type: string
                     example: >-
@@ -23649,18 +23649,18 @@ paths:
                     activity_name: User - Email Preference Updated
                     changes:
                       marketing: false
-                    email: pawanr@lambdatest.com
+                    email: user@example.com
                     event: user.email-preference.updated
                     event_id: 3108990a-9c21-4b7c-b4f2-ca32321b8015
                     event_time: '2023-10-26T08:38:18Z'
                     ip: 143.110.182.88
                     metadata: null
-                    name: pawan1235
+                    name: example_user
                     organization_name: ''
                     original:
                       marketing: true
                     target_identifier:
-                      email: pawanr@lambdatest.com
+                      email: user@example.com
                     user_agent: >-
                       Mozilla/5.0(Macintosh;IntelMacOSX10_15_7)AppleWebKit/537.36(KHTML,likeGecko)Chrome/106.0.0.0Safari/537.36
         '422':

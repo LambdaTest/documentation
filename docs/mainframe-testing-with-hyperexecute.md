@@ -3,7 +3,7 @@ id: mainframe-testing-with-hyperexecute
 title: Mainframe Testing with HyperExecute
 hide_title: true
 sidebar_label: Mainframe Testing
-description: Run a Robot Framework mainframe 3270 suite on HyperExecute. Install s3270 and x3270 emulators on the VM, start mock hosts as background services, autosplit suites across parallel Linux machines, and record the x3270 green screen.
+description: "Run a Robot Framework mainframe 3270 suite on HyperExecute."
 keywords:
   - mainframe testing hyperexecute
   - 3270 emulator automation
@@ -38,7 +38,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/mainframe-testing-with-hyperexecute/"
     },
     "headline": "Mainframe Testing with HyperExecute",
-    "description": "Run a Robot Framework mainframe 3270 suite on HyperExecute. Install s3270 and x3270 emulators on the VM, start mock hosts as background services, autosplit suites across parallel Linux machines, and record the x3270 green screen.",
+    "description": "Run a Robot Framework mainframe 3270 suite on HyperExecute.",
     "url": "https://www.testmuai.com/support/docs/mainframe-testing-with-hyperexecute/",
     "image": {
       "@type": "ImageObject",

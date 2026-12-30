@@ -3,7 +3,7 @@ id: test-case-archive
 title: Archive and Restore Test Cases in Test Manager
 hide_title: true
 sidebar_label: Archive Test Cases
-description: Archive test cases in Test Manager to retire them from your active repository without deleting them, review them in the read-only Archived view, and restore them unchanged.
+description: "Archive test cases in Test Manager to retire them without deleting them, review them in the read-only Archived view and restore them unchanged."
 keywords:
   - archive test cases
   - unarchive test cases
@@ -32,7 +32,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/test-case-archive/"
     },
     "headline": "Archive and Restore Test Cases in Test Manager",
-    "description": "Archive test cases in Test Manager to retire them from your active repository without deleting them, review them in the read-only Archived view, and restore them unchanged.",
+    "description": "Archive test cases in Test Manager to retire them without deleting them, review them in the read-only Archived view and restore them unchanged.",
     "url": "https://www.testmuai.com/support/docs/test-case-archive/",
     "image": {
       "@type": "ImageObject",
@@ -146,7 +146,7 @@ See [RBAC Roles and Permissions](/support/docs/rbac-roles-and-permissions/) for 
 
 ## Archive a test case
 
-1. Open your project in Test Manager and go to the **Test Cases** tab.
+1. Open your project in Test Manager and go to **Test cases**.
 2. Click the three-dot menu on the test case you want to archive.
 3. Select **Archive**.
 4. Confirm the action in the dialog.
@@ -159,7 +159,7 @@ You can also archive a test case from its detail view using the three-dot menu n
 
 ## Archive test cases in bulk
 
-Select test cases using the checkboxes in the list, then archive the whole selection in one action. Selections can span folders, so you can clean up across your repository from the **All Test Cases** view without archiving folder by folder.
+In **Test cases**, select the checkboxes next to the cases you want to archive. Open **More** above the list and select **Archive**. Selections can span folders, so you can work from **All Test Cases** without archiving folder by folder.
 
 Before the operation runs, a confirmation dialog states how many test cases will be archived so you can check the number against what you intended to select.
 
@@ -176,9 +176,9 @@ Two things to know about bulk operations:
 
 ## The Archived view
 
-Archived test cases appear in exactly one place: the **Archived** section in the left panel of the **Test Cases** tab, alongside your repository. Expand it to see **All Archived Test Cases**, plus a folder tree with its own counts.
+Archived test cases appear in exactly one place: the **Archived** section in the left panel of **Test cases**, alongside your repository. Expand it to see **All Archived Test Cases**, plus a folder tree with its own counts.
 
-<img loading="lazy" src={require('../assets/images/test-manager/test-cases/archive/archived-view.png').default} alt="archived-test-cases-view" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/test-manager/test-factory/tm-archived.jpg').default} alt="Expand arrow next to Archived at the bottom of the repository panel" className="doc_img"/>
 
 The Archived view works the same way as the repository list. You can search within it by test case ID or title, and the **Sort**, **Status**, **Tags**, and **More** filters all behave as they do for active test cases. The difference is that everything here is read-only.
 

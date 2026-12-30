@@ -1,7 +1,7 @@
 ---
 id: testing-your-first-ai-agent
 toc_max_heading_level: 2
-title: How to Test Your First AI Agent With TestMu AI Agent Testing Platform
+title: "Test Your First AI Agent on TestMu AI"
 hide_title: false
 sidebar_label: Quickstart (UI)
 description: "Step-by-step guide to setting up and running your first AI agent test on TestMu AI: configure inputs, run validations, and review results."
@@ -33,7 +33,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/testing-your-first-ai-agent/"
     },
-    "headline": "How to Test Your First AI Agent With TestMu AI Agent Testing Platform",
+    "headline": "Test Your First AI Agent on TestMu AI",
     "description": "Step-by-step guide to setting up and running your first AI agent test on TestMu AI: configure inputs, run validations, and review results.",
     "url": "https://www.testmuai.com/support/docs/testing-your-first-ai-agent/",
     "image": {
@@ -89,7 +89,7 @@ The whole flow takes a few minutes. This walkthrough uses a chat agent.
 
 Before you start, make sure you have the following in place.
 
-- A TestMu AI account with access to the Agent Testing platform. If your organization has no Agent Testing plan, the Agent Testing page offers a 7-day free trial with 10,000 credits, or a demo booking.
+- A TestMu AI account with access to the Agent Testing platform. If your organization has no Agent Testing plan, the Agent Testing page offers a 7-day free trial with 1,000 shared credits, or a demo booking.
 - Your agent's API request details: the endpoint URL, method, and headers, ready to enter as a cURL command. For a chat agent, the URL is the one that receives messages.
 - Sources that describe your agent's requirements, such as a PDF, DOCX, or MD file, or pages from Confluence or Jira. The platform uses them to generate relevant scenarios.
 

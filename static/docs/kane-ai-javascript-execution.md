@@ -45,11 +45,11 @@ function simulateTyping(element, text) {
 let inputElement1 = document.querySelector('[aria-label="First Name"]');
 let inputElement2 = document.querySelector('[aria-label="Last Name"]');
 let inputElement3= document.querySelector('[aria-label="Email"]');
-simulateTyping(inputElement1, 'Aman');
-simulateTyping(inputElement2, 'Chopra');
-simulateTyping(inputElement3, 'amanc@lambdatest.com');
+simulateTyping(inputElement1, 'Jane');
+simulateTyping(inputElement2, 'Doe');
+simulateTyping(inputElement3, 'user@example.com');
 
-return {"First name": "Aman", "Last name": "Chopra", "email": "amanc@lambdatest.com"};
+return {"First name": "Jane", "Last name": "Doe", "email": "user@example.com"};
 ```
 
 The provided code snippet simulates typing into text fields programmatically by dispatching key-related events such as keydown, input, keyup, and change. It mimics real user interaction by typing each character into the field and updating its value accordingly. The example provided fills in the first name, last name, and email fields with specific values and returns them in an object format.
@@ -63,7 +63,7 @@ If your JavaScript snippet contains return values, KaneAI will automatically sav
 For example, in the code snippet provided:
 
 ```javascript
-return {"First name": "Aman", "Last name": "Chopra", "email": "amanc@lambdatest.com"};
+return {"First name": "Jane", "Last name": "Doe", "email": "user@example.com"};
 ```
 
 The returned object with the keys `First name`, `Last name`, and `email` will be stored in a variable. You can reference this variable later in your test to validate or reuse the values.

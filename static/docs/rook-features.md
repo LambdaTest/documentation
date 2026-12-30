@@ -21,6 +21,7 @@ Rook combines a guided terminal interface with a scriptable CLI. Both surfaces r
 | MCP configuration and trust | Resolves local, project, user, and discovered MCP definitions with explicit approval for project-controlled commands | /mcp |
 | Human and CI operation | Prompts in attended terminals and refuses or uses explicit launch-scoped grants when nobody can answer | --allow, --json, --verbose |
 | Hosted and offline review | Opens synchronized results in the hosted app or serves the current workspace from disk without an account or network | /ui, /ui --local |
+| Security scan of the project's files | Checks agent settings, MCP servers, hooks, skills, instructions, and code without running them; can fail a build; writes attacks that test what it found (since 0.3.0). See [Security Scan](/support/docs/rook-scan/) | /scan, /generate --from-scan |
 
 ## Prompt-Based Profile Generation
 

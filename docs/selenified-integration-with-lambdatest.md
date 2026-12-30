@@ -3,7 +3,7 @@ id: selenified-integration-with-lambdatest
 title: How to integrate selenified with TestMu AI
 hide_title: true
 sidebar_label: Selenified
-description: With TestMu AI integration to Selenified, you can perform cross browser testing in parallel on more than 2000 real browsers available at an online Selenium Grid offered by TestMu AI. So you don’t have to worry about configuring an in-house testing infrastructure as TestMu AI will take care of that for you.
+description: "Run Selenified cross browser tests in parallel on 2000+ real browsers on TestMu AI Selenium Grid, with no in-house test infrastructure to configure."
 keywords:
   - selenified integration
   - selenified
@@ -30,7 +30,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/selenified-integration-with-testmu/"
     },
     "headline": "How to integrate selenified with TestMu AI",
-    "description": "With TestMu AI integration to Selenified, you can perform cross browser testing in parallel on more than 2000 real browsers available at an online Selenium Grid offered by TestMu AI. So you don\u2019t have to worry about configuring an in-house testing infrastructure as TestMu AI will take care of that for you.",
+    "description": "Run Selenified cross browser tests in parallel on 2000+ real browsers on TestMu AI Selenium Grid, with no in-house test infrastructure to configure.",
     "url": "https://www.testmuai.com/support/docs/selenified-integration-with-testmu/",
     "image": {
       "@type": "ImageObject",

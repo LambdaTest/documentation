@@ -121,23 +121,17 @@ A *Manual interaction turned off* marker can still appear in the step list when 
 
 Pausing the session is how you stop capture. Use it when you need to log in, navigate to a specific screen, dismiss an unrelated dialog, or explore the application without cluttering the step list.
 
-The control is labelled **Pause** and sits above the step list. Pausing moves the session into the **Paused** state, and the application view confirms it with a *Step recording paused* indicator. The application stays fully interactive — pages load, forms accept input, navigation works — but the step list stops growing.
+**How to pause and resume in New Experience**
 
-**How to pause and resume**
+1. Wait for **Authoring Steps**. The application view shows **Recording steps**.
+2. Select **Pause Test** above the step list.
 
-1. Open an active authoring session. It starts in **Authoring Steps**, where the application view shows a *Recording steps* indicator.
+<img loading="lazy" src={require('../assets/images/kane-ai/new-experience/pause.jpg').default} alt="Pause Test above the step list while the live browser shows Recording steps" className="doc_img"/>
 
-2. Click **Pause**.
+3. Check that the session shows **Paused** and **Step recording paused**. You can now interact with the application without adding steps.
+4. Select **Author** to resume capture. The application stays where you left it and the cursor returns to the end of the list.
 
-{/* TODO re-shoot: current asset shows the removed Manual Interaction toggle, its "on by default" tooltip, and a "Manual interaction turned on" hook row. The Pause control now sits above the step list, not in the application view header. <img loading="lazy" src={require('../assets/images/kane-ai/features/manual-interaction/pause-recording-toolbar.png').default} alt="The Pause control in an authoring session" className="doc_img img_center"/> */}
-
-3. Interact with the application freely. The session is now Paused and nothing you do is captured.
-
-{/* TODO re-shoot: current asset shows the "Draft" banner, since replaced by "Paused". <img loading="lazy" src={require('../assets/images/kane-ai/features/manual-interaction/pause-recording-draft-state.png').default} alt="Authoring session in the Paused state" className="doc_img img_center"/> */}
-
-4. Click **Resume** when you are ready to capture steps again. Resume does not restart your device — the application stays exactly where it is, and the cursor returns to the bottom-most step.
-
-{/* TODO re-shoot: current asset shows the "Start recording" label, since replaced by "Resume". <img loading="lazy" src={require('../assets/images/kane-ai/features/manual-interaction/start-recording-toolbar.png').default} alt="The Resume control while the session is paused" className="doc_img img_center"/> */}
+<img loading="lazy" src={require('../assets/images/kane-ai/new-experience/author.jpg').default} alt="Author button in a paused session with Step recording paused above the browser" className="doc_img"/>
 
 **What you can do while paused**
 
@@ -236,21 +230,21 @@ This is useful when you already know the exact flow and want KaneAI to capture i
 
 **Steps:**
 
-1. Open KaneAI and start a new test. The session begins in Authoring Steps, so capture is already active.
+1. Open KaneAI and start a new test. In **New Experience**, check for **Recording steps** above the live browser.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/features/manual-interaction/kaneai-and-start-a-new-test-in-authoring-mode.webp').default} alt="Image" className="doc_img img_center"/>
+   <img loading="lazy" src={require('../assets/images/kane-ai/new-experience/manual-recording.jpg').default} alt="Recording steps above the live browser in New Experience" className="doc_img img_center"/>
 
 2. Launch the application under test in the browser or mobile device.
 
-3. Perform the workflow exactly as a real user would. For example, logging in, navigating through pages, and submitting a form.
+3. Perform the workflow in the live browser. For example, on [Selenium Playground](https://www.testmuai.com/selenium-playground/), click **Drag and Drop**.
 
-4. As you interact with the app, KaneAI records each action automatically as test steps.
+   <img loading="lazy" src={require('../assets/images/kane-ai/new-experience/manual-link.jpg').default} alt="Drag and Drop link on Selenium Playground" className="doc_img img_center"/>
 
-<img loading="lazy" src={require('../assets/images/kane-ai/features/manual-interaction/kaneai-records-each-action-automatically-as-test-steps.webp').default} alt="Image" className="doc_img img_center"/>
+4. Look for **Manual Interaction** below the recorded step in **Authoring Steps**.
 
-5. Pause the session, then review the generated steps and add assertions in natural language where needed.
+   <img loading="lazy" src={require('../assets/images/kane-ai/new-experience/manual-capture.jpg').default} alt="Manual Interaction label below the recorded click on Drag and Drop" className="doc_img img_center"/>
 
-<img loading="lazy" src={require('../assets/images/kane-ai/features/manual-interaction/assertions-using-natural-language.webp').default} alt="Image" className="doc_img img_center"/>
+5. Review the steps. To check an outcome, type an assertion in natural language.
 
 6. Save the test.
 
@@ -264,13 +258,9 @@ Ideal for infinite scroll lists or carousels that load items on demand.
 
 2. Scroll through the list or carousel until the desired element becomes visible.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/features/manual-interaction/scroll-infinite-kane-ai.webp').default} alt="Image" className="doc_img img_center"/>
-
 3. Click or interact with the loaded element. The interaction is captured as a step.
 
 4. Add assertions to verify the correct item or state using natural language.
-
-<img loading="lazy" src={require('../assets/images/kane-ai/features/manual-interaction/assertions-to-verify-the-correct-item-or-state-using-natural-language.webp').default} alt="Image" className="doc_img img_center"/>
 
 ### Use Case 3: Hybrid Authoring — combining typed instructions and direct interaction
 
@@ -278,15 +268,15 @@ This approach gives you the best of both worlds, in a single session with no mod
 
 **Steps:**
 
-1. Start writing your test using natural language instructions.
+1. In a desktop browser session, type `Go to https://www.testmuai.com/selenium-playground/` and select the send arrow.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/features/manual-interaction/start-writing-your-test-using-natural-language-instructions.webp').default} alt="Image" className="doc_img img_center"/>
+   <img loading="lazy" src={require('../assets/images/kane-ai/new-experience/manual-instruction.jpg').default} alt="Send arrow beside the instruction to open Selenium Playground" className="doc_img img_center"/>
 
-2. When you reach a step that is easier to perform than to describe, simply perform it on the application. It is captured as a step at the cursor.
+2. In the live browser, click **Drag & Drop Sliders** and move the first slider. KaneAI inserts the steps at the cursor.
 
-3. Go back to typing whenever it is more convenient. Both kinds of step sit in the same list, in the order the cursor placed them.
+3. Check that both manual actions appear below the navigation step. You can continue typing in the same session.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/features/manual-interaction/natural-language-instructions.webp').default} alt="Image" className="doc_img img_center"/>
+   <img loading="lazy" src={require('../assets/images/kane-ai/new-experience/manual-hybrid.jpg').default} alt="Typed navigation followed by a manual click on Drag & Drop Sliders and a slider adjustment" className="doc_img img_center"/>
 
 4. Add assertions at appropriate steps to validate outcomes. Assertions always need to be typed.
 
@@ -296,19 +286,19 @@ This use case applies when you need to move or adjust an element using a click a
 
 **Steps:**
 
-1. Start an authoring session.
+1. In a desktop browser session, open **Drag and Drop** on Selenium Playground and find **Drag and Drop (Demo 2)**.
 
-2. Click on the element and drag it to the required position.
+2. Drag **Drag me to my target** over **Drop here**.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/features/manual-interaction/element-and-drag-it-to-the-required-position.webp').default} alt="Image" className="doc_img img_center"/>
+   <img loading="lazy" src={require('../assets/images/kane-ai/new-experience/manual-target.png').default} alt="Drag me to my target beside the Drop here area in Demo 2" className="doc_img img_center"/>
 
-3. Release the mouse once the desired state is reached.
+3. Release the mouse. Check that the item appears inside the teal target.
+
+   <img loading="lazy" src={require('../assets/images/kane-ai/new-experience/manual-drop.png').default} alt="The dragged item inside the teal drop area in Demo 2" className="doc_img img_center"/>
 
 4. KaneAI records the click and drag action as a test step.
 
 5. Add an assertion in natural language to verify the final state.
-
-<img loading="lazy" src={require('../assets/images/kane-ai/features/manual-interaction/assertion-in-natural-language-to-verify-the-final-state.webp').default} alt="Image" className="doc_img img_center"/>
 
 ### Use Case 5: Adjusting values using sliders (Only works on web)
 
@@ -318,24 +308,24 @@ Sliders are often easier to handle by interacting directly rather than describin
 
 **Steps:**
 
-1. Start an authoring session.
+1. In a desktop browser session, open **Drag & Drop Sliders** on Selenium Playground.
 
-2. Click on the slider handle.
+2. Click and hold the first slider handle.
 
 3. Drag the slider to the required value or position.
 
-4. Release the slider once the desired value is set.
+4. Release the slider and check the value below it. In this example, the value changed from 5 to 43.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/features/manual-interaction/release-the-slider-once-the-desired-value-is-set.webp').default} alt="Image" className="doc_img img_center"/>
+   <img loading="lazy" src={require('../assets/images/kane-ai/new-experience/manual-value.webp').default} alt="First slider with its displayed value changed from 5 to 43" className="doc_img img_center"/>
 
 5. KaneAI records the slider movement as a test step.
 
-6. Add an assertion in natural language to verify the final value or state. For example, verify that the selected range or value is displayed correctly.
+6. Type an assertion using the value you expect. For example, `Assert that the first slider shows 43`. Check for **Assertion True** in the step list.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/features/manual-interaction/assertion-in-natural-language-to-verify-the-final-value.webp').default} alt="Image" className="doc_img img_center"/>
+   <img loading="lazy" src={require('../assets/images/kane-ai/new-experience/manual-check.jpg').default} alt="Manual slider step followed by a passing assertion that the first slider shows 43" className="doc_img img_center"/>
 
 **Notes specific to sliders**
-- Slider interactions are recorded as click and drag actions.
+- KaneAI may record the resulting value as a **Type in** step, even when you drag the handle.
 - Exact pixel-level precision may vary depending on the UI implementation.
 - Always validate the outcome using an assertion rather than relying only on the recorded movement.
 
@@ -347,11 +337,11 @@ This use case applies when you need to navigate your app to a specific starting 
 
 1. Start an authoring session.
 
-2. Click **Pause Recording**. The session moves to Paused.
+2. In **New Experience**, select **Pause Test**. The session moves to Paused.
 
 3. Perform the setup actions you want to skip, such as logging in or navigating to the target screen.
 
-4. Click **Resume** once the application is in the desired starting state. Your device is not restarted, so the state you just set up is preserved.
+4. Select **Author** once the application is in the desired starting state. Your device is not restarted, so the state you just set up is preserved.
 
 5. Continue interacting with the app or typing instructions. From this point onward, your actions are recorded as test steps.
 
@@ -370,7 +360,7 @@ This use case applies when you need to navigate your app to a specific starting 
 
 ### My actions are not being recorded
 
-Check the session state. Capture is active only in **Authoring Steps** — it stops in Paused and in Running. If the session is Paused, click **Resume**.
+Check the session state. Capture is active only in **Authoring Steps** — it stops in Paused and in Running. If the session is **Paused** in **New Experience**, select **Author**.
 
 If the session is already in Authoring Steps, check the [Manual Interaction Limitations](#manual-interaction-limitations) for unsupported actions on your platform.
 
@@ -396,7 +386,7 @@ System level popups are not supported through Manual Interaction. These flows ne
 
 ### My actions stopped getting recorded mid-session
 
-Check whether recording is paused. When Pause Recording is active the session is in the Paused state, so your interactions affect the application but are not captured as test steps. Click **Resume** to start capturing again.
+Check whether recording is paused. When Pause Recording is active the session is in the Paused state, so your interactions affect the application but are not captured as test steps. In **New Experience**, select **Author** to start capturing again.
 
 ## Related Guides
 

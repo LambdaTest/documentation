@@ -3,7 +3,7 @@ id: zipboard-integration
 title: zipBoard Integration
 hide_title: false
 sidebar_label: zipBoard 
-description: This document will help you integrate TestMu AI with zipBoard. That way, you can log bugs to your zipBoard project in a single click as you perform cross browser testing with TestMu AI.
+description: "This document will help you integrate TestMu AI with zipBoard."
 keywords:
   - testmu ai integrations
   - push issues to zipboard
@@ -35,7 +35,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/zipboard-integration/"
     },
     "headline": "zipBoard Integration",
-    "description": "This document will help you integrate TestMu AI with zipBoard. That way, you can log bugs to your zipBoard project in a single click as you perform cross browser testing with TestMu AI.",
+    "description": "This document will help you integrate TestMu AI with zipBoard.",
     "url": "https://www.testmuai.com/support/docs/zipboard-integration/",
     "image": {
       "@type": "ImageObject",

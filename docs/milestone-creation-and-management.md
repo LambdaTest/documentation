@@ -82,14 +82,14 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
           "@type": "HowToStep",
           "position": 1,
           "name": "Step 1: Access the Milestone Section",
-          "text": "Navigate to the Milestone section in the TestMu AI dashboard. Click \"Create Milestone\" and locate the Create Milestone button and click it to start the creation process.",
+          "text": "Under Test Manager, select Milestones in your project. Select Create Milestone.",
           "url": "https://www.testmuai.com/support/docs/milestone-creation-and-management/#step-1-access-the-milestone-section"
         },
         {
           "@type": "HowToStep",
           "position": 2,
           "name": "Step 2: Provide the required configurations",
-          "text": "Enter the following mandatory fields: Milestone Name : Provide a clear and descriptive name for the milestone. Associated Test Runs: Select or specify the test runs you want to include. Optional fields: Description : Add additional information about the milestone\u2019s purpose or scope. Tags : Assign relevant tags for categorization. Owner : Designate a team member responsible for the milestone. Duration : Set the expected duration for completing the milestone. Attachments : Upload any relevant files or documentation.",
+          "text": "Enter the following mandatory fields: Milestone Name : Provide a clear and descriptive name for the milestone. Test Runs: Select Add Test Runs to choose the runs to include. Optional fields: Milestone Description : Add additional information about the milestone\u2019s purpose or scope. Tag(s) : Assign relevant tags for categorization. Owner : Designate a team member responsible for the milestone. Duration : Set the expected duration for completing the milestone. Attachments : Upload any relevant files or documentation.",
           "url": "https://www.testmuai.com/support/docs/milestone-creation-and-management/#step-2-provide-the-required-configurations"
         },
         {
@@ -109,21 +109,22 @@ This guide provides a comprehensive walkthrough for creating and managing milest
 
 ## Creating a Milestone
 ### Step 1: Access the Milestone Section
-- Navigate to the Milestone section in the <BrandName /> dashboard.
-- Click **"Create Milestone**" and locate the Create Milestone button and click it to start the creation process.
-<img loading="lazy" src={require('../assets/images/milestones/1.png').default} alt="Real "  className="doc_img"/>
+- In your project, select **Milestones** under **Test Manager**.
+- Select **Create Milestone**. The form opens with **Milestone Name**, **Start Date** and **End Date**.
+
+<img loading="lazy" src={require('../assets/images/test-manager/ai-test-factory/milestone.jpg').default} alt="Milestone form showing the name and start and end date fields" className="doc_img"/>
 
 ### Step 2: Provide the required configurations
 - Enter the following mandatory fields:
     - **Milestone Name :** Provide a clear and descriptive name for the milestone.
-    - **Associated Test Runs:** Select or specify the test runs you want to include.
+    - **Test Runs:** Select **Add Test Runs** to choose the runs to include.
     - Optional fields:
-        - **Description :** Add additional information about the milestone’s purpose or scope.
-        - **Tags :** Assign relevant tags for categorization.
+        - **Milestone Description:** Add additional information about the milestone’s purpose or scope.
+        - **Tag(s):** Assign relevant tags for categorization.
         - **Owner :** Designate a team member responsible for the milestone.
         - **Duration :** Set the expected duration for completing the milestone.
         - **Attachments :** Upload any relevant files or documentation.
-<img loading="lazy" src={require('../assets/images/milestones/2.png').default} alt="Real "  className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/test-manager/test-factory/tm-milestone.jpg').default} alt="Create New Milestone with the required name, description, tags and owner" className="doc_img"/>
 
 ### Step 3: Finalize the Milestone
 - Review all entered details for accuracy.

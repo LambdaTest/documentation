@@ -3,7 +3,7 @@ id: rca
 title: AI Native Test Failure Analysis in HyperExecute
 hide_title: false
 sidebar_label: AI Native Root Cause Analysis
-description: This documentation will help you leverage Root Cause Analysis and Error Classification features in HyperExecute to view different kinds of errors and directly land on corrective measures or fixes.
+description: "Use Root Cause Analysis and Error Classification in HyperExecute to view different kinds of errors and go straight to the corrective fix."
 keywords:
 - hyperexecute error classification
 - hyperexecute root cause analysis
@@ -29,7 +29,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/ai-powered-test-failure-analysis/"
     },
     "headline": "AI Native Test Failure Analysis in HyperExecute",
-    "description": "This documentation will help you leverage Root Cause Analysis and Error Classification features in HyperExecute to view different kinds of errors and directly land on corrective measures or fixes.",
+    "description": "Use Root Cause Analysis and Error Classification in HyperExecute to view different kinds of errors and go straight to the corrective fix.",
     "url": "https://www.testmuai.com/support/docs/ai-powered-test-failure-analysis/",
     "image": {
       "@type": "ImageObject",

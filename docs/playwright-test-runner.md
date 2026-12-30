@@ -90,7 +90,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Set Credentials (Windows)",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "set LT_USERNAME=\"YOUR_LAMBDATEST_USERNAME\"\nset LT_ACCESS_KEY=\"YOUR_LAMBDATEST_ACCESS_KEY\""
+        "text": "set LT_USERNAME=YOUR_LAMBDATEST_USERNAME\nset LT_ACCESS_KEY=YOUR_LAMBDATEST_ACCESS_KEY"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -104,7 +104,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Run Playwright Tests With the Playwright Test Runner",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "const { devices } = require('@playwright/test')\n// Playwright config to run tests on LambdaTest platform and local\nconst config = {\ntestDir: 'tests',\ntestMatch: '**/*.spec.js',\ntimeout: 60000,\nprojects: [\n// -- LambdaTest Config --\n  // name in the format: browserName:browserVersion:platform@lambdatest\n  // Browsers allowed: `Chrome`, `MicrosoftEdge`, `pw-chromium`, `pw-firefox` and `pw-webkit`\n  // Use additional configuration options provided by Playwright if required: https://playwright.dev/docs/api/class-testconfig\n    {\n      name: 'chrome:latest:MacOS Catalina@lambdatest',\n      use: {\n        viewport: { width: 1920, height: 1080 }\n      }\n    },\n    {\n      name: 'MicrosoftEdge:90:Windows 10@lambdatest',\n      use: {\n        ...devices['iPhone 12 Pro Max']\n      }\n    },\n  ]\n}\n\nmodule.exports = config"
+        "text": "const { devices } = require('@playwright/test')\n// Playwright config to run tests on LambdaTest platform and local\nconst config = {\ntestDir: 'tests',\ntestMatch: '**/*.spec.js',\ntimeout: 60000,\nprojects: [\n// -- LambdaTest Config --\n  // name in the format: browserName:browserVersion:platform@lambdatest\n  // Browsers allowed: `Chrome`, `MicrosoftEdge`, `pw-chromium`, `pw-firefox` and `pw-webkit`\n  // Use additional configuration options provided by Playwright if required: https://playwright.dev/docs/api/class-testconfig\n    {\n      name: 'chrome:latest:MacOS Ventura@lambdatest',\n      use: {\n        viewport: { width: 1920, height: 1080 }\n      }\n    },\n    {\n      name: 'MicrosoftEdge:109:MacOS Ventura@lambdatest',\n      use: {\n        ...devices['iPhone 12 Pro Max']\n      }\n    },\n  ]\n}\n\nmodule.exports = config"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -118,14 +118,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Migrate an Existing Playwright Test Suite to TestMu AI",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "const { devices } = require('@playwright/test')\n\n// Playwright config to run tests on LambdaTest platform and local\nconst config = {\n  testDir: 'tests',\n  testMatch: '**/*.spec.js',\n  timeout: 60000,\n  use: {\n    viewport: null\n  },\n  projects: [\n    // -- LambdaTest Config --\n    // name in the format: browserName:browserVersion:platform@lambdatest\n    // Browsers allowed: `Chrome`, `MicrosoftEdge`, `pw-chromium`, `pw-firefox` and `pw-webkit`\n    // Use additional configuration options provided by Playwright if required: https://playwright.dev/docs/api/class-testconfig\n    {\n      name: 'chrome:latest:MacOS Catalina@lambdatest',\n      use: {\n        viewport: { width: 1920, height: 1080 }\n      }\n    },\n    {\n      name: 'chrome:latest:Windows 10@lambdatest',\n      use: {\n        viewport: { width: 1280, height: 720 }\n      }\n    },\n    {\n      name: 'MicrosoftEdge:90:Windows 10@lambdatest',\n      use: {\n        ...devices['iPhone 12 Pro Max']\n      }\n    },\n    {\n      name: 'pw-firefox:latest:Windows 10@lambdatest',\n      use: {\n        viewport: { width: 1280, height: 720 }\n      }\n    },\n    {\n      name: 'pw-webkit:latest:Windows 10@lambdatest',\n      use: {\n        viewport: { width: 1920, height: 1080 }\n      }\n    }\n\n  ]\n}\n"
+        "text": "const { devices } = require('@playwright/test')\n\n// Playwright config to run tests on LambdaTest platform and local\nconst config = {\n  testDir: 'tests',\n  testMatch: '**/*.spec.js',\n  timeout: 60000,\n  use: {\n    viewport: null\n  },\n  projects: [\n    // -- LambdaTest Config --\n    // name in the format: browserName:browserVersion:platform@lambdatest\n    // Browsers allowed: `Chrome`, `MicrosoftEdge`, `pw-chromium`, `pw-firefox` and `pw-webkit`\n    // Use additional configuration options provided by Playwright if required: https://playwright.dev/docs/api/class-testconfig\n    {\n      name: 'chrome:latest:MacOS Ventura@lambdatest',\n      use: {\n        viewport: { width: 1920, height: 1080 }\n      }\n    },\n    {\n      name: 'chrome:latest:Windows 10@lambdatest',\n      use: {\n        viewport: { width: 1280, height: 720 }\n      }\n    },\n    {\n      name: 'MicrosoftEdge:109:MacOS Ventura@lambdatest',\n      use: {\n        ...devices['iPhone 12 Pro Max']\n      }\n    },\n    {\n      name: 'pw-firefox:latest:Windows 10@lambdatest',\n      use: {\n        viewport: { width: 1280, height: 720 }\n      }\n    },\n    {\n      name: 'pw-webkit:latest:Windows 10@lambdatest',\n      use: {\n        viewport: { width: 1920, height: 1080 }\n      }\n    }\n\n  ]\n}\n\nmodule.exports = config"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Import Test Object and Run Tests",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "const { test } = require('../lambdatest-setup')\nconst { expect } = require('@playwright/test')\n\ntest.describe('Browse LambdaTest in different search engines', () => {\n  test('Search LambdaTest on Bing', async ({ page }) => {\n    await page.goto('https://www.bing.com')\n    const element = await page.$('[aria-label=\"Enter your search term\"]')\n    await element.click()\n    await element.type('LambdaTest')\n    await element.press('Enter')\n    const title = await page.title()\n\n    console.log('Page title:: ', title)\n    // Use the expect API for assertions provided by playwright\n    expect(title).toEqual(expect.stringContaining('LambdaTest'))\n  })\n})"
+        "text": "const { test } = require('../lambdatest-setup')\nconst { expect } = require('@playwright/test')\n\ntest.describe('Browse LambdaTest in different search engines', () => {\n  test('Search LambdaTest on DuckDuckGo', async ({ page }) => {\n    await page.goto('https://duckduckgo.com')\n    const element = await page.locator(\"[name=\\\"q\\\"]\")\n    await element.click()\n    await element.type('LambdaTest')\n    await element.press('Enter')\n    const title = await page.title()\n\n    console.log('Page title:: ', title)\n    // Use the expect API for assertions provided by playwright\n    expect(title).toEqual(expect.stringContaining('LambdaTest'))\n  })\n})"
       }
     ],
     "dateModified": "2026-09-09T19:13:32+05:30"
@@ -144,7 +144,14 @@ Before you run tests, clone the sample repository and set your credentials in yo
 
 <a href="https://github.com/LambdaTest/playwright-sample/" className="github__anchor"><img loading="lazy" src={require('../assets/images/icons/github.png').default} alt="GitHub icon linking to the TestMu AI Playwright sample repository"  className="doc_img"/> View on GitHub</a>
 
-1. Clone the TestMu AI Playwright repository on your system.
+1. Clone the TestMu AI Playwright repository and open the test runner sample folder.
+
+<VerifiedTag value="Verified" />
+
+```bash
+git clone https://github.com/LambdaTest/playwright-sample.git
+cd playwright-sample/playwright-test-js
+```
 
 2. Install the npm dependencies.
 
@@ -154,6 +161,8 @@ Before you run tests, clone the sample repository and set your credentials in yo
 npm install
 ```
 
+This installs a current Playwright version, which needs Node.js 20 or newer.
+
 3. Set your TestMu AI username and access key in your environment variables. Click the **Access Key** button at the top-right of the Automation Dashboard to find both values.
 
 **Windows**
@@ -161,8 +170,8 @@ npm install
 <VerifiedTag value="Verified" />
 
 ```bash
-set LT_USERNAME="YOUR_LAMBDATEST_USERNAME"
-set LT_ACCESS_KEY="YOUR_LAMBDATEST_ACCESS_KEY"
+set LT_USERNAME=YOUR_LAMBDATEST_USERNAME
+set LT_ACCESS_KEY=YOUR_LAMBDATEST_ACCESS_KEY
 ```
 
 **macOS/Linux**
@@ -194,13 +203,13 @@ projects: [
   // Browsers allowed: `Chrome`, `MicrosoftEdge`, `pw-chromium`, `pw-firefox` and `pw-webkit`
   // Use additional configuration options provided by Playwright if required: https://playwright.dev/docs/api/class-testconfig
     {
-      name: 'chrome:latest:MacOS Catalina@lambdatest',
+      name: 'chrome:latest:MacOS Ventura@lambdatest',
       use: {
         viewport: { width: 1920, height: 1080 }
       }
     },
     {
-      name: 'MicrosoftEdge:90:Windows 10@lambdatest',
+      name: 'MicrosoftEdge:109:MacOS Ventura@lambdatest',
       use: {
         ...devices['iPhone 12 Pro Max']
       }
@@ -248,7 +257,7 @@ const config = {
     // Browsers allowed: `Chrome`, `MicrosoftEdge`, `pw-chromium`, `pw-firefox` and `pw-webkit`
     // Use additional configuration options provided by Playwright if required: https://playwright.dev/docs/api/class-testconfig
     {
-      name: 'chrome:latest:MacOS Catalina@lambdatest',
+      name: 'chrome:latest:MacOS Ventura@lambdatest',
       use: {
         viewport: { width: 1920, height: 1080 }
       }
@@ -260,7 +269,7 @@ const config = {
       }
     },
     {
-      name: 'MicrosoftEdge:90:Windows 10@lambdatest',
+      name: 'MicrosoftEdge:109:MacOS Ventura@lambdatest',
       use: {
         ...devices['iPhone 12 Pro Max']
       }
@@ -281,6 +290,8 @@ const config = {
   ]
 }
 
+
+module.exports = config
 ```
 
 3. Add your test script path in `playwright.config.js`.
@@ -294,9 +305,9 @@ const { test } = require('../lambdatest-setup')
 const { expect } = require('@playwright/test')
 
 test.describe('Browse LambdaTest in different search engines', () => {
-  test('Search LambdaTest on Bing', async ({ page }) => {
-    await page.goto('https://www.bing.com')
-    const element = await page.$('[aria-label="Enter your search term"]')
+  test('Search LambdaTest on DuckDuckGo', async ({ page }) => {
+    await page.goto('https://duckduckgo.com')
+    const element = await page.locator("[name=\"q\"]")
     await element.click()
     await element.type('LambdaTest')
     await element.press('Enter')
