@@ -97,7 +97,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
           "@type": "HowToStep",
           "position": 2,
           "name": "Step 2: Define the Loop Condition",
-          "text": "The condition editor opens in natural language mode by default, matching KaneAI's NL\u2011first authoring philosophy. You can switch to operand & operator mode at any time. Type your condition as a plain\u2011English sentence. KaneAI interprets the intent and re\u2011evaluates it at runtime. Examples: while the loading spinner is visible while the Next button is present while {{count}} is greater than 0 while {{job_status}} is not \"complete\" Build the condition explicitly using a left operand, a comparison operator, and a right operand: Enter a left operand: this can be a variable (e.g., {{activecount}}), a dataset parameter (e.g., ${maxattempts}), extracted text, or a literal value. Choose a comparison operator from the dropdown: Enter the right operand: a literal, variable, dataset parameter, or extracted value. Both operands support variables ({{varname}}), dataset parameters (${paramname}), extracted text, and literal values. Confirm the condition to open the loop body. Once confirmed, the condition remains editable until the loop begins executing. You can reopen it to adjust operators, operands, or the natural\u2011language expression.",
+          "text": "Enter a condition in Add condition. If your editor offers operand and operator mode, you can use the fields in Option B. Type your condition as a plain\u2011English sentence. KaneAI interprets the intent and re\u2011evaluates it at runtime. Examples: while the loading spinner is visible while the Next button is present while {{count}} is greater than 0 while {{job_status}} is not \"complete\" Build the condition explicitly using a left operand, a comparison operator, and a right operand: Enter a left operand: this can be a variable (e.g., {{activecount}}), a dataset parameter (e.g., ${maxattempts}), extracted text, or a literal value. Choose a comparison operator from the dropdown: Enter the right operand: a literal, variable, dataset parameter, or extracted value. Both operands support variables ({{varname}}), dataset parameters (${paramname}), extracted text, and literal values. Select the checkmark beside the condition to open the loop body. Once confirmed, the condition remains editable until the loop begins executing. You can reopen it to adjust operators, operands, or the natural\u2011language expression.",
           "url": "https://www.testmuai.com/support/docs/kaneai-while-loops/#step-2-define-the-loop-condition"
         },
         {
@@ -160,11 +160,11 @@ A While Loop can only be added through the **/** slash command menu.
 A newly inserted block starts in an empty state with no condition and no body steps.
 
 
-<img loading="lazy" src={require('../assets/images/kane-ai/features/while-loops/insert-while-loop.png').default} alt="Empty While Loop block inserted into the test flow" className="doc\_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/new-experience/while.jpg').default} alt="Empty While block with Add condition and End While disabled until the condition is submitted" className="doc_img"/>
 
 ### Step 2: Define the Loop Condition
 
-The condition editor opens in **natural language mode** by default, matching KaneAI's NL‑first authoring philosophy. You can switch to **operand & operator mode** at any time.
+In **New Experience**, enter a condition in **Add condition**. If your editor offers **operand & operator mode**, you can use the fields described in Option B.
 
 
 
@@ -205,10 +205,10 @@ Both operands support variables (`{{var_name}}`), dataset parameters (`${param_n
 
 #### Confirming the Condition
 
-Confirm the condition to open the loop body. Once confirmed, the condition remains editable until the loop begins executing. You can reopen it to adjust operators, operands, or the natural‑language expression.
+Select the checkmark beside the condition to open the loop body. Once confirmed, the condition remains editable until the loop begins executing. You can reopen it to adjust operators, operands, or the natural‑language expression.
 
 
-<img loading="lazy" src={require('../assets/images/kane-ai/features/while-loops/add-condition.png').default} alt="Toggle between natural language and operand & operator modes" className="doc\_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/test-factory/whiledraft.jpg').default} alt="Checkmark to submit the condition The Next button is visible in a While block" className="doc_img"/>
 
 ### Step 3: Add Steps Inside the Loop Body
 
@@ -453,7 +453,7 @@ Example valid forms: `{{counter}} < ${max_retries}`, `${status} == "ready"`, `{{
 **How to resolve.**
 
 1. Remove the looping phrase from the plain‑English step.
-2. Open the slash menu (`/`) and select **While Loop**.
+2. Open the slash menu (`/`) and select **Add While Loop**.
 3. Enter the loop condition in the While Loop authoring dialog.
 4. Add the per‑iteration action as a body step inside the loop.
 

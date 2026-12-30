@@ -89,21 +89,20 @@ The **Visual Comparison** step works in both web tests and app tests. This guide
 
 | | Web tests | App tests |
 |---|---|---|
-| Start from | **Author Browser Test** | **Author App Test** |
+| Start from | **Quick author** → **Browser test** | **Quick author** → **App test** |
 | Screenshot Type | **View Port** or **Full Page** | **View Port** only |
 | What is captured | The browser viewport or the full page | The full device screen, including the status bar |
 | Visual Regression settings in Advanced Configurations | Custom browsers, viewports and devices | Not used. Screenshots come from the devices the test runs on |
 | Baselines are kept per | Browser and viewport | Device |
 
-<img loading="lazy" src={require('../assets/images/kane-ai/smartui/kane-dashboard.webp').default} alt="KaneAI dashboard with Author Browser Test and Author App Test" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/test-manager/ai-test-factory/quick.jpg').default} alt="Quick author below the KaneAI Agent prompt" className="doc_img"/>
 
 ## Creating Your First Visual Test
 
 ### Initiate a Web Test
-To begin, navigate to the [KaneAI dashboard](https://www.testmuai.com/login/?redirectTo=https://kaneai.lambdatest.com/objective) and click **Author Browser Test**. In the **Author browser test** panel, you can set the **Network Configuration**, **Environment**, **Timezone**, **Chrome Options** and **Custom Headers**. Click **Author Test** to launch the test authoring environment.
+In the AI Test Factory sidebar, select **KaneAI Agent**. Select **Quick author** below the prompt. Under **Browser test**, select **Desktop**. You can set **Network Configuration**, **Environment**, **Timezone**, **Chrome Options** and **Custom Headers** before you select **Author Test**.
 
-
-<img loading="lazy" src={require('../assets/images/kane-ai/smartui/initiate-web-test.webp').default} alt="Author browser test panel with network, environment and browser settings" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/test-manager/ai-test-factory/desktop.jpg').default} alt="Desktop selected in the Quick author drawer" className="doc_img"/>
 
 ### Add a Visual Comparison Step
 Author your test by writing steps in plain language, such as `go to lambdatest`.
@@ -130,12 +129,14 @@ You can add the **Visual Comparison** step to app tests on real Android and iOS 
 
 ### Start an App Test
 
-1. On the [KaneAI dashboard](https://www.testmuai.com/login/?redirectTo=https://kaneai.lambdatest.com/objective), click **Author App Test**.
-2. Select the **Android** or **iOS** tab.
-3. Select your app from **Uploaded Apps**, or add one with **URL** or **Upload**.
-4. Select a device and click **Start Testing**.
+1. In **KaneAI Agent**, select **Quick author**.
+2. Under **App test**, select **Real Device**.
+3. Select **Android** or **iOS**.
+4. Select your app from **Uploaded Apps**, or add one with **URL** or **Upload**.
+5. Select a device.
+6. Select **Author Test**.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/smartui/app/app-author-app-test.webp').default} alt="Author app test panel with the app and device selected" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/test-manager/ai-test-factory/app.jpg').default} alt="Real Device selected under App test in Quick author" className="doc_img"/>
 
 ### Add a Visual Comparison Step
 
@@ -209,7 +210,7 @@ KaneAI opens the saved test case, with its steps, including the **Visual Compari
 
 ### Execution and Scheduling
 
-Once your test case is saved, navigate to the **Test Runs** tab to configure and launch its execution. For a complete guide on the initial setup, refer to our documentation on [Test Run Execution](/support/docs/kaneai-hyperexecute-test-run-execution/).
+Once your test case is saved, open **Test runs** under **Test Manager** to configure and launch its execution. For a complete guide on the initial setup, refer to our documentation on [Test Run Execution](/support/docs/kaneai-hyperexecute-test-run-execution/).
 
 Open the test run and click **Run on HyperExecute**. You can execute your test using one of two methods:
 
