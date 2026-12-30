@@ -243,7 +243,7 @@ If you are using the SmartUI SDK (`smartui exec`), you need to set the `ignoreTy
     };
 
     // Take a screenshot with layout comparison enabled
-    await SmartUI.Snapshot(driver, "ScreenshotName", options);
+    await SmartUISnapshot.CaptureSnapshot(driver, "ScreenshotName", options);
     ```
   </TabItem>
   <TabItem value='ruby' label='Ruby'>

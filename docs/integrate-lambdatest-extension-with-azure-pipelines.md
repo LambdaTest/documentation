@@ -327,7 +327,7 @@ jobs:
     inputs:
       scriptSource: inline
       script: >-
-        print('Hello world') // provide your python script or command to run your test scripts
+        print('Hello world') # provide your python script or command to run your test scripts
 
   - task: Lambdatest.lambda-azure-pipeline-extention.stopLambdaTunnel-task.stoptunnel@1
     displayName: LambdaTest Stop Tunnel

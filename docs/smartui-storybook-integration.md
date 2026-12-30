@@ -170,7 +170,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "name": "Custom Viewport Configuration",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JSON",
-        "text": "\n\"customViewports\": [\n  {\n    \"stories\": [\n      \"<name of the stories/components>\"\n    ]\n  },\n  {\n    \"styles\": {\n      \"width\": 322,\n      \"height\": 321\n    },\n    \"exclude\": [\n      \"/directory1\",\n      \"/directory2/subdirectory1\",\n      \"/directory2/subdirectory2\",\n      \"/directory3/subdirectory3/item1\"\n    ]\n  },\n  {\n    \"stories\": [\n      \"<name of the stories/components>\"\n    ],\n    \"styles\": {\n      \"width\": 834,\n      \"height\": 1112\n    },\n    \"waitForTimeout\": 4000\n  },\n  {\n    \"stories\": [\n      \"<name of the stories/components>\"\n    ],\n    \"waitForTimeout\": 3000\n  }\n]"
+        "text": "\"customViewports\": [\n  {\n    \"styles\": {\n      \"width\": 322,\n      \"height\": 321\n    },\n    \"exclude\": [\n      \"/directory1\",\n      \"/directory2/subdirectory1\",\n      \"/directory2/subdirectory2\",\n      \"/directory3/subdirectory3/item1\"\n    ]\n  },\n  {\n    \"stories\": [\n      \"<name of the stories/components>\"\n    ],\n    \"styles\": {\n      \"width\": 834,\n      \"height\": 1112\n    },\n    \"waitForTimeout\": 4000\n  },\n  {\n    \"stories\": [\n      \"<name of the stories/components>\"\n    ],\n    \"waitForTimeout\": 3000\n  }\n]"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -191,7 +191,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "name": "Step 5: Execute the Tests on SmartUI Cloud using CLI",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "smartui storybook https://<your_public_hosted_url> --config .smartui.json    // Captures all the stories running on local server"
+        "text": "smartui storybook https://<your_public_hosted_url> --config .smartui.json    # Captures all the stories running on the hosted URL"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -662,17 +662,12 @@ To facilitate the visualization of your UI components on various device screens,
 
 To configure custom viewports for your stories, you can update the `.smartui.json` file within your project repository.
 
-Add this block inside `storybook` in the config file. The second entry leaves out stories at one viewport size, the third is a tablet view, and the last two set their own `waitForTimeout` for the stories they name.
+Add this block inside `storybook` in the config file. The first entry leaves out stories at one viewport size, the second is a tablet view, and the last two set their own `waitForTimeout` for the stories they name.
 
 <VerifiedTag value="Verified" />
 
 ```json
 "customViewports": [
-  {
-    "stories": [
-      "<name of the stories/components>"
-    ]
-  },
   {
     "styles": {
       "width": 322,
@@ -745,7 +740,7 @@ smartui storybook ./storybook-static --config .smartui.json    # Captures all th
 <TabItem value='public-hosted' label='For Public Hosted URL'>
 
 ```bash
-smartui storybook https://<your_public_hosted_url> --config .smartui.json    // Captures all the stories running on the hosted URL
+smartui storybook https://<your_public_hosted_url> --config .smartui.json    # Captures all the stories running on the hosted URL
 ```
 
 </TabItem>

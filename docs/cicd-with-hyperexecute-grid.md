@@ -96,7 +96,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Code sample 3",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "./hyperexecute \u2013user LT_USERNAME \u2013key LT_ACCESS_KEY \u2013config path of the Hyperexecute YAML file "
+        "text": "./hyperexecute --user LT_USERNAME --key LT_ACCESS_KEY --config PATH_OF_THE_HYPEREXECUTE_YAML_FILE "
       },
       {
         "@type": "SoftwareSourceCode",
@@ -165,7 +165,7 @@ hyperexecute.exe --user LT_USERNAME --key LT_ACCESS_KEY --config PATH_OF_THE_HYP
 <VerifiedTag value="Verified" />
 
 ```
-./hyperexecute –user LT_USERNAME –key LT_ACCESS_KEY –config path of the Hyperexecute YAML file 
+./hyperexecute --user LT_USERNAME --key LT_ACCESS_KEY --config PATH_OF_THE_HYPEREXECUTE_YAML_FILE 
 ```
 
 Below are detailed instructions for CI/CD tool integrations to help you get the most out of HyperExecute.

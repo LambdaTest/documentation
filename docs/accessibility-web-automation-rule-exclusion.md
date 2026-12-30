@@ -110,10 +110,10 @@ Enable accessibility, target WCAG 2.1 AA, skip two specific rules, and skip the 
 
 ```java
 ltOptions.put("accessibility", true);
-capability.setCapability("accessibility.wcagVersion", "wcag21aa");
-capability.setCapability("accessibility.bestPractice", true);
-capability.setCapability("accessibility.excludeRules", Arrays.asList("color-contrast", "image-alt"));
-capability.setCapability("accessibility.excludeRuleCategories", "aria");
+ltOptions.put("accessibility.wcagVersion", "wcag21aa");
+ltOptions.put("accessibility.bestPractice", true);
+ltOptions.put("accessibility.excludeRules", Arrays.asList("color-contrast", "image-alt"));
+ltOptions.put("accessibility.excludeRuleCategories", "aria");
 ```
 
 </TabItem>
@@ -151,10 +151,10 @@ const capabilities = {
 
 ```javascript
 capabilities['LT:Options']['accessibility'] = true;
-capabilities['accessibility.wcagVersion'] = 'wcag21aa';
-capabilities['accessibility.bestPractice'] = true;
-capabilities['accessibility.excludeRules'] = ['color-contrast', 'image-alt'];
-capabilities['accessibility.excludeRuleCategories'] = 'aria';
+capabilities['LT:Options']['accessibility.wcagVersion'] = 'wcag21aa';
+capabilities['LT:Options']['accessibility.bestPractice'] = true;
+capabilities['LT:Options']['accessibility.excludeRules'] = ['color-contrast', 'image-alt'];
+capabilities['LT:Options']['accessibility.excludeRuleCategories'] = 'aria';
 ```
 
 </TabItem>

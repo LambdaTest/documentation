@@ -90,13 +90,6 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       },
       {
         "@type": "SoftwareSourceCode",
-        "name": "Prerequisites",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "text",
-        "text": "npm install"
-      },
-      {
-        "@type": "SoftwareSourceCode",
         "name": "Run your Playwright tests with JUnit",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Java",
@@ -155,14 +148,6 @@ cd playwright-java-junit
 ```
 
 2. A <BrandName /> Username and Access key. You can get it from your <BrandName /> Profile section. Don't have an account, <a href="https://www.testmuai.com/register/" onClick={CookieTrackingSignup}>sign up for free</a>.
-
-<VerifiedTag value="Verified" />
-
-```
-npm install
-```
-
-3. A <BrandName /> Username and Access key. You can get it from your <BrandName /> Profile section. Don't have an account, <a href="https://www.testmuai.com/register/" onClick={CookieTrackingSignup}>sign up for free</a>.
 
 <img loading="lazy" src={require('../assets/images/auth_lt.png').default} alt="Image" width="1444" height="703"  className="doc_img"/>
 

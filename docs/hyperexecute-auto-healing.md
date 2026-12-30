@@ -111,7 +111,7 @@ const capability = {
     "browserName": "Chrome",
     "LT:Options": {
         "platformName": "Windows 10",
-        # highlight-next-line
+        // highlight-next-line
         "autoHeal": true
     }
 }

@@ -285,7 +285,7 @@ public void handleLazyLoading(WebDriver driver) throws Exception {
 ```python
 from selenium import webdriver
 from selenium.webdriver.common.by import By
-from lambdatest import smartui_snapshot
+from lambdatest_selenium_driver import smartui_snapshot
 import time
 
 driver = webdriver.Chrome()

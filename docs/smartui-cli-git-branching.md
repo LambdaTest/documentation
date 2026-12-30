@@ -93,7 +93,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Go to your current project repository and run the following command",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "git init --y"
+        "text": "git init"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -149,14 +149,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "And, if you have created a project and set your Baseline branch name to master then executed the following commands",
         "codeSampleType": "code snippet",
         "programmingLanguage": "PowerShell",
-        "text": "# Your current branch name\n$ git branch\n* <Your Current Active branch>\n  <--Other branches-->\n\n// Adds a new commit to your current active branch\n$ git commit -m \"Your commit message\"\n\n// Executing the SmartUI SDK/Static CLI/Storybook tests\n$ npx smartui --config .smartui.json exec -- <Execution command>"
+        "text": "# Your current branch name\n$ git branch\n* <Your Current Active branch>\n  <--Other branches-->\n\n# Adds a new commit to your current active branch\n$ git commit -am \"Your commit message\"\n\n# Executing the SmartUI SDK/Static CLI/Storybook tests\n$ npx smartui --config .smartui.json exec -- <Execution command>"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Here is an example of the above workflow",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "$ git branch\n* master\n\n$ git commit -m \"Second Build Changes\"\n\n$ npx smartui --config .smartui.json exec -- <Execution command>"
+        "text": "$ git branch\n* master\n\n$ git commit -am \"Second Build Changes\"\n\n$ npx smartui --config .smartui.json exec -- <Execution command>"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -184,14 +184,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Here is an example of the above workflow",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "// Step 1 - Commit changes to Git\n$ git commit -am \"Changes in login Flow\"\n(git) Changes added to your branch\n\n// Step 2 - Execute SmartUI CLI to trigger Build in the SmartUI project\n$ npx smartui --config .smartui.json exec -- <Execution command>"
+        "text": "# Step 1 - Commit changes to Git\n$ git commit -am \"Changes in login Flow\"\n(git) Changes added to your branch\n\n# Step 2 - Execute SmartUI CLI to trigger Build in the SmartUI project\n$ npx smartui --config .smartui.json exec -- <Execution command>"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Here is an example of the above workflow",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "// Baseline Branch\n$ git branch\n* master\n\n// Non-Baseline branch\n$ git checkout -b develop\n* develop\n  master\n\n// Executing SmartUI Build with Non-Baseline Git branch\n$ npx smartui --config .smartui.json exec -- <Execution command>"
+        "text": "# Baseline Branch\n$ git branch\n* master\n\n# Non-Baseline branch\n$ git checkout -b develop\n* develop\n  master\n\n# Executing SmartUI Build with Non-Baseline Git branch\n$ npx smartui --config .smartui.json exec -- <Execution command>"
       }
     ],
     "dateModified": "2026-09-09T19:10:37+05:30"
@@ -398,10 +398,10 @@ $ git branch
 * <Your Current Active branch>
   <--Other branches-->
 
-// Adds a new commit to your current active branch
+# Adds a new commit to your current active branch
 $ git commit -am "Your commit message"
 
-// Executing the SmartUI SDK/Static CLI/Storybook tests
+# Executing the SmartUI SDK/Static CLI/Storybook tests
 $ npx smartui --config .smartui.json exec -- <Execution command>
 ```
 
@@ -489,11 +489,11 @@ Here is an example of the above workflow:
 <VerifiedTag value="Verified" />
 
 ```bash
-// Step 1 - Commit changes to Git
+# Step 1 - Commit changes to Git
 $ git commit -am "Changes in login Flow"
 (git) Changes added to your branch
 
-// Step 2 - Execute SmartUI CLI to trigger Build in the SmartUI project
+# Step 2 - Execute SmartUI CLI to trigger Build in the SmartUI project
 $ npx smartui --config .smartui.json exec -- <Execution command>
 ```
 
@@ -510,16 +510,16 @@ Here is an example of the above workflow:
 <VerifiedTag value="Verified" />
 
 ```bash
-// Baseline Branch
+# Baseline Branch
 $ git branch
 * master
 
-// Non-Baseline branch
+# Non-Baseline branch
 $ git checkout -b develop
 * develop
   master
 
-// Executing SmartUI Build with Non-Baseline Git branch
+# Executing SmartUI Build with Non-Baseline Git branch
 $ npx smartui --config .smartui.json exec -- <Execution command>
 ```
 

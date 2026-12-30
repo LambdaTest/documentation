@@ -96,7 +96,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Specify the Spec Files to Run",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JSON",
-        "text": "{\n  \"run_settings\": {\n    \"specs\": \"**/*.cy.js\",\n  }\n}"
+        "text": "{\n  \"run_settings\": {\n    \"specs\": \"**/*.cy.js\"\n  }\n}"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -541,7 +541,7 @@ Name your test cases and categorize your Cypress builds by build name, project n
 | Key          |  Description                                  | Type   |
 | ------------ | --------------------------------------------  | ------ |
 | build_name   | Represent the name of the build for your test | String |
-| project-name | Represents the name of your project           | String |
+| project_name | Represents the name of your project           | String |
 | tags         | Group your tests                              | String |
 
 **Example**:
@@ -552,8 +552,8 @@ Name your test cases and categorize your Cypress builds by build name, project n
 {
   "run_settings": {
     "build_name": "Cypress 10 Demo",
-    "project-name": "DemoTest",
-    "tags": "Sprint1",
+    "project_name": "DemoTest",
+    "tags": "Sprint1"
   }
 }
 ```
@@ -595,7 +595,7 @@ Record the network packets exchanged during a run so you can debug requests and 
 ```javascript title="lambdatest-config.json"
 {
   "run_settings": {
-    "network": "true",
+    "network": true
   }
 }
 ```

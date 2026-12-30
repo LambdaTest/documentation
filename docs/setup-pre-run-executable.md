@@ -108,7 +108,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Run the below capabilities to use the certificate, pre, and post run files in a test",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "\"lambda:userFiles\": [\"certificate.p12\"],\n\"prerun\": {\n        \"accessKey\": \"****\",\n        \"background\": False,\n        \"filePath\": \"<organization-id>/uploads/install_certificate.ps1\",\n        \"postAction\": {\n            \"filePath\": \"xyz/post/delete_certificate.ps1\",\n            \"url\": \"https://api.lambdatest.com/automation/api/v1/files/download\"\n        },\n        \"url\": \"<https://api.lambdatest.com/automation/api/v1/files/download>\",\n        \"user\": \"****\"\n    },"
+        "text": "\"lambda:userFiles\": [\"certificate.p12\"],\n\"prerun\": {\n        \"accessKey\": \"****\",\n        \"background\": False,\n        \"filePath\": \"<organization-id>/uploads/install_certificate.ps1\",\n        \"postAction\": {\n            \"filePath\": \"xyz/post/delete_certificate.ps1\",\n            \"url\": \"https://api.lambdatest.com/automation/api/v1/files/download\"\n        },\n        \"url\": \"https://api.lambdatest.com/automation/api/v1/files/download\",\n        \"user\": \"****\"\n    },"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -216,7 +216,7 @@ curl --request POST \
             "filePath": "xyz/post/delete_certificate.ps1",
             "url": "https://api.lambdatest.com/automation/api/v1/files/download"
         },
-        "url": "<https://api.lambdatest.com/automation/api/v1/files/download>",
+        "url": "https://api.lambdatest.com/automation/api/v1/files/download",
         "user": "****"
     },
 ```

@@ -241,6 +241,7 @@ version: 0.1
 runson: linux
 concurrency: 2
 autosplit: true
+tunnel: true
 tunnelOpts:
   global: true
 

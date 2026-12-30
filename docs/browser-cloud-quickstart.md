@@ -157,7 +157,7 @@ LT_ACCESS_KEY=your_access_key
 npm i @testmuai/browser-cloud
 ```
 
-**Requirements:** Node.js 22.12 or later. npm installs the current Puppeteer with the SDK, and that needs it.
+**Requirements:** Node.js 22.12 or later. npm installs the current `puppeteer-core` with the SDK, and that needs it.
 
 
 ## Create Your First Session

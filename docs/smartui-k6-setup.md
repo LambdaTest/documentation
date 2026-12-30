@@ -104,7 +104,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Prerequisites for running SmartUI with K6",
         "codeSampleType": "code snippet",
         "programmingLanguage": "PowerShell",
-        "text": "$env:LT_USERNAME=YOUR_USERNAME\""
+        "text": "$env:LT_USERNAME=\"YOUR_USERNAME\""
       },
       {
         "@type": "SoftwareSourceCode",
@@ -140,7 +140,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Code sample 8",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "export LT_USERNAME=\"YOUR_LAMBDATEST_USERNAME\"\nexport LT_ACCESS_KEY=\"YOUR_LAMBDATEST_ACCESS_KEY\"\nexport PROJECT_TOKEN=\"YOUR_PROJECT_TOKEN\""
+        "text": "export LT_USERNAME=\"YOUR_LAMBDATEST_USERNAME\"\nexport LT_ACCESS_KEY=\"YOUR_LAMBDATEST_ACCESS_KEY\""
       },
       {
         "@type": "SoftwareSourceCode",
@@ -154,7 +154,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Code sample 10",
         "codeSampleType": "code snippet",
         "programmingLanguage": "PowerShell",
-        "text": "$env:LT_USERNAME=\"YOUR_LAMBDATEST_USERNAME\"\n$env:LT_ACCESS_KEY=\"YOUR_LAMBDATEST_ACCESS_KEY\"\n$env:PROJECT_TOKEN=\"YOUR_PROJECT_TOKEN\""
+        "text": "$env:LT_USERNAME=\"YOUR_LAMBDATEST_USERNAME\"\n$env:LT_ACCESS_KEY=\"YOUR_LAMBDATEST_ACCESS_KEY\""
       },
       {
         "@type": "SoftwareSourceCode",
@@ -175,7 +175,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Best Practices",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "const response1 = http.get('https://example.com');\nsmartuiSnapshot(response1, \"HomePage-Header\");\n\nconst response2 = http.get('https://example.com/products');\nsmartuiSnapshot(response2, \"ProductPage-MainContent\");"
+        "text": "await page.goto('https://example.com');\nawait captureSmartUIScreenshot(page, \"HomePage-Header\");\n\nawait page.goto('https://example.com/products');\nawait captureSmartUIScreenshot(page, \"ProductPage-MainContent\");"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -430,7 +430,7 @@ Execute the test using the following command:
 K6_BROWSER_ENABLED=true k6 run k6-smartui.js
 ```
 
-  - On Windows, run `set K6_BROWSER_ENABLED=true` first, then `k6 run k6-smartui.js`.
+  - On Windows, set the variable first (`set K6_BROWSER_ENABLED=true` in CMD, `$env:K6_BROWSER_ENABLED="true"` in PowerShell), then run `k6 run k6-smartui.js`.
   - You can check the executed builds over at [<BrandName /> SmartUI](https://www.testmuai.com/login/?redirectTo=https://smartui.lambdatest.com/).
 
 ## Best Practices

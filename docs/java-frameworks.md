@@ -565,6 +565,7 @@ To run one browser only, pass its JSON text in the property:
 <VerifiedTag value="Verified" />
 
 ```bash
+# macOS, Linux or Git Bash
 mvn -Dlambdageb.capabilities='{"build": "GebFirstTest", "platform": "Windows 10", "browserName": "Chrome", "version": "latest"}' clean test
 ```
 

@@ -251,7 +251,7 @@ Or register a hosted build by URL:
 ```bash
 curl -u "<YOUR_LT_USERNAME>:<YOUR_LT_ACCESS_KEY>" \
   -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" \
-  -F "url=:https://example.com/path/to/your/app.apk" \
+  -F "url=https://example.com/path/to/your/app.apk" \
   -F "name=ProverbialApp"
 ```
 

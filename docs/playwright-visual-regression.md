@@ -174,7 +174,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Capability Configuration",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "const capabilities = {\n  browserName: 'Chrome',\n  browserVersion: 'latest',\n  platformName: 'Windows 10',\n  'LT:Options': {\n    username: process.env.LT_USERNAME,\n    accessKey: process.env.LT_ACCESS_KEY,\n    visual: true,\n    name: 'Homepage Visual Test',\n    build: 'Release 1.0',\n    'smartUIProjectName': 'MyProject',\n    'smartUI.build': 'Build-1.0'\n  }\n};"
+        "text": "const capabilities = {\n  browserName: 'Chrome',\n  browserVersion: 'latest',\n\n  'LT:Options': {\n    platform: 'Windows 10',\n    user: process.env.LT_USERNAME,\n    accessKey: process.env.LT_ACCESS_KEY,\n    visual: true,\n    name: 'Homepage Visual Test',\n    build: 'Release 1.0',\n    'smartUIProjectName': 'MyProject',\n    'smartUI.build': 'Build-1.0'\n  }\n};"
       },
       {
         "@type": "SoftwareSourceCode",

@@ -88,10 +88,10 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       },
       {
         "@type": "SoftwareSourceCode",
-        "name": "Install the required dependencies and Karma CLI globally",
+        "name": "Install the required dependencies",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "npm install -g karma-cli\nnpm install"
+        "text": "npm install"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -105,7 +105,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Step 4: Run the Test",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "ng test"
+        "text": "npm test"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -132,7 +132,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 1,
           "name": "Step 1: Clone the Sample Project",
-          "text": "Clone the TestMu AI Karma sample repository to your local machine. Install the required dependencies and Karma CLI globally:",
+          "text": "Clone the TestMu AI Karma sample repository to your local machine. Install the required dependencies:",
           "url": "https://www.testmuai.com/support/docs/karma-integration-with-testmu/#step-1-clone-the-sample-project"
         },
         {
@@ -146,7 +146,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 3,
           "name": "Step 3: Configure Your Test Capabilities",
-          "text": "Update the capabilities in the karma.conf.js file to define the browser and platform settings. Generate capabilities for your test requirements with the Capabilities Generator.",
+          "text": "Update the capabilities in the src/karma.conf.js file to define the browser and platform settings. Generate capabilities for your test requirements with the Capabilities Generator.",
           "url": "https://www.testmuai.com/support/docs/karma-integration-with-testmu/#step-3-configure-your-test-capabilities"
         },
         {
@@ -185,7 +185,7 @@ All the code used in this guide is available in the sample repository.
 Complete these steps before integrating Karma with TestMu AI.
 
 1. Create a [TestMu AI account](https://www.testmuai.com/register/?redirectTo=https://automation.lambdatest.com/build) and get your username and access key from the dashboard.
-2. Install [Node.js](https://nodejs.org/en/) 20.19 or later. Angular CLI and Karma come with `npm install`, so you need no global installs.
+2. Install [Node.js](https://nodejs.org/en/) 20.19+, 22.12+ or 24+. Angular CLI and Karma come with `npm install`, so you need no global installs.
 
 ## Step 1: Clone the Sample Project
 ---
@@ -203,7 +203,6 @@ Install the dependencies:
 <VerifiedTag value="Verified" />
 
 ```bash
-
 npm install
 ```
 

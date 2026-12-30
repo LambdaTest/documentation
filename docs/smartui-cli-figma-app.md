@@ -225,14 +225,14 @@ The workflow has two halves. First you upload your Figma frames to SmartUI as th
 
 ## Understanding the Tokens and Credentials
 
-The Figma-App workflow needs four values across its two halves. Two are used by the CLI upload, two by the Appium run.
+The Figma-App workflow needs four values across its two halves. The CLI upload uses all four, and the Appium run uses your username and access key.
 
 | Token                | Where It Is Used | Description                                                                 |
 |----------------------|------------------|-----------------------------------------------------------------------------|
 | `PROJECT_TOKEN`      | Env Variable     | Your SmartUI project token. Authenticates the **CLI upload**                 |
 | `FIGMA_TOKEN`        | Env Variable     | Your Figma **Personal Access Token** to authenticate with the Figma API      |
-| `LT_USERNAME`        | Env Variable     | Your <BrandName /> username. Used in the **Appium grid URL**                 |
-| `LT_ACCESS_KEY`      | Env Variable     | Your <BrandName /> access key. Used in the **Appium grid URL**               |
+| `LT_USERNAME`        | Env Variable     | Your <BrandName /> username. Used by the **CLI upload** and the **Appium grid URL** |
+| `LT_ACCESS_KEY`      | Env Variable     | Your <BrandName /> access key. Used by the **CLI upload** and the **Appium grid URL** |
 | `figma_file_token`   | `designs.json`   | Figma **file ID**, extracted from the Figma file URL                         |
 | `figma_ids`          | `designs.json`   | List of **frame or node IDs** you want to compare visually                   |
 
@@ -630,7 +630,7 @@ npx smartui upload-figma-app designs.json --buildName "v1.0.0"
 <Tabs className='docs__val' groupId='troubleshooting-auth'>
 <TabItem value='verify-env-vars' label='Verify Environment Variables' default>
 
-Check that `PROJECT_TOKEN` and `FIGMA_TOKEN` are set in the shell you are running from. The Appium run needs `LT_USERNAME` and `LT_ACCESS_KEY`.
+Check that `PROJECT_TOKEN`, `FIGMA_TOKEN`, `LT_USERNAME` and `LT_ACCESS_KEY` are set in the shell you are running from. The upload sends your username and access key too.
 
 ```bash
 echo $PROJECT_TOKEN

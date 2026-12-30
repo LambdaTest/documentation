@@ -116,7 +116,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Code sample 4",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n<\/TabItem>\n\n<\/Tabs>\n\n### Step 5: Configure the Test Capabilities\n\nYou can update your custom capabilities in test scripts `Makefile` file. In this sample project, we are passing platform name, platform version, device name and app url _(generated earlier)_ along with other capabilities like build name and test name via capabilities object.\n\n```python title=\"Makefile\"\ntest_Web_ios:\n\trobot --variable version:15 --variable platformName:ios --variable deviceName:\"iPhone.*\" --variable isRealMobile:true --variable visual:true --variable network:true --variable console:true --variable devicelog:true Tests/AndroidIosWeb.robot\n\ntest_Web_Android:\n\trobot --variable version:11 --variable platformName:android --variable deviceName:\"Galaxy.*\" --variable isRealMobile:true --variable visual:true --variable network:true --variable console:true --variable devicelog:true  Tests/AndroidIosWeb.robot\t"
+        "text": "test_Web_ios:\n\trobot --variable version:15 --variable platformName:ios --variable deviceName:\"iPhone.*\" --variable isRealMobile:true --variable visual:true --variable network:true --variable console:true --variable devicelog:true Tests/AndroidIosWeb.robot\n\ntest_Web_Android:\n\trobot --variable version:11 --variable platformName:android --variable deviceName:\"Galaxy.*\" --variable isRealMobile:true --variable visual:true --variable network:true --variable console:true --variable devicelog:true  Tests/AndroidIosWeb.robot\t"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -328,12 +328,12 @@ export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
   </CodeBlock>
 </div>
 </TabItem>
-<TabItem value="powershell" label="Windows" default>
+<TabItem value="powershell" label="Windows (CMD)" default>
 
   <VerifiedTag value="Verified" />
 
   <div className="lambdatest__codeblock">
-    <CodeBlock className="language-powershell">
+    <CodeBlock className="language-batch">
   {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
 set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
   </CodeBlock>
@@ -416,7 +416,7 @@ Example of connecting to Lambdatest via Robot Framework
 
 <TabItem value="android-script" label="Android" default>
 
-```python title="Android.robot"
+```robotframework title="Tests/Android.robot"
 *** Settings ***
 
 Resource  ../Resources/Common.robot
@@ -469,7 +469,7 @@ test_Web_Android:
 
 :::info
 
-- Put the generated **APP_URL** in the `app` capability.
+- Export the generated **APP_URL** as the `LT_APP_ID` environment variable. The test scripts read the app from it.
 - You can generate capabilities for your test requirements with the help of our inbuilt [**Capabilities Generator tool**](https://www.testmuai.com/capabilities-generator/).For more details, please refer to our guide on [**Desired Capabilities in Appium**](/support/docs/desired-capabilities-in-appium/).
 
 :::
@@ -493,7 +493,7 @@ pip install -r requirements.txt
 <TabItem value="ios" label="iOS" default>
 
 ```bash
-make test_iOS1
+make test_ios1
 ```
 
 </TabItem>
