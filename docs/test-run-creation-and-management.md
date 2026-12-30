@@ -104,7 +104,7 @@ You can also start a test run from **Test cases**, with the test cases you selec
 3. In the **Create Test Run** panel, enter a **Test run name**. Tags, milestones, and a description are optional.
 4. Check how many test cases will be added at the bottom of the panel, and click **Create Test Run**.
 
-<img loading="lazy" src={require('../assets/images/test-manager/test-factory/tm-case-panel.jpg').default} alt="Create Test Run with the run type set automatically and the Test run name field" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/test-manager/test-factory/create-test-run-panel.webp').default} alt="Create Test Run with the run type set automatically and the Test run name field" className="doc_img"/>
 
 The test run opens on the [Set Configurations and Assignee](#set-configurations-and-assignee) step, so you skip picking test cases again. A large selection is [added in the background](#large-test-runs-are-processed-in-the-background).
 

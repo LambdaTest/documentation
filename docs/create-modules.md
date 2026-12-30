@@ -88,7 +88,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
           "@type": "HowToStep",
           "position": 1,
           "name": "Step 1: Go to Modules page",
-          "text": "Click on Modules button in the navbar to go to the Modules listing page. Click on Create a Module. When you duplicate a module, its steps, description, and linked projects will also be duplicated.",
+          "text": "Select Modules in the AI Test Factory sidebar. If Modules is missing, open Library and select Modules under Steps. When you duplicate a module, its steps, description, and linked projects will also be duplicated.",
           "url": "https://www.testmuai.com/support/docs/create-modules/#step-1-go-to-modules-page"
         },
         {
@@ -127,10 +127,9 @@ To export test steps as a module,
 
 ### Step 1: Go to Modules page
 
-- Click on `Modules` button in the navbar to go to the [Modules listing page](https://www.testmuai.com/login/?redirectTo=https://test-manager.lambdatest.com/module).
-- Click on `Create a Module`.
+In the AI Test Factory sidebar, select **Modules**. If you don’t see it yet, open **Library** and select **Modules** under **Steps**.
 
-<img loading="lazy" src={require('../assets/images/mobile-app-testing/modules-listing-page.png').default} alt="automation-dashboard" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/test-factory/modules-list.webp').default} alt="Modules page with search and Create a Module" className="doc_img"/>
 
 :::tip
  When you duplicate a module, its steps, description, and linked projects will also be duplicated.
@@ -138,7 +137,7 @@ To export test steps as a module,
 
 ### Step 2: Create New Module
 
-- Click on the `Create a Module` button. 
+- Select **Create a Module**.
 - Define your module and outline the steps you want to include.
 
 Don't worry if you don't have all the details now; you can always edit or add them later.

@@ -87,7 +87,7 @@ Use **New experience** to open Selenium Playground, check its heading and record
 
 Check the project at the top of the page. Select **Quick author** below the prompt.
 
-<img loading="lazy" src={require('../assets/images/test-manager/ai-test-factory/quick.jpg').default} alt="Quick author below the KaneAI Agent prompt, next to Generate tests" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/test-manager/test-factory/quick-author.webp').default} alt="Quick author below the KaneAI Agent prompt, next to Generate tests" className="doc_img"/>
 
 **Step 2:** Select **New experience**. Under **Browser test**, select **Desktop**. Check the project and folder under **Save test to**.
 
