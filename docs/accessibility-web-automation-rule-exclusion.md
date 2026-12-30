@@ -109,7 +109,7 @@ Enable accessibility, target WCAG 2.1 AA, skip two specific rules, and skip the 
 <TabItem value="java" label="Selenium (Java)">
 
 ```java
-capability.setCapability("accessibility", true);
+ltOptions.put("accessibility", true);
 capability.setCapability("accessibility.wcagVersion", "wcag21aa");
 capability.setCapability("accessibility.bestPractice", true);
 capability.setCapability("accessibility.excludeRules", Arrays.asList("color-contrast", "image-alt"));
@@ -121,11 +121,13 @@ capability.setCapability("accessibility.excludeRuleCategories", "aria");
 
 ```python
 capabilities = {
-    "accessibility": True,
-    "accessibility.wcagVersion": "wcag21aa",
-    "accessibility.bestPractice": True,
-    "accessibility.excludeRules": ["color-contrast", "image-alt"],
-    "accessibility.excludeRuleCategories": "aria",
+    "LT:Options": {
+        "accessibility": True,
+        "accessibility.wcagVersion": "wcag21aa",
+        "accessibility.bestPractice": True,
+        "accessibility.excludeRules": ["color-contrast", "image-alt"],
+        "accessibility.excludeRuleCategories": "aria",
+    }
 }
 ```
 
@@ -134,11 +136,13 @@ capabilities = {
 
 ```javascript
 const capabilities = {
-  "accessibility": true,
-  "accessibility.wcagVersion": "wcag21aa",
-  "accessibility.bestPractice": true,
-  "accessibility.excludeRules": ["color-contrast", "image-alt"],
-  "accessibility.excludeRuleCategories": "aria",
+  'LT:Options': {
+    "accessibility": true,
+    "accessibility.wcagVersion": "wcag21aa",
+    "accessibility.bestPractice": true,
+    "accessibility.excludeRules": ["color-contrast", "image-alt"],
+    "accessibility.excludeRuleCategories": "aria",
+  },
 };
 ```
 
@@ -146,7 +150,7 @@ const capabilities = {
 <TabItem value="playwright" label="Playwright">
 
 ```javascript
-capabilities['accessibility'] = true;
+capabilities['LT:Options']['accessibility'] = true;
 capabilities['accessibility.wcagVersion'] = 'wcag21aa';
 capabilities['accessibility.bestPractice'] = true;
 capabilities['accessibility.excludeRules'] = ['color-contrast', 'image-alt'];
@@ -156,7 +160,7 @@ capabilities['accessibility.excludeRuleCategories'] = 'aria';
 </TabItem>
 </Tabs>
 
-A comma-separated string is accepted wherever an array is, which is convenient in configuration files and CI variables:
+Put these keys inside `LT:Options`. A comma-separated string is accepted wherever an array is, which is convenient in configuration files and CI variables:
 
 ```json
 "accessibility.excludeRules": "color-contrast,image-alt",

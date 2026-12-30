@@ -89,7 +89,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "To execute the HyperExecute CLI binary, run the following command",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "hyperexecute.exe \u2013user LT_USERNAME \u2013key LT_ACCESS_KEY \u2013config path of the Hyperexecute YAML file "
+        "text": "hyperexecute.exe --user LT_USERNAME --key LT_ACCESS_KEY --config PATH_OF_THE_HYPEREXECUTE_YAML_FILE "
       },
       {
         "@type": "SoftwareSourceCode",
@@ -103,7 +103,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "The cicd-pipeline-skill package includes",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "cicd-pipeline-skill/\n\u251c\u2500\u2500 SKILL.md\n\u2514\u2500\u2500 reference/\n    \u251c\u2500\u2500 playbook.md\n    \u2514\u2500\u2500 advanced-patterns.md"
+        "text": "cicd-pipeline-skill/\n├── SKILL.md\n└── reference/\n    └── playbook.md\n"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -157,7 +157,7 @@ To execute the HyperExecute CLI binary, run the following command:
 <VerifiedTag value="Verified" />
 
 ```
-hyperexecute.exe –user LT_USERNAME –key LT_ACCESS_KEY –config path of the Hyperexecute YAML file 
+hyperexecute.exe --user LT_USERNAME --key LT_ACCESS_KEY --config PATH_OF_THE_HYPEREXECUTE_YAML_FILE 
 ```
 
 - **For Mac/Linux**
@@ -239,8 +239,7 @@ The cicd-pipeline-skill package includes:
 cicd-pipeline-skill/
 ├── SKILL.md
 └── reference/
-    ├── playbook.md
-    └── advanced-patterns.md
+    └── playbook.md
 ```
 
 It provides structured guidance for:

@@ -93,7 +93,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Here's a sample API request using cURL",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "curl -X POST \"YOUR_API_ENDPOINT\" \\\n  -H \"Content-Type: multipart/form-data\" \\\n  -F \"projectToken=123456#1234abcd-****-****-****-************\" \\\n  -F \"pathToFiles[]=path/to/document1.pdf\" \\\n  -F \"pathToFiles[]=path/to/document2.pdf\" \\\n  -F \"buildName=Release-v2.1\""
+        "text": "curl -X POST \"YOUR_API_ENDPOINT\" \\\n  -H \"Content-Type: multipart/form-data\" \\\n  -F \"projectToken=123456#1234abcd-****-****-****-************\" \\\n  -F \"pathToFiles[]=@path/to/document1.pdf\" \\\n  -F \"pathToFiles[]=path/to/document2.pdf\" \\\n  -F \"buildName=Release-v2.1\""
       },
       {
         "@type": "SoftwareSourceCode",
@@ -165,7 +165,7 @@ Here's a sample API request using cURL:
 curl -X POST "YOUR_API_ENDPOINT" \
   -H "Content-Type: multipart/form-data" \
   -F "projectToken=123456#1234abcd-****-****-****-************" \
-  -F "pathToFiles[]=path/to/document1.pdf" \
+  -F "pathToFiles[]=@path/to/document1.pdf" \
   -F "pathToFiles[]=path/to/document2.pdf" \
   -F "buildName=Release-v2.1"
 ```

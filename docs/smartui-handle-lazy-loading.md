@@ -100,14 +100,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Java (Selenium) Example",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Java",
-        "text": "\npublic void handleLazyLoading(WebDriver driver) throws InterruptedException {\n    driver.get(\"https://example.com\");\n\n    JavascriptExecutor js = (JavascriptExecutor) driver;\n\n    // Get total page height\n    Long totalHeight = (Long) js.executeScript(\"return document.body.scrollHeight\");\n    Long viewportHeight = (Long) js.executeScript(\"return window.innerHeight\");\n\n    int scrollStep = 500;\n    long currentPosition = 0;\n\n    // Scroll through the page\n    while (currentPosition < totalHeight) {\n        js.executeScript(\"window.scrollTo(0, \" + currentPosition + \")\");\n        Thread.sleep(1000); // Wait for lazy content\n\n        currentPosition += scrollStep;\n\n        // Recalculate height for infinite scroll\n        Long newHeight = (Long) js.executeScript(\"return document.body.scrollHeight\");\n        if (newHeight > totalHeight) {\n            totalHeight = newHeight;\n        }\n    }\n\n    // Scroll back to top\n    js.executeScript(\"window.scrollTo(0, 0)\");\n    Thread.sleep(2000);\n\n    // Take snapshot\n    SmartUISnapshot.smartuiSnapshot(driver, \"Lazy Loaded Page\");\n}"
+        "text": "\npublic void handleLazyLoading(WebDriver driver) throws Exception {\n    driver.get(\"https://example.com\");\n\n    JavascriptExecutor js = (JavascriptExecutor) driver;\n\n    // Get total page height\n    Long totalHeight = (Long) js.executeScript(\"return document.body.scrollHeight\");\n    Long viewportHeight = (Long) js.executeScript(\"return window.innerHeight\");\n\n    int scrollStep = 500;\n    long currentPosition = 0;\n\n    // Scroll through the page\n    while (currentPosition < totalHeight) {\n        js.executeScript(\"window.scrollTo(0, \" + currentPosition + \")\");\n        Thread.sleep(1000); // Wait for lazy content\n\n        currentPosition += scrollStep;\n\n        // Recalculate height for infinite scroll\n        Long newHeight = (Long) js.executeScript(\"return document.body.scrollHeight\");\n        if (newHeight > totalHeight) {\n            totalHeight = newHeight;\n        }\n    }\n\n    // Scroll back to top\n    js.executeScript(\"window.scrollTo(0, 0)\");\n    Thread.sleep(2000);\n\n    // Take snapshot\n    SmartUISnapshot.smartuiSnapshot(driver, \"Lazy Loaded Page\");\n}"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Python (Selenium) Example",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Python",
-        "text": "from selenium import webdriver\nfrom selenium.webdriver.common.by import By\nfrom lambdatest import smartui_snapshot\nimport time\n\ndriver = webdriver.Chrome()\ndriver.get(\"https://example.com\")\n\ndef scroll_to_load_lazy_content(driver):\n    # Get total page height\n    total_height = driver.execute_script(\"return document.body.scrollHeight\")\n    viewport_height = driver.execute_script(\"return window.innerHeight\")\n\n    scroll_step = 500\n    current_position = 0\n\n    # Scroll through the page\n    while current_position < total_height:\n        driver.execute_script(f\"window.scrollTo(0, {current_position})\")\n        time.sleep(1)  # Wait for lazy content\n\n        current_position += scroll_step\n\n        # Recalculate height for infinite scroll\n        new_height = driver.execute_script(\"return document.body.scrollHeight\")\n        if new_height > total_height:\n            total_height = new_height\n\n    # Scroll back to top\n    driver.execute_script(\"window.scrollTo(0, 0)\")\n    time.sleep(2)\n\n# Scroll to load all lazy content\nscroll_to_load_lazy_content(driver)\n\n# Take snapshot\nsmartui_snapshot(driver, \"Lazy Loaded Page\")"
+        "text": "from selenium import webdriver\nfrom selenium.webdriver.common.by import By\nfrom lambdatest_selenium_driver import smartui_snapshot\nimport time\n\ndriver = webdriver.Chrome()\ndriver.get(\"https://example.com\")\n\ndef scroll_to_load_lazy_content(driver):\n    # Get total page height\n    total_height = driver.execute_script(\"return document.body.scrollHeight\")\n    viewport_height = driver.execute_script(\"return window.innerHeight\")\n\n    scroll_step = 500\n    current_position = 0\n\n    # Scroll through the page\n    while current_position < total_height:\n        driver.execute_script(f\"window.scrollTo(0, {current_position})\")\n        time.sleep(1)  # Wait for lazy content\n\n        current_position += scroll_step\n\n        # Recalculate height for infinite scroll\n        new_height = driver.execute_script(\"return document.body.scrollHeight\")\n        if new_height > total_height:\n            total_height = new_height\n\n    # Scroll back to top\n    driver.execute_script(\"window.scrollTo(0, 0)\")\n    time.sleep(2)\n\n# Scroll to load all lazy content\nscroll_to_load_lazy_content(driver)\n\n# Take snapshot\nsmartui_snapshot(driver, \"Lazy Loaded Page\")"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -243,7 +243,7 @@ const { smartuiSnapshot } = require('@lambdatest/selenium-driver');
 
 ```java
 
-public void handleLazyLoading(WebDriver driver) throws InterruptedException {
+public void handleLazyLoading(WebDriver driver) throws Exception {
     driver.get("https://example.com");
 
     JavascriptExecutor js = (JavascriptExecutor) driver;
@@ -450,7 +450,7 @@ await smartuiSnapshot(driver, "Lazy Loaded Images");
 **Issue: Test Takes Too Long**
 
 **Solutions:**
-1. Reduce scroll step size but increase scroll speed
+1. Increase the scroll step size and shorten the wait between steps
 2. Only scroll to areas that matter for your test
 3. Use `waitForTimeout` instead of scrolling when possible
 

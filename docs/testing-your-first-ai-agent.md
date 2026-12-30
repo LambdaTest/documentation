@@ -178,5 +178,5 @@ If you are testing a voice bot, the platform generates audio for each test case 
 
 - See how to [connect a chat agent over its API](/support/docs/chat-agent-api-integration/) for the API URL and authentication used in step 6.
 - See the [chat agent guide](/support/docs/chat-agent/) for red teaming, custom metrics, Data Validation, and scheduled runs.
-- See how to [test agents from the terminal](/support/docs/agent-testing-cli/) with the A2A CLI.
+- See how to [test agents from the terminal](/support/docs/agent-testing-cli/) with the Agent Testing CLI.
 - To test another agent type, see [voice agents](/support/docs/voice-agent/), [phone agents](/support/docs/phone-agent/), [IVR agents](/support/docs/ivr-agent/), [video agents](/support/docs/video-agent/), or the [image analyzer](/support/docs/image-analyzer/).

@@ -78,7 +78,9 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
     "dateModified": "2026-07-15T17:08:19+05:30"
   }) }}
 />
-This document outlines how you can leverage the features like mark as bug, changing IP geolocation, in-depth device logs and network logs etc to ease your Real Time App testing process.
+You can test an app on ChromeOS online, without owning a Chromebook. Open **Real Time** > **Virtual Mobile** under **App Testing**, select **ChromeOS**, upload your app and click **Start**. During the session you can take screenshots, record, log bugs, change the IP location, throttle the network and read device, network and app logs.
+
+Testing a website instead? See [ChromeOS web browser testing](/support/docs/chrome-os-web-browser-testing/).
 
 To test a website instead, see [ChromeOS Web Browser Testing](/support/docs/chrome-os-web-browser-testing/). For an overview of all ChromeOS options, see [ChromeOS (Chromebook) Testing](/support/docs/chrome-os-testing/).
 

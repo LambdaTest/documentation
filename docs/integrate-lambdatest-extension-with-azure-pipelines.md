@@ -94,7 +94,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "To setup your azure pipeline using TestMu AI Azure Pipeline Extension, you can refer to the below example",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "resources:\n  repositories:\n  - repository: self\n    type: git\n    ref: refs/heads/main\njobs:\n- job: Job_1\n  displayName: Agent job 1\n  pool:\n    vmImage: windows-2019\n  steps:\n  - checkout: self\n    clean: true\n    fetchTags: false\n  - task: Lambdatest.lambda-azure-pipeline-extention.configuration-task.configuration@1\n    displayName: LambdaTest configuration setup\n    inputs:\n      connection: 'connect endpoint'  // provide your connection name\n      isTunnelActivate: true\n      isAppAutomate: false // set true if you want to run your app automate test scripts\n\n  - task: PythonScript@0\n    displayName: Run a Python script\n    inputs:\n      scriptSource: inline\n      script: >-\n        print('Hello world') // provide your python script or command to run your test scripts\n\n  - task: Lambdatest.lambda-azure-pipeline-extention.stopLambdaTunnel-task.stoptunnel@1\n    displayName: LambdaTest Stop Tunnel\n  - task: Lambdatest.lambda-azure-pipeline-extention.showResults-task.LambdatestResults@1\n    displayName: Lambdatest Results\n..."
+        "text": "resources:\n  repositories:\n  - repository: self\n    type: git\n    ref: refs/heads/main\njobs:\n- job: Job_1\n  displayName: Agent job 1\n  pool:\n    vmImage: windows-latest\n  steps:\n  - checkout: self\n    clean: true\n    fetchTags: false\n  - task: Lambdatest.lambda-azure-pipeline-extention.configuration-task.configuration@1\n    displayName: LambdaTest configuration setup\n    inputs:\n      connection: 'connect endpoint' # provide your connection name\n      isTunnelActivate: true\n      isAppAutomate: false # set true if you want to run your app automate test scripts\n\n  - task: PythonScript@0\n    displayName: Run a Python script\n    inputs:\n      scriptSource: inline\n      script: >-\n        print('Hello world') # provide your python script or command to run your test scripts\n\n  - task: Lambdatest.lambda-azure-pipeline-extention.stopLambdaTunnel-task.stoptunnel@1\n    displayName: LambdaTest Stop Tunnel\n  - task: Lambdatest.lambda-azure-pipeline-extention.showResults-task.LambdatestResults@1\n    displayName: Lambdatest Results\n..."
       }
     ],
     "dateModified": "2026-06-02T12:20:54+05:30"
@@ -129,7 +129,9 @@ Azure Pipelines, by Microsoft, is a feature of Azure DevOps. It helps to automat
 *   Azure DevOps (Azure Pipelines) account
 *   <BrandName /> account credentials.
     1.  <BrandName /> Username
-    2.  <BrandName /> Access KeyYou can fetch your account credentials on <BrandName /> from your [profile section](https://www.testmuai.com/login/?redirectTo=https://accounts.lambdatest.com/details/profile).
+    2.  <BrandName /> Access Key
+
+    You can fetch your account credentials on <BrandName /> from your [profile section](https://www.testmuai.com/login/?redirectTo=https://accounts.lambdatest.com/details/profile).
 
 ## How To Install TestMu AI Extension
 
@@ -171,7 +173,7 @@ Follow the below steps to install TestMu AI Extension from Azure DevOps marketpl
 
 <img loading="lazy" src={require('../assets/images/uploads/Step-2.webp').default} alt="azure pipeline" width="768" height="345" className="doc_img"/>
 
-**Step 5:** Switch to Class Editor from the footer.
+**Step 5:** Switch to the Classic Editor from the footer.
 
 <img loading="lazy" src={require('../assets/images/uploads/Step-3.webp').default} alt="azure pipeline" width="768" height="345" className="doc_img"/>
 
@@ -308,7 +310,7 @@ jobs:
 - job: Job_1
   displayName: Agent job 1
   pool:
-    vmImage: windows-2019
+    vmImage: windows-latest
   steps:
   - checkout: self
     clean: true
@@ -316,9 +318,9 @@ jobs:
   - task: Lambdatest.lambda-azure-pipeline-extention.configuration-task.configuration@1
     displayName: LambdaTest configuration setup
     inputs:
-      connection: 'connect endpoint'  // provide your connection name
+      connection: 'connect endpoint' # provide your connection name
       isTunnelActivate: true
-      isAppAutomate: false // set true if you want to run your app automate test scripts
+      isAppAutomate: false # set true if you want to run your app automate test scripts
 
   - task: PythonScript@0
     displayName: Run a Python script
@@ -336,7 +338,7 @@ jobs:
 Also you may use the YAMl assistant to add your tasks in the pipeline YAML file
 <img loading="lazy" src={require('../assets/images/azure-devops-integration/assistant.png').default} alt="azure pipeline" width="768" height="345" className="doc_img"/>
 
-Click on the ```show assistant``` button and search for lambdatest extension tasks and add them in you pipeline YAML.
+Click on the ```show assistant``` button and search for the LambdaTest extension tasks and add them to your pipeline YAML.
 <img loading="lazy" src={require('../assets/images/azure-devops-integration/assistantSearch.png').default} alt="azure pipeline" width="768" height="345" className="doc_img"/>
 
 * * *

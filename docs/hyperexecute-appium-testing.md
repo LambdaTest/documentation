@@ -132,7 +132,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "The appium-skill package includes",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "appium-skill/\n\u251c\u2500\u2500 SKILL.md\n\u2514\u2500\u2500 reference/\n    \u251c\u2500\u2500 playbook.md\n    \u2514\u2500\u2500 advanced-patterns.md"
+        "text": "appium-skill/\n├── SKILL.md\n└── reference/\n    ├── cloud-integration.md\n    ├── hybrid-apps.md\n    ├── ios-specific.md\n    ├── javascript-patterns.md\n    ├── playbook.md\n    └── python-patterns.md"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -159,7 +159,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 1,
           "name": "Step 1: Upload your Application",
-          "text": "Upload your iOS application (.ipa file) or android application (.apk file) to the TestMu AI servers using our REST API. You need to provide your Username and AccessKey in the format Username:AccessKey in the cURL command for authentication. Make sure to add the path of the appFile in the cURL request. Here is an example cURL request to upload your app using our REST API: {`curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" --location --request POST 'https://manual-api.lambdatest.com/app/upload/realDevice' --form 'name=\"AndroidApp\"' --form 'appFile=@\"\"' `} {`curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESS_KEY()}\" -X POST \"https://manual-api.lambdatest.com/app/upload/realDevice\" -F \"appFile=@\"\"\" `} {`curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESS_KEY()}\" \\\\ --location --request POST 'https://manual-api.lambdatest.com/app/upload/realDevice' \\\\ --form 'name=\"Android_App\"' \\\\ --form 'url=\"https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_android.apk\"'`} {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" --location --request POST \"https://manual-api.lambdatest.com/app/upload/realDevice\" --header \"Content-Type: application/x-www-form-urlencoded\" --data-urlencode \"url=:https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbialandroid.apk\" --data-urlencode \"name=Proverbial_App\"} Response of above cURL will be a JSON object containing the App URL of the format - `lt://APP123456789123456789`...",
+          "text": "Upload your iOS application (.ipa file) or android application (.apk file) to the TestMu AI servers using our REST API. You need to provide your Username and AccessKey in the format Username:AccessKey in the cURL command for authentication. Make sure to add the path of the appFile in the cURL request. Here is an example cURL request to upload your app using our REST API: {`curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" --location --request POST 'https://manual-api.lambdatest.com/app/upload/realDevice' --form 'name=\"AndroidApp\"' --form 'appFile=@\"\"' `} {`curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESS_KEY()}\" -X POST \"https://manual-api.lambdatest.com/app/upload/realDevice\" -F \"appFile=@\" `} {`curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESS_KEY()}\" \\\\ --location --request POST 'https://manual-api.lambdatest.com/app/upload/realDevice' \\\\ --form 'name=\"Android_App\"' \\\\ --form 'url=\"https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_android.apk\"'`} {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" --location --request POST \"https://manual-api.lambdatest.com/app/upload/realDevice\" --header \"Content-Type: application/x-www-form-urlencoded\" --data-urlencode \"url=https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbialandroid.apk\" --data-urlencode \"name=Proverbial_App\"} Response of above cURL will be a JSON object containing the App URL of the format - `lt://APP123456789123456789`...",
           "url": "https://www.testmuai.com/support/docs/hyperexecute-appium-testing/#step-1-upload-your-application"
         },
         {
@@ -194,7 +194,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
     }
   ]) }}
 />
-This page outlines how to execute your Appium tests on HyperExecute using TestNG with YAML 0.2
+Appium tests written with TestNG run on HyperExecute with a YAML 0.2 file and one CLI command. You upload the app, add its ID to your test, list the devices in the XML file, and start the job.
 > HyperExecute uses [YAML 0.2](/support/docs/hyperexecute-yaml-version0.2/) to perform the tests using Appium.
 
 ## Prerequisites
@@ -248,8 +248,8 @@ export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-powershell">
-  {`set LT_USERNAME="${ YOUR_LAMBDATEST_USERNAME()}"
-set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
+  {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
+set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
   </CodeBlock>
 </div>
 
@@ -284,7 +284,7 @@ Upload your <b>_iOS_</b> application (.ipa file) or <b>_android_</b> application
 
 <div className="lambdatest__codeblock">
 <CodeBlock className="language-powershell">
-{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "appFile=@"<RELATIVE_PATH_OF_YOUR_APP>""
+{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "appFile=@<RELATIVE_PATH_OF_YOUR_APP>"
 `}
 </CodeBlock>
 </div>
@@ -316,7 +316,7 @@ Upload your <b>_iOS_</b> application (.ipa file) or <b>_android_</b> application
 
 <div className="lambdatest__codeblock">
 <CodeBlock className="language-powershell">
-{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" --location --request POST "https://manual-api.lambdatest.com/app/upload/realDevice" --header "Content-Type: application/x-www-form-urlencoded" --data-urlencode "url=:https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_android.apk" --data-urlencode "name=Proverbial_App"`}
+{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" --location --request POST "https://manual-api.lambdatest.com/app/upload/realDevice" --header "Content-Type: application/x-www-form-urlencoded" --data-urlencode "url=https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_android.apk" --data-urlencode "name=Proverbial_App"`}
 </CodeBlock>
 </div>
 </TabItem>
@@ -420,7 +420,7 @@ To configure SmartUI with HyperExecute, you need to simply add a capability in y
 
 <VerifiedTag value="Verified" />
 
-```bash java
+```json
 "smartUI.project": "<YOUR_SMARTUI_PROJECT_NAME>"
 ```
 
@@ -476,7 +476,7 @@ Sample Capabilities for both android and iOS are mentioned below -
 
 Every test run on the HyperExecute has a unique *jobId* associated with it. Each *jobId* can in turn constitute single (or multiple) *groupId*(s). You can visit [HyperExecute automation dashboard](https://www.testmuai.com/login/?redirectTo=https://automation.lambdatest.com/hyperexecute/) for checking the status of the test execution.
 
-The snapshot below shows how to navigate to the respective *testID* for viewing the Selenium logs:
+The snapshot below shows how to navigate to the respective *testID* for viewing the Appium logs:
 
 <img loading="lazy" src={require('../assets/images/hyperexecute/frameworks/appium/hyperexecute-appium.png').default} alt="automation-dashboard"  width="1920" height="868" className="doc_img"/>
 
@@ -495,8 +495,12 @@ The appium-skill package includes:
 appium-skill/
 ├── SKILL.md
 └── reference/
+    ├── cloud-integration.md
+    ├── hybrid-apps.md
+    ├── ios-specific.md
+    ├── javascript-patterns.md
     ├── playbook.md
-    └── advanced-patterns.md
+    └── python-patterns.md
 ```
 
 It provides structured guidance for:

@@ -100,7 +100,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Run your Playwright tests with JUnit",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Java",
-        "text": "import com.google.gson.JsonObject;\nimport com.tngtech.JUnit.junit.dataprovider.DataProvider;\n\npublic class LTCapability {\n  @DataProvider\n  public static Object[] getDefaultTestCapability() {\n    JsonObject capabilities1 = new JsonObject();\n    JsonObject ltOptions1 = new JsonObject();\n\n    String user = System.getenv(\"LT_USERNAME\");\n    String accessKey = System.getenv(\"LT_ACCESS_KEY\");\n\n    capabilities1.addProperty(\"browserName\", \"Chrome\"); // Browsers allowed: `Chrome`, `MicrosoftEdge`, `pw-chromium`, `pw-firefox` and `pw-webkit`\n    capabilities1.addProperty(\"browserVersion\", \"latest\");\n    ltOptions1.addProperty(\"platform\", \"Windows 10\");\n    ltOptions1.addProperty(\"name\", \"Playwright Test\");\n    ltOptions1.addProperty(\"build\", \"Playwright Testing using Junit\");\n    ltOptions1.addProperty(\"user\", user);\n    ltOptions1.addProperty(\"accessKey\", accessKey);\n    capabilities1.add(\"LT:Options\", ltOptions1);\n\n\n    JsonObject capabilities2 = new JsonObject();\n    JsonObject ltOptions2 = new JsonObject();\n    capabilities2.addProperty(\"browserName\", \"MicrosoftEdge\"); // Browsers allowed: `Chrome`, `MicrosoftEdge`, `pw-chromium`, `pw-firefox` and `pw-webkit`\n    capabilities2.addProperty(\"browserVersion\", \"latest\");\n    ltOptions2.addProperty(\"platform\", \"Windows 10\");\n    ltOptions2.addProperty(\"name\", \"Playwright Test\");\n    ltOptions2.addProperty(\"build\", \"Playwright Testing using Junit\");\n    ltOptions2.addProperty(\"user\", user);\n    ltOptions2.addProperty(\"accessKey\", accessKey);\n    capabilities2.add(\"LT:Options\", ltOptions2);\n    return new Object[]{\n      capabilities1,capabilities2\n    };\n  }\n}"
+        "text": "import com.google.gson.JsonObject;\nimport com.tngtech.java.junit.dataprovider.DataProvider;\n\npublic class LTCapability {\n  @DataProvider\n  public static Object[] getDefaultTestCapability() {\n    JsonObject capabilities1 = new JsonObject();\n    JsonObject ltOptions1 = new JsonObject();\n\n    String user = System.getenv(\"LT_USERNAME\");\n    String accessKey = System.getenv(\"LT_ACCESS_KEY\");\n\n    capabilities1.addProperty(\"browserName\", \"Chrome\"); // Browsers allowed: `Chrome`, `MicrosoftEdge`, `pw-chromium`, `pw-firefox` and `pw-webkit`\n    capabilities1.addProperty(\"browserVersion\", \"latest\");\n    ltOptions1.addProperty(\"platform\", \"Windows 10\");\n    ltOptions1.addProperty(\"name\", \"Playwright Test\");\n    ltOptions1.addProperty(\"build\", \"Playwright Testing using Junit\");\n    ltOptions1.addProperty(\"user\", user);\n    ltOptions1.addProperty(\"accessKey\", accessKey);\n    capabilities1.add(\"LT:Options\", ltOptions1);\n\n\n    JsonObject capabilities2 = new JsonObject();\n    JsonObject ltOptions2 = new JsonObject();\n    capabilities2.addProperty(\"browserName\", \"MicrosoftEdge\"); // Browsers allowed: `Chrome`, `MicrosoftEdge`, `pw-chromium`, `pw-firefox` and `pw-webkit`\n    capabilities2.addProperty(\"browserVersion\", \"latest\");\n    ltOptions2.addProperty(\"platform\", \"Windows 10\");\n    ltOptions2.addProperty(\"name\", \"Playwright Test\");\n    ltOptions2.addProperty(\"build\", \"Playwright Testing using Junit\");\n    ltOptions2.addProperty(\"user\", user);\n    ltOptions2.addProperty(\"accessKey\", accessKey);\n    capabilities2.add(\"LT:Options\", ltOptions2);\n    return new Object[]{\n      capabilities1,capabilities2\n    };\n  }\n}"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -114,7 +114,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "The junit-5-skill package includes",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "junit-5-skill/\n\u251c\u2500\u2500 SKILL.md\n\u2514\u2500\u2500 reference/\n    \u251c\u2500\u2500 playbook.md\n    \u2514\u2500\u2500 advanced-patterns.md"
+        "text": "junit-5-skill/\n├── SKILL.md\n└── reference/\n    ├── playbook.md\n    └── advanced-patterns.md"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -154,7 +154,7 @@ cd playwright-sample
 cd playwright-java-junit
 ```
 
-2. Install the npm dependencies.
+2. A <BrandName /> Username and Access key. You can get it from your <BrandName /> Profile section. Don't have an account, <a href="https://www.testmuai.com/register/" onClick={CookieTrackingSignup}>sign up for free</a>.
 
 <VerifiedTag value="Verified" />
 
@@ -169,13 +169,13 @@ npm install
 ## Run your Playwright tests with JUnit
 ---
 
-Navigate to the `LTCapability.JUnit` file and provide your <BrandName /> Username and Access key.
+Open `src/test/java/LTCapability.java`. It reads your <BrandName /> Username and Access Key from the `LT_USERNAME` and `LT_ACCESS_KEY` environment variables, and holds the browsers to test.
 
 <VerifiedTag value="Verified" />
 
 ```java
 import com.google.gson.JsonObject;
-import com.tngtech.JUnit.junit.dataprovider.DataProvider;
+import com.tngtech.java.junit.dataprovider.DataProvider;
 
 public class LTCapability {
   @DataProvider

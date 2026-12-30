@@ -95,7 +95,7 @@ import { CookieTrackingSignup } from '@site/src/component/CookieTracking';
         "name": "Install the Python dependencies",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "pip install -r requirements.txt"
+        "text": "pip install playwright"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -143,12 +143,12 @@ cd playwright-sample
 cd playwright-python
 ```
 
-4. Install the Python dependencies from the sample directory:
+4. Install the Playwright package. The sample has no `requirements.txt`:
 
 <VerifiedTag value="Verified" />
 
 ```bash
-pip install -r requirements.txt
+pip install playwright
 ```
 
 ## Set Your Credentials
@@ -230,7 +230,7 @@ capabilities = {
     'LT:Options': {
         'platform': 'Windows 10',
         'build': 'Playwright Python Build',
-        'name': 'Playwright Python Test',
+        'name': 'Playwright Test',
         'user': os.getenv('LT_USERNAME'),
         'accessKey': os.getenv('LT_ACCESS_KEY'),
         'network': True,
@@ -249,11 +249,12 @@ def run(playwright):
 
     lt_cdp_url = 'wss://cdp.lambdatest.com/playwright?capabilities=' + urllib.parse.quote(
         json.dumps(capabilities))
-    browser = playwright.chromium.connect(lt_cdp_url)
+    browser = playwright.chromium.connect(lt_cdp_url, timeout=120000)
     page = browser.new_page()
     try:
-        page.goto("https://www.bing.com/")
-        page.fill("[aria-label='Enter your search term'] > input", 'LambdaTest')
+        page.goto("https://duckduckgo.com")
+        page.fill("[name='q']", "LambdaTest")
+        page.wait_for_timeout(1000)
         page.keyboard.press("Enter")
         page.wait_for_timeout(1000)
 
@@ -293,7 +294,7 @@ python playwright_sample.py
 ## View Your Results
 ***
 
-Your test results, including video, network logs, and command-by-command execution, appear on the [TestMu AI Web Automation Dashboard](https://www.testmuai.com/login/?redirectTo=https://automation.lambdatest.com/build). A green status confirms the test passed.
+Your test results, including video and command-by-command execution (and network logs, if you set `network` to `true`), appear on the [TestMu AI Web Automation Dashboard](https://www.testmuai.com/login/?redirectTo=https://automation.lambdatest.com/build). A green status confirms the test passed.
 
 ## Related Playwright Guides
 ***

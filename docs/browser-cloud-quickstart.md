@@ -120,10 +120,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 # Launch Your First Browser Session
 ***
 
-This guide walks you through setting up your <BrandName /> account, creating
-your first browser session on <BrandName /> Browser Cloud, and driving it using
-TypeScript/Puppeteer. In just a few minutes, you'll be programmatically
-controlling a cloud browser.
+To run your first <BrandName /> Browser Cloud session, set your username and access key, install the `@testmuai/browser-cloud` package, and run a short TypeScript script that opens a page with Puppeteer.
 
 
 ## Prerequisites
@@ -160,7 +157,7 @@ LT_ACCESS_KEY=your_access_key
 npm i @testmuai/browser-cloud
 ```
 
-**Requirements:** Node.js 16+ (Node 18+ required if using the Playwright adapter)
+**Requirements:** Node.js 22.12 or later. npm installs the current Puppeteer with the SDK, and that needs it.
 
 
 ## Create Your First Session
@@ -217,7 +214,7 @@ main().catch(console.error);
   <TabItem value="playwright" label="Playwright">
 
 :::note
-Playwright requires **Node.js 18+**.
+Playwright requires **Node.js 20 or later**.
 :::
 
 ```typescript

@@ -93,7 +93,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
         "codeRepository": "https://github.com/LambdaTest/smartui-storybook-sample",
-        "text": "git clone https://github.com/LambdaTest/smartui-storybook-sample.git"
+        "text": "git clone https://github.com/LambdaTest/smartui-storybook-sample.git\ncd smartui-storybook-sample"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -128,7 +128,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "name": "Step 3: Configure your Project Token",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "set PROJECT_TOKEN=\"123456#1234abcd-****-****-****-************\""
+        "text": "set PROJECT_TOKEN=123456#1234abcd-****-****-****-************"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -170,21 +170,21 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "name": "Custom Viewport Configuration",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JSON",
-        "text": "{\n...\n...\n\"customViewports\": [\n      {\n        \"stories\": [\n          \"<name of the stories/components>\"\n        ],\n      {\n        \"styles\": {\n            \"width\": 322,\n            \"height\": 321\n          },\n        \"exclude\": [ // Example: Excluding stories for a specific viewport\n          \"/directory1\",\n          \"/directory2/subdirectory1\",\n          \"/directory2/subdirectory2\",\n          \"/directory3/subdirectory3/item1\",\n        ]\n      },\n      },\n      {\n        \"stories\": [\n          \"<name of the stories/components>\"\n        ],\n        \"styles\": {\n          \"width\": 834, //Tablet view\n          \"height\": 1112\n        },\n        \"waitForTimeout\": 4000 //Story-level waitForTimeout (Applied to all the combinations of the mentioned stories)\n      }\n      {\n        \"stories\": [\n          \"<name of the stories/components>\"\n        ],\n        \"waitForTimeout\": 3000 //Story-level waitForTimeout (Applied to all the combinations of the mentioned stories)\n        }\n      }\n      // Additional custom viewport configurations can be added here\n]\n...\n...\n}"
+        "text": "\n\"customViewports\": [\n  {\n    \"stories\": [\n      \"<name of the stories/components>\"\n    ]\n  },\n  {\n    \"styles\": {\n      \"width\": 322,\n      \"height\": 321\n    },\n    \"exclude\": [\n      \"/directory1\",\n      \"/directory2/subdirectory1\",\n      \"/directory2/subdirectory2\",\n      \"/directory3/subdirectory3/item1\"\n    ]\n  },\n  {\n    \"stories\": [\n      \"<name of the stories/components>\"\n    ],\n    \"styles\": {\n      \"width\": 834,\n      \"height\": 1112\n    },\n    \"waitForTimeout\": 4000\n  },\n  {\n    \"stories\": [\n      \"<name of the stories/components>\"\n    ],\n    \"waitForTimeout\": 3000\n  }\n]"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Step 5: Execute the Tests on SmartUI Cloud using CLI",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "npm run storybook                                                 // Starts your local StoryBook server\nsmartui storybook http://localhost:6006 --config .smartui.json    // Captures all the stories running on local server"
+        "text": "npm run storybook    # starts your local Storybook server\nsmartui storybook http://localhost:6006 --config .smartui.json    # Captures all the stories running on local server"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Step 5: Execute the Tests on SmartUI Cloud using CLI",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "npm run build-storybook                                           // Creates a Static Build Folder of StoryBook Stories\nsmartui storybook ./storybook-static --config .smartui.json       // Captures all the stories added in the static build folder"
+        "text": "npm run build-storybook    # creates a static build folder of your stories\nsmartui storybook ./storybook-static --config .smartui.json    # Captures all the stories added in the static build folder"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -198,7 +198,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "name": "Code sample 16",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "steps:\n  - name: Running SmartUI StoryBook Tests\n    run: |\n      npm i\n      npm install @lambdatest/smartui-storybook -g\n      npm run build-storybook\n      smartui storybook ./storybook-static --config .smartui.json"
+        "text": "steps:\n  - name: Running SmartUI StoryBook Tests\n    run: |\n      npm i\n      npm install @lambdatest/smartui-storybook -g\n      npm run build-storybook\n      smartui storybook ./storybook-static --config .smartui.json\n    env:\n      PROJECT_TOKEN: ${{ secrets.PROJECT_TOKEN }}"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -219,7 +219,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "name": "Solutions",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JSON",
-        "text": "   {\n     \"storybook\": {\n       \"waitForTimeout\": 3000  // Increase if play functions need more time\n     }\n   }"
+        "text": "   {\n     \"storybook\": {\n       \"waitForTimeout\": 3000\n     }\n   }"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -332,6 +332,7 @@ Please try our **StoryBook SmartUI** GitHub sample repository for trying an exam
 
 ```bash
 git clone https://github.com/LambdaTest/smartui-storybook-sample.git
+cd smartui-storybook-sample
 ```
 
 :::
@@ -365,13 +366,15 @@ module.exports = {
 
 #### Storybook v9+ Play Function Support
 
-SmartUI supports Storybook's `play` function (available in Storybook v9+) for interactive component testing. The `play` function allows you to interact with components before capturing screenshots.
+On Storybook v9 and later, SmartUI supports the `play` function for interactive component testing. The `play` function allows you to interact with components before capturing screenshots.
 
 **Example with Play Function:**
 
 <VerifiedTag value="Verified" />
 
 ```js title="Button.stories.js"
+import { expect, userEvent, within } from 'storybook/test';
+import { Button } from './Button';
 
 export default {
   title: 'Components/Button',
@@ -471,7 +474,7 @@ export PROJECT_TOKEN="123456#1234abcd-****-****-****-************"
 <TabItem value='Windows' label='Windows - CMD'>
 
 ```bash
-set PROJECT_TOKEN="123456#1234abcd-****-****-****-************"
+set PROJECT_TOKEN=123456#1234abcd-****-****-****-************
 ```
 
 </TabItem>
@@ -530,8 +533,8 @@ export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
 <div className="lambdatest__codeblock">
   <CodeBlock className="language-bash">
-  {`set LT_USERNAME="${ YOUR_LAMBDATEST_USERNAME()}"
-set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
+  {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
+set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
   </CodeBlock>
 </div>
 
@@ -568,14 +571,14 @@ Once, the configuration file will be created, you will be seeing the default con
 
 <VerifiedTag value="Verified" />
 
-```json title="/smartUi-storybook-project/smartui.json"
+```json title="/smartUi-storybook-project/.smartui.json"
 {
   "storybook": {
     "browsers": [
       "chrome",
       "firefox",
       "safari",
-      "edge",
+      "edge"
       // Add more browser configuration here
     ],
     "viewports": [
@@ -587,6 +590,8 @@ Once, the configuration file will be created, you will be seeing the default con
   }
 }
 ```
+
+The notes after `//` explain each value. Delete them before you use the file, because the CLI reads plain JSON.
 
 #### SmartUI StoryBook Config Options
 
@@ -628,7 +633,7 @@ For capturing the stories in **full page** without limiting the height to the vi
 
 ```json
 "viewports": [
-  [1920],  // Only mention the width of the viewport
+  [1920],
   [1440]
 ]
 ```
@@ -657,52 +662,47 @@ To facilitate the visualization of your UI components on various device screens,
 
 To configure custom viewports for your stories, you can update the `.smartui.json` file within your project repository.
 
+Add this block inside `storybook` in the config file. The second entry leaves out stories at one viewport size, the third is a tablet view, and the last two set their own `waitForTimeout` for the stories they name.
+
 <VerifiedTag value="Verified" />
 
 ```json
-{
-...
-...
 "customViewports": [
-      {
-        "stories": [
-          "<name of the stories/components>"
-        ],
-      {
-        "styles": {
-            "width": 322,
-            "height": 321
-          },
-        "exclude": [ // Example: Excluding stories for a specific viewport
-          "/directory1",
-          "/directory2/subdirectory1",
-          "/directory2/subdirectory2",
-          "/directory3/subdirectory3/item1",
-        ]
-      },
-      },
-      {
-        "stories": [
-          "<name of the stories/components>"
-        ],
-        "styles": {
-          "width": 834, //Tablet view
-          "height": 1112
-        },
-        "waitForTimeout": 4000 //Story-level waitForTimeout (Applied to all the combinations of the mentioned stories)
-      }
-      {
-        "stories": [
-          "<name of the stories/components>"
-        ],
-        "waitForTimeout": 3000 //Story-level waitForTimeout (Applied to all the combinations of the mentioned stories)
-        }
-      }
-      // Additional custom viewport configurations can be added here
+  {
+    "stories": [
+      "<name of the stories/components>"
+    ]
+  },
+  {
+    "styles": {
+      "width": 322,
+      "height": 321
+    },
+    "exclude": [
+      "/directory1",
+      "/directory2/subdirectory1",
+      "/directory2/subdirectory2",
+      "/directory3/subdirectory3/item1"
+    ]
+  },
+  {
+    "stories": [
+      "<name of the stories/components>"
+    ],
+    "styles": {
+      "width": 834,
+      "height": 1112
+    },
+    "waitForTimeout": 4000
+  },
+  {
+    "stories": [
+      "<name of the stories/components>"
+    ],
+    "waitForTimeout": 3000
+  }
 ]
-...
-...
-}
+
 ```
 
 :::info
@@ -721,7 +721,7 @@ When you pass a Storybook URL (CLI version `1.2.0` and later), a custom viewport
 
 ### **Step 5:** Execute the Tests on SmartUI Cloud using CLI
 
-You can now execute your `StoryBook` components for `Visual Regression Testing` using the following options:.
+You can now execute your `StoryBook` components for `Visual Regression Testing` using the following options:
 
 <VerifiedTag value="Verified" />
 
@@ -729,16 +729,16 @@ You can now execute your `StoryBook` components for `Visual Regression Testing` 
 <TabItem value='locally-hosted' label='For Locally Hosted Server' default>
 
 ```bash
-npm run storybook                                                 // Starts your local StoryBook server
-smartui storybook http://localhost:6006 --config .smartui.json    // Captures all the stories running on local server
+npm run storybook    # starts your local Storybook server
+smartui storybook http://localhost:6006 --config .smartui.json    # Captures all the stories running on local server
 ```
 
 </TabItem>
 <TabItem value='static-build-or-ci' label='For Static Build'>
 
 ```bash
-npm run build-storybook                                           // Creates a Static Build Folder of StoryBook Stories
-smartui storybook ./storybook-static --config .smartui.json       // Captures all the stories added in the static build folder
+npm run build-storybook    # creates a static build folder of your stories
+smartui storybook ./storybook-static --config .smartui.json    # Captures all the stories added in the static build folder
 ```
 
 </TabItem>
@@ -762,7 +762,7 @@ From CLI version `1.2.0`, when you pass a Storybook URL the CLI reads the story 
 
 :::note For Continuous Integration (CI)
 
-If you are using the Continuous Integration (CI) pipeline for your application and want to integrate `SmartUI StoryBook` execution then the following are the steps needs to be added to your `.yaml` file. To fail the job when SmartUI finds visual changes, and to handle each exit code, see [CI Gating and Exit Codes](/support/docs/smartui-storybook-ci-gating/).
+If you are using the Continuous Integration (CI) pipeline for your application and want to integrate `SmartUI StoryBook` execution add these steps to your `.yaml` file and save `PROJECT_TOKEN` as a secret in your CI tool. To fail the job when SmartUI finds visual changes, and to handle each exit code, see [CI Gating and Exit Codes](/support/docs/smartui-storybook-ci-gating/).
 
 <VerifiedTag value="Verified" />
 
@@ -777,6 +777,8 @@ steps:
       npm install @lambdatest/smartui-storybook -g
       npm run build-storybook
       smartui storybook ./storybook-static --config .smartui.json
+    env:
+      PROJECT_TOKEN: ${{ secrets.PROJECT_TOKEN }}
 ```
 
 </TabItem>
@@ -885,7 +887,7 @@ Increase Wait Timeout
 ```json
    {
      "storybook": {
-       "waitForTimeout": 3000  // Increase if play functions need more time
+       "waitForTimeout": 3000
      }
    }
    ```
@@ -968,7 +970,7 @@ If you encounter issues not covered here:
       </a>
     </li>
     <li className='breadcrumbs__item breadcrumbs__item--active'>
-      <span className='breadcrumbs__link'> SmartUI with Cypress  </span>
+      <span className='breadcrumbs__link'> SmartUI with Storybook  </span>
     </li>
   </ul>
 </nav>

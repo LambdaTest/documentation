@@ -109,7 +109,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "name": "The playwright-skill package includes",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "playwright-skill/\n\u251c\u2500\u2500 SKILL.md\n\u2514\u2500\u2500 reference/\n    \u251c\u2500\u2500 playbook.md\n    \u2514\u2500\u2500 advanced-patterns.md"
+        "text": "playwright-skill/\n├── SKILL.md\n├── reference/\n│   ├── api-mocking-visual.md\n│   ├── cloud-integration.md\n│   ├── csharp-patterns.md\n│   ├── debugging-flaky.md\n│   ├── java-patterns.md\n│   ├── mobile-testing.md\n│   ├── page-object-model.md\n│   ├── playbook.md\n│   └── python-patterns.md\n├── scripts/\n│   ├── scaffold-project.sh\n│   └── validate-config.py\n└── templates/\n    ├── lambdatest-setup.ts\n    └── playwright.config.ts"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -208,7 +208,7 @@ You can use your own project to configure and test it. For demo purposes, we are
 
 :::tip Sample repo
 
-Download or Clone the code sample for the JUnit from the <BrandName /> GitHub repository to run the tests on the HyperExecute.
+Download or clone the Playwright Python code sample from the <BrandName /> GitHub repository to run the tests on HyperExecute.
 
 <a href="https://github.com/LambdaTest/hyperexecute-playwright-python-sample.git" className="github__anchor"><img loading="lazy" src={require('../assets/images/icons/github.png').default} alt="Image" className="doc_img"/> View on GitHub</a>
 
@@ -269,8 +269,8 @@ export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-powershell">
-  {`set LT_USERNAME="${ YOUR_LAMBDATEST_USERNAME()}"
-set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
+  {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
+set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
   </CodeBlock>
 </div>
 
@@ -287,7 +287,7 @@ In this sample YAML file, we have mentioned:
 - **Timeouts** for executing your project
 - **Mode of execution** is [Autosplit](/support/docs/hyperexecute-auto-split-strategy/). You can also opt for [Matrix](/support/docs/hyperexecute-matrix-multiplexing-strategy/) or [Hybrid](/support/docs/hyperexecute-hybrid-strategy/) mode.
 - **Pre and Post** commands
-- **Reports and Artefacts** that will be generated after the completion of tests
+
 - and other necessary YAML Parameters
 
 <VerifiedTag value="Verified" />
@@ -374,6 +374,8 @@ HyperExecute also facilitates the provision to download the [Artifacts](/support
 
 ## 2. Testing Using Gitpod
 
+> Gitpod Classic closed for pay-as-you-go accounts on 15 October 2025, and its successor is [Ona](https://ona.com/stories/gitpod-classic-payg-sunset). If the button does not open a workspace for you, run the tests from your local system instead.
+
 You can also use the Gitpod platform to execute our sample repository. It will fetch all the sample codebases and trigger the CLI to execute the tests.
 
 Follow the below steps to run Test using Gitpod:
@@ -430,9 +432,22 @@ The playwright-skill package includes:
 ```
 playwright-skill/
 ├── SKILL.md
-└── reference/
-    ├── playbook.md
-    └── advanced-patterns.md
+├── reference/
+│   ├── api-mocking-visual.md
+│   ├── cloud-integration.md
+│   ├── csharp-patterns.md
+│   ├── debugging-flaky.md
+│   ├── java-patterns.md
+│   ├── mobile-testing.md
+│   ├── page-object-model.md
+│   ├── playbook.md
+│   └── python-patterns.md
+├── scripts/
+│   ├── scaffold-project.sh
+│   └── validate-config.py
+└── templates/
+    ├── lambdatest-setup.ts
+    └── playwright.config.ts
 ```
 
 It provides structured guidance for:

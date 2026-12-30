@@ -184,10 +184,8 @@ All the code used in this guide is available in the sample repository.
 ---
 Complete these steps before integrating Karma with TestMu AI.
 
-1. Create a [TestMu AI account](https://www.testmuai.com/register/?redirectTo=https://accounts.lambdatest.com/dashboard) and get your username and access key from the dashboard.
-2. Install **NodeJS** and **npm** from [nodejs.org](https://nodejs.org/en/).
-3. Install the latest version of **JavaScript**.
-4. Install [Angular CLI](https://cli.angular.io/): `npm install -g @angular/cli`
+1. Create a [TestMu AI account](https://www.testmuai.com/register/?redirectTo=https://automation.lambdatest.com/build) and get your username and access key from the dashboard.
+2. Install [Node.js](https://nodejs.org/en/) 20.19 or later. Angular CLI and Karma come with `npm install`, so you need no global installs.
 
 ## Step 1: Clone the Sample Project
 ---
@@ -200,12 +198,12 @@ git clone https://github.com/LambdaTest/angular-karma-sample
 cd angular-karma-sample
 ```
 
-Install the required dependencies and Karma CLI globally:
+Install the dependencies:
 
 <VerifiedTag value="Verified" />
 
 ```bash
-npm install -g karma-cli
+
 npm install
 ```
 
@@ -234,8 +232,8 @@ export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-powershell">
-  {`set LT_USERNAME="${ YOUR_LAMBDATEST_USERNAME()}"
-set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
+  {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
+set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
   </CodeBlock>
 </div>
 
@@ -244,24 +242,28 @@ set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
 ## Step 3: Configure Your Test Capabilities
 ---
-Update the capabilities in the `karma.conf.js` file to define the browser and platform settings.
+Set the browser and platform in `customLaunchers` in `src/karma.conf.js`:
 
 <VerifiedTag value="Verified" />
 
 ``` js
 customLaunchers: {
-        chrome: {
-            base: 'WebDriver',
-            config: webdriverConfig,
-            browserName: 'chrome',
-            platform: 'windows 10',
-            version: '71.0',
-            name: 'Karma With Heartbeat',
-            user: process.env.LT_USERNAME,
-            accessKey: process.env.LT_ACCESS_KEY,
-            pseudoActivityInterval: 5000 // 5000 ms heartbeat
-        }
-    }
+  chrome: {
+    base: 'WebDriver',
+    config: { hostname: 'hub.lambdatest.com', port: 80 },
+    browserName: 'chrome',
+    platform: 'Windows 11',
+    version: 'latest',
+    build: 'Angular Karma Sample',
+    name: 'Angular Karma Sample',
+    tunnel: true,
+    tunnelName,
+    video: true, // capture video for your test
+    user,
+    accessKey: key,
+    pseudoActivityInterval: 15000 // heartbeat so the session is not closed as idle
+  }
+}
 ```
 
 :::tip
@@ -275,16 +277,10 @@ Execute the test using the following command.
 <VerifiedTag value="Verified" />
 
 ```bash
-karma start karma.conf.js
+npm test
 ```
 
-**Parallel tests:**
-
-<VerifiedTag value="Verified" />
-
-```bash
-ng test
-```
+This builds the tests, starts a TestMu AI tunnel, runs the tests in Chrome on Windows 11 and stops the tunnel. The tunnel lets the cloud browser reach the Karma server on your machine.
 
 ## Step 5: View Your Results
 ---
@@ -292,9 +288,9 @@ After running the test, view your results on the [TestMu AI Automation Dashboard
 
 The dashboard provides:
 - Video recordings of each test session
-- Screenshots captured at each step
-- Console logs from the browser
-- Network logs for debugging
+- Screenshots of each command, if you set the `visual` capability to `true` (it is off by default)
+- Console logs from the browser, if you set the `console` capability to `true`
+- Network logs for debugging, if you set the `network` capability to `true`
 - Detailed command logs
 
 ## Run Karma Tests Using Agent Skills

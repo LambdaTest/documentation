@@ -171,7 +171,7 @@ Click the **Schedule Scan** button to launch the 4-step wizard. This process app
 
 ### Step 2: Scan Type Configuration (Dynamic)
 
-Depending on the selected platform, you’ll either see Visual UI configuration or Accessibility configuration. You may use “Default“ settings or for more information follow the details provided:
+Depending on the selected platform, you’ll see the Visual UI, Accessibility or Performance configuration. You may use “Default” settings or for more information follow the details provided:
 
 * [Starting a Visual Scan](/support/docs/web-scanner-visual-scan)
 * [Starting an Accessibility Scan](/support/docs/web-scanner-accessibility-scan)

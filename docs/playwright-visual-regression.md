@@ -96,7 +96,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Windows",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "set LT_USERNAME=\"YOUR_USERNAME\" \nset LT_ACCESS_KEY=\"YOUR ACCESS KEY\""
+        "text": "set LT_USERNAME=YOUR_USERNAME \nset LT_ACCESS_KEY=YOUR ACCESS KEY"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -111,7 +111,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
         "codeRepository": "https://github.com/LambdaTest/playwright-sample",
-        "text": "git clone https://github.com/LambdaTest/playwright-sample"
+        "text": "git clone https://github.com/LambdaTest/playwright-sample\ncd playwright-sample"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -160,21 +160,21 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Fetching Screenshot Status and Results using WebHook",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JSON",
-        "text": "screenshotStatus response:  {\n  screenshotsData: [\n    {\n      screenshotName: '<Your Screenshot Name>',\n      screenshotURL: '<Link to the screenshot captured>',\n      screenshotStatus: 'Approved', // current status of the screenshot\n      approvedBy: 'system', // Approver details\n      misMatchPercentage: 31.8, // percentage mismatch of the screenshot\n      threshold: 5000, // Threshold set for the screenshot\n      browserName: 'chrome', // Browser used for capturing the screenshot\n      resolution: '1920x1080' // Resolution of the screenshot\n    },\n    \n  buildId: '<Your Build ID>',\n  projectName: '<Your Project Name>'\n}"
+        "text": "screenshotStatus response:  {\n  screenshotsData: [\n    {\n      screenshotName: '<Your Screenshot Name>',\n      screenshotURL: '<Link to the screenshot captured>',\n      screenshotStatus: 'Approved', // current status of the screenshot\n      approvedBy: 'system', // Approver details\n      misMatchPercentage: 31.8, // percentage mismatch of the screenshot\n      threshold: 5000, // Threshold set for the screenshot\n      browserName: 'chrome', // Browser used for capturing the screenshot\n      resolution: '1920x1080' // Resolution of the screenshot\n    }\n  ],\n  buildId: '<Your Build ID>',\n  projectName: '<Your Project Name>'\n}"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "To add this integration, you can add the following capability",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "const capabilities: {\n  ...\n   \"smartUIProjectName\": \"<projectName>\"\n   \"github\": {\n    \"url\": \"https://api.github.com/repos/OWNER/REPO/statuses/commitId\"\n   }\n  ...\n}"
+        "text": "const capabilities = {\n  ...\n   \"smartUIProjectName\": \"<projectName>\",\n   \"github\": {\n    \"url\": \"https://api.github.com/repos/OWNER/REPO/statuses/commitId\"\n   }\n  ...\n}"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Capability Configuration",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "const capabilities = {\n  browserName: 'Chrome',\n  browserVersion: 'latest',\n  platformName: 'Windows 10',\n  'LT:Options': {\n    username: process.env.LT_USERNAME,\n    accessKey: process.env.LT_ACCESS_KEY,\n    visual: true,\n    name: 'Homepage Visual Test',\n    build: 'Release 1.0',\n    'smartUI.project': 'MyProject',\n    'smartUI.build': 'Build-1.0'\n  }\n};"
+        "text": "const capabilities = {\n  browserName: 'Chrome',\n  browserVersion: 'latest',\n  platformName: 'Windows 10',\n  'LT:Options': {\n    username: process.env.LT_USERNAME,\n    accessKey: process.env.LT_ACCESS_KEY,\n    visual: true,\n    name: 'Homepage Visual Test',\n    build: 'Release 1.0',\n    'smartUIProjectName': 'MyProject',\n    'smartUI.build': 'Build-1.0'\n  }\n};"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -230,7 +230,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Use ignoreDOM for dynamic content",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "   'smartUI.options': {\n     'ignoreDOM': {\n       'id': ['timestamp', 'user-id']\n     }\n   }"
+        "text": "   await page.evaluate((_) => {}, `lambdatest_action: ${JSON.stringify({\n     action: 'smartui.takeScreenshot',\n     arguments: { screenshotName: 'Homepage', ignoreDOM: { id: ['timestamp', 'user-id'] } }\n   })}`);"
       }
     ],
     "dateModified": "2026-09-09T19:10:37+05:30"
@@ -265,7 +265,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 />
 
 ---
-This documentation will act as your step-by-step guide in to perform Playwright test with SmartUI.
+This guide adds SmartUI screenshots to a Playwright test with capabilities and hooks. If you prefer the CLI and a config file, use the [SmartUI Playwright SDK](/support/docs/smartui-playwright-sdk/).
 - Basic understanding of Playwright is required.
 - Go to [SmartUI](https://www.testmuai.com/login/?redirectTo=https://smartui.lambdatest.com/) and login along with your credentials.
 - Copy `LT_USERNAME` and `LT_ACCESS_KEY` credentials from `Access Key` button on the top right of the dashboard.
@@ -283,8 +283,8 @@ export LT_ACCESS_KEY="YOUR ACCESS KEY"
 <TabItem value="Windows" label="Windows" default>
 
 ```bash
-set LT_USERNAME="YOUR_USERNAME" 
-set LT_ACCESS_KEY="YOUR ACCESS KEY"
+set LT_USERNAME=YOUR_USERNAME 
+set LT_ACCESS_KEY=YOUR ACCESS KEY
 ```
 </TabItem>
 <TabItem value="PowerShell" label="PowerShell">
@@ -321,6 +321,7 @@ Once you have created a SmartUI Project, you can generate screenshots by running
 
 ```bash 
 git clone https://github.com/LambdaTest/playwright-sample
+cd playwright-sample
 ```
 
 2. Install the node modules using the command
@@ -330,6 +331,8 @@ git clone https://github.com/LambdaTest/playwright-sample
 ```bash
 npm i
 ```
+
+This installs a current Playwright version, which needs Node.js 20 or newer.
 
 3. Set up the <BrandName /> credentials by using the commands below in the terminal.The account details are available on your [<BrandName /> Profile](https://www.testmuai.com/login/?redirectTo=https://accounts.lambdatest.com/details/profile) page.
    
@@ -379,6 +382,7 @@ const { expect } = require('@playwright/test');
       'network': true,
       'video': true,
       'console': true,
+      'visual': true, // Required for SmartUI
       "smartUIProjectName": "<projectName>" //Add the required SmartUI Project name
     }
   }
@@ -389,19 +393,19 @@ const { expect } = require('@playwright/test');
 
   const page = await browser.newPage()
 
-  await page.goto('https://www.bing.com')
+  await page.goto('https://duckduckgo.com')
   // Add the following command in order to take screenshot in SmartUI 
  await page.evaluate((_) => {},
 `lambdatest_action: ${JSON.stringify({ action: "smartui.takeScreenshot", arguments: { fullPage: true, screenshotName: "<Your Screenshot Name>" } })}`); // Add a relevant screenshot name here
 
-  const element = await page.$('[aria-label="Enter your search term"]')
+  const element = await page.locator("[name=\"q\"]")
   await element.click()
   await element.type('LambdaTest')
   await element.press('Enter')
   const title = await page.title()
 
   try {
-    expect(title).toEqual('LambdaTest - Search')
+    expect(title).toEqual('LambdaTest at DuckDuckGo')
     // Mark the test as completed or failed
     await page.evaluate(_ => {}, `lambdatest_action: ${JSON.stringify({ action: 'setTestStatus', arguments: { status: 'passed', remark: 'Title matched' } })}`)
   } catch {
@@ -454,8 +458,8 @@ screenshotStatus response:  {
       threshold: 5000, // Threshold set for the screenshot
       browserName: 'chrome', // Browser used for capturing the screenshot
       resolution: '1920x1080' // Resolution of the screenshot
-    },
-    
+    }
+  ],
   buildId: '<Your Build ID>',
   projectName: '<Your Project Name>'
 }
@@ -494,9 +498,9 @@ To add this integration, you can add the following capability:
 <VerifiedTag value="Verified" />
 
 ```bash
-const capabilities: {
+const capabilities = {
   ...
-   "smartUIProjectName": "<projectName>"
+   "smartUIProjectName": "<projectName>",
    "github": {
     "url": "https://api.github.com/repos/OWNER/REPO/statuses/commitId"
    }
@@ -533,14 +537,15 @@ For additional information about Playwright framework please explore the documen
 const capabilities = {
   browserName: 'Chrome',
   browserVersion: 'latest',
-  platformName: 'Windows 10',
+
   'LT:Options': {
-    username: process.env.LT_USERNAME,
+    platform: 'Windows 10',
+    user: process.env.LT_USERNAME,
     accessKey: process.env.LT_ACCESS_KEY,
     visual: true,
     name: 'Homepage Visual Test',
     build: 'Release 1.0',
-    'smartUI.project': 'MyProject',
+    'smartUIProjectName': 'MyProject',
     'smartUI.build': 'Build-1.0'
   }
 };
@@ -725,13 +730,12 @@ await page.waitForLoadState('networkidle');
 **Solutions**:
 1. Review threshold settings in project settings
 
-2. Use `ignoreDOM` for dynamic content:
+2. Use `ignoreDOM` for dynamic content, in the arguments of the screenshot call:
    ```javascript
-   'smartUI.options': {
-     'ignoreDOM': {
-       'id': ['timestamp', 'user-id']
-     }
-   }
+   await page.evaluate((_) => {}, `lambdatest_action: ${JSON.stringify({
+     action: 'smartui.takeScreenshot',
+     arguments: { screenshotName: 'Homepage', ignoreDOM: { id: ['timestamp', 'user-id'] } }
+   })}`);
    ```
 
 3. Check baseline is correct and up-to-date

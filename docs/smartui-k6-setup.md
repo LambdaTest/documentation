@@ -97,7 +97,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Prerequisites for running SmartUI with K6",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "set LT_USERNAME=YOUR_USERNAME\""
+        "text": "set LT_USERNAME=YOUR_USERNAME"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -147,7 +147,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Code sample 9",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "set LT_USERNAME=\"YOUR_LAMBDATEST_USERNAME\"\nset LT_ACCESS_KEY=\"YOUR_LAMBDATEST_ACCESS_KEY\"\nset PROJECT_TOKEN=\"YOUR_PROJECT_TOKEN\""
+        "text": "set LT_USERNAME=YOUR_LAMBDATEST_USERNAME\nset LT_ACCESS_KEY=YOUR_LAMBDATEST_ACCESS_KEY\n"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -291,7 +291,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 
 import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 
-This documentation will act as your step-by-step guide in to perform K6 test with SmartUI.
+This guide runs a K6 browser test that takes SmartUI screenshots. You create a SmartUI project, set its name in the K6 capabilities, and run the script.
 
 ## Prerequisites for running SmartUI with K6
 
@@ -312,14 +312,14 @@ export LT_USERNAME="YOUR_USERNAME"
 <TabItem value='Windows' label='Windows - CMD'>
 
 ```bash
-set LT_USERNAME=YOUR_USERNAME"
+set LT_USERNAME=YOUR_USERNAME
 ```
 
 </TabItem>
 <TabItem value='PowerShell' label='PowerShell'>
 
 ```powershell
-$env:LT_USERNAME=YOUR_USERNAME"
+$env:LT_USERNAME="YOUR_USERNAME"
 ```
 
 </TabItem>
@@ -353,36 +353,9 @@ git clone https://github.com/LambdaTest/smartui-k6-sample
 cd smartui-k6-sample
 ```
 
-2. Install the required dependencies:
+2. Install **k6 v0.44 or v0.45** from the [k6 releases page](https://github.com/grafana/k6/releases). The sample imports `chromium` from `k6/experimental/browser`, and k6 v0.46 removed that import. The latest version from a package manager cannot run the sample.
 
-<VerifiedTag value="Verified" />
-
-```bash
-npm install @lambdatest/smartui-cli @lambdatest/k6-driver
-```
-
-3. Install k6 by referring to the installation guide `https://k6.io/docs/get-started/installation/`:
-
-<VerifiedTag value="Verified" />
-
-<Tabs className='docs__val' groupId='language'>
-<TabItem value='MacOS' label='MacOS' default>
-
-```bash
-brew install k6
-```
-</TabItem>
-
-<TabItem value='Windows-1' label='Windows' default>
-
-```bash
-winget install k6
-```
-
-</TabItem>
-</Tabs>
-
-4. Set up the <BrandName /> credentials by using the commands below in the terminal. The account details are available on your [<BrandName /> Profile](https://www.testmuai.com/login/?redirectTo=https://accounts.lambdatest.com/details/profile) page.
+3. Set up the <BrandName /> credentials by using the commands below in the terminal. The account details are available on your [<BrandName /> Profile](https://www.testmuai.com/login/?redirectTo=https://accounts.lambdatest.com/details/profile) page.
 
 <VerifiedTag value="Verified" />
 
@@ -392,16 +365,15 @@ winget install k6
 ```bash
 export LT_USERNAME="YOUR_LAMBDATEST_USERNAME"
 export LT_ACCESS_KEY="YOUR_LAMBDATEST_ACCESS_KEY"
-export PROJECT_TOKEN="YOUR_PROJECT_TOKEN"
+
 ```
 
 </TabItem>
 <TabItem value='Windows' label='Windows - CMD'>
 
 ```bash
-set LT_USERNAME="YOUR_LAMBDATEST_USERNAME"
-set LT_ACCESS_KEY="YOUR_LAMBDATEST_ACCESS_KEY"
-set PROJECT_TOKEN="YOUR_PROJECT_TOKEN"
+set LT_USERNAME=YOUR_LAMBDATEST_USERNAME
+set LT_ACCESS_KEY=YOUR_LAMBDATEST_ACCESS_KEY
 ```
 
 </TabItem>
@@ -410,35 +382,42 @@ set PROJECT_TOKEN="YOUR_PROJECT_TOKEN"
 ```powershell
 $env:LT_USERNAME="YOUR_LAMBDATEST_USERNAME"
 $env:LT_ACCESS_KEY="YOUR_LAMBDATEST_ACCESS_KEY"
-$env:PROJECT_TOKEN="YOUR_PROJECT_TOKEN"
+
 ```
 
 </TabItem>
 </Tabs>
 
-5. Create and configure SmartUI config file:
+4. Open `k6-smartui.js` and set `smartUIProjectName` to the name of your SmartUI project:
 
 <VerifiedTag value="Verified" />
 
-```bash
-npx smartui config:create smartui-web.json
+```javascript title="k6-smartui.js"
+const capabilities = {
+  "browserName": "Chrome",
+  "browserVersion": "latest",
+  "LT:Options": {
+    "platform": "MacOS Ventura",
+    "build": "K6 Build",
+    "name": "K6 SmartUI test",
+    "user": __ENV.LT_USERNAME,
+    "accessKey": __ENV.LT_ACCESS_KEY,
+    "smartUIProjectName": "YOUR_SMARTUI_PROJECT_NAME",
+  },
+};
 ```
 
-6. Add the SmartUI snapshot function to your test file. Create or edit `test.js`:
+5. Take a screenshot at each point you want to compare. The sample does this with a small function:
 
 <VerifiedTag value="Verified" />
 
-```javascript title="test.js"
-import http from 'k6/http';
-import { smartuiSnapshot } from '@lambdatest/k6-driver';
-
-export default function () {
-  const response = http.get('https://www.lambdatest.com'); // Enter your desired URL here
-  smartuiSnapshot(response, 'Homepage-Screenshot');
-  // Please specify your response and the screenshot name in this function
-  // response - k6 http response instance (required)
-  // Screenshot_Name - Name of the screenshot; unique to each screenshot (required)
+```javascript title="k6-smartui.js"
+async function captureSmartUIScreenshot(page, screenshotName) {
+  await page.evaluate(_ => {}, `lambdatest_action: ${JSON.stringify({ action: "smartui.takeScreenshot", arguments: { screenshotName: screenshotName } })}`);
 }
+
+// In your test, after the page has loaded
+await captureSmartUIScreenshot(page, "Homepage");
 ```
 
 ## **Step 3:** Executing the SmartUI Test Suite
@@ -448,9 +427,10 @@ Execute the test using the following command:
 <VerifiedTag value="Verified" />
 
 ```bash
-npx smartui exec k6 run test.js
+K6_BROWSER_ENABLED=true k6 run k6-smartui.js
 ```
 
+  - On Windows, run `set K6_BROWSER_ENABLED=true` first, then `k6 run k6-smartui.js`.
   - You can check the executed builds over at [<BrandName /> SmartUI](https://www.testmuai.com/login/?redirectTo=https://smartui.lambdatest.com/).
 
 ## Best Practices
@@ -469,11 +449,11 @@ npx smartui exec k6 run test.js
 
 **Example:**
 ```javascript
-const response1 = http.get('https://example.com');
-smartuiSnapshot(response1, "HomePage-Header");
+await page.goto('https://example.com');
+await captureSmartUIScreenshot(page, "HomePage-Header");
 
-const response2 = http.get('https://example.com/products');
-smartuiSnapshot(response2, "ProductPage-MainContent");
+await page.goto('https://example.com/products');
+await captureSmartUIScreenshot(page, "ProductPage-MainContent");
 ```
 
 </TabItem>
@@ -482,21 +462,14 @@ smartuiSnapshot(response2, "ProductPage-MainContent");
 **Wait for Page Load**
 
 - Always wait for pages to fully load before taking screenshots
-- Use K6's built-in check and sleep methods for timing control
+- Use `page.waitForTimeout()` to wait for a fixed time
 - Consider adding delays for lazy-loaded content
 
 **Example:**
 ```javascript
-import { sleep, check } from 'k6';
-import http from 'k6/http';
-import { smartuiSnapshot } from '@lambdatest/k6-driver';
-
-const response = http.get('https://example.com');
-check(response, {
-  'status is 200': (r) => r.status === 200,
-});
-sleep(2); // Wait for dynamic content
-smartuiSnapshot(response, "Page-Loaded");
+await page.goto('https://example.com');
+await page.waitForTimeout(2000); // Wait for dynamic content
+await captureSmartUIScreenshot(page, "Page-Loaded");
 ```
 
 </TabItem>
@@ -504,8 +477,7 @@ smartuiSnapshot(response, "Page-Loaded");
 
 **Handle Dynamic Content**
 
-- Use `ignoreDOM` for elements that change between runs
-- Use `selectDOM` when you only need to compare specific areas
+- Ignore or select areas of the page. See [Handling Dynamic Data with DOM Configuration](/support/docs/html-dom-smartui-options/)
 - Document why elements are ignored for future reference
 
 </TabItem>
@@ -541,24 +513,15 @@ smartuiSnapshot(response, "Page-Loaded");
 **Symptoms**: Tests run successfully but no screenshots appear in SmartUI dashboard
 
 **Possible Causes**:
-- Project token not set or incorrect
+
 - Project name mismatch
 - Network connectivity issues
 - K6 browser not enabled
 
 **Solutions**:
-1. Verify `PROJECT_TOKEN` is set correctly:
-   ```bash
-   echo $PROJECT_TOKEN
-   ```
-
-2. Check project name matches exactly (case-sensitive)
-
-3. Ensure you're using the SmartUI CLI wrapper:
-   ```bash
-   npx smartui exec k6 run test.js
-   ```
-
+1. Check that `smartUIProjectName` matches the name of your SmartUI project exactly (case-sensitive)
+2. Check that `LT_USERNAME` and `LT_ACCESS_KEY` are set in the same terminal
+3. Set `K6_BROWSER_ENABLED=true` when you run k6
 4. Check network connectivity to <BrandName /> servers
 
 5. Review test execution logs for error messages
@@ -571,15 +534,14 @@ smartuiSnapshot(response, "Page-Loaded");
 **Symptoms**: Error message indicating project cannot be found
 
 **Possible Causes**:
-- Incorrect project token
+- Wrong value in `smartUIProjectName`
 - Project deleted or renamed
-- Token from wrong project
+- Credentials of another account
 
 **Solutions**:
 1. Verify project exists in SmartUI dashboard
-2. Copy project token directly from Project Settings
-3. Ensure token includes the project ID prefix (e.g., `123456#...`)
-4. Check for extra spaces or quotes in token
+2. Copy the project name from the dashboard into `smartUIProjectName`
+3. Check that `LT_USERNAME` and `LT_ACCESS_KEY` belong to the account that owns the project
 
 </TabItem>
 <TabItem value='screenshots-show-blank-or-incorrect-content' label='Screenshots Show Blank or Incorrect Content'>
@@ -595,61 +557,39 @@ smartuiSnapshot(response, "Page-Loaded");
 - Timing issues
 
 **Solutions**:
-1. Add explicit waits before screenshots:
+1. Wait before the screenshot:
    ```javascript
-   import { sleep } from 'k6';
-   import http from 'k6/http';
-   import { smartuiSnapshot } from '@lambdatest/k6-driver';
-   
-   const response = http.get('https://example.com');
-   sleep(2); // Wait for content to load
-   smartuiSnapshot(response, 'Screenshot-Name');
+   await page.goto('https://example.com');
+   await page.waitForTimeout(2000); // Wait for content to load
+   await captureSmartUIScreenshot(page, 'Screenshot-Name');
    ```
 
-2. Check response status before taking screenshot:
-   ```javascript
-   import { check } from 'k6';
-   
-   const response = http.get('https://example.com');
-   check(response, {
-     'status is 200': (r) => r.status === 200,
-   });
-   smartuiSnapshot(response, 'Screenshot-Name');
-   ```
+2. Check the video of the session in the Automation dashboard to see what the page showed
 
-3. Verify viewport size in smartui-web.json configuration file
+3. Check the browser and platform in the capabilities
 
 </TabItem>
-<TabItem value='k6-browser-not-enabled' label='K6 Browser Not Enabled'>
+<TabItem value='k6-browser-not-enabled' label='K6 Browser Module Error'>
 
-**Issue: SmartUI CLI Not Working**
+**Issue: k6 Cannot Load the Browser Module**
 
-**Symptoms**: Tests fail with SmartUI-related errors
+**Symptoms**: k6 stops with an error about `k6/experimental/browser` or `chromium`
 
 **Possible Causes**:
-- `@lambdatest/smartui-cli` not installed
-- `@lambdatest/k6-driver` not installed
-- PROJECT_TOKEN not set
+- The k6 version is v0.46 or later
+- `K6_BROWSER_ENABLED` is not set
 
 **Solutions**:
-1. Install required dependencies:
-   ```bash
-   npm install @lambdatest/smartui-cli @lambdatest/k6-driver
-   ```
 
-2. Set PROJECT_TOKEN environment variable:
-   ```bash
-   export PROJECT_TOKEN="YOUR_PROJECT_TOKEN"
-   ```
 
-3. Verify K6 is installed:
+1. Check the k6 version. The sample needs v0.44 or v0.45:
    ```bash
    k6 version
    ```
 
-4. Run tests using the SmartUI CLI wrapper:
+2. Turn on the browser module when you run the test:
    ```bash
-   npx smartui exec k6 run test.js
+   K6_BROWSER_ENABLED=true k6 run k6-smartui.js
    ```
 
 </TabItem>

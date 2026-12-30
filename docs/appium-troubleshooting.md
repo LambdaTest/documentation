@@ -96,7 +96,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "macOS / Linux",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "# Windows\nset LT_USERNAME=\"<YOUR_LT_USERNAME>\"\nset LT_ACCESS_KEY=\"<YOUR_LT_ACCESS_KEY>\""
+        "text": "# Windows (CMD)\nset LT_USERNAME=YOUR_LT_USERNAME\nset LT_ACCESS_KEY=YOUR_LT_ACCESS_KEY"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -124,7 +124,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Or register a hosted build by URL",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "curl -u \"<YOUR_LT_USERNAME>:<YOUR_LT_ACCESS_KEY>\" \\\n  -X POST \"https://manual-api.lambdatest.com/app/upload/realDevice\" \\\n  -F \"url=:https://example.com/path/to/your/app.apk\" \\\n  -F \"name=ProverbialApp\""
+        "text": "curl -u \"<YOUR_LT_USERNAME>:<YOUR_LT_ACCESS_KEY>\" \\\n  -X POST \"https://manual-api.lambdatest.com/app/upload/realDevice\" \\\n  -F \"url=https://example.com/path/to/your/app.apk\" \\\n  -F \"name=ProverbialApp\""
       },
       {
         "@type": "SoftwareSourceCode",
@@ -181,7 +181,7 @@ Generate a known-good capabilities block for your device and OS combination from
 }
 ```
 
-Keep `deviceName`, `platformVersion`, `platformName`, `isRealMobile`, and `app` together. Omitting any one of them is enough to fail session creation.
+Keep `deviceName`, `platformVersion`, `platformName`, `isRealMobile`, and `app` together. Leave out `isRealMobile` and the session goes to a virtual device, because it is `false` by default.
 
 ### Authentication fails or the session returns 401 Unauthorized
 
@@ -200,9 +200,9 @@ export LT_ACCESS_KEY="<YOUR_LT_ACCESS_KEY>"
 <VerifiedTag value="Verified" />
 
 ```bash
-# Windows
-set LT_USERNAME="<YOUR_LT_USERNAME>"
-set LT_ACCESS_KEY="<YOUR_LT_ACCESS_KEY>"
+# Windows (CMD)
+set LT_USERNAME=YOUR_LT_USERNAME
+set LT_ACCESS_KEY=YOUR_LT_ACCESS_KEY
 ```
 
 The real-device endpoint expects credentials inline:
@@ -376,7 +376,7 @@ public static void changeLocation(double lat, double lon) {
 
 **Why it's needed:** The `autoGrantPermissions` (Android) and `autoAcceptAlerts` (iOS) capabilities handle system level alerts, such as notification popups. They do not handle location permission popups or any other alert that offers multiple options (for example, *Allow While Using App*, *Allow Once*, and *Don't Allow*). The same applies to gallery or media access permission popups that show more than two options.
 
-**Fix:** Handle these popups in your test script by locating and tapping the required button. On iOS devices, set the **settings[respectSystemAlerts]** capability to `true` to ensure that system permission popups are detected and can be interacted with during the test.
+**Fix:** Handle these popups in your test script by locating and tapping the required button. On iOS devices, set the `appium:settings[respectSystemAlerts]` capability to `true` to ensure that system permission popups are detected and can be interacted with during the test.
 
 **Using the `mobile: alert` command (iOS only):**
 
