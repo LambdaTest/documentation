@@ -298,6 +298,7 @@ driver.execute_script("lambda-adb", params)
 ```
 
 To type ADB commands by hand in a live session, see [ADB shell in manual testing](/support/docs/real-device-adb-shell/).
+For a full guide to `pm list packages` (flags, output, parsing and multi-device use), see [adb list packages](https://www.testmuai.com/blog/adb-list-packages/).
 
 ## Supported Commands
 
