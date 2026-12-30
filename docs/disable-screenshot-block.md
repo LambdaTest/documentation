@@ -137,8 +137,6 @@ capabilities.setCapability("app", "YOUR_APP_URL");
 capabilities.setCapability("enableScreenshotUnblock", true);
 ```
 
-This sample is written for Selenium 3. With Selenium 4.9 or later, put <BrandName /> capabilities inside `LT:Options`. See [Selenium 4 capabilities](/support/docs/selenium-automation-capabilities/#selenium-4-capabilities-and-above).
-
 </TabItem>
 
 <TabItem value="python" label="Python">
