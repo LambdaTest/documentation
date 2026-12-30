@@ -106,7 +106,7 @@ Visual scans detect pixel-based layout changes, design mismatches, missing eleme
 #### Key Capabilities
 
 - **Cross-Browser Validation**: Test UI across Chrome, Firefox, Edge, and Safari.
-- **Responsive Testing**: Check layouts on 8 desktop sizes and 200+ mobile viewports (Android & iOS).
+- **Responsive Testing**: Check layouts on desktop, Android and iOS viewports.
 - **Custom Configurations**: Override defaults with your own SmartUI JSON settings.
 - **Accurate Screenshots**: Use delays to capture pages with animations or dynamic content.
 - **History & Comparison**: Access past scans to track changes, compare builds, and spot regressions.

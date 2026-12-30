@@ -83,7 +83,7 @@ Visual UI scans identify layout shifts, broken styles, font mismatches, and othe
 
 Scans run across combinations of:
 * **Browsers:** Chrome, Firefox, Safari, Edge
-* **Resolutions:** A total of 30 viewport options are available, including 10 standard desktop, 10 Android, and 10 iOS device viewports.
+* **Resolutions:** Choose from desktop resolutions and Android and iOS devices.
 
 Results are redirected to the SmartUI Dashboard for detailed comparison.
 
