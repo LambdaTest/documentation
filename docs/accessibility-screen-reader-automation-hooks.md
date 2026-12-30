@@ -2,7 +2,7 @@
 id: accessibility-screen-reader-automation-hooks
 title: "Screen Reader Automation: Executor Hooks"
 sidebar_label: Executor Hooks
-description: "Control TalkBack and VoiceOver from your Appium script on TestMu AI real devices with lambda_executor hooks: enable the screen reader, perform navigation gestures, read the spoken output, and assert on it in your tests."
+description: "Control TalkBack and VoiceOver from your Appium script with lambda_executor hooks: enable the screen reader, navigate, read spoken output and assert on it."
 keywords:
   - screen reader executor
   - lambda_executor screenReader
@@ -144,7 +144,7 @@ const capabilities = {
   </TabItem>
 </Tabs>
 
-To also generate a Screen Reader Report in the same session, add the `screenReader` block from [Auto Report](/support/docs/accessibility-screen-reader-automation-auto-report/#capabilities-reference) next to these keys.
+To also generate a Screen Reader Report in the same session, add the [Auto Report](/support/docs/accessibility-screen-reader-automation-auto-report/#capabilities-reference) keys to the same `screenReaderAutomation` block.
 
 ## Executor contract
 
@@ -569,7 +569,7 @@ driver.executeScript("lambda_executor: {\"action\": \"voiceOverToggle\", \"argum
 
 ## Combining with Auto Report
 
-Executor Hooks and [Auto Report](/support/docs/accessibility-screen-reader-automation-auto-report/) can be enabled in the same session. Set both the platform capability (`screenReaderAutomation.talkBack` or `screenReaderAutomation.voiceover`) and the `screenReader` block with `autoReport: true`. Your executor calls control the screen reader as described here, and the report is still generated for every screen the test reaches. The gestures your script performs do not add extra entries to the report.
+Executor Hooks and [Auto Report](/support/docs/accessibility-screen-reader-automation-auto-report/) can be enabled in the same session. Set both the platform capability (`screenReaderAutomation.talkBack` or `screenReaderAutomation.voiceover`) and `autoReport: true` in the same `screenReaderAutomation` block. Your executor calls control the screen reader as described here, and the report is still generated for every screen the test reaches. The gestures your script performs do not add extra entries to the report.
 
 ## Troubleshooting
 

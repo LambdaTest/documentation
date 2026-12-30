@@ -2,7 +2,7 @@
 id: accessibility-web-score
 title: Accessibility Score
 sidebar_label: Accessibility Score
-description: How the Accessibility Score works across web and mobile accessibility testing—severity, issue density, scored elements, score bands, and how to use it without mistaking it for legal compliance.
+description: "How the Accessibility Score works across web and mobile testing: severity, issue density, scored elements and score bands, and why it is not legal compliance."
 keywords:
   - TestMu AI
   - Accessibility
@@ -32,7 +32,7 @@ import { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/accessibility-web-score/"
     },
     "headline": "Accessibility Score",
-    "description": "How the Accessibility Score works across web and mobile accessibility testing\u2014severity, issue density, scored elements, score bands, and how to use it without mistaking it for legal compliance.",
+    "description": "How the Accessibility Score works across web and mobile testing: severity, issue density, scored elements and score bands, and why it is not legal compliance.",
     "url": "https://www.testmuai.com/support/docs/accessibility-web-score/",
     "image": {
       "@type": "ImageObject",

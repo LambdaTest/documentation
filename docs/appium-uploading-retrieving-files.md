@@ -2,7 +2,7 @@
 id: appium-uploading-retrieving-files
 title: Uploading/Retrieving files on Real Devices 
 sidebar_label: Upload/Retrieve Files
-description: You can use sample data provided by TestMu AI in case you need to check uploading files, contacts etc. to your application. This document also shows how to retrieve files from TestMu AI rela devices to local and vice-versa.
+description: "Use TestMu AI sample data to test uploading files and contacts in your app, and learn how to retrieve files between real devices and your local machine."
 keywords:
   - upload a file
   - app test automation
@@ -42,7 +42,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/appium-uploading-retrieving-files/"
     },
     "headline": "Uploading/Retrieving files on Real Devices",
-    "description": "You can use sample data provided by TestMu AI in case you need to check uploading files, contacts etc. to your application. This document also shows how to retrieve files from TestMu AI rela devices to local and vice-versa.",
+    "description": "Use TestMu AI sample data to test uploading files and contacts in your app, and learn how to retrieve files between real devices and your local machine.",
     "url": "https://www.testmuai.com/support/docs/appium-uploading-retrieving-files/",
     "image": {
       "@type": "ImageObject",
@@ -119,9 +119,11 @@ While using pull and push features of Appium, please copy the files and retrieve
 
   <div className="lambdatest__codeblock">
   <CodeBlock className="language-python">
-  {` # Push a file
+  {` import base64
+
+# Push a file
 dest_path = '/sdcard/Downloads/file.txt'
-driver.push_file(dest_path, 'Hello World'.encode("utf-8"))
+driver.push_file(dest_path, base64.b64encode(b'Hello World').decode('utf-8'))
 # Pull a file
 file_base64 = driver.pull_file(dest_path)
 `}
@@ -136,10 +138,10 @@ file_base64 = driver.pull_file(dest_path)
   <div className="lambdatest__codeblock">
   <CodeBlock className="language-javascript">
   {`// Push a file
-let data = new Buffer("Hello LambdaTest").toString('base64');
+let data = Buffer.from("Hello LambdaTest").toString('base64');
 driver.pushFile('/sdcard/Downloads/sample.txt', data);
 // Pull file
-let data = driver.pullFile('/sdcard/Downloads/sample.txt');`}
+let pulled = driver.pullFile('/sdcard/Downloads/sample.txt');`}
   </CodeBlock>
   </div>
 </TabItem>
@@ -181,7 +183,7 @@ byte[] fileBase64 = driver.pullFile("/sdcard/Downloads/sample.jpg");`}
   {`# Push a file
 driver.push_file('/sdcard/Downloads/sample.jpg', File.read('/Users/macuser/Desktop/sample.jpg'))
 # Pull file
-pull_file('/sdcard/Downloads/sample.jpg')`}
+driver.pull_file('/sdcard/Downloads/sample.jpg')`}
   </CodeBlock>
   </div>
 </TabItem>
@@ -193,7 +195,7 @@ pull_file('/sdcard/Downloads/sample.jpg')`}
   <div className="lambdatest__codeblock">
   <CodeBlock className="language-csharp">
   {`// Push a file
-driver.PushFile("/sdcard/Downloads/sample.jpg", new FileInfo("/Users/macuser/Desktop/sample.jpg"))
+driver.PushFile("/sdcard/Downloads/sample.jpg", new FileInfo("/Users/macuser/Desktop/sample.jpg"));
 // Pull file
 byte[] fileBase64 = driver.PullFile("/sdcard/Downloads/sample.jpg");`}
   </CodeBlock>
@@ -219,11 +221,13 @@ While using pull and push feature of Appium in iOS, please adhere to the followi
 
   <div className="lambdatest__codeblock">
   <CodeBlock className="language-python">
-  {` # Push file
+  {` import base64
+
+# Push file
 driver.push_file('@com.lambdatest.proverbial:Documents/sample-image1.png', source_path='/Users/macuser/Desktop/sample-image1.png')
 # Push a text file
 dest_path = '@com.lambdatest.proverbial:Documents/file.txt'
-driver.push_file(dest_path, 'Hello LambdaTest'.encode("utf-8"))
+driver.push_file(dest_path, base64.b64encode(b'Hello LambdaTest').decode('utf-8'))
 # Pull file
 file_base64 = driver.pull_file(dest_path)
 `}
@@ -238,10 +242,10 @@ file_base64 = driver.pull_file(dest_path)
   <div className="lambdatest__codeblock">
   <CodeBlock className="language-javascript">
   {`// Push file
-let data = new Buffer("Hello LambdaTest").toString('base64');
+let data = Buffer.from("Hello LambdaTest").toString('base64');
 driver.pushFile('@com.lambdatest.proverbial:Documents/sample.txt', data);
 // Pull file
-let data = driver.pullFile('@com.lambdatest.proverbial:Documents/sample.txt');`}
+let pulled = driver.pullFile('@com.lambdatest.proverbial:Documents/sample.txt');`}
   </CodeBlock>
   </div>
 </TabItem>

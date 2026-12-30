@@ -107,9 +107,9 @@ import VerifiedTag from '@site/src/component/verifiedTag';
     "dateModified": "2026-11-20T14:00:00+05:30"
   }) }}
 />
-Welcome to HyperExecute, **an AI-Native Test Orchestration Cloud Platform**, designed to accelerate your End-to-End (E2E) testing, enabling test automation teams worldwide to achieve an accelerated time to market by providing **JIT (Just-in-time) testing infrastructure**.
+HyperExecute is the <BrandName /> cloud for running automated test suites in parallel. You describe the run in one YAML file and start it with the [HyperExecute CLI](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/). HyperExecute then creates fresh virtual machines, splits your tests across them, and collects the logs, artifacts and reports in one place.
 
-If you want to learn more about HyperExecute and how it can enable your team, then you are the right place. This guide will help you take your first steps with HyperExecute, from understanding the basics to running your first test.
+New here? [Run a sample project](#lets-run-your-first-test) first, then point the same setup at your own suite.
 
 <!-- HyperExecute is an AI Native Test Orchestration Cloud Platform, enabling test automation teams worldwide to achieve an accelerated time to market by providing JIT (Just-in-time) testing infrastructure that offers enhanced test execution speeds, smart test orchestration, detailed execution logs and much more. -->
 

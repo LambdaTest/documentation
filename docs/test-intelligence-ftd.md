@@ -2,7 +2,7 @@
 id: test-intelligence-modules-flaky-test-detection
 title: Test Intelligence - Flaky Test Detection
 sidebar_label: Flaky Test Detection
-description: Flaky Test Detection helps you to identify the flaky tests in your test suite. It provides you with the list of tests that are flaky and the insights over the flakiness of the test.
+description: "Flaky Test Detection helps you to identify the flaky tests in your test suite."
 keywords:
   - analytics
 url: https://www.testmuai.com/support/docs/test-intelligence-flakiness-test-detection/
@@ -30,7 +30,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/test-intelligence-flakiness-test-detection/"
     },
     "headline": "Test Intelligence - Flaky Test Detection",
-    "description": "Flaky Test Detection helps you to identify the flaky tests in your test suite. It provides you with the list of tests that are flaky and the insights over the flakiness of the test.",
+    "description": "Flaky Test Detection helps you to identify the flaky tests in your test suite.",
     "url": "https://www.testmuai.com/support/docs/test-intelligence-flakiness-test-detection/",
     "image": {
       "@type": "ImageObject",
@@ -101,7 +101,7 @@ To read more about the Flaky Tests Analytics, you can refer the documentation at
 
 There are following Prerequisites to use Flaky Test Detection:
 
-- You should have a <BrandName /> account. If you don't have one, you can sign up <a href="https://www.testmuai.com/register/" onClick={CookieTrackingSignup}>here</a>.
+- You should have a <BrandName /> account. If you don't have one, you can sign up <a href="https://www.testmuai.com/register/?redirectTo=https://hyperexecute.lambdatest.com/" onClick={CookieTrackingSignup}>here</a>.
 - You should have a test suite with same test name run on the platform at least 10 times.
 
 ## How does the Flaky Test Detection work?

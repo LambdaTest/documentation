@@ -4,7 +4,7 @@ toc_max_heading_level: 2
 title: Data Validation for Chat Agents With TestMu AI
 hide_title: false
 sidebar_label: Data Validation
-description: Check the facts your chat agent states, such as prices, order statuses, and dates, against your own API on every test conversation with TestMu AI Data Validation.
+description: "Check facts your chat agent states, such as prices, order statuses and dates, against your own API on every test conversation with Data Validation."
 keywords:
  - data validation
  - chat agent fact checking
@@ -33,7 +33,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/data-validation/"
     },
     "headline": "Data Validation for Chat Agents With TestMu AI",
-    "description": "Check the facts your chat agent states, such as prices, order statuses, and dates, against your own API on every test conversation with TestMu AI Data Validation.",
+    "description": "Check facts your chat agent states, such as prices, order statuses and dates, against your own API on every test conversation with Data Validation.",
     "url": "https://www.testmuai.com/support/docs/data-validation/",
     "image": {
       "@type": "ImageObject",

@@ -1,6 +1,6 @@
 ---
 id: migrate-appium-tests-from-browserstack-and-saucelabs
-title: How to Migrate Appium Tests from BrowserStack and Sauce Labs to TestMu AI
+title: "Migrate Appium Tests from BrowserStack and Sauce Labs"
 sidebar_label: Migrate From BrowserStack And Sauce Labs
 description: This documentation will guide you through the process of migrating your Appium test suites from BrowserStack and Sauce Labs to TestMu AI.
 keywords:
@@ -31,7 +31,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/migrate-appium-tests-from-browserstack-and-saucelabs/"
     },
-    "headline": "How to Migrate Appium Tests from BrowserStack and Sauce Labs to TestMu AI",
+    "headline": "Migrate Appium Tests from BrowserStack and Sauce Labs",
     "description": "This documentation will guide you through the process of migrating your Appium test suites from BrowserStack and SauceLabs to TestMu AI.",
     "url": "https://www.testmuai.com/support/docs/migrate-appium-tests-from-browserstack-and-saucelabs/",
     "image": {
@@ -203,7 +203,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 ---
 
 
-Migrating your current local grid, BroweseStack or Sauce Labs tests to <BrandName /> requires a few tweaks in your code. In this guide, we'll look at how to leverage <BrandName />'s desired capabilities in your tests, authenticate your test session, and execute your End-to-End (E2E) tests on our cloud browsers.
+Migrating your current local grid, BroweseStack or Sauce Labs tests to <BrandName /> requires a few tweaks in your code. In this guide, we'll look at how to leverage <BrandName />'s desired capabilities in your tests, authenticate your test session, and execute your End-to-End (E2E) tests on our cloud browsers. For BrowserStack App Automate specifically, see the [full BrowserStack App Automate migration guide](https://www.testmuai.com/blog/migrate-browserstack-app-automate-appium/).
 
 
 ## Changes In The Test Script

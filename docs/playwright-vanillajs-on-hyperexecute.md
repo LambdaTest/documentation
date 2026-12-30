@@ -1,6 +1,6 @@
 ---
 id: playwright-vanillajs-on-hyperexecute
-title: Run playwright automation tests on HyperExecute using VanillaJs
+title: "Run Playwright VanillaJS Tests on HyperExecute"
 hide_title: true
 sidebar_label: VanillaJs
 description: Learn how to run playwright automation tests on HyperExecute using Vanilla Javascript
@@ -45,7 +45,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/playwright-vanillajs-on-hyperexecute/"
     },
-    "headline": "Run playwright automation tests on HyperExecute using VanillaJs",
+    "headline": "Run Playwright VanillaJS Tests on HyperExecute",
     "description": "Learn how to run playwright automation tests on HyperExecute using Vanilla Javascript",
     "url": "https://www.testmuai.com/support/docs/playwright-vanillajs-on-hyperexecute/",
     "image": {
@@ -109,7 +109,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "name": "The playwright-skill package includes",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "playwright-skill/\n\u251c\u2500\u2500 SKILL.md\n\u2514\u2500\u2500 reference/\n    \u251c\u2500\u2500 playbook.md\n    \u2514\u2500\u2500 advanced-patterns.md"
+        "text": "playwright-skill/\n├── SKILL.md\n├── reference/\n│   ├── api-mocking-visual.md\n│   ├── cloud-integration.md\n│   ├── csharp-patterns.md\n│   ├── debugging-flaky.md\n│   ├── java-patterns.md\n│   ├── mobile-testing.md\n│   ├── page-object-model.md\n│   ├── playbook.md\n│   └── python-patterns.md\n├── scripts/\n│   ├── scaffold-project.sh\n│   └── validate-config.py\n└── templates/\n    ├── lambdatest-setup.ts\n    └── playwright.config.ts"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -136,7 +136,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
           "@type": "HowToStep",
           "position": 1,
           "name": "Step 1: Configure Your Test Suite",
-          "text": "You can use your own project to configure and test it. For demo purposes, we are using the sample repository. Download or Clone the code sample for the JUnit from the TestMu AI GitHub repository to run the tests on the HyperExecute. If you are using your own project, make sure you update the Hub endpoint in your tests file. By setting up the Hub endpoint, you establish the communication channel between your tests and the browser nodes, enabling effective test distribution and execution. You can also use dev and beta browser versions. To generate capabilities for your test requirements, you can use our inbuilt \ud83d\udd17 Capabilities Generator.",
+          "text": "You can use your own project to configure and test it. For demo purposes, we are using the sample repository. Download or clone the Playwright JavaScript code sample from the TestMu AI GitHub repository to run the tests on HyperExecute. If you are using your own project, make sure you update the Hub endpoint in your tests file. By setting up the Hub endpoint, you establish the communication channel between your tests and the browser nodes, enabling effective test distribution and execution. You can also use dev and beta browser versions. To generate capabilities for your test requirements, you can use our inbuilt 🔗 Capabilities Generator.",
           "url": "https://www.testmuai.com/support/docs/playwright-vanillajs-on-hyperexecute/#step-1-configure-your-test-suite"
         },
         {
@@ -150,7 +150,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
           "@type": "HowToStep",
           "position": 3,
           "name": "Step 3: Configure YAML in your Test Suite",
-          "text": "Configure your YAML file as per your use cases using key value pairs. In this sample YAML file, we have mentioned: version of the YAML file Timeouts for executing your project Mode of execution is Autosplit. You can also opt for Matrix or Hybrid mode. Pre and Post commands Reports and Artefacts that will be generated after the completion of tests and other necessary YAML Parameters",
+          "text": "Configure your YAML file as per your use cases using key value pairs. In this sample YAML file, we have mentioned: version of the YAML file Timeouts for executing your project Mode of execution is Autosplit. You can also opt for Matrix or Hybrid mode. Pre commands and other necessary YAML Parameters",
           "url": "https://www.testmuai.com/support/docs/playwright-vanillajs-on-hyperexecute/#step-3-configure-yaml-in-your-test-suite"
         },
         {
@@ -179,12 +179,12 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
   ]) }}
 />
 
-# Running Vanilla Framework Tests on HyperExecute
+# Running Playwright Vanilla JS Tests on HyperExecute
 Playwright is a Node.js library that uses a single API to automate Chromium, Firefox, and WebKit. It is designed to enable powerful, reliable, and efficient automated browser testing. Playwright can also automate Microsoft Edge since it is built on the open-source Chromium web framework.
 
 HyperExecute is an AI Native Test Orchestration Cloud Platform that empowers you to run **end-to-end** tests **quickly** and **efficiently**. It provides Just-in-Time (JIT) testing infrastructure with fast execution **speeds**, **smart orchestration**, and **detailed logs**.
 
-This guide details how to execute your **Vanilla** framework tests on **HyperExecute** via two different methods:
+This guide details how to execute your **Playwright** tests on **HyperExecute** via two different methods:
 
 - [**Using Local System**](/support/docs/playwright-vanillajs-on-hyperexecute/#1-testing-using-local-system) - You can use your own local machine to execute tests.
 - [**Using Gitpod Platform**](/support/docs/playwright-vanillajs-on-hyperexecute/#2-testing-using-gitpod) -  Execute tests using GitPod. (Requires a [Gitpod](https://gitpod.io/login/) account)
@@ -208,7 +208,7 @@ You can use your own project to configure and test it. For demo purposes, we are
 
 :::tip Sample repo
 
-Download or Clone the code sample for the JUnit from the <BrandName /> GitHub repository to run the tests on the HyperExecute.
+Download or clone the Playwright JavaScript code sample from the <BrandName /> GitHub repository to run the tests on HyperExecute.
 
 <a href="https://github.com/LambdaTest/HyperExecute-Playwright-Vanilla-Javascript.git" className="github__anchor"><img loading="lazy" src={require('../assets/images/icons/github.png').default} alt="Image" className="doc_img"/> View on GitHub</a>
 
@@ -270,8 +270,8 @@ export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-powershell">
-  {`set LT_USERNAME="${ YOUR_LAMBDATEST_USERNAME()}"
-set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
+  {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
+set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
   </CodeBlock>
 </div>
 
@@ -287,8 +287,7 @@ In this sample YAML file, we have mentioned:
 - **version** of the YAML file
 - **Timeouts** for executing your project
 - **Mode of execution** is [Autosplit](/support/docs/hyperexecute-auto-split-strategy/). You can also opt for [Matrix](/support/docs/hyperexecute-matrix-multiplexing-strategy/) or [Hybrid](/support/docs/hyperexecute-hybrid-strategy/) mode.
-- **Pre and Post** commands
-- **Reports and Artefacts** that will be generated after the completion of tests
+- **Pre** commands
 - and other necessary YAML Parameters
 
 <VerifiedTag value="Verified" />
@@ -371,6 +370,8 @@ HyperExecute also facilitates the provision to download the [Artifacts](/support
 
 You can also use the Gitpod platform to execute our sample repository. It will fetch all the sample codebases and trigger the CLI to execute the tests.
 
+> Gitpod Classic closed for pay-as-you-go accounts on 15 October 2025, and its successor, Ona Cloud, [shut down on 31 October 2026](https://ona.com/stories/ona-core-shutdown). If the button does not open a workspace for you, run the tests from your local system instead.
+
 Follow the below steps to run Test using Gitpod:
 
 **Step 1:**  Click '**Open in Gitpod**' button. You will be redirected to Login/Signup page. This button is configured to redirect you to the Gitpod platform where you will be able to execute our sample repository.
@@ -425,9 +426,22 @@ The playwright-skill package includes:
 ```
 playwright-skill/
 ├── SKILL.md
-└── reference/
-    ├── playbook.md
-    └── advanced-patterns.md
+├── reference/
+│   ├── api-mocking-visual.md
+│   ├── cloud-integration.md
+│   ├── csharp-patterns.md
+│   ├── debugging-flaky.md
+│   ├── java-patterns.md
+│   ├── mobile-testing.md
+│   ├── page-object-model.md
+│   ├── playbook.md
+│   └── python-patterns.md
+├── scripts/
+│   ├── scaffold-project.sh
+│   └── validate-config.py
+└── templates/
+    ├── lambdatest-setup.ts
+    └── playwright.config.ts
 ```
 
 It provides structured guidance for:

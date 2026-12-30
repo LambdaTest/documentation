@@ -1,6 +1,6 @@
 ---
 id: disable-screenshot-block
-title: Disable Screenshot Block for Android
+title: "Disable Screenshot Block on Android Real Devices"
 hide_title: true
 sidebar_label: Disable Screenshot Block
 description: Disable screenshot blocking on TestMu AI Real Device Cloud and test biometric and secure-screen features without limits on real Android and iOS devices.
@@ -45,7 +45,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/disable-screenshot-block/"
     },
-    "headline": "Disable Screenshot Block for Android",
+    "headline": "Disable Screenshot Block on Android Real Devices",
     "description": "Discover how to disable screenshot blocking on TestMu AI Real Device Cloud Platform. Test biometric authentication functionalities without limitations on 50,000+ real mobile devices.",
     "url": "https://www.testmuai.com/support/docs/disable-screenshot-block/",
     "image": {
@@ -101,7 +101,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
   }) }}
 />
 
-<RealDeviceTag value="Real Device" /> <VirtualDeviceTag value="Virtual Device" />
+<RealDeviceTag value="Real Device" />
 
 # Disable Screenshot Block for Android
 
@@ -114,10 +114,9 @@ Disabling screenshot block on TestMu AI lets you capture screenshots and video o
 
 If your app doesn't allow screenshot to be taken of the app and you want to test your app's performance without any hindrance, you can use this tool. You can test your apps with this tool in our app-live tests and app automation tests.
 
-<BrandName /> now supports disable screenshot block for Android real devices. This new feature allows you to test your application on our platform without any issue of video coming black in between or screenshots of the app not getting captured(due to app's properties)
+It works on Android real devices, on all OS versions, for apps uploaded after June 28, 2023.
 
 :::info
-**OS Version:** Android Disable Screenshot Unblock is supported for all os versions.
 
 This feature is in the **beta phase**. To enable it, please reach out to our 24x7 Chat Support by clicking on  <span className="doc__lt" onClick={() => window.openLTChatWidget()}>**24x7 Chat Support**</span> or you could also mail us at [support@testmuai.com](mailto:support@testmuai.com).
 

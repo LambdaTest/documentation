@@ -1,6 +1,6 @@
 ---
 id: support-access
-title: Support Access
+title: "Grant Support Access to Your Account"
 hide_title: true
 sidebar_label: Support Access
 description: Grant backend access to TestMu AI for efficient debugging & delegated tasks, with the ability to revoke anytime.
@@ -31,7 +31,7 @@ import { CookieTrackingSignup } from '@site/src/component/CookieTracking';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/support-access/"
     },
-    "headline": "Support Access",
+    "headline": "Grant Support Access to Your Account",
     "description": "Grant backend access to TestMu AI for efficient debugging & delegated tasks, with the ability to revoke anytime.",
     "url": "https://www.testmuai.com/support/docs/support-access/",
     "image": {
@@ -79,7 +79,9 @@ import { CookieTrackingSignup } from '@site/src/component/CookieTracking';
 
 # <BrandName /> Support Access
 ***
-The Support Access feature allows authorised TestMu AI support personnel to temporarily access your TestMu AI account for triaging and technical assistance purposes. This access is granted only with your consent and can be revoked at any time.
+Support Access lets authorised <BrandName /> support staff open your account for a while to look into a problem you reported. An admin has to grant it, and can revoke it at any time.
+
+You don't need to grant access to ask a question. For general help, write to [support@testmuai.com](mailto:support@testmuai.com) or use 24/7 chat support.
 
 :::note
 **Only users with admin access in the organization can provide support access.**
@@ -114,5 +116,8 @@ You have now successfully granted support access to <BrandName />.
 
 <img loading="lazy" src={require('../assets/images/support-access/revoke-access.webp').default} alt="add" width="1346" height="647" className="doc_img"/>
 
+## Related Docs
 
-
+- [Account Management](/support/docs/account-management/)
+- [Audit Logs](/support/docs/audit-logs/)
+- [Roles and Permissions (RBAC)](/support/docs/rbac-roles-and-permissions/)

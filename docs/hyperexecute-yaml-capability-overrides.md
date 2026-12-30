@@ -1,6 +1,6 @@
 ﻿---
 id: hyperexecute-yaml-capability-overrides
-title: YAML-Based Capability Overrides for Selenium Tests on HyperExecute
+title: "YAML Capability Overrides for Selenium on HyperExecute"
 hide_title: false
 sidebar_label: Override Capabilities in YAML
 description: "Easily override test capabilities using YAML in HyperExecute. No script changes needed. Flexible, scalable, and ideal for dynamic test environments."
@@ -31,7 +31,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/hyperexecute-yaml-capability-overrides/"
     },
-    "headline": "YAML-Based Capability Overrides for Selenium Tests on HyperExecute",
+    "headline": "YAML Capability Overrides for Selenium on HyperExecute",
     "description": "Easily override test capabilities using YAML in HyperExecute. No script changes needed. Flexible, scalable, and ideal for dynamic test environments.",
     "url": "https://www.testmuai.com/support/docs/hyperexecute-yaml-capability-overrides/",
     "image": {

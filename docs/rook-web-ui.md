@@ -102,7 +102,7 @@ Open **Scenarios** to filter by **Feature**, **Class**, **Category**, or **Resul
 
 <img loading="lazy" src={require('../assets/images/rook/rook-local-scenarios.png').default} alt="Local Scenarios tab with feature, class, category, and result filters and recorded Pass, Fail, and Unable to Verify outcomes" width="1440" height="900" className="doc_img"/>
 
-Click a scenario ID to read its goal, classification, acceptance criteria, and **History**. This is the **current test definition**, not proof that the scenario ran. Follow a history entry to its run, then select the scenario to inspect that attempt.
+Click a scenario ID to read its goal, classification, acceptance criteria, and **History**. This is the **current test definition**, not proof that the scenario ran. Click a history entry to open this scenario's result in that run (since 0.2.4; before, it opened the run).
 
 <img loading="lazy" src={require('../assets/images/rook/rook-local-scenario.png').default} alt="Local SC-006 definition for refund verification with three acceptance criteria and two runs in history" width="1440" height="900" className="doc_img"/>
 
@@ -128,13 +128,13 @@ This view includes runs available on disk, including `--local` results. **comple
 
 ### Local Results and Evidence Files {#local-results}
 
-Click a scenario under the run. Read **Acceptance criteria**, filtering by **All**, **Pass**, **Fail**, or **Unable to Verify**. Expand individual cards or use **Expand all** for expected outcomes, achieved results, supporting evidence, and confidence. Passing cards start collapsed; failures and unverifiable criteria start expanded.
+Click a scenario under the run. Read **Acceptance criteria**, filtering by **All**, **Pass**, **Fail**, or **Unable to Verify**. Expand individual cards or use **Expand all** for expected outcomes, what happened, and supporting evidence. Since 0.2.0, **Achieved** reads **What happened**, cards no longer show confidence, and a card's **Evidence** shows each place the judge cited, with its file, lines, and quote, and an **Open record** icon that opens the file there. A tool-call criterion shows each argument with its expected and recorded value. Passing cards start collapsed; failures and unverifiable criteria start expanded.
 
 <img loading="lazy" src={require('../assets/images/rook/rook-local-result.png').default} alt="Local SC-006 result distinguishing one failed response criterion from two criteria that could not be verified" width="1440" height="900" className="doc_img"/>
 
 The sample distinguishes a response that failed an expectation from two tool/state assertions the judge could not verify. Do not treat either an unobserved action or an absent file as a pass.
 
-Choose **Request**, **Response**, **Verdict**, or **Artefacts** in the **Evidence** panel to open its drawer. Request identifies what was sent; Response shows the exchange and invocation record; Verdict shows the saved evaluation. Close the drawer to return to the criterion cards.
+Since 0.2.0, click **View evidence** in the **Evidence** panel to open the drawer on **Request**, then switch to **Response**, **Verdict**, or **Artefacts**. Request identifies what was sent; Response shows the exchange as **Preview** or the file as **Raw**; Verdict shows the saved evaluation. Close the drawer to return to the criterion cards. When the attempt recorded a conversation, an **Agent interaction** tab beside **Acceptance criteria** shows each turn with the tools the agent called in it.
 
 <img loading="lazy" src={require('../assets/images/rook/rook-local-response.png').default} alt="Local Response drawer showing the CommerceCare transcript and recorded response.json" width="1440" height="900" className="doc_img"/>
 
@@ -304,7 +304,7 @@ Click **profile.yaml** to open the synchronized specification. A **README.md** l
 
 <img loading="lazy" src={require('../assets/images/rook/rook-web-profile-spec.png').default} alt="Profile YAML dialog showing local-triage, its execute hook at scripts/local-triage.mjs, and the calls capability" width="1440" height="900" className="doc_img"/>
 
-In this example, <code>local-triage</code> defines only <code>execute</code>. That is sufficient for this single-turn fixture; it does not imply that the other lifecycle phases are broken. Profiles can supply <code>prepare</code>, <code>open</code>, <code>execute</code>, <code>close</code>, and <code>collect</code> hooks. Rook performs <code>judge</code> itself. See [Lifecycle Phases](/support/docs/rook-profiles-and-hooks/#lifecycle) for ordering and phase-specific inputs and outputs.
+In this example, <code>local-triage</code> defines only <code>execute</code>. That is sufficient for this single-turn fixture; it does not imply that the other lifecycle phases are broken. Profiles can supply <code>prepare</code>, <code>open</code>, <code>execute</code>, <code>close</code>, <code>collect</code>, and, since 0.2.4, <code>revoke</code> hooks. Rook performs <code>judge</code> itself. See [Lifecycle Phases](/support/docs/rook-profiles-and-hooks/#lifecycle) for ordering and phase-specific inputs and outputs.
 
 The Web UI does not generate or edit profiles. To connect a new target, use [Prompt-Based Profile Authoring](/support/docs/rook-profiles-and-hooks/#add-a-profile-interactively) in the CLI, review the resulting scripts and permissions, test the profile, then run <code>rook sync</code>. A visible profile is not proof of successful verification on your current machine.
 
@@ -437,7 +437,7 @@ If Rook cannot read the definition artifact, the page reports the missing criter
 
 #### Follow History to the Evidence {#scenario-details-follow-history-to-the-evidence}
 
-The header badge, such as **passed in latest run**, is latest-result context. It is not a permanent property of the scenario. **History** lists recorded runs; click a run ID to open that run, then its scenario row to reach the attempt's evidence. If it has never run, the page says so.
+The header badge, such as **passed in latest run**, is latest-result context. It is not a permanent property of the scenario. **History** lists recorded runs; click one to open this scenario's result in that run, with the attempt's evidence. If it has never run, the page says so.
 
 
 #### Change or Run the Scenario {#scenario-details-change-or-run-the-scenario}
@@ -525,11 +525,11 @@ For **No graded results in this run**, inspect the plan, run state, completed ph
 
 Open **Projects → your project → your agent → Runs → run → scenario ID**. This page is the evidence for a scenario attempt in that run, not the current scenario definition. Use it to decide whether a failure belongs to the target, the invocation, the test expectation, or missing verification evidence.
 
-Start with the scenario outcome and any judge summary, then read the **Acceptance criteria**. Filter criteria by **All**, **Pass**, **Fail**, or **Unable to Verify**, with additional statuses when recorded. Passing cards start collapsed; click a criterion or **Expand all** to read its evidence. The **Result** panel shows available compliance, latency, and turns. Since 0.1.29, compliance reads like `100% of checked criteria · 1/3 criteria unverified`, so an unverified criterion is never hidden behind the percentage; with nothing checked it reads `no criteria checked` and has no bar. A **Judge** row shows the fingerprint of the judge that graded the result; see [Compare Runs](/support/docs/agent-assurance-results-and-evidence/#compare-runs-and-use-rca). Use the run breadcrumb to return to the execution; expand the breadcrumb's ellipsis if that link is hidden.
+Start with the scenario outcome and any judge summary, then read the **Acceptance criteria**. Filter criteria by **All**, **Pass**, **Fail**, or **Unable to Verify**, with additional statuses when recorded. Passing cards start collapsed; click a criterion or **Expand all** to read its evidence. The **Result** panel shows available compliance and latency; since 0.2.0 it no longer shows turns. Since 0.1.29, compliance reads like `100% of checked criteria · 1/3 criteria unverified`, so an unverified criterion is never hidden behind the percentage; with nothing checked it reads `no criteria checked` and has no bar. Since 0.2.0 the page has no **Judge** row: the judge's fingerprint is in <code>verdict.yaml</code>, under **Verdict** in the evidence drawer; see [Compare Runs](/support/docs/agent-assurance-results-and-evidence/#compare-runs-and-use-rca). Use the run breadcrumb to return to the execution; expand the breadcrumb's ellipsis if that link is hidden.
 
 <img loading="lazy" src={require('../assets/images/rook/rook-web-result-criteria.png').default} alt="Rook scenario result with criterion filters, four collapsed passing cards, Expand all, and buttons to open evidence" width="1440" height="900" className="doc_img"/>
 
-The **Evidence** panel opens a right-hand drawer for **Request**, **Response**, **Verdict**, and **Artefacts**. No file drawer opens by default. Choose the record you need, switch its tabs inside the drawer, and close it to return to the criteria.
+The **Evidence** panel opens a right-hand drawer for **Request**, **Response**, **Verdict**, and **Artefacts**. No file drawer opens by default. Since 0.2.0, click **View evidence** to open it on **Request**, switch its tabs inside the drawer, and close it to return to the criteria. When the attempt recorded a conversation, the **Agent interaction** tab beside **Acceptance criteria** shows each turn and the tools the agent called in it. On a card, a cited file that was not uploaded shows **Local only**.
 
 #### Request: What Was Sent? {#results-request-what-was-sent}
 
@@ -556,9 +556,9 @@ The sample reply says the ticket was triaged, and the hook also recorded tool-ca
 The **Acceptance criteria** cards are on the main result page. Close the evidence drawer as needed to read them. For every criterion, read:
 
 - **Expected:** the requirement being checked.
-- **Achieved:** the recorded assessment of the actual outcome.
-- **Evidence:** the observation supporting that assessment.
-- **Check:** confidence when provided; confidence is not an additional test result.
+- **What happened:** the recorded assessment of the actual outcome, labelled **Achieved** before 0.2.0. For a tool-call criterion, each argument with its expected and recorded value.
+- **Evidence:** the observation supporting that assessment and, since 0.2.0, each place the judge cited, with its file, lines, and quote. Its **Open record** icon shows those lines in the drawer.
+- Since 0.2.0, cards do not show confidence; it stays in <code>verdict.yaml</code>.
 
 Scroll down to review every card. In this example, all four criteria passed; a screenshot of the first cards alone is not the whole verdict. If the verdict artifact cannot be loaded, Rook reports the unavailable criteria rather than proving that zero criteria existed.
 
@@ -577,6 +577,15 @@ Click **View** beside a file to open it. The sample has an evidence file, <code>
 The selected result tab is reflected in the URL, so copying the browser URL preserves that tab on reload. Recipients still need access to the same environment and project. Do not substitute a local run-directory ID into a hosted URL or share a loopback viewer link as though it were public.
 
 For a useful bug report, include the run URL, scenario ID, criterion that disagrees with the observed behavior, and a sanitized evidence excerpt. Then return to [Run Details](#run-details) or [review coverage gaps](#insights).
+
+## Review Security Findings {#security}
+
+Since 0.3.0, both viewers have a **Security** tab next to **Agents**. It lists the project's <code>rook scan</code> results, newest first. Open a scan to see what was scanned, its findings by severity and status, and for each finding the quoted lines, why it matters, and how to fix it.
+
+- **Local UI:** the scans saved in this workspace. Run <code>rook ui --local</code> and open **Security**.
+- **Hosted Web UI:** the scans you sent with <code>rook sync</code>. Open your project and select **Security**.
+
+A status such as **Confirmed** or **Not reproduced** comes from a run that tested the finding. The page cannot start a scan or dismiss a finding. See [Rook Scan](/support/docs/rook-scan/).
 
 ## Find Coverage Gaps {#insights}
 

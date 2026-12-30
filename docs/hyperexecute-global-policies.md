@@ -3,7 +3,7 @@ id: hyperexecute-global-policies
 title: "Global Policies in HyperExecute"
 hide_title: false
 sidebar_label: Global Policies
-description: Define a HyperExecute YAML rule once at the organization level and apply it automatically to every job across selected projects, without developers editing their YAML.
+description: "Define a HyperExecute YAML rule once at the organization level and apply it to every job across selected projects, without developers editing their YAML."
 keywords:
   - TestMu AI HyperExecute
   - TestMu AI HyperExecute help
@@ -34,7 +34,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/hyperexecute-global-policies/"
     },
     "headline": "Global Policies in HyperExecute",
-    "description": "Define a HyperExecute YAML rule once at the organization level and apply it automatically to every job across selected projects, without developers editing their YAML.",
+    "description": "Define a HyperExecute YAML rule once at the organization level and apply it to every job across selected projects, without developers editing their YAML.",
     "url": "https://www.testmuai.com/support/docs/hyperexecute-global-policies/",
     "image": {
       "@type": "ImageObject",

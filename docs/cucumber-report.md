@@ -127,17 +127,17 @@ In your `TestRunner` file, configure `@CucumberOptions` to specify report format
 
 <VerifiedTag value="Verified" />
 
-```javascript title="TestRunner.java"
+```java title="TestRunner.java"
 @CucumberOptions(
         features = "src/main/java/Features",
         glue = {"Steps"},
-        tags = {"~@Ignore"},
-        format = {
+        tags = "not @Ignore",
+        plugin = {
                 "pretty",
                 "html:target/cucumber-reports/cucumber-pretty",
                 "json:target/cucumber-reports/CucumberTestReport.json",
                 "rerun:target/cucumber-reports/rerun.txt"
-        },plugin = "json:target/cucumber-reports/CucumberTestReport.json")
+        })
 ```
 
 Explanation of plugin Options:

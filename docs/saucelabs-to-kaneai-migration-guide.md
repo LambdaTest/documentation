@@ -153,7 +153,7 @@ This guide covers your Sauce Labs migration to KaneAI and shows you how to move 
 
 ## Before You Start
 
-- **A <BrandName /> account.** Create one on the <a href="https://www.testmuai.com/register/" onClick={CookieTrackingSignup}><BrandName /> signup page</a>. Copy your Username and Access Key from Account Settings > [Password & Security](https://www.testmuai.com/login/?redirectTo=https://accounts.lambdatest.com/security/username-accesskey).
+- **A <BrandName /> account.** Create one on the <a href="https://www.testmuai.com/register/?redirectTo=https://kaneai.lambdatest.com/agent" onClick={CookieTrackingSignup}><BrandName /> signup page</a>. Copy your Username and Access Key from Account Settings > [Password & Security](https://www.testmuai.com/login/?redirectTo=https://accounts.lambdatest.com/security/username-accesskey).
 - **KaneAI and Test Manager access.** **Automate with KaneAI** and **Create and Automate** require KaneAI access. You create KaneAI test runs in Test Manager.
 - **Support requests, if needed.** Reach out to Support to enable New Experience, or code export frameworks marked as available on request.
 - **saucectl.** It reads `SAUCE_USERNAME` and `SAUCE_ACCESS_KEY` from environment variables or a `credentials.yml` file. The npm install requires Node.js 16 or higher and npm 8 or higher. <!-- Source: https://docs.saucelabs.com/dev/cli/saucectl/, checked 2026-10-16 -->

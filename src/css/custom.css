@@ -248,6 +248,21 @@ body {
   font-weight: 600;
 }
 
+/* "New" tag on one sidebar entry, set with the `menu-new` class on that entry
+   in sidebars.js. Same look as .newTagColor (the Beta tag). Remove the class
+   when the page is no longer new. */
+.menu-new > .menu__link::after {
+  content: "New";
+  flex-shrink: 0;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border: 1px solid #BF3989;
+  border-radius: 20px;
+  color: var(--new-tag-color);
+  font-size: 10px;
+  font-weight: bold;
+}
+
 .ltf_demo {
   background-color: #a0d468;
   padding: 10px 10px 5px;
@@ -2177,6 +2192,43 @@ h6[id]::before {
   }
 
   .kane_cli_cta .kane_cli_cta_icon {
+    display: none;
+  }
+}
+
+/* TestMu Embody banner (embody-* docs): the Kane CLI banner's layout, with the
+   Embody poster in a dark panel where the terminal sits. The poster is transparent
+   and drawn for a dark background. Hidden below 1280px, like the terminal. */
+.embody_cta .embody_cta_stage {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 40%;
+  background: #121212;
+}
+
+.embody_cta .embody_cta_stage img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Browser Cloud banner reuses the Embody panel; its image has its own background. */
+.browser_cloud_cta .embody_cta_stage img {
+  object-fit: cover;
+}
+
+@media (max-width: 1809px) {
+  .embody_cta .embody_cta_stage {
+    width: 44%;
+  }
+}
+
+@media screen and (max-width: 1279px) {
+  .embody_cta .embody_cta_stage {
     display: none;
   }
 }

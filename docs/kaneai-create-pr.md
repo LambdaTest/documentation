@@ -3,7 +3,7 @@ id: kaneai-create-pr
 title: Create Pull Requests from KaneAI Test Cases
 hide_title: false
 sidebar_label: Create Pull Requests
-description: Export KaneAI-generated test code directly to GitHub or GitLab as pull requests. Set up repository integration, configure PR settings, and track PR status from Test Manager.
+description: "Export KaneAI-generated test code directly to GitHub or GitLab as pull requests."
 keywords:
   - kaneai pull request
   - kaneai github integration
@@ -37,7 +37,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/kaneai-create-pr/"
     },
     "headline": "Create Pull Requests from KaneAI Test Cases",
-    "description": "Export KaneAI-generated test code directly to GitHub or GitLab as pull requests. Set up repository integration, configure PR settings, and track PR status from Test Manager.",
+    "description": "Export KaneAI-generated test code directly to GitHub or GitLab as pull requests.",
     "url": "https://www.testmuai.com/support/docs/kaneai-create-pr/",
     "image": {
       "@type": "ImageObject",
@@ -99,7 +99,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@context": "https://schema.org",
       "@type": "HowTo",
       "name": "Create Pull Requests from KaneAI Test Cases",
-      "description": "Export KaneAI-generated test code directly to GitHub or GitLab as pull requests. Set up repository integration, configure PR settings, and track PR status from Test Manager.",
+      "description": "Export KaneAI-generated test code directly to GitHub or GitLab as pull requests.",
       "step": [
         {
           "@type": "HowToStep",

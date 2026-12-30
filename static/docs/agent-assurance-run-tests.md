@@ -17,7 +17,7 @@ Before running a suite, confirm:
 1. The intended project is active: `/project`.
 2. The intended agent is active: `/agent`.
 3. The intended verified profile is active: `/profile`.
-4. The target URL or command points at test or staging. Review the hook scripts that implement the actual transport.
+4. The target URL or command points at test or staging. Review the hook scripts that implement the actual transport. Since 0.2.0, approve them on this machine with `/profile approve `; `/profile show ` says whether they are.
 5. Required fixtures and reset behavior are ready.
 6. Required MCP verification servers are enabled and approved: `/mcp`.
 7. Scenario runnability is understood: `/scenarios list`.

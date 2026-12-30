@@ -117,4 +117,5 @@ This enables testers to validate UI appearance, color contrast, and theme switch
 - Dark mode changes are applied at the **system/browser level** and may require refreshing the page for full effect.
 - Some legacy websites may not fully support dark mode.
 - Web applications must implement dark mode CSS for consistent theming beyond browser UI.
+- Samsung Internet can also force its own dark theme on sites that don't set one: see the [Samsung Internet forced dark mode guide](https://www.testmuai.com/blog/samsung-internet-dark-mode/).
 :::

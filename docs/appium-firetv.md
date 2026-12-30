@@ -159,7 +159,7 @@ All the code samples in this documentation can be found on **<BrandName />'s Git
 
 Before you can start performing App automation testing with Appium, you would need to follow these steps:
 
-- You have access to <BrandName /> username and accessKey. If you have not registered yet, you can do the same by visiting our <a href="https://www.testmuai.com/register/" onClick={CookieTrackingSignup}>website</a>. You will be able to access the credentials in the [<BrandName /> Profile](https://www.testmuai.com/login/?redirectTo=https://accounts.lambdatest.com/details/profile)
+- You have access to <BrandName /> username and accessKey. If you have not registered yet, you can do the same by visiting our <a href="https://www.testmuai.com/register/?redirectTo=https://appautomation.lambdatest.com/build" onClick={CookieTrackingSignup}>website</a>. You will be able to access the credentials in the [<BrandName /> Profile](https://www.testmuai.com/login/?redirectTo=https://accounts.lambdatest.com/details/profile)
 - Install the latest Python build from the [official website](https://www.python.org/downloads/). We recommend using the latest version.
 - Make sure **pip** is installed in your system. You can install **pip** from [pip documentation](https://pip.pypa.io/en/stable/installation/).
 
@@ -175,7 +175,7 @@ Upload your **Fire TV** application (.apk file) to the <BrandName /> servers usi
 
  <div className="lambdatest__codeblock">
 <CodeBlock className="language-bash">
-{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "appFile=@"/Users/macuser/Downloads/fireos-sample-app.apk"" -F "name="fireos_app""
+{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "appFile=@/Users/macuser/Downloads/fireos-sample-app.apk" -F "name=fireos_app"
 `}
 </CodeBlock>
 </div>
@@ -184,7 +184,7 @@ Upload your **Fire TV** application (.apk file) to the <BrandName /> servers usi
 
 <div className="lambdatest__codeblock">
 <CodeBlock className="language-bash">
-{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "url=:https://prod-mobile-artefacts.lambdatest.com/assets/docs/fireos-sample-app.apk" -F "name=fireos-sample-apk"
+{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "url=https://prod-mobile-artefacts.lambdatest.com/assets/docs/fireos-sample-app.apk" -F "name=fireos-sample-apk"
 `}
 </CodeBlock>
 </div> -->
@@ -209,7 +209,7 @@ cd LT-appium-firetv
 
 ### 3. Set up your authentication
 
-Make sure you have your <BrandName /> credentials with you to run test automation scripts on <BrandName />. To obtain your access credentials, [purchase a plan](https://billing.lambdatest.com/billing/plans) or access the [Automation Dashboard](https://www.testmuai.com/login/?redirectTo=https://appautomation.lambdatest.com/). Then, set <BrandName /> `Username` and `Access Key` in environment variables with following commands.
+Make sure you have your <BrandName /> credentials with you to run test automation scripts on <BrandName />. To obtain your access credentials, [purchase a plan](https://billing.lambdatest.com/billing/plans) or access the [Automation Dashboard](https://www.testmuai.com/login/?redirectTo=https://appautomation.lambdatest.com/). Then, set <BrandName /> `Username` and `Access Key` in environment variables with following commands. The sample script does not read these variables, so also enter the same values in the script in step 4.
 
 <Tabs className="docs__val">
 
@@ -218,7 +218,7 @@ Make sure you have your <BrandName /> credentials with you to run test automatio
 
   <div className="lambdatest__codeblock">
   <CodeBlock className="language-bash">
-  {`export LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()} \\
+  {`export LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
 export LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
 </CodeBlock>
 </div>
@@ -231,7 +231,7 @@ export LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
 
   <div className="lambdatest__codeblock">
   <CodeBlock className="language-powershell">
-  {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()} \`
+  {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
 set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
 </CodeBlock>
 </div>
@@ -241,13 +241,15 @@ set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
 
 ### 4. Write your automation script
 
+This sample passes `desired_capabilities`, which needs Appium Python Client 2: `pip install "Appium-Python-Client<3"`.
+
 An automation script for the sample application available above has been provided below. Ensure to update the `APP_URL`, `username` and `accessKey` in the code scripts before running the tests.
 
 
 <VerifiedTag value="Verified" />
 
 ```python title="firetv.py"
-from xml.dom.expatbuilder import Rejecter
+
 from appium import webdriver
 from selenium.webdriver.common.by import By
 import time
@@ -274,11 +276,11 @@ def runTest():
     username = "YOUR_LAMBDATEST_USERNAME"           #Add your username here
     accessToken = "YOUR_LAMBDATEST_ACCESSKEY"       #Add your accessKey here
 
-    gridUrl = "mobile-hub-internal.lambdatest.com/wd/hub"
+    gridUrl = "mobile-hub.lambdatest.com/wd/hub"
 
     # capabilities
     desired_cap = getCaps()
-    url = "http://"+username+":"+accessToken+"@"+gridUrl
+    url = "https://"+username+":"+accessToken+"@"+gridUrl
 
     print("Initiating remote driver on platform: " +
           desired_cap["deviceName"]+" browser: "+" version: "+desired_cap["platformVersion"])
@@ -353,7 +355,7 @@ def getCaps():
 
 :::info Note
 
-- You must add the generated **APP_URL** to the `"app"` capability in the config file.
+- Put the generated **APP_URL** in the `app` capability.
 - You can generate capabilities for your test requirements with the help of our inbuilt **<a href={`${BRAND_URL}/capabilities-generator/`}>Capabilities Generator</a>**.For more details, please refer to our guide on [Desired Capabilities in Appium](/support/docs/desired-capabilities-in-appium/).
 
 :::

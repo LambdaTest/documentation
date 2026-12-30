@@ -2,7 +2,7 @@
 id: smartui-handle-sticky-elements
 title: Handle Pages with Sticky Elements
 sidebar_label: Handle Sticky Elements
-description: Ensure accurate visual testing with TestMu AI SmartUI by effectively handling sticky elements. Prevent false positives and maintain consistency across visual snapshots.
+description: "Ensure accurate visual testing with TestMu AI SmartUI by effectively handling sticky elements."
 keywords:
   - testmu ai
   - smart ui
@@ -38,7 +38,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/smartui-handle-sticky-elements/"
     },
     "headline": "Handle Pages with Sticky Elements",
-    "description": "Ensure accurate visual testing with TestMu AI SmartUI by effectively handling sticky elements. Prevent false positives and maintain consistency across visual snapshots.",
+    "description": "Ensure accurate visual testing with TestMu AI SmartUI by effectively handling sticky elements.",
     "url": "https://www.testmuai.com/support/docs/smartui-handle-sticky-elements/",
     "image": {
       "@type": "ImageObject",

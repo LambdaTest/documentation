@@ -3,7 +3,7 @@ id: copy-and-move-folders
 title: Copy and Move Folders Across Projects
 hide_title: true
 sidebar_label: Copy and Move Folders
-description: Copy or move Test Manager folders, with every subfolder and test case inside them, to another folder or another project in one action. Copy the folder structure alone to set up a new project.
+description: "Copy or move Test Manager folders, with every subfolder and test case inside them, to another folder or another project in one action."
 keywords:
   - copy folders
   - move folders
@@ -33,7 +33,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/copy-and-move-folders/"
     },
     "headline": "Copy and Move Folders Across Projects",
-    "description": "Copy or move Test Manager folders, with every subfolder and test case inside them, to another folder or another project in one action. Copy the folder structure alone to set up a new project.",
+    "description": "Copy or move Test Manager folders, with every subfolder and test case inside them, to another folder or another project in one action.",
     "url": "https://www.testmuai.com/support/docs/copy-and-move-folders/",
     "image": {
       "@type": "ImageObject",
@@ -118,7 +118,7 @@ To copy or move selected test cases rather than whole folders, see [Copy and Mov
 1. Open the project and go to the **Test Cases** tab.
 2. In the folder tree, hover over the folder, click its **⋯** menu, and select **Copy folder** or **Move folder**.
 
-<img loading="lazy" src={require('../assets/images/test-manager/folder-copy-move/folder-menu.png').default} alt="Folder menu in the Test Manager folder tree, with Copy folder, Move folder and Select multiple folders" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/test-manager/test-factory/tm-folder.jpg').default} alt="Copy folder and Move folder in the menu for a single folder" className="doc_img"/>
 
 3. For a copy, choose **What to copy**. See [What to copy](#what-to-copy).
 4. Choose the **Project**. It starts on the current project. To copy or move the folder to another project, pick that project. Its root is then selected as the destination.

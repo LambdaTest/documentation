@@ -2,7 +2,7 @@
 id: analytics-kpi-definitions
 title: KPI and Metric Definitions
 sidebar_label: KPI Definitions
-description: What every KPI and metric on the Insights pages, reports, emails and alerts counts, from Test Insights and Build Insights to App Profiling, usage reports and KPI threshold alerts.
+description: "What each KPI and metric on Insights pages, reports, emails and alerts counts, from Test and Build Insights to App Profiling and threshold alerts."
 keywords:
   - analytics
   - insights
@@ -33,7 +33,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/analytics-kpi-definitions/"
     },
     "headline": "KPI and Metric Definitions",
-    "description": "What every KPI and metric on the Insights pages, reports, emails and alerts counts, from Test Insights and Build Insights to App Profiling, usage reports and KPI threshold alerts.",
+    "description": "What each KPI and metric on Insights pages, reports, emails and alerts counts, from Test and Build Insights to App Profiling and threshold alerts.",
     "url": "https://www.testmuai.com/support/docs/analytics-kpi-definitions/",
     "image": {
       "@type": "ImageObject",
@@ -119,6 +119,10 @@ The arrow or percentage next to a number is the change from the 7 days before: (
 
 :::note
 **Unstable** and **Flaky** use automation data only (Web Automation, App Automation and HyperExecute). **Test Execution**, **New Failures**, **Consistent Failures** and **Retried** also include Real Time and Real Device. The SmartUI card shows no change from last week and is hidden when the week had no SmartUI builds or screenshots.
+:::
+
+:::tip
+If your organization uses [Metrics Customization](/support/docs/analytics-metrics-customization/), its weekly email shows the test states, statuses, products and sections chosen there, and counts its test states as Test Insights does. See [Numbers after you save](/support/docs/analytics-metrics-customization/#numbers-after-you-save).
 :::
 
 ### Earlier weekly email layout {#weekly-email-earlier-layout}

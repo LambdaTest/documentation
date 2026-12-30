@@ -249,7 +249,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "16. Automating Screenshot Download and PDF Generation from TestMu AI",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "AUTH_HEADER=\"Basic cmF0aG9yZXYXYXYXYXXgybFlXTm5LclZPeVRRQ01RRGdyNTZjVg==\" \\\nlambdatest-screenshot-pdf 1a80510a-289a-46b7-9f60-da01d108de10 --output ~/Desktop/screenshots"
+        "text": "AUTH_HEADER=\"Basic <BASE64_OF_USERNAME:ACCESS_KEY>\" \\\nlambdatest-screenshot-pdf 1a80510a-289a-46b7-9f60-da01d108de10 --output ~/Desktop/screenshots"
       }
     ],
     "dateModified": "2026-09-09T19:10:37+05:30"
@@ -701,7 +701,7 @@ AUTH_HEADER="Basic your_encoded_auth_string" lambdatest-screenshot-pdf <session_
 <VerifiedTag value="Verified" />
 
 ```bash
-AUTH_HEADER="Basic cmF0aG9yZXYXYXYXYXXgybFlXTm5LclZPeVRRQ01RRGdyNTZjVg==" \
+AUTH_HEADER="Basic <BASE64_OF_USERNAME:ACCESS_KEY>" \
 lambdatest-screenshot-pdf 1a80510a-289a-46b7-9f60-da01d108de10 --output ~/Desktop/screenshots
 ```
 
@@ -750,3 +750,7 @@ testRunnerCommand: pytest -s --verbose $test
 
 jobLabel: [selenium-pytest, win, autosplit]
 ```
+
+## Related guides
+
+- [HyperExecute C# use cases](/support/docs/hyperexecute-csharp-use-cases/): NUnit, MSTest and SpecFlow examples.

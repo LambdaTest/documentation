@@ -3,7 +3,7 @@ id: siesta-integration
 title: Siesta Integration
 hide_title: true
 sidebar_label: Siesta
-description: Integrate TestMu AI with Siesta to perform automated browser testing of your locally hosted websites and web pages across 3000+ real browsers and operating systems.
+description: "Integrate TestMu AI with Siesta to run automated browser tests of locally hosted websites and pages across 3000+ real browsers and operating systems."
 keywords:
   - testmu ai integration with siesta
   - testmu ai and siesta integration 
@@ -31,7 +31,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/siesta-integration/"
     },
     "headline": "Siesta Integration",
-    "description": "Integrate TestMu AI with Siesta to perform automated browser testing of your locally hosted websites and web pages across 3000+ real browsers and operating systems.",
+    "description": "Integrate TestMu AI with Siesta to run automated browser tests of locally hosted websites and pages across 3000+ real browsers and operating systems.",
     "url": "https://www.testmuai.com/support/docs/siesta-integration/",
     "image": {
       "@type": "ImageObject",
@@ -117,7 +117,7 @@ Siesta is a JavaScript and UI testing tool for web pages and Node.js processes. 
 ## Prerequisites
 ***
 
-1. A <BrandName /> account. In case, you don't have an <BrandName /> account, <a href="https://www.testmuai.com/register/" onClick={CookieTrackingSignup}>sign up for free</a>.
+1. A <BrandName /> account. In case, you don't have an <BrandName /> account, <a href="https://www.testmuai.com/register/?redirectTo=https://automation.lambdatest.com/build" onClick={CookieTrackingSignup}>sign up for free</a>.
 
 2. Download Siesta from official Bryntum website.
 

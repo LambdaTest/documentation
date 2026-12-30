@@ -3,7 +3,7 @@ id: genrocket-integration
 title: GenRocket Integration
 hide_title: true
 sidebar_label: GenRocket
-description: Integrate TestMu AI with GenRocket to perform desktop web, mobile web and native app testing across 50,000+ real devices and 10,000+ browser/device combinations.
+description: "Integrate TestMu AI with GenRocket for desktop web, mobile web and native app testing across 50,000+ real devices and 10,000+ browser/device combinations."
 keywords:
   - testmu ai integration with GenRocket
   - testmu ai and genrocket integration 
@@ -31,7 +31,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/genrocket-integration/"
     },
     "headline": "GenRocket Integration",
-    "description": "Integrate TestMu AI with GenRocket to perform desktop web, mobile web and native app testing across 50,000+ real devices and 10,000+ browser/device combinations.",
+    "description": "Integrate TestMu AI with GenRocket for desktop web, mobile web and native app testing across 50,000+ real devices and 10,000+ browser/device combinations.",
     "url": "https://www.testmuai.com/support/docs/genrocket-integration/",
     "image": {
       "@type": "ImageObject",
@@ -110,7 +110,7 @@ This collaboration delivers substantial advantages to customers using both platf
 ## Prerequisites
 ---
 
-1. Ensure you have a <BrandName /> account. If you do not have an account, <a href="https://www.testmuai.com/register/" onClick={CookieTrackingSignup}>register for free</a>.
+1. Ensure you have a <BrandName /> account. If you do not have an account, <a href="https://www.testmuai.com/register/?redirectTo=https://hyperexecute.lambdatest.com/" onClick={CookieTrackingSignup}>register for free</a>.
 
 2. Ensure you have a GenRocket account.
 

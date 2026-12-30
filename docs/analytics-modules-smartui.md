@@ -73,13 +73,32 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "https://www.youtube.com/@TestMuAI"
       ]
     },
-    "dateModified": "2026-04-07T12:50:21+05:30"
+    "dateModified": "2026-12-29T16:30:00+05:30"
   }) }}
 />
 The SmartUI Analytics module provides a suite of widgets to help you analyze and optimize your visual regression testing efforts on the <BrandName /> platform. By leveraging these widgets, you can gain valuable insights into the scale, coverage, and performance of your visual testing initiatives, enabling you to make data-driven decisions and ensure the highest quality of your application's visual integrity.
 
 :::note
 The SmartUI Analytics module is currently in  <NewTag value="BETA" bgColor="#ffec02" color="#000" />. If you have any feedback or suggestions, please feel free to reach out to us at [support@testmuai.com](mailto:support@testmuai.com).
+:::
+
+## Filter SmartUI Widgets
+
+1. Open the **three-dot menu** on the widget and select **Configure Widget**.
+2. Under **Filter By**, pick a category, then a filter, and tick one or more values.
+3. Click **Apply Filters** to filter only this widget, or **Apply to all** to use the same filters on every widget in the dashboard that supports them.
+
+| Category | Filters |
+|----------|---------|
+| **General** | Project Names, Screenshot Name, Approvers, Created By, Platform |
+| **Status** | Screenshot Status, Build Status |
+| **Users** | Users, Teams |
+| **Tags** | Project Tags |
+
+All SmartUI widgets support the same filters. Use **Users** to see builds run by selected people, and **Teams** to see builds run by the current members of a team. **Created By** also filters by the person who ran the build, so you only need one of **Users** or **Created By**.
+
+:::warning
+**Apply to all** replaces the saved filters on every other widget in the dashboard, including widgets that do not support the filters you picked. It can also reset their **Display Options**, such as graph type. This cannot be undone.
 :::
 
 ## SmartUI Snapshot

@@ -96,14 +96,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Inside it, create appium_test.dart with",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Dart",
-        "text": "import 'package:appium_flutter_server/appium_flutter_server.dart';\nimport 'package:your_app_package/main.dart'; // Replace with your app's main.dart import\n\nvoid main() {\n  initializeTest(app: const MyApp());\n}"
+        "text": "import 'package:appium_flutter_server/appium_flutter_server.dart';\nimport 'package:your_app/main.dart'; // your app's main.dart\n\nvoid main() {\n  initializeTest(app: const MyApp());\n}"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Or with setup callback",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Dart",
-        "text": "import 'package:your_app_package/main.dart' as app;\n\nvoid main() {\n  initializeTest(\n    callback: (WidgetTester tester) async {\n      // Add prerequisite setup here\n      await tester.pumpWidget(const app.MyApp());\n    },\n  );\n}"
+        "text": "import 'package:appium_flutter_server/appium_flutter_server.dart';\nimport 'package:flutter_test/flutter_test.dart';\nimport 'package:your_app/main.dart' as app;\n\nvoid main() {\n  initializeTest(\n    callback: (WidgetTester tester) async {\n      // Add prerequisite setup here\n      await tester.pumpWidget(const app.MyApp());\n    },\n  );\n}"
       }
     ],
     "dateModified": "2026-09-09T19:10:37+05:30"
@@ -170,7 +170,7 @@ Create an `integration_test` folder at the root of your Flutter project. Inside 
 
 ```dart
 import 'package:appium_flutter_server/appium_flutter_server.dart';
-import 'package:your_app_package/main.dart'; // Replace with your app's main.dart import
+import 'package:your_app/main.dart'; // your app's main.dart
 
 void main() {
   initializeTest(app: const MyApp());
@@ -182,7 +182,9 @@ Or with setup callback:
 <VerifiedTag value="Verified" />
 
 ```dart
-import 'package:your_app_package/main.dart' as app;
+import 'package:appium_flutter_server/appium_flutter_server.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:your_app/main.dart' as app;
 
 void main() {
   initializeTest(
@@ -195,6 +197,8 @@ void main() {
 ```
 
 ### 3. Build your Flutter app with integration test
+
+Run the Android command in the `android` folder of your project, and the iOS commands in the project root.
 
 <Tabs>
   <TabItem value="android" label="Android" default>
@@ -244,10 +248,10 @@ void main() {
 
     <CodeBlock className="language-java">
 {`desired_caps = {
-    "deviceName":"Galaxy S20",
+    "deviceName":"Galaxy S24",
     "platformName":"Android",
-    "platformVersion":"15",
-    "isRealMobile":True,  // Use False for Virtual Devices
+    "platformVersion":"14",
+    "isRealMobile":True,  # Use False for Virtual Devices
     "app":"YOUR_APP_URL",
     "build":"Sample Build",
     "name":"Sample Test",
@@ -266,7 +270,7 @@ void main() {
     "deviceName":"iPhone 16",
     "platformName":"ios",
     "platformVersion":"18",
-    "isRealMobile":True, // Use False for Virtual Devices
+    "isRealMobile":True,  # Use False for Virtual Devices
     "app":"YOUR_APP_URL",
     "build":"Sample Build",
     "name":"Sample Test",
@@ -280,9 +284,12 @@ void main() {
 
 :::tip
 
-- You must add the generated **APP_URL** to the `app` capability in the config file.
-- You must set **isRealMobile** capability to `False` in the config file to run on **Virtual Devices**
+- Put the generated **APP_URL** in the `app` capability.
+- To run on **Virtual Devices**, set the **isRealMobile** capability to `False`
 - You can generate capabilities for your test requirements with the help of our inbuilt [**Capabilities Generator tool**](https://www.testmuai.com/capabilities-generator/).For more details, please refer to our guide on [**Desired Capabilities in Appium**](/support/docs/desired-capabilities-in-appium/).
 
 :::
 
+## Related guides
+
+- [Flutter supported capabilities](/support/docs/flutter-supported-capabilities/): the capabilities you can set for a Flutter test.

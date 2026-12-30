@@ -3,7 +3,7 @@ id: accessibility-keyboard-scan
 title: Keyboard Accessibility Scan (Beta)
 hide_title: false
 sidebar_label: Keyboard Scan
-description: Keyboard Accessibility Scanning tools highlight tab stops sequentially, making tab order identification effortless. Users can review the results, mark any overlooked interactive elements, and generate detailed keyboard accessibility reports.
+description: "Keyboard Accessibility Scanning tools highlight tab stops sequentially, making tab order identification effortless."
 keywords:
   - TestMu AI
   - Accessibility
@@ -34,7 +34,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/accessibility-keyboard-scan/"
     },
     "headline": "Keyboard Accessibility Scan (Beta)",
-    "description": "Keyboard Accessibility Scanning tools highlight tab stops sequentially, making tab order identification effortless. Users can review the results, mark any overlooked interactive elements, and generate detailed keyboard accessibility reports.",
+    "description": "Keyboard Accessibility Scanning tools highlight tab stops sequentially, making tab order identification effortless.",
     "url": "https://www.testmuai.com/support/docs/accessibility-keyboard-scan/",
     "image": {
       "@type": "ImageObject",

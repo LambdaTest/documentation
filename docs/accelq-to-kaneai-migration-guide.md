@@ -125,7 +125,7 @@ ACCELQ and <BrandName /> already work together. You can keep running ACCELQ test
 
 ## Before You Start
 
-- **A <BrandName /> account.** Create one on the <a href="https://www.testmuai.com/register/" onClick={CookieTrackingSignup}><BrandName /> signup page</a>. Copy your username and access key from Account Settings > [Password & Security](https://www.testmuai.com/login/?redirectTo=https://accounts.lambdatest.com/security/username-accesskey).
+- **A <BrandName /> account.** Create one on the <a href="https://www.testmuai.com/register/?redirectTo=https://kaneai.lambdatest.com/agent" onClick={CookieTrackingSignup}><BrandName /> signup page</a>. Copy your username and access key from Account Settings > [Password & Security](https://www.testmuai.com/login/?redirectTo=https://accounts.lambdatest.com/security/username-accesskey).
 - **KaneAI and Test Manager access.** The **Automate with KaneAI** action requires KaneAI access.
 - **ACCELQ access.** You need the Navigator **Scenarios** grid and the **Test Results** grid. ACCELQ's docs do not describe a plan or role limit for the Scenario export.
 - **The ACCELQ Agent Dashboard.** You need it only for Step 2.

@@ -135,7 +135,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 
 # Migrating From BrowserStack To KaneAI
 * * *
-This guide covers your BrowserStack migration to KaneAI: how to move your tests to <BrandName /> and re-create the flows you want in KaneAI. It covers Selenium and Playwright scripts on Automate, Appium scripts on App Automate, Low Code Automation tests and Test Management test cases. <!-- Source: https://www.browserstack.com/docs/low-code-automation/advanced-use-cases/export-tests (product menu and framework lists), checked 2026-10-16 -->
+This guide covers your BrowserStack migration to KaneAI, an AI testing product from <BrandName />: how to move your tests to <BrandName /> and re-create the flows you want in KaneAI. It covers Selenium and Playwright scripts on Automate, Appium scripts on App Automate, Low Code Automation tests and Test Management test cases. <!-- Source: https://www.browserstack.com/docs/low-code-automation/advanced-use-cases/export-tests (product menu and framework lists), checked 2026-10-16 -->
 
 
 <b>[Note: KaneAI does not import or convert BrowserStack tests. You run scripts and exported Low Code Automation tests on the <BrandName /> cloud. Then you import test cases into Test Manager and re-create flows in KaneAI in natural language.]</b>
@@ -160,7 +160,7 @@ To move only Selenium scripts to the grid, see [How to migrate from BrowserStack
 
 ## Before You Start
 
-- **A <BrandName /> account.** Create one on the <a href="https://www.testmuai.com/register/" onClick={CookieTrackingSignup}><BrandName /> signup page</a>. Your username and access key are under Account Settings > [Password & Security](https://www.testmuai.com/login/?redirectTo=https://accounts.lambdatest.com/security/username-accesskey).
+- **A <BrandName /> account.** Create one on the <a href="https://www.testmuai.com/register/?redirectTo=https://kaneai.lambdatest.com/agent" onClick={CookieTrackingSignup}><BrandName /> signup page</a>. Your username and access key are under Account Settings > [Password & Security](https://www.testmuai.com/login/?redirectTo=https://accounts.lambdatest.com/security/username-accesskey).
 - **[KaneAI](/support/docs/getting-started-with-kane-ai/) and [Test Manager](/support/docs/test-manager/) access.** The **Automate with KaneAI** action requires KaneAI access.
 - **The Low Code Automation Pro plan, if you export Low Code Automation tests.** BrowserStack offers the Export Tests feature only on this plan. The export API uses your BrowserStack username and access key. <!-- Sources: https://www.browserstack.com/docs/low-code-automation/advanced-use-cases/export-tests, https://www.browserstack.com/docs/low-code-automation/advanced-use-cases/export-tests/get-tests-api, https://www.browserstack.com/docs/low-code-automation/advanced-use-cases/export-tests/bulk-export, checked 2026-10-16 -->
 - **Node.js and npm.** You install the Selenium IDE (SIDE) Runner with npm. BrowserStack's bulk export script also needs jq. <!-- Source: https://www.browserstack.com/docs/low-code-automation/advanced-use-cases/export-tests/bulk-export, checked 2026-10-16 -->
@@ -202,7 +202,7 @@ To export every test, use the shell script on BrowserStack's **Bulk export tests
 These guides cover the changes for each framework:
 
 - **Selenium:** [How to migrate from BrowserStack to <BrandName />](/support/docs/browserstack-to-testmu-migration-guide/) covers credentials, the hub URL and capabilities.
-- **Appium:** [Migrate Appium Tests](/support/docs/migrate-appium-tests-from-browserstack-and-saucelabs/) covers authentication, the hub URL and desired capabilities.
+- **Appium:** [Migrate Appium Tests](/support/docs/migrate-appium-tests-from-browserstack-and-saucelabs/) covers authentication, the hub URL and desired capabilities. For App Automate suites, [How to Migrate Appium Tests From BrowserStack App Automate to <BrandName />](https://www.testmuai.com/blog/migrate-browserstack-app-automate-appium/) walks through the move step by step.
 - **Playwright:** [How to Migrate Existing Playwright Tests to <BrandName />](/support/docs/migrate-existing-playwright-tests/) shows how to connect Playwright to the <BrandName /> CDP endpoint.
 - **Capability names:** the [<BrandName /> Capability Map](/support/docs/testmu-capability-map/) shows BrowserStack and <BrandName /> capabilities side by side.
 

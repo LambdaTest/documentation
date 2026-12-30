@@ -43,7 +43,7 @@ If you chose **Self Hosted**, you'll connect using your **Azure DevOps URL** and
 
 Your **Azure DevOps URL** is the domain name. Log into your Azure DevOps account and you'll find it under your organization.
 
-If you are already inside a project in your Azure DevOps account, you'll find it in the URL. For example: `https://dev.azure.com/`**salmank0856**
+If you are already inside a project in your Azure DevOps account, you'll find it in the URL. For example: `https://dev.azure.com/`**your-org-name**
 
 **What is my Azure DevOps Access Token?**
 

@@ -1,6 +1,6 @@
 ---
 id: test-case-deduplication
-title: Find and Remove Duplicate Test Cases With AI Test Case Deduplication
+title: "Find and Remove Duplicate Test Cases with AI"
 hide_title: true
 sidebar_label: AI Test Deduplication
 description: Scan a Test Manager project for duplicate test cases with AI, review each match side by side, and delete the duplicates you no longer need.
@@ -31,7 +31,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/test-case-deduplication/"
     },
-    "headline": "Find and Remove Duplicate Test Cases With AI Test Case Deduplication",
+    "headline": "Find and Remove Duplicate Test Cases with AI",
     "description": "Scan a Test Manager project for duplicate test cases with AI, review each match side by side, and delete the duplicates you no longer need.",
     "url": "https://www.testmuai.com/support/docs/test-case-deduplication/",
     "image": {
@@ -110,9 +110,9 @@ A test case that has only a title, with no steps or description, is still scanne
 
 ## Run a duplicate scan
 
-1. Open your project in Test Manager and go to the **Test Cases** tab. Click **Review Duplicates** in the toolbar.
+1. In your project, select **Test cases** under **Test Manager**. Select **Review Duplicates** in the toolbar.
 
-<img loading="lazy" src={require('../assets/images/test-manager/test-cases/deduplication/review-duplicates-button.png').default} alt="review-duplicates-button" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/test-manager/test-factory/tm-review.png').default} alt="Review Duplicates beside Generate with AI and Add Test Case" className="doc_img"/>
 
 2. In the **Review Duplicates** panel, configure **Scan Settings**:
 

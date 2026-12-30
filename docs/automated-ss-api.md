@@ -3,7 +3,7 @@ id: automated-ss-api
 title: Automated Screenshot API For Cross Browser Testing
 hide_title: true
 sidebar_label: Automated Screenshot API
-description: Automated Screenshot API will help you capture full-page screenshots of any URL by invoking an API call to TestMu AI cloud servers. You can ensure cross browser compatibility of your website stays in check by performing bulk screenshot testing on a regular basis.
+description: "Automated Screenshot API will help you capture full-page screenshots of any URL by invoking an API call to TestMu AI cloud servers."
 keywords:
   - automated screenshot api
   - automated screenshot generation
@@ -36,7 +36,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/automated-screenshot-api-for-cross-browser-testing/"
     },
     "headline": "Automated Screenshot API For Cross Browser Testing",
-    "description": "Automated Screenshot API will help you capture full-page screenshots of any URL by invoking an API call to TestMu AI cloud servers. You can ensure cross browser compatibility of your website stays in check by performing bulk screenshot testing on a regular basis.",
+    "description": "Automated Screenshot API will help you capture full-page screenshots of any URL by invoking an API call to TestMu AI cloud servers.",
     "url": "https://www.testmuai.com/support/docs/automated-screenshot-api-for-cross-browser-testing/",
     "image": {
       "@type": "ImageObject",
@@ -592,3 +592,7 @@ Client URL: curl -X PUT "https://api.lambdatest.com/screenshots/v1/stop/TES10096
 
 > **Note:** This will terminate only a running test session. Providing a TestID of an already completed test session will provide you with a 404 error as the server response.
 
+## Related guides
+
+- [Default browsers for screenshot testing](/support/docs/default-list-of-mobile-and-desktop-browsers-for-automated-screenshot-testing/): the mobile and desktop browsers used when a request names none.
+- [WordPress plugin](/support/docs/wordpress-plugin/): take screenshots of your pages and posts from the WordPress dashboard.

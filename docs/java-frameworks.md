@@ -134,7 +134,7 @@ You can run on 10,000+ browser and OS combinations, and the setup is the same fo
 
 Before running any framework below, set up a TestMu AI account, your credentials, the JDK, and Maven.
 
-1. [Create a TestMu AI account](https://www.testmuai.com/register/) if you don't have one.
+1. [Create a TestMu AI account](https://www.testmuai.com/register/?redirectTo=https://automation.lambdatest.com/build) if you don't have one.
 2. Get your **Username** and **Access Key** from the [TestMu AI Dashboard](https://www.testmuai.com/login/?redirectTo=https://accounts.lambdatest.com/dashboard).
 3. Install the [Java Development Kit (JDK)](https://www.oracle.com/java/technologies/downloads/) 11 or later.
 4. Install [Apache Maven](https://maven.apache.org/). The framework sample projects below all build with Maven.
@@ -200,7 +200,7 @@ The TestNG and JUnit sample projects read these two variables with `System.geten
 ## How the Sample Test Works
 ---
 
-All the framework repos below run the **same** sample test, so you only need to understand it once. The test opens the [to-do app](https://lambdatest.github.io/sample-todo-app/), marks the first two items done, adds a new item, and verifies it appears:
+All the framework repos below run the **same** sample test, so you only need to understand it once. The test opens the [to-do app](https://github.com/LambdaTest/sample-todo-app), marks the first two items done, adds a new item, and verifies it appears:
 
 <VerifiedTag value="Verified" />
 

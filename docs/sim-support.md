@@ -138,9 +138,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 
 SIM and eSIM automation on TestMu AI lets you test SMS-driven flows like OTP verification and two-factor authentication on real devices. Request SIM-enabled devices, retrieve phone numbers at runtime, and poll incoming SMS to validate secure onboarding without physical phones.
 
-**SMS-based authentication** is one of the most widely used security and identity verification methods. Automating these flows ensures consistent validation, reduces manual effort, and helps uncover edge cases early in the testing cycle.
-
-With **<BrandName />**, you can automate SIM and eSIM scenarios on **Real Devices**. From requesting SIM-enabled devices to retrieving phone numbers and polling incoming SMS for OTP validation, <BrandName /> provides an end-to-end setup for testing SMS-driven features in your automation suite.
+To do the same by hand in a live session, see [SIM and eSIM on real devices](/support/docs/sim-support-realdevices/).
 
 :::note Plus Plan Feature
 This feature is available exclusively with the **Real Device Plus Automation Cloud** Plan.
@@ -185,7 +183,7 @@ When automating SIM or eSIM scenarios on real devices, you can **customize** you
 | Configuration | Type       | Example                  | Description |
 |-----------|------------|--------------------------|-------------|
 | region    | String     | "IND", "USA" ,"IRL"            | ISO country code for SIM region. |
-| carrier   | String  | ["airtel"] or ["jio","vodafone"] | Select preferred carrier(s). |
+| carrier   | Array of strings | ["airtel"] or ["jio","vodafone"] | Select preferred carrier(s). |
 | esim      | Boolean    | true                     | Request an eSIM-enabled device (iOS only). |
 
 :::info
@@ -207,15 +205,15 @@ To enable SIM & eSIM support, include the following capability in your automatio
 <VerifiedTag value="Verified" />
 
 ```python title="iOS(.ipa)"
- desired_caps = {
+desired_caps = {
     'platformName': 'iOS',
     'platformVersion': '16.0',
     'deviceName': 'iPhone 14',
+    'isRealMobile': True,
     'app': 'YOUR_APP_ID',
     'enableSim': True,
     'simOptions': {
-        'region': 'IND',
-        'carrier': ['airtel', 'vodafone'],
+        'region': 'USA',
         'esim': True
     }
 }
@@ -229,8 +227,9 @@ To enable SIM & eSIM support, include the following capability in your automatio
 ```python title="Android(.apk)"
 desired_caps = {
     'platformName': 'Android',
-    'platformVersion': '16',
+    'platformVersion': '15',
     'deviceName': 'Galaxy S25',
+    'isRealMobile': True,
     'app': 'YOUR_APP_ID',
     'enableSim': True,
     'simOptions': {
@@ -244,6 +243,8 @@ desired_caps = {
 
 </Tabs>
 
+
+With Appium Python Client 2.3.0 or later, put these settings in an `lt:options` dictionary, as shown in [Appium with Python](/support/docs/appium-python/).
 
 ### Step 2: Retrieve SIM Properties at Runtime
 

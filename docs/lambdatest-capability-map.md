@@ -1,6 +1,6 @@
 ﻿---
 id: capability-map
-title: TestMu AI Capability Map to Migrate from BrowserStack & Sauce Labs
+title: "Capability Map: Migrate from BrowserStack and Sauce Labs"
 hide_title: true
 sidebar_label: TestMu AI Migration Guide
 description: A quick guide on TestMu AI Capability Map to Migrate from BrowserStack & Sauce Labs.
@@ -33,7 +33,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/testmu-capability-map/"
     },
-    "headline": "TestMu AI Capability Map to Migrate from BrowserStack & Sauce Labs",
+    "headline": "Capability Map: Migrate from BrowserStack and Sauce Labs",
     "description": "A quick guide on TestMu AI Capability Map to Migrate from BrowserStack & Sauce Labs.",
     "url": "https://www.testmuai.com/support/docs/testmu-capability-map/",
     "image": {
@@ -137,13 +137,15 @@ Switching automation platforms can seem challenging, but a clear capability comp
 
 <BrandName /> provides a cloud-based test execution environment that supports various automation frameworks, real device testing, visual validations, debugging tools, and analytics, making it a flexible option for organizations aiming to optimize and modernize their testing workflows.
 
+Mapping capabilities across hundreds of tests is work our engineers take on in [QA outsourcing for teams with an existing suite](https://www.testmuai.com/qa-outsourcing-services/#existing-tests).
+
 
 ## Authentication & <BrandName /> Hub Configuration
 
 To migrate your automation tests from BrowserStack or Sauce Labs to <BrandName />, you must add <BrandName /> authentication credentials and configure the execution hub endpoint.
 
 ### Add Authentication Credentials
-Firstly, you need to change the authentication in your configuration settings of your test suite. For running tests on <BrandName /> Selenium Grid, you need to have a valid user_name and access_key to perform tests on our Grid. In case you do not have an account on <BrandName />, visit the <a href="https://www.testmuai.com/register/" onClick={CookieTrackingSignup}><BrandName /> signup page</a> and create a new account.
+Firstly, you need to change the authentication in your configuration settings of your test suite. For running tests on <BrandName /> Selenium Grid, you need to have a valid user_name and access_key to perform tests on our Grid. In case you do not have an account on <BrandName />, visit the <a href="https://www.testmuai.com/register/?redirectTo=https://automation.lambdatest.com/build" onClick={CookieTrackingSignup}><BrandName /> signup page</a> and create a new account.
 
 
 

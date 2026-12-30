@@ -3,7 +3,7 @@ id: account-management
 title: Account Management
 hide_title: true
 sidebar_label: Overview
-description: Guide tpage to access the different components related to Account Management like Managing Subscriptions, Work on Service Accounts, Concurrency distribution in Sub-Organization, Support Access, Team Management, Multi Factor Authentication, hopw to Delete your Account, Group Management, Check Audit logs.
+description: "Account Management guides: subscriptions, service accounts, sub-organization concurrency, support access, teams, MFA, groups, audit logs and account deletion."
 keywords:
   - testmu ai automation
   - testmu ai hyperexecute
@@ -39,7 +39,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/account-management/"
     },
     "headline": "Account Management",
-    "description": "Guide tpage to access the different components related to Account Management like Managing Subscriptions, Work on Service Accounts, Concurrency distribution in Sub-Organization, Support Access, Team Management, Multi Factor Authentication, hopw to Delete your Account, Group Management, Check Audit logs.",
+    "description": "Account Management guides: subscriptions, service accounts, sub-organization concurrency, support access, teams, MFA, groups, audit logs and account deletion.",
     "url": "https://www.testmuai.com/support/docs/account-management/",
     "image": {
       "@type": "ImageObject",

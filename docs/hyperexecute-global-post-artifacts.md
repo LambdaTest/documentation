@@ -3,7 +3,7 @@ id: hyperexecute-global-post-artifacts
 title: "Download and Process Job Artifacts in Global Post"
 hide_title: false
 sidebar_label: Process Artifacts in Global Post
-description: Download every task's artifacts onto a VM after your HyperExecute job finishes, run custom shell commands to merge or transform them, upload the results to the dashboard, and optionally email them out.
+description: "Download every task's artifacts to a VM after a HyperExecute job, run shell commands to merge or transform them, and upload results to the dashboard."
 keywords:
   - lambdaTest
   - testmu ai hyperexecute
@@ -33,7 +33,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/hyperexecute-global-post-artifacts/"
     },
     "headline": "Download and Process Job Artifacts in Global Post",
-    "description": "Download every task's artifacts onto a VM after your HyperExecute job finishes, run custom shell commands to merge or transform them, upload the results to the dashboard, and optionally email them out.",
+    "description": "Download every task's artifacts to a VM after a HyperExecute job, run shell commands to merge or transform them, and upload results to the dashboard.",
     "url": "https://www.testmuai.com/support/docs/hyperexecute-global-post-artifacts/",
     "image": {
       "@type": "ImageObject",

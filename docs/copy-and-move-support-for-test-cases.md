@@ -97,44 +97,45 @@ Need the same test case in several projects without creating copies? [Share it a
 
 **How to Copy Multiple Test Cases to other Projects & Folders**
 
-1. Navigate to the list of test cases in your project. Multi-select the test cases you wish to move or copy to specific folders. Click on the **Bulk Actions** button at the top right of the screen. In the dropdown menu, select **Copy**.
+1. In **Test cases**, select the cases you want to copy.
+2. Open **More** above the list and select **Copy**.
+
+   <img loading="lazy" src={require('../assets/images/test-manager/ai-test-factory/copy.png').default} alt="More menu with Copy highlighted for the selected test cases" className="doc_img"/>
 
 :::tip
- You can also **select all test cases** in one step by clicking on the top most Tickbox, highlighted below :
+You can also use the checkbox above the list to select all test cases on the page.
 :::
 
-<img loading="lazy" src={require('../assets/images/mobile-app-testing/bulk_copy_testcases.jpeg').default} alt="Real "  className="doc_img" width="1366" height="629"/>
-
-2. In the dropdown menu, select **Project** and **Target Folder** of your choice where you want to copy the selected test cases. 
+3. Choose the destination **Project** and **Target Folder**.
 
 :::note
  Test Cases can be Copied/Moved between Projects.
 :::
 
 
-3. You also have the option to create a new folder or a sub-folder within the main folder by clicking on **Add Folder**.
+4. You also have the option to create a new folder or a sub-folder within the main folder by clicking on **Add Folder**.
 
-<img loading="lazy" src={require('../assets/images/mobile-app-testing/add_folder_bulk_action.jpeg').default} alt="Real "  className="doc_img" width="1366" height="629"/>
+<img loading="lazy" src={require('../assets/images/test-manager/test-factory/tm-copy.jpg').default} alt="Add folder icon next to Search folders in Copy Test Cases" className="doc_img"/>
 
-4. Add the Name of the Folder to be created.
+5. Add the Name of the Folder to be created.
 
 <img loading="lazy" src={require('../assets/images/mobile-app-testing/add_folder_name_bulk_action.jpeg').default} alt="Real "  className="doc_img" width="1366" height="629"/>
 
-5. After selecting or creating the target folder, click on the **Copy** button to complete the process.
+6. After selecting or creating the target folder, click on the **Copy** button to complete the process.
 
 <img loading="lazy" src={require('../assets/images/mobile-app-testing/added_folder_bulk_action.jpeg').default} alt="Real "  className="doc_img" width="1366" height="629"/>
 
-5. A notification will appear at the top right of the screen confirming the test cases have been copied. Click **View Copied Test Cases** to go directly to the new folder and verify the copied test cases. 
+7. A notification will appear at the top right of the screen confirming the test cases have been copied. Click **View Copied Test Cases** to go directly to the new folder and verify the copied test cases.
 
 <img loading="lazy" src={require('../assets/images/mobile-app-testing/bulk_copy_ack.jpeg').default} alt="Real "  className="doc_img" width="1366" height="629"/>
 
-6. The test cases will now be displayed in the selected folder. In this case, we have created a subfolder named **Register** under **Services page** folder, the test cases will be reflected in that location. 
+8. The test cases will now be displayed in the selected folder. In this case, we have created a subfolder named **Register** under **Services page** folder, the test cases will be reflected in that location.
 
 <img loading="lazy" src={require('../assets/images/mobile-app-testing/bulk_copy_res.jpeg').default} alt="Real "  className="doc_img" width="1366" height="629"/>
 
 **How to Duplicate a Single Test Case**
 
-You can also duplicate an individual test case directly from the test case list without using Bulk Actions.
+You can also duplicate an individual test case directly from the test case list without selecting multiple cases.
 
 1. Hover over the test case you want to duplicate and click the three-dot menu icon on the right.
 
@@ -144,14 +145,16 @@ You can also duplicate an individual test case directly from the test case list 
 
 **How to Move Multiple Test Cases to other Projects & Folders**
 
-1. Select multiple test cases of your choice, Click on the **Bulk Actions** button located at the top right of the screen. From the dropdown menu, choose **Move**.  
+1. In **Test cases**, select the cases you want to move.
+2. Open **More** above the list and select **Move**.
 
-<img loading="lazy" src={require('../assets/images/mobile-app-testing/bulk_move_testcases.jpeg').default} alt="Real "  className="doc_img" width="1366" height="629"/>
+   <img loading="lazy" src={require('../assets/images/test-manager/ai-test-factory/move.png').default} alt="More menu with Move highlighted for the selected test cases" className="doc_img"/>
 
-2. In the next dropdown menu, select **Project** and **Target Folder** of your choice and click on **Move Test Cases**.
+3. Choose the destination **Project** and **Target Folder**.
+4. Select **Move**.
 
-<img loading="lazy" src={require('../assets/images/mobile-app-testing/select_folder_bulk_move.jpeg').default} alt="Real "  className="doc_img" width="1600" height="723"/>
+<img loading="lazy" src={require('../assets/images/test-manager/test-factory/tm-target.jpg').default} alt="Move Test Cases with the destination project and Target Folder search" className="doc_img"/>
 
-3. A notification will appear at the top right confirming the test cases have been moved. Click on **View Moved Test Cases** to navigate to the new folder.
+5. A notification will appear at the top right confirming the test cases have been moved. Click on **View Moved Test Cases** to navigate to the new folder.
 
 <img loading="lazy" src={require('../assets/images/mobile-app-testing/bulk_move_ack.jpeg').default} alt="Real "  className="doc_img" width="1600" height="724"/>

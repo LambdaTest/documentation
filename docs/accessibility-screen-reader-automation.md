@@ -2,13 +2,13 @@
 id: accessibility-screen-reader-automation
 title: Screen Reader Automation (Overview)
 sidebar_label: Screen Reader Automation
-description: "Run TalkBack and VoiceOver inside your Appium tests on TestMu AI real devices: auto-generate a Screen Reader Report for every session, or drive the screen reader from your script with executor hooks and assert on what it speaks."
+description: "Run TalkBack and VoiceOver in Appium tests on real devices: auto-generate a Screen Reader Report, or drive the screen reader with hooks and assert its output."
 keywords:
   - screen reader automation
   - talkback automation
   - voiceover automation
   - screen reader report
-  - accessibilityOptions screenReader
+  - accessibilityOptions screenReaderAutomation
   - lambda_executor screenReader
   - appium accessibility testing
   - real devices

@@ -3,7 +3,7 @@ id: bamboo-integration
 title: How to integrate Bamboo with TestMu AI
 hide_title: true
 sidebar_label: Bamboo
-description: Deploy your code in a reliable manner at scale using Bamboo integration with TestMu AI, and ensure it looks robust across every browser with Selenium Grid on cloud.
+description: "Deploy code reliably at scale with the Bamboo integration for TestMu AI, and check it across every browser with Selenium Grid on the cloud."
 keywords:
   - bamboo integrations
   - testmu ai integrations with ci/cd tools
@@ -29,7 +29,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/bamboo-integration-with-testmu/"
     },
     "headline": "How to integrate Bamboo with TestMu AI",
-    "description": "Deploy your code in a reliable manner at scale using Bamboo integration with TestMu AI, and ensure it looks robust across every browser with Selenium Grid on cloud.",
+    "description": "Deploy code reliably at scale with the Bamboo integration for TestMu AI, and check it across every browser with Selenium Grid on the cloud.",
     "url": "https://www.testmuai.com/support/docs/bamboo-integration-with-testmu/",
     "image": {
       "@type": "ImageObject",

@@ -3,7 +3,7 @@ id: kaneai-kb-mobile-app-testing-patterns
 title: Mobile App Testing Patterns
 hide_title: false
 sidebar_label: Mobile App Testing Patterns
-description: Best practices for authoring reliable native mobile app tests in KaneAI covering Android and iOS patterns, OTP fields, keyboards, pickers, and mobile-specific interactions
+description: "Best practices for authoring reliable native mobile app tests in KaneAI: Android and iOS patterns, OTP fields, keyboards, pickers and mobile interactions."
 keywords:
   - testmu ai automation
   - testmu ai kaneai
@@ -35,7 +35,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/kaneai-kb-mobile-app-testing-patterns/"
     },
     "headline": "Mobile App Testing Patterns",
-    "description": "Best practices for authoring reliable native mobile app tests in KaneAI covering Android and iOS patterns, OTP fields, keyboards, pickers, and mobile-specific interactions",
+    "description": "Best practices for authoring reliable native mobile app tests in KaneAI: Android and iOS patterns, OTP fields, keyboards, pickers and mobile interactions.",
     "url": "https://www.testmuai.com/support/docs/kaneai-kb-mobile-app-testing-patterns/",
     "image": {
       "@type": "ImageObject",
@@ -247,7 +247,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "text": "-- Set location to New York --\n-- (Configured in session settings before test starts) --\nassert \"Stores near New York\" is visible"
       }
     ],
-    "dateModified": "2026-09-09T20:20:47+05:30"
+    "dateModified": "2026-12-18T20:25:00+05:30"
   }) }}
 />
 
@@ -258,7 +258,7 @@ Mobile native app testing in KaneAI follows many of the same principles as web t
 1. Navigate to the [KaneAI home page](https://www.testmuai.com/login/?redirectTo=https://kaneai.lambdatest.com/objective)
 2. Choose **App Test** (Android or iOS)
 3. Select a real device from the device cloud
-4. Upload your app (APK for Android, IPA for iOS) or select a previously uploaded app
+4. Upload your app (APK for Android, IPA for iOS), select a previously uploaded app, or [install a release from Firebase](/support/docs/author-your-first-mobile-app-test/#install-an-app-from-firebase)
 5. Start authoring with natural language instructions
 
 ## Keyboard Handling

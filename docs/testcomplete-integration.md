@@ -3,7 +3,7 @@ id: testcomplete-integration
 title: TestComplete
 hide_title: false
 sidebar_label: TestComplete
-description: TestMu AI offers integration with TestComplete to help you perform web and app automation testing on 50,000+ real devices and 10,000+ browser/device combinations.
+description: "Integrate TestComplete with TestMu AI to run web and app automation tests on 50,000+ real devices and 10,000+ browser/device combinations."
 keywords:
 - testmu ai integrations
 - testmu ai integrations with testcomplete
@@ -38,7 +38,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/testcomplete-integration/"
     },
     "headline": "TestComplete",
-    "description": "TestMu AI offers integration with TestComplete to help you perform web and app automation testing on 50,000+ real devices and 10,000+ browser/device combinations.",
+    "description": "Integrate TestComplete with TestMu AI to run web and app automation tests on 50,000+ real devices and 10,000+ browser/device combinations.",
     "url": "https://www.testmuai.com/support/docs/testcomplete-integration/",
     "image": {
       "@type": "ImageObject",

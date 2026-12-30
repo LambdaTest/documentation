@@ -3,7 +3,7 @@ id: circle-ci-with-hyperexecute
 title: CircleCI Integration with Hyperexecute
 hide_title: false
 sidebar_label: CircleCI
-description: HyperExecute integrates with CircleCI to boost your go-to market delivery. Perform automated cross browser testing with TestMu AI to ensure your development code renders seamlessly through an online Selenium grid providing 3000+ real browsers running through machines.
+description: "HyperExecute integrates with CircleCI to boost your go-to market delivery."
 keywords:
   - testmu ai integrations
   - testmu ai integrations with ci/cd tools
@@ -33,7 +33,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/circle-ci-with-hyperexecute/"
     },
     "headline": "CircleCI Integration with Hyperexecute",
-    "description": "HyperExecute integrates with CircleCI to boost your go-to market delivery. Perform automated cross browser testing with TestMu AI to ensure your development code renders seamlessly through an online Selenium grid providing 3000+ real browsers running through machines.",
+    "description": "HyperExecute integrates with CircleCI to boost your go-to market delivery.",
     "url": "https://www.testmuai.com/support/docs/circle-ci-with-hyperexecute/",
     "image": {
       "@type": "ImageObject",

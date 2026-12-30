@@ -1,9 +1,9 @@
 ---
 id: kane-ai-exploration-guide
-title: "Kane Exploration in KaneAI: Map Your Web App and Design Tests From It"
+title: "Kane Exploration: Map Your Web App and Design Tests"
 hide_title: false
 sidebar_label: Exploration
-description: Start a Kane Exploration from the URL of your web app in KaneAI. Browser agents map its screens, flows and findings, design use cases and test cases into your Test Manager project, and Traceability traces each one to its proof.
+description: "Start a Kane Exploration from the URL of your web app in KaneAI."
 keywords:
   - kane exploration
   - kaneai exploration
@@ -55,11 +55,18 @@ Use Kane Exploration when you have an app but no written requirements, or to fin
 ## Before you start
 
 - A <BrandName /> account on a plan that includes Kane Exploration.
-- A Test Manager project for the exploration. One project holds one exploration of one URL.
+- A Test Manager project for the exploration. You can create one during setup. One project holds one exploration of one URL.
 - Permission to create test cases in that project. Without it, the map still builds, but no tests are designed.
-- Credits. An exploration and each design job spend credits.
+- Credits. An exploration and each design job spend credits. See [How credits are consumed](#how-credits-are-consumed).
 
 ## Start an exploration
+
+:::note
+To explore an app in a new project, select **Exploration** in the AI Test Factory sidebar and then **New Exploration**. Enter a **Project name** and an **Application URL**. This flow creates a new project for the exploration and its findings.
+
+To use an existing project, follow the steps below.
+:::
+<img loading="lazy" src={require('../assets/images/test-manager/ai-test-factory/explore.jpg').default} alt="New Exploration setup showing the Project name and Application URL fields and the new project notice" className="doc_img"/>
 
 1. Open your Test Manager project and select the **Exploration** tab. A project that has never been explored shows **Map this application before you test it**, with a **Set Up Exploration** button and the matching `kane-cli explore run` command for anyone who prefers the terminal.
 
@@ -199,6 +206,31 @@ Select **Re-explore** on the **Exploration** tab. Everything is prefilled from t
 - The application URL cannot change, because the map belongs to that URL. To explore another URL, start a new project.
 - Each new run adds to the same map: it tags new and changed screens, re-checks the flows that changed and reruns earlier findings.
 - Only one run of an exploration can go at a time.
+
+## How credits are consumed
+
+Kane Exploration has no fixed credit rate per minute, per run or per use case. Credits are calculated from the LLM tokens each run consumes.
+
+Usage depends on:
+
+- The size of your application.
+- The number of screens and flows explored.
+- How broad your objective and instructions are.
+
+As a guide:
+
+| Run length | Typical usage |
+|------------|---------------|
+| 15 to 50 minutes | About 150 to 350 credits |
+| Reaches the 90-minute limit | About 400 to 700 credits |
+
+Large applications can use more. Exploration is AI-driven and may take a different path each time, so usage can vary between runs even when the application and instructions are the same.
+
+Design jobs, which write use cases and test cases from the map, also spend credits. Running an exploration again adds to the existing map and spends credits for the new run, which may be more or less than the previous run.
+
+If your credits run out during an exploration, the run stops with a credit error. [Add credits](https://billing.lambdatest.com/billing/credits), then run the exploration again.
+
+To keep usage low, start with one area of your application and give a focused objective. Admins can see credit usage under [Billing > Credits](https://billing.lambdatest.com/billing/credits). In Kane CLI, `kane-cli explore sessions <id>` lists the credits each run used.
 
 ## Related
 

@@ -1,9 +1,9 @@
 ---
 id: deep-dive-into-hyperexecute-yaml
-title: Deep Dive into HyperExecute YAML
+title: "HyperExecute YAML Flags Explained in Depth"
 hide_title: false
 sidebar_label: Deep Dive into HyperExecute YAML
-description: This document delivers detailed elucidations for each and every YAML flags, offering an in-depth understanding of each configuration parameter
+description: "Detailed explanations of each HyperExecute YAML flag, with an in-depth look at what every configuration parameter does."
 keywords:
   - TestMu AI Hyperexecute
   - TestMu AI Hyperexecute help
@@ -31,8 +31,8 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/"
     },
-    "headline": "Deep Dive into HyperExecute YAML",
-    "description": "This document delivers detailed elucidations for each and every YAML flags, offering an in-depth understanding of each configuration parameter",
+    "headline": "HyperExecute YAML Flags Explained in Depth",
+    "description": "Detailed explanations of each HyperExecute YAML flag, with an in-depth look at what every configuration parameter does.",
     "url": "https://www.testmuai.com/support/docs/deep-dive-into-hyperexecute-yaml/",
     "image": {
       "@type": "ImageObject",
@@ -157,7 +157,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "matrix",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "runson: ${matrix.os}\n\nmatrix:\n  os: [\"win\", \"mac\", \"linux\"]\n  version: [\"latest, dev\"]\n  browser: [\"Chrome\", \"Firefox\"]\n  files: [\"@File1\",\"@File2\"]"
+        "text": "runson: ${matrix.os}\n\nmatrix:\n  os: [\"win\", \"mac\", \"linux\"]\n  version: [\"latest\", \"dev\"]\n  browser: [\"Chrome\", \"Firefox\"]\n  files: [\"@File1\",\"@File2\"]"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -178,7 +178,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "testSuites",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "testSuites: - mvn test -Dtest=$files"
+        "text": "testSuites:\n  - mvn test -Dtest=$files"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -192,7 +192,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Platform specific parallelism -> macParallelism, winParallelism, and linuxParallelism",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "parallelism: 2\nlinuxParallelism: 2\nwinParallelism: 1\nmacParallelism: 3\n\nmatrix:\n os: [win, mac]\n version: [1, 2, 3]\n browser: [chrome]"
+        "text": "parallelism: 2\nlinuxParallelism: 2\nwinParallelism: 1\nmacParallelism: 3\n\nmatrix:\n os: [linux, win, mac]\n version: [1, 2, 3]\n browser: [chrome]"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -206,7 +206,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Platform specific testRunnerCommand",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "testRunnerCommand: mvn test -Dcucumber.options=\"$test\" -Dscenario=\"$test\" -DOs=\"win 10\"\nlinuxTestRunnerCommand: mvn test `-Dcucumber.options=\"$test\"`  `-Dscenario=\"$test\"`   `-DOs=\"linux\"`\nwinTestRunnerCommand: mvn test `-Dcucumber.options=\"$test\"` `-Dscenario=\"$test\"`  `-DOs=\"win 10\"`\nmacTestRunnerCommand: mvn test -Dcucumber.options=\"$test\" -Dscenario=\"$test\" -DOs=\"mac\""
+        "text": "testRunnerCommand: mvn test -Dcucumber.options=\"$test\" -Dscenario=\"$test\" -DOs=\"win 10\"\nlinuxTestRunnerCommand: mvn test -Dcucumber.options=\"$test\" -Dscenario=\"$test\" -DOs=\"linux\"\nwinTestRunnerCommand: mvn test `-Dcucumber.options=\"$test\" `-Dscenario=\"$test\" `-DOs=\"win 10\"\nmacTestRunnerCommand: mvn test -Dcucumber.options=\"$test\" -Dscenario=\"$test\" -DOs=\"mac\""
       },
       {
         "@type": "SoftwareSourceCode",
@@ -220,7 +220,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "cacheKey",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "cacheKey: {{ checksum \"dir1/dir2/package-lock.json\" }}"
+        "text": "cacheKey: '{{ checksum \"dir1/dir2/package-lock.json\" }}'"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -367,7 +367,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "uploadArtefacts",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "uploadArtefacts:\n\n# Will upload your reports from target/site/** to HyperExecute as FinalReport\n  - name: FinalReport \n    path:\n    - target/site/**\n  \n  # Will upload your Surefire reports from target/surefire-reports/**to HyperExecute as Surefire Report\n  - name: Surefire Report\n     path:\n     - target/surefire-reports/**"
+        "text": "uploadArtefacts:\n\n# Will upload your reports from target/site/** to HyperExecute as FinalReport\n  - name: FinalReport \n    path:\n    - target/site/**\n  \n  # Will upload your Surefire reports from target/surefire-reports/**to HyperExecute as Surefire Report\n  - name: Surefire Report\n    path:\n    - target/surefire-reports/**"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -486,7 +486,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "project",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "# 'id' is mandatory; 'name' is optional. You can pass both or just the 'id'.\nproject:\n  name: 'demo-project' # Optional\n  id: '1abc2345-56de-7890-f1cg-h2ij34k56789' # Mandatory"
+        "text": "# Pass 'id' to use an existing project. With only 'name', the project of that name is used or created.\nproject:\n  name: 'demo-project'\n  id: '1abc2345-56de-7890-f1cg-h2ij34k56789'"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -633,21 +633,21 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Code sample 80",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "The objects with **usernames** `\"abc\"` and `\"bcd\"` and **tags** `\"@x\"` and `\"@y\"` are selected as they meet the criteria defined by the attributes filter.\n\n#### Indexing and Test Case Distribution:\nAfter filtering, the JSON data is indexed to distribute test cases. Here\u2019s how the distribution works:\n- **VM Allocation:** Each filtered JSON object corresponds to a separate VM. If the filtered JSON contains 3 objects, 3 VMs are allocated.\n- **Test Case Distribution:** Test cases are then distributed across these VMs. For each VM, test cases are distributed based on the `username` present in the filtered JSON objects. All test cases related to the same `username` are assigned to the VMs containing that `username`.\n\nSo as per the above filtered JSON data:\n\n- **VM1** will receive all test cases related to `username: \"abc\"`\n  ```javascript\n  {\n    \"accesskey\": \"jhscuystc7ewgucu79as8yc9\",\n    \"username\": \"abc\",\n    \"tags\": \"@x\"\n  }"
+        "text": "The objects with **usernames** `\"abc\"` and `\"bcd\"` and **tags** `\"@x\"` and `\"@y\"` are selected as they meet the criteria defined by the attributes filter.\n\n#### Indexing and Test Case Distribution:\nAfter filtering, the JSON data is indexed to distribute test cases. Here\u2019s how the distribution works:\n- **VM Allocation:** Each filtered JSON object corresponds to a separate VM. If the filtered JSON contains 3 objects, 3 VMs are allocated.\n- **Test Case Distribution:** Test cases are then distributed across these VMs. For each VM, test cases are distributed based on the `username` present in the filtered JSON objects. All test cases related to the same `username` are assigned to the VMs containing that `username`.\n\nSo as per the above filtered JSON data:\n\n- **VM1** will receive all test cases related to `username: \"abc\"`\n  ```javascript\n  {\n    \"accesskey\": \"YOUR_ACCESS_KEY\",\n    \"username\": \"abc\",\n    \"tags\": \"@x\"\n  }"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Indexing and Test Case Distribution:",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "  {\n    \"accesskey\": \"cjdy87328yeiqhd93urd28hh\",\n    \"username\": \"bcd\",\n    \"tags\": \"@y\"\n  }"
+        "text": "  {\n    \"accesskey\": \"YOUR_SECOND_ACCESS_KEY\",\n    \"username\": \"bcd\",\n    \"tags\": \"@y\"\n  }"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Indexing and Test Case Distribution:",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "  {\n    \"accesskey\": \"jhscuystc7ewgucu79as8yc9\",\n    \"username\": \"abc\",\n    \"tags\": \"@y\"\n  }"
+        "text": "  {\n    \"accesskey\": \"YOUR_ACCESS_KEY\",\n    \"username\": \"abc\",\n    \"tags\": \"@y\"\n  }"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -689,7 +689,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "beforeAll",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "beforeAll:\n  location: local/remote \n  type: discovery/update_payload\n  local: \n    commands:\npip install -r requirements.txt "
+        "text": "beforeAll:\n  location: local/remote \n  type: discovery/update_payload\n  local: \n    commands:\n      - pip install -r requirements.txt"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -745,7 +745,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "collectLocalGitData",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "collectLocalGitData: false,"
+        "text": "collectLocalGitData: false"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -766,7 +766,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "vars",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "vars:\n test: e2e\n framework: net5.0\n runtime: win-x64\n testPath: ${test}\\bin\\build\\${framework}\\${runtime}\npreDirectives:\n Commands:\n  - echo ${framework}"
+        "text": "vars:\n test: e2e\n framework: net5.0\n runtime: win-x64\n testPath: ${test}\\bin\\build\\${framework}\\${runtime}\npreDirectives:\n commands:\n  - echo ${framework}"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -780,14 +780,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "tunnelOpts",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "tunnel: true\ntunnelOpts: \n\targs:\n\t - \"--verbose\""
+        "text": "tunnel: true\ntunnelOpts:\n  args:\n    - \"--verbose\""
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "tunnelOpts",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "tunnel: true\ntunnelOpts: \n\tpreOnly: true\n  #------OR------\n\tpostOnly: true\n  #------OR------\n\tglobal: true\n  #------OR------\n\tsystemProxy: true"
+        "text": "tunnel: true\ntunnelOpts:\n  preOnly: true\n  #------OR------\n  # postOnly: true\n  #------OR------\n  # global: true\n  #------OR------\n  # systemProxy: true"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -1021,7 +1021,6 @@ command: grep 'public class' src/test/java/hyperexecute/*.java | awk '{print$3}'
 ```
 
 :::tip
-- Test orchestration will happen with [`mode: local`](/support/docs/deep-dive-into-hyperexecute-yaml/#mode) only.
 - 📕 Learn how to perform [dependent test discovery](/support/docs/hyperexecute-how-to-perform-dependent-test-based-discovery/).
 :::
 
@@ -1050,7 +1049,7 @@ runson: ${matrix.os}
 
 matrix:
   os: ["win", "mac", "linux"]
-  version: ["latest, dev"]
+  version: ["latest", "dev"]
   browser: ["Chrome", "Firefox"]
   files: ["@File1","@File2"]
 ```
@@ -1110,7 +1109,8 @@ A command to run the tests that were mentioned in the scenario key for [matrix](
 <VerifiedTag value="Verified" />
 
 ```yaml
-testSuites: - mvn test -Dtest=$files
+testSuites:
+  - mvn test -Dtest=$files
 ```
 
 ***
@@ -1159,7 +1159,7 @@ winParallelism: 1
 macParallelism: 3
 
 matrix:
- os: [win, mac]
+ os: [linux, win, mac]
  version: [1, 2, 3]
  browser: [chrome]
 ``` 
@@ -1190,8 +1190,8 @@ If any of the specific operating system `testRunnerCommand` is not present it wi
 
 ```yaml
 testRunnerCommand: mvn test -Dcucumber.options="$test" -Dscenario="$test" -DOs="win 10"
-linuxTestRunnerCommand: mvn test `-Dcucumber.options="$test"`  `-Dscenario="$test"`   `-DOs="linux"`
-winTestRunnerCommand: mvn test `-Dcucumber.options="$test"` `-Dscenario="$test"`  `-DOs="win 10"`
+linuxTestRunnerCommand: mvn test -Dcucumber.options="$test" -Dscenario="$test" -DOs="linux"
+winTestRunnerCommand: mvn test `-Dcucumber.options="$test" `-Dscenario="$test" `-DOs="win 10"
 macTestRunnerCommand: mvn test -Dcucumber.options="$test" -Dscenario="$test" -DOs="mac"
 ```
 
@@ -1216,7 +1216,7 @@ If you also use Windows, you can use **forward slashes** to specify the cache fi
 <VerifiedTag value="Verified" />
 
 ```yaml
-cacheKey: {{ checksum "dir1/dir2/package-lock.json" }}
+cacheKey: '{{ checksum "dir1/dir2/package-lock.json" }}'
 ```
 :::
 
@@ -1419,7 +1419,7 @@ partialReports:
  frameworkName: extent
 ```
 
-It helps you to view the report on the dashboard itself. You can download the report either from the [jobs detail page](/support/docs/hyperexecute-guided-walkthrough/#job-details-page) or you can pass[`-–download-report`](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/#--download-report) flag in the job triggering command from [HyperExecute CLI](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/).
+It helps you to view the report on the dashboard itself. You can download the report either from the [jobs detail page](/support/docs/hyperexecute-guided-walkthrough/#job-details-page) or you can pass[`--download-report`](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/#--download-report) flag in the job triggering command from [HyperExecute CLI](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/).
 
 :::info
 If you want to generate multiple reports of different types [supported by HyperExecute](/support/docs/hyperexecute-job-reports/):
@@ -1558,8 +1558,8 @@ uploadArtefacts:
   
   # Will upload your Surefire reports from target/surefire-reports/**to HyperExecute as Surefire Report
   - name: Surefire Report
-     path:
-     - target/surefire-reports/**
+    path:
+    - target/surefire-reports/**
 ```
 
 > You can use the flag `--download-artifacts-zip` to download the single zip file for all the artifacts that are generated.
@@ -1591,7 +1591,7 @@ globalPre:
     - "echo 'Setting up environment'"
     - "apt-get update && apt-get install -y curl"
     - "curl -X POST https://api.example.com/init"
-  runson: win
+  runson: linux
   cache: true
 ```
 <!-- 
@@ -1922,12 +1922,11 @@ This flag is used to set the Name of your Projects which would later allow you t
 <VerifiedTag value="Verified" />
 
 ```yaml
-# 'id' is mandatory; 'name' is optional. You can pass both or just the 'id'.
+# Pass 'id' to use an existing project. With only 'name', the project of that name is used or created.
 project:
-  name: 'demo-project' # Optional
-  id: '1abc2345-56de-7890-f1cg-h2ij34k56789' # Mandatory
+  name: 'demo-project'
+  id: '1abc2345-56de-7890-f1cg-h2ij34k56789'
 ```
-:::
 
 <img loading="lazy" src={require('../assets/images/hyperexecute/yaml/project.png').default} alt="project-hyperexecute" className="doc_img "/><br/><br/>
 
@@ -2079,14 +2078,14 @@ This can be utilised for advanced use cases where teams want to define status in
 There are two scenarios associated with it:
 
 #### Scenario 1: When Sessions do not open up for certain scenarios:
--  For certain scenarios that do not open up a session hence no tests are associated with that scenario, because of this the scenario gets marked as skipped and the task as partially completed. Need a way to mark those scenarios as completed/passed instead of skipped and see a green tick instead of a grey tick.
+-  For certain scenarios that do not open up a session hence no tests are associated with that scenario, because of this the scenario gets marked as skipped and the task as partially completed. They show a grey tick, not a green one.
 
 **Solution :** When `scenarioCommandStatusOnly` is set `true` in YAML, it will mark the task as passed even though no test is associated to it. In the given screenshot **task 8** is passed even though no test is associated to it.
 
 <img loading="lazy" src={require('../assets/images/hyperexecute/yaml/scenario-1.png').default} alt="Image" className="doc_img"/>
 
 #### Scenario 2: When test cases are run n no of times:
-- Some times a user might runs some test cases n no of times inherently due to framework retries etc.  Those test cases are considered as separate entries for us, and if one fails, scenario is marked as failed and hence the task and job is marked as fail. Need a way to update status of the task as if a test case first fails and then passes, it should be shown as passing and with green tick. Currently it shows as failed.
+- Some times a user might runs some test cases several times inherently due to framework retries etc.  Those test cases are considered as separate entries for us, and if one fails, scenario is marked as failed and hence the task and job is marked as fail. So a test that fails first and then passes on a retry still shows as failed.
 
 **Solution :** When `scenarioCommandStatusOnly` is set `true` in YAML, it will mark the status of scenario as passed.
 
@@ -2134,7 +2133,7 @@ cypressOps:
   Network: true
   FullHar: true
   geoLocation: IN
-  reporterConfigFile: "reporter_config.json",
+  reporterConfigFile: "reporter_config.json"
   ProjectName: "Cypress_Project"
 ```
 
@@ -2167,6 +2166,12 @@ DataJsonPaths helps to distribute data/configs over the VMs. In this you can cre
   "Password": "pass2"
  }
 ]
+```
+
+Then list the files under `dataJsonPath` in your YAML:
+
+```yaml
+dataJsonPath: ['file1.json', 'file2.json']
 ```
 
 To access the data from the JSON files, there are primarily 2 methods:
@@ -2259,7 +2264,7 @@ dataJsonBuilder:
     ```yaml
     attributes:
       - key: username
-        value: ["abc", "bcd"]
+        values: ["abc", "bcd"]
       - key: tags
         values: ["@x", "@y"]
     ```
@@ -2273,22 +2278,22 @@ dataJsonBuilder:
   ```javascript title="sample.json"
   [
     {
-      "accesskey": "jhscuystc7ewgucu79as8yc9",
+      "accesskey": "YOUR_ACCESS_KEY",
       "username": "abc",
       "tags": "@x"
     },
     {
-      "accesskey": "cjdy87328yeiqhd93urd28hh",
+      "accesskey": "YOUR_SECOND_ACCESS_KEY",
       "username": "bcd",
       "tags": "@y"
     },
     {
-      "accesskey": "jhscuystc7ewgucu79as8yc9",
+      "accesskey": "YOUR_ACCESS_KEY",
       "username": "abc",
       "tags": "@y"
     },
     {
-      "accesskey": "cjdy87328yeiqhd93urd28hh",
+      "accesskey": "YOUR_SECOND_ACCESS_KEY",
       "username": "bcd",
       "tags": "@a"
     }
@@ -2317,17 +2322,17 @@ dataJsonBuilder:
   ```javascript title="sample.json"
   [
     {
-      "accesskey": "jhscuystc7ewgucu79as8yc9",
+      "accesskey": "YOUR_ACCESS_KEY",
       "username": "abc",
       "tags": "@x"
     },
     {
-      "accesskey": "cjdy87328yeiqhd93urd28hh",
+      "accesskey": "YOUR_SECOND_ACCESS_KEY",
       "username": "bcd",
       "tags": "@y"
     },
     {
-      "accesskey": "jhscuystc7ewgucu79as8yc9",
+      "accesskey": "YOUR_ACCESS_KEY",
       "username": "abc",
       "tags": "@y"
     }
@@ -2348,7 +2353,7 @@ So as per the above filtered JSON data:
 
   ```javascript
   {
-    "accesskey": "jhscuystc7ewgucu79as8yc9",
+    "accesskey": "YOUR_ACCESS_KEY",
     "username": "abc",
     "tags": "@x"
   }
@@ -2360,7 +2365,7 @@ So as per the above filtered JSON data:
 
   ```javascript
   {
-    "accesskey": "cjdy87328yeiqhd93urd28hh",
+    "accesskey": "YOUR_SECOND_ACCESS_KEY",
     "username": "bcd",
     "tags": "@y"
   }
@@ -2372,7 +2377,7 @@ So as per the above filtered JSON data:
 
   ```javascript
   {
-    "accesskey": "jhscuystc7ewgucu79as8yc9",
+    "accesskey": "YOUR_ACCESS_KEY",
     "username": "abc",
     "tags": "@y"
   }
@@ -2602,7 +2607,7 @@ Here is the sample code showing how we can use the above mentioned Lambda hooks:
 ```yaml
 ((JavascriptExecutor) driver).executeScript("lambda-start-timer=t1");
 
-  /* Add 5 items in the list */
+  /* Add 15 items in the list */
   Integer item_count = 15;
   for (int count = 1; count <= item_count; count++)
   {
@@ -2620,7 +2625,7 @@ Here is the sample code showing how we can use the above mentioned Lambda hooks:
 ***
 
 ### `matrixEnvPrefix`
-When we run a job in matrix mode, we set the keys with their resolved value as env variables in the scenario being run. The keys are not prefixed and hence, in some cases, we had found out that some variables like "os" can affect your test runs (for example in dotnet build commands). So, if one has an `os` key in `matrix`, it may affect `dotnet build` command if one doesn’t set the matrixEnvPrefix: true in yaml to have the "os" key of matrix available to us as `HE_ENV_os
+When we run a job in matrix mode, we set the keys with their resolved value as env variables in the scenario being run. The keys are not prefixed and hence, in some cases, we had found out that some variables like "os" can affect your test runs (for example in dotnet build commands). So, if one has an `os` key in `matrix`, it may affect `dotnet build` command if one doesn’t set the matrixEnvPrefix: true in yaml to have the "os" key of matrix available to us as `HE_ENV_os`.
 
 ***
 
@@ -2701,7 +2706,7 @@ vars:
  runtime: win-x64
  testPath: ${test}\bin\build\${framework}\${runtime}
 preDirectives:
- Commands:
+ commands:
   - echo ${framework}
 ```
 
@@ -2738,8 +2743,8 @@ The options to use when running the [tunnel](/support/docs/deep-dive-into-hypere
 ```yaml
 tunnel: true
 tunnelOpts: 
-	args:
-	 - "--verbose"
+  args:
+    - "--verbose"
 ```
 
 <VerifiedTag value="Verified" />
@@ -2747,13 +2752,13 @@ tunnelOpts:
 ```yaml
 tunnel: true
 tunnelOpts: 
-	preOnly: true
+  preOnly: true
   #------OR------
-	postOnly: true
+  # postOnly: true
   #------OR------
-	global: true
+  # global: true
   #------OR------
-	systemProxy: true
+  # systemProxy: true
 ```
 
 <VerifiedTag value="Verified" />

@@ -1,6 +1,6 @@
 ﻿---
 id: migrate-legacy-lambdatest
-title: How to Migrate From Legacy Test Execution Platform to TestMu AI
+title: "Migrate from a Legacy Test Platform to TestMu AI"
 hide_title: true
 sidebar_label: Legacy Platform To TestMu AI Migration
 description: Learn how to migrate from legacy test execution platform to TestMu AI cloud platform.
@@ -41,7 +41,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/migrate-from-legacy-platform-to-testmu/"
     },
-    "headline": "How to Migrate From Legacy Test Execution Platform to TestMu AI",
+    "headline": "Migrate from a Legacy Test Platform to TestMu AI",
     "description": "Learn how to migrate from legacy test execution platform to TestMu AI cloud platform.",
     "url": "https://www.testmuai.com/support/docs/migrate-from-legacy-platform-to-testmu/",
     "image": {
@@ -90,7 +90,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Run Your Script Locally",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Java",
-        "text": "// TextValidationTest.java\nimport org.openqa.selenium.By;\nimport org.openqa.selenium.WebDriver;\nimport org.openqa.selenium.chrome.ChromeDriver;\n\npublic class TextValidationTest {\n\n    public static void main(String[] args) throws Exception {\n\n        // ================== Start Local WebDriver ==================\n        WebDriver driver = new ChromeDriver();\n\n        // 1. Open Website\n        driver.get(\"https://ecommerce-playground.lambdatest.io/\");\n\n        // 2. Validate expected UI text\n        String expectedText = \"This is a dummy website for Web Automation Testing\";\n        boolean isTextPresent = driver.getPageSource().contains(expectedText);\n\n        if (isTextPresent) {\n            System.out.println(\"\u2714 Text validation PASSED\");\n            System.out.println(\"Found: \" + expectedText);\n        } else {\n            System.out.println(\"\u2718 Text validation FAILED\");\n        }\n\n        driver.quit();\n    }\n}\n\n``` -->\n\n## Connect Your Local Script to <BrandName />\n\nTo migrate your existing local script to <BrandName />, you only need to update your WebDriver configuration with cloud capabilities and the <BrandName /> Hub URL. Once the credentials and capabilities are added, the same test can run on remote browsers without code logic changes.\n\n\n\n### Authentication\nFirstly, you need to change the authentication in your configuration settings of your test suite. For running tests on <BrandName /> Selenium Grid, you need to have a valid user_name and access_key to perform tests on our Grid. In case you do not have an account on <BrandName />, visit the <a href=\"https://www.testmuai.com/register/\" onClick={CookieTrackingSignup}><BrandName /> signup page<\/a> and create a new account.\n\n\nWhen migrating your Selenium 4 tests from BrowserStack to <BrandName />, the following updates are required in your existing code:\n\n1.  <b>Get <BrandName /> Credentials<\/b>: You can find these credentials under Account Settings > [Password & Security](https://www.testmuai.com/login/?redirectTo=https://accounts.lambdatest.com/security/username-accesskey) and copy your Username and Access Key, then add them to the .env file to keep them safe from public exposure.\n\n2. <b>Create .env file<\/b>: Securely store your <BrandName /> credentials, create a .env file in the root of your project and add the following values:\n"
+        "text": "// TextValidationTest.java\nimport org.openqa.selenium.By;\nimport org.openqa.selenium.WebDriver;\nimport org.openqa.selenium.chrome.ChromeDriver;\n\npublic class TextValidationTest {\n\n    public static void main(String[] args) throws Exception {\n\n        // ================== Start Local WebDriver ==================\n        WebDriver driver = new ChromeDriver();\n\n        // 1. Open Website\n        driver.get(\"https://ecommerce-playground.lambdatest.io/\");\n\n        // 2. Validate expected UI text\n        String expectedText = \"This is a dummy website for Web Automation Testing\";\n        boolean isTextPresent = driver.getPageSource().contains(expectedText);\n\n        if (isTextPresent) {\n            System.out.println(\"\u2714 Text validation PASSED\");\n            System.out.println(\"Found: \" + expectedText);\n        } else {\n            System.out.println(\"\u2718 Text validation FAILED\");\n        }\n\n        driver.quit();\n    }\n}\n\n``` -->\n\n## Connect Your Local Script to <BrandName />\n\nTo migrate your existing local script to <BrandName />, you only need to update your WebDriver configuration with cloud capabilities and the <BrandName /> Hub URL. Once the credentials and capabilities are added, the same test can run on remote browsers without code logic changes.\n\n\n\n### Authentication\nFirstly, you need to change the authentication in your configuration settings of your test suite. For running tests on <BrandName /> Selenium Grid, you need to have a valid user_name and access_key to perform tests on our Grid. In case you do not have an account on <BrandName />, visit the <a href=\"https://www.testmuai.com/register/?redirectTo=https://hyperexecute.lambdatest.com/\" onClick={CookieTrackingSignup}><BrandName /> signup page<\/a> and create a new account.\n\n\nWhen migrating your Selenium 4 tests from BrowserStack to <BrandName />, the following updates are required in your existing code:\n\n1.  <b>Get <BrandName /> Credentials<\/b>: You can find these credentials under Account Settings > [Password & Security](https://www.testmuai.com/login/?redirectTo=https://accounts.lambdatest.com/security/username-accesskey) and copy your Username and Access Key, then add them to the .env file to keep them safe from public exposure.\n\n2. <b>Create .env file<\/b>: Securely store your <BrandName /> credentials, create a .env file in the root of your project and add the following values:\n"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -138,6 +138,8 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 Legacy test execution platforms present various challenges including limited browser and device support, slow test execution, lack of built-in test orchestration, and others; that can impact software quality and increase maintenance efforts and costs. Migrating to a cloud-based test execution platform like <BrandName /> is a smart move for any organization that wants to improve software quality, reduce maintenance efforts, and cut costs. 
 
 In this guide,  we will look at how to migrate from legacy test execution platform to <BrandName />.
+
+If you'd rather have <BrandName /> engineers move a large suite off your in-house grid and keep testing with your team afterwards, see [QA outsourcing with your existing tests](https://www.testmuai.com/qa-outsourcing-services/#existing-tests).
 
 
 <!-- ## Why <BrandName />?
@@ -225,7 +227,7 @@ To migrate your existing local script to <BrandName />, you only need to update 
 
 
 ### Authentication
-Firstly, you need to change the authentication in your configuration settings of your test suite. For running tests on <BrandName /> Selenium Grid, you need to have a valid user_name and access_key to perform tests on our Grid. In case you do not have an account on <BrandName />, visit the <a href="https://www.testmuai.com/register/" onClick={CookieTrackingSignup}><BrandName /> signup page</a> and create a new account.
+Firstly, you need to change the authentication in your configuration settings of your test suite. For running tests on <BrandName /> Selenium Grid, you need to have a valid user_name and access_key to perform tests on our Grid. In case you do not have an account on <BrandName />, visit the <a href="https://www.testmuai.com/register/?redirectTo=https://hyperexecute.lambdatest.com/" onClick={CookieTrackingSignup}><BrandName /> signup page</a> and create a new account.
 
 
 When migrating your Selenium 4 tests from BrowserStack to <BrandName />, the following updates are required in your existing code:
@@ -461,16 +463,7 @@ If you come across any challenges while migrating or need help at any stage, fee
 
 Get in touch with us through our support portal 💬 or community forums 👥.
 
+## Related guides
 
-
-
-
-
-
-
-
-
-
-
-
-
+- [Migrate your Selenium suite](/support/docs/migrate-selenium-test-suite/)
+- [Migrate Appium tests from Sauce Labs](/support/docs/migrate-appium-tests-from-sauce-labs/)

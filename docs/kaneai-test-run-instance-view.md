@@ -3,7 +3,7 @@ id: kaneai-test-run-instance-view
 title: Test Run Instance View
 hide_title: false
 sidebar_label: Test Run Instance View
-description: Learn how to use the Test Run Instance view in KaneAI with Classic Reporting and Evidence Reporting to replay execution steps, inspect logs, and debug failures with AI root cause analysis.
+description: "Use the KaneAI Test Run Instance view with Classic and Evidence Reporting to replay steps, inspect logs and debug failures with AI root cause analysis."
 keywords:
   - test run instance
   - kaneai execution view
@@ -39,7 +39,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/kaneai-test-run-instance-view/"
     },
     "headline": "Test Run Instance View",
-    "description": "Learn how to use the Test Run Instance view in KaneAI with Classic Reporting and Evidence Reporting to replay execution steps, inspect logs, and debug failures with AI root cause analysis.",
+    "description": "Use the KaneAI Test Run Instance view with Classic and Evidence Reporting to replay steps, inspect logs and debug failures with AI root cause analysis.",
     "url": "https://www.testmuai.com/support/docs/kaneai-test-run-instance-view/",
     "image": {
       "@type": "ImageObject",
@@ -249,7 +249,7 @@ Anyone with an active shared link can view the test run instance (including the 
 When a test run executes with the **Evidence Reporting** mode, the run is sealed into an evidence pack: the steps, screenshots, logs, verdict, and AI failure analysis for every test instance. Opening the run shows the Evidence Report instead of the Classic view.
 
 :::info Which runs use Evidence Reporting
-Evidence Reporting is available when every test case in the run is authored with **New Experience** and the run executes on **Chrome**. See [Evidence Reporting](/support/docs/kaneai-hyperexecute-test-run-execution/#evidence-reporting) to set up and start such a run.
+Evidence Reporting is available when every test case in the run is authored with **New Experience** and every instance runs on **Chrome desktop** or a **mobile app on a real device**. See [Evidence Reporting](/support/docs/kaneai-hyperexecute-test-run-execution/#evidence-reporting) to set up and start such a run.
 :::
 
 ### Open a Run's Evidence
@@ -295,11 +295,9 @@ The instance view replays the execution step by step.
 
 <img loading="lazy" src={require('../assets/images/kane-ai/features/new-test-run-instance/evidence-reporting/test-instance-view.webp').default} alt="Test instance detail view showing the header, the steps panel grouped by authored step, and the screenshot of the page" className="doc_img"/>
 
-The header shows the status, **Duration**, **Configurations** (browser, OS, and resolution), **Test Case ID**, **Version**, **Executed by**, **Labels**, and **Retries**. On the right, you can:
+The header shows the status, **Duration**, **Configurations** (OS and resolution), **Test Case ID**, and who executed the run and when. Above the header, on the right, you can copy a link to the instance or click **View on HyperExecute** to open the job on HyperExecute.
 
-- **Attempt** - Choose an attempt to review when the instance was retried, for example **Attempt 2 : Passed**.
-- **View on HyperExecute** - Open the job on HyperExecute.
-- Copy a link to the instance, switch to full screen, or open the execution logs.
+When the instance was retried, choose an **Attempt** to review, for example **Attempt 2 : Passed**.
 
 The **Steps** panel lists the steps you authored. Expand a step to see each action KaneAI performed to complete it, with its duration. Click **Autoplay** to walk through the steps in order while the screenshot updates.
 
@@ -309,18 +307,32 @@ The center panel shows the page at the selected step, with its URL. The bar belo
 
 Click the logs icon in the header to open **Test Execution Logs**.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/features/new-test-run-instance/evidence-reporting/execution-logs-terminal.webp').default} alt="Test Execution Logs panel on the Logs tab with the Terminal view open" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/features/new-test-run-instance/evidence-reporting/execution-logs-console.webp').default} alt="Test Execution Logs panel with the Logs, Network, Accessibility and Performance tabs, open on Logs with the Console view" className="doc_img"/>
 
 - **Logs** - Switch between **Console** output from the browser and **Terminal** output from the test run.
-- **Network** - Every request the page made, with its status, method, domain, type, size, time, and a waterfall. Filter by **All**, **JS**, **CSS**, **Img**, **Media**, or **Doc**, search by URL, turn on **Errors Only**, or download the log.
+- **Network** - Every request the page made, with its status, method, domain, type, size, time, and a waterfall. Filter by **All**, **JS**, **CSS**, **Img**, **Media**, or **Doc**, search across all fields or a single one, turn on **Errors Only**, or download the log.
 
 <img loading="lazy" src={require('../assets/images/kane-ai/features/new-test-run-instance/evidence-reporting/execution-logs-network.webp').default} alt="Network tab listing requests with status, method, type, size, time, and a waterfall" className="doc_img"/>
+
+- **Accessibility** - An **Accessibility Summary** of the pages or screens the test visited: the overall status, the WCAG version checked, total issues, affected views, issue types, affected WCAG guidelines, and affected element groups. Click **Get Full Report** to open the complete accessibility report. Available for desktop web and mobile app tests when **Accessibility Testing** is on for the run.
+
+<img loading="lazy" src={require('../assets/images/kane-ai/features/new-test-run-instance/evidence-reporting/execution-logs-accessibility.webp').default} alt="Accessibility tab showing the Accessibility Summary with status, WCAG version, total issues and the Get Full Report button" className="doc_img"/>
+
+- **Performance** - The Lighthouse report for each URL the test visited, with scores for Performance, Accessibility, Best Practices, SEO, and PWA. Use **View Urls** to switch between URLs, or download the report. Available for desktop Chrome tests when **Lighthouse report** is on for the run.
+
+<img loading="lazy" src={require('../assets/images/kane-ai/features/new-test-run-instance/evidence-reporting/execution-logs-performance.webp').default} alt="Performance tab showing Lighthouse scores for a URL with the View Urls selector" className="doc_img"/>
+
+To turn these on, see [Test Configurations for Evidence Reporting runs](/support/docs/kaneai-hyperexecute-test-run-execution/#test-configurations-for-evidence-reporting-runs).
+
+:::note
+Accessibility and Performance results are not included in the downloaded `.evidence` file.
+:::
 
 ### Coverage
 
 The **Coverage** tab shows the business use cases, acceptance criteria, and verification rollup that an evidence pack carries.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/features/new-test-run-instance/evidence-reporting/coverage-empty.webp').default} alt="Coverage tab showing No coverage in this evidence pack" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/features/new-test-run-instance/evidence-reporting/coverage-tab.webp').default} alt="Coverage tab showing the share of acceptance criteria verified and a business use case expanded into its scenarios" className="doc_img"/>
 
 :::note
 Coverage is not yet available for KaneAI test runs. For these runs, the **Coverage** tab shows **No coverage in this evidence pack**.
@@ -353,7 +365,8 @@ The **RCA** panel explains the failure.
 - **Category** and **Confidence** - The type of failure, for example **Automation bug**, and how confident the analysis is.
 - **Steps to Reproduce** - The steps that led to the failure. The failing step is marked **Root Cause** with an explanation, and the steps affected by it are marked **Effect**. Open the **Console**, **Network**, **Trajectory**, or **Media** tabs on a step, where available, to see what was captured at that point. Click **View all steps** to open the full instance.
 - **How to fix it** - A suggested fix. Click **Copy fix prompt** to copy it.
-- Click **Copy RCA** to copy the whole analysis, and use **Was this helpful?** to rate it.
+- Click **Copy RCA** to copy the whole analysis as plain text. It includes the category, the failing step and its position in the run, the root cause, the console and network logs captured at the failure, how to fix it, and the page URL. Long logs are cut to 50 lines, keeping the error lines and the lines closest to the failure.
+- Use **Was this helpful?** to rate the analysis.
 
 #### Go to the Failed Step
 

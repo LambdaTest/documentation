@@ -477,3 +477,5 @@ await smartuiSnapshot(driver, "Lazy Loaded Images");
 - [Handling Videos](/support/docs/smartui-handle-videos) - Handle video content in tests
 - [Handling Sticky Elements](/support/docs/smartui-handle-sticky-elements) - Handle sticky headers/footers
 - [Project Settings](/support/docs/smartui-project-settings) - Configure comparison settings
+- [Iframes and Embedded Content](/support/docs/smartui-iframes-and-embedded-content/): capture content that loads inside a frame
+- [Shadow DOM](/support/docs/smartui-shadow-dom/): capture components rendered in a shadow root

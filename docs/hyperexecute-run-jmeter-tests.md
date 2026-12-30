@@ -1,6 +1,6 @@
 ---
 id: hyperexecute-run-jmeter-tests
-title: Unleash the Power of JMeter Performance Testing with HyperExecute
+title: "Run JMeter Performance Tests on HyperExecute"
 hide_title: false
 sidebar_label: JMeter
 description: Perform the steps to learn how to do the performance testing on HyperExecute using the jmeter tests plans
@@ -34,7 +34,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/hyperexecute-run-jmeter-tests/"
     },
-    "headline": "Unleash the Power of JMeter Performance Testing with HyperExecute",
+    "headline": "Run JMeter Performance Tests on HyperExecute",
     "description": "Perform the steps to learn how to do the performance testing on HyperExecute using the jmeter tests plans",
     "url": "https://www.testmuai.com/support/docs/hyperexecute-run-jmeter-tests/",
     "image": {
@@ -269,6 +269,10 @@ You can analyze the number of requests sent on that particular time.
 - You can check the logs of your Jobs executed.
 
 <img loading="lazy" src={require('../assets/images/hyperexecute/frameworks/performance_testing/logs.png').default} alt="HyperExecute"  width="1920" height="868" className="doc_img"/>
+
+## Step 4: Set SLA Criteria and Track Runs Over Time
+
+Define pass/fail SLA rules for the project, such as a P95 response time or error percentage limit, to get an SLA result on every job. The SLA result is shown next to the job and doesn't change the job's status. Use the project's **Trends** tab to follow response time, errors and throughput across runs, and the **Compare** tab to compare up to five jobs against a baseline job. See [SLA Criteria, Trends and Job Comparison](/support/docs/hyperexecute-performance-sla-trends-compare/).
 
 ## Overriding and Default Values
 

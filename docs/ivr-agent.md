@@ -104,6 +104,7 @@ These features apply to IVR agents, and the walkthrough below doesn't cover them
 - **Recordings and transcripts.** Every call produces a recording and a speaker-identified transcript, with the keypad tones the caller pressed, so you can match each menu choice to what the IVR played next.
 - **Test data sets.** Upload a spreadsheet (CSV or Excel) in which each row is one caller, with details such as an account number, a PIN, or menu choices, and assign it to an IVR scenario in a suite. The suite places one call for each row. On the **Test Profile** tab, test data sets have their own section below the test profiles.
 - **Email alerts for failed runs.** On the **Integrations** tab, turn on email alerts and choose the recipients. Each failed run sends one email listing the failed scenarios, any red team attacks that succeeded, and a link to the results.
+- **Pulse.** Run scheduled health checks, also called synthetic monitoring, on your IVR. See [Run Scheduled Health Checks With Pulse](#pulse).
 - **Insights.** The **Insights** tab groups calls into runs, past calls included, and summarizes your suites with pass rate, average score, and completed runs. Each suite has **Run** and **Compare** pickers, a pass-rate-per-run chart, a run drawer listing every call, six KPI tiles, and scenario cards grouped as **Broke**, **Still failing**, **Fixed**, and **Healthy**.
 
 ## Test an IVR Agent
@@ -220,6 +221,12 @@ Hallucination, grounding, and safety metrics are built for conversational agents
 For the score bands and confidence levels, see [Go-Live Assessment](/support/docs/agent-features-and-metrics/#go-live-assessment).
 
 **Scheduled runs.** Open the dropdown next to a suite's **Run** button and select **Schedule Run** to run it every hour, daily, on weekdays, weekly, monthly, or on your own cron expression, in your local time zone. To change a schedule without deleting it, select **Schedule Run** on that suite again: the dialog opens on the current cadence, and saving updates the schedule in place. The **Edit** icon under **Scheduled** does the same. See [Scheduled Runs](/support/docs/agent-features-and-metrics/#scheduled-runs).
+
+## Run Scheduled Health Checks With Pulse {#pulse}
+
+---
+
+Pulse runs scheduled health checks, also called synthetic monitoring, on IVR agents, with the same setup and results as on phone caller agents. The **Pulse** tab calls your IVR on a schedule and shows whether it is up, with its uptime, incidents, downtime, typical latency, and pass rate. To set it up and read the results, see [Run Scheduled Health Checks With Pulse](/support/docs/phone-agent/#pulse).
 
 ## Related TestMu AI Guides
 

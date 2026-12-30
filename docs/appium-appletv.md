@@ -101,7 +101,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "if __name__ == \"__main__\"",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n### Configure the test capabilities\n\nYou can update your custom capabilities in test scripts. In this sample project, we are passing platform name, platform version, device name and app url (generated earlier) along with other capabilities like build name and test name via capabilities object. The capabilities object in the sample code are defined as:\n\n**Supported Capabilities:**\nSame as iOS\n\n**Platform:**\n`\"tvOS\"`\n\n```python title=\"appletv.py\"\ndef getCaps():\n    ltOPtions = {\n        \"deviceName\" : \"Apple TV\",\n        \"platformVersion\" :  \"18\",\n        \"platform\" : \"tvos\",\n        \"isRealMobile\": True,\n        \"build\": \"Apple TV Testing\",\n        \"video\": True,\n        \"app\":\"APP_URL\",   #Enter app url here\n        \"network\": True,\n        \"devicelog\": True,\n        \"visual\" : True\n    }\n    \n    desired_caps = {\"lt:options\": ltOPtions}"
+        "text": "\n### Configure the test capabilities\n\nYou can update your custom capabilities in test scripts. In this sample project, we are passing platform name, platform version, device name and app url (generated earlier) along with other capabilities like build name and test name via capabilities object. The capabilities object in the sample code are defined as:\n\n**Supported Capabilities:**\nSame as iOS\n\n**Platform:**\n`\"tvOS\"`\n\n```python title=\"appletv.py\"\ndef getCaps():\n    ltOPtions = {\n        \"deviceName\" : \"Apple TV\",\n        \"platformVersion\" :  \"26\",\n        \"platform\" : \"tvos\",\n        \"isRealMobile\": True,\n        \"build\": \"Apple TV Testing\",\n        \"video\": True,\n        \"app\":\"APP_URL\",   #Enter app url here\n        \"network\": True,\n        \"devicelog\": True,\n        \"visual\" : True\n    }\n    \n    desired_caps = {\"lt:options\": ltOPtions}"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -128,8 +128,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 
 Running Apple TV Appium tests on TestMu AI lets you automate tvOS apps and validate remote-based navigation across real Apple TV models in the cloud. Configure desired capabilities, run Python Appium scripts, and get broad device coverage without physical hardware.
 
-As smart TVs continue to grow in popularity, relying solely on manual testing is no longer sufficient. Automating Apple TV testing provides broader device coverage, enhances user experience by validating remote-based navigation, and eliminates repetitive manual tasks. It also helps uncover issues earlier in the development cycle, ensuring a smooth and consistent experience across different Apple TV models. 
-In this guide, you will learn how to set up and run your **Apple TV** automation testing scripts with **Appium** on the **<BrandName /> Real Device Cloud platform**.
+To run an Appium test on a real Apple TV, upload your `.ipa`, set `platform` to `tvos` and `deviceName` to `Apple TV`, and run the script. This guide does it with a Python sample project.
 
 :::note Plus Plan Feature
 This feature is available exclusively with the **Real Device Plus Automation Cloud and Private Cloud** Plans.
@@ -159,7 +158,7 @@ All the code samples in this documentation can be found on **<BrandName />'s Git
 
 Before you can start performing App automation testing with Appium, you would need to follow these steps:
 
-- You have access to <BrandName /> username and accessKey. If you have not registered yet, you can do the same by visiting our <a href="https://www.testmuai.com/register/" onClick={CookieTrackingSignup}>website</a>. You will be able to access the credentials in the [<BrandName /> Profile](https://www.testmuai.com/login/?redirectTo=https://accounts.lambdatest.com/details/profile)
+- You have access to <BrandName /> username and accessKey. If you have not registered yet, you can do the same by visiting our <a href="https://www.testmuai.com/register/?redirectTo=https://appautomation.lambdatest.com/build" onClick={CookieTrackingSignup}>website</a>. You will be able to access the credentials in the [<BrandName /> Profile](https://www.testmuai.com/login/?redirectTo=https://accounts.lambdatest.com/details/profile)
 - Install the latest Python build from the [official website](https://www.python.org/downloads/). We recommend using the latest version.
 - Make sure **pip** is installed in your system. You can install **pip** from [pip documentation](https://pip.pypa.io/en/stable/installation/).
 
@@ -184,7 +183,7 @@ Upload your **Apple TV** application (.ipa file) to the <BrandName /> servers us
 
  <div className="lambdatest__codeblock">
 <CodeBlock className="language-bash">
-{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "appFile=@"/Users/macuser/Downloads/apple-tv-sample-app.ipa"" -F "name="appletv_app""
+{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "appFile=@/Users/macuser/Downloads/apple-tv-sample-app.ipa" -F "name=appletv_app"
 `}
 </CodeBlock>
 </div>
@@ -193,7 +192,7 @@ Upload your **Apple TV** application (.ipa file) to the <BrandName /> servers us
 
 <div className="lambdatest__codeblock">
 <CodeBlock className="language-bash">
-{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "url=:https://prod-mobile-artefacts.lambdatest.com/assets/docs/apple-tv-sample-app.ipa" -F "name=apple-tv-sample-app"
+{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "url=https://prod-mobile-artefacts.lambdatest.com/assets/docs/apple-tv-sample-app.ipa" -F "name=apple-tv-sample-app"
 `}
 </CodeBlock>
 </div> -->
@@ -227,7 +226,7 @@ Make sure you have your <BrandName /> credentials with you to run test automatio
 
   <div className="lambdatest__codeblock">
   <CodeBlock className="language-bash">
-  {`export LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()} \\
+  {`export LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
 export LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
 </CodeBlock>
 </div>
@@ -240,7 +239,7 @@ export LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
 
   <div className="lambdatest__codeblock">
   <CodeBlock className="language-powershell">
-  {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()} \`
+  {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
 set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
 </CodeBlock>
 </div>
@@ -249,6 +248,8 @@ set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
 </Tabs>
 
 ### 4. Write your automation script
+
+This sample passes `desired_capabilities`, which needs Appium Python Client 2: `pip install "Appium-Python-Client<3"`.
 
 An automation script for the sample application available above has been provided below. Ensure to update the `APP_URL`, `username` and `accessKey` in the code scripts before running the tests.
 
@@ -264,7 +265,7 @@ from appium.webdriver.common.appiumby import AppiumBy
 def getCaps():
     ltOPtions = {
         "deviceName" : "Apple TV",
-        "platformVersion" :  "18",
+        "platformVersion" : "26",
         "platform" : "tvos",
         "isRealMobile": True,
         "build": "Apple TV Testing",
@@ -319,7 +320,7 @@ def runTest():
     element.clear()
     time.sleep(1)   
 
-    element = driver.find_element(by=AppiumBy.CLASS_NAME, value="//XCUIElementTypeApplication[@name=\"chief.qaTvTestApp\"]/XCUIElementTypeWindow/XCUIElementTypeOther[2]/XCUIElementTypeOther/XCUIElementTypeOther[3]/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeOther/XCUIElementTypeOther[1]/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeTextView/XCUIElementTypeOther/XCUIElementTypeOther")
+    element = driver.find_element(by=AppiumBy.XPATH, value="//XCUIElementTypeApplication[@name=\"chief.qaTvTestApp\"]/XCUIElementTypeWindow/XCUIElementTypeOther[2]/XCUIElementTypeOther/XCUIElementTypeOther[3]/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeOther/XCUIElementTypeOther[1]/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeTextView/XCUIElementTypeOther/XCUIElementTypeOther")
     element.send_keys("https://ifconfig.me")    
 
     driver.execute_script('mobile: pressButton', { 'name': 'Right' })
@@ -367,7 +368,7 @@ Same as iOS
 def getCaps():
     ltOPtions = {
         "deviceName" : "Apple TV",
-        "platformVersion" :  "18",
+        "platformVersion" : "26",
         "platform" : "tvos",
         "isRealMobile": True,
         "build": "Apple TV Testing",
@@ -383,7 +384,7 @@ def getCaps():
 
 :::info Note
 
-- You must add the generated **APP_URL** to the `"app"` capability in the config file.
+- Put the generated **APP_URL** in the `app` capability.
 - You can generate capabilities for your test requirements with the help of our inbuilt **<a href={`${BRAND_URL}/capabilities-generator/`}>Capabilities Generator</a>**.For more details, please refer to our guide on [Desired Capabilities in Appium](/support/docs/desired-capabilities-in-appium/).
 
 :::

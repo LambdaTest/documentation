@@ -3,7 +3,7 @@ id: selenium-hyperexecute-accessibility-tests
 title: "HyperExecute integration: Selenium accessibility automation"
 hide_title: false
 sidebar_label: HyperExecute (Selenium)
-description: "HyperExecute integration guide: run Selenium-based Accessibility Automation on the HyperExecute grid, align YAML with accessibility capabilities, and open reports after the job completes."
+description: "Run Selenium-based Accessibility Automation on the HyperExecute grid, align YAML with accessibility capabilities and open reports after the job completes."
 keywords:
     - TestMu AI
     - Accessibility
@@ -37,7 +37,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/selenium-hyperexecute-accessibility-tests/"
     },
     "headline": "HyperExecute integration: Selenium accessibility automation",
-    "description": "HyperExecute integration guide: run Selenium-based Accessibility Automation on the HyperExecute grid, align YAML with accessibility capabilities, and open reports after the job completes.",
+    "description": "Run Selenium-based Accessibility Automation on the HyperExecute grid, align YAML with accessibility capabilities and open reports after the job completes.",
     "url": "https://www.testmuai.com/support/docs/selenium-hyperexecute-accessibility-tests/",
     "image": {
       "@type": "ImageObject",

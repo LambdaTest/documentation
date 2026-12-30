@@ -79,12 +79,12 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 # Getting Started With TestMu AI Browser Cloud
 ***
 
-TestMu AI is a scalable browser designed for AI agents to handle scraping, End-to-End (E2E) testing, and automation, without the overhead of managing infrastructure.
+Browser Cloud gives your AI agents and scripts Chrome browsers that run in the cloud. Drive them with Puppeteer, Playwright or Selenium for scraping, end-to-end tests and other browser tasks, and you do not have to host the browsers yourself.
 
 Find all the guides, resources, and examples you need to build on <BrandName /> Browser Cloud.
 
 <video width="710" height="400" controls autoPlay muted loop playsInline>
-  <source src="https://assets.testmuai.com/resources/images/testmu-ai/sectionFold/browser-cloud-final-home-video.webm" type="video/mp4" />
+  <source src="https://assets.testmuai.com/resources/images/testmu-ai/sectionFold/browser-cloud-final-home-video.webm" type="video/webm" />
   Your browser does not support the video tag.
 </video>
 

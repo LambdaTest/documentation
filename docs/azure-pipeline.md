@@ -3,7 +3,7 @@ id: azure-pipeline
 title: Integrate Azure Pipelines With TestMu AI
 hide_title: true
 sidebar_label: Azure Pipeline Extension
-description: TestMu AI now integrates with Azure to boost your go-to-market delivery. Perform automated cross browser testing with TestMu AI to ensure your development code renders seamlessly through an online Selenium grid providing 3000+ real browsers running through machines.
+description: "TestMu AI now integrates with Azure to boost your go-to-market delivery."
 keywords:
   - testmu ai integrations
   - testmu ai integrations with ci/cd tools
@@ -34,7 +34,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/integrate-azure-pipelines-with-testmu/"
     },
     "headline": "Integrate Azure Pipelines With TestMu AI",
-    "description": "TestMu AI now integrates with Azure to boost your go-to-market delivery. Perform automated cross browser testing with TestMu AI to ensure your development code renders seamlessly through an online Selenium grid providing 3000+ real browsers running through machines.",
+    "description": "TestMu AI now integrates with Azure to boost your go-to-market delivery.",
     "url": "https://www.testmuai.com/support/docs/integrate-azure-pipelines-with-testmu/",
     "image": {
       "@type": "ImageObject",
@@ -175,7 +175,7 @@ steps:
     LT_ACCESS_KEY: $(LT_ACCESS_KEY)
 ```
 
-Keep your <BrandName /> username and access key out of the YAML file. Before you run the pipeline, click **Variables** in the pipeline editor (or **Edit** > **Variables** on a saved pipeline), add `LT_USERNAME` and `LT_ACCESS_KEY` with your credentials as the values, and select **Keep this value secret** for `LT_ACCESS_KEY`. Azure Pipelines does not pass secret variables to scripts as environment variables on its own, so the `env` block of the script step maps both to the `LT_USERNAME` and `LT_ACCESS_KEY` environment variables that the sample's configuration files read. If you cloned the sample repository, replace the contents of its `azure-pipelines.yml` with the YAML above before you run it: the sample's own file still sets `LT_USERNAME` and `LT_ACCESS_KEY` in a `variables:` block, and a variable set in the YAML file overrides one set under **Variables**.
+Keep your <BrandName /> username and access key out of the YAML file. Before you run the pipeline, click **Variables** in the pipeline editor (or **Edit** > **Variables** on a saved pipeline), add `LT_USERNAME` and `LT_ACCESS_KEY` with your credentials as the values, and select **Keep this value secret** for `LT_ACCESS_KEY`. Azure Pipelines does not pass secret variables to scripts as environment variables on its own, so the `env` block of the script step maps both to the `LT_USERNAME` and `LT_ACCESS_KEY` environment variables that the sample's configuration files read. If you cloned the sample repository, replace the contents of its `azure-pipelines.yml` with the YAML above before you run it: the sample's own file still sets `LT_USERNAME` and `LT_ACCESS_KEY` in a `variables:` block, and a variable set in the YAML file overrides one set under **Variables**. For how a [secret variable in Azure Pipelines](https://www.testmuai.com/blog/azure-devops-pipeline-variables/) is stored and passed to your tests, see our guide.
 
 **Step 4:** Executing the above file will run the script in <BrandName /> Grid successfully. See the below image of the output.
 

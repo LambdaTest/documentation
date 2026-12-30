@@ -33,7 +33,7 @@ rook env rm API_KEY
 | Command | Behavior |
 |---|---|
 | `env list` | Lists configured names with masked values. It is the default subcommand. |
-| `env set` | Stores one or more values: `KEY value`, `KEY=value …`, `--from <file>`, or a JSON object in single quotes. Since 0.1.29, a name must start with a letter or `_` and contain only letters, digits, `_`, `-` and `.`; if one fails, nothing is stored. |
+| `env set` | Stores one or more values: `KEY value`, `KEY=value …`, `--from `, or a JSON object in single quotes. Since 0.1.29, a name must start with a letter or `_` and contain only letters, digits, `_`, `-` and `.`; if one fails, nothing is stored. |
 | `env show` | Prints one value in full; take care with terminals and logs. |
 | `env rm` | Removes the local value. |
 

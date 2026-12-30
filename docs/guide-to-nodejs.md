@@ -3,7 +3,7 @@ id: guide-to-nodejs
 title: Guide:Running NodeJS Tests On Cloud Selenium Grid
 hide_title: true
 sidebar_label: Quick Guide To Run Node.js
-description: Guide to running Node.js and Selenium test scripts on TestMu AI Selenium automation grid online. Automated cross browser testing online using Selenium and Node.js on 3000+ browsers on cloud.
+description: "Guide to running Node.js and Selenium test scripts on TestMu AI Selenium automation grid online."
 keywords:
   - testmu ai automation using Node.js
   - Node.js and Selenium automation
@@ -37,7 +37,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/quick-guide-to-run-node-js-tests-on-testmu-selenium-grid/"
     },
     "headline": "Guide:Running NodeJS Tests On Cloud Selenium Grid",
-    "description": "Guide to running Node.js and Selenium test scripts on TestMu AI Selenium automation grid online. Automated cross browser testing online using Selenium and Node.js on 3000+ browsers on cloud.",
+    "description": "Guide to running Node.js and Selenium test scripts on TestMu AI Selenium automation grid online.",
     "url": "https://www.testmuai.com/support/docs/quick-guide-to-run-node-js-tests-on-testmu-selenium-grid/",
     "image": {
       "@type": "ImageObject",

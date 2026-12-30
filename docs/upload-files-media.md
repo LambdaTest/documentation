@@ -87,7 +87,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 # Upload & Download Files and Media on Real Devices
 
 
-<BrandName />’s **Files & Media** feature allows you to seamlessly upload files or media from your system to real devices and download files the app or website generated back for verification. This ensures comprehensive validation of workflows such as document generation, media export, and file handling across Android and iOS devices — during both **App** and **Browser** testing sessions.
+During a real device session, use **Files & Media** to send files from your computer to the device, and to download files that the app or website created.
 
 The same upload and download experience is available whether you are testing a native app or a website in a mobile browser, so there is nothing new to relearn when switching between the two.
 
@@ -135,7 +135,7 @@ Once uploaded, files are stored in the device’s default locations. **This is t
 
 ### Download
 
-Switch to the **Download** tab in the Files & Media panel and select the files you want to export. Click the **Download** button to save them to your system as a `.zip`, which you can then extract and verify. In a browser session, this retrieves the files the website saved on the device (Android: `Downloads`; iOS: the browser’s Downloads).
+Switch to the **Download** tab in the Files & Media panel and select the files you want to export. Click the **Download** button to save them to your system as a `.zip`, which you can then extract and verify. In a browser session, this retrieves the files the website saved on the device (Android: `Downloads`; iOS: the browser’s Downloads). To do the same from the command line on an Android device you can reach over ADB, see [how adb pull and adb push copy files](https://www.testmuai.com/blog/adb-pull/).
 
    :::info 
     The maximum combined download size per session is 100 MB.

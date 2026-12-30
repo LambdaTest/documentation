@@ -160,3 +160,4 @@ Column and field names in CSV/JSON follow the current SmartUI release; if you au
 - [Multiselect & Bulk Operations](/support/docs/smartui-multiselect-bulkops/)
 - [Audit & Activity Logs](/support/docs/smartui-audit-logs/)
 - [Fetching Results through SmartUI SDK](/support/docs/smartui-sdk-fetch-results/)
+- [Usage and Plan Limits](/support/docs/smartui-usage/): export your organization's daily screenshot and PDF usage as CSV

@@ -3,7 +3,7 @@ id: airbrake-integration
 title: Airbrake Integration
 hide_title: true
 sidebar_label: Airbrake 
-description: Streamline Your Error Monitoring with TestMu AI's Airbrake Integration Documentation. Discover how to seamlessly integrate Airbrake with TestMu AI for efficient bug management and error tracking. Get step-by-step instructions and insights for optimizing your development workflow.
+description: "Streamline Your Error Monitoring with TestMu AI's Airbrake Integration Documentation."
 keywords:
   - testmu ai integrations
   - push issues to airbrake
@@ -39,7 +39,7 @@ import { CookieTrackingSignup } from '@site/src/component/CookieTracking';
       "@id": "https://www.testmuai.com/support/docs/airbrake-integration/"
     },
     "headline": "Airbrake Integration",
-    "description": "Streamline Your Error Monitoring with TestMu AI's Airbrake Integration Documentation. Discover how to seamlessly integrate Airbrake with TestMu AI for efficient bug management and error tracking. Get step-by-step instructions and insights for optimizing your development workflow.",
+    "description": "Streamline Your Error Monitoring with TestMu AI's Airbrake Integration Documentation.",
     "url": "https://www.testmuai.com/support/docs/airbrake-integration/",
     "image": {
       "@type": "ImageObject",

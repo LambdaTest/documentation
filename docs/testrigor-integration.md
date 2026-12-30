@@ -3,7 +3,7 @@ id: testrigor-integration
 title: testRigor Integration
 hide_title: true
 sidebar_label: testRigor
-description: Integrate TestMu AI with testRigor to perform desktop web, mobile web and native app testing across 50,000+ real devices and 10,000+ browser/device combinations.
+description: "Integrate testRigor with TestMu AI to test desktop web, mobile web and native apps on 50,000+ real devices and 10,000+ browser/device combinations."
 keywords:
   - testmu ai integration with testrigor
   - testmu ai and testrigor integration 
@@ -30,7 +30,7 @@ import { CookieTrackingSignup } from '@site/src/component/CookieTracking';
       "@id": "https://www.testmuai.com/support/docs/testrigor-integration/"
     },
     "headline": "testRigor Integration",
-    "description": "Integrate TestMu AI with testRigor to perform desktop web, mobile web and native app testing across 50,000+ real devices and 10,000+ browser/device combinations.",
+    "description": "Integrate testRigor with TestMu AI to test desktop web, mobile web and native apps on 50,000+ real devices and 10,000+ browser/device combinations.",
     "url": "https://www.testmuai.com/support/docs/testrigor-integration/",
     "image": {
       "@type": "ImageObject",
@@ -83,7 +83,7 @@ testRigor is a Generative AI-based codeless test automation tool that helps comp
 ## Prerequisites
 ---
 
-1. Create a <BrandName /> account to begin testing your web application. If you do not have an account, <a href="https://www.testmuai.com/register/" onClick={CookieTrackingSignup}>register for free</a>.
+1. Create a <BrandName /> account to begin testing your web application. If you do not have an account, <a href="https://www.testmuai.com/register/?redirectTo=https://kaneai.lambdatest.com/agent" onClick={CookieTrackingSignup}>register for free</a>.
 
 2. Ensure you have a testRigor account.
 

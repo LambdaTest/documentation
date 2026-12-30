@@ -126,7 +126,7 @@ Run your Python Playwright tests on the TestMu AI cloud grid to reach 50+ real d
 
 Complete these before running the test below.
 
-1. A TestMu AI **Username** and **Access Key**. Get them from your TestMu AI Profile section. Don't have an account? <a href="https://www.testmuai.com/register/" onClick={CookieTrackingSignup}>Sign up for free</a>.
+1. A TestMu AI **Username** and **Access Key**. Get them from your TestMu AI Profile section. Don't have an account? <a href="https://www.testmuai.com/register/?redirectTo=https://automation.lambdatest.com/build" onClick={CookieTrackingSignup}>Sign up for free</a>.
 
 2. [Python](https://www.python.org/downloads/) installed, along with the Playwright Python package.
 3. Clone the sample repository. The Python sample lives in its own subdirectory.

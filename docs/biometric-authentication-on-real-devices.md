@@ -141,7 +141,7 @@ This feature allows you to simulate successful or failed biometric authenticatio
 
 **Step 1:** Click on the **Real Devices** > **App Testing**
 
-**Step 2:** Select your required device and upload your application which supports the camera APIs listed above.
+**Step 2:** Select your required device and upload your application which uses the biometric authentication APIs listed above.
 
 **Step 3:** Now, hover over your app and click on the **Settings** icon. Toggle the **Biometric Authentication** option and click on **Save Changes** button. Click on **Start** to run your app on the selected device.
 

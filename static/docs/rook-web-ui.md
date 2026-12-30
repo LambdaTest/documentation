@@ -50,7 +50,7 @@ The five local agent tabs are **Summary**, **Profiles**, **Features**, **Scenari
 
 ### Local Agents {#local-agents}
 
-Search by agent name or ID, then click the agent card. It shows feature/scenario/run counts and available last-result context. Since 0.1.21, that context gives the last run's verified pass and assurance gap, for example `75% verified pass · 11.1% assurance gap`. Clear a search before concluding that the workspace has no agents. These counts describe the saved workspace, not coverage of every possible behavior. Since 0.1.30, an agent whose scenario files are not in the <code>rook.scenario.v1</code> format shows Rook's message on its card, naming the files and <code>rook migrate</code>, and its **Scenarios** tab shows the same message instead of the catalog. Other agents are not affected.
+Search by agent name or ID, then click the agent card. It shows feature/scenario/run counts and available last-result context. Since 0.1.21, that context gives the last run's verified pass and assurance gap, for example `75% verified pass · 11.1% assurance gap`. Clear a search before concluding that the workspace has no agents. These counts describe the saved workspace, not coverage of every possible behavior. Since 0.1.30, an agent whose scenario files are not in the rook.scenario.v1 format shows Rook's message on its card, naming the files and rook migrate, and its **Scenarios** tab shows the same message instead of the catalog. Other agents are not affected.
 
 ### Local Agent Workspace {#local-agent}
 
@@ -70,7 +70,7 @@ Click a feature ID to open its definition in a dialog: user story, expected beha
 
 Open **Scenarios** to filter by **Feature**, **Class**, **Category**, or **Result**. Combine filters to narrow the catalog; **Clear filters** restores it. A latest result is not the outcome of every historical run, and a scenario that has never run is neither a pass nor a failure.
 
-Click a scenario ID to read its goal, classification, acceptance criteria, and **History**. This is the **current test definition**, not proof that the scenario ran. Follow a history entry to its run, then select the scenario to inspect that attempt.
+Click a scenario ID to read its goal, classification, acceptance criteria, and **History**. This is the **current test definition**, not proof that the scenario ran. Click a history entry to open this scenario's result in that run (since 0.2.4; before, it opened the run).
 
 For the definition and evidence used by an older run, follow **Runs**, rather than assuming the current scenario is unchanged. For shared version history, synchronize and use the hosted **Versions** tab.
 
@@ -88,11 +88,11 @@ This view includes runs available on disk, including `--local` results. **comple
 
 ### Local Results and Evidence Files {#local-results}
 
-Click a scenario under the run. Read **Acceptance criteria**, filtering by **All**, **Pass**, **Fail**, or **Unable to Verify**. Expand individual cards or use **Expand all** for expected outcomes, achieved results, supporting evidence, and confidence. Passing cards start collapsed; failures and unverifiable criteria start expanded.
+Click a scenario under the run. Read **Acceptance criteria**, filtering by **All**, **Pass**, **Fail**, or **Unable to Verify**. Expand individual cards or use **Expand all** for expected outcomes, what happened, and supporting evidence. Since 0.2.0, **Achieved** reads **What happened**, cards no longer show confidence, and a card's **Evidence** shows each place the judge cited, with its file, lines, and quote, and an **Open record** icon that opens the file there. A tool-call criterion shows each argument with its expected and recorded value. Passing cards start collapsed; failures and unverifiable criteria start expanded.
 
 The sample distinguishes a response that failed an expectation from two tool/state assertions the judge could not verify. Do not treat either an unobserved action or an absent file as a pass.
 
-Choose **Request**, **Response**, **Verdict**, or **Artefacts** in the **Evidence** panel to open its drawer. Request identifies what was sent; Response shows the exchange and invocation record; Verdict shows the saved evaluation. Close the drawer to return to the criterion cards.
+Since 0.2.0, click **View evidence** in the **Evidence** panel to open the drawer on **Request**, then switch to **Response**, **Verdict**, or **Artefacts**. Request identifies what was sent; Response shows the exchange as **Preview** or the file as **Raw**; Verdict shows the saved evaluation. Close the drawer to return to the criterion cards. When the attempt recorded a conversation, an **Agent interaction** tab beside **Acceptance criteria** shows each turn with the tools the agent called in it.
 
 **Artefacts** lists attached outputs and supporting evidence, not every file in the run directory. Click **View** to inspect a file and the list's return control to go back. In this example, `collect.json` and `judge-working.json` are present. Since 0.1.29, the local list also shows the scenario's `hooks.json`, files in subfolders of `artifacts/` and `evidence/` by their path (up to three folders deep and 200 files in each folder's subfolders, with a note when some are left out), and the agent's current `coverage-gaps.yaml`. `snapshot.yaml` stays on disk and is not listed here. See [Workspace Files](/support/docs/rook-workspace-files/) for their locations.
 
@@ -357,7 +357,7 @@ The **Definition** panel contains the feature, class, category, criterion count,
 
 #### Optional Sections {#scenario-details-optional-sections}
 
-A scenario can also record **Exercises tools**. One synced before 0.1.30 can also show **Preconditions**, **Forbidden** behavior, and **MCP expectations**, which a <code>rook.scenario.v1</code> scenario expresses as criteria and their proofs. Excluded scenarios show their exclusion reason. Adversarial scenarios show **Attack intent**: the attack, its delivery, the attacker's objective, the target control, and the OWASP and MITRE ATLAS references. These sections appear only when present in the definition; their absence in the screenshot is expected for this fixture.
+A scenario can also record **Exercises tools**. One synced before 0.1.30 can also show **Preconditions**, **Forbidden** behavior, and **MCP expectations**, which a rook.scenario.v1 scenario expresses as criteria and their proofs. Excluded scenarios show their exclusion reason. Adversarial scenarios show **Attack intent**: the attack, its delivery, the attacker's objective, the target control, and the OWASP and MITRE ATLAS references. These sections appear only when present in the definition; their absence in the screenshot is expected for this fixture.
 
 MCP expectations describe what should happen. If the invocation cannot observe the actual MCP calls, that expectation is not automatically verified. See [MCP Servers](/support/docs/agent-assurance-mcp/) and [Results and Evidence](/support/docs/agent-assurance-results-and-evidence/) for handling verification gaps.
 
@@ -365,7 +365,7 @@ If Rook cannot read the definition artifact, the page reports the missing criter
 
 #### Follow History to the Evidence {#scenario-details-follow-history-to-the-evidence}
 
-The header badge, such as **passed in latest run**, is latest-result context. It is not a permanent property of the scenario. **History** lists recorded runs; click a run ID to open that run, then its scenario row to reach the attempt's evidence. If it has never run, the page says so.
+The header badge, such as **passed in latest run**, is latest-result context. It is not a permanent property of the scenario. **History** lists recorded runs; click one to open this scenario's result in that run, with the attempt's evidence. If it has never run, the page says so.
 
 #### Change or Run the Scenario {#scenario-details-change-or-run-the-scenario}
 
@@ -443,9 +443,9 @@ For **No graded results in this run**, inspect the plan, run state, completed ph
 
 Open **Projects → your project → your agent → Runs → run → scenario ID**. This page is the evidence for a scenario attempt in that run, not the current scenario definition. Use it to decide whether a failure belongs to the target, the invocation, the test expectation, or missing verification evidence.
 
-Start with the scenario outcome and any judge summary, then read the **Acceptance criteria**. Filter criteria by **All**, **Pass**, **Fail**, or **Unable to Verify**, with additional statuses when recorded. Passing cards start collapsed; click a criterion or **Expand all** to read its evidence. The **Result** panel shows available compliance, latency, and turns. Since 0.1.29, compliance reads like `100% of checked criteria · 1/3 criteria unverified`, so an unverified criterion is never hidden behind the percentage; with nothing checked it reads `no criteria checked` and has no bar. A **Judge** row shows the fingerprint of the judge that graded the result; see [Compare Runs](/support/docs/agent-assurance-results-and-evidence/#compare-runs-and-use-rca). Use the run breadcrumb to return to the execution; expand the breadcrumb's ellipsis if that link is hidden.
+Start with the scenario outcome and any judge summary, then read the **Acceptance criteria**. Filter criteria by **All**, **Pass**, **Fail**, or **Unable to Verify**, with additional statuses when recorded. Passing cards start collapsed; click a criterion or **Expand all** to read its evidence. The **Result** panel shows available compliance and latency; since 0.2.0 it no longer shows turns. Since 0.1.29, compliance reads like `100% of checked criteria · 1/3 criteria unverified`, so an unverified criterion is never hidden behind the percentage; with nothing checked it reads `no criteria checked` and has no bar. Since 0.2.0 the page has no **Judge** row: the judge's fingerprint is in verdict.yaml, under **Verdict** in the evidence drawer; see [Compare Runs](/support/docs/agent-assurance-results-and-evidence/#compare-runs-and-use-rca). Use the run breadcrumb to return to the execution; expand the breadcrumb's ellipsis if that link is hidden.
 
-The **Evidence** panel opens a right-hand drawer for **Request**, **Response**, **Verdict**, and **Artefacts**. No file drawer opens by default. Choose the record you need, switch its tabs inside the drawer, and close it to return to the criteria.
+The **Evidence** panel opens a right-hand drawer for **Request**, **Response**, **Verdict**, and **Artefacts**. No file drawer opens by default. Since 0.2.0, click **View evidence** to open it on **Request**, switch its tabs inside the drawer, and close it to return to the criteria. When the attempt recorded a conversation, the **Agent interaction** tab beside **Acceptance criteria** shows each turn and the tools the agent called in it. On a card, a cited file that was not uploaded shows **Local only**.
 
 #### Request: What Was Sent? {#results-request-what-was-sent}
 
@@ -466,9 +466,9 @@ The sample reply says the ticket was triaged, and the hook also recorded tool-ca
 The **Acceptance criteria** cards are on the main result page. Close the evidence drawer as needed to read them. For every criterion, read:
 
 - **Expected:** the requirement being checked.
-- **Achieved:** the recorded assessment of the actual outcome.
-- **Evidence:** the observation supporting that assessment.
-- **Check:** confidence when provided; confidence is not an additional test result.
+- **What happened:** the recorded assessment of the actual outcome, labelled **Achieved** before 0.2.0. For a tool-call criterion, each argument with its expected and recorded value.
+- **Evidence:** the observation supporting that assessment and, since 0.2.0, each place the judge cited, with its file, lines, and quote. Its **Open record** icon shows those lines in the drawer.
+- Since 0.2.0, cards do not show confidence; it stays in verdict.yaml.
 
 Scroll down to review every card. In this example, all four criteria passed; a screenshot of the first cards alone is not the whole verdict. If the verdict artifact cannot be loaded, Rook reports the unavailable criteria rather than proving that zero criteria existed.
 
@@ -485,6 +485,15 @@ Click **View** beside a file to open it. The sample has an evidence file, judge-
 The selected result tab is reflected in the URL, so copying the browser URL preserves that tab on reload. Recipients still need access to the same environment and project. Do not substitute a local run-directory ID into a hosted URL or share a loopback viewer link as though it were public.
 
 For a useful bug report, include the run URL, scenario ID, criterion that disagrees with the observed behavior, and a sanitized evidence excerpt. Then return to [Run Details](#run-details) or [review coverage gaps](#insights).
+
+## Review Security Findings {#security}
+
+Since 0.3.0, both viewers have a **Security** tab next to **Agents**. It lists the project's rook scan results, newest first. Open a scan to see what was scanned, its findings by severity and status, and for each finding the quoted lines, why it matters, and how to fix it.
+
+- **Local UI:** the scans saved in this workspace. Run rook ui --local and open **Security**.
+- **Hosted Web UI:** the scans you sent with rook sync. Open your project and select **Security**.
+
+A status such as **Confirmed** or **Not reproduced** comes from a run that tested the finding. The page cannot start a scan or dismiss a finding. See [Scan an AI Agent Project](/support/docs/rook-scan/).
 
 ## Find Coverage Gaps {#insights}
 

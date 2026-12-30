@@ -92,11 +92,11 @@ App automation on <BrandName /> runs mobile app End-to-End (E2E) testing across 
 ## Prerequisites
 ---
 
-Bеforе you gеt startеd with App Automation on LambdaTеst, makе surе you havе thе following prеrеquisitеs in placе: 
+Before you get started with App Automation, make sure you have the following prerequisites in place: 
 
-1. <a href="https://www.testmuai.com/register/" onClick={CookieTrackingSignup}>Sign up for a LambdaTеst account</a> if you havеn't alrеady. 
+1. <a href="https://www.testmuai.com/register/?redirectTo=https://appautomation.lambdatest.com/build" onClick={CookieTrackingSignup}>Sign up for a <BrandName /> account</a> if you haven't already. 
 
-2. Install [Appium Java Client](https://github.com/appium/java-client).
+2. Install Python 3 and Appium Python Client 2: `pip install "Appium-Python-Client<3"`.
 
 3. A <BrandName /> Username and Access Key.
 
@@ -104,10 +104,10 @@ Bеforе you gеt startеd with App Automation on LambdaTеst, makе surе you h
 
 :::tip
 
-Don't have **.apk** or **.app** filеs? You can still run your samplе tеsts on LambdaTеst using our samplе Android and iOS applications, accеssiblе through thе following links:
+Don't have **.apk** or **.app** files? You can still run your sample tests using our sample Android and iOS applications, accessible through the following links:
 
-* [Samplе Android App](https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_android.apk)
-* [Samplе iOS App](https://prod-mobile-artefacts.lambdatest.com/assets/docs/firefox.zip) 
+* [Sample Android App](https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_android.apk)
+* [Sample iOS App](https://prod-mobile-artefacts.lambdatest.com/assets/docs/firefox.zip) 
 
 :::
 
@@ -144,11 +144,7 @@ import TabItem from '@theme/TabItem';
 <TabItem value="windows-file" label="Windows" default>
 <div className="lambdatest__codeblock">
 <CodeBlock className="language-powershell">
-{`curl -u "<USERNAME>:<KEY>" \
---location --request POST 'https://manual-api.lambdatest.com/app/upload/virtualDevice' \
---form 'name="Android_App"' \
---form 'appFile=@"/Users/macuser/Downloads/proverbial_android.apk"' 
-`}
+{`curl -u "<USERNAME>:<KEY>" --location --request POST "https://manual-api.lambdatest.com/app/upload/virtualDevice" --form "name=Android_App" --form "appFile=@C:/Users/winuser/Downloads/proverbial_android.apk"`}
 </CodeBlock>
 </div>
 </TabItem>
@@ -174,7 +170,7 @@ import TabItem from '@theme/TabItem';
 <TabItem value="windows-url" label="Windows" default>
 <div className="lambdatest__codeblock">
 <CodeBlock className="language-powershell">
-{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" --location --request POST "https://manual-api.lambdatest.com/app/upload/virtualDevice" --header "Content-Type: application/x-www-form-urlencoded" --data-urlencode "url=:https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_android.apk" --data-urlencode "name=Proverbial_App"`}
+{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" --location --request POST "https://manual-api.lambdatest.com/app/upload/virtualDevice" --header "Content-Type: application/x-www-form-urlencoded" --data-urlencode "url=https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_android.apk" --data-urlencode "name=Proverbial_App"`}
 </CodeBlock>
 </div>
 </TabItem>
@@ -193,7 +189,27 @@ Response of above cURL will be a **JSON** object containing the `App URL` of the
 
 1. Write your automation script in your preferred language that Appium framework supports. 
 
-In the below test script, ensure to update the `app_url`, `username` and `accesskey`. 
+The script reads your credentials from `LT_USERNAME` and `LT_ACCESS_KEY`. Set both first, then put the app URL from Step 1 in `app`.
+
+<Tabs className="docs__val">
+<TabItem value="bash" label="Linux / MacOS" default>
+
+<CodeBlock className="language-bash">
+{`export LT_USERNAME="${ YOUR_LAMBDATEST_USERNAME()}"
+export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
+</CodeBlock>
+
+</TabItem>
+<TabItem value="cmd" label="Windows (CMD)" default>
+
+<CodeBlock className="language-batch">
+{`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
+set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
+</CodeBlock>
+
+</TabItem>
+</Tabs>
+
 
 
 :::info Set the Capability
@@ -203,9 +219,12 @@ To run the test on Emulator/Simulator, set the `isRealMobile` capability to `fal
 <Tabs className="docs__val">
   <TabItem value="android" label="Android" default>
 
+This sample passes `desired_capabilities`, which needs Appium Python Client 2: `pip install "Appium-Python-Client<3"`.
+
 ```python
 # Tested on python3, Selenium 4.9.0, Appium-Python-Client 2.2.0
 
+import os
 from appium import webdriver
 from selenium.webdriver.common.by import By
 import time
@@ -237,44 +256,13 @@ def startingTest():
         print(f"isKeyboardShown {isKeyBoardShown}")
         isLocked = driver.is_locked()
         print("isLocked", isLocked)
-        isInstalled = driver.is_app_installed("com.example.QAapp")
+        isInstalled = driver.is_app_installed("com.lambdatest.proverbial")
         print("isInstalled", isInstalled)
 
-        print(driver.page_source)
-        elem = driver.find_element(By.ID, "com.example.QAapp:id/webpage").click()
-        print("element", elem)
-        time.sleep(2)
-
-        driver.find_element(By.ID, "com.example.QAapp:id/websiteName").send_keys(
-            "ThisIsDemoText"
-        )
-        driver.find_element(By.ID, "websiteName").clear()
-        elem = driver.find_element(By.ID, "com.example.QAapp:id/findButton")
-        print("element", elem)
-
-        driver.find_element(By.ID, "com.example.QAapp:id/websiteName").click()
-        params = {"command": "input-text", "text": "thisIsMyText"}
-        result = driver.execute_script("lambda-adb", params)
-        print("result", result)
-        time.sleep(2)
-
-        driver.find_element(By.ID, "com.example.QAapp:id/websiteName").send_keys(
-            "https://www.ifconfig.me"
-        )
-        driver.find_element(By.ID, "findButton").click()
-        time.sleep(2)
-        driver.find_element(By.ID, "com.example.QAapp:id/websiteName").send_keys(
-            "https://google.com"
-        )
-        driver.find_element(By.ID, "findButton").click()
-        time.sleep(2)
-
-        if desiredCap["lt:options"].get("tunnel"):
-            driver.find_element(By.ID, "com.example.QAapp:id/websiteName").send_keys(
-                "http://localhost.lambdatest.com:8001"
-            )
-            driver.find_element(By.ID, "findButton").click()
-            time.sleep(5)
+        # Buttons of the Proverbial sample app
+        for name in ("color", "Text", "toast", "notification"):
+            driver.find_element(By.ID, f"com.lambdatest.proverbial:id/{name}").click()
+            time.sleep(2)
 
         driver.orientation = "LANDSCAPE"
 
@@ -285,9 +273,7 @@ def startingTest():
         driver.quit()
 
 
-USERNAME = "YOUR_USERNAME"
-ACCESS_KEY = "YOUR_ACCESS_KEY"
-url = "https://{USERNAME}:{ACCESS_KEY}@mobile-hub.lambdatest.com/wd/hub"
+url = f"https://{os.environ['LT_USERNAME']}:{os.environ['LT_ACCESS_KEY']}@mobile-hub.lambdatest.com/wd/hub"
 
 buildName = "Testing build"
 numTests = 1
@@ -307,7 +293,7 @@ caps = [
             "network": True,
             "tunnel": False,
             "video": True,
-            "isRealMobile": false,
+            "isRealMobile": False,
         },
     }
 ]
@@ -318,6 +304,7 @@ startingTest()
 <TabItem value="iOS" label="iOS" default>
 
 ```python
+import os
 from appium import webdriver
 from selenium.webdriver.common.by import By
 import time
@@ -375,7 +362,7 @@ def simulatorTest():
 
 
 # prod
-url = "https://{USERNAME}:{ACCESS_KEY}@mobile-hub.lambdatest.com/wd/hub"
+url = f"https://{os.environ['LT_USERNAME']}:{os.environ['LT_ACCESS_KEY']}@mobile-hub.lambdatest.com/wd/hub"
 
 buildName = "Testing build"
 numTests = 1
@@ -393,7 +380,7 @@ caps = {
         "visual": True,
         "network": True,
         "video": True,
-        "isRealMobile": false,
+        "isRealMobile": False,
     },
 }
 
@@ -404,7 +391,7 @@ simulatorTest()
 </TabItem>
 </Tabs>
 
-2. Create `.XML` file in order to run your test and define device capabilities. Please find sample code below for the same.
+2. If you run your tests with TestNG in Java, set the devices in a `testng.xml` file instead. The Python samples above do not need this file. Here is a sample:
 
 <Tabs className="docs__val">
   <TabItem value="androidXML" label="Android" default>
@@ -470,7 +457,7 @@ simulatorTest()
 
 ### Step 3: Execute Your Test Case
 
-Debug and run your code. Run `iOSApp.java` or `AndroidApp.java` in your editor.
+Save the script as `app_test.py` and run it with `python3 app_test.py`.
 
 ### Step 4: View Test Execution
 
@@ -493,7 +480,7 @@ Sample Capabilities for both Android and iOS are mentioned below -
     "console": true,
     "deviceOrientation": "PORTRAIT",
     "build": "new-12",
-    "isRealMobile": false,
+    "isRealMobile": false
 }
 ```
 
@@ -510,7 +497,7 @@ Sample Capabilities for both Android and iOS are mentioned below -
     "visual": true,
     "console": true,
     "build": "lt-web-4",
-    "network": false,
+    "network": false
 }
 ```
 

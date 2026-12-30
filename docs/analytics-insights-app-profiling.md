@@ -2,7 +2,7 @@
 id: insights-app-profiling
 title: App Profiling Insights
 sidebar_label: Trends
-description: App Profiling Insights surfaces CPU, memory, FPS, battery, thermal state, network and startup metrics per device and build, with p90 views, session Comparison and SLA alerts.
+description: "App Profiling Insights shows CPU, memory, FPS, battery, thermal, network and startup metrics per device and build, with p90 views, comparison and SLA alerts."
 keywords:
   - analytics
   - test insights
@@ -42,7 +42,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/insights-app-profiling/"
     },
     "headline": "App Profiling Insights",
-    "description": "App Profiling Insights surfaces CPU, memory, FPS, battery, thermal state, network and startup metrics per device and build, with p90 views, session Comparison and SLA alerts.",
+    "description": "App Profiling Insights shows CPU, memory, FPS, battery, thermal, network and startup metrics per device and build, with p90 views, comparison and SLA alerts.",
     "url": "https://www.testmuai.com/support/docs/insights-app-profiling/",
     "image": {
       "@type": "ImageObject",
@@ -320,3 +320,4 @@ The URL of the dashboard preserves the test it was opened against, and which of 
 - [App Profiling Comparison](/support/docs/insights-app-profiling-comparison/) — compare individual test sessions run by run against a baseline.
 - [App Performance Analytics](/support/docs/appium-app-performance-analytics/) — how to enable App Profiling on Appium tests and review per-session metrics.
 - [Analytics Overview](/support/docs/analytics-overview/) — the broader Insights module.
+- [Manual App Profiling](/support/docs/manual-app-profiling/): record CPU, memory, FPS and battery during a live session on a real device.

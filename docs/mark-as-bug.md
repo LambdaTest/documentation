@@ -3,7 +3,7 @@ id: mark-as-bug
 title: Mark As Bug In Screenshot Testing
 hide_title: true
 sidebar_label: Mark as Bug
-description: Don't forget to mark your bugs while performing Screenshot testing at TestMu AI. Just a single click and you can share bugs to your favourite project management tools such as Asana, Trello, Jira etc.
+description: "Don't forget to mark your bugs while performing Screenshot testing at TestMu AI."
 keywords:
 - testmu ai mark as a bug
 - push bug while performing testing
@@ -31,7 +31,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/mark-as-bug-in-screenshot-testing/"
     },
     "headline": "Mark As Bug In Screenshot Testing",
-    "description": "Don't forget to mark your bugs while performing Screenshot testing at TestMu AI. Just a single click and you can share bugs to your favourite project management tools such as Asana, Trello, Jira etc.",
+    "description": "Don't forget to mark your bugs while performing Screenshot testing at TestMu AI.",
     "url": "https://www.testmuai.com/support/docs/mark-as-bug-in-screenshot-testing/",
     "image": {
       "@type": "ImageObject",
@@ -90,7 +90,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 
 - **Automation Testing:** Perform automated cross browser testing with our on-cloud Selenium Grid. You can execute parallel testing to trim down your test cycles drastically. Our [Selenium Grid](https://www.testmuai.com/blog/why-selenium-grid-is-ideal-for-automated-browser-testing/) is compatible with every test automation framework that supports Selenium.
 
-- **Smart UI Testing:** Automated visual regression testing that performs a pixel-to-pixel comparison between multiple images & highlights any UI deviations such as padding, icon, text, etc., concerning the baseline images.
+- **Smart UI Testing:** Automated visual regression testing that performs a pixel-to-pixel comparison between multiple images & highlights any UI deviations such as padding, icon, text, etc., concerning the baseline images. For SmartUI, see [Report a Bug from SmartUI](/support/docs/smartui-report-bug/).
 
 > **Did You Know?**
 <BrandName /> offers more than 3000+ real browsers and browser versions on every type of testing so you could maximize test coverage of your cross browser testing.

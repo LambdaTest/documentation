@@ -152,7 +152,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 3,
           "name": "Step 3: Upload Your Application",
-          "text": "To run your tests on TestMu AI real devices or emulators, you need to upload your Android app (.apk) and get an appId. Run the following cURL command in your terminal. Ensure you have set your LTUSERNAME and LTACCESS_KEY as environment variables. {`curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESS_KEY()}\" -X POST \"https://manual-api.lambdatest.com/app/upload/realDevice\" -F \"appFile=@\"\"\" -F \"name=\"sampleApp\"\" `} From the JSON response, copy the value of app_url. It will be in the format lt://.... This is your appId.",
+          "text": "To run your tests on TestMu AI real devices or emulators, you need to upload your Android app (.apk) and get an appId. Run the following cURL command in your terminal. Ensure you have set your LTUSERNAME and LTACCESS_KEY as environment variables. {`curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESS_KEY()}\" -X POST \"https://manual-api.lambdatest.com/app/upload/realDevice\" -F \"appFile=@\" -F \"name=sampleApp\" `} From the JSON response, copy the value of app_url. It will be in the format lt://.... This is your appId.",
           "url": "https://www.testmuai.com/support/docs/hyperexecute-smart-ui-sdk-maestro/#step-3-upload-your-application"
         },
         {
@@ -188,7 +188,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
   ]) }}
 />
 
-This document guides you on how to perform visual regression testing for your Android applications by running your Maestro tests on the HyperExecute platform and capturing screenshots with the SmartUI SDK.
+Maestro flows for Android can take SmartUI screenshots while they run on HyperExecute, so a layout change shows up as a visual difference. You need a SmartUI project, an uploaded app and the YAML file described below.
 
 ## Prerequisites
 
@@ -242,7 +242,7 @@ Run the following `cURL` command in your terminal. Ensure you have set your `LT_
 
 <div className="lambdatest__codeblock">
 <CodeBlock className="language-bash">
-{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "appFile=@"<YOUR_LOCAL_APP_PATH>"" -F "name="sampleApp""
+{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "appFile=@<YOUR_LOCAL_APP_PATH>" -F "name=sampleApp"
 `}
 </CodeBlock>
 </div>
@@ -308,8 +308,8 @@ export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-powershell">
-  {`set LT_USERNAME="${ YOUR_LAMBDATEST_USERNAME()}"
-set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
+  {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
+set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
   </CodeBlock>
 </div>
 
@@ -345,9 +345,6 @@ https://github.com/LambdaTest/smartui-maestro-sample/blob/main/yaml/maestro_Emul
 </Tabs>
 
 
-:::info
-In the real device configuration, the `testDiscovery` and `testRunnerCommand` are handled internally by the `maestro` framework integration on HyperExecute. You just need to specify the `framework` block.
-:::
 
 ## Step 6: Execute Your Test Suite
 

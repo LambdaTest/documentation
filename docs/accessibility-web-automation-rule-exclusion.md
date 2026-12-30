@@ -2,7 +2,7 @@
 id: accessibility-web-automation-rule-exclusion
 title: Rule and Category Exclusion for Web Accessibility Automation
 sidebar_label: Rule & Category Exclusion (Automation)
-description: "Exclude individual axe rules or whole rule categories from web accessibility automation scans on Selenium and Playwright sessions, on the cloud grid and on HyperExecute, with the accessibility.excludeRules and accessibility.excludeRuleCategories capabilities."
+description: "Exclude axe rules or rule categories from Selenium and Playwright accessibility scans with the excludeRules and excludeRuleCategories capabilities."
 keywords:
   - accessibility excludeRules
   - accessibility excludeRuleCategories

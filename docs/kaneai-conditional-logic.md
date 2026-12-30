@@ -3,7 +3,7 @@ id: kaneai-conditional-logic
 title: Conditional Logic (If / Else‑If / Else) in KaneAI
 hide_title: false
 sidebar_label: Conditional Logic
-description: Learn how to use If, Else‑If, and Else conditions in KaneAI to build branching test flows with support for modules, JavaScript, API, and DB steps inside each branch.
+description: "Use If, Else-If and Else conditions in KaneAI to build branching test flows, with modules, JavaScript, API and DB steps inside each branch."
 keywords:
   - kaneai conditional logic
   - kaneai if else
@@ -32,7 +32,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/kaneai-conditional-logic/"
     },
     "headline": "Conditional Logic (If / Else\u2011If / Else) in KaneAI",
-    "description": "Learn how to use If, Else\u2011If, and Else conditions in KaneAI to build branching test flows with support for modules, JavaScript, API, and DB steps inside each branch.",
+    "description": "Use If, Else-If and Else conditions in KaneAI to build branching test flows, with modules, JavaScript, API and DB steps inside each branch.",
     "url": "https://www.testmuai.com/support/docs/kaneai-conditional-logic/",
     "image": {
       "@type": "ImageObject",
@@ -83,7 +83,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@context": "https://schema.org",
       "@type": "HowTo",
       "name": "Step\u2011by\u2011step Guide",
-      "description": "Learn how to use If, Else\u2011If, and Else conditions in KaneAI to build branching test flows with support for modules, JavaScript, API, and DB steps inside each branch.",
+      "description": "Use If, Else-If and Else conditions in KaneAI to build branching test flows, with modules, JavaScript, API and DB steps inside each branch.",
       "step": [
         {
           "@type": "HowToStep",
@@ -96,7 +96,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
           "@type": "HowToStep",
           "position": 2,
           "name": "Step 2: Define the Condition",
-          "text": "Click the If header to open the condition editor. You can define conditions in two ways. Toggle between them using the switcher icon (&&). Type your condition as a plain-English sentence (e.g., \"login button is visible\"). KaneAI interprets the intent and evaluates it at runtime. Build the condition explicitly using left operand, operator, and right operand: Enter a left operand: this can be a variable (e.g., {{loginbuttonvisible}}), extracted text, or a literal value. Choose a comparison operator from the dropdown: Enter the right operand (e.g., true, a number, or another variable). You can combine conditions using AND / OR logic: After defining the first condition, click the + button (labeled Add condition). Toggle the logical operator between AND and OR using the dropdown. Fill in the additional condition's operands and operator. Click the green checkmark to confirm.",
+          "text": "In New Experience, enter a condition in Add condition and select the checkmark. If your editor shows the && switcher, use it to switch modes. Type your condition as a plain-English sentence (e.g., \"login button is visible\"). KaneAI interprets the intent and evaluates it at runtime. Build the condition explicitly using left operand, operator, and right operand: Enter a left operand: this can be a variable (e.g., {{loginbuttonvisible}}), extracted text, or a literal value. Choose a comparison operator from the dropdown: Enter the right operand (e.g., true, a number, or another variable). You can combine conditions using AND / OR logic: After defining the first condition, click the + button (labeled Add condition). Toggle the logical operator between AND and OR using the dropdown. Fill in the additional condition's operands and operator. Click the green checkmark to confirm.",
           "url": "https://www.testmuai.com/support/docs/kaneai-conditional-logic/#step-2-define-the-condition"
         },
         {
@@ -151,7 +151,7 @@ Each branch can contain multiple steps, including regular actions, **modules**, 
 A conditional block can only be inserted while the session is in **Authoring Steps**, because KaneAI needs a live session to analyze the condition. Adding a conditional block while the session is **Paused** is not currently supported. Conditional blocks that already exist in the test can still be extended while paused, for example by adding an Else‑If branch.
 :::
 
-<img loading="lazy" src={require('../assets/images/kane-ai/features/if-else/slash-if-else.png').default} alt="If / Else-If / Else block in the KaneAI authoring panel" className="doc\_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/new-experience/if-menu.png').default} alt="Add If-Else in the desktop authoring menu" className="doc_img"/>
 
 ## Prerequisites
 
@@ -163,14 +163,16 @@ A conditional block can only be inserted while the session is in **Authoring Ste
 ### Step 1: Add a Conditional Block
 
 1. In your authoring session, press **/** to open the slash command menu.
-2. Select **Add If-Else** option.
-3. KaneAI inserts an **If / Else** block into your test flow.
+2. Select **Add If-Else**.
+3. KaneAI inserts an **If / Else** block with the **Add condition** field focused.
+
+<img loading="lazy" src={require('../assets/images/kane-ai/new-experience/if.jpg').default} alt="New If block with Add condition focused and an empty Else branch" className="doc_img"/>
 
 ### Step 2: Define the Condition
 
-Click the **If** header to open the condition editor. You can define conditions in two ways. Toggle between them using the **switcher icon** (`&&`).
+In **New Experience**, type a condition in **Add condition** and select the checkmark. To reopen the editor, click the **If** header. If your editor shows the `&&` switcher, use it to switch between natural language and operands.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/features/if-else/condition-switcher.png').default} alt="Condition mode switcher" className="doc\_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/test-factory/ifdraft.png').default} alt="If block with a plain-language condition in the input and a checkmark to submit it" className="doc_img"/>
 
 #### Option A: Natural Language
 

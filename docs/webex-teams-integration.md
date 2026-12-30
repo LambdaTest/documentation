@@ -3,7 +3,7 @@ id: webex-teams-integration
 title: Webex Teams Integration
 hide_title: true
 sidebar_label: Webex Teams
-description: TestMu AI helps you manage your bugs in Webex Teams by moving them to project in a single click. All the details you provide in TestMu AI like task list, assignee, title and description would automatically be presented in the project in your Webex Teams Space.
+description: "TestMu AI helps you manage your bugs in Webex Teams by moving them to project in a single click."
 keywords:
   - testmu ai integrations
   - push issues to webex teams
@@ -39,7 +39,7 @@ import { CookieTrackingSignup } from '@site/src/component/CookieTracking';
       "@id": "https://www.testmuai.com/support/docs/webex-teams-integration/"
     },
     "headline": "Webex Teams Integration",
-    "description": "TestMu AI helps you manage your bugs in Webex Teams by moving them to project in a single click. All the details you provide in TestMu AI like task list, assignee, title and description would automatically be presented in the project in your Webex Teams Space.",
+    "description": "TestMu AI helps you manage your bugs in Webex Teams by moving them to project in a single click.",
     "url": "https://www.testmuai.com/support/docs/webex-teams-integration/",
     "image": {
       "@type": "ImageObject",

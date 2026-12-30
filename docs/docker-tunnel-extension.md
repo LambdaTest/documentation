@@ -95,7 +95,7 @@ import { CookieTrackingSignup } from '@site/src/component/CookieTracking';
 
 1. [Install the Docker Desktop](https://www.docker.com/products/docker-desktop) based on your operating system.
 
-2. A <BrandName /> account. Don't have an account, <a href="https://www.testmuai.com/register/" onClick={CookieTrackingSignup}>sign up on TestMu AI</a>. 
+2. A <BrandName /> account. Don't have an account, <a href="https://www.testmuai.com/register/?redirectTo=https://app.lambdatest.com/console/realtime" onClick={CookieTrackingSignup}>sign up on TestMu AI</a>. 
 
 ## Setting up the <BrandName /> Docker Tunnel Extension
 ---

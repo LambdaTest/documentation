@@ -74,7 +74,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "https://www.youtube.com/@TestMuAI"
       ]
     },
-    "dateModified": "2026-09-09T19:16:50+05:30"
+    "dateModified": "2026-12-17T20:30:00+05:30"
   }) }}
 />
 
@@ -88,18 +88,18 @@ This document provides a step-by-step process to connect databases within the Ka
 
 ## Creating a database connection
 
-To begin, you need to access the [database connections](https://www.testmuai.com/login/?redirectTo=https://kaneai.lambdatest.com/databases "database connections") page within KaneAI and initiate the creation of a new connection by clicking on **Create New Connection**.
+In the AI Test Factory sidebar, select **Library**. Under **Setup**, select **Database connections**, then select **Create new connection**.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/features/create_database.png').default} alt="create-database" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/test-manager/ai-test-factory/database.png').default} alt="Database connections selected in the Setup section of Library" className="doc_img"/>
 
 
 ### Add connection details
 
-Select the connection type as either TCP/IP or over SSH. Enter the database name and choose from available database types, including MySQL, PostgreSQL, MSSQL, Oracle, Mongo DB, and GCP Spanner.
+Select the connection type as either TCP/IP or over SSH. Enter a **Connection Name** and choose from available database types, including MySQL, PostgreSQL, MSSQL, Oracle, Mongo DB, and GCP Spanner.
 
 Provide a description and input your host name, port, username, and other relevant details. You can enter the password using an **organisation-level secret** or directly entering the password. For PostgreSQL, ensure you select the database name.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/features/create_database_list.png').default} alt="create-database-list" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/test-factory/dbform.jpg').default} alt="Create Connection with connection type, connection name and database type" className="doc_img"/>
 
 **Special Connection Types (GCP Spanner):**
 Unlike traditional databases, GCP Spanner does not use standard hostnames, ports, usernames, or passwords. To connect to a Spanner instance, you will instead need to provide:
@@ -136,9 +136,9 @@ So, your command will look like:
 
 ## Using Database queries within KaneAI session
 
-Navigate within your KaneAI session. Use the slash command to add a database query. All connected databases will be visible, allowing you to view the schema or directly enter a query. For instances like GCP Spanner, the schema discovery will automatically show all user-created tables and column data types for the configured database.
+In the step input, type `/` and select **Add database query**. All connected databases will be visible, allowing you to view the schema or directly enter a query. For instances like GCP Spanner, the schema discovery will automatically show all user-created tables and column data types for the configured database.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/features/database-slash-command.jpg').default} alt="create-database" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/new-experience/db-menu.png').default} alt="Add database query in the desktop authoring menu" className="doc_img"/>
 
 To perform a query, you can select any connected database and input your query to execute. You can leverage variables or parameters as well within the query to make your tests even more robust.
 
@@ -158,5 +158,54 @@ Once you Run or Add query, your query will be recorded as a test step within Kan
 
 <iframe src="https://app.trupeer.ai/embed?slug=sMHMyK6dl" width="640" height="360" frameborder="0" allowfullscreen="true"></iframe>
 
+## Database groups
+
+:::note Availability
+Database groups are available only for organizations that have the feature enabled. To request access, reach out to [support@testmuai.com](mailto:support@testmuai.com).
+:::
+
+A database group lets you run the same tests against different databases without changing your queries. A group lists the connections to replace and the connection that replaces each one. When you pick the group for a test run, only those connections change. Every other query runs on the connection it was written with.
+
+### Create a database group
+
+Go to the **Database Connections** page and open the **Database groups** tab. If you haven't created a group yet, the tab shows how a group swaps connections. Click **Create database group** to start.
+
+<img loading="lazy" src={require('../assets/images/kane-ai/features/database-groups/kaneai-database-groups-empty-state.webp').default} alt="Database groups tab with no groups yet, showing how a query written with one connection runs on another connection when a group is picked, and the Create database group button" className="doc_img"/>
+
+In the **Create database group** panel, enter the group's details.
+
+1. Enter a **Name**. This name is shown in the **Database group** list when you start a test run.
+2. Under **Connections to swap**, pick the connection to **Replace** and the connection to run its queries **With**.
+3. To swap more connections, click **Add connection** and repeat the previous step.
+4. Click **Create group**.
+
+<img loading="lazy" src={require('../assets/images/kane-ai/features/database-groups/kaneai-create-database-group-panel.webp').default} alt="Create database group panel with the name Database group 1 and one connection swap, where division-a-human is replaced with division-b-mouse" className="doc_img"/>
+
+To change a group later, open it from the list. The same panel opens as **Edit database group**; make your changes and click **Save changes**.
+
+The group now appears in the **Database groups** tab, with the connections it replaces.
+
+<img loading="lazy" src={require('../assets/images/kane-ai/features/database-groups/kaneai-database-groups-list.webp').default} alt="Database groups tab listing Database group 1, which replaces one connection" className="doc_img"/>
+
+### Run a test run with a database group
+
+1. Open the test run in Test Manager and click **Run on HyperExecute**.
+
+    <img loading="lazy" src={require('../assets/images/kane-ai/features/database-groups/kaneai-test-run-run-on-hyperexecute.webp').default} alt="Test run page in Test Manager with the Run on HyperExecute button" className="doc_img"/>
+
+2. In the **Run with HyperExecute** panel, click **Advanced Configurations**.
+
+    <img loading="lazy" src={require('../assets/images/kane-ai/features/database-groups/kaneai-run-with-hyperexecute-advanced-configurations.webp').default} alt="Run with HyperExecute panel with the Advanced Configurations button under Set Advanced Configurations" className="doc_img"/>
+
+3. Open the **Database Groups** tab. This tab appears only when database groups are enabled for your organization.
+4. In the **Database group** list, pick the group you created. **None** runs every query on the connection it was written with.
+
+    <img loading="lazy" src={require('../assets/images/kane-ai/features/database-groups/kaneai-advanced-configurations-database-group-list.webp').default} alt="Database Groups tab in Advanced Configurations with the Database group list open, showing None and Database group 1" className="doc_img"/>
+
+5. Check which connections change. For each connection in your tests, the table shows the connection its queries run on.
+
+    <img loading="lazy" src={require('../assets/images/kane-ai/features/database-groups/kaneai-database-group-connection-swap-preview.webp').default} alt="Database group 1 selected, with a table showing that queries on division-a-human run on division-b-mouse" className="doc_img"/>
+
+6. Click **Execute** to start the test run.
 
 Have any feedback or request? Reach out to us via [support@testmuai.com](mailto:support@testmuai.com) and we would be happy to hear from you.

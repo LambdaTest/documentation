@@ -3,7 +3,7 @@ id: accessibility-guided-test-keyboard
 title: Keyboard Guided Test
 hide_title: false
 sidebar_label: Keyboard
-description: The Keyboard guided test tabs through the page with real key presses, records the focus order, and checks for keyboard traps, unreachable controls, missing focus indicators, and focus hidden by other content.
+description: "The Keyboard guided test tabs through the page with real key presses and checks for keyboard traps, unreachable controls and missing or hidden focus indicators."
 keywords:
   - TestMu AI
   - Accessibility
@@ -47,6 +47,8 @@ The <BrandName /> Accessibility Toolkit is installed. See [Install Toolkit](/sup
 | New window launched on focus | 3.2.1 (A) | Serious |
 | Focused element is entirely hidden by other content | 2.4.11 (AA) | Serious |
 | Focused element is partly hidden by other content | 2.4.12 (AAA) | Moderate |
+
+An element hidden from screen readers should not receive keyboard focus. For how hiding with [aria-hidden](https://www.testmuai.com/blog/aria-hidden/) works and how to test it, read the guide.
 
 The report includes only the rules that fall within the WCAG version and level you set in [DevTools Settings](/support/docs/accessibility-devtools-settings/#wcag-version).
 

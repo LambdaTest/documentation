@@ -428,6 +428,7 @@ module.exports = {
             },
             items: [
               "hyperexecute-run-jmeter-tests",
+              "hyperexecute-performance-sla-trends-compare",
               "hyperexecute-gattling-testing",
               "hyperexecute-k6-ui-testing",
             ],
@@ -1015,6 +1016,139 @@ module.exports = {
     ],
   ],
 
+  EmbodySidebar: [
+    {
+      type: "link",
+      label: "Back",
+      href: "/docs/",
+      customProps: {
+        className: "back-to-main-menu",
+      },
+    },
+    [
+      {
+        type: "category",
+        label: "Getting Started",
+        className: "menu-bold",
+        collapsed: false,
+        items: [
+          { type: "doc", label: "Overview", id: "embody-overview" },
+          { type: "doc", label: "Quick Start", id: "embody-quickstart" },
+          { type: "doc", label: "Cloud Chrome", id: "embody-cloud-browser" },
+        ],
+      },
+      {
+        type: "category",
+        label: "Use Cases",
+        className: "menu-bold",
+        collapsed: true,
+        link: { type: "doc", id: "embody-use-cases" },
+        items: [
+          { type: "doc", label: "Build and Run an App", id: "embody-build-app" },
+          { type: "doc", label: "Test on a Real Phone", id: "embody-check-change-real-phone" },
+          { type: "doc", label: "Debug With Device Logs", id: "embody-debug-device-logs" },
+          { type: "doc", label: "Test Many Devices", id: "embody-many-devices" },
+          { type: "doc", label: "Run a Linux Backend", id: "embody-linux-backend" },
+          { type: "doc", label: "Automate an App Task", id: "embody-app-tasks" },
+          { type: "doc", label: "Capture Store Screenshots", id: "embody-store-screenshots" },
+          { type: "doc", label: "Evaluate an Agent", id: "embody-evaluate-agent" },
+          { type: "doc", label: "Record a Session", id: "embody-record-session" },
+        ],
+      },
+      {
+        type: "category",
+        label: "Sandboxes",
+        className: "menu-bold",
+        collapsed: true,
+        items: [
+          { type: "doc", label: "Choosing a Machine", id: "embody-choosing-a-machine" },
+          { type: "doc", label: "Look and Act", id: "embody-look-and-act" },
+          { type: "doc", label: "Apps", id: "embody-apps" },
+          { type: "doc", label: "Desktops", id: "embody-desktops" },
+          { type: "doc", label: "iOS Simulator", id: "embody-ios-simulator" },
+          { type: "doc", label: "Real Phones", id: "embody-real-phones" },
+          { type: "doc", label: "Machine Use Cases", id: "embody-machine-use-cases" },
+        ],
+      },
+      {
+        type: "category",
+        label: "Browser",
+        className: "menu-bold",
+        collapsed: true,
+        items: [
+          { type: "doc", label: "Browser Use Cases", id: "embody-browser-use-cases" },
+          { type: "doc", label: "Capabilities", id: "embody-browser-capabilities" },
+          { type: "doc", label: "Clients", id: "embody-browser-clients" },
+          { type: "doc", label: "Troubleshooting", id: "embody-browser-troubleshooting" },
+        ],
+      },
+      {
+        type: "category",
+        label: "Runners",
+        className: "menu-bold",
+        collapsed: true,
+        items: [
+          { type: "doc", label: "GitHub Actions Runners", id: "embody-runners" },
+          { type: "doc", label: "How Runners Work", id: "embody-runners-overview" },
+          { type: "doc", label: "Labels and Sizes", id: "embody-runner-labels" },
+          { type: "doc", label: "Migrate and Roll Back", id: "embody-runner-migrate" },
+          { type: "doc", label: "Images and Software", id: "embody-runner-images" },
+          { type: "doc", label: "Caching and Disks", id: "embody-runner-caching" },
+          { type: "doc", label: "Jobs, Logs and Metrics", id: "embody-runner-jobs" },
+          { type: "doc", label: "Billing and Limits", id: "embody-runner-billing" },
+          { type: "doc", label: "Security and Network", id: "embody-runner-security" },
+          { type: "doc", label: "Troubleshooting", id: "embody-runner-troubleshooting" },
+        ],
+      },
+      {
+        type: "category",
+        label: "Core Concepts",
+        className: "menu-bold",
+        collapsed: true,
+        items: [
+          { type: "doc", label: "Leases, Look, Act and Wait", id: "embody-leases-controls" },
+          { type: "doc", label: "Credits and Plans", id: "embody-credits-plans" },
+          { type: "doc", label: "Security, Fair Use and Data Retention", id: "embody-security-data" },
+        ],
+      },
+      {
+        type: "category",
+        label: "Coding Agents",
+        className: "menu-bold",
+        collapsed: true,
+        items: [
+          { type: "doc", label: "Client Setup", id: "embody-client-setup" },
+          { type: "doc", label: "Instructions, Skills and Prompts for Agents", id: "embody-agent-instructions" },
+          { type: "doc", label: "Sign In", id: "embody-sign-in" },
+          { type: "doc", label: "Free Trial", id: "embody-free-trial" },
+        ],
+      },
+      {
+        type: "category",
+        label: "CLI, SDK and API",
+        className: "menu-bold",
+        collapsed: true,
+        items: [
+          { type: "doc", label: "Setup CLI", id: "embody-setup-cli" },
+          { type: "doc", label: "Embody CLI Reference", id: "embody-cli" },
+          { type: "doc", label: "SDK", id: "embody-sdk" },
+          { type: "doc", label: "REST API", id: "embody-rest-api" },
+        ],
+      },
+      {
+        type: "category",
+        label: "Reference",
+        className: "menu-bold",
+        collapsed: true,
+        items: [
+          { type: "doc", label: "Tools", id: "embody-tools" },
+          { type: "doc", label: "Errors and Limits", id: "embody-errors-limits" },
+          { type: "doc", label: "FAQs and Product Comparison", id: "embody-faqs" },
+        ],
+      },
+    ],
+  ],
+
   AgentAssuranceSidebar: [
     {
       type: "link",
@@ -1035,6 +1169,7 @@ module.exports = {
           { type: "doc", label: "Quickstart", id: "agent-assurance-quickstart" },
         ],
       },
+      { type: "doc", label: "Rook Scan", id: "rook-scan", className: "menu-new" },
       {
         type: "category",
         label: "Guides",
@@ -1044,6 +1179,7 @@ module.exports = {
           { type: "doc", label: "Profiles, Hooks & Phases", id: "rook-profiles-and-hooks" },
           { type: "doc", label: "Generate & Manage Scenarios", id: "agent-assurance-scenarios" },
           { type: "doc", label: "Run Tests", id: "agent-assurance-run-tests" },
+          { type: "doc", label: "Access Revocation Testing", id: "agent-assurance-revocation-testing" },
           { type: "doc", label: "Local & Hosted UIs", id: "rook-web-ui" },
           { type: "doc", label: "Verdicts & Reports", id: "agent-assurance-results-and-evidence" },
         ],
@@ -1295,6 +1431,7 @@ module.exports = {
               "kane-ai-using-variables",
               "kane-ai-secrets",
               "kane-ai-smart-variables",
+              "kane-ai-email-inbox",
               "kane-ai-using-parameters",
               "kane-ai-using-datasets",
             ],
@@ -1397,7 +1534,7 @@ module.exports = {
 
       {
         type: "doc",
-        label: "GitHub App Integration",
+        label: "TestMu AI Cloud GitHub App",
         id: "github-app-integration",
       },
       // {
@@ -2797,7 +2934,15 @@ module.exports = {
               "apple-pay-manual",
               "audio-injection-manual",
               "upload-files-media",
-              "multi-device-testing",
+              {
+                type: "category",
+                collapsed: true,
+                label: "Multi-Device Testing",
+                items: [
+                  "multi-device-testing",
+                  { type: "doc", id: "multi-device-sync", customProps: { beta: true } },
+                ],
+              },
               "manual-app-profiling",
             ],
           },
@@ -3227,6 +3372,7 @@ module.exports = {
               "certificate-injection-appautomation",
               "set-device-dark-mode",
               "gesture-navigation-appautomation",
+              "fold-unfold-appautomation",
               "smart-heal-appium",
               "apple-pay-auto",
               "button-text-click",
@@ -3402,11 +3548,13 @@ module.exports = {
         items: [
           "smartui-running-your-first-project",
           "smartui-omni-projects",
+          "smartui-agent-plugin",
           "smartui-agent-skills",
           "smartui-mcp-guide",
           "smartui-guided-walkthrough",
           "smartui-cli-env-variables",
           "smartui-approval-workflow-guide",
+          "lost-pixel-to-smartui-migration-guide",
         ],
       },
       {
@@ -3617,6 +3765,11 @@ module.exports = {
                 label: "Capture Only Changed Stories",
                 id: "smartui-storybook-only-changed",
               },
+              {
+                type: "doc",
+                label: "Capture Themes and Globals",
+                id: "smartui-storybook-globals",
+              },
             ],
           },
           {
@@ -3702,6 +3855,11 @@ module.exports = {
           },
           {
             type: "doc",
+            label: "Usage and Plan Limits",
+            id: "smartui-usage",
+          },
+          {
+            type: "doc",
             label: "Build Errors",
             id: "smartui-build-errors",
           },
@@ -3724,6 +3882,11 @@ module.exports = {
             type: "doc",
             label: "AI Build Summary",
             id: "smartui-ai-build-summary",
+          },
+          {
+            type: "doc",
+            label: "Report a Bug",
+            id: "smartui-report-bug",
           },
           {
             type: "doc",
@@ -4332,6 +4495,7 @@ module.exports = {
         "analytics-smart-tags-test-intelligence",
         "analytics-kpi-threshold-alerts",
         "analytics-kpi-definitions",
+        "analytics-metrics-customization",
         "analytics-test-failure-classification",
         "analytics-ai-root-cause-analysis",
         {
@@ -5026,6 +5190,11 @@ module.exports = {
             type: "doc",
             label: "Browser Use (Python)",
             id: "browser-cloud-browser-use",
+          },
+          {
+            type: "doc",
+            label: "Skyvern (Python)",
+            id: "browser-cloud-skyvern",
           },
           {
             type: "doc",

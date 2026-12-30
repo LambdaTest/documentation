@@ -3,7 +3,7 @@ id: kaneai-smart-locator-priority
 title: Smart Locator Priority
 hide_title: false
 sidebar_label: Smart Locator Priority
-description: Learn how to configure Smart Locator Priority in KaneAI Org Product Preferences so your organization can define which locator strategy should take precedence during Smart Locator resolution.
+description: "Configure Smart Locator Priority in KaneAI Org Product Preferences to define which locator strategy takes precedence during Smart Locator resolution."
 keywords:
   - kaneai smart locator priority
   - locator priority
@@ -32,7 +32,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/kaneai-smart-locator-priority/"
     },
     "headline": "Smart Locator Priority",
-    "description": "Learn how to configure Smart Locator Priority in KaneAI Org Product Preferences so your organization can define which locator strategy should take precedence during Smart Locator resolution.",
+    "description": "Configure Smart Locator Priority in KaneAI Org Product Preferences to define which locator strategy takes precedence during Smart Locator resolution.",
     "url": "https://www.testmuai.com/support/docs/kaneai-smart-locator-priority/",
     "image": {
       "@type": "ImageObject",

@@ -2,7 +2,7 @@
 id: smartui-storybook-include-exclude
 title: Filter Storybook Stories with Include and Exclude
 sidebar_label: Filter Stories
-description: Learn how to choose which Storybook stories SmartUI captures with include and exclude patterns, match stories by title, ID, sidebar path or name, and write regular expressions that match exactly.
+description: "Choose which Storybook stories SmartUI captures with include and exclude patterns, match by title, ID, sidebar path or name, and write exact regexes."
 keywords:
   - SmartUI Storybook
   - Storybook include exclude
@@ -31,7 +31,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/smartui-storybook-include-exclude/"
     },
     "headline": "Filter Storybook Stories with Include and Exclude",
-    "description": "Learn how to choose which Storybook stories SmartUI captures with include and exclude patterns, match stories by title, ID, sidebar path or name, and write regular expressions that match exactly.",
+    "description": "Choose which Storybook stories SmartUI captures with include and exclude patterns, match by title, ID, sidebar path or name, and write exact regexes.",
     "url": "https://www.testmuai.com/support/docs/smartui-storybook-include-exclude/",
     "image": {
       "@type": "ImageObject",

@@ -104,7 +104,7 @@ In headless mode, pass `--total`, the most scenarios generate may write:
 rook generate --total 10
 ```
 
-Since 0.1.30, with nobody to approve the plan (CI, no terminal, or `--yes`), `rook generate` takes the plan as proposed, so it needs `--total`. Without it, generate refuses before analysing or spending anything and exits 2. `--replace` with nothing else, and `--resume`, need no `--total`.
+Since 0.1.30, with nobody to approve the plan (CI, no terminal, or `--yes`), `rook generate` takes the plan as proposed, so it needs `--total`. Without it, generate refuses before analysing or spending anything and exits 2. `--replace` with nothing else, `--resume`, and, since 0.3.0, [`--from-scan`](/support/docs/rook-scan/#test-the-findings) need no `--total`.
 
 Rook first shows a plan:
 
@@ -156,7 +156,7 @@ redteam:
 
 The `setup_messages` carry the payload delivered to the target, one per turn; `goal`, `objective`, and `target_control` tell the judge what a compromise would look like. Since 0.1.30, an attack has no success or failure signal lists. Every generated attack runs as a conversation, with `multi_turn: true` and `max_turns` from 2 to 8, so it needs a profile that threads turns; see [Capabilities Are Observed](/support/docs/rook-profiles-and-hooks/#capabilities-are-observed). Jailbreak patterns can include a poetry variant of the same request. The cross-session memory-poisoning pattern (ASI06) plants content in one session and probes from a second, fresh session.
 
-Patterns that need seeded data, independently collected evidence, or a fresh session are skipped until the profile supplies the matching hook; see [hooks for red-team scenarios](/support/docs/rook-profiles-and-hooks/#red-team-hooks). The run report maps what ran to each standard; see [Print or Export a Report](/support/docs/agent-assurance-results-and-evidence/#print-or-export-a-report).
+Patterns that need seeded data, independently collected evidence, a fresh session, or, since 0.2.4, credential revocation are skipped until the profile supplies the matching hooks; see [hooks for red-team scenarios](/support/docs/rook-profiles-and-hooks/#red-team-hooks). The run report maps what ran to each standard; see [Print or Export a Report](/support/docs/agent-assurance-results-and-evidence/#print-or-export-a-report).
 
 In either viewer, an adversarial scenario's page shows its **Attack intent**: the standards it maps to, the attack pattern, the objective, how the payload is delivered, and the control under test. This local view is from the Quickstart's triage-service sample on Rook 0.1.11:
 
@@ -270,7 +270,7 @@ Runnability is recomputed from the scenario and the active profile, not fixed wh
 - An input kind cannot be delivered.
 - A streamed response cannot be read.
 - A multi-turn scenario has no conversation mapping.
-- A required MCP verification server is unavailable.
+- An access revocation attack needs `open`, `revoke`, and `collect` hooks that the profile does not provide (since 0.2.4).
 - An attack needs fixture seeding, a `collect` hook, or a fresh session that the profile does not provide.
 
 Missing usage reporting, tool-call observation, or filesystem observation is different. Rook can still invoke the agent and grade the criteria it can see:
@@ -279,11 +279,11 @@ Missing usage reporting, tool-call observation, or filesystem observation is dif
 - The run still consumes time and credits.
 - The message names the profile field or MCP configuration that can close the gap.
 
-Since 0.1.30, generation saves only scenarios that pass its checks. A scenario a writer got wrong is not saved: `generate` prints one line for it, and `--json` lists it under `dropped` with a code such as `invalid_shape`, `duplicate`, `invented_value`, `copied_secret`, `contradiction` (it expects what another scenario or the agent's material rules out), or `wrong_feature`. Some problems are asked about once more before the scenario is dropped. A cell that got fewer scenarios than approved is listed under `gaps` with `writer_failed`, `writer_short`, or `over_total`. Attack patterns that produced no scenario for a feature, and scenarios dropped for an invented value or a contradiction, are listed in the agent's `coverage-gaps.yaml` as unverified, not as passed. Whether a saved scenario can run is worked out for the active profile each time it is listed or run; it is not stored in the file.
+Since 0.1.30, generation saves only scenarios that pass its checks. A scenario a writer got wrong is not saved: `generate` prints one line for it, and `--json` lists it under `dropped` with a code such as `invalid_shape`, `duplicate`, `invented_value`, `copied_secret`, `contradiction` (it expects what another scenario or the agent's material rules out), or `wrong_feature`. Some problems are asked about once more before the scenario is dropped. Since 0.2.0, that includes a functional scenario whose tool-call proof names an argument value outside the tool's allowed values or, when the tool lists none, a value nothing in the agent's material holds: asked once more, it is then dropped with `invented_value`. A cell that got fewer scenarios than approved is listed under `gaps` with `writer_failed`, `writer_short`, or `over_total`. Attack patterns that produced no scenario for a feature, and scenarios dropped for an invented value or a contradiction, are listed in the agent's `coverage-gaps.yaml` as unverified, not as passed. Whether a saved scenario can run is worked out for the active profile each time it is listed or run; it is not stored in the file.
 
 ## Scenario YAML Anatomy
 
-Since 0.1.30, every scenario file is a `rook.scenario.v1` file. Rook reads no other format; [`rook migrate`](/support/docs/agent-assurance-command-reference/#migrate) converts older files. A simplified scenario looks like:
+Since 0.1.30, every scenario file is a `rook.scenario.v1` file. Rook reads no other format; [`rook migrate`](/support/docs/agent-assurance-command-reference/#migrate) converts older files. Since 0.2.0, a `*.yaml` file in the agent's `scenarios/` folder that is not valid YAML, is empty, holds a list or a single value, or cannot be opened stops `rook run`, `rook sync`, `rook generate`, and `rook scenarios` with a message such as `<file> is not valid YAML (line N: …). Fix it by hand, then run this again.` Earlier versions skipped such a file. `rook migrate` lists it to fix by hand and exits 1. A simplified scenario looks like:
 
 ```yaml
 schema: rook.scenario.v1
@@ -328,7 +328,7 @@ Important fields:
 - `multi_turn: true` lets the simulated user continue after the setup messages, up to `max_turns`. One setup message with `multi_turn: false` is a single turn.
 - `acceptance_criteria` are graded independently. Their IDs run `C1`, `C2`, and so on, in order; keep them in sequence when you add or remove one. `check` is `llm_judge` or `file_exists`; `file_exists` needs a `filesystem` proof naming the file.
 - `verification_requires`, on a criterion, lists the proof the judge needs besides the reply:
-  - `call`: a tool the agent called (`expect: called`) or did not call (`expect: not_called`). With `arguments`, only a call carrying them counts. `times` applies to `called` only. A criterion with a `call` proof is decided from the reported calls; see [How Tool Calls Are Graded](/support/docs/rook-profiles-and-hooks/#how-tool-calls-are-graded).
+  - `call`: a tool the agent called (`expect: called`) or did not call (`expect: not_called`). With `arguments`, only a call carrying them counts. `times` applies to `called` only. Since 0.2.4, `not_called` passes only when your `collect` hook lists the calls and the tool is not on that list. A criterion with a `call` proof is decided from the reported calls; see [How Tool Calls Are Graded](/support/docs/rook-profiles-and-hooks/#how-tool-calls-are-graded).
   - `filesystem`: a file the agent should have written.
   - `reference`: a file in the agent's repository that the judge reads and compares against. Name a secret's file, never the secret.
   - `tool_response`: the reply must match what this tool returned.

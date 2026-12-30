@@ -3,7 +3,7 @@ id: http-basic-authentication
 title: "HTTP Basic Auth in URL: Test Protected Pages"
 hide_title: true
 sidebar_label: HTTP Basic Authentication
-description: HTTP basic authentication represents a mechanism of challenge and response to help the server make a request authentication from a client, passing the User ID and password in the URL as the standard HTTP &quot;Authorization&quot; header.
+description: "HTTP basic authentication is a challenge-and-response mechanism; the client passes a User ID and password in the URL as the standard Authorization header."
 keywords:
   - http basic authentication
   - http authentication
@@ -32,7 +32,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/http-basic-authentication/"
     },
     "headline": "HTTP Basic Authentication",
-    "description": "HTTP basic authentication represents a mechanism of challenge and response to help the server make a request authentication from a client, passing the User ID and password in the URL as the standard HTTP &quot;Authorization&quot; header.",
+    "description": "HTTP basic authentication is a challenge-and-response mechanism; the client passes a User ID and password in the URL as the standard Authorization header.",
     "url": "https://www.testmuai.com/support/docs/http-basic-authentication/",
     "image": {
       "@type": "ImageObject",
@@ -81,7 +81,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 
 * * *
 
-HTTP basic authentication represents a challenge and response mechanism to help the server make a request authentication from a client, passing the User ID and password in the URL as the standard HTTP "Authorization" header. 
+To open a page behind HTTP basic authentication, put the user name and password in the URL, or send them in an `Authorization` header. Not every browser accepts credentials in the URL, so check the table first. 
 
 For example: `https://username:password@www.example.com/example-page.php`
 
@@ -151,6 +151,8 @@ capabilities.setCapability("customHeaders", new HashMap<String, String>() {{
 // After the session starts:
 driver.get("https://the-internet.herokuapp.com/basic_auth");
 ```
+
+With Selenium 4.9 or later, put `customHeaders` in an `LT:Options` map. The Java client rejects such names at the top level. See [Selenium 4 capabilities](/support/docs/selenium-automation-capabilities/#selenium-4-capabilities-and-above).
 
 ### Playwright: httpCredentials
 

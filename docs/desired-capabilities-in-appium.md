@@ -1,9 +1,9 @@
 ﻿---
 id: desired-capabilities-in-appium
-title: Supported Appium Desired Capabilities on TestMu AI
+title: "Appium Desired Capabilities and Capabilities Generator"
 hide_title: true
 sidebar_label: "Automation Capabilities"
-description: Learn how to declare Appium desired capabilities on TestMu AI using the capabilities generator to run your App Automation with Appium Desktop.
+description: "Declare Appium desired capabilities for App Automation on TestMu AI (formerly LambdaTest) and build them with the capabilities generator."
 keywords:
   - cross browser testing
   - appium capabilities generator
@@ -45,7 +45,7 @@ import VirtualDeviceTag from '@site/src/component/virtualDevice';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/desired-capabilities-in-appium/"
     },
-    "headline": "Supported Appium Desired Capabilities on TestMu AI",
+    "headline": "Appium Desired Capabilities and Capabilities Generator",
     "description": "This document will teach you how to leverage TestMu AI Capability Generator to easily for declaring desired capabilities in Appium to run your App Automation leveraging Appium Desktop.",
     "url": "https://www.testmuai.com/support/docs/desired-capabilities-in-appium/",
     "image": {
@@ -97,7 +97,7 @@ import VirtualDeviceTag from '@site/src/component/virtualDevice';
 
 Desired capabilities in Appium on TestMu AI are key-value pairs telling the Appium server which mobile platform and configuration to target for each test session. Use the TestMu AI capabilities generator to declare mandatory and optional capabilities running App Automation.
 
-> **Note:** With <BrandName /> [capabilities generator](https://www.testmuai.com/capabilities-generator/) run your App Automation leveraging Appium Desktop.
+Start with the [mandatory capabilities](#mandatory-capabilities), and pass your uploaded app's URL as `app`. Other capabilities are grouped by purpose: [debugging](#debugging-options), [test configuration](#test-configuration), [real user conditions](#real-user-conditions), [device configuration](#device-configuration) and [network configuration](#network-configuration).
 
 <div class="desired-capabilities-page">
 
@@ -129,13 +129,14 @@ Desired capabilities in Appium on TestMu AI are key-value pairs telling the Appi
 | idleTimeout | TYPE: Integer <br/> DEFAULT: 120 <br/> `idleTimeout=120` | This capability can be used to modify the timeout value. | Real &amp; Virtual|
 | deviceOrientation | TYPE: STRING <br/> DEFAULT: PORTRAIT <br/> `deviceOrientation=portrait` <br/> OR <br/> `deviceOrientation=landscape` | Change the screen orientation of the device. | Real &amp; Virtual|
 | orientation | TYPE: STRING <br/> `orientation=auto` | This capability allows the app or browser to automatically adjust its display based on the physical orientation of the device. | Real &amp; Virtual|
+| devicePosture | TYPE: STRING <br/> DEFAULT: open <br/> `devicePosture = "closed"` | Sets the posture of Android and iOS foldable devices at session start. <br/> Accepted values: `open`, `closed`, and `book` (iOS only). <br/> For more info, see [Foldable Device Testing on Android and iOS](/support/docs/fold-unfold-appautomation/). | Real &amp; Virtual|
 | newCommandTimeout | TYPE: STRING <br/> DEFAULT: 60 <br/> `newCommandTimeout=60` | How long (in seconds) Appium will wait for a new command from the client before assuming the client quit and ending the session. | Real &amp; Virtual|
 | automationName | TYPE: STRING <br/> DEFAULT (Android): UiAutomator2 <br/> DEFAULT (iOS): XCUITest <br/> `automationName = UiAutomator2` | Choose which automation engine you'd like to use. <br/> Android - `UiAutomator2`, `Flutter`. <br/> iOS - `XCUITest`, `Flutter`. | Real &amp; Virtual|
 | eventTimings | TYPE: BOOLEAN <br/> DEFAULT: FALSE <br/> `true` | Enable or disable the reporting of the timings for various Appium-internal events (e.g., the start and end of each command, etc.). To enable, use true. The timings are then reported as events property on response to querying the current session. See the event timing docs for the the structure of this response. | Real &amp; Virtual|
-| otherApps | TYPE: ARRAY OF STRINGS <br/> DEFAULT: [ ] or Empty Array <br/> `"otherApps":` <br/> `["lt://APP1002211081648217405891389",` <br/> `"lt://APP1002211081648217429465823"]` | Accepts a list of App URLs returned after uploading an app on the <BrandName /> servers. <br/> Conditions to be satisfied:<br/>1. App should also be passed if "otherApps" is passed.<br/> 2. Length of app URL <br/>array &le; 3.<br/>3. At max 3 other apps can be installed.<br/>4. App should not be present inside 'otherApp' array.<br/>5. No duplicates in ‘otherApp’ array. | Real &amp; Virtual|
-| globalHttpProxy | TYPE: BOOLEAN <br/> DEFAULT: FALSE <br/>  globalHttpProxy = true | This is only for Android specific applications and devices. <br/> If the customer’s app requires Proxy to enable Data Transfer that is not possible otherwise, they can reach out to the CS & LT will enable it for them from BE.This is not available for customers directly unless set from BE by LT. | Real|
+| otherApps | TYPE: ARRAY OF STRINGS <br/> DEFAULT: [ ] or Empty Array <br/> `"otherApps":` <br/> `["lt://APP1002211081648217405891389",` <br/> `"lt://APP1002211081648217429465823"]` | Accepts a list of App URLs returned after uploading an app on the <BrandName /> servers. <br/> Conditions to be satisfied:<br/>1. App should also be passed if "otherApps" is passed.<br/> 2. Length of app URL <br/>array &le; 3.<br/>3. At max 3 other apps can be installed.<br/>4. App should not be present inside the 'otherApps' array.<br/>5. No duplicates in the 'otherApps' array. | Real &amp; Virtual|
+| globalHttpProxy | TYPE: BOOLEAN <br/> DEFAULT: FALSE <br/>  globalHttpProxy = true | This is only for Android specific applications and devices. <br/> You cannot turn this on yourself. If your app needs a proxy to send data, ask support to enable it for your account. | Real|
 | region | TYPE: STRING <br/> DEFAULT: Location of the nearest data center <br/> `region = US` | 1. The region capability allows users to select devices from a specific region for device allocation.<br/>2. By default, it picks the location of the nearest data center.<br/>3.  If you would like to change the region of the Data Center manually, you can pass this capability.<br/> 4. Currently, only three regions are supported: Europe - "EU", USA - "US" and Asia-Pacific - "AP" | Real &amp; Virtual|
-| waitForIdleTimeout | TYPE: BOOLEAN <br/> `waitForIdleTimeout = 0` | 1. Sets the timeout for waiting for the user interface to go into an idle state before starting a UI Automator action.<br/>2.  It changes the timeout of the configuration in UIAutomator and could help to make interaction speed faster.| Real &amp; Virtual|
+| waitForIdleTimeout | TYPE: INTEGER <br/> `waitForIdleTimeout = 0` | 1. Sets the timeout for waiting for the user interface to go into an idle state before starting a UI Automator action.<br/>2.  It changes the timeout of the configuration in UIAutomator and could help to make interaction speed faster.| Real &amp; Virtual|
 | privateCloud | TYPE: BOOLEAN <br/> DEFAULT: FALSE <br/>`privateCloud: True`| If your organization has opted for Private Cloud, then using this flag will fetch the devices from your Private Cloud. <br/> If your organization has not opted for Private Cloud, your test can fail if this capability is passed.| Real &amp; Virtual|
 | w3c | TYPE: Boolean<br/> DEFAULT: FALSE <br/>`w3c: true` | Appium will use the W3C webdriver protocol when it's set to true.| Real &amp; Virtual|
 | autoLaunch | TYPE: Boolean<br/> DEFAULT: TRUE <br/>`autoLaunch: false`| If the user doesn't pass this, the app will start on boot. Else, it will not open on boot.| Real &amp; Virtual|
@@ -143,7 +144,7 @@ Desired capabilities in Appium on TestMu AI are key-value pairs telling the Appi
 ### Android
 | KEY | VALUES | CAPABILITY DESCRIPTION | SUPPORTED ON |
 |-----|--------| -----------------------|--------------|
-| playStoreLogin | TYPE: STRINGS OF HASHMAP <br/> DEFAULT: FALSE <br/>`"playStoreLogin":`<br/>`{"email":user@gmail.com","password":"ejndfdfs"}` | The capability is used to login to Play Store on Android devices. <br/> Conditions to be specified: <br/>1. The account should not be using any kind 2 factor authentication, otherwise the test can fail. <br/> 2. The account should not require you to login using a trusted device using popup or OTP. <br/> 3. Since we clean the Device after each session, please make sure you are logging into the account during each session.|  Real|
+| playStoreLogin | TYPE: STRINGS OF HASHMAP <br/> DEFAULT: FALSE <br/>`"playStoreLogin":`<br/>`{"email":"user@gmail.com","password":"YOUR_PASSWORD"}` | The capability is used to login to Play Store on Android devices. <br/> Conditions to be specified: <br/>1. The account should not be using any kind 2 factor authentication, otherwise the test can fail. <br/> 2. The account should not require you to login using a trusted device using popup or OTP. <br/> 3. Since we clean the Device after each session, please make sure you are logging into the account during each session.|  Real|
 | appActivity   | TYPE: String <br/>`com.lambdatest.proverbial/.home`| Launch the activity directly on the device using the App Activity. **Only for Android**.| Real &amp; Virtual|
 | appPackage   | TYPE: String <br/>`com.lambdatest.proverbial`| Launch the app directly on the device using the App Package. **Only for Android**.| Real &amp; Virtual|
 
@@ -156,12 +157,11 @@ Desired capabilities in Appium on TestMu AI are key-value pairs telling the Appi
 | autoAcceptAlerts | TYPE: BOOLEAN <br/> DEFAULT: True <br/> `autoAcceptAlerts=TRUE` <br/> OR <br/> `autoAcceptAlerts=FALSE` | Appium capability to Accept alerts/popups on iOS Devices. | Real &amp; Virtual|
 | noReset | TYPE: BOOLEAN <br/> DEFAULT: False <br/>`true` | Don't reset app state before this session. See [here](https://appium.readthedocs.io/en/stable/en/writing-running-appium/other/reset-strategies/) for more details.                                                                                                                               | Real &amp; Virtual|
 | iosLiveInteraction | TYPE: BOOLEAN <br/> DEFAULT: False <br/>`true` | This capability allows users to interact with the iOS device during an automation session for scenarios requiring manual interaction. For Virtual Devices, live interaction is supported by default in automation session. | Real|
-| devicePosture | TYPE: STRING <br/> DEFAULT: open <br/> `devicePosture = "closed"` | Sets the device posture for iOS foldable devices. <br/> Accepted values: `closed`, `open`, `book`. <br/> If not passed, device starts in `open` posture. | Virtual|
 ## Real User conditions
 | KEY | VALUES | CAPABILITY DESCRIPTION | SUPPORTED ON |
 |-----|--------| -----------------------|--------------|
 | language | TYPE: STRING <br/> `fr` | Language to set for iOS (XCUITest driver only) and Android. | Real &amp; Virtual|
-| locale | TYPE: STRING <br/> `fr_CA, CA` | Locale to set for iOS (XCUITest driver only) and Android. fr_CA format (language code and country name abbreviationfor iOS). CA format (country name abbreviation) for Android.<br/> For more info, [click here.](/support/docs/list-of-supported-locales/) | Real &amp; Virtual|
+| locale | TYPE: STRING <br/> `fr_CA, CA` | Locale to set for iOS (XCUITest driver only) and Android. fr_CA format (language code and country name abbreviation, for iOS). CA format (country name abbreviation) for Android.<br/> For more info, [click here.](/support/docs/list-of-supported-locales/) | Real &amp; Virtual|
 | disableAnimation | TYPE: BOOLEAN <br/> DEFAULT: False <br/>`disableAnimation = true` | Disable all kinds of animations on the complete device [including all applications] that is running the test.| Real &amp; Virtual|
 | lambdaMaskCommands | TYPE: Array of Strings <br/> DEFAULT: Empty Array <br/>`["setValues", "setCookies", "getCookies"]` | Used to make sure that the values aren't shown on the device. The text could be a Password.| Real &amp; Virtual|
 | timezone | TYPE: String <br/>`timezone=UTC+13:00`<br/>`timezone=UTC-0400` | Used to set the timezone on the device using the UTC Time. <br/>If this capability is not passed, the device will auto update the timezone based on the physical location of the device.| Real &amp; Virtual|

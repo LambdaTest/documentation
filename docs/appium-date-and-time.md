@@ -1,6 +1,6 @@
 ---
 id: appium-date-and-time
-title: Configure Date, Time & Hour Format on Real Devices Using Appium
+title: "Set Date, Time and Hour Format on Real Devices (Appium)"
 hide_title: true
 sidebar_label: Set Date and Time 
 description: Configure date, time, and hour format on real devices using Appium automation on TestMu AI, including 12-hour and 24-hour formats and network time sync.
@@ -41,7 +41,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/appium-date-and-time/"
     },
-    "headline": "Configure Date, Time & Hour Format on Real Devices Using Appium",
+    "headline": "Set Date, Time and Hour Format on Real Devices (Appium)",
     "description": "This document provides information about configuring date, time, and hour-format on Real Devices using Appium automation on TestMu AI.",
     "url": "https://www.testmuai.com/support/docs/appium-date-and-time/",
     "image": {
@@ -117,15 +117,15 @@ To modify the date and time settings programmatically, use the `lambda_executor`
 <VerifiedTag value="Verified" />
 
 <CodeBlock language="js">
-{`driver.execute_script('lambda_executor: { 
+{`driver.execute_script('''lambda_executor: { 
   "action": "updateDeviceSettings", 
   "arguments": { 
     "customDate": "Jun 20 2025", 
     "customTime": "15:05", 
     "twelveHourTime": "On", 
-    "setAutomatically": "On" 
+    "setAutomatically": "Off" 
   } 
-}')`}
+}''')`}
 </CodeBlock>
 
 

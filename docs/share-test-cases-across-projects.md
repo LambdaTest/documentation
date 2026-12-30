@@ -4,7 +4,7 @@ title: Share Test Cases Across Projects in Test Manager
 hide_title: true
 toc_max_heading_level: 2
 sidebar_label: Share Test Cases Across Projects
-description: Maintain a test case in one project and share it with other projects under the same ID. Receiving projects use it read-only in their own test runs, and every change in the source reaches them automatically.
+description: "Maintain a test case in one project and share it with other projects under the same ID."
 keywords:
   - share test cases
   - share test cases across projects
@@ -34,7 +34,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/share-test-cases-across-projects/"
     },
     "headline": "Share Test Cases Across Projects in Test Manager",
-    "description": "Maintain a test case in one project and share it with other projects under the same ID. Receiving projects use it read-only in their own test runs, and every change in the source reaches them automatically.",
+    "description": "Maintain a test case in one project and share it with other projects under the same ID.",
     "url": "https://www.testmuai.com/support/docs/share-test-cases-across-projects/",
     "image": {
       "@type": "ImageObject",

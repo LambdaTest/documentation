@@ -1,6 +1,6 @@
 ---
 id: ios-entitlements
-title: iOS Entitlements
+title: "iOS Entitlements and App Re-signing on Real Devices"
 hide_title: true
 sidebar_label: iOS Entitlements
 description: Learn how app re-signing affects iOS entitlements on TestMu AI Real Devices, which entitlements are supported, and how to test with your original signature.
@@ -29,7 +29,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/ios-entitlements/"
     },
-    "headline": "iOS Entitlements",
+    "headline": "iOS Entitlements and App Re-signing on Real Devices",
     "description": "Learn how app re-signing affects iOS entitlements on TestMu AI Real Devices, which entitlements are supported, and how to test with your original signature.",
     "url": "https://www.testmuai.com/support/docs/ios-entitlements/",
     "image": {
@@ -192,6 +192,8 @@ For Appium tests, add it to `lt:options`:
   "resignApp": false
 }
 ```
+
+Set `resignApp` to `false` to keep entitlements that re-signing removes, such as Associated Domains (universal links). With re-signing on, Associated Domains isn't supported.
 
 >If you still have any questions for us, please feel free to let us know via our <span className="doc__lt" onClick={() => window.openLTChatWidget()}>**24X7 Chat Portal**</span> or mail us at [support@testmuai.com](mailto:support@testmuai.com).
 

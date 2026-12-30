@@ -2,7 +2,7 @@
 id: smartui-diff-highlighter
 title: Diff Highlighter & Navigation
 sidebar_label: Diff Highlighter
-description: Quickly discover and review visual differences with SmartUI's diff navigation and highlight. Use Previous, Next, and Highlight to find every change without manual scanning.
+description: "Quickly discover and review visual differences with SmartUI's diff navigation and highlight."
 keywords:
   - diff highlighter
   - visual diff navigation
@@ -32,7 +32,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/smartui-diff-highlighter/"
     },
     "headline": "Diff Highlighter & Navigation",
-    "description": "Quickly discover and review visual differences with SmartUI's diff navigation and highlight. Use Previous, Next, and Highlight to find every change without manual scanning.",
+    "description": "Quickly discover and review visual differences with SmartUI's diff navigation and highlight.",
     "url": "https://www.testmuai.com/support/docs/smartui-diff-highlighter/",
     "image": {
       "@type": "ImageObject",
@@ -83,7 +83,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@context": "https://schema.org",
       "@type": "HowTo",
       "name": "How to Use Diff Navigation",
-      "description": "Quickly discover and review visual differences with SmartUI's diff navigation and highlight. Use Previous, Next, and Highlight to find every change without manual scanning.",
+      "description": "Quickly discover and review visual differences with SmartUI's diff navigation and highlight.",
       "step": [
         {
           "@type": "HowToStep",
@@ -110,7 +110,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
           "@type": "HowToStep",
           "position": 4,
           "name": "Step 4: Review each difference",
-          "text": "On clicking the Previous or Next buttons, the view will zoom into that specific diff and highlight it with a bounded box. You can continue to use overlay toggles, zoom, slider/side-by-side, and Mark as bug or approval actions as usual. Diff navigation and highlight do not replace existing comparison tools, they only make it easier to find where the changes are.",
+          "text": "On clicking the Previous or Next buttons, the view will zoom into that specific diff and highlight it with a bounded box. You can continue to use overlay toggles, zoom, slider/side-by-side, and Report Bug or approval actions as usual. Diff navigation and highlight do not replace existing comparison tools, they only make it easier to find where the changes are.",
           "url": "https://www.testmuai.com/support/docs/smartui-diff-highlighter/#step-4-review-each-difference"
         }
       ]
@@ -163,7 +163,7 @@ Use **Highlight** when you want to quickly see all diffs without clicking throug
 
 - On clicking the **Previous** or **Next** buttons, the view will zoom into that specific diff and highlight it with a bounded box.
 <img loading="lazy" src={require('../assets/images/smart-visual-testing/diff-highlight/on_clickingnext_prev.png').default} alt="Zoom and highlight in box" className="doc_img"/>
-- You can continue to use overlay toggles, zoom, slider/side-by-side, and **Mark as bug** or approval actions as usual.
+- You can continue to use overlay toggles, zoom, slider/side-by-side, and **Report Bug** or approval actions as usual.
 - Diff navigation and highlight do **not** replace existing comparison tools, they only make it easier to find where the changes are.
 
 ## Highlight animation
@@ -194,7 +194,7 @@ To use diff navigation and highlight, ensure the screenshot is compared with **S
 
 - **Use Highlight first** on a new comparison to see how many diffs there are and where they are, then use **Previous/Next** to inspect each one.
 - **Zoom and overlays** still work as before; combine them with diff navigation for a faster review.
-- **Commenting and Mark as bug** are unchanged; use them as usual while stepping through diffs.
+- **Commenting and [Report Bug](/support/docs/smartui-report-bug/)** work as usual while stepping through diffs.
 
 ## Troubleshooting
 

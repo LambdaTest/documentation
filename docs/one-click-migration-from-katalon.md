@@ -3,7 +3,7 @@ id: one-click-migration-from-katalon
 title: Migration from Katalon
 hide_title: true
 sidebar_label: Migration from Katalon
-description: Migrate Katalon Studio desktop web tests into authored KaneAI New Experience test cases. Review compatibility and import selected cases into a new Test Manager project.
+description: "Migrate Katalon Studio desktop web tests into authored KaneAI New Experience test cases."
 keywords:
   - katalon
   - katalon migration

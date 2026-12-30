@@ -3,7 +3,7 @@ id: lambdatest-azure-devops-app
 title: TestMu AI Azure DevOps App
 hide_title: true
 sidebar_label: TestMu AI Azure DevOps App
-description: Efficiently manage your tests with TestMu AI Azure DevOps App, seamlessly integrating Test Manager capabilities into your Azure DevOps environment to enhance collaboration.
+description: "Manage your tests with the TestMu AI Azure DevOps App, which brings Test Manager capabilities into Azure DevOps to improve collaboration."
 keywords:
   - Azure DevOps app
   - TestMu AI Azure DevOps App
@@ -29,7 +29,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/testmu-azure-devops-app/"
     },
     "headline": "TestMu AI Azure DevOps App",
-    "description": "Efficiently manage your tests with TestMu AI Azure DevOps App, seamlessly integrating Test Manager capabilities into your Azure DevOps environment to enhance collaboration.",
+    "description": "Manage your tests with the TestMu AI Azure DevOps App, which brings Test Manager capabilities into Azure DevOps to improve collaboration.",
     "url": "https://www.testmuai.com/support/docs/testmu-azure-devops-app/",
     "image": {
       "@type": "ImageObject",

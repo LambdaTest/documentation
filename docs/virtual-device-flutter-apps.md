@@ -192,3 +192,7 @@ counter_finder = finder.by_value_key("counter")
 counter_element = FlutterElement(driver, counter_finder)
 print(counter_element.text)
 ```
+
+## Related guides
+
+- [Test Flutter apps on real devices](/support/docs/testing-flutter-apps/)

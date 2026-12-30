@@ -3,7 +3,7 @@ id: kaneai-bulk-api-import
 title: Bulk API Import in KaneAI
 hide_title: false
 sidebar_label: Bulk API Import
-description: Import API requests from Postman collections or OpenAPI specifications into KaneAI, map variables, configure authentication, and add optional response-header assertions.
+description: "Import API requests from Postman collections or OpenAPI specs into KaneAI, map variables, configure authentication and add response-header assertions."
 keywords:
   - kaneai bulk api import
   - postman collection import

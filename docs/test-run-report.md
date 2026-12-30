@@ -3,7 +3,7 @@ id: test-run-report
 title: Download and Email a Manual Test Run Report
 hide_title: true
 sidebar_label: Test Run Report (HTML/PDF)
-description: Generate an HTML or PDF report of a manual Test Run in Test Manager, with every test instance, step result, tester remark, and screenshot, then download it or email a download link to your stakeholders.
+description: "Generate an HTML or PDF report of a manual Test Run, with every test instance, step result, tester remark and screenshot, then download it or email a link."
 keywords:
   - test run report
   - manual test run report
@@ -37,7 +37,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/test-run-report/"
     },
     "headline": "Download and Email a Manual Test Run Report",
-    "description": "Generate an HTML or PDF report of a manual Test Run in Test Manager, with every test instance, step result, tester remark, and screenshot, then download it or email a download link to your stakeholders.",
+    "description": "Generate an HTML or PDF report of a manual Test Run, with every test instance, step result, tester remark and screenshot, then download it or email a link.",
     "url": "https://www.testmuai.com/support/docs/test-run-report/",
     "image": {
       "@type": "ImageObject",
@@ -121,7 +121,7 @@ This page covers the Test Run Report. For the other two, see [Reports in Test Ma
 1. Open the Test Run and click **Report** in the run header.
 2. In the **Generate & Download Report** panel, choose what the report contains. The options are described in [Report options](#report-options).
 
-<img loading="lazy" src={require('../assets/images/test-run-report/report-drawer.png').default} alt="Generate and Download Report panel open on a manual Test Run, showing the file type, test instances, test steps, and screenshots options" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/test-manager/test-factory/tm-report.jpg').default} alt="Generate & Download Report with file type, test instances, test steps and screenshot options" className="doc_img"/>
 
 3. To email the report, turn on **Send email** and add the recipients. See [Email the report](#email-the-report).
 4. Click **Download Report**, or **Download & Email Report** when email is on.

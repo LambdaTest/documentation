@@ -273,7 +273,7 @@ Password and secure text fields are never captured: their text and value are lef
 
 * **Accelerated Debugging**: By pinpointing the exact line of code or style property that caused a failure, RCA drastically cuts down the time from bug detection to resolution.
 * **Reduced Friction**: Eliminate the need to constantly switch between your testing tool, browser dev tools, and application code. All the information you need is in one unified view.
-* **Improved Collaboration**: Share precise, actionable bug reports. Instead of describing a visual bug, you can link your team directly to the RCA view, showing them the exact DOM and CSS changes responsible.
+* **Improved Collaboration**: Share precise, actionable bug reports. Click **Raise a bug for this element** on a change in the RCA panel to create an issue in your tracker with the element, its XPath and the exact DOM and CSS changes already filled in. See [Report a Bug from SmartUI](/support/docs/smartui-report-bug/).
 * **Focus on Meaningful Changes**: The system intelligently filters out noise, ensuring you and your team are alerted only to significant changes that impact user experience.
 * **No False Triggers**: RCA works only where DOM diff data is available, ensuring a smooth and guided experience without misleading information.
 

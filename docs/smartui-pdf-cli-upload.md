@@ -479,7 +479,7 @@ A config file that fails schema validation (the `Invalid config; ...` messages) 
 
 - **Thresholds are fixed at upload.** Each PDF keeps the values it was uploaded with. They cannot be edited later from the dashboard, and changing the project's Accept and Reject settings does not change them. To apply new values, upload again.
 - **The viewer does not show the applied threshold.** The **Threshold** value in the comparison viewer is the pixel comparison setting, not the approval or rejection percentage that decided the result.
-- **Use `--sync` for results on PDF projects.** `--sync` returns the status and mismatch for every page. On PDF (non-Omni) projects, `--fetch-results` currently reports `Total PDFs: 0` even when pages were rejected, so do not use it to gate a pipeline there.
+- **Use `--sync` for results on PDF projects.** `--sync` returns the status and mismatch for every page. Add `--fetch-results results.json` to also save them to a file. `--sync` does not change the exit code: a rejected page, or a PDF still processing after 10 minutes, ends with exit code 0. To fail a CI step on a rejected page, check the result printed for each PDF. On PDF (non-Omni) projects, `--fetch-results` currently reports `Total PDFs: 0` even when pages were rejected, so do not use it to gate a pipeline there.
 
 ## Advanced CLI Options
 

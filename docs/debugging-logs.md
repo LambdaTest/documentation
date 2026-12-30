@@ -3,7 +3,7 @@ id: debugging-logs
 title: Debugging Logs on TestMu AI
 hide_title: true
 sidebar_label: Debugging Logs
-description: Learn how to enable and access debugging logs such as device logs, network logs, Appium logs and video recordings for your app automation tests on the TestMu AI platform.
+description: "Enable and access debugging logs for app automation tests on TestMu AI: device logs, network logs, Appium logs and video recordings."
 keywords:   
  - appium
  - appium languages
@@ -41,7 +41,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/debugging-logs/"
     },
     "headline": "Debugging Logs on TestMu AI",
-    "description": "Learn how to enable and access debugging logs such as device logs, network logs, Appium logs and video recordings for your app automation tests on the TestMu AI platform.",
+    "description": "Enable and access debugging logs for app automation tests on TestMu AI: device logs, network logs, Appium logs and video recordings.",
     "url": "https://www.testmuai.com/support/docs/debugging-logs/",
     "image": {
       "@type": "ImageObject",

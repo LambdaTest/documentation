@@ -3,7 +3,7 @@ id: airtable-integration
 title: TestMu AI Integration With Airtable
 hide_title: true
 sidebar_label: Airtable
-description: Using TestMu AI integration with Airtable, you’ll be able to log bugs over your project in Airtable from TestMu AI in just a single click. You can capture a screenshot of the bug, highlight the anomaly, annotate extra information, choose an assignee, provide a suitable title and description to help relay further actions.
+description: "Using TestMu AI integration with Airtable, you’ll be able to log bugs over your project in Airtable from TestMu AI in just a single click."
 keywords:
   - testmu ai integrations
   - testmu ai integration with airtable
@@ -31,7 +31,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/airtable-integration/"
     },
     "headline": "TestMu AI Integration With Airtable",
-    "description": "Using TestMu AI integration with Airtable, you\u2019ll be able to log bugs over your project in Airtable from TestMu AI in just a single click. You can capture a screenshot of the bug, highlight the anomaly, annotate extra information, choose an assignee, provide a suitable title and description to help relay further actions.",
+    "description": "Using TestMu AI integration with Airtable, you’ll be able to log bugs over your project in Airtable from TestMu AI in just a single click.",
     "url": "https://www.testmuai.com/support/docs/airtable-integration/",
     "image": {
       "@type": "ImageObject",

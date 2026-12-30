@@ -136,9 +136,9 @@ Every Playwright run needs a target browser and platform. Define the `browserNam
 
 | Key | Expected Values | Description | Capability|
 | -------- | -----| ------------ | --------------|
-| browserName   |  Chrome, Microsoft Edge<br/> <br/>**Playwright Bundled Browsers**: pw-chromium, pw-webkit, and pw-firefox |   Specify the browser to test on    |  `const capability = {"browserName": "pw-webkit"}`|
+| browserName   |  `Chrome`, `MicrosoftEdge`<br/> <br/>**Playwright Bundled Browsers**: pw-chromium, pw-webkit, and pw-firefox |   Specify the browser to test on    |  `const capability = {"browserName": "pw-webkit"}`|
 | browserVersion  |  Chrome 83 & above, Edge 83 & above | Specify the browser version to test on |  `const capability = {"browserVersion": "latest"}`|
-| platform  |  **Windows**: 11, 10, 8, 8.1, 7 <br/><br/> **macOS**: Monterey, Big Sur, Catalina, Mojave |    Specify the platform name    | `const capability = { "LT:Options": {"platform": "Windows 10",}}` |
+| platform  |  **Windows**: 11, 10, 8, 8.1, 7 <br/><br/> **macOS**: Sequoia, Sonoma, Ventura, Monterey, Big Sur, Catalina, Mojave |    Specify the platform name    | `const capability = { "LT:Options": {"platform": "Windows 10",}}` |
 
 ### Playwright Supported Browsers
 ***
@@ -160,17 +160,17 @@ Each Playwright version ships with its own bundled browser builds. The table bel
 | v1.37               | **Chromium** 116.0 <br/> **Firefox** 115.0 <br/> **WebKit** 17.0 |
 | v1.36               | **Chromium** 115.0 <br/> **Firefox** 115.0 <br/> **WebKit** 17.0 |
 | v1.35               | **Chromium** 115.0 <br/> **Firefox** 113.0 <br/> **WebKit** 16.4 |
-| v1.34               | **Chromium** 115.0 <br/> **Firefox** 113.0 <br/> **WebKit** 16.4 |
+| v1.34               | **Chromium** 114.0 <br/> **Firefox** 113.0 <br/> **WebKit** 16.4 |
 | v1.33               | **Chromium** 113.0 <br/> **Firefox** 112.0 <br/> **WebKit** 16.4 |
 | v1.32               | **Chromium** 112.0 <br/> **Firefox** 111.0 <br/> **WebKit** 16.4 |
 | v1.31               | **Chromium** 111.0 <br/> **Firefox** 109.0 <br/> **WebKit** 16.4 |
 | v1.30               | **Chromium** 110.0 <br/> **Firefox** 108.0 <br/> **WebKit** 16.4 |
-| v1.29               | **Chromium** 109.0 <br/> **Firefox** 107.0 <br/> **WebKit** 16.0 |
+| v1.29               | **Chromium** 109.0 <br/> **Firefox** 107.0 <br/> **WebKit** 16.4 |
 | v1.28               | **Chromium** 108.0 <br/> **Firefox** 106.0 <br/> **WebKit** 16.4 |
 | v1.27               | **Chromium** 107.0 <br/> **Firefox** 105.0 <br/> **WebKit** 16.0 |
 | v1.26               | **Chromium** 106.0 <br/> **Firefox** 104.0 <br/> **WebKit** 16.0 |
 | v1.25               | **Chromium** 105.0 <br/> **Firefox** 103.0 <br/> **WebKit** 16.0 |
-| v1.24               | **Chromium** 103.0 <br/> **Firefox** 102.0 <br/> **WebKit** 16.0 |
+| v1.24               | **Chromium** 104.0 <br/> **Firefox** 102.0 <br/> **WebKit** 16.0 |
 | v1.23               | **Chromium** 103.0 <br/> **Firefox** 100.0 <br/> **WebKit** 15.4 |
 | v1.22               | **Chromium** 102.0 <br/> **Firefox** 99.0 <br/> **WebKit** 15.4  |
 | v1.21               | **Chromium** 101.0 <br/> **Firefox** 98.0 <br/> **WebKit** 15.4  |
@@ -250,7 +250,7 @@ const context = await browser.newContext({
   viewport: { width: 1280, height: 1024 }
 });
 ```
-The above Playwright test runs on a default viewport of 1280x1024. However, you can also select any other viewport when creating a `new context`.
+This context uses a 1280x1024 viewport. Pass any other size in the same way.
 
 If you resize viewport for individual page then run the below command.
 
@@ -301,7 +301,7 @@ const capabilities = {
   const { chromium } = require('playwright');
 
 const capabilities = {
-    'browserName': 'Chrome', // Browsers allowed: `Chrome`, `MicrosoftEdge`, `pw-chromium`, `pw-firefox` and `pw-webkit`
+    'browserName': 'MicrosoftEdge', // Browsers allowed: `Chrome`, `MicrosoftEdge`, `pw-chromium`, `pw-firefox` and `pw-webkit`
     'browserVersion': 'latest',
     'LT:Options': {
       'platform': 'Windows 10',
@@ -346,7 +346,7 @@ Upon executing the script, you will get the details for the particular test sess
     build_id: 9415381,
     name: 'Playwright Sample Test',
     user_id: 1001150,
-    username: 'kaustubhd',
+    username: 'your_username',
     test_type: 'playwright',
     platform: 'win10',
     browser: 'Chrome',
@@ -391,7 +391,7 @@ When a test fails on TestMu AI, the captured logs help you trace what went wrong
 ## Marking Tests as Passed or Failed
 ***
 
-A test that fails on your local instance can pass on TestMu AI, so the automatic status does not always reflect your intended outcome. Mark each test as **Passed** or **Failed** explicitly to record the result you expect.
+TestMu AI marks a run that finishes as **Completed**, not as passed. To see pass and fail results in the dashboard, set the status from your test.
 
 By default, the Status of each test that runs successfully is marked as **Completed**, and if there are any issues, the Status is marked as **Failed**.
 
@@ -420,9 +420,9 @@ This is the complete set of capabilities you can configure for Playwright tests 
 
 | Key | Expected Values | Description |Capability|
 |----|----------|----------|------------|
-| browserName| Chrome, Microsoft Edge<br/> <br/>**Playwright Bundled Browsers**: pw-chromium, pw-webkit, and pw-firefox| Specify the browser to test on | `const capability = {"browserName": "pw-webkit"}`                                    | 
+| browserName| `Chrome`, `MicrosoftEdge`<br/> <br/>**Playwright Bundled Browsers**: pw-chromium, pw-webkit, and pw-firefox| Specify the browser to test on | `const capability = {"browserName": "pw-webkit"}`                                    | 
 | browserVersion | Chrome 83 & above, Edge 83 & above | Specify the browser version to test on                        | `const capability = {"browserVersion": "latest"}` |
-| platform | **Windows**: 11, 10, 8, 8.1, 7 <br/><br/> **macOS**: Monterey, Big Sur, Catalina, Mojave| Specify the platform name | `const capability = { "LT:Options": {"platform": "Windows 10",}}`|
+| platform | **Windows**: 11, 10, 8, 8.1, 7 <br/><br/> **macOS**: Sequoia, Sonoma, Ventura, Monterey, Big Sur, Catalina, Mojave| Specify the platform name | `const capability = { "LT:Options": {"platform": "Windows 10",}}`|
 | build | Playwright Sample Build | Represent the build number for your test | ```const capability = {"LT:Options": {"build": "<build_name>",}}```                  |
 | name| Playwright Sample Test| Represents the name of a test| `const capability = {"LT:Options": {"name": "<test_name>",}}`|
 | projectName | Playwright Sample Project| Represents the name of a project | `const capability = {"LT:Options": {"projectName": "<project_name>",}}`|
@@ -435,7 +435,7 @@ This is the complete set of capabilities you can configure for Playwright tests 
 | video| true/false| Enable video recording of the entire screen| `const capability = { "LT:Options": {"video": true,}}`|
 | visual| true/false| Captures screenshot for every command| `const capability = { "LT:Options": {"visual": true,}}`|
 | tunnel| true/false| Enable tunnel for local testing| `const capability = { "LT:Options": {"tunnel": true,}}`|
-| tunnelName | true /false | Specify tunnel name | `const capability = { "LT:Options": {"tunnelName": "<tunnel_name>",}}`|
+| tunnelName | String | Name of the tunnel to use | `const capability = { "LT:Options": {"tunnelName": "<tunnel_name>",}}`|
 | geoLocation | AR (Argentina) | Specify country code | `const capability = { "LT:Options": {"geoLocation": "AR",}}`|
 | idleTimeout | number| Specifies the timeout of the commands in seconds. <br /><br /> <b>Default value:</b> 300 <br /><br /> <b>Max value:</b> 1800<br /><br /> If a value greater than 1800 is added, idleTimeout will be set to 1800.| `const capability = { "LT:Options": {"idleTimeout": "<number>",}}`|
 | lambdaMaskCommands | array | <b> `sendType` or `sendFill` </b> Masks the type method of the ElementHandle and Locator class. <br /><br /> <b>`sendPress`</b> Masks the press method of the ElementHandle and Locator class. <br /><br /> <b>`setHTTPCredentials`</b> Masks the HTTP credentials parameter in the newContext and newPage method of the browser class. <br/><br /> <b>`setStorageState`</b> Masks the storage state parameter in the newContext and newPage method of the browser class <br /><br /> <b>`setGeolocation`</b> Masks the Geolocation parameter in the newContext and newPage method of the browser class.|`const capability = { "LT:Options": {'lambdaMaskCommands': ["sendType", "sendFill", "sendPress", "setHTTPCredentials", "setStorageState", "setGeolocation"]}}` <br /><br /> |

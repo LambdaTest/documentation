@@ -154,7 +154,7 @@ jobs:
 
 wget https://downloads.lambdatest.com/hyperexecute/linux/hyperexecute
           chmod +x hyperexecute
-          ./hyperexecute --user nevil.macwan --key ${{ secrets.HE }}
+          ./hyperexecute --user ${{ secrets.LT_USERNAME }} --key ${{ secrets.HE }}
 --config he.yaml
 ```
 

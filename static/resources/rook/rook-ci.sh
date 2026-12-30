@@ -44,6 +44,8 @@ rook --version
 rook project use "$ROOK_PROJECT_ID"
 rook agent use "$ROOK_AGENT_ID"
 rook profile use "$ROOK_PROFILE"
+# Rook 0.2.0 and later run hook scripts only after they are approved on this machine.
+rook profile approve "$ROOK_PROFILE"
 # No discovery or generation here: sync only the reviewed checkout.
 rook sync --agent "$ROOK_AGENT_ID"
 

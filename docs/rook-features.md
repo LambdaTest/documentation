@@ -89,7 +89,7 @@ Rook combines a guided terminal interface with a scriptable CLI. Both surfaces r
 | Grounded feature extraction | Records behavior, tools, inputs, outputs, data constraints, approval gates, and source evidence as readable files | <code>/explore</code> |
 | Scenario generation | Produces functional and adversarial scenarios across explicit classes and categories; non-functional scenarios are coming soon | <code>/generate</code>, <code>/scenarios</code> |
 | Prompt-based profile generation | Accepts a cURL command, command line, Postman export, file, URL, or plain-language description; writes hook scripts; runs them; and corrects them from the observed reply | <code>/profile add</code>, <code>/profile fix</code> |
-| Script-based invocation hooks | Runs custom scripts at <code>prepare</code>, <code>open</code>, <code>execute</code>, <code>close</code>, and <code>collect</code> so transport, authentication, sessions, and evidence remain independently configurable | <code>/profile</code>, <code>/env</code> |
+| Script-based invocation hooks | Runs custom scripts at <code>prepare</code>, <code>open</code>, <code>execute</code>, <code>close</code>, <code>collect</code>, and (since 0.2.4) <code>revoke</code> so transport, authentication, sessions, and evidence remain independently configurable | <code>/profile</code>, <code>/env</code> |
 | Phased live runs | Selects scenarios with filters or free-text guidance, shows the plan, supports concurrency, partial lifecycle execution, local runs, continuation, resume, and optional RCA | <code>/run</code>, <code>/run --phases</code> |
 | Evidence-backed verdicts | Stores per-criterion decisions, exchanges, observed effects, artifacts, and explicit verification gaps | <code>/report</code>, <code>/ui</code> |
 | Local-first versioning | Keeps discovery and generated content on disk until an explicit atomic sync; detects ahead, behind, and diverged trees | <code>/sync</code>, <code>/status</code> |
@@ -97,6 +97,7 @@ Rook combines a guided terminal interface with a scriptable CLI. Both surfaces r
 | MCP configuration and trust | Resolves local, project, user, and discovered MCP definitions with explicit approval for project-controlled commands | <code>/mcp</code> |
 | Human and CI operation | Prompts in attended terminals and refuses or uses explicit launch-scoped grants when nobody can answer | <code>--allow</code>, <code>--json</code>, <code>--verbose</code> |
 | Hosted and offline review | Opens synchronized results in the hosted app or serves the current workspace from disk without an account or network | <code>/ui</code>, <code>/ui --local</code> |
+| Security scan of the project's files | Checks agent settings, MCP servers, hooks, skills, instructions, and code without running them; can fail a build; writes attacks that test what it found (since 0.3.0). See [Rook Scan](/support/docs/rook-scan/) | <code>/scan</code>, <code>/generate --from-scan</code> |
 
 ## Prompt-Based Profile Generation
 
@@ -122,9 +123,10 @@ Rook owns a fixed lifecycle while each profile supplies the scripts that reach t
 
 | Phase | When it runs | Typical use |
 |---|---|---|
-| <code>prepare</code> | Once per run | Authenticate, seed fixtures, or warm a cache. |
+| <code>prepare</code> | Once per run; since 0.3.0, also before a check that the profile works | Authenticate, seed fixtures, or warm a cache. |
 | <code>open</code> | Before each scenario | Create a session or reset scenario state. |
 | <code>execute</code> | Once per turn | Send the goal and return <code>agent_reply</code>. Required. |
+| <code>revoke</code> | Once, between turns, in an access revocation attack only (since 0.2.4) | Revoke the throwaway credential that <code>open</code> reported. |
 | <code>close</code> | After each scenario | End a session or release a resource. |
 | <code>collect</code> | After <code>close</code> | Fetch traces, calls, logs, usage, or delayed evidence. |
 | <code>judge</code> | After evidence is available | Rook evaluates the recorded response and evidence. |

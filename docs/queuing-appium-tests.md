@@ -3,7 +3,7 @@ id: queuing-appium-tests
 hide_title: true
 title:  Queuing Appium Automated Tests
 sidebar_label: Queuing Appium Tests
-description: To avoid overuse of TestMu AI , we have put a capacity limit on the number of tests queued on our platform. Here's a brief guide on queuing your Appium automated tests.
+description: "To avoid overuse of TestMu AI , we have put a capacity limit on the number of tests queued on our platform."
 keywords:
   - appium test session queuing
   - queuing
@@ -30,7 +30,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/queuing-appium-tests/"
     },
     "headline": "Queuing Appium Automated Tests",
-    "description": "To avoid overuse of TestMu AI , we have put a capacity limit on the number of tests queued on our platform. Here's a brief guide on queuing your Appium automated tests.",
+    "description": "To avoid overuse of TestMu AI , we have put a capacity limit on the number of tests queued on our platform.",
     "url": "https://www.testmuai.com/support/docs/queuing-appium-tests/",
     "image": {
       "@type": "ImageObject",
@@ -88,7 +88,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 # Queuing Appium Tests
 ***
 
-To avoid over-exploitation of <BrandName />, we have imposed a capacity constraint on the number of tests queued on our platform. The maximum number of queued items for your <BrandName /> account is determined by the number of concurrent sessions you are registered for. Using the formula below, you can calculate the maximum number of Appium test cases you are entitled queue.
+To avoid over-exploitation of <BrandName />, we have imposed a capacity constraint on the number of tests queued on our platform. The maximum number of queued items for your <BrandName /> account is determined by the number of concurrent sessions you are registered for. Using the formula below, you can calculate the maximum number of Appium test cases you can queue.
 
 <VerifiedTag value="Verified" />
 

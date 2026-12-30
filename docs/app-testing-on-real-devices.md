@@ -1,9 +1,9 @@
 ---
 id: app-testing-on-real-devices
-title: Getting started with Real Device App Testing
+title: "Real Device App Testing: Getting Started"
 hide_title: true
 sidebar_label: Getting Started
-description: Test mobile apps on 50,000+ real devices with TestMu AI. Upload, choose devices, regions, and OS versions, and start seamless manual app testing today!!
+description: "Test mobile apps on 50,000+ real devices with TestMu AI. Upload your app, choose devices, regions and OS versions, and start manual app testing."
 keywords:
 - real device app testing 
 - testmu ai real device app testing 
@@ -29,8 +29,8 @@ import TabItem from '@theme/TabItem';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/app-testing-on-real-devices/"
     },
-    "headline": "Getting started with Real Device App Testing",
-    "description": "Test mobile apps on 50,000+ real devices with TestMu AI. Upload, choose devices, regions, and OS versions, and start seamless manual app testing today!!",
+    "headline": "Real Device App Testing: Getting Started",
+    "description": "Test mobile apps on 50,000+ real devices with TestMu AI. Upload your app, choose devices, regions and OS versions, and start manual app testing.",
     "url": "https://www.testmuai.com/support/docs/app-testing-on-real-devices/",
     "image": {
       "@type": "ImageObject",
@@ -74,15 +74,15 @@ import TabItem from '@theme/TabItem';
   }) }}
 />
 
-# Getting Started with Real Device App Testing
+# Getting started with Real Device App Testing
 
-Real device app testing is the process of testing a mobile application to ensure that their functionality and usability is not compromised when installed across multiple Android and iOS devices. With <BrandName />, you can test mobile applications manually to ensure they perform seamlessly across 50,000+ real Android and iOS devices.
+To test your app on a real phone from your browser, open **App Testing** under **Real Device**, upload the app, pick a device and click **Start**. You get a live session on a physical Android or iOS device, one of 50,000+, with tools for screenshots, recording, logs and network conditions.
 
-For the basics, see our guide on [how to test on real devices](https://www.testmuai.com/blog/real-device-testing/).
+To test a website instead of an app, see [real device browser testing](/support/docs/browser-testing-on-real-devices/). For the ideas behind it, read [how to test on real devices](https://www.testmuai.com/blog/real-device-testing/).
 
 :::info Plan requirement
 
-Real devices are not part of the free plan or the Virtual Live plan. Manual app testing on real devices needs the Real Device Plus Live plan or an Enterprise plan. See [pricing](https://www.testmuai.com/pricing/) for the current plans.
+The free plan includes 5 live sessions on real devices every month, each up to 2 minutes, with no credit card required. For longer sessions, use the Real Device Plus Live plan or an Enterprise plan. Real devices are not part of the Virtual Live plan. See [pricing](https://www.testmuai.com/pricing/) for the current plans.
 
 :::
 
@@ -104,11 +104,11 @@ Real devices are not part of the free plan or the Virtual Live plan. Manual app 
 
 **Step 3**: You can upload an application directly from your system or by entering a valid public URL. Once the app gets uploaded you can select the app from the **applist** or use the search bar to find a specific application. The uploading time may vary depending on the size of the application.
 
-In the case of **Android**, you can install from Play Store or App Center. 
+On **Android**, you can also [install from the Play Store](/support/docs/install-apps-from-play-store/).
 
 <img loading="lazy" src={require('../assets/images/mobile-app-testing/rdapptesting/androidlaunch3.png').default} alt="Native Mobile App Testing"  className="doc_img" width="1366" height="629"/>
 
-In the case of **iOS**, you can install from the App Store, Test Flight or from App Center. 
+On **iOS**, you can also [install from the App Store](/support/docs/install-apps-from-app-store/) or [TestFlight](/support/docs/install-apps-from-test-flight/). Microsoft [retired App Center](https://learn.microsoft.com/en-us/appcenter/retirement) on March 31, 2025, so use one of these options instead.
 
 <img loading="lazy" src={require('../assets/images/mobile-app-testing/rdapptesting/ioslaunch3.png').default} alt="Real "  className="doc_img" width="1366" height="629"/>
 
@@ -116,7 +116,7 @@ In the case of **iOS**, you can install from the App Store, Test Flight or from 
 
 <img loading="lazy" src={require('../assets/images/mobile-app-testing/rdapptesting/choosedeviceregion.png').default} alt="Real Device Region Feature"  className="doc_img" width="1366" height="629"/>
 
-**Step 5**: Select the **Tunnel** option in the top right corner (optional) to test your locally hosted and privately hosted websites.
+**Step 5**: Select the **Tunnel** option in the top right corner (optional) to test an app that uses a local or private server.
 
 Check out our detailed [support documentation](/support/docs/testing-locally-hosted-pages/) to learn how to activate the LT Tunnel.
 
@@ -174,9 +174,15 @@ desired_caps = {
 
 </Tabs>
 
+With Appium Python Client 2.3.0 or later, put these settings in an `lt:options` dictionary, as shown in [Appium with Python](/support/docs/appium-python/).
+
 :::info
 - Set `app` to your app's `app_url`, of the form `lt://APP123456789123456789`, which the [app upload API](/support/docs/application-setup-via-api/) returns. For an app you uploaded on the Real Device dashboard, copy the App ID from the app's **Settings**, as shown in [uploading apps from the dashboard](/support/docs/application-setup-via-gui/).
 - Set `isRealMobile` to `False` to run on virtual devices instead of real ones.
 - Generate a capabilities set for any device and OS with the [Capabilities Generator](https://www.testmuai.com/capabilities-generator/). For every supported key, see [Appium automation capabilities](/support/docs/desired-capabilities-in-appium/), and for the full test that uses these capabilities, see how to [run your first Appium test](/support/docs/getting-started-with-appium-testing/).
 :::
 
+## Related guides
+
+- [App Manager on real devices](/support/docs/app-manager/): keep several versions of your app and pick one for a session.
+- [Contacts on real devices](/support/docs/contacts-on-real-devices/): test how your app reads and saves contacts with sample contact data.

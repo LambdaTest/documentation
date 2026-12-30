@@ -3,7 +3,7 @@ id: browserstack-to-lambdatest-migration-guide
 title: How to migrate from BrowserStack to TestMu AI
 hide_title: true
 sidebar_label: BrowserStack To TestMu AI Migration
-description: Using this guide, you can seamlessly migrate from BrowserStack to TestMu AI. It showcases a hands-on implementation using which you can run tests on TestMu AI (within few minutes)
+description: "Using this guide, you can seamlessly migrate from BrowserStack to TestMu AI."
 keywords:
   - browserstack testmu ai migration
   - browserstack testmu ai porting
@@ -41,7 +41,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/browserstack-to-testmu-migration-guide/"
     },
     "headline": "How to migrate from BrowserStack to TestMu AI",
-    "description": "Using this guide, you can seamlessly migrate from BrowserStack to TestMu AI. It showcases a hands-on implementation using which you can run tests on TestMu AI (within few minutes)",
+    "description": "Using this guide, you can seamlessly migrate from BrowserStack to TestMu AI.",
     "url": "https://www.testmuai.com/support/docs/browserstack-to-testmu-migration-guide/",
     "image": {
       "@type": "ImageObject",
@@ -161,7 +161,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 To run Low Code Automation tests, import Test Management test cases or re-create flows in KaneAI, see the [BrowserStack to KaneAI migration guide](/support/docs/browserstack-to-kaneai-migration-guide/).
 
 ## Authentication
-Firstly, you need to change the authentication in your configuration settings of your test suite. For running tests on <BrandName /> Selenium Grid, you need to have a valid user_name and access_key to perform tests on our Grid. In case you do not have an account on <BrandName />, visit the <a href="https://www.testmuai.com/register/" onClick={CookieTrackingSignup}><BrandName /> signup page</a> and create a new account.
+Firstly, you need to change the authentication in your configuration settings of your test suite. For running tests on <BrandName /> Selenium Grid, you need to have a valid user_name and access_key to perform tests on our Grid. In case you do not have an account on <BrandName />, visit the <a href="https://www.testmuai.com/register/?redirectTo=https://app.lambdatest.com/console/realtime" onClick={CookieTrackingSignup}><BrandName /> signup page</a> and create a new account.
 <!-- 
 The following are the changes in the parameters:
 
@@ -232,7 +232,7 @@ Optionally, you can also choose the Selenium version and other advanced options 
 To generate capabilities use [<BrandName /> Capabilities Generator](https://www.testmuai.com/capabilities-generator/) to define key automation testing parameters, such as browser, version, operating system, and additional test settings.
 
 
-For the migration, we have considered Java-based Selenium automation tests. Shown below are the screenshots of capabilities generator of BrowserStack and <BrandName />:
+For the migration, we have considered Java-based Selenium automation tests. Below are the same capabilities for BrowserStack and <BrandName />:
 
 <VerifiedTag value="Verified" />
 
@@ -240,7 +240,7 @@ For the migration, we have considered Java-based Selenium automation tests. Show
 
 <TabItem value="ios" label="BrowserStack Capabilities" default>
 
-```js
+```java
 MutableCapabilities capabilities = new MutableCapabilities();
 HashMap<String, Object> bstackOptions = new HashMap<String, Object>();
 capabilities.setCapability("browserName", "Safari");
@@ -256,7 +256,7 @@ capabilities.setCapability("bstack:options", bstackOptions);
 
 <TabItem value="android" label="TestMu AI Capabilities" default>
 
-```js
+```java
 SafariOptions browserOptions = new SafariOptions();
 browserOptions.setPlatformName("MacOS Tahoe");
 browserOptions.setBrowserVersion("26");
@@ -302,7 +302,7 @@ Below are example capability representations from BrowserStack and <BrandName />
 
 <TabItem value="ios" label="BrowserStack Capabilities" default>
 
-```js
+```java
 DesiredCapabilities caps = new DesiredCapabilities();
 caps.setCapability("browser", "Safari");
 caps.setCapability("os", "OS X");
@@ -316,7 +316,7 @@ caps.setCapability("browserstack.key", "YOUR_ACCESS_KEY");
 
 <TabItem value="android" label="TestMu AI Capabilities" default>
 
-```js
+```java
 DesiredCapabilities capabilities = new DesiredCapabilities();
 capabilities.setCapability("browserName", "Safari");
 capabilities.setCapability("browserVersion", "26");
@@ -337,7 +337,7 @@ capabilities.setCapability("LT:Options", ltOptions);
 
 ## Hands On Guide -  <BrandName /> Migration
 ***
-Let’s walk through a practical example demonstrating how to migrate a Selenium 4 test to <BrandName />. In this scenario, we launch the latest Chrome browser on a Windows 10 machine.
+Let’s walk through a practical example demonstrating how to migrate a Selenium 4 test to <BrandName />. In this scenario, we launch the Safari 26 browser on macOS Tahoe.
 
 **Test Scenario**:
 
@@ -369,7 +369,7 @@ public class TextValidationTest {
         "Your LT Username" : System.getenv("LT_USERNAME");
 
         String authkey = System.getenv("LT_ACCESS_KEY") == null ? 
-        "Your LT AccessKey\n"  : System.getenv("LT_ACCESS_KEY");
+        "Your LT AccessKey"  : System.getenv("LT_ACCESS_KEY");
 
         String GRID_URL = "https://" + username + ":" + authkey + "@hub.lambdatest.com/wd/hub";
 
@@ -403,7 +403,7 @@ public class TextValidationTest {
             }
 
         } catch (Exception e) {
-            ((JavascriptExecutor) driver).executeScript("lambda-status=pass");
+            ((JavascriptExecutor) driver).executeScript("lambda-status=failed");
             e.printStackTrace();
         } finally {
             driver.quit();   // 🔹 Correctly placed – runs even if test fails
@@ -469,7 +469,7 @@ public class TextValidationTest {
             }
 
         } catch (Exception e) {
-            ((JavascriptExecutor) driver).executeScript("lambda-status=pass");
+            ((JavascriptExecutor) driver).executeScript("lambda-status=failed");
             e.printStackTrace();
         } finally {
             driver.quit();   // 🔹 Correctly placed – runs even if test fails
@@ -488,6 +488,8 @@ public class TextValidationTest {
 Visit <BrandName /> Web Automation dashboard to view your test execution result.
 
 <img loading="lazy" className="doc_img" src={require('../assets/images/browserstack-lambdatest-migration/lambdatest-safar-execution.png').default} alt="TestMu AI text validation result" width="1024" height="667" />
+
+Teams that want the BrowserStack move done for them can hand it to [outsourced QA engineers who migrate your suite](https://www.testmuai.com/qa-outsourcing-services/#existing-tests).
 
 
 

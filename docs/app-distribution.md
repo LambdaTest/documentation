@@ -3,7 +3,7 @@ id: app-distribution
 title: "App Distribution on Real Devices"
 hide_title: false
 sidebar_label: App Distribution
-description: Upload, organize, and distribute Android and iOS app builds to internal QA and external beta testers using TestMu AI App Distribution. Share via authenticated download links, auto-notify testers on every new build, and launch builds on real devices in one click.
+description: "Upload, organize, and distribute Android and iOS app builds to internal QA and external beta testers using TestMu AI App Distribution."
 keywords:
     - lambdaTest
     - testmu ai app distribution
@@ -38,7 +38,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/app-distribution/"
     },
     "headline": "App Distribution on Real Devices",
-    "description": "Upload, organize, and distribute Android and iOS app builds to internal QA and external beta testers using TestMu AI App Distribution. Share via authenticated download links, auto-notify testers on every new build, and launch builds on real devices in one click.",
+    "description": "Upload, organize, and distribute Android and iOS app builds to internal QA and external beta testers using TestMu AI App Distribution.",
     "url": "https://www.testmuai.com/support/docs/app-distribution/",
     "image": {
       "@type": "ImageObject",
@@ -146,6 +146,8 @@ You can add builds to App Distribution either from the dashboard or directly fro
 
 Builds produced by Azure DevOps, GitHub Actions, Jenkins, Bitrise, CircleCI, or any other pipeline can be uploaded to App Distribution using the same Upload App API used by App Manager. See [App Testing APIs](/support/docs/app-testing-apis/) for the request format.
 
+Each upload can also carry optional **build tags** — a **Folder**, **Branch**, **Commit**, a **CI build URL**, and one or more **custom** key-values — so every build is easy to identify later. See [Build Tags](#build-tags).
+
 ### How Builds Are Organized
 
 App Distribution auto-detects each build's app from the **package name** (Android) or **bundle ID** (iOS) and groups every version of that app together. You don't need to create apps manually.
@@ -157,6 +159,29 @@ App Distribution auto-detects each build's app from the **package name** (Androi
 | New package name / bundle ID | A new app entry is created. |
 | Same package + new version | A new build is added under the existing app. |
 | Same package + same version | The previous build is **overwritten**. |
+
+### Build Tags
+
+Each build can carry tags that record where it came from. These are set on the **Upload App API** at upload time (for example, from your CI/CD pipeline) — the dashboard **displays** tags but can't set them (the drag-and-drop upload has no tag fields):
+
+| Tag | Example |
+| --- | --- |
+| **Folder** | `Internal`, `Debug` |
+| **Branch** | `release/v2` |
+| **Commit** | `a1b2c3d` |
+| **CI build URL** | a link to the build in Jenkins or your CI tool |
+| **Custom** | any key-value you choose (display only) |
+
+Tags appear as **chips** on each build row and in a **Source** section in the build's details. You can filter the build list by **Folder** or **Branch**, and filter apps on the App Manager listing by **Bundle ID**.
+
+:::note Tag limits
+
+- Up to **20 tags** per build.
+- Custom key ≤ 64 characters, value ≤ 255 characters; keys are case-insensitive and must be plain ASCII.
+- `folder`, `branch`, `commit`, and `ci_url` are reserved — a custom key can't reuse them.
+- `ci_url` must be a valid `http(s)` URL.
+
+:::
 
 ---
 
@@ -173,6 +198,7 @@ Open any app and go to the **Distribution Page** tab. Here you can
 - **Choose the default build** to serve:
   - **Latest build** - always serve the most recent upload.
   - **Specific version** - pin the page to a particular build (useful for release candidates).
+- **Show all builds** - controls what the page lists. When **on** (default), testers see every version. When **off**, the page shows only the default build and hides previous versions — they are not listed or downloadable from it. To turn this off, choose a **specific** default build above; the page can't hide previous versions while it serves the latest.
 - **Set access control**:
   - **Public** - anyone with the link can download.
   - **Authenticated** - only testers in the app's sharing list can download from the link received in their email.

@@ -141,7 +141,7 @@ testRigor tests are written as steps in what testRigor calls "plain English". <!
 
 ## Before You Start
 
-- A <BrandName /> account with KaneAI access. Create one on the <a href="https://www.testmuai.com/register/" onClick={CookieTrackingSignup}><BrandName /> signup page</a>.
+- A <BrandName /> account with KaneAI access. Create one on the <a href="https://www.testmuai.com/register/?redirectTo=https://kaneai.lambdatest.com/agent" onClick={CookieTrackingSignup}><BrandName /> signup page</a>.
 - A Test Manager project for the re-created tests and datasets.
 - Your <BrandName /> username and access key from Account Settings > [Password & Security](https://www.testmuai.com/login/?redirectTo=https://accounts.lambdatest.com/security/username-accesskey). The testRigor integration and CI runs use them.
 - A testRigor account with access to your suites.

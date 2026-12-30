@@ -1,8 +1,8 @@
 ---
 id: smartui-storybook-only-changed
-title: Capture Only Changed Stories with SmartUI Storybook (SmartSnap)
+title: "Capture Only Changed Stories in SmartUI Storybook"
 sidebar_label: Capture Only Changed Stories
-description: Learn how to capture only the Storybook stories that a change affects with the SmartUI Storybook CLI --only-changed flag, how the other stories are copied from the baseline, and when SmartUI captures every story instead.
+description: "Capture only the Storybook stories a change affects with the SmartUI Storybook CLI --only-changed flag, and learn when SmartUI captures every story instead."
 keywords:
   - SmartUI Storybook
   - SmartUI SmartSnap
@@ -33,8 +33,8 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/smartui-storybook-only-changed/"
     },
-    "headline": "Capture Only Changed Stories with SmartUI Storybook (SmartSnap)",
-    "description": "Learn how to capture only the Storybook stories that a change affects with the SmartUI Storybook CLI --only-changed flag, how the other stories are copied from the baseline, and when SmartUI captures every story instead.",
+    "headline": "Capture Only Changed Stories in SmartUI Storybook",
+    "description": "Capture only the Storybook stories a change affects with the SmartUI Storybook CLI --only-changed flag, and learn when SmartUI captures every story instead.",
     "url": "https://www.testmuai.com/support/docs/smartui-storybook-only-changed/",
     "image": {
       "@type": "ImageObject",
@@ -282,7 +282,7 @@ For the other fields, see [Save the results with --fetch-results](/support/docs/
 
 | Message or symptom | What it means | What to do |
 |---|---|---|
-| `capturing all N stories: the project has no approved baseline build to compare against` | There is no approved build on the baseline branch yet. | Approve the first build. The next builds capture only the affected stories. |
+| `capturing all N stories: the project has no approved baseline build to compare against` | There is no approved build on the baseline branch yet, or the project has no baseline branch set. | Approve the first build. If the project has no baseline branch, set one in the project settings: SmartUI looks for the baseline build only on that branch. |
 | `capturing all N stories: preview-stats.json not found in ...` | Storybook was built without stats. | Build with `storybook build --stats-json`, or `--webpack-stats-json` for Storybook 6.4 and 6.5. |
 | `capturing all N stories: the baseline build's commit ... is not in this clone` | The baseline commit is older than the last 500 commits of the baseline branch, or the clone cannot fetch from `origin`. | Use `fetch-depth: 0` in the checkout. |
 | `capturing all N stories: <file> is not in the Storybook dependency graph` | A changed file is not imported by any story, so the CLI cannot tell which stories it affects. | Nothing, if the file can change how stories look. Otherwise, move the change to a separate commit or pull request. |

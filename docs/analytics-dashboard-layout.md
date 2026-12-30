@@ -1,6 +1,6 @@
 ---
 id: analytics-dashboard-edit-layout
-title: TestMu AI Analytics - Customizing Your Dashboard with the New Widget Management Feature
+title: "Customize Your Analytics Dashboard with Widget Management"
 sidebar_label: Edit Dashboard Layout
 description: Enhance Your Analytics Dashboard Edit Layout with TestMu AI's Widget Management Feature Customizing Layout for Improved Insights 
 keywords:
@@ -26,7 +26,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/analytics-overview/"
     },
-    "headline": "TestMu AI Analytics - Customizing Your Dashboard with the New Widget Management Feature",
+    "headline": "Customize Your Analytics Dashboard with Widget Management",
     "description": "Enhance Your Analytics Dashboard Edit Layout with TestMu AI's Widget Management Feature Customizing Layout for Improved Insights",
     "url": "https://www.testmuai.com/support/docs/analytics-overview/",
     "image": {

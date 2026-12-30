@@ -99,7 +99,7 @@ Before running a suite, confirm:
 1. The intended project is active: `/project`.
 2. The intended agent is active: `/agent`.
 3. The intended verified profile is active: `/profile`.
-4. The target URL or command points at test or staging. Review the hook scripts that implement the actual transport.
+4. The target URL or command points at test or staging. Review the hook scripts that implement the actual transport. Since 0.2.0, approve them on this machine with `/profile approve <id>`; `/profile show <id>` says whether they are.
 5. Required fixtures and reset behavior are ready.
 6. Required MCP verification servers are enabled and approved: `/mcp`.
 7. Scenario runnability is understood: `/scenarios list`.
@@ -259,7 +259,7 @@ Since 0.1.20, RCA is on by default: a run explains its failed and compromised cl
 
 ## Interrupt and Resume Safely
 
-**To interrupt a run:** Press `Esc` during a TUI operation or `Ctrl+C` in a headless process. Rook aborts the in-flight HTTP request or command process and preserves completed requests, responses, and verdicts on disk.
+**To interrupt a run:** Press `Esc` during a TUI operation or `Ctrl+C` in a headless process. Rook aborts the in-flight HTTP request or command process and preserves completed requests, responses, and verdicts on disk. Cancelling while the model is answering is charged for the work already done; if nothing had come back yet, it costs nothing.
 
 The target may already have produced an external effect even when no response was recorded.
 
@@ -345,7 +345,7 @@ The same selectors and lifecycle controls are available in a shell:
 rook run --only SC-001 --profile staging --concurrency 1 --name smoke --json
 ```
 
-Select the project and agent before running; there is no <code>--entity</code> flag. Supply reviewed permissions when running unattended. See [CI/CD](/support/docs/agent-assurance-ci-cd/) for authentication, JSON, and completion checks.
+Select the project and agent before running; there is no <code>--entity</code> flag. Supply reviewed permissions when running unattended. Since 0.2.0, a fresh CI runner also needs <code>rook profile approve staging</code>, or <code>rook profile approve --all</code>, after checkout and before <code>rook run</code>. See [CI/CD](/support/docs/agent-assurance-ci-cd/) for authentication, JSON, and completion checks.
 
 ### Review the Run Locally or Online
 

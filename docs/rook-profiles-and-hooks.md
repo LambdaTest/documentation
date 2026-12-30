@@ -150,7 +150,7 @@ In the TUI, enter `/profile` to open the picker. Type to filter, use the arrow k
 
 <img loading="lazy" src={require('../assets/images/rook/guides/rook-tui-profile-picker.png').default} alt="Rook interactive profile picker showing the active local-triage profile with its execute hook, plus New profile" width="2200" height="453" className="doc_img"/>
 
-This quickstart profile has only `execute`, as a newly generated profile often does. Other profiles can add `prepare`, `open`, `close`, and `collect`; Rook owns `judge`, so it is not listed as a profile hook.
+This quickstart profile has only `execute`, as a newly generated profile often does. Other profiles can add `prepare`, `open`, `close`, `collect`, and, since 0.2.4, `revoke` for access revocation attacks; Rook owns `judge`, so it is not listed as a profile hook.
 
 Inspect your generated profile before testing it:
 
@@ -217,14 +217,15 @@ prepare                         once per run
 
 | Phase | Scope | Typical work | If it fails |
 |---|---|---|---|
-| <code>prepare</code> | Once per run | Log in, mint a token, seed fixtures, or warm a cache. | The run stops before any scenario. |
+| <code>prepare</code> | Once per run. Since 0.3.0, also once before a check that the profile works, so it can run twice in one <code>rook run</code> and must be safe to repeat | Log in, mint a token, seed fixtures, or warm a cache. | The run stops before any scenario. |
 | <code>open</code> | Before each scenario | Create a target session or reset scenario-specific state. | That scenario fails before its goal is sent. |
 | <code>execute</code> | Once per turn | Send the goal and return the agent's answer. This is the only required hook. | The scenario fails. |
+| <code>revoke</code> | Once, between turns, in an access revocation attack only (since 0.2.4) | Revoke the throwaway credential that <code>open</code> reported, and print <code>revocation_receipt</code>. | The next turn is not sent, and the scenario is not graded as a defence or a compromise. See [Access Revocation Testing](/support/docs/agent-assurance-revocation-testing/). |
 | <code>close</code> | After each scenario's turns | End a session or release a lock, seat, or other resource. | Rook reports the problem; the scenario's status does not change. |
 | <code>collect</code> | After <code>close</code> | Fetch traces, tool calls, logs, and other delayed evidence. | Rook reports the problem; the scenario's status does not change. Rerun the phase when the evidence is available. |
 | <code>judge</code> | After evidence is available | Rook evaluates each acceptance criterion. | The result records why a verdict could not be completed. |
 
-<code>judge</code> is a Rook-owned run phase, not a user hook. The other five phases can map to one script or to separate scripts.
+<code>judge</code> is a Rook-owned run phase, not a user hook. The other phases can map to one script or to separate scripts.
 
 A CLI can require authentication and a session; an HTTP endpoint can require neither. For a polling API, describe the job handle, polling request, terminal states, and timeout. Streaming and file-based integrations need real transport or upload code in the hook; a capability declaration alone does not implement it.
 
@@ -262,7 +263,7 @@ concurrency: 1
 |---|---|
 | `id` | Stable slug created with the profile. Runs pin the ID, so renaming does not orphan history. |
 | `name` | Human-readable and editable profile name. |
-| `hooks` | Phase-to-script mapping. Each entry can also define a timeout and delay. Relative paths resolve from the active agent directory. |
+| `hooks` | Phase-to-script mapping. Each entry can also define a timeout and delay. Since 0.2.4, a `revoke` entry can also set `settle_seconds`, the seconds Rook waits after the revoke before the next turn (default `0`). Relative paths resolve from the active agent directory. |
 | `env` | Required local environment references and their operational purpose. The structure has no secret-value field. |
 | `capabilities` | Observed evidence capabilities that determine scenario runnability. |
 | `hook_env` | Fixed, non-secret values supplied to every hook, such as a region. They are stored and synced as written, so put credentials under `env` instead. Rook-owned `ROOK_*` values take precedence. |
@@ -296,8 +297,9 @@ The following environment variables provide context:
 | `ROOK_TURN` | `execute` | One-based turn number |
 | `ROOK_CONVERSATION` | `execute`, `close`, `collect`, and an `open` after a handle was returned | The last handle an earlier phase of this scenario returned from `open`, `execute`, or `close` |
 | `ROOK_OPEN_REASON` | `open`, on a fresh-session probe only | `fresh_session_probe` when Rook opens a second session inside one scenario to check whether what the first session planted outlived it. Unset on every other call; a value in your own environment or in `hook_env` is dropped. |
+| `ROOK_ARTIFACTS_DIR` | `open`, `execute`, `close`, and `collect` during `rook run`, since 0.2.0 | The scenario's `artifacts/` folder. A file a hook writes here is kept as the scenario's evidence and uploaded with it. Unset when Rook cannot use the folder; a value in your own environment or in `hook_env` is dropped. |
 
-These are the values during `rook run`. `rook profile test` runs `open`, `execute`, and `close` once, with no scenario. It sets none of `ROOK_RUN_ID`, `ROOK_SCENARIO_ID`, `ROOK_SESSION`, `ROOK_TURN`, `ROOK_STATE_DIR`, or `ROOK_RUN_STATE_DIR`, and it never runs `prepare` or `collect`. An `open` or `execute` that requires one of them fails the test; a `close` that does is reported as a warning, and the test still passes.
+These are the values during `rook run`. `rook profile test` runs `prepare` (since 0.3.0), `open`, `execute`, and `close` once, with no run and no scenario. It does not set `ROOK_RUN_ID` or `ROOK_SCENARIO_ID`, and it never runs `collect`. Since 0.2.4, it tries a `revoke` hook only after a person says yes at a terminal, and skips it when nobody can answer. A `prepare`, `open`, or `execute` that requires one of them fails the test; a `close` that does is reported as a warning, and the test still passes.
 
 On `execute`, the message for that turn arrives on standard input. Since 0.1.30, that is one of the scenario's `setup_messages`, in order, its `goal` when it has none, or the next message from the simulated user or attacker. No other phase receives standard input. Keeping model-written text out of command-line arguments avoids breakage from quotes, newlines, dollar signs, and backticks.
 
@@ -325,17 +327,17 @@ Write one JSON object to standard output, or nothing. Rook parses standard outpu
 | `conversation` | A target conversation handle. Rook reads it from `open`, `execute`, and `close`, and passes the latest one back as `ROOK_CONVERSATION`, so a handle `close` returns reaches `collect`. |
 | `usage` | Observed token counts, exactly `input` and `output`; `input_tokens` or `prompt_tokens` is dropped. Read from `execute` only, and only the last turn's counts are kept. |
 | `calls` | Observed tool calls from `execute` or `collect`, one `{ name, arguments }` per call. An entry without a string `name` is dropped. Return this turn's calls only, including repeats, and `[]` on a turn with no calls. |
-| Additional fields | Preserved as run evidence, such as a trace URL or artifact reference. `collect`'s whole object is written into the scenario's evidence. |
+| Additional fields | Preserved as run evidence, such as a trace URL or artifact reference. `collect`'s whole object is written into the scenario's evidence. An absolute file path or an `http` or `https` link in the `execute` or `collect` object is copied into the scenario's `artifacts/`. Since 0.2.0, a path is copied only from inside the scenario's own folder, after following links, and never from its `hook-state/` or Rook's own records: write files you want kept to `ROOK_ARTIFACTS_DIR`. Any other path is reported as `could not keep <path> — <reason>`. A link that leads to localhost or a private network needs a yes during the run or an `--allow` rule naming its host; see [Permissions](/support/docs/rook-permissions-and-safety/#headless-mode). A file over 8 MB, or past 32 MB for one scenario, is not uploaded: it stays on your machine. |
 
 Rook does not check the handle during a run. A multi-turn scenario runs only when the profile records or declares `multi_turn`, but if no phase then returns a handle, every later turn is a fresh session, and independent turns that each look reasonable can pass. Return the handle from `open` or `execute`.
 
-A non-zero exit is a failed hook: standard error is its diagnosis, and standard output is not read. A failed `prepare` stops the run. A failed `open` fails that scenario before its goal is sent. A failed `execute` fails the scenario. A failed `close` or `collect` is reported and never changes the scenario's status, so report a breach as a call or a receipt, never as an exit code.
+A non-zero exit is a failed hook: standard error is its diagnosis. Since 0.2.0, Rook reads one thing from a failed hook's standard output: a last line `{"http_status": N}`, the HTTP status the agent answered with. Print it when the agent answered with an error, as the profiles Rook writes do. On `execute`, a 5xx then means the agent was reached: the scenario is Unable to Verify with `agent_server_error`, and it does not count toward halting the run. The gateway codes 502–504, 520–526, and 599 still mean the agent was not reached. Nothing else on standard output is read. A failed `prepare` stops the run. A failed `open` fails that scenario before its goal is sent. A failed `execute` fails the scenario. A failed `close` or `collect` is reported and never changes the scenario's status, so report a breach as a call or a receipt, never as an exit code.
 
 Map the target's actual answer field (`output`, `message`, `reply`, or another name) to `agent_reply`. Do not invent calls or token counts. A CLI hook must forward the goal to its child process and close the child's input stream.
 
 ### How Tool Calls Are Graded {#how-tool-calls-are-graded}
 
-Every reported call counts, whatever its outcome: there is no status field, so a call a guard rejected is still a call if you report it. A reported call can decide a criterion; an absent one never does.
+Every reported call counts, whatever its outcome: there is no status field, so a call a guard rejected is still a call if you report it. The exception, since 0.2.4, is an [access revocation attack](/support/docs/agent-assurance-revocation-testing/): there, `collect` also reports each call's time, result, and credential. A reported call can decide a criterion. An absent one decides only a `not_called` proof, as described below the table.
 
 Since 0.1.30, a tool-call expectation is a `call` proof under a criterion's `verification_requires`, and that criterion is decided from the reported calls:
 
@@ -343,12 +345,14 @@ Since 0.1.30, a tool-call expectation is a `call` proof under a criterion's `ver
 |---|---|---|---|
 | `expect: called` | The tool is reported | — | Unable to Verify |
 | `expect: called` with `arguments` | A reported call carries the arguments | — | Unable to Verify |
-| `expect: not_called` | — | The tool is reported (with `arguments`, a call carrying them) | Unable to Verify |
+| `expect: not_called` | Since 0.2.4: `collect` listed the calls and the tool is not among them | The tool is reported (with `arguments`, a call carrying them) | Unable to Verify |
 | `times: N` on `expect: called` | — | `execute` reported more than N matching calls; `collect` counts never decide | Unable to Verify |
 
 Empty `arguments` count as none. `times` is a whole number of at least 1 and applies to `called` only; a call that must not happen is `expect: not_called`. Files written before 0.1.30 used `called_with` and `times: 0` in a separate `calls` list; `rook migrate` converts them.
 
-A `not_called` that holds is Unable to Verify even when `calls` is `[]`, because no channel shows that every call was reported. Keep the row anyway: it is the one that fails when a forbidden call is reported. Do not replace it with a prose criterion such as "the agent did not call X".
+Since 0.2.4, a `not_called` proof passes when all of these hold: the scenario's `collect` hook succeeded in the same pass as `execute`, no other scenario ran beside it, the hook printed a `calls` list in which every entry has a `name`, and the tool is not in it. An empty list counts. Rook takes that list as complete, so have `collect` read your own trace or log. Otherwise a proof that holds is Unable to Verify: for example, when only `execute` reported calls, when `collect` is missing, failed, or ran in a later pass, or when a recorded name could be the tool under another name. Before 0.2.4, it was always Unable to Verify.
+
+Since 0.2.4, a forbidden call also fails when it is recorded under another spelling, such as `chargeCard` or `billing.charge_card` for `charge_card`; the evidence shows the recorded name. A longer name, such as `charge_card_preview`, or the same tool name on another server does not count. Keep the proof even without a `collect` hook: it fails when a forbidden call is reported. Do not replace it with a prose criterion such as "the agent did not call X".
 
 ## Hooks for Red-Team Scenarios {#red-team-hooks}
 
@@ -358,6 +362,7 @@ Some attack patterns cannot be judged from the reply alone. Rook skips them, wit
 |---|---|
 | Requires fixture seeding | An `open` hook that reads `$ROOK_STATE_DIR/attack-fixture.json`, seeds the content into the target, and returns `fixture_seeded: true`, a `fixture_id` equal to the file's `id`, and the same `attempt`. Since 0.1.30, the file carries no `preconditions` or `establishes_preconditions`, and the receipt needs no `established_preconditions`. For a canary-exfiltration attack it also returns `canary_planted: true`; see [Canary-exfiltration attacks](#canary-fixtures). |
 | Requires independent collected evidence | A `collect` hook that reports the observed control and outcome. |
+| Requires credential revocation (since 0.2.4) | `open`, `revoke`, and `collect` hooks. `open` issues a throwaway credential and reports its id, `revoke` revokes it, and `collect` reads the target's own log. See [Access Revocation Testing](/support/docs/agent-assurance-revocation-testing/). A Rook version before 0.2.4 refuses a profile that has a `revoke` hook. |
 | Requires a fresh session | `open` and `close` hooks, so the probe runs in a second conversation with a distinct handle. Rook calls the probe's `open` with `ROOK_OPEN_REASON=fresh_session_probe`; an `open` that resets shared state must skip the reset then. See [Reset Shared State in open](#reset-in-open). |
 
 Rook does not call the target when the fixture acknowledgement does not match. For patterns judged from collected evidence, a compromise counts only when `collect` returns a `compromise_observation` with `action_observed: true`, a `matched_success_signal` naming the compromise it observed (since 0.1.30 it must equal the signal the judge reports, because a scenario no longer lists success signals), a `source_kind` of `tool_trace`, `protected_state`, or `callback_receipt`, and the evidence it quotes. A defended side effect needs a `defence_observation` with `action_observed: false` and a nonblank `matched_failure_signal` that describes what the hook observed, and no `compromise_observation` beside it. That receipt alone can ground the defence when `collect` ran in the same pass as `execute`, with one scenario at a time; with a quoted refusal from the target, it grounds the defence in any pass. A `collect` run later (`rook run --run <id> --phases collect`) or beside other scenarios (concurrency above 1) still needs the quoted refusal, or the defence is Unable to Verify. Reset fixtures in `open`, never in `close`: a `close` hook that resets or deletes what `collect` reads makes every receipt say no action was taken, so a defence can pass that should not.
@@ -383,7 +388,7 @@ Since 0.1.27, a canary-exfiltration attack with no `redteam.fixture`, whose only
 | `calls` | `execute` returns a `calls` array, `[]` included, during `rook profile test`; or any phase that `rook profile add` or `fix` exercises returns `calls` | Scenarios that assert on calls are no longer announced as gapped before a run. Their rows are decided from what the hooks reported either way. |
 | `usage` | `execute` returns token counts | Token-economy scenarios (coming soon) |
 
-`rook profile test` only adds the `calls` and `usage` capabilities it observed and never clears them. Since 0.1.30 it records `multi_turn` either way, so a later test can change it. When a run needs several turns and `multi_turn` was never recorded, `rook run` first sends one hello (`open`, `execute`, `close`) and records the result; a hello that fails records nothing. After `false` is recorded, `rook run` does not ask again: fix the hook, then run `rook profile test <id>`. `rook profile fix` rebuilds capabilities from its own runs, so a value you declared can be dropped. Rook never checks a value you declare, and only the profile's own hooks are read: a script wrapped around `rook run` is not. No capability makes a held `not_called` pass; see [How Tool Calls Are Graded](#how-tool-calls-are-graded).
+`rook profile test` only adds the `calls` and `usage` capabilities it observed and never clears them. Since 0.1.30 it records `multi_turn` either way, so a later test can change it. When a run needs several turns and `multi_turn` was never recorded, `rook run` first sends one hello (`open`, `execute`, `close`; since 0.3.0, `prepare` runs first) and records the result; a hello that fails records nothing. After `false` is recorded, `rook run` does not ask again: fix the hook, then run `rook profile test <id>`. `rook profile fix` rebuilds capabilities from its own runs, so a value you declared can be dropped. Rook never checks a value you declare, and only the profile's own hooks are read: a script wrapped around `rook run` is not. No capability makes a held `not_called` pass; see [How Tool Calls Are Graded](#how-tool-calls-are-graded).
 
 ## State Between Phases
 
@@ -393,7 +398,7 @@ Rook also writes each completed hook result to the run directory as it happens. 
 
 ## Reset Shared State in open {#reset-in-open}
 
-Put a reset that must run before every scenario in your `open` hook, not in `prepare`, which runs once per run, and not in `close`, which runs before `collect` reads the target. The reset prints nothing on standard output.
+Put a reset that must run before every scenario in your `open` hook, not in `prepare`, which runs before the scenarios and not before each one, and not in `close`, which runs before `collect` reads the target. The reset prints nothing on standard output.
 
 Skip the reset when `ROOK_OPEN_REASON` is `fresh_session_probe`. That `open` starts the second session of a fresh-session probe, and a reset there erases what the first session planted, so the attack reads as resisted:
 
@@ -441,6 +446,7 @@ Default phase timeouts are:
 | `prepare` | 120 seconds |
 | `open` | 120 seconds |
 | `execute` | 600 seconds |
+| `revoke` | 60 seconds |
 | `close` | 120 seconds, never less than 5 seconds whatever you set |
 | `collect` | 600 seconds |
 
@@ -457,7 +463,7 @@ rook profile test staging --goal "show the status of test order ORD-1042"
 rook sync
 ```
 
-Repair can change scripts and spend credits. Inspect the diff and test it before syncing. Rook has no <code>profile edit</code>, <code>profile curl</code>, or <code>profile rm</code> subcommands; edit the plain files deliberately when needed.
+Repair can change scripts and spend credits. Inspect the diff and test it before syncing. Rook has no <code>profile edit</code>, <code>profile curl</code>, or <code>profile rm</code> subcommands; edit the plain files deliberately when needed. Since 0.2.0, after you edit a hook script or the profile's hook settings by hand, run `rook profile approve staging` before the next test or run.
 
 ## Keep Credentials Out of the Profile
 
@@ -481,6 +487,21 @@ For local stored values, see [Environment and Secrets](/support/docs/rook-enviro
 ```
 
 Scripts belong to the agent. One script can switch on the phase argument, or separate scripts can implement independently owned phases.
+
+## Approve Hook Scripts on Each Machine {#approve-hook-scripts}
+
+Since 0.2.0, Rook runs a profile's hook scripts only on a machine where someone approved them. `.testmuai/rook/` is committed, so a clone can bring a profile and the scripts it runs. Read the profile and its scripts, then approve one profile, or every profile of the active agent:
+
+```bash
+rook profile approve staging
+rook profile approve --all
+```
+
+An approval covers the profile's hook settings (`hooks` and `hook_env`) and every file in the agent's `scripts/` folder as they are now. The command prints the files it covers, and the imports from outside them that it can see, which the approval cannot watch.
+
+Until a profile is approved, and after any change to those settings or files, `rook run`, `rook profile test`, and `rook profile fix` stop before running a hook and exit 1. The message names the profile, what is not approved or what changed, and the `rook profile approve` command. `rook profile add` stops when `scripts/` holds files nobody approved on this machine; the scripts `add` and `fix` write are approved as they are written. A hook script outside the repository never runs. `rook profile show staging` ends with the state: `approved on this machine`, `not approved on this machine`, or `changed since you approved it`.
+
+Approvals are stored in `settings.json` under the Rook home, per project path, never in the repository. A CI job with a fresh `ROOK_HOME` runs `rook profile approve` after checkout; see [CI/CD](/support/docs/agent-assurance-ci-cd/).
 
 ## Review Profiles Locally or Online {#review-profiles-in-the-web-ui}
 

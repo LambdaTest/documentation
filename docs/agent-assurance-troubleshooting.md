@@ -145,7 +145,7 @@ Keep Rook, Node.js, the checkout, and local target processes in the same environ
 
 ### Rook refuses an older CLI version
 
-The service refuses a CLI older than its minimum version and prompts you to run `rook update`. Since November 26, 2026, the minimum is 0.1.22. Run `rook update`, then check `rook --version`. See [/update](/support/docs/agent-assurance-command-reference/#update).
+The service refuses a CLI older than its minimum version and prompts you to run `rook update`. Since December 18, 2026, the minimum is 0.2.0. Run `rook update`, then check `rook --version`. If you update from a version before 0.1.30, also run `rook migrate` once in each project. A CI job pinned to an older version needs its pin raised, and since 0.2.0 a `rook profile approve` step after checkout; see [CI/CD](/support/docs/agent-assurance-ci-cd/). See [/update](/support/docs/agent-assurance-command-reference/#update).
 
 ### npm reports a Node.js engine error
 
@@ -218,6 +218,8 @@ Since 0.1.13, Rook checks your organization's Agent Assurance plan before any mo
 
 The CLI shows that page as the next step and the web app opens it; billing links open the plans page on Agent Assurance. After a trial or plan ends, the organization can still open the projects, agents, scenarios, and runs it made. Rook uses only https links on LambdaTest or TestMu AI hosts. Do not retry the refused command until the plan changes.
 
+Separately from the organization's 7-day free trial, since 0.2.0 an AI agent with no account can try Rook CLI for one hour: <code>rook --free-onboarding</code> prints the steps. Its runs stay on the machine, and <code>rook sync</code> is refused with <code>upgrade_plan</code>, until a person claims the work.
+
 ## Discovery Problems
 
 ### Rook finds no agent
@@ -265,6 +267,16 @@ Profile authoring or repair can spend credits and use approved tools. A profile 
 Use <code>/help profile</code> to check the available operations before approving a repair or connection test:
 
 <img loading="lazy" src={require('../assets/images/rook/commands/rook-command-profile.png').default} alt="Rook 0.1.11 interactive profile help showing use, show, add, fix, test, and test goal options" width="2200" height="1723" className="doc_img"/>
+
+### `its hook scripts are not approved on this machine`
+
+Since 0.2.0, `rook run`, `rook profile test`, and `rook profile fix` refuse a profile whose hook scripts nobody approved on this machine, or that changed since they were approved, and exit 1 before anything runs. The message names the profile, what is not approved or what changed, and the command. Read the profile and its scripts, then run it:
+
+```bash
+rook profile approve <profile-id>
+```
+
+`rook profile show <profile-id>` then ends with `approved on this machine`. In CI, run the approval after checkout; see [CI/CD](/support/docs/agent-assurance-ci-cd/). `rook profile add` stops for the same reason when the agent's `scripts/` folder holds files nobody approved here. A hook script `outside the repository` cannot be approved: move it into the repository. See [Approve Hook Scripts](/support/docs/rook-profiles-and-hooks/#approve-hook-scripts).
 
 ### The profile invokes successfully but extracts the wrong value
 
@@ -323,6 +335,8 @@ Run <code>rook migrate</code>, or <code>/migrate</code> in the TUI, in that proj
 
 A message that a file <code>says rook.scenario.v1 but is not a valid one</code> lists what is wrong with it, for example a removed key such as <code>forbidden</code>, or criterion IDs out of order. <code>rook migrate</code> does not change such a file: edit it as the message says. See [Scenario YAML Anatomy](/support/docs/agent-assurance-scenarios/#scenario-yaml-anatomy).
 
+Since 0.2.0, the same commands also stop on a scenario file that is not valid YAML, is empty, or holds a list or a single value, for example `SC-004.yaml is not valid YAML (line 7: …). Fix it by hand, then run this again.` Earlier versions skipped it. <code>rook migrate</code> does not change such a file and exits <code>1</code> while it is there: fix it by hand, or delete it.
+
 The refusal is per agent. In <code>rook ui --local</code>, the agent's card and its **Scenarios** tab show the message; other agents work as before. Saved runs are not affected.
 
 ### `rook generate` exits 2 in CI {#generate-needs-total}
@@ -333,7 +347,7 @@ Since 0.1.30, with nobody to approve its plan (CI, no terminal, or <code>--yes</
 headless generate needs --total N, or --replace with nothing else (it writes only those): nobody can approve the plan here, so --total is the most it may write — nothing analysed or spent
 ```
 
-Add <code>--total</code>. <code>--replace &lt;ids&gt;</code> with nothing else, and <code>--resume &lt;plan-id&gt;</code>, need none. For <code>generate</code>, exit 2 also covers a flag value it refuses, no active agent, and a run it could not finish; it never means a scenario failed. See [Exit Codes](/support/docs/agent-assurance-command-reference/#exit-codes).
+Add <code>--total</code>. <code>--replace &lt;ids&gt;</code> with nothing else, <code>--resume &lt;plan-id&gt;</code>, and, since 0.3.0, [<code>--from-scan</code>](/support/docs/rook-scan/#test-the-findings) need none. For <code>generate</code>, exit 2 also covers a flag value it refuses, no active agent, and a run it could not finish; it never means a scenario failed. See [Exit Codes](/support/docs/agent-assurance-command-reference/#exit-codes).
 
 ### Nothing matched a selector
 
@@ -347,8 +361,7 @@ Read the grouped skip reasons, then fix the first execution blocker:
 - A recognized input kind and a hook that can deliver it
 - Readable response type
 - Conversation mapping
-- Required MCP verifier
-- For attack patterns: fixture seeding, a `collect` hook, or `open` and `close` hooks for a fresh session (see [hooks for red-team scenarios](/support/docs/rook-profiles-and-hooks/#red-team-hooks))
+- For attack patterns: fixture seeding, a `collect` hook, `open` and `close` hooks for a fresh session, or, since 0.2.4, `open`, `revoke`, and `collect` hooks for credential revocation (see [hooks for red-team scenarios](/support/docs/rook-profiles-and-hooks/#red-team-hooks))
 
 Rook recognizes <code>text</code>, <code>text+file</code>, <code>url</code>, <code>pr_ref</code>, <code>image</code>, and <code>structured</code> input kinds. Recognition alone does not prove your hook uploads an attachment or sends an image correctly: inspect the saved request and profile capabilities. Unknown input kinds and unsupported conversation setup can still block execution.
 

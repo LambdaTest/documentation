@@ -10,7 +10,7 @@ The whole flow takes a few minutes. This walkthrough uses a chat agent.
 
 Before you start, make sure you have the following in place.
 
-- A TestMu AI account with access to the Agent Testing platform. If your organization has no Agent Testing plan, the Agent Testing page offers a 7-day free trial with 10,000 credits, or a demo booking.
+- A TestMu AI account with access to the Agent Testing platform. If your organization has no Agent Testing plan, the Agent Testing page offers a 7-day free trial with 1,000 shared credits, or a demo booking.
 - Your agent's API request details: the endpoint URL, method, and headers, ready to enter as a cURL command. For a chat agent, the URL is the one that receives messages.
 - Sources that describe your agent's requirements, such as a PDF, DOCX, or MD file, or pages from Confluence or Jira. The platform uses them to generate relevant scenarios.
 

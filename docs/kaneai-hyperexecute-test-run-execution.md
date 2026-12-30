@@ -1,6 +1,6 @@
 ---
 id: kaneai-hyperexecute-test-run-execution
-title: Create and Execute your Test Run for KaneAI Generated Tests on HyperExecute
+title: "Run KaneAI-Generated Tests on HyperExecute Test Runs"
 hide_title: false
 sidebar_label: Execute Test Runs on HyperExecute
 description: Learn how to execute KaneAI-generated test runs directly on HyperExecute with this step-by-step guide for efficient and rapid test execution.
@@ -33,7 +33,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/kaneai-hyperexecute-test-run-execution/"
     },
-    "headline": "Create and Execute your Test Run for KaneAI Generated Tests on HyperExecute",
+    "headline": "Run KaneAI-Generated Tests on HyperExecute Test Runs",
     "description": "Learn how to execute KaneAI-generated test runs directly on HyperExecute with this step-by-step guide for efficient and rapid test execution.",
     "url": "https://www.testmuai.com/support/docs/kaneai-hyperexecute-test-run-execution/",
     "image": {
@@ -75,7 +75,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "https://www.youtube.com/@TestMuAI"
       ]
     },
-    "dateModified": "2026-10-13T00:00:00+05:30"
+    "dateModified": "2026-12-24T20:20:00+05:30"
   }) }}
 />
 
@@ -91,14 +91,14 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
           "@type": "HowToStep",
           "position": 1,
           "name": "Step 1: Navigate to the Projects Page",
-          "text": "Log in to Test Manager. Navigate to the Projects page and select the desired project. Proceed to the Test Cases section.",
+          "text": "In the AI Test Factory sidebar, select Projects and open the project that contains your KaneAI test cases.",
           "url": "https://www.testmuai.com/support/docs/kaneai-hyperexecute-test-run-execution/#step-1-navigate-to-the-projects-page"
         },
         {
           "@type": "HowToStep",
           "position": 2,
           "name": "Step 2: Create a Test Run",
-          "text": "Go to the Test Run section within the project. Click on Create Test Run. Provide the following details: Name : e.g., Demo Test Run 123. Description : A brief overview of the run. Tags : Any label to differentiate your test run. Type : Choose KaneAI Generated Test Cases.",
+          "text": "Under Test Manager, open Test runs and select Create Test Run. Enter a Test run name and select KaneAI Generated under Type. Tags and a description are optional.",
           "url": "https://www.testmuai.com/support/docs/kaneai-hyperexecute-test-run-execution/#step-2-create-a-test-run"
         },
         {
@@ -126,7 +126,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
     }
   ]) }}
 />
-This documentation outlines the steps to create a test run for KaneAI generated tests using Test Manager. The steps include selecting test cases, setting configurations, and running tests with HyperExecute for efficient execution. Follow the instructions carefully to ensure seamless execution of the process.
+To run KaneAI tests, create a test run in Test Manager, choose **KaneAI Generated Test Cases** as the type, add the cases, pick browsers or devices, and execute it on HyperExecute.
 
 ## Prerequisites
 - Access to Test Manager.
@@ -135,19 +135,21 @@ This documentation outlines the steps to create a test run for KaneAI generated 
 
 ## Step-by-Step Guide
 ### Step 1: Navigate to the Projects Page
-- Log in to Test Manager. Navigate to the Projects page and select the desired project.
-- Proceed to the Test Cases section.
+- In the AI Test Factory sidebar, select **Projects**.
+- Open the project that contains your KaneAI test cases.
 
 ### Step 2: Create a Test Run
-- Go to the Test Run section within the project.
-- Click on Create Test Run.
-- Provide the following details:
-    - **Name :** e.g., Demo Test Run 123.
-    - **Description :** A brief overview of the run.
-    - **Tags :** Any label to differentiate your test run.
-    - **Type :** Choose KaneAI Generated Test Cases.
+- Under **Test Manager**, select **Test runs**.
+- Select **Create Test Run**.
+- Enter a **Test run name**, such as **Checkout regression**.
+- Under **Type**, select **KaneAI Generated**.
+- Optionally, add tags under **Tag(s)** or select **Add description** to describe the run.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/test-manager/test-plan-execute-hyperexecute/create-test-run.webp').default} alt="Create Test Run panel with name, description, tags, and type fields" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/test-manager/ai-test-factory/kane-run.jpg').default} alt="Create Test Run drawer with KaneAI Generated selected under Type" className="doc_img"/>
+
+:::tip
+To skip Step 3, select KaneAI test cases in **Test cases** and click **Create Test Run** there. The test run opens with them already added. See [Create a Test Run From the Test Case List](/support/docs/test-run-creation-and-management/#create-a-test-run-from-the-test-case-list).
+:::
 
 ### Step 3: Select and Add Test Cases
 - Click Next to view available test cases.
@@ -263,19 +265,11 @@ When both conditions are met, the saved run shows a note confirming that an Evid
 
 ### Runs with desktop and mobile tests
 
-A run that includes both desktop and mobile app instances produces **two Evidence Reports**: one for desktop and one for mobile. The run's **Overview** page shows both, so you can see how each platform did before opening either report.
+A run that includes both desktop and mobile app instances produces **one Evidence Report** for the whole run. Its **Test Instances** tab lists every instance in the run, desktop and mobile. See [Evidence Reporting](/support/docs/kaneai-test-run-instance-view/#evidence-reporting) for what the report contains.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/test-manager/test-plan-execute-hyperexecute/evidence-overview-desktop-mobile.webp').default} alt="Test run Overview page showing a Desktop report that passed and a Mobile report with one broken test, the overall pass rate, duration and issue count, and a Needs your attention list" className="doc_img"/>
+On HyperExecute, the desktop and mobile tests appear as tasks of the same job.
 
-- The header shows the combined pass rate, duration and number of issues across both reports.
-- Each report card shows the platform, the OS and resolution, the status, how many tests passed, and the time taken. Click **Open report** to view it.
-- **Needs your attention** lists the failing tests from either report. Click **View failure** to go straight to that test.
-
-Inside a report, the **Desktop** or **Mobile** selector next to the breadcrumb switches between the two reports. Each report has its own **Report**, **Test Instances**, **Issues** and **Coverage** tabs.
-
-<img loading="lazy" src={require('../assets/images/kane-ai/test-manager/test-plan-execute-hyperexecute/evidence-desktop-report.webp').default} alt="Desktop Evidence Report with a Passed status, pass rate, duration, flaky and failure summary cards, and History and Stability charts" className="doc_img"/>
-
-<img loading="lazy" src={require('../assets/images/kane-ai/test-manager/test-plan-execute-hyperexecute/evidence-mobile-report.webp').default} alt="Mobile Evidence Report with a Broken status, a Need your attention section listing the failure with a View RCA link, and History and Stability charts" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/test-manager/test-plan-execute-hyperexecute/hyperexecute-job-desktop-mobile-tasks.webp').default} alt="HyperExecute job for a KaneAI test run with two execution tasks, one web task on macOS and one mobile task" className="doc_img"/>
 
 :::note
 If the run contains a Classic test case, or any instance is not on Chrome desktop or a mobile app, the saved run flags which instances are blocking Evidence Reporting and the run produces the Classic report. Adjust the test cases or the configurations, then reopen the panel.
@@ -328,7 +322,7 @@ The **Applies to** column shows which test types each setting reaches.
 | **Tunnel** | All tests | Add the tunnel name if you want to run using <BrandName /> Tunnel for private applications. Either tunnel, dedicated proxy, or geolocation can be used in a single execution. See [Tunnel Support](/support/docs/kane-ai-geolocation-tunnel-proxy/#tunnel-support) for details. |
 | **Dedicated Proxy** | All tests | Add the region of the dedicated proxy such as _us_ or _eu_. Either tunnel, dedicated proxy, or geolocation can be used in a single execution. |
 | **Geolocation** | All tests | Set the geolocation from which you want to run your tests. See the list of supported geolocations [here](/support/docs/selenium-geolocation-capabilities/). Either tunnel, dedicated proxy, or geolocation can be used in a single execution. |
-| **Mobile App Override** | Mobile app | Pick an app to override the default app in the test instance configuration. One picker appears for each OS of the app tests in the run (Android, iOS). |
+| **Mobile App Override** | Mobile app | Pick an app to override the default app in the test instance configuration. One picker appears for each OS of the app tests in the run (Android, iOS). Select an uploaded app, click **Upload** to add one, or click **Firebase** to pick a release from Firebase App Distribution. |
 | **Console Logs** | Desktop browser | Record browser console output, including errors and warnings. Options: `false`, `error`, `warn`, `info`, `true`. |
 | **Network Logs** | All tests | Capture the network requests made during the test. |
 | **Network Full HAR** | Desktop browser | Capture complete request and response bodies in HAR format. |
@@ -345,6 +339,14 @@ The **Applies to** column shows which test types each setting reaches.
 | **Reports** | All tests | Generate an HTML or Extent report for the run. Only one can be active at a time. Reports are accessible from the HyperExecute Job page after execution. See [below](#reports). |
 | **Email Addresses** | All tests | Send the report to up to 10 email addresses after execution. Available once a report is turned on. |
 
+To override the app with a Firebase release, open the **Select App** picker under **Mobile App Override** and click **Firebase**.
+
+<img loading="lazy" src={require('../assets/images/kane-ai/features/firebase/mobile-app-override-select-app-firebase.webp').default} alt="Mobile App Override with the Select App picker open, showing the search box and the Upload and Firebase buttons" className="doc_img"/>
+
+In **Install from Firebase**, select the project, expand the app, and select a release. To fetch the latest release, click the sync icon on the release row.
+
+<img loading="lazy" src={require('../assets/images/kane-ai/features/firebase/mobile-app-override-install-from-firebase.webp').default} alt="Install from Firebase dialog with a project selected, an app expanded and two releases listed by version and upload time" className="doc_img" style={{width: '50%'}}/>
+
 :::note
 Test case failure retries are supported only for code exported from **May 10, 2026 onwards**. For previously exported code, retries are triggered only on test runner command failure. To use this capability, regenerate the code export for your test cases in Test Manager.
 :::
@@ -352,7 +354,7 @@ Test case failure retries are supported only for code exported from **May 10, 20
 ### Test Configurations for Evidence Reporting runs
 ***
 
-A run using **Evidence Reporting** shows its own Advanced Configurations panel with five sections: **Test Configurations**, **Policy**, **Network Settings**, **Visual Regression** and **Reports**. Console and network logs are not listed, because every Evidence Report captures them for each step.
+A run using **Evidence Reporting** shows its own Advanced Configurations panel with seven sections: **Test Configurations**, **Policy**, **Network Settings**, **Performance**, **Visual Regression**, **Accessibility Testing** and **Reports**. Console and network logs are not listed, because every Evidence Report captures them for each step.
 
 **Test Configurations**
 
@@ -388,9 +390,37 @@ See [Adaptive Heal and Dynamic Test](/support/docs/kaneai-healing-and-dynamic-te
 | **Geolocation** | Route test traffic from a specific region. See the list of supported geolocations [here](/support/docs/selenium-geolocation-capabilities/). |
 | **Regions** | Pick the region of the machines that run the tests. The **Desktop browsers** row shows how many tests it covers. A desktop region can't be chosen when the run includes macOS or Windows tests. |
 
+**Performance**
+
+<img loading="lazy" src={require('../assets/images/kane-ai/test-manager/test-plan-execute-hyperexecute/evidence-advanced-configurations-performance.webp').default} alt="Performance for an Evidence Reporting run showing the Lighthouse report toggle for desktop Chrome tests" className="doc_img"/>
+
+| Setting | Description |
+|---|---|
+| **Lighthouse report** | Generate a Lighthouse performance report for each desktop Chrome test. Mobile app tests are not covered. May slow down execution time. |
+
+The results appear in the **Performance** tab of the test instance in the Evidence Report. See [Test Execution Logs](/support/docs/kaneai-test-run-instance-view/#test-execution-logs).
+
 **Visual Regression**
 
 Add visual testing to the run: select browsers, viewports, devices, and orientation. See [Visual Testing with SmartUI](/support/docs/kaneai-smartui-visual-testing/) for details.
+
+**Accessibility Testing**
+
+<img loading="lazy" src={require('../assets/images/kane-ai/test-manager/test-plan-execute-hyperexecute/evidence-advanced-configurations-accessibility.webp').default} alt="Accessibility Testing for an Evidence Reporting run with the toggle on, showing WCAG Version, Best Practices and Needs Review" className="doc_img"/>
+
+Run accessibility checks on desktop web and mobile app tests. Turn on **Accessibility Testing** first to change the options below. Accessibility reports for desktop tests need Chrome version 90 or above. May slow down execution time.
+
+| Setting | Description |
+|---|---|
+| **WCAG Version** | Select the WCAG version to check against. The default is WCAG 2.1 AA. |
+| **Best Practices** | Include best-practice checks in addition to the WCAG rules. |
+| **Needs Review** | Include checks that flag issues needing manual review. |
+
+The results appear in the **Accessibility** tab of the test instance in the Evidence Report. See [Test Execution Logs](/support/docs/kaneai-test-run-instance-view/#test-execution-logs).
+
+:::note
+Accessibility and Performance results are shown in the Evidence Report on <BrandName />. They are not included in the downloaded `.evidence` file.
+:::
 
 **Reports**
 

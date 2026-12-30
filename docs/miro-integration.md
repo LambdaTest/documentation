@@ -3,7 +3,7 @@ id: miro-integration
 title: Miro Integration with TestMu AI
 hide_title: true
 sidebar_label: Miro
-description: TestMu AI’s integration with Miro will help you to log bugs to boards on Miro. You can easily find and report any cross browser compatibility issues to your team instantly.
+description: "TestMu AI’s integration with Miro will help you to log bugs to boards on Miro."
 keywords:
   - testmu ai integrations
   - miro whiteboard
@@ -30,7 +30,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/miro-integration/"
     },
     "headline": "Miro Integration with TestMu AI",
-    "description": "TestMu AI\u2019s integration with Miro will help you to log bugs to boards on Miro. You can easily find and report any cross browser compatibility issues to your team instantly.",
+    "description": "TestMu AI’s integration with Miro will help you to log bugs to boards on Miro.",
     "url": "https://www.testmuai.com/support/docs/miro-integration/",
     "image": {
       "@type": "ImageObject",

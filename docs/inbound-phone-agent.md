@@ -103,7 +103,7 @@ Click **Create New Agent** to confirm.
 
 <img loading="lazy" src={require('../assets/images/agent-to-agent/create-inbound-phone-caller-agent-form.webp').default} alt="Create New Agent panel with Phone Caller Agent selected and the Inbound phone call type chosen" width="1918" height="948"  className="doc_img"/>
 
-**Step 2: Define the agent prompt.** Open the **Prompt** tab, which sits between **Scenarios** and **Integrations**.
+**Step 2: Define the agent prompt.** Open the **Prompt** tab.
 
 - In **Agent-Under-Evaluation Prompt**, define the ideal behavior and role of your agent to guide conversations.
 - Optionally, under **Upload Files**, add PDF, MS Word, MS Excel, TXT, MD, MP3, WAV, M4A, PNG, JPG, or WEBP files. Multiple files are allowed, up to 5 MB each.
@@ -175,9 +175,11 @@ In pre-evaluation, the platform simulates customers calling your voice agent, th
 
 **Custom Metrics.** Define plain-language checks for your own business rules. Each check is graded Yes / No or on a 0 to 100 rating from the call transcript and returns an explanation, a quote as evidence, and timestamps. See [custom metrics for phone agents](/support/docs/agent-features-and-metrics/#custom-metrics).
 
-**Voice Platform Integrations.** For agents on ElevenLabs, Retell, or Vapi, connect the platform in the **Integrations** tab to import the agent's prompt and tool catalog and to mark each expected tool **Called** or **Not Called** after every test call. See the integration setup for [ElevenLabs](/support/docs/test-elevenlabs-agents/), [Retell](/support/docs/test-retell-agents/), or [Vapi](/support/docs/test-vapi-agents/). For Salesforce Agentforce voice agents, see the [Agentforce integration](/support/docs/test-agentforce-agents/#agentforce-integration). [Amazon Connect agents (Amazon Q in Connect)](/support/docs/test-amazon-connect-bots/) and [Cartesia Managed Agents](/support/docs/test-cartesia-agents/) connect from the same tab: their prompt and tools are imported, and their tool calls are checked against the scenario after each call. On Amazon Connect, tool calls can take up to a minute after hangup to appear. Cartesia Line SDK agents are not supported.
+**Voice Platform Integrations.** For agents on ElevenLabs, Retell, or Vapi, connect the platform in the **Integrations** tab to import the agent's prompt and tool catalog and to mark each expected tool **Called** or **Not Called** after every test call. See the integration setup for [ElevenLabs](/support/docs/test-elevenlabs-agents/), [Retell](/support/docs/test-retell-agents/), or [Vapi](/support/docs/test-vapi-agents/). For Salesforce Agentforce voice agents, see the [Agentforce integration](/support/docs/test-agentforce-agents/#agentforce-integration) and its [Production Monitoring](/support/docs/test-agentforce-agents/#production-monitoring) of real conversations from the last 24 hours. [Amazon Connect agents (Amazon Q in Connect)](/support/docs/test-amazon-connect-bots/), [Cartesia Managed Agents](/support/docs/test-cartesia-agents/), and [Google CES agents](/support/docs/test-google-ces-agents/) connect from the same tab: their prompt and tools are imported, and their tool calls are checked against the scenario after each call. On Amazon Connect, tool calls can take up to a minute after hangup to appear. Cartesia Line SDK agents are not supported.
 
 **Performance Testing.** Hold a target number of concurrent calls to your agent and see where response latency and reliability degrade as load rises. See [phone agent performance testing](/support/docs/phone-agent/#performance-testing).
+
+**Pulse.** Run scheduled health checks, also called synthetic monitoring: Pulse calls your agent on a schedule and shows whether it is up. See [Run Scheduled Health Checks With Pulse](/support/docs/phone-agent/#pulse).
 
 ## Post-Evaluation: Recording Analysis
 
@@ -188,6 +190,10 @@ In post-evaluation, you upload recordings from real production calls and score t
 **Voice Analytics.** Upload production recordings (MP3, WAV) and transcripts, analyze them in parallel batches, select which metric categories or individual metrics to run, and bookmark, tag, search, and filter recordings.
 
 **Recording Playback.** Play any call with play, pause, and duration controls, follow a speaker-identified transcript, see DTMF keypad inputs (0 to 9, star, pound) captured in the transcript, and download the audio and transcript.
+
+**Agent Context.** On the **Agent Context** page, add the prompt, additional context, and files that uploaded recordings are graded against, or copy them from Pre Analysis. Each result shows whether it was graded against the agent context, and which revision.
+
+**Insights.** The **Insights** tab summarizes your analyzed recordings: how many passed, failed, need improvement, or aren't analyzed yet, top issues, sentiment, results by tag and metric, and recordings that need attention. Click a count to open those recordings, and filter by period, tag, or agent context. The recordings list shows each recording's result.
 
 ## Shared Across Both Modes
 
@@ -216,5 +222,5 @@ For what each metric measures, how it is produced, and its default targets and r
 - See how to [test an outbound phone agent](/support/docs/outbound-phone-agent/).
 - See how to [run these tests from the terminal](/support/docs/agent-testing-cli/) with the A2A CLI.
 - See how to [grade your own business rules with custom metrics](/support/docs/agent-features-and-metrics/#custom-metrics).
-- See how to connect [ElevenLabs](/support/docs/test-elevenlabs-agents/), [Retell](/support/docs/test-retell-agents/), [Vapi](/support/docs/test-vapi-agents/), or [Salesforce Agentforce](/support/docs/test-agentforce-agents/#agentforce-integration) agents for tool call validation.
+- See how to connect [Amazon Connect](/support/docs/test-amazon-connect-bots/), [Cartesia](/support/docs/test-cartesia-agents/), [ElevenLabs](/support/docs/test-elevenlabs-agents/), [Google CES](/support/docs/test-google-ces-agents/), [Retell](/support/docs/test-retell-agents/), [Vapi](/support/docs/test-vapi-agents/), or [Salesforce Agentforce](/support/docs/test-agentforce-agents/#agentforce-integration) agents for tool call validation.
 - See how to [load test a phone agent](/support/docs/phone-agent/#performance-testing) with concurrent calls.

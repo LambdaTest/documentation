@@ -1,8 +1,8 @@
 ﻿---
 id: tricentis-tosca-integration
-title: Tricentis Tosca Integration With TestMu AI’s Cloud Based Selenium Grid
+title: "Tricentis Tosca Integration with TestMu AI Selenium Grid"
 sidebar_label: Tricentis Tosca
-description: Now you can run your Tosca  automation tests  on TestMu AI online grid of 3000+ real desktop browsers and real operating systems.
+description: Now you can run your Tosca automation tests on TestMu AI online grid of 3000+ real desktop browsers and real operating systems.
 keywords:
   - tricentis tosca
   - testmu ai integrations
@@ -31,8 +31,8 @@ import { CookieTrackingSignup } from '@site/src/component/CookieTracking';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/tricentis-tosca-integration-testmu-selenium-grid/"
     },
-    "headline": "Tricentis Tosca Integration With TestMu AI\u2019s Cloud Based Selenium Grid",
-    "description": "Now you can run your Tosca  automation tests  on TestMu AI online grid of 3000+ real desktop browsers and real operating systems.",
+    "headline": "Tricentis Tosca Integration with TestMu AI Selenium Grid",
+    "description": "Now you can run your Tosca automation tests on TestMu AI online grid of 3000+ real desktop browsers and real operating systems.",
     "url": "https://www.testmuai.com/support/docs/tricentis-tosca-integration-testmu-selenium-grid/",
     "image": {
       "@type": "ImageObject",
@@ -77,7 +77,7 @@ import { CookieTrackingSignup } from '@site/src/component/CookieTracking';
   }) }}
 />
 
-<BrandName /> provides support with Selenium WebDriver for pacing the execution of your automation test scripts. <BrandName /> is a cloud-based, cross browser testing tool, providing a [Selenium Grid](https://www.testmuai.com/selenium-automation/) of 3000+ browsers and browser versions running through real operating systems to speed up automation testing of your web-app or website. This topic will help you to automate your website testing using Tricentis Tosca on <BrandName />.
+To run a Tricentis Tosca test on the <BrandName /> Selenium grid, scan your page in Tosca, build the test case, add the grid address and your capabilities as test configuration parameters, and run it from ScratchBook.
 
 This topic will be focusing on:
 
@@ -85,7 +85,7 @@ This topic will be focusing on:
 
 ## Prerequisites For Running Tricentis Tosca Test Cases On Selenium Grid
 ***
-1. Log in to <BrandName />. If you haven’t signed up yet, <a href="https://www.testmuai.com/register/" onClick={CookieTrackingSignup}>click here</a>.
+1. Log in to <BrandName />. If you haven’t signed up yet, <a href="https://www.testmuai.com/register/?redirectTo=https://automation.lambdatest.com/build" onClick={CookieTrackingSignup}>click here</a>.
 2. <BrandName /> Authentication Credentials:
    Be aware of your <BrandName /> authentication credentials i.e. your <BrandName /> username, access key and HubURL.You can retrieve them from your [<BrandName /> automation dashboard](https://www.testmuai.com/login/?redirectTo=https://automation.lambdatest.com/) by clicking on the key icon near the help button.
 3. [Download Tosca](https://www.tricentis.com/software-testing-tool-trial-demo/) by logging in to the Tosca website.

@@ -1,9 +1,9 @@
 ---
 id: lambdatest-tunnel
-title: Getting started with TestMu AI-Tunnel
+title: "TestMu Tunnel (LambdaTest Tunnel): Getting Started"
 hide_title: false
 sidebar_label: Getting started with TestMu AI-Tunnel
-description: TestMu AI Tunnel enables secure testing of locally hosted web apps on cloud-based real machines, providing access to various browsers and devices for seamless testing.
+description: "Set up TestMu AI Tunnel, formerly LambdaTest Tunnel, to test locally hosted web apps on cloud browsers and real devices over TCP or WebSocket."
 keywords:
   - test locally hosted web apps online
   - free cross browser testing tool
@@ -36,8 +36,8 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/testmu-tunnel/"
     },
-    "headline": "Getting started with TestMu AI-Tunnel",
-    "description": "TestMu AI Tunnel enables secure testing of locally hosted web apps on cloud-based real machines, providing access to various browsers and devices for seamless testing.",
+    "headline": "TestMu Tunnel (LambdaTest Tunnel): Getting Started",
+    "description": "Set up TestMu AI Tunnel, formerly LambdaTest Tunnel, to test locally hosted web apps on cloud browsers and real devices over TCP or WebSocket.",
     "url": "https://www.testmuai.com/support/docs/testmu-tunnel/",
     "image": {
       "@type": "ImageObject",
@@ -81,7 +81,15 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
     "dateModified": "2026-09-09T19:10:37+05:30"
   }) }}
 />
-<BrandName /> Tunnel is a secure and encrypted tunneling feature that allows developers and QA professionals to test their locally hosted web applications or websites on <BrandName />'s cloud-based real machines. It establishes a secure connection between the user’s local machine and the real machine in the cloud, enabling testing of internal applications on various browsers and devices.
+<BrandName /> Tunnel connects your computer to the <BrandName /> cloud over an encrypted connection, so cloud browsers and devices can open sites and apps that only run on your machine or inside your network, such as `http://localhost:3000`.
+
+To start testing a local site:
+
+1. [Download the tunnel binary](/support/docs/testing-locally-hosted-pages/#download-the-tunnel-binary) for your operating system.
+2. Run it from a terminal with your username and access key. On macOS and Linux, run `chmod +x LT`, then `./LT --user {email} --key {access key} --tunnelName {name}`. In Windows Command Prompt, use `LT` in place of `./LT`.
+3. When you see **You can start testing now**, start a session and pick your tunnel.
+
+Prefer an app to a terminal? [Underpass](/support/docs/underpass-tunnel-application/) starts the same tunnel from a desktop window. If your site is already public but locked to known IP addresses, you may not need a tunnel at all: see the [network whitelisting guide](/support/docs/network-whitelisting-and-tunnel-guide/).
 
 <div className="ytframe"> 
 <div className="youtube" data-embed="1B27vRreyKU">
@@ -92,7 +100,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 ## Getting Started
 | Title | Description|
 |-------|------------|
-| [Testing Locally Hosted Pages](/support/docs/deep-dive-into-hyperexecute-yaml/#version) | Learn how to securely test websites hosted on your local machine using <BrandName /> Tunnel. |
+| [Testing Locally Hosted Pages](/support/docs/testing-locally-hosted-pages/) | Learn how to securely test websites hosted on your local machine using <BrandName /> Tunnel. |
 | [Local Testing for Linux](/support/docs/local-testing-linux/) | Setup instructions for running the tunnel on Linux-based systems. |
 | [Local Testing for Windows](/support/docs/local-testing-windows/) | Step-by-step guide for setting up <BrandName /> Tunnel on Windows OS.|
 | [Local Testing for macOS](/support/docs/local-testing-macos/) | Step-by-step instructions for running the tunnel on macOS. |
@@ -109,7 +117,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 ## GUI Application: Underpass
 | Title | Description|
 |-------|------------|
-| [Underpass Tunnel Application](/support/docs/lambda-tunnel-modifiers/) | Use <BrandName />’s graphical tool to establish secure tunnels without CLI. |
+| [Underpass Tunnel Application](/support/docs/underpass-tunnel-application/) | Use <BrandName />’s graphical tool to establish secure tunnels without CLI. |
 
 ## Integration and Automation
 | Title | Description|

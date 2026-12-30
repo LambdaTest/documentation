@@ -1,9 +1,9 @@
 ﻿---
 id: ranorex-integration-with-lambdatest
-title: How to Perform Automation Testing with Ranorex Using TestMu AI
+title: "Ranorex Automation Testing with TestMu AI"
 hide_title: true
 sidebar_label: Ranorex
-description: TestMu AI offers integration with Ranorex to help you perform automated cross browser testing of your web app on over 3000+ real browsers & browser versions through an on-cloud Selenium Grid. You could perform tests on your locally hosted files and can execute parallel testing to trim down your test cycles drastically.
+description: "Integrate Ranorex with TestMu AI to run cross browser tests on 3000+ real browsers on a cloud Selenium Grid, with locally hosted files and parallel testing."
 keywords:
   - real time testing in testmu ai
   - testmu ai real time testing feature
@@ -36,8 +36,8 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@type": "WebPage",
       "@id": "https://www.testmuai.com/support/docs/ranorex-integration-with-testmu/"
     },
-    "headline": "How to Perform Automation Testing with Ranorex Using TestMu AI",
-    "description": "TestMu AI offers integration with Ranorex to help you perform automated cross browser testing of your web app on over 3000+ real browsers & browser versions through an on-cloud Selenium Grid. You could perform tests on your locally hosted files and can execute parallel testing to trim down your test cycles drastically.",
+    "headline": "Ranorex Automation Testing with TestMu AI",
+    "description": "Integrate Ranorex with TestMu AI to run cross browser tests on 3000+ real browsers on a cloud Selenium Grid, with locally hosted files and parallel testing.",
     "url": "https://www.testmuai.com/support/docs/ranorex-integration-with-testmu/",
     "image": {
       "@type": "ImageObject",

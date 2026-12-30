@@ -3,7 +3,7 @@ id: hyperexecute-smart-ui-capture-onboarding
 title: SmartUI Capture Onboarding with HyperExecute
 hide_title: false
 sidebar_label: SmartUI Capture Onboarding
-description: Complete step-by-step guide to get started with SmartUI Capture on HyperExecute for visual regression testing. Learn setup, configuration, best practices, and troubleshooting.
+description: "Complete step-by-step guide to get started with SmartUI Capture on HyperExecute for visual regression testing."
 keywords:
   - smart ui capture hyperexecute
   - smartui capture onboarding
@@ -39,7 +39,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/hyperexecute-smart-ui-capture-onboarding/"
     },
     "headline": "SmartUI Capture Onboarding with HyperExecute",
-    "description": "Complete step-by-step guide to get started with SmartUI Capture on HyperExecute for visual regression testing. Learn setup, configuration, best practices, and troubleshooting.",
+    "description": "Complete step-by-step guide to get started with SmartUI Capture on HyperExecute for visual regression testing.",
     "url": "https://www.testmuai.com/support/docs/hyperexecute-smart-ui-capture-onboarding/",
     "image": {
       "@type": "ImageObject",
@@ -424,7 +424,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@context": "https://schema.org",
       "@type": "HowTo",
       "name": "SmartUI Capture Onboarding with HyperExecute",
-      "description": "Complete step-by-step guide to get started with SmartUI Capture on HyperExecute for visual regression testing. Learn setup, configuration, best practices, and troubleshooting.",
+      "description": "Complete step-by-step guide to get started with SmartUI Capture on HyperExecute for visual regression testing.",
       "step": [
         {
           "@type": "HowToStep",
@@ -1054,7 +1054,7 @@ npx smartui capture urlTest.json --config config.json --buildName "Release-v1.0"
 
 ### Using SmartUI Reporter Tool
 
-The [SmartUI Reporter](https://smartui-reporter.netlify.app/) is a web-based tool that provides a comprehensive tabular view of your test results with statistics and export capabilities.
+The SmartUI Reporter is a web-based tool that provides a comprehensive tabular view of your test results with statistics and export capabilities.
 
 #### Step 1: Export Results JSON
 
@@ -1085,7 +1085,7 @@ GET /build/screenshots?project_id=YOUR_PROJECT_ID&build_id=YOUR_BUILD_ID
 
 #### Step 2: Upload to Reporter
 
-1. Visit [SmartUI Reporter](https://smartui-reporter.netlify.app/)
+1. Visit SmartUI Reporter
 2. Upload your `results.json` file (drag & drop or click to upload)
 3. View results in a tabular format with:
    - Screenshot statistics

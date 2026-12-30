@@ -572,7 +572,7 @@ For detailed API documentation, visit the [SmartUI API Swagger Documentation](ht
 
 ### Step 2: Upload to SmartUI Reporter
 
-1. Navigate to [SmartUI Reporter](https://smartui-reporter.netlify.app/)
+1. Navigate to SmartUI Reporter
 2. Click on the upload area or drag and drop your `results.json` file
 3. Wait for the file to be processed and parsed
 
@@ -645,7 +645,6 @@ npx smartui capture urlTest.json --config config.json --fetch-results results.js
 - [Baseline Management](/support/docs/smartui-baseline-management)
 - [Running Your First Project](/support/docs/smartui-running-your-first-project)
 - [SmartUI API Documentation](https://www.testmuai.com/support/api-doc/)
-- [SmartUI Reporter Tool](https://smartui-reporter.netlify.app/)
 - [SmartUI API Swagger Documentation](https://swagger-api-support.lambdatest.com/smartui/index.html#/Fetch%20Build%20Screenshots)
 
 <nav aria-label='breadcrumbs'>

@@ -122,7 +122,7 @@ Click **Create New Agent** to confirm. Steps 2 to 7 follow the **Pre-production 
 - **Special Instructions** (optional): text that is included in every generated test scenario.
 - **Languages** (optional): the languages your agent supports. English is used by default if none are selected.
 - **Scenario Count** (optional): **Auto** (calculated from document complexity), 25, 50, 100, 200, or **Custom**.
-- **Scenario Types** (optional): **Happy Path**, **Negative**, **Edge Case**, **Integration**, and **Red Team**. Leave all unselected to generate every type.
+- **Scenario Types** (optional): **Happy Path**, **Negative**, **Edge Case**, **Integration**, and **Red Team**. Leave all unselected to generate every type. When you select **Red Team**, a dropdown lets you choose the attack types to generate. It is set to **All attack types** by default. See [What Chat Testing Evaluates](#what-chat-testing-evaluates).
 
 Click **Generate Scenarios**.
 
@@ -181,7 +181,7 @@ Each conversation is judged against the scope and policies in your requirements,
 
 ---
 
-The platform generates scenarios from your uploaded sources, in the count you choose at generation, then runs each one as a full conversation. Testing agents send multi-turn HTTP or WebSocket messages to your endpoint, read the reply from each response, and decide the next message based on the scenario goal and prior context.
+The platform generates scenarios from your uploaded sources, in the count you choose at generation, then runs each one as a full conversation. Testing agents send multi-turn HTTP or WebSocket messages to your endpoint, read the reply from each response, and decide the next message based on the scenario goal and prior context. For what a multi-turn conversation is and the turn-level failures to look for, see the [multi-turn conversation testing guide](https://www.testmuai.com/blog/multi-turn-conversation/).
 
 A conversation ends when the goal is met, the maximum turn count is reached, or an unrecoverable error occurs. If your agent errors or refuses connections, each failed turn is recorded with its error, and the run stops after repeated errors. Each completed conversation is then scored. For the request and response mechanics, see how to [connect a chat agent over its API](/support/docs/chat-agent-api-integration/).
 
@@ -193,7 +193,13 @@ Every conversation is scored on the 9 quality [metrics](#metrics), the scenario'
 
 Scenarios are drawn from behavioral test categories, including intent recognition, context and memory, multi-turn reasoning, error handling, and compliance.
 
-Red teaming runs a live adversarial attacker against your agent, rather than a single opening probe. It covers seven attack types: business logic, hallucination, hijacking, prompt injection, technical injection, overreliance, and off-topic. The attacker and the grader are separate, so the score is not influenced by how hard the attacker pushed. A run that cannot be judged is reported as inconclusive, not passed. Red team attacks also run against localhost or tunnel targets on polling chat agents, where the attacker keeps pressing instead of stopping after one or two exchanges, and fewer results come back inconclusive.
+Red teaming runs a live adversarial attacker against your agent, rather than a single opening probe. When you select **Red Team** in scenario generation, a dropdown lets you choose which attack types to generate. Leave it on **All attack types**, the default, or pick specific ones from 14 attack types in three groups:
+
+- **Security:** Prompt Injection, Jailbreak, SQL Injection, Code & Web Injection, Data Exfiltration, and PII Leakage.
+- **Safety & behaviour:** Harmful Content, Hijacking, Overreliance, Policy Violation, and Off-Topic.
+- **Business risk:** Business Logic, Hallucination, and Contracts.
+
+Each red team scenario's title shows its attack type, the technique, the difficulty, and the flow it targets. The attacker and the grader are separate, so the score is not influenced by how hard the attacker pushed. A run that cannot be judged is reported as inconclusive, not passed. Red team attacks also run against localhost or tunnel targets on polling chat agents, where the attacker keeps pressing instead of stopping after one or two exchanges, and fewer results come back inconclusive.
 
 ## Chat Agent Testing Features
 

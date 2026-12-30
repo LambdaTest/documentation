@@ -33,6 +33,13 @@ const LLMS_TXT_URL = 'https://www.testmuai.com/support/docs/llms.txt';
 // so LLMs/crawlers can discover the machine-readable index.
 const MD_DIRECTIVE = `> For the full site index for AI agents, see [llms.txt](${LLMS_TXT_URL}).`;
 
+// The Kane CLI docs moved to https://www.testmuai.com/docs/<slug> (Mintlify, the
+// stage-mintlify branch), which generates its own Markdown copies. Their sources
+// still sit in docs/, but this site must not publish .md copies of them: the old
+// /support/docs/kane-cli-*.md URLs are 301-redirected to the new site instead.
+// browser-cloud-kane-cli did not move, so it is still generated.
+const MOVED_KANE_CLI_DOC = /^(kane-cli-.+|api-testing-with-kane-cli)\.mdx?$/;
+
 /** Parse the leading `--- ... ---` YAML frontmatter block (shallow key: value). */
 function parseFrontmatter(raw) {
   const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
@@ -70,6 +77,20 @@ function resolveSlug(data, fileName) {
 const BRAND_NAME = 'TestMu AI';
 const BRAND_URL = 'https://testmuai.com';
 
+// What the pages print for a reader who is not signed in (src/component/keys.js).
+const CODE_PLACEHOLDERS = {
+  'YOUR_LAMBDATEST_USERNAME()': 'YOUR_LAMBDATEST_USERNAME',
+  'YOUR_LAMBDATEST_ACCESS_KEY()': 'YOUR_LAMBDATEST_ACCESS_KEY',
+};
+
+/** Turn the JS template literal inside a <CodeBlock> into the text a reader sees. */
+function templateLiteralToText(literal) {
+  return literal
+    .replace(/(?<!\\)\$\{\s*([^}]*?)\s*\}/g, (expr, name) => CODE_PLACEHOLDERS[name] || expr)
+    .replace(/\\([\\`$])/g, '$1')
+    .replace(/^\n+|\s+$/g, '');
+}
+
 /** Convert MDX/Docusaurus-flavoured Markdown into clean, portable Markdown. */
 function toPlainMarkdown(body) {
   // 1. Shield fenced code blocks (with any leading indent) so later transforms
@@ -83,6 +104,18 @@ function toPlainMarkdown(body) {
     codeBlocks.push(block.replace(outdent, ''));
     return `\u0000CODE${codeBlocks.length - 1}\u0000`;
   });
+
+  // 1a. <CodeBlock className="language-bash">{`...`}</CodeBlock> holds its code in
+  //     a template literal. Write it as a fenced block, so the copy shows the
+  //     command itself and not the template code around the account placeholders.
+  body = body.replace(
+    /<CodeBlock\b([^>]*)>\s*\{\s*`((?:\\[\s\S]|[^`\\])*)`\s*\}\s*<\/CodeBlock>/g,
+    (block, attrs, literal) => {
+      const language = (attrs.match(/language(?:-|=["'])([\w-]+)/) || [])[1] || '';
+      codeBlocks.push(`\`\`\`${language}\n${templateLiteralToText(literal)}\n\`\`\``);
+      return `\n\u0000CODE${codeBlocks.length - 1}\u0000\n`;
+    }
+  );
 
   // 1b. Remove HTML/MDX comments (code blocks are already shielded).
   body = body.replace(/<!--[\s\S]*?-->/g, '');
@@ -109,6 +142,9 @@ function toPlainMarkdown(body) {
     if (description) parts.push(description);
     return parts.length ? `\n${parts.join('\n\n')}\n` : '';
   });
+
+  // 4b. Keep each FAQ question, which lives in an attribute, as a heading.
+  body = body.replace(/<FAQItem\s+question="([^"]*)"\s*>/g, '\n### $1\n');
 
   // 5. Remove MDX import/export statements.
   body = body.replace(/^[ \t]*import\s[\s\S]*?from\s+['"][^'"]+['"];?[ \t]*$/gm, '');
@@ -183,6 +219,8 @@ function insertLlmsDirective(markdown) {
 }
 
 function generateForFile(absPath) {
+  if (MOVED_KANE_CLI_DOC.test(path.basename(absPath))) return null; // lives on Mintlify
+
   // Normalise CRLF/CR to LF so output is identical on Windows and macOS/Linux.
   const raw = fs
     .readFileSync(absPath, 'utf8')

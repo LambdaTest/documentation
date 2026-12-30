@@ -2,7 +2,7 @@
 id: smartui-mismatch-thresholds
 title: Mismatch Thresholds for SmartUI Visual Regression Testing
 sidebar_label: Mismatch Thresholds
-description: Learn how to configure project-level, build-level, and screenshot-level mismatch thresholds for SmartUI Visual Regression testing to control comparison sensitivity.
+description: "Configure project-level, build-level and screenshot-level mismatch thresholds in SmartUI Visual Regression testing to control comparison sensitivity."
 keywords:
   - mismatch threshold
   - visual mismatch
@@ -36,7 +36,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/smartui-mismatch-thresholds/"
     },
     "headline": "Mismatch Thresholds for SmartUI Visual Regression Testing",
-    "description": "Learn how to configure project-level, build-level, and screenshot-level mismatch thresholds for SmartUI Visual Regression testing to control comparison sensitivity.",
+    "description": "Configure project-level, build-level and screenshot-level mismatch thresholds in SmartUI Visual Regression testing to control comparison sensitivity.",
     "url": "https://www.testmuai.com/support/docs/smartui-mismatch-thresholds/",
     "image": {
       "@type": "ImageObject",
@@ -133,6 +133,10 @@ When running visual regression tests, not every pixel-level difference is a real
 | **Rejection Threshold** | The minimum mismatch percentage at which a screenshot is **automatically rejected**. If the detected difference meets or exceeds this value, the screenshot is marked as failed. |
 
 Screenshots with a mismatch percentage **between** the approval and rejection thresholds will require **manual review** by an approver.
+
+### How the mismatch percentage is calculated
+
+The mismatch percentage is the number of changed pixels divided by the total number of pixels in the image, multiplied by 100. It is calculated after the project's ignore settings are applied: pixels skipped by Ignore Antialiasing, Smart Ignore or an ignore region do not count as changed, but they normally still count in the total.
 
 :::info Example
 If you set `approvalThreshold: 2` and `rejectionThreshold: 5`:

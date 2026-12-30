@@ -196,7 +196,7 @@ Pass any of the optional parameters below to control how <BrandName /> stores an
 
 | PARAMETER | EXAMPLE | DESCRIPTION |
 |-----------------|-------------|------------|
-| `custom_id` | `-F "custom_id="Proverbial_1.0"` | You do not have to remember the `app_URL` and only use the `custom_id` to run your automation on the same app. |
+| `custom_id` | `-F "custom_id=Proverbial_1.0"` | You do not have to remember the `app_URL` and only use the `custom_id` to run your automation on the same app. |
 | `storage` | `-F "storage=file"` <br/> DEFAULT: `url` | Used to change the way <BrandName /> stores the link. <br/> Used when we Upload using App URL |
 | `visibility` | `-F "visibility=team"` <br/> DEFAULT: `individual` | Used to change the visibility of the application being uploaded. Once the app is uploaded using the `team`, everyone in the organisation can use the same URL to run the tests. |
 
@@ -211,7 +211,7 @@ Upload a local app file with the `appFile` field for either a real or virtual de
 
 <div className="lambdatest__codeblock">
 <CodeBlock className="language-bash">
-{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "appFile=@"/Users/macuser/Downloads/Appname.apk"" -F "name="appname""`}
+{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "appFile=@/Users/macuser/Downloads/Appname.apk" -F "name=appname"`}
 </CodeBlock>
 </div>
 </TabItem>
@@ -221,7 +221,7 @@ Upload a local app file with the `appFile` field for either a real or virtual de
 
 <div className="lambdatest__codeblock">
 <CodeBlock className="language-bash">
-{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/virtualDevice" -F "appFile=@"/Users/macuser/Downloads/Appname.apk"" -F "name="appname""`}
+{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/virtualDevice" -F "appFile=@/Users/macuser/Downloads/Appname.apk" -F "name=appname"`}
 </CodeBlock>
 </div>
 </TabItem>
@@ -256,7 +256,7 @@ Upload a publicly hosted app with the `url` field for either a real or virtual d
 
 </Tabs>
 
-- Response of above cURL will be a **JSON** object containing the `App URL` of the format - ``lt://APP123456789123456789``
+- The response is a **JSON** object. The app URL is in the `app_url` field, in the format `lt://APP123456789123456789`.
 
 :::warning note
 The upload time of your application can range from a few seconds to a minute, depending on the size of your application. Therefore, do not interrupt the cURL command request until you receive the response.
@@ -274,7 +274,7 @@ If you set a `custom_id` when you upload an app, you can use it in your test in 
 </CodeBlock>
 </div>
 
-**Step 2: Read the app URL from the response.** The upload response is a **JSON** object. The app URL is returned in the `app_url` field, in the format `lt://APP123456789123456789`. {/* TODO(PM): confirm the exact name of the response field. */}
+**Step 2: Read the app URL from the response.** The upload response is a **JSON** object. The app URL is returned in the `app_url` field, in the format `lt://APP123456789123456789`.
 
 **Step 3: Use the `custom_id` in your test.** Set the `app` capability to your `custom_id` instead of the app URL.
 

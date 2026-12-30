@@ -101,7 +101,7 @@ curl --location 'https://test-manager-api.lambdatest.com/api/atm/v1/hyperexecute
 }'
 ```
 
-> **NOTE:** A test run with both web and app test cases runs as two jobs and sends two callbacks, one for each job. `callback_url` is not supported for sequential test runs.
+> **NOTE:** `callback_url` is not supported for sequential test runs.
 
 ## Callback Request Body
 

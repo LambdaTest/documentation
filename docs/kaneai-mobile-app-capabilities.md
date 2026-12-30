@@ -82,7 +82,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 
 ## Introduction
 
-KaneAI's mobile app authoring support various advanced capabilities for authoring mobile app tests. Users can navigate to advanced settings to enable options such as disabling screenshot block, enabling biometric authentication, image injection, and video injection for creating tests within KaneAI.
+In **KaneAI Agent**, select **Quick author**. Under **App test**, select **Real Device**. Select **Android**, then open **Advanced Settings** to find **Disable Screenshot Block**, **Biometric Authentication**, **Image Injection** and **Video Injection**.
 
 <img loading="lazy" src={require('../assets/images/kane-ai/mobile-app-features/image1.jpg').default} alt="Image" className="doc_img img_center"/>
 

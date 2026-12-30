@@ -190,9 +190,9 @@ Project linking is only added for manual tests in test cases. Hence, modules lin
 ## Importing Modules into Test Cases
 ***
  
-To incorporate existing modules into your test steps, simply click on the Modules Icon. 
+In **Test Summary**, open **Test steps**. If the manual test case has no steps, select **Insert a module**. For an existing step list, use the module icon.
 
-<img loading="lazy" src={require('../assets/images/mobile-app-testing/module_button.png').default} alt="import-module" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/test-manager/test-factory/tm-insert.png').default} alt="Insert a module in a manual test case with no steps" className="doc_img"/>
 
 From there, you'll be able to select and import the specific module you need.
 
