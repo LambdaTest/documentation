@@ -87,7 +87,7 @@ Creating projects within Test Manager is the foundational step in organizing and
 2. Select **Create project**.
 3. Under **Project type**, choose **Standard** for managing test cases and runs or **Agentic** for generating use cases from sources.
 
-   <img loading="lazy" src={require('../assets/images/test-manager/ai-test-factory/project.jpg').default} alt="Create project drawer with Standard and Agentic project types" className="doc_img"/>
+   <img loading="lazy" src={require('../assets/images/test-manager/ai-test-factory/project.webp').default} alt="Projects page with the Create Project drawer open, Standard selected above Agentic, and fields for the project name, description and tags" className="doc_img"/>
 
 4. Enter a **Project name**.
 5. Add a **Description** and **Tags** to help your team find the project.
