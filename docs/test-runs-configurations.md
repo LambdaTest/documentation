@@ -95,10 +95,10 @@ Navigate to configurations using either method:
 
 | Access Method | Steps |
 |---------------|-------|
-| **Sidebar** | Click **Configurations** under Test Manager in the left menu |
-| **Test Runs** | Click **Manage Configurations** link within any test run |
+| **Sidebar** | In the AI Test Factory sidebar, select **Library**. Under **Setup**, select **Configurations**. |
+| **Test runs** | Click **Manage Configurations** link within any test run |
 
-<img loading="lazy" src={require('../assets/images/kane-ai/features/test-manager-configurations/configurations-left-navigation.webp').default} alt="Test Manager left navigation expanded with Configurations selected" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/test-manager/ai-test-factory/config.jpg').default} alt="Configurations selected under Setup in Library" className="doc_img"/>
 
 ---
 
@@ -115,7 +115,7 @@ The central dashboard displays all your configurations with the following featur
 | **Usage Count** | See how many test runs use each configuration |
 | **Actions Menu** | Access Edit and Delete options via the ⋮ menu |
 
-<img loading="lazy" src={require('../assets/images/kane-ai/features/test-manager-configurations/configurations-dashboard.webp').default} alt="Configurations page with the search bar, the Create a Configuration button, the OS, Browsers and Resolution filters, and each configuration with its usage count" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/test-factory/configlist.jpg').default} alt="Configurations in Library with search, filters and Create a Configuration" className="doc_img"/>
 
 ---
 
@@ -125,13 +125,13 @@ You can create configurations from the central Configurations page or directly w
 
 ### Steps to Create
 
-1. Click **Create a Configuration** button. The **Create configuration** panel opens on the right
-2. Toggle the **KaneAI** switch based on your test run type: set it to **ON** for KaneAI-generated test runs, or **OFF** for Non-KaneAI test runs.
+1. Select **Create a Configuration** to open the **Create configuration** dialog.
+2. Turn **KaneAI configuration** on for KaneAI-generated runs or off for non-KaneAI runs.
 3. Select your platform (Desktop, Real Device, or Virtual Mobile)
 4. Fill in the required configuration fields
-5. Click **Create configuration**
+5. Select **Create Configuration**.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/features/test-manager-configurations/create-configuration-desktop-panel.webp').default} alt="Configurations page with the Create configuration side panel open, showing the Desktop, Real device and Virtual mobile tabs, the Configuration name field and the KaneAI configuration toggle" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/test-factory/configdesk.jpg').default} alt="Create configuration dialog with KaneAI configuration on and Desktop selected" className="doc_img"/>
 
 ### KaneAI Toggle
 
@@ -165,7 +165,7 @@ Configure browser-based testing on desktop environments.
 | Browser Version | Specific browser version |
 | Resolution | Screen resolution for testing |
 
-The **Create configuration** panel opens on the **Desktop** tab, shown in [Steps to Create](#steps-to-create).
+The **Create configuration** dialog opens on the **Desktop** tab, shown in [Steps to Create](#steps-to-create).
 
 ---
 
@@ -272,7 +272,7 @@ Configure testing on emulators and simulators for both Native App and Mobile Bro
 | OS Version | Operating system version |
 | URL *(Optional)* | Default URL to open |
 
-<img loading="lazy" src={require('../assets/images/kane-ai/features/test-manager-configurations/create-configuration-virtual-mobile-browser.webp').default} alt="Create configuration panel on the Virtual mobile tab with Mobile browser selected, showing Operating system, Browser, Manufacturer, Device, OS version and an optional URL" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/test-factory/configvirtual.jpg').default} alt="Virtual Mobile tab with Web Browser selected and the Select OS menu" className="doc_img"/>
 
 ---
 

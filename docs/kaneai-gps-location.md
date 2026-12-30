@@ -117,11 +117,11 @@ You can also set or update the GPS location while an authoring session is alread
 
 **Step 1:** Inside an active authoring session, type `/` in the action input field to open the slash command menu. Select **Set GPS Location**.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/features/gps/slash-command-gps.png').default} alt="slash-command-gps" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/new-experience/app-gps.jpg').default} alt="Set GPS Location in the Android authoring menu" className="doc_img"/>
 
 **Step 2:** In the **Select GPS Location** modal, search for a location by name or enter latitude and longitude coordinates directly. The map preview updates to reflect the selected position.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/features/gps/gps-selection-modal.png').default} alt="gps-selection-modal" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/new-experience/gps.jpg').default} alt="Select GPS Location with the field for a place name or coordinates" className="doc_img"/>
 
 **Step 3:** Click **Confirm Location** to apply the new GPS coordinates. A success notification confirms the update, and the new coordinates are recorded as a step in your test.
 

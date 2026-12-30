@@ -124,7 +124,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
           "@type": "HowToStep",
           "position": 2,
           "name": "Step 2: Import the Module",
-          "text": "Type a slash (/) to invoke the command menu and select Add Module. Browse the list of available modules and select the one you need. Modules that contain If-Else blocks or While Loops can be imported only into KaneAI test cases, not into manual test cases in Test Manager. This applies to the Classic experience. Modules that use variables, parameters, or secrets can be imported into both. See Importing Modules into Test Cases.",
+          "text": "Type a slash (/) to invoke the command menu and select Add Module. Use Search module or filter by Tags or Created by, then select the module you need. Modules that contain If-Else blocks or While Loops can be imported only into KaneAI test cases, not into manual test cases in Test Manager. This applies to the Classic experience. Modules that use variables, parameters, or secrets can be imported into both. See Importing Modules into Test Cases.",
           "url": "https://www.testmuai.com/support/docs/kane-ai-modules/#step-2-import-the-module"
         },
         {
@@ -145,11 +145,11 @@ Modules support **variables**, **parameters**, and **secrets**, so you can pass 
 
 ## Module Listing Page
 
-The **Modules** section shows all available modules in your project. From here you can:
+In the AI Test Factory sidebar, select **Library**. Under **Steps**, select **Modules**. From here you can:
 
 - Browse existing modules and see how many test cases each module is linked to
 - Click on any module to view its details, version history, and linked test cases
-- Create a new module
+- Select **Create a Module** to enter a **Module name**, a **Test Step** and an **Expected outcome**.
 
 <img loading="lazy" src={require('../assets/images/kane-ai/knowledge-base/modules-versioning/image2.png').default} alt="modules-listing" className="doc_img img_center"/>
 
@@ -208,13 +208,13 @@ Create a new test or open an existing one in the KaneAI web agent.
 
 Type a **slash (/)** to invoke the command menu and select **Add Module**.
 
-Browse the list of available modules and select the one you need.
+Use **Search module** or filter by **Tags** or **Created by**, then select the module you need.
 
 :::note
 Modules that contain If-Else blocks or While Loops can be imported only into KaneAI test cases, not into manual test cases in Test Manager. This applies to the Classic experience. Modules that use variables, parameters, or secrets can be imported into both. See [Importing Modules into Test Cases](/support/docs/create-modules/#importing-modules-into-test-cases).
 :::
 
-<img loading="lazy" src={require('../assets/images/kane-ai/features/modules/6.png').default} alt="import-module" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/new-experience/module.jpg').default} alt="Add Module drawer with Search module, Tags and Created by filters" className="doc_img"/>
 
 ### Step 3: Execute
 
@@ -317,7 +317,7 @@ Modules authored in a KaneAI session also show an **Author Module to Update Test
 
 You can delete modules that are no longer needed from the module listing page.
 
-1. Navigate to the **Modules** section.
+1. In **Library**, select **Modules**.
 2. Locate the module you want to delete.
 3. Click the meatball menu (**...**) icon on the module card.
 4. Select **Delete**.

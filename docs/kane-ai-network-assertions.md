@@ -88,13 +88,13 @@ This is useful when you need to ensure that API calls, response codes, payloads,
 
 <img loading="lazy" src={require('../assets/images/kane-ai/features/network-assertions/capture-network-logs.png').default} alt="Image" className="doc_img img_center"/>
 
-- All network calls are automatically recorded in the background as you navigate through your application. You can see the Network calls made so far through the **Assert Network Logs** option available in the " / " commands.
+- As you navigate, KaneAI records network calls in the background. Type `/` in the step input and select **Assert network logs**.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/features/network-assertions/hit-network-req.png').default} alt="Image" className="doc_img img_center"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/new-experience/net-menu.jpg').default} alt="Assert network logs in the desktop authoring menu" className="doc_img"/>
 
-- Here you will find all the Network requests made in this session so far and **having the Json data format**, you can filter the requests on basis of **Status Code** or **HTTP Methods**:
+- In **Add assertion on Network Logs**, search for a request with a JSON response. Filter by **Method** or **Status** to narrow the list.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/features/network-assertions/network-logs.png').default} alt="Image" className="doc_img img_center"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/new-experience/network.jpg').default} alt="Network assertion drawer with Search, Method and Status filters" className="doc_img"/>
 
 :::note Latest call used for assertions
 If the same API is called multiple times, KaneAI uses only the **latest matching call** available when the assertion step runs. This applies even if you selected an earlier call in the network logs; selecting that entry does not make the assertion validate the earlier call.
