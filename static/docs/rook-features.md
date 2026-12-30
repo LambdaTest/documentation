@@ -13,7 +13,7 @@ Rook combines a guided terminal interface with a scriptable CLI. Both surfaces r
 | Grounded feature extraction | Records behavior, tools, inputs, outputs, data constraints, approval gates, and source evidence as readable files | /explore |
 | Scenario generation | Produces functional and adversarial scenarios across explicit classes and categories; non-functional scenarios are coming soon | /generate, /scenarios |
 | Prompt-based profile generation | Accepts a cURL command, command line, Postman export, file, URL, or plain-language description; writes hook scripts; runs them; and corrects them from the observed reply | /profile add, /profile fix |
-| Script-based invocation hooks | Runs custom scripts at prepare, open, execute, close, and collect so transport, authentication, sessions, and evidence remain independently configurable | /profile, /env |
+| Script-based invocation hooks | Runs custom scripts at prepare, open, execute, close, collect, and (since 0.2.4) revoke so transport, authentication, sessions, and evidence remain independently configurable | /profile, /env |
 | Phased live runs | Selects scenarios with filters or free-text guidance, shows the plan, supports concurrency, partial lifecycle execution, local runs, continuation, resume, and optional RCA | /run, /run --phases |
 | Evidence-backed verdicts | Stores per-criterion decisions, exchanges, observed effects, artifacts, and explicit verification gaps | /report, /ui |
 | Local-first versioning | Keeps discovery and generated content on disk until an explicit atomic sync; detects ahead, behind, and diverged trees | /sync, /status |
@@ -21,7 +21,7 @@ Rook combines a guided terminal interface with a scriptable CLI. Both surfaces r
 | MCP configuration and trust | Resolves local, project, user, and discovered MCP definitions with explicit approval for project-controlled commands | /mcp |
 | Human and CI operation | Prompts in attended terminals and refuses or uses explicit launch-scoped grants when nobody can answer | --allow, --json, --verbose |
 | Hosted and offline review | Opens synchronized results in the hosted app or serves the current workspace from disk without an account or network | /ui, /ui --local |
-| Security scan of the project's files | Checks agent settings, MCP servers, hooks, skills, instructions, and code without running them; can fail a build; writes attacks that test what it found (since 0.3.0). See [Security Scan](/support/docs/rook-scan/) | /scan, /generate --from-scan |
+| Security scan of the project's files | Checks agent settings, MCP servers, hooks, skills, instructions, and code without running them; can fail a build; writes attacks that test what it found (since 0.3.0). See [Rook Scan](/support/docs/rook-scan/) | /scan, /generate --from-scan |
 
 ## Prompt-Based Profile Generation
 
@@ -45,9 +45,10 @@ Rook owns a fixed lifecycle while each profile supplies the scripts that reach t
 
 | Phase | When it runs | Typical use |
 |---|---|---|
-| prepare | Once per run | Authenticate, seed fixtures, or warm a cache. |
+| prepare | Once per run; since 0.3.0, also before a check that the profile works | Authenticate, seed fixtures, or warm a cache. |
 | open | Before each scenario | Create a session or reset scenario state. |
 | execute | Once per turn | Send the goal and return agent_reply. Required. |
+| revoke | Once, between turns, in an access revocation attack only (since 0.2.4) | Revoke the throwaway credential that open reported. |
 | close | After each scenario | End a session or release a resource. |
 | collect | After close | Fetch traces, calls, logs, usage, or delayed evidence. |
 | judge | After evidence is available | Rook evaluates the recorded response and evidence. |

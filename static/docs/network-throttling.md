@@ -11,16 +11,14 @@
 
 # How to Simulate Network Conditions in Selenium on TestMu AI
 
-Test your website's functionality on low latency networks (2G/3G/LTE) or offline conditions. These networks have variable upload and download speeds that can alter how your website performs on different browsers.
-
-To validate your website on such network profiles, simulate these network conditions using capabilities. If you want the test suite to start with the default network, use the preset capabilities. The device will have unobstructed internet connectivity.
+To see how your site behaves on a slow network or with no network, set the `networkThrottling` capability to a preset such as `Regular 3G` or `Offline` before the test starts. You can also change the speed during the test with the JavaScript Executor.
 
 | KEY | VALUES |CAPABILITY |
 |-----|--------|-----------|
 | networkThrottling | Regular 4G, Regular 3G, Regular 2G, Good 3G, Good 2G, Offline, Reset, GPRS, DSL | Based on the user-provided input, this capability starts the test suite with the specified default network. For example, if the user selects **Regular 4G**, the capability looks like this: |
 
 ```java
-capabilities.setCapability("networkThrottling", "Regular 4G");
+ltOptions.put("networkThrottling", "Regular 4G"); // inside LT:Options
 ```
 
 ## List of Network Profiles
@@ -56,11 +54,11 @@ Map<String, Object> throttleParams = Map.of(
 driver.executeScript("lambda-throttle-network", throttleParams);
 
 ```
-TestMu AI allows you to select a network profile before running automation tests. This lets you conduct functional tests on low/high latency networks and offline. Use the networkProfile capability as shown below to simulate the network conditions.
+TestMu AI allows you to select a network profile before running automation tests. This lets you conduct functional tests on low/high latency networks and offline. Set the `networkThrottling` capability to do this. To change the network while the test runs, call `lambda-throttle-network` with a profile name or your own values.
 
 | JAVASCRIPT EXECUTOR COMMAND | REQUEST PARAMETERS | EXAMPLE |
 | ----------------------- | ------------------------------------------ | -------------------- |
-| networkProfile | condition: a string or object representing browser network conditions | driver.execute_script("networkProfile", &lbrace;"condition": &lbrace;"download": 500,"upload": 100,"latency": 30&rbrace;&rbrace;) |
+| lambda-throttle-network | A profile name from the table above, or an object with `download`, `upload` and `latency` | driver.execute_script("lambda-throttle-network", &lbrace;"download": 500, "upload": 100, "latency": 30&rbrace;) |
 
 ## Configuring Network Throttling in Test Automation
 
@@ -71,11 +69,12 @@ To configure network throttling in automation, use the [TestMu AI TestNG GitHub 
 ### Configuring Capabilities for Pre-Defined Network Settings
 
 ```java
-DesiredCapabilities caps = new DesiredCapabilities();
-caps.setCapability("browserName", "Chrome");
-caps.setCapability("build", "Demo-TestNG");
-caps.setCapability("name", "TestNG-Todo-Script-1");
-caps.setCapability("networkThrottling", "Regular 4G");  //Set Network Speed to Regular 4G
+ChromeOptions browserOptions = new ChromeOptions();
+HashMap<String, Object> ltOptions = new HashMap<>();
+ltOptions.put("build", "Demo-TestNG");
+ltOptions.put("name", "TestNG-Todo-Script-1");
+ltOptions.put("networkThrottling", "Regular 4G");  //Set Network Speed to Regular 4G
+browserOptions.setCapability("LT:Options", ltOptions);
 ```
 
 The following TestNG code validates your TestMu AI credentials for authentication. The code selects basic capabilities such as OS, browser, browser version, and network.
@@ -91,7 +90,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 import org.openqa.selenium.By;
-import org.openqa.selenium.remote.DesiredCapabilities;
+import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.remote.RemoteWebDriver;
 import org.testng.Assert;
 import org.testng.annotations.AfterSuite;
@@ -109,13 +108,14 @@ String username = System.getenv("LT_USERNAME");
 String authkey = System.getenv("LT_ACCESS_KEY");
 String hub = "@hub.lambdatest.com/wd/hub";
 
-DesiredCapabilities caps = new DesiredCapabilities();
-caps.setCapability("browserName", "Chrome");
-caps.setCapability("build", "Demo-TestNG");
-caps.setCapability("name", "TestNG-Todo-Script-1");
-caps.setCapability("networkThrottling", true);  //To enable network throttling
+ChromeOptions browserOptions = new ChromeOptions();
+HashMap<String, Object> ltOptions = new HashMap<>();
+ltOptions.put("build", "Demo-TestNG");
+ltOptions.put("name", "TestNG-Todo-Script-1");
+ltOptions.put("networkThrottling", true);  //To enable network throttling
+browserOptions.setCapability("LT:Options", ltOptions);
 
-driver = new RemoteWebDriver(new URL("https://" + username + ":" + authkey + hub), caps);
+driver = new RemoteWebDriver(new URL("https://" + username + ":" + authkey + hub), browserOptions);
 
 // Custom network throttling using executeScript
 Map<String, Object> throttleParams = new HashMap<>();
@@ -191,7 +191,7 @@ driver.findElement(By.name("todo-9")).click();
 Thread.sleep(300);
 // Let's also assert that the todo we added is present in the list.
 
-spanText = driver.findElementByXPath("/html/body/div/div/div/ul/li[9]/span").getText();
+spanText = driver.findElement(By.xpath("/html/body/div/div/div/ul/li[9]/span")).getText();
 Assert.assertEquals("Get Taste of Lambda and Stick to It", spanText);
 Status="passed";
 Thread.sleep(150);

@@ -104,4 +104,6 @@ For Appium tests, add it to `lt:options`:
 }
 ```
 
+Set `resignApp` to `false` to keep entitlements that re-signing removes, such as Associated Domains (universal links). With re-signing on, Associated Domains isn't supported.
+
 >If you still have any questions for us, please feel free to let us know via our **24X7 Chat Portal** or mail us at [support@testmuai.com](mailto:support@testmuai.com).

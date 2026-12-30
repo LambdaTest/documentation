@@ -4,8 +4,6 @@
 
 TestMu AI allows you to upload applications either from your local system or directly from a public URL for testing on real Android and iOS devices. This ensures that your apps perform optimally across diverse user environments.
 
-Let's dive in to learn how to upload apps to the Real Device Cloud.
-
 ## Supported Files and Sizes
 
 Upload the .apk, .aab files of your app from your system or from a public URL and ensure the size of the files is not more than 1 GB.

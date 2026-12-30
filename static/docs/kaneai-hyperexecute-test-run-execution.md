@@ -23,6 +23,8 @@ This documentation outlines the steps to create a test run for KaneAI generated 
     - **Tags :** Any label to differentiate your test run.
     - **Type :** Choose KaneAI Generated Test Cases.
 
+To skip Step 3, select KaneAI test cases in the **Test Cases** tab and click **Create Test Run** there. The test run opens with them already added. See [Create a Test Run From the Test Case List](/support/docs/test-run-creation-and-management/#create-a-test-run-from-the-test-case-list).
+
 ### Step 3: Select and Add Test Cases
 - Click Next to view available test cases.
 - Select the required test cases for the run.
@@ -115,13 +117,9 @@ When both conditions are met, the saved run shows a note confirming that an Evid
 
 ### Runs with desktop and mobile tests
 
-A run that includes both desktop and mobile app instances produces **two Evidence Reports**: one for desktop and one for mobile. The run's **Overview** page shows both, so you can see how each platform did before opening either report.
+A run that includes both desktop and mobile app instances produces **one Evidence Report** for the whole run. Its **Test Instances** tab lists every instance in the run, desktop and mobile. See [Evidence Reporting](/support/docs/kaneai-test-run-instance-view/#evidence-reporting) for what the report contains.
 
-- The header shows the combined pass rate, duration and number of issues across both reports.
-- Each report card shows the platform, the OS and resolution, the status, how many tests passed, and the time taken. Click **Open report** to view it.
-- **Needs your attention** lists the failing tests from either report. Click **View failure** to go straight to that test.
-
-Inside a report, the **Desktop** or **Mobile** selector next to the breadcrumb switches between the two reports. Each report has its own **Report**, **Test Instances**, **Issues** and **Coverage** tabs.
+On HyperExecute, the desktop and mobile tests appear as tasks of the same job.
 
 If the run contains a Classic test case, or any instance is not on Chrome desktop or a mobile app, the saved run flags which instances are blocking Evidence Reporting and the run produces the Classic report. Adjust the test cases or the configurations, then reopen the panel.
 
@@ -164,7 +162,7 @@ The **Applies to** column shows which test types each setting reaches.
 | **Tunnel** | All tests | Add the tunnel name if you want to run using TestMu AI Tunnel for private applications. Either tunnel, dedicated proxy, or geolocation can be used in a single execution. See [Tunnel Support](/support/docs/kane-ai-geolocation-tunnel-proxy/#tunnel-support) for details. |
 | **Dedicated Proxy** | All tests | Add the region of the dedicated proxy such as _us_ or _eu_. Either tunnel, dedicated proxy, or geolocation can be used in a single execution. |
 | **Geolocation** | All tests | Set the geolocation from which you want to run your tests. See the list of supported geolocations [here](/support/docs/selenium-geolocation-capabilities/). Either tunnel, dedicated proxy, or geolocation can be used in a single execution. |
-| **Mobile App Override** | Mobile app | Pick an app to override the default app in the test instance configuration. One picker appears for each OS of the app tests in the run (Android, iOS). |
+| **Mobile App Override** | Mobile app | Pick an app to override the default app in the test instance configuration. One picker appears for each OS of the app tests in the run (Android, iOS). Select an uploaded app, click **Upload** to add one, or click **Firebase** to pick a release from Firebase App Distribution. |
 | **Console Logs** | Desktop browser | Record browser console output, including errors and warnings. Options: `false`, `error`, `warn`, `info`, `true`. |
 | **Network Logs** | All tests | Capture the network requests made during the test. |
 | **Network Full HAR** | Desktop browser | Capture complete request and response bodies in HAR format. |
@@ -180,6 +178,10 @@ The **Applies to** column shows which test types each setting reaches.
 | **Accessibility Testing** | Desktop browser | Run accessibility checks (WCAG 2.1 AA). Turn on Accessibility Testing first to choose the WCAG version, Best Practices and Needs Review. Chrome and Edge only. May slow down execution time. |
 | **Reports** | All tests | Generate an HTML or Extent report for the run. Only one can be active at a time. Reports are accessible from the HyperExecute Job page after execution. See [below](#reports). |
 | **Email Addresses** | All tests | Send the report to up to 10 email addresses after execution. Available once a report is turned on. |
+
+To override the app with a Firebase release, open the **Select App** picker under **Mobile App Override** and click **Firebase**.
+
+In **Install from Firebase**, select the project, expand the app, and select a release. To fetch the latest release, click the sync icon on the release row.
 
 Test case failure retries are supported only for code exported from **May 10, 2026 onwards**. For previously exported code, retries are triggered only on test runner command failure. To use this capability, regenerate the code export for your test cases in Test Manager.
 

@@ -213,3 +213,4 @@ The URL of the dashboard preserves the test it was opened against, and which of 
 - [App Profiling Comparison](/support/docs/insights-app-profiling-comparison/) — compare individual test sessions run by run against a baseline.
 - [App Performance Analytics](/support/docs/appium-app-performance-analytics/) — how to enable App Profiling on Appium tests and review per-session metrics.
 - [Analytics Overview](/support/docs/analytics-overview/) — the broader Insights module.
+- [Manual App Profiling](/support/docs/manual-app-profiling/): record CPU, memory, FPS and battery during a live session on a real device.

@@ -177,3 +177,4 @@ npx smartui upload <directoryName>  --buildName "Sample Build Name"
 - [Baseline Management](/support/docs/smartui-baseline-management)
 - [Running Your First Project](/support/docs/smartui-running-your-first-project)
 - [SmartUI API Documentation](https://www.testmuai.com/support/api-doc/)
+- [Upload Roborazzi screenshots to SmartUI](https://www.testmuai.com/blog/roborazzi/)

@@ -36,7 +36,7 @@ This document will help you understand all the modifiers/arguments used with Tes
 |              | --proxy-user    | Specifies the Tunnel Proxy Port username                                                                                                            | String  |
 |            | --pacfile        |  Path of a PAC file.  | String  |
 | -s           | --shared-tunnel | Sharing Tunnel Among Team Members                                                                                                                   | N/A     |
-|              | --sshConnType   | Specify type of ssh connection (over_22, over_443, over_ws).To use –sshConnType, specify ––mode ssh flag first.                                     | String  |
+|              | --sshConnType   | Specify type of ssh connection (over_22, over_443, over_ws).To use `--sshConnType`, pass `--mode ssh` first.                                     | String  |
 | N/A | --maxSSHConnections | Increase the SSH Connection from Tunnel Client to Tunnel Server. Maximum allow is 30 | N/A |
 | -n           | --tunnelName    | Specifies the custom TestMu AI Tunnel name to be used.                                                                                             | String  |
 | -u           | --user          | TestMu AI Username.                                                                                                                                | String  |

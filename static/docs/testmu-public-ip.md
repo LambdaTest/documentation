@@ -22,9 +22,19 @@ console warning (see VALID_VALUE in copy-ips.js) — extend it before adding IPv
 
 **Note:** The IP addresses listed below are static Public IPs. If your application or network is protected by IP-based firewall rules, you can whitelist the relevant TestMu AI IP ranges to allow TestMu AI cloud devices to access your environment.
 
-These are the list of the IP ranges that you need to whitelist with respect to the specific TestMu AI products.
+Pick the list that matches what you want to allow:
 
-Whitelist these Firewall IPs to allow TestMu AI cloud infrastructure to access your firewall-protected application or environment. Configure them as **inbound** allow rules.
+- **Let TestMu AI browsers and devices open your protected site or app:** [IP ranges by product](#ip-ranges-by-product) (inbound).
+- **Let KaneAI open your protected app:** [KaneAI IPs](#kaneai-ips) (inbound).
+- **Let TestMu AI integration tools reach an app behind your firewall:** [Integration Tools IPs](#integration-tools-ips) (inbound).
+- **Let the tunnel client connect from your network:** [Tunnel IPs](#tunnel-ips) (outbound).
+- **Fix slow or blocked video in live sessions:** [Stun Servers](#stun-server-ips) and [Guacamole Servers](#guacamole-servers-ips) (outbound).
+- **Use DevTools and device controls in live sessions:** [WebSocket Connections](#websocket-connections-ips) (outbound).
+- **Get live session and test updates:** [SSE Connections](#sse-connections-ips) (outbound).
+
+## IP ranges by product {#ip-ranges-by-product}
+
+Whitelist these IP ranges to allow the TestMu AI cloud to access your firewall-protected application or environment. Configure them as **inbound** allow rules.
 
 | Subnet Range | Desktop & Emulators &Simulators - Automation | Desktop & Emulators &Simulators (Real Time) | Real Device(Manual & Automation) |
 |--------------|----------------------------------------------|------------------------------------------|----------------------------------------|
@@ -119,7 +129,7 @@ Instead of adding each hostname individually, you can whitelist the wildcard dom
 
 ## Guacamole Servers {#guacamole-servers-ips}
 
-Whitelist these IP addresses for browser-based remote access sessions falls back to a Guacamole session. Configure them as **outbound** allow rules.
+Whitelist these IP addresses for live sessions that fall back to Guacamole, the slower protocol used when WebRTC is not available. Configure them as **outbound** allow rules.
 
 | IP Address |
 |------------|
@@ -157,7 +167,7 @@ Whitelist these domains to allow Server-Sent Events (SSE) streaming, which deliv
 
 Instead of adding each hostname individually, you can whitelist the wildcard domain **`*.lambdatest.com`** to allow all of them at once.
 
-- If you prefer not to whitelist the product-specific public IP ranges listed below, consider using a **Dedicated Proxy**.
+- If you prefer not to whitelist the product-specific public IP ranges listed above, consider using a **Dedicated Proxy**.
 
 - It provides a unique static IP exclusively for your organization, making firewall management, auditing, and access control simpler. This is especially useful for organizations with strict security or compliance requirements that want to whitelist a single dedicated IP instead of multiple product-specific IP ranges.
 

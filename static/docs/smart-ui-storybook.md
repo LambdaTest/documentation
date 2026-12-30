@@ -2,6 +2,76 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
+Ex: `\"chrome\", \"firefox\", \"safari\", \"edge\", etc..` | Mandatory |\n| viewports    | You can add all the supported browser viewpoints here to run your tests for SmartUI  Ex: `[1920, 1080],[width, height] etc..`  | Mandatory |\n| waitForTimeout | You can add wait time for the page to load DOM of your StoryBook components. This can be added globally to your configuration and to individual stories as well.  Ex: `3000`                                      | Optional  |\n| include        | Add the stories which should only be included in SmartUI tests  Ex: `\"/dashboard/\",\"/features/\"`                              | Optional  |\n| exclude        | Don't compare the stories which should be excluded in SmartUI tests  Ex: `\"/login/\",\"/marketing/\"`                            | Optional  |\n| globals        | Storybook globals, such as a theme, locale or background, for every story. A list captures every story once per entry. Needs CLI version `1.5.0` or later. | Optional |\n| backgroundTheme | Storybook background color behind the story: `\"light\"` or `\"dark\"`. It does not change your components' theme.  Ex: `\"light\"` | Optional (default: `\"light\"`) |\n| useGlobals     | Older key: captures every story on Storybook's `light` background. Not needed for `globals`.  Ex: `true` | Optional (default: `false`) |\n\n:::note\nSmartUI Storybook testing now supports `Edge` browser.\n:::\n\n:::caution Please Note\nThe `waitForTimeout` is an optional configuration. This is available for the versions above `1.1.7` of the NPM CLI.\n\nIf you are using any `async` components in your StoryBook, then you can add the wait time for the page to load the DOM of your StoryBook components.\n\nThis will help you to avoid any false-positive results for your tests. You can add the wait time in milliseconds. This might increase the execution time of your tests.\n\n:::\n\n:::info\n\nFor capturing the stories in **full page** without limiting the height to the viewport then in the `viewports` array, you can change the following configuration:\n\n```json\n\"viewports\": [\n  [1920],  // Only mention the width of the viewport\n  [1440]\n]"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Custom Viewport Configuration",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "JSON",
+        "text": "{\n...\n...\n\"customViewports\": [\n      {\n        \"stories\": [\n          \"\"\n        ],\n      {\n        \"styles\": {\n            \"width\": 322,\n            \"height\": 321\n          },\n        \"exclude\": [ // Example: Excluding stories for a specific viewport\n          \"/directory1\",\n          \"/directory2/subdirectory1\",\n          \"/directory2/subdirectory2\",\n          \"/directory3/subdirectory3/item1\",\n        ]\n      },\n      },\n      {\n        \"stories\": [\n          \"\"\n        ],\n        \"styles\": {\n          \"width\": 834, //Tablet view\n          \"height\": 1112\n        },\n        \"waitForTimeout\": 4000 //Story-level waitForTimeout (Applied to all the combinations of the mentioned stories)\n      }\n      {\n        \"stories\": [\n          \"\"\n        ],\n        \"waitForTimeout\": 3000 //Story-level waitForTimeout (Applied to all the combinations of the mentioned stories)\n        }\n      }\n      // Additional custom viewport configurations can be added here\n]\n...\n...\n}"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Step 5: Execute the Tests on SmartUI Cloud using CLI",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Shell",
+        "text": "npm run storybook                                                 // Starts your local StoryBook server\nsmartui storybook http://localhost:6006 --config .smartui.json    // Captures all the stories running on local server"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Step 5: Execute the Tests on SmartUI Cloud using CLI",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Shell",
+        "text": "npm run build-storybook                                           // Creates a Static Build Folder of StoryBook Stories\nsmartui storybook ./storybook-static --config .smartui.json       // Captures all the stories added in the static build folder"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Step 5: Execute the Tests on SmartUI Cloud using CLI",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Shell",
+        "text": "smartui storybook https:// --config .smartui.json    // Captures all the stories running on local server"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Code sample 16",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "YAML",
+        "text": "steps:\n  - name: Running SmartUI StoryBook Tests\n    run: |\n      npm i\n      npm install @lambdatest/smartui-storybook -g\n      npm run build-storybook\n      smartui storybook ./storybook-static --config .smartui.json"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Code sample 17",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "YAML",
+        "text": "steps:\n  - name: Running SmartUI StoryBook Tests\n    run: |\n      npm i\n      npm install @lambdatest/smartui-storybook -g\n      smartui storybook https:// --config .smartui.json"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Troubleshooting",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "Shell",
+        "text": "   cat .smartui.json | python -m json.tool"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Solutions",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "JSON",
+        "text": "   {\n     \"storybook\": {\n       \"waitForTimeout\": 3000  // Increase if play functions need more time\n     }\n   }"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Solutions",
+        "codeSampleType": "code snippet",
+        "programmingLanguage": "JSON",
+        "text": "{\n  \"storybook\": {\n    \"globals\": { \"theme\": \"dark\" }\n  }\n}"
+      }
+    ],
+    "dateModified": "2026-09-09T19:10:37+05:30"
+  }) }}
+/>
+
 Using the TestMu AI platform, perform regression testing in just one click and find Visual UI Regression bugs easily with the help of Smart Testing. This documentation will act as your step-by-step guide in performing successful Visual Regression tests.
 
 ## Prerequisites for running SmartUI with StoryBook
@@ -93,47 +163,15 @@ await expect(button).toHaveTextContent('Clicked!');
 
 #### Storybook Globals (Themes) Configuration
 
-SmartUI supports Storybook's global decorators and parameters, including theme switching. You can configure themes in your `.smartui.json` file.
+From CLI version `1.5.0`, the `globals` key sets Storybook globals, such as your theme, locale or background, for every story. A list of globals captures every story once per entry, so several themes are captured in one build, each with its own screenshot names and baselines.
 
-**Configuration Example:**
+Define the global in your Storybook, for example a theme switcher in `.storybook/preview.js`:
 
-```json title=".smartui.json"
-{
-"storybook": {
-"browsers": ["chrome", "firefox", "safari", "edge"],
-"viewports": [[1920, 1080]],
-"backgroundTheme": "light",  // Options: "light", "dark", or "both"
-"useGlobals": true,  // Enable global decorators and parameters
-"waitForTimeout": 0
-}
-}
-```
-
-**Theme Options:**
-
-- `"light"`: Capture stories in light theme only
-- `"dark"`: Capture stories in dark theme only
-- `"both"`: Capture stories in both light and dark themes (creates separate screenshots)
-
-**Example Story with Theme Globals:**
-
-```js title="Card.stories.js"
-export default {
-title: 'Components/Card',
-component: Card,
-parameters: {
-backgrounds: {
-default: 'light',
-values: [
-{ name: 'light', value: '#ffffff' },
-{ name: 'dark', value: '#1a1a1a' },
-],
-},
-},
+```js title=".storybook/preview.js"
+const preview = {
 globalTypes: {
 theme: {
 description: 'Global theme for components',
-defaultValue: 'light',
 toolbar: {
 title: 'Theme',
 icon: 'circlehollow',
@@ -142,27 +180,37 @@ dynamicTitle: true,
 },
 },
 },
-};
-
-export const Default = {
+initialGlobals: { theme: 'light' },
 decorators: [
-(Story, context) => {
-const theme = context.globals.theme || 'light';
-return (
-<div className={`theme-${theme}`}>
+(Story, context) => (
+<div className={`theme-${context.globals.theme || 'light'}`}>
 <Story />
 </div>
-);
-},
+),
 ],
 };
+
+export default preview;
 ```
 
-**Using Multiple Themes:**
+Then list the themes to capture in `.smartui.json`:
 
-If you set `"backgroundTheme": "both"` in your SmartUI config, each story will be captured twice - once in light theme and once in dark theme. The screenshot names will be automatically suffixed (e.g., `Card-Default-light.png` and `Card-Default-dark.png`).
+```json title=".smartui.json"
+{
+"storybook": {
+"browsers": ["chrome", "firefox"],
+"viewports": [[1920, 1080]],
+"globals": [
+{},
+{ "suffix": " [dark]", "theme": "dark" }
+]
+}
+}
+```
 
-**Note**: When using `"backgroundTheme": "both"`, ensure your Storybook stories properly handle theme switching via globals or decorators.
+Every story is captured twice: once as before, named for example `Components/Card: Default`, and once in the dark theme, named `Components/Card: Default [dark]`. For one theme per build, background colors, naming rules and limits, see [Capture Themes and Globals](/support/docs/smartui-storybook-globals/).
+
+`backgroundTheme` sets only Storybook's background color (`"light"` or `"dark"`), not your components' theme. There is no `"both"` option: to capture light and dark in one build, use a `globals` list.
 
 ### **Step 3:** Configure your Project Token
 
@@ -254,8 +302,10 @@ Please read the following table for more information about the configuration fil
 | exclude        | Skip the stories that match at least one pattern. Uses the same patterns as `include`, and is applied after it.  Ex: `"title:/Deprecated/"`                            | Optional  |
 | failOn         | Policy that makes the CLI exit with code `4` when the build has visual changes: `none`, `unreviewed`, `changes` or `rejected`. The `--fail-on` flag and the `SMARTUI_FAIL_ON` variable override it. Needs CLI version `1.3.0` or later. See [CI Gating and Exit Codes](/support/docs/smartui-storybook-ci-gating/).  Ex: `"changes"` | Optional (default: `"none"`) |
 | onlyChanged    | Capture only the stories that your changes since the baseline build can affect, and copy the other screenshots from the baseline build. Same as the `--only-changed` flag. Needs a static build made with `--stats-json` and CLI version `1.4.0` or later. See [Capture Only Changed Stories](/support/docs/smartui-storybook-only-changed/).  Ex: `true` | Optional (default: `false`) |
-| backgroundTheme | Theme for capturing stories. Options: `"light"`, `"dark"`, or `"both"` (captures both themes)  Ex: `"light"` | Optional (default: `"light"`) |
-| useGlobals     | Enable Storybook global decorators and parameters (required for theme switching)  Ex: `true` | Optional (default: `false`) |
+| waitForPageRender | Longest time in milliseconds to wait for each story to render, from `1` to `300000`. A story that does not render in that time is skipped and gets no screenshot. Without it, SmartUI waits up to 15 seconds and captures the story either way. Different from `waitForTimeout`, which is a fixed pause after the story has rendered. Needs CLI version `1.5.0` or later.  Ex: `30000` | Optional |
+| globals        | Storybook globals, such as a theme, locale or background, for every story. An object applies one set of globals. A list captures every story once per entry, with a `prefix` or `suffix` to name each entry's screenshots. Needs CLI version `1.5.0` or later. See [Capture Themes and Globals](/support/docs/smartui-storybook-globals/).  Ex: `[{}, { "suffix": " [dark]", "theme": "dark" }]` | Optional |
+| backgroundTheme | Storybook background color behind the story: `"light"` or `"dark"`. It does not change your components' theme; use `globals` for that.  Ex: `"light"` | Optional (default: `"light"`) |
+| useGlobals     | Older key: captures every story on Storybook's `light` background, even when `backgroundTheme` is `"dark"`. Not needed for `globals`.  Ex: `true` | Optional (default: `false`) |
 | chunkSize      | Number of stories SmartUI renders together in one batch. For a Storybook URL, values below `25` are raised to `25` and values above `100` are lowered to `100`. Lower it if you configure many browsers and viewports, because each batch renders every browser and viewport combination. If the stories left over at the end are no more than half of `chunkSize`, they join the last batch, so that batch can be up to 1.5 times `chunkSize`.  Ex: `50` | Optional (default: `50` for a Storybook URL, `100` for a static build) |
 
 SmartUI Storybook testing now supports `Edge` browser.
@@ -489,15 +539,19 @@ Check Play Function Syntax
 - Globals not applied
 **Solutions**:
 
-Verify useGlobals Setting
+Check the globals Setting
+
+Set the theme with the `globals` key (CLI version `1.5.0` or later). `useGlobals` is not needed, and `"useGlobals": true` forces Storybook's `light` background behind every story.
 
 ```json
 {
 "storybook": {
-"useGlobals": true  // Must be true to use globals
+"globals": { "theme": "dark" }
 }
 }
 ```
+
+The name and value must match a global your Storybook defines. Open the story in Storybook with the same globals in the URL, for example `iframe.html?id=components-card--default&globals=theme:dark`, to check it. See [Capture Themes and Globals](/support/docs/smartui-storybook-globals/#troubleshooting).
 
 Check Storybook Version
 
@@ -506,8 +560,9 @@ Check Storybook Version
 
 Validate Theme Configuration
 
-- Check `backgroundTheme` value is correct (`light`, `dark`, or `both`)
-   - Ensure theme decorators are properly set up in stories
+- `backgroundTheme` accepts `light` or `dark` and changes only the background color behind the story
+   - To capture several themes in one build, use a `globals` list
+   - Ensure theme decorators are properly set up in `.storybook/preview.js`
 If you encounter issues not covered here:
 - Review the [Comprehensive Troubleshooting Guide](/support/docs/smartui-troubleshooting-guide) for detailed solutions
 - Check [Storybook Documentation](https://storybook.js.org/docs) for Storybook-specific issues

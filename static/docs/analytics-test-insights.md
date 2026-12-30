@@ -56,3 +56,8 @@ Want to understand exactly how unique instances and retry attempts are detected?
 - **Quality Assurance**: Monitor the quality of your tests by analyzing pass/fail rates and identifying areas for improvement.
 - **Regression Detection**: Quickly detect regressions in your code by comparing current test runs with historical data.
 - **Team Collaboration**: Share insights with your team to foster collaboration and improve the overall testing process.
+
+## Related guides
+
+- [Build Insights](/support/docs/analytics-build-insights/): analyze results and health for a whole build.
+- [Filter by custom data](/support/docs/analytics-filter-by-custom-data/): narrow your analytics by the custom attributes you send with a test.

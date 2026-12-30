@@ -24,7 +24,7 @@ Clean to ensure a clean build. Again, go to the Product -> Archive. Your app wil
   ]) }}
 />
 
-This document outlines the process of creating and testing iOS apps using Xcode. It covers two methods for creating.ipa files for testing: directly creating the.ipa file or creating an.app bundle and converting it into an.ipa file. The first method involves creating a.ipa file using various export methods, such as Ad Hoc, Enterprise, or Development. The second method involves creating an.app bundle and converting it into an.ipa file.
+XCUITest runs need two files: an `.ipa` of your app and an `.ipa` of your test runner. This page shows how to build both in Xcode.
 
 ## Step 1: Create .ipa files for Testing
 
@@ -51,6 +51,8 @@ You can directly create .ipa files using various export methods (**Ad Hoc, Enter
 **Step 6:** Once the export is complete, you will be prompted to specify the location where you want to save the **.ipa** file. Choose the desired location for saving the generated .ipa file.
 
 You can use the generated .ipa file for testing on the **TestMu AI** Platform.
+
+If Xcode Cloud archives your app, use the Development export (`CI_DEVELOPMENT_SIGNED_APP_PATH`) or the Ad Hoc export (`CI_AD_HOC_SIGNED_APP_PATH`), not the App Store one. See [how to send an Xcode Cloud archive to real iPhones](https://www.testmuai.com/blog/xcode-cloud/).
 
 ### Method 2: Using .app Bundles
 
@@ -92,6 +94,8 @@ Follow the below mentioned steps to create your Test package:
 This allow you to transform the generated **.app** bundle into an **.ipa** file, suitable for iOS app distribution.
 
 You can also run Step 3 from the command line with `xcodebuild build-for-testing`, or let an AI coding agent run it through [XcodeBuildMCP](https://www.testmuai.com/blog/xcodebuildmcp/).
+
+[Build both .ipa files with xcodebuild](https://www.testmuai.com/blog/xcodebuild/) if you want to package the app and the test runner from the terminal or a CI job.
 
 ## Step 3: Aligning iOS Deployment Target for XCUITest Testing.
 

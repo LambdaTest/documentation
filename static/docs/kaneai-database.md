@@ -52,4 +52,39 @@ Once you Run or Add query, your query will be recorded as a test step within Kan
 
 ## Video explanation
 
+## Database groups
+
+**Availability**
+Database groups are available only for organizations that have the feature enabled. To request access, reach out to [support@testmuai.com](mailto:support@testmuai.com).
+
+A database group lets you run the same tests against different databases without changing your queries. A group lists the connections to replace and the connection that replaces each one. When you pick the group for a test run, only those connections change. Every other query runs on the connection it was written with.
+
+### Create a database group
+
+Go to the **Database Connections** page and open the **Database groups** tab. If you haven't created a group yet, the tab shows how a group swaps connections. Click **Create database group** to start.
+
+In the **Create database group** panel, enter the group's details.
+
+1. Enter a **Name**. This name is shown in the **Database group** list when you start a test run.
+2. Under **Connections to swap**, pick the connection to **Replace** and the connection to run its queries **With**.
+3. To swap more connections, click **Add connection** and repeat the previous step.
+4. Click **Create group**.
+
+To change a group later, open it from the list. The same panel opens as **Edit database group**; make your changes and click **Save changes**.
+
+The group now appears in the **Database groups** tab, with the connections it replaces.
+
+### Run a test run with a database group
+
+1. Open the test run in Test Manager and click **Run on HyperExecute**.
+
+2. In the **Run with HyperExecute** panel, click **Advanced Configurations**.
+
+3. Open the **Database Groups** tab. This tab appears only when database groups are enabled for your organization.
+4. In the **Database group** list, pick the group you created. **None** runs every query on the connection it was written with.
+
+5. Check which connections change. For each connection in your tests, the table shows the connection its queries run on.
+
+6. Click **Execute** to start the test run.
+
 Have any feedback or request? Reach out to us via [support@testmuai.com](mailto:support@testmuai.com) and we would be happy to hear from you.

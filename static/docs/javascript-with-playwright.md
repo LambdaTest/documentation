@@ -379,4 +379,4 @@ Go to the [TestMu AI Web Automation Dashboard](https://www.testmuai.com/login/?r
 Continue with these related guides:
 
 - [How to build a capabilities block with the Capabilities Generator](https://www.testmuai.com/capabilities-generator/)
-- [How to sign up for a free TestMu AI account](https://www.testmuai.com/register/)
+- [How to sign up for a free TestMu AI account](https://www.testmuai.com/register/?redirectTo=https://automation.lambdatest.com/build)

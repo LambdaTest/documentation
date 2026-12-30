@@ -105,6 +105,18 @@ A defect counts as open based on its status in the tracker. A Linear issue in a 
 
 If a bug no longer belongs on a test instance or a step, open the instance's **Issues** tab (or the **View Issues** panel), find the issue, and use its unlink action. You can also unlink a defect from the step it is listed under. Unlinking removes the association in Test Manager only. The ticket itself stays in Jira, Azure DevOps, or Linear.
 
+## Raise a defect from a KaneAI test case
+
+You may come across a defect in your application while authoring a test with KaneAI. You can raise it from the test case's **Test Summary** page, without creating a Test Run for it.
+
+1. Open the test case and go to its **Test Summary** tab.
+2. Click the bug icon next to **Save Changes**.
+
+3. In the **Create an Issue** panel, confirm the bug tracker and fill in the issue details. The **Description** already carries the steps to reproduce from the test.
+4. Click **Create Issue**.
+
+The ticket is created in your bug tracker and appears in the **Defects** tab of the test case's **Issues** tab.
+
 ## Behavior in specific situations
 
 | Situation | What happens |

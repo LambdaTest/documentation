@@ -18,6 +18,11 @@ Row 1 supplies values during authoring and Playground execution. When no Dataset
 - To create a dataset, navigate to the Datasets section, click "Create Dataset," and define parameters and values as needed.
 - For existing datasets, edit values directly in the Default Dataset or create a copy when you need to change its parameter columns. You can access version history as described below.
 
+## Deleting a Default Dataset
+A Default Dataset can't be deleted while its test case exists, so the delete option stays disabled.
+
+Once the test case is deleted, the dataset shows a **Test case deleted** tag and **Delete Dataset** is enabled in its three-dot menu. You can then delete the dataset, as long as it is not used in any scheduled or not-started test run. If it is, remove it from those test runs first.
+
 ## Adding Data to Datasets
 Open the editable Dataset. Click on "**Add a Row After**" or **Add row**, depending on the editor view. Enter your desired values (e.g., 5 or Mike), then save. Row 1 can be edited but cannot be deleted.
 

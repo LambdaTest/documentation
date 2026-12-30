@@ -101,7 +101,7 @@ talkBack: true, // Android. Use voiceover on iOS.
 };
 ```
 
-To also generate a Screen Reader Report in the same session, add the `screenReader` block from [Auto Report](/support/docs/accessibility-screen-reader-automation-auto-report/#capabilities-reference) next to these keys.
+To also generate a Screen Reader Report in the same session, add the [Auto Report](/support/docs/accessibility-screen-reader-automation-auto-report/#capabilities-reference) keys to the same `screenReaderAutomation` block.
 
 ## Executor contract
 
@@ -436,7 +436,7 @@ driver.executeScript("lambda_executor: {\"action\": \"voiceOverToggle\", \"argum
 
 ## Combining with Auto Report
 
-Executor Hooks and [Auto Report](/support/docs/accessibility-screen-reader-automation-auto-report/) can be enabled in the same session. Set both the platform capability (`screenReaderAutomation.talkBack` or `screenReaderAutomation.voiceover`) and the `screenReader` block with `autoReport: true`. Your executor calls control the screen reader as described here, and the report is still generated for every screen the test reaches. The gestures your script performs do not add extra entries to the report.
+Executor Hooks and [Auto Report](/support/docs/accessibility-screen-reader-automation-auto-report/) can be enabled in the same session. Set both the platform capability (`screenReaderAutomation.talkBack` or `screenReaderAutomation.voiceover`) and `autoReport: true` in the same `screenReaderAutomation` block. Your executor calls control the screen reader as described here, and the report is still generated for every screen the test reaches. The gestures your script performs do not add extra entries to the report.
 
 ## Troubleshooting
 

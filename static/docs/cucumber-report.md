@@ -11,17 +11,17 @@ Cucumber itself provides basic reporting in the command line, but additional plu
 ### Step 1: Configure the TestRunner File
 In your `TestRunner` file, configure `@CucumberOptions` to specify report formats and output paths. Here’s an example configuration:
 
-```javascript title="TestRunner.java"
+```java title="TestRunner.java"
 @CucumberOptions(
 features = "src/main/java/Features",
 glue = {"Steps"},
-tags = {"~@Ignore"},
-format = {
+tags = "not @Ignore",
+plugin = {
 "pretty",
 "html:target/cucumber-reports/cucumber-pretty",
 "json:target/cucumber-reports/CucumberTestReport.json",
 "rerun:target/cucumber-reports/rerun.txt"
-},plugin = "json:target/cucumber-reports/CucumberTestReport.json")
+})
 ```
 
 Explanation of plugin Options:

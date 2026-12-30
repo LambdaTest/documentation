@@ -74,3 +74,8 @@ Below is a list of VoiceOver keyboard shortcuts, using `Control+Option` on macOS
 By incorporating **VoiceOver** keyboard navigation into your accessibility testing workflow, you can identify usability barriers early, ensuring compliance with WCAG standards and delivering an **inclusive digital experience for all users**.
 
  If the keyboard shortcuts do not work initially, click on the device screen in your test session to ensure that it is in focus.
+
+## Related guides
+
+- [VoiceOver for app testing on iOS devices](/support/docs/screen-reader-voiceover-real-devices-app/)
+- [TalkBack for web testing on Android devices](/support/docs/screen-reader-on-real-devices-browser/)

@@ -16,6 +16,29 @@ After test case is created you will be redirected to a screen listing all the te
 
  By default test cases having no parent folder are stored under **Untitled** folder.
 
+## Work With the Folders Panel
+
+The folders panel on the left of the **Test Cases** tab lists your folders under **Repository**, followed by **Shared Incoming** and **Archived**.
+
+### Read the Folder Counts
+
+Each folder shows two counts, such as `3/12`:
+
+- The first is the number of test cases directly in that folder.
+- The second is the number of test cases in the folder and all of its subfolders.
+
+Hover over the counts to see them spelled out, for example **3 in this folder · 12 with subfolders**. A folder without subfolders shows only the first part, such as **5 in this folder**, and a folder with no test cases shows no count. Archived test cases are counted only in the **Archived** view.
+
+The same counts are shown wherever this folder tree appears, such as the **Test Runs** tab, a test run's **Folders** sidebar, and the folder tree you pick test cases from when you create a test run.
+
+### Resize or Collapse the Panel
+
+- Drag the right edge of the panel to make it wider or narrower, up to 40% of the page. Drag it well past its narrowest width to collapse the panel.
+- To resize from the keyboard, move to the panel's edge with **Tab**, then press **←** or **→**. **Home** sets the narrowest width and **End** the widest.
+- Click the button next to **Repository** to collapse the panel. It collapses the whole panel, whichever of **Repository**, **Shared Incoming**, or **Archived** you have open. To expand it again, click the button next to the folder name above the test case list.
+
+With the panel collapsed, the test case list uses the full width of the page. The panel's width and whether it is collapsed are remembered in your browser, separately for the **Test Cases** and **Test Runs** tabs.
+
 ## Filter Test Cases
 
 Search by test case ID or title, and use the filters beside the search bar to narrow the list:
@@ -93,6 +116,8 @@ Your filters, including the **Not Equals** mode, are saved in the page URL. Relo
 
 When you select all test cases in a filtered list, bulk actions such as updating fields, moving, exporting, archiving, and deleting apply to exactly the test cases the filters show. Test cases hidden by a **Not Equals** filter are left untouched.
 
+To run the test cases you selected, click **Create Test Run** above the list. See [Create a Test Run From the Test Case List](/support/docs/test-run-creation-and-management/#create-a-test-run-from-the-test-case-list).
+
 ## Manage Test Case
 
 To retire a test case without deleting it, use **Archive** in the test case's three-dot menu. An archived test case leaves the repository and becomes read-only, but keeps its version history, past run results, and linked issues, and can be restored at any time. See [Archive and Restore Test Cases](/support/docs/test-case-archive/).
@@ -103,6 +128,38 @@ When you select a test case, you’ll be redirected to the Test Case Details pag
 
 **Reading these details during execution**
 Testers can read the same details from a test instance without leaving the test run, on its **Test case details** tab. See [Read the Test Case Details During Execution](/support/docs/test-run-creation-and-management/#read-the-test-case-details-during-execution).
+
+### Images and Attachments
+
+#### Add Several Images at Once
+
+The rich text editor in the **Description**, **Preconditions**, and step fields, and in remarks during a test run, can insert several images in one go:
+
+1. Click the **Image** button in the editor toolbar.
+2. On the **Upload** tab, select the images. Hold **Cmd** (macOS) or **Ctrl** (Windows), or **Shift**, to select more than one.
+
+The images are inserted in the order you selected them. Each image must be a JPEG, PNG, or GIF file of up to 5 MB.
+
+- If one of the files is not a supported image or is too large, the others are still inserted and a message names the file that was skipped.
+- If an image fails to upload, none of the images from that selection are inserted and a message names the file. An empty or broken image is never inserted.
+
+You can still paste images into the editor or drag them in.
+
+#### Add Several Attachments
+
+In the **Attachments** section of a test case and on its steps, you can select several files at once. A file that is not supported or is too large is skipped with a message, and the rest are uploaded. If one upload fails, the files that uploaded successfully are kept and a message names the file that failed.
+
+#### Browse Attachments in the Preview
+
+Click an attachment, or press **Enter** on it, to open it in the preview. When there are several attachments in the same place, such as the test case's **Attachments** section or one step, the preview shows a counter such as **2 / 4**:
+
+- Use the arrows in the preview, or press **←** and **→**, to move between them. Browsing stops at the first and last attachment and does not wrap around.
+- A file that cannot be previewed, such as a PDF, CSV, or video, offers a **Download** option instead, and you can keep browsing from it.
+- Press **Esc** or click the close button to close the preview.
+
+When there is only one attachment, the preview shows no arrows and no counter. Images placed inside rich text open in the same preview one at a time.
+
+The same preview is used for step and remark attachments on a test instance during a test run.
 
 ### Test Case Steps
 

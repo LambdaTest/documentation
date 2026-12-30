@@ -61,7 +61,11 @@ appium-skill/
 ├── SKILL.md
 └── reference/
 ├── playbook.md
-└── advanced-patterns.md
+├── cloud-integration.md
+├── hybrid-apps.md
+├── ios-specific.md
+├── javascript-patterns.md
+└── python-patterns.md
 ```
 
 It provides structured guidance for:

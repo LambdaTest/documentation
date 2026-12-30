@@ -2,7 +2,9 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-The Support Access feature allows authorised TestMu AI support personnel to temporarily access your TestMu AI account for triaging and technical assistance purposes. This access is granted only with your consent and can be revoked at any time.
+Support Access lets authorised TestMu AI support staff open your account for a while to look into a problem you reported. An admin has to grant it, and can revoke it at any time.
+
+You don't need to grant access to ask a question. For general help, write to [support@testmuai.com](mailto:support@testmuai.com) or use the chat in your dashboard.
 
 **Only users with admin access in the organization can provide support access.**
 
@@ -22,3 +24,9 @@ You have now successfully granted support access to TestMu AI.
 ## Revoking Support Access
 
 * Simply click on Revoke TestMu AI Access.
+
+## Related Docs
+
+- [Account Management](/support/docs/account-management/)
+- [Audit Logs](/support/docs/audit-logs/)
+- [Roles and Permissions (RBAC)](/support/docs/rbac-roles-and-permissions/)

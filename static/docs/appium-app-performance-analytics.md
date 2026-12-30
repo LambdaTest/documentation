@@ -2,17 +2,17 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-App performance is critical factor for user satisfaction and adoption. Identifying and resolving bottlenecks early is essential for delivering a high-quality experience but it requires constant monitoring and optimization across various device metrics. TestMu AI’s App Profiling feature helps you to detect and optimize performance issues before release by providing real-time insights into key metrics like CPU usage, memory consumption, and network activity on real devices.
+To record CPU, memory, disk, frame rate and network use during an Appium test, plus battery and startup time on Android, set `appProfiling: true` and `resignApp: true`. The numbers appear in the test's App Profiling tab, and you can fetch them through an API.
 
 You can enable performance tracking in your existing automation tests with the following capability:
 
 ```javascript
-"appProfiling" : true;
+"appProfiling": true
 ```
 
 > This feature is available for Appium tests on **iOS and Android (version 9+)**. For full functionality, ensure the `resignApp` capability is set to `true`.
 
-App Profiling records metrics during Appium runs on cloud devices; for call-stack profiling on a local device, see our [Xcode Instruments guide](https://www.testmuai.com/blog/xcode-instruments/).
+App Profiling records metrics during Appium runs on cloud devices; for call-stack profiling on a local device, see our [Xcode Instruments guide](https://www.testmuai.com/blog/xcode-instruments/) for iOS or our [Android Profiler guide](https://www.testmuai.com/blog/android-profiler/) for Android.
 
 ## App Performance Metrics and Units
 
@@ -119,6 +119,8 @@ Metrics Provided:
 
 - **ANR Count:** Number of times the app encountered ANR during the session.
 - **Log Dumps:** Detailed logs for each ANR event to aid in troubleshooting.
+
+To find out why an ANR happens, see [Android ANR: causes, thresholds and fixes](https://www.testmuai.com/blog/android-anr/).
 
 ### 9. Application Start-up Time
 Application start-up time significantly impacts the first impression and overall user experience. Slow startup times create a poor first impression. TestMu AI tracks both cold and hot startup times for Android devices, giving you the data needed to reduce delays and deliver a faster app launch.

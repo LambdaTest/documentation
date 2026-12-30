@@ -2,9 +2,7 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-With Organization Settings in TestMu AI, you have the ability to effortlessly invite your team members to your TestMu AI Account. TestMu AI offers a range of roles that can be assigned to users.
-
-At present, TestMu AI supports the following roles:
+To add people to your TestMu AI account, open **Settings** > **Organization Settings** and use the **Members** tab. You choose a role for each person:
 
 **Admin:** This role grants full access to all the features and functionalities of TestMu AI, enabling the user to administer the account effectively. Allows organization admins to stop running tests under any user account.
 
@@ -12,7 +10,7 @@ At present, TestMu AI supports the following roles:
 
 **Guest:** This role provides the ability to view test logs, analytics, and other reports. However, guests do not have the privilege to initiate test runs.
 
-By leveraging the flexibility of Organization Settings, you can seamlessly manage your team members and their respective roles within your TestMu AI Account.
+For accounts used by scripts and CI jobs, create a [service account](/support/docs/service-accounts/) instead of a user.
 
 ## Access Organization Settings
 

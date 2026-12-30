@@ -18,7 +18,7 @@ No. TestMu Embody is a different server. `mcp.lambdatest.com` is the TestMu AI M
 
 ### Do I need a card to start?
 
-A free plan is available when you [sign up](https://www.testmuai.com/register/?redirectTo=https://embody.lambdatest.com/). A free account's leases last at most 30 minutes (1,800 seconds), and a paid plan may set its own maximum. Credits and plans are covered in [Credits and plans](/support/docs/embody-credits-plans/).
+A free plan is available when you [sign up](https://www.testmuai.com/register/?redirectTo=https://embody.lambdatest.com/). The Free plan does not include real phones. A free account's leases last at most 30 minutes (1,800 seconds), and a paid plan may set its own maximum. Credits and plans are covered in [Credits and plans](/support/docs/embody-credits-plans/).
 
 ### How do credits work?
 
@@ -99,6 +99,32 @@ TestMu Embody is the machine and the browser your agent works on. Other TestMu A
 | Test an app by hand on a real device | [Real Device Cloud](/support/docs/real-device-app-testing/) | A manual session with network, location and sensor controls |
 
 They work together. An agent can build and check a change on TestMu Embody, on a phone and in cloud Chrome, then you can keep the flow as a Kane test and run the full suite on App Automation.
+
+## Runners
+
+### Do I have to rewrite my workflows?
+
+No. Change the `runs-on` label. Actions, secrets and checks stay as they are.
+
+### Can I run some jobs on GitHub and some on TestMu Embody?
+
+Yes. The label is set for each job.
+
+### Why is my job stuck on Queued?
+
+Most often the label has a mistake or sits next to other labels such as `self-hosted`. See [Runner troubleshooting](/support/docs/embody-runner-troubleshooting/).
+
+### What can the Free plan run on runners?
+
+One job at a time on `embody-2vcpu-ubuntu-2404` or `embody-2vcpu-ubuntu-2604`, for up to 30 minutes a job and 10 hours of runner time in total. The Free plan comes with 500 credits, given once. Other sizes, ARM and macOS need a paid plan. See [Billing and Limits](/support/docs/embody-runner-billing/).
+
+### Are Windows runners offered?
+
+No. Keep Windows jobs on GitHub.
+
+### Can a CI job use a real phone?
+
+Yes, on a paid plan. Lease it with the [SDK](/support/docs/embody-sdk/) from inside the job.
 
 ## Related Pages
 

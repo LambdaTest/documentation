@@ -38,7 +38,7 @@
   ]) }}
 />
 
-This guide will walk you through the process of running your first visual regression test using SmartUI, a powerful feature of TestMu AI that ensures your web applications look flawless across all browsers and devices.
+To run a first visual test, create a SmartUI project, install the CLI, set your project token, add a screenshot call to a test, and run it. The result opens in the SmartUI dashboard.
 ## Prerequisites
 
 - Basic understanding of Command Line Interface and Selenium is required.
@@ -75,7 +75,7 @@ Download or Clone the code sample code repository from the TestMu AI GitHub repo
 </dependency>
 ```
 
-You can check the latest version of [lambdatest-java-sdk]( https://mvnrepository.com/artifact/io.github.lambdatest/lambdatest-java-sdk) and update the latest version accordingly.
+You can check the latest version of [lambdatest-java-sdk](https://mvnrepository.com/artifact/io.github.lambdatest/lambdatest-java-sdk) and update the latest version accordingly.
 
 - Install your CLI and required modules for running SmartUI SDK and compile your defined dependencies in the `pom.xml` file:
 
@@ -97,7 +97,7 @@ export PROJECT_TOKEN="123456#1234abcd-****-****-****-************"
 ```
 
 ```bash
-set PROJECT_TOKEN="123456#1234abcd-****-****-****-************"
+set PROJECT_TOKEN=123456#1234abcd-****-****-****-************
 ```
 
 ```powershell
@@ -107,21 +107,21 @@ $env:PROJECT_TOKEN="123456#1234abcd-****-****-****-************"
 ### Setting TestMu AI Credentials (for Hooks)
 
 ```bash
-export LT_USERNAME="${YOUR_LAMBDATEST_USERNAME}"
-export LT_ACCESS_KEY="${YOUR_LAMBDATEST_ACCESS_KEY}"
+export LT_USERNAME="YOUR_LAMBDATEST_USERNAME"
+export LT_ACCESS_KEY="YOUR_LAMBDATEST_ACCESS_KEY"
 ```
 
 ```bash
-set LT_USERNAME="${YOUR_LAMBDATEST_USERNAME}"
-set LT_ACCESS_KEY="${YOUR_LAMBDATEST_ACCESS_KEY}"
+set LT_USERNAME=YOUR_LAMBDATEST_USERNAME
+set LT_ACCESS_KEY=YOUR_LAMBDATEST_ACCESS_KEY
 ```
 
 ```powershell
-$env:LT_USERNAME="${YOUR_LAMBDATEST_USERNAME}"
-$env:LT_ACCESS_KEY="${YOUR_LAMBDATEST_ACCESS_KEY}"
+$env:LT_USERNAME="YOUR_LAMBDATEST_USERNAME"
+$env:LT_ACCESS_KEY="YOUR_LAMBDATEST_ACCESS_KEY"
 ```
 
-- For CLI projects, use `PROJECT_TOKEN` (no username/access key needed)
+- For CLI projects, set `PROJECT_TOKEN`. If your tests run on the TestMu AI grid, as the sample does with `sdk-cloud.xml`, set `LT_USERNAME` and `LT_ACCESS_KEY` too
 - For Hooks (Selenium, Playwright, etc.), use `LT_USERNAME` and `LT_ACCESS_KEY`
 
 ## Step 4: Create and Configure SmartUI Config
@@ -221,8 +221,7 @@ The smartui-skill package includes:
 smartui-skill/
 ├── SKILL.md
 └── reference/
-├── playbook.md
-└── advanced-patterns.md
+└── playbook.md
 ```
 
 It provides structured guidance for:

@@ -66,6 +66,8 @@ await browser.close();
 await client.sessions.release(session.id);
 ```
 
+The SDK connects through `puppeteer-core`, the Puppeteer package that does not download a browser of its own; to see how the two packages differ, read [puppeteer vs puppeteer-core](https://www.testmuai.com/blog/puppeteer-core/).
+
 The `browser` object returned by `client.puppeteer.connect()` is a standard
 Puppeteer `Browser`. Use it exactly as you would with plain Puppeteer - all
 existing Puppeteer knowledge applies.
@@ -202,6 +204,26 @@ lambdatestOptions: { ... }
 });
 ```
 
+## Save a Page as PDF
+
+`client.puppeteer.connect()` and `client.playwright.connect()` return standard Puppeteer and Playwright objects, so you save a page as a PDF with each library's own `page.pdf()`. The cloud browser renders the PDF, and `path` writes the file on the machine that runs your script.
+
+```typescript
+// Puppeteer: `page` comes from client.puppeteer.connect(session)
+await page.goto('https://example.com', { waitUntil: 'networkidle2' });
+await page.pdf({ path: 'page.pdf', format: 'A4', printBackground: true });
+```
+
+```typescript
+// Playwright: `page` comes from client.playwright.connect(session)
+await page.goto('https://example.com');
+await page.pdf({ path: 'page.pdf', format: 'A4', printBackground: true });
+```
+
+`page.pdf()` renders the page with its print styles. To keep the on-screen styles, call `page.emulateMediaType('screen')` in Puppeteer or `page.emulateMedia({ media: 'screen' })` in Playwright before `page.pdf()`.
+
+The one-line `client.pdf()` Quick Action is a different path: unless you register a session page for it, it opens a Chrome installed on your own machine, not a cloud session. See [Standalone vs Session Mode](/support/docs/browser-cloud-quick-actions/#standalone-vs-session-mode).
+
 ## Full Working Example
 
 A complete script that creates a session, scrapes a page title, and cleans up
@@ -326,6 +348,16 @@ Sessions remain active until explicitly released or timed out.
 Always call `client.sessions.release()` when finished instead of waiting for
 the timeout.
 
+## Keep Your Access Key Out of Logs
+
+Browser Cloud signs each connection in with your username and access key. With the Puppeteer and Playwright adapters, the SDK puts both into the WebSocket URL it connects to, `session.websocketUrl`, in the form `wss://:@cdp.lambdatest.com/...`, so that URL works like a password. The Selenium adapter sends them in the session capabilities to the Selenium Hub over HTTPS instead. SDK 1.0.1 has no option to send them another way, such as a header or a short-lived token.
+
+- **Load the key from environment variables.** Set `LT_USERNAME` and `LT_ACCESS_KEY` as [Before You Begin](#before-you-begin) describes, and read them with `process.env` as the examples on this page do. Never write the key into your code or commit it.
+- **Never print, log or share the connection URL.** That covers `session.websocketUrl`, the `wsUrl` field that `client.sessions.liveDetails()` returns, and the whole `session` object, which holds the URL and the options you passed. To point someone at a run, share `session.sessionViewerUrl`.
+- **Treat your script's output as sensitive.** The SDK prints connection messages to stdout, and Playwright's debug logging (`DEBUG=pw:*`) prints the full connection URL. Keep build logs private and leave debug logging off in shared environments.
+- **Mask the key in CI.** Store both values as secrets in your CI tool, for example GitHub Actions secrets or Jenkins credentials, so the tool can mask the access key when it appears in a build log.
+- **Rotate the key if a URL leaks.** If a connection URL or a log that contains one reaches a place you do not control, regenerate your access key from your TestMu AI account settings and update `LT_ACCESS_KEY` wherever you set it.
+
 ## When to Choose
 
 | Use Case | Recommended | Why |
@@ -345,3 +377,4 @@ the timeout.
 - [Bypass Proxy Domains](/support/docs/bypass-proxy-domains/) — exclude specific domains from the tunnel proxy during a session.
 - [Run Stagehand on Browser Cloud](/support/docs/browser-cloud-stagehand/): attach Stagehand 3 to a session through its CDP URL.
 - [Run Kane CLI Tests on Browser Cloud](/support/docs/browser-cloud-kane-cli/): point `kane-cli run` at a session with `--ws-endpoint`.
+- [Daily usage limit per organization](/support/docs/shared-cloud-usage/): how much test time an organization can use in a day.

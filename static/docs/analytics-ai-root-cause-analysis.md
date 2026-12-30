@@ -73,13 +73,13 @@ When you generate or view an RCA, a detailed analysis panel opens with the follo
 
 ### Error Classification
 
-At the top of the RCA panel, you'll see:
+At the top of the RCA panel, you'll see the test name. When you open the RCA from a list of failed tests, use the arrows next to it to move to the previous or next test. Below it, you'll see:
 
 - **Failure Category**: The type of failure (e.g., `App Bug`, `Product Bug`)
 - **Root Cause Type**: The specific error category (e.g., `JavaScriptError`, `Backend Contract Violation`)
 - **Error Summary**: A one-line description of the error with file location
-- **Error Trends (Test)**: Shows how often this specific test has failed recently
-- **Error Trends (Global)**: Shows the error pattern across all tests over time
+- **Error Trends (Test)**: Shows the status of this test in its last 10 runs, and highlights the runs that failed for the same reason
+- **Error Trends (Global)**: Shows how many times this failure type occurred across all tests in the last 10 days. It appears when you expand **Detailed Analysis**.
 
 ### Detailed Analysis
 
@@ -109,14 +109,58 @@ At the bottom of the RCA panel, you'll find numbered, actionable steps to resolv
 - Configuration changes to consider
 - Debugging steps to verify the fix
 
+### Copy the RCA
+
+Click **Copy RCA** at the bottom of the RCA panel to copy the analysis as plain text, ready to paste into a bug ticket, a chat or an AI coding assistant. The copied text includes:
+
+- **RCA** and **Type**: the test name and the failure category
+- **Failing step**: the step marked as the root cause
+- **Root cause** and **Analysis**: the AI summary and its findings
+- **Timeline**: every event, tagged **Root cause** or **Effect**, with its logs under it
+- **How to fix**: each issue with its suggested fix
+
+Example of copied text for the RCA shown in [Understanding RCA Output](#understanding-rca-output):
+
+```text
+RCA: Checkout flow
+Type: Product Bug / Backend Contract Violation
+Failing step: Click Place order
+Root cause: The payment API returned a 500 error when the order was placed, so the order confirmation page never loaded.
+Analysis:
+- The cart and shipping steps passed, so the test reached the payment step with a valid cart.
+- Clicking Place order sent a request to the payment API, which answered with a 500 error.
+- The page stayed on checkout, so the confirmation check that followed could not find the order number.
+Timeline:
+1. Open the checkout page: Checkout page loaded with 2 items in the cart.
+2. Fill in the shipping address: Shipping form accepted the address.
+3. Click Place order [Root cause]: The payment request failed with a 500 error.
+CommandLogs:
+click: button#place-order
+[info] POST /api/v1/payments
+[error] POST /api/v1/payments 500 (Internal Server Error)
+[error] PaymentService: transaction could not be created
+4. Verify order confirmation [Effect]: Order confirmation message not found.
+CommandLogs:
+Error: element 'Order number' not found after 10000ms
+How to fix:
+- Payment API returns 500: Check the payment service logs for this request and fix the server error. (POST /api/v1/payments)
+- Confirmation check runs after a failed order: Assert the Place order response before checking for the order number.
+```
+
+Long logs are cut to 50 lines for each step, keeping the error lines and the lines closest to the failure.
+
+Copy RCA is available in the RCA panel on Insights, HyperExecute, Web Automation, App Automation, and Test Manager.
+
 ### Provide Feedback
 
-Help improve RCA accuracy using the feedback options at the bottom:
+Help improve RCA accuracy using the options at the bottom of the panel:
 - **Thumbs up/down**: Rate if the analysis was helpful
 - **Suggest Improvements**: Click to open a feedback form where you can:
   - Adjust the failure category and root cause classification
   - Provide a custom root cause if the AI classification was incorrect
   - Add additional context or feedback
+- **Retry analysis**: Run the analysis again for this test
+- **Copy RCA**: Copy the analysis as text. See [Copy the RCA](#copy-the-rca).
 
 ## Configure Automatic RCA
 
@@ -294,6 +338,7 @@ RCA Not Generating
 - **Verify test failures**: AI RCA requires actual test failures to analyze
 - **Review configuration**: Confirm AI RCA is enabled in organization settings
 - **Check permissions**: Ensure you have access to Analytics and Test Intelligence features
+- **Running high-volume test runs?** Automatic RCA covers up to 300 failed tests per organization each hour. Use **Generate RCA** on any remaining failure, or contact support and we'll raise it for your organization
 
 Inaccurate RCA Results
 

@@ -473,6 +473,8 @@ smartui storybook ./storybook-static --force-rebuild
 smartui storybook http://localhost:6006 --env stage
 ```
 
+To capture your stories in your own themes, or in several themes in one build, set `globals` in the `storybook` block of the config file (version `1.5.0` or later). See [Capture Themes and Globals](/support/docs/smartui-storybook-globals/).
+
 **Config Command**
 
 **Syntax:**

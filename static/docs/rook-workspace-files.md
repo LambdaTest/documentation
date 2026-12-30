@@ -16,6 +16,7 @@ Rook uses plain files rather than a hidden workspace database. That makes agents
 ├── project.yaml
 ├── active                        selected agent
 ├── jobs/                         in-flight upstream writes
+├── scan/                         saved rook scan results (since 0.3.0)
 └── agents/
 └── <agent-id>/
 ├── agent.yaml            derived agent definition

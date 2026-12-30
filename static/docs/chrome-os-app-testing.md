@@ -4,6 +4,8 @@
 
 This document outlines how you can leverage the features like mark as bug, changing IP geolocation, in-depth device logs and network logs etc to ease your Real Time App testing process.
 
+To test a website instead, see [ChromeOS Web Browser Testing](/support/docs/chrome-os-web-browser-testing/). For an overview of all ChromeOS options, see [ChromeOS (Chromebook) Testing](/support/docs/chrome-os-testing/).
+
 ## Steps to start your ChromeOS App Testing
 
 **Step 1:** Click on the Real Time option from your TestMu AI dashboard.
@@ -12,7 +14,7 @@ This document outlines how you can leverage the features like mark as bug, chang
 **Step 4:** Select your screen resolution and click on **Start** button.
 
 ## Device Controls
-The Device Control feature allows you tp perform certain actions with your device  within your current test session:
+The Device Control feature allows you to perform certain actions with your device within your current test session:
 
 - **Home:** Use this option to navigate to the device's home screen during a manual session.
 - **Volume:** Adjust the device volume directly within your testing session, ensuring optimal audio levels for your tests.

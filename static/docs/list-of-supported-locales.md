@@ -86,7 +86,7 @@ Locale to be passed in the capability - locale:'FR' where FR is the locale code 
 | Latvia                 |  LV                        |
 | Liechtenstein          |  LI                        |
 | Lithuania              |  LT                        |
-| Mexico                 |  ES                        |
+| Mexico                 |  MX                        |
 | Netherlands            |  NL                        |
 | New Zealand            |  NZ                        |
 | Norway                 |  NO                        |
@@ -110,7 +110,7 @@ Locale to be passed in the capability - locale:'FR' where FR is the locale code 
 | US                     |  US                        |
 | USA                    |  US                        |
 | Vietnam                |  VN                        |
-| Zimbabwe               |  ZA                        |
+| South Africa           |  ZA                        |
 
 ##  iOS Locales and Language Codes
 
@@ -211,13 +211,13 @@ Locale to be passed in the capability - locale: 'fr_FR' where fr is language cod
 To **dynamically change** the language and locale of a device during test execution use the `updateLanguageLocale` action inside `lambda_executor`.The example below demonstrates how to use the following.
 
 ```python
-driver.execute_script('lambda_executor: {
+driver.execute_script('''lambda_executor: {
 "action": "updateLanguageLocale",
 "arguments": {
 "language" : "<language-code>" ,
 "locale" : "<locale-code>"
 }
-}')
+}''')
 ```
 
 - **iOS**: Supported on devices running iOS 14 and above.

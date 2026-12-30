@@ -2,9 +2,9 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-Customize your testing experience on TestMu AI by selecting the appropriate Appium version for your tests on real devices. TestMu AI offers flexibility in choosing the Appium version to meet your testing requirements. By default, the suitable Appium version is selected based on the operating system (OS) when running tests. However, you can explicitly specify the  version using the `appiumVersion` capability in your test scripts.
+To pick an Appium version on TestMu AI, set the `appiumVersion` capability to one of the versions below, for example `"appiumVersion": "3.9.0"`. If you leave it out, TestMu AI picks a version based on the device's operating system.
 
-## Appium Version Configuration for Real Devices
+Set the exact number when you want a recent version. On Android and iOS 15 and above, `latest` selects 2.3.0, not the newest version in the list.
 
 ## Appium Version Configuration for Real Devices
 To configure the Appium version for your tests on TestMu AI, use the `appiumVersion` capability in your test scripts. Below is a table of supported Appium versions for different platforms:

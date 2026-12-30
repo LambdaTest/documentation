@@ -107,13 +107,13 @@
         "name": "Running HyperExecute CLI in Quiet Mode (Windows)",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "  env | grep CI # Used to check if the CI variable is set to true or not\n  set CI=true # If it's not set to true, then use this command to set as true"
+        "text": "  env | grep CI # Used to check if the CI variable is set to true or not\n  export CI=true # If it's not set to true, then use this command to set as true"
       }
     ],
     "dateModified": "2026-11-11T14:00:00+05:30"
   }) }}
 />
-`HyperExecute CLI` is a command line interface that is required to run your End-to-End (E2E) testing on HyperExecute. This page outlines all you need to know about the CLI and also explains about the different flags & functionalities supported by the HyperExecute CLI.
+The HyperExecute CLI is the program that sends your tests to HyperExecute. [Download it](#download-the-hyperexecute-cli) for your operating system, put it in your project folder next to your YAML file, and run it with your username, access key and the path to that file. The exact command is under [Trigger your test](#trigger-your-test-from-hyperexecute-cli). This page also lists [every flag](#hyperexecute-cli-supported-flags) with an example.
 
 > HyperExecute CLI credentials (access keys, API tokens, etc.) are private and confidential. A system compromise may result in their unauthorized disclosure; therefore, you must secure the machine running the TestMu AI-HyperExecute CLI. Do not share or expose credentials in public code, repositories, or environments. In the event of a compromise, you are solely responsible for immediately revoking and regenerating the credentials. TestMu AI assumes no liability for any losses arising from failure to comply.
 
@@ -182,12 +182,11 @@ The various flags that are supported are listed below.
 | [--labels](#--labels) | string | Incorporates the labels in your job. |
 | [--no-track](#--no-track) | NA | Stops updating the progress of the uplodaed jobs. |
 | [--onprem-host](#--onprem-host) | string | Host name of your on-premise HyperExecute deployment. Sends the job there instead of the public cloud. |
-| [--preserve-payload](#--preserve-payload) | string | Preserves the job payload after its successful completion. |
+| [--preserve-payload](#--preserve-payload) | NA | Preserves the job payload after its successful completion. |
 | [--runson](#--runson) | string | (comma-separated values of) OS on which the tests should run. |
 | [-s --scan](#-s---scan) | NA | Runs the network logs |
 | [--server-port](#--server-port) | string | Port number for the server (default "9191") |
---static-data-filter
-| [-t, --target-directory](#-t---target-directory) | string | Directory where the test script has to be uploaded. |
+| [-t, --target-directory](#-t---target-directory) | string | Directory that holds the test scripts to upload. |
 | [--target-path](#--target-path) | string | Upload the files and folders as part of the suite payload. |
 | [--tests-per-tunnel](#--tests-per-tunnel) | INT | Run the number of tests via tunnel. |
 | [-z, --use-zip](#-z---use-zip) | string | Path of the zip file that needs to be uploaded. |
@@ -248,10 +247,10 @@ This flag allows you to define the number of concurrent sessions running on Hype
 
 ### `--config`
 
-This flag allows you to enter a custom location where you can download the HyperExecute YAML file. To learn more about the HyperExecute YAML, visit [this page](/support/docs/deep-dive-into-hyperexecute-yaml/).
+Path to your HyperExecute YAML file, when it is not in the current folder. For everything the file can contain, see the [HyperExecute YAML reference](/support/docs/deep-dive-into-hyperexecute-yaml/).
 
 ```bash
---config "/home/users/work/yaml/"
+--config "/home/users/work/yaml/hyperexecute.yaml"
 ```
 
 ### `--disable-updates`
@@ -385,7 +384,7 @@ The `--server-port` flag is used to specify the port number that the HyperExecut
 
 ### `-t, --target-directory`
 
-The `targetDirectory` option in the HyperExecute CLI specifies the directory where the output of the executed command will be stored. If this option is not specified, the output will be stored in the current working directory.
+This option names the directory that holds the test scripts to upload.
 
 ```bash
 --target-directory "/home/users/work/yaml/scripts/"
@@ -417,7 +416,7 @@ Whenever you zip your test files, it creates a folder, let's say **tests.zip**. 
 In another scenario, suppose you first created a folder. Inside that folder, you put all your required test files and then zip that folder (say **folder.zip**). When this zip folder is unarchived, HyperExecute will again search for the **`hyperexecute.yaml`** file, which in this case won't be available as it will be inside the folder, which will throw an error.
 
 ```bash
---use-zip "/home/users/work/yaml/zip/"
+--use-zip "/home/users/work/yaml/tests.zip"
 ```
 
 ### `-u, --user`
@@ -496,9 +495,11 @@ env | grep CI # Used to check if the CI variable is set to true or not
 export CI=true # If it's not set to true, then use this command to set as true
 ```
 
-```yaml
-env | grep CI # Used to check if the CI variable is set to true or not
-set CI=true # If it's not set to true, then use this command to set as true
+```batch
+REM Check whether the CI variable is set to true
+echo %CI%
+REM If it is not, set it
+set CI=true
 ```
 
 ### Output

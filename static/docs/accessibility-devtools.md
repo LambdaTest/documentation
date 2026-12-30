@@ -39,3 +39,5 @@ DevTools is not the same as:
 - [Run Your Quick Scan](/support/docs/accessibility-testing-run-quick-scan/)
 - [Keyboard Scan](/support/docs/accessibility-keyboard-scan/)
 - [Configure Accessibility DevTools](/support/docs/accessibility-devtools-settings/)
+- [Capture a screenshot of an issue](/support/docs/accessibility-capture-screenshot/)
+- [Hide and restore issues](/support/docs/accessibility-hide-restore-issues/)

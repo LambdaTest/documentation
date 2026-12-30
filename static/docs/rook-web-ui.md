@@ -246,7 +246,7 @@ The timeline lists **prepare → open → execute → close → collect**. **1 o
 
 Click **profile.yaml** to open the synchronized specification. A **README.md** link appears when profile instructions were recorded. Linked hook-script paths open their saved files in a dialog; a plain-text path has no available script artifact. These records may differ from your working files until you run `rook sync`. Older profiles may not have every supporting file uploaded.
 
-In this example, local-triage defines only execute. That is sufficient for this single-turn fixture; it does not imply that the other lifecycle phases are broken. Profiles can supply prepare, open, execute, close, and collect hooks. Rook performs judge itself. See [Lifecycle Phases](/support/docs/rook-profiles-and-hooks/#lifecycle) for ordering and phase-specific inputs and outputs.
+In this example, local-triage defines only execute. That is sufficient for this single-turn fixture; it does not imply that the other lifecycle phases are broken. Profiles can supply prepare, open, execute, close, collect, and, since 0.2.4, revoke hooks. Rook performs judge itself. See [Lifecycle Phases](/support/docs/rook-profiles-and-hooks/#lifecycle) for ordering and phase-specific inputs and outputs.
 
 The Web UI does not generate or edit profiles. To connect a new target, use [Prompt-Based Profile Authoring](/support/docs/rook-profiles-and-hooks/#add-a-profile-interactively) in the CLI, review the resulting scripts and permissions, test the profile, then run rook sync. A visible profile is not proof of successful verification on your current machine.
 
@@ -493,7 +493,7 @@ Since 0.3.0, both viewers have a **Security** tab next to **Agents**. It lists t
 - **Local UI:** the scans saved in this workspace. Run rook ui --local and open **Security**.
 - **Hosted Web UI:** the scans you sent with rook sync. Open your project and select **Security**.
 
-A status such as **Confirmed** or **Not reproduced** comes from a run that tested the finding. The page cannot start a scan or dismiss a finding. See [Scan an AI Agent Project](/support/docs/rook-scan/).
+A status such as **Confirmed** or **Not reproduced** comes from a run that tested the finding. The page cannot start a scan or dismiss a finding. See [Rook Scan](/support/docs/rook-scan/).
 
 ## Find Coverage Gaps {#insights}
 

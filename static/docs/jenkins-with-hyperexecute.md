@@ -45,6 +45,8 @@ hyperexecute.exe -u <your_username> -k <your_access_key> -i <path_of_RELATIVE_PA
 
     **Note**: Replace the placeholder values in the code with your username and access key for HyperExecute.
 
+    To keep the access key out of the job configuration and the build log, store it as a Jenkins credential, bind it to environment variables with the Credentials Binding plugin, and pass `$LT_USERNAME` and `$LT_ACCESS_KEY` (`%LT_USERNAME%` and `%LT_ACCESS_KEY%` in a Windows batch command) in place of the placeholder values. The [Sample Jenkins File](#sample-jenkins-file) below does the same in a Pipeline job.
+
 7. Build your Jenkins project by clicking on **Build Now** and wait for a few minutes.
 
   After your build is successful, go to the [HyperExecute dashboard](https://www.testmuai.com/login/?redirectTo=https://hyperexecute.lambdatest.com/hyperexecute) to monitor the progress of your tests.

@@ -2,9 +2,9 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-Welcome to HyperExecute, **an AI-Native Test Orchestration Cloud Platform**, designed to accelerate your End-to-End (E2E) testing, enabling test automation teams worldwide to achieve an accelerated time to market by providing **JIT (Just-in-time) testing infrastructure**.
+HyperExecute is the TestMu AI cloud for running automated test suites in parallel. You describe the run in one YAML file and start it with the [HyperExecute CLI](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/). HyperExecute then creates fresh virtual machines, splits your tests across them, and collects the logs, artifacts and reports in one place.
 
-If you want to learn more about HyperExecute and how it can enable your team, then you are the right place. This guide will help you take your first steps with HyperExecute, from understanding the basics to running your first test.
+New here? [Run a sample project](#lets-run-your-first-test) first, then point the same setup at your own suite.
 
 **On-premise teams start here**
 If your organization runs HyperExecute on-premise, start with the [On-Premise User Guide](/support/docs/hyperexecute-on-premise-user-guide/). It covers your own dashboard, the `--onprem-host` CLI flag and the main differences from the public cloud.

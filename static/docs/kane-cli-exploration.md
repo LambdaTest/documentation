@@ -2,6 +2,12 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
+useEffect(() => {
+    window.location.replace('https://www.testmuai.com/docs/kane-cli-exploration');
+  }, []);
+  return null;
+}
+
 `kane-cli explore` sends an explorer through your app. It clicks, types and follows links the way a curious tester
 would, and builds a **map** of what it finds: the app's screens, the flows between them, and **findings**: things that
 look broken, and places it couldn't get past, each with its evidence. While it explores, it also **designs tests**

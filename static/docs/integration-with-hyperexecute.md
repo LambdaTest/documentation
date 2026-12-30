@@ -15,3 +15,4 @@ Integration With TestMu AI Products
 ## Related integrations
 
 - [HyperExecute GitHub App Integration](/support/docs/hyperexecute-github-app-integration/) — trigger and manage HyperExecute jobs directly from the GitHub App.
+- [Provar integration with HyperExecute](/support/docs/hyperexecute-provar-integration/): run Provar tests for Salesforce on HyperExecute.

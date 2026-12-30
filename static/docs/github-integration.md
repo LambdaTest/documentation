@@ -2,9 +2,7 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-GitHub is one of the most popular community among software developers. It helps you with version control by providing a code hosting platform for all. From open source to business, one can share their codes, discover new ideas and discuss about roadblocks, all in order to deliver a better software. GitHub also serves as a project management tool. It allows a team to collaborate from all around the globe.
-
-The TestMu AI GitHub Integration allows you to create a card directly in your repository from TestMu AI platform. Push an issue to your respective repository anytime, even in the middle of your test session. The fields populated by you when marking as bug through TestMu AI are displayed as information on the bug in GitHub repository for that testing instance.
+Connect GitHub to TestMu AI to open a GitHub issue from a test session. You choose the repository, label and title, and TestMu AI attaches the screenshot and test environment details. To run tests on pull requests instead, see the [GitHub App](/support/docs/github-app-integration/).
 
 **GitHub Integration with TestMu AI, like all of our other integrations to 3rd party applications, is available as freemium as well as premium plan.**
 
@@ -30,7 +28,7 @@ You will be redirected to GitHub login page where you need to provide your login
 
 >
 **What is OAuth?**
-The purpose of OAuth is to bypass the authentication when two different applications interact using their respective APIs. GitHub APIs use OAuth 2.0s authorization code grant flow for generating access tokens on the users behalf.
+With OAuth you approve TestMu AI on a GitHub page, and GitHub gives it a token. TestMu AI never sees your GitHub password.
 
 Thats it! Go to Integrations again and you will be able to notice a green tick indicating that GitHub is successfully installed. You can now experience bug logging in a fly from any of your running test sessions in TestMu AI to your repository directly with a single click.
 
@@ -89,4 +87,4 @@ You can work with one integration at a time. So if you would want to integrate t
 
 **Step 3:** To remove the GitHub integration, click on **REMOVE** under the category My Integrations.
 
-That was all you need to know for TestMu AI + GitHub Integration. Increase your productivity with our integrations. If you still have any questions for us, please feel free to let us know. Our experts are always available on available on **chat** to help you out with any roadblock regarding our product. **Happy testing!**
+That was all you need to know for TestMu AI + GitHub Integration. Increase your productivity with our integrations. If you still have any questions for us, please feel free to let us know. Our experts are always available on **chat** to help you out with any roadblock regarding our product. **Happy testing!**

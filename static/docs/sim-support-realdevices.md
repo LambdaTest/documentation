@@ -2,11 +2,9 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-SIM & eSIM support allows testers to validate **SMS-driven workflows** on real mobile devices, including **OTP verification** and **two-factor authentication**. By using SIM-enabled devices manually, you can test SMS handling, **verify phone numbers**, and confirm secure onboarding processes without needing physical test phones in hand.
+To receive a real SMS or OTP during a manual test, turn on **SIM Enabled** under **Advanced Settings**, choose the country, carrier and SIM type, and start the session. The phone number is shown in the session under **Switch**, and messages arrive on the device screen.
 
-**SMS-based authentication** is a widely used security and identity verification method. Testing these flows manually on real devices ensures accurate results, provides hands-on visibility, and helps confirm a smooth experience for end-users.
-
-With **TestMu AI**, you can manually test SIM and eSIM scenarios on **Real Devices**. From selecting SIM-enabled devices in the dashboard to receiving OTPs directly on-screen, TestMu AI offers a complete setup for validating SMS-driven features during live testing sessions.
+To automate the same flow with Appium, see [SIM and eSIM automation](/support/docs/sim-support/).
 
 **Plus Plan Feature**
 This feature is available exclusively with the **Real Device Plus Live** Plan.

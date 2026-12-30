@@ -2,9 +2,7 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-Testing your webapp or applications often involves using sensitive data like passwords, API keys, and other credentials. Storing these secrets directly in your code can be risky and exposing them can lead to potential security breaches.
-
-HyperExecute provides a secure **Secret Management Vault** to keep your sensitive information safe. This doc covers **user-level secrets** that are tied to your individual account.
+Save passwords, API keys and tokens as secrets in HyperExecute, then use them in your YAML as `${{.secrets.KEY_NAME}}`, so they never sit in your code. This page covers secrets at three levels: your own account, one project, and the whole organization (Enterprise only).
 
 **On-premise deployments**
 On-prem, manage secrets from your organization's own HyperExecute dashboard. The `${{.secrets.}}` syntax is the same. See [Add Project secrets](/support/docs/hyperexecute-on-premise-user-guide/#add-project-secrets).
@@ -63,26 +61,26 @@ Consider these secret key names: `secretKey1` and `secretKey2`.
 
 ```yaml
 version: 0.1
+runson: linux
+autosplit: true
+concurrency: 1
 env:
-MyKey1: ${{.secrets.token}}
+MyKey1: ${{.secrets.secretKey1}}
 
-runson: win
 testDiscovery:
 type: raw
 mode: remote
-args:
-featureFilePath: ${Path}
+command: echo login-tests
 
-testRunnerCommand: npm run --username abc --password ${{.secrets.SecretKey2}}
+testRunnerCommand: npm run $test -- --username abc --password ${{.secrets.secretKey2}}
 ```
 
 - The `env` and `vars` sections within your YAML file are used to define variables.
-- The syntax `{{.secrets.secretKey1}}` allows you to access the corresponding secret value stored securely in HyperExecute.
+- The syntax `${{.secrets.secretKey1}}` allows you to access the corresponding secret value stored securely in HyperExecute.
 
-In the above sample YAML file:
+In the above sample YAML file, `login-tests` stands for a script in your `package.json`:
 
 - **MyKey1** in the env section uses `secretKey1`.
-- **MyKey2** in the vars section uses `secretKey2`.
 - **testRunnerCommand** utilizes `secretKey2` for the password.
 
 - By using secrets within your YAML file, you avoid embedding sensitive information directly in your code, enhancing security.
@@ -138,7 +136,7 @@ id: '1abc2345-56de-7890-f1cg-h2ij34k56789'
 
 # highlight-start
 env:
-LT_SECRET_KEY: ${{.secrets.token}}
+LT_SECRET_KEY: ${{.secrets.LT_SECRET_KEY}}
 # highlight-end
 ```
 

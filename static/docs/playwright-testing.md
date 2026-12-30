@@ -45,6 +45,8 @@ Clone the TestMu AI Playwright sample repository used in this document to follow
 npm install
 ```
 
+This installs a current Playwright version, which needs Node.js 20 or newer.
+
 3. Add the `wsEndpoint` (browser endpoint URL) to your test script.
 
 ```js
@@ -56,8 +58,8 @@ wsEndpoint: `wss://cdp.lambdatest.com/playwright?capabilities=${encodeURICompone
 **Windows**
 
 ```js
-set LT_USERNAME="YOUR_LAMBDATEST_USERNAME"
-set LT_ACCESS_KEY="YOUR_LAMBDATEST_ACCESS_KEY"
+set LT_USERNAME=YOUR_LAMBDATEST_USERNAME
+set LT_ACCESS_KEY=YOUR_LAMBDATEST_ACCESS_KEY
 ```
 
 **macOS/Linux**
@@ -69,7 +71,7 @@ export LT_ACCESS_KEY="YOUR_LAMBDATEST_ACCESS_KEY"
 
 ## Run Your First Test
 
-This section builds a single Playwright script that connects to the TestMu AI grid and runs one test. Start with the connection snippet, then use the full script that searches Bing and reports its status.
+This section builds a single Playwright script that connects to the TestMu AI grid and runs one test. Start with the connection snippet, then use the full script that searches DuckDuckGo and reports its status.
 
 Prefer not to edit your test scripts? Run your existing Playwright suite on the grid with **no code changes** using the SDK. See [Run Tests With the SDK](#run-tests-with-the-sdk).
 
@@ -97,7 +99,7 @@ wsEndpoint: `wss://cdp.lambdatest.com/playwright?capabilities=${encodeURICompone
 })
 ```
 
-After the connection is in place, you can run your first Playwright test on TestMu AI. The full test script below searches the term `TestMu AI` on DuckDuckGo and marks the session as passed or failed based on the page title.
+After the connection is in place, you can run your first Playwright test on TestMu AI. The full test script below searches the term `TestMu AI` on DuckDuckGo and marks the session as passed or failed based on the page title. Save it as `playwright-single.js` in the `playwright-test-js` folder.
 
 ```js
 const { chromium } = require('playwright')
@@ -146,10 +148,10 @@ await browser.close()
 
 ```
 
-2. Run the test with the command below.
+2. Run the test with the command below. To run the test files that come with the sample instead, use `npm run test`.
 
 ```bash
-npm run test
+node playwright-single.js
 ```
 
 ## Run Tests in Parallel
@@ -253,7 +255,7 @@ If you would rather not edit your scripts to connect to the grid, run your exist
 **1. Install the SDK** as a dev dependency in your project:
 
 ```bash
-npm install @lambdatest/playwright-node-sdk
+npm install --save-dev @lambdatest/playwright-node-sdk
 ```
 
 **2. Generate the config file,** then set your credentials, platforms, and run settings in it:
@@ -324,7 +326,7 @@ browserVersion: "latest"
 npx playwright-node-sdk playwright test
 ```
 
-When you run this, the SDK reads `lambdatest.yml`, starts the TestMu AI Tunnel if enabled, generates a temporary Playwright config that connects to the grid, runs your tests, and reports results (video, screenshots, network, and console logs) to your Dashboard.
+When you run this, the SDK reads `lambdatest.yml`, starts the TestMu AI Tunnel if enabled, generates a temporary Playwright config that connects to the grid, runs your tests, and reports results to your Dashboard: a video and a screenshot of each command by default in the sample file, plus network and console logs when you set `network` and `console` to `true`.
 
 ### Override Your Playwright Config
 
@@ -341,8 +343,8 @@ testDir: './tests'
 
 ```yaml
 playwrightConfigOptions:
-testMatch: /.*\.e2e\.js/
-testIgnore: /.*\.spec\.js/
+testMatch: '**/*.e2e.js'
+testIgnore: '**/*.spec.js'
 ```
 
 - **setup** and **teardown** are scripts that run before and after your suite:
@@ -355,7 +357,7 @@ testMatch: '**/*.setup.ts'
 teardown: 'teardown1'
 teardown:
 - name: 'teardown1'
-testMatch: '/teardown\.ts/'
+testMatch: '**/teardown.ts'
 ```
 
 - **use** sets global options applied to every test in the run, such as a shared `baseURL`:

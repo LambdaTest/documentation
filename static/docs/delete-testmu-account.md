@@ -2,7 +2,7 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-This documentation will guide you through the steps to delete your TestMu AI account.
+You can ask to delete your TestMu AI account from **Account Settings**. On a free plan you confirm by email. On a paid plan you cancel the subscription first. Deletion cannot be undone.
 
 ## Deleting Freemium Account
 
@@ -37,7 +37,7 @@ As an admin, you can remove the members from an organization.
 
 **Step 1**: Login to your TestMu AI account. Navigate to the upper-right corner and click on **'Profile'**.
 
-**Step 2**: From the dropdown, click on **Account Settings**.
+**Step 2**: From the dropdown, click on **Organization Settings**.
 
 **Step 3**: Navigate to the user that you want to delete. Click on the **three dots** next to the user.
 

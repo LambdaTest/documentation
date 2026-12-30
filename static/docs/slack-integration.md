@@ -41,3 +41,7 @@ The TestMu AI Slack Integration enables users to share or push bugs to their spe
 **Step 3:** Click on the **Remove** button.
 
 >That was all you need to know for TestMu AI + Slack Integration. Increase your productivity multifold with our integrations. If you still have any questions for us, please feel free to let us know. Our experts are always **available on chat** to help you out with any roadblock regarding our product. Happy testing!
+
+## Related guides
+
+- [Webex Teams integration](/support/docs/webex-teams-integration/)

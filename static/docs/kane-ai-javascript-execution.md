@@ -21,8 +21,6 @@ To switch to JavaScript execution mode, type the forward slash `/` or click on t
 ### Step 3: Write or Paste Your JavaScript Code
 Now, you can write or paste your custom JavaScript code snippet directly into the text field. A sample JavaScript code:
 
-
-
 ```javascript
 function simulateTyping(element, text) {
 element.value = '';  // Clear any existing value
@@ -63,8 +61,6 @@ Once your code is ready, simply press Enter. KaneAI will run your custom JavaScr
 If your JavaScript snippet contains return values, KaneAI will automatically save these values in a variable that can be used later in the test. The output from your JavaScript code will be captured and assigned to a variable. This variable will be available for use throughout your test execution.
 
 For example, in the code snippet provided:
-
-
 
 ```javascript
 return {"First name": "Jane", "Last name": "Doe", "email": "user@example.com"};

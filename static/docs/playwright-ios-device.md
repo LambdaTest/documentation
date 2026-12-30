@@ -46,7 +46,7 @@ If you write Playwright tests and need to verify behavior on real iPhones and iP
 Playwright testing on real iOS devices is currently in **Beta**. To enable this feature for your organization, please contact your account team to have the feature flag turned on.
 
 **Supported Versions**
-- Playwright versions **v1.53.0** to **v1.60.0** are supported for iOS Real Device testing (excluding **v1.54.0**).
+- Playwright versions **v1.53.0** to **v1.65.0** are supported for iOS Real Device testing (excluding **v1.54.0**).
 - All languages use the **stock Playwright packages**, with no custom forks or client-side changes required.
 - Playwright v1.53.0 is currently supported for Playwright C# (for Android & iOS).
 
@@ -57,8 +57,8 @@ Before you run a test, set your TestMu AI username and access key in your enviro
 **Windows**
 
 ```bash
-set LT_USERNAME="YOUR_LAMBDATEST_USERNAME"
-set LT_ACCESS_KEY="YOUR_LAMBDATEST_ACCESS_KEY"
+set LT_USERNAME=YOUR_LAMBDATEST_USERNAME
+set LT_ACCESS_KEY=YOUR_LAMBDATEST_ACCESS_KEY
 ```
 
 **macOS/Linux**
@@ -237,6 +237,7 @@ python playwright_ios_test.py
 ```java title="PlaywrightIosTest.java"
 package com.lambdatest;
 
+import java.util.HashMap;
 import com.microsoft.playwright.*;
 import com.google.gson.Gson;
 import java.net.URLEncoder;
@@ -245,19 +246,18 @@ import java.util.Map;
 
 public class PlaywrightIosTest {
 public static void main(String[] args) {
-Map<String, Object> ltOptions = Map.of(
-"platformName", "ios",
-"deviceName", "iPhone 16",
-"platformVersion", "18",
-"isRealMobile", true,
-"build", "Playwright iOS Build",
-"name", "Playwright iOS Test",
-"user", System.getenv("LT_USERNAME"),
-"accessKey", System.getenv("LT_ACCESS_KEY"),
-"network", true,
-"video", true,
-"console", true
-);
+Map<String, Object> ltOptions = new HashMap<>();
+ltOptions.put("platformName", "ios");
+ltOptions.put("deviceName", "iPhone 16");
+ltOptions.put("platformVersion", "18");
+ltOptions.put("isRealMobile", true);
+ltOptions.put("build", "Playwright iOS Build");
+ltOptions.put("name", "Playwright iOS Test");
+ltOptions.put("user", System.getenv("LT_USERNAME"));
+ltOptions.put("accessKey", System.getenv("LT_ACCESS_KEY"));
+ltOptions.put("network", true);
+ltOptions.put("video", true);
+ltOptions.put("console", true);
 
 Map<String, Object> capabilities = Map.of("LT:Options", ltOptions);
 String capsJson = new Gson().toJson(capabilities);
@@ -547,7 +547,7 @@ After a run finishes, open the TestMu AI Automation Dashboard to review your Pla
 
 Some websites show a pop-up, such as a notification prompt, after the page loads. The pop-up blocks clicks on the elements behind it. Add a notification handler that clicks the pop-up's dismiss button when it appears and continues when it does not. This lets the same test pass whether or not the pop-up is shown. Below is a sample snippet demonstrating how to handle a notification pop-up after the website has loaded.
 
-```bash
+```javascript
 const { errors } = require("playwright");
 
 async function dismissNotificationPrompt(page) {
@@ -565,7 +565,7 @@ await page.goto("https://your-website.com");
 await dismissNotificationPrompt(page);
 ```
 
-```bash
+```python
 from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
 
 def dismiss_notification_prompt(page):
@@ -581,8 +581,8 @@ page.goto("https://your-website.com")
 dismiss_notification_prompt(page)
 ```
 
-```bash
-static void dismissChromeNotificationPrompt(Page page) {
+```java
+static void dismissNotificationPrompt(Page page) {
 Locator noThanks = page.getByText("No thanks");
 try {
 noThanks.waitFor(new Locator.WaitForOptions()
@@ -596,7 +596,7 @@ noThanks.click();
 
 // Call after page load
 page.navigate("https://your-website.com");
-dismissChromeNotificationPrompt(page);
+dismissNotificationPrompt(page);
 ```
 
 ## Related Playwright Guides

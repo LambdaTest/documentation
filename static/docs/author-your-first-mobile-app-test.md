@@ -8,7 +8,7 @@ In this guide, we'll walk you through how you can author your mobile app tests u
 
 **Step 1:** From the KaneAI dashboard, click on **Author App Test**.
 
-**Step 2:** A modal would appear from the side. Upload the app you want to test.
+**Step 2:** A modal would appear from the side. Upload the app you want to test, or select one under **Uploaded Apps**. To use a build from Firebase App Distribution instead, see [Install an app from Firebase](#install-an-app-from-firebase).
 
 **Step 3:** Choose your preferred device and the OS version.
 
@@ -27,3 +27,21 @@ Your test is saved as **Ready** when every step has run and passed, which is als
 **Step 8:** Now, select your **Project** and the folder where you want to save your test cases. The **Test Name** and **Description** will be generated automatically, but you can also edit them. Select your test's **Type** and **Status**, as well as the necessary tags that will allow you to search for it later.
 
 **Step 9:** To execute your test, click on the **Execute test case** button and you will be redirected to the HyperExecute dashboard where your tests will be executed.
+
+## Install an app from Firebase
+
+You can author a test on a release from Firebase App Distribution without uploading the build yourself. Connect your Firebase project once, then select a release each time you author.
+
+Before you start, create an OAuth client for your Firebase project in Google Cloud. See [Test Apps Installed via Firebase App Distribution](/support/docs/install-apps-from-firebase/) for the steps.
+
+**Step 1:** In the **Author app test** panel, expand **Install from Firebase** and click **Add project**.
+
+**Step 2:** The **Integrate with Firebase** dialog shows a site address. Add it under **Authorised JavaScript origins** of your OAuth client. Then click **Upload a Config file** to upload the OAuth client file, or click **Connect with credentials**.
+
+**Step 3:** If you chose **Connect with credentials**, enter the **Project ID**, **Client ID** and **Secret Key**, then click **Sign in with Google** and select your Google account.
+
+**Step 4:** After the project connects, click **Share now** to connect your entire team to the project, or click **Don't share** to keep it to yourself.
+
+**Step 5:** Select the project under **Install from Firebase**, expand an app, and select the release you want to test. Use the search box to find a release by version, build number or notes. To fetch the latest release, click the sync icon on the release row.
+
+**Step 6:** Choose your device and OS version, then click **Start Testing**.

@@ -18,11 +18,9 @@
 
 # SIM Support On Public Real Devices
 
-SIM & eSIM support enables testing of SMS-driven use cases on real mobile devices, such as **OTP verification** and **two-factor authentication** workflows. By automating SIM interactions, teams can validate SMS handling, **verify phone numbers**, and confirm secure onboarding processes without relying on physical test phones.
+To test an SMS or OTP flow in Appium, request a real device that has a SIM: set `enableSim` to `true` and choose the country and carrier in `simOptions`. Your script can then read the device's phone number, trigger the text message from your own system, and read the code from the message.
 
-**SMS-based authentication** is one of the most widely used security and identity verification methods. Automating these flows ensures consistent validation, reduces manual effort, and helps uncover edge cases early in the testing cycle.
-
-With **TestMu AI**, you can automate SIM and eSIM scenarios on **Real Devices**. From requesting SIM-enabled devices to retrieving phone numbers and polling incoming SMS for OTP validation, TestMu AI provides an end-to-end setup for testing SMS-driven features in your automation suite.
+To do the same by hand in a live session, see [SIM and eSIM on real devices](/support/docs/sim-support-realdevices/).
 
 **Plus Plan Feature**
 This feature is available exclusively with the **Real Device Plus Automation Cloud** Plan.
@@ -58,7 +56,7 @@ When automating SIM or eSIM scenarios on real devices, you can **customize** you
 | Configuration | Type       | Example                  | Description |
 |-----------|------------|--------------------------|-------------|
 | region    | String     | "IND", "USA" ,"IRL"            | ISO country code for SIM region. |
-| carrier   | String  | ["airtel"] or ["jio","vodafone"] | Select preferred carrier(s). |
+| carrier   | Array of strings | ["airtel"] or ["jio","vodafone"] | Select preferred carrier(s). |
 | esim      | Boolean    | true                     | Request an eSIM-enabled device (iOS only). |
 
 Region and carrier values are case-sensitive. Make sure to enter them exactly as shown in the example above.
@@ -75,11 +73,11 @@ desired_caps = {
 'platformName': 'iOS',
 'platformVersion': '16.0',
 'deviceName': 'iPhone 14',
+'isRealMobile': True,
 'app': 'YOUR_APP_ID',
 'enableSim': True,
 'simOptions': {
-'region': 'IND',
-'carrier': ['airtel', 'vodafone'],
+'region': 'USA',
 'esim': True
 }
 }
@@ -88,8 +86,9 @@ desired_caps = {
 ```python title="Android(.apk)"
 desired_caps = {
 'platformName': 'Android',
-'platformVersion': '16',
+'platformVersion': '15',
 'deviceName': 'Galaxy S25',
+'isRealMobile': True,
 'app': 'YOUR_APP_ID',
 'enableSim': True,
 'simOptions': {
@@ -98,6 +97,8 @@ desired_caps = {
 }
 }
 ```
+
+With Appium Python Client 2.3.0 or later, put these settings in an `lt:options` dictionary, as shown in [Appium with Python](/support/docs/appium-python/).
 
 ### Step 2: Retrieve SIM Properties at Runtime
 

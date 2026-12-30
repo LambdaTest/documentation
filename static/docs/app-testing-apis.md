@@ -2,7 +2,7 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-In this documentation, we look at some APIs that will help you optimize your mobile app testing workflow. If you are performing live or automated app testing, you can use these APIs in your scripts to perform various actions.
+Use these REST APIs to list available devices, upload an app, list or delete uploaded apps, and check whether an upload has finished processing. Each one has a cURL example.
 
 ## Fetching The Devices Available for Testing
 
@@ -20,16 +20,16 @@ To fetch the Devices that are available for running Tests.
 
 | PARAMETER | EXAMPLE | DESCRIPTION |
 |-----------------|-------------|------------|
-| `custom_id` | `-F "custom_id="Proverbial_1.0"` | You do not have to remember the `app_URL` and only use the `custom_id` to run your automation on the same app. |
+| `custom_id` | `-F "custom_id=Proverbial_1.0"` | You do not have to remember the `app_URL` and only use the `custom_id` to run your automation on the same app. |
 | `storage` | `-F "storage=file"`  DEFAULT: `url` | Used to change the way TestMu AI stores the link.  Used when we Upload using App URL |
 | `visibility` | `-F "visibility=team"`  DEFAULT: `individual` | Used to change the visibility of the application being uploaded. Once the app is uploaded using the `team`, everyone in the organisation can use the same URL to run the tests. |
 
 **Using App File:**
 
-{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "appFile=@"/Users/macuser/Downloads/Appname.apk"" -F "name="appname""
+{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "appFile=@/Users/macuser/Downloads/Appname.apk" -F "name=appname"
 `}
 
-{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/virtualDevice" -F "appFile=@"/Users/macuser/Downloads/Appname.apk"" -F "name="appname""
+{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/virtualDevice" -F "appFile=@/Users/macuser/Downloads/Appname.apk" -F "name=appname"
 `}
 
 **Using App URL:**
@@ -39,7 +39,7 @@ To fetch the Devices that are available for running Tests.
 {`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/virtualDevice" -F "url=https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_android.apk" -F "name=Proverbial_App" -F "custom_id=sampleName" -F "storage=url" -F "visibility=individual"`}
 
 - If you do not have any **.apk** or **.ipa** file, you can run your sample tests on TestMu AI by using our sample :link: [Android app](https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_android.apk) or sample :link: [iOS app](https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_ios.ipa).
-- Response of above cURL will be a **JSON** object containing the `App URL` of the format - ``lt://APP123456789123456789``
+- The response is a **JSON** object. The app URL is in the `app_url` field, in the format `lt://APP123456789123456789`.
 
 ## Fetching your Applications for Real Devices
 
@@ -200,3 +200,9 @@ To fetch the next page, increase `offset` by the `count` value from the previous
 `latest_attempt_only`, `limit`, and `offset` apply only when `include_session=true`.
 
 >That’s all! In case you have any questions or need any additional information, you could reach out at our **24X7 Chat Support** or mail us directly at support@testmuai.com.
+
+## Related Docs
+
+- [Upload Apps on the Real Device Cloud](/support/docs/upload-apps-on-real-device-cloud/)
+- [Upload Files and Media to Real Devices (Appium)](/support/docs/upload-media/)
+- [Desired Capabilities in Appium](/support/docs/desired-capabilities-in-appium/)

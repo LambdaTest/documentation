@@ -42,3 +42,7 @@ type: html
 
 ### Step 3: Execute Your Tests
 Run your Cypress tests on HyperExecute using the CLI. After your job completes, you can visit the HyperExecute dashboard to download and view the consolidated Mochawesome report.
+
+## Related guides
+
+- [Use multiple Cypress reporters](/support/docs/cyp-multi-reporters/)

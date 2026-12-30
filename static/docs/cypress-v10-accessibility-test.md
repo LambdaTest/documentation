@@ -138,3 +138,7 @@ Now execute your tests and visit the [Automation Dashboard](https://www.testmuai
 ```bash
 lambdatest-cypress-cli run
 ```
+
+## Related guides
+
+- [Accessibility testing on HyperExecute with Cypress v9](/support/docs/cypress-v9-hyprerexecute-accessibility-tests/): the same checks for a project that is still on Cypress 9.

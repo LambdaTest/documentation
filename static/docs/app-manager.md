@@ -63,6 +63,49 @@ Once your apps are uploaded, you can easily search and filter them using the too
   -  **Search** through the uploaded App versions.
   -  Run any version by clicking the **Green Run** button or recent version by clicking on **Run App**.
 
+### Sorting Builds
+On the **Builds** tab of an app, click the **Sort** button next to the search bar to choose the order of the builds.
+
+- **Sort by**:
+
+  - **Last updated** – the date the build was last updated. This is the default.
+
+  - **Upload date** – the date the build was uploaded.
+
+- **Order**:
+
+  - **Newest on top** – this is the default.
+
+  - **Oldest on top**
+
+- The date shown on each build follows the selected sort option.
+- Your sort choice is saved in your browser and applies to every app in the App Manager.
+
+### Filtering Builds by OS
+
+The **OS Filter** on the **Builds** tab lets you narrow the builds of an app by their type. The options depend on the platform of the app:
+
+| Platform | Filter Options |
+|----------|---------------------------|
+| Android  | All, Android, Espresso-android, Flutter-android |
+| iOS      | All, iOS, Xcuit-ios, Flutter-ios |
+
+The selected filter is kept when you reload the page.
+
+## Framework Support
+Apps and test suites uploaded for **Espresso**, **XCUITest** and **Flutter** tests are listed in the App Manager along with your other builds. They appear under the same app as the builds that share their Package Name or Bundle ID.
+
+| Framework | Platform | Build Type |
+|----------|----------|---------------------------|
+| Espresso | Android | Espresso-android |
+| Flutter  | Android | Flutter-android |
+| XCUITest | iOS | Xcuit-ios |
+| Flutter  | iOS | Flutter-ios |
+
+- Each framework build shows its **build type** as a tag on the build, so you can tell it apart from a regular Android or iOS build.
+- Use the **OS Filter** on the **Builds** tab to view the builds of a single framework.
+- An app uploaded for a framework can be run on a Real Device by clicking the **Green Run** button. A test suite is listed for reference and cannot be run from the App Manager.
+
 ### Release Notes for Versions
 For each app version, you can add multiline release notes to help differentiate between multiple builds.
 - To add release notes, open the three dots menu on the desired version in the App Card and click Version Details.

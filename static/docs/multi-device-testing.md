@@ -45,3 +45,7 @@ Once devices have been added to the session, you will see an option called **Mul
   |Settings|Update global settings such as idle timeout, language and timezone for all devices at once|
 
 - Currently, **Record Session** downloads are not compatible with QuickTime Player. If you are using macOS, you may need an alternative media player to view the recordings.
+
+### Step 4: Sync Interactions Across Devices
+
+To mirror taps, typing, scrolls and swipes from one device to all the others, click **Sync Multi Devices** in the left toolbar. All devices must run the same platform and the same app version. This feature is currently in **Beta**. For details, see [Multi Device Sync](/support/docs/multi-device-sync/).

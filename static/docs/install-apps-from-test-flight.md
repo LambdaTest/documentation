@@ -2,9 +2,7 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-TestMu AI provides a seamless testing environment for beta versions of mobile applications on real iOS devices. With TestFlight preinstalled, developers can log into TestFlight, install their beta apps on iOS devices, and test before the apps are released on the App Store. This allows developers to effectively assess and improve app performance and user experience prior to launch.
-
-Let's dive in to learn how to test apps installed from Test Flight.
+TestFlight is already installed on TestMu AI real iOS devices. Sign in with your tester account during a session to install and test your beta build.
 
 **Step 1**: Login to your TestMu AI account. Visit **Real Device** from the left panel and navigate to the **App Testing**.
 

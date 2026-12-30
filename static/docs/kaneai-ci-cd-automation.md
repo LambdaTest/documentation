@@ -44,7 +44,7 @@ Replace `` with the actual ID from the URL and set additional optional parameter
 - **report_enabled**: Set to `true` to generate an HTML report for the test run. The report can be accessed from the HyperExecute Job page after execution. See [Reports](/support/docs/kaneai-hyperexecute-test-run-execution/#reports) for details.
 - **extent_report_enabled**: Set to `true` to generate an Extent report for the test run. The report can be accessed from the HyperExecute Job page after execution. Only one report type can be enabled at a time. Use either `report_enabled` or `extent_report_enabled`, not both.
 - **report_email_to**: An array of email addresses to receive the test run report via email after execution. Maximum 10 email addresses. Only works when `report_enabled` is set to `true`.
-- **callback_url**: An HTTPS URL that receives one `POST` with the job status and test counts when each job of the test run finishes. Not supported for sequential test runs. See [Receive the Job Status via a Callback URL](/support/docs/hyperexecute-job-callback/).
+- **callback_url**: An HTTPS URL that receives one `POST` with the job status and test counts when the job of the test run finishes. Not supported for sequential test runs. See [Receive the Job Status via a Callback URL](/support/docs/hyperexecute-job-callback/).
 
 Test case failure retries are supported only for code exported from **May 10, 2026 onwards**. For previously exported code, retries are triggered only on test runner command failure. To use this capability, regenerate the code export for your test cases in Test Manager.
 
@@ -100,21 +100,29 @@ curl --location 'https://test-manager-api.lambdatest.com/api/atm/v1/hyperexecute
 "report_enabled": false, #Optional, set true to generate HTML report
 "extent_report_enabled": false, #Optional, set true to generate Extent report
 "report_email_to": ["email1@example.com"], #Optional, array of email addresses to receive report (max 10)
-"callback_url": "https://your-server.example.com/hyperexecute/callback" #Optional, HTTPS URL called when each job finishes
+"callback_url": "https://your-server.example.com/hyperexecute/callback" #Optional, HTTPS URL called when the job finishes
 }'
 ```
 
 #### Sample API Response:
 
-The API response contains the job ID for both jobs created for desktop web tests as well as mobile tests on real devices. Here is a sample response for a test run which contains both app and web test cases:
+The API response contains the ID and the link of the HyperExecute job created for the test run. The fields that carry them depend on the test cases in the test run:
+
+| Test run contains | Job ID is in | Job link is in |
+|---|---|---|
+| Web test cases only | `job_id` | `job_link` |
+| Web and app test cases | `job_id` | `job_link` |
+| App test cases only | `app_job_id` | `mobile_job_link` |
+
+Here is a sample response for a test run which contains both app and web test cases:
 
 ```yaml
 {
 "job_id": "abcd1234-abcd-1234-abcd-1234abcd1234",
-"app_job_id": "abcd1234-abcd-1234-abcd-1234abcd1234",
+"app_job_id": "",
 "test_run_id": "01LAMBDATEST2024KANEAIJ8NPGDP",
 "job_link": "https://hyperexecute.lambdatest.com/hyperexecute/task?jobId=<job_id>",
-"mobile_job_link": "https://hyperexecute.lambdatest.com/hyperexecute/task?jobId=<app_job_id>"
+"mobile_job_link": null
 }
 ```
 
