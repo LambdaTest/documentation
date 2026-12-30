@@ -135,7 +135,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       },
       {
         "@type": "SoftwareSourceCode",
-        "name": "For example, if your SessionID is HJKXM-RHZL1-SVPWY-AB8X6, the URL becomes",
+        "name": "For example, if your TestID is HJKXM-RHZL1-SVPWY-AB8X6, the URL becomes",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
         "text": "https://automation.lambdatest.com/public/video?testID=HJKXM-RHZL1-SVPWY-AB8X6&auth=AUTH_TOKEN"
@@ -145,7 +145,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Step 2 - Generate the AUTH_TOKEN (Java)",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Java",
-        "text": "MessageDigest m = MessageDigest.getInstance(\"MD5\");\nString s = \"username:access_key\";\nm.update(s.getBytes(), 0, s.length());\nSystem.out.println(\"MD5: \" + new BigInteger(1, m.digest()).toString(16));"
+        "text": "MessageDigest m = MessageDigest.getInstance(\"MD5\");\nString s = \"username:access_key\";\nm.update(s.getBytes(), 0, s.length());\nSystem.out.println(\"MD5: \" + String.format(\"%032x\", new BigInteger(1, m.digest())));"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -166,7 +166,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "C#",
         "codeSampleType": "code snippet",
         "programmingLanguage": "C#",
-        "text": "byte[] inputBytes = System.Text.Encoding.ASCII.GetBytes(\"username:access_key\");\nbyte[] hashBytes = System.Security.Cryptography.MD5.Create().ComputeHash(inputBytes);\nStringBuilder sb = new StringBuilder();\nfor (int i = 0; i < hashBytes.Length; i++)\n{\n    sb.Append(hashBytes[i].ToString(\"X2\"));\n}\nConsole.WriteLine(\"AUTH_TOKEN: \" + sb.ToString());"
+        "text": "byte[] inputBytes = System.Text.Encoding.ASCII.GetBytes(\"username:access_key\");\nbyte[] hashBytes = System.Security.Cryptography.MD5.Create().ComputeHash(inputBytes);\nStringBuilder sb = new StringBuilder();\nfor (int i = 0; i < hashBytes.Length; i++)\n{\n    sb.Append(hashBytes[i].ToString(\"x2\"));\n}\nConsole.WriteLine(\"AUTH_TOKEN: \" + sb.ToString());"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -333,7 +333,7 @@ Open the test on the **Automation Dashboard**. In the test summary, click the **
 
 <img loading="lazy" src={require('../assets/images/uploads/get-test-id.webp').default} alt="Test detail page with the Test ID button highlighted in the test summary" width="1597" height="892" className="doc_img"/>
 
-For example, if your SessionID is `HJKXM-RHZL1-SVPWY-AB8X6`, the URL becomes:
+For example, if your TestID is `HJKXM-RHZL1-SVPWY-AB8X6`, the URL becomes:
 
 <VerifiedTag value="Verified" />
 
@@ -355,7 +355,7 @@ Create the AUTH_TOKEN by computing an MD5 hash of your `username:access_key` str
 MessageDigest m = MessageDigest.getInstance("MD5");
 String s = "username:access_key";
 m.update(s.getBytes(), 0, s.length());
-System.out.println("MD5: " + new BigInteger(1, m.digest()).toString(16));
+System.out.println("MD5: " + String.format("%032x", new BigInteger(1, m.digest())));
 ```
 
 </TabItem>
@@ -388,7 +388,7 @@ byte[] hashBytes = System.Security.Cryptography.MD5.Create().ComputeHash(inputBy
 StringBuilder sb = new StringBuilder();
 for (int i = 0; i < hashBytes.Length; i++)
 {
-    sb.Append(hashBytes[i].ToString("X2"));
+    sb.Append(hashBytes[i].ToString("x2"));
 }
 Console.WriteLine("AUTH_TOKEN: " + sb.ToString());
 ```

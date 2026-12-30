@@ -209,5 +209,5 @@ Click on the **Export Button** displayed in the screenshot below, and your logs 
 
 - Test execution logging covering test scenario execution, test result tracking, evaluation result logging, and audit logging as a supported test category for agent validation.
 
-- Database audit trail with timestamped database operations, organization-level data isolation, user-level activity tracking, and long-term historical data preservation.
+- Database audit trail with timestamped database operations, organization-level data isolation, and user-level activity tracking.
 ---

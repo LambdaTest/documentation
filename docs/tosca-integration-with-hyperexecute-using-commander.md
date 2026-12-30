@@ -106,7 +106,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 
 # Tosca Integration using Commander
 
-This documentation provides a detailed guide on seamlessly integrating Tosca with HyperExecute.
+To run Tosca tests from Tosca Commander, create a Tosca project in the HyperExecute dashboard, enter your license, database and workspace details, and pick the execution lists to run. You can also start the run from a YAML file and the CLI.
 
 ## Pre-requisite: 
     
