@@ -93,7 +93,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "name": "NodeJS",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "let username = process.env.LT_USERNAME,\naccessKey = process.env.LT_ACCESS_KEY,"
+        "text": "let username = process.env.LT_USERNAME,\n    accessKey = process.env.LT_ACCESS_KEY;"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -114,14 +114,14 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "name": "C#",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "var lambdatestUserName =\n    Environment.GetEnvironmentVariable(\"LT_USERNAME\", EnvironmentVariableTarget.User);     \nvar lambdatestAccessKey =\n    Environment.GetEnvironmentVariable(\"LT_ACCESS_KEY\", EnvironmentVariableTarget.User);"
+        "text": "var lambdatestUserName =\n    Environment.GetEnvironmentVariable(\"LT_USERNAME\");     \nvar lambdatestAccessKey =\n    Environment.GetEnvironmentVariable(\"LT_ACCESS_KEY\");"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "PHP",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "$user = getenv('LT_USERNAME')\n$accesskey = getenv('LT_ACCESS_KEY')"
+        "text": "$user = getenv('LT_USERNAME');\n$accesskey = getenv('LT_ACCESS_KEY')"
       }
     ],
     "dateModified": "2026-06-02T12:20:54+05:30"
@@ -179,8 +179,8 @@ Export your credentials in the bash profile to make them available across termin
 
 <div className="lambdatest__codeblock">
 <CodeBlock className="language-javascript">
-{`$ export LT_USERNAME="${ YOUR_LAMBDATEST_USERNAME()}"
-$ export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
+{`export LT_USERNAME="${ YOUR_LAMBDATEST_USERNAME()}"
+export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 </CodeBlock>
 </div>
         
@@ -200,7 +200,7 @@ Add your credentials as System variables through the Windows Environment Variabl
 
 3. You will see a dialog prompt for **Environment Variables**. Click on **New** under the **System variables**.
 4. Enter `LT_USERNAME` as the **Variable name** & provide your `TestMu AI Username` as the **Variable value**.
-5. Hit **Ok** & repeat the steps to add `TestMu AI Access Key` as another **System Environment Variable**.
+5. Hit **Ok** & repeat the steps with `LT_ACCESS_KEY` as the **Variable name** & your `TestMu AI Access Key` as the value to add another **System Environment Variable**.
 
 ## Incorporating Environment Variables in Selenium Automation Scripts
 ---
@@ -239,7 +239,7 @@ lambdatest_access_key = os.environ["LT_ACCESS_KEY"]
 
 <VerifiedTag value="Verified" />
 
-```
+```javascript
 let username = process.env.LT_USERNAME,
 accessKey = process.env.LT_ACCESS_KEY,
 ```
@@ -274,11 +274,11 @@ exports.config = {
 
 <VerifiedTag value="Verified" />
 
-```
+```javascript
 var lambdatestUserName =
-    Environment.GetEnvironmentVariable("LT_USERNAME", EnvironmentVariableTarget.User);     
+    Environment.GetEnvironmentVariable("LT_USERNAME");     
 var lambdatestAccessKey =
-    Environment.GetEnvironmentVariable("LT_ACCESS_KEY", EnvironmentVariableTarget.User);
+    Environment.GetEnvironmentVariable("LT_ACCESS_KEY");
 ```
 
 ### PHP
@@ -289,7 +289,7 @@ var lambdatestAccessKey =
 <VerifiedTag value="Verified" />
 
 ```
-$user = getenv('LT_USERNAME')
+$user = getenv('LT_USERNAME');
 $accesskey = getenv('LT_ACCESS_KEY')
 ```
 

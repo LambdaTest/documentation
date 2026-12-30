@@ -127,7 +127,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 
 # Tosca Integration using DEX
 
-This documentation provides a detailed guide on seamlessly integrating Tosca with HyperExecute using DEX.
+To run Tosca tests through your Distributed Execution (DEX) server, create a **Tosca with DEX** project in HyperExecute, enter your license and database details, and point it at the server.
 
 ## Prerequisites
 

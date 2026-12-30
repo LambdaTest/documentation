@@ -81,21 +81,21 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Code sample 1",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "      curl -O https://downloads.lambdatest.com/hyperexecute/darwin/hyperexecute\n      chmod u+x hyperexecute\n      ./hyperexecute --user <your_username> --key <your_access_key> --config hyperexecuteStatic.yaml"
+        "text": "      curl -O https://downloads.lambdatest.com/hyperexecute/darwin/hyperexecute\n      chmod u+x hyperexecute\n      ./hyperexecute --user <your_username> --key <your_access_key> --config <RELATIVE_PATH_OF_YOUR_YAML_FILE>"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Code sample 2",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "        curl -O https://downloads.lambdatest.com/hyperexecute/windows/hyperexecute.exe \n        hyperexecute.exe -u <your_username> -k <your_access_key> -i <path_of_RELATIVE_PATH_OF_YOUR_YAML_FILE>"
+        "text": "        curl -O https://downloads.lambdatest.com/hyperexecute/windows/hyperexecute.exe \n        hyperexecute.exe --user <your_username> --key <your_access_key> --config <RELATIVE_PATH_OF_YOUR_YAML_FILE>"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Sample Jenkins File",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "pipeline {\n    agent { label 'linux' }\n\n    stages {\n        stage('Run the suite on HyperExecute') {\n            steps {\n                withCredentials([usernamePassword(credentialsId: 'testmu-hyperexecute',\n                                                  usernameVariable: 'LT_USERNAME',\n                                                  passwordVariable: 'LT_ACCESS_KEY')]) {\n                    sh '''\n                        set -eu\n                        curl -fsSL -O https://downloads.lambdatest.com/hyperexecute/linux/hyperexecute\n                        chmod u+x hyperexecute\n                        ./hyperexecute --user \"$LT_USERNAME\" --key \"$LT_ACCESS_KEY\" --config hyperexecute.yaml\n                    '''\n                }\n            }\n        }\n    }\n}"
+        "text": "pipeline {\n    agent { label 'linux' }\n\n    environment {\n        // Jenkins credentials that hold your username and access key\n        LT_USERNAME = credentials('LT_USERNAME')\n        LT_ACCESS_KEY = credentials('LT_ACCESS_KEY')\n    }\n\n    stages {\n<<<<<<< stage\n        stage('Run the suite on HyperExecute') {\n||||||| base\n        # Download and Run Hyperexecute stage (optional)\n        stage('Download & Run Hyperexecute') {\n=======\n        stage('Download and run HyperExecute') {\n>>>>>>> fix\n            steps {\n<<<<<<< stage\n                withCredentials([usernamePassword(credentialsId: 'testmu-hyperexecute',\n                                                  usernameVariable: 'LT_USERNAME',\n                                                  passwordVariable: 'LT_ACCESS_KEY')]) {\n                    sh '''\n                        set -eu\n                        curl -fsSL -O https://downloads.lambdatest.com/hyperexecute/linux/hyperexecute\n                        chmod u+x hyperexecute\n                        ./hyperexecute --user \"$LT_USERNAME\" --key \"$LT_ACCESS_KEY\" --config hyperexecute.yaml\n                    '''\n                }\n||||||| base\n                # Download Hyperexecute CLI for macOS (adjust for other OS)\n                sh name: 'Download Hyperexecute CLI', script: 'wget https://downloads.lambdatest.com/hyperexecute/darwin/hyperexecute'\n                # Grant execute permission to the downloaded binary\n                sh name: 'Make Hyperexecute executable', script: 'chmod +x hyperexecute'\n                # Run Hyperexecute with user credentials and configuration file\n                sh name: 'Run Hyperexecute Tests', script: './hyperexecute --user <your_username> --key <your_access_key> --config <RELATIVE_PATH_OF_YOUR_YAML_FILE_path>\n=======\n                // HyperExecute CLI for macOS. Change the URL for another OS.\n                sh 'curl -O https://downloads.lambdatest.com/hyperexecute/darwin/hyperexecute'\n                sh 'chmod +x hyperexecute'\n                sh './hyperexecute --user \"$LT_USERNAME\" --key \"$LT_ACCESS_KEY\" --config <RELATIVE_PATH_OF_YOUR_YAML_FILE>'\n>>>>>>> fix\n            }\n        }\n    }\n}"
       }
     ],
     "dateModified": "2026-12-26T12:00:00+05:30"
@@ -152,7 +152,7 @@ Download or Clone the code sample from the <BrandName /> GitHub repository to ru
       ```
       curl -O https://downloads.lambdatest.com/hyperexecute/darwin/hyperexecute
       chmod u+x hyperexecute
-      ./hyperexecute --user <your_username> --key <your_access_key> --config hyperexecuteStatic.yaml
+      ./hyperexecute --user <your_username> --key <your_access_key> --config <RELATIVE_PATH_OF_YOUR_YAML_FILE>
       ```
   - **For Windows**:
 
@@ -160,7 +160,7 @@ Download or Clone the code sample from the <BrandName /> GitHub repository to ru
 
       ```
         curl -O https://downloads.lambdatest.com/hyperexecute/windows/hyperexecute.exe 
-        hyperexecute.exe -u <your_username> -k <your_access_key> -i <path_of_RELATIVE_PATH_OF_YOUR_YAML_FILE>
+        hyperexecute.exe --user <your_username> --key <your_access_key> --config <RELATIVE_PATH_OF_YOUR_YAML_FILE>
       ```
 
     **Note**: Replace the placeholder values in the code with your username and access key for HyperExecute.
@@ -195,6 +195,12 @@ Add your username and access key to Jenkins as a **Username with password** cred
 ```bash
 pipeline {
     agent { label 'linux' }
+
+    environment {
+        // Jenkins credentials that hold your username and access key
+        LT_USERNAME = credentials('LT_USERNAME')
+        LT_ACCESS_KEY = credentials('LT_ACCESS_KEY')
+    }
 
     stages {
         stage('Run the suite on HyperExecute') {

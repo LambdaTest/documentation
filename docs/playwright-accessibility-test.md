@@ -84,14 +84,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "For example",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "  const capabilities = {\n    'browserName': 'Chrome',\n    'browserVersion': 'latest',\n    'LT:Options': {\n      'platform': 'Windows 10',\n      'build': 'Playwright Accessibility',\n      'name': 'Playwright Accessibility',\n      'user': process.env.LT_USERNAME,\n      'accessKey': process.env.LT_ACCESS_KEY,\n      ..//\n    }\n  }"
+        "text": "  const capabilities = {\n    'browserName': 'Chrome',\n    'browserVersion': 'latest',\n    'LT:Options': {\n      'platform': 'Windows 10',\n      'build': 'Playwright Accessibility',\n      'name': 'Playwright Accessibility',\n      'user': process.env.LT_USERNAME,\n      'accessKey': process.env.LT_ACCESS_KEY,\n      // other capabilities\n    }\n  }"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "To use this, simply enable accessibility in your capabilities",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "capabilities['accessibility'] = true; // Enable accessibility testing"
+        "text": "capabilities['LT:Options']['accessibility'] = true; // Enable accessibility testing"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -105,14 +105,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "2. Continuous Auto-Scanning",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "capabilities['accessibility'] = true; // Enable accessibility testing\ncapabilities['accessibility.autoScan'] = true; // Automatically scan all pages"
+        "text": "capabilities['LT:Options']['accessibility'] = true; // Enable accessibility testing\ncapabilities['accessibility.autoScan'] = true; // Automatically scan all pages"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "You can also define other settings capabilities to refine your scan rules as described below",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "const capabilities = {\n  \"accessibility\": true,\n  \"accessibility.wcagVersion\": \"wcag21aa\", // Specify WCAG version (e.g., WCAG 2.1 Level AA)\n  \"accessibility.bestPractice\": false,     // Exclude best practice issues from results\n  \"accessibility.needsReview\": true        // Include issues that need review\n};"
+        "text": "const capabilities = {\n  \"LT:Options\": {\n    \"accessibility\": true,\n    \"accessibility.wcagVersion\": \"wcag21aa\", // Specify WCAG version (e.g., WCAG 2.1 Level AA)\n    \"accessibility.bestPractice\": false,     // Exclude best practice issues from results\n    \"accessibility.needsReview\": true        // Include issues that need review\n  }\n};"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -180,7 +180,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
     }
   ]) }}
 />
-This document walks you through the process of evaluating the accessibility of your website through the execution of automated tests using <BrandName />'s Accessibility Tool.
+To check accessibility in Playwright tests, set `accessibility: true` in your capabilities and run on Chrome. You can scan a page when you choose with a hook, or scan automatically as the test moves.
 
 > **Note:** Accessibility Testing for Playwright is currently supported on the **Chrome browser**. It is **not supported on `pw-chromium`**.
 
@@ -258,8 +258,8 @@ export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-powershell">
-  {`set LT_USERNAME="${ YOUR_LAMBDATEST_USERNAME()}"
-set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
+  {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
+set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
   </CodeBlock>
 </div>
 
@@ -280,7 +280,7 @@ To use this, simply enable accessibility in your capabilities:
 <VerifiedTag value="Verified" />
 
 ```javascript
-capabilities['accessibility'] = true; // Enable accessibility testing
+capabilities['LT:Options']['accessibility'] = true; // Enable accessibility testing
 ```
 
 Then, trigger the scan directly within your test script when the desired page is fully loaded:
@@ -300,7 +300,7 @@ If you want the accessibility scanner to run automatically on every single page 
 <VerifiedTag value="Verified" />
 
 ```javascript
-capabilities['accessibility'] = true; // Enable accessibility testing
+capabilities['LT:Options']['accessibility'] = true; // Enable accessibility testing
 capabilities['accessibility.autoScan'] = true; // Automatically scan all pages
 ```
 
@@ -315,10 +315,12 @@ You can also define other settings capabilities to refine your scan rules as des
 
 ```javascript
 const capabilities = {
-  "accessibility": true,
-  "accessibility.wcagVersion": "wcag21aa", // Specify WCAG version (e.g., WCAG 2.1 Level AA)
-  "accessibility.bestPractice": false,     // Exclude best practice issues from results
-  "accessibility.needsReview": true        // Include issues that need review
+  "LT:Options": {
+    "accessibility": true,
+    "accessibility.wcagVersion": "wcag21aa", // Specify WCAG version (e.g., WCAG 2.1 Level AA)
+    "accessibility.bestPractice": false,     // Exclude best practice issues from results
+    "accessibility.needsReview": true        // Include issues that need review
+  }
 };
 ```
 
@@ -368,5 +370,4 @@ You can access the detailed accessibility report from the [Accessibility Automat
 |---|---|---|
 | Accessibility report is not generated on `pw-chromium` | The required accessibility extension is not loading reliably in Playwright bundled Chromium | Run the same test on **Chrome** instead of `pw-chromium` |
 | Hook executes but no report appears | `lambda-accessibility-scan` ran, but the accessibility extension was not active in the session | Use **Chrome**, then rerun the test |
-| Unsure whether this is a product bug or setup issue | The test may be correct, but the browser target is unsupported for accessibility automation | Verify the browser is **Chrome**, not `pw-chromium` |
-| Customer needs immediate unblock | Browser is not central to the use case | Ask the customer to run functional + accessibility automation on **Chrome** until the limitation is resolved |
+| You are not sure if the setup is wrong | The test may be correct, but the browser target is unsupported for accessibility automation | Verify the browser is **Chrome**, not `pw-chromium` |

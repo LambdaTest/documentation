@@ -222,8 +222,8 @@ export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-powershell">
-  {`set LT_USERNAME="${ YOUR_LAMBDATEST_USERNAME()}"
-set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
+  {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
+set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
   </CodeBlock>
 </div>
 
@@ -261,6 +261,8 @@ env:
 ```yaml reference title="hyperexecute.yaml"
 https://github.com/LambdaTest/HYP-K6-browser-sample/blob/main/hyperexecute.yaml
 ```
+
+The sample file still has `mode: dynamic` under `testDiscovery`. That mode is deprecated, so use `mode: remote` in your own file.
 
 ## Step 4: Execute your Test Suite
 

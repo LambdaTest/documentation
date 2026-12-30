@@ -106,7 +106,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Step 6: Execute and Monitor your Tests",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "cd ios"
+        "text": "cd ios-sample   # or: cd android-sample"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -120,14 +120,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Step 6: Execute and Monitor your Tests",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "npm run single"
+        "text": "npm run SingleiOSApp       # in ios-sample\nnpm run SingleAndroidApp   # in android-sample"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "The webdriverio-skill package includes",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "webdriverio-skill/\n\u251c\u2500\u2500 SKILL.md\n\u2514\u2500\u2500 reference/\n    \u251c\u2500\u2500 playbook.md\n    \u2514\u2500\u2500 advanced-patterns.md"
+        "text": "webdriverio-skill/\n├── SKILL.md\n└── reference/\n    ├── advanced-patterns.md\n    ├── cloud-integration.md\n    └── playbook.md\n"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -168,7 +168,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 3,
           "name": "Step 3: Upload your Application",
-          "text": "Upload your iOS application (.ipa file) or android application (.apk or .aab file) to the TestMu AI servers using our REST API. You need to provide your Username and AccessKey in the format Username:AccessKey in the cURL command for authentication. Make sure to add the path of the appFile in the cURL request. Below is an example cURL request to upload your app using our REST API: {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" -X POST \"https://manual-api.lambdatest.com/app/upload/realDevice\" -F \"appFile=@\"/Users/macuser/Downloads/proverbialandroid.apk\"\" -F \"name=\"proverbial_app\"\"} {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" -X POST \"https://manual-api.lambdatest.com/app/upload/realDevice\" -F \"url=:https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbialandroid.apk\" -F \"name=Proverbial_App\"} If you do not have any .apk or .ipa file, you can run your sample tests on TestMu AI by using our sample apps, :link: Android app or :link: iOS app. Response of above cURL will be a JSON object containing the APP_URL of the format - lt://APP123456789123456789 and will be used in the next step.",
+          "text": "Upload your iOS application (.ipa file) or android application (.apk or .aab file) to the TestMu AI servers using our REST API. You need to provide your Username and AccessKey in the format Username:AccessKey in the cURL command for authentication. Make sure to add the path of the appFile in the cURL request. Below is an example cURL request to upload your app using our REST API: {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" -X POST \"https://manual-api.lambdatest.com/app/upload/realDevice\" -F \"appFile=@/Users/macuser/Downloads/proverbialandroid.apk\" -F \"name=proverbial_app\"} {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" -X POST \"https://manual-api.lambdatest.com/app/upload/realDevice\" -F \"url=https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbialandroid.apk\" -F \"name=Proverbial_App\"} If you do not have any .apk or .ipa file, you can run your sample tests on TestMu AI by using our sample apps, :link: Android app or :link: iOS app. Response of above cURL will be a JSON object containing the APP_URL of the format - lt://APP123456789123456789 and will be used in the next step.",
           "url": "https://www.testmuai.com/support/docs/appium-nodejs-webdriverio/#step-3-upload-your-application"
         },
         {
@@ -197,14 +197,13 @@ import VerifiedTag from '@site/src/component/verifiedTag';
   ]) }}
 />
 
-In this documentation, you will learn how to configure and run your **WebdriverIO** automation testing scripts with **Appium** on <BrandName />, set the desired capabilities for appium testing, and other advanced features of <BrandName />.
+WebdriverIO reads the <BrandName /> hub, your credentials and the device from its config file. Fill those in, upload your app, and start the sample with `npm run SingleAndroidApp` or `npm run SingleiOSApp`.
 
 ## Prerequisites
 
 - Your <BrandName /> [Username and Access key](https://www.testmuai.com/login/?redirectTo=https://accounts.lambdatest.com/security).
 - Install **npm** from the official [npm website](https://www.npmjs.com/).
-- Download and install **NodeJS** from official [NodeJS website](https://nodejs.org/en/). You should be having **NodeJS v6** or newer.
-- Make sure you are using the latest version of **JavaScript**.
+- Download and install **NodeJS** from official [NodeJS website](https://nodejs.org/en/). Use a current LTS version.
 
 ## Try our Sample Repository
 
@@ -237,8 +236,8 @@ export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-powershell">
-  {`set LT_USERNAME="${ YOUR_LAMBDATEST_USERNAME()}"
-set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
+  {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
+set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
   </CodeBlock>
 </div>
 </TabItem>
@@ -257,7 +256,7 @@ Make sure to add the path of the **appFile** in the cURL request. Below is an ex
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-bash">
-      {`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "appFile=@"/Users/macuser/Downloads/proverbial_android.apk"" -F "name="proverbial_app""`}
+      {`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "appFile=@/Users/macuser/Downloads/proverbial_android.apk" -F "name=proverbial_app"`}
     </CodeBlock>
   </div>
 </TabItem>
@@ -268,7 +267,7 @@ Make sure to add the path of the **appFile** in the cURL request. Below is an ex
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-bash">
-      {`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "url=:https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_android.apk" -F "name=Proverbial_App"`}
+      {`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "url=https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_android.apk" -F "name=Proverbial_App"`}
     </CodeBlock>
   </div>
 </TabItem>
@@ -283,7 +282,7 @@ Make sure to add the path of the **appFile** in the cURL request. Below is an ex
 
 ### Step 4: Update your Automation Script
 
-An automation script for the sample application available above has been provided here. Ensure to update the `APP_URL`, `username` and `accesKey` in your scripts inside `specs` directory the  before running the tests.
+An automation script for the sample application available above has been provided here. Set your app URL, username and access key in the config file shown in Step 5. The scripts in `specs` need no change.
 
 <VerifiedTag value="Verified" />
 
@@ -421,106 +420,129 @@ We are passing platform name, platform version, device name and app url (generat
 
 <Tabs className="docs__val">
 
-<TabItem value="ios-config" label="ios-single.conf.js" default>
+<TabItem value="ios-config" label="iOS" default>
 
-```javascript title="ios-sample/ios-single.conf.js"
+```javascript title="ios-sample/ios_ltOptions_w3c/ios-app-single-ltOptions-w3c.conf.js"
 exports.config = {
-  //highlight-next-line
-  user: process.env.LT_USERNAME || "YOUR_USERNAME",
-  //highlight-next-line
-  key: process.env.LT_ACCESS_KEY || "YOUR_ACCESS_KEY",
-
-  updateJob: false,
-  //highlight-next-line
-  specs: ["./../specs/ios-test.js"], //path of your test script
-  exclude: [],
-
-  capabilities: [
-    {
-      build: "NodeJS WebDriverIO iOS",
-      name: "Sample Test - WebDriverIO",
-      isRealMobile: true,
-      deviceName: "iPhone 13 Pro",
-      platformVersion: "15",
-      platformName: "iOS",
-      //highlight-next-line
-      app: "YOUR_APP_URL", //Enter your app (.ipa) url
+    user: process.env.LT_USERNAME || "YOUR_USERNAME",
+    key: process.env.LT_ACCESS_KEY || "YOUR_ACCESS_KEY",
+  
+    updateJob: false,
+    specs: ["./../specs/ios-test.js"],
+    exclude: [],
+  
+    maxInstances: 10,
+    commonCapabilities: {
+      build: "LT_Appium_NodeJS_WebDriverIO_ltoptions_w3_App_Automation",
+      network: true,
+      devicelog: true,
+      visual: true, 
     },
-  ],
-
-  logLevel: "info",
-  coloredLogs: true,
-  screenshotPath: "./errorShots/",
-  baseUrl: "",
-  waitforTimeout: 10000,
-  connectionRetryTimeout: 90000,
-  connectionRetryCount: 3,
-  path: "/wd/hub",
-  hostname: "mobile-hub.lambdatest.com",
-  port: 80,
-
-  framework: "mocha",
-  mochaOpts: {
-    ui: "bdd",
-    timeout: 20000,
-  },
-};
+  
+    capabilities: [
+      {
+        "lt:options": {
+          deviceName: ".*",
+          platformName: "iOS",
+          enableCustomTranslation: true,
+          name: "ios_ltOptions_w3c",
+          isRealMobile: true,
+          w3c: true,
+          app: process.env.LT_APP_ID||"lt://proverbial-ios", //Set your APP URL
+        }
+      },
+    ],
+  
+    logLevel: "info",
+    coloredLogs: true,
+    screenshotPath: "./errorShots/",
+    baseUrl: "",
+    waitforTimeout: 10000,
+    connectionRetryTimeout: 90000,
+    connectionRetryCount: 3,
+    path: "/wd/hub",
+    hostname: process.env.LT_GRID_URL||"mobile-hub.lambdatest.com",
+    port: 80,
+  
+    framework: "mocha",
+    mochaOpts: {
+      ui: "bdd",
+      timeout: 20000,
+    },
+  };
+  
+  // Code to support common capabilities
+  exports.config.capabilities.forEach(function (caps) {
+    for (var i in exports.config.commonCapabilities)
+      caps[i] = caps[i] || exports.config.commonCapabilities[i];
+  });
+  
 ```
 
 
 :::tip
-- You must set **isRealMobile** capability to `False` in the config file to run on **Virtual Devices**
+- To run on **Virtual Devices**, set the **isRealMobile** capability to `false`
 :::
 
 </TabItem>
-<TabItem value="android-config" label="android-single.conf.js" default>
+<TabItem value="android-config" label="Android" default>
 
-```javascript title="android-sample/android-single.conf.js"
+```javascript title="android-sample/android_ltOptions_w3c/android-app-single-ltOptions-w3c.conf.js"
 exports.config = {
-  //highlight-next-line
-  user: process.env.LT_USERNAME || "YOUR_USERNAME",
-  //highlight-next-line
-  key: process.env.LT_ACCESS_KEY || "YOUR_ACCESS_KEY",
-
-  updateJob: false,
-  //highlight-next-line
-  specs: ["./../specs/android-test.js"], //path of your test script
-  exclude: [],
-
-  capabilities: [
-    {
-      build: "NodeJS WebDriverIO Android",
-      name: "Sample Test - WebDriverIO",
-      isRealMobile: true,
-      platformName: "Android",
-      deviceName: "Galaxy S9",
-      platformVersion: "10",
-      app: "YOUR_APP_URL", //Enter your app (.apk) url
+    user: process.env.LT_USERNAME || "YOUR_USERNAME",
+    key: process.env.LT_ACCESS_KEY || "YOUR_ACCESS_KEY",
+  
+    updateJob: false,
+    specs: ["./../specs/android-test.js"],
+    exclude: [],
+  
+    commonCapabilities: {
+      build: "LT_Appium_NodeJS_WebDriverIO_ltoptions_w3_App_Automation",
+      devicelog: true,
+      visual: true,  
     },
-  ],
-
-  logLevel: "info",
-  coloredLogs: true,
-  screenshotPath: "./errorShots/",
-  baseUrl: "",
-  waitforTimeout: 10000,
-  connectionRetryTimeout: 90000,
-  connectionRetryCount: 3,
-  path: "/wd/hub",
-  hostname: "mobile-hub.lambdatest.com",
-  port: 80,
-
-  framework: "mocha",
-  mochaOpts: {
-    ui: "bdd",
-    timeout: 20000,
-  },
-};
+  
+    capabilities: [
+      {
+        "lt:options": {
+          deviceName: ".*",
+          name: "android_ltOptions",
+          isRealMobile: true,
+          app: process.env.LT_APP_ID||"lt://proverbial-android",
+          platformName: "Android",
+          enableCustomTranslation: true,
+        }
+      },
+    ],
+  
+    logLevel: "info",
+    coloredLogs: true,
+    screenshotPath: "./errorShots/",
+    baseUrl: "https://mobile-hub.lambdatest.com",
+    waitforTimeout: 10000,
+    connectionRetryTimeout: 90000,
+    connectionRetryCount: 3,
+    path: "/wd/hub",
+    hostname: process.env.LT_GRID_URL||"mobile-hub.lambdatest.com",
+    port: 80,
+  
+    framework: "mocha",
+    mochaOpts: {
+      ui: "bdd",
+      timeout: 20000,
+    },
+  };
+  
+  exports.config.capabilities.forEach(function (caps) {
+    for (var i in exports.config.commonCapabilities)
+      caps[i] = caps[i] || exports.config.commonCapabilities[i];
+  });
+  
 ```
 
 
 :::tip
-- You must set **isRealMobile** capability to `False` in the config file to run on **Virtual Devices**
+- To run on **Virtual Devices**, set the **isRealMobile** capability to `false`
 :::
 
 </TabItem>
@@ -529,7 +551,7 @@ exports.config = {
 
 :::info
 
-- You must add the generated **APP_URL** to the `app` capability in the config file.
+- Put the generated **APP_URL** in the `app` capability.
 - You can generate capabilities for your test requirements with the help of our inbuilt [**Capabilities Generator tool**](https://www.testmuai.com/capabilities-generator/).For more details, please refer to our guide on [**Desired Capabilities in Appium**](/support/docs/desired-capabilities-in-appium/).
 
 :::
@@ -541,7 +563,7 @@ exports.config = {
 <VerifiedTag value="Verified" />
 
 ```bash
-cd ios
+cd ios-sample   # or: cd android-sample
 ```
 - Install the required dependencies using the following command:
 
@@ -555,7 +577,8 @@ npm i
 <VerifiedTag value="Verified" />
 
 ```bash
-npm run single
+npm run SingleiOSApp       # in ios-sample
+npm run SingleAndroidApp   # in android-sample
 ```
 
   > Your test results would be displayed on the test console (or CLI if you are using terminal/cmd) and on the [<BrandName /> App Automation Dashboard](https://www.testmuai.com/login/?redirectTo=https://appautomation.lambdatest.com/build).
@@ -573,8 +596,9 @@ The webdriverio-skill package includes:
 webdriverio-skill/
 ├── SKILL.md
 └── reference/
-    ├── playbook.md
-    └── advanced-patterns.md
+    ├── advanced-patterns.md
+    ├── cloud-integration.md
+    └── playbook.md
 ```
 
 It provides structured guidance for:

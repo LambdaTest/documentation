@@ -99,7 +99,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Step 5: Configure the Test Capabilities (Parallel)",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Java",
-        "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE suite SYSTEM \"http://testng.org/testng-1.0.dtd\">\n<suite name=\"BDD Test Suite\" verbose=\"1\" parallel=\"tests\"\n       thread-count=\"2\">\n    <test name=\"Galaxy\" annotations=\"JDK\"\n          preserve-order=\"true\">\n        <parameter name=\"deviceName\" value=\"Galaxy.*\"/>\n        <parameter name=\"platformVersion\" value=\"11\"/>\n        <parameter name=\"platformName\" value=\"Android\"/>\n        <classes>\n            <class name=\"MyRunner.TestRunner\"/>\n        <\/classes>\n    <\/test> <!-- Test -->\n    <test name=\"OnePlus\" annotations=\"JDK\"\n          preserve-order=\"true\">\n        <parameter name=\"deviceName\" value=\"Pixel.*\"/>\n        <parameter name=\"platformVersion\" value=\"12\"/>\n        <parameter name=\"platformName\" value=\"Android\"/>\n        <classes>\n            <class name=\"MyRunner.TestRunner\"/>\n        <\/classes>\n    <\/test> <!-- Test -->\n\n<\/suite>"
+        "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE suite SYSTEM \"http://testng.org/testng-1.0.dtd\">\n<suite name=\"BDD Test Suite\" verbose=\"1\" parallel=\"tests\"\n       thread-count=\"2\">\n    <test name=\"Galaxy\" annotations=\"JDK\"\n          preserve-order=\"true\">\n        <parameter name=\"deviceName\" value=\"Galaxy.*\"/>\n        <parameter name=\"platformVersion\" value=\"11\"/>\n        <parameter name=\"platformName\" value=\"Android\"/>\n        <classes>\n            <class name=\"MyRunner.TestRunner\"/>\n        </classes>\n    </test> <!-- Test -->\n    <test name=\"Pixel\" annotations=\"JDK\"\n          preserve-order=\"true\">\n        <parameter name=\"deviceName\" value=\"Pixel.*\"/>\n        <parameter name=\"platformVersion\" value=\"12\"/>\n        <parameter name=\"platformName\" value=\"Android\"/>\n        <classes>\n            <class name=\"MyRunner.TestRunner\"/>\n        </classes>\n    </test> <!-- Test -->\n\n</suite>"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -127,7 +127,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "The cucumber-skill package includes",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "cucumber-skill/\n\u251c\u2500\u2500 SKILL.md\n\u2514\u2500\u2500 reference/\n    \u251c\u2500\u2500 playbook.md\n    \u2514\u2500\u2500 advanced-patterns.md"
+        "text": "cucumber-skill/\n├── SKILL.md\n└── reference/\n    ├── playbook.md\n    └── advanced-patterns.md"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -168,7 +168,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 3,
           "name": "Step 3: Upload your Application",
-          "text": "Upload your iOS application (.ipa file) or android application (.apk or .aab file) to the TestMu AI servers using our REST API. You need to provide your Username and AccessKey in the format Username:AccessKey in the cURL command for authentication. Make sure to add the path of the appFile in the cURL request. Below is an example cURL request to upload your app using our REST API: {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" -X POST \"https://manual-api.lambdatest.com/app/upload/realDevice\" -F \"appFile=@\"/Users/macuser/Downloads/proverbialandroid.apk\"\" -F \"name=\"proverbial_app\"\"} {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" -X POST \"https://manual-api.lambdatest.com/app/upload/realDevice\" -F \"url=:https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbialandroid.apk\" -F \"name=Proverbial_App\"} If you do not have any .apk or .ipa file, you can run your sample tests on TestMu AI by using our sample apps, :link: Android app or :link: iOS app. Response of above cURL will be a JSON object containing the APP_URL of the format - lt://APP123456789123456789 and will be used in the next step",
+          "text": "Upload your iOS application (.ipa file) or android application (.apk or .aab file) to the TestMu AI servers using our REST API. You need to provide your Username and AccessKey in the format Username:AccessKey in the cURL command for authentication. Make sure to add the path of the appFile in the cURL request. Below is an example cURL request to upload your app using our REST API: {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" -X POST \"https://manual-api.lambdatest.com/app/upload/realDevice\" -F \"appFile=@/Users/macuser/Downloads/proverbialandroid.apk\" -F \"name=proverbial_app\"} {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" -X POST \"https://manual-api.lambdatest.com/app/upload/realDevice\" -F \"url=https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbialandroid.apk\" -F \"name=Proverbial_App\"} If you do not have any .apk or .ipa file, you can run your sample tests on TestMu AI by using our sample apps, :link: Android app or :link: iOS app. Response of above cURL will be a JSON object containing the APP_URL of the format - lt://APP123456789123456789 and will be used in the next step",
           "url": "https://www.testmuai.com/support/docs/appium-java-cucumber/#step-3-upload-your-application"
         },
         {
@@ -200,13 +200,13 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 
 
 
-In this documentation, you will learn how to trigger a automation script of **Cucumber** for application testing with **Appium** on <BrandName />, set the [**desired capabilities**](/support/docs/desired-capabilities-in-appium/) for appium testing, and other advanced features of <BrandName />.
+Use this guide when your mobile tests are written as Cucumber feature files in Java. The sample has a TestNG suite file for one device (`single.xml`) and one for several at once (`parallel.xml`); you choose with `mvn test -D suite=...`.
 
 ## Prerequisites
 
 - Your <BrandName /> [Username and Access key](https://www.testmuai.com/login/?redirectTo=https://accounts.lambdatest.com/security).
-- You should have [Java client library](https://github.com/appium/java-client) installed for Selenium and Appium.
-- Install the latest Java development environment i.e. JDK 8 or higher. We recommend using the < JDK 11 version.
+- The sample uses Selenium 3.141.59. Maven downloads what its `pom.xml` lists, so you do not install it yourself. With Selenium 4.9 or later, put TestMu AI capabilities inside `LT:Options`. See [Selenium 4 capabilities](/support/docs/selenium-automation-capabilities/#selenium-4-capabilities-and-above).
+- Install JDK 11 or later. The sample uses TestNG 7.6.1, which needs it.
 - Download and install **Maven** from [the official website](https://maven.apache.org/). For **Linux/macOS** you can use [Homebrew](https://brew.sh/) package manager.
 
 ## Try our Sample Repository
@@ -240,8 +240,8 @@ export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-powershell">
-  {`set LT_USERNAME="${ YOUR_LAMBDATEST_USERNAME()}"
-set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
+  {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
+set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
   </CodeBlock>
 </div>
 </TabItem>
@@ -260,7 +260,7 @@ Make sure to add the path of the **appFile** in the cURL request. Below is an ex
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-bash">
-      {`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "appFile=@"/Users/macuser/Downloads/proverbial_android.apk"" -F "name="proverbial_app""`}
+      {`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "appFile=@/Users/macuser/Downloads/proverbial_android.apk" -F "name=proverbial_app"`}
     </CodeBlock>
   </div>
 </TabItem>
@@ -271,7 +271,7 @@ Make sure to add the path of the **appFile** in the cURL request. Below is an ex
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-bash">
-      {`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "url=:https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_android.apk" -F "name=Proverbial_App"`}
+      {`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "url=https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_android.apk" -F "name=Proverbial_App"`}
     </CodeBlock>
   </div>
 </TabItem>
@@ -292,7 +292,9 @@ An automation script for the sample application given above has been provided he
 
 <VerifiedTag value="Verified" />
 
-```java package MyRunner;
+```java title="TestRunner.java"
+package MyRunner;
+
 import java.net.URL;
 
 import io.cucumber.testng.AbstractTestNGCucumberTests;
@@ -300,7 +302,7 @@ import io.cucumber.testng.CucumberOptions;
 import io.cucumber.testng.TestNGCucumberRunner;
 import org.openqa.selenium.remote.CapabilityType;
 import org.openqa.selenium.remote.DesiredCapabilities;
-import org.openqa.selenium.remote.AppiumDriver;
+import org.openqa.selenium.remote.RemoteWebDriver;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.BeforeMethod;
@@ -342,7 +344,7 @@ public class TestRunner extends AbstractTestNGCucumberTests {
             capability.setCapability("platformVersion",platformVersion);
                         
             capability.setCapability("build", "Native App automate Demo");
-            capability.setCapability("test", "Test Parallel");          
+            capability.setCapability("name", "Test Parallel");          
             capability.setCapability("isRealMobile", true);
             // highlight-next-line
             capability.setCapability("app","lt://proverbial-android");     //Enter the app url here
@@ -372,7 +374,7 @@ public class TestRunner extends AbstractTestNGCucumberTests {
 ```
 
 :::tip
-- You must set **isRealMobile** capability to `False` in the config file to run on **Virtual Devices**
+- To run on **Virtual Devices**, set the **isRealMobile** capability to `false`
 :::
 
 ### Step 5: Configure the Test Capabilities
@@ -421,7 +423,7 @@ The capabilities object in the sample code are defined as:
             <class name="MyRunner.TestRunner"/>
         </classes>
     </test> <!-- Test -->
-    <test name="OnePlus" annotations="JDK"
+    <test name="Pixel" annotations="JDK"
           preserve-order="true">
         <parameter name="deviceName" value="Pixel.*"/>
         <parameter name="platformVersion" value="12"/>
@@ -438,12 +440,12 @@ The capabilities object in the sample code are defined as:
 </Tabs>
 
 :::tip
-- You must set **isRealMobile** capability to `False` in the config file to run on **Virtual Devices**
+- To run on **Virtual Devices**, set the **isRealMobile** capability to `false`
 :::
 
 :::info
 
-- You must add the generated **APP_URL** to the `app` capability in the config file.
+- Put the generated **APP_URL** in the `app` capability.
 - You can generate capabilities for your test requirements with the help of our inbuilt [**Capabilities Generator tool**](https://www.testmuai.com/capabilities-generator/).For more details, please refer to our guide on [**Desired Capabilities in Appium**](/support/docs/desired-capabilities-in-appium/).
 
 :::

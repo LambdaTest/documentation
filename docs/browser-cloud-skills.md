@@ -166,7 +166,7 @@ The skill is **agent-agnostic** - it works with any LLM or agent framework, not 
 
 ## Before You Begin
 
-- **Node.js 16+** installed (18+ for Playwright adapter)
+- **Node.js 22.12 or later** installed
 - **<BrandName /> account** - [Sign up at testmuai.com](https://www.testmuai.com) (free tier available)
 - **SDK installed:**
 

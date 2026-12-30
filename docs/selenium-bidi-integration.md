@@ -142,7 +142,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
     }
   ]) }}
 />
-Selenium WebDriver BiDi is a W3C standard protocol used to establish communication between a test script and a remote WebDriver server. It introduces bi-directional communication, meaning both the script and the browser can send requests and responses, leading to a more dynamic and reactive testing experience.
+To run WebDriver BiDi tests on TestMu AI, set the `webSocketUrl` capability to `true`. Your script can then listen to browser events, such as console messages and network requests, while the test runs. The sample below uses WebdriverIO.
 
 > BiDi is compatible with **Chrome**, **Firefox**, and **Edge** browsers. For more information, refer to the [documentation](https://wpt.fyi/results/webdriver/tests/bidi?label=stable&label=master&aligned).
 
@@ -169,7 +169,7 @@ Set up and run BiDi tests using WebdriverIO on the cloud grid.
 Follow these steps to run tests on TestMu AI using **WebdriverIO with BiDi Protocol**:
 
 ### Prerequisites
-1. Install Node.js >= 12.
+1. Install a current LTS version of Node.js.
 2. Get your TestMu AI [Username and Access Key](https://www.testmuai.com/login/?redirectTo=https://accounts.lambdatest.com/dashboard).
 
 ### Step 1: Set Up the Project

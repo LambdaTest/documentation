@@ -291,7 +291,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Code sample 30",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "set PROJECT_TOKEN=\"123456#token\"\nset LT_USERNAME=\"username\"\nset LT_ACCESS_KEY=\"access_key\"\nset HTTP_PROXY=\"http://proxy:8080\"\nset LT_SDK_DEBUG=true"
+        "text": "set PROJECT_TOKEN=123456#token\nset LT_USERNAME=username\nset LT_ACCESS_KEY=access_key\nset HTTP_PROXY=http://proxy:8080\nset LT_SDK_DEBUG=true"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -312,7 +312,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "6. Fetch results",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "# 1. Set project token\nexport PROJECT_TOKEN=\"123456#token\"\n\n# 2. Start server\nnpx smartui exec:start\n\n# 3. Set server address (for non-Selenium)\nexport SMARTUI_SERVER_ADDRESS='http://localhost:49152'\n\n# 4. Run tests\nnpm test\n\n# 5. Stop server\nnpx smartui exec:stop"
+        "text": "# 1. Set project token\nexport PROJECT_TOKEN=\"123456#token\"\n\n# 2. Start server (keeps running: use a second terminal for steps 3 to 5)\nnpx smartui exec:start\n\n# 3. Set server address (for non-Selenium)\nexport SMARTUI_SERVER_ADDRESS='http://localhost:49152'\n\n# 4. Run tests\nnpm test\n\n# 5. Stop server\nnpx smartui exec:stop"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -432,14 +432,14 @@ If you face any problems executing tests with SmartUI-CLI `versions >= v4.x.x`, 
 ```bash
 npm install -g @lambdatest/smartui-cli@latest
 ```
-**Current Version**: v4.1.43+
+**Version**: v4.1.94 is the latest on npm (December 2026)
 
 </TabItem>
 <TabItem value='storybook' label='Storybook CLI'>
 ```bash
 npm install -g @lambdatest/smartui-storybook@latest
 ```
-**Current Version**: v1.1.29+
+**Version**: v1.5.0 is the latest on npm (December 2026)
 
 </TabItem>
 </Tabs>
@@ -528,12 +528,12 @@ smartui exec [options] -- <command>
 | Option | Short | Description | Default |
 |--------|-------|-------------|---------|
 | `--port <number>` | `-P` | Port number for the server | `49152` |
-| `--fetch-results [filename]` | | Fetch results and save to JSON file | `results.json` |
+| `--fetch-results [filename]` | | Fetch results and save to JSON file | `<build-id>.json` |
 | `--buildName <string>` | | Custom build name for test run | Random |
 | `--scheduled <string>` | | Specify schedule ID | - |
 | `--userName <string>` | | <BrandName /> username (overrides env) | - |
 | `--accessKey <string>` | | <BrandName /> access key (overrides env) | - |
-| `--config <file>` | `-c` | Configuration file path | `.smartui.json` |
+| `--config <file>` | `-c` | Configuration file path | None. Without it, the CLI uses built-in settings and ignores your `.smartui.json` |
 
 **Examples:**
 ```bash
@@ -580,7 +580,7 @@ smartui capture [options] <file>
 | `--scheduled <string>` | | Schedule ID | - |
 | `--userName <string>` | | <BrandName /> username | - |
 | `--accessKey <string>` | | <BrandName /> access key | - |
-| `--config <file>` | `-c` | Configuration file path | `.smartui.json` |
+| `--config <file>` | `-c` | Configuration file path | None. Without it, the CLI uses built-in settings and ignores your `.smartui.json` |
 
 **Examples:**
 ```bash
@@ -722,7 +722,7 @@ smartui exec:start --buildName "Server-Build"
 ```
 **Usage Workflow:**
 
-1. Start server:
+1. Start the server. It keeps running in this terminal, so open a second terminal for the next steps:
    ```bash
    smartui exec:start
    ```
@@ -901,6 +901,7 @@ These options can be used with most commands:
 | `--baselineBranch <string>` | | Mark build baseline for branch |
 | `--baselineBuild <string>` | | Mark build baseline |
 | `--githubURL <string>` | | GitHub URL including commit ID |
+| `--gitURL <string>` | | Git URL including commit ID, for example a GitLab status URL |
 | `--help` | `-h` | Display help |
 
 ---
@@ -1095,10 +1096,10 @@ export LT_SDK_DEBUG=true
 </TabItem>
 <TabItem value='windows-cmd' label='Windows CMD'>
 ```bash
-set PROJECT_TOKEN="123456#token"
-set LT_USERNAME="username"
-set LT_ACCESS_KEY="access_key"
-set HTTP_PROXY="http://proxy:8080"
+set PROJECT_TOKEN=123456#token
+set LT_USERNAME=username
+set LT_ACCESS_KEY=access_key
+set HTTP_PROXY=http://proxy:8080
 set LT_SDK_DEBUG=true
 ```
 </TabItem>
@@ -1147,7 +1148,7 @@ npx smartui capture urls.json --fetch-results results.json
 # 1. Set project token
 export PROJECT_TOKEN="123456#token"
 
-# 2. Start server
+# 2. Start server (keeps running: use a second terminal for steps 3 to 5)
 npx smartui exec:start
 
 # 3. Set server address (for non-Selenium)

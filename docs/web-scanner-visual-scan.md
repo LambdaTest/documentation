@@ -97,7 +97,7 @@ Once **Visual UI** is selected in Step 1 of the scheduling wizard, the following
 
 * **Browsers:** Chrome, Firefox, Safari, Edge
 * **Resolutions:** Desktop (1920x1080, 1366x768, 1024x768), Tablet, Mobile (Galaxy A12, Galaxy A31, iPhone 14 Pro)
-* **Full Page Mode “ON“:** Captures the full length of your website regardless of viewport height limitations.
+* **Full Page Mode “ON”:** Captures the full length of your website regardless of viewport height limitations.
 * **Delay “5 Seconds“:** To wait for animations or content to stabilize.
 
 <img loading="lazy" src={require('../assets/images/web-scanner/visual-scan-default-settings.png').default} alt="Visual Scan Default Settings" className="doc_img"/>
@@ -120,7 +120,7 @@ You can create your own `.smartui.json` file for full control over:
 <VerifiedTag value="Verified" />
 
 <CodeBlock language="json">
-{`
+{`{
   "web": {
     "browsers": [
       "chrome",
@@ -153,7 +153,7 @@ You can create your own `.smartui.json` file for full control over:
   "enableJavaScript": false,
   "ignoreHTTPSErrors": false,
   "useGlobalCache": false
-`}
+}`}
 </CodeBlock>
 
 > **Note:** Using a SmartUI config bypasses manual browser, resolution, and delay selections, even in the "Edit Config" mode.

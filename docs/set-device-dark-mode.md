@@ -91,28 +91,28 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Enabling Dark Mode via Capabilities (iOS)",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JSON",
-        "text": "{\n    \"deviceName\":\"iPhone 16\",\n    \"platformName\":\"ios\",\n    \"platformVersion\":\"18\",\n    \"isRealMobile\":True,\n    \"app\":\"YOUR_APP_URL\",\n    #highlight-next-line\n    \"darkMode\": true\n}"
+        "text": "{\n    \"deviceName\":\"iPhone 16\",\n    \"platformName\":\"ios\",\n    \"platformVersion\":\"18\",\n    \"isRealMobile\":true,\n    \"app\":\"YOUR_APP_URL\",\n    #highlight-next-line\n    \"darkMode\": true\n}"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Enabling Dark Mode via Capabilities (Android)",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JSON",
-        "text": "{\n    \"deviceName\":\"Galaxy S20\",\n    \"platformName\":\"Android\",\n    \"platformVersion\":\"10\",\n    \"isRealMobile\":True,\n    \"app\":\"YOUR_APP_URL\",\n    #highlight-next-line\n    \"darkMode\": true\n}"
+        "text": "{\n    \"deviceName\":\"Galaxy S20\",\n    \"platformName\":\"Android\",\n    \"platformVersion\":\"11\",\n    \"isRealMobile\":true,\n    \"app\":\"YOUR_APP_URL\",\n    #highlight-next-line\n    \"darkMode\": true\n}"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Enabling Dark Mode via Hooks (Real Devices)",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Python",
-        "text": "driver.execute_script('lambda_executor: { \n      \"action\": \"updateDeviceSettings\", \n      \"arguments\": { \n        \"darkMode\" : \"on\" \n        } \n}')"
+        "text": "driver.execute_script('''lambda_executor: { \n      \"action\": \"updateDeviceSettings\", \n      \"arguments\": { \n        \"darkMode\" : \"on\" \n        } \n}')"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Enabling Dark Mode via Hooks (Virtual Devices)",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Python",
-        "text": "driver.execute_script('lambdatest_executor: {\n      \"action\": \"updateDeviceSettings\",\n      \"arguments\": {\n        \"DarkMode\": \"true\"\n       }\n}')"
+        "text": "driver.execute_script('''lambdatest_executor: {\n      \"action\": \"updateDeviceSettings\",\n      \"arguments\": {\n        \"DarkMode\": \"true\"\n       }\n}''')"
       }
     ],
     "dateModified": "2026-09-09T19:10:37+05:30"
@@ -177,7 +177,7 @@ You can enable the dark mode setting through `darkMode` capability before the se
     "deviceName":"iPhone 16",
     "platformName":"ios",
     "platformVersion":"18",
-    "isRealMobile":True,
+    "isRealMobile":true,
     "app":"YOUR_APP_URL",
     #highlight-next-line
     "darkMode": true
@@ -193,8 +193,8 @@ You can enable the dark mode setting through `darkMode` capability before the se
 {
     "deviceName":"Galaxy S20",
     "platformName":"Android",
-    "platformVersion":"10",
-    "isRealMobile":True,
+    "platformVersion":"11",
+    "isRealMobile":true,
     "app":"YOUR_APP_URL",
     #highlight-next-line
     "darkMode": true
@@ -206,7 +206,7 @@ You can enable the dark mode setting through `darkMode` capability before the se
 
 :::info
 
-- You must add the generated **APP_URL** to the `app` capability in the config file.
+- Put the generated **APP_URL** in the `app` capability.
 - You can generate capabilities for your test requirements with the help of our inbuilt [**Capabilities Generator tool**](https://www.testmuai.com/capabilities-generator/).For more details, please refer to our guide on [**Desired Capabilities in Appium**](/support/docs/desired-capabilities-in-appium/).
 
 :::
@@ -223,12 +223,12 @@ To change dark mode settings during test execution, use the hook with the `updat
 <VerifiedTag value="Verified" />
 
 ```python
-driver.execute_script('lambda_executor: { 
+driver.execute_script('''lambda_executor: { 
       "action": "updateDeviceSettings", 
       "arguments": { 
         "darkMode" : "on" 
         } 
-}')
+}''')
 ```
 
 </TabItem>
@@ -237,12 +237,12 @@ driver.execute_script('lambda_executor: {
 <VerifiedTag value="Verified" />
 
 ```python
-driver.execute_script('lambdatest_executor: {
+driver.execute_script('''lambdatest_executor: {
       "action": "updateDeviceSettings",
       "arguments": {
         "DarkMode": "true"
        }
-}')
+}''')
 ```
 
 </TabItem>

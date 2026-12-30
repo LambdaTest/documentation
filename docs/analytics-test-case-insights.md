@@ -101,7 +101,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Capture by WebHook",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "// For Stage of test case `START`\ndriver.executeScript(`lambda-testCase-start=${Name of the test case}`)\n\n// For Stage of test case `END`\ndriver.executeScript(`lambda-testCase-end=${Name of test case}`)\n"
+        "text": "const testCaseName = \"Name of the test case\";\n\n// For Stage of test case `START`\nawait driver.executeScript(`lambda-testCase-start=${testCaseName}`);\n\n// For Stage of test case `END`\nawait driver.executeScript(`lambda-testCase-end=${testCaseName}`);"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -253,12 +253,14 @@ You can capture the test case insights by using the WebHook. You need to add the
 
 <VerifiedTag value="Verified" />
 
-```bash
+```javascript
+const testCaseName = "Name of the test case";
+
 // For Stage of test case `START`
-driver.executeScript(`lambda-testCase-start=${Name of the test case}`)
+await driver.executeScript(`lambda-testCase-start=${testCaseName}`);
 
 // For Stage of test case `END`
-driver.executeScript(`lambda-testCase-end=${Name of test case}`)
+await driver.executeScript(`lambda-testCase-end=${testCaseName}`);
 
 ```
 
@@ -276,7 +278,7 @@ Once, you have setup the `reporter` then the following code snippet should be ad
 
 <VerifiedTag value="Verified" />
 
-```js title=lambdatest-
+```js title="lambdatest-setup.js"
 try {
         const response = JSON.parse(await ltPage.evaluate(
           (_, data) => {

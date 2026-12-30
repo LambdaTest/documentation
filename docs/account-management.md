@@ -108,7 +108,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
   <a href="/support/docs/support-access/">
     <div className="support_inners">
       <h2>Support Access</h2>
-      <p>Learn how to take access to your <BrandName /> account and log in on your behalf from the backend.</p>
+      <p>Let our support team log in to your <BrandName /> account to look into a problem.</p>
     </div>
   </a>
   <a href="/support/docs/team-management/">

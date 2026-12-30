@@ -174,14 +174,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
   ]) }}
 />
 
-To run Karate API tests on HyperExecute, set your TestMu AI credentials, configure `HyperExecute.yaml`, and trigger the run with the HyperExecute CLI. Karate is an open-source framework for API test automation, mocks, performance testing, and UI automation that uses Gherkin syntax with Java. On HyperExecute, the TestMu AI test orchestration platform, it autosplits your `.feature` files across parallel nodes, retries only the scenarios that fail, can start Karate mock servers inside the same run, and collects logs and Cucumber reports in the dashboard.
+To run Karate API tests on HyperExecute, set your TestMu AI credentials, configure `HyperExecute.yaml`, and trigger the run with the HyperExecute CLI. Karate is an open-source framework for API test automation, mocks, performance testing, and UI automation that uses Gherkin syntax with Java. On HyperExecute, the TestMu AI test orchestration platform, it autosplits your `.feature` files across parallel nodes, can retry only the feature files that fail, can start Karate mock servers inside the same run, and collects logs and Cucumber reports in the dashboard.
 
 Run your own Karate (Java + Maven) project or the ready-made sample used in the steps below.
 
 ## How HyperExecute runs Karate
 
 - **Autosplit across nodes.** HyperExecute discovers your `.feature` files and distributes them across parallel runners, one feature per runner, up to the `concurrency` you set.
-- **Scenario-level retry.** Failed scenarios re-run on their own instead of forcing a full-suite rerun.
+- **Retry per feature file.** Set `retryOnFailure: true`, and a failed feature file runs again without the rest of the suite. The sample has it set to `false`.
 - **In-run mock servers.** A `background` step starts a Karate mock server for the run, so the system under test gets controlled responses without separate mock infrastructure. A `post` step stops it.
 - **Unified reporting.** Per-test logs, console output, and Cucumber reports are collected in the HyperExecute dashboard.
 
@@ -343,7 +343,7 @@ A successful run shows the job as **Completed** in the HyperExecute dashboard, w
 
 <div style={{ display: 'flex', gap: '20px', flexWrap: 'wrap', marginBottom: '20px' }}>
   <DocCard heading="Smart test splitting and multiplexing" link="/support/docs/hyperexecute-test-splitting-and-multiplexing/" description="Distribute tests across parallel runners and control how they split." />
-  <DocCard heading="Fail Fast" link="/support/docs/hyperexecute-failfast/" description="Stop a run on the first failure to save minutes." />
+  <DocCard heading="Fail Fast" link="/support/docs/hyperexecute-failfast/" description="Stop a run after a set number of failures in a row to save minutes." />
 </div>
 
 <div style={{ display: 'flex', gap: '20px', flexWrap: 'wrap' }}>
