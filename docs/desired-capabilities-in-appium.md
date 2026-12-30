@@ -97,7 +97,7 @@ import VirtualDeviceTag from '@site/src/component/virtualDevice';
 
 Desired capabilities in Appium on TestMu AI are key-value pairs telling the Appium server which mobile platform and configuration to target for each test session. Use the TestMu AI capabilities generator to declare mandatory and optional capabilities running App Automation.
 
-Every test needs the six [mandatory capabilities](#mandatory-capabilities). The rest are optional and grouped by purpose: [debugging](#debugging-options), [test configuration](#test-configuration), [real user conditions](#real-user-conditions), [device configuration](#device-configuration) and [network configuration](#network-configuration).
+Start with the [mandatory capabilities](#mandatory-capabilities), and pass your uploaded app's URL as `app`. Other capabilities are grouped by purpose: [debugging](#debugging-options), [test configuration](#test-configuration), [real user conditions](#real-user-conditions), [device configuration](#device-configuration) and [network configuration](#network-configuration).
 
 <div class="desired-capabilities-page">
 

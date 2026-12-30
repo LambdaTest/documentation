@@ -126,7 +126,7 @@ capabilities.setCapability("geoLocation", "FR");
 // Add other capabilities as needed
 ```
 
-With Selenium 4.9 or later, put it in an `LT:Options` map. See [Selenium 4 capabilities](/support/docs/selenium-automation-capabilities/#selenium-4-capabilities-and-above).
+With Selenium 4.9 or later, put it in an `LT:Options` map.
 
 ## Supported IP Geolocations
 

@@ -156,7 +156,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "--config",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "--config \"/home/users/work/yaml/\"  "
+        "text": "--config \"/home/users/work/yaml/hyperexecute.yaml\"  "
       },
       {
         "@type": "SoftwareSourceCode",
@@ -247,7 +247,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "-z, --use-zip",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "--use-zip \"/home/users/work/yaml/zip/\""
+        "text": "--use-zip \"/home/users/work/yaml/tests.zip\""
       },
       {
         "@type": "SoftwareSourceCode",
@@ -281,14 +281,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "@type": "SoftwareSourceCode",
         "name": "Running HyperExecute CLI in Quiet Mode (Windows)",
         "codeSampleType": "code snippet",
-        "programmingLanguage": "YAML",
-        "text": "  env | grep CI # Used to check if the CI variable is set to true or not\n  export CI=true # If it's not set to true, then use this command to set as true"
+        "programmingLanguage": "Batch",
+        "text": "REM Check whether the CI variable is set to true\necho %CI%\nREM If it is not, set it\nset CI=true"
       }
     ],
     "dateModified": "2026-11-11T14:00:00+05:30"
   }) }}
 />
-The HyperExecute CLI is the program that sends your tests to HyperExecute. [Download it](#download-the-hyperexecute-cli) for your operating system, put it in your project folder next to your YAML file, and run it with your username, access key and the path to that file. The exact command is under [Trigger your test](#trigger-your-test-from-hyperexecute-cli). This page also lists [every flag](#hyperexecute-cli-supported-flags) with an example.
+The HyperExecute CLI is the program that sends your tests to HyperExecute. [Download it](#download-the-hyperexecute-cli) for your operating system, put it in your project folder next to your YAML file, and run it with your username, access key and the path to that file. The exact command is under [Trigger your test](#trigger-your-test-from-hyperexecute-cli). This page also lists the [CLI flags](#hyperexecute-cli-supported-flags).
 
 > HyperExecute CLI credentials (access keys, API tokens, etc.) are private and confidential. A system compromise may result in their unauthorized disclosure; therefore, you must secure the machine running the <BrandName />-HyperExecute CLI. Do not share or expose credentials in public code, repositories, or environments. In the event of a compromise, you are solely responsible for immediately revoking and regenerating the credentials. <BrandName /> assumes no liability for any losses arising from failure to comply.
 
@@ -335,7 +335,7 @@ codesign -dvvv <PATH_TO_CLI>
 
 </TabItem>
 
-<TabItem value="powershell" label="Windows" default>
+<TabItem value="powershell" label="Windows (Command Prompt)">
 
 **Step 1:** Locate the downloaded CLI binary (e.g., hyperexecute.exe). <br />
 **Step 2:** Right-click on the file and select Properties. <br />
@@ -391,6 +391,7 @@ The various flags that are supported are listed below.
 | [-z, --use-zip](#-z---use-zip) | string | Path of the zip file that needs to be uploaded. |
 | [-u, --user](#-u---user) | string | <BrandName /> username. |
 | [--vars](#--vars) | string |  Method used to name keys. |
+| -q, --static-data-filter | string | DataJson unique identifier. |
 | [--validate](#--validate) | NA |  Validate HyperExecute YAML file. |
 | [--verbose](#--verbose) | NA | Logging of every proxy request to stdout. |
 | [--version](#--version) | NA | Version of the HyperExecute CLI. |
@@ -477,7 +478,7 @@ This flag allows you to define the number of concurrent sessions running on Hype
 
 ### `--config`
 
-Path to your HyperExecute YAML file, when it is not in the current folder. For everything the file can contain, see the [HyperExecute YAML reference](/support/docs/deep-dive-into-hyperexecute-yaml/).
+Path to your HyperExecute YAML file. For everything the file can contain, see the [HyperExecute YAML reference](/support/docs/deep-dive-into-hyperexecute-yaml/).
 
 <VerifiedTag value="Verified" />
 
@@ -872,6 +873,13 @@ To enable the **Quiet Mode**, you need to paas these commands in your terminal a
   echo %CI%
   REM If it is not, set it
   set CI=true
+  ```
+</TabItem>
+
+<TabItem value="ps" label="Windows (PowerShell)">
+  ```powershell
+  echo $env:CI # Check whether the CI variable is set to true
+  $env:CI="true" # If it is not, set it
   ```
 </TabItem>
 </Tabs>

@@ -123,7 +123,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 2,
           "name": "Step 2: Set the Capability in Your Test Script",
-          "text": "Once the contacts are uploaded to TestMu AI's cloud, set the uploadMedia capability to the mediaurl** parameter returned in the API response. Each automation session permits a maximum of five file uploads. The contact file must be in vCard (.vcf) format. Maximum file size is 5 MB with up to 100 contacts per file. Home Support Upload Contacts on Real Devices",
+          "text": "Once the contacts are uploaded to TestMu AI's cloud, set the uploadMedia capability to the media_url parameter returned in the API response. Each automation session permits a maximum of 10 file uploads. The contact file must be in vCard (.vcf) format. Maximum file size is 5 MB with up to 100 contacts per file. Home Support Upload Contacts on Real Devices",
           "url": "https://www.testmuai.com/support/docs/upload-contacts/#step-2-set-the-capability-in-your-test-script"
         }
       ]
