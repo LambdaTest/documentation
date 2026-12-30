@@ -755,7 +755,7 @@ The workflow keeps each evidence pack as a GitHub artifact for 30 days. Change `
 <summary style={{background: 'transparent', color: 'inherit'}}>Example: keep evidence for 90 days</summary>
 
 ```yaml
-- name: Upload the evidence pack
+      - name: Upload the evidence pack
         uses: actions/upload-artifact@v4
         with:
           name: kane-evidence-${{ github.run_id }}-${{ github.run_attempt }}

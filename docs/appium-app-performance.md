@@ -102,7 +102,7 @@ You can enable performance tracking in your existing automation tests with the f
 <VerifiedTag value="Verified" />
 
 ```javascript
-"appProfiling" : true;
+"appProfiling": true
 ```
 
 > This feature is available for Appium tests on **iOS and Android (version 9+)**. For full functionality, ensure the `resignApp` capability is set to `true`.

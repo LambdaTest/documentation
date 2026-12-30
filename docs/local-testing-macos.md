@@ -97,9 +97,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 # Local Testing For MacOS
 
 ***
-<BrandName /> tunnel feature allows you to test your private server URLs or locally hosted web-apps or websites on 3000+ real browsers through <BrandName />. You can test plain HTML, CSS, PHP, Python, or other similar web files saved on your local system, over combinations of operating systems, browsers, and screen resolutions that are available on <BrandName />. You can leverage the new <BrandName /> tunnel binary for corporate firewalls and proxy settings without any restrictions. <BrandName /> tunnel follows various protocols such as Web Socket, HTTPS, SSH(Secure Shell), etc. to help you establish a secure and unique tunnel connection through corporate firewalls between your system and <BrandName /> cloud servers.
-
-Feel more confident than ever, before deploying any UI specific change into Production. Test your development thoroughly with <BrandName /> tunnel and experience the flexibility to securely test your website on 3000+ browsers and their assorted versions, running on real OS code for cross-platform and [cross browser compatibility](https://www.testmuai.com/feature/), even before it gets deployed over the Production environment.
+To test a localhost site from a Mac, download the tunnel below, run it with your username and access key, and open your local URL in a session. You can also test files in a folder that no web server hosts.
 
 You can download the binary file responsible for establishing a tunnel connection between your local device and our testing cloud by clicking on the downloadable link below.
 
@@ -139,15 +137,15 @@ This zip file contains the tunnel binary which will help in establishing a secur
 
 <VerifiedTag value="Verified" />
 
+```bash
+./LT --user {user's login email} --key {user's access key} --tunnelName {user's tunnel name}
 ```
-LT --user {user's login email} --key {user's access key} --tunnelName {user's tunnel name}
-```
-So for example, if your user login email is example@lambdatest.com, user key is 123456789abcdefghijklmnopqrstuv and tunnel name is <BrandName />, the command would be:
+So for example, if your user login email is example@lambdatest.com, user key is 123456789abcdefghijklmnopqrstuv and tunnel name is LambdaTest, the command would be:
 
 <VerifiedTag value="Verified" />
 
 ```
-LT --user example@lambdatest.com --key 123456789abcdefghijklmnopqrstuv --tunnelName LambdaTest
+./LT --user example@lambdatest.com --key 123456789abcdefghijklmnopqrstuv --tunnelName LambdaTest
 ```
 
 >**Note**:  After you execute the command, you may be asked for user permission. Make sure you have administrator access to allow the file to run successfully.    
@@ -227,18 +225,18 @@ Use the following arguments in your command line.
 
 Here is how the format of full command would look like:
 
-`LT --user {user login email} --key {user key} --proxy-host {full proxy hostname} --proxy-user {proxy username} --proxy-pass {proxy password} --proxy-port {port number}`
+`./LT --user {user login email} --key {user key} --proxy-host {full proxy hostname} --proxy-user {proxy username} --proxy-pass {proxy password} --proxy-port {port number}`
 
 Example of full command:
 
-`LT --user example@lambdatest.com --key 123asd123 --proxy-host abc.wonderproxy.com --proxy-user abcdefg --proxy-pass hijklmnop --proxy-port 12345`
+`./LT --user example@lambdatest.com --key 123asd123 --proxy-host abc.wonderproxy.com --proxy-user abcdefg --proxy-pass hijklmnop --proxy-port 12345`
  
 
 ### How Can Geolocation Testing Help You?
 ***
 1. **SERPs**  – Search Engine Result Pages: For a website that is targeting an audience from different parts of the globe. It is always recommended to have a constant check on SERPs to address your website according to the respective trends of different geographies. This is extremely necessary for clothing brands. Traditional wearing differs from one country to another.
 
-2. **GDPR compliance**  – General Data Protection Rule Compliance: Payment Gateways may differ from one geography to another due to different GDPR compliance for different geographies.
+2. **GDPR compliance**  – General Data Protection Regulation: Privacy rules such as the GDPR apply in some regions and not in others. A cookie notice or consent form may have to look different depending on where the visitor is.
 
 3. **Billing**  – Your billing page should support currency conversion concerning the IP. So if a user from the US would show up at your website, then he/she should be billed in USD. Similarly, if one is visiting from France, then the bill should be presented in Euros.
 
@@ -267,7 +265,7 @@ Following is the list of command arguments which can be used as modifiers while 
 |`--proxy-host`|Full hostname for the proxy you’d like to use.|
 |`--proxy-port`|The port declared by you for fetching the proxy.|
 |`--proxy-user`|WonderProxy username of the user.|
-|`--proxy-pass`|WonderProxy username of the user.|
+|`--proxy-pass`|WonderProxy password of the user.|
 
 ## Regenerating Your Access Key or Access Token
 ***

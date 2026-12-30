@@ -150,7 +150,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 
 
 
-Network throttling on TestMu AI simulates 2G, 3G, LTE, and offline conditions during Appium tests, letting you validate how your mobile app behaves under varying upload and download speeds while the device keeps uninterrupted connectivity, replicating real-world usage across devices.
+Network throttling on TestMu AI simulates 2G, 3G, LTE, and offline conditions during Appium tests, letting you validate how your mobile app behaves under varying upload and download speeds, replicating real-world usage across devices.
 
 ## Workflow
 ### Initialization
@@ -159,11 +159,13 @@ Network throttling on TestMu AI simulates 2G, 3G, LTE, and offline conditions du
      <VerifiedTag value="Verified" />
 
      ```python
-     caps = {
+    caps = {
         "network": True,
         "networkProfile": "2g-gprs-good"  # Set the desired network profile
     }
     ```
+
+    With Appium Python Client 2.3.0 or later, put these settings in an `lt:options` dictionary, as shown in [Appium with Python](/support/docs/appium-python/).
 
 ### During Test Execution
 
@@ -240,7 +242,7 @@ Network throttling on TestMu AI simulates 2G, 3G, LTE, and offline conditions du
 
     ```bash
     curl --location 'https://mobile-api.lambdatest.com/mobile-automation/api/v1/sessions/<session-id>/update_network' \
-    --header 'Authorization: Basic <username:access_key>' \
+    --header 'Authorization: Basic <base64 of username:access_key>' \
     --header 'Content-Type: application/json' \
     --data '{"mode": "offline"}'
     ```

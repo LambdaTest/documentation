@@ -77,7 +77,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 
 # Execute ADB shell commands
 
-The integration of Android Debug Bridge (ADB) shell support within the <BrandName /> Manual Testing platform for app testing on Android devices empowers users to run supported ADB shell commands directly on devices during manual testing sessions, receiving instant output. This feature addresses the challenge of remote device communication, enabling users to interact with devices as if they were physically present.
+In a manual app session on a real Android device, open the ADB Shell panel to type supported `adb shell` commands and see the output at once. For the ADB commands you can run in Appium tests, see [ADB commands support](/support/docs/adb-commands-support/).
 
 ---
 
@@ -140,7 +140,7 @@ All the public commands along with the following:
 | -------------------------------------- | --------------------------------------------------------------------------------- |
 | `am instrument`                       | Executes instrumented tests. Often used in automated testing pipelines.  |
 | `am broadcast`                        | Sends custom broadcast messages for triggering in-app actions.  |
-| `am`                                  | All other app manager commands.   |
+| `am`                                  | All other activity manager commands.   |
 | `cmd connectivity airplane-mode`       | Toggles airplane mode on/off (requires permissions).  |
 | `logcat`                              | Streams real-time logs from device, including app logs.  |
 | `ls`                                  | Lists files and directories. Commonly used to inspect folders like `/sdcard/Download`.  |
