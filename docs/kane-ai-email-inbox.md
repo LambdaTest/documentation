@@ -138,7 +138,7 @@ In Classic, create an inbox before you use it in a test. In New Experience, this
 3. Enter an **Inbox name**. Use 3 to 30 lowercase letters, digits, or underscores, starting with a letter. Tests refer to the inbox by this name, for example `{{inbox.verify}}`.
 4. Choose an **Address type**, and click **Create Inbox**.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/features/email-inbox/create-inbox.png').default} alt="Create inbox dialog on the Email Inbox page with the inbox name and address type" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/test-factory/inbox.jpg').default} alt="Create inbox with an inbox name and a choice of unique or fixed email" className="doc_img"/>
 
 | Address type | Address | Use it when | How long emails are kept |
 |---|---|---|---|

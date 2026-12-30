@@ -98,7 +98,7 @@ The **Rename Test Steps** feature allows users to change a test step’s name wi
 2. Pause the session. Renaming is available only while the session is **Paused**, along with the other step editing actions. See [Session states](/support/docs/kaneai-authoring-session/#session-states).
 3. Click on the step name to make it editable.  
 4. Enter the new name and press **Enter** or click outside to save.
-5. Click **Resume**. Your device is not restarted and no steps are re-run — the session simply returns to Authoring Steps, with the cursor back at the bottom-most step.
+5. In **New Experience**, select **Author** to resume recording. Your device is not restarted and no steps are re-run — the session simply returns to Authoring Steps, with the cursor back at the bottom-most step.
 
 > **Note:** Only the step name changes; the instruction logic and behavior remain the same.
 

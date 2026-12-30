@@ -38,7 +38,7 @@ A KaneAI run output file records the data used during execution. It contains one
 
 ## Set a project default
 
-1. In Test Manager, open your project and select **Settings** > **Test Run Output**.
+1. Under **Test Manager**, open **Project settings** and select **Test Run Output**. If **Project settings** is hidden, expand the additional pages at the bottom of the project menu.
 2. Turn on **Generate a run output file**.
 3. Choose **CSV** or **XLSX** under **Format**, then save the settings.
 
