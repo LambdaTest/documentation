@@ -295,7 +295,7 @@ lt_options[:w3c] = true
 lt_options[:plugin] = "ruby-ruby"
 # highlight-next-line
 lt_options[:autoHeal] = true
-options.set_capability('LT:Options', lt_options)
+options.add_option('LT:Options', lt_options)
 ```
 </TabItem>
 
@@ -366,7 +366,7 @@ describe('Amazon Search Box Test', function () {
 
 ```
 
-In the above test case, the script changes the *id* of the search box on Amazon's homepage and then tries to find the element using the old *id*. The Auto Healing feature automatically detects the new *id* and finds the element.
+In the above test case, the script changes the *id* of the search button on Amazon's homepage and then tries to find the element using the old *id*. The Auto Healing feature automatically detects the new *id* and finds the element.
 
 To run the test, execute the below command:
 
@@ -388,7 +388,7 @@ Use the following hook to **start** Auto Heal at any point in your test script.
 
 <VerifiedTag value="Verified" />
 
-```javascript
+```python
 driver.execute_script('lambdatest_executor:{"action":"lambda-heal-start"}')
 ```
 
@@ -401,7 +401,7 @@ Use the following hook to **stop** Auto Heal at any point in your test script.
 
 <VerifiedTag value="Verified" />
 
-```javascript
+```python
 driver.execute_script('lambdatest_executor:{"action":"lambda-heal-stop"}')
 ```
 

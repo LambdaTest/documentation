@@ -81,7 +81,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
     "dateModified": "2026-10-24T18:00:00+05:30"
   }) }}
 />
-This document provides a detailed guide to performing API testing using KaneAI. The API testing feature allows for comprehensive backend testing, complementing existing UI testing capabilities. Follow the instructions below to execute API tests using the PetStore API as an example.
+You can add an API call to a KaneAI web test by filling in the request or pasting a cURL command. KaneAI sends it, shows the response, and lets you check it or reuse its values.
 
 ## 1. Adding an API in a Web Test
 

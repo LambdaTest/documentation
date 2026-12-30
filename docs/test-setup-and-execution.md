@@ -144,20 +144,20 @@ To perform Appium mobile testing on real Android and iOS devices, you need to de
 
 | Key | Values | Description | Desired Capability |
 | -------- | -----| ------------ | --------------|
-| deviceName   |  Galaxy Tab S4 |   Specify the device to test on    | `capabilities.setCapability (deviceName","Galaxy Tab S4)`  |
+| deviceName   |  Galaxy Tab S4 |   Specify the device to test on    | `capabilities.setCapability("deviceName", "Galaxy Tab S4")`  |
 | platformName   |  Android |    Specify the platform name    | `capabilities.setCapability("platformName", "Android")` |
 | platformVersion   |  10 |     Specify the platform version     | `capabilities.setCapability("platformVersion", "10")` |
 
 ## Group Tests
 ***
 
-For better analysis, you can name your test cases and organize your builds by build name and project.  To organize Appium automated tests, you will need to use name, build and projectName capability.
+For better analysis, you can name your test cases and organize your builds by build name and project.  To organize Appium automated tests, you will need to use the `name`, `build` and `project` capabilities.
 
 | Key | Values | Description | Desired Capability |
 | -------- | -----| ------------ | ----------------|
 | build   |  5.1 |   Represent the build number for your test    |  `capabilities.setCapability("build", "5.1")`     |
 | name   |  Demo |    Represents the name of a test   | `capabilities.setCapability("name", "Demo")` |
-| projectName   |  Test1 |     Represent the name of a project     | `capabilities.setCapability("projectName", "Test1")` |
+| project   |  Test1 |     Represent the name of a project     | `capabilities.setCapability("project", "Test1")` |
 
 ## Debugging
 ***

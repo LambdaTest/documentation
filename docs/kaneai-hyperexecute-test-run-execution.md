@@ -126,7 +126,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
     }
   ]) }}
 />
-This documentation outlines the steps to create a test run for KaneAI generated tests using Test Manager. The steps include selecting test cases, setting configurations, and running tests with HyperExecute for efficient execution. Follow the instructions carefully to ensure seamless execution of the process.
+To run KaneAI tests, create a test run in Test Manager, choose **KaneAI Generated Test Cases** as the type, add the cases, pick browsers or devices, and execute it on HyperExecute.
 
 ## Prerequisites
 - Access to Test Manager.

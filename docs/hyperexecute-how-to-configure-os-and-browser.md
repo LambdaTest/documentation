@@ -117,7 +117,7 @@ import ScrollToQueryParam from '@site/src/component/ScrollToQueryParam';
     }
   ]) }}
 />
-This documentation will guide you through configuring the Operating System and Browser for your test suite on HyperExecute. We will cover the step-by-step method to implement the configuration for various test frameworks supported by HyperExecute. Each section provides practical examples to help you integrate HyperExecute with your existing automation suite.
+You set the operating system for a HyperExecute job in the YAML file, and the browser and its version in your test's capabilities. This page shows both with a TestNG sample; the same approach works in other frameworks.
 
 For demonstration purposes, we use the TestNG sample repository. However, you can apply the same concepts to your preferred framework. You can access the sample repositories for your required frameworks:
 <HyperExecuteSupportedLanguageRepos />
@@ -126,9 +126,11 @@ For demonstration purposes, we use the TestNG sample repository. However, you ca
 Configuring the capabilities is the first step to define the environment for your tests. These capabilities allow you to specify parameters such as the Operating System, Browser, and Browser Version on which your tests will run. <BrandName /> capabilities serve as a bridge between your test framework and the HyperExecute cloud infrastructure.
 
 ### Key Attributes to Configure
-- **`platform` :** Specifies the operating system (e.g., Windows, macOS, or Linux).
+- **`platformName` :** Specifies the operating system (e.g., Windows, macOS, or Linux).
 - **`browserName` :** Indicates the browser to be used (e.g., Chrome, Firefox, or Edge).
-- **`version` :** Defines the specific version or sets it as latest to always use the most recent version.
+- **`browserVersion` :** Defines the specific version or sets it as latest to always use the most recent version.
+
+With Selenium 4.9 or later, use the standard names `platformName` and `browserVersion`. The Java client rejects `platform` and `version` at the top level. See [Selenium 4 capabilities](/support/docs/selenium-automation-capabilities/#selenium-4-capabilities-and-above).
 
 Below is a Java example using the TestNG framework:
 
@@ -136,9 +138,9 @@ Below is a Java example using the TestNG framework:
 
 ```java title="Test.java"
 DesiredCapabilities caps = new DesiredCapabilities();
-caps.setCapability("platform", "Windows");
+caps.setCapability("platformName", "Windows 10");
 caps.setCapability("browserName", "Chrome");
-caps.setCapability("version", "latest"); //latest, dev, beta, latest-1, latest-2, ...
+caps.setCapability("browserVersion", "latest"); //latest, dev, beta, latest-1, latest-2, ...
 ```
 
 The above configuration ensures that your tests run on Windows OS using the latest version of Google Chrome.

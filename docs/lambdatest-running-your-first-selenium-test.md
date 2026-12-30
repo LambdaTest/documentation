@@ -183,7 +183,7 @@ Make sure you have the following set up before you start.
 
 1. [Create a TestMu AI account](https://www.testmuai.com/register/?redirectTo=https://automation.lambdatest.com/build) if you don't have one.
 2. Get your **Username** and **Access Key** from **Profile > Account Settings > [Password & Security](https://accounts.lambdatest.com/security/username-accesskey)**.
-3. Install [Python](https://www.python.org/downloads/) 3.7 or later (`pip` is included).
+3. Install [Python](https://www.python.org/downloads/) 3.10 or later (`pip` is included).
 
 ## Step 1: Clone the Sample Project
 ---
@@ -350,7 +350,7 @@ Check the Automation Dashboard to see exactly what happened during your test.
 Visit the [TestMu AI Automation Dashboard](https://www.testmuai.com/login/?redirectTo=https://automation.lambdatest.com/build) to see your test results. Each session includes:
 
 - **Video recording** of the full test execution
-- **Screenshots** captured at each step
+- **Screenshots** of each command, if you set the `visual` capability to `true` (it is off by default)
 - **Console logs** from the browser
 - **Network logs** for every request and response
 - **Selenium command logs** showing each driver action

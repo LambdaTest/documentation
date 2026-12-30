@@ -83,9 +83,9 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 
 # Web Testing On Real Devices
 ***
-Mobile website testing involves testing websites and web apps across numerous mobile browsers like Chrome, Safari, Opera, etc to make sure your websites (and web apps) are rendering seamlessly across different mobile browsers and devices. <BrandName /> real device cloud allows you to manually test websites and web apps on the range of real Android and iOS devices.
+During a mobile browser session on a real Android or iOS device you can log bugs, take screenshots, record video, open DevTools, change the GPS location and control the device.
 
-This documentation covers how to perform web testing across real Android and iOS devices on the <BrandName /> platform.
+If you have not started a session yet, begin with [real device browser testing](/support/docs/browser-testing-on-real-devices/).
 
 >**Note**: Currently Web testing on real devices is in the Beta phase. To access this feature, contact <span className="doc__lt" onClick={() => window.openLTChatWidget()}><BrandName /> Support</span>.
 

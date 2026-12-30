@@ -213,6 +213,7 @@ For **C#**, you can use the following code:
 
 ```csharp
 using Microsoft.Playwright;
+using System.Text.Json;
 
 var capabilities = new Dictionary<string, object>()
 {
@@ -229,7 +230,8 @@ var capabilities = new Dictionary<string, object>()
     }
 };
 
-var browser = await Playwright.Chromium.ConnectAsync($"wss://cdp.lambdatest.com/playwright?capabilities={Uri.EscapeDataString(JsonSerializer.Serialize(capabilities))}");
+using var playwright = await Playwright.CreateAsync();
+var browser = await playwright.Chromium.ConnectAsync($"wss://cdp.lambdatest.com/playwright?capabilities={Uri.EscapeDataString(JsonSerializer.Serialize(capabilities))}");
 ```
 
 </TabItem>
@@ -240,6 +242,8 @@ For **Java**, you can use the following code:
 
 ```java
 import com.microsoft.playwright.*;
+import java.net.URLEncoder;
+import com.google.gson.Gson;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -257,6 +261,7 @@ ltOptions.put("accessKey", System.getenv("LT_ACCESS_KEY"));
 
 capabilities.put("LT:Options", ltOptions);
 
+Playwright playwright = Playwright.create();
 Browser browser = playwright.chromium().connect("wss://cdp.lambdatest.com/playwright?capabilities=" + URLEncoder.encode(new Gson().toJson(capabilities), "UTF-8"));
 ```
 

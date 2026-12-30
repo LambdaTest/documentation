@@ -81,7 +81,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 
 * * *
 
-HTTP basic authentication represents a challenge and response mechanism to help the server make a request authentication from a client, passing the User ID and password in the URL as the standard HTTP "Authorization" header. 
+To open a page behind HTTP basic authentication, put the user name and password in the URL, or send them in an `Authorization` header. Not every browser accepts credentials in the URL, so check the table first. 
 
 For example: `https://username:password@www.example.com/example-page.php`
 
@@ -151,6 +151,8 @@ capabilities.setCapability("customHeaders", new HashMap<String, String>() {{
 // After the session starts:
 driver.get("https://the-internet.herokuapp.com/basic_auth");
 ```
+
+With Selenium 4.9 or later, put `customHeaders` in an `LT:Options` map. The Java client rejects such names at the top level. See [Selenium 4 capabilities](/support/docs/selenium-automation-capabilities/#selenium-4-capabilities-and-above).
 
 ### Playwright: httpCredentials
 

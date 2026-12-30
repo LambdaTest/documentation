@@ -135,6 +135,7 @@ To get started, please try our **[fastlane Sample](https://github.com/LambdaTest
 
 ```bash
 git clone https://github.com/LambdaTest/fastlane-android-sample
+cd fastlane-android-sample
 ```
 
 :::
@@ -153,8 +154,8 @@ To upload an app to <BrandName /> for app testing, you would need the following 
     <VerifiedTag value="Verified" />
 
     ``` bash
-    LT_USERNAME="YOUR_LAMBDATEST_USERNAME"
-    LT_ACCESS_KEY="YOUR_LAMBDATEST_ACCESS_KEY"
+    export LT_USERNAME="YOUR_LAMBDATEST_USERNAME"
+    export LT_ACCESS_KEY="YOUR_LAMBDATEST_ACCESS_KEY"
     ```
 
 ## Installing <BrandName /> fastlane Plugin
@@ -188,7 +189,7 @@ upload_to_lambdatest(
     lt_username: ENV["LT_USERNAME"],
     lt_access_key: ENV["LT_ACCESS_KEY"],
     file_path: "<app_file_path>",
-    custom_id: "<custom_id>
+    custom_id: "<custom_id>"
 )
 ```
 **_NOTE:_**  custom_id is an optional field.

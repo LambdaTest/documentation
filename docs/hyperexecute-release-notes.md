@@ -72,7 +72,7 @@ canonical: https://www.testmuai.com/support/docs/hyperexecute-release-notes/
     "dateModified": "2026-11-30T12:30:57+05:30"
   }) }}
 />
-HyperExecute is an AI Native Test Orchestration Cloud Platform, enabling test automation teams worldwide to achieve an accelerated time to market by providing JIT (Just-in-time) testing infrastructure that offers enhanced test execution speeds, smart test orchestration, detailed execution logs and much more.
+What changed in HyperExecute, grouped by year. Pick a version to see its new features, fixes and improvements.
 
 <img loading="lazy" src={require('../assets/images/hyperexecute/release-notes/release-notes.gif').default} alt="Image"  className="doc_img"/>
 

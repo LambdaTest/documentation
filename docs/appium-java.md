@@ -91,7 +91,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Code sample 1",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n<\/TabItem>\n\n<TabItem value=\"ios\" label=\"iOS\" default>\n\n```java title=\"vanilla_ios.java\"\nimport io.appium.java_client.AppiumDriver;\nimport io.appium.java_client.MobileBy;\nimport io.appium.java_client.MobileElement;\nimport io.appium.java_client.ios.IOSDriver;\n\nimport org.openqa.selenium.remote.DesiredCapabilities;\nimport org.openqa.selenium.support.ui.ExpectedConditions;\nimport org.openqa.selenium.support.ui.WebDriverWait;\n\nimport java.net.URL;\n\npublic class vanilla_ios {\n    //highlight-next-line\n    public static String userName = System.getenv(\"LT_USERNAME\") == null ? \"LT_USERNAME\"  //Add LambdaTest username here\n            : System.getenv(\"LT_USERNAME\");\n    //highlight-next-line\n    public static String accessKey = System.getenv(\"LT_ACCESS_KEY\") == null ? \"LT_ACCESS_KEY\" //Add LambdaTest accessKey here\n            : System.getenv(\"LT_ACCESS_KEY\");\n\n    public static final String URL = \"https://\" + userName + \":\" + accessKey + \"@mobile-hub.lambdatest.com/wd/hub\";\n    public static IOSDriver driver = null;\n\n    public static void main(String[] args) throws Exception {\n\n       try {\n            DesiredCapabilities caps = new DesiredCapabilities();\n            caps.setCapability(\"platformVersion\", \"15\");\n            caps.setCapability(\"deviceName\", \"iPhone 12\");\n            caps.setCapability(\"isRealMobile\", true);\n            //highlight-next-line\n            caps.setCapability(\"app\", \"APP_URL\"); //Enter your app url\n            caps.setCapability(\"platformName\", \"iOS\");\n            caps.setCapability(\"build\", \"Java Vanilla - iOS\");\n            caps.setCapability(\"name\", \"Sample Test Java\");\n            caps.setCapability(\"devicelog\", true);\n            caps.setCapability(\"network\", false);\n\n\n        driver = new IOSDriver(new URL(\"https://\" + userName + \":\" + accessKey + \"@beta-hub.lambdatest.com/wd/hub\"), caps);\n\n\n            Thread.sleep(2000);\n\n            //Changes color\n\n            driver.findElement(MobileBy.id(\"color\")).click();\n            Thread.sleep(1000);\n\n            //Back to black color\n            driver.navigate().back();\n\n            Thread.sleep(1000);\n\n            //Changes the text to proverbial\n            driver.findElement(MobileBy.id(\"Text\")).click();\n            Thread.sleep(1000);\n\n            //toast is visible\n            driver.findElement(MobileBy.id(\"toast\")).click();\n            Thread.sleep(1000);\n\n            //notification is visible\n            driver.findElement(MobileBy.id(\"notification\")).click();\n            Thread.sleep(2000);\n\n            //Open the geolocation page\n            driver.findElement(MobileBy.id(\"geoLocation\")).click();\n            Thread.sleep(4000);\n            driver.navigate().back();\n            Thread.sleep(1000);\n\n            //Takes to speed test page\n            driver.findElement(MobileBy.id(\"speedTest\")).click();\n            Thread.sleep(5000);\n            driver.navigate().back();\n            Thread.sleep(1000);\n\n            //Opens the browser\n            MobileElement browser = (MobileElement) driver.findElementByAccessibilityId(\"Browser\");\n            browser.click();\n            Thread.sleep(3000);\n\n           WebDriverWait el7 =  new WebDriverWait(driver, 30);\n           el7.until(ExpectedConditions.elementToBeClickable(MobileBy.id(\"url\")));\n           driver.findElementById(\"url\").sendKeys(\"https://www.testmuai.com/\");\n\n            //Clicks on the text box\n            WebDriverWait el = new WebDriverWait(driver,90);\n            MobileElement el4 = (MobileElement) driver.findElementByAccessibilityId(\"find\");\n            el.until(ExpectedConditions.elementToBeClickable(el4));\n            el4.click();\n            el4.sendKeys(\"Lambdatest\");\n\n            //((JavascriptExecutor) driver).executeScript(\"lambda-status=passed\");\n            driver.quit();\n\n        } catch (Exception t) {\n           System.out.println(t);\n           driver.quit();\n\n       }\n    }\n}"
+        "text": "import io.appium.java_client.AppiumDriver;\nimport io.appium.java_client.MobileBy;\nimport io.appium.java_client.MobileElement;\nimport io.appium.java_client.ios.IOSDriver;\n\nimport org.openqa.selenium.remote.DesiredCapabilities;\nimport org.openqa.selenium.support.ui.ExpectedConditions;\nimport org.openqa.selenium.support.ui.WebDriverWait;\n\nimport java.net.URL;\n\npublic class vanilla_ios {\n    //highlight-next-line\n    public static String userName = System.getenv(\"LT_USERNAME\") == null ? \"LT_USERNAME\"  //Add LambdaTest username here\n            : System.getenv(\"LT_USERNAME\");\n    //highlight-next-line\n    public static String accessKey = System.getenv(\"LT_ACCESS_KEY\") == null ? \"LT_ACCESS_KEY\" //Add LambdaTest accessKey here\n            : System.getenv(\"LT_ACCESS_KEY\");\n\n    public static final String URL = \"https://\" + userName + \":\" + accessKey + \"@mobile-hub.lambdatest.com/wd/hub\";\n    public static IOSDriver driver = null;\n\n    public static void main(String[] args) throws Exception {\n\n       try {\n            DesiredCapabilities caps = new DesiredCapabilities();\n            caps.setCapability(\"platformVersion\", \"15\");\n            caps.setCapability(\"deviceName\", \"iPhone 12\");\n            caps.setCapability(\"isRealMobile\", true);\n            //highlight-next-line\n            caps.setCapability(\"app\", \"APP_URL\"); //Enter your app url\n            caps.setCapability(\"platformName\", \"iOS\");\n            caps.setCapability(\"build\", \"Java Vanilla - iOS\");\n            caps.setCapability(\"name\", \"Sample Test Java\");\n            caps.setCapability(\"devicelog\", true);\n            caps.setCapability(\"network\", false);\n\n\n        driver = new IOSDriver(new URL(\"https://\" + userName + \":\" + accessKey + \"@mobile-hub.lambdatest.com/wd/hub\"), caps);\n\n\n            Thread.sleep(2000);\n\n            //Changes color\n\n            driver.findElement(MobileBy.id(\"color\")).click();\n            Thread.sleep(1000);\n\n            //Back to black color\n            driver.navigate().back();\n\n            Thread.sleep(1000);\n\n            //Changes the text to proverbial\n            driver.findElement(MobileBy.id(\"Text\")).click();\n            Thread.sleep(1000);\n\n            //toast is visible\n            driver.findElement(MobileBy.id(\"toast\")).click();\n            Thread.sleep(1000);\n\n            //notification is visible\n            driver.findElement(MobileBy.id(\"notification\")).click();\n            Thread.sleep(2000);\n\n            //Open the geolocation page\n            driver.findElement(MobileBy.id(\"geoLocation\")).click();\n            Thread.sleep(4000);\n            driver.navigate().back();\n            Thread.sleep(1000);\n\n            //Takes to speed test page\n            driver.findElement(MobileBy.id(\"speedTest\")).click();\n            Thread.sleep(5000);\n            driver.navigate().back();\n            Thread.sleep(1000);\n\n            //Opens the browser\n            MobileElement browser = (MobileElement) driver.findElementByAccessibilityId(\"Browser\");\n            browser.click();\n            Thread.sleep(3000);\n\n           WebDriverWait el7 =  new WebDriverWait(driver, 30);\n           el7.until(ExpectedConditions.elementToBeClickable(MobileBy.id(\"url\")));\n           driver.findElementById(\"url\").sendKeys(\"https://www.testmuai.com/\");\n\n            //Clicks on the text box\n            WebDriverWait el = new WebDriverWait(driver,90);\n            MobileElement el4 = (MobileElement) driver.findElementByAccessibilityId(\"find\");\n            el.until(ExpectedConditions.elementToBeClickable(el4));\n            el4.click();\n            el4.sendKeys(\"Lambdatest\");\n\n            //((JavascriptExecutor) driver).executeScript(\"lambda-status=passed\");\n            driver.quit();\n\n        } catch (Exception t) {\n           System.out.println(t);\n           driver.quit();\n\n       }\n    }\n}"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -133,7 +133,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "The appium-skill package includes",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "appium-skill/\n\u251c\u2500\u2500 SKILL.md\n\u2514\u2500\u2500 reference/\n    \u251c\u2500\u2500 playbook.md\n    \u2514\u2500\u2500 advanced-patterns.md"
+        "text": "appium-skill/\n├── SKILL.md\n└── reference/\n    ├── cloud-integration.md\n    ├── hybrid-apps.md\n    ├── ios-specific.md\n    ├── javascript-patterns.md\n    ├── playbook.md\n    └── python-patterns.md"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -174,21 +174,21 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 3,
           "name": "Step 3: Upload your Application",
-          "text": "Upload your iOS application (.ipa file) or android application (.apk or .aab file) to the TestMu AI servers using our REST API. You need to provide your Username and AccessKey in the format Username:AccessKey in the cURL command for authentication. Make sure to add the path of the appFile in the cURL request. Below is an example cURL request to upload your app using our REST API: {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" -X POST \"https://manual-api.lambdatest.com/app/upload/realDevice\" -F \"appFile=@\"/Users/macuser/Downloads/proverbialandroid.apk\"\" -F \"name=\"proverbial_app\"\"} {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" -X POST \"https://manual-api.lambdatest.com/app/upload/realDevice\" -F \"url=:https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbialandroid.apk\" -F \"name=Proverbial_App\"} If you do not have any .apk or .ipa file, you can run your sample tests on TestMu AI by using our sample apps, :link: Android app or :link: iOS app. Response of above cURL will be a JSON object containing the APP_URL of the format - lt://APP123456789123456789 and will be used in the next step",
+          "text": "Upload your iOS application (.ipa file) or android application (.apk or .aab file) to the TestMu AI servers using our REST API. You need to provide your Username and AccessKey in the format Username:AccessKey in the cURL command for authentication. Make sure to add the path of the appFile in the cURL request. Below is an example cURL request to upload your app using our REST API: {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" -X POST \"https://manual-api.lambdatest.com/app/upload/realDevice\" -F \"appFile=@/Users/macuser/Downloads/proverbial_android.apk\" -F \"name=proverbial_app\"} {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" -X POST \"https://manual-api.lambdatest.com/app/upload/realDevice\" -F \"url=https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_android.apk\" -F \"name=Proverbial_App\"} If you do not have any .apk or .ipa file, you can run your sample tests on TestMu AI by using our sample apps, :link: Android app or :link: iOS app. Response of above cURL will be a JSON object containing the APP_URL of the format - lt://APP123456789123456789 and will be used in the next step",
           "url": "https://www.testmuai.com/support/docs/appium-java/#step-3-upload-your-application"
         },
         {
           "@type": "HowToStep",
           "position": 4,
           "name": "Step 4: Update your Automation Script",
-          "text": "An automation script for the sample application given above has been provided here. Ensure to update the APP_URL, username and accessKey in the code scripts before running the tests. You must set isRealMobile capability to False in the config file to run on Virtual Devices",
+          "text": "An automation script for the sample application given above has been provided here. Ensure to update the APP_URL, username and accessKey in the code scripts before running the tests. To run on Virtual Devices, set the isRealMobile capability to false",
           "url": "https://www.testmuai.com/support/docs/appium-java/#step-4-update-your-automation-script"
         },
         {
           "@type": "HowToStep",
           "position": 5,
           "name": "Step 5: Configure the Test Capabilities",
-          "text": "You can update your custom capabilities in test scripts. In this sample project, we are passing platform name, platform version, device name and app url (generated earlier) along with other capabilities like build name and test name via capabilities object. The capabilities object in the sample code are defined as: You must set isRealMobile capability to False in the config file to run on Virtual Devices You must add the generated APPURL** to the app capability in the config file. You must set isRealMobile capability to false in the config file to run on Virtual Devices You can generate capabilities for your test requirements with the help of our inbuilt Capabilities Generator tool.For more details, please refer to our guide on Desired Capabilities in Appium.",
+          "text": "You can update your custom capabilities in test scripts. In this sample project, we are passing platform name, platform version, device name and app url (generated earlier) along with other capabilities like build name and test name via capabilities object. The capabilities object in the sample code are defined as: To run on Virtual Devices, set the isRealMobile capability to false Put the generated APP_URL in the app capability. To run on Virtual Devices, set the isRealMobile capability to false You can generate capabilities for your test requirements with the help of our inbuilt Capabilities Generator tool.For more details, please refer to our guide on Desired Capabilities in Appium.",
           "url": "https://www.testmuai.com/support/docs/appium-java/#step-5-configure-the-test-capabilities"
         },
         {
@@ -203,12 +203,12 @@ import VerifiedTag from '@site/src/component/verifiedTag';
   ]) }}
 />
 
-In this documentation, you will learn how to trigger a automation script of **Java** for application testing with **Appium** on <BrandName />, set the [**desired capabilities**](/support/docs/desired-capabilities-in-appium/) for appium testing, and other advanced features of <BrandName />.
+The Java sample has one Maven profile per platform, so you start a test with `mvn test -P android` or `mvn test -P ios`. Before that, upload your app, export your username and access key, and set the [capabilities](/support/docs/desired-capabilities-in-appium/).
 
 ## Prerequisites
 
 - Your <BrandName /> [Username and Access key](https://www.testmuai.com/login/?redirectTo=https://accounts.lambdatest.com/security).
-- You should have [Java client library](https://github.com/appium/java-client) installed for Selenium and Appium.
+- The sample uses [Appium Java client](https://github.com/appium/java-client) 7.6.0 and Selenium 3.141.59. Maven downloads what its `pom.xml` lists, so you do not install it yourself. With Selenium 4.9 or later, put TestMu AI capabilities inside `LT:Options`. See [Selenium 4 capabilities](/support/docs/selenium-automation-capabilities/#selenium-4-capabilities-and-above).
 - Download and install **Maven** from [the official website](https://maven.apache.org/). For **Linux/macOS** you can use [Homebrew](https://brew.sh/) package manager.
 
 ## Try our Sample Repository
@@ -242,8 +242,8 @@ export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-powershell">
-  {`set LT_USERNAME="${ YOUR_LAMBDATEST_USERNAME()}"
-set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
+  {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
+set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
   </CodeBlock>
 </div>
 </TabItem>
@@ -263,7 +263,7 @@ Make sure to add the path of the **appFile** in the cURL request. Below is an ex
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-bash">
-      {`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "appFile=@"/Users/macuser/Downloads/proverbial_android.apk"" -F "name="proverbial_app""`}
+      {`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "appFile=@/Users/macuser/Downloads/proverbial_android.apk" -F "name=proverbial_app"`}
     </CodeBlock>
   </div>
 </TabItem>
@@ -274,7 +274,7 @@ Make sure to add the path of the **appFile** in the cURL request. Below is an ex
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-bash">
-      {`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "url=:https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_android.apk" -F "name=Proverbial_App"`}
+      {`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "url=https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_android.apk" -F "name=Proverbial_App"`}
     </CodeBlock>
   </div>
 </TabItem>
@@ -434,7 +434,7 @@ public class vanilla_ios {
             caps.setCapability("network", false);
 
 
-        driver = new IOSDriver(new URL("https://" + userName + ":" + accessKey + "@beta-hub.lambdatest.com/wd/hub"), caps);
+        driver = new IOSDriver(new URL("https://" + userName + ":" + accessKey + "@mobile-hub.lambdatest.com/wd/hub"), caps);
 
 
             Thread.sleep(2000);
@@ -506,7 +506,7 @@ public class vanilla_ios {
 </Tabs>
 
 :::tip
-- You must set **isRealMobile** capability to `False` in the config file to run on **Virtual Devices**
+- To run on **Virtual Devices**, set the **isRealMobile** capability to `false`
 :::
 
 ### Step 5: Configure the Test Capabilities
@@ -538,7 +538,7 @@ DesiredCapabilities capabilities = new DesiredCapabilities();
 ```
 
 :::tip
-- You must set **isRealMobile** capability to `False` in the config file to run on **Virtual Devices**
+- To run on **Virtual Devices**, set the **isRealMobile** capability to `false`
 :::
 
 </TabItem>
@@ -564,8 +564,8 @@ DesiredCapabilities caps = new DesiredCapabilities();
 
 :::note
 
-- You must add the generated **APP_URL** to the `app` capability in the config file.
-- You must set **isRealMobile** capability to `false` in the config file to run on **Virtual Devices**
+- Put the generated **APP_URL** in the `app` capability.
+- To run on **Virtual Devices**, set the **isRealMobile** capability to `false`
 - You can generate capabilities for your test requirements with the help of our inbuilt [**Capabilities Generator tool**](https://www.testmuai.com/capabilities-generator/).For more details, please refer to our guide on [**Desired Capabilities in Appium**](/support/docs/desired-capabilities-in-appium/).
 
 :::
@@ -617,7 +617,11 @@ appium-skill/
 ├── SKILL.md
 └── reference/
     ├── playbook.md
-    └── advanced-patterns.md
+    ├── cloud-integration.md
+    ├── hybrid-apps.md
+    ├── ios-specific.md
+    ├── javascript-patterns.md
+    └── python-patterns.md
 ```
 
 It provides structured guidance for:

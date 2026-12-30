@@ -133,9 +133,9 @@ To unlock this feature, purchase or upgrade to the required [plan](https://www.t
 
 ## Use Cases
 
-- **Frequent UI Updates**: When product teams ship fast and locator changes are common, Smart Heal prevents brittle tests from breaking on every release and make shipments fast.
+- **Frequent UI Updates**: When product teams ship fast and locator changes are common, Smart Heal prevents brittle tests from breaking on every release.
 - **CI/CD Reliability**: Reduce flaky build failures by automatically recovering from locator issues in pipelines.
-- **Maintenance Reduction**: Spend less time fixing scripts manually and more time building new coverage.Deploy first and fix later.
+- **Maintenance Reduction**: Spend less time fixing scripts manually and more time building new coverage.
 - **Audit & Debugging**: Use healed locator logs and screenshots to understand changes quickly and improve your scripts over time.
 
 ---
@@ -195,6 +195,8 @@ desired_caps = {
     "smartHeal": True
 }
 ```
+
+With Appium Python Client 2.3.0 or later, put these settings in an `lt:options` dictionary, as shown in [Appium with Python](/support/docs/appium-python/).
 
 </TabItem>
 

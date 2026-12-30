@@ -123,7 +123,7 @@ To create a service account on <BrandName />, you can follow these steps:
 
 <img loading="lazy" src={require('../assets/images/service-accounts/enter-service-account-name.webp').default} alt="Image" width="958" height="360"  className="doc_img img_center"/><br/>
 
-**Step 6:** After creating your account, you will be presented with your **Service Account Credentials**. You can use these credentials to login to your service account. 
+**Step 6:** After creating your account, you will be presented with your **Service Account Credentials**. Use them to run tests from the command line or a CI/CD pipeline. 
 
 <img loading="lazy" src={require('../assets/images/service-accounts/service-account-credentials.webp').default} alt="Image" width="492" height="264"  className="doc_img img_center"/><br/>
 

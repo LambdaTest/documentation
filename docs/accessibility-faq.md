@@ -83,13 +83,13 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
   }) }}
 />
 ## What's the latest WCAG version supported?
-We adhere to **WCAG 2.2 AA**, the most recent version of the Web Content Accessibility Guidelines. In addition to this, we support the following versions: WCAG 2.0 A, WCAG 2.0 AA, WCAG 2.1 A, WCAG 2.1 AA, WCAG 2.1 AAA, and WCAG 2.2 A.
+We adhere to **WCAG 2.2 AA**, the most recent version of the Web Content Accessibility Guidelines. In addition to this, we support the following versions: WCAG 2.0 A, WCAG 2.0 AA, WCAG 2.1 A, WCAG 2.1 AA, WCAG 2.1 AAA, and WCAG 2.2 A. Accessibility Automation also takes WCAG 2.0 AAA and WCAG 2.2 AAA: see [scan configurations](/support/docs/accessibility-automation-scan-configurations/).
 
 ## Do you have screen reader support?
 Yes, we provide screen reader support:
 
 - **Windows:** JAWS and NVDA.
-- **macOS:** VoiceOver.
+- **macOS and iOS:** VoiceOver.
 - **Android:** TalkBack.
 
 See [Screen Reader Overview](/support/docs/screen-reader-on-accessibility/) for setup and usage details.
@@ -106,7 +106,7 @@ Accessibility testing is a premium feature that requires activation. To enable i
 ## How many accessibility automation scans does one organization get?
 Although there is limitations on the number of parallel tests or threads you can run but there are no restrictions on the number of pages you can scan for thorough accessibility testing.
 
-## Why is it showing a sub-version (e.g. 1.41.3) even though I have selected WCAG 2.1 AA?
+## Why is it showing a sub-version (e.g. 1.4.13) even though I have selected WCAG 2.1 AA?
 WCAG 2.1 AA is the overall accessibility standard you've selected for testing. The sub-versions (like 1.4.1 or 1.1.1) are specific guidelines within that standard. These sub-versions represent individual success criteria that fall under WCAG 2.1 AA. While you test against the broader WCAG 2.1 AA standard, the results show compliance with these more specific guidelines to provide detailed insights into your site's accessibility.
 
 ## Is it possible to scan private or non-public websites?
@@ -116,7 +116,7 @@ Yes, our system is fully capable of scanning private or non-public websites.
 - **Accessibility Automation:**  The same way you use a tunnel to access any websites hosted locally, we can do the same for Accessibility Automation.
 
 ## On what basis are the different statuses (e.g., critical, minor) assigned?
-Our system uses a proprietary algorithm to assign severity statuses to accessibility issues. These statuses (such as critical, major, minor) are based on several factors:
+Our system uses a proprietary algorithm to assign severity statuses to accessibility issues. These statuses (critical, serious, moderate and minor) are based on several factors:
 
 - Impact on user experience for people with disabilities
 - Frequency of the issue across the site
