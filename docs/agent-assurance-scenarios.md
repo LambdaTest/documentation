@@ -407,7 +407,7 @@ When editing manually:
 - Once you edit a scenario Rook generated, it is yours: `rook generate` no longer replaces it.
 - Keep secret values out of goals, fixtures, and expected output.
 
-Run `rook scenarios list` after editing to surface schema and capability problems before spending on a suite.
+Run `rook scenarios list` after editing to surface schema and capability problems before spending on a suite. On a file that is not valid YAML, it names the file and the line and exits with code `2` (since 0.2.0).
 
 
 ## Review Scenarios Locally or Online {#review-scenarios-in-the-web-ui}
