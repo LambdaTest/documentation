@@ -134,7 +134,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 1,
           "name": "Step 1: Upload Your Test Suite",
-          "text": "Upload your iOS test suite (.zip file) to the TestMu AI servers using our REST API. You need to provide your Username and AccessKey in the format Username:AccessKey in the cURL command for authentication. Make sure to add the path of the appFile in the cURL request. Here is an example cURL request to upload your app using our REST API: Using App File: {`curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESS_KEY()}\" \\\\ --location --request POST 'https://manual-api.lambdatest.com/app/uploadFramework' \\\ --form 'appFile=@\"/Users/macuser/Downloads/flutter-ios.zip\"' \\ --form 'type=\"flutter-ios\"' --form 'name=\"Sample App\"' --form 'custom_id=\"Sample\"'`} {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" --location --request POST \"https://manual-api.lambdatest.com/app/uploadFramework\" --form \"appFile=@\"C:/Users/winuser/Downloads/flutter-ios.zip\"\" --form \"type=\\\"flutter-ios\\\"\" --form \"name=\\\"Sample App\\\"\" --form \"customid=\\\"Sample\\\"\"} Response of above cURL will be a JSON object containing the App id of the format - `lt://APP123456789123456789123456789` and will be used in the last step.",
+          "text": "Upload your iOS test suite (.zip file) to the TestMu AI servers using our REST API. You need to provide your Username and AccessKey in the format Username:AccessKey in the cURL command for authentication. Make sure to add the path of the appFile in the cURL request. Here is an example cURL request to upload your app using our REST API: Using App File: {`curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESS_KEY()}\" \\\\ --location --request POST 'https://manual-api.lambdatest.com/app/uploadFramework' \\\ --form 'appFile=@\"/Users/macuser/Downloads/flutter-ios.zip\"' \\ --form 'type=\"flutter-ios\"' --form 'name=\"Sample App\"' --form 'custom_id=\"Sample\"'`} {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" --location --request POST \"https://manual-api.lambdatest.com/app/uploadFramework\" --form \"appFile=@C:/Users/winuser/Downloads/flutter-ios.zip\" --form \"type=\\\"flutter-ios\\\"\" --form \"name=\\\"Sample App\\\"\" --form \"customid=\\\"Sample\\\"\"} Response of above cURL will be a JSON object containing the App id of the format - `lt://APP123456789123456789123456789` and will be used in the last step.",
           "url": "https://www.testmuai.com/support/docs/getting-started-with-flutter-dart-ios-automation/#step-1-upload-your-test-suite"
         },
         {
@@ -196,7 +196,7 @@ Upload your **iOS** test suite (.zip file) to the <BrandName /> servers using ou
 --location --request POST 'https://manual-api.lambdatest.com/app/uploadFramework' \\
 --form 'appFile=@"/Users/macuser/Downloads/flutter-ios.zip"' \
 --form 'type="flutter-ios"' \\
---form 'name="Sample App"'
+--form 'name="Sample App"' \\
 --form 'custom_id="Sample"'`}
   </CodeBlock>
 </div>

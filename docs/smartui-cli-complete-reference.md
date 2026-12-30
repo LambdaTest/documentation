@@ -575,7 +575,7 @@ smartui capture [options] <file>
 |--------|-------|-------------|---------|
 | `--parallel [number]` | `-C` | Number of parallel instances per browser | Auto-calculated |
 | `--force` | `-F` | Forcefully apply parallel instances | `false` |
-| `--fetch-results [filename]` | | Fetch results and save to JSON | `results.json` |
+| `--fetch-results [filename]` | | Fetch results and save to JSON | `<build-id>.json` |
 | `--buildName <string>` | | Custom build name | Random |
 | `--scheduled <string>` | | Schedule ID | - |
 | `--userName <string>` | | <BrandName /> username | - |
@@ -625,7 +625,7 @@ smartui upload [options] <directory>
 | `--files <extensions>` | `-F` | Comma-separated allowed extensions | All image types |
 | `--removeExtensions` | `-E` | Strip extensions from snapshot names | `false` |
 | `--ignoreDir <patterns>` | `-i` | Comma-separated directories to ignore | - |
-| `--fetch-results [filename]` | | Fetch results and save to JSON | `results.json` |
+| `--fetch-results [filename]` | | Fetch results and save to JSON | `<build-id>.json` |
 | `--buildName <string>` | | Custom build name | Random |
 | `--userName <string>` | | <BrandName /> username | - |
 | `--accessKey <string>` | | <BrandName /> access key | - |
@@ -671,7 +671,7 @@ smartui upload-pdf [options] <directory>
 
 | Option | Description | Default |
 |--------|-------------|---------|
-| `--fetch-results [filename]` | Fetch results and save to JSON | `results.json` |
+| `--fetch-results [filename]` | Fetch results and save to JSON | `<build-id>.json` |
 | `--buildName <string>` | Custom build name | Random |
 | `--markBaseline` | Mark this build as baseline | `false` |
 | `--pdfNames <string>` | Comma-separated list of PDF file names to upload | - |
@@ -706,7 +706,7 @@ smartui exec:start [options]
 | Option | Short | Description | Default |
 |--------|-------|-------------|---------|
 | `--port <number>` | `-P` | Port number for server | `49152` |
-| `--fetch-results [filename]` | | Fetch results and save to JSON | `results.json` |
+| `--fetch-results [filename]` | | Fetch results and save to JSON | `<build-id>.json` |
 | `--buildName <string>` | | Custom build name | Random |
 
 **Examples:**
@@ -855,7 +855,7 @@ smartui upload-figma-web [options] <file>
 |--------|-------------|---------|
 | `--markBaseline` | Mark as baseline | `false` |
 | `--buildName <buildName>` | Build name | Random |
-| `--fetch-results [filename]` | Fetch results and save to JSON | `results.json` |
+| `--fetch-results [filename]` | Fetch results and save to JSON | `<build-id>.json` |
 
 </TabItem>
 
@@ -878,7 +878,7 @@ smartui upload-figma-app [options] <file>
 |--------|-------------|---------|
 | `--markBaseline` | Mark as baseline | `false` |
 | `--buildName <buildName>` | Build name | Random |
-| `--fetch-results [filename]` | Fetch results and save to JSON | `results.json` |
+| `--fetch-results [filename]` | Fetch results and save to JSON | `<build-id>.json` |
 
 </TabItem>
 </Tabs>
@@ -933,7 +933,7 @@ smartui storybook [options] <url|directory>
 | `--buildName <string>` | | Build name for pipeline | Random |
 | `--env <prod\|stage>` | | Runtime environment | `prod` |
 | `--fail-on [policy]` | | Exit with code `4` when the build breaks a policy: `none`, `unreviewed`, `changes` or `rejected`. No value means `unreviewed`. Also set by `SMARTUI_FAIL_ON` or `failOn` in the config. Version `1.3.0` or later. See [CI Gating and Exit Codes](/support/docs/smartui-storybook-ci-gating/) | `none` |
-| `--fetch-results [filename]` | | Write the build results to a JSON file. Version `1.3.0` or later | `results.json` |
+| `--fetch-results [filename]` | | Write the build results to a JSON file. Version `1.3.0` or later | `<build-id>.json` |
 | `--only-changed` | | Capture only the stories that changes since the baseline build can affect, and copy the others from the baseline build. Static builds made with `--stats-json` only. Also set by `onlyChanged` in the config. Version `1.4.0` or later. See [Capture Only Changed Stories](/support/docs/smartui-storybook-only-changed/) | `false` |
 
 **Examples:**

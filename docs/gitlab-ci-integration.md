@@ -117,7 +117,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Integrating TestMu AI With GitLab CI",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "# Sample configuration for GitLab CI\n\n# Choose language and version\nimage: node:20\n\n# setup required installers\nbefore_script:\n  - npm install\n  - npm install -g protractor\n\njob:\n  script:\n    #Running test!\n    - protractor single.conf.js"
+        "text": "# Sample configuration for GitLab CI\n\n# Choose language and version\nimage: node:24\n\n# setup required installers\nbefore_script:\n  - npm install\n  - npm install -g protractor\n\njob:\n  script:\n    #Running test!\n    - protractor single.conf.js"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -131,7 +131,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Testing Locally Hosted or Privately Hosted Projects",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "# Example of .gitlab-ci.yml for Lambda Tunnel\n\nimage: node:20\n\nbefore_script:\n  - |\n    cd /builds/qarachit/protractor-selenium-sample-gitlab\n    wget https://downloads.lambdatest.com/tunnel/v3/linux/64bit/LT_Linux.zip\n    #Extracting tunnel binary\n    sudo apt-get install unzip\n    unzip LT_Linux.zip\n    #Executing tunnel library\n    ./LT -user ${LAMBDATEST_EMAIL} -key ${LAMBDATEST_KEY} &\n    sleep 30\n    #Installing Dependencies\n    echo 'export LT_USERNAME=\"{your_lambdatest_username}\"' >> ~/.bashrc\n    echo 'export LT_ACCESS_KEY=\"{your_lambda_access_key}\"' >> ~/.bashrc\n    npm install\n    npm install -g protractor\n  \njob:\n  script:\n    #Running Test!\n    protractor single.conf.js"
+        "text": "# Example of .gitlab-ci.yml for Lambda Tunnel\n\nimage: node:24\n\nbefore_script:\n  - |\n    cd /builds/qarachit/protractor-selenium-sample-gitlab\n    wget https://downloads.lambdatest.com/tunnel/v3/linux/64bit/LT_Linux.zip\n    #Extracting tunnel binary\n    sudo apt-get install unzip\n    unzip LT_Linux.zip\n    #Executing tunnel library\n    ./LT -user ${LAMBDATEST_EMAIL} -key ${LAMBDATEST_KEY} &\n    sleep 30\n    #Installing Dependencies\n    echo 'export LT_USERNAME=\"{your_lambdatest_username}\"' >> ~/.bashrc\n    echo 'export LT_ACCESS_KEY=\"{your_lambda_access_key}\"' >> ~/.bashrc\n    npm install\n    npm install -g protractor\n  \njob:\n  script:\n    #Running Test!\n    protractor single.conf.js"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -219,29 +219,27 @@ set LT_ACCESS_KEY=YOUR_LAMBDATEST_ACCESS_KEY
 * * *
 To integrate GitLab CI with <BrandName /> you need to make minor tweaks in the .gitlab-ci.yml which is the configuration file for your GitLab CI instance. The changes you need to make will revolve around the environment variables such as access key, username, grid config and so on.
 
-Below is a sample config file for integrating GitLab CI with <BrandName />. You can use the sample file to test your own automation test suite by replacing the environment variables according to your need. All the code used for the demonstration of this topic can be find in our [GitHub repository](https://github.com/LambdaTest/protractor-selenium-sample-gitlab).
+First, in your GitLab project, open **Settings > CI/CD > Variables** and add `LT_USERNAME` and `LT_ACCESS_KEY`. Mark the access key as masked. GitLab passes both to the job as environment variables, and the sample reads them.
+
+Then use a `.gitlab-ci.yml` like the one below. The code used on this page is in our [GitHub repository](https://github.com/LambdaTest/protractor-selenium-sample-gitlab). The file in the repository is older: it uses the `node:7.10` image and a folder path and credentials that you would have to edit, so replace it with this one.
 
 <VerifiedTag value="Verified" />
 
-```
+```text
 # Sample configuration for GitLab CI
 
 # Choose language and version
-image: node:20
+image: node:24
 
 # setup required installers
 before_script:
-  - |
-    cd ~/protractor-selenium-sample-gitlab
-    echo 'export LT_USERNAME="{your_lambdatest_username}"' >> ~/.bashrc
-    echo 'export LT_ACCESS_KEY="{your_lambda_access_key}"' >> ~/.bashrc
-    npm install
-    npm install -g protractor
-  
+  - npm install
+  - npm install -g protractor
+
 job:
   script:
     #Running test!
-    protractor single.conf.js
+    - protractor single.conf.js
 ```
 
 <BrandName /> offers a [Selenium Desired Capabilities Generator](https://www.testmuai.com/capabilities-generator/) to fetch coded values for your desired test configurations. For Instance, if you select the below configurations:
@@ -302,7 +300,7 @@ The below example of **.gitlab-ci.yml** file would demonstrate you on how to lev
 ```
 # Example of .gitlab-ci.yml for Lambda Tunnel
 
-image: node:20
+image: node:24
 
 before_script:
   - |

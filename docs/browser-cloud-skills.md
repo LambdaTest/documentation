@@ -53,7 +53,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "langchain browser tool"
     ],
     "proficiencyLevel": "Beginner",
-    "dependencies": "Node.js 16+ installed (18+ for Playwright adapter); TestMu AI account - Sign up at testmuai.com (free tier available); SDK installed:; Credentials configured:.",
+    "dependencies": "Node.js 18 or later installed; TestMu AI account - Sign up at testmuai.com (free tier available); SDK installed:; Credentials configured:.",
     "author": {
       "@type": "Organization",
       "@id": "https://www.testmuai.com/#organization",
@@ -166,7 +166,7 @@ The skill is **agent-agnostic** - it works with any LLM or agent framework, not 
 
 ## Before You Begin
 
-- **Node.js 22.12 or later** installed
+- **Node.js 18 or later** installed
 - **<BrandName /> account** - [Sign up at testmuai.com](https://www.testmuai.com) (free tier available)
 - **SDK installed:**
 

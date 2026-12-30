@@ -96,7 +96,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       },
       {
         "@type": "SoftwareSourceCode",
-        "name": "Step 5: Executing The Test",
+        "name": "Step 6: Executing The Test",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
         "text": "curl --location 'https://mobile-api.lambdatest.com/framework/v1/xcui/build' \\\n--header 'Authorization: Basic BASIC_AUTH_TOKEN' \\\n--header 'Content-Type: application/json' \\\n--data '{\n    \"app\" : \"APP_ID\",\n    \"testSuite\": \"TEST_SUITE_ID\",\n    \"device\" :  [\"iPhone 13-16\"],\n    \"smartUI.project\": \"XCUI-SmartUI-Project\",\n    \"build\" : \"Proverbial-XCUITest\",\n    \"video\" : true,\n    \"queueTimeout\": 10800,\n    \"idleTimeout\": 150,\n    \"devicelog\": true,\n    \"network\": false,\n    \"only-testing\" : [\"LambdaUiKitIOSUITestsLaunchTests\"],\n    \"smartUI.cropStatusBar\" : true,\n    \"smartUI.cropNavigationBar\" : true\n}'"
@@ -160,7 +160,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 2,
           "name": "Step 2: Set up your Authentication",
-          "text": "Now, you need to export your environment variables LTUSERNAME and LTACCESS_KEY that are available in the TestMu AI Profile page. Run the below mentioned commands in your terminal to setup the CLI and the environment variables. {`export LTUSERNAME=${ YOURLAMBDATEST_USERNAME()} export LTACCESSKEY=${ YOURLAMBDATESTACCESS_KEY()}`} {`set LTUSERNAME=\"${ YOURLAMBDATEST_USERNAME()}\" set LTACCESSKEY=\"${ YOURLAMBDATESTACCESS_KEY()}\"`}",
+          "text": "Now, you need to export your environment variables LTUSERNAME and LTACCESS_KEY that are available in the TestMu AI Profile page. Run the below mentioned commands in your terminal to setup the CLI and the environment variables. {`export LTUSERNAME=${ YOURLAMBDATEST_USERNAME()} export LTACCESSKEY=${ YOURLAMBDATESTACCESS_KEY()}`} {`set LT_USERNAME=${ YOURLAMBDATEST_USERNAME()} set LT_ACCESS_KEY=${ YOURLAMBDATESTACCESS_KEY()}`}",
           "url": "https://www.testmuai.com/support/docs/xcui-visual-regression/#step-2-set-up-your-authentication"
         },
         {
@@ -174,22 +174,22 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 4,
           "name": "Step 4: Upload your Application",
-          "text": "To begin testing, upload your iOS application (.ipa file) to TestMu AI's servers. You'll use our REST API for this process. Authentication : You'll need your TestMu AI Username and AccessKey. Combine them in the format Username:AccessKey. Uploading the App : Use cURL command to send a request to our API. The request should include the path to your application file (appFile). {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESS_KEY()}\" --location --request POST 'https://manual-api.lambdatest.com/app/uploadFramework' --form 'appFile=@\"\"' --form 'type=\"xcuit-ios\"'} {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESS_KEY()}\" --location --request POST \"https://manual-api.lambdatest.com/app/uploadFramework\" --form \"appFile=@\" --form \"type=\\\"xcuit-ios\\\"\"} Provide the path of your ios application in the above URL in place of `` Response of above cURL will be a JSON object containing the App URL of the format - lt://APP123456789123456789 and will be used in the last step.",
+          "text": "To begin testing, upload your iOS application (.ipa file) to TestMu AI's servers. You'll use our REST API for this process. Authentication : You'll need your TestMu AI Username and AccessKey. Combine them in the format Username:AccessKey. Uploading the App : Use cURL command to send a request to our API. The request should include the path to your application file (appFile). {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESS_KEY()}\" --location --request POST 'https://manual-api.lambdatest.com/app/uploadFramework' --form 'appFile=@<PATH_OF_YOUR_TEST_SUITE_APP>' --form 'type=\"xcuit-ios\"'} {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESS_KEY()}\" --location --request POST \"https://manual-api.lambdatest.com/app/uploadFramework\" --form \"appFile=@\" --form \"type=\\\"xcuit-ios\\\"\"} Provide the path of your XCUI test suite in the above command in place of <PATH_OF_YOUR_TEST_SUITE_APP>. Response of above cURL will be a JSON object containing the App URL of the format - lt://APP123456789123456789 and will be used in the last step.",
           "url": "https://www.testmuai.com/support/docs/xcui-visual-regression/#step-4-upload-your-application"
         },
         {
           "@type": "HowToStep",
           "position": 5,
           "name": "Step 5: Upload Your Test Suite",
-          "text": "Upload your XCUI test suite (.ipa) file to TestMu AI servers using our REST API. The following sample cURL command shows how to upload a test suite: {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESS_KEY()}\" --location --request POST 'https://manual-api.lambdatest.com/app/uploadFramework' --form 'appFile=@\"\"' --form 'type=\"xcuit-ios\"'} {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESS_KEY()}\" --location --request POST \"https://manual-api.lambdatest.com/app/uploadFramework\" --form \"appFile=@\"\"\" --form \"type=\\\"xcuit-ios\\\"\"} Provide the path of your ios application in the above URL in place of `` Response of above cURL will be a JSON object containing the App URL of the format - lt://APP123456789123456789 and will be used in the last step.",
+          "text": "Upload your XCUI test suite (.ipa) file to TestMu AI servers using our REST API. The following sample cURL command shows how to upload a test suite: {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESS_KEY()}\" --location --request POST 'https://manual-api.lambdatest.com/app/uploadFramework' --form 'appFile=@<PATH_OF_YOUR_TEST_SUITE_APP>' --form 'type=\"xcuit-ios\"'} {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESS_KEY()}\" --location --request POST \"https://manual-api.lambdatest.com/app/uploadFramework\" --form \"appFile=@<PATH_OF_YOUR_TEST_SUITE_APP>\" --form \"type=\\\"xcuit-ios\\\"\"} Provide the path of your XCUI test suite in the above command in place of <PATH_OF_YOUR_TEST_SUITE_APP>. Response of above cURL will be a JSON object containing the App URL of the format - lt://APP123456789123456789 and will be used in the last step.",
           "url": "https://www.testmuai.com/support/docs/xcui-visual-regression/#step-5-upload-your-test-suite"
         },
         {
           "@type": "HowToStep",
           "position": 6,
-          "name": "Step 5: Executing The Test",
-          "text": "You will need base64 encoded authentication in order to execute your Espresso automation test suite. Enter your username:accesskey in Basic Authentication Header Generator to generate your auth token. Take note of the base64 encoded authentication which needs to be added in the next step. {${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESS_KEY()}} Once you have uploaded your app and test suite, you can execute your test by running the following command: Enter your BASICAUTHTOKEN, APPID (generated in the fourth step) and TESTSUITEID** (generated in the fifth step) in the below command. You can check the executed builds over at TestMu AI SmartUI.",
-          "url": "https://www.testmuai.com/support/docs/xcui-visual-regression/#step-5-executing-the-test"
+          "name": "Step 6: Executing The Test",
+          "text": "You will need base64 encoded authentication in order to execute your XCUI automation test suite. Enter your username:accesskey in Basic Authentication Header Generator to generate your auth token. Take note of the base64 encoded authentication which needs to be added in the next step. {${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESS_KEY()}} Once you have uploaded your app and test suite, you can execute your test by running the following command: Enter your BASICAUTHTOKEN, APPID (generated in the fourth step) and TESTSUITEID** (generated in the fifth step) in the below command. You can check the executed builds over at TestMu AI SmartUI.",
+          "url": "https://www.testmuai.com/support/docs/xcui-visual-regression/#step-6-executing-the-test"
         }
       ]
     }
@@ -468,8 +468,8 @@ framework:
 If you are using the `deviceSelectionStrategy: all`, then in that case all the mentioned shards will be executed on all the devices.<br/>
 **For example:** There are 2 shards and 2 devices mentioned, then the 2 shards will be executed on 2 devices (2 Shards * 2 Devices).
 
-If you are using the `deviceSelectionStrategy: any`, then each shard runs on one device from the list, not on every device.<br/>
-**For example:** There are 2 shards and 2 devices mentioned, then 2 shards run in total, each on any one of the devices (2 shards * any device mentioned).
+If you are using the `deviceSelectionStrategy: any`, then in that case all the mentioned shards will be executed on any one device from the list provided.<br/>
+**For example:** There are 2 shards and 2 devices mentioned, then the 2 shards will be executed on any device (2 shards * any device mentioned).
 
 :::
 
@@ -479,7 +479,7 @@ If you are using the `deviceSelectionStrategy: all`, then in that case all the t
 **For example:** There are 6 tests and 10 devices mentioned, then the 6 tests will be auto distributed on the devices based on the max concurrency.
 
 
-If you are using the `deviceSelectionStrategy: any`, then in that case all the mentioned tests will be executed on any one device from the list provided. <br/>
+If you are using the `deviceSelectionStrategy: any`, then in that case all the mentioned shards will be executed on any one device from the list provided.<br/>
 **For example:** There are 6 tests and 10 devices mentioned, then the 6 tests will be executed on any one device.
 
 :::

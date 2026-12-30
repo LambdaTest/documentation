@@ -162,7 +162,7 @@ export PROJECT_TOKEN='project#token'
 <TabItem value='windows-cmd' label='Windows - CMD'>
 
 ```bash
-set PROJECT_TOKEN='project#token'
+set PROJECT_TOKEN=project#token
 ```
 
 </TabItem>

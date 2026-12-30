@@ -137,7 +137,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Code sample 8",
         "codeSampleType": "code snippet",
         "programmingLanguage": "C#",
-        "text": "var config = new Dictionary<string, object> {\n  {\"screenshotName\", \"<Your Screenshot Name>\"},\n  {\"fullPage\", true},\n  {\"pageCount\", 15}  // Minimum 1, Maximum 20\n};\ndriver.Execute(\"smartui.takeScreenshot\", config);"
+        "text": "var config = new Dictionary<string, object> {\n  {\"screenshotName\", \"<Your Screenshot Name>\"},\n  {\"fullPage\", true},\n  {\"pageCount\", 15}  // Minimum 1, Maximum 20\n};\ndriver.ExecuteScript(\"smartui.takeScreenshot\", config);"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -331,7 +331,7 @@ var config = new Dictionary<string, object> {
   {"fullPage", true},
   {"pageCount", 15}  // Minimum 1, Maximum 20
 };
-driver.Execute("smartui.takeScreenshot", config);
+driver.ExecuteScript("smartui.takeScreenshot", config);
 ```
 
 </TabItem>

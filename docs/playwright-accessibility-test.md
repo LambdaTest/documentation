@@ -105,7 +105,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "2. Continuous Auto-Scanning",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "capabilities['LT:Options']['accessibility'] = true; // Enable accessibility testing\ncapabilities['accessibility.autoScan'] = true; // Automatically scan all pages"
+        "text": "capabilities['LT:Options']['accessibility'] = true; // Enable accessibility testing\ncapabilities['LT:Options']['accessibility.autoScan'] = true; // Automatically scan all pages"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -301,7 +301,7 @@ If you want the accessibility scanner to run automatically on every single page 
 
 ```javascript
 capabilities['LT:Options']['accessibility'] = true; // Enable accessibility testing
-capabilities['accessibility.autoScan'] = true; // Automatically scan all pages
+capabilities['LT:Options']['accessibility.autoScan'] = true; // Automatically scan all pages
 ```
 
 :::note

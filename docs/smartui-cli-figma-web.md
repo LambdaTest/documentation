@@ -149,7 +149,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "name": "Code sample 9",
         "codeSampleType": "code snippet",
         "programmingLanguage": "PowerShell",
-        "text": "$env:FIGMA_TOKEN=\"123456#1234abcd-****-****-****-************\""
+        "text": "$env:FIGMA_TOKEN=\"figd_****************************************\""
       },
       {
         "@type": "SoftwareSourceCode",
@@ -234,7 +234,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "name": "Code sample 21",
         "codeSampleType": "code snippet",
         "programmingLanguage": "PowerShell",
-        "text": "$env:FIGMA_TOKEN=\"123456#1234abcd-****-****-****-************\""
+        "text": "$env:FIGMA_TOKEN=\"figd_****************************************\""
       },
       {
         "@type": "SoftwareSourceCode",
@@ -386,7 +386,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
           "@type": "HowToStep",
           "position": 5,
           "name": "Step 5: Uploading the Figma files on SmartUI Cloud using CLI",
-          "text": "You can now execute tests for Visual Testing for Figma objects using the following options:.",
+          "text": "You can now execute tests for Visual Testing for Figma objects using the following options:",
           "url": "https://www.testmuai.com/support/docs/smartui-cli-figma-web/#step-5-uploading-the-figma-files-on-smartui-cloud-using-cli"
         }
       ]
@@ -509,7 +509,7 @@ Once, the `designs` file will be created, you will be seeing the sample pre-fill
 }
 ```
 
-The notes after `//` explain each value. Delete them before you use the file, because the CLI reads plain JSON.
+The note after `//` explains `depth`. Delete it before you use the file, because the CLI reads plain JSON.
 >Note:  Unlike vanilla Figma CLI, designs.json includes browser parameters and auto-fetches viewports of Figma frames for efficient comparison.
 
 ### **Step 3:** Configure your Project Token and Figma Token
@@ -564,7 +564,7 @@ set FIGMA_TOKEN=figd_****************************************
 <TabItem value="PowerShell-1" label='PowerShell'>
 
 ```powershell
-$env:FIGMA_TOKEN="123456#1234abcd-****-****-****-************"
+$env:FIGMA_TOKEN="figd_****************************************"
 ```
 
 </TabItem>
@@ -776,7 +776,7 @@ set FIGMA_TOKEN=figd_****************************************
 <TabItem value='PowerShell-4' label='PowerShell'>
 
 ```powershell
-$env:FIGMA_TOKEN="123456#1234abcd-****-****-****-************"
+$env:FIGMA_TOKEN="figd_****************************************"
 ```
 
 </TabItem>
@@ -1023,7 +1023,7 @@ cy.smartuiSnapshot("homepage.png");
 }
 ```
 
-This ensures that Figma screenshots (e.g., `homepage.png`) match SDK screenshots (e.g., `homepage.png`) in the same build.
+This ensures that Figma screenshots (e.g., `homepage.png`) match SDK screenshots (e.g., `homepage.png`) in the dashboard.
 
 </TabItem>
 </Tabs>

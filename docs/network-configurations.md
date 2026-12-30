@@ -102,7 +102,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 2,
           "name": "Step 2: Add Desired Capabilities",
-          "text": "{`desired_caps = { \"deviceName\": \"Galaxy S20\", \"platformName\": \"Android\", \"platformVersion\": \"15\", \"isRealMobile\": True, \"app\": \"YOURAPPID\", \"build\": \"Sample Build\", \"name\": \"Sample Test\", \"network\": True, #highlight-next-line \"networkLogsOptions\": { \"captureContent\": False, \"excludeHosts\": [\"lambdatest\"], \"includeHosts\": [\"youtube\", \"facebook\"] }, }`} {`desired_caps = { \"deviceName\": \"iPhone 16\", \"platformName\": \"ios\", \"platformVersion\": \"18\", \"isRealMobile\": True, \"app\": \"YOURAPPID\", \"build\": \"Sample Build\", \"name\": \"Sample Test\", \"network\": True, #highlight-next-line \"networkLogsOptions\": { \"captureContent\": False, \"excludeHosts\": [\"lambdatest\"], \"includeHosts\": [\"youtube\", \"facebook\"] }, }`}",
+          "text": "{`desired_caps = { \"deviceName\": \"Galaxy S24\", \"platformName\": \"Android\", \"platformVersion\": \"15\", \"isRealMobile\": True, \"app\": \"YOURAPPID\", \"build\": \"Sample Build\", \"name\": \"Sample Test\", \"network\": True, #highlight-next-line \"networkLogsOptions\": { \"captureContent\": False, \"includeHosts\": [\"youtube\", \"facebook\"] }, }`} {`desired_caps = { \"deviceName\": \"iPhone 16\", \"platformName\": \"ios\", \"platformVersion\": \"18\", \"isRealMobile\": True, \"app\": \"YOURAPPID\", \"build\": \"Sample Build\", \"name\": \"Sample Test\", \"network\": True, #highlight-next-line \"networkLogsOptions\": { \"captureContent\": False, \"includeHosts\": [\"youtube\", \"facebook\"] }, }`}",
           "url": "https://www.testmuai.com/support/docs/network-configurations/#step-2-add-desired-capabilities"
         },
         {
@@ -249,7 +249,7 @@ Execute your test script using your preferred automation framework with the abov
 ## Best Practices
 
 - **Exclude analytics/tracking domains** to reduce log noise.
-- For **certificate-pinned apps**, always add pinned hosts to `networkLogsExcludeHosts`.
+- For **certificate-pinned apps**, always add pinned hosts to `excludeHosts`.
 - Use **includeHosts** for focused debugging when investigating specific endpoints.
 - Keep `captureContent: false` if you only need headers for performance gains.
 

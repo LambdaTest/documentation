@@ -128,7 +128,7 @@ Using the <BrandName /> platform, perform regression testing in just one click a
 
 ## Enabling build mapping for multiple screenshots
 
-To group the screenshots of one test suite into the same build and compare them together, add `smartUI.build` to your capabilities.
+To group the screenshots of one test suite into the same build and compare them together, add the build name to your configuration, as shown for your framework.
 
 <VerifiedTag value="Verified" />
 

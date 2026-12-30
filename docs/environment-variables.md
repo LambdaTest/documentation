@@ -121,7 +121,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "name": "PHP",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "$user = getenv('LT_USERNAME');\n$accesskey = getenv('LT_ACCESS_KEY')"
+        "text": "$user = getenv('LT_USERNAME');\n$accesskey = getenv('LT_ACCESS_KEY');"
       }
     ],
     "dateModified": "2026-06-02T12:20:54+05:30"
@@ -241,7 +241,7 @@ lambdatest_access_key = os.environ["LT_ACCESS_KEY"]
 
 ```javascript
 let username = process.env.LT_USERNAME,
-accessKey = process.env.LT_ACCESS_KEY,
+accessKey = process.env.LT_ACCESS_KEY;
 ```
 
 - For **Protractor-Jasmine**:
@@ -274,7 +274,7 @@ exports.config = {
 
 <VerifiedTag value="Verified" />
 
-```javascript
+```csharp
 var lambdatestUserName =
     Environment.GetEnvironmentVariable("LT_USERNAME");     
 var lambdatestAccessKey =
@@ -290,7 +290,7 @@ var lambdatestAccessKey =
 
 ```
 $user = getenv('LT_USERNAME');
-$accesskey = getenv('LT_ACCESS_KEY')
+$accesskey = getenv('LT_ACCESS_KEY');
 ```
 
 > If you come across any issues during the setup, let us know. Our Support team is available <span className="doc__lt" onClick={() => window.openLTChatWidget()}>**24x7**</span>. You can also mail us at **support@testmuai.com**.

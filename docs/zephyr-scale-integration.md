@@ -121,7 +121,7 @@ Considering a move off Zephyr? See [Zephyr alternatives](https://www.testmuai.co
 
 3. A Jira Project key.
 
-4. Maven and JDK 11 or later. The sample is built for Java 11.
+4. Maven and JDK 8 or later.
 
 5. A Zephyr Scale Access token.
 

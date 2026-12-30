@@ -81,7 +81,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Traceback (most recent call last)",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "In Python versions 3.3 to 3.9, MutableMapping was part of the collections module. From Python 3.10 onward, it was moved to collections.abc, causing import errors in older code.\n\n**Solution :** To ensure compatibility, match the Python runtime version with your local setup. Specify the version explicitly in your YAML configuration.\n\n**YAML Translation :**\n```yaml title=\"hyperexecute.yaml\"\nruntime:\n  - language: python\n    version: \"3.9\""
+        "text": "MutableMapping is in `collections.abc` since Python 3.3. The old import from `collections` kept working until Python 3.9 and was removed in Python 3.10, which breaks older code.\n\n**Solution :** To ensure compatibility, match the Python runtime version with your local setup. Specify the version explicitly in your YAML configuration.\n\n**YAML Translation :**\n```yaml title=\"hyperexecute.yaml\"\nruntime:\n  - language: python\n    version: \"3.9\""
       },
       {
         "@type": "SoftwareSourceCode",
@@ -130,7 +130,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "args",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n**Sample Connection Code :**\n\n```python title=\"test.py\nimport os\nimport mysql.connector\n\ndb_host = os.getenv(\"MYSQL1_PROXY_HOST\", \"localhost\")\ndb_port = os.getenv(\"MYSQL1_PROXY_PORT\", \"3309\")\n\nconnection = mysql.connector.connect(\n  host=db_host,\n  port=db_port,\n  user=\"your_user\",\n  password=\"your_password\",\n  database=\"your_database\"\n)"
+        "text": "\n**Sample Connection Code :**\n\n```python title=\"test.py\"\nimport os\nimport mysql.connector\n\ndb_host = os.getenv(\"MYSQL1_PROXY_HOST\", \"localhost\")\ndb_port = os.getenv(\"MYSQL1_PROXY_PORT\", \"3309\")\n\nconnection = mysql.connector.connect(\n  host=db_host,\n  port=db_port,\n  user=\"your_user\",\n  password=\"your_password\",\n  database=\"your_database\"\n)"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -144,7 +144,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "or",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\nTo execute an entire feature file:\n\n```bash\nbehave -f feature_path/sample.feature"
+        "text": "\nTo execute an entire feature file:\n\n```bash\nbehave feature_path/sample.feature"
       },
       {
         "@type": "SoftwareSourceCode",

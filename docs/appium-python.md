@@ -181,14 +181,14 @@ import ScrollToQueryParam from '@site/src/component/ScrollToQueryParam';
           "@type": "HowToStep",
           "position": 4,
           "name": "Step 4: Update your Automation Script",
-          "text": "An automation script for the sample application given above has been provided here. Ensure to update the APP_URL, username and accessKey in the code scripts before running the tests. You must set isRealMobile capability to False in the config file to run on Virtual Devices",
+          "text": "An automation script for the sample application given above has been provided here. Ensure to update the APP_URL, username and accessKey in the code scripts before running the tests. To run on Virtual Devices, set the isRealMobile capability to false",
           "url": "https://www.testmuai.com/support/docs/appium-python/#step-4-update-your-automation-script"
         },
         {
           "@type": "HowToStep",
           "position": 5,
           "name": "Step 5: Configure the Test Capabilities",
-          "text": "You can update your custom capabilities in test scripts. In this sample project, we are passing platform name, platform version, device name and app url (generated earlier) along with other capabilities like build name and test name via capabilities object. The capabilities object in the sample code are defined as: You must add the generated APPURL** to the app capability in the config file. You must set isRealMobile capability to False in the config file to run on Virtual Devices You can generate capabilities for your test requirements with the help of our inbuilt Capabilities Generator tool.For more details, please refer to our guide on Desired Capabilities in Appium.",
+          "text": "You can update your custom capabilities in test scripts. In this sample project, we are passing platform name, platform version, device name and app url (generated earlier) along with other capabilities like build name and test name via capabilities object. The capabilities object in the sample code are defined as: You must add the generated APPURL** to the app capability in the config file. To run on Virtual Devices, set the isRealMobile capability to false You can generate capabilities for your test requirements with the help of our inbuilt Capabilities Generator tool.For more details, please refer to our guide on Desired Capabilities in Appium.",
           "url": "https://www.testmuai.com/support/docs/appium-python/#step-5-configure-the-test-capabilities"
         },
         {

@@ -59,7 +59,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "cucumber"
     ],
     "proficiencyLevel": "Beginner",
-    "dependencies": "Your TestMu AI Username and Access key.; You should have Java client library installed for Selenium and Appium.; Install the latest Java development environment i.e. JDK 8 or higher. We recommend using the < JDK 11 version.; Download and install Maven from the official website. For Linux/macOS you can use Homebrew package manager..",
+    "dependencies": "Your TestMu AI Username and Access key.; Install JDK 11 or later.; Download and install Maven from the official website. For Linux/macOS you can use Homebrew package manager..",
     "author": {
       "@type": "Organization",
       "@id": "https://www.testmuai.com/#organization",
@@ -92,7 +92,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Code sample 1",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n:::tip\n- You must set **isRealMobile** capability to `False` in the config file to run on **Virtual Devices**\n:::\n\n### Step 5: Configure the Test Capabilities\n\nYou can update your custom capabilities in test scripts. In this sample project, we are passing platform name, platform version, device name and app url _(generated earlier)_ along with other capabilities like build name and test name via capabilities object.\n\nThe capabilities object in the sample code are defined as:\n\n<Tabs className=\"docs__val\">\n<TabItem value=\"single-config\" label=\"Single\" default>\n\n```java\n<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE suite SYSTEM \"http://testng.org/testng-1.0.dtd\">\n<suite name=\"BDD Test Suite\" verbose=\"1\" parallel=\"tests\"\n\tthread-count=\"3\" >\n    <test name=\"ANDROIDTEST\" annotations=\"JDK\"\n\t\tpreserve-order=\"true\">\n        <parameter name=\"deviceName\" value=\".*\"/>\n        <parameter name=\"platformVersion\" value=\"12\"/>\n        <parameter name=\"platformName\" value=\"Android\"/>\n        <classes>\n            <class name=\"MyRunner.TestRunner\" />\n        <\/classes>\n    <\/test> <!-- Test -->\n<\/suite>"
+        "text": "\n:::tip\n- To run on **Virtual Devices**, set the **isRealMobile** capability to `false`\n:::\n\n### Step 5: Configure the Test Capabilities\n\nYou can update your custom capabilities in test scripts. In this sample project, we are passing platform name, platform version, device name and app url _(generated earlier)_ along with other capabilities like build name and test name via capabilities object.\n\nThe capabilities object in the sample code are defined as:\n\n<Tabs className=\"docs__val\">\n<TabItem value=\"single-config\" label=\"Single\" default>\n\n```java\n<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE suite SYSTEM \"http://testng.org/testng-1.0.dtd\">\n<suite name=\"BDD Test Suite\" verbose=\"1\" parallel=\"tests\"\n\tthread-count=\"3\" >\n    <test name=\"ANDROIDTEST\" annotations=\"JDK\"\n\t\tpreserve-order=\"true\">\n        <parameter name=\"deviceName\" value=\".*\"/>\n        <parameter name=\"platformVersion\" value=\"12\"/>\n        <parameter name=\"platformName\" value=\"Android\"/>\n        <classes>\n            <class name=\"MyRunner.TestRunner\" />\n        </classes>\n    </test> <!-- Test -->\n</suite>"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -175,14 +175,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 4,
           "name": "Step 4: Update your Automation Script",
-          "text": "An automation script for the sample application given above has been provided here. Ensure to update the APP_URL, username and accessKey in the code scripts before running the tests. You must set isRealMobile capability to False in the config file to run on Virtual Devices",
+          "text": "An automation script for the sample application given above has been provided here. Ensure to update the APP_URL, username and accessKey in the code scripts before running the tests. To run on Virtual Devices, set the isRealMobile capability to false",
           "url": "https://www.testmuai.com/support/docs/appium-java-cucumber/#step-4-update-your-automation-script"
         },
         {
           "@type": "HowToStep",
           "position": 5,
           "name": "Step 5: Configure the Test Capabilities",
-          "text": "You can update your custom capabilities in test scripts. In this sample project, we are passing platform name, platform version, device name and app url (generated earlier) along with other capabilities like build name and test name via capabilities object. The capabilities object in the sample code are defined as: You must set isRealMobile capability to False in the config file to run on Virtual Devices You must add the generated APPURL** to the app capability in the config file. You can generate capabilities for your test requirements with the help of our inbuilt Capabilities Generator tool.For more details, please refer to our guide on Desired Capabilities in Appium.",
+          "text": "You can update your custom capabilities in test scripts. In this sample project, we are passing platform name, platform version, device name and app url (generated earlier) along with other capabilities like build name and test name via capabilities object. The capabilities object in the sample code are defined as: To run on Virtual Devices, set the isRealMobile capability to false You must add the generated APPURL** to the app capability in the config file. You can generate capabilities for your test requirements with the help of our inbuilt Capabilities Generator tool.For more details, please refer to our guide on Desired Capabilities in Appium.",
           "url": "https://www.testmuai.com/support/docs/appium-java-cucumber/#step-5-configure-the-test-capabilities"
         },
         {

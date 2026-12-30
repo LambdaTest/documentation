@@ -105,7 +105,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Enabling Dark Mode via Hooks (Real Devices)",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Python",
-        "text": "driver.execute_script('''lambda_executor: { \n      \"action\": \"updateDeviceSettings\", \n      \"arguments\": { \n        \"darkMode\" : \"on\" \n        } \n}')"
+        "text": "driver.execute_script('''lambda_executor: { \n      \"action\": \"updateDeviceSettings\", \n      \"arguments\": { \n        \"darkMode\" : \"on\" \n        } \n}''')"
       },
       {
         "@type": "SoftwareSourceCode",

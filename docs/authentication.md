@@ -127,7 +127,7 @@ For example -
 
 The auth option will help you in specifying your username and access key. You can find your username and access key in the [<BrandName /> Automation Dashboard](https://www.testmuai.com/login/?redirectTo=https://automation.lambdatest.com/build). 
 
-Credentials passed as CLI parameters override the ones in environment variables and in lambdatest-config.json.
+Credentials passed as CLI parameters override the ones in lambdatest-config.json.
 
 The options supported in the auth are as follows:
 
@@ -192,7 +192,7 @@ set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
 </Tabs>
 
 :::tip Note
-The CLI uses these variables only when you pass no credentials as CLI parameters or in **lambdatest-config.json**.
+The CLI uses these variables when **lambdatest-config.json** has no credentials or still has the placeholder values.
 :::
 
 

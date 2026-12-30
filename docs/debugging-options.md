@@ -202,7 +202,7 @@ Here are the steps to integrate Jaeger with your test suites:
 
 1. Download Jaeger from its [official website](https://www.jaegertracing.io/download/#binaries).
 
-2. Extract the compressed (*.tar.gz* or *.zip*) Jaeger file to the directory where your test script resides. You will now have the `jaeger` program in that directory.
+2. Extract the compressed (*.tar.gz* or *.zip*) Jaeger file to the directory where your test script resides. You will now have a `jaeger-<version>-<os>-<arch>` folder that contains the `jaeger` program. Run the command in step 4 from inside that folder.
 
 3. On your TestMu AI Automation Dashboard, open the test's **Logs** tab, select the **Telemetry** sub-tab, and download the telemetry logs.
 

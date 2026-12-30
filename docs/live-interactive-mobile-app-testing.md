@@ -97,7 +97,7 @@ You can upload an app via a browser/finder or a public cloud link. If you don't 
 
 <img loading="lazy" src={require('../assets/images/mobile-app-testing/native-app-testing-1.webp').default} alt="Native Mobile App Testing"  className="doc_img" width="1366" height="629"/>
 
-Your application will be uploaded successfully. You can upload `.apk`, `.aab` and `.ipa` files up to 1 GB.
+Your application will be uploaded successfully. You can upload `.apk` or `.aab` files for Android emulators and a zipped `.app` (`.zip`) for iOS simulators.
 
 <img loading="lazy" src={require('../assets/images/mobile-app-testing/native-app-testing-2.webp').default} alt="Native Mobile App Testing"  className="doc_img" width="1366" height="629"/>
 
