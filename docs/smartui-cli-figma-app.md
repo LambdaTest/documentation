@@ -108,7 +108,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "4. Set Environment Variables",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "set PROJECT_TOKEN=\"123456#1234abcd-****-****-****-************\"\nset FIGMA_TOKEN=\"figd_****************************************\"\nset LT_USERNAME=\"YOUR_USERNAME\"\nset LT_ACCESS_KEY=\"YOUR_ACCESS_KEY\""
+        "text": "set PROJECT_TOKEN=123456#1234abcd-****-****-****-************\nset FIGMA_TOKEN=figd_****************************************\nset LT_USERNAME=YOUR_USERNAME\nset LT_ACCESS_KEY=YOUR_ACCESS_KEY"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -225,14 +225,14 @@ The workflow has two halves. First you upload your Figma frames to SmartUI as th
 
 ## Understanding the Tokens and Credentials
 
-The Figma-App workflow needs four values across its two halves. Two are used by the CLI upload, two by the Appium run.
+The Figma-App workflow needs four values across its two halves. The CLI upload uses all four, and the Appium run uses your username and access key.
 
 | Token                | Where It Is Used | Description                                                                 |
 |----------------------|------------------|-----------------------------------------------------------------------------|
 | `PROJECT_TOKEN`      | Env Variable     | Your SmartUI project token. Authenticates the **CLI upload**                 |
 | `FIGMA_TOKEN`        | Env Variable     | Your Figma **Personal Access Token** to authenticate with the Figma API      |
-| `LT_USERNAME`        | Env Variable     | Your <BrandName /> username. Used in the **Appium grid URL**                 |
-| `LT_ACCESS_KEY`      | Env Variable     | Your <BrandName /> access key. Used in the **Appium grid URL**               |
+| `LT_USERNAME`        | Env Variable     | Your <BrandName /> username. Used by the **CLI upload** and the **Appium grid URL** |
+| `LT_ACCESS_KEY`      | Env Variable     | Your <BrandName /> access key. Used by the **CLI upload** and the **Appium grid URL** |
 | `figma_file_token`   | `designs.json`   | Figma **file ID**, extracted from the Figma file URL                         |
 | `figma_ids`          | `designs.json`   | List of **frame or node IDs** you want to compare visually                   |
 
@@ -360,10 +360,10 @@ export LT_ACCESS_KEY="YOUR_ACCESS_KEY"
 <TabItem value="Windows" label='Windows - CMD'>
 
 ```bash
-set PROJECT_TOKEN="123456#1234abcd-****-****-****-************"
-set FIGMA_TOKEN="figd_****************************************"
-set LT_USERNAME="YOUR_USERNAME"
-set LT_ACCESS_KEY="YOUR_ACCESS_KEY"
+set PROJECT_TOKEN=123456#1234abcd-****-****-****-************
+set FIGMA_TOKEN=figd_****************************************
+set LT_USERNAME=YOUR_USERNAME
+set LT_ACCESS_KEY=YOUR_ACCESS_KEY
 ```
 
 </TabItem>
@@ -463,6 +463,8 @@ let driver = await new webdriver.Builder()
   .build();
 ```
 
+The app settings in this sample have no prefix. `selenium-webdriver` 4 drops such names without a message, so use `selenium-webdriver@3.6.0`, or put them in an `LT:Options` object.
+
 :::warning
 
 The app side is identified by `smartUI.project`, which takes the project **name**. The `PROJECT_TOKEN` you exported in Step 4 authenticates the CLI upload only. It is not used by the Appium capabilities.
@@ -479,7 +481,7 @@ The app side is identified by `smartUI.project`, which takes the project **name*
 
 ### 8. Capture screenshots with matching names
 
-Add the screenshot hook after the point in your script where the screen you care about is rendered.
+Add the screenshot hook after the point in your script where the screen you care about is rendered. With `selenium-webdriver`, use `driver.executeScript(...)` instead of `driver.execute(...)`.
 
 **Critical**: Figma frames are stored with `.png` appended, so your app screenshot names must include the extension to line up with them.
 
@@ -628,7 +630,7 @@ npx smartui upload-figma-app designs.json --buildName "v1.0.0"
 <Tabs className='docs__val' groupId='troubleshooting-auth'>
 <TabItem value='verify-env-vars' label='Verify Environment Variables' default>
 
-Check that all four values are set in the shell you are running from.
+Check that `PROJECT_TOKEN`, `FIGMA_TOKEN`, `LT_USERNAME` and `LT_ACCESS_KEY` are set in the shell you are running from. The upload sends your username and access key too.
 
 ```bash
 echo $PROJECT_TOKEN
@@ -637,7 +639,7 @@ echo $LT_USERNAME
 echo $LT_ACCESS_KEY
 ```
 
-A missing `LT_USERNAME` or `LT_ACCESS_KEY` is the most common cause. The CLI reports the missing variable by name.
+If a variable is set to an empty value, the CLI names it in the error. Set it to its real value, or unset it.
 
 </TabItem>
 <TabItem value='verify-figma-token' label='Verify Figma Token' >

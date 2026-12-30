@@ -119,7 +119,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "What's Included in the Selenium Skill",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "selenium-skill/\n├── SKILL.md\n└── reference/\n    ├── playbook.md\n    └── advanced-patterns.md"
+        "text": "selenium-skill/\n├── SKILL.md\n├── reference/\n│   ├── cloud-integration.md\n│   ├── csharp-patterns.md\n│   ├── debugging-common-issues.md\n│   ├── javascript-patterns.md\n│   ├── page-object-model.md\n│   ├── php-patterns.md\n│   ├── playbook.md\n│   ├── python-patterns.md\n│   └── ruby-patterns.md\n├── scripts/\n│   └── scaffold-project.sh\n└── templates/\n    └── pom.xml"
       }
     ],
     "dateModified": "2026-09-09T19:13:32+05:30"
@@ -269,9 +269,20 @@ A breakdown of everything the skill package contains.
 ```
 selenium-skill/
 ├── SKILL.md
-└── reference/
-    ├── playbook.md
-    └── advanced-patterns.md
+├── reference/
+│   ├── cloud-integration.md
+│   ├── csharp-patterns.md
+│   ├── debugging-common-issues.md
+│   ├── javascript-patterns.md
+│   ├── page-object-model.md
+│   ├── php-patterns.md
+│   ├── playbook.md
+│   ├── python-patterns.md
+│   └── ruby-patterns.md
+├── scripts/
+│   └── scaffold-project.sh
+└── templates/
+    └── pom.xml
 ```
 
 | Section | Details |

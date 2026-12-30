@@ -128,6 +128,12 @@ The Mochawesome reporter is a custom Cypress reporter designed to generate stand
 Follow these steps to generate a consolidated HTML report using Mochawesome:
 
 ### Step 1: Update Your Cypress Configuration
+Install the two reporter packages in your project:
+
+```bash
+npm install --save-dev cypress-multi-reporters mochawesome
+```
+
 In your Cypress configuration file `cypress.config.js`, add the following code to enable Mochawesome as a reporter:
 
 <VerifiedTag value="Verified" />
@@ -140,7 +146,7 @@ In your Cypress configuration file `cypress.config.js`, add the following code t
     ],
     "mochawesomeReporterOptions": {
       "reportDir": "cypress/results",
-      "overwrite": true,
+      "overwrite": false,
       "html": false,
       "json": true
     }
@@ -148,7 +154,7 @@ In your Cypress configuration file `cypress.config.js`, add the following code t
 ```
 
 :::note
-- The `overwrite` parameter should be set to `true` to ensure the report is replaced with the latest run results.
+- Keep `overwrite` set to `false`. Cypress writes one JSON file per spec file, and with `true` each one replaces the last.
 - The `html` option should be set to `false` because we will be merging JSON files later, and the mocha-merge utility does not support HTML files.
 - Ensure the `reportDir` path is set to `"cypress/results"`. This path is used to generate logs that will be visible on the dashboard. **Do not change this path.**
 :::

@@ -162,6 +162,8 @@ cd playwright-test-ts
 npm install
 ```
 
+This installs a current Playwright version, which needs Node.js 20 or newer.
+
 3. A <BrandName /> Username and Access key. You can get it from your <BrandName /> Profile section. Don't have an account, <a href="https://www.testmuai.com/register/?redirectTo=https://automation.lambdatest.com/build" onClick={CookieTrackingSignup}>sign up for free</a>.
 
 4. To run Playwright tests, set your <BrandName /> Username and Access key in the Environment Variables.

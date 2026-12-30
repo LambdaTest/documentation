@@ -77,6 +77,8 @@ Current Accessibility docs reference support for these WCAG targets:
 - WCAG 2.2 A
 - WCAG 2.2 AA
 
+Accessibility Automation also takes WCAG 2.0 AAA (`wcag2aaa`) and WCAG 2.2 AAA (`wcag22aaa`). See [scan configurations](/support/docs/accessibility-automation-scan-configurations/).
+
 ## Browser considerations
 
 Accessibility web workflows are optimized for Chromium-based browsers. Using current supported browser versions improves compatibility for DevTools and automation-related scans.

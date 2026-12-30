@@ -78,7 +78,7 @@ import { CookieTrackingSignup } from '@site/src/component/CookieTracking';
 # ACCELQ Integration
 ***
 
-ACCELQ is an AI Native Codeless automation testing and management platform. It enables you automate web, mobile, API, database, and packaged applications.
+ACCELQ is an AI Native Codeless automation testing and management platform. It enables you to automate web, mobile, API, database, and packaged applications.
 
 By integrating <BrandName /> with ACCELQ, you can perform web and mobile app automation on an online device farm of 50,000+ real devices and 10,000+ browser/device combinations, and accelerate your end-to-end digital testing efforts.
 

@@ -108,7 +108,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "globalPost",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n## Q: How can scripts be executed before all test executions start?\nUse the `globalPre` parameter to prepare environments or generate config files.\n\nExamples:\n- Generate runtime files\n- Import data\n- Run preparatory commands\n\n```yaml title=\"hyperexecute.yaml\"\nglobalPre:\n  - ./scripts/setup-env.sh\n  - ./scripts/import-data.sh"
+        "text": "\n## Q: How can scripts be executed before all test executions start?\nUse the `globalPre` parameter to prepare environments or generate config files.\n\nExamples:\n- Generate runtime files\n- Import data\n- Run preparatory commands\n\n```yaml title=\"hyperexecute.yaml\"\nglobalPre:\n  mode: remote\n  commands:\n    - ./scripts/setup-env.sh\n    - ./scripts/import-data.sh"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -122,14 +122,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "testDiscovery",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n**Test-level discovery:**\n\n```yaml title=\"hyperexecute.yaml\"\ntestDiscovery:\n  type: raw\n  mode: remote\n  command: grep -rn \"test(\" tests | cut -d: -f1,2"
+        "text": "\n**Test-level discovery:**\n\n```yaml title=\"hyperexecute.yaml\"\ntestDiscovery:\n  type: raw\n  mode: remote\n  command: grep -rn \"test(\" tests | cut -d':' -f1,2"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Q: How can Playwright reports be configured in HyperExecute?",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n- Update `hyperexecute.yaml` file:\n\n```yaml title=\"hyperexecute.yaml\"\nreport: true\npartialReports:\n  frameworkName: playwright\n  location: playwright-report\n  type: HTML"
+        "text": "\n- Update `hyperexecute.yaml` file:\n\n```yaml title=\"hyperexecute.yaml\"\nreport: true\npartialReports:\n  frameworkName: playwright\n  location: playwright-report\n  type: html"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -150,7 +150,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Q: How can environment variables required for test execution be configured?",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n## Q: Why can tasks get stuck due to reports opening on a local server?\nPlaywright tests may hang if the HTML report is configured to automatically open on a local server after execution. Since HyperExecute runs in a headless CI environment, attempting to open the report in a browser window causes the process to stall indefinitely.\n\nTo prevent this, update your `playwright.config.ts` file to prevent the report from opening automatically by setting the open option to `'never'`.\n\n```javascript title=playwright.config.ts\"\nreporter: [['html', { open: 'never' }]]"
+        "text": "\n## Q: Why can tasks get stuck due to reports opening on a local server?\nPlaywright tests may hang if the HTML report is configured to automatically open on a local server after execution. Since HyperExecute runs in a headless CI environment, attempting to open the report in a browser window causes the process to stall indefinitely.\n\nTo prevent this, update your `playwright.config.ts` file to prevent the report from opening automatically by setting the open option to `'never'`.\n\n```javascript title=\"playwright.config.ts\"\nreporter: [['html', { open: 'never' }]]"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -184,7 +184,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
     "dateModified": "2026-09-09T19:10:37+05:30"
   }) }}
 />
-This guide outlines common use cases and solutions for configuring Playwright test executions on **<BrandName /> HyperExecute**. It covers dependency management, environment setup, caching, reporting, and troubleshooting common issues.
+Short answers for writing a HyperExecute YAML file for Playwright: installing private packages, running one project or config file, caching, reports, and artifacts.
 
 ## Q: How can private dependencies be accessed via a custom registry?
 If your project uses private dependencies hosted on a custom registry, you must configure access before installing the packages. Add the following commands in the `pre` section of your YAML file:
@@ -278,8 +278,10 @@ Common use cases:
 
 ```yaml title="hyperexecute.yaml"
 globalPost:
-  - ./scripts/merge-reports.sh
-  - ./scripts/send-summary.sh
+  mode: remote
+  commands:
+    - ./scripts/merge-reports.sh
+    - ./scripts/send-summary.sh
 ```
 
 ## Q: How can scripts be executed before all test executions start?
@@ -294,8 +296,10 @@ Examples:
 
 ```yaml title="hyperexecute.yaml"
 globalPre:
-  - ./scripts/setup-env.sh
-  - ./scripts/import-data.sh
+  mode: remote
+  commands:
+    - ./scripts/setup-env.sh
+    - ./scripts/import-data.sh
 ```
 
 ## Q: How can smart caching be enabled in HyperExecute?
@@ -343,11 +347,11 @@ testDiscovery:
 testDiscovery:
   type: raw
   mode: remote
-  command: grep -rn "test(" tests | cut -d: -f1,2
+  command: grep -rn "test(" tests | cut -d':' -f1,2
 ```
 
 ## Q: How can Playwright reports be configured in HyperExecute?
-To generate and access Playwright HTML reports in HyperExecute, the reports must be stored in a known directory. The YAML file should include a `post` section to upload the directory as an artifact. Partial reports can be configured for framework-specific reporting.
+To generate and access Playwright HTML reports in HyperExecute, the reports must be stored in a known directory. The YAML file points `partialReports` at that directory.
 
 - Update `playwright.config` to specify the report output location:
 
@@ -366,7 +370,7 @@ report: true
 partialReports:
   frameworkName: playwright
   location: playwright-report
-  type: HTML
+  type: html
 ```
 
 ## Q: How can tag-level discovery be performed in Playwright tests?
@@ -434,7 +438,7 @@ To prevent this, update your `playwright.config.ts` file to prevent the report f
 
 <VerifiedTag value="Verified" />
 
-```javascript title=playwright.config.ts"
+```javascript title="playwright.config.ts"
 reporter: [['html', { open: 'never' }]]
 ```
 

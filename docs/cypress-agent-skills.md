@@ -103,7 +103,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Cypress skill package structure",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "cypress-skill/\n├── SKILL.md\n└── reference/\n    ├── playbook.md\n    └── advanced-patterns.md"
+        "text": "cypress-skill/\n├── SKILL.md\n├── reference/\n│   ├── cloud-integration.md\n│   ├── component-testing.md\n│   ├── custom-commands.md\n│   ├── debugging-flaky.md\n│   └── playbook.md\n├── scripts/\n│   └── scaffold-project.sh\n└── templates/\n    └── cypress.config.js"
       }
     ],
     "dateModified": "2026-09-27T00:00:00+05:30"
@@ -216,9 +216,16 @@ The skill ships as a small package of instruction files that your AI assistant r
 ```
 cypress-skill/
 ├── SKILL.md
-└── reference/
-    ├── playbook.md
-    └── advanced-patterns.md
+├── reference/
+│   ├── cloud-integration.md
+│   ├── component-testing.md
+│   ├── custom-commands.md
+│   ├── debugging-flaky.md
+│   └── playbook.md
+├── scripts/
+│   └── scaffold-project.sh
+└── templates/
+    └── cypress.config.js
 ```
 
 | Section | Details |

@@ -197,7 +197,7 @@ Below are the capabilities of BrowserStack and <BrandName /> to help teams map B
 
 <TabItem value="ios" label="BrowserStack Capabilities" default>
 
-```js
+```java
 MutableCapabilities capabilities = new MutableCapabilities();
 HashMap<String, Object> bstackOptions = new HashMap<String, Object>();
 capabilities.setCapability("browserName", "Safari");
@@ -213,7 +213,7 @@ capabilities.setCapability("bstack:options", bstackOptions);
 
 <TabItem value="android" label="TestMu AI Capabilities" default>
 
-```js
+```java
 SafariOptions browserOptions = new SafariOptions();
 browserOptions.setPlatformName("MacOS Tahoe");
 browserOptions.setBrowserVersion("26");
@@ -247,7 +247,7 @@ Below are the capabilities of Sauce Labs and <BrandName /> to help teams map Sau
 
 <TabItem value="ios" label="Sauce Labs Capabilities" default>
 
-```js
+```java
 SafariOptions browserOptions = new SafariOptions();
 browserOptions.setPlatformName("macOS 15");
 browserOptions.setBrowserVersion("latest");
@@ -264,7 +264,7 @@ browserOptions.setCapability("sauce:options", sauceOptions);
 
 <TabItem value="android" label="TestMu AI Capabilities" default>
 
-```js
+```java
 SafariOptions browserOptions = new SafariOptions();
 browserOptions.setPlatformName("MacOS Tahoe");
 browserOptions.setBrowserVersion("26");

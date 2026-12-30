@@ -90,7 +90,7 @@ import ScrollToQueryParam from '@site/src/component/ScrollToQueryParam';
         "name": "A minimal capabilities object passing your browser and OS choices to the grid",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "const capabilities = {\n  build: 'NodeJS build',\n  name: 'Test 1',\n  platformName: 'Windows 10',\n  browserName: 'chrome',\n  browserVersion: 'latest',\n  network: true,\n  visual: true,\n  console: true,\n  video: true\n}"
+        "text": "const capabilities = {\n\n  browserName: 'chrome',\n  browserVersion: 'latest',\n  'LT:Options': {\n    platformName: 'Windows 10',\n    build: 'NodeJS build',\n    name: 'Test 1',\n    network: true,\n    visual: true,\n    console: true,\n    video: true\n  }\n}"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -105,7 +105,7 @@ import ScrollToQueryParam from '@site/src/component/ScrollToQueryParam';
         "name": "Set your browser and OS in conf/single.conf.js",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "exports.capabilities = {\n  'build': 'Mocha-Selenium-Sample',\n  'name': 'Your Test Name',\n  'platformName':'Windows 10',\n  'browserName': 'chrome',\n  'browserVersion': 'latest',\n  'visual': false,\n  'network':false,\n  'console':false,\n  'tunnel': false\n};"
+        "text": "exports.capabilities = {\n\n  'browserName': 'chrome',\n  'browserVersion': 'latest',\n  'LT:Options': {\n    'platformName': 'Windows 10',\n    'build': 'Mocha-Selenium-Sample',\n    'name': 'Your Test Name',\n    'visual': false,\n    'network': false,\n    'console': false,\n    'tunnel': false\n  }\n};"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -132,7 +132,7 @@ Before running any framework below, you need a TestMu AI account, your credentia
 
 1. [Create a TestMu AI account](https://www.testmuai.com/register/?redirectTo=https://automation.lambdatest.com/build) if you don't have one.
 2. Get your **Username** and **Access Key** from the [TestMu AI Dashboard](https://www.testmuai.com/login/?redirectTo=https://accounts.lambdatest.com/dashboard).
-3. Install [Node.js](https://nodejs.org/en/) (v6 or newer) and npm.
+3. Install [Node.js](https://nodejs.org/en/) (a current LTS version) and npm.
 4. Install the [Selenium JavaScript bindings](https://www.selenium.dev/downloads/).
 
 ## Set Your Credentials
@@ -177,15 +177,18 @@ Every framework below connects to the grid at `hub.lambdatest.com/wd/hub` and pa
 
 ```js
 const capabilities = {
-  build: 'NodeJS build',
-  name: 'Test 1',
-  platformName: 'Windows 10',
+
   browserName: 'chrome',
   browserVersion: 'latest',
-  network: true,
-  visual: true,
-  console: true,
-  video: true
+  'LT:Options': {
+    platformName: 'Windows 10',
+    build: 'NodeJS build',
+    name: 'Test 1',
+    network: true,
+    visual: true,
+    console: true,
+    video: true
+  }
 }
 ```
 
@@ -223,17 +226,22 @@ cd mocha-selenium-sample
 
 ```js title="conf/single.conf.js"
 exports.capabilities = {
-  'build': 'Mocha-Selenium-Sample',
-  'name': 'Your Test Name',
-  'platformName':'Windows 10',
+
   'browserName': 'chrome',
   'browserVersion': 'latest',
-  'visual': false,
-  'network':false,
-  'console':false,
-  'tunnel': false
+  'LT:Options': {
+    'platformName': 'Windows 10',
+    'build': 'Mocha-Selenium-Sample',
+    'name': 'Your Test Name',
+    'visual': false,
+    'network': false,
+    'console': false,
+    'tunnel': false
+  }
 };
 ```
+
+The file in the sample still has the old names, such as `platform` and `build`, at the top level. Selenium 4 drops them there without an error, so use the `LT:Options` form above.
 
 3. Install the project dependencies:
 
@@ -257,7 +265,7 @@ The test then appears on the [Automation Dashboard](https://www.testmuai.com/log
 
 <TabItem value="nightwatch" label="Nightwatch">
 
-Nightwatch reads its grid setup from `nightwatch.conf.js` in the cloned project.
+Nightwatch reads its grid setup from `nightwatch.json` in the cloned project.
 
 1. Clone the [sample GitHub project](https://github.com/LambdaTest/nightwatch-selenium-sample):
 
@@ -268,7 +276,7 @@ git clone https://github.com/LambdaTest/nightwatch-selenium-sample
 cd nightwatch-selenium-sample
 ```
 
-2. Set your browser and OS in `nightwatch.conf.js`.
+2. Set your browser and OS in `nightwatch.json`. The `nightwatch.conf.js` file only adds your credentials to it.
 3. Install the project dependencies:
 
 <VerifiedTag value="Verified" />
@@ -308,22 +316,45 @@ cd webdriverio-selenium
 
 ```js title="conf/single.conf.js"
 exports.config = {
-  user: process.env.LT_USERNAME || "<your username>",
-  key: process.env.LT_ACCESS_KEY || "<your accessKey>",
-  specs: ['./tests/specs/single_test.js'],
-  capabilities: [{
-    browserName: 'chrome',
-    browserVersion: 'latest',
-    platformName: 'Windows 10',
-    name: "Test webdriverio",
-    build: "build 1",
-  }],
-  path: '/wd/hub',
-  hostname: 'hub.lambdatest.com',
-  port: 80,
-  framework: 'mocha',
-  mochaOpts: { ui: 'bdd' }
-}
+  user: process.env.LT_USERNAME || "YOUR LAMBDATEST USERNAME",
+  key: process.env.LT_ACCESS_KEY || "YOUR LAMBDATEST ACCESS KEY",
+
+    updateJob: false,
+    specs: ["../tests/specs/single_test.js"],
+    exclude: [],
+
+    capabilities: [
+      {
+        browserName: "chrome",
+        browserVersion: "latest",
+        platformName: "Windows 10",
+        name: "webdriverIO-single_test",
+        build: "webdriverIO-lambdatest",
+        visual: false,
+        video: true,
+        console: false,
+        network: false,
+        accessibility: false,
+      },
+    ],
+
+    logLevel: "info",
+    coloredLogs: true,
+    screenshotPath: "./errorShots/",
+    baseUrl: "",
+    waitforTimeout: 10000,
+    connectionRetryTimeout: 90000,
+    connectionRetryCount: 3,
+    path: "/wd/hub",
+    hostname: "hub.lambdatest.com",
+    port: 80,
+
+    framework: "mocha",
+    mochaOpts: {
+      ui: "bdd",
+      timeout: 20000,
+    },
+  };
 ```
 
 3. Install the project dependencies:
@@ -365,11 +396,16 @@ cd jest-selenium-webdriver-sample
 
 ```js
 const capabilities = {
-  build: 'jest-LambdaTest-Single',
-  browserName: 'chrome',
-  browserVersion: 'latest',
-  platformName: 'Windows 10',
-};
+  "browserName": "Chrome",
+  "browserVersion": "latest",
+  "LT:Options": {
+    "platformName": "Windows 10",
+    "project": "Jest-Lambdatest-Project",
+    "build": "jest-lambdatest-build",
+    "w3c": true,
+    "plugin": "node_js-jest"
+  }
+}
 ```
 
 3. Install the project dependencies:
@@ -410,13 +446,17 @@ cd NodeJs-Cucumber-Selenium
 <VerifiedTag value="Verified" />
 
 ```js title="conf/single.conf.js"
-capabilities: [{
-  browserName: 'chrome',
-  platformName: 'Windows 10',
-  browserVersion: 'latest',
-  name: "cucumber-js-single-test",
-  build: "cucumber-js-LambdaTest-single"
-}]
+capabilities: [
+  {
+    browserName: 'chrome',
+    browserVersion: 'latest',
+    'LT:Options': {
+      platformName: 'Windows 10',
+      name: 'cucumber-js-single-test',
+      build: 'cucumber-js-LambdaTest-single'
+    }
+  }
+]
 ```
 
 3. Install the project dependencies:
@@ -458,15 +498,21 @@ cd karma-jasmine-sample
 
 ```js title="karma.conf.js"
 customLaunchers: {
-  chrome: {
+  Win11_chrome_latest: {
     base: 'WebDriver',
-    config: webdriverConfig,
+    config: {
+      hostname: 'hub.lambdatest.com',
+      port: 80
+    },
     browserName: 'chrome',
-    platform: 'windows 10',
-    version: '71.0',
-    name: 'Karma With Heartbeat',
-    user: process.env.LT_USERNAME,
-    accessKey: process.env.LT_ACCESS_KEY,
+    platform: 'Windows 11',
+    version: 'latest',
+    build: 'Jasmine Unit Test Demo',
+    name: 'Karma jasmine Sample',
+    tunnel: true,
+    tunnelName: tunnelName,
+    user: user,
+    accessKey: accessKey,
     pseudoActivityInterval: 15000
   }
 }
@@ -485,7 +531,7 @@ npm install
 <VerifiedTag value="Verified" />
 
 ```bash
-karma start karma.conf.js
+npm test
 ```
 
 The test then appears on the [Automation Dashboard](https://www.testmuai.com/login/?redirectTo=https://automation.lambdatest.com/build). A green status confirms it passed.
@@ -494,7 +540,7 @@ The test then appears on the [Automation Dashboard](https://www.testmuai.com/log
 
 <TabItem value="karma" label="Karma">
 
-Karma with Angular CLI defines cloud browsers in `customLaunchers` inside `karma.conf.js`.
+Karma with Angular CLI defines cloud browsers in `customLaunchers` inside `src/karma.conf.js`. The sample needs Node.js 20.19 or later, and starts and stops a tunnel for you.
 
 1. Clone the [sample GitHub project](https://github.com/LambdaTest/angular-karma-sample):
 
@@ -505,22 +551,26 @@ git clone https://github.com/LambdaTest/angular-karma-sample
 cd angular-karma-sample
 ```
 
-2. Set your browser and OS in `karma.conf.js`:
+2. Set your browser and OS in `src/karma.conf.js`:
 
 <VerifiedTag value="Verified" />
 
-```js title="karma.conf.js"
+```js title="src/karma.conf.js"
 customLaunchers: {
   chrome: {
     base: 'WebDriver',
-    config: webdriverConfig,
+    config: { hostname: 'hub.lambdatest.com', port: 80 },
     browserName: 'chrome',
-    platform: 'windows 10',
-    version: '71.0',
-    name: 'Karma With Heartbeat',
-    user: process.env.LT_USERNAME,
-    accessKey: process.env.LT_ACCESS_KEY,
-    pseudoActivityInterval: 5000
+    platform: 'Windows 11',
+    version: 'latest',
+    build: 'Angular Karma Sample',
+    name: 'Angular Karma Sample',
+    tunnel: true,
+    tunnelName,
+    video: true, // capture video for your test
+    user,
+    accessKey: key,
+    pseudoActivityInterval: 15000 // heartbeat so the session is not closed as idle
   }
 }
 ```
@@ -538,7 +588,7 @@ npm install
 <VerifiedTag value="Verified" />
 
 ```bash
-karma start karma.conf.js
+npm test
 ```
 
 The test then appears on the [Automation Dashboard](https://www.testmuai.com/login/?redirectTo=https://automation.lambdatest.com/build). A green status confirms it passed.
@@ -549,12 +599,12 @@ The test then appears on the [Automation Dashboard](https://www.testmuai.com/log
 
 TestCafe connects through an npm plugin rather than a sample repo, so there is nothing to clone.
 
-1. Add `"testcafe": "<testcafe_version>"` to the dependencies in your `package.json`, then install the plugin in your TestCafe project:
+1. Install TestCafe and the plugin in your project:
 
 <VerifiedTag value="Verified" />
 
 ```bash
-npm install testcafe-browser-provider-lambdatest
+npm install testcafe testcafe-browser-provider-lambdatest
 ```
 
 2. Run your test against the grid, naming the browser and OS in the command:
@@ -562,7 +612,7 @@ npm install testcafe-browser-provider-lambdatest
 <VerifiedTag value="Verified" />
 
 ```bash
-testcafe "lambdatest:Chrome@74.0:Windows 8" 'path/to/test/file.js'
+npx testcafe "lambdatest:Chrome@74.0:Windows 8" 'path/to/test/file.js'
 ```
 
 To run the test on several browsers in parallel, pass a comma-separated list of browsers:
@@ -570,7 +620,7 @@ To run the test on several browsers in parallel, pass a comma-separated list of 
 <VerifiedTag value="Verified" />
 
 ```bash
-testcafe "lambdatest:Chrome@74.0:Windows 8","lambdatest:Chrome@75.0:Windows 10" "path/to/test/file.js"
+npx testcafe "lambdatest:Chrome@74.0:Windows 8","lambdatest:Chrome@75.0:Windows 10" "path/to/test/file.js"
 ```
 
 You can also run the test from code with the TestCafe runner API:
@@ -590,7 +640,7 @@ To list all available browser aliases:
 <VerifiedTag value="Verified" />
 
 ```bash
-testcafe -b lambdatest
+npx testcafe -b lambdatest
 ```
 
 Configure the run with these environment variables:
@@ -645,9 +695,9 @@ cd Nemo-Lambdatest-sample
 "withCapabilities": [{
   "build": "LT Nemo Sample Tests",
   "name": "LT Nemo sample test",
-  "platformName": "Windows 10",
+  "platform": "Windows 10",
   "browserName": "Chrome",
-  "browserVersion": "latest",
+  "version": "latest",
   "user": "env:LT_USERNAME",
   "accessKey": "env:LT_ACCESS_KEY"
 }]
@@ -812,7 +862,7 @@ The test then appears on the [Automation Dashboard](https://www.testmuai.com/log
 AngularJS reached end-of-life in December 2021 and is no longer maintained. For new projects, use the actively maintained **Karma** framework instead (see the Karma tab).
 :::
 
-AngularJS runs through Karma, which defines cloud browsers in `customLaunchers` inside `karma.conf.js`.
+AngularJS runs through Karma, which defines cloud browsers in `customLaunchers` inside `src/karma.conf.js`.
 
 1. Clone the [sample GitHub project](https://github.com/LambdaTest/angular-karma-sample):
 
@@ -823,7 +873,7 @@ git clone https://github.com/LambdaTest/angular-karma-sample
 cd angular-karma-sample
 ```
 
-2. Set your browser and OS in `karma.conf.js`.
+2. Set your browser and OS in `src/karma.conf.js`.
 3. Install the project dependencies:
 
 <VerifiedTag value="Verified" />
@@ -837,7 +887,7 @@ npm install
 <VerifiedTag value="Verified" />
 
 ```bash
-karma start karma.conf.js
+npm test
 ```
 
 The test then appears on the [Automation Dashboard](https://www.testmuai.com/login/?redirectTo=https://automation.lambdatest.com/build). A green status confirms it passed.
@@ -849,7 +899,7 @@ The test then appears on the [Automation Dashboard](https://www.testmuai.com/log
 ## View Your Results
 ---
 
-Your test results, including video, network logs, and command-by-command execution, appear on the [TestMu AI Automation Dashboard](https://www.testmuai.com/login/?redirectTo=https://automation.lambdatest.com/build).
+Your test results, including video and command-by-command execution (and network logs, if you set `network` to `true`), appear on the [TestMu AI Automation Dashboard](https://www.testmuai.com/login/?redirectTo=https://automation.lambdatest.com/build).
 
 **Next steps:** If this is your first run, walk through [running your first Selenium test](/support/docs/testmu-running-your-first-selenium-test/) end to end. From there, explore the full set of [Selenium automation capabilities](/support/docs/selenium-automation-capabilities/) you can pass to the grid, learn how to [debug your Selenium tests](/support/docs/debugging-options/), and organize and [filter your Selenium tests](/support/docs/filter-your-selenium-tests/) as your suite grows.
 

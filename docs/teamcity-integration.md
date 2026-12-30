@@ -117,21 +117,17 @@ Developed by JetBrains, TeamCity is Java-based build management to help you with
 
     * **For Linux/Mac:**
 
-    ---
-    $ export LT_USERNAME= `{YOUR_LAMBDATEST_USERNAME}`
-    
-    $ export LT_ACCESS_KEY= `{YOUR_LAMBDATEST_ACCESS_KEY}`
-
-    ---
+    ```bash
+    export LT_USERNAME="YOUR_LAMBDATEST_USERNAME"
+    export LT_ACCESS_KEY="YOUR_LAMBDATEST_ACCESS_KEY"
+    ```
 
     * **For Windows:**
 
-    ---
-    $ set LT_USERNAME= `{YOUR_LAMBDATEST_USERNAME}`
-    
-    $ set LT_ACCESS_KEY= `{YOUR_LAMBDATEST_ACCESS_KEY}`
-
-    ---
+    ```batch
+    set LT_USERNAME=YOUR_LAMBDATEST_USERNAME
+    set LT_ACCESS_KEY=YOUR_LAMBDATEST_ACCESS_KEY
+    ```
 
 ## Integrating <BrandName /> with TeamCity
 * * *

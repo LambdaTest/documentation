@@ -128,7 +128,7 @@ Using the <BrandName /> platform, perform regression testing in just one click a
 
 ## Enabling build mapping for multiple screenshots
 
-If you have multiple screenshots running the same test suite and want to run the comparison for the same test suite. We have to enable the mapping with the `smartUI.build` to be added your capabilities.
+To group the screenshots of one test suite into the same build and compare them together, add the build name to your configuration, as shown for your framework.
 
 <VerifiedTag value="Verified" />
 
@@ -137,8 +137,10 @@ If you have multiple screenshots running the same test suite and want to run the
 
 ```js title="Please add the following to your capabilities configuration"
 let capabilities = {
+  "LT:Options": {
     // highlight-next-line
-    "smartUI.build": <Your_Build_Name> // Please add your build name of choice here
+    "smartUI.build": "<Your_Build_Name>" // Please add your build name of choice here
+  }
 }
 ```
 
@@ -147,8 +149,7 @@ let capabilities = {
 
 ```json title="Please make the changes in lambdatest-config.json"
 "smart_ui": {
-    // highlight-next-line
-      "build": <Your_Build_Name> // Please add your build name of choice here
+      "build": "<Your_Build_Name>"
 }
 ```
 
@@ -160,7 +161,7 @@ let capabilities = {
 const capabilities = {
 'LT:Options': {
     // highlight-next-line
-      "smartUIBuildName": <Your_Build_Name> // Please add your build name of choice here
+      "smartUIBuildName": "<Your_Build_Name>" // Please add your build name of choice here
     
 }}
 ```
@@ -172,7 +173,7 @@ const capabilities = {
 const capabilities = {
 'LT:Options': {
     // highlight-next-line
-      "smartUIBuildName": <Your_Build_Name> // Please add your build name of choice here
+      "smartUIBuildName": "<Your_Build_Name>" // Please add your build name of choice here
     
 }}
 ```
@@ -184,7 +185,7 @@ const capabilities = {
 const capabilities = {
 'LT:Options': {
     // highlight-next-line
-      "smartUIBuildName": <Your_Build_Name> // Please add your build name of choice here
+      "smartUIBuildName": "<Your_Build_Name>" // Please add your build name of choice here
     
 }}
 ```
@@ -195,7 +196,7 @@ const capabilities = {
 
 ## Enabling build as a baseline
 
-If you want to mark your build as a baseline from your test suite while executing tests then you have to enable the below mentioned capability configuration needs to be enabled.
+To mark a build as the baseline from your test suite, add this capability. Set it to `true` only for the build that should become the new baseline.
 
 <VerifiedTag value="Verified" />
 
@@ -204,8 +205,10 @@ If you want to mark your build as a baseline from your test suite while executin
 
 ```js title="Please add the following to your capabilities configuration"
 let capabilities = {
-  // highlight-next-line
-  "smartUI.baseline": true / false, // Enable if you want to update to a new baseline build
+  "LT:Options": {
+    // highlight-next-line
+    "smartUI.baseline": true, // Enable if you want to update to a new baseline build
+  }
 };
 ```
 
@@ -214,8 +217,7 @@ let capabilities = {
 
 ```json title="Please make the changes in lambdatest-config.json"
 "smart_ui": {
-    // highlight-next-line
-      "baseline": true/false // Enable if you want to update to a new baseline build
+      "baseline": true
 }
 ```
 

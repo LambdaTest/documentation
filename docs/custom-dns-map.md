@@ -86,7 +86,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "The following example shows how to redirect traffic to a staging server for the domain example.com",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "\"customDnsMap\": {\n  \"example.com\": \"192.168.1.100\"\n}"
+        "text": "\"customDnsMap\": {\n  \"example.com\": \"203.0.113.10\"\n}"
       }
     ],
     "dateModified": "2026-09-09T19:13:32+05:30"
@@ -137,11 +137,11 @@ The following example shows how to redirect traffic to a staging server for the 
 
 ```bash
 "customDnsMap": {
-  "example.com": "192.168.1.100"
+  "example.com": "203.0.113.10"
 }
 ```
 
-With this configuration, whenever a user accesses `example.com`, the request redirects to `192.168.1.100`, which is the staging server.
+With this configuration, whenever a user accesses `example.com`, the request goes to `203.0.113.10`, which stands for the staging server. Use an address that the cloud browser can reach: private addresses such as `192.168.x.x` are not reachable from the internet.
 
 ## Benefits
 ---

@@ -85,9 +85,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 
 # Mantis Integration
 
-Mantis is a free and an open source bug tracker. Mantis supports multiple OS such as Windows, Linux, and macOS, from the server side. Along with platform compatibility, It also offers cross browser compatibility on Google Chrome, Mozilla Firefox, Opera, Safari and IE10+. Mantis is highly customizable, you can customize your issue fields, workflows and notifications. You can also declare access as per role based in your organization. All these features along with email notifications to keep you updated on everything regarding the project makes Mantis a great choice as a project management tool.
-
-<BrandName /> integration with Mantis helps you in filing issues to your project in Mantis directly from <BrandName /> platform. With one-click integration you can push annotated issues to the project of your choice, assign it to the required team mate, and attach necessary screenshots. You can do all that while in the middle of a test session in <BrandName /> platform. The fields populated by you when marking as bug through <BrandName /> are displayed as information on the Mantis for a testing instance.
+Connect MantisHub to <BrandName /> to file a Mantis issue from a test session, with the screenshot and the test environment attached. You need your Mantis site address and an API token.
 
 > Mantis Integration with <BrandName />, like all of the integrations to 3rd party applications, is available for freemium as well as premium plan.
 
@@ -106,7 +104,7 @@ Mantis is a free and an open source bug tracker. Mantis supports multiple OS suc
 <img loading="lazy" src={require('../assets/images/mantis-integration/mantis-integration-7.webp').default} alt="Mantis integration API" width="1365" height="649" className="doc_img"/>
 
 > **What is an API token?**
-When two different applications interact with each other, a server-to-server communication is established. API token is needed for authenticating user identity from one server to another, by fetching user-owned resources available on the server from where the communication is initiated. API token has been a necessity for maintaining security and data integrity of any application. They are just as vital to an end user as they are to an application. API tokens are relevant if an end user logs in an application through a 2-step verification process.
+It is a key you create in Mantis. <BrandName /> uses it to file issues for you, so keep it private.
 
 > **What is Mantis Site Address?**
 Your "Mantis Site Address" would be the URL for the instance of your project on Mantishub. The part highlighted with blue in the below image will be your Mantis Site Address.

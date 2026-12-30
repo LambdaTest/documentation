@@ -80,7 +80,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 
 # How to Test an Image Analyzer Agent With TestMu AI Agent Testing Platform
 
-The TestMu AI Agent Testing Platform tests an image agent by submitting prompts or images and scoring the returned output against the prompt and any criteria you define. Each image gets a Quality Score from 0 to 100, plus a breakdown of what matched and what did not. It covers image generation, content moderation, and photo validation.
+The TestMu AI Agent Testing Platform tests an image agent by scoring the images it made against the prompt and any criteria you define. Each image gets a Quality Score from 0 to 100, plus a breakdown of what matched and what did not. It covers image generation, content moderation, and photo validation.
 
 Image analyzer agents are available to every organization: **Create New Agent** offers them alongside chat, voice, and video agents.
 

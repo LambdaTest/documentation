@@ -141,7 +141,7 @@ With <BrandName />+Microsoft Teams App integration, you can now perform Real-tim
 
 <img loading="lazy" src={require('../assets/images/microsoft-team/Screenshot-9-1.webp').default} alt="microsoft team app" width="1366" height="724" className="doc_img"/>
 
-Step 5: A Real-time test card will be generated consisting of the test configuration details that you just selected. To launch the test, click on the ‘Run Session‘.
+**Step 5**: A Real-time test card will be generated consisting of the test configuration details that you just selected. To launch the test, click on the ‘Run Session‘.
 
 <img loading="lazy" src={require('../assets/images/microsoft-team/Screenshot-11.webp').default} alt="microsoft team app" width="1360" height="718" className="doc_img"/>
 

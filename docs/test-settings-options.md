@@ -87,28 +87,28 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Image Threshold (Selenium)",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n<\/TabItem>\n\n<TabItem value=\"cypress\" label=\"Cypress\" default>\n\n```json title=\"Add the following in your /project/lambdatest-config.json\"\n\"smart_ui\": {\n      \"project\": \"<Your Project Name>\" // Add your SmartUI Project Name here\n      \"options\": {\n        // highlight-next-line\n        \"largeImageThreshold\": 100 // The image threshold for comparison the min of 100 and max of 1200\n      }\n    }"
+        "text": "\n<\/TabItem>\n\n<TabItem value=\"cypress\" label=\"Cypress\" default>\n\n```json title=\"Add the following in your /project/lambdatest-config.json\"\n\"smart_ui\": {\n      \"project\": \"<Your Project Name>\", // Add your SmartUI Project Name here\n      \"options\": {\n        // highlight-next-line\n        \"largeImageThreshold\": 100 // The image threshold for comparison the min of 100 and max of 1200\n      }\n    }"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Error Identifier Types (Selenium)",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n<\/TabItem>\n\n<TabItem value=\"cypress\" label=\"Cypress\">\n\n```json title=\"Make changes in your /project/lambdatest-config.json\"\n\"smart_ui\": {\n      \"project\": \"<Your Project Name>\" // Add your SmartUI Project Name here\n      \"options\": {\n        // highlight-next-line\n        \"errorType\": \"movement\" // To set the error identifier\n      }\n    }\n"
+        "text": "\n<\/TabItem>\n\n<TabItem value=\"cypress\" label=\"Cypress\">\n\n```json title=\"Make changes in your /project/lambdatest-config.json\"\n\"smart_ui\": {\n      \"project\": \"<Your Project Name>\", // Add your SmartUI Project Name here\n      \"options\": {\n        // highlight-next-line\n        \"errorType\": \"movement\" // To set the error identifier\n      }\n    }\n"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Ignore - P2P False Positives (Selenium)",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n<\/TabItem>\n\n<TabItem value=\"cypress\" label=\"Cypress\">\n\n```json title=\"Make changes in your /project/lambdatest-config.json\"\n\"smart_ui\": {\n      \"project\": \"<Your Project Name>\" // Add your SmartUI Project Name here\n      \"options\": {\n        // highlight-next-line\n        \"ignore\": \"antialiasing\" // To set the ignore identifier\n      }\n    }\n"
+        "text": "\n<\/TabItem>\n\n<TabItem value=\"cypress\" label=\"Cypress\">\n\n```json title=\"Make changes in your /project/lambdatest-config.json\"\n\"smart_ui\": {\n      \"project\": \"<Your Project Name>\", // Add your SmartUI Project Name here\n      \"options\": {\n        // highlight-next-line\n        \"ignore\": \"antialiasing\" // To set the ignore identifier\n      }\n    }\n"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Transparency (Selenium)",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n<\/TabItem>\n\n<TabItem value=\"cypress\" label=\"Cypress\">\n\n```json title=\"Make changes in your /project/lambdatest-config.json\"\n\"smart_ui\": {\n      \"project\": \"<Your Project Name>\" // Add your SmartUI Project Name here\n      \"options\": {\n        // highlight-next-line\n        \"transparency\": 0.3 // minimum = 0 and maximum = 1 supports upto one decimal such as 0.1 to 0.9\n      }\n    }\n"
+        "text": "\n<\/TabItem>\n\n<TabItem value=\"cypress\" label=\"Cypress\">\n\n```json title=\"Make changes in your /project/lambdatest-config.json\"\n\"smart_ui\": {\n      \"project\": \"<Your Project Name>\", // Add your SmartUI Project Name here\n      \"options\": {\n        // highlight-next-line\n        \"transparency\": 0.3 // minimum = 0 and maximum = 1 supports upto one decimal such as 0.1 to 0.9\n      }\n    }\n"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -172,7 +172,7 @@ let capabilities = {
 
   /*  ....Your Selenium capabilities go here */
 
-  "smartUI.project": "<Your Project Name>" // Your SmartUI project name
+  "smartUI.project": "<Your Project Name>", // Your SmartUI project name
   "smartUI.options": {
     // highlight-next-line
     "largeImageThreshold": 100 // The image threshold for comparison the min of 100 and max of 1200
@@ -180,19 +180,23 @@ let capabilities = {
 };
 ```
 
+With Selenium 4, put `smartUI.project` and `smartUI.options` in an `LT:Options` object. The JavaScript client drops such names at the top level without an error. See [Selenium 4 capabilities](/support/docs/selenium-automation-capabilities/#selenium-4-capabilities-and-above).
+
 </TabItem>
 
 <TabItem value="cypress" label="Cypress" default>
 
 ```json title="Add the following in your /project/lambdatest-config.json"
 "smart_ui": {
-      "project": "<Your Project Name>" // Add your SmartUI Project Name here
+      "project": "<Your Project Name>", // Add your SmartUI Project Name here
       "options": {
         // highlight-next-line
         "largeImageThreshold": 100 // The image threshold for comparison the min of 100 and max of 1200
       }
     }
 ```
+
+The notes after `//` explain each value. Delete them before you use the file, because the CLI reads plain JSON.
 
 </TabItem>
 </Tabs>
@@ -223,7 +227,7 @@ let capabilities = {
 
   /*  ....Your Selenium capabilities go here */
 
-  "smartUI.project": "<Your Project Name>" // Your SmartUI project name
+  "smartUI.project": "<Your Project Name>", // Your SmartUI project name
   "smartUI.options": {
     // highlight-next-line
     "errorType": "movement" // To set the error identifier
@@ -237,7 +241,7 @@ let capabilities = {
 
 ```json title="Make changes in your /project/lambdatest-config.json"
 "smart_ui": {
-      "project": "<Your Project Name>" // Add your SmartUI Project Name here
+      "project": "<Your Project Name>", // Add your SmartUI Project Name here
       "options": {
         // highlight-next-line
         "errorType": "movement" // To set the error identifier
@@ -245,6 +249,8 @@ let capabilities = {
     }
 
 ```
+
+The notes after `//` explain each value. Delete them before you use the file, because the CLI reads plain JSON.
 
 </TabItem>
 </Tabs>
@@ -277,7 +283,7 @@ let capabilities = {
 
   /*  ....Your Selenium capabilities go here */
 
-  "smartUI.project": "<Your Project Name>" // Your SmartUI project name
+  "smartUI.project": "<Your Project Name>", // Your SmartUI project name
   "smartUI.options": {
     // highlight-next-line
     "ignore": "antialiasing" // To set the ignore identifier
@@ -291,7 +297,7 @@ let capabilities = {
 
 ```json title="Make changes in your /project/lambdatest-config.json"
 "smart_ui": {
-      "project": "<Your Project Name>" // Add your SmartUI Project Name here
+      "project": "<Your Project Name>", // Add your SmartUI Project Name here
       "options": {
         // highlight-next-line
         "ignore": "antialiasing" // To set the ignore identifier
@@ -299,6 +305,8 @@ let capabilities = {
     }
 
 ```
+
+The notes after `//` explain each value. Delete them before you use the file, because the CLI reads plain JSON.
 
 </TabItem>
 </Tabs>
@@ -324,7 +332,7 @@ let capabilities = {
 
   /*  ....Your Selenium capabilities go here */
 
-  "smartUI.project": "<Your Project Name>" // Your SmartUI project name
+  "smartUI.project": "<Your Project Name>", // Your SmartUI project name
   "smartUI.options": {
     // highlight-next-line
     "transparency": 0.3 // minimum = 0 and maximum = 1 supports upto one decimal such as 0.1 to 0.9
@@ -338,7 +346,7 @@ let capabilities = {
 
 ```json title="Make changes in your /project/lambdatest-config.json"
 "smart_ui": {
-      "project": "<Your Project Name>" // Add your SmartUI Project Name here
+      "project": "<Your Project Name>", // Add your SmartUI Project Name here
       "options": {
         // highlight-next-line
         "transparency": 0.3 // minimum = 0 and maximum = 1 supports upto one decimal such as 0.1 to 0.9
@@ -346,6 +354,8 @@ let capabilities = {
     }
 
 ```
+
+The notes after `//` explain each value. Delete them before you use the file, because the CLI reads plain JSON.
 
 </TabItem>
 </Tabs>

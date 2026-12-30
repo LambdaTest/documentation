@@ -89,7 +89,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Enable Auto Healing",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "const capability = {\n    \"browserName\": \"Chrome\",\n    \"LT:Options\": {\n        \"platformName\": \"Windows 10\",\n        # highlight-next-line\n        \"autoHeal\": true\n    }\n}"
+        "text": "const capability = {\n    \"browserName\": \"Chrome\",\n    \"LT:Options\": {\n        \"platformName\": \"Windows 10\",\n        // highlight-next-line\n        \"autoHeal\": true\n    }\n}"
       }
     ],
     "dateModified": "2026-09-09T19:10:37+05:30"
@@ -111,7 +111,7 @@ const capability = {
     "browserName": "Chrome",
     "LT:Options": {
         "platformName": "Windows 10",
-        # highlight-next-line
+        // highlight-next-line
         "autoHeal": true
     }
 }

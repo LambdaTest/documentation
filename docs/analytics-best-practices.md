@@ -77,7 +77,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 
 # Best Practices for <BrandName /> Insights
 
-Unlock the full potential of <BrandName /> Insights by following these best practices for dashboards, widgets, and insights modules. These guidelines are distilled from the current knowledge base and are designed to help you optimize your testing process, improve reporting, and drive actionable insights.
+Use these tips to set up dashboards and widgets in <BrandName /> Insights that answer one question each, load quickly and stay easy to share.
 
 ## 1. Dashboard and Widget Design
 

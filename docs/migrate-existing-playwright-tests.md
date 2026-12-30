@@ -82,7 +82,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Sample Playwright Script Running on a Local Machine",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "const { chromium } = require('playwright')\nconst { expect } = require('@playwright/test');\n\n(async () => {\n  const browser = await chromium.launch({\n    headless: false\n  });\n\n  const page = await browser.newPage()\n  await page.goto('https://www.bing.com')\n  const element = await page.$('[aria-label=\"Enter your search term\"]')\n  await element.click()\n  await element.type('LambdaTest')\n  await element.press('Enter')\n  const title = await page.title()\n\n  expect(title).toEqual('LambdaTest - Search')\n\n  await browser.close()\n})()"
+        "text": "const { chromium } = require('playwright')\nconst { expect } = require('@playwright/test');\n\n(async () => {\n  const browser = await chromium.launch({\n    headless: false\n  });\n\n  const page = await browser.newPage()\n  await page.goto('https://duckduckgo.com')\n  const element = await page.locator(\"[name=\\\"q\\\"]\")\n  await element.click()\n  await element.type('LambdaTest')\n  await element.press('Enter')\n  const title = await page.title()\n\n  expect(title).toEqual('LambdaTest at DuckDuckGo')\n\n  await browser.close()\n})()"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -118,14 +118,14 @@ const { expect } = require('@playwright/test');
   });
 
   const page = await browser.newPage()
-  await page.goto('https://www.bing.com')
-  const element = await page.$('[aria-label="Enter your search term"]')
+  await page.goto('https://duckduckgo.com')
+  const element = await page.locator("[name=\"q\"]")
   await element.click()
   await element.type('LambdaTest')
   await element.press('Enter')
   const title = await page.title()
 
-  expect(title).toEqual('LambdaTest - Search')
+  expect(title).toEqual('LambdaTest at DuckDuckGo')
 
   await browser.close()
 })()

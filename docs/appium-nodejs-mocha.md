@@ -91,42 +91,42 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Code sample 1",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n<\/TabItem>\n\n<TabItem value=\"android\" label=\"Android\" default>\n\n```javascript title=\"android_test.js\"\nconst { default: driver } = require(\"appium-android-driver/build/lib/driver\");\nconst { By } = require(\"selenium-webdriver\");\nconst { capabilities } = require(\"../conf/android.conf\");\n\nrequire(\"appium-android-driver\")\nvar assert= require(\"assert\"),\n  webdriver = require(\"selenium-webdriver\"),\n   conf_file= process.argv[3] || \"conf/Appp.conf.js\";\n \n\nvar caps = require(\"../\" + conf_file).capabilities;\n\nvar buildDriver = function(caps) {\n  return new webdriver.Builder()\n    .usingServer(\n      \"http://\" +\n      LT_USERNAME +\n      \":\" +\n      LT_ACCESS_KEY +\n      \"@mobile-hub.lambdatest.com/wd/hub\"\n    )\n    .withCapabilities(caps)\n    .build();\n};\n\n\ndescribe(\"Mocha Appium Test \" + caps.browserName, function() {\n  var driver;\n  this.timeout(0);\n\n\n    it ('Application is launched', function name(done) { \n        driver=buildDriver(caps);\n      \n        driver.findElement(By.id('com.lambdatest.proverbial:id/color')).click().then(function(){\n        console.log(\"Successfully clicked Color\");\n    });\n     driver.findElement(By.id('com.lambdatest.proverbial:id/Text')).click().then(function(){\n        console.log(\"Successfully clicked Text\");\n    });\n    driver.findElement(By.id('com.lambdatest.proverbial:id/notification')).click().then(function(){\n        console.log(\"Successfully clicked Notification\");\n    })\n    driver.findElement(By.id('com.lambdatest.proverbial:id/toast')).click().then(function(){\n        console.log(\"Successfully clicked Toast\");\n        driver.quit()\n    })\n});\n\n\n});"
+        "text": "const { default: driver } = require(\"appium-android-driver/build/lib/driver\");\nconst { By } = require(\"selenium-webdriver\");\nconst { capabilities } = require(\"../conf/android.conf\");\n\nrequire(\"appium-android-driver\")\nvar assert= require(\"assert\"),\n  webdriver = require(\"selenium-webdriver\"),\n   conf_file= process.argv[3] || \"conf/android.conf.js\";\n \n\nvar caps = require(\"../\" + conf_file).capabilities;\n\nvar buildDriver = function(caps) {\n  return new webdriver.Builder()\n    .usingServer(\n      \"https://\" +\n      process.env.LT_USERNAME +\n      \":\" +\n      process.env.LT_ACCESS_KEY +\n      \"@mobile-hub.lambdatest.com/wd/hub\"\n    )\n    .withCapabilities(caps)\n    .build();\n};\n\n\ndescribe(\"Mocha Appium Test \" + caps.browserName, function() {\n  var driver;\n  this.timeout(0);\n\n\n    it ('Application is launched', function name(done) { \n        driver=buildDriver(caps);\n      \n        driver.findElement(By.id('com.lambdatest.proverbial:id/color')).click().then(function(){\n        console.log(\"Successfully clicked Color\");\n    });\n     driver.findElement(By.id('com.lambdatest.proverbial:id/Text')).click().then(function(){\n        console.log(\"Successfully clicked Text\");\n    });\n    driver.findElement(By.id('com.lambdatest.proverbial:id/notification')).click().then(function(){\n        console.log(\"Successfully clicked Notification\");\n    })\n    driver.findElement(By.id('com.lambdatest.proverbial:id/toast')).click().then(function(){\n        console.log(\"Successfully clicked Toast\");\n        driver.quit()\n    })\n});\n\n\n});"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Step 5: Configure the Test Capabilities (Android)",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n\n:::tip\n- You must set **isRealMobile** capability to `False` in the config file to run on **Virtual Devices**\n:::\n\n<\/TabItem>\n<TabItem value=\"ios-config\" label=\"iOS\" default>\n\n```javascript title=\"ios.conf.js\"\nLT_USERNAME = process.env.LT_USERNAME || \"<your username>\";        //Enter your LambdaTest username here\nLT_ACCESS_KEY = process.env.LT_ACCESS_KEY || \"<your accessKey>\";    //Enter your LambdaTest accessKey here\n\nexports.capabilities = {\n  'build': 'Mocha-iOS-Sample', //Build name\n  'name': 'Mocha-iOS', // Test name\n  'platformName':'ios', // OS name\n  'deviceName': 'iPhone 12 Pro', // Device name\n  'platformVersion': '15', // OS version\n  'app' : 'lt://proverbial-ios',     // Add app (.ipa) url here\n  'isRealMobile' : true,\n  'visual': false,  // To take step by step screenshot\n  'network':false,  // To capture network Logs\n  'console':false, // To capture console logs.\n  'tunnel': false // If you want to run the localhost than change it to true\n  };"
+        "text": "LT_USERNAME = process.env.LT_USERNAME || \"<your username>\";        //Enter your LambdaTest username here\nLT_ACCESS_KEY = process.env.LT_ACCESS_KEY || \"<your accessKey>\";    //Enter your LambdaTest accessKey here\n\nexports.capabilities = {\n  'build': 'Mocha-iOS-Sample', //Build name\n  'name': 'Mocha-iOS', // Test name\n  'platformName':'ios', // OS name\n  'deviceName': 'iPhone 12 Pro', // Device name\n  'platformVersion': '15', // OS version\n  'app' : 'lt://proverbial-ios',     // Add app (.ipa) url here\n  'isRealMobile' : true,\n  'visual': false,  // To take step by step screenshot\n  'network':false,  // To capture network Logs\n  'console':false, // To capture console logs.\n  'tunnel': false // If you want to run the localhost than change it to true\n  };"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Step 6: Execute and Monitor your Tests",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "npm i\nnpm install\nnpm install selenium-webdriver\nnpm i appium-android-driver\nnpm i appium-base-driver\nnpm install --save"
+        "text": "\nnpm install"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Step 6: Execute and Monitor your Tests (Android)",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "npm run android    //to run single test\nnpm run parallel_android    //to run parallel tests"
+        "text": "npm run android             # run a single test\nnpm run parallel_android    # run tests in parallel"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Step 6: Execute and Monitor your Tests (iOS)",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "npm run ios    //to run single test\nnpm run parallel_ios    //to run parallel tests"
+        "text": "npm run ios             # run a single test\nnpm run parallel_ios    # run tests in parallel"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "The mocha-skill package includes",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "mocha-skill/\n\u251c\u2500\u2500 SKILL.md\n\u2514\u2500\u2500 reference/\n    \u251c\u2500\u2500 playbook.md\n    \u2514\u2500\u2500 advanced-patterns.md"
+        "text": "mocha-skill/\n├── SKILL.md\n└── reference/\n    ├── playbook.md\n    └── advanced-patterns.md"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -167,7 +167,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 3,
           "name": "Step 3: Upload your Application",
-          "text": "Upload your iOS application (.ipa file) or android application (.apk or .aab file) to the TestMu AI servers using our REST API. You need to provide your Username and AccessKey in the format Username:AccessKey in the cURL command for authentication. Make sure to add the path of the appFile in the cURL request. Below is an example cURL request to upload your app using our REST API: {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" -X POST \"https://manual-api.lambdatest.com/app/upload/realDevice\" -F \"appFile=@\"/Users/macuser/Downloads/proverbialandroid.apk\"\" -F \"name=\"proverbial_app\"\"} {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" -X POST \"https://manual-api.lambdatest.com/app/upload/realDevice\" -F \"url=:https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbialandroid.apk\" -F \"name=Proverbial_App\"} If you do not have any .apk or .ipa file, you can run your sample tests on TestMu AI by using our sample apps, :link: Android app or :link: iOS app. Response of above cURL will be a JSON object containing the APP_URL of the format - lt://APP123456789123456789 and will be used in the next step.",
+          "text": "Upload your iOS application (.ipa file) or android application (.apk or .aab file) to the TestMu AI servers using our REST API. You need to provide your Username and AccessKey in the format Username:AccessKey in the cURL command for authentication. Make sure to add the path of the appFile in the cURL request. Below is an example cURL request to upload your app using our REST API: {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" -X POST \"https://manual-api.lambdatest.com/app/upload/realDevice\" -F \"appFile=@/Users/macuser/Downloads/proverbialandroid.apk\" -F \"name=proverbial_app\"} {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" -X POST \"https://manual-api.lambdatest.com/app/upload/realDevice\" -F \"url=https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbialandroid.apk\" -F \"name=Proverbial_App\"} If you do not have any .apk or .ipa file, you can run your sample tests on TestMu AI by using our sample apps, :link: Android app or :link: iOS app. Response of above cURL will be a JSON object containing the APP_URL of the format - lt://APP123456789123456789 and will be used in the next step.",
           "url": "https://www.testmuai.com/support/docs/appium-nodejs-mocha/#step-3-upload-your-application"
         },
         {
@@ -196,14 +196,13 @@ import VerifiedTag from '@site/src/component/verifiedTag';
   ]) }}
 />
 
-In this documentation, you will learn how to configure and run your **Mocha** automation testing scripts with **Appium** on <BrandName />, set the desired capabilities for appium testing, and other advanced features of <BrandName />.
+Mocha users can run the sample suite on one device with `npm run android`. The steps below cover the packages to install, uploading the app, your credentials and the capabilities to set.
 
 ## Prerequisites
 
 - Your <BrandName /> [Username and Access key](https://www.testmuai.com/login/?redirectTo=https://accounts.lambdatest.com/security).
 - Install **npm** from the official [npm website](https://www.npmjs.com/).
-- Download and install **NodeJS** from official [NodeJS website](https://nodejs.org/en/). You should be having **NodeJS v6** or newer.
-- Make sure you are using the latest version of **JavaScript**.
+- Download and install **NodeJS** from official [NodeJS website](https://nodejs.org/en/). Use a current LTS version.
 
 ## Try our Sample Repository
 
@@ -230,14 +229,14 @@ export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
   </CodeBlock>
 </div>
 </TabItem>
-<TabItem value="powershell" label="Windows" default>
+<TabItem value="powershell" label="Windows (CMD)" default>
 
   <VerifiedTag value="Verified" />
 
   <div className="lambdatest__codeblock">
-    <CodeBlock className="language-powershell">
-  {`set LT_USERNAME="${ YOUR_LAMBDATEST_USERNAME()}"
-set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
+    <CodeBlock className="language-batch">
+  {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
+set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
   </CodeBlock>
 </div>
 </TabItem>
@@ -256,7 +255,7 @@ Make sure to add the path of the **appFile** in the cURL request. Below is an ex
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-bash">
-      {`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "appFile=@"/Users/macuser/Downloads/proverbial_android.apk"" -F "name="proverbial_app""`}
+      {`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "appFile=@/Users/macuser/Downloads/proverbial_android.apk" -F "name=proverbial_app"`}
     </CodeBlock>
   </div>
 </TabItem>
@@ -267,7 +266,7 @@ Make sure to add the path of the **appFile** in the cURL request. Below is an ex
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-bash">
-      {`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "url=:https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_android.apk" -F "name=Proverbial_App"`}
+      {`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "url=https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_android.apk" -F "name=Proverbial_App"`}
     </CodeBlock>
   </div>
 </TabItem>
@@ -308,10 +307,10 @@ var caps = require("../" + conf_file).capabilities;
 var buildDriver = function(caps) {
   return new webdriver.Builder()
     .usingServer(
-      "http://" +
-      LT_USERNAME +
+      "https://" +
+      process.env.LT_USERNAME +
       ":" +
-      LT_ACCESS_KEY +
+      process.env.LT_ACCESS_KEY +
       "@mobile-hub.lambdatest.com/wd/hub"
     )
     .withCapabilities(caps)
@@ -354,7 +353,7 @@ const { capabilities } = require("../conf/android.conf");
 require("appium-android-driver")
 var assert= require("assert"),
   webdriver = require("selenium-webdriver"),
-   conf_file= process.argv[3] || "conf/Appp.conf.js";
+   conf_file= process.argv[3] || "conf/android.conf.js";
  
 
 var caps = require("../" + conf_file).capabilities;
@@ -362,10 +361,10 @@ var caps = require("../" + conf_file).capabilities;
 var buildDriver = function(caps) {
   return new webdriver.Builder()
     .usingServer(
-      "http://" +
-      LT_USERNAME +
+      "https://" +
+      process.env.LT_USERNAME +
       ":" +
-      LT_ACCESS_KEY +
+      process.env.LT_ACCESS_KEY +
       "@mobile-hub.lambdatest.com/wd/hub"
     )
     .withCapabilities(caps)
@@ -405,7 +404,7 @@ describe("Mocha Appium Test " + caps.browserName, function() {
 </Tabs>
 
 :::tip
-- You must set **isRealMobile** capability to `False` in the config file to run on **Virtual Devices**
+- To run on **Virtual Devices**, set the **isRealMobile** capability to `false`
 :::
 
 ### Step 5: Configure the Test Capabilities
@@ -441,7 +440,7 @@ exports.capabilities = {
 
 
 :::tip
-- You must set **isRealMobile** capability to `False` in the config file to run on **Virtual Devices**
+- To run on **Virtual Devices**, set the **isRealMobile** capability to `false`
 :::
 
 </TabItem>
@@ -472,8 +471,8 @@ exports.capabilities = {
 
 :::note
 
-- You must add the generated **APP_URL** to the `app` capability in the config file.
-- You must set **isRealMobile** capability to `False` in the config file to run on **Virtual Devices**
+- Put the generated **APP_URL** in the `app` capability.
+- To run on **Virtual Devices**, set the **isRealMobile** capability to `false`
 - You can generate capabilities for your test requirements with the help of our inbuilt [**Capabilities Generator tool**](https://www.testmuai.com/capabilities-generator/).For more details, please refer to our guide on [**Desired Capabilities in Appium**](/support/docs/desired-capabilities-in-appium/).
 
 :::
@@ -486,13 +485,13 @@ exports.capabilities = {
 <VerifiedTag value="Verified" />
 
 ```bash
-npm i
+
 npm install
-npm install selenium-webdriver
-npm i appium-android-driver
-npm i appium-base-driver
-npm install --save
+
 ```
+
+The sample pins `selenium-webdriver` 3.6. Keep that version: `selenium-webdriver` 4 drops capability names that have no prefix, such as `deviceName` and `app`, without a message.
+
 - The tests can be executed in the terminal using the following command:
 
 <VerifiedTag value="Verified" />
@@ -501,8 +500,8 @@ npm install --save
 <TabItem value="android-exec" label="Android" default>
 
 ```js
-npm run android    //to run single test
-npm run parallel_android    //to run parallel tests
+npm run android             # run a single test
+npm run parallel_android    # run tests in parallel
 ```
 
 </TabItem>
@@ -510,8 +509,8 @@ npm run parallel_android    //to run parallel tests
 <TabItem value="ios-exec" label="iOS" default>
 
 ```js
-npm run ios    //to run single test
-npm run parallel_ios    //to run parallel tests
+npm run ios             # run a single test
+npm run parallel_ios    # run tests in parallel
 ```
 
 </TabItem>

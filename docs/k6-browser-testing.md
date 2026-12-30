@@ -85,14 +85,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Set credentials on Windows",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "set LT_USERNAME = \"YOUR_LAMBDATEST_USERNAME\"\nset LT_ACCESS_KEY = \"YOUR_LAMBDATEST_ACCESS_KEY\""
+        "text": "set LT_USERNAME=YOUR_LAMBDATEST_USERNAME\nset LT_ACCESS_KEY=YOUR_LAMBDATEST_ACCESS_KEY"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Set credentials on macOS/Linux",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "export LT_USERNAME = \"YOUR_LAMBDATEST_USERNAME\"\nexport LT_ACCESS_KEY = \"YOUR_LAMBDATEST_ACCESS_KEY\""
+        "text": "export LT_USERNAME=\"YOUR_LAMBDATEST_USERNAME\"\nexport LT_ACCESS_KEY=\"YOUR_LAMBDATEST_ACCESS_KEY\""
       },
       {
         "@type": "SoftwareSourceCode",
@@ -124,7 +124,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 # Getting Started With k6 Browser Testing
 
 * * *
-The [k6 Browser module](https://github.com/grafana/xk6-browser) brings browser automation and End-to-End (E2E) testing to k6 while supporting core k6 features. The Browser module introduces browser-level APIs that enable seamless interaction with browsers and facilitate the collection of frontend performance metrics as an integral part of your k6 tests. 
+You can run a k6 script that opens real pages, using the [k6 Browser module](https://github.com/grafana/xk6-browser), on <BrandName /> cloud browsers. Point the script at the <BrandName /> endpoint and set the browser in the capabilities.
 
 k6 browser module aims to provide rough compatibility with the Playwright API, so you don’t need to learn a completely new API.
 
@@ -158,8 +158,8 @@ k6 browser module aims to provide rough compatibility with the Playwright API, s
 <VerifiedTag value="Verified" />
 
 ```js
-set LT_USERNAME = "YOUR_LAMBDATEST_USERNAME"
-set LT_ACCESS_KEY = "YOUR_LAMBDATEST_ACCESS_KEY"
+set LT_USERNAME=YOUR_LAMBDATEST_USERNAME
+set LT_ACCESS_KEY=YOUR_LAMBDATEST_ACCESS_KEY
 ```
 
 **macOS/Linux**
@@ -167,8 +167,8 @@ set LT_ACCESS_KEY = "YOUR_LAMBDATEST_ACCESS_KEY"
 <VerifiedTag value="Verified" />
 
 ```js
-export LT_USERNAME = "YOUR_LAMBDATEST_USERNAME"
-export LT_ACCESS_KEY = "YOUR_LAMBDATEST_ACCESS_KEY"
+export LT_USERNAME="YOUR_LAMBDATEST_USERNAME"
+export LT_ACCESS_KEY="YOUR_LAMBDATEST_ACCESS_KEY"
 ```
 
 ## Run Your First k6 Test
@@ -187,13 +187,13 @@ git clone https://github.com/LambdaTest/k6-browser-tests-sample.git
 cd k6-browser-tests-sample
 ```
 
-2. Ensure you have K6 installed.
+2. Ensure you have k6 v0.44 or v0.45 installed. The sample imports `chromium` from `k6/experimental/browser`, and k6 v0.46 removed that import. Download these versions from the [k6 releases page](https://github.com/grafana/k6/releases).
 
 3. Configure your <BrandName /> authentication credentials.
 
 Once you are done with the above-mentioned steps, you can initiate your first k6 test on <BrandName />.
 
-> **Test Scenario**: The below test script runs on Chrome browser on macOS Ventura. It visits the DuckDuckGo search engine and searches for Playwright.
+> **Test Scenario**: The below test script runs on Chrome browser on macOS Ventura. It visits the DuckDuckGo search engine and searches for K6.
 
 <VerifiedTag value="Verified" />
 
@@ -252,7 +252,7 @@ export default async function() {
 };
 ```
 
-4. Pass the below command to run the test.
+4. Run the test with this command.
 
 <VerifiedTag value="Verified" />
 

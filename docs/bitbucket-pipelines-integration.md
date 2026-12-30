@@ -80,14 +80,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Prerequisites",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "     $ export LT_USERNAME= {YOUR_LAMBDATEST_USERNAME}\n     $ export LT_ACCESS_KEY= {YOUR_LAMBDATEST_ACCESS_KEY}"
+        "text": "     export LT_USERNAME=\"YOUR_LAMBDATEST_USERNAME\"\n     export LT_ACCESS_KEY=\"YOUR_LAMBDATEST_ACCESS_KEY\""
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Prerequisites",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "    $ set LT_USERNAME= {YOUR_LAMBDATEST_USERNAME}\n    $ set LT_ACCESS_KEY= {YOUR_LAMBDATEST_ACCESS_KEY}"
+        "text": "    set LT_USERNAME=YOUR_LAMBDATEST_USERNAME\n    set LT_ACCESS_KEY=YOUR_LAMBDATEST_ACCESS_KEY"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -135,8 +135,8 @@ Be aware of your <BrandName /> authentication credentials i.e. your <BrandName /
     <VerifiedTag value="Verified" />
 
     ``` 
-     $ export LT_USERNAME= {YOUR_LAMBDATEST_USERNAME}
-     $ export LT_ACCESS_KEY= {YOUR_LAMBDATEST_ACCESS_KEY}
+     export LT_USERNAME="YOUR_LAMBDATEST_USERNAME"
+     export LT_ACCESS_KEY="YOUR_LAMBDATEST_ACCESS_KEY"
      ```
 
   - For Windows:
@@ -144,8 +144,8 @@ Be aware of your <BrandName /> authentication credentials i.e. your <BrandName /
     <VerifiedTag value="Verified" />
 
     ```
-    $ set LT_USERNAME= {YOUR_LAMBDATEST_USERNAME}
-    $ set LT_ACCESS_KEY= {YOUR_LAMBDATEST_ACCESS_KEY}
+    set LT_USERNAME=YOUR_LAMBDATEST_USERNAME
+    set LT_ACCESS_KEY=YOUR_LAMBDATEST_ACCESS_KEY
     ```   
 
 ## Integrating <BrandName /> With Bitbucket Pipelines
@@ -176,7 +176,7 @@ pipelines:
           - npm install
           - npm run single
 ```
-**Step 3:** Now, you need to add <BrandName /> environment variables into your Bitbucket pipelines. These environment variables will help to authenticate your test before they are executed on <BrandName /> Selenium Grid. Go to **Settings** --> **General** --> **Username aliases** --> **Repository variables**.
+**Step 3:** Now, you need to add <BrandName /> environment variables into your Bitbucket pipelines. These environment variables will help to authenticate your test before they are executed on <BrandName /> Selenium Grid. Go to **Repository settings** > **Pipelines** > **Repository variables**.
 
 <img loading="lazy" src={require('../assets/images/bigbucket-pipeline/2.webp').default} alt="Bitbucket Pipelines" width="1286" height="615" className="doc_img"/>
 

@@ -95,21 +95,17 @@ GoCD offers a free and open-source platform to help you configure robust CI/CD p
 
     * **For Linux/Mac:**
 
-    ---
-    $ export LT_USERNAME= `{YOUR_LAMBDATEST_USERNAME}`
-    
-    $ export LT_ACCESS_KEY= `{YOUR_LAMBDATEST_ACCESS_KEY}`
-
-    ---
+    ```bash
+    export LT_USERNAME="YOUR_LAMBDATEST_USERNAME"
+    export LT_ACCESS_KEY="YOUR_LAMBDATEST_ACCESS_KEY"
+    ```
 
     * **For Windows:**
 
-    ---
-    $ set LT_USERNAME= `{YOUR_LAMBDATEST_USERNAME}`
-    
-    $ set LT_ACCESS_KEY= `{YOUR_LAMBDATEST_ACCESS_KEY}`
-
-    ---
+    ```batch
+    set LT_USERNAME=YOUR_LAMBDATEST_USERNAME
+    set LT_ACCESS_KEY=YOUR_LAMBDATEST_ACCESS_KEY
+    ```
 
 3. Make sure to install GoCD in your system.
 

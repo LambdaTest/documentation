@@ -116,7 +116,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
     }
   ]) }}
 />
-A JUnit XML report is an XML-based test result file format used to represent the results of test executions, particularly unit tests. The XML report provides detailed information about the tests run, including which tests passed, failed, were skipped, and any associated error messages.
+To get one JUnit XML report for a whole HyperExecute job, set `report: true` and add a `partialReports` block to your YAML. HyperExecute merges the reports from every machine, and you download the result from the dashboard.
 
 ## Steps to Generate Consolidated JUnit XML Report
 Follow these steps to generate a consolidated JUnit XML report:

@@ -304,7 +304,7 @@ appium_driver = appium_webdriver.Remote(
 ```
 
 
-Every key in `lt_options` is required for this session to start and connect through the tunnel. The table below explains what each one controls and why it matters for an AltTester run.
+The table below says which keys are required for the session to start and connect through the tunnel. It explains what each one controls and why it matters for an AltTester run.
 
 | Key | Required | What it does |
 |---|---|---|
@@ -398,7 +398,7 @@ Open a session to see its annotated steps, status, and logs.
 
 ***
 
-The suite runs on **Pixel 8 (Android 14)** by default. To target a different device or switch to iOS, edit the `lt_options` block in `tests/conftest.py`. The commented iOS lines show the keys to change.
+By default the suite runs on any available Pixel phone with Android 14. To target a different device or switch to iOS, edit the `lt_options` block in `tests/conftest.py`. The commented iOS lines show the keys to change.
 
 <VerifiedTag value="Verified" />
 

@@ -98,7 +98,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Project Settings",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "set PROJECT_TOKEN='project#token'"
+        "text": "set PROJECT_TOKEN=project#token"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -118,7 +118,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
     "dateModified": "2026-11-25T15:30:00+05:30"
   }) }}
 />
-This guide provides detailed information on how to navigate and configure the various options available in SmartUI's Project Settings. SmartUI offers a wide array of settings to customize your project, manage approvals, configure comparison parameters, and more. Before delving into the Project Settings, ensure you meet the following prerequisites:
+Use Project Settings to rename a SmartUI project, manage approvers and tags, set how screenshots are compared, and copy the project token. To open the page you need the following:
 
 ## Prerequisites for Accessing Project Settings in SmartUI
 
@@ -162,7 +162,7 @@ export PROJECT_TOKEN='project#token'
 <TabItem value='windows-cmd' label='Windows - CMD'>
 
 ```bash
-set PROJECT_TOKEN='project#token'
+set PROJECT_TOKEN=project#token
 ```
 
 </TabItem>
@@ -296,8 +296,8 @@ Configure pixel-to-pixel acceptance percentage for auto-approval.
 - **Reject**: Percentage threshold for auto-rejection (0-100)
 
 **Example:**
-- Accept: `0%` - No auto-approval
-- Reject: `100%` - Auto-reject all differences
+- Accept: `0%` - Only screenshots with no difference are approved automatically
+- Reject: `100%` - Only a complete mismatch is rejected automatically
 
 **Use Case**: Automatically approve screenshots with differences below the acceptance threshold, reducing manual review time.
 
