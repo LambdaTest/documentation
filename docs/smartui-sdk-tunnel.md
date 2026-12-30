@@ -183,6 +183,8 @@ For manual tunnel setup, add the following configuration:
 }
 ```
 
+The notes after `//` explain each value. Delete them before you use the file, because the CLI reads plain JSON.
+
 :::note
 Configuration values take precedence over environment variables when both are present.
 :::
@@ -235,6 +237,8 @@ The tunnel configuration automatically uses the following environment variables 
 }
 ```
 
+The notes after `//` explain each value. Delete them before you use the file, because the CLI reads plain JSON.
+
 ### Manual Tunnel Setup
 
 <VerifiedTag value="Verified" />
@@ -253,6 +257,8 @@ The tunnel configuration automatically uses the following environment variables 
   }
 }
 ```
+
+The notes after `//` explain each value. Delete them before you use the file, because the CLI reads plain JSON.
 
 ## Best Practices
 

@@ -86,14 +86,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Cypress Versions Supported By TestMu AI (Cypress v10)",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "// lambdatest-config.json\n\n\"run_settings\":{\n   \"cypress_config_file\":\"cypress.config.js\",\n   \"reporter_config_file\":\"base_reporter_config.json\",\n   \"build_name\":\"build-name\",\n   \"parallels\":1,\n   \"specs\":\"./*.cy.js\",\n   \"ignore_files\":\"\",\n   \"network\":false,\n   \"headless\":false,\n   \"npm_dependencies\":{\n      \"cypress\":\"10.0.0\"\n   }\n},\n"
+        "text": "\"run_settings\":{\n   \"cypress_config_file\":\"cypress.config.js\",\n   \"reporter_config_file\":\"base_reporter_config.json\",\n   \"build_name\":\"build-name\",\n   \"parallels\":1,\n   \"specs\":\"./*.cy.js\",\n   \"ignore_files\":\"\",\n   \"network\":false,\n   \"headless\":false,\n   \"npm_dependencies\":{\n      \"cypress\":\"10.0.0\"\n   }\n},"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Cypress Versions Supported By TestMu AI (Cypress v9)",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "// lambdatest-config.json\n\n\"run_settings\":{\n   \"cypress_config_file\": \"cypress.json\",\n     \"reporter_config_file\": \"base_reporter_config.json\",\n     \"build_name\": \"build-name\",\n     \"parallels\": 1,\n     \"specs\": \"./*.spec.js\",\n     \"ignore_files\": \"\",\n     \"network\": false,\n     \"headless\": false,\n     \"npm_dependencies\": {\n        \"cypress\": \"9.0.0\"\n}\n"
+        "text": "\"run_settings\":{\n   \"cypress_config_file\": \"cypress.json\",\n     \"reporter_config_file\": \"base_reporter_config.json\",\n     \"build_name\": \"build-name\",\n     \"parallels\": 1,\n     \"specs\": \"./*.spec.js\",\n     \"ignore_files\": \"\",\n     \"network\": false,\n     \"headless\": false,\n     \"npm_dependencies\": {\n        \"cypress\": \"9.0.0\"\n     }\n},"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -107,14 +107,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Set the version using npm_dependencies",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JSON",
-        "text": "\"run_settings\": {\n    \"cypress_config_file\": \"cypress.json\",\n    \"build_name\": \"Cypress v9 Demo\",\n    \"parallels\": 2,\n    \"specs\": \"./cypress/integration/examples/actions.spec.js\",\n    \"downloads\": \"./cypress/results/\",\n    \"ignore_files\": \"\",\n    \"network\": false,\n    \"headless\": false,\n    \"reporter_config_file\": \"\",\n    \"npm_dependencies\": {\n      \"cypress\": \"9.7.0\"\n    },\n}"
+        "text": "\"run_settings\": {\n    \"cypress_config_file\": \"cypress.json\",\n    \"build_name\": \"Cypress v9 Demo\",\n    \"parallels\": 2,\n    \"specs\": \"./cypress/integration/examples/actions.spec.js\",\n    \"downloads\": \"./cypress/results/\",\n    \"ignore_files\": \"\",\n    \"network\": false,\n    \"headless\": false,\n    \"reporter_config_file\": \"\",\n    \"npm_dependencies\": {\n      \"cypress\": \"9.7.0\"\n    }\n}"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Set the version using cypress_version",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JSON",
-        "text": "\"run_settings\": {\n    \"cypress_config_file\": \"cypress.json\",\n    \"build_name\": \"Cypress v9 Demo\",\n    \"parallels\": 2,\n    \"specs\": \"./cypress/integration/examples/actions.spec.js\",\n    \"downloads\": \"./cypress/results/\",\n    \"ignore_files\": \"\",\n    \"network\": false,\n    \"headless\": false,\n    \"reporter_config_file\": \"\",\n    \"npm_dependencies\": {\n      \"typescript\": \"3.7.4\"\n    }\n    \"cypress_version\": \"9.7.0\"\n}"
+        "text": "\"run_settings\": {\n    \"cypress_config_file\": \"cypress.json\",\n    \"build_name\": \"Cypress v9 Demo\",\n    \"parallels\": 2,\n    \"specs\": \"./cypress/integration/examples/actions.spec.js\",\n    \"downloads\": \"./cypress/results/\",\n    \"ignore_files\": \"\",\n    \"network\": false,\n    \"headless\": false,\n    \"reporter_config_file\": \"\",\n    \"npm_dependencies\": {\n      \"typescript\": \"3.7.4\"\n    },\n    \"cypress_version\": \"9.7.0\"\n}"
       }
     ],
     "dateModified": "2026-09-27T00:00:00+05:30"

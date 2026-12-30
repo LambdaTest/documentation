@@ -93,7 +93,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Code sample 1",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\nThis will only be used for filtering tests using xctestplan. You can use the following capability in xcui/build api:\n`\"xctestplan\" : \"lt://APP1234567891234567890\"` and use the following curl to upload xctestplan file.\n\n```bash \ncurl --location --request POST 'https://manual-api.lambdatest.com/app/xctestplan' \\\n--header 'Cookie: cf_use_ob=0' \\\n--header 'Authorization: Basic <Enter_Basic_Auth>' \\\n--form 'appFile=@\"/path/to/file\"' \\\n--form 'type=\"xctestplan\"'"
+        "text": "\nThis will only be used for filtering tests using xctestplan. You can use the following capability in xcui/build api:\n`\"xctestplan\" : \"lt://APP1234567891234567890\"` and use the following curl to upload xctestplan file.\n\n```bash \ncurl --location --request POST 'https://manual-api.lambdatest.com/app/xctestplan' \\\n--header 'Authorization: Basic <Enter_Basic_Auth>' \\\n--form 'appFile=@\"/path/to/file\"' \\\n--form 'type=\"xctestplan\"'"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -107,7 +107,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Windows",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "curl --location --request POST \"https://mobile-api.lambdatest.com/framework/v1/xcui/build\" \\\n--header \"Authorization: Basic BASIC_AUTH_TOKEN\" \\\n--header \"Content-Type: application/json\" \\\n--data-raw \"{\n  \"app\" : \"lt://APP_ID\",\n  \"testSuite\": \"lt://TEST_SUITE_ID\",\n  \"xctestplan\" : \"lt://YOUR_XC_TEST_PLAN_ID\", #only when you want to use XCTestPlan\n  \"device\" :  [\"iPhone 11-14\"],\n  \"video\" : true,\n  \"queueTimeout\": 10800,\n  \"idleTimeout\": 150,\n  \"devicelog\": true,\n  \"network\": false,\n  \"build\" : \"Proverbial-XCUITest\"\n}\""
+        "text": "curl --location --request POST \"https://mobile-api.lambdatest.com/framework/v1/xcui/build\" ^\n--header \"Authorization: Basic BASIC_AUTH_TOKEN\" ^\n--header \"Content-Type: application/json\" ^\n--data \"{\\\"app\\\":\\\"lt://APP_ID\\\",\\\"testSuite\\\":\\\"lt://TEST_SUITE_ID\\\",\\\"xctestplan\\\":\\\"lt://YOUR_XC_TEST_PLAN_ID\\\",\\\"device\\\":[\\\"iPhone 11-14\\\"],\\\"video\\\":true,\\\"queueTimeout\\\":10800,\\\"idleTimeout\\\":150,\\\"devicelog\\\":true,\\\"network\\\":false,\\\"build\\\":\\\"Proverbial-XCUITest\\\"}\""
       }
     ],
     "dateModified": "2026-09-09T19:10:37+05:30"
@@ -132,9 +132,9 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         {
           "@type": "HowToStep",
           "position": 2,
-          "name": "Step 2: Upload Your Test Suite and XCTestRun File",
+          "name": "Step 2: Upload Your Test Suite and XCTestPlan File",
           "text": "Upload your iOS test suite (.ipa) file to TestMu AI servers using our REST API. The following sample cURL command shows how to upload a test suite: {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESS_KEY()}\" --location --request POST 'https://manual-api.lambdatest.com/app/uploadFramework' --form 'appFile=@\"\"' --form 'type=\"xcuit-ios\"'} {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESS_KEY()}\" --location --request POST \"https://manual-api.lambdatest.com/app/uploadFramework\" --form \"appFile=@\" --form \"type=\\\"xcuit-ios\\\"\"} Provide the path of your iOS test suite in the above URL in place of `` Response of above cURL will be a JSON object containing the App URL of the format - lt://APP123456789123456789 and will be used in the last step. This is a sample xctestplan file which is compatible with our sample application provided above. This will only be used for filtering tests using xctestplan. You can use the following capability in xcui/build api: \"xctestplan\" : \"lt://APP1234567891234567890\" and use the following curl to upload xctestplan file.",
-          "url": "https://www.testmuai.com/support/docs/xctestplan/#step-2-upload-your-test-suite-and-xctestrun-file"
+          "url": "https://www.testmuai.com/support/docs/xctestplan/#step-2-upload-your-test-suite-and-xctestplan-file"
         },
         {
           "@type": "HowToStep",
@@ -291,7 +291,6 @@ This will only be used for filtering tests using xctestplan. You can use the fol
 
 ```bash 
 curl --location --request POST 'https://manual-api.lambdatest.com/app/xctestplan' \
-
 --header 'Authorization: Basic <Enter_Basic_Auth>' \
 --form 'appFile=@"/path/to/file"' \
 --form 'type="xctestplan"'

@@ -259,7 +259,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       },
       {
         "@type": "SoftwareSourceCode",
-        "name": "Clear Maven cache",
+        "name": "Download the dependencies again",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
         "text": "   mvn -U clean compile"
@@ -331,7 +331,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
   ]) }}
 />
 
-To add visual checks to a Selenium Java suite, add the SmartUI dependency to `pom.xml`, take a snapshot in your test, and run Maven through the CLI: `npx smartui --config .smartui.json exec -- mvn test`. SmartUI then renders that page in each browser and viewport from your config file and compares it with the baseline.
+To add visual checks to a Selenium Java suite, add the SmartUI dependency to `pom.xml`, take a snapshot in your test, and run Maven through the CLI: `npx smartui --config .smartui.json exec -- mvn test -D suite="sdk-cloud.xml"`. SmartUI then renders that page in each browser and viewport from your config file and compares it with the baseline.
 
 ## Prerequisites
 
@@ -719,7 +719,7 @@ HashMap<String, Object> options = new HashMap<>();
 HashMap<String, String> locator = new HashMap<>();
 options.put("element", locator);
 locator.put("xpath", "Required Xpath");
-
+driver.get("Required URL");
 SmartUISnapshot.smartuiSnapshot(driver, "Screenshot Name", options);
 ```
 
@@ -744,7 +744,6 @@ driver.get("Required URL");
 WebElement element = driver.findElement(By.id("Required ID")); // locate using any strategy
 HashMap<String, Object> options = new HashMap<>();
 options.put("element", element);
-driver.get("Required URL");
 SmartUISnapshot.smartuiSnapshot(driver, "Screenshot Name", options);
 ```
 </TabItem>

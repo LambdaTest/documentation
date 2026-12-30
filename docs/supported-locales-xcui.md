@@ -93,7 +93,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
   }) }}
 />
 
-Supported locales on TestMu AI define the language and region codes you can set through Appium's language and locale capabilities to test localized strings in iOS apps, letting you validate translations, formats, and region-specific behavior across many languages on devices.
+Supported locales on TestMu AI define the language and region codes you can set through the `language` and `locale` parameters of the XCUITest build request to test localized strings in iOS apps, letting you validate translations, formats, and region-specific behavior across many languages on devices.
 
 Use the given below list of supported locale and language codes for app testing.
 
@@ -101,7 +101,7 @@ Use the given below list of supported locale and language codes for app testing.
 
 To test localised strings in your iOS app, set the `language` parameter in the XCUI build request to one of these codes. 
 :::info
-Language to be passed in the capability - language:'fr' where fr is language code for french
+Language to be passed in the build request - language:'fr' where fr is language code for french
 :::
 
 ### iOS Language and Language Codes
@@ -141,7 +141,7 @@ Language to be passed in the capability - language:'fr' where fr is language cod
 Set the `locale` parameter in the XCUI build request to an appropriate country code to display or format data such as dates, times, decimal separators, and calendars in accordance with the specified country's regional conventions.
 
 :::info
-Locale to be passed in the capability - locale: 'fr_FR' where fr is language code for french and FR is the locale code for France
+Locale to be passed in the build request - locale: 'fr_FR' where fr is language code for french and FR is the locale code for France
 :::
 
 ### iOS Locale and Locale Codes
@@ -249,6 +249,6 @@ curl --location --request POST 'https://mobile-api.lambdatest.com/framework/v1/x
     app.launch() 
 ```
 -	The language and locale settings are applied at the app level.
--	To ensure your application under test displays the correct localized strings, dates, times, and calendar formats, include both language and locale in your desired capabilities.
+-	To ensure your application under test displays the correct localized strings, dates, times, and calendar formats, include both `language` and `locale` in your build request.
 - For XCUI sharding tests, you have to mention this in the  `.yaml` file.
 :::

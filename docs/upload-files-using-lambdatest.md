@@ -532,7 +532,7 @@ Use the lambda-file hooks in Python to verify and download files from the test V
 
 <VerifiedTag value="Verified" />
 
-This sample passes `desired_capabilities`, which needs Selenium 4.9 or older: `pip install "selenium<4.10"`.
+This sample passes `desired_capabilities`, which needs Selenium 3: `pip install "selenium==3.141.0"`.
 
 ```python
 import unittest
