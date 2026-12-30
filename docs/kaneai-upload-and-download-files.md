@@ -162,7 +162,7 @@ This guide provides a step-by-step process for uploading and downloading files w
 - Under **Browser test**, select **Desktop**.
 - Select **Author Test**.
 
-<img loading="lazy" src={require('../assets/images/test-manager/ai-test-factory/quick.jpg').default} alt="Quick author below the KaneAI Agent prompt" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/test-manager/test-factory/quick-author.webp').default} alt="Quick author below the KaneAI Agent prompt" className="doc_img"/>
 
 ### Step 2: Navigate to the Upload Section
 - Within the test session, navigate to the specific webpage where file uploads are required.

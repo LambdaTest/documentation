@@ -178,7 +178,7 @@ Two things to know about bulk operations:
 
 Archived test cases appear in exactly one place: the **Archived** section in the left panel of **Test cases**, alongside your repository. Expand it to see **All Archived Test Cases**, plus a folder tree with its own counts.
 
-<img loading="lazy" src={require('../assets/images/test-manager/test-factory/tm-archived.jpg').default} alt="Expand arrow next to Archived at the bottom of the repository panel" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/test-manager/test-factory/archived-repository.webp').default} alt="Expand arrow next to Archived at the bottom of the repository panel" className="doc_img"/>
 
 The Archived view works the same way as the repository list. You can search within it by test case ID or title, and the **Sort**, **Status**, **Tags**, and **More** filters all behave as they do for active test cases. The difference is that everything here is read-only.
 
