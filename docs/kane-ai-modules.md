@@ -145,7 +145,9 @@ Modules support **variables**, **parameters**, and **secrets**, so you can pass 
 
 ## Module Listing Page
 
-In the AI Test Factory sidebar, select **Library**. Under **Steps**, select **Modules**. From here you can:
+Select **Modules** in the AI Test Factory sidebar. This change is rolling out. If you don't see **Modules** in the sidebar yet, open **Library** and select **Modules** under **Steps**.
+
+On the module listing page, you can:
 
 - Browse existing modules and see how many test cases each module is linked to
 - Click on any module to view its details, version history, and linked test cases
@@ -317,7 +319,7 @@ Modules authored in a KaneAI session also show an **Author Module to Update Test
 
 You can delete modules that are no longer needed from the module listing page.
 
-1. In **Library**, select **Modules**.
+1. Open the [module listing page](#module-listing-page).
 2. Locate the module you want to delete.
 3. Click the meatball menu (**...**) icon on the module card.
 4. Select **Delete**.
