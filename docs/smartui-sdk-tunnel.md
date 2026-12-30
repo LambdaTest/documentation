@@ -84,35 +84,35 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "For automatic tunnel setup, add the following configuration to your .smartui.json file",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JSON",
-        "text": "{\n  \"tunnel\": {\n    \"type\": \"auto\",\n    \"user\": \"<lambdatest-user>\",  // Optional: Overrides LT_USERNAME if present in env\n    \"key\": \"<lambdatest-accesskey>\",  // Optional: Overrides LT_ACCESS_KEY if present in env\n    \"port\": \"<port>\",  // Optional: Default port if not specified\n    \"proxyHost\": \"127.0.0.1\",  // Optional\n    \"proxyPort\": \"8000\",  // Optional\n    \"proxyUser\": \"user\",  // Optional: Proxy authentication\n    \"proxyPass\": \"password\",  // Optional: Proxy authentication\n    \"dir\": \"<path-to-local-folder>\",  // Optional: Directory to test\n    \"v\": true,  // Optional: Enable verbose logging\n    \"logFile\": \"/path/to/logs.txt\"  // Optional: Custom log file location\n  }\n}"
+        "text": "{\n  \"tunnel\": {\n    \"type\": \"auto\",\n    \"user\": \"<lambdatest-user>\",  // Optional: Overrides LT_USERNAME if present in env\n    \"key\": \"<lambdatest-accesskey>\",  // Optional: Overrides LT_ACCESS_KEY if present in env\n    \"port\": \"<port>\",  // Optional: Default port if not specified\n    \"proxyHost\": \"127.0.0.1\",  // Optional\n    \"proxyPort\": 8000,  // Optional\n    \"proxyUser\": \"user\",  // Optional: Proxy authentication\n    \"proxyPass\": \"password\",  // Optional: Proxy authentication\n    \"dir\": \"<path-to-local-folder>\",  // Optional: Directory to test\n    \"v\": true,  // Optional: Enable verbose logging\n    \"logFile\": \"/path/to/logs.txt\"  // Optional: Custom log file location\n  }\n}"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "For manual tunnel setup, add the following configuration",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JSON",
-        "text": "{\n  \"tunnel\": {\n    \"type\": \"manual\",\n    \"tunnelName\": \"my-tunnel-name\"  // Required for manual mode\n    //Add user and key in case LT_USERNAME and LT_ACCESSKEY not provided in env variables\n  }\n}"
+        "text": "{\n  \"tunnel\": {\n    \"type\": \"manual\",\n    \"tunnelName\": \"my-tunnel-name\"  // Required for manual mode\n    //Add user and key in case LT_USERNAME and LT_ACCESS_KEY not provided in env variables\n  }\n}"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Basic Automatic Setup",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JSON",
-        "text": "{\n  \"web\": {\n    \"browsers\": [\"chrome\", \"firefox\"],\n    \"viewports\": [[1920, 1080], [1366, 768]]\n  },\n  \"tunnel\": {\n    \"type\": \"auto\"\n      //Add user and key in case LT_USERNAME and LT_ACCESSKEY not provided in env variables\n\n  }\n}"
+        "text": "{\n  \"web\": {\n    \"browsers\": [\"chrome\", \"firefox\"],\n    \"viewports\": [[1920, 1080], [1366, 768]]\n  },\n  \"tunnel\": {\n    \"type\": \"auto\"\n\n  }\n}"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Advanced Automatic Setup with Proxy",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JSON",
-        "text": "{\n  \"web\": {\n    \"browsers\": [\"chrome\", \"firefox\"],\n    \"viewports\": [[1920, 1080], [1366, 768]]\n  },\n  \"tunnel\": {\n    \"type\": \"auto\",\n    \"user\": \"<lambdatest-user>\",  // Optional: Overrides LT_USERNAME if present in env\n    \"key\": \"<lambdatest-accesskey>\",  // Optional: Overrides LT_ACCESS_KEY if present in env\n    \"proxyHost\": \"127.0.0.1\",\n    \"proxyPort\": \"8000\",\n    \"dir\": \"./src\",\n    \"v\": true\n  }\n}"
+        "text": "{\n  \"web\": {\n    \"browsers\": [\"chrome\", \"firefox\"],\n    \"viewports\": [[1920, 1080], [1366, 768]]\n  },\n  \"tunnel\": {\n    \"type\": \"auto\",\n    \"user\": \"<lambdatest-user>\",  // Optional: Overrides LT_USERNAME if present in env\n    \"key\": \"<lambdatest-accesskey>\",  // Optional: Overrides LT_ACCESS_KEY if present in env\n    \"proxyHost\": \"127.0.0.1\",\n    \"proxyPort\": 8000,\n    \"dir\": \"./src\",\n    \"v\": true\n  }\n}"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Manual Tunnel Setup",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JSON",
-        "text": "{\n  \"web\": {\n    \"browsers\": [\"chrome\", \"firefox\"],\n    \"viewports\": [[1920, 1080], [1366, 768]]\n  },\n  \"tunnel\": {\n    \"type\": \"manual\",\n    \"tunnelName\": \"my-tunnel\",\n    \"user\": \"<lambdatest-user>\",  // Optional: Overrides LT_USERNAME if present in env\n    \"key\": \"<lambdatest-accesskey>\",  // Optional: Overrides LT_ACCESS_KEY if present in env\n  }\n}"
+        "text": "{\n  \"web\": {\n    \"browsers\": [\"chrome\", \"firefox\"],\n    \"viewports\": [[1920, 1080], [1366, 768]]\n  },\n  \"tunnel\": {\n    \"type\": \"manual\",\n    \"tunnelName\": \"my-tunnel\",\n    \"user\": \"<lambdatest-user>\",  // Optional: Overrides LT_USERNAME if present in env\n    \"key\": \"<lambdatest-accesskey>\"  // Optional: Overrides LT_ACCESS_KEY if present in env\n  }\n}"
       }
     ],
     "dateModified": "2026-02-03T20:41:06+05:30"
@@ -155,7 +155,7 @@ For automatic tunnel setup, add the following configuration to your `.smartui.js
     "key": "<lambdatest-accesskey>",  // Optional: Overrides LT_ACCESS_KEY if present in env
     "port": "<port>",  // Optional: Default port if not specified
     "proxyHost": "127.0.0.1",  // Optional
-    "proxyPort": "8000",  // Optional
+    "proxyPort": 8000,  // Optional
     "proxyUser": "user",  // Optional: Proxy authentication
     "proxyPass": "password",  // Optional: Proxy authentication
     "dir": "<path-to-local-folder>",  // Optional: Directory to test
@@ -164,6 +164,8 @@ For automatic tunnel setup, add the following configuration to your `.smartui.js
   }
 }
 ```
+
+The notes after `//` explain each value. Delete them before you use the file, because the CLI reads plain JSON.
 
 ### 2. Manual Tunnel Configuration
 
@@ -176,7 +178,7 @@ For manual tunnel setup, add the following configuration:
   "tunnel": {
     "type": "manual",
     "tunnelName": "my-tunnel-name"  // Required for manual mode
-    //Add user and key in case LT_USERNAME and LT_ACCESSKEY not provided in env variables
+    //Add user and key in case LT_USERNAME and LT_ACCESS_KEY not provided in env variables
   }
 }
 ```
@@ -206,7 +208,6 @@ The tunnel configuration automatically uses the following environment variables 
   },
   "tunnel": {
     "type": "auto"
-      //Add user and key in case LT_USERNAME and LT_ACCESSKEY not provided in env variables
 
   }
 }
@@ -227,7 +228,7 @@ The tunnel configuration automatically uses the following environment variables 
     "user": "<lambdatest-user>",  // Optional: Overrides LT_USERNAME if present in env
     "key": "<lambdatest-accesskey>",  // Optional: Overrides LT_ACCESS_KEY if present in env
     "proxyHost": "127.0.0.1",
-    "proxyPort": "8000",
+    "proxyPort": 8000,
     "dir": "./src",
     "v": true
   }
@@ -248,7 +249,7 @@ The tunnel configuration automatically uses the following environment variables 
     "type": "manual",
     "tunnelName": "my-tunnel",
     "user": "<lambdatest-user>",  // Optional: Overrides LT_USERNAME if present in env
-    "key": "<lambdatest-accesskey>",  // Optional: Overrides LT_ACCESS_KEY if present in env
+    "key": "<lambdatest-accesskey>"  // Optional: Overrides LT_ACCESS_KEY if present in env
   }
 }
 ```

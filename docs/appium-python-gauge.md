@@ -117,7 +117,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "The gauge-skill package includes",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "gauge-skill/\n\u251c\u2500\u2500 SKILL.md\n\u2514\u2500\u2500 reference/\n    \u251c\u2500\u2500 playbook.md\n    \u2514\u2500\u2500 advanced-patterns.md"
+        "text": "gauge-skill/\n├── SKILL.md\n└── reference/\n    ├── playbook.md\n    └── advanced-patterns.md"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -158,7 +158,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 3,
           "name": "Step 3: Upload your Application",
-          "text": "Upload your iOS application (.ipa file) or android application (.apk or .aab file) to the TestMu AI servers using our REST API. You need to provide your Username and AccessKey in the format Username:AccessKey in the cURL command for authentication. Make sure to add the path of the appFile in the cURL request. Below is an example cURL request to upload your app using our REST API: {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" -X POST \"https://manual-api.lambdatest.com/app/upload/realDevice\" -F \"appFile=@\"/Users/macuser/Downloads/proverbialandroid.apk\"\" -F \"name=\"proverbial_app\"\"} {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" -X POST \"https://manual-api.lambdatest.com/app/upload/realDevice\" -F \"url=:https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbialandroid.apk\" -F \"name=Proverbial_App\"} If you do not have any .apk or .ipa file, you can run your sample tests on TestMu AI by using our sample apps, :link: Android app or :link: iOS app. Response of above cURL will be a JSON object containing the APP_URL of the format - lt://APP123456789123456789 and will be used in the next step",
+          "text": "Upload your iOS application (.ipa file) or android application (.apk or .aab file) to the TestMu AI servers using our REST API. You need to provide your Username and AccessKey in the format Username:AccessKey in the cURL command for authentication. Make sure to add the path of the appFile in the cURL request. Below is an example cURL request to upload your app using our REST API: {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" -X POST \"https://manual-api.lambdatest.com/app/upload/realDevice\" -F \"appFile=@/Users/macuser/Downloads/proverbialandroid.apk\" -F \"name=proverbial_app\"} {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" -X POST \"https://manual-api.lambdatest.com/app/upload/realDevice\" -F \"url=https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbialandroid.apk\" -F \"name=Proverbial_App\"} If you do not have any .apk or .ipa file, you can run your sample tests on TestMu AI by using our sample apps, :link: Android app or :link: iOS app. Response of above cURL will be a JSON object containing the APP_URL of the format - lt://APP123456789123456789 and will be used in the next step",
           "url": "https://www.testmuai.com/support/docs/appium-python-gauge/#step-3-upload-your-application"
         },
         {
@@ -187,7 +187,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
   ]) }}
 />
 
-In this documentation, you will learn how to trigger a automation script of **Gauge** for application testing with **Appium** on <BrandName />, set the [**desired capabilities**](/support/docs/desired-capabilities-in-appium/) for appium testing, and other advanced features of <BrandName />.
+Gauge specs run on <BrandName /> with `gauge run specs` once your app ID, credentials and device [capabilities](/support/docs/desired-capabilities-in-appium/) are set. The steps below use the sample project.
 
 ## Prerequisites
 
@@ -226,8 +226,8 @@ export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-powershell">
-  {`set LT_USERNAME="${ YOUR_LAMBDATEST_USERNAME()}"
-set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
+  {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
+set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
   </CodeBlock>
 </div>
 </TabItem>
@@ -246,7 +246,7 @@ Make sure to add the path of the **appFile** in the cURL request. Below is an ex
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-bash">
-      {`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "appFile=@"/Users/macuser/Downloads/proverbial_android.apk"" -F "name="proverbial_app""`}
+      {`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "appFile=@/Users/macuser/Downloads/proverbial_android.apk" -F "name=proverbial_app"`}
     </CodeBlock>
   </div>
 </TabItem>
@@ -257,7 +257,7 @@ Make sure to add the path of the **appFile** in the cURL request. Below is an ex
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-bash">
-      {`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "url=:https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_android.apk" -F "name=Proverbial_App"`}
+      {`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "url=https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_android.apk" -F "name=Proverbial_App"`}
     </CodeBlock>
   </div>
 </TabItem>
@@ -340,14 +340,12 @@ caps['platform'] = 'Android'
 caps['deviceName'] = 'Galaxy S21 Ultra 5G'
 #highlight-next-line
 caps['app'] = 'APP_URL'   #add app url here
-}
-
 
 ```
 
 :::info
-- You must add the generated **APP_URL** to the `app` capability in the config file.
-- You must set **isRealMobile** capability to `False` in the config file to run on **Virtual Devices**
+- Put the generated **APP_URL** in the `app` capability.
+- To run on **Virtual Devices**, set the **isRealMobile** capability to `False`
 - You can generate capabilities for your test requirements with the help of our inbuilt [**Capabilities Generator tool**](https://www.testmuai.com/capabilities-generator/).For more details, please refer to our guide on [**Desired Capabilities in Appium**](/support/docs/desired-capabilities-in-appium/).
 :::
 
@@ -359,9 +357,16 @@ caps['app'] = 'APP_URL'   #add app url here
 
 ```bash
 pip install -r requirements.txt
+pip install "Appium-Python-Client==1.0.2" "urllib3<2"
 npm install -g @getgauge/cli
-set PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python    #for Windows
+
 export PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python  #for MacOS/Linux
+```
+
+On Windows Command Prompt, set the variable without a trailing comment, because `set` stores everything after the equals sign:
+
+```batch
+set PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python
 ```
 
 - Run the following command in the directory where your project has been saved to execute your build.

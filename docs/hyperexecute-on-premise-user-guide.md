@@ -79,7 +79,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
   }) }}
 />
 
-This guide is for teams that run HyperExecute **on-premise**, inside their own network. It takes you from a fresh machine to a scheduled workflow that runs on its own, and covers what to do when something breaks.
+If your team runs HyperExecute **on-premise**, inside your own network, follow these steps to go from a fresh machine to a scheduled workflow that runs on its own. You can also look up what to do when something breaks.
 
 HyperExecute on-prem works the same way as the SaaS platform for most tasks. This page focuses on the parts that are different and links to the SaaS documentation for everything else.
 

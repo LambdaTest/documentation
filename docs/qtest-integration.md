@@ -86,7 +86,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 # qTest Integration With <BrandName />
 
 ***
-qTest is a comprehensive test management tool designed for Project Management, Bug Tracking, and Test Management. It embraces a centralized test management approach, facilitating seamless communication and accelerating task development across QA teams and stakeholders. With qTest Launch, you can run your automated tests on a variety of devices and real devices provided by <BrandName />.
+To run automated tests on <BrandName /> from qTest Launch, set up a qTest host, get your qTest API token, add an agent, and start the run.
 
 Considering a move off qTest? See [qTest alternatives](https://www.testmuai.com/blog/qtest-alternatives/).
 

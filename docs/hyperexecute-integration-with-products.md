@@ -171,7 +171,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
   <a href = "/support/docs/hyperexecute-zephyr-scale-integration/">
   <div className="support_inners">
     <h2>Zephyr</h2>
-    <p>Zephyr is a test case management tool allows you to centrally manage your test suite cases.</p>
+    <p>Zephyr is a test case management tool that lets you to centrally manage your test suite cases.</p>
   </div>
   </a>
 </div>

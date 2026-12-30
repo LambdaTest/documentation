@@ -90,7 +90,7 @@ import ScrollToQueryParam from '@site/src/component/ScrollToQueryParam';
         "name": "A capabilities dictionary passing your browser and OS choices to the grid",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Python",
-        "text": "capabilities = {\n    \"build\": \"your build name\",\n    \"name\": \"your test name\",\n    \"platformName\": \"Windows 10\",\n    \"browserName\": \"Chrome\",\n    \"browserVersion\": \"latest\",\n}"
+        "text": "lt_options = {\n    \"build\": \"your build name\",\n    \"name\": \"your test name\",\n    \"platformName\": \"Windows 10\",\n\n}"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -105,7 +105,7 @@ import ScrollToQueryParam from '@site/src/component/ScrollToQueryParam';
         "name": "Set your browser and OS in the pytest conftest.py capabilities",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Python",
-        "text": "capabilities = {\n    \"build\": \"Sample PY Build\",\n    \"platformName\": \"Windows 11\",\n    \"browserName\": \"Chrome\",\n    \"browserVersion\": \"latest\",\n}"
+        "text": "option = {\n    \"platform\": \"Windows 10\",\n    \"version\": \"latest\",\n    \"name\": test_name,\n    \"Build\": build,\n    \"video\": True,\n    \"visual\": True,\n    \"network\": True,\n    \"console\": True\n}\nchrome_options.set_capability(\"LT:Options\", option)"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -132,7 +132,7 @@ Have these in place before you run any of the frameworks below.
 
 1. [Create a TestMu AI account](https://www.testmuai.com/register/?redirectTo=https://automation.lambdatest.com/build) if you don't have one.
 2. Get your **Username** and **Access Key** from the [TestMu AI Dashboard](https://www.testmuai.com/login/?redirectTo=https://accounts.lambdatest.com/dashboard).
-3. Install [Python](https://www.python.org/downloads/) and pip.
+3. Install [Python](https://www.python.org/downloads/) 3.10 or later and pip. The unittest, pytest, Robot and Behave samples use Selenium 4.54, which needs it.
 4. Install the Selenium client and WebDriver bindings, and (recommended) `virtualenv` to isolate dependencies.
 
 To create and activate a virtual environment on macOS or Linux:
@@ -183,18 +183,21 @@ set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
 ## How the Sample Test Works
 ---
 
-Every framework below connects to the grid at `hub.lambdatest.com/wd/hub` and passes your browser and OS choices through a capabilities dictionary:
+Every framework below connects to the grid at `hub.lambdatest.com/wd/hub` and passes your browser and OS choices through the browser options:
 
 <VerifiedTag value="Verified" />
 
 ```python
-capabilities = {
+lt_options = {
     "build": "your build name",
     "name": "your test name",
     "platformName": "Windows 10",
-    "browserName": "Chrome",
-    "browserVersion": "latest",
+
 }
+
+browser_options = ChromeOptions()
+browser_options.browser_version = "latest"
+browser_options.set_capability('LT:Options', lt_options)
 ```
 
 What changes between frameworks is only how those capabilities are supplied: inline, a `conftest.py`, a `.robot` variables block, or a JSON config. That is what each tab covers.
@@ -225,18 +228,25 @@ git clone https://github.com/LambdaTest/Python-UnitTest-Selenium
 cd Python-UnitTest-Selenium
 ```
 
-2. Set your browser and OS in the capabilities dictionary:
+2. Set your browser and OS in the `lt_options` dictionary in `lambdatest_test.py`:
 
 <VerifiedTag value="Verified" />
 
 ```python
-capabilities = {
+lt_options = {
+    "user": username,
+    "accessKey": access_key,
     "build": "UnitTest-Selenium-Sample",
     "name": "UnitTest-Selenium-Test",
-    "platformName": "Windows 11",
-    "browserName": "Chrome",
-    "browserVersion": "latest",
+    "platformName": "MacOS Ventura",
+    "w3c": True,
+    "browserName": "Edge",
+    "browserVersion": "latest-2",
+    "selenium_version": "4.8.0"
 }
+
+browser_options = EdgeOptions()
+browser_options.set_capability('LT:Options', lt_options)
 ```
 
 3. Install the dependencies:
@@ -277,12 +287,17 @@ cd pytest-selenium-sample
 <VerifiedTag value="Verified" />
 
 ```python title="conftest.py"
-capabilities = {
-    "build": "Sample PY Build",
-    "platformName": "Windows 11",
-    "browserName": "Chrome",
-    "browserVersion": "latest",
+option = {
+    "platform": "Windows 10",
+    "version": "latest",
+    "name": test_name,
+    "Build": build,
+    "video": True,
+    "visual": True,
+    "network": True,
+    "console": True
 }
+chrome_options.set_capability("LT:Options", option)
 ```
 
 3. Install the dependencies:
@@ -308,7 +323,7 @@ The test then appears on the [Automation Dashboard](https://www.testmuai.com/log
 
 <TabItem value="robot" label="Robot">
 
-Robot Framework uses Selenium2Library, with capabilities and the grid URL declared as variables in a `.robot` file, run through a Makefile.
+Robot Framework uses SeleniumLibrary, with capabilities and the grid URL declared as variables in a `.robot` file, run through a Makefile.
 
 1. Clone the [sample GitHub project](https://github.com/LambdaTest/Robot-Selenium-Sample):
 
@@ -331,7 +346,7 @@ Library  LambdaTestStatus.py
 *** Variables ***
 ${BROWSER}          ${ROBOT_BROWSER}
 &{lt_options}       browserName=${browserName}      name=RobotFramework Lambda Test    buildName=Robot Build
-${REMOTE_URL}       http://%{LT_USERNAME}:%{LT_ACCESS_KEY}@hub.lambdatest.com/wd/hub
+${REMOTE_URL}       https://%{LT_USERNAME}:%{LT_ACCESS_KEY}@hub.lambdatest.com/wd/hub
 ${TIMEOUT}          30000
 ${IMPLICIT_WAIT}    9seconds
 
@@ -388,16 +403,16 @@ git clone https://github.com/LambdaTest/Python-Behave-Selenium
 cd Python-Behave-Selenium
 ```
 
-2. Set your browser and OS in `config/config.json`:
+2. Set the browser version, build and test name in `config/config.json`. The browser comes from the scenario tag (`@Chrome`, `@Firefox` or `@Edge`), and the operating system is set in `features/environment.py`:
 
 <VerifiedTag value="Verified" />
 
 ```json title="config/config.json"
 [
   {
-    "platformName": "Windows 10",
+    "platform": "Windows 10",
     "browserName": "chrome",
-    "browserVersion": "latest",
+    "version": "latest",
     "build": "Behave Selenium Sample",
     "name": "Behave Sample Test"
   }
@@ -441,7 +456,7 @@ git clone https://github.com/LambdaTest/sample-lettuce
 cd sample-lettuce
 ```
 
-2. Set your browser and OS in `config.json`.
+2. Set your browser and OS in `config/config.json`.
 
 3. Install the dependencies:
 
@@ -456,7 +471,7 @@ pip install -r requirements.txt
 <VerifiedTag value="Verified" />
 
 ```bash
-python tests/lt_sample_todo.py
+paver run
 ```
 
 The test then appears on the [Automation Dashboard](https://www.testmuai.com/login/?redirectTo=https://automation.lambdatest.com/build). A green status confirms it passed.
@@ -468,7 +483,7 @@ The test then appears on the [Automation Dashboard](https://www.testmuai.com/log
 ## View Your Results
 ---
 
-Your test results, including video, network logs, and command-by-command execution, appear on the [TestMu AI Automation Dashboard](https://www.testmuai.com/login/?redirectTo=https://automation.lambdatest.com/build).
+Your test results, including video and command-by-command execution (and network logs, if you set `network` to `true`), appear on the [TestMu AI Automation Dashboard](https://www.testmuai.com/login/?redirectTo=https://automation.lambdatest.com/build).
 
 **Next steps:** If this is your first run, walk through [running your first Selenium test](/support/docs/testmu-running-your-first-selenium-test/) end to end. From there, explore the full set of [Selenium automation capabilities](/support/docs/selenium-automation-capabilities/) you can pass to the grid, learn how to [debug your Selenium tests](/support/docs/debugging-options/), and organize and [filter your Selenium tests](/support/docs/filter-your-selenium-tests/) as your suite grows.
 

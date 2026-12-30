@@ -505,7 +505,7 @@ driver.executeScript("lambda_executor: {\"action\": \"screenReader\", \"argument
 ```python
 driver.execute_script('lambda_executor: {"action": "voiceOverToggle", "arguments": {"enable": "true"}}')
 
-expected_order = ["email_field", "password_field", "sign_in_button"]
+expected_order = ["com.example.app:id/email_field", "com.example.app:id/password_field", "com.example.app:id/sign_in_button"]
 actual_order = []
 
 for _ in expected_order:

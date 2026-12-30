@@ -241,15 +241,17 @@ Ensure that you have your <BrandName /> authentication credentials, i.e., your <
 
 - For Linux/Mac:
 
-$ export LT_USERNAME= `{YOUR_LAMBDATEST_USERNAME}`
-
-$ export LT_ACCESS_KEY= `{YOUR_LAMBDATEST_ACCESS_KEY}`
+```bash
+export LT_USERNAME="YOUR_LAMBDATEST_USERNAME"
+export LT_ACCESS_KEY="YOUR_LAMBDATEST_ACCESS_KEY"
+```
 
 - For Windows:
 
-$ set LT_USERNAME= `{YOUR_LAMBDATEST_USERNAME}`
-
-$ set LT_ACCESS_KEY= `{YOUR_LAMBDATEST_ACCESS_KEY}`
+```batch
+set LT_USERNAME=YOUR_LAMBDATEST_USERNAME
+set LT_ACCESS_KEY=YOUR_LAMBDATEST_ACCESS_KEY
+```
 
 <div className="download_btn mb-10">
 <a href="https://www.testmuai.com/support/api-doc/#screenshots">Open API Document For Automated Screenshot Testing</a>
@@ -273,8 +275,8 @@ Client URL would be as followed:
 
 <VerifiedTag value="Verified" />
 
-```javascript
-curl -X GET "https://api.lambdatest.com/screenshots/v1/os-browsers"
+```bash
+curl -X GET "https://api.lambdatest.com/screenshots/v1/os-browsers" \
 -H "accept: application/json" -H "Authorization: Basic 123456789abcdefghijklmno=" 
 ```
 
@@ -330,7 +332,7 @@ Client URL would be as followed:
 
 <VerifiedTag value="Verified" />
 
-```javascript
+```bash
 curl -X GET "https://api.lambdatest.com/screenshots/v1/resolutions"
 -H "accept: application/json" -H "Authorization: Basic 123456789abcdefghijklmno="
 ```
@@ -353,7 +355,7 @@ As you execute, you will find the Server response presented below.
 ## Fetch Details Of An Executed Test Session
 ***
 
-In case you wish to fetch all the details from an already executed screenshot test session. These details will help you analyze the results of your [screenshot test session](/support/docs/automated-screenshot-testing/) at <BrandName />. You would get the below details:
+You can fetch all the details of a screenshot test session that has already run. These details will help you analyze the results of your [screenshot test session](/support/docs/automated-screenshot-testing/) at <BrandName />. You would get the below details:
 
 * **Test Details**:
   * Test ID
@@ -385,7 +387,7 @@ Client URL would be:
 
 <VerifiedTag value="Verified" />
 
-```javascript
+```bash
 curl -X GET "https://api.lambdatest.com/screenshots/v1/TES11111111111111111111111111"
 -H "accept: application/json" -H "Authorization: Basic 123456789abcdefghijklmno="
 ```
@@ -431,8 +433,8 @@ Client URL would be as followed:
 
 <VerifiedTag value="Verified" />
 
-```javascript
-curl -X POST "https://api.lambdatest.com/screenshots/v1" -H "accept: application/json" 
+```bash
+curl -X POST "https://api.lambdatest.com/screenshots/v1" -H "accept: application/json" \
 -H "Authorization: Basic 123456789abcdefghijklmno=" -H "Content-Type: application/json" -d "
 {\"url\":\"https://www.testmuai.com\",\"defer_time\":5,\"email\":true,\"mac_res\":\"1024x768\",
 \"win_res\":\"1366X768\",\"configs\":{\"windows 10\":{\"chrome\":[\"74\"],\"firefox\":[\"66\"],
@@ -585,8 +587,8 @@ https://api.lambdatest.com/screenshots/v1/stop/TES11111111111111111111
 
 <VerifiedTag value="Verified" />
 
-```javascript
-Client URL: curl -X PUT "https://api.lambdatest.com/screenshots/v1/stop/TES100962431563281759448763"
+```bash
+curl -X PUT "https://api.lambdatest.com/screenshots/v1/stop/TES100962431563281759448763" \
 -H "accept: application/json" -H "Authorization: Basic 123456789abcdefghijklmno="
 ```
 

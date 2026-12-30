@@ -102,7 +102,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "2. Dependency Resolution with Maven",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "pre:\n  - mvn -Dmaven.repo.local=./.m2 dependency:resolve"
+        "text": "pre:\n  - mvn dependency:resolve"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -116,7 +116,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Specify the command that runs your Gatling tests via Maven",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "testRunnerCommand: mvn gatling:test"
+        "text": "vars:\n  INJECT_TYPE: constantUsersPerSec\n  WORKLOAD_MODEL: open\n  USERS: 10\n  DURATION: 30\n  RAMP_DURATION: 60\n  USERS_START: 5\n  USERS_END: 10\n\ntestRunnerCommand: >\n  mvn gatling:test\n  -Dgatling.jvmArgs=\"-DinjectType=${INJECT_TYPE}\n  -DworkloadModel=${WORKLOAD_MODEL}\n  -Dusers=${USERS}\n  -Dduration=${DURATION}\n  -DrampDuration=${RAMP_DURATION}\n  -DusersStart=${USERS_START}\n  -DusersEnd=${USERS_END}\""
       },
       {
         "@type": "SoftwareSourceCode",
@@ -277,8 +277,8 @@ Download the HyperExecute CLI and copy it into the root folder of the downloaded
 | Windows | https://downloads.lambdatest.com/hyperexecute/windows/hyperexecute.exe |
 | macOS | https://downloads.lambdatest.com/hyperexecute/darwin/hyperexecute |
 
-### Step 3: Configure your hyperexecute.yml file
-The core of HyperExecute configuration lies in the `hyperexecute.yaml` file. Let’s understand how it is constructed, step by step:
+### Step 3: Configure your YAML file
+The sample keeps its HyperExecute configuration in `HYE.yaml`. Let’s understand how it is constructed, step by step:
 
 #### 1. Define Test Environment and Execution Strategy
 The first step is to define the environment your tests will run on using the runson parameter. You can also configure intelligent parallelization and test exit conditions.
@@ -300,7 +300,7 @@ Before running the actual performance test, ensure all project dependencies are 
 
 ```yaml
 pre:
-  - mvn -Dmaven.repo.local=./.m2 dependency:resolve
+  - mvn dependency:resolve
 ```
 
 #### 3. Configure Test Discovery (Optional)
@@ -317,12 +317,29 @@ testDiscovery:
 The `command` is a placeholder here. In advanced setups, you can provide a script to programmatically discover test files.
 
 #### 4. Configure the Test Execution Command
-Specify the command that runs your Gatling tests via Maven:
+Set the load values under `vars`, then pass them to the Maven command that runs your Gatling tests:
 
 <VerifiedTag value="Verified" />
 
 ```yaml
-testRunnerCommand: mvn gatling:test
+vars:
+  INJECT_TYPE: constantUsersPerSec
+  WORKLOAD_MODEL: open
+  USERS: 10
+  DURATION: 30
+  RAMP_DURATION: 60
+  USERS_START: 5
+  USERS_END: 10
+
+testRunnerCommand: >
+  mvn gatling:test
+  -Dgatling.jvmArgs="-DinjectType=${INJECT_TYPE}
+  -DworkloadModel=${WORKLOAD_MODEL}
+  -Dusers=${USERS}
+  -Dduration=${DURATION}
+  -DrampDuration=${RAMP_DURATION}
+  -DusersStart=${USERS_START}
+  -DusersEnd=${USERS_END}"
 ```
 
 #### 5. Add Background Services (Optional)
@@ -365,8 +382,8 @@ Here is a complete working YAML configuration that runs Gatling performance test
 
 <VerifiedTag value="Verified" />
 
-```yaml reference title="hyperexecute.yaml"
-https://github.com/prateekLambda/Gatling-performance-hyperexecute/blob/main/HYE.yaml
+```yaml reference title="HYE.yaml"
+https://github.com/LambdaTest/gatling-hyperexecute-sample/blob/main/HYE.yaml
 ```
 
 > 📘 For a deeper understanding and project-specific configurations, check out the [YAML documentation](/support/docs/hyperexecute-yaml-parameters/).
@@ -378,7 +395,7 @@ From the project root directory, execute the below CLI command in your terminal:
 
 <div className="lambdatest__codeblock">
   <CodeBlock className="language-bash">
-    {`./hyperexecute --user ${ YOUR_LAMBDATEST_USERNAME()} --key ${ YOUR_LAMBDATEST_ACCESS_KEY()} --config hyperexecute.yaml`}
+    {`./hyperexecute --user ${ YOUR_LAMBDATEST_USERNAME()} --key ${ YOUR_LAMBDATEST_ACCESS_KEY()} --config HYE.yaml`}
   </CodeBlock>
 </div>
 
@@ -577,5 +594,5 @@ Download or Clone the code sample for the Gatling Performance Testing from the G
 Optimize your test pipeline using the following advanced features:
 
 - ✅ [Smart Test Splitting](/support/docs/hyperexecute-test-splitting-and-multiplexing/) – Automatically distribute tests across parallel runners
-- ⚡ [Fail Fast](/support/docs/hyperexecute-failfast/) – Stop test runs on the first failure
+- ⚡ [Fail Fast](/support/docs/hyperexecute-failfast/) – Stop the job after a set number of failed tests in a row
 - 📊 [Detailed Reports](/support/docs/hyperexecute-reports/) – Real-time terminal logs & rich test reports

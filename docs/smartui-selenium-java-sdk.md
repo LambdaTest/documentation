@@ -94,7 +94,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
         "codeRepository": "https://github.com/LambdaTest/smartui-java-testng-sample",
-        "text": "git clone https://github.com/LambdaTest/smartui-java-testng-sample"
+        "text": "git clone https://github.com/LambdaTest/smartui-java-testng-sample\ncd smartui-java-testng-sample"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -129,14 +129,14 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "name": "Step 4: Configure your Project Token",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "set PROJECT_TOKEN=\"123456#1234abcd-****-****-****-************\""
+        "text": "set PROJECT_TOKEN=123456#1234abcd-****-****-****-************"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Step 4: Configure your Project Token",
         "codeSampleType": "code snippet",
         "programmingLanguage": "PowerShell",
-        "text": "$env:PROJECT_TOKEN=123456#1234abcd-****-****-****-************\""
+        "text": "$env:PROJECT_TOKEN=\"123456#1234abcd-****-****-****-************\""
       },
       {
         "@type": "SoftwareSourceCode",
@@ -255,14 +255,14 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "name": "Try different port if default is in use",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "   npx smartui exec -P 5000 -- <command\">"
+        "text": "   npx smartui exec -P 5000 -- <command>"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Clear Maven cache",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "   mvn clean"
+        "text": "   mvn -U clean compile"
       }
     ],
     "dateModified": "2026-09-09T19:10:37+05:30"
@@ -331,13 +331,12 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
   ]) }}
 />
 
-Welcome to the world of simplified visual testing with the SmartUI SDK.
-
-Integrating seamlessly into your existing Selenium testing suite, SmartUI SDK revolutionizes the way you approach visual regression testing. Our robust solution empowers you to effortlessly capture, compare, and analyze screenshots across a multitude of browsers and resolutions, ensuring comprehensive coverage and accuracy in your visual testing endeavors.
+To add visual checks to a Selenium Java suite, add the SmartUI dependency to `pom.xml`, take a snapshot in your test, and run Maven through the CLI: `npx smartui --config .smartui.json exec -- mvn test`. SmartUI then renders that page in each browser and viewport from your config file and compares it with the baseline.
 
 ## Prerequisites
 
 - Basic understanding of Command Line Interface and Selenium is required.
+- Install JDK 11 or later, Maven, and Node.js 20.3 or later. The SmartUI CLI runs on Node.js.
 - Login to [<BrandName /> SmartUI](https://www.testmuai.com/login/?redirectTo=https://smartui.lambdatest.com/) with your credentials.
 
 The following steps will guide you in running your first Visual Regression test on <BrandName /> platform using SmartUI Selenium SDK integration.
@@ -364,6 +363,7 @@ You can clone the sample repository to run `LambdaTest` automation tests with `S
 
 ```bash
 git clone https://github.com/LambdaTest/smartui-java-testng-sample
+cd smartui-java-testng-sample
 ```
 
 ### **Step 2**: Update the Dependencies
@@ -381,7 +381,7 @@ git clone https://github.com/LambdaTest/smartui-java-testng-sample
 ```
 
 :::note
-You can check the latest version of [lambdatest-java-sdk]( https://mvnrepository.com/artifact/io.github.lambdatest/lambdatest-java-sdk) and update the latest version accordingly.
+You can check the latest version of [lambdatest-java-sdk](https://mvnrepository.com/artifact/io.github.lambdatest/lambdatest-java-sdk) and update the latest version accordingly.
 :::
 ### **Step 3**: Install the Dependencies
 
@@ -420,14 +420,14 @@ export PROJECT_TOKEN="123456#1234abcd-****-****-****-************"
 <TabItem value='Windows' label='Windows - CMD'>
 
 ```bash
-set PROJECT_TOKEN="123456#1234abcd-****-****-****-************"
+set PROJECT_TOKEN=123456#1234abcd-****-****-****-************
 ```
 
 </TabItem>
 <TabItem value='PowerShell' label='PowerShell'>
 
 ```powershell
-$env:PROJECT_TOKEN=123456#1234abcd-****-****-****-************"
+$env:PROJECT_TOKEN="123456#1234abcd-****-****-****-************"
 ```
 
 </TabItem>
@@ -484,6 +484,8 @@ Once, the configuration file will be created, you will be seeing the default con
   "allowedHostnames": [] //Additional hostnames to capture assets from
 }
 ```
+The notes after `//` explain each value. Delete them before you use the file, because the CLI reads plain JSON.
+
 :::info Advanced options in SmartUI configuration
 - For capturing fullpage or viewport screenshots, please refer to this [documentation](/docs/smartui-sdk-config-options/#12-viewports)
 - For the list of available mobile viewports, please refer to this [documentation](/docs/smartui-sdk-config-options/#list-of-supported-device-viewports)
@@ -539,7 +541,7 @@ You can see the SmartUI dashboard to view the results. This will help you identi
 
 <img loading="lazy" src={require('../assets/images/smart-visual-testing/smartui-sdk-results-primer.webp').default} alt="cmd" width="768" height="373" className='doc_img'/>
 
-## Arguments supported in the `smartUISnapshot` function
+## Arguments supported in the `smartuiSnapshot` function
 
 The following are the different options which are currently supported:
 
@@ -620,7 +622,7 @@ SmartUISnapshot.smartuiSnapshot(driver, "Screenshot Name", options);
 <Tabs className='docs__val' groupId='framework'>
 <TabItem value='SelectID' label='Select ID' default>
 
-```java title="This is a sample for your configuration for Java to select by" ID."
+```java title="This is a sample for your configuration for Java to select by ID"
 List<String> cssID = Arrays.asList("<required ID>");
 Map<String, Object> options = new HashMap<>();
 Map<String, List<String>> select = new HashMap<>();
@@ -688,7 +690,7 @@ You can also pass a resolved `WebElement` object directly to the `smartuiSnapsho
 <Tabs className='docs__val' groupId='framework'>
 <TabItem value='ElementID' label='Capture Element by ID' default>
 
-```java title="This is a sample for your configuration for Javas to capture an element by" ID."
+```java title="This is a sample for your configuration for Java to capture an element by ID"
 HashMap<String, Object> options = new HashMap<>();
 HashMap<String, String> locator = new HashMap<>();
 options.put("element", locator);
@@ -717,7 +719,7 @@ HashMap<String, Object> options = new HashMap<>();
 HashMap<String, String> locator = new HashMap<>();
 options.put("element", locator);
 locator.put("xpath", "Required Xpath");
-driver.get("Required URL");
+
 SmartUISnapshot.smartuiSnapshot(driver, "Screenshot Name", options);
 ```
 
@@ -738,6 +740,7 @@ SmartUISnapshot.smartuiSnapshot(driver, "Screenshot Name", options);
 <TabItem value='ElementWebElement' label='Capture Element by WebElement'>
 
 ```java title="This is a sample for your configuration for Java to capture an element by passing a WebElement object."
+driver.get("Required URL");
 WebElement element = driver.findElement(By.id("Required ID")); // locate using any strategy
 HashMap<String, Object> options = new HashMap<>();
 options.put("element", element);
@@ -965,7 +968,7 @@ SmartUISnapshot.smartuiSnapshot(driver, "Page Loaded");
 2. Check configuration file syntax
 3. Try different port if default is in use:
    ```bash
-   npx smartui exec -P 5000 -- <command">
+   npx smartui exec -P 5000 -- <command>
    ```
 4. Check file permissions for configuration and project files
 
@@ -984,9 +987,9 @@ SmartUISnapshot.smartuiSnapshot(driver, "Page Loaded");
 **Solutions**:
 1. Check latest version on [Maven Central](https://mvnrepository.com/artifact/io.github.lambdatest/lambdatest-java-sdk)
 2. Update `pom.xml` with correct version
-3. Clear Maven cache:
+3. Download the dependencies again:
    ```bash
-   mvn clean
+   mvn -U clean compile
    ```
 4. Verify internet connectivity for Maven repository access
 

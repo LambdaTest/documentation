@@ -84,14 +84,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Prerequisites To Integrate TestMu AI With Applitools",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "        $ export APPLITOOLS_API_KEY=<your applitool api key> "
+        "text": "        export APPLITOOLS_API_KEY=\"<your applitool api key>\" "
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Code sample 2",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "        $ set APPLITOOLS_API_KEY=<your applitool api key>"
+        "text": "        set APPLITOOLS_API_KEY=YOUR_APPLITOOL_API_KEY"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -112,7 +112,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Test Your Locally Hosted Applications On TestMu AI From Applitools",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": " DesiredCapabilities capabilities = new DesiredCapabilities();\n         capability.setCapability(\"tunnel\", true);"
+        "text": " DesiredCapabilities capabilities = new DesiredCapabilities();\n capabilities.setCapability(\"tunnel\", true);"
       }
     ],
     "dateModified": "2026-06-09T15:09:24+05:30"
@@ -122,7 +122,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 -----------------------------------------------------------------------------------------------------------------------------
 Applitools offers a cloud-based platform to help you perform AI Native, end-to-end visual testing and monitoring. The platform is designed to make life easier for automation testers by delivering a flexible way to directly integrate their test scripts without worrying about learning a new language or creating a new automation script.
 
-<BrandName /> integration with Applitools will help you perform automated cross browser testing on more than 2000 real browsers running on real operating systems hosted on a cloud-based Selenium Grid. You can execute your automation test script on <BrandName /> Selenium Grid directly from your Applitools instance.
+<BrandName /> integration with Applitools will help you perform automated cross browser testing on 3,000+ real browsers running on real operating systems hosted on a cloud-based Selenium Grid. You can execute your automation test script on <BrandName /> Selenium Grid directly from your Applitools instance.
 
 In this topic, you will learn about the:   
 * Prerequisites for integrating <BrandName /> with Applitools.
@@ -142,8 +142,8 @@ In this topic, you will learn about the:
 
 <div className="lambdatest__codeblock">
 <CodeBlock className="language-javascript">
-{`$ export LT_USERNAME= ${ YOUR_LAMBDATEST_USERNAME()}
-$ export LT_ACCESS_KEY= ${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
+{`export LT_USERNAME="${ YOUR_LAMBDATEST_USERNAME()}"
+export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 </CodeBlock>
 </div>
 
@@ -154,8 +154,8 @@ $ export LT_ACCESS_KEY= ${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
 
 <div className="lambdatest__codeblock">
 <CodeBlock className="language-javascript">
-{`$ set LT_USERNAME= ${ YOUR_LAMBDATEST_USERNAME()}
-$ set LT_ACCESS_KEY= ${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
+{`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
+set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
 </CodeBlock>
 </div>
 
@@ -167,7 +167,7 @@ $ set LT_ACCESS_KEY= ${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
         <VerifiedTag value="Verified" />
 
         ```
-        $ export APPLITOOLS_API_KEY=<your applitool api key> 
+        export APPLITOOLS_API_KEY="<your applitool api key>" 
         ```
 
     * For Windows: 
@@ -236,12 +236,12 @@ public class BasicDemo {
 	public static void setBatch() {
 		// Must be before ALL tests (at Class-level)
 		batch = new BatchInfo("Demo batch");
-		username = System.getProperty("LT_USERNAME", "${ YOUR_LAMBDATEST_USERNAME()}");
-		accesskey = System.getProperty("LT_ACCESS_KEY", "${ YOUR_LAMBDATEST_ACCESS_KEY()}");
+		username = isNullOrEmpty(System.getenv("LT_USERNAME")) ? "${ YOUR_LAMBDATEST_USERNAME()}" : System.getenv("LT_USERNAME");
+		accesskey = isNullOrEmpty(System.getenv("LT_ACCESS_KEY")) ? "${ YOUR_LAMBDATEST_ACCESS_KEY()}" : System.getenv("LT_ACCESS_KEY");
 		applitoolsApiKey = isNullOrEmpty(System.getenv("APPLITOOLS_API_KEY"))
 				? "Your Applitools Api Key"
 				: System.getenv("APPLITOOLS_API_KEY");
-		gridURL = "http://" + username + ":" + accesskey + "@hub.lambdatest.com/wd/hub";
+		gridURL = "https://" + username + ":" + accesskey + "@hub.lambdatest.com/wd/hub";
 	}
 	@Before
 	public void beforeEach() throws MalformedURLException {
@@ -317,7 +317,7 @@ $ mvn -Dtest=BasicDemo test
 
 ## Test Your Locally Hosted Applications On <BrandName /> From Applitools
 -----------------------------------------------------------------------------------------------------------------------------
-You can test your locally hosted or privately hosted projects with the <BrandName /> Selenium Grid cloud using the Lambda Tunnel app. All you would have to do is set up an SSH tunnel using Lambda Tunnel app and pass toggle tunnel = True via desired capabilities. Lambda Tunnel establishes a secure SSH protocol based tunnel that allows you in testing your locally hosted or privately hosted pages, even before they are made live.
+You can test your locally hosted or privately hosted projects with the <BrandName /> Selenium Grid cloud using the Lambda Tunnel app. All you would have to do is start the tunnel and set the `tunnel` capability to `true`. The tunnel lets you test your locally hosted or privately hosted pages, even before they are made live.
 
 >Refer to our [<BrandName /> Tunnel documentation](/docs/testing-locally-hosted-pages/) for more information.
 
@@ -334,10 +334,12 @@ To run your Applitools automation script for locally hosted web applications on 
 
 ```
  DesiredCapabilities capabilities = new DesiredCapabilities();
-         capability.setCapability("tunnel", true);
+ capabilities.setCapability("tunnel", true);
 ```
+
+With Selenium 4.9 or later, put `tunnel` in an `LT:Options` map. The Java client rejects such names at the top level. See [Selenium 4 capabilities](/support/docs/selenium-automation-capabilities/#selenium-4-capabilities-and-above).
 >**Important Note:**   
-Some Safari & IE browsers don't support automatic resolution of the URL string *localhost*. Therefore if you test on URLs like `http://localhost/` or `http://localhost:8080` etc., you would get an error in these browsers. A possible solution is to use `localhost.lambdatest.com` or replace the string *localhost* with a machine IP address. For example, if you wanted to test `http://localhost/dashboard` or, and your machine, IP is 192.168.2.6, you can instead try on `http://192.168.2.6/dashboard` or `https://localhost.lambdatest.com/dashboard`.
+Some Safari & IE browsers don't support automatic resolution of the URL string *localhost*. Therefore if you test on URLs like `http://localhost/` or `http://localhost:8080` etc., you would get an error in these browsers. A possible solution is to use `localhost.lambdatest.com` or replace the string *localhost* with a machine IP address. For example, if you wanted to test `http://localhost/dashboard` and your machine IP is 192.168.2.6, you can instead try on `http://192.168.2.6/dashboard` or `https://localhost.lambdatest.com/dashboard`.
 
 
 **Got Questions?**   

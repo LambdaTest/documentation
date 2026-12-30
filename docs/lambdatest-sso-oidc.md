@@ -172,7 +172,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 
 * * *
 
-<BrandName /> provides seamless Single Sign-On (SSO) integration with various identity providers using OpenID Connect (OIDC), enabling your team to access <BrandName /> using their existing organizational credentials. This managed SSO solution streamlines user management and enhances security by centralizing authentication through your identity provider.
+If your identity provider supports OpenID Connect (OIDC), your team can use it to sign in to <BrandName />. You create the application in your provider, and <BrandName /> support completes the connection.
 
 This comprehensive guide will walk you through configuring OIDC-based SSO between your <BrandName /> organization and your identity provider, using Azure AD as the example throughout the documentation.
 

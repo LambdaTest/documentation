@@ -86,7 +86,7 @@ The [<BrandName /> Chrome Extension](https://chrome.google.com/webstore/detail/l
 
 <BrandName /> Chrome Extension provides the following features:
 
-*   **Real Time Testing**: Perform Real-time tests of websites & web apps across 3000+ browsers & operating systems.
+*   **Real Time Testing**: Perform Real-time tests of websites & web apps across 10,000+ browser and operating system combinations.
 *   **Screenshot Testing**: [Run Screenshot tests](/support/docs/automated-screenshot-testing/) of websites & web apps across 25 different browsers & operating systems.
 *   **Schedule Screenshots**: Schedule screenshots with preferred date, time and configurations and capture screenshots automatically.
 *   **Geolocation Testing**: Test websites and web apps to check how it renders across different geographies.

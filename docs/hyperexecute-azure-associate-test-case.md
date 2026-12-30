@@ -87,7 +87,7 @@ After setting up a Test Plan, now you need to associate your test cases as well 
 
 Follow the steps below to compelete the test case association:
 
-**Step 1:** In your Visual Studio Code IDE, click on a **sln** file in a **C# project**.
+**Step 1:** In your Visual Studio IDE, click on a **sln** file in a **C# project**.
 
 > **NOTE :** Login with the same credentials for Visual Studio as in the Test Plan.
 

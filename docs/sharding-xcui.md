@@ -100,28 +100,28 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Code sample 2",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "chmod u+x <cliFileNAme>\n./<cliFileNAme> --u <userName> --k <accessKey> --verbose -i <yamlFileName>.yaml"
+        "text": "chmod u+x <cliFileName>\n./<cliFileName> --user <userName> --key <accessKey> --verbose --config <yamlFileName>.yaml"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "You can refer to this example and screenshot below",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "./hyperexecute --u my_user_name --k xyx123abc --verbose -i hyperexecute.yaml"
+        "text": "./hyperexecute --user my_user_name --key xyx123abc --verbose --config hyperexecute.yaml"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Filters in Sharding",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Java",
-        "text": "filters:\n      attributes:\n      - type: className\n        values: [\"LambdaUiKitIOSUITests\",\"LambdaUiKitIOSUITestsLaunchTests\"]\n      - type: testName\n        values: [\"LambdaUiKitIOSUITests/testverifyAppLaunch\"]"
+        "text": "<img loading=\"lazy\" src={require('../assets/images/app-automation/example-folder.webp').default} alt=\"cmd\" width=\"768\" height=\"373\" className=\"doc_img\"/>\n\n\n5. After the test is started you can follow the test on the below links.\n- [<BrandName /> Automation](https://www.testmuai.com/login/?redirectTo=https://appautomation.lambdatest.com/build)\n<img loading=\"lazy\" src={require('../assets/images/app-automation/sharding-appauto.webp').default} alt=\"cmd\" width=\"768\" height=\"373\" className=\"doc_img\"/>\n- [<BrandName /> HyperExecute](https://www.testmuai.com/login/?redirectTo=https://hyperexecute.lambdatest.com/hyperexecute)\n<img loading=\"lazy\" src={require('../assets/images/app-automation/sharding-he.webp').default} alt=\"cmd\" width=\"768\" height=\"373\" className=\"doc_img\"/>\n\n:::note\n**globalTimeout** ​ The globalTimeout value determines the maximum duration (in minutes) of a Job . It can be set between 5 and 180 minutes, and has a default value of 10 minutes. \n:::\n\n## Filters in Sharding\nYou can filter the Classes / Tests that you'd like to execute using filters.\nHere's an example of the same.\n\n<VerifiedTag value=\"Verified\" />\n\n```yaml\nfilters:\n      attributes:\n      - type: className\n        values: [\"LambdaUiKitIOSUITests\",\"LambdaUiKitIOSUITestsLaunchTests\"]\n      - type: testName\n        values: [\"LambdaUiKitIOSUITests/testverifyAppLaunch\"]"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "To implement the XCTestPlan in Sharding, add the xctestplan flag along with app and testSuite in the framework flag as shown below",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "framework:\n  name: \"ios/xcui\"\n  args:\n    \"app\" : \"lt://APP_ID\",\n    \"testSuite\": \"lt://TEST_SUITE_ID\",\n    \"xctestplan\" : \"lt://YOUR_XC_TEST_PLAN_ID\" #only when you want to use XCTestPlan"
+        "text": "framework:\n  name: \"ios/xcui\"\n  args:\n    app: \"lt://APP_ID\"\n    testSuite: \"lt://TEST_SUITE_ID\"\n    xctestplan: \"lt://YOUR_XC_TEST_PLAN_ID\" #only when you want to use XCTestPlan"
       }
     ],
     "dateModified": "2026-09-09T19:10:37+05:30"
@@ -140,7 +140,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 1,
           "name": "Step 1: Upload Your Application",
-          "text": "Upload your iOS application (.ipa file) to the TestMu AI servers using our REST API. You need to provide your Username and AccessKey in the format ``Username:AccessKey`` in the cURL command for authentication. Make sure to add the path of the appFile in the cURL request. Here is an example cURL request to upload your app using our REST API: Using App File: {`curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESS_KEY()}\" \\\\ --location --request POST 'https://manual-api.lambdatest.com/app/uploadFramework' \\\\ --form 'appFile=@\"/Users/macuser/Downloads/proverbial.ipa\"' \\\\ --form 'type=\"xcuit-ios\"'`} {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESS_KEY()}\" -X POST \"https://manual-api.lambdatest.com/app/uploadFramework\" -F \"appFile=@\"/Users/macuser/Downloads/proverbial.ipa\"\" -F \"type=\"xcuit-ios\"\"} Response of above cURL will be a JSON object containing the App URL of the format - APP123456789123456789 and will be used in the last step as appId.",
+          "text": "Upload your iOS application (.ipa file) to the TestMu AI servers using our REST API. You need to provide your Username and AccessKey in the format ``Username:AccessKey`` in the cURL command for authentication. Make sure to add the path of the appFile in the cURL request. Here is an example cURL request to upload your app using our REST API: Using App File: {`curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESS_KEY()}\" \\\\ --location --request POST 'https://manual-api.lambdatest.com/app/uploadFramework' \\\\ --form 'appFile=@\"/Users/macuser/Downloads/proverbial.ipa\"' \\\\ --form 'type=\"xcuit-ios\"'`} {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESS_KEY()}\" -X POST \"https://manual-api.lambdatest.com/app/uploadFramework\" -F \"appFile=@/Users/macuser/Downloads/proverbial.ipa\" -F \"type=xcuit-ios\"} Response of above cURL will be a JSON object containing the App URL of the format - APP123456789123456789 and will be used in the last step as appId.",
           "url": "https://www.testmuai.com/support/docs/sharding-rd-hyperexec/#step-1-upload-your-application"
         },
         {
@@ -217,7 +217,7 @@ Here is an example cURL request to upload your app using our REST API:
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-powershell">
-{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/uploadFramework" -F "appFile=@"/Users/macuser/Downloads/proverbial.ipa"" -F "type="xcuit-ios""`}
+{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/uploadFramework" -F "appFile=@/Users/macuser/Downloads/proverbial.ipa" -F "type=xcuit-ios"`}
   </CodeBlock>
 </div>
 
@@ -429,8 +429,8 @@ framework:
 If you are using the `deviceSelectionStrategy: all`, then in that case all the mentioned shards will be executed on all the devices.<br/>
 **For example:** There are 2 shards and 2 devices mentioned, then the 2 shards will be executed on 2 devices (2 Shards * 2 Devices).
 
-If you are using the `deviceSelectionStrategy: any`, then in that case all the mentioned shards will be executed on any one device from the list provided.<br/>
-**For example:** There are 2 shards and 2 devices mentioned, then the 2 shards will be executed on any device (2 shards * any device mentioned).
+If you are using the `deviceSelectionStrategy: any`, then each shard runs on one device from the list, not on every device.<br/>
+**For example:** There are 2 shards and 2 devices mentioned, then 2 shards run in total, each on any one of the devices (2 shards * any device mentioned).
 
 :::
 
@@ -451,13 +451,15 @@ If you are using the `deviceSelectionStrategy: any`, then in that case all the m
 <VerifiedTag value="Verified" />
 
 ```bash
-chmod u+x <cliFileNAme>
-./<cliFileNAme> --u <userName> --k <accessKey> --verbose -i <yamlFileName>.yaml
+chmod u+x <cliFileName>
+./<cliFileName> --user <userName> --key <accessKey> --verbose --config <yamlFileName>.yaml
 ```
 
 You can refer to this example and screenshot below:
 <VerifiedTag value="Verified" />
 
+```bash
+./hyperexecute --user my_user_name --key xyx123abc --verbose --config hyperexecute.yaml
 ```
 ./hyperexecute --u my_user_name --k xyx123abc --verbose -i hyperexecute.yaml
 ```
@@ -499,9 +501,9 @@ To implement the XCTestPlan in Sharding, add the `xctestplan` flag along with `a
 framework:
   name: "ios/xcui"
   args:
-    "app" : "lt://APP_ID",
-    "testSuite": "lt://TEST_SUITE_ID",
-    "xctestplan" : "lt://YOUR_XC_TEST_PLAN_ID" #only when you want to use XCTestPlan
+    app: "lt://APP_ID"
+    testSuite: "lt://TEST_SUITE_ID"
+    xctestplan: "lt://YOUR_XC_TEST_PLAN_ID" #only when you want to use XCTestPlan
 ```
 
 > Refer the documentation to learn how to use [XCTestPlan feature](/support/docs/xctestplan/).

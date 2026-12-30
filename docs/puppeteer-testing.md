@@ -95,7 +95,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Prerequisites",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "set LT_USERNAME=\"YOUR_LAMBDATEST_USERNAME\"\nset LT_ACCESS_KEY=\"YOUR_LAMBDATEST_ACCESS_KEY\""
+        "text": "set LT_USERNAME=YOUR_LAMBDATEST_USERNAME\nset LT_ACCESS_KEY=YOUR_LAMBDATEST_ACCESS_KEY"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -117,7 +117,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Run Your First Puppeteer Test",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "'use strict';\nconst { strict } = require('once');\nconst puppeteer = require('puppeteer');\nconst expect = require('chai').expect;\n\n(async () => {    \n    const capabilities = {\n        'browserName': 'Chrome',\n        'browserVersion': 'latest',\n        'LT:Options': {\n            'platform': 'Windows 10',\n            'build': 'puppeteer-build-1',\n            'name': 'My first Puppeteer test',\n            'resolution':'1366x768',\n            'user': process.env.LT_USERNAME || \"Your Username\",\n            'accessKey': process.env.LT_ACCESS_KEY || \"Your Access Key\",\n            'network': true\n        }\n   };\n    \n    try {\n        const browser = await puppeteer.connect({\n            browserWSEndpoint:\n                `wss://cdp.lambdatest.com/puppeteer?capabilities=${encodeURIComponent(JSON.stringify(capabilities))}`,\n        });\n\n        const page = await browser.newPage();\n        await page.setViewport({\n            width: 1024,\n            height: 768,\n            deviceScaleFactor: 1,\n          });\n        console.log(\"Navigating to LambdaTest\");\n        await page.goto('https://www.lambdatest.com/');\n        console.log(\"Navigating to Pricing\");\n        await page.goto('https://www.lambdatest.com/pricing');\n        console.log(\"Navigating to Automation\");\n        await page.goto('https://www.lambdatest.com/automation-testing');\n        console.log(\"Closing browser\");\n        await browser.close();\n\n    } catch (e) {\n        console.log(\"Error - \", e);\n    }\n})();"
+        "text": "'use strict';\nimport { connect } from 'puppeteer';\n\n(async () => {\n    const capabilities = {\n        'browserName': 'Chrome',\n        'browserVersion': 'latest',\n        'LT:Options': {\n            'platform': 'Windows 10',\n            'build': 'puppeteer-build-1',\n            'name': 'My first Puppeteer test',\n            'resolution': '1366x768',\n            'user': process.env.LT_USERNAME || \"Your Username\",\n            'accessKey': process.env.LT_ACCESS_KEY || \"Your Access Key\",\n            'network': true\n        }\n    };\n\n    let browser;\n    try {\n        browser = await connect({\n            browserWSEndpoint:\n                `wss://cdp.lambdatest.com/puppeteer?capabilities=${encodeURIComponent(JSON.stringify(capabilities))}`,\n        });\n\n        const page = await browser.newPage();\n        await page.setViewport({\n            width: 1024,\n            height: 768,\n            deviceScaleFactor: 1,\n        });\n        console.log(\"Navigating to LambdaTest\");\n        await page.goto('https://www.lambdatest.com/');\n        console.log(\"Navigating to Pricing\");\n        await page.goto('https://www.lambdatest.com/pricing');\n        console.log(\"Navigating to Automation\");\n        await page.goto('https://www.lambdatest.com/automation-testing');\n        console.log(\"Closing browser\");\n        await browser.close();\n\n    } catch (e) {\n        if (browser) {\n            const page = await browser.newPage();\n            await page.evaluate(_ => { }, `lambdatest_action: ${JSON.stringify({ action: 'setTestStatus', arguments: { status: 'failed', remark: \"Test Failed\" } })}`)\n            await browser.close();\n        }\n        console.log(\"Error - \", e);\n    }\n})();"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -145,7 +145,7 @@ Before you run a test, set up the sample project and your credentials.
 <a href="https://github.com/LambdaTest/puppeteer-sample" className="github__anchor"><img loading="lazy" src={require('../assets/images/icons/github.png').default} alt="GitHub icon linking to the TestMu AI Puppeteer sample repository"  className="doc_img"/> View on GitHub</a>
 :::
 
-1. Clone the TestMu AI Puppeteer repository on your system.
+1. Install [Node.js](https://nodejs.org/) 22.12 or newer, then clone the TestMu AI Puppeteer repository on your system.
 
 2. Install the npm dependencies.
 
@@ -170,8 +170,8 @@ npm install
 <VerifiedTag value="Verified" />
 
 ```bash
-set LT_USERNAME="YOUR_LAMBDATEST_USERNAME"
-set LT_ACCESS_KEY="YOUR_LAMBDATEST_ACCESS_KEY"
+set LT_USERNAME=YOUR_LAMBDATEST_USERNAME
+set LT_ACCESS_KEY=YOUR_LAMBDATEST_ACCESS_KEY
 ```
 
 **macOS/Linux**
@@ -209,11 +209,9 @@ Once these steps are complete, you can run your first Puppeteer test on TestMu A
 
 ```js
 'use strict';
-const { strict } = require('once');
-const puppeteer = require('puppeteer');
-const expect = require('chai').expect;
+import { connect } from 'puppeteer';
 
-(async () => {    
+(async () => {
     const capabilities = {
         'browserName': 'Chrome',
         'browserVersion': 'latest',
@@ -221,15 +219,16 @@ const expect = require('chai').expect;
             'platform': 'Windows 10',
             'build': 'puppeteer-build-1',
             'name': 'My first Puppeteer test',
-            'resolution':'1366x768',
+            'resolution': '1366x768',
             'user': process.env.LT_USERNAME || "Your Username",
             'accessKey': process.env.LT_ACCESS_KEY || "Your Access Key",
             'network': true
         }
-   };
-    
+    };
+
+    let browser;
     try {
-        const browser = await puppeteer.connect({
+        browser = await connect({
             browserWSEndpoint:
                 `wss://cdp.lambdatest.com/puppeteer?capabilities=${encodeURIComponent(JSON.stringify(capabilities))}`,
         });
@@ -239,17 +238,24 @@ const expect = require('chai').expect;
             width: 1024,
             height: 768,
             deviceScaleFactor: 1,
-          });
+        });
         console.log("Navigating to LambdaTest");
         await page.goto('https://www.lambdatest.com/');
         console.log("Navigating to Pricing");
         await page.goto('https://www.lambdatest.com/pricing');
         console.log("Navigating to Automation");
         await page.goto('https://www.lambdatest.com/automation-testing');
+
+        await page.evaluate(_ => { }, `lambdatest_action: ${JSON.stringify({ action: 'setTestStatus', arguments: { status: 'passed', remark: "Test Passed" } })}`)
         console.log("Closing browser");
         await browser.close();
 
     } catch (e) {
+        if (browser) {
+            const page = await browser.newPage();
+            await page.evaluate(_ => { }, `lambdatest_action: ${JSON.stringify({ action: 'setTestStatus', arguments: { status: 'failed', remark: "Test Failed" } })}`)
+            await browser.close();
+        }
         console.log("Error - ", e);
     }
 })();
