@@ -81,11 +81,9 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 
 ## What is <BrandName /> Web Scanner?
 
-<BrandName /> Web Scanner is an AI-powered, browser-based scanning platform designed to help teams identify and resolve visual and accessibility issues across web applications. It enables both automated Visual UI Regression Testing and WCAG-compliant Accessibility Testing, allowing organizations to proactively catch visual bugs and accessibility violations across thousands of URLs at scale.
+Web Scanner opens a list of your URLs in cloud browsers, on demand or on a schedule, and checks each page. It runs three kinds of scan: visual (what changed since the last scan), accessibility (WCAG issues) and performance (Lighthouse score and Core Web Vitals). It works on public sites, pages behind a login and local sites.
 
-This tool empowers QA teams, developers, and compliance managers to perform scheduled scans on public or locally-hosted sites, compare builds visually with pixel-perfect precision, and generate audit-ready accessibility reports.
-
-<img loading="lazy" src={require('../assets/images/web-scanner/web-scanner-dashboard.png').default} alt="Web Scanner Dashboard" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/web-scanner/web-scanner-dashboard.png').default} alt="Web Scanner Dashboard" className="doc_img" width="2890" height="1016" />
 
 ## Why Web Scanner?
 
@@ -108,7 +106,7 @@ Visual scans detect pixel-based layout changes, design mismatches, missing eleme
 #### Key Capabilities
 
 - **Cross-Browser Validation**: Test UI across Chrome, Firefox, Edge, and Safari.
-- **Responsive Testing**: Check layouts on 8 desktop sizes and 200+ mobile viewports (Android & iOS).
+- **Responsive Testing**: Check layouts on desktop, Android and iOS viewports.
 - **Custom Configurations**: Override defaults with your own SmartUI JSON settings.
 - **Accurate Screenshots**: Use delays to capture pages with animations or dynamic content.
 - **History & Comparison**: Access past scans to track changes, compare builds, and spot regressions.

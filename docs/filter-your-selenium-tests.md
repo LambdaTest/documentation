@@ -628,7 +628,7 @@ Create the AUTH_TOKEN by computing an MD5 hash of your `username:access_key` str
 MessageDigest m = MessageDigest.getInstance("MD5");
 String s = "username:access_key";
 m.update(s.getBytes(), 0, s.length());
-System.out.println("MD5: " + new BigInteger(1, m.digest()).toString(16));
+System.out.println("MD5: " + String.format("%032x", new BigInteger(1, m.digest())));
 ```
 
 </TabItem>
@@ -661,7 +661,7 @@ byte[] hashBytes = System.Security.Cryptography.MD5.Create().ComputeHash(inputBy
 StringBuilder sb = new StringBuilder();
 for (int i = 0; i < hashBytes.Length; i++)
 {
-    sb.Append(hashBytes[i].ToString("X2"));
+    sb.Append(hashBytes[i].ToString("x2"));
 }
 Console.WriteLine("AUTH_TOKEN: " + sb.ToString());
 ```
@@ -808,13 +808,12 @@ ltOptions.put("customData", new HashMap<String, Object>() {{
 <TabItem value="Python" label="Python" default>
 
 ```python title="Test.py"
-"LT:Options": {
-  "customData": {
-    "jiraTicket": "JIRA-12345",
-    "githubPR": "https://github.com/organization/repo/pull/678",
-    "testDescription": "This test validates login functionality under high load."
-  }
+lt_options["customData"] = {
+  "jiraTicket": "JIRA-12345",
+  "githubPR": "https://github.com/organization/repo/pull/678",
+  "testDescription": "This test validates login functionality under high load."
 }
+options.set_capability("LT:Options", lt_options)
 ```
 </TabItem>
 

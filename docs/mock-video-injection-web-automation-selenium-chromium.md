@@ -110,7 +110,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Python",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Python",
-        "text": "from selenium import webdriver\n\noptions = webdriver.ChromeOptions()\noptions.add_argument(\"--use-fake-ui-for-media-stream\")\noptions.add_argument(\"--use-fake-device-for-media-stream\")\noptions.add_argument(\"--use-file-for-fake-video-capture=/home/ltuser/Downloads/sample_640x360.mjpeg\")\n\nlt_options = {\n    \"platform\": \"Linux\",\n    \"build\": \"Mock Video Injection Test\",\n    \"name\": \"Fake Camera Feed Test\",\n    \"video\": True,\n    \"w3c\": True,\n}\n\noptions.set_capability(\"LT:Options\", lt_options)\noptions.set_capability(\"lambda:userFiles\", [\"sample_640x360.mjpeg\"])\n\ndriver = webdriver.Remote(\n    command_executor=f\"https://{LT_USERNAME}:{LT_ACCESS_KEY}@hub.lambdatest.com/wd/hub\",\n    options=options,\n)"
+        "text": "import os\nfrom selenium import webdriver\n\nLT_USERNAME = os.environ[\"LT_USERNAME\"]\nLT_ACCESS_KEY = os.environ[\"LT_ACCESS_KEY\"]\n\noptions = webdriver.ChromeOptions()\noptions.add_argument(\"--use-fake-ui-for-media-stream\")\noptions.add_argument(\"--use-fake-device-for-media-stream\")\noptions.add_argument(\"--use-file-for-fake-video-capture=/home/ltuser/Downloads/sample_640x360.mjpeg\")\n\nlt_options = {\n    \"platform\": \"Linux\",\n    \"build\": \"Mock Video Injection Test\",\n    \"name\": \"Fake Camera Feed Test\",\n    \"video\": True,\n    \"w3c\": True,\n}\n\noptions.set_capability(\"LT:Options\", lt_options)\noptions.set_capability(\"lambda:userFiles\", [\"sample_640x360.mjpeg\"])\n\ndriver = webdriver.Remote(\n    command_executor=f\"https://{LT_USERNAME}:{LT_ACCESS_KEY}@hub.lambdatest.com/wd/hub\",\n    options=options,\n)"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -247,6 +247,9 @@ import org.openqa.selenium.remote.RemoteWebDriver;
 import java.net.URL;
 import java.util.*;
 
+String LT_USERNAME = System.getenv("LT_USERNAME");
+String LT_ACCESS_KEY = System.getenv("LT_ACCESS_KEY");
+
 ChromeOptions options = new ChromeOptions();
 
 options.addArguments(
@@ -280,12 +283,16 @@ RemoteWebDriver driver = new RemoteWebDriver(
 <VerifiedTag value="Verified" />
 
 ```python
+import os
 from selenium import webdriver
 
 options = webdriver.ChromeOptions()
 options.add_argument("--use-fake-ui-for-media-stream")
 options.add_argument("--use-fake-device-for-media-stream")
 options.add_argument("--use-file-for-fake-video-capture=/home/ltuser/Downloads/sample_640x360.mjpeg")
+
+LT_USERNAME = os.environ["LT_USERNAME"]
+LT_ACCESS_KEY = os.environ["LT_ACCESS_KEY"]
 
 lt_options = {
     "platform": "Linux",

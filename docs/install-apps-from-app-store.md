@@ -74,7 +74,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 
 # How to Test Apps Installed via App Store?
 
-The Apple App Store is a digital marketplace for purchasing and downloading mobile applications on iOS devices. <BrandName /> allows you to install apps directly from the App Store and test them on real iOS devices, ensuring that they perform well in actual user environments.
+You can install an app from the App Store on a <BrandName /> real iOS device and test it by hand. You need an Apple ID. For beta builds, see [install apps from TestFlight](/support/docs/install-apps-from-test-flight/).
 
 Let's dive in to learn how to test apps installed from App Store.
 

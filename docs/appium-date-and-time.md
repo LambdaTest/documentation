@@ -121,15 +121,15 @@ To modify the date and time settings programmatically, use the `lambda_executor`
 <VerifiedTag value="Verified" />
 
 <CodeBlock language="js">
-{`driver.execute_script('lambda_executor: { 
+{`driver.execute_script('''lambda_executor: { 
   "action": "updateDeviceSettings", 
   "arguments": { 
     "customDate": "Jun 20 2025", 
     "customTime": "15:05", 
     "twelveHourTime": "On", 
-    "setAutomatically": "On" 
+    "setAutomatically": "Off" 
   } 
-}')`}
+}''')`}
 </CodeBlock>
 
 

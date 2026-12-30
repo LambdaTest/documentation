@@ -117,7 +117,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Annotation Start",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Java",
-        "text": "driver.execute_script(\"lambdatest_executor: {\\\"action\\\": \\\"stepcontext\\\", \\\"arguments\\\": {\\\"data\\\": \\\"youtube\\\", \\\"level\\\": \\\"debug\\\"}}\");"
+        "text": "((JavascriptExecutor) driver).executeScript(\"lambdatest_executor: {\\\"action\\\": \\\"stepcontext\\\", \\\"arguments\\\": {\\\"data\\\": \\\"youtube\\\", \\\"level\\\": \\\"debug\\\"}}\");"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -144,7 +144,7 @@ import VirtualDeviceTag from '../src/component/virtualDevice';
 <VirtualDeviceTag value="Virtual Device" />
 
 
-This document will help you provide lambdahooks which can be used to improve your test scripts to easily debug your test cases for **App Automation on Real Devices** on **<BrandName /> Cloud**.
+Lambda hooks are commands you run inside an Appium test to talk to the <BrandName /> platform. Use them to set the test's name, status and remark, mark where each test case starts and ends, label command logs, and install or remove apps during a session.
 
 ## Adding custom status & remark
 
@@ -163,7 +163,7 @@ Arguments | Example
 ((JavascriptExecutor) driver).executeScript("lambda-hook: {\"action\": \"setTestStatus\",\"arguments\": {\"status\":\"failed\", \"remark\":\"This is a sample remark for failed test \"}} ");
 ```
 
-Here is a sample automation script in Java for the sample status & remark. Ensure to update the ```app_url```, ```username``` & ```accesskey``` in the below code.
+Here is a sample automation script in Java for the sample status & remark. Set the `LT_USERNAME` and `LT_ACCESS_KEY` environment variables, and update `app_url` in the below code.
 
 <VerifiedTag value="Verified" />
 
@@ -190,8 +190,7 @@ public class vanilla_android {
             capabilities.setCapability("build", "Java Vanilla - Android");
             capabilities.setCapability("name", "Sample Test Java");
 
-            //Enter your Username & Accesskey here:            
-            driver = new AppiumDriver(new URL("https://" +userName + ":" + accessKey + "@mobile-hub.lambdatest.com/wd/hub"), capabilities); 
+            driver = new AppiumDriver(new URL("https://" + System.getenv("LT_USERNAME") + ":" + System.getenv("LT_ACCESS_KEY") + "@mobile-hub.lambdatest.com/wd/hub"), capabilities); 
 
             MobileElement color = (MobileElement) driver.findElement(MobileBy.id("com.lambdatest.proverbial:id/color"));
             color.click();
@@ -199,9 +198,12 @@ public class vanilla_android {
             //Javascript Executor for marking the status and custom remark.
             //highlight-next-line
             ((JavascriptExecutor) driver).executeScript("lambda-hook: {\"action\": \"setTestStatus\",\"arguments\": {\"status\":\"failed\", \"remark\":\"This is a sample remark for failed test \"}} ");
+        } finally {
+            // The driver.quit statement is required, otherwise the test continues to execute, leading to a timeout.
+            if (driver != null) {
+                driver.quit();
+            }
         }
-        // The driver.quit statement is required, otherwise the test continues to execute, leading to a timeout.
-        driver.quit();
     }
 }
 ```
@@ -350,7 +352,7 @@ Each call returns a message to your script stating whether the status was set or
 
 Any command logs executed between `lambda-testCase-start` and `lambda-testCase-end` will be labeled with the name you provide. The name should not exceed `255` characters. 
 
-You can also filter the command logs based on these labels.A screenshot has been provided below, demonstrating the use of labels and how to filter command logs based on them.
+You can also filter the command logs based on these labels. A screenshot has been provided below, demonstrating the use of labels and how to filter command logs based on them.
 
 ![Test Cases](../assets/images/real-device-app-testing/Test-Cases.png)
 
@@ -392,7 +394,7 @@ Command Annotations allow you to add metadata and debugging information to your 
 <VerifiedTag value="Verified" />
 
 ```java
-driver.execute_script("lambdatest_executor: {\"action\": \"stepcontext\", \"arguments\": {\"data\": \"youtube\", \"level\": \"debug\"}}");
+((JavascriptExecutor) driver).executeScript("lambdatest_executor: {\"action\": \"stepcontext\", \"arguments\": {\"data\": \"youtube\", \"level\": \"debug\"}}");
 ```
 
 **Arguments:**

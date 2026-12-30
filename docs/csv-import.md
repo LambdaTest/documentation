@@ -76,7 +76,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
     "dateModified": "2026-09-09T19:10:37+05:30"
   }) }}
 />
-CSV import in Test Manager allows seamless import of existing test cases from various sources, making the transition and consolidation of testing assets effortless.
+To bring test cases from a spreadsheet or another tool into Test Manager, save them as a CSV file, upload it, and match the columns to Test Manager fields.
 
 A CSV import can do two things:
 

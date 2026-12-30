@@ -114,7 +114,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Generate Reports for Authenticated Pages (macOS)",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "await page.evaluate(() => {}, `lambdatest_action: ${JSON.stringify({ \n  action: 'lighthouseReport', \n  arguments: { url: 'https://www.example.com', \n  args: '--extra-headers \n  \"{\\\\\"authtoken\\\\\": \\\\\"YOUR_AUTH_TOKEN\\\\\"}\"' \n} })}`);"
+        "text": "await page.evaluate(() => {}, `lambdatest_action: ${JSON.stringify({ \n  action: 'lighthouseReport', \n  arguments: { url: 'https://www.example.com', \n  args: '--extra-headers \"{\\\\\"authtoken\\\\\": \\\\\"YOUR_AUTH_TOKEN\\\\\"}\"' \n} })}`);"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -208,8 +208,7 @@ await page.evaluate(() => {}, `lambdatest_action: ${JSON.stringify({
 await page.evaluate(() => {}, `lambdatest_action: ${JSON.stringify({ 
   action: 'lighthouseReport', 
   arguments: { url: 'https://www.example.com', 
-  args: '--extra-headers 
-  "{\\"authtoken\\": \\"YOUR_AUTH_TOKEN\\"}"' 
+  args: '--extra-headers "{\\"authtoken\\": \\"YOUR_AUTH_TOKEN\\"}"' 
 } })}`);
 ```
 </TabItem>

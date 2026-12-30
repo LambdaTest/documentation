@@ -74,7 +74,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 
 # Link Jira Issues with Test Manager
 
-Test Manager enhances its functionality by seamlessly linking test cases with Jira issues. This integration ensures a reliable connection between your testing activities and Jira tasks, optimizing project management and collaboration across teams.
+Link a Jira issue to a test case, test run or step in Test Manager to see which work each test covers and which bugs it found.
 
 ### Initial Setup and Configuration
 

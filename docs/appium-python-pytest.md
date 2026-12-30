@@ -101,14 +101,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "be \"setup\", \"call\", \"teardown\"",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n<\/TabItem>\n\n<TabItem value=\"android\" label=\"Android\" default>\n\n```python title=\"conftest.py\"\nfrom os import environ\nimport pytest\nfrom appium import webdriver\n\n@pytest.fixture(scope='function')\ndef test_setup_android(request):\n    test_name = request.node.name\n    build = environ.get('BUILD', \"Pytest Android Sample\")\n    caps = {}\n    caps[\"deviceName\"] = \"Galaxy S21 5G\"\n    caps[\"platformName\"] = \"Android\"\n    caps[\"platformVersion\"] = \"11\"\n    caps[\"app\"] = \"lt://proverbial-android\"   #Enter the app (.apk) url here\n    caps[\"isRealMobile\"] = True\n    caps['build'] = build\n    caps['name'] = test_name\n    caps['project'] = project_name\n    driver = webdriver.Remote(\"https://<username>:<accessKey>@mobile-hub.lambdatest.com/wd/hub\", caps)  #Add LambdaTest username and accessKey here\n    request.cls.driver = driver\n    \n    yield driver\n    \n    def fin():\n        #browser.execute_script(\"lambda-status=\".format(str(not request.node.rep_call.failed if \"passed\" else \"failed\").lower()))\n        if request.node.rep_call.failed:\n            driver.execute_script('lambda-status=failed')\n        else:\n            driver.execute_script('lambda-status=passed')\n        driver.quit()\n    request.addfinalizer(fin)\n    \n@pytest.hookimpl(tryfirst=True, hookwrapper=True)\ndef pytest_runtest_makereport(item, call):\n    # this sets the result as a test attribute for LambdaTest reporting.\n    # execute all other hooks to obtain the report object\n    outcome = yield\n    rep = outcome.get_result()\n\n    # set an report attribute for each phase of a call, which can\n    # be \"setup\", \"call\", \"teardown\"\n    setattr(item, \"rep_\" + rep.when, rep)"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Step 5: Configure the Test Capabilities (iOS)",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "text",
-        "text": "\n<\/TabItem>\n<TabItem value=\"android-config\" label=\"Android\" default>\n\n```python title=\"Android(.apk)\"\n   caps = {\n      \"deviceName\": \"Galaxy S21 5G\",\n      \"platformName\": \"Android\",\n      \"platformVersion\": \"11\",\n      \"app\": \"lt://proverbial-android\"     # Enter the app (.apk) URL here,\n      \"isRealMobile\": True,\n      \"build\": build,\n      \"name\": test_name,\n      \"project\": project_name\n   }"
+        "text": "from os import environ\nimport pytest\nfrom appium import webdriver\nfrom appium.options.common import AppiumOptions\n\ndef finalize_driver(request, driver):\n    def fin():\n        if request.node.rep_call.failed:\n            driver.execute_script('lambda-status=failed')\n        else:\n            driver.execute_script('lambda-status=passed')\n        driver.quit()\n    request.addfinalizer(fin)\n\n@pytest.fixture(scope='function')\ndef test_setup_android(request):\n    test_name = request.node.name\n    build = environ.get('BUILD', \"Pytest Android Sample\")\n\n    caps = {\n        \"lt:options\": {\n            \"w3c\": True,\n            \"platformName\": \"Android\",\n            \"deviceName\": \"Galaxy.*\",\n            \"platformVersion\": \"11\",\n            \"isRealMobile\": True,\n            \"app\": \"lt://proverbial-android\",   # Enter the app url here\n            \"build\": build,\n            \"name\": test_name\n        }\n    }\n\n    driver = webdriver.Remote(\"https://<username>:<accessKey>@mobile-hub.lambdatest.com/wd/hub\",\n            options=AppiumOptions().load_capabilities(caps))\n    request.cls.driver = driver\n    finalize_driver(request, driver)\n\n    yield driver\n\n@pytest.hookimpl(tryfirst=True, hookwrapper=True)\ndef pytest_runtest_makereport(item, call):\n    # this sets the result as a test attribute for LambdaTest reporting.\n    # execute all other hooks to obtain the report object\n    outcome = yield\n    rep = outcome.get_result()\n\n    # set an report attribute for each phase of a call, which can\n    # be \"setup\", \"call\", \"teardown\"\n    setattr(item, \"rep_\" + rep.when, rep)"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -122,21 +115,21 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Step 6: Execute and Monitor your Tests (iOS)",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "pytest test_ios.py"
+        "text": "pytest tests/test_ios.py\n"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Step 6: Execute and Monitor your Tests (Android)",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "pytest test.py"
+        "text": "pytest tests/test_android.py\n"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "The pytest-skill package includes",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "pytest-skill/\n\u251c\u2500\u2500 SKILL.md\n\u2514\u2500\u2500 reference/\n    \u251c\u2500\u2500 playbook.md\n    \u2514\u2500\u2500 advanced-patterns.md"
+        "text": "pytest-skill/\n├── SKILL.md\n└── reference/\n    ├── playbook.md\n    └── advanced-patterns.md"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -170,14 +163,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 2,
           "name": "Step 2: Setup the Environment Variables",
-          "text": "You need to export your environment variables LTUSERNAME and LTACCESSKEY* that are available in your TestMu AI Profile page. Run the below mentioned commands in your terminal to setup the environment variables. {`export LTUSERNAME=\"${ YOURLAMBDATEST_USERNAME()}\" export LTACCESSKEY=\"${ YOURLAMBDATESTACCESS_KEY()}\"`} {`set LTUSERNAME=\"${ YOURLAMBDATEST_USERNAME()}\" set LTACCESSKEY=\"${ YOURLAMBDATESTACCESS_KEY()}\"`}",
+          "text": "You need to export your environment variables LTUSERNAME and LTACCESSKEY* that are available in your TestMu AI Profile page. Run the below mentioned commands in your terminal to setup the environment variables. {`export LTUSERNAME=\"${ YOURLAMBDATEST_USERNAME()}\" export LTACCESSKEY=\"${ YOURLAMBDATESTACCESS_KEY()}\"`} {`set LT_USERNAME=${ YOURLAMBDATEST_USERNAME()} set LT_ACCESS_KEY=${ YOURLAMBDATESTACCESS_KEY()}`}",
           "url": "https://www.testmuai.com/support/docs/appium-python-pytest/#step-2-setup-the-environment-variables"
         },
         {
           "@type": "HowToStep",
           "position": 3,
           "name": "Step 3: Upload your Application",
-          "text": "Upload your iOS application (.ipa file) or android application (.apk or .aab file) to the TestMu AI servers using our REST API. You need to provide your Username and AccessKey in the format Username:AccessKey in the cURL command for authentication. Make sure to add the path of the appFile in the cURL request. Below is an example cURL request to upload your app using our REST API: {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" -X POST \"https://manual-api.lambdatest.com/app/upload/realDevice\" -F \"appFile=@\"/Users/macuser/Downloads/proverbialandroid.apk\"\" -F \"name=\"proverbial_app\"\"} {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" -X POST \"https://manual-api.lambdatest.com/app/upload/realDevice\" -F \"url=:https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbialandroid.apk\" -F \"name=Proverbial_App\"} If you do not have any .apk or .ipa file, you can run your sample tests on TestMu AI by using our sample apps, :link: Android app or :link: iOS app. Response of above cURL will be a JSON object containing the APP_URL of the format - lt://APP123456789123456789 and will be used in the next step",
+          "text": "Upload your iOS application (.ipa file) or android application (.apk or .aab file) to the TestMu AI servers using our REST API. You need to provide your Username and AccessKey in the format Username:AccessKey in the cURL command for authentication. Make sure to add the path of the appFile in the cURL request. Below is an example cURL request to upload your app using our REST API: {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" -X POST \"https://manual-api.lambdatest.com/app/upload/realDevice\" -F \"appFile=@/Users/macuser/Downloads/proverbial_android.apk\" -F \"name=proverbial_app\"} {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" -X POST \"https://manual-api.lambdatest.com/app/upload/realDevice\" -F \"url=https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_android.apk\" -F \"name=Proverbial_App\"} If you do not have any .apk or .ipa file, you can run your sample tests on TestMu AI by using our sample apps, :link: Android app or :link: iOS app. Response of above cURL will be a JSON object containing the APP_URL of the format - lt://APP123456789123456789 and will be used in the next step",
           "url": "https://www.testmuai.com/support/docs/appium-python-pytest/#step-3-upload-your-application"
         },
         {
@@ -207,7 +200,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 />
 
 
-In this documentation, you will learn how to trigger a automation script of **Pytest** for application testing with **Appium** on <BrandName />, set the [**desired capabilities**](/support/docs/desired-capabilities-in-appium/) for appium testing, and other advanced features of <BrandName />.
+With Pytest, an Appium run on <BrandName /> is one command: `pytest tests/test_android.py` for Android or `pytest tests/test_ios.py` for iOS. First you upload the app and put its ID in the [capabilities](/support/docs/desired-capabilities-in-appium/), as shown below.
 
 ## Prerequisites
 
@@ -233,7 +226,7 @@ All the code samples in this documentation can be found on **<BrandName />'s Git
 
 ### Step 2: Setup the Environment Variables
 
-You need to export your environment variables *LT_USERNAME* and *LT_ACCESS_KEY* that are available in your [<BrandName /> Profile page](https://www.testmuai.com/login/?redirectTo=https://accounts.lambdatest.com/security). Run the below mentioned commands in your terminal to setup the environment variables.
+You need to export your environment variables *LT_USERNAME* and *LT_ACCESS_KEY* that are available in your [<BrandName /> Profile page](https://www.testmuai.com/login/?redirectTo=https://accounts.lambdatest.com/security). Run the below mentioned commands in your terminal to setup the environment variables. The sample script does not read these two variables, so also enter the same values in the script, as the next steps show.
 
 <Tabs className="docs__val">
 <TabItem value="bash" label="Linux / MacOS" default>
@@ -253,8 +246,8 @@ export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-powershell">
-  {`set LT_USERNAME="${ YOUR_LAMBDATEST_USERNAME()}"
-set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
+  {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
+set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
   </CodeBlock>
 </div>
 </TabItem>
@@ -273,7 +266,7 @@ Make sure to add the path of the **appFile** in the cURL request. Below is an ex
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-bash">
-      {`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "appFile=@"/Users/macuser/Downloads/proverbial_android.apk"" -F "name="proverbial_app""`}
+      {`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "appFile=@/Users/macuser/Downloads/proverbial_android.apk" -F "name=proverbial_app"`}
     </CodeBlock>
   </div>
 </TabItem>
@@ -284,7 +277,7 @@ Make sure to add the path of the **appFile** in the cURL request. Below is an ex
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-bash">
-      {`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "url=:https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_android.apk" -F "name=Proverbial_App"`}
+      {`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "url=https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_android.apk" -F "name=Proverbial_App"`}
     </CodeBlock>
   </div>
 </TabItem>
@@ -301,7 +294,7 @@ Make sure to add the path of the **appFile** in the cURL request. Below is an ex
 
 ### Step 4: Update your Automation Script
 
-An automation script for the sample application given above has been provided here. Ensure to update the `APP_URL`, `username` and `accessKey` in the code scripts before running the tests.
+The script below passes the capabilities through `AppiumOptions`, which the current Appium Python client needs. Update the `APP_URL`, `username` and `accessKey` in the code scripts before running the tests.
 
 <VerifiedTag value="Verified" />
 
@@ -309,38 +302,46 @@ An automation script for the sample application given above has been provided he
 
 <TabItem value="ios" label="iOS" default>
 
-```python title="ios.py"
+```python title="conftest.py"
 from os import environ
 import pytest
 from appium import webdriver
+from appium.options.common import AppiumOptions
 
-@pytest.fixture(scope='function')
-def test_setup_ios(request):
-    test_name = request.node.name
-    build = environ.get('BUILD', "Pytest IOS Sample")
-    caps = {}
-    caps["deviceName"] = "iPhone 11"
-    caps["platformName"] = "iOS"
-    caps["platformVersion"] = "14"
-    caps["app"] = "lt://proverbial-ios"     #Enter the app (.ipa) url here
-    caps["isRealMobile"] = True
-    caps['build'] = build
-    caps['name'] = test_name
-    caps['project'] = project_name
-    driver = webdriver.Remote("https://<username>:<accessKey>@mobile-hub.lambdatest.com/wd/hub", caps)   #Add LambdaTest username and accessKey here
-    request.cls.driver = driver
-    
-    yield driver
-    
+def finalize_driver(request, driver):
     def fin():
-        #browser.execute_script("lambda-status=".format(str(not request.node.rep_call.failed if "passed" else "failed").lower()))
         if request.node.rep_call.failed:
             driver.execute_script('lambda-status=failed')
         else:
             driver.execute_script('lambda-status=passed')
         driver.quit()
     request.addfinalizer(fin)
-    
+
+@pytest.fixture(scope='function')
+def test_setup_ios(request):
+    test_name = request.node.name
+    build = environ.get('BUILD', "Pytest iOS Sample")
+
+    caps = {
+        "lt:options": {
+            "w3c": True,
+            "platformName": "iOS",
+            "deviceName": "iPhone.*",
+            "platformVersion": "14",
+            "isRealMobile": True,
+            "app": "lt://proverbial-ios",   # Enter the app url here
+            "build": build,
+            "name": test_name
+        }
+    }
+
+    driver = webdriver.Remote("https://<username>:<accessKey>@mobile-hub.lambdatest.com/wd/hub",
+            options=AppiumOptions().load_capabilities(caps))
+    request.cls.driver = driver
+    finalize_driver(request, driver)
+
+    yield driver
+
 @pytest.hookimpl(tryfirst=True, hookwrapper=True)
 def pytest_runtest_makereport(item, call):
     # this sets the result as a test attribute for LambdaTest reporting.
@@ -361,34 +362,42 @@ def pytest_runtest_makereport(item, call):
 from os import environ
 import pytest
 from appium import webdriver
+from appium.options.common import AppiumOptions
 
-@pytest.fixture(scope='function')
-def test_setup_android(request):
-    test_name = request.node.name
-    build = environ.get('BUILD', "Pytest Android Sample")
-    caps = {}
-    caps["deviceName"] = "Galaxy S21 5G"
-    caps["platformName"] = "Android"
-    caps["platformVersion"] = "11"
-    caps["app"] = "lt://proverbial-android"   #Enter the app (.apk) url here
-    caps["isRealMobile"] = True
-    caps['build'] = build
-    caps['name'] = test_name
-    caps['project'] = project_name
-    driver = webdriver.Remote("https://<username>:<accessKey>@mobile-hub.lambdatest.com/wd/hub", caps)  #Add LambdaTest username and accessKey here
-    request.cls.driver = driver
-    
-    yield driver
-    
+def finalize_driver(request, driver):
     def fin():
-        #browser.execute_script("lambda-status=".format(str(not request.node.rep_call.failed if "passed" else "failed").lower()))
         if request.node.rep_call.failed:
             driver.execute_script('lambda-status=failed')
         else:
             driver.execute_script('lambda-status=passed')
         driver.quit()
     request.addfinalizer(fin)
-    
+
+@pytest.fixture(scope='function')
+def test_setup_android(request):
+    test_name = request.node.name
+    build = environ.get('BUILD', "Pytest Android Sample")
+
+    caps = {
+        "lt:options": {
+            "w3c": True,
+            "platformName": "Android",
+            "deviceName": "Galaxy.*",
+            "platformVersion": "11",
+            "isRealMobile": True,
+            "app": "lt://proverbial-android",   # Enter the app url here
+            "build": build,
+            "name": test_name
+        }
+    }
+
+    driver = webdriver.Remote("https://<username>:<accessKey>@mobile-hub.lambdatest.com/wd/hub",
+            options=AppiumOptions().load_capabilities(caps))
+    request.cls.driver = driver
+    finalize_driver(request, driver)
+
+    yield driver
+
 @pytest.hookimpl(tryfirst=True, hookwrapper=True)
 def pytest_runtest_makereport(item, call):
     # this sets the result as a test attribute for LambdaTest reporting.
@@ -418,32 +427,36 @@ The capabilities object in the sample code are defined as:
 <TabItem value="ios-config" label="iOS" default>
 
 ```python title="iOS(.ipa)"
-   caps = {
-      "deviceName": "iPhone 11",
-      "platformName": "iOS",
-      "platformVersion": "14",
-      "app": "lt://proverbial-ios"     # Enter the app (.ipa) URL here,
-      "isRealMobile": True,
-      "build": build,
-      "name": test_name,
-      "project": project_name
-   }
+caps = {
+    "lt:options": {
+        "w3c": True,
+        "platformName": "iOS",
+        "deviceName": "iPhone.*",
+        "platformVersion": "14",
+        "isRealMobile": True,
+        "app": "lt://proverbial-ios",   #Enter the app (.ipa) url here
+        "build": build,
+        "name": test_name
+    }
+}
 ```
 
 </TabItem>
 <TabItem value="android-config" label="Android" default>
 
 ```python title="Android(.apk)"
-   caps = {
-      "deviceName": "Galaxy S21 5G",
-      "platformName": "Android",
-      "platformVersion": "11",
-      "app": "lt://proverbial-android"     # Enter the app (.apk) URL here,
-      "isRealMobile": True,
-      "build": build,
-      "name": test_name,
-      "project": project_name
-   }
+caps = {
+    "lt:options": {
+        "w3c": True,
+        "platformName": "Android",
+        "deviceName": "Galaxy.*",
+        "platformVersion": "11",
+        "isRealMobile": True,
+        "app": "lt://proverbial-android",   #Enter the app (.apk) url here
+        "build": build,
+        "name": test_name
+    }
+}
 ```
 
 </TabItem>
@@ -453,8 +466,8 @@ The capabilities object in the sample code are defined as:
 
 :::info
 
-- You must add the generated **APP_URL** to the `app` capability in the config file.
-- You must set **isRealMobile** capability to `False` in the config file to run on **Virtual Devices**
+- Put the generated **APP_URL** in the `app` capability.
+- To run on **Virtual Devices**, set the **isRealMobile** capability to `False`
 - You can generate capabilities for your test requirements with the help of our inbuilt [**Capabilities Generator tool**](https://www.testmuai.com/capabilities-generator/).For more details, please refer to our guide on [**Desired Capabilities in Appium**](/support/docs/desired-capabilities-in-appium/).
 
 :::
@@ -478,7 +491,7 @@ pip install -r requirements.txt
 <TabItem value="ios" label="iOS" default>
 
 ```bash
-pytest test_ios.py
+pytest tests/test_ios.py
 ```
 
 </TabItem>
@@ -486,7 +499,7 @@ pytest test_ios.py
 <TabItem value="android" label="Android" default>
 
 ```bash
-pytest test.py
+pytest tests/test_android.py
 ```
 
 </TabItem>
