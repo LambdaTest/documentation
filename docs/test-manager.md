@@ -147,7 +147,7 @@ If you don’t have a project yet, [create your first Test Manager project](/sup
 3. Under **Test Manager**, select **Test cases**. You’ll see the repository for that project.
 4. Choose how to add a test case. To enter a title, select **Add Test Case**. To describe a scenario, select **Generate with AI**, then **Generate scenarios**. To import a CSV file, open the arrow next to **Add Test Case** and select **Import CSV**.
 
-   <img loading="lazy" src={require('../assets/images/test-manager/ai-test-factory/standard.jpg').default} alt="Test cases toolbar with Generate with AI, Add Test Case and the arrow for import options" className="doc_img"/>
+   <img loading="lazy" src={require('../assets/images/test-manager/ai-test-factory/standard.png').default} alt="Test cases toolbar with Generate with AI, Add Test Case and the arrow for import options" className="doc_img"/>
 
 5. **Organize and run** by grouping test cases into folders, creating a test run, assigning testers, and executing.
 6. **Connect your tools** under Integrations: Jira or Azure DevOps to sync test cases and defects, or Linear to link its issues to your test cases and runs.

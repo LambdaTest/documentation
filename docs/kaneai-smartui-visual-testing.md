@@ -102,7 +102,7 @@ The **Visual Comparison** step works in both web tests and app tests. This guide
 ### Initiate a Web Test
 In the AI Test Factory sidebar, select **KaneAI Agent**. Select **Quick author** below the prompt. Under **Browser test**, select **Desktop**. You can set **Network Configuration**, **Environment**, **Timezone**, **Chrome Options** and **Custom Headers** before you select **Author Test**.
 
-<img loading="lazy" src={require('../assets/images/test-manager/ai-test-factory/desktop.jpg').default} alt="Desktop selected in the Quick author drawer" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/test-manager/ai-test-factory/desktop.webp').default} alt="Desktop selected in the Quick author drawer" className="doc_img"/>
 
 ### Add a Visual Comparison Step
 Author your test by writing steps in plain language, such as `go to lambdatest`.

@@ -116,13 +116,13 @@ The welcome message changes to **Proverbial**. Wait for the first step to pass.
 
 **Step 7:** When you see **Recording steps**, tap **TEXT** directly on the device. The welcome message returns. KaneAI adds a second step marked **Manual Interaction**.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/new-experience/android.jpg').default} alt="Android sample app with TEXT highlighted and the typed and manually recorded steps on the left" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/new-experience/android.webp').default} alt="Android sample app with TEXT highlighted and the typed and manually recorded steps on the left" className="doc_img"/>
 
 You can [pause recording](/support/docs/kaneai-manual-interaction/#pause-recording) to interact without adding a step.
 
 **Step 8:** Select **Save** in the upper right. KaneAI saves the test in the project and folder you chose before launching the device.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/new-experience/app-save.jpg').default} alt="Save button beside Exit in the mobile app authoring toolbar" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/new-experience/app-save.png').default} alt="Save button beside Exit in the mobile app authoring toolbar" className="doc_img"/>
 
 **Step 9:** Open **Test Summary** to check the generated name, folder and [save state](/support/docs/kaneai-authoring-session/#save-states). The example below includes an optional [accessibility scan](/support/docs/kaneai-mobile-app-accessibility/) after the two taps.
 

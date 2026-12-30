@@ -214,7 +214,7 @@ Use **Search module** or filter by **Tags** or **Created by**, then select the m
 Modules that contain If-Else blocks or While Loops can be imported only into KaneAI test cases, not into manual test cases in Test Manager. This applies to the Classic experience. Modules that use variables, parameters, or secrets can be imported into both. See [Importing Modules into Test Cases](/support/docs/create-modules/#importing-modules-into-test-cases).
 :::
 
-<img loading="lazy" src={require('../assets/images/kane-ai/new-experience/module.jpg').default} alt="Add Module drawer with Search module, Tags and Created by filters" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/new-experience/module.png').default} alt="Add Module drawer with Search module, Tags and Created by filters" className="doc_img"/>
 
 ### Step 3: Execute
 

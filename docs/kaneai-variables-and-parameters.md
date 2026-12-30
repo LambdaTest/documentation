@@ -83,7 +83,7 @@ KaneAI provides variables, secrets, smart variables, parameters, Datasets, and F
 :::tip
 In the AI Test Factory sidebar, select **Library**. Under **Variables**, choose **Global variables**, **Parameters**, **Secrets**, **Smart variables** or **Files**. To manage **Datasets**, open your project under **Test Manager** instead.
 
-<img loading="lazy" src={require('../assets/images/test-manager/ai-test-factory/variables.jpg').default} alt="Library navigation with shared data types under Variables" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/test-manager/ai-test-factory/variables.png').default} alt="Library navigation with shared data types under Variables" className="doc_img"/>
 :::
     
 <!-- ### Core Features -->

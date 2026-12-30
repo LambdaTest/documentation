@@ -91,7 +91,7 @@ With KaneAI's geolocation feature, you can simulate user interactions from diffe
 
 **Step 1:** In **KaneAI Agent**, select **Quick author**. Under **Browser test**, select **Desktop**. In **Network Configuration**, choose **Geolocation**. Open **Select Geolocation**, search for a region and select it.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/test-factory/geo.jpg').default} alt="Network Configuration set to Geolocation with the region search open" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/test-factory/geo.webp').default} alt="Network Configuration set to Geolocation with the region search open" className="doc_img"/>
 
 **Step 2 :** Run your web test on KaneAI with traffic proxied through the selected region.
 

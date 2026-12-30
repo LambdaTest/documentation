@@ -95,7 +95,7 @@ This model is the same across Desktop Web, Mobile Web, and Mobile App authoring,
 **Available on request.** Please reach out to Support to enable it. These features are partially rolled out and will soon be generally available for all users.
 :::
 
-<img loading="lazy" src={require('../assets/images/kane-ai/new-experience/overview.jpg').default} alt="New Experience with a verified assertion, a recorded click, the instruction field and the live browser" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/new-experience/overview.webp').default} alt="New Experience with a verified assertion, a recorded click, the instruction field and the live browser" className="doc_img"/>
 
 ## Session States
 
@@ -318,7 +318,7 @@ All four run actions stay available in Authoring Steps, but because the cursor i
 
 In **Paused**, open the three-dot menu on a step. For example, select **Place cursor before** on a recorded click to insert a step before it. The available actions depend on the step and the cursor position.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/new-experience/steps.jpg').default} alt="Paused step menu showing run actions and Place cursor before" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/new-experience/steps.webp').default} alt="Paused step menu showing run actions and Place cursor before" className="doc_img"/>
 
 ### Blocks run as a unit
 

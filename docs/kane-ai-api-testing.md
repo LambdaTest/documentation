@@ -89,7 +89,7 @@ To start API testing on KaneAI, create a web test using the PetStore API, a comm
 
 Type `/` in the step input and select **Add an API**. The **Create an API call** dialog opens.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/new-experience/slash.jpg').default} alt="Add an API in the desktop authoring menu" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/new-experience/slash.png').default} alt="Add an API in the desktop authoring menu" className="doc_img"/>
 
 ## 2. Adding a Curl Command
 

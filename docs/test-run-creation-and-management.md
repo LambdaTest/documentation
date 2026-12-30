@@ -99,7 +99,7 @@ You can also start a test run from **Test cases**, with the test cases you selec
 1. In **Test cases**, select one or more test cases. To select every test case in the folder or filtered list, select the checkbox beside the search bar, then click **Select all** if it appears.
 2. Click **Create Test Run** in the bar above the list.
 
-<img loading="lazy" src={require('../assets/images/test-manager/test-factory/tm-case-run.jpg').default} alt="Create Test Run above the selected test cases" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/test-manager/test-factory/tm-case-run.webp').default} alt="Create Test Run above the selected test cases" className="doc_img"/>
 
 3. In the **Create Test Run** panel, enter a **Test run name**. Tags, milestones, and a description are optional.
 4. Check how many test cases will be added at the bottom of the panel, and click **Create Test Run**.
@@ -376,7 +376,7 @@ A filter bar above the test instance list lets you narrow down a test run by:
 
 Filters work on both Manual and Automation test runs, apply at the **All Test Instances** view as well as at any folder, and persist as you switch between folders. The active filter state is also reflected in the page URL, so you can bookmark or share a filtered view.
 
-<img loading="lazy" src={require('../assets/images/test-manager/test-factory/tm-filters.jpg').default} alt="Search instance, Tags, Status, Assignee and More in the All Test Instances toolbar" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/test-manager/test-factory/tm-filters.png').default} alt="Search instance, Tags, Status, Assignee and More in the All Test Instances toolbar" className="doc_img"/>
 
 :::note Supported Custom Field types
 Custom Fields can be filtered only for types: **Single Select Dropdown**, **Multi Select Dropdown**, **User**, **Boolean**, and **Date**. Of these, **Single Select Dropdown**, **Multi Select Dropdown**, and **User** can also be excluded with **Not Equals**.

@@ -112,7 +112,7 @@ A test case that has only a title, with no steps or description, is still scanne
 
 1. In your project, select **Test cases** under **Test Manager**. Select **Review Duplicates** in the toolbar.
 
-<img loading="lazy" src={require('../assets/images/test-manager/test-factory/tm-review.jpg').default} alt="Review Duplicates beside Generate with AI and Add Test Case" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/test-manager/test-factory/tm-review.png').default} alt="Review Duplicates beside Generate with AI and Add Test Case" className="doc_img"/>
 
 2. In the **Review Duplicates** panel, configure **Scan Settings**:
 

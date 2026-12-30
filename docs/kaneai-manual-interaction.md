@@ -290,11 +290,11 @@ This use case applies when you need to move or adjust an element using a click a
 
 2. Drag **Drag me to my target** over **Drop here**.
 
-   <img loading="lazy" src={require('../assets/images/kane-ai/new-experience/manual-target.jpg').default} alt="Drag me to my target beside the Drop here area in Demo 2" className="doc_img img_center"/>
+   <img loading="lazy" src={require('../assets/images/kane-ai/new-experience/manual-target.png').default} alt="Drag me to my target beside the Drop here area in Demo 2" className="doc_img img_center"/>
 
 3. Release the mouse. Check that the item appears inside the teal target.
 
-   <img loading="lazy" src={require('../assets/images/kane-ai/new-experience/manual-drop.jpg').default} alt="The dragged item inside the teal drop area in Demo 2" className="doc_img img_center"/>
+   <img loading="lazy" src={require('../assets/images/kane-ai/new-experience/manual-drop.png').default} alt="The dragged item inside the teal drop area in Demo 2" className="doc_img img_center"/>
 
 4. KaneAI records the click and drag action as a test step.
 
@@ -316,7 +316,7 @@ Sliders are often easier to handle by interacting directly rather than describin
 
 4. Release the slider and check the value below it. In this example, the value changed from 5 to 43.
 
-   <img loading="lazy" src={require('../assets/images/kane-ai/new-experience/manual-value.jpg').default} alt="First slider with its displayed value changed from 5 to 43" className="doc_img img_center"/>
+   <img loading="lazy" src={require('../assets/images/kane-ai/new-experience/manual-value.webp').default} alt="First slider with its displayed value changed from 5 to 43" className="doc_img img_center"/>
 
 5. KaneAI records the slider movement as a test step.
 

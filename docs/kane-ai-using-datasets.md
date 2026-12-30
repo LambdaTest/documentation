@@ -85,7 +85,7 @@ Datasets in KaneAI-<BrandName /> allow you to manage and reuse input values for 
 Navigate to **Datasets** within your Test Manager project and review the existing data sets.
 > **Note :** Parameters act as placeholders for data, enabling test cases to use varying inputs.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/test-factory/bank-datasets.jpg').default} alt="Datasets toolbar with Search Datasets and Create Dataset" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/test-factory/bank-datasets.png').default} alt="Datasets toolbar with Search Datasets and Create Dataset" className="doc_img"/>
 
 Every test case which uses parameters in KaneAI automatically generates a Default Dataset during authoring. Example: a Default Dataset might capture initial values like form submissions.
 
