@@ -87,9 +87,9 @@ Use **New experience** to record a tap and save a mobile app test. Follow the ex
 
 Check the project at the top of the page. Select **Quick author** below the prompt.
 
-<img loading="lazy" src={require('../assets/images/test-manager/ai-test-factory/quick.jpg').default} alt="Quick author below the KaneAI Agent prompt, next to Generate tests" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/test-manager/test-factory/quick-author.webp').default} alt="Quick author below the KaneAI Agent prompt, next to Generate tests" className="doc_img"/>
 
-**Step 2:** Select **New experience** and check the project and folder under **Save test to**. Under **App test**, select **Real Device**. Choose **Android** or **iOS**.
+**Step 2:** If you see the experience selector, choose **New experience**. Check the project and folder under **Save test to**. Under **App test**, select **Real Device**. Choose **Android** or **iOS**.
 
 <img loading="lazy" src={require('../assets/images/test-manager/ai-test-factory/app.jpg').default} alt="App test options with Real Device selected above Virtual Mobile" className="doc_img"/>
 
@@ -98,7 +98,7 @@ For this example, select **Android** and choose **Sample App.apk**. For your own
 **Step 3:** Choose your preferred device and the OS version.
 
 
-**Step 4:** You can also select advanced configurations from the Advanced Settings option. 
+**Step 4:** To customize the session, open **Advanced Settings** (optional).
 
 <img loading="lazy" src={require('../assets/images/kane-ai/features/author-app-test/kaneai-author-app-test-advanced-settings.webp').default} alt="Advanced Settings for Android showing Network Configuration, Environment, Auto-login through Google, GPS Location and Session Settings" className="doc_img"/>
 

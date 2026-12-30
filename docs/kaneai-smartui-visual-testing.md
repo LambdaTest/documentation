@@ -95,7 +95,7 @@ The **Visual Comparison** step works in both web tests and app tests. This guide
 | Visual Regression settings in Advanced Configurations | Custom browsers, viewports and devices | Not used. Screenshots come from the devices the test runs on |
 | Baselines are kept per | Browser and viewport | Device |
 
-<img loading="lazy" src={require('../assets/images/test-manager/ai-test-factory/quick.jpg').default} alt="Quick author below the KaneAI Agent prompt" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/test-manager/test-factory/quick-author.webp').default} alt="Quick author below the KaneAI Agent prompt" className="doc_img"/>
 
 ## Creating Your First Visual Test
 

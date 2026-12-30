@@ -94,7 +94,7 @@ This is useful when you need to ensure that API calls, response codes, payloads,
 
 - In **Add assertion on Network Logs**, search for a request with a JSON response. Filter by **Method** or **Status** to narrow the list.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/new-experience/network.jpg').default} alt="Network assertion drawer with Search, Method and Status filters" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/test-factory/network-assertion-filters.webp').default} alt="Network assertion drawer with Search, Method and Status filters" className="doc_img"/>
 
 :::note Latest call used for assertions
 If the same API is called multiple times, KaneAI uses only the **latest matching call** available when the assertion step runs. This applies even if you selected an earlier call in the network logs; selecting that entry does not make the assertion validate the earlier call.
