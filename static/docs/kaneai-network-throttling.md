@@ -22,7 +22,9 @@ You can create session-specific throttling by selecting the `Custom` option.
 For your mobile app test session, network throttling can be set up in advance by applying those settings from the start of the Authoring session, or you can modify them at any point during the session.
 
 ### Selecting Network Setting
-- Go to `Advanced Settings` in the `Create App Test` section to add Network Throttling setting in advance.
+- In **KaneAI Agent**, select **Quick author**.
+- Under **App test**, select **Real Device**.
+- Open **Advanced Settings** and choose a profile under **Network Throttling**.
 
 You can select desired Network setting & your session will start with that setting.
 
@@ -33,11 +35,9 @@ KaneAI always honors the configured network throttling profile during authoring 
 Low-bandwidth profiles also affect your authoring session, so application actions may take longer. Select **No Throttling** when you do not need to simulate a restricted network connection.
 
 ## Changing Network Throttling setting mid session :
-To change Network Throttling setting in between the Authoring session:
+In a **New Experience** Android app session, type `/` in the step input and select **Network throttling**.
 
-- Click on the `Change network throttling` present in Actions Tab, or type `/` to access it.
-
-- Then select desired Network setting.
+In **Change network profile**, choose a profile. Select **No Throttling** to remove the restriction.
 
 A change in the network throttling profile is recorded as a step in the test case. The selected profile applies during authoring and when that step executes in a test run.
 

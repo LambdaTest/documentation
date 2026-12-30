@@ -11,7 +11,7 @@ This guide provides a detailed walkthrough for utilizing parameters in KaneAI to
 
 ### Seed Value and test case values
 
-The **Seed Value** is defined with a global parameter in **KaneAI** > **Variables** > **Parameters**. It prepopulates a new parameter column when that parameter is first used in a test case. The test case stores its own value in row 1 of its Default Dataset, so you can use the same parameter with different values in different test cases without changing the global Seed Value.
+The **Seed Value** is defined with a global parameter in **Library** > **Parameters**. It prepopulates a new parameter column when that parameter is first used in a test case. The test case stores its own value in row 1 of its Default Dataset, so you can use the same parameter with different values in different test cases without changing the global Seed Value.
 
 If a Dataset cell is empty, KaneAI uses the empty value; it does not fall back to the Seed Value.
 
@@ -34,7 +34,7 @@ John Doe,john.doe@example.com,Bengaluru,Pro
 
 ### Import the parameters
 
-1. Go to **KaneAI** > **Variables** > **Parameters**.
+1. Go to **Library** > **Parameters**.
 2. Open the dropdown next to **Create new** and select **Import CSV**.
 3. Drag your file into the panel, or click **Browse CSV file**. To start from a template, click **Download Sample CSV**.
 
@@ -72,7 +72,7 @@ Each import is a one-time copy of the file, so later changes to the CSV don't up
 Parameters are visible to everyone in your organization, and the import doesn't flag columns that look sensitive. Remove passwords, tokens, and similar values from the CSV, and store them as [Secrets](/support/docs/kane-ai-secrets/) instead.
 
 ## Define Parameters in a Web or App Agent Test
-- Navigate to the specific web agent test URL and configure the test to accept input parameters.
+In a Web or App Agent session, type `/` in the step input to see the available actions.
 
 ## Create a parameter in a test
 
@@ -123,11 +123,11 @@ Upon completing the test, review the Test Summary Page, where all utilized param
 ## Using parameters for test runs
 
 ### Step 1: Navigate to Test Project
-Open the Test Project dashboard and go to the **Test Run** section.
+In your project, select **Test runs** under **Test Manager**.
 
 ### Step 2: Create a New Test Run
-- Click **Create New Test Run** and name it (e.g., parameters test run).
-- Select the KaneAI-generated test cases.
+- Click **Create Test Run** and name it (e.g., parameters test run).
+- Under **Type**, select **KaneAI Generated**.
 - Optionally, add a description or relevant tags.
 - Click **Create Test Run**.
 

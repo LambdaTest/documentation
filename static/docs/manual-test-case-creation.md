@@ -6,9 +6,9 @@ Test Manager streamlines the process of creating, managing, and editing test cas
 
 ## Creating a Test Case
 
-After selecting your project, type your test case **title** to create a new test case. You can create a **folders** to organize and store the test cases.
+In the AI Test Factory sidebar, select **Projects** and open your project. Under **Test Manager**, select **Test cases**. You can organize your cases in folders.
 
-To add a new test case, click on the **Add Test Case** button on the right side or use `Command + \` for Mac and `Control + \` for Windows shortcut to create a new test case.
+Select **Add Test Case** and enter a title. You can also create a test case with `Command + \` on Mac or `Control + \` on Windows.
 
 Press **shift + Enter** to create multiple test cases simultaneously.
 
@@ -18,7 +18,7 @@ After test case is created you will be redirected to a screen listing all the te
 
 ## Work With the Folders Panel
 
-The folders panel on the left of the **Test Cases** tab lists your folders under **Repository**, followed by **Shared Incoming** and **Archived**.
+The folders panel on the left of **Test cases** lists your folders under **Repository**, followed by **Shared Incoming** and **Archived**.
 
 ### Read the Folder Counts
 
@@ -29,7 +29,7 @@ Each folder shows two counts, such as `3/12`:
 
 Hover over the counts to see them spelled out, for example **3 in this folder · 12 with subfolders**. A folder without subfolders shows only the first part, such as **5 in this folder**, and a folder with no test cases shows no count. Archived test cases are counted only in the **Archived** view.
 
-The same counts are shown wherever this folder tree appears, such as the **Test Runs** tab, a test run's **Folders** sidebar, and the folder tree you pick test cases from when you create a test run.
+The same counts are shown wherever this folder tree appears, such as **Test runs**, a test run's **Folders** sidebar, and the folder tree you pick test cases from when you create a test run.
 
 ### Resize or Collapse the Panel
 
@@ -37,7 +37,7 @@ The same counts are shown wherever this folder tree appears, such as the **Test 
 - To resize from the keyboard, move to the panel's edge with **Tab**, then press **←** or **→**. **Home** sets the narrowest width and **End** the widest.
 - Click the button next to **Repository** to collapse the panel. It collapses the whole panel, whichever of **Repository**, **Shared Incoming**, or **Archived** you have open. To expand it again, click the button next to the folder name above the test case list.
 
-With the panel collapsed, the test case list uses the full width of the page. The panel's width and whether it is collapsed are remembered in your browser, separately for the **Test Cases** and **Test Runs** tabs.
+With the panel collapsed, the test case list uses the full width of the page. The panel's width and whether it is collapsed are remembered in your browser, separately for **Test cases** and **Test runs**.
 
 ## Filter Test Cases
 
@@ -163,7 +163,7 @@ The same preview is used for step and remark attachments on a test instance duri
 
 ### Test Case Steps
 
-Test Steps can be accessed from the `Test Steps` section, present in the Summary Page of a Test Case.
+In **Test Summary**, select **Test steps** next to **Test details**.
 
 The Test Manager offers a comprehensive Steps section with a rich text editor and these features:
 

@@ -10,7 +10,7 @@ With KaneAI's geolocation feature, you can simulate user interactions from diffe
 
 ### Steps to Use Geolocation
 
-**Step 1 :** Select the **Geolocation** option from the **Advanced Settings** and choose your desired region.
+**Step 1:** In **KaneAI Agent**, select **Quick author**. Under **Browser test**, select **Desktop**. In **Network Configuration**, choose **Geolocation**. Open **Select Geolocation**, search for a region and select it.
 
 **Step 2 :** Run your web test on KaneAI with traffic proxied through the selected region.
 
@@ -23,11 +23,11 @@ KaneAI also supports tunneling to allow you to test websites hosted locally or b
 
 ### Steps to Use Tunnel
 
-**Step 1 :** Configure the tunnel using the [LT tunnel binary](/support/docs/testing-locally-hosted-pages/#lambdatest-tunnel-guide) with `--env ht-prod` mode enabled. You can use the following command to trigger your tunnel:
+**Step 1 :** Configure the tunnel using the [LT tunnel binary](/support/docs/testing-locally-hosted-pages/#download-the-tunnel-binary) with `--env ht-prod` mode enabled. You can use the following command to trigger your tunnel:
 
 {`./LT --user ${YOUR_LAMBDATEST_USERNAME()} --key ${YOUR_LAMBDATEST_ACCESS_KEY()}  --env ht-prod -v -n TUNNEL_NAME`}
 
-**Step 2 :** Select the tunnel from the **Advanced Settings** on KaneAI and choose the tunnel that you have spun up.
+**Step 2:** In **KaneAI Agent**, select **Quick author** and choose **Desktop** under **Browser test**. In **Network Configuration**, choose **Tunnel** and select your running tunnel.
 
 **Step 3 :** Run your web test on KaneAI from a locally hosted webpage.
 

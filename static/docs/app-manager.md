@@ -93,6 +93,7 @@ The **OS Filter** on the **Builds** tab lets you narrow the builds of an app by 
 The selected filter is kept when you reload the page.
 
 ## Framework Support
+
 Apps and test suites uploaded for **Espresso**, **XCUITest** and **Flutter** tests are listed in the App Manager along with your other builds. They appear under the same app as the builds that share their Package Name or Bundle ID.
 
 | Framework | Platform | Build Type |
@@ -107,6 +108,7 @@ Apps and test suites uploaded for **Espresso**, **XCUITest** and **Flutter** tes
 - An app uploaded for a framework can be run on a Real Device by clicking the **Green Run** button. A test suite is listed for reference and cannot be run from the App Manager.
 
 ### Release Notes for Versions
+
 For each app version, you can add multiline release notes to help differentiate between multiple builds.
 - To add release notes, open the three dots menu on the desired version in the App Card and click Version Details.
 
@@ -119,6 +121,7 @@ For each app version, you can add multiline release notes to help differentiate 
 - Only the owner of the version has permission to add or edit release notes, Other users can only view them.
 
 ## Launching an App on a Real Device
+
 Once a specific version is selected:
 
  **Step 1:** Click the **Run App** button beside the version you want to test.

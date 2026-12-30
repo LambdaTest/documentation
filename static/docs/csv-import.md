@@ -29,7 +29,9 @@ Follow these steps to import test cases using a CSV file:
 
 ### 1. Upload CSV file
 - **Choose Project:** Select the project into which you want to import the test cases.
-- **CSV Upload Option:** If you have created a new project, you’ll see the **Drop your CSV or browse** option. Alternatively, navigate to ` Add Test Case > Import CSV ` to initiate the import.
+- Under **Test Manager**, select **Test cases**. Open the arrow next to **Add Test Case** and select **Import CSV**. In a new project, you can also use **Drop your CSV or browse**.
+
+- Drop your CSV file into the upload area or select **browse**.
 
 - **Select CSV Layout:** Tell Test Manager how your file is arranged:
   - **Test cases use a single row** — steps, outcomes, or BDDs of a test case are combined in one row and indexed like: ``` 1. Go to lambdatest.com 2. click on login button ```

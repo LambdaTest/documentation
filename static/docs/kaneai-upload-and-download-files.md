@@ -16,33 +16,36 @@ This guide provides a step-by-step process for uploading and downloading files w
 ## Steps to Upload a File
 ### Step 1: Initiate a Test Session
 - Log in to your TestMu AI account.
-- Click on **Create a Web Test** to start a new session within Kane AI.
+- Select **KaneAI Agent** in the AI Test Factory sidebar.
+- Select **Quick author** below the prompt.
+- Under **Browser test**, select **Desktop**.
+- Select **Author Test**.
 
 ### Step 2: Navigate to the Upload Section
 - Within the test session, navigate to the specific webpage where file uploads are required.
-- Type a **`slash (/)`**  to access the file selection menu.
+- Type `/` in the step input and select **Upload file**.
 
 ### Step 3: Select Files for Upload
-- Choose to either:
-    - Select from pre-uploaded files.
-    - Upload files from your local system.
+- Open **Select file** to choose an existing file.
+- To add a local file, open **Upload from local**. Drag in a file or browse for it. Enter an **Alias** unique to your organization. Use `{{file.}}` to reference it in a step.
+
 > - Ensure the upload limit does not exceed 5 files per session.
 > - Supported file formats:
 >    - **Images :** JPG, JPEG, PNG, GIF (Maximum size: 10 MB)
 >    - **Videos :** MP4 (Maximum size: 50 MB)
 >    - **Files :** XLS, XLSX, DOC, DOCX, PDF, CSV, TXT, CRT, CER, GED, GPX, XML, PBIX, ZIP, JSON (Maximum size: 15 MB)
-- Click **Add File** to confirm your selection.
+
+- Select **Add file** to confirm your selection.
 
 ### Step 4: File Upload Process
-- Upon clicking **Add File**, the selected files are uploaded successfully to the downloads folder within the session.
-- These files are treated as variables and their paths are dynamically assigned.
-- These variables are named with prefix `FILE_`
+- The uploaded file appears in the session’s downloads folder.
+- If your web session assigns a `FILE_` variable, its value points to the file’s path in the session.
 
 The `FILE_` variable behavior described above applies to **Web tests**. In **App tests** no file variable is created. See [File Upload in App Tests](#file-upload-in-app-tests) below for more information.
 
 ### Step 5: Accessing Uploaded Files
 - In the test environment, type upload in the command field.
-- Select the required file from the available list using **double-curly braces syntax** (e.g.,`upload {{FILE_IMAGE_1_PNG}} in upload section`).
+- For a file with an alias, enter a command such as `Upload {{file.profile_image}} to the form`. If your web session assigns a `FILE_` variable instead, use its exact name, for example `{{FILE_IMAGE_1_PNG}}`.
 - Kane AI will detect the appropriate action for uploading and provide relevant options.
 - On the right panel, all downloaded files in the session’s downloads folder will be displayed.
 
@@ -71,13 +74,13 @@ The file upload and download functionality in Kane AI enhances test automation b
 
 ## Save a session download as a reusable File
 
-If the website downloads a file during Web Agent authoring, you can save that downloaded item as a global File. Open the session's **Download** panel, choose the downloaded file, and save it to **Files** with a unique alias. The saved File then appears in **KaneAI** > **Variables** > **Files** and can be used by other test cases. A session download is not added to the global Files list until you save it there.
+If the website downloads a file during Web Agent authoring, you can save that downloaded item as a global File. Open the session's **Download** panel, choose the downloaded file, and save it to **Files** with a unique alias. The saved File then appears in **Library** > **Files** and can be used by other test cases. A session download is not added to the global Files list until you save it there.
 
 ## Create and use global Files
 
 You can also create a global File from a local file before authoring a test:
 
-1. Open **KaneAI** > **Variables** > **Files** and click **New File**.
+1. In the AI Test Factory sidebar, select **Library**. Open **Files** and select **New File**.
 2. Choose a local file, enter an alias, and click **Create File**.
 3. In a Web Agent instruction, reference it as `{{file.alias}}`, such as `Upload {{file.profile_image}} to the form`.
 

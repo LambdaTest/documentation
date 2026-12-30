@@ -28,7 +28,8 @@ For passwords, tokens, and other sensitive values that differ by environment, us
 Variables can be created in the following ways:
 
 ### Using Slash "/" Command in authoring session
-You can define variables directly by using the `/` command in the step input and select "Add a variable" option. You are allowed to create _global_ and _environment_ variables using this approach and define their values.
+Type `/` in the step input and select **Variable**. In **Create new variable**, enter a **Name** and **Initial Value**. Choose the global or environment **Scope**, then select **Create variable**.
+
 The value of variables can be edited by clicking on the variables listing icon on the top right.
 
 ### Using Natural Language in authoring session
@@ -40,8 +41,8 @@ Set username as John
 This will automatically create a _local_ variable `{{username}}` with the value "John".
 For such _local_ variables, only the scope of the variable can be changed to a global with an option to enable the persist check which ensures that the value when updated in one session or test execution gets persistes across sessions and test executions.
 
-### Via UI from Variables page
-By visiting the [variables page](https://www.testmuai.com/login/?redirectTo=https://kaneai.lambdatest.com/variables), you can click on "Create new" option and add relevant details and scope. You can list of all global and environment variables on this page.
+### From Library {#via-ui-from-variables-page}
+In the AI Test Factory sidebar, select **Library**. Open **Global variables** and select **Create new**. Enter the variable details and choose the scope.
 You can edit the session value for the variables here which will lead to updation of the value in all new test executions and sessions for that variable.
 
 ### From a Manual Interaction step
@@ -138,7 +139,7 @@ For example, if `web_url` is not defined in the Production environment, a step t
 The variable "web_url" is not defined in environment "production".
 ```
 
-To fix it, add the variable to that environment from the [variables page](https://www.testmuai.com/login/?redirectTo=https://kaneai.lambdatest.com/variables), or end the session and select an environment that defines it.
+To fix it, add the variable to that environment from **Library**, or end the session and select an environment that defines it.
 
 KaneAI does not check your test's variables against the environment when you select it. A missing variable is reported only when the step that uses it runs.
 

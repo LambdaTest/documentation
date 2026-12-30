@@ -6,12 +6,14 @@ Test cases play a pivotal role in ensuring the systematic execution of testing a
 
 Creating projects within Test Manager is the foundational step in organizing and managing your testing activities. Projects serve as containers for your test cases, allowing you to categorize and structure your testing efforts effectively.
 
-## How to to Create a Project
+## How to Create a Project {#how-to-to-create-a-project}
 
-1. Log in to the Test Manager and navigate to the dashboard - [http://test-manager.lambdatest.com/](https://www.testmuai.com/login/?redirectTo=http://test-manager.lambdatest.com/)
+1. In the AI Test Factory sidebar, select **Projects**.
+2. Select **Create project**.
+3. Under **Project type**, choose **Standard** for managing test cases and runs or **Agentic** for generating use cases from sources.
 
-2. Click on the **Create Project** button.
-
-3. Enter the **Project name**, **Description**, and **Tag(s)**. Be descriptive to ensure clarity for all team members. Click on **Create** to complete the project creation.
+4. Enter a **Project name**.
+5. Add a **Description** and **Tags** to help your team find the project.
+6. Select **Create**.
 
 Projects can share test cases with each other, so one project can act as a central repository for others. To control whether a project can share or receive test cases, see [Share Test Cases Across Projects](/support/docs/share-test-cases-across-projects/#turn-on-sharing-in-project-settings).

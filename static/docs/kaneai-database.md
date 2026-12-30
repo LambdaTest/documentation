@@ -8,11 +8,11 @@ This document provides a step-by-step process to connect databases within the Ka
 
 ## Creating a database connection
 
-To begin, you need to access the [database connections](https://www.testmuai.com/login/?redirectTo=https://kaneai.lambdatest.com/databases "database connections") page within KaneAI and initiate the creation of a new connection by clicking on **Create New Connection**.
+In the AI Test Factory sidebar, select **Library**. Under **Setup**, select **Database connections**, then select **Create new connection**.
 
 ### Add connection details
 
-Select the connection type as either TCP/IP or over SSH. Enter the database name and choose from available database types, including MySQL, PostgreSQL, MSSQL, Oracle, Mongo DB, and GCP Spanner.
+Select the connection type as either TCP/IP or over SSH. Enter a **Connection Name** and choose from available database types, including MySQL, PostgreSQL, MSSQL, Oracle, Mongo DB, and GCP Spanner.
 
 Provide a description and input your host name, port, username, and other relevant details. You can enter the password using an **organisation-level secret** or directly entering the password. For PostgreSQL, ensure you select the database name.
 
@@ -38,7 +38,7 @@ So, your command will look like:
 
 ## Using Database queries within KaneAI session
 
-Navigate within your KaneAI session. Use the slash command to add a database query. All connected databases will be visible, allowing you to view the schema or directly enter a query. For instances like GCP Spanner, the schema discovery will automatically show all user-created tables and column data types for the configured database.
+In the step input, type `/` and select **Add database query**. All connected databases will be visible, allowing you to view the schema or directly enter a query. For instances like GCP Spanner, the schema discovery will automatically show all user-created tables and column data types for the configured database.
 
 To perform a query, you can select any connected database and input your query to execute. You can leverage variables or parameters as well within the query to make your tests even more robust.
 

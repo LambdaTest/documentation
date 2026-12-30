@@ -60,7 +60,7 @@ Use **Back** to change your configuration selection.
 
 **Advanced Configurations** opens a separate section in the drawer. Settings apply to every supported instance in the run and are kept when you return to review.
 
-For **Evidence Reporting**, the sections are **Test configuration**, **Network settings**, and **Reports**. They include settings such as Self-maintenance, Auto-approve changes, Timezone, Tunnel, Geolocation, and report delivery. Available options depend on the test platform and selected configurations.
+For **Evidence Reporting**, the drawer opens on **Test Configurations**. Other sections can include **Policy**, **Network Settings**, **Performance**, **Visual Regression**, **Accessibility Testing**, and **Reports**. They include settings such as Self-maintenance, Auto-approve changes, Timezone, Tunnel, Geolocation, and report delivery. Available options depend on the test platform and selected configurations.
 
 **Classic** runs use their corresponding execution settings, including console and network logs and retries. For details on both modes, see [Advanced Configurations](/support/docs/kaneai-hyperexecute-test-run-execution/#advanced-configurations).
 

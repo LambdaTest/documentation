@@ -10,7 +10,7 @@ In KaneAI Web Agent, Chrome options are used to tailor the testing environment t
 Using Chrome options in KaneAI Web Agent is simple and involves defining specific configurations before launching a test. Follow the steps below to add and manage Chrome options for your tests.
 
 ### Step 1: Navigate to the Test Configuration Page
-- Begin by accessing the Test Configuration page within the KaneAI Web Agent interface. Click on the **Create a Web Test** button.
+- In the AI Test Factory sidebar, select **KaneAI Agent**. Select **Quick author** below the prompt. Under **Browser test**, select **Desktop**.
 
 ### Step 2: Locate the Chrome Options Section
 - Enable the toggle to add Chrome browser command-line options when launching your instance.

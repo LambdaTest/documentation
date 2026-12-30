@@ -42,9 +42,9 @@ To migrate linked Jira requirements, the corresponding Jira instance must be int
 
 ### Step 1: Open the Migration Tool
 1. Log in to your TestMu AI account.
-2. Navigate to Test Manager Projects from the left sidebar.
-3. Click the **Import data** option on the Project Listing page.
-4. Select **qTest** as the migration source from the Import from dropdown.
+2. In the AI Test Factory sidebar, select **Projects**.
+3. Open the arrow next to **Create project** and select **Import data**.
+4. Under **Import from**, select **qTest**.
 
 ### Step 2: Enter Your Credentials
 Enter your **qTest Instance URL** and **qTest API Token**, then click **Continue**. The system validates your credentials. If either is invalid, an error message specifies what needs to be corrected.
@@ -57,7 +57,7 @@ A progress bar shows real-time migration status. You can navigate away at any ti
 
 ### Step 5: Review the Results
 1. Migrated projects appear on the Projects listing page in Test Manager, tagged **"qTest Migrated"**.
-2. Navigate to Test Cases in any migrated project.
+2. In a migrated project, select **Test cases** under **Test Manager**.
 3. Verify that test cases, folder structure, steps, custom fields, attachments, and linked issues are imported correctly.
 
 ## What Gets Migrated

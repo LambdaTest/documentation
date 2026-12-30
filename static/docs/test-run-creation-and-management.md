@@ -6,7 +6,10 @@ This guide outlines the steps required to create, configure, and manage test run
 
 ## 1. Creating a Test Run
 ### Initiate a New Test Run
-- Navigate to the Test Manager and click on **Create Test Run**.
+- Open your project in AI Test Factory.
+- Under **Test Manager**, select **Test runs**.
+- Select **Create Test Run**.
+- Under **Type**, choose **Non KaneAI Generated** for manual tests or **KaneAI Generated** for KaneAI tests.
 - Enter a **Test run name**. To describe the purpose of the test run, click **Add description** and enter it.
 
 Use descriptive names to easily identify test runs later.
@@ -18,9 +21,9 @@ Use descriptive names to easily identify test runs later.
 Creating the test run takes you through three steps: **Enter Details**, **Add Test Cases**, and **Set Configurations and Assignee**. The steps are shown at the top of the page, so you can see which one you are on.
 
 ### Create a Test Run From the Test Case List
-You can also start a test run from the **Test Cases** tab, with the test cases you select already added to it. This works for both KaneAI and non-KaneAI test cases.
+You can also start a test run from **Test cases**, with the test cases you select already added to it. This works for both KaneAI and non-KaneAI test cases.
 
-1. In the **Test Cases** tab, select one or more test cases. To select every test case in the folder or filtered list, select the checkbox beside the search bar, then click **Select all** if it appears.
+1. In **Test cases**, select one or more test cases. To select every test case in the folder or filtered list, select the checkbox beside the search bar, then click **Select all** if it appears.
 2. Click **Create Test Run** in the bar above the list.
 
 3. In the **Create Test Run** panel, enter a **Test run name**. Tags, milestones, and a description are optional.
@@ -43,7 +46,7 @@ Hover over the button to see why it is unavailable.
 | You selected both KaneAI and non-KaneAI test cases. | Select only one kind, and create a separate test run for the other. |
 | None of the selected KaneAI test cases has generated code. | Wait for code generation to finish, or select test cases that have generated code. |
 | You selected KaneAI test cases, and your organization has no KaneAI plan. | Select non-KaneAI test cases. |
-| The selection includes test cases shared from another project. | Deselect them. To add shared test cases, create the test run from the **Test Runs** tab. See [Share Test Cases Across Projects](/support/docs/share-test-cases-across-projects/#add-shared-test-cases-to-test-runs). |
+| The selection includes test cases shared from another project. | Deselect them. To add shared test cases, create the test run from **Test runs**. See [Share Test Cases Across Projects](/support/docs/share-test-cases-across-projects/#add-shared-test-cases-to-test-runs). |
 | You do not have permission to create test runs in the project. | Ask a project admin for access. |
 
 The button is not shown in the **Archived** and **Shared Incoming** views.
@@ -112,7 +115,7 @@ Each folder shows two counts, such as `0/5`: the test instances directly in that
 ### Bulk Update Options
 - To update multiple test instances:
 - Select multiple test instances.
-- Use the Select Assignee and Select Status options to apply changes in bulk.
+- Use **Set Assignee** or **Set Status** to apply changes in bulk.
 
 Setting statuses here counts as setting them by hand, so those test instances are no longer marked as derived until their steps change again. See [Setting the Test Instance Status Yourself](#setting-the-test-instance-status-yourself).
 
@@ -257,7 +260,7 @@ A filter bar above the test instance list lets you narrow down a test run by:
 
 - **Test instance attributes**: Status, Assignee, Platform, OS, Browser, Resolution, Device.
 - **Test case attributes**: Tags, Priority, Test Case Status.
-- **Test Case Custom Fields**: available under **More Filters**.
+- **Test Case Custom Fields**: available under **More**.
 
 Filters work on both Manual and Automation test runs, apply at the **All Test Instances** view as well as at any folder, and persist as you switch between folders. The active filter state is also reflected in the page URL, so you can bookmark or share a filtered view.
 
@@ -322,7 +325,7 @@ Archiving a test run is not the same as archiving a test case. An archived test 
 
 To rename a test run, or change its description, tags, or milestone:
 
-1. On the **Test Runs** list, open the **three-dot menu** on the test run and select **Update Details**.
+1. On the **Test runs** list, open the **three-dot menu** on the test run and select **Update Details**.
 2. In the **Update Test Run** panel, edit the **Test run name**, **Description**, **Tag(s)**, or milestone. The panel opens with the run's current values, ready for you to type a new name.
 3. Click **Update**.
 
@@ -342,7 +345,7 @@ Click **Report** in the header of a manual Test Run to generate an HTML or PDF r
 
 ## 8. Work With the Folders Panel on the Test Runs List
 
-The **Folders** panel on the **Test Runs** tab lists the folders you organize test runs into.
+The **Folders** panel on **Test runs** lists the folders you organize test runs into.
 
 ### Read the Folder Counts
 
@@ -356,4 +359,4 @@ Each folder shows two counts, such as `10/12`: the test runs directly in that fo
 
 The panel's width and whether it is collapsed are remembered in your browser, so it opens the way you left it.
 
-The folders panel on the **Test Cases** tab can be resized and collapsed in the same way. See [Work With the Folders Panel](/support/docs/manual-test-case-creation/#work-with-the-folders-panel).
+The folders panel on **Test cases** can be resized and collapsed in the same way. See [Work With the Folders Panel](/support/docs/manual-test-case-creation/#work-with-the-folders-panel).

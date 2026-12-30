@@ -7,9 +7,9 @@ KaneAI's Smart Variables feature enhances test automation by providing predefine
 They cover categories such as date & time, system information, location, connectivity, randomization, and device-specific details, allowing users to create flexible and robust test scenarios that adapt to real-time conditions without manual input.
 
  Smart variables are predefined and cannot be created or deleted by users. They are accessible in test steps, modules, and test cases.
- When typing `{{` in the Web/App Agent, an overlay displays all available variables, including regular, secret, and smart variables, with smart variables labeled as "Smart" and accompanied by descriptions.
+ Type `{{` in the step input to see variable suggestions.
 
-Smart Variables are listed under the variables section within an authoring session.
+In an authoring session, select **Variables** in the toolbar. In **Variables & secrets**, open **Smart Variables** to see each key and its description.
 
 ## How to Use Smart Variables in Your Tests?
 
@@ -21,11 +21,11 @@ Enter the Authoring or Editing mode for a KaneAI test case
 
 ### Step 2: Reference a Smart Variable
 
-In the "Write a Step" field type `{{` to trigger the variable overlay. This will display a list of all available variables, including smart variables labeled with "Smart".
+In the step input, type `{{` and start typing the variable name to filter the suggestions.
 
 For example, to use the current date in a test step:
 
-Use `{{` syntax to get the list of smart variables listed and type to search and filter them out then select the desired one.
+Type `{{current_date` and select **current_date**. KaneAI inserts `{{smart.current_date}}`.
 
 ```
 Enter the value of {{smart.current_date}} in the date field

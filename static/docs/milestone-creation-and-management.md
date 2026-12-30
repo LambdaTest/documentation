@@ -8,16 +8,16 @@ This guide provides a comprehensive walkthrough for creating and managing milest
 
 ## Creating a Milestone
 ### Step 1: Access the Milestone Section
-- Navigate to the Milestone section in the TestMu AI dashboard.
-- Click **"Create Milestone**" and locate the Create Milestone button and click it to start the creation process.
+- In your project, select **Milestones** under **Test Manager**.
+- Select **Create Milestone**. The form opens with **Milestone Name**, **Start Date** and **End Date**.
 
 ### Step 2: Provide the required configurations
 - Enter the following mandatory fields:
     - **Milestone Name :** Provide a clear and descriptive name for the milestone.
-    - **Associated Test Runs:** Select or specify the test runs you want to include.
+    - **Test Runs:** Select **Add Test Runs** to choose the runs to include.
     - Optional fields:
-        - **Description :** Add additional information about the milestone’s purpose or scope.
-        - **Tags :** Assign relevant tags for categorization.
+        - **Milestone Description:** Add additional information about the milestone’s purpose or scope.
+        - **Tag(s):** Assign relevant tags for categorization.
         - **Owner :** Designate a team member responsible for the milestone.
         - **Duration :** Set the expected duration for completing the milestone.
         - **Attachments :** Upload any relevant files or documentation.

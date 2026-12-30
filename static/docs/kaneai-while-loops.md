@@ -42,7 +42,7 @@ A newly inserted block starts in an empty state with no condition and no body st
 
 ### Step 2: Define the Loop Condition
 
-The condition editor opens in **natural language mode** by default, matching KaneAI's NL‑first authoring philosophy. You can switch to **operand & operator mode** at any time.
+In **New Experience**, enter a condition in **Add condition**. If your editor offers **operand & operator mode**, you can use the fields described in Option B.
 
 #### Option A: Natural Language
 
@@ -81,7 +81,7 @@ Both operands support variables (`{{var_name}}`), dataset parameters (`${param_n
 
 #### Confirming the Condition
 
-Confirm the condition to open the loop body. Once confirmed, the condition remains editable until the loop begins executing. You can reopen it to adjust operators, operands, or the natural‑language expression.
+Select the checkmark beside the condition to open the loop body. Once confirmed, the condition remains editable until the loop begins executing. You can reopen it to adjust operators, operands, or the natural‑language expression.
 
 ### Step 3: Add Steps Inside the Loop Body
 
@@ -312,7 +312,7 @@ Example valid forms: `{{counter}} < ${max_retries}`, `${status} == "ready"`, `{{
 **How to resolve.**
 
 1. Remove the looping phrase from the plain‑English step.
-2. Open the slash menu (`/`) and select **While Loop**.
+2. Open the slash menu (`/`) and select **Add While Loop**.
 3. Enter the loop condition in the While Loop authoring dialog.
 4. Add the per‑iteration action as a body step inside the loop.
 

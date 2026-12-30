@@ -19,12 +19,9 @@ This page is for KaneAI-authored mobile flows. If you are triggering scans direc
 
 ### Step 1: Add Accessibility Scan Instruction
 
-During test authoring, add the accessibility scan instruction:
-
-1. Navigate to the screen you want to scan
-2. Type "/" in the input box and click on **Accessibility scan**
-3. The instruction is recorded as part of the test flow
-4. The current screen is marked for accessibility scanning
+1. Navigate to the screen you want to scan.
+2. Type `/` in the step input.
+3. Select **Accessibility scan**. This immediately adds **Run accessibility scan** to the step list.
 
 ### Step 2: Instruction Recording
 

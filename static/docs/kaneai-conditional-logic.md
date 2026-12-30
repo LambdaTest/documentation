@@ -30,12 +30,12 @@ A conditional block can only be inserted while the session is in **Authoring Ste
 ### Step 1: Add a Conditional Block
 
 1. In your authoring session, press **/** to open the slash command menu.
-2. Select **Add If-Else** option.
-3. KaneAI inserts an **If / Else** block into your test flow.
+2. Select **Add If-Else**.
+3. KaneAI inserts an **If / Else** block with the **Add condition** field focused.
 
 ### Step 2: Define the Condition
 
-Click the **If** header to open the condition editor. You can define conditions in two ways. Toggle between them using the **switcher icon** (`&&`).
+In **New Experience**, type a condition in **Add condition** and select the checkmark. To reopen the editor, click the **If** header. If your editor shows the `&&` switcher, use it to switch between natural language and operands.
 
 #### Option A: Natural Language
 
