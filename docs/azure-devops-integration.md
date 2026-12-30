@@ -77,9 +77,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 # Azure DevOps Integration
 ***
 
-Azure DevOps, previously known as **VSTS: Visual Studio Team Services** – A software developed by Microsoft Corporations to provide an IDE(Integrated Development Environment) for facilitating management & development regarding a software project. Azure DevOps provides a set of specific, cloud-based collaboration tools for developers, testers & software architects. So you can plan smarter and ship even faster with the help of effective collaboration. With their **Azure Pipelines** you can deploy your development to any Git provider cloud.
-
-The <BrandName /> Azure DevOps Integration allows you to create a work item directly in your project from <BrandName /> platform. Push a bug, epic, task, story to your respective project anytime, even in the middle of your test session. The fields populated by you when marking as a bug through <BrandName /> are displayed as information on the work item in Azure DevOps project for that testing instance.
+Connect Azure DevOps (formerly VSTS) to <BrandName /> to create a work item from a test session: a bug, task, story or epic, with the screenshot and the test environment attached. Use OAuth 2.0 for a cloud organization or a personal access token for a self-hosted server.
 
 For teams, we recommend **sharing the Azure DevOps connection across your organization** — an admin connects once and everyone logs work items through it. See [Share your Azure DevOps integration across your organization](#share-your-azure-devops-integration-across-your-organization).
 
@@ -152,7 +150,7 @@ Access tokens are strings with an authorization key required to access an API. T
 
 <img loading="lazy" src={require('../assets/images/azure-devops-integration/Screenshot-278.webp').default} alt="azure-devops-integration" width="1365" height="648" className="doc_img"/>
 
-After you click on **'+ New Token'**, give the access token a **name** and define the **scopes** for authorizing access — the level of access you grant to any 3rd party API. For <BrandName /> integration with Azure DevOps, select **'Full access'** & click on **'Create'**.
+After you click on **'+ New Token'**, give the access token a **name** and define the **scopes** for authorizing access — the level of access you grant to any 3rd party API. For <BrandName /> integration with Azure DevOps, select the **Project and Team** (Read) and **Work Items** (Read & write) scopes, or **'Full access'**, & click on **'Create'**.
 
 <img loading="lazy" src={require('../assets/images/azure-devops-integration/Screenshot-279.webp').default} alt="azure-devops-integration" width="1365" height="650" className="doc_img"/>
 
@@ -177,7 +175,7 @@ One admin-owned connection means consistent projects for everyone, no repeated s
 :::
 
 :::note Who can share and manage a connection
-- Installing and managing an integration requires **Admin** access.
+- Sharing a connection, and managing the shared one, requires **Admin** access.
 - Only the **admin who installed** the connection (the owner) can manage it — share, unshare, re-sync, reconnect, or disconnect.
 - A connection can be **shared only once**. Sharing applies to the **whole organization**, not to individual members, and there is a single shared connection at a time.
 - If a member installs **their own** Azure DevOps connection on top of a shared one, their personal connection takes **priority** for them.

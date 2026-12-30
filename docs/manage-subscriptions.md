@@ -84,7 +84,9 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 
 ***
 
-It's easy to manage your subscriptions by upgrading, removing, and switching the current plan. For example - upgrading from a free plan to a premium plan, removing an existing plan or switch from a monthly plan to an annual plan.
+You can change your <BrandName /> plan yourself from **Billing**: [upgrade from the free plan](#upgrading-from-free-plan), [add](#adding-a-new-plan) or [remove](#removing-an-existing-plan) a plan, [switch to annual billing](#switching-from-monthly-to-annual-plan), or [cancel](#canceling-the-current-plan-subscription). For what each plan costs, see [pricing](https://www.testmuai.com/pricing/).
+
+Before you cancel or change a plan, note that the AI credits that came with it are removed. Credits you bought separately stay. See [credit types and expiry](/support/docs/credits-management/#credit-types-and-expiry).
 
 ## Upgrading From Free Plan
 * * *
@@ -96,7 +98,7 @@ It's easy to manage your subscriptions by upgrading, removing, and switching the
 <img loading="lazy" src={require('../assets/images/manage-subscriptions/upgrade.webp').default} alt="Pricing Page" width="768" height="599" className="doc_img"/>
 
 
-3. From the left-flexbox, choose the plan as per your choice and requirement. Then click **GET STARTED**.
+3. In the panel on the left, choose the plan you need. Then click **GET STARTED**.
 
 <img loading="lazy" src={require('../assets/images/manage-subscriptions/select-plan.webp').default} alt="Pricing Page" width="768" height="599" className="doc_img"/>
 

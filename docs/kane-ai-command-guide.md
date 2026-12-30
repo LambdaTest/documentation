@@ -182,7 +182,7 @@ KaneAI makes it easy to manage browser tabs during automated tests, whether you�
 To open a new tab in your browser, use the following command:
 
 - Open amazon.com in a new tab. This will open a new tab, allowing you to work in multiple tabs during your test.
-- **IMPORTANT:** Highlight that even when a new tab is open, we need to explicitly switch context of the application to that new tab by adding an instruction for “Switch to Amazon tab” or “Switch to 2nd tab”
+- **Important:** opening a tab does not move the test to it. Add a step such as `switch to Amazon tab` or `switch to 2nd tab` before you act on the new page.
 
 **Switching Between Tabs**
 

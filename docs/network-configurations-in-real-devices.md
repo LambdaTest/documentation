@@ -169,7 +169,7 @@ Run your app. In the network logs for your device, open the **Configuration Opti
 ![Include hosts for network logs](../assets/images/real-device-app-testing/Network-RD/Network_Include_Ho.png)
 
 ### **Capture content**: 
-Use this option to capture or exclude response content. This is off by default but can be enabled if needed, as shown below.  
+Use this option to capture or exclude response content. This is on by default. Turn it off if you do not need response bodies, as shown below.  
 ![Disable content capture](../assets/images/real-device-app-testing/Network-RD/Network_disable_cont.png)
 
 ### **Exclude specific domains**: 

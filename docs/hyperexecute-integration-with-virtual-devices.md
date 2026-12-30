@@ -119,7 +119,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Step 5: Configure YAML in your Test Suite",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "---\nversion: 0.2\nglobalTimeout: 150\ntestSuiteTimeout: 150\ntestSuiteStep: 150\n\nrunson: android\n\nconcurrency: 2\n\nautosplit: true\n\nretryOnFailure: false\nmaxRetries: 1\n\nappium: true\nframework:\n  name: maven/testng\n  defaultReports: false\n  discoveryType: xmltest\n  flags: [\"-Pios-single\"]\n\njobLabel: ['HYP', 'Virtual Device', 'iOS', 'Single Device']"
+        "text": "---\nversion: 0.2\nglobalTimeout: 150\ntestSuiteTimeout: 150\ntestSuiteStep: 150\n\nrunson: android\n\nconcurrency: 2\n\nautosplit: true\n\nretryOnFailure: false\nmaxRetries: 1\n\nappium: true\nframework:\n  name: maven/testng\n  defaultReports: false\n  discoveryType: xmltest\n  flags: [\"-Pandroid-single-emulator\"]\n\njobLabel: ['HYP', 'Virtual Device', 'Android', 'Single Device']"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -159,7 +159,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 3,
           "name": "Step 3: Upload your Application",
-          "text": "Upload your iOS application (.app file) or Android application (.apk file) to the TestMu AI servers using our REST API. You need to provide your Username and AccessKey in the format Username:AccessKey in the cURL command for authentication. Make sure to add the path of the appFile in the cURL request. Here is an example cURL request to upload your app using our REST API: {`curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" --location --request POST 'https://manual-api.lambdatest.com/app/upload/virtualDevice' --form 'name=\"AndroidApp\"' --form 'appFile=@\"/Users/macuser/Downloads/proverbial_android.apk\"' `} {`curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" --location --request POST 'https://manual-api.lambdatest.com/app/upload/virtualDevice' --form 'name=\"AndroidApp\"' --form 'appFile=@\"/Users/macuser/Downloads/proverbial_android.apk\"' `} {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" --location --request POST 'https://manual-api.lambdatest.com/app/upload/virtualDevice' --form 'name=\"AndroidApp\"' --form 'url=\"https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_android.apk\"'} {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" --location --request POST \"https://manual-api.lambdatest.com/app/upload/virtualDevice\" --header \"Content-Type: application/x-www-form-urlencoded\" --data-urlencode \"url=:https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbialandroid.apk\"...",
+          "text": "Upload your iOS application (.app file) or Android application (.apk file) to the TestMu AI servers using our REST API. You need to provide your Username and AccessKey in the format Username:AccessKey in the cURL command for authentication. Make sure to add the path of the appFile in the cURL request. Here is an example cURL request to upload your app using our REST API: {`curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" --location --request POST 'https://manual-api.lambdatest.com/app/upload/virtualDevice' --form 'name=\"AndroidApp\"' --form 'appFile=@\"/Users/macuser/Downloads/proverbial_android.apk\"' `} {`curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" --location --request POST 'https://manual-api.lambdatest.com/app/upload/virtualDevice' --form 'name=\"AndroidApp\"' --form 'appFile=@\"/Users/macuser/Downloads/proverbial_android.apk\"' `} {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" --location --request POST 'https://manual-api.lambdatest.com/app/upload/virtualDevice' --form 'name=\"AndroidApp\"' --form 'url=\"https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_android.apk\"'} {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" --location --request POST \"https://manual-api.lambdatest.com/app/upload/virtualDevice\" --header \"Content-Type: application/x-www-form-urlencoded\" --data-urlencode \"url=https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_android.apk\"...",
           "url": "https://www.testmuai.com/support/docs/hyperexecute-integration-with-virtual-devices/#step-3-upload-your-application"
         },
         {
@@ -190,7 +190,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 
 # Virtual Device Integration with HyperExecute
 
-This page outlines how to execute your Virtual Device tests on HyperExecute with [YAML 0.2](/support/docs/hyperexecute-yaml-version0.2/)
+To run app tests on emulators and simulators through HyperExecute, describe the run in a [YAML 0.2](/support/docs/hyperexecute-yaml-version0.2/) file and start the job with the CLI.
 
 :::info Note
 
@@ -201,7 +201,7 @@ Currently, App Automation is available for Emulators and Simulators in the Beta 
 
 To run the Tests on HyperExecute from your Local System, you are required:
 
-- Install [Appium Java Client](https://github.com/appium/java-client).
+- The sample uses [Appium Java client](https://github.com/appium/java-client) 7.6.0 and Selenium 3.141.59, listed in its `pom.xml`. With Selenium 4.9 or later, put TestMu AI capabilities inside `LT:Options`.
 - Your <BrandName /> [Username and Access key](/support/docs/hyperexecute-how-to-get-my-username-and-access-key/)
 - [HyperExecute CLI](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/) in order to initiate a test execution Job .
 - Setup the [Environmental Variable](/support/docs/hyperexecute-environment-variable-setup/)
@@ -209,9 +209,9 @@ To run the Tests on HyperExecute from your Local System, you are required:
 - You have an access to an **Android** app (*.apk* or *.aab* file) or an **iOS** *zip* file (containing *.app* file).
 
 :::tip
-Run your samplе tеsts on HyperExecute using our samplе Android and iOS applications:
-* [Samplе Android App](https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_android.apk)
-* [Samplе iOS App](https://prod-mobile-artefacts.lambdatest.com/assets/docs/firefox.zip) 
+Run your sample tests on HyperExecute using our sample Android and iOS applications:
+* [Sample Android App](https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_android.apk)
+* [Sample iOS App](https://prod-mobile-artefacts.lambdatest.com/assets/docs/firefox.zip) 
 :::
 
 
@@ -270,8 +270,8 @@ export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-powershell">
-  {`set LT_USERNAME="${ YOUR_LAMBDATEST_USERNAME()}"
-set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
+  {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
+set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
   </CodeBlock>
 </div>
 
@@ -305,7 +305,7 @@ Upload your **iOS** application (*.app* file) or **Android** application (*.apk*
 
 <div className="lambdatest__codeblock">
 <CodeBlock className="language-powershell">
-{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" --location --request POST 'https://manual-api.lambdatest.com/app/upload/virtualDevice' --form 'name="Android_App"' --form 'appFile=@"/Users/macuser/Downloads/proverbial_android.apk"' 
+{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" --location --request POST "https://manual-api.lambdatest.com/app/upload/virtualDevice" --form "name=Android_App" --form "appFile=@/Users/macuser/Downloads/proverbial_android.apk" 
 `}
 </CodeBlock>
 </div>
@@ -362,7 +362,7 @@ To run the test on Emulator/Simulator, set the `isRealMobile` capability to `fal
 @Test
 @org.testng.annotations.Parameters(value = {"device", "version", "platform"})
 public void AndroidApp1(String device, String version, String platform) {
-    version = System.getProperty("platformVersion");
+
     try {
         DesiredCapabilities capabilities = new DesiredCapabilities();
         capabilities.setCapability("build","Java TestNG Android");
@@ -504,10 +504,12 @@ framework:
   name: maven/testng
   defaultReports: false
   discoveryType: xmltest
-  flags: ["-Pios-single"]
+  flags: ["-Pandroid-single-emulator"]
 
-jobLabel: ['HYP', 'Virtual Device', 'iOS', 'Single Device']
+jobLabel: ['HYP', 'Virtual Device', 'Android', 'Single Device']
 ```
+
+For an iOS simulator, set `runson: ios` and use the `-Pios-single-simulator` profile.
 
 ## Step 6: Execute your Test Suite
 
