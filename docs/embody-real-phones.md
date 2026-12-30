@@ -16,7 +16,7 @@ canonical: https://www.testmuai.com/support/docs/embody-real-phones/
 
 # How to Use Real Phones in TestMu Embody
 
-Availability: real phones come from a shared pool. A phone of the model and OS version you ask for may be busy: lease_create does not refuse a real phone, the lease service queues it, and a phone whose prepare fails goes back to the pool while the lease waits (up to 600 s queued). If a real-phone lease is not ready after one or two `lease_get {lease_id, wait_seconds: 30}` waits, or it ends with a failure_reason, release it; ask for another `device` and `os_version` from lease_get \{\} (it lists the phone models per real-device template with their OS versions), or stop and tell the user.
+Availability: real phones need a paid plan. The Free plan and the trial with no account do not include them. They come from a shared pool. A phone of the model and OS version you ask for may be busy: lease_create does not refuse a real phone, the lease service queues it, and a phone whose prepare fails goes back to the pool while the lease waits (up to 600 s queued). If a real-phone lease is not ready after one or two `lease_get {lease_id, wait_seconds: 30}` waits, or it ends with a failure_reason, release it; ask for another `device` and `os_version` from lease_get \{\} (it lists the phone models per real-device template with their OS versions), or stop and tell the user.
 
 - `lease_create {template: "real-android", os_version?, device?: "Pixel 8", app?: "lt://…"}`: an lt:// app is installed before the lease is ready. If lease_create returns provisioning, poll lease_get.
 - UI tree: real-android yes (refs, selectors, wait_for text). real-ios: depends on the phone, so read `capabilities.tree` in the lease answer; without it, target x,y from look.
