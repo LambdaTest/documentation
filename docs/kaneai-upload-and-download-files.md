@@ -87,35 +87,35 @@ This guide provides a step-by-step process for uploading and downloading files w
           "@type": "HowToStep",
           "position": 1,
           "name": "Step 1: Initiate a Test Session",
-          "text": "Log in to your TestMu AI account. Click on Create a Web Test to start a new session within Kane AI.",
+          "text": "Sign in and select KaneAI Agent in AI Test Factory. Select Quick author, Desktop and then Author Test.",
           "url": "https://www.testmuai.com/support/docs/kaneai-upload-and-download-files/#step-1-initiate-a-test-session"
         },
         {
           "@type": "HowToStep",
           "position": 2,
           "name": "Step 2: Navigate to the Upload Section",
-          "text": "Within the test session, navigate to the specific webpage where file uploads are required. Type a slash (/) to access the file selection menu.",
+          "text": "Within the test session, navigate to the specific webpage where file uploads are required. Type / and select Upload file.",
           "url": "https://www.testmuai.com/support/docs/kaneai-upload-and-download-files/#step-2-navigate-to-the-upload-section"
         },
         {
           "@type": "HowToStep",
           "position": 3,
           "name": "Step 3: Select Files for Upload",
-          "text": "Choose to either: Select from pre-uploaded files. Upload files from your local system. - Ensure the upload limit does not exceed 5 files per session. - Supported file formats: - Images : JPG, JPEG, PNG, GIF (Maximum size: 10 MB) - Videos : MP4 (Maximum size: 50 MB) - Files : XLS, XLSX, DOC, DOCX, PDF, CSV, TXT, CRT, CER, GED, GPX, XML, PBIX, ZIP, JSON (Maximum size: 15 MB) Click Add File to confirm your selection.",
+          "text": "Choose Select file for an existing file or Upload from local for a new file. Enter a unique alias for a local file. - Ensure the upload limit does not exceed 5 files per session. - Supported file formats: - Images : JPG, JPEG, PNG, GIF (Maximum size: 10 MB) - Videos : MP4 (Maximum size: 50 MB) - Files : XLS, XLSX, DOC, DOCX, PDF, CSV, TXT, CRT, CER, GED, GPX, XML, PBIX, ZIP, JSON (Maximum size: 15 MB) Select Add file to confirm your selection.",
           "url": "https://www.testmuai.com/support/docs/kaneai-upload-and-download-files/#step-3-select-files-for-upload"
         },
         {
           "@type": "HowToStep",
           "position": 4,
           "name": "Step 4: File Upload Process",
-          "text": "Upon clicking Add File, the selected files are uploaded successfully to the downloads folder within the session. These files are treated as variables and their paths are dynamically assigned. These variables are named with prefix FILE_ The FILE variable behavior described above applies to Web tests. In App tests** no file variable is created. See File Upload in App Tests below for more information.",
+          "text": "The uploaded file appears in the session’s downloads folder. If a web session assigns a FILE_ variable, use its exact name. App tests do not create file variables.",
           "url": "https://www.testmuai.com/support/docs/kaneai-upload-and-download-files/#step-4-file-upload-process"
         },
         {
           "@type": "HowToStep",
           "position": 5,
           "name": "Step 5: Accessing Uploaded Files",
-          "text": "In the test environment, type upload in the command field. Select the required file from the available list using double-curly braces syntax (e.g.,upload {{FILEIMAGE1_PNG}} in upload section). Kane AI will detect the appropriate action for uploading and provide relevant options. On the right panel, all downloaded files in the session\u2019s downloads folder will be displayed.",
+          "text": "For a file with an alias, use a command such as Upload {{file.profile_image}} to the form. If the web session assigns a variable instead, use its exact name, such as {{FILE_IMAGE_1_PNG}}.",
           "url": "https://www.testmuai.com/support/docs/kaneai-upload-and-download-files/#step-5-accessing-uploaded-files"
         }
       ]
@@ -157,33 +157,36 @@ This guide provides a step-by-step process for uploading and downloading files w
 ## Steps to Upload a File
 ### Step 1: Initiate a Test Session
 - Log in to your <BrandName /> account.
-- Click on **Create a Web Test** to start a new session within Kane AI.
+- Select **KaneAI Agent** in the AI Test Factory sidebar.
+- Select **Quick author** below the prompt.
+- Under **Browser test**, select **Desktop**.
+- Select **Author Test**.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/knowledge-base/upload-download-files/image1.png').default} alt="Image" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/test-manager/ai-test-factory/quick.jpg').default} alt="Quick author below the KaneAI Agent prompt" className="doc_img"/>
 
 ### Step 2: Navigate to the Upload Section
 - Within the test session, navigate to the specific webpage where file uploads are required.
-- Type a **`slash (/)`**  to access the file selection menu.
+- Type `/` in the step input and select **Upload file**.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/knowledge-base/upload-download-files/image2.png').default} alt="Image" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/test-factory/uploadcommand.jpg').default} alt="Upload file in the slash command menu" className="doc_img"/>
 
 ### Step 3: Select Files for Upload
-- Choose to either:
-    - Select from pre-uploaded files.
-    - Upload files from your local system.
+- Open **Select file** to choose an existing file.
+- To add a local file, open **Upload from local**. Drag in a file or browse for it. Enter an **Alias** unique to your organization. Use `{{file.<alias>}}` to reference it in a step.
+
 > - Ensure the upload limit does not exceed 5 files per session. <br />
 > - Supported file formats:
 >    - **Images :** JPG, JPEG, PNG, GIF (Maximum size: 10 MB)
 >    - **Videos :** MP4 (Maximum size: 50 MB)
 >    - **Files :** XLS, XLSX, DOC, DOCX, PDF, CSV, TXT, CRT, CER, GED, GPX, XML, PBIX, ZIP, JSON (Maximum size: 15 MB)
-- Click **Add File** to confirm your selection.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/knowledge-base/upload-download-files/image3.png').default} alt="Image" className="doc_img"/>
+- Select **Add file** to confirm your selection.
+
+<img loading="lazy" src={require('../assets/images/kane-ai/test-factory/upload.jpg').default} alt="Upload from local with a file drop area and a required Alias field" className="doc_img"/>
 
 ### Step 4: File Upload Process
-- Upon clicking **Add File**, the selected files are uploaded successfully to the downloads folder within the session.
-- These files are treated as variables and their paths are dynamically assigned.
-- These variables are named with prefix `FILE_`
+- The uploaded file appears in the session’s downloads folder.
+- If your web session assigns a `FILE_` variable, its value points to the file’s path in the session.
 
 :::note
 The `FILE_` variable behavior described above applies to **Web tests**. In **App tests** no file variable is created. See [File Upload in App Tests](#file-upload-in-app-tests) below for more information.
@@ -191,7 +194,7 @@ The `FILE_` variable behavior described above applies to **Web tests**. In **App
 
 ### Step 5: Accessing Uploaded Files
 - In the test environment, type upload in the command field.
-- Select the required file from the available list using **double-curly braces syntax** (e.g.,`upload {{FILE_IMAGE_1_PNG}} in upload section`).
+- For a file with an alias, enter a command such as `Upload {{file.profile_image}} to the form`. If your web session assigns a `FILE_` variable instead, use its exact name, for example `{{FILE_IMAGE_1_PNG}}`.
 - Kane AI will detect the appropriate action for uploading and provide relevant options.
 - On the right panel, all downloaded files in the session’s downloads folder will be displayed.
 
@@ -226,13 +229,13 @@ The file upload and download functionality in Kane AI enhances test automation b
 
 ## Save a session download as a reusable File
 
-If the website downloads a file during Web Agent authoring, you can save that downloaded item as a global File. Open the session's **Download** panel, choose the downloaded file, and save it to **Files** with a unique alias. The saved File then appears in **KaneAI** > **Variables** > **Files** and can be used by other test cases. A session download is not added to the global Files list until you save it there.
+If the website downloads a file during Web Agent authoring, you can save that downloaded item as a global File. Open the session's **Download** panel, choose the downloaded file, and save it to **Files** with a unique alias. The saved File then appears in **Library** > **Files** and can be used by other test cases. A session download is not added to the global Files list until you save it there.
 
 ## Create and use global Files
 
 You can also create a global File from a local file before authoring a test:
 
-1. Open **KaneAI** > **Variables** > **Files** and click **New File**.
+1. In the AI Test Factory sidebar, select **Library**. Open **Files** and select **New File**.
 2. Choose a local file, enter an alias, and click **Create File**.
 3. In a Web Agent instruction, reference it as `{{file.alias}}`, such as `Upload {{file.profile_image}} to the form`.
 

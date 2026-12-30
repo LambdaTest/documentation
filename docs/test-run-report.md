@@ -121,7 +121,7 @@ This page covers the Test Run Report. For the other two, see [Reports in Test Ma
 1. Open the Test Run and click **Report** in the run header.
 2. In the **Generate & Download Report** panel, choose what the report contains. The options are described in [Report options](#report-options).
 
-<img loading="lazy" src={require('../assets/images/test-run-report/report-drawer.png').default} alt="Generate and Download Report panel open on a manual Test Run, showing the file type, test instances, test steps, and screenshots options" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/test-manager/test-factory/tm-report.jpg').default} alt="Generate & Download Report with file type, test instances, test steps and screenshot options" className="doc_img"/>
 
 3. To email the report, turn on **Send email** and add the recipients. See [Email the report](#email-the-report).
 4. Click **Download Report**, or **Download & Email Report** when email is on.

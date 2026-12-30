@@ -144,10 +144,11 @@ For passwords, tokens, and other sensitive values that differ by environment, us
 Variables can be created in the following ways:
 
 ### Using Slash "/" Command in authoring session
-You can define variables directly by using the `/` command in the step input and select "Add a variable" option. You are allowed to create _global_ and _environment_ variables using this approach and define their values. 
+Type `/` in the step input and select **Variable**. In **Create new variable**, enter a **Name** and **Initial Value**. Choose the global or environment **Scope**, then select **Create variable**.
+
 The value of variables can be edited by clicking on the variables listing icon on the top right.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/knowledge-base/variables/environment.png').default} alt="Image" className="doc_img img_center"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/new-experience/variable.jpg').default} alt="Create new variable dialog with Name, Initial Value and Scope set to Global" className="doc_img"/>
 
 ### Using Natural Language in authoring session
 KaneAI allows you to create variables using natural language. For instance, you can write:
@@ -161,8 +162,8 @@ This will automatically create a _local_ variable `{{username}}` with the value 
 For such _local_ variables, only the scope of the variable can be changed to a global with an option to enable the persist check which ensures that the value when updated in one session or test execution gets persistes across sessions and test executions.
 
 
-### Via UI from Variables page
-By visiting the [variables page](https://www.testmuai.com/login/?redirectTo=https://kaneai.lambdatest.com/variables), you can click on "Create new" option and add relevant details and scope. You can list of all global and environment variables on this page.
+### From Library {#via-ui-from-variables-page}
+In the AI Test Factory sidebar, select **Library**. Open **Global variables** and select **Create new**. Enter the variable details and choose the scope.
 You can edit the session value for the variables here which will lead to updation of the value in all new test executions and sessions for that variable.
 
 ### From a Manual Interaction step
@@ -204,7 +205,7 @@ Variables can be used to enhance your test cases, making them more dynamic.
 ### Syntax for Assertions
 Variable usage can be done using the `{{` prefix to list all existing variables in the KaneAI session input box. When making assertions in your test case, you can use variables for inputing a value or as part of the assertion logic.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/knowledge-base/variables/syntax.png').default} alt="Image" className="doc_img img_center"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/test-factory/assertvar.jpg').default} alt="Variable suggestion for current_date while typing an assertion in the step input" className="doc_img"/>
 
 #### String variables example:
 
@@ -282,7 +283,7 @@ For example, if `web_url` is not defined in the Production environment, a step t
 The variable "web_url" is not defined in environment "production".
 ```
 
-To fix it, add the variable to that environment from the [variables page](https://www.testmuai.com/login/?redirectTo=https://kaneai.lambdatest.com/variables), or end the session and select an environment that defines it.
+To fix it, add the variable to that environment from **Library**, or end the session and select an environment that defines it.
 
 :::tip
 KaneAI does not check your test's variables against the environment when you select it. A missing variable is reported only when the step that uses it runs.

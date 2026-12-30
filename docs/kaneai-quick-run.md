@@ -51,7 +51,7 @@ Quick Run uses the mode for that experience. New Experience Quick Run does not o
 
 In **Test Manager**, open your project and the saved KaneAI test case. On **Test Summary**, click **Quick Run** under **Execute**.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/test-manager/quick-run/test-summary.png').default} alt="KaneAI Test Summary with the Quick Run button under Execute" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/test-factory/quick-button.jpg').default} alt="Quick Run under Execute for a test case with Evidence Reporting" className="doc_img"/>
 
 ### 2. Select configurations
 
@@ -61,7 +61,7 @@ The **Quick run** drawer opens on **Select configurations**. Its subtitle identi
 2. Select one or more compatible configurations. Each row shows the configuration name and environment details.
 3. Click **Continue**.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/test-manager/quick-run/select-configurations.png').default} alt="Quick Run configuration selector with Windows Chrome and macOS Chrome selected and incompatible configurations disabled" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/test-factory/quick-pick.jpg').default} alt="Select configurations with search, OS, Browsers and Resolution filters and one configuration selected" className="doc_img"/>
 
 Unavailable configurations show why they cannot run the test. The configuration must match the test case's platform: desktop web, Android mobile web, iOS mobile web, Android app, or iOS app. For example, an Android app configuration cannot run a desktop web test case.
 
@@ -71,7 +71,7 @@ Use **Manage configurations** to open the existing configuration catalogue if yo
 
 On **Review and start**, check the **Test Run name**, instance count, selected configurations, and **Run Mode**. The default name includes the test case number and your local date and time, for example `TC-54991 | Quick run | 9 Nov 2026, 15:44`. You can edit the name before starting.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/test-manager/quick-run/review-and-start.png').default} alt="Quick Run review showing two test instances, Evidence Reporting, Test Run name, concurrency, environment, and Start quick run" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/test-factory/quick-review.jpg').default} alt="Review and start with an editable Test Run name, one Chrome instance on Windows and Evidence Reporting" className="doc_img"/>
 
 Under **Build Parameters**:
 
@@ -85,9 +85,9 @@ Use **Back** to change your configuration selection.
 
 **Advanced Configurations** opens a separate section in the drawer. Settings apply to every supported instance in the run and are kept when you return to review.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/test-manager/quick-run/advanced-configurations.png').default} alt="Evidence Reporting advanced configurations with Test configuration, Network settings, Reports, and a back arrow to review" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/test-factory/quick-advanced.jpg').default} alt="Advanced configurations with Test Configurations selected and the Self-maintenance options for Evidence Reporting" className="doc_img"/>
 
-For **Evidence Reporting**, the sections are **Test configuration**, **Network settings**, and **Reports**. They include settings such as Self-maintenance, Auto-approve changes, Timezone, Tunnel, Geolocation, and report delivery. Available options depend on the test platform and selected configurations.
+For **Evidence Reporting**, the drawer opens on **Test Configurations**. Other sections can include **Policy**, **Network Settings**, **Performance**, **Visual Regression**, **Accessibility Testing**, and **Reports**. They include settings such as Self-maintenance, Auto-approve changes, Timezone, Tunnel, Geolocation, and report delivery. Available options depend on the test platform and selected configurations.
 
 **Classic** runs use their corresponding execution settings, including console and network logs and retries. For details on both modes, see [Advanced Configurations](/support/docs/kaneai-hyperexecute-test-run-execution/#advanced-configurations).
 

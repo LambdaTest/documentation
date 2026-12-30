@@ -124,7 +124,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 1,
           "name": "Step 1: Open the AI Test Case Generator",
-          "text": "You can access the AI Test Case Generator from two entry points: From Test Manager: Navigate to the Test Case Listing page within your project and click on Generate With AI. An input box will appear where you can provide your requirements. From KaneAI: Navigate to the Agent page in KaneAI and select Generate Scenarios. This opens the same AI Test Case Generator interface.",
+          "text": "In Test cases, select Generate with AI and then Generate scenarios. In KaneAI Agent, Generate tests opens a source picker for tests in a Standard project or use cases in an Agentic project.",
           "url": "https://www.testmuai.com/support/docs/generate-test-cases-with-ai/#step-1-open-the-ai-test-case-generator"
         },
         {
@@ -215,9 +215,9 @@ Project-level instructions are specific to a single project and are applied when
 
 **To configure project-level custom instructions:**
 
-1. Navigate to your project in **Test Manager**.
-2. Open the project settings.
-3. Locate the **Project Instructions** section.
+1. In **Projects**, open your project.
+2. Under **Test Manager**, select **Project settings**. If it’s hidden, expand the additional pages at the bottom of the project menu.
+3. Select **Project Instructions**.
 4. Enter your instructions in the text field.
 5. Save your changes.
 
@@ -240,8 +240,8 @@ Organization-level instructions apply globally across all projects within your o
 
 **To configure organization-level custom instructions:**
 
-1. Navigate to the **Settings** in Test Manager sidebar.
-2. Locate the **Org Instructions** configuration section.
+1. In the AI Test Factory sidebar, select **Settings**.
+2. Select **Org Instructions**.
 3. Enter your organization-wide instructions.
 4. Save your changes.
 
@@ -291,19 +291,29 @@ The Memory Layer operates automatically in the background, you can choose to ena
 ## Generate Test Cases: Step-by-Step
 
 ### Step 1: Open the AI Test Case Generator
-You can access the AI Test Case Generator from two entry points:
+**From Test Manager**
 
-**From Test Manager:**
-Navigate to the **Test Case Listing** page within your project and click on `Generate With AI`. An input box will appear where you can provide your requirements.
+1. In your project, open **Test cases** under **Test Manager**.
+2. Select **Generate with AI**. The **Generate test case with AI** dialog opens.
 
-<img loading="lazy" src={require('../assets/images/mobile-app-testing/generate_with_ai_button.png').default} alt="generate-with-ai" width="1347" height="616"  className="doc_img"/>
+   <img loading="lazy" src={require('../assets/images/test-manager/ai-test-factory/generate.jpg').default} alt="Generate with AI beside Add Test Case in the Test cases toolbar" className="doc_img"/>
 
+3. Select **Generate scenarios** to describe the feature you want to test.
 
-**From KaneAI:**
-Navigate to the **Agent** page in KaneAI and select `Generate Scenarios`. This opens the same AI Test Case Generator interface.
+**From KaneAI Agent**
 
-<img loading="lazy" src={require('../assets/images/mobile-app-testing/generate_scenarios_kaneai.png').default} alt="generate-scenarios-kaneai" width="1347" height="616" className="doc_img"/>
+1. In the AI Test Factory sidebar, select **KaneAI Agent**.
+2. Check the project at the top of the page.
+3. Select **Generate tests** below the prompt.
 
+The next step depends on your project type.
+
+- **Standard** — Check the folder under **Save tests to**. Add a document or select **Jira**, **Linear**, or **Azure DevOps** to add a ticket.
+- **Agentic** — The drawer shows **Save use cases to**. Add a file, select **Your Sources**, or select **Paste a Link**. The action in this drawer is **Generate Use Cases**.
+
+<img loading="lazy" src={require('../assets/images/test-manager/ai-test-factory/sources.jpg').default} alt="Generate tests in a Standard project with a file drop zone and Jira, Linear and Azure DevOps options" className="doc_img"/>
+
+The prompt instructions below start from **Generate with AI** in **Test cases**.
 
 ### Step 2: Enter Your Requirements
 Start by entering your product or feature requirements in the input box.
@@ -677,7 +687,7 @@ The Test Case Generator provides several controls that work alongside the Conver
 
 - **Max Scenarios**: Control the maximum number of scenarios generated in a session.
 - **Max Test Cases per Scenario**: Set the upper limit for test cases within each individual scenario.
-- **Regenerate Scenarios**: Regenerate all scenarios utilizing existing context and to regenerate fresh Scenarions and Test Cases.
+- **Regenerate Scenarios**: Regenerate all scenarios utilizing existing context and to regenerate fresh Scenarios and Test Cases.
 
 <img loading="lazy" src={require('../assets/images/mobile-app-testing/regeneration_settings.png').default} alt="regeneration-settings" width="1347" height="616" className="doc_img"/>
 

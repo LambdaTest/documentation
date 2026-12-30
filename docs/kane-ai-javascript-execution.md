@@ -107,15 +107,15 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         {
           "@type": "HowToStep",
           "position": 1,
-          "name": "Step 1: Click on the \"Write a Step\" Field",
-          "text": "In KaneAI\u2019s test editor, navigate to the \"Write a Step\" field where you typically write your test scenarios in plain English.",
+          "name": "Step 1: Select the step input",
+          "text": "Select the step input below the step list.",
           "url": "https://www.testmuai.com/support/docs/kane-ai-javascript-execution/#step-1-click-on-the-write-a-step-field"
         },
         {
           "@type": "HowToStep",
           "position": 2,
           "name": "Step 2: Trigger JavaScript Mode",
-          "text": "To switch to JavaScript execution mode, type the forward slash / or click on the + icon. You will see a JavaScript Pop-up Option appear. Click on the JavaScript option to switch the input mode to custom JavaScript.",
+          "text": "Type / and select Add JS snippet to open the code editor.",
           "url": "https://www.testmuai.com/support/docs/kane-ai-javascript-execution/#step-2-trigger-javascript-mode"
         },
         {
@@ -129,7 +129,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 4,
           "name": "Step 4: Execute the Test",
-          "text": "Once your code is ready, simply press Enter. KaneAI will run your custom JavaScript snippet in the current testing environment. If your JavaScript snippet contains return values, KaneAI will automatically save these values in a variable that can be used later in the test. The output from your JavaScript code will be captured and assigned to a variable. This variable will be available for use throughout your test execution. For example, in the code snippet provided: The returned object with the keys First name, Last name, and email will be stored in a variable. You can reference this variable later in your test to validate or reuse the values. Variables created from return values can be used in subsequent test steps. To use the variable, simply refer to the specific property (e.g., First name) in your test steps for verification or further actions. When your test is executed, the JavaScript code snippet you provided will be added directly into the generated test code. This ensures that any custom interactions performed with JavaScript are part of the overall test logic. The inclusion of JavaScript in the generated code allows for easy tracking, debugging, and modification if needed.",
+          "text": "When your code is ready, select Execute. KaneAI will run your custom JavaScript snippet in the current testing environment. If your JavaScript snippet contains return values, KaneAI will automatically save these values in a variable that can be used later in the test. The output from your JavaScript code will be captured and assigned to a variable. This variable will be available for use throughout your test execution. For example, in the code snippet provided: The returned object with the keys First name, Last name, and email will be stored in a variable. You can reference this variable later in your test to validate or reuse the values. Variables created from return values can be used in subsequent test steps. To use the variable, simply refer to the specific property (e.g., First name) in your test steps for verification or further actions. When your test is executed, the JavaScript code snippet you provided will be added directly into the generated test code. This ensures that any custom interactions performed with JavaScript are part of the overall test logic. The inclusion of JavaScript in the generated code allows for easy tracking, debugging, and modification if needed.",
           "url": "https://www.testmuai.com/support/docs/kane-ai-javascript-execution/#step-4-execute-the-test"
         }
       ]
@@ -146,11 +146,14 @@ This can be very useful for:
 - **Seamless Execution:** Test JavaScript code directly without any setup.
 
 ## How to Execute Custom JavaScript Tests
-### Step 1: Click on the "Write a Step" Field
-In KaneAI’s test editor, navigate to the "Write a Step" field where you typically write your test scenarios in plain English.
+### Step 1: Select the step input {#step-1-click-on-the-write-a-step-field}
+
+Select the input below the step list.
 
 ### Step 2: Trigger JavaScript Mode
-To switch to JavaScript execution mode, type the forward slash `/` or click on the `+` icon. You will see a JavaScript Pop-up Option appear. Click on the JavaScript option to switch the input mode to custom JavaScript.
+Type `/` and select **Add JS snippet** to open the code editor.
+
+<img loading="lazy" src={require('../assets/images/kane-ai/new-experience/js-menu.jpg').default} alt="Add JS snippet in the authoring menu" className="doc_img"/>
 
 ### Step 3: Write or Paste Your JavaScript Code
 Now, you can write or paste your custom JavaScript code snippet directly into the text field. A sample JavaScript code:
@@ -191,7 +194,9 @@ return {"First name": "Jane", "Last name": "Doe", "email": "user@example.com"};
 The provided code snippet simulates typing into text fields programmatically by dispatching key-related events such as keydown, input, keyup, and change. It mimics real user interaction by typing each character into the field and updating its value accordingly. The example provided fills in the first name, last name, and email fields with specific values and returns them in an object format.
 
 ### Step 4: Execute the Test
-Once your code is ready, simply press Enter. KaneAI will run your custom JavaScript snippet in the current testing environment.
+When your code is ready, select **Execute** to run the snippet in the current testing environment.
+
+<img loading="lazy" src={require('../assets/images/kane-ai/new-experience/javascript.jpg').default} alt="JavaScript editor with the Execute button at the bottom right" className="doc_img"/>
 
 #### Handling Return Values and Variable Usage
 If your JavaScript snippet contains return values, KaneAI will automatically save these values in a variable that can be used later in the test. The output from your JavaScript code will be captured and assigned to a variable. This variable will be available for use throughout your test execution.
