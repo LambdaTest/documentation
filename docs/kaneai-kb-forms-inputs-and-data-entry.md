@@ -270,7 +270,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
   }) }}
 />
 
-Forms are at the heart of most web applications: login pages, registration flows, checkout processes, search filters, and admin panels. This guide covers how to handle every type of form element in KaneAI with real-world testing scenarios.
+Forms are at the heart of most web applications: [login pages](/support/docs/kaneai-kb-authentication-and-session-management/), registration flows, checkout processes, search filters, and admin panels. This guide covers how to handle every type of form element in [KaneAI](https://www.testmuai.com/kane-ai/) with real-world testing scenarios. If you have not authored a test yet, start with [your first KaneAI web test](/support/docs/kane-ai-web-test/).
 
 ## Text Input Fields
 
@@ -298,7 +298,7 @@ type ${username} in the username field
 ```
 
 :::tip
-Parameters once used in authoring can be used to input different data values via dataset. See the [Parameters](/support/docs/kane-ai-using-parameters/) guide for more information.
+Parameters once used in authoring can be used to input different data values via [dataset](/support/docs/kane-ai-using-datasets/). See the [Parameters](/support/docs/kane-ai-using-parameters/) guide for more information.
 :::
 
 For test data that needs to be unique each run, use **smart variables**:
@@ -418,7 +418,7 @@ type {{smart.end_of_month}} in the "End Date" field
 ```
 
 :::tip JS Workaround
-If the date picker uses a read-only input that doesn't accept typed values, use a JS snippet to set the value directly:
+If the date picker uses a read-only input that doesn't accept typed values, use a [JS snippet](/support/docs/kaneai-kb-js-snippets-and-workarounds/) to set the value directly:
 
 <VerifiedTag value="Verified" />
 
@@ -464,7 +464,7 @@ assert "Preferences saved successfully" is visible
 
 ## File Uploads
 
-KaneAI supports uploading files during test authoring. Use the `/` command to access the file upload option.
+KaneAI supports uploading files during test authoring. Use the [`/` command](/support/docs/kane-ai-command-guide/) to access the file upload option.
 
 ### Steps to Upload a File
 
@@ -538,7 +538,7 @@ slider.dispatchEvent(new Event('input', { bubbles: true }));
 
 ### Mobile Sliders & Pickers
 
-On mobile, specific element classes are supported:
+For gestures and other app patterns, see [mobile app testing patterns](/support/docs/kaneai-kb-mobile-app-testing-patterns/). On mobile, specific element classes are supported:
 - **Android**: `android.widget.SeekBar`, `android.widget.NumberPicker`
 - **iOS**: `XCUIElementTypeSlider`, `XCUIElementTypePicker`, `XCUIElementTypePickerWheel`
 
@@ -622,3 +622,5 @@ type "test@example.com" in the email field and press Enter
 | `enter OTP "1234"` for OTP/PIN fields | `type "1" in the first OTP box` |
 | Use `{{smart.random_email}}` for unique registration data | Hardcode `test@test.com` which may already exist |
 | Use JS snippets for stubborn date pickers | Fight with natural language for read-only date inputs |
+
+If KaneAI picks the wrong field, perform the step yourself with [manual interaction](/support/docs/kaneai-manual-interaction/). To check the result after a form is submitted, see [assertions and validation](/support/docs/kaneai-kb-assertions-and-validation/). The [KaneAI Knowledge Base](/support/docs/kaneai-kb-knowledge-base-index/) lists the other pattern guides.

@@ -165,7 +165,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
   ]) }}
 />
 
-This documentation will guide you step-by-step to execute the SmartUI SDK tests on the HyperExecute platform using **Selenium - C Sharp**
+This documentation will guide you step-by-step to execute the [SmartUI](https://www.testmuai.com/visual-ai-testing/) SDK tests on the [HyperExecute platform](/support/docs/getting-started-with-hyperexecute/) using **Selenium - C Sharp**
 
 ## Prerequisites
 
@@ -179,12 +179,12 @@ To run the Tests on HyperExecute from your Local System, you are required:
 
 ## Step 1: Create a SmartUI Project
 
-The first step is to create a project with the application in which we will combine all your builds run on the project. To create a SmartUI Project, follow these steps:
+The first step is to create a project with the application in which we will combine all your [builds](/support/docs/smart-ui-build-options/) run on the project. To create a [SmartUI Project](/support/docs/smartui-running-your-first-project/), follow these steps:
 
 1. Go to [Projects page](https://www.testmuai.com/login/?redirectTo=https://smartui.lambdatest.com/)
 2. Click on the `new project` button
 3. Select the platform as <b>CLI</b> or <b>Web</b> for executing your `SDK` tests.
-4. Add name of the project, approvers for the changes found, tags for any filter or easy navigation.
+4. Add name of the project, [approvers](/support/docs/smartui-project-settings/) for the changes found, tags for any filter or easy navigation.
 5. Click on the **Submit**.
 
 :::info
@@ -220,7 +220,7 @@ You can check the latest version of [<BrandName />.Selenium.Driver]( https://www
 :::
 
 ### Configuring your Project
-You can configure your project meta information from here, like build name, project name, defining the platform, browser, browser version, your credentials etc.
+You can configure your project meta information from here, like build name, project name, defining the [platform, browser, browser version](/support/docs/hyperexecute-how-to-configure-os-and-browser/), your credentials etc.
 
 <VerifiedTag value="Verified" />
 
@@ -243,7 +243,7 @@ var capabilities = new JObject {
 
 ### Adding SmartUI function to take screenshot
 
-You can incorporate SmartUI into your custom `Selenium` automation test (any platform) script by adding the `smartuiSnapshot` function in the required segment of selenium script of which we would like to take the screenshot, as shown below: 
+You can incorporate SmartUI into your custom [`Selenium` automation](https://www.testmuai.com/selenium-automation/) test (any platform) script by adding the `smartuiSnapshot` function in the required segment of selenium script of which we would like to take the screenshot, as shown below: 
   
 <VerifiedTag value="Verified" />
 
@@ -327,7 +327,7 @@ set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
 ## Step 4: Configure YAML in your Test Suite
 
-You need to edit the `PROJECT_TOKEN: "YOUR_PROJECT_TOKEN"` flag and enter your project token that show in the SmartUI app after, creating your project.
+You need to edit the `PROJECT_TOKEN: "YOUR_PROJECT_TOKEN"` flag and enter your project token that show in the SmartUI app after, creating your project. The [HyperExecute YAML guide](/support/docs/deep-dive-into-hyperexecute-yaml/) explains the other flags in the file.
 
 <VerifiedTag value="Verified" />
 
@@ -392,7 +392,7 @@ OR use this command if you have not exported your username and access key in the
 
 ## Step 6: Monitor the Test Execution
 
-Visit the [HyperExecute Dashboard](https://www.testmuai.com/login/?redirectTo=https://hyperexecute.lambdatest.com/hyperexecute) and check your Job status. 
+Visit the [HyperExecute Dashboard](https://www.testmuai.com/login/?redirectTo=https://hyperexecute.lambdatest.com/hyperexecute) and check your Job status. The [HyperExecute status reference](/support/docs/hyperexecute-status/) explains what each status means. To update the reference screenshots later, see [SmartUI baseline management](/support/docs/smartui-baseline-management/). 
 
 <!-- <img loading="lazy" src={require('../assets/images/hyperexecute/integration/lt-products/smart-ui-sdk/selenium-js.png').default} alt="automation-dashboard"  width="1920" height="868" className="doc_img"/> -->
 

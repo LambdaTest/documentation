@@ -181,9 +181,9 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 # Mainframe Testing with HyperExecute
 ***
 
-Run a Robot Framework suite that drives a mainframe 3270 terminal on TestMu AI HyperExecute. This guide uses the [FNB mainframe sample repo](https://github.com/alif-laam-Meem/mainframe-robot), which exercises a mocked bank host over the 3270 protocol. 
+Run a [Robot Framework suite](/support/docs/robot-on-hyperexecute-grid/) that drives a mainframe 3270 terminal on TestMu AI [HyperExecute](https://www.testmuai.com/hyperexecute/). This guide uses the [FNB mainframe sample repo](https://github.com/alif-laam-Meem/mainframe-robot), which exercises a mocked bank host over the 3270 protocol. 
 
-Mainframe suites depend on the `s3270` and `x3270` 3270 emulator binaries. Those do not install cleanly on Windows or macOS. HyperExecute provisions Ubuntu VMs where they do, installs them from one YAML file, starts the mock hosts, autosplits the suites across parallel machines, and merges the Robot Framework report.
+Mainframe suites depend on the `s3270` and `x3270` 3270 emulator binaries. Those do not install cleanly on Windows or macOS. HyperExecute provisions Ubuntu VMs where they do, installs them from one YAML file, starts the mock hosts, [autosplits the suites](/support/docs/hyperexecute-auto-split-strategy/) across parallel machines, and merges the Robot Framework report.
 
 For an overview of the platform, see [mainframe testing on TestMu AI](https://www.testmuai.com/mainframe-testing/).
 
@@ -204,8 +204,8 @@ Three things a standard cloud run does not, all handled in the HyperExecute YAML
 
 Everything the tests need at runtime (`s3270`, `x3270`, X fonts, Python packages, the mock hosts) is installed on the VM by the YAML, not on your machine.
 
-- Your TestMu AI Username and Access Key, with HyperExecute enabled on your plan.
-- The HyperExecute CLI binary in the root of your suite. The sample repo already bundles the Windows build.
+- Your TestMu AI [Username and Access Key](/support/docs/hyperexecute-how-to-get-my-username-and-access-key/), with HyperExecute enabled on your plan.
+- The [HyperExecute CLI](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/) binary in the root of your suite. The sample repo already bundles the Windows build.
 - The sample repo cloned locally (Step 1), or your own suite with a `tests/` folder of `.robot` files.
 - Outbound HTTPS to `*.lambdatest.com`. Behind a corporate proxy, open an exception for it.
 
@@ -224,7 +224,7 @@ cd mainframe-robot
 ## Step 2: Set Your Credentials
 ***
 
-The CLI reads your Username and Access Key from environment variables or from `--user` / `--key` flags. Environment variables keep the key out of your shell history.
+The CLI reads your Username and Access Key from [environment variables](/support/docs/hyperexecute-environment-variable-setup/) or from `--user` / `--key` flags. Environment variables keep the key out of your shell history.
 
 Get them from your [Account Settings](https://accounts.lambdatest.com/security/username-accesskey) page, then export them in the terminal you will run from.
 
@@ -279,7 +279,7 @@ On macOS, if you get a permission-denied warning, run `chmod u+x ./hyperexecute`
 ## Step 4: Understand the HyperExecute YAML
 ***
 
-The `hyperexecute.yaml` in the repo root is where the mainframe setup lives. This is the full file. The `runson`, `background`, `pre`, `testDiscovery`, and `testRunnerCommand` keys are required for this suite; the timeouts, retries, and caching are optional tuning.
+The `hyperexecute.yaml` in the repo root is where the mainframe setup lives. This is the full file. The `runson`, `background`, `pre`, `testDiscovery`, and `testRunnerCommand` keys are required for this suite; the timeouts, retries, and [caching](/support/docs/hyperexecute-how-smart-caching-boosts-tests-speed/) are optional tuning.
 
 <VerifiedTag value="Verified" />
 
@@ -414,7 +414,7 @@ If you did not set the environment variables, pass the credentials inline:
 </TabItem>
 </Tabs>
 
-That single command uploads the repo (respecting `.gitignore`), provisions the VMs, runs the `pre` steps, starts the background mocks, autosplits the `.robot` suites, records a video per scenario, and merges the Robot Framework report. The terminal prints live progress and ends with a job link to the dashboard. The exit code is `0` when all suites pass and non-zero otherwise, so it drops straight into CI.
+That single command uploads the repo (respecting `.gitignore`), provisions the VMs, runs the `pre` steps, starts the background mocks, autosplits the `.robot` suites, records a video per scenario, and merges the Robot Framework report. The terminal prints live progress and ends with a job link to the dashboard. The exit code is `0` when all suites pass and non-zero otherwise, so it drops straight [into CI](/support/docs/hyperexecute-integration-with-ci-cd-tools/).
 
 ### What Runs Where
 ***
@@ -435,7 +435,7 @@ Open the job link printed at the end of the run, or go to the [HyperExecute Dash
 - **Artifacts** lets you download the `FNB_Reports` archive with everything under `results/**`. See [HyperExecute Job Artifacts](/support/docs/hyperexecute-artifacts/) and [HyperExecute Job Reports](/support/docs/hyperexecute-reports/).
 - **Scenario video** plays the per-scenario recording. For `tests/10` this shows the real `x3270` green screen being driven.
 
-Locally, the CLI also writes `hyperexecute-cli.log` (the full job log, the first place to look on a failure) and a `.hyperexecute/` run directory.
+Locally, the CLI also writes `hyperexecute-cli.log` (the full job log, the first place to look on a failure) and a `.hyperexecute/` run directory. If a run still fails, follow the steps to [debug a failed job](/support/docs/hyperexecute-how-to-debug-job/).
 
 ## Common Tweaks
 ***
@@ -444,7 +444,7 @@ Edit `hyperexecute.yaml` to change how the job runs.
 
 | Goal | Change |
 | --- | --- |
-| More or fewer parallel VMs | Set `concurrency` to the number you want, up to your plan's parallel limit. |
+| More or fewer parallel VMs | Set [`concurrency`](/support/docs/hyperexecute-how-to-find-correct-concurrency/) to the number you want, up to your plan's parallel limit. |
 | Disable video for a faster run | Set `captureScreenRecordingForScenarios: false`. This removes the display `tests/10` needs, so exclude that suite if you do this. |
 | Retry flaky suites | Raise `maxRetries` above `1`. |
 | Allow longer-running suites | Raise `globalTimeout` and `testSuiteTimeout` (minutes). |

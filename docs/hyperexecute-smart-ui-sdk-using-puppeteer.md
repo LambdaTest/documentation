@@ -172,7 +172,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
     }
   ]) }}
 />
-This documentation will guide you step-by-step to execute the SmartUI tests on the HyperExecute platform using **Puppeteer**
+This documentation will guide you step-by-step to execute the [SmartUI](https://www.testmuai.com/visual-ai-testing/) tests on the [HyperExecute platform](/support/docs/getting-started-with-hyperexecute/) using **[Puppeteer](/support/docs/puppeteer-testing/)**
 
 ## Prerequisites
 
@@ -186,12 +186,12 @@ You must do the following in order to run the tests on HyperExecute from your lo
 
 ## Step 1: Create a SmartUI Project
 
-With the application, create a project in which we will merge all of your builds that have been applied to the project. To initiate a SmartUI Project, take the following actions:
+With the application, create a project in which we will merge all of your [builds](/support/docs/smart-ui-build-options/) that have been applied to the project. To initiate a [SmartUI Project](/support/docs/smartui-running-your-first-project/), take the following actions:
 
 1. Access the [Projects page](https://www.testmuai.com/login/?redirectTo=https://smartui.lambdatest.com/).
 2. Click the `new project` button now.
 3. Choose the **CLI** or **Web** platform to run your `SDK` tests on.
-4. Include the project name, the approvers of the changes that were discovered, and tags for any filters or simple navigation.
+4. Include the project name, the [approvers](/support/docs/smartui-project-settings/) of the changes that were discovered, and tags for any filters or simple navigation.
 5. Select **Submit** by clicking.
 
 :::info
@@ -203,7 +203,7 @@ After creating the project, you will get your `PROJECT_TOKEN`. You need to keep 
 To configure and test it, you can use your own project. We are using the sample repository for demonstration purposes.
 
 :::tip Sample repo
-Download or Clone the code sample for the Puppeteer framework from the <BrandName /> GitHub repository to run the tests on the HyperExecute.
+Download or Clone the code sample for the [Puppeteer framework](https://www.testmuai.com/blog/puppeteer-browser-automation/) from the <BrandName /> GitHub repository to run the tests on the HyperExecute.
 
 <a href="https://github.com/LambdaTest/hyperexecute-smartui-sdk-puppeteer" className="github__anchor"><img loading="lazy" src={require('../assets/images/icons/github.png').default} alt="Image" className="doc_img"/> View on GitHub</a>
 :::
@@ -317,7 +317,7 @@ jobLabel: ["smart-ui-sdk", "hyperexecute", "puppeteer"]
 ```
 
 :::info
-It is mandatory to mention these commands in the pre flag to download all the necessary dependencies
+It is mandatory to mention these commands in the [pre flag](/support/docs/deep-dive-into-hyperexecute-yaml/) to download all the necessary dependencies
 
 <VerifiedTag value="Verified" />
 
@@ -352,6 +352,6 @@ OR use this command if you have not exported your username and access key in the
 
 ## Step 6: Monitor the Test Execution
 
-Go to the [HyperExecute Dashboard](https://www.testmuai.com/login/?redirectTo=https://hyperexecute.lambdatest.com/hyperexecute) to see the status of your job.
+Go to the [HyperExecute Dashboard](https://www.testmuai.com/login/?redirectTo=https://hyperexecute.lambdatest.com/hyperexecute) to see the [status of your job](/support/docs/hyperexecute-status/). To capture screenshots without HyperExecute, use the [SmartUI Puppeteer SDK](/support/docs/smartui-puppeteer-sdk/).
 
 <img loading="lazy" src={require('../assets/images/hyperexecute/integration/lt-products/smart-ui-sdk/puppeteer.png').default} alt="automation-dashboard"  width="1920" height="868" className="doc_img"/>

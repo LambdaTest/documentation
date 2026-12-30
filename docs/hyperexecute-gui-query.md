@@ -126,7 +126,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 
 ## What is a Query?
 
-Think of a query as a smart search filter that automatically finds and selects the exact tests you want to run. Instead of manually clicking through hundreds of test checkboxes, you simply describe what you're looking for using simple English-like instructions.
+Think of a query as a smart search filter that automatically finds and selects the exact tests you want to run. Instead of manually clicking through hundreds of test checkboxes, you simply describe what you're looking for using simple English-like instructions. You write queries in the [HyperExecute GUI App](/support/docs/hyperexecute-cli-gui/).
 
 **Key Benefits**
 
@@ -158,12 +158,12 @@ For example: `suiteTest.name = "LoginTest"` where,
 
 <br />  <br />
 
-Let's build a query to find all the Suite (XML) Tests which have **login** in their name.
+Let's build a query to find all the [Suite (XML)](https://www.testmuai.com/blog/create-testng-xml-file-execute-parallel-testing/) Tests which have **login** in their name.
 
 ### Step 1: Choose What to Look At
 Start typing in the query box. You'll immediately see a dropdown with options:
 
-- `suite` : XML test suites
+- `suite` : XML [test suites](https://www.testmuai.com/learning-hub/test-suite/)
 - `suiteTest` :   Tests within suites 
 - `suiteClass` :     Test classes within suites 
 - `suiteMethod` :    Individual test methods within suites
@@ -177,7 +177,7 @@ After selecting `suiteTest`, another dropdown appears:
 
 - `name` : Name of the suite, class, or method
 - `path` :   File path of the test in your project
-- `annotation_name` :     Annotations like @Smoke, @Regression
+- `annotation_name` :     [Annotations](https://www.testmuai.com/blog/complete-guide-on-testng-annotations-for-selenium-webdriver/) like @Smoke, @Regression
 
 Select `name` or type it because we want to check test names. Your query now looks like `suiteTest.name`.
 
@@ -195,7 +195,7 @@ Choose `~` because we want names that contain "login". Your query now looks like
 
 Type the value you’re looking for in quotes, like `"login"`. The app suggests values based on your project. With this, our query is complete and now looks like: `suiteTest.name ~ "login"`
 
-Press Enter and all the Suite Tests which contain the word "login" in their name will be listed down in a tree-like format. **This tree-like format** shows you the complete structure with the lowest entity showing the runnable test (`methods`, in case of TestNG).
+Press Enter and all the Suite Tests which contain the word "login" in their name will be listed down in a tree-like format. **This tree-like format** shows you the complete structure with the lowest entity showing the runnable test (`methods`, in case of [TestNG](/support/docs/testng-on-hyperexecute-grid/)).
 
 ### Add Multiple Conditions
 
@@ -205,13 +205,15 @@ Want to be more specific? Add logical operators to combine conditions. After you
 - `OR` :  Either condition can be true
 - `NOT` : Exclude what follows
 
-**Example:** Find login tests that are also smoke tests
+**Example:** Find login tests that are also [smoke tests](https://www.testmuai.com/learning-hub/smoke-testing/)
 
 `suiteTest.name ~ "login" AND suiteTest.annotation_name ~ "Smoke"`
 
+Suites can also be organized by group; see [grouping test cases in TestNG](https://www.testmuai.com/blog/grouping-test-cases-in-testng/).
+
 ## Save the Query
 
-You can save your query in order to dynamically select tests whenever you come back to that specific Configuration. Queries are saved at **Configuration level** so that you can keep unique Configurations for different types of testing scenarios. For example, A configuration for smoke tests may have a saved query like `suiteTest.name ~ "Smoke"`. 
+You can save your query in order to dynamically select tests whenever you come back to that specific Configuration. Queries are saved at **Configuration level** so that you can keep unique Configurations for different types of testing scenarios. For example, A configuration for smoke tests may have a saved query like `suiteTest.name ~ "Smoke"`. To choose which of the selected tests run first, see [prioritizing your tests](/support/docs/hyperexecute-prioritize-tests/). To select tests from a file instead, use the `testDiscovery` flag in the [HyperExecute YAML](/support/docs/deep-dive-into-hyperexecute-yaml/). If you are new to the platform, start with [your first HyperExecute job](/support/docs/hyperexecute-running-your-first-job/). 
 
 <video class="right-side" width="100%" controls id="vid">
 <source src= {require('../assets/videos/hyperexecute/cli-gui/saving_query.mp4').default} type="video/mp4" />

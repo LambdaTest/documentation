@@ -113,7 +113,7 @@ import { BRAND_URL } from '@site/src/component/BrandName';
 
 # Login & Authentication for Scheduled Scans
 
-**Login configurations** are saved profiles the scanner runs **before** a scheduled accessibility test. You define credentials and selectors once, then **select** a profile from the **login modal** whenever you create or edit a scan. The same modal opens from the **scheduler** (advanced options on the URL step) or from **Login configurations** on the dashboard, so you can manage profiles without starting a new scan.
+**Login configurations** are saved profiles the scanner runs **before** a scheduled [accessibility test](https://www.testmuai.com/accessibility-testing/). You define credentials and selectors once, then **select** a profile from the **login modal** whenever you create or edit a scan. The same modal opens from the **scheduler** (advanced options on the URL step) or from **Login configurations** on the dashboard, so you can manage profiles without starting a new scan.
 
 :::note
 Treat credentials as sensitive: prefer dedicated QA or read-only accounts, rotate passwords on your usual cadence, and follow your organization’s access and secrets policy.
@@ -127,7 +127,7 @@ Use a saved login when:
 - **Recurring runs** should reuse the same sign-in flow without re-entering details in the wizard each time.
 - Your app uses **HTTP Basic authentication**, a **single-page HTML form**, or a **username-then-password** flow that maps to **Basic**, **Form**, or **Multi-page** below.
 
-If the site is not reachable from the public internet, combine login with **local testing / tunnel** options in the schedule wizard where your plan supports them.
+If the site is not reachable from the public internet, combine login with **[local testing / tunnel](/support/docs/testmu-tunnel/)** options in the schedule wizard where your plan supports them.
 
 ## Open the login modal
 
@@ -141,7 +141,7 @@ If the site is not reachable from the public internet, combine login with **loca
 
 ### From the dashboard
 
-1. Open **Login configurations** from the Accessibility (or Web Scanner scheduling) area of the dashboard, as labeled in your product.
+1. Open **Login configurations** from the Accessibility (or [Web Scanner scheduling](/support/docs/web-scanner-scheduling-options/)) area of the dashboard, as labeled in your product.
 2. The **login modal** opens. You can review existing profiles or add a new one.
 
 <img loading="lazy" src={require('../assets/images/accessibility-testing/features/login/login-modal.png').default} className="doc_img" alt="Login modal listing saved configurations with option to add a new configuration" />
@@ -162,7 +162,7 @@ In the modal:
 The new profile appears in the list immediately. To use it on a schedule, return to the scan wizard, open **Add login configurations** again, and **select** that profile before saving the scan.
 
 :::tip
-Confirm every CSS selector in Chrome (or Edge) DevTools on the real login page: inspect the control, copy a stable selector (`id`, `name`, `data-testid`, or a short path), then paste it into the form.
+Confirm every [CSS selector](https://www.testmuai.com/learning-hub/css-selectors/) in Chrome (or Edge) DevTools on the real login page: inspect the control, copy a stable selector (`id`, `name`, `data-testid`, or a short path), then paste it into the form.
 :::
 
 ## Field reference
@@ -251,11 +251,11 @@ These are difficult or unsupported with Basic / Form / Multi-page alone:
 
 | Situation | Why |
 |-----------|-----|
-| **OTP, SMS, authenticator, CAPTCHA** | Needs human interaction or a different integration model. |
+| **OTP, SMS, authenticator, [CAPTCHA](https://www.testmuai.com/blog/handle-captcha-in-selenium/)** | Needs human interaction or a different integration model. |
 | **OAuth-only** web flows | No password fields to drive with selectors. |
 | **Intermittent risk / “Verify it’s you” prompts** | Runs may succeed or fail unpredictably. |
 
-Use staging environments with simplified auth, or other supported access paths, when possible.
+Use [staging environments](https://www.testmuai.com/learning-hub/staging-environment/) with simplified auth, or other supported access paths, when possible.
 
 ## Troubleshooting
 
@@ -264,7 +264,7 @@ Use staging environments with simplified auth, or other supported access paths, 
 | Scan fails on the first URL | Correct profile selected; **Login Page URL** is the real start of the flow. |
 | Timeout or “element not found” | Selectors, spelling, or UI that loads late. Verify in DevTools with throttling if needed. |
 | Multi-page fails after username | **Next Button CSS Selector** targets the visible control; add **Password Page URL** if the path changes. |
-| Works locally, fails on schedule | Cookie banners, geo restrictions, or MFA triggered for automated sessions. |
+| Works locally, fails on schedule | [Cookie banners](https://www.testmuai.com/blog/handling-cookies-in-selenium-webdriver/), geo restrictions, or MFA triggered for automated sessions. |
 
 ## Related docs
 
@@ -274,3 +274,6 @@ Use staging environments with simplified auth, or other supported access paths, 
 - [Crawler](/support/docs/accessibility-test-crawler/)
 - [Sitemap Extraction & URL Import](/support/docs/accessibility-sitemap-extraction-url-import/)
 - [Web Scanner Getting Started](/support/docs/web-scanner-getting-started/)
+- [Multi Page Scanner](/support/docs/accessibility-testing-multi-page-scanner/)
+- [Web Scanner Overview](/support/docs/web-scanner-overview/)
+- [Supported WCAG Versions and Browsers](/support/docs/accessibility-supported-wcag-browsers/)

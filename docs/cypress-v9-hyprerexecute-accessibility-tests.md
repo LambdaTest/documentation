@@ -142,9 +142,9 @@ import VerifiedTag from '@site/src/component/verifiedTag';
     }
   ]) }}
 />
-This document provides a detailed, step-by-step walkthrough for executing automated accessibility tests using <BrandName />'s Accessibility Tool on HyperExecute using Cypress v9 and below.
+This document provides a detailed, step-by-step walkthrough for executing [automated accessibility tests](/support/docs/accessibility-automation-test/) using <BrandName />'s Accessibility Tool on [HyperExecute](https://www.testmuai.com/hyperexecute/) using Cypress v9 and below.
 :::note
-This documentation is applicable for **Cypress v9** and **previous versions**.
+This documentation is applicable for **Cypress v9** and **previous versions**. For newer releases, follow the [Cypress v10 accessibility guide](/support/docs/cypress-v10-accessibility-test/).
 
 Please reach out to our <span className="doc__lt" onClick={() => window.openLTChatWidget()}>support team</span> to enable the Accessibility feature for your organization.
 :::
@@ -153,7 +153,7 @@ Please reach out to our <span className="doc__lt" onClick={() => window.openLTCh
 - [HyperExecute YAML](/support/docs/hyperexecute-yaml-version0.2/) file which contains all the necessary instructions.
 - [HyperExecute CLI](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/) in order to initiate a test execution Job .
 - Your [<BrandName /> Username and Access key](/support/docs/using-environment-variables-for-authentication-credentials/)
-- Setup your local machine as per your testing framework.
+- Setup your local machine as per your [testing framework](/support/docs/hyperexecute-supported-languages-and-frameworks/).
 
 ## Step-by-Step Guide to Trigger Your Test
 
@@ -215,7 +215,7 @@ set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 ### Step 2: Update the Necessary Capabilities and Configurations in your project
 
 #### 1. Install the Cypress CLI
-You will have to pass the `npm i lambdatest-cypress-cli` command in your [pre steps](/support/docs/deep-dive-into-hyperexecute-yaml/#pre) to install the <BrandName /> Cypress CLI which will be used to execute your Cypress tests.
+You will have to pass the `npm i lambdatest-cypress-cli` command in your [pre steps](/support/docs/deep-dive-into-hyperexecute-yaml/#pre) to install the <BrandName /> [Cypress CLI](/support/docs/cypress-cli-commands/) which will be used to execute your Cypress tests.
 
 <VerifiedTag value="Verified" />
 
@@ -229,7 +229,7 @@ pre:
 
 #### 2. Add the capabilities in the YAML file
 
-To enable the accessibility testing within your automated test suite, set the `accessibility: true` in the [cypressOps](/support/docs/deep-dive-into-hyperexecute-yaml/#cypressops) flag of your YAML file. You can also define other settings capabilities as described below.
+To enable the [accessibility testing](https://www.testmuai.com/accessibility-testing/) within your automated test suite, set the `accessibility: true` in the [cypressOps](/support/docs/deep-dive-into-hyperexecute-yaml/#cypressops) flag of your YAML file. You can also define other [settings capabilities](/support/docs/accessibility-automation-settings/) as described below. The [supported WCAG versions and browsers](/support/docs/accessibility-supported-wcag-browsers/) are listed separately.
 
 <VerifiedTag value="Verified" />
 
@@ -290,6 +290,6 @@ OR use this command if you have not exported your username and access key in the
   </CodeBlock>
 </div>
 
-Now visit the [Automation Dashboard](https://www.testmuai.com/login/?redirectTo=https://accounts.lambdatest.com/dashboard) and click on the Accessibility tab to check the report generated.
+Now visit the [Automation Dashboard](https://www.testmuai.com/login/?redirectTo=https://accounts.lambdatest.com/dashboard) and click on the Accessibility tab to check the report generated. To send findings to Jira or Slack, see [accessibility report integrations](/support/docs/accessibility-report-integrations/). To run the same suite without the accessibility scan, follow [Cypress v9 on HyperExecute](/support/docs/cypressv9-on-hyperexecute/).
 
 <img loading="lazy" src={require('../assets/images/accessibility-testing/cypress/hyp-cyp9.png').default} alt="automation-dashboard" className="doc_img"/>
