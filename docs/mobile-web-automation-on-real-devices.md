@@ -86,7 +86,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Performing Mobile Web Automation on Real Devices",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Python",
-        "text": "//todo.py\n\n#!/usr/local/bin/python\n# -*- coding: utf-8 -*-\nimport time\nfrom appium import webdriver\n\ndesired_cap = {\n  'w3c': True,\n  'platformName': 'iOS',\n  'platformVersion': '13',\n  'deviceName':\"iPhone 11\",\n  'nativeWebScreenshot':True,\n  'build': 'Demo',\n  'isRealMobile' : True,// real mobile device capability\n  'console': True,     \n  'visual': True,\n  'network': True,\n  'tunnel' : False,\n  \"newCommandTimeout\": 300\n}\n    \nurl = \"https://LT_USERNAME:LT_ACCESS_KEY@mobile-hub.lambdatest.com/wd/hub\"\ndriver = webdriver.Remote(desired_capabilities = desired_cap, command_executor = url)\n\ndriver.get(\"https://lambdatest.github.io/sample-todo-app/\")\ntime.sleep(2)\n\nlist1 = driver.find_element_by_xpath(\"//input[@name='li1']\")\nlist1.click()\ntime.sleep(1)\n\nlist2 = driver.find_element_by_xpath(\"//input[@name='li2']\")\nlist2.click()\ntime.sleep(1)\n\ninputfield = driver.find_element_by_id(\"sampletodotext\")\ninputfield.click()\ninputfield.send_keys(\"item 1\")\ndriver.hide_keyboard()\ntime.sleep(1)\n\ndriver.execute_script(\"document.getElementById('addbutton').click();\")\ntime.sleep(1)\n\ninputfield = driver.find_element_by_id(\"sampletodotext\")\ninputfield.click()\ninputfield.send_keys(\"item 2\")\ndriver.hide_keyboard()\ntime.sleep(1)\n\ndriver.execute_script(\"document.getElementById('addbutton').click();\")\ntime.sleep(5)\n\ndriver.quit() "
+        "text": "# todo.py\n\n#!/usr/local/bin/python\n# -*- coding: utf-8 -*-\nimport time\nfrom appium import webdriver\nfrom selenium.webdriver.common.by import By\n\ndesired_cap = {\n  'w3c': True,\n  'platformName': 'iOS',\n  'browserName': 'Safari',\n  'platformVersion': '13',\n  'deviceName':\"iPhone 11\",\n  'nativeWebScreenshot':True,\n  'build': 'Demo',\n  'isRealMobile' : True, # real mobile device capability\n  'console': True,     \n  'visual': True,\n  'network': True,\n  'tunnel' : False,\n  \"newCommandTimeout\": 300\n}\n    \nurl = \"https://LT_USERNAME:LT_ACCESS_KEY@mobile-hub.lambdatest.com/wd/hub\"\ndriver = webdriver.Remote(desired_capabilities = desired_cap, command_executor = url)\n\ndriver.get(\"https://lambdatest.github.io/sample-todo-app/\")\ntime.sleep(2)\n\nlist1 = driver.find_element(By.XPATH, \"//input[@name='li1']\")\nlist1.click()\ntime.sleep(1)\n\nlist2 = driver.find_element(By.XPATH, \"//input[@name='li2']\")\nlist2.click()\ntime.sleep(1)\n\ninputfield = driver.find_element(By.ID, \"sampletodotext\")\ninputfield.click()\ninputfield.send_keys(\"item 1\")\ndriver.hide_keyboard()\ntime.sleep(1)\n\ndriver.execute_script(\"document.getElementById('addbutton').click();\")\ntime.sleep(1)\n\ninputfield = driver.find_element(By.ID, \"sampletodotext\")\ninputfield.click()\ninputfield.send_keys(\"item 2\")\ndriver.hide_keyboard()\ntime.sleep(1)\n\ndriver.execute_script(\"document.getElementById('addbutton').click();\")\ntime.sleep(5)\n\ndriver.quit() "
       },
       {
         "@type": "SoftwareSourceCode",
@@ -110,9 +110,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 # Mobile Web Automation Testing on Real Devices
 ***
 
-Mobile web automation involves testing websites or web apps on real mobile devices like Android and iOS. Testing appearance and performance on a real device ensures that the test runs on real-world conditions, delivers better performance, and improves test coverage across devices.
-
- TestMu AI allows you to perform mobile web automation via Appium on a wide range of real Android and iOS devices. You can [test on mobile devices](https://www.testmuai.com/test-on-mobile-devices/) from OEMs like Samsung, Apple, Xiaomi, and more.
+To run a website test in a phone browser, point Appium at `mobile-hub.lambdatest.com`, set `browserName` to Chrome or Safari and `isRealMobile` to `true`, and run your script. Tests run in Chrome on real Android devices and in Safari on real iPhones and iPads. To test by hand instead, see [test on mobile devices](https://www.testmuai.com/test-on-mobile-devices/).
 
 ## Prerequisites
 ---
@@ -141,26 +139,28 @@ To test on a real mobile device, pass the below capability in your test scripts.
 
 You can also add the capability using the [Desired Capabilities Generator](https://www.testmuai.com/capabilities-generator/). 
 
-In the below Python test script, we take an example of our sample ToDo app. We check two checkboxes of the list and add another item to the list. The test runs on iPhone 11 with platform version iOS 13.
+This first script uses the `desired_capabilities` argument, which needs Appium Python Client 2 (`pip install "Appium-Python-Client<3"`). With version 3 or later, use [the second sample](#mobile-web-automation-sample-for-appium-python-client-3-and-later). In the below Python test script, we take an example of our sample ToDo app. We check two checkboxes of the list and add another item to the list. The test runs on iPhone 11 with platform version iOS 13.
 
 <VerifiedTag value="Verified" />
 
 ```python
-//todo.py
+# todo.py
 
 #!/usr/local/bin/python
 # -*- coding: utf-8 -*-
 import time
 from appium import webdriver
+from selenium.webdriver.common.by import By
 
 desired_cap = {
   'w3c': True,
   'platformName': 'iOS',
+  'browserName': 'Safari',
   'platformVersion': '13',
   'deviceName':"iPhone 11",
   'nativeWebScreenshot':True,
   'build': 'Demo',
-  'isRealMobile' : True,// real mobile device capability
+  'isRealMobile' : True, # real mobile device capability
   'console': True,     
   'visual': True,
   'network': True,
@@ -174,15 +174,15 @@ driver = webdriver.Remote(desired_capabilities = desired_cap, command_executor =
 driver.get("https://lambdatest.github.io/sample-todo-app/")
 time.sleep(2)
 
-list1 = driver.find_element_by_xpath("//input[@name='li1']")
+list1 = driver.find_element(By.XPATH, "//input[@name='li1']")
 list1.click()
 time.sleep(1)
 
-list2 = driver.find_element_by_xpath("//input[@name='li2']")
+list2 = driver.find_element(By.XPATH, "//input[@name='li2']")
 list2.click()
 time.sleep(1)
 
-inputfield = driver.find_element_by_id("sampletodotext")
+inputfield = driver.find_element(By.ID, "sampletodotext")
 inputfield.click()
 inputfield.send_keys("item 1")
 driver.hide_keyboard()
@@ -191,7 +191,7 @@ time.sleep(1)
 driver.execute_script("document.getElementById('addbutton').click();")
 time.sleep(1)
 
-inputfield = driver.find_element_by_id("sampletodotext")
+inputfield = driver.find_element(By.ID, "sampletodotext")
 inputfield.click()
 inputfield.send_keys("item 2")
 driver.hide_keyboard()
@@ -203,7 +203,7 @@ time.sleep(5)
 driver.quit() 
 ```
 
-In the below test snippet, add your TestMu AI Username and TestMu AI Access Key. Get them from the [TestMu AI dashboard](https://www.testmuai.com/login/?redirectTo=https://accounts.lambdatest.com/dashboard). In the Hub URL, we added a beta prefix (`mobile-hub.lambdatest.com/wd/hub`).
+In the below test snippet, add your TestMu AI Username and TestMu AI Access Key. Get them from the [TestMu AI dashboard](https://www.testmuai.com/login/?redirectTo=https://accounts.lambdatest.com/dashboard). The hub for real devices is `mobile-hub.lambdatest.com/wd/hub`.
 
 <VerifiedTag value="Verified" />
 

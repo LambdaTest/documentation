@@ -2,7 +2,7 @@
 id: device-passcode-on-realdevice
 title: Device Passcode on Real Devices
 sidebar_label: Device Passcode
-description: Enable and test iOS app flows that require a device passcode during manual sessions on real iPhones and iPads.
+description: Test app flows that need a device passcode in manual sessions on real iPhones, iPads and Android devices.
 keywords:
   - device passcode
   - ios passcode
@@ -134,14 +134,14 @@ Available on **all real devices** running on **version 11 and above**.
   ![Enable Device Passcode](../assets/images/real-device-app-testing/Android-Passcode.png) 
 Setup may take **15–30 seconds** depending on the platform.
 
-**Step 4:** Trigger the workflow inside your app that requires the device passcode.  
+**Step 3:** Trigger the workflow inside your app that requires the device passcode.  
 - A system passcode screen will appear.  
 - Since passcode entry is sensitive, the keypad or the screen may not be streamed and could appear as black in your session view.  
 - Use your system keyboard to enter the default passcode:  
   - iOS: `123456`  
   - Android: `1234`   
 
-**Step 5:** Continue your app testing once the **passcode** is validated.
+**Step 4:** Continue your app testing once the **passcode** is validated.
 
 
 :::note

@@ -93,7 +93,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 
 ---
 
-This article will guide you on how to setup Charles Proxy for the tests run on <BrandName /> platform through <BrandName /> Tunnel.
+You can watch and change the network traffic of a <BrandName /> test in Charles by routing the <BrandName /> Tunnel through the Charles proxy port.
 
 ## Objective
 
@@ -187,7 +187,7 @@ But here we need to add the Charles proxy server through which we want to route 
 <VerifiedTag value="Verified" />
 
 ```bash
-./LT -user {user’s login email} -key {user’s access key} \
+./LT --user "YOUR_USERNAME" --key "YOUR_ACCESS_KEY" \
 --proxy-host localhost \
 --proxy-port 8888
 ```
@@ -258,7 +258,7 @@ Now there are 2 ways of enabling **SSL proxying** without which we will not be a
 
   ***
 
-- Then you need to add the host of the site [amazon.com] under **Include** to enable SSH Proxying.
+- Then you need to add the host of the site [amazon.com] under **Include** to enable SSL Proxying.
 
   > There is no need to mention the port number here as it will be allocated by default on adding.
 
