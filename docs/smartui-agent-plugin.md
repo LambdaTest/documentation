@@ -210,7 +210,7 @@ To stop a change from being flagged again, ask: "Propose ignore regions for this
 |---|---|
 | `~/.testmuai/smartui/credentials.json` | Your login, until you run `logout` |
 | `~/.cache/testmu-smartui/` | The MCP server and the SmartUI CLI. Installed once per version. Browsers go to Playwright's own cache folder |
-| `.smartui.log` in your repository folder | The log of a capture. The agent deletes it after a run that worked |
+| `.smartui.log` in your repository folder | The log of a run. The agent deletes it after a capture that worked. After `setup` it can stay, so do not commit it |
 
 Captures add no dependencies to your repository. The `setup` skill does: it adds the SmartUI CLI and the driver for your framework.
 
@@ -260,6 +260,7 @@ Then start a new Codex session.
 | SmartUI refuses your credentials | Log in again with your current access key. If `LT_USERNAME` and `LT_ACCESS_KEY` are set, check them too, because they take priority. If `PROJECT_TOKEN` is set, unset it. |
 | The MCP server does not start | Check that `node -v` shows a version from the [Prerequisites](#prerequisites) and that npm is installed. The first start needs access to the npm registry. |
 | Compare does not start | The branch has no baseline yet, or its baseline is not approved or still processing. Take or approve the baseline first. |
+| The first build after `setup` fails | Playwright's browser may be missing. Run `npx playwright install chromium`, then run the tests again. |
 
 If the problem continues, [open an issue](https://github.com/LambdaTest/smartui-plugin/issues) in the plugin repository.
 
