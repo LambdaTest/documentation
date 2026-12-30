@@ -118,10 +118,19 @@ You can download the Tunnel Binary as per your respective machine architecture f
 
 ## Start the Tunnel
 
-Open a terminal in the folder with the binary and run:
+Open a terminal in the folder with the binary and run the command for your operating system.
+
+On macOS, Linux, FreeBSD and Solaris, make the file executable first:
 
 ```bash
-LT --user {user's login email} --key {user's access key} --tunnelName {user's tunnel name}
+chmod +x LT
+./LT --user YOUR_EMAIL --key YOUR_ACCESS_KEY --tunnelName YOUR_TUNNEL_NAME
+```
+
+On Windows (Command Prompt):
+
+```batch
+LT --user YOUR_EMAIL --key YOUR_ACCESS_KEY --tunnelName YOUR_TUNNEL_NAME
 ```
 
 When the terminal shows **You can start testing now**, open **Real Time Testing**, enter your localhost URL, select your tunnel and start the session. If `http://localhost:{port}` does not load, use `http://localhost.lambdatest.com:{port}` or your machine's private IP address.

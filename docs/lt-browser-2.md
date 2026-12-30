@@ -492,7 +492,7 @@ Following screenshot shows <BrandName /> web-application that is captured after 
 ## Debugging Your Websites
 ---
 
-With LT Browser 2.0, you can see how your responsive design looks over 50 device viewports and debug web applications with dedicated DevTools for different device viewports to determine the root cause of a browser or UI bug.
+With LT Browser 2.0, you can see how your responsive design looks across 50+ device viewports and debug web applications with dedicated DevTools for different device viewports to determine the root cause of a browser or UI bug.
 
 To debug your website, click on the debug icon of the respective viewport.
 

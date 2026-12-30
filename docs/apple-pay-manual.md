@@ -104,9 +104,9 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         {
           "@type": "HowToStep",
           "position": 3,
-          "name": "Step 4: Use Apple Pay in App Live",
+          "name": "Step 3: Use Apple Pay in App Live",
           "text": "Within the App Live session, you can use Apple Pay via the Assistive Touch option. Simply click on Apple Pay, and you will be prompted to enter the device passcode (default is 123456). Once the passcode is entered, you can complete a payment through Apple Pay, simulating a real user transaction. Within a single session, only one card can be selected. To switch cards, you\u2019ll need to start a new session and continue adding your desired card.",
-          "url": "https://www.testmuai.com/support/docs/apple-pay-manual/#step-4-use-apple-pay-in-app-live"
+          "url": "https://www.testmuai.com/support/docs/apple-pay-manual/#step-3-use-apple-pay-in-app-live"
         }
       ]
     }
@@ -117,7 +117,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 
 **Apple Pay** is Apple’s secure digital wallet and payment system that enables in-app and web purchases with an extra layer of protection. Testing of Apple Pay is essential to validate the user experience, including wallet selection, passcode entry, and transaction confirmation.
 
-To test Apple Pay by hand, turn on the **Apple Pay** toggle in **Advanced Settings**, start a session on a supported iPhone, add a card to the wallet, and pay through **Assistive Touch**. The steps are below.
+To test Apple Pay by hand, turn on the **Apple Pay** toggle in **Advanced Settings**, start a session on a supported iPhone, add a card to the wallet, start a payment in your app or website, then confirm it through **Assistive Touch**. The steps are below.
 
 To automate the flow, see [Apple Pay in Appium tests](/support/docs/apple-pay-auto/) or [Apple Pay in Playwright tests](/support/docs/playwright-ios-device/#apple-pay-automation).
 
