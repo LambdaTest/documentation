@@ -150,7 +150,7 @@ The **Native App Accessibility** add-on must be enabled for your account to use 
 2. Type `/` in the step input.
 3. Select **Accessibility scan**. This immediately adds **Run accessibility scan** to the step list.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/new-experience/scan-menu.jpg').default} alt="Accessibility scan in the Android authoring menu" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/new-experience/scan-menu.png').default} alt="Accessibility scan in the Android authoring menu" className="doc_img"/>
 
 ### Step 2: Instruction Recording
 

@@ -100,7 +100,7 @@ Need the same test case in several projects without creating copies? [Share it a
 1. In **Test cases**, select the cases you want to copy.
 2. Open **More** above the list and select **Copy**.
 
-   <img loading="lazy" src={require('../assets/images/test-manager/ai-test-factory/copy.jpg').default} alt="More menu with Copy highlighted for the selected test cases" className="doc_img"/>
+   <img loading="lazy" src={require('../assets/images/test-manager/ai-test-factory/copy.png').default} alt="More menu with Copy highlighted for the selected test cases" className="doc_img"/>
 
 :::tip
 You can also use the checkbox above the list to select all test cases on the page.
@@ -148,7 +148,7 @@ You can also duplicate an individual test case directly from the test case list 
 1. In **Test cases**, select the cases you want to move.
 2. Open **More** above the list and select **Move**.
 
-   <img loading="lazy" src={require('../assets/images/test-manager/ai-test-factory/move.jpg').default} alt="More menu with Move highlighted for the selected test cases" className="doc_img"/>
+   <img loading="lazy" src={require('../assets/images/test-manager/ai-test-factory/move.png').default} alt="More menu with Move highlighted for the selected test cases" className="doc_img"/>
 
 3. Choose the destination **Project** and **Target Folder**.
 4. Select **Move**.

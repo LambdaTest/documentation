@@ -296,7 +296,7 @@ The Memory Layer operates automatically in the background, you can choose to ena
 1. In your project, open **Test cases** under **Test Manager**.
 2. Select **Generate with AI**. The **Generate test case with AI** dialog opens.
 
-   <img loading="lazy" src={require('../assets/images/test-manager/ai-test-factory/generate.jpg').default} alt="Generate with AI beside Add Test Case in the Test cases toolbar" className="doc_img"/>
+   <img loading="lazy" src={require('../assets/images/test-manager/ai-test-factory/generate.png').default} alt="Generate with AI beside Add Test Case in the Test cases toolbar" className="doc_img"/>
 
 3. Select **Generate scenarios** to describe the feature you want to test.
 

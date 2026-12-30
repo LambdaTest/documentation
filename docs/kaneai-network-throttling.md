@@ -114,7 +114,7 @@ Low-bandwidth profiles also affect your authoring session, so application action
 ## Changing Network Throttling setting mid session :
 In a **New Experience** Android app session, type `/` in the step input and select **Network throttling**.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/new-experience/app-network.jpg').default} alt="Network throttling in the Android slash menu" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/new-experience/app-network.png').default} alt="Network throttling in the Android slash menu" className="doc_img"/>
 
 In **Change network profile**, choose a profile. Select **No Throttling** to remove the restriction.
 

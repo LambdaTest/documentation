@@ -91,7 +91,7 @@ Check the project at the top of the page. Select **Quick author** below the prom
 
 **Step 2:** Select **New experience**. Under **Browser test**, select **Desktop**. Check the project and folder under **Save test to**.
 
-<img loading="lazy" src={require('../assets/images/test-manager/ai-test-factory/desktop.jpg').default} alt="Quick author with Desktop selected under Browser test" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/test-manager/ai-test-factory/desktop.webp').default} alt="Quick author with Desktop selected under Browser test" className="doc_img"/>
 
 
 
@@ -116,15 +116,15 @@ Wait for both steps to pass. The assertion expands to show what KaneAI checked a
 
 **Step 5:** When you see **Recording steps**, click **Checkbox Demo** in the browser on the right.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/new-experience/desktop.jpg').default} alt="Two verified steps beside Selenium Playground with the Checkbox Demo link highlighted" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/new-experience/desktop.webp').default} alt="Two verified steps beside Selenium Playground with the Checkbox Demo link highlighted" className="doc_img"/>
 
 KaneAI adds the click to the list with a **Manual Interaction** label. See [Manual Interaction](/support/docs/kaneai-manual-interaction/) to pause recording.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/new-experience/recorded.jpg').default} alt="Recorded click on Checkbox Demo with the Manual Interaction label" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/new-experience/recorded.webp').default} alt="Recorded click on Checkbox Demo with the Manual Interaction label" className="doc_img"/>
 
 **Step 6:** Select **Save** in the upper right. KaneAI saves the test in the project and folder you selected under **Save test to**.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/new-experience/save.jpg').default} alt="Save button beside Exit in the desktop authoring toolbar" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/new-experience/save.png').default} alt="Save button beside Exit in the desktop authoring toolbar" className="doc_img"/>
 
 **Step 7:** In **Test Summary**, check the generated name, folder and step count. This example shows **Ready** with three passed steps. You can edit the test details here. See [Save states](/support/docs/kaneai-authoring-session/#save-states) for other outcomes.
 

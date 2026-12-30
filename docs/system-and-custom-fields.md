@@ -98,7 +98,7 @@ To manage these fields, navigate to the System Fields tab, where you'll see dedi
 
 These System Fields can have Custom Values which can be added by simply selecting any field and clicking on **Add Value**.
 
-<img loading="lazy" src={require('../assets/images/test-manager/test-factory/priority.jpg').default} alt="Add Value on the Priority field page" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/test-manager/test-factory/priority.png').default} alt="Add Value on the Priority field page" className="doc_img"/>
 
 :::tip
  Every new Status value of Test Runs will have a unique random color defined to it on creation. 
@@ -115,11 +115,11 @@ Custom fields store information beyond the built-in fields. Select **Custom Fiel
 
 The type also decides how you can filter test cases by the field. Dropdown (Single Select), Dropdown (Multi Select), and User fields can be used to include or exclude values in filters. See [Include or Exclude Values](/support/docs/manual-test-case-creation/#include-or-exclude-values).
 
-<img loading="lazy" src={require('../assets/images/test-manager/test-factory/types.jpg').default} alt="Type menu in New Field showing the nine available field types" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/test-manager/test-factory/types.png').default} alt="Type menu in New Field showing the nine available field types" className="doc_img"/>
 
 For either dropdown type, select **Add Value** under **Dropdown Values** to add an option.
 
-<img loading="lazy" src={require('../assets/images/test-manager/test-factory/dropdown.jpg').default} alt="Add Value under Dropdown Values for a single-select field" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/test-manager/test-factory/dropdown.png').default} alt="Add Value under Dropdown Values for a single-select field" className="doc_img"/>
 
 Enter a **Name**. For a string field, you can also enter a **Placeholder**. Turn on **Mark as Required** or **Apply to all future projects** if needed.
 
@@ -127,7 +127,7 @@ Enter a **Name**. For a string field, you can also enter a **Placeholder**. Turn
 
 To assign the field to existing projects, select **Link Projects**, choose the projects, and select **Save changes**.
 
-<img loading="lazy" src={require('../assets/images/test-manager/test-factory/project.jpg').default} alt="Link Projects button below Apply to all future projects" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/test-manager/test-factory/project.png').default} alt="Link Projects button below Apply to all future projects" className="doc_img"/>
 
 Select **Create** to finish.
 
