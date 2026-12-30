@@ -175,7 +175,7 @@ set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
         <VerifiedTag value="Verified" />
 
         ```
-        $ set APPLITOOLS_API_KEY=<your applitool api key>
+        set APPLITOOLS_API_KEY=YOUR_APPLITOOL_API_KEY
         ```
 
 * **Global Dependencies**

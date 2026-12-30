@@ -337,7 +337,7 @@ cd playwright-jest-js
 npm install
 ```
 
-2. Open `jest-playwright.config.js` in the `playwright-jest-js` directory and provide your TestMu AI Username and Access Key. Each browser gets its own capabilities and `wsEndpoint`:
+2. Open `jest-playwright.config.mjs` in the `playwright-jest-js` directory and provide your TestMu AI Username and Access Key. Each browser gets its own capabilities and `wsEndpoint`:
 
 ```js title="jest-playwright.config.mjs"
 import { execSync } from 'node:child_process';

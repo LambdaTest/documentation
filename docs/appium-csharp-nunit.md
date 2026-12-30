@@ -92,7 +92,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Install and Setup the Dependencies",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "nuget.exe restore NUnitAppium.sln"
+        "text": "nuget.exe install ..\\NUnitSelenium\\packages.config"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -113,14 +113,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Step 6: Execute and Monitor your Tests",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "nunit3-console NUnitAppium.sln --workers=18 /config:Release"
+        "text": "nmake all"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "The nunit-skill package includes",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "nunit-skill/\n├── SKILL.md\n└── reference/\n    ├── playbook.md\n    └── advanced-patterns.md"
+        "text": "nunit-skill/\n\u251c\u2500\u2500 SKILL.md\n\u2514\u2500\u2500 reference/\n    \u251c\u2500\u2500 playbook.md\n    \u2514\u2500\u2500 advanced-patterns.md"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -161,7 +161,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 3,
           "name": "Step 3: Upload your Application",
-          "text": "Upload your iOS application (.ipa file) or android application (.apk or .aab file) to the TestMu AI servers using our REST API. You need to provide your Username and AccessKey in the format Username:AccessKey in the cURL command for authentication. Make sure to add the path of the appFile in the cURL request. Below is an example cURL request to upload your app using our REST API: {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" -X POST \"https://manual-api.lambdatest.com/app/upload/realDevice\" -F \"appFile=@/Users/macuser/Downloads/proverbialandroid.apk\" -F \"name=proverbial_app\"} {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" -X POST \"https://manual-api.lambdatest.com/app/upload/realDevice\" -F \"url=https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbialandroid.apk\" -F \"name=Proverbial_App\"} If you do not have any .apk or .ipa file, you can run your sample tests on TestMu AI by using our sample apps, :link: Android app or :link: iOS app. Response of above cURL will be a JSON object containing the APP_URL of the format - lt://APP123456789123456789 and will be used in the next step",
+          "text": "Upload your iOS application (.ipa file) or android application (.apk or .aab file) to the TestMu AI servers using our REST API. You need to provide your Username and AccessKey in the format Username:AccessKey in the cURL command for authentication. Make sure to add the path of the appFile in the cURL request. Below is an example cURL request to upload your app using our REST API: {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" -X POST \"https://manual-api.lambdatest.com/app/upload/realDevice\" -F \"appFile=@\"/Users/macuser/Downloads/proverbialandroid.apk\"\" -F \"name=\"proverbial_app\"\"} {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" -X POST \"https://manual-api.lambdatest.com/app/upload/realDevice\" -F \"url=:https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbialandroid.apk\" -F \"name=Proverbial_App\"} If you do not have any .apk or .ipa file, you can run your sample tests on TestMu AI by using our sample apps, :link: Android app or :link: iOS app. Response of above cURL will be a JSON object containing the APP_URL of the format - lt://APP123456789123456789 and will be used in the next step",
           "url": "https://www.testmuai.com/support/docs/appium-csharp-nunit/#step-3-upload-your-application"
         },
         {
@@ -190,23 +190,23 @@ import VerifiedTag from '@site/src/component/verifiedTag';
   ]) }}
 />
 
-Follow this guide to run NUnit mobile tests in C# on <BrandName />. It covers restoring the NuGet packages, uploading the app, setting the device [capabilities](/support/docs/desired-capabilities-in-appium/), and running the suite.
+In this documentation, you will learn how to trigger a automation script of **NUnit** for application testing with **Appium** on <BrandName />, set the [**desired capabilities**](/support/docs/desired-capabilities-in-appium/) for appium testing, and other advanced features of <BrandName />.
 
 ## Prerequisites
 
 - Your <BrandName /> [Username and Access key](https://www.testmuai.com/login/?redirectTo=https://accounts.lambdatest.com/security).
-- Install the MS Visual Studio 2019 or later for C#, with the .NET Framework 4.8 developer pack. The sample project targets .NET Framework 4.8. It uses Appium.WebDriver 4, so keep that version: later versions no longer have `AddAdditionalCapability` or the `IOSDriver<IOSElement>` form.
+- Install the MS Visual Studio 2013 or later version for C#. We recommend using the latest version.
 - Install the framework [NUnit3.0](https://nunit.org/), and [NuGet](https://www.nuget.org/downloads) plugin for Visual Studio and add the NuGet CLI executable installed in your path.
 - Access to an Android app (.apk or .aab file) or an iOS app (.ipa file).
 
 ## Install and Setup the Dependencies
 
-- Clone the [sample repository](https://github.com/LambdaTest/LT-appium-csharp-nunit), open a Developer Command Prompt for Visual Studio in its root folder, and install the NuGet packages:
+- Install the NuGet packages for the project:
 
 <VerifiedTag value="Verified" />
 
 ```bash
-nuget.exe restore NUnitAppium.sln
+nuget.exe install ..\NUnitSelenium\packages.config
 ```
 - Clean and rebuild the project
 
@@ -249,8 +249,8 @@ export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-powershell">
-  {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
-set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
+  {`set LT_USERNAME="${ YOUR_LAMBDATEST_USERNAME()}"
+set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
   </CodeBlock>
 </div>
 </TabItem>
@@ -269,7 +269,7 @@ Make sure to add the path of the **appFile** in the cURL request. Below is an ex
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-bash">
-      {`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "appFile=@/Users/macuser/Downloads/proverbial_android.apk" -F "name=proverbial_app"`}
+      {`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "appFile=@"/Users/macuser/Downloads/proverbial_android.apk"" -F "name="proverbial_app""`}
     </CodeBlock>
   </div>
 </TabItem>
@@ -280,7 +280,7 @@ Make sure to add the path of the **appFile** in the cURL request. Below is an ex
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-bash">
-      {`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "url=https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_android.apk" -F "name=Proverbial_App"`}
+      {`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "url=:https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_android.apk" -F "name=Proverbial_App"`}
     </CodeBlock>
   </div>
 </TabItem>
@@ -354,9 +354,9 @@ namespace NUnitSelenium
             //-----------------------------------Create instance for passing capabilities-----------------------------------------------------------------
             AppiumOptions capabilities = new AppiumOptions();
             //highlight-next-line
-            capabilities.AddAdditionalCapability("user", LT_USERNAME);   //Add LambdaTest username here
+            capabilities.AddAdditionalCapability("user", "LT_USERNAME");   //Add LambdaTest username here
             //highlight-next-line
-            capabilities.AddAdditionalCapability("accessKey", LT_ACCESS_KEY);   //Add LambdaTest accessKey here
+            capabilities.AddAdditionalCapability("accessKey", "LT_ACCESS_KEY");   //Add LambdaTest accessKey here
             capabilities.AddAdditionalCapability("app",app);
             capabilities.AddAdditionalCapability("deviceName", deviceName);
             capabilities.AddAdditionalCapability("platformVersion", platformVersion);
@@ -506,7 +506,7 @@ namespace NUnitSelenium
 
 ```
 :::tip
-- To run on **Virtual Devices**, set the **isRealMobile** capability to `false`
+- You must set **isRealMobile** capability to `False` in the config file to run on **Virtual Devices**
 :::
 
 ### Step 5: Configure the Test Capabilities
@@ -531,13 +531,13 @@ capabilities.AddAdditionalCapability("isRealMobile", true);
 ```
 
 :::tip
-- To run on **Virtual Devices**, set the **isRealMobile** capability to `false`
+- You must set **isRealMobile** capability to `False` in the config file to run on **Virtual Devices**
 :::
 
 :::info
 
-- Put the generated **APP_URL** in the `app` capability.
-- To run on **Virtual Devices**, set the **isRealMobile** capability to `false`
+- You must add the generated **APP_URL** to the `app` capability in the config file.
+- You must set **isRealMobile** capability to `False` in the config file to run on **Virtual Devices**
 - You can generate capabilities for your test requirements with the help of our inbuilt [**Capabilities Generator tool**](https://www.testmuai.com/capabilities-generator/).For more details, please refer to our guide on [**Desired Capabilities in Appium**](/support/docs/desired-capabilities-in-appium/).
 
 :::
@@ -549,10 +549,8 @@ Run the following command in your project directory to execute your build and ru
 <VerifiedTag value="Verified" />
 
 ```bash
-nunit3-console NUnitAppium.sln --workers=18 /config:Release
+nmake all
 ```
-
-`nunit3-console` comes with the [NUnit Console](https://docs.nunit.org/articles/nunit/getting-started/installation.html), which the sample does not install. Install it and add it to your `PATH`, or use the Visual Studio steps below.
 
 OR
 

@@ -86,7 +86,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Step 1: Add TestMu AI Gradle Plugin to the build.gradle file",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n### Step 2: Configure <BrandName /> Parameters in `build.gradle` file\n\n```java title=\"build.gradle\"\nrunLambdaTest {\n  username = 'YOUR_LAMBDATEST_USERNAME'\n  accessKey = 'YOUR_LAMBDATEST_ACCESS_KEY>'\n  appFilePath = 'PATH_TO_YOUR_APP_FILE'\n  testSuiteFilePath = 'PATH_TO_YOUR_TEST_SUITE'\n  device = 'YOUR_DESIRED_DEVICE_FOR_TESTING'\n  isFlutter = true //if you are running flutter dart tests\n  appId = \"lt://1234343\" //provide this only if you have already uploaded the app\n  testSuiteId = \"lt://1223444\" //provide this only if you have already uploaded the app\n}"
+        "text": "runLambdaTest {\n  username = 'YOUR_LAMBDATEST_USERNAME'\n  accessKey = 'YOUR_LAMBDATEST_ACCESS_KEY'\n  appFilePath = 'PATH_TO_YOUR_APP_FILE'\n  testSuiteFilePath = 'PATH_TO_YOUR_TEST_SUITE'\n  device = 'YOUR_DESIRED_DEVICE_FOR_TESTING'\n  isFlutter = true //if you are running flutter dart tests\n  appId = \"lt://1234343\" //provide this only if you have already uploaded the app\n  testSuiteId = \"lt://1223444\" //provide this only if you have already uploaded the test suite\n}"
       },
       {
         "@type": "SoftwareSourceCode",

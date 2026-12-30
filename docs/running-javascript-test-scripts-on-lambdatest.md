@@ -551,11 +551,11 @@ git clone https://github.com/LambdaTest/angular-karma-sample
 cd angular-karma-sample
 ```
 
-2. Set your browser and OS in `karma.conf.js`:
+2. Set your browser and OS in `src/karma.conf.js`:
 
 <VerifiedTag value="Verified" />
 
-```js title="karma.conf.js"
+```js title="src/karma.conf.js"
 customLaunchers: {
   chrome: {
     base: 'WebDriver',
@@ -620,7 +620,7 @@ To run the test on several browsers in parallel, pass a comma-separated list of 
 <VerifiedTag value="Verified" />
 
 ```bash
-testcafe "lambdatest:Chrome@74.0:Windows 8","lambdatest:Chrome@75.0:Windows 10" "path/to/test/file.js"
+npx testcafe "lambdatest:Chrome@74.0:Windows 8","lambdatest:Chrome@75.0:Windows 10" "path/to/test/file.js"
 ```
 
 You can also run the test from code with the TestCafe runner API:

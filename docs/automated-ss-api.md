@@ -92,7 +92,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Client URL would be as followed",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "curl -X GET \"https://api.lambdatest.com/screenshots/v1/os-browsers\"\n-H \"accept: application/json\" -H \"Authorization: Basic 123456789abcdefghijklmno=\" "
+        "text": "curl -X GET \"https://api.lambdatest.com/screenshots/v1/os-browsers\" \\\n-H \"accept: application/json\" -H \"Authorization: Basic 123456789abcdefghijklmno=\" "
       },
       {
         "@type": "SoftwareSourceCode",
@@ -113,7 +113,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Client URL would be as followed",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "curl -X GET \"https://api.lambdatest.com/screenshots/v1/resolutions\"\n-H \"accept: application/json\" -H \"Authorization: Basic 123456789abcdefghijklmno=\""
+        "text": "curl -X GET \"https://api.lambdatest.com/screenshots/v1/resolutions\" \\\n-H \"accept: application/json\" -H \"Authorization: Basic 123456789abcdefghijklmno=\""
       },
       {
         "@type": "SoftwareSourceCode",
@@ -134,7 +134,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Client URL would be",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "curl -X GET \"https://api.lambdatest.com/screenshots/v1/TES11111111111111111111111111\"\n-H \"accept: application/json\" -H \"Authorization: Basic 123456789abcdefghijklmno=\""
+        "text": "curl -X GET \"https://api.lambdatest.com/screenshots/v1/TES11111111111111111111111111\" \\\n-H \"accept: application/json\" -H \"Authorization: Basic 123456789abcdefghijklmno=\""
       },
       {
         "@type": "SoftwareSourceCode",
@@ -155,7 +155,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Client URL would be as followed",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "curl -X POST \"https://api.lambdatest.com/screenshots/v1\" -H \"accept: application/json\" \n-H \"Authorization: Basic 123456789abcdefghijklmno=\" -H \"Content-Type: application/json\" -d \"\n{\\\"url\\\":\\\"https://www.testmuai.com\\\",\\\"defer_time\\\":5,\\\"email\\\":true,\\\"mac_res\\\":\\\"1024x768\\\",\n\\\"win_res\\\":\\\"1366X768\\\",\\\"configs\\\":{\\\"windows 10\\\":{\\\"chrome\\\":[\\\"74\\\"],\\\"firefox\\\":[\\\"66\\\"],\n\\\"opera\\\":[\\\"58\\\"],\\\"ie\\\":[\\\"11\\\"]},\\\"macos mojave\\\":{\\\"chrome\\\":[\\\"74\\\"]}}}\""
+        "text": "curl -X POST \"https://api.lambdatest.com/screenshots/v1\" -H \"accept: application/json\" \\\n-H \"Authorization: Basic 123456789abcdefghijklmno=\" -H \"Content-Type: application/json\" -d \"\n{\\\"url\\\":\\\"https://www.testmuai.com\\\",\\\"defer_time\\\":5,\\\"email\\\":true,\\\"mac_res\\\":\\\"1024x768\\\",\n\\\"win_res\\\":\\\"1366X768\\\",\\\"configs\\\":{\\\"windows 10\\\":{\\\"chrome\\\":[\\\"74\\\"],\\\"firefox\\\":[\\\"66\\\"],\n\\\"opera\\\":[\\\"58\\\"],\\\"ie\\\":[\\\"11\\\"]},\\\"macos mojave\\\":{\\\"chrome\\\":[\\\"74\\\"]}}}\""
       },
       {
         "@type": "SoftwareSourceCode",
@@ -211,7 +211,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Stop A Screenshot Test",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "Client URL: curl -X PUT \"https://api.lambdatest.com/screenshots/v1/stop/TES100962431563281759448763\"\n-H \"accept: application/json\" -H \"Authorization: Basic 123456789abcdefghijklmno=\""
+        "text": "curl -X PUT \"https://api.lambdatest.com/screenshots/v1/stop/TES100962431563281759448763\" \\\n-H \"accept: application/json\" -H \"Authorization: Basic 123456789abcdefghijklmno=\""
       }
     ],
     "dateModified": "2026-08-12T15:40:32+05:30"
@@ -333,7 +333,7 @@ Client URL would be as followed:
 <VerifiedTag value="Verified" />
 
 ```bash
-curl -X GET "https://api.lambdatest.com/screenshots/v1/resolutions"
+curl -X GET "https://api.lambdatest.com/screenshots/v1/resolutions" \
 -H "accept: application/json" -H "Authorization: Basic 123456789abcdefghijklmno="
 ```
 As you execute, you will find the Server response presented below.
@@ -388,7 +388,7 @@ Client URL would be:
 <VerifiedTag value="Verified" />
 
 ```bash
-curl -X GET "https://api.lambdatest.com/screenshots/v1/TES11111111111111111111111111"
+curl -X GET "https://api.lambdatest.com/screenshots/v1/TES11111111111111111111111111" \
 -H "accept: application/json" -H "Authorization: Basic 123456789abcdefghijklmno="
 ```
 

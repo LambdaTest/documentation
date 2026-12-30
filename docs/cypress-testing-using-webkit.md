@@ -205,7 +205,7 @@ export LT_USERNAME="YOUR_LAMBDATEST_USERNAME"
 export LT_ACCESS_KEY="YOUR_LAMBDATEST_ACCESS_KEY"
 ```
 
-3. Install Node.js 22 or later. The current Cypress kitchen sink project needs it. You can download it from the [official Node.js website](https://nodejs.org/en/download/).
+3. Install Node.js 22.22.2 or later in the 22 line, 24.15 or later, or 26 or later. The current Cypress kitchen sink project needs it. You can download it from the [official Node.js website](https://nodejs.org/en/download/).
 
 ## Running Your First Test in WebKit
 ***
@@ -219,6 +219,8 @@ Follow these steps to run your first Cypress test on WebKit on the TestMu AI pla
 ```bash
 npm install -g lambdatest-cypress-cli
 ```
+
+The kitchen sink project installs a newer Cypress version, so for WebKit run `npm install cypress@10.8.0 --save-dev` in the cloned folder.
 
 2. Clone the Cypress kitchen sink repo using the following command.
 

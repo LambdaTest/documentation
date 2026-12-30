@@ -131,7 +131,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "After any assertions in your script mark the test status as passed as shown below",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "try {\n    assert.equal(title,\n        \"How to use HyperExecute for scalable and reliable web automation testing | TestMu AI\",\n        \"Page title does not match\");\n\n    await this.setTestStatus(\"passed\", \"Title matched\");\n  } catch (e) {\n    await this.setTestStatus(\"failed\", e);\n    throw(e);\n  }"
+        "text": "try {\n    assert.equal(title,\n        \"LambdaTest at DuckDuckGo\",\n        \"Page title does not match\");\n\n    await this.setTestStatus(\"passed\", \"Title matched\");\n  } catch (e) {\n    await this.setTestStatus(\"failed\", e);\n    throw(e);\n  }"
       }
     ],
     "dateModified": "2026-09-09T19:13:32+05:30"

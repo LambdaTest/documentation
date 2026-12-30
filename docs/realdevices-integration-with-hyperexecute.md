@@ -84,7 +84,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 
 # Real Devices Integration with HyperExecute
 
-You can run app tests on real devices through HyperExecute from the portal, from your own machine or from Jenkins. The sections below cover each one.
+You can run app tests on real devices through HyperExecute, from your own machine or from Jenkins. The sections below cover each one.
 
 HyperExecute is a smart test orchestration platform to run end-to-end tests at the fastest speed possible. HyperExecute lets you achieve an accelerated time to market by providing a test infrastructure that offers optimal speed, test orchestration, and detailed execution logs.
 

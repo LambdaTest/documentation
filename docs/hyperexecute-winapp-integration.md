@@ -179,54 +179,54 @@ import java.util.*;
 
 public class Test1 {
     public static WindowsDriver driver = null;
-    
-    @BeforeClass
-    public void setUp() throws Exception {
+    
+    @BeforeClass
+    public void setUp() throws Exception {
         LtWinDriver.start();
-    }
-    
-    @Test
-    public static void test() throws Exception {
-        String appPath = "testing.xlsx";
-        DesiredCapabilities cap = new DesiredCapabilities();
-        cap.setCapability("app", appPath);
-        cap.setCapability("ms:waitForAppLaunch", 30);
-        cap.setCapability("appArguments", "/e ");
-        cap.setCapability("ms:experimental-webdriver", true);
+    }
+    
+    @Test
+    public static void test() throws Exception {
+        String appPath = "testing.xlsx";
+        DesiredCapabilities cap = new DesiredCapabilities();
+        cap.setCapability("app", appPath);
+        cap.setCapability("ms:waitForAppLaunch", 30);
+        cap.setCapability("appArguments", "/e ");
+        cap.setCapability("ms:experimental-webdriver", true);
 
-        try {
+        try {
             // Block of code to try
-            driver = new WindowsDriver(new URL("http://127.0.0.1:4723"), cap);
-        } catch (Exception e) {
-            // Block of code to handle errors
-            System.out.println("Something went wrong.");
-            driver = new WindowsDriver(new URL("http://127.0.0.1:4723"), cap);
-        }
-        
-        driver.manage().timeouts().implicitlyWait(5, TimeUnit.SECONDS);
-        
-        try {
-            driver.findElement(By.name("Not now")).click();
-        } catch (Exception e) {
-            System.out.println(e);
-        }
+            driver = new WindowsDriver(new URL("http://127.0.0.1:4723"), cap);
+        } catch (Exception e) {
+            // Block of code to handle errors
+            System.out.println("Something went wrong.");
+            driver = new WindowsDriver(new URL("http://127.0.0.1:4723"), cap);
+        }
+        
+        driver.manage().timeouts().implicitlyWait(5, TimeUnit.SECONDS);
+        
+        try {
+            driver.findElement(By.name("Not now")).click();
+        } catch (Exception e) {
+            System.out.println(e);
+        }
 
-        driver.findElement(By.name("B2")).click();
-        driver.findElement(By.name("Formula Bar")).sendKeys("10");
-        driver.findElement(By.name("B3")).click();
-        driver.findElement(By.name("Formula Bar")).sendKeys("20");
-        driver.findElement(By.name("B4")).click();
-        driver.findElement(By.name("Formula Bar")).sendKeys("=SUM(B2,B3)");
-        driver.findElement(By.name("Formula Bar")).sendKeys(Keys.ENTER);
-    }
+        driver.findElement(By.name("B2")).click();
+        driver.findElement(By.name("Formula Bar")).sendKeys("10");
+        driver.findElement(By.name("B3")).click();
+        driver.findElement(By.name("Formula Bar")).sendKeys("20");
+        driver.findElement(By.name("B4")).click();
+        driver.findElement(By.name("Formula Bar")).sendKeys("=SUM(B2,B3)");
+        driver.findElement(By.name("Formula Bar")).sendKeys(Keys.ENTER);
+    }
 
-    @AfterClass
-    public void tearDown() throws Exception {
-       if (driver != null) {
-            LtWinDriver.stopExcel();
-            driver.quit();
-        }
-    }
+    @AfterClass
+    public void tearDown() throws Exception {
+       if (driver != null) {
+            LtWinDriver.stopExcel();
+            driver.quit();
+        }
+    }
 }
 ```
 
@@ -268,7 +268,7 @@ env:
 
 cacheKey: '{{ checksum "pom.xml" }}'
 cacheDirectories:
-  - .m2
+  - $CACHE_DIR
 
 pre:
   - mvn -Dmaven.repo.local=$CACHE_DIR -Dmaven.test.skip=true clean install

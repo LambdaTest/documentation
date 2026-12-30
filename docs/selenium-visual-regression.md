@@ -116,14 +116,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "NodeJS",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n<\/TabItem>\n\n<TabItem value=\"python\" label=\"Python\" default>\n\n```python title=\"Please replace your capabilities in your Remote Webdriver DesiredCapabilities configuration\"\noptions = ChromeOptions()\noptions.browser_version = \"120.0\"\noptions.platform_name = \"Windows 10\"\nlt_options = {};\nlt_options[\"username\"] = \"USERNAME\";\nlt_options[\"accessKey\"] = \"ACCESS_KEY\";\nlt_options[\"project\"] = \"Untitled\";\n#highlight-start\nlt_options[\"smartUI.project\"] = \"<Project Name>\";\n#highlight-end\nlt_options[\"w3c\"] = True;\nlt_options[\"plugin\"] = \"python-python\";\noptions.set_capability('LT:Options', lt_options);\n\n\noptions.set_capability('LT:Options', lt_options);\n\n#Connecting to the Lambdatest Selenium Cloud Grid with SmartUI\nself.driver = webdriver.Remote(\ncommand_executor=\"https://\" + \"<Your Username>\" + \":\" + \"<Your Access Key>\" + \"@hub.lambdatest.com/wd/hub\", options=options)"
+        "text": "options = ChromeOptions()\noptions.browser_version = \"120.0\"\noptions.platform_name = \"Windows 10\"\nlt_options = {};\nlt_options[\"username\"] = \"USERNAME\";\nlt_options[\"accessKey\"] = \"ACCESS_KEY\";\nlt_options[\"project\"] = \"Untitled\";\n#highlight-start\nlt_options[\"smartUI.project\"] = \"<Project Name>\";\n#highlight-end\nlt_options[\"visual\"] = True;\nlt_options[\"w3c\"] = True;\nlt_options[\"plugin\"] = \"python-python\";\noptions.set_capability('LT:Options', lt_options);\n\n#Connecting to the TestMu AI Selenium Cloud Grid with SmartUI\ndriver = webdriver.Remote(\n    command_executor=\"https://<Your Username>:<Your Access Key>@hub.lambdatest.com/wd/hub\",\n    options=options)"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Ruby",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n<\/TabItem>\n<TabItem value=\"csharp\" label=\"C#\" default>\n\n```csharp title=\"Please replace your capabilities in your Remote Webdriver DesiredCapabilities configuration\"\nString LT_USERNAME = GetEnvironmentVariable(\"LT_USERNAME\");\nString LT_ACCESS_KEY =  GetEnvironmentVariable(\"LT_ACCESS_KEY\");\nIWebDriver driver;\nChromeOptions capabilities = new ChromeOptions();\ncapabilities.BrowserVersion = \"latest\";\nDictionary<string, object> ltOptions = new Dictionary<string, object>();\nltOptions.Add(\"username\", LT_USERNAME);\nltOptions.Add(\"accessKey\", LT_ACCESS_KEY);\nltOptions.Add(\"platformName\", \"Windows 10\");\nltOptions.Add(\"project\", \"Demo LT\");\nltOptions.Add(\"build\", \"C# Build\");\nltOptions.Add(\"sessionName\", \"C# Single Test\");\n//highlight-start\nltOptions.Add(\"smartUI.project\", \"<SMARTUI PROJECT NAME>\");\n//highlight-end\nltOptions.Add(\"w3c\", true);\nltOptions.Add(\"plugin\", \"c#-c#\");\ncapabilities.AddAdditionalOption(\"LT:Options\", ltOptions);\n\n// Connecting to the Lambdatest Selenium Cloud Grid with SmartUI\ndriver = new RemoteWebDriver(new Uri(\"https://hub.lambdatest.com/wd/hub/\"), capabilities);"
+        "text": "String LT_USERNAME = Environment.GetEnvironmentVariable(\"LT_USERNAME\");\nString LT_ACCESS_KEY = Environment.GetEnvironmentVariable(\"LT_ACCESS_KEY\");\nIWebDriver driver;\nChromeOptions capabilities = new ChromeOptions();\ncapabilities.BrowserVersion = \"latest\";\nDictionary<string, object> ltOptions = new Dictionary<string, object>();\nltOptions.Add(\"username\", LT_USERNAME);\nltOptions.Add(\"accessKey\", LT_ACCESS_KEY);\nltOptions.Add(\"platformName\", \"Windows 10\");\nltOptions.Add(\"project\", \"Demo LT\");\nltOptions.Add(\"build\", \"C# Build\");\nltOptions.Add(\"sessionName\", \"C# Single Test\");\n//highlight-start\nltOptions.Add(\"smartUI.project\", \"<SMARTUI PROJECT NAME>\");\n//highlight-end\nltOptions.Add(\"visual\", true);\nltOptions.Add(\"w3c\", true);\nltOptions.Add(\"plugin\", \"c#-c#\");\ncapabilities.AddAdditionalOption(\"LT:Options\", ltOptions);\n\n// Connecting to the Lambdatest Selenium Cloud Grid with SmartUI\ndriver = new RemoteWebDriver(new Uri(\"https://hub.lambdatest.com/wd/hub/\"), capabilities);"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -186,7 +186,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "C#",
         "codeSampleType": "code snippet",
         "programmingLanguage": "C#",
-        "text": "var config = new Dictionary<string, string> {\n  {\"screenshotName\", \"<Your Screenshot Name>\"}\n};\ndriver.ExecuteScript(\"smartui.takeScreenshot\", config);"
+        "text": "var config = new Dictionary<string, string> {\n  {\"screenshotName\", \"<Your Screenshot Name>\"}\n};\n((IJavaScriptExecutor)driver).ExecuteScript(\"smartui.takeScreenshot\", config);"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -221,7 +221,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "C#",
         "codeSampleType": "code snippet",
         "programmingLanguage": "C#",
-        "text": "driver.ExecuteScript(\"smartui.takeScreenshot\", new Dictionary<string, object> { { \"screenshotName\", \"<Your Screenshot Name>\" }, { \"fullPage\", true } });"
+        "text": "((IJavaScriptExecutor)driver).ExecuteScript(\"smartui.takeScreenshot\", new Dictionary<string, object> { { \"screenshotName\", \"<Your Screenshot Name>\" }, { \"fullPage\", true } });"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -256,7 +256,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "SmartScroll (For browsers other than Chrome) (C#)",
         "codeSampleType": "code snippet",
         "programmingLanguage": "C#",
-        "text": "driver.ExecuteScript(\"smartui.takeScreenshot\", new Dictionary<string, object> { { \"screenshotName\", \"<screenshot-name>\" }, { \"fullPage\", true }, { \"smartScroll\", true } });"
+        "text": "((IJavaScriptExecutor)driver).ExecuteScript(\"smartui.takeScreenshot\", new Dictionary<string, object> { { \"screenshotName\", \"<screenshot-name>\" }, { \"fullPage\", true }, { \"smartScroll\", true } });"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -270,7 +270,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "For capturing the screenshot of a specific element (NodeJS)",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "let config = {\n      screenshotName: '<Screenshot Name>',\n      elementType: 'xpath',   //Choose one of: xpath, css_selector, id, class\n      element: '<Required Element>'\n};\nawait driver.executeScript(\"smartui.takeScreenshot\", config);"
+        "text": "let config = {\n      screenshotName: '<Screenshot Name>',\n      elementType: 'xpath',         // one of: xpath, css_selector, id, class\n      element: '<Required Element>' // add your required element here\n};\nawait driver.executeScript(\"smartui.takeScreenshot\", config);"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -284,21 +284,21 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Ruby",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Ruby",
-        "text": "config = {\n  'screenshotName' => '<Your Screenshot Name>',\n    'elementType'=> 'xpath',                 # one of: xpath, css_selector, id, class\n    'element'=> '<Required Element>'                     #Add your required element here\n}\ndriver.execute_script(\"smartui.takeScreenshot\", config)\n"
+        "text": "config = {\n  'screenshotName': '<Your Screenshot Name>',\n   'elementType': 'xpath',                 # one of: xpath, css_selector, id, class\n    'element': '<Required Element>'                    #Add your required element here\n}\ndriver.execute_script(\"smartui.takeScreenshot\", config)"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "C#",
         "codeSampleType": "code snippet",
         "programmingLanguage": "C#",
-        "text": "var config = new Dictionary<string, string> {\n  {\"screenshotName\", \"<Your Screenshot Name>\"},\n  {\"elementType\",\"xpath\"/\"css_selector\"/\"id\"/\"class\"},       //Choose one from the following options - xpath, css_selector, id or class\n    {\"element\", \"<Required Element>\"}                        //Add your required element here\n};\ndriver.ExecuteScript(\"smartui.takeScreenshot\", config);"
+        "text": "var config = new Dictionary<string, string> {\n  {\"screenshotName\", \"<Your Screenshot Name>\"},\n  {\"elementType\", \"xpath\"},                // one of: xpath, css_selector, id, class\n    {\"element\", \"<Required Element>\"}                        //Add your required element here\n};\n((IJavaScriptExecutor)driver).ExecuteScript(\"smartui.takeScreenshot\", config);"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Java",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Java",
-        "text": "Map<String, Object> config = new HashMap<>();\nconfig.put(\"screenshotName\", \"<Your Screenshot Name>\");\nconfig.put(\"elementType\", \"xpath\"/\"css_selector\"/\"id\"/\"class\"); //Choose one from the following options - xpath, css_selector, id or class\nconfig.put(\"element\", \"<Required Element>\");                    //Add your required element here\n((JavascriptExecutor)driver).executeScript(\"smartui.takeScreenshot\", config);"
+        "text": "Map<String, Object> config = new HashMap<>();\nconfig.put(\"screenshotName\", \"<Your Screenshot Name>\");\nconfig.put(\"elementType\", \"xpath\");         // one of: xpath, css_selector, id, class\nconfig.put(\"element\", \"<Required Element>\");                    //Add your required element here\n((JavascriptExecutor)driver).executeScript(\"smartui.takeScreenshot\", config);"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -326,7 +326,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Fetching Screenshot Status and Results using WebHook (C#)",
         "codeSampleType": "code snippet",
         "programmingLanguage": "C#",
-        "text": "driver.ExecuteScript(\"smartui.fetchScreenshotStatus\");"
+        "text": "((IJavaScriptExecutor)driver).ExecuteScript(\"smartui.fetchScreenshotStatus\")"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -361,7 +361,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "C#",
         "codeSampleType": "code snippet",
         "programmingLanguage": "C#",
-        "text": "driver.ExecuteScript(\"smartui.fetchScreenshotStatus=<Your Screenshot Name>\");"
+        "text": "((IJavaScriptExecutor)driver).ExecuteScript(\"smartui.fetchScreenshotStatus=<Your Screenshot Name>\")"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -417,7 +417,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Wait for specific elements to be visible",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "   await driver.wait(until.elementIsVisible(By.css('.main-content')), 10000);"
+        "text": "await driver.wait(until.elementIsVisible(driver.findElement(By.css('.main-content'))), 10000);"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -519,7 +519,7 @@ export LT_ACCESS_KEY="YOUR ACCESS KEY"
 <TabItem value="Windows" label="Windows-CMD" default>
 
 ```bash
-set LT_USERNAME=YOUR_USERNAME 
+set LT_USERNAME=YOUR_USERNAME
 set LT_ACCESS_KEY=YOUR ACCESS KEY
 ```
 </TabItem>
@@ -558,7 +558,7 @@ Once you have created a SmartUI Project, you can generate screenshots by running
 
 ```bash
 git clone https://github.com/LambdaTest/smartui-node-sample
-cd smartui-node-sample
+cd smartui-node-sample/hooks
 ```
 
 2. Set up the <BrandName /> credentials by following the instructions mentioned in the `README.md` file.
@@ -571,17 +571,19 @@ cd smartui-node-sample
 
 ```javascript title="Please replace your capabilities in your Remote Webdriver DesiredCapabilities configuration"
 let capabilities = {
-  platform: "Windows 10", // Configure your OS for Selenium test
-  browserName: "chrome", // Configure your Browser for Selenium test
-  version: "latest", // Configure your Browser Version for Selenium test
-  visual: true, // Configure your Capture screenshot  for Selenium test
-  name: "test session", // name of the test for Selenium
-  build: "Automation Build", // name of the build for Selenium
-  //highlight-start
-  "smartUI.project": "<Your Project Name>", // Replace the name of project with the new project name
-  "smartUI.build": "<Your Build Name>", // Replace the name of Build with the new Build name
-  "smartUI.baseline": false, // Enable if you want to update to a new baseline build
-  //highlight-end
+  browserName: "chrome", // Configure your browser
+  browserVersion: "latest", // Configure your browser version
+  "LT:Options": {
+    platformName: "Windows 10", // Configure your OS
+    visual: true, // Capture screenshots
+    name: "test session", // name of the test
+    build: "Automation Build", // name of the build
+    //highlight-start
+    "smartUI.project": "<Your Project Name>", // Replace with your project name
+    "smartUI.build": "<Your Build Name>", // Replace with your build name
+    "smartUI.baseline": false, // Enable if you want to update to a new baseline build
+    //highlight-end
+  },
 };
 
 // Connecting to the Lambdatest Selenium Cloud Grid with SmartUI
@@ -849,7 +851,7 @@ driver.execute_script("smartui.takeScreenshot", {"screenshotName" => "<Your Scre
 <TabItem value="csharp" label="C#" default>
 
 ```csharp
-driver.ExecuteScript("smartui.takeScreenshot", new Dictionary<string, object> { { "screenshotName", "<Your Screenshot Name>" }, { "fullPage", true } });
+((IJavaScriptExecutor)driver).ExecuteScript("smartui.takeScreenshot", new Dictionary<string, object> { { "screenshotName", "<Your Screenshot Name>" }, { "fullPage", true } });
 ```
 
 </TabItem>
@@ -900,7 +902,7 @@ driver.execute_script("smartui.takeScreenshot", {"screenshotName" => "<screensho
 <TabItem value="csharp" label="C#" default>
 
 ```csharp
-driver.ExecuteScript("smartui.takeScreenshot", new Dictionary<string, object> { { "screenshotName", "<screenshot-name>" }, { "fullPage", true }, { "smartScroll", true } });
+((IJavaScriptExecutor)driver).ExecuteScript("smartui.takeScreenshot", new Dictionary<string, object> { { "screenshotName", "<screenshot-name>" }, { "fullPage", true }, { "smartScroll", true } });
 ```
 
 </TabItem>
@@ -954,7 +956,7 @@ driver.execute_script("smartui.takeScreenshot", config)
 ```ruby
 config = {
   'screenshotName' => '<Your Screenshot Name>',
-    'elementType'=> 'xpath'/'css_selector'/'id'/'class', #Choose one from the following options - xpath, css_selector, id or class
+    'elementType'=> 'xpath',   # one of: xpath, css_selector, id, class
     'element'=> '<Required Element>'                     #Add your required element here
 }
 driver.execute_script("smartui.takeScreenshot", config)
@@ -1025,7 +1027,7 @@ driver.execute_script("smartui.fetchScreenshotStatus")
 <TabItem value="csharp" label="C#" default>
 
 ```csharp
-driver.ExecuteScript("smartui.fetchScreenshotStatus");
+((IJavaScriptExecutor)driver).ExecuteScript("smartui.fetchScreenshotStatus");
 ```
 
 </TabItem>
@@ -1069,7 +1071,7 @@ driver.execute_script("smartui.fetchScreenshotStatus=<Your Screenshot Name>")
 <TabItem value="csharp" label="C#" default>
 
 ```csharp
-driver.ExecuteScript("smartui.fetchScreenshotStatus=<Your Screenshot Name>");
+((IJavaScriptExecutor)driver).ExecuteScript("smartui.fetchScreenshotStatus=<Your Screenshot Name>");
 ```
 
 </TabItem>

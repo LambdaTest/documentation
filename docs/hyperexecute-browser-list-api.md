@@ -322,8 +322,6 @@ You can also use the `curl` command to trigger the following api:
 ```bash
 curl -u "$LT_USERNAME:$LT_ACCESS_KEY" 'https://api.hyperexecute.cloud/v2.0/browsers'
 ```
-curl --location --request GET 'https://api-hyperexecute.lambdatest.com/sentinel/v2.0/browsers'
-```
 
 ## Conclusion
 

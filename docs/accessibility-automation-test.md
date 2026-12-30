@@ -205,7 +205,7 @@ capabilities.setCapability("build", "LambdaTestSampleApp");
 capabilities.setCapability("name", "LambdaTestJavaSample");
 ```
 
-With Selenium 4.9 or later, put names without a colon, such as `build` and `accessibility`, in an `LT:Options` map. The Java client rejects such names at the top level. See [Selenium 4 capabilities](/support/docs/selenium-automation-capabilities/#selenium-4-capabilities-and-above).
+With Selenium 4.9 or later, keep `browserName`, `browserVersion` (not `version`) and `platformName` (not `platform`) at the top level, and put TestMu AI options such as `build` and `accessibility` in an `LT:Options` map. The Java client rejects other names at the top level. See [Selenium 4 capabilities](/support/docs/selenium-automation-capabilities/#selenium-4-capabilities-and-above).
 
 > You can generate capabilities for your test requirements with the help of our inbuilt 🔗 <a href={`${BRAND_URL}/capabilities-generator/`}>Capabilities Generator</a>.
 

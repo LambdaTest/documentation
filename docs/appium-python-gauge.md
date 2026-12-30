@@ -103,7 +103,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Step 6: Execute and Monitor your Tests",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "pip install -r requirements.txt\nnpm install -g @getgauge/cli\nset PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python    #for Windows\nexport PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python  #for MacOS/Linux"
+        "text": "pip install -r requirements.txt\npip install \"Appium-Python-Client==1.0.2\" \"urllib3<2\"\nnpm install -g @getgauge/cli\n\nexport PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python  #for MacOS/Linux"
       },
       {
         "@type": "SoftwareSourceCode",
