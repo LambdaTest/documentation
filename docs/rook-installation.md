@@ -108,7 +108,7 @@ Rook shows you the evidence behind every verdict, and it tells you when it could
 | Convert older scenario files | [Upgrade checklist](#upgrade-to-0-1-30) |
 | Know why an old Rook is refused | [Minimum version](#minimum-version) |
 
-A new organization can start a 7-day trial with 10,000 [credits](/support/docs/rook-concepts/#glossary-credits) from the Start Trial button in the hosted Web UI. What that buys in runs is not published; `credits` in `rook run --json` shows what each run spent. Plans are on the [pricing page](https://www.testmuai.com/pricing/?product=agent-assurance). A price plan without hosted storage, such as Starter, runs on your machine only ([plan refusals](/support/docs/agent-assurance-troubleshooting/#plan-refusals)).
+A new organization can start a 7-day trial with 1,000 [credits](/support/docs/rook-concepts/#glossary-credits), shared with KaneAI, Kane CLI and Agent Testing, from the Start Trial button in the hosted Web UI. What that buys in runs is not published; `credits` in `rook run --json` shows what each run spent. Plans are on the [pricing page](https://www.testmuai.com/pricing/?product=agent-assurance). A price plan without hosted storage, such as Starter, runs on your machine only ([plan refusals](/support/docs/agent-assurance-troubleshooting/#plan-refusals)).
 
 <GithubSamplesCard />
 

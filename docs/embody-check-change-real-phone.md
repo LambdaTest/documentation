@@ -29,7 +29,7 @@ For an introduction to the product, see [TestMu Embody overview](/support/docs/e
 | --- | --- |
 | Machine | Real Android phone or real iPhone |
 | Example cost | 9 minutes = 72 credits |
-| Plan | Free and up; the latest models need Builder |
+| Plan | Starter and up; the latest models need Builder |
 
 :::note
 Rates and limits are subject to change. See [How do credits and plans work in TestMu Embody?](/support/docs/embody-credits-plans/) for current figures.
@@ -71,7 +71,7 @@ Does our app's camera screen work on a real iPhone?
 - **Some actions are blocked on purpose.** `BLOCKED_BY_POLICY` on a real phone (Settings toggles, Control Center, power off) is deliberate. Do not work around it: tell the user.
 - **No shell on real phones.** `exec` and `file_transfer` return `UNSUPPORTED_ON_MACHINE`. `device_control` `open_url` is also unsupported: launch Safari (`com.apple.mobilesafari`) or Chrome (`com.android.chrome`) and type the URL.
 - **Stop is not available.** `app_control` `stop`, `reset` and `uninstall` return `NOT_AVAILABLE` on real phones. Releasing the lease wipes the phone.
-- **Free plans have a 30-minute lease.** Builder allows 4 hours and Team 6 hours.
+- **Real phones need a paid plan.** A Starter lease runs for up to 2 hours, a Builder lease for 4 hours and a Team lease for 6 hours.
 
 :::warning
 Actions on a real phone are real. A message sent or an order placed is sent or placed. Use test accounts, and sign out of any account before you release.

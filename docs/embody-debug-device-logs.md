@@ -28,7 +28,7 @@ For the hub of examples, see [TestMu Embody use cases](/support/docs/embody-use-
 | --- | --- |
 | Machine | Real Android phone, real iPhone or Android emulator |
 | Example cost | 15 minutes on a real phone = 120 credits |
-| Plan | Free and up; the latest models need Builder |
+| Plan | Free and up on the Android emulator. A real phone needs Starter or higher, and the latest models need Builder |
 
 :::note
 Plans, prices, credits and limits on this page are subject to change. See [How do credits and plans work in TestMu Embody](/support/docs/embody-credits-plans/) for the current rates.

@@ -205,6 +205,7 @@ Cloud Chrome is not a lease, so this table does not apply to it. The agent drive
 
 ### Good to know about real phones
 
+- They need a paid plan. The Free plan covers older Mac models, simulators, emulators and Linux.
 - They come from a shared pool. When no phone of the model you asked for is free, the lease queues for up to 600 seconds. If it is not ready after one or two `lease_get` waits, release it and ask for another `device` and `os_version`, or tell the user.
 - Ask for a model and OS version when it matters: `device: "iPhone 15"`, `os_version: "18"`. Leave them out to get the newest version with a free phone.
 - There is no shell on a real phone. Device-level settings are blocked on purpose. See [TestMu Embody security and data](/support/docs/embody-security-data/).

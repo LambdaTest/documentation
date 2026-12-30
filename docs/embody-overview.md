@@ -152,7 +152,7 @@ See more examples in [TestMu Embody use cases](/support/docs/embody-use-cases/).
 | `real-android` | A real Android phone | Hardware, OEM behavior, real performance |
 | `real-ios` | A real iPhone | Hardware, real performance, what the Simulator cannot show |
 
-Use the emulator or the Simulator unless the work needs real hardware. Real phones come from a shared pool and can queue until one is free. Run `lease_get` with no arguments to list the templates your account may lease. A cloud Chrome session needs no template and no lease: see [Browsers](#browsers). TestMu Embody bills per minute in TestMu AI credits; see [TestMu Embody credits and plans](/support/docs/embody-credits-plans/) and the [TestMu AI pricing page](https://www.testmuai.com/pricing/).
+Use the emulator or the Simulator unless the work needs real hardware. Real phones need a paid plan, come from a shared pool and can queue until one is free. Run `lease_get` with no arguments to list the templates your account may lease. A cloud Chrome session needs no template and no lease: see [Browsers](#browsers). TestMu Embody bills per minute in TestMu AI credits; see [TestMu Embody credits and plans](/support/docs/embody-credits-plans/) and the [TestMu AI pricing page](https://www.testmuai.com/pricing/).
 
 :::note
 Credit rates and plan limits are subject to change.
