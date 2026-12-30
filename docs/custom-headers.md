@@ -88,76 +88,6 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "codeSampleType": "code snippet",
         "programmingLanguage": "Java",
         "text": "DesiredCapabilities capabilities = new DesiredCapabilities();\n\nMap<String, String> headers = new HashMap<>();\nheaders.put(\"WebView\", \"Enable\");\nheaders.put(\"X-Custom-Token\", \"secure-token-123\");\n\nList<String> urlFilters = Arrays.asList(\n    \"https://www.xhaus.com/headers\",\n    \"https://.*\\\\.example\\\\.com/.*\"\n);\n\ncapabilities.setCapability(\"customHeaders\", headers);\ncapabilities.setCapability(\"customUrlFilters\", urlFilters);"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "User Identification and Session Management",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "HTTP",
-        "text": "X-Session-ID: 1234567890"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Content Negotiation",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "HTTP",
-        "text": "Accept: application/json"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Rate Limiting",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "HTTP",
-        "text": "X-RateLimit-Remaining: 10"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Debugging and Performance Tracking",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "HTTP",
-        "text": "X-Execution-Time: 150ms"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "CORS (Cross-Origin Resource Sharing)",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "HTTP",
-        "text": "Access-Control-Allow-Origin: *"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Custom Application Logic",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "HTTP",
-        "text": "X-App-Version: v2.3.1"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Bypassing Firewalls/Proxies",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "HTTP",
-        "text": "User-Agent: Mozilla/5.0 (Windows NT 10.0...)"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Server Health",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "HTTP",
-        "text": "X-Server-Status: All systems operational"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "SEO Optimization",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "HTTP",
-        "text": "Link: <https://example.com/page>; rel=\"canonical\""
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "A/B Testing",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "HTTP",
-        "text": "X-Experiment-ID: variant_b"
       }
     ],
     "dateModified": "2026-09-09T19:13:32+05:30"
@@ -167,14 +97,12 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 # How to Set Custom HTTP Headers in Selenium on TestMu AI
 ---
 
-Corporate firewalls keep networks secure but can occasionally interfere with your testing process. The customHeaders and customUrlFilters capabilities give developers precise control over network requests and firewall bypassing during testing.
-
-This document covers the customHeaders capability, which lets you add custom headers to your tests and bypass firewall restrictions while performing automated browser testing.
+To send extra HTTP headers with every request in a Selenium test, set the `customHeaders` capability to a map of header names and values. Add `customUrlFilters` to send them only to the URLs you name. The usual reason is to let your test traffic through a firewall that your team controls.
 
 ## About CustomHeaders
 ---
 
-Custom headers carry information about the request or response, such as the method, URL, and body content. You can modify the parameters of HTTP requests sent by your tests by manipulating these headers, thereby working around firewall restrictions. `customHeaders` is one of many network controls available on the platform; see the full list of [Selenium automation capabilities](/support/docs/selenium-automation-capabilities/) for related options.
+`customHeaders` is one of many network controls available on the platform; see the full list of [Selenium automation capabilities](/support/docs/selenium-automation-capabilities/) for related options.
 
 ## How to Use CustomHeaders Capability on TestMu AI
 ---
@@ -194,122 +122,9 @@ capabilities.setCapability("customHeaders", new HashMap<String, String>() {{
 }});
 ```
 
+With Selenium 4.9 or later, put `customHeaders` and `customUrlFilters` in an `LT:Options` map. The Java client rejects such names at the top level. See [Selenium 4 capabilities](/support/docs/selenium-automation-capabilities/#selenium-4-capabilities-and-above).
+
 In the above code snippet, replace "headerName" and "headerValue" with the actual name and value of the header. You can add multiple headers based on your requirements.
-
-## CustomHeaders: Use Cases and Examples
----
-
-Custom headers serve different purposes for web development and network communications.
-
-
-1. **User Identification and Session Management**: Send tokens and session IDs to authenticate and identify users. This helps manage user sessions and implement stateless authentication.
-
-**Example**: The Custom header `X-Session-ID` tracks user sessions.
-
-<VerifiedTag value="Verified" />
-
-```java
-X-Session-ID: 1234567890 
-```
-
-2. **Content Negotiation**: Determine how the client and server decide on the data format to exchange. The "Accept" header specifies the format (like JSON or XML) that the client prefers.
-
-**Example**: `Accept` header specifies the client-preferred format of the response data.
-
-<VerifiedTag value="Verified" />
-
-```java
-Accept: application/json 
-```
-
-3. **Rate Limiting**: APIs use custom headers to provide information about rate limits, including how many requests a client can make in a given time period and when they can make new requests.
-
-**Example**
-
-<VerifiedTag value="Verified" />
-
-```java
-X-RateLimit-Limit: 60
-X-RateLimit-Remaining: 56
-X-RateLimit-Reset: 1372700873
-```
-
-4. **Debugging and Performance Tracking**: Some services include custom headers in their responses to provide additional information for debugging or performance tracking, such as server version numbers and execution times.
-
-**Example**
-
-<VerifiedTag value="Verified" />
-
-```java
-X-Session-ID: 1234567890 //custom header X-Session-ID to track user sessions.
-```
-
-5. **CORS (Cross-Origin Resource Sharing)**: The CORS standard uses custom headers to allow browsers and servers to interact securely with resources from different origins, including headers like "Access-Control-Allow-Origin" and "Access-Control-Allow-Methods".
-
-**Example**
-
-<VerifiedTag value="Verified" />
-
-```java
-X-Session-ID: 1234567890 //custom header X-Session-ID to track user sessions.
-```
-
-6. **Custom Application Logic**: Use custom headers to implement specific application-level logic, such as determining the response language, enabling or disabling features, or specifying API version numbers.
-
-**Example**
-
-<VerifiedTag value="Verified" />
-
-```java
-X-Session-ID: 1234567890 //custom header X-Session-ID to track user sessions.
-```
-
-7. **Bypassing Firewalls or Proxies**: In some cases, use custom headers to bypass certain network restrictions, such as firewalls or proxy servers. Always do this responsibly and in accordance with security policies.
-
-**Example**
-
-<VerifiedTag value="Verified" />
-
-```java
-X-Session-ID: 1234567890 //custom header X-Session-ID to track user sessions.
-```
-
-8. **Server Health and Status Information**: Some applications use custom headers to provide health and status information about the server or application for monitoring purposes.
-
-**Example**
-
-<VerifiedTag value="Verified" />
-
-```java
-X-Session-ID: 1234567890 //custom header X-Session-ID to track user sessions.
-```
-
-9. **SEO Optimization**: Custom headers like canonical and pagination headers guide search engines and optimize SEO.
-
-**Example**
-
-<VerifiedTag value="Verified" />
-
-```java
-X-Session-ID: 1234567890 //custom header X-Session-ID to track user sessions.
-```
-
-10. **A/B Testing**: Use custom headers to control or track A/B testing, where different versions of a service are tested against each other.
-
-**Example**
-
-<VerifiedTag value="Verified" />
-
-```java
-X-Session-ID: 1234567890 //custom header X-Session-ID to track user sessions.
-```
-
-## CustomHeader Capability: Your Key to Bypass Firewalls
----
-
-The customHeaders capability lets you inject custom headers into your HTTP requests to bypass firewalls or simulate specific client behavior.
-
-Custom headers are an integral part of HTTP requests and responses. They can carry authentication tokens, user agents, API versioning, and more. By modifying these headers in your tests, you can adjust the network behavior of the browser and ensure compatibility with restricted environments.
 
 ## Targeted Control with customUrlFilters
 ---
@@ -362,116 +177,17 @@ While the ability to add and control custom headers is useful, always follow you
 ## Use Cases
 ---
 
-The following examples show common use cases for custom headers.
+`customHeaders` adds **request** headers. These are common ones to send from a test:
 
-**User Identification and Session Management**
+| What you want | Header to send |
+|---|---|
+| Get past a firewall or bot rule that your team controls | A secret header your firewall checks, for example `X-Test-Token: <token>` |
+| Sign in without the login page | `Authorization: Bearer <token>` |
+| Ask an API for a format | `Accept: application/json` |
+| Pick an app version or feature | `X-App-Version: v2.3.1` |
+| Force one side of an A/B test | `X-Experiment-ID: variant_b` |
 
-Send tokens or session IDs with headers like:
-
-<VerifiedTag value="Verified" />
-
-```http
-X-Session-ID: 1234567890
-```
-
-**Content Negotiation**
-
-Specify expected response formats:
-
-<VerifiedTag value="Verified" />
-
-```http
-Accept: application/json
-```
-
-**Rate Limiting**
-
-Get limits and usage from APIs:
-
-<VerifiedTag value="Verified" />
-
-```http
-X-RateLimit-Remaining: 10
-```
-
-**Debugging and Performance Tracking**
-
-Include trace info or timing metrics:
-
-<VerifiedTag value="Verified" />
-
-```http
-X-Execution-Time: 150ms
-```
-
-**CORS (Cross-Origin Resource Sharing)**
-
-Enable cross-origin requests:
-
-<VerifiedTag value="Verified" />
-
-```http
-Access-Control-Allow-Origin: *
-```
-
-**Custom Application Logic**
-
-Pass app-level config:
-
-<VerifiedTag value="Verified" />
-
-```http
-X-App-Version: v2.3.1
-```
-
-**Bypassing Firewalls/Proxies**
-
-Mask the request with common headers:
-
-<VerifiedTag value="Verified" />
-
-```http
-User-Agent: Mozilla/5.0 (Windows NT 10.0...)
-```
-
-**Server Health**
-
-Return backend state:
-
-<VerifiedTag value="Verified" />
-
-```http
-X-Server-Status: All systems operational
-```
-
-**SEO Optimization**
-
-Guide search engines:
-
-<VerifiedTag value="Verified" />
-
-```http
-Link: <https://example.com/page>; rel="canonical"
-```
-
-**A/B Testing**
-
-Track experimental groups:
-
-<VerifiedTag value="Verified" />
-
-```http
-X-Experiment-ID: variant_b
-```
-
-## Conclusion
----
-
-The customHeaders and customUrlFilters capabilities let you simulate request scenarios, bypass firewalls responsibly, and selectively apply network rules - providing a flexible, developer-centric approach to browser testing.
-
-By turning obstacles like firewalls into controllable conditions, TestMu AI simplifies testing and enhances the realism and effectiveness of your QA process.
-
-Happy testing!
+Headers such as `Access-Control-Allow-Origin` or `X-RateLimit-Remaining` are set by the server in its response, so you cannot set them with this capability. To keep tokens out of the logs, turn on [network data masking](/support/docs/selenium-mask-your-data/#network-data-masking).
 
 ## Next Steps
 ---

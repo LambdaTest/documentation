@@ -81,7 +81,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
     "dateModified": "2026-07-14T19:15:31+05:30"
   }) }}
 />
-Real-Time Mobile App Testing allows you to test mobile applications directly on real devices in real time. It ensures that your app functions as intended, performs optimally, and provides a seamless user experience across various mobile operating systems such as Android and iOS. With <BrandName />, developers, testers, and QA professionals can interact with their mobile applications as end users would, on actual devices, without needing to manage an in-house device lab.
+Open **Real Time**, choose **Virtual Mobile** under **App Testing**, add your app by URL or upload, and click **Start** to test it by hand on an emulator or simulator. For physical devices, use **Switch to Real Devices** on the same screen.
 
 :::info Plan requirement
 

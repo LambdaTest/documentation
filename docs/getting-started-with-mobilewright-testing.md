@@ -78,8 +78,8 @@ export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
 <div className="lambdatest__codeblock">
 <CodeBlock className="language-powershell">
-{`set LT_USERNAME="${ YOUR_LAMBDATEST_USERNAME()}"
-set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
+{`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
+set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
 </CodeBlock>
 </div>
 
@@ -131,8 +131,8 @@ export LT_APP_IOS="lt://APP_IOS_ID"
 <TabItem value="powershell" label="Windows">
 
 ```bash
-set LT_APP_ANDROID="lt://APP_ANDROID_ID"
-set LT_APP_IOS="lt://APP_IOS_ID"
+set LT_APP_ANDROID=lt://APP_ANDROID_ID
+set LT_APP_IOS=lt://APP_IOS_ID
 ```
 
 </TabItem>

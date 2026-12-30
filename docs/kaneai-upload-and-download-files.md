@@ -16,7 +16,7 @@ canonical: https://www.testmuai.com/support/docs/kaneai-upload-and-download-file
 import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 
 
-This guide provides a step-by-step process for uploading and downloading files within Kane AI, a cloud-based testing platform provided by <BrandName />. Users can easily upload files from their local system, access pre-uploaded files, and download files generated during a test session.
+You can upload a file in a KaneAI session and use it in a test step, and download files that your site creates during the test.
 
 <script type="application/ld+json"
   dangerouslySetInnerHTML={{ __html: JSON.stringify({

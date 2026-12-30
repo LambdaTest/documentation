@@ -116,14 +116,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 2,
           "name": "Step 2: Add Desired Capabilities",
-          "text": "To enable Apple Pay automation, include the following capability in your automation session as highlighted in the Capabilities: {`desired_caps = { \"deviceName\": \"iPhone 16\", \"platformName\": \"iOS\", \"platformVersion\": \"18\", \"isRealMobile\": True, \"app\": \"YOURAPPID\", \"build\": \"Sample Build\", \"name\": \"Sample Test\", // highlight-next-line \"applePay\": true, // highlight-next-line \"applePayCardType\": [\"amex\", \"visa\", \"master\", \"discover\"] }`} You must add the generated APPURL** to the app capability in the config file. You can generate capabilities for your test requirements with the help of our inbuilt Capabilities Generator tool. For more details, please refer to our guide on Desired Capabilities in Appium.",
+          "text": "To enable Apple Pay automation, include the following capability in your automation session as highlighted in the Capabilities: {`desired_caps = { \"deviceName\": \"iPhone 16\", \"platformName\": \"iOS\", \"platformVersion\": \"18\", \"isRealMobile\": True, \"app\": \"YOURAPPID\", \"build\": \"Sample Build\", \"name\": \"Sample Test\", \"applePay\": True, \"applePayCardType\": [\"amex\", \"visa\", \"master\", \"discover\"] }`} Put the generated APP_URL in the app capability. You can generate capabilities for your test requirements with the help of our inbuilt Capabilities Generator tool. For more details, please refer to our guide on Desired Capabilities in Appium.",
           "url": "https://www.testmuai.com/support/docs/apple-pay-auto/#step-2-add-desired-capabilities"
         },
         {
           "@type": "HowToStep",
           "position": 3,
           "name": "Step 3: Update Shipping, Billing, and Contact Details (Optional)",
-          "text": "Before confirming the Apple Pay payment, you can optionally update the shipping details, billing details, and contact information using the applePayDetails action of the lambda_executor hook. Always include shippingDetails with all of its fields. driver.execute_script(\"lambda_executor: \" + json.dumps({\"action\": \"applePayDetails\", \"arguments\": {\"shippingDetails\": address, \"billingDetails\": address, \"contact\": {\"email\": \"john.doe@example.com\", \"phone\": \"+14085551234\"}}})), where address is {\"firstName\": \"John\", \"lastName\": \"Doe\", \"street\": \"1 Infinite Loop\", \"city\": \"Cupertino\", \"postalCode\": \"95014\", \"state\": \"California\", \"country\": \"United States\"}.",
+          "text": "Before confirming the Apple Pay payment, you can optionally update the shipping details, billing details, and contact information using the applePayDetails action of the lambda_executor hook. This lets you customize the payment information during your test.",
           "url": "https://www.testmuai.com/support/docs/apple-pay-auto/#step-3-update-shipping-billing-and-contact-details-optional"
         },
         {
@@ -156,7 +156,7 @@ Automating Apple Pay on TestMu AI validates end-to-end payment flows on real iOS
 
 For **testing payment flows**, validating Apple Pay becomes critical. Automation of Apple Pay ensures you can reliably test end-to-end purchase scenarios, confirm that payment sheets open correctly, details are pre-filled, and transactions are processed securely, without relying on production cards.
 
-To automate Apple Pay in Appium, set the `applePay` capability to `true`, open the payment sheet in your app, run the `lambda-applepay` hook to confirm, and enter the device passcode. With <BrandName />, this works on **real iOS devices**. From provisioning Wallet with sandboxed test cards, to injecting payment details, confirming payments, and entering the passcode, <BrandName /> provides a seamless way to run and validate Apple Pay scenarios as part of your automation suite.
+To automate Apple Pay in Appium, set the `applePay` capability to `true`, open the payment sheet in your app, run the `lambda-applepay` hook to confirm, and enter the device passcode when prompted. With <BrandName />, this works on **real iOS devices**. From provisioning Wallet with sandboxed test cards, to injecting payment details, confirming payments, and entering the passcode, <BrandName /> provides a seamless way to run and validate Apple Pay scenarios as part of your automation suite.
 
 :::note Plus Plan Feature
 This feature is available exclusively with the **Real Device Plus Automation Cloud** Plan.

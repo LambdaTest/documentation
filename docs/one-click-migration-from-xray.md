@@ -305,7 +305,7 @@ For BDD-type test cases in X-Ray, the full **Gherkin scenario** text (Given/When
 
 **Can I migrate multiple Jira projects?**
 
-Yes. Run the migration once per Jira project. Each migration imports test cases from one X-Ray project into one Test Manager project. Repeat the process for additional projects.
+Yes. You can select several projects in Step 3, or run the migration again later for more. Each project becomes its own Test Manager project.
 
 **Will migration affect my X-Ray data?**
 
