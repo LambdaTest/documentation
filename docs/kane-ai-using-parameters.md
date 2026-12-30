@@ -213,7 +213,7 @@ Parameters are visible to everyone in your organization, and the import doesn't 
 ## Define Parameters in a Web or App Agent Test
 In a Web or App Agent session, type `/` in the step input to see the available actions.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/new-experience/parameter-menu.jpg').default} alt="Create Parameter in the slash menu below Add Module" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/new-experience/parameter-menu.png').default} alt="Create Parameter in the slash menu below Add Module" className="doc_img"/>
 
 ## Create a parameter in a test
 
@@ -276,7 +276,7 @@ Upon completing the test, review the Test Summary Page, where all utilized param
 ### Step 1: Navigate to Test Project
 In your project, select **Test runs** under **Test Manager**.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/test-factory/bank-runs.jpg').default} alt="Create Test Run in the All Test Runs toolbar" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/test-factory/bank-runs.png').default} alt="Create Test Run in the All Test Runs toolbar" className="doc_img"/>
 
 ### Step 2: Create a New Test Run
 - Click **Create Test Run** and name it (e.g., parameters test run).

@@ -136,7 +136,7 @@ Check **App package for target** before you add the step. If the field is empty,
 
 In your mobile app authoring session, type `/` in the step input and select **Add deeplink**.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/new-experience/app-deep.jpg').default} alt="Add deeplink in the Android authoring menu" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/new-experience/app-deep.png').default} alt="Add deeplink in the Android authoring menu" className="doc_img"/>
 
 ### Step 2: Configure Deeplink Parameters
 

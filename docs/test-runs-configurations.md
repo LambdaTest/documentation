@@ -98,7 +98,7 @@ Navigate to configurations using either method:
 | **Sidebar** | In the AI Test Factory sidebar, select **Library**. Under **Setup**, select **Configurations**. |
 | **Test runs** | Click **Manage Configurations** link within any test run |
 
-<img loading="lazy" src={require('../assets/images/test-manager/ai-test-factory/config.jpg').default} alt="Configurations selected under Setup in Library" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/test-manager/ai-test-factory/config.png').default} alt="Configurations selected under Setup in Library" className="doc_img"/>
 
 ---
 
@@ -115,7 +115,7 @@ The central dashboard displays all your configurations with the following featur
 | **Usage Count** | See how many test runs use each configuration |
 | **Actions Menu** | Access Edit and Delete options via the ⋮ menu |
 
-<img loading="lazy" src={require('../assets/images/kane-ai/test-factory/configlist.jpg').default} alt="Configurations in Library with search, filters and Create a Configuration" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/test-factory/configlist.png').default} alt="Configurations in Library with search, filters and Create a Configuration" className="doc_img"/>
 
 ---
 
@@ -272,7 +272,7 @@ Configure testing on emulators and simulators for both Native App and Mobile Bro
 | OS Version | Operating system version |
 | URL *(Optional)* | Default URL to open |
 
-<img loading="lazy" src={require('../assets/images/kane-ai/test-factory/configvirtual.jpg').default} alt="Virtual Mobile tab with Web Browser selected and the Select OS menu" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/test-factory/configvirtual.webp').default} alt="Virtual Mobile tab with Web Browser selected and the Select OS menu" className="doc_img"/>
 
 ---
 

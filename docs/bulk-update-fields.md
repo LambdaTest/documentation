@@ -29,7 +29,7 @@ You can give several test cases the same priority, status, automation status, ty
 3. In the toolbar above the selected cases, open **More**.
 4. Select **Update Fields...**. The **Update Fields** drawer opens.
 
-   <img loading="lazy" src={require('../assets/images/test-manager/bulk-fields/more.jpg').default} alt="More menu above the selected test cases with Update Fields highlighted" className="doc_img"/>
+   <img loading="lazy" src={require('../assets/images/test-manager/bulk-fields/more.png').default} alt="More menu above the selected test cases with Update Fields highlighted" className="doc_img"/>
 
 5. Select the checkbox next to each field you want to change. You can now set its value.
 6. Choose or enter the new value for each selected field. For example, set **Priority** to **High**.

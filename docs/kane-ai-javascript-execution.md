@@ -153,7 +153,7 @@ Select the input below the step list.
 ### Step 2: Trigger JavaScript Mode
 Type `/` and select **Add JS snippet** to open the code editor.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/new-experience/js-menu.jpg').default} alt="Add JS snippet in the authoring menu" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/new-experience/js-menu.png').default} alt="Add JS snippet in the authoring menu" className="doc_img"/>
 
 ### Step 3: Write or Paste Your JavaScript Code
 Now, you can write or paste your custom JavaScript code snippet directly into the text field. A sample JavaScript code:

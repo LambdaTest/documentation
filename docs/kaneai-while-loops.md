@@ -208,7 +208,7 @@ Both operands support variables (`{{var_name}}`), dataset parameters (`${param_n
 Select the checkmark beside the condition to open the loop body. Once confirmed, the condition remains editable until the loop begins executing. You can reopen it to adjust operators, operands, or the natural‑language expression.
 
 
-<img loading="lazy" src={require('../assets/images/kane-ai/test-factory/whiledraft.jpg').default} alt="Checkmark to submit the condition The Next button is visible in a While block" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/test-factory/whiledraft.png').default} alt="Checkmark to submit the condition The Next button is visible in a While block" className="doc_img"/>
 
 ### Step 3: Add Steps Inside the Loop Body
 

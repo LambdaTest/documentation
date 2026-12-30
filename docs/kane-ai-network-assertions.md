@@ -90,7 +90,7 @@ This is useful when you need to ensure that API calls, response codes, payloads,
 
 - As you navigate, KaneAI records network calls in the background. Type `/` in the step input and select **Assert network logs**.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/new-experience/net-menu.jpg').default} alt="Assert network logs in the desktop authoring menu" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/new-experience/net-menu.png').default} alt="Assert network logs in the desktop authoring menu" className="doc_img"/>
 
 - In **Add assertion on Network Logs**, search for a request with a JSON response. Filter by **Method** or **Status** to narrow the list.
 

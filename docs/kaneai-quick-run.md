@@ -61,7 +61,7 @@ The **Quick run** drawer opens on **Select configurations**. Its subtitle identi
 2. Select one or more compatible configurations. Each row shows the configuration name and environment details.
 3. Click **Continue**.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/test-factory/quick-pick.jpg').default} alt="Select configurations with search, OS, Browsers and Resolution filters and one configuration selected" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/test-factory/quick-pick.png').default} alt="Select configurations with search, OS, Browsers and Resolution filters and one configuration selected" className="doc_img"/>
 
 Unavailable configurations show why they cannot run the test. The configuration must match the test case's platform: desktop web, Android mobile web, iOS mobile web, Android app, or iOS app. For example, an Android app configuration cannot run a desktop web test case.
 
@@ -71,7 +71,7 @@ Use **Manage configurations** to open the existing configuration catalogue if yo
 
 On **Review and start**, check the **Test Run name**, instance count, selected configurations, and **Run Mode**. The default name includes the test case number and your local date and time, for example `TC-54991 | Quick run | 9 Nov 2026, 15:44`. You can edit the name before starting.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/test-factory/quick-review.jpg').default} alt="Review and start with an editable Test Run name, one Chrome instance on Windows and Evidence Reporting" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/test-factory/quick-review.webp').default} alt="Review and start with an editable Test Run name, one Chrome instance on Windows and Evidence Reporting" className="doc_img"/>
 
 Under **Build Parameters**:
 
@@ -85,7 +85,7 @@ Use **Back** to change your configuration selection.
 
 **Advanced Configurations** opens a separate section in the drawer. Settings apply to every supported instance in the run and are kept when you return to review.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/test-factory/quick-advanced.jpg').default} alt="Advanced configurations with Test Configurations selected and the Self-maintenance options for Evidence Reporting" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/test-factory/quick-advanced.webp').default} alt="Advanced configurations with Test Configurations selected and the Self-maintenance options for Evidence Reporting" className="doc_img"/>
 
 For **Evidence Reporting**, the drawer opens on **Test Configurations**. Other sections can include **Policy**, **Network Settings**, **Performance**, **Visual Regression**, **Accessibility Testing**, and **Reports**. They include settings such as Self-maintenance, Auto-approve changes, Timezone, Tunnel, Geolocation, and report delivery. Available options depend on the test platform and selected configurations.
 

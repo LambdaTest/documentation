@@ -130,7 +130,7 @@ Export your test cases in bulk as a CSV file for tracking, analysis, and sharing
 ### Step 1: Select Test Cases
 In **Test cases**, select the checkbox next to each case you want to export. Open **More** above the list.
 
-<img loading="lazy" src={require('../assets/images/test-manager/ai-test-factory/export.jpg').default} alt="More menu with Export to CSV highlighted" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/test-manager/ai-test-factory/export.png').default} alt="More menu with Export to CSV highlighted" className="doc_img"/>
 
 ### Step 2: Choose Export to CSV
 Click **Export to CSV** from the dropdown menu.

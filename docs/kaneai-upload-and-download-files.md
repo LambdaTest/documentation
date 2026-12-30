@@ -168,7 +168,7 @@ This guide provides a step-by-step process for uploading and downloading files w
 - Within the test session, navigate to the specific webpage where file uploads are required.
 - Type `/` in the step input and select **Upload file**.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/test-factory/uploadcommand.jpg').default} alt="Upload file in the slash command menu" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/test-factory/uploadcommand.png').default} alt="Upload file in the slash command menu" className="doc_img"/>
 
 ### Step 3: Select Files for Upload
 - Open **Select file** to choose an existing file.

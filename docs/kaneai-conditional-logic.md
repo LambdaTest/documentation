@@ -151,7 +151,7 @@ Each branch can contain multiple steps, including regular actions, **modules**, 
 A conditional block can only be inserted while the session is in **Authoring Steps**, because KaneAI needs a live session to analyze the condition. Adding a conditional block while the session is **Paused** is not currently supported. Conditional blocks that already exist in the test can still be extended while paused, for example by adding an Else‑If branch.
 :::
 
-<img loading="lazy" src={require('../assets/images/kane-ai/new-experience/if-menu.jpg').default} alt="Add If-Else in the desktop authoring menu" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/new-experience/if-menu.png').default} alt="Add If-Else in the desktop authoring menu" className="doc_img"/>
 
 ## Prerequisites
 
@@ -172,7 +172,7 @@ A conditional block can only be inserted while the session is in **Authoring Ste
 
 In **New Experience**, type a condition in **Add condition** and select the checkmark. To reopen the editor, click the **If** header. If your editor shows the `&&` switcher, use it to switch between natural language and operands.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/test-factory/ifdraft.jpg').default} alt="If block with a plain-language condition in the input and a checkmark to submit it" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/test-factory/ifdraft.png').default} alt="If block with a plain-language condition in the input and a checkmark to submit it" className="doc_img"/>
 
 #### Option A: Natural Language
 

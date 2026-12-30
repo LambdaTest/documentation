@@ -90,7 +90,7 @@ This document provides a step-by-step process to connect databases within the Ka
 
 In the AI Test Factory sidebar, select **Library**. Under **Setup**, select **Database connections**, then select **Create new connection**.
 
-<img loading="lazy" src={require('../assets/images/test-manager/ai-test-factory/database.jpg').default} alt="Database connections selected in the Setup section of Library" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/test-manager/ai-test-factory/database.png').default} alt="Database connections selected in the Setup section of Library" className="doc_img"/>
 
 
 ### Add connection details
@@ -138,7 +138,7 @@ So, your command will look like:
 
 In the step input, type `/` and select **Add database query**. All connected databases will be visible, allowing you to view the schema or directly enter a query. For instances like GCP Spanner, the schema discovery will automatically show all user-created tables and column data types for the configured database.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/new-experience/db-menu.jpg').default} alt="Add database query in the desktop authoring menu" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/new-experience/db-menu.png').default} alt="Add database query in the desktop authoring menu" className="doc_img"/>
 
 To perform a query, you can select any connected database and input your query to execute. You can leverage variables or parameters as well within the query to make your tests even more robust.
 

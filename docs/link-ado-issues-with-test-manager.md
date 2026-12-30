@@ -123,11 +123,11 @@ Once the integration is complete, follow these steps to link a requirement to yo
 1. Open the **Issues** tab of a test case and click **Link requirement**. On a test run, open its **Issues** tab and click **Link requirement to run**.
 > Note: To link a defect on a test instance or a step, see [Track Bugs and Issues in Test Runs](/support/docs/track-issues-in-test-runs/).
 
-<img loading="lazy" src={require('../assets/images/test-manager/test-factory/tm-issues.jpg').default} alt="Link requirement on the Issues tab beside the Requirements and Defects views" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/test-manager/test-factory/tm-issues.png').default} alt="Link requirement on the Issues tab beside the Requirements and Defects views" className="doc_img"/>
 
 2. Select **Azure DevOps**, enter the Azure DevOps Work Item ID or URL, and click **Link requirement**.
 
-<img loading="lazy" src={require('../assets/images/test-manager/test-factory/tm-ado.jpg').default} alt="Link requirement with Azure DevOps selected and an empty issue link field" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/test-manager/test-factory/tm-ado.png').default} alt="Link requirement with Azure DevOps selected and an empty issue link field" className="doc_img"/>
 
 
 3. The Azure DevOps Work Item from your integrated Organization is linked and listed under **Requirements**. You can view the work item name, ID, type, state, priority, and creator.

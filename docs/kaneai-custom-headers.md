@@ -157,13 +157,13 @@ Each custom header has a **Type** field that determines how the value is handled
 
 In the AI Test Factory sidebar, select **KaneAI Agent**. Select **Quick author** below the prompt. Under **Browser test**, select **Desktop**.
 
-<img loading="lazy" src={require('../assets/images/test-manager/ai-test-factory/desktop.jpg').default} alt="Desktop selected under Browser test in Quick author" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/test-manager/ai-test-factory/desktop.webp').default} alt="Desktop selected under Browser test in Quick author" className="doc_img"/>
 
 ### Step 2: Enable and Add Custom Headers
 
 In **Quick author**, enable the **Custom Headers** toggle. Add your headers by entering a **Header Name** and **Header Value** for each row. Click the **+** button to add more rows.
 
-<img loading="lazy" src={require('../assets/images/test-manager/ai-test-factory/headers.jpg').default} alt="Custom Headers enabled with columns for Header Name, Type and Header Value" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/test-manager/ai-test-factory/headers.png').default} alt="Custom Headers enabled with columns for Header Name, Type and Header Value" className="doc_img"/>
 
 :::note
 You can add up to 10 custom headers per session.
@@ -191,7 +191,7 @@ Navigate to the advanced settings for your Mobile Browser test and enable the **
 
 During an active authoring session, click **Advanced Settings** in the top navigation bar to view the custom headers applied to the current session.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/test-factory/headers.jpg').default} alt="Advanced Settings in the active Web Agent toolbar" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/test-factory/headers.png').default} alt="Advanced Settings in the active Web Agent toolbar" className="doc_img"/>
 
 In **Advanced Settings**, expand **Custom Headers** to see the header names and values. Secret values are shown in their `{{secrets.org.<name>}}` format.
 
