@@ -3548,11 +3548,13 @@ module.exports = {
         items: [
           "smartui-running-your-first-project",
           "smartui-omni-projects",
+          "smartui-agent-plugin",
           "smartui-agent-skills",
           "smartui-mcp-guide",
           "smartui-guided-walkthrough",
           "smartui-cli-env-variables",
           "smartui-approval-workflow-guide",
+          "lost-pixel-to-smartui-migration-guide",
         ],
       },
       {
