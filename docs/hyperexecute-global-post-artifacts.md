@@ -82,7 +82,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Add a globalPost section to your HyperExecute YAML and set downloadArtifacts: true",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "globalPost:\n  mode: remote\n  commands:\n    - echo \"Downloaded artifacts are at: ${ARTIFACTS_DIR}\"\n    - echo \"Place upload files here: ${UPLOAD_DIR}\"\n    - ls ${ARTIFACTS_DIR}\n    - mkdir -p ${UPLOAD_DIR}/processed-reports\n    - # ... your processing commands here ...\n  runson: linux\n  downloadArtifacts: true\n  email:\n    to:\n      - alice@yourcompany.com\n      - bob@yourcompany.com\n    templatePath: mailtemplates/template.html"
+        "text": "globalPost:\n  mode: remote\n  commands:\n    - echo \"Downloaded artifacts are at: ${ARTIFACTS_DIR}\"\n    - echo \"Place upload files here: ${UPLOAD_DIR}\"\n    - ls ${ARTIFACTS_DIR}\n    - mkdir -p ${UPLOAD_DIR}/processed-reports\n    # Add your processing commands here\n  runson: linux\n  downloadArtifacts: true\n  email:\n    to:\n      - alice@yourcompany.com\n      - bob@yourcompany.com\n    templatePath: mailtemplates/template.html"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -157,7 +157,7 @@ globalPost:
     - echo "Place upload files here: ${UPLOAD_DIR}"
     - ls ${ARTIFACTS_DIR}
     - mkdir -p ${UPLOAD_DIR}/processed-reports
-    - # ... your processing commands here ...
+    # Add your processing commands here
   runson: linux
   downloadArtifacts: true
   email:

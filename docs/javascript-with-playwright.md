@@ -142,7 +142,7 @@ Run your Playwright tests on the TestMu AI cloud grid to reach 50+ real desktop 
 Before running any framework below, you need a TestMu AI account, your credentials, Node.js and npm, and the Playwright sample repository.
 
 1. A TestMu AI **Username** and **Access Key**. Get them from your TestMu AI Profile section. Don't have an account? <a href="https://www.testmuai.com/register/?redirectTo=https://automation.lambdatest.com/build" onClick={CookieTrackingSignup}>Sign up for free</a>.
-2. [Node.js](https://nodejs.org/en/) and npm installed.
+2. [Node.js](https://nodejs.org/en/) 20 or later and npm installed.
 3. Clone the sample repository. Each framework option lives in its own subdirectory:
 
 :::tip Sample repo
@@ -328,7 +328,7 @@ Prefer Jest or Cucumber.js as your test runner? Pick your framework below.
 
 <TabItem value="jest" label="Jest">
 
-Jest connects through `jest-playwright.config.js`, which defines a `connectOptions` endpoint per browser (Chromium, Firefox, WebKit), each with its own capabilities.
+Jest connects through `jest-playwright.config.mjs`, which defines a `connectOptions` endpoint per browser (Chromium, Firefox, WebKit), each with its own capabilities.
 
 1. Go to the sample directory and install dependencies:
 
@@ -337,11 +337,12 @@ cd playwright-jest-js
 npm install
 ```
 
-2. Open `jest-playwright.config.js` in the `playwright-jest-js` directory and provide your TestMu AI Username and Access Key. Each browser gets its own capabilities and `wsEndpoint`:
+2. Open `jest-playwright.config.mjs` in the `playwright-jest-js` directory and provide your TestMu AI Username and Access Key. Each browser gets its own capabilities and `wsEndpoint`:
 
-```js title="jest-playwright.config.js"
-const cp = require('child_process');
-const playwrightClientVersion = cp.execSync('npx playwright --version').toString().trim().split(' ')[1];
+```js title="jest-playwright.config.mjs"
+import { execSync } from 'node:child_process';
+
+const playwrightClientVersion = execSync('npx playwright --version').toString().trim().split(' ')[1];
 
 const caps_chromium = {
   'browserName': 'pw-chromium', // Browsers allowed: `Chrome`, `MicrosoftEdge`, `pw-chromium`, `pw-firefox` and `pw-webkit`
@@ -398,7 +399,7 @@ const caps_webkit = {
   }
 };
 
-module.exports = {
+export default {
     connectOptions: {
         chromium: {
           wsEndpoint: `wss://cdp.lambdatest.com/playwright?capabilities=${encodeURIComponent(JSON.stringify(caps_chromium))}`
@@ -545,7 +546,7 @@ class CustomWorld extends World{
 ```js
 try {
     assert.equal(title,
-        "How to use HyperExecute for scalable and reliable web automation testing | TestMu AI",
+        "LambdaTest at DuckDuckGo",
         "Page title does not match");
 
     await this.setTestStatus("passed", "Title matched");
@@ -564,7 +565,7 @@ try {
 ## View Your Results
 ***
 
-Go to the [TestMu AI Web Automation Dashboard](https://www.testmuai.com/login/?redirectTo=https://automation.lambdatest.com/build) to see your Playwright test results, including video, network logs, and command-by-command execution.
+Go to the [TestMu AI Web Automation Dashboard](https://www.testmuai.com/login/?redirectTo=https://automation.lambdatest.com/build) to see your Playwright test results, including video and command-by-command execution (and network logs, if you set `network` to `true`).
 
 ## Related Playwright Guides
 ***

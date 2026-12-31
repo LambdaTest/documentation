@@ -121,7 +121,9 @@ Considering a move off Zephyr? See [Zephyr alternatives](https://www.testmuai.co
 
 3. A Jira Project key.
 
-4. A Zephyr Scale Access token.
+4. Maven and JDK 8 or later.
+
+5. A Zephyr Scale Access token.
 
 ## Integrating <BrandName /> with Zephyr Scale
 ---
@@ -160,7 +162,7 @@ public class PostTestResults {
 
 <VerifiedTag value="Verified" />
 
-```js title="JUnitTodo.java"
+```java title="JUnitTodo.java"
 package com.lambdatest;
 
 import org.junit.After;
@@ -234,6 +236,8 @@ public class JUnitTodo {
     }
 }
 ```
+
+This sample is written for a Selenium 3 client. With a Selenium 4 client, use `browserVersion` and `platformName`, and put the other settings in an `LT:Options` object. See [Selenium 4 capabilities](/support/docs/selenium-automation-capabilities/#selenium-4-capabilities-and-above).
 :::info Important
 You need to invoke `method.callApi()` from the PostTestResults class in the `@After` hook of `JUnitTodo.java` file.
 :::

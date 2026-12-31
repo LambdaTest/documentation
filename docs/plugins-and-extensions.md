@@ -86,7 +86,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 
 ***
 
-<BrandName /> offers you plugins with various third-party application to help you perform cross browser testing on 3000+ real browsers with pace and convenience. Here are all the plugins and extensions available to integrate <BrandName /> and perform testing in a jiffy.
+Each link below opens the setup guide for one plugin or extension, for browsers, CI servers, code editors and build tools.
 
 <div className="download_btn mb-10">
 <a href="/support/docs/chrome-extension/">Chrome Extension</a>

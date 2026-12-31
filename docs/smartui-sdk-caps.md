@@ -85,14 +85,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "For JavaScript",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "let capabilities = {\n  platform: \"catalina\",\n  browserName: \"chrome\",\n  version: \"latest\",\n  \"LT:Options\": {\n    username: USERNAME,\n    accessKey: KEY,\n    project: \"ElementSS-MobileConfig\",\n    w3c: true,\n    name: \"Test Name\", // name of the test\n    build: \"Automation Build Name\", // name of the build\n    // highlight-next-line\n    \"smartUI.project\": \"YOUR_PROJECT_NAME\",\n    // highlight-next-line\n    \"smartUI.build\": \"YOUR_BUILD_NAME\",\n    // highlight-next-line\n    \"smartUI.baseline\": true,\n  },\n};"
+        "text": "let capabilities = {\n\n  browserName: \"chrome\",\n  browserVersion: \"latest\",\n  \"LT:Options\": {\n    platformName: \"macOS Catalina\",\n    username: USERNAME,\n    accessKey: KEY,\n    project: \"ElementSS-MobileConfig\",\n    w3c: true,\n    name: \"Test Name\", // name of the test\n    build: \"Automation Build Name\", // name of the build\n    // highlight-next-line\n    \"smartUI.project\": \"YOUR_PROJECT_NAME\",\n    // highlight-next-line\n    \"smartUI.build\": \"YOUR_BUILD_NAME\",\n    // highlight-next-line\n    \"smartUI.baseline\": true,\n  },\n};"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "For Java",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Java",
-        "text": "DesiredCapabilities capabilities = new DesiredCapabilities();\ncapabilities.setCapability(\"platform\", \"Windows 10\");\ncapabilities.setCapability(\"browserName\", \"chrome\");\ncapabilities.setCapability(\"version\", \"latest\");\n\nHashMap<String, Object> ltOptions = new HashMap<String, Object>();\nltOptions.put(\"username\", \"YOUR_USERNAME\");\nltOptions.put(\"accessKey\", \"YOUR_ACCESS_KEY\");\nltOptions.put(\"w3c\", true);\nltOptions.put(\"name\", \"Test Name\");\nltOptions.put(\"build\", \"Automation Build Name\");\n// highlight-next-line\nltOptions.put(\"smartUI.project\", \"YOUR_PROJECT_NAME\");\n// highlight-next-line\nltOptions.put(\"smartUI.build\", \"SmartUI_BUILD_NAME\");\n// highlight-next-line\nltOptions.put(\"smartUI.baseline\", true);\n\ncapabilities.setCapability(\"LT:Options\", ltOptions);"
+        "text": "ChromeOptions browserOptions = new ChromeOptions();\nbrowserOptions.setPlatformName(\"Windows 10\");\nbrowserOptions.setBrowserVersion(\"latest\");\n\nHashMap<String, Object> ltOptions = new HashMap<String, Object>();\nltOptions.put(\"username\", \"YOUR_USERNAME\");\nltOptions.put(\"accessKey\", \"YOUR_ACCESS_KEY\");\nltOptions.put(\"w3c\", true);\nltOptions.put(\"name\", \"Test Name\");\nltOptions.put(\"build\", \"Automation Build Name\");\n// highlight-next-line\nltOptions.put(\"smartUI.project\", \"YOUR_PROJECT_NAME\");\n// highlight-next-line\nltOptions.put(\"smartUI.build\", \"SmartUI_BUILD_NAME\");\n// highlight-next-line\nltOptions.put(\"smartUI.baseline\", true);\n\nbrowserOptions.setCapability(\"LT:Options\", ltOptions);"
       }
     ],
     "dateModified": "2026-09-09T19:10:37+05:30"
@@ -113,7 +113,7 @@ Before using SmartUI SDK capabilities, ensure you have the following minimum ver
 
 - SmartUI CLI version >= 4.1.0
 - For Java SDK: SmartUI SDK version >= 1.0.7
-- For JavaScript: Selenium WebDriver version >= 1.0.7
+- For JavaScript: `@lambdatest/selenium-driver` version >= 1.0.7
 
 ## Available Capabilities
 
@@ -123,10 +123,11 @@ Before using SmartUI SDK capabilities, ensure you have the following minimum ver
 
 ```javascript
 let capabilities = {
-  platform: "catalina",
+
   browserName: "chrome",
-  version: "latest",
+  browserVersion: "latest",
   "LT:Options": {
+    platformName: "macOS Catalina",
     username: USERNAME,
     accessKey: KEY,
     project: "ElementSS-MobileConfig",
@@ -148,10 +149,9 @@ let capabilities = {
 <VerifiedTag value="Verified" />
 
 ```java
-DesiredCapabilities capabilities = new DesiredCapabilities();
-capabilities.setCapability("platform", "Windows 10");
-capabilities.setCapability("browserName", "chrome");
-capabilities.setCapability("version", "latest");
+ChromeOptions browserOptions = new ChromeOptions();
+browserOptions.setPlatformName("Windows 10");
+browserOptions.setBrowserVersion("latest");
 
 HashMap<String, Object> ltOptions = new HashMap<String, Object>();
 ltOptions.put("username", "YOUR_USERNAME");
@@ -166,7 +166,7 @@ ltOptions.put("smartUI.build", "SmartUI_BUILD_NAME");
 // highlight-next-line
 ltOptions.put("smartUI.baseline", true);
 
-capabilities.setCapability("LT:Options", ltOptions);
+browserOptions.setCapability("LT:Options", ltOptions);
 ```
 
 ## Capability Descriptions

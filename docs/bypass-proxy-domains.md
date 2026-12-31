@@ -103,4 +103,6 @@ capabilities.setCapability("dedicatedProxy", true);
 capabilities.setCapability("bypassProxyDomains", bypassProxyDomains);
 ```
 
+With Selenium 4.9 or later, put `dedicatedProxy` and `bypassProxyDomains` in an `LT:Options` map. The Java client rejects such names at the top level. See [Selenium 4 capabilities](/support/docs/selenium-automation-capabilities/#selenium-4-capabilities-and-above).
+
 > **Note :** Cypress currently does not support bypassing the domains `127.0.0.1` and `localhost` when using the `bypassProxyDomains` capability

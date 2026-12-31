@@ -99,7 +99,7 @@ With Docker Tunnel, you will also be able to create multiple instances of <Brand
 
 * * *
 
-Initially, you need to pull the [Docker hub image of Lambda Tunnel](https://hub.docker.com/r/lambdatest/tunnel). You can use the below command to raise the pull request.
+Initially, you need to pull the [Docker hub image of Lambda Tunnel](https://hub.docker.com/r/lambdatest/tunnel). You can use the below command to pull the image.
 
 `docker pull lambdatest/tunnel:latest`
 
@@ -153,7 +153,7 @@ Now, in order to fetch the current tunnel status, just execute the below command
 
 <img loading="lazy" src={require('../assets/images/docker-tunnel/docker-tunnel-status.webp').default} alt="Image" width="1533" height="168" className="doc_img"/>
 
-* You can also use **Proxy running on host machine at port 8082 having foo and bar as username and key** as per the example shown below:
+* You can also use **Proxy running on host machine at port 8082 having foo and bar as username and password** as per the example shown below:
 
 `docker run -it lambdatest/tunnel --user johndoe --key XXXXXXX  --proxy-host host.docker.internal  --proxy-port 8082 --proxy-user foo --proxy-pass bar`
 
@@ -193,7 +193,7 @@ On Linux, containers can run in a special network mode called host. This network
 
 **For Mac and Windows Machines:**
 
-Unfortunately, on both mac and windows, host networking mode is not available due to docker-machine implementation. The recommended approach to access services on the host machine is to use a special hostname *host.docker.internal*, which resolves to the host machine.
+On Mac and Windows, Docker Desktop runs containers in a virtual machine, so host networking does not work the way it does on Linux. The recommended approach to access services on the host machine is to use a special hostname *host.docker.internal*, which resolves to the host machine.
 
 > You can find more details on these in Docker's networking documentation for Docker Desktop on Mac and Windows respectively.
 
@@ -201,7 +201,7 @@ The test scripts need to use this special hostname to access the web services ru
 
 ## Conclusion
 * * *
-Test your locally hosted pages and privately hosted pages at <BrandName /> [Selenium Test Automation](https://www.testmuai.com/selenium-automation/) Platform using Docker Tunnel, via SSH based integration tunnel. If you still have any doubts or questions, please don't hesitate to contact us. Our experts are available on <span className="doc__lt" onClick={() => window.openLTChatWidget()}>**24/7 chat support**</span>. You can also drop us a mail at [support@testmuai.com](mailto:support@testmuai.com).
+Test your locally hosted pages and privately hosted pages at <BrandName /> [Selenium Test Automation](https://www.testmuai.com/selenium-automation/) Platform using Docker Tunnel. If you still have any doubts or questions, please don't hesitate to contact us. Our experts are available on <span className="doc__lt" onClick={() => window.openLTChatWidget()}>**24/7 chat support**</span>. You can also drop us a mail at [support@testmuai.com](mailto:support@testmuai.com).
 
 Happy testing! ??
 

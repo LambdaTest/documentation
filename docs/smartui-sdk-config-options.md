@@ -133,11 +133,9 @@ import VerifiedTag from '@site/src/component/verifiedTag';
   }) }}
 />
 
-Welcome to the world of simplified visual testing with the SmartUI SDK.
+The SmartUI SDK and CLI read their settings from a JSON file, usually `.smartui.json`: which browsers and viewports to render, how long to wait, and what to ignore. Every option is listed under [Configuration Options](#configuration-options), and the device names you can use are in the [device list](#list-of-supported-device-viewports).
 
-This guide is designed to provide you with comprehensive information about the various configuration options available within the SmartUI SDK. Whether you're a new user seeking to customize your SmartUI integration or an experienced developer looking to optimize your testing workflows, this documentation will serve as your go-to resource for understanding and utilizing the configuration options effectively.
-
-To generate the SmartUI SDK configuration file, please execute the following command:
+Create the file with:
 
 <VerifiedTag value="Verified" />
 
@@ -283,8 +281,7 @@ Below is an example of providing targeted sizes depending on the browser context
 An array of mobile devices to capture screenshots from. List of supported device names can be found [here](#list-of-supported-device-viewports).
 
 :::note
- Mobile viewports are emulated in desktop environments.Android devices will have the screenshots rendered in Chrome, while iOS devices in Safari.
- SmartUI SDK will soon be supported simulation in case of iOS devices.
+ Mobile viewports are emulated in desktop environments. Screenshots for Android devices are rendered in Chrome, and for iOS devices in Safari.
 :::
 
 **fullPage**

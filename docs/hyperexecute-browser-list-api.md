@@ -101,14 +101,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Sample Response",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "{\n    \"message\": \"\",\n    \"platforms\": {\n        \"desktop\": [\n            {\n                \"platform\": \"ubuntu 20\",\n                \"browsers\": [\n                    {\n                        \"name\": \"Chrome\",\n                        \"version\": \"99.0\"\n                    },\n                    \n                    {\n                        \"name\": \"Firefox\",\n                        \"version\": \"99.0\"\n                    },\n                    \n                    {\n                        \"name\": \"MicrosoftEdge\",\n                        \"version\": \"canary\"\n                    },\n                    \n                    {\n                        \"name\": \"Opera\",\n                        \"version\": \"85.0\"\n                    },\n                    {\n                        \"name\": \"Chrome\",\n                        \"version\": \"latest\"\n                    },\n                    {\n                        \"name\": \"Firefox\",\n                        \"version\": \"latest\"\n                    },\n                    {\n                        \"name\": \"MicrosoftEdge\",\n                        \"version\": \"latest\"\n                    },\n                    {\n                        \"name\": \"Opera\",\n                        \"version\": \"latest\"\n                    }\n                ],\n                \"resolutions\": [\n                    \"1024x768\",\n                    \"1280x800\",\n                    \"1280x1024\",\n                    \"1366x768\",\n                    \"1440x900\",\n                    \"1680x1050\",\n                    \"1600x1200\",\n                    \"1920x1200\",\n                    \"1920x1080\",\n                    \"2048x1536\",\n                    \"2560x1440\",\n                    \"1280x960\"\n                ]\n            },\n        ]\n    },\n    \"status\": 200\n}"
+        "text": "{\n    \"message\": \"\",\n    \"platforms\": {\n        \"desktop\": [\n            {\n                \"platform\": \"ubuntu 20\",\n                \"browsers\": [\n                    {\n                        \"name\": \"Chrome\",\n                        \"version\": \"99.0\"\n                    },\n                    \n                    {\n                        \"name\": \"Firefox\",\n                        \"version\": \"99.0\"\n                    },\n                    \n                    {\n                        \"name\": \"MicrosoftEdge\",\n                        \"version\": \"canary\"\n                    },\n                    \n                    {\n                        \"name\": \"Opera\",\n                        \"version\": \"85.0\"\n                    },\n                    {\n                        \"name\": \"Chrome\",\n                        \"version\": \"latest\"\n                    },\n                    {\n                        \"name\": \"Firefox\",\n                        \"version\": \"latest\"\n                    },\n                    {\n                        \"name\": \"MicrosoftEdge\",\n                        \"version\": \"latest\"\n                    },\n                    {\n                        \"name\": \"Opera\",\n                        \"version\": \"latest\"\n                    }\n                ],\n                \"resolutions\": [\n                    \"1024x768\",\n                    \"1280x800\",\n                    \"1280x1024\",\n                    \"1366x768\",\n                    \"1440x900\",\n                    \"1680x1050\",\n                    \"1600x1200\",\n                    \"1920x1200\",\n                    \"1920x1080\",\n                    \"2048x1536\",\n                    \"2560x1440\",\n                    \"1280x960\"\n                ]\n            }\n        ]\n    },\n    \"status\": 200\n}"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Params",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "{\n \"platform\": \"windows 10\" #optional\n \"stable\":  true  #if passed we will return only stable version of browsers\n}"
+        "text": "{\n \"platform\": \"windows 10\",\n \"stable\": true\n}"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -122,7 +122,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "You can also use the curl command to trigger the following api",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "curl --location --request GET 'https://api-hyperexecute.lambdatest.com/sentinel/v2.0/browsers'"
+        "text": "curl -u \"$LT_USERNAME:$LT_ACCESS_KEY\" 'https://api.hyperexecute.cloud/v2.0/browsers'"
       }
     ],
     "dateModified": "2026-09-09T19:10:37+05:30"
@@ -158,10 +158,9 @@ The Endpoint for the Browser List API is:
 https://api.hyperexecute.cloud/v2.0/browsers
 ```
 
-<!-- ## Authentication
-To use the Browser List API, you will need an API key. You can obtain your API key by signing up for an account on HyperExecute and generating an API key from your account settings.
+## Authentication
 
-Include your API key in the request headers using Basic Authentication as follows: -->
+The API uses Basic authentication. Your <BrandName /> username is the user name and your [access key](/support/docs/hyperexecute-how-to-get-my-username-and-access-key/) is the password.
 
 <VerifiedTag value="Verified" />
 
@@ -243,7 +242,7 @@ The response will be in JSON format, containing an array of objects representing
                     "2560x1440",
                     "1280x960"
                 ]
-            },
+            }
         ]
     },
     "status": 200
@@ -261,10 +260,12 @@ Example Error Response: -->
 
 ```bash
 {
- "platform": "windows 10" #optional
- "stable":  true  #if passed we will return only stable version of browsers
+ "platform": "windows 10",
+ "stable": true
 }
 ```
+
+Both parameters are optional. When `stable` is `true`, the API returns only stable browser versions.
 
 ### Sample Response
 
@@ -318,8 +319,8 @@ You can also use the `curl` command to trigger the following api:
 
 <VerifiedTag value="Verified" />
 
-```
-curl --location --request GET 'https://api-hyperexecute.lambdatest.com/sentinel/v2.0/browsers'
+```bash
+curl -u "$LT_USERNAME:$LT_ACCESS_KEY" 'https://api.hyperexecute.cloud/v2.0/browsers'
 ```
 
 ## Conclusion

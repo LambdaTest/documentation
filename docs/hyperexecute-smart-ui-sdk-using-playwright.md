@@ -95,14 +95,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Step 4: Configure YAML in your Test Suite",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "---\nversion: 0.1\nglobalTimeout: 90\ntestSuiteTimeout: 90\ntestSuiteStep: 90\n\nrunson: win\n\nautosplit: true\n\nretryOnFailure: true\nmaxRetries: 1\n\nconcurrency: 1\n\nenv:\n  PROJECT_TOKEN: \"YOUR_PROJECT_TOKEN\" #Enter your project token here\n\npre:\n  - npm install @lambdatest/smartui-cli @lambdatest/playwright-driver playwright\n  - npx smartui config:create smartui-web.json\n\npost:\n  - cat hyp-smartui-sdk.yaml\n\ntestDiscovery:\n  type: raw\n  mode: static\n  command: ls sdk/playwrightCloud.js\n\ntestRunnerCommand: npx smartui exec node sdk/playwrightCloud.js --config smartui-web.json\n\njobLabel: [\"smart-ui-sdk\", \"hyperexecute\", \"playwright\"]"
+        "text": "---\nversion: 0.1\nglobalTimeout: 90\ntestSuiteTimeout: 90\ntestSuiteStep: 90\n\nrunson: win\n\nautosplit: true\n\nretryOnFailure: true\nmaxRetries: 1\n\nconcurrency: 1\n\nenv:\n  PROJECT_TOKEN: \"YOUR_PROJECT_TOKEN\" #Enter your project token here\n\npre:\n  - npm install @lambdatest/smartui-cli @lambdatest/playwright-driver playwright@1.57.0\n  - npx smartui config:create smartui-web.json\n\npost:\n  - cat hyp-smartui-sdk.yaml\n\ntestDiscovery:\n  type: raw\n  mode: static\n  command: ls sdk/playwrightCloud.js\n\ntestRunnerCommand: npx smartui exec node sdk/playwrightCloud.js --config smartui-web.json\n\njobLabel: [\"smart-ui-sdk\", \"hyperexecute\", \"playwright\"]"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Code sample 3",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "pre:\n  - npm install @lambdatest/smartui-cli @lambdatest/playwright-driver playwright\n  - npx smartui config:create smartui-web.json"
+        "text": "pre:\n  - npm install @lambdatest/smartui-cli @lambdatest/playwright-driver playwright@1.57.0\n  - npx smartui config:create smartui-web.json"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -170,7 +170,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
     }
   ]) }}
 />
-This documentation will guide you step-by-step to execute the SmartUI tests on the HyperExecute platform using Selenium
+To run Playwright visual tests on HyperExecute, take SmartUI SDK snapshots in your test, set the project token in your YAML file, and start the job with the HyperExecute CLI. The steps below use a sample Playwright project.
 
 ## Prerequisites
 
@@ -202,7 +202,7 @@ You can use your own project to configure and test it. For demo purposes, we are
 
 :::tip Sample repo
 
-Download or Clone the code sample for the Maestro framework from the <BrandName /> GitHub repository to run the tests on the HyperExecute.
+Download or clone the Playwright code sample from the <BrandName /> GitHub repository to run the tests on HyperExecute.
 
 <a href="https://github.com/LambdaTest/hyperexecute-smartui-sdk-playwright" className="github__anchor"><img loading="lazy" src={require('../assets/images/icons/github.png').default} alt="Image" className="doc_img"/> View on GitHub</a>
 
@@ -266,8 +266,8 @@ export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-powershell">
-  {`set LT_USERNAME="${ YOUR_LAMBDATEST_USERNAME()}"
-set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
+  {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
+set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
   </CodeBlock>
 </div>
 
@@ -300,7 +300,7 @@ env:
   PROJECT_TOKEN: "YOUR_PROJECT_TOKEN" #Enter your project token here
 
 pre:
-  - npm install @lambdatest/smartui-cli @lambdatest/playwright-driver playwright
+  - npm install @lambdatest/smartui-cli @lambdatest/playwright-driver playwright@1.57.0
   - npx smartui config:create smartui-web.json
 
 post:
@@ -323,7 +323,7 @@ It is mandatory to mention these commands in the pre flag to download all the ne
 
 ```bash
 pre:
-  - npm install @lambdatest/smartui-cli @lambdatest/playwright-driver playwright
+  - npm install @lambdatest/smartui-cli @lambdatest/playwright-driver playwright@1.57.0
   - npx smartui config:create smartui-web.json
 ```
 :::

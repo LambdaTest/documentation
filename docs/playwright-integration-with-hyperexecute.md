@@ -81,7 +81,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "The playwright-skill package includes",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "playwright-skill/\n\u251c\u2500\u2500 SKILL.md\n\u2514\u2500\u2500 reference/\n    \u251c\u2500\u2500 playbook.md\n    \u2514\u2500\u2500 advanced-patterns.md"
+        "text": "playwright-skill/\n├── SKILL.md\n├── reference/\n│   ├── api-mocking-visual.md\n│   ├── cloud-integration.md\n│   ├── csharp-patterns.md\n│   ├── debugging-flaky.md\n│   ├── java-patterns.md\n│   ├── mobile-testing.md\n│   ├── page-object-model.md\n│   ├── playbook.md\n│   └── python-patterns.md\n├── scripts/\n│   ├── scaffold-project.sh\n│   └── validate-config.py\n└── templates/\n    ├── lambdatest-setup.ts\n    └── playwright.config.ts"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -95,7 +95,9 @@ import VerifiedTag from '@site/src/component/verifiedTag';
     "dateModified": "2026-09-09T19:10:37+05:30"
   }) }}
 />
-In the ever-evolving realm of web development, the need for a comprehensive and efficient solution for cross-browser testing became paramount. Developers and QA engineers yearned for a framework that transcended the limitations of existing tools. They craved a solution that could address challenges like:
+HyperExecute runs your Playwright tests in parallel on cloud machines. To start with a working project, use the guide for [JavaScript](/support/docs/playwright-vanillajs-on-hyperexecute/), [Python](/support/docs/playwright-python-on-hyperexecute/) or [JUnit](/support/docs/playwright-junit-on-hyperexecute/).
+
+Teams use Playwright on HyperExecute to deal with problems like:
 
 - **Brittle and Flaky Tests:** Tests that randomly fail or pass, hindering reliable test results.
 
@@ -103,15 +105,10 @@ In the ever-evolving realm of web development, the need for a comprehensive and 
 
 - **Sequential Test Execution:** Slow test run times, especially for large test suites, delaying valuable feedback.
 
-Hence they turned to Playwright, a revolutionary framework designed to address these very roadblocks. With its robust capabilities. Playwright promised a new era of streamlined and dependable web application testing.
-
-As a web application developer or QA engineer, I want to leverage Playwright's powerful automation capabilities for cross-browser testing on a massive scale. So that I can ensure my application functions flawlessly across a wide range of real devices and browsers.
-
-However, for larger projects and complex testing scenarios, certain challenges emerged, including **Flaky Tests Detections**, **Test Parallelization**, **CI Pipeline Infrastructure**, **Fail Fasts mechanism**, **Detailed Reports** etc. Here comes a need for an effective companion to augment the capabilities of Playwright.
 
 ## Advantages of Integrating Playwright with HyperExecute
 
-**HyperExecute**, a powerful platform with features designed to seamlessly complement Playwright and address its limitations via:
+HyperExecute adds these features to a Playwright run:
 
 <div className="support_main">
   
@@ -167,7 +164,7 @@ However, for larger projects and complex testing scenarios, certain challenges e
   <a href="/support/docs/hyperexecute-auto-healing/">
   <div className="support_inners">
     <h3>Auto Healing</h3>
-    <p>Auto Healing Feature allows you to automatically rеcovеr from cеrtain typеs of failurеs during thе еxеcution of your tеst scripts.</p>
+    <p>Auto Healing Feature allows you to automatically recover from certain types of failures during the execution of your test scripts.</p>
   </div>
   </a>
 
@@ -234,9 +231,22 @@ The playwright-skill package includes:
 ```
 playwright-skill/
 ├── SKILL.md
-└── reference/
-    ├── playbook.md
-    └── advanced-patterns.md
+├── reference/
+│   ├── api-mocking-visual.md
+│   ├── cloud-integration.md
+│   ├── csharp-patterns.md
+│   ├── debugging-flaky.md
+│   ├── java-patterns.md
+│   ├── mobile-testing.md
+│   ├── page-object-model.md
+│   ├── playbook.md
+│   └── python-patterns.md
+├── scripts/
+│   ├── scaffold-project.sh
+│   └── validate-config.py
+└── templates/
+    ├── lambdatest-setup.ts
+    └── playwright.config.ts
 ```
 
 It provides structured guidance for:

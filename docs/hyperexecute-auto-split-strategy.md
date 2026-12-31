@@ -86,7 +86,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "A few samples are given below",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "# The following command (or value) when assigned to testDiscoverer key searches for the scenarios by matching the string Scenario [or Scenario Outline] in the .feature  files located in the *src* directory of the project.\ntestDiscovery:\n  type: raw\n  mode: remote\n  command: grep -nri 'Scenario:\\^|Scenario Outline:' src -ir --include=\\*.feature |  awk '{print $1}' | sed 's/\\.\\///g' | sed 's/\\(.*\\):/\\1 /'"
+        "text": "# The following command (or value) when assigned to testDiscoverer key searches for the scenarios by matching the string Scenario [or Scenario Outline] in the .feature  files located in the *src* directory of the project.\ntestDiscovery:\n  type: raw\n  mode: remote\n  command: grep -rnE 'Scenario:|Scenario Outline:' src --include='*.feature' | cut -d':' -f1,2"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -152,7 +152,7 @@ A few samples are given below:
 testDiscovery:
   type: raw
   mode: remote
-  command: grep -nri 'Scenario:\^|Scenario Outline:' src -ir --include=\*.feature |  awk '{print $1}' | sed 's/\.\///g' | sed 's/\(.*\):/\1 /'
+  command: grep -rnE 'Scenario:|Scenario Outline:' src --include='*.feature' | cut -d':' -f1,2
 ```
 
 <VerifiedTag value="Verified" />

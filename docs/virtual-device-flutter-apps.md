@@ -3,7 +3,7 @@ id: virtual-device-flutter-apps
 title: How to Test Flutter Apps on Virtual Devices on TestMu AI
 hide_title: false
 sidebar_label: "Test Flutter Apps"
-description: Learn how to test flutter apps for Appium testing across 50,000+ real Android and iOS devices for virtual devices
+description: Test Flutter apps with Appium on Android emulators and iOS simulators on TestMu AI, using the Appium Flutter Driver.
 keywords:
 - how to test flutter apps
 - how to test flutter apps on android
@@ -82,7 +82,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Prerequisites",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "dev_dependencies:\n  test: Demo\n  flutter_test:\n    sdk: flutter\n  flutter_driver:\n    sdk: flutter"
+        "text": "dev_dependencies:\n  test: any\n  flutter_test:\n    sdk: flutter\n  flutter_driver:\n    sdk: flutter"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -103,13 +103,13 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Code sample 4",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "import os\n\nfrom appium.webdriver import Remote\nfrom appium_flutter_finder.flutter_finder import FlutterElement, FlutterFinder\n\ndriver = Remote('http://LT_USERNAME:LT_ACCESS_KEY@mobile-hub.lambdatest.com/wd/hub/', dict(\n  platformName='Android',\n  automationName='flutter',\n  platformVersion='11',\n  deviceName='Google Pixel 4',\n  app='<App URL>',\n  isRealMobile=false\n))\n\nfinder = FlutterFinder()\n\ntext_finder = finder.by_text('You have pushed the button this many times:')\ntext_element = FlutterElement(driver, text_finder)\nprint(text_element.text)\n\nkey_finder = finder.by_value_key(\"next_route_key\")\ngoto_next_route_element = FlutterElement(driver, key_finder)\nprint(goto_next_route_element.text)\ngoto_next_route_element.click()\n\nback_finder = finder.page_back()\nback_element = FlutterElement(driver, back_finder)\nback_element.click()\n\ntooltip_finder = finder.by_tooltip(\"Increment\")\ndriver.execute_script('flutter:waitFor', tooltip_finder, 100)\n\nfloating_button_element = FlutterElement(driver, tooltip_finder)\nfloating_button_element.click()\n\ncounter_finder = finder.by_value_key(\"counter\")\ncounter_element = FlutterElement(driver, counter_finder)\nprint(counter_element.text)"
+        "text": "import os\n\nfrom appium.options.common import AppiumOptions\nfrom appium.webdriver import Remote\nfrom appium_flutter_finder.flutter_finder import FlutterElement, FlutterFinder\n\ndriver = Remote('https://LT_USERNAME:LT_ACCESS_KEY@mobile-hub.lambdatest.com/wd/hub/', options=AppiumOptions().load_capabilities({\n  'platformName': 'Android',\n  'automationName': 'flutter',\n  'platformVersion': '11',\n  'deviceName': 'Google Pixel 4',\n  'app': '<App URL>',\n  'isRealMobile': False\n}))\n\nfinder = FlutterFinder()\n\ntext_finder = finder.by_text('You have pushed the button this many times:')\ntext_element = FlutterElement(driver, text_finder)\nprint(text_element.text)\n\nkey_finder = finder.by_value_key(\"next_route_key\")\ngoto_next_route_element = FlutterElement(driver, key_finder)\nprint(goto_next_route_element.text)\ngoto_next_route_element.click()\n\nback_finder = finder.page_back()\nback_element = FlutterElement(driver, back_finder)\nback_element.click()\n\ntooltip_finder = finder.by_tooltip(\"Increment\")\ndriver.execute_script('flutter:waitFor', tooltip_finder, 100)\n\nfloating_button_element = FlutterElement(driver, tooltip_finder)\nfloating_button_element.click()\n\ncounter_finder = finder.by_value_key(\"counter\")\ncounter_element = FlutterElement(driver, counter_finder)\nprint(counter_element.text)"
       }
     ],
     "dateModified": "2026-09-09T19:10:37+05:30"
   }) }}
 />
-Testing Flutter apps on TestMu AI runs Appium's Flutter driver across 50,000+ real Android and iOS devices, letting you run End-to-End (E2E) testing of cross-platform apps from a single codebase. Compile your app in debug or profile mode, upload it, and execute automated tests.
+Testing Flutter apps on TestMu AI runs Appium's Flutter driver on virtual devices (Android emulators and iOS simulators), letting you run End-to-End (E2E) testing of cross-platform apps from a single codebase. Compile your app in debug or profile mode, upload it, and execute automated tests.
 
 ## Prerequisites
 
@@ -121,7 +121,7 @@ Before automating Flutter apps using Appium, make sure you have the following th
 
 ```yaml
 dev_dependencies:
-  test: Demo
+  test: any
   flutter_test:
     sdk: flutter
   flutter_driver:
@@ -144,28 +144,35 @@ void main() {
 
 <VerifiedTag value="Verified" />
 
-```javascript
+```java
 desiredCapabilities.setCapability("automationName", "flutter");
+```
+
+Install the Python client and the Flutter finder:
+
+```bash
+pip install Appium-Python-Client Appium-Flutter-Finder
 ```
 
 Shown below is the test script for automating Flutter apps on <BrandName /> platform.
 
 <VerifiedTag value="Verified" />
 
-```javascript
+```python
 import os
 
+from appium.options.common import AppiumOptions
 from appium.webdriver import Remote
 from appium_flutter_finder.flutter_finder import FlutterElement, FlutterFinder
 
-driver = Remote('http://LT_USERNAME:LT_ACCESS_KEY@mobile-hub.lambdatest.com/wd/hub/', dict(
-  platformName='Android',
-  automationName='flutter',
-  platformVersion='11',
-  deviceName='Google Pixel 4',
-  app='<App URL>',
-  isRealMobile=false
-))
+driver = Remote('https://LT_USERNAME:LT_ACCESS_KEY@mobile-hub.lambdatest.com/wd/hub/', options=AppiumOptions().load_capabilities({
+  'platformName': 'Android',
+  'automationName': 'flutter',
+  'platformVersion': '11',
+  'deviceName': 'Google Pixel 4',
+  'app': '<App URL>',
+  'isRealMobile': False
+}))
 
 finder = FlutterFinder()
 

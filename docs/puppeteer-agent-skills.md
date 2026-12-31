@@ -117,7 +117,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "What's Included in the Puppeteer Skill",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "puppeteer-skill/\n├── SKILL.md\n└── reference/\n    ├── playbook.md\n    └── advanced-patterns.md"
+        "text": "puppeteer-skill/\n├── SKILL.md\n└── reference/\n    ├── advanced-patterns.md\n    ├── cloud-integration.md\n    └── playbook.md"
       }
     ],
     "dateModified": "2026-09-09T19:13:32+05:30"
@@ -231,8 +231,9 @@ The skill ships as a small set of files, with each part of the reference mapped 
 puppeteer-skill/
 ├── SKILL.md
 └── reference/
-    ├── playbook.md
-    └── advanced-patterns.md
+    ├── advanced-patterns.md
+    ├── cloud-integration.md
+    └── playbook.md
 ```
 
 | Section | Details |

@@ -135,7 +135,7 @@ Agent Testing red-teams AI agents with adversarial scenario suites aligned to th
 - **Chat agents** face a live adversarial attacker across 14 attack types in three groups, and you choose which ones to generate: Security (Prompt Injection, Jailbreak, SQL Injection, Code & Web Injection, Data Exfiltration, and PII Leakage), Safety & behaviour (Harmful Content, Hijacking, Overreliance, Policy Violation, and Off-Topic), and Business risk (Business Logic, Hallucination, and Contracts). The attacker and the grader are separate, so the score is not influenced by how hard the attacker pushed, and a run that cannot be judged is reported as inconclusive rather than passed.
 - **Phone caller and IVR agents** get red team scenarios generated from the agent's own prompt, which on an IVR agent is its IVR specification. The platform identifies the rules the agent must follow, attacks those rules, and prioritizes rules not yet covered. Each finding links to the moment in the call recording. Their reports use the OWASP Agentic Top 10 categories ASI03 (identity), ASI06 (made-up history), and ASI09 (fake approval or pressure) alongside the OWASP LLM Top 10, with LLM10 Unbounded Consumption added, and a radar chart shows the pass rate for each risk category. See [Red Teaming for Phone Caller and IVR Agents](/support/docs/phone-agent-red-teaming/).
 
-Toxicity, bias and harmful-content generation are evaluated as first-class metrics across the tested persona set. Every finding is evidence-backed. The specific conversation turns that triggered a flag are preserved with per-turn attribution and confidence intervals, exportable for regulatory documentation, and the A2A CLI runs the same scenarios in CI so security testing gates every release.
+Toxicity, bias and harmful-content generation are evaluated as first-class metrics across the tested persona set. Every finding is evidence-backed. The specific conversation turns that triggered a flag are preserved with per-turn attribution and confidence intervals, exportable for regulatory documentation, and the Agent Testing CLI runs the same scenarios in CI so security testing gates every release.
 
 ## How the Platform Architecture Layers Fit Together
 
@@ -254,7 +254,7 @@ The platform is a single hosted web application. A request flows through six lay
   </div>
   <div style={{display:'flex',justifyContent:'center',gap:'12px',flexWrap:'wrap'}}>
     <div style={{background:'#fffbeb',border:'1px solid #fcd34d',padding:'8px 16px',borderRadius:'8px',fontSize:'12px',fontWeight:600,color:'#92400e',textAlign:'center'}}>
-      18+ Quality Dimensions
+      Metrics for Each Agent Type
     </div>
     <div style={{background:'#fffbeb',border:'1px solid #fcd34d',padding:'8px 16px',borderRadius:'8px',fontSize:'12px',fontWeight:600,color:'#92400e',textAlign:'center'}}>
       Recording Analysis
@@ -342,7 +342,7 @@ The testing agents talk to your agent through the same interface real users do. 
 - **Phone inbound:** a real phone call placed to the agent's number, or to a SIP trunk.
 - **Phone outbound:** a number reserved from an outbound pool, which the agent calls and the platform answers and scores.
 - **IVR:** a real phone call that navigates the menu with speech and keypad tones.
-- **Image:** prompts or images submitted to the generation endpoint.
+- **Image:** images you upload or link by URL, with the prompt that generated them.
 
 Agents on a private network are reached through the secure tunnel, so the endpoint never needs a public URL.
 

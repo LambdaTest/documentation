@@ -125,7 +125,7 @@ By focusing only on the significant changes, **Smart Ignore** enhances the preci
 ### 1. Applying Smart Ignore via Project Settings
 
 In your SmartUI dashboard, navigate to your project settings.
-Under "Comparison Options," switch on the `Smart Ignore` toggle across all visual tests in the project.This ensures Smart Ignore will be applied throughout the project with option to see other comparison modes as well on screenshot level according to the usecase.
+Under "Comparison Options," switch on the `Smart Ignore` toggle across all visual tests in the project. This ensures Smart Ignore will be applied throughout the project with option to see other comparison modes as well on screenshot level according to the usecase.
 
 <img
   loading="lazy"
@@ -299,7 +299,7 @@ When testing Smart Ignore, use per-screenshot mode to compare results with other
 1. Verify Smart Ignore is actually enabled (check toggle state)
 2. Some differences may be actual content changes, not displacement
 3. Consider using Layout Comparison mode for layout-only testing
-4. Combine with `ignoreDOM` for specific elements
+4. To ignore specific elements, use the standard comparison mode with `ignoreDOM`
 
 </TabItem>
 <TabItem value='subtle-color-changes-not-marked' label='Subtle Color Changes Not Marked' >

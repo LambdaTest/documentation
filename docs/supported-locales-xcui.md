@@ -79,7 +79,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Locale",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "curl --location --request POST 'https://mobile-api.lambdatest.com/framework/v1/xcui/build' \\\n--header 'Authorization: Basic <Enter_Basic_Auth>' \\\n--header 'Content-Type: application/json' \\\n--data-raw '{\n    \"app\" : \"lt://APP_ID\",\n    \"testSuite\": \"lt://TestSuite_ID\",\n    \"device\" :  [\"iPhone 11-14\"],\n    \"video\" : true,\n    \"queueTimeout\": 10800,\n    \"idleTimeout\": 150,\n    \"devicelog\": true,\n    \"network\": false,\n    \"build\" : \"Proverbial-XCUITest\",\n    \"language\": \"fr\",\n    \"locale\": \"CA\"\n}'"
+        "text": "curl --location --request POST 'https://mobile-api.lambdatest.com/framework/v1/xcui/build' \\\n--header 'Authorization: Basic <Enter_Basic_Auth>' \\\n--header 'Content-Type: application/json' \\\n--data-raw '{\n    \"app\" : \"lt://APP_ID\",\n    \"testSuite\": \"lt://TestSuite_ID\",\n    \"device\" :  [\"iPhone 11-14\"],\n    \"video\" : true,\n    \"queueTimeout\": 10800,\n    \"idleTimeout\": 150,\n    \"devicelog\": true,\n    \"network\": false,\n    \"build\" : \"Proverbial-XCUITest\",\n    \"language\": \"fr\",\n    \"locale\": \"fr_CA\"\n}'"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -93,15 +93,15 @@ import VerifiedTag from '@site/src/component/verifiedTag';
   }) }}
 />
 
-Supported locales on TestMu AI define the language and region codes you can set through Appium's language and locale capabilities to test localized strings in iOS apps, letting you validate translations, formats, and region-specific behavior across many languages on devices.
+Supported locales on TestMu AI define the language and region codes you can set through the `language` and `locale` parameters of the XCUITest build request to test localized strings in iOS apps, letting you validate translations, formats, and region-specific behavior across many languages on devices.
 
 Use the given below list of supported locale and language codes for app testing.
 
 ##  iOS Locales and Language Codes
 
-To test localised strings in your iOS app, configure Appium's language capability with language code. 
+To test localised strings in your iOS app, set the `language` parameter in the XCUI build request to one of these codes. 
 :::info
-Language to be passed in the capability - language:'fr' where fr is language code for french
+Language to be passed in the build request - language:'fr' where fr is language code for french
 :::
 
 ### iOS Language and Language Codes
@@ -138,10 +138,10 @@ Language to be passed in the capability - language:'fr' where fr is language cod
 | Ukrainian              | uk                         |
 | Vietnamese             | vi                         |
 
-Set Appium's locale capability with an appropriate country code to display or format data such as dates, times, decimal separators, and calendars in accordance with the specified country's regional conventions.
+Set the `locale` parameter in the XCUI build request to an appropriate country code to display or format data such as dates, times, decimal separators, and calendars in accordance with the specified country's regional conventions.
 
 :::info
-Locale to be passed in the capability - locale: 'fr_FR' where fr is language code for french and FR is the locale code for France
+Locale to be passed in the build request - locale: 'fr_FR' where fr is language code for french and FR is the locale code for France
 :::
 
 ### iOS Locale and Locale Codes
@@ -214,7 +214,7 @@ To test a localized version of your app on <BrandName />, use the `locale` param
 
 | Parameter | Description                       | Values     |
 |-----------|-----------------------------------|------------|
-| locale    | Set locale for the app under test | Example: IN (Country name abbreviation) |
+| locale    | Set locale for the app under test | Example: hi_IN |
 
 **For Example:** 
 
@@ -235,7 +235,7 @@ curl --location --request POST 'https://mobile-api.lambdatest.com/framework/v1/x
     "network": false,
     "build" : "Proverbial-XCUITest",
     "language": "fr",
-    "locale": "CA"
+    "locale": "fr_CA"
 }'
 ```
 
@@ -249,6 +249,6 @@ curl --location --request POST 'https://mobile-api.lambdatest.com/framework/v1/x
     app.launch() 
 ```
 -	The language and locale settings are applied at the app level.
--	To ensure your application under test displays the correct localized strings, dates, times, and calendar formats, include both language and locale in your desired capabilities.
+-	To ensure your application under test displays the correct localized strings, dates, times, and calendar formats, include both `language` and `locale` in your build request.
 - For XCUI sharding tests, you have to mention this in the  `.yaml` file.
 :::

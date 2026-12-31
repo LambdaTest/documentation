@@ -83,20 +83,20 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@context": "https://schema.org",
       "@type": "HowTo",
       "name": "How to Create a New Scan",
-      "description": "Click the Schedule Scan button to launch the 4-step wizard. This process applies to both Visual and Accessibility scans. Platform-specific configuration steps appear based on your selection.",
+      "description": "Click the Schedule Scan button to launch the 4-step wizard. This process applies to Visual, Accessibility and Performance scans. Platform-specific configuration steps appear based on your selection.",
       "step": [
         {
           "@type": "HowToStep",
           "position": 1,
           "name": "Step 1: Scan Overview",
-          "text": "Scan Name: Add an identifiable title Platform: Choose between: Visual UI Accessibility",
+          "text": "Scan Name: Add an identifiable title Platform: Choose between: Visual UI Accessibility Performance",
           "url": "https://www.testmuai.com/support/docs/web-scanner-getting-started/#step-1-scan-overview"
         },
         {
           "@type": "HowToStep",
           "position": 2,
           "name": "Step 2: Scan Type Configuration (Dynamic)",
-          "text": "Depending on the selected platform, you\u2019ll either see Visual UI configuration or Accessibility configuration. You may use \u201cDefault\u201c settings or for more information follow the details provided: Starting a Visual Scan Starting an Accessibility Scan",
+          "text": "Depending on the selected platform, you\u2019ll see the Visual UI, Accessibility or Performance configuration. You may use \u201cDefault\u201c settings or for more information follow the details provided: Starting a Visual Scan Starting an Accessibility Scan",
           "url": "https://www.testmuai.com/support/docs/web-scanner-getting-started/#step-2-scan-type-configuration-dynamic"
         },
         {
@@ -157,7 +157,7 @@ The primary CTA on the dashboard, **Schedule Scan**, triggers the full scan crea
 
 ## How to Create a New Scan
 
-Click the **Schedule Scan** button to launch the 4-step wizard. This process applies to both Visual and Accessibility scans. Platform-specific configuration steps appear based on your selection.
+Click the **Schedule Scan** button to launch the 4-step wizard. This process applies to Visual, Accessibility and Performance scans. Platform-specific configuration steps appear based on your selection.
 
 ### Step 1: Scan Overview
 
@@ -171,7 +171,7 @@ Click the **Schedule Scan** button to launch the 4-step wizard. This process app
 
 ### Step 2: Scan Type Configuration (Dynamic)
 
-Depending on the selected platform, you’ll either see Visual UI configuration or Accessibility configuration. You may use “Default“ settings or for more information follow the details provided:
+Depending on the selected platform, you’ll see the Visual UI, Accessibility or Performance configuration. You may use “Default” settings or for more information follow the details provided:
 
 * [Starting a Visual Scan](/support/docs/web-scanner-visual-scan)
 * [Starting an Accessibility Scan](/support/docs/web-scanner-accessibility-scan)

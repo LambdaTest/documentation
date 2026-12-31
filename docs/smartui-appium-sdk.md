@@ -102,14 +102,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Quick Start with Hooks",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Ruby",
-        "text": "driver.execute(\"smartui.takeScreenshot=<Your Screenshot Name>\")"
+        "text": "driver.execute_script(\"smartui.takeScreenshot=<Your Screenshot Name>\")"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Code sample 4",
         "codeSampleType": "code snippet",
         "programmingLanguage": "C#",
-        "text": "driver.Execute(\"smartui.takeScreenshot=<Your Screenshot Name>\");"
+        "text": "driver.ExecuteScript(\"smartui.takeScreenshot=<Your Screenshot Name>\");"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -130,14 +130,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Code sample 7",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Ruby",
-        "text": "config = {\n  'screenshotName' => '<Your Screenshot Name>',\n  'fullPage' => true,\n  'pageCount' => 15  # Minimum 1, Maximum 20\n}\ndriver.execute(\"smartui.takeScreenshot\", config)"
+        "text": "config = {\n  'screenshotName' => '<Your Screenshot Name>',\n  'fullPage' => true,\n  'pageCount' => 15  # Minimum 1, Maximum 20\n}\ndriver.execute_script(\"smartui.takeScreenshot\", config)"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Code sample 8",
         "codeSampleType": "code snippet",
         "programmingLanguage": "C#",
-        "text": "var config = new Dictionary<string, object> {\n  {\"screenshotName\", \"<Your Screenshot Name>\"},\n  {\"fullPage\", true},\n  {\"pageCount\", 15}  // Minimum 1, Maximum 20\n};\ndriver.Execute(\"smartui.takeScreenshot\", config);"
+        "text": "var config = new Dictionary<string, object> {\n  {\"screenshotName\", \"<Your Screenshot Name>\"},\n  {\"fullPage\", true},\n  {\"pageCount\", 15}  // Minimum 1, Maximum 20\n};\ndriver.ExecuteScript(\"smartui.takeScreenshot\", config);"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -240,7 +240,7 @@ For languages other than Java, SmartUI uses Hooks integration, which leverages A
 
 **Prerequisites:**
 - Appium driver instance initialized
-- SmartUI project created with Project Token
+- SmartUI project created, with its name set in the `smartUI.project` capability and `visual` set to `true`
 - <BrandName /> credentials configured
 
 **Taking Viewport Screenshots:**
@@ -267,14 +267,14 @@ driver.execute_script("smartui.takeScreenshot=<Your Screenshot Name>")
 <TabItem value='ruby' label='Ruby'>
 
 ```ruby
-driver.execute("smartui.takeScreenshot=<Your Screenshot Name>")
+driver.execute_script("smartui.takeScreenshot=<Your Screenshot Name>")
 ```
 
 </TabItem>
 <TabItem value='csharp' label='C#'>
 
 ```csharp
-driver.Execute("smartui.takeScreenshot=<Your Screenshot Name>");
+driver.ExecuteScript("smartui.takeScreenshot=<Your Screenshot Name>");
 ```
 
 </TabItem>
@@ -319,7 +319,7 @@ config = {
   'fullPage' => true,
   'pageCount' => 15  # Minimum 1, Maximum 20
 }
-driver.execute("smartui.takeScreenshot", config)
+driver.execute_script("smartui.takeScreenshot", config)
 ```
 
 </TabItem>
@@ -331,7 +331,7 @@ var config = new Dictionary<string, object> {
   {"fullPage", true},
   {"pageCount", 15}  // Minimum 1, Maximum 20
 };
-driver.Execute("smartui.takeScreenshot", config);
+driver.ExecuteScript("smartui.takeScreenshot", config);
 ```
 
 </TabItem>
@@ -339,7 +339,9 @@ driver.Execute("smartui.takeScreenshot", config);
 
 **Configuration:**
 
-Set your Project Token as an environment variable before running tests:
+Hooks read the project from the `smartUI.project` capability and need `visual: true`. See [Appium Hooks](/support/docs/smartui-appium-hooks/#step-5-configure-your-test-with-appium-desired-capabilities). With `selenium-webdriver`, call `driver.executeScript(...)` instead of `driver.execute(...)`.
+
+The Java SDK reads the project token instead. If you use it, set the token as an environment variable before running tests:
 
 <VerifiedTag value="Verified" />
 

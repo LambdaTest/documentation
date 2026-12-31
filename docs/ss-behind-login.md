@@ -81,6 +81,9 @@ import CookieTrackingLogin from '@site/src/component/CookieTracking';
 
 # Taking Screenshots of Pages Behind Login
 ***
+
+> [Automated screenshot testing](/support/docs/automated-screenshot-testing/), which this page builds on, is **deprecated** and no longer supported. To capture a URL across browsers and viewports, use a [Web Scanner](/support/docs/web-scanner-getting-started/) Visual UI scan instead.
+
 <BrandName /> offers Screenshot testing, a feature to automatically capture bulk, full-paged screenshots of any URL over different browsers. You can perform [cross browser compatibility testing](https://www.testmuai.com/feature/) on both mobile and desktop browsers at the same time. Also, you can capture up to 25 screenshots in a single test session.
 
 <div className="ytframe"> 

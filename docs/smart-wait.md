@@ -79,7 +79,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "How to Use SmartWait Functionality",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "LT:Options {\n...\n\"smartWait\": 10 // It accepts integer values as second\n\"smartWaitRetryDelay\": 1\n...\n}"
+        "text": "\"LT:Options\": {\n  // other capabilities\n  \"smartWait\": 10, // It accepts integer values, in seconds\n  \"smartWaitRetryDelay\": 1\n}"
       }
     ],
     "dateModified": "2026-09-27T00:00:00+05:30"
@@ -115,16 +115,15 @@ Follow the below steps to configure SmartWait for your tests. SmartWait is set t
 <VerifiedTag value="Verified" />
 
 ```javascript
-LT:Options {
-...
-"smartWait": 10 // It accepts integer values as second
-"smartWaitRetryDelay": 1
-...
+"LT:Options": {
+  // other capabilities
+  "smartWait": 10, // It accepts integer values, in seconds
+  "smartWaitRetryDelay": 1
 }
 ```
 
 :::info
-- Min value of `smartWait` is 5 seconds and max is 120 seconds, default being 1 seconds.
+- Min value of `smartWait` is 5 seconds and max is 120 seconds.
 - The capability `smartWaitRetryDelay` to define the time interval of retries. If not provided, default interval of 1 second is considered.
 - Min value of `smartWaitRetryDelay` is 1 second and max is 4 seconds, default being 1 second.
 :::

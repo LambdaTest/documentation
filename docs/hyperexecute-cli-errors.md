@@ -83,9 +83,9 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 
 # How to Debug your CLI Errors
 
-This document will help you debug your failed job if you are facing any CLI issues. 
+If the HyperExecute CLI stops before the job starts, look for your error here: a symbolic link problem, a failed snooper, wrong credentials or a blocked network. If the CLI printed a code such as `ERR::HTTP::RESP`, go to [Error Codes](#error-codes).
 
-If the CLI printed an error code such as `ERR::HTTP::RESP`, look it up in [Error Codes](#error-codes) below.
+
 
 :::tip
 If you are encountering any error which is properly not detailed, it is recommend to use [**`verbose`**](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/#--verbose) mode in HyperExecute CLI command.

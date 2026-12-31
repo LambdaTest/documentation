@@ -78,7 +78,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 
 # How to Get my Username and Access key
 
-This page explains where you can find your LT Username and Access Key. 
+To find your username and access key, open the profile menu, choose **Account Settings**, then **Password & Security**. You need both to start a job with the HyperExecute CLI.
 
 :::info On-premise deployments
 On-prem, click **Credentials** in the left sidebar of your organization's own HyperExecute dashboard and copy **Username** and **Access Key**. Use these keys, not the ones from the public cloud. See [Copy your username and access key](/support/docs/hyperexecute-on-premise-user-guide/#copy-your-username-and-access-key).

@@ -95,7 +95,7 @@ import { BRAND_URL } from '@site/src/component/BrandName';
         "name": "2. Using SmartUI SDK (smartUISnapshot command)",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Java",
-        "text": "    // Set options to focus only on layout structure\n    Map<String, Object> options = new HashMap<>();\n    options.put(\"ignoreType\", Arrays.asList(\"layout\"));\n\n    // Take a screenshot with layout comparison enabled\n    smartuiSnapshot(driver, \"ScreenshotName\", options);"
+        "text": "    // Set options to focus only on layout structure\n    Map<String, Object> options = new HashMap<>();\n    options.put(\"ignoreType\", Arrays.asList(\"layout\"));\n\n    // Take a screenshot with layout comparison enabled\n    SmartUISnapshot.smartuiSnapshot(driver, \"ScreenshotName\", options);"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -109,21 +109,21 @@ import { BRAND_URL } from '@site/src/component/BrandName';
         "name": "Take a screenshot with layout comparison enabled",
         "codeSampleType": "code snippet",
         "programmingLanguage": "C#",
-        "text": "    // Set options to focus only on layout structure\n    var options = new Dictionary<string, object>\n    {\n        { \"ignoreType\", new List<string> { \"layout\" } }\n    };\n\n    // Take a screenshot with layout comparison enabled\n    await SmartUI.Snapshot(driver, \"ScreenshotName\", options);"
+        "text": "    // Set options to focus only on layout structure\n    var options = new Dictionary<string, object>\n    {\n        { \"ignoreType\", new List<string> { \"layout\" } }\n    };\n\n    // Take a screenshot with layout comparison enabled\n    await SmartUISnapshot.CaptureSnapshot(driver, \"ScreenshotName\", options);"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Take a screenshot with layout comparison enabled",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Ruby",
-        "text": "    # Set options to focus only on layout structure\n    options = {\n      ignoreType: [\"layout\"]\n    }\n\n    # Take a screenshot with layout comparison enabled\n    smartui_snapshot(driver, \"ScreenshotName\", options)"
+        "text": "    # Set options to focus only on layout structure\n    options = {\n      ignoreType: [\"layout\"]\n    }\n\n    # Take a screenshot with layout comparison enabled\n    Lambdatest::Selenium::Driver.smartui_snapshot(driver, \"ScreenshotName\", options)"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Here's a complete example showing how to implement layout comparison in a test",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "describe('Layout Structure Test', () => {\n  it('should verify layout structure while ignoring content and style changes', async () => {\n    // Navigate to the page\n    await driver.get('https://example.com');\n\n    // Wait for layout to stabilize (important for dynamic content)\n    await driver.wait(until.elementLocated(By.cssSelector('.main-content')), 5000);\n\n    // Configure options to focus only on layout structure\n    let options = {\n      ignoreType: [\"layout\"]\n    };\n\n    // Take screenshot with layout comparison\n    await smartuiSnapshot(driver, \"HomePageLayout\", options);\n  });\n});"
+        "text": "describe('Layout Structure Test', () => {\n  it('should verify layout structure while ignoring content and style changes', async () => {\n    // Navigate to the page\n    await driver.get('https://example.com');\n\n    // Wait for layout to stabilize (important for dynamic content)\n    await driver.wait(until.elementLocated(By.css('.main-content')), 5000);\n\n    // Configure options to focus only on layout structure\n    let options = {\n      ignoreType: [\"layout\"]\n    };\n\n    // Take screenshot with layout comparison\n    await smartuiSnapshot(driver, \"HomePageLayout\", options);\n  });\n});"
       }
     ],
     "dateModified": "2026-09-09T19:10:37+05:30"
@@ -182,8 +182,7 @@ Before using the Layout Comparison feature, ensure you meet the following requir
 
 - **For SmartUI SDK (smartui exec):** SmartUI CLI version `4.1.8` or above is installed.
 
-> [!WARNING]
-> The baseline images **must** be generated with the layout strategy enabled. Only then will the comparison work correctly. If you try to compare new images (with layout enabled) against old baseline images (without layout enabled), the layout comparison will fail or behave unexpectedly.
+> **Warning:** The baseline images **must** be generated with the layout strategy enabled. Only then will the comparison work correctly. If you try to compare new images (with layout enabled) against old baseline images (without layout enabled), the layout comparison will fail or behave unexpectedly.
 
 ## How to Use Layout Comparison with SmartUI
 
@@ -221,7 +220,7 @@ If you are using the SmartUI SDK (`smartui exec`), you need to set the `ignoreTy
     options.put("ignoreType", Arrays.asList("layout"));
 
     // Take a screenshot with layout comparison enabled
-    smartuiSnapshot(driver, "ScreenshotName", options);
+    SmartUISnapshot.smartuiSnapshot(driver, "ScreenshotName", options);
     ```
   </TabItem>
   <TabItem value='python' label='Python'>
@@ -244,7 +243,7 @@ If you are using the SmartUI SDK (`smartui exec`), you need to set the `ignoreTy
     };
 
     // Take a screenshot with layout comparison enabled
-    await SmartUI.Snapshot(driver, "ScreenshotName", options);
+    await SmartUISnapshot.CaptureSnapshot(driver, "ScreenshotName", options);
     ```
   </TabItem>
   <TabItem value='ruby' label='Ruby'>
@@ -255,7 +254,7 @@ If you are using the SmartUI SDK (`smartui exec`), you need to set the `ignoreTy
     }
 
     # Take a screenshot with layout comparison enabled
-    smartui_snapshot(driver, "ScreenshotName", options)
+    Lambdatest::Selenium::Driver.smartui_snapshot(driver, "ScreenshotName", options)
     ```
   </TabItem>
 </Tabs>
@@ -303,7 +302,7 @@ describe('Layout Structure Test', () => {
     await driver.get('https://example.com');
 
     // Wait for layout to stabilize (important for dynamic content)
-    await driver.wait(until.elementLocated(By.cssSelector('.main-content')), 5000);
+    await driver.wait(until.elementLocated(By.css('.main-content')), 5000);
 
     // Configure options to focus only on layout structure
     let options = {

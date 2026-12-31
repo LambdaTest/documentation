@@ -76,7 +76,7 @@ import { CookieTrackingSignup } from '@site/src/component/CookieTracking';
 />
 
 # testRigor Integration
-testRigor is a Generative AI-based codeless test automation tool that helps companies empower manual testers to create test automation through executable specifications in plain English. This innovative system enables your team to easily build and maintain tests, while its AI Native features significantly reduce the effort required for test maintenance.
+To run testRigor test suites on <BrandName /> browsers and devices, create the suite in testRigor, add your <BrandName /> username and access key in its settings, and start the run.
 
 <BrandName /> integration with testRigor enables you to perform desktop web, mobile web and native app testing across 50,000+ real devices and 10,000+ browser/device combinations.
 

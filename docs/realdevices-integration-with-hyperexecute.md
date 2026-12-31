@@ -84,7 +84,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 
 # Real Devices Integration with HyperExecute
 
-Till now you have executed your test scripts on the [Real Device Automation](/support/docs/appium-python-pytest/). This Document will not only explain to you about how to use Real Devices on HyperExecute but also the superpower you just unlocked with HyperExecute - Test Orchestration and Intelligence.
+You can run app tests on real devices through HyperExecute, from your own machine or from Jenkins. The sections below cover each one.
 
 HyperExecute is a smart test orchestration platform to run end-to-end tests at the fastest speed possible. HyperExecute lets you achieve an accelerated time to market by providing a test infrastructure that offers optimal speed, test orchestration, and detailed execution logs.
 
@@ -136,7 +136,7 @@ You can seamlessly trigger your favorite mobile app framework test scripts with 
     <a href="/support/docs/hyperexecute-maestro-testing/">
     <div className="support_inners">
       <h3>Maestro Testing</h3>
-      <p>Test your Android mobile applications on Maestro automation cloud.</p>
+      <p>Test your Android and iOS mobile applications on Maestro automation cloud.</p>
     </div>
   </a>
   <a href="/support/docs/hyperexecute-xcui-testing/">

@@ -93,7 +93,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Go to your current project repository and run the following command",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "git init --y"
+        "text": "git init"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -121,7 +121,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Code sample 5",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "npm run build-storybook                                           // Creates a Static Build Folder of StoryBook Stories\nsmartui storybook ./storybook-static --config .smartui.json       // Captures all the stories added in the static build folder"
+        "text": "npm run build-storybook    # creates a static build folder of your stories\nsmartui storybook ./storybook-static --config .smartui.json    # Captures all the stories added in the static build folder"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -135,7 +135,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Ability to set the Baseline Branch",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "set BASELINE_BRANCH=\"Required baseline branch\""
+        "text": "set BASELINE_BRANCH=Required baseline branch"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -149,14 +149,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "And, if you have created a project and set your Baseline branch name to master then executed the following commands",
         "codeSampleType": "code snippet",
         "programmingLanguage": "PowerShell",
-        "text": "// Your current branch name\n$ git branch\n* <Your Current Active branch>\n  <--Other branches-->\n\n// Adds a new commit to your current active branch\n$ git commit -m \"Your commit message\"\n\n// Executing the SmartUI SDK/Static CLI/Storybook tests\n$ npx smartui --config .smartui.json exec -- <Execution command>"
+        "text": "# Your current branch name\n$ git branch\n* <Your Current Active branch>\n  <--Other branches-->\n\n# Adds a new commit to your current active branch\n$ git commit -am \"Your commit message\"\n\n# Executing the SmartUI SDK/Static CLI/Storybook tests\n$ npx smartui --config .smartui.json exec -- <Execution command>"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Here is an example of the above workflow",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "$ git branch\n* master\n\n$ git commit -m \"Second Build Changes\"\n\n$ npx smartui --config .smartui.json exec -- <Execution command>"
+        "text": "$ git branch\n* master\n\n$ git commit -am \"Second Build Changes\"\n\n$ npx smartui --config .smartui.json exec -- <Execution command>"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -170,7 +170,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Code sample 12",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "set CURRENT_BRANCH=\"Required branch\""
+        "text": "set CURRENT_BRANCH=Required branch"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -184,14 +184,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Here is an example of the above workflow",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "// Step 1 - Commit changes to Git\n$ git commit -am \"Changes in login Flow\"\n(git) Changes added to your branch\n\n// Step 2 - Execute SmartUI CLI to trigger Build in the SmartUI project\n$ npx smartui --config .smartui.json exec -- <Execution command>"
+        "text": "# Step 1 - Commit changes to Git\n$ git commit -am \"Changes in login Flow\"\n(git) Changes added to your branch\n\n# Step 2 - Execute SmartUI CLI to trigger Build in the SmartUI project\n$ npx smartui --config .smartui.json exec -- <Execution command>"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Here is an example of the above workflow",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "// Baseline Branch\n$ git branch\n* master\n\n// Non-Baseline branch\n$ git checkout -b develop\n* develop\n  master\n\n// Executing SmartUI Build with Non-Baseline Git branch\n$ npx smartui --config .smartui.json exec -- <Execution command>"
+        "text": "# Baseline Branch\n$ git branch\n* master\n\n# Non-Baseline branch\n$ git checkout -b develop\n* develop\n  master\n\n# Executing SmartUI Build with Non-Baseline Git branch\n$ npx smartui --config .smartui.json exec -- <Execution command>"
       }
     ],
     "dateModified": "2026-09-09T19:10:37+05:30"
@@ -233,7 +233,8 @@ This is the guide to understand our Git Branching with SmartUI projects which ca
 
 - You have an account with [TestMu AI](https://www.testmuai.com/login/).
 - You must have an active [subscription](https://www.testmuai.com/pricing/) plan with valid screenshots limit.
-- You must have created an Project on the SmartUI web app.
+- You must have created a project on the SmartUI web app.
+- The CLI for your project type: `npm install -g @lambdatest/smartui-cli` for SDK and static URL projects, or `npm install -g @lambdatest/smartui-storybook` for Storybook. Both install a command named `smartui`, so use one of them on a machine.
 
 :::caution Warning
 This feature is supported for tests ran through <b>CLI</b> project type ([SDK](/support/docs/smartui-selenium-java-sdk/), [Static CLI](/support/docs/smartui-cli/), [Storybook](/support/docs/smart-ui-storybook/)) projects on the SmartUI platform. Please contact support@testmuai.com for further information or requests.
@@ -271,7 +272,7 @@ The following are the steps to execute your SmartUI CLI with Git commits on CLI 
 <VerifiedTag value="Verified" />
 
 ```bash
-git init --y
+git init
 ```
 
 :::tip
@@ -283,6 +284,7 @@ You can ignore the above step if you already have a repository with `Git` initia
 <VerifiedTag value="Verified" />
 
 ```bash
+git add .
 git commit -m "Your commit message"
 ```
 
@@ -310,8 +312,8 @@ npx smartui --config .smartui.json exec -- <Your execution command>
 <TabItem value='static-build-or-ci' label='For Static Storybook Build'>
 
 ```bash
-npm run build-storybook                                           // Creates a Static Build Folder of StoryBook Stories
-smartui storybook ./storybook-static --config .smartui.json       // Captures all the stories added in the static build folder
+npm run build-storybook    # creates a static build folder of your stories
+smartui storybook ./storybook-static --config .smartui.json    # Captures all the stories added in the static build folder
 ```
 
 </TabItem>
@@ -346,7 +348,7 @@ export BASELINE_BRANCH="Required baseline branch"
 <TabItem value='Windows' label='Windows - CMD'>
 
 ```bash
-set BASELINE_BRANCH="Required baseline branch"
+set BASELINE_BRANCH=Required baseline branch
 ```
 
 </TabItem>
@@ -391,15 +393,15 @@ And, if you have created a project and set your **Baseline** branch name to `mas
 <VerifiedTag value="Verified" />
 
 ```powershell
-// Your current branch name
+# Your current branch name
 $ git branch
 * <Your Current Active branch>
   <--Other branches-->
 
-// Adds a new commit to your current active branch
-$ git commit -m "Your commit message"
+# Adds a new commit to your current active branch
+$ git commit -am "Your commit message"
 
-// Executing the SmartUI SDK/Static CLI/Storybook tests
+# Executing the SmartUI SDK/Static CLI/Storybook tests
 $ npx smartui --config .smartui.json exec -- <Execution command>
 ```
 
@@ -415,7 +417,7 @@ Here is an example of the above workflow:
 $ git branch
 * master
 
-$ git commit -m "Second Build Changes"
+$ git commit -am "Second Build Changes"
 
 $ npx smartui --config .smartui.json exec -- <Execution command>
 ```
@@ -437,7 +439,7 @@ export CURRENT_BRANCH="Required branch"
 <TabItem value="Windows-1" label='Windows - CMD'>
 
 ```bash
-set CURRENT_BRANCH="Required branch"
+set CURRENT_BRANCH=Required branch
 ```
 
 </TabItem>
@@ -487,11 +489,11 @@ Here is an example of the above workflow:
 <VerifiedTag value="Verified" />
 
 ```bash
-// Step 1 - Commit changes to Git
+# Step 1 - Commit changes to Git
 $ git commit -am "Changes in login Flow"
 (git) Changes added to your branch
 
-// Step 2 - Execute SmartUI CLI to trigger Build in the SmartUI project
+# Step 2 - Execute SmartUI CLI to trigger Build in the SmartUI project
 $ npx smartui --config .smartui.json exec -- <Execution command>
 ```
 
@@ -508,16 +510,16 @@ Here is an example of the above workflow:
 <VerifiedTag value="Verified" />
 
 ```bash
-// Baseline Branch
+# Baseline Branch
 $ git branch
 * master
 
-// Non-Baseline branch
+# Non-Baseline branch
 $ git checkout -b develop
 * develop
   master
 
-// Executing SmartUI Build with Non-Baseline Git branch
+# Executing SmartUI Build with Non-Baseline Git branch
 $ npx smartui --config .smartui.json exec -- <Execution command>
 ```
 

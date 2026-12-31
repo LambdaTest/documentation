@@ -137,7 +137,7 @@ HyperExecute provides you with the tools that you need to run your tests at the 
   <a href="/support/docs/hyperexecute-auto-healing/">
   <div className="support_inners">
     <h2>Auto Healing</h2>
-    <p>Auto Healing Feature allows you to automatically rеcovеr from cеrtain typеs of failurеs during thе еxеcution of your tеst scripts.</p>
+    <p>Auto Healing Feature allows you to automatically recover from certain types of failures during the execution of your test scripts.</p>
   </div>
   </a>
 

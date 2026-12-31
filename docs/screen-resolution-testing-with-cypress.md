@@ -122,11 +122,9 @@ Cypress provides website testing on different resolutions using
 ## Test on Viewports
 ---
 
-When you define a viewport, Cypress automatically uses the browser's scaling capabilities to customize the size of the web application. Therefore, on defining a large viewport, Cypress will scale down the web application. If you specify a small viewport, Cypress will upscale it.
+When you define a viewport, Cypress automatically uses the browser's scaling capabilities to customize the size of the web application. Therefore, on defining a large viewport, Cypress will scale down the web application. A viewport that fits on the screen is shown at its real size.
 
-To set the viewport's width and height globally, you need to define `viewportWidth` and `viewportHeight` in the Cypress configuration file.
-
-**Syntax**
+To set the viewport's width and height globally, you need to define `viewportWidth` and `viewportHeight` in the Cypress configuration file. To set it inside one test, call `cy.viewport()`:
 
 <VerifiedTag value="Verified" />
 
@@ -150,7 +148,7 @@ To test your web applications in full screen mode, use the following event to ch
 before:browser:launch
 ```
 
-For **Cypress v9 and below**, use the following script in the `plugin/index.js` file.
+For **Cypress v9 and below**, use the following script in the `plugins/index.js` file.
 
 <VerifiedTag value="Verified" />
 

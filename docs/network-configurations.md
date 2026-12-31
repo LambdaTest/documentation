@@ -102,7 +102,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 2,
           "name": "Step 2: Add Desired Capabilities",
-          "text": "{`desired_caps = { \"deviceName\": \"Galaxy S20\", \"platformName\": \"Android\", \"platformVersion\": \"15\", \"isRealMobile\": True, \"app\": \"YOURAPPID\", \"build\": \"Sample Build\", \"name\": \"Sample Test\", \"network\": True, #highlight-next-line \"networkLogsOptions\": { \"captureContent\": False, \"excludeHosts\": [\"lambdatest\"], \"includeHosts\": [\"youtube\", \"facebook\"] }, }`} {`desired_caps = { \"deviceName\": \"iPhone 16\", \"platformName\": \"ios\", \"platformVersion\": \"18\", \"isRealMobile\": True, \"app\": \"YOURAPPID\", \"build\": \"Sample Build\", \"name\": \"Sample Test\", \"network\": True, #highlight-next-line \"networkLogsOptions\": { \"captureContent\": False, \"excludeHosts\": [\"lambdatest\"], \"includeHosts\": [\"youtube\", \"facebook\"] }, }`}",
+          "text": "{`desired_caps = { \"deviceName\": \"Galaxy S24\", \"platformName\": \"Android\", \"platformVersion\": \"15\", \"isRealMobile\": True, \"app\": \"YOURAPPID\", \"build\": \"Sample Build\", \"name\": \"Sample Test\", \"network\": True, #highlight-next-line \"networkLogsOptions\": { \"captureContent\": False, \"includeHosts\": [\"youtube\", \"facebook\"] }, }`} {`desired_caps = { \"deviceName\": \"iPhone 16\", \"platformName\": \"ios\", \"platformVersion\": \"18\", \"isRealMobile\": True, \"app\": \"YOURAPPID\", \"build\": \"Sample Build\", \"name\": \"Sample Test\", \"network\": True, #highlight-next-line \"networkLogsOptions\": { \"captureContent\": False, \"includeHosts\": [\"youtube\", \"facebook\"] }, }`}",
           "url": "https://www.testmuai.com/support/docs/network-configurations/#step-2-add-desired-capabilities"
         },
         {
@@ -149,7 +149,7 @@ To unlock this feature, purchase or upgrade to the required [plan](https://www.t
 
 | Capability                  | Type                   | Default | Description                                                  |
 |-----------------------------|------------------------|---------|--------------------------------------------------------------|
-| **network**                 | Boolean                | true   | Enables network logs for the session.                        |
+| **network**                 | Boolean                | false  | Enables network logs for the session.                        |
 
 ---
 
@@ -164,7 +164,7 @@ To enable the following you would need to pass them under `networkLogsOptions` C
 
 
 :::info
-- `networkLogsExcludeHosts` and `networkLogsIncludeHosts` are mutually exclusive. If both are set, **IncludeHosts** takes precedence.
+- `excludeHosts` and `includeHosts` are mutually exclusive. If both are set, **IncludeHosts** takes precedence.
 :::
 
 ---
@@ -172,7 +172,7 @@ To enable the following you would need to pass them under `networkLogsOptions` C
 
 Some mobile apps add an extra layer of security by using **certificate pinning**, a process where the app is hard-coded to trust only a specific certificate or public key for certain hosts. This means that whenever the app communicates with those hosts, it **verifies the server’s certificate** against its pinned copy before allowing the connection.
 
-When you enable **network logging** on <BrandName />, traffic passes through a **secure proxy** so requests and responses can be captured. For **certificate-pinned hosts**, this interception may cause the connection to fail because the certificate no longer matches exactly. To avoid such issues, you can exclude pinned hosts from being proxied by adding them to the `networkLogsExcludeHosts` capability. This ensures your tests run smoothly without breaking **secure connections**.
+When you enable **network logging** on <BrandName />, traffic passes through a **secure proxy** so requests and responses can be captured. For **certificate-pinned hosts**, this interception may cause the connection to fail because the certificate no longer matches exactly. To avoid such issues, you can exclude pinned hosts from being proxied by adding them to the `excludeHosts` capability. This ensures your tests run smoothly without breaking **secure connections**.
 
 ---
 ## Network Configurations in Automation Test
@@ -193,9 +193,9 @@ Before enabling network configurations, ensure your app is uploaded to <BrandNam
   <TabItem value="android" label="Android" default>
     <VerifiedTag value="Verified" />
 
-    <CodeBlock className="language-java">
+    <CodeBlock className="language-python">
 {`desired_caps = {
-    "deviceName": "Galaxy S20",
+    "deviceName": "Galaxy S24",
     "platformName": "Android",
     "platformVersion": "15",
     "isRealMobile": True,
@@ -206,7 +206,7 @@ Before enabling network configurations, ensure your app is uploaded to <BrandNam
     #highlight-next-line
     "networkLogsOptions": {
         "captureContent": False,
-        "excludeHosts": ["lambdatest"],
+
         "includeHosts": ["youtube", "facebook"]
     },
 }`}
@@ -216,7 +216,7 @@ Before enabling network configurations, ensure your app is uploaded to <BrandNam
   <TabItem value="ios" label="iOS">
     <VerifiedTag value="Verified" />
 
-    <CodeBlock className="language-java">
+    <CodeBlock className="language-python">
 {`desired_caps = {
     "deviceName": "iPhone 16",
     "platformName": "ios",
@@ -229,7 +229,7 @@ Before enabling network configurations, ensure your app is uploaded to <BrandNam
     #highlight-next-line
     "networkLogsOptions": {
         "captureContent": False,
-        "excludeHosts": ["lambdatest"],
+
         "includeHosts": ["youtube", "facebook"]
     },
 }`}
@@ -249,8 +249,8 @@ Execute your test script using your preferred automation framework with the abov
 ## Best Practices
 
 - **Exclude analytics/tracking domains** to reduce log noise.
-- For **certificate-pinned apps**, always add pinned hosts to `networkLogsExcludeHosts`.
-- Use **networkLogsIncludeHosts** for focused debugging when investigating specific endpoints.
+- For **certificate-pinned apps**, always add pinned hosts to `excludeHosts`.
+- Use **includeHosts** for focused debugging when investigating specific endpoints.
 - Keep `captureContent: false` if you only need headers for performance gains.
 
 ---
