@@ -79,7 +79,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 # Getting Started With TestMu AI Browser Cloud
 ***
 
-Browser Cloud gives your AI agents and scripts Chrome browsers that run in the cloud. Drive them with Puppeteer, Playwright or Selenium for scraping, end-to-end tests and other browser tasks, and you do not have to host the browsers yourself.
+Browser Cloud gives your AI agents and scripts Chrome browsers that run in the cloud. Drive them with Puppeteer, Playwright or Selenium for end-to-end tests and other browser tasks, and you do not have to host the browsers yourself.
 
 Find all the guides, resources, and examples you need to build on <BrandName /> Browser Cloud.
 
