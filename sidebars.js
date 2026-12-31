@@ -3555,7 +3555,6 @@ module.exports = {
           "smartui-guided-walkthrough",
           "smartui-cli-env-variables",
           "smartui-approval-workflow-guide",
-          "lost-pixel-to-smartui-migration-guide",
         ],
       },
       {
