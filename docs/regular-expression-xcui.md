@@ -78,14 +78,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Code sample 1",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Java",
-        "text": "\"device\" : [\"Pixel 6 Pro-12\"]"
+        "text": "\"device\" : [\"iPhone 13-15\"]"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Code sample 2",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Java",
-        "text": "\"device\" : [\"Pixel.*-12\"]"
+        "text": "\"device\" : [\"iPhone.*-15\"]"
       }
     ],
     "dateModified": "2026-09-09T19:10:37+05:30"
@@ -105,7 +105,7 @@ Usual way to pass the `deviceName` and `platformVersion` looks like this: <br/>
 <VerifiedTag value="Verified" />
 
 ```java
-"device" : ["Pixel 6 Pro-12"]
+"device" : ["iPhone 13-15"]
 ```
 
 Passing `deviceName` using REGEX:<br/>
@@ -113,13 +113,13 @@ Passing `deviceName` using REGEX:<br/>
 <VerifiedTag value="Verified" />
 
 ```java
-"device" : ["Pixel.*-12"]
+"device" : ["iPhone.*-15"]
 ```
 
 :::tip Right way to pass REGEX:
 
-``Pixel.*-12`` <br/>
-``Pixel.*``
+``iPhone.*-15`` <br/>
+``iPhone.*``
 
 :::
 

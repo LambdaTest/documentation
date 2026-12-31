@@ -92,11 +92,11 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 # Katalon Integration With <BrandName />
 ---
 
-[Katalon Studio](https://www.katalon.com) is an automation tool for web, API, mobile, and desktop applications testing. Katalon Studio offers a flexible automation platform that fits teams and projects of any size, for any purpose. It supports users from creating tests, execution, reports to seamless integration with the CI/CD ecosystem.
+To run Katalon Studio web tests on <BrandName /> browsers, copy your username and access key, generate the capabilities, and add both under **Remote** settings in Katalon.
 
 Katalon Studio offers cross-platform testing, from Windows, macOS, and Linux for web automation, to Android and iOS for mobile automation. It also comes with a built-in intuitive interface for codeless automation testing and validating the UI elements of your web application.
 
-This integration between <BrandName /> and Katalon Studio enables you to automate the cross browser testing process through the Selenium Grid of more than 2,000 browsers.
+This integration between <BrandName /> and Katalon Studio enables you to automate the cross browser testing process through the Selenium Grid of 3,000+ browsers.
 
 <div className="ytframe"> 
 <div className="youtube" data-embed="8rGM6H8uZZ0">

@@ -190,7 +190,7 @@ When migrating your Selenium 4 tests from Sauce Labs to <BrandName />, the follo
 
 <TabItem value="ios" label="Sauce Labs Selenium Grid Credentials" default>
 
-```js
+```java
 public static final String user_name = "SauceLabs_UserName";
 public static final String access_key = "SauceLabs_AccessKey";
 ```
@@ -254,7 +254,7 @@ For the migration, we have considered Java-based Selenium automation tests. Show
 
 <TabItem value="ios" label="Sauce Labs Capabilities" default>
 
-```js
+```java
 SafariOptions browserOptions = new SafariOptions();
 browserOptions.setPlatformName("macOS 15");
 browserOptions.setBrowserVersion("latest");
@@ -271,7 +271,7 @@ browserOptions.setCapability("sauce:options", sauceOptions);
 
 <TabItem value="android" label="TestMu AI Capabilities" default>
 
-```js
+```java
 SafariOptions browserOptions = new SafariOptions();
 browserOptions.setPlatformName("MacOS Tahoe");
 browserOptions.setBrowserVersion("26");
@@ -311,7 +311,7 @@ For the migration, we have considered Java-based Selenium automation tests. Show
 
 <TabItem value="ios" label="Sauce Labs Capabilities" default>
 
-```js
+```java
 SafariOptions browserOptions = new SafariOptions();
 browserOptions.setCapability("platformName", "macOS 15");
 browserOptions.setCapability("browserVersion", "latest");
@@ -328,7 +328,7 @@ browserOptions.setCapability("sauce:options", sauceOptions);
 
 <TabItem value="android" label="TestMu AI Capabilities" default>
 
-```js
+```java
 DesiredCapabilities capabilities = new DesiredCapabilities();
 capabilities.setCapability("browserName", "Safari");
 capabilities.setCapability("browserVersion", "26");

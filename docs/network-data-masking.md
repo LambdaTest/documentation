@@ -158,9 +158,13 @@ Set the `network.mask` capability to `true` to enable network data masking.
 ```java
 // Java code for configuring Network Masking in tests on LambdaTest
 DesiredCapabilities capabilities = new DesiredCapabilities();
-capabilities.setCapability("network.mask", "true");
+HashMap<String, Object> ltOptions = new HashMap<String, Object>();
+ltOptions.put("network.mask", true);
+capabilities.setCapability("LT:Options", ltOptions);
 // Add other capabilities as needed
 ```
+
+With Selenium 4.9 or later, put `network.mask` in an `LT:Options` map. The Java client rejects such names at the top level.
 
 ### Alternative Language Examples
 
@@ -170,7 +174,7 @@ capabilities.setCapability("network.mask", "true");
 
 ```python
 capabilities = {
-    "network.mask": "true"
+    "LT:Options": {"network.mask": True}
     # Add other capabilities as needed
 }
 ```
@@ -181,7 +185,7 @@ capabilities = {
 
 ```javascript
 const capabilities = {
-    "network.mask": "true"
+    "LT:Options": { "network.mask": true }
     // Add other capabilities as needed
 };
 ```

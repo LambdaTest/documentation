@@ -291,7 +291,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Code sample 30",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "set PROJECT_TOKEN=\"123456#token\"\nset LT_USERNAME=\"username\"\nset LT_ACCESS_KEY=\"access_key\"\nset HTTP_PROXY=\"http://proxy:8080\"\nset LT_SDK_DEBUG=true"
+        "text": "set PROJECT_TOKEN=123456#token\nset LT_USERNAME=username\nset LT_ACCESS_KEY=access_key\nset HTTP_PROXY=http://proxy:8080\nset LT_SDK_DEBUG=true"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -312,7 +312,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "6. Fetch results",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "# 1. Set project token\nexport PROJECT_TOKEN=\"123456#token\"\n\n# 2. Start server\nnpx smartui exec:start\n\n# 3. Set server address (for non-Selenium)\nexport SMARTUI_SERVER_ADDRESS='http://localhost:49152'\n\n# 4. Run tests\nnpm test\n\n# 5. Stop server\nnpx smartui exec:stop"
+        "text": "# 1. Set project token\nexport PROJECT_TOKEN=\"123456#token\"\n\n# 2. Start server (keeps running: use a second terminal for steps 3 to 5)\nnpx smartui exec:start\n\n# 3. Set server address (for non-Selenium)\nexport SMARTUI_SERVER_ADDRESS='http://localhost:49152'\n\n# 4. Run tests\nnpm test\n\n# 5. Stop server\nnpx smartui exec:stop"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -432,14 +432,14 @@ If you face any problems executing tests with SmartUI-CLI `versions >= v4.x.x`, 
 ```bash
 npm install -g @lambdatest/smartui-cli@latest
 ```
-**Current Version**: v4.1.43+
+**Version**: v4.1.94 is the latest on npm (December 2026)
 
 </TabItem>
 <TabItem value='storybook' label='Storybook CLI'>
 ```bash
 npm install -g @lambdatest/smartui-storybook@latest
 ```
-**Current Version**: v1.1.29+
+**Version**: v1.5.0 is the latest on npm (December 2026)
 
 </TabItem>
 </Tabs>
@@ -528,12 +528,12 @@ smartui exec [options] -- <command>
 | Option | Short | Description | Default |
 |--------|-------|-------------|---------|
 | `--port <number>` | `-P` | Port number for the server | `49152` |
-| `--fetch-results [filename]` | | Fetch results and save to JSON file | `results.json` |
+| `--fetch-results [filename]` | | Fetch results and save to JSON file | `<build-id>.json` |
 | `--buildName <string>` | | Custom build name for test run | Random |
 | `--scheduled <string>` | | Specify schedule ID | - |
 | `--userName <string>` | | <BrandName /> username (overrides env) | - |
 | `--accessKey <string>` | | <BrandName /> access key (overrides env) | - |
-| `--config <file>` | `-c` | Configuration file path | `.smartui.json` |
+| `--config <file>` | `-c` | Configuration file path | None. Without it, the CLI uses built-in settings and ignores your `.smartui.json` |
 
 **Examples:**
 ```bash
@@ -575,12 +575,12 @@ smartui capture [options] <file>
 |--------|-------|-------------|---------|
 | `--parallel [number]` | `-C` | Number of parallel instances per browser | Auto-calculated |
 | `--force` | `-F` | Forcefully apply parallel instances | `false` |
-| `--fetch-results [filename]` | | Fetch results and save to JSON | `results.json` |
+| `--fetch-results [filename]` | | Fetch results and save to JSON | `<build-id>.json` |
 | `--buildName <string>` | | Custom build name | Random |
 | `--scheduled <string>` | | Schedule ID | - |
 | `--userName <string>` | | <BrandName /> username | - |
 | `--accessKey <string>` | | <BrandName /> access key | - |
-| `--config <file>` | `-c` | Configuration file path | `.smartui.json` |
+| `--config <file>` | `-c` | Configuration file path | None. Without it, the CLI uses built-in settings and ignores your `.smartui.json` |
 
 **Examples:**
 ```bash
@@ -625,7 +625,7 @@ smartui upload [options] <directory>
 | `--files <extensions>` | `-F` | Comma-separated allowed extensions | All image types |
 | `--removeExtensions` | `-E` | Strip extensions from snapshot names | `false` |
 | `--ignoreDir <patterns>` | `-i` | Comma-separated directories to ignore | - |
-| `--fetch-results [filename]` | | Fetch results and save to JSON | `results.json` |
+| `--fetch-results [filename]` | | Fetch results and save to JSON | `<build-id>.json` |
 | `--buildName <string>` | | Custom build name | Random |
 | `--userName <string>` | | <BrandName /> username | - |
 | `--accessKey <string>` | | <BrandName /> access key | - |
@@ -671,7 +671,7 @@ smartui upload-pdf [options] <directory>
 
 | Option | Description | Default |
 |--------|-------------|---------|
-| `--fetch-results [filename]` | Fetch results and save to JSON | `results.json` |
+| `--fetch-results [filename]` | Fetch results and save to JSON | `<build-id>.json` |
 | `--buildName <string>` | Custom build name | Random |
 | `--markBaseline` | Mark this build as baseline | `false` |
 | `--pdfNames <string>` | Comma-separated list of PDF file names to upload | - |
@@ -706,7 +706,7 @@ smartui exec:start [options]
 | Option | Short | Description | Default |
 |--------|-------|-------------|---------|
 | `--port <number>` | `-P` | Port number for server | `49152` |
-| `--fetch-results [filename]` | | Fetch results and save to JSON | `results.json` |
+| `--fetch-results [filename]` | | Fetch results and save to JSON | `<build-id>.json` |
 | `--buildName <string>` | | Custom build name | Random |
 
 **Examples:**
@@ -722,7 +722,7 @@ smartui exec:start --buildName "Server-Build"
 ```
 **Usage Workflow:**
 
-1. Start server:
+1. Start the server. It keeps running in this terminal, so open a second terminal for the next steps:
    ```bash
    smartui exec:start
    ```
@@ -855,7 +855,7 @@ smartui upload-figma-web [options] <file>
 |--------|-------------|---------|
 | `--markBaseline` | Mark as baseline | `false` |
 | `--buildName <buildName>` | Build name | Random |
-| `--fetch-results [filename]` | Fetch results and save to JSON | `results.json` |
+| `--fetch-results [filename]` | Fetch results and save to JSON | `<build-id>.json` |
 
 </TabItem>
 
@@ -878,7 +878,7 @@ smartui upload-figma-app [options] <file>
 |--------|-------------|---------|
 | `--markBaseline` | Mark as baseline | `false` |
 | `--buildName <buildName>` | Build name | Random |
-| `--fetch-results [filename]` | Fetch results and save to JSON | `results.json` |
+| `--fetch-results [filename]` | Fetch results and save to JSON | `<build-id>.json` |
 
 </TabItem>
 </Tabs>
@@ -901,6 +901,7 @@ These options can be used with most commands:
 | `--baselineBranch <string>` | | Mark build baseline for branch |
 | `--baselineBuild <string>` | | Mark build baseline |
 | `--githubURL <string>` | | GitHub URL including commit ID |
+| `--gitURL <string>` | | Git URL including commit ID, for example a GitLab status URL |
 | `--help` | `-h` | Display help |
 
 ---
@@ -932,7 +933,7 @@ smartui storybook [options] <url|directory>
 | `--buildName <string>` | | Build name for pipeline | Random |
 | `--env <prod\|stage>` | | Runtime environment | `prod` |
 | `--fail-on [policy]` | | Exit with code `4` when the build breaks a policy: `none`, `unreviewed`, `changes` or `rejected`. No value means `unreviewed`. Also set by `SMARTUI_FAIL_ON` or `failOn` in the config. Version `1.3.0` or later. See [CI Gating and Exit Codes](/support/docs/smartui-storybook-ci-gating/) | `none` |
-| `--fetch-results [filename]` | | Write the build results to a JSON file. Version `1.3.0` or later | `results.json` |
+| `--fetch-results [filename]` | | Write the build results to a JSON file. Version `1.3.0` or later | `<build-id>.json` |
 | `--only-changed` | | Capture only the stories that changes since the baseline build can affect, and copy the others from the baseline build. Static builds made with `--stats-json` only. Also set by `onlyChanged` in the config. Version `1.4.0` or later. See [Capture Only Changed Stories](/support/docs/smartui-storybook-only-changed/) | `false` |
 
 **Examples:**
@@ -1095,10 +1096,10 @@ export LT_SDK_DEBUG=true
 </TabItem>
 <TabItem value='windows-cmd' label='Windows CMD'>
 ```bash
-set PROJECT_TOKEN="123456#token"
-set LT_USERNAME="username"
-set LT_ACCESS_KEY="access_key"
-set HTTP_PROXY="http://proxy:8080"
+set PROJECT_TOKEN=123456#token
+set LT_USERNAME=username
+set LT_ACCESS_KEY=access_key
+set HTTP_PROXY=http://proxy:8080
 set LT_SDK_DEBUG=true
 ```
 </TabItem>
@@ -1147,7 +1148,7 @@ npx smartui capture urls.json --fetch-results results.json
 # 1. Set project token
 export PROJECT_TOKEN="123456#token"
 
-# 2. Start server
+# 2. Start server (keeps running: use a second terminal for steps 3 to 5)
 npx smartui exec:start
 
 # 3. Set server address (for non-Selenium)

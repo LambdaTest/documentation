@@ -111,7 +111,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "The playwright-skill package includes",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "playwright-skill/\n\u251c\u2500\u2500 SKILL.md\n\u2514\u2500\u2500 reference/\n    \u251c\u2500\u2500 playbook.md\n    \u2514\u2500\u2500 advanced-patterns.md"
+        "text": "playwright-skill/\n├── SKILL.md\n├── reference/\n│   ├── api-mocking-visual.md\n│   ├── cloud-integration.md\n│   ├── csharp-patterns.md\n│   ├── debugging-flaky.md\n│   ├── java-patterns.md\n│   ├── mobile-testing.md\n│   ├── page-object-model.md\n│   ├── playbook.md\n│   └── python-patterns.md\n├── scripts/\n│   ├── scaffold-project.sh\n│   └── validate-config.py\n└── templates/\n    ├── lambdatest-setup.ts\n    └── playwright.config.ts"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -180,7 +180,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
     }
   ]) }}
 />
-This guide explains how to run your **Playwright** tests on **Real devices (Android and iOS)**  using HyperExecute:
+To run Playwright tests on real Android and iOS devices through HyperExecute, you need the CLI, a YAML file and a device name in your capabilities.
 
 ## Prerequisites
 Before running your tests, ensure you have:
@@ -317,9 +317,22 @@ The playwright-skill package includes:
 ```
 playwright-skill/
 ├── SKILL.md
-└── reference/
-    ├── playbook.md
-    └── advanced-patterns.md
+├── reference/
+│   ├── api-mocking-visual.md
+│   ├── cloud-integration.md
+│   ├── csharp-patterns.md
+│   ├── debugging-flaky.md
+│   ├── java-patterns.md
+│   ├── mobile-testing.md
+│   ├── page-object-model.md
+│   ├── playbook.md
+│   └── python-patterns.md
+├── scripts/
+│   ├── scaffold-project.sh
+│   └── validate-config.py
+└── templates/
+    ├── lambdatest-setup.ts
+    └── playwright.config.ts
 ```
 
 It provides structured guidance for:

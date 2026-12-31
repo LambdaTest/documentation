@@ -113,7 +113,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Code sample 5",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": " browser.getAxeResults()"
+        "text": "const results = await browser.getAxeResults();\nconsole.log(results.violations);"
       }
     ],
     "dateModified": "2026-12-14T12:00:00+05:30"
@@ -123,7 +123,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 # Deque axe Integration
 ***
 
-Deque's axe is a world-class digital accessibility toolkit that allows you to integrate functionality into your tests to scan content and generate an a11y score.
+Deque's axe is a world-class digital accessibility toolkit that allows you to integrate functionality into your tests to scan a page and list its accessibility issues.
 
 Learn how to automate your Web Accessibility tests with <BrandName /> and Deque using Webdriver IO framework.
 
@@ -188,7 +188,8 @@ before: function (capabilities, specs, browser) {
 <VerifiedTag value="Verified" />
 
 ```js
- browser.getAxeResults()
+const results = await browser.getAxeResults();
+console.log(results.violations);
 ```
 
 The call returns the axe-core results object (violations, passes, incomplete and inapplicable). To read it, see this [axe-core guide](https://www.testmuai.com/blog/axe-core/).

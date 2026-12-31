@@ -107,7 +107,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "The flutter-testing-skill package includes",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "flutter-testing-skill/\n\u251c\u2500\u2500 SKILL.md\n\u2514\u2500\u2500 reference/\n    \u251c\u2500\u2500 playbook.md\n    \u2514\u2500\u2500 advanced-patterns.md"
+        "text": "flutter-testing-skill/\n├── SKILL.md\n└── reference/\n    ├── playbook.md\n    └── advanced-patterns.md"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -134,7 +134,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 1,
           "name": "Step 1: Upload Your Test Suite",
-          "text": "Upload your iOS test suite (.zip file) to the TestMu AI servers using our REST API. You need to provide your Username and AccessKey in the format Username:AccessKey in the cURL command for authentication. Make sure to add the path of the appFile in the cURL request. Here is an example cURL request to upload your app using our REST API: Using App File: {`curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESS_KEY()}\" \\\\ --location --request POST 'https://manual-api.lambdatest.com/app/uploadFramework' \\ --form 'appFile=@\"/Users/macuser/Downloads/flutter-ios.zip\"' \\ --form 'type=\"flutter-ios\"' --form 'name=\"Sample App\"' --form 'custom_id=\"Sample\"'`} {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" --location --request POST \"https://manual-api.lambdatest.com/app/uploadFramework\" --form \"appFile=@\"C:/Users/winuser/Downloads/flutter-ios.zip\"\" --form \"type=\\\"flutter-ios\\\"\" --form \"name=\\\"Sample App\\\"\" --form \"customid=\\\"Sample\\\"\"} Response of above cURL will be a JSON object containing the App id of the format - `lt://APP123456789123456789123456789` and will be used in the last step.",
+          "text": "Upload your iOS test suite (.zip file) to the TestMu AI servers using our REST API. You need to provide your Username and AccessKey in the format Username:AccessKey in the cURL command for authentication. Make sure to add the path of the appFile in the cURL request. Here is an example cURL request to upload your app using our REST API: Using App File: {`curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESS_KEY()}\" \\\\ --location --request POST 'https://manual-api.lambdatest.com/app/uploadFramework' \\\ --form 'appFile=@\"/Users/macuser/Downloads/flutter-ios.zip\"' \\ --form 'type=\"flutter-ios\"' --form 'name=\"Sample App\"' --form 'custom_id=\"Sample\"'`} {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" --location --request POST \"https://manual-api.lambdatest.com/app/uploadFramework\" --form \"appFile=@C:/Users/winuser/Downloads/flutter-ios.zip\" --form \"type=\\\"flutter-ios\\\"\" --form \"name=\\\"Sample App\\\"\" --form \"customid=\\\"Sample\\\"\"} Response of above cURL will be a JSON object containing the App id of the format - `lt://APP123456789123456789123456789` and will be used in the last step.",
           "url": "https://www.testmuai.com/support/docs/getting-started-with-flutter-dart-ios-automation/#step-1-upload-your-test-suite"
         },
         {
@@ -190,10 +190,10 @@ Upload your **iOS** test suite (.zip file) to the <BrandName /> servers using ou
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-bash">
   {`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" \\
---location --request POST 'https://manual-api.lambdatest.com/app/uploadFramework' \
+--location --request POST 'https://manual-api.lambdatest.com/app/uploadFramework' \\
 --form 'appFile=@"/Users/macuser/Downloads/flutter-ios.zip"' \
---form 'type="flutter-ios"'
---form 'name="Sample App"'
+--form 'type="flutter-ios"' \\
+--form 'name="Sample App"' \\
 --form 'custom_id="Sample"'`}
   </CodeBlock>
 </div>
@@ -206,7 +206,7 @@ Upload your **iOS** test suite (.zip file) to the <BrandName /> servers using ou
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-powershell">
-{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" --location --request POST "https://manual-api.lambdatest.com/app/uploadFramework" --form "appFile=@"C:/Users/winuser/Downloads/flutter-ios.zip"" --form "type=\"flutter-ios\"" --form "name=\"Sample App\"" --form "custom_id=\"Sample\""`}
+{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" --location --request POST "https://manual-api.lambdatest.com/app/uploadFramework" --form "appFile=@C:/Users/winuser/Downloads/flutter-ios.zip" --form "type=\"flutter-ios\"" --form "name=\"Sample App\"" --form "custom_id=\"Sample\""`}
   </CodeBlock>
 </div>
 

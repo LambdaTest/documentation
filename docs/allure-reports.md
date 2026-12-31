@@ -128,11 +128,11 @@ export const config = {
 - The `disableWebdriverStepsReporting` and `disableWebdriverScreenshotsReporting` parameters allow customization of reporting options.
 
 :::tip
-Alternatively this can also be done by creating an `allure.properties` file in the `src/test/resources` directory. 
+In a **Java** project (for example TestNG or JUnit), set the same folder in an `allure.properties` file in the `src/test/resources` directory:
 
 <VerifiedTag value="Verified" />
 
-```yaml title="allure.properties"
+```properties title="allure.properties"
 allure.results.directory=reports/allure-results
 ```
 :::
@@ -149,7 +149,7 @@ partialReports:
   frameworkName: allure
 ```
 
-> **NOTE:** The above example is only for the WDIO framework and the baseline concept remains the same across all the frameworks that the allure-results should be saved in a parent folder and that location of the parent folder is to be provided in the location parameters of reports in the HyperExecute YAML file. 
+> **NOTE:** The example in Step 1 is only for the WDIO framework. The concept remains the same across all the frameworks that the allure-results should be saved in a parent folder and that location of the parent folder is to be provided in the location parameters of reports in the HyperExecute YAML file. 
 
 :::info
 To enrich Allure reports with more specific details, we can use custom plugins. These plugins require configurations to function properly.

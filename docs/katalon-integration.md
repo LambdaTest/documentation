@@ -99,11 +99,11 @@ import TabItem from '@theme/TabItem';
 # Using Katalon Studio with Real Devices
 ---
 
-[Katalon Studio](https://katalon.com/) is an automation tool for web, API, mobile, and desktop application testing. Katalon Studio offers a flexible automation platform that fits teams and projects of any size, for any purpose. It supports users from creating tests, execution, and reports to seamless integration with the CI/CD ecosystem.
+To record and spy on a mobile app in Katalon Studio with a <BrandName /> real device, add your credentials to the project, upload the app, and put its app ID in the Katalon settings.
 
 Katalon Studio offers cross-platform testing, from Windows, macOS, and Linux for web automation, to Android and iOS for mobile automation. It also comes with a built-in intuitive interface for codeless automation testing and validating the UI elements of your web application.
 
-This integration between <BrandName /> and Katalon Studio enables you to automate the cross-browser testing process through the Selenium Grid of 50,000+ real devices.
+This integration between <BrandName /> and Katalon Studio enables you to automate mobile app tests on 50,000+ real devices.
 
 As a result, you’ll be able to expand your test coverage, analyze and extract insightful test reports, and enhance your team collaboration.
 
@@ -130,7 +130,7 @@ Before you can start performing App automation using Katalon Studio with <BrandN
 :::tip
 
 - If you do not have any **.apk** or **.ipa** file, you can run your sample tests on <BrandName /> by using our sample :link: [Android app](https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_android.apk) or sample :link: [iOS app](https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_ios.ipa).
-- Response of above cURL will be a **JSON** object containing the `APP_URL` of the format - ``lt://APP123456789123456789`` and will be used in the next steps.
+- After you upload an app with the cURL command further down this page, the response will be a **JSON** object containing the `APP_URL` of the format - ``lt://APP123456789123456789`` and will be used in the next steps.
 
 :::
 
@@ -215,7 +215,7 @@ Upload your **_iOS_** application (.ipa file) or **_android_** application (.apk
 
  <div className="lambdatest__codeblock">
 <CodeBlock className="language-bash">
-{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "appFile=@"/Users/macuser/Downloads/proverbial_android.apk"" `}
+{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "appFile=@/Users/macuser/Downloads/proverbial_android.apk" `}
 </CodeBlock>
 </div>
 
@@ -225,7 +225,7 @@ Upload your **_iOS_** application (.ipa file) or **_android_** application (.apk
 
 <div className="lambdatest__codeblock">
 <CodeBlock className="language-bash">
-{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "url=:https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_android.apk" -F "name=Proverbial_App" `}
+{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "url=https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_android.apk" -F "name=Proverbial_App" `}
 </CodeBlock>
 </div>
 
@@ -254,7 +254,7 @@ We can now begin to select the elements on the screen and Capture them using the
 ## Katalon Mobile Recorder with <BrandName />
 
 ### 1. Starting off with Katalon Mobile Recorder
-To start using Katalon Mobile Recorder with <BrandName />, just click on the Katalon Mobile Recorder the icon dropdown and select Remote Devices.
+To start using Katalon Mobile Recorder with <BrandName />, just click on the Katalon Mobile Recorder icon dropdown and select Remote Devices.
 
 <img loading="lazy" src={require('../assets/images/katalon-integration-realDevices/016.webp').default} alt="katalon integration"  className="doc_img" width="1365" height="652"/>
 
@@ -268,14 +268,14 @@ Now we can start interacting with the device and it will now start to Record all
 
 <img loading="lazy" src={require('../assets/images/katalon-integration-realDevices/018.webp').default} alt="katalon integration"  className="doc_img" width="1365" height="652"/>
 
-### 3. Save Recorded actions
+### 4. Save Recorded actions
 Here’s how it would look like once all the steps are recorded. Post this we can Save this Recorded Steps in the form of a Script and save it.
 
 <img loading="lazy" src={require('../assets/images/katalon-integration-realDevices/019.webp').default} alt="katalon integration"  className="doc_img" width="1365" height="652"/>
 
 You’ll now be prompted with where do you want to save this script, select the desired location and save it.
 
-### 4. Saved actions
+### 5. Saved actions
 Once saved, we can now see how it looks like!
 
 <img loading="lazy" src={require('../assets/images/katalon-integration-realDevices/020.webp').default} alt="katalon integration"  className="doc_img" width="1365" height="652"/>

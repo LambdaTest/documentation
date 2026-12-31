@@ -172,6 +172,7 @@ Select the product for which you want to create the widget. Available options in
 - **Real Time Testing**: Visualize real-time testing data
 - **Real Device Testing**: Analyze real device testing data
 - **Smart UI Testing**: Visualize Smart UI testing data
+- **Test Manager**: Visualize test run data
 
 ### Step 4: Select Data Source
 

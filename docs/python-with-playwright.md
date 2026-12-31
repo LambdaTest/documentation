@@ -95,14 +95,14 @@ import { CookieTrackingSignup } from '@site/src/component/CookieTracking';
         "name": "Install the Python dependencies",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "pip install -r requirements.txt"
+        "text": "pip install playwright"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Run the test with Python (playwright_sample.py)",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Python",
-        "text": "import json\nimport os\nimport urllib\nimport subprocess\n\nfrom playwright.sync_api import sync_playwright\n\ncapabilities = {\n    'browserName': 'Chrome',\n    'browserVersion': 'latest',\n    'LT:Options': {\n        'platform': 'Windows 10',\n        'build': 'Playwright Python Build',\n        'name': 'Playwright Python Test',\n        'user': os.getenv('LT_USERNAME'),\n        'accessKey': os.getenv('LT_ACCESS_KEY'),\n        'network': True,\n        'video': True,\n        'console': True,\n        'tunnel': False,\n        'tunnelName': '',\n        'geoLocation': '',\n    }\n}\n\n\ndef run(playwright):\n    playwrightVersion = str(subprocess.getoutput('playwright --version')).strip().split(\" \")[1]\n    capabilities['LT:Options']['playwrightClientVersion'] = playwrightVersion\n\n    lt_cdp_url = 'wss://cdp.lambdatest.com/playwright?capabilities=' + urllib.parse.quote(\n        json.dumps(capabilities))\n    browser = playwright.chromium.connect(lt_cdp_url)\n    page = browser.new_page()\n    try:\n        page.goto(\"https://www.bing.com/\")\n        page.fill(\"[aria-label='Enter your search term'] > input\", 'LambdaTest')\n        page.keyboard.press(\"Enter\")\n        page.wait_for_timeout(1000)\n        title = page.title()\n        if \"LambdaTest\" in title:\n            set_test_status(page, \"passed\", \"Title matched\")\n        else:\n            set_test_status(page, \"failed\", \"Title did not match\")\n    except Exception as err:\n        set_test_status(page, \"failed\", str(err))\n    browser.close()\n\n\nwith sync_playwright() as playwright:\n    run(playwright)"
+        "text": "import json\nimport os\nimport urllib\nimport subprocess\n\nfrom playwright.sync_api import sync_playwright\n\ncapabilities = {\n    'browserName': 'Chrome',  # Browsers allowed: `Chrome`, `MicrosoftEdge`, `pw-chromium`, `pw-firefox` and `pw-webkit`\n    'browserVersion': 'latest',\n    'LT:Options': {\n        'platform': 'Windows 10',\n        'build': 'Playwright Python Build',\n        'name': 'Playwright Test',\n        'user': os.getenv('LT_USERNAME'),\n        'accessKey': os.getenv('LT_ACCESS_KEY'),\n        'network': True,\n        'video': True,\n        'console': True,\n        'tunnel': False,  # Add tunnel configuration if testing locally hosted webpage\n        'tunnelName': '',  # Optional\n        'geoLocation': '', # country code can be fetched from https://www.lambdatest.com/capabilities-generator/\n    }\n}\n\n\ndef run(playwright):\n    playwrightVersion = str(subprocess.getoutput('playwright --version')).strip().split(\" \")[1]\n    capabilities['LT:Options']['playwrightClientVersion'] = playwrightVersion\n\n    lt_cdp_url = 'wss://cdp.lambdatest.com/playwright?capabilities=' + urllib.parse.quote(\n        json.dumps(capabilities))\n    browser = playwright.chromium.connect(lt_cdp_url, timeout=120000)\n    page = browser.new_page()\n    try:\n        page.goto(\"https://duckduckgo.com\")\n        page.fill(\"[name='q']\", \"LambdaTest\")\n        page.wait_for_timeout(1000)\n        page.keyboard.press(\"Enter\")\n        page.wait_for_timeout(1000)\n\n        title = page.title()\n\n        print(\"Title:: \", title)\n\n        if \"LambdaTest\" in title:\n            set_test_status(page, \"passed\", \"Title matched\")\n        else:\n            set_test_status(page, \"failed\", \"Title did not match\")\n    except Exception as err:\n        print(\"Error:: \", err)\n        set_test_status(page, \"failed\", str(err))\n\n    browser.close()\n\n\ndef set_test_status(page, status, remark):\n    page.evaluate(\"_ => {}\",\n                  \"lambdatest_action: {\\\"action\\\": \\\"setTestStatus\\\", \\\"arguments\\\": {\\\"status\\\":\\\"\" + status + \"\\\", \\\"remark\\\": \\\"\" + remark + \"\\\"}}\");\n\n\nwith sync_playwright() as playwright:\n    run(playwright)"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -143,12 +143,12 @@ cd playwright-sample
 cd playwright-python
 ```
 
-4. Install the Python dependencies from the sample directory:
+4. Install the Playwright package. The sample has no `requirements.txt`:
 
 <VerifiedTag value="Verified" />
 
 ```bash
-pip install -r requirements.txt
+pip install playwright
 ```
 
 ## Set Your Credentials
@@ -230,7 +230,7 @@ capabilities = {
     'LT:Options': {
         'platform': 'Windows 10',
         'build': 'Playwright Python Build',
-        'name': 'Playwright Python Test',
+        'name': 'Playwright Test',
         'user': os.getenv('LT_USERNAME'),
         'accessKey': os.getenv('LT_ACCESS_KEY'),
         'network': True,
@@ -249,11 +249,12 @@ def run(playwright):
 
     lt_cdp_url = 'wss://cdp.lambdatest.com/playwright?capabilities=' + urllib.parse.quote(
         json.dumps(capabilities))
-    browser = playwright.chromium.connect(lt_cdp_url)
+    browser = playwright.chromium.connect(lt_cdp_url, timeout=120000)
     page = browser.new_page()
     try:
-        page.goto("https://www.bing.com/")
-        page.fill("[aria-label='Enter your search term'] > input", 'LambdaTest')
+        page.goto("https://duckduckgo.com")
+        page.fill("[name='q']", "LambdaTest")
+        page.wait_for_timeout(1000)
         page.keyboard.press("Enter")
         page.wait_for_timeout(1000)
 
@@ -293,7 +294,7 @@ python playwright_sample.py
 ## View Your Results
 ***
 
-Your test results, including video, network logs, and command-by-command execution, appear on the [TestMu AI Web Automation Dashboard](https://www.testmuai.com/login/?redirectTo=https://automation.lambdatest.com/build). A green status confirms the test passed.
+Your test results, including video and command-by-command execution (and network logs, if you set `network` to `true`), appear on the [TestMu AI Web Automation Dashboard](https://www.testmuai.com/login/?redirectTo=https://automation.lambdatest.com/build). A green status confirms the test passed.
 
 ## Related Playwright Guides
 ***

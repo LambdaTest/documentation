@@ -103,7 +103,7 @@ CLI arguments > Options set in lambdatest-config.json > Environment variables
 
 ---
 
-The following args can be used while running tests using the run command.
+The following args can be used while running tests using the run command. If the CLI is not installed yet, run `npm install -g lambdatest-cypress-cli`.
 
 | Arg        | Shorthand | Accepted values            |
 | ---------- | --------- | -------------------------- |
@@ -127,7 +127,7 @@ For example -
 
 The auth option will help you in specifying your username and access key. You can find your username and access key in the [<BrandName /> Automation Dashboard](https://www.testmuai.com/login/?redirectTo=https://automation.lambdatest.com/build). 
 
-Both, the auth credentials set in environment variables and the ones mentioned in the lambdatest-config.json file will get overridden.
+Credentials passed as CLI parameters override the ones in lambdatest-config.json.
 
 The options supported in the auth are as follows:
 
@@ -152,7 +152,7 @@ For example -
 
 ---
 
-While utilizing the CLI params, you can set up the following environment variables.
+You can set the following environment variables.
 
 | Env variable      | Accepted values            |
 | ----------------- | -------------------------- |
@@ -169,7 +169,7 @@ Or you can also set environment variables using following commands:
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-bash">
-  {`export LT_USERNAME="${ YOUR_LAMBDATEST_USERNAME()}" \\
+  {`export LT_USERNAME="${ YOUR_LAMBDATEST_USERNAME()}"
 export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
   </CodeBlock>
 </div>
@@ -183,8 +183,8 @@ export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-powershell">
-  {`set LT_USERNAME="${ YOUR_LAMBDATEST_USERNAME()}" \`
-set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
+  {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
+set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
   </CodeBlock>
 </div>
 
@@ -192,7 +192,7 @@ set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 </Tabs>
 
 :::tip Note
-By doing so, the auth credentials you use in your **lambdatest-config.json** file will get overridden only if these options are not provided in **lambdatest-config.json** file.
+The CLI uses these variables when **lambdatest-config.json** has no credentials or still has the placeholder values.
 :::
 
 

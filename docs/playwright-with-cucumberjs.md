@@ -89,7 +89,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Prerequisites",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "set LT_USERNAME=\"YOUR_LAMBDATEST_USERNAME\"\nset LT_ACCESS_KEY=\"YOUR_LAMBDATEST_ACCESS_KEY\""
+        "text": "set LT_USERNAME=YOUR_LAMBDATEST_USERNAME\nset LT_ACCESS_KEY=YOUR_LAMBDATEST_ACCESS_KEY"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -131,7 +131,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "After any assertions in your script mark the test status as passed as shown below",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "try {\n    assert.equal(title,\n        \"How to use HyperExecute for scalable and reliable web automation testing | TestMu AI\",\n        \"Page title does not match\");\n\n    await this.setTestStatus(\"passed\", \"Title matched\");\n  } catch (e) {\n    await this.setTestStatus(\"failed\", e);\n    throw(e);\n  }"
+        "text": "try {\n    assert.equal(title,\n        \"LambdaTest at DuckDuckGo\",\n        \"Page title does not match\");\n\n    await this.setTestStatus(\"passed\", \"Title matched\");\n  } catch (e) {\n    await this.setTestStatus(\"failed\", e);\n    throw(e);\n  }"
       }
     ],
     "dateModified": "2026-09-09T19:13:32+05:30"
@@ -151,7 +151,14 @@ Cucumber.js is a JavaScript-based open-source framework for web automation testi
 >Note: All the code samples in this documentation can be found in the <BrandName />'s Repository on GitHub. You can either download or clone the repository to quickly run your tests.
 <a href="https://github.com/LambdaTest/playwright-sample/" className="github__anchor"><img loading="lazy" src={require('../assets/images/icons/github.png').default} alt="Image"  className="doc_img" width="50" height="50" /> View on GitHub</a>
 
-1. Clone the <BrandName />-Playwright repository on your system.
+1. Clone the <BrandName />-Playwright repository and open the Cucumber.js sample folder.
+
+<VerifiedTag value="Verified" />
+
+```bash
+git clone https://github.com/LambdaTest/playwright-sample.git
+cd playwright-sample/playwright-cucumber-js
+```
 
 2. Install the npm dependencies.
 
@@ -161,7 +168,9 @@ Cucumber.js is a JavaScript-based open-source framework for web automation testi
 npm install
 ```
 
-3. In order to run your Playwright tests with Playwright test runner, you will need to set your <BrandName /> username and access key in the environment variables. Click the **Access Key** button at the top-right of the Automation Dashboard to access it.
+This installs a current Playwright version, which needs Node.js 20 or newer.
+
+3. To run your Playwright tests with Cucumber.js, you will need to set your <BrandName /> username and access key in the environment variables. Click the **Access Key** button at the top-right of the Automation Dashboard to access it.
 
 
 **Windows**
@@ -169,8 +178,8 @@ npm install
 <VerifiedTag value="Verified" />
 
 ```js
-set LT_USERNAME="YOUR_LAMBDATEST_USERNAME"
-set LT_ACCESS_KEY="YOUR_LAMBDATEST_ACCESS_KEY"
+set LT_USERNAME=YOUR_LAMBDATEST_USERNAME
+set LT_ACCESS_KEY=YOUR_LAMBDATEST_ACCESS_KEY
 ```
 
 **macOS/Linux**
@@ -185,7 +194,7 @@ export LT_ACCESS_KEY="YOUR_LAMBDATEST_ACCESS_KEY"
 ## Running Playwright Tests With Cucumber.js
 *** 
 
-In your `setup.js` file, specify your <BrandName /> Username and <BrandName /> Access Key, add the browserName, browserVersion, and platform.
+In your `features/steps/setup.js` file, specify your <BrandName /> Username and <BrandName /> Access Key, add the browserName, browserVersion, and platform.
 
 <VerifiedTag value="Verified" />
 
@@ -241,7 +250,7 @@ Pass the below command to run the test.
 npm run test
 ```
 
-Visit the <BrandName /> Automation dashboard to view the results of your executed test with Playwright test runner.
+Visit the <BrandName /> Automation dashboard to view the results of your test.
 
 ## Testing With Cucumber.js When Migrating To <BrandName />
 ***
@@ -305,7 +314,7 @@ class CustomWorld extends World{
 ```js
 try {
     assert.equal(title,
-        "How to use HyperExecute for scalable and reliable web automation testing | TestMu AI",
+        "LambdaTest at DuckDuckGo",
         "Page title does not match");
 
     await this.setTestStatus("passed", "Title matched");

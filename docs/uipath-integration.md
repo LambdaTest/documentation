@@ -80,7 +80,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 # UiPath Integration
 ***
 
-UiPath is a leading robotic process automation (RPA) platform powered by artificial intelligence (AI), designed to help businesses streamline their operations by automating repetitive, time-consuming tasks. By leveraging AI, UiPath enables organizations to achieve greater efficiency, reduce errors, and focus on more strategic, value-driven activities.
+You can run UiPath mobile automations on <BrandName /> real devices. Add the <BrandName /> Appium URL and your device in UiPath Studio's Mobile Device Manager.
 
 By integrating UiPath with <BrandName />'s real device cloud, you can enhance your mobile test automation. 
 

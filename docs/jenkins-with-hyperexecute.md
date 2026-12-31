@@ -81,14 +81,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Code sample 1",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "      curl -O https://downloads.lambdatest.com/hyperexecute/darwin/hyperexecute\n      chmod u+x hyperexecute\n      ./hyperexecute --user <your_username> --key <your_access_key> --config hyperexecuteStatic.yaml"
+        "text": "      curl -O https://downloads.lambdatest.com/hyperexecute/darwin/hyperexecute\n      chmod u+x hyperexecute\n      ./hyperexecute --user <your_username> --key <your_access_key> --config <RELATIVE_PATH_OF_YOUR_YAML_FILE>"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Code sample 2",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "        curl -O https://downloads.lambdatest.com/hyperexecute/windows/hyperexecute.exe \n        hyperexecute.exe -u <your_username> -k <your_access_key> -i <path_of_RELATIVE_PATH_OF_YOUR_YAML_FILE>"
+        "text": "        curl -O https://downloads.lambdatest.com/hyperexecute/windows/hyperexecute.exe \n        hyperexecute.exe --user <your_username> --key <your_access_key> --config <RELATIVE_PATH_OF_YOUR_YAML_FILE>"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -152,7 +152,7 @@ Download or Clone the code sample from the <BrandName /> GitHub repository to ru
       ```
       curl -O https://downloads.lambdatest.com/hyperexecute/darwin/hyperexecute
       chmod u+x hyperexecute
-      ./hyperexecute --user <your_username> --key <your_access_key> --config hyperexecuteStatic.yaml
+      ./hyperexecute --user <your_username> --key <your_access_key> --config <RELATIVE_PATH_OF_YOUR_YAML_FILE>
       ```
   - **For Windows**:
 
@@ -160,7 +160,7 @@ Download or Clone the code sample from the <BrandName /> GitHub repository to ru
 
       ```
         curl -O https://downloads.lambdatest.com/hyperexecute/windows/hyperexecute.exe 
-        hyperexecute.exe -u <your_username> -k <your_access_key> -i <path_of_RELATIVE_PATH_OF_YOUR_YAML_FILE>
+        hyperexecute.exe --user <your_username> --key <your_access_key> --config <RELATIVE_PATH_OF_YOUR_YAML_FILE>
       ```
 
     **Note**: Replace the placeholder values in the code with your username and access key for HyperExecute.

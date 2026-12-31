@@ -135,13 +135,14 @@ In your Playwright configuration file `playwright.config.js`, add the following 
 <VerifiedTag value="Verified" />
 
 ```javascript title="playwright.config.js"
-import { devices } from '@playwright/test';
 
 const config = {
-  ...//
+  // other settings
   reporter: [['html', { open: 'never' }]],
-  ...//
+  // other settings
 };
+
+export default config;
 ```
 :::note
 - In the case of HyperExecute, we always have to set the value of `open: never`.

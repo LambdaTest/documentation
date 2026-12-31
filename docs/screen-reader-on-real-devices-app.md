@@ -86,9 +86,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
   }) }}
 />
 
-Manual accessibility testing is crucial to ensure that your mobile apps and websites are fully compliant with the Web Content Accessibility Guidelines (WCAG). This guarantees that your websites are usable by people with disabilities, regardless of their device or browsing capabilities.
-
-<BrandName />'s Live Screen Reader feature empowers you to perform manual accessibility testing on real Android devices, allowing you to navigate through app elements with spoken descriptions of the UI, similar to the [Google TalkBack](https://support.google.com/accessibility/android/topic/3529932?hl=en&ref_topic=9078845) functionality. This feature enables comprehensive accessibility testing to ensure compliance with WCAG standards.
+To hear your Android app the way a TalkBack user does, start a real device session on a supported device and switch on **Screen Reader** in the sidebar. You can then move through the app with keyboard shortcuts and listen to how each element is read out.
 
 :::note Plus Plan Feature
 This feature is available exclusively with the **Real Device Plus Live** Plan.
@@ -133,9 +131,9 @@ To unlock this feature, purchase or upgrade to the required [plan](https://www.t
 ---
 ## How to Navigate using Keyboard Shortcuts
 
-Users accessing your mobile website on an Android device with TalkBack enabled can interact through touch gestures or by using keyboard shortcuts via a Bluetooth keyboard. Both options enable them to carry out "TalkBack actions," such as navigating between elements or having content read aloud.
+People using your app on an Android device with TalkBack enabled can interact through touch gestures or by using keyboard shortcuts via a Bluetooth keyboard. Both options enable them to carry out "TalkBack actions," such as navigating between elements or having content read aloud.
 
-These two navigation methods function similarly, performing the same actions within the UI, ensuring that your site remains fully accessible, no matter the approach. Once your website meets WCAG standards using one method, it will be compatible with the other as well.
+Both do the same actions in the app.
 
 For the **Screen Reader** feature on android devices , use the following keyboard shortcuts to trigger the different actions :
 

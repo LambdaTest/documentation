@@ -123,7 +123,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 
 * * *
 
-<BrandName /> provides seamless Single Sign-On (SSO) integration with Google Workspace, enabling your team to access <BrandName /> using their existing Google credentials. This integration streamlines user management and enhances security by centralizing authentication through your Google Workspace identity provider.
+To let your team sign in to <BrandName /> with their Google Workspace accounts, create a SAML app in the Google Admin console and connect it to your <BrandName /> organization.
 
 This comprehensive guide will walk you through configuring SAML-based SSO between your <BrandName /> organization and Google Workspace, ensuring a smooth and secure authentication experience for your team.
 
@@ -145,7 +145,7 @@ The SSO integration process involves configuring both Google Workspace and <Bran
 
 ### Step 1: Create SAML App in Google Workspace
 
-1. **Access Google Admin Console**: Sign in to the [Google Admin Console](https://admin.google.com/) using a user account. This level of access is required to create and configure SAML applications.
+1. **Access Google Admin Console**: Sign in to the [Google Admin Console](https://admin.google.com/) using a super admin account. This level of access is required to create and configure SAML applications.
 
 2. **Navigate to Web and Mobile Apps**: In the Google Admin Console, navigate to **Menu** > **Apps** > **Web and mobile apps** to access the application management section.
 

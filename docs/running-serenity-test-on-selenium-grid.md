@@ -100,14 +100,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "The sample feature file checks for the word \"LambdaTest\" on Google and validates the title of the resultant page",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "Feature: Google's Search Functionality\n    Scenario: Can find search results\n        When I type query as \"LambdaTest\"\n        And I submit\n        Then I should see title \"LambdaTest - Google Search\""
+        "text": "Feature: Google's Search Functionality\n    Scenario: Can find search results\n        When I click on checkboxes\n        And I add new Element \"Complete LambdaTest Tutorial\"\n        Then I Compare the new added element text with \"Complete LambdaTest Tutorial\""
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Code sample 4",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\nBelow is the `LambdaTestSerenityDriver.java` file that shows the integration of Serenity with TestMu AI:\n\n```java title=\"LambdaTestSerenityDriver.java\"\npackage com.lambdatest;\n\nimport java.net.URL;\nimport java.util.HashMap;\nimport java.util.Iterator;\n\nimport org.openqa.selenium.WebDriver;\nimport org.openqa.selenium.chrome.ChromeOptions;\nimport org.openqa.selenium.remote.RemoteWebDriver;\n\nimport net.thucydides.core.util.EnvironmentVariables;\nimport net.thucydides.core.util.SystemEnvironmentVariables;\nimport net.thucydides.core.webdriver.DriverSource;\n\npublic class LambdaTestSerenityDriver implements DriverSource {\n\n    public WebDriver newDriver() {\n        EnvironmentVariables environmentVariables = SystemEnvironmentVariables.createEnvironmentVariables();\n\n        String username = System.getenv(\"LT_USERNAME\");\n        if (username == null) {\n            username = (String) environmentVariables.getProperty(\"lt.user\");\n        }\n\n        String accessKey = System.getenv(\"LT_ACCESS_KEY\");\n        if (accessKey == null) {\n            accessKey = (String) environmentVariables.getProperty(\"lt.key\");\n        }\n\n        String environment = System.getProperty(\"environment\");\n                ChromeOptions browserOptions = new ChromeOptions();\n        HashMap<String, Object> ltOptions = new HashMap<String, Object>();\n        ltOptions.put(\"plugin\", \"Serenity LambdaTest Plugin\");\n        ltOptions.put(\"w3c\", true);\n\n        Iterator it = environmentVariables.getKeys().iterator();\n        while (it.hasNext()) {\n            String key = (String) it.next();\n\n            if (key.equals(\"lt.user\") || key.equals(\"lt.key\") || key.equals(\"lt.grid\")) {\n                continue;\n            } else if (key.startsWith(\"lt_\")) {\n                ltOptions.put(key.replace(\"lt_\", \"\"), environmentVariables.getProperty(key));\n\n            } else if (environment != null && key.startsWith(\"environment.\" + environment)) {\n\n                ltOptions.put(key.replace(\"environment.\" + environment + \".\", \"\"),\n                        environmentVariables.getProperty(key));\n            }\n        }\n        browserOptions.setCapability(\"LT:Options\", ltOptions);\n\n        try {\n            String url = \"https://\" + username + \":\" + accessKey + \"@\" + environmentVariables.getProperty(\"lt.grid\")\n                    + \"/wd/hub\";\n            return new RemoteWebDriver(new URL(url), browserOptions);\n        } catch (Exception e) {\n            System.out.println(e);\n            return null;\n        }\n    }\n\n    public boolean takesScreenshots() {\n        return false;\n    }\n}"
+        "text": "package com.lambdatest;\n\nimport java.net.URL;\nimport java.util.HashMap;\nimport java.util.Iterator;\nimport java.util.Map;\n\nimport net.thucydides.model.environment.SystemEnvironmentVariables;\nimport org.openqa.selenium.WebDriver;\nimport org.openqa.selenium.chrome.ChromeOptions;\nimport org.openqa.selenium.remote.RemoteWebDriver;\n\nimport net.thucydides.model.util.EnvironmentVariables;\nimport net.thucydides.core.webdriver.DriverSource;\n\npublic class LambdaTestSerenityDriver implements DriverSource {\n\n    @Override\n    public WebDriver newDriver() {\n        EnvironmentVariables environmentVariables = SystemEnvironmentVariables.createEnvironmentVariables();\n\n        String username = System.getenv(\"LT_USERNAME\");\n        if (username == null) {\n            username = environmentVariables.getProperty(\"lt.user\");\n        }\n\n        String accessKey = System.getenv(\"LT_ACCESS_KEY\");\n        if (accessKey == null) {\n            accessKey = (String) environmentVariables.getProperty(\"lt.key\");\n        }\n\n        String environment = System.getProperty(\"environment\");\n\n        // Replaces DesiredCapabilities with ChromeOptions (Selenium 4 standard)\n        ChromeOptions options = new ChromeOptions();\n\n        // Prepare lt:options map for W3C-compliant capabilities\n        Map<String, Object> ltOptions = new HashMap<>();\n        ltOptions.put(\"plugin\", \"Serenity LambdaTest Plugin\");\n\n\n        Iterator<String> it = environmentVariables.getKeys().iterator();\n        while (it.hasNext()) {\n            String key = (String) it.next();\n\n            if (key.equals(\"lt.user\") || key.equals(\"lt.key\") || key.equals(\"lt.grid\")) {\n                continue;\n            } else if (key.startsWith(\"lt_\")) {\n                ltOptions.put(key.replace(\"lt_\", \"\"), environmentVariables.getProperty(key));\n\n            } else if (environment != null && key.startsWith(\"environment.\" + environment)) {\n                ltOptions.put(\n                        key.replace(\"environment.\" + environment + \".\", \"\"),\n                        environmentVariables.getProperty(key)\n                );\n            }\n        }\n\n        // Attach lt:options to ChromeOptions\n        options.setCapability(\"lt:options\", ltOptions);\n\n        try {\n            String gridUrl = environmentVariables.getProperty(\"lt.grid\", \"hub.lambdatest.com\");\n            String url = \"https://\" + username + \":\" + accessKey + \"@\" + gridUrl + \"/wd/hub\";\n            return new RemoteWebDriver(new URL(url), options);\n        } catch (Exception e) {\n            throw new RuntimeException(\"Failed to create LambdaTest driver: \" + e.getMessage(), e);\n        }\n    }\n\n    public boolean takesScreenshots() {\n        return true;\n    }\n}"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -201,7 +201,7 @@ Make sure you have the following set up before you start.
 
 1. [Create a TestMu AI account](https://www.testmuai.com/register/) if you don't have one.
 2. Get your **Username** and **Access Key** from the [TestMu AI Dashboard](https://www.testmuai.com/login/?redirectTo=https://accounts.lambdatest.com/dashboard).
-3. Install the **Java development environment** (Java 11 recommended).
+3. Install the **Java development environment** (JDK 21 or later; the sample is built for Java 21).
 4. Install **Maven**. Download it from [the official website](https://maven.apache.org/) or install it on **Linux/MacOS** using [**Homebrew**](https://brew.sh/).
 
 ## Step 1: Clone the Sample Project
@@ -249,8 +249,8 @@ export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-powershell">
-  {`set LT_USERNAME="${ YOUR_LAMBDATEST_USERNAME()}"
-set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
+  {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
+set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
   </CodeBlock>
 </div>
 </TabItem>
@@ -261,52 +261,60 @@ set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
 Define the browser, version, and OS for your test run.
 
-The sample feature file checks for the word "LambdaTest" on Google and validates the title of the resultant page:
+The sample feature file opens a to-do app, ticks two items, adds a new one and checks its text:
 
 <VerifiedTag value="Verified" />
 
 ```bash
 Feature: Google's Search Functionality
     Scenario: Can find search results
-        When I type query as "LambdaTest"
-        And I submit
-        Then I should see title "LambdaTest - Google Search"
+        When I click on checkboxes
+        And I add new Element "Complete LambdaTest Tutorial"
+        Then I Compare the new added element text with "Complete LambdaTest Tutorial"
 ```
 
-Below is the `GooglePage.java` file for the above test case scenario:
+Below is the `TodoApp.java` page object for this scenario:
 
 <VerifiedTag value="Verified" />
 
-```java title="GooglePage.java"
+```java title="TodoApp.java"
 package com.lambdatest.cucumber.pages;
 
-import static org.assertj.core.api.Assertions.assertThat;
-
+import org.junit.Assert;
 import org.openqa.selenium.support.FindBy;
 
 import net.serenitybdd.core.pages.WebElementFacade;
-import net.thucydides.core.annotations.DefaultUrl;
+import net.serenitybdd.annotations.DefaultUrl;
 import net.thucydides.core.pages.PageObject;
 
-@DefaultUrl("https://www.google.com/ncr")
-public class GooglePage extends PageObject {
 
-    @FindBy(name = "q")
-    WebElementFacade search;
 
-    @FindBy(name = "btnK")
-    WebElementFacade searchButton;
+@DefaultUrl("https://www.testmuai.com/selenium-playground/todo-app/")
+public class TodoApp extends PageObject {
+    @FindBy(name = "li1")
+    WebElementFacade element1;
+    @FindBy(name = "li2")
+    WebElementFacade element2;
+    @FindBy(id = "sampletodotext")
+    WebElementFacade inputBox;
+    @FindBy(id = "addbutton")
+    WebElementFacade addButton;
+    @FindBy(xpath = "(//li[contains(@class,'todo-item')])[6]/span")
+    WebElementFacade newElement;
 
-    public void searchForString(String searchString) {
-        search.sendKeys(searchString);
+    public void clickOn() {
+        element1.click();
+        element2.click();
     }
- public void submitForm() throws Exception {
-        searchButton.click();
-        Thread.sleep(5000);
+
+    public void addNewElement(String newElem) {
+        inputBox.sendKeys(newElem);
+        addButton.click();
     }
 
-    public void titleShouldMatch(String matchTitle) {
-        assertThat(this.getTitle()).containsIgnoringCase(matchTitle);
+    public void assertEqual(String newString) {
+        String text = newElement.getText();
+        Assert.assertEquals(newString,text);
     }
 }
 ```
@@ -321,23 +329,25 @@ package com.lambdatest;
 import java.net.URL;
 import java.util.HashMap;
 import java.util.Iterator;
+import java.util.Map;
 
+import net.thucydides.model.environment.SystemEnvironmentVariables;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.remote.RemoteWebDriver;
 
-import net.thucydides.core.util.EnvironmentVariables;
-import net.thucydides.core.util.SystemEnvironmentVariables;
+import net.thucydides.model.util.EnvironmentVariables;
 import net.thucydides.core.webdriver.DriverSource;
 
 public class LambdaTestSerenityDriver implements DriverSource {
 
+    @Override
     public WebDriver newDriver() {
         EnvironmentVariables environmentVariables = SystemEnvironmentVariables.createEnvironmentVariables();
 
         String username = System.getenv("LT_USERNAME");
         if (username == null) {
-            username = (String) environmentVariables.getProperty("lt.user");
+            username = environmentVariables.getProperty("lt.user");
         }
 
         String accessKey = System.getenv("LT_ACCESS_KEY");
@@ -346,12 +356,16 @@ public class LambdaTestSerenityDriver implements DriverSource {
         }
 
         String environment = System.getProperty("environment");
-                ChromeOptions browserOptions = new ChromeOptions();
-        HashMap<String, Object> ltOptions = new HashMap<String, Object>();
-        ltOptions.put("plugin", "Serenity LambdaTest Plugin");
-        ltOptions.put("w3c", true);
 
-        Iterator it = environmentVariables.getKeys().iterator();
+        // Replaces DesiredCapabilities with ChromeOptions (Selenium 4 standard)
+        ChromeOptions options = new ChromeOptions();
+
+        // Prepare lt:options map for W3C-compliant capabilities
+        Map<String, Object> ltOptions = new HashMap<>();
+        ltOptions.put("plugin", "Serenity LambdaTest Plugin");
+
+
+        Iterator<String> it = environmentVariables.getKeys().iterator();
         while (it.hasNext()) {
             String key = (String) it.next();
 
@@ -361,25 +375,27 @@ public class LambdaTestSerenityDriver implements DriverSource {
                 ltOptions.put(key.replace("lt_", ""), environmentVariables.getProperty(key));
 
             } else if (environment != null && key.startsWith("environment." + environment)) {
-
-                ltOptions.put(key.replace("environment." + environment + ".", ""),
-                        environmentVariables.getProperty(key));
+                ltOptions.put(
+                        key.replace("environment." + environment + ".", ""),
+                        environmentVariables.getProperty(key)
+                );
             }
         }
-        browserOptions.setCapability("LT:Options", ltOptions);
+
+        // Attach lt:options to ChromeOptions
+        options.setCapability("lt:options", ltOptions);
 
         try {
-            String url = "https://" + username + ":" + accessKey + "@" + environmentVariables.getProperty("lt.grid")
-                    + "/wd/hub";
-            return new RemoteWebDriver(new URL(url), browserOptions);
+            String gridUrl = environmentVariables.getProperty("lt.grid", "hub.lambdatest.com");
+            String url = "https://" + username + ":" + accessKey + "@" + gridUrl + "/wd/hub";
+            return new RemoteWebDriver(new URL(url), options);
         } catch (Exception e) {
-            System.out.println(e);
-            return null;
+            throw new RuntimeException("Failed to create LambdaTest driver: " + e.getMessage(), e);
         }
     }
 
     public boolean takesScreenshots() {
-        return false;
+        return true;
     }
 }
 ```
@@ -435,9 +451,9 @@ Check the Automation Dashboard to see exactly what happened during your test.
 Visit the [TestMu AI Automation Dashboard](https://www.testmuai.com/login/?redirectTo=https://automation.lambdatest.com/build) to see your test results. Each session includes:
 
 - **Video recording** of the full test execution
-- **Screenshots** captured at each step
-- **Console logs** from the browser
-- **Network logs** for every request and response
+- **Screenshots** of each command, if you set the `visual` capability to `true` (it is off by default)
+- **Console logs** from the browser, if you set the `console` capability to `true`
+- **Network logs** for every request and response, if you set the `network` capability to `true`
 - **Selenium command logs** showing each driver action
 
 ## Run Serenity BDD Tests Using Agent Skills

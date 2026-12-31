@@ -169,7 +169,7 @@ Telemetry logs are available on these operating systems.
 Pass the `seTelemetryLogs` and `selenium_version` capabilities to activate telemetry logging.
 
 :::info Note
-TestMu AI Automation supports Telemetry logs on Selenium versions above 4.2.0.
+TestMu AI Automation supports Telemetry logs on Selenium 4.2.0 and later.
 :::
 
 By default, Telemetry logs are disabled for Selenium automation on TestMu AI. To enable them in your test sessions:
@@ -190,6 +190,8 @@ caps.setCapability("seTelemetryLogs", true);
 caps.setCapability("selenium_version", "4.2.0");
 ```
 
+With Selenium 4.9 or later, put `seTelemetryLogs` and `selenium_version` in an `LT:Options` map. The Java client rejects such names at the top level. See [Selenium 4 capabilities](/support/docs/selenium-automation-capabilities/#selenium-4-capabilities-and-above).
+
 ### Visualizing Telemetry Logs Using Jaeger
 ---
 Integrate Jaeger to visualize request traces from your test sessions.
@@ -200,7 +202,7 @@ Here are the steps to integrate Jaeger with your test suites:
 
 1. Download Jaeger from its [official website](https://www.jaegertracing.io/download/#binaries).
 
-2. Extract the compressed (*.tar.gz* or *.zip*) Jaeger file to the directory where your test script resides. You will now have several Jaeger files like `jaeger-query`, `jaeger-collector`, etc., in your test script directory.
+2. Extract the compressed (*.tar.gz* or *.zip*) Jaeger file to the directory where your test script resides. You will now have a `jaeger-<version>-<os>-<arch>` folder that contains the `jaeger` program. Run the command in step 4 from inside that folder.
 
 3. On your TestMu AI Automation Dashboard, open the test's **Logs** tab, select the **Telemetry** sub-tab, and download the telemetry logs.
 
@@ -211,7 +213,7 @@ Here are the steps to integrate Jaeger with your test suites:
 <VerifiedTag value="Verified" />
 
 ```bash
-jaeger-all-in-one
+./jaeger
 ```
 
 5. Visit `http://localhost:16686/search` and click the **Upload** tab to upload the downloaded Telemetry logs from the TestMu AI Automation Dashboard.
@@ -468,7 +470,7 @@ driver.execute_script("lt:intercept:error", {
     "url": "https://www.testmuai.com",
     "error": "TimedOut"
 })
-driver.get("https://www.lambdatest.com")
+driver.get("https://www.testmuai.com")
 ```
 
 **Node.js:**

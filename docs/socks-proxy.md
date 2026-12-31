@@ -80,7 +80,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Here is an example command",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "   ./LambdaTestTunnel --user YourLambdaTestUsername --key YourLambdaTestAccessKey --proxy-type socks5"
+        "text": "   ./LT --user YourLambdaTestUsername --key YourLambdaTestAccessKey --proxy-type socks5 --proxy-host YourProxyHost --proxy-port YourProxyPort\n"
       }
     ],
     "dateModified": "2026-02-12T19:51:34+05:30"
@@ -109,9 +109,9 @@ To use <BrandName /> Tunnel with a SOCKS5 proxy, follow the steps outlined below
    <VerifiedTag value="Verified" />
 
    ```sh
-   ./LambdaTestTunnel --user YourLambdaTestUsername --key YourLambdaTestAccessKey --proxy-type socks5
+   ./LT --user YourLambdaTestUsername --key YourLambdaTestAccessKey --proxy-type socks5 --proxy-host YourProxyHost --proxy-port YourProxyPort
    ```
-   Replace `YourLambdaTestUsername` and `YourLambdaTestAccessKey` with your actual <BrandName /> credentials.
+   Replace `YourLambdaTestUsername` and `YourLambdaTestAccessKey` with your actual <BrandName /> credentials, and `YourProxyHost` and `YourProxyPort` with the address of your proxy.
 
 3. **Run Your Tests:** With the tunnel running and configured to use a SOCKS5 proxy, you can now execute your tests against local or internal web applications as if they were accessible on the public internet.
 

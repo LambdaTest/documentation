@@ -79,7 +79,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 
 ***
 
-Mobile app testing is the process of testing a mobile application to ensure that their functionality and usability is not comprised when installed across multiple Android and iOS devices. With <BrandName />, you can test mobile applications manually to ensure they perform seamlessly across all Android emulators and iOS simulators.
+Use this guide to test an app by hand on Android emulators and iOS simulators: upload the app, start a session, log bugs, record video and change device settings. For physical phones, see [real device app testing](/support/docs/app-testing-on-real-devices/).
 
 ## Uploading An App
 
@@ -97,7 +97,7 @@ You can upload an app via a browser/finder or a public cloud link. If you don't 
 
 <img loading="lazy" src={require('../assets/images/mobile-app-testing/native-app-testing-1.webp').default} alt="Native Mobile App Testing"  className="doc_img" width="1366" height="629"/>
 
-Your application will be uploaded successfully. Currently, you can upload `.apk` files up to 1GB.
+Your application will be uploaded successfully. You can upload `.apk` or `.aab` files for Android emulators and a zipped `.app` (`.zip`) for iOS simulators.
 
 <img loading="lazy" src={require('../assets/images/mobile-app-testing/native-app-testing-2.webp').default} alt="Native Mobile App Testing"  className="doc_img" width="1366" height="629"/>
 

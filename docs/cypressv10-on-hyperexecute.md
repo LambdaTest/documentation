@@ -133,7 +133,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Code sample 6",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "cypressOps:\n Build: \"Hyperexecute Cypress Sample Build\"\n Tags: [\"Hyperexecute\",\"Cypress\", \"Windows\", \"Autosplit\"]\n BuildTags: [\"Hyperexecute-Cypress\"]"
+        "text": "cypress: true\ncypressOps:\n  Build: \"Hyperexecute Cypress Sample Build\"\n  Tags: [\"HYP-Cypress\", \"Windows\", \"Autosplit\", \"Accessibility\"]\n  BuildTags: [\"HYP-Cypress-v15\"]\n"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -161,7 +161,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Running the above command on the terminal will give a list of scenarios present in the feature files",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "testRunnerCommand: npx cypress run  --spec ./cypress/e2e/2-advanced-examples/$test --browser=chrome-95.0 --headed --config video=false"
+        "text": "testRunnerCommand: npx cypress run  --spec ./cypress/e2e/2-advanced-examples/$test --browser=chrome-latest --headed --config video=true"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -217,7 +217,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Core",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "testSuites:\n  - npx cypress run  --spec ./cypress/e2e/2-advanced-examples/$files --browser=$browser --headed --config video=false"
+        "text": "testSuites:\n  - npx cypress run --spec ./cypress/e2e/2-advanced-examples/$files --browser=$browser --headed --config video=true"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -231,7 +231,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Code sample 20",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "cypressOps:\n Build: \"Hyperexecute Cypress Sample Build\"\n Tags: [\"Hyperexecute\",\"Cypress\", \"Windows\", \"Matrix\"]\n BuildTags: [\"Hyperexecute-Cypress\"]"
+        "text": "cypress: true\ncypressOps:\n  Build: \"Hyperexecute Cypress Sample Build\"\n  Tags: [\"HYP-Cypress\", \"Windows\", \"Matrix\", \"Accessibility\"]\n  BuildTags: [\"HYP-Cypress-v15\"]\n"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -326,8 +326,8 @@ This guide will cover the basics of getting started with Cypress v10 testing on 
 
 Cypress Tests can be executed on HyperExecute using 2 ways:
 
-1. [**Using Local System**](/support/docs/cypressv9-on-hyperexecute#1-testing-using-local-system) - Requires [HyperExecute CLI](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/) to execute tests from your Local System. 
-2. [**Using Gitpod**](/support/docs/cypressv9-on-hyperexecute#2-testing-using-gitpod) -  Execute tests using GitPod. (Requires a [Gitpod](https://gitpod.io/login/) account)
+1. [**Using Local System**](#1-testing-using-local-system) - Requires [HyperExecute CLI](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/) to execute tests from your Local System. 
+2. [**Using Gitpod**](#2-testing-using-gitpod) -  Execute tests using GitPod. (Requires a [Gitpod](https://gitpod.io/login/) account)
 
 ## 1. Testing Using Local System
 
@@ -354,6 +354,12 @@ The *HyperExecute CLI* is used for triggering tests on HyperExecute. It is recom
 | macOS | https://downloads.lambdatest.com/hyperexecute/darwin/hyperexecute |
 | Linux | https://downloads.lambdatest.com/hyperexecute/linux/hyperexecute |
 
+On macOS and Linux, make the file executable before the first run:
+
+```bash
+chmod u+x ./hyperexecute
+```
+
 #### Setup Environment Variable
 Export the environment variables *LT_USERNAME* and *LT_ACCESS_KEY* that are available in the [<BrandName /> Profile page](https://www.testmuai.com/login/?redirectTo=https://accounts.lambdatest.com/details/profile).
 Run the below mentioned commands in the terminal to setup the CLI and the environment variables.
@@ -379,8 +385,8 @@ export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-powershell">
-  {`set LT_USERNAME="${ YOUR_LAMBDATEST_USERNAME()}"
-set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
+  {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
+set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
   </CodeBlock>
 </div>
 
@@ -399,104 +405,78 @@ The Auto-Split mechanism enables you to run tests at predefined concurrency leve
 
 #### Core
 
-Auto-split YAML file in the repo contains the following configuration:
-
-<VerifiedTag value="Verified" />
-
-```yaml
-globalTimeout: 90
-testSuiteTimeout: 90
-testSuiteStep: 90
-```
-
-The **`runson`** key determines the platform (or operating system) on which the tests are executed. Here we have set the target OS as Windows.
+The sample now runs Cypress 15.8 on Node.js 24, although its name still says v10. The auto-split file, `yaml/win/.hyperexecute_autosplit.yaml`, sets the operating system, turns on auto-split and runs four tests at a time:
 
 <VerifiedTag value="Verified" />
 
 ```yaml
 runson: win
+runtime:
+  language: node
+  version: 24
+autosplit: true
+concurrency: 4
 ```
 
-**`auto-split`** is set to true in the YAML file.
-
-<VerifiedTag value="Verified" />
-
-```yaml
- autosplit: true
-```
-
-**`retryOnFailure`** is set to true, instructing HyperExecute to retry failed command(s). The retry operation is carried out till the number of retries mentioned in *maxRetries* are exhausted or the command execution results in a *Pass*. In addition, the concurrency (i.e. number of parallel sessions) is set to 4.
-
-<VerifiedTag value="Verified" />
-
-```yaml
-retryOnFailure: true
-maxRetries: 1
-concurrency: 1
-```
-
-**`cypress`** is set to true in the YAML file.
+**`cypress`** is set to `true`, and **`cypressOps`** names the build and its tags:
 
 <VerifiedTag value="Verified" />
 
 ```yaml
 cypress: true
-```
-Cypress Build name and tags are added in the YAML file.
-
-<VerifiedTag value="Verified" />
-
-```yaml
 cypressOps:
- Build: "Hyperexecute Cypress Sample Build"
- Tags: ["Hyperexecute","Cypress", "Windows", "Autosplit"]
- BuildTags: ["Hyperexecute-Cypress"]
+  Build: "Hyperexecute Cypress Sample Build"
+  Tags: ["HYP-Cypress", "Windows", "Autosplit", "Accessibility"]
+  BuildTags: ["HYP-Cypress-v15"]
 ```
 
 #### Pre Steps
 
-Steps (or commands) that must run before the test execution are listed in the *pre* run step.
+The *pre* commands run before the tests:
 
 <VerifiedTag value="Verified" />
 
 ```yaml
 pre:
   - npm install
+  - npm install cypress --save-dev
+  - npm i lambdatest-cypress-cli
 ```
 
-#### Post Steps
+#### Test Discovery
 
-Steps (or commands) that need to run after the test execution are listed in the *post* step. In the example, we *cat* the contents of *yaml/.hyperexecute_autosplit.yaml*
-
-<VerifiedTag value="Verified" />
-
-```yaml
-post:
-  - cat yaml/win/.hyperexecute_autosplit.yaml
-```
-
-The **`testDiscovery`** directive contains the command that gives details of the mode of execution, along with detailing the command that is used for test execution. Here, we are fetching the list of class names that would be further passed in the *testRunnerCommand*
+The **`testDiscovery`** command lists the spec files. HyperExecute passes each one to **`testRunnerCommand`** as `$test`:
 
 <VerifiedTag value="Verified" />
 
 ```yaml
 testDiscovery:
-  type: raw
   mode: static
-  command: ls cypress/e2e/2-advanced-examples | sed -n 1,'1p'
+  type: raw
+  command: ls cypress/e2e/2-advanced-examples
+
+testRunnerCommand: npx cypress run  --spec ./cypress/e2e/2-advanced-examples/$test --browser=chrome-latest --headed --config video=true
 ```
 
-Running the above command on the terminal will give a list of scenarios present in the *feature* files:
+In the sample, the command finds these spec files:
 
 * actions.cy.js
-
-The **`testRunnerCommand`** contains the command that is used for triggering the test. The output fetched from the *testDiscoverer* command acts as an input to the *testRunner* command.
-
-<VerifiedTag value="Verified" />
-
-```yaml
-testRunnerCommand: npx cypress run  --spec ./cypress/e2e/2-advanced-examples/$test --browser=chrome-95.0 --headed --config video=false
-```
+* aliasing.cy.js
+* assertions.cy.js
+* connectors.cy.js
+* cookies.cy.js
+* files.cy.js
+* location.cy.js
+* misc.cy.js
+* navigation.cy.js
+* network_requests.cy.js
+* querying.cy.js
+* spies_stubs_clocks.cy.js
+* traversal.cy.js
+* utilities.cy.js
+* viewport.cy.js
+* waiting.cy.js
+* window.cy.js
 
 #### Test Execution
 
@@ -541,131 +521,95 @@ Visit [HyperExecute Automation Dashboard](https://www.testmuai.com/login/?redire
 ```yaml
 ---
 version: 0.1
-
 runson: win
-cypress: true
 
+runtime: 
+  language: node
+  version: 24
+  
 autosplit: true
-concurrency: 2
+concurrency: 4
 
-retryOnFailure: true
-maxRetries: 1
+cypress: true
+cypressOps:
+  Build: "Hyperexecute Cypress Sample Build"
+  Tags: ["HYP-Cypress", "Windows", "Autosplit", "Accessibility"]
+  BuildTags: ["HYP-Cypress-v15"]
 
 pre:
   - npm install
   - npm install cypress --save-dev
-
-cacheKey: '{{ checksum "package.json" }}'
-cacheDirectories:
-  - node_modules
-  - cypressCache
-
-env:
-  CYPRESS_CACHE_FOLDER: cypressCache
+  - npm i lambdatest-cypress-cli
 
 testDiscovery:
   mode: static
   type: raw
   command: ls cypress/e2e/2-advanced-examples
 
-testRunnerCommand: npx cypress run  --spec ./cypress/e2e/2-advanced-examples/$test --browser=chrome-95.0 --headed --config video=false
+testRunnerCommand: npx cypress run  --spec ./cypress/e2e/2-advanced-examples/$test --browser=chrome-latest --headed --config video=true
 
-cypressOps:
-  Build: "Hyperexecute Cypress Sample Build"
-  Tags: ["Hyperexecute","Cypress", "Windows", "Autosplit"]
-  BuildTags: ["Hyperexecute-Cypress"]
-  Network: true
-  FullHar: true
-
-post:
-  - cat yaml/win/.hyperexecute_autosplit.yaml
-
-jobLabel: [cypress-v10, win, autosplit]
+jobLabel: [cypress-v15, win, autosplit]
 ```
 
 ### 2. Execution Using Matrix
 
 Matrix-based test execution is used for running the same tests across different test (or input) combinations. The Matrix directive in HyperExecute YAML file is a *key:value* pair where value is an array of strings. Also, the *key:value* pairs are opaque strings for HyperExecute.
 
-> To learn more about Auto-Split, refer to the [Matrix Getting Started Guide](/support/docs/hyperexecute-matrix-multiplexing-strategy/)
+> To learn more about the matrix strategy, refer to the [Matrix Getting Started Guide](/support/docs/hyperexecute-matrix-multiplexing-strategy/)
 
 #### Core
 
-In the current example, matrix YAML file in the repo contains the following configuration:
+In the matrix file, `yaml/win/.hyperexecute_matrix.yaml`, the operating system comes from the matrix. To run on macOS, set `os` to `[mac]`:
 
 <VerifiedTag value="Verified" />
 
 ```yaml
-globalTimeout: 100
-testSuiteTimeout: 90
-testSuiteStep: 90
-```
- 
-The target platform is set to Win. Please set the **`runson`** key to mac if the tests have to be executed on the macOS platform.
-
-<VerifiedTag value="Verified" />
-
-```yaml
-runson: win
+runson: ${matrix.os}
 ```
 
-The **`matrix`** constitutes of the following entries - *files*. The entries represent the test file names in the test code.
+The **`matrix`** has three entries: *os*, *browser* and *files*. HyperExecute runs every combination of them.
 
 <VerifiedTag value="Verified" />
 
 ```yaml
 matrix:
   os: [win]
-  browser: ["chrome-95.0","chrome-96.0","chrome-97.0","chrome-98.0","chrome-99.0","chrome-100.0","chrome-101.0","chrome-102.0","chrome-103.0","chrome-104.0","chrome-105.0"]
-  files: ["actions.cy.js"]
+  browser: ["chrome"]
+  files: ["actions.cy.js", "aliasing.cy.js", "assertions.cy.js", "connectors.cy.js", "cookies.cy.js"]
 ```
 
-The **`testSuites`** object contains a list of commands (that can be presented in an array). In the current YAML file, commands for executing the tests are put in an array (with a '-' preceding each item). The Maven command *mvn test* is used to run tests located in the current project. In the current project, parallel execution is achieved at the *class* level. The *maven.repo.local* parameter in Maven is used for overriding the location where the dependent Maven packages are downloaded.
+The **`testSuites`** list holds the test command. Each run fills in `$files` and `$browser`:
 
 <VerifiedTag value="Verified" />
 
 ```yaml
 testSuites:
-  - npx cypress run  --spec ./cypress/e2e/2-advanced-examples/$files --browser=$browser --headed --config video=false
+  - npx cypress run --spec ./cypress/e2e/2-advanced-examples/$files --browser=$browser --headed --config video=true
 ```
 
-**`cypress`** is set to true in the YAML file.
+**`cypress`** is set to `true`, and **`cypressOps`** names the build and its tags:
 
 <VerifiedTag value="Verified" />
 
 ```yaml
 cypress: true
-```
-Cypress build name and tags are added in the YAML file.
-
-<VerifiedTag value="Verified" />
-
-```yaml
 cypressOps:
- Build: "Hyperexecute Cypress Sample Build"
- Tags: ["Hyperexecute","Cypress", "Windows", "Matrix"]
- BuildTags: ["Hyperexecute-Cypress"]
+  Build: "Hyperexecute Cypress Sample Build"
+  Tags: ["HYP-Cypress", "Windows", "Matrix", "Accessibility"]
+  BuildTags: ["HYP-Cypress-v15"]
 ```
+
 #### Pre Steps
 
-Steps (or commands) that must run before the test execution are listed in the *pre* run step.
+The *pre* commands run before the tests:
 
 <VerifiedTag value="Verified" />
 
 ```yaml
 pre:
-  -  npm install
-```
-
-#### Post Steps
-
-Steps (or commands) that need to run after the test execution are listed in the *post* step. In the example, we *cat* the contents of *yaml/.hyperexecute_matrix.yaml*
-
-<VerifiedTag value="Verified" />
-
-```yaml
-post:
-  - cat yaml/win/.hyperexecute_matrix.yaml
+  - npm install
+  - npm install cypress --save-dev
+  - npm i lambdatest-cypress-cli
 ```
 
 #### Test Execution
@@ -710,46 +654,40 @@ Visit [HyperExecute Automation Dashboard](https://www.testmuai.com/login/?redire
 ```yaml
 ---
 version: 0.1
-
 runson: ${matrix.os}
+
+runtime: 
+  language: node
+  version: 24
+
 cypress: true
-
-parallelism: 1
-
-retryOnFailure: false
-maxRetries: 2
-
-cacheKey: '{{ checksum "package.json" }}'
-cacheDirectories:
-  - node_modules
+cypressOps:
+  Build: "Hyperexecute Cypress Sample Build"
+  Tags: ["HYP-Cypress", "Windows", "Matrix", "Accessibility"]
+  BuildTags: ["HYP-Cypress-v15"]
 
 pre:
   - npm install
   - npm install cypress --save-dev
+  - npm i lambdatest-cypress-cli
 
 matrix:
-   os: [win]
-   browser: ["chrome-103.0","chrome-104.0","chrome-105.0"]
-   files: ["actions.cy.js"]
+  os: [win]
+  browser: ["chrome"]
+  files: ["actions.cy.js", "aliasing.cy.js", "assertions.cy.js", "connectors.cy.js", "cookies.cy.js"]
+
+parallelism: 1
 
 testSuites: 
-  - npx cypress run  --spec ./cypress/e2e/2-advanced-examples/$files --browser=$browser --headed --config video=false
+  - npx cypress run --spec ./cypress/e2e/2-advanced-examples/$files --browser=$browser --headed --config video=true
 
-cypressOps:
-  Build: "Hyperexecute Cypress Sample Build"
-  Tags: ["Hyperexecute","Cypress", "Windows", "Matrix"]
-  BuildTags: ["Hyperexecute-Cypress"]
-  Network: true
-  FullHar: true
-
-post:
-  - cat yaml/win/.hyperexecute_matrix.yaml
-
-jobLabel: [cypress-v10, win, matrix]
+jobLabel: [cypress-v15, win, matrix]
 ```
 
 
 ## 2. Testing Using Gitpod
+
+> Gitpod Classic closed for pay-as-you-go accounts on 15 October 2025, and its successor is [Ona](https://ona.com/stories/gitpod-classic-payg-sunset). If the button does not open a workspace for you, run the tests from your local system instead.
 ***
 
 Follow the below steps to run Cypress Tests on HyperExecute using Gitpod:
@@ -840,9 +778,16 @@ The cypress-skill package includes:
 ```
 cypress-skill/
 ├── SKILL.md
-└── reference/
-    ├── playbook.md
-    └── advanced-patterns.md
+├── reference/
+│   ├── cloud-integration.md
+│   ├── component-testing.md
+│   ├── custom-commands.md
+│   ├── debugging-flaky.md
+│   └── playbook.md
+├── scripts/
+│   └── scaffold-project.sh
+└── templates/
+    └── cypress.config.js
 ```
 
 It provides structured guidance for:
