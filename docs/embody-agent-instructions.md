@@ -26,7 +26,7 @@ Before an agent leases a TestMu Embody machine, it should check its credit balan
 For an introduction to the product, see [TestMu Embody overview](/support/docs/embody-overview/). To run your first session, see [How to start your first TestMu Embody session](/support/docs/embody-quickstart/).
 
 :::note
-Limits, defaults and prompts on this page are subject to change. The server's own `guide` tool and the [errors and limits](/support/docs/embody-errors-limits/) page list the current values.
+The server's own `guide` tool and the [errors and limits](/support/docs/embody-errors-limits/) page list the current values.
 :::
 
 ## Instructions for Agents

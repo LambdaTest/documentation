@@ -31,7 +31,7 @@ This guide shows the prompt to give, the tool calls the agent makes, the cost ar
 | Plan | Builder and up for 4 at a time |
 
 :::note
-Plan limits (parallel sessions: 1, 2, 5 or 20 by plan) and credit rates are subject to change. See [TestMu Embody credits and plans](/support/docs/embody-credits-plans/) for the current figures.
+Parallel sessions are 1, 2, 5 or 20 by plan. See [TestMu Embody credits and plans](/support/docs/embody-credits-plans/) for the current figures.
 :::
 
 ## Ask
