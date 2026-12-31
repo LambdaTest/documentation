@@ -32,7 +32,7 @@ For an introduction to the product, see [TestMu Embody overview](/support/docs/e
 | Plan | Starter and up; the latest models need Builder |
 
 :::note
-Rates and limits are subject to change. See [How do credits and plans work in TestMu Embody?](/support/docs/embody-credits-plans/) for current figures.
+See [How do credits and plans work in TestMu Embody?](/support/docs/embody-credits-plans/) for current figures.
 :::
 
 ## Ask

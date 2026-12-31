@@ -25,10 +25,6 @@ To start a TestMu Embody session, add the remote MCP server `embody` to your cod
 
 This guide covers six steps: connecting your agent, running a first task on a machine, running a first web task in cloud Chrome, choosing the machine that fits your check, running GitHub Actions jobs on TestMu Embody Runners, and optionally installing the agent skill. For an introduction to the product, see [TestMu Embody overview](/support/docs/embody-overview/).
 
-:::note
-Credit rates, prices and limits on this page are not final and are subject to change.
-:::
-
 ## Connect Your Agent
 
 ---
