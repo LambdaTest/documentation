@@ -31,7 +31,7 @@ Some work lives inside mobile apps and has no API. The agent fills the form, boo
 | Plan | Free and up on the Android emulator; Starter and up on a real phone |
 
 :::note
-Credit rates, prices and limits on this page are not final and are subject to change. See [TestMu Embody credits and plans](/support/docs/embody-credits-plans/).
+For current credit rates, prices and limits, see [TestMu Embody credits and plans](/support/docs/embody-credits-plans/).
 :::
 
 ## Ask

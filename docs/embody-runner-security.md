@@ -58,7 +58,7 @@ You install the **TestMu AI Cloud** GitHub App on your organization and choose t
 | Question | Answer |
 | --- | --- |
 | Do runners have fixed IP addresses? | No. Addresses change when hosts change. Do not put them on an allow-list |
-| Can I get a static IP? | Not offered at launch |
+| Can I get a static IP? | Not offered |
 | Can a job reach my private network? | Not directly. Expose the service publicly, or keep that job on your own runner |
 | Cloud access with OIDC? | GitHub's OIDC tokens work as on any runner. Prefer them to address allow-lists |
 
