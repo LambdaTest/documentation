@@ -156,7 +156,7 @@ The [`smartui-skill`](https://github.com/LambdaTest/agent-skills/tree/main/smart
 
 ## Prerequisites
 
-- A [<BrandName /> account](https://accounts.lambdatest.com/register)
+- A [<BrandName /> account](https://www.testmuai.com/register/?redirectTo=https://smartui.lambdatest.com/)
 - Your <BrandName /> **Username** and **Access Key** from the [Automation Dashboard](https://accounts.lambdatest.com/detail/profile)
 - Your SmartUI **Project Token**, available from the [SmartUI app](https://smartui.lambdatest.com/) after creating a project
 - A compatible AI coding agent (Claude Code, GitHub Copilot, Cursor, Gemini CLI, or similar)
