@@ -295,6 +295,7 @@ The profile should record the variable name; its script reads <code>process.env.
 
 ### HTTP agent returns 401 or 403
 
+- Since 0.3.4, the result says that the agent did not accept the call, the other scenarios still run, and `rook run` exits <code>1</code> when the agent answered only with errors.
 - Confirm the profile header scheme and variable name.
 - Confirm the stored value is for the target agent, not the Rook controller.
 - Check whether the endpoint expects a different tenant, scope, audience, or environment.

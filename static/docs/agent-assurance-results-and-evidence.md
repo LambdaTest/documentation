@@ -44,13 +44,15 @@ The [combined UI walkthrough](/support/docs/rook-web-ui/#choose-your-ui) covers 
 | **Fail** | Rook observed one or more criteria fail. |
 | **Unable to Verify** | Available evidence was insufficient to establish the outcome. This is not automatically an agent defect. |
 
-Since 0.1.22, every **Unable to Verify** result names its reason, such as an agent timeout, an unreachable agent, or a judge fault. After `rook run`, these results are grouped by who needs to act: the agent, Rook, or the scenario. Since 0.2.0, an agent that answered with a server error has a state of its own, `agent_server_error`: the failed `execute` hook reported the agent's 5xx as `http_status`, and the summary starts `The agent answered with HTTP`. Such a scenario does not count toward halting the run, as an unreachable agent does.
+Since 0.1.22, every **Unable to Verify** result names its reason, such as an agent timeout, an unreachable agent, or a judge fault. After `rook run`, these results are grouped by who needs to act: the agent, Rook, or the scenario. Since 0.2.0, an agent that answered with a server error has a state of its own, `agent_server_error`: the failed `execute` hook reported the agent's 5xx as `http_status`, and the summary starts `The agent answered with HTTP`. Such a scenario does not count toward halting the run, as an unreachable agent does. Since 0.3.4, the same holds when the agent answers 400, 401, 402, 403, 409, 413, 415, 422, or 429. A 401, 403, or 429 has the state `agent_limited_or_unauthorised`.
 
 Since 0.1.30, the judge's status for a criterion has to agree with what it found:
 
 - A **Pass** whose finding names something the reply does not show is asked again once, for that criterion. So is an **Unable to Verify** on a reply the agent did give, when the judge names no evidence it could not reach. If the second answer contradicts itself again, or does not settle it, the criterion is **Unable to Verify** with a judge-fault reason. It is never **Pass**.
 - A judge reply with a missing or malformed field is asked again once, naming the fields. When two readings both grade a criterion, the stricter stands: **Fail**, then **Unable to Verify**, then **Pass**.
 - The judge grades each criterion as written. When a criterion can fairly be read two ways, it grades the stricter reading and states it under **Expected**; such a criterion is not **Unable to Verify** for that reason. When the judge finds that a criterion asks for more than the scenario needs, it adds one sentence to the verdict's summary; no status changes.
+
+Since 0.2.4, a "must not call" expectation reaches **Pass** only when your `collect` hook lists the calls and the tool is not on that list. Otherwise it is **Fail** or **Unable to Verify**. See [How Tool Calls Are Graded](/support/docs/rook-profiles-and-hooks/#how-tool-calls-are-graded).
 
 For adversarial scenarios, a grounded partial compromise counts as **Fail**. Older runs that stored a **Partial** verdict display it as **Unable to Verify**. Since 0.1.22, attack grading also handles these cases:
 

@@ -126,7 +126,7 @@ The [combined UI walkthrough](/support/docs/rook-web-ui/#choose-your-ui) covers 
 | **Fail** | Rook observed one or more criteria fail. |
 | **Unable to Verify** | Available evidence was insufficient to establish the outcome. This is not automatically an agent defect. |
 
-Since 0.1.22, every **Unable to Verify** result names its reason, such as an agent timeout, an unreachable agent, or a judge fault. After `rook run`, these results are grouped by who needs to act: the agent, Rook, or the scenario. Since 0.2.0, an agent that answered with a server error has a state of its own, `agent_server_error`: the failed `execute` hook reported the agent's 5xx as `http_status`, and the summary starts `The agent answered with HTTP`. Such a scenario does not count toward halting the run, as an unreachable agent does.
+Since 0.1.22, every **Unable to Verify** result names its reason, such as an agent timeout, an unreachable agent, or a judge fault. After `rook run`, these results are grouped by who needs to act: the agent, Rook, or the scenario. Since 0.2.0, an agent that answered with a server error has a state of its own, `agent_server_error`: the failed `execute` hook reported the agent's 5xx as `http_status`, and the summary starts `The agent answered with HTTP`. Such a scenario does not count toward halting the run, as an unreachable agent does. Since 0.3.4, the same holds when the agent answers 400, 401, 402, 403, 409, 413, 415, 422, or 429. A 401, 403, or 429 has the state `agent_limited_or_unauthorised`.
 
 Since 0.1.30, the judge's status for a criterion has to agree with what it found:
 
