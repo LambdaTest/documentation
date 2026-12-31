@@ -155,7 +155,7 @@ In a few seconds, after you execute the command, a TCP with TLS 1.2 secure conne
 * * *
 >**Note:** If you were already running a test session through tunnel then you will have to terminate the existing TCP with TLS 1.2 secure connection in cmd before you re-establish it for a new directory.
 
-**Step 1:** If want to test the local folders and files stored in your system, pass an additional argument ‘dir’ with the directory/folder name in double quotes as you run the command on Windows cmd to establish a TCP with TLS 1.2 secure connection with <BrandName /> Tunnel.
+**Step 1:** To test the local folders and files stored in your system, pass an additional argument ‘dir’ with the directory/folder name in double quotes as you run the command on Windows cmd to establish a TCP with TLS 1.2 secure connection with <BrandName /> Tunnel.
 
 **Sample format:**
 
@@ -163,7 +163,7 @@ In a few seconds, after you execute the command, a TCP with TLS 1.2 secure conne
 
 **Example:** Let us consider your user login email to be "example@lambdatest.com" with your user key as ‘123asd123’ and you want to test files in the ‘Downloads’ folder, then the command would be:
 
-`LT --user example@lambdatest.com --key 123asd123 --dir "/home/lambda/Downloads"`
+`LT --user example@lambdatest.com --key 123asd123 --dir "C:\Users\lambda\Downloads"`
 
 **Step 2:** After you establish a TCP with TLS 1.2 secure connection, go to <BrandName /> and navigate to Real Time test. Enter "local-folder.lambdatest.com" in URL bar. The list of all files/folders present under the selected directory will be displayed in the browser. Select the test configuration(OS, Browser and screen resolution) of your choice.
 
@@ -185,7 +185,7 @@ In this way, you can run any HTML, PHP, Python or similar web files present in a
 
 <img loading="lazy" src={require('../assets/images/local-testing-for-windows/For-windows-11.webp').default} alt="Image"  className="doc_img"/>
 
-**Step 2:** After choosing your configurations, hit the ‘Start’ button to launch the VM. You will be able to access you locally hosted web pages.
+**Step 2:** After choosing your configurations, hit the ‘Start’ button to launch the VM. You will be able to access your locally hosted web pages.
 
 <img loading="lazy" src={require('../assets/images/local-testing-for-windows/start-localhost-testing-ios.webp').default} alt="Image"  className="doc_img"/>
 
@@ -194,7 +194,7 @@ In this way, you can run any HTML, PHP, Python or similar web files present in a
 
 **Step 1:** Go to **"Real Time Test"** from the left navigation menu and click on the mobile icon. This will guide you to a screen where you can perform cross browser testing for your website on mobile OS. Select the icon for Apple and choose from a variety of iOS devices to start testing.
 
-**Note:** To test your locally hosted web pages on iOS, you need to mention "`http://localhost.lambdatest.com`" or simply mention your machine IP as the URL in the below-highlighted box. For example if you wanted to test "`http://localhost/dashboard`" or "`http://localhost/dashboard:8080`", and your machine IP is 192.168.2.6 you can instead test on "`http://localhost.lambdatest.com/dashboard`" or "`http://192.168.2.6/dashboard`".
+**Note:** To test your locally hosted web pages on iOS, you need to mention "`http://localhost.lambdatest.com`" or simply mention your machine IP as the URL in the below-highlighted box. For example if you wanted to test "`http://localhost/dashboard`" or "`http://localhost:8080/dashboard`", and your machine IP is 192.168.2.6 you can instead test on "`http://localhost.lambdatest.com/dashboard`" or "`http://localhost.lambdatest.com:8080/dashboard`". The same paths work with your machine IP, for example "`http://192.168.2.6:8080/dashboard`".
 
 <img loading="lazy" src={require('../assets/images/local-testing-for-windows/For-windows-13.webp').default} alt="Image"  className="doc_img"/>
 
@@ -225,7 +225,7 @@ Test the performance of your web-app through different **geographic locations** 
 
 1. **SERPs:** – Search Engine Result Pages: For a website that is targeting audience from different parts of globes. It is always recommended to have a constant check on SERPs to address you website according to the respective trends of different geographies. This is extremely necessary for clothing brands. Traditional wearing differs from one country to another.
 
-2. **GDPR compliance:** – General Data Protection Rule Compliance: Payment Gateways may differ from one geography to another due to different GDPR compliance for different geographies.
+2. **GDPR compliance:** – General Data Protection Regulation Compliance: Privacy rules such as the GDPR apply in some regions and not in others. A cookie notice or consent form may have to look different depending on where the visitor is.
 
 3. **Billing:** Your billing page should support currency conversion with respect to the IP. So if a user from US would show up at your website then he/she should be billed in USD, similarly if one is visiting from France then the bill should be presented in Euros.
 
@@ -253,11 +253,11 @@ Use the following arguments in your command line.
 
 Here is how the format of full command would look like:
 
-`<b>LT --user {user login email} --key {user key} --proxy-host {full proxy hostname} --proxy-user {proxy username} -proxy-pass {proxy password} -proxy-port {port number}</b>`
+`LT --user {user login email} --key {user key} --proxy-host {full proxy hostname} --proxy-user {proxy username} --proxy-pass {proxy password} --proxy-port {port number}`
 
 Example of full command:
 
-`<b>LT --user example@lambdatest.com --key 123asd123 --proxy-host abc.wonderproxy.com --proxy-user abcdefg --proxy-pass hijklmnop --proxy-port 12345</b>`
+`LT --user example@lambdatest.com --key 123asd123 --proxy-host abc.wonderproxy.com --proxy-user abcdefg --proxy-pass hijklmnop --proxy-port 12345`
 
 ### Command References
 Following is the list of command arguments which can be used as modifiers while executing the binary file:

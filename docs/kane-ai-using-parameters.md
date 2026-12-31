@@ -135,7 +135,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
     }
   ]) }}
 />
-This guide provides a detailed walkthrough for utilizing parameters in KaneAI to streamline test case management and execute tests with various data inputs. By leveraging data parameters, testers and developers can manage configurations effortlessly. Follow the step-by-step instructions below for successful implementation.
+A parameter is a named input for a KaneAI test, such as a user name or a search term. You reference it in a step, and each test case or dataset can give it a different value.
 
 ## Key Features of Parameters in KaneAI
 - **Dynamic Data Input :** Use parameters to define and input test data dynamically during test execution.

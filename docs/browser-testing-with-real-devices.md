@@ -75,7 +75,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 # Getting Started with Real Device Browser Testing
 ***
 
-Real device browser testing refers to the process of testing web applications and websites on real devices such as smartphones, tablets, and computers to ensure that the user interface and user experience are optimal across various device types, operating systems, and browser combinations. With <BrandName />’s real device cloud, you can test websites and web applications to ensure they perform seamlessly across 50,000+ real Android and iOS devices.
+To see your website in a mobile browser on a real phone, open **Browser Testing** under **Real Devices**, pick a browser and a device, enter your URL and start the session.
 
 For the basics, see our guide on [how to test on real devices](https://www.testmuai.com/blog/real-device-testing/).
 

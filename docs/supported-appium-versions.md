@@ -101,9 +101,9 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 <RealDeviceTag value="Real Device" /> 
 <VirtualDeviceTag value="Virtual Device" />
 
-To pick an Appium version on <BrandName />, set the `appiumVersion` capability to one of the versions below, for example `"appiumVersion": "3.9.0"`. If you leave it out, <BrandName /> picks a version based on the device's operating system.
+To pick an Appium version on <BrandName /> real devices, set the `appiumVersion` capability to one of the versions below, for example `"appiumVersion": "3.9.0"`. If you leave it out, <BrandName /> picks a version based on the device's operating system.
 
-Set the exact number when you want a recent version. On Android and iOS 15 and above, `latest` selects 2.3.0, not the newest version in the list.
+Set the exact number when you want a recent version. On Android and iOS 15 and above, `latest` selects 2.3.0, not the newest version in the list. Virtual devices support [a different set of versions](#appium-version-configuration-for-virtual-devices).
 
 ## Appium Version Configuration for Real Devices
 To configure the Appium version for your tests on <BrandName />, use the `appiumVersion` capability in your test scripts. Below is a table of supported Appium versions for different platforms:

@@ -101,7 +101,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 
 To run an Appium test from another country, set the `geoLocation` capability to a code from the [list below](#supported-ip-geolocations), for example `"geoLocation": "FR"`. The device's internet traffic then comes from that place, so you can check local prices, languages and blocked content.
 
-This changes the IP address only. To change GPS coordinates, use the `location` capability in the [Appium capabilities list](/support/docs/desired-capabilities-in-appium/#real-user-conditions). For manual sessions, see IP geolocation for [apps](/support/docs/ip-geolocation-on-real-devices-app/) and [browsers](/support/docs/ip-geolocation-on-real-devices-browser/).
+To set GPS coordinates, use the `location` capability in the [Appium capabilities list](/support/docs/desired-capabilities-in-appium/#real-user-conditions). For manual sessions, see IP geolocation for [apps](/support/docs/ip-geolocation-on-real-devices-app/) and [browsers](/support/docs/ip-geolocation-on-real-devices-browser/).
 
 :::note
 IP geolocation is provided by third-party geo vendors, and the availability of geolocation country code/IP may vary based on IP database updates, coverage, and other vendor-specific factors. For geolocation IP verification, you can use a trusted third-party service such as [MaxMind](https://www.maxmind.com/en/locate-my-ip-address).
@@ -122,7 +122,7 @@ capabilities.setCapability("geoLocation", "FR");
 // Add other capabilities as needed
 ```
 
-With Selenium 4.9 or later, put it in an `LT:Options` map. See [Selenium 4 capabilities](/support/docs/selenium-automation-capabilities/#selenium-4-capabilities-and-above).
+With Selenium 4.9 or later, put it in an `LT:Options` map.
 
 ## Supported IP Geolocations
 

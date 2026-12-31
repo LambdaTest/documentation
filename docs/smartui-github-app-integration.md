@@ -92,14 +92,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Add the GitHub capability to your current test configuration",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "const capabilities: {\n  platform: \"Windows 10\",\n  browserName: \"chrome\",\n  version: \"latest\",\n  \"smartUI.project\": \"SmartUI sample test\",\n  // highlight-start\n   github: {\n\n    \"url\": process.env.GITHUB_URL  // Mandatory\n    //GitHub URL format-https://api.github.com/repos/OWNER/REPO/statuses/commitId\n\n   }\n   // highlight-end\n}"
+        "text": "const capabilities = {\n  browserName: \"chrome\",\n  browserVersion: \"latest\",\n  \"LT:Options\": {\n    platform: \"Windows 10\",\n    \"smartUI.project\": \"SmartUI sample test\",\n    // highlight-start\n    github: {\n      \"url\": process.env.GITHUB_URL  // Mandatory\n      //GitHub URL format-https://api.github.com/repos/OWNER/REPO/statuses/commitId\n    }\n    // highlight-end\n  }\n}"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Here is an example setup with GitHub Actions",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "    name: Execute SmartUI Test with GitHub App Integration\n    runs-on: ubuntu-latest\n    steps:\n    - uses: actions/checkout@v1\n      with:\n        fetch-depth: 10\n\n    - name: Step for push event\n      run: |\n        echo \"This is a push event!\"\n        echo \"The latest commitId $(git log -1 --format='%H')\"\n        echo \"COMMIT_ID=$(git log -1 --format='%H')\" >> $GITHUB_ENV\n      if: github.event_name == 'push'\n\n    - name: Step for pull_request event\n      run: |\n        echo \"This is a pull_request event!\"\n        git log -n 5 --format=\"%H %an %s\" | while read line; do echo \"$line\"; done\n        echo \"The latest commitId $(git log -n 2 --format='%H' | tail -n 1)\"\n        echo \"COMMIT_ID=$(git log -n 2 --format='%H' | tail -n 1)\" >> $GITHUB_ENV\n      if: github.event_name == 'pull_request'\n\n    - name: Create GitHub URL\n      run: |\n        API_HOST=https://api.github.com\n        echo \"The latest commitId is $COMMIT_ID\"\n        GITHUB_URL=$API_HOST/repos/$GITHUB_REPOSITORY/statuses/$COMMIT_ID\n        echo \"GITHUB_URL: $GITHUB_URL\"\n        echo \"GITHUB_URL=$GITHUB_URL\" >> $GITHUB_ENV"
+        "text": "    name: Execute SmartUI Test with GitHub App Integration\n    runs-on: ubuntu-latest\n    steps:\n    - uses: actions/checkout@v4\n      with:\n        fetch-depth: 10\n\n    - name: Step for push event\n      run: |\n        echo \"This is a push event!\"\n        echo \"The latest commitId $(git log -1 --format='%H')\"\n        echo \"COMMIT_ID=$(git log -1 --format='%H')\" >> $GITHUB_ENV\n      if: github.event_name == 'push'\n\n    - name: Step for pull_request event\n      run: |\n        echo \"This is a pull_request event!\"\n        git log -n 5 --format=\"%H %an %s\" | while read line; do echo \"$line\"; done\n        echo \"The latest commitId $(git log -n 2 --format='%H' | tail -n 1)\"\n        echo \"COMMIT_ID=$(git log -n 2 --format='%H' | tail -n 1)\" >> $GITHUB_ENV\n      if: github.event_name == 'pull_request'\n\n    - name: Create GitHub URL\n      run: |\n        API_HOST=https://api.github.com\n        echo \"The latest commitId is $COMMIT_ID\"\n        GITHUB_URL=$API_HOST/repos/$GITHUB_REPOSITORY/statuses/$COMMIT_ID\n        echo \"GITHUB_URL: $GITHUB_URL\"\n        echo \"GITHUB_URL=$GITHUB_URL\" >> $GITHUB_ENV"
       }
     ],
     "dateModified": "2026-09-09T19:10:37+05:30"
@@ -164,7 +164,7 @@ This is the guide to setup your GitHub Repos with SmartUI projects and run your 
 
 The following steps will guide you in running your first Visual Regression test on <BrandName /> SmartUI platform using GitHub App-
 
-## Step 1: Integrate the your <BrandName /> Account with GitHub App
+## Step 1: Integrate your <BrandName /> Account with GitHub App
 
 The following are the steps to integrate your account with GitHub App:
 
@@ -203,19 +203,19 @@ Please check out GitHub sample here: https://github.com/LambdaTest/smartui-node-
 <VerifiedTag value="Verified" />
 
 ```js
-const capabilities: {
-  platform: "Windows 10",
+const capabilities = {
   browserName: "chrome",
-  version: "latest",
-  "smartUI.project": "SmartUI sample test",
-  // highlight-start
-   github: {
-
-    "url": process.env.GITHUB_URL  // Mandatory
-    //GitHub URL format-https://api.github.com/repos/OWNER/REPO/statuses/commitId
-
-   }
-   // highlight-end
+  browserVersion: "latest",
+  "LT:Options": {
+    platform: "Windows 10",
+    "smartUI.project": "SmartUI sample test",
+    // highlight-start
+    github: {
+      "url": process.env.GITHUB_URL  // Mandatory
+      //GitHub URL format-https://api.github.com/repos/OWNER/REPO/statuses/commitId
+    }
+    // highlight-end
+  }
 }
 ```
 
@@ -231,7 +231,7 @@ Go to `.github/workflows/<your_ci_file>.yml`
     name: Execute SmartUI Test with GitHub App Integration
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v1
+    - uses: actions/checkout@v4
       with:
         fetch-depth: 10
 

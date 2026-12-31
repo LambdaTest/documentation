@@ -81,7 +81,7 @@ import { CookieTrackingSignup } from '@site/src/component/CookieTracking';
 ***
 Support Access lets authorised <BrandName /> support staff open your account for a while to look into a problem you reported. An admin has to grant it, and can revoke it at any time.
 
-You don't need to grant access to ask a question. For general help, write to [support@testmuai.com](mailto:support@testmuai.com) or use the chat in your dashboard.
+You don't need to grant access to ask a question. For general help, write to [support@testmuai.com](mailto:support@testmuai.com) or use 24/7 chat support.
 
 :::note
 **Only users with admin access in the organization can provide support access.**

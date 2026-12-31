@@ -170,11 +170,11 @@ desired_caps = {
 }
 ```
 
-With Appium Python Client 2.3.0 or later, put these settings in an `lt:options` dictionary, as shown in [Appium with Python](/support/docs/appium-python/).
-
 </TabItem>
 
 </Tabs>
+
+With Appium Python Client 2.3.0 or later, put these settings in an `lt:options` dictionary, as shown in [Appium with Python](/support/docs/appium-python/).
 
 :::info
 - Set `app` to your app's `app_url`, of the form `lt://APP123456789123456789`, which the [app upload API](/support/docs/application-setup-via-api/) returns. For an app you uploaded on the Real Device dashboard, copy the App ID from the app's **Settings**, as shown in [uploading apps from the dashboard](/support/docs/application-setup-via-gui/).

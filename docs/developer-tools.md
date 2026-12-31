@@ -82,7 +82,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 # Developer Tools
 
 ***
-> Pace up your cross browser debugging while performing live, interactive testing on mobile and desktop browsers at <BrandName /> platform with our native browser tools.
+To open developer tools in a live session, right-click the page and choose **Inspect Element** on a desktop browser, or click the DevTools icon on the right on a mobile browser (Android 7.0 and later).
 
 
 ## How To Launch Developer Tools On Desktop?

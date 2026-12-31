@@ -71,7 +71,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
     "dateModified": "2026-12-24T12:00:00+05:30"
   }) }}
 />
-This guide outlines the steps required to create, configure, and manage test runs within <BrandName />'s Test Manager. It provides developers and testers with a clear understanding of the process, enabling efficient test execution and organization.
+A test run is a set of test cases that you assign and execute together. This page shows how to create one in Test Manager, add or change its test cases, set configurations, record results and track progress.
 
 ## 1. Creating a Test Run
 ### Initiate a New Test Run

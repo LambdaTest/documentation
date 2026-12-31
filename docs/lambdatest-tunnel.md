@@ -86,7 +86,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 To start testing a local site:
 
 1. [Download the tunnel binary](/support/docs/testing-locally-hosted-pages/#download-the-tunnel-binary) for your operating system.
-2. Run it from a terminal with your username and access key: `LT --user {email} --key {access key} --tunnelName {name}`.
+2. Run it from a terminal with your username and access key. On macOS and Linux, run `chmod +x LT`, then `./LT --user {email} --key {access key} --tunnelName {name}`. In Windows Command Prompt, use `LT` in place of `./LT`.
 3. When you see **You can start testing now**, start a session and pick your tunnel.
 
 Prefer an app to a terminal? [Underpass](/support/docs/underpass-tunnel-application/) starts the same tunnel from a desktop window. If your site is already public but locked to known IP addresses, you may not need a tunnel at all: see the [network whitelisting guide](/support/docs/network-whitelisting-and-tunnel-guide/).
@@ -117,7 +117,7 @@ Prefer an app to a terminal? [Underpass](/support/docs/underpass-tunnel-applicat
 ## GUI Application: Underpass
 | Title | Description|
 |-------|------------|
-| [Underpass Tunnel Application](/support/docs/lambda-tunnel-modifiers/) | Use <BrandName />’s graphical tool to establish secure tunnels without CLI. |
+| [Underpass Tunnel Application](/support/docs/underpass-tunnel-application/) | Use <BrandName />’s graphical tool to establish secure tunnels without CLI. |
 
 ## Integration and Automation
 | Title | Description|

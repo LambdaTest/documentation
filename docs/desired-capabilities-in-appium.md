@@ -90,11 +90,11 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
     "dateModified": "2026-09-10T15:46:57+05:30"
   }) }}
 />
-Desired capabilities are key-value pairs that tell [Appium](https://www.testmuai.com/appium/) which device, OS version, app and session settings to use. This page lists every capability <BrandName /> supports for app automation, with its type, default value, an example, and whether it works on real devices, virtual devices or both.
+Desired capabilities are key-value pairs that tell [Appium](https://www.testmuai.com/appium/) which device, OS version, app and session settings to use. This page lists common capabilities for app automation, what each does, and whether it works on real devices, virtual devices or both.
 
 To get a ready-made set for your device and language, use the [Capabilities Generator](https://www.testmuai.com/capabilities-generator/), then come back here to look up a single key. For desktop browser tests, see [Selenium capabilities](/support/docs/selenium-automation-capabilities/).
 
-Every test needs the six [mandatory capabilities](#mandatory-capabilities). The rest are optional and grouped by purpose: [debugging](#debugging-options), [test configuration](#test-configuration), [real user conditions](#real-user-conditions), [device configuration](#device-configuration) and [network configuration](#network-configuration).
+Start with the [mandatory capabilities](#mandatory-capabilities), and pass your uploaded app's URL as `app`. Other capabilities are grouped by purpose: [debugging](#debugging-options), [test configuration](#test-configuration), [real user conditions](#real-user-conditions), [device configuration](#device-configuration) and [network configuration](#network-configuration).
 
 <div class="desired-capabilities-page">
 
