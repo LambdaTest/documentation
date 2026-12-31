@@ -455,6 +455,7 @@ update Rook, invoke the agent, rerun tests, or run paid RCA without my approval.
 
 | Version | Change |
 |---|---|
+| 0.3.4 | A 401, 403 or 429 from the agent is named in the result and does not halt the run. |
 | 0.3.0 | `rook scan` has its own exit codes. `rook generate --from-scan` needs no `--total`. On a no-account trial with no credits left, Rook says to claim the trial or sign in, not to add credits. |
 | 0.2.0 | A profile not approved on this machine stops `run`, `profile test` and `profile fix`. A scenario file that is not valid YAML stops every command that reads the scenarios. The minimum version is 0.2.0. |
 | 0.1.31 | A halted run exits `1`, `3` or `4` and prints `run halted` on stderr. A new run with `--phases judge` and no `--run` is refused. |

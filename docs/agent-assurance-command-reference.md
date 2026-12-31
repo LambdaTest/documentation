@@ -402,7 +402,7 @@ A [run](/support/docs/rook-concepts/#glossary-run) spends credits. It calls your
 - **Re-judge:** `--run <id> --phases judge` spends credits, with no agent call. It runs no hook, so it needs no [approval](#profile).
 - **Selection limit:** without `--only`, a run takes at most two adversarial scenarios for each attack pattern. The rest are left out before the plan, so they are not in `report.totals`. See them in the `capped` key of `rook scenarios list --json`.
 
-**Exit codes.** `0`: no scenario got Fail; the run may still have been interrupted, or declined at a terminal. `1`: the command failed, Rook refused to start the run, or the run [halted](/support/docs/agent-assurance-results-and-evidence/#why-a-run-halted) for a reason other than sign-in or credits. `2`: at least one scenario got Fail, in a run that finished or was interrupted, and stderr has `rook: 1 of 3 scenarios failed — exit 2 (run <run-id>; rook report <run-id> for details)`. `3`: the run halted because the sign-in was lost. `4`: it halted because credits ran out. A halt outranks Fail, and stderr has `rook: <why> — run halted, exit <n> (run <run-id>; rook report <run-id> for details)`. A run that did not halt and has no Fail also exits `1`, `3` or `4` when Rook's session stopped while it was explaining, with `halted` `false` and stderr `rook: <why> — run stopped, exit <n>`.
+**Exit codes.** `0`: no scenario got Fail; the run may still have been interrupted, or declined at a terminal. `1`: the command failed, Rook refused to start the run, or the run [halted](/support/docs/agent-assurance-results-and-evidence/#why-a-run-halted) for a reason other than sign-in or credits. Also `1`: the run finished, but the agent answered only with errors, so nothing was tested. `2`: at least one scenario got Fail, in a run that finished or was interrupted, and stderr has `rook: 1 of 3 scenarios failed — exit 2 (run <run-id>; rook report <run-id> for details)`. `3`: the run halted because the sign-in was lost. `4`: it halted because credits ran out. A halt outranks Fail, and stderr has `rook: <why> — run halted, exit <n> (run <run-id>; rook report <run-id> for details)`. A run that did not halt and has no Fail also exits `1`, `3` or `4` when Rook's session stopped while it was explaining, with `halted` `false` and stderr `rook: <why> — run stopped, exit <n>`.
 
 ```bash
 run_code=0
@@ -845,7 +845,7 @@ Removed. Exit and start `rook` again.
 | Exit code | Meaning |
 |---|---|
 | `0` | The command did what it was asked. For `rook run`: no scenario got Fail, and the run finished or was interrupted. |
-| `1` | The command failed for a reason not listed here. `rook migrate`: files are left to fix by hand. `rook run` and `rook report --rca`: also a halt for any reason other than sign-in or credits. |
+| `1` | The command failed for a reason not listed here. `rook migrate`: files are left to fix by hand. `rook run` and `rook report --rca`: also a halt for any reason other than sign-in or credits. `rook run`: also when the agent answered only with errors. |
 | `2` | `rook run`: at least one scenario got Fail, in a run that finished or was interrupted. `rook generate` and `rook scenarios`: the request was refused or could not finish; for `rook generate`, also an ID `--replace` named that was not replaced. |
 | `3` | Sign-in is needed: there is no session, or it expired or was rejected, before or during the command. |
 | `4` | Out of credits: the command was refused for it, or ran out part-way. |
@@ -870,7 +870,7 @@ A worked gate: [CI/CD](/support/docs/agent-assurance-ci-cd/#gate-on-completion-a
 | `run_id` | string | when a run exists | The run's ID and folder name, such as `2026-12-11T09-30-00Z`. |
 | `discarded` | `declined` or `refused` | when nothing ran | `declined`: a person said no to the plan. `refused`: Rook would not start it, and the exit code is `1`. |
 | `halted` | boolean | with a run outcome | `true` when the run stopped early. |
-| `reason` | string | when nothing ran, or it halted | Why. Halt values: [Why a run halted](/support/docs/agent-assurance-results-and-evidence/#why-a-run-halted). |
+| `reason` | string | when nothing ran, it halted, or the agent sent only errors | Why. `agent_only_errors`: the run finished, but the agent answered only with errors. Halt values: [Why a run halted](/support/docs/agent-assurance-results-and-evidence/#why-a-run-halted). |
 | `unrunnable` | array | when that stopped the run | Scenarios that could not run, each with why. |
 | `flag_problems` | array | when that stopped the run | Flag values that matched nothing. |
 | `credits` | number | with a run outcome | What the whole command spent. |
@@ -967,6 +967,7 @@ The variables a command-line user needs most. Runner variables such as `CI`: [No
 
 | Version | Change |
 |---|---|
+| 0.3.4 | `rook run` exits `1` with `reason: "agent_only_errors"` when the agent answered only with errors. `rook generate` exits `2` when a rejected scenario is lost because its correction failed, and `rook generate --from-scan` when it could not write any attack. |
 | 0.3.0 | `rook scan` and `rook generate --from-scan` are new. `rook explore` exits `4` when credits run out before an agent's features are read; before, it saved that agent with none and exited `0`. |
 | 0.2.4 | `rook generate --replace` keeps the scenario when its new draft would lose criteria to the check, and exits `2`. `rook profile approve` keeps the selected project. |
 | 0.2.0 | `rook profile approve` is new: hook scripts run only after approval on each machine. `rook login --token-stdin` and `rook --free-onboarding` start a no-account trial. `rook migrate --recheck` is new, and `migrate` lists a file that is not valid YAML to fix by hand. Such a file also stops `run`, `sync`, `generate` and `scenarios`. `--resume` of a `--local` run stays local. The minimum version is 0.2.0. |
