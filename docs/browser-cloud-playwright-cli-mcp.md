@@ -95,7 +95,7 @@ import TabItem from '@theme/TabItem';
         "name": "cdp-endpoint.mjs",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "// Prints a TestMu AI Browser Cloud CDP endpoint for tools that take a CDP URL.\nconst { LT_USERNAME, LT_ACCESS_KEY } = process.env;\nif (!LT_USERNAME || !LT_ACCESS_KEY) {\n  console.error('Set LT_USERNAME and LT_ACCESS_KEY first.');\n  process.exit(1);\n}\n\nconst capabilities = {\n  browserName: 'Chrome',\n  browserVersion: 'latest',\n  'LT:Options': {\n    platform: 'Windows 11',\n    build: 'Playwright',\n    name: process.argv[2] || 'Playwright session',\n    username: LT_USERNAME,\n    accessKey: LT_ACCESS_KEY,\n    network: true,\n    console: true,\n  },\n};\n\nconsole.log(\n  `wss://cdp.lambdatest.com/puppeteer?capabilities=${encodeURIComponent(JSON.stringify(capabilities))}`\n);"
+        "text": "// Connects Playwright MCP and Playwright CLI to TestMu AI Browser Cloud.\n// The CDP URL holds your access key, so this script never prints it to a terminal.\nimport { mkdirSync, readFileSync, writeFileSync } from 'node:fs';\nimport { dirname } from 'node:path';\n\nconst { LT_USERNAME, LT_ACCESS_KEY } = process.env;\nif (!LT_USERNAME || !LT_ACCESS_KEY) {\n  console.error('Set LT_USERNAME and LT_ACCESS_KEY first.');\n  process.exit(1);\n}\n\nconst args = process.argv.slice(2);\nconst takeFlag = (flag, takesValue) =\u003e {\n  const i = args.indexOf(flag);\n  if (i === -1) return undefined;\n  const [, value] = args.splice(i, takesValue ? 2 : 1);\n  return takesValue ? value : true;\n};\nconst writeCli = takeFlag('--cli', false);\nconst mcpFile = takeFlag('--mcp', true);\n\nconst capabilities = {\n  browserName: 'Chrome',\n  browserVersion: 'latest',\n  'LT:Options': {\n    platform: 'Windows 11',\n    build: 'Playwright',\n    name: args[0] || 'Playwright session',\n    username: LT_USERNAME,\n    accessKey: LT_ACCESS_KEY,\n    network: true,\n    console: true,\n  },\n};\nconst url = `wss://cdp.lambdatest.com/puppeteer?capabilities=${encodeURIComponent(JSON.stringify(capabilities))}`;\n\n// Adds our setting to a JSON file and keeps whatever else is in it.\nconst update = (file, change) =\u003e {\n  let config = {};\n  try {\n    config = JSON.parse(readFileSync(file, 'utf8'));\n  } catch (error) {\n    if (error.code !== 'ENOENT') {\n      console.error(`${file} is not plain JSON, so it was left unchanged.`);\n      process.exit(1);\n    }\n  }\n  change(config);\n  mkdirSync(dirname(file), { recursive: true });\n  writeFileSync(file, `${JSON.stringify(config, null, 2)}\\n`);\n  console.log(`Wrote ${file}. It holds your access key, so keep it out of version control.`);\n};\n\nif (writeCli) {\n  update('.playwright/cli.config.json', (config) =\u003e {\n    config.browser = { ...config.browser, cdpEndpoint: url };\n  });\n}\nif (mcpFile) {\n  update(mcpFile, (config) =\u003e {\n    config.mcpServers = {\n      ...config.mcpServers,\n      'testmu-browser': {\n        command: 'npx',\n        args: ['@playwright/mcp@latest'],\n        env: { PLAYWRIGHT_MCP_CDP_ENDPOINT: url },\n      },\n    };\n  });\n}\nif (!writeCli \u0026\u0026 !mcpFile) {\n  // Only for $(...) inside another command, such as claude mcp add.\n  if (process.stdout.isTTY) {\n    console.error('Not printing the URL: it holds your access key. Use --cli or --mcp \u003cfile\u003e.');\n    process.exit(1);\n  }\n  process.stdout.write(url);\n}"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -115,8 +115,8 @@ import TabItem from '@theme/TabItem';
         "@type": "SoftwareSourceCode",
         "name": "Add Playwright MCP to Any MCP Client With a JSON Config",
         "codeSampleType": "code snippet",
-        "programmingLanguage": "JSON",
-        "text": "{\n  \"mcpServers\": {\n    \"testmu-browser\": {\n      \"command\": \"npx\",\n      \"args\": [\"@playwright/mcp@latest\"],\n      \"env\": {\n        \"PLAYWRIGHT_MCP_CDP_ENDPOINT\": \"\u003cendpoint printed by cdp-endpoint.mjs\u003e\"\n      }\n    }\n  }\n}"
+        "programmingLanguage": "Shell",
+        "text": "node cdp-endpoint.mjs \"Playwright MCP\" --mcp .cursor/mcp.json"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -134,10 +134,10 @@ import TabItem from '@theme/TabItem';
       },
       {
         "@type": "SoftwareSourceCode",
-        "name": ".playwright/cli.config.json",
+        "name": "Point Playwright CLI at Browser Cloud With a Config File",
         "codeSampleType": "code snippet",
-        "programmingLanguage": "JSON",
-        "text": "{\n  \"browser\": {\n    \"cdpEndpoint\": \"\u003cendpoint printed by cdp-endpoint.mjs\u003e\"\n  }\n}"
+        "programmingLanguage": "Shell",
+        "text": "node cdp-endpoint.mjs \"Playwright CLI\" --cli"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -148,7 +148,7 @@ import TabItem from '@theme/TabItem';
       }
     ],
     "datePublished": "2026-11-23T12:00:00+05:30",
-    "dateModified": "2026-11-23T12:00:00+05:30"
+    "dateModified": "2026-12-31T12:00:00+05:30"
   }) }}
 />
 
@@ -198,19 +198,33 @@ $env:LT_ACCESS_KEY = "your_access_key"
 </Tabs>
 
 
-## Generate a Browser Cloud CDP Endpoint With Node.js
+## Create the Browser Cloud CDP Endpoint Script With Node.js
 
 Browser Cloud accepts CDP connections at `wss://cdp.lambdatest.com/puppeteer`. The session settings go in a `capabilities` query parameter as URL-encoded JSON, in the same format as the [Puppeteer capabilities](/support/docs/capabilities-for-puppeteer/). Each new connection to the endpoint starts a new session.
 
-Save this script as `cdp-endpoint.mjs`. It prints an endpoint built from your environment variables:
+Save this script as `cdp-endpoint.mjs` in your project folder. It builds the endpoint from your environment variables and writes it where Playwright reads it:
 
 ```javascript title="cdp-endpoint.mjs"
-// Prints a TestMu AI Browser Cloud CDP endpoint for tools that take a CDP URL.
+// Connects Playwright MCP and Playwright CLI to TestMu AI Browser Cloud.
+// The CDP URL holds your access key, so this script never prints it to a terminal.
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname } from 'node:path';
+
 const { LT_USERNAME, LT_ACCESS_KEY } = process.env;
 if (!LT_USERNAME || !LT_ACCESS_KEY) {
   console.error('Set LT_USERNAME and LT_ACCESS_KEY first.');
   process.exit(1);
 }
+
+const args = process.argv.slice(2);
+const takeFlag = (flag, takesValue) => {
+  const i = args.indexOf(flag);
+  if (i === -1) return undefined;
+  const [, value] = args.splice(i, takesValue ? 2 : 1);
+  return takesValue ? value : true;
+};
+const writeCli = takeFlag('--cli', false);
+const mcpFile = takeFlag('--mcp', true);
 
 const capabilities = {
   browserName: 'Chrome',
@@ -218,23 +232,63 @@ const capabilities = {
   'LT:Options': {
     platform: 'Windows 11',
     build: 'Playwright',
-    name: process.argv[2] || 'Playwright session',
+    name: args[0] || 'Playwright session',
     username: LT_USERNAME,
     accessKey: LT_ACCESS_KEY,
     network: true,
     console: true,
   },
 };
+const url = `wss://cdp.lambdatest.com/puppeteer?capabilities=${encodeURIComponent(JSON.stringify(capabilities))}`;
 
-console.log(
-  `wss://cdp.lambdatest.com/puppeteer?capabilities=${encodeURIComponent(JSON.stringify(capabilities))}`
-);
+// Adds our setting to a JSON file and keeps whatever else is in it.
+const update = (file, change) => {
+  let config = {};
+  try {
+    config = JSON.parse(readFileSync(file, 'utf8'));
+  } catch (error) {
+    if (error.code !== 'ENOENT') {
+      console.error(`${file} is not plain JSON, so it was left unchanged.`);
+      process.exit(1);
+    }
+  }
+  change(config);
+  mkdirSync(dirname(file), { recursive: true });
+  writeFileSync(file, `${JSON.stringify(config, null, 2)}\n`);
+  console.log(`Wrote ${file}. It holds your access key, so keep it out of version control.`);
+};
+
+if (writeCli) {
+  update('.playwright/cli.config.json', (config) => {
+    config.browser = { ...config.browser, cdpEndpoint: url };
+  });
+}
+if (mcpFile) {
+  update(mcpFile, (config) => {
+    config.mcpServers = {
+      ...config.mcpServers,
+      'testmu-browser': {
+        command: 'npx',
+        args: ['@playwright/mcp@latest'],
+        env: { PLAYWRIGHT_MCP_CDP_ENDPOINT: url },
+      },
+    };
+  });
+}
+if (!writeCli && !mcpFile) {
+  // Only for $(...) inside another command, such as claude mcp add.
+  if (process.stdout.isTTY) {
+    console.error('Not printing the URL: it holds your access key. Use --cli or --mcp <file>.');
+    process.exit(1);
+  }
+  process.stdout.write(url);
+}
 ```
 
-Run `node cdp-endpoint.mjs "My session name"` to print an endpoint. The session name is optional.
+You do not run it on its own. The setups below call it for you, and each one accepts a session name.
 
 :::warning
-The endpoint contains your access key. Keep it in local, untracked configuration only, and never paste it into a prompt, an issue or a file you commit.
+The endpoint contains your access key. Never print, log or share it, as [Connect to a Session](/support/docs/connect-to-session/) warns. Do not ask a coding agent to run the script without `--cli` or `--mcp`, because the agent would read the output.
 :::
 
 
@@ -271,23 +325,15 @@ Do not use `-s project`: it writes the endpoint, and your access key with it, to
 
 ### Add Playwright MCP to Any MCP Client With a JSON Config
 
-Most MCP clients accept this configuration. Replace the value with the endpoint that `cdp-endpoint.mjs` printed:
+Many MCP clients read a JSON file with an `mcpServers` object. Pass that file to the script, and it adds the `testmu-browser` server, endpoint included, and keeps your other servers. For Cursor in your project folder:
 
-```json
-{
-  "mcpServers": {
-    "testmu-browser": {
-      "command": "npx",
-      "args": ["@playwright/mcp@latest"],
-      "env": {
-        "PLAYWRIGHT_MCP_CDP_ENDPOINT": "<endpoint printed by cdp-endpoint.mjs>"
-      }
-    }
-  }
-}
+```bash
+node cdp-endpoint.mjs "Playwright MCP" --mcp .cursor/mcp.json
 ```
 
-The [Playwright MCP README](https://github.com/microsoft/playwright-mcp) gives the exact setup steps for each client. Keep the file that holds the endpoint out of version control.
+For another client, replace `.cursor/mcp.json` with its config file. A client that uses a different layout, such as VS Code with its `servers` key, needs the entry moved under that key.
+
+The [Playwright MCP README](https://github.com/microsoft/playwright-mcp) gives the exact setup steps for each client. Keep that file out of version control.
 
 ### Run a First Browser Task Through Playwright MCP
 
@@ -315,14 +361,10 @@ playwright-cli install --skills
 
 ### Point Playwright CLI at Browser Cloud With a Config File
 
-Playwright CLI reads `.playwright/cli.config.json` from the folder it runs in. Put the endpoint in `browser.cdpEndpoint`:
+Playwright CLI reads `.playwright/cli.config.json` from the folder it runs in. The script writes the endpoint to `browser.cdpEndpoint` in that file:
 
-```json title=".playwright/cli.config.json"
-{
-  "browser": {
-    "cdpEndpoint": "<endpoint printed by cdp-endpoint.mjs>"
-  }
-}
+```bash
+node cdp-endpoint.mjs "Playwright CLI" --cli
 ```
 
 Add `.playwright/` to your `.gitignore`, because the file holds your access key.
@@ -351,7 +393,7 @@ playwright-cli close
 
 ## Change Platform and Idle Timeout for Playwright Sessions
 
-Edit `LT:Options` in `cdp-endpoint.mjs`, then generate a new endpoint:
+Edit `LT:Options` in `cdp-endpoint.mjs`, then run the setup command again:
 
 | Option | What it sets | Example |
 |---|---|---|
@@ -369,7 +411,7 @@ Edit `LT:Options` in `cdp-endpoint.mjs`, then generate a new endpoint:
 
 | Error or symptom | Cause and fix |
 |---|---|
-| `401 Unauthorized` with `Unauthorized, either Username or AccessKey is invalid` | Browser Cloud rejected the credentials in the endpoint. Check `LT_USERNAME` and `LT_ACCESS_KEY`, run `cdp-endpoint.mjs` again and replace the old endpoint. |
+| `401 Unauthorized` with `Unauthorized, either Username or AccessKey is invalid` | Browser Cloud rejected the credentials in the endpoint. Check `LT_USERNAME` and `LT_ACCESS_KEY`, then run the setup command again. |
 | A CDP connection timeout from Playwright MCP | Playwright MCP waits 30 seconds by default. Raise it with `--cdp-timeout` or `PLAYWRIGHT_MCP_CDP_TIMEOUT`, and allow outbound WebSocket traffic to `cdp.lambdatest.com` on port 443. |
 | Playwright CLI opens a local browser | The CLI did not find `.playwright/cli.config.json`. Run it from the folder that holds the `.playwright` folder. |
 | The session ends during a long pause | The agent sent no command for `idleTimeout` seconds. Raise `idleTimeout`, up to 1800. |
