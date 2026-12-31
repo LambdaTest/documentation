@@ -80,7 +80,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
     "dateModified": "2026-02-12T19:51:34+05:30"
   }) }}
 />
-You can test websites and apps on ChromeOS online, without a Chromebook. In <BrandName />, open **Real Time**, choose **Virtual Mobile**, and select **ChromeOS**. Pick the guide that matches what you are testing:
+You can test websites and apps on ChromeOS online, without a Chromebook. To run this without setup, use the [Chromebook testing emulator online](https://www.testmuai.com/test-on-chromebook/). In <BrandName />, open **Real Time**, choose **Virtual Mobile**, and select **ChromeOS**. Pick the guide that matches what you are testing:
 
 <div className="support_main">
   <a href="/support/docs/chrome-os-web-browser-testing/">
