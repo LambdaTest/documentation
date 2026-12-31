@@ -288,7 +288,7 @@ The sample repository keeps this file for Windows at `yaml/win/dotnet_playwright
 - **Timeouts** for executing your project
 - **Mode of execution** is [Autosplit](/support/docs/hyperexecute-auto-split-strategy/). You can also opt for [Matrix](/support/docs/hyperexecute-matrix-multiplexing-strategy/) or [Hybrid](/support/docs/hyperexecute-hybrid-strategy/) mode.
 - **Pre** commands, which install the npm `playwright` package at the same version as the NuGet package and build the project
-- **Framework** `dotnet/nunit`, so HyperExecute [discovers the NUnit tests](/support/docs/hyperexecute-dotnet-runners/) from the built assembly
+- **Framework** `dotnet/nunit`, so HyperExecute discovers the NUnit tests from the built assembly
 - **Runtime** .NET 8.0 and other necessary YAML parameters
 
 <VerifiedTag value="Verified" />
