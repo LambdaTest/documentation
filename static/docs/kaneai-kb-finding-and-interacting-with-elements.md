@@ -137,7 +137,7 @@ If an element is not visible in the current viewport, KaneAI can scroll to find 
 
 Many real-world flows open new tabs (e.g., clicking "Terms & Conditions" or a payment gateway).
 
-**Key rule:** When a new tab opens, you must explicitly switch to it before interacting with elements on that tab.
+**Key rule:** When an action opens a new tab or popup, KaneAI usually switches to it on its own. If a later step runs on the wrong tab, add a `switch to tab` instruction.
 
 | Action | Instruction |
 |---|---|
@@ -147,7 +147,7 @@ Many real-world flows open new tabs (e.g., clicking "Terms & Conditions" or a pa
 | Close a tab | `close the "Terms" tab` |
 | Return to original tab | `switch to the 1st tab` |
 
-Window management is currently not supported on KaneAI.
+Window management (resizing, moving or maximizing the browser window) is currently not supported on KaneAI. KaneAI handles a popup, such as a PayPal checkout, as a tab switch.
 
 ### Scenario: Checkout Flow That Opens Payment in New Tab
 
@@ -160,7 +160,7 @@ switch to the 1st tab
 assert "Payment Successful" is visible
 ```
 
-Always add a `switch to tab` instruction after any action that opens a new tab. Without it, subsequent instructions will execute on the wrong tab and fail.
+The `switch to tab` steps above make each tab change explicit. KaneAI usually moves to a new payment tab on its own, so you need them only when a step runs on the wrong tab.
 
 ## Hover & Multi-Step Interactions
 
