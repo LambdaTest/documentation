@@ -114,21 +114,21 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 1,
           "name": "Step 1: Create a Web Test",
-          "text": "Navigate to the KaneAI page and click the Desktop Browser option to create a new web test.",
+          "text": "In the AI Test Factory sidebar, select KaneAI Agent. Select Quick author below the prompt. Under Browser test, select Desktop.",
           "url": "https://www.testmuai.com/support/docs/kaneai-custom-headers/#step-1-create-a-web-test"
         },
         {
           "@type": "HowToStep",
           "position": 2,
           "name": "Step 2: Enable and Add Custom Headers",
-          "text": "In the Create a Web Test dialog, enable the Custom Headers toggle. Add your headers by entering a Header Name and Header Value for each row. Click the + button to add more rows. You can add up to 10 custom headers per session. If you provide a default header (e.g., Accept) in the Custom Headers section, it will override the browser's default value for that header.",
+          "text": "In Quick author, enable the Custom Headers toggle. Add your headers by entering a Header Name and Header Value for each row. Click the + button to add more rows. You can add up to 10 custom headers per session. If you provide a default header (e.g., Accept) in the Custom Headers section, it will override the browser's default value for that header.",
           "url": "https://www.testmuai.com/support/docs/kaneai-custom-headers/#step-2-enable-and-add-custom-headers"
         },
         {
           "@type": "HowToStep",
           "position": 3,
           "name": "Step 3: Start the Test Session",
-          "text": "Click Start Testing to launch the session. The headers you configured will be applied to all HTTP requests made during the session, including navigation requests and API calls.",
+          "text": "Select Author Test to launch the session. The headers you configured will be applied to all HTTP requests made during the session, including navigation requests and API calls.",
           "url": "https://www.testmuai.com/support/docs/kaneai-custom-headers/#step-3-start-the-test-session"
         }
       ]
@@ -155,15 +155,15 @@ Each custom header has a **Type** field that determines how the value is handled
 
 ### Step 1: Create a Web Test
 
-Navigate to the [KaneAI page](https://www.testmuai.com/login/?redirectTo=https://kaneai.lambdatest.com/objective) and click the **Desktop Browser** option to create a new web test.
+In the AI Test Factory sidebar, select **KaneAI Agent**. Select **Quick author** below the prompt. Under **Browser test**, select **Desktop**.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/features/custom_headers/create_web_test_custom_headers.png').default} alt="KaneAI objective page" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/test-manager/ai-test-factory/desktop.webp').default} alt="Desktop selected under Browser test in Quick author" className="doc_img"/>
 
 ### Step 2: Enable and Add Custom Headers
 
-In the **Create a Web Test** dialog, enable the **Custom Headers** toggle. Add your headers by entering a **Header Name** and **Header Value** for each row. Click the **+** button to add more rows.
+In **Quick author**, enable the **Custom Headers** toggle. Add your headers by entering a **Header Name** and **Header Value** for each row. Click the **+** button to add more rows.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/features/custom_headers/add-custom-headers.png').default} alt="Add custom headers in web test" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/test-manager/ai-test-factory/headers.png').default} alt="Custom Headers enabled with columns for Header Name, Type and Header Value" className="doc_img"/>
 
 :::note
 You can add up to 10 custom headers per session.
@@ -175,7 +175,7 @@ If you provide a default header (e.g., `Accept`) in the Custom Headers section, 
 
 ### Step 3: Start the Test Session
 
-Click **Start Testing** to launch the session. The headers you configured will be applied to all HTTP requests made during the session, including navigation requests and API calls.
+Select **Author Test** to launch the session. The headers you configured will be applied to all HTTP requests made during the session, including navigation requests and API calls.
 
 <img loading="lazy" src={require('../assets/images/kane-ai/features/custom_headers/custom_headers_appliend.png').default} alt="Custom headers applied in API call" className="doc_img"/>
 
@@ -191,11 +191,11 @@ Navigate to the advanced settings for your Mobile Browser test and enable the **
 
 During an active authoring session, click **Advanced Settings** in the top navigation bar to view the custom headers applied to the current session.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/features/custom_headers/view_custom_headers_while_authoring.png').default} alt="Advanced Settings link in authoring session" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/test-factory/headers.png').default} alt="Advanced Settings in the active Web Agent toolbar" className="doc_img"/>
 
-The **Advanced Settings** panel displays all configured custom headers along with their values. Secret values are shown in their `{{secrets.org.<name>}}` format.
+In **Advanced Settings**, expand **Custom Headers** to see the header names and values. Secret values are shown in their `{{secrets.org.<name>}}` format.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/features/custom_headers/custom_headers_modal.png').default} alt="Custom headers in Advanced Settings panel" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/test-factory/headerdetail.jpg').default} alt="Custom Headers expanded in Advanced Settings showing the X-Demo header and example value" className="doc_img"/>
 
 ## View Custom Headers on the Test Summary Page
 

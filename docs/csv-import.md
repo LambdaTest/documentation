@@ -105,17 +105,19 @@ Follow these steps to import test cases using a CSV file:
 
 ### 1. Upload CSV file
 - **Choose Project:** Select the project into which you want to import the test cases.
-- **CSV Upload Option:** If you have created a new project, you’ll see the **Drop your CSV or browse** option. Alternatively, navigate to ` Add Test Case > Import CSV ` to initiate the import.
+- Under **Test Manager**, select **Test cases**. Open the arrow next to **Add Test Case** and select **Import CSV**. In a new project, you can also use **Drop your CSV or browse**.
 
-<img loading="lazy" src={require('../assets/images/mobile-app-testing/csv-import/empty_project.png').default} alt="empty_project" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/test-manager/test-factory/tm-csvmenu.png').default} alt="Import CSV in the Add Test Case menu" className="doc_img"/>
+
+- Drop your CSV file into the upload area or select **browse**.
+
+<img loading="lazy" src={require('../assets/images/test-manager/test-factory/tm-csv.png').default} alt="Upload CSV File area with the browse link and 10 MB limit" className="doc_img"/>
 
 - **Select CSV Layout:** Tell Test Manager how your file is arranged:
   - **Test cases use a single row** — steps, outcomes, or BDDs of a test case are combined in one row and indexed like: ``` 1. Go to lambdatest.com 2. click on login button ```
   - **Test cases use multiple rows** — steps, outcomes, or BDDs of a test case are provided in separate rows.
 - **File Preview:** After selecting your CSV file, a preview will appear displaying the contents of the file to be imported, along with the number of valid rows found.
 - **Next Step:** Click Next to proceed to the Field Mapping stage.
-
-<img loading="lazy" src={require('../assets/images/mobile-app-testing/csv-import/upload_csv.png').default} alt="upload_csv" className="doc_img"/>
 
 ### 2. Map fields
 In this step, you will map the CSV file headers to corresponding fields in Test Manager. This enables Test Manager to understand where each piece of information from the CSV should be placed.

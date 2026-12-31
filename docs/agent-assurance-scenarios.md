@@ -406,7 +406,7 @@ Rules a hand-written file must follow:
 - `file_exists` needs a `filesystem` proof on the same criterion. `times` goes only with `expect: called`.
 - One outcome per criterion. Never put a secret value in the file.
 
-The check is `rook scenarios list`, which refuses a file that breaks the format. A scenario file that is not valid YAML is skipped without a message, so check that your scenario is listed.
+The check is `rook scenarios list`, which refuses a file that breaks the format. Since 0.2.0 it also stops on a file that is not valid YAML: it names the file and the line, and exits with code `2`. Every other command that reads the scenarios stops on that file too, until you repair or delete it.
 
 ```bash
 rook scenarios list --json > scenarios.json

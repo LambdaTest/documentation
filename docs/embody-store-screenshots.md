@@ -31,7 +31,7 @@ For other tasks you can hand to an agent, see the [TestMu Embody use cases](/sup
 | Plan | Free and up |
 
 :::note
-Credit rates, prices and limits are subject to change. For how credits and plans work, see [How do credits and plans work in TestMu Embody?](/support/docs/embody-credits-plans/). To run your first session, see [How to start your first TestMu Embody session](/support/docs/embody-quickstart/).
+For how credits and plans work, see [How do credits and plans work in TestMu Embody?](/support/docs/embody-credits-plans/). To run your first session, see [How to start your first TestMu Embody session](/support/docs/embody-quickstart/).
 :::
 
 ## Ask

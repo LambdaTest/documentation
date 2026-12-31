@@ -83,12 +83,12 @@ TOTP variables are now **global by default**. You create them once and reuse the
 
 ## How It Works
 
-1. **Create a global TOTP variable** from the **Variables > TOTP Variables** page or via the `/totp` slash command during authoring.
+1. **Create a global TOTP variable** from the **Library** > **TOTP variables** page or via the `/totp` slash command during authoring.
 2. Give the variable a name (e.g., `sso_totp`) and supply the Base32 secret key.
 3. At runtime KaneAI calculates the correct six‑digit code every 30 seconds.
 4. Reference the code in any test step using `{{totp.variable_name}}`.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/features/totp/totp-variables-page.png').default} alt="TOTP Variables page in Test Manager" className="doc\_img"/>
+<img loading="lazy" src={require('../assets/images/test-manager/ai-test-factory/totp.jpg').default} alt="TOTP variables selected in the Library navigation" className="doc_img"/>
 
 ## Prerequisites
 
@@ -101,9 +101,9 @@ TOTP variables are now **global by default**. You create them once and reuse the
 
 You can create a global TOTP variable in two ways:
 
-#### Option A: From the Variables Page
+#### Option A: From Library {#option-a-from-the-variables-page}
 
-1. Open **Test Manager** and navigate to **Variables > TOTP Variables**.
+1. In the AI Test Factory sidebar, select **Library**. Under **Variables**, select **TOTP variables**.
 2. Click **+ Create new**.
 3. Enter a **Variable Name** (e.g., `sso_totp`).
 4. Enter the **TOTP Secret Key**: paste the Base32 secret directly or reference an org secret using `{{` syntax.
@@ -114,9 +114,11 @@ You can create a global TOTP variable in two ways:
 #### Option B: From the Authoring Session
 
 1. Start a KaneAI authoring session and press **/**.
-2. Choose **Add TOTP Authentication Key**.
-3. Provide a **Variable Name** and the **Base32 secret key**.
-4. Click **Save**. The variable is created globally and is immediately available across all test cases and modules.
+2. Choose **TOTP Authentication Key**.
+3. Enter a **Variable Name**. In **TOTP Secret Key**, enter a Base32 key or reference an organization secret using `{{`.
+4. Select **Create TOTP Variable**. The variable is available globally across test cases and modules.
+
+<img loading="lazy" src={require('../assets/images/kane-ai/new-experience/totp.jpg').default} alt="Create TOTP Variable dialog with a variable name and a blank TOTP Secret Key field" className="doc_img"/>
 
 ### Use a TOTP Variable in Your Test
 
