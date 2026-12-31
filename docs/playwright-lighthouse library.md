@@ -233,7 +233,7 @@ With the script ready, set your credentials and run the test so the report is ge
 ### Set Up Your Authentication
 ***
 
-You need your TestMu AI credentials to run automation scripts on TestMu AI. To obtain access credentials, [purchase a TestMu AI plan](https://billing.lambdatest.com/billing/plans) or open the [TestMu AI Automation Dashboard](https://www.testmuai.com/login/?redirectTo=https://appautomation.lambdatest.com/). Then set your TestMu AI `Username` and `Access Key` in environment variables with the following commands.
+You need your TestMu AI credentials to run automation scripts on TestMu AI. To obtain access credentials, [purchase a TestMu AI plan](https://billing.lambdatest.com/billing/plans) or open the [TestMu AI Automation Dashboard](https://www.testmuai.com/login/?redirectTo=https://automation.lambdatest.com/build). Then set your TestMu AI `Username` and `Access Key` in environment variables with the following commands.
 
 <Tabs className="docs__val">
 

@@ -136,7 +136,7 @@ To unlock this feature, purchase or upgrade to the required [plan](https://www.t
 
 ### Step 1: Open a Real Device Session
 
-Log in to your [App Live Dashboard](https://www.testmuai.com/login/?redirectTo=https://accounts.lambdatest.com/dashboard), upload your app, and select a **real device** (Android or iOS).
+Log in to your [App Live Dashboard](https://www.testmuai.com/login/?redirectTo=https://applive.lambdatest.com/app), upload your app, and select a **real device** (Android or iOS).
 
 ---
 
