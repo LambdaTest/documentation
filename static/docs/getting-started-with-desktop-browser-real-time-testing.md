@@ -2,7 +2,7 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-Real-Time Desktop Web Browser Testing on TestMu AI allows you to test your websites and web applications directly on live desktop browsers. This approach allows developers, testers, and QA professionals to interact with their web applications across various browser environments, operating systems, and versions without the need to configure complex infrastructure on local machines.
+Real-Time Desktop Web Browser Testing on TestMu AI allows you to test your websites and web applications directly on live desktop browsers. This approach allows developers, testers, and QA professionals to interact with their web applications across various browser environments, operating systems, and versions without the need to configure complex infrastructure on local machines. For what the product covers, see the [real time browser testing](https://www.testmuai.com/live-testing/) page.
 
 **Free plan limits**
 
