@@ -189,6 +189,7 @@ The profile should record the variable name; its script reads process.env.VARIAB
 
 ### HTTP agent returns 401 or 403
 
+- Since 0.3.4, the result says that the agent did not accept the call, the other scenarios still run, and `rook run` exits 1 when the agent answered only with errors.
 - Confirm the profile header scheme and variable name.
 - Confirm the stored value is for the target agent, not the Rook controller.
 - Check whether the endpoint expects a different tenant, scope, audience, or environment.
@@ -241,7 +242,7 @@ Since 0.1.30, with nobody to approve its plan (CI, no terminal, or --yes), rook 
 headless generate needs --total N, or --replace with nothing else (it writes only those): nobody can approve the plan here, so --total is the most it may write — nothing analysed or spent
 ```
 
-Add --total. --replace &lt;ids&gt; with nothing else, and --resume &lt;plan-id&gt;, need none. For generate, exit 2 also covers a flag value it refuses, no active agent, and a run it could not finish; it never means a scenario failed. See [Exit Codes](/support/docs/agent-assurance-command-reference/#exit-codes).
+Add --total. --replace &lt;ids&gt; with nothing else, --resume &lt;plan-id&gt;, and, since 0.3.0, [--from-scan](/support/docs/rook-scan/#test-the-findings) need none. For generate, exit 2 also covers a flag value it refuses, no active agent, and a run it could not finish; it never means a scenario failed. See [Exit Codes](/support/docs/agent-assurance-command-reference/#exit-codes).
 
 ### Nothing matched a selector
 
@@ -255,8 +256,7 @@ Read the grouped skip reasons, then fix the first execution blocker:
 - A recognized input kind and a hook that can deliver it
 - Readable response type
 - Conversation mapping
-- Required MCP verifier
-- For attack patterns: fixture seeding, a `collect` hook, or `open` and `close` hooks for a fresh session (see [hooks for red-team scenarios](/support/docs/rook-profiles-and-hooks/#red-team-hooks))
+- For attack patterns: fixture seeding, a `collect` hook, `open` and `close` hooks for a fresh session, or, since 0.2.4, `open`, `revoke`, and `collect` hooks for credential revocation (see [hooks for red-team scenarios](/support/docs/rook-profiles-and-hooks/#red-team-hooks))
 
 Rook recognizes text, text+file, url, pr_ref, image, and structured input kinds. Recognition alone does not prove your hook uploads an attachment or sends an image correctly: inspect the saved request and profile capabilities. Unknown input kinds and unsupported conversation setup can still block execution.
 
