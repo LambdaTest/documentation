@@ -270,8 +270,8 @@ AI Build Summary uses your organization's AI credits, the same credits used by t
 
 | What is charged | Credits |
 | :--- | :--- |
-| Each analyzed screenshot, small or normal size | \~1–4 credits |
-| Each analyzed screenshot, large or full-page | \~5–8 credits |
+| Each analyzed screenshot, small or normal size | \~4–8 credits |
+| Each analyzed screenshot, large or full-page | \~10–20 credits |
 | Grouping the changes and writing the build summary | A small additional amount, once per build |
 
 - Only screenshots that differ from their baseline are analyzed. Unchanged screenshots consume no credits.

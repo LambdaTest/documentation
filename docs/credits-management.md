@@ -331,12 +331,12 @@ Credits pay for the AI analysis only. The screenshots themselves count toward yo
 
 * A page or screen that fits within a typical device viewport (e.g., one laptop or mobile screen)
 * Examples: login page, product details, simple dashboard
-* **Consumes \~1–4 credits** (most common)
+* **Consumes \~4–8 credits** (most common)
 
 **Large Screenshot**
 * A long or content‑heavy page beyond the standard viewport (full‑page scroll, data‑heavy dashboards)
 * Examples: full home page, long reports, multi‑section dashboards
-* **Consumes \~5–8 credits** (less common)
+* **Consumes \~10–20 credits** (less common)
 
 **In summary:** The bigger and more content‑heavy the screenshot, the more credits it consumes.
 
@@ -350,7 +350,7 @@ Credits pay for the AI analysis only. The screenshots themselves count toward yo
 
 **Screenshot analysis**
 
-* Each screenshot that differs from its baseline is analyzed once, at the same rate as [SmartUI Visual AI](#smartui-visual-ai): **\~1–4 credits** for a small or normal screenshot and **\~5–8 credits** for a large one.
+* Each screenshot that differs from its baseline is analyzed once, at the same rate as [SmartUI Visual AI](#smartui-visual-ai): **\~4–8 credits** for a small or normal screenshot and **\~10–20 credits** for a large one.
 * Screenshots that match their baseline are not analyzed and consume no credits.
 * At most **100 screenshots** per build are analyzed, so a build is never charged for more than 100 screenshots.
 * The analysis is saved with the screenshot. Opening **Visual AI** or the **AI Summary** panel for a screenshot that is already analyzed does not consume credits again.
