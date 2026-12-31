@@ -572,6 +572,10 @@ KaneAI handles iFrames automatically in most cases. If not, use a JS snippet:
 document.querySelector('iframe.editor').contentDocument.body.innerHTML = '<p>Test content</p>';
 ```
 
+## Payment Card Fields Inside iFrames
+
+Payment gateways usually render card fields inside iframes served from their own domain. On a desktop browser, KaneAI types into these card fields with no iframe switch or JS step. This is confirmed for Stripe, Square, Braintree, NMI and Authorize.net (Accept.js hosted form). The 3D Secure (3DS) check works too.
+
 ## Search Fields with Autocomplete
 
 Many search fields show suggestions as you type. Handle these by typing, waiting for suggestions, then selecting.
