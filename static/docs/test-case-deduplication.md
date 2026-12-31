@@ -25,7 +25,7 @@ A test case that has only a title, with no steps or description, is still scanne
 
 ## Run a duplicate scan
 
-1. Open your project in Test Manager and go to the **Test Cases** tab. Click **Review Duplicates** in the toolbar.
+1. In your project, select **Test cases** under **Test Manager**. Select **Review Duplicates** in the toolbar.
 
 2. In the **Review Duplicates** panel, configure **Scan Settings**:
 

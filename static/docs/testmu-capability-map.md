@@ -22,6 +22,8 @@ Switching automation platforms can seem challenging, but a clear capability comp
 
 TestMu AI provides a cloud-based test execution environment that supports various automation frameworks, real device testing, visual validations, debugging tools, and analytics, making it a flexible option for organizations aiming to optimize and modernize their testing workflows.
 
+Mapping capabilities across hundreds of tests is work our engineers take on in [QA outsourcing for teams with an existing suite](https://www.testmuai.com/qa-outsourcing-services/#existing-tests).
+
 ## Authentication & TestMu AI Hub Configuration
 
 To migrate your automation tests from BrowserStack or Sauce Labs to TestMu AI, you must add TestMu AI authentication credentials and configure the execution hub endpoint.

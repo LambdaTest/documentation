@@ -45,7 +45,7 @@
   }) }}
 />
 
-In this documentation, you will learn how to configure and run your **Kotlin** automation testing scripts with **Appium** on TestMu AI, set the desired capabilities for appium testing, and other advanced features of TestMu AI.
+This guide runs a Kotlin Appium project on TestMu AI real devices. You clone the sample, upload an `.apk` or `.ipa`, point the script at the TestMu AI hub, and run it from your IDE.
 
 ## Prerequisites
 
@@ -53,6 +53,7 @@ In this documentation, you will learn how to configure and run your **Kotlin** a
 - Install the latest version of [**IntelliJ IDEA**](https://www.jetbrains.com/idea/). You can use any other IDE also.
 - Download and install [**Maven**](https://maven.apache.org/). You can use [**Homebrew**](https://brew.sh/) package manager for Linux/macOS.
 - Make sure that Kotlin plugins are enabled/installed in the IntelliJ IDEA if you are using a previous version.
+- The sample uses Appium Java client 7.6.0 and Selenium 3.141.59, listed in its `pom.xml`. With Selenium 4.9 or later, put TestMu AI capabilities inside `LT:Options`.
 
 ## Try our Sample Repository
 
@@ -69,17 +70,17 @@ You need to export your environment variables *LT_USERNAME* and *LT_ACCESS_KEY* 
   {`export LT_USERNAME="${ YOUR_LAMBDATEST_USERNAME()}"
 export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
-  {`set LT_USERNAME="${ YOUR_LAMBDATEST_USERNAME()}"
-set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
+  {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
+set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
 
 ### Step 3: Upload your Application
 Upload your **_iOS_** application (.ipa file) or **_android_** application (.apk or .aab file) to the TestMu AI servers using our **REST API**. You need to provide your **Username** and **AccessKey** in the format `Username:AccessKey` in the **cURL** command for authentication.
 
 Make sure to add the path of the **appFile** in the cURL request. Below is an example cURL request to upload your app using our REST API:
 
-      {`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "appFile=@"/Users/macuser/Downloads/proverbial_android.apk"" -F "name="proverbial_app""`}
+      {`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "appFile=@/Users/macuser/Downloads/proverbial_android.apk" -F "name=proverbial_app"`}
 
-      {`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "url=:https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_android.apk" -F "name=Proverbial_App"`}
+      {`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "url=https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_android.apk" -F "name=Proverbial_App"`}
 
 - If you do not have any **.apk** or **.ipa** file, you can run your sample tests on TestMu AI by using our sample apps, :link: [Android app](https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_android.apk) or :link: [iOS app](https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_ios.ipa).
 
@@ -89,7 +90,7 @@ Make sure to add the path of the **appFile** in the cURL request. Below is an ex
 
 An automation script for the sample application available above has been provided here. Ensure to update the `APP_URL`, `username` and `accesKey` in the code scripts before running the tests.
 
-```java title="android.kt"
+```kotlin title="AndroidAppAutomation.kt"
 import io.appium.java_client.MobileBy
 import io.appium.java_client.MobileElement
 import io.appium.java_client.android.AndroidDriver
@@ -98,7 +99,7 @@ import org.junit.jupiter.api.Test
 import org.openqa.selenium.remote.DesiredCapabilities
 import java.net.URL
 
-class android {
+class AndroidAppAutomation {
 
 @Test
 fun `sample test`() {
@@ -126,7 +127,7 @@ caps.setCapability("name", "Sample Test Kotlin")
 caps.setCapability("console", true)
 caps.setCapability("network", false)
 caps.setCapability("visual", true)
-caps.setCapability("device log", true)
+caps.setCapability("devicelog", true)
 
 val app = AndroidDriver<AndroidElement>(hub, caps)
 
@@ -174,7 +175,7 @@ app.quit()
 }
 ```
 
-```java title="iOS.kt"
+```kotlin title="IOSAppAutomation.kt"
 import io.appium.java_client.MobileBy
 import io.appium.java_client.MobileElement
 import io.appium.java_client.remote.AppiumCommandExecutor
@@ -186,7 +187,7 @@ import org.junit.jupiter.api.Test
 import org.openqa.selenium.remote.DesiredCapabilities
 import java.net.URL
 
-class iOS {
+class IOSAppAutomation {
 
 @Test
 fun `sample test`() {
@@ -212,7 +213,7 @@ caps.setCapability("name", "Sample Test Kotlin")
 caps.setCapability("console", true)
 caps.setCapability("network", false)
 caps.setCapability("visual", true)
-caps.setCapability("device log", true)
+caps.setCapability("devicelog", true)
 
 val app = IOSDriver<IOSElement>(hub, caps)
 
@@ -250,9 +251,9 @@ app.quit()
 }
 ```
 
-- You must set **isRealMobile** capability to `False` in the config file to run on **Virtual Devices**
+- To run on **Virtual Devices**, set the **isRealMobile** capability to `false`
 
-- You must set **isRealMobile** capability to `False` in the config file to run on **Virtual Devices**
+- To run on **Virtual Devices**, set the **isRealMobile** capability to `false`
 
 ### Step 5: Configure the Test Capabilities
 You can update your custom capabilities in test scripts. In this sample project, we are passing platform name, platform version, device name and app url _(generated earlier)_ along with other capabilities like build name and test name via capabilities object.
@@ -273,7 +274,7 @@ caps.setCapability("name", "Sample Test Kotlin")
 caps.setCapability("console", true)
 caps.setCapability("network", false)
 caps.setCapability("visual", true)
-caps.setCapability("device log", true)
+caps.setCapability("devicelog", true)
 ```
 
 ```java
@@ -292,12 +293,12 @@ caps.setCapability("name", "Sample Test Kotlin")
 caps.setCapability("console", true)
 caps.setCapability("network", false)
 caps.setCapability("visual", true)
-caps.setCapability("device log", true)
+caps.setCapability("devicelog", true)
 ```
 
-- You must set **isRealMobile** capability to `False` in the config file to run on **Virtual Devices**
+- To run on **Virtual Devices**, set the **isRealMobile** capability to `false`
 
-- You must add the generated **APP_URL** to the `app` capability in the config file.
+- Put the generated **APP_URL** in the `app` capability.
 - You can generate capabilities for your test requirements with the help of our inbuilt [**Capabilities Generator tool**](https://www.testmuai.com/capabilities-generator/).For more details, please refer to our guide on [**Desired Capabilities in Appium**](/support/docs/desired-capabilities-in-appium/).
 
 ### Step 6: Execute and Monitor your Tests
@@ -323,7 +324,11 @@ appium-skill/
 ├── SKILL.md
 └── reference/
 ├── playbook.md
-└── advanced-patterns.md
+├── cloud-integration.md
+├── hybrid-apps.md
+├── ios-specific.md
+├── javascript-patterns.md
+└── python-patterns.md
 ```
 
 It provides structured guidance for:

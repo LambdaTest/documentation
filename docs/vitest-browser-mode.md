@@ -53,7 +53,7 @@ Before you start, make sure you have the following:
 
 | Requirement | Version or detail | Why it is needed |
 | --- | --- | --- |
-| TestMu AI account | Any plan with Automation access | Sessions run on the Automation Grid. [Sign up](https://accounts.lambdatest.com/register) if you do not have an account. |
+| TestMu AI account | Any plan with Automation access | Sessions run on the Automation Grid. [Sign up](https://www.testmuai.com/register/?redirectTo=https://automation.lambdatest.com/build) if you do not have an account. |
 | Username and access key | From the Automation Dashboard | The package authenticates with these. Click **Access Key** at the top right of the [Automation Dashboard](https://automation.lambdatest.com/build) to copy both. |
 | Node.js | 22.12 or newer | Required by `@lambdatest/vitest`. |
 | Vitest | 4.1 or newer (tested with 5.1) | Browser Mode with the provider API the package plugs into. |

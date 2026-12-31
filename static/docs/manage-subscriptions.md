@@ -2,7 +2,9 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-It's easy to manage your subscriptions by upgrading, removing, and switching the current plan. For example - upgrading from a free plan to a premium plan, removing an existing plan or switch from a monthly plan to an annual plan.
+You can change your TestMu AI plan yourself from **Billing**: [upgrade from the free plan](#upgrading-from-free-plan), [add](#adding-a-new-plan) or [remove](#removing-an-existing-plan) a plan, [switch to annual billing](#switching-from-monthly-to-annual-plan), or [cancel](#canceling-the-current-plan-subscription). For what each plan costs, see [pricing](https://www.testmuai.com/pricing/).
+
+Before you cancel or change a plan, note that the AI credits that came with it are removed. Credits you bought separately stay. See [credit types and expiry](/support/docs/credits-management/#credit-types-and-expiry).
 
 ## Upgrading From Free Plan
 
@@ -10,7 +12,7 @@ It's easy to manage your subscriptions by upgrading, removing, and switching the
 
 2. Click **Upgrade** on the top right corner of the dashboard.
 
-3. From the left-flexbox, choose the plan as per your choice and requirement. Then click **GET STARTED**.
+3. In the panel on the left, choose the plan you need. Then click **GET STARTED**.
 
 4. It will redirect you to the checkout page. Verify the details and then select **PROCEED TO CHECKOUT**.
 

@@ -25,25 +25,21 @@
 
 # How to Set Up the Playwright Test Environment on TestMu AI
 
-
 When you run Playwright End-to-End (E2E) testing on TestMu AI, you set the operating system, browser, and session behavior through capabilities passed to the CDP endpoint. Configuring these capabilities lets you select browser-OS combinations, organize builds, change desktop resolution, and capture debug logs. The TestMu AI Capabilities Generator can auto-create the capabilities class for your Playwright automation scripts.
 
 ## Choosing the Browser and OS
-
 
 Every Playwright run needs a target browser and platform. Define the `browserName`, `browserVersion`, and `platform` capabilities in your automation scripts to choose the combination you want.
 
 | Key | Expected Values | Description | Capability|
 | -------- | -----| ------------ | --------------|
-| browserName   |  Chrome, Microsoft Edge **Playwright Bundled Browsers**: pw-chromium, pw-webkit, and pw-firefox |   Specify the browser to test on    |  `const capability = {"browserName": "pw-webkit"}`|
+| browserName   |  `Chrome`, `MicrosoftEdge` **Playwright Bundled Browsers**: pw-chromium, pw-webkit, and pw-firefox |   Specify the browser to test on    |  `const capability = {"browserName": "pw-webkit"}`|
 | browserVersion  |  Chrome 83 & above, Edge 83 & above | Specify the browser version to test on |  `const capability = {"browserVersion": "latest"}`|
-| platform  |  **Windows**: 11, 10, 8, 8.1, 7  **macOS**: Monterey, Big Sur, Catalina, Mojave |    Specify the platform name    | `const capability = { "LT:Options": {"platform": "Windows 10",}}` |
+| platform  |  **Windows**: 11, 10, 8, 8.1, 7  **macOS**: Sequoia, Sonoma, Ventura, Monterey, Big Sur, Catalina, Mojave |    Specify the platform name    | `const capability = { "LT:Options": {"platform": "Windows 10",}}` |
 
 ### Playwright Supported Browsers
 
-
 Each Playwright version ships with its own bundled browser builds. The table below lists the compatible bundled browsers you can use to run tests on TestMu AI for each Playwright version.
-
 
 View compatible bundled browsers for each Playwright version
 
@@ -59,17 +55,17 @@ View compatible bundled browsers for each Playwright version
 | v1.37               | **Chromium** 116.0  **Firefox** 115.0  **WebKit** 17.0 |
 | v1.36               | **Chromium** 115.0  **Firefox** 115.0  **WebKit** 17.0 |
 | v1.35               | **Chromium** 115.0  **Firefox** 113.0  **WebKit** 16.4 |
-| v1.34               | **Chromium** 115.0  **Firefox** 113.0  **WebKit** 16.4 |
+| v1.34               | **Chromium** 114.0  **Firefox** 113.0  **WebKit** 16.4 |
 | v1.33               | **Chromium** 113.0  **Firefox** 112.0  **WebKit** 16.4 |
 | v1.32               | **Chromium** 112.0  **Firefox** 111.0  **WebKit** 16.4 |
 | v1.31               | **Chromium** 111.0  **Firefox** 109.0  **WebKit** 16.4 |
 | v1.30               | **Chromium** 110.0  **Firefox** 108.0  **WebKit** 16.4 |
-| v1.29               | **Chromium** 109.0  **Firefox** 107.0  **WebKit** 16.0 |
+| v1.29               | **Chromium** 109.0  **Firefox** 107.0  **WebKit** 16.4 |
 | v1.28               | **Chromium** 108.0  **Firefox** 106.0  **WebKit** 16.4 |
 | v1.27               | **Chromium** 107.0  **Firefox** 105.0  **WebKit** 16.0 |
 | v1.26               | **Chromium** 106.0  **Firefox** 104.0  **WebKit** 16.0 |
 | v1.25               | **Chromium** 105.0  **Firefox** 103.0  **WebKit** 16.0 |
-| v1.24               | **Chromium** 103.0  **Firefox** 102.0  **WebKit** 16.0 |
+| v1.24               | **Chromium** 104.0  **Firefox** 102.0  **WebKit** 16.0 |
 | v1.23               | **Chromium** 103.0  **Firefox** 100.0  **WebKit** 15.4 |
 | v1.22               | **Chromium** 102.0  **Firefox** 99.0  **WebKit** 15.4  |
 | v1.21               | **Chromium** 101.0  **Firefox** 98.0  **WebKit** 15.4  |
@@ -80,15 +76,11 @@ View compatible bundled browsers for each Playwright version
 | v1.16               | **Chromium** 97.0  **Firefox** 93.0  **WebKit** 15.4   |
 | v1.15               | **Chromium** 96.0  **Firefox** 92.0  **WebKit** 15.0   |
 
-
-
 ### Bundled Browser Versions
-
 
 For running tests on Playwright's bundled browsers, see [Playwright Bundled Browser Support](/support/docs/playwright-bundled-browser-support/).
 
 ## Organizing Tests
-
 
 Naming and tagging your runs makes them easier to find and filter in the TestMu AI dashboard. Use the following capabilities to name test cases and group your Playwright builds by build number, build name, test tags, and build tags.
 
@@ -100,10 +92,7 @@ Naming and tagging your runs makes them easier to find and filter in the TestMu 
 | tags   |  ["tag1", "tag2", "tag3"] |  Group your Playwright tests |``const capability = {"LT:Options": { "tags": ["tag1", "tag2", "tag3"], }}`` |
 | buildTags   |  ["build1", "build2", "build3"] |  Group your Playwright builds |`const capability = {"LT:Options": { "buildTags": ["build1", "build2", "build3"] }}` |
 
-
-
 ## Changing Desktop Resolutions
-
 
 Playwright tests run at `1920x1080` by default for desktop browsers. Set the `resolution` capability when you need to reproduce a specific screen size. The supported values per platform are listed below.
 
@@ -113,10 +102,7 @@ Playwright tests run at `1920x1080` by default for desktop browsers. Set the `re
 
 ## Changing Browser Window Size
 
-
 The viewport controls the drawable area inside the browser, separate from the desktop resolution. The default viewport for Playwright tests is 1280x720. To set a different viewport, create the browser context with the size you want, as shown below.
-
-
 
 ```js
 // Create context with given viewport
@@ -124,11 +110,9 @@ const context = await browser.newContext({
 viewport: { width: 1280, height: 1024 }
 });
 ```
-The above Playwright test runs on a default viewport of 1280x1024. However, you can also select any other viewport when creating a `new context`.
+This context uses a 1280x1024 viewport. Pass any other size in the same way.
 
 If you resize viewport for individual page then run the below command.
-
-
 
 ```js
 await page.setViewportSize({ width: 1600, height: 1200 });
@@ -136,12 +120,9 @@ await page.setViewportSize({ width: 1600, height: 1200 });
 
 ## Setting Browser Options
 
-
 Playwright lets you pass browser arguments to Chromium based browsers. For Chrome and Edge, set browser options through the `'goog:chromeOptions'` and `'ms:edgeOptions'` capabilities, as shown below.
 
 **For Chrome**
-
-
 
 ```js
 const { chromium } = require('playwright');
@@ -169,13 +150,11 @@ wsEndpoint: `wss://cdp.lambdatest.com/playwright?capabilities=${encodeURICompone
 
   **For Edge**
 
-
-
 ```js
 const { chromium } = require('playwright');
 
 const capabilities = {
-'browserName': 'Chrome', // Browsers allowed: `Chrome`, `MicrosoftEdge`, `pw-chromium`, `pw-firefox` and `pw-webkit`
+'browserName': 'MicrosoftEdge', // Browsers allowed: `Chrome`, `MicrosoftEdge`, `pw-chromium`, `pw-firefox` and `pw-webkit`
 'browserVersion': 'latest',
 'LT:Options': {
 'platform': 'Windows 10',
@@ -199,10 +178,7 @@ wsEndpoint: `wss://cdp.lambdatest.com/playwright?capabilities=${encodeURICompone
 
 ## Getting Session Details
 
-
 Each Playwright test on TestMu AI generates logs and metadata tied to its session. To retrieve details such as the test ID, status, and log URLs for the current session, add the snippet below to your Playwright test scripts.
-
-
 
 ```js
 let response = JSON.parse(await page.evaluate(_ => {}, `lambdatest_action: ${JSON.stringify({ action: 'getTestDetails' })}`))
@@ -210,8 +186,6 @@ console.log(response);
 ```
 
 Upon executing the script, you will get the details for the particular test session as a JSON response as shown below.
-
-
 
 ```js
 {
@@ -244,7 +218,6 @@ status: 'success'
 
 ## Configuring Geolocation
 
-
 Geolocation testing lets you verify how your application behaves for users in different countries. Run your Playwright tests across 53+ geographies with the `'geoLocation'` capability, as shown below.
 
 | Key | Values | Description | Capability |
@@ -252,7 +225,6 @@ Geolocation testing lets you verify how your application behaves for users in di
 | geoLocation   |  US | Represents the geolocation - United States  |`const capabilities = { "LT:Options": { 'geoLocation': 'US', }}`  |
 
 ## Debugging Tests
-
 
 When a test fails on TestMu AI, the captured logs help you trace what went wrong. Enable the debugging capabilities below to record network logs, console logs, and video for your Playwright sessions.
 
@@ -264,8 +236,7 @@ When a test fails on TestMu AI, the captured logs help you trace what went wrong
 
 ## Marking Tests as Passed or Failed
 
-
-A test that fails on your local instance can pass on TestMu AI, so the automatic status does not always reflect your intended outcome. Mark each test as **Passed** or **Failed** explicitly to record the result you expect.
+TestMu AI marks a run that finishes as **Completed**, not as passed. To see pass and fail results in the dashboard, set the status from your test.
 
 By default, the Status of each test that runs successfully is marked as **Completed**, and if there are any issues, the Status is marked as **Failed**.
 
@@ -273,15 +244,11 @@ Shown below is syntax how to mark Playwright tests as **Passed** or **Failed**.
 
 1. To mark test status as **passed**.
 
-
-
 ```js
 await page.evaluate(_ => {}, `lambdatest_action: ${JSON.stringify({ action: 'setTestStatus', arguments: { status:'passed', remark: 'Title matched' } })}`)
 ```
 
 2. To mark test status as **failed**.
-
-
 
 ```js
 await page.evaluate(_ => {}, `lambdatest_action: ${JSON.stringify({ action: 'setTestStatus', arguments: { status:'failed', remark: 'Title not matched' } })}`)
@@ -289,14 +256,13 @@ await page.evaluate(_ => {}, `lambdatest_action: ${JSON.stringify({ action: 'set
 
 ## Capabilities Reference
 
-
 This is the complete set of capabilities you can configure for Playwright tests on TestMu AI. The TestMu AI Capabilities Generator can auto-create this capabilities class for your scripts.
 
 | Key | Expected Values | Description |Capability|
 |----|----------|----------|------------|
-| browserName| Chrome, Microsoft Edge **Playwright Bundled Browsers**: pw-chromium, pw-webkit, and pw-firefox| Specify the browser to test on | `const capability = {"browserName": "pw-webkit"}`                                    |
+| browserName| `Chrome`, `MicrosoftEdge` **Playwright Bundled Browsers**: pw-chromium, pw-webkit, and pw-firefox| Specify the browser to test on | `const capability = {"browserName": "pw-webkit"}`                                    |
 | browserVersion | Chrome 83 & above, Edge 83 & above | Specify the browser version to test on                        | `const capability = {"browserVersion": "latest"}` |
-| platform | **Windows**: 11, 10, 8, 8.1, 7  **macOS**: Monterey, Big Sur, Catalina, Mojave| Specify the platform name | `const capability = { "LT:Options": {"platform": "Windows 10",}}`|
+| platform | **Windows**: 11, 10, 8, 8.1, 7  **macOS**: Sequoia, Sonoma, Ventura, Monterey, Big Sur, Catalina, Mojave| Specify the platform name | `const capability = { "LT:Options": {"platform": "Windows 10",}}`|
 | build | Playwright Sample Build | Represent the build number for your test | ```const capability = {"LT:Options": {"build": "",}}```                  |
 | name| Playwright Sample Test| Represents the name of a test| `const capability = {"LT:Options": {"name": "",}}`|
 | projectName | Playwright Sample Project| Represents the name of a project | `const capability = {"LT:Options": {"projectName": "",}}`|
@@ -309,7 +275,7 @@ This is the complete set of capabilities you can configure for Playwright tests 
 | video| true/false| Enable video recording of the entire screen| `const capability = { "LT:Options": {"video": true,}}`|
 | visual| true/false| Captures screenshot for every command| `const capability = { "LT:Options": {"visual": true,}}`|
 | tunnel| true/false| Enable tunnel for local testing| `const capability = { "LT:Options": {"tunnel": true,}}`|
-| tunnelName | true /false | Specify tunnel name | `const capability = { "LT:Options": {"tunnelName": "",}}`|
+| tunnelName | String | Name of the tunnel to use | `const capability = { "LT:Options": {"tunnelName": "",}}`|
 | geoLocation | AR (Argentina) | Specify country code | `const capability = { "LT:Options": {"geoLocation": "AR",}}`|
 | idleTimeout | number| Specifies the timeout of the commands in seconds.  Default value: 300  Max value: 1800 If a value greater than 1800 is added, idleTimeout will be set to 1800.| `const capability = { "LT:Options": {"idleTimeout": "",}}`|
 | lambdaMaskCommands | array |  `sendType` or `sendFill`  Masks the type method of the ElementHandle and Locator class.  `sendPress` Masks the press method of the ElementHandle and Locator class.  `setHTTPCredentials` Masks the HTTP credentials parameter in the newContext and newPage method of the browser class.  `setStorageState` Masks the storage state parameter in the newContext and newPage method of the browser class  `setGeolocation` Masks the Geolocation parameter in the newContext and newPage method of the browser class.|`const capability = { "LT:Options": {'lambdaMaskCommands': ["sendType", "sendFill", "sendPress", "setHTTPCredentials", "setStorageState", "setGeolocation"]}}`  |
@@ -317,7 +283,6 @@ This is the complete set of capabilities you can configure for Playwright tests 
 | lambdaSetBrowserPosition | | The `lambdaSetBrowserPosition` function is designed to arrange two browser windows on the screen, ensuring each occupies exactly half of the available screen space. This layout facilitates side-by-side browser comparisons or multitasking workflows.   OS Supported - Windows  Browsers supported : Chrome, Microsoft Edge , pw-chroium, pw-webkit & pw-firefox | `const capability = {action: 'lambdaSetBrowserPosition',}` |
 
 ## Related Playwright Guides
-
 
 Continue with the guides below to configure and run your Playwright tests on TestMu AI.
 

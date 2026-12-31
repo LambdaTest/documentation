@@ -22,20 +22,18 @@ Every secret has a scope, which decides who can use it and how you reference it 
 Use an environment secret when a sensitive value, such as a password or an API token, is different in each environment. See [Environment Secrets](#environment-secrets).
 
 ## How to Create Secrets and use them in your tests?
-You can create Secrets variables via:
-- Test Manager
-- Web/App Agent
+You can create secrets in **Library** or during a Web/App Agent session.
 
-### Create Secrets via Test Manager
-**Step 1:** Navigate to the Test Manager.
-**Step 2:** Click on the settings icon > Secrets.
+### Create secrets in Library {#create-secrets-via-test-manager}
+**Step 1:** In the AI Test Factory sidebar, select **Library**.
+**Step 2:** Under **Variables**, select **Secrets**.
 **Step 3:** Click on the **Create new secret** button.
-**Step 4:** Provide the secret key and value, choose a **Scope**, and click on the **Create Secret** button.
+**Step 4:** Enter a **Key** and **Value**, choose a **Scope**, and select **Create secret**.
 
 ### Create Secrets via Web/App Agent
-**Step 1:** Navigate to the **"Write a Step"** field where you typically write your test scenarios in plain English.
-**Step 2:** To switch to Secrets mode, type the forward slash / or click on the + icon. You will see a Secret pop-up option appear.
-**Step 3:** Provide the secret key and value and click on the **Create Secret** button.
+1. Type `/` in the step input and select **Create Secret**.
+2. In **Create new secret**, enter a **Key** and **Value**.
+3. Check **Scope** before selecting **Create secret**.
 
 ## How to use your Secrets?
 Once created, you can now reference any secret variables in your test steps using **double-curly braces syntax (e.g.,`{{email}}`)**.
@@ -52,16 +50,13 @@ use the value of {{secrets.user.email}} in the email text field
 ```
 
 ## How to Update your Secrets?
-**Step 1:** Navigate to the Test Manager.
-**Step 2:** Click on the settings icon > Secrets.
-**Step 3:** Click on the **pencil** icon to update that respective secret value.
-**Step 4:** Provide the secret value and click on the **Update secret** button.
+You can’t edit user or organization secrets in **Library** > **Variables** > **Secrets**. For environment secrets, see [Edit or Delete an Environment Secret](#edit-or-delete-an-environment-secret).
 
 ## How to Delete your Secrets?
-**Step 1:** Navigate to the Test Manager.
-**Step 2:** Click on the settings icon > Secrets.
-**Step 3:** Click on the **delete** icon to update that respective secret value.
-**Step 4:** Provide the secret value and click on the confirmation button.
+**Step 1:** In the AI Test Factory sidebar, select **Library**.
+**Step 2:** Under **Variables**, select **Secrets**.
+**Step 3:** Open **More actions** (⋯) in the secret’s row and select **Delete**.
+**Step 4:** Check the secret’s key and select **Yes, delete this secret**.
 
 ## Environment Secrets
 
@@ -83,14 +78,14 @@ You can create an environment secret from the environment's page or from the Sec
 
 **From the environment's page:**
 
-1. Open the [Variables page](https://www.testmuai.com/login/?redirectTo=https://kaneai.lambdatest.com/variables) and select the environment under **Environments**.
+1. Open **Library** and select the environment under **Environments**.
 2. Click **Create new** and choose **Secret**.
 3. Enter a **Name** and a **Secret value**. The **Scope** is already set to the environment you opened.
 4. Click **Create secret**.
 
 **From the Secrets page:**
 
-1. Open **Secrets** on the [Variables page](https://www.testmuai.com/login/?redirectTo=https://kaneai.lambdatest.com/variables) and click **Create new secret**.
+1. Open **Library** > **Secrets** and click **Create new secret**.
 2. Enter a **Key** and a **Value**.
 3. In **Scope**, select an environment from the **Environments** list.
 4. Click **Create secret**.

@@ -2,7 +2,7 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-{\n  const capabilities = {\n    \"LT:Options\": {\n      platformName: \"android\",\n      deviceName: \".*\",\n      platformVersion: \".*\",\n      isRealMobile: true,\n      build: \"Playwright Android Build\",\n      name: \"Playwright Android Test\",\n      user: process.env.LT_USERNAME,\n      accessKey: process.env.LT_ACCESS_KEY,\n      network: true,\n      video: true,\n      console: true,\n      playwrightClientVersion: \"1.61.0\",\n    },\n  };\n\n  const cdpUrl = `wss://cdp.lambdatest.com/playwright?capabilities=${encodeURIComponent(\n    JSON.stringify(capabilities)\n  )}`;\n\n  const browser = await chromium.connect(cdpUrl);\n  const context = browser.contexts()[0] || (await browser.newContext());\n  const page = context.pages()[0] || (await context.newPage());\n\n  await page.goto(\"https://duckduckgo.com\", { timeout: 30000 });\n  await page.locator('[name=\"q\"]').fill(\"LambdaTest\");\n  await page.locator('[name=\"q\"]').press(\"Enter\");\n  await page.waitForTimeout(3000);\n\n  const title = await page.title();\n  console.log(\"Page title:\", title);\n\n  await page.close();\n  await browser.close();\n})();"
+{\n  const capabilities = {\n    \"LT:Options\": {\n      platformName: \"android\",\n      deviceName: \".*\",\n      platformVersion: \".*\",\n      isRealMobile: true,\n      build: \"Playwright Android Build\",\n      name: \"Playwright Android Test\",\n      user: process.env.LT_USERNAME,\n      accessKey: process.env.LT_ACCESS_KEY,\n      network: true,\n      video: true,\n      console: true,\n      playwrightClientVersion: \"1.65.0\",\n    },\n  };\n\n  const cdpUrl = `wss://cdp.lambdatest.com/playwright?capabilities=${encodeURIComponent(\n    JSON.stringify(capabilities)\n  )}`;\n\n  const browser = await chromium.connect(cdpUrl);\n  const context = browser.contexts()[0] || (await browser.newContext());\n  const page = context.pages()[0] || (await context.newPage());\n\n  await page.goto(\"https://duckduckgo.com\", { timeout: 30000 });\n  await page.locator('[name=\"q\"]').fill(\"LambdaTest\");\n  await page.locator('[name=\"q\"]').press(\"Enter\");\n  await page.waitForTimeout(3000);\n\n  const title = await page.title();\n  console.log(\"Page title:\", title);\n\n  await page.close();\n  await browser.close();\n})();"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -21,7 +21,7 @@
 When you need to validate your web app on Chrome for Android, you can run Playwright tests on real Android devices with TestMu AI. You get access to 100+ real Android devices across **Node.js, Java, C#, and Python**, so you catch device-specific issues instead of emulator approximations. You connect Playwright to the TestMu AI cloud over a CDP endpoint, pass your capabilities, and run your existing test scripts against a live device.
 
 **Supported Versions**
-- Playwright versions **v1.53.0** to **v1.61.0** are supported for Android Real Device testing (excluding **v1.54.0**).
+- Playwright versions **v1.20.0** to **v1.65.0** are supported for Android Real Device testing (excluding **v1.54.0**).
 - **Java, C#, and Python** use the `chromium.connect()` API. **Node.js** supports both `chromium.connect()` and the Android-native `_android.connect()` API. All use stock Playwright packages, no custom forks required.
 - Playwright v1.53.0 is currently supported for Playwright C# (for Android & iOS).
 
@@ -32,8 +32,8 @@ Before you run a test, set your TestMu AI username and access key as environment
 **Windows**
 
 ```bash
-set LT_USERNAME="YOUR_LAMBDATEST_USERNAME"
-set LT_ACCESS_KEY="YOUR_LAMBDATEST_ACCESS_KEY"
+set LT_USERNAME=YOUR_LAMBDATEST_USERNAME
+set LT_ACCESS_KEY=YOUR_LAMBDATEST_ACCESS_KEY
 ```
 
 **macOS/Linux**
@@ -61,7 +61,7 @@ Add the Playwright dependency to your `pom.xml`:
 <dependency>
 <groupId>com.microsoft.playwright</groupId>
 <artifactId>playwright</artifactId>
-<version>1.61.0</version>
+<version>1.65.0</version>
 </dependency>
 ```
 
@@ -96,7 +96,7 @@ accessKey: process.env.LT_ACCESS_KEY,
 network: true,
 video: true,
 console: true,
-playwrightClientVersion: "1.61.0",
+playwrightClientVersion: "1.65.0",
 },
 };
 
@@ -160,7 +160,7 @@ accessKey: process.env.LT_ACCESS_KEY,
 network: true,
 video: true,
 console: true,
-playwrightClientVersion: "1.61.0",
+playwrightClientVersion: "1.65.0",
 },
 };
 
@@ -309,7 +309,7 @@ ltOptions.put("accessKey", System.getenv("LT_ACCESS_KEY"));
 ltOptions.put("network", true);
 ltOptions.put("video", true);
 ltOptions.put("console", true);
-ltOptions.put("playwrightClientVersion", "1.61.0");
+ltOptions.put("playwrightClientVersion", "1.65.0");
 
 Map<String, Object> capabilities = new LinkedHashMap<>();
 capabilities.put("LT:Options", ltOptions);
@@ -376,7 +376,7 @@ var capabilities = new Dictionary<string, object>
 ["network"] = true,
 ["video"] = true,
 ["console"] = true,
-["playwrightClientVersion"] = "1.61.0",
+["playwrightClientVersion"] = "1.65.0",
 }
 };
 
@@ -438,7 +438,7 @@ Use the [Playwright Android Capability Generator](https://www.testmuai.com/playw
 
 | Key             | Expected Values                | Description                                                                                                                                                                                        | Capability                                                                           |
 |-----------------|--------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------|
-| platform        | android                        | Specify the platform name                                                                                                                                                                          | `const capability = { "LT:Options": {"platform": "android",}}`                       |
+| platformName    | android                        | Specify the platform name                                                                                                                                                                          | `const capability = { "LT:Options": {"platformName": "android",}}`                       |
 | platformVersion | 12                             | Specify the platform version                                                                                                                                                                       | `const capability = { "LT:Options": {"platformVersion": "12",}}`                     |
 | deviceName      | Pixel 5                        | Specify the device name.  | `const capability = { "LT:Options": {"deviceName": "Pixel 5",}}`                     |
 | build           | Playwright Android Build       | Represent the build number for your test                                                                                                                                                           | ```const capability = {"LT:Options": {"build": "",}}```                  |
@@ -450,7 +450,7 @@ Use the [Playwright Android Capability Generator](https://www.testmuai.com/playw
 | console         | true/false                     | Enable browser console logs                                                                                                                                                                        | `const capabilities = { "LT:Options": {"console": true,}}`                           |
 | video           | true/false                     | Enable video recording of the entire screen                                                                                                                                                        | `const capability = { "LT:Options": {"video": true,}}`                               |
 | tunnel          | true/false                     | Enable tunnel for local testing                                                                                                                                                                    | `const capability = { "LT:Options": {"tunnel": true,}}`                              |
-| tunnelName      | true/false                     | Specify tunnel name                                                                                                                                                                                | `const capability = { "LT:Options": {"tunnelName": "",}}`               |
+| tunnelName      | Your tunnel name               | Specify tunnel name                                                                                                                                                                                | `const capability = { "LT:Options": {"tunnelName": "",}}`               |
 | geoLocation     | AR (Argentina)                 | Specify country code                                                                                                                                                                               | `const capability = { "LT:Options": {"geoLocation": "AR",}}`                         |
 
 ### Using a REGEX for the Device Name

@@ -2,7 +2,9 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-LT Browser allows you to ensure your website's responsiveness over a variety of major devices and view ports. You can open a website in the [LT Browser](https://www.testmuai.com/lt-browser) and perform live testing across 50+ pre-installed device viewports.
+LT Browser is a desktop browser that shows your website on 50+ device viewports, so you can check responsive layouts, take screenshots and mark up bugs.
+
+> **Note:** The downloads on this page install [LT Browser 2.0](/support/docs/lt-browser-2/), which is deprecated and no longer supported. To check layouts in the cloud instead, start a [mobile browser session](/support/docs/getting-started-with-mobile-browser-real-time-testing/) or run a [Web Scanner](/support/docs/web-scanner-getting-started/) Visual UI scan across viewports.
 
 To get started, you need to download the executable file from here.
 
@@ -159,9 +161,9 @@ If you switch to Video tab, you will find full recordings of your live interacti
 
 >**Quick Access to Media**: You can also use **keyboard shortcut** to visit Media instantly.
 >
->*   Windows: `Ctrl+M`
->*   macOS: `Command+M`
->*   Linus: `Ctrl+M`
+>*   Windows: `Ctrl+Shift+M`
+>*   macOS: `Command+Shift+M`
+>*   Linux: `Ctrl+Shift+M`
 
 ## How To Test Locally Hosted Web-Apps or Websites?
 
@@ -181,7 +183,7 @@ Here is a screenshot of the TestMu AI web-application which is captured after lo
 
 ## How To Debug My Website In LT Browser?
 
-With LT Browser, not only can you evaluate how your [responsive web design](https://www.testmuai.com/blog/responsive-css-design-all-you-need-to-know/) might look over 50+ device viewports but you can also debug your web-application to figure out the root cause behind a browser or UI bug.
+With LT Browser, not only can you evaluate how your [responsive web design](https://www.testmuai.com/blog/responsive-css-design-all-you-need-to-know/) might look over 50 device viewports but you can also debug your web-application to figure out the root cause behind a browser or UI bug.
 
 To debug your website, click on the highlighted button with the debug icon.
 

@@ -4,7 +4,7 @@
 
 Efficiently importing data from TestRail streamlines your test management process, allowing for seamless project integration. With the Quick Import feature, you can easily transfer your existing TestRail projects from Test Management in just a few steps. This guide will walk you through the process, ensuring a smooth and hassle-free import experience.
 
-1. To perform a Quick Import from TestRail, navigate to the **Projects** section and select the **Import Data** option.
+1. In the AI Test Factory sidebar, select **Projects**. Open the arrow next to **Create project** and select **Import data**. Under **Import from**, choose **TestRail**.
 
 2. Fill in the necessary details such as **TestRail Email Address**, **TestRail Host Name**, and **TestRail API Key**, then click **Continue**.
 

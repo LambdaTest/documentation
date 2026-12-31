@@ -36,7 +36,7 @@ Instead of every teammate connecting their own Jira, an admin shares one connect
 One admin-owned connection means consistent projects for everyone, no repeated setup, and a single place to manage access. Members can still install their own connection if they need one.
 
 **Who can share and manage a connection**
-- Installing and managing an integration requires **Admin** access.
+- Sharing a connection, and managing the shared one, requires **Admin** access.
 - Only the **admin who installed** the connection (the owner) can manage it — share, unshare, re-sync, reconnect, or disconnect.
 - A connection can be **shared only once**. Sharing applies to the **whole organization**, not to individual members, and there is a single shared connection at a time.
 - If a member installs **their own** Jira connection on top of a shared one, their personal connection takes **priority** for them.

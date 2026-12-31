@@ -50,6 +50,8 @@ Legacy test execution platforms present various challenges including limited bro
 
 In this guide,  we will look at how to migrate from legacy test execution platform to TestMu AI.
 
+If you'd rather have TestMu AI engineers move a large suite off your in-house grid and keep testing with your team afterwards, see [QA outsourcing with your existing tests](https://www.testmuai.com/qa-outsourcing-services/#existing-tests).
+
 ## How to Migrate From Local Grid to TestMu AI
 
 The major difference between a local Selenium Grid and a cloud-based Selenium Grid like TestMu AI is the point of execution.
@@ -256,3 +258,8 @@ Visit TestMu AI Web Automation dashboard to view your test execution result.
 If you come across any challenges while migrating or need help at any stage, feel free to reach out to our support team. We are dedicated to ensuring a seamless transition to TestMu AI and are available around the clock to help you with any queries or issues.
 
 Get in touch with us through our support portal 💬 or community forums 👥.
+
+## Related guides
+
+- [Migrate your Selenium suite](/support/docs/migrate-selenium-test-suite/)
+- [Migrate Appium tests from Sauce Labs](/support/docs/migrate-appium-tests-from-sauce-labs/)

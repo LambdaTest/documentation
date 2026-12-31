@@ -2,7 +2,7 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-The Upload and Download Files feature allows you to manage files directly within remote testing environments. This functionality enhances the testing process by allowing seamless file transfers between local and remote environments across desktop and mobile platforms.
+During a real-time browser session you can upload a file from your computer to the test machine or device, and download files that your site creates. For mobile app sessions on real devices, see [upload files and media](/support/docs/upload-files-media/).
 
 ## Key Benefits
 

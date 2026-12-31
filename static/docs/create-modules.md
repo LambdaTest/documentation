@@ -18,14 +18,13 @@ To export test steps as a module,
 
 ### Step 1: Go to Modules page
 
-- Click on `Modules` button in the navbar to go to the [Modules listing page](https://www.testmuai.com/login/?redirectTo=https://test-manager.lambdatest.com/module).
-- Click on `Create a Module`.
+In the AI Test Factory sidebar, select **Modules**. If you don’t see it yet, open **Library** and select **Modules** under **Steps**.
 
  When you duplicate a module, its steps, description, and linked projects will also be duplicated.
 
 ### Step 2: Create New Module
 
-- Click on the `Create a Module` button.
+- Select **Create a Module**.
 - Define your module and outline the steps you want to include.
 
 Don't worry if you don't have all the details now; you can always edit or add them later.
@@ -59,7 +58,7 @@ Project linking is only added for manual tests in test cases. Hence, modules lin
 
 ## Importing Modules into Test Cases
 
-To incorporate existing modules into your test steps, simply click on the Modules Icon.
+In **Test Summary**, open **Test steps**. If the manual test case has no steps, select **Insert a module**. For an existing step list, use the module icon.
 
 From there, you'll be able to select and import the specific module you need.
 

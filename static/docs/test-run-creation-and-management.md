@@ -6,8 +6,11 @@ This guide outlines the steps required to create, configure, and manage test run
 
 ## 1. Creating a Test Run
 ### Initiate a New Test Run
-- Navigate to the Test Manager and click on **Create Test Run**.
-- Enter a Test Run Name and an optional Description to define the purpose of the test run.
+- Open your project in AI Test Factory.
+- Under **Test Manager**, select **Test runs**.
+- Select **Create Test Run**.
+- Under **Type**, choose **Non KaneAI Generated** for manual tests or **KaneAI Generated** for KaneAI tests.
+- Enter a **Test run name**. To describe the purpose of the test run, click **Add description** and enter it.
 
 Use descriptive names to easily identify test runs later.
 
@@ -16,6 +19,37 @@ Use descriptive names to easily identify test runs later.
 - Click **Create Test Run** to proceed.
 
 Creating the test run takes you through three steps: **Enter Details**, **Add Test Cases**, and **Set Configurations and Assignee**. The steps are shown at the top of the page, so you can see which one you are on.
+
+### Create a Test Run From the Test Case List
+You can also start a test run from **Test cases**, with the test cases you select already added to it. This works for both KaneAI and non-KaneAI test cases.
+
+1. In **Test cases**, select one or more test cases. To select every test case in the folder or filtered list, select the checkbox beside the search bar, then click **Select all** if it appears.
+2. Click **Create Test Run** in the bar above the list.
+
+3. In the **Create Test Run** panel, enter a **Test run name**. Tags, milestones, and a description are optional.
+4. Check how many test cases will be added at the bottom of the panel, and click **Create Test Run**.
+
+The test run opens on the [Set Configurations and Assignee](#set-configurations-and-assignee) step, so you skip picking test cases again. A large selection is [added in the background](#large-test-runs-are-processed-in-the-background).
+
+#### Run Type and Added Test Cases
+You do not choose a type here. The panel sets the run type to **KaneAI Generated** or **Non KaneAI Generated** from the test cases you selected.
+
+- **Non-KaneAI test cases**: all of them are added.
+- **KaneAI test cases**: only those with generated code are added. The panel shows how many are **Added** and how many are **Excluded**. Hover over the info icon next to **Excluded** to see the reason.
+- **All KaneAI test cases in a folder or filtered list**: the panel shows how many are **Selected**. Those without generated code are left out when the test run is created.
+
+#### When Create Test Run Is Unavailable
+Hover over the button to see why it is unavailable.
+
+| Reason | What to do |
+|---|---|
+| You selected both KaneAI and non-KaneAI test cases. | Select only one kind, and create a separate test run for the other. |
+| None of the selected KaneAI test cases has generated code. | Wait for code generation to finish, or select test cases that have generated code. |
+| You selected KaneAI test cases, and your organization has no KaneAI plan. | Select non-KaneAI test cases. |
+| The selection includes test cases shared from another project. | Deselect them. To add shared test cases, create the test run from **Test runs**. See [Share Test Cases Across Projects](/support/docs/share-test-cases-across-projects/#add-shared-test-cases-to-test-runs). |
+| You do not have permission to create test runs in the project. | Ask a project admin for access. |
+
+The button is not shown in the **Archived** and **Shared Incoming** views.
 
 ## 2. Adding and Configuring Test Cases
 ### Add Test Cases
@@ -70,7 +104,9 @@ When you add a large number of test cases, or apply configurations or assignees 
 - Click Save Test Run to finalize the setup.
 - View the created test run and its associated test instances in the dashboard.
 
-Test instances are organized using a **Folders** sidebar on the left, reflecting the folder structure of the test cases added to the test run. Only folders whose test cases are included in the test run are displayed, and each folder shows the count of test instances it contains (e.g., `3/3`, `4/4`).
+Test instances are organized using a **Folders** sidebar on the left, reflecting the folder structure of the test cases added to the test run. Only folders whose test cases are included in the test run are displayed.
+
+Each folder shows two counts, such as `0/5`: the test instances directly in that folder, then the test instances in the folder and all of its subfolders. Hover over the counts to see them spelled out, for example **0 in this folder · 5 with subfolders**.
 
 - Select a folder to filter and view only its test instances. The status summary (Passed, Failed, Not Started, Skipped) is displayed in the top-right corner of the listing for the selected folder.
 - Collapse or expand folders for easier navigation.
@@ -79,7 +115,7 @@ Test instances are organized using a **Folders** sidebar on the left, reflecting
 ### Bulk Update Options
 - To update multiple test instances:
 - Select multiple test instances.
-- Use the Select Assignee and Select Status options to apply changes in bulk.
+- Use **Set Assignee** or **Set Status** to apply changes in bulk.
 
 Setting statuses here counts as setting them by hand, so those test instances are no longer marked as derived until their steps change again. See [Setting the Test Instance Status Yourself](#setting-the-test-instance-status-yourself).
 
@@ -88,7 +124,43 @@ Setting statuses here counts as setting them by hand, so those test instances ar
 - Add remarks or actual outcomes for manual test steps.
 - Move a step back to **Not Started** if it has to be executed again.
 
+Marking a step keeps your place in the step list: the page stays where it is, so you can carry on with the next step without scrolling back to it.
+
+The top of the step list shows the number of steps and how many are in each status, and updates as you mark them.
+
 On a manual test instance, marking a step also updates the status of the test instance itself. See [How the Test Instance Status Is Derived](#how-the-test-instance-status-is-derived).
+
+### Update Several Steps at Once
+
+On a manual test instance, you can select several steps and set one status on all of them in a single action, for example to pass every step of a check you have already completed.
+
+1. Hover over the status marker to the left of a step, or move to it with **Tab**, and select the checkbox that appears. Once one step is selected, every step shows its checkbox.
+2. Select the other steps you want to update. To select every step, use the checkbox at the top of the step list. Select it again to clear the selection.
+3. Click **Set Status** and choose a status. The list offers your project's statuses, custom statuses included.
+
+The top of the step list shows how many steps are selected, for example **2 of 7 steps selected**. Click **Clear** to deselect them all.
+
+When you set the status:
+
+- Every selected step is updated, a confirmation names how many steps were marked, and the selection is cleared.
+- If the update fails, no step is changed and your selection is kept.
+- The test instance status is recalculated once for the whole update. See [How the Test Instance Status Is Derived](#how-the-test-instance-status-is-derived).
+- The execution log records one entry for each step whose status changed. Steps that already had that status get no entry.
+
+Moving to another test instance clears the selection. Steps cannot be updated in an archived test run, on an archived test case, or by users who can only view the project.
+
+### Move Between Test Instances
+
+You can move to the previous or next test instance of the run without going back to the test instance list.
+
+The instance header shows where you are in the run, for example **2 of 28**, with **Previous test instance** and **Next test instance** buttons beside it. You can also press **←** and **→**.
+
+- The order and the set of test instances follow the list you opened the instance from, including its search, filters, folder, and page. Moving past the last instance of a page opens the first instance of the next page, and going back to the run shows that page with the same filters.
+- **Previous** is unavailable on the first test instance and **Next** on the last. Navigation does not wrap around.
+- **←** and **→** do nothing while you are typing in a field or the editor, while a modifier key is held, or while a dialog or an attachment preview is open.
+- If a test instance stops matching the list's filters after you open it, for example because you changed its status while a status filter is applied, it stays in the sequence until you reopen the list.
+
+While you scroll through the steps, the instance header stays at the top of the page, so the navigation, the test instance status and the **Test steps**, **Test case details** and **Issues** tabs remain in reach.
 
 ### How the Test Instance Status Is Derived
 
@@ -188,7 +260,7 @@ A filter bar above the test instance list lets you narrow down a test run by:
 
 - **Test instance attributes**: Status, Assignee, Platform, OS, Browser, Resolution, Device.
 - **Test case attributes**: Tags, Priority, Test Case Status.
-- **Test Case Custom Fields**: available under **More Filters**.
+- **Test Case Custom Fields**: available under **More**.
 
 Filters work on both Manual and Automation test runs, apply at the **All Test Instances** view as well as at any folder, and persist as you switch between folders. The active filter state is also reflected in the page URL, so you can bookmark or share a filtered view.
 
@@ -209,12 +281,13 @@ Filters in different fields combine, so an instance has to match all of them. Wh
 - You can add remarks and attachments at both the individual test step level and the overall test instance level.
 
 The Remark field supports **rich text formatting**, including:
-- Inline image embedding: paste images directly into the field.
+- Inline image embedding: paste or drag images into the field, or use the editor's **Image** button to pick several images at once. See [Add Several Images at Once](/support/docs/manual-test-case-creation/#add-several-images-at-once).
 - Text styling such as bold, italic, bullet lists, and other standard rich text options.
 
 Remarks have a maximum limit of **5000 characters**.
 
-- Attach supporting files or screenshots to the remarks for better context.
+- Attach supporting files or screenshots to the remarks for better context. When you attach several files and one of them fails, the others are still attached.
+- Click an attachment to preview it, then use the arrows or the **←** and **→** keys to browse the other attachments of the same step. See [Browse Attachments in the Preview](/support/docs/manual-test-case-creation/#browse-attachments-in-the-preview).
 
 ## 6. Execute Test Runs on TestMu AI Cloud
 
@@ -238,12 +311,52 @@ You can manage your test runs using the options available in the **three-dot men
 
 | Action | Description |
 |---|---|
-| **Edit** | Modify the test run by adding or removing test cases from **Manage Test Cases**, or by changing configurations and assignees. Large changes are [processed in the background](#large-test-runs-are-processed-in-the-background). KaneAI test runs can only be edited if they have not been executed. |
-| **Duplicate** | Create a copy of the test run for re-execution or variation testing. |
-| **Archive** | Move completed test runs to the archive to keep your workspace clean and organized. Test instances in an archived test run do not have their status derived from step results. |
+| **Set as Archive** | Move completed test runs to the archive to keep your workspace clean and organized. Test instances in an archived test run do not have their status derived from step results. |
+| **Update Details** | Change the test run's name, description, tags, and milestone without leaving the list. See [Update a Test Run's Details](#update-a-test-runs-details). |
+| **Manage Test Run** | Modify the test run by adding or removing test cases from **Manage Test Cases**, or by changing configurations and assignees. Large changes are [processed in the background](#large-test-runs-are-processed-in-the-background). KaneAI test runs can only be edited if they have not been executed. This action was previously called **Edit Test Run**. |
+| **Duplicate Test Run** | Create a copy of the test run for re-execution or variation testing. |
 | **Delete** | Permanently remove a test run that is no longer needed. |
+
+**Update Details** and **Manage Test Run** are not offered for Kane CLI test runs or for KaneAI-generated test runs that have already started. For an archived test run, the menu offers only **Set as Active** and **Delete**.
 
 Archiving a test run is not the same as archiving a test case. An archived test case stays in any run it was already part of and keeps its executions as history, but it is not offered when you create a new test run and is not carried across when you duplicate one. See [Archive and Restore Test Cases](/support/docs/test-case-archive/).
 
+### Update a Test Run's Details
+
+To rename a test run, or change its description, tags, or milestone:
+
+1. On the **Test runs** list, open the **three-dot menu** on the test run and select **Update Details**.
+2. In the **Update Test Run** panel, edit the **Test run name**, **Description**, **Tag(s)**, or milestone. The panel opens with the run's current values, ready for you to type a new name.
+3. Click **Update**.
+
+The list shows the new details straight away and keeps its filters. The test run's test instances, configurations, assignees, and statuses are not changed. The name is required and can be up to 255 characters. Click **Cancel** to close the panel without saving.
+
+The same panel opens from **Update Details** in the **three-dot menu** of the **Manage Test Run** page.
+
+### Manage the Test Cases in a Test Run
+
+Select **Manage Test Run** from the **three-dot menu**, or click the pencil button, labelled **Manage Test Run**, in the header of the test run, to add or remove test cases and change configurations and assignees. Archived test runs cannot be managed.
+
 **Act on many test runs at once**
 Select several test runs in the list to move them to another folder, copy them into fresh runs for the next cycle, or delete them in one action. You can also drag selected runs onto a folder to move or copy them. A moved run keeps its ID and execution history, and a copied run starts with every test instance at Not Started. See [Bulk Move, Copy, and Delete Test Runs](/support/docs/test-run-bulk-actions/).
+
+**Share the results of a manual run**
+Click **Report** in the header of a manual Test Run to generate an HTML or PDF report with every test instance, step result, tester remark, and screenshot. You can download it or email a download link to your stakeholders. See [Download and Email a Manual Test Run Report](/support/docs/test-run-report/).
+
+## 8. Work With the Folders Panel on the Test Runs List
+
+The **Folders** panel on **Test runs** lists the folders you organize test runs into.
+
+### Read the Folder Counts
+
+Each folder shows two counts, such as `10/12`: the test runs directly in that folder, then the test runs in the folder and all of its subfolders. Hover over the counts to see them spelled out, for example **10 in this folder · 12 with subfolders**. A folder without subfolders shows only the first part, such as **1 in this folder**. A folder with no test runs shows no count.
+
+### Resize or Collapse the Panel
+
+- Drag the right edge of the panel to make it wider or narrower, up to 30% of the page. Drag it well past its narrowest width to collapse the panel.
+- To resize from the keyboard, move to the panel's edge with **Tab**, then press **←** or **→**. **Home** sets the narrowest width and **End** the widest.
+- Click the button next to **Folders** to collapse the panel, and the button next to the folder name above the list to expand it again. With the panel collapsed, the list uses the full width of the page.
+
+The panel's width and whether it is collapsed are remembered in your browser, so it opens the way you left it.
+
+The folders panel on **Test cases** can be resized and collapsed in the same way. See [Work With the Folders Panel](/support/docs/manual-test-case-creation/#work-with-the-folders-panel).

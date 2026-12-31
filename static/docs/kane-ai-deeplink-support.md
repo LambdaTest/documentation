@@ -15,19 +15,17 @@ When you use deeplinks in KaneAI during mobile app test authoring, the system:
 3. Invokes the deeplink within the active app session
 4. Navigates directly to the specified screen or performs the defined action
 
-KaneAI automatically pre-fills the application package or bundle ID based on the app currently installed in your test session, making the process seamless and intuitive.
+Check **App package for target** before you add the step. If the field is empty, enter the Android package name or iOS bundle ID.
 
 ## Adding Deeplinks in KaneAI
 
 ### Step 1: Access the Deeplink Feature
 
-During your mobile app test authoring session in KaneAI, you can add a deeplink instruction using the following method:
-
-- Type a **slash (/)** in the input box and select the **Deeplink** option from the menu
+In your mobile app authoring session, type `/` in the step input and select **Add deeplink**.
 
 ### Step 2: Configure Deeplink Parameters
 
-Once the deeplink modal appears, provide the following information:
+In **Add deeplink**, enter the URL and target app package.
 
 1. **URL*** (Required)
    - Enter the complete deeplink URL
@@ -36,7 +34,7 @@ Once the deeplink modal appears, provide the following information:
 2. **App package for target*** (Required)
    - For **Android**: Enter the application package name (e.g., `com.example.QAapp`)
    - For **iOS**: Enter the bundle ID (e.g., `com.example.QAapp`)
-   - KaneAI automatically pre-fills this field with the currently installed app's package or bundle ID
+   - If this field is prefilled, check that it identifies the app you want to open.
 
 ### Step 3: Add to Test Steps
 

@@ -2,7 +2,9 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-With TestMu AI Underpass, you can perform [cross browser testing](https://www.testmuai.com) of locally hosted web applications on 3000+ browsers for both mobile & desktop, without executing any command from your terminal. TestMu AI Underpass is a desktop application to help you establish an SSH(Secure Shell) tunnel between your operating system & our cloud servers, all through GUI.
+Underpass is the desktop app for TestMu AI Tunnel. It connects your computer to the TestMu AI cloud, so you can test locally hosted sites on 3000+ desktop and mobile browsers without typing a command. Download it for Windows, macOS or Linux below, log in, and click **Launch**.
+
+If you would rather use a terminal or run the tunnel in CI, use the [tunnel binary](/support/docs/testing-locally-hosted-pages/) instead.
 
 ## Downloading & Installing The Underpass Tunnel Application
 
@@ -46,7 +48,7 @@ After logging in, you will be presented with the home screen of Underpass. Here,
 
 Next, you just have to wait for a couple seconds while the tunnel loads. You can see the logs as well.
 
-You have successfully established an Secure Shell connection by running the Underpass application. You will find the status as Running.
+The tunnel is now connected, and its status shows as **Running**.
 
 By clicking over the Logs button, you can find messages populated from through command line.
 

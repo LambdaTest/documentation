@@ -19,11 +19,11 @@ Each custom header has a **Type** field that determines how the value is handled
 
 ### Step 1: Create a Web Test
 
-Navigate to the [KaneAI page](https://www.testmuai.com/login/?redirectTo=https://kaneai.lambdatest.com/objective) and click the **Desktop Browser** option to create a new web test.
+In the AI Test Factory sidebar, select **KaneAI Agent**. Select **Quick author** below the prompt. Under **Browser test**, select **Desktop**.
 
 ### Step 2: Enable and Add Custom Headers
 
-In the **Create a Web Test** dialog, enable the **Custom Headers** toggle. Add your headers by entering a **Header Name** and **Header Value** for each row. Click the **+** button to add more rows.
+In **Quick author**, enable the **Custom Headers** toggle. Add your headers by entering a **Header Name** and **Header Value** for each row. Click the **+** button to add more rows.
 
 You can add up to 10 custom headers per session.
 
@@ -31,7 +31,7 @@ If you provide a default header (e.g., `Accept`) in the Custom Headers section, 
 
 ### Step 3: Start the Test Session
 
-Click **Start Testing** to launch the session. The headers you configured will be applied to all HTTP requests made during the session, including navigation requests and API calls.
+Select **Author Test** to launch the session. The headers you configured will be applied to all HTTP requests made during the session, including navigation requests and API calls.
 
 ## Configure Custom Headers for Mobile Browser
 
@@ -43,7 +43,7 @@ Navigate to the advanced settings for your Mobile Browser test and enable the **
 
 During an active authoring session, click **Advanced Settings** in the top navigation bar to view the custom headers applied to the current session.
 
-The **Advanced Settings** panel displays all configured custom headers along with their values. Secret values are shown in their `{{secrets.org.}}` format.
+In **Advanced Settings**, expand **Custom Headers** to see the header names and values. Secret values are shown in their `{{secrets.org.}}` format.
 
 ## View Custom Headers on the Test Summary Page
 

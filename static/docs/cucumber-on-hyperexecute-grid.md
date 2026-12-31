@@ -242,3 +242,7 @@ cp -r agent-skills/cucumber-skill .cursor/skills/
 ```
 
 **Note**: If you prefer installing all available framework skills instead of only cucumber-skill, clone the repository directly into your tool's skills directory (for example, .claude/skills/, .cursor/skills/, .gemini/skills/, or .agent/skills/).
+
+## Related guides
+
+- [Run Capybara tests on HyperExecute](/support/docs/capybara-on-hyperexecute-grid/)

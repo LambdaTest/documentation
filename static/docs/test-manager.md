@@ -56,13 +56,18 @@ TestMu AI also publishes Test Manager apps on both the Atlassian Marketplace and
 
 ## Getting started
 
-1. **Create an account** at [testmuai.com](https://www.testmuai.com/register/) and open Test Manager from your dashboard.
-2. **Create your first test case** by clicking **Generate with AI** and describing the scenario in natural language, writing steps manually, or importing existing cases via CSV.
-3. **Organize and run** by grouping test cases into folders, creating a test run, assigning testers, and executing.
-4. **Connect your tools** under Integrations: Jira or Azure DevOps to sync test cases and defects, or Linear to link its issues to your test cases and runs.
-5. **Review results** on the dashboard to track pass rates, coverage, and release readiness.
+If you need an account, [sign up for Test Manager](https://www.testmuai.com/register/?redirectTo=https://test-manager.lambdatest.com).
 
-Start with [Set up your project](/support/docs/create-projects/) to create your first Test Manager project.
+If you don’t have a project yet, [create your first Test Manager project](/support/docs/create-projects/) before you continue.
+
+1. In the AI Test Factory sidebar, select **Projects**.
+2. Select your project.
+3. Under **Test Manager**, select **Test cases**. You’ll see the repository for that project.
+4. Choose how to add a test case. To enter a title, select **Add Test Case**. To describe a scenario, select **Generate with AI**, then **Generate scenarios**. To import a CSV file, open the arrow next to **Add Test Case** and select **Import CSV**.
+
+5. **Organize and run** by grouping test cases into folders, creating a test run, assigning testers, and executing.
+6. **Connect your tools** under Integrations: Jira or Azure DevOps to sync test cases and defects, or Linear to link its issues to your test cases and runs.
+7. Open **Insights** to track pass rates, coverage, and release readiness.
 
 ## Frequently asked questions
 
@@ -80,7 +85,7 @@ Yes. Manual and automated test cases live in the same repository, run in the sam
 
 ### How does the AI generate test cases?
 
-Click **Generate with AI** while authoring, then describe what you want to test in natural language, or provide a Jira ticket, PDF, image, audio, or video. Test Manager generates structured, editable test steps with preconditions, expected results, and priorities.
+In **Test cases**, select **Generate with AI**, then **Generate scenarios**. Describe what you want to test in natural language, or provide a Jira ticket, PDF, image, audio, or video. Test Manager generates structured, editable test steps with preconditions, expected results, and priorities.
 
 ### Which tools does Test Manager integrate with?
 

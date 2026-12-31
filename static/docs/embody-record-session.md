@@ -11,7 +11,7 @@ Use a recording when you want a video of what the agent did. It works on desktop
 | Item | Detail |
 | --- | --- |
 | Machine | Mac and Linux desktops, iOS Simulator, Android emulator, real Android phones and real iPhones |
-| Plan | Free and up |
+| Plan | Free and up; a real phone needs Starter or higher |
 
 ## Start and Stop a Recording
 
@@ -31,6 +31,7 @@ On a real phone, `record` captures the whole screen. The `view: "simulator"` opt
 - **The lease service keeps each recording as an MP4.** The `stop` answer includes its `url`, and `lease_get` lists every recording under `recordings`.
 - **Download** the MP4 with the same TestMu AI credentials you use for the lease, also after the lease has ended.
 - **Pass `lease_id`.** Once you hold more than one lease, name the lease you mean on every call.
+- **Recording a browser.** `record` works on a leased machine, so to record a web session, open the browser on a Linux desktop or a Mac lease. A [cloud Chrome](/support/docs/embody-cloud-browser/) session has no video; take screenshots from your Playwright or Puppeteer script.
 
 Pair a recording with the action log. `logs` with `source: "actions"` lists what agents did on the lease, in order, so you can match the video to each step.
 
@@ -38,4 +39,4 @@ Pair a recording with the action log. `logs` with `source: "actions"` lists what
 
 - [Quick Start](/support/docs/embody-quickstart/) shows how to connect your agent and lease a machine.
 - [Leases and controls](/support/docs/embody-leases-controls/) explains lease time and release.
-- [Credits and plans](/support/docs/embody-credits-plans/) lists what each machine costs per minute.
+- [Credits and plans](/support/docs/embody-credits-plans/) explains how credits are billed per minute.

@@ -15,8 +15,8 @@ Navigate to configurations using either method:
 
 | Access Method | Steps |
 |---------------|-------|
-| **Sidebar** | Click **Configurations** under Test Manager in the left menu |
-| **Test Runs** | Click **Manage Configurations** link within any test run |
+| **Sidebar** | In the AI Test Factory sidebar, select **Library**. Under **Setup**, select **Configurations**. |
+| **Test runs** | Click **Manage Configurations** link within any test run |
 
 ## Configurations Dashboard
 
@@ -36,11 +36,11 @@ You can create configurations from the central Configurations page or directly w
 
 ### Steps to Create
 
-1. Click **Create a Configuration** button
-2. Toggle the **KaneAI** switch based on your test run type: set it to **ON** for KaneAI-generated test runs, or **OFF** for Non-KaneAI test runs.
-3. Select your platform (Desktop, Real Device, or Virtual Mobile)
-4. Fill in the required configuration fields
-5. Click **Create Configuration**
+1. Select **Create a Configuration**. The **Create configuration** panel opens on the right.
+2. Select **Desktop**, **Real device**, or **Virtual mobile**.
+3. Enter a **Configuration name**.
+4. Turn on **KaneAI configuration** for KaneAI-generated test runs. Turn it off for other runs. This option is unavailable for **Virtual mobile**.
+5. Complete the required fields for your platform and select **Create configuration**.
 
 ### KaneAI Toggle
 
@@ -72,6 +72,8 @@ Configure browser-based testing on desktop environments.
 | Browser Version | Specific browser version |
 | Resolution | Screen resolution for testing |
 
+The **Create configuration** panel opens on the **Desktop** tab, shown in [Steps to Create](#steps-to-create).
+
 ### Real Device
 
 Configure testing on physical mobile devices. Supports both **Native App** and **Mobile Browser** testing.
@@ -89,7 +91,7 @@ Native app testing on Real Devices is available only for KaneAI-generated test r
 | Manufacturer | Device manufacturer (Samsung, Apple, etc.) |
 | Device | Specific device model |
 | OS Version | Operating system version |
-| App | Application to test |
+| App | Application to test. Choose it from **Uploaded apps**, **Firebase**, or **Custom ID** |
 
 #### KaneAI-Exclusive Features
 
@@ -111,6 +113,7 @@ KaneAI allows selecting multiple values for Manufacturer, Device, and OS Version
 |--------|-------------|
 | **Auto Update** | Automatically updates the configuration when a new app version (matching `appPackage` or `bundleId`) is uploaded |
 | **Custom ID** | Links the configuration to an app uploaded via [API](/support/docs/application-setup-via-api/#upload-your-application) with a specific `custom_id` |
+| **Firebase** | Uses a release from Firebase App Distribution. Select the **Project**, the app, and the **Release**. To fetch the latest release, click the sync icon on the release row. Firebase releases stay on the release you picked: the configuration does not move to a newer release on its own. To connect a project, see [Install an app from Firebase](/support/docs/author-your-first-mobile-app-test/#install-an-app-from-firebase) |
 | **Pre-Installed App** | Available for Private Cloud only. Maps app capability to `Stock` for testing pre-installed applications |
 
 #### Mobile Browser

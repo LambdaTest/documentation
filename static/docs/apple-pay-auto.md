@@ -6,7 +6,7 @@
 
 For **testing payment flows**, validating Apple Pay becomes critical. Automation of Apple Pay ensures you can reliably test end-to-end purchase scenarios, confirm that payment sheets open correctly, details are pre-filled, and transactions are processed securely, without relying on production cards.
 
-With TestMu AI, you can automate Apple Pay flows on **real iOS devices**. From provisioning Wallet with sandboxed test cards, to injecting payment details, confirming payments, and entering the passcode, TestMu AI provides a seamless way to run and validate Apple Pay scenarios as part of your automation suite.
+To automate Apple Pay in Appium, set the `applePay` capability to `true`, open the payment sheet in your app, run the `lambda-applepay` hook to confirm, and enter the device passcode. With TestMu AI, this works on **real iOS devices**. From provisioning Wallet with sandboxed test cards, to injecting payment details, confirming payments, and entering the passcode, TestMu AI provides a seamless way to run and validate Apple Pay scenarios as part of your automation suite.
 
 **Plus Plan Feature**
 This feature is available exclusively with the **Real Device Plus Automation Cloud** Plan.
@@ -14,7 +14,7 @@ This feature is available exclusively with the **Real Device Plus Automation Clo
 To unlock this feature, purchase or upgrade to the required [plan](https://www.testmuai.com/pricing/). If you need assistance, please contact your TestMu AI support representative, reach out to our **[24×7 Chat Support]**, or email us at **support@testmuai.com**.
 
 **Automating with Playwright?**
-This guide covers the **Appium** flow. Apple Pay is also supported for **Playwright** tests on real iOS devices (Safari, Node.js) over the CDP endpoint. See [Apple Pay Automation in the Playwright iOS guide](/support/docs/playwright-ios-device/#apple-pay-automation).
+This guide covers the **Appium** flow. Apple Pay is also supported for **Playwright** tests on real iOS devices (Safari) over the CDP endpoint. See [Apple Pay Automation in the Playwright iOS guide](/support/docs/playwright-ios-device/#apple-pay-automation).
 
 ## Use Cases
 
@@ -66,13 +66,13 @@ To enable Apple Pay automation, include the following capability in your automat
     "app": "YOUR_APP_ID",
     "build": "Sample Build",
     "name": "Sample Test",
-    // highlight-next-line
-    "applePay": true,
-    // highlight-next-line
+    # highlight-next-line
+    "applePay": True,
+    # highlight-next-line
     "applePayCardType": ["visa", "master"]
 }`}
 
-- You must add the generated **APP_URL** to the `app` capability in the config file.
+- Put the generated **APP_URL** in the `app` capability.
 - You can generate capabilities for your test requirements with the help of our inbuilt [**Capabilities Generator tool**](https://www.testmuai.com/capabilities-generator/). For more details, please refer to our guide on [**Desired Capabilities in Appium**](/support/docs/desired-capabilities-in-appium/).
 
 ### Step 3: Update Shipping, Billing, and Contact Details (Optional)

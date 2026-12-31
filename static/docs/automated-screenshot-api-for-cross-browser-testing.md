@@ -327,3 +327,8 @@ Client URL: curl -X PUT "https://api.lambdatest.com/screenshots/v1/stop/TES10096
 ```
 
 > **Note:** This will terminate only a running test session. Providing a TestID of an already completed test session will provide you with a 404 error as the server response.
+
+## Related guides
+
+- [Default browsers for screenshot testing](/support/docs/default-list-of-mobile-and-desktop-browsers-for-automated-screenshot-testing/): the mobile and desktop browsers used when a request names none.
+- [WordPress plugin](/support/docs/wordpress-plugin/): take screenshots of your pages and posts from the WordPress dashboard.

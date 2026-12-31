@@ -38,7 +38,7 @@
   ]) }}
 />
 
-Welcome to the TestMu AI SmartUI Figma CLI documentation!
+SmartUI Figma CLI compares each new version of a Figma design with the approved one and shows what changed.
 
 With SmartUI Figma CLI, you can seamlessly perform visual regression testing of your Figma designs on SmartUI using your command line, identifying Visual UI Regression bugs effortlessly. This guide will walk you through the process of running successful Figma Visual tests using SmartUI CLI.
 
@@ -110,6 +110,8 @@ smartui config:create-figma designs.json
 ```
 Once, the `designs` file will be created, you will be seeing the sample pre-filled configuration in the `designs.json` file:
 
+The notes after `//` explain each value. Delete them before you use the file, because the CLI reads plain JSON.
+
 ```json title="/smartui-cli-figma-project/designs.json"
 {
 "depth":2, //Optional. 2 renders top-level frames; leaving it out renders every layer and uses more Figma API quota
@@ -139,7 +141,7 @@ export PROJECT_TOKEN="123456#1234abcd-****-****-****-************"
 ```
 
 ```bash
-set PROJECT_TOKEN="123456#1234abcd-****-****-****-************"
+set PROJECT_TOKEN=123456#1234abcd-****-****-****-************
 ```
 
 ```powershell
@@ -167,7 +169,7 @@ export LT_USERNAME="YOUR_USERNAME"
 ```
 
 ```bash
-set LT_USERNAME="YOUR_USERNAME"
+set LT_USERNAME=YOUR_USERNAME
 ```
 
 ```powershell
@@ -186,7 +188,7 @@ Please read the following table for more information about the configuration fil
 
 ### **Step 5:** Uploading the Figma files on SmartUI Cloud using CLI
 
-You can now execute tests for `Visual Testing for Figma objects` using the following options:.
+You can now execute tests for `Visual Testing for Figma objects` using the following options:
 
 ```bash
 npx smartui upload-figma designs.json

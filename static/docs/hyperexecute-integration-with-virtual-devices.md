@@ -16,7 +16,7 @@
         "name": "Step 5: Configure YAML in your Test Suite",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "---\nversion: 0.2\nglobalTimeout: 150\ntestSuiteTimeout: 150\ntestSuiteStep: 150\n\nrunson: android\n\nconcurrency: 2\n\nautosplit: true\n\nretryOnFailure: false\nmaxRetries: 1\n\nappium: true\nframework:\n  name: maven/testng\n  defaultReports: false\n  discoveryType: xmltest\n  flags: [\"-Pios-single\"]\n\njobLabel: ['HYP', 'Virtual Device', 'iOS', 'Single Device']"
+        "text": "---\nversion: 0.2\nglobalTimeout: 150\ntestSuiteTimeout: 150\ntestSuiteStep: 150\n\nrunson: android\n\nconcurrency: 2\n\nautosplit: true\n\nretryOnFailure: false\nmaxRetries: 1\n\nappium: true\nframework:\n  name: maven/testng\n  defaultReports: false\n  discoveryType: xmltest\n  flags: [\"-Pandroid-single-emulator\"]\n\njobLabel: ['HYP', 'Virtual Device', 'Android', 'Single Device']"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -43,7 +43,7 @@ To run the test on Emulator/Simulator, set the `isRealMobile` capability to `fal
 @Test
 @org.testng.annotations.Parameters(value = {"device", "version", "platform"})
 public void AndroidApp1(String device, String version, String platform) {
-version = System.getProperty("platformVersion");
+
 try {
 DesiredCapabilities capabilities = new DesiredCapabilities();
 capabilities.setCapability("build","Java TestNG Android");
@@ -163,10 +163,12 @@ framework:
 name: maven/testng
 defaultReports: false
 discoveryType: xmltest
-flags: ["-Pios-single"]
+flags: ["-Pandroid-single-emulator"]
 
-jobLabel: ['HYP', 'Virtual Device', 'iOS', 'Single Device']
+jobLabel: ['HYP', 'Virtual Device', 'Android', 'Single Device']
 ```
+
+For an iOS simulator, set `runson: ios` and use the `-Pios-single-simulator` profile.
 
 ## Step 6: Execute your Test Suite
 

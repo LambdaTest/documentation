@@ -2,9 +2,7 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-Espresso is a widely-used Android UI testing framework, commonly used for End-to-End (E2E) testing of app user flows. It simplifies the process of writing reliable and efficient UI tests. It allows developers to create automated tests that simulate user interactions within an app, ensuring that the app's UI behaves as expected. With its straightforward API and synchronization capabilities, Espresso provides a robust solution for validating the functionality and performance of Android applications.
-
-In this documentation, you will learn how to trigger a automation script of Java for application testing with Appium on TestMu AI, set the desired capabilities for appium testing, and other advanced features of TestMu AI.
+This guide runs an Espresso test on TestMu AI: upload your app, upload your Espresso test suite, start the build and view the results. It also covers running tests in parallel.
 
 ## Prerequisites
 
@@ -24,7 +22,7 @@ To begin testing, upload your Android application (.apk file) to TestMu AI's ser
 
   {`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" --location --request POST 'https://manual-api.lambdatest.com/app/uploadFramework' --form 'appFile=@""' --form 'type="espresso-android"'`}
 
-{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" --location --request POST "https://manual-api.lambdatest.com/app/uploadFramework" --form "appFile=@""" --form "type=\"espresso-android\""`}
+{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" --location --request POST "https://manual-api.lambdatest.com/app/uploadFramework" --form "appFile=@" --form "type=\"espresso-android\""`}
 
 - Provide the path of your android application in the above URL in place of ``
 - Response of above cURL will be a **JSON** object containing the `App URL` of the format - `lt://APP123456789123456789` and will be used in the last step.
@@ -37,9 +35,9 @@ The following sample cURL command shows how to upload a test suite:
 
   {`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" --location --request POST 'https://manual-api.lambdatest.com/app/uploadFramework' --form 'appFile=@""' --form 'type="espresso-android"'`}
 
-{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" --location --request POST "https://manual-api.lambdatest.com/app/uploadFramework" --form "appFile=@""" --form "type=\"espresso-android\""`}
+{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" --location --request POST "https://manual-api.lambdatest.com/app/uploadFramework" --form "appFile=@" --form "type=\"espresso-android\""`}
 
-- Provide the path of your android application in the above URL in place of ``
+- Provide the path of your Espresso test suite in the above command in place of ``
 - Response of above cURL will be a **JSON** object containing the `App URL` of the format - `lt://APP123456789123456789` and will be used in the last step.
 
 ### Step 3: Executing The Test
@@ -175,7 +173,8 @@ espresso-skill/
 ├── SKILL.md
 └── reference/
 ├── playbook.md
-└── advanced-patterns.md
+├── advanced-patterns.md
+└── cloud-integration.md
 ```
 
 It provides structured guidance for:
@@ -201,3 +200,10 @@ cp -r agent-skills/espresso-skill .cursor/skills/
 ```
 
 **Note**: If you prefer installing all available framework skills instead of only espresso-skill, clone the repository directly into your tool's skills directory (for example, .claude/skills/, .cursor/skills/, .gemini/skills/, or .agent/skills/).
+
+## Related Docs
+
+- [Supported Espresso Capabilities](/support/docs/espresso-supported-capabilities/)
+- [Debug and Troubleshoot Espresso Tests](/support/docs/debugging-espresso-tests/)
+- [Get Espresso JUnit XML Reports](/support/docs/espresso-junit-report/)
+- [Regular Expressions for Espresso devices](/support/docs/regular-expression-espresso/)

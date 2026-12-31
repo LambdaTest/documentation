@@ -2,9 +2,9 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-Understanding how your website behaves across different geographies is essential for delivering a personalized and compliant user experience. Whether you're targeting region-specific pricing, content, or legal requirements, geolocation simulation is a critical part of cross-border testing.
+To see your website as a visitor from another country, start a browser session on a real Android device, open **IP Geolocation** in the toolbar, and pick the country. The device then browses with an IP address from that country, with no VPN needed.
 
-With TestMu AI’s Geolocation Change feature for Real Device Browsers, you can manually simulate a different country during a live browser testing session, on actual Android devices. This allows you to test how your mobile website responds to users from specific locations without using a VPN or emulator.
+To do this in an automated test, set the [`geoLocation` capability](/support/docs/appium-ip-geolocation/). For apps instead of websites, see [IP geolocation in app sessions](/support/docs/ip-geolocation-on-real-devices-app/).
 
 ## Update Geolocation for Real Devices on TestMu AI
 

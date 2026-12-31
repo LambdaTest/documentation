@@ -55,9 +55,9 @@ To migrate linked Jira issues and requirements, you must have the corresponding 
 ### Step 1: Open the Migration Tool
 
 1. Log in to your **TestMu AI** account.
-2. Navigate to **Test Manager Projects** from the left sidebar.
-3. Click the **Import data** option on the Project Listing page.
-4. Select **Zephyr Scale** as the migration source from the **Import from** dropdown.
+2. In the AI Test Factory sidebar, select **Projects**.
+3. Open the arrow next to **Create project** and select **Import data**.
+4. Under **Import from**, select **Zephyr Scale**.
 
 ### Step 2: Enter Your Credentials
 
@@ -90,7 +90,7 @@ Click **Continue**. The system validates both your Jira and Zephyr Scale credent
 Once migration completes:
 
 1. The migrated Zephyr Scale projects will appear on the **Projects** listing page in Test Manager.
-2. Navigate to the **Test Cases** section in any of your migrated projects.
+2. In a migrated project, select **Test cases** under **Test Manager**.
 3. Verify that your test cases and folder structure have been imported correctly.
 4. Check a few test cases to confirm that steps, custom fields, embedded screenshots, and linked requirements are intact.
 

@@ -33,7 +33,7 @@ Use the DevTools interface to inspect HTML structure, debug JavaScript, monitor 
 
 With Hybrid application, release builds must enable the ability to inspect web views in your application.
 
-- On Android 4.4*, call WebView.setWebContentsDebuggingEnabled.
+- On Android, call `WebView.setWebContentsDebuggingEnabled(true)`.
 - On iOS 16.4+, set isinspectable to true on on the Webkit/WKWebView instance.
 
 ## Use Cases

@@ -4,7 +4,7 @@
 
 To start a TestMu Embody session, add the remote MCP server `embody` to your coding agent, sign in through your browser, then ask the agent to lease a machine such as an Android emulator and release it when done.
 
-This guide covers four steps: connecting your agent, running a first task, choosing the machine that fits your check, and optionally installing the agent skill. For an introduction to the product, see [TestMu Embody overview](/support/docs/embody-overview/).
+This guide covers six steps: connecting your agent, running a first task on a machine, running a first web task in cloud Chrome, choosing the machine that fits your check, running GitHub Actions jobs on TestMu Embody Runners, and optionally installing the agent skill. For an introduction to the product, see [TestMu Embody overview](/support/docs/embody-overview/).
 
 Credit rates, prices and limits on this page are not final and are subject to change.
 
@@ -32,7 +32,7 @@ This is not the TestMu AI MCP server for test data (`mcp.lambdatest.com`). To dr
 
 ### 2. Sign in
 
-Sign-in is OAuth with your TestMu AI account, in the browser. In Claude Code, run `/mcp`, pick `embody` and choose Authenticate. In Codex CLI, run `codex mcp login embody`. Other clients open the sign-in page on the first tool call. Sign in or [create an account](https://www.testmuai.com/register/). The agent never sees your password or an access key.
+Sign-in is OAuth with your TestMu AI account, in the browser. In Claude Code, run `/mcp`, pick `embody` and choose Authenticate. In Codex CLI, run `codex mcp login embody`. Other clients open the sign-in page on the first tool call. Sign in or [create an account](https://www.testmuai.com/register/?redirectTo=https://embody.lambdatest.com/). The agent never sees your password or an access key.
 
 ### 3. Check that it works
 
@@ -102,20 +102,50 @@ The **Sessions** tab lists every session your agents ran, with its recording, ac
 
 Open a session to see its **Activity** tab. It lists every call the agent made on the machine, such as `screen`, `screenshot`, `ui/snapshot` and `input`, with the time each call took and when it ran. Use it to check what the agent did, or to find the step where a run went wrong.
 
+## Run Your First Web Task
+
+A web task needs no lease. The agent asks for a cloud Chrome and connects Playwright or Puppeteer to it.
+
+### Ask in plain words
+
+```text
+Use TestMu Embody cloud Chrome to open https://example.com,
+tell me the page title, then close the browser.
+```
+
+### What the agent does
+
+```text
+browser_endpoint {}
+-> endpoint (a CDP WebSocket), headers
+
+chromium.connectOverCDP(endpoint, { headers })   # a fresh Chrome on Linux
+page.goto("https://example.com")
+page.title()                                     # verify on the page
+browser.close()                                  # the session and the meter stop
+```
+
+- **No lease.** The browser is already running, and each connection is a new, single-use Chrome.
+- **Linux or macOS.** `browser_endpoint {os}` takes `ubuntu` (the default), `macos-tahoe` or `macos-sequoia`.
+- **Without MCP.** A script or a CI job connects with your username and access key from the environment.
+- **Always close.** A connected browser is charged by the minute, idle minutes included, and closes after 5 idle minutes by default.
+
+For localhost through a tunnel, a country, parallel runs and the connection script, see [How to run browser tasks in cloud Chrome](/support/docs/embody-cloud-browser/).
+
 ## Pick Your Machine
 
 Use the emulator or the Simulator unless the work needs real hardware. Move to a real phone for a specific device model, camera or sensors, cellular, or real performance.
 
-| Machine | Template | Best for | Credits a minute | Dollars an hour |
-|---|---|---|---|---|
-| Android emulator | `android-emulator` | Android apps with shell and files, fast iteration, repeated runs | 1.5 | $0.90 |
-| iOS Simulator | `ios-simulator` | Running an iOS app quickly (a macOS VM with the Simulator already booted) | 1.5 | $0.90 |
-| macOS VM with Xcode | `macos-...` | Building iOS and macOS apps, the Simulator inside it, Mac tools | 1.5 | $0.90 |
-| Linux desktop | `ubuntu` | Scripts, CLI tools, browsers on Linux | 0.3 | $0.18 |
-| Real Android phone | `real-android` | Hardware, OEM behavior, real performance, exact models | 8 | $4.80 |
-| Real iPhone | `real-ios` | Hardware, real performance, what the Simulator cannot show | 8 | $4.80 |
-| Browser on Mac | None, no lease needed | Playwright or Puppeteer tests in a cloud browser on macOS | 0.8 | $0.48 |
-| Browser on Linux | None, no lease needed | Playwright or Puppeteer tests in a cloud browser on Linux | 0.1 | $0.06 |
+| Machine | Template | Best for |
+|---|---|---|
+| Android emulator | `android-emulator` | Android apps with shell and files, fast iteration, repeated runs |
+| iOS Simulator | `ios-simulator` | Running an iOS app quickly (a macOS VM with the Simulator already booted) |
+| macOS VM with Xcode | `macos-...` | Building iOS and macOS apps, the Simulator inside it, Mac tools |
+| Linux desktop | `ubuntu` | Scripts, CLI tools, a desktop browser you can watch and record |
+| Real Android phone | `real-android` | Hardware, OEM behavior, real performance, exact models, Chrome on a real phone |
+| Real iPhone | `real-ios` | Hardware, real performance, what the Simulator cannot show, Safari on a real iPhone |
+| Cloud Chrome on Linux | None, no lease needed | Playwright or Puppeteer scripts and web tasks. `browser_endpoint {}` |
+| Cloud Chrome on macOS | None, no lease needed | The same, in Chrome on macOS. `browser_endpoint {os: "macos-tahoe"}` or `"macos-sequoia"` |
 
 The `ios-simulator` template is a macOS VM with the iOS Simulator already booted; its `os_version` is the iOS version and `device` the model. An .ipa needs `real-ios`. Run `lease_get` with no arguments to see the exact template names and OS versions your account can lease.
 
@@ -124,19 +154,26 @@ The `ios-simulator` template is a macOS VM with the iOS Simulator already booted
 | Machine | Screen and input | Element list | Shell and files | App installs | Device logs | Recording |
 |---|---|---|---|---|---|---|
 | macOS VM | Yes | Yes | Yes | Yes, plus the iOS Simulator inside | No | Yes |
-| iOS Simulator | Yes | Screenshots; target by position | Yes | Yes | No | Yes |
-| Linux desktop | Yes | Screenshots; target by position | Yes | Yes | No | Yes |
+| iOS Simulator | Yes | Yes, with `target: "simulator"` | Yes | Yes, a zipped simulator .app | No | Yes |
+| Linux desktop | Yes | No. Screenshots; target by position | Yes | No install tool. Install from the shell with `exec` | No | Yes |
 | Android emulator | Yes | Yes | Yes | Yes | Yes (logcat) | Yes |
 | Real Android phone | Yes | Yes | No | From an https URL | Yes (logcat) | Yes |
 | Real iPhone | Yes | Per phone; check `capabilities` on the lease | No | From an https URL | Yes (syslog) | Yes |
 
 Every lease reports its own `capabilities`, which are the truth for that machine. When `capabilities.tree` is not true, or `look` returns `tree_error`, the agent targets by x,y on the screenshot.
 
+Cloud Chrome is not a lease, so this table does not apply to it. The agent drives it with Playwright or Puppeteer, not with `look` and `act`, and it has no shell and no recording. You can watch it live on the dashboard. To record a browser, open one on a Linux desktop or a Mac lease.
+
 ### Good to know about real phones
 
+- They need a paid plan. The Free plan covers older Mac models, simulators, emulators and Linux.
 - They come from a shared pool. When no phone of the model you asked for is free, the lease queues for up to 600 seconds. If it is not ready after one or two `lease_get` waits, release it and ask for another `device` and `os_version`, or tell the user.
 - Ask for a model and OS version when it matters: `device: "iPhone 15"`, `os_version: "18"`. Leave them out to get the newest version with a free phone.
 - There is no shell on a real phone. Device-level settings are blocked on purpose. See [TestMu Embody security and data](/support/docs/embody-security-data/).
+
+## Run GitHub Actions Jobs on TestMu Embody Runners
+
+TestMu Embody Runners are hosted Linux and macOS machines for GitHub Actions. Change `runs-on` for one job and it runs on a TestMu Embody machine. Every plan includes runners. The Free plan runs only `embody-2vcpu-ubuntu-2404` or `embody-2vcpu-ubuntu-2604`, for up to 30 minutes a job and 10 hours of runner time in total. See [How to run GitHub Actions jobs on TestMu Embody Runners](/support/docs/embody-runners/) for setup, runner rates and plan limits.
 
 ## Install the TestMu Embody Skill
 

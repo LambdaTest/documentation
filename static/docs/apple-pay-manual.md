@@ -4,7 +4,9 @@
 
 **Apple Pay** is Apple’s secure digital wallet and payment system that enables in-app and web purchases with an extra layer of protection. Testing of Apple Pay is essential to validate the user experience, including wallet selection, passcode entry, and transaction confirmation.
 
-With TestMu AI App Live, you can test Apple Pay flows on **Real iOS Devices**. This guide walks you through enabling Apple Pay, configuring wallets, running the application, and completing transactions manually.
+To test Apple Pay by hand, turn on the **Apple Pay** toggle in **Advanced Settings**, start a session on a supported iPhone, add a card to the wallet, and pay through **Assistive Touch**. The steps are below.
+
+To automate the flow, see [Apple Pay in Appium tests](/support/docs/apple-pay-auto/) or [Apple Pay in Playwright tests](/support/docs/playwright-ios-device/#apple-pay-automation).
 
 **Plus Plan Feature**
 This feature is available exclusively with the **Real Device Plus Live** Plan.
@@ -46,9 +48,9 @@ Currently, Apple Pay manual testing in App Live is supported on these iOS real d
 
 2. User can choose any of the four options: **American Express**, **Visa**, **MasterCard**, **Discover Global Network**.
 
-4. Wait 1–3 minutes for Apple Pay to configure.
+3. Wait 1–3 minutes for Apple Pay to configure.
 
-### Step 4: Use Apple Pay in App Live
+### Step 3: Use Apple Pay in App Live
 
 Within the App Live session, you can use Apple Pay via the **Assistive Touch** option. Simply click on Apple Pay, and you will be prompted to enter the device passcode (default is `123456`). Once the passcode is entered, you can complete a payment through Apple Pay, simulating a real user transaction.
 

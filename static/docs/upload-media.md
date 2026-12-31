@@ -43,7 +43,7 @@ This section provides a comprehensive guide on leveraging this feature within au
 
 You can use the following curl command to upload any file `media` and `non-media` from your system to the TestMu AI cloud.
 
-{`curl --user "${YOUR_LAMBDATEST_USERNAME()}:${YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://api.lambdatest.com/mfs/v1.0/media/upload" -F "media_file=@"/Users/macuser/Downloads/image.jpeg"" -F "type=image" -F "custom_id=SampleImage"`
+{`curl --user "${YOUR_LAMBDATEST_USERNAME()}:${YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://api.lambdatest.com/mfs/v1.0/media/upload" -F "media_file=@/Users/macuser/Downloads/image.jpeg" -F "type=image" -F "custom_id=SampleImage"`
 }
 
 **Request Parameters**
@@ -56,9 +56,9 @@ Below is a sample response demonstrating the return of the `media_url` parameter
 ```bash
 {
 "media_url": "lt://MEDIAb48ab11c599944ee9dcd26b3e2978d3c",
-"name": "sample.csv",
+"name": "image.jpeg",
 "status": "success",
-"custom_id": "Sample"
+"custom_id": "SampleImage"
 }
 ```
 #### Using App Automation Interface
@@ -73,7 +73,7 @@ Once the files are uploaded to TestMu AI's cloud, seamlessly integrate files int
 desiredCapabilities.setCapability("uploadMedia", Arrays.asList("lt://MEDIAfcdb39b9602d474f825d6002416a3969", "lt://MEDIA8d13e569b3e140c18e82b066022518bd"));`}
 
         {`DesiredCapabilities desiredCapabilities = new DesiredCapabilities();
-desiredCapabilities.setCapability("uploadMedia", ["lt://MEDIAfcdb39b9602d474f825d6002416a3969", "lt://MEDIA8d13e569b3e140c18e82b066022518bd"]);`}
+desiredCapabilities.setCapability("uploadMedia", new String[]{"lt://MEDIAfcdb39b9602d474f825d6002416a3969", "lt://MEDIA8d13e569b3e140c18e82b066022518bd"});`}
 
         {`desired_capabilities = {
   "uploadMedia": ["lt://MEDIAf446d4170cd946aa9ec307d10cb679b9", "lt://MEDIA8d13e569b3e140c18e82b066022518bd"]
@@ -88,3 +88,9 @@ desiredCapabilities.setCapability("uploadMedia", ["lt://MEDIAfcdb39b9602d474f825
 - **iOS documents** uploaded in a browser session appear under **Chrome** in the Files app, even when testing in Safari. This is by design, as only Chrome on iOS exposes a browsable file container. Pick the file via *Choose File → On My iPhone → Chrome*.
 - **iOS images and videos** appear in the **Photo Library** and are picked from the native *Photo Library* picker.
 - On Android, all uploaded files land in **Downloads**, reachable from the browser file picker. Inputs using `accept="image/*"` may open the photo picker instead; the default file input works across the board.
+
+## Related Docs
+
+- [Uploading and Retrieving Files on Real Devices](/support/docs/appium-uploading-retrieving-files/)
+- [Camera Image Injection](/support/docs/camera-image-injection/)
+- [Upload Apps on the Real Device Cloud](/support/docs/upload-apps-on-real-device-cloud/)

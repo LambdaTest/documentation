@@ -2,12 +2,20 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-TestMu AI Tunnel is a secure and encrypted tunneling feature that allows developers and QA professionals to test their locally hosted web applications or websites on TestMu AI's cloud-based real machines. It establishes a secure connection between the user’s local machine and the real machine in the cloud, enabling testing of internal applications on various browsers and devices.
+TestMu AI Tunnel connects your computer to the TestMu AI cloud over an encrypted connection, so cloud browsers and devices can open sites and apps that only run on your machine or inside your network, such as `http://localhost:3000`.
+
+To start testing a local site:
+
+1. [Download the tunnel binary](/support/docs/testing-locally-hosted-pages/#download-the-tunnel-binary) for your operating system.
+2. Run it from a terminal with your username and access key: `LT --user {email} --key {access key} --tunnelName {name}`.
+3. When you see **You can start testing now**, start a session and pick your tunnel.
+
+Prefer an app to a terminal? [Underpass](/support/docs/underpass-tunnel-application/) starts the same tunnel from a desktop window. If your site is already public but locked to known IP addresses, you may not need a tunnel at all: see the [network whitelisting guide](/support/docs/network-whitelisting-and-tunnel-guide/).
 
 ## Getting Started
 | Title | Description|
 |-------|------------|
-| [Testing Locally Hosted Pages](/support/docs/deep-dive-into-hyperexecute-yaml/#version) | Learn how to securely test websites hosted on your local machine using TestMu AI Tunnel. |
+| [Testing Locally Hosted Pages](/support/docs/testing-locally-hosted-pages/) | Learn how to securely test websites hosted on your local machine using TestMu AI Tunnel. |
 | [Local Testing for Linux](/support/docs/local-testing-linux/) | Setup instructions for running the tunnel on Linux-based systems. |
 | [Local Testing for Windows](/support/docs/local-testing-windows/) | Step-by-step guide for setting up TestMu AI Tunnel on Windows OS.|
 | [Local Testing for macOS](/support/docs/local-testing-macos/) | Step-by-step instructions for running the tunnel on macOS. |

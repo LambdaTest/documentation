@@ -2,7 +2,9 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-This document outlines how to leverage features like mark as bug, changing IP geolocation, in-depth device logs and network logs, etc. for your Real Time web browser testing on Chromebook (ChromeOS).
+Test your website on a Chromebook (ChromeOS) browser in a Real Time session on TestMu AI. This document outlines how to leverage features like mark as bug, changing IP geolocation, in-depth device logs and network logs, etc. for your ChromeOS web browser testing.
+
+To test an app instead, see [ChromeOS App Testing](/support/docs/chrome-os-app-testing/). For an overview of all ChromeOS options, see [ChromeOS (Chromebook) Testing](/support/docs/chrome-os-testing/).
 
 ## Steps to start your ChromeOS Web Browser Testing
 
@@ -12,7 +14,7 @@ This document outlines how to leverage features like mark as bug, changing IP ge
 **Step 4:** Select your screen resolution and click on **Start** button.
 
 ## Device Controls
-The Device Control feature allows you tp perform certain actions with your device  within your current test session:
+The Device Control feature allows you to perform certain actions with your device within your current test session:
 
 - **Home:** Use this option to navigate to the device's home screen during a manual session.
 - **Volume:** Adjust the device volume directly within your testing session, ensuring optimal audio levels for your tests.

@@ -125,7 +125,7 @@ platform: IOS
 If the platform shows `IOS` or `platform 2`, the build is for physical devices and will not work on the Simulator. Rebuild using one of the methods above.
 
 **Alternative Verification**
-You can also use `otool` to check the architecture:
+You can also use `lipo` to check the architecture:
 
 ```bash
 lipo -info YourApp.app/YourApp

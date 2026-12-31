@@ -2,17 +2,19 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-In this guide, we'll walk you through how you can author your mobile browser tests using KaneAI
+Use **Classic** in the authoring drawer to test a website on a mobile browser. **Mobile** is unavailable under **New experience**.
 
 ## Steps to Author Your Mobile Browser Test
 
-**Step 1:** From the KaneAI dashboard, click on **Author Browser Test**.
+**Step 1:** In the AI Test Factory sidebar, select **KaneAI Agent**.
 
-**Step 2:** A modal would appear from the side. Select **Mobile** from the sidebar.
+Check the project at the top of the page. Select **Quick author** below the prompt.
 
-**Step 3:** Now, choose your preferred OS (Android or iOS), browser, device and the OS version.
+**Step 2:** Mobile browser tests use **Classic**. If you see the experience selector, choose **Classic**. Under **Browser test**, select **Mobile**.
 
-**Step 4:** You can also toggle on advanced settings such as network throttling or auto-login through Google from the Advanced Settings option.
+**Step 3:** Select **Android** or **iOS**, then choose the browser, device and OS version.
+
+**Step 4:** To customize the session, open **Advanced Settings** (optional).
 
 **Step 5:** Once done, click on **Author Test**.
 

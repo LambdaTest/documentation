@@ -28,7 +28,7 @@ TestMu Embody is not only a test runner. It gives your agent its own machine for
 For an introduction to the product, see [TestMu Embody overview](/support/docs/embody-overview/). To run your first session, see [How to start your first TestMu Embody session](/support/docs/embody-quickstart/).
 
 :::note
-Plans, prices and limits are not final and are subject to change. The pricing page is the source of truth.
+The pricing page is the source of truth.
 :::
 
 TestMu Embody bills per minute in TestMu AI credits; 100 credits cost $1. For how billing works and what each plan includes, see [How do credits and plans work in TestMu Embody?](/support/docs/embody-credits-plans/)

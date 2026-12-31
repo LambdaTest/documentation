@@ -31,7 +31,7 @@ To copy or move selected test cases rather than whole folders, see [Copy and Mov
 
 ## Copy or move one folder
 
-1. Open the project and go to the **Test Cases** tab.
+1. In your project, select **Test cases** under **Test Manager**.
 2. In the folder tree, hover over the folder, click its **⋯** menu, and select **Copy folder** or **Move folder**.
 
 3. For a copy, choose **What to copy**. See [What to copy](#what-to-copy).
@@ -45,6 +45,7 @@ The panel closes and the copy or move starts. See [Follow the progress](#follow-
 ## Copy or move several folders
 
 1. In the folder tree, open the **⋯** menu next to **Search folders** and select **Select folders**. You can also open any folder's **⋯** menu and select **Select multiple folders**.
+
 2. Tick the folders you want. Ticking a folder includes all its subfolders: they are ticked too and can't be unticked on their own. To include every folder, tick **Select all folders**.
 3. Check the number of folders and test cases at the top of the tree, then click **Copy** or **Move**.
 4. Choose the destination as in [Copy or move one folder](#copy-or-move-one-folder), and confirm.
@@ -89,7 +90,7 @@ While the copy or move runs:
 
 - The test case list shows the progress as a percentage, with the folder name, the number of folders, or "all folders".
 - The folders in the copy or move are labelled **Copying** or **Moving** in the folder tree.
-- You can keep working, open other pages, or reload the page. The progress is still there when you come back to the project's **Test Cases** tab.
+- You can keep working, open other pages, or reload the page. The progress is still there when you come back to **Test cases** in the project.
 
 ### Folders are locked while they are copied or moved
 

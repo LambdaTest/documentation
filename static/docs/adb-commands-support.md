@@ -2,13 +2,13 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-Android Debug Bridge (adb) is a versatile command-line tool that lets users communicate with a device. The adb command facilitates a variety of device actions, such as installing and debugging apps.
-
-TestMu AI provides support for limited commands which can be executed in your app automation test scripts via javascript executors. The following command with the below mentioned parameters need to be used to execute adb command with TestMu AI real device cloud.
+You can run a set of Android Debug Bridge (ADB) commands inside an Appium test on TestMu AI with the `lambda-adb` executor. Pass the command name and its parameters like this:
 
 ```python
 driver.execute_script("lambda-adb", params)
 ```
+
+To type ADB commands by hand in a live session, see [ADB shell in manual testing](/support/docs/real-device-adb-shell/).
 
 ## Supported Commands
 
@@ -26,7 +26,7 @@ result = driver.execute_script("lambda-adb",params)
 
 ###  Clipboard
 
-**adb shell input sendKeys**
+**adb shell input text**
 
   The command is used to sends text as if typed at the keyboard in the real devices. The following is a Python sample of using the adb sendKeys command with TestMu AI executor.
 
@@ -68,13 +68,13 @@ TestMu AI allows execution of ADB shell commands during automated test runs.
   The `adb shell dumpsys` command is used to obtain detailed information about installed packages on device. When you run this command, it provides a list of information for each package installed on the device. The output includes various details about each package.The following is a Python sample using the adb command:
 
 ```python
-params = {"command": "shell", "text": "dumpsys package <package_info>"}
+params = {"command": "shell", "text": "dumpsys package <package_name>"}
 result = driver.execute_script("lambda-adb",params)
 ```
   Example -
 
 ```python
-params = {"command": "shell", "text": "dumpsys package dumpsys input_method"}
+params = {"command": "shell", "text": "dumpsys package com.lambdatest.proverbial"}
 result = driver.execute_script("lambda-adb",params)
 ```
 
@@ -151,7 +151,7 @@ result = driver.execute_script("lambda-adb",params)
 
 - **adb shell am**
 
-  The `adb shell am command` uses the Activity Manager to control app components on a real device. It’s useful for launching activities, restarting apps, or sending broadcast intents, commonly done during tests to simulate user actions or reset app state. The following is a Python sample using the adb command:
+  The `adb shell am` command uses the Activity Manager to control app components on a real device. It’s useful for launching activities, restarting apps, or sending broadcast intents, commonly done during tests to simulate user actions or reset app state. The following is a Python sample using the adb command:
 
 ```python
 params = {"command": "shell", "text": "am start -n com.example/.MainActivity"}
@@ -162,13 +162,13 @@ result = driver.execute_script("lambda-adb",params)
   The `adb shell dumpsys` command is used to obtain detailed information about installed packages on device. When you run this command, it provides a list of information for each package installed on the device. The output includes various details about each package.The following is a Python sample using the adb command:
 
 ```python
-params = {"command": "shell", "text": "dumpsys package <package_info>"}
+params = {"command": "shell", "text": "dumpsys package <package_name>"}
 result = driver.execute_script("lambda-adb",params)
 ```
   Example -
 
 ```python
-params = {"command": "shell", "text": "dumpsys package dumpsys input_method"}
+params = {"command": "shell", "text": "dumpsys package com.lambdatest.proverbial"}
 result = driver.execute_script("lambda-adb",params)
 ```
 
@@ -267,7 +267,7 @@ result = driver.execute_script("lambda-adb",params)
   These commands enable or disable your app notifications on the device based on the value provided for `enableNotification`. **True** is used to enable notifications, while **False** is used to disable them. The following is a Python sample using the adb command with TestMu AI executor:
 
 ```python
-params = {"command": "enable-notification", "enableNotification":True/False}
+params = {"command": "enable-notification", "enableNotification": True}  # False turns notifications off
 result = driver.execute_script("lambda-adb",params)
 ```
 
@@ -281,7 +281,7 @@ result = driver.execute_script("lambda-adb",params)
   This command is used to enable or disable battery optimization for your app on the device. The following is a Python sample using the adb command to disable battery optimization with TestMu AI executor:
 
 ```python
-params = {"command":"disable-battery-optimization", "disableBatteryOptimization":True/False}
+params = {"command":"disable-battery-optimization", "disableBatteryOptimization": True}  # False turns battery optimization back on
 result = driver.execute_script("lambda-adb",params)
 ```
 
@@ -306,7 +306,7 @@ Disabling animations can enhance test execution speed by preventing unnecessary 
   These commands set the respective global animation scales to 0, effectively disabling animations.
 
 ```java
-Map<String, String> params = Map.of("command", "shell", "text", "settings get global animator_duration_scale");
+Map<String, String> params = Map.of("command", "shell", "text", "settings put global animator_duration_scale 0");
 androidDriver.executeScript("lambda-adb", params);
 ```
 
@@ -328,3 +328,7 @@ result_timezone = driver.execute_script("lambda-adb", params_timezone)
 result_time = driver.execute_script("lambda-adb", params_time)
 ```
 This approach is particularly useful when testing applications that rely on correct time settings, ensuring they function properly across different time zones.
+
+## Related Docs
+
+- [ADB Shell in manual app testing](/support/docs/real-device-adb-shell/)

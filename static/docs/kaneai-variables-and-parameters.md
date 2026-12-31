@@ -4,7 +4,7 @@
 
 KaneAI provides variables, secrets, smart variables, parameters, Datasets, and Files for test data. Parameters supply named inputs to a test case; Datasets provide the values for one or more executions. Files provide reusable uploaded content through `{{file.alias}}` references.
 
-All variables and parameters in KaneAI can be accessed from https://kaneai.lambdatest.com/variables
+In the AI Test Factory sidebar, select **Library**. Under **Variables**, choose **Global variables**, **Parameters**, **Secrets**, **Smart variables** or **Files**. To manage **Datasets**, open your project under **Test Manager** instead.
 
     Variables
     Placeholders that store dynamic values, enabling reuse and reducing redundancy in test cases.

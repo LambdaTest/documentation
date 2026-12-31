@@ -69,6 +69,7 @@ Once a failure is detected and categorized, the next step is understanding *why*
 - Distinguishes **primary root causes** from cascading symptoms
 - Provides **actionable fix recommendations**, not just error descriptions, but specific steps to resolve
 - Generates **error timelines** showing the chronological sequence of events leading to the failure
+- Lets you copy the whole analysis with **Copy RCA**, to paste into a bug ticket, a chat, or an AI coding assistant
 - Available across multiple surfaces for different use cases
 
 ### Where It's Available

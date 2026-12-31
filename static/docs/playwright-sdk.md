@@ -2,7 +2,7 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-This document guides you through setting up and using the TestMu AI Playwright-Node.js SDK to run your Playwright tests on the TestMu AI platform.
+To run an existing Playwright project on TestMu AI without changing the tests, install `@lambdatest/playwright-node-sdk`, describe your browsers in `lambdatest.yml`, and run `npx playwright-node-sdk playwright test`.
 
 ## Overview
 The TestMu AI Playwright Node SDK is a command-line interface (CLI) tool designed to streamline the process of running your existing Playwright tests on the TestMu AI cloud grid. It eliminates the need for code modifications and provides a simple, configuration-driven approach to test execution.
@@ -14,7 +14,7 @@ Key benefits include:
 *   **Centralized Capabilities**: Define and manage all your test environments, including browser, platform, and resolution combinations, in a single, easy-to-read YAML file.
 *   **Local & Private Testing**: Seamlessly test internal, pre-production, or locally hosted websites using the TestMu AI Tunnel, which can be managed automatically by the SDK.
 *   **CI/CD Integration**: The command-line nature of the SDK makes it trivial to integrate into any CI/CD pipeline (like Jenkins, GitHub Actions, CircleCI, etc.) for continuous testing.
-*   **Rich Test Artifacts**: All test runs are automatically reported to your TestMu AI Dashboard, complete with video recordings, step-by-step screenshots, browser logs, and network logs for easy debugging.
+*   **Rich Test Artifacts**: All test runs are automatically reported to your TestMu AI Dashboard, with the video, the command log and a screenshot for each command when you use the sample settings below. Set `console` and `network` to `true` to add browser and network logs.
 
 ## Prerequisites
 
@@ -30,7 +30,7 @@ Before proceeding, ensure the following requirements are met:
 To get started, install the SDK as a development dependency within your project's root directory.
 
 ```bash
-npm install @lambdatest/playwright-node-sdk
+npm install --save-dev @lambdatest/playwright-node-sdk
 ```
 
 ## Sample Project
@@ -156,8 +156,8 @@ testDir: './tests'
 
 ```yaml
 playwrightConfigOptions:
-testMatch: /.*\.e2e\.js/
-testIgnore: /.*\.spec\.js/
+testMatch: '**/*.e2e.js'
+testIgnore: '**/*.spec.js'
 ```
 
 *   **setup** and **teardown**: Specifies scripts to be executed before and after your test suite.
@@ -170,7 +170,7 @@ testMatch: '**/*.setup.ts'
 teardown: 'teardown1'
 teardown:
 - name: 'teardown1'
-testMatch: '/teardown\.ts/'
+testMatch: '**/teardown.ts'
 ```
 
 *   **use**: Sets global options that are applied to all tests within the run.
@@ -193,7 +193,10 @@ The `tunnel_settings` section is used for testing applications that are not publ
 To execute your tests on the TestMu AI platform, you will use the `playwright-node-sdk` CLI wrapper followed by the standard `playwright test` command.
 
 ```bash
-npx playwright-node-sdk playwright test --config Optional path-of-config.yml
+npx playwright-node-sdk playwright test
+
+# with a settings file at another path (macOS and Linux)
+LAMBDATEST_YML_FILE=path/to/lambdatest.yml npx playwright-node-sdk playwright test
 ```
 
 ### Execution Workflow

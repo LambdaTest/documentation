@@ -189,6 +189,7 @@ On the **Builds** tab of an app, click the **Sort** button next to the search ba
 :::
 
 ### Filtering Builds by OS
+
 The **OS Filter** on the **Builds** tab lets you narrow the builds of an app by their type. The options depend on the platform of the app:
 
 | Platform | Filter Options |
@@ -203,6 +204,7 @@ The selected filter is kept when you reload the page.
 ---
 
 ## Framework Support
+
 Apps and test suites uploaded for **Espresso**, **XCUITest** and **Flutter** tests are listed in the App Manager along with your other builds. They appear under the same app as the builds that share their Package Name or Bundle ID.
 
 | Framework | Platform | Build Type |
@@ -219,6 +221,7 @@ Apps and test suites uploaded for **Espresso**, **XCUITest** and **Flutter** tes
 ---
 
 ### Release Notes for Versions
+
 For each app version, you can add multiline release notes to help differentiate between multiple builds.
 - To add release notes, open the three dots menu on the desired version in the App Card and click Version Details.
 <img loading="lazy" src={require('../assets/images/real-device-app-testing/App_Manager_r1.png').default} alt="Version Details option in the three dots menu of an app version in the App Card" className="doc_img"/>
@@ -236,6 +239,7 @@ For each app version, you can add multiline release notes to help differentiate 
 ---
 
 ## Launching an App on a Real Device  
+
 Once a specific version is selected:
 
  **Step 1:** Click the **Run App** button beside the version you want to test.

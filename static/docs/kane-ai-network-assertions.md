@@ -11,9 +11,9 @@ This is useful when you need to ensure that API calls, response codes, payloads,
 
 - For **Mobile Web** and **Mobile App** sessions, you need to enable the **Capture Network Logs** toggle before starting your session. Navigate to **Advanced Settings** > **Session Settings** and turn on the **Capture Network Logs** option.
 
-- All network calls are automatically recorded in the background as you navigate through your application. You can see the Network calls made so far through the **Assert Network Logs** option available in the " / " commands.
+- As you navigate, KaneAI records network calls in the background. Type `/` in the step input and select **Assert network logs**.
 
-- Here you will find all the Network requests made in this session so far and **having the Json data format**, you can filter the requests on basis of **Status Code** or **HTTP Methods**:
+- In **Add assertion on Network Logs**, search for a request with a JSON response. Filter by **Method** or **Status** to narrow the list.
 
 **Latest call used for assertions**
 If the same API is called multiple times, KaneAI uses only the **latest matching call** available when the assertion step runs. This applies even if you selected an earlier call in the network logs; selecting that entry does not make the assertion validate the earlier call.

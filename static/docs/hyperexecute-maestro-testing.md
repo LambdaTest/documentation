@@ -128,9 +128,9 @@ You can download the CLI for your desired platform from the links below:
 ## Uploading Your App for Maestro
 Upload your _android_ application (.apk file) or iOS application (.ipa file) to the TestMu AI servers using our REST API. You need to provide your Username and AccessKey in the format `Username:AccessKey` in the cURL command for authentication.
 
-Enter your local path of the code repository instead of `` in the below cURL command.
+Enter the local path of your app instead of `` in the below cURL command.
 
-{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "appFile=@""" -F "name="sampleApp""
+{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "appFile=@" -F "name=sampleApp"
 `}
 
 > Response of above cURL will be a **JSON** object containing the `App ID` of the format - `` and will be used in the next step.
@@ -370,7 +370,7 @@ frameworkName: junit
 
 ### 📘 Use Cases
 #### Use Case 1: One Test per Task
-If you're executing one test per task, a single `report.xml` will be generated per job. These individual reports can then be merged later for a consolidated result.
+If you're executing one test per task, each task generates its own `report.xml`. These individual reports can then be merged later for a consolidated result.
 
 #### Use Case 2: Multiple Tests on the same Task
 In this case, the `report.xml` file gets overwritten after each test execution. This results in only the last test's results being preserved. To prevent overwriting, update your `testRunnerCommand` in the `hyperexecute.yaml` file to rename the report after each test:
@@ -397,7 +397,7 @@ In some cases, you may want to test against a pre-installed application on the d
 You can configure your YAML files to launch the pre-installed app instead of uploading a new one.
 
 ```yaml title="hyperexecute.yaml"
-...//
+# ... rest of your configuration
 framework:
 name: raw
 args:
@@ -422,13 +422,13 @@ The Wikipedia app will open directly on the device, and your Maestro test steps 
 
 ```yaml title="android-launch.yaml"
 appId: org.wikipedia
-----
-launchApp
+---
+- launchApp
 
-tapOn: "Search Wikipedia"
-inputText: "Maestro framework"
-pressKey: Enter
-assertVisible: "Mobile UI testing"
+- tapOn: "Search Wikipedia"
+- inputText: "Maestro framework"
+- pressKey: Enter
+- assertVisible: "Mobile UI testing"
 ```
 
 **Explanation:**
@@ -455,7 +455,7 @@ Each app you list in `otherApps` must already exist on the TestMu AI servers. Up
 Each upload returns an `App ID` in the `lt://APP...` format, which you pass to `otherApps` in the next step.
 
 ### Adding otherApps to Your HyperExecute YAML
-Add the `otherApps` key to the `framework.args` block of the YAML you configured in Step 4. It sits alongside your main `appPath` or `appId` and takes a list of secondary app IDs.
+Add the `otherApps` key to the `framework.args` block of the YAML from [Configuring the HyperExecute YAML](#configuring-the-hyperexecute-yaml). It sits alongside your main `appPath` or `appId` and takes a list of secondary app IDs.
 
 ```yaml title="hyperexecute.yaml"
 framework:

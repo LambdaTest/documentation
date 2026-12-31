@@ -2,7 +2,7 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-This article will guide you on how to setup Charles Proxy for the tests run on TestMu AI platform through TestMu AI Tunnel.
+You can watch and change the network traffic of a TestMu AI test in Charles by routing the TestMu AI Tunnel through the Charles proxy port.
 
 ## Objective
 
@@ -65,7 +65,7 @@ To configure the tunnel, you need to download the **TestMu AI's Tunnel Binary Fi
 But here we need to add the Charles proxy server through which we want to route the traffic of the tunnel. We can do that by appending the `--proxy-host` (localhost) and `--proxy-port` (`8888` in this case) options to the above command. The format of the command would be:
 
 ```bash
-./LT -user {user’s login email} -key {user’s access key} \
+./LT --user "YOUR_USERNAME" --key "YOUR_ACCESS_KEY" \
 --proxy-host localhost \
 --proxy-port 8888
 ```
@@ -108,7 +108,7 @@ Now there are 2 ways of enabling **SSL proxying** without which we will not be a
 
 - Navigate to **SSL Proxying Settings** under **Proxy** section.
 
-- Then you need to add the host of the site [amazon.com] under **Include** to enable SSH Proxying.
+- Then you need to add the host of the site [amazon.com] under **Include** to enable SSL Proxying.
 
   > There is no need to mention the port number here as it will be allocated by default on adding.
 

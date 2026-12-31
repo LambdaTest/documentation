@@ -160,8 +160,6 @@ This guide covers the most common real-world scenarios and troubleshooting cases
 ## 1. Handling Python Version Compatibility Issues
 Sometimes, test scripts fail due to Python version incompatibility. For example:
 
-
-
 ```bash title="Terminal"
 $ python test_script.py
 Traceback (most recent call last):
@@ -175,8 +173,6 @@ In Python versions 3.3 to 3.9, MutableMapping was part of the collections module
 
 **YAML Translation :**
 
-
-
 ```yaml title="hyperexecute.yaml"
 runtime:
 - language: python
@@ -189,23 +185,17 @@ Certain packages require a minimum version of PIP to install successfully. An ou
 
 **Solution :** Upgrade PIP before installing dependencies.
 
-
-
 ```bash
 python -m pip install --upgrade pip
 ```
 
 If you are using Python 3:
 
-
-
 ```bash
 python3 -m pip install --upgrade pip
 ```
 
 **YAML Translation :**
-
-
 
 ```yaml title="hyperexecute.yaml"
 pre:
@@ -219,8 +209,6 @@ If your pipeline fails with:
 It means that the `requirements.txt` file might be missing or ignored in .gitignore.
 
 **Solution :** Ensure the file exists in the project root. Remove or comment out any requirements.txt entry from .gitignore. For this issue, ther are no YAML change required. This is a file management fix. However, verify that the command below correctly references the existing file name.
-
-
 
 ```bash
 pip install -r requirements.txt --cache-dir CacheDir
@@ -243,8 +231,6 @@ If your pre step installs dependencies every time, your caching configuration mi
 
 YAML Translation:
 
-
-
 ```yaml title="hyperexecute.yaml"
 cacheKey: '{{ checksum "requirements.txt" }}'
 cacheDirectories:
@@ -257,15 +243,11 @@ pre:
 ### Case 1: Public Registry Installation
 If all dependencies are public, install them directly:
 
-
-
 ```bash
 pip3 install -r requirements.txt --cache-dir CacheDir
 ```
 
 **YAML Translation :**
-
-
 
 ```yaml title="hyperexecute.yaml"
 pre:
@@ -275,8 +257,6 @@ pre:
 ### Case 2: Private Registry Installation
 When using a private registry, authentication is required. Use proxy variables and authorization tokens to install packages securely.
 
-
-
 ```bash
 pip3 install --proxy http://$LT_PROXY_HOST:$LT_PROXY_PORT \
 --header "Authorization: Bearer $PRIVATE_REGISTRY_TOKEN" \
@@ -284,8 +264,6 @@ pip3 install --proxy http://$LT_PROXY_HOST:$LT_PROXY_PORT \
 ```
 
 **YAML Translation :**
-
-
 
 ```yaml title="hyperexecute.yaml"
 pre:
@@ -295,8 +273,6 @@ pre:
 ```
 
 **Sample `requirements.txt` file :**
-
-
 
 ```text
 --extra-index-url https://your-private-registry.com/simple
@@ -318,8 +294,6 @@ When connecting to a database during test runs, you may encounter:
 
 **YAML Translation :**
 
-
-
 ```yaml title="hyperexecute.yaml"
 args:
 - "--expose mysql1:localhost:3309"
@@ -327,8 +301,6 @@ args:
 ```
 
 **Sample Connection Code :**
-
-
 
 ```python title="test.py
 import os
@@ -351,16 +323,12 @@ To execute tests based on substrings or tags:
 
 **Example Commands :**
 
-
-
 ```bash
 pytest -k "TestAdvanceBoy"
 behave -t @smoke
 ```
 
 **YAML Translation :**
-
-
 
 ```yaml title="hyperexecute.yaml"
 testRunnerCommand: pytest -k "TestAdvanceBoy"
@@ -370,15 +338,11 @@ testRunnerCommand: behave -t @smoke
 
 To execute an entire feature file:
 
-
-
 ```bash
 behave -f feature_path/sample.feature
 ```
 
 **YAML Translation :**
-
-
 
 ```yaml title="hyperexecute.yaml"
 testRunnerCommand: behave -f feature_path/sample.feature
@@ -388,15 +352,11 @@ testRunnerCommand: behave -f feature_path/sample.feature
 
 - List all feature files containing a specific tag (e.g., @smoke):
 
-
-
 ```bash
 grep -rl "@smoke" features/*.feature
 ```
 
 **YAML Translation :**
-
-
 
 ```yaml title="hyperexecute.yaml"
 testDiscovery:
@@ -406,15 +366,11 @@ command: grep -rl "@smoke" features/*.feature
 
 - List all scenarios under that tag :
 
-
-
 ```bash
 grep -rH -A 3 "@smoke" features/*.feature | grep -i "Scenario" | cut -d ":" -f 2-
 ```
 
 **YAML Translation :**
-
-
 
 ```yaml title="hyperexecute.yaml"
 testDiscovery:
@@ -425,15 +381,11 @@ command: grep -rH -A 3 "@smoke" features/*.feature | grep -i "Scenario" | cut -d
 ## 10. Generating JSON Reports with Behave
 To generate JSON reports for your test execution:
 
-
-
 ```bash
 behave -f json.pretty -o reports/test_report.json
 ```
 
 **YAML Translation :**
-
-
 
 ```yaml title="hyperexecute.yaml"
 post:
@@ -445,8 +397,6 @@ To dynamically name artifacts using environment variables, define them in your Y
 
 **YAML Translation :**
 
-
-
 ```yaml title="hyperexecute.yaml"
 uploadArtefacts:
 - name: "${abcd}"
@@ -456,8 +406,6 @@ path:
 
 Pass variable values through CLI during job execution:
 
-
-
 ```bash
 ./hyperexecute -u <your_username> -k <your_access_key> -i <relative_path_of_config> --vars "abcd=Folder"
 ```
@@ -465,8 +413,6 @@ If abcd=Folder, the uploaded artifact will appear as Folder on the HyperExecute 
 
 ## 12. Using a Cache Directory for Package Installation
 To enable caching for faster dependency installation:
-
-
 
 ```bash
 pip3 install -r requirements.txt --cache-dir CacheDir
@@ -486,16 +432,12 @@ Use the `checkTunnelOnFailure` parameter in your YAML configuration. This ensure
 
 **YAML Translation:**
 
-
-
 ```yaml title="hyperexecute.yaml"
 checkTunnelOnFailure: true
 ```
 
 ## 14. Different Ways to Execute Tests in Pytest via CLI
 ### Case 1: Run Tests in a Specific Directory or File
-
-
 
 ```bash
 pytest path/to/test_directory/
@@ -504,23 +446,17 @@ pytest path/to/test_file.py
 
 ### Case 2: Run a Specific Test Function Within a File
 
-
-
 ```bash
 pytest path/to/test_file.py::test_function_name
 ```
 
 ### Case 3: Run Tests Matching a Substring or Keyword
 
-
-
 ```bash
 pytest -k "test_keyword"
 ```
 
 **Example :**
-
-
 
 ```bash
 pytest -k "login"
@@ -531,8 +467,6 @@ pytest -k "login"
 **Solution :** Use the `--log-cli-level=DEBUG` flag to capture debug-level logs.
 
 **Example Python Test :**
-
-
 
 ```python title="test.py
 import logging
@@ -555,8 +489,6 @@ assert value == 42
 
 **Terminal Output Example :**
 
-
-
 ```bash
 DEBUG:root:Value is 42, running debug checks
 DEBUG:root:This is a debug message
@@ -567,8 +499,6 @@ ERROR:root:Test error message
 
 ## 16. Automating Screenshot Download and PDF Generation from TestMu AI
 During native app automation, screenshots captured per session ID can be retrieved using:
-
-
 
 ```bash
 curl -X GET "https://mobile-api.lambdatest.com/mobile-automation/api/v1/sessions/${session_id}/screenshots" \
@@ -582,23 +512,17 @@ curl -X GET "https://mobile-api.lambdatest.com/mobile-automation/api/v1/sessions
 
 - **Installation :**
 
-
-
 ```bash
 npm install -g lambdatest-screenshot-pdf
 ```
 
 - **Usage :**
 
-
-
 ```bash
 AUTH_HEADER="Basic your_encoded_auth_string" lambdatest-screenshot-pdf <session_id> --output <output_directory>
 ```
 
 - **Example :**
-
-
 
 ```bash
 AUTH_HEADER="Basic <BASE64_OF_USERNAME:ACCESS_KEY>" \
@@ -616,8 +540,6 @@ lambdatest-screenshot-pdf 1a80510a-289a-46b7-9f60-da01d108de10 --output ~/Deskto
 ## 17. Base YAML Configuration for Pytest on Windows with Autosplit
 
 Example hyperexecute.yaml:
-
-
 
 ```yaml title="hyperexecute.yaml"
 ---

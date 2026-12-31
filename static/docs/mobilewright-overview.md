@@ -17,7 +17,7 @@ The TestMu AI driver is published on npm as [`@testmuai/mobilewright`](https://w
 - **Real devices:** Run your tests on real Android and iOS phones and tablets instead of local simulators and emulators.
 - **Parallel execution:** Each Mobilewright worker gets its own device, so you can spread a suite across many devices and cut the run time.
 - **No test changes:** Point `mobilewright.config.ts` at the TestMu AI driver. Locators, assertions, and fixtures work as they do locally.
-- **Debugging artifacts:** Every session records a video, device logs, and optional network logs on the App Automation dashboard.
+- **Debugging artifacts:** Turn on `video`, `deviceLog` and `networkLog` in the driver options, and each session keeps them on the App Automation dashboard.
 - **Automatic reporting:** Sessions are named after the tests they ran and marked passed or failed without any extra code.
 - **Real-world conditions:** Test behind a tunnel, from another country with IP geolocation, in a different timezone, or on a throttled network.
 

@@ -20,6 +20,17 @@ This enables use cases like testing scheduled alerts, AM/PM behaviors, time-boun
 
 On Android devices, certain models, particularly those from **Motorola, Xiaomi, Oppo, and other Chinese OEMs**, do not support custom date and time configuration. On such devices, the modal will display a **Not Supported** message.
 
+## Set Date and Time During a Browser Testing Session
+
+The same settings are available when you test a website on a real device browser.
+
+1. Go to **Real Time Testing** in your TestMu AI dashboard and open the **Browser Testing** tab.
+2. Pick a supported real device (iOS 14+ or Android 10+) with the browser and OS version you want, then click **Start**.
+3. Open the **iOS Settings** or **Android Settings** panel in the left sidebar and select **Set Date and Time**.
+4. Adjust the date, time and hour format, then click **Update**.
+
+Use it to check scheduled banners, countdown timers, booking or checkout windows, calendar widgets and edge cases such as midnight rollover on your website.
+
 ## Date & Time Configuration Options
 
 The modal includes four options to simulate various datetime-related behaviors:

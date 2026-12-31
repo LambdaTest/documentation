@@ -23,7 +23,7 @@
   }) }}
 />
 
-This documentation will guide you to log in to your Google Account on an Android Device on TestMu AI so you can test features/services that are linked to your Google Account.
+To start an Appium test on a real Android device that is already signed in to a Google account, pass the account in the `playStoreLogin` capability. Use a test account without two-factor authentication.
 
 ## Objective
 
@@ -60,6 +60,7 @@ A sample code showing the addition of Google Account is shown below:
 
 ```java
 import io.appium.java_client.AppiumDriver;
+import org.openqa.selenium.By;
 import org.openqa.selenium.remote.DesiredCapabilities;
 
 import java.net.MalformedURLException;
@@ -104,7 +105,7 @@ new URL("https://" +userName + ":" + accessKey + "@mobile-hub.lambdatest.com/wd/
 
 try {
 Thread.sleep(5000);
-appiumDriver.findElementById("google").click();
+appiumDriver.findElement(By.id("google")).click();
 Thread.sleep(15000);
 appiumDriver.quit();
 

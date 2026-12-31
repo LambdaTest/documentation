@@ -73,7 +73,7 @@ Store passwords securely using KaneAI Secrets (backed by HashiCorp Vault):
 
 1. Go to [KaneAI Variables](https://www.testmuai.com/login/?redirectTo=https://kaneai.lambdatest.com/variables)
 2. Create a secret variable for the password
-3. Reference it in your test: `type {{secrets.admin_password}} in the password field`
+3. Reference it in your test: `type {{secrets.user.admin_password}} in the password field`
 
 Secrets are:
 - Encrypted at rest and in transit
@@ -83,6 +83,8 @@ Secrets are:
 ## TOTP / Multi-Factor Authentication
 
 KaneAI has native TOTP support, which means you can test applications protected by authenticator apps (Google Authenticator, Okta Verify, Microsoft Authenticator) without any external scripts.
+
+If your app sends the code by email instead, see [Email Testing in KaneAI](/support/docs/kane-ai-email-inbox/).
 
 ### How It Works
 
@@ -97,7 +99,7 @@ KaneAI has native TOTP support, which means you can test applications protected 
 1. Start a web authoring session
 2. Type `/` and select **Add TOTP Authentication Key**
 3. Enter the Base32 secret key (the one you'd normally scan as a QR code in an authenticator app)
-4. You can also use a TestMu AI secret: `{{secrets.totp_key}}`
+4. You can also use a TestMu AI secret: `{{secrets.org.totp_key}}`
 5. Click **Save**
 6. A smart variable (e.g., `{{totp}}`) is generated
 
@@ -106,7 +108,7 @@ KaneAI has native TOTP support, which means you can test applications protected 
 ```
 -- Login with username/password first --
 type "admin@example.com" in the email field
-type {{secrets.admin_password}} in the password field
+type {{secrets.user.admin_password}} in the password field
 click "Sign In"
 
 -- MFA screen appears --
@@ -128,7 +130,7 @@ TOTP smart variables work identically on mobile tests:
 
 ```
 type {{env.login_email}} in the email field
-type {{secrets.login_password}} in the password field
+type {{secrets.user.login_password}} in the password field
 click "Login"
 wait for 3 seconds
 enter {{totp}} in the OTP field

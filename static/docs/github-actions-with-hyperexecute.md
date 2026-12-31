@@ -28,6 +28,9 @@ In the left sidebar, click the **New workflow** button.
 
 Before you create the workflow, add your TestMu AI username and access key as repository secrets named `LT_USERNAME` and `LT_ACCESS_KEY` under **Settings** > **Secrets and variables** > **Actions** > **New repository secret**.
 
+**Why secrets and not workflow inputs**
+Keep the username and access key in repository secrets, not in `workflow_dispatch` inputs or in the command itself. GitHub redacts a secret's value when a job prints it to the workflow log, and it recommends passing a secret to a program through an environment variable instead of a command-line argument, which other processes on the runner can read. A value typed into a workflow input, or written into the command line, is not treated as a secret.
+
 To create the GitHub Actions pipeline YAML file, follow the sample command below:
 
 ```bash
@@ -69,7 +72,7 @@ echo "Test completion"
 In the steps section, you should declare the execution commands.
   - The first step in the above sample YAML changes the path of the root directory.
   - In the second step it downloads the HyperExecute CLI binary.
-  - The third step runs the HyperExecute CLI binary with the path of the YAML created for HyperExecute. Its `env` block passes your TestMu AI username and access key from the repository secrets as `LT_USERNAME` and `LT_ACCESS_KEY`, which the CLI reads, so they stay off the command line. You can find more information on this [here.](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/)
+  - The third step runs the HyperExecute CLI binary with the path of the YAML created for HyperExecute. Its `env` block passes your TestMu AI username and access key from the repository secrets as `LT_USERNAME` and `LT_ACCESS_KEY`, which the CLI reads, so they stay off the command line. To send other values to the run, see how to [pass GitHub Actions variables into HyperExecute](https://www.testmuai.com/blog/github-actions-environment-variables/). You can find more information on this [here.](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/)
 
 ### 4. Run the Workflow
 To run the new pipeline that you just created, click the **Run workflow** button on the workflow page.
@@ -80,3 +83,7 @@ To run the new pipeline that you just created, click the **Run workflow** button
 
 >
 **Run your tests at speeds never seen before. Happy testing! :)**
+
+## Related guides
+
+- [GitHub CI integration with HyperExecute](/support/docs/github-with-hyperexecute/)

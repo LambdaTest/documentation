@@ -28,15 +28,15 @@ In Authoring Steps the cursor is pinned to the bottom of the step list and canno
 
 ### Paused
 
-Click **Pause** above the step list to move from Authoring Steps to Paused. You can still interact with the application, but nothing you do on it is captured as a step — useful when you need to log in, dismiss a dialog, or navigate somewhere without those actions ending up in the test. The application view confirms this with a *Step recording paused* indicator.
+In **New Experience**, select **Pause Test** above the step list to move from Authoring Steps to Paused. You can still interact with the application, but nothing you do on it is captured as a step — useful when you need to log in, dismiss a dialog, or navigate somewhere without those actions ending up in the test. The application view confirms this with a *Step recording paused* indicator.
 
 Paused is also where you restructure a test. On top of everything Authoring Steps allows, you can edit, duplicate, and delete steps, and select several steps at once to group or remove them. You can still type instructions and run slash commands, and they still land at the cursor.
 
 ### Running
 
-The agent is executing one or more steps, entered through any of the four run actions. While a run is in progress the application view shows an *Interaction off* indicator and your clicks on it are ignored, and the step list is read-only. When the run finishes the session returns to Paused — or to Paused with the [Error flag](#the-error-flag) if a step could not be executed.
+KaneAI is executing a new instruction or steps you chose to run. While a run is in progress the application view shows an *Interaction off* indicator and your clicks on it are ignored, and the step list is read-only. A run started from **Paused** returns to **Paused**. If a step could not be executed, check the [Error flag](#the-error-flag).
 
-One exception: a run you start from Authoring Steps returns to Authoring Steps, so capture stays on.
+When an instruction finishes successfully in **Authoring Steps**, the session returns to **Authoring Steps** and capture resumes.
 
 ### What each state allows
 
@@ -111,7 +111,7 @@ The same hint bar has a **Go to Cursor** link, which scrolls the step list back 
 
 While the session is Running the cursor is read-only — it shows the step the agent is executing, insert controls are not offered, and it cannot be moved.
 
-On **Resume**, the session returns to Authoring Steps and the cursor jumps back to the bottom-most step, wherever you had placed it while Paused.
+When you select **Author** in **New Experience**, the session returns to Authoring Steps and the cursor jumps back to the bottom-most step, wherever you had placed it while Paused.
 
 ### How insertion works
 
@@ -225,7 +225,7 @@ All four run actions stay available in Authoring Steps, but because the cursor i
 | Step overflow menu | All applicable run actions, plus cursor placement |
 | Right-click on a step | The same actions as the overflow menu |
 
-In Authoring Steps the overflow menu lists run actions only; cursor placement, edit, duplicate, and delete appear there when the session is Paused.
+In **Paused**, open the three-dot menu on a step. For example, select **Place cursor before** on a recorded click to insert a step before it. The available actions depend on the step and the cursor position.
 
 ### Blocks run as a unit
 
@@ -286,7 +286,7 @@ A test saved with out-of-sync steps saves as **Unverified**, because it never ra
 
 ## Saving a Test
 
-Save is always available, from the single **Save** button in the top-right of the header. Saving is never blocked — what changes is the state the test is saved in, and whether automation code is generated.
+In **New Experience**, wait for the current step to finish. **Save** is disabled while the session is **Running**. Select **Save** in the upper right to open **Test Summary**. The state of your steps determines the saved status and whether KaneAI generates code.
 
 ### Save states
 
@@ -326,9 +326,11 @@ Checkboxes do not appear in Authoring Steps, Running, or Setting up, and any sel
 
 ### Resume
 
-**Resume** returns the session from Paused to Authoring Steps. It never re-initialises the device — the application stays live exactly where it is, with no boot delay, and no steps are re-run automatically. Editing a step does not re-initialise the device either.
+In **New Experience**, select **Author** to resume recording. The session returns from **Paused** to **Authoring Steps**.
 
-On Resume the cursor returns to the bottom-most step and stays pinned there for as long as the session is in Authoring Steps. Any position you set while Paused is not carried over, so pause again if you need to insert somewhere other than the end.
+Resuming does not restart the device — the application stays live exactly where it is, with no boot delay, and no steps are re-run automatically. Editing a step does not re-initialise the device either.
+
+When you resume, the cursor returns to the bottom-most step and stays pinned there for as long as the session is in Authoring Steps. Any position you set while Paused is not carried over, so pause again if you need to insert somewhere other than the end.
 
 Resume is unavailable while the Error flag is set, because Authoring Steps cannot be entered with a step errored. The control explains this: *Fix the errored step before resuming*.
 
@@ -385,7 +387,7 @@ On platforms where capture is not supported, build the test with natural languag
 
 ### Where did the Manual Interaction toggle go?
 
-It has been removed. Capture is always active while the session is in Authoring Steps, so there is nothing to turn on. Use **Pause** when you want to interact with the application without those actions becoming steps.
+It has been removed. Capture is always active while the session is in Authoring Steps, so there is nothing to turn on. In **New Experience**, select **Pause Test** when you want to interact with the application without those actions becoming steps.
 
 ### Does Resume restart my device?
 
@@ -401,7 +403,7 @@ Editing, duplicating, deleting, and multi-select are Paused-only. If the session
 
 ### Can I save a test that still has queued steps?
 
-Yes. Save is never blocked. The test saves in the **Unverified** state after a warning, and no code is generated until those steps have run.
+Yes. Wait for any running step to finish before selecting **Save**. The test saves in the **Unverified** state after a warning, and no code is generated until those steps have run.
 
 ### Why did my test save as Faulty?
 

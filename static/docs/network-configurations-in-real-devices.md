@@ -70,7 +70,7 @@ Run your app. In the network logs for your device, open the **Configuration Opti
  Use this to capture logs only for network requests to specified domains. Enable the toggle and add the domains separated by commas, as shown below.
 
 ### **Capture content**:
-Use this option to capture or exclude response content. This is off by default but can be enabled if needed, as shown below.
+Use this option to capture or exclude response content. This is on by default. Turn it off if you do not need response bodies, as shown below.
 
 ### **Exclude specific domains**:
 Use this to exclude certain domains from network logs. This works similarly to **Include specific domains**. If both options are enabled, **Exclude specific domains** takes precedence.

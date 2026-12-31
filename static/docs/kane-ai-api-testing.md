@@ -8,13 +8,13 @@ This document provides a detailed guide to performing API testing using KaneAI. 
 
 To start API testing on KaneAI, create a web test using the PetStore API, a commonly available sample. This will allow you to demonstrate API testing capabilities effectively.
 
-- **Step**: Add an API through the slash command and navigate to the API module.
+Type `/` in the step input and select **Add an API**. The **Create an API call** dialog opens.
 
 ## 2. Adding a Curl Command
 
-Within the API module, you can input the curl command to configure the API settings automatically.
+In **Create an API call**, paste your cURL command into **Enter URL or paste text** to configure the request.
 
-- **Step**: Paste your curl command into the designated area. KaneAI will populate all necessary details. You may choose to validate the API response or add it directly to the test steps.
+Review the method and URL before you send the request. You can validate the response or add the request directly to the test steps.
 
 ## 3. Validating API Response on KaneAI
 
@@ -36,7 +36,7 @@ KaneAI allows batch processing of multiple APIs to streamline testing. This feat
 
 ## 6. Handling Different HTTP Methods
 
-KaneAI supports various HTTP methods like POST, PUT, GET, and DELETE, allowing you to test diverse API interactions.
+In **Create an API call**, open the method menu next to the URL field. Choose **GET**, **POST**, **PUT**, **DELETE**, or **PATCH**.
 
 - **Step**: Add APIs using different HTTP methods, such as a PUT or DELETE command. Validate each API as before, and if successful, they will be automatically included in the test steps.
 

@@ -2,17 +2,17 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-Use the **maskCommands** capability to hide sensitive data sent to or retrieved from remote browsers at TestMu AI.
+Use the **lambdaMaskCommands** capability to hide sensitive data sent to or retrieved from remote browsers at TestMu AI.
 
 When used, this capability hides all the keystrokes and other required values, and replaces them with **'*'** in test session logs (both text and raw).
 
 ## Syntax
 
-Add the maskCommands capability to your capabilities configuration. It sits alongside the other [Selenium automation capabilities](/support/docs/selenium-automation-capabilities/) you can set for a test session.
+Add the `lambdaMaskCommands` capability to your capabilities configuration. It sits alongside the other [Selenium automation capabilities](/support/docs/selenium-automation-capabilities/) you can set for a test session.
 
 **Syntax (Java)**:
 
-`capabilities.setCapability("lambdaMaskCommands", {""});`
+`capabilities.setCapability("lambdaMaskCommands", new String[]{"", ""});`
 
 ## Supported Values
 
@@ -26,20 +26,20 @@ Use the following comma-separated values to specify what data to mask.
 
 ## Language Examples
 
-The following examples show how to configure maskCommands in each supported language.
+The following examples show how to set `lambdaMaskCommands` in each supported language.
 
 | Language | Example |
 |-------|-------------|
-| Java	|`capabilities.setCapability("lambdaMaskCommands", {"setValues", "setCookies, getCookies"});` |
+| Java	|`capabilities.setCapability("lambdaMaskCommands", new String[]{"setValues", "setCookies", "getCookies"});` |
 | Node.js | `capabilities['lambdaMaskCommands'] = ["setValues", "setCookies", "getCookies"]`|
-| C# | `capabilities.SetCapability("lambdaMaskCommands", {"setValues", "setCookies", "getCookies"});`|
+| C# | `capabilities.SetCapability("lambdaMaskCommands", new[] {"setValues", "setCookies", "getCookies"});`|
 | PHP	| `$capabilities["lambdaMaskCommands"] = array("setValues", "setCookies", "getCookies")`|
 | Python | `capabilities["lambdaMaskCommands"] = ["setValues", "setCookies", "getCookies"]`|
 | Ruby |`capabilities["lambdaMaskCommands"] = ["setValues", "setCookies", "getCookies"]`|
 
 ## Network Data Masking
 
-While `maskCommands` hides values sent through commands like `sendKeys` and `addCookie`, you can also mask sensitive data at the network layer. This is especially useful when you set custom HTTP headers that carry authentication tokens or keys you do not want surfaced in logs. TestMu AI's network data masking capability automatically masks sensitive data in network logs on the TestMu AI platform, ensuring that confidential information like passwords, tokens, and authentication keys are not exposed in test logs and network traffic reports.
+While `lambdaMaskCommands` hides values sent through commands like `sendKeys` and `addCookie`, you can also mask sensitive data at the network layer. This is especially useful when you set custom HTTP headers that carry authentication tokens or keys you do not want surfaced in logs. TestMu AI's network data masking capability automatically masks sensitive data in network logs on the TestMu AI platform, ensuring that confidential information like passwords, tokens, and authentication keys are not exposed in test logs and network traffic reports.
 
 ### How Network Data Masking Works
 

@@ -9,14 +9,14 @@
         "name": "iOS",
         "codeSampleType": "code snippet",
         "programmingLanguage": "XML",
-        "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE suite SYSTEM \"http://testng.org/testng-1.0.dtd\">\n\n\n\n    \n        \n        \n        \n        \n            \n        <\/classes>\n    <\/test>\n\n    \n        \n        \n        \n        \n            \n        <\/classes>\n    <\/test>\n<\/suite>"
+        "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE suite SYSTEM \"http://testng.org/testng-1.0.dtd\">\n\n\n\n    \n        \n        \n        \n        \n            \n        \n    \n\n    \n        \n        \n        \n        \n            \n        \n    \n"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "More About Desired Capabilities (Android)",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Java",
-        "text": "{\n    \"deviceName\": \"Galaxy Tab S4\",\n    \"platformName\": \"android\",\n    \"platformVersion\": \"10\",\n    \"app\": \"App_url\",\n    \"visual\": true,\n    \"console\": true,\n    \"deviceOrientation\": \"PORTRAIT\",\n    \"build\": \"new-12\",\n    \"isRealMobile\": false,\n}"
+        "text": "{\n    \"deviceName\": \"Galaxy Tab S4\",\n    \"platformName\": \"android\",\n    \"platformVersion\": \"10\",\n    \"app\": \"App_url\",\n    \"visual\": true,\n    \"console\": true,\n    \"deviceOrientation\": \"PORTRAIT\",\n    \"build\": \"new-12\",\n    \"isRealMobile\": false\n}"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -32,24 +32,24 @@
 
 TestMu AI enables developers and testers to run End-to-End (E2E) testing of mobile apps on cloud-based emulators and simulators. This eliminates the need for physical devices, streamlining the process of validating app functionality across a wide range of configurations.
 
-In this documеntation, learn how to run app automated tests on Emulators and Simulators using TestMu AI virtual testing cloud.
+To run an Appium test on an emulator or simulator, upload the app to the virtual device endpoint, set `isRealMobile` to `false`, and run the script.
 
 ## Prerequisites
 
-Bеforе you gеt startеd with App Automation on LambdaTеst, makе surе you havе thе following prеrеquisitеs in placе:
+Before you get started with App Automation, make sure you have the following prerequisites in place:
 
-1. Sign up for a LambdaTеst account if you havеn't alrеady.
+1. Sign up for a TestMu AI account if you haven't already.
 
-2. Install [Appium Java Client](https://github.com/appium/java-client).
+2. Install Python 3 and Appium Python Client 2: `pip install "Appium-Python-Client<3"`.
 
 3. A TestMu AI Username and Access Key.
 
 4. Ensure you have an access to an **Android** app (*.apk* or *.aab* file) or an **iOS** *zip* file (containing *.app* file).
 
-Don't have **.apk** or **.app** filеs? You can still run your samplе tеsts on LambdaTеst using our samplе Android and iOS applications, accеssiblе through thе following links:
+Don't have **.apk** or **.app** files? You can still run your sample tests using our sample Android and iOS applications, accessible through the following links:
 
-* [Samplе Android App](https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_android.apk)
-* [Samplе iOS App](https://prod-mobile-artefacts.lambdatest.com/assets/docs/firefox.zip)
+* [Sample Android App](https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_android.apk)
+* [Sample iOS App](https://prod-mobile-artefacts.lambdatest.com/assets/docs/firefox.zip)
 
 ## Run Your First Test
 
@@ -65,18 +65,14 @@ Upload your **iOS** application (*.app* file) or **Android** application (*.apk*
 --form 'appFile=@"/Users/macuser/Downloads/proverbial_android.apk"'
 `}
 
-{`curl -u ":" \
---location --request POST 'https://manual-api.lambdatest.com/app/upload/virtualDevice' \
---form 'name="Android_App"' \
---form 'appFile=@"/Users/macuser/Downloads/proverbial_android.apk"'
-`}
+{`curl -u ":" --location --request POST "https://manual-api.lambdatest.com/app/upload/virtualDevice" --form "name=Android_App" --form "appFile=@C:/Users/winuser/Downloads/proverbial_android.apk"`}
 
 {`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" \\
 --location --request POST 'https://manual-api.lambdatest.com/app/upload/virtualDevice' \\
 --form 'name="Android_App"' \\
 --form 'url="https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_android.apk"'`}
 
-{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" --location --request POST "https://manual-api.lambdatest.com/app/upload/virtualDevice" --header "Content-Type: application/x-www-form-urlencoded" --data-urlencode "url=:https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_android.apk" --data-urlencode "name=Proverbial_App"`}
+{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" --location --request POST "https://manual-api.lambdatest.com/app/upload/virtualDevice" --header "Content-Type: application/x-www-form-urlencoded" --data-urlencode "url=https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_android.apk" --data-urlencode "name=Proverbial_App"`}
 
 **Note**
 
@@ -86,14 +82,23 @@ Response of above cURL will be a **JSON** object containing the `App URL` of the
 
 1. Write your automation script in your preferred language that Appium framework supports.
 
-In the below test script, ensure to update the `app_url`, `username` and `accesskey`.
+The script reads your credentials from `LT_USERNAME` and `LT_ACCESS_KEY`. Set both first, then put the app URL from Step 1 in `app`.
+
+{`export LT_USERNAME="${ YOUR_LAMBDATEST_USERNAME()}"
+export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
+
+{`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
+set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
 
 **Set the Capability**
 To run the test on Emulator/Simulator, set the `isRealMobile` capability to `false`.
 
+This sample passes `desired_capabilities`, which needs Appium Python Client 2: `pip install "Appium-Python-Client<3"`.
+
 ```python
 # Tested on python3, Selenium 4.9.0, Appium-Python-Client 2.2.0
 
+import os
 from appium import webdriver
 from selenium.webdriver.common.by import By
 import time
@@ -124,44 +129,13 @@ isKeyBoardShown = driver.is_keyboard_shown()
 print(f"isKeyboardShown {isKeyBoardShown}")
 isLocked = driver.is_locked()
 print("isLocked", isLocked)
-isInstalled = driver.is_app_installed("com.example.QAapp")
+isInstalled = driver.is_app_installed("com.lambdatest.proverbial")
 print("isInstalled", isInstalled)
 
-print(driver.page_source)
-elem = driver.find_element(By.ID, "com.example.QAapp:id/webpage").click()
-print("element", elem)
+# Buttons of the Proverbial sample app
+for name in ("color", "Text", "toast", "notification"):
+driver.find_element(By.ID, f"com.lambdatest.proverbial:id/{name}").click()
 time.sleep(2)
-
-driver.find_element(By.ID, "com.example.QAapp:id/websiteName").send_keys(
-"ThisIsDemoText"
-)
-driver.find_element(By.ID, "websiteName").clear()
-elem = driver.find_element(By.ID, "com.example.QAapp:id/findButton")
-print("element", elem)
-
-driver.find_element(By.ID, "com.example.QAapp:id/websiteName").click()
-params = {"command": "input-text", "text": "thisIsMyText"}
-result = driver.execute_script("lambda-adb", params)
-print("result", result)
-time.sleep(2)
-
-driver.find_element(By.ID, "com.example.QAapp:id/websiteName").send_keys(
-"https://www.ifconfig.me"
-)
-driver.find_element(By.ID, "findButton").click()
-time.sleep(2)
-driver.find_element(By.ID, "com.example.QAapp:id/websiteName").send_keys(
-"https://google.com"
-)
-driver.find_element(By.ID, "findButton").click()
-time.sleep(2)
-
-if desiredCap["lt:options"].get("tunnel"):
-driver.find_element(By.ID, "com.example.QAapp:id/websiteName").send_keys(
-"http://localhost.lambdatest.com:8001"
-)
-driver.find_element(By.ID, "findButton").click()
-time.sleep(5)
 
 driver.orientation = "LANDSCAPE"
 
@@ -171,9 +145,7 @@ except Exception as e:
 print(e)
 driver.quit()
 
-USERNAME = "YOUR_USERNAME"
-ACCESS_KEY = "YOUR_ACCESS_KEY"
-url = "https://{USERNAME}:{ACCESS_KEY}@mobile-hub.lambdatest.com/wd/hub"
+url = f"https://{os.environ['LT_USERNAME']}:{os.environ['LT_ACCESS_KEY']}@mobile-hub.lambdatest.com/wd/hub"
 
 buildName = "Testing build"
 numTests = 1
@@ -193,7 +165,7 @@ caps = [
 "network": True,
 "tunnel": False,
 "video": True,
-"isRealMobile": false,
+"isRealMobile": False,
 },
 }
 ]
@@ -201,6 +173,7 @@ startingTest()
 ```
 
 ```python
+import os
 from appium import webdriver
 from selenium.webdriver.common.by import By
 import time
@@ -256,7 +229,7 @@ driver.execute_script("lambda-status=failed")
 driver.quit()
 
 # prod
-url = "https://{USERNAME}:{ACCESS_KEY}@mobile-hub.lambdatest.com/wd/hub"
+url = f"https://{os.environ['LT_USERNAME']}:{os.environ['LT_ACCESS_KEY']}@mobile-hub.lambdatest.com/wd/hub"
 
 buildName = "Testing build"
 numTests = 1
@@ -273,14 +246,14 @@ caps = {
 "visual": True,
 "network": True,
 "video": True,
-"isRealMobile": false,
+"isRealMobile": False,
 },
 }
 
 simulatorTest()
 ```
 
-2. Create `.XML` file in order to run your test and define device capabilities. Please find sample code below for the same.
+2. If you run your tests with TestNG in Java, set the devices in a `testng.xml` file instead. The Python samples above do not need this file. Here is a sample:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -334,7 +307,7 @@ simulatorTest()
 
 ### Step 3: Execute Your Test Case
 
-Debug and run your code. Run `iOSApp.java` or `AndroidApp.java` in your editor.
+Save the script as `app_test.py` and run it with `python3 app_test.py`.
 
 ### Step 4: View Test Execution
 
@@ -354,7 +327,7 @@ Sample Capabilities for both Android and iOS are mentioned below -
 "console": true,
 "deviceOrientation": "PORTRAIT",
 "build": "new-12",
-"isRealMobile": false,
+"isRealMobile": false
 }
 ```
 
@@ -368,6 +341,6 @@ Sample Capabilities for both Android and iOS are mentioned below -
 "visual": true,
 "console": true,
 "build": "lt-web-4",
-"network": false,
+"network": false
 }
 ```

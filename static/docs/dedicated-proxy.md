@@ -2,7 +2,7 @@
 
 > For the full site index for AI agents, see [llms.txt](https://www.testmuai.com/support/docs/llms.txt).
 
-This article will guide you on how does TestMu AI cloud access network restricted resources using a dedicated proxy server.
+If your site or app only accepts known IP addresses, Dedicated Proxy sends your TestMu AI traffic through a fixed IP address that you can whitelist. In automated tests, turn it on with `dedicatedProxy: true`.
 
 Dedicated Proxy is available under a separate paid plan. Once the plan is enabled and the Dedicated Proxy is whitelisted, you can use the `dedicatedProxy: true` capability for Automation Sessions. Dedicated Proxy is enabled by default for Manual App Live Testing.
 

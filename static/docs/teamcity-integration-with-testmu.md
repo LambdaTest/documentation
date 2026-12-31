@@ -138,3 +138,7 @@ for(var i in exports.config.commonCapabilities) caps[i] = caps[i] || exports.con
 ```
 
 Kudos! Now you can Deploy your code in a reliable manner at scale using TeamCity integration with TestMu AI, and ensure it looks robust across every browser to provide a seamless user experience to all your visitors. Happy Testing! 🙂
+
+## Related guides
+
+- [TeamCity plugin](/support/docs/teamcity-plugin/): run tests and reach local, dev or stage environments from the plugin.

@@ -101,7 +101,7 @@ left side bar -> credentials.; The HyperExecute CLI downloaded to your local mac
   ]) }}
 />
 
-This document guides you on how to perform visual regression testing for your Android applications by running your Maestro tests on the HyperExecute platform and capturing screenshots with the SmartUI SDK.
+Maestro flows for Android can take SmartUI screenshots while they run on HyperExecute, so a layout change shows up as a visual difference. You need a SmartUI project, an uploaded app and the YAML file described below.
 
 ## Prerequisites
 
@@ -144,7 +144,7 @@ To run your tests on TestMu AI real devices or emulators, you need to upload you
 
 Run the following `cURL` command in your terminal. Ensure you have set your `LT_USERNAME` and `LT_ACCESS_KEY` as environment variables.
 
-{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "appFile=@""" -F "name="sampleApp""
+{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "appFile=@" -F "name=sampleApp"
 `}
 
 From the JSON response, copy the value of `app_url`. It will be in the format `lt://...`. This is your `appId`.
@@ -185,8 +185,8 @@ Run the below mentioned commands in your terminal to setup the CLI and the envir
   {`export LT_USERNAME="${ YOUR_LAMBDATEST_USERNAME()}"
 export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
-  {`set LT_USERNAME="${ YOUR_LAMBDATEST_USERNAME()}"
-set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
+  {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
+set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
 
 ## Step 5: Configure the HyperExecute YAML
 
@@ -203,8 +203,6 @@ https://github.com/LambdaTest/smartui-maestro-sample/blob/main/yaml/maestro_Real
 ```yaml reference title="maestro_Emulator_HyperEx.yaml"
 https://github.com/LambdaTest/smartui-maestro-sample/blob/main/yaml/maestro_Emulator_HyperEx.yaml
 ```
-
-In the real device configuration, the `testDiscovery` and `testRunnerCommand` are handled internally by the `maestro` framework integration on HyperExecute. You just need to specify the `framework` block.
 
 ## Step 6: Execute Your Test Suite
 

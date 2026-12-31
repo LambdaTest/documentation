@@ -7,7 +7,7 @@ In this guide, we'll walk you through the process of generating, and executing a
 ## Steps to generate the test cases
 
 ### Step 1: Create an App Test
-Navigate to the [KaneAI homepage](https://www.testmuai.com/login/?redirectTo=https://kaneai.lambdatest.com/objective) and click on the **Create an App Test** button to initiate the process of generating test cases for your mobile app. Now select your desired operating system (Android, iOS) and upload your application to the platform to start testing.
+Navigate to the [KaneAI homepage](https://www.testmuai.com/login/?redirectTo=https://kaneai.lambdatest.com/objective) and click on the **Create an App Test** button to initiate the process of generating test cases for your mobile app. Now select your desired operating system (Android, iOS) and upload your application to the platform to start testing. You can also install a release from Firebase App Distribution: see [Install an app from Firebase](/support/docs/author-your-first-mobile-app-test/#install-an-app-from-firebase).
 
 ### Step 2: Write Your Test Cases in Plain English
 In this step, you'll describe your desired test outcomes using plain English. Don't worry about writing specific code or scripts – KaneAI will handle that for you.
@@ -28,3 +28,7 @@ Select your Project and the folder where you want to save your test cases. The *
 
 ### Step 4: Execute your test
 To execute your test, click on the **HyperExecute** button and you will be redirected to the [HyperExecute dashboard](https://www.testmuai.com/login/?redirectTo=https://hyperexecute.lambdatest.com/hyperexecute/jobs) where your tests will be executed.
+
+## Related guides
+
+- [Guidelines for writing app test instructions](/support/docs/kane-ai-app-test-writing-guidelines/)
