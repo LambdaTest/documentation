@@ -96,7 +96,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "In this sample YAML file, we have mentioned",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "---\nversion: 0.1\nglobalTimeout: 90\ntestSuiteTimeout: 90\ntestSuiteStep: 90\n\nrunson: win\n\nconcurrency: 3\n\nautosplit: true\n\nretryOnFailure: true\n\nmaxRetries: 5\n\n\nenv:\n  NUGET_PACKAGES: 'C:\\nuget_global_cache'\n  NUGET_HTTP_CACHE_PATH: 'C:\\nuget_http_cache'\n  NUGET_PLUGINS_CACHE_PATH: 'C:\\nuget_plugins_cache'\n\npre:\n # https://docs.microsoft.com/en-us/dotnet/core/tools/dotnet-list-package\n - npm install playwright@1.25.0 --save-exact\n - dotnet list PlaywrightDotnetTests.csproj package > packages.txt\n - nuget locals all -clear\n - dotnet build -c Release\n\nruntime:\n  language: dotnet\n  version: \"6.0.303\"\n\ntestDiscovery:\n  type: raw\n  mode: remote\n  command: grep -lr 'GotoAsync' -ir --include=*.cs\n  \npost:\n  - cat yaml/linux/dotnet_playwright_hyperexecute_autosplit_sample.yaml\n\ntestRunnerCommand: dotnet run $test\n\njobLabel: [playwright-Dotnet, linux, autosplit]"
+        "text": "---\nversion: \"0.2\"\nrunson: win\n\nautosplit: true\nconcurrency: 3\n\nglobalTimeout: 90\ntestSuiteTimeout: 90\ntestSuiteStep: 90\n\nretryOnFailure: true\nmaxRetries: 1\n\nenv:\n  HYPEREXECUTE_PLATFORM: \"Windows 10\"\n  NUGET_PACKAGES: 'C:\\nuget_global_cache'\n  NUGET_HTTP_CACHE_PATH: 'C:\\nuget_http_cache'\n  NUGET_PLUGINS_CACHE_PATH: 'C:\\nuget_plugins_cache'\n\npre:\n  # the CDP grid session needs a worker-local playwright matching the\n  # Microsoft.Playwright NuGet version in the csproj\n  - npm install playwright@1.49.0 --save-exact\n  - dotnet build -c Release\n\n# Framework-based remote test discovery: HyperExecute's .NET runner discovers\n# the NUnit tests from the built assembly on the worker \u2014 no grep-based\n# discovery command or testRunnerCommand needed.\nframework:\n  name: dotnet/nunit\n  discoveryMode: remote   # dotnet/* runners are remote-discovery only\n  discoveryType: method   # method (default) | class\n  # single-project repo: the runner locates the csproj and built assembly itself;\n  # multi-project repos pass flags: [--project, <path-to-csproj>]\n\nruntime:\n  language: dotnet\n  version: \"8.0\"\n\njobLabel: [playwright-dotnet, win, remote-discovery, v0.2]"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -121,7 +121,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "text": "# Clone the repo and copy the skill you need\ngit clone https://github.com/LambdaTest/agent-skills.git\ncp -r agent-skills/playwright-skill .claude/skills/\n\n# Or for Cursor / Copilot\ncp -r agent-skills/playwright-skill .cursor/skills/"
       }
     ],
-    "dateModified": "2026-09-09T19:10:37+05:30"
+    "dateModified": "2026-12-31T12:00:00+05:30"
   }) }}
 />
 
@@ -137,7 +137,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 1,
           "name": "Step 1: Configure Your Test Suite",
-          "text": "You can use your own project to configure and test it. For demo purposes, we are using the sample repository. Download or Clone the code sample for the JUnit from the TestMu AI GitHub repository to run the tests on the HyperExecute. If you are using your own project, make sure you update the Hub endpoint in your tests file. By setting up the Hub endpoint, you establish the communication channel between your tests and the browser nodes, enabling effective test distribution and execution. You can also use dev and beta browser versions. To generate capabilities for your test requirements, you can use our inbuilt \ud83d\udd17 Capabilities Generator.",
+          "text": "You can use your own project to configure and test it. For demo purposes, we are using the sample repository. Download or clone the NUnit code sample from the TestMu AI GitHub repository to run the tests on HyperExecute. The sample targets .NET 8 (net8.0) and pins Microsoft.Playwright.NUnit 1.49.0. If you are using your own project, make sure you update the Hub endpoint in your tests file. By setting up the Hub endpoint, you establish the communication channel between your tests and the browser nodes, enabling effective test distribution and execution. You can also use dev and beta browser versions. To generate capabilities for your test requirements, you can use our inbuilt \ud83d\udd17 Capabilities Generator.",
           "url": "https://www.testmuai.com/support/docs/playwright-dotnet-on-hyperexecute/#step-1-configure-your-test-suite"
         },
         {
@@ -151,7 +151,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 3,
           "name": "Step 3: Configure YAML in your Test Suite",
-          "text": "Configure your YAML file as per your use cases using key value pairs. In this sample YAML file, we have mentioned: version of the YAML file Timeouts for executing your project Mode of execution is Autosplit. You can also opt for Matrix or Hybrid mode. Pre and Post commands Reports and Artefacts that will be generated after the completion of tests and other necessary YAML Parameters",
+          "text": "Configure your YAML file as per your use cases using key value pairs. The sample repository keeps this file for Windows at yaml/win/dotnet_playwright_hyperexecute_remote_v2.yaml, with Linux and macOS versions in yaml/linux and yaml/mac. It sets: version of the YAML file Timeouts for executing your project Mode of execution is Autosplit. You can also opt for Matrix or Hybrid mode. Pre commands, which install the npm playwright package at the same version as the NuGet package and build the project Framework dotnet/nunit, so HyperExecute discovers the NUnit tests from the built assembly Runtime .NET 8.0 and other necessary YAML parameters",
           "url": "https://www.testmuai.com/support/docs/playwright-dotnet-on-hyperexecute/#step-3-configure-yaml-in-your-test-suite"
         },
         {
@@ -209,7 +209,7 @@ You can use your own project to configure and test it. For demo purposes, we are
 
 :::tip Sample repo
 
-Download or Clone the code sample for the JUnit from the <BrandName /> GitHub repository to run the tests on the HyperExecute.
+Download or clone the NUnit code sample from the <BrandName /> GitHub repository to run the tests on HyperExecute. The sample targets .NET 8 (`net8.0`) and pins `Microsoft.Playwright.NUnit` 1.49.0.
 
 <a href="https://github.com/LambdaTest/dotnet_playwright_hyperexecute_sample" className="github__anchor"><img loading="lazy" src={require('../assets/images/icons/github.png').default} alt="Image" className="doc_img"/> View on GitHub</a>
 
@@ -282,63 +282,66 @@ set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
 Configure your YAML file as per your use cases using **key value** pairs.
 
-In this sample YAML file, we have mentioned:
+The sample repository keeps this file for Windows at `yaml/win/dotnet_playwright_hyperexecute_remote_v2.yaml`, with Linux and macOS versions in `yaml/linux` and `yaml/mac`. It sets:
 
 - **version** of the YAML file
 - **Timeouts** for executing your project
 - **Mode of execution** is [Autosplit](/support/docs/hyperexecute-auto-split-strategy/). You can also opt for [Matrix](/support/docs/hyperexecute-matrix-multiplexing-strategy/) or [Hybrid](/support/docs/hyperexecute-hybrid-strategy/) mode.
-- **Pre and Post** commands
-- **Reports and Artefacts** that will be generated after the completion of tests
-- and other necessary YAML Parameters
+- **Pre** commands, which install the npm `playwright` package at the same version as the NuGet package and build the project
+- **Framework** `dotnet/nunit`, so HyperExecute [discovers the NUnit tests](/support/docs/hyperexecute-dotnet-runners/) from the built assembly
+- **Runtime** .NET 8.0 and other necessary YAML parameters
 
 <VerifiedTag value="Verified" />
 
 ```yaml
 ---
-version: 0.1
+version: "0.2"
+runson: win
+
+autosplit: true
+concurrency: 3
+
 globalTimeout: 90
 testSuiteTimeout: 90
 testSuiteStep: 90
 
-runson: win
-
-concurrency: 3
-
-autosplit: true
-
 retryOnFailure: true
-
-maxRetries: 5
-
+maxRetries: 1
 
 env:
+  HYPEREXECUTE_PLATFORM: "Windows 10"
   NUGET_PACKAGES: 'C:\nuget_global_cache'
   NUGET_HTTP_CACHE_PATH: 'C:\nuget_http_cache'
   NUGET_PLUGINS_CACHE_PATH: 'C:\nuget_plugins_cache'
 
 pre:
- # https://docs.microsoft.com/en-us/dotnet/core/tools/dotnet-list-package
- - npm install playwright@1.25.0 --save-exact
- - dotnet list PlaywrightDotnetTests.csproj package > packages.txt
- - nuget locals all -clear
- - dotnet build -c Release
+  # the CDP grid session needs a worker-local playwright matching the
+  # Microsoft.Playwright NuGet version in the csproj
+  - npm install playwright@1.49.0 --save-exact
+  - dotnet build -c Release
+
+# Framework-based remote test discovery: HyperExecute's .NET runner discovers
+# the NUnit tests from the built assembly on the worker — no grep-based
+# discovery command or testRunnerCommand needed.
+framework:
+  name: dotnet/nunit
+  discoveryMode: remote   # dotnet/* runners are remote-discovery only
+  discoveryType: method   # method (default) | class
+  # single-project repo: the runner locates the csproj and built assembly itself;
+  # multi-project repos pass flags: [--project, <path-to-csproj>]
 
 runtime:
   language: dotnet
-  version: "6.0.303"
+  version: "8.0"
 
-testDiscovery:
-  type: raw
-  mode: remote
-  command: grep -lr 'GotoAsync' -ir --include=*.cs
-  
-post:
-  - cat yaml/linux/dotnet_playwright_hyperexecute_autosplit_sample.yaml
-
-testRunnerCommand: dotnet run $test
-
-jobLabel: [playwright-Dotnet, linux, autosplit]
+jobLabel: [playwright-dotnet, win, remote-discovery, v0.2]
 ```
+
+#### Change the Playwright or .NET Version
+
+To move to a newer Playwright release, change the version in two places: `Microsoft.Playwright.NUnit` in `PlaywrightDotnetTests.csproj` and `playwright@` in the YAML `pre` step. Run one job with the new version before you switch your whole suite.
+
+[Microsoft ended support for .NET 8](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core) on November 10, 2026. The sample repository still targets .NET 8. Check the [supported versions list](/support/docs/hyperexecute-supported-languages-and-packages/) before you move to a newer .NET version.
 
 ### Step 4: Execute your Test Suite
 
@@ -363,9 +366,9 @@ OR use this command if you have not exported your username and access key in the
 </div>
 
 
-<img loading="lazy" src={require('../assets/images/hyperexecute/frameworks/selenium/testng/cmd_1.png').default} alt="JUnit HyperExecute Terminal Logs"  width="1920" height="868" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/hyperexecute/frameworks/selenium/testng/cmd_1.png').default} alt="HyperExecute terminal logs"  width="1920" height="868" className="doc_img"/>
 
-<img loading="lazy" src={require('../assets/images/hyperexecute/frameworks/selenium/testng/cmd_2.png').default} alt="JUnit HyperExecute Terminal Logs"  width="1920" height="868" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/hyperexecute/frameworks/selenium/testng/cmd_2.png').default} alt="HyperExecute terminal logs"  width="1920" height="868" className="doc_img"/>
 
 ### Step 5: Monitor the Test Execution
 

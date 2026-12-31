@@ -95,7 +95,7 @@ import TabItem from '@theme/TabItem';
         "name": "cdp-endpoint.mjs",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "// Prints a TestMu AI Browser Cloud CDP endpoint for tools that take a CDP URL.\nconst { LT_USERNAME, LT_ACCESS_KEY } = process.env;\nif (!LT_USERNAME || !LT_ACCESS_KEY) {\n  console.error('Set LT_USERNAME and LT_ACCESS_KEY first.');\n  process.exit(1);\n}\n\nconst capabilities = {\n  browserName: 'Chrome',\n  browserVersion: 'latest',\n  'LT:Options': {\n    platform: 'Windows 11',\n    build: 'Playwright',\n    name: process.argv[2] || 'Playwright session',\n    user: LT_USERNAME,\n    accessKey: LT_ACCESS_KEY,\n    network: true,\n    console: true,\n  },\n};\n\nconsole.log(\n  `wss://cdp.lambdatest.com/puppeteer?capabilities=${encodeURIComponent(JSON.stringify(capabilities))}`\n);"
+        "text": "// Prints a TestMu AI Browser Cloud CDP endpoint for tools that take a CDP URL.\nconst { LT_USERNAME, LT_ACCESS_KEY } = process.env;\nif (!LT_USERNAME || !LT_ACCESS_KEY) {\n  console.error('Set LT_USERNAME and LT_ACCESS_KEY first.');\n  process.exit(1);\n}\n\nconst capabilities = {\n  browserName: 'Chrome',\n  browserVersion: 'latest',\n  'LT:Options': {\n    platform: 'Windows 11',\n    build: 'Playwright',\n    name: process.argv[2] || 'Playwright session',\n    username: LT_USERNAME,\n    accessKey: LT_ACCESS_KEY,\n    network: true,\n    console: true,\n  },\n};\n\nconsole.log(\n  `wss://cdp.lambdatest.com/puppeteer?capabilities=${encodeURIComponent(JSON.stringify(capabilities))}`\n);"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -219,7 +219,7 @@ const capabilities = {
     platform: 'Windows 11',
     build: 'Playwright',
     name: process.argv[2] || 'Playwright session',
-    user: LT_USERNAME,
+    username: LT_USERNAME,
     accessKey: LT_ACCESS_KEY,
     network: true,
     console: true,

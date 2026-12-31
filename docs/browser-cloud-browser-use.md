@@ -102,7 +102,7 @@ import TabItem from '@theme/TabItem';
         "name": "testmu_cdp.py",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Python",
-        "text": "import json\nimport os\nfrom urllib.parse import quote\n\n\ndef testmu_cdp_url(name: str) -\u003e str:\n    \"\"\"Return a CDP URL that starts a TestMu AI Browser Cloud session.\"\"\"\n    capabilities = {\n        \"browserName\": \"Chrome\",\n        \"browserVersion\": \"latest\",\n        \"LT:Options\": {\n            \"platform\": \"Windows 11\",\n            \"build\": \"Browser Use\",\n            \"name\": name,\n            \"user\": os.environ[\"LT_USERNAME\"],\n            \"accessKey\": os.environ[\"LT_ACCESS_KEY\"],\n            \"network\": True,\n            \"console\": True,\n        },\n    }\n    return \"wss://cdp.lambdatest.com/puppeteer?capabilities=\" + quote(\n        json.dumps(capabilities), safe=\"\"\n    )"
+        "text": "import json\nimport os\nfrom urllib.parse import quote\n\n\ndef testmu_cdp_url(name: str) -\u003e str:\n    \"\"\"Return a CDP URL that starts a TestMu AI Browser Cloud session.\"\"\"\n    capabilities = {\n        \"browserName\": \"Chrome\",\n        \"browserVersion\": \"latest\",\n        \"LT:Options\": {\n            \"platform\": \"Windows 11\",\n            \"build\": \"Browser Use\",\n            \"name\": name,\n            \"username\": os.environ[\"LT_USERNAME\"],\n            \"accessKey\": os.environ[\"LT_ACCESS_KEY\"],\n            \"network\": True,\n            \"console\": True,\n        },\n    }\n    return \"wss://cdp.lambdatest.com/puppeteer?capabilities=\" + quote(\n        json.dumps(capabilities), safe=\"\"\n    )"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -201,7 +201,7 @@ def testmu_cdp_url(name: str) -> str:
             "platform": "Windows 11",
             "build": "Browser Use",
             "name": name,
-            "user": os.environ["LT_USERNAME"],
+            "username": os.environ["LT_USERNAME"],
             "accessKey": os.environ["LT_ACCESS_KEY"],
             "network": True,
             "console": True,
